@@ -1,0 +1,106 @@
+name: Paper and equations
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  PYTHONUTF8: "1"
+  OPENBLAS_NUM_THREADS: "1"
+  MKL_NUM_THREADS: "1"
+  OMP_NUM_THREADS: "1"
+  NUMEXPR_NUM_THREADS: "1"
+
+jobs:
+  check:
+    name: Check science, equations and typesetting
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - run: python -m pip install --require-hashes -r requirements/test.txt
+      - run: ruff check lwc paper tests && ruff format --check lwc paper tests
+      - run: node --version && python -m pytest -q
+      - run: python -m paper.build --preview
+
+  publish:
+    name: Publish the versioned paper
+    needs: check
+    if: >-
+      github.repository == 'nopara73/LongevityWorldClock' &&
+      github.ref == 'refs/heads/master' &&
+      (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    concurrency:
+      group: clock-publication
+      cancel-in-progress: false
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Check for a newer revision
+        id: source
+        run: |
+          set -euo pipefail
+          remote=$(git ls-remote --exit-code origin refs/heads/master | cut -f1)
+          if [[ "$remote" = "$GITHUB_SHA" ]]; then
+            echo "publish=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "The newer revision $remote has its own run." >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - if: steps.source.outputs.publish == 'true'
+        run: python -m pip install --require-hashes -r requirements/paper.txt
+      - name: Generate byline, CalVer, paper and equations
+        if: steps.source.outputs.publish == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -m paper.build --release
+      - name: Publish and verify assets before updating master
+        if: steps.source.outputs.publish == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          version=$(python -c 'import json; print(json.load(open("paper/release.json"))["version"])')
+          [[ "$version" =~ ^v[0-9]{4}-[0-9]{2}-[0-9]{2}\.[1-9][0-9]*$ ]]
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- README.md CITATION.cff paper/release.json docs/{men,women,performance,eligibility}.md docs/assets/{men,women}.svg
+          git diff --cached --check
+          git commit -m "Publish $version"
+          test "$(git ls-remote --exit-code origin refs/heads/master | cut -f1)" = "$GITHUB_SHA"
+          git push origin "HEAD:refs/tags/$version"
+          cat > "$RUNNER_TEMP/notes.md" <<EOF
+          [Download the paper](https://github.com/$GITHUB_REPOSITORY/releases/download/$version/Longevity-World-Clock.pdf) · [Offline curve explorer](https://github.com/$GITHUB_REPOSITORY/releases/download/$version/Longevity-World-Clock.html) · [Equations and materials](https://github.com/$GITHUB_REPOSITORY/tree/$version)
+
+          Experimental sex-specific mortality rankings. Complete measurements are required for scoring. The men's panel has no fully observed validation cases. Calibration to age in years remains open.
+
+          Source revision $GITHUB_SHA. SHA256SUMS covers both downloads.
+          EOF
+          gh release create "$version" --verify-tag --latest \
+            --title "Longevity World Clock $version" --notes-file "$RUNNER_TEMP/notes.md" \
+            output/pdf/Longevity-World-Clock.{pdf,html} output/pdf/SHA256SUMS
+          remote_files="$RUNNER_TEMP/verified"
+          gh release download "$version" --dir "$remote_files"
+          cmp output/pdf/SHA256SUMS "$remote_files/SHA256SUMS"
+          (cd "$remote_files" && sha256sum -c SHA256SUMS)
+          git push origin HEAD:refs/heads/master
+          test "$(git ls-remote --exit-code origin refs/heads/master | cut -f1)" = "$(git rev-parse HEAD)"
+          test "$(git ls-remote --exit-code origin "refs/tags/$version" | cut -f1)" = "$(git rev-parse HEAD)"
+          cat "$RUNNER_TEMP/notes.md" >> "$GITHUB_STEP_SUMMARY"

@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; form-action 'none'; base-uri 'none'; connect-src 'none'">
+<title>Longevity World Clock · Curve explorer · @@VERSION@@</title>
+<style>
+:root{--ink:#16343a;--muted:#50696e;--faint:#e3eae8;--fog:#f4f7f5;--green:#006b5b;--warm:#a44816;--pale:#fcf0e3;--accent:#006b5b;--wash:#e3f3ec;--subtle:#f1f8f4}
+*{box-sizing:border-box}
+body{margin:0;background:#f8faf8;color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+body.women{--accent:#65448d;--wash:#f0e9f6;--subtle:#f8f5fb}
+button,input,select{font:inherit;color:inherit}
+button,select{cursor:pointer}
+button{border:none;background:transparent;padding:0}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #2687b5;outline-offset:2px}
+h1,h2,h3,p{margin:0}
+a{color:var(--accent);text-underline-offset:3px}
+.frame{width:min(1100px,94vw);margin:auto}
+header{display:flex;justify-content:space-between;align-items:center;height:61px;border-bottom:1px solid #cddad6}
+.brand,.eyebrow,.group,.tab,.area-name{font-weight:700;letter-spacing:.105em;text-transform:uppercase;font-size:11.5px}
+.brand{display:flex;gap:10px;align-items:center;color:var(--green)}
+.version{font-size:12px;color:var(--muted)}
+.banner{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:25px 0}
+h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:normal;letter-spacing:-.03em}
+h1{font-size:clamp(32px,4vw,43px);line-height:1.12}
+.intro{margin-top:7px;color:var(--muted);font-size:14px}
+.switch{display:flex;border:1px solid #cedad6;background:white;border-radius:25px;padding:4px;gap:4px}
+.tab{padding:10px 24px;min-width:96px;letter-spacing:.04em;font-size:13px;border-radius:22px;text-transform:none}
+.tab[aria-pressed=true]{background:var(--accent);color:white}
+.tab:hover:not([aria-pressed=true]){background:var(--fog)}
+main{display:grid;grid-template-columns:minmax(330px, .88fr) minmax(0,1.42fr);align-items:start;gap:22px}
+.panel{border:1px solid #d5e0dd;border-radius:14px;overflow:hidden;background:white}
+.fields{padding:21px 23px 19px}
+.toprow,.subrow,.row,.foot,.tools,.plottop,.measure,.item,.keys{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.toprow h2,.ledger h2{font-size:26px}
+#count{font-size:13px;color:var(--muted)}
+.tools{gap:10px;flex-wrap:wrap;justify-content:flex-start;padding:12px 0 0}
+.tools button{background:white;border:1px solid #c9d7d3;border-radius:6px;font-size:13px;line-height:1;padding:9px 12px;font-weight:600}
+.tools button:hover{background:var(--subtle)}
+.group{margin-top:20px;padding-bottom:5px;color:var(--accent);border-bottom:1px solid #d5e0dd}
+.row{display:grid;grid-template-columns:1fr 80px 48px;font-size:13.5px;gap:8px;min-height:46px;border-radius:6px;margin:0 -8px;padding:5px 8px}
+.row:hover,.row.on{background:var(--subtle)}
+.row label{line-height:1.23;cursor:text}
+.row input{border:1px solid #c6d4d1;border-radius:6px;width:100%;padding:6px;text-align:right;background:white;font-weight:600;font-size:14px;appearance:textfield;-moz-appearance:textfield}
+.row input::-webkit-inner-spin-button,.row input::-webkit-outer-spin-button{appearance:none}
+.row input[aria-invalid=true]{border:1px solid #ad441e;background:#fff3e9}
+.row .unit{font-size:12px;color:var(--muted);white-space:nowrap}
+.hint{color:var(--muted);font-size:12.5px;line-height:1.45}
+.fields>.hint{margin:13px 0 1px}
+.right{display:flex;flex-direction:column;gap:18px}
+.summary{background:var(--accent);color:white;padding:19px 23px 17px}
+.summary .eyebrow{opacity:.93}
+#total{font-size:clamp(34px,5vw,43px);line-height:1.25;font-family:Georgia,serif;font-variant-numeric:lining-nums}
+#status{font-size:13px;opacity:.95;max-width:390px}
+.summary .toprow{align-items:flex-start}
+#mode{font-size:12px;letter-spacing:.02em;border:1px solid #ffffff80;padding:3px 9px;border-radius:20px;flex-shrink:0}
+#evidence{font-size:13px;color:var(--ink);background:var(--wash);padding:13px 23px}
+.warning{color:var(--warm);font-size:13px;background:var(--pale);padding:11px 22px}
+.warning button{text-decoration:underline;text-align:left;line-height:1.5}
+.plot,.ledger{padding:20px 23px}
+.plottop{margin:3px 0 0}
+#select{max-width:100%;background:white;border:0;border-bottom:1px solid #c4d4ce;font-family:Georgia,serif;font-size:clamp(18px,2.6vw,24px);padding:4px 5px 5px 0}
+.eyebrow{color:var(--accent)}
+.summary .eyebrow{color:white}
+.measure{font-size:14px;margin-top:11px;align-items:baseline}
+#reading{font-size:15px;font-weight:600}
+#effect{color:var(--accent);font-weight:700}
+#graph{display:block;width:100%;user-select:none;overflow:visible;margin:7px 0 3px}
+#graph text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;fill:var(--muted);font-size:12px}
+.keys{color:var(--muted);font-size:12.5px;flex-wrap:wrap;justify-content:flex-start;gap:4px 15px}
+.keys span{display:inline-flex;align-items:center;gap:6px}
+.keys i{width:9px;height:9px;display:inline-block;border-radius:10px;border:1.4px solid var(--accent)}
+.keys .solid{background:var(--accent)}
+#detail{margin-top:9px}
+#detail a{font-weight:600}
+.ledger .hint{margin:4px 0 14px}
+.item{display:grid;grid-template-columns:22px 1.3fr 1fr 71px;gap:9px;width:100%;text-align:left;line-height:1.25;border-top:1px solid var(--faint);padding:8px 5px;font-size:13.5px;min-height:37px}
+.item .id{font-size:11px;color:var(--muted)}
+.item[aria-pressed=true],.item:hover{background:var(--subtle)}
+.item b{text-align:right;color:var(--accent);font-weight:600}
+.item[data-error=true] b{color:var(--warm)}
+.track{position:relative;height:14px;background:linear-gradient(to right,transparent calc(50% - .5px),#a7bbb4 calc(50% - .5px),#a7bbb4 calc(50% + .5px),transparent calc(50% + .5px))}
+.track i{position:absolute;background:var(--accent);top:3px;bottom:3px;border-radius:1px}
+.track i.negative{background:#a05228}
+.foot{border-top:1px solid #d4dedb;margin-top:24px;padding:22px 0 35px;color:var(--muted);font-size:13px;flex-wrap:wrap}
+.foot a{margin-left:12px}
+.foot div{margin-left:-12px;white-space:nowrap}
+[hidden]{display:none!important}
+@media(max-width:870px){
+  main{grid-template-columns:minmax(310px,.93fr) minmax(0,1.2fr);gap:12px}
+  .plot,.ledger,.fields{padding:15px}
+  .item{grid-template-columns:18px 1.8fr .8fr 60px;gap:6px;font-size:13px}
+}
+@media(max-width:720px){
+  .frame{width:calc(100% - 28px)}
+  header{height:51px}
+  .brand{font-size:10px;gap:6px;letter-spacing:.06em}
+  .version{font-size:11px}
+  .banner{display:block;padding:18px 0 15px}
+  .switch{width:100%;margin-top:16px}
+  .tab{flex:1;padding:9px}
+  main{display:flex;flex-direction:column;align-items:stretch;gap:14px}
+  .right{display:contents}
+  .overview{order:0}
+  .fields{order:1}
+  .ledger{order:2}
+  .summary{padding:16px 17px}
+  #evidence{padding:11px 17px}
+  .row input{font-size:16px}
+  .row{min-height:49px;grid-template-columns:1fr 72px 46px}
+  .keys{font-size:12px}
+  .item{grid-template-columns:18px 1.7fr .8fr 56px}
+  .intro{font-size:13px}
+  .measure{font-size:13px}
+}
+@media(max-width:375px){
+  .toprow,.measure{flex-wrap:wrap;gap:4px}
+  .summary .toprow{display:grid;grid-template-columns:1fr}
+  #mode{justify-self:start;margin-bottom:5px}
+  #total{line-height:1.08}
+  .item{grid-template-columns:15px 1fr .48fr 51px;gap:4px}
+  .item b{font-size:12px}
+  #select{font-size:16px}
+  #count{font-size:12px}
+  #graph text{font-size:11px}
+}
+@media print{.switch,.tools,.foot{display:none}.summary,.summary .eyebrow{color:#142e36;background:white}.panel{break-inside:avoid}main{display:block}.row{min-height:31px}.fields{break-after:page}.ledger{break-before:page}}
+</style>
+</head>
+<body>
+<div class="frame">
+<header><div class="brand"><svg width="35" height="22" viewBox="0 0 35 22" aria-hidden="true"><path d="M1 19C18 19 15 3 34 3" fill="none" stroke="#006b5b" stroke-width="2.5"/><circle cx="17" cy="11.5" r="3.7" stroke="white" stroke-width="1.6" fill="#a44816"/></svg>Longevity World Clock</div><span class="version">@@VERSION@@</span></header>
+<section class="banner"><div><h1>Explore the mortality curves</h1>
+<p class="intro">Change a reading to see how it contributes to the research score.</p></div>
+<div class="switch" role="group" aria-label="Equation">
+<button type="button" class="tab" data-side="men" aria-pressed="true">Men</button>
+<button type="button" class="tab" data-side="women" aria-pressed="false">Women</button>
+</div></section>
+<noscript>This offline explorer needs JavaScript. The paper and repository contain the numerical equations.</noscript>
+<main>
+<section class="panel fields">
+<div class="toprow"><h2>Measurements</h2><span id="count"></span></div>
+<div class="tools"><button type="button" id="example">Load example</button><button type="button" id="clear">Clear all</button></div>
+<div id="rows"></div>
+<p class="hint">Every field is required. Examples are fictional. The file works offline and sends no measurements. <a id="protocol" href="@@BASE@@/blob/@@VERSION@@/docs/measurements.md" target="_blank" rel="noopener">Measurement guide ↗</a></p>
+</section>
+<div class="right">
+<section class="overview panel" id="overview">
+<div class="summary">
+<div class="toprow"><div><p class="eyebrow">Relative score</p><div id="total" role="status" aria-live="polite"></div></div><span id="mode"></span></div>
+<p id="status">A higher score ranks earlier death among same-age peers. The score has no units or age in years.</p>
+</div>
+<p id="evidence"></p>
+<div id="bad" class="warning" hidden></div>
+<div class="plot" id="plot">
+<p class="eyebrow">Fitted contribution</p>
+<div class="plottop"><select id="select" aria-label="View a fitted curve"></select></div>
+<div class="measure"><div id="reading"></div><div id="effect"></div></div>
+<svg id="graph" role="img" aria-label="Contribution by measurement value"></svg>
+<div class="keys"><span><i class="solid"></i>Current value</span><span><i></i>Spline knots</span><span id="scale"></span></div>
+<p class="hint" id="detail"></p>
+</div>
+</section>
+<section class="panel ledger">
+<h2>What adds up</h2><p class="hint">Choose a term to inspect its curve. All bars use the same scale.</p>
+<div id="terms"></div>
+</section>
+</div>
+</main>
+<footer class="foot"><p>Experimental ranking only. No calibrated age, diagnosis or treatment advice.</p>
+<div><a href="@@BASE@@/releases/download/@@VERSION@@/Longevity-World-Clock.pdf" target="_blank" rel="noopener">Paper ↗</a><a id="equation" href="@@BASE@@" target="_blank" rel="noopener">Full equation ↗</a></div></footer></div>
+<script id="data" type="application/json">@@PAYLOAD@@</script>
+<script>
+@@KERNEL@@
+</script>
+<script>
+"use strict";
+const dataset = JSON.parse(document.getElementById("data").textContent);
+const el = id => document.getElementById(id);
+const nfmt = (x, digits=4) => Number(x.toPrecision(digits)).toString().replace("-","−");
+const sign = (x, digits=4) => (Math.abs(x)<.5*10**(-digits) ? "0."+"0".repeat(digits) :
+                  (x>0?"+":"−")+Math.abs(x).toFixed(digits));
+let side = "men", model, idx = 0, modified, current, refs, bars;
+const perSide = {};
+const symbol = i => (side === "men" ? "f" : "g") + (i+1);
+function node(tag, label, cls) {
+  const n = document.createElement(tag);
+  if (label !== null) n.textContent = label;
+  if (cls) n.className = cls;
+  return n;
+}
+function mark(i) {
+  idx = Number(i);
+  el("select").value = String(idx);
+  draw();
+}
+function rebuild(key) {
+  if (model) perSide[side] = {values: readings(), modified, idx};
+  side = key;
+  model = dataset[key];
+  const saved = perSide[side];
+  idx = saved ? saved.idx : 0;
+  modified = saved ? saved.modified : false;
+  const data = saved ? saved.values : model.example;
+  document.body.className = side;
+  document.querySelectorAll(".tab").forEach(b => b.setAttribute("aria-pressed", b.dataset.side===side));
+  el("evidence").textContent = model.note;
+  el("equation").href = "@@BASE@@/blob/@@VERSION@@/docs/"+side+".md";
+  el("rows").replaceChildren();
+  refs = {};
+  for (const [title,fields] of Object.entries(model.groups)) {
+    const g = node("div",null);
+    g.append(node("h3",title,"group"));
+    for (const k of fields) {
+      const row=node("div",null,"row");
+      const [label,unit] = model.fields[k];
+      const lab=node("label",label);
+      const input=node("input",null);
+      input.type="number";
+      input.step="any";
+      input.autocomplete="off";
+      input.inputMode="decimal";
+      input.id="field-"+k;
+      lab.htmlFor=input.id;
+      input.setAttribute("aria-label",label+" ("+unit+")");
+      input.value = data[k] ?? "";
+      input.addEventListener("focus",()=>mark(model.terms.findIndex(t=>t.fields.includes(k))));
+      input.addEventListener("input",()=>{modified=true;refresh();});
+      row.append(lab,input,node("span",unit,"unit"));
+      refs[k] = input;
+      g.append(row);
+    }
+    el("rows").append(g);
+  }
+  el("select").replaceChildren();
+  el("terms").replaceChildren();
+  bars = model.terms.map((t,i)=>{
+    const opt = node("option",symbol(i)+"  ·  "+t.name);
+    opt.value = String(i);
+    el("select").append(opt);
+    const b = node("button",null,"item");
+    b.type="button";
+    const track=node("div",null,"track");
+    const fill=node("i",null);
+    track.append(fill);
+    const num=node("b",null);
+    b.append(node("span",symbol(i),"id"),node("span",t.name),track,num);
+    b.addEventListener("click",()=>{
+      mark(i);
+      if (el("plot").getBoundingClientRect().top < 0) el("plot").scrollIntoView({block:"center"});
+    });
+    el("terms").append(b);
+    return {b,num,fill};
+  });
+  el("select").value = String(idx);
+  refresh();
+}
+function readings() {
+  return Object.fromEntries(Object.entries(refs).map(([k,input]) =>
+    [k, input.validity.badInput ? NaN : input.value === "" ? null : input.valueAsNumber]));
+}
+function refresh() {
+  const v = readings();
+  current = evaluate(model, v);
+  const present = Object.values(v).filter(Number.isFinite).length;
+  el("mode").textContent = modified ? "Edited profile" : "Fictional example";
+  el("total").textContent = current.score === null ? "—" : sign(current.score, 5);
+  el("count").textContent = present+" / "+Object.keys(v).length+" filled";
+  el("status").textContent = current.score === null ? "Enter all readings within the training ranges to calculate the score."
+    : "Higher scores predict earlier death among same-age peers. The score is unitless.";
+  const bad = el("bad");
+  bad.replaceChildren();
+  for (const input of Object.values(refs)) input.removeAttribute("aria-invalid");
+  const max = Math.max(.0001,...current.terms.map(r=>Math.abs(r.effect??0)));
+  current.terms.forEach((r,i)=>{
+    const {b,num,fill} = bars[i];
+    const t = model.terms[i];
+    const length = Math.abs(r.effect??0)/max*49;
+    num.textContent = r.error ? (r.error==="missing"?"—":"Check") : sign(r.effect);
+    b.dataset.error = !!r.error;
+    fill.style.left = (r.effect<0 ? 50-length : 50)+"%";
+    fill.style.width = length+"%";
+    fill.className = r.effect < 0 ? "negative" : "";
+    if (r.error && r.error!=="missing") {
+      for (const k of t.fields) refs[k].setAttribute("aria-invalid","true");
+      const btn=node("button",t.name+" · "+t.support.map(v=>nfmt(v,6)).join(" to ")+" "+t.unit);
+      btn.type="button";
+      btn.addEventListener("click",()=>{refs[t.fields[0]].focus();mark(i);});
+      bad.append(btn,node("br",null));
+    }
+  });
+  bad.hidden = bad.childElementCount===0;
+  if (!bad.hidden) bad.prepend(node("strong","Check these ranges"),node("br",null));
+  draw();
+}
+function draw() {
+  if (!current) return;
+  const t=model.terms[idx], r=current.terms[idx];
+  for (const [k,input] of Object.entries(refs)) input.parentElement.classList.toggle("on",t.fields.includes(k));
+  bars.forEach(({b},i)=>b.setAttribute("aria-pressed",i===idx));
+  el("reading").textContent = r.error ? (r.error==="missing" ? "Reading needed" : "Check this reading") :
+                             nfmt(r.value,5)+" "+t.unit;
+  el("effect").textContent = r.error ? "—" : sign(r.effect,5);
+  el("scale").textContent = (t.log ? "Log" : "Linear")+" scale · "+t.unit;
+  const notes={ratio:"Divide "+model.fields[t.fields[0]][0].toLowerCase()+" by "+
+                       (t.fields.length===2 ? model.fields[t.fields[1]][0].toLowerCase() : "")+". ",
+               scaled:"Divide waist in cm by the square root of weight in kg. ",
+               acr:"Multiply spot urine albumin by 100 and divide by spot urine creatinine. ",
+               identity:""};
+  el("detail").textContent=notes[t.op]+"Observed range "+t.support.map(v=>nfmt(v,6)).join(" to ")+" "+t.unit+
+      ". The zero point is a reference, not a health target.";
+  plot(t,r);
+}
+function plot(t,r){
+  const svg=el("graph"), w=Math.max(245, Math.round(svg.getBoundingClientRect().width)), h=w<400?200:232;
+  const left=49, right=w-18, top=15, bottom=h-31;
+  svg.setAttribute("viewBox","0 0 "+w+" "+h);
+  svg.setAttribute("height",h);
+  svg.setAttribute("aria-label",t.name+". "+el("reading").textContent+". Score contribution "+el("effect").textContent);
+  svg.replaceChildren();
+  const color="var(--accent)", mid="var(--muted)";
+  function add(type,props,text) {
+    const n=document.createElementNS("http://www.w3.org/2000/svg",type);
+    for(const [k,v] of Object.entries(props)) n.setAttribute(k,v);
+    if(text!==undefined) n.textContent=text;
+    svg.appendChild(n);
+  }
+  const knots=t.knots;
+  const lo=Math.max(onScale(t,t.support[0]),Math.min(knots[0]-1.2,(r.z??Infinity)-.24));
+  const hi=Math.min(onScale(t,t.support[1]),Math.max(knots.at(-1)+1.2,(r.z??-Infinity)+.24));
+  const p=Array.from({length:241},(_,i)=>lo+i*(hi-lo)/240).map(z=>[z,atZ(t,z)]);
+  const low=Math.min(0,...p.map(([,v])=>v)), high=Math.max(0,...p.map(([,v])=>v));
+  const X=z=>left+(z-lo)/(hi-lo)*(right-left);
+  const Y=v=>bottom-(v-low)/Math.max(high-low,1e-9)*(bottom-top);
+  const line=(x,y,b,c,stroke,dash="none")=>add("line",{x1:x,x2:b,y1:y,y2:c,stroke,"stroke-dasharray":dash});
+  const ticks = w>405?5:3;
+  for (let i=0;i<ticks;i++) {
+    const z=lo+(hi-lo)*i/(ticks-1),xx=X(z);
+    line(xx,bottom,xx,bottom+5,mid);
+    add("text",{x:xx,y:h-8,"text-anchor":i===0?"start":i===ticks-1?"end":"middle"},nfmt(rawValue(t,z),3));
+  }
+  const levels=[low,(high+low)/2,high];
+  for(const v of levels){
+    line(left,Y(v),right,Y(v),"var(--faint)");
+    add("text",{x:left-7,y:Y(v)+4,"text-anchor":"end"},sign(v,3));
+  }
+  line(left,Y(0),right,Y(0),mid,"3 3");
+  const path=p.map(([z,v],i)=>(i?"L":"M")+X(z).toFixed(3)+" "+Y(v).toFixed(3)).join(" ");
+  add("path",{d:path,fill:"none",stroke:color,"stroke-width":2.8,"stroke-linecap":"round"});
+  knots.forEach((z,i)=>add("circle",{cx:X(z),cy:Y(t.heights[i]),r:3.5,fill:"white",stroke:color,"stroke-width":1.5}));
+  if(!r.error){
+    const x=X(r.z),y=Y(r.effect);
+    line(x,top,x,bottom,color,"4 3");
+    add("circle",{cx:x,cy:y,r:10,fill:color,opacity:.18});
+    add("circle",{cx:x,cy:y,r:5.6,fill:color,stroke:"white","stroke-width":1.5});
+  }
+}
+el("select").addEventListener("change",e=>mark(e.target.value));
+document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>rebuild(b.dataset.side)));
+el("example").addEventListener("click",()=>{
+  modified=false;
+  for (const k of Object.keys(refs)) refs[k].value=model.example[k];
+  refresh();
+});
+el("clear").addEventListener("click",()=>{
+  modified=true;
+  for (const input of Object.values(refs)) input.value="";
+  refresh();
+  Object.values(refs)[0].focus();
+});
+window.addEventListener("resize",draw);
+rebuild("men");
+</script>
+</body></html>

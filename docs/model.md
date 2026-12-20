@@ -1,0 +1,76 @@
+# Estimate the risk ranking
+
+The public model sums one fitted function per term. It can be evaluated with the selected measurements alone. A separate research procedure uses overlapping tests to estimate what could be missing in the survey. Its performance includes information from those auxiliary measurements.
+
+## Which measurements count?
+
+[Input definitions](../lwc/inputs.py) map each derived term to all its ingredients. A urine albumin-to-creatinine ratio costs two readings. Grip, weight and grip divided by weight together cost two. Repeated trials, sites or wearable minutes contribute to one reported quantity. The budget does not count visits, cost or difficulty.
+
+The 39 and 45 screen passes reduce to 33 and 35 joint terms. The blood pressure average replaces single readings, the fasting protocols replace overlapping versions and monotone transformations of the same quantity are represented once where specified. Sedimentation rate was in the ancillary 1970s cohort, outside the joint study period. Its overlap with albumin and systolic pressure is checked [separately](../results/supplement.json). All included inputs must define a connected overlap graph. Read the exact `REPLACED` dictionary for each decision.
+
+## 1 · Fit two correlation matrices on each training sample
+
+Transform right-skewed positive biomarkers by the natural logarithm as listed in [shapes.py](../lwc/shapes.py). Center and scale using weighted moments after capping only the values used to estimate these moments at the 0.5th and 99.5th percentiles. Preserve uncapped observed values in the mortality curves. For the covariance step use the capped standardized readings.
+
+* The missing-input matrix uses residuals from a weighted regression on wave indicators. Age never enters conditional prediction.
+* The grouping matrix additionally removes a natural cubic age trend with six equally spaced knots from 20 to 79. Only training participants learn these trends. The grouping and penalties are applied to the original standardized inputs. The scorer never subtracts the individual’s expected value at their age.
+
+Compute each Pearson correlation on people with both measurements and use Kish effective sample size $n_e=(\sum w)^2/\sum w^2$. Separate available cells can give an indefinite matrix. The [completion procedure](../lwc/reconstruct.py) uses repeated weighted gradient steps with projection onto the positive semidefinite cone. Correlations with data receive weight $n_e/(n_e+100)$. First use zero with weight 0.04 for unavailable cells. For absent pair $(i,j)$ and common observed neighbors $B$, form a regularized target
+
+```math
+\widehat r_{ij}=r_{iB}(R_{BB}+0.10I)^{-1}r_{Bj}.
+```
+
+Here $R$ comes from the preliminary projection. Clip the target to ±0.995 and repeat projection with target weight 0.20. If no common neighbors exist, the target is zero. At each finalization floor eigenvalues at 0.003 and renormalize the diagonal. This finite numerical scheme can slightly move measured correlations. It assumes shared measurements capture the residual association. A correlation never observed together cannot be uniquely inferred.
+
+The men’s and women’s [hidden-edge](../results/hidden-men.json) [diagnostics](../results/hidden-women.json) hold out known entries in five random partitions and in pairs of domains. They compare completion against a simple positive-semidefinite projection and a zero target. These tests share participants across different edges.
+
+## 2 · Use multiple factor analysis to control redundancy
+
+Cluster on $1-|r|$ by complete linkage. Cut at $1-\sqrt{1/2}$. Every pair in a group must therefore share at least half its squared linear association. Scale columns within group $g$ by $d_g=1/\sqrt{\lambda_{\max}(R_g)}$, the multiple factor analysis (MFA) normalization for standardized columns. Let $D$ contain these multipliers. Diagonalize $DRD=V\Lambda V^\top$ using the age-adjusted matrix, then let $A=DV$.
+
+We use **all** MFA directions to shape the coefficient penalty. The penalization and sparse search are project-specific adaptations. A five-component score could still require dozens of measurements. [Men’s matrix and groups](../results/factors-men.json) · [Women’s matrix and groups](../results/factors-women.json)
+
+## 3 · Estimate a separate mortality curve per term
+
+Fit a natural cubic spline on standardized transformed values. Default knots are the weighted 5th, 25th, 50th, 75th and 95th percentiles. Expand tight extremes to the 1st and 99th percentiles if needed. Skip interior knots within 0.15 standardized units of the previous or upper knot. Use a midpoint when no interior knot remains. The interior knot closest to zero is the reference, fixed to zero. This only sets the origin.
+
+The outer derivative in the direction away from the data must be nonnegative. Continue from boundary $b$ with its height plus $a_b\tanh|z-b|$, where $a_b\geq0$. This preserves slope and second derivative at the join. It permits a plateau or increasing contribution in either tail. It prevents a lower score for ever more extreme tail values. Inside the central range reversals are possible. The public function refuses values beyond the training minimum or maximum for that term.
+
+For an absent value in a study record estimate a conditional standard-normal mean and variance with $O$ the available predictors. Use the wave-adjusted correlation matrix $R$.
+
+```math
+\begin{aligned}
+\mu_j &= R_{jO}(R_{OO}+0.05I)^{-1}z_O\\
+\sigma_j^2 &= 1-R_{jO}(R_{OO}+0.05I)^{-1}R_{Oj}.
+\end{aligned}
+```
+
+When no predictor is available use zero and one. Exclude people missing the entire candidate set from prediction. Integrate **the curve** against this distribution with 13-point Gauss–Hermite quadrature. Observed values are used directly. There is no mortality or age input in this transformation. The public scorer accepts only complete profiles.
+
+## 4 · Optimize learning on comparable survival pairs
+
+For normalized pair weight $p_{ij}$ with $i$ dying earlier, and expected basis rows $H_i$, solve
+
+```math
+\min_{\beta}\ \sum_{ij}p_{ij}\log(1+\exp[-(H_i-H_j)\beta])
++\frac{1}{2}\beta^\top\left[\alpha(M+\rho K)+\frac{U}{4}\right]\beta .
+```
+
+This smooth loss approximates the ordering objective. The actual age-matched C-index chooses tuning settings. [The solver](../lwc/fit.py) uses L-BFGS-B with analytic gradients and the two slope bounds per curve.
+
+* $K$ integrates the squared second derivative over each central interval, normalized by the total central span and $d_g^2$.
+* $M$ shrinks low-variance MFA directions. For each basis vector let $L_j$ be its weighted linear projection onto the standardized capped reading. With $L$ formed by placing each $L_j$ on its own row and columns, the linear term is $L^\top A^{-\top}\operatorname{diag}(1+0.5/(\lambda+0.2))A^{-1}L$. Add the per-term residual basis covariance plus $0.01I$, divided by $d_g^2$.
+* $U$ is a block-diagonal approximation to the conditional covariance of the missing basis values, weighted by each person's mass at either end of a pair. The logistic loss has second derivative bounded by 1/4. This motivates a penalty on uncertain scores. It ignores cross-term conditional covariances, so it is not a guaranteed joint upper bound. Refit with $U=0$ as a sensitivity check.
+
+## 5 · Find a small set of readings
+
+Use five deterministic training/validation folds of development participants, conditional on the single-marker screen. Each training fold fits all scales, matrices, groups, knots and coefficients from its own data. Use 35 combinations of amplitude and roughness penalties. Tune by the pair-weighted average of within-fold C. The grid was expanded when initial development fits reached its edge. See the [tuning table](../results/tuning.json).
+
+For each candidate input set, approximate the full fitted score on matched differences through a regularized projection. Start with each term's ingredients and all pairs of singleton ingredients. Keep ten promising sets at each budget, try up to three rounds of swaps and retain the previous best as a competitor. Include every model term the chosen ingredients can support. Refit each chosen subset with the constrained survival loss. This is a heuristic search. No global minimum is established.
+
+Choose the first budget at which $(C_k-0.50)/(C_{\rm full}-0.50)$ reaches 0.95 in development. Re-estimate the panel at that budget on all development participants. Fold menus can differ from the final menu. The same development pool provided the discovery screen, tuning and budget choice, so those estimates are optimistic. The holdout sets were unavailable to these operations. [Decision history](model-decisions.md) · [Every budget](performance.md)
+
+The separate common-measurement analysis trains on complete records with a smaller fixed set of candidates. It selects against its own full panel. Linear comparators use the same selected terms, with separately tuned penalties on raw and transformed scales.
+
+[Next, reproduce and check the held-out results](reproduce.md)

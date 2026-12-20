@@ -102,6 +102,7 @@ def run(offline=False, workers=2, exact=False):
         "lock",
         "audit",
         "supplement",
+        "grip",
     ):
         args = [sys.executable, "-u", "-m", "lwc." + step]
         if step in ("age", "train", "controls"):

@@ -1,43 +1,38 @@
-# Longevity World Clock
+# Longevity World Clock (LWC)
 
-[![Checks](https://github.com/nopara73/LongevityWorldClock/actions/workflows/checks.yml/badge.svg)](https://github.com/nopara73/LongevityWorldClock/actions/workflows/checks.yml)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+Status: Seeking Feedback · [Download Paper (PDF, v2026-12-20.3)](https://github.com/nopara73/LongevityWorldClock/releases/download/v2026-12-20.3/Longevity-World-Clock.pdf)
 
-Can we estimate biological age in years without asking someone how old they are?
+People of the same age face different mortality risks, and we want to know how much of that difference a practical set of measurements can reveal.
 
-We use chronological age to study how measurements change over a lifetime and to compare mortality among people the same age. The score a person receives must depend only on their measurements and the sex-specific formula.
+## [Men · 15 inputs](docs/men.md) · no fully measured holdout cases
 
-## Candidate panels
-
-The first step is figuring out how few measurements we need. These candidates come from an exploratory analysis of NHANES III and the 1999–2018 surveys.
-
-| Panel | Distinct readings | Formula terms |
-| --- | ---: | ---: |
-| Men | 7 | 7 |
-| Men, requiring waist and height | 7 | 11 |
-| Women | 12 | 15 |
-
-Waist and height give us waist-to-height ratio. The same two readings also give us body roundness index. Height carries no separate weight in the score.
-
-**The clock is still in development.** No participant had a complete set of readings for these candidate panels. We estimated missing values from other measurements during the exploratory analysis. We still need to test the panels in people with all readings available and calibrate the predictions to age in years.
-
-## Inspect the measurements
-
-The [panel definitions](research/panels.json) list every term and the readings needed to calculate it. The commands below use Python 3.11 or newer with no external dependencies.
-
-```sh
-python research/panels.py
-python research/panels.py men
-python research/panels.py men-waist
-python research/panels.py women
-python -m unittest discover -s tests -v
+```math
+\begin{aligned}
+S_{\mathrm{men}} = &\; f_{1}(\mathrm{SBP}) + f_{2}(\mathrm{Waist}) + f_{3}(\mathrm{Grip}) \\
+&+ f_{4}(\mathrm{SRI}) + f_{5}(\mathrm{FEV_1}) + f_{6}(\mathrm{PEF}) \\
+&+ f_{7}(\mathrm{HbA1c}) + f_{8}(\mathrm{RDW}) + f_{9}(\mathrm{CysC}) \\
+&+ f_{10}(\mathrm{UACR}) + f_{11}(\mathrm{Alb}) + f_{12}(\mathrm{CRP}) \\
+&+ f_{13}(\mathrm{CAL}) + f_{14}(\mathrm{Grip/Mass}) + f_{15}(\mathrm{WWI})
+\end{aligned}
 ```
 
-The inspector lists inputs. It does not compute a personal age or mortality risk. Keep participant records in the ignored `data/` directory. This repository contains no individual health records.
+## [Women · 9 inputs](docs/women.md) · 764 fully measured in the holdout
 
-## How we'll evaluate the clock
+```math
+\begin{aligned}
+S_{\mathrm{women}} = &\; g_{1}(\mathrm{Waist}) + g_{2}(\mathrm{PEF}) + g_{3}(\mathrm{FPG}) \\
+&+ g_{4}(\mathrm{RDW}) + g_{5}(\mathrm{UACR}) + g_{6}(\mathrm{Alb}) \\
+&+ g_{7}(\mathrm{CAL}) + g_{8}(\mathrm{Waist/Thigh})
+\end{aligned}
+```
 
-- Fit and evaluate men and women separately. Learn age trends and any reconstruction of missing values using training participants only.
-- Compare models on the same held-out people and survival pairs. Match by age at examination and survey wave, then use all available mortality follow-up.
-- Report how much of the full model's improvement over chance each smaller panel retains. Count every measurement used to fill a gap separately from the inputs to the finished formula.
-- Check age calibration separately. A model can rank mortality risk correctly and still give the wrong age in years.
+## Steps to reproduce
+
+1. [Build the biomarker inventory](docs/inventory.md)
+2. [Define and screen measurements](docs/filters.md)
+3. [Apply the access, evidence and actionability rules](docs/access.md)
+4. [Link surveys and inspect age curves](docs/surveys.md)
+5. [Test mortality rankings within age groups](docs/screen.md)
+6. [Group related tests and fit sparse curves](docs/model.md)
+7. [Reproduce the held-out comparisons](docs/reproduce.md)
+8. [Translate scores into years · open question](docs/years.md)

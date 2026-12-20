@@ -1,0 +1,97 @@
+# Women · 9 inputs, 8 curves
+
+764 holdout participants had every measurement. On these people the C-index was **0.630  (0.517, 0.730)**. The interval is a 95% confidence interval. Across the whole internal holdout, estimating missing tests from auxiliary data gave a C-index of **0.645  (0.617, 0.672)**.
+
+A larger score predicts earlier death in a comparable pair. The scale has no units. Compare people only within the same equation. No age in years, probability or treatment target has been established.
+
+```math
+\begin{aligned}
+S_{\mathrm{women}} = &\; g_{1}(\mathrm{Waist}) + g_{2}(\mathrm{PEF}) + g_{3}(\mathrm{FPG}) \\
+&+ g_{4}(\mathrm{RDW}) + g_{5}(\mathrm{UACR}) + g_{6}(\mathrm{Alb}) \\
+&+ g_{7}(\mathrm{CAL}) + g_{8}(\mathrm{Waist/Thigh})
+\end{aligned}
+```
+
+[Download the offline curve explorer](https://github.com/nopara73/LongevityWorldClock/releases/download/v2026-12-20.3/Longevity-World-Clock.html) · [Full-precision functions](../results/formula-primary-women.json) · [Measurement protocols](measurements.md)
+
+## Worked example
+
+Use Python 3.12 at the repository root. This fictional profile scores **−0.0008756**. Supply every field in the listed units. The scorer refuses unknown keys and unsupported term values.
+
+```sh
+python -m lwc.score --sex women --fields
+python -m lwc.score --sex women --input examples/women.json
+```
+
+| JSON field | Measurement | Unit | Example |
+|---|---|---|---:|
+| `albumin` | Serum albumin | g/dL | 4.2 |
+| `attachment` | Mean clinical attachment loss | mm | 1.1 |
+| `fpg` | Fasting plasma glucose | mg/dL | 91 |
+| `pef` | Peak expiratory flow | L/min | 410 |
+| `rdw` | Red cell distribution width, CV | % | 13 |
+| `thigh` | Thigh circumference | cm | 53 |
+| `urine_albumin` | Spot urine albumin | mg/L | 9 |
+| `urine_creatinine` | Spot urine creatinine | mg/dL | 120 |
+| `waist` | Waist circumference | cm | 78 |
+
+## How the curves add up
+
+UACR is 100 × urine albumin in mg/L divided by urine creatinine in mg/dL. Waist and thigh are both measured in cm. Their ratio is unitless.
+
+Each row adds one value to the score. The last column counts the development folds in which that term appeared at the chosen budget.
+
+| Term | Measurement | Unit | Example | Contribution | Folds |
+|---|---|---|---:|---:|---:|
+| g1 | Waist | cm | 78 | −0.027395 | 5/5 |
+| g2 | Peak flow | L/min | 410 | −0.007203 | 5/5 |
+| g3 | Fasting glucose | mg/dL | 91 | −0.007797 | 3/5 |
+| g4 | Red cell width, CV | % | 13 | +0.035032 | 5/5 |
+| g5 | Urine albumin / creatinine | mg/g | 7.5 | +0.010666 | 5/5 |
+| g6 | Serum albumin | g/dL | 4.2 | 0.000000 | 5/5 |
+| g7 | Attachment loss | mm | 1.1 | +0.024862 | 5/5 |
+| g8 | Waist / thigh | ratio | 1.4717 | −0.029040 | 4/5 |
+
+![All women’s component curves](assets/women.svg)
+
+## Numerical definition
+
+For each term, transform the raw input as shown and standardize it with $z=(T(x)-c)/s$. Interpolate the ordinates with a natural cubic spline in $z$. Outside the first or last knot $b$, use the boundary height and the corresponding nonnegative outward slope $a_b$.
+
+```math
+h(z)=h(b)+a_b\tanh\!\left(\lvert z-b\rvert\right)
+```
+
+Stop outside the training range. Values below are rounded for inspection. Use the linked JSON for calculation. Each interval stores four polynomial coefficients in descending powers of distance from the left knot in $z$. The sum has no additional intercept.
+
+| Term | Transform | Center | Scale | Training range | Knot positions in original units |
+|---|---|---:|---:|---|---|
+| g1 | identity | 93.09428 | 16.22588 | 58 to 176.7 | 70.4, 80.7, 91.1, 103.4, 122.9 |
+| g2 | identity | 398.6558 | 90.87427 | 37.56 to 784.32 | 239.88, 343.14, 405.06, 459.66, 538.08 |
+| g3 | ln | 4.57646 | 0.1831163 | 42.4 to 440 | 80, 88, 94, 102, 130 |
+| g4 | ln | 2.557271 | 0.08419225 | 9.7 to 31.8 | 11.6, 12.2, 12.7, 13.4, 15.1 |
+| g5 | ln | 2.110784 | 1.001051 | 0.137599 to 1.73481e+04 | 2.3474, 4.6645, 6.9767, 12.245, 55.942 |
+| g6 | identity | 4.162166 | 0.3445833 | 1.2 to 5.6 | 3.6, 4, 4.2, 4.4, 4.7 |
+| g7 | identity | 0.9927521 | 0.8340691 | 0 to 17 | 0.041667, 0.42857, 0.83333, 1.3125, 2.5833 |
+| g8 | identity | 1.745078 | 0.2134963 | 1.05277 to 3.17241 | 1.4442, 1.5875, 1.7196, 1.8763, 2.134 |
+
+| Term | Ordinates in knot order | Outward slopes (low, high) |
+|---|---|---|
+| g1 | -0.029176, -0.024744, 0, 0.048092, 0.143367 | 0.000000, 0.082843 |
+| g2 | 0.356554, 0.109936, 0, -0.062331, -0.081163 | 0.231650, 0.000000 |
+| g3 | -0.017432, -0.013426, 0, 0.028030, 0.163853 | 0.000000, 0.115750 |
+| g4 | -0.051810, -0.041417, 0, 0.088144, 0.338320 | 0.000000, 0.186187 |
+| g5 | -0.061584, -0.044729, 0, 0.099427, 0.495019 | 0.000000, 0.286792 |
+| g6 | 0.278905, 0.066222, 0, -0.037809, -0.049400 | 0.203775, 0.000000 |
+| g7 | -0.026769, -0.022960, 0, 0.049613, 0.262480 | 0.000000, 0.156712 |
+| g8 | -0.029075, -0.024158, 0, 0.046515, 0.140713 | 0.000000, 0.081254 |
+
+## Alternative with more measured cases
+
+The separate [common panel](../results/formula-common-women.json) uses 9 readings. The score could be evaluated in 6,929 internal holdout participants, with C = 0.612  (0.578, 0.646). These participants differ from those in the full comparison.
+
+```sh
+python -m lwc.score --sex women --family common --input examples/common-women.json
+```
+
+[How training works](model.md) · [All comparisons](performance.md) · [Return to the README](../README.md)

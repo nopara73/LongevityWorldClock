@@ -1,0 +1,306 @@
+"""Render compact GitHub math and the linked numerical specifications."""
+
+import math
+
+from lwc.inputs import FIELDS, compute
+from lwc.score import contribution
+
+from .metadata import FULL, PDF, TOOL, download
+from .study import LABELS, SIDES, fixed, interval, signed, value
+
+STEPS = [
+    ("Build the biomarker inventory", "inventory"),
+    ("Define and screen measurements", "filters"),
+    ("Apply the access, evidence and actionability rules", "access"),
+    ("Link surveys and inspect age curves", "surveys"),
+    ("Test mortality rankings within age groups", "screen"),
+    ("Group related tests and fit sparse curves", "model"),
+    ("Reproduce the held-out comparisons", "reproduce"),
+    ("Translate scores into years · open question", "years"),
+]
+WHY = (
+    "People of the same age face different mortality risks, and we want to know "
+    "how much of that difference a practical set of measurements can reveal."
+)
+
+
+def letter(side):
+    return "f" if side == "men" else "g"
+
+
+def equation(side, form):
+    pieces = []
+    for i, term in enumerate(form["terms"], 1):
+        symbol = LABELS[term["metric"]][0]
+        pieces.append(rf"{letter(side)}_{{{i}}}(\mathrm{{{symbol}}})")
+    rows = []
+    for i in range(0, len(pieces), 3):
+        start = rf"S_{{\mathrm{{{side}}}}} = &\; " if i == 0 else r"&+ "
+        rows.append(start + " + ".join(pieces[i : i + 3]))
+    body = (" " + r"\\" + "\n").join(rows)
+    return "```math\n" + r"\begin{aligned}" + "\n" + body + "\n" + r"\end{aligned}" + "\n```"
+
+
+def readme(info, study):
+    parts = [
+        "# " + FULL,
+        f"Status: Seeking Feedback · [Download Paper (PDF, {info['version']})]({download(info, PDF)})",
+        WHY,
+    ]
+    for side in SIDES:
+        d = study[side]
+        n = d["audit"]["verified"]["complete"]
+        label = f"{side.title()} · {len(d['formula']['fields'])} inputs"
+        evidence = (
+            f"{n:,} fully measured in the holdout" if n else "no fully measured holdout cases"
+        )
+        parts.extend([f"## [{label}](docs/{side}.md) · {evidence}", equation(side, d["formula"])])
+    parts.append("## Steps to reproduce")
+    parts.append(
+        "\n".join(f"{i}. [{title}](docs/{slug}.md)" for i, (title, slug) in enumerate(STEPS, 1))
+    )
+    return "\n\n".join(parts) + "\n"
+
+
+def spec(info, study, side):
+    d = study[side]
+    f = d["formula"]
+    test = d["audit"]
+    n = test["verified"]["complete"]
+    direct = interval(test["measured"]["estimates"].get("small"))
+    intro = (
+        f"{n:,} holdout participants had every measurement. On these people the C-index was "
+        f"**{direct}**. The interval is a 95% confidence interval."
+        if n
+        else "**No participant had every measurement.** Cystatin C and grip strength came "
+        "from different survey cycles. The performance of the complete equation is unknown."
+    )
+    parts = [
+        f"# {side.title()} · {len(f['fields'])} inputs, {len(f['terms'])} curves",
+        f"{intro} Across the whole internal holdout, estimating missing tests from auxiliary data "
+        f"gave a C-index of **{interval(test['all']['estimates']['small'])}**.",
+        "A larger score predicts earlier death in a comparable pair. The scale has no units. "
+        "Compare people only within the same equation. No age in years, probability or "
+        "treatment target has been established.",
+        equation(side, f),
+        f"[Download the offline curve explorer]({download(info, TOOL)}) · "
+        f"[Full-precision functions](../results/formula-primary-{side}.json) · "
+        "[Measurement protocols](measurements.md)",
+        "## Worked example",
+        f"Use Python 3.12 at the repository root. This fictional profile scores "
+        f"**{signed(d['demo']['score'], 7)}**. Supply every field in the listed units. "
+        "The scorer refuses unknown keys and unsupported term values.",
+        f"```sh\npython -m lwc.score --sex {side} --fields\n"
+        f"python -m lwc.score --sex {side} --input examples/{side}.json\n```",
+    ]
+    fields = ["| JSON field | Measurement | Unit | Example |", "|---|---|---|---:|"]
+    for key in f["fields"]:
+        label, unit, _ = FIELDS[key]
+        fields.append(f"| `{key}` | {label} | {unit} | {d['example'][key]} |")
+    parts.extend(
+        [
+            "\n".join(fields),
+            "## How the curves add up",
+            "UACR is 100 × urine albumin in mg/L divided by urine creatinine in mg/dL. "
+            + (
+                "Grip divided by mass uses kgf/kg. WWI is waist in cm divided by the square "
+                "root of body mass in kg. The same reading can enter several curves."
+                if side == "men"
+                else "Waist and thigh are both measured in cm. Their ratio is unitless."
+            ),
+            "Each row adds one value to the score. The last column counts the development "
+            "folds in which that term appeared at the chosen budget.",
+        ]
+    )
+    rows = [
+        "| Term | Measurement | Unit | Example | Contribution | Folds |",
+        "|---|---|---|---:|---:|---:|",
+    ]
+    gridrows = [
+        "| Term | Transform | Center | Scale | Training range | Knot positions in original units |",
+        "|---|---|---:|---:|---|---|",
+    ]
+    curve_table = [
+        "| Term | Ordinates in knot order | Outward slopes (low, high) |",
+        "|---|---|---|",
+    ]
+    counts = {r["metric"]: r["n"] for r in d["path"]["stability"]}
+    for i, t in enumerate(f["terms"], 1):
+        k = t["metric"]
+        term = f"{letter(side)}{i}"
+        lab, unit = LABELS[k][1:]
+        x = compute(k, d["example"], f["sex"])
+        rows.append(
+            f"| {term} | {lab} | {unit} | {value(x, 5)} | {signed(contribution(t, x), 6)} | {counts[k]}/5 |"
+        )
+        u = [t["center"] + t["scale"] * z for z in t["knots"]]
+        knots = ", ".join(value(math.exp(z) if t["log"] else z, 5) for z in u)
+        support = " to ".join(value(z, 6) for z in t["support"])
+        typ = "ln" if t["log"] else "identity"
+        gridrows.append(
+            f"| {term} | {typ} | {value(t['center'], 7)} | {value(t['scale'], 7)} | {support} | {knots} |"
+        )
+        heights = ", ".join(fixed(z, 6) if abs(z) > 5e-7 else "0" for z in t["heights"])
+        slopes = ", ".join(fixed(z, 6) for z in t["outward"])
+        curve_table.append(f"| {term} | {heights} | {slopes} |")
+    parts.extend(
+        [
+            "\n".join(rows),
+            f"![All {side}’s component curves](assets/{side}.svg)",
+            "## Numerical definition",
+            "For each term, transform the raw input as shown and standardize it with "
+            "$z=(T(x)-c)/s$. Interpolate the ordinates with a natural cubic spline in $z$. "
+            "Outside the first or last knot $b$, use the boundary height and the "
+            "corresponding nonnegative outward slope $a_b$.",
+            r"```math" + "\n" + r"h(z)=h(b)+a_b\tanh\!\left(\lvert z-b\rvert\right)" + "\n```",
+            "Stop outside the training range. Values below are rounded for inspection. "
+            "Use the linked JSON for calculation. Each interval stores four polynomial "
+            "coefficients in descending powers of distance from the left knot in $z$. "
+            "The sum has no additional intercept.",
+            "\n".join(gridrows),
+            "\n".join(curve_table),
+            "## Alternative with more measured cases",
+            f"The separate [common panel](../results/formula-common-{side}.json) uses "
+            f"{len(d['common']['panels']['small']['fields'])} readings. "
+            f"The score could be evaluated in {test['common_small']['n']:,} internal "
+            f"holdout participants, with C = {interval(test['common_small']['estimates']['small'])}. "
+            "These participants differ from those in the full comparison.",
+            f"```sh\npython -m lwc.score --sex {side} --family common --input examples/common-{side}.json\n```",
+            "[How training works](model.md) · [All comparisons](performance.md) · [Return to the README](../README.md)",
+        ]
+    )
+    return "\n\n".join(parts) + "\n"
+
+
+def performance(study):
+    parts = [
+        "# Performance at every measurement budget",
+        "All predictions use the frozen sex-specific equations. Each row describes a budget "
+        "in distinct readings. Derived terms sharing a measurement pay for it once. A larger "
+        "budget may reuse an earlier panel. The first 95% crossing in development is bold.",
+        "The five-fold column selected the budget. The internal holdout column uses the same "
+        "people for every budget within sex, estimating absent measurements. The final columns "
+        "restrict each panel to people with all its terms measured. Changes in population make "
+        "the last column unsuitable for choosing a winner. A dash means no comparable pairs.",
+        "These are study estimates. The research calculations also evaluate bounded curves "
+        "on rare readings beyond training support. The public scorer refuses such inputs. "
+        "The supported column counts measured cases inside all training ranges.",
+    ]
+    for side in SIDES:
+        d = study[side]
+        p = d["path"]
+        a = d["audit"]
+        parts.extend(
+            [
+                f"## {side.title()}",
+                f"{a['all']['n']:,} participants · {a['all']['deaths']:,} deaths · "
+                f"{a['all']['pairs']:,} comparable pairs. "
+                f"[Panel definitions and weights](../results/path-primary-{side}.json) · "
+                f"[Matched estimates and paired differences](../results/audit-{side}.json)",
+            ]
+        )
+        rows = [
+            "| Budget | Inputs | Five-fold C | Internal C (95% CI) | Est. terms | Measured | Supported | Deaths | Pairs | Measured C (95% CI) |",
+            "|---:|---:|---:|---|---:|---:|---:|---:|---:|---|",
+        ]
+        menu = ["| Budget | Measurements used by final fit |", "|---:|---|"]
+        for row, v, step in zip(p["curve"], a["budgets"], p["development_path"], strict=True):
+            assert row["budget"] == v["budget"] == step["budget"]
+            b = row["budget"]
+            label = str(b) if b != p["chosen_budget"] else f"**{b}**"
+            full = v["all"]["estimates"]["small"]
+            actual = v["measured"]
+            c = interval(actual["estimates"].get("small"))
+            rows.append(
+                f"| {label} | {v['n_fields']} | {row['c']:.4f} | {interval(full)} | "
+                f"{v['fraction_missing']:.1%} | {actual['n']:,} | {v['n_supported']:,} | "
+                f"{actual['deaths']:,} | {actual['pairs']:,} | {c} |"
+            )
+            menu.append(f"| {label} | " + ", ".join(step["fields"]) + " |")
+        parts.extend(
+            [
+                "\n".join(rows),
+                "<details>\n<summary>Inputs at each budget</summary>\n\n"
+                + "\n".join(menu)
+                + "\n\n</details>",
+            ]
+        )
+    parts.append("[Model details](model.md) · [Reproduce the study](reproduce.md)")
+    return "\n\n".join(parts) + "\n"
+
+
+def vector(side, form):
+    from html import escape
+
+    terms = form["terms"]
+    height = 110 + math.ceil(len(terms) / 2) * 186 + 45
+    accent = "#006d64" if side == "men" else "#764797"
+    out = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="940" height="{height}" viewBox="0 0 940 {height}">',
+        f"<title>Fitted curves for {side}</title>",
+        '<rect width="100%" height="100%" fill="#ffffff"/>',
+        '<g font-family="DejaVu Sans, Arial, sans-serif" fill="#182c34">',
+    ]
+
+    def text(x, y, s, size=15, fill="#172e36", bold=False, align="start"):
+        out.append(
+            f'<text x="{x}" y="{y}" font-size="{size}" font-weight="{700 if bold else 400}" '
+            f'fill="{fill}" text-anchor="{align}">{escape(s)}</text>'
+        )
+
+    text(25, 36, side.title() + "  /  Contributions to the score", 25, accent, True)
+    text(
+        25,
+        65,
+        "Higher means a higher score. Each plot has its own vertical scale. Dots mark fitted knots.",
+        16,
+    )
+    text(
+        25,
+        87,
+        "Horizontal axes are in the printed units. A log label indicates logarithmic spacing.",
+        15,
+        "#425b64",
+    )
+    for j, t in enumerate(terms):
+        from .study import grid
+
+        i = j + 1
+        x, y = 27 + (j % 2) * 464, 110 + j // 2 * 186
+        series = list(grid(t))
+        a, b = series[0][0], series[-1][0]
+        low, high = min(u[2] for u in series), max(u[2] for u in series)
+        diff = max(0.000001, high - low)
+
+        def point(z, h, x=x, y=y, a=a, b=b, high=high, diff=diff):
+            return f"{x + 60 + 341 * (z - a) / (b - a):.2f},{y + 39 + 95 * (high - h) / diff:.2f}"
+
+        text(x, y + 19, letter(side) + str(i) + "   " + LABELS[t["metric"]][1], 17, bold=True)
+        text(
+            x + 415,
+            y + 19,
+            ("log " if t["log"] else "") + LABELS[t["metric"]][2],
+            14,
+            "#526770",
+            align="end",
+        )
+        for u in [low, high]:
+            text(x + 51, y + 44 + 95 * (high - u) / diff, signed(u), 13, "#4c5f66", align="end")
+        out.append(
+            f'<polyline points="{point(a, 0)} {point(b, 0)}" stroke="#adbbbe" stroke-dasharray="5,4" />'
+        )
+        path = " ".join(point(z, h) for z, _, h in series)
+        out.append(f'<polyline points="{path}" fill="none" stroke="{accent}" stroke-width="3"/>')
+        for z, h in zip(t["knots"], t["heights"], strict=True):
+            cx, cy = point(z, h).split(",")
+            out.append(f'<circle cx="{cx}" cy="{cy}" r="3.7" fill="{accent}"/>')
+        for z, u, _ in [series[0], series[len(series) // 2], series[-1]]:
+            text(point(z, 0).split(",")[0], y + 157, value(u, 4), 14, "#425b64", align="middle")
+        out.append(f'<path d="M{x} {y + 171} h422" stroke="#d9e1e2"/>')
+    text(
+        25,
+        height - 20,
+        "Shown to 0.75 scale units beyond the outer knots where supported. See the table for the full range.",
+        15,
+    )
+    return "\n".join([*out, "</g>", "</svg>", ""])

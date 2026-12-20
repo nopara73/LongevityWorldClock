@@ -1,0 +1,68 @@
+{"raw":37,"related":[491,492],"review":"A device's visceral-fat index has no universal unit. Mass and volume require a defined method."}
+{"raw":229,"related":[28],"review":"Arm circumference has a scale in cm. Upper arm circumference entered the analysis."}
+{"raw":283,"related":[239],"review":"Mineral content has a scale in g. The related regional scan exceeds the access benchmark."}
+{"raw":363,"related":[298],"review":"Mineral content has a scale in g. The related regional scan exceeds the access benchmark."}
+{"raw":371,"related":[303],"review":"Mineral content has a scale in g. The related regional scan exceeds the access benchmark."}
+{"raw":387,"related":[313],"review":"Mineral content has a scale in g. The related regional scan exceeds the access benchmark."}
+{"raw":396,"related":[316],"review":"Mineral content has a scale in g. The related regional scan exceeds the access benchmark."}
+{"raw":405,"related":[319],"review":"Mineral content has a scale in g. The related regional scan exceeds the access benchmark."}
+{"raw":463,"related":[],"review":"Thoracic excursion has a scale in cm. It is a distinct procedure, missing from the quantitative mapping."}
+{"raw":479,"related":[],"review":"Occiput-to-wall distance has a scale in cm. Missing from the quantitative mapping."}
+{"raw":510,"related":[],"review":"Recumbent length has a scale in cm. The age coverage here is limited to small children."}
+{"raw":556,"related":[438],"review":"Subscapular thickness is numerical in mm. The related reading is already represented."}
+{"raw":604,"related":[247],"review":"Mineral content has a scale in g. The related regional scan exceeds the access benchmark."}
+{"raw":619,"related":[433],"review":"Mineral content has a scale in g. The related regional scan exceeds the access benchmark."}
+{"raw":631,"related":[474],"review":"Triceps thickness is numerical in mm. The related reading is already represented."}
+{"raw":635,"related":[250],"review":"Mineral content has a scale in g. The related regional scan exceeds the access benchmark."}
+{"raw":657,"related":[489],"review":"Upper arm length is numerical in cm. A related quantitative measurement exists."}
+{"raw":664,"related":[491],"review":"Visceral adipose mass is numerical. The related scan exceeds the access benchmark."}
+{"raw":665,"related":[492],"review":"Visceral adipose volume is numerical. The related scan exceeds the access benchmark."}
+{"raw":668,"related":[256],"review":"Mineral content has a scale in g. The related regional scan exceeds the access benchmark."}
+{"raw":673,"related":[256],"review":"Mineral content has a scale in g. The related regional scan exceeds the access benchmark."}
+{"raw":675,"related":[19],"review":"Measured mass is numerical. The body weight term uses kg."}
+{"raw":676,"related":[19],"review":"Measured mass is numerical. The body weight term uses kg."}
+{"raw":702,"related":[9],"review":"Pulse counted for 30 seconds and doubled is a numerical rate. The study uses this protocol."}
+{"raw":775,"related":[512],"review":"Ankle-brachial index is numeric. Left and right readings differ. The standard protocol failed access."}
+{"raw":897,"related":[9,687],"review":"Pulse is numerical. Keep an individual reading distinct from a visit mean."}
+{"raw":898,"related":[9,687],"review":"Pulse is numerical. Keep an individual reading distinct from a visit mean."}
+{"raw":899,"related":[9,687],"review":"Pulse is numerical. Keep an individual reading distinct from a visit mean."}
+{"raw":902,"related":[9,687],"review":"Pulse is numerical. Keep an individual reading distinct from a visit mean."}
+{"raw":904,"related":[689],"review":"A pulse waveform index requires a defined vascular protocol. Velocity, stiffness and reflection indices are distinct."}
+{"raw":906,"related":[689],"review":"A pulse waveform index requires a defined vascular protocol. Velocity, stiffness and reflection indices are distinct."}
+{"raw":929,"related":[512],"review":"Ankle-brachial index is numeric. Left and right readings differ. The standard protocol failed access."}
+{"raw":1167,"related":[6687],"review":"A fixed recall task has a count. The generic prompt does not name the list or recall interval."}
+{"raw":1194,"related":[],"review":"Rounds completed are countable. A trial count by itself does not specify the accuracy of responses."}
+{"raw":1211,"related":[892],"review":"The entered response array and the number of correct matches are different representations. The count is already studied."}
+{"raw":1217,"related":[489],"review":"Arm length is numerical in cm. An upper arm length and a total length can differ."}
+{"raw":1221,"related":[53],"review":"Quantitative in kg. Sum the maxima for the two hands. This distinct quantity has a paired post-lock analysis in results/grip.json."}
+{"raw":1237,"related":[],"review":"Trial times are numerical. Condition and trial identity matter. The separate trials are absent from the quantitative mapping."}
+{"raw":1238,"related":[],"review":"Trial times are numerical. Condition and trial identity matter. The separate trials are absent from the quantitative mapping."}
+{"raw":1239,"related":[],"review":"Trial times are numerical. Condition and trial identity matter. The separate trials are absent from the quantitative mapping."}
+{"raw":1240,"related":[],"review":"Trial times are numerical. Condition and trial identity matter. The separate trials are absent from the quantitative mapping."}
+{"raw":1241,"related":[],"review":"Trial times are numerical. Condition and trial identity matter. The separate trials are absent from the quantitative mapping."}
+{"raw":1242,"related":[],"review":"Trial times are numerical. Condition and trial identity matter. The separate trials are absent from the quantitative mapping."}
+{"raw":1243,"related":[],"review":"Trial times are numerical. Condition and trial identity matter. The separate trials are absent from the quantitative mapping."}
+{"raw":1244,"related":[],"review":"Trial times are numerical. Condition and trial identity matter. The separate trials are absent from the quantitative mapping."}
+{"raw":1245,"related":[],"review":"Trial times are numerical. Condition and trial identity matter. The separate trials are absent from the quantitative mapping."}
+{"raw":1246,"related":[],"review":"Trial times are numerical. Condition and trial identity matter. The separate trials are absent from the quantitative mapping."}
+{"raw":1264,"related":[6878,6879],"review":"The variability of stride time and of stride length have separate quantitative proxies."}
+{"raw":1378,"related":[1064],"review":"INR is numeric. The related clotting time in seconds requires additional calibration to derive INR."}
+{"raw":1420,"related":[1049],"review":"Nucleated red cells per 100 white cells have a numerical scale, represented in the study."}
+{"raw":1458,"related":[1079],"review":"Segmented neutrophil percentage has a quantitative counterpart."}
+{"raw":1459,"related":[974,1079],"review":"Segmented cell counts are numerical. Absolute neutrophil count and segmented percentage are related but distinct."}
+{"raw":1460,"related":[974,1079],"review":"Segmented cell counts are numerical. Absolute neutrophil count and segmented percentage are related but distinct."}
+{"raw":1461,"related":[974,1079],"review":"Segmented cell counts are numerical. Absolute neutrophil count and segmented percentage are related but distinct."}
+{"raw":1482,"related":[1113],"review":"The hormone concentration has a quantitative counterpart in the measured panel."}
+{"raw":1507,"related":[1112],"review":"The hormone concentration has a quantitative counterpart in the measured panel."}
+{"raw":1508,"related":[1111],"review":"The hormone concentration has a quantitative counterpart in the measured panel."}
+{"raw":1804,"related":[972],"review":"Lymphocyte count has a quantitative counterpart in the measured panel."}
+{"raw":2565,"related":[82],"review":"Baseline forced vital capacity is numerical. The measured best baseline volume is included."}
+{"raw":2578,"related":[82],"review":"Post-bronchodilator forced vital capacity is numerical and distinct from baseline. Drug administration is an additional protocol."}
+{"raw":2591,"related":[],"review":"Half-second forced volume is numerical. It cannot be substituted for the one-second measure."}
+{"raw":2606,"related":[1594],"review":"Maximal mid-expiratory flow is a rate. A related flow measure is already included."}
+{"raw":2617,"related":[84],"review":"Peak flow has a quantitative counterpart in the measured panel."}
+{"raw":3364,"related":[],"review":"Activity amounts are numerical when defined. Everyday behavior is excluded later."}
+{"raw":3367,"related":[],"review":"Activity amounts are numerical when defined. Everyday behavior is excluded later."}
+{"raw":3368,"related":[],"review":"Activity amounts are numerical when defined. Everyday behavior is excluded later."}
+{"raw":3371,"related":[],"review":"Activity amounts are numerical when defined. Everyday behavior is excluded later."}
+{"raw":3372,"related":[71],"review":"Sleep duration has a defined minute-based counterpart."}

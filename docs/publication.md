@@ -1,0 +1,28 @@
+# Publishing the research preprint
+
+The [workflow](../.github/workflows/paper.yml) tests contributions on pull requests and on pushes to `master`. It publishes on `master` after a successful push or a manual **Paper and equations** run. A pull request can only run the checks. A newer source commit supersedes a queued one. Release jobs are serialized.
+
+## What a release identifies
+
+* The version is `vYYYY-MM-DD.N` in UTC. The first release on 20 December 2026 reserves 1 and 2 and starts at 3. On every other date numbering starts at 1. The [versioner](../paper/metadata.py) takes the next integer after all matching tags, releases and the previous publication record. It never overwrites a tag.
+* The author list comes from GitHub's default-branch contributors and attributed commit authors through the source revision. The latter covers recent contributions while GitHub's list is cached. It includes unique user logins and skips bots and anonymous commits. GitHub attribution records software contributions. It cannot establish agreement with the conclusions, medical responsibility or authorship under a particular journal policy.
+* The publication commit contains the version, date, source commit and authors in `paper/release.json`. The byline, PDF metadata and `CITATION.cff` use the same list. The paper links to the tagged files and gives the pre-publication source commit. The `README.md` and the numerical supplements in `docs/` come from the fitted parameter files.
+* The release includes the vector PDF, an offline HTML curve explorer and `SHA256SUMS`. Download the HTML file and open it locally. It uses the embedded curves with no remote service, age input, automatic substitution or local database. It starts with fictional example readings. Entering personal data is unnecessary.
+* Publication checks the study lock. It **does not retrain** models or contact data providers. For a change to the science, first [rebuild the study](reproduce.md), update all claims and tests, then review the numerical differences and render every page. The prose and interpretation are edited by people or with assistance. Changing a coefficient cannot safely rewrite a scientific conclusion.
+
+## Rebuild a tagged release
+
+Use Python 3.12 in a clean checkout of the release tag. To generate the paper and the explorer from the frozen aggregates, run
+
+```sh
+python -m pip install --require-hashes -r requirements/paper.txt
+python -m paper.build
+```
+
+This checks the generated source files for drift, verifies the fitted-parameter lock, embeds fonts from Matplotlib and writes the two artifacts and their checksums to `output/pdf/`. The builder checks headings, source links, author metadata and a rendered image of every page. No survey records, network access or GitHub token are needed after dependency installation. Compare the files in one release to its own checksum list. Platform differences in PDF libraries can affect bytes.
+
+For an unpublished edit use `python -m paper.build --preview`. It writes only to `output/preview/` and cannot allocate a public version. Before the first release, the preview has an unsigned byline. Later previews use the last publication identity for layout, so use the release assets for citation. The [test suite](../tests/test_publication.py) uses Node.js 22 or later and Python to compare the JavaScript calculator with the independent Python scorer. It also rebuilds both examples from the rounded numbers extracted directly from the PDF.
+
+## If publication fails
+
+The job tags the generated commit, publishes the files, downloads them again and checks their hashes before pushing the normal fast-forward update to `master`. The repository token prevents a release commit from triggering another release. Concurrent branch changes stop the final push. A failed run can leave a reserved tag or a release without an updated default branch. Inspect the run and the latest commit, fix the cause and run the workflow on current `master`. Leave existing tags in place and let the next run allocate a new sequence number.

@@ -1,0 +1,1307 @@
+{"raw":37,"archive_row":37,"reason":"cover","note":"An uncalibrated device index is replaced by the existing MRI visceral adipose tissue volume in liters.","label":"Visceral fat estimate"}
+{"raw":70,"archive_row":70,"reason":"drop","note":"The generic fall-risk classification has no single measured numerical definition in this inventory.","label":"Walking steadiness"}
+{"raw":83,"archive_row":83,"reason":"cover","note":"An unversioned composite has no explicit calculation. Sleep duration, latency and efficiency remain as separately measured inputs.","label":"Sleep score"}
+{"raw":84,"archive_row":84,"reason":"cover","note":"An unversioned composite has no explicit calculation. Resting pulse and SDNN remain as separate readouts.","label":"Recovery or readiness score"}
+{"raw":112,"archive_row":112,"reason":"cover","note":"Panel heading. Individual measured cell counts and fractions remain as separate rows.","label":"White blood cell differential"}
+{"raw":145,"archive_row":145,"reason":"cover","note":"Dipstick blood is categorical or semiquantitative. The existing urine red blood cell count measures hematuria quantitatively.","label":"Urine blood"}
+{"raw":146,"archive_row":146,"reason":"drop","note":"This urine-strip entry has an unspecified ordinal readout. Blood beta-hydroxybutyrate remains a separate measured trait.","label":"Urine ketones"}
+{"raw":148,"archive_row":148,"reason":"cover","note":"The existing quantitative total urine protein concentration replaces strip categories.","label":"Urine protein (dipstick)"}
+{"raw":149,"archive_row":149,"reason":"drop","note":"The documented routine assay records a strip category. Serum bilirubin is a distinct measurement.","label":"Urine bilirubin (dipstick)"}
+{"raw":151,"archive_row":151,"reason":"drop","note":"The routine strip gives a positive or negative result.","label":"Urine nitrite"}
+{"raw":152,"archive_row":152,"reason":"cover","note":"Strip categories give way to the existing numerical white blood cell count in urine as a pyuria proxy.","label":"Urine leukocyte esterase"}
+{"raw":164,"archive_row":164,"reason":"cover","note":"The existing logMAR readings report distance visual acuity on an explicit scale.","label":"Visual acuity"}
+{"raw":179,"archive_row":179,"reason":"quantitative scale unconfirmed","archive_label":"AAC Aneterior 8 score","label":"AAC Anterior 8 score"}
+{"raw":180,"archive_row":180,"reason":"quantitative scale unconfirmed","label":"AAC L1 Anterior score"}
+{"raw":181,"archive_row":181,"reason":"quantitative scale unconfirmed","label":"AAC L1 Posterior score"}
+{"raw":182,"archive_row":182,"reason":"quantitative scale unconfirmed","label":"AAC L2 Anterior score"}
+{"raw":183,"archive_row":183,"reason":"quantitative scale unconfirmed","label":"AAC L2 Posterior score"}
+{"raw":184,"archive_row":184,"reason":"quantitative scale unconfirmed","label":"AAC L3 Anterior score"}
+{"raw":185,"archive_row":185,"reason":"quantitative scale unconfirmed","label":"AAC L3 Posterior score"}
+{"raw":186,"archive_row":186,"reason":"quantitative scale unconfirmed","label":"AAC L4 Anterior score"}
+{"raw":187,"archive_row":187,"reason":"quantitative scale unconfirmed","label":"AAC L4 mid score"}
+{"raw":188,"archive_row":188,"reason":"quantitative scale unconfirmed","label":"AAC L4 Posterior score"}
+{"raw":189,"archive_row":189,"reason":"quantitative scale unconfirmed","label":"AAC Posterior 8 score"}
+{"raw":190,"archive_row":190,"reason":"quantitative scale unconfirmed","label":"AAC Total 24 Score"}
+{"raw":191,"archive_row":191,"reason":"quantitative scale unconfirmed","label":"AAC Total 8 Score"}
+{"raw":192,"archive_row":192,"reason":"category or procedure","label":"Abdominal Aortic Calcification Status"}
+{"raw":196,"archive_row":196,"reason":"quantitative scale unconfirmed","label":"Amount of biconcave"}
+{"raw":197,"archive_row":197,"reason":"quantitative scale unconfirmed","label":"Amount of UCSF crush"}
+{"raw":198,"archive_row":198,"reason":"quantitative scale unconfirmed","label":"Amount of wedge"}
+{"raw":229,"archive_row":230,"reason":"quantitative scale unconfirmed","label":"Arm circumference(cm)(2 months and over)"}
+{"raw":255,"archive_row":257,"reason":"category or procedure","label":"BMI Category - Children/Adolescents"}
+{"raw":256,"archive_row":258,"reason":"category or procedure","label":"BMI Category - Children/Youth"}
+{"raw":260,"archive_row":263,"reason":"quantitative scale unconfirmed","label":"Calculated D0 for spine"}
+{"raw":261,"archive_row":264,"reason":"quantitative scale unconfirmed","label":"Calculated DO for femur"}
+{"raw":262,"archive_row":265,"reason":"quantitative scale unconfirmed","label":"Calculated DO for Spine"}
+{"raw":263,"archive_row":266,"reason":"quantitative scale unconfirmed","label":"Calculated K for femur"}
+{"raw":264,"archive_row":267,"reason":"quantitative scale unconfirmed","label":"Calculated K for spine"}
+{"raw":265,"archive_row":268,"reason":"quantitative scale unconfirmed","label":"Capacitance (nF) of the cell membrane from Cole modeling"}
+{"raw":266,"archive_row":269,"reason":"quantitative scale unconfirmed","label":"Characteristic frequency of the equivalent circuit (KHz)"}
+{"raw":283,"archive_row":286,"reason":"quantitative scale unconfirmed","label":"Femoral neck bone mineral content (gm)"}
+{"raw":308,"archive_row":311,"reason":"drop","note":"The Genant scale grades vertebral deformity in ordered categories.","label":"Genant semi-quantitative score"}
+{"raw":309,"archive_row":312,"reason":"category or procedure","label":"Grading of a superior femoral osteophyte"}
+{"raw":310,"archive_row":313,"reason":"category or procedure","label":"Grading of an acetabular osteophyte"}
+{"raw":311,"archive_row":314,"reason":"category or procedure","label":"Grading of an inferior femoral osteophyte"}
+{"raw":312,"archive_row":315,"reason":"category or procedure","label":"Grading of any osteophyte at any site"}
+{"raw":313,"archive_row":316,"reason":"category or procedure","label":"Grading of osteophytes at all three site"}
+{"raw":329,"archive_row":332,"reason":"quantitative scale unconfirmed","label":"Head circumference (cm) (2 mos - 7 yrs)"}
+{"raw":343,"archive_row":346,"reason":"quantitative scale unconfirmed","label":"Heel quantitative ultrasound index (QUI), direct entry"}
+{"raw":344,"archive_row":347,"reason":"quantitative scale unconfirmed","label":"Heel quantitative ultrasound index (QUI), manual entry"}
+{"raw":363,"archive_row":366,"reason":"quantitative scale unconfirmed","label":"Intertrochanter bone mineral content (gm)"}
+{"raw":370,"archive_row":373,"reason":"quantitative scale unconfirmed","label":"L1 Bone Mineral Composition"}
+{"raw":371,"archive_row":374,"reason":"quantitative scale unconfirmed","label":"L1 bone mineral content (gm)"}
+{"raw":374,"archive_row":377,"reason":"codebook category","label":"L1 fracture score"}
+{"raw":382,"archive_row":385,"reason":"quantitative scale unconfirmed","label":"L1 TBS"}
+{"raw":386,"archive_row":389,"reason":"quantitative scale unconfirmed","label":"L2 Bone Mineral Composition"}
+{"raw":387,"archive_row":390,"reason":"quantitative scale unconfirmed","label":"L2 bone mineral content (gm)"}
+{"raw":390,"archive_row":393,"reason":"codebook category","label":"L2 fracture score"}
+{"raw":391,"archive_row":394,"reason":"quantitative scale unconfirmed","label":"L2 TBS"}
+{"raw":395,"archive_row":398,"reason":"quantitative scale unconfirmed","label":"L3 Bone Mineral Composition"}
+{"raw":396,"archive_row":399,"reason":"quantitative scale unconfirmed","label":"L3 bone mineral content (gm)"}
+{"raw":399,"archive_row":402,"reason":"codebook category","label":"L3 fracture score"}
+{"raw":400,"archive_row":403,"reason":"quantitative scale unconfirmed","label":"L3 TBS"}
+{"raw":404,"archive_row":407,"reason":"quantitative scale unconfirmed","label":"L4 Bone Mineral Composition"}
+{"raw":405,"archive_row":408,"reason":"quantitative scale unconfirmed","label":"L4 bone mineral content (gm)"}
+{"raw":408,"archive_row":411,"reason":"codebook category","label":"L4 fracture score"}
+{"raw":409,"archive_row":412,"reason":"quantitative scale unconfirmed","label":"L4 TBS"}
+{"raw":410,"archive_row":413,"reason":"codebook category","label":"Label of the vertebra (T4 to L4)"}
+{"raw":463,"archive_row":466,"reason":"quantitative scale unconfirmed","label":"MEASURED DIFFERENCE IN CHEST CIRCUMFERENCE, INSPIRATION MINUS EXHALATION (IN CM)"}
+{"raw":479,"archive_row":482,"reason":"quantitative scale unconfirmed","label":"OCCIPUT-TO-WALL DISTANCE IN CENTIMETERS"}
+{"raw":480,"archive_row":483,"reason":"category or procedure","label":"Osteophyte grading at any site"}
+{"raw":482,"archive_row":485,"reason":"quantitative scale unconfirmed","label":"Pelvis BMC (bone mineral content)"}
+{"raw":505,"archive_row":508,"reason":"category or procedure","label":"Previous self-reported fracture after age 20"}
+{"raw":507,"archive_row":510,"reason":"category or procedure","label":"Radiographic osteoarthritis grading"}
+{"raw":510,"archive_row":513,"reason":"quantitative scale unconfirmed","label":"Recumbent length (cm) (2 months-3 years)"}
+{"raw":543,"archive_row":546,"reason":"quantitative scale unconfirmed","label":"Self reported height (in) (12-16 years)"}
+{"raw":552,"archive_row":555,"reason":"quantitative scale unconfirmed","label":"Subcutaneous fat area"}
+{"raw":556,"archive_row":559,"reason":"quantitative scale unconfirmed","label":"Subscapular skinfold (mm) (2+ months)"}
+{"raw":568,"archive_row":571,"reason":"codebook category","label":"T10 fracture score"}
+{"raw":569,"archive_row":572,"reason":"codebook category","label":"T11 fracture score"}
+{"raw":570,"archive_row":573,"reason":"codebook category","label":"T12 fracture score"}
+{"raw":571,"archive_row":574,"reason":"codebook category","label":"T4 fracture score"}
+{"raw":572,"archive_row":575,"reason":"codebook category","label":"T5 fracture score"}
+{"raw":573,"archive_row":576,"reason":"codebook category","label":"T6 fracture score"}
+{"raw":574,"archive_row":577,"reason":"codebook category","label":"T7 fracture score"}
+{"raw":575,"archive_row":578,"reason":"codebook category","label":"T8 fracture score"}
+{"raw":576,"archive_row":579,"reason":"codebook category","label":"T9 fracture score"}
+{"raw":577,"archive_row":581,"reason":"quantitative scale unconfirmed","label":"THE DISTANCE IN CM BETWEEN THE TWO INDICATOR MARKS PLACED ON THE LOWER BACK WHEN THE EXAMINEE BENDS FORWARD IN FLEXION MINUS 10 CM (10 CM IS THE BASELINE DISTANCE BETWEEN THE INDICATOR MARKS WHEN THE EXAMINEE STANDS UPRIGHT)"}
+{"raw":583,"archive_row":587,"reason":"quantitative scale unconfirmed","label":"Time delay (ns) from Cole modeling"}
+{"raw":586,"archive_row":590,"reason":"quantitative scale unconfirmed","label":"Total abdominal fat area"}
+{"raw":588,"archive_row":592,"reason":"quantitative scale unconfirmed","label":"Total abdominal fat volume"}
+{"raw":604,"archive_row":608,"reason":"quantitative scale unconfirmed","label":"Total femur bone mineral content (gm)"}
+{"raw":619,"archive_row":623,"reason":"quantitative scale unconfirmed","label":"Total spine bone mineral content (gm)"}
+{"raw":626,"archive_row":630,"reason":"quantitative scale unconfirmed","label":"Trabecular bone score"}
+{"raw":631,"archive_row":635,"reason":"quantitative scale unconfirmed","label":"Triceps skinfold (mm)(2 months and over)"}
+{"raw":635,"archive_row":639,"reason":"quantitative scale unconfirmed","label":"Trochanter bone mineral content (gm)"}
+{"raw":657,"archive_row":666,"reason":"quantitative scale unconfirmed","label":"Upper arm length (cm)(2 months and over)"}
+{"raw":659,"archive_row":668,"reason":"quantitative scale unconfirmed","label":"Value of the exponent alpha from Cole modeling"}
+{"raw":662,"archive_row":671,"reason":"category or procedure","label":"Vertebral fracture status summary"}
+{"raw":663,"archive_row":672,"reason":"quantitative scale unconfirmed","label":"Visceral adipose tissue area"}
+{"raw":664,"archive_row":673,"reason":"quantitative scale unconfirmed","label":"Visceral adipose tissue mass"}
+{"raw":665,"archive_row":674,"reason":"quantitative scale unconfirmed","label":"Visceral adipose tissue volume"}
+{"raw":668,"archive_row":677,"reason":"quantitative scale unconfirmed","label":"Ward's triangle bone mineral content (gm)"}
+{"raw":673,"archive_row":682,"reason":"quantitative scale unconfirmed","label":"Wards triangle bone mineral content (gm)"}
+{"raw":675,"archive_row":684,"reason":"quantitative scale unconfirmed","label":"Weight (kg) (2 months and over)"}
+{"raw":676,"archive_row":685,"reason":"quantitative scale unconfirmed","label":"Weight (lbs) (2 months and over)"}
+{"raw":683,"archive_row":692,"reason":"quantitative scale unconfirmed","label":"X-coordinate used as center point"}
+{"raw":684,"archive_row":693,"reason":"quantitative scale unconfirmed","label":"Y-coordinate used as center point"}
+{"raw":687,"archive_row":696,"reason":"quantitative scale unconfirmed","label":"Cancer antigen 125 IgG index"}
+{"raw":690,"archive_row":699,"reason":"quantitative scale unconfirmed","label":"Cancer antigen 15.3 IgG index"}
+{"raw":695,"archive_row":704,"reason":"quantitative scale unconfirmed","label":"HE4 IgG index"}
+{"raw":702,"archive_row":711,"reason":"quantitative scale unconfirmed","label":"60 sec HR (30 sec HR * 2)"}
+{"raw":707,"archive_row":722,"reason":"codebook category","label":"Ankle(s) tested"}
+{"raw":714,"archive_row":729,"reason":"codebook category","label":"Arm:"}
+{"raw":715,"archive_row":730,"reason":"codebook category","label":"Arm tested"}
+{"raw":731,"archive_row":747,"reason":"codebook category","label":"Cardiovascular fitness level"}
+{"raw":758,"archive_row":774,"reason":"quantitative scale unconfirmed","label":"ECG, number of stages in a phase"}
+{"raw":765,"archive_row":781,"reason":"quantitative scale unconfirmed","label":"End systolic pressure index during PWA - PVR"}
+{"raw":775,"archive_row":793,"reason":"quantitative scale unconfirmed","label":"Left ABPI"}
+{"raw":882,"archive_row":901,"reason":"quantitative scale unconfirmed","label":"Number of trend entries"}
+{"raw":888,"archive_row":907,"reason":"codebook category","label":"Physical activity readiness (PAR) code"}
+{"raw":889,"archive_row":908,"reason":"quantitative scale unconfirmed","label":"Position of pulse wave notch"}
+{"raw":890,"archive_row":909,"reason":"quantitative scale unconfirmed","label":"Position of the pulse wave peak"}
+{"raw":891,"archive_row":910,"reason":"quantitative scale unconfirmed","label":"Position of the shoulder on the pulse waveform"}
+{"raw":897,"archive_row":916,"reason":"quantitative scale unconfirmed","label":"Pulse - 1st oscillometric reading"}
+{"raw":898,"archive_row":917,"reason":"quantitative scale unconfirmed","label":"Pulse - 2nd oscillometric reading"}
+{"raw":899,"archive_row":918,"reason":"quantitative scale unconfirmed","label":"Pulse - 3rd oscillometric reading"}
+{"raw":902,"archive_row":921,"reason":"quantitative scale unconfirmed","label":"Pulse rate (during blood-pressure measurement)"}
+{"raw":903,"archive_row":922,"reason":"codebook category","label":"Pulse type:"}
+{"raw":904,"archive_row":923,"reason":"quantitative scale unconfirmed","label":"Pulse wave Arterial Stiffness index"}
+{"raw":906,"archive_row":925,"reason":"quantitative scale unconfirmed","label":"Pulse wave reflection index"}
+{"raw":929,"archive_row":948,"reason":"quantitative scale unconfirmed","label":"Right ABPI"}
+{"raw":951,"archive_row":970,"reason":"category or procedure","label":"Stage 1 grade (% incline)"}
+{"raw":953,"archive_row":972,"reason":"quantitative scale unconfirmed","label":"Stage 1 rating of perceived exertion (RPE)"}
+{"raw":957,"archive_row":976,"reason":"category or procedure","label":"Stage 2 grade (% incline)"}
+{"raw":959,"archive_row":978,"reason":"quantitative scale unconfirmed","label":"Stage 2 rating of perceived exertion (RPE)"}
+{"raw":982,"archive_row":1003,"reason":"quantitative scale unconfirmed","label":"Warm-up rating of perceived exertion (RPE)"}
+{"raw":1009,"archive_row":1030,"reason":"quantitative scale unconfirmed","label":"Alpha1"}
+{"raw":1010,"archive_row":1031,"reason":"quantitative scale unconfirmed","label":"Alpha2"}
+{"raw":1014,"archive_row":1035,"reason":"quantitative scale unconfirmed","label":"ARCH-1"}
+{"raw":1015,"archive_row":1036,"reason":"codebook category","label":"Bacterial Vaginosis"}
+{"raw":1017,"archive_row":1038,"reason":"quantitative scale unconfirmed","label":"Beta"}
+{"raw":1027,"archive_row":1048,"reason":"codebook category","label":"Chlamydia Pgp3 ELISA"}
+{"raw":1028,"archive_row":1049,"reason":"codebook category","label":"Chlamydia Pgp3 MBA"}
+{"raw":1029,"archive_row":1050,"reason":"quantitative scale unconfirmed","label":"Chlamydia Ppg3 MBA medium fluorescence intensity"}
+{"raw":1038,"archive_row":1060,"reason":"codebook category","label":"Denotes imprecise k/l (n=2)"}
+{"raw":1039,"archive_row":1061,"reason":"codebook category","label":"Denotes imprecise kappa (n=2)"}
+{"raw":1042,"archive_row":1064,"reason":"quantitative scale unconfirmed","label":"EE2"}
+{"raw":1043,"archive_row":1065,"reason":"codebook category","label":"EMA"}
+{"raw":1048,"archive_row":1070,"reason":"quantitative scale unconfirmed","label":"EV-D68 14-18953 strain (2014 outbreak strain) qualitative seropositivity"}
+{"raw":1049,"archive_row":1071,"reason":"quantitative scale unconfirmed","label":"EV-D68 14-18953 strain (2014 outbreak strain) quantitative titer value"}
+{"raw":1050,"archive_row":1072,"reason":"quantitative scale unconfirmed","label":"EV-D68 18-23087 strain (2018 outbreak strain) qualitative seropositivity"}
+{"raw":1051,"archive_row":1073,"reason":"quantitative scale unconfirmed","label":"EV-D68 18-23087 strain (2018 outbreak strain) quantitative titer value"}
+{"raw":1052,"archive_row":1074,"reason":"quantitative scale unconfirmed","label":"EV-D68 Fermon strain qualitative seropositivity"}
+{"raw":1053,"archive_row":1075,"reason":"quantitative scale unconfirmed","label":"EV-D68 Fermon strain quantitative titer value"}
+{"raw":1062,"archive_row":1084,"reason":"quantitative scale unconfirmed","label":"Free Kappa/Free Lambda Ratio"}
+{"raw":1065,"archive_row":1087,"reason":"quantitative scale unconfirmed","label":"Gamma"}
+{"raw":1069,"archive_row":1092,"reason":"codebook category","label":"Heavy chain MGUS"}
+{"raw":1070,"archive_row":1093,"reason":"quantitative scale unconfirmed","label":"Helicobacter pylori (HP1)"}
+{"raw":1074,"archive_row":1097,"reason":"quantitative scale unconfirmed","label":"HPE1"}
+{"raw":1075,"archive_row":1098,"reason":"quantitative scale unconfirmed","label":"HPE2"}
+{"raw":1076,"archive_row":1099,"reason":"quantitative scale unconfirmed","label":"HPE3"}
+{"raw":1077,"archive_row":1100,"reason":"quantitative scale unconfirmed","label":"HPE4"}
+{"raw":1078,"archive_row":1101,"reason":"quantitative scale unconfirmed","label":"HPE7"}
+{"raw":1080,"archive_row":1103,"reason":"quantitative scale unconfirmed","label":"Human epididymal. secretory protein pM"}
+{"raw":1081,"archive_row":1105,"reason":"codebook category","label":"IF_Result"}
+{"raw":1092,"archive_row":1116,"reason":"quantitative scale unconfirmed","label":"Kappa FLC"}
+{"raw":1094,"archive_row":1119,"reason":"quantitative scale unconfirmed","label":"Lambda FLC"}
+{"raw":1096,"archive_row":1121,"reason":"quantitative scale unconfirmed","label":"Latex class"}
+{"raw":1098,"archive_row":1123,"reason":"codebook category","label":"Light chain MGUS"}
+{"raw":1100,"archive_row":1125,"reason":"category or procedure","label":"Mass spectrometry-based monoclonal gammopathy classification"}
+{"raw":1110,"archive_row":1139,"reason":"quantitative scale unconfirmed","label":"PAN1"}
+{"raw":1111,"archive_row":1140,"reason":"quantitative scale unconfirmed","label":"PAN2"}
+{"raw":1112,"archive_row":1141,"reason":"codebook category","label":"PEL_Impression"}
+{"raw":1117,"archive_row":1146,"reason":"codebook category","label":"PH of Bacterial Vaginosis Specimen"}
+{"raw":1139,"archive_row":1168,"reason":"codebook category","label":"Size of 2nd peak if available"}
+{"raw":1140,"archive_row":1169,"reason":"quantitative scale unconfirmed","label":"Size of peak if available"}
+{"raw":1141,"archive_row":1170,"reason":"quantitative scale unconfirmed","label":"STX2"}
+{"raw":1142,"archive_row":1171,"reason":"quantitative scale unconfirmed","label":"STX3"}
+{"raw":1143,"archive_row":1172,"reason":"quantitative scale unconfirmed","label":"STX4"}
+{"raw":1144,"archive_row":1173,"reason":"quantitative scale unconfirmed","label":"STX5"}
+{"raw":1145,"archive_row":1174,"reason":"quantitative scale unconfirmed","label":"STX6"}
+{"raw":1156,"archive_row":1186,"reason":"codebook category","label":"Trichomonas Vaginalis"}
+{"raw":1167,"archive_row":1197,"reason":"cover","note":"The named CERAD delayed word-recall test already provides a correct-word count.","label":"Delayed recall"}
+{"raw":1187,"archive_row":1218,"reason":"quantitative scale unconfirmed","label":"Number of attempts"}
+{"raw":1194,"archive_row":1225,"reason":"category or procedure","label":"Number of rounds of numeric memory test performed"}
+{"raw":1200,"archive_row":1232,"reason":"quantitative scale unconfirmed","label":"Specific cognitive ability (AS)"}
+{"raw":1211,"archive_row":1244,"reason":"quantitative scale unconfirmed","archive_label":"Values entered","label":"Symbol digit substitution — values entered"}
+{"raw":1213,"archive_row":1247,"reason":"quantitative scale unconfirmed","label":"Vocabulary level"}
+{"raw":1215,"archive_row":1249,"reason":"quantitative scale unconfirmed","archive_label":"Words answer array (pilot)","label":"Word production — words answer array (pilot)"}
+{"raw":1217,"archive_row":1251,"reason":"quantitative scale unconfirmed","label":"Arm length cm"}
+{"raw":1221,"archive_row":1255,"reason":"quantitative scale unconfirmed","label":"Combined grip strength (kg): the sum of the largest reading from each hand"}
+{"raw":1227,"archive_row":1262,"reason":"codebook category","label":"Feet together eyes closed:"}
+{"raw":1228,"archive_row":1263,"reason":"codebook category","label":"Feet together eyes open:"}
+{"raw":1237,"archive_row":1273,"reason":"quantitative scale unconfirmed","label":"MRT cond. 1, trial 1, time"}
+{"raw":1238,"archive_row":1274,"reason":"quantitative scale unconfirmed","label":"MRT cond. 1, trial 2, time"}
+{"raw":1239,"archive_row":1275,"reason":"quantitative scale unconfirmed","label":"MRT cond. 2, trial 1, time"}
+{"raw":1240,"archive_row":1276,"reason":"quantitative scale unconfirmed","label":"MRT cond. 2, trial 2, time"}
+{"raw":1241,"archive_row":1277,"reason":"quantitative scale unconfirmed","label":"MRT cond. 3, trial 1, time"}
+{"raw":1242,"archive_row":1278,"reason":"quantitative scale unconfirmed","label":"MRT cond. 3, trial 2, time"}
+{"raw":1243,"archive_row":1279,"reason":"quantitative scale unconfirmed","label":"MRT cond. 4, trial 1, time"}
+{"raw":1244,"archive_row":1280,"reason":"quantitative scale unconfirmed","label":"MRT cond. 4, trial 2, time"}
+{"raw":1245,"archive_row":1281,"reason":"quantitative scale unconfirmed","label":"MRT cond. 5, trial 1, time"}
+{"raw":1246,"archive_row":1282,"reason":"quantitative scale unconfirmed","label":"MRT cond. 5, trial 2, time"}
+{"raw":1249,"archive_row":1285,"reason":"codebook category","label":"Pain reported on walking:"}
+{"raw":1260,"archive_row":1296,"reason":"quantitative scale unconfirmed","label":"Split-belt gait adaptation rate"}
+{"raw":1261,"archive_row":1297,"reason":"quantitative scale unconfirmed","label":"Split-belt gait aftereffect"}
+{"raw":1264,"archive_row":1300,"reason":"quantitative scale unconfirmed","label":"Stride variability"}
+{"raw":1300,"archive_row":1345,"reason":"category or procedure","label":"Total length of 'food fast', hours"}
+{"raw":1301,"archive_row":1346,"reason":"category or procedure","label":"Total length of 'food fast', minutes"}
+{"raw":1331,"archive_row":1376,"reason":"quantitative scale unconfirmed","label":"CD19"}
+{"raw":1332,"archive_row":1377,"reason":"quantitative scale unconfirmed","label":"CD3"}
+{"raw":1363,"archive_row":1411,"reason":"codebook category","label":"Hemoglobin Variant D"}
+{"raw":1374,"archive_row":1422,"reason":"codebook category","label":"Human Leukocyte Histocompatibility Surface Antigen B-27(HLA-B27)"}
+{"raw":1378,"archive_row":1426,"reason":"quantitative scale unconfirmed","label":"International normalized ratio"}
+{"raw":1420,"archive_row":1468,"reason":"quantitative scale unconfirmed","label":"Nucleated red blood cells (/100 WBC)"}
+{"raw":1456,"archive_row":1504,"reason":"codebook category","label":"Roche LA high positive globin control"}
+{"raw":1457,"archive_row":1505,"reason":"codebook category","label":"Roche LA low positive globin control"}
+{"raw":1458,"archive_row":1506,"reason":"quantitative scale unconfirmed","label":"Segment neutrophil(percent of 100 cells)"}
+{"raw":1459,"archive_row":1507,"reason":"quantitative scale unconfirmed","label":"Segmented neutrophils num (1000 cell/uL)"}
+{"raw":1460,"archive_row":1508,"reason":"quantitative scale unconfirmed","label":"Segmented neutrophils number"}
+{"raw":1461,"archive_row":1509,"reason":"quantitative scale unconfirmed","label":"Segmented neutrophils number (1000 cell/uL)"}
+{"raw":1482,"archive_row":1530,"reason":"quantitative scale unconfirmed","label":"Free triiodothyronine"}
+{"raw":1507,"archive_row":1555,"reason":"quantitative scale unconfirmed","label":"Total T3"}
+{"raw":1508,"archive_row":1556,"reason":"quantitative scale unconfirmed","label":"Total T4"}
+{"raw":1512,"archive_row":1560,"reason":"codebook category","label":"Urine Pregnancy"}
+{"raw":1513,"archive_row":1561,"reason":"quantitative scale unconfirmed","label":"1gG antigen for Herpes Simplex virus-1"}
+{"raw":1514,"archive_row":1562,"reason":"quantitative scale unconfirmed","label":"2mgG unique antigen for Herpes Simplex virus-2"}
+{"raw":1515,"archive_row":1563,"reason":"quantitative scale unconfirmed","label":"Ab con in dup 1 for GII.4 US95/96 ag"}
+{"raw":1516,"archive_row":1564,"reason":"quantitative scale unconfirmed","label":"Ab con in dup 2 for GII.4 US95/96 ag"}
+{"raw":1517,"archive_row":1565,"reason":"quantitative scale unconfirmed","label":"Ab dup 1 for GII.4 Farmington Hills ag"}
+{"raw":1518,"archive_row":1566,"reason":"quantitative scale unconfirmed","label":"Ab dup 2 for GII.4 Farmington Hills ag"}
+{"raw":1519,"archive_row":1567,"reason":"quantitative scale unconfirmed","label":"Ab in dup 1 for GII.4 New Orleans ag"}
+{"raw":1520,"archive_row":1568,"reason":"quantitative scale unconfirmed","label":"Ab in dup 2 for GII.4 New Orleans ag"}
+{"raw":1524,"archive_row":1572,"reason":"quantitative scale unconfirmed","label":"Antibody against wild type polio virus 1"}
+{"raw":1525,"archive_row":1573,"reason":"quantitative scale unconfirmed","label":"Antibody against wild type polio virus 2"}
+{"raw":1526,"archive_row":1574,"reason":"quantitative scale unconfirmed","label":"Antibody against wild type polio virus 3"}
+{"raw":1527,"archive_row":1575,"reason":"quantitative scale unconfirmed","label":"Antibody con. in dup. 1 for GI.1 ag"}
+{"raw":1528,"archive_row":1576,"reason":"quantitative scale unconfirmed","label":"Antibody con. in dup. 1 for GI.4 ag"}
+{"raw":1529,"archive_row":1577,"reason":"quantitative scale unconfirmed","label":"Antibody con. in dup. 1 for GII.3 ag"}
+{"raw":1530,"archive_row":1578,"reason":"quantitative scale unconfirmed","label":"Antibody con. in dup. 2 for GI.1 ag"}
+{"raw":1531,"archive_row":1579,"reason":"quantitative scale unconfirmed","label":"Antibody con. in dup. 2 for GI.4 ag"}
+{"raw":1532,"archive_row":1580,"reason":"quantitative scale unconfirmed","label":"Antibody con. in dup. 2 for GII.3 ag"}
+{"raw":1533,"archive_row":1581,"reason":"quantitative scale unconfirmed","label":"Antibody conc. in dup. 1 for GIV.1 ag"}
+{"raw":1534,"archive_row":1582,"reason":"quantitative scale unconfirmed","label":"Antibody conc. in dup. 2 for GIV.1 ag"}
+{"raw":1535,"archive_row":1584,"reason":"quantitative scale unconfirmed","label":"Antibody test"}
+{"raw":1536,"archive_row":1585,"reason":"codebook category","label":"Antibody to mumps"}
+{"raw":1537,"archive_row":1586,"reason":"codebook category","label":"Antibody to Q fever"}
+{"raw":1539,"archive_row":1588,"reason":"quantitative scale unconfirmed","label":"BK VP1 antigen for Human Polyomavirus BKV"}
+{"raw":1540,"archive_row":1589,"reason":"quantitative scale unconfirmed","label":"BKV seropositivity for Human Polyomavirus BKV"}
+{"raw":1542,"archive_row":1591,"reason":"quantitative scale unconfirmed","label":"C. trachomatis Definition I seropositivity for Chlamydia trachomatis"}
+{"raw":1543,"archive_row":1592,"reason":"quantitative scale unconfirmed","label":"C. trachomatis Definition II seropositivity for Chlamydia trachomatis"}
+{"raw":1544,"archive_row":1593,"reason":"quantitative scale unconfirmed","label":"CagA antigen for Helicobacter pylori"}
+{"raw":1546,"archive_row":1595,"reason":"quantitative scale unconfirmed","label":"Catalase antigen for Helicobacter pylori"}
+{"raw":1550,"archive_row":1599,"reason":"quantitative scale unconfirmed","label":"CMV seropositivity for Human Cytomegalovirus"}
+{"raw":1551,"archive_row":1600,"reason":"codebook category","label":"CMV specific IgG results"}
+{"raw":1552,"archive_row":1601,"reason":"codebook category","label":"Cobas HPV Swab High Risk"}
+{"raw":1555,"archive_row":1604,"reason":"quantitative scale unconfirmed","label":"Core antigen for Hepatitis C Virus"}
+{"raw":1556,"archive_row":1605,"reason":"codebook category","label":"Cryptosporidium (17kDA)"}
+{"raw":1557,"archive_row":1606,"reason":"codebook category","label":"Cryptosporidium (27kDA)"}
+{"raw":1558,"archive_row":1607,"reason":"codebook category","label":"Cytomegalovirus (CMV) IgG"}
+{"raw":1559,"archive_row":1608,"reason":"codebook category","label":"Cytomegalovirus (CMV) IgG avidity"}
+{"raw":1560,"archive_row":1609,"reason":"codebook category","label":"Cytomegalovirus (CMV) IgM"}
+{"raw":1561,"archive_row":1610,"reason":"codebook category","label":"Cytomegalovirus (IgG)"}
+{"raw":1562,"archive_row":1611,"reason":"codebook category","label":"Cytomegalovirus IgG Antibody Interpretation"}
+{"raw":1563,"archive_row":1612,"reason":"quantitative scale unconfirmed","label":"Cytomegalovirus IgG Antibody ISR Value"}
+{"raw":1564,"archive_row":1613,"reason":"codebook category","label":"Cytomegalovirus IgG Avidity"}
+{"raw":1565,"archive_row":1614,"reason":"codebook category","label":"Cytomegalovirus IgM"}
+{"raw":1566,"archive_row":1615,"reason":"quantitative scale unconfirmed","label":"Cytoplasm cytofilament positive"}
+{"raw":1567,"archive_row":1616,"reason":"quantitative scale unconfirmed","label":"Cytoplasm cytofilament signal"}
+{"raw":1568,"archive_row":1617,"reason":"quantitative scale unconfirmed","label":"Cytoplasm golgi complex positive"}
+{"raw":1569,"archive_row":1618,"reason":"quantitative scale unconfirmed","label":"Cytoplasm golgi complex signal"}
+{"raw":1570,"archive_row":1619,"reason":"quantitative scale unconfirmed","label":"Cytoplasm GW body positive"}
+{"raw":1571,"archive_row":1620,"reason":"quantitative scale unconfirmed","label":"Cytoplasm GW body signal"}
+{"raw":1572,"archive_row":1621,"reason":"quantitative scale unconfirmed","label":"Cytoplasm homogeneous positive"}
+{"raw":1573,"archive_row":1622,"reason":"quantitative scale unconfirmed","label":"Cytoplasm homogeneous signal"}
+{"raw":1574,"archive_row":1623,"reason":"quantitative scale unconfirmed","label":"Cytoplasm mitochondria-like positive"}
+{"raw":1575,"archive_row":1624,"reason":"quantitative scale unconfirmed","label":"Cytoplasm mitochondria-like signal"}
+{"raw":1576,"archive_row":1625,"reason":"quantitative scale unconfirmed","label":"Cytoplasm rods/rings positive"}
+{"raw":1577,"archive_row":1626,"reason":"quantitative scale unconfirmed","label":"Cytoplasm rods/rings signal"}
+{"raw":1578,"archive_row":1627,"reason":"quantitative scale unconfirmed","label":"Cytoplasm speckled positive"}
+{"raw":1579,"archive_row":1628,"reason":"quantitative scale unconfirmed","label":"Cytoplasm speckled signal"}
+{"raw":1580,"archive_row":1630,"reason":"codebook category","label":"Dense fine speckled"}
+{"raw":1581,"archive_row":1631,"reason":"quantitative scale unconfirmed","label":"Dense fine speckled EIS unit"}
+{"raw":1582,"archive_row":1632,"reason":"quantitative scale unconfirmed","label":"Dense fine speckled signal"}
+{"raw":1583,"archive_row":1633,"reason":"codebook category","label":"Detection of anti-C. trachomatis (CT) IgG1 by mixed peptide ELISA"}
+{"raw":1584,"archive_row":1634,"reason":"codebook category","label":"Detection of anti-C. trachomatis (CT) IgG3 by mixed peptide ELISA"}
+{"raw":1585,"archive_row":1635,"reason":"codebook category","label":"Detection of anti-C. trachomatis (CT) pan-IgG (IgG1, IgG2, IgG3, IgG4) by mixed peptide ELISA"}
+{"raw":1586,"archive_row":1636,"reason":"quantitative scale unconfirmed","label":"Digene HPV Swab High Risk RLU/CB"}
+{"raw":1587,"archive_row":1637,"reason":"quantitative scale unconfirmed","label":"Digene HPV Swab Low Risk RLU/CB"}
+{"raw":1588,"archive_row":1638,"reason":"quantitative scale unconfirmed","label":"E6 antigen for Human Papillomavirus type-16"}
+{"raw":1589,"archive_row":1639,"reason":"quantitative scale unconfirmed","label":"E7 antigen for Human Papillomavirus type-16"}
+{"raw":1590,"archive_row":1640,"reason":"quantitative scale unconfirmed","label":"EA-D antigen for Epstein-Barr Virus"}
+{"raw":1591,"archive_row":1641,"reason":"quantitative scale unconfirmed","label":"EBNA-1 antigen for Epstein-Barr Virus"}
+{"raw":1592,"archive_row":1642,"reason":"quantitative scale unconfirmed","label":"EBV seropositivity for Epstein-Barr Virus"}
+{"raw":1593,"archive_row":1643,"reason":"codebook category","label":"EBV Viral Capsid Antigen IgG Antibody Interpretation"}
+{"raw":1594,"archive_row":1644,"reason":"quantitative scale unconfirmed","label":"EBV Viral Capsid Antigen IgG Antibody ISR Value"}
+{"raw":1595,"archive_row":1645,"reason":"category or procedure","label":"ELISA result interpretation"}
+{"raw":1596,"archive_row":1646,"reason":"codebook category","label":"Endomyseal antibody (IgA EMA)"}
+{"raw":1597,"archive_row":1647,"reason":"codebook category","label":"Epstein Barr Virus"}
+{"raw":1598,"archive_row":1648,"reason":"quantitative scale unconfirmed","label":"Epstein Barr Virus index"}
+{"raw":1599,"archive_row":1649,"reason":"quantitative scale unconfirmed","label":"GE / gI antigen for Varicella Zoster Virus"}
+{"raw":1604,"archive_row":1654,"reason":"quantitative scale unconfirmed","label":"GroEL antigen for Helicobacter pylori"}
+{"raw":1605,"archive_row":1655,"reason":"quantitative scale unconfirmed","label":"H. pylori Definition I seropositivity for Helicobacter pylori"}
+{"raw":1606,"archive_row":1656,"reason":"quantitative scale unconfirmed","label":"H. pylori Definition II seropositivity for Helicobacter pylori"}
+{"raw":1607,"archive_row":1657,"reason":"quantitative scale unconfirmed","label":"HBc antigen for Hepatitis B Virus"}
+{"raw":1608,"archive_row":1658,"reason":"quantitative scale unconfirmed","label":"HBe antigen for Hepatitis B Virus"}
+{"raw":1609,"archive_row":1659,"reason":"quantitative scale unconfirmed","label":"HBV seropositivity for Hepatitis B Virus"}
+{"raw":1610,"archive_row":1660,"reason":"quantitative scale unconfirmed","label":"HCV seropositivity for Hepatitis C Virus"}
+{"raw":1611,"archive_row":1661,"reason":"quantitative scale unconfirmed","label":"Helicobacter pylori (ISR)"}
+{"raw":1612,"archive_row":1662,"reason":"codebook category","label":"Hepatitis A Antibody"}
+{"raw":1613,"archive_row":1663,"reason":"codebook category","label":"Hepatitis A Antibody (Anti-HAV)"}
+{"raw":1614,"archive_row":1664,"reason":"codebook category","label":"Hepatitis B core antibody"}
+{"raw":1615,"archive_row":1665,"reason":"codebook category","label":"Hepatitis B Surface Antibody"}
+{"raw":1616,"archive_row":1666,"reason":"codebook category","label":"Hepatitis B surface antibody (anti-HBs)"}
+{"raw":1617,"archive_row":1667,"reason":"codebook category","label":"Hepatitis B surface antigen"}
+{"raw":1618,"archive_row":1668,"reason":"codebook category","label":"Hepatitis C antibody (confirmed)"}
+{"raw":1619,"archive_row":1669,"reason":"codebook category","label":"Hepatitis C genotype"}
+{"raw":1620,"archive_row":1670,"reason":"codebook category","label":"Hepatitis C RNA"}
+{"raw":1621,"archive_row":1671,"reason":"codebook category","label":"Hepatitis C RNA (HCV-RNA)"}
+{"raw":1623,"archive_row":1673,"reason":"codebook category","label":"Hepatitis D (anti-HDV)"}
+{"raw":1624,"archive_row":1674,"reason":"codebook category","label":"Hepatitis D antibody (anti-HDV)"}
+{"raw":1625,"archive_row":1675,"reason":"codebook category","label":"Hepatitis D antibody (anti-HDV) retesting"}
+{"raw":1626,"archive_row":1676,"reason":"codebook category","label":"Hepatitis E IgG (anti-HEV)"}
+{"raw":1627,"archive_row":1677,"reason":"codebook category","label":"Hepatitis E IgG antibody (IgG anti-HEV)"}
+{"raw":1628,"archive_row":1678,"reason":"codebook category","label":"Hepatitis E IgM (Anti-HEV)"}
+{"raw":1629,"archive_row":1679,"reason":"codebook category","label":"Hepatitis E IgM antibody (IgM anti-HEV)"}
+{"raw":1630,"archive_row":1680,"reason":"codebook category","label":"Herpes I"}
+{"raw":1631,"archive_row":1681,"reason":"codebook category","label":"Herpes I antibody"}
+{"raw":1632,"archive_row":1682,"reason":"codebook category","label":"Herpes II"}
+{"raw":1633,"archive_row":1683,"reason":"codebook category","label":"Herpes Simplex Virus I"}
+{"raw":1634,"archive_row":1684,"reason":"codebook category","label":"Herpes Simplex Virus II"}
+{"raw":1635,"archive_row":1685,"reason":"codebook category","label":"Herpes Simplex Virus Type 1"}
+{"raw":1636,"archive_row":1686,"reason":"codebook category","label":"Herpes Simplex Virus Type 2"}
+{"raw":1637,"archive_row":1687,"reason":"quantitative scale unconfirmed","label":"HHV-6 overall seropositivity for Human Herpesvirus-6"}
+{"raw":1638,"archive_row":1688,"reason":"quantitative scale unconfirmed","label":"HHV-6A seropositivity for Human Herpesvirus-6"}
+{"raw":1639,"archive_row":1689,"reason":"quantitative scale unconfirmed","label":"HHV-6B seropositivity for Human Herpesvirus-6"}
+{"raw":1640,"archive_row":1690,"reason":"quantitative scale unconfirmed","label":"HHV-7 seropositivity for Human Herpesvirus-7"}
+{"raw":1642,"archive_row":1692,"reason":"codebook category","label":"HIV-1, 2 Combo Test"}
+{"raw":1643,"archive_row":1693,"reason":"codebook category","label":"HIV-1 antibody"}
+{"raw":1644,"archive_row":1694,"reason":"quantitative scale unconfirmed","label":"HIV-1 env antigen for Human Immunodeficiency Virus"}
+{"raw":1645,"archive_row":1695,"reason":"quantitative scale unconfirmed","label":"HIV-1 gag antigen for Human Immunodeficiency Virus"}
+{"raw":1646,"archive_row":1696,"reason":"quantitative scale unconfirmed","label":"HIV-1 seropositivity for Human Immunodeficiency Virus"}
+{"raw":1648,"archive_row":1698,"reason":"codebook category","label":"HIV-2 antibody"}
+{"raw":1649,"archive_row":1699,"reason":"codebook category","label":"HIV antibody test"}
+{"raw":1650,"archive_row":1700,"reason":"codebook category","label":"HIV Confirmatory Test"}
+{"raw":1651,"archive_row":1701,"reason":"codebook category","label":"HIV Result (western blot)"}
+{"raw":1652,"archive_row":1702,"reason":"codebook category","label":"HPV 06"}
+{"raw":1653,"archive_row":1703,"reason":"quantitative scale unconfirmed","label":"HPV 06 (Merck competitive Luminex assay)"}
+{"raw":1655,"archive_row":1705,"reason":"quantitative scale unconfirmed","label":"HPV 11 (Merck competitive Luminex assay)"}
+{"raw":1656,"archive_row":1706,"reason":"quantitative scale unconfirmed","label":"HPV 11 (Quantitative)"}
+{"raw":1658,"archive_row":1708,"reason":"quantitative scale unconfirmed","label":"HPV 16 Definition I seropositivity for Human Papillomavirus type-16"}
+{"raw":1659,"archive_row":1709,"reason":"quantitative scale unconfirmed","label":"HPV 16 Definition II seropositivity for Human Papillomavirus type-16"}
+{"raw":1660,"archive_row":1710,"reason":"quantitative scale unconfirmed","label":"HPV 16 (Merck competitive Luminex assay)"}
+{"raw":1661,"archive_row":1711,"reason":"quantitative scale unconfirmed","label":"HPV 16 (Quantitative)"}
+{"raw":1663,"archive_row":1713,"reason":"quantitative scale unconfirmed","label":"HPV 18 (Merck competitive Luminex assay)"}
+{"raw":1664,"archive_row":1714,"reason":"quantitative scale unconfirmed","label":"HPV 18 (Quantitative)"}
+{"raw":1665,"archive_row":1715,"reason":"quantitative scale unconfirmed","label":"HPV 18 seropositivity for Human Papillomavirus type-18"}
+{"raw":1667,"archive_row":1717,"reason":"quantitative scale unconfirmed","label":"HPV 31 (Quantitative)"}
+{"raw":1669,"archive_row":1719,"reason":"quantitative scale unconfirmed","label":"HPV 33 (Quantitative)"}
+{"raw":1671,"archive_row":1721,"reason":"quantitative scale unconfirmed","label":"HPV 45 (Quantitative)"}
+{"raw":1673,"archive_row":1723,"reason":"quantitative scale unconfirmed","label":"HPV 52 (Quantitative)"}
+{"raw":1675,"archive_row":1725,"reason":"quantitative scale unconfirmed","label":"HPV 58 (Quantitative)"}
+{"raw":1677,"archive_row":1727,"reason":"quantitative scale unconfirmed","label":"HPV 6 (Quantitative)"}
+{"raw":1678,"archive_row":1728,"reason":"codebook category","label":"HPV CP 6108"}
+{"raw":1679,"archive_row":1729,"reason":"codebook category","label":"HPV High Globulin Band"}
+{"raw":1680,"archive_row":1730,"reason":"codebook category","label":"HPV Low Globulin Band"}
+{"raw":1681,"archive_row":1731,"reason":"codebook category","label":"HPV summary variable"}
+{"raw":1682,"archive_row":1732,"reason":"codebook category","label":"HPV type 06"}
+{"raw":1683,"archive_row":1733,"reason":"codebook category","label":"HPV type 11"}
+{"raw":1684,"archive_row":1734,"reason":"codebook category","label":"HPV type 16"}
+{"raw":1685,"archive_row":1735,"reason":"codebook category","label":"HPV type 18"}
+{"raw":1686,"archive_row":1736,"reason":"codebook category","label":"HPV type 26"}
+{"raw":1687,"archive_row":1737,"reason":"codebook category","label":"HPV type 31"}
+{"raw":1688,"archive_row":1738,"reason":"codebook category","label":"HPV type 33"}
+{"raw":1689,"archive_row":1739,"reason":"codebook category","label":"HPV type 35"}
+{"raw":1690,"archive_row":1740,"reason":"codebook category","label":"HPV type 39"}
+{"raw":1691,"archive_row":1741,"reason":"codebook category","label":"HPV type 40"}
+{"raw":1692,"archive_row":1742,"reason":"codebook category","label":"HPV type 42"}
+{"raw":1693,"archive_row":1743,"reason":"codebook category","label":"HPV type 45"}
+{"raw":1694,"archive_row":1744,"reason":"codebook category","label":"HPV type 51"}
+{"raw":1695,"archive_row":1745,"reason":"codebook category","label":"HPV type 52"}
+{"raw":1696,"archive_row":1746,"reason":"codebook category","label":"HPV type 53"}
+{"raw":1697,"archive_row":1747,"reason":"codebook category","label":"HPV type 54"}
+{"raw":1698,"archive_row":1748,"reason":"codebook category","label":"HPV type 55"}
+{"raw":1699,"archive_row":1749,"reason":"codebook category","label":"HPV type 56"}
+{"raw":1700,"archive_row":1750,"reason":"codebook category","label":"HPV type 58"}
+{"raw":1701,"archive_row":1751,"reason":"codebook category","label":"HPV type 59"}
+{"raw":1702,"archive_row":1752,"reason":"codebook category","label":"HPV type 6"}
+{"raw":1703,"archive_row":1753,"reason":"codebook category","label":"HPV type 61"}
+{"raw":1704,"archive_row":1754,"reason":"codebook category","label":"HPV type 62"}
+{"raw":1705,"archive_row":1755,"reason":"codebook category","label":"HPV type 64"}
+{"raw":1706,"archive_row":1756,"reason":"codebook category","label":"HPV type 66"}
+{"raw":1707,"archive_row":1757,"reason":"codebook category","label":"HPV type 67"}
+{"raw":1708,"archive_row":1758,"reason":"codebook category","label":"HPV type 68"}
+{"raw":1709,"archive_row":1759,"reason":"codebook category","label":"HPV type 69"}
+{"raw":1710,"archive_row":1760,"reason":"codebook category","label":"HPV type 70"}
+{"raw":1711,"archive_row":1761,"reason":"codebook category","label":"HPV type 71"}
+{"raw":1712,"archive_row":1762,"reason":"codebook category","label":"HPV type 72"}
+{"raw":1713,"archive_row":1763,"reason":"codebook category","label":"HPV type 73"}
+{"raw":1714,"archive_row":1764,"reason":"codebook category","label":"HPV type 81"}
+{"raw":1715,"archive_row":1765,"reason":"codebook category","label":"HPV type 82"}
+{"raw":1716,"archive_row":1766,"reason":"codebook category","label":"HPV type 83"}
+{"raw":1717,"archive_row":1767,"reason":"codebook category","label":"HPV type 84"}
+{"raw":1718,"archive_row":1768,"reason":"codebook category","label":"HPV type 89"}
+{"raw":1719,"archive_row":1769,"reason":"codebook category","label":"HPV type IS39"}
+{"raw":1720,"archive_row":1770,"reason":"codebook category","label":"HPV11 9-plex coded"}
+{"raw":1721,"archive_row":1771,"reason":"codebook category","label":"HPV16 9-plex coded"}
+{"raw":1722,"archive_row":1772,"reason":"codebook category","label":"HPV18 9-plex coded"}
+{"raw":1723,"archive_row":1773,"reason":"codebook category","label":"HPV31 9-plex coded"}
+{"raw":1724,"archive_row":1774,"reason":"codebook category","label":"HPV33 9-plex coded"}
+{"raw":1725,"archive_row":1775,"reason":"codebook category","label":"HPV45 9-plex coded"}
+{"raw":1726,"archive_row":1776,"reason":"codebook category","label":"HPV52 9-plex coded"}
+{"raw":1727,"archive_row":1777,"reason":"codebook category","label":"HPV58 9-plex coded"}
+{"raw":1728,"archive_row":1778,"reason":"codebook category","label":"HPV6 9-plex coded"}
+{"raw":1729,"archive_row":1779,"reason":"quantitative scale unconfirmed","label":"HSV-1 seropositivity for Herpes Simplex virus-1"}
+{"raw":1730,"archive_row":1780,"reason":"quantitative scale unconfirmed","label":"HSV-2 seropositivity for Herpes Simplex virus-2"}
+{"raw":1731,"archive_row":1781,"reason":"quantitative scale unconfirmed","label":"HTLV-1 env antigen for Human T-Lymphotropic Virus 1"}
+{"raw":1732,"archive_row":1782,"reason":"quantitative scale unconfirmed","label":"HTLV-1 gag antigen for Human T-Lymphotropic Virus 1"}
+{"raw":1733,"archive_row":1783,"reason":"quantitative scale unconfirmed","label":"HTLV-1 seropositivity for Human T-Lymphotropic Virus 1"}
+{"raw":1734,"archive_row":1784,"reason":"quantitative scale unconfirmed","label":"Hybrid Capture high risk (RLU)"}
+{"raw":1735,"archive_row":1785,"reason":"quantitative scale unconfirmed","label":"Hybrid Capture high risk (RLU)result"}
+{"raw":1736,"archive_row":1786,"reason":"quantitative scale unconfirmed","label":"Hybrid Capture low risk (RLU)"}
+{"raw":1737,"archive_row":1787,"reason":"quantitative scale unconfirmed","label":"Hybrid Capture low risk (RLU)result"}
+{"raw":1738,"archive_row":1788,"reason":"quantitative scale unconfirmed","label":"IE1A antigen for Human Herpesvirus-6"}
+{"raw":1739,"archive_row":1789,"reason":"quantitative scale unconfirmed","label":"IE1B antigen for Human Herpesvirus-6"}
+{"raw":1740,"archive_row":1790,"reason":"drop","note":"The inventory entry names a profile without identifying a specific glycan fraction.","label":"IgG glycan composition"}
+{"raw":1745,"archive_row":1795,"reason":"codebook category","label":"Immunoglobulin peak #1 immunoglobulin isotype"}
+{"raw":1747,"archive_row":1797,"reason":"codebook category","label":"Immunoglobulin peak #10 concentration"}
+{"raw":1748,"archive_row":1798,"reason":"codebook category","label":"Immunoglobulin peak #10 immunoglobulin isotype"}
+{"raw":1750,"archive_row":1800,"reason":"codebook category","label":"Immunoglobulin peak #11 concentration"}
+{"raw":1751,"archive_row":1801,"reason":"codebook category","label":"Immunoglobulin peak #11 immunoglobulin isotype"}
+{"raw":1752,"archive_row":1802,"reason":"codebook category","label":"Immunoglobulin peak #11 mass-to-charge ratio"}
+{"raw":1754,"archive_row":1804,"reason":"codebook category","label":"Immunoglobulin peak #2 immunoglobulin isotype"}
+{"raw":1757,"archive_row":1807,"reason":"codebook category","label":"Immunoglobulin peak #3 immunoglobulin isotype"}
+{"raw":1760,"archive_row":1810,"reason":"codebook category","label":"Immunoglobulin peak #4 immunoglobulin isotype"}
+{"raw":1763,"archive_row":1813,"reason":"codebook category","label":"Immunoglobulin peak #5 immunoglobulin isotype"}
+{"raw":1766,"archive_row":1816,"reason":"codebook category","label":"Immunoglobulin peak #6 immunoglobulin isotype"}
+{"raw":1769,"archive_row":1819,"reason":"codebook category","label":"Immunoglobulin peak #7 immunoglobulin isotype"}
+{"raw":1772,"archive_row":1822,"reason":"codebook category","label":"Immunoglobulin peak #8 immunoglobulin isotype"}
+{"raw":1774,"archive_row":1824,"reason":"codebook category","label":"Immunoglobulin peak #9 concentration"}
+{"raw":1775,"archive_row":1825,"reason":"codebook category","label":"Immunoglobulin peak #9 immunoglobulin isotype"}
+{"raw":1777,"archive_row":1827,"reason":"cover","note":"Panel-level name. Numeric IgA, IgG, IgM or IgE quantities remain as individually named assays.","label":"Immunoglobulins"}
+{"raw":1779,"archive_row":1829,"reason":"quantitative scale unconfirmed","label":"Influenza A/Aichi/2/1968 H3N2"}
+{"raw":1780,"archive_row":1830,"reason":"quantitative scale unconfirmed","label":"Influenza A/Anhui/H7N9/1/2013/wild type virus"}
+{"raw":1781,"archive_row":1831,"reason":"quantitative scale unconfirmed","label":"Influenza A/Bangkok/1/1979 H3N2"}
+{"raw":1782,"archive_row":1832,"reason":"quantitative scale unconfirmed","label":"Influenza A/Beijing/3/2/1992 H3N2"}
+{"raw":1783,"archive_row":1833,"reason":"quantitative scale unconfirmed","label":"Influenza A BPL inactivated Anhui/H7N9 2013 wild type virus/Brisbane/59/2007"}
+{"raw":1784,"archive_row":1834,"reason":"quantitative scale unconfirmed","label":"Influenza A/Brisbane/10/2007 H3N2"}
+{"raw":1785,"archive_row":1835,"reason":"quantitative scale unconfirmed","label":"Influenza A/Fujian/4/11/2002 H3N2"}
+{"raw":1786,"archive_row":1836,"reason":"quantitative scale unconfirmed","label":"Influenza A/H3N2 virus HI A/Perth/16/2009 seasonal H3N2 influenza virus"}
+{"raw":1787,"archive_row":1837,"reason":"quantitative scale unconfirmed","label":"Influenza A/Indiana/17/2013 H3N2"}
+{"raw":1788,"archive_row":1838,"reason":"quantitative scale unconfirmed","label":"Influenza A/Indiana/6/ 2013 H3N2"}
+{"raw":1789,"archive_row":1839,"reason":"quantitative scale unconfirmed","label":"Influenza A/ Ohio/12/2012 H32N2"}
+{"raw":1790,"archive_row":1840,"reason":"quantitative scale unconfirmed","label":"Influenza A/Shanghai/11/1987 H3N2"}
+{"raw":1791,"archive_row":1841,"reason":"quantitative scale unconfirmed","label":"Influenza A/Sydney 5/1997 H3N2"}
+{"raw":1792,"archive_row":1842,"reason":"quantitative scale unconfirmed","label":"Influenza A/Victoria/3/1975 H3N2"}
+{"raw":1793,"archive_row":1843,"reason":"quantitative scale unconfirmed","label":"Influenza A/Wuhan/359/1995 H3N2"}
+{"raw":1794,"archive_row":1844,"reason":"quantitative scale unconfirmed","label":"Influenza A9H3N2 virus MN A/Perth 16/2009"}
+{"raw":1795,"archive_row":1845,"reason":"codebook category","label":"Interpretation of detection of anti-M. genitalium (MG) IgG (MG075F1) antibodies by Western blot"}
+{"raw":1796,"archive_row":1846,"reason":"quantitative scale unconfirmed","label":"JC VP1 antigen for Human Polyomavirus JCV"}
+{"raw":1797,"archive_row":1847,"reason":"quantitative scale unconfirmed","label":"JCV seropositivity for Human Polyomavirus JCV"}
+{"raw":1798,"archive_row":1848,"reason":"quantitative scale unconfirmed","label":"K8.1 antigen for Kaposi's Sarcoma-Associated Herpesvirus"}
+{"raw":1799,"archive_row":1849,"reason":"quantitative scale unconfirmed","label":"KSHV seropositivity for Kaposi's Sarcoma-Associated Herpesvirus"}
+{"raw":1800,"archive_row":1850,"reason":"quantitative scale unconfirmed","label":"L1 antigen for Human Papillomavirus type-16"}
+{"raw":1801,"archive_row":1851,"reason":"quantitative scale unconfirmed","label":"L1 antigen for Human Papillomavirus type-18"}
+{"raw":1802,"archive_row":1852,"reason":"quantitative scale unconfirmed","label":"LANA antigen for Kaposi's Sarcoma-Associated Herpesvirus"}
+{"raw":1803,"archive_row":1853,"reason":"codebook category","label":"Level of detection of anti-M. genitalium (MG) IgG (MG075F1) antibodies by Western blot"}
+{"raw":1804,"archive_row":1854,"reason":"quantitative scale unconfirmed","label":"Lymphocyte number (Coulter)"}
+{"raw":1805,"archive_row":1855,"reason":"quantitative scale unconfirmed","label":"Lymphocyte percent (Coulter)"}
+{"raw":1806,"archive_row":1856,"reason":"cover","note":"Panel-level name. Individually named cell counts or percentages are retained where recorded quantitatively.","label":"Lymphocyte subsets"}
+{"raw":1807,"archive_row":1857,"reason":"quantitative scale unconfirmed","label":"Max concentration of any detected immunoglobulin peak"}
+{"raw":1808,"archive_row":1858,"reason":"quantitative scale unconfirmed","label":"Maxim signal intensity"}
+{"raw":1809,"archive_row":1859,"reason":"quantitative scale unconfirmed","label":"MC VP1 antigen for Merkel Cell Polyomavirus"}
+{"raw":1810,"archive_row":1860,"reason":"quantitative scale unconfirmed","label":"MCV seropositivity for Merkel Cell Polyomavirus"}
+{"raw":1811,"archive_row":1861,"reason":"quantitative scale unconfirmed","label":"Mean Ab conc. for GII.4 New Orleans ag"}
+{"raw":1812,"archive_row":1862,"reason":"quantitative scale unconfirmed","label":"Mean Ab conc. for GII.4 US95/96 antigen"}
+{"raw":1813,"archive_row":1863,"reason":"quantitative scale unconfirmed","label":"Mean Ab for GII.4 Farmington Hills ag"}
+{"raw":1814,"archive_row":1864,"reason":"quantitative scale unconfirmed","label":"Mean antibody con. for GII.3 ag"}
+{"raw":1815,"archive_row":1865,"reason":"quantitative scale unconfirmed","label":"Mean antibody conc. for GIV.1 antigen"}
+{"raw":1816,"archive_row":1866,"reason":"quantitative scale unconfirmed","label":"Mean antibody concentration for GI.1 ag"}
+{"raw":1817,"archive_row":1867,"reason":"quantitative scale unconfirmed","label":"Mean antibody concentration for GI.4 ag"}
+{"raw":1818,"archive_row":1868,"reason":"quantitative scale unconfirmed","label":"Mean OD for GII.4 Farmington Hills ag"}
+{"raw":1819,"archive_row":1869,"reason":"quantitative scale unconfirmed","label":"Mean OD for GII.4 New Orleans ag"}
+{"raw":1820,"archive_row":1870,"reason":"quantitative scale unconfirmed","label":"Mean OD for GII.4 US95/96 antigen"}
+{"raw":1821,"archive_row":1871,"reason":"quantitative scale unconfirmed","label":"Mean OD for GIV.1 antigen"}
+{"raw":1825,"archive_row":1875,"reason":"quantitative scale unconfirmed","label":"Measles"}
+{"raw":1826,"archive_row":1876,"reason":"quantitative scale unconfirmed","label":"Measles antibody (IgG)"}
+{"raw":1827,"archive_row":1877,"reason":"codebook category","label":"Measles IgG Antibody Multiplex Bead Assay Interpretation"}
+{"raw":1829,"archive_row":1879,"reason":"quantitative scale unconfirmed","label":"Mitotic centrosome positive"}
+{"raw":1830,"archive_row":1880,"reason":"quantitative scale unconfirmed","label":"Mitotic centrosome signal"}
+{"raw":1831,"archive_row":1881,"reason":"quantitative scale unconfirmed","label":"Mitotic chromosomes positive"}
+{"raw":1832,"archive_row":1882,"reason":"quantitative scale unconfirmed","label":"Mitotic chromosomes signal"}
+{"raw":1833,"archive_row":1883,"reason":"quantitative scale unconfirmed","label":"Mitotic intracellular bridge positive"}
+{"raw":1834,"archive_row":1884,"reason":"quantitative scale unconfirmed","label":"Mitotic intracellular bridge signal"}
+{"raw":1835,"archive_row":1885,"reason":"quantitative scale unconfirmed","label":"Mitotic NuMa positive"}
+{"raw":1836,"archive_row":1886,"reason":"quantitative scale unconfirmed","label":"Mitotic NuMa signal"}
+{"raw":1837,"archive_row":1887,"reason":"quantitative scale unconfirmed","label":"Mitotic spindle fibers positive"}
+{"raw":1838,"archive_row":1888,"reason":"quantitative scale unconfirmed","label":"Mitotic spindle fibers signal"}
+{"raw":1839,"archive_row":1889,"reason":"quantitative scale unconfirmed","label":"Momp A antigen for Chlamydia trachomatis"}
+{"raw":1840,"archive_row":1890,"reason":"quantitative scale unconfirmed","label":"Momp D antigen for Chlamydia trachomatis"}
+{"raw":1841,"archive_row":1891,"reason":"quantitative scale unconfirmed","label":"Mumps antibody (IgG)"}
+{"raw":1842,"archive_row":1892,"reason":"codebook category","label":"Mumps IgG Antibody Multiplex Bead Assay Interpretation"}
+{"raw":1847,"archive_row":1897,"reason":"quantitative scale unconfirmed","label":"NS3 antigen for Hepatitis C Virus"}
+{"raw":1848,"archive_row":1898,"reason":"quantitative scale unconfirmed","label":"Nuclear centomere signal"}
+{"raw":1849,"archive_row":1899,"reason":"quantitative scale unconfirmed","label":"Nuclear dots positive"}
+{"raw":1850,"archive_row":1900,"reason":"quantitative scale unconfirmed","label":"Nuclear dots signal"}
+{"raw":1851,"archive_row":1901,"reason":"quantitative scale unconfirmed","label":"Nuclear envelope positive"}
+{"raw":1852,"archive_row":1902,"reason":"quantitative scale unconfirmed","label":"Nuclear envelope signal"}
+{"raw":1853,"archive_row":1903,"reason":"codebook category","label":"Nucleus CEC-F like signal"}
+{"raw":1854,"archive_row":1904,"reason":"codebook category","label":"Nucleus CEN-F-like positive"}
+{"raw":1855,"archive_row":1905,"reason":"quantitative scale unconfirmed","label":"Nucleus centromere positive"}
+{"raw":1856,"archive_row":1906,"reason":"quantitative scale unconfirmed","label":"Nucleus coarse speckles positive"}
+{"raw":1857,"archive_row":1907,"reason":"quantitative scale unconfirmed","label":"Nucleus coarse speckles signal"}
+{"raw":1858,"archive_row":1908,"reason":"quantitative scale unconfirmed","label":"Nucleus dense fine speckles positive"}
+{"raw":1859,"archive_row":1909,"reason":"quantitative scale unconfirmed","label":"Nucleus dense fine speckles signal"}
+{"raw":1860,"archive_row":1910,"reason":"quantitative scale unconfirmed","label":"Nucleus fine speckles positive"}
+{"raw":1861,"archive_row":1911,"reason":"quantitative scale unconfirmed","label":"Nucleus fine speckles signal"}
+{"raw":1862,"archive_row":1912,"reason":"quantitative scale unconfirmed","label":"Nucleus homogenous positive"}
+{"raw":1863,"archive_row":1913,"reason":"quantitative scale unconfirmed","label":"Nucleus homogenous signal"}
+{"raw":1864,"archive_row":1914,"reason":"quantitative scale unconfirmed","label":"Nucleus nucleolar positive"}
+{"raw":1865,"archive_row":1915,"reason":"quantitative scale unconfirmed","label":"Nucleus nucleolar signal"}
+{"raw":1866,"archive_row":1916,"reason":"quantitative scale unconfirmed","label":"Nucleus PCNA-Like positive"}
+{"raw":1867,"archive_row":1917,"reason":"quantitative scale unconfirmed","label":"Nucleus PCNP-Like signal"}
+{"raw":1868,"archive_row":1919,"reason":"quantitative scale unconfirmed","label":"Number of detected immunoglobulin peaks reported"}
+{"raw":1869,"archive_row":1920,"reason":"quantitative scale unconfirmed","label":"OD_dup 1 for GII.4 Farmington Hills ag"}
+{"raw":1870,"archive_row":1921,"reason":"quantitative scale unconfirmed","label":"OD_dup 2 for GII.4 Farmington Hills ag"}
+{"raw":1871,"archive_row":1922,"reason":"quantitative scale unconfirmed","label":"OD in dup. 1 for GII.4 New Orleans ag"}
+{"raw":1872,"archive_row":1923,"reason":"quantitative scale unconfirmed","label":"OD in dup 1 for GII.4 US95/96 antigen"}
+{"raw":1873,"archive_row":1924,"reason":"quantitative scale unconfirmed","label":"OD in dup. 2 for GII.4 New Orleans ag"}
+{"raw":1874,"archive_row":1925,"reason":"quantitative scale unconfirmed","label":"OD in dup 2 for GII.4 US95/96 antigen"}
+{"raw":1875,"archive_row":1926,"reason":"quantitative scale unconfirmed","label":"OD in duplicate 1 for GIV.1 antigen"}
+{"raw":1876,"archive_row":1927,"reason":"quantitative scale unconfirmed","label":"OD in duplicate 2 for GIV.1 antigen"}
+{"raw":1877,"archive_row":1928,"reason":"quantitative scale unconfirmed","label":"OMP antigen for Helicobacter pylori"}
+{"raw":1887,"archive_row":1938,"reason":"codebook category","label":"Oral HPV"}
+{"raw":1888,"archive_row":1939,"reason":"quantitative scale unconfirmed","label":"Oral HPV Cell Number"}
+{"raw":1889,"archive_row":1940,"reason":"quantitative scale unconfirmed","label":"Oral HPV normal viral load"}
+{"raw":1890,"archive_row":1941,"reason":"quantitative scale unconfirmed","label":"Oral HPV type"}
+{"raw":1891,"archive_row":1942,"reason":"quantitative scale unconfirmed","label":"Oral HPV viral load"}
+{"raw":1892,"archive_row":1943,"reason":"codebook category","label":"Other HPV strip types"}
+{"raw":1893,"archive_row":1944,"reason":"quantitative scale unconfirmed","label":"P101 k antigen for Human Herpesvirus-6"}
+{"raw":1894,"archive_row":1945,"reason":"quantitative scale unconfirmed","label":"P22 antigen for Toxoplasma gondii"}
+{"raw":1900,"archive_row":1951,"reason":"quantitative scale unconfirmed","label":"PGP3 antigen for Chlamydia trachomatis"}
+{"raw":1903,"archive_row":1954,"reason":"codebook category","label":"Poliovirus serotype 1 interpretation"}
+{"raw":1905,"archive_row":1956,"reason":"codebook category","label":"Poliovirus serotype 2 interpretation"}
+{"raw":1907,"archive_row":1958,"reason":"codebook category","label":"Poliovirus serotype 3 interpretation"}
+{"raw":1909,"archive_row":1960,"reason":"quantitative scale unconfirmed","label":"PorB antigen for Chlamydia trachomatis"}
+{"raw":1910,"archive_row":1961,"reason":"quantitative scale unconfirmed","label":"Pp 28 antigen for Human Cytomegalovirus"}
+{"raw":1911,"archive_row":1962,"reason":"quantitative scale unconfirmed","label":"Pp 52 antigen for Human Cytomegalovirus"}
+{"raw":1912,"archive_row":1963,"reason":"quantitative scale unconfirmed","label":"Pp150 Nter antigen for Human Cytomegalovirus"}
+{"raw":1914,"archive_row":1965,"reason":"codebook category","label":"PPDB ulceration"}
+{"raw":1915,"archive_row":1966,"reason":"codebook category","label":"PPDB vesiculation"}
+{"raw":1917,"archive_row":1968,"reason":"codebook category","label":"PPDS ulceration"}
+{"raw":1918,"archive_row":1969,"reason":"codebook category","label":"PPDS vesiculation"}
+{"raw":1919,"archive_row":1970,"reason":"quantitative scale unconfirmed","label":"Received first COVID-19 vaccination"}
+{"raw":1920,"archive_row":1971,"reason":"quantitative scale unconfirmed","label":"Received second COVID-19 vaccination"}
+{"raw":1921,"archive_row":1972,"reason":"codebook category","label":"Roche HPV linear array (LA) summary"}
+{"raw":1922,"archive_row":1973,"reason":"quantitative scale unconfirmed","label":"Rubella"}
+{"raw":1923,"archive_row":1974,"reason":"quantitative scale unconfirmed","label":"Rubella antibody (IgG)"}
+{"raw":1924,"archive_row":1975,"reason":"quantitative scale unconfirmed","label":"Rubella antibody (international units)"}
+{"raw":1925,"archive_row":1976,"reason":"codebook category","label":"Rubella IgG Antibody Multiplex Bead Assay Interpretation"}
+{"raw":1927,"archive_row":1978,"reason":"quantitative scale unconfirmed","label":"Rubella units"}
+{"raw":1928,"archive_row":1979,"reason":"quantitative scale unconfirmed","label":"Sag1 antigen for Toxoplasma gondii"}
+{"raw":1929,"archive_row":1980,"reason":"codebook category","label":"Serology result (associated with CD)"}
+{"raw":1930,"archive_row":1981,"reason":"quantitative scale unconfirmed","label":"Serum helicobacter pylori antibody"}
+{"raw":1931,"archive_row":1982,"reason":"quantitative scale unconfirmed","label":"Serum hepatitis A antibody"}
+{"raw":1932,"archive_row":1983,"reason":"quantitative scale unconfirmed","label":"Serum hepatitis B core antibody"}
+{"raw":1933,"archive_row":1984,"reason":"quantitative scale unconfirmed","label":"Serum hepatitis B surface antibody"}
+{"raw":1934,"archive_row":1985,"reason":"quantitative scale unconfirmed","label":"Serum hepatitis B surface antigen"}
+{"raw":1935,"archive_row":1986,"reason":"quantitative scale unconfirmed","label":"Serum hepatitis C antibody"}
+{"raw":1936,"archive_row":1987,"reason":"quantitative scale unconfirmed","label":"Serum hepatitis D antibody"}
+{"raw":1937,"archive_row":1988,"reason":"quantitative scale unconfirmed","label":"Serum herpes I antibody"}
+{"raw":1938,"archive_row":1989,"reason":"quantitative scale unconfirmed","label":"Serum herpes II antibody"}
+{"raw":1962,"archive_row":2013,"reason":"quantitative scale unconfirmed","label":"Serum rheumatoid factor antibody"}
+{"raw":1963,"archive_row":2014,"reason":"quantitative scale unconfirmed","label":"Serum rubella antibody"}
+{"raw":1967,"archive_row":2018,"reason":"quantitative scale unconfirmed","label":"Serum toxoplasmosis antibody"}
+{"raw":1968,"archive_row":2019,"reason":"quantitative scale unconfirmed","label":"Serum varicella antibody"}
+{"raw":1971,"archive_row":2022,"reason":"codebook category","label":"Syphilis IgG EIA"}
+{"raw":1973,"archive_row":2024,"reason":"codebook category","label":"Syphilis treponemal pallidum agglutin (TPA)"}
+{"raw":1976,"archive_row":2027,"reason":"quantitative scale unconfirmed","label":"T. gondii seropositivity for Toxoplasma gondii"}
+{"raw":1977,"archive_row":2028,"reason":"quantitative scale unconfirmed","label":"Tarp-D F1 antigen for Chlamydia trachomatis"}
+{"raw":1978,"archive_row":2029,"reason":"quantitative scale unconfirmed","label":"Tarp-D F2 antigen for Chlamydia trachomatis"}
+{"raw":1979,"archive_row":2030,"reason":"quantitative scale unconfirmed","label":"TB Antigen"}
+{"raw":1980,"archive_row":2031,"reason":"codebook category","label":"TB coded"}
+{"raw":1981,"archive_row":2032,"reason":"quantitative scale unconfirmed","label":"TB Mitogen control"}
+{"raw":1982,"archive_row":2033,"reason":"quantitative scale unconfirmed","label":"TB Nil control"}
+{"raw":1984,"archive_row":2036,"reason":"codebook category","label":"The phlebotomist visually looks at the upper arms and shoulders of the participant to determine if a BCG scar is present or absent"}
+{"raw":1986,"archive_row":2038,"reason":"quantitative scale unconfirmed","label":"Thyroglobulin antibody"}
+{"raw":1989,"archive_row":2041,"reason":"quantitative scale unconfirmed","label":"Thyroperoxidase antibody"}
+{"raw":1991,"archive_row":2043,"reason":"codebook category","label":"Tissue transglutaminase(IgA-TTG)"}
+{"raw":1992,"archive_row":2044,"reason":"quantitative scale unconfirmed","label":"Titer against influenza A/H1N1 virus/Brisbane/59/2007"}
+{"raw":1993,"archive_row":2045,"reason":"quantitative scale unconfirmed","label":"Titer against influenza A/H3N2 virus B/Brisbane/60/2008"}
+{"raw":1995,"archive_row":2047,"reason":"quantitative scale unconfirmed","label":"Titer against influenza A9H3N2 virus A/Perth 16/2009"}
+{"raw":1996,"archive_row":2048,"reason":"codebook category","label":"Titer summary"}
+{"raw":1997,"archive_row":2049,"reason":"quantitative scale unconfirmed","label":"Total cytoplasm intensity"}
+{"raw":1998,"archive_row":2050,"reason":"quantitative scale unconfirmed","label":"Total mitotic intensity"}
+{"raw":1999,"archive_row":2051,"reason":"quantitative scale unconfirmed","label":"Total nucleus intensity"}
+{"raw":2000,"archive_row":2052,"reason":"codebook category","label":"Toxocara antibody"}
+{"raw":2001,"archive_row":2053,"reason":"quantitative scale unconfirmed","label":"Toxocara mean florescent intensity"}
+{"raw":2002,"archive_row":2054,"reason":"codebook category","label":"Toxoplasma Agglutin interpretation"}
+{"raw":2003,"archive_row":2055,"reason":"quantitative scale unconfirmed","label":"Toxoplasma (Avidity) IgG"}
+{"raw":2004,"archive_row":2056,"reason":"codebook category","label":"Toxoplasma (Avidity IgG) interpretation"}
+{"raw":2005,"archive_row":2057,"reason":"codebook category","label":"Toxoplasma Differential Agglutination"}
+{"raw":2006,"archive_row":2058,"reason":"quantitative scale unconfirmed","label":"Toxoplasma (Dye) Positive => 1:8"}
+{"raw":2007,"archive_row":2059,"reason":"quantitative scale unconfirmed","label":"Toxoplasma (IgG)"}
+{"raw":2008,"archive_row":2060,"reason":"quantitative scale unconfirmed","label":"Toxoplasma (IgM)"}
+{"raw":2011,"archive_row":2063,"reason":"quantitative scale unconfirmed","label":"Toxoplasmosis IgM antibodies"}
+{"raw":2012,"archive_row":2064,"reason":"quantitative scale unconfirmed","label":"Treponema pallidum (syphilis) value"}
+{"raw":2013,"archive_row":2065,"reason":"codebook category","label":"TTG IGA"}
+{"raw":2014,"archive_row":2066,"reason":"quantitative scale unconfirmed","label":"TTG IGA value"}
+{"raw":2015,"archive_row":2067,"reason":"quantitative scale unconfirmed","label":"U14 antigen for Human Herpesvirus-7"}
+{"raw":2016,"archive_row":2068,"reason":"quantitative scale unconfirmed","label":"UreA antigen for Helicobacter pylori"}
+{"raw":2017,"archive_row":2069,"reason":"quantitative scale unconfirmed","label":"VacA antigen for Helicobacter pylori"}
+{"raw":2018,"archive_row":2070,"reason":"drop","note":"No vaccine antigen, time since vaccination or quantitative antibody assay is specified.","label":"Vaccine-specific antibody response"}
+{"raw":2019,"archive_row":2073,"reason":"quantitative scale unconfirmed","label":"Varicella"}
+{"raw":2020,"archive_row":2074,"reason":"codebook category","label":"Varicella antibody"}
+{"raw":2021,"archive_row":2075,"reason":"codebook category","label":"Varicella antibody, confirmed"}
+{"raw":2022,"archive_row":2076,"reason":"codebook category","label":"Varicella gpELISA Interpretation"}
+{"raw":2023,"archive_row":2077,"reason":"codebook category","label":"Varicella IgG Antibody Multiplex Bead Assay Interpretation"}
+{"raw":2025,"archive_row":2079,"reason":"codebook category","label":"Varicella Overall Interpretation"}
+{"raw":2026,"archive_row":2080,"reason":"quantitative scale unconfirmed","label":"VCA p18 antigen for Epstein-Barr Virus"}
+{"raw":2027,"archive_row":2081,"reason":"quantitative scale unconfirmed","label":"VZV seropositivity for Varicella Zoster Virus"}
+{"raw":2028,"archive_row":2082,"reason":"quantitative scale unconfirmed","label":"ZEBRA antigen for Epstein-Barr Virus"}
+{"raw":2056,"archive_row":2110,"reason":"quantitative scale unconfirmed","label":"Albumin/Gamma"}
+{"raw":2113,"archive_row":2167,"reason":"drop","note":"No organism is specified. A numeric fraction needs a named target and measurement basis.","label":"Stool microbial taxon relative abundance"}
+{"raw":2118,"archive_row":2173,"reason":"drop","note":"The catalog entry identifies no site. A quantitative percentage requires a specified locus and method.","label":"Site-specific DNA methylation"}
+{"raw":2125,"archive_row":2181,"reason":"codebook category","label":"Left amputation"}
+{"raw":2126,"archive_row":2182,"reason":"codebook category","label":"Left bunions"}
+{"raw":2127,"archive_row":2183,"reason":"codebook category","label":"Left Foot - Number of insensate areas"}
+{"raw":2128,"archive_row":2184,"reason":"codebook category","label":"Left halux, test 1"}
+{"raw":2129,"archive_row":2185,"reason":"codebook category","label":"Left halux, test 2"}
+{"raw":2130,"archive_row":2186,"reason":"codebook category","label":"Left halux, test 3"}
+{"raw":2131,"archive_row":2187,"reason":"codebook category","label":"Left lesion"}
+{"raw":2132,"archive_row":2188,"reason":"codebook category","label":"Left lesion site"}
+{"raw":2133,"archive_row":2189,"reason":"codebook category","label":"Left metatarsal head 1, test 1"}
+{"raw":2134,"archive_row":2190,"reason":"codebook category","label":"Left metatarsal head 1, test 2"}
+{"raw":2135,"archive_row":2191,"reason":"codebook category","label":"Left metatarsal head 1, test 3"}
+{"raw":2136,"archive_row":2192,"reason":"codebook category","label":"Left metatarsal head 5, test 1"}
+{"raw":2137,"archive_row":2193,"reason":"codebook category","label":"Left metatarsal head 5, test 2"}
+{"raw":2138,"archive_row":2194,"reason":"codebook category","label":"Left metatarsal head 5, test 3"}
+{"raw":2149,"archive_row":2205,"reason":"codebook category","label":"Right amputation"}
+{"raw":2150,"archive_row":2206,"reason":"codebook category","label":"Right bunions"}
+{"raw":2151,"archive_row":2207,"reason":"codebook category","label":"Right Foot - Number of insensate areas"}
+{"raw":2152,"archive_row":2208,"reason":"codebook category","label":"Right halux, test 1"}
+{"raw":2153,"archive_row":2209,"reason":"codebook category","label":"Right halux, test 2"}
+{"raw":2154,"archive_row":2210,"reason":"codebook category","label":"Right halux, test 3"}
+{"raw":2155,"archive_row":2211,"reason":"codebook category","label":"Right lesion"}
+{"raw":2156,"archive_row":2212,"reason":"codebook category","label":"Right lesion site"}
+{"raw":2157,"archive_row":2213,"reason":"codebook category","label":"Right metatarsal head 1, test 1"}
+{"raw":2158,"archive_row":2214,"reason":"codebook category","label":"Right metatarsal head 1, test 2"}
+{"raw":2159,"archive_row":2215,"reason":"codebook category","label":"Right metatarsal head 1, test 3"}
+{"raw":2160,"archive_row":2216,"reason":"codebook category","label":"Right metatarsal head 5, test 1"}
+{"raw":2161,"archive_row":2217,"reason":"codebook category","label":"Right metatarsal head 5, test 2"}
+{"raw":2162,"archive_row":2218,"reason":"codebook category","label":"Right metatarsal head 5, test 3"}
+{"raw":2163,"archive_row":2219,"reason":"codebook category","label":"Serum neurofilament above detect limit"}
+{"raw":2164,"archive_row":2220,"reason":"codebook category","label":"Serum neurofilament below detect limit"}
+{"raw":2368,"archive_row":2427,"reason":"quantitative scale unconfirmed","label":"Controlled attenuated parameter (CAP) interquartile range (IQRc) of final CAP measures. This indicator is presented as a whole number (e.g. XX)"}
+{"raw":2369,"archive_row":2428,"reason":"codebook category","label":"Exam wand type"}
+{"raw":2374,"archive_row":2433,"reason":"quantitative scale unconfirmed","label":"Stiffness (E) interquartile range (IQRe) of final stiffness measures. This indicator is presented with one digit to the right of the decimal, (e.g. XX.X)"}
+{"raw":2428,"archive_row":2493,"reason":"codebook category","label":"Atrazine"}
+{"raw":2430,"archive_row":2495,"reason":"codebook category","label":"Beryllium, urine"}
+{"raw":2435,"archive_row":2500,"reason":"codebook category","label":"Chlamydia, urine"}
+{"raw":2450,"archive_row":2516,"reason":"quantitative scale unconfirmed","label":"Cyanuric acid"}
+{"raw":2456,"archive_row":2524,"reason":"codebook category","label":"Detection of other specific mutations in M. genitalium (MG) gyrA gene by rt-PCR and sequencing (MG numbering), specify:"}
+{"raw":2457,"archive_row":2525,"reason":"codebook category","label":"Detection of other specific mutations in M. genitalium (MG) parC gene by rt-PCR and sequencing (MG numbering), specify:"}
+{"raw":2458,"archive_row":2526,"reason":"codebook category","label":"Detections of any macrolide resistance mutations (MRM) in in M. genitalium (MG) 23S rRNA by rt-PCR and sequencing (E. coli numbering)"}
+{"raw":2459,"archive_row":2527,"reason":"codebook category","label":"Detections of any quinolone associated resistance mutations (QRAM) in the gyrA gene in M. genitalium (MG) by rt-PCR and sequencing (MG numbering)"}
+{"raw":2460,"archive_row":2528,"reason":"codebook category","label":"Detections of any quinolone associated resistance mutations (QRAM) in the parC gene in M. genitalium (MG) by rt-PCR and sequencing (MG numbering)"}
+{"raw":2466,"archive_row":2534,"reason":"codebook category","label":"Gonorrhea, urine"}
+{"raw":2474,"archive_row":2544,"reason":"quantitative scale unconfirmed","label":"Length of Urine Collection"}
+{"raw":2478,"archive_row":2548,"reason":"quantitative scale unconfirmed","label":"Melamine"}
+{"raw":2481,"archive_row":2551,"reason":"codebook category","label":"Mutations detected in M. genitalium (MG) 23S rRNA by rt-PCR and sequencing (E. coli numbering)"}
+{"raw":2482,"archive_row":2552,"reason":"codebook category","label":"Mutations detected in M. genitalium (MG) gyrA gene by rt-PCR and sequencing (MG numbering)"}
+{"raw":2483,"archive_row":2553,"reason":"codebook category","label":"Mutations detected in M. genitalium (MG) parC gene by rt-PCR and sequencing (MG numbering)"}
+{"raw":2484,"archive_row":2554,"reason":"codebook category","label":"Mycoplasma genitalium, Urine"}
+{"raw":2499,"archive_row":2570,"reason":"quantitative scale unconfirmed","label":"PAN1"}
+{"raw":2521,"archive_row":2594,"reason":"codebook category","label":"Trichomonas, urine"}
+{"raw":2535,"archive_row":2608,"reason":"codebook category","label":"Urinary Chlamydia"}
+{"raw":2537,"archive_row":2610,"reason":"codebook category","label":"Urinary Gonorrhea"}
+{"raw":2550,"archive_row":2638,"reason":"quantitative scale unconfirmed","label":"Volume of AM Collections"}
+{"raw":2551,"archive_row":2639,"reason":"quantitative scale unconfirmed","label":"Volume of PM Collections"}
+{"raw":2557,"archive_row":2648,"reason":"category or procedure","label":"Baseline 1st Test Spirometry, Extrapolated Volume, in mL"}
+{"raw":2565,"archive_row":2656,"reason":"quantitative scale unconfirmed","label":"Baseline 1st Test Spirometry, Forced Vital Capacity, in mL"}
+{"raw":2567,"archive_row":2659,"reason":"codebook category","label":"Best test FEV1/FVC ratio below Lower Limit of Normal and/or less than 70%"}
+{"raw":2570,"archive_row":2663,"reason":"category or procedure","label":"Bronchodilator 2nd Test Spirometry, Extrapolated Volume, in mL"}
+{"raw":2578,"archive_row":2671,"reason":"quantitative scale unconfirmed","label":"Bronchodilator 2nd Test Spirometry, Forced Vital Capacity, in mL"}
+{"raw":2583,"archive_row":2677,"reason":"codebook category","label":"Comma delimited raw spirometry curve data"}
+{"raw":2591,"archive_row":2686,"reason":"quantitative scale unconfirmed","label":"Forced expiratory vol(FEV),.5 sec,max-ml"}
+{"raw":2606,"archive_row":2701,"reason":"quantitative scale unconfirmed","label":"Max mid-expiratory flow(ml/sec best crv)"}
+{"raw":2617,"archive_row":2715,"reason":"quantitative scale unconfirmed","label":"Peak expiratory flow (PEF) (pilot)"}
+{"raw":2618,"archive_row":2716,"reason":"quantitative scale unconfirmed","label":"PEEP"}
+{"raw":2619,"archive_row":2717,"reason":"codebook category","label":"Plateau achieved in spirometry curve"}
+{"raw":2621,"archive_row":2719,"reason":"codebook category","label":"Pre (1st test) or Post Bronchodilator (2nd test)"}
+{"raw":2622,"archive_row":2720,"reason":"quantitative scale unconfirmed","label":"Required O2"}
+{"raw":2624,"archive_row":2724,"reason":"quantitative scale unconfirmed","label":"Tidal Volume"}
+{"raw":2630,"archive_row":2734,"reason":"category or procedure","label":"3 types of treatment for exudative ARM in the left eye: laser, photodynamic and/or thermal treatment. The presence or absence of these treatments is a sign of exudative ARM"}
+{"raw":2631,"archive_row":2735,"reason":"category or procedure","label":"3 types of treatment for exudative ARM in the right eye: laser, photodynamic and/or thermal treatment. The presence or absence of these treatments is a sign of exudative ARM"}
+{"raw":2632,"archive_row":2736,"reason":"category or procedure","label":"3 types of treatment for exudative ARM in the worse eye: laser, photodynamic and/or thermal treatment. The presence or absence of these treatments is a sign of exudative ARM"}
+{"raw":2633,"archive_row":2737,"reason":"quantitative scale unconfirmed","label":"3mm asymmetry angle"}
+{"raw":2634,"archive_row":2738,"reason":"quantitative scale unconfirmed","label":"3mm asymmetry index"}
+{"raw":2637,"archive_row":2742,"reason":"quantitative scale unconfirmed","label":"3mm regularity index"}
+{"raw":2642,"archive_row":2747,"reason":"quantitative scale unconfirmed","label":"6mm asymmetry angle"}
+{"raw":2643,"archive_row":2748,"reason":"quantitative scale unconfirmed","label":"6mm asymmetry index"}
+{"raw":2645,"archive_row":2750,"reason":"quantitative scale unconfirmed","label":"6mm cylindrical power angle"}
+{"raw":2646,"archive_row":2752,"reason":"quantitative scale unconfirmed","label":"6mm regularity index"}
+{"raw":2651,"archive_row":2757,"reason":"codebook category","label":"A macular hole, a round sharply defined hole involving the center of the macula, resulting in a decrease in visual acuity, from the left eye"}
+{"raw":2652,"archive_row":2758,"reason":"codebook category","label":"A macular hole, a round sharply defined hole involving the center of the macula, resulting in a decrease in visual acuity, from the right eye"}
+{"raw":2653,"archive_row":2759,"reason":"codebook category","label":"A macular hole, a round sharply defined hole involving the center of the macula, resulting in a decrease in visual acuity, from the worse eye"}
+{"raw":2655,"archive_row":2761,"reason":"quantitative scale unconfirmed","label":"Acoustic reflex waveform amplitude"}
+{"raw":2660,"archive_row":2766,"reason":"codebook category","label":"Anterior Zone:"}
+{"raw":2661,"archive_row":2767,"reason":"codebook category","label":"Asteroid Hyalosis, soap-like crystals floating in the vitreous cavity in front of the retina, which can obstruct the view of retinal lesions, from the left eye"}
+{"raw":2662,"archive_row":2768,"reason":"codebook category","label":"Asteroid Hyalosis, soap-like crystals floating in the vitreous cavity in front of the retina, which can obstruct the view of retinal lesions, from the right eye"}
+{"raw":2663,"archive_row":2769,"reason":"codebook category","label":"Asteroid Hyalosis, soap-like crystals floating in the vitreous cavity in front of the retina, which can obstruct the view of retinal lesions, from the worse eye"}
+{"raw":2674,"archive_row":2780,"reason":"quantitative scale unconfirmed","label":"Axis of refractive astigmatism (averaging three objective refractions) of the examinee's left eye"}
+{"raw":2675,"archive_row":2781,"reason":"quantitative scale unconfirmed","label":"Axis of refractive astigmatism (averaging three objective refractions) of the examinee's right eye"}
+{"raw":2676,"archive_row":2782,"reason":"quantitative scale unconfirmed","label":"Axis of refractive astigmatism (median value of three objective refractions) of the examinee's left eye"}
+{"raw":2677,"archive_row":2783,"reason":"quantitative scale unconfirmed","label":"Axis of refractive astigmatism (median value of three objective refractions) of the examinee's right eye"}
+{"raw":2683,"archive_row":2789,"reason":"codebook category","label":"Calculated levels of retinopathy severity, left eye"}
+{"raw":2684,"archive_row":2790,"reason":"codebook category","label":"Calculated levels of retinopathy severity, right eye"}
+{"raw":2685,"archive_row":2791,"reason":"codebook category","label":"Calculated levels of retinopathy severity, worse eye. The worse eye is the eye with the more severe retinopathy"}
+{"raw":2687,"archive_row":2793,"reason":"codebook category","label":"Chorioretinal abnormality from the left eye"}
+{"raw":2688,"archive_row":2794,"reason":"codebook category","label":"Chorioretinal abnormality from the right eye"}
+{"raw":2689,"archive_row":2795,"reason":"codebook category","label":"Chorioretinal abnormality from the worse eye"}
+{"raw":2690,"archive_row":2796,"reason":"codebook category","label":"Choroidal nevus, a localized increase in the number of pigment bearing cells in choroid, usually round or oval in shape, from the left eye"}
+{"raw":2691,"archive_row":2797,"reason":"codebook category","label":"Choroidal nevus, a localized increase in the number of pigment bearing cells in choroid, usually round or oval in shape, from the right eye"}
+{"raw":2692,"archive_row":2798,"reason":"codebook category","label":"Choroidal nevus, a localized increase in the number of pigment bearing cells in choroid, usually round or oval in shape, from the worse eye"}
+{"raw":2693,"archive_row":2799,"reason":"codebook category","label":"Collapsing Ear Canal, Left Ear"}
+{"raw":2694,"archive_row":2800,"reason":"codebook category","label":"Collapsing Ear Canal, Right Ear"}
+{"raw":2697,"archive_row":2803,"reason":"quantitative scale unconfirmed","label":"Compliance (tympanometry), left ear"}
+{"raw":2698,"archive_row":2804,"reason":"quantitative scale unconfirmed","label":"Compliance (tympanometry), right ear"}
+{"raw":2705,"archive_row":2811,"reason":"quantitative scale unconfirmed","label":"Contrast sensitivity"}
+{"raw":2707,"archive_row":2813,"reason":"quantitative scale unconfirmed","label":"Corneal hysteresis"}
+{"raw":2709,"archive_row":2815,"reason":"quantitative scale unconfirmed","label":"Corneal resistance factor"}
+{"raw":2710,"archive_row":2816,"reason":"codebook category","label":"Coronal Caries"}
+{"raw":2711,"archive_row":2817,"reason":"codebook category","label":"CT screening result code - Left Eye - Test 1"}
+{"raw":2712,"archive_row":2818,"reason":"codebook category","label":"CT screening result code - Left Eye - Test 2"}
+{"raw":2713,"archive_row":2819,"reason":"codebook category","label":"CT screening result code - Right Eye - Test 1"}
+{"raw":2714,"archive_row":2820,"reason":"codebook category","label":"CT screening result codes - Right Eye - Test 2"}
+{"raw":2722,"archive_row":2828,"reason":"codebook category","label":"Decreased retinal pigmentation due to disruption of the retinal pigment epithelium in early ARM, from the left eye"}
+{"raw":2723,"archive_row":2829,"reason":"codebook category","label":"Decreased retinal pigmentation due to disruption of the retinal pigment epithelium in early ARM, from the right eye"}
+{"raw":2724,"archive_row":2830,"reason":"codebook category","label":"Decreased retinal pigmentation due to disruption of the retinal pigment epithelium in early ARM, from the worse eye"}
+{"raw":2725,"archive_row":2831,"reason":"codebook category","label":"Dental decay present"}
+{"raw":2726,"archive_row":2832,"reason":"category or procedure","label":"Dental restoration present"}
+{"raw":2727,"archive_row":2833,"reason":"codebook category","label":"Dental sealant present"}
+{"raw":2728,"archive_row":2834,"reason":"codebook category","label":"Dental Sealants: Lower left 1st bicuspid/1st primary molar (1B) sealant codes"}
+{"raw":2729,"archive_row":2835,"reason":"codebook category","label":"Dental Sealants: Lower left 1st bicuspid/1st primary molar (1B) sealant codes. These values can be recorded as a string variable, for example:\"0\", \"12\", \"13\""}
+{"raw":2730,"archive_row":2836,"reason":"codebook category","label":"Dental Sealants: Lower left 1st molar (1M) sealant codes"}
+{"raw":2731,"archive_row":2837,"reason":"codebook category","label":"Dental Sealants: Lower left 1st molar (1M) sealant codes. These values can be recorded as a string variable, for example:\"0\", \"12\", \"13\""}
+{"raw":2732,"archive_row":2838,"reason":"codebook category","label":"Dental Sealants: Lower left 2nd bicuspid/2nd primary molar (2B) sealant codes"}
+{"raw":2733,"archive_row":2839,"reason":"codebook category","label":"Dental Sealants: Lower left 2nd bicuspid/2nd primary molar (2B) sealant codes. These values can be recorded as a string variable, for example:\"0\", \"12\", \"13\""}
+{"raw":2734,"archive_row":2840,"reason":"codebook category","label":"Dental Sealants: Lower left 2nd molar (2M) sealant codes"}
+{"raw":2735,"archive_row":2841,"reason":"codebook category","label":"Dental Sealants: Lower left 2nd molar (2M) sealant codes. These values can be recorded as a string variable, for example:\"0\", \"12\", \"13\""}
+{"raw":2736,"archive_row":2842,"reason":"codebook category","label":"Dental Sealants: Lower right 1st bicuspid/1st primary molar (1B) sealant codes"}
+{"raw":2737,"archive_row":2843,"reason":"codebook category","label":"Dental Sealants: Lower right 1st bicuspid/1st primary molar (1B) sealant codes. These values can be recorded as a string variable, for example:\"0\", \"12\", \"13\""}
+{"raw":2738,"archive_row":2844,"reason":"codebook category","label":"Dental Sealants: Lower right 1st molar (1M) sealant codes"}
+{"raw":2739,"archive_row":2845,"reason":"codebook category","label":"Dental Sealants: Lower right 1st molar (1M) sealant codes. These values can be recorded as a string variable, for example:\"0\", \"12\", \"13\""}
+{"raw":2740,"archive_row":2846,"reason":"codebook category","label":"Dental Sealants: Lower right 2nd bicuspid/2nd primary molar (2B) sealant codes"}
+{"raw":2741,"archive_row":2847,"reason":"codebook category","label":"Dental Sealants: Lower right 2nd bicuspid/2nd primary molar (2B) sealant codes. These values can be recorded as a string variable, for example:\"0\", \"12\", \"13\""}
+{"raw":2742,"archive_row":2848,"reason":"codebook category","label":"Dental Sealants: Lower right 2nd molar (2M) sealant codes"}
+{"raw":2743,"archive_row":2849,"reason":"codebook category","label":"Dental Sealants: Lower right 2nd molar (2M) sealant codes. These values can be recorded as a string variable, for example:\"0\", \"12\", \"13\""}
+{"raw":2744,"archive_row":2850,"reason":"codebook category","label":"Dental Sealants: Upper left 1st biscuspid/1st primary molar (1B) sealant codes"}
+{"raw":2745,"archive_row":2851,"reason":"codebook category","label":"Dental Sealants: Upper left 1st biscuspid/1st primary molar (1B) sealant codes. These values can be recorded as a string variable, for example:\"0\", \"12\", \"13\""}
+{"raw":2746,"archive_row":2852,"reason":"codebook category","label":"Dental Sealants: Upper left 1st molar (1M) sealant codes"}
+{"raw":2747,"archive_row":2853,"reason":"codebook category","label":"Dental Sealants: Upper left 1st molar (1M) sealant codes. These values can be recorded as a string variable, for example:\"0\", \"12\", \"13\""}
+{"raw":2748,"archive_row":2854,"reason":"codebook category","label":"Dental Sealants: Upper left 2nd bicuspid/2nd primary molar (2B) sealant codes"}
+{"raw":2749,"archive_row":2855,"reason":"codebook category","label":"Dental Sealants: Upper left 2nd bicuspid/2nd primary molar (2B) sealant codes. These values can be recorded as a string variable, for example:\"0\", \"12\", \"13\""}
+{"raw":2750,"archive_row":2856,"reason":"codebook category","label":"Dental Sealants: Upper left 2nd molar (2M) sealant codes"}
+{"raw":2751,"archive_row":2857,"reason":"codebook category","label":"Dental Sealants: Upper left 2nd molar (2M) sealant codes. These values can be recorded as a string variable, for example:\"0\", \"12\", \"13\""}
+{"raw":2752,"archive_row":2858,"reason":"codebook category","label":"Dental Sealants: Upper left lateral incisor (LI) sealant codes"}
+{"raw":2753,"archive_row":2859,"reason":"codebook category","label":"Dental Sealants: Upper left lateral incisor (LI) sealant codes. These values can be recorded as a string variable, for example:\"0\", \"12\", \"13\""}
+{"raw":2754,"archive_row":2860,"reason":"codebook category","label":"Dental Sealants: Upper right 1st biscuspid/1st primary molar (1B) sealant codes"}
+{"raw":2755,"archive_row":2861,"reason":"codebook category","label":"Dental Sealants: Upper right 1st biscuspid/1st primary molar (1B) sealant codes. These values can be recorded as a string variable, for example:\"0\", \"12\", \"13\""}
+{"raw":2756,"archive_row":2862,"reason":"codebook category","label":"Dental Sealants: Upper right 1st molar (1M) sealant codes"}
+{"raw":2757,"archive_row":2863,"reason":"codebook category","label":"Dental Sealants: Upper right 1st molar (1M) sealant codes. These values can be recorded as a string variable, for example:\"0\", \"12\", \"13\""}
+{"raw":2758,"archive_row":2864,"reason":"codebook category","label":"Dental Sealants: Upper right 2nd biscuspid/2nd primary molar (2B) sealant codes"}
+{"raw":2759,"archive_row":2865,"reason":"codebook category","label":"Dental Sealants: Upper right 2nd biscuspid/2nd primary molar (2B) sealant codes. These values can be recorded as a string variable, for example:\"0\", \"12\", \"13\""}
+{"raw":2760,"archive_row":2866,"reason":"codebook category","label":"Dental Sealants: Upper right 2nd molar (2M) sealant codes"}
+{"raw":2761,"archive_row":2867,"reason":"codebook category","label":"Dental Sealants: Upper right 2nd molar (2M) sealant codes. These values can be recorded as a string variable, for example:\"0\", \"12\", \"13\""}
+{"raw":2762,"archive_row":2868,"reason":"codebook category","label":"Dental Sealants: Upper right lateral incisor (LI) sealant codes"}
+{"raw":2763,"archive_row":2869,"reason":"codebook category","label":"Dental Sealants: Upper right lateral incisor (LI) sealant codes. These values can be recorded as a string variable, for example:\"0\", \"12\", \"13\""}
+{"raw":2764,"archive_row":2870,"reason":"category or procedure","label":"Dentition Status Code"}
+{"raw":2770,"archive_row":2880,"reason":"codebook category","label":"Epiretinal membrane (cellophane changes) from the left eye. Epiretinal membrane (cellophane changes) refers to a patch or patches of irregular increased reflection on the inner surface of the retina due to membrane cellophane changes only with no traction"}
+{"raw":2771,"archive_row":2881,"reason":"codebook category","label":"Epiretinal membrane (cellophane changes), from the right eye. Epiretinal membrane (cellophane changes) refers to a patch or patches of irregular increased reflection on the inner surface of the retina due to membrane cellophane changes only with no traction"}
+{"raw":2772,"archive_row":2882,"reason":"codebook category","label":"Epiretinal membrane (cellophane changes), from the worse eye. Epiretinal membrane (cellophane changes) refers to a patch or patches of irregular increased reflection on the inner surface of the retina due to membrane cellophane changes only with no traction"}
+{"raw":2773,"archive_row":2883,"reason":"codebook category","label":"Epiretinal membrane (retinal traction changes), from the left eye. Epiretinal membrane (retinal traction changes) refers to a patch or patches of irregular increased reflection on the inner surface of the retina due to retinal traction changes of the membrane"}
+{"raw":2774,"archive_row":2884,"reason":"codebook category","label":"Epiretinal membrane (retinal traction changes), from the right eye. Epiretinal membrane (retinal traction changes) refers to a patch or patches of irregular increased reflection on the inner surface of the retina due to retinal traction changes of the membrane"}
+{"raw":2775,"archive_row":2885,"reason":"codebook category","label":"Epiretinal membrane (retinal traction changes), from the worse eye. Epiretinal membrane (retinal traction changes) refers to a patch or patches of irregular increased reflection on the inner surface of the retina due to retinal traction changes of the membrane"}
+{"raw":2776,"archive_row":2886,"reason":"codebook category","label":"Excavation, left eye"}
+{"raw":2777,"archive_row":2887,"reason":"codebook category","label":"Excavation, right eye"}
+{"raw":2778,"archive_row":2888,"reason":"codebook category","label":"Excessive Cerumen, Left Ear"}
+{"raw":2779,"archive_row":2889,"reason":"codebook category","label":"Excessive Cerumen, Right Ear"}
+{"raw":2780,"archive_row":2890,"reason":"codebook category","label":"Exudative ARM and/or geographic atrophy from the left eye"}
+{"raw":2781,"archive_row":2891,"reason":"codebook category","label":"Exudative ARM and/or geographic atrophy from the right eye"}
+{"raw":2782,"archive_row":2892,"reason":"codebook category","label":"Exudative ARM and/or geographic atrophy from the worse eye"}
+{"raw":2783,"archive_row":2893,"reason":"codebook category","label":"Exudative ARM from the left eye"}
+{"raw":2784,"archive_row":2894,"reason":"codebook category","label":"Exudative ARM from the right eye"}
+{"raw":2785,"archive_row":2895,"reason":"codebook category","label":"Exudative ARM from the worse eye"}
+{"raw":2788,"archive_row":2898,"reason":"codebook category","label":"Facial surface code for erosion assessment"}
+{"raw":2789,"archive_row":2899,"reason":"category or procedure","label":"False Positive Test - The ratio of the number of times participant responded to a \"pause\" during testing (i.e., no target presented) versus total number of \"pauses\" presented - Left Eye - Test 1"}
+{"raw":2790,"archive_row":2900,"reason":"category or procedure","label":"False Positive Test - The ratio of the number of times participant responded to a \"pause\" during testing (i.e., no target presented) versus total number of \"pauses\" presented - Left Eye - Test 2"}
+{"raw":2791,"archive_row":2901,"reason":"category or procedure","label":"False Positive Test - The ratio of the number of times participant responded to a \"pause\" during testing (i.e., no target presented) versus total number of \"pauses\" presented - Right Eye - Test 1"}
+{"raw":2792,"archive_row":2902,"reason":"category or procedure","label":"False Positive Test - The ratio of the number of times participant responded to a \"pause\" during testing (i.e., no target presented) versus total number of \"pauses\" presented - Right Eye - Test 2"}
+{"raw":2793,"archive_row":2904,"reason":"codebook category","label":"Field 2 Focus, Left eye"}
+{"raw":2794,"archive_row":2905,"reason":"codebook category","label":"Field 2 Focus, Right Eye"}
+{"raw":2795,"archive_row":2906,"reason":"category or procedure","label":"Final Left Eye Status - 2-2-1 Algorithm defined visual field loss, incorporating test reliability indices"}
+{"raw":2796,"archive_row":2907,"reason":"category or procedure","label":"Final Right Eye Status - 2-2-1 Algorithm defined visual field loss, incorporating test reliability indices"}
+{"raw":2797,"archive_row":2908,"reason":"codebook category","label":"Fluorosis Deans Index: Lower left 1st bicuspid/1st primary molar (1B)"}
+{"raw":2798,"archive_row":2909,"reason":"codebook category","label":"Fluorosis Deans Index: Lower left 1st molar (1M)"}
+{"raw":2799,"archive_row":2910,"reason":"codebook category","label":"Fluorosis Deans Index: Lower left 2nd bicuspid/2nd primary molar (2B)"}
+{"raw":2800,"archive_row":2911,"reason":"codebook category","label":"Fluorosis Deans Index: Lower left 2nd molar (2M)"}
+{"raw":2801,"archive_row":2912,"reason":"codebook category","label":"Fluorosis Deans Index: Lower left central incisor (CI)"}
+{"raw":2802,"archive_row":2913,"reason":"codebook category","label":"Fluorosis Deans Index: Lower left cuspid (C)"}
+{"raw":2803,"archive_row":2914,"reason":"codebook category","label":"Fluorosis Deans Index: Lower left lateral incisor (LI)"}
+{"raw":2804,"archive_row":2915,"reason":"codebook category","label":"Fluorosis Deans Index: Lower right 1st bicuspid/1st primary molar (1B)"}
+{"raw":2805,"archive_row":2916,"reason":"codebook category","label":"Fluorosis Deans Index: Lower right 1st molar (1M)"}
+{"raw":2806,"archive_row":2917,"reason":"codebook category","label":"Fluorosis Deans Index: Lower right 2nd bicuspid/2nd primary molar (2B)"}
+{"raw":2807,"archive_row":2918,"reason":"codebook category","label":"Fluorosis Deans Index: Lower right 2nd molar (2M)"}
+{"raw":2808,"archive_row":2919,"reason":"codebook category","label":"Fluorosis Deans Index: Lower right central incisor (CI)"}
+{"raw":2809,"archive_row":2920,"reason":"codebook category","label":"Fluorosis Deans Index: Lower right cuspid (C)"}
+{"raw":2810,"archive_row":2921,"reason":"codebook category","label":"Fluorosis Deans Index: Lower right lateral incisor (LI)"}
+{"raw":2811,"archive_row":2922,"reason":"codebook category","label":"Fluorosis Deans Index: Upper left 1st bicuspid/1st primary molar (1B)"}
+{"raw":2812,"archive_row":2923,"reason":"codebook category","label":"Fluorosis Deans Index: Upper left 1st molar (1M)"}
+{"raw":2813,"archive_row":2924,"reason":"codebook category","label":"Fluorosis Deans Index: Upper left 2nd bicuspid/2nd primary molar (2B)"}
+{"raw":2814,"archive_row":2925,"reason":"codebook category","label":"Fluorosis Deans Index: Upper left 2nd molar (2M)"}
+{"raw":2815,"archive_row":2926,"reason":"codebook category","label":"Fluorosis Deans Index: Upper left central incisor (CI)"}
+{"raw":2816,"archive_row":2927,"reason":"codebook category","label":"Fluorosis Deans Index: Upper left cuspid (C)"}
+{"raw":2817,"archive_row":2928,"reason":"codebook category","label":"Fluorosis Deans Index: Upper left lateral incisor (LI)"}
+{"raw":2818,"archive_row":2929,"reason":"codebook category","label":"Fluorosis Deans Index: Upper right 1st bicuspid/1st primary molar (1B)"}
+{"raw":2819,"archive_row":2930,"reason":"codebook category","label":"Fluorosis Deans Index: Upper right 1st molar (1M)"}
+{"raw":2820,"archive_row":2931,"reason":"codebook category","label":"Fluorosis Deans Index: Upper right 2nd bicuspid/2nd primary molar (2B)"}
+{"raw":2821,"archive_row":2932,"reason":"codebook category","label":"Fluorosis Deans Index: Upper right 2nd molar (2M)"}
+{"raw":2822,"archive_row":2933,"reason":"codebook category","label":"Fluorosis Deans Index: Upper right central incisor (CI)"}
+{"raw":2823,"archive_row":2934,"reason":"codebook category","label":"Fluorosis Deans Index: Upper right cuspid (C)"}
+{"raw":2824,"archive_row":2935,"reason":"codebook category","label":"Fluorosis Deans Index: Upper right lateral incisor (LI)"}
+{"raw":2825,"archive_row":2936,"reason":"codebook category","label":"Focal laser photocoagulation from the left eye. It can appear either as treatment of leaking retinal microaneurysms (MA Rx only) or in a grid pattern in macula done for the treatment of localized or diffuse macular edema (Grid only), or sometimes together"}
+{"raw":2826,"archive_row":2937,"reason":"codebook category","label":"Focal laser photocoagulation from the right eye. It can appear either as treatment of leaking retinal microaneurysms (MA Rx only) or in a grid pattern in macula done for the treatment of localized or diffuse macular edema (Grid only), or sometimes together"}
+{"raw":2827,"archive_row":2938,"reason":"codebook category","label":"Focal laser photocoagulation from the worse eye. It can appear either as treatment of leaking retinal microaneurysms (MA Rx only) or in a grid pattern in macula done for the treatment of localized or diffuse macular edema (Grid only), or sometimes together"}
+{"raw":2828,"archive_row":2939,"reason":"codebook category","label":"Forced Choice Odor Selection, Chocolate Scent"}
+{"raw":2829,"archive_row":2940,"reason":"codebook category","label":"Forced Choice Odor Selection, Grape Scent"}
+{"raw":2830,"archive_row":2941,"reason":"codebook category","label":"Forced Choice Odor Selection, Leather Scent"}
+{"raw":2831,"archive_row":2942,"reason":"codebook category","label":"Forced Choice Odor Selection, Natural Gas Scent"}
+{"raw":2832,"archive_row":2943,"reason":"codebook category","label":"Forced Choice Odor Selection, Onion Scent"}
+{"raw":2833,"archive_row":2944,"reason":"codebook category","label":"Forced Choice Odor Selection, Smoke Scent"}
+{"raw":2834,"archive_row":2945,"reason":"codebook category","label":"Forced Choice Odor Selection, Soap Scent"}
+{"raw":2835,"archive_row":2946,"reason":"codebook category","label":"Forced Choice Odor Selection, Strawberry Scent"}
+{"raw":2836,"archive_row":2947,"reason":"codebook category","label":"Four levels of retinopathy severity, from the left eye"}
+{"raw":2837,"archive_row":2948,"reason":"codebook category","label":"Four levels of retinopathy severity, from the right eye"}
+{"raw":2838,"archive_row":2949,"reason":"codebook category","label":"Four levels of retinopathy severity, from the worse eye. The worse eye is the eye with the more severe retinopathy"}
+{"raw":2842,"archive_row":2955,"reason":"codebook category","label":"Geographic atrophy from the left eye"}
+{"raw":2843,"archive_row":2956,"reason":"codebook category","label":"Geographic atrophy from the right eye"}
+{"raw":2844,"archive_row":2957,"reason":"codebook category","label":"Geographic atrophy from the worse eye"}
+{"raw":2845,"archive_row":2958,"reason":"codebook category","label":"Gingival bleeding sweep: Lower left quadrant"}
+{"raw":2846,"archive_row":2959,"reason":"codebook category","label":"Gingival bleeding sweep: Lower right quadrant"}
+{"raw":2847,"archive_row":2960,"reason":"codebook category","label":"Gingival bleeding sweep: Upper left quadrant"}
+{"raw":2848,"archive_row":2961,"reason":"codebook category","label":"Gingival bleeding sweep: Upper right quadrant"}
+{"raw":2850,"archive_row":2963,"reason":"codebook category","label":"Glaucoma, left eye"}
+{"raw":2851,"archive_row":2964,"reason":"codebook category","label":"Glaucoma, right eye"}
+{"raw":2852,"archive_row":2965,"reason":"quantitative scale unconfirmed","label":"GLMS rating for bitter when 1 mM quinine solution is painted on the tongue tip"}
+{"raw":2853,"archive_row":2966,"reason":"quantitative scale unconfirmed","label":"GLMS rating for bitter when 1 mM quinine solution is sampled with the whole mouth"}
+{"raw":2854,"archive_row":2967,"reason":"quantitative scale unconfirmed","label":"GLMS rating for salty taste when 1M NaCl is sampled with the whole mouth"}
+{"raw":2855,"archive_row":2968,"reason":"quantitative scale unconfirmed","label":"GLMS rating for salty taste when replicate 1M NaCl is sampled with the whole mouth"}
+{"raw":2856,"archive_row":2969,"reason":"quantitative scale unconfirmed","label":"GLMS rating for salty taste when replicate .32 M NaCl is sampled with the whole mouth"}
+{"raw":2857,"archive_row":2970,"reason":"quantitative scale unconfirmed","label":"GLMS rating when 1M NaCl solution is painted on the tongue tip"}
+{"raw":2858,"archive_row":2971,"reason":"quantitative scale unconfirmed","label":"GLMS rating when .32 M NaCl is sampled with the whole mouth"}
+{"raw":2859,"archive_row":2972,"reason":"category or procedure","label":"Gradability of images, left eye. This assumes at least one digital image of the left eye is available"}
+{"raw":2860,"archive_row":2973,"reason":"category or procedure","label":"Gradability of images, right eye. This assumes at least one digital image of the right eye is available"}
+{"raw":2861,"archive_row":2974,"reason":"codebook category","label":"Hard distinct drusen, from the left eye"}
+{"raw":2862,"archive_row":2975,"reason":"codebook category","label":"Hard distinct drusen, from the right eye"}
+{"raw":2863,"archive_row":2976,"reason":"codebook category","label":"Hard distinct drusen, from the worse eye"}
+{"raw":2864,"archive_row":2977,"reason":"codebook category","label":"Hard exudate in the left eye. Hard exudate is a result of lipoprotein deposition in the retina and is usually associated with macular edema"}
+{"raw":2865,"archive_row":2978,"reason":"codebook category","label":"Hard exudate in the right eye. Hard exudate is a result of lipoprotein deposition in the retina and is usually associated with macular edema"}
+{"raw":2866,"archive_row":2979,"reason":"codebook category","label":"Hard exudate in the worse eye. Hard exudate is a result of lipoprotein deposition in the retina and is usually associated with macular edema"}
+{"raw":2867,"archive_row":2980,"reason":"codebook category","label":"Heme, left eye"}
+{"raw":2868,"archive_row":2981,"reason":"codebook category","label":"Heme, right eye"}
+{"raw":2869,"archive_row":2982,"reason":"category or procedure","label":"If a condition exists in the macula which confounds the grader from evaluating Age Related Macular Degeneration (ARM) lesions from similar changes in the retina due to another process the eye is excluded (cannot grade) from evaluation of all ARM lesions from the right eye"}
+{"raw":2870,"archive_row":2983,"reason":"codebook category","label":"If VIQ110 = \"Yes\" record which eye(s) is/are affected"}
+{"raw":2871,"archive_row":2984,"reason":"codebook category","label":"If VIQ130 = \"Yes\" record which eye(s) is/are affected"}
+{"raw":2872,"archive_row":2985,"reason":"codebook category","label":"If VIQ150 = \"Yes\", record if the examinee brought their near work glasses, contacts, or a combination of glasses and/or contacts to the testing facility"}
+{"raw":2873,"archive_row":2986,"reason":"codebook category","label":"If VIQ180 = \"Yes\", record which eye(s) was/were operated on"}
+{"raw":2874,"archive_row":2987,"reason":"codebook category","label":"If VIQ200 = \"Yes\", record which eye(s) was/were operated on for cataracts"}
+{"raw":2875,"archive_row":2988,"reason":"codebook category","label":"If VIQ220 = \"Yes\", record if examinee brought their distance correction to the testing center"}
+{"raw":2876,"archive_row":2989,"reason":"codebook category","label":"If VIQ230 = \"Yes\", record the type of correction (glasses, contacts, or a combination of glasses and contacts) the SP has with them"}
+{"raw":2877,"archive_row":2990,"reason":"codebook category","label":"Impacted Cerumen, Left Ear"}
+{"raw":2878,"archive_row":2991,"reason":"codebook category","label":"Impacted Cerumen, Right Ear"}
+{"raw":2879,"archive_row":2992,"reason":"codebook category","label":"Incisor Trauma: Lower left central incisor (CI) traumatic injury code"}
+{"raw":2880,"archive_row":2993,"reason":"codebook category","label":"Incisor Trauma: Lower left lateral incisor (LI) traumatic injury code"}
+{"raw":2881,"archive_row":2994,"reason":"codebook category","label":"Incisor Trauma: Lower right central incisor (CI) traumatic injury code"}
+{"raw":2882,"archive_row":2995,"reason":"codebook category","label":"Incisor Trauma: Lower right lateral incisor (LI) traumatic injury code"}
+{"raw":2883,"archive_row":2996,"reason":"codebook category","label":"Incisor Trauma: Upper left central incisor (CI) traumatic injury code"}
+{"raw":2884,"archive_row":2997,"reason":"codebook category","label":"Incisor Trauma: Upper left lateral incisor (LI) traumatic injury code"}
+{"raw":2885,"archive_row":2998,"reason":"codebook category","label":"Incisor Trauma: Upper right central incisor (CI) traumatic injury code"}
+{"raw":2886,"archive_row":2999,"reason":"codebook category","label":"Incisor Trauma: Upper right lateral incisor (LI) traumatic injury code"}
+{"raw":2887,"archive_row":3000,"reason":"codebook category","label":"Increased retinal pigment and/or RPE depigmentation, a manifestation of early ARM in absence of signs of late ARM, from the left eye"}
+{"raw":2888,"archive_row":3001,"reason":"codebook category","label":"Increased retinal pigment and/or RPE depigmentation, a manifestation of early ARM in absence of signs of late ARM, from the right eye"}
+{"raw":2889,"archive_row":3002,"reason":"codebook category","label":"Increased retinal pigment and/or RPE depigmentation, a manifestation of early ARM in absence of signs of late ARM, from the worse eye"}
+{"raw":2890,"archive_row":3003,"reason":"codebook category","label":"Increased retinal pigment due to disruption of the retinal pigment epithelium in early ARM, from the left eye"}
+{"raw":2891,"archive_row":3004,"reason":"codebook category","label":"Increased retinal pigment due to disruption of the retinal pigment epithelium in early ARM, from the right eye"}
+{"raw":2892,"archive_row":3005,"reason":"codebook category","label":"Increased retinal pigment due to disruption of the retinal pigment epithelium in early ARM, from the worse eye"}
+{"raw":2901,"archive_row":3015,"reason":"codebook category","label":"Intraretinal Microvascular Abnormalities (IRMA), from the left eye. IRMA are retinal collateral vessels in areas of retinal ischemia indicating a more severe level of retinopathy. This variable is coded using the ETDRS photo standard, 8A. Eyes with IRMA>=8A have more severe disease than eyes with standard <8A"}
+{"raw":2902,"archive_row":3016,"reason":"codebook category","label":"Intraretinal Microvascular Abnormalities (IRMA), from the right eye. IRMA are retinal collateral vessels in areas of retinal ischemia indicating a more severe level of retinopathy. This variable is coded using the ETDRS photo standard, 8A. Eyes with IRMA>=8A have more severe disease than eyes with standard <8A"}
+{"raw":2903,"archive_row":3017,"reason":"codebook category","label":"Intraretinal Microvascular Abnormalities (IRMA), from the worse eye. IRMA are retinal collateral vessels in areas of retinal ischemia indicating a more severe level of retinopathy. This variable is coded using the ETDRS photo standard, 8A. Eyes with IRMA>=8A have more severe disease than eyes with standard <8A"}
+{"raw":2957,"archive_row":3071,"reason":"codebook category","label":"Large drusen, greater than or equal to 125 microns in diameter, from the left eye"}
+{"raw":2958,"archive_row":3072,"reason":"codebook category","label":"Large drusen, greater than or equal to 125 microns in diameter, from the right eye"}
+{"raw":2959,"archive_row":3073,"reason":"codebook category","label":"Large drusen, greater than or equal to 125 microns in diameter, from the worse eye"}
+{"raw":2960,"archive_row":3074,"reason":"codebook category","label":"Large drusen, greater than or equal to 500 microns in diameter, from the left eye"}
+{"raw":2961,"archive_row":3075,"reason":"codebook category","label":"Large drusen, greater than or equal to 500 microns in diameter, from the right eye"}
+{"raw":2962,"archive_row":3076,"reason":"codebook category","label":"Large drusen, greater than or equal to 500 microns in diameter, from the worse eye"}
+{"raw":2980,"archive_row":3094,"reason":"codebook category","label":"Left - Zone 1"}
+{"raw":2981,"archive_row":3095,"reason":"codebook category","label":"Left - Zone 2"}
+{"raw":2982,"archive_row":3096,"reason":"codebook category","label":"Left - Zone 3"}
+{"raw":2983,"archive_row":3097,"reason":"codebook category","label":"Left - Zone 4"}
+{"raw":2984,"archive_row":3098,"reason":"codebook category","label":"Left - Zone 5"}
+{"raw":2985,"archive_row":3099,"reason":"codebook category","label":"Left - Zone 6"}
+{"raw":2986,"archive_row":3100,"reason":"codebook category","label":"Left - Zone 7"}
+{"raw":2987,"archive_row":3101,"reason":"codebook category","label":"Left - Zone 8"}
+{"raw":2989,"archive_row":3103,"reason":"codebook category","label":"Lingual surface code for erosion assessment"}
+{"raw":2994,"archive_row":3108,"reason":"category or procedure","label":"Macular edema by clinical significance from the right eye. The definition for Clinically Significant Macular Edema (CSME), found in the NHANES Grading Protocol: CSME is considered present when edema involves the fovea or is within 500 microns of the fovea, or when a 1+disc area of edema is present with at least a portion of it within the macula"}
+{"raw":2995,"archive_row":3109,"reason":"category or procedure","label":"Macular edema by clinical significance from the worse eye. The definition for Clinically Significant Macular Edema (CSME), found in the NHANES Grading Protocol: CSME is considered present when edema involves the fovea or is within 500 microns of the fovea, or when a 1+disc area of edema is present with at least a portion of it within the macula"}
+{"raw":2996,"archive_row":3110,"reason":"category or procedure","label":"Macular edema by clinical significance. The definition for Clinically Significant Macular Edema (CSME), found in the NHANES Grading Protocol: CSME is considered present when edema involves the fovea or is within 500 microns of the fovea, or when a 1+disc area of edema is present with at least a portion of it within the macula"}
+{"raw":2997,"archive_row":3111,"reason":"codebook category","label":"Macular edema in the center from the left eye. Center involvement specifies involvement of the fovea by macular edema. Cysts indicate more severe involvement, usually associated with visual loss"}
+{"raw":2998,"archive_row":3112,"reason":"codebook category","label":"Macular edema in the center from the right eye. Center involvement specifies involvement of the fovea by macular edema. Cysts indicate more severe involvement, usually associated with visual loss"}
+{"raw":2999,"archive_row":3113,"reason":"codebook category","label":"Macular edema in the center from the worse eye. Center involvement specifies involvement of the fovea by macular edema. Cysts indicate more severe involvement, usually associated with visual loss"}
+{"raw":3021,"archive_row":3135,"reason":"codebook category","label":"N1 screening result code - Left Eye - Test 1"}
+{"raw":3022,"archive_row":3136,"reason":"codebook category","label":"N1 screening result code - Left Eye - Test 2"}
+{"raw":3023,"archive_row":3137,"reason":"codebook category","label":"N1 screening result code - Right Eye - Test 1"}
+{"raw":3024,"archive_row":3138,"reason":"codebook category","label":"N1 screening result code - Right Eye - Test 2"}
+{"raw":3025,"archive_row":3139,"reason":"codebook category","label":"N2 screening result code - Left Eye - Test 1"}
+{"raw":3026,"archive_row":3140,"reason":"codebook category","label":"N2 screening result code - Left Eye - Test 2"}
+{"raw":3027,"archive_row":3141,"reason":"codebook category","label":"N2 screening result code - Right Eye - Test 1"}
+{"raw":3028,"archive_row":3142,"reason":"codebook category","label":"N2 screening result code - Right Eye - Test 2"}
+{"raw":3029,"archive_row":3143,"reason":"codebook category","label":"N3 screening result code - Left Eye - Test 1"}
+{"raw":3030,"archive_row":3144,"reason":"codebook category","label":"N3 screening result code - Left Eye - Test 2"}
+{"raw":3031,"archive_row":3145,"reason":"codebook category","label":"N3 screening result code - Right Eye - Test 1"}
+{"raw":3032,"archive_row":3146,"reason":"codebook category","label":"N3 screening result code - Right Eye - Test 2"}
+{"raw":3033,"archive_row":3147,"reason":"codebook category","label":"N4 screening result code - Left Eye - Test 1"}
+{"raw":3034,"archive_row":3148,"reason":"codebook category","label":"N4 screening result code - Left Eye - Test 2"}
+{"raw":3035,"archive_row":3149,"reason":"codebook category","label":"N4 screening result code - Right Eye - Test 1"}
+{"raw":3036,"archive_row":3150,"reason":"codebook category","label":"N4 screening result code - Right Eye - Test 2"}
+{"raw":3037,"archive_row":3151,"reason":"codebook category","label":"N5 screening result code - Left Eye - Test 1"}
+{"raw":3038,"archive_row":3152,"reason":"codebook category","label":"N5 screening result code - Left Eye - Test 2"}
+{"raw":3039,"archive_row":3153,"reason":"codebook category","label":"N5 screening result code - Right Eye - Test 1"}
+{"raw":3040,"archive_row":3154,"reason":"codebook category","label":"N5 screening result code - Right Eye - Test 2"}
+{"raw":3041,"archive_row":3155,"reason":"codebook category","label":"N6 screening result code - Left Eye - Test 1"}
+{"raw":3042,"archive_row":3156,"reason":"codebook category","label":"N6 screening result code - Left Eye - Test 2"}
+{"raw":3043,"archive_row":3157,"reason":"codebook category","label":"N6 screening result code - Right Eye - Test 1"}
+{"raw":3044,"archive_row":3158,"reason":"codebook category","label":"N6 screening result code - Right Eye - Test 2"}
+{"raw":3045,"archive_row":3159,"reason":"codebook category","label":"N7 screening result code - Left Eye - Test 1"}
+{"raw":3046,"archive_row":3160,"reason":"codebook category","label":"N7 screening result code - Left Eye - Test 2"}
+{"raw":3047,"archive_row":3161,"reason":"codebook category","label":"N7 screening result code - Right Eye - Test 1"}
+{"raw":3048,"archive_row":3162,"reason":"codebook category","label":"N7 screening result code - Right Eye - Test 2"}
+{"raw":3049,"archive_row":3163,"reason":"codebook category","label":"N8 screening result code - Left Eye - Test 1"}
+{"raw":3050,"archive_row":3164,"reason":"codebook category","label":"N8 screening result code - Left Eye - Test 2"}
+{"raw":3051,"archive_row":3165,"reason":"codebook category","label":"N8 screening result code - Right Eye - Test 1"}
+{"raw":3052,"archive_row":3166,"reason":"codebook category","label":"N8 screening result code - Right Eye - Test 2"}
+{"raw":3053,"archive_row":3167,"reason":"codebook category","label":"Name of substance examinee tasted when 1 M NaCl was sampled in the whole mouth"}
+{"raw":3054,"archive_row":3168,"reason":"codebook category","label":"Name of substance examinee tasted when 1M NaCl was painted on the tongue tip"}
+{"raw":3055,"archive_row":3169,"reason":"codebook category","label":"Name of substance examinee tasted when 1mM quinine was painted on the tongue tip"}
+{"raw":3056,"archive_row":3170,"reason":"codebook category","label":"Name of substance examinee tasted when .32 M NaCl was sampled in the whole mouth"}
+{"raw":3057,"archive_row":3171,"reason":"codebook category","label":"Name of substance examinee tasted when bitter taste 1 (1 mM quinine) was sampled in the whole mouth"}
+{"raw":3058,"archive_row":3172,"reason":"codebook category","label":"Name of substance examinee tasted when replicate 1M NaCl was sampled with the whole mouth"}
+{"raw":3059,"archive_row":3173,"reason":"codebook category","label":"Name of substance examinee tasted when replicate .32 M NaCl was sampled with the whole mouth"}
+{"raw":3060,"archive_row":3174,"reason":"codebook category","label":"NI screening result code - Left Eye - Test 1"}
+{"raw":3061,"archive_row":3175,"reason":"codebook category","label":"NI screening result code - Left Eye - Test 2"}
+{"raw":3062,"archive_row":3176,"reason":"codebook category","label":"NI screening result code - Right Eye - Test 1"}
+{"raw":3063,"archive_row":3177,"reason":"codebook category","label":"NI screening result code - Right Eye - Test 2"}
+{"raw":3064,"archive_row":3178,"reason":"codebook category","label":"Normal: Left Ear Otoscopy"}
+{"raw":3065,"archive_row":3179,"reason":"codebook category","label":"Normal: Right Ear Otoscopy"}
+{"raw":3066,"archive_row":3180,"reason":"codebook category","label":"Notch, left eye"}
+{"raw":3067,"archive_row":3181,"reason":"codebook category","label":"Notch, right eye"}
+{"raw":3068,"archive_row":3182,"reason":"codebook category","label":"NS screening result code - Left Eye - Test 1"}
+{"raw":3069,"archive_row":3183,"reason":"codebook category","label":"NS screening result code -Right Eye - Test 1"}
+{"raw":3070,"archive_row":3184,"reason":"codebook category","label":"NS screening result code - Right Eye - Test 2"}
+{"raw":3071,"archive_row":3185,"reason":"codebook category","label":"NS screening result codes - Left Eye - Test 2"}
+{"raw":3072,"archive_row":3186,"reason":"codebook category","label":"Number of Anterior Functional Contacts"}
+{"raw":3074,"archive_row":3190,"reason":"codebook category","label":"Occlusal surface code for erosion assessment"}
+{"raw":3081,"archive_row":3197,"reason":"codebook category","label":"Other Exam Abnormality, Left Ear"}
+{"raw":3082,"archive_row":3198,"reason":"codebook category","label":"Other Exam Abnormality, Right Ear"}
+{"raw":3083,"archive_row":3199,"reason":"codebook category","label":"Other laser treatment for other conditions (i.e. local treatment for retinal detachment), from the left eye"}
+{"raw":3084,"archive_row":3200,"reason":"codebook category","label":"Other laser treatment for other conditions (i.e. local treatment for retinal detachment), from the right eye"}
+{"raw":3085,"archive_row":3201,"reason":"codebook category","label":"Other laser treatment for other conditions (i.e. local treatment for retinal detachment), from the worse eye"}
+{"raw":3086,"archive_row":3202,"reason":"codebook category","label":"Other non-carious root lesions (erosions/abrasions): Whole mouth"}
+{"raw":3090,"archive_row":3207,"reason":"codebook category","label":"Panretinal photocoagulation scars in the left eye. Panretinal photocoagulation in a scatter pattern across the retina or in specific areas outside the macular area later results in scarring and is a surrogate for having had active severe disease. Local and/or scatter photocoagulation is usually done to prevent preretinal and vitreous hemorrhage or the development of retinal new vessels"}
+{"raw":3091,"archive_row":3208,"reason":"codebook category","label":"Panretinal photocoagulation scars in the right eye. Panretinal photocoagulation in a scatter pattern across the retina or in specific areas outside the macular area later results in scarring and is a surrogate for having had active severe disease. Local and/or scatter photocoagulation is usually done to prevent preretinal and vitreous hemorrhage or the development of retinal new vessels"}
+{"raw":3092,"archive_row":3209,"reason":"codebook category","label":"Panretinal photocoagulation scars in the worse eye. Panretinal photocoagulation in a scatter pattern across the retina or in specific areas outside the macular area later results in scarring and is a surrogate for having had active severe disease. Local and/or scatter photocoagulation is usually done to prevent preretinal and vitreous hemorrhage or the development of retinal new vessels"}
+{"raw":3093,"archive_row":3210,"reason":"codebook category","label":"Periodontal bleeding from probing"}
+{"raw":3095,"archive_row":3212,"reason":"category or procedure","label":"Periodontal Status Code"}
+{"raw":3096,"archive_row":3215,"reason":"codebook category","label":"Photo Problem - Arc"}
+{"raw":3097,"archive_row":3216,"reason":"codebook category","label":"Photo Problem - Dust/Dirt"}
+{"raw":3098,"archive_row":3217,"reason":"codebook category","label":"Photo Problem - Field Definition"}
+{"raw":3099,"archive_row":3218,"reason":"codebook category","label":"Photo Problem - Haze"}
+{"raw":3100,"archive_row":3219,"reason":"codebook category","label":"Photo Problem - Illumination"}
+{"raw":3101,"archive_row":3220,"reason":"codebook category","label":"Photo Problem - Lashes"}
+{"raw":3102,"archive_row":3221,"reason":"codebook category","label":"Photo Problem - Other"}
+{"raw":3103,"archive_row":3222,"reason":"codebook category","label":"Photo Problem - Red Channel"}
+{"raw":3104,"archive_row":3223,"reason":"codebook category","label":"Photo Problems"}
+{"raw":3110,"archive_row":3229,"reason":"codebook category","label":"Pre-retinal hemorrhage or vitreous hemorrhage in the left eye. Pre-retinal hemorrhage or vitreous hemorrhage is a manifestation of proliferative retinopathy due to retinal ischemia. The more area is affected, the more severe the disease"}
+{"raw":3111,"archive_row":3230,"reason":"codebook category","label":"Pre-retinal hemorrhage or vitreous hemorrhage in the right eye. Pre-retinal hemorrhage or vitreous hemorrhage is a manifestation of proliferative retinopathy due to retinal ischemia. The more area is affected, the more severe the disease"}
+{"raw":3112,"archive_row":3231,"reason":"codebook category","label":"Pre-retinal hemorrhage or vitreous hemorrhage in the worse eye. Pre-retinal hemorrhage or vitreous hemorrhage is a manifestation of proliferative retinopathy due to retinal ischemia. The more area is affected, the more severe the disease"}
+{"raw":3113,"archive_row":3232,"reason":"category or procedure","label":"Prescription of the axis in the left lens used for distance correction"}
+{"raw":3114,"archive_row":3233,"reason":"category or procedure","label":"Prescription of the axis in the right lens used for distance correction"}
+{"raw":3115,"archive_row":3234,"reason":"category or procedure","label":"Prescription of the cylinder in the left lens used for distance correction"}
+{"raw":3116,"archive_row":3235,"reason":"category or procedure","label":"Prescription of the cylinder in the right lens used for distance correction"}
+{"raw":3117,"archive_row":3236,"reason":"category or procedure","label":"Prescription of the sphere in the left lens used for distance correction"}
+{"raw":3118,"archive_row":3237,"reason":"codebook category","label":"Presence of at least one tooth with a dental preventive sealant"}
+{"raw":3119,"archive_row":3238,"reason":"codebook category","label":"Presence of at least one tooth with a dental restoration"}
+{"raw":3120,"archive_row":3239,"reason":"codebook category","label":"Presence of at least one tooth with dental decay"}
+{"raw":3121,"archive_row":3243,"reason":"codebook category","label":"Presumed Ocular Histoplasmosis Syndrome, which usually manifests by peripapillary atrophic scars, focal round chorioretinal active lesions or punched out scars, from the left eye"}
+{"raw":3122,"archive_row":3244,"reason":"codebook category","label":"Presumed Ocular Histoplasmosis Syndrome, which usually manifests by peripapillary atrophic scars, focal round chorioretinal active lesions or punched out scars, from the right eye"}
+{"raw":3123,"archive_row":3245,"reason":"codebook category","label":"Presumed Ocular Histoplasmosis Syndrome, which usually manifests by peripapillary atrophic scars, focal round chorioretinal active lesions or punched out scars, from the worse eye"}
+{"raw":3125,"archive_row":3247,"reason":"codebook category","label":"Pure geographic atrophy in the absence of signs of Exudative ARM, left eye"}
+{"raw":3126,"archive_row":3248,"reason":"codebook category","label":"Pure geographic atrophy in the absence of signs of Exudative ARM, right eye"}
+{"raw":3127,"archive_row":3249,"reason":"codebook category","label":"Pure geographic atrophy in the absence of signs of Exudative ARM, worse eye"}
+{"raw":3130,"archive_row":3254,"reason":"codebook category","label":"Reflex Detected"}
+{"raw":3131,"archive_row":3257,"reason":"category or procedure","label":"Retinal arterio-venous nicking, a pinching of the vein at an artery crossing, from the left eye. May be secondary to hypertension. Refer to the NHANES Detailed Grading Protocol for more details"}
+{"raw":3132,"archive_row":3258,"reason":"category or procedure","label":"Retinal arterio-venous nicking, a pinching of the vein at an artery crossing, from the right eye. May be secondary to hypertension. Refer to the NHANES Detailed Grading Protocol for more details"}
+{"raw":3133,"archive_row":3259,"reason":"category or procedure","label":"Retinal arterio-venous nicking, a pinching of the vein at an artery crossing, from the worse eye. May be secondary to hypertension. Refer to the NHANES Detailed Grading Protocol for more details"}
+{"raw":3134,"archive_row":3260,"reason":"codebook category","label":"Retinal arteriolar embolus (Hollenhorst plaque), from the worse eye. Usually fibrin or cholesterol embolus seen in retinal arterioles, often at a bifurcation of the vessel"}
+{"raw":3135,"archive_row":3261,"reason":"codebook category","label":"Retinal artery occlusion (branch or central), a blockage of retinal arteriole or artery resulting in infarction of the retina, from the worse eye"}
+{"raw":3136,"archive_row":3262,"reason":"codebook category","label":"Retinal artery occlusion (branch or central), a blockage of retinal arteriole or artery resulting infarction of the retina, from the left eye"}
+{"raw":3137,"archive_row":3263,"reason":"codebook category","label":"Retinal artery occlusion (branch or central), a blockage of retinal arteriole or artery resulting infarction of the retina, from the right eye"}
+{"raw":3138,"archive_row":3264,"reason":"codebook category","label":"Retinal branch vein occlusion, a blockage of retinal branch venule (level 12 in the retinopathy severity scale, variable OPDURET), from the left eye"}
+{"raw":3139,"archive_row":3265,"reason":"codebook category","label":"Retinal branch vein occlusion, a blockage of retinal branch venule (level 12 in the retinopathy severity scale, variable OPDURET), from the right eye"}
+{"raw":3140,"archive_row":3266,"reason":"codebook category","label":"Retinal branch vein occlusion, a blockage of retinal branch venule (level 12 in the retinopathy severity scale, variable OPDURET), from the worse eye"}
+{"raw":3141,"archive_row":3267,"reason":"codebook category","label":"Retinal central vein occlusion (RCVO) from the left eye; blockage of the retinal central vein (level 12 in the retinal severity scale variable, OPDSRET)"}
+{"raw":3142,"archive_row":3268,"reason":"codebook category","label":"Retinal central vein occlusion (RCVO) from the right eye; blockage of the retinal central vein (level 12 in the retinal severity scale variable, OPDDRET)"}
+{"raw":3143,"archive_row":3269,"reason":"codebook category","label":"Retinal central vein occlusion (RCVO) from the worse eye; blockage of the retinal central vein (level 12 in the retinal severity scale variable, OPDURET)"}
+{"raw":3144,"archive_row":3270,"reason":"codebook category","label":"Retinal fibrous proliferation in the left eye. Retinal fibrous proliferation is a manifestation of proliferative retinopathy due to retinal ischemia. The more area affected, the greater the disease"}
+{"raw":3145,"archive_row":3271,"reason":"codebook category","label":"Retinal fibrous proliferation in the right eye. Retinal fibrous proliferation is a manifestation of proliferative retinopathy due to retinal ischemia. The more area affected, the greater the disease"}
+{"raw":3146,"archive_row":3272,"reason":"codebook category","label":"Retinal fibrous proliferation in the worse eye. Retinal fibrous proliferation is a manifestation of proliferative retinopathy due to retinal ischemia. The more area affected, the greater the disease"}
+{"raw":3147,"archive_row":3273,"reason":"category or procedure","label":"Retinal focal arteriolar narrowing, focal pinching or narrowing of the arteriole, from the left eye. May be secondary to hypertension. Refer to the NHANES Detailed Grading Protocol for more details"}
+{"raw":3148,"archive_row":3274,"reason":"category or procedure","label":"Retinal focal arteriolar narrowing, focal pinching or narrowing of the arteriole, from the right eye. May be secondary to hypertension. Refer to the NHANES Detailed Grading Protocol for more details"}
+{"raw":3149,"archive_row":3275,"reason":"category or procedure","label":"Retinal focal arteriolar narrowing, focal pinching or narrowing of the arteriole, from the worse eye. May be secondary to hypertension. Refer to the NHANES Detailed Grading Protocol for more details"}
+{"raw":3151,"archive_row":3278,"reason":"codebook category","label":"Retinal new vessels elsewhere outside the optic disc margin in the left eye. Retinal new vessels elsewhere outside the optic disc margin are a manifestation of proliferative retinopathy due to retinal ischemia. The more area affected, the more severe the disease"}
+{"raw":3152,"archive_row":3279,"reason":"codebook category","label":"Retinal new vessels elsewhere outside the optic disc margin in the right eye. Retinal new vessels elsewhere outside the optic disc margin are a manifestation of proliferative retinopathy due to retinal ischemia. The more area affected, the more severe the disease"}
+{"raw":3153,"archive_row":3280,"reason":"codebook category","label":"Retinal new vessels elsewhere outside the optic disc margin in the worse eye. Retinal new vessels elsewhere outside the optic disc margin are a manifestation of proliferative retinopathy due to retinal ischemia. The more area affected, the more severe the disease"}
+{"raw":3154,"archive_row":3281,"reason":"codebook category","label":"Retinal new vessels on the optic disc area, from the left eye. Retinal new vessels on the optic disc area are a manifestation of proliferative retinopathy due to retinal ischemia. This variable is coded using the ETDRS photo standard, 10A. Eyes with standard>=10A have more severe vessels than eyes with standard <10A"}
+{"raw":3155,"archive_row":3282,"reason":"codebook category","label":"Retinal new vessels on the optic disc area, from the right eye. Retinal new vessels on the optic disc area are a manifestation of proliferative retinopathy due to retinal ischemia. This variable is coded using the ETDRS photo standard, 10A. Eyes with standard>=10A have more severe vessels than eyes with standard <10A"}
+{"raw":3156,"archive_row":3283,"reason":"codebook category","label":"Retinal new vessels on the optic disc area, from the worse eye. Retinal new vessels on the optic disc area are a manifestation of proliferative retinopathy due to retinal ischemia. This variable is coded using the ETDRS photo standard, 10A. Eyes with standard>=10A have more new vessels than eyes with standard <10A"}
+{"raw":3157,"archive_row":3284,"reason":"codebook category","label":"Retinal Pigment Epithelial detachment/ Sensory Retinal detachment, a sign of exudative ARM, from the left eye"}
+{"raw":3158,"archive_row":3285,"reason":"codebook category","label":"Retinal Pigment Epithelial detachment/ Sensory Retinal detachment, a sign of exudative ARM, from the right eye"}
+{"raw":3159,"archive_row":3286,"reason":"codebook category","label":"Retinal Pigment Epithelial detachment/ Sensory Retinal detachment, a sign of exudative ARM, from the worse eye"}
+{"raw":3169,"archive_row":3296,"reason":"codebook category","label":"Retinal venous beading from the left eye. Venous beading is a manifestation of severe retinal ischemia"}
+{"raw":3170,"archive_row":3297,"reason":"codebook category","label":"Retinal venous beading from the right eye. Venous beading is a manifestation of severe retinal ischemia"}
+{"raw":3171,"archive_row":3298,"reason":"codebook category","label":"Retinal venous beading from the worse eye. Venous beading is a manifestation of severe retinal ischemia"}
+{"raw":3189,"archive_row":3316,"reason":"codebook category","label":"Right - Zone 1"}
+{"raw":3190,"archive_row":3317,"reason":"codebook category","label":"Right - Zone 2"}
+{"raw":3191,"archive_row":3318,"reason":"codebook category","label":"Right - Zone 3"}
+{"raw":3192,"archive_row":3319,"reason":"codebook category","label":"Right - Zone 4"}
+{"raw":3193,"archive_row":3320,"reason":"codebook category","label":"Right - Zone 5"}
+{"raw":3194,"archive_row":3321,"reason":"codebook category","label":"Right - Zone 6"}
+{"raw":3195,"archive_row":3322,"reason":"codebook category","label":"Right - Zone 7"}
+{"raw":3196,"archive_row":3323,"reason":"codebook category","label":"Right - Zone 8"}
+{"raw":3197,"archive_row":3324,"reason":"codebook category","label":"Root Caries"}
+{"raw":3198,"archive_row":3325,"reason":"codebook category","label":"Root restoration for reasons other than caries"}
+{"raw":3199,"archive_row":3326,"reason":"codebook category","label":"Root restorations for caries"}
+{"raw":3202,"archive_row":3330,"reason":"codebook category","label":"Size, left eye"}
+{"raw":3203,"archive_row":3331,"reason":"codebook category","label":"Size, right eye"}
+{"raw":3205,"archive_row":3333,"reason":"codebook category","label":"Soft distinct drusen, from the left eye"}
+{"raw":3206,"archive_row":3334,"reason":"codebook category","label":"Soft distinct drusen, from the right eye"}
+{"raw":3207,"archive_row":3335,"reason":"codebook category","label":"Soft distinct drusen, from the worse eye"}
+{"raw":3208,"archive_row":3336,"reason":"codebook category","label":"Soft exudate in the left eye. Soft exudate, sometimes called cotton wool spot, is due to retinal nerve fiber layer infarction, a result of retinal ischemia"}
+{"raw":3209,"archive_row":3337,"reason":"codebook category","label":"Soft exudate in the right eye. Soft exudate, sometimes called cotton wool spot, is due to retinal nerve fiber layer infarction, a result of retinal ischemia"}
+{"raw":3210,"archive_row":3338,"reason":"codebook category","label":"Soft exudate in the worse eye. Soft exudate, sometimes called cotton wool spot, is due to retinal nerve fiber layer infarction, a result of retinal ischemia"}
+{"raw":3211,"archive_row":3339,"reason":"codebook category","label":"Soft indistinct and/or soft distinct drusen from the left eye"}
+{"raw":3212,"archive_row":3340,"reason":"codebook category","label":"Soft indistinct and/or soft distinct drusen from the right eye"}
+{"raw":3213,"archive_row":3341,"reason":"codebook category","label":"Soft indistinct and/or soft distinct drusen from the worse eye"}
+{"raw":3214,"archive_row":3342,"reason":"codebook category","label":"Soft indistinct drusen from the left eye"}
+{"raw":3215,"archive_row":3343,"reason":"codebook category","label":"Soft indistinct drusen from the right eye"}
+{"raw":3216,"archive_row":3344,"reason":"codebook category","label":"Soft indistinct drusen from the worse eye"}
+{"raw":3224,"archive_row":3352,"reason":"codebook category","label":"Subretinal fibrous scar, a sign of exudative ARM, from the left eye"}
+{"raw":3225,"archive_row":3353,"reason":"codebook category","label":"Subretinal fibrous scar, a sign of exudative ARM, from the right eye"}
+{"raw":3226,"archive_row":3354,"reason":"codebook category","label":"Subretinal fibrous scar, a sign of exudative ARM, from the worse eye"}
+{"raw":3227,"archive_row":3355,"reason":"codebook category","label":"Subretinal hemorrhage, a sign of exudative ARM, from the left eye"}
+{"raw":3228,"archive_row":3356,"reason":"codebook category","label":"Subretinal hemorrhage, a sign of exudative ARM, from the right eye"}
+{"raw":3229,"archive_row":3357,"reason":"codebook category","label":"Subretinal hemorrhage, a sign of exudative ARM, from the worse eye"}
+{"raw":3230,"archive_row":3358,"reason":"codebook category","label":"Subretinal new vessels, a sign of exudative ARM, from the left eye"}
+{"raw":3231,"archive_row":3359,"reason":"codebook category","label":"Subretinal new vessels, a sign of exudative ARM, from the right eye"}
+{"raw":3232,"archive_row":3360,"reason":"codebook category","label":"Subretinal new vessels, a sign of exudative ARM, from the worse eye"}
+{"raw":3234,"archive_row":3362,"reason":"codebook category","label":"T1 screening result code - Left Eye - Test 1"}
+{"raw":3235,"archive_row":3363,"reason":"codebook category","label":"T1 screening result code - Left Eye - Test 2"}
+{"raw":3236,"archive_row":3364,"reason":"codebook category","label":"T1 screening result code - Right Eye - Test 1"}
+{"raw":3237,"archive_row":3365,"reason":"codebook category","label":"T1 screening result code - Right Eye - Test 2"}
+{"raw":3238,"archive_row":3366,"reason":"codebook category","label":"T2 screening result code - Left Eye - Test 1"}
+{"raw":3239,"archive_row":3367,"reason":"codebook category","label":"T2 screening result code - Left Eye - Test 2"}
+{"raw":3240,"archive_row":3368,"reason":"codebook category","label":"T2 screening result code - Right Eye - Test 1"}
+{"raw":3241,"archive_row":3369,"reason":"codebook category","label":"T2 screening result code - Right Eye - Test 2"}
+{"raw":3242,"archive_row":3370,"reason":"codebook category","label":"T3 screening result code - Left Eye - Test 1"}
+{"raw":3243,"archive_row":3371,"reason":"codebook category","label":"T3 screening result code - Left Eye - Test 2"}
+{"raw":3244,"archive_row":3372,"reason":"codebook category","label":"T3 screening result code - Right Eye - Test 1"}
+{"raw":3245,"archive_row":3373,"reason":"codebook category","label":"T3 screening result code - Right Eye - Test 2"}
+{"raw":3246,"archive_row":3374,"reason":"codebook category","label":"T4 screening result code - Left Eye - Test 1"}
+{"raw":3247,"archive_row":3375,"reason":"codebook category","label":"T4 screening result code - Left Eye - Test 2"}
+{"raw":3248,"archive_row":3376,"reason":"codebook category","label":"T4 screening result code - Right Eye - Test 1"}
+{"raw":3249,"archive_row":3377,"reason":"codebook category","label":"T4 screening result code - Right Eye - Test 2"}
+{"raw":3250,"archive_row":3378,"reason":"codebook category","label":"T5 screening result code - Left Eye - Test 1"}
+{"raw":3251,"archive_row":3379,"reason":"codebook category","label":"T5 screening result code - Left Eye - Test 2"}
+{"raw":3252,"archive_row":3380,"reason":"codebook category","label":"T5 screening result code - Right Eye - Test 1"}
+{"raw":3253,"archive_row":3381,"reason":"codebook category","label":"T5 screening result code - Right Eye - Test 2"}
+{"raw":3254,"archive_row":3382,"reason":"codebook category","label":"T6 screening result code - Left Eye - Test 1"}
+{"raw":3255,"archive_row":3383,"reason":"codebook category","label":"T6 screening result code - Left Eye - Test 2"}
+{"raw":3256,"archive_row":3384,"reason":"codebook category","label":"T6 screening result code - Right Eye - Test 1"}
+{"raw":3257,"archive_row":3385,"reason":"codebook category","label":"T6 screening result code - Right Eye - Test 2"}
+{"raw":3258,"archive_row":3386,"reason":"codebook category","label":"T7 screening result code - Left Eye - Test 1"}
+{"raw":3259,"archive_row":3387,"reason":"codebook category","label":"T7 screening result code - Left Eye - Test 2"}
+{"raw":3260,"archive_row":3388,"reason":"codebook category","label":"T7 screening result code - Right Eye - Test 1"}
+{"raw":3261,"archive_row":3389,"reason":"codebook category","label":"T7 screening result code - Right Eye - Test 2"}
+{"raw":3262,"archive_row":3390,"reason":"codebook category","label":"T8 screening result code - Left Eye - Test 1"}
+{"raw":3263,"archive_row":3391,"reason":"codebook category","label":"T8 screening result code - Left Eye - Test 2"}
+{"raw":3264,"archive_row":3392,"reason":"codebook category","label":"T8 screening result code - Right Eye - Test 1"}
+{"raw":3265,"archive_row":3393,"reason":"codebook category","label":"T8 screening result code - Right Eye - Test 2"}
+{"raw":3268,"archive_row":3396,"reason":"category or procedure","label":"The 3-level severity classification of age-related macular degeneration (ARM) from the left eye. Early ARM is defined by presence or absence of drusen and/or pigmentary abnormalities; late ARM by exudative ARM signs and/or geographic atrophy"}
+{"raw":3269,"archive_row":3397,"reason":"category or procedure","label":"The 3-level severity classification of age-related macular degeneration (ARM) from the right eye. Early ARM is defined by presence or absence of drusen and/or pigmentary abnormalities; late ARM by exudative ARM signs and/or geographic atrophy"}
+{"raw":3270,"archive_row":3398,"reason":"category or procedure","label":"The 3-level severity classification of age-related macular degeneration (ARM) from the worse eye. Early ARM is defined by presence or absence of drusen and/or pigmentary abnormalities; late ARM by exudative ARM signs and/or geographic atrophy"}
+{"raw":3271,"archive_row":3404,"reason":"quantitative scale unconfirmed","label":"The number of the last line the examinee read with one or fewer misses, that is the number of the last line where the examinee read at least four out of the five characters correctly. Line 1 has the largest print: line 5 has the smallest print"}
+{"raw":3272,"archive_row":3405,"reason":"category or procedure","label":"The prescription of the sphere in the right lens used for distance correction"}
+{"raw":3273,"archive_row":3406,"reason":"codebook category","label":"The presenting visual acuity of the left eye with usual correction"}
+{"raw":3274,"archive_row":3407,"reason":"codebook category","label":"The presenting visual acuity of the right eye with usual correction"}
+{"raw":3275,"archive_row":3410,"reason":"codebook category","label":"The visual acuity with objective refraction of the left eye"}
+{"raw":3276,"archive_row":3411,"reason":"codebook category","label":"The visual acuity with objective refraction of the right eye"}
+{"raw":3277,"archive_row":3412,"reason":"category or procedure","label":"This field is coded for the presence or absence of any retinopathy from the left eye"}
+{"raw":3278,"archive_row":3413,"reason":"category or procedure","label":"This field is coded for the presence or absence of any retinopathy from the right eye"}
+{"raw":3279,"archive_row":3414,"reason":"category or procedure","label":"This field is coded for the presence or absence of any retinopathy from the worse eye. The worse eye is the eye with the more severe retinopathy"}
+{"raw":3280,"archive_row":3415,"reason":"codebook category","label":"This summary variable provides information describing microaneurysms (MAS) only, blot hemorrhages (HEM) only, or both, using two severity levels from the ETDRS standard 2A, worse eye"}
+{"raw":3281,"archive_row":3416,"reason":"codebook category","label":"This summary variable provides information on describing microaneurysms (MAS) only, blot hemorrhages (HEM) only, or both using two severity levels using the ETDRS standard 2A, left eye"}
+{"raw":3282,"archive_row":3417,"reason":"codebook category","label":"This summary variable provides information on describing microaneurysms (MAS) only, blot hemorrhages (HEM) only, or both using two severity levels using the ETDRS standard 2A, right eye"}
+{"raw":3283,"archive_row":3418,"reason":"codebook category","label":"This variable provides information of other ocular conditions not graded elsewhere, from the left eye"}
+{"raw":3284,"archive_row":3419,"reason":"codebook category","label":"This variable provides information of other ocular conditions not graded elsewhere, from the right eye"}
+{"raw":3285,"archive_row":3420,"reason":"codebook category","label":"This variable provides information of other ocular conditions not graded elsewhere, from the worse eye"}
+{"raw":3286,"archive_row":3421,"reason":"codebook category","label":"This variable provides information only on eyes with retinal blot hemorrhages and no microaneurysms in the left eye"}
+{"raw":3287,"archive_row":3422,"reason":"codebook category","label":"This variable provides information only on eyes with retinal blot hemorrhages and no microaneurysms in the right eye"}
+{"raw":3288,"archive_row":3423,"reason":"codebook category","label":"This variable provides information only on eyes with retinal blot hemorrhages and no microaneurysms in the worse eye"}
+{"raw":3289,"archive_row":3424,"reason":"codebook category","label":"This variable provides information only on eyes with retinal microaneurysms and no retinal blot hemorrhage, left eye"}
+{"raw":3290,"archive_row":3425,"reason":"codebook category","label":"This variable provides information only on eyes with retinal microaneurysms and no retinal blot hemorrhage, right eye"}
+{"raw":3291,"archive_row":3426,"reason":"codebook category","label":"This variable provides information only on eyes with retinal microaneurysms and no retinal blot hemorrhage, worse eye"}
+{"raw":3296,"archive_row":3431,"reason":"category or procedure","label":"This variables provides information on the presence or absence of peripapillary atrophy, defined as retinal-choroidal atrophic area around the disc, from the left eye"}
+{"raw":3297,"archive_row":3432,"reason":"category or procedure","label":"This variables provides information on the presence or absence of peripapillary atrophy, defined as retinal-choroidal atrophic area around the disc, from the right eye"}
+{"raw":3298,"archive_row":3433,"reason":"category or procedure","label":"This variables provides information on the presence or absence of peripapillary atrophy, defined as retinal-choroidal atrophic area around the disc, from the worse eye"}
+{"raw":3299,"archive_row":3434,"reason":"codebook category","label":"Tilted, left eye"}
+{"raw":3300,"archive_row":3435,"reason":"codebook category","label":"Tilted, right eye"}
+{"raw":3307,"archive_row":3443,"reason":"codebook category","label":"Traction or traumatic retinal detachment (not ARM Pigment Epithelial Detachment), from the left eye"}
+{"raw":3308,"archive_row":3444,"reason":"codebook category","label":"Traction or traumatic retinal detachment (not ARM Pigment Epithelial Detachment), from the right eye"}
+{"raw":3309,"archive_row":3445,"reason":"codebook category","label":"Traction or traumatic retinal detachment (not ARM Pigment Epithelial Detachment), from the worse eye"}
+{"raw":3314,"archive_row":3450,"reason":"quantitative scale unconfirmed","label":"Tympanometric admittance waveform"}
+{"raw":3323,"archive_row":3459,"reason":"quantitative scale unconfirmed","label":"Wideband acoustic absorbance waveform"}
+{"raw":3328,"archive_row":3469,"reason":"codebook category","label":"Reader 1 Fitzpatrick skin type"}
+{"raw":3329,"archive_row":3470,"reason":"codebook category","label":"Reader 1 hand dermatitis"}
+{"raw":3330,"archive_row":3472,"reason":"codebook category","label":"Reader 1 hand dermatitis present forearms/hands"}
+{"raw":3331,"archive_row":3473,"reason":"codebook category","label":"Reader 1 hand dermatitis present palms"}
+{"raw":3332,"archive_row":3474,"reason":"codebook category","label":"Reader 1 psoriasis"}
+{"raw":3333,"archive_row":3476,"reason":"codebook category","label":"Reader 1 psoriasis present anterior legs"}
+{"raw":3334,"archive_row":3477,"reason":"codebook category","label":"Reader 1 psoriasis present back"}
+{"raw":3335,"archive_row":3478,"reason":"codebook category","label":"Reader 1 psoriasis present forearms/hands"}
+{"raw":3336,"archive_row":3479,"reason":"codebook category","label":"Reader 1 psoriasis present palms"}
+{"raw":3337,"archive_row":3480,"reason":"codebook category","label":"Reader 1 psoriasis present posterior legs"}
+{"raw":3338,"archive_row":3482,"reason":"codebook category","label":"Reader 2 Fitzpatrick skin type"}
+{"raw":3339,"archive_row":3483,"reason":"codebook category","label":"Reader 2 hand dermatitis"}
+{"raw":3340,"archive_row":3485,"reason":"codebook category","label":"Reader 2 hand dermatitis present forearms/hands"}
+{"raw":3341,"archive_row":3486,"reason":"codebook category","label":"Reader 2 hand dermatitis present palms"}
+{"raw":3342,"archive_row":3487,"reason":"codebook category","label":"Reader 2 psoriasis"}
+{"raw":3343,"archive_row":3489,"reason":"codebook category","label":"Reader 2 psoriasis present anterior legs"}
+{"raw":3344,"archive_row":3490,"reason":"codebook category","label":"Reader 2 psoriasis present back"}
+{"raw":3345,"archive_row":3491,"reason":"codebook category","label":"Reader 2 psoriasis present forearms/hands"}
+{"raw":3346,"archive_row":3492,"reason":"codebook category","label":"Reader 2 psoriasis present palms"}
+{"raw":3347,"archive_row":3493,"reason":"codebook category","label":"Reader 2 psoriasis present posterior legs"}
+{"raw":3348,"archive_row":3495,"reason":"codebook category","label":"Reader 6 Fitzpatrick Skin Type"}
+{"raw":3349,"archive_row":3496,"reason":"codebook category","label":"Reader 6 hand dermatitis"}
+{"raw":3350,"archive_row":3498,"reason":"codebook category","label":"Reader 6 hand dermatitis present forearms/hands"}
+{"raw":3351,"archive_row":3499,"reason":"codebook category","label":"Reader 6 hand dermatitis present palms"}
+{"raw":3352,"archive_row":3500,"reason":"codebook category","label":"Reader 6 psoriasis"}
+{"raw":3353,"archive_row":3502,"reason":"codebook category","label":"Reader 6 psoriasis present anterior legs"}
+{"raw":3354,"archive_row":3503,"reason":"codebook category","label":"Reader 6 psoriasis present back"}
+{"raw":3355,"archive_row":3504,"reason":"codebook category","label":"Reader 6 psoriasis present forearms/hands"}
+{"raw":3356,"archive_row":3505,"reason":"codebook category","label":"Reader 6 psoriasis present palms"}
+{"raw":3357,"archive_row":3506,"reason":"codebook category","label":"Reader 6 psoriasis present posterior legs"}
+{"raw":3364,"archive_row":3515,"reason":"quantitative scale unconfirmed","label":"Day sum: MIMS triaxial value"}
+{"raw":3367,"archive_row":3521,"reason":"quantitative scale unconfirmed","label":"Light - Overall average"}
+{"raw":3368,"archive_row":3522,"reason":"quantitative scale unconfirmed","label":"Moderate-Vigorous - Overall average"}
+{"raw":3371,"archive_row":3529,"reason":"quantitative scale unconfirmed","label":"Sedentary - Overall average"}
+{"raw":3372,"archive_row":3530,"reason":"quantitative scale unconfirmed","label":"Sleep - Overall average"}
+{"raw":3373,"archive_row":3539,"reason":"quantitative scale unconfirmed","label":"The intensity value recorded by the physical activity monitor"}
+{"raw":3429,"archive_row":3609,"reason":"quantitative scale unconfirmed","label":"1,4-dichlorobenzene (ug/cubic meter)"}
+{"raw":3553,"archive_row":3745,"reason":"codebook category","label":"2-Amino-3-methylimidazo[4,5-f]quinoline (IQ)"}
+{"raw":3573,"archive_row":3766,"reason":"quantitative scale unconfirmed","label":"2-(N-Ethyl-perfluorooctane sulfonamido) acetic acid"}
+{"raw":3596,"archive_row":3793,"reason":"codebook category","label":"3-fluoranthene"}
+{"raw":3620,"archive_row":3817,"reason":"codebook category","label":"Age"}
+{"raw":3621,"archive_row":3819,"reason":"codebook category","label":"Age Group"}
+{"raw":3626,"archive_row":3825,"reason":"codebook category","label":"Analyte Abbreviated Name"}
+{"raw":3631,"archive_row":3830,"reason":"quantitative scale unconfirmed","label":"B-HCCH"}
+{"raw":3633,"archive_row":3832,"reason":"quantitative scale unconfirmed","label":"BDE28"}
+{"raw":3636,"archive_row":3835,"reason":"quantitative scale unconfirmed","label":"Benzene (ug/cubic meter)"}
+{"raw":3644,"archive_row":3847,"reason":"codebook category","label":"Blood 1,1,1,2-tetrachloroethane"}
+{"raw":3652,"archive_row":3860,"reason":"codebook category","label":"Blood 1,2-Dibromo-3-chloropropane"}
+{"raw":3653,"archive_row":3862,"reason":"codebook category","label":"Blood 1,2-dibromoethane"}
+{"raw":3719,"archive_row":3932,"reason":"quantitative scale unconfirmed","label":"Chloroform (ug/cubic meter)"}
+{"raw":3720,"archive_row":3933,"reason":"quantitative scale unconfirmed","label":"Chlorohexadecafluorooxanonane sulfonate"}
+{"raw":3759,"archive_row":3980,"reason":"quantitative scale unconfirmed","label":"Dodecafluoro-3H-4,8-dioxanoate"}
+{"raw":3773,"archive_row":3994,"reason":"codebook category","label":"Ethnicity"}
+{"raw":3776,"archive_row":3998,"reason":"quantitative scale unconfirmed","label":"Ethylbenzene (ug/cubic meter)"}
+{"raw":3782,"archive_row":4005,"reason":"quantitative scale unconfirmed","label":"G-HCCH"}
+{"raw":3791,"archive_row":4015,"reason":"quantitative scale unconfirmed","label":"GenX"}
+{"raw":3795,"archive_row":4020,"reason":"quantitative scale unconfirmed","label":"HCB"}
+{"raw":3808,"archive_row":4036,"reason":"quantitative scale unconfirmed","label":"M,p-Xylene (ug/cubic meter)"}
+{"raw":3845,"archive_row":4077,"reason":"quantitative scale unconfirmed","label":"Mono-isobutyl pthalate"}
+{"raw":3857,"archive_row":4093,"reason":"quantitative scale unconfirmed","label":"MTBE (ug/cubic meter)"}
+{"raw":3859,"archive_row":4095,"reason":"codebook category","label":"N-acetyl-S-(1,2-dichlorovinyl)-L-cysteine"}
+{"raw":3862,"archive_row":4098,"reason":"codebook category","label":"N-acetyl-S-(2,2-Dichlorovinyl)-L-cysteine"}
+{"raw":3884,"archive_row":4120,"reason":"codebook category","label":"N-acetyl-s-(trichlorovinyl)-L-cysteine"}
+{"raw":3909,"archive_row":4147,"reason":"quantitative scale unconfirmed","label":"O-Xylene (ug/cubic meter)"}
+{"raw":3914,"archive_row":4152,"reason":"quantitative scale unconfirmed","label":"OP-DDT"}
+{"raw":3918,"archive_row":4156,"reason":"quantitative scale unconfirmed","label":"OXYCHLOR"}
+{"raw":3934,"archive_row":4172,"reason":"codebook category","label":"Paints"}
+{"raw":3938,"archive_row":4176,"reason":"quantitative scale unconfirmed","label":"PBBDE47"}
+{"raw":3941,"archive_row":4179,"reason":"quantitative scale unconfirmed","label":"PBDE100"}
+{"raw":3942,"archive_row":4180,"reason":"quantitative scale unconfirmed","label":"PBDE153"}
+{"raw":3943,"archive_row":4181,"reason":"quantitative scale unconfirmed","label":"PBDE66"}
+{"raw":3944,"archive_row":4182,"reason":"quantitative scale unconfirmed","label":"PBDE86"}
+{"raw":3945,"archive_row":4183,"reason":"quantitative scale unconfirmed","label":"PBDE99"}
+{"raw":4031,"archive_row":4269,"reason":"quantitative scale unconfirmed","label":"PCB138-158"}
+{"raw":4070,"archive_row":4308,"reason":"quantitative scale unconfirmed","label":"PCB196-203"}
+{"raw":4098,"archive_row":4336,"reason":"quantitative scale unconfirmed","label":"PDE154"}
+{"raw":4099,"archive_row":4337,"reason":"quantitative scale unconfirmed","label":"PDE183"}
+{"raw":4102,"archive_row":4341,"reason":"quantitative scale unconfirmed","label":"Perfluoro-1-heptanesulfonate"}
+{"raw":4104,"archive_row":4344,"reason":"quantitative scale unconfirmed","label":"Perfluorodecanoic acid"}
+{"raw":4106,"archive_row":4346,"reason":"quantitative scale unconfirmed","label":"Perfluorododecanoic acid"}
+{"raw":4112,"archive_row":4354,"reason":"quantitative scale unconfirmed","label":"Perfluorohexanoate"}
+{"raw":4118,"archive_row":4362,"reason":"quantitative scale unconfirmed","label":"Perfluorooctane sulfonic acid"}
+{"raw":4119,"archive_row":4363,"reason":"quantitative scale unconfirmed","label":"Perfluorooctanoic acid"}
+{"raw":4127,"archive_row":4374,"reason":"quantitative scale unconfirmed","label":"Pool identification number"}
+{"raw":4128,"archive_row":4375,"reason":"codebook category","label":"Pool Number"}
+{"raw":4129,"archive_row":4376,"reason":"quantitative scale unconfirmed","label":"PP-DDE7"}
+{"raw":4130,"archive_row":4377,"reason":"quantitative scale unconfirmed","label":"PP-DDT"}
+{"raw":4131,"archive_row":4378,"reason":"quantitative scale unconfirmed","label":"PPBB153"}
+{"raw":4141,"archive_row":4388,"reason":"codebook category","label":"Race"}
+{"raw":4147,"archive_row":4395,"reason":"cover","note":"Individually named serum PFAS concentrations remain as separate readouts.","label":"Serum perfluoroalkyl substances"}
+{"raw":4150,"archive_row":4398,"reason":"codebook category","label":"Sulfosulfuron"}
+{"raw":4162,"archive_row":4410,"reason":"quantitative scale unconfirmed","label":"T-NONA"}
+{"raw":4164,"archive_row":4412,"reason":"quantitative scale unconfirmed","label":"Tetrachloroethene (ug/cubic meter)"}
+{"raw":4168,"archive_row":4419,"reason":"quantitative scale unconfirmed","label":"Toluene (ug/cubic meter)"}
+{"raw":4183,"archive_row":4435,"reason":"quantitative scale unconfirmed","label":"Trichloroethene (ug/cubic meter)"}
+{"raw":7446,"archive_row":7698,"reason":"quantitative scale unconfirmed","label":"Mean ATT in Caudate"}
+{"raw":7447,"archive_row":7699,"reason":"quantitative scale unconfirmed","label":"Mean ATT in Cerebellum in grey matter"}
+{"raw":7448,"archive_row":7700,"reason":"quantitative scale unconfirmed","label":"Mean ATT in cerebrum in white matter"}
+{"raw":7449,"archive_row":7701,"reason":"quantitative scale unconfirmed","label":"Mean ATT in cerebrum in white matter and >50% cerebral partial volume"}
+{"raw":7450,"archive_row":7702,"reason":"quantitative scale unconfirmed","label":"Mean ATT in cortex in grey matter"}
+{"raw":7451,"archive_row":7703,"reason":"quantitative scale unconfirmed","label":"Mean ATT in Frontal Lobe in grey matter (left)"}
+{"raw":7452,"archive_row":7704,"reason":"quantitative scale unconfirmed","label":"Mean ATT in Frontal Lobe in grey matter (right)"}
+{"raw":7453,"archive_row":7705,"reason":"quantitative scale unconfirmed","label":"Mean ATT in Internal Carotid Artery vascular territory in grey matter"}
+{"raw":7454,"archive_row":7706,"reason":"quantitative scale unconfirmed","label":"Mean ATT in Occipital Lobe in grey matter (left)"}
+{"raw":7455,"archive_row":7707,"reason":"quantitative scale unconfirmed","label":"Mean ATT in Occipital Lobe in grey matter (right)"}
+{"raw":7456,"archive_row":7708,"reason":"quantitative scale unconfirmed","label":"Mean ATT in Parietal Lobe in grey matter (left)"}
+{"raw":7457,"archive_row":7709,"reason":"quantitative scale unconfirmed","label":"Mean ATT in Parietal Lobe in grey matter (right)"}
+{"raw":7458,"archive_row":7710,"reason":"quantitative scale unconfirmed","label":"Mean ATT in Putamen"}
+{"raw":7459,"archive_row":7711,"reason":"quantitative scale unconfirmed","label":"Mean ATT in Temporal Lobe in grey matter (left)"}
+{"raw":7460,"archive_row":7712,"reason":"quantitative scale unconfirmed","label":"Mean ATT in Temporal Lobe in grey matter (right)"}
+{"raw":7461,"archive_row":7713,"reason":"quantitative scale unconfirmed","label":"Mean ATT in Thalamus"}
+{"raw":7462,"archive_row":7714,"reason":"quantitative scale unconfirmed","label":"Mean ATT in VertebroBasilar Arteries vascular territories in grey matter"}
+{"raw":7463,"archive_row":7715,"reason":"quantitative scale unconfirmed","label":"Mean ATT in whole brain in grey matter"}
+{"raw":7464,"archive_row":7716,"reason":"quantitative scale unconfirmed","label":"Mean ATT in whole brain in white matter"}
+{"raw":7465,"archive_row":7717,"reason":"quantitative scale unconfirmed","label":"Mean CBF in Caudate"}
+{"raw":7466,"archive_row":7718,"reason":"quantitative scale unconfirmed","label":"Mean CBF in Cerebellum in grey matter"}
+{"raw":7467,"archive_row":7719,"reason":"quantitative scale unconfirmed","label":"Mean CBF in cerebrum in white matter"}
+{"raw":7468,"archive_row":7720,"reason":"quantitative scale unconfirmed","label":"Mean CBF in cerebrum in white matter and >50% cerebral partial volume"}
+{"raw":7469,"archive_row":7721,"reason":"quantitative scale unconfirmed","label":"Mean CBF in cortex in grey matter"}
+{"raw":7470,"archive_row":7722,"reason":"quantitative scale unconfirmed","label":"Mean CBF in Frontal Lobe in grey matter (left)"}
+{"raw":7471,"archive_row":7723,"reason":"quantitative scale unconfirmed","label":"Mean CBF in Frontal Lobe in grey matter (right)"}
+{"raw":7472,"archive_row":7724,"reason":"quantitative scale unconfirmed","label":"Mean CBF in Internal Carotid Artery vascular territory in grey matter"}
+{"raw":7473,"archive_row":7725,"reason":"quantitative scale unconfirmed","label":"Mean CBF in Occipital Lobe in grey matter (left)"}
+{"raw":7474,"archive_row":7726,"reason":"quantitative scale unconfirmed","label":"Mean CBF in Occipital Lobe in grey matter (right)"}
+{"raw":7475,"archive_row":7727,"reason":"quantitative scale unconfirmed","label":"Mean CBF in Parietal Lobe in grey matter (left)"}
+{"raw":7476,"archive_row":7728,"reason":"quantitative scale unconfirmed","label":"Mean CBF in Parietal Lobe in grey matter (right)"}
+{"raw":7477,"archive_row":7729,"reason":"quantitative scale unconfirmed","label":"Mean CBF in Putamen"}
+{"raw":7478,"archive_row":7730,"reason":"quantitative scale unconfirmed","label":"Mean CBF in Temporal Lobe in grey matter (left)"}
+{"raw":7479,"archive_row":7731,"reason":"quantitative scale unconfirmed","label":"Mean CBF in Temporal Lobe in grey matter (right)"}
+{"raw":7480,"archive_row":7732,"reason":"quantitative scale unconfirmed","label":"Mean CBF in Thalamus"}
+{"raw":7481,"archive_row":7733,"reason":"quantitative scale unconfirmed","label":"Mean CBF in VertebroBasilar Arteries vascular territories in grey matter"}
+{"raw":7482,"archive_row":7734,"reason":"quantitative scale unconfirmed","label":"Mean CBF in whole brain in grey matter"}
+{"raw":7483,"archive_row":7735,"reason":"quantitative scale unconfirmed","label":"Mean CBF in whole brain in white matter"}
+{"raw":8550,"reason":"categorical result","note":"Reported category. Quantitative derivatives receive separate rows where defined.","label":"APOE genotype"}
+{"raw":8553,"reason":"categorical result","note":"Reported category. Quantitative derivatives receive separate rows where defined.","label":"MTHFR genotype"}
+{"raw":8555,"reason":"categorical result","note":"Reported category. Quantitative derivatives receive separate rows where defined.","label":"HFE genotype"}
+{"raw":8558,"reason":"categorical result","note":"Reported category. Quantitative derivatives receive separate rows where defined.","label":"PNPLA3 genotype"}
+{"raw":8560,"reason":"categorical result","note":"Reported category. Quantitative derivatives receive separate rows where defined.","label":"TM6SF2 genotype"}
+{"raw":8562,"reason":"categorical result","note":"Reported category. Quantitative derivatives receive separate rows where defined.","label":"F5 genotype"}
+{"raw":8564,"reason":"categorical result","note":"Reported category. Quantitative derivatives receive separate rows where defined.","label":"F2 genotype"}
+{"raw":8566,"reason":"categorical result","note":"Reported category. Quantitative derivatives receive separate rows where defined.","label":"SERPINA1 genotype"}
+{"raw":8569,"reason":"categorical result","note":"Reported category. Quantitative derivatives receive separate rows where defined.","label":"CFTR genotype"}
+{"raw":8571,"reason":"categorical result","note":"Reported category. Quantitative derivatives receive separate rows where defined.","label":"HBB genotype"}
+{"raw":8573,"reason":"categorical result","note":"Reported category. Quantitative derivatives receive separate rows where defined.","label":"LCT regulatory region genotype"}
+{"raw":8575,"reason":"categorical result","note":"Reported category. Quantitative derivatives receive separate rows where defined.","label":"ALDH2 genotype"}
+{"raw":8577,"reason":"categorical result","note":"Reported category. Quantitative derivatives receive separate rows where defined.","label":"LDLR genetic test result"}
+{"raw":8579,"reason":"categorical result","note":"Reported category. Quantitative derivatives receive separate rows where defined.","label":"PCSK9 genetic test result"}
+{"raw":8581,"reason":"categorical result","note":"Reported category. Quantitative derivatives receive separate rows where defined.","label":"APOB genetic test result"}
+{"raw":8583,"reason":"categorical result","note":"Reported category. Quantitative derivatives receive separate rows where defined.","label":"BRCA1 genetic test result"}
+{"raw":8585,"reason":"categorical result","note":"Reported category. Quantitative derivatives receive separate rows where defined.","label":"BRCA2 genetic test result"}
+{"raw":8587,"reason":"categorical result","note":"Reported category. Quantitative derivatives receive separate rows where defined.","label":"MLH1 genetic test result"}
+{"raw":8589,"reason":"categorical result","note":"Reported category. Quantitative derivatives receive separate rows where defined.","label":"MSH2 genetic test result"}
+{"raw":8591,"reason":"categorical result","note":"Reported category. Quantitative derivatives receive separate rows where defined.","label":"MSH6 genetic test result"}
+{"raw":8593,"reason":"categorical result","note":"Reported category. Quantitative derivatives receive separate rows where defined.","label":"PMS2 genetic test result"}
+{"raw":8595,"reason":"categorical result","note":"Reported category. Quantitative derivatives receive separate rows where defined.","label":"CYP2D6 pharmacogenetic phenotype"}
+{"raw":8596,"reason":"categorical result","note":"Reported category. Quantitative derivatives receive separate rows where defined.","label":"CYP2C19 pharmacogenetic phenotype"}
+{"raw":8597,"reason":"categorical result","note":"Reported category. Quantitative derivatives receive separate rows where defined.","label":"CYP2C9 pharmacogenetic phenotype"}
+{"raw":8598,"reason":"categorical result","note":"Reported category. Quantitative derivatives receive separate rows where defined.","label":"DPYD pharmacogenetic phenotype"}
+{"raw":8599,"reason":"categorical result","note":"Reported category. Quantitative derivatives receive separate rows where defined.","label":"TPMT pharmacogenetic phenotype"}
+{"raw":8600,"reason":"categorical result","note":"Reported category. Quantitative derivatives receive separate rows where defined.","label":"SLCO1B1 pharmacogenetic phenotype"}
+{"raw":8601,"reason":"categorical result","note":"Reported category. Quantitative derivatives receive separate rows where defined.","label":"Inherited blood group haplotype"}
+{"raw":8602,"reason":"categorical result","note":"Reported category. Quantitative derivatives receive separate rows where defined.","label":"ABO blood group"}
+{"raw":8603,"reason":"categorical result","note":"Reported category. Quantitative derivatives receive separate rows where defined.","label":"RhD blood type"}
+{"raw":8664,"reason":"categorical result","note":"Overall self-rating.","label":"Self-rated general health category"}

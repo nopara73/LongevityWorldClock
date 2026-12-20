@@ -1,0 +1,69 @@
+# Reproduce the study
+
+## Run the equations
+
+Use Python 3.12 from the repository root. These two synthetic examples use the standard library only. The score has no unit and no calibration in years.
+
+```sh
+python -m lwc.score --sex men --input examples/men.json
+python -m lwc.score --sex women --input examples/women.json
+```
+
+Inspect the [men’s](men.md) or [women’s](women.md) curves, [protocols](measurements.md) and [results at each measurement budget](performance.md). The optional `--family common` accepts `examples/common-men.json` or `examples/common-women.json`. Formula versions are pinned by the release tag.
+
+## Rebuild from the public sources
+
+Allow several GB of free space, a 64-bit Python environment and access to the [276 source files](../evidence/files.json). The default two processes trade speed for memory. Use `--workers 1` on a smaller machine. Python 3.12.13 on Windows x64 was used for the original fit. Install the pinned dependencies inside a fresh virtual environment.
+
+```sh
+python -m venv .venv
+```
+
+Activate it with `.venv\Scripts\Activate.ps1` in PowerShell or `. .venv/bin/activate` on macOS or Linux. Then run
+
+```sh
+python -m pip install --require-hashes -r requirements/study.txt
+python -m lwc.reproduce
+```
+
+The command in [reproduce.py](../lwc/reproduce.py) checks the source hashes, starts a new study directory under `data/runs/`, and rebuilds the analysis without the published matrices, fitted curves or intermediate caches. Downloads can be reused with `--offline`. Set `LWC_DATA` to a private absolute path outside a synchronized folder to change storage. No record-level data is distributed here. Follow the data owners’ [public-use terms](https://www.cdc.gov/nchs/data_access/restrictions.htm). Never try to identify respondents.
+
+The runner sets each numerical thread pool to one and executes the following modules in order inside the isolated copy.
+
+| Command after `python -m` | Product |
+|---|---|
+| `lwc.files` | SHA-256 and byte count for each source |
+| `lwc.catalogue` | Inventory and seven selection rounds |
+| `lwc.measure` | Participant, measurement and weight tables |
+| `lwc.age` | Development-only weighted median profiles |
+| `lwc.phases` | Recorded visual assessments and age windows |
+| `lwc.screen` | Matched survival ranks, uncertainty and multiplicity |
+| `lwc.train` | Correlation model, group penalties, search and fitted equations |
+| `lwc.controls` | Same-panel linear controls |
+| `lwc.lock --freeze` | Hash boundary for evidence and fitted results |
+| `lwc.audit` | Internal and later-period comparisons |
+| `lwc.supplement` | Independent pair enumeration and supplementary checks |
+| `lwc.grip` | Post-lock protocol comparison on identical measured people |
+
+Standalone modules write into the checkout that runs them. Use the isolated runner for reproduction. The [recorded decisions](analysis-plan.md) and [design changes](model-decisions.md) belong to the training process. The runner replays the judgments in the evidence files. It cannot recreate the original human search or turn an existing survey into a new validation cohort.
+
+## Inspect the comparison
+
+The run directory contains `comparison.json` with an entry per output. Integer counts, decisions, order and identifiers must agree exactly. By default floating-point values are compared to absolute or relative tolerance 0.0000001. The hash manifest must match the files in its own directory. `--exact` also requires byte equality for the entire set including the manifest. Different numerical libraries can change nonlinear fits. Investigate discrepancies before replacing published files.
+
+[Internal men](../results/audit-men.json) and [women](../results/audit-women.json) each contain an `audit` and a `later` section. `all` evaluates one common population with missing tests estimated. `measured` uses only fully observed terms. `in_support` also enforces training limits. `common` evaluates the restricted complete-case family on everyone with that entire family measured. `common_small` requires just its selected inputs in range. These have different denominators.
+
+For each comparison, `small` is the selected panel, `full` the full candidate panel, `plain` the linear control in original units, `linear` the control after selected log transforms. Deltas are the selected score minus the named comparison on identical pairs. Pointwise confidence intervals condition on the fitted model. A missing interval indicates insufficient variance information. Retention uses Fieller intervals and may have no bounded interval when the full-model gain is uncertain.
+
+## Verify the publication
+
+Use Node.js 22 or later for the offline calculator tests. Check out the release tag for the final command or use `python -m paper.build --preview` for local edits.
+
+```sh
+python -m pip install --require-hashes -r requirements/test.txt
+python -m pytest
+ruff check lwc paper tests
+python -m paper.build
+```
+
+The [publication guide](publication.md) explains how the version, byline, PDF, equations and curve explorer are produced. [Age in years remains an open question](years.md).
