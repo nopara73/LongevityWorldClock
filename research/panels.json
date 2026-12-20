@@ -1,0 +1,79 @@
+{
+  "readings": {
+    "nfl": "Serum neurofilament light chain",
+    "grip": "Grip strength",
+    "hs_ctnt": "High-sensitivity cardiac troponin T",
+    "fev1": "Forced expiratory volume in one second",
+    "fev6": "Forced expiratory volume in six seconds",
+    "rdw": "Red cell distribution width",
+    "crp": "C-reactive protein",
+    "waist": "Waist circumference",
+    "height": "Standing height",
+    "weight": "Body weight",
+    "urine_albumin": "Urine albumin",
+    "urine_creatinine": "Urine creatinine",
+    "cystatin_c": "Cystatin C",
+    "nt_probnp": "NT-proBNP",
+    "glucose": "First-draw plasma glucose, no fasting restriction",
+    "trochanter_bmd": "Bone mineral density at the femoral trochanter"
+  },
+  "derived": {
+    "fev1_fev6": {
+      "name": "FEV1 / FEV6",
+      "inputs": ["fev1", "fev6"]
+    },
+    "relative_grip": {
+      "name": "Grip strength / body weight",
+      "inputs": ["grip", "weight"]
+    },
+    "uacr": {
+      "name": "Urine albumin-to-creatinine ratio",
+      "inputs": ["urine_albumin", "urine_creatinine"]
+    },
+    "wwi": {
+      "name": "Weight-adjusted waist index",
+      "inputs": ["waist", "weight"]
+    },
+    "conicity": {
+      "name": "Conicity index",
+      "inputs": ["waist", "height", "weight"]
+    },
+    "absi": {
+      "name": "A Body Shape Index",
+      "inputs": ["waist", "height", "weight"]
+    },
+    "rfm": {
+      "name": "Relative fat mass",
+      "inputs": ["waist", "height"]
+    },
+    "whtr": {
+      "name": "Waist-to-height ratio",
+      "inputs": ["waist", "height"]
+    },
+    "bri": {
+      "name": "Body roundness index",
+      "inputs": ["waist", "height"]
+    }
+  },
+  "panels": {
+    "men": {
+      "sex": "male",
+      "terms": ["nfl", "grip", "hs_ctnt", "fev1", "rdw", "crp", "fev1_fev6"]
+    },
+    "men-waist": {
+      "sex": "male",
+      "terms": [
+        "nfl", "grip", "relative_grip", "hs_ctnt", "rdw",
+        "wwi", "conicity", "absi", "rfm", "whtr", "bri"
+      ]
+    },
+    "women": {
+      "sex": "female",
+      "terms": [
+        "hs_ctnt", "fev1", "uacr", "rdw", "cystatin_c", "nt_probnp",
+        "wwi", "conicity", "absi", "glucose", "rfm", "whtr", "bri",
+        "waist", "trochanter_bmd"
+      ]
+    }
+  }
+}
