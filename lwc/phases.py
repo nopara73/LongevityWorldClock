@@ -111,7 +111,7 @@ def decide():
             else "Incompatible direction"
         )
         result.update(r9=True, **pos, favorable=expected, r10=aligned, reason=verdict)
-    summary = {f"r{i}": counts(out, lambda r: r[f"r{i}"]) for i in (8, 9, 10)}
+    summary = {k: counts(out, lambda r, key=k: r[key]) for k in ("r8", "r9", "r10")}
     write_json(RESULTS / "phases.json", dict(summary=summary, rows=out))
     print(summary)
     return out

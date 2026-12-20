@@ -499,7 +499,9 @@ def continuous(d, put, get):
         vals = d.filter(regex=rf"^OH[DX]\d\d{s}[MS]$")
         if not vals.empty:
             put(i, vals.where(vals.lt(99) & vals.ge(0)).mean(axis=1))
-    if "OHX02CSC" in d:
+    # Reproduce the frozen 2011–18 dental screen. OHXDEN_C has surface
+    # strings too, but uses a different status field (OHASCST3).
+    if wave in "GHIJ" and "OHX02CSC" in d:
         matrix = d[[f"OHX{j:02}CSC" for j in range(2, 32) if j not in (16, 17)]]
         put(
             6508,
@@ -594,7 +596,7 @@ def measure(d, eligible):
             raise ValueError(f"Misaligned metric {k} in {wave}")
         if k in data:
             raise ValueError(f"Metric {k} created twice")
-        value = x.astype(float, copy=False)
+        value = x.astype(float)
         data[k] = value.where(np.isfinite(value))
 
     def get(k):
@@ -682,7 +684,7 @@ def prepare(refresh=True):
             out = out.reindex(sorted(out.columns), axis=1).dropna(axis=1, how="all")
             out.columns = out.columns.astype(str)
         out.to_parquet(CACHE / f"{name}.parquet")
-    people, X, W = load()
+    people, X, _ = load()
     if (people.months.dropna() < 0).any() or not np.isfinite(X.fillna(0)).all().all():
         raise ValueError("Invalid follow-up or biomarker")
     counts = []

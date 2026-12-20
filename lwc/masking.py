@@ -85,13 +85,12 @@ def metrics(model, frame, universe, data, signs):
         x = data.mean[m].copy()
         x[~data.observed[m]] = np.nan
         x[:, drop] = np.nan
-        mu, sd = predict(x, shape.geometry.raw)
+        mu, _ = predict(x, shape.geometry.raw)
         v = mu[:, j]
         truth = data.raw_z[m, j]
         w = weights(frame[m])
         w /= w.sum()
-        center = lambda a: a - w @ a
-        uu, vv = center(truth), center(v)
+        uu, vv = truth - w @ truth, v - w @ v
         den = np.sqrt((w @ uu**2) * (w @ vv**2))
         check = summarize(frame[m], universe, dict(small=signs[k] * truth, hidden=signs[k] * v))
         result.append(

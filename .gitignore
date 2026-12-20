@@ -4,6 +4,8 @@
 /artifacts/
 /.artifacts/
 /outputs/
+/output/
+/tmp/
 /models/
 *.xpt
 *.sas7bdat

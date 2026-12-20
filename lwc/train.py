@@ -210,7 +210,7 @@ def finalize(job):
     selected = next(r for r in final["rows"] if r["budget"] == chosen["budget"])
     full = final["rows"][-1]
     ids = selected["ids"]
-    learner, _, _, train = prepare(sex, family, None)
+    learner, _, _, _ = prepare(sex, family, None)
     shape = learner.shape
     stability = []
     for i in shape.keys:

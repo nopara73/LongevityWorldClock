@@ -105,7 +105,7 @@ def pairs(frame, weighted=True):
     blocks = list(risk_sets(frame))
     if not blocks:
         return None
-    i, j = map(np.concatenate, zip(*blocks))
+    i, j = map(np.concatenate, zip(*blocks, strict=True))
     w = weights(frame) if weighted else np.ones(len(frame))
     return Pairs(i, j, w[i] * w[j], len(frame))
 
@@ -152,9 +152,11 @@ class Cluster:
         )
         if self.df > 0 and 0 < c < 1 and stderr > 1.0e-12:
             logse = stderr / (c * (1 - c))
-            l = logit(c)
-            lo, hi = expit(l + np.array([-1.0, 1.0]) * t.ppf(0.975, self.df) * logse)
-            out.update(lo=float(lo), hi=float(hi), p=float(2 * t.sf(abs(l / logse), self.df)))
+            location = logit(c)
+            lo, hi = expit(location + np.array([-1.0, 1.0]) * t.ppf(0.975, self.df) * logse)
+            out.update(
+                lo=float(lo), hi=float(hi), p=float(2 * t.sf(abs(location / logse), self.df))
+            )
         return out
 
     def diff(self, p, a, b):
