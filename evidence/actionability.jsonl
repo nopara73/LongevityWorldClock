@@ -1,0 +1,532 @@
+{"metric":7,"allow":true,"reason":"Blood pressure can respond to changes in fitness, body weight, diet or treatment."}
+{"metric":8,"allow":true,"reason":"Blood pressure can respond to changes in fitness, body weight, diet or treatment."}
+{"metric":9,"allow":true,"reason":"Training, recovery and treatment can change heart rate and the time between beats."}
+{"metric":10,"allow":true,"reason":"A raised temperature can return to baseline as illness resolves or is treated."}
+{"metric":11,"allow":true,"reason":"Breathing rate can change with respiratory health and recovery."}
+{"metric":12,"allow":true,"reason":"Oxygen saturation can improve when a reversible breathing problem is treated."}
+{"metric":13,"allow":true,"reason":"Autonomic regulation and beat-to-beat variation can change with training, recovery and sleep."}
+{"metric":16,"allow":true,"reason":"The peak reached on a test can change with conditioning or treatment. True maximum heart rate typically changes little.","reference":"https://pubmed.ncbi.nlm.nih.gov/10688280/"}
+{"metric":17,"allow":true,"reason":"Training can change how quickly heart rate falls after exercise."}
+{"metric":19,"allow":true,"reason":"An adult can gain or lose body mass."}
+{"metric":20,"allow":true,"reason":"Changes in fat or muscle can alter the circumference even with the same skeletal frame."}
+{"metric":21,"allow":true,"reason":"Changes in fat or muscle can alter the circumference even with the same skeletal frame."}
+{"metric":22,"allow":true,"reason":"Changes in fat or muscle can alter the circumference even with the same skeletal frame."}
+{"metric":27,"allow":true,"reason":"Body weight can change while adult height stays fixed."}
+{"metric":28,"allow":true,"reason":"Changes in fat or muscle can alter the circumference even with the same skeletal frame."}
+{"metric":29,"allow":true,"reason":"Changes in fat or muscle can alter the circumference even with the same skeletal frame."}
+{"metric":30,"allow":true,"reason":"Changes in fat or muscle can alter the circumference even with the same skeletal frame."}
+{"metric":31,"allow":true,"reason":"A change in waist circumference changes the result at the same height."}
+{"metric":32,"allow":true,"reason":"Either circumference can change as fat or muscle changes."}
+{"metric":36,"allow":true,"reason":"Lean tissue can change while adult height stays fixed."}
+{"metric":37,"allow":true,"reason":"Bones remodel during adulthood. The response to loading or bone treatment varies by site."}
+{"metric":39,"allow":true,"reason":"Aerobic training can change the pace or workload a person can sustain."}
+{"metric":52,"allow":true,"reason":"Strength training can change the force or load a person can produce."}
+{"metric":53,"allow":true,"reason":"Strength training can change the force or load a person can produce."}
+{"metric":54,"allow":true,"reason":"Strength and technique can change jumping performance."}
+{"metric":55,"allow":true,"reason":"Aerobic training can change the pace or workload a person can sustain."}
+{"metric":62,"allow":true,"reason":"Aerobic training can change the pace or workload a person can sustain."}
+{"metric":63,"allow":true,"reason":"Strength, balance and gait training can change walking or rising performance."}
+{"metric":64,"allow":true,"reason":"Strength, balance and gait training can change walking or rising performance."}
+{"metric":71,"allow":true,"reason":"Sleep timing and continuity can change with daily routines and treatment of sleep problems."}
+{"metric":72,"allow":true,"reason":"Sleep timing and continuity can change with daily routines and treatment of sleep problems."}
+{"metric":73,"allow":true,"reason":"Sleep timing and continuity can change with daily routines and treatment of sleep problems."}
+{"metric":74,"allow":true,"reason":"Sleep timing and continuity can change with daily routines and treatment of sleep problems."}
+{"metric":75,"allow":true,"reason":"Sleep timing and continuity can change with daily routines and treatment of sleep problems."}
+{"metric":76,"allow":true,"reason":"Sleep timing and continuity can change with daily routines and treatment of sleep problems."}
+{"metric":80,"allow":true,"reason":"Treating sleep-disordered breathing can change breathing interruptions and overnight oxygen levels."}
+{"metric":81,"allow":true,"reason":"Airway treatment can change the flow or volume of a forced breath."}
+{"metric":82,"allow":true,"reason":"Airway treatment can change the flow or volume of a forced breath."}
+{"metric":83,"allow":true,"reason":"Airway treatment can change the flow or volume of a forced breath."}
+{"metric":84,"allow":true,"reason":"Airway treatment can change the flow or volume of a forced breath."}
+{"metric":85,"allow":true,"reason":"Glucose patterns can change with meals, activity and treatment."}
+{"metric":86,"allow":true,"reason":"Glucose patterns can change with meals, activity and treatment."}
+{"metric":87,"allow":true,"reason":"Changes in average blood glucose affect how much sugar binds to the measured protein."}
+{"metric":88,"allow":true,"reason":"Glucose patterns can change with meals, activity and treatment."}
+{"metric":89,"allow":true,"reason":"Glucose patterns can change with meals, activity and treatment."}
+{"metric":92,"allow":true,"reason":"Glucose patterns can change with meals, activity and treatment."}
+{"metric":93,"allow":true,"reason":"Diet, weight and lipid treatment can change the circulating lipoprotein profile."}
+{"metric":94,"allow":true,"reason":"Diet, weight and lipid treatment can change the circulating lipoprotein profile."}
+{"metric":95,"allow":true,"reason":"Diet, weight and lipid treatment can change the circulating lipoprotein profile."}
+{"metric":96,"allow":true,"reason":"Diet, weight and lipid treatment can change the circulating lipoprotein profile."}
+{"metric":97,"allow":true,"reason":"Diet, weight and lipid treatment can change the circulating lipoprotein profile."}
+{"metric":98,"allow":true,"reason":"Diet, weight and lipid treatment can change the circulating lipoprotein profile."}
+{"metric":100,"allow":true,"reason":"New red cells reflect current nutrient supply, illness and recovery from anemia."}
+{"metric":101,"allow":true,"reason":"New red cells reflect current nutrient supply, illness and recovery from anemia."}
+{"metric":102,"allow":true,"reason":"New red cells reflect current nutrient supply, illness and recovery from anemia."}
+{"metric":103,"allow":true,"reason":"New red cells reflect current nutrient supply, illness and recovery from anemia."}
+{"metric":104,"allow":true,"reason":"New red cells reflect current nutrient supply, illness and recovery from anemia."}
+{"metric":105,"allow":true,"reason":"New red cells reflect current nutrient supply, illness and recovery from anemia."}
+{"metric":106,"allow":true,"reason":"New red cells reflect current nutrient supply, illness and recovery from anemia."}
+{"metric":107,"allow":true,"reason":"Platelet production and turnover can change as an underlying condition improves."}
+{"metric":108,"allow":true,"reason":"White cell numbers and proportions can shift as infection or inflammation resolves."}
+{"metric":109,"allow":true,"reason":"Kidney filtration can recover after reversible impairment. Established damage may persist."}
+{"metric":110,"allow":true,"reason":"Kidney filtration can recover after reversible impairment. Established damage may persist."}
+{"metric":111,"allow":true,"reason":"An imbalance can improve when its fluid, kidney or hormonal cause is corrected."}
+{"metric":112,"allow":true,"reason":"An imbalance can improve when its fluid, kidney or hormonal cause is corrected."}
+{"metric":113,"allow":true,"reason":"An imbalance can improve when its fluid, kidney or hormonal cause is corrected."}
+{"metric":114,"allow":true,"reason":"An imbalance can improve when its fluid, kidney or hormonal cause is corrected."}
+{"metric":115,"allow":true,"reason":"An imbalance can improve when its fluid, kidney or hormonal cause is corrected."}
+{"metric":117,"allow":true,"reason":"Kidney filtration can recover after reversible impairment. Established damage may persist."}
+{"metric":118,"allow":true,"reason":"Protein leakage into urine can decrease with blood pressure or glucose control."}
+{"metric":119,"allow":true,"reason":"Enzyme levels can fall as liver stress or another source of elevation improves."}
+{"metric":120,"allow":true,"reason":"Enzyme levels can fall as liver stress or another source of elevation improves."}
+{"metric":121,"allow":true,"reason":"Enzyme levels can fall as liver stress or another source of elevation improves."}
+{"metric":122,"allow":true,"reason":"Bilirubin can change as red cell breakdown or liver and bile flow problems resolve."}
+{"metric":123,"allow":true,"reason":"Nutrition, inflammation and protein loss can change the circulating protein level."}
+{"metric":124,"allow":true,"reason":"Nutrition, inflammation and protein loss can change the circulating protein level."}
+{"metric":125,"allow":true,"reason":"Enzyme levels can fall as liver stress or another source of elevation improves."}
+{"metric":126,"allow":true,"reason":"Iron stores and availability can change with diet, absorption or treatment of deficiency."}
+{"metric":127,"allow":true,"reason":"Iron stores and availability can change with diet, absorption or treatment of deficiency."}
+{"metric":128,"allow":true,"reason":"Iron stores and availability can change with diet, absorption or treatment of deficiency."}
+{"metric":129,"allow":true,"reason":"Iron stores and availability can change with diet, absorption or treatment of deficiency."}
+{"metric":130,"allow":true,"reason":"Intake, absorption and correction of a deficiency can change the measured nutrient level."}
+{"metric":131,"allow":true,"reason":"Intake, absorption and correction of a deficiency can change the measured nutrient level."}
+{"metric":132,"allow":true,"reason":"Intake, absorption and correction of a deficiency can change the measured nutrient level."}
+{"metric":133,"allow":true,"reason":"Intake, absorption and correction of a deficiency can change the measured nutrient level."}
+{"metric":135,"allow":true,"reason":"The inflammatory signal can decline as its cause resolves or responds to treatment."}
+{"metric":136,"allow":true,"reason":"Thyroid activity and treatment can change the measured blood level."}
+{"metric":137,"allow":true,"reason":"Thyroid activity and treatment can change the measured blood level."}
+{"metric":138,"allow":true,"reason":"Reproductive hormones can respond to energy balance, hormonal suppression or endocrine treatment."}
+{"metric":139,"allow":true,"reason":"Reproductive hormones can respond to energy balance, hormonal suppression or endocrine treatment."}
+{"metric":142,"allow":true,"reason":"Fluid intake and kidney function influence urine concentration and output."}
+{"metric":150,"allow":true,"reason":"Reproductive hormones can respond to energy balance, hormonal suppression or endocrine treatment."}
+{"metric":154,"allow":true,"reason":"Intraocular pressure can respond to eye drops and other treatment.","reference":"https://www.nei.nih.gov/eye-health-information/eye-conditions-and-diseases/glaucoma"}
+{"metric":155,"allow":true,"reason":"Treating an opacity such as a cataract can improve measured sensitivity without regenerating nerve fibers.","reference":"https://pubmed.ncbi.nlm.nih.gov/9400784/"}
+{"metric":156,"allow":true,"reason":"A reversible problem such as impacted earwax can raise a hearing threshold. Removing it can improve the reading.","reference":"https://pubmed.ncbi.nlm.nih.gov/12807656/"}
+{"metric":165,"allow":true,"reason":"Sleep and alertness can change reaction speed and attention lapses."}
+{"metric":166,"allow":true,"reason":"Attention, recovery and practice can change performance. Familiarity with the test can contribute."}
+{"metric":175,"allow":true,"reason":"Stored fat can increase or decrease, including within this region."}
+{"metric":196,"allow":true,"reason":"Training, nutrition and recovery can change the amount of lean tissue."}
+{"metric":198,"allow":true,"reason":"Bones remodel during adulthood. The response to loading or bone treatment varies by site."}
+{"metric":209,"allow":true,"reason":"Bones remodel during adulthood. The response to loading or bone treatment varies by site."}
+{"metric":224,"allow":true,"reason":"The rate of bone breakdown can change with treatment."}
+{"metric":231,"allow":true,"reason":"Training, nutrition and recovery can change the amount of lean tissue."}
+{"metric":232,"allow":true,"reason":"Stored fat can increase or decrease, including within this region."}
+{"metric":234,"allow":true,"reason":"Stored fat can increase or decrease, including within this region."}
+{"metric":237,"allow":true,"reason":"Stored fat can increase or decrease, including within this region."}
+{"metric":240,"allow":true,"reason":"Bones remodel during adulthood. The response to loading or bone treatment varies by site."}
+{"metric":242,"allow":true,"reason":"The reference is fixed. Changes in the measured bone value can move the T-score."}
+{"metric":248,"allow":true,"reason":"Bones remodel during adulthood. The response to loading or bone treatment varies by site."}
+{"metric":249,"allow":true,"reason":"The reference is fixed. Changes in the measured bone value can move the T-score."}
+{"metric":251,"allow":true,"reason":"Bones remodel during adulthood. The response to loading or bone treatment varies by site."}
+{"metric":257,"allow":true,"reason":"Bones remodel during adulthood. The response to loading or bone treatment varies by site."}
+{"metric":263,"allow":true,"reason":"Stored fat can increase or decrease, including within this region."}
+{"metric":265,"allow":true,"reason":"Stored fat can increase or decrease, including within this region."}
+{"metric":271,"allow":true,"reason":"Skull bone density has changed during osteoporosis treatment. Evidence specific to this site is limited.","reference":"https://pubmed.ncbi.nlm.nih.gov/18797147/"}
+{"metric":278,"allow":true,"reason":"Bones remodel during adulthood. The response to loading or bone treatment varies by site."}
+{"metric":279,"allow":true,"reason":"The reference is fixed. Changes in the measured bone value can move the T-score."}
+{"metric":299,"allow":true,"reason":"Bones remodel during adulthood. The response to loading or bone treatment varies by site."}
+{"metric":309,"allow":true,"reason":"Bones remodel during adulthood. The response to loading or bone treatment varies by site."}
+{"metric":310,"allow":true,"reason":"The reference is fixed. Changes in the measured bone value can move the T-score."}
+{"metric":314,"allow":true,"reason":"Bones remodel during adulthood. The response to loading or bone treatment varies by site."}
+{"metric":317,"allow":true,"reason":"Bones remodel during adulthood. The response to loading or bone treatment varies by site."}
+{"metric":320,"allow":true,"reason":"Bones remodel during adulthood. The response to loading or bone treatment varies by site."}
+{"metric":322,"allow":true,"reason":"Training, nutrition and recovery can change the amount of lean tissue."}
+{"metric":341,"allow":true,"reason":"Bones remodel during adulthood. The response to loading or bone treatment varies by site."}
+{"metric":345,"allow":true,"reason":"Training, nutrition and recovery can change the amount of lean tissue."}
+{"metric":350,"allow":true,"reason":"Bones remodel during adulthood. The response to loading or bone treatment varies by site."}
+{"metric":353,"allow":true,"reason":"Stored fat can increase or decrease, including within this region."}
+{"metric":354,"allow":true,"reason":"Training, nutrition and recovery can change the amount of lean tissue."}
+{"metric":359,"allow":true,"reason":"Bones remodel during adulthood. The response to loading or bone treatment varies by site."}
+{"metric":360,"allow":true,"reason":"Bones remodel during adulthood. The response to loading or bone treatment varies by site."}
+{"metric":377,"allow":true,"reason":"Bones remodel during adulthood. The response to loading or bone treatment varies by site."}
+{"metric":397,"allow":true,"reason":"The rate of new bone formation can change with treatment."}
+{"metric":434,"allow":true,"reason":"Bones remodel during adulthood. The response to loading or bone treatment varies by site."}
+{"metric":441,"allow":true,"reason":"Bones remodel during adulthood. The response to loading or bone treatment varies by site."}
+{"metric":455,"allow":true,"reason":"Stored fat can increase or decrease, including within this region."}
+{"metric":458,"allow":true,"reason":"Bones remodel during adulthood. The response to loading or bone treatment varies by site."}
+{"metric":459,"allow":true,"reason":"The reference is fixed. Changes in the measured bone value can move the T-score."}
+{"metric":460,"allow":true,"reason":"Training, nutrition and recovery can change the amount of lean tissue."}
+{"metric":464,"allow":true,"reason":"Stored fat can increase or decrease, including within this region."}
+{"metric":476,"allow":true,"reason":"Bones remodel during adulthood. The response to loading or bone treatment varies by site."}
+{"metric":482,"allow":true,"reason":"Training, nutrition and recovery can change the amount of lean tissue."}
+{"metric":484,"allow":true,"reason":"Stored fat can increase or decrease, including within this region."}
+{"metric":491,"allow":true,"reason":"Stored fat can increase or decrease, including within this region."}
+{"metric":492,"allow":true,"reason":"Stored fat can increase or decrease, including within this region."}
+{"metric":498,"allow":true,"reason":"Circulating AFP can fall when a source of excess production is treated."}
+{"metric":506,"allow":true,"reason":"Prostate inflammation or treatment of enlargement can change circulating PSA."}
+{"metric":512,"allow":true,"reason":"Leg circulation can improve in some adults. The index may stay stable despite improved walking ability.","reference":"https://pubmed.ncbi.nlm.nih.gov/34499318/"}
+{"metric":523,"allow":true,"reason":"Training, recovery and treatment can change heart rate and the time between beats."}
+{"metric":526,"allow":true,"reason":"Mass or circumference can change while adult height stays fixed."}
+{"metric":528,"allow":true,"reason":"Blood pressure can respond to changes in fitness, body weight, diet or treatment."}
+{"metric":529,"allow":true,"reason":"Blood pressure can respond to changes in fitness, body weight, diet or treatment."}
+{"metric":537,"allow":true,"reason":"Blood pressure can respond to changes in fitness, body weight, diet or treatment."}
+{"metric":545,"allow":true,"reason":"Heart rhythm, medications and electrolyte balance can affect repolarization time."}
+{"metric":558,"allow":true,"reason":"Training, recovery and treatment can change heart rate and the time between beats."}
+{"metric":570,"allow":true,"reason":"Blood troponin can decline as heart muscle injury resolves."}
+{"metric":584,"allow":true,"reason":"Pumping performance can change with recovery, conditioning and cardiac treatment."}
+{"metric":675,"allow":true,"reason":"Changes in cardiac strain and fluid load can change the peptide level."}
+{"metric":687,"allow":true,"reason":"Training, recovery and treatment can change heart rate and the time between beats."}
+{"metric":689,"allow":true,"reason":"Vascular function can change with training and blood pressure control."}
+{"metric":690,"allow":true,"reason":"A reversible electrolyte disturbance can widen the QRS. Correcting the disturbance can reverse that change.","reference":"https://pmc.ncbi.nlm.nih.gov/articles/PMC7651772/"}
+{"metric":691,"allow":true,"reason":"Heart rhythm, medications and electrolyte balance can affect repolarization time."}
+{"metric":718,"allow":true,"reason":"Training, recovery and treatment can change heart rate and the time between beats."}
+{"metric":775,"allow":true,"reason":"The inflammatory signal can decline as its cause resolves or responds to treatment."}
+{"metric":792,"allow":true,"reason":"Enzyme release can decline as injured tissue recovers."}
+{"metric":805,"allow":true,"reason":"Intake, absorption and correction of a deficiency can change the measured nutrient level."}
+{"metric":815,"allow":true,"reason":"Nutrition, sleep and the treatment of hormone disorders can alter the growth hormone axis."}
+{"metric":816,"allow":true,"reason":"Reproductive hormones can respond to energy balance, hormonal suppression or endocrine treatment."}
+{"metric":845,"allow":true,"reason":"Insulin secretion and circulating levels can change as insulin sensitivity changes."}
+{"metric":847,"allow":true,"reason":"Insulin secretion and circulating levels can change as insulin sensitivity changes."}
+{"metric":848,"allow":true,"reason":"Reproductive hormones can respond to energy balance, hormonal suppression or endocrine treatment."}
+{"metric":850,"allow":true,"reason":"An imbalance can improve when its fluid, kidney or hormonal cause is corrected."}
+{"metric":884,"allow":true,"reason":"Reversible difficulties with attention, sleep or cognition can change performance on this screening test."}
+{"metric":885,"allow":true,"reason":"Reversible difficulties with attention, sleep or cognition can change performance on this screening test."}
+{"metric":895,"allow":true,"reason":"Sleep and alertness can change reaction speed and attention lapses."}
+{"metric":896,"allow":true,"reason":"Sleep and alertness can change reaction speed and attention lapses."}
+{"metric":906,"allow":true,"reason":"Attention, recovery and practice can change performance. Familiarity with the test can contribute."}
+{"metric":911,"allow":true,"reason":"Strength, balance and gait training can change walking or rising performance."}
+{"metric":916,"allow":true,"reason":"Strength, balance and gait training can change walking or rising performance."}
+{"metric":920,"allow":true,"reason":"Mobility training or rehabilitation can change the range reached."}
+{"metric":924,"allow":true,"reason":"Training or rehabilitation can change the response to a standardized exercise test."}
+{"metric":934,"allow":true,"reason":"Postural control can improve with balance practice and rehabilitation."}
+{"metric":938,"allow":true,"reason":"Strength, balance and gait training can change walking or rising performance."}
+{"metric":947,"allow":true,"reason":"Training or rehabilitation can change the response to a standardized exercise test."}
+{"metric":948,"allow":true,"reason":"Strength and technique can change jumping performance."}
+{"metric":951,"allow":true,"reason":"Insulin secretion and circulating levels can change as insulin sensitivity changes."}
+{"metric":952,"allow":true,"reason":"Changes in average blood glucose affect how much sugar binds to the measured protein."}
+{"metric":959,"allow":true,"reason":"Changes in average blood glucose affect how much sugar binds to the measured protein."}
+{"metric":960,"allow":true,"reason":"Homocysteine can respond to correction of folate or B vitamin deficiencies."}
+{"metric":961,"allow":true,"reason":"Insulin secretion and circulating levels can change as insulin sensitivity changes."}
+{"metric":964,"allow":true,"reason":"Insulin secretion and circulating levels can change as insulin sensitivity changes."}
+{"metric":969,"allow":true,"reason":"Treatment of infection can change T-cell numbers and their relative proportions."}
+{"metric":975,"allow":true,"reason":"Clotting activity can change with illness, recovery or treatment."}
+{"metric":991,"allow":true,"reason":"Treatment of infection can change T-cell numbers and their relative proportions."}
+{"metric":1049,"allow":true,"reason":"Immature red cells in circulation can decline as the underlying stress resolves."}
+{"metric":1064,"allow":true,"reason":"Clotting activity can change with illness, recovery or treatment."}
+{"metric":1072,"allow":true,"reason":"New red cells reflect current nutrient supply, illness and recovery from anemia."}
+{"metric":1077,"allow":true,"reason":"New red cells reflect current nutrient supply, illness and recovery from anemia."}
+{"metric":1093,"allow":true,"reason":"The measured value can rebound after hormonal suppression ends. This does not establish that the egg supply increased.","reference":"https://pubmed.ncbi.nlm.nih.gov/31831368/"}
+{"metric":1094,"allow":true,"reason":"The measured value can rebound after hormonal suppression ends. This does not establish that the egg supply increased.","reference":"https://pubmed.ncbi.nlm.nih.gov/31831368/"}
+{"metric":1096,"allow":true,"reason":"Adrenal hormone concentrations can change with health and endocrine treatment."}
+{"metric":1097,"allow":true,"reason":"Adrenal hormone concentrations can change with health and endocrine treatment."}
+{"metric":1098,"allow":true,"reason":"Reproductive hormones can respond to energy balance, hormonal suppression or endocrine treatment."}
+{"metric":1099,"allow":true,"reason":"Parathyroid hormone can respond to changes in calcium and vitamin D status."}
+{"metric":1103,"allow":true,"reason":"Iron stores and availability can change with diet, absorption or treatment of deficiency."}
+{"metric":1104,"allow":true,"reason":"Changes in metabolic and hormonal health can alter the amount of binding protein."}
+{"metric":1125,"allow":true,"reason":"The inflammatory signal can decline as its cause resolves or responds to treatment."}
+{"metric":1136,"allow":true,"reason":"Antibody concentrations can shift as an infection or immune condition changes."}
+{"metric":1137,"allow":true,"reason":"Antibody concentrations can shift as an infection or immune condition changes."}
+{"metric":1215,"allow":true,"reason":"Antibody levels can change with thyroid autoimmunity and its treatment. Individual responses vary."}
+{"metric":1216,"allow":true,"reason":"Antibody levels can change with thyroid autoimmunity and its treatment. Individual responses vary."}
+{"metric":1222,"allow":true,"reason":"Diet, weight and lipid treatment can change the circulating lipoprotein profile."}
+{"metric":1224,"allow":true,"reason":"Diet, weight and lipid treatment can change the circulating lipoprotein profile."}
+{"metric":1226,"allow":true,"reason":"Diet, weight and lipid treatment can change the circulating lipoprotein profile."}
+{"metric":1229,"allow":true,"reason":"Diet, weight and lipid treatment can change the circulating lipoprotein profile."}
+{"metric":1230,"allow":true,"reason":"Diet, weight and lipid treatment can change the circulating lipoprotein profile."}
+{"metric":1231,"allow":true,"reason":"Diet, weight and lipid treatment can change the circulating lipoprotein profile."}
+{"metric":1232,"allow":true,"reason":"Diet, weight and lipid treatment can change the circulating lipoprotein profile."}
+{"metric":1235,"allow":true,"reason":"Diet, weight and lipid treatment can change the circulating lipoprotein profile."}
+{"metric":1248,"allow":true,"reason":"Bilirubin can change as red cell breakdown or liver and bile flow problems resolve."}
+{"metric":1254,"allow":true,"reason":"Bilirubin can change as red cell breakdown or liver and bile flow problems resolve."}
+{"metric":1266,"allow":true,"reason":"Changes in liver fat can alter this reading."}
+{"metric":1267,"allow":true,"reason":"Changes in liver fat can alter this reading."}
+{"metric":1268,"allow":true,"reason":"The measured liver signal can change as inflammation or fibrosis improves."}
+{"metric":1276,"allow":true,"reason":"Protein leakage into urine can decrease with blood pressure or glucose control."}
+{"metric":1282,"allow":true,"reason":"Diet and medication can shift the composition of the gut microbial community."}
+{"metric":1285,"allow":true,"reason":"Some interventions have changed measured telomere length. Effects vary and small changes may reflect assay noise.","reference":"https://pubmed.ncbi.nlm.nih.gov/35760212/"}
+{"metric":1290,"allow":true,"reason":"Some exercise trials found a change in hippocampal volume. Results across trials differ.","reference":"https://pubmed.ncbi.nlm.nih.gov/21282661/"}
+{"metric":1326,"allow":true,"reason":"Intake, absorption and correction of a deficiency can change the measured nutrient level."}
+{"metric":1390,"allow":true,"reason":"Intake, absorption and correction of a deficiency can change the measured nutrient level."}
+{"metric":1409,"allow":true,"reason":"Dietary fat composition can change the measured fatty acid profile."}
+{"metric":1425,"allow":true,"reason":"Intake, absorption and correction of a deficiency can change the measured nutrient level."}
+{"metric":1426,"allow":true,"reason":"Intake, absorption and correction of a deficiency can change the measured nutrient level."}
+{"metric":1427,"allow":true,"reason":"Dietary fat composition can change the measured fatty acid profile."}
+{"metric":1429,"allow":true,"reason":"Resting energy use can change with lean mass, energy balance or thyroid function."}
+{"metric":1430,"allow":true,"reason":"Intake, absorption and correction of a deficiency can change the measured nutrient level."}
+{"metric":1433,"allow":true,"reason":"An imbalance can improve when its fluid, kidney or hormonal cause is corrected."}
+{"metric":1435,"allow":true,"reason":"Intake, absorption and correction of a deficiency can change the measured nutrient level."}
+{"metric":1561,"allow":true,"reason":"Protein leakage into urine can decrease with blood pressure or glucose control."}
+{"metric":1586,"allow":true,"reason":"Fluid intake and kidney function influence urine concentration and output."}
+{"metric":1623,"allow":true,"reason":"An imbalance can improve when its fluid, kidney or hormonal cause is corrected."}
+{"metric":1768,"allow":true,"reason":"Visual acuity can improve with correction or treatment even when the underlying refractive error persists.","reference":"https://www.nei.nih.gov/eye-health-information/eye-conditions-and-diseases/refractive-errors"}
+{"metric":1769,"allow":true,"reason":"Visual acuity can improve with correction or treatment even when the underlying refractive error persists.","reference":"https://www.nei.nih.gov/eye-health-information/eye-conditions-and-diseases/refractive-errors"}
+{"metric":1770,"allow":true,"reason":"Visual acuity can improve with correction or treatment even when the underlying refractive error persists.","reference":"https://www.nei.nih.gov/eye-health-information/eye-conditions-and-diseases/refractive-errors"}
+{"metric":1879,"allow":true,"reason":"Treating sleep-disordered breathing can change breathing interruptions and overnight oxygen levels."}
+{"metric":2235,"allow":true,"reason":"Correcting vitamin B12 deficiency can lower a raised methylmalonic acid concentration."}
+{"metric":2612,"allow":true,"reason":"Dietary fat composition can change the measured fatty acid profile."}
+{"metric":2651,"allow":true,"reason":"Dietary fat composition can change the measured fatty acid profile."}
+{"metric":2655,"allow":true,"reason":"Diet, weight and lipid treatment can change the circulating lipoprotein profile."}
+{"metric":2656,"allow":true,"reason":"Dietary fat composition can change the measured fatty acid profile."}
+{"metric":2719,"allow":true,"reason":"Diet, weight and lipid treatment can change the circulating lipoprotein profile."}
+{"metric":6458,"allow":true,"reason":"Attention, recovery and practice can change performance. Familiarity with the test can contribute."}
+{"metric":6462,"allow":true,"reason":"Autonomic regulation and beat-to-beat variation can change with training, recovery and sleep."}
+{"metric":6463,"allow":true,"reason":"Autonomic regulation and beat-to-beat variation can change with training, recovery and sleep."}
+{"metric":6464,"allow":true,"reason":"Autonomic regulation and beat-to-beat variation can change with training, recovery and sleep."}
+{"metric":6465,"allow":true,"reason":"Autonomic regulation and beat-to-beat variation can change with training, recovery and sleep."}
+{"metric":6466,"allow":true,"reason":"Autonomic regulation and beat-to-beat variation can change with training, recovery and sleep."}
+{"metric":6472,"allow":true,"reason":"Aerobic training can change the pace or workload a person can sustain."}
+{"metric":6473,"allow":true,"reason":"Aerobic training can change the pace or workload a person can sustain."}
+{"metric":6476,"allow":true,"reason":"Training or rehabilitation can change the response to a standardized exercise test."}
+{"metric":6478,"allow":true,"reason":"Strength training can change the force or load a person can produce."}
+{"metric":6480,"allow":true,"reason":"Sleep timing and continuity can change with daily routines and treatment of sleep problems."}
+{"metric":6481,"allow":true,"reason":"Sleep timing and continuity can change with daily routines and treatment of sleep problems."}
+{"metric":6483,"allow":true,"reason":"Sleep stage duration can change with sleep opportunity and treatment of sleep disruption."}
+{"metric":6484,"allow":true,"reason":"Sleep stage duration can change with sleep opportunity and treatment of sleep disruption."}
+{"metric":6486,"allow":true,"reason":"Glucose patterns can change with meals, activity and treatment."}
+{"metric":6489,"allow":true,"reason":"Glucose patterns can change with meals, activity and treatment."}
+{"metric":6499,"allow":true,"reason":"Postural control can improve with balance practice and rehabilitation."}
+{"metric":6508,"allow":true,"reason":"Treating existing cavities can reduce the number of teeth with untreated decay.","reference":"https://www.cdc.gov/nchs/data/series/sr_11/sr11_248.pdf"}
+{"metric":6512,"allow":true,"reason":"Breathing control and tolerance can change the time achieved under the same test conditions."}
+{"metric":6513,"allow":true,"reason":"Breathing control and tolerance can change the time achieved under the same test conditions."}
+{"metric":6518,"allow":true,"reason":"Postural control can improve with balance practice and rehabilitation."}
+{"metric":6521,"allow":true,"reason":"Training can improve muscular endurance."}
+{"metric":6527,"allow":true,"reason":"Aerobic training can change the pace or workload a person can sustain."}
+{"metric":6528,"allow":true,"reason":"Aerobic training can change the pace or workload a person can sustain."}
+{"metric":6536,"allow":true,"reason":"Strength, balance and gait training can change walking or rising performance."}
+{"metric":6537,"allow":true,"reason":"Strength, balance and gait training can change walking or rising performance."}
+{"metric":6538,"allow":true,"reason":"Changeable abilities and symptoms contribute to this score, even if some items stay fixed."}
+{"metric":6553,"allow":true,"reason":"Blood pressure can respond to changes in fitness, body weight, diet or treatment."}
+{"metric":6554,"allow":true,"reason":"Blood pressure can respond to changes in fitness, body weight, diet or treatment."}
+{"metric":6555,"allow":true,"reason":"Blood pressure can respond to changes in fitness, body weight, diet or treatment."}
+{"metric":6556,"allow":true,"reason":"Blood pressure can respond to changes in fitness, body weight, diet or treatment."}
+{"metric":6557,"allow":true,"reason":"Blood pressure can respond to changes in fitness, body weight, diet or treatment."}
+{"metric":6558,"allow":true,"reason":"Blood pressure can respond to changes in fitness, body weight, diet or treatment."}
+{"metric":6559,"allow":true,"reason":"Blood pressure can respond to changes in fitness, body weight, diet or treatment."}
+{"metric":6560,"allow":true,"reason":"Blood pressure can respond to changes in fitness, body weight, diet or treatment."}
+{"metric":6561,"allow":true,"reason":"The difference between waking and sleeping blood pressure can change with sleep and treatment."}
+{"metric":6603,"allow":true,"reason":"Glucose and insulin responses can both change."}
+{"metric":6610,"allow":true,"reason":"Both AST and the platelet count can change."}
+{"metric":6612,"allow":true,"reason":"The measured liver signal can change as inflammation or fibrosis improves."}
+{"metric":6616,"allow":true,"reason":"Postural control can improve with balance practice and rehabilitation."}
+{"metric":6676,"allow":true,"reason":"Strength, balance and gait training can change walking or rising performance."}
+{"metric":6617,"allow":true,"reason":"Reversible difficulties with attention, sleep or cognition can change performance on this screening test."}
+{"metric":6619,"allow":true,"reason":"Reversible difficulties with attention, sleep or cognition can change performance on this screening test."}
+{"metric":6620,"allow":true,"reason":"Reversible difficulties with attention, sleep or cognition can change performance on this screening test."}
+{"metric":6622,"allow":true,"reason":"Diet and medication can shift the composition of the gut microbial community."}
+{"metric":6623,"allow":true,"reason":"A reversible problem such as impacted earwax can raise a hearing threshold. Removing it can improve the reading.","reference":"https://pubmed.ncbi.nlm.nih.gov/12807656/"}
+{"metric":6573,"allow":true,"reason":"The score uses methylation, which can change. Trials have yet to show reliable improvement for every clock.","reference":"https://pubmed.ncbi.nlm.nih.gov/43038634/"}
+{"metric":6679,"allow":true,"reason":"Aerobic training can change the pace or workload a person can sustain."}
+{"metric":6626,"allow":true,"reason":"Both triglycerides and glucose can change."}
+{"metric":438,"allow":true,"reason":"Subcutaneous fat thickness can change with fat gain or loss."}
+{"metric":447,"allow":true,"reason":"Subcutaneous fat thickness can change with fat gain or loss."}
+{"metric":474,"allow":true,"reason":"Subcutaneous fat thickness can change with fat gain or loss."}
+{"metric":221,"allow":true,"reason":"Tissue composition and fluid balance can change the measured impedance."}
+{"metric":311,"allow":true,"reason":"The measurement reflects bone properties that can change as bone remodels."}
+{"metric":280,"allow":true,"reason":"The reference is fixed. Changes in the measured bone value can move the T-score."}
+{"metric":281,"allow":true,"reason":"The measurement reflects bone properties that can change as bone remodels."}
+{"metric":926,"allow":true,"reason":"Training or rehabilitation can change the response to a standardized exercise test."}
+{"metric":6520,"allow":true,"reason":"Training can improve muscular endurance."}
+{"metric":60,"allow":true,"reason":"Mobility training or rehabilitation can change the range reached."}
+{"metric":6525,"allow":true,"reason":"Mobility training or rehabilitation can change the range reached."}
+{"metric":6530,"allow":true,"reason":"Mobility training or rehabilitation can change the range reached."}
+{"metric":923,"allow":true,"reason":"Strength training can change the force or load a person can produce."}
+{"metric":918,"allow":true,"reason":"Postural control can improve with balance practice and rehabilitation."}
+{"metric":866,"allow":true,"reason":"Attention, recovery and practice can change performance. Familiarity with the test can contribute."}
+{"metric":869,"allow":true,"reason":"Attention, recovery and practice can change performance. Familiarity with the test can contribute."}
+{"metric":892,"allow":true,"reason":"Attention, recovery and practice can change performance. Familiarity with the test can contribute."}
+{"metric":6461,"allow":true,"reason":"Attention, recovery and practice can change performance. Familiarity with the test can contribute."}
+{"metric":872,"allow":true,"reason":"Attention, recovery and practice can change performance. Familiarity with the test can contribute."}
+{"metric":879,"allow":true,"reason":"This is performance on a reasoning test. Scores may improve with recovery, sleep or practice. Transfer to general intelligence is uncertain."}
+{"metric":77,"allow":true,"reason":"Sleep stage duration can change with sleep opportunity and treatment of sleep disruption."}
+{"metric":1875,"allow":true,"reason":"Sleep disruption and movement during sleep can respond to treatment."}
+{"metric":1880,"allow":true,"reason":"Sleep disruption and movement during sleep can respond to treatment."}
+{"metric":6485,"allow":true,"reason":"Sleep disruption and movement during sleep can respond to treatment."}
+{"metric":158,"allow":true,"reason":"Speech recognition can change with hearing rehabilitation and recovery from reversible hearing loss."}
+{"metric":967,"allow":true,"reason":"White cell numbers and proportions can shift as infection or inflammation resolves."}
+{"metric":971,"allow":true,"reason":"White cell numbers and proportions can shift as infection or inflammation resolves."}
+{"metric":972,"allow":true,"reason":"White cell numbers and proportions can shift as infection or inflammation resolves."}
+{"metric":973,"allow":true,"reason":"White cell numbers and proportions can shift as infection or inflammation resolves."}
+{"metric":974,"allow":true,"reason":"White cell numbers and proportions can shift as infection or inflammation resolves."}
+{"metric":994,"allow":true,"reason":"White cell numbers and proportions can shift as infection or inflammation resolves."}
+{"metric":1022,"allow":true,"reason":"White cell numbers and proportions can shift as infection or inflammation resolves."}
+{"metric":1040,"allow":true,"reason":"White cell numbers and proportions can shift as infection or inflammation resolves."}
+{"metric":6684,"allow":true,"reason":"Subcutaneous fat thickness can change with fat gain or loss."}
+{"metric":6628,"allow":true,"reason":"Both arm circumference and skinfold thickness can change."}
+{"metric":6629,"allow":true,"reason":"Airway treatment can change the flow or volume of a forced breath."}
+{"metric":966,"allow":true,"reason":"Glucose patterns can change with meals, activity and treatment."}
+{"metric":953,"allow":true,"reason":"Glucose patterns can change with meals, activity and treatment."}
+{"metric":1239,"allow":true,"reason":"Protein leakage into urine can decrease with blood pressure or glucose control."}
+{"metric":965,"allow":true,"reason":"Enzyme release can decline as injured tissue recovers."}
+{"metric":864,"allow":true,"reason":"Urate levels can respond to dietary changes and medical treatment."}
+{"metric":814,"allow":true,"reason":"Intake, absorption and correction of a deficiency can change the measured nutrient level."}
+{"metric":1461,"allow":true,"reason":"Intake, absorption and correction of a deficiency can change the measured nutrient level."}
+{"metric":1312,"allow":true,"reason":"Intake, absorption and correction of a deficiency can change the measured nutrient level."}
+{"metric":999,"allow":true,"reason":"Clotting activity can change with illness, recovery or treatment."}
+{"metric":993,"allow":true,"reason":"Clotting activity can change with illness, recovery or treatment."}
+{"metric":1100,"allow":true,"reason":"Reproductive hormones can respond to energy balance, hormonal suppression or endocrine treatment."}
+{"metric":1110,"allow":true,"reason":"Thyroid activity and treatment can change the measured blood level."}
+{"metric":1111,"allow":true,"reason":"Thyroid activity and treatment can change the measured blood level."}
+{"metric":1113,"allow":true,"reason":"Thyroid activity and treatment can change the measured blood level."}
+{"metric":6630,"allow":true,"reason":"Lean tissue can change while adult height stays fixed."}
+{"metric":6688,"allow":true,"reason":"Strength training can change the force or load a person can produce."}
+{"metric":6634,"allow":true,"reason":"Strength training can change the force or load a person can produce."}
+{"metric":145,"allow":true,"reason":"The amount of blood in stool can decline when the source of bleeding resolves."}
+{"metric":1625,"allow":true,"reason":"An adult’s frame is largely fixed. Gas transfer and lung volumes can change with lung health, air trapping or weight."}
+{"metric":1634,"allow":true,"reason":"An adult’s frame is largely fixed. Gas transfer and lung volumes can change with lung health, air trapping or weight."}
+{"metric":1635,"allow":true,"reason":"An adult’s frame is largely fixed. Gas transfer and lung volumes can change with lung health, air trapping or weight."}
+{"metric":1621,"allow":true,"reason":"Airway inflammation can respond to treatment, changing exhaled nitric oxide."}
+{"metric":6689,"allow":true,"reason":"Inflammation can change the protein concentration even though the inherited gene variants stay fixed."}
+{"metric":6582,"allow":true,"reason":"One randomized trial found a change in pace with caloric restriction. Results across interventions vary.","reference":"https://pubmed.ncbi.nlm.nih.gov/37118425/"}
+{"metric":6636,"allow":true,"reason":"A change in waist circumference changes the result at the same height."}
+{"metric":6637,"allow":true,"reason":"A change in waist circumference changes the result at the same height."}
+{"metric":6641,"allow":true,"reason":"Grip strength and body mass can each change."}
+{"metric":6649,"allow":true,"reason":"The scan inputs and blood enzyme level can change with liver health."}
+{"metric":6651,"allow":true,"reason":"Chamber size or heart muscle mass can change as blood pressure and cardiac load change."}
+{"metric":6656,"allow":true,"reason":"Training can change how quickly heart rate falls after exercise."}
+{"metric":6692,"allow":true,"reason":"Training or rehabilitation can change the response to a standardized exercise test."}
+{"metric":6699,"allow":true,"reason":"The measured skinfolds can change even though the equation’s coefficients are fixed."}
+{"metric":6700,"allow":true,"reason":"Subcutaneous fat thickness can change with fat gain or loss."}
+{"metric":6705,"allow":true,"reason":"Kidney filtration can recover after reversible impairment. Established damage may persist."}
+{"metric":1324,"allow":true,"reason":"Dietary fat composition can change the measured fatty acid profile."}
+{"metric":1325,"allow":true,"reason":"Dietary fat composition can change the measured fatty acid profile."}
+{"metric":1331,"allow":true,"reason":"Dietary fat composition can change the measured fatty acid profile."}
+{"metric":1332,"allow":true,"reason":"Dietary fat composition can change the measured fatty acid profile."}
+{"metric":1352,"allow":true,"reason":"Dietary fat composition can change the measured fatty acid profile."}
+{"metric":1353,"allow":true,"reason":"Dietary fat composition can change the measured fatty acid profile."}
+{"metric":1370,"allow":true,"reason":"Dietary fat composition can change the measured fatty acid profile."}
+{"metric":1371,"allow":true,"reason":"Dietary fat composition can change the measured fatty acid profile."}
+{"metric":1387,"allow":true,"reason":"Dietary fat composition can change the measured fatty acid profile."}
+{"metric":1388,"allow":true,"reason":"Dietary fat composition can change the measured fatty acid profile."}
+{"metric":777,"allow":true,"reason":"Treatment of impaired ammonia clearance can lower a raised level."}
+{"metric":793,"allow":true,"reason":"Enzyme release can decline as injured tissue recovers."}
+{"metric":958,"allow":true,"reason":"Glucose patterns can change with meals, activity and treatment."}
+{"metric":970,"allow":true,"reason":"Treatment of infection can change T-cell numbers and their relative proportions."}
+{"metric":992,"allow":true,"reason":"Treatment of infection can change T-cell numbers and their relative proportions."}
+{"metric":990,"allow":true,"reason":"Treatment of infection can change T-cell numbers and their relative proportions."}
+{"metric":1033,"allow":true,"reason":"Platelet production and turnover can change as an underlying condition improves."}
+{"metric":1055,"allow":true,"reason":"Platelet production and turnover can change as an underlying condition improves."}
+{"metric":1056,"allow":true,"reason":"Platelet production and turnover can change as an underlying condition improves."}
+{"metric":1101,"allow":true,"reason":"Reproductive hormones can respond to energy balance, hormonal suppression or endocrine treatment."}
+{"metric":1112,"allow":true,"reason":"Thyroid activity and treatment can change the measured blood level."}
+{"metric":1234,"allow":true,"reason":"Diet, weight and lipid treatment can change the circulating lipoprotein profile."}
+{"metric":1240,"allow":true,"reason":"Protein leakage into urine can decrease with blood pressure or glucose control."}
+{"metric":1241,"allow":true,"reason":"Protein leakage into urine can decrease with blood pressure or glucose control."}
+{"metric":1275,"allow":true,"reason":"Protein leakage into urine can decrease with blood pressure or glucose control."}
+{"metric":1261,"allow":true,"reason":"Changes in liver fat can alter this reading."}
+{"metric":1265,"allow":true,"reason":"Removing excess iron can lower the amount stored in the liver."}
+{"metric":1485,"allow":true,"reason":"Diet and treatment of mineral disorders can change the amount of calcium excreted."}
+{"metric":1434,"allow":true,"reason":"Intake, absorption and correction of a deficiency can change the measured nutrient level."}
+{"metric":2154,"allow":true,"reason":"Intake, absorption and correction of a deficiency can change the measured nutrient level."}
+{"metric":1454,"allow":true,"reason":"Iron stores and availability can change with diet, absorption or treatment of deficiency."}
+{"metric":1462,"allow":true,"reason":"Changes in liver fat can alter this reading."}
+{"metric":773,"allow":true,"reason":"Fluid intake and kidney function influence urine concentration and output."}
+{"metric":860,"allow":true,"reason":"Fluid intake and kidney function influence urine concentration and output."}
+{"metric":1587,"allow":true,"reason":"Fluid intake and kidney function influence urine concentration and output."}
+{"metric":1588,"allow":true,"reason":"Fluid intake and kidney function influence urine concentration and output."}
+{"metric":1594,"allow":true,"reason":"Airway treatment can change the flow or volume of a forced breath."}
+{"metric":1626,"allow":true,"reason":"Respiratory muscle strength and breathing mechanics can improve with training or recovery."}
+{"metric":6515,"allow":true,"reason":"Respiratory muscle strength and breathing mechanics can improve with training or recovery."}
+{"metric":159,"allow":true,"reason":"Periodontal treatment can reduce pocket depth.","reference":"https://pubmed.ncbi.nlm.nih.gov/12787211/"}
+{"metric":14,"allow":true,"reason":"The number or duration of irregular beats can change with treatment or removal of a trigger."}
+{"metric":546,"allow":true,"reason":"The number or duration of irregular beats can change with treatment or removal of a trigger."}
+{"metric":6471,"allow":true,"reason":"The number or duration of irregular beats can change with treatment or removal of a trigger."}
+{"metric":65,"allow":true,"reason":"Strength, balance and gait training can change walking or rising performance."}
+{"metric":144,"allow":true,"reason":"Treating a urinary problem can change emptying and frequency."}
+{"metric":917,"allow":true,"reason":"Dexterity, coordination and movement speed can improve with practice or rehabilitation."}
+{"metric":930,"allow":true,"reason":"Dexterity, coordination and movement speed can improve with practice or rehabilitation."}
+{"metric":6519,"allow":true,"reason":"Dexterity, coordination and movement speed can improve with practice or rehabilitation."}
+{"metric":931,"allow":true,"reason":"Strength training can change the force or load a person can produce."}
+{"metric":935,"allow":true,"reason":"Training can improve muscular endurance."}
+{"metric":936,"allow":true,"reason":"Strength and technique can change jumping performance."}
+{"metric":1102,"allow":true,"reason":"Semen measurements can change over successive production cycles as health and exposures change."}
+{"metric":1105,"allow":true,"reason":"Semen measurements can change over successive production cycles as health and exposures change."}
+{"metric":1106,"allow":true,"reason":"Semen measurements can change over successive production cycles as health and exposures change."}
+{"metric":1107,"allow":true,"reason":"Semen measurements can change over successive production cycles as health and exposures change."}
+{"metric":1108,"allow":true,"reason":"Semen measurements can change over successive production cycles as health and exposures change."}
+{"metric":1109,"allow":true,"reason":"Semen measurements can change over successive production cycles as health and exposures change."}
+{"metric":1560,"allow":true,"reason":"Treating a urinary problem can change emptying and frequency."}
+{"metric":6517,"allow":true,"reason":"Respiratory muscle strength and breathing mechanics can improve with training or recovery."}
+{"metric":6635,"allow":true,"reason":"Mass or circumference can change while adult height stays fixed."}
+{"metric":6638,"allow":true,"reason":"Mass or circumference can change while adult height stays fixed."}
+{"metric":6639,"allow":true,"reason":"Mass or circumference can change while adult height stays fixed."}
+{"metric":6640,"allow":true,"reason":"Waist size, body mass and blood lipids can change."}
+{"metric":6645,"allow":true,"reason":"Glucose and insulin responses can both change."}
+{"metric":6652,"allow":true,"reason":"Chamber size or heart muscle mass can change as blood pressure and cardiac load change."}
+{"metric":6660,"allow":true,"reason":"Treating sleep-disordered breathing can change breathing interruptions and overnight oxygen levels."}
+{"metric":6572,"allow":true,"reason":"The score uses methylation, which can change. Trials have yet to show reliable improvement for every clock.","reference":"https://pubmed.ncbi.nlm.nih.gov/43038634/"}
+{"metric":6855,"allow":true,"reason":"Postural control can improve with balance practice and rehabilitation."}
+{"metric":6856,"allow":true,"reason":"Postural control can improve with balance practice and rehabilitation."}
+{"metric":6860,"allow":true,"reason":"Strength, balance and gait training can change walking or rising performance."}
+{"metric":6862,"allow":true,"reason":"Postural control can improve with balance practice and rehabilitation."}
+{"metric":6869,"allow":true,"reason":"Strength and technique can change jumping performance."}
+{"metric":6870,"allow":true,"reason":"A person may need less help with actual daily tasks after rehabilitation. Count assistance given during the tasks."}
+{"metric":6877,"allow":true,"reason":"Strength, balance and gait training can change walking or rising performance."}
+{"metric":6878,"allow":true,"reason":"Strength, balance and gait training can change walking or rising performance."}
+{"metric":6879,"allow":true,"reason":"Strength, balance and gait training can change walking or rising performance."}
+{"metric":6888,"allow":true,"reason":"Testosterone and binding protein levels can change the calculated free fraction."}
+{"metric":6891,"allow":true,"reason":"Antibody levels can change with thyroid autoimmunity and its treatment. Individual responses vary."}
+{"metric":6892,"allow":true,"reason":"Nutrition, sleep and the treatment of hormone disorders can alter the growth hormone axis."}
+{"metric":6894,"allow":true,"reason":"The inflammatory signal can decline as its cause resolves or responds to treatment."}
+{"metric":6895,"allow":true,"reason":"The inflammatory signal can decline as its cause resolves or responds to treatment."}
+{"metric":6903,"allow":true,"reason":"Enzyme activity can change with the circulating lipoproteins that carry it."}
+{"metric":6915,"allow":true,"reason":"The rate of strength loss over a new interval can change with training."}
+{"metric":6916,"allow":true,"reason":"A change in airway health or smoke exposure can affect the rate of decline over a new interval."}
+{"metric":6921,"allow":true,"reason":"Changes in cognition and health can alter the rate of change measured over a new interval."}
+{"metric":6924,"allow":true,"reason":"Blood pressure can become more or less variable with changes in treatment and daily patterns."}
+{"metric":6926,"allow":true,"reason":"Blood pressure can become more or less variable with changes in treatment and daily patterns."}
+{"metric":6928,"allow":true,"reason":"The difference between waking and sleeping blood pressure can change with sleep and treatment."}
+{"metric":6929,"allow":true,"reason":"Glucose control can become more or less consistent over a new series of visits."}
+{"metric":6930,"allow":true,"reason":"Glucose control can become more or less consistent over a new series of visits."}
+{"metric":6931,"allow":true,"reason":"Keeping weight steadier changes the variation over a new series of visits."}
+{"metric":6933,"allow":true,"reason":"Sleep and alertness can shift the balance of EEG frequencies. The recording conditions need to match."}
+{"metric":6934,"allow":true,"reason":"Sleep and alertness can shift the balance of EEG frequencies. The recording conditions need to match."}
+{"metric":6935,"allow":true,"reason":"Sleep and alertness can shift the balance of EEG frequencies. The recording conditions need to match."}
+{"metric":6936,"allow":true,"reason":"Sleep and alertness can shift the balance of EEG frequencies. The recording conditions need to match."}
+{"metric":143,"allow":true,"reason":"Diet and treatment of digestive symptoms can change bowel frequency."}
+{"metric":7048,"allow":true,"reason":"Either circumference can change as fat or muscle changes."}
+{"metric":7052,"allow":true,"reason":"Mass or circumference can change while adult height stays fixed."}
+{"metric":7057,"allow":true,"reason":"Both fat mass and fat-free mass can change."}
+{"metric":173,"allow":true,"reason":"Stored fat can increase or decrease, including within this region."}
+{"metric":478,"allow":true,"reason":"Stored fat can increase or decrease, including within this region."}
+{"metric":532,"allow":true,"reason":"Pumping performance can change with recovery, conditioning and cardiac treatment."}
+{"metric":536,"allow":true,"reason":"Systolic and diastolic pressures can change by different amounts."}
+{"metric":587,"allow":true,"reason":"Chamber size or heart muscle mass can change as blood pressure and cardiac load change."}
+{"metric":680,"allow":true,"reason":"Systolic and diastolic pressures can change by different amounts."}
+{"metric":922,"allow":true,"reason":"Strength and technique can change jumping performance."}
+{"metric":1296,"allow":true,"reason":"Blood levels can fall during recovery from brain injury. Control over resting levels in healthy adults is uncertain.","reference":"https://pubmed.ncbi.nlm.nih.gov/33967940/"}
+{"metric":1313,"allow":true,"reason":"Intake, absorption and correction of a deficiency can change the measured nutrient level."}
+{"metric":2610,"allow":true,"reason":"Dietary fat composition can change the measured fatty acid profile."}
+{"metric":6479,"allow":true,"reason":"Strength training can change the force or load a person can produce."}
+{"metric":6498,"allow":true,"reason":"Postural control can improve with balance practice and rehabilitation."}
+{"metric":6611,"allow":true,"reason":"The measured liver signal can change as inflammation or fibrosis improves."}
+{"metric":6615,"allow":true,"reason":"Blood pressure and several laboratory measurements can move back inside the reference range. The index uses measured deficits only."}
+{"metric":437,"allow":true,"reason":"Stored fat can increase or decrease, including within this region."}
+{"metric":432,"allow":true,"reason":"The measurement reflects bone properties that can change as bone remodels."}
+{"metric":946,"allow":true,"reason":"Training or rehabilitation can change the response to a standardized exercise test."}
+{"metric":1295,"allow":true,"reason":"Blood levels can fall during recovery from brain injury. Control over resting levels in healthy adults is uncertain.","reference":"https://pubmed.ncbi.nlm.nih.gov/33967940/"}
+{"metric":1299,"allow":true,"reason":"Serum levels can fall during recovery from a brain injury. Control in healthy adults is uncertain.","reference":"https://pubmed.ncbi.nlm.nih.gov/40514556/"}
+{"metric":1263,"allow":true,"reason":"Removing excess iron can lower the amount stored in the liver."}
+{"metric":6674,"allow":true,"reason":"The scan inputs and blood enzyme level can change with liver health."}
+{"metric":6702,"allow":true,"reason":"Changing fat-free mass changes this estimate."}
+{"metric":1264,"allow":true,"reason":"Liver inflammation can change the corrected T1 reading even if some scarring persists."}
+{"metric":6516,"allow":true,"reason":"Respiratory muscle strength and breathing mechanics can improve with training or recovery."}
+{"metric":1794,"allow":true,"reason":"Smell identification can improve with recovery from nasal illness or olfactory training."}
+{"metric":1801,"allow":true,"reason":"Clinical attachment measurements can improve after periodontal treatment, even if some tissue loss persists.","reference":"https://pubmed.ncbi.nlm.nih.gov/12787211/"}
+{"metric":1863,"allow":true,"reason":"Some people with reduced reflex gain improve with vestibular rehabilitation.","reference":"https://pubmed.ncbi.nlm.nih.gov/33675600/"}
+{"metric":527,"allow":true,"reason":"Vascular function can change with training and blood pressure control."}
+{"metric":915,"allow":true,"reason":"Strength, balance and gait training can change walking or rising performance."}
+{"metric":6646,"allow":true,"reason":"Glucose and insulin responses can both change."}
+{"metric":6659,"allow":true,"reason":"Treating sleep-disordered breathing can change breathing interruptions and overnight oxygen levels."}
+{"metric":6570,"allow":true,"reason":"The score uses methylation, which can change. Trials have yet to show reliable improvement for every clock.","reference":"https://pubmed.ncbi.nlm.nih.gov/43038634/"}
+{"metric":6571,"allow":true,"reason":"The score uses methylation, which can change. Trials have yet to show reliable improvement for every clock.","reference":"https://pubmed.ncbi.nlm.nih.gov/43038634/"}
+{"metric":6884,"allow":true,"reason":"Injury prevention can change the rate of new injuries per hour in the next observation period."}
+{"metric":6893,"allow":true,"reason":"The measured stress signal can change with metabolic health and medication."}
+{"metric":6897,"allow":true,"reason":"The oxidized products measured here can change as exposure to oxidative stress changes."}
+{"metric":6899,"allow":true,"reason":"The oxidized products measured here can change as exposure to oxidative stress changes."}
+{"metric":6904,"allow":true,"reason":"Diet and medication can shift the composition of the gut microbial community."}
+{"metric":6906,"allow":true,"reason":"Diet and medication can shift the composition of the gut microbial community."}
+{"metric":6914,"allow":true,"reason":"The rate can differ across follow-up intervals. Evidence for changing it deliberately is mixed, and assay noise matters.","reference":"https://pubmed.ncbi.nlm.nih.gov/34161613/"}
+{"metric":6925,"allow":true,"reason":"Blood pressure can become more or less variable with changes in treatment and daily patterns."}
+{"metric":26,"allow":false,"reason":"Adult bone length is effectively fixed. Changes in posture or time of day can shift a height reading.","reference":"https://www.niddk.nih.gov/health-information/endocrine-diseases/acromegaly"}
+{"metric":99,"allow":false,"reason":"Lp(a) is largely inherited. Everyday changes have little effect on its concentration, in either unit.","reference":"https://www.heart.org/en/health-topics/cholesterol/genetic-conditions/lipoprotein-a-risks"}
+{"metric":153,"allow":false,"reason":"Glasses can improve vision while the eye’s underlying refractive error stays the same. Reshaping the cornea is outside this practical screen.","reference":"https://www.nei.nih.gov/eye-health-information/eye-conditions-and-diseases/refractive-errors/surgery-refractive-errors"}
+{"metric":162,"allow":false,"reason":"A filling moves a tooth from decayed to filled. The cumulative total still counts that tooth.","reference":"https://www.cdc.gov/nchs/data/series/sr_11/sr11_248.pdf"}
+{"metric":544,"allow":false,"reason":"Established coronary calcium is difficult to lower reliably. The score can rise even when cardiovascular risk improves.","reference":"https://pubmed.ncbi.nlm.nih.gov/33426001/"}
+{"metric":1233,"allow":false,"reason":"Lp(a) is largely inherited. Everyday changes have little effect on its concentration, in either unit.","reference":"https://www.heart.org/en/health-topics/cholesterol/genetic-conditions/lipoprotein-a-risks"}
+{"metric":1787,"allow":false,"reason":"Glasses can improve vision while the eye’s underlying refractive error stays the same. Reshaping the cornea is outside this practical screen.","reference":"https://www.nei.nih.gov/eye-health-information/eye-conditions-and-diseases/refractive-errors/surgery-refractive-errors"}
+{"metric":6509,"allow":false,"reason":"A tooth already lost to decay stays in the count after replacement.","reference":"https://www.cdc.gov/oral-health/about/about-tooth-loss.html"}
+{"metric":161,"allow":false,"reason":"A replacement can restore function. This count includes only natural teeth.","reference":"https://www.cdc.gov/oral-health/about/about-tooth-loss.html"}
+{"metric":1671,"allow":false,"reason":"Corneal thickness can drift over time. Deliberately changing a healthy cornea’s thickness is impractical.","reference":"https://pubmed.ncbi.nlm.nih.gov/29141198/"}
+{"metric":1807,"allow":false,"reason":"Protecting remaining nerve fibers can slow further loss. Restoring lost retinal fibers is outside routine care.","reference":"https://www.nei.nih.gov/eye-health-information/eye-conditions-and-diseases/glaucoma"}
+{"metric":6801,"allow":false,"reason":"The number of inherited copies stays fixed even if the associated health risk changes.","reference":"https://medlineplus.gov/genetics/understanding/mutationsanddisorders/genemutation/"}
+{"metric":6803,"allow":false,"reason":"The number of inherited copies stays fixed even if the associated health risk changes.","reference":"https://medlineplus.gov/genetics/understanding/mutationsanddisorders/genemutation/"}
+{"metric":6804,"allow":false,"reason":"The number of inherited copies stays fixed even if the associated health risk changes.","reference":"https://medlineplus.gov/genetics/understanding/mutationsanddisorders/genemutation/"}
+{"metric":6805,"allow":false,"reason":"The number of inherited copies stays fixed even if the associated health risk changes.","reference":"https://medlineplus.gov/genetics/understanding/mutationsanddisorders/genemutation/"}
+{"metric":6806,"allow":false,"reason":"The number of inherited copies stays fixed even if the associated health risk changes.","reference":"https://medlineplus.gov/genetics/understanding/mutationsanddisorders/genemutation/"}
+{"metric":6807,"allow":false,"reason":"The number of inherited copies stays fixed even if the associated health risk changes.","reference":"https://medlineplus.gov/genetics/understanding/mutationsanddisorders/genemutation/"}
+{"metric":6830,"allow":false,"reason":"An adult can change current weight. Weight at birth is a historical record.","reference":"https://biobank.ndph.ox.ac.uk/ukb/field.cgi?id=20022"}
+{"metric":6831,"allow":false,"reason":"Once the first period has occurred, its timing is fixed.","reference":"https://biobank.ndph.ox.ac.uk/ukb/field.cgi?id=2714"}
+{"metric":6832,"allow":false,"reason":"The recorded age at the last period is fixed once menopause has occurred.","reference":"https://biobank.ndph.ox.ac.uk/ukb/field.cgi?id=3581"}
+{"metric":6948,"allow":false,"reason":"Future births can add to this lifetime count. Previous births remain part of reproductive history.","reference":"https://biobank.ndph.ox.ac.uk/ukb/field.cgi?id=2734"}
+{"metric":6677,"allow":false,"reason":"Specialist Alzheimer’s treatment can lower plasma p-tau217. No practical route to reliably lowering it in everyday life was identified.","reference":"https://pubmed.ncbi.nlm.nih.gov/42565262/"}

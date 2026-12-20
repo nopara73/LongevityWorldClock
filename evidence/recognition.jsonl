@@ -1,0 +1,1293 @@
+{"metric":7,"match":"Direct mention","target":"Systolic blood pressure","doc":34}
+{"metric":8,"match":"Direct mention","target":"Diastolic blood pressure","doc":34}
+{"metric":9,"match":"Direct mention","target":"Resting heart rate","doc":17,"ref":"https://helda.helsinki.fi/server/api/core/bitstreams/f3bc2de6-d05d-4e01-bd4b-c4aaf859293f/content"}
+{"metric":10,"match":"Direct mention","target":"Body temperature","doc":15,"ref":"https://link.springer.com/content/pdf/10.1007/s40279-025-02230-5.pdf"}
+{"metric":11,"match":"Measurement variant","target":"Respiratory rate","doc":10,"ref":"https://iris.who.int/server/api/core/bitstreams/faa83413-d89e-4be9-bb01-b24671aef7ca/content"}
+{"metric":12,"match":"Measurement variant","target":"Peripheral oxygen saturation","doc":36}
+{"metric":13,"match":"Direct mention","target":"Heart rate variability (SDNN)","doc":68,"ref":"https://www.nature.com/articles/s41514-025-00313-1.pdf"}
+{"metric":15,"match":"Measurement variant","target":"Heart rate","doc":11,"ref":"https://odphp.health.gov/sites/default/files/2019-09/Physical_Activity_Guidelines_2nd_edition.pdf"}
+{"metric":16,"match":"Measurement variant","target":"Heart rate","doc":11,"ref":"https://odphp.health.gov/sites/default/files/2019-09/Physical_Activity_Guidelines_2nd_edition.pdf"}
+{"metric":17,"match":"Proxy","target":"Heart rate","doc":11,"ref":"https://odphp.health.gov/sites/default/files/2019-09/Physical_Activity_Guidelines_2nd_edition.pdf"}
+{"metric":18,"match":"Direct mention","target":"Orthostatic systolic blood pressure change at 3 minutes","doc":81,"ref":"https://www.cdc.gov/steadi/media/pdfs/STEADI-Assessment-MeasuringBP-508.pdf"}
+{"metric":19,"match":"Direct mention","target":"Body weight","doc":34}
+{"metric":20,"match":"Direct mention","target":"Waist circumference","doc":10,"ref":"https://iris.who.int/server/api/core/bitstreams/faa83413-d89e-4be9-bb01-b24671aef7ca/content"}
+{"metric":21,"match":"Constituent measure","target":"Waist-to-hip ratio","doc":58,"ref":"https://www.wcrf.org/research-policy/evidence-for-our-recommendations/be-a-healthy-weight/"}
+{"metric":22,"match":"Direct mention","target":"Neck circumference","doc":36}
+{"metric":26,"match":"Measurement variant","target":"Standing height","doc":54,"ref":"https://link.springer.com/content/pdf/10.1007/s00198-018-4704-5.pdf"}
+{"metric":27,"match":"Direct mention","target":"Body mass index","doc":34}
+{"metric":28,"match":"Direct mention","target":"Upper arm circumference","doc":31,"ref":"https://journals.cardiol.br/wp-content/uploads/articles_xml/1678-4170-abc-122-09-e20250624-50624/1678-4170-abc-122-09-e20250624-50624-en.pdf"}
+{"metric":29,"match":"Proxy","target":"Appendicular skeletal muscle mass","doc":52,"ref":"https://aarhus.dk/media/4bfktvht/world-guidelines-for-falls-prevention-and-mangagement-for-older-adults_okt-2022.pdf"}
+{"metric":30,"match":"Direct mention","target":"Calf circumference","doc":34}
+{"metric":31,"match":"Direct mention","target":"Waist-to-height ratio","doc":15,"ref":"https://link.springer.com/content/pdf/10.1007/s40279-025-02230-5.pdf"}
+{"metric":32,"match":"Direct mention","target":"Waist-to-hip ratio","doc":58,"ref":"https://www.wcrf.org/research-policy/evidence-for-our-recommendations/be-a-healthy-weight/"}
+{"metric":33,"match":"Direct mention","target":"Body fat percentage","doc":15,"ref":"https://link.springer.com/content/pdf/10.1007/s40279-025-02230-5.pdf"}
+{"metric":34,"match":"Estimate","target":"Appendicular skeletal muscle mass","doc":52,"ref":"https://aarhus.dk/media/4bfktvht/world-guidelines-for-falls-prevention-and-mangagement-for-older-adults_okt-2022.pdf"}
+{"metric":35,"match":"Measurement variant","target":"Total body water","doc":8}
+{"metric":36,"match":"Measurement variant","target":"Lean body mass or fat-free mass","doc":8}
+{"metric":37,"match":"Direct mention","target":"Bone mineral density","doc":4}
+{"metric":38,"match":"Measurement variant","target":"Frequency of exercise","doc":11,"ref":"https://odphp.health.gov/sites/default/files/2019-09/Physical_Activity_Guidelines_2nd_edition.pdf"}
+{"metric":39,"match":"Direct mention","target":"Cooper test","doc":70}
+{"metric":48,"match":"Proxy","target":"Cardiorespiratory fitness (VO₂max or VO₂peak)","doc":10,"ref":"https://iris.who.int/server/api/core/bitstreams/faa83413-d89e-4be9-bb01-b24671aef7ca/content"}
+{"metric":50,"match":"Measurement variant","target":"Cardiorespiratory fitness (VO₂max or VO₂peak)","doc":10,"ref":"https://iris.who.int/server/api/core/bitstreams/faa83413-d89e-4be9-bb01-b24671aef7ca/content"}
+{"metric":52,"match":"Measurement variant","target":"One-repetition maximum","doc":82,"ref":"https://acsm.org/resistance-training-guidelines-update-2026/"}
+{"metric":53,"match":"Direct mention","target":"Grip strength","doc":8}
+{"metric":54,"match":"Proxy","target":"Muscle power","doc":17,"ref":"https://helda.helsinki.fi/server/api/core/bitstreams/f3bc2de6-d05d-4e01-bd4b-c4aaf859293f/content"}
+{"metric":55,"match":"Proxy","target":"Cardiorespiratory fitness (VO₂max or VO₂peak)","doc":10,"ref":"https://iris.who.int/server/api/core/bitstreams/faa83413-d89e-4be9-bb01-b24671aef7ca/content"}
+{"metric":56,"match":"Proxy","target":"One-repetition maximum","doc":17,"ref":"https://helda.helsinki.fi/server/api/core/bitstreams/f3bc2de6-d05d-4e01-bd4b-c4aaf859293f/content"}
+{"metric":58,"match":"Proxy","target":"Handgrip strength","doc":15,"ref":"https://link.springer.com/content/pdf/10.1007/s40279-025-02230-5.pdf"}
+{"metric":59,"match":"Proxy","target":"Handgrip strength","doc":15,"ref":"https://link.springer.com/content/pdf/10.1007/s40279-025-02230-5.pdf"}
+{"metric":61,"match":"Proxy","target":"One-repetition maximum","doc":17,"ref":"https://helda.helsinki.fi/server/api/core/bitstreams/f3bc2de6-d05d-4e01-bd4b-c4aaf859293f/content"}
+{"metric":62,"match":"Proxy","target":"Six-minute walk distance","doc":17,"ref":"https://helda.helsinki.fi/server/api/core/bitstreams/f3bc2de6-d05d-4e01-bd4b-c4aaf859293f/content"}
+{"metric":63,"match":"Direct mention","target":"Timed Up and Go","doc":52,"ref":"https://aarhus.dk/media/4bfktvht/world-guidelines-for-falls-prevention-and-mangagement-for-older-adults_okt-2022.pdf"}
+{"metric":64,"match":"Direct mention","target":"Gait speed","doc":52,"ref":"https://aarhus.dk/media/4bfktvht/world-guidelines-for-falls-prevention-and-mangagement-for-older-adults_okt-2022.pdf"}
+{"metric":66,"match":"Measurement variant","target":"Step-to-step gait variability","doc":17,"ref":"https://helda.helsinki.fi/server/api/core/bitstreams/f3bc2de6-d05d-4e01-bd4b-c4aaf859293f/content"}
+{"metric":67,"match":"Direct mention","target":"Step count","doc":11,"ref":"https://odphp.health.gov/sites/default/files/2019-09/Physical_Activity_Guidelines_2nd_edition.pdf"}
+{"metric":68,"match":"Measurement variant","target":"Minutes of physical activity","doc":34}
+{"metric":69,"match":"Direct mention","target":"Sedentary time","doc":34}
+{"metric":70,"match":"Proxy","target":"Gait speed","doc":52,"ref":"https://aarhus.dk/media/4bfktvht/world-guidelines-for-falls-prevention-and-mangagement-for-older-adults_okt-2022.pdf"}
+{"metric":71,"match":"Direct mention","target":"Sleep duration","doc":31,"ref":"https://journals.cardiol.br/wp-content/uploads/articles_xml/1678-4170-abc-122-09-e20250624-50624/1678-4170-abc-122-09-e20250624-50624-en.pdf"}
+{"metric":72,"match":"Direct mention","target":"Sleep-onset latency","doc":11,"ref":"https://odphp.health.gov/sites/default/files/2019-09/Physical_Activity_Guidelines_2nd_edition.pdf"}
+{"metric":73,"match":"Direct mention","target":"Wake after sleep onset","doc":38,"ref":"https://pmc.ncbi.nlm.nih.gov/articles/PMC6040807/"}
+{"metric":74,"match":"Direct mention","target":"Sleep efficiency","doc":11,"ref":"https://odphp.health.gov/sites/default/files/2019-09/Physical_Activity_Guidelines_2nd_edition.pdf"}
+{"metric":75,"match":"Measurement variant","target":"Sleep timing and regularity","doc":40,"ref":"https://pubmed.ncbi.nlm.nih.gov/37684151/"}
+{"metric":76,"match":"Measurement variant","target":"Sleep-stage duration","doc":38,"ref":"https://link.springer.com/article/10.5664/jcsm.7230"}
+{"metric":78,"match":"Measurement variant","target":"Body temperature","doc":15,"ref":"https://link.springer.com/content/pdf/10.1007/s40279-025-02230-5.pdf"}
+{"metric":80,"match":"Direct mention","target":"Apnea–hypopnea index","doc":31,"ref":"https://journals.cardiol.br/wp-content/uploads/articles_xml/1678-4170-abc-122-09-e20250624-50624/1678-4170-abc-122-09-e20250624-50624-en.pdf"}
+{"metric":81,"match":"Direct mention","target":"FEV1","doc":21,"ref":"https://www.uspreventiveservicestaskforce.org/home/getfilebytoken/mggnaKHr496c8QCgHe9-tm"}
+{"metric":82,"match":"Direct mention","target":"Forced vital capacity","doc":21,"ref":"https://www.uspreventiveservicestaskforce.org/home/getfilebytoken/mggnaKHr496c8QCgHe9-tm"}
+{"metric":83,"match":"Measurement variant","target":"Forced vital capacity","doc":21,"ref":"https://www.uspreventiveservicestaskforce.org/home/getfilebytoken/mggnaKHr496c8QCgHe9-tm"}
+{"metric":84,"match":"Proxy","target":"FEV1","doc":21,"ref":"https://www.uspreventiveservicestaskforce.org/home/getfilebytoken/mggnaKHr496c8QCgHe9-tm"}
+{"metric":85,"match":"Direct mention","target":"Fasting glucose","doc":10,"ref":"https://iris.who.int/server/api/core/bitstreams/faa83413-d89e-4be9-bb01-b24671aef7ca/content"}
+{"metric":86,"match":"Measurement variant","target":"Blood glucose","doc":10,"ref":"https://iris.who.int/server/api/core/bitstreams/faa83413-d89e-4be9-bb01-b24671aef7ca/content"}
+{"metric":87,"match":"Direct mention","target":"HbA1c","doc":11,"ref":"https://odphp.health.gov/sites/default/files/2019-09/Physical_Activity_Guidelines_2nd_edition.pdf"}
+{"metric":88,"match":"Measurement variant","target":"Continuous-glucose mean or variability","doc":33,"ref":"https://diabetesjournals.org/care/article-pdf/49/Supplement_1/S132/848848/dc26s006.pdf"}
+{"metric":89,"match":"Measurement variant","target":"Glycemic time in or out of range","doc":33,"ref":"https://diabetesjournals.org/care/article-pdf/49/Supplement_1/S132/848848/dc26s006.pdf"}
+{"metric":90,"match":"Measurement variant","target":"Glycemic time in or out of range","doc":33,"ref":"https://diabetesjournals.org/care/article-pdf/49/Supplement_1/S132/848848/dc26s006.pdf"}
+{"metric":91,"match":"Measurement variant","target":"Glycemic time in or out of range","doc":33,"ref":"https://diabetesjournals.org/care/article-pdf/49/Supplement_1/S132/848848/dc26s006.pdf"}
+{"metric":92,"match":"Measurement variant","target":"Continuous-glucose mean or variability","doc":33,"ref":"https://diabetesjournals.org/care/article-pdf/49/Supplement_1/S132/848848/dc26s006.pdf"}
+{"metric":93,"match":"Direct mention","target":"LDL cholesterol","doc":31,"ref":"https://journals.cardiol.br/wp-content/uploads/articles_xml/1678-4170-abc-122-09-e20250624-50624/1678-4170-abc-122-09-e20250624-50624-en.pdf"}
+{"metric":94,"match":"Direct mention","target":"HDL cholesterol","doc":34}
+{"metric":95,"match":"Direct mention","target":"Total cholesterol","doc":34}
+{"metric":96,"match":"Direct mention","target":"Non-HDL cholesterol","doc":30,"ref":"https://www.jstage.jst.go.jp/article/jat/31/6/31_GL2022/_pdf"}
+{"metric":97,"match":"Direct mention","target":"Triglycerides","doc":31,"ref":"https://journals.cardiol.br/wp-content/uploads/articles_xml/1678-4170-abc-122-09-e20250624-50624/1678-4170-abc-122-09-e20250624-50624-en.pdf"}
+{"metric":98,"match":"Direct mention","target":"Apolipoprotein B","doc":36}
+{"metric":99,"match":"Direct mention","target":"Lipoprotein(a)","doc":30,"ref":"https://www.jstage.jst.go.jp/article/jat/31/6/31_GL2022/_pdf"}
+{"metric":100,"match":"Direct mention","target":"Hemoglobin concentration","doc":34}
+{"metric":101,"match":"Direct mention","target":"Hematocrit","doc":70}
+{"metric":102,"match":"Panel component","target":"Complete blood count","doc":34}
+{"metric":103,"match":"Direct mention","target":"Mean corpuscular volume","doc":7,"ref":"https://iris.who.int/server/api/core/bitstreams/ccf25949-dfa7-4409-8b86-ade1a48dbd8f/content"}
+{"metric":104,"match":"Direct mention","target":"Mean corpuscular hemoglobin","doc":70}
+{"metric":105,"match":"Panel component","target":"Complete blood count","doc":34}
+{"metric":106,"match":"Direct mention","target":"Red cell distribution width","doc":70}
+{"metric":107,"match":"Direct mention","target":"Platelet count","doc":30,"ref":"https://www.jstage.jst.go.jp/article/jat/31/6/31_GL2022/_pdf"}
+{"metric":108,"match":"Panel component","target":"Complete blood count","doc":34}
+{"metric":109,"match":"Direct mention","target":"Blood creatinine","doc":34}
+{"metric":110,"match":"Direct mention","target":"Blood urea nitrogen","doc":41,"ref":"https://rcastoragev2.blob.core.windows.net/7475fe1cd24842991c8863259d1647aa/ALZ-21-e14333.PMC12173843.pdf"}
+{"metric":111,"match":"Panel component","target":"Blood electrolyte panel","doc":24,"ref":"https://www.doh.gov.ae/-/media/Feature/Resources/Standards/11102024--Healthy-Longevity-Medicine-Clinic-Standardfor-Publication.ashx?trk=public_post_comment-text"}
+{"metric":112,"match":"Measurement variant","target":"Serum potassium","doc":34}
+{"metric":113,"match":"Panel component","target":"Blood electrolyte panel","doc":24,"ref":"https://www.doh.gov.ae/-/media/Feature/Resources/Standards/11102024--Healthy-Longevity-Medicine-Clinic-Standardfor-Publication.ashx?trk=public_post_comment-text"}
+{"metric":114,"match":"Measurement variant","target":"Serum bicarbonate","doc":34}
+{"metric":115,"match":"Measurement variant","target":"Serum calcium","doc":34}
+{"metric":116,"match":"Direct mention","target":"Estimated glomerular filtration rate","doc":34}
+{"metric":117,"match":"Direct mention","target":"Cystatin C","doc":34}
+{"metric":118,"match":"Direct mention","target":"Urine albumin-to-creatinine ratio","doc":34}
+{"metric":119,"match":"Direct mention","target":"Alanine aminotransferase","doc":4}
+{"metric":120,"match":"Direct mention","target":"Aspartate aminotransferase","doc":4}
+{"metric":121,"match":"Direct mention","target":"Alkaline phosphatase","doc":54,"ref":"https://link.springer.com/content/pdf/10.1007/s00198-018-4704-5.pdf"}
+{"metric":122,"match":"Direct mention","target":"Bilirubin","doc":36}
+{"metric":123,"match":"Direct mention","target":"Serum albumin","doc":34}
+{"metric":124,"match":"Direct mention","target":"Total protein","doc":34}
+{"metric":125,"match":"Direct mention","target":"Gamma-glutamyl transferase","doc":24,"ref":"https://www.doh.gov.ae/-/media/Feature/Resources/Standards/11102024--Healthy-Longevity-Medicine-Clinic-Standardfor-Publication.ashx?trk=public_post_comment-text"}
+{"metric":126,"match":"Direct mention","target":"Ferritin","doc":4}
+{"metric":127,"match":"Direct mention","target":"Serum iron","doc":7,"ref":"https://iris.who.int/server/api/core/bitstreams/ccf25949-dfa7-4409-8b86-ade1a48dbd8f/content"}
+{"metric":128,"match":"Direct mention","target":"Total iron-binding capacity","doc":7,"ref":"https://iris.who.int/server/api/core/bitstreams/ccf25949-dfa7-4409-8b86-ade1a48dbd8f/content"}
+{"metric":129,"match":"Direct mention","target":"Transferrin saturation","doc":7,"ref":"https://iris.who.int/server/api/core/bitstreams/ccf25949-dfa7-4409-8b86-ade1a48dbd8f/content"}
+{"metric":130,"match":"Direct mention","target":"25-Hydroxyvitamin D","doc":4}
+{"metric":131,"match":"Direct mention","target":"Vitamin B12","doc":41,"ref":"https://rcastoragev2.blob.core.windows.net/7475fe1cd24842991c8863259d1647aa/ALZ-21-e14333.PMC12173843.pdf"}
+{"metric":132,"match":"Measurement variant","target":"Folate status","doc":4}
+{"metric":133,"match":"Measurement variant","target":"Blood magnesium","doc":4}
+{"metric":135,"match":"Direct mention","target":"Erythrocyte sedimentation rate","doc":41,"ref":"https://rcastoragev2.blob.core.windows.net/7475fe1cd24842991c8863259d1647aa/ALZ-21-e14333.PMC12173843.pdf"}
+{"metric":136,"match":"Direct mention","target":"Thyroid-stimulating hormone","doc":41,"ref":"https://rcastoragev2.blob.core.windows.net/7475fe1cd24842991c8863259d1647aa/ALZ-21-e14333.PMC12173843.pdf"}
+{"metric":137,"match":"Direct mention","target":"Free thyroxine","doc":36}
+{"metric":138,"match":"Direct mention","target":"Testosterone","doc":34}
+{"metric":139,"match":"Direct mention","target":"Estradiol","doc":34}
+{"metric":142,"match":"Measurement variant","target":"Urine specific gravity or osmolality","doc":8}
+{"metric":150,"match":"Measurement variant","target":"Luteinizing hormone","doc":36}
+{"metric":153,"match":"Measurement variant","target":"Refraction or spherical equivalent","doc":48,"ref":"https://iris.who.int/server/api/core/bitstreams/4639a0b9-f77e-48db-9617-987aabb143f2/content"}
+{"metric":154,"match":"Direct mention","target":"Intraocular pressure","doc":62,"ref":"https://www.aao.org/Assets/35e2c761-7283-4c0e-a62a-51f6c9b57627/639069319608200000/comprehensive-adult-medical-eye-eval"}
+{"metric":155,"match":"Direct mention","target":"Quantitative visual field","doc":62,"ref":"https://www.aao.org/Assets/35e2c761-7283-4c0e-a62a-51f6c9b57627/639069319608200000/comprehensive-adult-medical-eye-eval"}
+{"metric":156,"match":"Measurement variant","target":"Hearing threshold by audiometry","doc":63,"ref":"https://www.nice.org.uk/guidance/ng98/resources/hearing-loss-in-adults-assessment-and-management-pdf-1837761878725"}
+{"metric":162,"match":"Measurement variant","target":"Dental caries counts","doc":1,"ref":"https://iris.who.int/server/api/core/bitstreams/4be74f01-de93-4596-bbd1-02a97afb1221/content"}
+{"metric":165,"match":"Direct mention","target":"Reaction time","doc":52,"ref":"https://aarhus.dk/media/4bfktvht/world-guidelines-for-falls-prevention-and-mangagement-for-older-adults_okt-2022.pdf"}
+{"metric":166,"match":"Measurement variant","target":"Digit span or working memory","doc":41,"ref":"https://rcastoragev2.blob.core.windows.net/7475fe1cd24842991c8863259d1647aa/ALZ-21-e14333.PMC12173843.pdf"}
+{"metric":167,"match":"Measurement variant","target":"Liver proton density fat fraction","doc":36}
+{"metric":172,"match":"Measurement variant","target":"Lean body mass or fat-free mass","doc":8}
+{"metric":173,"match":"Measurement variant","target":"Fat mass or percent body fat","doc":10,"ref":"https://iris.who.int/server/api/core/bitstreams/faa83413-d89e-4be9-bb01-b24671aef7ca/content"}
+{"metric":174,"match":"Measurement variant","target":"Lean body mass or fat-free mass","doc":8}
+{"metric":175,"match":"Measurement variant","target":"Fat mass or percent body fat","doc":10,"ref":"https://iris.who.int/server/api/core/bitstreams/faa83413-d89e-4be9-bb01-b24671aef7ca/content"}
+{"metric":196,"match":"Measurement variant","target":"Appendicular skeletal muscle mass by DXA","doc":79,"ref":"https://helda.helsinki.fi/server/api/core/bitstreams/5e1c21ff-7814-4cae-af92-921a1ff507f5/content"}
+{"metric":197,"match":"Measurement variant","target":"Bone mineral content","doc":4}
+{"metric":198,"match":"Measurement variant","target":"Bone mineral density","doc":54,"ref":"https://link.springer.com/content/pdf/10.1007/s00198-018-4704-5.pdf"}
+{"metric":200,"match":"Measurement variant","target":"Lean body mass or fat-free mass","doc":8}
+{"metric":201,"match":"Measurement variant","target":"Fat mass or percent body fat","doc":10,"ref":"https://iris.who.int/server/api/core/bitstreams/faa83413-d89e-4be9-bb01-b24671aef7ca/content"}
+{"metric":203,"match":"Measurement variant","target":"Lean body mass or fat-free mass","doc":8}
+{"metric":208,"match":"Measurement variant","target":"Bone mineral content","doc":4}
+{"metric":209,"match":"Measurement variant","target":"Bone mineral density","doc":54,"ref":"https://link.springer.com/content/pdf/10.1007/s00198-018-4704-5.pdf"}
+{"metric":211,"match":"Measurement variant","target":"Lean body mass or fat-free mass","doc":8}
+{"metric":212,"match":"Measurement variant","target":"Fat mass or percent body fat","doc":10,"ref":"https://iris.who.int/server/api/core/bitstreams/faa83413-d89e-4be9-bb01-b24671aef7ca/content"}
+{"metric":213,"match":"Measurement variant","target":"Lean body mass or fat-free mass","doc":8}
+{"metric":218,"match":"Measurement variant","target":"Bone mineral content","doc":4}
+{"metric":219,"match":"Measurement variant","target":"Bone mineral density","doc":54,"ref":"https://link.springer.com/content/pdf/10.1007/s00198-018-4704-5.pdf"}
+{"metric":220,"match":"Direct mention","target":"Basal metabolic rate","doc":4}
+{"metric":224,"match":"Direct mention","target":"Serum β-CTX-I bone resorption marker","doc":54,"ref":"https://link.springer.com/content/pdf/10.1007/s00198-018-4704-5.pdf"}
+{"metric":231,"match":"Estimate","target":"Lean body mass or fat-free mass","doc":8}
+{"metric":232,"match":"Estimate","target":"Fat mass or percent body fat","doc":10,"ref":"https://iris.who.int/server/api/core/bitstreams/faa83413-d89e-4be9-bb01-b24671aef7ca/content"}
+{"metric":234,"match":"Estimate","target":"Fat mass or percent body fat","doc":10,"ref":"https://iris.who.int/server/api/core/bitstreams/faa83413-d89e-4be9-bb01-b24671aef7ca/content"}
+{"metric":237,"match":"Direct mention","target":"Fat mass or percent body fat","doc":10,"ref":"https://iris.who.int/server/api/core/bitstreams/faa83413-d89e-4be9-bb01-b24671aef7ca/content"}
+{"metric":240,"match":"Direct mention","target":"Femoral neck BMD","doc":54,"ref":"https://link.springer.com/content/pdf/10.1007/s00198-018-4704-5.pdf"}
+{"metric":241,"match":"Measurement variant","target":"Bone mineral density","doc":54,"ref":"https://link.springer.com/content/pdf/10.1007/s00198-018-4704-5.pdf"}
+{"metric":242,"match":"Direct mention","target":"Bone mineral density T-score","doc":54,"ref":"https://link.springer.com/content/pdf/10.1007/s00198-018-4704-5.pdf"}
+{"metric":243,"match":"Measurement variant","target":"Bone mineral content","doc":4}
+{"metric":244,"match":"Measurement variant","target":"Bone mineral density","doc":54,"ref":"https://link.springer.com/content/pdf/10.1007/s00198-018-4704-5.pdf"}
+{"metric":247,"match":"Measurement variant","target":"Bone mineral content","doc":4}
+{"metric":248,"match":"Measurement variant","target":"Bone mineral density","doc":54,"ref":"https://link.springer.com/content/pdf/10.1007/s00198-018-4704-5.pdf"}
+{"metric":249,"match":"Direct mention","target":"Bone mineral density T-score","doc":54,"ref":"https://link.springer.com/content/pdf/10.1007/s00198-018-4704-5.pdf"}
+{"metric":250,"match":"Measurement variant","target":"Bone mineral content","doc":4}
+{"metric":251,"match":"Measurement variant","target":"Bone mineral density","doc":54,"ref":"https://link.springer.com/content/pdf/10.1007/s00198-018-4704-5.pdf"}
+{"metric":252,"match":"Direct mention","target":"Bone mineral density T-score","doc":54,"ref":"https://link.springer.com/content/pdf/10.1007/s00198-018-4704-5.pdf"}
+{"metric":254,"match":"Measurement variant","target":"Bone mineral density","doc":54,"ref":"https://link.springer.com/content/pdf/10.1007/s00198-018-4704-5.pdf"}
+{"metric":255,"match":"Direct mention","target":"Bone mineral density T-score","doc":54,"ref":"https://link.springer.com/content/pdf/10.1007/s00198-018-4704-5.pdf"}
+{"metric":256,"match":"Measurement variant","target":"Bone mineral content","doc":4}
+{"metric":257,"match":"Measurement variant","target":"Bone mineral density","doc":54,"ref":"https://link.springer.com/content/pdf/10.1007/s00198-018-4704-5.pdf"}
+{"metric":258,"match":"Direct mention","target":"Bone mineral density T-score","doc":54,"ref":"https://link.springer.com/content/pdf/10.1007/s00198-018-4704-5.pdf"}
+{"metric":260,"match":"Measurement variant","target":"Liver proton density fat fraction","doc":36}
+{"metric":262,"match":"Measurement variant","target":"Lean body mass or fat-free mass","doc":8}
+{"metric":263,"match":"Measurement variant","target":"Fat mass or percent body fat","doc":10,"ref":"https://iris.who.int/server/api/core/bitstreams/faa83413-d89e-4be9-bb01-b24671aef7ca/content"}
+{"metric":264,"match":"Measurement variant","target":"Lean body mass or fat-free mass","doc":8}
+{"metric":265,"match":"Measurement variant","target":"Fat mass or percent body fat","doc":10,"ref":"https://iris.who.int/server/api/core/bitstreams/faa83413-d89e-4be9-bb01-b24671aef7ca/content"}
+{"metric":270,"match":"Measurement variant","target":"Bone mineral content","doc":4}
+{"metric":271,"match":"Measurement variant","target":"Bone mineral density","doc":54,"ref":"https://link.springer.com/content/pdf/10.1007/s00198-018-4704-5.pdf"}
+{"metric":274,"match":"Measurement variant","target":"Lean body mass or fat-free mass","doc":8}
+{"metric":275,"match":"Measurement variant","target":"Lean body mass or fat-free mass","doc":8}
+{"metric":276,"match":"Measurement variant","target":"Fat mass or percent body fat","doc":10,"ref":"https://iris.who.int/server/api/core/bitstreams/faa83413-d89e-4be9-bb01-b24671aef7ca/content"}
+{"metric":278,"match":"Measurement variant","target":"Bone mineral density","doc":54,"ref":"https://link.springer.com/content/pdf/10.1007/s00198-018-4704-5.pdf"}
+{"metric":279,"match":"Direct mention","target":"Bone mineral density T-score","doc":54,"ref":"https://link.springer.com/content/pdf/10.1007/s00198-018-4704-5.pdf"}
+{"metric":299,"match":"Measurement variant","target":"Bone mineral density","doc":54,"ref":"https://link.springer.com/content/pdf/10.1007/s00198-018-4704-5.pdf"}
+{"metric":304,"match":"Measurement variant","target":"Bone mineral density","doc":54,"ref":"https://link.springer.com/content/pdf/10.1007/s00198-018-4704-5.pdf"}
+{"metric":308,"match":"Measurement variant","target":"Bone mineral content","doc":4}
+{"metric":309,"match":"Measurement variant","target":"Bone mineral density","doc":54,"ref":"https://link.springer.com/content/pdf/10.1007/s00198-018-4704-5.pdf"}
+{"metric":310,"match":"Direct mention","target":"Bone mineral density T-score","doc":54,"ref":"https://link.springer.com/content/pdf/10.1007/s00198-018-4704-5.pdf"}
+{"metric":314,"match":"Measurement variant","target":"Bone mineral density","doc":54,"ref":"https://link.springer.com/content/pdf/10.1007/s00198-018-4704-5.pdf"}
+{"metric":317,"match":"Measurement variant","target":"Bone mineral density","doc":54,"ref":"https://link.springer.com/content/pdf/10.1007/s00198-018-4704-5.pdf"}
+{"metric":320,"match":"Measurement variant","target":"Bone mineral density","doc":54,"ref":"https://link.springer.com/content/pdf/10.1007/s00198-018-4704-5.pdf"}
+{"metric":322,"match":"Direct mention","target":"Lean mass","doc":8}
+{"metric":325,"match":"Measurement variant","target":"Fat mass or percent body fat","doc":10,"ref":"https://iris.who.int/server/api/core/bitstreams/faa83413-d89e-4be9-bb01-b24671aef7ca/content"}
+{"metric":330,"match":"Measurement variant","target":"Bone mineral content","doc":4}
+{"metric":332,"match":"Measurement variant","target":"Lean body mass or fat-free mass","doc":8}
+{"metric":333,"match":"Measurement variant","target":"Fat mass or percent body fat","doc":10,"ref":"https://iris.who.int/server/api/core/bitstreams/faa83413-d89e-4be9-bb01-b24671aef7ca/content"}
+{"metric":336,"match":"Measurement variant","target":"Bone mineral content","doc":4}
+{"metric":337,"match":"Measurement variant","target":"Bone mineral density","doc":54,"ref":"https://link.springer.com/content/pdf/10.1007/s00198-018-4704-5.pdf"}
+{"metric":340,"match":"Measurement variant","target":"Bone mineral content","doc":4}
+{"metric":341,"match":"Measurement variant","target":"Bone mineral density","doc":54,"ref":"https://link.springer.com/content/pdf/10.1007/s00198-018-4704-5.pdf"}
+{"metric":342,"match":"Measurement variant","target":"Lean body mass or fat-free mass","doc":8}
+{"metric":343,"match":"Measurement variant","target":"Fat mass or percent body fat","doc":10,"ref":"https://iris.who.int/server/api/core/bitstreams/faa83413-d89e-4be9-bb01-b24671aef7ca/content"}
+{"metric":345,"match":"Direct mention","target":"Leg lean mass","doc":9,"ref":"https://link.springer.com/article/10.1186/S12970-017-0177-8"}
+{"metric":349,"match":"Measurement variant","target":"Bone mineral content","doc":4}
+{"metric":350,"match":"Measurement variant","target":"Bone mineral density","doc":54,"ref":"https://link.springer.com/content/pdf/10.1007/s00198-018-4704-5.pdf"}
+{"metric":352,"match":"Measurement variant","target":"Lean body mass or fat-free mass","doc":8}
+{"metric":353,"match":"Measurement variant","target":"Fat mass or percent body fat","doc":10,"ref":"https://iris.who.int/server/api/core/bitstreams/faa83413-d89e-4be9-bb01-b24671aef7ca/content"}
+{"metric":354,"match":"Measurement variant","target":"Lean body mass or fat-free mass","doc":8}
+{"metric":359,"match":"Measurement variant","target":"Bone mineral content","doc":4}
+{"metric":360,"match":"Measurement variant","target":"Bone mineral density","doc":54,"ref":"https://link.springer.com/content/pdf/10.1007/s00198-018-4704-5.pdf"}
+{"metric":375,"match":"Direct mention","target":"Muscle fat infiltration","doc":14,"ref":"https://www.ovid.com/jnls/nsca-jscr/fulltext/10.1519/jsc.0000000000003230~resistance-training-for-older-adults-position-statement-from"}
+{"metric":377,"match":"Measurement variant","target":"Bone mineral density","doc":54,"ref":"https://link.springer.com/content/pdf/10.1007/s00198-018-4704-5.pdf"}
+{"metric":378,"match":"Measurement variant","target":"Bone mineral content","doc":4}
+{"metric":397,"match":"Direct mention","target":"Procollagen type I N-terminal propeptide (PINP)","doc":54,"ref":"https://link.springer.com/content/pdf/10.1007/s00198-018-4704-5.pdf"}
+{"metric":403,"match":"Measurement variant","target":"Bone mineral content","doc":4}
+{"metric":404,"match":"Measurement variant","target":"Bone mineral density","doc":54,"ref":"https://link.springer.com/content/pdf/10.1007/s00198-018-4704-5.pdf"}
+{"metric":407,"match":"Measurement variant","target":"Bone mineral content","doc":4}
+{"metric":408,"match":"Measurement variant","target":"Bone mineral density","doc":54,"ref":"https://link.springer.com/content/pdf/10.1007/s00198-018-4704-5.pdf"}
+{"metric":410,"match":"Measurement variant","target":"Lean body mass or fat-free mass","doc":8}
+{"metric":411,"match":"Measurement variant","target":"Lean body mass or fat-free mass","doc":8}
+{"metric":412,"match":"Measurement variant","target":"Fat mass or percent body fat","doc":10,"ref":"https://iris.who.int/server/api/core/bitstreams/faa83413-d89e-4be9-bb01-b24671aef7ca/content"}
+{"metric":418,"match":"Measurement variant","target":"Bone mineral density","doc":54,"ref":"https://link.springer.com/content/pdf/10.1007/s00198-018-4704-5.pdf"}
+{"metric":420,"match":"Measurement variant","target":"Lean body mass or fat-free mass","doc":8}
+{"metric":421,"match":"Measurement variant","target":"Lean body mass or fat-free mass","doc":8}
+{"metric":422,"match":"Measurement variant","target":"Fat mass or percent body fat","doc":10,"ref":"https://iris.who.int/server/api/core/bitstreams/faa83413-d89e-4be9-bb01-b24671aef7ca/content"}
+{"metric":425,"match":"Measurement variant","target":"Bone mineral content","doc":4}
+{"metric":426,"match":"Measurement variant","target":"Bone mineral density","doc":54,"ref":"https://link.springer.com/content/pdf/10.1007/s00198-018-4704-5.pdf"}
+{"metric":429,"match":"Proxy","target":"Visceral adipose tissue","doc":17,"ref":"https://helda.helsinki.fi/server/api/core/bitstreams/f3bc2de6-d05d-4e01-bd4b-c4aaf859293f/content"}
+{"metric":433,"match":"Measurement variant","target":"Bone mineral content","doc":4}
+{"metric":434,"match":"Measurement variant","target":"Bone mineral density","doc":54,"ref":"https://link.springer.com/content/pdf/10.1007/s00198-018-4704-5.pdf"}
+{"metric":436,"match":"Measurement variant","target":"Fat mass or percent body fat","doc":10,"ref":"https://iris.who.int/server/api/core/bitstreams/faa83413-d89e-4be9-bb01-b24671aef7ca/content"}
+{"metric":440,"match":"Measurement variant","target":"Bone mineral content","doc":4}
+{"metric":441,"match":"Measurement variant","target":"Bone mineral density","doc":54,"ref":"https://link.springer.com/content/pdf/10.1007/s00198-018-4704-5.pdf"}
+{"metric":445,"match":"Measurement variant","target":"Fat mass or percent body fat","doc":10,"ref":"https://iris.who.int/server/api/core/bitstreams/faa83413-d89e-4be9-bb01-b24671aef7ca/content"}
+{"metric":451,"match":"Measurement variant","target":"Bone mineral content","doc":4}
+{"metric":452,"match":"Measurement variant","target":"Bone mineral density","doc":54,"ref":"https://link.springer.com/content/pdf/10.1007/s00198-018-4704-5.pdf"}
+{"metric":455,"match":"Measurement variant","target":"Fat mass or percent body fat","doc":10,"ref":"https://iris.who.int/server/api/core/bitstreams/faa83413-d89e-4be9-bb01-b24671aef7ca/content"}
+{"metric":458,"match":"Measurement variant","target":"Bone mineral content","doc":4}
+{"metric":459,"match":"Direct mention","target":"Bone mineral density T-score","doc":54,"ref":"https://link.springer.com/content/pdf/10.1007/s00198-018-4704-5.pdf"}
+{"metric":460,"match":"Measurement variant","target":"Lean body mass or fat-free mass","doc":8}
+{"metric":464,"match":"Measurement variant","target":"Fat mass or percent body fat","doc":10,"ref":"https://iris.who.int/server/api/core/bitstreams/faa83413-d89e-4be9-bb01-b24671aef7ca/content"}
+{"metric":475,"match":"Measurement variant","target":"Bone mineral content","doc":4}
+{"metric":476,"match":"Measurement variant","target":"Bone mineral density","doc":54,"ref":"https://link.springer.com/content/pdf/10.1007/s00198-018-4704-5.pdf"}
+{"metric":478,"match":"Direct mention","target":"Trunk Fat","doc":17,"ref":"https://helda.helsinki.fi/server/api/core/bitstreams/f3bc2de6-d05d-4e01-bd4b-c4aaf859293f/content"}
+{"metric":479,"match":"Measurement variant","target":"Lean body mass or fat-free mass","doc":8}
+{"metric":480,"match":"Measurement variant","target":"Fat mass or percent body fat","doc":10,"ref":"https://iris.who.int/server/api/core/bitstreams/faa83413-d89e-4be9-bb01-b24671aef7ca/content"}
+{"metric":482,"match":"Measurement variant","target":"Lean body mass or fat-free mass","doc":8}
+{"metric":483,"match":"Measurement variant","target":"Lean body mass or fat-free mass","doc":8}
+{"metric":484,"match":"Measurement variant","target":"Fat mass or percent body fat","doc":10,"ref":"https://iris.who.int/server/api/core/bitstreams/faa83413-d89e-4be9-bb01-b24671aef7ca/content"}
+{"metric":491,"match":"Measurement variant","target":"Visceral adipose tissue","doc":17,"ref":"https://helda.helsinki.fi/server/api/core/bitstreams/f3bc2de6-d05d-4e01-bd4b-c4aaf859293f/content"}
+{"metric":492,"match":"Measurement variant","target":"Visceral adipose tissue","doc":17,"ref":"https://helda.helsinki.fi/server/api/core/bitstreams/f3bc2de6-d05d-4e01-bd4b-c4aaf859293f/content"}
+{"metric":495,"match":"Measurement variant","target":"Lean body mass or fat-free mass","doc":8}
+{"metric":496,"match":"Measurement variant","target":"Fat mass or percent body fat","doc":10,"ref":"https://iris.who.int/server/api/core/bitstreams/faa83413-d89e-4be9-bb01-b24671aef7ca/content"}
+{"metric":498,"match":"Direct mention","target":"Alpha-fetoprotein","doc":36}
+{"metric":506,"match":"Direct mention","target":"Prostate-specific antigen","doc":24,"ref":"https://www.doh.gov.ae/-/media/Feature/Resources/Standards/11102024--Healthy-Longevity-Medicine-Clinic-Standardfor-Publication.ashx?trk=public_post_comment-text"}
+{"metric":512,"match":"Direct mention","target":"Ankle-brachial index","doc":30,"ref":"https://www.jstage.jst.go.jp/article/jat/31/6/31_GL2022/_pdf"}
+{"metric":523,"match":"Measurement variant","target":"Heart rate","doc":11,"ref":"https://odphp.health.gov/sites/default/files/2019-09/Physical_Activity_Guidelines_2nd_edition.pdf"}
+{"metric":526,"match":"Direct mention","target":"Body surface area","doc":34}
+{"metric":528,"match":"Measurement variant","target":"Systolic blood pressure","doc":34}
+{"metric":529,"match":"Measurement variant","target":"Systolic blood pressure","doc":34}
+{"metric":532,"match":"Direct mention","target":"Cardiac output","doc":30,"ref":"https://www.jstage.jst.go.jp/article/jat/31/6/31_GL2022/_pdf"}
+{"metric":534,"match":"Measurement variant","target":"Carotid plaque burden","doc":30,"ref":"https://www.jstage.jst.go.jp/article/jat/31/6/31_GL2022/_pdf"}
+{"metric":536,"match":"Measurement variant","target":"Pulse pressure","doc":31,"ref":"https://journals.cardiol.br/wp-content/uploads/articles_xml/1678-4170-abc-122-09-e20250624-50624/1678-4170-abc-122-09-e20250624-50624-en.pdf"}
+{"metric":537,"match":"Measurement variant","target":"Systolic blood pressure","doc":34}
+{"metric":544,"match":"Direct mention","target":"Coronary artery calcium score","doc":30,"ref":"https://www.jstage.jst.go.jp/article/jat/31/6/31_GL2022/_pdf"}
+{"metric":545,"match":"Measurement variant","target":"Electrocardiogram intervals","doc":43,"ref":"https://iris.who.int/server/api/core/bitstreams/ea44b7f6-b09f-4e6f-b8c7-2e5b0fcc9a99/content"}
+{"metric":558,"match":"Measurement variant","target":"Heart rate","doc":11,"ref":"https://odphp.health.gov/sites/default/files/2019-09/Physical_Activity_Guidelines_2nd_edition.pdf"}
+{"metric":565,"match":"Measurement variant","target":"Systolic blood pressure","doc":34}
+{"metric":568,"match":"Estimate","target":"estimated maximal oxygen uptake","doc":10,"ref":"https://iris.who.int/server/api/core/bitstreams/faa83413-d89e-4be9-bb01-b24671aef7ca/content"}
+{"metric":569,"match":"Measurement variant","target":"Heart rate","doc":11,"ref":"https://odphp.health.gov/sites/default/files/2019-09/Physical_Activity_Guidelines_2nd_edition.pdf"}
+{"metric":570,"match":"Measurement variant","target":"Cardiac troponin","doc":31,"ref":"https://journals.cardiol.br/wp-content/uploads/articles_xml/1678-4170-abc-122-09-e20250624-50624/1678-4170-abc-122-09-e20250624-50624-en.pdf"}
+{"metric":581,"match":"Measurement variant","target":"Systolic blood pressure","doc":34}
+{"metric":582,"match":"Measurement variant","target":"Systolic blood pressure","doc":34}
+{"metric":583,"match":"Measurement variant","target":"Systolic blood pressure","doc":34}
+{"metric":584,"match":"Direct mention","target":"Left ventricular ejection fraction","doc":34}
+{"metric":587,"match":"Direct mention","target":"Left ventricular mass","doc":31,"ref":"https://journals.cardiol.br/wp-content/uploads/articles_xml/1678-4170-abc-122-09-e20250624-50624/1678-4170-abc-122-09-e20250624-50624-en.pdf"}
+{"metric":657,"match":"Measurement variant","target":"Mean arterial pressure","doc":34}
+{"metric":674,"match":"Measurement variant","target":"Nocturnal blood-pressure dipping","doc":27,"ref":"https://www.ahajournals.org/doi/10.1161/CIR.0000000000001356"}
+{"metric":675,"match":"Direct mention","target":"NT-proBNP","doc":31,"ref":"https://journals.cardiol.br/wp-content/uploads/articles_xml/1678-4170-abc-122-09-e20250624-50624/1678-4170-abc-122-09-e20250624-50624-en.pdf"}
+{"metric":677,"match":"Measurement variant","target":"Standing pulse change","doc":81,"ref":"https://www.cdc.gov/steadi/media/pdfs/STEADI-Assessment-MeasuringBP-508.pdf"}
+{"metric":680,"match":"Measurement variant","target":"Pulse pressure","doc":31,"ref":"https://journals.cardiol.br/wp-content/uploads/articles_xml/1678-4170-abc-122-09-e20250624-50624/1678-4170-abc-122-09-e20250624-50624-en.pdf"}
+{"metric":684,"match":"Measurement variant","target":"Heart rate","doc":11,"ref":"https://odphp.health.gov/sites/default/files/2019-09/Physical_Activity_Guidelines_2nd_edition.pdf"}
+{"metric":685,"match":"Estimate","target":"Cardiorespiratory fitness (VO₂max or VO₂peak)","doc":10,"ref":"https://iris.who.int/server/api/core/bitstreams/faa83413-d89e-4be9-bb01-b24671aef7ca/content"}
+{"metric":687,"match":"Measurement variant","target":"Heart rate","doc":11,"ref":"https://odphp.health.gov/sites/default/files/2019-09/Physical_Activity_Guidelines_2nd_edition.pdf"}
+{"metric":689,"match":"Direct mention","target":"Pulse wave velocity","doc":30,"ref":"https://www.jstage.jst.go.jp/article/jat/31/6/31_GL2022/_pdf"}
+{"metric":690,"match":"Direct mention","target":"Electrocardiogram intervals","doc":43,"ref":"https://iris.who.int/server/api/core/bitstreams/ea44b7f6-b09f-4e6f-b8c7-2e5b0fcc9a99/content"}
+{"metric":691,"match":"Direct mention","target":"Electrocardiogram intervals","doc":43,"ref":"https://iris.who.int/server/api/core/bitstreams/ea44b7f6-b09f-4e6f-b8c7-2e5b0fcc9a99/content"}
+{"metric":697,"match":"Measurement variant","target":"Diastolic blood pressure","doc":34}
+{"metric":698,"match":"Measurement variant","target":"Heart rate","doc":11,"ref":"https://odphp.health.gov/sites/default/files/2019-09/Physical_Activity_Guidelines_2nd_edition.pdf"}
+{"metric":699,"match":"Measurement variant","target":"Systolic blood pressure","doc":34}
+{"metric":700,"match":"Measurement variant","target":"Diastolic blood pressure","doc":34}
+{"metric":701,"match":"Measurement variant","target":"Heart rate","doc":11,"ref":"https://odphp.health.gov/sites/default/files/2019-09/Physical_Activity_Guidelines_2nd_edition.pdf"}
+{"metric":702,"match":"Measurement variant","target":"Systolic blood pressure","doc":34}
+{"metric":703,"match":"Measurement variant","target":"Diastolic blood pressure","doc":34}
+{"metric":704,"match":"Measurement variant","target":"Heart rate","doc":11,"ref":"https://odphp.health.gov/sites/default/files/2019-09/Physical_Activity_Guidelines_2nd_edition.pdf"}
+{"metric":705,"match":"Measurement variant","target":"Systolic blood pressure","doc":34}
+{"metric":711,"match":"Measurement variant","target":"Systolic blood pressure","doc":34}
+{"metric":712,"match":"Measurement variant","target":"Systolic blood pressure","doc":34}
+{"metric":713,"match":"Measurement variant","target":"Systolic blood pressure","doc":34}
+{"metric":718,"match":"Direct mention","target":"Electrocardiogram intervals","doc":43,"ref":"https://iris.who.int/server/api/core/bitstreams/ea44b7f6-b09f-4e6f-b8c7-2e5b0fcc9a99/content"}
+{"metric":725,"match":"Measurement variant","target":"Diastolic blood pressure","doc":34}
+{"metric":726,"match":"Measurement variant","target":"Heart rate","doc":11,"ref":"https://odphp.health.gov/sites/default/files/2019-09/Physical_Activity_Guidelines_2nd_edition.pdf"}
+{"metric":728,"match":"Measurement variant","target":"Systolic blood pressure","doc":34}
+{"metric":729,"match":"Measurement variant","target":"Diastolic blood pressure","doc":34}
+{"metric":730,"match":"Measurement variant","target":"Heart rate","doc":11,"ref":"https://odphp.health.gov/sites/default/files/2019-09/Physical_Activity_Guidelines_2nd_edition.pdf"}
+{"metric":732,"match":"Measurement variant","target":"Systolic blood pressure","doc":34}
+{"metric":749,"match":"Direct mention","target":"Ventricular rate","doc":34}
+{"metric":750,"match":"Measurement variant","target":"Diastolic blood pressure","doc":34}
+{"metric":751,"match":"Measurement variant","target":"Heart rate","doc":11,"ref":"https://odphp.health.gov/sites/default/files/2019-09/Physical_Activity_Guidelines_2nd_edition.pdf"}
+{"metric":752,"match":"Measurement variant","target":"Systolic blood pressure","doc":34}
+{"metric":775,"match":"Direct mention","target":"Alpha-1-Acid Glycoprotein","doc":7,"ref":"https://iris.who.int/server/api/core/bitstreams/ccf25949-dfa7-4409-8b86-ade1a48dbd8f/content"}
+{"metric":792,"match":"Direct mention","target":"Creatine Kinase (CK)","doc":9,"ref":"https://link.springer.com/article/10.1186/S12970-017-0177-8"}
+{"metric":805,"match":"Measurement variant","target":"Folate status","doc":4}
+{"metric":815,"match":"Direct mention","target":"Insulin-like growth factor 1","doc":17,"ref":"https://helda.helsinki.fi/server/api/core/bitstreams/f3bc2de6-d05d-4e01-bd4b-c4aaf859293f/content"}
+{"metric":816,"match":"Direct mention","target":"Inhibin B","doc":61,"ref":"https://www.nice.org.uk/guidance/ng23/resources/menopause-diagnosis-and-management-pdf-%201837330217413"}
+{"metric":845,"match":"Direct mention","target":"C-peptide concentration","doc":36}
+{"metric":847,"match":"Direct mention","target":"C-peptide concentration","doc":36}
+{"metric":848,"match":"Measurement variant","target":"Follicle-stimulating hormone","doc":36}
+{"metric":850,"match":"Direct mention","target":"Serum phosphorus","doc":34}
+{"metric":862,"match":"Measurement variant","target":"Total iron-binding capacity","doc":7,"ref":"https://iris.who.int/server/api/core/bitstreams/ccf25949-dfa7-4409-8b86-ade1a48dbd8f/content"}
+{"metric":882,"match":"Measurement variant","target":"General cognitive ability or IQ","doc":11,"ref":"https://odphp.health.gov/sites/default/files/2019-09/Physical_Activity_Guidelines_2nd_edition.pdf"}
+{"metric":884,"match":"Direct mention","target":"Mini-Mental State Examination (MMSE) total","doc":43,"ref":"https://iris.who.int/server/api/core/bitstreams/ea44b7f6-b09f-4e6f-b8c7-2e5b0fcc9a99/content"}
+{"metric":885,"match":"Direct mention","target":"Montreal Cognitive Assessment (MoCA) total","doc":52,"ref":"https://aarhus.dk/media/4bfktvht/world-guidelines-for-falls-prevention-and-mangagement-for-older-adults_okt-2022.pdf"}
+{"metric":895,"match":"Measurement variant","target":"Sustained attention or reaction time","doc":52,"ref":"https://aarhus.dk/media/4bfktvht/world-guidelines-for-falls-prevention-and-mangagement-for-older-adults_okt-2022.pdf"}
+{"metric":896,"match":"Measurement variant","target":"Sustained attention or reaction time","doc":52,"ref":"https://aarhus.dk/media/4bfktvht/world-guidelines-for-falls-prevention-and-mangagement-for-older-adults_okt-2022.pdf"}
+{"metric":906,"match":"Direct mention","target":"Verbal fluency","doc":43,"ref":"https://iris.who.int/server/api/core/bitstreams/ea44b7f6-b09f-4e6f-b8c7-2e5b0fcc9a99/content"}
+{"metric":911,"match":"Direct mention","target":"Five-times chair stand","doc":79,"ref":"https://helda.helsinki.fi/server/api/core/bitstreams/5e1c21ff-7814-4cae-af92-921a1ff507f5/content"}
+{"metric":912,"match":"Measurement variant","target":"Body temperature","doc":15,"ref":"https://link.springer.com/content/pdf/10.1007/s40279-025-02230-5.pdf"}
+{"metric":916,"match":"Measurement variant","target":"Gait speed","doc":52,"ref":"https://aarhus.dk/media/4bfktvht/world-guidelines-for-falls-prevention-and-mangagement-for-older-adults_okt-2022.pdf"}
+{"metric":920,"match":"Direct mention","target":"Joint range of motion","doc":17,"ref":"https://helda.helsinki.fi/server/api/core/bitstreams/f3bc2de6-d05d-4e01-bd4b-c4aaf859293f/content"}
+{"metric":922,"match":"Proxy","target":"Muscle power","doc":17,"ref":"https://helda.helsinki.fi/server/api/core/bitstreams/f3bc2de6-d05d-4e01-bd4b-c4aaf859293f/content"}
+{"metric":924,"match":"Direct mention","target":"Lactate threshold","doc":17,"ref":"https://helda.helsinki.fi/server/api/core/bitstreams/f3bc2de6-d05d-4e01-bd4b-c4aaf859293f/content"}
+{"metric":928,"match":"Direct mention","target":"Peak force","doc":14,"ref":"https://www.ovid.com/jnls/nsca-jscr/fulltext/10.1519/jsc.0000000000003230~resistance-training-for-older-adults-position-statement-from"}
+{"metric":934,"match":"Direct mention","target":"Single-leg stance duration","doc":81,"ref":"https://www.cdc.gov/steadi/media/pdfs/STEADI-Assessment-4Stage-508.pdf"}
+{"metric":938,"match":"Proxy","target":"Gait speed","doc":52,"ref":"https://aarhus.dk/media/4bfktvht/world-guidelines-for-falls-prevention-and-mangagement-for-older-adults_okt-2022.pdf"}
+{"metric":941,"match":"Direct mention","target":"Tendon thickness","doc":30,"ref":"https://www.jstage.jst.go.jp/article/jat/31/6/31_GL2022/_pdf"}
+{"metric":947,"match":"Direct mention","target":"Ventilatory threshold","doc":17,"ref":"https://helda.helsinki.fi/server/api/core/bitstreams/f3bc2de6-d05d-4e01-bd4b-c4aaf859293f/content"}
+{"metric":948,"match":"Proxy","target":"Muscle power","doc":17,"ref":"https://helda.helsinki.fi/server/api/core/bitstreams/f3bc2de6-d05d-4e01-bd4b-c4aaf859293f/content"}
+{"metric":951,"match":"Direct mention","target":"Blood insulin","doc":24,"ref":"https://www.doh.gov.ae/-/media/Feature/Resources/Standards/11102024--Healthy-Longevity-Medicine-Clinic-Standardfor-Publication.ashx?trk=public_post_comment-text"}
+{"metric":952,"match":"Direct mention","target":"Fructosamine concentration","doc":33,"ref":"https://doi.org/10.2337/dc26-S002?trk=article-ssr-frontend-pulse_little-text-block"}
+{"metric":959,"match":"Direct mention","target":"Glycated albumin","doc":33,"ref":"https://doi.org/10.2337/dc26-S002?trk=article-ssr-frontend-pulse_little-text-block"}
+{"metric":960,"match":"Direct mention","target":"Homocysteine","doc":4}
+{"metric":961,"match":"Measurement variant","target":"Blood insulin","doc":24,"ref":"https://www.doh.gov.ae/-/media/Feature/Resources/Standards/11102024--Healthy-Longevity-Medicine-Clinic-Standardfor-Publication.ashx?trk=public_post_comment-text"}
+{"metric":964,"match":"Measurement variant","target":"Blood insulin","doc":24,"ref":"https://www.doh.gov.ae/-/media/Feature/Resources/Standards/11102024--Healthy-Longevity-Medicine-Clinic-Standardfor-Publication.ashx?trk=public_post_comment-text"}
+{"metric":969,"match":"Measurement variant","target":"CD4 T-cell count","doc":43,"ref":"https://iris.who.int/server/api/core/bitstreams/ea44b7f6-b09f-4e6f-b8c7-2e5b0fcc9a99/content"}
+{"metric":975,"match":"Direct mention","target":"Activated partial thromboplastin time","doc":4}
+{"metric":991,"match":"Measurement variant","target":"CD4 T-cell count","doc":43,"ref":"https://iris.who.int/server/api/core/bitstreams/ea44b7f6-b09f-4e6f-b8c7-2e5b0fcc9a99/content"}
+{"metric":1048,"match":"Panel component","target":"Complete blood count","doc":34}
+{"metric":1049,"match":"Panel component","target":"Complete blood count","doc":34}
+{"metric":1064,"match":"Direct mention","target":"Prothrombin time","doc":4}
+{"metric":1072,"match":"Measurement variant","target":"Red-cell distribution width","doc":70}
+{"metric":1077,"match":"Direct mention","target":"Reticulocyte hemoglobin content","doc":7,"ref":"https://iris.who.int/server/api/core/bitstreams/ccf25949-dfa7-4409-8b86-ade1a48dbd8f/content"}
+{"metric":1081,"match":"Measurement variant","target":"Folate status","doc":4}
+{"metric":1093,"match":"Direct mention","target":"Anti-Mullerian hormone","doc":61,"ref":"https://www.nice.org.uk/guidance/ng23/chapter/Recommendations?ContensisTextOnly=true"}
+{"metric":1094,"match":"Direct mention","target":"Antral follicle count","doc":61,"ref":"https://www.nice.org.uk/guidance/ng23/resources/menopause-diagnosis-and-management-pdf-%201837330217413"}
+{"metric":1096,"match":"Direct mention","target":"Cortisol","doc":31,"ref":"https://journals.cardiol.br/wp-content/uploads/articles_xml/1678-4170-abc-122-09-e20250624-50624/1678-4170-abc-122-09-e20250624-50624-en.pdf"}
+{"metric":1097,"match":"Direct mention","target":"Dehydroepiandrosterone sulfate","doc":24,"ref":"https://www.doh.gov.ae/-/media/Feature/Resources/Standards/11102024--Healthy-Longevity-Medicine-Clinic-Standardfor-Publication.ashx?trk=public_post_comment-text"}
+{"metric":1098,"match":"Direct mention","target":"Luteinizing hormone","doc":24,"ref":"https://www.doh.gov.ae/-/media/Feature/Resources/Standards/11102024--Healthy-Longevity-Medicine-Clinic-Standardfor-Publication.ashx?trk=public_post_comment-text"}
+{"metric":1099,"match":"Direct mention","target":"Parathyroid hormone","doc":34}
+{"metric":1103,"match":"Direct mention","target":"Serum transferrin receptor","doc":7,"ref":"https://iris.who.int/server/api/core/bitstreams/ccf25949-dfa7-4409-8b86-ade1a48dbd8f/content"}
+{"metric":1104,"match":"Direct mention","target":"Sex hormone-binding globulin","doc":36}
+{"metric":1125,"match":"Measurement variant","target":"High-sensitivity or conventional CRP","doc":34}
+{"metric":1136,"match":"Direct mention","target":"Immunoglobulin A","doc":34}
+{"metric":1137,"match":"Direct mention","target":"Immunoglobulin G","doc":34}
+{"metric":1215,"match":"Direct mention","target":"Thyroglobulin antibodies","doc":41,"ref":"https://rcastoragev2.blob.core.windows.net/7475fe1cd24842991c8863259d1647aa/ALZ-21-e14333.PMC12173843.pdf"}
+{"metric":1216,"match":"Direct mention","target":"Thyroid peroxidase antibodies","doc":41,"ref":"https://rcastoragev2.blob.core.windows.net/7475fe1cd24842991c8863259d1647aa/ALZ-21-e14333.PMC12173843.pdf"}
+{"metric":1222,"match":"Direct mention","target":"Apolipoprotein A-I","doc":78}
+{"metric":1224,"match":"Measurement variant","target":"LDL cholesterol","doc":31,"ref":"https://journals.cardiol.br/wp-content/uploads/articles_xml/1678-4170-abc-122-09-e20250624-50624/1678-4170-abc-122-09-e20250624-50624-en.pdf"}
+{"metric":1226,"match":"Direct mention","target":"Cholesterol Ratio","doc":4}
+{"metric":1229,"match":"Measurement variant","target":"LDL cholesterol","doc":31,"ref":"https://journals.cardiol.br/wp-content/uploads/articles_xml/1678-4170-abc-122-09-e20250624-50624/1678-4170-abc-122-09-e20250624-50624-en.pdf"}
+{"metric":1230,"match":"Measurement variant","target":"LDL cholesterol","doc":31,"ref":"https://journals.cardiol.br/wp-content/uploads/articles_xml/1678-4170-abc-122-09-e20250624-50624/1678-4170-abc-122-09-e20250624-50624-en.pdf"}
+{"metric":1231,"match":"Direct mention","target":"LDL particle number","doc":70}
+{"metric":1232,"match":"Direct mention","target":"LDL particle size","doc":30,"ref":"https://www.jstage.jst.go.jp/article/jat/31/6/31_GL2022/_pdf"}
+{"metric":1233,"match":"Direct mention","target":"Lipoprotein(a) particle concentration","doc":30,"ref":"https://www.jstage.jst.go.jp/article/jat/31/6/31_GL2022/_pdf"}
+{"metric":1235,"match":"Measurement variant","target":"Triglycerides","doc":31,"ref":"https://journals.cardiol.br/wp-content/uploads/articles_xml/1678-4170-abc-122-09-e20250624-50624/1678-4170-abc-122-09-e20250624-50624-en.pdf"}
+{"metric":1248,"match":"Measurement variant","target":"Bilirubin","doc":36}
+{"metric":1253,"match":"Measurement variant","target":"Urinary creatinine","doc":34}
+{"metric":1254,"match":"Direct mention","target":"Bilirubin","doc":36}
+{"metric":1266,"match":"Measurement variant","target":"Liver proton density fat fraction","doc":36}
+{"metric":1267,"match":"Measurement variant","target":"Liver proton density fat fraction","doc":36}
+{"metric":1268,"match":"Direct mention","target":"Liver stiffness","doc":36}
+{"metric":1276,"match":"Measurement variant","target":"Body fluid albumin-to-creatinine ratio","doc":34}
+{"metric":1277,"match":"Measurement variant","target":"Urinary creatinine","doc":34}
+{"metric":1282,"match":"Direct mention","target":"Stool microbiome observed taxon richness","doc":64,"ref":"https://scholarworks.indianapolis.iu.edu/server/api/core/bitstreams/0e063fb3-1e1d-4ade-a1a5-1c2e6f2d6453/content"}
+{"metric":1285,"match":"Direct mention","target":"Telomere length","doc":17,"ref":"https://helda.helsinki.fi/server/api/core/bitstreams/f3bc2de6-d05d-4e01-bd4b-c4aaf859293f/content"}
+{"metric":1289,"match":"Direct mention","target":"Cortical thickness","doc":17,"ref":"https://helda.helsinki.fi/server/api/core/bitstreams/f3bc2de6-d05d-4e01-bd4b-c4aaf859293f/content"}
+{"metric":1290,"match":"Measurement variant","target":"Cognitive/brain MRI hippocampal volume","doc":43,"ref":"https://iris.who.int/server/api/core/bitstreams/ea44b7f6-b09f-4e6f-b8c7-2e5b0fcc9a99/content"}
+{"metric":1296,"match":"Direct mention","target":"Plasma NeuroFilament Light","doc":41,"ref":"https://rcastoragev2.blob.core.windows.net/7475fe1cd24842991c8863259d1647aa/ALZ-21-e14333.PMC12173843.pdf"}
+{"metric":1302,"match":"Measurement variant","target":"White matter hyperintensity volume","doc":41,"ref":"https://rcastoragev2.blob.core.windows.net/7475fe1cd24842991c8863259d1647aa/ALZ-21-e14333.PMC12173843.pdf"}
+{"metric":1304,"match":"Measurement variant","target":"Heart rate","doc":11,"ref":"https://odphp.health.gov/sites/default/files/2019-09/Physical_Activity_Guidelines_2nd_edition.pdf"}
+{"metric":1313,"match":"Direct mention","target":"4-pyridoxic acid","doc":4}
+{"metric":1318,"match":"Direct mention","target":"5-Methyl-tetrahydrofolate","doc":4}
+{"metric":1326,"match":"Direct mention","target":"Alpha-tocopherol","doc":4}
+{"metric":1376,"match":"Measurement variant","target":"Folate status","doc":4}
+{"metric":1390,"match":"Direct mention","target":"Lutein and zeaxanthin","doc":9,"ref":"https://link.springer.com/article/10.1186/S12970-017-0177-8"}
+{"metric":1409,"match":"Direct mention","target":"Palmitic acid","doc":1,"ref":"https://iris.who.int/server/api/core/bitstreams/4be74f01-de93-4596-bbd1-02a97afb1221/content"}
+{"metric":1418,"match":"Measurement variant","target":"Triglycerides","doc":31,"ref":"https://journals.cardiol.br/wp-content/uploads/articles_xml/1678-4170-abc-122-09-e20250624-50624/1678-4170-abc-122-09-e20250624-50624-en.pdf"}
+{"metric":1419,"match":"Measurement variant","target":"Urinary potassium","doc":34}
+{"metric":1420,"match":"Measurement variant","target":"Urinary potassium","doc":34}
+{"metric":1421,"match":"Measurement variant","target":"Urinary potassium","doc":34}
+{"metric":1422,"match":"Measurement variant","target":"Urinary potassium","doc":34}
+{"metric":1423,"match":"Measurement variant","target":"Urinary potassium","doc":34}
+{"metric":1425,"match":"Direct mention","target":"Pyridoxal 5'-phosphate","doc":4}
+{"metric":1426,"match":"Measurement variant","target":"Folate status","doc":4}
+{"metric":1427,"match":"Measurement variant","target":"Plasma omega-3 fatty acid status","doc":70}
+{"metric":1428,"match":"Direct mention","target":"Respiratory quotient","doc":9,"ref":"https://link.springer.com/article/10.1186/S12970-017-0177-8"}
+{"metric":1429,"match":"Direct mention","target":"Resting energy expenditure","doc":34}
+{"metric":1430,"match":"Measurement variant","target":"Retinol or serum vitamin A","doc":4}
+{"metric":1433,"match":"Measurement variant","target":"Serum calcium","doc":34}
+{"metric":1435,"match":"Direct mention","target":"Vitamin C in circulation","doc":4}
+{"metric":1436,"match":"Measurement variant","target":"Urinary sodium","doc":31,"ref":"https://journals.cardiol.br/wp-content/uploads/articles_xml/1678-4170-abc-122-09-e20250624-50624/1678-4170-abc-122-09-e20250624-50624-en.pdf"}
+{"metric":1437,"match":"Measurement variant","target":"Urinary sodium","doc":31,"ref":"https://journals.cardiol.br/wp-content/uploads/articles_xml/1678-4170-abc-122-09-e20250624-50624/1678-4170-abc-122-09-e20250624-50624-en.pdf"}
+{"metric":1438,"match":"Measurement variant","target":"Urinary sodium","doc":31,"ref":"https://journals.cardiol.br/wp-content/uploads/articles_xml/1678-4170-abc-122-09-e20250624-50624/1678-4170-abc-122-09-e20250624-50624-en.pdf"}
+{"metric":1439,"match":"Measurement variant","target":"Urinary sodium","doc":31,"ref":"https://journals.cardiol.br/wp-content/uploads/articles_xml/1678-4170-abc-122-09-e20250624-50624/1678-4170-abc-122-09-e20250624-50624-en.pdf"}
+{"metric":1440,"match":"Measurement variant","target":"Urinary sodium","doc":31,"ref":"https://journals.cardiol.br/wp-content/uploads/articles_xml/1678-4170-abc-122-09-e20250624-50624/1678-4170-abc-122-09-e20250624-50624-en.pdf"}
+{"metric":1457,"match":"Measurement variant","target":"Urinary potassium","doc":34}
+{"metric":1458,"match":"Measurement variant","target":"Urinary sodium","doc":31,"ref":"https://journals.cardiol.br/wp-content/uploads/articles_xml/1678-4170-abc-122-09-e20250624-50624/1678-4170-abc-122-09-e20250624-50624-en.pdf"}
+{"metric":1459,"match":"Measurement variant","target":"Urinary sodium","doc":31,"ref":"https://journals.cardiol.br/wp-content/uploads/articles_xml/1678-4170-abc-122-09-e20250624-50624/1678-4170-abc-122-09-e20250624-50624-en.pdf"}
+{"metric":1488,"match":"Direct mention","target":"24-hour urinary sodium excretion","doc":3,"ref":"https://www.ncbi.nlm.nih.gov/books/NBK545429/"}
+{"metric":1512,"match":"Direct mention","target":"Blood lead","doc":60,"ref":"https://iris.who.int/server/api/core/bitstreams/47967c06-bfa9-44b8-9f2b-52f04a353c05/content"}
+{"metric":1520,"match":"Measurement variant","target":"Urinary creatinine","doc":34}
+{"metric":1521,"match":"Measurement variant","target":"Urinary creatinine","doc":34}
+{"metric":1522,"match":"Measurement variant","target":"Urinary creatinine","doc":34}
+{"metric":1523,"match":"Measurement variant","target":"Urinary creatinine","doc":34}
+{"metric":1529,"match":"Direct mention","target":"Exhaled carbon monoxide","doc":30,"ref":"https://www.jstage.jst.go.jp/article/jat/31/6/31_GL2022/_pdf"}
+{"metric":1561,"match":"Direct mention","target":"Protein/Creatinine Ratio","doc":34}
+{"metric":1586,"match":"Direct mention","target":"Urine specific gravity or osmolality","doc":8}
+{"metric":1609,"match":"Measurement variant","target":"Peak expiratory flow","doc":85,"ref":"https://goldcopd.org/wp-content/uploads/2026/11/GOLD-Report-2027-FINAL-v1.1-20Nov2026_WMV.pdf"}
+{"metric":1610,"match":"Measurement variant","target":"Serum bicarbonate","doc":34}
+{"metric":1611,"match":"Measurement variant","target":"Serum bicarbonate","doc":34}
+{"metric":1614,"match":"Measurement variant","target":"Forced expiratory time","doc":85,"ref":"https://goldcopd.org/wp-content/uploads/2026/11/GOLD-Report-2027-FINAL-v1.1-20Nov2026_WMV.pdf"}
+{"metric":1615,"match":"Measurement variant","target":"Spirometric flow","doc":85,"ref":"https://goldcopd.org/wp-content/uploads/2026/11/GOLD-Report-2027-FINAL-v1.1-20Nov2026_WMV.pdf"}
+{"metric":1616,"match":"Measurement variant","target":"Forced vital capacity","doc":21,"ref":"https://www.uspreventiveservicestaskforce.org/home/getfilebytoken/mggnaKHr496c8QCgHe9-tm"}
+{"metric":1617,"match":"Estimate","target":"FEV1","doc":21,"ref":"https://www.uspreventiveservicestaskforce.org/home/getfilebytoken/mggnaKHr496c8QCgHe9-tm"}
+{"metric":1618,"match":"Estimate","target":"FEV1","doc":21,"ref":"https://www.uspreventiveservicestaskforce.org/home/getfilebytoken/mggnaKHr496c8QCgHe9-tm"}
+{"metric":1619,"match":"Measurement variant","target":"FEV1","doc":21,"ref":"https://www.uspreventiveservicestaskforce.org/home/getfilebytoken/mggnaKHr496c8QCgHe9-tm"}
+{"metric":1620,"match":"Measurement variant","target":"Forced vital capacity","doc":21,"ref":"https://www.uspreventiveservicestaskforce.org/home/getfilebytoken/mggnaKHr496c8QCgHe9-tm"}
+{"metric":1623,"match":"Direct mention","target":"Ionized calcium","doc":31,"ref":"https://journals.cardiol.br/wp-content/uploads/articles_xml/1678-4170-abc-122-09-e20250624-50624/1678-4170-abc-122-09-e20250624-50624-en.pdf"}
+{"metric":1631,"match":"Direct mention","target":"Oxygen Saturation","doc":37,"ref":"https://aasm.org/resources/clinicalguidelines/diagnostic-testing-osa.pdf"}
+{"metric":1678,"match":"Measurement variant","target":"Refraction or spherical equivalent","doc":48,"ref":"https://iris.who.int/server/api/core/bitstreams/4639a0b9-f77e-48db-9617-987aabb143f2/content"}
+{"metric":1752,"match":"Measurement variant","target":"Hearing threshold by audiometry","doc":63,"ref":"https://www.nice.org.uk/guidance/ng98/resources/hearing-loss-in-adults-assessment-and-management-pdf-1837761878725"}
+{"metric":1753,"match":"Measurement variant","target":"Hearing threshold by audiometry","doc":63,"ref":"https://www.nice.org.uk/guidance/ng98/resources/hearing-loss-in-adults-assessment-and-management-pdf-1837761878725"}
+{"metric":1754,"match":"Measurement variant","target":"Hearing threshold by audiometry","doc":63,"ref":"https://www.nice.org.uk/guidance/ng98/resources/hearing-loss-in-adults-assessment-and-management-pdf-1837761878725"}
+{"metric":1755,"match":"Measurement variant","target":"Hearing threshold by audiometry","doc":63,"ref":"https://www.nice.org.uk/guidance/ng98/resources/hearing-loss-in-adults-assessment-and-management-pdf-1837761878725"}
+{"metric":1756,"match":"Measurement variant","target":"Hearing threshold by audiometry","doc":63,"ref":"https://www.nice.org.uk/guidance/ng98/resources/hearing-loss-in-adults-assessment-and-management-pdf-1837761878725"}
+{"metric":1757,"match":"Measurement variant","target":"Hearing threshold by audiometry","doc":63,"ref":"https://www.nice.org.uk/guidance/ng98/resources/hearing-loss-in-adults-assessment-and-management-pdf-1837761878725"}
+{"metric":1758,"match":"Measurement variant","target":"Hearing threshold by audiometry","doc":63,"ref":"https://www.nice.org.uk/guidance/ng98/resources/hearing-loss-in-adults-assessment-and-management-pdf-1837761878725"}
+{"metric":1759,"match":"Measurement variant","target":"Hearing threshold by audiometry","doc":63,"ref":"https://www.nice.org.uk/guidance/ng98/resources/hearing-loss-in-adults-assessment-and-management-pdf-1837761878725"}
+{"metric":1760,"match":"Measurement variant","target":"Hearing threshold by audiometry","doc":63,"ref":"https://www.nice.org.uk/guidance/ng98/resources/hearing-loss-in-adults-assessment-and-management-pdf-1837761878725"}
+{"metric":1761,"match":"Measurement variant","target":"Hearing threshold by audiometry","doc":63,"ref":"https://www.nice.org.uk/guidance/ng98/resources/hearing-loss-in-adults-assessment-and-management-pdf-1837761878725"}
+{"metric":1762,"match":"Measurement variant","target":"Hearing threshold by audiometry","doc":63,"ref":"https://www.nice.org.uk/guidance/ng98/resources/hearing-loss-in-adults-assessment-and-management-pdf-1837761878725"}
+{"metric":1763,"match":"Measurement variant","target":"Hearing threshold by audiometry","doc":63,"ref":"https://www.nice.org.uk/guidance/ng98/resources/hearing-loss-in-adults-assessment-and-management-pdf-1837761878725"}
+{"metric":1764,"match":"Measurement variant","target":"Hearing threshold by audiometry","doc":63,"ref":"https://www.nice.org.uk/guidance/ng98/resources/hearing-loss-in-adults-assessment-and-management-pdf-1837761878725"}
+{"metric":1765,"match":"Measurement variant","target":"Hearing threshold by audiometry","doc":63,"ref":"https://www.nice.org.uk/guidance/ng98/resources/hearing-loss-in-adults-assessment-and-management-pdf-1837761878725"}
+{"metric":1766,"match":"Measurement variant","target":"Hearing threshold by audiometry","doc":63,"ref":"https://www.nice.org.uk/guidance/ng98/resources/hearing-loss-in-adults-assessment-and-management-pdf-1837761878725"}
+{"metric":1767,"match":"Measurement variant","target":"Hearing threshold by audiometry","doc":63,"ref":"https://www.nice.org.uk/guidance/ng98/resources/hearing-loss-in-adults-assessment-and-management-pdf-1837761878725"}
+{"metric":1768,"match":"Measurement variant","target":"Visual acuity","doc":62,"ref":"https://www.aao.org/Assets/35e2c761-7283-4c0e-a62a-51f6c9b57627/639069319608200000/comprehensive-adult-medical-eye-eval"}
+{"metric":1769,"match":"Measurement variant","target":"Visual acuity","doc":62,"ref":"https://www.aao.org/Assets/35e2c761-7283-4c0e-a62a-51f6c9b57627/639069319608200000/comprehensive-adult-medical-eye-eval"}
+{"metric":1770,"match":"Measurement variant","target":"Visual acuity","doc":62,"ref":"https://www.aao.org/Assets/35e2c761-7283-4c0e-a62a-51f6c9b57627/639069319608200000/comprehensive-adult-medical-eye-eval"}
+{"metric":1787,"match":"Measurement variant","target":"Refraction or spherical equivalent","doc":48,"ref":"https://iris.who.int/server/api/core/bitstreams/4639a0b9-f77e-48db-9617-987aabb143f2/content"}
+{"metric":1817,"match":"Measurement variant","target":"Hearing threshold by audiometry","doc":63,"ref":"https://www.nice.org.uk/guidance/ng98/resources/hearing-loss-in-adults-assessment-and-management-pdf-1837761878725"}
+{"metric":1818,"match":"Measurement variant","target":"Hearing threshold by audiometry","doc":63,"ref":"https://www.nice.org.uk/guidance/ng98/resources/hearing-loss-in-adults-assessment-and-management-pdf-1837761878725"}
+{"metric":1819,"match":"Measurement variant","target":"Hearing threshold by audiometry","doc":63,"ref":"https://www.nice.org.uk/guidance/ng98/resources/hearing-loss-in-adults-assessment-and-management-pdf-1837761878725"}
+{"metric":1820,"match":"Measurement variant","target":"Hearing threshold by audiometry","doc":63,"ref":"https://www.nice.org.uk/guidance/ng98/resources/hearing-loss-in-adults-assessment-and-management-pdf-1837761878725"}
+{"metric":1821,"match":"Measurement variant","target":"Hearing threshold by audiometry","doc":63,"ref":"https://www.nice.org.uk/guidance/ng98/resources/hearing-loss-in-adults-assessment-and-management-pdf-1837761878725"}
+{"metric":1822,"match":"Measurement variant","target":"Hearing threshold by audiometry","doc":63,"ref":"https://www.nice.org.uk/guidance/ng98/resources/hearing-loss-in-adults-assessment-and-management-pdf-1837761878725"}
+{"metric":1823,"match":"Measurement variant","target":"Hearing threshold by audiometry","doc":63,"ref":"https://www.nice.org.uk/guidance/ng98/resources/hearing-loss-in-adults-assessment-and-management-pdf-1837761878725"}
+{"metric":1824,"match":"Measurement variant","target":"Hearing threshold by audiometry","doc":63,"ref":"https://www.nice.org.uk/guidance/ng98/resources/hearing-loss-in-adults-assessment-and-management-pdf-1837761878725"}
+{"metric":1825,"match":"Measurement variant","target":"Hearing threshold by audiometry","doc":63,"ref":"https://www.nice.org.uk/guidance/ng98/resources/hearing-loss-in-adults-assessment-and-management-pdf-1837761878725"}
+{"metric":1826,"match":"Measurement variant","target":"Hearing threshold by audiometry","doc":63,"ref":"https://www.nice.org.uk/guidance/ng98/resources/hearing-loss-in-adults-assessment-and-management-pdf-1837761878725"}
+{"metric":1827,"match":"Measurement variant","target":"Hearing threshold by audiometry","doc":63,"ref":"https://www.nice.org.uk/guidance/ng98/resources/hearing-loss-in-adults-assessment-and-management-pdf-1837761878725"}
+{"metric":1829,"match":"Measurement variant","target":"Hearing threshold by audiometry","doc":63,"ref":"https://www.nice.org.uk/guidance/ng98/resources/hearing-loss-in-adults-assessment-and-management-pdf-1837761878725"}
+{"metric":1830,"match":"Measurement variant","target":"Hearing threshold by audiometry","doc":63,"ref":"https://www.nice.org.uk/guidance/ng98/resources/hearing-loss-in-adults-assessment-and-management-pdf-1837761878725"}
+{"metric":1831,"match":"Measurement variant","target":"Hearing threshold by audiometry","doc":63,"ref":"https://www.nice.org.uk/guidance/ng98/resources/hearing-loss-in-adults-assessment-and-management-pdf-1837761878725"}
+{"metric":1832,"match":"Measurement variant","target":"Hearing threshold by audiometry","doc":63,"ref":"https://www.nice.org.uk/guidance/ng98/resources/hearing-loss-in-adults-assessment-and-management-pdf-1837761878725"}
+{"metric":1879,"match":"Proxy","target":"Apnea–hypopnea index","doc":31,"ref":"https://journals.cardiol.br/wp-content/uploads/articles_xml/1678-4170-abc-122-09-e20250624-50624/1678-4170-abc-122-09-e20250624-50624-en.pdf"}
+{"metric":1881,"match":"Measurement variant","target":"Step count","doc":11,"ref":"https://odphp.health.gov/sites/default/files/2019-09/Physical_Activity_Guidelines_2nd_edition.pdf"}
+{"metric":2235,"match":"Direct mention","target":"Methylmalonic acid","doc":4}
+{"metric":2495,"match":"Measurement variant","target":"HDL cholesterol","doc":34}
+{"metric":2496,"match":"Measurement variant","target":"LDL cholesterol","doc":31,"ref":"https://journals.cardiol.br/wp-content/uploads/articles_xml/1678-4170-abc-122-09-e20250624-50624/1678-4170-abc-122-09-e20250624-50624-en.pdf"}
+{"metric":2497,"match":"Measurement variant","target":"VLDL","doc":70}
+{"metric":2498,"match":"Measurement variant","target":"HDL cholesterol","doc":34}
+{"metric":2499,"match":"Measurement variant","target":"LDL cholesterol","doc":31,"ref":"https://journals.cardiol.br/wp-content/uploads/articles_xml/1678-4170-abc-122-09-e20250624-50624/1678-4170-abc-122-09-e20250624-50624-en.pdf"}
+{"metric":2500,"match":"Measurement variant","target":"VLDL","doc":70}
+{"metric":2501,"match":"Measurement variant","target":"HDL cholesterol","doc":34}
+{"metric":2502,"match":"Measurement variant","target":"LDL cholesterol","doc":31,"ref":"https://journals.cardiol.br/wp-content/uploads/articles_xml/1678-4170-abc-122-09-e20250624-50624/1678-4170-abc-122-09-e20250624-50624-en.pdf"}
+{"metric":2503,"match":"Measurement variant","target":"VLDL","doc":70}
+{"metric":2553,"match":"Measurement variant","target":"LDL cholesterol","doc":31,"ref":"https://journals.cardiol.br/wp-content/uploads/articles_xml/1678-4170-abc-122-09-e20250624-50624/1678-4170-abc-122-09-e20250624-50624-en.pdf"}
+{"metric":2572,"match":"Measurement variant","target":"HDL cholesterol","doc":34}
+{"metric":2574,"match":"Measurement variant","target":"HDL cholesterol","doc":34}
+{"metric":2575,"match":"Measurement variant","target":"LDL cholesterol","doc":31,"ref":"https://journals.cardiol.br/wp-content/uploads/articles_xml/1678-4170-abc-122-09-e20250624-50624/1678-4170-abc-122-09-e20250624-50624-en.pdf"}
+{"metric":2576,"match":"Measurement variant","target":"VLDL","doc":70}
+{"metric":2577,"match":"Measurement variant","target":"LDL cholesterol","doc":31,"ref":"https://journals.cardiol.br/wp-content/uploads/articles_xml/1678-4170-abc-122-09-e20250624-50624/1678-4170-abc-122-09-e20250624-50624-en.pdf"}
+{"metric":2578,"match":"Measurement variant","target":"HDL cholesterol","doc":34}
+{"metric":2579,"match":"Measurement variant","target":"LDL cholesterol","doc":31,"ref":"https://journals.cardiol.br/wp-content/uploads/articles_xml/1678-4170-abc-122-09-e20250624-50624/1678-4170-abc-122-09-e20250624-50624-en.pdf"}
+{"metric":2580,"match":"Measurement variant","target":"VLDL","doc":70}
+{"metric":2581,"match":"Measurement variant","target":"HDL cholesterol","doc":34}
+{"metric":2582,"match":"Measurement variant","target":"LDL cholesterol","doc":31,"ref":"https://journals.cardiol.br/wp-content/uploads/articles_xml/1678-4170-abc-122-09-e20250624-50624/1678-4170-abc-122-09-e20250624-50624-en.pdf"}
+{"metric":2583,"match":"Measurement variant","target":"VLDL","doc":70}
+{"metric":2587,"match":"Measurement variant","target":"VLDL","doc":70}
+{"metric":2610,"match":"Direct mention","target":"Monounsaturated Fatty Acids","doc":4}
+{"metric":2612,"match":"Direct mention","target":"Omega-3 Fatty Acids","doc":73}
+{"metric":2651,"match":"Direct mention","target":"Polyunsaturated Fatty Acids","doc":4}
+{"metric":2655,"match":"Direct mention","target":"Remnant cholesterol","doc":30}
+{"metric":2656,"match":"Direct mention","target":"Saturated Fatty Acids","doc":4}
+{"metric":2685,"match":"Measurement variant","target":"Triglycerides","doc":31,"ref":"https://journals.cardiol.br/wp-content/uploads/articles_xml/1678-4170-abc-122-09-e20250624-50624/1678-4170-abc-122-09-e20250624-50624-en.pdf"}
+{"metric":2687,"match":"Measurement variant","target":"Triglycerides","doc":31,"ref":"https://journals.cardiol.br/wp-content/uploads/articles_xml/1678-4170-abc-122-09-e20250624-50624/1678-4170-abc-122-09-e20250624-50624-en.pdf"}
+{"metric":2689,"match":"Measurement variant","target":"Triglycerides","doc":31,"ref":"https://journals.cardiol.br/wp-content/uploads/articles_xml/1678-4170-abc-122-09-e20250624-50624/1678-4170-abc-122-09-e20250624-50624-en.pdf"}
+{"metric":2690,"match":"Measurement variant","target":"Triglycerides","doc":31,"ref":"https://journals.cardiol.br/wp-content/uploads/articles_xml/1678-4170-abc-122-09-e20250624-50624/1678-4170-abc-122-09-e20250624-50624-en.pdf"}
+{"metric":2691,"match":"Measurement variant","target":"Triglycerides","doc":31,"ref":"https://journals.cardiol.br/wp-content/uploads/articles_xml/1678-4170-abc-122-09-e20250624-50624/1678-4170-abc-122-09-e20250624-50624-en.pdf"}
+{"metric":2693,"match":"Measurement variant","target":"Triglycerides","doc":31,"ref":"https://journals.cardiol.br/wp-content/uploads/articles_xml/1678-4170-abc-122-09-e20250624-50624/1678-4170-abc-122-09-e20250624-50624-en.pdf"}
+{"metric":2694,"match":"Measurement variant","target":"Triglycerides","doc":31,"ref":"https://journals.cardiol.br/wp-content/uploads/articles_xml/1678-4170-abc-122-09-e20250624-50624/1678-4170-abc-122-09-e20250624-50624-en.pdf"}
+{"metric":2696,"match":"Measurement variant","target":"Triglycerides","doc":31,"ref":"https://journals.cardiol.br/wp-content/uploads/articles_xml/1678-4170-abc-122-09-e20250624-50624/1678-4170-abc-122-09-e20250624-50624-en.pdf"}
+{"metric":2697,"match":"Measurement variant","target":"Triglycerides","doc":31,"ref":"https://journals.cardiol.br/wp-content/uploads/articles_xml/1678-4170-abc-122-09-e20250624-50624/1678-4170-abc-122-09-e20250624-50624-en.pdf"}
+{"metric":2699,"match":"Measurement variant","target":"Triglycerides","doc":31,"ref":"https://journals.cardiol.br/wp-content/uploads/articles_xml/1678-4170-abc-122-09-e20250624-50624/1678-4170-abc-122-09-e20250624-50624-en.pdf"}
+{"metric":2700,"match":"Measurement variant","target":"Triglycerides","doc":31,"ref":"https://journals.cardiol.br/wp-content/uploads/articles_xml/1678-4170-abc-122-09-e20250624-50624/1678-4170-abc-122-09-e20250624-50624-en.pdf"}
+{"metric":2701,"match":"Measurement variant","target":"Triglycerides","doc":31,"ref":"https://journals.cardiol.br/wp-content/uploads/articles_xml/1678-4170-abc-122-09-e20250624-50624/1678-4170-abc-122-09-e20250624-50624-en.pdf"}
+{"metric":2703,"match":"Measurement variant","target":"Triglycerides","doc":78}
+{"metric":2704,"match":"Measurement variant","target":"Triglycerides","doc":78}
+{"metric":2706,"match":"Measurement variant","target":"Triglycerides","doc":78}
+{"metric":2707,"match":"Measurement variant","target":"Triglycerides","doc":78}
+{"metric":2709,"match":"Measurement variant","target":"Triglycerides","doc":78}
+{"metric":2710,"match":"Measurement variant","target":"Triglycerides","doc":78}
+{"metric":2712,"match":"Measurement variant","target":"Triglycerides","doc":78}
+{"metric":2713,"match":"Measurement variant","target":"Triglycerides","doc":78}
+{"metric":2715,"match":"Measurement variant","target":"Triglycerides","doc":78}
+{"metric":2716,"match":"Measurement variant","target":"Triglycerides","doc":78}
+{"metric":2719,"match":"Measurement variant","target":"VLDL","doc":70}
+{"metric":2847,"match":"Assay variant","target":"alpha fetoprotein afp","doc":36}
+{"metric":2853,"match":"Assay variant","target":"alpha synuclein","doc":41,"ref":"https://rcastoragev2.blob.core.windows.net/7475fe1cd24842991c8863259d1647aa/ALZ-21-e14333.PMC12173843.pdf"}
+{"metric":2905,"match":"Assay variant","target":"Apolipoprotein A-I","doc":78}
+{"metric":2909,"match":"Assay variant","target":"Apolipoprotein B","doc":36}
+{"metric":2913,"match":"Assay variant","target":"apolipoprotein e","doc":30,"ref":"https://www.jstage.jst.go.jp/article/jat/31/6/31_GL2022/_pdf"}
+{"metric":3032,"match":"Assay variant","target":"brain derived neurotrophic factor bdnf","doc":17,"ref":"https://helda.helsinki.fi/server/api/core/bitstreams/f3bc2de6-d05d-4e01-bd4b-c4aaf859293f/content"}
+{"metric":3421,"match":"Assay variant","target":"Cystatin C","doc":34}
+{"metric":3877,"match":"Assay variant","target":"Growth differentiation factor 15","doc":17,"ref":"https://helda.helsinki.fi/server/api/core/bitstreams/f3bc2de6-d05d-4e01-bd4b-c4aaf859293f/content"}
+{"metric":4115,"match":"Assay variant","target":"interleukin 6","doc":17,"ref":"https://helda.helsinki.fi/server/api/core/bitstreams/f3bc2de6-d05d-4e01-bd4b-c4aaf859293f/content"}
+{"metric":4447,"match":"Assay variant","target":"Natriuretic peptides","doc":31,"ref":"https://journals.cardiol.br/wp-content/uploads/articles_xml/1678-4170-abc-122-09-e20250624-50624/1678-4170-abc-122-09-e20250624-50624-en.pdf"}
+{"metric":4615,"match":"Assay variant","target":"parathyroid hormone","doc":34}
+{"metric":5094,"match":"Assay variant","target":"selenoprotein p","doc":4}
+{"metric":5150,"match":"Assay variant","target":"sex hormone binding globulin shbg","doc":36}
+{"metric":5446,"match":"Assay variant","target":"Cardiac troponin","doc":31,"ref":"https://journals.cardiol.br/wp-content/uploads/articles_xml/1678-4170-abc-122-09-e20250624-50624/1678-4170-abc-122-09-e20250624-50624-en.pdf"}
+{"metric":5500,"match":"Assay variant","target":"tumor necrosis factor","doc":34}
+{"metric":6443,"match":"Measurement variant","target":"General cognitive ability or IQ","doc":11,"ref":"https://odphp.health.gov/sites/default/files/2019-09/Physical_Activity_Guidelines_2nd_edition.pdf"}
+{"metric":6444,"match":"Measurement variant","target":"General cognitive ability or IQ","doc":11,"ref":"https://odphp.health.gov/sites/default/files/2019-09/Physical_Activity_Guidelines_2nd_edition.pdf"}
+{"metric":6445,"match":"Measurement variant","target":"General cognitive ability or IQ","doc":11,"ref":"https://odphp.health.gov/sites/default/files/2019-09/Physical_Activity_Guidelines_2nd_edition.pdf"}
+{"metric":6446,"match":"Measurement variant","target":"General cognitive ability or IQ","doc":11,"ref":"https://odphp.health.gov/sites/default/files/2019-09/Physical_Activity_Guidelines_2nd_edition.pdf"}
+{"metric":6447,"match":"Measurement variant","target":"General cognitive ability or IQ","doc":11,"ref":"https://odphp.health.gov/sites/default/files/2019-09/Physical_Activity_Guidelines_2nd_edition.pdf"}
+{"metric":6448,"match":"Proxy","target":"General cognitive ability or IQ","doc":11,"ref":"https://odphp.health.gov/sites/default/files/2019-09/Physical_Activity_Guidelines_2nd_edition.pdf"}
+{"metric":6449,"match":"Proxy","target":"General cognitive ability or IQ","doc":11,"ref":"https://odphp.health.gov/sites/default/files/2019-09/Physical_Activity_Guidelines_2nd_edition.pdf"}
+{"metric":6450,"match":"Proxy","target":"General cognitive ability or IQ","doc":11,"ref":"https://odphp.health.gov/sites/default/files/2019-09/Physical_Activity_Guidelines_2nd_edition.pdf"}
+{"metric":6451,"match":"Proxy","target":"General cognitive ability or IQ","doc":11,"ref":"https://odphp.health.gov/sites/default/files/2019-09/Physical_Activity_Guidelines_2nd_edition.pdf"}
+{"metric":6452,"match":"Proxy","target":"General cognitive ability or IQ","doc":11,"ref":"https://odphp.health.gov/sites/default/files/2019-09/Physical_Activity_Guidelines_2nd_edition.pdf"}
+{"metric":6453,"match":"Proxy","target":"General cognitive ability or IQ","doc":11,"ref":"https://odphp.health.gov/sites/default/files/2019-09/Physical_Activity_Guidelines_2nd_edition.pdf"}
+{"metric":6454,"match":"Proxy","target":"General cognitive ability or IQ","doc":11,"ref":"https://odphp.health.gov/sites/default/files/2019-09/Physical_Activity_Guidelines_2nd_edition.pdf"}
+{"metric":6455,"match":"Proxy","target":"General cognitive ability or IQ","doc":11,"ref":"https://odphp.health.gov/sites/default/files/2019-09/Physical_Activity_Guidelines_2nd_edition.pdf"}
+{"metric":6456,"match":"Proxy","target":"General cognitive ability or IQ","doc":11,"ref":"https://odphp.health.gov/sites/default/files/2019-09/Physical_Activity_Guidelines_2nd_edition.pdf"}
+{"metric":6457,"match":"Proxy","target":"General cognitive ability or IQ","doc":11,"ref":"https://odphp.health.gov/sites/default/files/2019-09/Physical_Activity_Guidelines_2nd_edition.pdf"}
+{"metric":6458,"match":"Measurement variant","target":"Trail Making Test","doc":52,"ref":"https://aarhus.dk/media/4bfktvht/world-guidelines-for-falls-prevention-and-mangagement-for-older-adults_okt-2022.pdf"}
+{"metric":6460,"match":"Measurement variant","target":"Sustained attention or reaction time","doc":52,"ref":"https://aarhus.dk/media/4bfktvht/world-guidelines-for-falls-prevention-and-mangagement-for-older-adults_okt-2022.pdf"}
+{"metric":6462,"match":"Direct mention","target":"Heart rate variability (RMSSD)","doc":68,"ref":"https://www.nature.com/articles/s41514-025-00313-1.pdf"}
+{"metric":6463,"match":"Measurement variant","target":"Heart-rate variability","doc":68,"ref":"https://www.nature.com/articles/s41514-025-00313-1.pdf"}
+{"metric":6464,"match":"Direct mention","target":"Heart rate variability (SDANN)","doc":68,"ref":"https://www.nature.com/articles/s41514-025-00313-1.pdf"}
+{"metric":6465,"match":"Measurement variant","target":"Heart-rate variability","doc":68,"ref":"https://www.nature.com/articles/s41514-025-00313-1.pdf"}
+{"metric":6466,"match":"Measurement variant","target":"Heart-rate variability","doc":68,"ref":"https://www.nature.com/articles/s41514-025-00313-1.pdf"}
+{"metric":6467,"match":"Direct mention","target":"Orthostatic systolic blood pressure change at 1 minute","doc":81,"ref":"https://www.cdc.gov/steadi/media/pdfs/STEADI-Assessment-MeasuringBP-508.pdf"}
+{"metric":6468,"match":"Direct mention","target":"Orthostatic diastolic blood pressure change at 1 minute","doc":81,"ref":"https://www.cdc.gov/steadi/media/pdfs/STEADI-Assessment-MeasuringBP-508.pdf"}
+{"metric":6469,"match":"Direct mention","target":"Orthostatic diastolic blood pressure change at 3 minutes","doc":81,"ref":"https://www.cdc.gov/steadi/media/pdfs/STEADI-Assessment-MeasuringBP-508.pdf"}
+{"metric":6472,"match":"Measurement variant","target":"Six-minute walk distance","doc":17,"ref":"https://helda.helsinki.fi/server/api/core/bitstreams/f3bc2de6-d05d-4e01-bd4b-c4aaf859293f/content"}
+{"metric":6473,"match":"Proxy","target":"Six-minute walk distance","doc":17,"ref":"https://helda.helsinki.fi/server/api/core/bitstreams/f3bc2de6-d05d-4e01-bd4b-c4aaf859293f/content"}
+{"metric":6474,"match":"Proxy","target":"Cardiorespiratory fitness (VO₂max or VO₂peak)","doc":10,"ref":"https://iris.who.int/server/api/core/bitstreams/faa83413-d89e-4be9-bb01-b24671aef7ca/content"}
+{"metric":6475,"match":"Estimate","target":"Cardiorespiratory fitness (VO₂max or VO₂peak)","doc":10,"ref":"https://iris.who.int/server/api/core/bitstreams/faa83413-d89e-4be9-bb01-b24671aef7ca/content"}
+{"metric":6476,"match":"Measurement variant","target":"Cardiorespiratory fitness (VO₂max or VO₂peak)","doc":10,"ref":"https://iris.who.int/server/api/core/bitstreams/faa83413-d89e-4be9-bb01-b24671aef7ca/content"}
+{"metric":6477,"match":"Proxy","target":"Cardiorespiratory fitness (VO₂max or VO₂peak)","doc":10,"ref":"https://iris.who.int/server/api/core/bitstreams/faa83413-d89e-4be9-bb01-b24671aef7ca/content"}
+{"metric":6478,"match":"Measurement variant","target":"One-repetition maximum","doc":82,"ref":"https://acsm.org/resistance-training-guidelines-update-2026/"}
+{"metric":6479,"match":"Proxy","target":"One-repetition maximum","doc":17,"ref":"https://helda.helsinki.fi/server/api/core/bitstreams/f3bc2de6-d05d-4e01-bd4b-c4aaf859293f/content"}
+{"metric":6480,"match":"Measurement variant","target":"Sleep timing and regularity","doc":40,"ref":"https://pubmed.ncbi.nlm.nih.gov/37684151/"}
+{"metric":6481,"match":"Measurement variant","target":"Sleep timing and regularity","doc":40,"ref":"https://pubmed.ncbi.nlm.nih.gov/37684151/"}
+{"metric":6482,"match":"Measurement variant","target":"Respiratory event index","doc":37,"ref":"https://aasm.org/resources/clinicalguidelines/diagnostic-testing-osa.pdf"}
+{"metric":6483,"match":"Measurement variant","target":"Sleep-stage duration","doc":38,"ref":"https://link.springer.com/article/10.5664/jcsm.7230"}
+{"metric":6484,"match":"Measurement variant","target":"Sleep-stage duration","doc":38,"ref":"https://link.springer.com/article/10.5664/jcsm.7230"}
+{"metric":6486,"match":"Measurement variant","target":"Glycemic time in or out of range","doc":33,"ref":"https://diabetesjournals.org/care/article-pdf/49/Supplement_1/S132/848848/dc26s006.pdf"}
+{"metric":6487,"match":"Measurement variant","target":"Glycemic time in or out of range","doc":33,"ref":"https://diabetesjournals.org/care/article-pdf/49/Supplement_1/S132/848848/dc26s006.pdf"}
+{"metric":6488,"match":"Measurement variant","target":"Glycemic time in or out of range","doc":33,"ref":"https://diabetesjournals.org/care/article-pdf/49/Supplement_1/S132/848848/dc26s006.pdf"}
+{"metric":6489,"match":"Measurement variant","target":"Continuous-glucose mean or variability","doc":33,"ref":"https://diabetesjournals.org/care/article-pdf/49/Supplement_1/S132/848848/dc26s006.pdf"}
+{"metric":6490,"match":"Measurement variant","target":"Carotid plaque burden","doc":30,"ref":"https://www.jstage.jst.go.jp/article/jat/31/6/31_GL2022/_pdf"}
+{"metric":6491,"match":"Measurement variant","target":"Carotid plaque burden","doc":30,"ref":"https://www.jstage.jst.go.jp/article/jat/31/6/31_GL2022/_pdf"}
+{"metric":6498,"match":"Proxy","target":"Balance stance duration","doc":52,"ref":"https://aarhus.dk/media/4bfktvht/world-guidelines-for-falls-prevention-and-mangagement-for-older-adults_okt-2022.pdf"}
+{"metric":6499,"match":"Proxy","target":"Balance stance duration","doc":52,"ref":"https://aarhus.dk/media/4bfktvht/world-guidelines-for-falls-prevention-and-mangagement-for-older-adults_okt-2022.pdf"}
+{"metric":6508,"match":"Measurement variant","target":"Dental caries counts","doc":1,"ref":"https://iris.who.int/server/api/core/bitstreams/4be74f01-de93-4596-bbd1-02a97afb1221/content"}
+{"metric":6509,"match":"Measurement variant","target":"Dental caries counts","doc":1,"ref":"https://iris.who.int/server/api/core/bitstreams/4be74f01-de93-4596-bbd1-02a97afb1221/content"}
+{"metric":6510,"match":"Measurement variant","target":"Dental caries counts","doc":1,"ref":"https://iris.who.int/server/api/core/bitstreams/4be74f01-de93-4596-bbd1-02a97afb1221/content"}
+{"metric":6512,"match":"Measurement variant","target":"Breath holding","doc":17,"ref":"https://helda.helsinki.fi/server/api/core/bitstreams/f3bc2de6-d05d-4e01-bd4b-c4aaf859293f/content"}
+{"metric":6513,"match":"Measurement variant","target":"Breath holding","doc":17,"ref":"https://helda.helsinki.fi/server/api/core/bitstreams/f3bc2de6-d05d-4e01-bd4b-c4aaf859293f/content"}
+{"metric":6518,"match":"Proxy","target":"Balance stance duration","doc":52,"ref":"https://aarhus.dk/media/4bfktvht/world-guidelines-for-falls-prevention-and-mangagement-for-older-adults_okt-2022.pdf"}
+{"metric":6521,"match":"Proxy","target":"Handgrip strength","doc":15,"ref":"https://link.springer.com/content/pdf/10.1007/s40279-025-02230-5.pdf"}
+{"metric":6526,"match":"Proxy","target":"Handgrip strength","doc":15,"ref":"https://link.springer.com/content/pdf/10.1007/s40279-025-02230-5.pdf"}
+{"metric":6527,"match":"Proxy","target":"Cardiorespiratory fitness (VO₂max or VO₂peak)","doc":10,"ref":"https://iris.who.int/server/api/core/bitstreams/faa83413-d89e-4be9-bb01-b24671aef7ca/content"}
+{"metric":6528,"match":"Proxy","target":"Cardiorespiratory fitness (VO₂max or VO₂peak)","doc":10,"ref":"https://iris.who.int/server/api/core/bitstreams/faa83413-d89e-4be9-bb01-b24671aef7ca/content"}
+{"metric":6529,"match":"Proxy","target":"Cardiorespiratory fitness (VO₂max or VO₂peak)","doc":10,"ref":"https://iris.who.int/server/api/core/bitstreams/faa83413-d89e-4be9-bb01-b24671aef7ca/content"}
+{"metric":6532,"match":"Measurement variant","target":"Timed Up and Go","doc":52,"ref":"https://aarhus.dk/media/4bfktvht/world-guidelines-for-falls-prevention-and-mangagement-for-older-adults_okt-2022.pdf"}
+{"metric":6533,"match":"Measurement variant","target":"Balance stance duration","doc":52,"ref":"https://aarhus.dk/media/4bfktvht/world-guidelines-for-falls-prevention-and-mangagement-for-older-adults_okt-2022.pdf"}
+{"metric":6534,"match":"Direct mention","target":"Semi-tandem stance duration","doc":81,"ref":"https://www.cdc.gov/steadi/media/pdfs/STEADI-Assessment-4Stage-508.pdf"}
+{"metric":6535,"match":"Direct mention","target":"Full tandem stance duration","doc":81,"ref":"https://www.cdc.gov/steadi/media/pdfs/STEADI-Assessment-4Stage-508.pdf"}
+{"metric":6536,"match":"Measurement variant","target":"Short Physical Performance Battery","doc":34}
+{"metric":6537,"match":"Measurement variant","target":"Gait speed","doc":52,"ref":"https://aarhus.dk/media/4bfktvht/world-guidelines-for-falls-prevention-and-mangagement-for-older-adults_okt-2022.pdf"}
+{"metric":6538,"match":"Measurement variant","target":"Short Physical Performance Battery","doc":34}
+{"metric":6539,"match":"Measurement variant","target":"Gait speed","doc":52,"ref":"https://aarhus.dk/media/4bfktvht/world-guidelines-for-falls-prevention-and-mangagement-for-older-adults_okt-2022.pdf"}
+{"metric":6540,"match":"Measurement variant","target":"Walking distance or completion time","doc":30}
+{"metric":6543,"match":"Measurement variant","target":"Digit span or working memory","doc":41,"ref":"https://rcastoragev2.blob.core.windows.net/7475fe1cd24842991c8863259d1647aa/ALZ-21-e14333.PMC12173843.pdf"}
+{"metric":6547,"match":"Estimate","target":"Six-minute walk distance","doc":17,"ref":"https://helda.helsinki.fi/server/api/core/bitstreams/f3bc2de6-d05d-4e01-bd4b-c4aaf859293f/content"}
+{"metric":6548,"match":"Proxy","target":"Gait speed","doc":52,"ref":"https://aarhus.dk/media/4bfktvht/world-guidelines-for-falls-prevention-and-mangagement-for-older-adults_okt-2022.pdf"}
+{"metric":6549,"match":"Proxy","target":"Gait speed","doc":52,"ref":"https://aarhus.dk/media/4bfktvht/world-guidelines-for-falls-prevention-and-mangagement-for-older-adults_okt-2022.pdf"}
+{"metric":6553,"match":"Measurement variant","target":"Systolic blood pressure","doc":34}
+{"metric":6554,"match":"Measurement variant","target":"Diastolic blood pressure","doc":34}
+{"metric":6555,"match":"Measurement variant","target":"Systolic blood pressure","doc":34}
+{"metric":6556,"match":"Measurement variant","target":"Diastolic blood pressure","doc":34}
+{"metric":6557,"match":"Measurement variant","target":"Systolic blood pressure","doc":34}
+{"metric":6558,"match":"Measurement variant","target":"Diastolic blood pressure","doc":34}
+{"metric":6559,"match":"Measurement variant","target":"Systolic blood pressure","doc":34}
+{"metric":6560,"match":"Measurement variant","target":"Diastolic blood pressure","doc":34}
+{"metric":6561,"match":"Measurement variant","target":"Nocturnal blood-pressure dipping","doc":27,"ref":"https://www.ahajournals.org/doi/10.1161/CIR.0000000000001356"}
+{"metric":6597,"match":"Direct mention","target":"PREVENT 10-year total cardiovascular disease risk","doc":28,"ref":"https://www.ahajournals.org/doi/pdf/10.1161/CIR.0000000000001423?download=true"}
+{"metric":6598,"match":"Direct mention","target":"PREVENT 10-year ASCVD risk","doc":28,"ref":"https://www.ahajournals.org/doi/pdf/10.1161/CIR.0000000000001423?download=true"}
+{"metric":6599,"match":"Direct mention","target":"SCORE2 10-year cardiovascular risk","doc":29}
+{"metric":6600,"match":"Direct mention","target":"SCORE2-OP 10-year cardiovascular risk","doc":29}
+{"metric":6601,"match":"Direct mention","target":"10-year ASCVD risk from the Pooled Cohort Equations","doc":28,"ref":"https://www.ahajournals.org/doi/pdf/10.1161/CIR.0000000000001423?download=true"}
+{"metric":6602,"match":"Direct mention","target":"Framingham 10-year general cardiovascular disease risk","doc":30,"ref":"https://www.jstage.jst.go.jp/article/jat/31/6/31_GL2022/_pdf"}
+{"metric":6603,"match":"Direct mention","target":"Homeostatic Model Assessment of Insulin Resistance (HOMA-IR)","doc":36}
+{"metric":6604,"match":"Direct mention","target":"Glucose management indicator (GMI)","doc":33,"ref":"https://diabetesjournals.org/care/article-pdf/49/Supplement_1/S132/848848/dc26s006.pdf"}
+{"metric":6605,"match":"Direct mention","target":"Kidney Failure Risk Equation (2-year risk)","doc":34}
+{"metric":6606,"match":"Direct mention","target":"Kidney Failure Risk Equation (5-year risk)","doc":34}
+{"metric":6607,"match":"Direct mention","target":"Creatinine–cystatin C combined estimated GFR","doc":34}
+{"metric":6608,"match":"Direct mention","target":"FIB-4 index","doc":36}
+{"metric":6609,"match":"Direct mention","target":"NAFLD fibrosis score","doc":36}
+{"metric":6610,"match":"Direct mention","target":"AST-to-platelet ratio index (APRI)","doc":36}
+{"metric":6611,"match":"Direct mention","target":"Enhanced Liver Fibrosis (ELF) score","doc":36}
+{"metric":6612,"match":"Direct mention","target":"Liver stiffness by magnetic resonance elastography","doc":36}
+{"metric":6613,"match":"Direct mention","target":"FRAX 10-year major osteoporotic fracture probability","doc":52,"ref":"https://aarhus.dk/media/4bfktvht/world-guidelines-for-falls-prevention-and-mangagement-for-older-adults_okt-2022.pdf"}
+{"metric":6614,"match":"Direct mention","target":"FRAX 10-year hip fracture probability","doc":54,"ref":"https://link.springer.com/content/pdf/10.1007/s00198-018-4704-5.pdf"}
+{"metric":6615,"match":"Measurement variant","target":"Frailty Index (deficit accumulation)","doc":67,"ref":"https://pureportal.strath.ac.uk/files/276309152/Perri-etal-2024-An-expert-consensus-statement-on-biomarkers-of-ageing-for-use-in-intervention-studies.pdf"}
+{"metric":6616,"match":"Direct mention","target":"Berg Balance Scale score","doc":52,"ref":"https://aarhus.dk/media/4bfktvht/world-guidelines-for-falls-prevention-and-mangagement-for-older-adults_okt-2022.pdf"}
+{"metric":6676,"match":"Direct mention","target":"30-second chair-stand repetition count","doc":81,"ref":"https://www.cdc.gov/steadi/media/pdfs/STEADI-Assessment-30Sec-508.pdf"}
+{"metric":6617,"match":"Direct mention","target":"Mini-Cog score","doc":42,"ref":"https://alz-journals.onlinelibrary.wiley.com/doi/10.1002/trc2.12057"}
+{"metric":6618,"match":"Direct mention","target":"General Practitioner Assessment of Cognition patient score","doc":41,"ref":"https://alz-journals.onlinelibrary.wiley.com/doi/10.1002/alz.14335"}
+{"metric":6619,"match":"Direct mention","target":"Saint Louis University Mental Status (SLUMS) total","doc":41,"ref":"https://alz-journals.onlinelibrary.wiley.com/doi/10.1002/alz.14335"}
+{"metric":6620,"match":"Direct mention","target":"Rowland Universal Dementia Assessment Scale total","doc":42,"ref":"https://alz-journals.onlinelibrary.wiley.com/doi/full/10.1002/trc2.12057"}
+{"metric":6677,"match":"Direct mention","target":"Plasma phosphorylated tau217","doc":41,"ref":"https://rcastoragev2.blob.core.windows.net/7475fe1cd24842991c8863259d1647aa/ALZ-21-e14333.PMC12173843.pdf"}
+{"metric":6621,"match":"Direct mention","target":"AUDIT-C alcohol screening score","doc":46}
+{"metric":6678,"match":"Direct mention","target":"Time spent in bed","doc":38,"ref":"https://pmc.ncbi.nlm.nih.gov/articles/PMC6040807/"}
+{"metric":6622,"match":"Direct mention","target":"Firmicutes-to-Bacteroidetes ratio in stool","doc":64,"ref":"https://scholarworks.indianapolis.iu.edu/server/api/core/bitstreams/0e063fb3-1e1d-4ade-a1a5-1c2e6f2d6453/content"}
+{"metric":6623,"match":"Direct mention","target":"Pure-tone average hearing threshold","doc":63,"ref":"https://www.nice.org.uk/guidance/ng98/resources/hearing-loss-in-adults-assessment-and-management-pdf-1837761878725"}
+{"metric":6562,"match":"Direct mention","target":"Numerical blood PhenoAge","doc":70}
+{"metric":6573,"match":"Direct mention","target":"DNAm PhenoAge","doc":68,"ref":"https://www.nature.com/articles/s41514-025-00313-1.pdf"}
+{"metric":6574,"match":"Direct mention","target":"DNAm GrimAge","doc":68,"ref":"https://www.nature.com/articles/s41514-025-00313-1.pdf"}
+{"metric":6596,"match":"Direct mention","target":"DNA methylation age deviation","doc":68,"ref":"https://www.nature.com/articles/s41514-025-00313-1.pdf"}
+{"metric":6624,"match":"Direct mention","target":"Protein intake per kilogram of body weight","doc":34}
+{"metric":6679,"match":"Proxy","target":"Cardiorespiratory fitness (VO₂max or VO₂peak)","doc":10,"ref":"https://iris.who.int/server/api/core/bitstreams/faa83413-d89e-4be9-bb01-b24671aef7ca/content"}
+{"metric":6680,"match":"Proxy","target":"Cardiorespiratory fitness (VO₂max or VO₂peak)","doc":10,"ref":"https://iris.who.int/server/api/core/bitstreams/faa83413-d89e-4be9-bb01-b24671aef7ca/content"}
+{"metric":6681,"match":"Proxy","target":"Cardiorespiratory fitness (VO₂max or VO₂peak)","doc":10,"ref":"https://iris.who.int/server/api/core/bitstreams/faa83413-d89e-4be9-bb01-b24671aef7ca/content"}
+{"metric":6625,"match":"Proxy","target":"Appendicular skeletal muscle mass","doc":52,"ref":"https://aarhus.dk/media/4bfktvht/world-guidelines-for-falls-prevention-and-mangagement-for-older-adults_okt-2022.pdf"}
+{"metric":6626,"match":"Proxy","target":"Insulin resistance or sensitivity index","doc":36}
+{"metric":438,"match":"Constituent measure","target":"Skinfold estimate of body-fat percentage","doc":15,"ref":"https://link.springer.com/content/pdf/10.1007/s40279-025-02230-5.pdf"}
+{"metric":447,"match":"Constituent measure","target":"Skinfold estimate of body-fat percentage","doc":15,"ref":"https://link.springer.com/content/pdf/10.1007/s40279-025-02230-5.pdf"}
+{"metric":449,"match":"Constituent measure","target":"Skinfold estimate of body-fat percentage","doc":15,"ref":"https://link.springer.com/content/pdf/10.1007/s40279-025-02230-5.pdf"}
+{"metric":474,"match":"Constituent measure","target":"Skinfold estimate of body-fat percentage","doc":15,"ref":"https://link.springer.com/content/pdf/10.1007/s40279-025-02230-5.pdf"}
+{"metric":25,"match":"Proxy","target":"Grip strength","doc":48,"ref":"https://iris.who.int/server/api/core/bitstreams/4639a0b9-f77e-48db-9617-987aabb143f2/content"}
+{"metric":301,"match":"Proxy","target":"Standing height","doc":54,"ref":"https://link.springer.com/content/pdf/10.1007/s00198-018-4704-5.pdf"}
+{"metric":221,"match":"Measurement variant","target":"Bioelectrical impedance analysis","doc":24,"ref":"https://www.doh.gov.ae/-/media/Feature/Resources/Standards/11102024--Healthy-Longevity-Medicine-Clinic-Standardfor-Publication.ashx"}
+{"metric":169,"match":"Measurement variant","target":"Regional subcutaneous adipose tissue","doc":15,"ref":"https://link.springer.com/content/pdf/10.1007/s40279-025-02230-5.pdf"}
+{"metric":437,"match":"Measurement variant","target":"Regional subcutaneous adipose tissue","doc":15,"ref":"https://link.springer.com/content/pdf/10.1007/s40279-025-02230-5.pdf"}
+{"metric":178,"match":"Measurement variant","target":"Android relative to gynoid fat","doc":15,"ref":"https://link.springer.com/content/pdf/10.1007/s40279-025-02230-5.pdf"}
+{"metric":202,"match":"Measurement variant","target":"Regional body-fat percentage","doc":15,"ref":"https://link.springer.com/content/pdf/10.1007/s40279-025-02230-5.pdf"}
+{"metric":344,"match":"Measurement variant","target":"Regional body-fat percentage","doc":15,"ref":"https://link.springer.com/content/pdf/10.1007/s40279-025-02230-5.pdf"}
+{"metric":481,"match":"Measurement variant","target":"Regional body-fat percentage","doc":15,"ref":"https://link.springer.com/content/pdf/10.1007/s40279-025-02230-5.pdf"}
+{"metric":176,"match":"Measurement variant","target":"Regional DXA fat fraction","doc":15,"ref":"https://link.springer.com/content/pdf/10.1007/s40279-025-02230-5.pdf"}
+{"metric":205,"match":"Measurement variant","target":"Regional DXA fat fraction","doc":15,"ref":"https://link.springer.com/content/pdf/10.1007/s40279-025-02230-5.pdf"}
+{"metric":214,"match":"Measurement variant","target":"Regional DXA fat fraction","doc":15,"ref":"https://link.springer.com/content/pdf/10.1007/s40279-025-02230-5.pdf"}
+{"metric":266,"match":"Measurement variant","target":"Regional DXA fat fraction","doc":15,"ref":"https://link.springer.com/content/pdf/10.1007/s40279-025-02230-5.pdf"}
+{"metric":347,"match":"Measurement variant","target":"Regional DXA fat fraction","doc":15,"ref":"https://link.springer.com/content/pdf/10.1007/s40279-025-02230-5.pdf"}
+{"metric":355,"match":"Measurement variant","target":"Regional DXA fat fraction","doc":15,"ref":"https://link.springer.com/content/pdf/10.1007/s40279-025-02230-5.pdf"}
+{"metric":486,"match":"Measurement variant","target":"Regional DXA fat fraction","doc":15,"ref":"https://link.springer.com/content/pdf/10.1007/s40279-025-02230-5.pdf"}
+{"metric":469,"match":"Measurement variant","target":"Whole-body DXA fat fraction","doc":15,"ref":"https://link.springer.com/content/pdf/10.1007/s40279-025-02230-5.pdf"}
+{"metric":323,"match":"Measurement variant","target":"Regional or subtotal DXA fat mass","doc":15,"ref":"https://link.springer.com/content/pdf/10.1007/s40279-025-02230-5.pdf"}
+{"metric":331,"match":"Measurement variant","target":"Regional or subtotal DXA fat mass","doc":15,"ref":"https://link.springer.com/content/pdf/10.1007/s40279-025-02230-5.pdf"}
+{"metric":409,"match":"Measurement variant","target":"Regional or subtotal DXA fat mass","doc":15,"ref":"https://link.springer.com/content/pdf/10.1007/s40279-025-02230-5.pdf"}
+{"metric":419,"match":"Measurement variant","target":"Regional or subtotal DXA fat mass","doc":15,"ref":"https://link.springer.com/content/pdf/10.1007/s40279-025-02230-5.pdf"}
+{"metric":442,"match":"Measurement variant","target":"Regional or subtotal DXA fat mass","doc":15,"ref":"https://link.springer.com/content/pdf/10.1007/s40279-025-02230-5.pdf"}
+{"metric":454,"match":"Measurement variant","target":"Abdominal, whole-body or trunk adipose volume","doc":15,"ref":"https://link.springer.com/content/pdf/10.1007/s40279-025-02230-5.pdf"}
+{"metric":456,"match":"Measurement variant","target":"Abdominal, whole-body or trunk adipose volume","doc":15,"ref":"https://link.springer.com/content/pdf/10.1007/s40279-025-02230-5.pdf"}
+{"metric":470,"match":"Measurement variant","target":"Abdominal, whole-body or trunk adipose volume","doc":15,"ref":"https://link.springer.com/content/pdf/10.1007/s40279-025-02230-5.pdf"}
+{"metric":443,"match":"Measurement variant","target":"Regional or total lean mass","doc":15,"ref":"https://link.springer.com/content/pdf/10.1007/s40279-025-02230-5.pdf"}
+{"metric":324,"match":"Measurement variant","target":"Regional or total fat-free mass","doc":15,"ref":"https://link.springer.com/content/pdf/10.1007/s40279-025-02230-5.pdf"}
+{"metric":444,"match":"Measurement variant","target":"Regional or total fat-free mass","doc":15,"ref":"https://link.springer.com/content/pdf/10.1007/s40279-025-02230-5.pdf"}
+{"metric":194,"match":"Measurement variant","target":"Skeletal muscle mass and size","doc":52,"ref":"https://aarhus.dk/media/4bfktvht/world-guidelines-for-falls-prevention-and-mangagement-for-older-adults_okt-2022.pdf"}
+{"metric":395,"match":"Measurement variant","target":"Skeletal muscle mass and size","doc":52,"ref":"https://aarhus.dk/media/4bfktvht/world-guidelines-for-falls-prevention-and-mangagement-for-older-adults_okt-2022.pdf"}
+{"metric":468,"match":"Measurement variant","target":"Skeletal muscle mass and size","doc":52,"ref":"https://aarhus.dk/media/4bfktvht/world-guidelines-for-falls-prevention-and-mangagement-for-older-adults_okt-2022.pdf"}
+{"metric":448,"match":"Measurement variant","target":"Skeletal muscle mass and size","doc":52,"ref":"https://aarhus.dk/media/4bfktvht/world-guidelines-for-falls-prevention-and-mangagement-for-older-adults_okt-2022.pdf"}
+{"metric":195,"match":"Measurement variant","target":"Muscle fat infiltration","doc":14,"ref":"https://www.ovid.com/jnls/nsca-jscr/fulltext/10.1519/jsc.0000000000003230~resistance-training-for-older-adults-position-statement-from"}
+{"metric":300,"match":"Measurement variant","target":"Muscle fat infiltration","doc":14,"ref":"https://www.ovid.com/jnls/nsca-jscr/fulltext/10.1519/jsc.0000000000003230~resistance-training-for-older-adults-position-statement-from"}
+{"metric":396,"match":"Measurement variant","target":"Muscle fat infiltration","doc":14,"ref":"https://www.ovid.com/jnls/nsca-jscr/fulltext/10.1519/jsc.0000000000003230~resistance-training-for-older-adults-position-statement-from"}
+{"metric":227,"match":"Direct mention","target":"Cortical porosity","doc":54}
+{"metric":228,"match":"Direct mention","target":"Cortical thickness","doc":54}
+{"metric":311,"match":"Direct mention","target":"Trabecular bone score","doc":54}
+{"metric":280,"match":"Panel component","target":"Heel quantitative ultrasound","doc":54}
+{"metric":281,"match":"Panel component","target":"Heel quantitative ultrasound","doc":54}
+{"metric":432,"match":"Panel component","target":"Heel quantitative ultrasound","doc":54}
+{"metric":45,"match":"Measurement variant","target":"Aerobic endurance","doc":11,"ref":"https://odphp.health.gov/sites/default/files/2019-09/Physical_Activity_Guidelines_2nd_edition.pdf"}
+{"metric":945,"match":"Estimate","target":"Cardiorespiratory fitness (VO₂max)","doc":16,"ref":"https://www.ahajournals.org/doi/pdf/10.1161/cir.0000000000000461"}
+{"metric":946,"match":"Direct mention","target":"Ventilatory efficiency (V̇E/V̇CO₂ slope)","doc":16,"ref":"https://www.ahajournals.org/doi/pdf/10.1161/CIR.0000000000000461"}
+{"metric":926,"match":"Panel component","target":"Cardiopulmonary exercise testing","doc":16,"ref":"https://www.ahajournals.org/doi/pdf/10.1161/CIR.0000000000000461"}
+{"metric":57,"match":"Measurement variant","target":"Trunk muscular endurance","doc":11,"ref":"https://odphp.health.gov/sites/default/files/2019-09/Physical_Activity_Guidelines_2nd_edition.pdf"}
+{"metric":6520,"match":"Measurement variant","target":"Trunk muscular endurance","doc":11,"ref":"https://odphp.health.gov/sites/default/files/2019-09/Physical_Activity_Guidelines_2nd_edition.pdf"}
+{"metric":6523,"match":"Measurement variant","target":"Trunk muscular endurance","doc":11,"ref":"https://odphp.health.gov/sites/default/files/2019-09/Physical_Activity_Guidelines_2nd_edition.pdf"}
+{"metric":60,"match":"Proxy","target":"Hamstring extensibility","doc":11,"ref":"https://odphp.health.gov/sites/default/files/2019-09/Physical_Activity_Guidelines_2nd_edition.pdf"}
+{"metric":6525,"match":"Proxy","target":"Hamstring extensibility","doc":11,"ref":"https://odphp.health.gov/sites/default/files/2019-09/Physical_Activity_Guidelines_2nd_edition.pdf"}
+{"metric":6530,"match":"Proxy","target":"Hamstring extensibility","doc":11,"ref":"https://odphp.health.gov/sites/default/files/2019-09/Physical_Activity_Guidelines_2nd_edition.pdf"}
+{"metric":6531,"match":"Measurement variant","target":"Shoulder flexibility","doc":11,"ref":"https://odphp.health.gov/sites/default/files/2019-09/Physical_Activity_Guidelines_2nd_edition.pdf"}
+{"metric":923,"match":"Direct mention","target":"Knee-extension strength by dynamometry","doc":79,"ref":"https://helda.helsinki.fi/server/api/core/bitstreams/5e1c21ff-7814-4cae-af92-921a1ff507f5/content"}
+{"metric":918,"match":"Measurement variant","target":"Dynamic balance and mobility","doc":52,"ref":"https://aarhus.dk/media/4bfktvht/world-guidelines-for-falls-prevention-and-mangagement-for-older-adults_okt-2022.pdf"}
+{"metric":942,"match":"Measurement variant","target":"Gait speed over a fixed distance","doc":52,"ref":"https://aarhus.dk/media/4bfktvht/world-guidelines-for-falls-prevention-and-mangagement-for-older-adults_okt-2022.pdf"}
+{"metric":943,"match":"Measurement variant","target":"Gait speed over a fixed distance","doc":52,"ref":"https://aarhus.dk/media/4bfktvht/world-guidelines-for-falls-prevention-and-mangagement-for-older-adults_okt-2022.pdf"}
+{"metric":1606,"match":"Measurement variant","target":"Forced expiratory volume in one second (FEV₁)","doc":21}
+{"metric":1599,"match":"Proxy","target":"Forced vital capacity (FVC)","doc":21}
+{"metric":1608,"match":"Proxy","target":"Forced vital capacity (FVC)","doc":21}
+{"metric":866,"match":"Measurement variant","target":"Verbal fluency","doc":43,"ref":"https://iris.who.int/server/api/core/bitstreams/ea44b7f6-b09f-4e6f-b8c7-2e5b0fcc9a99/content"}
+{"metric":894,"match":"Measurement variant","target":"Verbal fluency","doc":43,"ref":"https://iris.who.int/server/api/core/bitstreams/ea44b7f6-b09f-4e6f-b8c7-2e5b0fcc9a99/content"}
+{"metric":867,"match":"Measurement variant","target":"Episodic verbal learning and recall","doc":41}
+{"metric":868,"match":"Measurement variant","target":"Episodic verbal learning and recall","doc":41}
+{"metric":869,"match":"Direct mention","target":"Digit Symbol Coding","doc":83}
+{"metric":892,"match":"Measurement variant","target":"Digit Symbol Coding","doc":83}
+{"metric":6461,"match":"Measurement variant","target":"Cognitive processing speed and attention","doc":41,"ref":"https://doi.org/10.1002/alz.14335"}
+{"metric":872,"match":"Measurement variant","target":"Trail Making Test","doc":52,"ref":"https://aarhus.dk/media/4bfktvht/world-guidelines-for-falls-prevention-and-mangagement-for-older-adults_okt-2022.pdf"}
+{"metric":904,"match":"Measurement variant","target":"Trail Making Test","doc":52,"ref":"https://aarhus.dk/media/4bfktvht/world-guidelines-for-falls-prevention-and-mangagement-for-older-adults_okt-2022.pdf"}
+{"metric":905,"match":"Measurement variant","target":"Trail Making Test","doc":52,"ref":"https://aarhus.dk/media/4bfktvht/world-guidelines-for-falls-prevention-and-mangagement-for-older-adults_okt-2022.pdf"}
+{"metric":879,"match":"Measurement variant","target":"Fluid reasoning","doc":41}
+{"metric":893,"match":"Measurement variant","target":"Episodic learning and recall","doc":41}
+{"metric":907,"match":"Measurement variant","target":"Episodic learning and recall","doc":41}
+{"metric":6459,"match":"Measurement variant","target":"Executive function and attention","doc":41}
+{"metric":6541,"match":"Measurement variant","target":"Executive function and attention","doc":41}
+{"metric":6542,"match":"Measurement variant","target":"Executive function and attention","doc":41}
+{"metric":6544,"match":"Measurement variant","target":"Episodic memory","doc":41}
+{"metric":6545,"match":"Measurement variant","target":"Language and crystallized cognitive ability","doc":41}
+{"metric":6546,"match":"Measurement variant","target":"Language and crystallized cognitive ability","doc":41}
+{"metric":77,"match":"Measurement variant","target":"Sleep stages measured by polysomnography","doc":38}
+{"metric":79,"match":"Measurement variant","target":"Snoring","doc":37,"ref":"https://link.springer.com/article/10.5664/jcsm.6506"}
+{"metric":1875,"match":"Panel component","target":"Polysomnography and arousal-based scoring","doc":37}
+{"metric":1880,"match":"Measurement variant","target":"Periodic limb movements of sleep index","doc":38}
+{"metric":6485,"match":"Measurement variant","target":"Periodic limb movements of sleep index","doc":38}
+{"metric":157,"match":"Measurement variant","target":"Speech perception in noisy environments","doc":63,"ref":"https://www.nice.org.uk/guidance/ng98/chapter/Recommendations"}
+{"metric":6502,"match":"Measurement variant","target":"Speech perception in noisy environments","doc":63,"ref":"https://www.nice.org.uk/guidance/ng98/chapter/Recommendations"}
+{"metric":158,"match":"Measurement variant","target":"Functional speech understanding","doc":63,"ref":"https://www.nice.org.uk/guidance/ng98/chapter/Recommendations"}
+{"metric":967,"match":"Panel component","target":"Complete blood count with differential","doc":41}
+{"metric":971,"match":"Panel component","target":"Complete blood count with differential","doc":41}
+{"metric":972,"match":"Panel component","target":"Complete blood count with differential","doc":41}
+{"metric":973,"match":"Panel component","target":"Complete blood count with differential","doc":41}
+{"metric":974,"match":"Panel component","target":"Complete blood count with differential","doc":41}
+{"metric":982,"match":"Panel component","target":"Complete blood count with differential","doc":41}
+{"metric":994,"match":"Panel component","target":"Complete blood count with differential","doc":41}
+{"metric":1022,"match":"Panel component","target":"Complete blood count with differential","doc":41}
+{"metric":1040,"match":"Panel component","target":"Complete blood count with differential","doc":41}
+{"metric":1047,"match":"Panel component","target":"Complete blood count with differential","doc":41}
+{"metric":1517,"match":"Proxy","target":"Nicotine exposure","doc":25,"ref":"https://pmc.ncbi.nlm.nih.gov/articles/PMC10503546/"}
+{"metric":2168,"match":"Proxy","target":"Nicotine exposure","doc":25,"ref":"https://pmc.ncbi.nlm.nih.gov/articles/PMC10503546/"}
+{"metric":2223,"match":"Proxy","target":"Nicotine exposure","doc":25,"ref":"https://pmc.ncbi.nlm.nih.gov/articles/PMC10503546/"}
+{"metric":2224,"match":"Proxy","target":"Nicotine exposure","doc":25,"ref":"https://pmc.ncbi.nlm.nih.gov/articles/PMC10503546/"}
+{"metric":2291,"match":"Proxy","target":"Nicotine exposure","doc":25,"ref":"https://pmc.ncbi.nlm.nih.gov/articles/PMC10503546/"}
+{"metric":2455,"match":"Proxy","target":"Nicotine exposure","doc":25,"ref":"https://pmc.ncbi.nlm.nih.gov/articles/PMC10503546/"}
+{"metric":2456,"match":"Proxy","target":"Nicotine exposure","doc":25,"ref":"https://pmc.ncbi.nlm.nih.gov/articles/PMC10503546/"}
+{"metric":2457,"match":"Proxy","target":"Nicotine exposure","doc":25,"ref":"https://pmc.ncbi.nlm.nih.gov/articles/PMC10503546/"}
+{"metric":2458,"match":"Proxy","target":"Nicotine exposure","doc":25,"ref":"https://pmc.ncbi.nlm.nih.gov/articles/PMC10503546/"}
+{"metric":1284,"match":"Measurement variant","target":"Leukocyte telomere length","doc":67}
+{"metric":6682,"match":"Constituent measure","target":"Skinfold estimate of body-fat percentage","doc":15,"ref":"https://link.springer.com/content/pdf/10.1007/s40279-025-02230-5.pdf"}
+{"metric":6683,"match":"Constituent measure","target":"Skinfold estimate of body-fat percentage","doc":15,"ref":"https://link.springer.com/content/pdf/10.1007/s40279-025-02230-5.pdf"}
+{"metric":6684,"match":"Constituent measure","target":"Skinfold estimate of body-fat percentage","doc":15,"ref":"https://link.springer.com/content/pdf/10.1007/s40279-025-02230-5.pdf"}
+{"metric":6685,"match":"Constituent measure","target":"Skinfold estimate of body-fat percentage","doc":15,"ref":"https://link.springer.com/content/pdf/10.1007/s40279-025-02230-5.pdf"}
+{"metric":6627,"match":"Estimate","target":"Body-fat percentage","doc":15,"ref":"https://link.springer.com/content/pdf/10.1007/s40279-025-02230-5.pdf"}
+{"metric":6628,"match":"Proxy","target":"Skeletal muscle mass and size","doc":52,"ref":"https://aarhus.dk/media/4bfktvht/world-guidelines-for-falls-prevention-and-mangagement-for-older-adults_okt-2022.pdf"}
+{"metric":6629,"match":"Proxy","target":"FEV₁/FVC ratio","doc":21}
+{"metric":966,"match":"Direct mention","target":"Two-hour plasma glucose after a 75 g oral glucose load","doc":33,"ref":"https://doi.org/10.2337/dc26-s002"}
+{"metric":953,"match":"Measurement variant","target":"Plasma glucose","doc":15,"ref":"https://link.springer.com/content/pdf/10.1007/s40279-025-02230-5.pdf"}
+{"metric":1239,"match":"Measurement variant","target":"Urine albumin concentration","doc":34}
+{"metric":1571,"match":"Direct mention","target":"Urine total protein concentration","doc":34}
+{"metric":1073,"match":"Direct mention","target":"Urine red blood cells on microscopy","doc":34}
+{"metric":965,"match":"Measurement variant","target":"Lactate dehydrogenase","doc":31,"ref":"https://journals.cardiol.br/wp-content/uploads/articles_xml/1678-4170-abc-122-09-e20250624-50624/1678-4170-abc-122-09-e20250624-50624-en.pdf"}
+{"metric":864,"match":"Measurement variant","target":"Serum uric acid","doc":34}
+{"metric":831,"match":"Measurement variant","target":"Serum osmolality","doc":8}
+{"metric":814,"match":"Direct mention","target":"Serum holotranscobalamin","doc":5,"ref":"https://pub.norden.org/nord2023-003/vitamin-b12.html"}
+{"metric":1461,"match":"Direct mention","target":"Serum zinc concentration","doc":4}
+{"metric":1311,"match":"Constituent measure","target":"Total serum 25-hydroxyvitamin D","doc":35}
+{"metric":1312,"match":"Constituent measure","target":"Total serum 25-hydroxyvitamin D","doc":35}
+{"metric":999,"match":"Measurement variant","target":"Plasma fibrinogen","doc":30,"ref":"https://www.jstage.jst.go.jp/article/jat/31/6/31_GL2022/_pdf"}
+{"metric":1000,"match":"Measurement variant","target":"Plasma fibrinogen","doc":30,"ref":"https://www.jstage.jst.go.jp/article/jat/31/6/31_GL2022/_pdf"}
+{"metric":993,"match":"Direct mention","target":"D-dimer concentration","doc":30}
+{"metric":1100,"match":"Direct mention","target":"Serum progesterone","doc":24,"ref":"https://www.doh.gov.ae/-/media/Feature/Resources/Standards/11102024--Healthy-Longevity-Medicine-Clinic-Standardfor-Publication.ashx"}
+{"metric":1110,"match":"Direct mention","target":"Serum thyroglobulin","doc":4}
+{"metric":1111,"match":"Measurement variant","target":"Serum total thyroxine (T4)","doc":4}
+{"metric":1113,"match":"Measurement variant","target":"Free triiodothyronine (T3)","doc":24,"ref":"https://www.doh.gov.ae/-/media/Feature/Resources/Standards/11102024--Healthy-Longevity-Medicine-Clinic-Standardfor-Publication.ashx"}
+{"metric":1295,"match":"Direct mention","target":"Plasma glial fibrillary acidic protein (GFAP)","doc":41}
+{"metric":1299,"match":"Measurement variant","target":"Neurofilament light chain (NfL)","doc":41}
+{"metric":1263,"match":"Direct mention","target":"Liver iron concentration","doc":7,"ref":"https://iris.who.int/server/api/core/bitstreams/ccf25949-dfa7-4409-8b86-ade1a48dbd8f/content"}
+{"metric":1828,"match":"Measurement variant","target":"Pure-tone audiometry threshold at 3 kHz","doc":63,"ref":"https://www.nice.org.uk/guidance/ng98/chapter/Recommendations"}
+{"metric":171,"match":"Measurement variant","target":"Bone mineral content (whole body or regional DXA)","doc":54,"ref":"https://link.springer.com/article/10.1007/s00198-018-4704-5"}
+{"metric":239,"match":"Measurement variant","target":"Bone mineral content (whole body or regional DXA)","doc":54,"ref":"https://link.springer.com/article/10.1007/s00198-018-4704-5"}
+{"metric":261,"match":"Measurement variant","target":"Bone mineral content (whole body or regional DXA)","doc":54,"ref":"https://link.springer.com/article/10.1007/s00198-018-4704-5"}
+{"metric":298,"match":"Measurement variant","target":"Bone mineral content (whole body or regional DXA)","doc":54,"ref":"https://link.springer.com/article/10.1007/s00198-018-4704-5"}
+{"metric":303,"match":"Measurement variant","target":"Bone mineral content (whole body or regional DXA)","doc":54,"ref":"https://link.springer.com/article/10.1007/s00198-018-4704-5"}
+{"metric":313,"match":"Measurement variant","target":"Bone mineral content (whole body or regional DXA)","doc":54,"ref":"https://link.springer.com/article/10.1007/s00198-018-4704-5"}
+{"metric":316,"match":"Measurement variant","target":"Bone mineral content (whole body or regional DXA)","doc":54,"ref":"https://link.springer.com/article/10.1007/s00198-018-4704-5"}
+{"metric":319,"match":"Measurement variant","target":"Bone mineral content (whole body or regional DXA)","doc":54,"ref":"https://link.springer.com/article/10.1007/s00198-018-4704-5"}
+{"metric":910,"match":"Measurement variant","target":"Knee-extension strength","doc":79,"ref":"https://helda.helsinki.fi/server/api/core/bitstreams/5e1c21ff-7814-4cae-af92-921a1ff507f5/content"}
+{"metric":6630,"match":"Measurement variant","target":"Appendicular mass adjusted for body size","doc":79,"ref":"https://helda.helsinki.fi/server/api/core/bitstreams/5e1c21ff-7814-4cae-af92-921a1ff507f5/content"}
+{"metric":6631,"match":"Measurement variant","target":"Appendicular mass adjusted for body size","doc":79,"ref":"https://helda.helsinki.fi/server/api/core/bitstreams/5e1c21ff-7814-4cae-af92-921a1ff507f5/content"}
+{"metric":6632,"match":"Measurement variant","target":"Appendicular mass adjusted for body size","doc":79,"ref":"https://helda.helsinki.fi/server/api/core/bitstreams/5e1c21ff-7814-4cae-af92-921a1ff507f5/content"}
+{"metric":1836,"match":"Measurement variant","target":"Digits-triplet-in-noise test","doc":80,"ref":"https://iris.who.int/server/api/core/bitstreams/7516b015-e205-43d1-883f-01f2c31af261/content"}
+{"metric":6633,"match":"Measurement variant","target":"Digits-triplet-in-noise test","doc":80,"ref":"https://iris.who.int/server/api/core/bitstreams/7516b015-e205-43d1-883f-01f2c31af261/content"}
+{"metric":161,"match":"Direct mention","target":"Number of remaining natural teeth","doc":80,"ref":"https://iris.who.int/server/api/core/bitstreams/7516b015-e205-43d1-883f-01f2c31af261/content"}
+{"metric":6686,"match":"Measurement variant","target":"Near-vision chart","doc":80,"ref":"https://iris.who.int/server/api/core/bitstreams/7516b015-e205-43d1-883f-01f2c31af261/content"}
+{"metric":6687,"match":"Constituent measure","target":"Three-word delayed recall","doc":80,"ref":"https://iris.who.int/server/api/core/bitstreams/7516b015-e205-43d1-883f-01f2c31af261/content"}
+{"metric":6688,"match":"Measurement variant","target":"One-repetition maximum","doc":82,"ref":"https://acsm.org/resistance-training-guidelines-update-2026/"}
+{"metric":6634,"match":"Estimate","target":"One-repetition maximum","doc":82,"ref":"https://acsm.org/resistance-training-guidelines-update-2026/"}
+{"metric":145,"match":"Direct mention","target":"Fecal hemoglobin concentration by FIT","doc":84}
+{"metric":1625,"match":"Direct mention","target":"Single-breath carbon monoxide diffusing capacity (DLCO)","doc":85,"ref":"https://goldcopd.org/wp-content/uploads/2026/11/GOLD-Report-2027-FINAL-v1.1-20Nov2026_WMV.pdf"}
+{"metric":1634,"match":"Direct mention","target":"Residual lung volume","doc":85,"ref":"https://goldcopd.org/wp-content/uploads/2026/11/GOLD-Report-2027-FINAL-v1.1-20Nov2026_WMV.pdf"}
+{"metric":1591,"match":"Direct mention","target":"Arterial carbon dioxide partial pressure (PaCO₂)","doc":85,"ref":"https://goldcopd.org/wp-content/uploads/2026/11/GOLD-Report-2027-FINAL-v1.1-20Nov2026_WMV.pdf"}
+{"metric":1592,"match":"Direct mention","target":"Arterial oxygen partial pressure (PaO₂)","doc":85,"ref":"https://goldcopd.org/wp-content/uploads/2026/11/GOLD-Report-2027-FINAL-v1.1-20Nov2026_WMV.pdf"}
+{"metric":1635,"match":"Measurement variant","target":"Static lung volumes by pulmonary function testing","doc":85,"ref":"https://goldcopd.org/wp-content/uploads/2026/11/GOLD-Report-2027-FINAL-v1.1-20Nov2026_WMV.pdf"}
+{"metric":1600,"match":"Measurement variant","target":"Blood gas pH","doc":85,"ref":"https://goldcopd.org/wp-content/uploads/2026/11/GOLD-Report-2027-FINAL-v1.1-20Nov2026_WMV.pdf"}
+{"metric":1621,"match":"Direct mention","target":"Fractional exhaled nitric oxide (FeNO)","doc":85,"ref":"https://goldcopd.org/wp-content/uploads/2026/11/GOLD-Report-2027-FINAL-v1.1-20Nov2026_WMV.pdf"}
+{"metric":6689,"match":"Direct mention","target":"Alpha-1 antitrypsin concentration","doc":85,"ref":"https://goldcopd.org/wp-content/uploads/2026/11/GOLD-Report-2027-FINAL-v1.1-20Nov2026_WMV.pdf"}
+{"metric":2834,"match":"Assay variant","target":"Alpha-1 antitrypsin concentration","doc":85,"ref":"https://goldcopd.org/wp-content/uploads/2026/11/GOLD-Report-2027-FINAL-v1.1-20Nov2026_WMV.pdf"}
+{"metric":6690,"match":"Direct mention","target":"Inspiratory capacity","doc":85,"ref":"https://goldcopd.org/wp-content/uploads/2026/11/GOLD-Report-2027-FINAL-v1.1-20Nov2026_WMV.pdf"}
+{"metric":6582,"match":"Direct mention","target":"DunedinPACE","doc":74}
+{"metric":6595,"match":"Direct mention","target":"Biological Age from NOVOS Age","doc":74}
+{"metric":6591,"match":"Measurement variant","target":"Framingham general cardiovascular disease risk","doc":30,"ref":"https://www.jstage.jst.go.jp/article/jat/31/6/31_GL2022/_pdf"}
+{"metric":6592,"match":"Measurement variant","target":"Vascular age from pulse-wave velocity","doc":31,"ref":"https://journals.cardiol.br/wp-content/uploads/articles_xml/1678-4170-abc-122-09-e20250624-50624/1678-4170-abc-122-09-e20250624-50624-en.pdf"}
+{"metric":6636,"match":"Proxy","target":"Body fat percentage","doc":15,"ref":"https://link.springer.com/content/pdf/10.1007/s40279-025-02230-5.pdf"}
+{"metric":6637,"match":"Measurement variant","target":"Waist-to-height ratio","doc":15,"ref":"https://link.springer.com/content/pdf/10.1007/s40279-025-02230-5.pdf"}
+{"metric":6641,"match":"Measurement variant","target":"Dynamometer grip strength","doc":8}
+{"metric":6642,"match":"Measurement variant","target":"Dynamometer grip strength","doc":8}
+{"metric":6643,"match":"Direct mention","target":"Estimated average glucose from HbA1c","doc":33,"ref":"https://diabetesjournals.org/care/article-pdf/49/Supplement_1/S132/848848/dc26s006.pdf"}
+{"metric":6648,"match":"Direct mention","target":"eGFR based on cystatin C alone","doc":34}
+{"metric":6649,"match":"Direct mention","target":"FibroScan–AST (FAST)","doc":36}
+{"metric":6650,"match":"Direct mention","target":"Coronary artery calcium percentile","doc":26,"ref":"https://www.ahajournals.org/doi/pdf/10.1161/CIR.0000000000000678"}
+{"metric":6651,"match":"Direct mention","target":"Indexed left ventricular mass","doc":31,"ref":"https://journals.cardiol.br/wp-content/uploads/articles_xml/1678-4170-abc-122-09-e20250624-50624/1678-4170-abc-122-09-e20250624-50624-en.pdf"}
+{"metric":6654,"match":"Direct mention","target":"Heart rate reserve","doc":13,"ref":"https://acsm.org/wp-content/uploads/2025/03/GETP12_excerpt.pdf"}
+{"metric":6655,"match":"Direct mention","target":"Percentage of heart rate reserve","doc":13,"ref":"https://acsm.org/wp-content/uploads/2025/03/GETP12_excerpt.pdf"}
+{"metric":6656,"match":"Proxy","target":"Heart rate","doc":11,"ref":"https://odphp.health.gov/sites/default/files/2019-09/Physical_Activity_Guidelines_2nd_edition.pdf"}
+{"metric":6657,"match":"Measurement variant","target":"Six-minute walk distance","doc":17,"ref":"https://helda.helsinki.fi/server/api/core/bitstreams/f3bc2de6-d05d-4e01-bd4b-c4aaf859293f/content"}
+{"metric":6661,"match":"Direct mention","target":"Oura Sleep Score","doc":73}
+{"metric":6662,"match":"Direct mention","target":"Oura Readiness Score","doc":73}
+{"metric":6672,"match":"Direct mention","target":"Weekly activity in MET-minutes","doc":10,"ref":"https://iris.who.int/server/api/core/bitstreams/faa83413-d89e-4be9-bb01-b24671aef7ca/content"}
+{"metric":6673,"match":"Direct mention","target":"Percentage of oxygen uptake reserve","doc":13,"ref":"https://acsm.org/wp-content/uploads/2025/03/GETP12_excerpt.pdf"}
+{"metric":6674,"match":"Direct mention","target":"MRI–AST (MAST)","doc":36}
+{"metric":6675,"match":"Direct mention","target":"Healthy Eating Index 2015","doc":25,"ref":"https://pmc.ncbi.nlm.nih.gov/articles/PMC10503546/?report=classic"}
+{"metric":6668,"match":"Measurement variant","target":"Healthy Eating Index","doc":25,"ref":"https://pmc.ncbi.nlm.nih.gov/articles/PMC10503546/?report=classic"}
+{"metric":6691,"match":"Measurement variant","target":"Heart rate during physical activity","doc":11,"ref":"https://odphp.health.gov/sites/default/files/2019-09/Physical_Activity_Guidelines_2nd_edition.pdf"}
+{"metric":6692,"match":"Measurement variant","target":"Maximal oxygen uptake","doc":10,"ref":"https://iris.who.int/server/api/core/bitstreams/faa83413-d89e-4be9-bb01-b24671aef7ca/content"}
+{"metric":6693,"match":"Proxy","target":"Cooper test and VO₂max","doc":70}
+{"metric":6694,"match":"Measurement variant","target":"Heart rate reserve","doc":13,"ref":"https://acsm.org/wp-content/uploads/2025/03/GETP12_excerpt.pdf"}
+{"metric":6695,"match":"Measurement variant","target":"Percentage of heart rate reserve","doc":13,"ref":"https://acsm.org/wp-content/uploads/2025/03/GETP12_excerpt.pdf"}
+{"metric":6696,"match":"Measurement variant","target":"Skeletal muscle mass","doc":52,"ref":"https://aarhus.dk/media/4bfktvht/world-guidelines-for-falls-prevention-and-mangagement-for-older-adults_okt-2022.pdf"}
+{"metric":6697,"match":"Measurement variant","target":"Fat-free mass","doc":8}
+{"metric":6698,"match":"Proxy","target":"Body fat percentage","doc":15,"ref":"https://link.springer.com/content/pdf/10.1007/s40279-025-02230-5.pdf"}
+{"metric":6699,"match":"Proxy","target":"Body fat percentage","doc":15,"ref":"https://link.springer.com/content/pdf/10.1007/s40279-025-02230-5.pdf"}
+{"metric":6700,"match":"Proxy","target":"Body fat percentage","doc":15,"ref":"https://link.springer.com/content/pdf/10.1007/s40279-025-02230-5.pdf"}
+{"metric":6701,"match":"Measurement variant","target":"Total body water","doc":8}
+{"metric":6702,"match":"Measurement variant","target":"Basal metabolic rate","doc":4}
+{"metric":6703,"match":"Direct mention","target":"Measured GFR by iohexol clearance","doc":34}
+{"metric":6704,"match":"Direct mention","target":"Measured GFR by iothalamate clearance","doc":34}
+{"metric":6705,"match":"Direct mention","target":"Measured creatinine clearance","doc":34}
+{"metric":6706,"match":"Measurement variant","target":"eGFR based on cystatin C alone","doc":34}
+{"metric":6707,"match":"Measurement variant","target":"Life’s Essential 8 cardiovascular health score","doc":25,"ref":"https://www.knowdiabetesbyheart.org/wp-content/uploads/2022/10/Exhibit-5A_Lifes-Essential-8-1.pdf"}
+{"metric":6708,"match":"Measurement variant","target":"Coronary artery calcium score","doc":30,"ref":"https://www.jstage.jst.go.jp/article/jat/31/6/31_GL2022/_pdf"}
+{"metric":1324,"match":"Measurement variant","target":"Alpha-Linolenic acid","doc":4}
+{"metric":1325,"match":"Measurement variant","target":"Alpha-Linolenic acid","doc":4}
+{"metric":1331,"match":"Measurement variant","target":"Arachidonic acid","doc":30}
+{"metric":1332,"match":"Measurement variant","target":"Arachidonic acid","doc":30}
+{"metric":1352,"match":"Measurement variant","target":"Docosahexaenoic acid","doc":4}
+{"metric":1353,"match":"Measurement variant","target":"Docosahexaenoic acid","doc":4}
+{"metric":1370,"match":"Measurement variant","target":"Eicosapentaenoic acid","doc":4}
+{"metric":1371,"match":"Measurement variant","target":"Eicosapentaenoic acid","doc":4}
+{"metric":1387,"match":"Measurement variant","target":"Linoleic acid","doc":4}
+{"metric":1388,"match":"Measurement variant","target":"Linoleic acid","doc":4}
+{"metric":1442,"match":"Measurement variant","target":"Stearic acid","doc":30}
+{"metric":1443,"match":"Measurement variant","target":"Stearic acid","doc":30}
+{"metric":507,"match":"Direct mention","target":"Prostate-specific antigen (PSA)","doc":24,"ref":"https://www.doh.gov.ae/-/media/Feature/Resources/Standards/11102024--Healthy-Longevity-Medicine-Clinic-Standardfor-Publication.ashx?trk=public_post_comment-text"}
+{"metric":659,"match":"Measurement variant","target":"Carotid intima-media thickness","doc":70}
+{"metric":660,"match":"Measurement variant","target":"Carotid intima-media thickness","doc":70}
+{"metric":661,"match":"Measurement variant","target":"Carotid intima-media thickness","doc":70}
+{"metric":662,"match":"Measurement variant","target":"Carotid intima-media thickness","doc":70}
+{"metric":777,"match":"Direct mention","target":"Ammonia","doc":41,"ref":"https://rcastoragev2.blob.core.windows.net/7475fe1cd24842991c8863259d1647aa/ALZ-21-e14333.PMC12173843.pdf"}
+{"metric":793,"match":"Measurement variant","target":"Creatine kinase","doc":9,"ref":"https://link.springer.com/article/10.1186/S12970-017-0177-8"}
+{"metric":810,"match":"Measurement variant","target":"Globulin","doc":34}
+{"metric":818,"match":"Measurement variant","target":"Urinary iodine","doc":4}
+{"metric":819,"match":"Measurement variant","target":"Urinary iodine","doc":4}
+{"metric":1534,"match":"Measurement variant","target":"Urinary iodine","doc":4}
+{"metric":958,"match":"Measurement variant","target":"Blood glucose","doc":10,"ref":"https://iris.who.int/server/api/core/bitstreams/faa83413-d89e-4be9-bb01-b24671aef7ca/content"}
+{"metric":970,"match":"Measurement variant","target":"CD8 T cells","doc":17,"ref":"https://helda.helsinki.fi/server/api/core/bitstreams/f3bc2de6-d05d-4e01-bd4b-c4aaf859293f/content"}
+{"metric":992,"match":"Measurement variant","target":"CD8 T cells","doc":17,"ref":"https://helda.helsinki.fi/server/api/core/bitstreams/f3bc2de6-d05d-4e01-bd4b-c4aaf859293f/content"}
+{"metric":990,"match":"Measurement variant","target":"CD8 T cells","doc":17,"ref":"https://helda.helsinki.fi/server/api/core/bitstreams/f3bc2de6-d05d-4e01-bd4b-c4aaf859293f/content"}
+{"metric":1033,"match":"Panel component","target":"Complete blood count","doc":78}
+{"metric":1055,"match":"Panel component","target":"Complete blood count","doc":78}
+{"metric":1056,"match":"Panel component","target":"Complete blood count","doc":78}
+{"metric":1065,"match":"Measurement variant","target":"Red cell zinc protoporphyrin","doc":7,"ref":"https://iris.who.int/server/api/core/bitstreams/ccf25949-dfa7-4409-8b86-ade1a48dbd8f/content"}
+{"metric":1101,"match":"Direct mention","target":"Prolactin","doc":54,"ref":"https://link.springer.com/article/10.1007/s00198-018-4704-5"}
+{"metric":1112,"match":"Measurement variant","target":"Triiodothyronine (T3)","doc":70}
+{"metric":1234,"match":"Measurement variant","target":"LDL particle count","doc":70}
+{"metric":1240,"match":"Measurement variant","target":"Albuminuria","doc":34}
+{"metric":1241,"match":"Measurement variant","target":"Albuminuria","doc":34}
+{"metric":1242,"match":"Measurement variant","target":"Albuminuria","doc":34}
+{"metric":1243,"match":"Measurement variant","target":"Albuminuria","doc":34}
+{"metric":1275,"match":"Measurement variant","target":"Albuminuria","doc":34}
+{"metric":1261,"match":"Measurement variant","target":"Liver fat","doc":70}
+{"metric":1265,"match":"Measurement variant","target":"Liver iron concentration","doc":7,"ref":"https://iris.who.int/server/api/core/bitstreams/ccf25949-dfa7-4409-8b86-ade1a48dbd8f/content"}
+{"metric":1264,"match":"Direct mention","target":"Iron-corrected liver T1 (cT1)","doc":36}
+{"metric":1314,"match":"Measurement variant","target":"Circulating or red-cell folate","doc":4}
+{"metric":1315,"match":"Measurement variant","target":"Circulating or red-cell folate","doc":4}
+{"metric":1316,"match":"Measurement variant","target":"Circulating or red-cell folate","doc":4}
+{"metric":1317,"match":"Measurement variant","target":"Circulating or red-cell folate","doc":4}
+{"metric":1319,"match":"Measurement variant","target":"Circulating or red-cell folate","doc":4}
+{"metric":1446,"match":"Measurement variant","target":"Circulating or red-cell folate","doc":4}
+{"metric":1447,"match":"Measurement variant","target":"Circulating or red-cell folate","doc":4}
+{"metric":1334,"match":"Measurement variant","target":"Urinary calcium excretion","doc":54,"ref":"https://link.springer.com/article/10.1007/s00198-018-4704-5"}
+{"metric":1335,"match":"Measurement variant","target":"Urinary calcium excretion","doc":54,"ref":"https://link.springer.com/article/10.1007/s00198-018-4704-5"}
+{"metric":1336,"match":"Measurement variant","target":"Urinary calcium excretion","doc":54,"ref":"https://link.springer.com/article/10.1007/s00198-018-4704-5"}
+{"metric":1337,"match":"Measurement variant","target":"Urinary calcium excretion","doc":54,"ref":"https://link.springer.com/article/10.1007/s00198-018-4704-5"}
+{"metric":1338,"match":"Measurement variant","target":"Urinary calcium excretion","doc":54,"ref":"https://link.springer.com/article/10.1007/s00198-018-4704-5"}
+{"metric":1485,"match":"Measurement variant","target":"Urinary calcium excretion","doc":54,"ref":"https://link.springer.com/article/10.1007/s00198-018-4704-5"}
+{"metric":1391,"match":"Measurement variant","target":"Urinary magnesium","doc":4}
+{"metric":1392,"match":"Measurement variant","target":"Urinary magnesium","doc":4}
+{"metric":1393,"match":"Measurement variant","target":"Urinary magnesium","doc":4}
+{"metric":1394,"match":"Measurement variant","target":"Urinary magnesium","doc":4}
+{"metric":1395,"match":"Measurement variant","target":"Urinary magnesium","doc":4}
+{"metric":1434,"match":"Measurement variant","target":"Circulating selenium","doc":4}
+{"metric":2154,"match":"Measurement variant","target":"Circulating selenium","doc":4}
+{"metric":1454,"match":"Direct mention","target":"Transferrin","doc":78}
+{"metric":1462,"match":"Measurement variant","target":"Controlled attenuation parameter","doc":36}
+{"metric":773,"match":"Measurement variant","target":"Urinary volume","doc":3,"ref":"https://www.ncbi.nlm.nih.gov/books/NBK545454/"}
+{"metric":860,"match":"Measurement variant","target":"Urinary volume","doc":3,"ref":"https://www.ncbi.nlm.nih.gov/books/NBK545454/"}
+{"metric":1587,"match":"Measurement variant","target":"Urinary volume","doc":3,"ref":"https://www.ncbi.nlm.nih.gov/books/NBK545454/"}
+{"metric":1588,"match":"Measurement variant","target":"Urinary volume","doc":3,"ref":"https://www.ncbi.nlm.nih.gov/books/NBK545454/"}
+{"metric":1612,"match":"Direct mention","target":"Carboxyhemoglobin","doc":85,"ref":"https://goldcopd.org/wp-content/uploads/2026/11/GOLD-Report-2027-FINAL-v1.1-20Nov2026_WMV.pdf"}
+{"metric":1590,"match":"Measurement variant","target":"Blood gas analysis","doc":31,"ref":"https://journals.cardiol.br/wp-content/uploads/articles_xml/1678-4170-abc-122-09-e20250624-50624/1678-4170-abc-122-09-e20250624-50624-en.pdf"}
+{"metric":1594,"match":"Measurement variant","target":"Spirometric flow","doc":85,"ref":"https://goldcopd.org/wp-content/uploads/2026/11/GOLD-Report-2027-FINAL-v1.1-20Nov2026_WMV.pdf"}
+{"metric":1602,"match":"Measurement variant","target":"Spirometric flow","doc":85,"ref":"https://goldcopd.org/wp-content/uploads/2026/11/GOLD-Report-2027-FINAL-v1.1-20Nov2026_WMV.pdf"}
+{"metric":1595,"match":"Measurement variant","target":"Forced expiratory time","doc":85,"ref":"https://goldcopd.org/wp-content/uploads/2026/11/GOLD-Report-2027-FINAL-v1.1-20Nov2026_WMV.pdf"}
+{"metric":1603,"match":"Measurement variant","target":"Forced expiratory time","doc":85,"ref":"https://goldcopd.org/wp-content/uploads/2026/11/GOLD-Report-2027-FINAL-v1.1-20Nov2026_WMV.pdf"}
+{"metric":1596,"match":"Measurement variant","target":"Forced expiratory volume","doc":85,"ref":"https://goldcopd.org/wp-content/uploads/2026/11/GOLD-Report-2027-FINAL-v1.1-20Nov2026_WMV.pdf"}
+{"metric":1597,"match":"Measurement variant","target":"Forced expiratory volume","doc":85,"ref":"https://goldcopd.org/wp-content/uploads/2026/11/GOLD-Report-2027-FINAL-v1.1-20Nov2026_WMV.pdf"}
+{"metric":1598,"match":"Measurement variant","target":"Forced expiratory volume","doc":85,"ref":"https://goldcopd.org/wp-content/uploads/2026/11/GOLD-Report-2027-FINAL-v1.1-20Nov2026_WMV.pdf"}
+{"metric":1604,"match":"Measurement variant","target":"Forced expiratory volume","doc":85,"ref":"https://goldcopd.org/wp-content/uploads/2026/11/GOLD-Report-2027-FINAL-v1.1-20Nov2026_WMV.pdf"}
+{"metric":1605,"match":"Measurement variant","target":"Forced expiratory volume","doc":85,"ref":"https://goldcopd.org/wp-content/uploads/2026/11/GOLD-Report-2027-FINAL-v1.1-20Nov2026_WMV.pdf"}
+{"metric":1607,"match":"Measurement variant","target":"Forced expiratory volume","doc":85,"ref":"https://goldcopd.org/wp-content/uploads/2026/11/GOLD-Report-2027-FINAL-v1.1-20Nov2026_WMV.pdf"}
+{"metric":1626,"match":"Measurement variant","target":"Respiratory muscle strength","doc":85,"ref":"https://goldcopd.org/wp-content/uploads/2026/11/GOLD-Report-2027-FINAL-v1.1-20Nov2026_WMV.pdf"}
+{"metric":6515,"match":"Measurement variant","target":"Respiratory muscle strength","doc":85,"ref":"https://goldcopd.org/wp-content/uploads/2026/11/GOLD-Report-2027-FINAL-v1.1-20Nov2026_WMV.pdf"}
+{"metric":6516,"match":"Measurement variant","target":"Respiratory muscle strength","doc":85,"ref":"https://goldcopd.org/wp-content/uploads/2026/11/GOLD-Report-2027-FINAL-v1.1-20Nov2026_WMV.pdf"}
+{"metric":1632,"match":"Measurement variant","target":"Blood gas analysis","doc":31,"ref":"https://journals.cardiol.br/wp-content/uploads/articles_xml/1678-4170-abc-122-09-e20250624-50624/1678-4170-abc-122-09-e20250624-50624-en.pdf"}
+{"metric":1633,"match":"Measurement variant","target":"Blood gas analysis","doc":31,"ref":"https://journals.cardiol.br/wp-content/uploads/articles_xml/1678-4170-abc-122-09-e20250624-50624/1678-4170-abc-122-09-e20250624-50624-en.pdf"}
+{"metric":1671,"match":"Direct mention","target":"Corneal thickness","doc":62,"ref":"https://www.aao.org/Assets/35e2c761-7283-4c0e-a62a-51f6c9b57627/639069319608200000/comprehensive-adult-medical-eye-eval"}
+{"metric":1789,"match":"Measurement variant","target":"Tympanometry","doc":80,"ref":"https://iris.who.int/server/api/core/bitstreams/7516b015-e205-43d1-883f-01f2c31af261/content"}
+{"metric":1790,"match":"Measurement variant","target":"Tympanometry","doc":80,"ref":"https://iris.who.int/server/api/core/bitstreams/7516b015-e205-43d1-883f-01f2c31af261/content"}
+{"metric":1802,"match":"Measurement variant","target":"Tympanometry","doc":80,"ref":"https://iris.who.int/server/api/core/bitstreams/7516b015-e205-43d1-883f-01f2c31af261/content"}
+{"metric":1803,"match":"Measurement variant","target":"Tympanometry","doc":80,"ref":"https://iris.who.int/server/api/core/bitstreams/7516b015-e205-43d1-883f-01f2c31af261/content"}
+{"metric":1859,"match":"Measurement variant","target":"Tympanometry","doc":80,"ref":"https://iris.who.int/server/api/core/bitstreams/7516b015-e205-43d1-883f-01f2c31af261/content"}
+{"metric":1807,"match":"Measurement variant","target":"Retinal nerve fiber layer","doc":62,"ref":"https://www.aao.org/Assets/35e2c761-7283-4c0e-a62a-51f6c9b57627/639069319608200000/comprehensive-adult-medical-eye-eval"}
+{"metric":1794,"match":"Proxy","target":"Sense of smell","doc":80,"ref":"https://iris.who.int/server/api/core/bitstreams/7516b015-e205-43d1-883f-01f2c31af261/content"}
+{"metric":159,"match":"Measurement variant","target":"Periodontal disease","doc":80,"ref":"https://iris.who.int/server/api/core/bitstreams/7516b015-e205-43d1-883f-01f2c31af261/content"}
+{"metric":160,"match":"Measurement variant","target":"Periodontal disease","doc":80,"ref":"https://iris.who.int/server/api/core/bitstreams/7516b015-e205-43d1-883f-01f2c31af261/content"}
+{"metric":1801,"match":"Measurement variant","target":"Periodontal disease","doc":80,"ref":"https://iris.who.int/server/api/core/bitstreams/7516b015-e205-43d1-883f-01f2c31af261/content"}
+{"metric":1863,"match":"Proxy","target":"Balance control","doc":52,"ref":"https://aarhus.dk/media/4bfktvht/world-guidelines-for-falls-prevention-and-mangagement-for-older-adults_okt-2022.pdf"}
+{"metric":1868,"match":"Measurement variant","target":"Facial wrinkles","doc":71}
+{"metric":1869,"match":"Direct mention","target":"Greying of hair","doc":17,"ref":"https://helda.helsinki.fi/server/api/core/bitstreams/f3bc2de6-d05d-4e01-bd4b-c4aaf859293f/content"}
+{"metric":1867,"match":"Measurement variant","target":"Hair loss","doc":71}
+{"metric":1870,"match":"Measurement variant","target":"Hair loss","doc":71}
+{"metric":1871,"match":"Measurement variant","target":"Hair loss","doc":71}
+{"metric":1874,"match":"Proxy","target":"Skin firmness","doc":71}
+{"metric":6496,"match":"Proxy","target":"Skin firmness","doc":71}
+{"metric":6497,"match":"Proxy","target":"Skin firmness","doc":71}
+{"metric":1876,"match":"Measurement variant","target":"Accelerometer activity","doc":68}
+{"metric":2125,"match":"Measurement variant","target":"Cadmium exposure","doc":34}
+{"metric":2475,"match":"Measurement variant","target":"Cadmium exposure","doc":34}
+{"metric":2145,"match":"Measurement variant","target":"Mercury exposure","doc":34}
+{"metric":2225,"match":"Measurement variant","target":"Mercury exposure","doc":34}
+{"metric":2229,"match":"Measurement variant","target":"Mercury exposure","doc":34}
+{"metric":2230,"match":"Measurement variant","target":"Mercury exposure","doc":34}
+{"metric":2231,"match":"Measurement variant","target":"Mercury exposure","doc":34}
+{"metric":2097,"match":"Measurement variant","target":"Arsenic exposure","doc":30}
+{"metric":2470,"match":"Measurement variant","target":"Arsenic exposure","doc":30}
+{"metric":1539,"match":"Measurement variant","target":"Lead exposure","doc":60}
+{"metric":2908,"match":"Measurement variant","target":"Lipoprotein(a)","doc":31,"ref":"https://journals.cardiol.br/wp-content/uploads/articles_xml/1678-4170-abc-122-09-e20250624-50624/1678-4170-abc-122-09-e20250624-50624-en.pdf"}
+{"metric":5202,"match":"Measurement variant","target":"Growth hormone","doc":24,"ref":"https://www.doh.gov.ae/-/media/Feature/Resources/Standards/11102024--Healthy-Longevity-Medicine-Clinic-Standardfor-Publication.ashx?trk=public_post_comment-text"}
+{"metric":527,"match":"Direct mention","target":"Flow-mediated dilatation","doc":30}
+{"metric":14,"match":"Measurement variant","target":"Atrial fibrillation","doc":31,"ref":"https://journals.cardiol.br/wp-content/uploads/articles_xml/1678-4170-abc-122-09-e20250624-50624/1678-4170-abc-122-09-e20250624-50624-en.pdf"}
+{"metric":546,"match":"Measurement variant","target":"Cardiac arrhythmias","doc":52,"ref":"https://aarhus.dk/media/4bfktvht/world-guidelines-for-falls-prevention-and-mangagement-for-older-adults_okt-2022.pdf"}
+{"metric":6470,"match":"Measurement variant","target":"Cardiac arrhythmias","doc":52,"ref":"https://aarhus.dk/media/4bfktvht/world-guidelines-for-falls-prevention-and-mangagement-for-older-adults_okt-2022.pdf"}
+{"metric":6471,"match":"Measurement variant","target":"Cardiac arrhythmias","doc":52,"ref":"https://aarhus.dk/media/4bfktvht/world-guidelines-for-falls-prevention-and-mangagement-for-older-adults_okt-2022.pdf"}
+{"metric":65,"match":"Proxy","target":"Gait speed","doc":67,"ref":"https://academic.oup.com/biomedgerontology/article/80/5/glae297/7930267"}
+{"metric":141,"match":"Measurement variant","target":"Glycosuria","doc":34}
+{"metric":144,"match":"Measurement variant","target":"Frequent urination","doc":80,"ref":"https://iris.who.int/server/api/core/bitstreams/7516b015-e205-43d1-883f-01f2c31af261/content"}
+{"metric":913,"match":"Proxy","target":"Balance control","doc":52,"ref":"https://aarhus.dk/media/4bfktvht/world-guidelines-for-falls-prevention-and-mangagement-for-older-adults_okt-2022.pdf"}
+{"metric":914,"match":"Proxy","target":"Fatigability","doc":17,"ref":"https://helda.helsinki.fi/server/api/core/bitstreams/f3bc2de6-d05d-4e01-bd4b-c4aaf859293f/content"}
+{"metric":915,"match":"Measurement variant","target":"Gait characteristics","doc":17,"ref":"https://helda.helsinki.fi/server/api/core/bitstreams/f3bc2de6-d05d-4e01-bd4b-c4aaf859293f/content"}
+{"metric":917,"match":"Proxy","target":"Manual dexterity and coordination","doc":85,"ref":"https://goldcopd.org/wp-content/uploads/2026/11/GOLD-Report-2027-FINAL-v1.1-20Nov2026_WMV.pdf"}
+{"metric":930,"match":"Proxy","target":"Manual dexterity and coordination","doc":85,"ref":"https://goldcopd.org/wp-content/uploads/2026/11/GOLD-Report-2027-FINAL-v1.1-20Nov2026_WMV.pdf"}
+{"metric":6519,"match":"Proxy","target":"Manual dexterity and coordination","doc":85,"ref":"https://goldcopd.org/wp-content/uploads/2026/11/GOLD-Report-2027-FINAL-v1.1-20Nov2026_WMV.pdf"}
+{"metric":927,"match":"Measurement variant","target":"Muscle power","doc":14,"ref":"https://www.ovid.com/jnls/nsca-jscr/fulltext/10.1519/jsc.0000000000003230~resistance-training-for-older-adults-position-statement-from"}
+{"metric":931,"match":"Measurement variant","target":"Muscle strength","doc":79,"ref":"https://helda.helsinki.fi/server/api/core/bitstreams/5e1c21ff-7814-4cae-af92-921a1ff507f5/content"}
+{"metric":935,"match":"Measurement variant","target":"Local muscular endurance","doc":14,"ref":"https://www.ovid.com/jnls/nsca-jscr/fulltext/10.1519/jsc.0000000000003230~resistance-training-for-older-adults-position-statement-from"}
+{"metric":936,"match":"Proxy","target":"Muscle power","doc":14,"ref":"https://www.ovid.com/jnls/nsca-jscr/fulltext/10.1519/jsc.0000000000003230~resistance-training-for-older-adults-position-statement-from"}
+{"metric":1102,"match":"Proxy","target":"Male fertility","doc":34}
+{"metric":1105,"match":"Proxy","target":"Male fertility","doc":34}
+{"metric":1106,"match":"Proxy","target":"Male fertility","doc":34}
+{"metric":1107,"match":"Proxy","target":"Male fertility","doc":34}
+{"metric":1108,"match":"Proxy","target":"Male fertility","doc":34}
+{"metric":1109,"match":"Proxy","target":"Male fertility","doc":34}
+{"metric":1303,"match":"Measurement variant","target":"Cardiovascular autonomic function","doc":17,"ref":"https://helda.helsinki.fi/server/api/core/bitstreams/f3bc2de6-d05d-4e01-bd4b-c4aaf859293f/content"}
+{"metric":1560,"match":"Proxy","target":"Urinary retention","doc":43,"ref":"https://iris.who.int/server/api/core/bitstreams/ea44b7f6-b09f-4e6f-b8c7-2e5b0fcc9a99/content"}
+{"metric":1628,"match":"Measurement variant","target":"Oxygen flow","doc":85,"ref":"https://goldcopd.org/wp-content/uploads/2026/11/GOLD-Report-2027-FINAL-v1.1-20Nov2026_WMV.pdf"}
+{"metric":6514,"match":"Proxy","target":"Breath holding","doc":17,"ref":"https://helda.helsinki.fi/server/api/core/bitstreams/f3bc2de6-d05d-4e01-bd4b-c4aaf859293f/content"}
+{"metric":6517,"match":"Proxy","target":"Respiratory muscle strength","doc":85,"ref":"https://goldcopd.org/wp-content/uploads/2026/11/GOLD-Report-2027-FINAL-v1.1-20Nov2026_WMV.pdf"}
+{"metric":6635,"match":"Measurement variant","target":"Body fat","doc":70}
+{"metric":6638,"match":"Proxy","target":"Abdominal obesity","doc":31,"ref":"https://journals.cardiol.br/wp-content/uploads/articles_xml/1678-4170-abc-122-09-e20250624-50624/1678-4170-abc-122-09-e20250624-50624-en.pdf"}
+{"metric":6639,"match":"Proxy","target":"Abdominal obesity","doc":31,"ref":"https://journals.cardiol.br/wp-content/uploads/articles_xml/1678-4170-abc-122-09-e20250624-50624/1678-4170-abc-122-09-e20250624-50624-en.pdf"}
+{"metric":6640,"match":"Proxy","target":"Abdominal obesity","doc":31,"ref":"https://journals.cardiol.br/wp-content/uploads/articles_xml/1678-4170-abc-122-09-e20250624-50624/1678-4170-abc-122-09-e20250624-50624-en.pdf"}
+{"metric":6645,"match":"Proxy","target":"Insulin sensitivity","doc":31,"ref":"https://journals.cardiol.br/wp-content/uploads/articles_xml/1678-4170-abc-122-09-e20250624-50624/1678-4170-abc-122-09-e20250624-50624-en.pdf"}
+{"metric":6646,"match":"Proxy","target":"Insulin sensitivity","doc":31,"ref":"https://journals.cardiol.br/wp-content/uploads/articles_xml/1678-4170-abc-122-09-e20250624-50624/1678-4170-abc-122-09-e20250624-50624-en.pdf"}
+{"metric":6647,"match":"Measurement variant","target":"CGM time in and outside range","doc":34}
+{"metric":6652,"match":"Direct mention","target":"Left atrial volume index","doc":34}
+{"metric":6659,"match":"Measurement variant","target":"Nocturnal oxygen desaturation","doc":37,"ref":"https://pmc.ncbi.nlm.nih.gov/articles/PMC5337595/?trk=article-ssr-frontend-pulse_little-text-block"}
+{"metric":6660,"match":"Measurement variant","target":"Nocturnal oxygen desaturation","doc":37,"ref":"https://pmc.ncbi.nlm.nih.gov/articles/PMC5337595/?trk=article-ssr-frontend-pulse_little-text-block"}
+{"metric":6570,"match":"Measurement variant","target":"DNA methylation and epigenetic clocks","doc":67,"ref":"https://academic.oup.com/biomedgerontology/article/80/5/glae297/7930267"}
+{"metric":6571,"match":"Measurement variant","target":"DNA methylation and epigenetic clocks","doc":67,"ref":"https://academic.oup.com/biomedgerontology/article/80/5/glae297/7930267"}
+{"metric":6572,"match":"Measurement variant","target":"DNA methylation and epigenetic clocks","doc":67,"ref":"https://academic.oup.com/biomedgerontology/article/80/5/glae297/7930267"}
+{"metric":6576,"match":"Measurement variant","target":"DNA methylation and epigenetic clocks","doc":67,"ref":"https://academic.oup.com/biomedgerontology/article/80/5/glae297/7930267"}
+{"metric":6580,"match":"Measurement variant","target":"DNA methylation and epigenetic clocks","doc":67,"ref":"https://academic.oup.com/biomedgerontology/article/80/5/glae297/7930267"}
+{"metric":6593,"match":"Measurement variant","target":"DNA methylation and epigenetic clocks","doc":67,"ref":"https://academic.oup.com/biomedgerontology/article/80/5/glae297/7930267"}
+{"metric":6575,"match":"Measurement variant","target":"DNAm GrimAge","doc":68}
+{"metric":6577,"match":"Measurement variant","target":"DNAm GrimAge","doc":68}
+{"metric":6578,"match":"Measurement variant","target":"Epigenetic clocks","doc":67,"ref":"https://academic.oup.com/biomedgerontology/article/80/5/glae297/7930267"}
+{"metric":6579,"match":"Measurement variant","target":"Epigenetic clocks","doc":67,"ref":"https://academic.oup.com/biomedgerontology/article/80/5/glae297/7930267"}
+{"metric":6585,"match":"Measurement variant","target":"Epigenetic clocks","doc":67,"ref":"https://academic.oup.com/biomedgerontology/article/80/5/glae297/7930267"}
+{"metric":6594,"match":"Measurement variant","target":"Epigenetic clocks","doc":67,"ref":"https://academic.oup.com/biomedgerontology/article/80/5/glae297/7930267"}
+{"metric":6581,"match":"Measurement variant","target":"Epigenetic pace of aging","doc":68,"ref":"https://www.nature.com/articles/s41514-025-00313-1.pdf"}
+{"metric":6588,"match":"Measurement variant","target":"Protein-based molecular clocks","doc":68}
+{"metric":6658,"match":"Proxy","target":"FEV₁","doc":85,"ref":"https://goldcopd.org/wp-content/uploads/2026/11/GOLD-Report-2027-FINAL-v1.1-20Nov2026_WMV.pdf"}
+{"metric":6713,"match":"Measurement variant","target":"Polygenic risk scores for common chronic diseases","doc":73}
+{"metric":6714,"match":"Measurement variant","target":"Polygenic risk scores for common chronic diseases","doc":73}
+{"metric":6715,"match":"Measurement variant","target":"Polygenic risk scores for common chronic diseases","doc":73}
+{"metric":6716,"match":"Measurement variant","target":"Polygenic risk scores for common chronic diseases","doc":73}
+{"metric":6717,"match":"Measurement variant","target":"Polygenic risk scores for common chronic diseases","doc":73}
+{"metric":6719,"match":"Measurement variant","target":"Polygenic risk scores for common chronic diseases","doc":73}
+{"metric":6720,"match":"Measurement variant","target":"Polygenic risk scores for common chronic diseases","doc":73}
+{"metric":6721,"match":"Measurement variant","target":"Cardiovascular polygenic risk score","doc":30}
+{"metric":6722,"match":"Measurement variant","target":"Polygenic risk scores for common chronic diseases","doc":73}
+{"metric":6723,"match":"Measurement variant","target":"Cardiovascular polygenic risk score","doc":30}
+{"metric":6724,"match":"Measurement variant","target":"Polygenic risk scores for common chronic diseases","doc":73}
+{"metric":6725,"match":"Measurement variant","target":"Polygenic risk scores for common chronic diseases","doc":73}
+{"metric":6730,"match":"Measurement variant","target":"Polygenic risk scores for common chronic diseases","doc":73}
+{"metric":6732,"match":"Measurement variant","target":"Polygenic risk scores for common chronic diseases","doc":73}
+{"metric":6734,"match":"Measurement variant","target":"Polygenic risk scores for common chronic diseases","doc":73}
+{"metric":6735,"match":"Measurement variant","target":"Polygenic risk scores for common chronic diseases","doc":73}
+{"metric":6736,"match":"Measurement variant","target":"Polygenic risk scores for common chronic diseases","doc":73}
+{"metric":6737,"match":"Measurement variant","target":"Polygenic risk scores for common chronic diseases","doc":73}
+{"metric":6738,"match":"Measurement variant","target":"Polygenic risk scores for common chronic diseases","doc":73}
+{"metric":6739,"match":"Measurement variant","target":"Polygenic risk scores for common chronic diseases","doc":73}
+{"metric":6740,"match":"Measurement variant","target":"Polygenic risk scores for common chronic diseases","doc":73}
+{"metric":6741,"match":"Measurement variant","target":"Polygenic risk scores for common chronic diseases","doc":73}
+{"metric":6742,"match":"Measurement variant","target":"Polygenic risk scores for common chronic diseases","doc":73}
+{"metric":6743,"match":"Measurement variant","target":"Polygenic risk scores for common chronic diseases","doc":73}
+{"metric":6744,"match":"Measurement variant","target":"Polygenic risk scores for common chronic diseases","doc":73}
+{"metric":6745,"match":"Measurement variant","target":"Polygenic risk scores for common chronic diseases","doc":73}
+{"metric":6746,"match":"Measurement variant","target":"Polygenic risk scores for common chronic diseases","doc":73}
+{"metric":6747,"match":"Measurement variant","target":"Polygenic risk scores for common chronic diseases","doc":73}
+{"metric":6749,"match":"Measurement variant","target":"Polygenic risk scores for common chronic diseases","doc":73}
+{"metric":6750,"match":"Measurement variant","target":"Polygenic risk scores for common chronic diseases","doc":73}
+{"metric":6753,"match":"Measurement variant","target":"Polygenic risk scores for common chronic diseases","doc":73}
+{"metric":6754,"match":"Measurement variant","target":"Polygenic risk scores for common chronic diseases","doc":73}
+{"metric":6755,"match":"Measurement variant","target":"Polygenic risk scores for common chronic diseases","doc":73}
+{"metric":6757,"match":"Measurement variant","target":"Polygenic risk scores for common chronic diseases","doc":73}
+{"metric":6758,"match":"Measurement variant","target":"Polygenic risk scores for common chronic diseases","doc":73}
+{"metric":6760,"match":"Measurement variant","target":"Cardiovascular polygenic risk score","doc":30}
+{"metric":6761,"match":"Measurement variant","target":"Polygenic risk scores for common chronic diseases","doc":73}
+{"metric":6762,"match":"Measurement variant","target":"Cardiovascular polygenic risk score","doc":30}
+{"metric":6763,"match":"Measurement variant","target":"Polygenic risk scores for common chronic diseases","doc":73}
+{"metric":6765,"match":"Measurement variant","target":"Polygenic risk scores for common chronic diseases","doc":73}
+{"metric":6772,"match":"Measurement variant","target":"Polygenic risk scores for common chronic diseases","doc":73}
+{"metric":6774,"match":"Measurement variant","target":"Polygenic risk scores for common chronic diseases","doc":73}
+{"metric":6776,"match":"Measurement variant","target":"Polygenic risk scores for common chronic diseases","doc":73}
+{"metric":6777,"match":"Measurement variant","target":"Polygenic risk scores for common chronic diseases","doc":73}
+{"metric":6780,"match":"Measurement variant","target":"Polygenic risk scores for common chronic diseases","doc":73}
+{"metric":6781,"match":"Measurement variant","target":"Polygenic risk scores for common chronic diseases","doc":73}
+{"metric":6785,"match":"Measurement variant","target":"Polygenic risk scores for common chronic diseases","doc":73}
+{"metric":6786,"match":"Measurement variant","target":"Polygenic risk scores for common chronic diseases","doc":73}
+{"metric":6787,"match":"Measurement variant","target":"Polygenic risk scores for common chronic diseases","doc":73}
+{"metric":6790,"match":"Measurement variant","target":"Polygenic risk scores for common chronic diseases","doc":73}
+{"metric":6791,"match":"Measurement variant","target":"Polygenic risk scores for common chronic diseases","doc":73}
+{"metric":6793,"match":"Measurement variant","target":"Polygenic risk scores for common chronic diseases","doc":73}
+{"metric":6797,"match":"Measurement variant","target":"Polygenic risk scores for common chronic diseases","doc":73}
+{"metric":6798,"match":"Measurement variant","target":"Polygenic risk scores for common chronic diseases","doc":73}
+{"metric":6799,"match":"Measurement variant","target":"Polygenic risk scores for common chronic diseases","doc":73}
+{"metric":6800,"match":"Measurement variant","target":"Polygenic risk scores for common chronic diseases","doc":73}
+{"metric":6801,"match":"Measurement variant","target":"APOE ε4 status","doc":43,"ref":"https://iris.who.int/server/api/core/bitstreams/ea44b7f6-b09f-4e6f-b8c7-2e5b0fcc9a99/content"}
+{"metric":6803,"match":"Measurement variant","target":"MTHFR 677C→T polymorphism","doc":4}
+{"metric":6804,"match":"Measurement variant","target":"HFE mutations","doc":7,"ref":"https://iris.who.int/server/api/core/bitstreams/ccf25949-dfa7-4409-8b86-ade1a48dbd8f/content"}
+{"metric":6805,"match":"Measurement variant","target":"HFE mutations","doc":7,"ref":"https://iris.who.int/server/api/core/bitstreams/ccf25949-dfa7-4409-8b86-ade1a48dbd8f/content"}
+{"metric":6806,"match":"Measurement variant","target":"PNPLA3 p.I148M","doc":36}
+{"metric":6807,"match":"Measurement variant","target":"TM6SF2 p.E167K","doc":36}
+{"metric":6816,"match":"Measurement variant","target":"LDLR genetic testing","doc":30}
+{"metric":6817,"match":"Measurement variant","target":"PCSK9 genetic testing","doc":30}
+{"metric":6819,"match":"Measurement variant","target":"BRCA1 genetic testing","doc":64,"ref":"https://scholarworks.indianapolis.iu.edu/server/api/core/bitstreams/0e063fb3-1e1d-4ade-a1a5-1c2e6f2d6453/content"}
+{"metric":6829,"match":"Measurement variant","target":"Family history of premature coronary disease","doc":26,"ref":"https://pmc.ncbi.nlm.nih.gov/articles/PMC7685565/"}
+{"metric":6830,"match":"Direct mention","target":"Birth weight","doc":7,"ref":"https://iris.who.int/server/api/core/bitstreams/ccf25949-dfa7-4409-8b86-ade1a48dbd8f/content"}
+{"metric":6831,"match":"Direct mention","target":"Age at menarche","doc":85,"ref":"https://goldcopd.org/wp-content/uploads/2026/11/GOLD-Report-2027-FINAL-v1.1-20Nov2026_WMV.pdf"}
+{"metric":6832,"match":"Direct mention","target":"Age at menopause","doc":43,"ref":"https://iris.who.int/server/api/core/bitstreams/ea44b7f6-b09f-4e6f-b8c7-2e5b0fcc9a99/content"}
+{"metric":6833,"match":"Direct mention","target":"Number of medications","doc":30}
+{"metric":6834,"match":"Proxy","target":"Multimorbidity","doc":17,"ref":"https://helda.helsinki.fi/server/api/core/bitstreams/f3bc2de6-d05d-4e01-bd4b-c4aaf859293f/content"}
+{"metric":6835,"match":"Direct mention","target":"Fall frequency in the last 12 months","doc":52,"ref":"https://aarhus.dk/media/4bfktvht/world-guidelines-for-falls-prevention-and-mangagement-for-older-adults_okt-2022.pdf"}
+{"metric":6836,"match":"Measurement variant","target":"nitrogen dioxide","doc":43,"ref":"https://iris.who.int/server/api/core/bitstreams/ea44b7f6-b09f-4e6f-b8c7-2e5b0fcc9a99/content"}
+{"metric":6838,"match":"Measurement variant","target":"PM₁₀","doc":43,"ref":"https://iris.who.int/server/api/core/bitstreams/ea44b7f6-b09f-4e6f-b8c7-2e5b0fcc9a99/content"}
+{"metric":6839,"match":"Measurement variant","target":"PM₂.₅","doc":43,"ref":"https://iris.who.int/server/api/core/bitstreams/ea44b7f6-b09f-4e6f-b8c7-2e5b0fcc9a99/content"}
+{"metric":6840,"match":"Measurement variant","target":"Noise exposure","doc":80,"ref":"https://iris.who.int/server/api/core/bitstreams/7516b015-e205-43d1-883f-01f2c31af261/content"}
+{"metric":6841,"match":"Measurement variant","target":"Noise exposure","doc":80,"ref":"https://iris.who.int/server/api/core/bitstreams/7516b015-e205-43d1-883f-01f2c31af261/content"}
+{"metric":6842,"match":"Measurement variant","target":"Noise exposure","doc":80,"ref":"https://iris.who.int/server/api/core/bitstreams/7516b015-e205-43d1-883f-01f2c31af261/content"}
+{"metric":6843,"match":"Measurement variant","target":"Urban green space","doc":31,"ref":"https://journals.cardiol.br/wp-content/uploads/articles_xml/1678-4170-abc-122-09-e20250624-50624/1678-4170-abc-122-09-e20250624-50624-en.pdf"}
+{"metric":6848,"match":"Measurement variant","target":"Nocturnal erections (NTE)","doc":71}
+{"metric":6849,"match":"Measurement variant","target":"Nocturnal erections (NTE)","doc":71}
+{"metric":6850,"match":"Direct mention","target":"Floor Transfer Test","doc":52,"ref":"https://aarhus.dk/media/4bfktvht/world-guidelines-for-falls-prevention-and-mangagement-for-older-adults_okt-2022.pdf"}
+{"metric":6851,"match":"Proxy","target":"Floor Transfer Test","doc":52,"ref":"https://aarhus.dk/media/4bfktvht/world-guidelines-for-falls-prevention-and-mangagement-for-older-adults_okt-2022.pdf"}
+{"metric":6852,"match":"Direct mention","target":"Tinetti test (POMA)","doc":52,"ref":"https://aarhus.dk/media/4bfktvht/world-guidelines-for-falls-prevention-and-mangagement-for-older-adults_okt-2022.pdf"}
+{"metric":6853,"match":"Direct mention","target":"POMA balance subscale","doc":52,"ref":"https://aarhus.dk/media/4bfktvht/world-guidelines-for-falls-prevention-and-mangagement-for-older-adults_okt-2022.pdf"}
+{"metric":6854,"match":"Direct mention","target":"POMA gait subscale","doc":52,"ref":"https://aarhus.dk/media/4bfktvht/world-guidelines-for-falls-prevention-and-mangagement-for-older-adults_okt-2022.pdf"}
+{"metric":6855,"match":"Direct mention","target":"Mini-BEST test","doc":52,"ref":"https://aarhus.dk/media/4bfktvht/world-guidelines-for-falls-prevention-and-mangagement-for-older-adults_okt-2022.pdf"}
+{"metric":6856,"match":"Direct mention","target":"Functional Reach","doc":52,"ref":"https://aarhus.dk/media/4bfktvht/world-guidelines-for-falls-prevention-and-mangagement-for-older-adults_okt-2022.pdf"}
+{"metric":6857,"match":"Direct mention","target":"Functional Gait Assessment","doc":52,"ref":"https://aarhus.dk/media/4bfktvht/world-guidelines-for-falls-prevention-and-mangagement-for-older-adults_okt-2022.pdf"}
+{"metric":6858,"match":"Proxy","target":"Functional Gait Assessment","doc":52,"ref":"https://aarhus.dk/media/4bfktvht/world-guidelines-for-falls-prevention-and-mangagement-for-older-adults_okt-2022.pdf"}
+{"metric":6859,"match":"Proxy","target":"Dynamic balance and gait assessment","doc":52,"ref":"https://aarhus.dk/media/4bfktvht/world-guidelines-for-falls-prevention-and-mangagement-for-older-adults_okt-2022.pdf"}
+{"metric":6860,"match":"Measurement variant","target":"Walking speed","doc":14,"ref":"https://www.ovid.com/jnls/nsca-jscr/fulltext/10.1519/jsc.0000000000003230~resistance-training-for-older-adults-position-statement-from"}
+{"metric":6862,"match":"Proxy","target":"Dynamic balance","doc":17,"ref":"https://helda.helsinki.fi/server/api/core/bitstreams/f3bc2de6-d05d-4e01-bd4b-c4aaf859293f/content"}
+{"metric":6865,"match":"Proxy","target":"Performance fatigability","doc":17,"ref":"https://helda.helsinki.fi/server/api/core/bitstreams/f3bc2de6-d05d-4e01-bd4b-c4aaf859293f/content"}
+{"metric":6866,"match":"Measurement variant","target":"Muscle power","doc":14,"ref":"https://www.ovid.com/jnls/nsca-jscr/fulltext/10.1519/jsc.0000000000003230~resistance-training-for-older-adults-position-statement-from"}
+{"metric":6867,"match":"Measurement variant","target":"Muscle power","doc":14,"ref":"https://www.ovid.com/jnls/nsca-jscr/fulltext/10.1519/jsc.0000000000003230~resistance-training-for-older-adults-position-statement-from"}
+{"metric":6869,"match":"Measurement variant","target":"Muscle power","doc":14,"ref":"https://www.ovid.com/jnls/nsca-jscr/fulltext/10.1519/jsc.0000000000003230~resistance-training-for-older-adults-position-statement-from"}
+{"metric":6870,"match":"Direct mention","target":"Barthel Index","doc":17,"ref":"https://helda.helsinki.fi/server/api/core/bitstreams/f3bc2de6-d05d-4e01-bd4b-c4aaf859293f/content"}
+{"metric":6871,"match":"Direct mention","target":"Katz Index of Independence","doc":80,"ref":"https://iris.who.int/server/api/core/bitstreams/7516b015-e205-43d1-883f-01f2c31af261/content"}
+{"metric":6872,"match":"Direct mention","target":"Lawton IADL","doc":42,"ref":"https://alz-journals.onlinelibrary.wiley.com/doi/full/10.1002/trc2.12057"}
+{"metric":6873,"match":"Proxy","target":"Mobility","doc":52,"ref":"https://aarhus.dk/media/4bfktvht/world-guidelines-for-falls-prevention-and-mangagement-for-older-adults_okt-2022.pdf"}
+{"metric":6874,"match":"Measurement variant","target":"Physical activity","doc":68}
+{"metric":6875,"match":"Measurement variant","target":"Muscular endurance","doc":13,"ref":"https://acsm.org/wp-content/uploads/2025/03/GETP12_excerpt.pdf"}
+{"metric":6876,"match":"Measurement variant","target":"Local muscular endurance","doc":14,"ref":"https://www.ovid.com/jnls/nsca-jscr/fulltext/10.1519/jsc.0000000000003230~resistance-training-for-older-adults-position-statement-from"}
+{"metric":6877,"match":"Measurement variant","target":"Chair stand test","doc":52,"ref":"https://aarhus.dk/media/4bfktvht/world-guidelines-for-falls-prevention-and-mangagement-for-older-adults_okt-2022.pdf"}
+{"metric":6878,"match":"Measurement variant","target":"Gait variability","doc":17,"ref":"https://helda.helsinki.fi/server/api/core/bitstreams/f3bc2de6-d05d-4e01-bd4b-c4aaf859293f/content"}
+{"metric":6879,"match":"Measurement variant","target":"Gait variability","doc":17,"ref":"https://helda.helsinki.fi/server/api/core/bitstreams/f3bc2de6-d05d-4e01-bd4b-c4aaf859293f/content"}
+{"metric":6880,"match":"Measurement variant","target":"Number of hospitalizations","doc":85,"ref":"https://goldcopd.org/wp-content/uploads/2026/11/GOLD-Report-2027-FINAL-v1.1-20Nov2026_WMV.pdf"}
+{"metric":6881,"match":"Direct mention","target":"Urinary tract infections per year","doc":80,"ref":"https://iris.who.int/server/api/core/bitstreams/7516b015-e205-43d1-883f-01f2c31af261/content"}
+{"metric":6882,"match":"Measurement variant","target":"Recurrent respiratory tract infections","doc":85,"ref":"https://goldcopd.org/wp-content/uploads/2026/11/GOLD-Report-2027-FINAL-v1.1-20Nov2026_WMV.pdf"}
+{"metric":6884,"match":"Measurement variant","target":"Injury rate","doc":11,"ref":"https://odphp.health.gov/sites/default/files/2019-09/Physical_Activity_Guidelines_2nd_edition.pdf"}
+{"metric":6887,"match":"Direct mention","target":"Free testosterone","doc":54,"ref":"https://link.springer.com/article/10.1007/s00198-018-4704-5"}
+{"metric":6888,"match":"Measurement variant","target":"Free testosterone","doc":78}
+{"metric":6889,"match":"Direct mention","target":"Pregnenolone","doc":70}
+{"metric":6890,"match":"Direct mention","target":"Reverse T3 (rT3)","doc":78}
+{"metric":6891,"match":"Direct mention","target":"TRAb","doc":78}
+{"metric":6892,"match":"Direct mention","target":"Growth hormone","doc":24,"ref":"https://www.doh.gov.ae/-/media/Feature/Resources/Standards/11102024--Healthy-Longevity-Medicine-Clinic-Standardfor-Publication.ashx?trk=public_post_comment-text"}
+{"metric":6893,"match":"Direct mention","target":"GDF-15","doc":67,"ref":"https://academic.oup.com/biomedgerontology/article/80/5/glae297/7930267"}
+{"metric":6894,"match":"Direct mention","target":"TNF-α","doc":14,"ref":"https://www.ovid.com/jnls/nsca-jscr/fulltext/10.1519/jsc.0000000000003230~resistance-training-for-older-adults-position-statement-from"}
+{"metric":6895,"match":"Direct mention","target":"Interleukin-6","doc":67,"ref":"https://academic.oup.com/biomedgerontology/article/80/5/glae297/7930267"}
+{"metric":6897,"match":"Direct mention","target":"Oxidized LDL","doc":70}
+{"metric":6898,"match":"Direct mention","target":"MDA-LDL","doc":30}
+{"metric":6899,"match":"Measurement variant","target":"8-isoprostane","doc":85,"ref":"https://goldcopd.org/wp-content/uploads/2026/11/GOLD-Report-2027-FINAL-v1.1-20Nov2026_WMV.pdf"}
+{"metric":6901,"match":"Measurement variant","target":"Microplastics","doc":70}
+{"metric":6902,"match":"Measurement variant","target":"Lp-PLA₂","doc":70}
+{"metric":6903,"match":"Measurement variant","target":"Lp-PLA₂","doc":70}
+{"metric":6904,"match":"Measurement variant","target":"Microbiome alpha diversity","doc":64,"ref":"https://scholarworks.indianapolis.iu.edu/server/api/core/bitstreams/0e063fb3-1e1d-4ade-a1a5-1c2e6f2d6453/content"}
+{"metric":6905,"match":"Measurement variant","target":"Microbiome alpha diversity","doc":64,"ref":"https://scholarworks.indianapolis.iu.edu/server/api/core/bitstreams/0e063fb3-1e1d-4ade-a1a5-1c2e6f2d6453/content"}
+{"metric":6906,"match":"Measurement variant","target":"Microbiome alpha diversity","doc":64,"ref":"https://scholarworks.indianapolis.iu.edu/server/api/core/bitstreams/0e063fb3-1e1d-4ade-a1a5-1c2e6f2d6453/content"}
+{"metric":6907,"match":"Measurement variant","target":"Microbiome alpha diversity","doc":64,"ref":"https://scholarworks.indianapolis.iu.edu/server/api/core/bitstreams/0e063fb3-1e1d-4ade-a1a5-1c2e6f2d6453/content"}
+{"metric":6908,"match":"Measurement variant","target":"Transcriptomic markers of aging","doc":67,"ref":"https://academic.oup.com/biomedgerontology/article/80/5/glae297/7930267?login=false"}
+{"metric":6910,"match":"Measurement variant","target":"Protein-based molecular age","doc":68}
+{"metric":6914,"match":"Measurement variant","target":"Telomere length","doc":67,"ref":"https://academic.oup.com/biomedgerontology/article/80/5/glae297/7930267"}
+{"metric":6915,"match":"Measurement variant","target":"Grip strength","doc":67,"ref":"https://academic.oup.com/biomedgerontology/article/80/5/glae297/7930267"}
+{"metric":6916,"match":"Direct mention","target":"Annual decline in FEV₁","doc":85,"ref":"https://goldcopd.org/wp-content/uploads/2026/11/GOLD-Report-2027-FINAL-v1.1-20Nov2026_WMV.pdf"}
+{"metric":6917,"match":"Measurement variant","target":"VO₂max","doc":70}
+{"metric":6918,"match":"Measurement variant","target":"Height loss","doc":54,"ref":"https://link.springer.com/article/10.1007/s00198-018-4704-5"}
+{"metric":6919,"match":"Measurement variant","target":"Bone mineral density","doc":54,"ref":"https://link.springer.com/article/10.1007/s00198-018-4704-5"}
+{"metric":6920,"match":"Measurement variant","target":"Gait speed","doc":67,"ref":"https://academic.oup.com/biomedgerontology/article/80/5/glae297/7930267"}
+{"metric":6921,"match":"Measurement variant","target":"MMSE","doc":42,"ref":"https://alz-journals.onlinelibrary.wiley.com/doi/full/10.1002/trc2.12057"}
+{"metric":6922,"match":"Direct mention","target":"eGFR slope","doc":34}
+{"metric":6923,"match":"Proxy","target":"eGFR slope","doc":34}
+{"metric":6924,"match":"Measurement variant","target":"Blood pressure variability","doc":31,"ref":"https://journals.cardiol.br/wp-content/uploads/articles_xml/1678-4170-abc-122-09-e20250624-50624/1678-4170-abc-122-09-e20250624-50624-en.pdf"}
+{"metric":6925,"match":"Measurement variant","target":"Ambulatory blood pressure variability","doc":27,"ref":"https://www.ahajournals.org/doi/10.1161/CIR.0000000000001356"}
+{"metric":6926,"match":"Measurement variant","target":"Blood pressure variability","doc":31,"ref":"https://journals.cardiol.br/wp-content/uploads/articles_xml/1678-4170-abc-122-09-e20250624-50624/1678-4170-abc-122-09-e20250624-50624-en.pdf"}
+{"metric":6927,"match":"Measurement variant","target":"Ambulatory blood pressure variability","doc":27,"ref":"https://www.ahajournals.org/doi/10.1161/CIR.0000000000001356"}
+{"metric":6928,"match":"Measurement variant","target":"Ambulatory blood pressure pattern","doc":27,"ref":"https://www.ahajournals.org/doi/10.1161/CIR.0000000000001356"}
+{"metric":6929,"match":"Measurement variant","target":"HbA1c","doc":78}
+{"metric":6930,"match":"Measurement variant","target":"Fasting glucose","doc":70}
+{"metric":6931,"match":"Measurement variant","target":"Body weight","doc":80,"ref":"https://iris.who.int/server/api/core/bitstreams/7516b015-e205-43d1-883f-01f2c31af261/content"}
+{"metric":6932,"match":"Measurement variant","target":"Heart rate variability","doc":17,"ref":"https://helda.helsinki.fi/server/api/core/bitstreams/f3bc2de6-d05d-4e01-bd4b-c4aaf859293f/content"}
+{"metric":6933,"match":"Measurement variant","target":"EEG recording","doc":37,"ref":"https://aasm.org/resources/clinicalguidelines/diagnostic-testing-osa.pdf"}
+{"metric":6934,"match":"Measurement variant","target":"EEG recording","doc":37,"ref":"https://aasm.org/resources/clinicalguidelines/diagnostic-testing-osa.pdf"}
+{"metric":6935,"match":"Measurement variant","target":"EEG recording","doc":37,"ref":"https://aasm.org/resources/clinicalguidelines/diagnostic-testing-osa.pdf"}
+{"metric":6936,"match":"Measurement variant","target":"EEG recording","doc":37,"ref":"https://aasm.org/resources/clinicalguidelines/diagnostic-testing-osa.pdf"}
+{"metric":6938,"match":"Measurement variant","target":"Sleep EEG","doc":37,"ref":"https://aasm.org/resources/clinicalguidelines/diagnostic-testing-osa.pdf"}
+{"metric":6946,"match":"Direct mention","target":"D₃-creatine dilution muscle mass","doc":17,"ref":"https://helda.helsinki.fi/server/api/core/bitstreams/f3bc2de6-d05d-4e01-bd4b-c4aaf859293f/content"}
+{"metric":6947,"match":"Direct mention","target":"Chronological age","doc":68}
+{"metric":143,"match":"Direct mention","target":"Stool frequency","doc":64,"ref":"https://scholarworks.indianapolis.iu.edu/server/api/core/bitstreams/0e063fb3-1e1d-4ade-a1a5-1c2e6f2d6453/content"}
+{"metric":6948,"match":"Measurement variant","target":"Number of children","doc":85,"ref":"https://goldcopd.org/wp-content/uploads/2026/11/GOLD-Report-2027-FINAL-v1.1-20Nov2026_WMV.pdf"}
+{"metric":6956,"match":"Measurement variant","target":"Exposure to sunlight","doc":80,"ref":"https://iris.who.int/server/api/core/bitstreams/7516b015-e205-43d1-883f-01f2c31af261/content"}
+{"metric":6959,"match":"Measurement variant","target":"energy","doc":5,"ref":"https://pub.norden.org/nord2023-003/new-page.html"}
+{"metric":6961,"match":"Measurement variant","target":"Protein","doc":1,"ref":"https://iris.who.int/server/api/core/bitstreams/4be74f01-de93-4596-bbd1-02a97afb1221/content"}
+{"metric":6962,"match":"Measurement variant","target":"plant protein","doc":4}
+{"metric":6963,"match":"Measurement variant","target":"animal protein","doc":9,"ref":"https://link.springer.com/article/10.1186/S12970-017-0177-8"}
+{"metric":6964,"match":"Measurement variant","target":"total fat","doc":4}
+{"metric":6967,"match":"Measurement variant","target":"Total sugars","doc":1,"ref":"https://iris.who.int/server/api/core/bitstreams/4be74f01-de93-4596-bbd1-02a97afb1221/content"}
+{"metric":6968,"match":"Measurement variant","target":"free sugars","doc":1}
+{"metric":6969,"match":"Measurement variant","target":"Carbohydrate","doc":5,"ref":"https://pub.norden.org/nord2023-003/new-page.html"}
+{"metric":6970,"match":"Measurement variant","target":"Saturated fatty acids","doc":4}
+{"metric":6973,"match":"Measurement variant","target":"dietary fibre","doc":5,"ref":"https://pub.norden.org/nord2023-003/new-page.html"}
+{"metric":6974,"match":"Measurement variant","target":"Calcium","doc":5,"ref":"https://pub.norden.org/nord2023-003/new-page.html"}
+{"metric":6975,"match":"Measurement variant","target":"Iron","doc":5,"ref":"https://pub.norden.org/nord2023-003/new-page.html"}
+{"metric":6976,"match":"Measurement variant","target":"Vitamin B6","doc":5,"ref":"https://pub.norden.org/nord2023-003/appendix"}
+{"metric":6977,"match":"Measurement variant","target":"Vitamin B12","doc":5,"ref":"https://pub.norden.org/nord2023-003/vitamin-b12.html"}
+{"metric":6978,"match":"Measurement variant","target":"Folate","doc":5,"ref":"https://pub.norden.org/nord2023-003/recommendations.html"}
+{"metric":6979,"match":"Measurement variant","target":"Vitamin C","doc":5,"ref":"https://pub.norden.org/nord2023-003/recommendations.html"}
+{"metric":6980,"match":"Measurement variant","target":"Potassium","doc":5,"ref":"https://pub.norden.org/nord2023-003/new-page.html"}
+{"metric":6981,"match":"Measurement variant","target":"Magnesium","doc":5,"ref":"https://pub.norden.org/nord2023-003/new-page.html"}
+{"metric":6982,"match":"Measurement variant","target":"Retinol","doc":4}
+{"metric":6983,"match":"Measurement variant","target":"carotene","doc":4}
+{"metric":6984,"match":"Measurement variant","target":"Vitamin E","doc":5,"ref":"https://pub.norden.org/nord2023-003/new-page.html"}
+{"metric":6985,"match":"Measurement variant","target":"Vitamin D","doc":5,"ref":"https://pub.norden.org/nord2023-003/appendix.html"}
+{"metric":6986,"match":"Measurement variant","target":"alcohol","doc":5,"ref":"https://pub.norden.org/nord2023-003/new-page.html"}
+{"metric":6987,"match":"Measurement variant","target":"Starch","doc":4}
+{"metric":6988,"match":"Measurement variant","target":"Monounsaturated fatty acids","doc":4}
+{"metric":6989,"match":"Measurement variant","target":"Zinc","doc":5,"ref":"https://pub.norden.org/nord2023-003/new-page.html"}
+{"metric":6990,"match":"Measurement variant","target":"thiamin","doc":5,"ref":"https://pub.norden.org/nord2023-003/new-page.html"}
+{"metric":6991,"match":"Measurement variant","target":"Riboflavin","doc":5,"ref":"https://pub.norden.org/nord2023-003/recommendations.html"}
+{"metric":6992,"match":"Measurement variant","target":"Phosphorus","doc":5,"ref":"https://pub.norden.org/nord2023-003/new-page.html"}
+{"metric":6993,"match":"Measurement variant","target":"Cholesterol","doc":5,"ref":"https://pub.norden.org/nord2023-003/vitamin-d-"}
+{"metric":6997,"match":"Measurement variant","target":"Biotin","doc":5,"ref":"https://pub.norden.org/nord2023-003/new-page.html"}
+{"metric":6998,"match":"Measurement variant","target":"Chloride","doc":4}
+{"metric":6999,"match":"Measurement variant","target":"Copper","doc":5,"ref":"https://pub.norden.org/nord2023-003/new-page.html"}
+{"metric":7000,"match":"Measurement variant","target":"Fructose","doc":4}
+{"metric":7001,"match":"Measurement variant","target":"Glucose","doc":4}
+{"metric":7002,"match":"Measurement variant","target":"haem iron","doc":4}
+{"metric":7003,"match":"Measurement variant","target":"Iodine","doc":5,"ref":"https://pub.norden.org/nord2023-003/new-page.html"}
+{"metric":7004,"match":"Measurement variant","target":"Lactose","doc":2}
+{"metric":7005,"match":"Measurement variant","target":"Maltose","doc":2}
+{"metric":7006,"match":"Measurement variant","target":"milk sugars","doc":1,"ref":"https://iris.who.int/server/api/core/bitstreams/4be74f01-de93-4596-bbd1-02a97afb1221/content"}
+{"metric":7007,"match":"Measurement variant","target":"Manganese","doc":5,"ref":"https://pub.norden.org/nord2023-003/new-page.html"}
+{"metric":7008,"match":"Measurement variant","target":"Sodium","doc":5,"ref":"https://pub.norden.org/nord2023-003/new-page.html"}
+{"metric":7009,"match":"Measurement variant","target":"Non-haem iron","doc":4}
+{"metric":7010,"match":"Measurement variant","target":"niacin","doc":5,"ref":"https://pub.norden.org/nord2023-003/recommendations.html"}
+{"metric":7011,"match":"Measurement variant","target":"Pantothenic acid","doc":5,"ref":"https://pub.norden.org/nord2023-003/new-page.html"}
+{"metric":7012,"match":"Measurement variant","target":"Selenium","doc":5,"ref":"https://pub.norden.org/nord2023-003/new-page.html"}
+{"metric":7013,"match":"Measurement variant","target":"Sucrose","doc":4}
+{"metric":7014,"match":"Measurement variant","target":"vitamin A","doc":5,"ref":"https://pub.norden.org/nord2023-003/new-page.html"}
+{"metric":7015,"match":"Measurement variant","target":"Trans fatty acids","doc":4}
+{"metric":7016,"match":"Measurement variant","target":"Vegetable intake","doc":80,"ref":"https://iris.who.int/server/api/core/bitstreams/7516b015-e205-43d1-883f-01f2c31af261/content"}
+{"metric":7017,"match":"Measurement variant","target":"Vegetable intake","doc":80,"ref":"https://iris.who.int/server/api/core/bitstreams/7516b015-e205-43d1-883f-01f2c31af261/content"}
+{"metric":7018,"match":"Measurement variant","target":"Fruit intake","doc":80,"ref":"https://iris.who.int/server/api/core/bitstreams/7516b015-e205-43d1-883f-01f2c31af261/content"}
+{"metric":7021,"match":"Measurement variant","target":"Tea","doc":80,"ref":"https://iris.who.int/server/api/core/bitstreams/7516b015-e205-43d1-883f-01f2c31af261/content"}
+{"metric":7022,"match":"Measurement variant","target":"Coffee","doc":80,"ref":"https://iris.who.int/server/api/core/bitstreams/7516b015-e205-43d1-883f-01f2c31af261/content"}
+{"metric":7023,"match":"Measurement variant","target":"Hydration","doc":80,"ref":"https://iris.who.int/server/api/core/bitstreams/7516b015-e205-43d1-883f-01f2c31af261/content"}
+{"metric":7024,"match":"Measurement variant","target":"Caffeine consumption","doc":31,"ref":"https://journals.cardiol.br/wp-content/uploads/articles_xml/1678-4170-abc-122-09-e20250624-50624/1678-4170-abc-122-09-e20250624-50624-en.pdf"}
+{"metric":7025,"match":"Measurement variant","target":"Physical activity","doc":11,"ref":"https://odphp.health.gov/sites/default/files/2019-09/Physical_Activity_Guidelines_2nd_edition.pdf"}
+{"metric":7026,"match":"Measurement variant","target":"Physical activity","doc":11,"ref":"https://odphp.health.gov/sites/default/files/2019-09/Physical_Activity_Guidelines_2nd_edition.pdf"}
+{"metric":7027,"match":"Measurement variant","target":"Moderate-intensity physical activity","doc":11,"ref":"https://odphp.health.gov/sites/default/files/2019-09/Physical_Activity_Guidelines_2nd_edition.pdf"}
+{"metric":7028,"match":"Measurement variant","target":"Moderate-intensity physical activity","doc":11,"ref":"https://odphp.health.gov/sites/default/files/2019-09/Physical_Activity_Guidelines_2nd_edition.pdf"}
+{"metric":7029,"match":"Measurement variant","target":"Vigorous physical activity","doc":11,"ref":"https://odphp.health.gov/sites/default/files/2019-09/Physical_Activity_Guidelines_2nd_edition.pdf"}
+{"metric":7030,"match":"Measurement variant","target":"Vigorous physical activity","doc":11,"ref":"https://odphp.health.gov/sites/default/files/2019-09/Physical_Activity_Guidelines_2nd_edition.pdf"}
+{"metric":7031,"match":"Measurement variant","target":"Physical activity","doc":11,"ref":"https://odphp.health.gov/sites/default/files/2019-09/Physical_Activity_Guidelines_2nd_edition.pdf"}
+{"metric":7032,"match":"Measurement variant","target":"Moderate-intensity physical activity","doc":11,"ref":"https://odphp.health.gov/sites/default/files/2019-09/Physical_Activity_Guidelines_2nd_edition.pdf"}
+{"metric":7033,"match":"Measurement variant","target":"Vigorous physical activity","doc":11,"ref":"https://odphp.health.gov/sites/default/files/2019-09/Physical_Activity_Guidelines_2nd_edition.pdf"}
+{"metric":7034,"match":"Proxy","target":"Sedentary behaviour","doc":10,"ref":"https://iris.who.int/server/api/core/bitstreams/faa83413-d89e-4be9-bb01-b24671aef7ca/content"}
+{"metric":7035,"match":"Proxy","target":"Sedentary behaviour","doc":10,"ref":"https://iris.who.int/server/api/core/bitstreams/faa83413-d89e-4be9-bb01-b24671aef7ca/content"}
+{"metric":7036,"match":"Proxy","target":"Sedentary behaviour","doc":10,"ref":"https://iris.who.int/server/api/core/bitstreams/faa83413-d89e-4be9-bb01-b24671aef7ca/content"}
+{"metric":7037,"match":"Proxy","target":"Sunlight exposure","doc":80,"ref":"https://iris.who.int/server/api/core/bitstreams/7516b015-e205-43d1-883f-01f2c31af261/content"}
+{"metric":7038,"match":"Proxy","target":"Sunlight exposure","doc":80,"ref":"https://iris.who.int/server/api/core/bitstreams/7516b015-e205-43d1-883f-01f2c31af261/content"}
+{"metric":7039,"match":"Measurement variant","target":"Accelerometer activity","doc":68}
+{"metric":7040,"match":"Measurement variant","target":"Accelerometer activity","doc":68}
+{"metric":7041,"match":"Measurement variant","target":"Second-hand smoke","doc":85,"ref":"https://goldcopd.org/wp-content/uploads/2026/11/GOLD-Report-2027-FINAL-v1.1-20Nov2026_WMV.pdf"}
+{"metric":7042,"match":"Measurement variant","target":"Second-hand smoke","doc":85,"ref":"https://goldcopd.org/wp-content/uploads/2026/11/GOLD-Report-2027-FINAL-v1.1-20Nov2026_WMV.pdf"}
+{"metric":7043,"match":"Measurement variant","target":"Cigarettes per day","doc":30}
+{"metric":7044,"match":"Direct mention","target":"Cigarette pack-years","doc":85,"ref":"https://goldcopd.org/wp-content/uploads/2026/11/GOLD-Report-2027-FINAL-v1.1-20Nov2026_WMV.pdf"}
+{"metric":7045,"match":"Measurement variant","target":"Accelerometer activity","doc":68}
+{"metric":7046,"match":"Measurement variant","target":"Accelerometer activity","doc":68}
+{"metric":7047,"match":"Measurement variant","target":"Muscle mass","doc":67,"ref":"https://academic.oup.com/biomedgerontology/article/80/5/glae297/7930267"}
+{"metric":7048,"match":"Proxy","target":"Waist circumference and body fat distribution","doc":70}
+{"metric":7049,"match":"Measurement variant","target":"Muscle mass","doc":67,"ref":"https://academic.oup.com/biomedgerontology/article/80/5/glae297/7930267"}
+{"metric":7050,"match":"Proxy","target":"Waist circumference and body fat distribution","doc":70}
+{"metric":7051,"match":"Measurement variant","target":"Calf circumference","doc":79,"ref":"https://helda.helsinki.fi/server/api/core/bitstreams/5e1c21ff-7814-4cae-af92-921a1ff507f5/content"}
+{"metric":7052,"match":"Proxy","target":"Waist circumference and visceral fat","doc":70}
+{"metric":7055,"match":"Proxy","target":"Muscle mass","doc":67,"ref":"https://academic.oup.com/biomedgerontology/article/80/5/glae297/7930267"}
+{"metric":7056,"match":"Proxy","target":"Body fat","doc":70}
+{"metric":7057,"match":"Measurement variant","target":"Body fat percentage","doc":70}
+{"metric":7058,"match":"Measurement variant","target":"Calf circumference","doc":79,"ref":"https://helda.helsinki.fi/server/api/core/bitstreams/5e1c21ff-7814-4cae-af92-921a1ff507f5/content"}
+{"metric":7059,"match":"Measurement variant","target":"Handgrip strength","doc":67,"ref":"https://academic.oup.com/biomedgerontology/article/80/5/glae297/7930267"}
+{"metric":7060,"match":"Measurement variant","target":"Handgrip strength and muscle mass","doc":67,"ref":"https://academic.oup.com/biomedgerontology/article/80/5/glae297/7930267"}
+{"metric":7061,"match":"Measurement variant","target":"One-repetition maximum","doc":14,"ref":"https://www.ovid.com/jnls/nsca-jscr/fulltext/10.1519/jsc.0000000000003230~resistance-training-for-older-adults-position-statement-from"}
+{"metric":7062,"match":"Measurement variant","target":"VO₂peak","doc":17,"ref":"https://helda.helsinki.fi/server/api/core/bitstreams/f3bc2de6-d05d-4e01-bd4b-c4aaf859293f/content"}
+{"metric":7065,"match":"Measurement variant","target":"DNA methylation","doc":67,"ref":"https://academic.oup.com/biomedgerontology/article/80/5/glae297/7930267"}
+{"metric":7066,"match":"Measurement variant","target":"Sleep regularity","doc":40,"ref":"https://pubmed.ncbi.nlm.nih.gov/37684151/"}
+{"metric":7067,"match":"Measurement variant","target":"Resting heart rate","doc":70}

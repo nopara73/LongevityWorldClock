@@ -1,0 +1,711 @@
+"""Harmonize the examination measures in clinical units before looking at deaths.
+
+Numbers are the stable dictionary identifiers in evidence/quantification.jsonl.
+Source files use three distinct eras of field naming and missing-value coding.
+"""
+
+from __future__ import annotations
+
+import numpy as np
+import pandas as pd
+
+from .catalogue import replay
+from .files import RESULTS, write_json
+from .inputs import FI_BOUNDS
+from .legacy import historical
+from .sleep import sleep
+from .source import CACHE, WAVES, harmonized_raw
+
+DESIGN = ["wave", "age", "sex", "stratum", "psu", "weight", "months", "dead"]
+
+# Protocol distinctions and harmonized units that differ from the source labels.
+RENAME = {
+    17: "Active heart-rate recovery at ~50 s",
+    6656: "Active heart-rate recovery at ~110 s",
+    36: "Impedance-based FFMI",
+    71: "Wrist-estimated sleep duration",
+    72: "Reported sleep latency",
+    156: "Right-ear threshold at 1 kHz",
+    231: "Impedance-based fat-free mass",
+    232: "Impedance-based fat mass",
+    234: "Impedance-based body fat",
+    2655: "Calculated remnant cholesterol",
+    6635: "Impedance-based fat mass index",
+    6615: "Fixed 17-item FI-Lab",
+    6702: "Cunningham basal metabolic rate (impedance)",
+    7057: "Impedance fat to fat-free mass ratio",
+    892: "Symbol-digit accuracy (32 items)",
+    64: "Usual 20-foot walk speed",
+    953: "First plasma glucose",
+    1125: "C-reactive protein",
+    687: "Oscillometric pulse",
+    1100: "Serum progesterone",
+    999: "Plasma fibrinogen",
+    6537: "Timed 20-foot walk speed",
+}
+UNITS = {
+    10: "°C",
+    36: "kg/m²",
+    71: "min",
+    72: "min",
+    73: "min",
+    81: "L",
+    82: "L",
+    83: "ratio",
+    84: "L/min",
+    93: "mg/dL",
+    94: "mg/dL",
+    95: "mg/dL",
+    96: "mg/dL",
+    97: "mg/dL",
+    98: "mg/dL",
+    115: "mg/dL",
+    119: "U/L",
+    120: "U/L",
+    121: "U/L",
+    125: "U/L",
+    127: "µg/dL",
+    128: "µg/dL",
+    130: "nmol/L",
+    131: "pg/mL",
+    132: "nmol/L",
+    133: "mmol/L",
+    135: "NHANES I scale",
+    136: "mIU/L",
+    137: "ng/dL",
+    138: "ng/dL",
+    139: "pg/mL",
+    143: "per day",
+    165: "ms",
+    526: "m²",
+    848: "IU/L",
+    892: "correct / 32",
+    951: "µIU/mL",
+    960: "µmol/L",
+    961: "µIU/mL",
+    967: "10³/µL",
+    971: "10³/µL",
+    972: "10³/µL",
+    973: "10³/µL",
+    974: "10³/µL",
+    999: "g/L",
+    1049: "per 100 WBCs",
+    1055: "%",
+    1056: "%",
+    1100: "ng/dL",
+    1111: "µg/dL",
+    1112: "ng/dL",
+    1113: "pg/mL",
+    1125: "mg/L",
+    1222: "mg/dL",
+    1229: "mg/dL",
+    1230: "mg/dL",
+    1239: "mg/L",
+    1275: "mg/L",
+    1276: "mg/g",
+    1594: "L/s",
+    2655: "mg/dL",
+    2719: "mg/dL",
+    6480: "min",
+    6481: "min",
+    6615: "fraction",
+    6635: "kg/m²",
+    6636: "%",
+    6641: "kg/kg",
+    7052: "cm/√kg",
+}
+
+
+def frailty(read):
+    terms = []
+    for k, (lower, upper) in FI_BOUNDS.items():
+        v = read(k)
+        terms.append((~v.between(lower, upper)).astype(float).where(v.notna()))
+    return pd.concat(terms, axis=1).mean(axis=1, skipna=False)
+
+
+def fat_free_mass(kg, cm, resistance, male):
+    """NHANES III Valhalla signal at 50 kHz, transformed to the RJL scale."""
+    r = (2.5 + 0.98 * resistance).where(male, 9.6 + 0.96 * resistance)
+    lean = (-10.678 + 0.262 * kg + 0.652 * cm**2 / r + 0.015 * r).where(
+        male, -9.529 + 0.168 * kg + 0.696 * cm**2 / r + 0.016 * r
+    )
+    return lean.where((lean > 0) & (lean < kg))
+
+
+def average_bp(a, b, c):
+    d = pd.concat([a, b, c], axis=1)
+    # Drop zero diastolics in mixed sets. Require two actual positive readings.
+    valid = d.where(d.gt(0))
+    return valid.mean(axis=1).where(valid.count(axis=1) >= 2)
+
+
+def ecg(put, rate, qrs, qt):
+    put(545, qt / np.sqrt(60 / rate))
+    put(558, rate)
+    put(690, qrs)
+    put(691, qt)
+    put(718, 60000 / rate)
+
+
+def common(d, put, get, ht, wt, fvc1, fvc, fev6, fast_hours, tg, glucose, insulin, urine_creat):
+    """Functions shared by III and the continuous surveys. No age parameter."""
+    height_m = ht / 100
+    waist, hip = get(20), get(21)
+    male = d.sex.eq(1)
+    bmi = wt / height_m**2
+    put(19, wt)
+    put(27, bmi)
+    put(31, waist / ht)
+    put(32, waist / hip)
+    put(526, np.sqrt(wt * ht / 3600))
+    put(6628, get(28) - np.pi * get(474) / 10)
+    put(6636, 64 - 20 * ht / waist + 12 * (1 - male.astype(float)))
+    put(6637, 364.2 - 365.5 * np.sqrt(1 - (waist / (np.pi * ht)) ** 2))
+    put(6638, (waist / 100) / (bmi ** (2 / 3) * np.sqrt(height_m)))
+    put(6639, (waist / 100) / (0.109 * np.sqrt(wt / height_m)))
+    put(6641, get(53) / wt)
+    put(7048, waist / get(29))
+    put(7052, waist / np.sqrt(wt))
+    put(81, fvc1 / 1e3)
+    put(82, fvc / 1e3)
+    put(83, (fvc1 / fvc).where((fvc1 <= fvc) & (fvc1 > 0)))
+    put(6629, (fvc1 / fev6).where((fvc1 <= fev6) & (fvc1 > 0)))
+    put(118, 100 * get(1239) / urine_creat)
+    put(1055, get(107) * get(1033) / 10000)
+    put(6610, 100 * (get(120) / 40) / get(107))
+    put(6615, frailty(get))
+    put(953, glucose)
+    put(961, insulin)
+    fasting = fast_hours.between(8.5, 24, inclusive="left")
+    glucose, insulin, tg = [x.where(fasting) for x in (glucose, insulin, tg)]
+    put(85, glucose)
+    put(951, insulin)
+    put(6603, glucose * insulin / 405)
+    put(6645, 1 / (np.log10(glucose) + np.log10(insulin)))
+    put(97, tg)
+    put(6626, np.log(tg * glucose / 2))
+    tc, hdl = get(95), get(94)
+    non_hdl = tc - hdl
+    put(96, non_hdl)
+    put(1226, tc / hdl)
+    # Friedewald remnant and estimated VLDL are the same calculation on this domain.
+    vldl = (tg / 5).where(tg.lt(400))
+    put(93, (non_hdl - vldl).where(non_hdl > vldl))
+    put(2719, vldl)
+    put(2655, vldl.where(get(93).notna()))
+    sampson = tc / 0.948 - hdl / 0.971 - (tg / 8.56 + tg * non_hdl / 2140 - tg**2 / 16100) - 9.44
+    put(1230, sampson.where(tg.lt(800) & sampson.gt(0)))
+    base = (waist / (39.68 + 1.88 * bmi) * 1.31 / 1.03).where(
+        male, waist / (36.58 + 1.89 * bmi) * 1.52 / 0.81
+    )
+    put(6640, base * (0.01129 * tg) / (0.02586 * hdl))
+
+
+def legacy_iii(d, put, get):
+    def col(k):
+        s = d[k]
+        # SAS blank-but-applicable codes use the full input field width.
+        return s.where(s < III_MISSING[k])
+
+    for i, name in III_FIELDS.items():
+        put(i, col(name))
+    put(7, average_bp(*(col("PEP6" + t + "1") for t in "GHI")))
+    put(8, average_bp(*(col("PEP6" + t + "3") for t in "GHI")))
+    put(1125, col("CRP") * 10)
+    put(999, col("FBP") / 100)
+    put(109, -0.184 + 0.96 * col("CEP"))
+    for idx, field, phase in [
+        (98, "ABP", 1),
+        (1222, "AAP", 1),
+        (125, "GGPSI", 2),
+        (1235, "TRP", 2),
+        (960, "HOPSI", 2),
+    ]:
+        put(idx, col(field).where(d.SDPPHASE.eq(phase)))
+    put(165, d.CNPMENRT.where(d.CNPMENRT.between(1, 5000)))
+    trial = d[[f"CNPCORR{i}" for i in range(1, 5)]]
+    put(892, trial.where(trial.ge(0) & trial.le(8)).sum(axis=1, min_count=4))
+    for idx, field in [(159, "PC"), (1801, "LA")]:
+        sites = d.filter(regex=rf"^DEP[UL][MB]{field}\d+$")
+        put(idx, sites.where(sites.lt(99) & sites.ge(0)).mean(axis=1))
+    ecg(put, col("ECPRATE"), col("ECPQRS"), col("ECPQT"))
+    ht = col("BMPHT").where(d.BMPHTFLG.isin([0, 2]))
+    wt = col("BMPWT").where(d.BMPWTFLG.eq(0))
+    lean = fat_free_mass(wt, ht, d.PEP12A1.where(d.PEP12A1.between(100, 2000)), d.sex.eq(1))
+    fat = wt - lean
+    for idx, v in {
+        36: lean / (ht / 100) ** 2,
+        231: lean,
+        232: fat,
+        234: 100 * fat / wt,
+        6635: fat / (ht / 100) ** 2,
+        6702: 500 + 22 * lean,
+        7057: fat / lean,
+    }.items():
+        put(idx, v)
+
+    def spiro(k):
+        return col(k).where(d.SPPRELIA.eq(1))
+
+    put(84, 0.06 * spiro("SPPPEAK"))
+    put(1594, spiro("SPPMMEF") / 1000)
+    common(
+        d,
+        put,
+        get,
+        ht,
+        wt,
+        spiro("SPPFEV1"),
+        spiro("SPPFVC"),
+        spiro("SPPFEV6"),
+        col("PHPFAST"),
+        col("TGP"),
+        col("G1P"),
+        col("I1P"),
+        col("URP"),
+    )
+
+
+III_FIELDS = {
+    9: "PEP6DR",
+    20: "BMPWAIST",
+    21: "BMPBUTTO",
+    28: "BMPARMC",
+    29: "BMPTHICI",
+    87: "GHP",
+    94: "HDP",
+    95: "TCP",
+    100: "HGP",
+    101: "HTP",
+    102: "RCPSI",
+    103: "MVPSI",
+    104: "MCPSI",
+    105: "MHP",
+    106: "RWP",
+    107: "PLPSI",
+    108: "WCPSI",
+    110: "BUP",
+    111: "NAPSI",
+    112: "SKPSI",
+    113: "CLPSI",
+    114: "C3PSI",
+    115: "SCP",
+    119: "ATPSI",
+    120: "ASPSI",
+    121: "APPSI",
+    122: "TBP",
+    123: "AMP",
+    124: "TPP",
+    126: "FRP",
+    127: "FEP",
+    128: "TIP",
+    129: "PXP",
+    130: "VDPSI",
+    131: "VBP",
+    132: "FOPSI",
+    136: "THP",
+    438: "BMPSUB",
+    447: "BMPSUP",
+    474: "BMPTRI",
+    528: "PEP6G1",
+    529: "PEP6H1",
+    848: "FHPSI",
+    850: "PSP",
+    864: "UAP",
+    958: "SGP",
+    965: "LDPSI",
+    972: "LMP",
+    994: "EOP",
+    1022: "LMPPCNT",
+    1033: "PVPSI",
+    1040: "MOPDIF",
+    1056: "DWP",
+    1098: "LHPSI",
+    1111: "T4P",
+    1239: "UBP",
+}
+III_MISSING = {
+    n: code
+    for code, names in {
+        88: "EOP BOP MOPDIF C3PSI",
+        888: "GRPDIF FEP TCP HDP AAP ABP SGP BUP ASPSI ATPSI AMP PEP6DR ECPRATE ECPQT ECPQRS PEP6G1 PEP6H1 PEP6I1 PEP6G3 PEP6H3 PEP6I3",
+        5555: "BMPTRI BMPSUB BMPSUP",  # Too thick for the caliper
+        8888: "RCPSI MOP TIP PXP FRP TGP FBP SKPSI SCP PSP UAP TBP CEP TRP GGPSI LDPSI APPSI TPP GHP LHPSI BMPARMC SPPFEV1 HOPSI VDPSI T4P",
+        88888: "PHPFAST WCPSI LMPPCNT LMP HGP HTP MVPSI MCPSI MHP RWP PLPSI PVPSI DWP FOPSI CRP NAPSI CLPSI G1P URP FHPSI BMPHT BMPWAIST BMPBUTTO BMPTHICI SPPPEAK SPPFEV6 SPPFVC SPPMMEF",
+        888888: "VBP I1P UBP BMPWT THP",
+    }.items()
+    for n in names.split()
+}
+
+
+# First available named field per cycle. Different units are harmonized below.
+DIRECT = {
+    9: "BPXPLS",
+    20: "BMXWAIST",
+    21: "BMXHIP",
+    28: "BMXARMC",
+    29: "BMXTHICR",
+    30: "BMXCALF",
+    87: "LBXGH",
+    94: "LBDHDD LBXHDD LBDHDL",
+    95: "LBXTC",
+    98: "LBXAPB",
+    100: "LBXHGB",
+    101: "LBXHCT",
+    102: "LBXRBCSI",
+    103: "LBXMCVSI",
+    104: "LBXMCHSI",
+    105: "LBXMC",
+    106: "LBXRDW",
+    107: "LBXPLTSI",
+    108: "LBXWBCSI",
+    110: "LBXSBU",
+    111: "LBXSNASI",
+    112: "LBXSKSI",
+    113: "LBXSCLSI",
+    114: "LBXSC3SI",
+    115: "LBXSCA",
+    117: "SSCYST",
+    119: "LBXSATSI",
+    120: "LBXSASSI",
+    121: "LBXSAPSI LBDSAPSI",
+    122: "LBXSTB LBDSTB",
+    123: "LBXSAL",
+    124: "LBXSTP",
+    125: "LBXSGTSI",
+    126: "LBXFER LBDFER",
+    127: "LBXIRN LBXSIR",
+    128: "LBXTIB LBDTIB",
+    129: "LBDPCT LBXPCT",
+    130: "LBXVIDMS LBDVIDMS",
+    131: "LBXB12",
+    132: "LBDFOTSI LBDFOLSI LBXFOLSI",
+    136: "LBXTSH1 LBXTSH",
+    137: "LBXT4F",
+    138: "LBXTST",
+    139: "LBXEST SSTEST",
+    142: "SSUSG",
+    438: "BMXSUB",
+    474: "BMXTRI",
+    506: "LBXP1",
+    528: "BPXSY1",
+    529: "BPXSY2",
+    792: "LBXSCK",
+    848: "SSTFSH LBXFSH",
+    850: "LBXSPH LBDSPH",
+    864: "LBXSUA",
+    958: "LBXSGL",
+    960: "LBXHCY LBDHCY",
+    965: "LBXSLDSI LBDSLDSI",
+    967: "LBDBANO",
+    971: "LBDEONO",
+    972: "LBDLYMNO",
+    973: "LBDMONO",
+    974: "LBDNENO",
+    994: "LBXEOPCT",
+    1022: "LBXLYPCT",
+    1033: "LBXMPSI",
+    1040: "LBXMOPCT",
+    1049: "LBXNRBC",
+    1098: "SSTLUH LBXLH",
+    1099: "LBXPT21",
+    1100: "SSTPG4",
+    1104: "LBXSHBG SSTSHBG",
+    1111: "LBXTT4 LBXT4",
+    1112: "LBXTT3",
+    1113: "LBXT3F",
+    1215: "LBXATG",
+    1216: "LBXTPO",
+    1229: "LBDLDLM",
+    1235: "LBXSTR LBDSTR",
+    1239: "URXUMA",
+    1275: "URXUMA2",
+    1587: "URXVOL1",
+}
+
+
+def continuous(d, put, get):
+    wave = d.wave.iloc[0]
+    empty = pd.Series(np.nan, index=d.index)
+
+    def field(options):
+        return next((d[k] for k in options.split() if k in d), empty)
+
+    for i, fields in DIRECT.items():
+        put(i, field(fields))
+    put(7, average_bp(*(field(f"BPXSY{k}") for k in (1, 2, 3))))
+    put(8, average_bp(*(field(f"BPXDI{k}") for k in (1, 2, 3))))
+    if "BPXOPLS1" in d:
+        put(687, average_bp(d.BPXOPLS1, d.BPXOPLS2, d.BPXOPLS3))
+    # US creatinine assays changed calibration in several cycles.
+    v = field("LBXSCR LBDSCR")
+    if wave == "A":
+        v = 1.013 * v + 0.147
+    if wave == "D":
+        v = 0.978 * v - 0.016
+    put(109, v)
+    put(1125, 10 * d.LBXCRP if "LBXCRP" in d else field("LBXHSCRP"))
+    put(999, field("LBXFB") / 100)
+    put(
+        1588,
+        pd.concat([field("URXVOL" + str(k)) for k in [1, 2, 3]], axis=1).sum(axis=1, min_count=1),
+    )
+    put(1276, 100 * get(1275) / field("URXUCR2"))
+    if "CVDS2TIM" in d:
+        # The submaximal test reports HR during active recovery. These are proxies.
+        complete = d.CVDS2TIM.eq(3) & d.CVDR1TIM.eq(1)
+        put(17, (d.CVDS2HR - d.CVDR1HR).where(complete))
+        put(6656, (d.CVDS2HR - d.CVDR2HR).where(complete & d.CVDR2TIM.eq(1)))
+    if "MGXH1T1" in d:
+        trials = d.filter(regex=r"^MGXH[12]T[123]$")
+        flags = d[[k + "E" for k in trials]].set_axis(trials.columns, axis=1)
+        put(53, trials.where(flags.eq(1)).max(axis=1))
+    if "MSXWTIME" in d:
+        put(64, 6.096 / d.MSXWTIME.where(d.MSXWTIME.between(0.5, 300)))
+    if wave in "GH":
+        for k, v in sleep().reindex(d.index).items():
+            put(k, v)
+    if "SLD020M" in d:
+        put(72, d.SLD020M.where(d.SLD020M.between(0, 60)))
+    if "BHD050" in d:
+        put(143, d.BHD050.where(d.BHD050.between(0, 106)) / 7)
+    if "AUXU1K1R" in d:
+        cols = [
+            field(name).where(field(name).between(-10, 130))
+            for name in ["AUXU1K1R", "AUXU500R", "AUXU2KR", "AUXU4KR"]
+        ]
+        put(156, cols[0])
+        put(6623, pd.concat(cols, axis=1).mean(axis=1, skipna=False))
+    if "VIDRVA" in d:
+        initial = d.VIDRVA.where(d.VIDRVA.between(20, 200))
+        final = initial.where(
+            initial.lt(30), d.VIDROVA.where(initial.ge(30) & d.VIDROVA.between(20, 200))
+        )
+        put(1770, np.log10(initial / 20))
+        put(1768, np.log10(final / 20))
+    if "CSXCHOOD" in d:
+        keys = "CSXCHOOD CSXSBOD CSXSMKOD CSXLEAOD CSXSOAOD CSXGRAOD CSXONOD CSXNGSOD".split()
+        obs = d[keys]
+        put(
+            1794,
+            obs.eq([2, 1, 3, 3, 1, 2, 3, 4], axis=1)
+            .astype(float)
+            .where(obs.notna())
+            .sum(axis=1, min_count=8),
+        )
+    for i, s in [(159, "PC"), (1801, "LA")]:
+        # Restrict the partial and full-mouth exams to comparable facial sites.
+        vals = d.filter(regex=rf"^OH[DX]\d\d{s}[MS]$")
+        if not vals.empty:
+            put(i, vals.where(vals.lt(99) & vals.ge(0)).mean(axis=1))
+    if "OHX02CSC" in d:
+        matrix = d[[f"OHX{j:02}CSC" for j in range(2, 32) if j not in (16, 17)]]
+        put(
+            6508,
+            matrix.apply(lambda s: s.str.contains("[0-4]", na=False))
+            .sum(axis=1)
+            .where(d.OHDDESTS.eq(1)),
+        )
+    t = get(138) * 1e-8 / 288.42
+    shbg = get(1104) * 1e-9
+    n = 1 + 36000 * get(123) * 10 / 66500
+    b = n + 1e9 * (shbg - t)
+    put(6888, 2e12 * t / (b + np.sqrt(b * b + 4 * n * 1e9 * t)))
+    a = field("SPXNQFV1").isin(["A", "B"])
+    b = field("SPXNQFVC").isin(["A", "B"])
+    put(84, 0.06 * field("SPXNPEF").where(a & b))
+    put(1594, 0.001 * field("SPXNF257").where(a & b))
+    minutes = field("PHAFSTMN")
+    hours = field("PHAFSTHR").where(minutes.between(0, 59)) + minutes / 60
+    common(
+        d,
+        put,
+        get,
+        d.BMXHT,
+        d.BMXWT,
+        field("SPXNFEV1").where(a),
+        field("SPXNFVC").where(b),
+        field("SPXNFEV6").where(b),
+        hours,
+        field("LBXTR"),
+        field("LBXGLU"),
+        field("LBXIN"),
+        field("URXUCR"),
+    )
+
+
+FAST = {85, 951, 953, 961, 6603, 6645}
+TRIG = {93, 97, 1229, 1230, 2655, 2719, 6626, 6640}
+THYROID = {136, 137, 1111, 1112, 1113, 1215, 1216}
+SEX_STEROIDS = {139, 848, 1098, 1100, 1104}
+
+
+def design_weight(d, wave, k):
+    if wave == "III":
+        if k in (FAST | TRIG) - {953, 961}:
+            return d.WTPFSD6
+        if k in (98, 1222):
+            return d.WTPFEX1
+        if k in (125, 1235, 960):
+            return d.WTPFEX2
+    if wave == "I-1971":
+        return d.SWDP4 if k in (558, 718) else d.SWSP2
+    if wave not in "ABCDEFGHIJ" or len(wave) != 1:
+        return d.weight
+    period = "4YR" if wave in "AB" else "2YR"
+    if k in FAST | TRIG or k == 98:
+        suffix = "10AM" if k in FAST else "13AM"
+        name = (
+            "LAB" + suffix
+            if wave == "A"
+            else "L" + suffix
+            if wave in "BC"
+            else "GLU"
+            if k in FAST
+            else "TRIGLY"
+        )
+        return d[name + "_WTSAF" + period]
+    if k in (156, 6623) and wave in "ABC":
+        return d[("AUX1" if wave == "A" else "AUX") + "_WTSAU" + period]
+    if k in THYROID | {6615}:
+        if wave in "AB":
+            return d[("LAB18T4" if wave == "A" else "L40T4") + "_WTSTH" + period]
+        if "THYROD_WTSA2YR" in d:
+            return d.THYROD_WTSA2YR
+    if k == 117:
+        return d["SSCARD_WTSSCB4Y" if wave in "AB" else "SSCARD_WTSSCB2Y"]
+    if k == 142:
+        return d.SSUSG_WTSSUG2Y
+    if k in SEX_STEROIDS and wave == "J":
+        return d.SSTST_WTSSTS2Y
+    if k == 132 and wave == "J":
+        return d.FOLFMS_WTFOL2YR
+    return d.weight
+
+
+def measure(d, eligible):
+    wave = d.wave.iloc[0]
+    data = {}
+    empty = pd.Series(np.nan, index=d.index)
+
+    def put(k, x):
+        if not x.index.equals(d.index):
+            raise ValueError(f"Misaligned metric {k} in {wave}")
+        if k in data:
+            raise ValueError(f"Metric {k} created twice")
+        value = x.astype(float, copy=False)
+        data[k] = value.where(np.isfinite(value))
+
+    def get(k):
+        return data.get(k, empty)
+
+    if wave == "I-1971":
+        put(10, d.temp)
+        put(133, d.magnesium)
+        put(135, d.esr)
+        put(558, d.rate)
+        put(718, 60000 / d.rate)
+    elif wave == "II-1976":
+        ecg(
+            put,
+            d.ECPRATE.where(d.ECPRATE.between(20, 250)),
+            d.ECPQRS.where(d.ECPQRS.between(20, 300)),
+            d.ECPQT.where(d.ECPQT.between(100, 790)),
+        )
+    elif wave == "III":
+        legacy_iii(d, put, get)
+    else:
+        continuous(d, put, get)
+    finite = {k: x for k, x in data.items() if k in eligible and x.notna().any()}
+    wts = {k: design_weight(d, wave, k) for k in finite}
+    wt = pd.DataFrame(wts, index=d.index)
+    x = pd.DataFrame(finite, index=d.index).where(wt.gt(0))
+    w = wt.where(x.notna())
+    frame = d[DESIGN].copy()
+    # Use age in completed years at the baseline exam when CDC publishes it.
+    # RIDAGEYR alone is the public adult age field in 2011 and later.
+    frame["interview_age"] = d.age
+    for key in ("MXPAXTMR", "RIDAGEEX"):
+        if key in d:
+            frame["age"] = (d[key] // 12).where(d[key].between(240, 1100), d.age)
+    frame["group"] = wave + "-" + frame.stratum.astype(int).astype(str)
+    frame["uid"] = wave + "-" + frame.index.astype(int).astype(str)
+    if wave == "III":
+        for ph in (1, 2):
+            frame[f"design{ph}"] = d["SDPSTRA" + str(ph)]
+            frame[f"unit{ph}"] = d["SDPPSU" + str(ph)]
+    for f in (x, w, frame):
+        f.index = pd.Index(frame.uid.values, name="record")
+    audit = {}
+    if wave == "III":
+        audit["beyond_caliper"] = {
+            name: int(d[name].eq(5555).sum()) for name in ("BMPTRI", "BMPSUB", "BMPSUP")
+        }
+    audit["age_corrected"] = int(frame.age.ne(frame.interview_age).sum())
+    if wave in ("G", "H"):
+        all_grip = d.filter(regex=r"^MGXH[12]T[123]$").max(axis=1)
+        audit["grip_available"] = int(all_grip.count())
+        audit["grip_removed"] = int((all_grip.notna() & get(53).isna()).sum())
+        audit["grip_changed"] = int((all_grip > get(53)).sum())
+    if wave in ("E", "F", "G", "III"):
+        any1 = (d.SPPFEV1 < 8888) if wave == "III" else d.SPXNFEV1.notna()
+        audit["fev1_available"] = int(any1.sum())
+        audit["fev1_removed"] = int((any1 & get(81).isna()).sum())
+    adult = frame.age.between(20, 79)
+    return frame[adult], x[adult], w[adult], audit
+
+
+def load():
+    people = pd.read_parquet(CACHE / "people.parquet")
+    X = pd.read_parquet(CACHE / "values.parquet")
+    W = pd.read_parquet(CACHE / "weights.parquet")
+    for t in (X, W):
+        if not t.index.equals(people.index):
+            raise ValueError("Index mismatch")
+        t.columns = t.columns.astype(int)
+    if not X.notna().equals(W.gt(0)) or people.index.has_duplicates:
+        raise ValueError("Measured values and weights do not pair")
+    return people, X, W
+
+
+def prepare(refresh=True):
+    _, stages, _ = replay()
+    frames = []
+    for wave in WAVES:
+        frames.append(measure(harmonized_raw(wave, refresh), stages[-1]))
+        print("Measured", wave, len(frames[-1][1].columns), flush=True)
+    frames.extend(measure(d, stages[-1]) for d in historical())
+    for i, name in enumerate(("people", "values", "weights")):
+        out = pd.concat([t[i] for t in frames], axis=0)
+        if i:
+            out = out.reindex(sorted(out.columns), axis=1).dropna(axis=1, how="all")
+            out.columns = out.columns.astype(str)
+        out.to_parquet(CACHE / f"{name}.parquet")
+    people, X, W = load()
+    if (people.months.dropna() < 0).any() or not np.isfinite(X.fillna(0)).all().all():
+        raise ValueError("Invalid follow-up or biomarker")
+    counts = []
+    for wave, g in people.groupby("wave", sort=False):
+        for sex, z in g.groupby("sex"):
+            counts.append(
+                dict(
+                    wave=wave,
+                    sex=int(sex),
+                    examined=len(z),
+                    linked=int(z.dead.count()),
+                    deaths=int(z.dead.sum()),
+                )
+            )
+    write_json(
+        RESULTS / "coverage.json",
+        dict(waves=counts, quality={t[0].wave.iloc[0]: t[3] for t in frames if t[3]}),
+    )
+    print(len(people), "examined,", X.shape[1], "metrics with readings")
+
+
+if __name__ == "__main__":
+    from .files import fetch
+
+    fetch(offline=True)
+    prepare()

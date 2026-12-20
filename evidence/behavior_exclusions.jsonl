@@ -1,0 +1,152 @@
+{"metric":38,"criterion":"Activity behavior","reason":"Counts everyday activity or time spent at a selected exercise intensity."}
+{"metric":67,"criterion":"Activity behavior","reason":"Counts everyday activity or time spent at a selected exercise intensity."}
+{"metric":68,"criterion":"Activity behavior","reason":"Counts everyday activity or time spent at a selected exercise intensity."}
+{"metric":69,"criterion":"Activity behavior","reason":"Counts everyday activity or time spent at a selected exercise intensity."}
+{"metric":70,"criterion":"Activity behavior","reason":"Counts everyday activity or time spent at a selected exercise intensity."}
+{"metric":818,"criterion":"Exposure marker","reason":"This measures an environmental exposure rather than a participant’s resulting health or physical capacity."}
+{"metric":819,"criterion":"Exposure marker","reason":"This measures an environmental exposure rather than a participant’s resulting health or physical capacity."}
+{"metric":1419,"criterion":"Intake proxy","reason":"Measures urinary sodium or potassium, including collection-specific variants."}
+{"metric":1420,"criterion":"Intake proxy","reason":"Measures urinary sodium or potassium, including collection-specific variants."}
+{"metric":1421,"criterion":"Intake proxy","reason":"Measures urinary sodium or potassium, including collection-specific variants."}
+{"metric":1422,"criterion":"Intake proxy","reason":"Measures urinary sodium or potassium, including collection-specific variants."}
+{"metric":1423,"criterion":"Intake proxy","reason":"Measures urinary sodium or potassium, including collection-specific variants."}
+{"metric":1436,"criterion":"Intake proxy","reason":"Measures urinary sodium or potassium, including collection-specific variants."}
+{"metric":1437,"criterion":"Intake proxy","reason":"Measures urinary sodium or potassium, including collection-specific variants."}
+{"metric":1438,"criterion":"Intake proxy","reason":"Measures urinary sodium or potassium, including collection-specific variants."}
+{"metric":1439,"criterion":"Intake proxy","reason":"Measures urinary sodium or potassium, including collection-specific variants."}
+{"metric":1440,"criterion":"Intake proxy","reason":"Measures urinary sodium or potassium, including collection-specific variants."}
+{"metric":1457,"criterion":"Intake proxy","reason":"Measures urinary sodium or potassium, including collection-specific variants."}
+{"metric":1458,"criterion":"Intake proxy","reason":"Measures urinary sodium or potassium, including collection-specific variants."}
+{"metric":1459,"criterion":"Intake proxy","reason":"Measures urinary sodium or potassium, including collection-specific variants."}
+{"metric":1488,"criterion":"Intake proxy","reason":"Measures urinary sodium or potassium, including collection-specific variants."}
+{"metric":1512,"criterion":"Lead exposure","reason":"Measures the amount of lead circulating in blood."}
+{"metric":1517,"criterion":"Nicotine exposure","reason":"Assays nicotine, its metabolites or total nicotine equivalents as markers of exposure."}
+{"metric":1529,"criterion":"Smoke exposure proxy","reason":"Used in the source guideline to monitor recent smoking and smoking cessation."}
+{"metric":1534,"criterion":"Exposure marker","reason":"This measures an environmental exposure rather than a participant’s resulting health or physical capacity."}
+{"metric":1539,"criterion":"Exposure marker","reason":"This measures an environmental exposure rather than a participant’s resulting health or physical capacity."}
+{"metric":1612,"criterion":"Exposure marker","reason":"Carboxyhemoglobin is used here as a marker of carbon monoxide exposure."}
+{"metric":1628,"criterion":"Treatment dose","reason":"This is the delivery rate of a treatment."}
+{"metric":1678,"criterion":"Treatment strength","reason":"Measures the optical correction of the contact lens in dioptres."}
+{"metric":1876,"criterion":"Activity behavior","reason":"The outcome records what a person normally does. A standardized performance test can still qualify."}
+{"metric":1881,"criterion":"Activity behavior","reason":"Counts everyday activity or time spent at a selected exercise intensity."}
+{"metric":2097,"criterion":"Exposure marker","reason":"This measures an environmental exposure rather than a participant’s resulting health or physical capacity."}
+{"metric":2125,"criterion":"Exposure marker","reason":"This measures an environmental exposure rather than a participant’s resulting health or physical capacity."}
+{"metric":2145,"criterion":"Exposure marker","reason":"This measures an environmental exposure rather than a participant’s resulting health or physical capacity."}
+{"metric":2168,"criterion":"Nicotine exposure","reason":"Assays nicotine, its metabolites or total nicotine equivalents as markers of exposure."}
+{"metric":2223,"criterion":"Nicotine exposure","reason":"Assays nicotine, its metabolites or total nicotine equivalents as markers of exposure."}
+{"metric":2224,"criterion":"Nicotine exposure","reason":"Assays nicotine, its metabolites or total nicotine equivalents as markers of exposure."}
+{"metric":2225,"criterion":"Exposure marker","reason":"This measures an environmental exposure rather than a participant’s resulting health or physical capacity."}
+{"metric":2229,"criterion":"Exposure marker","reason":"This measures an environmental exposure rather than a participant’s resulting health or physical capacity."}
+{"metric":2230,"criterion":"Exposure marker","reason":"This measures an environmental exposure rather than a participant’s resulting health or physical capacity."}
+{"metric":2231,"criterion":"Exposure marker","reason":"This measures an environmental exposure rather than a participant’s resulting health or physical capacity."}
+{"metric":2291,"criterion":"Nicotine exposure","reason":"Assays nicotine, its metabolites or total nicotine equivalents as markers of exposure."}
+{"metric":2455,"criterion":"Nicotine exposure","reason":"Assays nicotine, its metabolites or total nicotine equivalents as markers of exposure."}
+{"metric":2456,"criterion":"Nicotine exposure","reason":"Assays nicotine, its metabolites or total nicotine equivalents as markers of exposure."}
+{"metric":2457,"criterion":"Nicotine exposure","reason":"Assays nicotine, its metabolites or total nicotine equivalents as markers of exposure."}
+{"metric":2458,"criterion":"Nicotine exposure","reason":"Assays nicotine, its metabolites or total nicotine equivalents as markers of exposure."}
+{"metric":2470,"criterion":"Exposure marker","reason":"This measures an environmental exposure rather than a participant’s resulting health or physical capacity."}
+{"metric":2475,"criterion":"Exposure marker","reason":"This measures an environmental exposure rather than a participant’s resulting health or physical capacity."}
+{"metric":6510,"criterion":"Treatment count","reason":"Counts permanent teeth with a filling and without current decay."}
+{"metric":6547,"criterion":"Activity-derived estimate","reason":"Estimates six-minute walking capacity from wearable measurements of everyday movement."}
+{"metric":6548,"criterion":"Everyday pace","reason":"Device estimate of the speed a person used on stairs in daily life."}
+{"metric":6549,"criterion":"Everyday pace","reason":"Device estimate of the speed a person used on stairs in daily life."}
+{"metric":6621,"criterion":"Alcohol consumption","reason":"Scores three questions about quantity or frequency of alcohol use."}
+{"metric":6624,"criterion":"Dietary intake","reason":"Measures protein consumed per kilogram of body weight."}
+{"metric":6668,"criterion":"Dietary behavior","reason":"Scores reported food and nutrient intake against dietary guidelines."}
+{"metric":6672,"criterion":"Activity behavior","reason":"Counts everyday activity or time spent at a selected exercise intensity."}
+{"metric":6673,"criterion":"Exercise dose","reason":"Expresses session intensity as a percentage of the person's measured physiological reserve."}
+{"metric":6675,"criterion":"Dietary behavior","reason":"Scores reported food and nutrient intake against dietary guidelines."}
+{"metric":6678,"criterion":"Sleep opportunity","reason":"Measures the time set aside for sleep."}
+{"metric":6691,"criterion":"Activity behavior","reason":"Counts everyday activity or time spent at a selected exercise intensity."}
+{"metric":6695,"criterion":"Exercise dose","reason":"Expresses session intensity as a percentage of the person's measured physiological reserve."}
+{"metric":6707,"criterion":"Mixed score","reason":"Includes diet, physical activity and nicotine exposure in the overall score."}
+{"metric":6833,"criterion":"Treatment use","reason":"This counts treatments or health services used, not their effects on health."}
+{"metric":6836,"criterion":"Exposure marker","reason":"This measures an environmental exposure rather than a participant’s resulting health or physical capacity."}
+{"metric":6838,"criterion":"Exposure marker","reason":"This measures an environmental exposure rather than a participant’s resulting health or physical capacity."}
+{"metric":6839,"criterion":"Exposure marker","reason":"This measures an environmental exposure rather than a participant’s resulting health or physical capacity."}
+{"metric":6840,"criterion":"Exposure marker","reason":"This measures an environmental exposure rather than a participant’s resulting health or physical capacity."}
+{"metric":6841,"criterion":"Exposure marker","reason":"This measures an environmental exposure rather than a participant’s resulting health or physical capacity."}
+{"metric":6842,"criterion":"Exposure marker","reason":"This measures an environmental exposure rather than a participant’s resulting health or physical capacity."}
+{"metric":6843,"criterion":"Exposure marker","reason":"This measures an environmental exposure rather than a participant’s resulting health or physical capacity."}
+{"metric":6873,"criterion":"Activity behavior","reason":"The outcome records what a person normally does. A standardized performance test can still qualify."}
+{"metric":6874,"criterion":"Activity behavior","reason":"The outcome records what a person normally does. A standardized performance test can still qualify."}
+{"metric":6901,"criterion":"Exposure marker","reason":"This measures an environmental exposure rather than a participant’s resulting health or physical capacity."}
+{"metric":6956,"criterion":"Exposure marker","reason":"This measures an environmental exposure rather than a participant’s resulting health or physical capacity."}
+{"metric":6959,"criterion":"Diet and consumption","reason":"Reports what the person consumes. Biomarker concentrations measured independently of intake are assessed separately."}
+{"metric":6961,"criterion":"Diet and consumption","reason":"Reports what the person consumes. Biomarker concentrations measured independently of intake are assessed separately."}
+{"metric":6962,"criterion":"Diet and consumption","reason":"Reports what the person consumes. Biomarker concentrations measured independently of intake are assessed separately."}
+{"metric":6963,"criterion":"Diet and consumption","reason":"Reports what the person consumes. Biomarker concentrations measured independently of intake are assessed separately."}
+{"metric":6964,"criterion":"Diet and consumption","reason":"Reports what the person consumes. Biomarker concentrations measured independently of intake are assessed separately."}
+{"metric":6967,"criterion":"Diet and consumption","reason":"Reports what the person consumes. Biomarker concentrations measured independently of intake are assessed separately."}
+{"metric":6968,"criterion":"Diet and consumption","reason":"Reports what the person consumes. Biomarker concentrations measured independently of intake are assessed separately."}
+{"metric":6969,"criterion":"Diet and consumption","reason":"Reports what the person consumes. Biomarker concentrations measured independently of intake are assessed separately."}
+{"metric":6970,"criterion":"Diet and consumption","reason":"Reports what the person consumes. Biomarker concentrations measured independently of intake are assessed separately."}
+{"metric":6973,"criterion":"Diet and consumption","reason":"Reports what the person consumes. Biomarker concentrations measured independently of intake are assessed separately."}
+{"metric":6974,"criterion":"Diet and consumption","reason":"Reports what the person consumes. Biomarker concentrations measured independently of intake are assessed separately."}
+{"metric":6975,"criterion":"Diet and consumption","reason":"Reports what the person consumes. Biomarker concentrations measured independently of intake are assessed separately."}
+{"metric":6976,"criterion":"Diet and consumption","reason":"Reports what the person consumes. Biomarker concentrations measured independently of intake are assessed separately."}
+{"metric":6977,"criterion":"Diet and consumption","reason":"Reports what the person consumes. Biomarker concentrations measured independently of intake are assessed separately."}
+{"metric":6978,"criterion":"Diet and consumption","reason":"Reports what the person consumes. Biomarker concentrations measured independently of intake are assessed separately."}
+{"metric":6979,"criterion":"Diet and consumption","reason":"Reports what the person consumes. Biomarker concentrations measured independently of intake are assessed separately."}
+{"metric":6980,"criterion":"Diet and consumption","reason":"Reports what the person consumes. Biomarker concentrations measured independently of intake are assessed separately."}
+{"metric":6981,"criterion":"Diet and consumption","reason":"Reports what the person consumes. Biomarker concentrations measured independently of intake are assessed separately."}
+{"metric":6982,"criterion":"Diet and consumption","reason":"Reports what the person consumes. Biomarker concentrations measured independently of intake are assessed separately."}
+{"metric":6983,"criterion":"Diet and consumption","reason":"Reports what the person consumes. Biomarker concentrations measured independently of intake are assessed separately."}
+{"metric":6984,"criterion":"Diet and consumption","reason":"Reports what the person consumes. Biomarker concentrations measured independently of intake are assessed separately."}
+{"metric":6985,"criterion":"Diet and consumption","reason":"Reports what the person consumes. Biomarker concentrations measured independently of intake are assessed separately."}
+{"metric":6986,"criterion":"Diet and consumption","reason":"Reports what the person consumes. Biomarker concentrations measured independently of intake are assessed separately."}
+{"metric":6987,"criterion":"Diet and consumption","reason":"Reports what the person consumes. Biomarker concentrations measured independently of intake are assessed separately."}
+{"metric":6988,"criterion":"Diet and consumption","reason":"Reports what the person consumes. Biomarker concentrations measured independently of intake are assessed separately."}
+{"metric":6989,"criterion":"Diet and consumption","reason":"Reports what the person consumes. Biomarker concentrations measured independently of intake are assessed separately."}
+{"metric":6990,"criterion":"Diet and consumption","reason":"Reports what the person consumes. Biomarker concentrations measured independently of intake are assessed separately."}
+{"metric":6991,"criterion":"Diet and consumption","reason":"Reports what the person consumes. Biomarker concentrations measured independently of intake are assessed separately."}
+{"metric":6992,"criterion":"Diet and consumption","reason":"Reports what the person consumes. Biomarker concentrations measured independently of intake are assessed separately."}
+{"metric":6993,"criterion":"Diet and consumption","reason":"Reports what the person consumes. Biomarker concentrations measured independently of intake are assessed separately."}
+{"metric":6997,"criterion":"Diet and consumption","reason":"Reports what the person consumes. Biomarker concentrations measured independently of intake are assessed separately."}
+{"metric":6998,"criterion":"Diet and consumption","reason":"Reports what the person consumes. Biomarker concentrations measured independently of intake are assessed separately."}
+{"metric":6999,"criterion":"Diet and consumption","reason":"Reports what the person consumes. Biomarker concentrations measured independently of intake are assessed separately."}
+{"metric":7000,"criterion":"Diet and consumption","reason":"Reports what the person consumes. Biomarker concentrations measured independently of intake are assessed separately."}
+{"metric":7001,"criterion":"Diet and consumption","reason":"Reports what the person consumes. Biomarker concentrations measured independently of intake are assessed separately."}
+{"metric":7002,"criterion":"Diet and consumption","reason":"Reports what the person consumes. Biomarker concentrations measured independently of intake are assessed separately."}
+{"metric":7003,"criterion":"Diet and consumption","reason":"Reports what the person consumes. Biomarker concentrations measured independently of intake are assessed separately."}
+{"metric":7004,"criterion":"Diet and consumption","reason":"Reports what the person consumes. Biomarker concentrations measured independently of intake are assessed separately."}
+{"metric":7005,"criterion":"Diet and consumption","reason":"Reports what the person consumes. Biomarker concentrations measured independently of intake are assessed separately."}
+{"metric":7006,"criterion":"Diet and consumption","reason":"Reports what the person consumes. Biomarker concentrations measured independently of intake are assessed separately."}
+{"metric":7007,"criterion":"Diet and consumption","reason":"Reports what the person consumes. Biomarker concentrations measured independently of intake are assessed separately."}
+{"metric":7008,"criterion":"Diet and consumption","reason":"Reports what the person consumes. Biomarker concentrations measured independently of intake are assessed separately."}
+{"metric":7009,"criterion":"Diet and consumption","reason":"Reports what the person consumes. Biomarker concentrations measured independently of intake are assessed separately."}
+{"metric":7010,"criterion":"Diet and consumption","reason":"Reports what the person consumes. Biomarker concentrations measured independently of intake are assessed separately."}
+{"metric":7011,"criterion":"Diet and consumption","reason":"Reports what the person consumes. Biomarker concentrations measured independently of intake are assessed separately."}
+{"metric":7012,"criterion":"Diet and consumption","reason":"Reports what the person consumes. Biomarker concentrations measured independently of intake are assessed separately."}
+{"metric":7013,"criterion":"Diet and consumption","reason":"Reports what the person consumes. Biomarker concentrations measured independently of intake are assessed separately."}
+{"metric":7014,"criterion":"Diet and consumption","reason":"Reports what the person consumes. Biomarker concentrations measured independently of intake are assessed separately."}
+{"metric":7015,"criterion":"Diet and consumption","reason":"Reports what the person consumes. Biomarker concentrations measured independently of intake are assessed separately."}
+{"metric":7016,"criterion":"Diet and consumption","reason":"Reports what the person consumes. Biomarker concentrations measured independently of intake are assessed separately."}
+{"metric":7017,"criterion":"Diet and consumption","reason":"Reports what the person consumes. Biomarker concentrations measured independently of intake are assessed separately."}
+{"metric":7018,"criterion":"Diet and consumption","reason":"Reports what the person consumes. Biomarker concentrations measured independently of intake are assessed separately."}
+{"metric":7021,"criterion":"Diet and consumption","reason":"Reports what the person consumes. Biomarker concentrations measured independently of intake are assessed separately."}
+{"metric":7022,"criterion":"Diet and consumption","reason":"Reports what the person consumes. Biomarker concentrations measured independently of intake are assessed separately."}
+{"metric":7023,"criterion":"Diet and consumption","reason":"Reports what the person consumes. Biomarker concentrations measured independently of intake are assessed separately."}
+{"metric":7024,"criterion":"Diet and consumption","reason":"Reports what the person consumes. Biomarker concentrations measured independently of intake are assessed separately."}
+{"metric":7025,"criterion":"Activity behavior","reason":"The outcome records what a person normally does. A standardized performance test can still qualify."}
+{"metric":7026,"criterion":"Activity behavior","reason":"The outcome records what a person normally does. A standardized performance test can still qualify."}
+{"metric":7027,"criterion":"Activity behavior","reason":"The outcome records what a person normally does. A standardized performance test can still qualify."}
+{"metric":7028,"criterion":"Activity behavior","reason":"The outcome records what a person normally does. A standardized performance test can still qualify."}
+{"metric":7029,"criterion":"Activity behavior","reason":"The outcome records what a person normally does. A standardized performance test can still qualify."}
+{"metric":7030,"criterion":"Activity behavior","reason":"The outcome records what a person normally does. A standardized performance test can still qualify."}
+{"metric":7031,"criterion":"Activity behavior","reason":"The outcome records what a person normally does. A standardized performance test can still qualify."}
+{"metric":7032,"criterion":"Activity behavior","reason":"The outcome records what a person normally does. A standardized performance test can still qualify."}
+{"metric":7033,"criterion":"Activity behavior","reason":"The outcome records what a person normally does. A standardized performance test can still qualify."}
+{"metric":7034,"criterion":"Activity behavior","reason":"The outcome records what a person normally does. A standardized performance test can still qualify."}
+{"metric":7035,"criterion":"Activity behavior","reason":"The outcome records what a person normally does. A standardized performance test can still qualify."}
+{"metric":7036,"criterion":"Activity behavior","reason":"The outcome records what a person normally does. A standardized performance test can still qualify."}
+{"metric":7037,"criterion":"Activity behavior","reason":"The outcome records what a person normally does. A standardized performance test can still qualify."}
+{"metric":7038,"criterion":"Activity behavior","reason":"The outcome records what a person normally does. A standardized performance test can still qualify."}
+{"metric":7039,"criterion":"Activity behavior","reason":"The outcome records what a person normally does. A standardized performance test can still qualify."}
+{"metric":7040,"criterion":"Activity behavior","reason":"The outcome records what a person normally does. A standardized performance test can still qualify."}
+{"metric":7041,"criterion":"Exposure marker","reason":"This measures an environmental exposure rather than a participant’s resulting health or physical capacity."}
+{"metric":7042,"criterion":"Exposure marker","reason":"This measures an environmental exposure rather than a participant’s resulting health or physical capacity."}
+{"metric":7043,"criterion":"Tobacco use","reason":"This records active cigarette smoking."}
+{"metric":7044,"criterion":"Tobacco use","reason":"Cumulative amount smoked."}
+{"metric":7045,"criterion":"Activity behavior","reason":"The outcome records what a person normally does. A standardized performance test can still qualify."}
+{"metric":7046,"criterion":"Activity behavior","reason":"The outcome records what a person normally does. A standardized performance test can still qualify."}

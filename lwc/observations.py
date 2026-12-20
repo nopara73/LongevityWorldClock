@@ -1,0 +1,90 @@
+"""Trace the reported inputs to survey measurements. Used only in research audits."""
+
+import numpy as np
+import pandas as pd
+
+from .inputs import DIRECT, bill, compute
+from .measure import III_MISSING
+from .score import evaluate
+from .source import harmonized_raw
+
+
+def readings(frame, x):
+    """A matrix of measurement fields. Never estimate a missing raw value."""
+    fields = {}
+    for k, name in DIRECT.items():
+        if k in x:
+            fields[name] = x[k]
+    for k, name in [
+        (19, "mass"),
+        (21, "hip"),
+        (28, "arm"),
+        (29, "thigh"),
+        (474, "triceps"),
+        (1239, "urine_albumin"),
+        (951, "insulin"),
+        (94, "hdl"),
+    ]:
+        fields[name] = x[k]
+    raw = []
+    for wave, f in frame.groupby("wave"):
+        d = harmonized_raw(wave)
+        d.index = wave + "-" + d.index.astype(int).astype(str)
+        d = d.loc[f.index]
+        extra = pd.DataFrame(index=d.index)
+        if wave == "III":
+            extra["height"] = d.BMPHT.where(
+                d.BMPHTFLG.isin([0, 2]) & (d.BMPHT < III_MISSING["BMPHT"])
+            )
+            extra["urine_creatinine"] = d.URP.where(d.URP < III_MISSING["URP"])
+            extra["fev6"] = (
+                d.SPPFEV6.where(d.SPPRELIA.eq(1) & (d.SPPFEV6 < III_MISSING["SPPFEV6"])) / 1000
+            )
+        else:
+            extra["height"] = d.BMXHT
+            extra["urine_creatinine"] = d.URXUCR
+            if "SPXNFEV6" in d:
+                extra["fev6"] = d.SPXNFEV6.where(d.SPXNQFVC.isin(["A", "B"])) / 1000
+            for v in [500, 2000, 4000]:
+                key = {500: "AUXU500R", 2000: "AUXU2KR", 4000: "AUXU4KR"}[v]
+                if key in d:
+                    extra["hear" + str(v)] = d[key].where(d[key].between(-10, 130))
+        raw.append(extra)
+    return pd.DataFrame(fields, index=frame.index).join(pd.concat(raw), validate="1:1")
+
+
+def agreement(model, x, raw, score):
+    """Recompute every supplied term and the exact public equation without any auxiliaries."""
+    keys = [t["metric"] for t in model["terms"]]
+    s = model["sex"]
+    if not x.index.equals(raw.index):
+        raise ValueError("Misaligned participant keys")
+    actual = x[keys].notna().all(axis=1).to_numpy()
+    table = raw[model["fields"]]
+    if table[actual].isna().any().any():
+        raise ValueError("Can't identify all raw inputs for observed formula terms")
+    valid = actual.copy()
+    errors = []
+    for k in keys:
+        t = next(term for term in model["terms"] if term["metric"] == k)
+        lo, hi = t["support"]
+        valid &= x[k].between(lo, hi).to_numpy()
+        have = x[k].notna()
+        if not have.any():
+            continue
+        data = raw.loc[have, bill([k])]
+        if data.isna().any().any():
+            raise ValueError(f"Derived from missing measurement, {k}")
+        values = np.array([compute(k, i, s) for i in data.to_dict(orient="records")])
+        if not np.allclose(values, x.loc[have, k], rtol=1.0e-10, atol=1.0e-10):
+            raise ValueError(f"Term mismatch for {k}")
+    for loc, row in zip(np.flatnonzero(valid), table[valid].to_dict(orient="records"), strict=True):
+        reconstructed = evaluate(model, row)["score"]
+        errors.append(abs(score[loc] - reconstructed))
+    if errors and max(errors) > 1.0e-9:
+        raise ArithmeticError(f"Public formula diverges by up to {max(errors):g}")
+    return dict(
+        complete=int(actual.sum()),
+        verified=int(valid.sum()),
+        max_abs_error=float(max(errors)) if errors else None,
+    )

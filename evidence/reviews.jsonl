@@ -1,0 +1,874 @@
+{"metric":7,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/18653573/","note":"Examined systolic blood pressure as a predictor of mortality in heart failure."}
+{"metric":8,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/37866417/","note":"Examined the association of low diastolic blood pressure with cardiovascular events and mortality."}
+{"metric":9,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/26598376/","note":"Studied resting heart rate as a predictor of all-cause and cardiovascular mortality."}
+{"metric":10,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/12000664/","note":"Assessed normal temperature ranges by site of measurement and sex."}
+{"metric":11,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/29474107/","note":"Compared methods of measuring respiratory rate in children."}
+{"metric":12,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/35971142/","note":"Tested accuracy of pulse oxygen saturation readings against arterial measurements across skin tones."}
+{"metric":13,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/19157593/","note":"Evaluated SDNN as a prognostic marker in left ventricular systolic dysfunction."}
+{"metric":16,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/11153730/","note":"Evaluated the relationship between directly measured maximal exercise heart rate and age."}
+{"metric":17,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/31493664/","note":"Assessed repeatability of the fall in heart rate 60 seconds after exercise, separately from later intervals."}
+{"metric":19,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/38056057/","note":"Compared methods of estimating total body weight against measured weight in adults."}
+{"metric":20,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/38896120/","note":"Compared waist circumference at different anatomical sites as a marker of metabolic syndrome."}
+{"metric":21,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/32967840/","note":"Estimated the mortality association per 10 cm of hip circumference."}
+{"metric":22,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/40259008/","note":"Compared neck circumference in women with and without polycystic ovary syndrome."}
+{"metric":26,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/35247904/","note":"Pooled the association between adult height and colorectal neoplasia per 10 cm increase in height."}
+{"metric":27,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/27423262/","note":"Assessed the shape of the association between BMI and all-cause mortality in prospective cohorts."}
+{"metric":28,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/36566609/","note":"Evaluated mid-upper arm circumference as a test for acute malnutrition in children."}
+{"metric":29,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/32967840/","note":"Pooled mortality estimates per 5 cm of thigh circumference from three cohorts."}
+{"metric":30,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/36156674/","note":"Estimated mortality risk per centimetre of calf circumference."}
+{"metric":31,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/29700992/","note":"Assessed the accuracy of waist-to-height ratio for identifying metabolic syndrome in young people."}
+{"metric":32,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/30045310/","note":"Examined waist-to-hip ratio as a predictor of heart attack."}
+{"metric":36,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/40734724/","note":"Compared fat-free mass index across COPD groups and examined survival."}
+{"metric":37,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/8634613/","note":"Compared bone mineral density measured at different sites as a predictor of fractures."}
+{"metric":39,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/38451828/","note":"Evaluated the reliability and criterion validity of the 12-minute Cooper run in young people."}
+{"metric":52,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/32681399/","note":"Assessed how reliably people reproduce a one-repetition maximum, including the leg press."}
+{"metric":53,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/41204181/","note":"Evaluated maximal handgrip strength as a predictor of weaning from mechanical ventilation."}
+{"metric":54,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/33368030/","note":"Estimated changes over decades in standing broad jump distance in centimetres."}
+{"metric":55,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/27208067/","note":"International reference tables report completed stages separately from laps and final speed in the 20-metre shuttle run."}
+{"metric":62,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/29210933/","note":"Compared step counts over two minutes and evaluated the test's measurement properties."}
+{"metric":63,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/31656104/","note":"Examined reliability and validity of the Timed Up and Go across clinical populations."}
+{"metric":64,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/40266699/","note":"Modeled the association between usual walking speed and all-cause mortality."}
+{"metric":71,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/39032844/","note":"Combined prospective studies of sleep duration and cognitive decline."}
+{"metric":72,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/26949966/","note":"Compared time to fall asleep between stroke patients and controls."}
+{"metric":73,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/26949966/","note":"Compared minutes awake after first falling asleep in stroke patients and controls."}
+{"metric":74,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/38714912/","note":"Pooled the association between sleep efficiency and amyloid levels."}
+{"metric":75,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/41259946/","note":"Reported dementia risk by Sleep Regularity Index in prospective cohorts."}
+{"metric":76,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/26949966/","note":"Compared sleep architecture after stroke with controls, including REM duration in minutes."}
+{"metric":80,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/33522282/","note":"Studied the association of the apnea–hypopnea index with coronary artery calcification, including laboratory sleep studies."}
+{"metric":81,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/15994265/","note":"Examined whether lower FEV1 predicts lung cancer."}
+{"metric":82,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/31187190/","note":"Examined how forced vital capacity relates to other outcomes in late-onset Pompe disease."}
+{"metric":83,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/23862613/","note":"Compared fixed and lower-limit-of-normal cutoffs for the same FEV1/FVC ratio to diagnose COPD."}
+{"metric":84,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/33031812/","note":"Estimated the association of outdoor air pollution with peak expiratory flow in adults with asthma."}
+{"metric":85,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/26620869/","note":"Examined the dose–response relationship between fasting plasma glucose and colorectal cancer incidence."}
+{"metric":86,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/40409608/","note":"Compared one-hour and two-hour post-meal glucose monitoring in gestational diabetes."}
+{"metric":87,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/28760792/","note":"Assessed how HbA1c relates to cardiovascular outcomes and all-cause mortality."}
+{"metric":88,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/41773692/","note":"Compared continuous glucose monitoring measures in prediabetes and normal glucose regulation, including 24-hour mean glucose."}
+{"metric":89,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/34980591/","note":"Evaluated time within the continuous glucose monitoring target range as a predictor of microvascular complications."}
+{"metric":92,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/40543000/","note":"Pooled associations between the glucose coefficient of variation and cardiovascular autonomic neuropathy in four studies."}
+{"metric":93,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/36482567/","note":"Examined cardiovascular and mortality risk across LDL cholesterol levels."}
+{"metric":94,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/39278774/","note":"Evaluated mortality in relation to very high HDL cholesterol."}
+{"metric":95,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/18061058/","note":"Examined vascular mortality across total cholesterol concentrations by age, sex and blood pressure."}
+{"metric":96,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/30448450/","note":"Assessed non-HDL cholesterol as a predictor of cardiovascular disease."}
+{"metric":97,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/24164719/","note":"Examined blood triglyceride levels in relation to cardiovascular and all-cause mortality."}
+{"metric":98,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/38051379/","note":"Investigated how well blood ApoB levels track from childhood into later life."}
+{"metric":99,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/40782829/","note":"Synthesized circulating lipoprotein(a) levels during pregnancy."}
+{"metric":100,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/31361606/","note":"Examined pretreatment hemoglobin as a predictor of ovarian cancer survival."}
+{"metric":101,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/39754323/","note":"Compared hematocrit in pregnancies with and without gestational diabetes."}
+{"metric":102,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/39754323/","note":"Compared red cell counts in pregnancies with and without gestational diabetes."}
+{"metric":103,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/10757449/","note":"Tested the diagnostic value of mean corpuscular volume for detecting vitamin B12 deficiency."}
+{"metric":104,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/39754323/","note":"Compared mean hemoglobin per red cell in pregnancies with and without gestational diabetes."}
+{"metric":105,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/39754323/","note":"Compared mean corpuscular hemoglobin concentration in pregnancies with and without diabetes."}
+{"metric":106,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/40717922/","note":"Evaluated RDW as a predictor of death in acute pancreatitis."}
+{"metric":107,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/34653708/","note":"Examined platelet count as a predictor of outcomes following mechanical thrombectomy."}
+{"metric":108,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/37506668/","note":"Investigated white blood cell count as a predictor of all-cause and cardiovascular mortality."}
+{"metric":109,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/32185882/","note":"Estimated the dose–response association of serum creatinine with diabetes risk."}
+{"metric":110,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/37583584/","note":"Assessed the prognostic value of blood urea nitrogen in heart failure."}
+{"metric":111,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/29162909/","note":"Examined differences in all-cause mortality by serum sodium concentration in chronic kidney disease."}
+{"metric":112,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/31532067/","note":"Compared clinical outcomes at different serum potassium levels."}
+{"metric":113,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/41325394/","note":"Combined evidence on serum chloride levels and outcomes in critically ill adults."}
+{"metric":114,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/27120676/","note":"Synthesized plasma bicarbonate measurements in people living at high altitude."}
+{"metric":115,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/27608013/","note":"Examined the association between serum calcium concentration and breast cancer risk."}
+{"metric":117,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/34390479/","note":"Examined cystatin C levels in relation to COVID-19 severity and death."}
+{"metric":118,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/39021242/","note":"Examined whether the urine albumin-to-creatinine ratio within the normal range predicts cardiovascular events or mortality."}
+{"metric":119,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/24633141/","note":"Examined the association between alanine aminotransferase activity and mortality."}
+{"metric":120,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/23729682/","note":"Assessed aspartate aminotransferase as a predictor of incident type 2 diabetes."}
+{"metric":121,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/32176073/","note":"Assessed the prognostic value of pretreatment alkaline phosphatase in liver cancer."}
+{"metric":122,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/33612380/","note":"Evaluated serum total bilirubin in relation to first myocardial infarction."}
+{"metric":123,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/34454823/","note":"Assessed albumin as a prognostic measurement in advanced kidney cancer."}
+{"metric":124,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/28771192/","note":"Evaluated total blood protein among the nutritional markers distinguishing older adults at high and low malnutrition risk."}
+{"metric":125,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/31122026/","note":"Related gamma-glutamyl transferase levels to mortality in coronary disease."}
+{"metric":126,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/34808527/","note":"Compared ferritin levels across groups with different COVID-19 outcomes."}
+{"metric":127,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/29884078/","note":"Combined differences in serum iron between pregnancies with and without preeclampsia."}
+{"metric":128,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/22652366/","note":"Estimated the association of total iron-binding capacity with coronary disease."}
+{"metric":129,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/21228252/","note":"Examined mortality across transferrin saturation levels."}
+{"metric":130,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/32846186/","note":"Examined maternal and cord blood 25-hydroxyvitamin D concentrations in relation to cytokines."}
+{"metric":131,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/36549948/","note":"Examined serum vitamin B12 levels in relation to diabetic retinopathy."}
+{"metric":132,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/31640634/","note":"Compared circulating folate levels in people with bipolar disorder and controls."}
+{"metric":133,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/31622458/","note":"Pooled prospective associations between circulating magnesium and coronary disease."}
+{"metric":135,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/41087969/","note":"Compared erythrocyte sedimentation rates in studies of malaria."}
+{"metric":136,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/34140930/","note":"Estimated reference limits for serum TSH by population and iodine status."}
+{"metric":137,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/38563802/","note":"Synthesized free T4 concentrations from 20 neonatal studies and compared assays."}
+{"metric":138,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/34536053/","note":"Reviewed serum testosterone concentrations in men with obstructive sleep apnea."}
+{"metric":139,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/32472447/","note":"Evaluated measured estradiol at ovulation triggering as a predictor of pregnancy after IVF."}
+{"metric":142,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/31526234/","note":"The authors pooled pre-exercise dehydration prevalence separately using urine specific gravity."}
+{"metric":150,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/35902824/","note":"Evaluated urine LH concentration for diagnosing central precocious puberty."}
+{"metric":153,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/32696501/","note":"Compared repeat measures of spherical equivalent to assess when refraction stabilizes after cataract surgery."}
+{"metric":154,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/24857243/","note":"Evaluated intraocular pressure as a test for raised intracranial pressure."}
+{"metric":155,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/38499857/","note":"Pooled visual field sensitivity in early and intermediate macular degeneration."}
+{"metric":156,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/37828806/","note":"Assessed agreement between thresholds in decibels from mobile and conventional pure-tone audiometry."}
+{"metric":162,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/41555196/","note":"Assessed whether remote dental examinations can measure the DMFT score reliably in children."}
+{"metric":165,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/32162242/","note":"Assessed the magnitude and duration of reaction-time deficits following concussion."}
+{"metric":166,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/28284872/","note":"Reported norms in digits recalled for forward and backward digit span in adults aged 90 and older without dementia."}
+{"metric":175,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/34566888/","note":"Compared android fat percentage in women with polycystic ovary syndrome and BMI-matched controls."}
+{"metric":196,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/42539930/","note":"Studied osteocalcin concentrations and appendicular lean mass separately from whole-body lean mass."}
+{"metric":198,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/29520133/","note":"Compared site-specific bone density in people with and without chronic heart failure, including the arm."}
+{"metric":209,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/29520133/","note":"Compared site-specific bone density in people with and without chronic heart failure, including the arm."}
+{"metric":224,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/31256803/","note":"Evaluated serum CTX as a predictor of jaw osteonecrosis in patients receiving bisphosphonates."}
+{"metric":231,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/23568295/","note":"Examined early-life predictors of whole-body fat-free mass in adulthood."}
+{"metric":232,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/31340931/","note":"Developed and validated a way to estimate total fat mass in kilograms from routine measurements in children."}
+{"metric":234,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/31577083/","note":"Evaluated body fat percentage as a predictor of menstrual recovery in anorexia nervosa."}
+{"metric":237,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/31340931/","note":"Developed and validated a way to estimate total fat mass in kilograms from routine measurements in children."}
+{"metric":240,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/32903805/","note":"The review compared femoral neck density in adults with and without congenital adrenal hyperplasia."}
+{"metric":242,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/32903805/","note":"Pooled femoral neck T-scores separately from Z-scores in congenital adrenal hyperplasia."}
+{"metric":248,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/33271382/","note":"Compared total femur density in adults with Parkinson’s disease and controls, separately from the femoral neck."}
+{"metric":249,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/33271382/","note":"Reported total femur T-scores separately from absolute density in the Parkinson’s disease comparison."}
+{"metric":251,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/37814094/","note":"Compared femoral trochanter density by ankylosing spondylitis status."}
+{"metric":257,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/40965250/","note":"Assessed the association between BMI and bone density at Ward’s triangle in postmenopausal women."}
+{"metric":263,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/34566888/","note":"The authors evaluated fat distribution in polycystic ovary syndrome. Five studies assessed absolute gynoid fat."}
+{"metric":265,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/34566888/","note":"Compared gynoid fat percentages between BMI-matched groups with and without polycystic ovary syndrome."}
+{"metric":271,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/35311413/","note":"Compared skull bone density before and after spaceflight in the human analysis of craniofacial bones."}
+{"metric":278,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/33757900/","note":"Reviewed calcaneal bone mineral density in diabetic adults with and without neuropathy."}
+{"metric":279,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/16754925/","note":"Evaluated heel ultrasound T-score thresholds for detecting osteoporosis."}
+{"metric":299,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/37814094/","note":"Compared intertrochanteric bone density between people with ankylosing spondylitis and controls."}
+{"metric":309,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/40965250/","note":"Assessed BMI and lumbar bone density in postmenopausal women."}
+{"metric":310,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/33271382/","note":"Compared L1–L4 bone density T-scores in Parkinson’s disease and controls."}
+{"metric":314,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/37814094/","note":"Compared L2 bone density separately in ankylosing spondylitis and controls."}
+{"metric":317,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/37814094/","note":"Compared L3 bone density separately in ankylosing spondylitis and controls."}
+{"metric":320,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/37814094/","note":"Compared L4 bone density separately in ankylosing spondylitis and controls."}
+{"metric":322,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/37620820/","note":"Compared whole-body lean mass in adolescents with and without idiopathic scoliosis."}
+{"metric":341,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/29520133/","note":"Assessed bone density at different sites in chronic heart failure, including a separate comparison for the leg."}
+{"metric":345,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/32719433/","note":"Used leg lean mass adjusted for fat as a trait in a six-sample genetic meta-analysis."}
+{"metric":350,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/29520133/","note":"Assessed bone density at different sites in chronic heart failure, including a separate comparison for the leg."}
+{"metric":353,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/42038528/","note":"Assessed the association of leg fat mass with the risk of type 2 diabetes separately from trunk fat."}
+{"metric":354,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/32719433/","note":"Used leg lean mass adjusted for fat as a trait in a six-sample genetic meta-analysis."}
+{"metric":359,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/35914713/","note":"Compared lumbar spine bone mineral content between children with type 1 diabetes and controls."}
+{"metric":360,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/38111005/","note":"Assessed lumbar spine bone mineral density during exclusive breastfeeding."}
+{"metric":377,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/42043094/","note":"Reviewed seasonal patterns of bone density by skeletal site in female athletes, including pelvic density."}
+{"metric":397,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/42205317/","note":"Estimated reference levels of the bone formation marker P1NP in people over 50."}
+{"metric":434,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/42043094/","note":"Reviewed regional bone density across the sports season in female athletes, including the spine on whole-body scans."}
+{"metric":441,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/28743860/","note":"Examined genetic associations with whole-body bone density excluding the head."}
+{"metric":455,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/37710156/","note":"Compared total abdominal fat measured by DXA with BMI, waist circumference and waist-to-hip ratio."}
+{"metric":458,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/35914713/","note":"Assessed whole-body bone mineral content in children with and without type 1 diabetes."}
+{"metric":459,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/33271382/","note":"Assessed whole-body bone density T-scores separately from density in g/cm² in Parkinson’s disease."}
+{"metric":460,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/23568295/","note":"Examined early-life predictors of whole-body fat-free mass in adulthood."}
+{"metric":464,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/31577083/","note":"Evaluated body fat percentage as a predictor of menstrual recovery in anorexia nervosa."}
+{"metric":476,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/29520133/","note":"Examined bone density by skeletal site, with a separate comparison of trunk density in people with and without chronic heart failure."}
+{"metric":482,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/32929176/","note":"Analyzed trunk lean mass across six samples in a genetic meta-analysis."}
+{"metric":484,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/31034807/","note":"Compared the distribution of fat before and after menopause, including a pooled estimate for trunk fat percentage."}
+{"metric":491,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/36082075/","note":"A dedicated review of visceral fat and mortality reported risk per 100 g of visceral fat mass. See the mass analysis on page 10."}
+{"metric":492,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/25494291/","note":"Examined visceral fat and colorectal adenoma risk, including the change in risk per 500 cm³ of visceral fat volume."}
+{"metric":498,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/32053643/","note":"Compared serum AFP thresholds for detecting liver cancer."}
+{"metric":506,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/35534215/","note":"Evaluated how accurately low PSA thresholds identify prostate cancer."}
+{"metric":512,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/40397761/","note":"Examined cardiovascular risk associated with abnormal ankle-brachial index in kidney disease."}
+{"metric":523,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/40417787/","note":"Estimated reference ranges for average heart rate on 24-hour Holter recordings in healthy children and adolescents."}
+{"metric":526,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/40088585/","note":"Compared body surface area in people with and without new-onset atrial fibrillation."}
+{"metric":528,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/18653573/","note":"Examined systolic blood pressure as a predictor of mortality in heart failure."}
+{"metric":529,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/18653573/","note":"Examined systolic blood pressure as a predictor of mortality in heart failure."}
+{"metric":537,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/38884940/","note":"Evaluated central systolic pressure as a predictor of cardiovascular events."}
+{"metric":544,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/39437607/","note":"Evaluated the agreement of automated coronary calcium scores with reference scoring."}
+{"metric":545,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/29380395/","note":"Assessed prolonged heart-rate-corrected QT as a predictor of atrial fibrillation."}
+{"metric":558,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/26598376/","note":"Examined heart rate at rest, including measurements by ECG, in relation to mortality."}
+{"metric":570,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/33678488/","note":"Evaluated troponin T measured by a high-sensitivity assay as a prognostic marker in adults with congenital heart disease."}
+{"metric":584,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/39162139/","note":"Evaluated the accuracy of point-of-care ultrasound for measuring left ventricular ejection fraction."}
+{"metric":675,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/40817230/","note":"Pooled prognostic accuracy of NT-proBNP for death after ischemic stroke."}
+{"metric":687,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/26598376/","note":"Examined the dose–response relationship between resting pulse and mortality in population cohorts."}
+{"metric":689,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/29172654/","note":"Assessed how well carotid–femoral pulse wave velocity predicts cardiovascular outcomes."}
+{"metric":690,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/27577874/","note":"Combined genetic associations with QRS duration across cohorts."}
+{"metric":691,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/32134952/","note":"Analyzed QT duration and its dependence on heart rate in malaria."}
+{"metric":718,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/37541968/","note":"Compared mean RR intervals between men and women."}
+{"metric":775,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/11138607/","note":"Compared serum alpha-1-acid glycoprotein reference distributions across studies."}
+{"metric":792,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/40511619/","note":"Established reference values for serum creatine kinase across populations."}
+{"metric":805,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/42739064/","note":"Examined the health implications of unmetabolized folic acid in blood separately from total folate."}
+{"metric":815,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/21795450/","note":"Examined the dose–response relationship between circulating IGF-1 and mortality."}
+{"metric":816,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/33260149/","note":"Compared serum inhibin B in men with and without metabolic syndrome."}
+{"metric":845,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/30075605/","note":"Examined serum C-peptide concentration and prostate cancer risk."}
+{"metric":847,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/30075605/","note":"Examined serum C-peptide concentration and prostate cancer risk."}
+{"metric":848,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/12738501/","note":"Tested whether basal follicle-stimulating hormone predicts ovarian response and pregnancy after IVF."}
+{"metric":850,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/27475981/","note":"Examined the association of serum phosphorus with cardiovascular and all-cause mortality."}
+{"metric":884,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/18579155/","note":"Evaluated the accuracy of the Mini-Mental State Examination as a diagnostic test."}
+{"metric":885,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/39033616/","note":"Evaluated the accuracy of MoCA scores for identifying cognitive impairment."}
+{"metric":895,"allow":true,"reference":"https://doi.org/10.1093/sleep/zsaf090.0812","note":"The conference meta-analysis examined PVT lapses and reaction times in 77 trials. Its lapse threshold was over 500 ms."}
+{"metric":896,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/34968087/","note":"Compared stop-signal reaction times in obsessive-compulsive disorder and controls."}
+{"metric":906,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/15769208/","note":"Compared deficits on tests of letter and category fluency in Huntington’s disease."}
+{"metric":911,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/39647639/","note":"Evaluated reliability and responsiveness of the timed five-repetition sit-to-stand test in lumbar spine disease."}
+{"metric":916,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/30594454/","note":"Examined the change in walking speed when people with Parkinson’s disease perform a second task."}
+{"metric":920,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/31067247/","note":"Examined the reliability and validity of smartphone measurements of joint range of motion."}
+{"metric":924,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/40019691/","note":"Evaluated lactate thresholds in rowing, including power at a specified blood lactate concentration."}
+{"metric":934,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/34748974/","note":"Studied the association between time balancing on one leg and falls."}
+{"metric":938,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/25019658/","note":"Compared timed stair tests for ascent, descent, and the combination of both."}
+{"metric":947,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/38246276/","note":"Directly compared oxygen uptake at the first ventilatory threshold and at peak exertion, including their respective physiological correlates."}
+{"metric":948,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/36940054/","note":"Compared methods for calculating vertical jump height."}
+{"metric":951,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/24132974/","note":"Examined fasting serum insulin in relation to the incidence of hypertension and cardiovascular disease."}
+{"metric":952,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/34753797/","note":"Investigated genetic associations with serum fructosamine concentration."}
+{"metric":959,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/37132338/","note":"Examined glycated albumin as a predictor of mortality and cardiovascular outcomes."}
+{"metric":960,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/28684797/","note":"Evaluated the dose–response association of homocysteine with all-cause mortality."}
+{"metric":961,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/24132974/","note":"Examined fasting serum insulin in relation to the incidence of hypertension and cardiovascular disease."}
+{"metric":964,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/24132974/","note":"Examined fasting serum insulin in relation to the incidence of hypertension and cardiovascular disease."}
+{"metric":969,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/42577554/","note":"Examined the relationship between CD4 count and mpox severity in people living with HIV."}
+{"metric":975,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/37244207/","note":"Studied whether activated partial thromboplastin time predicts bleeding during extracorporeal support."}
+{"metric":991,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/14630440/","note":"Assessed the predictive value of CD4 percentage for HIV progression and death in children."}
+{"metric":1049,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/43079839/","note":"Pooled diagnostic accuracy for perinatal asphyxia using nucleated red cells per 100 white cells."}
+{"metric":1064,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/22703881/","note":"Investigated genetic associations with prothrombin time as one of two clotting measures."}
+{"metric":1072,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/36263092/","note":"Pooled survival associations for RDW-SD separately from RDW-CV in colorectal cancer."}
+{"metric":1077,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/36048898/","note":"Assessed reticulocyte hemoglobin cutoffs for detecting iron deficiency."}
+{"metric":1093,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/23775353/","note":"Assessed anti-Müllerian hormone as a diagnostic marker of polycystic ovary syndrome."}
+{"metric":1094,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/33168492/","note":"Examined antral follicle count in women with and without endometriosis."}
+{"metric":1096,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/30909008/","note":"Compared blood cortisol levels in first-episode psychosis and controls."}
+{"metric":1097,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/26205628/","note":"Examined serum DHEA sulfate concentrations in a meta-analysis of depression studies."}
+{"metric":1098,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/16123054/","note":"Examined serum LH levels during ovarian stimulation as a predictor of ongoing pregnancy."}
+{"metric":1099,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/41185019/","note":"Pooled the association of serum parathyroid hormone with sarcopenia."}
+{"metric":1103,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/19795030/","note":"Assessed the diagnostic value of serum soluble transferrin receptor concentration against bone marrow iron."}
+{"metric":1104,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/39835844/","note":"Compared SHBG levels in studies of hypertensive disorders of pregnancy."}
+{"metric":1125,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/40713563/","note":"Examined high-sensitivity CRP in relation to diabetic nephropathy."}
+{"metric":1136,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/30513983/","note":"Pooled differences in serum IgA in oral lichen planus cases and controls."}
+{"metric":1137,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/32439504/","note":"Examined whether serum IgG levels predict hospitalization for COPD."}
+{"metric":1215,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/35596568/","note":"Assessed thyroglobulin antibody concentrations in relation to thyroid function during pregnancy."}
+{"metric":1216,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/36922915/","note":"Studied whether thyroid peroxidase antibody levels predict success in assisted reproduction."}
+{"metric":1222,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/30510601/","note":"Evaluated pretreatment serum ApoA-I as a prognostic marker in cancer."}
+{"metric":1224,"allow":true,"reference":"https://doi.org/10.1186/s42269-023-01046-5","note":"The review of LDL methods directly compares laboratory-measured LDL with three calculated values. Direct LDL is the measured comparator in the pooled correlations."}
+{"metric":1226,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/36737357/","note":"Studied nontraditional lipids as stroke predictors, including the dose–response association for total cholesterol divided by HDL cholesterol."}
+{"metric":1229,"allow":true,"reference":"https://doi.org/10.1186/s42269-023-01046-5","note":"Evaluated the Martin–Hopkins equation against direct LDL measurements."}
+{"metric":1230,"allow":true,"reference":"https://doi.org/10.1186/s42269-023-01046-5","note":"Evaluated the Sampson equation (NIH equation 2) against direct LDL measurements."}
+{"metric":1231,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/19349632/","note":"Evaluated LDL particle number as a predictor of cardiovascular disease."}
+{"metric":1232,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/19349632/","note":"Evaluated LDL particle size separately from particle number as a predictor of cardiovascular disease."}
+{"metric":1233,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/40782829/","note":"Synthesized circulating lipoprotein(a) levels during pregnancy."}
+{"metric":1235,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/24164719/","note":"Examined blood triglyceride levels in relation to cardiovascular and all-cause mortality."}
+{"metric":1248,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/30915934/","note":"Reviewed unconjugated bilirubin concentrations in schizophrenia."}
+{"metric":1254,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/38996668/","note":"Assessed direct bilirubin as a prognostic marker after ischemic stroke."}
+{"metric":1266,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/30877459/","note":"Examined liver MRI proton density fat fraction for detecting and grading steatosis."}
+{"metric":1267,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/40517098/","note":"Evaluated multi-echo Dixon MRI-PDFF for grading liver steatosis."}
+{"metric":1268,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/41225331/","note":"Examined the prognostic value of liver stiffness in heart failure."}
+{"metric":1276,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/39021242/","note":"Examined whether the urine albumin-to-creatinine ratio within the normal range predicts cardiovascular events or mortality."}
+{"metric":1282,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/39106230/","note":"Pooled stool species counts separately from other diversity indices in the sarcopenia comparison."}
+{"metric":1285,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/28459963/","note":"Assessed leukocyte telomere length as a predictor of mortality."}
+{"metric":1290,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/27773693/","note":"Compared MRI hippocampal volumes in people at high clinical risk of psychosis and controls."}
+{"metric":1326,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/24667740/","note":"Examined blood alpha-tocopherol and gamma-tocopherol levels in relation to prostate cancer risk."}
+{"metric":1390,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/31800007/","note":"Investigated circulating carotenoids and bladder cancer risk."}
+{"metric":1409,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/33228610/","note":"Compared blood palmitic acid concentrations in diabetes and prediabetes."}
+{"metric":1425,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/20233826/","note":"Examined blood pyridoxal phosphate levels and colorectal cancer risk."}
+{"metric":1426,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/40233869/","note":"Examined maternal red blood cell folate and the risk of congenital heart disease using pooled genetic associations."}
+{"metric":1427,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/40193171/","note":"Estimated the average red-cell omega-3 index across military cohorts."}
+{"metric":1429,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/40926096/","note":"Evaluated repeatability and validity of resting energy expenditure from indirect calorimetry."}
+{"metric":1430,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/33382883/","note":"Assessed blood retinol cutoffs for identifying severe vitamin A deficiency in children."}
+{"metric":1433,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/26659066/","note":"Pooled associations with incident diabetes separately for total and albumin-corrected serum calcium."}
+{"metric":1435,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/32426036/","note":"Compared serum vitamin C in people with and without hypertension."}
+{"metric":1561,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/16020501/","note":"Evaluated the accuracy of the spot urine protein-to-creatinine ratio for detecting significant proteinuria."}
+{"metric":1586,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/31526234/","note":"The authors pooled pre-exercise dehydration prevalence separately using urine osmolality."}
+{"metric":1623,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/33196630/","note":"Evaluated admission ionized calcium before transfusion in relation to outcomes after trauma."}
+{"metric":1768,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/40288446/","note":"Evaluated the repeatability of distance visual acuity on the logMAR scale. Entries represent successive readings."}
+{"metric":1769,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/40288446/","note":"Evaluated the repeatability of distance visual acuity on the logMAR scale. Entries represent successive readings."}
+{"metric":1770,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/40288446/","note":"Evaluated the repeatability of distance visual acuity on the logMAR scale. Entries represent successive readings."}
+{"metric":1787,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/32696501/","note":"Compared repeat measures of spherical equivalent to assess when refraction stabilizes after cataract surgery."}
+{"metric":1879,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/32333683/","note":"Evaluated the oxygen desaturation index as a diagnostic test for obstructive sleep apnea."}
+{"metric":2235,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/39373282/","note":"Compared methylmalonic acid concentrations across dietary groups."}
+{"metric":2612,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/39365172/","note":"Supplementary eTable 13 reports omega-3 fatty acids in absolute and relative units for the two cohorts."}
+{"metric":2651,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/39365172/","note":"Supplementary eTable 13 reports results for total polyunsaturated fatty acids in both mmol/L and percent."}
+{"metric":2655,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/39950216/","note":"Examined remnant cholesterol levels in relation to chronic kidney disease."}
+{"metric":2656,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/39365172/","note":"Supplementary eTable 13 reports results for saturated fatty acids in both mmol/L and percent."}
+{"metric":2719,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/33362205/","note":"Examined maternal VLDL cholesterol and other lipid fractions in relation to preeclampsia."}
+{"metric":6458,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/32493204/","note":"The review examined Trail Making Test performance in migraine, with a separate analysis of Part B completion time."}
+{"metric":6462,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/33065584/","note":"Compared RMSSD between people with medically unexplained physical symptoms and healthy controls."}
+{"metric":6463,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/40527833/","note":"Assessed the fraction of adjacent heartbeat intervals differing by more than 50 ms before ascent."}
+{"metric":6464,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/41806014/","note":"Estimated pediatric reference ranges for SDANN and other Holter-derived measures."}
+{"metric":6465,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/40527833/","note":"Compared the high-frequency component of heart rate variability by altitude illness status."}
+{"metric":6466,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/40527833/","note":"Compared the low-frequency component of heart rate variability by altitude illness status."}
+{"metric":6472,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/27982347/","note":"Compared reference distances and prediction equations for the six-minute walk test in healthy children and adolescents."}
+{"metric":6473,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/24814460/","note":"Reviewed the measurement properties of the distance covered in two minutes."}
+{"metric":6476,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/40792415/","note":"Evaluated measured peak oxygen uptake as a prognostic test in heart failure."}
+{"metric":6478,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/32681399/","note":"Assessed the repeatability of a measured bench press one-repetition maximum across testing sessions."}
+{"metric":6480,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/27818086/","note":"Reviewed within-person variation in nightly sleep duration, including standard deviation. Recording windows varied."}
+{"metric":6481,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/27818086/","note":"Reviewed night-to-night variation in sleep onset. Some protocols used bedtime as a proxy. The review does not set a preferred window."}
+{"metric":6483,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/26949966/","note":"Compared minutes in stage N1 sleep in stroke patients and controls."}
+{"metric":6484,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/26949966/","note":"Compared minutes in stage N2 sleep in stroke patients and controls."}
+{"metric":6486,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/41773692/","note":"The time-in-range analysis used 70–140 mg/dL and pooled the percentage of time in that interval in people with and without prediabetes."}
+{"metric":6489,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/40543000/","note":"Examined the association of continuous glucose standard deviation with cardiovascular autonomic neuropathy."}
+{"metric":6499,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/29486362/","note":"Pooled the 95% sway ellipse in people with multiple sclerosis and controls."}
+{"metric":6508,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/40650486/","note":"Compared the number of decayed teeth between kidney failure and control groups."}
+{"metric":6509,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/34107490/","note":"Compared the missing-teeth component of the dental caries index."}
+{"metric":6512,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/42264026/","note":"Compared maximal voluntary breath-holding by starting phase. The inhalation group held longer. Inspiratory depth varied by protocol."}
+{"metric":6513,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/42264026/","note":"Compared maximal voluntary breath-holding by starting phase, with an explicit estimate for starting after exhalation."}
+{"metric":6518,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/29191931/","note":"Produced European reference percentiles for 60-second flamingo balance attempts."}
+{"metric":6521,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/29191931/","note":"Estimated reference times for the Eurofit bent-arm hang."}
+{"metric":6527,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/26987118/","note":"Evaluated the one-mile run/walk as a field test of aerobic fitness."}
+{"metric":6528,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/27208067/","note":"The review provides reference values for laps completed on the 20-metre shuttle run and assesses FITNESSGRAM standards."}
+{"metric":6536,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/19924348/","note":"Reviewed usual gait speed as a predictor of disability, falls and mortality, explicitly assessing the four-metre protocol."}
+{"metric":6537,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/33967070/","note":"The review assessed the six-metre comfortable walk test separately from faster trials and other distances."}
+{"metric":6538,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/40679769/","note":"Evaluated the reliability of the Short Physical Performance Battery total score."}
+{"metric":6553,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/22241136/","note":"Compared home and office systolic pressure as predictors of cardiovascular events."}
+{"metric":6554,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/22241136/","note":"Assessed cardiovascular risk associated with diastolic home blood pressure."}
+{"metric":6555,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/39950476/","note":"Compared mean 24-hour systolic pressure with clinic pressure for predicting cardiovascular events."}
+{"metric":6556,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/39950476/","note":"Compared mean 24-hour diastolic pressure with clinic pressure for predicting cardiovascular events."}
+{"metric":6557,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/39801449/","note":"Evaluated mean daytime systolic pressure as a predictor of heart failure."}
+{"metric":6558,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/39801449/","note":"Evaluated mean daytime diastolic pressure as a predictor of heart failure, including a separate day and night analysis."}
+{"metric":6559,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/39801449/","note":"Examined nighttime systolic pressure as a predictor of heart failure."}
+{"metric":6560,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/39801449/","note":"Examined nighttime diastolic pressure as a predictor of heart failure."}
+{"metric":6561,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/39801449/","note":"Estimated heart failure risk in relation to the percentage fall in systolic pressure at night."}
+{"metric":6603,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/36181637/","note":"Evaluated whether HOMA-IR predicts health outcomes in metabolic risk populations."}
+{"metric":6610,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/39923745/","note":"Examined APRI for detecting unfavorable histology in biliary atresia."}
+{"metric":6612,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/34115001/","note":"Evaluated liver stiffness measured by magnetic resonance elastography as a predictor of early liver cancer recurrence."}
+{"metric":6616,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/30955319/","note":"Examined the factors affecting reliability of scores on the Berg Balance Scale."}
+{"metric":6676,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/25435687/","note":"Pooled 30-second chair stand repetition counts separately from the time to perform five stands."}
+{"metric":6617,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/40343388/","note":"Assessed how well Mini-Cog scores predicted postoperative delirium."}
+{"metric":6619,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/35107414/","note":"Assessed measurement properties of SLUMS for cognitive impairment screening."}
+{"metric":6620,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/32146910/","note":"Reviewed dementia screening performance of RUDAS across cultural settings."}
+{"metric":6622,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/37853925/","note":"Examined the gut Firmicutes-to-Bacteroidetes ratio in hypertension."}
+{"metric":6623,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/22963842/","note":"Assessed the relationship between pure-tone average and vestibular aqueduct diameter."}
+{"metric":6573,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/41580776/","note":"Figure 4a pools the PhenoAge clock’s association with adverse childhood experiences, expressed as age acceleration."}
+{"metric":6679,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/26987118/","note":"Estimated how well a timed 1.5-mile run predicts maximal oxygen uptake."}
+{"metric":6626,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/39151513/","note":"Examined the triglyceride–glucose index as a predictor of mortality."}
+{"metric":438,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/19223919/","note":"Specifically analyzed historical trends in subscapular skinfold thickness."}
+{"metric":447,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/31034807/","note":"Compared suprailiac skinfold thickness before and after menopause."}
+{"metric":474,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/19223919/","note":"Specifically analyzed historical trends in triceps skinfold thickness."}
+{"metric":221,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/41317520/","note":"Evaluated the clinical utility of phase angle measured by bioimpedance."}
+{"metric":311,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/37393412/","note":"Reviewed the use of trabecular bone score in osteoporosis. It specifically reports the risk thresholds established for L1 through L4."}
+{"metric":280,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/16754925/","note":"Evaluated heel ultrasound T-score thresholds for detecting osteoporosis."}
+{"metric":281,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/28472463/","note":"Investigated the genetic determinants of broadband ultrasound attenuation at the heel."}
+{"metric":926,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/40533101/","note":"Compared oxygen pulse during exercise in preterm and term-born groups."}
+{"metric":6520,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/29191931/","note":"Produced European reference percentiles for the number of sit-ups in 30 seconds."}
+{"metric":60,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/24570599/","note":"Assessed the validity of sit-and-reach distance as an indicator of hamstring and lower back flexibility."}
+{"metric":6525,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/24570599/","note":"Reported separate validity correlations for the back-saver sit-and-reach. See Table 2."}
+{"metric":6530,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/24570599/","note":"Table 2 separately pools the correlations between the chair sit-and-reach and criterion measures of flexibility."}
+{"metric":923,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/31846469/","note":"The knee strength review pooled the repeatability of peak knee-extension torque separately from flexion."}
+{"metric":918,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/28893312/","note":"Evaluated validity and repeatability of the Four Square Step Test."}
+{"metric":866,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/37561948/","note":"Compared animal fluency performance across groups at risk of Alzheimer’s disease."}
+{"metric":869,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/34864818/","note":"Investigated genetic associations with the number of correct digit-symbol substitutions."}
+{"metric":892,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/40570684/","note":"Pooled correlations between Symbol Digit Modalities Test scores and corpus callosum volume."}
+{"metric":6461,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/40622488/","note":"Compared NIH Toolbox Pattern Comparison processing speed in clinical and reference samples."}
+{"metric":872,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/32493204/","note":"The review examined Trail Making Test performance in migraine, with a separate analysis of Part A completion time."}
+{"metric":879,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/24236016/","note":"Compared fluid intelligence test scores in children with and without learning difficulties."}
+{"metric":77,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/36208588/","note":"Compared device estimates of slow-wave sleep duration with reference recordings."}
+{"metric":1875,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/31006560/","note":"Established reference values for the number of arousals per hour of sleep in healthy adults."}
+{"metric":1880,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/36117421/","note":"Pooled the number of periodic limb movements per hour of sleep in people with and without multiple sclerosis."}
+{"metric":6485,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/36117421/","note":"Compared the periodic limb movement arousal index in multiple sclerosis and controls."}
+{"metric":158,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/32407461/","note":"Pooled relationships between individual characteristics and word recognition scores in cochlear implant users."}
+{"metric":967,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/38457562/","note":"Compared basophil counts in people with and without metabolic syndrome."}
+{"metric":971,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/38339981/","note":"Evaluated the absolute blood eosinophil count as a predictor of later asthma."}
+{"metric":972,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/22205504/","note":"Assessed the prognostic value of absolute lymphocyte count at diagnosis of diffuse large B-cell lymphoma."}
+{"metric":973,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/33591628/","note":"Studied pretreatment absolute monocyte count as a prognostic marker in solid tumors."}
+{"metric":974,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/31443653/","note":"Evaluated the blood neutrophil count as a predictor of pneumonia in COPD."}
+{"metric":994,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/39428746/","note":"Pooled diagnostic sensitivity and specificity of blood eosinophil percentage for rhinosinusitis."}
+{"metric":1022,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/35714138/","note":"Compared lymphocyte percentages in survivors and non-survivors of a viral illness."}
+{"metric":1040,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/35714138/","note":"Compared monocyte percentages in survivors and non-survivors of a viral illness."}
+{"metric":6684,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/31034807/","note":"Compared abdominal skinfold thickness in premenopausal and postmenopausal women."}
+{"metric":6628,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/37209044/","note":"Examined the relationship of mid-arm muscle circumference to all-cause mortality."}
+{"metric":6629,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/19349398/","note":"Assessed FEV₁/FEV₆ for diagnosing airway obstruction."}
+{"metric":966,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/24065153/","note":"Compared two-hour post-load plasma glucose across smoking groups."}
+{"metric":953,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/26620869/","note":"Examined blood glucose concentration in relation to colorectal cancer, using fasting samples."}
+{"metric":1239,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/24798807/","note":"Compared the accuracy of spot urine albumin concentration and the albumin-to-creatinine ratio."}
+{"metric":965,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/29742740/","note":"Pooled prognostic associations of serum LDH in osteosarcoma."}
+{"metric":864,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/31439471/","note":"Assessed serum uric acid as a predictor of all-cause and cardiovascular mortality."}
+{"metric":814,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/39373282/","note":"Compared holotranscobalamin concentrations in vegans and vegetarians."}
+{"metric":1461,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/31060563/","note":"Compared serum zinc between people with lung cancer and controls."}
+{"metric":1312,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/41821776/","note":"Examined serum 25-hydroxyvitamin D₃ in diabetic retinopathy separately from total vitamin D and the active metabolite."}
+{"metric":999,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/39268235/","note":"Assessed the prognostic value of preoperative plasma fibrinogen."}
+{"metric":993,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/41382012/","note":"Examined D-dimer levels in relation to survival and metastasis in gastric cancer."}
+{"metric":1100,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/23045257/","note":"Assessed the accuracy of a single serum progesterone result for identifying nonviable pregnancies."}
+{"metric":1110,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/37743443/","note":"Examined the prognostic value of stimulated thyroglobulin after thyroid surgery."}
+{"metric":1111,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/36166162/","note":"Compared serum total thyroxine in Alzheimer’s disease and controls."}
+{"metric":1113,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/37762355/","note":"Examined seasonal variation in free T3 concentration."}
+{"metric":6630,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/34214624/","note":"Pooled differences in height-indexed appendicular muscle mass between survivors and people who died. Measurement methods varied."}
+{"metric":161,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/40377807/","note":"Assessed the association between tooth count and frailty in older adults."}
+{"metric":6688,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/32681399/","note":"Examined the repeatability of maximal squat loads in test and retest sessions."}
+{"metric":6634,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/38416447/","note":"Tested whether bar velocity can estimate the back-squat one-repetition maximum."}
+{"metric":145,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/39612955/","note":"Related quantitative fecal hemoglobin in a prior negative test to later screening findings."}
+{"metric":1625,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/34855516/","note":"Assessed lung diffusing capacity for carbon monoxide as a marker of COPD severity and prognosis."}
+{"metric":1634,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/40436611/","note":"The authors compared static lung volumes after preterm and term birth and pooled residual volume separately from the RV/TLC ratio."}
+{"metric":1635,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/40055715/","note":"Examined baseline total lung capacity as a predictor of mortality in restrictive lung disease."}
+{"metric":1621,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/29275031/","note":"Evaluated the accuracy of fractional exhaled nitric oxide for diagnosing asthma."}
+{"metric":6689,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/11138607/","note":"The authors compared reference ranges for three acute-phase proteins, including serum alpha-1 antitrypsin, across 60 publications."}
+{"metric":6582,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/43073515/","note":"Pooled DunedinPACE associations with childhood adversity, including analyses stratified by age and sex."}
+{"metric":6636,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/39861925/","note":"Compared body fat estimates from relative fat mass with reference methods."}
+{"metric":6637,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/40148946/","note":"Evaluated whether the body roundness index predicts fatty liver disease."}
+{"metric":6641,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/42207172/","note":"Evaluated grip strength divided by body weight for identifying high cardiometabolic risk."}
+{"metric":6649,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/39394945/","note":"The authors tested how accurately the FAST score identified fibrotic steatohepatitis."}
+{"metric":6651,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/21633379/","note":"Compared echocardiographic left ventricular mass across populations, including mass indexed to body surface area."}
+{"metric":6656,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/31493664/","note":"Reviewed reproducibility of heart rate recovery at 120 seconds."}
+{"metric":6692,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/26787216/","note":"Examined the heritability of maximal oxygen uptake, including directly measured VO₂max per kilogram."}
+{"metric":6699,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/36904159/","note":"Compared body-fat estimates from the Carter equation with other equations in professional soccer players."}
+{"metric":6700,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/36904159/","note":"Reported the mean sum for the specified six skinfold sites separately from the eight-site sum in Table 7."}
+{"metric":6705,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/38619016/","note":"Evaluated agreement between creatinine clearance from shorter and 24-hour urine collections."}
+{"metric":1324,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/34645650/","note":"Estimated mortality associations separately for measured blood alpha-linolenic acid. Blood fractions and scales varied across studies."}
+{"metric":1325,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/34645650/","note":"The authors studied tissue alpha-linolenic acid and mortality, with separate red-cell analyses in supplementary figures 3 and 4."}
+{"metric":1331,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/19819683/","note":"Compared blood arachidonic acid in people with learning disorders and controls."}
+{"metric":1332,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/27087497/","note":"Compared red-cell arachidonic acid in bipolar disorder and controls."}
+{"metric":1352,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/39365172/","note":"Supplementary eTable 13 separately pools blood DHA in mmol/L and as a percentage of total fatty acids."}
+{"metric":1353,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/28528591/","note":"Compared erythrocyte DHA with DHA in plasma lipid fractions."}
+{"metric":1370,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/40515761/","note":"Examined colorectal cancer risk across circulating EPA concentrations."}
+{"metric":1371,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/28528591/","note":"Compared erythrocyte EPA with EPA in plasma lipid fractions."}
+{"metric":1387,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/39365172/","note":"Supplementary eTable 13 separately analyzes linoleic acid in mmol/L and as a percentage of total fatty acids."}
+{"metric":1388,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/27087497/","note":"Compared red-cell linoleic acid in bipolar disorder and controls."}
+{"metric":777,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/23709415/","note":"Examined blood ammonia levels in relation to Helicobacter pylori infection in people with cirrhosis."}
+{"metric":793,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/34256241/","note":"Assessed CK-MB concentrations in relation to COVID-19 severity and mortality."}
+{"metric":958,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/26620869/","note":"Examined blood glucose concentration in relation to colorectal cancer, using fasting samples."}
+{"metric":970,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/43121487/","note":"Reported absolute CD8 counts separately from CD8 percentages in the analysis of Parkinson’s disease."}
+{"metric":992,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/43121487/","note":"Compared CD8 T-cell percentages in Parkinson’s disease and controls separately from absolute CD8 counts."}
+{"metric":990,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/40491119/","note":"The authors examined the CD4/CD8 ratio as a predictor of response to lung cancer immunotherapy."}
+{"metric":1033,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/29854818/","note":"Compared mean platelet volume in gestational diabetes and healthy pregnancies."}
+{"metric":1055,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/31335726/","note":"The meta-analysis compared platelet indices, including plateletcrit, in people with and without diabetic retinopathy."}
+{"metric":1056,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/37725416/","note":"Reviewed platelet distribution width in relation to COVID-19 severity and mortality."}
+{"metric":1101,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/22642493/","note":"Examined serum prolactin levels in relation to occupational lead exposure."}
+{"metric":1112,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/37878891/","note":"Assessed total T3 and free T3 as predictors of pregnancy complications."}
+{"metric":1234,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/19349632/","note":"Compared small and large LDL particle concentrations as predictors of cardiovascular events."}
+{"metric":1240,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/24798807/","note":"Compared the accuracy of spot urine albumin concentration and the albumin-to-creatinine ratio."}
+{"metric":1241,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/24798807/","note":"Compared the accuracy of spot urine albumin concentration and the albumin-to-creatinine ratio."}
+{"metric":1275,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/24798807/","note":"Compared the accuracy of spot urine albumin concentration and the albumin-to-creatinine ratio."}
+{"metric":1261,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/30877459/","note":"Examined liver MRI proton density fat fraction for detecting and grading steatosis."}
+{"metric":1265,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/39763293/","note":"Tested MRI R2* estimates of liver iron against thresholds in mg/g."}
+{"metric":1485,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/21775970/","note":"Assessed daily urinary calcium excretion and thresholds for hypercalciuria."}
+{"metric":1434,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/41250018/","note":"Examined hypertension risk across circulating selenium concentrations."}
+{"metric":2154,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/41250018/","note":"Examined hypertension risk across circulating selenium concentrations."}
+{"metric":1454,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/26765415/","note":"Transferrin was among the measures of iron status assessed in relation to gestational diabetes."}
+{"metric":1462,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/28039099/","note":"The meta-analysis evaluated the controlled attenuation parameter for detecting and grading liver fat."}
+{"metric":773,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/31784814/","note":"The authors combined measurements of daily urine volume in children to test the assumption of one litre per day."}
+{"metric":860,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/31784814/","note":"The authors combined measurements of daily urine volume in children to test the assumption of one litre per day."}
+{"metric":1587,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/31784814/","note":"The authors combined measurements of daily urine volume in children to test the assumption of one litre per day."}
+{"metric":1588,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/31784814/","note":"The authors combined measurements of daily urine volume in children to test the assumption of one litre per day."}
+{"metric":1594,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/39762581/","note":"The review assessed mid-expiratory flow (FEF25–75) as a test for bronchial hyperresponsiveness."}
+{"metric":1626,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/24137574/","note":"The authors pooled maximum inspiratory pressure measurements to establish healthy adult reference values."}
+{"metric":6515,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/38277805/","note":"Established normal maximal expiratory pressures in children and adolescents."}
+{"metric":1671,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/40943614/","note":"Compared central corneal thickness by diabetes status."}
+{"metric":1807,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/40035189/","note":"Compared retinal nerve fiber layer thickness in COPD and controls."}
+{"metric":159,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/19263761/","note":"Reviewed the accuracy and reliability of measuring periodontal pocket depth with a probe."}
+{"metric":14,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/40278181/","note":"Compared the percentage of time spent in atrial fibrillation measured by wearables and reference electrocardiography."}
+{"metric":546,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/40417787/","note":"Estimated reference limits for premature beats per day from Holter monitoring."}
+{"metric":6471,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/40796120/","note":"Related the fraction of premature ventricular beats to ventricular dysfunction in children."}
+{"metric":65,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/24450373/","note":"Compared step length between limbs and with controls in hip osteoarthritis."}
+{"metric":144,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/31917870/","note":"Estimated reference values for voids per day from bladder diaries in healthy women."}
+{"metric":917,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/23725644/","note":"Compared finger-tapping performance in people with depression and healthy controls."}
+{"metric":930,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/37294322/","note":"The authors assessed agreement between standard Nine-Hole Peg Test performance and alternative assessments."}
+{"metric":6519,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/29191931/","note":"Table 2 pools reference centiles for the time to complete the EUROFIT plate-tapping test."}
+{"metric":931,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/39086060/","note":"Reviewed the reliability and validity of pinch strength measurement."}
+{"metric":935,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/38041188/","note":"Evaluated the single-leg heel-rise test as a measure of plantar flexor endurance in dancers."}
+{"metric":936,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/39414723/","note":"Compared single-leg forward hop distance after ACL reconstruction with uninjured controls."}
+{"metric":1102,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/33260149/","note":"Compared semen volume in men with and without metabolic syndrome."}
+{"metric":1105,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/28413887/","note":"Assessed changes in sperm concentration among European men over 50 years."}
+{"metric":1106,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/41254767/","note":"Examined embryo euploidy across levels of sperm DNA fragmentation."}
+{"metric":1107,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/29129781/","note":"Evaluated the percentage of normally shaped sperm by strict criteria as a predictor of pregnancy after insemination."}
+{"metric":1108,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/33260149/","note":"Compared total sperm motility in men with and without metabolic syndrome."}
+{"metric":1109,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/33260149/","note":"Compared sperm vitality in men with and without metabolic syndrome."}
+{"metric":1560,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/37121596/","note":"Evaluated post-void residual volume for identifying cauda equina syndrome."}
+{"metric":6517,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/35107557/","note":"Assessed peak cough flow as a predictor of successful removal of a breathing tube."}
+{"metric":6635,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/35717418/","note":"Examined the relationship of fat mass divided by height squared to all-cause mortality."}
+{"metric":6638,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/39897072/","note":"Evaluated how well ABSI discriminated cardiometabolic risk in youth."}
+{"metric":6639,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/38926783/","note":"Compared the diagnostic performance of the conicity index with other obesity indices."}
+{"metric":6640,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/31336469/","note":"Evaluated the visceral adiposity index as a predictor of type 2 diabetes."}
+{"metric":6645,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/24891021/","note":"Compared QUICKI against clamp-measured insulin sensitivity in 35 studies, separately from revised QUICKI."}
+{"metric":6652,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/33372377/","note":"Evaluated indexed left atrial volume as a predictor of outcomes in acute coronary syndrome."}
+{"metric":6660,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/34755597/","note":"The authors tested sleep apnea severity indices against cancer outcomes, including the percentage of sleep below 90% oxygen saturation."}
+{"metric":6572,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/43073515/","note":"The summary table reports a separate pooled coefficient for the Horvath Skin & Blood clock and early adversity."}
+{"metric":6801,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/22179327/","note":"Estimated the prevalence of APOE ε4 carriers and people with two ε4 copies among patients with Alzheimer’s disease."}
+{"metric":6803,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/26072975/","note":"Compared diabetic nephropathy risk by the number of MTHFR 677T alleles."}
+{"metric":6804,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/23553028/","note":"Assessed colorectal cancer risk by HFE C282Y genotype, including people with two copies."}
+{"metric":6805,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/23063643/","note":"Evaluated HFE H63D genotype in relation to amyotrophic lateral sclerosis."}
+{"metric":6806,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/25060292/","note":"Compared liver disease risk across zero, one and two copies of the PNPLA3 I148M variant."}
+{"metric":6807,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/31752753/","note":"Examined liver cancer risk across TM6SF2 genotypes, including two versus fewer copies."}
+{"metric":6830,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/34325762/","note":"Examined the relationship between birth weight and earnings in adulthood."}
+{"metric":6831,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/41334879/","note":"Pooled age at menarche across Norwegian birth cohorts."}
+{"metric":6832,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/38700014/","note":"Assessed ischemic stroke risk by age at menopause."}
+{"metric":6855,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/39873412/","note":"Reviewed measurement error, validity and responsiveness of the Mini-BESTest."}
+{"metric":6856,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/30593986/","note":"Evaluated the standing Functional Reach Test, its protocols and reference distances."}
+{"metric":6860,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/33967070/","note":"The review evaluated reliability, measurement error and validity of walking speed on the ten-metre test."}
+{"metric":6862,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/34631241/","note":"Pooled Y-Balance composite scores and compared them across sports."}
+{"metric":6869,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/41783454/","note":"The authors pooled relative peak power in the countermovement jump across six studies of athletes before and after lockdown."}
+{"metric":6870,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/41220348/","note":"Assessed the Barthel Index for patient selection before urological surgery."}
+{"metric":6877,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/30489442/","note":"Reviewed one-minute chair rise protocols, reference values and measurement properties."}
+{"metric":6878,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/31639377/","note":"Estimated a threshold for the coefficient of variation of stride time."}
+{"metric":6879,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/31639377/","note":"Estimated a threshold for the coefficient of variation of stride length."}
+{"metric":6888,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/39575586/","note":"Used the Vermeulen equation to estimate free testosterone and study its associations with age and BMI."}
+{"metric":6891,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/30194634/","note":"Compared TSH receptor antibody tests as biomarkers of Graves’ eye disease."}
+{"metric":6892,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/18524797/","note":"Evaluated mortality across serum growth hormone thresholds in acromegaly."}
+{"metric":6894,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/28414180/","note":"Assessed whether circulating TNF-alpha differed in type 2 diabetes with and without kidney disease."}
+{"metric":6895,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/28866452/","note":"Evaluated circulating interleukin-6 as a predictor of cardiovascular and all-cause mortality."}
+{"metric":6903,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/31236414/","note":"The authors tested associations of Lp-PLA₂ activity and mass with stroke risk separately."}
+{"metric":6915,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/39183633/","note":"The review examined predictors of grip strength over time, explicitly reporting annual changes in maximal grip in kg/year."}
+{"metric":6916,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/31665000/","note":"Assessed the annual rate of FEV1 decline across body mass index categories in COPD, with post-bronchodilator measures."}
+{"metric":6921,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/10937543/","note":"The authors estimated the annual change in MMSE points in Alzheimer’s disease and studied factors affecting that rate."}
+{"metric":6924,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/25069669/","note":"Assessed associations between the standard deviation of systolic pressure over three or more visits and cardiovascular events and mortality."}
+{"metric":6926,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/25069669/","note":"Assessed health outcomes in relation to the standard deviation of diastolic pressure over three or more visits."}
+{"metric":6928,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/26882469/","note":"Compared percentage nocturnal diastolic dipping in people with and without HIV."}
+{"metric":6929,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/39233504/","note":"Examined kidney function decline in relation to within-person HbA1c variation."}
+{"metric":6930,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/43108286/","note":"The review evaluated long-term glycemic variability and cardiovascular outcomes. It separately analyzed the coefficient of variation of fasting plasma glucose."}
+{"metric":6931,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/36624453/","note":"Examined risk across definitions of weight variability, including average successive variability between weigh-ins."}
+{"metric":6933,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/38097538/","note":"Estimated differences in relative delta power under eyes-open and eyes-closed conditions."}
+{"metric":6934,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/38097538/","note":"The review compared relative theta power between autistic and neurotypical participants separately from absolute power."}
+{"metric":6935,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/38097538/","note":"Compared resting relative alpha power in autism and control groups."}
+{"metric":6936,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/38097538/","note":"The review compared relative beta power between autistic and neurotypical participants separately from absolute power."}
+{"metric":143,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/32232384/","note":"Assessed associations between bowel movement frequency and rectal cancer risk."}
+{"metric":6948,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/26439242/","note":"Analyzed fracture risk across numbers of live births."}
+{"metric":7048,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/32967840/","note":"Combined mortality estimates for the waist-to-thigh ratio from two cohorts."}
+{"metric":7052,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/41079192/","note":"Assessed associations of weight-adjusted waist index with cardiovascular outcomes."}
+{"metric":7057,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/36921951/","note":"The authors explicitly studied the fat mass to fat-free mass ratio and combined cohort results by random-effects meta-analysis. Measurement methods included DXA."}
+{"metric":173,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/34566888/","note":"The authors studied fat distribution in polycystic ovary syndrome and pooled seven studies measuring absolute android fat."}
+{"metric":478,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/42038528/","note":"The authors compared body composition measures as predictors of type 2 diabetes and pooled estimates for measured trunk fat mass."}
+{"metric":532,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/40652247/","note":"Assessed agreement between cardiac output devices and reference methods in septic shock."}
+{"metric":536,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/26597821/","note":"Compared central and brachial pulse pressure as markers of damage to organs."}
+{"metric":587,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/22541420/","note":"The authors tested the accuracy of three-dimensional echocardiography for measuring left ventricular mass."}
+{"metric":680,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/25052820/","note":"Evaluated brachial pulse pressure as a predictor of cardiovascular and all-cause mortality."}
+{"metric":922,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/27663764/","note":"The jump review synthesized peak power separately to assess how it tracks neuromuscular changes."}
+{"metric":1296,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/37723414/","note":"Compared plasma neurofilament light in mild cognitive impairment and Alzheimer’s disease."}
+{"metric":1313,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/39994867/","note":"Combined five studies to estimate variation in baseline plasma 4-pyridoxic acid."}
+{"metric":2610,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/39365172/","note":"Supplementary eTable 13 separately analyzes total monounsaturated fatty acids in absolute and relative units."}
+{"metric":6479,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/35309521/","note":"The authors assessed repeatability of peak force in the isometric mid-thigh pull."}
+{"metric":6498,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/36872589/","note":"Compared mean center-of-pressure sway velocity across directions."}
+{"metric":6611,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/33668077/","note":"The review assessed the diagnostic accuracy of the ELF test for advanced liver fibrosis and cirrhosis."}
+{"metric":6615,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/36626319/","note":"Reviewed mortality prediction by the laboratory frailty index. Specific test panels and cutoffs differ across studies."}
+{"metric":6677,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/42649434/","note":"Examined how accurately plasma phosphorylated tau 217 identifies amyloid pathology against PET."}
+{"metric":437,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/42417187/","note":"Pooled subcutaneous fat volumes and compared estimates from different imaging methods."}
+{"metric":432,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/22037972/","note":"Pooled fracture risk per unit decrease in calcaneal ultrasound speed of sound."}
+{"metric":946,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/38551616/","note":"Related the preoperative VE/VCO₂ slope to postoperative mortality."}
+{"metric":1295,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/41703957/","note":"The review pooled plasma GFAP separately in three studies of progression from mild cognitive impairment to dementia."}
+{"metric":1299,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/40372550/","note":"Evaluated serum neurofilament light for monitoring multiple sclerosis."}
+{"metric":1263,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/40956404/","note":"Assessed accuracy of MRI methods for estimating liver iron concentration."}
+{"metric":6674,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/37694993/","note":"Evaluated the MAST score for predicting hepatic decompensation using individual participant data."}
+{"metric":6702,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/38548479/","note":"Assessed the accuracy of the 1980 Cunningham equation for basal metabolic rate."}
+{"metric":1264,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/40220846/","note":"Investigated how liver iron-corrected T1 changes with treatment and its use for monitoring liver disease."}
+{"metric":6516,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/36779856/","note":"The authors compared measures of respiratory dysfunction, including sniff nasal inspiratory pressure, in Parkinson’s disease and controls."}
+{"metric":1794,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/22552846/","note":"Assessed odor identification tests for predicting Alzheimer’s dementia."}
+{"metric":1801,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/18534736/","note":"Compared the reproducibility of manual and electronic probes for measuring clinical attachment level."}
+{"metric":1863,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/33907856/","note":"Compared vestibulo-ocular reflex gain across semicircular canals in positional vertigo."}
+{"metric":527,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/23041097/","note":"Evaluated brachial flow-mediated dilation as a predictor of future cardiovascular events."}
+{"metric":915,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/33460576/","note":"Pooled the fraction of the gait cycle in double support in multiple sclerosis."}
+{"metric":6646,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/24891021/","note":"Compared the Matsuda index with direct measurements of insulin sensitivity using a clamp."}
+{"metric":6659,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/43072160/","note":"Evaluated cardiovascular risk prediction by apnea-specific hypoxic burden, using the apnea–hypopnea index as a benchmark."}
+{"metric":6570,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/31001624/","note":"The review evaluated DNA methylation age and its health associations separately for the Horvath and Hannum clocks."}
+{"metric":6571,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/31001624/","note":"The authors evaluated Hannum DNA methylation age and its relationships with age, BMI and smoking separately from the Horvath clock."}
+{"metric":6884,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/38263483/","note":"Pooled time-loss injuries per 1,000 hours of sport among female youth athletes."}
+{"metric":6893,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/35883490/","note":"Examined cardiovascular outcomes across GDF-15 concentrations in diabetes."}
+{"metric":6897,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/29173602/","note":"Evaluated the relationship between circulating oxidized LDL and atherosclerotic cardiovascular disease."}
+{"metric":6899,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/32320775/","note":"Reviewed concentrations of urinary 8-isoprostane, including creatinine-normalized estimates."}
+{"metric":6904,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/41337904/","note":"Assessed gut microbial diversity in alcohol-related liver disease, including a separate comparison of the Shannon index."}
+{"metric":6906,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/41337904/","note":"The authors directly compared microbial diversity measures in alcohol-related liver disease, including Pielou evenness."}
+{"metric":6914,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/23333817/","note":"Compared leukocyte telomere loss rates in base pairs per year across study designs."}
+{"metric":6925,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/29051214/","note":"Pooled cardiovascular outcomes in relation to systolic 24-hour average real variability."}
+{"metric":18,"allow":false,"note":"The reviews pooled changes on standing across different time points. I found no review that targeted this exact interval separately."}
+{"metric":48,"allow":false,"note":"The rowing review surveyed performance tests. I could not confirm a separate meta-analysis of fixed-distance rowing time."}
+{"metric":56,"allow":false,"note":"The military review discussed push-ups as an injury predictor. It did not pool a separate estimate for push-up counts."}
+{"metric":58,"allow":false,"note":"The climbing review reported individual studies of pull-up repetitions. I could not verify an analysis pooling them."}
+{"metric":59,"allow":false,"note":"Climbing reviews target finger hangs on edges or bent-arm holds. I found no review focused on straight-arm dead hang time on a pull-up bar."}
+{"metric":61,"allow":false,"note":"The senior fitness review presented separate national reference values. It did not combine them in a meta-analysis for this test."}
+{"metric":66,"allow":false,"note":"The reviews evaluated differences between steps or limbs. Neither verified the device metric of percent of walking time spent walking asymmetrically."}
+{"metric":78,"allow":false,"note":"Studies of wrist temperature rhythms and ovulation did not establish a review focused on the overnight deviation from a personal baseline."}
+{"metric":90,"allow":false,"note":"The review reported time below range descriptively. I could not verify a separate meta-analysis of time below 70 mg/dL as the measurement under study."}
+{"metric":91,"allow":false,"note":"The prediabetes review pooled time above 140 mg/dL. The entry requires time above 180 mg/dL."}
+{"metric":172,"allow":false,"note":"Android fat and whole-body lean mass were analyzed. Neither gives the fat-free mass of the android region."}
+{"metric":174,"allow":false,"note":"The review evaluated a ratio of fat to lean mass. I found no dedicated review of android lean mass."}
+{"metric":197,"allow":false,"note":"A tennis review reported arm bone content by dominance in mg/mm. I could not confirm arm mineral mass in grams for these entries."}
+{"metric":203,"allow":false,"note":"Arm lean mass appeared in individual resistance-training studies. The synthesis compared overall hypertrophy across measurement methods."}
+{"metric":208,"allow":false,"note":"A tennis review reported arm bone content by dominance in mg/mm. I could not confirm arm mineral mass in grams for these entries."}
+{"metric":211,"allow":false,"note":"Arm fat-free mass appeared in one drug trial. The review targeted efficacy and safety by age, without a separate arm outcome."}
+{"metric":212,"allow":false,"note":"One trial reported arm fat mass. The vibration review addressed overall body composition and did not set out to compare arm fat."}
+{"metric":213,"allow":false,"note":"Arm lean mass appeared in individual resistance-training studies. The synthesis compared overall hypertrophy across measurement methods."}
+{"metric":243,"allow":false,"note":"Found femoral shaft density and mineral content for other hip regions. No separate result for shaft mineral content."}
+{"metric":244,"allow":false,"note":"Found femoral shaft density as an exercise outcome. No review focused on this shaft measurement was verified."}
+{"metric":247,"allow":false,"note":"Total hip mineral content was a readout in supplementation studies. Reviews of hip density address a different measure."}
+{"metric":250,"allow":false,"note":"This bone site appeared in a table of individual exercise studies. The review did not target its mineral content separately."}
+{"metric":252,"allow":false,"note":"The reviews reported trochanter density in g/cm². No separate result for the site-specific T-score."}
+{"metric":256,"allow":false,"note":"This bone site appeared in a table of individual exercise studies. The review did not target its mineral content separately."}
+{"metric":258,"allow":false,"note":"Found raw density at Ward’s triangle and T-scores for the neck or total hip. The site and scale must both match."}
+{"metric":264,"allow":false,"note":"The studies considered gynoid fat mass and percentage. I found no dedicated review of gynoid lean mass."}
+{"metric":270,"allow":false,"note":"A vitamin D review listed head mineral content among the outcomes collected. It reported effects for the whole body and the body excluding the head."}
+{"metric":275,"allow":false,"note":"Found skull mineral density and total lean mass. Neither evaluates head lean mass including mineral."}
+{"metric":304,"allow":false,"note":"A COVID-19 review used CT-based first-vertebra measurements. No separate result verified for L1 areal density in g/cm²."}
+{"metric":308,"allow":false,"note":"One study reported L1–L4 mineral content. The review did not single out this region and outcome. Reviews of density use a different measure."}
+{"metric":325,"allow":false,"note":"The arm fat ratio in one analysis was arm fat divided by total body fat. This entry divides by arm mass instead."}
+{"metric":330,"allow":false,"note":"Reviews used leg mineral content to evaluate sports or exercise. The observational regional analyses I verified focused on leg density."}
+{"metric":332,"allow":false,"note":"One immobilization trial reported leg fat-free mass. The review pooled several indicators of muscle size without targeting this definition."}
+{"metric":333,"allow":false,"note":"The fat mass review reported the combined leg percentage. I could not verify a separate left- or right-leg estimate."}
+{"metric":336,"allow":false,"note":"Rib density was reported in a cirrhosis review. Rib mineral content in grams is a different endpoint."}
+{"metric":337,"allow":false,"note":"Rib density was a value in one cirrhosis study’s data table. The review did not evaluate it as a distinct outcome."}
+{"metric":340,"allow":false,"note":"Reviews used leg mineral content to evaluate sports or exercise. The observational regional analyses I verified focused on leg density."}
+{"metric":349,"allow":false,"note":"Reviews used leg mineral content to evaluate sports or exercise. The observational regional analyses I verified focused on leg density."}
+{"metric":352,"allow":false,"note":"One immobilization trial reported leg fat-free mass. The review pooled several indicators of muscle size without targeting this definition."}
+{"metric":378,"allow":false,"note":"A review listed pelvic mineral content among the collected outcomes but gave no separate pelvic estimate in its results."}
+{"metric":403,"allow":false,"note":"Rib density was reported in a cirrhosis review. Rib mineral content in grams is a different endpoint."}
+{"metric":407,"allow":false,"note":"A tennis review reported arm bone content by dominance in mg/mm. I could not confirm arm mineral mass in grams for these entries."}
+{"metric":408,"allow":false,"note":"The review pooled regional bone density. A separate estimate for the named left or right limb could not be verified."}
+{"metric":410,"allow":false,"note":"Arm lean mass appeared in individual resistance-training studies. The synthesis compared overall hypertrophy across measurement methods."}
+{"metric":411,"allow":false,"note":"Arm fat-free mass appeared in one drug trial. The review targeted efficacy and safety by age, without a separate arm outcome."}
+{"metric":412,"allow":false,"note":"The arm fat ratio in one analysis was arm fat divided by total body fat. This entry divides by arm mass instead."}
+{"metric":418,"allow":false,"note":"The review pooled regional bone density. A separate estimate for the named left or right limb could not be verified."}
+{"metric":420,"allow":false,"note":"The review pooled leg measurements. I could not verify a separate result for the named side."}
+{"metric":421,"allow":false,"note":"One immobilization trial reported leg fat-free mass. The review pooled several indicators of muscle size without targeting this definition."}
+{"metric":422,"allow":false,"note":"The fat mass review reported the combined leg percentage. I could not verify a separate left- or right-leg estimate."}
+{"metric":425,"allow":false,"note":"Rib density was reported in a cirrhosis review. Rib mineral content in grams is a different endpoint."}
+{"metric":426,"allow":false,"note":"Rib density was a value in one cirrhosis study’s data table. The review did not evaluate it as a distinct outcome."}
+{"metric":429,"allow":false,"note":"Found the diameter as a diet trial outcome. No review focused on sagittal abdominal diameter was verified."}
+{"metric":433,"allow":false,"note":"Spinal mineral content was an exercise outcome. The regional comparisons I verified concerned density."}
+{"metric":436,"allow":false,"note":"A review specifically sought subcutaneous fat mass but found no DXA data. Other syntheses measured area or thickness rather than mass."}
+{"metric":440,"allow":false,"note":"Found total-body-less-head mineral content in supplementation studies. No review focused on this particular measure was verified."}
+{"metric":452,"allow":false,"note":"Found thoracic volumetric density by CT. The requested scan reports areal density in g/cm²."}
+{"metric":475,"allow":false,"note":"The bed-rest review listed trunk mineral content from one experiment. No separate review objective for this measurement was verified."}
+{"metric":581,"allow":false,"note":"The ankle blood pressure review used the lower ankle value across sides. It did not report the named side and replicate separately."}
+{"metric":582,"allow":false,"note":"The ankle blood pressure review used the lower ankle value across sides. It did not report the named side and replicate separately."}
+{"metric":583,"allow":false,"note":"The ankle blood pressure review used the lower ankle value across sides. It did not report the named side and replicate separately."}
+{"metric":674,"allow":false,"note":"Reviews evaluated the percentage fall, the night-to-day ratio or dipping categories. This entry specifies the absolute fall in mmHg."}
+{"metric":677,"allow":false,"note":"The autonomic review discussed heart rate during tilt testing. It provided no verified pooled result for the change on standing."}
+{"metric":697,"allow":false,"note":"The nitrate review studied a supplement. Other reviews examined pressure during exercise. I found no review focused on the recovery reading."}
+{"metric":698,"allow":false,"note":"The reviews I found studied the fall in heart rate after exercise, rather than the actual pulse at each recovery stage."}
+{"metric":699,"allow":false,"note":"The nitrate review studied a supplement. Other reviews examined pressure during exercise. I found no review focused on the recovery reading."}
+{"metric":700,"allow":false,"note":"The nitrate review studied a supplement. Other reviews examined pressure during exercise. I found no review focused on the recovery reading."}
+{"metric":701,"allow":false,"note":"The reviews I found studied the fall in heart rate after exercise, rather than the actual pulse at each recovery stage."}
+{"metric":702,"allow":false,"note":"The nitrate review studied a supplement. Other reviews examined pressure during exercise. I found no review focused on the recovery reading."}
+{"metric":703,"allow":false,"note":"The nitrate review studied a supplement. Other reviews examined pressure during exercise. I found no review focused on the recovery reading."}
+{"metric":704,"allow":false,"note":"The reviews I found studied the fall in heart rate after exercise, rather than the actual pulse at each recovery stage."}
+{"metric":705,"allow":false,"note":"The nitrate review studied a supplement. Other reviews examined pressure during exercise. I found no review focused on the recovery reading."}
+{"metric":711,"allow":false,"note":"The ankle blood pressure review used the lower ankle value across sides. It did not report the named side and replicate separately."}
+{"metric":712,"allow":false,"note":"The ankle blood pressure review used the lower ankle value across sides. It did not report the named side and replicate separately."}
+{"metric":713,"allow":false,"note":"The ankle blood pressure review used the lower ankle value across sides. It did not report the named side and replicate separately."}
+{"metric":725,"allow":false,"note":"I verified diastolic pressure at peak exercise and systolic pressure at moderate workloads, but no review focused on submaximal stage diastolic readings."}
+{"metric":726,"allow":false,"note":"The review assessed submaximal exercise responses. I could not verify results for the named exercise stage."}
+{"metric":728,"allow":false,"note":"The review assessed submaximal exercise responses. I could not verify results for the named exercise stage."}
+{"metric":729,"allow":false,"note":"I verified diastolic pressure at peak exercise and systolic pressure at moderate workloads, but no review focused on submaximal stage diastolic readings."}
+{"metric":730,"allow":false,"note":"The review assessed submaximal exercise responses. I could not verify results for the named exercise stage."}
+{"metric":732,"allow":false,"note":"The review assessed submaximal exercise responses. I could not verify results for the named exercise stage."}
+{"metric":749,"allow":false,"note":"I found reviews of drugs for controlling ventricular rate in atrial fibrillation. I could not verify a review focused on the rate itself."}
+{"metric":750,"allow":false,"note":"Found diastolic pressure at rest, exercise stages and recovery. The warm-up reading was not evaluated separately."}
+{"metric":751,"allow":false,"note":"Warm-ups were used in exercise protocols. No separate analysis of heart rate during that initial phase was verified."}
+{"metric":752,"allow":false,"note":"Found systolic pressure during exercise and recovery. No separate result for the warm-up phase."}
+{"metric":862,"allow":false,"note":"The iron-status review described unsaturated binding capacity. I could not verify an analysis pooling this specific measurement."}
+{"metric":912,"allow":false,"note":"Studies used core temperature rise to assess acclimatization, caffeine or cooling strategies. I could not verify a review focused on the rise itself."}
+{"metric":928,"allow":false,"note":"I found reviews of knee-extension torque, body-weight-normalized strength and treatments. No qualifying review of peak force in newtons was verified."}
+{"metric":941,"allow":false,"note":"The diabetes review described differences in Achilles tendon thickness across studies. It did not pool a thickness estimate."}
+{"metric":1048,"allow":false,"note":"Reviews assessed nucleated red cells, often per 100 white cells. A separate evaluation of the absolute count per unit volume was not verified."}
+{"metric":1253,"allow":false,"note":"Urinary creatinine appeared as the denominator of ratios or in clearance tests. I found no review targeting the urine concentration itself."}
+{"metric":1277,"allow":false,"note":"Urinary creatinine appeared as the denominator of ratios or in clearance tests. I found no review targeting the urine concentration itself."}
+{"metric":1304,"allow":false,"note":"The reviews evaluated the Valsalva ratio or baroreflex sensitivity. Neither reports the heart rate change in beats per minute."}
+{"metric":1376,"allow":false,"note":"Located erythrocyte folate and circulating unmetabolized folic acid. No result verified for folic acid specifically in red cells."}
+{"metric":1418,"allow":false,"note":"I found meal and exercise experiments using triglyceride changes. No qualifying synthesis of the timed, baseline-subtracted response was verified."}
+{"metric":1520,"allow":false,"note":"Urinary creatinine appeared as the denominator of ratios or in clearance tests. I found no review targeting the urine concentration itself."}
+{"metric":1521,"allow":false,"note":"Urinary creatinine appeared as the denominator of ratios or in clearance tests. I found no review targeting the urine concentration itself."}
+{"metric":1522,"allow":false,"note":"Urinary creatinine appeared as the denominator of ratios or in clearance tests. I found no review targeting the urine concentration itself."}
+{"metric":1523,"allow":false,"note":"Urinary creatinine appeared as the denominator of ratios or in clearance tests. I found no review targeting the urine concentration itself."}
+{"metric":1609,"allow":false,"note":"Reviews assessed spirometry or the change after a bronchodilator. No review was verified for this post-dose flow measurement separately."}
+{"metric":1614,"allow":false,"note":"The reviews timed audible breathing with a stethoscope or listed the spirometer output without reporting its result."}
+{"metric":1615,"allow":false,"note":"The lung function review reported FEF75 from one study. Other papers used it as a treatment outcome or studied the wider 25–75% interval."}
+{"metric":1752,"allow":false,"note":"A frequency-specific meta-analysis exists, but I could not verify a separate estimate for this ear and reading. The review pooled thresholds across ears."}
+{"metric":1753,"allow":false,"note":"A frequency-specific meta-analysis exists, but I could not verify a separate estimate for this ear and reading. The review pooled thresholds across ears."}
+{"metric":1754,"allow":false,"note":"A frequency-specific meta-analysis exists, but I could not verify a separate estimate for this ear and reading. The review pooled thresholds across ears."}
+{"metric":1755,"allow":false,"note":"The noise exposure review combined several frequencies. I could not verify a separate estimate for 3 kHz in the specified ear."}
+{"metric":1756,"allow":false,"note":"A frequency-specific meta-analysis exists, but I could not verify a separate estimate for this ear and reading. The review pooled thresholds across ears."}
+{"metric":1757,"allow":false,"note":"A frequency-specific meta-analysis exists, but I could not verify a separate estimate for this ear and reading. The review pooled thresholds across ears."}
+{"metric":1758,"allow":false,"note":"A frequency-specific meta-analysis exists, but I could not verify a separate estimate for this ear and reading. The review pooled thresholds across ears."}
+{"metric":1759,"allow":false,"note":"A frequency-specific meta-analysis exists, but I could not verify a separate estimate for this ear and reading. The review pooled thresholds across ears."}
+{"metric":1760,"allow":false,"note":"A frequency-specific meta-analysis exists, but I could not verify a separate estimate for this ear and reading. The review pooled thresholds across ears."}
+{"metric":1761,"allow":false,"note":"A frequency-specific meta-analysis exists, but I could not verify a separate estimate for this ear and reading. The review pooled thresholds across ears."}
+{"metric":1762,"allow":false,"note":"A frequency-specific meta-analysis exists, but I could not verify a separate estimate for this ear and reading. The review pooled thresholds across ears."}
+{"metric":1763,"allow":false,"note":"The noise exposure review combined several frequencies. I could not verify a separate estimate for 3 kHz in the specified ear."}
+{"metric":1764,"allow":false,"note":"A frequency-specific meta-analysis exists, but I could not verify a separate estimate for this ear and reading. The review pooled thresholds across ears."}
+{"metric":1765,"allow":false,"note":"A frequency-specific meta-analysis exists, but I could not verify a separate estimate for this ear and reading. The review pooled thresholds across ears."}
+{"metric":1766,"allow":false,"note":"A frequency-specific meta-analysis exists, but I could not verify a separate estimate for this ear and reading. The review pooled thresholds across ears."}
+{"metric":1767,"allow":false,"note":"A frequency-specific meta-analysis exists, but I could not verify a separate estimate for this ear and reading. The review pooled thresholds across ears."}
+{"metric":1817,"allow":false,"note":"A frequency-specific meta-analysis exists, but I could not verify a separate estimate for this ear and reading. The review pooled thresholds across ears."}
+{"metric":1818,"allow":false,"note":"A frequency-specific meta-analysis exists, but I could not verify a separate estimate for this ear and reading. The review pooled thresholds across ears."}
+{"metric":1819,"allow":false,"note":"A frequency-specific meta-analysis exists, but I could not verify a separate estimate for this ear and reading. The review pooled thresholds across ears."}
+{"metric":1820,"allow":false,"note":"The noise exposure review combined several frequencies. I could not verify a separate estimate for 3 kHz in the specified ear."}
+{"metric":1821,"allow":false,"note":"A frequency-specific meta-analysis exists, but I could not verify a separate estimate for this ear and reading. The review pooled thresholds across ears."}
+{"metric":1822,"allow":false,"note":"A frequency-specific meta-analysis exists, but I could not verify a separate estimate for this ear and reading. The review pooled thresholds across ears."}
+{"metric":1823,"allow":false,"note":"A frequency-specific meta-analysis exists, but I could not verify a separate estimate for this ear and reading. The review pooled thresholds across ears."}
+{"metric":1824,"allow":false,"note":"A frequency-specific meta-analysis exists, but I could not verify a separate estimate for this ear and reading. The review pooled thresholds across ears."}
+{"metric":1825,"allow":false,"note":"A frequency-specific meta-analysis exists, but I could not verify a separate estimate for this ear and reading. The review pooled thresholds across ears."}
+{"metric":1826,"allow":false,"note":"A frequency-specific meta-analysis exists, but I could not verify a separate estimate for this ear and reading. The review pooled thresholds across ears."}
+{"metric":1827,"allow":false,"note":"A frequency-specific meta-analysis exists, but I could not verify a separate estimate for this ear and reading. The review pooled thresholds across ears."}
+{"metric":1829,"allow":false,"note":"A frequency-specific meta-analysis exists, but I could not verify a separate estimate for this ear and reading. The review pooled thresholds across ears."}
+{"metric":1830,"allow":false,"note":"A frequency-specific meta-analysis exists, but I could not verify a separate estimate for this ear and reading. The review pooled thresholds across ears."}
+{"metric":1831,"allow":false,"note":"A frequency-specific meta-analysis exists, but I could not verify a separate estimate for this ear and reading. The review pooled thresholds across ears."}
+{"metric":1832,"allow":false,"note":"A frequency-specific meta-analysis exists, but I could not verify a separate estimate for this ear and reading. The review pooled thresholds across ears."}
+{"metric":2553,"allow":false,"note":"Located LDL particle counts and ordinary LDL cholesterol. Neither establishes a result for the NMR-derived clinical LDL cholesterol field."}
+{"metric":6450,"allow":false,"note":"Found studies of older Raven matrices. No review result verified for the Raven’s 2 paper score or ability estimate."}
+{"metric":6451,"allow":false,"note":"A study in a review of individual and group intelligence used the ICAR-16. Its 16-item score was not a main subject of that review."}
+{"metric":6460,"allow":false,"note":"The sleep-loss review reported median times from individual studies. I found no review focused on median latency in the ten-minute PVT."}
+{"metric":6467,"allow":false,"note":"The reviews pooled changes on standing across different time points. I found no review that targeted this exact interval separately."}
+{"metric":6468,"allow":false,"note":"The reviews pooled changes on standing across different time points. I found no review that targeted this exact interval separately."}
+{"metric":6469,"allow":false,"note":"The reviews pooled changes on standing across different time points. I found no review that targeted this exact interval separately."}
+{"metric":6474,"allow":false,"note":"The field-test review described validation studies of this protocol. I could not verify a separate meta-analysis of its performance."}
+{"metric":6477,"allow":false,"note":"Peak cycling work rate was an outcome in exercise training studies. I could not verify a synthesis focused on maximal incremental wattage itself."}
+{"metric":6482,"allow":false,"note":"The reviews used home REI in individual studies or combined sleep event indices. No review focused on events per hour of home monitoring was verified."}
+{"metric":6487,"allow":false,"note":"The glucose-monitoring trials assessed treatment effectiveness. I found no qualifying synthesis centered on time beyond this specific threshold."}
+{"metric":6488,"allow":false,"note":"The glucose-monitoring trials assessed treatment effectiveness. I found no qualifying synthesis centered on time beyond this specific threshold."}
+{"metric":6490,"allow":false,"note":"Maximum plaque thickness appeared in an individual imaging study. The review targeted plaque vulnerability across imaging methods."}
+{"metric":6526,"allow":false,"note":"The modified pull-up featured in one study of youth fitness. The review focused on the prevalence of adequate endurance across tests."}
+{"metric":6529,"allow":false,"note":"I found reviews of shuttle-run performance or estimated oxygen uptake, without a separate evaluation of 15 m PACER laps."}
+{"metric":6532,"allow":false,"note":"The senior fitness review presented separate national reference values. It did not combine them in a meta-analysis for this test."}
+{"metric":6533,"allow":false,"note":"The feet-together stance featured in balance batteries. Its ten-second duration was not a distinct subject of a review I could verify."}
+{"metric":6534,"allow":false,"note":"A physical function review reported semi-tandem performance. I could not verify a focus on the timed, ten-second stance."}
+{"metric":6535,"allow":false,"note":"An ankle-instability meta-analysis pooled performance on firm and foam surfaces. I could not establish that it pooled the duration of a ten-second tandem hold."}
+{"metric":6539,"allow":false,"note":"Reviews of physical performance tests discussed this distance. I could not verify a separate pooled estimate for the specified walk."}
+{"metric":6540,"allow":false,"note":"Reviews of physical performance tests discussed this distance. I could not verify a separate pooled estimate for the specified walk."}
+{"metric":6604,"allow":false,"note":"GMI appeared as an additional outcome or a substitute for mean glucose. I did not verify a synthesis focused on GMI itself."}
+{"metric":6618,"allow":false,"note":"The review compared cognitive screens. It reported individual diagnostic estimates for the patient section without an identifiable separate meta-analysis."}
+{"metric":6680,"allow":false,"note":"The field-test review described validation studies of this protocol. I could not verify a separate meta-analysis of its performance."}
+{"metric":6681,"allow":false,"note":"The field-test review described validation studies of this protocol. I could not verify a separate meta-analysis of its performance."}
+{"metric":6625,"allow":false,"note":"The ratio appeared in one study inside a review of sarcopenic obesity. The authors did not set out to evaluate waist-to-calf ratio."}
+{"metric":449,"allow":false,"note":"I found thigh skinfold as a readout in physical activity programs, without a separate review of this skinfold."}
+{"metric":25,"allow":false,"note":"Grip-strength studies reported forearm circumference as a predictor. I could not verify a separate pooled association."}
+{"metric":301,"allow":false,"note":"The review compared equations that use knee height, without a separate meta-analysis of knee height itself."}
+{"metric":178,"allow":false,"note":"The android-to-gynoid ratio appeared as an additional analysis in a study centered on activity and BMI. No review focused on the ratio was verified."}
+{"metric":347,"allow":false,"note":"The regional fat percentage in the review could include bone in the denominator. It does not establish the soft-tissue fat fraction."}
+{"metric":323,"allow":false,"note":"One trial reported arm fat mass. The vibration review addressed overall body composition and did not set out to compare arm fat."}
+{"metric":331,"allow":false,"note":"The review pooled leg measurements. I could not verify a separate result for the named side."}
+{"metric":409,"allow":false,"note":"One trial reported arm fat mass. The vibration review addressed overall body composition and did not set out to compare arm fat."}
+{"metric":419,"allow":false,"note":"The review pooled leg measurements. I could not verify a separate result for the named side."}
+{"metric":442,"allow":false,"note":"The reviews targeted whole-body fat or regional fat. I could not verify a separate evaluation of this subtotal excluding the head."}
+{"metric":324,"allow":false,"note":"Arm fat-free mass appeared in one drug trial. The review targeted efficacy and safety by age, without a separate arm outcome."}
+{"metric":45,"allow":false,"note":"The FTP20 review was a scoping review. Another synthesis used threshold power to set workload and examined subsequent time-trial power."}
+{"metric":57,"allow":false,"note":"The review summarized the reliability of several fitness tests. I could not establish a pooled result for plank time."}
+{"metric":6523,"allow":false,"note":"A review of muscle endurance included one study reporting paced curl-ups. The specific FitnessGram repetition score was not a review objective."}
+{"metric":6531,"allow":false,"note":"The senior fitness review presented separate national reference values. It did not combine them in a meta-analysis for this test."}
+{"metric":942,"allow":false,"note":"The walking-test reviews assessed other distances or gait speed. I found no synthesis focused on elapsed time over this distance."}
+{"metric":943,"allow":false,"note":"The walking-test reviews assessed other distances or gait speed. I found no synthesis focused on elapsed time over this distance."}
+{"metric":1606,"allow":false,"note":"Reviews focused on treatment responses or an airflow ratio. I could not verify a synthesis specifically about post-bronchodilator FEV₁."}
+{"metric":1599,"allow":false,"note":"I found an evaluation of the FEV₁/FEV₆ ratio, without a review centered on the six-second volume on its own under this condition."}
+{"metric":1608,"allow":false,"note":"I found an evaluation of the FEV₁/FEV₆ ratio, without a review centered on the six-second volume on its own under this condition."}
+{"metric":894,"allow":false,"note":"Verbal fluency reviews combined several letters. I could not verify a separate review of the count for S alone."}
+{"metric":867,"allow":false,"note":"Individual studies used the CERAD word list. The reviews examined broader memory measures or deprescribing, without a separate evaluation of this score."}
+{"metric":868,"allow":false,"note":"Individual studies used the CERAD word list. The reviews examined broader memory measures or deprescribing, without a separate evaluation of this score."}
+{"metric":893,"allow":false,"note":"The broader memory analysis reported paired associates. I could not match the specific score and trial definition."}
+{"metric":907,"allow":false,"note":"Reviews compared total or delayed recall. I found no synthesis targeting the last-trial minus first-trial gain."}
+{"metric":6459,"allow":false,"note":"Inhibition reviews used different tasks. I found no review focusing on completion time for D-KEFS Color-Word Condition 3."}
+{"metric":79,"allow":false,"note":"Snoring minutes appeared in individual sleep-treatment trials. The review protocol naming snoring duration did not supply completed results."}
+{"metric":157,"allow":false,"note":"Reviews examined a range of hearing outcomes after implantation. I found no review focused on the 50% speech-in-noise threshold."}
+{"metric":6502,"allow":false,"note":"The review examined predictors of hearing aid satisfaction. QuickSIN was one of several tests considered."}
+{"metric":982,"allow":false,"note":"A genetic study of urticaria reported a follow-up analysis of basophil percentage. The review question did not address that percentage."}
+{"metric":1047,"allow":false,"note":"The acupuncture review reported neutrophil percentage as an additional result. I could not verify it as a main review subject."}
+{"metric":6682,"allow":false,"note":"A biceps skinfold correlation appeared in one study of lower-body strength. The review did not focus on the biceps measurement."}
+{"metric":6683,"allow":false,"note":"The skinfold reviews did not identify pectoral thickness as a separate measurement they set out to evaluate."}
+{"metric":6685,"allow":false,"note":"Midaxillary thickness appeared in a study of distance runners. The review did not assess that site separately."}
+{"metric":1571,"allow":false,"note":"The reviews measured protein output over time or a protein-to-creatinine ratio. This entry is the concentration in urine."}
+{"metric":1073,"allow":false,"note":"The review pooled outcomes by categories of blood in urine. It did not pool the microscopic cell count itself."}
+{"metric":831,"allow":false,"note":"Serum osmolality served as a reference to define dehydration. I could not verify an assessment of the measured concentration itself."}
+{"metric":1311,"allow":false,"note":"Reviews of D₂ supplementation used this as a readout. I found no qualifying synthesis of serum 25-hydroxyvitamin D₂ separately from D₃."}
+{"metric":1000,"allow":false,"note":"A systematic review addressed replacement therapy and dosing targets. It did not evaluate the functional fibrinogen assay separately."}
+{"metric":1828,"allow":false,"note":"The noise exposure review combined several frequencies. I could not verify a separate estimate for 3 kHz in the specified ear."}
+{"metric":171,"allow":false,"note":"Android fat measures were evaluated. No separate result for bone mass in this region was verified."}
+{"metric":239,"allow":false,"note":"Found exercise trials using femoral neck mineral content. The site-specific reviews I verified focused on density."}
+{"metric":261,"allow":false,"note":"Gynoid adiposity was assessed. No separate result for mineral mass within the gynoid region was verified."}
+{"metric":6631,"allow":false,"note":"The review compared several definitions of low muscle mass in an exploratory analysis. It did not focus on the appendicular mass to BMI ratio."}
+{"metric":6632,"allow":false,"note":"The diabetes review discussed this ratio alongside other measures without a separate meta-analysis of the ratio."}
+{"metric":1836,"allow":false,"note":"The digits-in-noise reviews assessed combined performance. A separate estimate for the individual ear could not be verified."}
+{"metric":6633,"allow":false,"note":"The digits-in-noise reviews assessed combined performance. A separate estimate for the individual ear could not be verified."}
+{"metric":6686,"allow":false,"note":"A childhood vision review covered binocular methods but I could not verify a synthesis of the near-print score in N units."}
+{"metric":6687,"allow":false,"note":"Reviews of brief dementia screens mainly assessed the composite screen. No separate evaluation of the three-word recall count was verified."}
+{"metric":6690,"allow":false,"note":"The article devoted to inspiratory capacity was a narrative review. The systematic reviews covered multiple lung volumes or drug effects."}
+{"metric":6642,"allow":false,"note":"The diabetes review discussed this ratio alongside other measures without a separate meta-analysis of the ratio."}
+{"metric":6643,"allow":false,"note":"The reviews I found converted HbA1c into estimated glucose to report results. They did not assess the ADAG estimate itself."}
+{"metric":6693,"allow":false,"note":"I found reviews of 12-minute run distance against measured oxygen uptake, but none evaluating this specific conversion equation."}
+{"metric":6694,"allow":false,"note":"I found measured heart rate reserve as a response to training. Most other reviews used a percentage or an age-predicted maximum."}
+{"metric":6696,"allow":false,"note":"Reviews assessed bioimpedance in general. I found no comparison targeting the Sergi equation for appendicular muscle mass."}
+{"metric":6697,"allow":false,"note":"I could not verify a systematic evaluation of the Kyle equation for whole-body fat-free mass."}
+{"metric":6698,"allow":false,"note":"I found no systematic comparison assessing the Navy circumference equation itself."}
+{"metric":6706,"allow":false,"note":"The review tabulated an individual result for this Grubb formula. It did not report a separate meta-analysis for the specified adult equation."}
+{"metric":1442,"allow":false,"note":"A pooled estimate combined stearic acid from different blood fractions. I could not verify a separate estimate for this specimen and scale."}
+{"metric":1443,"allow":false,"note":"A pooled estimate combined stearic acid from different blood fractions. I could not verify a separate estimate for this specimen and scale."}
+{"metric":507,"allow":false,"note":"Reviews of screening usually assessed percentage free PSA or a composite score. I could not verify a qualifying synthesis of free PSA concentration alone."}
+{"metric":810,"allow":false,"note":"Globulin appeared in broader blood panels. Reviews of the albumin-to-globulin ratio concern a different measurement."}
+{"metric":1065,"allow":false,"note":"The case reviews characterized a rare form of porphyria. Its mean red-cell protoporphyrin was a descriptive finding."}
+{"metric":1242,"allow":false,"note":"The review pooled spot urine albumin concentration. I could not verify a separate analysis for the stated time of day."}
+{"metric":1243,"allow":false,"note":"The review pooled spot urine albumin concentration. I could not verify a separate analysis for the stated time of day."}
+{"metric":1334,"allow":false,"note":"The reviews addressed bone metabolism or daily calcium excretion. No review specifically focused on urinary calcium concentration."}
+{"metric":1335,"allow":false,"note":"The reviews addressed bone metabolism or daily calcium excretion. No review specifically focused on urinary calcium concentration."}
+{"metric":1336,"allow":false,"note":"The reviews addressed bone metabolism or daily calcium excretion. No review specifically focused on urinary calcium concentration."}
+{"metric":1337,"allow":false,"note":"The reviews addressed bone metabolism or daily calcium excretion. No review specifically focused on urinary calcium concentration."}
+{"metric":1338,"allow":false,"note":"The reviews addressed bone metabolism or daily calcium excretion. No review specifically focused on urinary calcium concentration."}
+{"metric":1391,"allow":false,"note":"I found urine magnesium concentration used to assess supplementation. Other studies measured 24-hour excretion or ratios."}
+{"metric":1392,"allow":false,"note":"I found urine magnesium concentration used to assess supplementation. Other studies measured 24-hour excretion or ratios."}
+{"metric":1393,"allow":false,"note":"I found urine magnesium concentration used to assess supplementation. Other studies measured 24-hour excretion or ratios."}
+{"metric":1394,"allow":false,"note":"I found urine magnesium concentration used to assess supplementation. Other studies measured 24-hour excretion or ratios."}
+{"metric":1395,"allow":false,"note":"I found urine magnesium concentration used to assess supplementation. Other studies measured 24-hour excretion or ratios."}
+{"metric":1602,"allow":false,"note":"Reviews assessed spirometry or the change after a bronchodilator. No review was verified for this post-dose flow measurement separately."}
+{"metric":1595,"allow":false,"note":"The reviews timed audible breathing with a stethoscope or listed the spirometer output without reporting its result."}
+{"metric":1603,"allow":false,"note":"The timed expirations in diagnostic reviews were usually measured by auscultation. No post-bronchodilator spirometry time was verified."}
+{"metric":1596,"allow":false,"note":"I found half-second expiratory volume in vitamin C trials. No review centered on that specific volume was verified."}
+{"metric":1597,"allow":false,"note":"I could not verify a systematic review targeting baseline expiratory volume at 0.75 seconds."}
+{"metric":1598,"allow":false,"note":"I found work on spirometry ratios but no synthesis targeting the volume expired at three seconds itself."}
+{"metric":1604,"allow":false,"note":"I found a synthesis of half-second volumes at baseline, without a distinct analysis of post-bronchodilator values."}
+{"metric":1605,"allow":false,"note":"No review I found focused on 0.75-second expiratory volume specifically after bronchodilation."}
+{"metric":1607,"allow":false,"note":"No review I found focused on three-second expiratory volume after bronchodilation."}
+{"metric":1789,"allow":false,"note":"The reviews looked at the effects of positive airway pressure, anesthesia or other treatments. I found no qualifying synthesis of tympanometric pressure itself."}
+{"metric":1790,"allow":false,"note":"The reviews looked at the effects of positive airway pressure, anesthesia or other treatments. I found no qualifying synthesis of tympanometric pressure itself."}
+{"metric":1802,"allow":false,"note":"The tympanometry reviews I found assessed middle-ear pressure or diagnostic categories without a distinct evaluation of ear canal volume."}
+{"metric":1803,"allow":false,"note":"The tympanometry reviews I found assessed middle-ear pressure or diagnostic categories without a distinct evaluation of ear canal volume."}
+{"metric":1859,"allow":false,"note":"The reviews I found covered other tympanometry results. I could not verify one focused on quantitative compliance."}
+{"metric":160,"allow":false,"note":"The periodontal review combined several gingival inflammation scores. I could not verify a separate pooled percentage of sites bleeding on probing."}
+{"metric":1869,"allow":false,"note":"Reviews covered the presence or early onset of graying. I could not verify a synthesis of the percentage of gray hairs."}
+{"metric":1867,"allow":false,"note":"I found the proportion in the growth phase as a hair treatment outcome. I could not verify a synthesis focused on the fraction itself."}
+{"metric":1870,"allow":false,"note":"I found reviews of average hair diameter and signs of thinning, without a separate assessment of variation in shaft diameter."}
+{"metric":1871,"allow":false,"note":"The genetic study measured follicular units and hairs per unit. Intervention reviews used hair density as a treatment outcome."}
+{"metric":6470,"allow":false,"note":"The reviews I found assessed atrial beats per hour or day or thresholds for frequent beats. I could not verify one targeting the percentage of all beats."}
+{"metric":141,"allow":false,"note":"The reviews assessed daily glucose excretion, glucose ratios or qualitative tests. I found none targeting urine glucose concentration itself."}
+{"metric":914,"allow":false,"note":"Reviews used the Wingate fatigue index in intervention trials. I could not verify a synthesis focused on percentage power decline itself."}
+{"metric":927,"allow":false,"note":"The genetic association review analyzed Wingate performance. I could not verify pooled results specific to absolute peak sprint power."}
+{"metric":1303,"allow":false,"note":"A review of pain control during cannulation reported blood pressure. Autonomic testing reviews focused on the Valsalva ratio or other measures."}
+{"metric":6514,"allow":false,"note":"The training review pooled changes in static breath-hold time. I could not verify separate results for official in-water timing."}
+{"metric":6647,"allow":false,"note":"The insulin-delivery review designated time in range as primary and the glycemia risk index as secondary. I found no review focused on this index."}
+{"metric":6658,"allow":false,"note":"Trials tested whether communicating lung age affected smoking cessation. No evaluation of the Morris–Temple estimate itself was verified."}
+{"metric":6816,"allow":false,"note":"The familial hypercholesterolemia reviews grouped LDLR carriers or classified affected alleles. They did not test a count of distinct pathogenic LDLR variants per person."}
+{"metric":6817,"allow":false,"note":"Counts of reported PCSK9 variants across studies and patient carrier status do not measure the number of distinct pathogenic variants in each person."}
+{"metric":6819,"allow":false,"note":"The reviews compared BRCA1 carriers, noncarriers or variant locations. No analysis of each person’s distinct pathogenic variant count was verified."}
+{"metric":6829,"allow":false,"note":"Family history was usually recorded as present or absent. No synthesis of the count of first-degree relatives with premature coronary disease was verified."}
+{"metric":6834,"allow":false,"note":"A review listed the exact number of non-cancer illnesses among adjustment variables. It reported no result for the count itself."}
+{"metric":6835,"allow":false,"note":"Reviews reported fall prevalence or rates per person-year across different time windows. Neither verifies the specified 12-month count."}
+{"metric":6848,"allow":false,"note":"Reviews assessed several nocturnal erection parameters together. No review was verified for total duration alone."}
+{"metric":6849,"allow":false,"note":"One review used the count to assess testosterone treatment. I could verify norms for duration alone."}
+{"metric":6850,"allow":false,"note":"The Floor Transfer Test studies found were individual studies. A separate review of rising from the floor scored supports rather than completion time."}
+{"metric":6851,"allow":false,"note":"The test was listed in a review of multiple functional assessments. Its sitting–rising score was not the review question."}
+{"metric":6852,"allow":false,"note":"The review compared balance tests and tabulated their performance. A separate pooled estimate for this Tinetti score could not be verified."}
+{"metric":6853,"allow":false,"note":"The review compared balance tests and tabulated their performance. A separate pooled estimate for this Tinetti score could not be verified."}
+{"metric":6854,"allow":false,"note":"The review compared balance tests and tabulated their performance. A separate pooled estimate for this Tinetti score could not be verified."}
+{"metric":6857,"allow":false,"note":"Reviews covered several tests of gait and balance. I found no review dedicated to this scale."}
+{"metric":6858,"allow":false,"note":"Reviews covered several tests of gait and balance. I found no review dedicated to this scale."}
+{"metric":6859,"allow":false,"note":"Reviews covered several tests of gait and balance. I found no review dedicated to this scale."}
+{"metric":6865,"allow":false,"note":"The review considered several ways of assessing walking fatigability. This exact change in lap time was not its focus."}
+{"metric":6866,"allow":false,"note":"Published analyses pooled peak sit-to-stand power. The requested quantity is mean power during the rise."}
+{"metric":6867,"allow":false,"note":"I found reviews of stair-climbing time and absolute power. I could not verify a review evaluating stair-climbing power per kilogram."}
+{"metric":6871,"allow":false,"note":"The disability review compared instrument content and scoring. I could not verify a separate quantitative synthesis for this scale."}
+{"metric":6872,"allow":false,"note":"The disability review compared instrument content and scoring. I could not verify a separate quantitative synthesis for this scale."}
+{"metric":6875,"allow":false,"note":"Two reports of the test appeared in a climbing assessment catalogue. The review did not pool this endurance test."}
+{"metric":6880,"allow":false,"note":"A review reported whether any overnight admission occurred over 12 months. Other syntheses counted hospital visits without the overnight requirement."}
+{"metric":6881,"allow":false,"note":"The reviews I found studied the presence of recurrent infection or used the episode count to assess treatment. I could not verify a review of annual symptomatic episode counts."}
+{"metric":6882,"allow":false,"note":"Annual episode counts were used to judge interventions. I could not verify a review focused on this yearly measure."}
+{"metric":6887,"allow":false,"note":"The androgen review discussed equilibrium dialysis in individual studies. I could not verify a separate pooled result for that assay."}
+{"metric":6889,"allow":false,"note":"Pregnenolone appeared in search strategies. I could not verify a review assessing measured pregnenolone concentrations."}
+{"metric":6890,"allow":false,"note":"The reviews used reverse T3 to describe responses to medication, surgery or sleep deprivation. I found no separate assessment of the marker itself."}
+{"metric":6917,"allow":false,"note":"I found age gradients across different people. I could not verify a review focused on annual change in directly measured oxygen uptake within the same people."}
+{"metric":6918,"allow":false,"note":"I found studies of cumulative height loss and fracture, without a verified review of annual within-person height loss."}
+{"metric":6919,"allow":false,"note":"The closest synthesis evaluated annual percentage change. I could not verify an evaluation of absolute total hip mineral loss per year."}
+{"metric":6920,"allow":false,"note":"A study reported change in fast walking speed. I could not verify a review of annual change in usual walking speed."}
+{"metric":6927,"allow":false,"note":"The 24-hour variability review pooled systolic variability. Its results did not establish a distinct evaluation of the diastolic measure."}
+{"metric":6932,"allow":false,"note":"I found no systematic assessment of the coefficient of variation across seven daily RMSSD readings."}
+{"metric":7047,"allow":false,"note":"The reviews assessed thigh circumference or waist-to-thigh ratio. I could not verify one evaluating thigh circumference divided by height."}
+{"metric":7049,"allow":false,"note":"Reviews of upper-arm circumference did not establish an evaluation of the arm-to-height ratio."}
+{"metric":7050,"allow":false,"note":"I found reviews of waist and arm circumference separately. I could not verify a systematic evaluation of their ratio."}
+{"metric":7051,"allow":false,"note":"I found no systematic evaluation of calf circumference divided by height."}
+{"metric":7056,"allow":false,"note":"The review evaluated multiple anthropometric indicators. Upper arm fat area was not the focus."}
+{"metric":7058,"allow":false,"note":"The calf reviews I found did not evaluate the specific sex and BMI correction based on NHANES."}
+{"metric":7059,"allow":false,"note":"I found reviews comparing grip with body weight or BMI. I could not verify one evaluating grip divided by height squared."}
+{"metric":7060,"allow":false,"note":"Studies related grip to muscle mass. I did not verify a review of the ratio with DXA appendicular lean mass as the denominator."}
+{"metric":7061,"allow":false,"note":"I could not verify an assessment of one-repetition leg press maximum divided by body weight."}
+{"metric":7062,"allow":false,"note":"I found studies reporting oxygen uptake scaled to fat-free mass, without a verified systematic evaluation of the DXA-normalized peak measurement."}
+{"metric":7066,"allow":false,"note":"I found reviews of sleep timing and regularity, without a verified evaluation of the within-person standard deviation of sleep midpoints."}
+{"metric":7067,"allow":false,"note":"The heart-rate reviews concerned beat-to-beat changes. I found none focused on the spread of seven nightly means."}
+{"metric":262,"allow":false,"note":"No separate result for fat-free mass of the gynoid region was verified. Gynoid fat mass is a different quantity."}
+{"metric":274,"allow":false,"note":"Reviewed head measures concerned bone. No separate result for lean soft tissue in the head was verified."}
+{"metric":276,"allow":false,"note":"The percentage of fat in the head region could not be verified as an outcome. Whole-body fat percentage includes other regions."}
+{"metric":404,"allow":false,"note":"Rib density was a value in one cirrhosis study’s data table. The review did not evaluate it as a distinct outcome."}
+{"metric":445,"allow":false,"note":"The reviews targeted whole-body fat or regional fat. I could not verify a separate evaluation of this subtotal excluding the head."}
+{"metric":451,"allow":false,"note":"Found spinal mineral content for lumbar levels. No separate result for thoracic mineral content in grams was verified."}
+{"metric":483,"allow":false,"note":"I found no separate assessment of trunk fat-free mass including bone mineral. The soft-tissue lean measure excludes it."}
+{"metric":569,"allow":false,"note":"Heart rate accompanied pulse-wave recordings. I found no review evaluating heart rate from the specified PWA/PVR measurement."}
+{"metric":657,"allow":false,"note":"I found no systematic evaluation of mean arterial pressure from this pulse-wave recording protocol."}
+{"metric":1428,"allow":false,"note":"I found a review of change in respiratory quotient during a metabolic challenge and others that used it to judge treatments. None assessed the resting value itself."}
+{"metric":6449,"allow":false,"note":"Found studies of older Raven matrices. No review result verified for the Raven’s 2 paper score or ability estimate."}
+{"metric":176,"allow":false,"note":"The review measured fat as a percentage of mass. I could not verify this tissue fraction with bone excluded from the denominator."}
+{"metric":205,"allow":false,"note":"The arm fat ratio in one analysis was arm fat divided by total body fat. This entry divides by arm mass instead."}
+{"metric":214,"allow":false,"note":"The arm fat ratio in one analysis was arm fat divided by total body fat. This entry divides by arm mass instead."}
+{"metric":266,"allow":false,"note":"The review measured fat as a percentage of mass. I could not verify this tissue fraction with bone excluded from the denominator."}
+{"metric":355,"allow":false,"note":"The regional fat percentage in the review could include bone in the denominator. It does not establish the soft-tissue fat fraction."}
+{"metric":486,"allow":false,"note":"The regional fat percentage in the review could include bone in the denominator. It does not establish the soft-tissue fat fraction."}
+{"metric":469,"allow":false,"note":"The reviews used fat as a percentage of mass. No review was verified for the specific fraction with bone excluded from the denominator."}
+{"metric":443,"allow":false,"note":"The active video game review reported the subtotal lean mass index and standardized scores, without subtotal lean mass in grams."}
+{"metric":444,"allow":false,"note":"No result verified for total-body-less-head lean mass including bone mineral. The reported lean mass index uses a different denominator."}
+{"metric":904,"allow":false,"note":"The reviews I found assessed trail completion time, other summaries or a combined error measure. I could not verify an assessment of this trail’s separate error count."}
+{"metric":905,"allow":false,"note":"The reviews I found assessed trail completion time, other summaries or a combined error measure. I could not verify an assessment of this trail’s separate error count."}
+{"metric":298,"allow":false,"note":"The site-specific bone gain came from an individual study in a broader review of bone health. I found no review focused on this regional mineral content."}
+{"metric":303,"allow":false,"note":"The available results combined multiple lumbar levels or used density. No separate mineral content in grams was verified for this vertebra."}
+{"metric":313,"allow":false,"note":"The available results combined multiple lumbar levels or used density. No separate mineral content in grams was verified for this vertebra."}
+{"metric":316,"allow":false,"note":"The available results combined multiple lumbar levels or used density. No separate mineral content in grams was verified for this vertebra."}
+{"metric":319,"allow":false,"note":"The available results combined multiple lumbar levels or used density. No separate mineral content in grams was verified for this vertebra."}
+{"metric":910,"allow":false,"note":"I found reviews of knee-extension torque, body-weight-normalized strength and treatments. No qualifying review of peak force in newtons was verified."}
+{"metric":6708,"allow":false,"note":"Reviews of coronary calcium scores did not establish an evaluation of the specific MESA conversion into years."}
+{"metric":913,"allow":false,"note":"The balance reviews I found measured response timing, step length or the occurrence of a step. I could not verify an evaluation of corrective step count."}
+{"metric":6876,"allow":false,"note":"No review I found evaluated the specific repeated five-second quadriceps contractions at 60% of maximum with three seconds of rest."}
+{"metric":6898,"allow":false,"note":"A review of stretching reported this modified LDL marker as an outcome. I found no review specifically assessing MDA-LDL."}
+{"metric":6905,"allow":false,"note":"Reviews pooled measures labelled Simpson diversity. I could not verify that the combined results used 1 − D consistently."}
+{"metric":6910,"allow":false,"note":"I found descriptions of the inflammatory aging clock but no systematic review or meta-analysis focused on the iAge score."}
+{"metric":7055,"allow":false,"note":"I found arm area reported in individual studies. I could not verify a review assessing the uncorrected formula including bone."}

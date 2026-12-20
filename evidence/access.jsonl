@@ -1,0 +1,1068 @@
+{"metric":7,"measure":"Systolic blood pressure (resting mean)","allow":true,"route":"Vitals","row":5,"previous":true}
+{"metric":8,"measure":"Diastolic blood pressure (resting mean)","allow":true,"route":"Vitals","row":6,"previous":true}
+{"metric":9,"measure":"Resting heart rate (pulse)","allow":true,"route":"Vitals","row":7,"previous":true}
+{"metric":10,"measure":"Body temperature","allow":true,"route":"Vitals","row":8,"previous":true}
+{"metric":11,"measure":"Respiratory rate, including during sleep (breaths/min)","allow":true,"route":"Vitals","row":9,"previous":true}
+{"metric":12,"measure":"Peripheral oxygen saturation","allow":true,"route":"Vitals","row":10,"previous":true}
+{"metric":13,"measure":"Heart rate variability (SDNN)","allow":true,"route":"Wearable","row":11,"previous":true}
+{"metric":16,"measure":"Peak exercise heart rate","allow":true,"route":"Wearable","row":12,"previous":true}
+{"metric":17,"measure":"One-minute postexercise heart rate recovery","allow":true,"route":"Wearable","row":13,"previous":true}
+{"metric":18,"measure":"Orthostatic systolic BP change at 3 minutes","allow":true,"route":"Vitals","row":14,"previous":true}
+{"metric":19,"measure":"Body weight","allow":true,"route":"Anthropometry","row":15,"previous":true}
+{"metric":20,"measure":"Waist circumference","allow":true,"route":"Anthropometry","row":16,"previous":true}
+{"metric":21,"measure":"Hip circumference","allow":true,"route":"Anthropometry","row":17,"previous":true}
+{"metric":22,"measure":"Neck circumference","allow":true,"route":"Anthropometry","row":18,"previous":true}
+{"metric":26,"measure":"Height","allow":true,"route":"Anthropometry","row":19,"previous":true}
+{"metric":27,"measure":"Body mass index","allow":true,"route":"Anthropometry","row":20,"previous":true}
+{"metric":28,"measure":"Upper arm circumference","allow":true,"route":"Anthropometry","row":21,"previous":true}
+{"metric":29,"measure":"Thigh circumference","allow":true,"route":"Anthropometry","row":22,"previous":true}
+{"metric":30,"measure":"Calf circumference","allow":true,"route":"Anthropometry","row":23,"previous":true}
+{"metric":31,"measure":"Waist-to-height ratio","allow":true,"route":"Anthropometry","row":24,"previous":true}
+{"metric":32,"measure":"Waist-to-hip ratio","allow":true,"route":"Anthropometry","row":25,"previous":true}
+{"metric":36,"measure":"Fat-free mass index (FFMI)","allow":true,"route":"Estimate","row":26,"previous":true}
+{"metric":37,"measure":"Whole-body bone mineral density (DXA)","allow":false,"route":"Imaging","row":27,"previous":true}
+{"metric":39,"measure":"Cooper 12-minute run distance","allow":true,"route":"Field test","row":28,"previous":true}
+{"metric":48,"measure":"Fixed-distance rowing time","allow":true,"route":"Field test","row":29,"previous":true}
+{"metric":52,"measure":"Leg press one-repetition maximum","allow":true,"route":"Field test","row":30,"previous":true}
+{"metric":53,"measure":"Grip strength","allow":true,"route":"Hand dynamometer","row":31,"previous":true}
+{"metric":54,"measure":"Standing long jump distance","allow":true,"route":"Field test","row":32,"previous":true}
+{"metric":55,"measure":"20-meter shuttle-run stages","allow":true,"route":"Field test","row":33,"previous":true}
+{"metric":56,"measure":"Push-up repetitions","allow":true,"route":"Field test","row":34,"previous":true}
+{"metric":58,"measure":"Pull-up repetitions","allow":true,"route":"Field test","row":35,"previous":true}
+{"metric":59,"measure":"Dead hang time","allow":true,"route":"Field test","row":36,"previous":true}
+{"metric":61,"measure":"Arm-curl repetitions","allow":true,"route":"Field test","row":37,"previous":true}
+{"metric":62,"measure":"Two-minute step-test count","allow":true,"route":"Field test","row":38,"previous":true}
+{"metric":63,"measure":"Timed Up and Go","allow":true,"route":"Field test","row":39,"previous":true}
+{"metric":64,"measure":"Usual walking speed","allow":true,"route":"Field test","row":40,"previous":true}
+{"metric":66,"measure":"Walking asymmetry","allow":true,"route":"Home sensor","row":41,"previous":true}
+{"metric":71,"measure":"Sleep duration","allow":true,"route":"Home sensor","row":42,"previous":true}
+{"metric":72,"measure":"Sleep-onset latency","allow":true,"route":"Home sensor","row":43,"previous":true}
+{"metric":73,"measure":"Wake after sleep onset","allow":true,"route":"Home sensor","row":44,"previous":true}
+{"metric":74,"measure":"Sleep efficiency","allow":true,"route":"Home sensor","row":45,"previous":true}
+{"metric":75,"measure":"Sleep Regularity Index","allow":true,"route":"Home sensor","row":46,"previous":true}
+{"metric":76,"measure":"REM sleep duration","allow":false,"route":"Extended monitoring","row":47,"previous":true}
+{"metric":78,"measure":"Overnight wrist-temperature deviation","allow":true,"route":"Home sensor","row":48,"previous":true}
+{"metric":80,"measure":"Apnea–hypopnea index","allow":false,"route":"Extended monitoring","row":49,"previous":true}
+{"metric":81,"measure":"FEV₁ (best baseline value)","allow":true,"route":"Spirometry","row":50,"previous":true}
+{"metric":82,"measure":"Forced vital capacity (best baseline value)","allow":true,"route":"Spirometry","row":51,"previous":true}
+{"metric":83,"measure":"FEV1 to FVC ratio","allow":true,"route":"Spirometry","row":52,"previous":true}
+{"metric":84,"measure":"Peak expiratory flow (best baseline value)","allow":true,"route":"Spirometry","row":53,"previous":true}
+{"metric":85,"measure":"Fasting glucose","allow":true,"route":"Routine laboratory","row":54,"previous":true}
+{"metric":86,"measure":"After-meal glucose in daily life","allow":true,"route":"Common specimen","row":55,"previous":true}
+{"metric":87,"measure":"Hemoglobin A1c","allow":true,"route":"Routine laboratory","row":56,"previous":true}
+{"metric":88,"measure":"Mean continuous-monitor glucose","allow":false,"route":"Extended monitoring","row":57,"previous":true}
+{"metric":89,"measure":"CGM time in range (70–180 mg/dL)","allow":false,"route":"Extended monitoring","row":58,"previous":true}
+{"metric":90,"measure":"CGM time below range (<70 mg/dL)","allow":false,"route":"Extended monitoring","row":59,"previous":true}
+{"metric":91,"measure":"CGM time above range (>180 mg/dL)","allow":false,"route":"Extended monitoring","row":60,"previous":true}
+{"metric":92,"measure":"CGM glucose coefficient of variation","allow":false,"route":"Extended monitoring","row":61,"previous":true}
+{"metric":93,"measure":"LDL cholesterol (Friedewald)","allow":true,"route":"Routine laboratory","row":62,"previous":true}
+{"metric":94,"measure":"HDL cholesterol","allow":true,"route":"Routine laboratory","row":63,"previous":true}
+{"metric":95,"measure":"Total cholesterol","allow":true,"route":"Routine laboratory","row":64,"previous":true}
+{"metric":96,"measure":"Non-HDL cholesterol","allow":true,"route":"Routine laboratory","row":65,"previous":true}
+{"metric":97,"measure":"Triglycerides (fasting panel)","allow":true,"route":"Routine laboratory","row":66,"previous":true}
+{"metric":98,"measure":"Apolipoprotein B","allow":true,"route":"Routine laboratory","row":67,"previous":true}
+{"metric":99,"measure":"Lipoprotein(a)","allow":true,"route":"Routine laboratory","row":68,"previous":true}
+{"metric":100,"measure":"Hemoglobin","allow":true,"route":"Routine laboratory","row":69,"previous":true}
+{"metric":101,"measure":"Hematocrit","allow":true,"route":"Routine laboratory","row":70,"previous":true}
+{"metric":102,"measure":"Red blood cell count","allow":true,"route":"Routine laboratory","row":71,"previous":true}
+{"metric":103,"measure":"Mean corpuscular volume","allow":true,"route":"Routine laboratory","row":72,"previous":true}
+{"metric":104,"measure":"Mean corpuscular hemoglobin","allow":true,"route":"Routine laboratory","row":73,"previous":true}
+{"metric":105,"measure":"Mean corpuscular hemoglobin concentration","allow":true,"route":"Routine laboratory","row":74,"previous":true}
+{"metric":106,"measure":"Red cell distribution width","allow":true,"route":"Routine laboratory","row":75,"previous":true}
+{"metric":107,"measure":"Platelet count","allow":true,"route":"Routine laboratory","row":76,"previous":true}
+{"metric":108,"measure":"White blood cell count (blood)","allow":true,"route":"Routine laboratory","row":77,"previous":true}
+{"metric":109,"measure":"Creatinine","allow":true,"route":"Routine laboratory","row":78,"previous":true}
+{"metric":110,"measure":"Blood urea nitrogen","allow":true,"route":"Routine laboratory","row":79,"previous":true}
+{"metric":111,"measure":"Sodium","allow":true,"route":"Routine laboratory","row":80,"previous":true}
+{"metric":112,"measure":"Potassium","allow":true,"route":"Routine laboratory","row":81,"previous":true}
+{"metric":113,"measure":"Chloride","allow":true,"route":"Routine laboratory","row":82,"previous":true}
+{"metric":114,"measure":"Bicarbonate (reported as total CO₂)","allow":true,"route":"Routine laboratory","row":83,"previous":true}
+{"metric":115,"measure":"Calcium","allow":true,"route":"Routine laboratory","row":84,"previous":true}
+{"metric":117,"measure":"Cystatin C","allow":true,"route":"Cystatin C","row":85,"previous":true}
+{"metric":118,"measure":"Urine albumin-to-creatinine ratio","allow":true,"route":"Common specimen","row":86,"previous":true}
+{"metric":119,"measure":"Alanine aminotransferase","allow":true,"route":"Routine laboratory","row":87,"previous":true}
+{"metric":120,"measure":"Aspartate aminotransferase","allow":true,"route":"Routine laboratory","row":88,"previous":true}
+{"metric":121,"measure":"Alkaline phosphatase","allow":true,"route":"Routine laboratory","row":89,"previous":true}
+{"metric":122,"measure":"Total bilirubin","allow":true,"route":"Routine laboratory","row":90,"previous":true}
+{"metric":123,"measure":"Albumin","allow":true,"route":"Routine laboratory","row":91,"previous":true}
+{"metric":124,"measure":"Total protein","allow":true,"route":"Routine laboratory","row":92,"previous":true}
+{"metric":125,"measure":"Gamma-glutamyl transferase","allow":true,"route":"Routine laboratory","row":93,"previous":true}
+{"metric":126,"measure":"Ferritin","allow":true,"route":"Routine laboratory","row":94,"previous":true}
+{"metric":127,"measure":"Serum iron","allow":true,"route":"Routine laboratory","row":95,"previous":true}
+{"metric":128,"measure":"Total iron-binding capacity","allow":true,"route":"Routine laboratory","row":96,"previous":true}
+{"metric":129,"measure":"Transferrin saturation","allow":true,"route":"Routine laboratory","row":97,"previous":true}
+{"metric":130,"measure":"25-Hydroxyvitamin D","allow":true,"route":"Routine laboratory","row":98,"previous":true}
+{"metric":131,"measure":"Vitamin B12","allow":true,"route":"Routine laboratory","row":99,"previous":true}
+{"metric":132,"measure":"Folate","allow":true,"route":"Routine laboratory","row":100,"previous":true}
+{"metric":133,"measure":"Magnesium","allow":true,"route":"Routine laboratory","row":101,"previous":true}
+{"metric":135,"measure":"Erythrocyte sedimentation rate","allow":true,"route":"Routine laboratory","row":102,"previous":true}
+{"metric":136,"measure":"Thyroid-stimulating hormone","allow":true,"route":"Routine laboratory","row":103,"previous":true}
+{"metric":137,"measure":"Free thyroxine","allow":true,"route":"Routine laboratory","row":104,"previous":true}
+{"metric":138,"measure":"Total testosterone","allow":true,"route":"Routine laboratory","row":105,"previous":true}
+{"metric":139,"measure":"Estradiol","allow":true,"route":"Routine laboratory","row":106,"previous":true}
+{"metric":142,"measure":"Urine concentration (specific gravity)","allow":true,"route":"Common specimen","row":107,"previous":true}
+{"metric":150,"measure":"Quantitative urinary luteinizing hormone (LH)","allow":true,"route":"Common specimen","row":108,"previous":true}
+{"metric":153,"measure":"Spherical equivalent refractive error","allow":true,"route":"Routine examination","row":109,"previous":true}
+{"metric":154,"measure":"Intraocular pressure","allow":true,"route":"Routine examination","row":110,"previous":true}
+{"metric":155,"measure":"Visual field sensitivity","allow":false,"route":"Supervised protocol","row":111,"previous":true}
+{"metric":156,"measure":"Audiometric hearing threshold","allow":true,"route":"Routine examination","row":112,"previous":true}
+{"metric":162,"measure":"DMFT count (decayed, missing and filled teeth)","allow":true,"route":"Routine examination","row":113,"previous":true}
+{"metric":165,"measure":"Reaction time","allow":true,"route":"Simple task","row":114,"previous":true}
+{"metric":166,"measure":"Short-term number memory (digits recalled)","allow":true,"route":"Simple task","row":115,"previous":true}
+{"metric":167,"measure":"10P Liver PDFF (proton density fat fraction)","allow":false,"route":"Imaging","row":116,"previous":false}
+{"metric":172,"measure":"Android fat free mass","allow":false,"route":"Imaging","row":117,"previous":true}
+{"metric":174,"measure":"Android lean mass","allow":false,"route":"Imaging","row":118,"previous":true}
+{"metric":175,"measure":"Android percent fat","allow":false,"route":"Imaging","row":119,"previous":true}
+{"metric":196,"measure":"Appendicular lean mass","allow":false,"route":"Imaging","row":120,"previous":true}
+{"metric":197,"measure":"Left arm bone mineral content (DXA)","allow":false,"route":"Imaging","row":121,"previous":true}
+{"metric":198,"measure":"Left arm bone mineral density (DXA)","allow":false,"route":"Imaging","row":122,"previous":true}
+{"metric":203,"measure":"Left arm lean tissue mass (DXA)","allow":false,"route":"Imaging","row":123,"previous":true}
+{"metric":208,"measure":"Both arms, bone mineral content (DXA)","allow":false,"route":"Imaging","row":124,"previous":true}
+{"metric":209,"measure":"Both arms, bone mineral density (DXA)","allow":false,"route":"Imaging","row":125,"previous":true}
+{"metric":211,"measure":"Arms fat free mass","allow":false,"route":"Imaging","row":126,"previous":true}
+{"metric":212,"measure":"Arms fat mass","allow":false,"route":"Imaging","row":127,"previous":true}
+{"metric":213,"measure":"Arms lean mass","allow":false,"route":"Imaging","row":128,"previous":true}
+{"metric":218,"measure":"B2-B4 BMC (bone mineral content)","allow":false,"route":"Imaging","row":129,"previous":false}
+{"metric":219,"measure":"B2-B4 BMD (bone mineral density)","allow":false,"route":"Imaging","row":130,"previous":false}
+{"metric":224,"measure":"C-terminal telopeptide of type I collagen","allow":false,"route":"Special assay","row":131,"previous":true}
+{"metric":231,"measure":"Estimated fat-free mass","allow":true,"route":"Estimate","row":132,"previous":true}
+{"metric":232,"measure":"Estimated fat mass","allow":true,"route":"Estimate","row":133,"previous":true}
+{"metric":234,"measure":"Estimated percent body fat","allow":true,"route":"Estimate","row":134,"previous":true}
+{"metric":237,"measure":"Whole-body fat mass (DXA)","allow":false,"route":"Imaging","row":135,"previous":true}
+{"metric":240,"measure":"Femoral neck BMD","allow":false,"route":"Imaging","row":136,"previous":true}
+{"metric":241,"measure":"Femur lower neck BMD (bone mineral density)","allow":false,"route":"Imaging","row":137,"previous":false}
+{"metric":242,"measure":"Femur neck BMD (bone mineral density) T-score","allow":false,"route":"Imaging","row":138,"previous":true}
+{"metric":243,"measure":"Femur shaft BMC (bone mineral content)","allow":false,"route":"Imaging","row":139,"previous":true}
+{"metric":244,"measure":"Femur shaft BMD (bone mineral density)","allow":false,"route":"Imaging","row":140,"previous":true}
+{"metric":247,"measure":"Femur total BMC (bone mineral content)","allow":false,"route":"Imaging","row":141,"previous":true}
+{"metric":248,"measure":"Femur total BMD (bone mineral density)","allow":false,"route":"Imaging","row":142,"previous":true}
+{"metric":249,"measure":"Femur total BMD (bone mineral density) T-score","allow":false,"route":"Imaging","row":143,"previous":true}
+{"metric":250,"measure":"Femur troch BMC (bone mineral content)","allow":false,"route":"Imaging","row":144,"previous":true}
+{"metric":251,"measure":"Femur troch BMD (bone mineral density)","allow":false,"route":"Imaging","row":145,"previous":true}
+{"metric":252,"measure":"Femur troch BMD (bone mineral density) T-score","allow":false,"route":"Imaging","row":146,"previous":true}
+{"metric":254,"measure":"Femur upper neck BMD (bone mineral density)","allow":false,"route":"Imaging","row":147,"previous":false}
+{"metric":255,"measure":"Femur upper neck BMD (bone mineral density) T-score","allow":false,"route":"Imaging","row":148,"previous":false}
+{"metric":256,"measure":"Femur wards BMC (bone mineral content)","allow":false,"route":"Imaging","row":149,"previous":true}
+{"metric":257,"measure":"Femur wards BMD (bone mineral density)","allow":false,"route":"Imaging","row":150,"previous":true}
+{"metric":258,"measure":"Femur wards BMD (bone mineral density) T-score","allow":false,"route":"Imaging","row":151,"previous":true}
+{"metric":263,"measure":"Gynoid fat mass","allow":false,"route":"Imaging","row":152,"previous":true}
+{"metric":264,"measure":"Gynoid lean mass","allow":false,"route":"Imaging","row":153,"previous":true}
+{"metric":265,"measure":"Gynoid percent fat","allow":false,"route":"Imaging","row":154,"previous":true}
+{"metric":270,"measure":"Head BMC (bone mineral content)","allow":false,"route":"Imaging","row":155,"previous":true}
+{"metric":271,"measure":"Head BMD (bone mineral density)","allow":false,"route":"Imaging","row":156,"previous":true}
+{"metric":275,"measure":"Head Lean incl Bone Mineral Content","allow":false,"route":"Imaging","row":157,"previous":true}
+{"metric":278,"measure":"Heel bone mineral density (BMD)","allow":false,"route":"Imaging","row":158,"previous":true}
+{"metric":279,"measure":"Heel bone mineral density (BMD) T-score, automated","allow":false,"route":"Imaging","row":159,"previous":true}
+{"metric":299,"measure":"Intertrochanter BMD","allow":false,"route":"Imaging","row":160,"previous":true}
+{"metric":304,"measure":"L1 BMD","allow":false,"route":"Imaging","row":161,"previous":true}
+{"metric":308,"measure":"L1–L4 bone mineral content (lumbar DXA)","allow":false,"route":"Imaging","row":162,"previous":true}
+{"metric":309,"measure":"L1–L4 bone mineral density (lumbar DXA)","allow":false,"route":"Imaging","row":163,"previous":true}
+{"metric":310,"measure":"L1-L4 BMD (bone mineral density) T-score","allow":false,"route":"Imaging","row":164,"previous":true}
+{"metric":314,"measure":"L2 BMD","allow":false,"route":"Imaging","row":165,"previous":true}
+{"metric":317,"measure":"L3 BMD","allow":false,"route":"Imaging","row":166,"previous":true}
+{"metric":320,"measure":"L4 BMD","allow":false,"route":"Imaging","row":167,"previous":true}
+{"metric":322,"measure":"Whole-body lean soft tissue mass (DXA)","allow":false,"route":"Imaging","row":168,"previous":true}
+{"metric":325,"measure":"Left Arm Percent Fat","allow":false,"route":"Imaging","row":169,"previous":true}
+{"metric":330,"measure":"Left leg bone mineral content (DXA)","allow":false,"route":"Imaging","row":170,"previous":true}
+{"metric":332,"measure":"Left Leg Lean incl Bone Mineral Content","allow":false,"route":"Imaging","row":171,"previous":true}
+{"metric":333,"measure":"Left Leg Percent Fat","allow":false,"route":"Imaging","row":172,"previous":true}
+{"metric":336,"measure":"Left Ribs Bone Mineral Content","allow":false,"route":"Imaging","row":173,"previous":true}
+{"metric":337,"measure":"Left Ribs Bone Mineral Density","allow":false,"route":"Imaging","row":174,"previous":true}
+{"metric":340,"measure":"Right leg bone mineral content (DXA)","allow":false,"route":"Imaging","row":175,"previous":true}
+{"metric":341,"measure":"Left leg bone mineral density (DXA)","allow":false,"route":"Imaging","row":176,"previous":true}
+{"metric":345,"measure":"Left leg lean tissue mass (DXA)","allow":false,"route":"Imaging","row":177,"previous":true}
+{"metric":349,"measure":"Both legs, bone mineral content (DXA)","allow":false,"route":"Imaging","row":178,"previous":true}
+{"metric":350,"measure":"Both legs, bone mineral density (DXA)","allow":false,"route":"Imaging","row":179,"previous":true}
+{"metric":352,"measure":"Legs fat free mass","allow":false,"route":"Imaging","row":180,"previous":true}
+{"metric":353,"measure":"Legs fat mass","allow":false,"route":"Imaging","row":181,"previous":true}
+{"metric":354,"measure":"Both legs, lean tissue mass (DXA)","allow":false,"route":"Imaging","row":182,"previous":true}
+{"metric":359,"measure":"Lumbar spine bone mineral content (whole-body DXA)","allow":false,"route":"Imaging","row":183,"previous":true}
+{"metric":360,"measure":"Lumbar spine bone mineral density (whole-body DXA)","allow":false,"route":"Imaging","row":184,"previous":true}
+{"metric":377,"measure":"Pelvis BMD (bone mineral density)","allow":false,"route":"Imaging","row":185,"previous":true}
+{"metric":378,"measure":"Pelvis Bone Mineral Content","allow":false,"route":"Imaging","row":186,"previous":true}
+{"metric":397,"measure":"Procollagen type I N-terminal propeptide","allow":false,"route":"Special assay","row":187,"previous":true}
+{"metric":403,"measure":"Ribs BMC (bone mineral content)","allow":false,"route":"Imaging","row":188,"previous":true}
+{"metric":407,"measure":"Right Arm Bone Mineral Content","allow":false,"route":"Imaging","row":189,"previous":true}
+{"metric":408,"measure":"Right Arm Bone Mineral Density","allow":false,"route":"Imaging","row":190,"previous":true}
+{"metric":410,"measure":"Right Arm Lean excl Bone Mineral Content","allow":false,"route":"Imaging","row":191,"previous":true}
+{"metric":411,"measure":"Right Arm Lean incl Bone Mineral Content","allow":false,"route":"Imaging","row":192,"previous":true}
+{"metric":412,"measure":"Right Arm Percent Fat","allow":false,"route":"Imaging","row":193,"previous":true}
+{"metric":418,"measure":"Right Leg Bone Mineral Density","allow":false,"route":"Imaging","row":194,"previous":true}
+{"metric":420,"measure":"Right Leg Lean excl Bone Mineral Content","allow":false,"route":"Imaging","row":195,"previous":true}
+{"metric":421,"measure":"Right Leg Lean incl Bone Mineral Content","allow":false,"route":"Imaging","row":196,"previous":true}
+{"metric":422,"measure":"Right Leg Percent Fat","allow":false,"route":"Imaging","row":197,"previous":true}
+{"metric":425,"measure":"Right Ribs Bone Mineral Content","allow":false,"route":"Imaging","row":198,"previous":true}
+{"metric":426,"measure":"Right Ribs Bone Mineral Density","allow":false,"route":"Imaging","row":199,"previous":true}
+{"metric":429,"measure":"Sagittal abdominal diameter","allow":true,"route":"Anthropometry","row":200,"previous":true}
+{"metric":433,"measure":"Spine BMC (bone mineral content)","allow":false,"route":"Imaging","row":201,"previous":true}
+{"metric":434,"measure":"Thoracic and lumbar spine bone mineral density (whole-body DXA)","allow":false,"route":"Imaging","row":202,"previous":true}
+{"metric":436,"measure":"Subcutaneous fat mass","allow":false,"route":"Imaging","row":203,"previous":true}
+{"metric":440,"measure":"Subtotal Bone Mineral Content","allow":false,"route":"Imaging","row":204,"previous":true}
+{"metric":441,"measure":"Subtotal Bone Mineral Density","allow":false,"route":"Imaging","row":205,"previous":true}
+{"metric":452,"measure":"Thoracic Spine Bone Mineral Density","allow":false,"route":"Imaging","row":206,"previous":true}
+{"metric":455,"measure":"Total abdominal fat mass","allow":false,"route":"Imaging","row":207,"previous":true}
+{"metric":458,"measure":"Total BMC (bone mineral content)","allow":false,"route":"Imaging","row":208,"previous":true}
+{"metric":459,"measure":"Total BMD (bone mineral density) T-score","allow":false,"route":"Imaging","row":209,"previous":true}
+{"metric":460,"measure":"Whole-body fat-free mass (DXA)","allow":false,"route":"Imaging","row":210,"previous":true}
+{"metric":464,"measure":"Total Percent Fat","allow":false,"route":"Imaging","row":211,"previous":true}
+{"metric":475,"measure":"Trunk BMC (bone mineral content)","allow":false,"route":"Imaging","row":212,"previous":true}
+{"metric":476,"measure":"Trunk BMD (bone mineral density)","allow":false,"route":"Imaging","row":213,"previous":true}
+{"metric":482,"measure":"Trunk Lean excl Bone Mineral Content","allow":false,"route":"Imaging","row":214,"previous":true}
+{"metric":484,"measure":"Trunk Percent Fat","allow":false,"route":"Imaging","row":215,"previous":true}
+{"metric":491,"measure":"VAT (visceral adipose tissue) mass","allow":false,"route":"Imaging","row":216,"previous":true}
+{"metric":492,"measure":"Visceral adipose tissue volume (VAT)","allow":false,"route":"Imaging","row":217,"previous":true}
+{"metric":498,"measure":"Alpha-fetoprotein","allow":false,"route":"Special assay","row":218,"previous":true}
+{"metric":506,"measure":"Prostate-specific antigen","allow":true,"route":"Routine laboratory","row":219,"previous":true}
+{"metric":512,"measure":"Ankle-brachial index","allow":false,"route":"Supervised protocol","row":220,"previous":true}
+{"metric":523,"measure":"Average heart rate","allow":true,"route":"Vitals","row":221,"previous":true}
+{"metric":526,"measure":"Body surface area","allow":true,"route":"Anthropometry","row":222,"previous":true}
+{"metric":528,"measure":"Brachial systolic blood pressure 1 (in millimeters of mercury)","allow":true,"route":"Vitals","row":223,"previous":true}
+{"metric":529,"measure":"Brachial systolic blood pressure 2 (in millimeters of mercury)","allow":true,"route":"Vitals","row":224,"previous":true}
+{"metric":534,"measure":"Total carotid plaque area","allow":false,"route":"Imaging","row":225,"previous":false}
+{"metric":537,"measure":"Central systolic blood pressure during PWA - PVR","allow":false,"route":"Supervised protocol","row":226,"previous":true}
+{"metric":544,"measure":"Coronary artery calcium score","allow":false,"route":"Imaging","row":227,"previous":true}
+{"metric":545,"measure":"Corrected QT interval","allow":true,"route":"Resting ECG","row":228,"previous":true}
+{"metric":558,"measure":"ECG, heart rate","allow":true,"route":"Resting ECG","row":229,"previous":true}
+{"metric":570,"measure":"High-sensitivity cardiac troponin T (hs-cTnT)","allow":false,"route":"Special assay","row":230,"previous":true}
+{"metric":581,"measure":"Left mean posterior tibial systolic blood pressure (in millimeters of mercury)","allow":false,"route":"Supervised protocol","row":231,"previous":true}
+{"metric":582,"measure":"Left posterior tibial systolic blood pressure 1 (in millimeters of mercury)","allow":false,"route":"Supervised protocol","row":232,"previous":true}
+{"metric":583,"measure":"Left posterior tibial systolic blood pressure 2 (in millimeters of mercury)","allow":false,"route":"Supervised protocol","row":233,"previous":true}
+{"metric":584,"measure":"Left ventricular ejection fraction","allow":false,"route":"Imaging","row":234,"previous":true}
+{"metric":674,"measure":"Nighttime blood pressure dip","allow":false,"route":"Extended monitoring","row":235,"previous":true}
+{"metric":675,"measure":"NT-proBNP","allow":false,"route":"Special assay","row":236,"previous":true}
+{"metric":677,"measure":"Orthostatic heart rate change","allow":true,"route":"Vitals","row":237,"previous":true}
+{"metric":687,"measure":"Mean pulse rate (automated cuff)","allow":true,"route":"Vitals","row":238,"previous":true}
+{"metric":689,"measure":"Pulse wave velocity","allow":false,"route":"Supervised protocol","row":239,"previous":true}
+{"metric":690,"measure":"QRS duration","allow":true,"route":"Resting ECG","row":240,"previous":true}
+{"metric":691,"measure":"QT interval","allow":true,"route":"Resting ECG","row":241,"previous":true}
+{"metric":697,"measure":"Recovery 1 diastolic blood pressure","allow":false,"route":"Supervised protocol","row":242,"previous":true}
+{"metric":698,"measure":"Recovery 1 heart rate (per minute)","allow":true,"route":"Wearable","row":243,"previous":true}
+{"metric":699,"measure":"Recovery 1 systolic blood pressure","allow":false,"route":"Supervised protocol","row":244,"previous":true}
+{"metric":700,"measure":"Recovery 2 diastolic blood pressure","allow":false,"route":"Supervised protocol","row":245,"previous":true}
+{"metric":701,"measure":"Recovery 2 heart rate (per minute)","allow":true,"route":"Wearable","row":246,"previous":true}
+{"metric":702,"measure":"Recovery 2 systolic blood pressure","allow":false,"route":"Supervised protocol","row":247,"previous":true}
+{"metric":703,"measure":"Recovery 3 diastolic blood pressure","allow":false,"route":"Supervised protocol","row":248,"previous":true}
+{"metric":704,"measure":"Recovery 3 heart rate (per minute)","allow":true,"route":"Wearable","row":249,"previous":true}
+{"metric":705,"measure":"Recovery 3 systolic blood pressure","allow":false,"route":"Supervised protocol","row":250,"previous":true}
+{"metric":711,"measure":"Right mean posterior tibial systolic blood pressure (in millimeters of mercury)","allow":false,"route":"Supervised protocol","row":251,"previous":true}
+{"metric":712,"measure":"Right posterior tibial systolic blood pressure 1 (in millimeters of mercury)","allow":false,"route":"Supervised protocol","row":252,"previous":true}
+{"metric":713,"measure":"Right posterior tibial systolic blood pressure 2 (in millimeters of mercury)","allow":false,"route":"Supervised protocol","row":253,"previous":true}
+{"metric":718,"measure":"RR interval","allow":true,"route":"Wearable","row":254,"previous":true}
+{"metric":725,"measure":"Stage 1 diastolic blood pressure","allow":false,"route":"Supervised protocol","row":255,"previous":true}
+{"metric":726,"measure":"Stage 1 heart rate (per minute)","allow":true,"route":"Wearable","row":256,"previous":true}
+{"metric":728,"measure":"Stage 1 systolic blood pressure","allow":false,"route":"Supervised protocol","row":257,"previous":true}
+{"metric":729,"measure":"Stage 2 diastolic blood pressure","allow":false,"route":"Supervised protocol","row":258,"previous":true}
+{"metric":730,"measure":"Stage 2 heart rate (per minute)","allow":true,"route":"Wearable","row":259,"previous":true}
+{"metric":732,"measure":"Stage 2 systolic blood pressure","allow":false,"route":"Supervised protocol","row":260,"previous":true}
+{"metric":749,"measure":"Ventricular rate","allow":true,"route":"Resting ECG","row":261,"previous":true}
+{"metric":750,"measure":"Warm-up diastolic blood pressure","allow":false,"route":"Supervised protocol","row":262,"previous":true}
+{"metric":751,"measure":"Warm-up heart rate (per minute)","allow":true,"route":"Wearable","row":263,"previous":true}
+{"metric":752,"measure":"Warm-up systolic blood pressure","allow":false,"route":"Supervised protocol","row":264,"previous":true}
+{"metric":775,"measure":"Alpha-1-Acid Glycoprotein","allow":false,"route":"Special assay","row":265,"previous":true}
+{"metric":792,"measure":"Creatine Kinase (CK)","allow":true,"route":"Routine laboratory","row":266,"previous":true}
+{"metric":805,"measure":"Folic Acid ng/ml","allow":false,"route":"Special assay","row":267,"previous":true}
+{"metric":815,"measure":"IGF-1","allow":false,"route":"Special assay","row":268,"previous":true}
+{"metric":816,"measure":"Inhibin B","allow":false,"route":"Special assay","row":269,"previous":true}
+{"metric":845,"measure":"Second serum C-peptide","allow":false,"route":"Special assay","row":270,"previous":true}
+{"metric":847,"measure":"Serum C-peptide","allow":false,"route":"Special assay","row":271,"previous":true}
+{"metric":848,"measure":"Serum FSH","allow":true,"route":"Routine laboratory","row":272,"previous":true}
+{"metric":850,"measure":"Serum phosphorus","allow":true,"route":"Routine laboratory","row":273,"previous":true}
+{"metric":862,"measure":"Unsaturated Iron Binding Capacity (UIBC)","allow":true,"route":"Routine laboratory","row":274,"previous":true}
+{"metric":884,"measure":"Mini-Mental State Examination score","allow":false,"route":"Specialist assessment","row":275,"previous":true}
+{"metric":885,"measure":"Montreal Cognitive Assessment score","allow":false,"route":"Specialist assessment","row":276,"previous":true}
+{"metric":895,"measure":"Psychomotor vigilance lapses","allow":true,"route":"Simple task","row":277,"previous":true}
+{"metric":896,"measure":"Stop-signal reaction time","allow":true,"route":"Simple task","row":278,"previous":true}
+{"metric":906,"measure":"Verbal fluency","allow":true,"route":"Simple task","row":279,"previous":true}
+{"metric":911,"measure":"Five-times sit-to-stand completion time (5×STS)","allow":true,"route":"Field test","row":280,"previous":true}
+{"metric":912,"measure":"Core temperature rise during exercise in heat","allow":false,"route":"Supervised protocol","row":281,"previous":true}
+{"metric":916,"measure":"Dual-task walking speed","allow":true,"route":"Field test","row":282,"previous":true}
+{"metric":920,"measure":"Joint range of motion","allow":true,"route":"Field test","row":283,"previous":true}
+{"metric":924,"measure":"Lactate threshold","allow":false,"route":"Supervised protocol","row":284,"previous":true}
+{"metric":928,"measure":"Peak force","allow":false,"route":"Supervised protocol","row":285,"previous":true}
+{"metric":934,"measure":"Single-leg balance time","allow":true,"route":"Field test","row":286,"previous":true}
+{"metric":938,"measure":"Stair climb time","allow":true,"route":"Field test","row":287,"previous":true}
+{"metric":941,"measure":"Tendon thickness","allow":false,"route":"Imaging","row":288,"previous":true}
+{"metric":947,"measure":"Ventilatory threshold","allow":false,"route":"Advanced physiology","row":289,"previous":true}
+{"metric":948,"measure":"Vertical jump height","allow":true,"route":"Field test","row":290,"previous":true}
+{"metric":951,"measure":"Fasting insulin","allow":true,"route":"Routine laboratory","row":291,"previous":true}
+{"metric":952,"measure":"Fructosamine","allow":false,"route":"Special assay","row":292,"previous":true}
+{"metric":959,"measure":"Glycated albumin","allow":false,"route":"Special assay","row":293,"previous":true}
+{"metric":960,"measure":"Homocysteine","allow":true,"route":"Routine laboratory","row":294,"previous":true}
+{"metric":961,"measure":"Serum insulin (no verified fasting interval)","allow":true,"route":"Routine laboratory","row":295,"previous":true}
+{"metric":964,"measure":"Second serum insulin","allow":false,"route":"Extended collection","row":296,"previous":true}
+{"metric":969,"measure":"Absolute CD4 Count","allow":false,"route":"Special assay","row":297,"previous":true}
+{"metric":975,"measure":"Activated partial thromboplastin time","allow":true,"route":"Routine laboratory","row":298,"previous":true}
+{"metric":991,"measure":"CD4 Cells, Percent","allow":false,"route":"Special assay","row":299,"previous":true}
+{"metric":1048,"measure":"Nucleated red blood cell count","allow":true,"route":"Routine laboratory","row":300,"previous":true}
+{"metric":1049,"measure":"Nucleated red blood cell percentage","allow":true,"route":"Routine laboratory","row":301,"previous":true}
+{"metric":1064,"measure":"Prothrombin time","allow":true,"route":"Routine laboratory","row":302,"previous":true}
+{"metric":1072,"measure":"RDW-SD","allow":true,"route":"Routine laboratory","row":303,"previous":true}
+{"metric":1077,"measure":"Reticulocyte hemoglobin","allow":false,"route":"Special assay","row":304,"previous":true}
+{"metric":1081,"measure":"Total folate, washed Red Blood Cells","allow":false,"route":"Special assay","row":305,"previous":false}
+{"metric":1093,"measure":"Anti-Mullerian hormone","allow":false,"route":"Special assay","row":306,"previous":true}
+{"metric":1094,"measure":"Antral follicle count","allow":false,"route":"Imaging","row":307,"previous":true}
+{"metric":1096,"measure":"Cortisol","allow":true,"route":"Routine laboratory","row":308,"previous":true}
+{"metric":1097,"measure":"Dehydroepiandrosterone sulfate","allow":true,"route":"Routine laboratory","row":309,"previous":true}
+{"metric":1098,"measure":"Luteinizing hormone","allow":true,"route":"Routine laboratory","row":310,"previous":true}
+{"metric":1099,"measure":"Parathyroid hormone","allow":true,"route":"Routine laboratory","row":311,"previous":true}
+{"metric":1103,"measure":"Serum transferrin receptor","allow":false,"route":"Special assay","row":312,"previous":true}
+{"metric":1104,"measure":"Sex hormone-binding globulin","allow":true,"route":"Routine laboratory","row":313,"previous":true}
+{"metric":1125,"measure":"C-reactive protein (CRP / hs-CRP)","allow":true,"route":"Routine laboratory","row":314,"previous":true}
+{"metric":1136,"measure":"Immunoglobulin A","allow":true,"route":"Routine laboratory","row":315,"previous":true}
+{"metric":1137,"measure":"Immunoglobulin G","allow":true,"route":"Routine laboratory","row":316,"previous":true}
+{"metric":1215,"measure":"Thyroglobulin antibodies","allow":true,"route":"Routine laboratory","row":317,"previous":true}
+{"metric":1216,"measure":"Thyroid peroxidase antibodies","allow":true,"route":"Routine laboratory","row":318,"previous":true}
+{"metric":1222,"measure":"Apolipoprotein A-I","allow":true,"route":"Routine laboratory","row":319,"previous":true}
+{"metric":1224,"measure":"Cholesterol, LDL, Measured","allow":true,"route":"Routine laboratory","row":320,"previous":true}
+{"metric":1226,"measure":"Cholesterol Ratio","allow":true,"route":"Routine laboratory","row":321,"previous":true}
+{"metric":1229,"measure":"LDL-Cholesterol, Martin-Hopkins equation","allow":true,"route":"Routine laboratory","row":322,"previous":true}
+{"metric":1230,"measure":"LDL-Cholesterol, NIH equation 2","allow":true,"route":"Routine laboratory","row":323,"previous":true}
+{"metric":1231,"measure":"LDL particle number","allow":false,"route":"Special assay","row":324,"previous":true}
+{"metric":1232,"measure":"LDL particle size","allow":false,"route":"Special assay","row":325,"previous":true}
+{"metric":1233,"measure":"Serum lipoprotein(a)","allow":true,"route":"Routine laboratory","row":326,"previous":true}
+{"metric":1235,"measure":"Triglycerides (routine serum panel)","allow":true,"route":"Routine laboratory","row":327,"previous":true}
+{"metric":1248,"measure":"Bilirubin, Indirect","allow":true,"route":"Routine laboratory","row":328,"previous":true}
+{"metric":1253,"measure":"Urine creatinine concentration","allow":true,"route":"Common specimen","row":329,"previous":true}
+{"metric":1254,"measure":"Direct bilirubin","allow":true,"route":"Routine laboratory","row":330,"previous":true}
+{"metric":1266,"measure":"Liver proton density fat fraction (MRI-PDFF)","allow":false,"route":"Imaging","row":331,"previous":true}
+{"metric":1267,"measure":"Liver PDFF (fat fraction) - gradient echo","allow":false,"route":"Imaging","row":332,"previous":true}
+{"metric":1268,"measure":"Median liver stiffness (transient elastography)","allow":false,"route":"Imaging","row":333,"previous":true}
+{"metric":1276,"measure":"Second albumin creatinine ratio","allow":true,"route":"Common specimen","row":334,"previous":true}
+{"metric":1277,"measure":"Second creatinine, urine","allow":true,"route":"Common specimen","row":335,"previous":true}
+{"metric":1282,"measure":"Stool microbial richness","allow":false,"route":"Molecular panel","row":336,"previous":true}
+{"metric":1285,"measure":"Leukocyte telomere length (unadjusted T/S ratio)","allow":false,"route":"Molecular panel","row":337,"previous":true}
+{"metric":1289,"measure":"Cortical thickness","allow":false,"route":"Imaging","row":338,"previous":false}
+{"metric":1290,"measure":"Hippocampal volume","allow":false,"route":"Imaging","row":339,"previous":true}
+{"metric":1302,"measure":"White matter hyperintensity volume (total)","allow":false,"route":"Imaging","row":340,"previous":false}
+{"metric":1304,"measure":"Valsalva heart rate response","allow":false,"route":"Supervised protocol","row":341,"previous":true}
+{"metric":1318,"measure":"5-Methyl-tetrahydrofolate","allow":false,"route":"Special assay","row":342,"previous":false}
+{"metric":1326,"measure":"Alpha-tocopherol","allow":false,"route":"Special assay","row":343,"previous":true}
+{"metric":1376,"measure":"Folic acid, RBC","allow":false,"route":"Special assay","row":344,"previous":true}
+{"metric":1390,"measure":"Lutein and zeaxanthin","allow":false,"route":"Special assay","row":345,"previous":true}
+{"metric":1409,"measure":"Palmitic acid (16:0)","allow":false,"route":"Special assay","row":346,"previous":true}
+{"metric":1418,"measure":"Post-meal triglyceride response","allow":false,"route":"Extended collection","row":347,"previous":true}
+{"metric":1425,"measure":"Pyridoxal 5'-phosphate","allow":false,"route":"Special assay","row":348,"previous":true}
+{"metric":1426,"measure":"Red blood cell folate","allow":false,"route":"Special assay","row":349,"previous":true}
+{"metric":1427,"measure":"Red-cell omega-3 index","allow":false,"route":"Special assay","row":350,"previous":true}
+{"metric":1429,"measure":"Resting energy expenditure","allow":false,"route":"Advanced physiology","row":351,"previous":true}
+{"metric":1430,"measure":"Retinol","allow":false,"route":"Special assay","row":352,"previous":true}
+{"metric":1433,"measure":"Ionized calcium normalized to pH 7.4","allow":false,"route":"Special assay","row":353,"previous":true}
+{"metric":1435,"measure":"Serum vitamin C","allow":false,"route":"Special assay","row":354,"previous":true}
+{"metric":1520,"measure":"Creatinine, Urine 1st Collection","allow":true,"route":"Common specimen","row":355,"previous":true}
+{"metric":1521,"measure":"Creatinine, Urine 2nd Collection","allow":true,"route":"Common specimen","row":356,"previous":true}
+{"metric":1522,"measure":"Creatinine, Urine AM Collection","allow":true,"route":"Common specimen","row":357,"previous":true}
+{"metric":1523,"measure":"Creatinine, Urine PM Collection","allow":true,"route":"Common specimen","row":358,"previous":true}
+{"metric":1561,"measure":"Protein/Creatinine Ratio","allow":true,"route":"Common specimen","row":359,"previous":true}
+{"metric":1586,"measure":"Urine osmolality","allow":false,"route":"Special assay","row":360,"previous":true}
+{"metric":1609,"measure":"Bronchodilator 2nd Test Spirometry, Peak Expiratory Flow Rate, in mL/s","allow":false,"route":"Supervised protocol","row":361,"previous":true}
+{"metric":1611,"measure":"Calculated Total CO2","allow":false,"route":"Special assay","row":362,"previous":false}
+{"metric":1614,"measure":"Expir time of trial w/ largest FVC","allow":true,"route":"Spirometry","row":363,"previous":true}
+{"metric":1615,"measure":"FEF at 75% of FVC","allow":true,"route":"Spirometry","row":364,"previous":true}
+{"metric":1623,"measure":"Ionized calcium at sample pH","allow":false,"route":"Special assay","row":365,"previous":true}
+{"metric":1631,"measure":"Oxygen Saturation","allow":false,"route":"Special assay","row":366,"previous":false}
+{"metric":1752,"measure":"Left retest threshold @ 1000Hz in decibels (Hearing Level)","allow":false,"route":"Supervised protocol","row":367,"previous":true}
+{"metric":1753,"measure":"Left retest threshold @ 1000Hz, second reading in decibels (Hearing Level)","allow":false,"route":"Supervised protocol","row":368,"previous":true}
+{"metric":1754,"measure":"Left retest threshold @ 2000Hz in decibels (Hearing Level)","allow":false,"route":"Supervised protocol","row":369,"previous":true}
+{"metric":1755,"measure":"Left retest threshold @ 3000Hz in decibels (Hearing Level)","allow":false,"route":"Supervised protocol","row":370,"previous":true}
+{"metric":1756,"measure":"Left retest threshold @ 4000Hz in decibels (Hearing Level)","allow":false,"route":"Supervised protocol","row":371,"previous":true}
+{"metric":1757,"measure":"Left retest threshold @ 500Hz in decibels (Hearing Level)","allow":false,"route":"Supervised protocol","row":372,"previous":true}
+{"metric":1758,"measure":"Left retest threshold @ 6000Hz in decibels (Hearing Level)","allow":false,"route":"Supervised protocol","row":373,"previous":true}
+{"metric":1759,"measure":"Left retest threshold @ 8000Hz in decibels (Hearing Level)","allow":false,"route":"Supervised protocol","row":374,"previous":true}
+{"metric":1760,"measure":"Left threshold @ 1000Hz in decibels (Hearing Level)","allow":true,"route":"Routine examination","row":375,"previous":true}
+{"metric":1761,"measure":"Left threshold @ 1000Hz (second reading)in decibels (Hearing Level)","allow":true,"route":"Routine examination","row":376,"previous":true}
+{"metric":1762,"measure":"Left threshold @ 2000Hz in decibels (Hearing Level)","allow":true,"route":"Routine examination","row":377,"previous":true}
+{"metric":1763,"measure":"Left threshold @ 3000Hz in decibels (Hearing Level)","allow":true,"route":"Routine examination","row":378,"previous":true}
+{"metric":1764,"measure":"Left threshold @ 4000Hz in decibels (Hearing Level)","allow":true,"route":"Routine examination","row":379,"previous":true}
+{"metric":1765,"measure":"Left threshold @ 500Hz in decibels (Hearing Level)","allow":true,"route":"Routine examination","row":380,"previous":true}
+{"metric":1766,"measure":"Left threshold @ 6000Hz in decibels (Hearing Level)","allow":true,"route":"Routine examination","row":381,"previous":true}
+{"metric":1767,"measure":"Left threshold @ 8000Hz in decibels (Hearing Level)","allow":true,"route":"Routine examination","row":382,"previous":true}
+{"metric":1768,"measure":"LogMAR, final","allow":true,"route":"Routine examination","row":383,"previous":true}
+{"metric":1769,"measure":"LogMAR in round","allow":true,"route":"Routine examination","row":384,"previous":true}
+{"metric":1770,"measure":"LogMAR, initial","allow":true,"route":"Routine examination","row":385,"previous":true}
+{"metric":1787,"measure":"Median spherical equivalent value","allow":true,"route":"Routine examination","row":386,"previous":true}
+{"metric":1817,"measure":"Right retest threshold @ 1000Hz in decibels (Hearing Level)","allow":false,"route":"Supervised protocol","row":387,"previous":true}
+{"metric":1818,"measure":"Right retest threshold @ 1000Hz, (second reading) in decibels (Hearing Level)","allow":false,"route":"Supervised protocol","row":388,"previous":true}
+{"metric":1819,"measure":"Right retest threshold @ 2000Hz in decibels (Hearing Level)","allow":false,"route":"Supervised protocol","row":389,"previous":true}
+{"metric":1820,"measure":"Right retest threshold @ 3000Hz in decibels (Hearing Level)","allow":false,"route":"Supervised protocol","row":390,"previous":true}
+{"metric":1821,"measure":"Right retest threshold @ 4000Hz in decibels (Hearing Level)","allow":false,"route":"Supervised protocol","row":391,"previous":true}
+{"metric":1822,"measure":"Right retest threshold @ 500Hz in decibels (Hearing Level)","allow":false,"route":"Supervised protocol","row":392,"previous":true}
+{"metric":1823,"measure":"Right retest threshold @ 6000Hz in decibels (Hearing Level)","allow":false,"route":"Supervised protocol","row":393,"previous":true}
+{"metric":1824,"measure":"Right retest threshold @ 8000Hz in decibels (Hearing Level)","allow":false,"route":"Supervised protocol","row":394,"previous":true}
+{"metric":1825,"measure":"Right threshold @ 1000Hz in decibels (Hearing Level)","allow":true,"route":"Routine examination","row":395,"previous":true}
+{"metric":1826,"measure":"Right threshold @ 1000Hz (second reading)in decibels (Hearing Level)","allow":true,"route":"Routine examination","row":396,"previous":true}
+{"metric":1827,"measure":"Right threshold @ 2000Hz in decibels (Hearing Level)","allow":true,"route":"Routine examination","row":397,"previous":true}
+{"metric":1829,"measure":"Right threshold @ 4000Hz in decibels (Hearing Level)","allow":true,"route":"Routine examination","row":398,"previous":true}
+{"metric":1830,"measure":"Right threshold @ 500Hz in decibels (Hearing Level)","allow":true,"route":"Routine examination","row":399,"previous":true}
+{"metric":1831,"measure":"Right threshold @ 6000Hz in decibels (Hearing Level)","allow":true,"route":"Routine examination","row":400,"previous":true}
+{"metric":1832,"measure":"Right threshold @ 8000Hz in decibels (Hearing Level)","allow":true,"route":"Routine examination","row":401,"previous":true}
+{"metric":1879,"measure":"Oxygen desaturation index","allow":true,"route":"Home sensor","row":402,"previous":true}
+{"metric":2235,"measure":"Methylmalonic acid","allow":false,"route":"Special assay","row":403,"previous":true}
+{"metric":2495,"measure":"Cholesterol in Large HDL","allow":false,"route":"Special assay","row":404,"previous":false}
+{"metric":2496,"measure":"Cholesterol in Large LDL","allow":false,"route":"Special assay","row":405,"previous":false}
+{"metric":2497,"measure":"Cholesterol in Large VLDL","allow":false,"route":"Special assay","row":406,"previous":false}
+{"metric":2498,"measure":"Cholesterol in Medium HDL","allow":false,"route":"Special assay","row":407,"previous":false}
+{"metric":2499,"measure":"Cholesterol in Medium LDL","allow":false,"route":"Special assay","row":408,"previous":false}
+{"metric":2500,"measure":"Cholesterol in Medium VLDL","allow":false,"route":"Special assay","row":409,"previous":false}
+{"metric":2501,"measure":"Cholesterol in Small HDL","allow":false,"route":"Special assay","row":410,"previous":false}
+{"metric":2502,"measure":"Cholesterol in Small LDL","allow":false,"route":"Special assay","row":411,"previous":false}
+{"metric":2503,"measure":"Cholesterol in Small VLDL","allow":false,"route":"Special assay","row":412,"previous":false}
+{"metric":2553,"measure":"Clinically defined LDL cholesterol (NMR)","allow":false,"route":"Special assay","row":413,"previous":true}
+{"metric":2572,"measure":"Free Cholesterol in HDL","allow":false,"route":"Special assay","row":414,"previous":false}
+{"metric":2574,"measure":"Free Cholesterol in Large HDL","allow":false,"route":"Special assay","row":415,"previous":false}
+{"metric":2575,"measure":"Free Cholesterol in Large LDL","allow":false,"route":"Special assay","row":416,"previous":false}
+{"metric":2577,"measure":"Free Cholesterol in LDL","allow":false,"route":"Special assay","row":417,"previous":false}
+{"metric":2579,"measure":"Free Cholesterol in Medium LDL","allow":false,"route":"Special assay","row":418,"previous":false}
+{"metric":2581,"measure":"Free Cholesterol in Small HDL","allow":false,"route":"Special assay","row":419,"previous":false}
+{"metric":2582,"measure":"Free Cholesterol in Small LDL","allow":false,"route":"Special assay","row":420,"previous":false}
+{"metric":2583,"measure":"Free Cholesterol in Small VLDL","allow":false,"route":"Special assay","row":421,"previous":false}
+{"metric":2612,"measure":"Omega-3 Fatty Acids","allow":false,"route":"Special assay","row":422,"previous":true}
+{"metric":2651,"measure":"Polyunsaturated Fatty Acids","allow":false,"route":"Special assay","row":423,"previous":true}
+{"metric":2655,"measure":"Remnant Cholesterol (Non-HDL, Non-LDL -Cholesterol)","allow":true,"route":"Routine laboratory","row":424,"previous":true}
+{"metric":2656,"measure":"Saturated Fatty Acids","allow":false,"route":"Special assay","row":425,"previous":true}
+{"metric":2689,"measure":"Triglycerides in Large LDL","allow":false,"route":"Special assay","row":426,"previous":false}
+{"metric":2690,"measure":"Triglycerides in Large VLDL","allow":false,"route":"Special assay","row":427,"previous":false}
+{"metric":2691,"measure":"Triglycerides in LDL","allow":false,"route":"Special assay","row":428,"previous":false}
+{"metric":2693,"measure":"Triglycerides in Medium LDL","allow":false,"route":"Special assay","row":429,"previous":false}
+{"metric":2694,"measure":"Triglycerides in Medium VLDL","allow":false,"route":"Special assay","row":430,"previous":false}
+{"metric":2696,"measure":"Triglycerides in Small LDL","allow":false,"route":"Special assay","row":431,"previous":false}
+{"metric":2697,"measure":"Triglycerides in Small VLDL","allow":false,"route":"Special assay","row":432,"previous":false}
+{"metric":2699,"measure":"Triglycerides in Very Large VLDL","allow":false,"route":"Special assay","row":433,"previous":false}
+{"metric":2700,"measure":"Triglycerides in Very Small VLDL","allow":false,"route":"Special assay","row":434,"previous":false}
+{"metric":2701,"measure":"Triglycerides in VLDL","allow":false,"route":"Special assay","row":435,"previous":false}
+{"metric":2706,"measure":"Triglycerides to Total Lipids in Large LDL percentage","allow":false,"route":"Special assay","row":436,"previous":false}
+{"metric":2710,"measure":"Triglycerides to Total Lipids in Medium VLDL percentage","allow":false,"route":"Special assay","row":437,"previous":false}
+{"metric":2712,"measure":"Triglycerides to Total Lipids in Small LDL percentage","allow":false,"route":"Special assay","row":438,"previous":false}
+{"metric":2713,"measure":"Triglycerides to Total Lipids in Small VLDL percentage","allow":false,"route":"Special assay","row":439,"previous":false}
+{"metric":2716,"measure":"Triglycerides to Total Lipids in Very Small VLDL percentage","allow":false,"route":"Special assay","row":440,"previous":false}
+{"metric":2719,"measure":"VLDL cholesterol (estimated from triglycerides)","allow":true,"route":"Routine laboratory","row":441,"previous":true}
+{"metric":4615,"measure":"Parathyroid hormone [PTH]","allow":false,"route":"Molecular panel","row":442,"previous":false}
+{"metric":6450,"measure":"Raven’s 2 paper-form raw score","allow":false,"route":"Specialist assessment","row":443,"previous":true}
+{"metric":6451,"measure":"ICAR-16 cognitive ability score","allow":true,"route":"Simple task","row":444,"previous":true}
+{"metric":6453,"measure":"NIH Toolbox V2 Total Cognition Composite (uncorrected)","allow":false,"route":"Specialist assessment","row":445,"previous":false}
+{"metric":6455,"measure":"NIH Toolbox V2 Fluid Cognition Composite (uncorrected)","allow":false,"route":"Specialist assessment","row":446,"previous":false}
+{"metric":6457,"measure":"NIH Toolbox V2 Crystallized Cognition Composite (uncorrected)","allow":false,"route":"Specialist assessment","row":447,"previous":false}
+{"metric":6458,"measure":"Trail Making Test Part B completion time","allow":true,"route":"Simple task","row":448,"previous":true}
+{"metric":6460,"measure":"Psychomotor Vigilance Test median reaction time","allow":true,"route":"Simple task","row":449,"previous":true}
+{"metric":6462,"measure":"Heart rate variability (RMSSD)","allow":true,"route":"Wearable","row":450,"previous":true}
+{"metric":6463,"measure":"Heart rate variability (pNN50)","allow":true,"route":"Wearable","row":451,"previous":true}
+{"metric":6464,"measure":"Heart rate variability (SDANN)","allow":false,"route":"Extended monitoring","row":452,"previous":true}
+{"metric":6465,"measure":"Heart rate variability (high-frequency power)","allow":true,"route":"Wearable","row":453,"previous":true}
+{"metric":6466,"measure":"Heart rate variability (low-frequency power)","allow":true,"route":"Wearable","row":454,"previous":true}
+{"metric":6467,"measure":"Orthostatic systolic BP change at 1 minute","allow":true,"route":"Vitals","row":455,"previous":true}
+{"metric":6468,"measure":"Orthostatic diastolic BP change at 1 minute","allow":true,"route":"Vitals","row":456,"previous":true}
+{"metric":6469,"measure":"Orthostatic diastolic BP change at 3 minutes","allow":true,"route":"Vitals","row":457,"previous":true}
+{"metric":6472,"measure":"Six-minute walk distance (6MWD)","allow":true,"route":"Field test","row":458,"previous":true}
+{"metric":6473,"measure":"Two-minute walk distance (2MWD)","allow":true,"route":"Field test","row":459,"previous":true}
+{"metric":6474,"measure":"Rockport one-mile walk completion time","allow":true,"route":"Field test","row":460,"previous":true}
+{"metric":6476,"measure":"Directly measured peak oxygen uptake (CPET VO₂peak)","allow":false,"route":"Advanced physiology","row":461,"previous":true}
+{"metric":6477,"measure":"Peak cycle ergometer work rate","allow":true,"route":"Field test","row":462,"previous":true}
+{"metric":6478,"measure":"Bench press one-repetition maximum","allow":true,"route":"Field test","row":463,"previous":true}
+{"metric":6480,"measure":"Night-to-night sleep duration variability","allow":true,"route":"Home sensor","row":464,"previous":true}
+{"metric":6481,"measure":"Night-to-night sleep onset variability","allow":true,"route":"Home sensor","row":465,"previous":true}
+{"metric":6482,"measure":"Home-test respiratory event index (REI)","allow":false,"route":"Extended monitoring","row":466,"previous":true}
+{"metric":6483,"measure":"Stage N1 sleep duration","allow":false,"route":"Extended monitoring","row":467,"previous":true}
+{"metric":6484,"measure":"Stage N2 sleep duration","allow":false,"route":"Extended monitoring","row":468,"previous":true}
+{"metric":6486,"measure":"CGM time in tight range (70–140 mg/dL)","allow":false,"route":"Extended monitoring","row":469,"previous":true}
+{"metric":6487,"measure":"CGM time below 54 mg/dL","allow":false,"route":"Extended monitoring","row":470,"previous":true}
+{"metric":6488,"measure":"CGM time above 250 mg/dL","allow":false,"route":"Extended monitoring","row":471,"previous":true}
+{"metric":6489,"measure":"CGM glucose standard deviation","allow":false,"route":"Extended monitoring","row":472,"previous":true}
+{"metric":6490,"measure":"Maximum carotid plaque thickness","allow":false,"route":"Imaging","row":473,"previous":true}
+{"metric":6499,"measure":"95% center-of-pressure sway ellipse area","allow":false,"route":"Supervised protocol","row":474,"previous":true}
+{"metric":6508,"measure":"Decayed permanent tooth count (DT)","allow":true,"route":"Routine examination","row":475,"previous":true}
+{"metric":6509,"measure":"Permanent teeth missing due to caries (MT)","allow":true,"route":"Routine examination","row":476,"previous":true}
+{"metric":6512,"measure":"Maximal dry breath-hold time after inhalation","allow":true,"route":"Field test","row":477,"previous":true}
+{"metric":6513,"measure":"Maximal dry breath-hold time after exhalation","allow":true,"route":"Field test","row":478,"previous":true}
+{"metric":6518,"measure":"EUROFIT Flamingo balance attempts","allow":true,"route":"Field test","row":479,"previous":true}
+{"metric":6521,"measure":"Flexed-arm hang time","allow":true,"route":"Field test","row":480,"previous":true}
+{"metric":6526,"measure":"FitnessGram modified pull-up repetitions","allow":true,"route":"Field test","row":481,"previous":true}
+{"metric":6527,"measure":"One-mile run/walk completion time","allow":true,"route":"Field test","row":482,"previous":true}
+{"metric":6528,"measure":"FitnessGram 20-meter PACER laps","allow":true,"route":"Field test","row":483,"previous":true}
+{"metric":6529,"measure":"FitnessGram 15-meter PACER laps","allow":true,"route":"Field test","row":484,"previous":true}
+{"metric":6532,"measure":"Eight-foot up-and-go completion time","allow":true,"route":"Field test","row":485,"previous":true}
+{"metric":6533,"measure":"Feet-together stance duration (10-second cap)","allow":true,"route":"Field test","row":486,"previous":true}
+{"metric":6534,"measure":"Semi-tandem stance duration","allow":true,"route":"Field test","row":487,"previous":true}
+{"metric":6535,"measure":"Full tandem stance duration","allow":true,"route":"Field test","row":488,"previous":true}
+{"metric":6536,"measure":"Four-meter usual gait speed (SPPB)","allow":true,"route":"Field test","row":489,"previous":true}
+{"metric":6537,"measure":"Six-meter usual gait speed","allow":true,"route":"Field test","row":490,"previous":true}
+{"metric":6538,"measure":"Short Physical Performance Battery total (SPPB)","allow":true,"route":"Field test","row":491,"previous":true}
+{"metric":6539,"measure":"Forty-meter fast-paced walk speed","allow":true,"route":"Field test","row":492,"previous":true}
+{"metric":6540,"measure":"400-meter walk completion time","allow":true,"route":"Field test","row":493,"previous":true}
+{"metric":6543,"measure":"NIH Toolbox V2 List Sorting Working Memory raw score","allow":false,"route":"Specialist assessment","row":494,"previous":false}
+{"metric":6553,"measure":"Mean home systolic blood pressure","allow":true,"route":"Vitals","row":495,"previous":true}
+{"metric":6554,"measure":"Mean home diastolic blood pressure","allow":true,"route":"Vitals","row":496,"previous":true}
+{"metric":6555,"measure":"Mean 24-hour ambulatory systolic blood pressure","allow":false,"route":"Extended monitoring","row":497,"previous":true}
+{"metric":6556,"measure":"Mean 24-hour ambulatory diastolic blood pressure","allow":false,"route":"Extended monitoring","row":498,"previous":true}
+{"metric":6557,"measure":"Mean awake ambulatory systolic blood pressure","allow":false,"route":"Extended monitoring","row":499,"previous":true}
+{"metric":6558,"measure":"Mean awake ambulatory diastolic blood pressure","allow":false,"route":"Extended monitoring","row":500,"previous":true}
+{"metric":6559,"measure":"Mean asleep ambulatory systolic blood pressure","allow":false,"route":"Extended monitoring","row":501,"previous":true}
+{"metric":6560,"measure":"Mean asleep ambulatory diastolic blood pressure","allow":false,"route":"Extended monitoring","row":502,"previous":true}
+{"metric":6561,"measure":"Nocturnal systolic blood pressure dip","allow":false,"route":"Extended monitoring","row":503,"previous":true}
+{"metric":6603,"measure":"Homeostatic Model Assessment of Insulin Resistance (HOMA-IR)","allow":true,"route":"Routine laboratory","row":504,"previous":true}
+{"metric":6604,"measure":"Glucose management indicator (GMI)","allow":false,"route":"Extended monitoring","row":505,"previous":true}
+{"metric":6610,"measure":"AST-to-platelet ratio index (APRI)","allow":true,"route":"Routine laboratory","row":506,"previous":true}
+{"metric":6612,"measure":"Liver stiffness by magnetic resonance elastography","allow":false,"route":"Imaging","row":507,"previous":true}
+{"metric":6616,"measure":"Berg Balance Scale score","allow":false,"route":"Supervised protocol","row":508,"previous":true}
+{"metric":6676,"measure":"30-second chair stand count","allow":true,"route":"Field test","row":509,"previous":true}
+{"metric":6617,"measure":"Mini-Cog score","allow":true,"route":"Simple task","row":510,"previous":true}
+{"metric":6618,"measure":"General Practitioner Assessment of Cognition patient score","allow":true,"route":"Simple task","row":511,"previous":true}
+{"metric":6619,"measure":"Saint Louis University Mental Status (SLUMS) total","allow":true,"route":"Simple task","row":512,"previous":true}
+{"metric":6620,"measure":"Rowland Universal Dementia Assessment Scale total","allow":true,"route":"Simple task","row":513,"previous":true}
+{"metric":6622,"measure":"Firmicutes-to-Bacteroidetes ratio in stool","allow":false,"route":"Molecular panel","row":514,"previous":true}
+{"metric":6623,"measure":"Pure-tone average hearing threshold","allow":true,"route":"Routine examination","row":515,"previous":true}
+{"metric":6573,"measure":"DNAm PhenoAge","allow":false,"route":"Molecular panel","row":516,"previous":true}
+{"metric":6679,"measure":"1.5-mile timed run performance","allow":true,"route":"Field test","row":517,"previous":true}
+{"metric":6680,"measure":"2-kilometer timed walk performance","allow":true,"route":"Field test","row":518,"previous":true}
+{"metric":6681,"measure":"YMCA three-minute step-test recovery heart rate","allow":true,"route":"Field test","row":519,"previous":true}
+{"metric":6625,"measure":"Waist-to-calf circumference ratio","allow":true,"route":"Anthropometry","row":520,"previous":true}
+{"metric":6626,"measure":"Triglyceride–glucose index (TyG)","allow":true,"route":"Routine laboratory","row":521,"previous":true}
+{"metric":438,"measure":"Subscapular Skinfold","allow":true,"route":"Anthropometry","row":522,"previous":true}
+{"metric":447,"measure":"Suprailiac skinfold","allow":true,"route":"Anthropometry","row":523,"previous":true}
+{"metric":449,"measure":"Thigh skinfold","allow":true,"route":"Anthropometry","row":524,"previous":true}
+{"metric":474,"measure":"Triceps skinfold thickness","allow":true,"route":"Anthropometry","row":525,"previous":true}
+{"metric":25,"measure":"Forearm circumference","allow":true,"route":"Anthropometry","row":526,"previous":true}
+{"metric":301,"measure":"Knee height","allow":true,"route":"Anthropometry","row":527,"previous":true}
+{"metric":221,"measure":"Bioimpedance phase angle","allow":false,"route":"Special hardware","row":528,"previous":true}
+{"metric":169,"measure":"Abdominal subcutaneous adipose tissue volume (ASAT)","allow":false,"route":"Imaging","row":529,"previous":false}
+{"metric":178,"measure":"Android to gynoid ratio","allow":false,"route":"Imaging","row":530,"previous":true}
+{"metric":347,"measure":"Leg tissue fat fraction","allow":false,"route":"Imaging","row":531,"previous":true}
+{"metric":323,"measure":"Left Arm Fat","allow":false,"route":"Imaging","row":532,"previous":true}
+{"metric":331,"measure":"Left Leg Fat","allow":false,"route":"Imaging","row":533,"previous":true}
+{"metric":409,"measure":"Right Arm Fat","allow":false,"route":"Imaging","row":534,"previous":true}
+{"metric":419,"measure":"Right Leg Fat","allow":false,"route":"Imaging","row":535,"previous":true}
+{"metric":442,"measure":"Subtotal Fat","allow":false,"route":"Imaging","row":536,"previous":true}
+{"metric":470,"measure":"Total trunk fat volume","allow":false,"route":"Imaging","row":537,"previous":false}
+{"metric":324,"measure":"Left Arm Lean incl BMC","allow":false,"route":"Imaging","row":538,"previous":true}
+{"metric":395,"measure":"Posterior thigh fat-free muscle volume","allow":false,"route":"Imaging","row":539,"previous":false}
+{"metric":468,"measure":"Total thigh fat-free muscle volume","allow":false,"route":"Imaging","row":540,"previous":false}
+{"metric":448,"measure":"Thigh muscle cross-sectional area","allow":false,"route":"Imaging","row":541,"previous":false}
+{"metric":228,"measure":"Cortical bone thickness","allow":false,"route":"Imaging","row":542,"previous":false}
+{"metric":311,"measure":"L1-L4 TBS (trabecular bone score)","allow":false,"route":"Imaging","row":543,"previous":true}
+{"metric":280,"measure":"Heel bone ultrasound T-score, manual entry","allow":false,"route":"Imaging","row":544,"previous":true}
+{"metric":281,"measure":"Heel broadband ultrasound attenuation","allow":false,"route":"Imaging","row":545,"previous":true}
+{"metric":45,"measure":"Cycling threshold power","allow":true,"route":"Field test","row":546,"previous":true}
+{"metric":926,"measure":"Oxygen pulse","allow":false,"route":"Advanced physiology","row":547,"previous":true}
+{"metric":57,"measure":"Plank hold time","allow":true,"route":"Field test","row":548,"previous":true}
+{"metric":6520,"measure":"EUROFIT 30-second sit-up repetitions","allow":true,"route":"Field test","row":549,"previous":true}
+{"metric":6523,"measure":"FitnessGram curl-up repetitions","allow":true,"route":"Field test","row":550,"previous":true}
+{"metric":60,"measure":"Sit-and-reach distance","allow":true,"route":"Field test","row":551,"previous":true}
+{"metric":6525,"measure":"FitnessGram back-saver sit-and-reach distance","allow":true,"route":"Field test","row":552,"previous":true}
+{"metric":6530,"measure":"Chair sit-and-reach distance","allow":true,"route":"Field test","row":553,"previous":true}
+{"metric":6531,"measure":"Back-scratch reach distance","allow":true,"route":"Field test","row":554,"previous":true}
+{"metric":923,"measure":"Knee-extension torque","allow":false,"route":"Supervised protocol","row":555,"previous":true}
+{"metric":918,"measure":"Four Square Step Test time","allow":true,"route":"Field test","row":556,"previous":true}
+{"metric":942,"measure":"Time to complete 20 ft walk","allow":true,"route":"Field test","row":557,"previous":true}
+{"metric":943,"measure":"Time to complete 8 ft walk (in seconds):","allow":true,"route":"Field test","row":558,"previous":true}
+{"metric":1606,"measure":"Bronchodilator 2nd Test Spirometry, Forced Expiratory Volume in the first 1.0 second, in mL","allow":false,"route":"Supervised protocol","row":559,"previous":true}
+{"metric":1599,"measure":"FEV₆ (best baseline value)","allow":true,"route":"Spirometry","row":560,"previous":true}
+{"metric":1608,"measure":"Bronchodilator 2nd Test Spirometry, Forced Expiratory Volume in the first 6.0 seconds, in mL","allow":false,"route":"Supervised protocol","row":561,"previous":true}
+{"metric":866,"measure":"Animal fluency correct words","allow":true,"route":"Simple task","row":562,"previous":true}
+{"metric":894,"measure":"Number of words beginning with 'S' (pilot)","allow":true,"route":"Simple task","row":563,"previous":true}
+{"metric":867,"measure":"CERAD delayed word recall","allow":true,"route":"Simple task","row":564,"previous":true}
+{"metric":868,"measure":"CERAD immediate word recall","allow":true,"route":"Simple task","row":565,"previous":true}
+{"metric":869,"measure":"Digit Symbol Substitution correct responses","allow":false,"route":"Specialist assessment","row":566,"previous":true}
+{"metric":892,"measure":"Number of symbol digit matches made correctly","allow":true,"route":"Simple task","row":567,"previous":true}
+{"metric":6461,"measure":"NIH Toolbox Pattern Comparison correct responses","allow":false,"route":"Specialist assessment","row":568,"previous":true}
+{"metric":872,"measure":"Duration to complete numeric path (trail #1)","allow":true,"route":"Simple task","row":569,"previous":true}
+{"metric":879,"measure":"Fluid intelligence score","allow":true,"route":"Simple task","row":570,"previous":true}
+{"metric":893,"measure":"Number of word pairs correctly associated","allow":true,"route":"Simple task","row":571,"previous":true}
+{"metric":907,"measure":"Word-list learning gain","allow":true,"route":"Simple task","row":572,"previous":true}
+{"metric":6459,"measure":"D-KEFS Color-Word Interference inhibition time","allow":false,"route":"Specialist assessment","row":573,"previous":true}
+{"metric":6541,"measure":"NIH Toolbox V2 Flanker computed score","allow":false,"route":"Specialist assessment","row":574,"previous":false}
+{"metric":6542,"measure":"NIH Toolbox V2 Dimensional Change Card Sort computed score","allow":false,"route":"Specialist assessment","row":575,"previous":false}
+{"metric":6544,"measure":"NIH Toolbox V2 Picture Sequence Memory raw score","allow":false,"route":"Specialist assessment","row":576,"previous":false}
+{"metric":6545,"measure":"NIH Toolbox V2 Picture Vocabulary ability estimate","allow":false,"route":"Specialist assessment","row":577,"previous":false}
+{"metric":6546,"measure":"NIH Toolbox V2 Oral Reading Recognition ability estimate","allow":false,"route":"Specialist assessment","row":578,"previous":false}
+{"metric":77,"measure":"Deep (N3) sleep duration","allow":false,"route":"Extended monitoring","row":579,"previous":true}
+{"metric":79,"measure":"Snoring duration","allow":true,"route":"Home sensor","row":580,"previous":true}
+{"metric":1875,"measure":"Arousal index","allow":false,"route":"Extended monitoring","row":581,"previous":true}
+{"metric":1880,"measure":"Periodic limb movement index","allow":false,"route":"Extended monitoring","row":582,"previous":true}
+{"metric":6485,"measure":"Periodic limb movements with arousal index","allow":false,"route":"Extended monitoring","row":583,"previous":true}
+{"metric":157,"measure":"Speech-in-noise 50% threshold","allow":false,"route":"Supervised protocol","row":584,"previous":true}
+{"metric":6502,"measure":"QuickSIN signal-to-noise ratio loss","allow":false,"route":"Supervised protocol","row":585,"previous":true}
+{"metric":158,"measure":"Word recognition","allow":false,"route":"Supervised protocol","row":586,"previous":true}
+{"metric":967,"measure":"Absolute Basophil Count","allow":true,"route":"Routine laboratory","row":587,"previous":true}
+{"metric":971,"measure":"Absolute Eosinophil Count","allow":true,"route":"Routine laboratory","row":588,"previous":true}
+{"metric":972,"measure":"Absolute Lymphocyte Count","allow":true,"route":"Routine laboratory","row":589,"previous":true}
+{"metric":973,"measure":"Absolute Monocyte Count","allow":true,"route":"Routine laboratory","row":590,"previous":true}
+{"metric":974,"measure":"Absolute Neutrophil Count","allow":true,"route":"Routine laboratory","row":591,"previous":true}
+{"metric":982,"measure":"Basophil percentage","allow":true,"route":"Routine laboratory","row":592,"previous":true}
+{"metric":994,"measure":"Eosinophil percentage","allow":true,"route":"Routine laboratory","row":593,"previous":true}
+{"metric":1022,"measure":"Lymphocyte percentage","allow":true,"route":"Routine laboratory","row":594,"previous":true}
+{"metric":1040,"measure":"Monocyte percentage","allow":true,"route":"Routine laboratory","row":595,"previous":true}
+{"metric":1047,"measure":"Neutrophil percentage","allow":true,"route":"Routine laboratory","row":596,"previous":true}
+{"metric":6682,"measure":"Biceps skinfold thickness","allow":true,"route":"Anthropometry","row":597,"previous":true}
+{"metric":6683,"measure":"Chest skinfold thickness","allow":true,"route":"Anthropometry","row":598,"previous":true}
+{"metric":6684,"measure":"Abdominal skinfold thickness","allow":true,"route":"Anthropometry","row":599,"previous":true}
+{"metric":6685,"measure":"Midaxillary skinfold thickness","allow":true,"route":"Anthropometry","row":600,"previous":true}
+{"metric":6628,"measure":"Mid-arm muscle circumference (skinfold-corrected)","allow":true,"route":"Anthropometry","row":601,"previous":true}
+{"metric":6629,"measure":"FEV₁/FEV₆ ratio","allow":true,"route":"Spirometry","row":602,"previous":true}
+{"metric":966,"measure":"Two-hour plasma glucose (OGTT)","allow":false,"route":"Extended collection","row":603,"previous":true}
+{"metric":953,"measure":"Plasma glucose at first draw (no fasting restriction)","allow":true,"route":"Routine laboratory","row":604,"previous":true}
+{"metric":1239,"measure":"Spot urine albumin concentration","allow":true,"route":"Common specimen","row":605,"previous":true}
+{"metric":1571,"measure":"Quantitative urine total protein","allow":true,"route":"Common specimen","row":606,"previous":true}
+{"metric":1073,"measure":"Urine red blood cell count (microscopy)","allow":true,"route":"Common specimen","row":607,"previous":true}
+{"metric":965,"measure":"Serum lactate dehydrogenase","allow":true,"route":"Routine laboratory","row":608,"previous":true}
+{"metric":864,"measure":"Urate","allow":true,"route":"Routine laboratory","row":609,"previous":true}
+{"metric":831,"measure":"Serum osmolality (NHANES 1999–2000)","allow":false,"route":"Special assay","row":610,"previous":true}
+{"metric":814,"measure":"Holotranscobalamin","allow":false,"route":"Special assay","row":611,"previous":true}
+{"metric":1461,"measure":"Serum zinc","allow":false,"route":"Special assay","row":612,"previous":true}
+{"metric":1311,"measure":"25-hydroxyvitamin D2","allow":false,"route":"Special assay","row":613,"previous":true}
+{"metric":1312,"measure":"25-hydroxyvitamin D3","allow":false,"route":"Special assay","row":614,"previous":true}
+{"metric":999,"measure":"Plasma fibrinogen","allow":true,"route":"Routine laboratory","row":615,"previous":true}
+{"metric":1000,"measure":"Fibrinogen, Functional","allow":true,"route":"Routine laboratory","row":616,"previous":true}
+{"metric":993,"measure":"D-dimer","allow":false,"route":"Special assay","row":617,"previous":true}
+{"metric":1100,"measure":"Progesterone","allow":true,"route":"Routine laboratory","row":618,"previous":true}
+{"metric":1110,"measure":"Thyroglobulin","allow":false,"route":"Special assay","row":619,"previous":true}
+{"metric":1111,"measure":"Thyroxine (T4)","allow":true,"route":"Routine laboratory","row":620,"previous":true}
+{"metric":1113,"measure":"Triiodothyronine (T3), free","allow":true,"route":"Routine laboratory","row":621,"previous":true}
+{"metric":1828,"measure":"Right-ear pure-tone hearing threshold at 3 kHz","allow":true,"route":"Routine examination","row":622,"previous":true}
+{"metric":171,"measure":"Android bone mass","allow":false,"route":"Imaging","row":623,"previous":true}
+{"metric":239,"measure":"Femoral neck BMC","allow":false,"route":"Imaging","row":624,"previous":true}
+{"metric":261,"measure":"Gynoid bone mass","allow":false,"route":"Imaging","row":625,"previous":true}
+{"metric":6630,"measure":"Appendicular lean mass index (height squared)","allow":false,"route":"Imaging","row":626,"previous":true}
+{"metric":6631,"measure":"Appendicular lean mass divided by BMI","allow":false,"route":"Imaging","row":627,"previous":true}
+{"metric":6632,"measure":"Appendicular lean mass as a percentage of body weight","allow":false,"route":"Imaging","row":628,"previous":true}
+{"metric":1836,"measure":"Right-ear digits-in-noise speech reception threshold","allow":true,"route":"Routine examination","row":629,"previous":true}
+{"metric":6633,"measure":"Left-ear digits-in-noise speech reception threshold","allow":true,"route":"Routine examination","row":630,"previous":true}
+{"metric":161,"measure":"Tooth count","allow":true,"route":"Routine examination","row":631,"previous":true}
+{"metric":6686,"measure":"Binocular near visual acuity","allow":true,"route":"Routine examination","row":632,"previous":true}
+{"metric":6687,"measure":"Three-word delayed recall count","allow":true,"route":"Simple task","row":633,"previous":true}
+{"metric":6688,"measure":"Back squat one-repetition maximum","allow":true,"route":"Field test","row":634,"previous":true}
+{"metric":6634,"measure":"Load–velocity estimate of back squat one-repetition maximum","allow":true,"route":"Field test","row":635,"previous":true}
+{"metric":145,"measure":"Fecal hemoglobin concentration (quantitative FIT)","allow":true,"route":"Common specimen","row":636,"previous":true}
+{"metric":1625,"measure":"Lung diffusing capacity for carbon monoxide","allow":false,"route":"Advanced physiology","row":637,"previous":true}
+{"metric":1634,"measure":"Residual lung volume","allow":false,"route":"Supervised protocol","row":638,"previous":true}
+{"metric":1592,"measure":"Arterial oxygen partial pressure","allow":false,"route":"Special assay","row":639,"previous":false}
+{"metric":1635,"measure":"Total lung capacity","allow":false,"route":"Supervised protocol","row":640,"previous":true}
+{"metric":1600,"measure":"Blood gas pH","allow":false,"route":"Special assay","row":641,"previous":false}
+{"metric":1621,"measure":"Fractional exhaled nitric oxide (mean of two)","allow":false,"route":"Supervised protocol","row":642,"previous":true}
+{"metric":6689,"measure":"Serum alpha-1 antitrypsin concentration","allow":false,"route":"Special assay","row":643,"previous":true}
+{"metric":6690,"measure":"Inspiratory capacity","allow":false,"route":"Supervised protocol","row":644,"previous":true}
+{"metric":6582,"measure":"DunedinPACE","allow":false,"route":"Molecular panel","row":645,"previous":true}
+{"metric":6636,"measure":"Relative fat mass (RFM)","allow":true,"route":"Anthropometry","row":646,"previous":true}
+{"metric":6637,"measure":"Body roundness index (BRI)","allow":true,"route":"Anthropometry","row":647,"previous":true}
+{"metric":6641,"measure":"Relative grip strength per body mass","allow":true,"route":"Hand dynamometer","row":648,"previous":true}
+{"metric":6642,"measure":"Grip strength divided by BMI (FNIH)","allow":true,"route":"Hand dynamometer","row":649,"previous":true}
+{"metric":6643,"measure":"Estimated average glucose from HbA1c (ADAG)","allow":true,"route":"Routine laboratory","row":650,"previous":true}
+{"metric":6649,"measure":"FibroScan–AST (FAST) score","allow":false,"route":"Imaging","row":651,"previous":true}
+{"metric":6651,"measure":"Left ventricular mass index (echocardiography)","allow":false,"route":"Imaging","row":652,"previous":true}
+{"metric":6656,"measure":"Two-minute postexercise heart rate recovery","allow":true,"route":"Wearable","row":653,"previous":true}
+{"metric":6692,"measure":"Directly measured maximal oxygen uptake (CPET VO₂max)","allow":false,"route":"Advanced physiology","row":654,"previous":true}
+{"metric":6693,"measure":"Cooper 12-minute run estimated VO₂max","allow":true,"route":"Field test","row":655,"previous":true}
+{"metric":6694,"measure":"Heart rate reserve from measured peak","allow":true,"route":"Wearable","row":656,"previous":true}
+{"metric":6696,"measure":"Appendicular skeletal muscle mass by bioimpedance (Sergi equation)","allow":false,"route":"Special hardware","row":657,"previous":true}
+{"metric":6697,"measure":"Whole-body fat-free mass by bioimpedance (Kyle equation)","allow":false,"route":"Special hardware","row":658,"previous":true}
+{"metric":6698,"measure":"Adult body-fat percentage by Navy circumference equation","allow":true,"route":"Anthropometry","row":659,"previous":true}
+{"metric":6699,"measure":"Skinfold-estimated body-fat percentage (Carter athlete equation)","allow":true,"route":"Anthropometry","row":660,"previous":true}
+{"metric":6700,"measure":"Sum of six standardized skinfolds","allow":true,"route":"Anthropometry","row":661,"previous":true}
+{"metric":6705,"measure":"Timed urine creatinine clearance","allow":false,"route":"Extended collection","row":662,"previous":true}
+{"metric":6706,"measure":"Cystatin C-only estimated GFR (Grubb fixed adult equation)","allow":true,"route":"Cystatin C","row":663,"previous":true}
+{"metric":1324,"measure":"Alpha-Linolenic acid (18:3n-3)","allow":false,"route":"Special assay","row":664,"previous":true}
+{"metric":1325,"measure":"Alpha-Linolenic acid (C18:3n-3)","allow":false,"route":"Special assay","row":665,"previous":true}
+{"metric":1331,"measure":"Arachidonic acid (20:4n-6)","allow":false,"route":"Special assay","row":666,"previous":true}
+{"metric":1332,"measure":"Arachidonic acid (C20:4n-6)","allow":false,"route":"Special assay","row":667,"previous":true}
+{"metric":1352,"measure":"Docosahexaenoic acid (22:6n-3)","allow":false,"route":"Special assay","row":668,"previous":true}
+{"metric":1353,"measure":"Docosahexaenoic acid (C22:6n-3)","allow":false,"route":"Special assay","row":669,"previous":true}
+{"metric":1370,"measure":"Eicosapentaenoic acid (20:5n-3)","allow":false,"route":"Special assay","row":670,"previous":true}
+{"metric":1371,"measure":"Eicosapentaenoic acid (C20:5n-3)","allow":false,"route":"Special assay","row":671,"previous":true}
+{"metric":1387,"measure":"Linoleic acid (18:2n-6)","allow":false,"route":"Special assay","row":672,"previous":true}
+{"metric":1388,"measure":"Linoleic acid (C18:2n-6)","allow":false,"route":"Special assay","row":673,"previous":true}
+{"metric":1442,"measure":"Stearic acid (18:0)","allow":false,"route":"Special assay","row":674,"previous":true}
+{"metric":1443,"measure":"Stearic acid (C18:0)","allow":false,"route":"Special assay","row":675,"previous":true}
+{"metric":507,"measure":"Prostate specific antigen (PSA), free","allow":true,"route":"Routine laboratory","row":676,"previous":true}
+{"metric":659,"measure":"Mean carotid IMT (intima-medial thickness) at 120 degrees","allow":false,"route":"Imaging","row":677,"previous":false}
+{"metric":660,"measure":"Mean carotid IMT (intima-medial thickness) at 150 degrees","allow":false,"route":"Imaging","row":678,"previous":false}
+{"metric":661,"measure":"Mean carotid IMT (intima-medial thickness) at 210 degrees","allow":false,"route":"Imaging","row":679,"previous":false}
+{"metric":662,"measure":"Mean carotid IMT (intima-medial thickness) at 240 degrees","allow":false,"route":"Imaging","row":680,"previous":false}
+{"metric":777,"measure":"Ammonia","allow":false,"route":"Special assay","row":681,"previous":true}
+{"metric":793,"measure":"Creatine Kinase, MB Isoenzyme","allow":false,"route":"Special assay","row":682,"previous":true}
+{"metric":810,"measure":"Globulin","allow":true,"route":"Routine laboratory","row":683,"previous":true}
+{"metric":958,"measure":"Glucose, refrigerated serum","allow":true,"route":"Routine laboratory","row":684,"previous":true}
+{"metric":970,"measure":"Absolute CD8 Count","allow":false,"route":"Special assay","row":685,"previous":true}
+{"metric":992,"measure":"CD8 Cells, Percent","allow":false,"route":"Special assay","row":686,"previous":true}
+{"metric":990,"measure":"CD4/CD8 Ratio","allow":false,"route":"Special assay","row":687,"previous":true}
+{"metric":1033,"measure":"Mean platelet (thrombocyte) volume","allow":true,"route":"Routine laboratory","row":688,"previous":true}
+{"metric":1055,"measure":"Platelet crit","allow":true,"route":"Routine laboratory","row":689,"previous":true}
+{"metric":1056,"measure":"Platelet distribution width","allow":true,"route":"Routine laboratory","row":690,"previous":true}
+{"metric":1065,"measure":"Erythrocyte protoporphyrin","allow":false,"route":"Special assay","row":691,"previous":true}
+{"metric":1101,"measure":"Prolactin","allow":true,"route":"Routine laboratory","row":692,"previous":true}
+{"metric":1112,"measure":"Triiodothyronine (T3)","allow":true,"route":"Routine laboratory","row":693,"previous":true}
+{"metric":1234,"measure":"Small LDL particle concentration","allow":false,"route":"Special assay","row":694,"previous":true}
+{"metric":1240,"measure":"Urine albumin concentration (24-hour collection 1)","allow":false,"route":"Extended collection","row":695,"previous":true}
+{"metric":1241,"measure":"Urine albumin concentration (24-hour collection 2)","allow":false,"route":"Extended collection","row":696,"previous":true}
+{"metric":1242,"measure":"Albumin, Urine AM Collection","allow":true,"route":"Common specimen","row":697,"previous":true}
+{"metric":1243,"measure":"Albumin, Urine PM Collection","allow":true,"route":"Common specimen","row":698,"previous":true}
+{"metric":1275,"measure":"Spot urine albumin concentration (second specimen)","allow":true,"route":"Common specimen","row":699,"previous":true}
+{"metric":1261,"measure":"Liver fat fraction","allow":false,"route":"Imaging","row":700,"previous":true}
+{"metric":1265,"measure":"Liver iron (Fe) - gradient echo","allow":false,"route":"Imaging","row":701,"previous":true}
+{"metric":1317,"measure":"5-Formyl-tetrahydrofolate, RBC","allow":false,"route":"Special assay","row":702,"previous":false}
+{"metric":1319,"measure":"5-Methyl-tetrahydrofolate, RBC","allow":false,"route":"Special assay","row":703,"previous":false}
+{"metric":1447,"measure":"Tetrahydrofolate, RBC","allow":false,"route":"Special assay","row":704,"previous":false}
+{"metric":1334,"measure":"Calcium, Urine","allow":true,"route":"Common specimen","row":705,"previous":true}
+{"metric":1335,"measure":"Calcium, Urine 1st Collection","allow":true,"route":"Common specimen","row":706,"previous":true}
+{"metric":1336,"measure":"Calcium, Urine 2nd Collection","allow":true,"route":"Common specimen","row":707,"previous":true}
+{"metric":1337,"measure":"Calcium, Urine AM Collection","allow":true,"route":"Common specimen","row":708,"previous":true}
+{"metric":1338,"measure":"Calcium, Urine PM Collection","allow":true,"route":"Common specimen","row":709,"previous":true}
+{"metric":1485,"measure":"24-hour urinary calcium","allow":false,"route":"Extended collection","row":710,"previous":true}
+{"metric":1391,"measure":"Magnesium, Urine","allow":false,"route":"Special assay","row":711,"previous":true}
+{"metric":1392,"measure":"Magnesium, Urine 1st Collection","allow":false,"route":"Special assay","row":712,"previous":true}
+{"metric":1393,"measure":"Magnesium, Urine 2nd Collection","allow":false,"route":"Special assay","row":713,"previous":true}
+{"metric":1394,"measure":"Magnesium, Urine AM Collection","allow":false,"route":"Special assay","row":714,"previous":true}
+{"metric":1395,"measure":"Magnesium, Urine PM Collection","allow":false,"route":"Special assay","row":715,"previous":true}
+{"metric":1434,"measure":"Serum selenium","allow":false,"route":"Special assay","row":716,"previous":true}
+{"metric":2154,"measure":"Blood selenium","allow":false,"route":"Special assay","row":717,"previous":true}
+{"metric":1454,"measure":"Transferrin","allow":true,"route":"Routine laboratory","row":718,"previous":true}
+{"metric":1462,"measure":"Median controlled attenuation parameter (CAP)","allow":false,"route":"Imaging","row":719,"previous":true}
+{"metric":773,"measure":"Adjusted 24-hour urine volume","allow":false,"route":"Extended collection","row":720,"previous":true}
+{"metric":860,"measure":"24-hour urine volume","allow":false,"route":"Extended collection","row":721,"previous":true}
+{"metric":1587,"measure":"Urine volume at first void","allow":true,"route":"Common specimen","row":722,"previous":true}
+{"metric":1588,"measure":"Total urine volume during examination","allow":true,"route":"Common specimen","row":723,"previous":true}
+{"metric":1590,"measure":"Arterial blood pH","allow":false,"route":"Special assay","row":724,"previous":false}
+{"metric":1594,"measure":"Baseline mid-expiratory flow (FEF₂₅–₇₅)","allow":true,"route":"Spirometry","row":725,"previous":true}
+{"metric":1602,"measure":"Bronchodilator 2nd Test Spirometry, Forced Expiratory Flow Rate 25-75%, in mL/s","allow":false,"route":"Supervised protocol","row":726,"previous":true}
+{"metric":1595,"measure":"Baseline 1st Test Spirometry, Forced Expiratory Time, in seconds","allow":true,"route":"Spirometry","row":727,"previous":true}
+{"metric":1603,"measure":"Bronchodilator 2nd Test Spirometry, Forced Expiratory Time, in seconds","allow":false,"route":"Supervised protocol","row":728,"previous":true}
+{"metric":1596,"measure":"Baseline 1st Test Spirometry, Forced Expiratory Volume in the first 0.5 seconds, in mL","allow":true,"route":"Spirometry","row":729,"previous":true}
+{"metric":1597,"measure":"Baseline 1st Test Spirometry, Forced Expiratory Volume in the first 0.75 seconds, in mL","allow":true,"route":"Spirometry","row":730,"previous":true}
+{"metric":1598,"measure":"FEV₃ (best baseline value)","allow":true,"route":"Spirometry","row":731,"previous":true}
+{"metric":1604,"measure":"Bronchodilator 2nd Test Spirometry, Forced Expiratory Volume in the first 0.5 seconds, in mL","allow":false,"route":"Supervised protocol","row":732,"previous":true}
+{"metric":1605,"measure":"Bronchodilator 2nd Test Spirometry, Forced Expiratory Volume in the first 0.75 seconds, in mL","allow":false,"route":"Supervised protocol","row":733,"previous":true}
+{"metric":1607,"measure":"Bronchodilator 2nd Test Spirometry, Forced Expiratory Volume in the first 3.0 seconds, in mL","allow":false,"route":"Supervised protocol","row":734,"previous":true}
+{"metric":1626,"measure":"Maximum inspiratory pressure","allow":false,"route":"Supervised protocol","row":735,"previous":true}
+{"metric":6515,"measure":"Maximal expiratory mouth pressure (MEP)","allow":false,"route":"Supervised protocol","row":736,"previous":true}
+{"metric":1632,"measure":"PCO2","allow":false,"route":"Special assay","row":737,"previous":false}
+{"metric":1633,"measure":"PO2","allow":false,"route":"Special assay","row":738,"previous":false}
+{"metric":1671,"measure":"Central corneal thickness","allow":false,"route":"Imaging","row":739,"previous":true}
+{"metric":1789,"measure":"Middle ear pressure (tympanometry), left ear","allow":false,"route":"Supervised protocol","row":740,"previous":true}
+{"metric":1790,"measure":"Middle ear pressure (tympanometry), right ear","allow":false,"route":"Supervised protocol","row":741,"previous":true}
+{"metric":1802,"measure":"Physical volume (tympanometry), left ear","allow":false,"route":"Supervised protocol","row":742,"previous":true}
+{"metric":1803,"measure":"Physical volume (tympanometry), right ear","allow":false,"route":"Supervised protocol","row":743,"previous":true}
+{"metric":1859,"measure":"Tympanometric compliance","allow":false,"route":"Supervised protocol","row":744,"previous":true}
+{"metric":1807,"measure":"Retinal nerve fiber layer thickness","allow":false,"route":"Imaging","row":745,"previous":true}
+{"metric":159,"measure":"Periodontal pocket depth","allow":true,"route":"Routine examination","row":746,"previous":true}
+{"metric":160,"measure":"Bleeding on probing, percentage of sites","allow":true,"route":"Routine examination","row":747,"previous":true}
+{"metric":1868,"measure":"Facial wrinkle depth (3D profilometry)","allow":false,"route":"Supervised protocol","row":748,"previous":false}
+{"metric":1869,"measure":"Gray hair percentage","allow":true,"route":"Record","row":749,"previous":true}
+{"metric":1867,"measure":"Anagen hair fraction","allow":false,"route":"Supervised protocol","row":750,"previous":true}
+{"metric":1870,"measure":"Hair shaft diameter variation","allow":false,"route":"Supervised protocol","row":751,"previous":true}
+{"metric":1871,"measure":"Scalp hair density","allow":false,"route":"Supervised protocol","row":752,"previous":true}
+{"metric":1874,"measure":"Cutometer skin elasticity (R7)","allow":false,"route":"Supervised protocol","row":753,"previous":false}
+{"metric":6496,"measure":"Cutometer skin elasticity (R2)","allow":false,"route":"Supervised protocol","row":754,"previous":false}
+{"metric":6497,"measure":"Cutometer skin elasticity (R5)","allow":false,"route":"Supervised protocol","row":755,"previous":false}
+{"metric":14,"measure":"Time in atrial fibrillation","allow":false,"route":"Extended monitoring","row":756,"previous":true}
+{"metric":546,"measure":"Daily premature beat count","allow":false,"route":"Extended monitoring","row":757,"previous":true}
+{"metric":6470,"measure":"Premature atrial contraction burden","allow":false,"route":"Extended monitoring","row":758,"previous":true}
+{"metric":6471,"measure":"Premature ventricular contraction burden","allow":false,"route":"Extended monitoring","row":759,"previous":true}
+{"metric":65,"measure":"Step length","allow":true,"route":"Field test","row":760,"previous":true}
+{"metric":141,"measure":"Quantitative urine glucose concentration","allow":true,"route":"Common specimen","row":761,"previous":true}
+{"metric":144,"measure":"Urination frequency (day and night)","allow":true,"route":"Record","row":762,"previous":true}
+{"metric":914,"measure":"Cycle sprint power decline","allow":true,"route":"Field test","row":763,"previous":true}
+{"metric":917,"measure":"Finger-tapping speed","allow":true,"route":"Simple task","row":764,"previous":true}
+{"metric":930,"measure":"Nine-Hole Peg Test completion time","allow":true,"route":"Simple task","row":765,"previous":true}
+{"metric":6519,"measure":"EUROFIT plate-tapping completion time","allow":true,"route":"Field test","row":766,"previous":true}
+{"metric":927,"measure":"Peak cycle sprint power","allow":true,"route":"Field test","row":767,"previous":true}
+{"metric":931,"measure":"Pinch strength","allow":true,"route":"Hand dynamometer","row":768,"previous":true}
+{"metric":935,"measure":"Single-leg heel-rise repetitions","allow":true,"route":"Field test","row":769,"previous":true}
+{"metric":936,"measure":"Single-leg hop distance","allow":true,"route":"Field test","row":770,"previous":true}
+{"metric":1102,"measure":"Semen volume","allow":false,"route":"Supervised protocol","row":771,"previous":true}
+{"metric":1105,"measure":"Sperm concentration","allow":false,"route":"Supervised protocol","row":772,"previous":true}
+{"metric":1106,"measure":"Sperm DNA fragmentation","allow":false,"route":"Supervised protocol","row":773,"previous":true}
+{"metric":1107,"measure":"Sperm morphology","allow":false,"route":"Supervised protocol","row":774,"previous":true}
+{"metric":1108,"measure":"Sperm motility","allow":false,"route":"Supervised protocol","row":775,"previous":true}
+{"metric":1109,"measure":"Sperm vitality","allow":false,"route":"Supervised protocol","row":776,"previous":true}
+{"metric":1303,"measure":"Valsalva blood pressure response","allow":false,"route":"Supervised protocol","row":777,"previous":true}
+{"metric":1560,"measure":"Post-void residual volume","allow":false,"route":"Imaging","row":778,"previous":true}
+{"metric":6514,"measure":"Static apnea duration (pool breath-hold time)","allow":false,"route":"Supervised protocol","row":779,"previous":true}
+{"metric":6517,"measure":"Peak cough flow","allow":true,"route":"Spirometry","row":780,"previous":true}
+{"metric":6635,"measure":"Fat mass index (FMI)","allow":true,"route":"Estimate","row":781,"previous":true}
+{"metric":6638,"measure":"A Body Shape Index (ABSI)","allow":true,"route":"Anthropometry","row":782,"previous":true}
+{"metric":6639,"measure":"Conicity index","allow":true,"route":"Anthropometry","row":783,"previous":true}
+{"metric":6640,"measure":"Visceral adiposity index (VAI)","allow":true,"route":"Routine laboratory","row":784,"previous":true}
+{"metric":6645,"measure":"QUICKI insulin sensitivity index","allow":true,"route":"Routine laboratory","row":785,"previous":true}
+{"metric":6647,"measure":"CGM Glycemia Risk Index (GRI)","allow":false,"route":"Extended monitoring","row":786,"previous":true}
+{"metric":6652,"measure":"Left atrial volume index (echocardiography)","allow":false,"route":"Imaging","row":787,"previous":true}
+{"metric":6660,"measure":"Sleep time below 90% oxygen saturation (T90)","allow":true,"route":"Home sensor","row":788,"previous":true}
+{"metric":6572,"measure":"Horvath Skin & Blood DNA methylation age","allow":false,"route":"Molecular panel","row":789,"previous":true}
+{"metric":6658,"measure":"Spirometric lung age (Morris–Temple)","allow":true,"route":"Spirometry","row":790,"previous":true}
+{"metric":6723,"measure":"Standard polygenic risk score (PRS) for coronary artery disease (CAD)","allow":false,"route":"Molecular panel","row":791,"previous":false}
+{"metric":6801,"measure":"APOE ε4 allele count","allow":false,"route":"Molecular panel","row":792,"previous":true}
+{"metric":6803,"measure":"MTHFR 677T allele count","allow":false,"route":"Molecular panel","row":793,"previous":true}
+{"metric":6804,"measure":"HFE C282Y allele count","allow":false,"route":"Molecular panel","row":794,"previous":true}
+{"metric":6805,"measure":"HFE H63D allele count","allow":false,"route":"Molecular panel","row":795,"previous":true}
+{"metric":6806,"measure":"PNPLA3 I148M allele count","allow":false,"route":"Molecular panel","row":796,"previous":true}
+{"metric":6807,"measure":"TM6SF2 E167K allele count","allow":false,"route":"Molecular panel","row":797,"previous":true}
+{"metric":6816,"measure":"LDLR pathogenic germline variant count","allow":false,"route":"Molecular panel","row":798,"previous":true}
+{"metric":6817,"measure":"PCSK9 pathogenic germline variant count","allow":false,"route":"Molecular panel","row":799,"previous":true}
+{"metric":6819,"measure":"BRCA1 pathogenic germline variant count","allow":false,"route":"Molecular panel","row":800,"previous":true}
+{"metric":6829,"measure":"First-degree relatives with premature coronary heart disease","allow":true,"route":"Record","row":801,"previous":true}
+{"metric":6830,"measure":"Birth weight","allow":true,"route":"Record","row":802,"previous":true}
+{"metric":6831,"measure":"Age at menarche","allow":true,"route":"Record","row":803,"previous":true}
+{"metric":6832,"measure":"Age at menopause","allow":true,"route":"Record","row":804,"previous":true}
+{"metric":6834,"measure":"Self-reported non-cancer illness count","allow":true,"route":"Record","row":805,"previous":true}
+{"metric":6835,"measure":"Falls in the past 12 months","allow":true,"route":"Record","row":806,"previous":true}
+{"metric":6848,"measure":"Nocturnal erection duration","allow":false,"route":"Extended monitoring","row":807,"previous":true}
+{"metric":6849,"measure":"Nocturnal erection frequency","allow":false,"route":"Extended monitoring","row":808,"previous":true}
+{"metric":6850,"measure":"Floor Transfer Test completion time","allow":true,"route":"Field test","row":809,"previous":true}
+{"metric":6851,"measure":"Floor sitting–rising test (SRT) total","allow":true,"route":"Field test","row":810,"previous":true}
+{"metric":6852,"measure":"Tinetti Performance-Oriented Mobility Assessment total (POMA)","allow":false,"route":"Supervised protocol","row":811,"previous":true}
+{"metric":6853,"measure":"POMA balance subscore","allow":false,"route":"Supervised protocol","row":812,"previous":true}
+{"metric":6854,"measure":"POMA gait subscore","allow":false,"route":"Supervised protocol","row":813,"previous":true}
+{"metric":6855,"measure":"Mini-BESTest total","allow":false,"route":"Supervised protocol","row":814,"previous":true}
+{"metric":6856,"measure":"Functional Reach Test distance","allow":true,"route":"Field test","row":815,"previous":true}
+{"metric":6857,"measure":"Functional Gait Assessment total","allow":false,"route":"Supervised protocol","row":816,"previous":true}
+{"metric":6858,"measure":"Dynamic Gait Index total","allow":false,"route":"Supervised protocol","row":817,"previous":true}
+{"metric":6859,"measure":"Community Balance and Mobility Scale total","allow":false,"route":"Supervised protocol","row":818,"previous":true}
+{"metric":6860,"measure":"10-metre walk test speed","allow":true,"route":"Field test","row":819,"previous":true}
+{"metric":6862,"measure":"Lower-quarter Y-Balance Test composite reach","allow":true,"route":"Field test","row":820,"previous":true}
+{"metric":6865,"measure":"400-metre walk slowing","allow":true,"route":"Field test","row":821,"previous":true}
+{"metric":6866,"measure":"Sit-to-stand mechanical power","allow":true,"route":"Field test","row":822,"previous":true}
+{"metric":6867,"measure":"Relative stair-climb power","allow":true,"route":"Field test","row":823,"previous":true}
+{"metric":6869,"measure":"Countermovement jump peak power per kg","allow":false,"route":"Supervised protocol","row":824,"previous":true}
+{"metric":6870,"measure":"Barthel Index of independence","allow":false,"route":"Specialist assessment","row":825,"previous":true}
+{"metric":6871,"measure":"Katz Index of Independence in Activities of Daily Living","allow":false,"route":"Specialist assessment","row":826,"previous":true}
+{"metric":6872,"measure":"Lawton instrumental activities of daily living score","allow":false,"route":"Specialist assessment","row":827,"previous":true}
+{"metric":6875,"measure":"Handgrip endurance at 50% maximal voluntary contraction","allow":true,"route":"Hand dynamometer","row":828,"previous":true}
+{"metric":6877,"measure":"One-minute sit-to-stand test","allow":true,"route":"Field test","row":829,"previous":true}
+{"metric":6878,"measure":"Stride time coefficient of variation","allow":true,"route":"Home sensor","row":830,"previous":true}
+{"metric":6879,"measure":"Stride length coefficient of variation","allow":true,"route":"Home sensor","row":831,"previous":true}
+{"metric":6880,"measure":"Overnight hospital admissions","allow":true,"route":"Record","row":832,"previous":true}
+{"metric":6881,"measure":"Symptomatic urinary tract infections","allow":true,"route":"Record","row":833,"previous":true}
+{"metric":6882,"measure":"Acute respiratory infections","allow":true,"route":"Record","row":834,"previous":true}
+{"metric":6887,"measure":"Free testosterone by equilibrium dialysis","allow":false,"route":"Special assay","row":835,"previous":true}
+{"metric":6888,"measure":"Calculated free testosterone (Vermeulen)","allow":true,"route":"Routine laboratory","row":836,"previous":true}
+{"metric":6889,"measure":"Pregnenolone","allow":false,"route":"Special assay","row":837,"previous":true}
+{"metric":6890,"measure":"Reverse triiodothyronine (rT3)","allow":false,"route":"Special assay","row":838,"previous":true}
+{"metric":6891,"measure":"Thyrotropin receptor antibodies (TRAb)","allow":false,"route":"Special assay","row":839,"previous":true}
+{"metric":6892,"measure":"Serum growth hormone","allow":false,"route":"Special assay","row":840,"previous":true}
+{"metric":6894,"measure":"Circulating TNF-alpha concentration","allow":false,"route":"Special assay","row":841,"previous":true}
+{"metric":6895,"measure":"Circulating IL-6 concentration","allow":false,"route":"Special assay","row":842,"previous":true}
+{"metric":6902,"measure":"Lipoprotein-associated phospholipase A₂ (Lp-PLA₂) mass","allow":false,"route":"Special assay","row":843,"previous":false}
+{"metric":6903,"measure":"Lipoprotein-associated phospholipase A₂ (Lp-PLA₂) activity","allow":false,"route":"Special assay","row":844,"previous":true}
+{"metric":6915,"measure":"Annual grip strength loss","allow":true,"route":"Hand dynamometer","row":845,"previous":true}
+{"metric":6916,"measure":"Annual decline in FEV₁","allow":false,"route":"Supervised protocol","row":846,"previous":true}
+{"metric":6917,"measure":"Annual decline in measured cardiorespiratory fitness","allow":false,"route":"Advanced physiology","row":847,"previous":true}
+{"metric":6918,"measure":"Annual loss of standing height","allow":true,"route":"Anthropometry","row":848,"previous":true}
+{"metric":6919,"measure":"Annual loss of total hip bone mineral density","allow":false,"route":"Imaging","row":849,"previous":true}
+{"metric":6920,"measure":"Annual change in walking speed","allow":true,"route":"Field test","row":850,"previous":true}
+{"metric":6921,"measure":"Annual change in cognitive score (MMSE)","allow":false,"route":"Specialist assessment","row":851,"previous":true}
+{"metric":6923,"measure":"Annual change in measured GFR","allow":false,"route":"Extended collection","row":852,"previous":false}
+{"metric":6924,"measure":"Visit-to-visit systolic blood pressure variability","allow":true,"route":"Vitals","row":853,"previous":true}
+{"metric":6926,"measure":"Visit-to-visit diastolic blood pressure variability","allow":true,"route":"Vitals","row":854,"previous":true}
+{"metric":6927,"measure":"24-hour diastolic blood pressure average real variability","allow":false,"route":"Extended monitoring","row":855,"previous":true}
+{"metric":6928,"measure":"Nocturnal diastolic blood pressure dip","allow":false,"route":"Extended monitoring","row":856,"previous":true}
+{"metric":6929,"measure":"Visit-to-visit HbA1c variability","allow":true,"route":"Routine laboratory","row":857,"previous":true}
+{"metric":6930,"measure":"Visit-to-visit fasting glucose variability","allow":true,"route":"Routine laboratory","row":858,"previous":true}
+{"metric":6931,"measure":"Body weight variability between visits","allow":true,"route":"Anthropometry","row":859,"previous":true}
+{"metric":6932,"measure":"Weekly RMSSD coefficient of variation","allow":true,"route":"Wearable","row":860,"previous":true}
+{"metric":6933,"measure":"Delta EEG relative power","allow":false,"route":"Extended monitoring","row":861,"previous":true}
+{"metric":6934,"measure":"Theta EEG relative power","allow":false,"route":"Extended monitoring","row":862,"previous":true}
+{"metric":6935,"measure":"Alpha EEG relative power","allow":false,"route":"Extended monitoring","row":863,"previous":true}
+{"metric":6936,"measure":"Beta EEG relative power","allow":false,"route":"Extended monitoring","row":864,"previous":true}
+{"metric":143,"measure":"Bowel movement frequency","allow":true,"route":"Record","row":865,"previous":true}
+{"metric":6948,"measure":"Number of live births","allow":true,"route":"Record","row":866,"previous":true}
+{"metric":7047,"measure":"Thigh circumference-to-height ratio","allow":true,"route":"Anthropometry","row":867,"previous":true}
+{"metric":7048,"measure":"Waist-to-thigh circumference ratio","allow":true,"route":"Anthropometry","row":868,"previous":true}
+{"metric":7049,"measure":"Upper arm circumference-to-height ratio","allow":true,"route":"Anthropometry","row":869,"previous":true}
+{"metric":7050,"measure":"Waist-to-upper arm circumference ratio","allow":true,"route":"Anthropometry","row":870,"previous":true}
+{"metric":7051,"measure":"Calf circumference-to-height ratio","allow":true,"route":"Anthropometry","row":871,"previous":true}
+{"metric":7052,"measure":"Weight-adjusted waist index (WWI)","allow":true,"route":"Anthropometry","row":872,"previous":true}
+{"metric":7056,"measure":"Upper arm fat area","allow":true,"route":"Anthropometry","row":873,"previous":true}
+{"metric":7057,"measure":"Fat mass to fat-free mass ratio","allow":true,"route":"Estimate","row":874,"previous":true}
+{"metric":7058,"measure":"BMI-adjusted calf circumference","allow":true,"route":"Anthropometry","row":875,"previous":true}
+{"metric":7059,"measure":"Grip strength per height squared","allow":true,"route":"Hand dynamometer","row":876,"previous":true}
+{"metric":7060,"measure":"Grip strength per appendicular lean mass","allow":false,"route":"Imaging","row":877,"previous":true}
+{"metric":7061,"measure":"Leg press one-repetition maximum per body weight","allow":true,"route":"Field test","row":878,"previous":true}
+{"metric":7062,"measure":"VO₂peak per kg of fat-free mass","allow":false,"route":"Advanced physiology","row":879,"previous":true}
+{"metric":7066,"measure":"Sleep midpoint variability","allow":true,"route":"Home sensor","row":880,"previous":true}
+{"metric":7067,"measure":"Night-to-night resting heart rate variability","allow":true,"route":"Wearable","row":881,"previous":true}
+{"metric":173,"measure":"Android fat mass","allow":false,"route":"Imaging","row":882,"previous":true}
+{"metric":260,"measure":"FR liver PDFF mean","allow":false,"route":"Imaging","row":883,"previous":false}
+{"metric":262,"measure":"Gynoid fat free mass","allow":false,"route":"Imaging","row":884,"previous":true}
+{"metric":274,"measure":"Head Lean excl Bone Mineral Content","allow":false,"route":"Imaging","row":885,"previous":true}
+{"metric":276,"measure":"Head Percent Fat","allow":false,"route":"Imaging","row":886,"previous":true}
+{"metric":375,"measure":"Muscle fat infiltration","allow":false,"route":"Imaging","row":887,"previous":false}
+{"metric":404,"measure":"Ribs BMD (bone mineral density)","allow":false,"route":"Imaging","row":888,"previous":true}
+{"metric":445,"measure":"Subtotal Percent Fat","allow":false,"route":"Imaging","row":889,"previous":true}
+{"metric":451,"measure":"Thoracic Spine Bone Mineral Content","allow":false,"route":"Imaging","row":890,"previous":true}
+{"metric":478,"measure":"Trunk Fat","allow":false,"route":"Imaging","row":891,"previous":true}
+{"metric":483,"measure":"Trunk Lean incl Bone Mineral Content","allow":false,"route":"Imaging","row":892,"previous":true}
+{"metric":532,"measure":"Cardiac output","allow":false,"route":"Supervised protocol","row":893,"previous":true}
+{"metric":536,"measure":"Central pulse pressure during PWA - PVR","allow":false,"route":"Supervised protocol","row":894,"previous":true}
+{"metric":565,"measure":"End systolic pressure during PWA - PVR","allow":false,"route":"Supervised protocol","row":895,"previous":false}
+{"metric":569,"measure":"Heart rate during PWA - PVR","allow":false,"route":"Supervised protocol","row":896,"previous":true}
+{"metric":587,"measure":"Left ventricular mass","allow":false,"route":"Imaging","row":897,"previous":true}
+{"metric":657,"measure":"Mean arterial pressure during PWA - PVR","allow":false,"route":"Supervised protocol","row":898,"previous":true}
+{"metric":680,"measure":"Peripheral pulse pressure during PWA - PVR","allow":false,"route":"Supervised protocol","row":899,"previous":true}
+{"metric":922,"measure":"Jump power","allow":false,"route":"Supervised protocol","row":900,"previous":true}
+{"metric":1296,"measure":"Plasma NeuroFilament Light","allow":false,"route":"Special assay","row":901,"previous":true}
+{"metric":1313,"measure":"4-pyridoxic acid","allow":false,"route":"Special assay","row":902,"previous":true}
+{"metric":1428,"measure":"Respiratory quotient","allow":false,"route":"Advanced physiology","row":903,"previous":true}
+{"metric":1610,"measure":"Calculated bicarbonate (blood gas)","allow":false,"route":"Special assay","row":904,"previous":false}
+{"metric":2576,"measure":"Free Cholesterol in Large VLDL","allow":false,"route":"Special assay","row":905,"previous":false}
+{"metric":2578,"measure":"Free Cholesterol in Medium HDL","allow":false,"route":"Special assay","row":906,"previous":false}
+{"metric":2580,"measure":"Free Cholesterol in Medium VLDL","allow":false,"route":"Special assay","row":907,"previous":false}
+{"metric":2587,"measure":"Free Cholesterol in VLDL","allow":false,"route":"Special assay","row":908,"previous":false}
+{"metric":2610,"measure":"Monounsaturated Fatty Acids","allow":false,"route":"Special assay","row":909,"previous":true}
+{"metric":2685,"measure":"Triglycerides in Chylomicrons and Extremely Large VLDL","allow":false,"route":"Special assay","row":910,"previous":false}
+{"metric":2687,"measure":"Triglycerides in IDL","allow":false,"route":"Special assay","row":911,"previous":false}
+{"metric":2703,"measure":"Triglycerides to Total Lipids in Chylomicrons and Extremely Large VLDL percentage","allow":false,"route":"Special assay","row":912,"previous":false}
+{"metric":2704,"measure":"Triglycerides to Total Lipids in IDL percentage","allow":false,"route":"Special assay","row":913,"previous":false}
+{"metric":2707,"measure":"Triglycerides to Total Lipids in Large VLDL percentage","allow":false,"route":"Special assay","row":914,"previous":false}
+{"metric":2709,"measure":"Triglycerides to Total Lipids in Medium LDL percentage","allow":false,"route":"Special assay","row":915,"previous":false}
+{"metric":2715,"measure":"Triglycerides to Total Lipids in Very Large VLDL percentage","allow":false,"route":"Special assay","row":916,"previous":false}
+{"metric":2847,"measure":"Alpha-fetoprotein [AFP]","allow":false,"route":"Molecular panel","row":917,"previous":false}
+{"metric":2853,"measure":"Alpha-synuclein [SNCA]","allow":false,"route":"Molecular panel","row":918,"previous":false}
+{"metric":2905,"measure":"Apolipoprotein A-I [APOA1]","allow":false,"route":"Molecular panel","row":919,"previous":false}
+{"metric":2909,"measure":"Apolipoprotein B-100 [APOB]","allow":false,"route":"Molecular panel","row":920,"previous":false}
+{"metric":2913,"measure":"Apolipoprotein E [APOE]","allow":false,"route":"Molecular panel","row":921,"previous":false}
+{"metric":3032,"measure":"Brain-derived neurotrophic factor [BDNF]","allow":false,"route":"Molecular panel","row":922,"previous":false}
+{"metric":3421,"measure":"Cystatin-C [CST3]","allow":false,"route":"Molecular panel","row":923,"previous":false}
+{"metric":3877,"measure":"Growth/differentiation factor 15 [GDF15]","allow":false,"route":"Molecular panel","row":924,"previous":false}
+{"metric":4115,"measure":"Interleukin-6 [IL6]","allow":false,"route":"Molecular panel","row":925,"previous":false}
+{"metric":4447,"measure":"N-terminal prohormone of brain natriuretic peptide [NTproBNP]","allow":false,"route":"Molecular panel","row":926,"previous":false}
+{"metric":5094,"measure":"Selenoprotein P [SELENOP]","allow":false,"route":"Molecular panel","row":927,"previous":false}
+{"metric":5150,"measure":"Sex hormone-binding globulin [SHBG]","allow":false,"route":"Molecular panel","row":928,"previous":false}
+{"metric":5446,"measure":"Troponin I, cardiac muscle [TNNI3]","allow":false,"route":"Molecular panel","row":929,"previous":false}
+{"metric":5500,"measure":"Tumor necrosis factor [TNF]","allow":false,"route":"Molecular panel","row":930,"previous":false}
+{"metric":6449,"measure":"Raven’s 2 ability score","allow":false,"route":"Specialist assessment","row":931,"previous":true}
+{"metric":6479,"measure":"Isometric mid-thigh pull peak force","allow":false,"route":"Supervised protocol","row":932,"previous":true}
+{"metric":6491,"measure":"Total carotid plaque volume","allow":false,"route":"Supervised protocol","row":933,"previous":false}
+{"metric":6498,"measure":"Mean center-of-pressure sway velocity","allow":false,"route":"Supervised protocol","row":934,"previous":true}
+{"metric":6611,"measure":"Enhanced Liver Fibrosis (ELF) score","allow":false,"route":"Special assay","row":935,"previous":true}
+{"metric":6615,"measure":"Laboratory Frailty Index (FI-Lab)","allow":true,"route":"Common panel","row":936,"previous":true}
+{"metric":6677,"measure":"Plasma phosphorylated tau217","allow":false,"route":"Special assay","row":937,"previous":true}
+{"metric":437,"measure":"Subcutaneous fat volume","allow":false,"route":"Imaging","row":938,"previous":true}
+{"metric":176,"measure":"Android tissue fat fraction","allow":false,"route":"Imaging","row":939,"previous":true}
+{"metric":205,"measure":"Arm tissue fat fraction","allow":false,"route":"Imaging","row":940,"previous":true}
+{"metric":214,"measure":"Arms tissue fat fraction","allow":false,"route":"Imaging","row":941,"previous":true}
+{"metric":266,"measure":"Gynoid tissue fat fraction","allow":false,"route":"Imaging","row":942,"previous":true}
+{"metric":355,"measure":"Legs tissue fat fraction","allow":false,"route":"Imaging","row":943,"previous":true}
+{"metric":486,"measure":"Trunk tissue fat fraction","allow":false,"route":"Imaging","row":944,"previous":true}
+{"metric":469,"measure":"Total tissue fat fraction","allow":false,"route":"Imaging","row":945,"previous":true}
+{"metric":454,"measure":"Total abdominal adipose tissue index","allow":false,"route":"Imaging","row":946,"previous":false}
+{"metric":456,"measure":"Total adipose tissue volume","allow":false,"route":"Imaging","row":947,"previous":false}
+{"metric":443,"measure":"Subtotal Lean excl BMC","allow":false,"route":"Imaging","row":948,"previous":true}
+{"metric":444,"measure":"Subtotal Lean incl BMC","allow":false,"route":"Imaging","row":949,"previous":true}
+{"metric":194,"measure":"Anterior thigh fat-free muscle volume","allow":false,"route":"Imaging","row":950,"previous":false}
+{"metric":195,"measure":"Anterior thigh muscle fat infiltration (MFI)","allow":false,"route":"Imaging","row":951,"previous":false}
+{"metric":300,"measure":"Intramuscular fat fraction","allow":false,"route":"Imaging","row":952,"previous":false}
+{"metric":396,"measure":"Posterior thigh muscle fat infiltration (MFI)","allow":false,"route":"Imaging","row":953,"previous":false}
+{"metric":227,"measure":"Cortical bone porosity","allow":false,"route":"Imaging","row":954,"previous":false}
+{"metric":432,"measure":"Speed of sound through heel","allow":false,"route":"Imaging","row":955,"previous":true}
+{"metric":946,"measure":"Ventilatory efficiency slope","allow":false,"route":"Advanced physiology","row":956,"previous":true}
+{"metric":904,"measure":"Total errors traversing alphanumeric path (trail #2)","allow":true,"route":"Simple task","row":957,"previous":true}
+{"metric":905,"measure":"Total errors traversing numeric path (trail #1)","allow":true,"route":"Simple task","row":958,"previous":true}
+{"metric":1284,"measure":"Adjusted T/S ratio","allow":false,"route":"Molecular panel","row":959,"previous":false}
+{"metric":1295,"measure":"Plasma Glial fibrillary acidic protein","allow":false,"route":"Special assay","row":960,"previous":true}
+{"metric":1299,"measure":"Serum neurofilament light chain","allow":false,"route":"Special assay","row":961,"previous":true}
+{"metric":1263,"measure":"Liver iron","allow":false,"route":"Imaging","row":962,"previous":true}
+{"metric":298,"measure":"Intertrochanter BMC","allow":false,"route":"Imaging","row":963,"previous":true}
+{"metric":303,"measure":"L1 BMC","allow":false,"route":"Imaging","row":964,"previous":true}
+{"metric":313,"measure":"L2 BMC","allow":false,"route":"Imaging","row":965,"previous":true}
+{"metric":316,"measure":"L3 BMC","allow":false,"route":"Imaging","row":966,"previous":true}
+{"metric":319,"measure":"L4 BMC","allow":false,"route":"Imaging","row":967,"previous":true}
+{"metric":910,"measure":"Mean peak knee-extension force (NHANES)","allow":false,"route":"Supervised protocol","row":968,"previous":true}
+{"metric":1591,"measure":"Arterial carbon dioxide partial pressure","allow":false,"route":"Special assay","row":969,"previous":false}
+{"metric":2834,"measure":"Alpha-1-antitrypsin [SERPINA1]","allow":false,"route":"Molecular panel","row":970,"previous":false}
+{"metric":6674,"measure":"MRI–AST (MAST) score","allow":false,"route":"Imaging","row":971,"previous":true}
+{"metric":6701,"measure":"Total body water percentage by deuterium dilution","allow":false,"route":"Advanced physiology","row":972,"previous":false}
+{"metric":6702,"measure":"Basal metabolic rate from fat-free mass (Cunningham 1980)","allow":true,"route":"Estimate","row":973,"previous":true}
+{"metric":6703,"measure":"Measured GFR by iohexol plasma clearance","allow":false,"route":"Advanced physiology","row":974,"previous":false}
+{"metric":6704,"measure":"Measured GFR by urinary iothalamate clearance","allow":false,"route":"Advanced physiology","row":975,"previous":false}
+{"metric":6708,"measure":"MESA arterial age from absolute coronary calcium","allow":false,"route":"Imaging","row":976,"previous":true}
+{"metric":1264,"measure":"Liver iron corrected T1 (ct1)","allow":false,"route":"Imaging","row":977,"previous":true}
+{"metric":1314,"measure":"5,10-Methenyl-tetrahydrofolate","allow":false,"route":"Special assay","row":978,"previous":false}
+{"metric":1315,"measure":"5,10-Methenyl-tetrahydrofolate, RBC","allow":false,"route":"Special assay","row":979,"previous":false}
+{"metric":1316,"measure":"5-Formyl-tetrahydrofolate","allow":false,"route":"Special assay","row":980,"previous":false}
+{"metric":1446,"measure":"Tetrahydrofolate","allow":false,"route":"Special assay","row":981,"previous":false}
+{"metric":6516,"measure":"Sniff nasal inspiratory pressure (SNIP)","allow":false,"route":"Supervised protocol","row":982,"previous":true}
+{"metric":1794,"measure":"Odor identification","allow":true,"route":"Simple task","row":983,"previous":true}
+{"metric":1801,"measure":"Periodontal clinical attachment loss","allow":true,"route":"Routine examination","row":984,"previous":true}
+{"metric":1863,"measure":"Vestibulo-ocular reflex gain","allow":false,"route":"Supervised protocol","row":985,"previous":true}
+{"metric":2908,"measure":"Apolipoprotein(a) [LPA]","allow":false,"route":"Supervised protocol","row":986,"previous":false}
+{"metric":5202,"measure":"Somatotropin [GH1]","allow":false,"route":"Supervised protocol","row":987,"previous":false}
+{"metric":527,"measure":"Brachial flow-mediated dilation","allow":false,"route":"Supervised protocol","row":988,"previous":true}
+{"metric":913,"measure":"Corrective steps after a perturbation","allow":false,"route":"Supervised protocol","row":989,"previous":true}
+{"metric":915,"measure":"Walking double support time","allow":true,"route":"Home sensor","row":990,"previous":true}
+{"metric":6646,"measure":"Matsuda insulin sensitivity index","allow":false,"route":"Extended collection","row":991,"previous":true}
+{"metric":6659,"measure":"Sleep apnea-specific hypoxic burden","allow":false,"route":"Extended monitoring","row":992,"previous":true}
+{"metric":6570,"measure":"Horvath pan-tissue DNA methylation age","allow":false,"route":"Molecular panel","row":993,"previous":true}
+{"metric":6571,"measure":"Hannum blood DNA methylation age","allow":false,"route":"Molecular panel","row":994,"previous":true}
+{"metric":6576,"measure":"PC PhenoAge","allow":false,"route":"Molecular panel","row":995,"previous":false}
+{"metric":6580,"measure":"Systems Age (Sehgal et al.)","allow":false,"route":"Molecular panel","row":996,"previous":false}
+{"metric":6593,"measure":"CheekAge","allow":false,"route":"Molecular panel","row":997,"previous":false}
+{"metric":6581,"measure":"DunedinPoAm","allow":false,"route":"Molecular panel","row":998,"previous":false}
+{"metric":6588,"measure":"Plasma proteomic organ age (Oh et al.)","allow":false,"route":"Molecular panel","row":999,"previous":false}
+{"metric":6713,"measure":"Standard polygenic risk score (PRS) for age-related macular degeneration (AMD)","allow":false,"route":"Molecular panel","row":1000,"previous":false}
+{"metric":6714,"measure":"Standard polygenic risk score (PRS) for Alzheimer’s disease (AD)","allow":false,"route":"Molecular panel","row":1001,"previous":false}
+{"metric":6715,"measure":"Standard polygenic risk score (PRS) for asthma (AST)","allow":false,"route":"Molecular panel","row":1002,"previous":false}
+{"metric":6716,"measure":"Standard polygenic risk score (PRS) for atrial fibrillation (AF)","allow":false,"route":"Molecular panel","row":1003,"previous":false}
+{"metric":6717,"measure":"Standard polygenic risk score (PRS) for bipolar disorder (BD)","allow":false,"route":"Molecular panel","row":1004,"previous":false}
+{"metric":6719,"measure":"Standard polygenic risk score (PRS) for bowel cancer (CRC)","allow":false,"route":"Molecular panel","row":1005,"previous":false}
+{"metric":6720,"measure":"Standard polygenic risk score (PRS) for breast cancer (BC)","allow":false,"route":"Molecular panel","row":1006,"previous":false}
+{"metric":6721,"measure":"Standard polygenic risk score (PRS) for cardiovascular disease (CVD)","allow":false,"route":"Molecular panel","row":1007,"previous":false}
+{"metric":6722,"measure":"Standard polygenic risk score (PRS) for coeliac disease (CED)","allow":false,"route":"Molecular panel","row":1008,"previous":false}
+{"metric":6724,"measure":"Standard polygenic risk score (PRS) for Crohn’s disease (CD)","allow":false,"route":"Molecular panel","row":1009,"previous":false}
+{"metric":6725,"measure":"Standard polygenic risk score (PRS) for epithelial ovarian cancer (EOC)","allow":false,"route":"Molecular panel","row":1010,"previous":false}
+{"metric":6730,"measure":"Standard polygenic risk score (PRS) for hypertension (HT)","allow":false,"route":"Molecular panel","row":1011,"previous":false}
+{"metric":6732,"measure":"Standard polygenic risk score (PRS) for ischaemic stroke (ISS)","allow":false,"route":"Molecular panel","row":1012,"previous":false}
+{"metric":6734,"measure":"Standard polygenic risk score (PRS) for melanoma (MEL)","allow":false,"route":"Molecular panel","row":1013,"previous":false}
+{"metric":6735,"measure":"Standard polygenic risk score (PRS) for multiple sclerosis (MS)","allow":false,"route":"Molecular panel","row":1014,"previous":false}
+{"metric":6736,"measure":"Standard polygenic risk score (PRS) for osteoporosis (OP)","allow":false,"route":"Molecular panel","row":1015,"previous":false}
+{"metric":6737,"measure":"Standard polygenic risk score (PRS) for Parkinson’s disease (PD)","allow":false,"route":"Molecular panel","row":1016,"previous":false}
+{"metric":6738,"measure":"Standard polygenic risk score (PRS) for primary open angle glaucoma (POAG)","allow":false,"route":"Molecular panel","row":1017,"previous":false}
+{"metric":6739,"measure":"Standard polygenic risk score (PRS) for prostate cancer (PC)","allow":false,"route":"Molecular panel","row":1018,"previous":false}
+{"metric":6740,"measure":"Standard polygenic risk score (PRS) for psoriasis (PSO)","allow":false,"route":"Molecular panel","row":1019,"previous":false}
+{"metric":6741,"measure":"Standard polygenic risk score (PRS) for rheumatoid arthritis (RA)","allow":false,"route":"Molecular panel","row":1020,"previous":false}
+{"metric":6742,"measure":"Standard polygenic risk score (PRS) for schizophrenia (SCZ)","allow":false,"route":"Molecular panel","row":1021,"previous":false}
+{"metric":6743,"measure":"Standard polygenic risk score (PRS) for systemic lupus erythematosus (SLE)","allow":false,"route":"Molecular panel","row":1022,"previous":false}
+{"metric":6744,"measure":"Standard polygenic risk score (PRS) for type 1 diabetes (T1D)","allow":false,"route":"Molecular panel","row":1023,"previous":false}
+{"metric":6745,"measure":"Standard polygenic risk score (PRS) for type 2 diabetes (T2D)","allow":false,"route":"Molecular panel","row":1024,"previous":false}
+{"metric":6746,"measure":"Standard polygenic risk score (PRS) for ulcerative colitis (UC)","allow":false,"route":"Molecular panel","row":1025,"previous":false}
+{"metric":6747,"measure":"Standard polygenic risk score (PRS) for venous thromboembolic disease (VTE)","allow":false,"route":"Molecular panel","row":1026,"previous":false}
+{"metric":6749,"measure":"Enhanced polygenic risk score (PRS) for age-related macular degeneration (AMD)","allow":false,"route":"Molecular panel","row":1027,"previous":false}
+{"metric":6750,"measure":"Enhanced polygenic risk score (PRS) for Alzheimer’s disease (AD)","allow":false,"route":"Molecular panel","row":1028,"previous":false}
+{"metric":6753,"measure":"Enhanced polygenic risk score (PRS) for asthma (AST)","allow":false,"route":"Molecular panel","row":1029,"previous":false}
+{"metric":6754,"measure":"Enhanced polygenic risk score (PRS) for atrial fibrillation (AF)","allow":false,"route":"Molecular panel","row":1030,"previous":false}
+{"metric":6755,"measure":"Enhanced polygenic risk score (PRS) for bipolar disorder (BD)","allow":false,"route":"Molecular panel","row":1031,"previous":false}
+{"metric":6757,"measure":"Enhanced polygenic risk score (PRS) for bowel cancer (CRC)","allow":false,"route":"Molecular panel","row":1032,"previous":false}
+{"metric":6758,"measure":"Enhanced polygenic risk score (PRS) for breast cancer (BC)","allow":false,"route":"Molecular panel","row":1033,"previous":false}
+{"metric":6760,"measure":"Enhanced polygenic risk score (PRS) for cardiovascular disease (CVD)","allow":false,"route":"Molecular panel","row":1034,"previous":false}
+{"metric":6761,"measure":"Enhanced polygenic risk score (PRS) for coeliac disease (CED)","allow":false,"route":"Molecular panel","row":1035,"previous":false}
+{"metric":6762,"measure":"Enhanced polygenic risk score (PRS) for coronary artery disease (CAD)","allow":false,"route":"Molecular panel","row":1036,"previous":false}
+{"metric":6763,"measure":"Enhanced polygenic risk score (PRS) for Crohn’s disease (CD)","allow":false,"route":"Molecular panel","row":1037,"previous":false}
+{"metric":6765,"measure":"Enhanced polygenic risk score (PRS) for epithelial ovarian cancer (EOC)","allow":false,"route":"Molecular panel","row":1038,"previous":false}
+{"metric":6772,"measure":"Enhanced polygenic risk score (PRS) for hypertension (HT)","allow":false,"route":"Molecular panel","row":1039,"previous":false}
+{"metric":6774,"measure":"Enhanced polygenic risk score (PRS) for ischaemic stroke (ISS)","allow":false,"route":"Molecular panel","row":1040,"previous":false}
+{"metric":6776,"measure":"Enhanced polygenic risk score (PRS) for melanoma (MEL)","allow":false,"route":"Molecular panel","row":1041,"previous":false}
+{"metric":6777,"measure":"Enhanced polygenic risk score (PRS) for multiple sclerosis (MS)","allow":false,"route":"Molecular panel","row":1042,"previous":false}
+{"metric":6780,"measure":"Enhanced polygenic risk score (PRS) for osteoporosis (OP)","allow":false,"route":"Molecular panel","row":1043,"previous":false}
+{"metric":6781,"measure":"Enhanced polygenic risk score (PRS) for Parkinson’s disease (PD)","allow":false,"route":"Molecular panel","row":1044,"previous":false}
+{"metric":6785,"measure":"Enhanced polygenic risk score (PRS) for primary open angle glaucoma (POAG)","allow":false,"route":"Molecular panel","row":1045,"previous":false}
+{"metric":6786,"measure":"Enhanced polygenic risk score (PRS) for prostate cancer (PC)","allow":false,"route":"Molecular panel","row":1046,"previous":false}
+{"metric":6787,"measure":"Enhanced polygenic risk score (PRS) for psoriasis (PSO)","allow":false,"route":"Molecular panel","row":1047,"previous":false}
+{"metric":6790,"measure":"Enhanced polygenic risk score (PRS) for rheumatoid arthritis (RA)","allow":false,"route":"Molecular panel","row":1048,"previous":false}
+{"metric":6791,"measure":"Enhanced polygenic risk score (PRS) for schizophrenia (SCZ)","allow":false,"route":"Molecular panel","row":1049,"previous":false}
+{"metric":6793,"measure":"Enhanced polygenic risk score (PRS) for systemic lupus erythematosus (SLE)","allow":false,"route":"Molecular panel","row":1050,"previous":false}
+{"metric":6797,"measure":"Enhanced polygenic risk score (PRS) for type 1 diabetes (T1D)","allow":false,"route":"Molecular panel","row":1051,"previous":false}
+{"metric":6798,"measure":"Enhanced polygenic risk score (PRS) for type 2 diabetes (T2D)","allow":false,"route":"Molecular panel","row":1052,"previous":false}
+{"metric":6799,"measure":"Enhanced polygenic risk score (PRS) for ulcerative colitis (UC)","allow":false,"route":"Molecular panel","row":1053,"previous":false}
+{"metric":6800,"measure":"Enhanced polygenic risk score (PRS) for venous thromboembolic disease (VTE)","allow":false,"route":"Molecular panel","row":1054,"previous":false}
+{"metric":6876,"measure":"Quadriceps endurance at 60% maximal voluntary contraction","allow":false,"route":"Supervised protocol","row":1055,"previous":true}
+{"metric":6884,"measure":"Time-loss injury incidence","allow":true,"route":"Record","row":1056,"previous":true}
+{"metric":6893,"measure":"Circulating GDF-15 concentration","allow":false,"route":"Special assay","row":1057,"previous":true}
+{"metric":6897,"measure":"Oxidized LDL concentration","allow":false,"route":"Special assay","row":1058,"previous":true}
+{"metric":6898,"measure":"Malondialdehyde-modified LDL (MDA-LDL)","allow":false,"route":"Special assay","row":1059,"previous":true}
+{"metric":6899,"measure":"Urinary 8-iso-prostaglandin F₂α","allow":false,"route":"Special assay","row":1060,"previous":true}
+{"metric":6904,"measure":"Stool microbial Shannon diversity","allow":false,"route":"Molecular panel","row":1061,"previous":true}
+{"metric":6905,"measure":"Stool microbial Simpson diversity (1 − D)","allow":false,"route":"Molecular panel","row":1062,"previous":true}
+{"metric":6906,"measure":"Stool microbial Pielou evenness","allow":false,"route":"Molecular panel","row":1063,"previous":true}
+{"metric":6907,"measure":"Stool microbial Chao1 estimated richness","allow":false,"route":"Molecular panel","row":1064,"previous":false}
+{"metric":6908,"measure":"Whole-blood transcriptomic age (Peters et al.)","allow":false,"route":"Molecular panel","row":1065,"previous":false}
+{"metric":6910,"measure":"Inflammatory aging clock (iAge)","allow":false,"route":"Molecular panel","row":1066,"previous":true}
+{"metric":6914,"measure":"Leukocyte telomere attrition rate","allow":false,"route":"Molecular panel","row":1067,"previous":true}
+{"metric":6925,"measure":"24-hour systolic blood pressure average real variability","allow":false,"route":"Extended monitoring","row":1068,"previous":true}
+{"metric":6938,"measure":"Sleep spindle density","allow":false,"route":"Extended monitoring","row":1069,"previous":false}
+{"metric":6946,"measure":"Skeletal muscle mass by D₃-creatine dilution","allow":false,"route":"Advanced physiology","row":1070,"previous":false}
+{"metric":7055,"measure":"Uncorrected upper arm muscle area","allow":true,"route":"Anthropometry","row":1071,"previous":true}
+{"metric":7065,"measure":"Genome-wide DNA methylation mean","allow":false,"route":"Molecular panel","row":1072,"previous":false}

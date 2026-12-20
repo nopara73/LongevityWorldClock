@@ -1,0 +1,2162 @@
+[
+  {
+    "metric": 7,
+    "name": "Systolic blood pressure (resting mean)",
+    "unit": "mmHg",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 8,
+    "name": "Diastolic blood pressure (resting mean)",
+    "unit": "mmHg",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 9,
+    "name": "Resting heart rate (pulse)",
+    "unit": "beats/min",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 10,
+    "name": "Body temperature",
+    "unit": "°C",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 11,
+    "name": "Respiratory rate, including during sleep (breaths/min)",
+    "unit": "breaths/min",
+    "status": "No matched data",
+    "source": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0113884",
+    "note": "Breathing frequency during peak treadmill effort, awake. This result applies only to that workload. Resting and sleep rates remain unverified."
+  },
+  {
+    "metric": 12,
+    "name": "Peripheral oxygen saturation",
+    "unit": "%",
+    "status": "No matched data",
+    "source": "https://doi.org/10.6084/m9.figshare.29665850.v1",
+    "note": "Oxygen saturation by pulse oximetry before the six-minute walk."
+  },
+  {
+    "metric": 13,
+    "name": "Heart rate variability (SDNN)",
+    "unit": "ms",
+    "status": "No matched data",
+    "source": "https://physionet.org/content/autonomic-aging-cardiovascular/1.0.0/",
+    "note": "SDNN of screened intervals over five minutes. ECG at rest. Automated screening. 21 women at 50–54."
+  },
+  {
+    "metric": 16,
+    "name": "Peak exercise heart rate",
+    "unit": "beats/min",
+    "status": "No matched data",
+    "source": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0064319",
+    "note": "Peak recorded heart rate in a maximal treadmill test."
+  },
+  {
+    "metric": 17,
+    "name": "Active heart-rate recovery at ~50 s",
+    "unit": "beats/min",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 19,
+    "name": "Body weight",
+    "unit": "kg",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 20,
+    "name": "Waist circumference",
+    "unit": "cm",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 21,
+    "name": "Hip circumference",
+    "unit": "cm",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 22,
+    "name": "Neck circumference",
+    "unit": "cm",
+    "status": "No matched data",
+    "source": "https://github.com/senihberkay/US-Army-ANSUR-II",
+    "note": "Population mismatch"
+  },
+  {
+    "metric": 27,
+    "name": "Body mass index",
+    "unit": "Kg/m2",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 28,
+    "name": "Upper arm circumference",
+    "unit": "cm",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 29,
+    "name": "Thigh circumference",
+    "unit": "cm",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 30,
+    "name": "Calf circumference",
+    "unit": "cm",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 31,
+    "name": "Waist-to-height ratio",
+    "unit": "ratio",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 32,
+    "name": "Waist-to-hip ratio",
+    "unit": "ratio",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 36,
+    "name": "Impedance-based FFMI",
+    "unit": "kg/m²",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 39,
+    "name": "Cooper 12-minute run distance",
+    "unit": "m",
+    "status": "No matched data",
+    "source": null,
+    "note": "See evidence note"
+  },
+  {
+    "metric": 52,
+    "name": "Leg press one-repetition maximum",
+    "unit": "kg",
+    "status": "No matched data",
+    "source": "https://pubmed.ncbi.nlm.nih.gov/39060209/",
+    "note": "Population mismatch"
+  },
+  {
+    "metric": 53,
+    "name": "Grip strength",
+    "unit": "kg force",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 54,
+    "name": "Standing long jump distance",
+    "unit": "cm",
+    "status": "No matched data",
+    "source": "https://www.kaggle.com/datasets/kukuroo3/body-performance-data",
+    "note": "broad jump_cm"
+  },
+  {
+    "metric": 55,
+    "name": "20-meter shuttle-run stages",
+    "unit": "stages completed",
+    "status": "No matched data",
+    "source": "https://www.pregrade.kr/data/averages/",
+    "note": "Test or age mismatch"
+  },
+  {
+    "metric": 60,
+    "name": "Sit-and-reach distance",
+    "unit": "cm",
+    "status": "No matched data",
+    "source": "https://www.kaggle.com/datasets/kukuroo3/body-performance-data",
+    "note": "sit and bend forward_cm"
+  },
+  {
+    "metric": 62,
+    "name": "Two-minute step-test count",
+    "unit": "steps",
+    "status": "No matched data",
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10736589/",
+    "note": "No qualifying file"
+  },
+  {
+    "metric": 63,
+    "name": "Timed Up and Go",
+    "unit": "s",
+    "status": "No matched data",
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9422043/",
+    "note": "Timed Up and Go, stand up, walk 3 m, turn, return and sit."
+  },
+  {
+    "metric": 64,
+    "name": "Usual 20-foot walk speed",
+    "unit": "m/s",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 65,
+    "name": "Step length",
+    "unit": "cm",
+    "status": "No matched data",
+    "source": "https://osf.io/t72cw/",
+    "note": "Average left and right step length at a comfortable pace."
+  },
+  {
+    "metric": 71,
+    "name": "Wrist-estimated sleep duration",
+    "unit": "min",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 72,
+    "name": "Reported sleep latency",
+    "unit": "min",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 73,
+    "name": "Wake after sleep onset",
+    "unit": "min",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 74,
+    "name": "Sleep efficiency",
+    "unit": "%",
+    "status": "No matched data",
+    "source": "https://physionet.org/content/minute-level-step-count-nhanes/1.0.3/",
+    "note": "Test or age mismatch"
+  },
+  {
+    "metric": 75,
+    "name": "Sleep Regularity Index",
+    "unit": "index (100 = perfectly regular)",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 81,
+    "name": "FEV₁ (best baseline value)",
+    "unit": "L",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 82,
+    "name": "Forced vital capacity (best baseline value)",
+    "unit": "L",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 83,
+    "name": "FEV1 to FVC ratio",
+    "unit": "ratio",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 84,
+    "name": "Peak expiratory flow (best baseline value)",
+    "unit": "L/min",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 85,
+    "name": "Fasting glucose",
+    "unit": "mg/dL",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 86,
+    "name": "After-meal glucose in daily life",
+    "unit": "mg/dL",
+    "status": "No matched data",
+    "source": "https://physionet.org/content/cgmacros/1.0.0/",
+    "note": "No qualifying file"
+  },
+  {
+    "metric": 87,
+    "name": "Hemoglobin A1c",
+    "unit": "%",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 93,
+    "name": "LDL cholesterol (Friedewald)",
+    "unit": "mg/dL",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 94,
+    "name": "HDL cholesterol",
+    "unit": "mg/dL",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 95,
+    "name": "Total cholesterol",
+    "unit": "mg/dL",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 96,
+    "name": "Non-HDL cholesterol",
+    "unit": "mg/dL",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 97,
+    "name": "Triglycerides (fasting panel)",
+    "unit": "mg/dL",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 98,
+    "name": "Apolipoprotein B",
+    "unit": "mg/dL",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 100,
+    "name": "Hemoglobin",
+    "unit": "g/dL",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 101,
+    "name": "Hematocrit",
+    "unit": "%",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 102,
+    "name": "Red blood cell count",
+    "unit": "million cells/uL",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 103,
+    "name": "Mean corpuscular volume",
+    "unit": "fL",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 104,
+    "name": "Mean corpuscular hemoglobin",
+    "unit": "pg",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 105,
+    "name": "Mean corpuscular hemoglobin concentration",
+    "unit": "g/dL",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 106,
+    "name": "Red cell distribution width",
+    "unit": "%",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 107,
+    "name": "Platelet count",
+    "unit": "1000 cells/uL",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 108,
+    "name": "White blood cell count (blood)",
+    "unit": "1000 cells/uL",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 109,
+    "name": "Creatinine",
+    "unit": "mg/dL",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 110,
+    "name": "Blood urea nitrogen",
+    "unit": "mg/dL",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 111,
+    "name": "Sodium",
+    "unit": "mmol/L",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 112,
+    "name": "Potassium",
+    "unit": "mmol/L",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 113,
+    "name": "Chloride",
+    "unit": "mmol/L",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 114,
+    "name": "Bicarbonate (reported as total CO₂)",
+    "unit": "mmol/L",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 115,
+    "name": "Calcium",
+    "unit": "mg/dL",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 117,
+    "name": "Cystatin C",
+    "unit": "mg/L",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 118,
+    "name": "Urine albumin-to-creatinine ratio",
+    "unit": "mg/g",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 119,
+    "name": "Alanine aminotransferase",
+    "unit": "U/L",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 120,
+    "name": "Aspartate aminotransferase",
+    "unit": "U/L",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 121,
+    "name": "Alkaline phosphatase",
+    "unit": "U/L",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 122,
+    "name": "Total bilirubin",
+    "unit": "mg/dL",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 123,
+    "name": "Albumin",
+    "unit": "g/dL",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 124,
+    "name": "Total protein",
+    "unit": "g/dL",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 125,
+    "name": "Gamma-glutamyl transferase",
+    "unit": "U/L",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 126,
+    "name": "Ferritin",
+    "unit": "ng/mL",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 127,
+    "name": "Serum iron",
+    "unit": "µg/dL",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 128,
+    "name": "Total iron-binding capacity",
+    "unit": "µg/dL",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 129,
+    "name": "Transferrin saturation",
+    "unit": "%",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 130,
+    "name": "25-Hydroxyvitamin D",
+    "unit": "nmol/L",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 131,
+    "name": "Vitamin B12",
+    "unit": "pg/mL",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 132,
+    "name": "Folate",
+    "unit": "nmol/L",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 133,
+    "name": "Magnesium",
+    "unit": "mmol/L",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 135,
+    "name": "Erythrocyte sedimentation rate",
+    "unit": "NHANES I scale",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 136,
+    "name": "Thyroid-stimulating hormone",
+    "unit": "mIU/L",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 137,
+    "name": "Free thyroxine",
+    "unit": "ng/dL",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 138,
+    "name": "Total testosterone",
+    "unit": "ng/dL",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 139,
+    "name": "Estradiol",
+    "unit": "pg/mL",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 142,
+    "name": "Urine concentration (specific gravity)",
+    "unit": "ratio",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 143,
+    "name": "Bowel movement frequency",
+    "unit": "per day",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 144,
+    "name": "Urination frequency (day and night)",
+    "unit": "voids/day",
+    "status": "No matched data",
+    "source": "https://wwwn.cdc.gov/nchs/nhanes/search/default.aspx",
+    "note": "No qualifying file"
+  },
+  {
+    "metric": 145,
+    "name": "Fecal hemoglobin concentration (quantitative FIT)",
+    "unit": "µg Hb/g feces",
+    "status": "No matched data",
+    "source": "https://wwwn.cdc.gov/nchs/nhanes/search/default.aspx",
+    "note": "No qualifying file"
+  },
+  {
+    "metric": 150,
+    "name": "Quantitative urinary luteinizing hormone (LH)",
+    "unit": "mIU/mL",
+    "status": "No matched data",
+    "source": "https://wwwn.cdc.gov/nchs/nhanes/search/default.aspx",
+    "note": "No qualifying file"
+  },
+  {
+    "metric": 154,
+    "name": "Intraocular pressure",
+    "unit": "mmHg",
+    "status": "No matched data",
+    "source": "https://wwwn.cdc.gov/nchs/nhanes/search/default.aspx",
+    "note": "No qualifying file"
+  },
+  {
+    "metric": 156,
+    "name": "Right-ear threshold at 1 kHz",
+    "unit": "dB HL",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 159,
+    "name": "Periodontal pocket depth",
+    "unit": "mm",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 165,
+    "name": "Reaction time",
+    "unit": "ms",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 166,
+    "name": "Short-term number memory (digits recalled)",
+    "unit": "digits",
+    "status": "No matched data",
+    "source": "https://neuropsych.io/research/",
+    "note": "No qualifying file"
+  },
+  {
+    "metric": 231,
+    "name": "Impedance-based fat-free mass",
+    "unit": "kg",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 232,
+    "name": "Impedance-based fat mass",
+    "unit": "kg",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 234,
+    "name": "Impedance-based body fat",
+    "unit": "%",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 438,
+    "name": "Subscapular Skinfold",
+    "unit": "mm",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 447,
+    "name": "Suprailiac skinfold",
+    "unit": "mm",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 474,
+    "name": "Triceps skinfold thickness",
+    "unit": "mm",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 506,
+    "name": "Prostate-specific antigen",
+    "unit": "ng/mL",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 523,
+    "name": "Average heart rate",
+    "unit": "bpm",
+    "status": "No matched data",
+    "source": "https://physionet.org/content/autonomic-aging-cardiovascular/1.0.0/",
+    "note": "60,000 divided by mean screened RR interval in milliseconds over five minutes. ECG at rest. Automated screening. 21 women at 50–54."
+  },
+  {
+    "metric": 526,
+    "name": "Body surface area",
+    "unit": "m²",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 528,
+    "name": "Brachial systolic blood pressure 1 (in millimeters of mercury)",
+    "unit": "mmHg",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 529,
+    "name": "Brachial systolic blood pressure 2 (in millimeters of mercury)",
+    "unit": "mmHg",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 545,
+    "name": "Corrected QT interval",
+    "unit": "ms",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 558,
+    "name": "ECG, heart rate",
+    "unit": "beats/min",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 687,
+    "name": "Oscillometric pulse",
+    "unit": "bpm",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 690,
+    "name": "QRS duration",
+    "unit": "ms",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 691,
+    "name": "QT interval",
+    "unit": "ms",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 718,
+    "name": "RR interval",
+    "unit": "ms",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 792,
+    "name": "Creatine Kinase (CK)",
+    "unit": "IU/L",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 848,
+    "name": "Serum FSH",
+    "unit": "IU/L",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 850,
+    "name": "Serum phosphorus",
+    "unit": "mg/dL",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 864,
+    "name": "Urate",
+    "unit": "umol/L",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 866,
+    "name": "Animal fluency correct words",
+    "unit": "correct words",
+    "status": "No matched data",
+    "source": "https://osf.io/sh34n/",
+    "note": "Animals named in German across the full 180 seconds."
+  },
+  {
+    "metric": 872,
+    "name": "Duration to complete numeric path (trail #1)",
+    "unit": "seconds",
+    "status": "No matched data",
+    "source": "https://physionet.org/content/hbedb/1.0.0/",
+    "note": "Trail Making A, numerical sequence."
+  },
+  {
+    "metric": 879,
+    "name": "Fluid intelligence score",
+    "unit": "correct-answers",
+    "status": "No matched data",
+    "source": "https://openpsychometrics.org/_rawdata/",
+    "note": "Number of correct answers on a 25-item experimental matrix reasoning test. A proxy for fluid reasoning. Low-quality online sample."
+  },
+  {
+    "metric": 892,
+    "name": "Symbol-digit accuracy (32 items)",
+    "unit": "correct / 32",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 895,
+    "name": "Psychomotor vigilance lapses",
+    "unit": "lapses / test",
+    "status": "No matched data",
+    "source": "https://neuropsych.io/research/",
+    "note": "No qualifying file"
+  },
+  {
+    "metric": 896,
+    "name": "Stop-signal reaction time",
+    "unit": "ms",
+    "status": "No matched data",
+    "source": "https://neuropsych.io/research/",
+    "note": "No qualifying file"
+  },
+  {
+    "metric": 906,
+    "name": "Verbal fluency",
+    "unit": "words/min",
+    "status": "No matched data",
+    "source": "https://osf.io/sh34n/",
+    "note": "Animals named in German across the full 180 seconds."
+  },
+  {
+    "metric": 911,
+    "name": "Five-times sit-to-stand completion time (5×STS)",
+    "unit": "s",
+    "status": "No matched data",
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10736589/",
+    "note": "No qualifying file"
+  },
+  {
+    "metric": 915,
+    "name": "Walking double support time",
+    "unit": "%",
+    "status": "No matched data",
+    "source": "https://osf.io/t72cw/",
+    "note": "Bipedal times for both feet divided by mean stride time."
+  },
+  {
+    "metric": 916,
+    "name": "Dual-task walking speed",
+    "unit": "m/s",
+    "status": "No matched data",
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10736589/",
+    "note": "No qualifying file"
+  },
+  {
+    "metric": 917,
+    "name": "Finger-tapping speed",
+    "unit": "count/min",
+    "status": "No matched data",
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6597070/",
+    "note": "Dominant index finger, taps in ten seconds × 6. The result is a rate, not endurance over a full minute."
+  },
+  {
+    "metric": 918,
+    "name": "Four Square Step Test time",
+    "unit": "s",
+    "status": "No matched data",
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10736589/",
+    "note": "No qualifying file"
+  },
+  {
+    "metric": 920,
+    "name": "Joint range of motion",
+    "unit": "degrees",
+    "status": "No matched data",
+    "source": "https://osf.io/t72cw/",
+    "note": "Left active hip flexion measured in the physical examination."
+  },
+  {
+    "metric": 930,
+    "name": "Nine-Hole Peg Test completion time",
+    "unit": "s",
+    "status": "No matched data",
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6597070/",
+    "note": "Dominant hand. Time to insert and then remove all nine pegs."
+  },
+  {
+    "metric": 931,
+    "name": "Pinch strength",
+    "unit": "N",
+    "status": "No matched data",
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4853880/",
+    "note": "Right key pinch with a hydraulic pinch gauge. Kilogram-force × 9.80665."
+  },
+  {
+    "metric": 934,
+    "name": "Single-leg balance time",
+    "unit": "s",
+    "status": "No matched data",
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12263959/",
+    "note": "One-leg stance up to 60 seconds. Hands on hips, eyes open."
+  },
+  {
+    "metric": 935,
+    "name": "Single-leg heel-rise repetitions",
+    "unit": "count",
+    "status": "No matched data",
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10736589/",
+    "note": "No qualifying file"
+  },
+  {
+    "metric": 936,
+    "name": "Single-leg hop distance",
+    "unit": "cm",
+    "status": "No matched data",
+    "source": "https://www.nature.com/articles/s41597-026-07094-6",
+    "note": "No qualifying file"
+  },
+  {
+    "metric": 938,
+    "name": "Stair climb time",
+    "unit": "s",
+    "status": "No matched data",
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10736589/",
+    "note": "No qualifying file"
+  },
+  {
+    "metric": 948,
+    "name": "Vertical jump height",
+    "unit": "cm",
+    "status": "No matched data",
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5116214/",
+    "note": "Vertical jump height in the Norwegian population fitness study."
+  },
+  {
+    "metric": 951,
+    "name": "Fasting insulin",
+    "unit": "µIU/mL",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 953,
+    "name": "First plasma glucose",
+    "unit": "mg/dL",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 958,
+    "name": "Glucose, refrigerated serum",
+    "unit": "mg/dL",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 960,
+    "name": "Homocysteine",
+    "unit": "µmol/L",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 961,
+    "name": "Serum insulin (no verified fasting interval)",
+    "unit": "µIU/mL",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 965,
+    "name": "Serum lactate dehydrogenase",
+    "unit": "U/L",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 967,
+    "name": "Absolute Basophil Count",
+    "unit": "10³/µL",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 971,
+    "name": "Absolute Eosinophil Count",
+    "unit": "10³/µL",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 972,
+    "name": "Absolute Lymphocyte Count",
+    "unit": "10³/µL",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 973,
+    "name": "Absolute Monocyte Count",
+    "unit": "10³/µL",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 974,
+    "name": "Absolute Neutrophil Count",
+    "unit": "10³/µL",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 975,
+    "name": "Activated partial thromboplastin time",
+    "unit": "sec",
+    "status": "No matched data",
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8906010/",
+    "note": "Inpatient coagulation panel"
+  },
+  {
+    "metric": 994,
+    "name": "Eosinophil percentage",
+    "unit": "percent",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 999,
+    "name": "Plasma fibrinogen",
+    "unit": "g/L",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 1022,
+    "name": "Lymphocyte percentage",
+    "unit": "percent",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 1033,
+    "name": "Mean platelet (thrombocyte) volume",
+    "unit": "femtolitres",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 1040,
+    "name": "Monocyte percentage",
+    "unit": "percent",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 1049,
+    "name": "Nucleated red blood cell percentage",
+    "unit": "per 100 WBCs",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 1055,
+    "name": "Platelet crit",
+    "unit": "%",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 1056,
+    "name": "Platelet distribution width",
+    "unit": "%",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 1064,
+    "name": "Prothrombin time",
+    "unit": "sec",
+    "status": "No matched data",
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8906010/",
+    "note": "Inpatient coagulation panel"
+  },
+  {
+    "metric": 1072,
+    "name": "RDW-SD",
+    "unit": "fL",
+    "status": "No matched data",
+    "source": "https://wwwn.cdc.gov/nchs/nhanes/search/default.aspx",
+    "note": "No qualifying file"
+  },
+  {
+    "metric": 1096,
+    "name": "Cortisol",
+    "unit": "ug/dL",
+    "status": "No matched data",
+    "source": "https://wwwn.cdc.gov/nchs/nhanes/search/default.aspx",
+    "note": "No qualifying file"
+  },
+  {
+    "metric": 1097,
+    "name": "Dehydroepiandrosterone sulfate",
+    "unit": "µg/dL",
+    "status": "No matched data",
+    "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2021/DataFiles/TST_L.htm",
+    "note": "LBXDHE · DHEAS (µg/dL)"
+  },
+  {
+    "metric": 1098,
+    "name": "Luteinizing hormone",
+    "unit": "mIU/mL",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 1099,
+    "name": "Parathyroid hormone",
+    "unit": "pg/mL",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 1100,
+    "name": "Serum progesterone",
+    "unit": "ng/dL",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 1101,
+    "name": "Prolactin",
+    "unit": "ng/mL",
+    "status": "No matched data",
+    "source": "https://wwwn.cdc.gov/nchs/nhanes/search/default.aspx",
+    "note": "No qualifying file"
+  },
+  {
+    "metric": 1104,
+    "name": "Sex hormone-binding globulin",
+    "unit": "nmol/L",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 1111,
+    "name": "Thyroxine (T4)",
+    "unit": "µg/dL",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 1112,
+    "name": "Triiodothyronine (T3)",
+    "unit": "ng/dL",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 1113,
+    "name": "Triiodothyronine (T3), free",
+    "unit": "pg/mL",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 1125,
+    "name": "C-reactive protein",
+    "unit": "mg/L",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 1136,
+    "name": "Immunoglobulin A",
+    "unit": "mg/dL",
+    "status": "No matched data",
+    "source": null,
+    "note": "See evidence note"
+  },
+  {
+    "metric": 1137,
+    "name": "Immunoglobulin G",
+    "unit": "mg/dL",
+    "status": "No matched data",
+    "source": null,
+    "note": "See evidence note"
+  },
+  {
+    "metric": 1215,
+    "name": "Thyroglobulin antibodies",
+    "unit": "IU/mL",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 1216,
+    "name": "Thyroid peroxidase antibodies",
+    "unit": "IU/mL",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 1222,
+    "name": "Apolipoprotein A-I",
+    "unit": "mg/dL",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 1224,
+    "name": "Cholesterol, LDL, Measured",
+    "unit": "mg/dL",
+    "status": "No matched data",
+    "source": "https://zenodo.org/records/14460947",
+    "note": "Test or age mismatch"
+  },
+  {
+    "metric": 1226,
+    "name": "Cholesterol Ratio",
+    "unit": "Ratio",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 1229,
+    "name": "LDL-Cholesterol, Martin-Hopkins equation",
+    "unit": "mg/dL",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 1230,
+    "name": "LDL-Cholesterol, NIH equation 2",
+    "unit": "mg/dL",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 1235,
+    "name": "Triglycerides (routine serum panel)",
+    "unit": "mg/dL",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 1239,
+    "name": "Spot urine albumin concentration",
+    "unit": "mg/L",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 1248,
+    "name": "Bilirubin, Indirect",
+    "unit": "mg/dL",
+    "status": "No matched data",
+    "source": "https://wwwn.cdc.gov/nchs/nhanes/search/default.aspx",
+    "note": "Test or age mismatch"
+  },
+  {
+    "metric": 1254,
+    "name": "Direct bilirubin",
+    "unit": "mg/dL",
+    "status": "No matched data",
+    "source": "https://wwwn.cdc.gov/nchs/nhanes/search/default.aspx",
+    "note": "Test or age mismatch"
+  },
+  {
+    "metric": 1275,
+    "name": "Spot urine albumin concentration (second specimen)",
+    "unit": "mg/L",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 1276,
+    "name": "Second albumin creatinine ratio",
+    "unit": "mg/g",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 1454,
+    "name": "Transferrin",
+    "unit": "mg/dL",
+    "status": "No matched data",
+    "source": "https://wwwn.cdc.gov/nchs/nhanes/search/default.aspx",
+    "note": "No qualifying file"
+  },
+  {
+    "metric": 1561,
+    "name": "Protein/Creatinine Ratio",
+    "unit": "mg/mg",
+    "status": "No matched data",
+    "source": "https://wwwn.cdc.gov/nchs/nhanes/search/default.aspx",
+    "note": "No qualifying file"
+  },
+  {
+    "metric": 1587,
+    "name": "Urine volume at first void",
+    "unit": "mL",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 1588,
+    "name": "Total urine volume during examination",
+    "unit": "mL",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 1594,
+    "name": "Baseline mid-expiratory flow (FEF₂₅–₇₅)",
+    "unit": "L/s",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 1768,
+    "name": "LogMAR, final",
+    "unit": "logMAR",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 1769,
+    "name": "LogMAR in round",
+    "unit": "logMAR",
+    "status": "No matched data",
+    "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2007/DataFiles/VIX_E.htm",
+    "note": "Test or age mismatch"
+  },
+  {
+    "metric": 1770,
+    "name": "LogMAR, initial",
+    "unit": "logMAR",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 1794,
+    "name": "Odor identification",
+    "unit": "odorants correct",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 1801,
+    "name": "Periodontal clinical attachment loss",
+    "unit": "mm",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 1879,
+    "name": "Oxygen desaturation index",
+    "unit": "events/hour sleep",
+    "status": "No matched data",
+    "source": "https://sleepdata.org/datasets",
+    "note": "No qualifying file"
+  },
+  {
+    "metric": 2655,
+    "name": "Calculated remnant cholesterol",
+    "unit": "mg/dL",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 2719,
+    "name": "VLDL cholesterol (estimated from triglycerides)",
+    "unit": "mg/dL",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 6458,
+    "name": "Trail Making Test Part B completion time",
+    "unit": "s",
+    "status": "No matched data",
+    "source": "https://physionet.org/content/hbedb/1.0.0/",
+    "note": "Trail Making B, alternating numbers and letters. Two 300 s scores included at the limit."
+  },
+  {
+    "metric": 6462,
+    "name": "Heart rate variability (RMSSD)",
+    "unit": "ms",
+    "status": "No matched data",
+    "source": "https://physionet.org/content/autonomic-aging-cardiovascular/1.0.0/",
+    "note": "RMSSD between consecutive valid intervals over five minutes. ECG at rest. Automated screening. 21 women at 50–54."
+  },
+  {
+    "metric": 6463,
+    "name": "Heart rate variability (pNN50)",
+    "unit": "% of successive pairs",
+    "status": "No matched data",
+    "source": "https://physionet.org/content/autonomic-aging-cardiovascular/1.0.0/",
+    "note": "Share of adjacent intervals differing by more than 50 ms over five minutes. ECG at rest. Automated screening. 21 women at 50–54."
+  },
+  {
+    "metric": 6465,
+    "name": "Heart rate variability (high-frequency power)",
+    "unit": "ms²",
+    "status": "No matched data",
+    "source": "https://physionet.org/content/autonomic-aging-cardiovascular/1.0.0/",
+    "note": "Welch power from 0.15 to 0.40 Hz over five minutes. ECG at rest. Automated screening. 21 women at 50–54."
+  },
+  {
+    "metric": 6466,
+    "name": "Heart rate variability (low-frequency power)",
+    "unit": "ms²",
+    "status": "No matched data",
+    "source": "https://physionet.org/content/autonomic-aging-cardiovascular/1.0.0/",
+    "note": "Welch power from 0.04 to 0.15 Hz over five minutes. ECG at rest. Automated screening. 21 women at 50–54."
+  },
+  {
+    "metric": 6472,
+    "name": "Six-minute walk distance (6MWD)",
+    "unit": "m",
+    "status": "No matched data",
+    "source": "https://doi.org/10.6084/m9.figshare.29665850.v1",
+    "note": "Six minutes of walking in a 30 m corridor. Total distance recorded, including partial lengths."
+  },
+  {
+    "metric": 6473,
+    "name": "Two-minute walk distance (2MWD)",
+    "unit": "m",
+    "status": "No matched data",
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5890237/",
+    "note": "Two-minute walk, fast pace without running, 15.2 m out-and-back course."
+  },
+  {
+    "metric": 6478,
+    "name": "Bench press one-repetition maximum",
+    "unit": "kg",
+    "status": "No matched data",
+    "source": "https://pubmed.ncbi.nlm.nih.gov/39060209/",
+    "note": "Population mismatch"
+  },
+  {
+    "metric": 6480,
+    "name": "Night-to-night sleep duration variability",
+    "unit": "min",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 6481,
+    "name": "Night-to-night sleep onset variability",
+    "unit": "min",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 6508,
+    "name": "Decayed permanent tooth count (DT)",
+    "unit": "teeth",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 6512,
+    "name": "Maximal dry breath-hold time after inhalation",
+    "unit": "s",
+    "status": "No matched data",
+    "source": null,
+    "note": "No qualifying file"
+  },
+  {
+    "metric": 6513,
+    "name": "Maximal dry breath-hold time after exhalation",
+    "unit": "s",
+    "status": "No matched data",
+    "source": null,
+    "note": "No qualifying file"
+  },
+  {
+    "metric": 6517,
+    "name": "Peak cough flow",
+    "unit": "L/min",
+    "status": "No matched data",
+    "source": "https://wwwn.cdc.gov/nchs/nhanes/search/default.aspx",
+    "note": "No qualifying file"
+  },
+  {
+    "metric": 6518,
+    "name": "EUROFIT Flamingo balance attempts",
+    "unit": "attempts",
+    "status": "No matched data",
+    "source": "https://www.nature.com/articles/s41597-026-07094-6",
+    "note": "No qualifying file"
+  },
+  {
+    "metric": 6519,
+    "name": "EUROFIT plate-tapping completion time",
+    "unit": "s",
+    "status": "No matched data",
+    "source": "https://www.nature.com/articles/s41597-026-07094-6",
+    "note": "No qualifying file"
+  },
+  {
+    "metric": 6520,
+    "name": "EUROFIT 30-second sit-up repetitions",
+    "unit": "repetitions",
+    "status": "No matched data",
+    "source": "https://www.nature.com/articles/s41597-026-07094-6",
+    "note": "No qualifying file"
+  },
+  {
+    "metric": 6521,
+    "name": "Flexed-arm hang time",
+    "unit": "s",
+    "status": "No matched data",
+    "source": "https://www.nature.com/articles/s41597-026-07094-6",
+    "note": "No qualifying file"
+  },
+  {
+    "metric": 6525,
+    "name": "FitnessGram back-saver sit-and-reach distance",
+    "unit": "in",
+    "status": "No matched data",
+    "source": "https://www.nature.com/articles/s41597-026-07094-6",
+    "note": "No qualifying file"
+  },
+  {
+    "metric": 6527,
+    "name": "One-mile run/walk completion time",
+    "unit": "s",
+    "status": "No matched data",
+    "source": null,
+    "note": "See evidence note"
+  },
+  {
+    "metric": 6528,
+    "name": "FitnessGram 20-meter PACER laps",
+    "unit": "laps",
+    "status": "No matched data",
+    "source": "https://www.pregrade.kr/data/averages/",
+    "note": "Test or age mismatch"
+  },
+  {
+    "metric": 6530,
+    "name": "Chair sit-and-reach distance",
+    "unit": "in",
+    "status": "No matched data",
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10736589/",
+    "note": "No qualifying file"
+  },
+  {
+    "metric": 6536,
+    "name": "Four-meter usual gait speed (SPPB)",
+    "unit": "m/s",
+    "status": "No matched data",
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10736589/",
+    "note": "No qualifying file"
+  },
+  {
+    "metric": 6537,
+    "name": "Timed 20-foot walk speed",
+    "unit": "m/s",
+    "status": "Separate protocol without medians",
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7522423/",
+    "note": "Usual gait speed over ~6 m"
+  },
+  {
+    "metric": 6538,
+    "name": "Short Physical Performance Battery total (SPPB)",
+    "unit": "points (0–12)",
+    "status": "No matched data",
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10736589/",
+    "note": "No qualifying file"
+  },
+  {
+    "metric": 6553,
+    "name": "Mean home systolic blood pressure",
+    "unit": "mmHg",
+    "status": "No matched data",
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8516806/",
+    "note": "No qualifying file"
+  },
+  {
+    "metric": 6554,
+    "name": "Mean home diastolic blood pressure",
+    "unit": "mmHg",
+    "status": "No matched data",
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8516806/",
+    "note": "No qualifying file"
+  },
+  {
+    "metric": 6603,
+    "name": "Homeostatic Model Assessment of Insulin Resistance (HOMA-IR)",
+    "unit": "index",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 6610,
+    "name": "AST-to-platelet ratio index (APRI)",
+    "unit": "index",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 6615,
+    "name": "Fixed 17-item FI-Lab",
+    "unit": "fraction",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 6617,
+    "name": "Mini-Cog score",
+    "unit": "points (0–5)",
+    "status": "No matched data",
+    "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2011/DataFiles/CFQ_G.htm",
+    "note": "Test or age mismatch"
+  },
+  {
+    "metric": 6619,
+    "name": "Saint Louis University Mental Status (SLUMS) total",
+    "unit": "points (0–30)",
+    "status": "No matched data",
+    "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2011/DataFiles/CFQ_G.htm",
+    "note": "Test or age mismatch"
+  },
+  {
+    "metric": 6620,
+    "name": "Rowland Universal Dementia Assessment Scale total",
+    "unit": "points (0–30)",
+    "status": "No matched data",
+    "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2011/DataFiles/CFQ_G.htm",
+    "note": "Test or age mismatch"
+  },
+  {
+    "metric": 6623,
+    "name": "Pure-tone average hearing threshold",
+    "unit": "dB HL",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 6626,
+    "name": "Triglyceride–glucose index (TyG)",
+    "unit": "index",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 6628,
+    "name": "Mid-arm muscle circumference (skinfold-corrected)",
+    "unit": "cm",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 6629,
+    "name": "FEV₁/FEV₆ ratio",
+    "unit": "ratio",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 6634,
+    "name": "Load–velocity estimate of back squat one-repetition maximum",
+    "unit": "kg",
+    "status": "No matched data",
+    "source": "https://pubmed.ncbi.nlm.nih.gov/39060209/",
+    "note": "Population mismatch"
+  },
+  {
+    "metric": 6635,
+    "name": "Impedance-based fat mass index",
+    "unit": "kg/m²",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 6636,
+    "name": "Relative fat mass (RFM)",
+    "unit": "%",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 6637,
+    "name": "Body roundness index (BRI)",
+    "unit": "index",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 6638,
+    "name": "A Body Shape Index (ABSI)",
+    "unit": "m^(11/6)·kg^(−2/3)",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 6639,
+    "name": "Conicity index",
+    "unit": "index",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 6640,
+    "name": "Visceral adiposity index (VAI)",
+    "unit": "index",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 6641,
+    "name": "Relative grip strength per body mass",
+    "unit": "kg/kg",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 6645,
+    "name": "QUICKI insulin sensitivity index",
+    "unit": "index",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 6656,
+    "name": "Active heart-rate recovery at ~110 s",
+    "unit": "beats/min",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 6660,
+    "name": "Sleep time below 90% oxygen saturation (T90)",
+    "unit": "% of sleep time",
+    "status": "No matched data",
+    "source": "https://sleepdata.org/datasets",
+    "note": "No qualifying file"
+  },
+  {
+    "metric": 6676,
+    "name": "30-second chair stand count",
+    "unit": "repetitions in 30 s",
+    "status": "No matched data",
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6903448/",
+    "note": "Number of completed chair rises in 30 seconds."
+  },
+  {
+    "metric": 6679,
+    "name": "1.5-mile timed run performance",
+    "unit": "min",
+    "status": "No matched data",
+    "source": null,
+    "note": "See evidence note"
+  },
+  {
+    "metric": 6684,
+    "name": "Abdominal skinfold thickness",
+    "unit": "mm",
+    "status": "No matched data",
+    "source": "https://wwwn.cdc.gov/nchs/nhanes/search/default.aspx",
+    "note": "No qualifying file"
+  },
+  {
+    "metric": 6688,
+    "name": "Back squat one-repetition maximum",
+    "unit": "kg",
+    "status": "No matched data",
+    "source": "https://pubmed.ncbi.nlm.nih.gov/39060209/",
+    "note": "Population mismatch"
+  },
+  {
+    "metric": 6699,
+    "name": "Skinfold-estimated body-fat percentage (Carter athlete equation)",
+    "unit": "%",
+    "status": "No matched data",
+    "source": "https://wwwn.cdc.gov/nchs/nhanes/search/default.aspx",
+    "note": "No qualifying file"
+  },
+  {
+    "metric": 6700,
+    "name": "Sum of six standardized skinfolds",
+    "unit": "mm",
+    "status": "No matched data",
+    "source": "https://wwwn.cdc.gov/nchs/nhanes/search/default.aspx",
+    "note": "No qualifying file"
+  },
+  {
+    "metric": 6702,
+    "name": "Cunningham basal metabolic rate (impedance)",
+    "unit": "kcal/day",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 6856,
+    "name": "Functional Reach Test distance",
+    "unit": "cm",
+    "status": "No matched data",
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9422043/",
+    "note": "Standing forward reach without stepping."
+  },
+  {
+    "metric": 6860,
+    "name": "10-metre walk test speed",
+    "unit": "m/s",
+    "status": "No matched data",
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6903448/",
+    "note": "Fastest safe 10 m walking speed from a standing start."
+  },
+  {
+    "metric": 6862,
+    "name": "Lower-quarter Y-Balance Test composite reach",
+    "unit": "% of leg length",
+    "status": "No matched data",
+    "source": "https://www.nature.com/articles/s41597-026-07094-6",
+    "note": "No qualifying file"
+  },
+  {
+    "metric": 6877,
+    "name": "One-minute sit-to-stand test",
+    "unit": "repetitions",
+    "status": "No matched data",
+    "source": "https://pubmed.ncbi.nlm.nih.gov/23974352/",
+    "note": "Stands completed in 60 s"
+  },
+  {
+    "metric": 6878,
+    "name": "Stride time coefficient of variation",
+    "unit": "%",
+    "status": "No matched data",
+    "source": "https://osf.io/t72cw/",
+    "note": "Bilateral mean of stride time coefficients of variation."
+  },
+  {
+    "metric": 6879,
+    "name": "Stride length coefficient of variation",
+    "unit": "%",
+    "status": "No matched data",
+    "source": "https://osf.io/t72cw/",
+    "note": "Bilateral mean of stride length coefficients of variation."
+  },
+  {
+    "metric": 6884,
+    "name": "Time-loss injury incidence",
+    "unit": "injuries per 1,000 h",
+    "status": "No matched data",
+    "source": null,
+    "note": "No qualifying file"
+  },
+  {
+    "metric": 6888,
+    "name": "Calculated free testosterone (Vermeulen)",
+    "unit": "pmol/L",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 6915,
+    "name": "Annual grip strength loss",
+    "unit": "kg/year",
+    "status": "No matched data",
+    "source": "https://academic.oup.com/aje/article/187/11/2265/5047150",
+    "note": "Repeated visits missing"
+  },
+  {
+    "metric": 6924,
+    "name": "Visit-to-visit systolic blood pressure variability",
+    "unit": "mmHg",
+    "status": "No matched data",
+    "source": "https://academic.oup.com/aje/article/187/11/2265/5047150",
+    "note": "Repeated visits missing"
+  },
+  {
+    "metric": 6926,
+    "name": "Visit-to-visit diastolic blood pressure variability",
+    "unit": "mmHg",
+    "status": "No matched data",
+    "source": "https://academic.oup.com/aje/article/187/11/2265/5047150",
+    "note": "Repeated visits missing"
+  },
+  {
+    "metric": 6929,
+    "name": "Visit-to-visit HbA1c variability",
+    "unit": "percentage points",
+    "status": "No matched data",
+    "source": "https://academic.oup.com/aje/article/187/11/2265/5047150",
+    "note": "Repeated visits missing"
+  },
+  {
+    "metric": 6930,
+    "name": "Visit-to-visit fasting glucose variability",
+    "unit": "%",
+    "status": "No matched data",
+    "source": "https://academic.oup.com/aje/article/187/11/2265/5047150",
+    "note": "Repeated visits missing"
+  },
+  {
+    "metric": 6931,
+    "name": "Body weight variability between visits",
+    "unit": "kg",
+    "status": "No matched data",
+    "source": "https://academic.oup.com/aje/article/187/11/2265/5047150",
+    "note": "Repeated visits missing"
+  },
+  {
+    "metric": 7048,
+    "name": "Waist-to-thigh circumference ratio",
+    "unit": "ratio",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 7052,
+    "name": "Weight-adjusted waist index (WWI)",
+    "unit": "cm/√kg",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 7057,
+    "name": "Impedance fat to fat-free mass ratio",
+    "unit": "kg/kg",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  }
+]

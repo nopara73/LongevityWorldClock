@@ -1,0 +1,25 @@
+{"route":"Advanced physiology","definition":"Direct gas exchange, calorimetry or invasive testing exceeds ordinary home, gym or outpatient access."}
+{"route":"Anthropometry","definition":"A scale, tape or caliper and ordinary arithmetic suffice."}
+{"route":"Common panel","definition":"Use only the specified routine lab and cuff inputs. Require the complete fixed panel. Omit RBC folate from its definition."}
+{"route":"Common specimen","definition":"A routine urine, stool, fingerstick or other simple sample suffices."}
+{"route":"Cystatin C","definition":"Cystatin C qualifies by design, including a calculation using it alone. Local availability varies."}
+{"route":"Estimate","definition":"Only a specified, age-free estimate from simple readings is eligible. A DXA measurement cannot stand in for this estimate."}
+{"route":"Extended collection","definition":"A timed challenge or collection, extra clinical samples or multiple supervised draws exceed a routine test."}
+{"route":"Extended monitoring","definition":"The exact protocol requires extended clinical monitoring, sleep staging or a dedicated glucose sensor."}
+{"route":"Field test","definition":"Ordinary timing, distance, a chair or standard gym equipment suffices."}
+{"route":"Hand dynamometer","definition":"An inexpensive dynamometer and basic body measurements suffice."}
+{"route":"Home sensor","definition":"A phone or wearable can provide a specified estimate. Laboratory sleep stages and proprietary age corrections are excluded."}
+{"route":"Imaging","definition":"The specified result needs a scan, specialized ultrasound or regional imaging."}
+{"route":"Molecular panel","definition":"This version requires genotyping, sequencing, methylation, a proteomic platform or other specialized molecular measurements."}
+{"route":"Record","definition":"Dates, documented events or straightforward counts suffice."}
+{"route":"Resting ECG","definition":"These intervals appear on a routine resting electrocardiogram."}
+{"route":"Routine examination","definition":"A standard check at a primary care, eye, hearing or dental clinic supplies the reading."}
+{"route":"Routine laboratory","definition":"A routine outpatient blood sample, panel or calculation from those results suffices."}
+{"route":"Simple task","definition":"A short task can be scored by time, correct responses or errors. Use raw scores only."}
+{"route":"Special assay","definition":"An assay outside usual outpatient panels, specialized processing or a reference laboratory is required under this access policy."}
+{"route":"Special hardware","definition":"This protocol requires raw impedance or reactance beyond a typical body scale."}
+{"route":"Specialist assessment","definition":"The exact instrument needs licensed, specialist or trained scoring. A different free test cannot supply its result."}
+{"route":"Spirometry","definition":"Baseline spirometry, a flow meter or a calculation from those readings suffices. No gas exchange testing."}
+{"route":"Supervised protocol","definition":"This exact manoeuvre, challenge or sequence needs clinical or specialist supervision or apparatus."}
+{"route":"Vitals","definition":"A cuff, oximeter, thermometer or pulse count at home or in primary care suffices."}
+{"route":"Wearable","definition":"An ordinary pulse sensor, chest strap or wearable can record the required signal. Use a specified interval and sensor."}

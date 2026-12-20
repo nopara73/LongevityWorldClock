@@ -1,0 +1,246 @@
+{
+  "waves": [
+    {
+      "wave": "III",
+      "sex": 1,
+      "examined": 7171,
+      "linked": 7167,
+      "deaths": 3060
+    },
+    {
+      "wave": "III",
+      "sex": 2,
+      "examined": 8152,
+      "linked": 8146,
+      "deaths": 2836
+    },
+    {
+      "wave": "A",
+      "sex": 1,
+      "examined": 1921,
+      "linked": 1919,
+      "deaths": 626
+    },
+    {
+      "wave": "A",
+      "sex": 2,
+      "examined": 2197,
+      "linked": 2196,
+      "deaths": 500
+    },
+    {
+      "wave": "B",
+      "sex": 1,
+      "examined": 2198,
+      "linked": 2194,
+      "deaths": 569
+    },
+    {
+      "wave": "B",
+      "sex": 2,
+      "examined": 2425,
+      "linked": 2423,
+      "deaths": 422
+    },
+    {
+      "wave": "C",
+      "sex": 1,
+      "examined": 2079,
+      "linked": 2075,
+      "deaths": 505
+    },
+    {
+      "wave": "C",
+      "sex": 2,
+      "examined": 2209,
+      "linked": 2203,
+      "deaths": 347
+    },
+    {
+      "wave": "D",
+      "sex": 1,
+      "examined": 2108,
+      "linked": 2107,
+      "deaths": 364
+    },
+    {
+      "wave": "D",
+      "sex": 2,
+      "examined": 2303,
+      "linked": 2302,
+      "deaths": 265
+    },
+    {
+      "wave": "E",
+      "sex": 1,
+      "examined": 2614,
+      "linked": 2612,
+      "deaths": 432
+    },
+    {
+      "wave": "E",
+      "sex": 2,
+      "examined": 2704,
+      "linked": 2701,
+      "deaths": 308
+    },
+    {
+      "wave": "F",
+      "sex": 1,
+      "examined": 2739,
+      "linked": 2734,
+      "deaths": 327
+    },
+    {
+      "wave": "F",
+      "sex": 2,
+      "examined": 2924,
+      "linked": 2915,
+      "deaths": 213
+    },
+    {
+      "wave": "G",
+      "sex": 1,
+      "examined": 2468,
+      "linked": 2462,
+      "deaths": 221
+    },
+    {
+      "wave": "G",
+      "sex": 2,
+      "examined": 2525,
+      "linked": 2520,
+      "deaths": 155
+    },
+    {
+      "wave": "H",
+      "sex": 1,
+      "examined": 2516,
+      "linked": 2514,
+      "deaths": 144
+    },
+    {
+      "wave": "H",
+      "sex": 2,
+      "examined": 2740,
+      "linked": 2732,
+      "deaths": 133
+    },
+    {
+      "wave": "I",
+      "sex": 1,
+      "examined": 2461,
+      "linked": 2454,
+      "deaths": 109
+    },
+    {
+      "wave": "I",
+      "sex": 2,
+      "examined": 2670,
+      "linked": 2662,
+      "deaths": 55
+    },
+    {
+      "wave": "J",
+      "sex": 1,
+      "examined": 2356,
+      "linked": 2344,
+      "deaths": 53
+    },
+    {
+      "wave": "J",
+      "sex": 2,
+      "examined": 2527,
+      "linked": 2506,
+      "deaths": 26
+    },
+    {
+      "wave": "I-1971",
+      "sex": 1,
+      "examined": 5811,
+      "linked": 5641,
+      "deaths": 2470
+    },
+    {
+      "wave": "I-1971",
+      "sex": 2,
+      "examined": 8596,
+      "linked": 8219,
+      "deaths": 2133
+    },
+    {
+      "wave": "II-1976",
+      "sex": 1,
+      "examined": 4361,
+      "linked": 0,
+      "deaths": 0
+    },
+    {
+      "wave": "II-1976",
+      "sex": 2,
+      "examined": 4858,
+      "linked": 0,
+      "deaths": 0
+    }
+  ],
+  "quality": {
+    "III": {
+      "beyond_caliper": {
+        "BMPTRI": 285,
+        "BMPSUB": 359,
+        "BMPSUP": 545
+      },
+      "age_corrected": 1161,
+      "fev1_available": 14360,
+      "fev1_removed": 114
+    },
+    "A": {
+      "age_corrected": 304
+    },
+    "B": {
+      "age_corrected": 330
+    },
+    "C": {
+      "age_corrected": 290
+    },
+    "D": {
+      "age_corrected": 284
+    },
+    "E": {
+      "age_corrected": 355,
+      "fev1_available": 4251,
+      "fev1_removed": 292
+    },
+    "F": {
+      "age_corrected": 413,
+      "fev1_available": 4796,
+      "fev1_removed": 382
+    },
+    "G": {
+      "age_corrected": 0,
+      "grip_available": 4490,
+      "grip_removed": 15,
+      "grip_changed": 9,
+      "fev1_available": 4340,
+      "fev1_removed": 431
+    },
+    "H": {
+      "age_corrected": 0,
+      "grip_available": 4935,
+      "grip_removed": 7,
+      "grip_changed": 3
+    },
+    "I": {
+      "age_corrected": 0
+    },
+    "J": {
+      "age_corrected": 0
+    },
+    "I-1971": {
+      "age_corrected": 0
+    },
+    "II-1976": {
+      "age_corrected": 0
+    }
+  }
+}

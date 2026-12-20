@@ -1,0 +1,222 @@
+"""Correlation completion and conditional prediction using training biomarkers alone.
+
+Locations and scales are empirical. Pair-specific moments exclude unavailable
+values. Two covariance estimates separate the age-adjusted geometry of MFA
+from prediction of missing inputs, which has no age available.
+"""
+
+from dataclasses import dataclass
+
+import numpy as np
+import pandas as pd
+from scipy.cluster.hierarchy import fcluster, linkage
+from scipy.interpolate import CubicSpline
+from scipy.sparse.csgraph import connected_components
+from scipy.spatial.distance import squareform
+
+
+def pairwise(x, w):
+    keep = np.isfinite(x).astype(float)
+    x = np.nan_to_num(x, nan=0.0)
+    mw = keep * w[:, None]
+    count = keep.T @ keep
+    total = keep.T @ mw
+    sq = mw.T @ mw
+    s = x.T @ mw
+    safe = np.maximum(total, 1.0e-14)
+    v = (x * x).T @ mw - s * s / safe
+    cov = (x.T * w) @ x - s * s.T / safe
+    r = cov / np.sqrt(np.maximum(v * v.T, 1.0e-28))
+    ok = (count >= 2) & (v > 1.0e-12) & (v.T > 1.0e-12)
+    eff = np.where(ok, total * total / np.maximum(sq, 1.0e-20), 0.0)
+    r = np.where(ok, np.clip((r + r.T) / 2, -1.0, 1.0), np.nan)
+    if not np.isfinite(r.diagonal()).all():
+        raise ValueError("Constant or unsupported input")
+    return r, eff, count.astype(int)
+
+
+def project(a, floor=0.0):
+    val, v = np.linalg.eigh((a + a.T) * 0.5)
+    return (v * np.maximum(val, floor)) @ v.T
+
+
+def near(d, e, prior=None):
+    have = np.isfinite(d)
+    target = np.where(have, d, 0.0 if prior is None else prior)
+    w = np.where(have, e / (e + 100), 0.04 if prior is None else 0.2)
+    np.fill_diagonal(w, 1.0)
+    np.fill_diagonal(target, 1.0)
+    mat = target.copy()
+    for _ in range(120):
+        change = project(mat + w * (target - mat))
+        eps = np.max(abs(mat - change))
+        mat = change
+        if eps < 5.0e-7:
+            break
+    a = project(mat, 0.003)
+    scale = np.sqrt(a.diagonal())
+    return a / np.outer(scale, scale)
+
+
+def complete(d, e):
+    """Positive-definite completion with a shared-predictor regression target."""
+    known = np.isfinite(d)
+    if connected_components(known, directed=False, return_labels=False) > 1:
+        raise ValueError("Cannot identify the association between disconnected sources")
+    anchor = near(d, e)
+    prior = np.zeros_like(d)
+    for i, j in zip(*np.where(np.triu(~known, 1)), strict=True):
+        common = known[i] & known[j]
+        if not common.any():
+            continue
+        a = anchor[np.ix_(common, common)] + 0.1 * np.eye(common.sum())
+        pred = d[i, common] @ np.linalg.solve(a, d[j, common])
+        prior[i, j] = prior[j, i] = np.clip(pred, -0.995, 0.995)
+    return near(d, e, prior)
+
+
+def mfa(r):
+    """Return groups, column multipliers, principal axes and their variances."""
+    if len(r) == 1:
+        return [[0]], np.ones(1), np.ones((1, 1)), np.ones(1)
+    distance = np.maximum(0.0, 1 - np.abs(r))
+    np.fill_diagonal(distance, 0.0)
+    tree = linkage(squareform(distance, checks=False), method="complete")
+    label = fcluster(tree, 1 - 2**-0.5, criterion="distance")
+    groups = [np.flatnonzero(label == g).tolist() for g in np.unique(label)]
+    groups.sort(key=lambda g: (-len(g), g[0]))
+    d = np.ones(len(r))
+    for g in groups:
+        sub = r[np.ix_(g, g)]
+        d[g] = np.linalg.eigvalsh(sub)[-1] ** -0.5
+    val, vec = np.linalg.eigh(r * np.outer(d, d))
+    val, vec = val[::-1], vec[:, ::-1]
+    axes = d[:, None] * vec
+    axes *= np.sign(axes[np.abs(axes).argmax(axis=0), np.arange(len(axes))])
+    return groups, d, axes, val
+
+
+def detrend(z, frame, w, age):
+    wave = pd.get_dummies(frame.wave, dtype=float).to_numpy()
+    design = wave
+    if age:
+        spline = CubicSpline(np.linspace(20, 79, 6), np.eye(6), bc_type="natural")
+        design = np.column_stack((wave, spline(frame.age)[:, 1:]))
+    x = z.copy()
+    for j in range(x.shape[1]):
+        good = np.isfinite(x[:, j])
+        sw = np.sqrt(w[good])
+        a = design[good]
+        beta = np.linalg.lstsq(a * sw[:, None], x[good, j] * sw, rcond=1.0e-9)[0]
+        x[good, j] -= a @ beta
+    return x
+
+
+@dataclass
+class Geometry:
+    direct: np.ndarray
+    effective: np.ndarray
+    shared: np.ndarray
+    raw: np.ndarray
+    adjusted: np.ndarray
+    groups: list
+    scale: np.ndarray
+    axes: np.ndarray
+    eigen: np.ndarray
+
+    @classmethod
+    def learn(cls, z, frame, w):
+        direct, eff, shared = pairwise(detrend(z, frame, w, False), w)
+        partial, n_eff, _ = pairwise(detrend(z, frame, w, True), w)
+        raw = complete(direct, eff)
+        adj = complete(partial, n_eff)
+        return cls(direct, eff, shared, raw, adj, *mfa(adj))
+
+    def summary(self, keys):
+        seen = np.isfinite(self.direct)
+        structure = self.adjusted @ self.axes / np.sqrt(self.eigen)
+        return dict(
+            ids=keys,
+            groups=[[keys[j] for j in g] for g in self.groups],
+            n_unknown=int(np.triu(~seen, 1).sum()),
+            overlap=self.shared.tolist(),
+            completed=self.raw.round(8).tolist(),
+            age_adjusted=self.adjusted.round(8).tolist(),
+            weights=self.scale.tolist(),
+            variances=self.eigen.tolist(),
+            axes=self.axes.round(9).tolist(),
+            loadings=structure.round(8).tolist(),
+        )
+
+
+def predict(z, r, ridge=0.05):
+    """Return conditional z means and SDs. Keep observed cells unchanged."""
+    original = np.isfinite(z)
+    result = z.copy()
+    sigma = np.zeros_like(z)
+    masks, back = np.unique(original, axis=0, return_inverse=True)
+    for h, keep in enumerate(masks):
+        absent = ~keep
+        if not absent.any():
+            continue
+        ix = np.flatnonzero(back == h)
+        dst = np.ix_(ix, absent)
+        if not keep.any():
+            result[dst] = 0.0
+            sigma[dst] = 1.0
+            continue
+        cov = r[np.ix_(keep, absent)]
+        b = np.linalg.solve(r[np.ix_(keep, keep)] + ridge * np.eye(keep.sum()), cov)
+        result[dst] = z[np.ix_(ix, keep)] @ b
+        sigma[dst] = np.sqrt(np.clip(1.0 - np.sum(cov * b, axis=0), 0.0, 1.0))
+    return result, sigma
+
+
+def hidden_edges(z, frame, w, keys, seed):
+    """Hold out whole pairs across all waves. No withheld entry feeds its own prediction."""
+    r, n, _ = pairwise(detrend(z, frame, w, False), w)
+    rng = np.random.default_rng(seed)
+    pairs = np.argwhere(np.triu(np.isfinite(r), 1))
+    variants = []
+    for q in np.array_split(rng.permutation(pairs), 5):
+        variants.append(("random", q))
+    blocks = (
+        [81, 82, 83, 84, 1594, 6629],
+        [7, 20, 31, 32, 6638, 6639, 7048, 7052, 6641],
+        [53, 75, 156, 1768, 1770, 1801, 6623],
+        [85, 87, 97, 98, 958, 6603, 6626, 6640],
+        [106, 117, 118, 123, 960, 999, 1125, 6615, 6628],
+    )
+    domain = np.array([next(j for j, g in enumerate(blocks) if k in g) for k in keys])
+    for a in range(len(blocks)):
+        for b in range(a + 1, len(blocks)):
+            q = pairs[
+                ((domain[pairs[:, 0]] == a) & (domain[pairs[:, 1]] == b))
+                | ((domain[pairs[:, 0]] == b) & (domain[pairs[:, 1]] == a))
+            ]
+            if len(q):
+                variants.append(("block", q))
+    out = []
+    for scheme, q in variants:
+        masked = r.copy()
+        neff = n.copy()
+        i, j = q.T
+        masked[i, j] = masked[j, i] = np.nan
+        neff[i, j] = neff[j, i] = 0
+        if connected_components(np.isfinite(masked), directed=False, return_labels=False) > 1:
+            continue
+        bridge = complete(masked, neff)
+        psd = near(masked, neff)
+        for u, v in q:
+            out.append(
+                dict(
+                    kind=scheme,
+                    left=keys[u],
+                    right=keys[v],
+                    effective=float(n[u, v]),
+                    observed=float(r[u, v]),
+                    conditional=float(bridge[u, v]),
+                    psd=float(psd[u, v]),
+                )
+            )
+    return out
