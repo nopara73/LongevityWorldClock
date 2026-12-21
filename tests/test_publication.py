@@ -85,7 +85,7 @@ def test_readme_contract(study):
         "## Abstract",
     ]
     assert 1 <= len(blocks[3:-6]) <= 3
-    assert blocks[3:-6] == list(text.abstract(study))
+    assert blocks[3:-6] == list(text.ABSTRACT)
     formulas = blocks[-6:-2]
     for i, side in enumerate(SIDES):
         h, eq = formulas[2 * i : 2 * i + 2]
@@ -416,21 +416,36 @@ def test_curve_comparison_in_all_outputs(artifacts, study):
 def test_paper_and_readme_share_abstract(artifacts, study):
     readme = text.readme(INFO, study)
     abstract = readme.split("## Abstract\n\n")[1].split("\n\n## ")[0]
-    assert f"{study.screen['raw']:,} candidate entries" in abstract
+    bold = re.findall(r"\*\*([^*]+)\*\*", abstract)
+    assert len(bold) == 2
+    assert abstract.endswith(f"\\\n**{bold[-1]}**")
+    plain = abstract.replace("\\\n", "\n").replace("**", "")
     italics = []
+    strong = []
+    in_abstract = False
 
-    def collect_italics(content, cm, tm, font, size):
-        if font and "Italic" in font["/BaseFont"]:
+    def collect_emphasis(content, cm, tm, font, size):
+        nonlocal in_abstract
+        if content.strip() == "ABSTRACT":
+            in_abstract = True
+        elif content.strip().startswith("FIGURE 1"):
+            in_abstract = False
+        elif in_abstract and font and "Italic" in font["/BaseFont"]:
             italics.append(content)
+        elif in_abstract and font and "Bold" in font["/BaseFont"]:
+            strong.append(content)
 
-    cover = PdfReader(artifacts / metadata.PDF).pages[0].extract_text(visitor_text=collect_italics)
-    printed = cover.split("ABSTRACT")[1].split("FIGURE 1")[0]
-    assert printed.split() == abstract.replace("*", "").split()
-    assert " ".join(italics).split() == " ".join(re.findall(r"\*([^*]+)\*", abstract)).split()
+    cover = PdfReader(artifacts / metadata.PDF).pages[0].extract_text(visitor_text=collect_emphasis)
+    printed = cover.split("ABSTRACT")[1].split("FIGURE 1")[0].strip()
+    assert printed.split() == plain.replace("*", "").split()
+    assert printed.splitlines()[-1].strip() == bold[-1]
+    assert " ".join(strong).split() == " ".join(bold).split()
+    assert " ".join(italics).split() == " ".join(re.findall(r"\*([^*]+)\*", plain)).split()
 
 
-def test_holdout_tables_and_freeze_agree(artifacts, study):
+def test_inventory_and_holdout_tables_agree_with_freeze(artifacts, study):
     pdf = PdfReader(artifacts / metadata.PDF)
+    assert f"Candidate entries — — {study.screen['raw']:,}" in pdf.pages[2].extract_text()
     results = pdf.pages[6].extract_text()
     direct = pdf.pages[7].extract_text()
     for side in SIDES:

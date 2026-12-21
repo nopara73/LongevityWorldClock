@@ -21,7 +21,7 @@ from .layout import (
 from .metadata import APP, BASE, CALCULATOR, PDF, TOOL, download
 from .reference import boundary_checks, correction, recovery, reference_years
 from .study import SIDES, dataset, fixed, interval, signed, term_name
-from .text import abstract
+from .text import ABSTRACT
 from .turns import curve_comparison, shape_controls
 
 
@@ -42,7 +42,7 @@ def front(doc, s):
     doc.text(R, 174, info["date"] + "     /     " + info["version"], S, 9, SLATE, "right")
     doc.line(L, 188, R, 188)
     y = doc.kicker(211, "Abstract")
-    y = doc.abstract(y, abstract(s))
+    y = doc.abstract(y, ABSTRACT)
     y = doc.kicker(y + 16, "Figure 1   /   Internal holdout concordance by measurement budget")
     y = budget_plot(doc, s, y + 4)
     y = doc.note(

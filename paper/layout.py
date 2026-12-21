@@ -172,13 +172,15 @@ class Document:
         return self.para(y, s, x, w, S, 8.65, 12.2, SLATE)
 
     def abstract(self, y, paragraphs):
-        """Keep inline emphasis when wrapping the shared Markdown paragraphs."""
+        """Keep emphasis and hard line breaks in the shared Markdown paragraphs."""
         style = ParagraphStyle(
             "Abstract", fontName=T, fontSize=11.8, leading=14, textColor=HexColor(TEXT)
         )
         y -= style.fontSize
         for paragraph in paragraphs:
-            body = re.sub(r"\*([^*]+)\*", r"<i>\1</i>", escape(paragraph))
+            body = escape(paragraph).replace("\\\n", "<br/>")
+            body = re.sub(r"\*\*([^*]+)\*\*", r"<b>\1</b>", body)
+            body = re.sub(r"\*([^*]+)\*", r"<i>\1</i>", body)
             block = Paragraph(body, style)
             _, height = block.wrap(B, H - y)
             y += height
