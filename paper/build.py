@@ -102,7 +102,11 @@ def verify_pdf(path, info):
             if not url.startswith("https://"):
                 raise ValueError(f"Unexpected link on p. {i}")
             links.add(url)
-    required = {metadata.download(info, TOOL), BASE + "/commit/" + info["source"]}
+    required = {
+        metadata.CALCULATOR,
+        metadata.download(info, TOOL),
+        BASE + "/commit/" + info["source"],
+    }
     for url in links:
         if url.startswith(BASE + "/blob/"):
             prefix = f"{BASE}/blob/{info['version']}/"

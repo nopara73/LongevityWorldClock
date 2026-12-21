@@ -36,6 +36,9 @@ jobs:
   publish:
     name: Publish the versioned paper
     needs: check
+    outputs:
+      version: ${{ steps.release.outputs.version }}
+      calculator_sha256: ${{ steps.release.outputs.calculator_sha256 }}
     if: >-
       github.repository == 'nopara73/LongevityWorldClock' &&
       github.ref == 'refs/heads/master' &&
@@ -72,12 +75,14 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: python -m paper.build --release
       - name: Publish and verify assets before updating master
+        id: release
         if: steps.source.outputs.publish == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           version=$(python -c 'import json; print(json.load(open("paper/release.json"))["version"])')
+          calculator=$(python -c 'from paper.metadata import CALCULATOR; print(CALCULATOR)')
           [[ "$version" =~ ^v[0-9]{4}-[0-9]{2}-[0-9]{2}\.[1-9][0-9]*$ ]]
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
@@ -87,11 +92,9 @@ jobs:
           test "$(git ls-remote --exit-code origin refs/heads/master | cut -f1)" = "$GITHUB_SHA"
           git push origin "HEAD:refs/tags/$version"
           cat > "$RUNNER_TEMP/notes.md" <<EOF
-          [Download the paper](https://github.com/$GITHUB_REPOSITORY/releases/download/$version/Longevity-World-Clock.pdf) · [Offline curve explorer](https://github.com/$GITHUB_REPOSITORY/releases/download/$version/Longevity-World-Clock.html) · [Equations and materials](https://github.com/$GITHUB_REPOSITORY/tree/$version)
+          [Open latest calculator]($calculator) · [Download the paper](https://github.com/$GITHUB_REPOSITORY/releases/download/$version/Longevity-World-Clock.pdf) · [Offline calculator for $version](https://github.com/$GITHUB_REPOSITORY/releases/download/$version/Longevity-World-Clock.html) · [Equations and materials](https://github.com/$GITHUB_REPOSITORY/tree/$version)
 
-          Each selected term now gets its own smoothing setting. We tested the changes on the same survival pairs, including comparisons at both ends of each measured range. The refit showed no clear improvement in held-out mortality ranking. See [the curve checks](https://github.com/$GITHUB_REPOSITORY/blob/$version/docs/curves.md).
-
-          Both equations use a rebuilt [age-informed reference](https://github.com/$GITHUB_REPOSITORY/blob/$version/docs/years.md). Your age is never an input. Recalculate old profiles with this version before comparing readings.
+          The calculator runs in your browser. Your measurements stay on your device. To reproduce a result later, use this release’s HTML download. See [the curve checks](https://github.com/$GITHUB_REPOSITORY/blob/$version/docs/curves.md) and [the conversion to years](https://github.com/$GITHUB_REPOSITORY/blob/$version/docs/years.md).
 
           All 15 readings for men or nine for women are required. No man in the study had a complete panel. The scale starts at 18 and projects beyond 79. High readings are especially uncertain. Reference years do not predict lifespan.
 
@@ -107,4 +110,67 @@ jobs:
           git push origin HEAD:refs/heads/master
           test "$(git ls-remote --exit-code origin refs/heads/master | cut -f1)" = "$(git rev-parse HEAD)"
           test "$(git ls-remote --exit-code origin "refs/tags/$version" | cut -f1)" = "$(git rev-parse HEAD)"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "calculator_sha256=$(sha256sum "$remote_files/Longevity-World-Clock.html" | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
           cat "$RUNNER_TEMP/notes.md" >> "$GITHUB_STEP_SUMMARY"
+
+  calculator:
+    name: Deploy and verify the calculator
+    needs: publish
+    if: needs.publish.outputs.version != ''
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    concurrency:
+      group: clock-pages
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      VERSION: ${{ needs.publish.outputs.version }}
+      SHA256: ${{ needs.publish.outputs.calculator_sha256 }}
+    steps:
+      - name: Fetch only the verified release calculator
+        id: site
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          latest=$(gh api "repos/$GITHUB_REPOSITORY/releases/latest" --jq .tag_name)
+          if [[ "$latest" != "$VERSION" ]]; then
+            echo "Skipping $VERSION because the latest release is $latest." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          mkdir site
+          gh release download "$VERSION" --repo "$GITHUB_REPOSITORY" \
+            --pattern Longevity-World-Clock.html --output site/index.html
+          echo "$SHA256  site/index.html" | sha256sum -c -
+          echo 'ready=true' >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        if: steps.site.outputs.ready == 'true'
+        with:
+          path: site
+      - name: Publish to GitHub Pages
+        id: deployment
+        if: steps.site.outputs.ready == 'true'
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+      - name: Check the public calculator against the release
+        if: steps.site.outputs.ready == 'true'
+        env:
+          URL: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          set -euo pipefail
+          for attempt in {1..18}; do
+            if curl -fsSL --max-time 15 --proto '=https' "$URL?release=$VERSION&attempt=$attempt" -o live.html &&
+              cmp -s site/index.html live.html; then
+              echo "Verified [calculator]($URL) against $VERSION." >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "::error::Public calculator differs from the verified release."
+          exit 1

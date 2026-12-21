@@ -80,7 +80,8 @@ def test_readme_contract(study):
     assert blocks[:3] == [
         "# Longevity World Clock (LWC)",
         "Status: Seeking Feedback · [Download Paper (PDF, v2026-12-20.3)]("
-        "https://github.com/nopara73/LongevityWorldClock/releases/download/v2026-12-20.3/Longevity-World-Clock.pdf)",
+        "https://github.com/nopara73/LongevityWorldClock/releases/download/v2026-12-20.3/Longevity-World-Clock.pdf)"
+        " · [Open Calculator](https://nopara73.github.io/LongevityWorldClock/)",
         text.WHY,
     ]
     assert len(blocks) == 9 and len(re.findall(r"[.!?]", text.WHY)) == 1
@@ -191,6 +192,23 @@ def test_pdf_reconstruct_from_printed_values(artifacts, study):
             assert max(abs(printed(x) - y) for _, x, y in grid(t, 201, margin=100)) < 0.00004
         assert total == pytest.approx(d["demo"]["score"], abs=0.00005)
         assert d["scale"](total) == pytest.approx(d["demo"]["years"], abs=0.01)
+
+
+def test_live_and_versioned_calculator_links(artifacts, study):
+    live = metadata.CALCULATOR
+    assert live == "https://nopara73.github.io/LongevityWorldClock/"
+    pdf = PdfReader(artifacts / metadata.PDF)
+    cover = {link.get_object()["/A"]["/URI"] for link in pdf.pages[0]["/Annots"]}
+    assert live in cover
+    pages = build.pages(INFO, study)
+    for side in SIDES:
+        doc = pages[f"docs/{side}.md"]
+        assert live in doc and metadata.download(INFO, metadata.TOOL) in doc
+    html = (artifacts / metadata.TOOL).read_text(encoding="utf-8")
+    assert metadata.download(INFO, metadata.PDF) in html
+    assert f"{metadata.BASE}/releases/tag/{INFO['version']}" in html
+    assert 'content="no-referrer"' in html and "form-action 'none'" in html
+    assert not re.search(r"\b(?:localStorage|sessionStorage|indexedDB|document\.cookie)\b", html)
 
 
 def test_public_html_against_python(artifacts, study):

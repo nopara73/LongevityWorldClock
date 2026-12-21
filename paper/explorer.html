@@ -5,7 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; form-action 'none'; base-uri 'none'; connect-src 'none'">
-<title>Longevity World Clock · Biological age · @@VERSION@@</title>
+<title>Biological age calculator · Longevity World Clock · @@VERSION@@</title>
+<meta name="description" content="Explore the Longevity World Clock curves or calculate your biological age without entering your birthday. Your measurements stay in your browser.">
+<meta name="theme-color" content="#006b5b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23006b5b'/%3E%3Cpath d='M4 24C17 24 15 8 28 8' stroke='white' stroke-width='2.4' fill='none'/%3E%3Ccircle cx='16' cy='16' r='4.2' stroke='%23006b5b' stroke-width='1.6' fill='%23ffb66a'/%3E%3C/svg%3E">
 <style>
 :root{--ink:#16343a;--muted:#50696e;--faint:#e3eae8;--fog:#f4f7f5;--green:#006b5b;--warm:#a44816;--pale:#fcf0e3;--accent:#006b5b;--wash:#e3f3ec;--subtle:#f1f8f4}
 *{box-sizing:border-box}
@@ -116,6 +119,7 @@ main{display:grid;grid-template-columns:minmax(330px, .88fr) minmax(0,1.42fr);al
   .brand{font-size:10px;gap:6px;letter-spacing:.06em}
   .version{font-size:11px}
   .banner{display:block;padding:18px 0 15px}
+  h1{font-size:clamp(26px,8vw,32px)}
   .switch{width:100%;margin-top:16px}
   .tab{flex:1;padding:9px}
   main{display:flex;flex-direction:column;align-items:stretch;gap:14px}
@@ -147,20 +151,20 @@ main{display:grid;grid-template-columns:minmax(330px, .88fr) minmax(0,1.42fr);al
 </head>
 <body>
 <div class="frame">
-<header><div class="brand"><svg width="35" height="22" viewBox="0 0 35 22" aria-hidden="true"><path d="M1 19C18 19 15 3 34 3" fill="none" stroke="#006b5b" stroke-width="2.5"/><circle cx="17" cy="11.5" r="3.7" stroke="white" stroke-width="1.6" fill="#a44816"/></svg>Longevity World Clock</div><span class="version">@@VERSION@@</span></header>
-<section class="banner"><div><h1>Explore the clock</h1>
-<p class="intro">Change a measurement to see its curve and the resulting biological age.</p></div>
+<header><div class="brand"><svg width="35" height="22" viewBox="0 0 35 22" aria-hidden="true"><path d="M1 19C18 19 15 3 34 3" fill="none" stroke="#006b5b" stroke-width="2.5"/><circle cx="17" cy="11.5" r="3.7" stroke="white" stroke-width="1.6" fill="#a44816"/></svg>Longevity World Clock</div><a class="version" href="@@BASE@@/releases/tag/@@VERSION@@" target="_blank" rel="noopener">@@VERSION@@</a></header>
+<section class="banner"><div><h1>Biological age calculator</h1>
+<p class="intro">Explore the example or clear it to enter your own measurements.</p></div>
 <div class="switch" role="group" aria-label="Equation">
 <button type="button" class="tab" data-side="men" aria-pressed="true">Men</button>
 <button type="button" class="tab" data-side="women" aria-pressed="false">Women</button>
 </div></section>
-<noscript>This offline explorer needs JavaScript. The paper and repository contain the numerical equations.</noscript>
+<noscript>This calculator needs JavaScript. The paper and repository contain the numerical equations.</noscript>
 <main>
 <section class="panel fields">
 <div class="toprow"><h2>Measurements</h2><span id="count"></span></div>
 <div class="tools"><button type="button" id="example">Load example</button><button type="button" id="clear">Clear all</button></div>
 <div id="rows"></div>
-<p class="hint">Every field is required. Examples are fictional. The file works offline and sends no measurements. <a id="protocol" href="@@BASE@@/blob/@@VERSION@@/docs/measurements.md" target="_blank" rel="noopener">Measurement guide ↗</a></p>
+<p class="hint">Every field is required. Your measurements stay in your browser. <a id="protocol" href="@@BASE@@/blob/@@VERSION@@/docs/measurements.md" target="_blank" rel="noopener">Measurement guide ↗</a></p>
 </section>
 <div class="right">
 <section class="overview panel" id="overview">

@@ -11,6 +11,7 @@ APP = "Longevity World Clock"
 FULL = APP + " (LWC)"
 REPOSITORY = "nopara73/LongevityWorldClock"
 BASE = "https://github.com/" + REPOSITORY
+CALCULATOR = "https://nopara73.github.io/LongevityWorldClock/"
 PDF = "Longevity-World-Clock.pdf"
 TOOL = "Longevity-World-Clock.html"
 VERSION = re.compile(r"v(\d{4}-\d{2}-\d{2})\.([1-9]\d*)")

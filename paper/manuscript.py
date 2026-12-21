@@ -18,7 +18,7 @@ from .layout import (
     T,
     wrap,
 )
-from .metadata import APP, BASE, PDF, TOOL, download
+from .metadata import APP, BASE, CALCULATOR, PDF, TOOL, download
 from .reference import boundary_checks, correction, recovery, reference_years
 from .study import SIDES, dataset, fixed, interval, signed, term_name
 from .turns import curve_comparison, shape_controls
@@ -79,7 +79,7 @@ def front(doc, s):
     doc.text(
         L, 719, "Source code and study files", SB, 9, TEAL, url=doc.source("docs/reproduce.md")
     )
-    doc.text(L + 198, 719, "Explore the fitted curves", SB, 9, TEAL, url=download(info, TOOL))
+    doc.text(L + 198, 719, "Open latest calculator", SB, 9, TEAL, url=CALCULATOR)
     doc.text(R, 719, "Curve atlas  /  pp. 11–12", S, 8.4, SLATE, "right")
 
 
@@ -864,7 +864,7 @@ def atlas(doc, s, side):
     doc.text(
         R,
         y + 7,
-        "Interactive curves   ↗",
+        "Download this calculator   ↗",
         SB,
         8.8,
         SEX[side],

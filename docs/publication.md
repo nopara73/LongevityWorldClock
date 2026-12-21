@@ -7,8 +7,14 @@ The [workflow](../.github/workflows/paper.yml) tests contributions on pull reque
 * The version is `vYYYY-MM-DD.N` in UTC. The first release on 20 December 2026 reserves 1 and 2 and starts at 3. On every other date numbering starts at 1. The [versioner](../paper/metadata.py) takes the next integer after all matching tags, releases and the previous publication record. It never overwrites a tag.
 * The author list comes from GitHub's default-branch contributors and attributed commit authors through the source revision. The latter covers recent contributions while GitHub's list is cached. It includes unique user logins and skips bots and anonymous commits. GitHub attribution records software contributions. It cannot establish agreement with the conclusions, medical responsibility or authorship under a particular journal policy.
 * The publication commit contains the version, date, source commit and authors in `paper/release.json`. The byline, PDF metadata and `CITATION.cff` use the same list. The paper links to the tagged files and gives the pre-publication source commit. The `README.md` and the numerical supplements in `docs/` come from the fitted parameter files.
-* The release includes the vector PDF, an offline HTML curve explorer and `SHA256SUMS`. Download the HTML file and open it locally. It uses the embedded curves with no remote service, age input, automatic substitution or local database. It starts with fictional example readings. Entering personal data is unnecessary.
+* The [live calculator](https://nopara73.github.io/LongevityWorldClock/) follows the latest release. Each release also includes the vector PDF, a standalone HTML calculator and `SHA256SUMS`. Download the HTML file for a particular version to reproduce its readings. The calculator starts with a fictional example. All calculations run in the browser without sending or storing measurements.
 * Publication checks the [study lock](../results/lock.json) and the separate [reference lock](../results/years-lock.json). The latter binds both tables in years and the reference analysis to the original equations. Publishing uses frozen results. For a change to the science, first [rebuild the study](reproduce.md), update all claims and tests, then review the numerical differences and render every page. The prose and interpretation are edited by people or with assistance. Changing a coefficient cannot safely rewrite a scientific conclusion.
+
+## GitHub Pages
+
+Use **GitHub Actions** as the Pages source. The deployment job downloads the published HTML and checks its SHA-256 against the file verified by the paper job. It uploads only that file as `index.html` and checks that the public response matches it byte for byte. Both the README and the paper link directly to the live site. The calculator links back to its own version of the paper and formulas.
+
+If only deployment fails, rerun the failed job. It checks the latest release first so retrying an older run cannot replace a newer calculator. The PDF and the downloadable HTML remain available during a Pages outage.
 
 ## Rebuild a tagged release
 

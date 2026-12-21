@@ -6,7 +6,7 @@ from lwc.inputs import FIELDS, compute
 from lwc.score import contribution
 from lwc.years import FLOOR
 
-from .metadata import FULL, PDF, TOOL, download
+from .metadata import CALCULATOR, FULL, PDF, TOOL, download
 from .study import LABELS, SIDES, fixed, interval, signed, value
 
 STEPS = [
@@ -57,7 +57,8 @@ def equation(side, form):
 def readme(info, study):
     parts = [
         "# " + FULL,
-        f"Status: Seeking Feedback · [Download Paper (PDF, {info['version']})]({download(info, PDF)})",
+        f"Status: Seeking Feedback · [Download Paper (PDF, {info['version']})]({download(info, PDF)})"
+        f" · [Open Calculator]({CALCULATOR})",
         WHY,
     ]
     for side in SIDES:
@@ -100,7 +101,7 @@ def spec(info, study, side):
         "profiles when tests are missing. Each age has equal weight, with an upward projection "
         "from 80 onward. Your own age never enters the calculation.",
         equation(side, f),
-        f"[Download the offline curve explorer]({download(info, TOOL)}) · "
+        f"[Open latest calculator]({CALCULATOR}) · [Download this version]({download(info, TOOL)}) · "
         f"[Full-precision functions](../results/formula-primary-{side}.json) · "
         f"[Years table](../results/years-{side}.json) · "
         "[Measurement protocols](measurements.md) · [Curve checks](curves.md)",
