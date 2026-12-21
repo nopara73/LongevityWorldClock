@@ -14,7 +14,7 @@ from pypdf import PdfReader
 from scipy.interpolate import CubicSpline
 
 from lwc.files import ROOT, sha256
-from lwc.inputs import compute, ingredients
+from lwc.inputs import compute
 from lwc.score import evaluate
 from lwc.years import Scale
 from paper import build, metadata, text
@@ -113,7 +113,7 @@ def test_readme_contract(study):
         )
         prefix = "f" if side == "men" else "g"
         assert actual == " + ".join(
-            rf"{prefix}_{{{j}}}\!\left({LABELS[t['metric']][0]}\right)"
+            rf"{prefix}_{{{j}}}(\text{{{LABELS[t['metric']][0]}}})"
             for j, t in enumerate(f["terms"], 1)
         )
         assert not {"age", "birth", "dob"} & set(f["fields"])
@@ -129,38 +129,19 @@ def test_readme_contract(study):
         assert f'  - name: "{author}"' in generated["CITATION.cff"]
 
 
-def test_equations_spell_out_each_input(study):
-    names = {
-        "sbp": "Mean systolic blood pressure",
-        "waist": "Waist circumference",
-        "grip": "Handgrip strength",
-        "sri": "Sleep regularity index",
-        "fev1": "Forced expiratory volume in one second",
-        "pef": "Peak expiratory flow",
-        "a1c": "Glycated hemoglobin",
-        "rdw": "Red cell distribution width",
-        "cystatin": "Serum cystatin C",
-        "urine_albumin": "Urine albumin",
-        "urine_creatinine": "Urine creatinine",
-        "albumin": "Serum albumin",
-        "crp": "C-reactive protein",
-        "attachment": "Mean gum attachment loss",
-        "mass": "Body mass",
-        "fpg": "Fasting plasma glucose",
-        "thigh": "Thigh circumference",
-    }
+def test_equations_name_measurements_without_decomposing_them(study):
     for side in SIDES:
-        for term in study[side]["formula"]["terms"]:
-            fields = ingredients(term["metric"])
-            args = [rf"\text{{{names[field]}}}" for field in fields]
-            expected = args[0]
-            if len(args) == 2:
-                numerator, denominator = args
-                if fields == ("waist", "mass"):
-                    denominator = rf"\sqrt{{{denominator}}}"
-                factor = r"100\," if fields == ("urine_albumin", "urine_creatinine") else ""
-                expected = rf"{factor}\frac{{{numerator}}}{{{denominator}}}"
-            assert LABELS[term["metric"]][0] == expected
+        form = study[side]["formula"]
+        eq = text.equation(side, form)
+        names = re.findall(r"[fg]_\{\d+\}\(\\text\{([^{}]+)\}\)", eq)
+        assert len(names) == len(form["terms"])
+        assert all(len(name.split()) > 1 and "/" not in name for name in names)
+        assert "Urine albumin-to-creatinine ratio" in names
+        if side == "men":
+            assert "Relative grip strength" in names
+            assert "Weight-adjusted waist index" in names
+        else:
+            assert "Waist-to-thigh ratio" in names
 
 
 @pytest.mark.parametrize("side", SIDES)

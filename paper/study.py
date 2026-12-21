@@ -8,42 +8,25 @@ from lwc.score import contribution, evaluate, formula
 from lwc.years import scale_for
 
 SIDES = ("men", "women")
-# GitHub math argument, chart/table label, and unit. Keep the measured
-# ingredients visible in ratios. The urine factor converts mg/L and mg/dL to mg/g.
+# Full measurement name for GitHub math, compact chart/table label, and unit.
 LABELS = {
-    7: (r"\text{Mean systolic blood pressure}", "Systolic pressure", "mmHg"),
-    20: (r"\text{Waist circumference}", "Waist", "cm"),
-    53: (r"\text{Handgrip strength}", "Hand grip", "kgf"),
-    75: (r"\text{Sleep regularity index}", "Sleep regularity", "points"),
-    81: (r"\text{Forced expiratory volume in one second}", "FEV1", "L"),
-    84: (r"\text{Peak expiratory flow}", "Peak flow", "L/min"),
-    85: (r"\text{Fasting plasma glucose}", "Fasting glucose", "mg/dL"),
-    87: (r"\text{Glycated hemoglobin}", "HbA1c", "%"),
-    106: (r"\text{Red cell distribution width}", "Red cell width, CV", "%"),
-    117: (r"\text{Serum cystatin C}", "Cystatin C", "mg/L"),
-    118: (
-        r"100\,\frac{\text{Urine albumin}}{\text{Urine creatinine}}",
-        "Urine albumin / creatinine",
-        "mg/g",
-    ),
-    123: (r"\text{Serum albumin}", "Serum albumin", "g/dL"),
-    1125: (r"\text{C-reactive protein}", "C-reactive protein", "mg/L"),
-    1801: (r"\text{Mean gum attachment loss}", "Attachment loss", "mm"),
-    6641: (
-        r"\frac{\text{Handgrip strength}}{\text{Body mass}}",
-        "Grip / mass",
-        "kgf/kg",
-    ),
-    7048: (
-        r"\frac{\text{Waist circumference}}{\text{Thigh circumference}}",
-        "Waist / thigh",
-        "ratio",
-    ),
-    7052: (
-        r"\frac{\text{Waist circumference}}{\sqrt{\text{Body mass}}}",
-        "Waist / square root of mass",
-        "cm/√kg",
-    ),
+    7: ("Mean systolic blood pressure", "Systolic pressure", "mmHg"),
+    20: ("Waist circumference", "Waist", "cm"),
+    53: ("Handgrip strength", "Hand grip", "kgf"),
+    75: ("Sleep regularity index", "Sleep regularity", "points"),
+    81: ("Forced expiratory volume in one second", "FEV1", "L"),
+    84: ("Peak expiratory flow", "Peak flow", "L/min"),
+    85: ("Fasting plasma glucose", "Fasting glucose", "mg/dL"),
+    87: ("Glycated hemoglobin", "HbA1c", "%"),
+    106: ("Red cell distribution width", "Red cell width, CV", "%"),
+    117: ("Serum cystatin C", "Cystatin C", "mg/L"),
+    118: ("Urine albumin-to-creatinine ratio", "Urine albumin / creatinine", "mg/g"),
+    123: ("Serum albumin", "Serum albumin", "g/dL"),
+    1125: ("C-reactive protein", "C-reactive protein", "mg/L"),
+    1801: ("Mean gum attachment loss", "Attachment loss", "mm"),
+    6641: ("Relative grip strength", "Grip / mass", "kgf/kg"),
+    7048: ("Waist-to-thigh ratio", "Waist / thigh", "ratio"),
+    7052: ("Weight-adjusted waist index", "Waist / square root of mass", "cm/√kg"),
 }
 # Concise labels used only where a second line would make a chart too busy.
 SHORT = {118: "Urine ACR", 106: "RDW", 7052: "Weight-adjusted waist", 1125: "CRP"}

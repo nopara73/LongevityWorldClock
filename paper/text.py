@@ -50,21 +50,19 @@ def letter(side):
 
 def equation(side, form):
     """Display the complete mapping from measured inputs to biological age."""
-    # The full name of forced expiratory volume needs a line of its own.
-    forced_volume = 81
+    # With the outer integral, two names of up to 49 characters combined
+    # fit the current equations in an 808 px GitHub README.
     rows = []
-    pending = []
+    pending_length = None
     for i, term in enumerate(form["terms"], 1):
-        metric = term["metric"]
-        argument = LABELS[metric][0]
-        if metric == forced_volume and pending:
-            rows.append(pending)
-            pending = []
-        pending.append(rf"{letter(side)}_{{{i}}}\!\left({argument}\right)")
-        if len(pending) == 2 or metric == forced_volume or i == len(form["terms"]):
-            rows.append(pending)
-            pending = []
-    lines = [(r"&{}+ " if i else "&") + " + ".join(row) for i, row in enumerate(rows)]
+        name = LABELS[term["metric"]][0]
+        item = rf"{letter(side)}_{{{i}}}(\text{{{name}}})"
+        if pending_length is not None and pending_length + len(name) <= 49:
+            rows[-1] += " + " + item
+            pending_length = None
+        else:
+            rows.append((r"&{}+ " if rows else "&") + item)
+            pending_length = len(name)
     sex = rf"\mathrm{{{side}}}"
     return "\n".join(
         [
@@ -73,7 +71,7 @@ def equation(side, form):
             r"_{\substack{\text{Biological age}\\\text{in years}}}",
             rf"= {FLOOR} + \int_{{{FLOOR}}}^{{\infty}} \widehat{{F}}_{{{sex},a}}\!\left(",
             r"\begin{aligned}",
-            (" " + r"\\" + "\n").join(lines),
+            (" " + r"\\" + "\n").join(rows),
             r"\end{aligned}",
             r"\right)\,\mathrm{d}a",
             "```",
