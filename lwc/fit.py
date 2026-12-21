@@ -112,10 +112,18 @@ class Learner:
     def smooth(self, q, param, init=None):
         idx = self.shape.indices(q)
         strength, rough = param
-        P = strength * (self.mag + rough * self.curv) + 0.25 * self.uncertainty
-        return solve(
-            self.data.smooth[:, idx], self.pairs, P[np.ix_(idx, idx)], bounds(self.shape, q), init
-        )
+        # Curvature is block diagonal. Each block belongs to exactly one
+        # selected term, while the amplitude penalty still couples the terms.
+        rough = np.asarray(rough, dtype=float)
+        if not np.isfinite(rough).all() or (rough < 0).any():
+            raise ValueError("Invalid curvature penalty")
+        if rough.ndim == 1 and rough.size == len(q):
+            rough = np.repeat(rough, [self.shape.features[j].basis.size for j in q])
+        elif rough.ndim != 0:
+            raise ValueError("Expected one smoothing setting per selected term")
+        block = np.ix_(idx, idx)
+        P = strength * (self.mag[block] + rough * self.curv[block]) + 0.25 * self.uncertainty[block]
+        return solve(self.data.smooth[:, idx], self.pairs, P, bounds(self.shape, q), init)
 
     def linear(self, q, strength, kind="linear"):
         noise = self.plain_noise if kind == "plain" else self.linear_noise

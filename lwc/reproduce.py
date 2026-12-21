@@ -99,14 +99,16 @@ def run(offline=False, workers=2, exact=False):
         "screen",
         "train",
         "controls",
+        "curvature",
         "lock",
         "audit",
         "supplement",
         "grip",
         "reference",
+        "known_shapes",
     ):
         args = [sys.executable, "-u", "-m", "lwc." + step]
-        if step in ("age", "train", "controls"):
+        if step in ("age", "train", "controls", "curvature", "known_shapes"):
             args.extend(("--workers", str(workers)))
         if step == "lock":
             args.append("--freeze")

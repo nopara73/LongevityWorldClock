@@ -14,8 +14,8 @@ from lwc.inputs import bill, compute, ingredients
 from lwc.score import contribution, evaluate, formula, parse_values, score
 
 CASES = [
-    ("men", "primary", 0.19470229388928),
-    ("women", "primary", -0.000875611758840714),
+    ("men", "primary", 0.20739387519996752),
+    ("women", "primary", 0.028029111559481807),
     ("men", "common", 0.516686765072389),
     ("women", "common", -0.158328795036273),
 ]

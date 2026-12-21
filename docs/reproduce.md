@@ -40,11 +40,13 @@ The runner sets each numerical thread pool to one and executes the following mod
 | `lwc.screen` | Matched survival ranks, uncertainty and multiplicity |
 | `lwc.train` | Correlation model, group penalties, search and fitted equations |
 | `lwc.controls` | Same-panel linear controls |
+| `lwc.curvature` | Five-fold comparison of smoothing settings for each primary term, then a joint refit |
 | `lwc.lock --freeze` | Hash boundary for evidence and fitted results |
-| `lwc.audit` | Internal and later-period comparisons |
+| `lwc.audit` | Paired comparisons including measured outer bands, in internal and later periods |
 | `lwc.supplement` | Independent pair enumeration and supplementary checks |
 | `lwc.grip` | Post-lock protocol comparison on identical measured people |
 | `lwc.reference` | Joint profiles for each survey age, the two conversions, paired resampling, masking checks and a separate reference lock |
+| `lwc.known_shapes` | Separate experiments on synthetic data with known curves, without any survey records |
 
 Standalone modules write into the checkout that runs them. Use the isolated runner for reproduction. The [recorded decisions](analysis-plan.md) and [design changes](model-decisions.md) belong to the training process. The runner replays the judgments in the evidence files. It cannot recreate the original human search or turn an existing survey into a new validation cohort.
 
@@ -54,7 +56,9 @@ The run directory contains `comparison.json` with an entry per output. Integer c
 
 [Internal men](../results/audit-men.json) and [women](../results/audit-women.json) each contain an `audit` and a `later` section. `all` evaluates one common population with missing tests estimated. `measured` uses only fully observed terms. `in_support` also enforces training limits. `common` evaluates the restricted complete-case family on everyone with that entire family measured. `common_small` requires just its selected inputs in range. These have different denominators.
 
-For each comparison, `small` is the selected panel, `full` the full candidate panel, `plain` the linear control in original units, `linear` the control after selected log transforms. Deltas are the selected score minus the named comparison on identical pairs. Pointwise confidence intervals condition on the fitted model. A missing interval indicates insufficient variance information. Retention uses Fieller intervals and may have no bounded interval when the full-model gain is uncertain.
+In the primary comparisons `small` is the revised equation, `shared` the previous equation and `full` the full candidate panel, `plain` the linear control in original units, `linear` the control after selected log transforms. Deltas are the selected score minus the named comparison on identical pairs. Pointwise confidence intervals condition on the fitted model. A missing interval indicates insufficient variance information. Retention uses Fieller intervals and may have no bounded interval when the full-model gain is uncertain.
+
+The [per-term audit](curves.md) gives the settings and measured comparisons for every term. In each audit file, `extremes` compares the revised, original and single-term substitution scores in the same pairs. The substitution, `one`, replaces only that one original contribution. The budget rows and `path-primary` retain the original search, where `small` refers to the original fit at that budget. Use `formula-primary` for the revised calculator.
 
 ## Verify the publication
 
@@ -73,9 +77,10 @@ The [publication guide](publication.md) explains how the version, byline, PDF, e
 
 The [reference analysis](../results/reference.json) rebuilds the original conversion from the survey scores in the same run. It needs no earlier release files. For each sex inspect these entries.
 
-* `previous.readings` holds the old reading, the unchanged score, the revised reading and a paired 95% interval for the change. The entry at 18 uses the upper boundary of the original flat section.
+* `release_change` compares the previous and revised scores for the same people, each on its own age-informed reference. The earlier version is identified by `previous_release`.
+* `point_reference.readings` holds the revised score fixed and compares one expected score per reference participant with repeated age-informed draws. The paired intervals describe that change alone. The entry at 18 uses the upper boundary of the flat section.
 * `annual` distinguishes the median of the simulated reference profiles in score units from the median of participants’ fixed study scores expressed in years. Only the first sets the slope.
 * `recovery` compares hidden-test results with measured references. Only the women's panel is complete. The two men's entries list which terms were omitted. Each method uses the same people and masks.
 * `checks` contains the original age-matched pairs, including the two survey groups outside the mortality fitting window. Compare full-precision ordering with the unitless score.
 
-The [numerical checks](../tests/test_reference_correction.py) include a literal expansion of weighted samples, an independent small bootstrap and the previous mortality formula fingerprints. See [reference years](years.md) for the interpretation and limits of each comparison.
+The [numerical checks](../tests/test_reference_correction.py) include a literal expansion of weighted samples, an independent small bootstrap and paired checks. The [curve tests](../tests/test_curvature.py) check the old equations and age tables against fingerprints of the previous release. See [reference years](years.md) for the interpretation and limits of each comparison.

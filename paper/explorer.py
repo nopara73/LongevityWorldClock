@@ -5,9 +5,10 @@ from dataclasses import asdict
 from pathlib import Path
 
 from lwc.inputs import DIRECT, FIELDS, ingredients
+from lwc.years import Scale
 
 from .metadata import BASE, TOOL, validate
-from .study import LABELS, SIDES, interval
+from .study import LABELS, SIDES, dataset, interval
 
 DIR = Path(__file__).resolve().parent
 OPERATIONS = {118: "acr", 6641: "ratio", 7048: "ratio", 7052: "scaled"}
@@ -25,9 +26,16 @@ def payload(study):
         terms = []
         levels = {}
         f = rec["formula"]
-        for t in f["terms"]:
+        older = dataset("years-shared-" + side)
+        if older.pop("sex") != side:
+            raise ValueError("Previous reference sex mismatch")
+        for t, old in zip(f["terms"], rec["baseline"]["terms"], strict=True):
             k = t["metric"]
+            for attr in ("metric", "support", "knots", "scale", "center", "log"):
+                if t[attr] != old[attr]:
+                    raise ValueError("Overlay requires identical term coordinates")
             name, unit = LABELS[k][1:]
+            checks = rec["audit"]["extremes"][str(k)]
             terms.append(
                 {
                     **t,
@@ -35,6 +43,12 @@ def payload(study):
                     "unit": unit,
                     "fields": ingredients(k),
                     "op": "identity" if k in DIRECT else OPERATIONS[k],
+                    "previous": old,
+                    "tail_counts": {edge: checks[edge]["pairs"] for edge in ("low", "high")},
+                    "contributors": {
+                        edge: checks[edge]["edge_contributors"] for edge in ("low", "high")
+                    },
+                    "below90": checks["example"]["edge_contributors"] if k == 7 else None,
                 }
             )
         for group, keys in GROUPS.items():
@@ -58,6 +72,8 @@ def payload(study):
             example=rec["example"],
             groups=levels,
             note=note,
+            previous_version=rec["curves"]["baseline"],
+            previous_scale=asdict(Scale(**older)),
             scale=asdict(rec["scale"]),
         )
     return result

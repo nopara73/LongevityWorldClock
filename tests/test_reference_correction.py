@@ -7,7 +7,7 @@ import pandas as pd
 import pytest
 
 from lwc.age import quantiles
-from lwc.files import RESULTS, ROOT, read_json, sha256
+from lwc.files import RESULTS, ROOT, read_json
 from lwc.inputs import compute
 from lwc.reconstruct import detrend, predict
 from lwc.reference_checks import MASKS, hidden_tests
@@ -222,23 +222,22 @@ def test_paired_bootstrap_against_literal_refits():
     np.testing.assert_allclose(intervals, np.percentile(changes, [2.5, 97.5], axis=0).T, atol=2e-7)
 
 
-def test_correction_changes_only_the_scale_and_reproduces_masking():
-    # Fingerprints of the previous release, independent of the newly issued lock.
-    expected = {
-        "lock.json": "0d679940a211d004ee3ccbd495cf58a0eabdee2fe2abd53e6d8819dd03717862",
-        "formula-primary-men.json": "79205ea34f33b41fa7f54eeb217d9e61f1dbedc1d21d6fb24b49b452162f62d7",
-        "formula-primary-women.json": "ccfe399f6421efae0092be73ddc6709a659c991ec0eb5126860bc3c1db3b7fb9",
-    }
-    assert {k: sha256(RESULTS / k) for k in expected} == expected
+def test_corrected_reference_and_paired_masking():
     ref = read_json(RESULTS / "reference.json")
-    assert ref["previous_release"] == "v2026-12-21.1"
+    assert ref["previous_release"] == "v2026-12-21.2"
     assert ref["draws_per_person"] == 1024 and ref["resamples"] == 2000
     for sex, expected_readings in [
-        ("men", [21.32, 49.66, 90.98, 106.86]),
-        ("women", [20.93, 49.18, 92.32, 108.80]),
+        ("men", [21.72, 49.95, 89.98, 105.31]),
+        ("women", [20.84, 49.25, 91.92, 108.26]),
     ]:
         s = scale_for(sex)
-        previous = ref[sex]["previous"]
+        drift = ref[sex]["release_change"]
+        assert drift["all"]["n"] == ref[sex]["n"]
+        assert drift["measured"]["n"] == (0 if sex == "men" else 2574)
+        assert drift["all"]["median_absolute_change"] == pytest.approx(
+            0.773 if sex == "men" else 1.498, abs=0.0005
+        )
+        previous = ref[sex]["point_reference"]
         assert s.slope > previous["slope"]
         rows = {v["before"]: v for v in previous["readings"]}
         for age, target in zip([20, 50, 100, 120], expected_readings, strict=True):
@@ -248,9 +247,9 @@ def test_correction_changes_only_the_scale_and_reproduces_masking():
             lo, hi = entry["change_interval"]
             assert lo < target - age < hi
     for case, n, original, corrected in [
-        ("men11", 1854, 0.945, 0.492),
-        ("men13", 280, 1.264, 0.675),
-        ("women", 764, 1.414, 0.721),
+        ("men11", 1854, 1.009, 0.564),
+        ("men13", 280, 1.639, 0.752),
+        ("women", 764, 1.259, 0.602),
     ]:
         data = ref["women" if case == "women" else "men"]["recovery"][case]
         assert data["n"] == n and data["ages"] == (47 if case == "men13" else 60)
@@ -259,7 +258,7 @@ def test_correction_changes_only_the_scale_and_reproduces_masking():
         assert data["corrected"]["improved_masks"] == data["masks"] == 32
     male = ref["men"]["recovery"]["men11"]
     assert (
-        male["corrected"]["projected_mae"]
-        > male["original"]["projected_mae"]
+        male["original"]["projected_mae"]
+        > male["corrected"]["projected_mae"]
         > male["basic"]["projected_mae"]
     )

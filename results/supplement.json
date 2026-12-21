@@ -5,8 +5,8 @@
         "part": "audit",
         "model": "small",
         "pairs": 29139,
-        "c": 0.700961265812119,
-        "absolute_error": 4.107825191113079e-15
+        "c": 0.6990318415583198,
+        "absolute_error": 3.774758283725532e-15
       },
       {
         "part": "audit",
@@ -44,11 +44,18 @@
         "absolute_error": 3.885780586188048e-15
       },
       {
+        "part": "audit",
+        "model": "shared",
+        "pairs": 29139,
+        "c": 0.700961265812119,
+        "absolute_error": 4.107825191113079e-15
+      },
+      {
         "part": "later",
         "model": "small",
         "pairs": 5421,
-        "c": 0.7204355098615609,
-        "absolute_error": 2.55351295663786e-15
+        "c": 0.7203411802657412,
+        "absolute_error": 2.3314683517128287e-15
       },
       {
         "part": "later",
@@ -84,6 +91,13 @@
         "pairs": 5421,
         "c": 0.7055281630677434,
         "absolute_error": 2.9976021664879227e-15
+      },
+      {
+        "part": "later",
+        "model": "shared",
+        "pairs": 5421,
+        "c": 0.7204355098615609,
+        "absolute_error": 2.55351295663786e-15
       }
     ],
     "women": [
@@ -91,8 +105,8 @@
         "part": "audit",
         "model": "small",
         "pairs": 26424,
-        "c": 0.6451842598904104,
-        "absolute_error": 8.215650382226158e-15
+        "c": 0.6449200345104813,
+        "absolute_error": 7.771561172376096e-15
       },
       {
         "part": "audit",
@@ -130,11 +144,18 @@
         "absolute_error": 8.992806499463768e-15
       },
       {
+        "part": "audit",
+        "model": "shared",
+        "pairs": 26424,
+        "c": 0.6451842598904104,
+        "absolute_error": 8.215650382226158e-15
+      },
+      {
         "part": "later",
         "model": "small",
         "pairs": 2821,
-        "c": 0.7444632409613867,
-        "absolute_error": 4.440892098500626e-16
+        "c": 0.742608971534847,
+        "absolute_error": 3.3306690738754696e-16
       },
       {
         "part": "later",
@@ -170,6 +191,13 @@
         "pairs": 2821,
         "c": 0.7060188489911567,
         "absolute_error": 9.992007221626409e-16
+      },
+      {
+        "part": "later",
+        "model": "shared",
+        "pairs": 2821,
+        "c": 0.7444632409613867,
+        "absolute_error": 4.440892098500626e-16
       }
     ]
   },

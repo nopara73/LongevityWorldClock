@@ -39,6 +39,8 @@ Fit a natural cubic spline on standardized transformed values. Default knots are
 
 The outer derivative in the direction away from the data must be nonnegative. Continue from boundary $b$ with its height plus $a_b\tanh|z-b|$, where $a_b\geq0$. This preserves slope and second derivative at the join. It permits a plateau or increasing contribution in either tail. It prevents a lower score for ever more extreme tail values. Inside the central range reversals are possible. The public function refuses values beyond the training minimum or maximum for that term.
 
+This safeguard also limits what the clock can learn. A dip entirely below the first knot or above the last one cannot be located by changing the smoothing penalty. A flat tail means the formula stops distinguishing those values. It leaves their actual risks unresolved.
+
 For an absent value in a study record estimate a conditional standard-normal mean and variance with $O$ the available predictors. Use the wave-adjusted correlation matrix $R$.
 
 ```math
@@ -71,8 +73,22 @@ Use five deterministic training/validation folds of development participants, co
 
 For each candidate input set, approximate the full fitted score on matched differences through a regularized projection. Start with each term's ingredients and all pairs of singleton ingredients. Keep ten promising sets at each budget, try up to three rounds of swaps and retain the previous best as a competitor. Include every model term the chosen ingredients can support. Refit each chosen subset with the constrained survival loss. This is a heuristic search. No global minimum is established.
 
-Choose the first budget at which $(C_k-0.50)/(C_{\rm full}-0.50)$ reaches 0.95 in development. Re-estimate the panel at that budget on all development participants. Fold menus can differ from the final menu. The same development pool provided the discovery screen, tuning and budget choice, so those estimates are optimistic. The holdout sets were unavailable to these operations. [Decision history](model-decisions.md) · [Every budget](performance.md)
+Choose the first budget at which $(C_k-0.50)/(C_{\rm full}-0.50)$ reaches 0.95 in development. Re-estimate the panel at that budget on all development participants. Fold menus can differ from the final menu. The same development pool provided the discovery screen, tuning and budget choice, so those estimates are optimistic. The original search excluded both holdout sets. [Decision history](model-decisions.md) · [Every budget](performance.md)
 
 The separate common-measurement analysis trains on complete records with a smaller fixed set of candidates. It selects against its own full panel. Linear comparators use the same selected terms, with separately tuned penalties on raw and transformed scales.
+
+## 6 · Let each selected term choose how much to bend
+
+The original search chose one curvature penalty for each sex. A setting that works well overall can miss a change in direction at one end of a single test. We revisited the selected equations after reviewing the earlier results. We kept both input lists, the knots, the amplitude penalties and the safeguards at the ends. This is an exploratory revision. Both holdouts had already been examined.
+
+We replace $\rho K$ with a block for each term, $\operatorname{blockdiag}(\rho_j K_j)$. A high $\rho_j$ discourages bending. The [selection procedure](../lwc/curvature.py) uses development participants alone.
+
+1. Keep the chosen inputs fixed. Within each of the five development folds, rebuild the scales, knots, reconstruction, grouping and coefficients from the other four folds. Use the original amplitude $\alpha$, 0.25 in men and 0.05 in women.
+2. Change one term's $\rho_j$ through 10, 1, 0.1, 0.01 and 0.001. Keep the other settings at 10. Jointly refit all the coefficients each time, including the related ratios. Test within the omitted fold, always comparing people of the same age, sex and survey wave.
+3. For the term being tuned require an actual measurement in **both** people. Other gaps still use the training reconstruction. Use the training outer knots to label low, middle and high. Count values at the knots in the outer groups. Calculate C separately for low versus middle, middle versus middle and high versus middle. Pool the weighted credits and denominators within each comparison across folds. Give the three resulting C-indices equal weight. This deliberately gives the tails more influence than their prevalence. Pairs with two outer values do not select the setting. The overall audit still includes them.
+4. Compare each candidate to the one with the highest average. Compute their paired difference $d_{-k}$ leaving out each validation fold in turn, with its predictions already made. Choose the smoothest candidate within one estimated standard error of the best. We use $\sqrt{(K-1)\sum_k(d_{-k}-\bar d)^2/K}$ for $K=5$. If a comparison is represented in fewer than two folds, keep 10. This is a conservative tuning heuristic. Training folds overlap, and the spread is unsuitable as a confidence interval.
+5. Apply all chosen penalties together and refit every coefficient on development participants. This single pass can miss interactions between smoothing choices. It gives each term a chance to bend without imposing a trough or a fixed plateau. The original 95% budget and full-panel benchmarks remain unchanged. The refit cannot establish a new optimal budget.
+
+The [paired audit](curves.md) compares the equations on identical people and pairs. For a specific tail, only the measurement that defines the two groups must be observed in both people. A separate check requires every input. The public score always requires every input. An endpoint can stay flat if evidence for a turn is weak. Such a plateau is a limitation of the fitted equation and cannot certify a healthy value.
 
 [Next, reproduce and check the held-out results](reproduce.md)

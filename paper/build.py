@@ -53,11 +53,14 @@ def identify(release=False, preview=False):
 
 
 def pages(info, study):
+    from .curve_checks import comparison_guide
+
     files = {
         "paper/release.json": json.dumps(info, indent=2, ensure_ascii=False) + "\n",
         "CITATION.cff": metadata.citation(info),
         "README.md": text.readme(info, study),
         "docs/performance.md": text.performance(study),
+        "docs/curves.md": comparison_guide(study),
         "docs/eligibility.md": ledger.appendix(study),
     }
     for side in SIDES:

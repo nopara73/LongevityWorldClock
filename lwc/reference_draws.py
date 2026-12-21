@@ -97,7 +97,7 @@ def truncate_waist(z, rng, mass, waist, limits, center, sd, factor):
 class SurveySampler:
     """Fit physiological trends only on observations in the frozen development set."""
 
-    def __init__(self, model, values):
+    def __init__(self, model, values, *, terms=None):
         train = model.train
         self.sex = model.sex
         if not train.sex.eq(self.sex).all() or not partition(train).eq("development").all():
@@ -105,7 +105,8 @@ class SurveySampler:
         self.keys = model.shape.keys
         self.features = dict(zip(self.keys, model.shape.features, strict=True))
         self.geometry = model.shape.geometry
-        terms = formula({1: "men", 2: "women"}[self.sex])["terms"]
+        if terms is None:
+            terms = formula({1: "men", 2: "women"}[self.sex])["terms"]
         self.terms = {t["metric"]: t for t in terms}
         self.ids = list(self.terms)
         if self.ids != model.panels["small"]["ids"]:
@@ -135,7 +136,7 @@ class SurveySampler:
         )
 
     def point_scores(self, x, ids):
-        """The previous, age-free estimator, used only for paired comparisons."""
+        """A single age-free estimate per participant for paired comparisons."""
         raw, z = self.standardize(x)
         mu, sigma = predict(z, self.geometry.raw)
         out = np.zeros(len(x))

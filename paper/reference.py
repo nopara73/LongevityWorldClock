@@ -64,7 +64,7 @@ def reference_years(doc, s):
     y = annual_plot(doc, s, y)
     y = doc.note(
         y,
-        "Lines show medians of the original study scores on the revised scale. Bands show pointwise "
+        "Lines show median readings for surveyed participants with the revised curves. Bands show pointwise "
         f"95% intervals from {s.reference['resamples']:,} survey resamples. Dashes mark equality. "
         "Open circles show ages 80–84 and 85–89, excluded from fitting the scale.",
     )
@@ -126,11 +126,13 @@ def changes_plot(doc, panels, y):
             return left + (age - 18) / 102 * (right - left)
 
         def v(change):
-            return top + (3 - change) * (bottom - top) / 21
+            if not -20 <= change <= 3:
+                raise ValueError("Check the plotted range of the reference change")
+            return top + (3 - change) * (bottom - top) / 23
 
         doc.text(left - 22, y, side.title(), SB, 10.6, color)
         doc.text(right, y, "Change in years", S, 8.2, SLATE, "right")
-        for t in (0, -5, -10, -15):
+        for t in (0, -5, -10, -15, -20):
             doc.line(left, v(t), right, v(t), SLATE if t == 0 else LIGHT, 0.65)
             doc.text(left - 5, v(t) + 2.6, str(t).replace("-", "−"), S, 7.7, SLATE, "right")
         area = [(x(t["before"]), v(t["change_interval"][0])) for t in data]
@@ -144,7 +146,7 @@ def changes_plot(doc, panels, y):
         doc.text(
             (left + right) / 2,
             bottom + 26,
-            "Earlier clock reading (years)",
+            "Point estimate (years)",
             S,
             8.2,
             SLATE,
@@ -155,20 +157,20 @@ def changes_plot(doc, panels, y):
 
 def correction(doc, s):
     version = s.reference["previous_release"]
-    previous = {side: s[side]["reference"]["previous"] for side in SIDES}
+    previous = {side: s[side]["reference"]["point_reference"] for side in SIDES}
     panels = {side: {v["before"]: v for v in previous[side]["readings"]} for side in SIDES}
     y = doc.begin(
         "Appendix    /    Change of reference",
-        "A new scale for the same score",
-        f"A reading of 100 years in {version} becomes {panels['men'][100]['after']:.2f} "
-        f"in men and {panels['women'][100]['after']:.2f} in women. In each comparison, the "
-        "measurements and the mortality score stay fixed.",
+        "One score or many per participant?",
+        f"A score labeled 100 years using one estimate per person reads {panels['men'][100]['after']:.2f} "
+        f"in men and {panels['women'][100]['after']:.2f} in women using age-informed draws. "
+        "Both calculations use this release’s fitted curves.",
     )
     y = doc.para(
         y,
         "Consider two people whose grip strength is missing. If their other tests are similar, "
         "substituting one expected contribution for each can make their scores look too similar. "
-        "In the population reference, we now allow each person a range of plausible results.",
+        "In the population reference, we allow each person a range of plausible results.",
     )
     y = doc.para(
         y + 4,
@@ -177,7 +179,7 @@ def correction(doc, s):
         "respondent’s tests and age. A complete panel gives the same score in every draw. "
         "The calculator requires all measurements and never asks for age.",
     )
-    y = doc.kicker(y + 11, "Figure 7   /   How far the same score moves on the revised scale")
+    y = doc.kicker(y + 11, "Figure 7   /   Age-informed reference minus point estimate")
     y = changes_plot(doc, panels, y)
     y = doc.note(
         y,
@@ -201,7 +203,7 @@ def correction(doc, s):
         rows.append(row)
     y = doc.table(
         y - 4,
-        ["Earlier", "Men", "Change (95% CI)", "Women", "Change (95% CI)"],
+        ["Point", "Men", "Change (95% CI)", "Women", "Change (95% CI)"],
         rows,
         [64, 61, 166, 63, 166],
         rh=17.5,
@@ -220,7 +222,15 @@ def correction(doc, s):
         "we use the highest one. To track one person over time, recalculate both visits with "
         "the same release and the original measurements.",
     )
-    doc.text(L, y + 8, "Previous release", SB, 8.65, TEAL, url=BASE + "/releases/tag/" + version)
+    doc.text(
+        L,
+        y + 8,
+        "Earlier equations   /   " + version,
+        SB,
+        8.65,
+        TEAL,
+        url=BASE + "/releases/tag/" + version,
+    )
     doc.text(
         R,
         y + 8,
@@ -307,8 +317,8 @@ def recovery(doc, s):
     y = doc.para(
         y,
         "We repeated the masking test with the slope and projection refitted each time. At the "
-        "women’s score previously labeled 100, mean absolute error was "
-        f"{women['original']['projected_mae']:.2f} years originally, {women['basic']['projected_mae']:.2f} "
+        "women’s score labeled 100 by the point estimate, mean absolute error was "
+        f"{women['original']['projected_mae']:.2f} years for that method, {women['basic']['projected_mae']:.2f} "
         f"with basic draws and {women['corrected']['projected_mae']:.2f} using age. Only one woman "
         "represented each of ages 78 and 79 in this comparison.",
     )

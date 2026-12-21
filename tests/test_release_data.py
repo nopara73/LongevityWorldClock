@@ -58,7 +58,7 @@ def test_search_and_evidence(side, sex):
             assert 0 <= j["n_supported"] <= j["measured"]["n"] <= j["all"]["n"]
             if r["budget"] == chosen:
                 a = j["all"]["estimates"]["small"]["c"]
-                assert abs(a - audit["all"]["estimates"]["small"]["c"]) < 1e-10
+                assert abs(a - audit["all"]["estimates"]["shared"]["c"]) < 1e-10
                 assert j["measured"]["n"] == audit["verified"]["complete"]
     for audit in results.values():
         for key in ("measured", "in_support", "all", "common", "common_small", "both_measured"):

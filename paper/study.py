@@ -145,6 +145,8 @@ class Study:
                 later=checks["later"],
                 common=dataset("path-common-" + side),
                 formula=f,
+                baseline=dataset("formula-shared-" + side),
+                curves=dataset("curvature-" + side),
                 example=examples,
                 demo=demo,
                 scale=scale,
@@ -158,7 +160,7 @@ class Study:
                     raise ValueError("Add a quantity label and protocol to the manuscript first")
             if (
                 abs(
-                    a["all"]["estimates"]["small"]["c"]
+                    a["all"]["estimates"]["shared"]["c"]
                     - a["budgets"][path["chosen_budget"] - 1]["all"]["estimates"]["small"]["c"]
                 )
                 > 1e-9

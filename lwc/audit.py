@@ -16,7 +16,8 @@ from .observations import agreement, readings
 from .score import formula
 from .shapes import Training
 from .splits import partition, sample
-from .train import FAMILIES, development, name, pick
+from .tails import tail_audit
+from .train import FAMILIES, development, name, pick, serialize
 from .uncertainty import summarize
 
 
@@ -39,6 +40,12 @@ class Model:
         if len(f) != report["train"]["n"]:
             raise ValueError("Discrepancy in development population")
         shape = Training.fit(f, x, keys)
+        if family == "primary":
+            curves = read_json(RESULTS / f"curvature-{name(sex)}.json")
+            if curves["ids"] != panels["small"]["ids"] or curves["sex"] != sex:
+                raise ValueError("Curves do not match the selected panel")
+            panels["shared"] = panels["small"]
+            panels["small"] = dict(panels["shared"], beta=curves["beta"])
         if family != "sensitivity":
             control = next(
                 v
@@ -50,6 +57,9 @@ class Model:
             for k in ("plain", "linear"):
                 panels["small"][k] = control[k]["beta"]
             form = formula(name(sex), family)
+            panel = panels["small"]
+            if form["terms"] != serialize(shape, panel["ids"], panel["beta"]):
+                raise ArithmeticError("Frozen coefficients differ from the public equation")
             for item in form["terms"]:
                 feature = shape.features[keys.index(item["metric"])]
                 if not np.allclose(feature.basis.knots, item["knots"], rtol=1.0e-9, atol=1.0e-9):
@@ -75,7 +85,7 @@ class Model:
     def evaluate(self, t):
         small = self.scores(t)
         full = self.scores(t, "full")
-        return dict(
+        result = dict(
             small=small["smooth"],
             full=full["smooth"],
             linear=small["linear"],
@@ -83,6 +93,9 @@ class Model:
             full_linear=full["linear"],
             full_plain=full["plain"],
         )
+        if "shared" in self.panels:
+            result["shared"] = self.scores(t, "shared")["smooth"]
+        return result
 
 
 def extent(model, t, raw):
@@ -137,7 +150,7 @@ def apply(sex, models, split, universe, raw, values, signs):
     result["verified"] = agreement(formula(name(sex)), x, source, pred["small"])
     if result["verified"]["verified"] != supported.sum():
         raise ValueError("Incorrect public support boundary")
-    subset = {k: pred[k] for k in ("small", "full", "linear", "plain")}
+    subset = {k: pred[k] for k in ("small", "shared", "full", "linear", "plain")}
     result["measured"] = summarize(frame, universe, subset, mask=complete)
     result["in_support"] = summarize(frame, universe, subset, mask=supported)
     result["unweighted"] = summarize(frame, universe, subset, weighted=False)
@@ -148,6 +161,7 @@ def apply(sex, models, split, universe, raw, values, signs):
     result["tail_pairs"] = summarize(frame, universe, subset, tail=tail)
     result["measured_tail_pairs"] = summarize(frame, universe, subset, mask=complete, tail=tail)
     result["people_with_tail"] = int(tail.sum())
+    result["extremes"] = tail_audit(main, frame, universe, t, pred)
     result["landmark"] = {}
     for m in (24, 60):
         result["landmark"][str(m)] = summarize(

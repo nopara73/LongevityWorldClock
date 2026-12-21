@@ -22,7 +22,9 @@ def inputs():
         "tuning.json",
     ]
     for side in ("men", "women"):
-        output_names.extend([f"factors-{side}.json", f"hidden-{side}.json"])
+        output_names.extend(
+            f"{label}-{side}.json" for label in ("factors", "hidden", "formula-shared", "curvature")
+        )
         for kind in ("primary", "common", "sensitivity"):
             output_names.append(f"path-{kind}-{side}.json")
             if kind != "sensitivity":
@@ -45,6 +47,8 @@ def reference_hashes():
         "formula-primary-women.json",
         "years-men.json",
         "years-women.json",
+        "years-shared-men.json",
+        "years-shared-women.json",
         "reference.json",
     )
     return {name: sha256(RESULTS / name) for name in names}

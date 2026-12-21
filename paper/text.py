@@ -15,7 +15,7 @@ STEPS = [
     ("Apply the access, evidence and actionability rules", "access"),
     ("Link surveys and inspect age curves", "surveys"),
     ("Test mortality rankings within age groups", "screen"),
-    ("Group related tests and fit sparse curves", "model"),
+    ("Select sparse panels and tune each biomarker curve", "model"),
     ("Reproduce the held-out comparisons", "reproduce"),
     ("Convert scores to years using age-informed reference distributions", "years"),
 ]
@@ -30,21 +30,28 @@ def letter(side):
 
 
 def equation(side, form):
+    """Display the complete mapping from measured inputs to biological age."""
     pieces = []
     for i, term in enumerate(form["terms"], 1):
         symbol = LABELS[term["metric"]][0]
         pieces.append(rf"{letter(side)}_{{{i}}}(\mathrm{{{symbol}}})")
-    rows = []
-    for i in range(0, len(pieces), 3):
-        start = rf"S_{{\mathrm{{{side}}}}} = &\; " if i == 0 else r"&+ "
-        rows.append(start + " + ".join(pieces[i : i + 3]))
+    rows = [
+        (r"&" if i == 0 else r"&{}+ ") + " + ".join(pieces[i : i + 3])
+        for i in range(0, len(pieces), 3)
+    ]
     sex = rf"\mathrm{{{side}}}"
-    rows.append(
-        rf"\mathrm{{LWC}}_{{{sex}}} = &\; {FLOOR} + \int_{{{FLOOR}}}^{{\infty}} "
-        rf"\widehat{{F}}_{{{sex},a}}\!\left(S_{{{sex}}}\right)\,\mathrm{{d}}a"
+    return "\n".join(
+        [
+            "```math",
+            rf"\underbrace{{\mathrm{{LWC}}_{{{sex}}}}}_{{\text{{Biological age in years}}}}",
+            rf"= {FLOOR} + \int_{{{FLOOR}}}^{{\infty}} \widehat{{F}}_{{{sex},a}}\!\left(",
+            r"\begin{aligned}",
+            (" " + r"\\" + "\n").join(rows),
+            r"\end{aligned}",
+            r"\right)\,\mathrm{d}a",
+            "```",
+        ]
     )
-    body = (" " + r"\\" + "\n").join(rows)
-    return "```math\n" + r"\begin{aligned}" + "\n" + body + "\n" + r"\end{aligned}" + "\n```"
 
 
 def readme(info, study):
@@ -85,9 +92,10 @@ def spec(info, study, side):
         f"# {side.title()} · {len(f['fields'])} inputs, {len(f['terms'])} curves",
         f"{intro} Across the whole internal holdout, estimating missing tests from auxiliary data "
         f"gave a C-index of **{interval(test['all']['estimates']['small'])}**.",
-        "A larger unitless score $S$ predicts earlier death in a comparable pair. "
-        "The clock expresses its rank in [reference years](years.md). "
-        r"At each survey age $a$, $\widehat{F}$ estimates the fraction with lower scores. "
+        "The expression in parentheses adds the measured contributions to form a unitless "
+        "mortality score. A larger sum predicts earlier death in a comparable pair. "
+        r"At each reference age $a$, $\widehat{F}$ estimates the fraction with lower scores. "
+        "Adding these fractions to 18 gives [biological age in years](years.md). "
         f"We use each survey respondent’s age to simulate {study.reference['draws_per_person']:,} "
         "profiles when tests are missing. Each age has equal weight, with an upward projection "
         "from 80 onward. Your own age never enters the calculation.",
@@ -95,7 +103,7 @@ def spec(info, study, side):
         f"[Download the offline curve explorer]({download(info, TOOL)}) · "
         f"[Full-precision functions](../results/formula-primary-{side}.json) · "
         f"[Years table](../results/years-{side}.json) · "
-        "[Measurement protocols](measurements.md)",
+        "[Measurement protocols](measurements.md) · [Curve checks](curves.md)",
         "## Worked example",
         f"Use Python 3.12 at the repository root. This fictional profile scores "
         f"**{signed(d['demo']['score'], 7)}** and reads **{d['demo']['years']:.1f} reference years**. "
@@ -187,7 +195,9 @@ def spec(info, study, side):
 def performance(study):
     parts = [
         "# Performance at every measurement budget",
-        "All predictions use the frozen sex-specific equations. Each row describes a budget "
+        "This table reproduces the original search with one smoothing setting per sex. "
+        "For the revised curves on the same inputs, see the [paired comparisons](curves.md). "
+        "Each row describes a budget "
         "in distinct readings. Derived terms sharing a measurement pay for it once. A larger "
         "budget may reuse an earlier panel. The first 95% crossing in development is bold.",
         "The five-fold column selected the budget. The internal holdout column uses the same "

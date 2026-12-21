@@ -23,3 +23,11 @@ The first release fixed the equations and their evaluations at ages 20–79. We 
 The [first reference](https://github.com/nopara73/LongevityWorldClock/tree/v2026-12-21.1) used one expected score per survey respondent. That can understate variation between people. We first tried joint draws conditioned on measured tests. After inspecting those results, we added survey age to the reference reconstruction and checked the projected upper end. This was an exploratory choice made after seeing holdout results. We kept the original mortality analysis plan and all of its estimates intact.
 
 We chose the age-informed reference for both sexes because it recovered more of the measured distribution in the full female panel and two male subsets. The high end of the male 11-term subset favored draws without age in one test. No man had the complete panel. These checks support the [change of reference](years.md) but cannot confirm accuracy for a new cohort. Use the same release for comparisons over time.
+
+## Revisiting the 23 fitted curves
+
+All 23 primary terms in [v2026-12-21.2](https://github.com/nopara73/LongevityWorldClock/releases/tag/v2026-12-21.2) were monotone with a flat end. The original search allowed curves to turn, but one smoothing setting governed an entire sex-specific candidate panel. In a post-release inspection we tried relaxing the common penalty. At one hundredth of its original strength, nine male and five female terms turned. We also looked at the holdout results and at blood pressure and grip extremes. This inspection motivated a method change. It gave us no new validation cohort.
+
+We replaced the single setting on the selected input lists with [per-term validation](model.md). We fixed the selection procedure before testing the revised formulas against the previous release. The old formulas, budget search and reference scales are reproducible alongside the revised results. The age scale uses exactly the same method with newly fitted scores. The comparison with the old equations reuses known survey data and should be read as exploratory.
+
+The [curve checks](curves.md) include synthetic examples with known risk functions. These tests came after fitting. They measure what the procedure can recover under stated assumptions. They cannot validate any particular change of direction in human data.

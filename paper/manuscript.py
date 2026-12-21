@@ -21,6 +21,7 @@ from .layout import (
 from .metadata import APP, BASE, PDF, TOOL, download
 from .reference import boundary_checks, correction, recovery, reference_years
 from .study import SIDES, dataset, fixed, interval, signed, term_name
+from .turns import curve_comparison, shape_controls
 
 
 def percent(x):
@@ -40,6 +41,9 @@ def front(doc, s):
     doc.text(R, 174, info["date"] + "     /     " + info["version"], S, 9, SLATE, "right")
     doc.line(L, 188, R, 188)
     y = doc.kicker(211, "Abstract")
+    m, w = (s[k]["audit"]["all"] for k in SIDES)
+    measured = s["women"]["audit"]["measured"]
+    direct = measured["estimates"]["small"]
     y = doc.para(
         y,
         "We asked how many accessible readings could retain most of a larger panel’s ability "
@@ -50,24 +54,26 @@ def front(doc, s):
     y = doc.para(
         y + 5,
         "In development, 15 readings in men and nine in women reached 95% of the full panel’s "
-        "gain over chance. In a held-out sample, estimating missing tests from other biomarkers "
-        "gave concordance of 0.701 in men and 0.645 in women. The smaller panels retained 98% and "
-        "88% of the respective gains. Neither clearly outperformed a linear fit on the same inputs.",
+        "gain over chance. We later tuned the curves separately. With missing tests estimated, "
+        f"internal concordance was {m['estimates']['small']['c']:.3f} in men and "
+        f"{w['estimates']['small']['c']:.3f} in women, retaining {m['retained']['fraction']:.0%} "
+        f"and {w['retained']['fraction']:.0%} of the gains. We found no clear advantage over "
+        "the earlier fit or linear controls.",
     )
     y = doc.para(
         y + 5,
-        "No man had every selected reading. Among the 764 women with complete panels in the "
-        "internal holdout, concordance was 0.630 (95% confidence interval 0.517 to 0.730). "
-        "We used survey ages to estimate missing reference measurements. The resulting scale "
-        "starts at 18 and projects beyond 79. Its year labels remain unvalidated.",
+        f"No man had every selected reading. In {measured['n']:,} women with complete panels "
+        f"in the internal holdout, concordance was {direct['c']:.3f} (95% CI {direct['lo']:.3f} "
+        f"to {direct['hi']:.3f}). We used survey ages to estimate missing reference tests. "
+        "The scale starts at 18 and projects beyond 79. The year labels need validation.",
     )
     y = doc.kicker(y + 16, "Figure 1   /   Internal holdout concordance by measurement budget")
     y = budget_plot(doc, s, y + 4)
     y = doc.note(
         y,
-        "Within each sex the same people and survival pairs enter every point. Missing inputs "
-        "are estimated from other tests. Dots mark budgets selected in development. The curves show "
-        "separately fitted panels and can fall when the input set changes. Chance is 0.50.",
+        "Each line uses the same people and pairs with missing tests estimated. Dots mark the original "
+        "budget choices before individual curve tuning. We revised the method after seeing both holdouts, "
+        "so the new comparisons are exploratory (pp. 20–21). Chance is 0.50.",
     )
     doc.line(L, 700, R, 700)
     doc.text(
@@ -137,9 +143,9 @@ def cohort(doc, s):
         y,
         "Before fitting, a deterministic hash of survey and participant number assigned "
         "roughly 30% of pre-2015 participants to an internal holdout. The entire 2015–18 sample was "
-        "reserved for a later-period check. Only development records informed curve review, screening, "
-        "model selection and fitting. We recorded the formulas and a file manifest before evaluating "
-        "either holdout.",
+        "reserved for a later-period check. We used development data for screening, tuning and fitting. "
+        "After inspecting the original holdouts we revised the smoothing method. We froze the new "
+        "equations before repeating the comparison.",
     )
     y = doc.para(
         y + 5,
@@ -355,8 +361,8 @@ def ranking(doc, s):
         y + 60,
         "We minimized the weighted loss with penalties on effect size, curvature and "
         "uncertainty about unmeasured tests. This smooth surrogate rewards correct ordering [11]. "
-        "The observed C-index selected the penalties. We also fitted controls linear in the original "
-        "measurements and in the transformed inputs. Both used the same selected terms.",
+        "The C-index selected a shared penalty during the budget search. We then tuned curvature "
+        "separately for each selected term (p. 20). Linear controls used the same inputs.",
     )
     doc.note(
         y + 5,
@@ -508,9 +514,12 @@ def results(doc, s):
     )
     y = doc.para(
         y + 7,
-        "In women, the full nonlinear panel outperformed the selected panel by 0.020 "
-        "(95% CI 0.004 to 0.036). The selected curves did not clearly improve on the linear controls "
-        "in either sex. The development choices were frozen before these tests.",
+        "In women, the full panel exceeded the revised score by "
+        f"{-s['women']['audit']['all']['deltas']['full']['diff']:.3f} "
+        f"(95% CI {-s['women']['audit']['all']['deltas']['full']['hi']:.3f} to "
+        f"{-s['women']['audit']['all']['deltas']['full']['lo']:.3f}). "
+        "Neither revised score clearly improved on its linear controls. The full panel retains "
+        "the original shared smoothing.",
     )
     doc.note(
         y + 5,
@@ -610,11 +619,13 @@ def direct(doc, s):
         "men and serum glucose in women. Both reached 90% of the development gain. Their measured "
         "results here are secondary comparisons, with no reselection of the primary panels.",
     )
+    hidden = s["women"]["audit"]["masked"][-1]["result"]
     doc.note(
         y + 6,
-        "When we masked all selected female terms and their measured ingredients in the 764 "
-        "complete records, C fell from 0.630 to 0.541. The paired decrease was 0.088 (95% CI −0.020 to "
-        "0.197). There was no equivalent test for the primary male formula.",
+        f"Masking the selected tests and their ingredients in {hidden['n']:,} women reduced C from "
+        f"{hidden['estimates']['small']['c']:.3f} to {hidden['estimates']['hidden']['c']:.3f}. "
+        f"The paired decrease was {interval(hidden['deltas']['hidden'], 'diff')} (95% CI). "
+        "There was no equivalent test of the primary male equation.",
     )
 
 
@@ -664,14 +675,15 @@ def sensitivity(doc, s):
     )
     y = doc.note(
         y + 14,
-        "The uncertainty-penalty check retrained the search. The no-auxiliary check integrates "
+        "The uncertainty check reran the original search. The no-auxiliary check integrates "
         "missing terms over a standard normal distribution. The age-adjusted check changes only the "
         "training correlation matrix used to fill gaps. No participant age enters a score.",
     )
     y = doc.heading(y + 13, "Weighting and incomplete follow-up")
     y = doc.para(
         y,
-        "In men, removing the survey weights reduced C from 0.701 to 0.668. The later-period "
+        f"In men, removing survey weights reduced C from {s['men']['audit']['all']['estimates']['small']['c']:.3f} "
+        f"to {s['men']['audit']['unweighted']['estimates']['small']['c']:.3f}. The later-period "
         "scores were higher but had only 162 male and 81 female deaths, a median of three years "
         "observed and no complete primary panels. They cannot establish improvement over time. The "
         "two- and five-year analyses condition on continued observation past the stated landmark.",
@@ -1332,6 +1344,8 @@ PAGES = [
     correction,
     recovery,
     boundary_checks,
+    curve_comparison,
+    shape_controls,
     parameters_men,
     parameters_women,
 ]

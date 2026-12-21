@@ -141,8 +141,11 @@ def test_frozen_reference_and_audit(side, n, young, older):
     for d in (old, r["checks"]["young"]):
         assert d["survival"]["deltas"]["years-score"]["diff"] == pytest.approx(0, abs=1e-12)
     assert s(-1) == 18
-    assert 18 < s(-0.22) < 20
-    assert 75 < s(0.85) < 80 < s(1.0) < s(1.2) < 100 < s(1.5)
+    expected = {
+        "men": [19.8643339, 73.6271517, 79.197982, 86.6372124, 97.8985238],
+        "women": [20.3745071, 74.5869596, 81.4486296, 90.4860095, 103.8518835],
+    }
+    assert [s(x) for x in (-0.22, 0.85, 1.0, 1.2, 1.5)] == pytest.approx(expected[side], abs=1e-7)
     last = (s.first_tick + len(s.years) - 1) / s.ticks_per_score
     assert s(last + 0.5) - s(last) == pytest.approx(0.5 / s.slope)
     for bad in [None, True, "18", math.nan, math.inf, -math.inf]:

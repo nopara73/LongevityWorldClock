@@ -55,7 +55,9 @@ main{display:grid;grid-template-columns:minmax(330px, .88fr) minmax(0,1.42fr);al
 .results,.caption{display:flex;justify-content:space-between;gap:3px 12px;flex-wrap:wrap;align-items:baseline}
 #clock{display:flex;gap:8px;align-items:baseline;font:clamp(40px,5vw,49px)/1.15 Georgia,serif;font-variant-numeric:lining-nums;letter-spacing:-.03em}
 #clock small{font:19px Georgia,serif;letter-spacing:0}
-.results .rank{font-size:13px;opacity:.95}
+.results .rank{font-size:13px;opacity:.95;text-align:right}
+#oldAge{margin-bottom:3px;font-variant-numeric:tabular-nums}
+#oldAge::before{content:"";display:inline-block;width:15px;border-top:2px dashed currentColor;vertical-align:middle;margin-right:6px}
 #total{margin-left:4px;font-weight:600}
 #ruler{display:block;width:100%;height:38px;margin:7px 0 3px;overflow:visible}
 .caption{font-size:12px;opacity:.96}
@@ -70,15 +72,24 @@ main{display:grid;grid-template-columns:minmax(330px, .88fr) minmax(0,1.42fr);al
 #select{max-width:100%;background:white;border:0;border-bottom:1px solid #c4d4ce;font-family:Georgia,serif;font-size:clamp(18px,2.6vw,24px);padding:4px 5px 5px 0}
 .eyebrow{color:var(--accent)}
 .summary .eyebrow{color:white}
-.measure{font-size:14px;margin-top:11px;align-items:baseline}
+.measure{font-size:14px;margin-top:11px;align-items:baseline;flex-wrap:wrap;gap:5px}
 #reading{font-size:15px;font-weight:600}
 #effect{color:var(--accent);font-weight:700}
+#oldEffect{color:var(--muted);font-size:13px}
 #graph{display:block;width:100%;user-select:none;overflow:visible;margin:7px 0 3px}
 #graph text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;fill:var(--muted);font-size:12px}
 .keys{color:var(--muted);font-size:12.5px;flex-wrap:wrap;justify-content:flex-start;gap:4px 15px}
 .keys span{display:inline-flex;align-items:center;gap:6px}
 .keys i{width:9px;height:9px;display:inline-block;border-radius:10px;border:1.4px solid var(--accent)}
 .keys .solid{background:var(--accent)}
+.keys .tail{height:11px;width:14px;border:1px solid #e2bf9d;background:var(--pale);border-radius:2px}
+.compare{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:space-between}
+.compare label,.keys label{display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-size:12px;color:var(--muted)}
+.keys label{margin-left:auto}
+.compare input,.keys input{margin:0;accent-color:var(--accent)}
+.compare i{display:block;border-top:2px dashed #667780;width:22px}
+#detail[data-tail=true]{color:var(--warm)}
+.item[data-tail=true] .id{font-weight:700;color:var(--warm)}
 #detail{margin-top:9px}
 #detail a{font-weight:600}
 .ledger .hint{margin:4px 0 14px}
@@ -157,7 +168,7 @@ main{display:grid;grid-template-columns:minmax(330px, .88fr) minmax(0,1.42fr);al
 <div class="toprow"><p class="eyebrow">Biological age</p><span id="mode"></span></div>
 <div class="results">
 <div id="clock" role="status" aria-live="polite" aria-atomic="true" aria-describedby="status"><span id="ageValue"></span><small id="yearsUnit">years</small></div>
-<div class="rank">Mortality score <span id="total"></span></div>
+<div class="rank"><div id="oldAge" aria-live="polite" hidden></div>Mortality score <span id="total"></span></div>
 </div>
 <svg id="ruler" aria-hidden="true"></svg>
 <div class="caption"><span id="status"></span><a href="@@BASE@@/blob/@@VERSION@@/docs/years.md" target="_blank" rel="noopener">How it works ↗</a></div>
@@ -165,11 +176,13 @@ main{display:grid;grid-template-columns:minmax(330px, .88fr) minmax(0,1.42fr);al
 <p id="evidence"></p>
 <div id="bad" class="warning" hidden></div>
 <div class="plot" id="plot">
-<p class="eyebrow">Fitted contribution</p>
+<div class="compare"><p class="eyebrow">Fitted contribution</p>
+<label><input id="compare" type="checkbox"><i aria-hidden="true"></i><span id="previous">Previous curve</span></label></div>
 <div class="plottop"><select id="select" aria-label="View a fitted curve"></select></div>
-<div class="measure"><div id="reading"></div><div id="effect"></div></div>
+<div class="measure"><div id="reading"></div><div><span id="oldEffect"></span><span id="effect"></span></div></div>
 <svg id="graph" role="img" aria-label="Contribution by measurement value"></svg>
-<div class="keys"><span><i class="solid"></i>Current value</span><span><i></i>Spline knots</span><span id="scale"></span></div>
+<div class="keys"><span><i class="solid"></i>Current value</span><span><i></i>Spline knots</span><span><i class="tail"></i>Outer ranges</span><span id="scale"></span>
+<label title="Show the full observed range of this measurement"><input id="fullRange" type="checkbox" aria-controls="graph">Full range</label></div>
 <p class="hint" id="detail"></p>
 </div>
 </section>
@@ -217,6 +230,7 @@ function rebuild(key) {
   document.body.className = side;
   document.querySelectorAll(".tab").forEach(b => b.setAttribute("aria-pressed", b.dataset.side===side));
   el("evidence").textContent = model.note;
+  el("previous").textContent = "Compare with "+model.previous_version;
   el("equation").href = "@@BASE@@/blob/@@VERSION@@/docs/"+side+".md";
   el("rows").replaceChildren();
   refs = {};
@@ -295,6 +309,7 @@ function refresh() {
     const length = Math.abs(r.effect??0)/max*49;
     num.textContent = r.error ? (r.error==="missing"?"—":"Check") : sign(r.effect);
     b.dataset.error = !!r.error;
+    b.dataset.tail = !!tailOf(t,r);
     fill.style.left = (r.effect<0 ? 50-length : 50)+"%";
     fill.style.width = length+"%";
     fill.className = r.effect < 0 ? "negative" : "";
@@ -310,29 +325,50 @@ function refresh() {
   if (!bad.hidden) bad.prepend(node("strong","Check these ranges"),node("br",null));
   draw();
 }
+function tailOf(t,r) {
+  if(r.error) return null;
+  return r.z <= t.knots[0] ? "low" : r.z >= t.knots.at(-1) ? "high" : null;
+}
 function draw() {
   if (!current) return;
-  drawRuler(current.years);
+  const earlier=el("compare").checked ? current.previousYears : null;
+  el("oldAge").hidden=earlier===null;
+  el("oldAge").textContent=earlier===null?"":model.previous_version+" · "+earlier.toFixed(1)+" years";
+  drawRuler(current.years,earlier);
   const t=model.terms[idx], r=current.terms[idx];
   for (const [k,input] of Object.entries(refs)) input.parentElement.classList.toggle("on",t.fields.includes(k));
   bars.forEach(({b},i)=>b.setAttribute("aria-pressed",i===idx));
   el("reading").textContent = r.error ? (r.error==="missing" ? "Reading needed" : "Check this reading") :
                              nfmt(r.value,5)+" "+t.unit;
   el("effect").textContent = r.error ? "—" : sign(r.effect,5);
+  el("oldEffect").textContent = !r.error && el("compare").checked ?
+    sign(atZ(t.previous,r.z),5)+" → " : "";
   el("scale").textContent = (t.log ? "Log" : "Linear")+" scale · "+t.unit;
   const notes={ratio:"Divide "+model.fields[t.fields[0]][0].toLowerCase()+" by "+
                        (t.fields.length===2 ? model.fields[t.fields[1]][0].toLowerCase() : "")+". ",
                scaled:"Divide waist in cm by the square root of weight in kg. ",
                acr:"Multiply spot urine albumin by 100 and divide by spot urine creatinine. ",
                identity:""};
-  el("detail").textContent=notes[t.op]+"Observed range "+t.support.map(v=>nfmt(v,6)).join(" to ")+" "+t.unit+
-      ". The zero point is a reference, not a health target.";
+  const tail=tailOf(t,r), detail=el("detail");
+  detail.dataset.tail=!!tail;
+  let note="The zero point is a reference. No part of this curve establishes a safe range.";
+  if (tail) {
+    const flat=t.outward[tail==="low"?0:1]===0;
+    const count=t.tail_counts[tail];
+    const people=t.contributors[tail].toLocaleString("en-US");
+    const evidence=t.metric===7 && r.value<90 ?
+      "Only "+t.below90+" men below 90 had a matched comparison at 110 to under 130 mmHg." :
+      count ? people+" people in this range contributed "+count.toLocaleString("en-US")+" comparisons with the middle." :
+      "Nobody in this range had a matched comparison with the middle.";
+    note=(flat ? "The score is flat here. " : "")+"Internal holdout · "+evidence+" A low score does not establish safety.";
+  }
+  detail.textContent=notes[t.op]+"Observed range "+t.support.map(v=>nfmt(v,6)).join(" to ")+" "+t.unit+". "+note;
   plot(t,r);
 }
-function drawRuler(years) {
+function drawRuler(years,earlier) {
   const svg=el("ruler"),w=svg.getBoundingClientRect().width;
   if (!w) return;
-  const end=Math.max(100,20*Math.ceil(((years??18)+3)/20));
+  const end=Math.max(100,20*Math.ceil((Math.max(years??18,earlier??18)+3)/20));
   const x=y=>9+(y-18)/(end-18)*(w-22);
   svg.setAttribute("viewBox","0 0 "+w+" 38");
   svg.replaceChildren();
@@ -354,6 +390,9 @@ function drawRuler(years) {
     prev=x(t);
   }
   if(years===null)return;
+  if(earlier!==null && Math.abs(x(years)-x(earlier))>8){
+    add("circle",{cx:x(earlier),cy:9,r:5.4,fill:"var(--accent)",stroke:"currentColor","stroke-width":1.5,"stroke-dasharray":"3 2"});
+  }
   add("circle",{cx:x(years),cy:9,r:8.8,fill:"currentColor",opacity:.23});
   add("circle",{cx:x(years),cy:9,r:5.4,fill:"currentColor",stroke:"var(--accent)","stroke-width":1.7});
 }
@@ -372,18 +411,27 @@ function plot(t,r){
     svg.appendChild(n);
   }
   const knots=t.knots;
-  const lo=Math.max(onScale(t,t.support[0]),Math.min(knots[0]-1.2,(r.z??Infinity)-.24));
-  const hi=Math.min(onScale(t,t.support[1]),Math.max(knots.at(-1)+1.2,(r.z??-Infinity)+.24));
+  const full=el("fullRange").checked;
+  const [start,end]=t.support.map(x=>onScale(t,x));
+  const lo=full?start:Math.max(start,Math.min(knots[0]-1.2,(r.z??Infinity)-.24));
+  const hi=full?end:Math.min(end,Math.max(knots.at(-1)+1.2,(r.z??-Infinity)+.24));
   const p=Array.from({length:241},(_,i)=>lo+i*(hi-lo)/240).map(z=>[z,atZ(t,z)]);
-  const low=Math.min(0,...p.map(([,v])=>v)), high=Math.max(0,...p.map(([,v])=>v));
+  const previous=el("compare").checked?p.map(([z])=>[z,atZ(t.previous,z)]):[];
+  const domain=[0,...p.map(([,v])=>v),...previous.map(([,v])=>v)];
+  const low=Math.min(...domain), high=Math.max(...domain);
   const X=z=>left+(z-lo)/(hi-lo)*(right-left);
   const Y=v=>bottom-(v-low)/Math.max(high-low,1e-9)*(bottom-top);
   const line=(x,y,b,c,stroke,dash="none")=>add("line",{x1:x,x2:b,y1:y,y2:c,stroke,"stroke-dasharray":dash});
+  for (const [a,b] of [[lo,knots[0]],[knots.at(-1),hi]]) {
+    add("rect",{x:X(a),y:top,width:X(b)-X(a),height:bottom-top,fill:"var(--pale)"});
+  }
   const ticks = w>405?5:3;
   for (let i=0;i<ticks;i++) {
     const z=lo+(hi-lo)*i/(ticks-1),xx=X(z);
     line(xx,bottom,xx,bottom+5,mid);
-    add("text",{x:xx,y:h-8,"text-anchor":i===0?"start":i===ticks-1?"end":"middle"},nfmt(rawValue(t,z),3));
+    // Use the measured limits directly. Undoing standardization can turn 0 into 2e−16.
+    const raw=i===0&&lo===start?t.support[0]:i===ticks-1&&hi===end?t.support[1]:rawValue(t,z);
+    add("text",{x:xx,y:h-8,"text-anchor":i===0?"start":i===ticks-1?"end":"middle"},nfmt(raw,3));
   }
   const levels=[low,(high+low)/2,high];
   for(const v of levels){
@@ -391,8 +439,9 @@ function plot(t,r){
     add("text",{x:left-7,y:Y(v)+4,"text-anchor":"end"},sign(v,3));
   }
   line(left,Y(0),right,Y(0),mid,"3 3");
-  const path=p.map(([z,v],i)=>(i?"L":"M")+X(z).toFixed(3)+" "+Y(v).toFixed(3)).join(" ");
-  add("path",{d:path,fill:"none",stroke:color,"stroke-width":2.8,"stroke-linecap":"round"});
+  const path=data=>data.map(([z,v],i)=>(i?"L":"M")+X(z).toFixed(3)+" "+Y(v).toFixed(3)).join(" ");
+  add("path",{d:path(p),fill:"none",stroke:color,"stroke-width":2.8,"stroke-linecap":"round"});
+  if(previous.length) add("path",{d:path(previous),fill:"none",stroke:"#667780","stroke-width":1.9,"stroke-dasharray":"5 4"});
   knots.forEach((z,i)=>add("circle",{cx:X(z),cy:Y(t.heights[i]),r:3.5,fill:"white",stroke:color,"stroke-width":1.5}));
   if(!r.error){
     const x=X(r.z),y=Y(r.effect);
@@ -402,6 +451,8 @@ function plot(t,r){
   }
 }
 el("select").addEventListener("change",e=>mark(e.target.value));
+el("compare").addEventListener("change",draw);
+el("fullRange").addEventListener("change",draw);
 document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>rebuild(b.dataset.side)));
 el("example").addEventListener("click",()=>{
   modified=false;

@@ -12,7 +12,8 @@ import pandas as pd
 
 from .age import quantiles
 from .audit import Model
-from .files import RESULTS, write_json
+from .curvature import BASELINE
+from .files import RESULTS, read_json, write_json
 from .lock import reference_hashes, verify, verify_reference
 from .measure import measure
 from .rank import compare
@@ -24,7 +25,6 @@ from .source import WAVES, linked_wave
 from .splits import partition, sample
 from .years import FLOOR, PROJECT_FROM
 
-PREVIOUS = "v2026-12-21.1"
 READINGS = np.array(
     [
         18,
@@ -99,6 +99,7 @@ def scored_frame(sex, model, people, x):
     t = model.shape.transform(x.loc[f.index])
     ix = model.index("small")
     f["score"] = model.scores(t)["smooth"]
+    f["shared"] = model.scores(t, "shared")["smooth"]
     f["complete"] = t.observed[:, ix].all(axis=1)
     f["observed"] = t.observed[:, ix].mean(axis=1)
     f["supported"] = ~t.outside[:, ix].any(axis=1)
@@ -161,7 +162,7 @@ def compare_scales(f, old, scale, probes, intervals):
 
 
 def describe(f, people, seed, sampler, x):
-    """Build the reference from draws, then map the unchanged age-free study scores."""
+    """Build the reference from draws, then map the age-free study scores."""
     measured = f[f.age.lt(PROJECT_FROM)]
     old = Reference.fit(measured).export()
     probes = scores_at(old, READINGS)
@@ -203,7 +204,7 @@ def describe(f, people, seed, sampler, x):
         empirical=ref.evaluate(points).tolist(),
     )
     del ref
-    print("Resampling reference and earlier scale", flush=True)
+    print("Resampling reference and point-estimate sensitivity", flush=True)
     ci, trend_ci, delta = sampling_intervals(measured, draws, seed, probes, old, scale)
     annual = [
         dict(
@@ -249,10 +250,58 @@ def describe(f, people, seed, sampler, x):
         annual=annual,
         checks=checks,
         sensitivity=sensitivity,
-        previous=compare_scales(measured, old, scale, probes, delta),
+        point_reference=compare_scales(measured, old, scale, probes, delta),
         recovery=check_recovery(f, x, sampler, draws, old),
     )
     return scale, report
+
+
+def release_comparison(side, model, participants, x, scale):
+    """Replay the tagged reference with the original equation and draw order.
+
+    Survey weights and participants stay fixed. Each equation uses its own
+    matching years table. Pair by respondent, even if the score order changes.
+    """
+    frame = participants[participants.age.lt(PROJECT_FROM)].copy()
+    # Restore the survey order for exact ties before sorting by the old score.
+    frame = frame.loc[x.index.intersection(frame.index, sort=False)]
+    frame["revised"] = frame.score.map(scale)
+    frame["score"] = frame.shared
+    frame = frame.sort_values(["age", "score"], kind="stable")
+    terms = read_json(RESULTS / f"formula-shared-{side}.json")["terms"]
+    sampler = SurveySampler(model, x.loc[participants.index], terms=terms)
+    obs = x.loc[frame.index]
+    np.testing.assert_allclose(
+        sampler.point_scores(obs, sampler.ids), frame.score, atol=1e-10, rtol=0
+    )
+    draws = sampler.draw(obs, frame.age, n=DRAWS, seed=SEED + model.sex)
+    historical = Reference.fit(frame, draws).export()
+    write_json(RESULTS / f"years-shared-{side}.json", dict(sex=side, **asdict(historical)))
+    old = frame.score.map(historical).to_numpy()
+    change = frame.revised.to_numpy() - old
+    w = annual_weights(frame)
+    lower, upper = quantiles(old, w, [0.05, 0.95])
+    out = {}
+    for label, take in [
+        ("all", np.ones(len(frame), dtype=bool)),
+        ("lowest_5", old <= lower),
+        ("highest_5", old >= upper),
+        ("measured", (frame.complete & frame.supported).to_numpy()),
+    ]:
+        if not take.any():
+            out[label] = dict(n=0)
+            continue
+        delta = change[take]
+        wt = w[take]
+        q05, med, q95 = quantiles(delta, wt, [0.05, 0.5, 0.95])
+        out[label] = dict(
+            n=int(take.sum()),
+            change_q05=float(q05),
+            median_change=float(med),
+            change_q95=float(q95),
+            median_absolute_change=float(quantiles(abs(delta), wt, [0.5])[0]),
+        )
+    return out
 
 
 def build():
@@ -264,7 +313,7 @@ def build():
     people = pd.concat([main, extra], verify_integrity=True)
     x = pd.concat([values[keys], edge_values], verify_integrity=True)
     reports = {
-        "previous_release": PREVIOUS,
+        "previous_release": BASELINE,
         "draws_per_person": DRAWS,
         "reference_ages": [FLOOR, PROJECT_FROM - 1],
         "fit_start": FIT_START,
@@ -278,6 +327,8 @@ def build():
         print(side, "building age-informed distributions", flush=True)
         scale, reports[side] = describe(frame, people, seed, sampler, xx)
         write_json(RESULTS / f"years-{side}.json", dict(sex=side, **asdict(scale)))
+        print(side, "replaying the tagged age reference", flush=True)
+        reports[side]["release_change"] = release_comparison(side, models[sex], frame, x, scale)
         print(side, reports[side]["n"], "reference participants, slope", scale.slope, flush=True)
     write_json(RESULTS / "reference.json", reports)
     write_json(RESULTS / "years-lock.json", reference_hashes())

@@ -59,5 +59,9 @@ function evaluate(model, readings) {
     throw new Error("Unrecognized field");
   const terms = model.terms.map(t => evaluateTerm(t, readings));
   const score = terms.some(r => r.error) ? null : terms.reduce((a,r) => a + r.effect, 0);
-  return {terms, score, years: score === null ? null : referenceYears(model.scale, score)};
+  if (score === null) return {terms, score, years:null, previousYears:null};
+  // The two releases share input transforms, but have separate reference scales.
+  const previousScore = terms.reduce((a,r,i) => a + atZ(model.terms[i].previous, r.z), 0);
+  return {terms, score, years:referenceYears(model.scale, score),
+          previousYears:referenceYears(model.previous_scale, previousScore)};
 }

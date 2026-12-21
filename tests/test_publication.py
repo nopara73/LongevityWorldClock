@@ -16,8 +16,10 @@ from scipy.interpolate import CubicSpline
 from lwc.files import ROOT, sha256
 from lwc.inputs import compute
 from lwc.score import evaluate
+from lwc.years import Scale
 from paper import build, metadata, text
-from paper.study import SIDES, Study, grid
+from paper.curve_checks import penalty_check
+from paper.study import LABELS, SIDES, Study, grid
 
 INFO = dict(
     source="a" * 40, authors=["One-user", "Another"], date="2026-12-20", version="v2026-12-20.3"
@@ -89,10 +91,30 @@ def test_readme_contract(study):
         assert f"{len(f['fields'])} inputs" in h
         assert eq == text.equation(side, f) and eq in generated[f"docs/{side}.md"]
         assert eq.startswith("```math\n") and eq.endswith("\n```")
-        assert eq.count(text.letter(side) + "_{") == len(f["terms"])
-        assert "age" not in eq.lower()
-        assert r"18 + \int_{18}^{\infty}" in eq
-        assert rf"\widehat{{F}}_{{\mathrm{{{side}}},a}}" in eq
+        # A score and an unrelated age equation could satisfy two substring
+        # checks. Require the complete sum to be the argument of the year map.
+        lhs, rhs = eq.split("=")
+        assert rf"\mathrm{{LWC}}_{{\mathrm{{{side}}}}}" in lhs
+        assert "Biological age in years" in lhs
+        start = (
+            r"18 + \int_{18}^{\infty} "
+            rf"\widehat{{F}}_{{\mathrm{{{side}}},a}}\!\left("
+        )
+        end = r"\right)\,\mathrm{d}a"
+        rhs = rhs.removesuffix("\n```").strip()
+        assert rhs.startswith(start) and rhs.endswith(end)
+        body = rhs[len(start) : -len(end)].strip()
+        assert body.startswith(r"\begin{aligned}") and body.endswith(r"\end{aligned}")
+        terms = body.splitlines()[1:-1]
+        actual = " ".join(
+            row.removesuffix(r"\\").strip().removeprefix("&").removeprefix("{}") for row in terms
+        )
+        prefix = "f" if side == "men" else "g"
+        assert actual == " + ".join(
+            rf"{prefix}_{{{j}}}(\mathrm{{{LABELS[t['metric']][0]}}})"
+            for j, t in enumerate(f["terms"], 1)
+        )
+        assert not {"age", "birth", "dob"} & set(f["fields"])
     assert blocks[-2] == "## Steps to reproduce"
     steps = blocks[-1].splitlines()
     assert 1 <= len(steps) <= 8
@@ -103,6 +125,23 @@ def test_readme_contract(study):
     assert "age-informed reference" in steps[-1]
     for author in INFO["authors"]:
         assert f'  - name: "{author}"' in generated["CITATION.cff"]
+
+
+@pytest.mark.parametrize("side", SIDES)
+def test_publication_requires_current_years_table(tmp_path, monkeypatch, side):
+    # Exercise the same check as the publisher, without modifying a study file.
+    lock = build.lock
+    for name in [*lock.reference_hashes(), "years-lock.json"]:
+        shutil.copyfile(lock.RESULTS / name, tmp_path / name)
+    monkeypatch.setattr(lock, "RESULTS", tmp_path)
+    lock.verify_reference()
+    target = tmp_path / f"years-{side}.json"
+    target.unlink()
+    with pytest.raises(FileNotFoundError):
+        lock.verify_reference()
+    shutil.copyfile(tmp_path / f"years-shared-{side}.json", target)
+    with pytest.raises(ValueError, match="Reference or equation changed"):
+        lock.verify_reference()
 
 
 def test_local_links(study):
@@ -172,7 +211,8 @@ def test_public_html_against_python(artifacts, study):
     const input=JSON.parse(require("fs").readFileSync(0,"utf8"));
     const out=input.cases.map(([sex,row]) => evaluate(input.model[sex],row));
     const ages=input.probes.map(([sex,s]) => referenceYears(input.model[sex].scale,s));
-    for (const [sex,row] of input.cases.slice(0,1)) {
+    for (const sex of Object.keys(input.model)) {
+        const [,row]=input.cases.find(([s]) => s===sex);
         for (const name of ["age","dob","birth_year"]) {
             let rejected=false;
             try { evaluate(input.model[sex],{...row,[name]:25}); }
@@ -187,8 +227,12 @@ def test_public_html_against_python(artifacts, study):
     cases = []
     expected = []
     probes = []
+    earlier = {}
     for side in SIDES:
         d = study[side]
+        scale_data = json.loads((ROOT / "results" / f"years-shared-{side}.json").read_bytes())
+        assert scale_data.pop("sex") == side
+        earlier[side] = Scale(**scale_data)
         scale = d["scale"]
         probes.extend(
             (side, (scale.first_tick + i) / scale.ticks_per_score)
@@ -197,6 +241,10 @@ def test_public_html_against_python(artifacts, study):
         probes.extend((side, v) for v in (-100, -0.22, 0.85, 1.0, 1.2, 2.5, 10))
         example = d["example"]
         profiles = [example, {}, *[{**example, k: 0} for k in example]]
+        # Check each required measurement, including the denominator of a ratio.
+        for missing in example:
+            profiles.append({k: v for k, v in example.items() if k != missing})
+            profiles.append({**example, missing: None})
         for _ in range(150):
             profiles.append({k: x * rng.uniform(0.85, 1.15) for k, x in example.items()})
         for t in d["formula"]["terms"]:
@@ -224,11 +272,14 @@ def test_public_html_against_python(artifacts, study):
     result = json.loads(answer.stdout)
     for value, (side, s) in zip(result["ages"], probes, strict=True):
         assert value == pytest.approx(study[side]["scale"](s), abs=2e-12)
-    for x, y, (side, _) in zip(result["out"], expected, cases, strict=True):
+    for x, y, (side, profile) in zip(result["out"], expected, cases, strict=True):
         if y is None:
             assert x["score"] is None
             assert x["years"] is None
+            assert x["previousYears"] is None
         else:
+            previous = evaluate(study[side]["baseline"], profile)
+            assert x["previousYears"] == pytest.approx(earlier[side](previous["score"]), abs=1e-10)
             assert x["score"] == pytest.approx(y["score"], abs=2e-13)
             assert x["years"] == pytest.approx(study[side]["scale"](y["score"]), abs=1e-10)
             np.testing.assert_allclose(
@@ -252,7 +303,7 @@ def test_reference_guide_matches_both_calculators(study):
     for before in (20, 60, 100, 120):
         row = [str(before)]
         for side in SIDES:
-            readings = study[side]["reference"]["previous"]["readings"]
+            readings = study[side]["reference"]["point_reference"]["readings"]
             match = next(r for r in readings if r["before"] == before)
             after = study[side]["scale"](match["score"])
             lo, hi = match["change_interval"]
@@ -262,7 +313,7 @@ def test_reference_guide_matches_both_calculators(study):
 
 def test_reference_pages(artifacts, study):
     pdf = PdfReader(artifacts / metadata.PDF)
-    scale, changes, masked, checks = [" ".join(p.extract_text().split()) for p in pdf.pages[-6:-2]]
+    scale, changes, masked, checks = [" ".join(p.extract_text().split()) for p in pdf.pages[15:19]]
     assert "How a score becomes years" in scale
     assert study.reference["previous_release"] in changes
     assert f"{study.reference['draws_per_person']:,} profiles" in changes
@@ -276,7 +327,7 @@ def test_reference_pages(artifacts, study):
             assert f"At {age} {ref['annual'][age - 18]['median']:.1f}" in scale
         for score in (-0.22, 0.85, 1.0, 1.2, 1.5):
             assert f"{d['scale'](score):.1f}" in scale
-        for row in ref["previous"]["readings"]:
+        for row in ref["point_reference"]["readings"]:
             if row["before"] in (20, 40, 60, 80, 100, 120):
                 assert f"{d['scale'](row['score']):.2f}" in changes
                 for bound in row["change_interval"]:
@@ -293,6 +344,53 @@ def test_reference_pages(artifacts, study):
                 assert f"{result[key]:,}" in checks
             for key in ("c", "lo", "hi"):
                 assert f"{result['estimates']['years'][key]:.3f}" in checks
+
+
+def test_curve_comparison_in_all_outputs(artifacts, study):
+    pdf = PdfReader(artifacts / metadata.PDF)
+    article = " ".join(p.extract_text() for p in pdf.pages[19:21])
+    assert "Which curves actually changed?" in article
+    assert "Did the rankings improve?" in article
+    guide = build.pages(INFO, study)["docs/curves.md"]
+    sim = json.loads((ROOT / "results/known-shapes.json").read_bytes())
+    summary = penalty_check(sim)
+    assert summary in " ".join(article.split()) and summary in guide
+    for strength in ("strong", "modest"):
+        scenario = sim["scenarios"]["j_" + strength]
+        for side in SIDES:
+            values = [
+                np.median([row["settings"][side][key]["plateau_drift"] for row in scenario["runs"]])
+                for key in ("shared", "revised", "unsmoothed")
+            ]
+            assert bool(values[2] < values[1]) == (strength == "strong")
+            row = [strength.title(), side.title(), *(f"{x:.3f}" for x in values)]
+            assert "| " + " | ".join(row) + " |" in guide
+    assert "What if we change just one curve?" in guide
+    html = (artifacts / metadata.TOOL).read_text(encoding="utf-8")
+    data = json.loads(
+        re.search(r'<script id="data" type="application/json">(.*?)</script>', html, re.S)[1]
+    )
+    assert 'id="compare"' in html and 'id="fullRange"' in html
+    for side in SIDES:
+        d = study[side]
+        assert data[side]["previous_version"] == study.reference["previous_release"]
+        for term, previous in zip(data[side]["terms"], d["baseline"]["terms"], strict=True):
+            assert term["previous"] == previous
+            checks = d["audit"]["extremes"][str(term["metric"])]
+            for edge, number in term["tail_counts"].items():
+                assert checks[edge]["pairs"] == number
+                assert checks[edge]["edge_contributors"] == term["contributors"][edge]
+            if term["metric"] == 7:
+                assert term["below90"] == checks["example"]["edge_contributors"]
+        for split in ("audit", "later"):
+            for key in ("all", "tail_pairs"):
+                result = d[split][key]
+                for model in ("shared", "small"):
+                    value = f"{result['estimates'][model]['c']:.4f}"
+                    assert value in article and value in guide
+                for bound in ("lo", "hi"):
+                    value = f"{result['deltas']['shared'][bound]:+.4f}".replace("-", "−")
+                    assert value in article and value in guide
 
 
 def test_abstract_and_freeze_agree(artifacts, study):

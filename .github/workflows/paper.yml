@@ -81,7 +81,7 @@ jobs:
           [[ "$version" =~ ^v[0-9]{4}-[0-9]{2}-[0-9]{2}\.[1-9][0-9]*$ ]]
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -- README.md CITATION.cff paper/release.json docs/{men,women,performance,eligibility}.md docs/assets/{men,women}.svg
+          git add -- README.md CITATION.cff paper/release.json docs/{men,women,performance,eligibility,curves}.md docs/assets/{men,women}.svg
           git diff --cached --check
           git commit -m "Publish $version"
           test "$(git ls-remote --exit-code origin refs/heads/master | cut -f1)" = "$GITHUB_SHA"
@@ -89,7 +89,9 @@ jobs:
           cat > "$RUNNER_TEMP/notes.md" <<EOF
           [Download the paper](https://github.com/$GITHUB_REPOSITORY/releases/download/$version/Longevity-World-Clock.pdf) · [Offline curve explorer](https://github.com/$GITHUB_REPOSITORY/releases/download/$version/Longevity-World-Clock.html) · [Equations and materials](https://github.com/$GITHUB_REPOSITORY/tree/$version)
 
-          Both scales use an [age-informed reference](https://github.com/$GITHUB_REPOSITORY/blob/$version/docs/years.md). We estimate missing survey measurements using the respondent's age and other tests. Your own age is never an input. The mortality equations are unchanged from v2026-12-21.1, but the same score can give a different reading in years.
+          Each selected term now gets its own smoothing setting. We tested the changes on the same survival pairs, including comparisons at both ends of each measured range. The refit showed no clear improvement in held-out mortality ranking. See [the curve checks](https://github.com/$GITHUB_REPOSITORY/blob/$version/docs/curves.md).
+
+          Both equations use a rebuilt [age-informed reference](https://github.com/$GITHUB_REPOSITORY/blob/$version/docs/years.md). Your age is never an input. Recalculate old profiles with this version before comparing readings.
 
           All 15 readings for men or nine for women are required. No man in the study had a complete panel. The scale starts at 18 and projects beyond 79. High readings are especially uncertain. Reference years do not predict lifespan.
 
