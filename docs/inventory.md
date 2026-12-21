@@ -1,4 +1,4 @@
-# Start with a broad set of measurements
+# Inventory all the ways a human being can be measured
 
 The [source workbook](https://docs.google.com/spreadsheets/d/1bJRR2H0Xe8YGeFup7uCGXUHV2sLV7A0i-RXQrIfWEkc/edit) collected **8,900 candidate entries**, from vital signs and laboratory measurements to exercise, cognition, wearable outputs, genetics and multi-input calculators. These include variants, overlapping observations and qualitative concepts. This is a finite starting list. There is no reliable denominator for every possible human measurement.
 

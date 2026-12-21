@@ -10,7 +10,7 @@ from .metadata import CALCULATOR, FULL, PDF, TOOL, download
 from .study import LABELS, SIDES, fixed, interval, signed, value
 
 STEPS = [
-    ("Build the biomarker inventory", "inventory"),
+    ("Inventory all the ways a human being can be measured", "inventory"),
     ("Define and screen measurements", "filters"),
     ("Apply the access, evidence and actionability rules", "access"),
     ("Link surveys and inspect age curves", "surveys"),
