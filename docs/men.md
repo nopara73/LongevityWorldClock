@@ -2,7 +2,7 @@
 
 **No participant had every measurement.** Cystatin C and grip strength came from different survey cycles. The performance of the complete equation is unknown. Across the whole internal holdout, estimating missing tests from auxiliary data gave a C-index of **0.701  (0.664, 0.735)**.
 
-A larger unitless score $S$ predicts earlier death in a comparable pair. The clock expresses its rank in [reference years](years.md). At each age $a$, $F$ gives the fraction with lower scores. Each age has equal weight, with an upward projection from 80 onward.
+A larger unitless score $S$ predicts earlier death in a comparable pair. The clock expresses its rank in [reference years](years.md). At each survey age $a$, $\widehat{F}$ estimates the fraction with lower scores. We use each survey respondent’s age to simulate 1,024 profiles when tests are missing. Each age has equal weight, with an upward projection from 80 onward. Your own age never enters the calculation.
 
 ```math
 \begin{aligned}
@@ -11,15 +11,15 @@ S_{\mathrm{men}} = &\; f_{1}(\mathrm{SBP}) + f_{2}(\mathrm{Waist}) + f_{3}(\math
 &+ f_{7}(\mathrm{HbA1c}) + f_{8}(\mathrm{RDW}) + f_{9}(\mathrm{CysC}) \\
 &+ f_{10}(\mathrm{UACR}) + f_{11}(\mathrm{Alb}) + f_{12}(\mathrm{CRP}) \\
 &+ f_{13}(\mathrm{CAL}) + f_{14}(\mathrm{Grip/Mass}) + f_{15}(\mathrm{WWI}) \\
-\mathrm{LWC}_{\mathrm{men}} = &\; 18 + \int_{18}^{\infty} F_{\mathrm{men},a}\!\left(S_{\mathrm{men}}\right)\,\mathrm{d}a
+\mathrm{LWC}_{\mathrm{men}} = &\; 18 + \int_{18}^{\infty} \widehat{F}_{\mathrm{men},a}\!\left(S_{\mathrm{men}}\right)\,\mathrm{d}a
 \end{aligned}
 ```
 
-[Download the offline curve explorer](https://github.com/nopara73/LongevityWorldClock/releases/download/v2026-12-21.1/Longevity-World-Clock.html) · [Full-precision functions](../results/formula-primary-men.json) · [Years table](../results/years-men.json) · [Measurement protocols](measurements.md)
+[Download the offline curve explorer](https://github.com/nopara73/LongevityWorldClock/releases/download/v2026-12-21.2/Longevity-World-Clock.html) · [Full-precision functions](../results/formula-primary-men.json) · [Years table](../results/years-men.json) · [Measurement protocols](measurements.md)
 
 ## Worked example
 
-Use Python 3.12 at the repository root. This fictional profile scores **+0.1947023** and reads **45.8 reference years**. Supply every field in the listed units. The scorer refuses unknown keys and unsupported term values.
+Use Python 3.12 at the repository root. This fictional profile scores **+0.1947023** and reads **45.9 reference years**. Supply every field in the listed units. The scorer refuses unknown keys and unsupported term values.
 
 ```sh
 python -m lwc.score --sex men --fields

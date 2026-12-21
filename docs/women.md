@@ -2,22 +2,22 @@
 
 764 holdout participants had every measurement. On these people the C-index was **0.630  (0.517, 0.730)**. The interval is a 95% confidence interval. Across the whole internal holdout, estimating missing tests from auxiliary data gave a C-index of **0.645  (0.617, 0.672)**.
 
-A larger unitless score $S$ predicts earlier death in a comparable pair. The clock expresses its rank in [reference years](years.md). At each age $a$, $F$ gives the fraction with lower scores. Each age has equal weight, with an upward projection from 80 onward.
+A larger unitless score $S$ predicts earlier death in a comparable pair. The clock expresses its rank in [reference years](years.md). At each survey age $a$, $\widehat{F}$ estimates the fraction with lower scores. We use each survey respondent’s age to simulate 1,024 profiles when tests are missing. Each age has equal weight, with an upward projection from 80 onward. Your own age never enters the calculation.
 
 ```math
 \begin{aligned}
 S_{\mathrm{women}} = &\; g_{1}(\mathrm{Waist}) + g_{2}(\mathrm{PEF}) + g_{3}(\mathrm{FPG}) \\
 &+ g_{4}(\mathrm{RDW}) + g_{5}(\mathrm{UACR}) + g_{6}(\mathrm{Alb}) \\
 &+ g_{7}(\mathrm{CAL}) + g_{8}(\mathrm{Waist/Thigh}) \\
-\mathrm{LWC}_{\mathrm{women}} = &\; 18 + \int_{18}^{\infty} F_{\mathrm{women},a}\!\left(S_{\mathrm{women}}\right)\,\mathrm{d}a
+\mathrm{LWC}_{\mathrm{women}} = &\; 18 + \int_{18}^{\infty} \widehat{F}_{\mathrm{women},a}\!\left(S_{\mathrm{women}}\right)\,\mathrm{d}a
 \end{aligned}
 ```
 
-[Download the offline curve explorer](https://github.com/nopara73/LongevityWorldClock/releases/download/v2026-12-21.1/Longevity-World-Clock.html) · [Full-precision functions](../results/formula-primary-women.json) · [Years table](../results/years-women.json) · [Measurement protocols](measurements.md)
+[Download the offline curve explorer](https://github.com/nopara73/LongevityWorldClock/releases/download/v2026-12-21.2/Longevity-World-Clock.html) · [Full-precision functions](../results/formula-primary-women.json) · [Years table](../results/years-women.json) · [Measurement protocols](measurements.md)
 
 ## Worked example
 
-Use Python 3.12 at the repository root. This fictional profile scores **−0.0008756** and reads **29.5 reference years**. Supply every field in the listed units. The scorer refuses unknown keys and unsupported term values.
+Use Python 3.12 at the repository root. This fictional profile scores **−0.0008756** and reads **30.5 reference years**. Supply every field in the listed units. The scorer refuses unknown keys and unsupported term values.
 
 ```sh
 python -m lwc.score --sex women --fields
