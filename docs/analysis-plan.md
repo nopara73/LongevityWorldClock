@@ -24,7 +24,7 @@ This is an internal redevelopment on previously explored US surveys. These decis
 
 Fit the correlation model, scaling, knots, groups, estimates of missing measurements, component weights, sparse selection and survival coefficients in training participants. Use no age or outcome at reconstruction time. Factor analysis uses age trends during learning. Scores must be computable from the specified measurements and sex alone.
 
-Fit smooth, regularized additive mortality functions. Allow diminishing returns and sign changes in the measured range. Test a linear comparator using the same inputs. Check the tails and the effect of estimating missing measurements. Reject unsupported values in the public calculator. Do not manufacture U shapes for every blood test.
+Fit smooth, regularized additive mortality functions. Allow diminishing returns and sign changes in the measured range. Test a linear comparator using the same inputs. Check the tails and the effect of estimating missing measurements. The original plan rejected values outside the training range in the public calculator. A [subsequent change](model-decisions.md#measurements-beyond-the-training-sample) flags these values and uses the research equation. Do not manufacture U shapes for every blood test.
 
 Use cross-validation inside the development partition to guide model choice, conditional on the discovery screen. Choose a small panel targeting at least 95% of the estimated improvement in concordance from 0.50 to the full model. Report the complete search path and distinguish heuristic search from a proven minimum. The target is a design choice. The tuning estimates are optimistic because the discovery screen uses the development partition.
 

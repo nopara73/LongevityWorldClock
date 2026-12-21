@@ -37,7 +37,9 @@ We use **all** MFA directions to shape the coefficient penalty. The penalization
 
 Fit a natural cubic spline on standardized transformed values. Default knots are the weighted 5th, 25th, 50th, 75th and 95th percentiles. Expand tight extremes to the 1st and 99th percentiles if needed. Skip interior knots within 0.15 standardized units of the previous or upper knot. Use a midpoint when no interior knot remains. The interior knot closest to zero is the reference, fixed to zero. This only sets the origin.
 
-The outer derivative in the direction away from the data must be nonnegative. Continue from boundary $b$ with its height plus $a_b\tanh|z-b|$, where $a_b\geq0$. This preserves slope and second derivative at the join. It permits a plateau or increasing contribution in either tail. It prevents a lower score for ever more extreme tail values. Inside the central range reversals are possible. The public function refuses values beyond the training minimum or maximum for that term.
+The outer derivative in the direction away from the data must be nonnegative. Continue from boundary $b$ with its height plus $a_b\tanh|z-b|$, where $a_b\geq0$. This preserves slope and second derivative at the join. It permits a plateau or increasing contribution in either tail. It prevents a lower score for ever more extreme tail values. Inside the central range reversals are possible.
+
+The minimum and maximum in the training sample describe where observations exist. For a valid measurement or derived ratio outside that interval, the public scorer uses the same bounded continuation as the research code and flags the extrapolation. It neither changes the supplied measurements nor fills an absent test. The term can add at most $a_b$ beyond the boundary height. A calculation beyond the observed range comes with no evidence of accuracy at that value.
 
 This safeguard also limits what the clock can learn. A dip entirely below the first knot or above the last one cannot be located by changing the smoothing penalty. A flat tail means the formula stops distinguishing those values. It leaves their actual risks unresolved.
 

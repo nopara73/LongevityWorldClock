@@ -131,7 +131,8 @@ def spec(info, study, side):
         f"Use Python 3.12 at the repository root. This fictional profile scores "
         f"**{signed(d['demo']['score'], 7)}** and reads **{d['demo']['years']:.1f} reference years**. "
         "Supply every field in the listed units. "
-        "The scorer refuses unknown keys and unsupported term values.",
+        "The scorer rejects missing, invalid or extra fields. It lists values beyond the "
+        "training range under `extrapolated`, including ratios calculated from your inputs.",
         f"```sh\npython -m lwc.score --sex {side} --fields\n"
         f"python -m lwc.score --sex {side} --input examples/{side}.json\n```",
     ]
@@ -197,7 +198,8 @@ def spec(info, study, side):
             "Outside the first or last knot $b$, use the boundary height and the "
             "corresponding nonnegative outward slope $a_b$.",
             r"```math" + "\n" + r"h(z)=h(b)+a_b\tanh\!\left(\lvert z-b\rvert\right)" + "\n```",
-            "Stop outside the training range. Values below are rounded for inspection. "
+            "The same bounded curve continues beyond the training range. Its accuracy there "
+            "is unknown. Values below are rounded for inspection. "
             "Use the linked JSON for calculation. Each interval stores four polynomial "
             "coefficients in descending powers of distance from the left knot in $z$. "
             "The sum has no additional intercept.",
@@ -229,8 +231,8 @@ def performance(study):
         "people for every budget within sex, estimating absent measurements. The final columns "
         "restrict each panel to people with all its terms measured. Changes in population make "
         "the last column unsuitable for choosing a winner. A dash means no comparable pairs.",
-        "These are study estimates. The research calculations also evaluate bounded curves "
-        "on rare readings beyond training support. The public scorer refuses such inputs. "
+        "Both the research code and the calculator use the same bounded curves beyond the "
+        "training range. The calculator flags extrapolations. "
         "The supported column counts measured cases inside all training ranges.",
     ]
     for side in SIDES:

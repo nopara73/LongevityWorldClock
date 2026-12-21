@@ -31,3 +31,9 @@ All 23 primary terms in [v2026-12-21.2](https://github.com/nopara73/LongevityWor
 We replaced the single setting on the selected input lists with [per-term validation](model.md). We fixed the selection procedure before testing the revised formulas against the previous release. The old formulas, budget search and reference scales are reproducible alongside the revised results. The age scale uses exactly the same method with newly fitted scores. The comparison with the old equations reuses known survey data and should be read as exploratory.
 
 The [curve checks](curves.md) include synthetic examples with known risk functions. These tests came after fitting. They measure what the procedure can recover under stated assumptions. They cannot validate any particular change of direction in human data.
+
+## Measurements beyond the training sample
+
+In [v2026-12-21.7](https://github.com/nopara73/LongevityWorldClock/releases/tag/v2026-12-21.7) the public scorers stopped at each term’s smallest and largest training values. The research analysis already evaluated the fitted bounded tails beyond those limits. A synthetic example with a 50 cm waist and 90 cm thigh exposed the discrepancy. Both waist and waist divided by thigh fell below the female training ranges.
+
+The calculator now shows a result with an extrapolation flag for each affected term. A dashed line shows the extension. It uses the actual input, including in every ratio. Earlier versions had no result to compare for such a profile. The coefficients, age conversion, original in-range counts and study outcomes are unchanged. Bounds on measurement scales still apply. A gross unit check also rejects lengths over ten metres. None of these checks establishes clinical plausibility or accuracy outside the sample.

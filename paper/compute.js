@@ -21,14 +21,22 @@ function atZ(t, z) {
   const [a, b, c, d] = t.pieces[j];
   return ((a * dx + b) * dx + c) * dx + d;
 }
-function evaluateTerm(t, readings) {
+function invalidReading(value, limits) {
+  const [lo, inclusive, hi] = limits;
+  if (!Number.isFinite(value)) return "Enter a number";
+  if (lo !== null && (value < lo || (value === lo && !inclusive))) {
+    if (lo < 0 && hi !== null) return "Use "+lo+" to "+hi;
+    return (inclusive ? "Use at least " : "Use more than ")+lo;
+  }
+  if (hi !== null && value > hi) return "Check units · maximum "+hi;
+  return null;
+}
+function evaluateTerm(t, readings, limits) {
   const [x, y] = t.fields.map(k => readings[k]);
   for (const key of t.fields) {
     const v = readings[key];
     if (v === null || v === undefined) return {error: "missing"};
-    if (!Number.isFinite(v)) return {error: "invalid"};
-    if (key === "sri" ? v < -100 || v > 100 : key === "attachment" ? v < 0 : v <= 0)
-      return {error: "invalid"};
+    if (invalidReading(v, limits[key])) return {error: "invalid"};
   }
   let v;
   switch (t.op) {
@@ -38,12 +46,13 @@ function evaluateTerm(t, readings) {
     case "scaled": v = x / Math.sqrt(y); break;
     default: throw new Error("Unrecognized calculation");
   }
-  if (!Number.isFinite(v) || v < t.support[0] || v > t.support[1])
-    return {error: "range", value: v};
+  if (!Number.isFinite(v) || (t.log && v <= 0)) return {error: "undefined"};
   const z = onScale(t, v);
-  return {value: v, z: z, effect: atZ(t, z)};
+  if (!Number.isFinite(z)) return {error: "undefined"};
+  // Survey extrema describe evidence. The bounded curve in atZ extends past them.
+  return {value: v, z, effect: atZ(t, z), outside: v < t.support[0] || v > t.support[1]};
 }
-// Identical to lwc.years.Scale. Only the score is extended, never an assay.
+// Identical to lwc.years.Scale. The age projection is separate from measurement support.
 function referenceYears(scale, score) {
   if (!Number.isFinite(score)) throw new Error("A finite score is required");
   const {first_tick: first, ticks_per_score: resolution, years, slope} = scale;
@@ -57,11 +66,16 @@ function referenceYears(scale, score) {
 function evaluate(model, readings) {
   if (Object.keys(readings).some(k => !Object.hasOwn(model.fields, k)))
     throw new Error("Unrecognized field");
-  const terms = model.terms.map(t => evaluateTerm(t, readings));
+  const terms = model.terms.map(t => evaluateTerm(t, readings, model.limits));
+  const extrapolated = terms.flatMap((r,i) => r.outside ?
+    [{metric:model.terms[i].metric,value:r.value,support:model.terms[i].support}] : []);
   const score = terms.some(r => r.error) ? null : terms.reduce((a,r) => a + r.effect, 0);
-  if (score === null) return {terms, score, years:null, previousYears:null};
+  if (score === null) return {terms, score, extrapolated, years:null, previousYears:null};
+  const years = referenceYears(model.scale, score);
+  // The historical calculator rejected profiles outside the training sample.
+  if (extrapolated.length) return {terms, score, extrapolated, years, previousYears:null};
   // The two releases share input transforms, but have separate reference scales.
   const previousScore = terms.reduce((a,r,i) => a + atZ(model.terms[i].previous, r.z), 0);
-  return {terms, score, years:referenceYears(model.scale, score),
+  return {terms, score, extrapolated, years,
           previousYears:referenceYears(model.previous_scale, previousScore)};
 }

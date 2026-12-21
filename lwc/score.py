@@ -7,6 +7,7 @@ import argparse
 import bisect
 import json
 import math
+import warnings
 from pathlib import Path
 
 from .inputs import FIELDS, bill, compute
@@ -27,13 +28,31 @@ def formula(sex, family="primary"):
     return model
 
 
+def input_limits(key):
+    """Mathematical domain and gross unit checks, independent of training extrema.
+
+    The tuple gives a lower bound, whether it is inclusive, and an inclusive upper bound.
+    The ten-metre tape check catches unit errors. It is not a reference range.
+    """
+    if key == "sri":
+        return -100, True, 100
+    if key.startswith(("hear", "ac_")):
+        return None, True, None
+    if key == "a1c":
+        return 0, False, 100
+    if FIELDS[key][1] == "cm":
+        return 0, False, 1000
+    return 0, key == "attachment", None
+
+
 def contribution(term, value):
-    """Evaluate the learned, centered piecewise function. Extrapolation is not offered."""
-    lo, hi = term["support"]
-    if not math.isfinite(value) or not lo <= value <= hi:
-        raise ValueError(f"Metric {term['metric']} is outside the observed range [{lo:g}, {hi:g}]")
+    """Use the same bounded continuation as the research fit, even beyond support."""
+    if not math.isfinite(value) or (term["log"] and value <= 0):
+        raise ValueError(f"Invalid value for metric {term['metric']}")
     v = math.log(value) if term["log"] else value
     z = (v - term["center"]) / term["scale"]
+    if not math.isfinite(z):
+        raise ValueError(f"Cannot standardize metric {term['metric']}")
     t = term["knots"]
     if z < t[0] or z > t[-1]:
         side = 0 if z < t[0] else -1
@@ -47,6 +66,7 @@ def contribution(term, value):
 
 
 def evaluate(model, values):
+    """Return the score, all contributions and any training ranges exceeded."""
     if not isinstance(values, dict) or set(values) != set(model["fields"]):
         raise ValueError(
             "Supply exactly these measurements in the documented units: "
@@ -55,12 +75,10 @@ def evaluate(model, values):
     for key, x in values.items():
         if type(x) not in (int, float) or not math.isfinite(x):
             raise ValueError(f"Expected a finite number for {key}")
-        if key.startswith(("hear", "ac_")):
-            continue
-        if key == "sri":
-            if not -100 <= x <= 100:
-                raise ValueError("SRI must be between -100 and 100")
-        elif not (x >= 0 if key == "attachment" else x > 0):
+        low, inclusive, high = input_limits(key)
+        if (low is not None and (x < low or (x == low and not inclusive))) or (
+            high is not None and x > high
+        ):
             raise ValueError(f"Invalid measurement for {key}")
     if "fev1" in values and any(values["fev1"] > values.get(k, math.inf) for k in ("fev6", "fvc")):
         raise ValueError("FEV1 exceeds the supplied expiratory volume")
@@ -69,15 +87,27 @@ def evaluate(model, values):
     if "sbp" in values and values["sbp"] <= values.get("dbp", 0):
         raise ValueError("Inconsistent blood pressures")
     effects = {}
+    extrapolated = []
     for term in model["terms"]:
         k = term["metric"]
         value = compute(k, values, model["sex"])
         effects[k] = contribution(term, value)
-    return {"score": math.fsum(effects.values()), "contributions": effects}
+        lo, hi = term["support"]
+        if not lo <= value <= hi:
+            extrapolated.append({"metric": k, "value": value, "support": [lo, hi]})
+    return {
+        "score": math.fsum(effects.values()),
+        "contributions": effects,
+        "extrapolated": extrapolated,
+    }
 
 
 def score(sex, values, family="primary"):
-    return evaluate(formula(sex, family), values)["score"]
+    result = evaluate(formula(sex, family), values)
+    if result["extrapolated"]:
+        ids = ", ".join(str(e["metric"]) for e in result["extrapolated"])
+        warnings.warn(f"Extrapolated beyond training data for metric(s) {ids}", stacklevel=2)
+    return result["score"]
 
 
 def biological_age(sex, values):

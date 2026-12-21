@@ -11,6 +11,8 @@ python -m lwc.score --sex women --input examples/women.json
 
 Inspect the [men’s](men.md) or [women’s](women.md) curves, [protocols](measurements.md) and [results at each measurement budget](performance.md). The optional `--family common` accepts `examples/common-men.json` or `examples/common-women.json` and returns a rank only. Formula versions are pinned by the release tag.
 
+The JSON result includes `extrapolated`. Each entry identifies the term, its actual value and the two training endpoints. An empty array means every term was inside its individual training range. It cannot establish that anyone had that combination of values. The scalar Python functions `score` and `biological_age` issue a warning when the array would be nonempty.
+
 ## Rebuild from the public sources
 
 Allow several GB of free space, a 64-bit Python environment and access to the [276 source files](../evidence/files.json). The default two processes trade speed for memory. Use `--workers 1` on a smaller machine. Python 3.12.13 on Windows x64 was used for the original fit. Install the pinned dependencies inside a fresh virtual environment.

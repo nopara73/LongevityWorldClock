@@ -275,6 +275,25 @@ def test_public_html_against_python(artifacts, study):
         probes.extend((side, v) for v in (-100, -0.22, 0.85, 1.0, 1.2, 2.5, 10))
         example = d["example"]
         profiles = [example, {}, *[{**example, k: 0} for k in example]]
+        profiles += [
+            {**example, "waist": 1e6},
+            {**example, "urine_albumin": 0.01, "urine_creatinine": 200},
+            {**example, "urine_albumin": 3500, "urine_creatinine": 1},
+        ]
+        if side == "women":
+            profiles += [
+                {**example, "waist": 50, "thigh": 90},
+                {**example, "waist": 50, "thigh": 32},
+                {**example, "waist": 78, "thigh": 90},
+                {**example, "thigh": 1e-310},
+            ]
+        else:
+            profiles += [
+                {**example, "grip": 111},
+                {**example, "mass": 35},
+                {**example, "mass": 500},
+                {**example, "a1c": 101},
+            ]
         # Check each required measurement, including the denominator of a ratio.
         for missing in example:
             profiles.append({k: v for k, v in example.items() if k != missing})
@@ -284,11 +303,21 @@ def test_public_html_against_python(artifacts, study):
         for t in d["formula"]["terms"]:
             k = t["metric"]
             left, right = t["support"]
-            for x in [left, right, left - 1, right + 1]:
-                term = next(v for v in data[side]["terms"] if v["metric"] == k)
-                a = term["fields"][0]
-                if len(term["fields"]) == 1:
-                    profiles.append({**example, a: x})
+            term = next(v for v in data[side]["terms"] if v["metric"] == k)
+            # Every current term is proportional to its first field at fixed denominators.
+            a = term["fields"][0]
+            factor = example[a] / compute(k, example, d["formula"]["sex"])
+            lower = left * 0.85 if left > 0 else left - 1
+            for x in [left, right, lower, right * 1.15]:
+                profiles.append({**example, a: x * factor})
+            for x in (lower, right * 1.15):
+                candidate = {**example, a: x * factor}
+                if (a == "attachment" and x < 0) or (a == "sri" and x > 100):
+                    with pytest.raises(ValueError):
+                        evaluate(d["formula"], candidate)
+                    continue
+                flags = evaluate(d["formula"], candidate)["extrapolated"]
+                assert k in [r["metric"] for r in flags]
         for row in profiles:
             cases.append([side, row])
             try:
@@ -312,8 +341,14 @@ def test_public_html_against_python(artifacts, study):
             assert x["years"] is None
             assert x["previousYears"] is None
         else:
-            previous = evaluate(study[side]["baseline"], profile)
-            assert x["previousYears"] == pytest.approx(earlier[side](previous["score"]), abs=1e-10)
+            assert x["extrapolated"] == y["extrapolated"]
+            if y["extrapolated"]:
+                assert x["previousYears"] is None
+            else:
+                previous = evaluate(study[side]["baseline"], profile)
+                assert x["previousYears"] == pytest.approx(
+                    earlier[side](previous["score"]), abs=1e-10
+                )
             assert x["score"] == pytest.approx(y["score"], abs=2e-13)
             assert x["years"] == pytest.approx(study[side]["scale"](y["score"]), abs=1e-10)
             np.testing.assert_allclose(

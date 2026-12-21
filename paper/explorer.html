@@ -70,6 +70,14 @@ main{display:grid;grid-template-columns:minmax(330px, .88fr) minmax(0,1.42fr);al
 #evidence{font-size:13px;color:var(--ink);background:var(--wash);padding:13px 23px}
 .warning{color:var(--warm);font-size:13px;background:var(--pale);padding:11px 22px}
 .warning button{text-decoration:underline;text-align:left;line-height:1.5}
+#beyond{background:#fff7ea;color:#7c410e;border-bottom:1px solid #efe1ca}
+#beyond button{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 10px;width:100%;text-decoration:none;padding:4px 0}
+#beyond button span:first-child{text-decoration:underline;text-underline-offset:3px}
+#beyond button span:last-child{font-size:12px}
+#mode[data-outside=true]{background:#fff0d0;border-color:transparent;color:#69370d;font-weight:600}
+.compare label:has(:disabled){display:none}
+.keys .extension{height:0;width:20px;border:0;border-top:2px dashed var(--warm);border-radius:0}
+.keys span[hidden]{display:none}
 .plot,.ledger{padding:20px 23px}
 .plottop{margin:3px 0 0}
 #select{max-width:100%;background:white;border:0;border-bottom:1px solid #c4d4ce;font-family:Georgia,serif;font-size:clamp(18px,2.6vw,24px);padding:4px 5px 5px 0}
@@ -178,14 +186,15 @@ main{display:grid;grid-template-columns:minmax(330px, .88fr) minmax(0,1.42fr);al
 <div class="caption"><span id="status"></span><a href="@@BASE@@/blob/@@VERSION@@/docs/years.md" target="_blank" rel="noopener">How it works ↗</a></div>
 </div>
 <p id="evidence"></p>
-<div id="bad" class="warning" hidden></div>
+<div id="bad" class="warning" role="alert" hidden></div>
+<div id="beyond" class="warning" role="status" hidden></div>
 <div class="plot" id="plot">
 <div class="compare"><p class="eyebrow">Fitted contribution</p>
 <label><input id="compare" type="checkbox"><i aria-hidden="true"></i><span id="previous">Previous curve</span></label></div>
 <div class="plottop"><select id="select" aria-label="View a fitted curve"></select></div>
 <div class="measure"><div id="reading"></div><div><span id="oldEffect"></span><span id="effect"></span></div></div>
 <svg id="graph" role="img" aria-label="Contribution by measurement value"></svg>
-<div class="keys"><span><i class="solid"></i>Current value</span><span><i></i>Spline knots</span><span><i class="tail"></i>Outer ranges</span><span id="scale"></span>
+<div class="keys"><span><i class="solid"></i><span id="pointLabel">Current value</span></span><span><i></i>Spline knots</span><span><i class="tail"></i>Outer ranges</span><span id="extension" hidden><i class="extension"></i>Extrapolated</span><span id="scale"></span>
 <label title="Show the full observed range of this measurement"><input id="fullRange" type="checkbox" aria-controls="graph">Full range</label></div>
 <p class="hint" id="detail"></p>
 </div>
@@ -293,19 +302,32 @@ function refresh() {
   const v = readings();
   current = evaluate(model, v);
   const present = Object.values(v).filter(Number.isFinite).length;
-  el("mode").textContent = modified ? "Edited profile" : "Fictional example";
+  const outside = current.extrapolated.length > 0;
+  el("mode").dataset.outside = outside;
+  el("mode").textContent = outside ? "Extrapolated" : modified ? "Edited profile" : "Fictional example";
+  el("compare").disabled = outside;
   const ageText = current.years === null ? "—" : current.years.toFixed(1);
   el("ageValue").textContent = ageText;
   el("yearsUnit").hidden = current.years === null;
   el("total").textContent = current.score === null ? "—" : sign(current.score, 5);
   el("count").textContent = present+" / "+Object.keys(v).length+" filled";
-  el("status").textContent = current.score === null ? "Complete every measurement within range."
+  el("status").textContent = current.score === null ? "Complete all fields with valid measurements."
     : Number(ageText) >= 80 ? "Projected beyond 79 · No upper limit"
     : Number(ageText) === 18 ? "18 is the floor · Lower scores break ties"
     : "Starts at 18 · Ages 80+ are projected";
-  const bad = el("bad");
+  const bad = el("bad"), beyond = el("beyond");
   bad.replaceChildren();
-  for (const input of Object.values(refs)) input.removeAttribute("aria-invalid");
+  beyond.replaceChildren();
+  for (const [k,input] of Object.entries(refs)) {
+    input.removeAttribute("aria-invalid");
+    const reason=v[k]===null ? null : invalidReading(v[k],model.limits[k]);
+    if (!reason) continue;
+    input.setAttribute("aria-invalid","true");
+    const btn=node("button",model.fields[k][0]+" · "+reason);
+    btn.type="button";
+    btn.addEventListener("click",()=>input.focus());
+    bad.append(btn,node("br",null));
+  }
   const max = Math.max(.0001,...current.terms.map(r=>Math.abs(r.effect??0)));
   current.terms.forEach((r,i)=>{
     const {b,num,fill} = bars[i];
@@ -317,16 +339,26 @@ function refresh() {
     fill.style.left = (r.effect<0 ? 50-length : 50)+"%";
     fill.style.width = length+"%";
     fill.className = r.effect < 0 ? "negative" : "";
-    if (r.error && r.error!=="missing") {
-      for (const k of t.fields) refs[k].setAttribute("aria-invalid","true");
-      const btn=node("button",t.name+" · "+t.support.map(v=>nfmt(v,6)).join(" to ")+" "+t.unit);
+    if (r.error==="undefined") {
+      const btn=node("button",t.name+" · Check the values and units");
       btn.type="button";
       btn.addEventListener("click",()=>{refs[t.fields[0]].focus();mark(i);});
       bad.append(btn,node("br",null));
     }
+    if (r.outside) {
+      const btn=node("button",null);
+      btn.type="button";
+      const unit=t.unit==="ratio" ? "" : " "+t.unit;
+      btn.append(node("span",t.name+" · "+nfmt(r.value,5)+unit),
+                 node("span","Observed "+t.support.map(v=>nfmt(v,5)).join("–")+unit));
+      btn.addEventListener("click",()=>{mark(i);el("select").focus({preventScroll:true});});
+      beyond.append(btn);
+    }
   });
   bad.hidden = bad.childElementCount===0;
-  if (!bad.hidden) bad.prepend(node("strong","Check these ranges"),node("br",null));
+  if (!bad.hidden) bad.prepend(node("strong","Check these inputs"),node("br",null));
+  beyond.hidden = !outside;
+  if (outside) beyond.prepend(node("strong","Outside the training data · Check units"));
   draw();
 }
 function tailOf(t,r) {
@@ -342,12 +374,13 @@ function draw() {
   const t=model.terms[idx], r=current.terms[idx];
   for (const [k,input] of Object.entries(refs)) input.parentElement.classList.toggle("on",t.fields.includes(k));
   bars.forEach(({b},i)=>b.setAttribute("aria-pressed",i===idx));
+  const unit=t.unit==="ratio" ? "" : " "+t.unit;
   el("reading").textContent = r.error ? (r.error==="missing" ? "Reading needed" : "Check this reading") :
-                             nfmt(r.value,5)+" "+t.unit;
+                             nfmt(r.value,5)+unit;
   el("effect").textContent = r.error ? "—" : sign(r.effect,5);
-  el("oldEffect").textContent = !r.error && el("compare").checked ?
+  el("oldEffect").textContent = !r.error && el("compare").checked && !el("compare").disabled ?
     sign(atZ(t.previous,r.z),5)+" → " : "";
-  el("scale").textContent = (t.log ? "Log" : "Linear")+" scale · "+t.unit;
+  el("scale").textContent = (t.log ? "Log" : "Linear")+" scale"+(unit ? " ·"+unit : "");
   const notes={ratio:"Divide "+model.fields[t.fields[0]][0].toLowerCase()+" by "+
                        (t.fields.length===2 ? model.fields[t.fields[1]][0].toLowerCase() : "")+". ",
                scaled:"Divide waist in cm by the square root of weight in kg. ",
@@ -356,7 +389,11 @@ function draw() {
   const tail=tailOf(t,r), detail=el("detail");
   detail.dataset.tail=!!tail;
   let note="The zero point is a reference. No part of this curve establishes a safe range.";
-  if (tail) {
+  if (r.outside) {
+    const flat=t.outward[tail==="low"?0:1]===0;
+    note=(flat ? "The fitted curve stays flat here. " : "The fitted curve extends beyond the data. ")+
+         "Accuracy at this value is unknown.";
+  } else if (tail) {
     const flat=t.outward[tail==="low"?0:1]===0;
     const count=t.tail_counts[tail];
     const people=t.contributors[tail].toLocaleString("en-US");
@@ -366,7 +403,7 @@ function draw() {
       "Nobody in this range had a matched comparison with the middle.";
     note=(flat ? "The score is flat here. " : "")+"Internal holdout · "+evidence+" A low score does not establish safety.";
   }
-  detail.textContent=notes[t.op]+"Observed range "+t.support.map(v=>nfmt(v,6)).join(" to ")+" "+t.unit+". "+note;
+  detail.textContent=notes[t.op]+"Observed range "+t.support.map(v=>nfmt(v,5)).join(" to ")+unit+". "+note;
   plot(t,r);
 }
 function drawRuler(years,earlier) {
@@ -417,11 +454,20 @@ function plot(t,r){
   const knots=t.knots;
   const full=el("fullRange").checked;
   const [start,end]=t.support.map(x=>onScale(t,x));
-  const lo=full?start:Math.max(start,Math.min(knots[0]-1.2,(r.z??Infinity)-.24));
-  const hi=full?end:Math.min(end,Math.max(knots.at(-1)+1.2,(r.z??-Infinity)+.24));
-  const p=Array.from({length:241},(_,i)=>lo+i*(hi-lo)/240).map(z=>[z,atZ(t,z)]);
-  const previous=el("compare").checked?p.map(([z])=>[z,atZ(t.previous,z)]):[];
-  const domain=[0,...p.map(([,v])=>v),...previous.map(([,v])=>v)];
+  // Preserve the shape of the measured region when the typed value is far away.
+  const shown=r.error ? null : Math.min(end+4,Math.max(start-4,r.z));
+  const clipped=!r.error && shown!==r.z;
+  el("pointLabel").textContent=clipped?"Value off scale":"Current value";
+  el("extension").hidden=!r.outside;
+  const lo=shown!==null && shown<start ? shown :
+           full?start:Math.max(start,Math.min(knots[0]-1.2,(shown??Infinity)-.24));
+  const hi=shown!==null && shown>end ? shown :
+           full?end:Math.min(end,Math.max(knots.at(-1)+1.2,(shown??-Infinity)+.24));
+  const curve=(a,b,n)=>Array.from({length:n+1},(_,i)=>a+i*(b-a)/n).map(z=>[z,atZ(t,z)]);
+  const p=curve(Math.max(start,lo),Math.min(end,hi),240);
+  const ext=lo<start ? curve(lo,start,60) : hi>end ? curve(end,hi,60) : [];
+  const previous=el("compare").checked && !el("compare").disabled ?p.map(([z])=>[z,atZ(t.previous,z)]):[];
+  const domain=[0,...p.map(([,v])=>v),...ext.map(([,v])=>v),...previous.map(([,v])=>v)];
   const low=Math.min(...domain), high=Math.max(...domain);
   const X=z=>left+(z-lo)/(hi-lo)*(right-left);
   const Y=v=>bottom-(v-low)/Math.max(high-low,1e-9)*(bottom-top);
@@ -445,10 +491,21 @@ function plot(t,r){
   line(left,Y(0),right,Y(0),mid,"3 3");
   const path=data=>data.map(([z,v],i)=>(i?"L":"M")+X(z).toFixed(3)+" "+Y(v).toFixed(3)).join(" ");
   add("path",{d:path(p),fill:"none",stroke:color,"stroke-width":2.8,"stroke-linecap":"round"});
+  if(ext.length){
+    const boundary=lo<start?start:end;
+    line(X(boundary),top,X(boundary),bottom,"var(--warm)","2 4");
+    add("path",{d:path(ext),fill:"none",stroke:"var(--warm)","stroke-width":2.6,"stroke-dasharray":"6 4"});
+  }
   if(previous.length) add("path",{d:path(previous),fill:"none",stroke:"#667780","stroke-width":1.9,"stroke-dasharray":"5 4"});
   knots.forEach((z,i)=>add("circle",{cx:X(z),cy:Y(t.heights[i]),r:3.5,fill:"white",stroke:color,"stroke-width":1.5}));
   if(!r.error){
-    const x=X(r.z),y=Y(r.effect);
+    const x=X(shown),y=Y(atZ(t,shown));
+    if (clipped) {
+      const dx=r.z>shown ? 7 : -7;
+      add("path",{d:"M"+(x-dx)+" "+(y-5)+" L"+x+" "+y+" L"+(x-dx)+" "+(y+5),
+        fill:"none",stroke:"var(--warm)","stroke-width":2.8});
+      return;
+    }
     line(x,top,x,bottom,color,"4 3");
     add("circle",{cx:x,cy:y,r:10,fill:color,opacity:.18});
     add("circle",{cx:x,cy:y,r:5.6,fill:color,stroke:"white","stroke-width":1.5});

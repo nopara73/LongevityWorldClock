@@ -586,8 +586,8 @@ def direct(doc, s):
     y = doc.note(
         y + 14,
         "The common-test score was trained separately with only complete records and a "
-        "smaller set of candidate tests. It requires all its inputs within range. The 90% panels "
-        "include one man and three women just outside training support in the research evaluation.",
+        "smaller set of candidate tests. The 90% panels include one man and three women "
+        "outside the training ranges. The calculator flags such extrapolations.",
     )
     y = doc.heading(y + 12, "What eight readings buy")
     y = doc.para(
@@ -1252,7 +1252,7 @@ def parameters(doc, s, side):
     y = doc.para(
         y + 18,
         "For z beyond a boundary b, add a × tanh(|z − b|) to the boundary value, using "
-        "the left or right a as appropriate. Values outside the observed training range are refused. "
+        "the left or right a. This bounded rule also applies beyond the training range, where accuracy is unknown. "
         "There is no additional intercept.",
         font=S,
         size=9.0,

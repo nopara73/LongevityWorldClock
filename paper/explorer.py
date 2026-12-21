@@ -5,6 +5,7 @@ from dataclasses import asdict
 from pathlib import Path
 
 from lwc.inputs import DIRECT, FIELDS, ingredients
+from lwc.score import input_limits
 from lwc.years import Scale
 
 from .metadata import BASE, TOOL, validate
@@ -68,6 +69,7 @@ def payload(study):
             )
         result[side] = dict(
             fields={k: FIELDS[k][:2] for k in f["fields"]},
+            limits={k: input_limits(k) for k in f["fields"]},
             terms=terms,
             example=rec["example"],
             groups=levels,
