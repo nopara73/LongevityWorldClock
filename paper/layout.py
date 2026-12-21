@@ -1,13 +1,17 @@
 """Vector typography and figure primitives. Distances are points from the top left."""
 
 import math
+import re
 from pathlib import Path
+from xml.sax.saxutils import escape
 
 import matplotlib
 from reportlab.lib.colors import HexColor
+from reportlab.lib.styles import ParagraphStyle
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.pdfgen.canvas import Canvas
+from reportlab.platypus import Paragraph
 
 from .metadata import APP, BASE
 
@@ -45,6 +49,7 @@ def fonts():
         (M, "DejaVuSansMono"),
     ]:
         pdfmetrics.registerFont(TTFont(face, str(folder / (file + ".ttf"))))
+    pdfmetrics.registerFontFamily(T, normal=T, bold=TB, italic=TI)
 
 
 def width(txt, font, size):
@@ -165,6 +170,21 @@ class Document:
 
     def note(self, y, s, x=L, w=B):
         return self.para(y, s, x, w, S, 8.65, 12.2, SLATE)
+
+    def abstract(self, y, paragraphs):
+        """Keep inline emphasis when wrapping the shared Markdown paragraphs."""
+        style = ParagraphStyle(
+            "Abstract", fontName=T, fontSize=11.8, leading=14, textColor=HexColor(TEXT)
+        )
+        y -= style.fontSize
+        for paragraph in paragraphs:
+            body = re.sub(r"\*([^*]+)\*", r"<i>\1</i>", escape(paragraph))
+            block = Paragraph(body, style)
+            _, height = block.wrap(B, H - y)
+            y += height
+            block.drawOn(self.c, L, H - y)
+            y += 4
+        return y
 
     def heading(self, y, s, x=L):
         self.text(x, y, s, SB, 11.55, INK)

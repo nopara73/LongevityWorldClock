@@ -82,11 +82,13 @@ def test_readme_contract(study):
         "Status: Seeking Feedback · [Download Paper (PDF, v2026-12-20.3)]("
         "https://github.com/nopara73/LongevityWorldClock/releases/download/v2026-12-20.3/Longevity-World-Clock.pdf)"
         " · [Open Calculator](https://nopara73.github.io/LongevityWorldClock/)",
-        text.WHY,
+        "## Abstract",
     ]
-    assert len(blocks) == 9 and len(re.findall(r"[.!?]", text.WHY)) == 1
+    assert 1 <= len(blocks[3:-6]) <= 3
+    assert blocks[3:-6] == list(text.abstract(study))
+    formulas = blocks[-6:-2]
     for i, side in enumerate(SIDES):
-        h, eq = blocks[3 + 2 * i : 5 + 2 * i]
+        h, eq = formulas[2 * i : 2 * i + 2]
         f = study[side]["formula"]
         assert h.startswith("## [" + side.title()) and f"({f'docs/{side}.md'})" in h
         assert f"{len(f['fields'])} inputs" in h
@@ -411,19 +413,34 @@ def test_curve_comparison_in_all_outputs(artifacts, study):
                     assert value in article and value in guide
 
 
-def test_abstract_and_freeze_agree(artifacts, study):
-    cover = PdfReader(artifacts / metadata.PDF).pages[0].extract_text()
-    cover = " ".join(cover.split())
-    assert f"{study.screen['raw']:,} candidate entries" in cover
+def test_paper_and_readme_share_abstract(artifacts, study):
+    readme = text.readme(INFO, study)
+    abstract = readme.split("## Abstract\n\n")[1].split("\n\n## ")[0]
+    assert f"{study.screen['raw']:,} candidate entries" in abstract
+    italics = []
+
+    def collect_italics(content, cm, tm, font, size):
+        if font and "Italic" in font["/BaseFont"]:
+            italics.append(content)
+
+    cover = PdfReader(artifacts / metadata.PDF).pages[0].extract_text(visitor_text=collect_italics)
+    printed = cover.split("ABSTRACT")[1].split("FIGURE 1")[0]
+    assert printed.split() == abstract.replace("*", "").split()
+    assert " ".join(italics).split() == " ".join(re.findall(r"\*([^*]+)\*", abstract)).split()
+
+
+def test_holdout_tables_and_freeze_agree(artifacts, study):
+    pdf = PdfReader(artifacts / metadata.PDF)
+    results = pdf.pages[6].extract_text()
+    direct = pdf.pages[7].extract_text()
     for side in SIDES:
         a = study[side]["audit"]
         main = a["all"]
-        assert f"{main['estimates']['small']['c']:.3f}" in cover
-        assert f"{main['retained']['fraction']:.0%}" in cover
+        assert f"{main['estimates']['small']['c']:.3f}" in results
+        assert f"{main['retained']['fraction']:.1%}" in results
+        assert f"{a['verified']['complete']:,} / {main['n']:,}" in direct
     assert study["men"]["audit"]["verified"]["complete"] == 0
-    women = study["women"]["audit"]
-    assert f"{women['verified']['complete']:,} women" in cover
-    assert f"{women['measured']['estimates']['small']['c']:.3f}" in cover
+    assert f"{study['women']['audit']['measured']['estimates']['small']['c']:.3f}" in direct
 
 
 def test_multiple_credit_pages(tmp_path, study):

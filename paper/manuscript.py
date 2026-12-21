@@ -21,6 +21,7 @@ from .layout import (
 from .metadata import APP, BASE, CALCULATOR, PDF, TOOL, download
 from .reference import boundary_checks, correction, recovery, reference_years
 from .study import SIDES, dataset, fixed, interval, signed, term_name
+from .text import abstract
 from .turns import curve_comparison, shape_controls
 
 
@@ -41,32 +42,7 @@ def front(doc, s):
     doc.text(R, 174, info["date"] + "     /     " + info["version"], S, 9, SLATE, "right")
     doc.line(L, 188, R, 188)
     y = doc.kicker(211, "Abstract")
-    m, w = (s[k]["audit"]["all"] for k in SIDES)
-    measured = s["women"]["audit"]["measured"]
-    direct = measured["estimates"]["small"]
-    y = doc.para(
-        y,
-        "We asked how many accessible readings could retain most of a larger panel’s ability "
-        "to predict who dies earlier. We screened 8,900 candidate entries, then developed separate "
-        "nonlinear scores for men and women in US health examination surveys. We compared people "
-        "of the same age in the same survey. Neither equation needs a birthday.",
-    )
-    y = doc.para(
-        y + 5,
-        "In development, 15 readings in men and nine in women reached 95% of the full panel’s "
-        "gain over chance. We later tuned the curves separately. With missing tests estimated, "
-        f"internal concordance was {m['estimates']['small']['c']:.3f} in men and "
-        f"{w['estimates']['small']['c']:.3f} in women, retaining {m['retained']['fraction']:.0%} "
-        f"and {w['retained']['fraction']:.0%} of the gains. We found no clear advantage over "
-        "the earlier fit or linear controls.",
-    )
-    y = doc.para(
-        y + 5,
-        f"No man had every selected reading. In {measured['n']:,} women with complete panels "
-        f"in the internal holdout, concordance was {direct['c']:.3f} (95% CI {direct['lo']:.3f} "
-        f"to {direct['hi']:.3f}). We used survey ages to estimate missing reference tests. "
-        "The scale starts at 18 and projects beyond 79. The year labels need validation.",
-    )
+    y = doc.abstract(y, abstract(s))
     y = doc.kicker(y + 16, "Figure 1   /   Internal holdout concordance by measurement budget")
     y = budget_plot(doc, s, y + 4)
     y = doc.note(
@@ -75,6 +51,8 @@ def front(doc, s):
         "budget choices before individual curve tuning. We revised the method after seeing both holdouts, "
         "so the new comparisons are exploratory (pp. 20–21). Chance is 0.50.",
     )
+    if y > 700:
+        raise ValueError("Abstract and figure exceed the space above the cover links")
     doc.line(L, 700, R, 700)
     doc.text(
         L, 719, "Source code and study files", SB, 9, TEAL, url=doc.source("docs/reproduce.md")

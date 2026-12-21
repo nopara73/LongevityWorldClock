@@ -19,10 +19,30 @@ STEPS = [
     ("Reproduce the held-out comparisons", "reproduce"),
     ("Convert scores to years using age-informed reference distributions", "years"),
 ]
-WHY = (
-    "People of the same age face different mortality risks, and we want to know "
-    "how much of that difference a practical set of measurements can reveal."
-)
+
+
+def abstract(study):
+    """Shared paragraphs for the paper and README."""
+    return (
+        "Siim Land, perhaps the healthiest human being alive, came up with his own set of health "
+        "targets. Bryan Johnson, a longevity influencer, came up with his own. So did Michael "
+        "Lustgarten, the most meticulous self-experimenter. XPRIZE Healthspan put $101 million "
+        "behind yet another set of targets. Dr. Brad Stanfield, Peter Attia, Andrew Huberman, "
+        "the WHO, the American Heart Association, every committee ever assembled to tell us how "
+        "to be healthy—everyone has their own set of targets.",
+        "What are they all trying to measure? Health. And what are biological aging clocks "
+        "supposed to measure? Health. Biological aging clocks are academia’s attempt to put a "
+        "single number on the very thing everyone else is trying to optimize. So why isn’t "
+        "everyone just picking a biological aging clock and trying to beat it? What’s with all "
+        "the individual lab targets, fitness tests and whatnot? There’s a remarkable disconnect "
+        "between academia and practice. The Longevity World Clock aims to close this gap.",
+        "Whereas most biological aging clocks start with the biomarkers available in a particular "
+        "dataset, we approach biological age estimation as a biomarker discovery problem. We set "
+        "out to inventory *all the ways a human being can be measured.* "
+        f"We screen {study.screen['raw']:,} candidate entries and test how well the eligible "
+        "measurements predict all-cause mortality, individually and in combination. Our ultimate "
+        "ambition is to develop a biological aging clock worth optimizing for.",
+    )
 
 
 def letter(side):
@@ -59,7 +79,8 @@ def readme(info, study):
         "# " + FULL,
         f"Status: Seeking Feedback · [Download Paper (PDF, {info['version']})]({download(info, PDF)})"
         f" · [Open Calculator]({CALCULATOR})",
-        WHY,
+        "## Abstract",
+        *abstract(study),
     ]
     for side in SIDES:
         d = study[side]
