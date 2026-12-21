@@ -43,6 +43,15 @@ def readings(frame, x):
         else:
             extra["height"] = d.BMXHT
             extra["urine_creatinine"] = d.URXUCR
+            if "MGXH1T1" in d:
+                trials = d.filter(regex=r"^MGXH[12]T[123]$")
+                valid = trials.where(
+                    d[[k + "E" for k in trials]].set_axis(trials.columns, axis=1).eq(1)
+                )
+                extra["other_grip"] = np.minimum(
+                    valid.filter(regex="^MGXH1").max(axis=1),
+                    valid.filter(regex="^MGXH2").max(axis=1),
+                )
             if "SPXNFEV6" in d:
                 extra["fev6"] = d.SPXNFEV6.where(d.SPXNQFVC.isin(["A", "B"])) / 1000
             for v in [500, 2000, 4000]:
@@ -78,13 +87,20 @@ def agreement(model, x, raw, score):
         values = np.array([compute(k, i, s) for i in data.to_dict(orient="records")])
         if not np.allclose(values, x.loc[have, k], rtol=1.0e-10, atol=1.0e-10):
             raise ValueError(f"Term mismatch for {k}")
-    for loc, row in zip(np.flatnonzero(valid), table[valid].to_dict(orient="records"), strict=True):
-        reconstructed = evaluate(model, row)["score"]
-        errors.append(abs(score[loc] - reconstructed))
+    # Support is a descriptive flag. Every complete participant gets the
+    # same calculation in the public implementation and the research audit.
+    for loc, row in zip(
+        np.flatnonzero(actual), table[actual].to_dict(orient="records"), strict=True
+    ):
+        result = evaluate(model, row)
+        if bool(result["extrapolated"]) == valid[loc]:
+            raise ArithmeticError("Public extrapolation flag differs from study support")
+        errors.append(abs(score[loc] - result["score"]))
     if errors and max(errors) > 1.0e-9:
         raise ArithmeticError(f"Public formula diverges by up to {max(errors):g}")
     return dict(
         complete=int(actual.sum()),
         verified=int(valid.sum()),
+        checked_outside=int((actual & ~valid).sum()),
         max_abs_error=float(max(errors)) if errors else None,
     )

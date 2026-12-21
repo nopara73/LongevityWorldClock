@@ -1,9 +1,9 @@
 {
   "summary": {
-    "men": 39,
-    "women": 45,
-    "either": 49,
-    "both": 35
+    "men": 45,
+    "women": 51,
+    "either": 56,
+    "both": 40
   },
   "tests": [
     {
@@ -45,7 +45,7 @@
       "dof": 172,
       "event_psus": 335,
       "singleton_strata": 0,
-      "q": 3.3403528462764065e-07,
+      "q": 3.7221074572794247e-07,
       "pass": true
     },
     {
@@ -123,7 +123,7 @@
       "dof": 172,
       "event_psus": 333,
       "singleton_strata": 0,
-      "q": 0.0002981929621225777,
+      "q": 0.00026115425735366804,
       "pass": true
     },
     {
@@ -165,7 +165,7 @@
       "dof": 172,
       "event_psus": 333,
       "singleton_strata": 0,
-      "q": 6.748512605873393e-07,
+      "q": 7.408367171781012e-07,
       "pass": true
     },
     {
@@ -199,7 +199,7 @@
       "dof": 49,
       "event_psus": 98,
       "singleton_strata": 0,
-      "q": 2.5113570107061537e-05,
+      "q": 2.2515614578744826e-05,
       "pass": true
     },
     {
@@ -234,7 +234,7 @@
       "dof": 32,
       "event_psus": 57,
       "singleton_strata": 0,
-      "q": 5.627480934833443e-06,
+      "q": 5.364865157874548e-06,
       "pass": true
     },
     {
@@ -269,43 +269,8 @@
       "dof": 32,
       "event_psus": 45,
       "singleton_strata": 0,
-      "q": 0.434902987822298,
+      "q": 0.43456188743969226,
       "pass": false
-    },
-    {
-      "metric": 75,
-      "sex": 1,
-      "name": "Sleep Regularity Index",
-      "sign": -1,
-      "age_from": 35,
-      "age_to": null,
-      "n": 1978,
-      "deaths": 193,
-      "pairs": 3538,
-      "p": 0.0034500609872867216,
-      "c": 0.6596529043956402,
-      "lo": 0.5584810518983475,
-      "hi": 0.7480983842389564,
-      "unweighted": 0.6387789711701526,
-      "waves": [
-        "G",
-        "H"
-      ],
-      "earlier_deaths": 193,
-      "contributors": 1430,
-      "followup_years": 13263.916666666666,
-      "median_followup": 6.75,
-      "age": [
-        35,
-        79
-      ],
-      "ties": 0.0,
-      "se": 0.04703620555061481,
-      "dof": 32,
-      "event_psus": 55,
-      "singleton_strata": 0,
-      "q": 0.004791751371231558,
-      "pass": true
     },
     {
       "metric": 81,
@@ -341,7 +306,7 @@
       "dof": 98,
       "event_psus": 188,
       "singleton_strata": 0,
-      "q": 1.8327385696162222e-09,
+      "q": 1.906048112400871e-09,
       "pass": true
     },
     {
@@ -378,7 +343,7 @@
       "dof": 98,
       "event_psus": 186,
       "singleton_strata": 0,
-      "q": 3.607792077437044e-08,
+      "q": 4.064779073912402e-08,
       "pass": true
     },
     {
@@ -415,7 +380,7 @@
       "dof": 98,
       "event_psus": 185,
       "singleton_strata": 0,
-      "q": 5.412676053101115e-05,
+      "q": 4.801362051809695e-05,
       "pass": true
     },
     {
@@ -452,7 +417,7 @@
       "dof": 98,
       "event_psus": 184,
       "singleton_strata": 0,
-      "q": 1.8327385696162222e-09,
+      "q": 1.906048112400871e-09,
       "pass": true
     },
     {
@@ -494,7 +459,7 @@
       "dof": 172,
       "event_psus": 313,
       "singleton_strata": 0,
-      "q": 0.001413912722925053,
+      "q": 0.001225391026535046,
       "pass": true
     },
     {
@@ -536,7 +501,7 @@
       "dof": 172,
       "event_psus": 333,
       "singleton_strata": 0,
-      "q": 3.510373245904505e-05,
+      "q": 3.16401641897526e-05,
       "pass": true
     },
     {
@@ -578,7 +543,7 @@
       "dof": 172,
       "event_psus": 333,
       "singleton_strata": 0,
-      "q": 6.00777662232084e-14,
+      "q": 6.248087687213673e-14,
       "pass": true
     },
     {
@@ -614,7 +579,7 @@
       "dof": 44,
       "event_psus": 87,
       "singleton_strata": 0,
-      "q": 0.00012133410578246535,
+      "q": 0.00010816068858322625,
       "pass": true
     },
     {
@@ -656,7 +621,7 @@
       "dof": 172,
       "event_psus": 335,
       "singleton_strata": 0,
-      "q": 1.2308961815453575e-13,
+      "q": 1.2801320288071718e-13,
       "pass": true
     },
     {
@@ -698,7 +663,7 @@
       "dof": 172,
       "event_psus": 333,
       "singleton_strata": 0,
-      "q": 1.034641978489252e-08,
+      "q": 1.0760276576288221e-08,
       "pass": true
     },
     {
@@ -732,7 +697,7 @@
       "dof": 70,
       "event_psus": 79,
       "singleton_strata": 0,
-      "q": 8.58358896311234e-07,
+      "q": 8.926932521636833e-07,
       "pass": true
     },
     {
@@ -771,7 +736,7 @@
       "dof": 92,
       "event_psus": 159,
       "singleton_strata": 0,
-      "q": 0.0001567889206766684,
+      "q": 0.00014041318896154973,
       "pass": true
     },
     {
@@ -805,41 +770,7 @@
       "dof": 49,
       "event_psus": 92,
       "singleton_strata": 0,
-      "q": 0.09195648523713042,
-      "pass": false
-    },
-    {
-      "metric": 231,
-      "sex": 1,
-      "name": "Impedance-based fat-free mass",
-      "sign": -1,
-      "age_from": 55,
-      "age_to": null,
-      "n": 1462,
-      "deaths": 1266,
-      "pairs": 42806,
-      "p": 0.15808297900523863,
-      "c": 0.5267185151964429,
-      "lo": 0.4892525366494671,
-      "hi": 0.5638859937026365,
-      "unweighted": 0.5341307293370088,
-      "waves": [
-        "III"
-      ],
-      "earlier_deaths": 1259,
-      "contributors": 1462,
-      "followup_years": 22326.833333333332,
-      "median_followup": 14.666666666666666,
-      "age": [
-        55,
-        79
-      ],
-      "ties": 0.0,
-      "se": 0.01860395507247147,
-      "dof": 49,
-      "event_psus": 98,
-      "singleton_strata": 0,
-      "q": 0.17564775445026515,
+      "q": 0.08567279207925983,
       "pass": false
     },
     {
@@ -877,7 +808,7 @@
       "dof": 77,
       "event_psus": 151,
       "singleton_strata": 0,
-      "q": 0.29469107614139556,
+      "q": 0.2939693837100289,
       "pass": false
     },
     {
@@ -919,7 +850,7 @@
       "dof": 172,
       "event_psus": 334,
       "singleton_strata": 0,
-      "q": 2.3124463285600937e-05,
+      "q": 2.0613807271735693e-05,
       "pass": true
     },
     {
@@ -961,7 +892,7 @@
       "dof": 172,
       "event_psus": 334,
       "singleton_strata": 0,
-      "q": 6.748512605873393e-07,
+      "q": 7.408367171781012e-07,
       "pass": true
     },
     {
@@ -1003,7 +934,7 @@
       "dof": 172,
       "event_psus": 314,
       "singleton_strata": 0,
-      "q": 0.049999641049368056,
+      "q": 0.045066343132497064,
       "pass": true
     },
     {
@@ -1045,7 +976,7 @@
       "dof": 172,
       "event_psus": 333,
       "singleton_strata": 0,
-      "q": 0.019706885178001392,
+      "q": 0.017700365959877614,
       "pass": true
     },
     {
@@ -1083,7 +1014,7 @@
       "dof": 82,
       "event_psus": 163,
       "singleton_strata": 0,
-      "q": 0.0003430948359090065,
+      "q": 0.0003019234555999257,
       "pass": true
     },
     {
@@ -1119,7 +1050,7 @@
       "dof": 78,
       "event_psus": 155,
       "singleton_strata": 0,
-      "q": 2.2589129738678903e-05,
+      "q": 2.0088209389872216e-05,
       "pass": true
     },
     {
@@ -1159,42 +1090,8 @@
       "dof": 140,
       "event_psus": 276,
       "singleton_strata": 0,
-      "q": 3.959354609124726e-13,
+      "q": 4.1177287934897156e-13,
       "pass": true
-    },
-    {
-      "metric": 1276,
-      "sex": 1,
-      "name": "Second albumin creatinine ratio",
-      "sign": 1,
-      "age_from": 20,
-      "age_to": null,
-      "n": 1635,
-      "deaths": 183,
-      "pairs": 4079,
-      "p": 0.1831890439253801,
-      "c": 0.5724186357292234,
-      "lo": 0.4618781377442289,
-      "hi": 0.6761722200070407,
-      "unweighted": 0.6012503064476588,
-      "waves": [
-        "F"
-      ],
-      "earlier_deaths": 183,
-      "contributors": 1183,
-      "followup_years": 15500.916666666666,
-      "median_followup": 9.916666666666666,
-      "age": [
-        20,
-        79
-      ],
-      "ties": 7.65608273706442e-05,
-      "se": 0.051321291417100644,
-      "dof": 16,
-      "event_psus": 30,
-      "singleton_strata": 0,
-      "q": 0.19911852600584792,
-      "pass": false
     },
     {
       "metric": 1594,
@@ -1230,46 +1127,8 @@
       "dof": 98,
       "event_psus": 185,
       "singleton_strata": 0,
-      "q": 1.5674798190623135e-08,
+      "q": 1.7931969130072866e-08,
       "pass": true
-    },
-    {
-      "metric": 1768,
-      "sex": 1,
-      "name": "LogMAR, final",
-      "sign": 1,
-      "age_from": 25,
-      "age_to": null,
-      "n": 6378,
-      "deaths": 1476,
-      "pairs": 24147,
-      "p": 0.07018430663651411,
-      "c": 0.5238748171568055,
-      "lo": 0.49798146629339324,
-      "hi": 0.5496404505069988,
-      "unweighted": 0.5273325878991179,
-      "waves": [
-        "A",
-        "B",
-        "C",
-        "D",
-        "E"
-      ],
-      "earlier_deaths": 1469,
-      "contributors": 5549,
-      "followup_years": 88803.41666666667,
-      "median_followup": 14.25,
-      "age": [
-        25,
-        79
-      ],
-      "ties": 0.4550769874404054,
-      "se": 0.012977473426404817,
-      "dof": 75,
-      "event_psus": 149,
-      "singleton_strata": 0,
-      "q": 0.08355274599585012,
-      "pass": false
     },
     {
       "metric": 1770,
@@ -1306,47 +1165,7 @@
       "dof": 75,
       "event_psus": 149,
       "singleton_strata": 0,
-      "q": 0.013391878839659536,
-      "pass": true
-    },
-    {
-      "metric": 1801,
-      "sex": 1,
-      "name": "Periodontal clinical attachment loss",
-      "sign": 1,
-      "age_from": 20,
-      "age_to": null,
-      "n": 10803,
-      "deaths": 2366,
-      "pairs": 73970,
-      "p": 2.3665021480799905e-09,
-      "c": 0.6061193506582622,
-      "lo": 0.5738283482942,
-      "hi": 0.6375092524442162,
-      "unweighted": 0.5824320670542111,
-      "waves": [
-        "A",
-        "B",
-        "C",
-        "F",
-        "G",
-        "H",
-        "III"
-      ],
-      "earlier_deaths": 2351,
-      "contributors": 9053,
-      "followup_years": 176458.91666666666,
-      "median_followup": 16.333333333333332,
-      "age": [
-        20,
-        79
-      ],
-      "ties": 0.0048141336128413835,
-      "se": 0.016126694996626882,
-      "dof": 141,
-      "event_psus": 265,
-      "singleton_strata": 0,
-      "q": 1.1832510740399953e-08,
+      "q": 0.01198417436628137,
       "pass": true
     },
     {
@@ -1385,7 +1204,7 @@
       "dof": 127,
       "event_psus": 234,
       "singleton_strata": 0,
-      "q": 8.343463070171136e-16,
+      "q": 8.677201592977981e-16,
       "pass": true
     },
     {
@@ -1424,7 +1243,7 @@
       "dof": 92,
       "event_psus": 159,
       "singleton_strata": 0,
-      "q": 4.452835927916503e-05,
+      "q": 4.052080694404018e-05,
       "pass": true
     },
     {
@@ -1466,7 +1285,7 @@
       "dof": 172,
       "event_psus": 313,
       "singleton_strata": 0,
-      "q": 0.08355274599585012,
+      "q": 0.07626490567631154,
       "pass": false
     },
     {
@@ -1506,7 +1325,7 @@
       "dof": 140,
       "event_psus": 277,
       "singleton_strata": 0,
-      "q": 0.0005057560231776271,
+      "q": 0.0004361837312088023,
       "pass": true
     },
     {
@@ -1543,7 +1362,7 @@
       "dof": 98,
       "event_psus": 185,
       "singleton_strata": 0,
-      "q": 4.452835927916503e-05,
+      "q": 4.052080694404018e-05,
       "pass": true
     },
     {
@@ -1585,7 +1404,7 @@
       "dof": 172,
       "event_psus": 333,
       "singleton_strata": 0,
-      "q": 6.748512605873393e-07,
+      "q": 7.408367171781012e-07,
       "pass": true
     },
     {
@@ -1627,7 +1446,7 @@
       "dof": 172,
       "event_psus": 333,
       "singleton_strata": 0,
-      "q": 6.748512605873393e-07,
+      "q": 7.408367171781012e-07,
       "pass": true
     },
     {
@@ -1669,7 +1488,7 @@
       "dof": 172,
       "event_psus": 333,
       "singleton_strata": 0,
-      "q": 1.902445636019007e-07,
+      "q": 2.130739112341288e-07,
       "pass": true
     },
     {
@@ -1711,7 +1530,7 @@
       "dof": 172,
       "event_psus": 333,
       "singleton_strata": 0,
-      "q": 1.91170051788189e-08,
+      "q": 2.1689111330150896e-08,
       "pass": true
     },
     {
@@ -1753,7 +1572,7 @@
       "dof": 172,
       "event_psus": 310,
       "singleton_strata": 0,
-      "q": 0.39904630520993434,
+      "q": 0.39840783112159844,
       "pass": false
     },
     {
@@ -1788,7 +1607,7 @@
       "dof": 32,
       "event_psus": 57,
       "singleton_strata": 0,
-      "q": 3.705194241618178e-06,
+      "q": 3.6782473744064097e-06,
       "pass": true
     },
     {
@@ -1824,41 +1643,7 @@
       "dof": 34,
       "event_psus": 35,
       "singleton_strata": 0,
-      "q": 0.08217667694442304,
-      "pass": false
-    },
-    {
-      "metric": 6702,
-      "sex": 1,
-      "name": "Cunningham basal metabolic rate (impedance)",
-      "sign": -1,
-      "age_from": 55,
-      "age_to": null,
-      "n": 1462,
-      "deaths": 1266,
-      "pairs": 42806,
-      "p": 0.15808297900523863,
-      "c": 0.5267185151964429,
-      "lo": 0.4892525366494671,
-      "hi": 0.5638859937026365,
-      "unweighted": 0.5341307293370088,
-      "waves": [
-        "III"
-      ],
-      "earlier_deaths": 1259,
-      "contributors": 1462,
-      "followup_years": 22326.833333333332,
-      "median_followup": 14.666666666666666,
-      "age": [
-        55,
-        79
-      ],
-      "ties": 0.0,
-      "se": 0.01860395507247147,
-      "dof": 49,
-      "event_psus": 98,
-      "singleton_strata": 0,
-      "q": 0.17564775445026515,
+      "q": 0.07431629914973908,
       "pass": false
     },
     {
@@ -1896,7 +1681,7 @@
       "dof": 108,
       "event_psus": 215,
       "singleton_strata": 0,
-      "q": 2.3170096640481274e-09,
+      "q": 2.4096900506100525e-09,
       "pass": true
     },
     {
@@ -1938,7 +1723,329 @@
       "dof": 172,
       "event_psus": 333,
       "singleton_strata": 0,
-      "q": 5.998854298031218e-10,
+      "q": 6.238808469952467e-10,
+      "pass": true
+    },
+    {
+      "metric": 7074,
+      "sex": 1,
+      "name": "Combined handgrip strength",
+      "sign": -1,
+      "age_from": 30,
+      "age_to": null,
+      "n": 2552,
+      "deaths": 206,
+      "pairs": 4213,
+      "p": 6.982161223849879e-06,
+      "c": 0.6757411262946609,
+      "lo": 0.6118740475728496,
+      "hi": 0.7336731229462018,
+      "unweighted": 0.6553524804177546,
+      "waves": [
+        "G",
+        "H"
+      ],
+      "earlier_deaths": 206,
+      "contributors": 1827,
+      "followup_years": 17139.083333333332,
+      "median_followup": 6.666666666666667,
+      "age": [
+        30,
+        79
+      ],
+      "ties": 0.003811479478140992,
+      "se": 0.03001999395779443,
+      "dof": 32,
+      "event_psus": 56,
+      "singleton_strata": 0,
+      "q": 1.452289534560775e-05,
+      "pass": true
+    },
+    {
+      "metric": 7076,
+      "sex": 1,
+      "name": "Creatinine-to-cystatin C ratio (sarcopenia index)",
+      "sign": -1,
+      "age_from": 30,
+      "age_to": null,
+      "n": 3148,
+      "deaths": 998,
+      "pairs": 14758,
+      "p": 2.9836441644432406e-07,
+      "c": 0.6064790266723104,
+      "lo": 0.5715370934566749,
+      "hi": 0.6403644578398644,
+      "unweighted": 0.5782287572841849,
+      "waves": [
+        "A",
+        "B",
+        "C"
+      ],
+      "earlier_deaths": 994,
+      "contributors": 2817,
+      "followup_years": 47860.166666666664,
+      "median_followup": 16.75,
+      "age": [
+        30,
+        79
+      ],
+      "ties": 0.0005667699290463334,
+      "se": 0.017101270020465523,
+      "dof": 44,
+      "event_psus": 87,
+      "singleton_strata": 0,
+      "q": 8.165762976370975e-07,
+      "pass": true
+    },
+    {
+      "metric": 7077,
+      "sex": 1,
+      "name": "Fatty Liver Index (FLI)",
+      "sign": 1,
+      "age_from": 20,
+      "age_to": null,
+      "n": 5325,
+      "deaths": 829,
+      "pairs": 6764,
+      "p": 0.00015745961577446835,
+      "c": 0.5973026750367835,
+      "lo": 0.5483801209271655,
+      "hi": 0.644362535931474,
+      "unweighted": 0.5499704316972206,
+      "waves": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H"
+      ],
+      "earlier_deaths": 813,
+      "contributors": 3041,
+      "followup_years": 61311.916666666664,
+      "median_followup": 11.083333333333334,
+      "age": [
+        20,
+        79
+      ],
+      "ties": 0.0,
+      "se": 0.024316547254796116,
+      "dof": 123,
+      "event_psus": 213,
+      "singleton_strata": 0,
+      "q": 0.00022129459514249608,
+      "pass": true
+    },
+    {
+      "metric": 7079,
+      "sex": 1,
+      "name": "Lipid accumulation product (LAP)",
+      "sign": 1,
+      "age_from": 20,
+      "age_to": null,
+      "n": 7374,
+      "deaths": 1704,
+      "pairs": 24039,
+      "p": 0.0002688328455620202,
+      "c": 0.576950938595468,
+      "lo": 0.5363525791832464,
+      "hi": 0.6165359615176038,
+      "unweighted": 0.5275801822039187,
+      "waves": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H",
+        "III"
+      ],
+      "earlier_deaths": 1678,
+      "contributors": 5083,
+      "followup_years": 106969.75,
+      "median_followup": 12.875,
+      "age": [
+        20,
+        79
+      ],
+      "ties": 5.642571308527993e-06,
+      "se": 0.020353982330694218,
+      "dof": 172,
+      "event_psus": 310,
+      "singleton_strata": 0,
+      "q": 0.0003494826992306263,
+      "pass": true
+    },
+    {
+      "metric": 7082,
+      "sex": 1,
+      "name": "Metabolic score for insulin resistance (METS-IR)",
+      "sign": 1,
+      "age_from": 20,
+      "age_to": null,
+      "n": 7414,
+      "deaths": 1707,
+      "pairs": 23667,
+      "p": 2.8386299410704294e-05,
+      "c": 0.5868726629504034,
+      "lo": 0.5473481425154435,
+      "hi": 0.6253085324852697,
+      "unweighted": 0.5307390036760046,
+      "waves": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H",
+        "III"
+      ],
+      "earlier_deaths": 1680,
+      "contributors": 5114,
+      "followup_years": 106882.41666666667,
+      "median_followup": 12.833333333333334,
+      "age": [
+        20,
+        79
+      ],
+      "ties": 0.0,
+      "se": 0.01978711302137304,
+      "dof": 172,
+      "event_psus": 312,
+      "singleton_strata": 0,
+      "q": 4.47299263441401e-05,
+      "pass": true
+    },
+    {
+      "metric": 7083,
+      "sex": 1,
+      "name": "Triglyceride–glucose index × BMI (TyG-BMI)",
+      "sign": 1,
+      "age_from": 20,
+      "age_to": null,
+      "n": 7422,
+      "deaths": 1712,
+      "pairs": 23844,
+      "p": 1.0430416413972113e-05,
+      "c": 0.5975078602881315,
+      "lo": 0.5556214296833477,
+      "hi": 0.6380183203878167,
+      "unweighted": 0.5347676564334843,
+      "waves": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H",
+        "III"
+      ],
+      "earlier_deaths": 1685,
+      "contributors": 5122,
+      "followup_years": 107058.75,
+      "median_followup": 12.833333333333334,
+      "age": [
+        20,
+        79
+      ],
+      "ties": 0.0,
+      "se": 0.020917509102489525,
+      "dof": 172,
+      "event_psus": 312,
+      "singleton_strata": 0,
+      "q": 2.0088209389872216e-05,
+      "pass": true
+    },
+    {
+      "metric": 7084,
+      "sex": 1,
+      "name": "Triglyceride–glucose index × waist circumference (TyG-WC)",
+      "sign": 1,
+      "age_from": 20,
+      "age_to": null,
+      "n": 7364,
+      "deaths": 1700,
+      "pairs": 23895,
+      "p": 2.2367920848036077e-06,
+      "c": 0.6038002050190452,
+      "lo": 0.5625405444416255,
+      "hi": 0.6436336213332722,
+      "unweighted": 0.5412429378531074,
+      "waves": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H",
+        "III"
+      ],
+      "earlier_deaths": 1673,
+      "contributors": 5073,
+      "followup_years": 106768.75,
+      "median_followup": 12.833333333333334,
+      "age": [
+        20,
+        79
+      ],
+      "ties": 0.0,
+      "se": 0.020584819943003197,
+      "dof": 172,
+      "event_psus": 310,
+      "singleton_strata": 0,
+      "q": 5.057095148251634e-06,
+      "pass": true
+    },
+    {
+      "metric": 7085,
+      "sex": 1,
+      "name": "Triglyceride–glucose index × waist-to-height ratio (TyG-WHtR)",
+      "sign": 1,
+      "age_from": 20,
+      "age_to": null,
+      "n": 7347,
+      "deaths": 1693,
+      "pairs": 23720,
+      "p": 1.1062193016146434e-06,
+      "c": 0.6099467090304738,
+      "lo": 0.567688084550112,
+      "hi": 0.6506168334041119,
+      "unweighted": 0.5472596964586847,
+      "waves": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H",
+        "III"
+      ],
+      "earlier_deaths": 1666,
+      "contributors": 5057,
+      "followup_years": 106427.66666666667,
+      "median_followup": 12.833333333333334,
+      "age": [
+        20,
+        79
+      ],
+      "ties": 0.0,
+      "se": 0.02105247946535789,
+      "dof": 172,
+      "event_psus": 310,
+      "singleton_strata": 0,
+      "q": 2.73920969923626e-06,
       "pass": true
     },
     {
@@ -1980,7 +2087,7 @@
       "dof": 172,
       "event_psus": 331,
       "singleton_strata": 0,
-      "q": 0.012332869381942144,
+      "q": 0.011719016154786654,
       "pass": true
     },
     {
@@ -2022,7 +2129,7 @@
       "dof": 172,
       "event_psus": 330,
       "singleton_strata": 0,
-      "q": 1.43377177825387e-05,
+      "q": 1.4846749183102203e-05,
       "pass": true
     },
     {
@@ -2064,7 +2171,7 @@
       "dof": 172,
       "event_psus": 330,
       "singleton_strata": 0,
-      "q": 5.55050348631461e-06,
+      "q": 5.738366681236028e-06,
       "pass": true
     },
     {
@@ -2098,7 +2205,7 @@
       "dof": 49,
       "event_psus": 98,
       "singleton_strata": 0,
-      "q": 5.55050348631461e-06,
+      "q": 5.738366681236028e-06,
       "pass": true
     },
     {
@@ -2133,7 +2240,7 @@
       "dof": 32,
       "event_psus": 55,
       "singleton_strata": 0,
-      "q": 0.054459213493868196,
+      "q": 0.05323130934343606,
       "pass": false
     },
     {
@@ -2168,43 +2275,8 @@
       "dof": 32,
       "event_psus": 50,
       "singleton_strata": 0,
-      "q": 0.2016257323509743,
+      "q": 0.2013437383197142,
       "pass": false
-    },
-    {
-      "metric": 75,
-      "sex": 2,
-      "name": "Sleep Regularity Index",
-      "sign": -1,
-      "age_from": 35,
-      "age_to": null,
-      "n": 2160,
-      "deaths": 163,
-      "pairs": 3001,
-      "p": 0.0012378310414698048,
-      "c": 0.6824495601845514,
-      "lo": 0.5806086603212562,
-      "hi": 0.7693831471519821,
-      "unweighted": 0.6704431856047984,
-      "waves": [
-        "G",
-        "H"
-      ],
-      "earlier_deaths": 163,
-      "contributors": 1427,
-      "followup_years": 14556.666666666666,
-      "median_followup": 6.75,
-      "age": [
-        35,
-        79
-      ],
-      "ties": 0.0,
-      "se": 0.0467887444258619,
-      "dof": 32,
-      "event_psus": 55,
-      "singleton_strata": 0,
-      "q": 0.0016504413886264063,
-      "pass": true
     },
     {
       "metric": 81,
@@ -2240,7 +2312,7 @@
       "dof": 98,
       "event_psus": 182,
       "singleton_strata": 0,
-      "q": 5.044769256146979e-12,
+      "q": 5.432828429696746e-12,
       "pass": true
     },
     {
@@ -2277,7 +2349,7 @@
       "dof": 98,
       "event_psus": 182,
       "singleton_strata": 0,
-      "q": 4.03058159900939e-12,
+      "q": 4.340626337394728e-12,
       "pass": true
     },
     {
@@ -2314,7 +2386,7 @@
       "dof": 98,
       "event_psus": 182,
       "singleton_strata": 0,
-      "q": 0.0034331124462145565,
+      "q": 0.003295328669108956,
       "pass": true
     },
     {
@@ -2351,7 +2423,7 @@
       "dof": 98,
       "event_psus": 182,
       "singleton_strata": 0,
-      "q": 3.1597588327636454e-09,
+      "q": 3.4028172045146947e-09,
       "pass": true
     },
     {
@@ -2393,7 +2465,7 @@
       "dof": 172,
       "event_psus": 306,
       "singleton_strata": 0,
-      "q": 0.0003874511948051218,
+      "q": 0.0003834236356075634,
       "pass": true
     },
     {
@@ -2435,7 +2507,7 @@
       "dof": 172,
       "event_psus": 332,
       "singleton_strata": 0,
-      "q": 1.2025828710900913e-08,
+      "q": 1.295089245789329e-08,
       "pass": true
     },
     {
@@ -2477,7 +2549,7 @@
       "dof": 172,
       "event_psus": 306,
       "singleton_strata": 0,
-      "q": 0.00018969497333879543,
+      "q": 0.0001974773312193614,
       "pass": true
     },
     {
@@ -2516,7 +2588,7 @@
       "dof": 102,
       "event_psus": 170,
       "singleton_strata": 0,
-      "q": 0.0026919591055250924,
+      "q": 0.00257691811810949,
       "pass": true
     },
     {
@@ -2558,7 +2630,7 @@
       "dof": 172,
       "event_psus": 332,
       "singleton_strata": 0,
-      "q": 5.044769256146979e-12,
+      "q": 5.432828429696746e-12,
       "pass": true
     },
     {
@@ -2594,7 +2666,7 @@
       "dof": 44,
       "event_psus": 86,
       "singleton_strata": 0,
-      "q": 6.0387234188695884e-05,
+      "q": 6.262379841790683e-05,
       "pass": true
     },
     {
@@ -2636,7 +2708,7 @@
       "dof": 172,
       "event_psus": 332,
       "singleton_strata": 0,
-      "q": 3.0337228438761936e-13,
+      "q": 3.267086139558978e-13,
       "pass": true
     },
     {
@@ -2678,7 +2750,7 @@
       "dof": 172,
       "event_psus": 332,
       "singleton_strata": 0,
-      "q": 1.612793244320187e-06,
+      "q": 1.7368542631140475e-06,
       "pass": true
     },
     {
@@ -2712,7 +2784,7 @@
       "dof": 70,
       "event_psus": 79,
       "singleton_strata": 0,
-      "q": 0.0009865063268261498,
+      "q": 0.0009141507643934626,
       "pass": true
     },
     {
@@ -2751,7 +2823,7 @@
       "dof": 92,
       "event_psus": 151,
       "singleton_strata": 0,
-      "q": 0.0009393613529518848,
+      "q": 0.0008671027873402013,
       "pass": true
     },
     {
@@ -2786,40 +2858,6 @@
       "event_psus": 86,
       "singleton_strata": 0,
       "q": 0.908698014687263,
-      "pass": false
-    },
-    {
-      "metric": 231,
-      "sex": 2,
-      "name": "Impedance-based fat-free mass",
-      "sign": -1,
-      "age_from": 50,
-      "age_to": null,
-      "n": 1846,
-      "deaths": 1301,
-      "pairs": 48329,
-      "p": 0.02036499420585888,
-      "c": 0.47317544783342724,
-      "lo": 0.4508032546776146,
-      "hi": 0.49565588091888246,
-      "unweighted": 0.48366405263920215,
-      "waves": [
-        "III"
-      ],
-      "earlier_deaths": 1297,
-      "contributors": 1846,
-      "followup_years": 34729.833333333336,
-      "median_followup": 20.25,
-      "age": [
-        50,
-        79
-      ],
-      "ties": 0.0,
-      "se": 0.011167198890643796,
-      "dof": 49,
-      "event_psus": 98,
-      "singleton_strata": 0,
-      "q": 0.022531482951163015,
       "pass": false
     },
     {
@@ -2861,7 +2899,7 @@
       "dof": 172,
       "event_psus": 329,
       "singleton_strata": 0,
-      "q": 0.008220416094899735,
+      "q": 0.007768744880894256,
       "pass": true
     },
     {
@@ -2903,42 +2941,8 @@
       "dof": 172,
       "event_psus": 331,
       "singleton_strata": 0,
-      "q": 0.009297867165243712,
+      "q": 0.00881151719044635,
       "pass": true
-    },
-    {
-      "metric": 892,
-      "sex": 2,
-      "name": "Symbol-digit accuracy (32 items)",
-      "sign": -1,
-      "age_from": 20,
-      "age_to": null,
-      "n": 1934,
-      "deaths": 347,
-      "pairs": 11952,
-      "p": 0.15467182811201075,
-      "c": 0.5371566408892512,
-      "lo": 0.485479184137121,
-      "hi": 0.5880479997451483,
-      "unweighted": 0.5647172021419009,
-      "waves": [
-        "III"
-      ],
-      "earlier_deaths": 345,
-      "contributors": 1875,
-      "followup_years": 50570.166666666664,
-      "median_followup": 27.25,
-      "age": [
-        20,
-        60
-      ],
-      "ties": 0.27533761607085805,
-      "se": 0.025609580609378606,
-      "dof": 49,
-      "event_psus": 94,
-      "singleton_strata": 0,
-      "q": 0.16085870123649118,
-      "pass": false
     },
     {
       "metric": 953,
@@ -2979,7 +2983,7 @@
       "dof": 172,
       "event_psus": 306,
       "singleton_strata": 0,
-      "q": 2.0573762922853062e-07,
+      "q": 2.2156360070764834e-07,
       "pass": true
     },
     {
@@ -3021,7 +3025,7 @@
       "dof": 172,
       "event_psus": 332,
       "singleton_strata": 0,
-      "q": 4.07953428824185e-08,
+      "q": 4.393344618106609e-08,
       "pass": true
     },
     {
@@ -3059,7 +3063,7 @@
       "dof": 82,
       "event_psus": 160,
       "singleton_strata": 0,
-      "q": 0.00023250714127457213,
+      "q": 0.0002332208956411086,
       "pass": true
     },
     {
@@ -3095,7 +3099,7 @@
       "dof": 78,
       "event_psus": 154,
       "singleton_strata": 0,
-      "q": 3.623691632817442e-06,
+      "q": 3.7073152858824596e-06,
       "pass": true
     },
     {
@@ -3137,7 +3141,7 @@
       "dof": 146,
       "event_psus": 280,
       "singleton_strata": 0,
-      "q": 5.55050348631461e-06,
+      "q": 5.738366681236028e-06,
       "pass": true
     },
     {
@@ -3174,85 +3178,7 @@
       "dof": 98,
       "event_psus": 182,
       "singleton_strata": 0,
-      "q": 2.0159203636586904e-06,
-      "pass": true
-    },
-    {
-      "metric": 1768,
-      "sex": 2,
-      "name": "LogMAR, final",
-      "sign": 1,
-      "age_from": 20,
-      "age_to": null,
-      "n": 7518,
-      "deaths": 1097,
-      "pairs": 18747,
-      "p": 3.8973756153283774e-05,
-      "c": 0.556197748672243,
-      "lo": 0.5306866726418926,
-      "hi": 0.5814158891908416,
-      "unweighted": 0.5416599989331626,
-      "waves": [
-        "A",
-        "B",
-        "C",
-        "D",
-        "E"
-      ],
-      "earlier_deaths": 1092,
-      "contributors": 5343,
-      "followup_years": 111606.5,
-      "median_followup": 15.0,
-      "age": [
-        20,
-        79
-      ],
-      "ties": 0.4375969293808744,
-      "se": 0.012743379732541004,
-      "dof": 75,
-      "event_psus": 146,
-      "singleton_strata": 0,
-      "q": 7.506056740632431e-05,
-      "pass": true
-    },
-    {
-      "metric": 1801,
-      "sex": 2,
-      "name": "Periodontal clinical attachment loss",
-      "sign": 1,
-      "age_from": 20,
-      "age_to": null,
-      "n": 11687,
-      "deaths": 1854,
-      "pairs": 66557,
-      "p": 0.00038882212053280106,
-      "c": 0.5597136878529517,
-      "lo": 0.5273401240941902,
-      "hi": 0.5915871905031974,
-      "unweighted": 0.5682798203044007,
-      "waves": [
-        "A",
-        "B",
-        "C",
-        "F",
-        "G",
-        "H",
-        "III"
-      ],
-      "earlier_deaths": 1843,
-      "contributors": 8872,
-      "followup_years": 202922.41666666666,
-      "median_followup": 17.5,
-      "age": [
-        20,
-        79
-      ],
-      "ties": 0.007669007624699684,
-      "se": 0.016271267972306883,
-      "dof": 141,
-      "event_psus": 256,
-      "singleton_strata": 0,
-      "q": 0.0005776785790773044,
+      "q": 2.035304213309255e-06,
       "pass": true
     },
     {
@@ -3294,7 +3220,7 @@
       "dof": 172,
       "event_psus": 304,
       "singleton_strata": 0,
-      "q": 0.0003144168016996346,
+      "q": 0.00031038581706245984,
       "pass": true
     },
     {
@@ -3336,7 +3262,7 @@
       "dof": 172,
       "event_psus": 304,
       "singleton_strata": 0,
-      "q": 0.00019951849682369032,
+      "q": 0.00020815150870548462,
       "pass": true
     },
     {
@@ -3378,7 +3304,7 @@
       "dof": 172,
       "event_psus": 260,
       "singleton_strata": 0,
-      "q": 3.1801239426884265e-06,
+      "q": 3.234485035725836e-06,
       "pass": true
     },
     {
@@ -3417,7 +3343,7 @@
       "dof": 127,
       "event_psus": 221,
       "singleton_strata": 0,
-      "q": 2.12383258976282e-13,
+      "q": 2.2872043274368826e-13,
       "pass": true
     },
     {
@@ -3456,7 +3382,7 @@
       "dof": 92,
       "event_psus": 151,
       "singleton_strata": 0,
-      "q": 8.65640484259097e-05,
+      "q": 9.322282138174891e-05,
       "pass": true
     },
     {
@@ -3498,7 +3424,7 @@
       "dof": 172,
       "event_psus": 306,
       "singleton_strata": 0,
-      "q": 3.623691632817442e-06,
+      "q": 3.7073152858824596e-06,
       "pass": true
     },
     {
@@ -3535,7 +3461,7 @@
       "dof": 98,
       "event_psus": 182,
       "singleton_strata": 0,
-      "q": 0.003467685745522546,
+      "q": 0.0033371509302246426,
       "pass": true
     },
     {
@@ -3577,7 +3503,7 @@
       "dof": 172,
       "event_psus": 330,
       "singleton_strata": 0,
-      "q": 5.55050348631461e-06,
+      "q": 5.738366681236028e-06,
       "pass": true
     },
     {
@@ -3619,7 +3545,7 @@
       "dof": 172,
       "event_psus": 330,
       "singleton_strata": 0,
-      "q": 5.55050348631461e-06,
+      "q": 5.738366681236028e-06,
       "pass": true
     },
     {
@@ -3661,7 +3587,7 @@
       "dof": 172,
       "event_psus": 330,
       "singleton_strata": 0,
-      "q": 8.023196387094551e-10,
+      "q": 8.640365339947977e-10,
       "pass": true
     },
     {
@@ -3703,7 +3629,7 @@
       "dof": 172,
       "event_psus": 330,
       "singleton_strata": 0,
-      "q": 1.8190983593094808e-10,
+      "q": 1.9590290023332871e-10,
       "pass": true
     },
     {
@@ -3745,7 +3671,7 @@
       "dof": 172,
       "event_psus": 304,
       "singleton_strata": 0,
-      "q": 0.00019951849682369032,
+      "q": 0.00020815150870548462,
       "pass": true
     },
     {
@@ -3780,7 +3706,7 @@
       "dof": 32,
       "event_psus": 54,
       "singleton_strata": 0,
-      "q": 0.0010412404237070522,
+      "q": 0.0009684264080632024,
       "pass": true
     },
     {
@@ -3822,7 +3748,7 @@
       "dof": 172,
       "event_psus": 260,
       "singleton_strata": 0,
-      "q": 3.1801239426884265e-06,
+      "q": 3.234485035725836e-06,
       "pass": true
     },
     {
@@ -3858,41 +3784,7 @@
       "dof": 17,
       "event_psus": 18,
       "singleton_strata": 0,
-      "q": 0.05694152937680915,
-      "pass": false
-    },
-    {
-      "metric": 6702,
-      "sex": 2,
-      "name": "Cunningham basal metabolic rate (impedance)",
-      "sign": -1,
-      "age_from": 50,
-      "age_to": null,
-      "n": 1846,
-      "deaths": 1301,
-      "pairs": 48329,
-      "p": 0.02036499420585888,
-      "c": 0.47317544783342724,
-      "lo": 0.4508032546776146,
-      "hi": 0.49565588091888246,
-      "unweighted": 0.48366405263920215,
-      "waves": [
-        "III"
-      ],
-      "earlier_deaths": 1297,
-      "contributors": 1846,
-      "followup_years": 34729.833333333336,
-      "median_followup": 20.25,
-      "age": [
-        50,
-        79
-      ],
-      "ties": 0.0,
-      "se": 0.011167198890643796,
-      "dof": 49,
-      "event_psus": 98,
-      "singleton_strata": 0,
-      "q": 0.022531482951163015,
+      "q": 0.05564371674144028,
       "pass": false
     },
     {
@@ -3930,7 +3822,7 @@
       "dof": 108,
       "event_psus": 213,
       "singleton_strata": 0,
-      "q": 3.1597588327636454e-09,
+      "q": 3.4028172045146947e-09,
       "pass": true
     },
     {
@@ -3972,7 +3864,413 @@
       "dof": 172,
       "event_psus": 330,
       "singleton_strata": 0,
-      "q": 2.8236860230713926e-09,
+      "q": 3.0408926402307305e-09,
+      "pass": true
+    },
+    {
+      "metric": 7074,
+      "sex": 2,
+      "name": "Combined handgrip strength",
+      "sign": -1,
+      "age_from": 30,
+      "age_to": null,
+      "n": 2623,
+      "deaths": 155,
+      "pairs": 3045,
+      "p": 0.05037963205718056,
+      "c": 0.5867238485627859,
+      "lo": 0.4998460630285498,
+      "hi": 0.6685185381960069,
+      "unweighted": 0.5955665024630542,
+      "waves": [
+        "G",
+        "H"
+      ],
+      "earlier_deaths": 155,
+      "contributors": 1619,
+      "followup_years": 17706.25,
+      "median_followup": 6.75,
+      "age": [
+        30,
+        79
+      ],
+      "ties": 0.0016988174893718866,
+      "se": 0.04178988612148399,
+      "dof": 32,
+      "event_psus": 51,
+      "singleton_strata": 0,
+      "q": 0.05323130934343606,
+      "pass": false
+    },
+    {
+      "metric": 7076,
+      "sex": 2,
+      "name": "Creatinine-to-cystatin C ratio (sarcopenia index)",
+      "sign": -1,
+      "age_from": 35,
+      "age_to": null,
+      "n": 2825,
+      "deaths": 754,
+      "pairs": 11069,
+      "p": 5.7655531596823e-07,
+      "c": 0.5997511483283932,
+      "lo": 0.5658402334887241,
+      "hi": 0.6327325504472223,
+      "unweighted": 0.5656337519197759,
+      "waves": [
+        "A",
+        "B",
+        "C"
+      ],
+      "earlier_deaths": 750,
+      "contributors": 2524,
+      "followup_years": 45021.0,
+      "median_followup": 17.0,
+      "age": [
+        35,
+        79
+      ],
+      "ties": 0.0007520507353081856,
+      "se": 0.01661926818290892,
+      "dof": 44,
+      "event_psus": 86,
+      "singleton_strata": 0,
+      "q": 2.035304213309255e-06,
+      "pass": true
+    },
+    {
+      "metric": 7077,
+      "sex": 2,
+      "name": "Fatty Liver Index (FLI)",
+      "sign": 1,
+      "age_from": 20,
+      "age_to": null,
+      "n": 5794,
+      "deaths": 612,
+      "pairs": 5099,
+      "p": 0.004781619007684712,
+      "c": 0.5699306399833072,
+      "lo": 0.5218903507412612,
+      "hi": 0.616689178614321,
+      "unweighted": 0.550303981172779,
+      "waves": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H"
+      ],
+      "earlier_deaths": 600,
+      "contributors": 2812,
+      "followup_years": 69632.25,
+      "median_followup": 11.5,
+      "age": [
+        20,
+        79
+      ],
+      "ties": 0.0,
+      "se": 0.024016512293441494,
+      "dof": 123,
+      "event_psus": 206,
+      "singleton_strata": 0,
+      "q": 0.005578555508965498,
+      "pass": true
+    },
+    {
+      "metric": 7079,
+      "sex": 2,
+      "name": "Lipid accumulation product (LAP)",
+      "sign": 1,
+      "age_from": 20,
+      "age_to": null,
+      "n": 8165,
+      "deaths": 1390,
+      "pairs": 22229,
+      "p": 8.517270191746884e-05,
+      "c": 0.5750655642049227,
+      "lo": 0.5384712887736802,
+      "hi": 0.6108551991494753,
+      "unweighted": 0.5614737505060956,
+      "waves": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H",
+        "III"
+      ],
+      "earlier_deaths": 1369,
+      "contributors": 5118,
+      "followup_years": 125984.16666666667,
+      "median_followup": 14.083333333333334,
+      "age": [
+        20,
+        79
+      ],
+      "ties": 0.0,
+      "se": 0.018367046121036512,
+      "dof": 172,
+      "event_psus": 304,
+      "singleton_strata": 0,
+      "q": 0.00016447142439235363,
+      "pass": true
+    },
+    {
+      "metric": 7080,
+      "sex": 2,
+      "name": "Triglyceride-to-HDL cholesterol ratio",
+      "sign": 1,
+      "age_from": 20,
+      "age_to": null,
+      "n": 8419,
+      "deaths": 1461,
+      "pairs": 24119,
+      "p": 0.0004617270852544706,
+      "c": 0.5634775227716422,
+      "lo": 0.5285110935077374,
+      "hi": 0.5978240811077595,
+      "unweighted": 0.5559517392926738,
+      "waves": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H",
+        "III"
+      ],
+      "earlier_deaths": 1440,
+      "contributors": 5313,
+      "followup_years": 129260.83333333333,
+      "median_followup": 14.0,
+      "age": [
+        20,
+        79
+      ],
+      "ties": 8.228960208300749e-05,
+      "se": 0.0175855179405862,
+      "dof": 172,
+      "event_psus": 306,
+      "singleton_strata": 0,
+      "q": 0.0006306516286402526,
+      "pass": true
+    },
+    {
+      "metric": 7081,
+      "sex": 2,
+      "name": "Atherogenic index of plasma (AIP)",
+      "sign": 1,
+      "age_from": 20,
+      "age_to": null,
+      "n": 8419,
+      "deaths": 1461,
+      "pairs": 24119,
+      "p": 0.0004617270852544706,
+      "c": 0.5634775227716422,
+      "lo": 0.5285110935077374,
+      "hi": 0.5978240811077595,
+      "unweighted": 0.5559517392926738,
+      "waves": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H",
+        "III"
+      ],
+      "earlier_deaths": 1440,
+      "contributors": 5313,
+      "followup_years": 129260.83333333333,
+      "median_followup": 14.0,
+      "age": [
+        20,
+        79
+      ],
+      "ties": 8.228960208300749e-05,
+      "se": 0.0175855179405862,
+      "dof": 172,
+      "event_psus": 306,
+      "singleton_strata": 0,
+      "q": 0.0006306516286402526,
+      "pass": true
+    },
+    {
+      "metric": 7082,
+      "sex": 2,
+      "name": "Metabolic score for insulin resistance (METS-IR)",
+      "sign": 1,
+      "age_from": 20,
+      "age_to": null,
+      "n": 8253,
+      "deaths": 1396,
+      "pairs": 22308,
+      "p": 0.00029449981429083614,
+      "c": 0.5582202840594054,
+      "lo": 0.527221758456623,
+      "hi": 0.5887716479894844,
+      "unweighted": 0.5486372601757217,
+      "waves": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H",
+        "III"
+      ],
+      "earlier_deaths": 1375,
+      "contributors": 5147,
+      "followup_years": 126538.16666666667,
+      "median_followup": 13.916666666666666,
+      "age": [
+        20,
+        79
+      ],
+      "ties": 0.0,
+      "se": 0.015610766736501538,
+      "dof": 172,
+      "event_psus": 305,
+      "singleton_strata": 0,
+      "q": 0.00043399972632333743,
+      "pass": true
+    },
+    {
+      "metric": 7083,
+      "sex": 2,
+      "name": "Triglyceride–glucose index × BMI (TyG-BMI)",
+      "sign": 1,
+      "age_from": 20,
+      "age_to": null,
+      "n": 8263,
+      "deaths": 1402,
+      "pairs": 22530,
+      "p": 0.0004545576310220194,
+      "c": 0.5642697058010668,
+      "lo": 0.5289139110874557,
+      "hi": 0.5989838495107676,
+      "unweighted": 0.5468708388814914,
+      "waves": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H",
+        "III"
+      ],
+      "earlier_deaths": 1381,
+      "contributors": 5172,
+      "followup_years": 126744.5,
+      "median_followup": 13.916666666666666,
+      "age": [
+        20,
+        79
+      ],
+      "ties": 0.0,
+      "se": 0.017778169515087473,
+      "dof": 172,
+      "event_psus": 305,
+      "singleton_strata": 0,
+      "q": 0.0006306516286402526,
+      "pass": true
+    },
+    {
+      "metric": 7084,
+      "sex": 2,
+      "name": "Triglyceride–glucose index × waist circumference (TyG-WC)",
+      "sign": 1,
+      "age_from": 20,
+      "age_to": null,
+      "n": 8159,
+      "deaths": 1387,
+      "pairs": 22171,
+      "p": 0.00012870305839132653,
+      "c": 0.5770607856246436,
+      "lo": 0.5384680596680866,
+      "hi": 0.6147353531176144,
+      "unweighted": 0.5667313156826485,
+      "waves": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H",
+        "III"
+      ],
+      "earlier_deaths": 1366,
+      "contributors": 5112,
+      "followup_years": 125854.41666666667,
+      "median_followup": 14.083333333333334,
+      "age": [
+        20,
+        79
+      ],
+      "ties": 0.0,
+      "se": 0.01935603440911534,
+      "dof": 172,
+      "event_psus": 304,
+      "singleton_strata": 0,
+      "q": 0.0002184051899974026,
+      "pass": true
+    },
+    {
+      "metric": 7085,
+      "sex": 2,
+      "name": "Triglyceride–glucose index × waist-to-height ratio (TyG-WHtR)",
+      "sign": 1,
+      "age_from": 20,
+      "age_to": null,
+      "n": 8147,
+      "deaths": 1380,
+      "pairs": 22077,
+      "p": 0.00014576305977569287,
+      "c": 0.5770605382636137,
+      "lo": 0.5381393793528799,
+      "hi": 0.6150480368387421,
+      "unweighted": 0.5671060379580559,
+      "waves": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H",
+        "III"
+      ],
+      "earlier_deaths": 1359,
+      "contributors": 5100,
+      "followup_years": 125721.16666666667,
+      "median_followup": 14.083333333333334,
+      "age": [
+        20,
+        79
+      ],
+      "ties": 0.0,
+      "se": 0.019519433633849195,
+      "dof": 172,
+      "event_psus": 304,
+      "singleton_strata": 0,
+      "q": 0.0002332208956411086,
       "pass": true
     }
   ]

@@ -24,11 +24,24 @@ def replay():
     sources = indexed(lines("sources"), "ref")
     if any(i[k] not in sources for i in inventory.values() for k in ("source", "extra") if k in i):
         raise ValueError("Broken source pointer")
+    families = {k: v["family"] for k, v in inventory.items() if "family" in v}
+    individuals = inventory.keys() - families.keys()
+    for key, family in families.items():
+        if (
+            family.get("terminal") not in (None, *range(1, 8))
+            or "terminal" not in family
+            or not all(
+                family.get(attr)
+                for attr in ("catalogue", "count", "unit", "scope", "samples", "examples", "why")
+            )
+            or not set(family["examples"]) <= individuals
+        ):
+            raise ValueError(f"Incomplete family review {key}")
     q = lines("quantification")
     indexed(q, "entry")
-    if any(i["raw"] not in inventory for i in q):
+    if any(i["raw"] not in individuals for i in q):
         raise ValueError("Unidentified seed")
-    stages = [set(inventory)]
+    stages = [individuals]
     primary = indexed(row for row in q if row["decision"] == "retain")
     counts = Counter(row["decision"] for row in q)
     if any(row["decision"] == "alias" and row["metric"] not in primary for row in q):
@@ -55,8 +68,18 @@ def replay():
         missing = stages[-1] - evidence.keys()
         if missing:
             raise ValueError(f"Undecided {name}: {sorted(missing)}")
-        if name == "access" and any(e["route"] not in routes for e in evidence.values()):
-            raise ValueError("Route lacks definition")
+        if name == "access":
+            if set(evidence) != stages[-1]:
+                raise ValueError("The access audit must match Round 4 exactly")
+            for i, e in evidence.items():
+                route = routes.get(e["route"])
+                if (
+                    not route
+                    or not route.get("definition")
+                    or not isinstance(route.get("allow"), bool)
+                    or e["allow"] is not route["allow"]
+                ):
+                    raise ValueError(f"Missing or inconsistent access route for {i}")
         if name == "reviews" and any(
             e["allow"] and not e.get("reference") for e in evidence.values()
         ):
@@ -65,7 +88,9 @@ def replay():
     if stages[-1] - lookup("linkage").keys():
         raise ValueError("Incomplete data audit")
     details = dict(
-        raw=len(inventory),
+        raw=len(individuals),
+        family_rows=len(families),
+        inventory_rows=len(inventory),
         expanded=len(q),
         represented_seeds=len({r["raw"] for r in q}),
         decisions=dict(counts),

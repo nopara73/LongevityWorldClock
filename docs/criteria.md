@@ -1,0 +1,143 @@
+# Technical appendix · Screening decisions
+
+[Return to the eight steps](../README.md#steps-to-reproduce) · [Run the study](reproduce.md)
+
+## Reproduce the starting point
+
+1. Check out a release. The [inventory](../evidence/inventory.jsonl) uses workbook row numbers through 8906 and assigns new IDs above that range. The [source index](../evidence/sources.jsonl) resolves `source` and `extra` to 2,608 source references. The 9,021 individual entries enter the first screen. Another 42 rows describe catalogues and their common exclusions or exceptions. The [comparison](../provenance/README.md#comparing-catalogues) explains the difference.
+2. Follow the mapping from `raw` to `entry` and `metric` in [quantification](../evidence/quantification.jsonl). One source entry can generate several measurements. An alias can lead to the same metric as another entry.
+3. Run `python -m lwc.catalogue` in a working copy or use the [isolated replay](reproduce.md). The script checks keys, foreign references and coverage, then recomputes every set through Round 7. It does not need a login, a language model or the live spreadsheet.
+
+The first 8,900 records were extracted from a workbook snapshot last modified on 19 December 2026 UTC. The exported XLSX had SHA-256 `a0f127f38c8da55e8b3f3ac232cedd8852355e48106f05f5a722c46150a86105`. A fresh Google export can have different container metadata. The [study lock](../results/lock.json) covers the normalized files that actually enter the study.
+
+## What is reproducible
+
+The archive preserves candidate generation as data. The original search was iterative, with human and AI suggestions, public survey dictionaries, recommendations, commercial tests and follow-up additions. It had no registered search string. Replaying those judgments cannot prove completeness. Sources have their own terms of use. The MIT license applies to the project code.
+
+To extend the inventory, add stable IDs and source references, resolve the new entries at every applicable step and rerun the whole pipeline. Keep the old release intact.
+
+Run `python -m lwc.catalogue` to replay the archived choices. Stable keys let a reader challenge one decision and trace its consequences.
+
+| Round | Question | Remaining |
+|---|---|---:|
+| Start | Individually considered entries | 9,021 |
+| 1 | Is the measurement numerical, distinct and independent of personal ratings? | 6,977 |
+| 2 | Does a selected recommendation source recognize it or the construct it measures? | 1,364 |
+| 3 | Can we calculate it without chronological age? | 1,291 |
+| 4 | Does it measure a physiological state or capacity? | 1,137 |
+
+## 1 · Measurement identity
+
+The [quantitative list](../evidence/quantification.jsonl) now has 7,776 entries from 7,715 inventory rows. Of these entries, 686 are aliases and 101 require personal ratings. A [further review](../evidence/adjudication.jsonl) removed 12 instruments that depend on judgment, including ratings inside composite scores.
+
+The [recovered audit](../provenance/README.md) preserves the original 1,307 omissions. We restored one of them, the sum of both hand maxima, and added 121 distinct candidates in the [inventory review](inventory.md). This leaves 1,306 entries without a quantitative mapping.
+
+Measurements calculated from the same observations that must always agree after unit conversion share one identity. Separate blood pressure readings and their average need not agree. They can enter the inventory separately. A later [joint modelling step](model.md) removes redundant representations. Self-rating one's health and timing a standardized test have different evidential status even if both yield numbers. A numerical recall of an event or duration can still be inaccurate.
+
+## 2 · Recognition
+
+The [85 sources](../evidence/documents.jsonl) include formal guidelines, recommendations and selected public longevity protocols. They do not have equal authority. The [matching record](../evidence/recognition.jsonl) links the metric to the named construct. A proxy can qualify even if the document gives only the target construct. This is a relevance filter. It does not imply endorsement of the proxy or agreement on an optimal value.
+
+## 3 · No birthday
+
+The [age audit](../evidence/age_exclusions.jsonl) removes equations, norms and test targets that require age. Raw measurements and independently specified age-free alternatives remain eligible. Sex is used to define separate models. Measured height is allowed as an ingredient.
+
+## 4 · State or behavior
+
+The [behavior audit](../evidence/behavior_exclusions.jsonl) removes intake, activity prescriptions, adherence and similar scores. An individual's capacity on a standardized test can remain. Ambiguity remains for sleep measurements. Wrist-estimated sleep timing consistency is treated as an observed state, whereas an intended bedtime is a behavior.
+
+The judgments in these four rounds are historical research inputs with the listed corrections. The release does not claim a new systematic review or independent double coding.
+
+| Round | Kept | Removed at this step |
+|---|---:|---:|
+| 5 · Practical access | 374 | 763 |
+| 6 · Dedicated synthesis | 260 | 114 |
+| 7 · Modifiable | 251 | 9 |
+
+## 5 · Follow the number back to the person
+
+Start with the number the formula would ask for. Could someone obtain it at home, in a common gym or at the effort of routine outpatient care or bloodwork? A value that can be calculated from available readings qualifies. Booking the visit, buying a similar device or receiving a related result is insufficient.
+
+We reviewed **every one of the 1,137 measurements** left at Round 4. Of 424 earlier passes, 80 failed this check. We restored three earlier exclusions. Of 81 tests that reached this step for the first time, 27 passed. The resulting count was 424 − 80 + 3 + 27 = **374**. The [decisions](../evidence/access.jsonl) record the [route and rationale](../evidence/routes.jsonl) for each entry. A null prior decision means the measurement was absent from the earlier access screen. The [change table](access-changes.md) lists every difference.
+
+| Measurement | Decision and reason |
+|---|---|
+| Mean gum attachment loss | Exclude. The [survey protocol](https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2013/DataFiles/OHXPER_H.htm) uses site-level readings and a defined set of teeth. A routine dental exam does not reliably return the required mean or the raw chart to calculate it. A tooth count is still eligible. |
+| Sleep regularity index | Exclude. It needs matched sleep and wake states exactly 24 hours apart under a specific sampling rule. Nightly sleep duration or a proprietary regularity score cannot recreate the index. |
+| Visual acuity | An initial chart reading qualifies. A result after the [survey’s conditional refraction procedure](https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2007/DataFiles/VIX_E.htm) needs the exact procedure and fails. |
+| Spirometry | A [personal spirometer](https://spirometry.com/en/products/spirobank-smart/) can report specific baseline volumes and flows. A peak-flow meter alone cannot produce them. Individual research trials and specialist procedures require separate review. |
+| Grip and leg press | A dynamometer or common gym machine can give the specified reading. The two-hand grip sum needs a maximum on each hand. Leg press lacked suitable linked records later. |
+| C-peptide, anti-Müllerian hormone and 24-hour urine volume | Restored. A routine lab menu or a graduated container can give the result. Survey coverage and direction are separate questions. |
+| Cystatin C | Included by explicit design. An age-adjusted kidney filtration estimate cannot stand in for the concentration. |
+| Direct VO₂max, DXA compartments and high-sensitivity cardiac troponin T | Excluded by the project’s access standard. We screened field, tape and other laboratory alternatives individually. |
+
+This is a judgment about obtaining a reading. Availability and cost vary by country. A common device may disagree with the survey instrument. We have no validation of the clock across home devices.
+
+## 6 · Does a review focus on the metric?
+
+Keep measurements with an identified dedicated systematic review, meta-analysis or a dedicated pooled analysis within a larger review. A paper can examine multiple methods for measuring one construct if it evaluates the variant under consideration. A trial review using the value as an incidental readout is insufficient. The [review ledger](../evidence/reviews.jsonl) records citations and exclusions. We reused existing appraisals and checked new measurements that passed access. It establishes precedent for studying the measurement, without requiring mortality as the outcome.
+
+## 7 · Can the result change?
+
+Use [the decision ledger](../evidence/actionability.jsonl) to exclude traits that are practically fixed in adults. Height can enter a modifiable ratio. This is a feasibility judgment about changing the reading. Changing the reading need not change survival.
+
+## 8 · Require both kinds of data
+
+Of 251 measurements, 165 had quantitative observations in the study files. **158** had a usable age profile and mortality linkage for at least one sex. The two requirements can be met in different sources.
+
+1. [Fetch and verify](../lwc/files.py) the 276 public inputs from the [source manifest](../evidence/files.json). Check byte counts and SHA-256 before parsing. Original files contain public-use individual records. Do not commit those files.
+2. [Read the fixed-width files and XPT tables](../lwc/source.py). Within each survey match on participant number. Assert unique keys and matching denominators, check age and sex across historical examination files and use the separate early-survey layout in [legacy.py](../lwc/legacy.py). Preserve the survey identifier in every key.
+3. [Derive measurements](../lwc/measure.py), remove missing-value codes and invalid attempts, and pair each observation with a positive survey weight. The [coverage file](../results/coverage.json) contains checks for each survey. [Wrist data](../lwc/sleep.py) use separate quality flags.
+4. [Split by participant](../lwc/splits.py) before fitting age profiles. Reserve the 2015–18 surveys in full. For earlier surveys use the first 64 bits of SHA-256 on `lwc:boundary1:<wave>-<ID>`. A remainder below 3 modulo 10 assigns the person to the internal holdout. Keep all records from one person together. A separate salt defines development folds.
+
+The main sources are [NHANES III](https://wwwn.cdc.gov/nchs/nhanes/nhanes3/default.aspx) and [continuous NHANES](https://www.cdc.gov/nchs/nhanes/index.html) through 2018. Use the [2019 public mortality release](https://www.cdc.gov/nchs/data/datalinkage/public-use-linked-mortality-files-data-dictionary.pdf), eligible records and follow-up in months from examination. [NCHS](https://www.cdc.gov/nchs/data/datalinkage/public-use-linked-mortality-file-description.pdf) protects confidentiality by substituting some follow-up times. Vital status is unchanged. The outcome here is death from any cause.
+
+The [first follow-up study](https://wwwn.cdc.gov/Nchs/Nhanes/Nhefs/Default.aspx) uses the 1992 vital file and its own baseline and ascertainment dates. NHANES II contributes ECG reference measurements only. These earlier series can inform the single-marker screen. The multivariate analysis starts with NHANES III. See the [search ledger](../evidence/linkage.jsonl), [external reference bands](../evidence/external.json) and [availability table](../results/availability.json) for previous sources, reasons for missing coverage and current status. No available file means no support in this release. It does not establish the absence of data elsewhere.
+
+## 9 · Inspect age profiles
+
+Fit [weighted median curves](../lwc/age.py) by sex using development observations. A natural cubic spline uses evenly spaced ages and approximately one interval per 12 years, with at least three intervals. Adjust for survey intercepts and predict at the observed weight mix. Selected positive skewed measurements use a logarithm. The fitted median is transformed back to the original units.
+
+Trim endpoints with fewer than four observations at that age. Require at least 12 years of span, an early profile starting before 30 and data through at least 45, unless a separate young reference is recorded. These are pragmatic support checks. No common peak age is imposed.
+
+Inspect the [curves and five-year summaries](../results/profiles.json) for a sustained rise or fall after any development or plateau. For earlier cohorts compare the same waves with and without people not known to survive 15 years after the exam. This survivor comparison can itself induce selection. It cannot prove why a curve turns. An unresolved substantial reversal, a flat or floor-limited median or no consistent trend fails.
+
+The [visual ledger](../evidence/phases.jsonl) uses `+` for rising and `-` for falling. A range after a colon selects the reviewed extremum window. The default is the first ten observed years. An asterisk specifies a confirmed upper measurement age. Codes `r`, `n`, `f` and `x` mean reversal, inconsistent trend, flat and unavailable. [Phase resolution](../lwc/phases.py) finds the fitted extremum, records the containing five-year bracket and uses its start as the first eligible measurement age. An early boundary extremum may predate observation. These descriptive ages are uncertain and do not establish individual trajectories.
+
+## 10 · Check direction separately
+
+Compare the observed direction with [prior judgments](../evidence/directions.jsonl) and [recorded updates](../evidence/direction_updates.jsonl). A higher-is-favorable measurement should fall after its peak, a lower-is-favorable one should rise after its trough. Uncertain and incompatible cases fail. The sexes never have to agree. The [decision table](../results/phases.json) records level, bracket and any end of eligibility at measurement. An end of record coverage never truncates follow-up.
+
+Compare two participants from the **same sex, survey wave and completed year of baseline age**. The pair is informative if one dies before the other dies or is last known alive. If both follow-up times are equal or the shorter follow-up ends with censoring, skip that pair. Keep the full observed follow-up even if the person later passes a reversal age.
+
+[See all 108 individual tests and the disposition of all 251 candidates](eligibility.md)
+
+## What is estimated
+
+For participant $i$ let $T_i$ be months from examination, $D_i$ indicate death and $r_i$ be the risk-oriented measurement. For a marker that usually declines with age, use its negative. For a marker that usually rises, use its original value. The [phase ledger](../results/phases.json) fixes the direction and baseline age window.
+
+```math
+\begin{aligned}
+\mathcal{P}&=\{(i,j):D_i=1,\ T_i<T_j,\ \text{matched at entry}\}\\
+C&=\frac{\sum_{\mathcal{P}}w_iw_j\bigl[1(r_i>r_j)+\tfrac12 1(r_i=r_j)\bigr]}
+         {\sum_{\mathcal{P}}w_iw_j}.
+\end{aligned}
+```
+
+A value of 0.60 means the score got 60% of the weighted comparable pairs right, counting a tie as half. The calculation is sensitive to censoring and the mix of ages and survey periods. It gives no absolute risk. Age matching reduces confounding by age, with residual variation within a year. It does not control for existing disease, socioeconomic factors or treatment.
+
+The one-measurement screen uses the applicable examination, fasting, phase or specialized [subsample weight](../lwc/measure.py). The joint analysis uses examination weights. Each weight is divided by its survey mean among participants in the comparison. This defines a study-specific weighted pair distribution. Product weights approximate pair sampling, without joint inclusion probabilities. Do not read these values as national population estimates.
+
+## Uncertainty and decisions
+
+Each pair's weighted credit minus the weighted mean credit, divided by total pair weight, contributes to **both** people. Sum these influences by primary sampling unit within survey and stratum. Center unit totals within strata, multiplying squared deviations by $m/(m-1)$ for $m$ units. Include frame units with zero contributions where available. For a single unit use its squared total about zero. Degrees of freedom are limited by both the design and the number of units contributing earlier deaths. This is a first-order, design-aware approximation. The effective number of independent observations is much smaller than the number of pairs.
+
+Calculate pointwise 95% intervals and two-sided tests against 0.50 on the logit scale using a Student reference. Use [Benjamini–Hochberg](https://doi.org/10.1111/j.2517-6161.1995.tb02031.x) separately for 52 tests in men and 56 in women. A test with no usable standard error receives $p=1$ for adjustment. A marker passes when adjusted $p\leq 0.05$ **and** $C>0.50$ in its specified direction. There is no 0.60 threshold and no post hoc sign flip. Correlated hypotheses, previous exploration and subjective screening limit formal error-control claims.
+
+The [results](../results/screening.json) include 45 passes in men and 51 in women, with 40 in common. [Analysis code](../lwc/screen.py) · [Pair calculation](../lwc/rank.py)
+
+## Could this screen miss a curved association?
+
+Yes. In a separate [post-lock check](../lwc/supplement.py) we fitted one curve at a time on the development participants for **all 108** sex-specific tests. The same age windows, input weights and survey designs apply. We fixed the isolated-curve penalty at 0.01 and curvature multiplier at 1. We scored each curve and the directional rank in the internal holdout using the same measured participants. We adjusted tests of curved concordance and paired improvement as separate families within sex.
+
+[The check of 12 exclusions](../results/supplement.json) found four with above-chance curved rankings on the internal holdout after correction. These were PSA and the triglyceride–glucose index in men and single-hand and combined grip in women. None showed convincing adjusted **improvement over its directional rank**. New data, a reversed association, sampling noise and real curvature have different implications. This check cannot assign these discrepancies to curvature. The frozen panel remains unchanged.

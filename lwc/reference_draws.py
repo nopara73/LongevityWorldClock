@@ -18,7 +18,7 @@ from .splits import partition
 DRAWS = 1024
 SEED = 116720
 MASS, WAIST, THIGH, GRIP = 19, 20, 29, 53
-FEV1, FVC = 81, 82
+FEV1, FVC, FEV1_FVC = 81, 82, 83
 RELATIVE_GRIP, WAIST_THIGH, WWI = 6641, 7048, 7052
 
 
@@ -69,6 +69,11 @@ def enforce_ratios(drawn, measured):
     if WAIST_THIGH in drawn:
         thigh = measured[THIGH]
         drawn[WAIST_THIGH] = np.where(np.isfinite(thigh), value(WAIST) / thigh, drawn[WAIST_THIGH])
+    if FEV1_FVC in drawn:
+        # A sampled ratio cannot contradict either observed or drawn volumes.
+        # Invalid proposals are rejected with the whole joint draw.
+        with np.errstate(divide="ignore", invalid="ignore"):
+            drawn[FEV1_FVC] = value(FEV1) / value(FVC)
 
 
 def truncate_waist(z, rng, mass, waist, limits, center, sd, factor):
@@ -160,6 +165,11 @@ class SurveySampler:
         if FEV1 in drawn and FVC in measured:
             fvc = measured[FVC]
             valid &= ~np.isfinite(fvc) | (drawn[FEV1] <= fvc)
+        if FVC in drawn and FEV1 in measured:
+            first = measured[FEV1]
+            valid &= ~np.isfinite(first) | (first <= drawn[FVC])
+        if FEV1 in drawn and FVC in drawn:
+            valid &= drawn[FEV1] <= drawn[FVC]
         score = np.broadcast_to(base[:, None], valid.shape).copy()
         for k, v in drawn.items():
             f = self.features[k]

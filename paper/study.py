@@ -15,6 +15,9 @@ LABELS = {
     53: ("Handgrip strength", "Hand grip", "kgf"),
     75: ("Sleep regularity index", "Sleep regularity", "points"),
     81: ("Forced expiratory volume in one second", "FEV1", "L"),
+    82: ("Forced vital capacity", "FVC", "L"),
+    83: ("One-second volume to forced vital capacity ratio", "FEV1 / FVC", "ratio"),
+    1594: ("Mid-expiratory flow", "Mid-expiratory flow", "L/s"),
     84: ("Peak expiratory flow", "Peak flow", "L/min"),
     85: ("Fasting plasma glucose", "Fasting glucose", "mg/dL"),
     87: ("Glycated hemoglobin", "HbA1c", "%"),
@@ -23,8 +26,8 @@ LABELS = {
     118: ("Urine albumin-to-creatinine ratio", "Urine albumin / creatinine", "mg/g"),
     123: ("Serum albumin", "Serum albumin", "g/dL"),
     1125: ("C-reactive protein", "C-reactive protein", "mg/L"),
-    1801: ("Mean gum attachment loss", "Attachment loss", "mm"),
     6641: ("Relative grip strength", "Grip / mass", "kgf/kg"),
+    7074: ("Combined handgrip strength", "Both hand maxima", "kgf"),
     7048: ("Waist-to-thigh ratio", "Waist / thigh", "ratio"),
     7052: ("Weight-adjusted waist index", "Waist / square root of mass", "cm/√kg"),
 }
@@ -118,6 +121,7 @@ class Study:
         self.supplement = dataset("supplement")
         self.tuning = dataset("tuning")
         self.reference = dataset("reference")
+        self.comparison = read_json(ROOT / "provenance" / "access-comparison.json")
         self.phase = {(i["sex"], i["metric"]): i for i in self.phases["rows"]}
         self.single = {(i["sex"], i["metric"]): i for i in self.screening["tests"]}
         self.names = {i["metric"]: i["name"] for i in dataset("availability")}

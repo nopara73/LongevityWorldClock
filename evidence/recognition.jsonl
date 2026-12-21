@@ -1291,3 +1291,86 @@
 {"metric":7065,"match":"Measurement variant","target":"DNA methylation","doc":67,"ref":"https://academic.oup.com/biomedgerontology/article/80/5/glae297/7930267"}
 {"metric":7066,"match":"Measurement variant","target":"Sleep regularity","doc":40,"ref":"https://pubmed.ncbi.nlm.nih.gov/37684151/"}
 {"metric":7067,"match":"Measurement variant","target":"Resting heart rate","doc":70}
+{"metric":7068,"match":"Proxy","target":"Sense of smell","doc":80,"ref":"https://iris.who.int/server/api/core/bitstreams/7516b015-e205-43d1-883f-01f2c31af261/content"}
+{"metric":7069,"match":"Proxy","target":"Sense of smell","doc":80,"ref":"https://iris.who.int/server/api/core/bitstreams/7516b015-e205-43d1-883f-01f2c31af261/content"}
+{"metric":7070,"match":"Proxy","target":"Sense of smell","doc":80,"ref":"https://iris.who.int/server/api/core/bitstreams/7516b015-e205-43d1-883f-01f2c31af261/content"}
+{"metric":7071,"match":"Measurement variant","target":"DNA methylation","doc":67,"ref":"https://academic.oup.com/biomedgerontology/article/80/5/glae297/7930267"}
+{"metric":7072,"match":"Measurement variant","target":"DNA methylation","doc":67,"ref":"https://academic.oup.com/biomedgerontology/article/80/5/glae297/7930267"}
+{"metric":7073,"match":"Measurement variant","target":"Transcriptomic markers of aging","doc":67,"ref":"https://academic.oup.com/biomedgerontology/article/80/5/glae297/7930267"}
+{"metric":7074,"match":"Measurement variant","target":"Grip strength","doc":8}
+{"metric":7075,"match":"Direct mention","target":"AST/ALT ratio","doc":36}
+{"metric":7076,"match":"Proxy","target":"Muscle quantity","doc":79,"note":"Creatinine production depends partly on muscle. Scaling by a second filtration marker addresses some variation in kidney function. Renal and other effects remain."}
+{"metric":7077,"match":"Proxy","target":"Hepatic steatosis","doc":36,"note":"The original index predicts ultrasound-detected liver fat. It is an imperfect proxy, especially in lean participants."}
+{"metric":7078,"match":"Proxy","target":"Hepatic steatosis","doc":36,"note":"Developed to identify people with ultrasound-defined steatosis."}
+{"metric":7079,"match":"Proxy","target":"Abdominal adiposity","doc":31,"note":"Combines waist size and triglycerides as an estimate of central lipid accumulation."}
+{"metric":7080,"match":"Proxy","target":"Insulin resistance","doc":36,"note":"A fasting lipid proxy for insulin resistance. Performance can differ by population."}
+{"metric":7081,"match":"Proxy","target":"Small dense LDL","doc":30,"note":"The log molar triglyceride-to-HDL ratio tracks lipoprotein size in some populations. It cannot replace a direct particle assay."}
+{"metric":7082,"match":"Proxy","target":"Insulin resistance","doc":36,"note":"The developers compared this score with measured insulin sensitivity. The ratio does not require a fasting insulin assay."}
+{"metric":7083,"match":"Proxy","target":"Insulin resistance","doc":36,"note":"Combines the fasting lipid–glucose proxy with relative body mass. The product need not order people like either component."}
+{"metric":7084,"match":"Proxy","target":"Insulin resistance","doc":36,"note":"Combines the fasting lipid–glucose proxy with central size. The product need not order people like either component."}
+{"metric":7085,"match":"Proxy","target":"Insulin resistance","doc":36,"note":"Combines the fasting lipid–glucose proxy with central size relative to stature. The product need not order people like either component."}
+{"metric":7086,"match":"Measurement variant","target":"Cholesterol ratio","doc":4,"note":"The ratio ranks every sample like total-to-HDL. These quantities differ by a constant, not a unit conversion."}
+{"metric":7087,"match":"Proxy","target":"Free testosterone","doc":78,"note":"FAI is an indirect estimate of free androgen exposure, with important limits in men and at low binding-globulin concentrations."}
+{"metric":7088,"match":"Proxy","target":"Body fat percentage","doc":15,"note":"A specific anthropometric estimate. Its agreement with imaging varies with body size and sex."}
+{"metric":7090,"match":"Measurement variant","target":"FEV₁","doc":85,"note":"Normalization to a sex-specific low volume leaves the within-sex ranking unchanged."}
+{"metric":7091,"match":"Measurement variant","target":"FEV₁","doc":85,"note":"A height-normalized measure of expiratory function that does not need age."}
+{"metric":7095,"match":"Proxy","target":"Standing height","doc":54,"note":"Used to estimate stature when standing height is unavailable. The relationship varies across people."}
+{"metric":7096,"match":"Proxy","target":"Standing height","doc":54,"note":"The MUST tool uses this segment to estimate height. The age-specific conversion is a separate calculation."}
+{"metric":7097,"match":"Proxy","target":"Standing height","doc":54,"note":"Single-arm estimate of stature used when height cannot be measured reliably. Hand position and landmarks differ from half of measured arm span."}
+{"metric":7098,"match":"Proxy","target":"Dynamic balance and mobility","doc":52,"note":"A timed direction-change test challenges dynamic balance and agility."}
+{"metric":7099,"match":"Measurement variant","target":"Gait characteristics","doc":17,"note":"Step width measures lateral foot placement. A phone’s step length gives a different distance."}
+{"metric":7100,"match":"Proxy","target":"Muscle power","doc":17,"note":"Measures rapid production of force in a rebound. Jump height alone ignores time on the ground."}
+{"metric":7101,"match":"Proxy","target":"Aerobic endurance","doc":11,"note":"A severe-intensity cycling performance test with a fixed resistance setting. It differs from the sustained effort used to estimate functional threshold power."}
+{"metric":7103,"match":"Measurement variant","target":"Episodic memory","doc":41,"note":"A standardized memory task with a performance score."}
+{"metric":7104,"match":"Measurement variant","target":"Episodic memory","doc":41,"note":"A standardized memory task with a performance score."}
+{"metric":7105,"match":"Proxy","target":"Executive function and attention","doc":41,"note":"The task tests finding and applying a rule across patterns."}
+{"metric":7106,"match":"Measurement variant","target":"Digit Symbol Coding","doc":83,"note":"Response mode can alter the influence of fine motor speed."}
+{"metric":7107,"match":"Measurement variant","target":"Episodic memory","doc":41,"note":"A standardized memory task with a performance score."}
+{"metric":7108,"match":"Proxy","target":"General cognitive ability or IQ","doc":11,"note":"Assesses nonverbal reasoning without looking up age norms."}
+{"metric":7109,"match":"Measurement variant","target":"Color vision","doc":62,"note":"The standardized plate test assesses red-green and blue-yellow discrimination."}
+{"metric":7113,"match":"Measurement variant","target":"Heart-rate variability","doc":68}
+{"metric":7114,"match":"Measurement variant","target":"Electrocardiogram intervals","doc":43}
+{"metric":7115,"match":"Measurement variant","target":"Electrocardiogram intervals","doc":43}
+{"metric":7116,"match":"Measurement variant","target":"Electrocardiogram intervals","doc":43}
+{"metric":7117,"match":"Direct mention","target":"Rate–pressure product","doc":13,"note":"The exercise testing protocol specifies simultaneous readings and includes a resting baseline."}
+{"metric":7118,"match":"Measurement variant","target":"Heart-rate variability","doc":68}
+{"metric":7119,"match":"Measurement variant","target":"Heart-rate variability","doc":68}
+{"metric":7120,"match":"Measurement variant","target":"Atrial fibrillation","doc":31,"note":"A single long episode and several short episodes can have identical total duration."}
+{"metric":7121,"match":"Measurement variant","target":"Cardiac arrhythmias","doc":52}
+{"metric":7122,"match":"Measurement variant","target":"Cardiac arrhythmias","doc":52}
+{"metric":7123,"match":"Measurement variant","target":"Cardiac arrhythmias","doc":52}
+{"metric":7124,"match":"Measurement variant","target":"Cardiac arrhythmias","doc":52,"note":"The existing total burden counts premature ventricular beats whether isolated or in sequence."}
+{"metric":7126,"match":"Measurement variant","target":"Sleep stages measured by polysomnography","doc":38}
+{"metric":7127,"match":"Measurement variant","target":"Sleep-disordered breathing","doc":37,"note":"Subset of events with absent respiratory effort."}
+{"metric":7128,"match":"Measurement variant","target":"Sleep-disordered breathing","doc":37,"note":"Includes respiratory effort-related arousals that can be missed by the apnea–hypopnea index."}
+{"metric":7129,"match":"Measurement variant","target":"Nocturnal oxygen desaturation","doc":37}
+{"metric":7130,"match":"Measurement variant","target":"Accelerometer activity","doc":68}
+{"metric":7131,"match":"Measurement variant","target":"Accelerometer activity","doc":68}
+{"metric":7132,"match":"Proxy","target":"Circadian sleep–wake patterns","doc":38,"note":"Captures day-to-night contrast without preserving absolute movement volume. Sleep and movement habits both influence the result."}
+{"metric":7133,"match":"Proxy","target":"Sleep timing and regularity","doc":40,"note":"Clock-time structure of rest and activity can reflect sleep timing. It can also reflect work and exercise schedules."}
+{"metric":7134,"match":"Proxy","target":"Circadian sleep–wake patterns","doc":38,"note":"Hour-to-hour fragmentation of the rest–activity rhythm. Differs from variability of sleep onset between days."}
+{"metric":7135,"match":"Direct mention","target":"Primary aldosteronism testing","doc":31,"note":"The Brazilian hypertension guideline includes aldosterone measurement and plasma renin assessment in the workup for secondary hypertension."}
+{"metric":7136,"match":"Direct mention","target":"Primary aldosteronism testing","doc":31,"note":"The Brazilian hypertension guideline includes aldosterone measurement and plasma renin assessment in the workup for secondary hypertension."}
+{"metric":7137,"match":"Direct mention","target":"Primary aldosteronism testing","doc":31,"note":"The Brazilian hypertension guideline includes aldosterone measurement and plasma renin assessment in the workup for secondary hypertension."}
+{"metric":7138,"match":"Measurement variant","target":"Aldosterone and renin assessment","doc":31,"note":"The activity-based ratio is a screen for primary aldosteronism. Assay units affect thresholds."}
+{"metric":7139,"match":"Measurement variant","target":"Plasma free metanephrines","doc":31,"note":"The measurements are used to look for catecholamine-producing tumors in secondary hypertension."}
+{"metric":7140,"match":"Measurement variant","target":"Plasma free metanephrines","doc":31,"note":"The measurements are used to look for catecholamine-producing tumors in secondary hypertension."}
+{"metric":7146,"match":"Proxy","target":"Male fertility","doc":34,"note":"A semen characteristic with a denominator that differs from concentration and motile fraction."}
+{"metric":7147,"match":"Proxy","target":"Male fertility","doc":34,"note":"A semen characteristic with a denominator that differs from concentration and motile fraction."}
+{"metric":7157,"match":"Measurement variant","target":"Epigenetic clocks","doc":67,"note":"This trained algorithm estimates age from measured methylation."}
+{"metric":7158,"match":"Measurement variant","target":"Protein-based molecular age","doc":68,"note":"A specified set of measured plasma proteins is used to estimate age."}
+{"metric":7159,"match":"Measurement variant","target":"Protein-based molecular age","doc":68,"note":"A specified set of measured plasma proteins is used to estimate age."}
+{"metric":7170,"match":"Proxy","target":"Cardiorespiratory fitness","doc":16,"note":"How rapidly oxygen uptake increases with ventilation. The existing ventilation-to-carbon dioxide slope has a different numerator and denominator."}
+{"metric":7171,"match":"Measurement variant","target":"Maximal exercise effort","doc":16,"note":"The gas exchange test can assess maximal effort. Resting respiratory quotient cannot determine the peak exchange ratio."}
+{"metric":7172,"match":"Measurement variant","target":"Ventilatory efficiency","doc":16,"note":"End-tidal gas tension characterizes the ventilatory response to exercise."}
+{"metric":7174,"match":"Proxy","target":"Ankle–brachial index","doc":30,"note":"A measure of peripheral arterial insufficiency, particularly where arteries at the ankle are difficult to compress."}
+{"metric":7175,"match":"Proxy","target":"Blood pressure","doc":27,"note":"Within a calibration study the delay can track changes in pressure. It cannot give absolute pressure without calibration."}
+{"metric":7179,"match":"Measurement variant","target":"Episodic memory","doc":41,"note":"The task tests forming and retrieving associations between patterns and locations."}
+{"metric":7180,"match":"Measurement variant","target":"Digit span or working memory","doc":41,"note":"Spatial updating uses a different task from repeating numbers."}
+{"metric":7181,"match":"Measurement variant","target":"Processing speed","doc":83,"note":"Adds selection between two responses."}
+{"metric":7182,"match":"Measurement variant","target":"Muscle power","doc":17,"note":"The 2026 Healthspan guidelines, Table 5a, distinguish watts per kg from a maximal load."}
+{"metric":7183,"match":"Measurement variant","target":"Muscle power","doc":17,"note":"A single-joint contraction under a specified load. Peak torque alone has no velocity term."}
+{"metric":7184,"match":"Measurement variant","target":"Muscle strength","doc":14,"note":"Knee extension isolates a different movement from the leg press."}
+{"metric":7185,"match":"Measurement variant","target":"Transcriptomic markers of aging","doc":67,"note":"The ageing consensus discusses transcriptomics. MALAT1 is an RNA candidate in studies of frailty (PMID 37117750). The consensus does not endorse this particular transcript."}
+{"metric":7186,"match":"Measurement variant","target":"Transcriptomic markers of aging","doc":67,"note":"The cited aging study specifically evaluated circulating miR-21. The consensus recognizes the broader transcriptomic approach."}
+{"metric":7187,"match":"Measurement variant","target":"Species relative abundance","doc":64,"note":"The microbiome consensus discusses reporting key taxa, including the problem with fixed reference ranges for individual species."}

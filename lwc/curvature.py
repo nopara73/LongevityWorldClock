@@ -1,6 +1,6 @@
 """Choose curvature separately after fixing the development menus.
 
-The historical panel and shared setting are held fixed. For each target,
+The selected panel and shared setting are held fixed. For each target,
 change one penalty at a time and jointly refit the whole panel. Compare
 models only within a validation fold and only where both targets were
 observed. No audit or later records enter these fits.
@@ -15,7 +15,7 @@ from .files import RESULTS, read_json, write_json
 from .splits import N_FOLDS
 from .train import name, prepare, serialize, setting
 
-BASELINE = "v2026-12-21.2"
+BASELINE = "Shared smoothing"
 MULTIPLIERS = (1.0, 0.1, 0.01, 0.001, 0.0001)
 BANDS = ("low", "middle", "high")
 

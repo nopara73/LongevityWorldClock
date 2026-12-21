@@ -83,15 +83,15 @@ def test_validation_balances_bands_and_rejects_unstable_weakening():
 
 
 @pytest.mark.parametrize("side", ["men", "women"])
-def test_exact_replay_of_tagged_baseline(side):
+def test_frozen_shared_smoothing_formulas_and_scales(side):
     expected = {
         "men": (
-            "79205ea34f33b41fa7f54eeb217d9e61f1dbedc1d21d6fb24b49b452162f62d7",
-            "842c3e6e8c341755b0a2fd725f1d5e75c6eae5221b083522a2c5a50384f78bc8",
+            "98ae36f46c3e96f224b73bfc285862267b683bfe45a60614d1eeddf0035a26f2",
+            "9516253c67efd11cd46755a0fc7e7c49fe646f72a9fd3037cc784ff581b1d1d3",
         ),
         "women": (
-            "ccfe399f6421efae0092be73ddc6709a659c991ec0eb5126860bc3c1db3b7fb9",
-            "90f524671220f81ddc257e5b8a1c8a9d5899c620830de0760efff6a1c45b16e5",
+            "9682e8a1e0cece225d4c16263978ef6749c3375490e1af257a47bc98909423cd",
+            "832741fffba442d122a917b09d201488051cc1beda7fc6ad484cdcf120771af6",
         ),
     }
     for tag, digest in zip(("formula", "years"), expected[side], strict=True):
@@ -115,7 +115,8 @@ def test_all_released_curves_and_tail_comparisons(side):
         assert record["metric"] == new["metric"]
         replay = choose(record["runs"], study["grid"])
         assert replay["rho"] == record["rho"]
-        assert not describe(old)["turns"]
+        shared_turns = {"men": {20: 1}, "women": {85: 1, 123: 1}}
+        assert len(describe(old)["turns"]) == shared_turns[side].get(old["metric"], 0)
         current = describe(new)
         assert current["flat"] == shape["flat"]
         assert len(current["turns"]) == len(shape["turns"])
@@ -183,14 +184,22 @@ def test_known_shape_counts_come_from_all_repeats():
             assert summary == experiment["summary"][side]
 
 
-def test_both_grip_terms_and_pressure_plateau():
+def test_shared_waist_reading_can_reverse_a_single_term():
     terms = {t["metric"]: t for t in formula("men")["terms"]}
 
-    # Body mass is fixed. A grip-only comparison would miss the second effect.
-    def total(kgf):
-        return contribution(terms[53], kgf) + contribution(terms[6641], kgf / 80)
+    def pair(cm):
+        waist = contribution(terms[20], cm)
+        return waist, waist + contribution(terms[7048], cm / 55)
 
-    assert total(30) > total(40) > total(50) > total(60)
-    assert 0 < total(80) - total(62) < 0.001
-    assert contribution(terms[7], 85) == contribution(terms[7], 100)
-    assert contribution(terms[7], 100) < contribution(terms[7], 140)
+    start, end = pair(90), pair(100)
+    assert start[0] > end[0]
+    assert start[1] < end[1]
+
+
+def test_revised_curves_allow_multiple_turns_and_plateaus():
+    terms = {t["metric"]: t for t in formula("women")["terms"]}
+    turns = describe(terms[123])["turns"]
+    assert [p["kind"] for p in turns] == ["min", "max", "min"]
+    assert [p["at"] for p in turns] == pytest.approx([4.07644, 4.22656, 4.44386], abs=0.00001)
+    assert contribution(terms[84], 650) == contribution(terms[84], 690)
+    assert contribution(terms[84], 300) > contribution(terms[84], 650)

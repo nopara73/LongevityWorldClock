@@ -28,6 +28,48 @@ def keytext(row):
     return (row["name"].casefold(), row["metric"])
 
 
+def access_changes(study):
+    """Make it possible to audit rejected cases without loading JSON."""
+    ledger = Ledger()
+    rows = lines("access")
+    previous = sum(x["prior_allow"] is True for x in rows)
+    kept = sum(x["allow"] for x in rows)
+    if kept != study.screen["rounds"][5]:
+        raise ValueError("Change log and access screen disagree")
+    result = [
+        "# Changes to the accessibility screen",
+        f"Of {len(rows):,} candidates, {kept:,} passed. The earlier screen accepted "
+        f"{previous} out of {sum(x['prior_allow'] is not None for x in rows):,}. "
+        "See the [rule and the full set of decisions](access.md).",
+    ]
+    for heading, prior, now in [
+        ("No longer accessible", True, False),
+        ("Restored", False, True),
+        ("New to this screen", None, None),
+    ]:
+        selected = [
+            x for x in rows if x["prior_allow"] is prior and (now is None or x["allow"] is now)
+        ]
+        result.append(f"## {heading} · {len(selected)}")
+        table = ["| ID | Measurement | Prior route | Current decision |", "|---:|---|---|---|"]
+        selected.sort(key=lambda x: (x["route"], x["measure"].casefold()))
+        routes = {}
+        for x in selected:
+            routes[x["route"]] = ledger.routing[x["route"]]
+            status = "Keep" if x["allow"] else "Remove"
+            table.append(
+                f"| {x['metric']} | {cell(x['measure'])} | {cell(x['prior_route'] or '—')} | "
+                f"{status} · {cell(x['route'])} |"
+            )
+        result.append("\n".join(table))
+        for key, row in routes.items():
+            link = row.get("source", row.get("reference"))
+            result.append(
+                f"**{key}.** {row['definition']}" + (f" [Source]({link})" if link else "")
+            )
+    return "\n\n".join(result) + "\n"
+
+
 def appendix(study):
     rows = Ledger()
     content = [

@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import numpy as np
 import pandas as pd
+from scipy.special import expit
 
 from .catalogue import replay
 from .files import RESULTS, write_json
@@ -78,6 +79,7 @@ UNITS = {
     143: "per day",
     165: "ms",
     526: "m²",
+    847: "nmol/L",
     848: "IU/L",
     892: "correct / 32",
     951: "µIU/mL",
@@ -92,6 +94,7 @@ UNITS = {
     1049: "per 100 WBCs",
     1055: "%",
     1056: "%",
+    1093: "ng/mL",
     1100: "ng/dL",
     1111: "µg/dL",
     1112: "ng/dL",
@@ -200,6 +203,31 @@ def common(d, put, get, ht, wt, fvc1, fvc, fev6, fast_hours, tg, glucose, insuli
         male, waist / (36.58 + 1.89 * bmi) * 1.52 / 0.81
     )
     put(6640, base * (0.01129 * tg) / (0.02586 * hdl))
+    # These composite measures all require measurements from the same examination.
+    put(7075, get(120) / get(119).where(get(119) > 0))
+    put(7076, 100 * get(109) / get(117).where(get(117) > 0))
+    if d.wave.iloc[0] != "III":  # GGT available only in phase 2 of III
+        z = (
+            0.953 * np.log(tg.where(tg > 0))
+            + 0.139 * bmi
+            + 0.718 * np.log(get(125).where(get(125) > 0))
+            + 0.053 * waist
+            - 15.745
+        )
+        put(7077, 100 * expit(z))
+    # Kahn reassigns only a nonpositive difference. Preserve 0.1 through 0.9 cm.
+    excess = waist - np.where(male, 65, 58)
+    put(7079, excess.mask(excess <= 0, 1.0) * (0.01129 * tg))
+    ratio = tg / hdl.where(hdl > 0)
+    put(7080, ratio)
+    put(7081, np.log10(ratio.where(ratio > 0) * (0.01129 / 0.02586)))
+    put(7082, bmi * np.log(2 * glucose + tg) / np.log(hdl.where(hdl > 1)))
+    put(7083, get(6626) * bmi)
+    put(7084, get(6626) * waist)
+    put(7085, get(6626) * waist / ht)
+    put(7086, non_hdl / hdl.where(hdl > 0))
+    put(7087, (1000 / 288.42) * get(138) / get(1104).where(get(1104) > 0))
+    put(7088, hip / height_m**1.5 - 18)
 
 
 def legacy_iii(d, put, get):
@@ -226,9 +254,6 @@ def legacy_iii(d, put, get):
     put(165, d.CNPMENRT.where(d.CNPMENRT.between(1, 5000)))
     trial = d[[f"CNPCORR{i}" for i in range(1, 5)]]
     put(892, trial.where(trial.ge(0) & trial.le(8)).sum(axis=1, min_count=4))
-    for idx, field in [(159, "PC"), (1801, "LA")]:
-        sites = d.filter(regex=rf"^DEP[UL][MB]{field}\d+$")
-        put(idx, sites.where(sites.lt(99) & sites.ge(0)).mean(axis=1))
     ecg(put, col("ECPRATE"), col("ECPQRS"), col("ECPQT"))
     ht = col("BMPHT").where(d.BMPHTFLG.isin([0, 2]))
     wt = col("BMPWT").where(d.BMPWTFLG.eq(0))
@@ -310,6 +335,7 @@ III_FIELDS = {
     474: "BMPTRI",
     528: "PEP6G1",
     529: "PEP6H1",
+    847: "C1PSI",
     848: "FHPSI",
     850: "PSP",
     864: "UAP",
@@ -332,7 +358,7 @@ III_MISSING = {
         888: "GRPDIF FEP TCP HDP AAP ABP SGP BUP ASPSI ATPSI AMP PEP6DR ECPRATE ECPQT ECPQRS PEP6G1 PEP6H1 PEP6I1 PEP6G3 PEP6H3 PEP6I3",
         5555: "BMPTRI BMPSUB BMPSUP",  # Too thick for the caliper
         8888: "RCPSI MOP TIP PXP FRP TGP FBP SKPSI SCP PSP UAP TBP CEP TRP GGPSI LDPSI APPSI TPP GHP LHPSI BMPARMC SPPFEV1 HOPSI VDPSI T4P",
-        88888: "PHPFAST WCPSI LMPPCNT LMP HGP HTP MVPSI MCPSI MHP RWP PLPSI PVPSI DWP FOPSI CRP NAPSI CLPSI G1P URP FHPSI BMPHT BMPWAIST BMPBUTTO BMPTHICI SPPPEAK SPPFEV6 SPPFVC SPPMMEF",
+        88888: "PHPFAST WCPSI LMPPCNT LMP HGP HTP MVPSI MCPSI MHP RWP PLPSI PVPSI DWP FOPSI CRP NAPSI CLPSI G1P C1PSI URP FHPSI BMPHT BMPWAIST BMPBUTTO BMPTHICI SPPPEAK SPPFEV6 SPPFVC SPPMMEF",
         888888: "VBP I1P UBP BMPWT THP",
     }.items()
     for n in names.split()
@@ -392,6 +418,7 @@ DIRECT = {
     528: "BPXSY1",
     529: "BPXSY2",
     792: "LBXSCK",
+    847: "LBXCPSI",
     848: "SSTFSH LBXFSH",
     850: "LBXSPH LBDSPH",
     864: "LBXSUA",
@@ -408,6 +435,7 @@ DIRECT = {
     1033: "LBXMPSI",
     1040: "LBXMOPCT",
     1049: "LBXNRBC",
+    1093: "SSTAMH",
     1098: "SSTLUH LBXLH",
     1099: "LBXPT21",
     1100: "SSTPG4",
@@ -460,7 +488,13 @@ def continuous(d, put, get):
     if "MGXH1T1" in d:
         trials = d.filter(regex=r"^MGXH[12]T[123]$")
         flags = d[[k + "E" for k in trials]].set_axis(trials.columns, axis=1)
-        put(53, trials.where(flags.eq(1)).max(axis=1))
+        valid = trials.where(flags.eq(1))
+        put(53, valid.max(axis=1))
+        # Addition keeps the sum missing if either hand has no valid effort.
+        put(
+            7074,
+            valid.filter(regex="^MGXH1").max(axis=1) + valid.filter(regex="^MGXH2").max(axis=1),
+        )
     if "MSXWTIME" in d:
         put(64, 6.096 / d.MSXWTIME.where(d.MSXWTIME.between(0.5, 300)))
     if wave in "GH":
@@ -479,11 +513,7 @@ def continuous(d, put, get):
         put(6623, pd.concat(cols, axis=1).mean(axis=1, skipna=False))
     if "VIDRVA" in d:
         initial = d.VIDRVA.where(d.VIDRVA.between(20, 200))
-        final = initial.where(
-            initial.lt(30), d.VIDROVA.where(initial.ge(30) & d.VIDROVA.between(20, 200))
-        )
         put(1770, np.log10(initial / 20))
-        put(1768, np.log10(final / 20))
     if "CSXCHOOD" in d:
         keys = "CSXCHOOD CSXSBOD CSXSMKOD CSXLEAOD CSXSOAOD CSXGRAOD CSXONOD CSXNGSOD".split()
         obs = d[keys]
@@ -493,21 +523,6 @@ def continuous(d, put, get):
             .astype(float)
             .where(obs.notna())
             .sum(axis=1, min_count=8),
-        )
-    for i, s in [(159, "PC"), (1801, "LA")]:
-        # Restrict the partial and full-mouth exams to comparable facial sites.
-        vals = d.filter(regex=rf"^OH[DX]\d\d{s}[MS]$")
-        if not vals.empty:
-            put(i, vals.where(vals.lt(99) & vals.ge(0)).mean(axis=1))
-    # Reproduce the frozen 2011–18 dental screen. OHXDEN_C has surface
-    # strings too, but uses a different status field (OHASCST3).
-    if wave in "GHIJ" and "OHX02CSC" in d:
-        matrix = d[[f"OHX{j:02}CSC" for j in range(2, 32) if j not in (16, 17)]]
-        put(
-            6508,
-            matrix.apply(lambda s: s.str.contains("[0-4]", na=False))
-            .sum(axis=1)
-            .where(d.OHDDESTS.eq(1)),
         )
     t = get(138) * 1e-8 / 288.42
     shbg = get(1104) * 1e-9
@@ -537,15 +552,15 @@ def continuous(d, put, get):
     )
 
 
-FAST = {85, 951, 953, 961, 6603, 6645}
-TRIG = {93, 97, 1229, 1230, 2655, 2719, 6626, 6640}
+FAST = {85, 847, 951, 953, 961, 6603, 6645}
+TRIG = {93, 97, 1229, 1230, 2655, 2719, 6626, 6640, 7077, 7079, 7080, 7081, 7082, 7083, 7084, 7085}
 THYROID = {136, 137, 1111, 1112, 1113, 1215, 1216}
-SEX_STEROIDS = {139, 848, 1098, 1100, 1104}
+SEX_STEROIDS = {139, 848, 1093, 1098, 1100, 1104, 7087}
 
 
 def design_weight(d, wave, k):
     if wave == "III":
-        if k in (FAST | TRIG) - {953, 961}:
+        if k in (FAST | TRIG) - {847, 953, 961}:
             return d.WTPFSD6
         if k in (98, 1222):
             return d.WTPFEX1
@@ -575,7 +590,7 @@ def design_weight(d, wave, k):
             return d[("LAB18T4" if wave == "A" else "L40T4") + "_WTSTH" + period]
         if "THYROD_WTSA2YR" in d:
             return d.THYROD_WTSA2YR
-    if k == 117:
+    if k in (117, 7076):
         return d["SSCARD_WTSSCB4Y" if wave in "AB" else "SSCARD_WTSSCB2Y"]
     if k == 142:
         return d.SSUSG_WTSSUG2Y

@@ -1,25 +1,82 @@
-{"route":"Advanced physiology","definition":"Direct gas exchange, calorimetry or invasive testing exceeds ordinary home, gym or outpatient access."}
-{"route":"Anthropometry","definition":"A scale, tape or caliper and ordinary arithmetic suffice."}
-{"route":"Common panel","definition":"Use only the specified routine lab and cuff inputs. Require the complete fixed panel. Omit RBC folate from its definition."}
-{"route":"Common specimen","definition":"A routine urine, stool, fingerstick or other simple sample suffices."}
-{"route":"Cystatin C","definition":"Cystatin C qualifies by design, including a calculation using it alone. Local availability varies."}
-{"route":"Estimate","definition":"Only a specified, age-free estimate from simple readings is eligible. A DXA measurement cannot stand in for this estimate."}
-{"route":"Extended collection","definition":"A timed challenge or collection, extra clinical samples or multiple supervised draws exceed a routine test."}
-{"route":"Extended monitoring","definition":"The exact protocol requires extended clinical monitoring, sleep staging or a dedicated glucose sensor."}
-{"route":"Field test","definition":"Ordinary timing, distance, a chair or standard gym equipment suffices."}
-{"route":"Hand dynamometer","definition":"An inexpensive dynamometer and basic body measurements suffice."}
-{"route":"Home sensor","definition":"A phone or wearable can provide a specified estimate. Laboratory sleep stages and proprietary age corrections are excluded."}
-{"route":"Imaging","definition":"The specified result needs a scan, specialized ultrasound or regional imaging."}
-{"route":"Molecular panel","definition":"This version requires genotyping, sequencing, methylation, a proteomic platform or other specialized molecular measurements."}
-{"route":"Record","definition":"Dates, documented events or straightforward counts suffice."}
-{"route":"Resting ECG","definition":"These intervals appear on a routine resting electrocardiogram."}
-{"route":"Routine examination","definition":"A standard check at a primary care, eye, hearing or dental clinic supplies the reading."}
-{"route":"Routine laboratory","definition":"A routine outpatient blood sample, panel or calculation from those results suffices."}
-{"route":"Simple task","definition":"A short task can be scored by time, correct responses or errors. Use raw scores only."}
-{"route":"Special assay","definition":"An assay outside usual outpatient panels, specialized processing or a reference laboratory is required under this access policy."}
-{"route":"Special hardware","definition":"This protocol requires raw impedance or reactance beyond a typical body scale."}
-{"route":"Specialist assessment","definition":"The exact instrument needs licensed, specialist or trained scoring. A different free test cannot supply its result."}
-{"route":"Spirometry","definition":"Baseline spirometry, a flow meter or a calculation from those readings suffices. No gas exchange testing."}
-{"route":"Supervised protocol","definition":"This exact manoeuvre, challenge or sequence needs clinical or specialist supervision or apparatus."}
-{"route":"Vitals","definition":"A cuff, oximeter, thermometer or pulse count at home or in primary care suffices."}
-{"route":"Wearable","definition":"An ordinary pulse sensor, chest strap or wearable can record the required signal. Use a specified interval and sensor."}
+{"route":"Acuity chart","allow":true,"definition":"Read the stated eye and distance on a standard chart with the specified correction. Convert the visual fraction to logMAR when needed."}
+{"route":"Analyzer-specific platelet indices","allow":false,"definition":"A routine count and mean platelet volume do not report the distribution width."}
+{"route":"Annual change","allow":false,"definition":"A new measurement cannot provide an earlier matched baseline from a different year."}
+{"route":"Anti-Müllerian hormone","allow":true,"definition":"A consumer can order an AMH test as a single blood draw and receive the actual concentration. No fertility imaging or specialized calculation is required.","source":"https://www.questhealth.com/product/amh-marker-test/37227M.html"}
+{"route":"Audiogram","allow":true,"definition":"Read the ear and frequency from a standard threshold audiogram. For a pure-tone average take the mean of the four named values. A hearing category or overall average is insufficient.","source":"https://www.asha.org/policy/GL2005-00014/"}
+{"route":"Audiometer retest","allow":false,"definition":"The second 1 kHz repeat is a quality check. A routine audiogram supplies the reported threshold, not the individual repeat."}
+{"route":"Beat intervals","allow":true,"definition":"Use the named resting interval statistic from a compatible chest sensor and standard heart-rate variability software. Use a fixed recording window and units. A proprietary readiness score is insufficient.","source":"https://www.kubios.com/hrv-scientific-lite/"}
+{"route":"Blood count","allow":true,"definition":"Use the numerical full blood count or differential. RDW-CV and RDW-SD are different report fields. Use only the named field when reported."}
+{"route":"Blood gas analysis","allow":false,"definition":"A blood gas sample and analyzer are required. A pulse oximeter or ordinary chemistry panel measures a different quantity."}
+{"route":"C-peptide","allow":true,"definition":"An ordinary lab draw can return a C-peptide concentration directly. A multi-draw challenge or an insulin resistance score alone does not qualify.","source":"https://www.questhealth.com/product/insulin-resistance-test-panel/36509M.html"}
+{"route":"Calculated routine results","allow":true,"definition":"All ingredients are measurements that a routine laboratory and standard anthropometry can report. Apply the named equation to the correct units."}
+{"route":"Chart events over time","allow":false,"definition":"A reliably classified series of illnesses or time-loss events needs a case definition and longitudinal adjudication. A recollection alone is insufficient."}
+{"route":"Clinical collection protocol","allow":false,"definition":"Requires a challenge, serial blood draws, measured clearance or a timed laboratory collection with special handling or corrections."}
+{"route":"Clinical exercise assessment","allow":false,"definition":"The prescribed reading requires calibrated loading, a force platform, exercise samples, a disturbance rig or measurements during a supervised protocol."}
+{"route":"Clinical monitoring","allow":false,"definition":"Requires a dedicated clinical recorder, monitored night or diagnostic series beyond routine pulse or cuff readings."}
+{"route":"Clinical perimetry","allow":false,"definition":"A simple acuity chart cannot yield an instrumented visual field."}
+{"route":"Clinical posturography","allow":false,"definition":"A timed stance cannot supply force-platform center-of-pressure trajectories."}
+{"route":"Coagulation report","allow":true,"definition":"Use reported PT, aPTT or fibrinogen measured by a clinical coagulation laboratory. These can be ordered as routine blood draws in the reference market.","source":"https://synlab.hu/content/pricelist/SYNLAB-arlista_Klinikai-kemia_20261201.pdf"}
+{"route":"Continuous glucose protocol","allow":false,"definition":"The specified windows or summaries require a dedicated continuous glucose sensor worn over days. This study retains its exclusion of dedicated medical monitoring even where a sensor is sold over the counter."}
+{"route":"Cystatin C","allow":true,"definition":"Allow cystatin C by explicit design, including the fixed adult calculation using it. An age-adjusted eGFR cannot replace the concentration."}
+{"route":"DXA ingredients","allow":false,"definition":"The specified index uses DXA mass. A scale or a different fat estimate does not supply that ingredient."}
+{"route":"Dental history by tooth","allow":false,"definition":"A formal per-tooth caries classification or cause of a missing tooth needs specific dental scoring. Counting teeth alone cannot supply it."}
+{"route":"Drug challenge","allow":false,"definition":"The specified post-bronchodilator measurement requires a drug challenge. Ordinary baseline home testing does not supply it."}
+{"route":"ECG printout","allow":true,"definition":"Read the rate and reported intervals from a routine resting ECG printout. QTc can be calculated from QT and rate. Manual waveform interpretation is excluded."}
+{"route":"Ear-specific adaptive speech test","allow":false,"definition":"A general hearing score does not give the specified 50% digit-triplet signal-to-noise threshold for each ear."}
+{"route":"Eye pressure","allow":true,"definition":"Use the numerical tonometry reading from a routine eye examination."}
+{"route":"Field or gym test","allow":true,"definition":"Use the specified distance, time, repetitions, load, reach or power calculated from ordinary gym or home readings. This is a feasibility judgment, not an exercise prescription."}
+{"route":"Fixed common panel","allow":true,"definition":"Require all 17 fixed routine blood and cuff results. Serum folate and other stated ingredients are required. A partial count cannot substitute for the fixed panel."}
+{"route":"Force gauge","allow":true,"definition":"Use a hand or pinch force gauge with the appropriate scale. For endurance the display must permit timing a sustained force. Use weight and height when specified."}
+{"route":"Gym power display","allow":true,"definition":"Use a stationary cycle that displays watts under an explicit timed or incremental workload protocol."}
+{"route":"Home glucose","allow":true,"definition":"A meter displays glucose. Record the time since eating."}
+{"route":"Imaging or scan","allow":false,"definition":"The exact result needs imaging, a specialized scan or a score made with such measurements. A tape or consumer-scale estimate is not the specified scan."}
+{"route":"Individual spirometry trials","allow":false,"definition":"The specified timed subvolume, selected trial or historical flow field is outside the basic home readout or has ambiguous units. Do not infer a trial from the best summary."}
+{"route":"Individual strides","allow":false,"definition":"Requires a sequence of valid individual strides with turns excluded. Routine summaries report averages."}
+{"route":"Instrumented skin or hair test","allow":false,"definition":"Quantification requires a dedicated skin or hair instrument."}
+{"route":"Known record or count","allow":true,"definition":"Count directly observable events, or read an already documented date, count or physical measurement. Historical records may be missing for some people."}
+{"route":"Laboratory sleep staging","allow":false,"definition":"The specified stage, arousal, limb movement or EEG measurement needs sleep-laboratory signals. A watch estimate is a different protocol."}
+{"route":"Licensed or trained testing","allow":false,"definition":"Needs licensed tests, dedicated platforms or professional administration and scoring. An open task with a similar name is insufficient."}
+{"route":"Lung age from FEV1","allow":true,"definition":"Calculate the published estimate directly from recorded FEV1, height and sex."}
+{"route":"Measured urine volume","allow":true,"definition":"Use a graduated container for a first void or the full stated day. No assay, correction for missed samples or clinical visit is needed."}
+{"route":"Minute-by-minute sleep matching","allow":false,"definition":"Needs seven noon-to-noon windows and at least 4,320 valid minute pairs with sleep, wake and missing wear distinguished. An ordinary sleep summary cannot supply those states.","source":"https://developer.apple.com/documentation/healthkit/hkcategoryvaluesleepanalysis"}
+{"route":"Molecular or genetic panel","allow":false,"definition":"Requires genotyping, sequencing, methylation, microbiome profiling, specialty molecular quantification or a calculation that relies on such data."}
+{"route":"NMR lipoprotein panel","allow":false,"definition":"Requires particle, subclass or molecular fractions unavailable from a routine lipid panel."}
+{"route":"Named cognitive assessment","allow":false,"definition":"The score depends on the particular research battery, scoring instructions or trained administration. A generic online exercise or clinic impression is not the specified score."}
+{"route":"Nightly summary","allow":true,"definition":"Read durations, timing or deviation from a sleep app or recording device. A weekly spread can be calculated from the displayed nightly numbers.","source":"https://support.ouraring.com/hc/en-us/articles/4403155260307-Sleep-Graphs"}
+{"route":"Optical prescription","allow":true,"definition":"Use the sphere and half the cylinder recorded on the prescription."}
+{"route":"Ordinary laboratory","allow":true,"definition":"Use a numerical result in ordinary outpatient chemistry, lipids, hematology, hormones or immunoassays, including a standard fasting sample. Availability varies by country and lab.","source":"https://www.ondemand.labcorp.com/health-and-wellness-tests"}
+{"route":"Peak cough flow","allow":true,"definition":"A handheld peak-flow meter gives a direct cough reading using the stated maneuver."}
+{"route":"Prescribed exercise stages","allow":false,"definition":"The specified warm-up, stage or recovery reading belongs to a particular supervised exercise protocol. A pulse trace alone is insufficient."}
+{"route":"Proteomic readout","allow":false,"definition":"A relative abundance from the specified proteomic platform cannot be substituted with a similarly named clinical concentration."}
+{"route":"Pulse monitor","allow":true,"definition":"Use time-stamped heart rates on an ordinary sports monitor, including measured peak and recovery times. Specify the activity and timing."}
+{"route":"Quantitative sample result","allow":false,"definition":"A screening kit or routine qualitative or banded report does not give the specified concentration. Quantitative specialty services may be available."}
+{"route":"Raw impedance","allow":false,"definition":"The study version uses a specific resistance measurement at 50 kHz and a calibration equation. A retail scale’s proprietary estimate cannot provide this result. A different tape or skinfold estimate is a separate candidate."}
+{"route":"Refraction sequence","allow":false,"definition":"The requested result depends on the survey retest, a conditional automated refraction or the median of device trials. An ordinary prescription does not give this sequence.","source":"https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2007/DataFiles/VIX_E.htm"}
+{"route":"Reported spirometry","allow":true,"definition":"Read the named baseline volume or flow from a personal spirometer that reports it. Use the displayed measurements for ratios. A peak flow meter alone cannot give forced volumes.","source":"https://spirometry.com/en/products/spirobank-smart/"}
+{"route":"Routine urine test","allow":true,"definition":"Use numerical results on an ordinary urinalysis, spot chemistry or protein-to-creatinine report. Counts given only as bands are inadequate."}
+{"route":"Serial clinic visits","allow":false,"definition":"Requires a series of comparable visit means over time. One ordinary visit or a set of repeat readings that day cannot give between-visit variability."}
+{"route":"Site-specific dental chart","allow":false,"definition":"Requires professional site-by-site probing and a particular aggregation. A routine dental screen or pocket code does not supply that number.","source":"https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2013/DataFiles/OHXPER_H.htm"}
+{"route":"Special apparatus","allow":false,"definition":"The exact result depends on phase angle, reactance or resistance from a suitable impedance device. A routine body-weight reading is insufficient."}
+{"route":"Special assay","allow":false,"definition":"Special-purpose diagnostic, research, acute-care or reference-lab test outside the ordinary outpatient benchmark. A blood specimen alone does not establish routine availability."}
+{"route":"Special collection series","allow":false,"definition":"The exact collection order, second specimen, timed paired specimens or complete exam series requires reproducing a collection protocol. One random specimen does not provide it."}
+{"route":"Specialized cycling power","allow":false,"definition":"A short maximal sprint needs controlled load and instantaneous power or a decline series. An ordinary gym bike summary does not give this protocol."}
+{"route":"Specialized ear examination","allow":false,"definition":"Requires a particular clinical retest, speech test, tympanometry or vestibular instrumentation. A standard audiogram does not give this endpoint."}
+{"route":"Specialized hemodynamics","allow":false,"definition":"Requires specialized arterial waveforms, Doppler measurements, cardiac imaging or a monitored physiological challenge."}
+{"route":"Specialized micronutrient assay","allow":false,"definition":"The named molecular fraction, trace element, vitamer, red-cell or fatty-acid assay requires specialized analysis. Total serum vitamins do not replace individual fractions."}
+{"route":"Specialized reproductive testing","allow":false,"definition":"Formal analysis uses time-sensitive semen collection and reproductive laboratory methods. A consumer screening category is insufficient."}
+{"route":"Specialized respiratory protocol","allow":false,"definition":"Needs special breathing apparatus or a supervised maneuver beyond ordinary expiratory spirometry."}
+{"route":"Specialized task","allow":false,"definition":"Requires a particular adaptive inhibition calculation or a standardized eight-item odor kit. A simple timed response or an ordinary household cue cannot supply the requested result."}
+{"route":"Spot albumin and creatinine","allow":true,"definition":"A spot albumin-to-creatinine panel reports urine albumin and creatinine from the same sample as well as their ratio. Check the units.","source":"https://www.labcorp.com/tests/140285/albumin-creatinine-ratio-random-urine"}
+{"route":"Supervised gas or tracer test","allow":false,"definition":"Requires gas analysis, calorimetry, tracers or a specialized physiological laboratory. A field estimate is a different measurement."}
+{"route":"Synchronized oxygen and sleep","allow":false,"definition":"Requires desaturations or time under a saturation threshold specifically during sleep. A spot oximeter and a nightly average do not provide the denominator."}
+{"route":"Tape, scale and calipers","allow":true,"definition":"Measure the named dimensions with a scale, tape, ruler or skinfold caliper. A helper can read difficult sites. Calculate specified indices from their listed inputs."}
+{"route":"Teeth present","allow":true,"definition":"Count natural teeth. No clinical classification of individual sites is required."}
+{"route":"Timed or counted performance","allow":true,"definition":"Use a reproducible timed task, correctly scored list, pegboard or simple count. A helper can time or count, without clinical interpretation or licensed software."}
+{"route":"Velocity-based strength estimate","allow":false,"definition":"Requires velocity measurements at several specified loads and a fitted load–velocity relation. A conventional squat test supplies a different value."}
+{"route":"Vitals","allow":true,"definition":"Use a home cuff, pulse count, thermometer, oximeter or breathing count. Time repeat readings when specified.","source":"https://www.heart.org/en/health-topics/high-blood-pressure/understanding-blood-pressure-readings/monitoring-your-blood-pressure-at-home"}
+{"route":"Walking summary","allow":true,"definition":"Read the named walking metric in a compatible phone’s mobility report.","source":"https://support.apple.com/guide/iphone/intro-to-health-data-iphbb8259c61/ios"}
+{"route":"Calibrated odor testing","allow":false,"definition":"Requires a calibrated serial dilution kit, standardized odor triplets or the full TDI battery and controlled presentation. Identifying common odors at home cannot reproduce the scale.","reference":"https://pmc.ncbi.nlm.nih.gov/articles/PMC6411676/"}
+{"route":"Lead-specific ECG timing","definition":"Requires identifying wave boundaries on separate leads. A standard interval printout gives one value for the tracing.","reference":"https://pubmed.ncbi.nlm.nih.gov/32071628/","allow":false}
+{"route":"Rest–activity time series","definition":"Requires several days of continuous epoch data, nonwear editing and time-of-day alignment. Daily step and sleep totals cannot recover the distribution by hour.","reference":"https://pmc.ncbi.nlm.nih.gov/articles/PMC4890079/","allow":false}
+{"route":"Postural autonomic testing","definition":"Requires a standardized change of posture or pressure manoeuvre with beat-specific ECG timings and a controlled test protocol.","reference":"https://pubmed.ncbi.nlm.nih.gov/41557119/","allow":false}
+{"route":"Dynamic leg power","allow":false,"definition":"Needs a calibrated velocity or power trace during a loaded maximal effort. Standard gym machines usually report only the load. A leg press one-repetition maximum remains feasible.","reference":"https://assets-us-01.kc-usercontent.com/9bc15d1f-8a5c-007d-b507-e3496e85af86/6ac665ad-aa6e-4c74-915b-dea51773312d/XPRIZE%20Healthspan%20Competition%20Guidelines_V2.2_FINAL.pdf#page=42"}

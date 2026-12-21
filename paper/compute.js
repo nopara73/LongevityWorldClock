@@ -43,7 +43,6 @@ function evaluateTerm(t, readings, limits) {
     case "identity": v = x; break;
     case "ratio": v = x / y; break;
     case "acr": v = 100 * x / y; break;
-    case "scaled": v = x / Math.sqrt(y); break;
     default: throw new Error("Unrecognized calculation");
   }
   if (!Number.isFinite(v) || (t.log && v <= 0)) return {error: "undefined"};
@@ -63,19 +62,19 @@ function referenceYears(scale, score) {
   const i = Math.min(Math.floor(u), last - 1);
   return years[i] + (u - i) * (years[i + 1] - years[i]);
 }
+function inconsistentVolumes(values) {
+  const {fev1, fvc} = values;
+  return Number.isFinite(fev1) && Number.isFinite(fvc) && fev1 > fvc && fvc > 0;
+}
 function evaluate(model, readings) {
   if (Object.keys(readings).some(k => !Object.hasOwn(model.fields, k)))
     throw new Error("Unrecognized field");
-  const terms = model.terms.map(t => evaluateTerm(t, readings, model.limits));
+  const volumes = inconsistentVolumes(readings);
+  const terms = model.terms.map(t =>
+    volumes && t.fields.includes("fev1") && t.fields.includes("fvc")
+      ? {error:"volumes"} : evaluateTerm(t, readings, model.limits));
   const extrapolated = terms.flatMap((r,i) => r.outside ?
     [{metric:model.terms[i].metric,value:r.value,support:model.terms[i].support}] : []);
-  const score = terms.some(r => r.error) ? null : terms.reduce((a,r) => a + r.effect, 0);
-  if (score === null) return {terms, score, extrapolated, years:null, previousYears:null};
-  const years = referenceYears(model.scale, score);
-  // The historical calculator rejected profiles outside the training sample.
-  if (extrapolated.length) return {terms, score, extrapolated, years, previousYears:null};
-  // The two releases share input transforms, but have separate reference scales.
-  const previousScore = terms.reduce((a,r,i) => a + atZ(model.terms[i].previous, r.z), 0);
-  return {terms, score, extrapolated, years,
-          previousYears:referenceYears(model.previous_scale, previousScore)};
+  const score = volumes || terms.some(r => r.error) ? null : terms.reduce((a,r) => a + r.effect, 0);
+  return {terms, score, extrapolated, years:score === null ? null : referenceYears(model.scale, score)};
 }

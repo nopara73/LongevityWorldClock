@@ -1,6 +1,6 @@
 # Decisions made while developing the model
 
-These notes distinguish changes prompted by development data from the holdout evaluation. They are dated by Git history. The research is exploratory.
+The earlier sections below preserve the choices that led to the [first panels](https://github.com/nopara73/LongevityWorldClock/releases/tag/v2026-12-21.11). In that analysis the full models had 33 terms for men and 35 for women. The [inventory and access revision](#inventory-and-access-revision) changed the candidates and the panels. Both versions reuse the same survey splits. We compare them on their shared participants. Revisiting these data makes the new comparisons exploratory.
 
 ## Uncertainty in estimated measurements
 
@@ -12,7 +12,7 @@ We will fit a second version on a dataset with every selected input observed. It
 
 ## Design limits
 
-The primary analysis uses each survey's common examination population and all 33 or 35 eligible predictors of its sex to estimate absent tests. An individual completing the public equation uses no estimates and no auxiliary measurements. Report the reconstructed comparison, the directly observed overlap and the restricted family separately. Pre-2015 tuning uses five deterministic participant folds. Choose regularization by the full-model pair-weighted validation C-index and use the first raw input budget attaining the 95% target. Freeze all coefficients and choices before the audit and later surveys are evaluated. The holdouts must not select a better-looking panel.
+The earlier primary analysis used each survey's common examination population and all 33 or 35 eligible predictors of its sex to estimate absent tests. An individual completing the public equation uses no estimates and no auxiliary measurements. Report the reconstructed comparison, the directly observed overlap and the restricted family separately. Pre-2015 tuning uses five deterministic participant folds. Choose regularization by the full-model pair-weighted validation C-index and use the first raw input budget attaining the 95% target. Freeze all coefficients and choices before the audit and later surveys are evaluated. The holdouts must not select a better-looking panel.
 
 ## Reference years after the mortality audit
 
@@ -37,3 +37,11 @@ The [curve checks](curves.md) include synthetic examples with known risk functio
 In [v2026-12-21.7](https://github.com/nopara73/LongevityWorldClock/releases/tag/v2026-12-21.7) the public scorers stopped at each term’s smallest and largest training values. The research analysis already evaluated the fitted bounded tails beyond those limits. A synthetic example with a 50 cm waist and 90 cm thigh exposed the discrepancy. Both waist and waist divided by thigh fell below the female training ranges.
 
 The calculator now shows a result with an extrapolation flag for each affected term. A dashed line shows the extension. It uses the actual input, including in every ratio. Earlier versions had no result to compare for such a profile. The coefficients, age conversion, original in-range counts and study outcomes are unchanged. Bounds on measurement scales still apply. A gross unit check also rejects lengths over ten metres. None of these checks establishes clinical plausibility or accuracy outside the sample.
+
+## Inventory and access revision
+
+The old rule treated access to a procedure as access to the reported number. Both earlier panels required an average of gum attachment measurements across specified tooth sites. A routine checkup rarely supplies it. We applied the revised [access rule](access.md) to the full candidate list and [recorded the changes](access-changes.md).
+
+We also expanded the [inventory](inventory.md), checked repeated and derived measurements, and reran the study. The joint candidate sets rose to 39 terms for men and 40 for women. The selected panels require seven and nine readings. Both can now be tested on participants with every input measured. The revised equations scored lower in all four [paired comparisons](performance.md) against the earlier equations with missing values estimated. Each interval included zero.
+
+Several choices changed together, including screening and the sets of auxiliary tests used for estimation. These comparisons cannot tell us the effect of the dental test alone. See the [version comparison](reproduce.md#compare-the-two-releases) to repeat them.

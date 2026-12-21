@@ -184,6 +184,10 @@ def apply(sex, models, split, universe, raw, values, signs):
         real = t.observed[:, cols].all(axis=1)
         safe = real & ~t.outside[:, cols].any(axis=1)
         both = dict(small=score, full=pred["full"])
+        if step["budget"] == routes["thresholds"]["90"]:
+            result["matched_ninety"] = summarize(
+                frame, universe, {"small": pred["small"], "ninety": score}, mask=complete & real
+            )
         budget_rows.append(
             dict(
                 budget=step["budget"],

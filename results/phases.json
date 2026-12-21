@@ -1,22 +1,22 @@
 {
   "summary": {
     "r8": {
-      "men": 161,
-      "women": 160,
-      "either": 161,
-      "both": 160
+      "men": 158,
+      "women": 157,
+      "either": 158,
+      "both": 157
     },
     "r9": {
-      "men": 97,
-      "women": 98,
-      "either": 120,
-      "both": 75
+      "men": 100,
+      "women": 103,
+      "either": 123,
+      "both": 80
     },
     "r10": {
-      "men": 50,
-      "women": 52,
-      "either": 58,
-      "both": 44
+      "men": 52,
+      "women": 56,
+      "either": 61,
+      "both": 47
     }
   },
   "rows": [
@@ -260,16 +260,6 @@
       "favorable": "lower"
     },
     {
-      "metric": 36,
-      "sex": 1,
-      "name": "Impedance-based FFMI",
-      "unit": "kg/m²",
-      "r8": true,
-      "r9": false,
-      "r10": false,
-      "reason": "Unresolved reversal"
-    },
-    {
       "metric": 53,
       "sex": 1,
       "name": "Grip strength",
@@ -362,27 +352,6 @@
       "last_age": null,
       "external": false,
       "favorable": "lower"
-    },
-    {
-      "metric": 75,
-      "sex": 1,
-      "name": "Sleep Regularity Index",
-      "unit": "index (100 = perfectly regular)",
-      "r8": true,
-      "r9": true,
-      "r10": true,
-      "reason": "Pass",
-      "sign": -1,
-      "bracket": [
-        35,
-        39
-      ],
-      "level": 65.37637507,
-      "fit_age": 38,
-      "first_age": 35,
-      "last_age": null,
-      "external": false,
-      "favorable": "higher"
     },
     {
       "metric": 81,
@@ -1278,16 +1247,6 @@
       "favorable": "lower"
     },
     {
-      "metric": 159,
-      "sex": 1,
-      "name": "Periodontal pocket depth",
-      "unit": "mm",
-      "r8": true,
-      "r9": false,
-      "r10": false,
-      "reason": "Inconsistent or insufficient trend"
-    },
-    {
       "metric": 165,
       "sex": 1,
       "name": "Reaction time",
@@ -1307,47 +1266,6 @@
       "last_age": null,
       "external": false,
       "favorable": "lower"
-    },
-    {
-      "metric": 231,
-      "sex": 1,
-      "name": "Impedance-based fat-free mass",
-      "unit": "kg",
-      "r8": true,
-      "r9": true,
-      "r10": true,
-      "reason": "Pass",
-      "sign": -1,
-      "bracket": [
-        55,
-        59
-      ],
-      "level": 63.38599937,
-      "fit_age": 56,
-      "first_age": 55,
-      "last_age": null,
-      "external": false,
-      "favorable": "higher"
-    },
-    {
-      "metric": 232,
-      "sex": 1,
-      "name": "Impedance-based fat mass",
-      "unit": "kg",
-      "r8": true,
-      "r9": false,
-      "r10": false,
-      "reason": "Unresolved reversal"
-    },
-    {
-      "metric": 234,
-      "sex": 1,
-      "name": "Impedance-based body fat",
-      "unit": "%",
-      "r8": true,
-      "r9": false,
-      "r10": false,
-      "reason": "Unresolved reversal"
     },
     {
       "metric": 438,
@@ -1556,6 +1474,27 @@
       "favorable": "unclear"
     },
     {
+      "metric": 847,
+      "sex": 1,
+      "name": "Serum C-peptide",
+      "unit": "nmol/L",
+      "r8": true,
+      "r9": true,
+      "r10": false,
+      "reason": "Uncertain direction",
+      "sign": 1,
+      "bracket": [
+        20,
+        24
+      ],
+      "level": 0.57764576,
+      "fit_age": 22,
+      "first_age": 20,
+      "last_age": null,
+      "external": false,
+      "favorable": "unclear"
+    },
+    {
       "metric": 848,
       "sex": 1,
       "name": "Serum FSH",
@@ -1595,16 +1534,6 @@
       "r9": false,
       "r10": false,
       "reason": "Flat or at resolution floor"
-    },
-    {
-      "metric": 892,
-      "sex": 1,
-      "name": "Symbol-digit accuracy (32 items)",
-      "unit": "correct / 32",
-      "r8": true,
-      "r9": false,
-      "r10": false,
-      "reason": "Inconsistent or insufficient trend"
     },
     {
       "metric": 951,
@@ -1886,25 +1815,14 @@
       "favorable": "unclear"
     },
     {
-      "metric": 1056,
+      "metric": 1093,
       "sex": 1,
-      "name": "Platelet distribution width",
-      "unit": "%",
-      "r8": true,
-      "r9": true,
+      "name": "Anti-Mullerian hormone",
+      "unit": "ng/mL",
+      "r8": false,
+      "r9": false,
       "r10": false,
-      "reason": "Uncertain direction",
-      "sign": 1,
-      "bracket": [
-        20,
-        24
-      ],
-      "level": 16.39579325,
-      "fit_age": 20,
-      "first_age": 20,
-      "last_age": null,
-      "external": false,
-      "favorable": "unclear"
+      "reason": "No development linkage"
     },
     {
       "metric": 1098,
@@ -2133,37 +2051,6 @@
       "favorable": "unclear"
     },
     {
-      "metric": 1275,
-      "sex": 1,
-      "name": "Spot urine albumin concentration (second specimen)",
-      "unit": "mg/L",
-      "r8": true,
-      "r9": false,
-      "r10": false,
-      "reason": "Unresolved reversal"
-    },
-    {
-      "metric": 1276,
-      "sex": 1,
-      "name": "Second albumin creatinine ratio",
-      "unit": "mg/g",
-      "r8": true,
-      "r9": true,
-      "r10": true,
-      "reason": "Pass",
-      "sign": 1,
-      "bracket": [
-        20,
-        24
-      ],
-      "level": 3.49344978,
-      "fit_age": 20,
-      "first_age": 20,
-      "last_age": null,
-      "external": false,
-      "favorable": "lower"
-    },
-    {
       "metric": 1587,
       "sex": 1,
       "name": "Urine volume at first void",
@@ -2178,27 +2065,6 @@
         29
       ],
       "level": 125.02920935,
-      "fit_age": 29,
-      "first_age": 25,
-      "last_age": null,
-      "external": false,
-      "favorable": "unclear"
-    },
-    {
-      "metric": 1588,
-      "sex": 1,
-      "name": "Total urine volume during examination",
-      "unit": "mL",
-      "r8": true,
-      "r9": true,
-      "r10": false,
-      "reason": "Uncertain direction",
-      "sign": -1,
-      "bracket": [
-        25,
-        29
-      ],
-      "level": 141.04654055,
       "fit_age": 29,
       "first_age": 25,
       "last_age": null,
@@ -2227,27 +2093,6 @@
       "favorable": "higher"
     },
     {
-      "metric": 1768,
-      "sex": 1,
-      "name": "LogMAR, final",
-      "unit": "logMAR",
-      "r8": true,
-      "r9": true,
-      "r10": true,
-      "reason": "Pass",
-      "sign": 1,
-      "bracket": [
-        25,
-        29
-      ],
-      "level": -2.661e-05,
-      "fit_age": 29,
-      "first_age": 25,
-      "last_age": null,
-      "external": false,
-      "favorable": "lower"
-    },
-    {
       "metric": 1770,
       "sex": 1,
       "name": "LogMAR, initial",
@@ -2264,37 +2109,6 @@
       "level": -1.354e-05,
       "fit_age": 29,
       "first_age": 25,
-      "last_age": null,
-      "external": false,
-      "favorable": "lower"
-    },
-    {
-      "metric": 1794,
-      "sex": 1,
-      "name": "Odor identification",
-      "unit": "odorants correct",
-      "r8": true,
-      "r9": false,
-      "r10": false,
-      "reason": "Flat or at resolution floor"
-    },
-    {
-      "metric": 1801,
-      "sex": 1,
-      "name": "Periodontal clinical attachment loss",
-      "unit": "mm",
-      "r8": true,
-      "r9": true,
-      "r10": true,
-      "reason": "Pass",
-      "sign": 1,
-      "bracket": [
-        20,
-        24
-      ],
-      "level": 0.59678861,
-      "fit_age": 20,
-      "first_age": 20,
       "last_age": null,
       "external": false,
       "favorable": "lower"
@@ -2349,16 +2163,6 @@
       "r9": false,
       "r10": false,
       "reason": "Inconsistent or insufficient trend"
-    },
-    {
-      "metric": 6508,
-      "sex": 1,
-      "name": "Decayed permanent tooth count (DT)",
-      "unit": "teeth",
-      "r8": true,
-      "r9": false,
-      "r10": false,
-      "reason": "Flat or at resolution floor"
     },
     {
       "metric": 6603,
@@ -2495,16 +2299,6 @@
       "last_age": null,
       "external": false,
       "favorable": "higher"
-    },
-    {
-      "metric": 6635,
-      "sex": 1,
-      "name": "Impedance-based fat mass index",
-      "unit": "kg/m²",
-      "r8": true,
-      "r9": false,
-      "r10": false,
-      "reason": "Unresolved reversal"
     },
     {
       "metric": 6636,
@@ -2664,27 +2458,6 @@
       "favorable": "higher"
     },
     {
-      "metric": 6702,
-      "sex": 1,
-      "name": "Cunningham basal metabolic rate (impedance)",
-      "unit": "kcal/day",
-      "r8": true,
-      "r9": true,
-      "r10": true,
-      "reason": "Pass",
-      "sign": -1,
-      "bracket": [
-        55,
-        59
-      ],
-      "level": 1894.49198612,
-      "fit_age": 56,
-      "first_age": 55,
-      "last_age": null,
-      "external": false,
-      "favorable": "higher"
-    },
-    {
       "metric": 6888,
       "sex": 1,
       "name": "Calculated free testosterone (Vermeulen)",
@@ -2748,10 +2521,250 @@
       "favorable": "lower"
     },
     {
-      "metric": 7057,
+      "metric": 7074,
       "sex": 1,
-      "name": "Impedance fat to fat-free mass ratio",
-      "unit": "kg/kg",
+      "name": "Combined handgrip strength",
+      "unit": "kg force",
+      "r8": true,
+      "r9": true,
+      "r10": true,
+      "reason": "Pass",
+      "sign": -1,
+      "bracket": [
+        30,
+        34
+      ],
+      "level": 98.31846621,
+      "fit_age": 34,
+      "first_age": 30,
+      "last_age": null,
+      "external": false,
+      "favorable": "higher"
+    },
+    {
+      "metric": 7075,
+      "sex": 1,
+      "name": "AST-to-ALT ratio (De Ritis ratio)",
+      "unit": "ratio",
+      "r8": true,
+      "r9": true,
+      "r10": false,
+      "reason": "Uncertain direction",
+      "sign": 1,
+      "bracket": [
+        35,
+        39
+      ],
+      "level": 0.90028306,
+      "fit_age": 38,
+      "first_age": 35,
+      "last_age": null,
+      "external": false,
+      "favorable": "unclear"
+    },
+    {
+      "metric": 7076,
+      "sex": 1,
+      "name": "Creatinine-to-cystatin C ratio (sarcopenia index)",
+      "unit": "index",
+      "r8": true,
+      "r9": true,
+      "r10": true,
+      "reason": "Pass",
+      "sign": -1,
+      "bracket": [
+        30,
+        34
+      ],
+      "level": 136.08285105,
+      "fit_age": 32,
+      "first_age": 30,
+      "last_age": null,
+      "external": false,
+      "favorable": "higher"
+    },
+    {
+      "metric": 7077,
+      "sex": 1,
+      "name": "Fatty Liver Index (FLI)",
+      "unit": "0–100",
+      "r8": true,
+      "r9": true,
+      "r10": true,
+      "reason": "Pass",
+      "sign": 1,
+      "bracket": [
+        20,
+        24
+      ],
+      "level": 14.80338367,
+      "fit_age": 20,
+      "first_age": 20,
+      "last_age": null,
+      "external": false,
+      "favorable": "lower"
+    },
+    {
+      "metric": 7079,
+      "sex": 1,
+      "name": "Lipid accumulation product (LAP)",
+      "unit": "cm·mmol/L",
+      "r8": true,
+      "r9": true,
+      "r10": true,
+      "reason": "Pass",
+      "sign": 1,
+      "bracket": [
+        20,
+        24
+      ],
+      "level": 18.12146497,
+      "fit_age": 20,
+      "first_age": 20,
+      "last_age": null,
+      "external": false,
+      "favorable": "lower"
+    },
+    {
+      "metric": 7080,
+      "sex": 1,
+      "name": "Triglyceride-to-HDL cholesterol ratio",
+      "unit": "ratio",
+      "r8": true,
+      "r9": false,
+      "r10": false,
+      "reason": "Unresolved reversal"
+    },
+    {
+      "metric": 7081,
+      "sex": 1,
+      "name": "Atherogenic index of plasma (AIP)",
+      "unit": "log10 ratio",
+      "r8": true,
+      "r9": false,
+      "r10": false,
+      "reason": "Unresolved reversal"
+    },
+    {
+      "metric": 7082,
+      "sex": 1,
+      "name": "Metabolic score for insulin resistance (METS-IR)",
+      "unit": "index",
+      "r8": true,
+      "r9": true,
+      "r10": true,
+      "reason": "Pass",
+      "sign": 1,
+      "bracket": [
+        20,
+        24
+      ],
+      "level": 33.90326846,
+      "fit_age": 20,
+      "first_age": 20,
+      "last_age": null,
+      "external": false,
+      "favorable": "lower"
+    },
+    {
+      "metric": 7083,
+      "sex": 1,
+      "name": "Triglyceride–glucose index × BMI (TyG-BMI)",
+      "unit": "index",
+      "r8": true,
+      "r9": true,
+      "r10": true,
+      "reason": "Pass",
+      "sign": 1,
+      "bracket": [
+        20,
+        24
+      ],
+      "level": 193.87274823,
+      "fit_age": 20,
+      "first_age": 20,
+      "last_age": null,
+      "external": false,
+      "favorable": "lower"
+    },
+    {
+      "metric": 7084,
+      "sex": 1,
+      "name": "Triglyceride–glucose index × waist circumference (TyG-WC)",
+      "unit": "index",
+      "r8": true,
+      "r9": true,
+      "r10": true,
+      "reason": "Pass",
+      "sign": 1,
+      "bracket": [
+        20,
+        24
+      ],
+      "level": 696.8322316,
+      "fit_age": 20,
+      "first_age": 20,
+      "last_age": null,
+      "external": false,
+      "favorable": "lower"
+    },
+    {
+      "metric": 7085,
+      "sex": 1,
+      "name": "Triglyceride–glucose index × waist-to-height ratio (TyG-WHtR)",
+      "unit": "index",
+      "r8": true,
+      "r9": true,
+      "r10": true,
+      "reason": "Pass",
+      "sign": 1,
+      "bracket": [
+        20,
+        24
+      ],
+      "level": 3.95615134,
+      "fit_age": 20,
+      "first_age": 20,
+      "last_age": null,
+      "external": false,
+      "favorable": "lower"
+    },
+    {
+      "metric": 7086,
+      "sex": 1,
+      "name": "Non-HDL to HDL cholesterol ratio (NHHR)",
+      "unit": "ratio",
+      "r8": true,
+      "r9": false,
+      "r10": false,
+      "reason": "Unresolved reversal"
+    },
+    {
+      "metric": 7087,
+      "sex": 1,
+      "name": "Free androgen index (FAI)",
+      "unit": "%",
+      "r8": true,
+      "r9": true,
+      "r10": false,
+      "reason": "Uncertain direction",
+      "sign": -1,
+      "bracket": [
+        20,
+        24
+      ],
+      "level": 59.33279757,
+      "fit_age": 20,
+      "first_age": 20,
+      "last_age": null,
+      "external": false,
+      "favorable": "unclear"
+    },
+    {
+      "metric": 7088,
+      "sex": 1,
+      "name": "Body adiposity index (BAI)",
+      "unit": "% estimate",
       "r8": true,
       "r9": false,
       "r10": false,
@@ -2986,16 +2999,6 @@
       "favorable": "lower"
     },
     {
-      "metric": 36,
-      "sex": 2,
-      "name": "Impedance-based FFMI",
-      "unit": "kg/m²",
-      "r8": true,
-      "r9": false,
-      "r10": false,
-      "reason": "Unresolved reversal"
-    },
-    {
       "metric": 53,
       "sex": 2,
       "name": "Grip strength",
@@ -3077,27 +3080,6 @@
       "last_age": null,
       "external": false,
       "favorable": "lower"
-    },
-    {
-      "metric": 75,
-      "sex": 2,
-      "name": "Sleep Regularity Index",
-      "unit": "index (100 = perfectly regular)",
-      "r8": true,
-      "r9": true,
-      "r10": true,
-      "reason": "Pass",
-      "sign": -1,
-      "bracket": [
-        35,
-        39
-      ],
-      "level": 66.02425484,
-      "fit_age": 35,
-      "first_age": 35,
-      "last_age": null,
-      "external": false,
-      "favorable": "higher"
     },
     {
       "metric": 81,
@@ -4026,16 +4008,6 @@
       "favorable": "lower"
     },
     {
-      "metric": 159,
-      "sex": 2,
-      "name": "Periodontal pocket depth",
-      "unit": "mm",
-      "r8": true,
-      "r9": false,
-      "r10": false,
-      "reason": "Inconsistent or insufficient trend"
-    },
-    {
       "metric": 165,
       "sex": 2,
       "name": "Reaction time",
@@ -4055,47 +4027,6 @@
       "last_age": null,
       "external": false,
       "favorable": "lower"
-    },
-    {
-      "metric": 231,
-      "sex": 2,
-      "name": "Impedance-based fat-free mass",
-      "unit": "kg",
-      "r8": true,
-      "r9": true,
-      "r10": true,
-      "reason": "Pass",
-      "sign": -1,
-      "bracket": [
-        50,
-        54
-      ],
-      "level": 44.37537142,
-      "fit_age": 51,
-      "first_age": 50,
-      "last_age": null,
-      "external": false,
-      "favorable": "higher"
-    },
-    {
-      "metric": 232,
-      "sex": 2,
-      "name": "Impedance-based fat mass",
-      "unit": "kg",
-      "r8": true,
-      "r9": false,
-      "r10": false,
-      "reason": "Unresolved reversal"
-    },
-    {
-      "metric": 234,
-      "sex": 2,
-      "name": "Impedance-based body fat",
-      "unit": "%",
-      "r8": true,
-      "r9": false,
-      "r10": false,
-      "reason": "Unresolved reversal"
     },
     {
       "metric": 438,
@@ -4304,6 +4235,27 @@
       "reason": "Inconsistent or insufficient trend"
     },
     {
+      "metric": 847,
+      "sex": 2,
+      "name": "Serum C-peptide",
+      "unit": "nmol/L",
+      "r8": true,
+      "r9": true,
+      "r10": false,
+      "reason": "Uncertain direction",
+      "sign": 1,
+      "bracket": [
+        30,
+        34
+      ],
+      "level": 0.59163553,
+      "fit_age": 31,
+      "first_age": 30,
+      "last_age": 69,
+      "external": false,
+      "favorable": "unclear"
+    },
+    {
       "metric": 848,
       "sex": 2,
       "name": "Serum FSH",
@@ -4343,27 +4295,6 @@
       "last_age": null,
       "external": false,
       "favorable": "unclear"
-    },
-    {
-      "metric": 892,
-      "sex": 2,
-      "name": "Symbol-digit accuracy (32 items)",
-      "unit": "correct / 32",
-      "r8": true,
-      "r9": true,
-      "r10": true,
-      "reason": "Pass",
-      "sign": -1,
-      "bracket": [
-        20,
-        24
-      ],
-      "level": 32.00110241,
-      "fit_age": 24,
-      "first_age": 20,
-      "last_age": null,
-      "external": false,
-      "favorable": "higher"
     },
     {
       "metric": 951,
@@ -4656,25 +4587,14 @@
       "favorable": "unclear"
     },
     {
-      "metric": 1056,
+      "metric": 1093,
       "sex": 2,
-      "name": "Platelet distribution width",
-      "unit": "%",
-      "r8": true,
-      "r9": true,
+      "name": "Anti-Mullerian hormone",
+      "unit": "ng/mL",
+      "r8": false,
+      "r9": false,
       "r10": false,
-      "reason": "Uncertain direction",
-      "sign": 1,
-      "bracket": [
-        20,
-        24
-      ],
-      "level": 16.24293882,
-      "fit_age": 20,
-      "first_age": 20,
-      "last_age": null,
-      "external": false,
-      "favorable": "unclear"
+      "reason": "No development linkage"
     },
     {
       "metric": 1098,
@@ -4892,50 +4812,9 @@
       "reason": "Unresolved reversal"
     },
     {
-      "metric": 1275,
-      "sex": 2,
-      "name": "Spot urine albumin concentration (second specimen)",
-      "unit": "mg/L",
-      "r8": true,
-      "r9": true,
-      "r10": false,
-      "reason": "Uncertain direction",
-      "sign": -1,
-      "bracket": [
-        20,
-        24
-      ],
-      "level": 7.24601406,
-      "fit_age": 20,
-      "first_age": 20,
-      "last_age": null,
-      "external": false,
-      "favorable": "unclear"
-    },
-    {
-      "metric": 1276,
-      "sex": 2,
-      "name": "Second albumin creatinine ratio",
-      "unit": "mg/g",
-      "r8": true,
-      "r9": false,
-      "r10": false,
-      "reason": "Inconsistent or insufficient trend"
-    },
-    {
       "metric": 1587,
       "sex": 2,
       "name": "Urine volume at first void",
-      "unit": "mL",
-      "r8": true,
-      "r9": false,
-      "r10": false,
-      "reason": "Inconsistent or insufficient trend"
-    },
-    {
-      "metric": 1588,
-      "sex": 2,
-      "name": "Total urine volume during examination",
       "unit": "mL",
       "r8": true,
       "r9": false,
@@ -4964,27 +4843,6 @@
       "favorable": "higher"
     },
     {
-      "metric": 1768,
-      "sex": 2,
-      "name": "LogMAR, final",
-      "unit": "logMAR",
-      "r8": true,
-      "r9": true,
-      "r10": true,
-      "reason": "Pass",
-      "sign": 1,
-      "bracket": [
-        20,
-        24
-      ],
-      "level": 0.00021124,
-      "fit_age": 20,
-      "first_age": 20,
-      "last_age": null,
-      "external": false,
-      "favorable": "lower"
-    },
-    {
       "metric": 1770,
       "sex": 2,
       "name": "LogMAR, initial",
@@ -4993,37 +4851,6 @@
       "r9": false,
       "r10": false,
       "reason": "Inconsistent or insufficient trend"
-    },
-    {
-      "metric": 1794,
-      "sex": 2,
-      "name": "Odor identification",
-      "unit": "odorants correct",
-      "r8": true,
-      "r9": false,
-      "r10": false,
-      "reason": "Flat or at resolution floor"
-    },
-    {
-      "metric": 1801,
-      "sex": 2,
-      "name": "Periodontal clinical attachment loss",
-      "unit": "mm",
-      "r8": true,
-      "r9": true,
-      "r10": true,
-      "reason": "Pass",
-      "sign": 1,
-      "bracket": [
-        20,
-        24
-      ],
-      "level": 0.44694144,
-      "fit_age": 20,
-      "first_age": 20,
-      "last_age": null,
-      "external": false,
-      "favorable": "lower"
     },
     {
       "metric": 2655,
@@ -5086,16 +4913,6 @@
       "r9": false,
       "r10": false,
       "reason": "Inconsistent or insufficient trend"
-    },
-    {
-      "metric": 6508,
-      "sex": 2,
-      "name": "Decayed permanent tooth count (DT)",
-      "unit": "teeth",
-      "r8": true,
-      "r9": false,
-      "r10": false,
-      "reason": "Flat or at resolution floor"
     },
     {
       "metric": 6603,
@@ -5232,16 +5049,6 @@
       "last_age": null,
       "external": false,
       "favorable": "higher"
-    },
-    {
-      "metric": 6635,
-      "sex": 2,
-      "name": "Impedance-based fat mass index",
-      "unit": "kg/m²",
-      "r8": true,
-      "r9": false,
-      "r10": false,
-      "reason": "Unresolved reversal"
     },
     {
       "metric": 6636,
@@ -5412,27 +5219,6 @@
       "favorable": "higher"
     },
     {
-      "metric": 6702,
-      "sex": 2,
-      "name": "Cunningham basal metabolic rate (impedance)",
-      "unit": "kcal/day",
-      "r8": true,
-      "r9": true,
-      "r10": true,
-      "reason": "Pass",
-      "sign": -1,
-      "bracket": [
-        50,
-        54
-      ],
-      "level": 1476.25817118,
-      "fit_age": 51,
-      "first_age": 50,
-      "last_age": null,
-      "external": false,
-      "favorable": "higher"
-    },
-    {
       "metric": 6888,
       "sex": 2,
       "name": "Calculated free testosterone (Vermeulen)",
@@ -5496,14 +5282,276 @@
       "favorable": "lower"
     },
     {
-      "metric": 7057,
+      "metric": 7074,
       "sex": 2,
-      "name": "Impedance fat to fat-free mass ratio",
-      "unit": "kg/kg",
+      "name": "Combined handgrip strength",
+      "unit": "kg force",
+      "r8": true,
+      "r9": true,
+      "r10": true,
+      "reason": "Pass",
+      "sign": -1,
+      "bracket": [
+        30,
+        34
+      ],
+      "level": 61.81972197,
+      "fit_age": 33,
+      "first_age": 30,
+      "last_age": null,
+      "external": false,
+      "favorable": "higher"
+    },
+    {
+      "metric": 7075,
+      "sex": 2,
+      "name": "AST-to-ALT ratio (De Ritis ratio)",
+      "unit": "ratio",
+      "r8": true,
+      "r9": true,
+      "r10": false,
+      "reason": "Uncertain direction",
+      "sign": 1,
+      "bracket": [
+        55,
+        59
+      ],
+      "level": 1.12705876,
+      "fit_age": 56,
+      "first_age": 55,
+      "last_age": null,
+      "external": false,
+      "favorable": "unclear"
+    },
+    {
+      "metric": 7076,
+      "sex": 2,
+      "name": "Creatinine-to-cystatin C ratio (sarcopenia index)",
+      "unit": "index",
+      "r8": true,
+      "r9": true,
+      "r10": true,
+      "reason": "Pass",
+      "sign": -1,
+      "bracket": [
+        35,
+        39
+      ],
+      "level": 112.29847229,
+      "fit_age": 35,
+      "first_age": 35,
+      "last_age": null,
+      "external": false,
+      "favorable": "higher"
+    },
+    {
+      "metric": 7077,
+      "sex": 2,
+      "name": "Fatty Liver Index (FLI)",
+      "unit": "0–100",
+      "r8": true,
+      "r9": true,
+      "r10": true,
+      "reason": "Pass",
+      "sign": 1,
+      "bracket": [
+        20,
+        24
+      ],
+      "level": 12.54864847,
+      "fit_age": 20,
+      "first_age": 20,
+      "last_age": null,
+      "external": false,
+      "favorable": "lower"
+    },
+    {
+      "metric": 7079,
+      "sex": 2,
+      "name": "Lipid accumulation product (LAP)",
+      "unit": "cm·mmol/L",
+      "r8": true,
+      "r9": true,
+      "r10": true,
+      "reason": "Pass",
+      "sign": 1,
+      "bracket": [
+        20,
+        24
+      ],
+      "level": 23.59800235,
+      "fit_age": 20,
+      "first_age": 20,
+      "last_age": null,
+      "external": false,
+      "favorable": "lower"
+    },
+    {
+      "metric": 7080,
+      "sex": 2,
+      "name": "Triglyceride-to-HDL cholesterol ratio",
+      "unit": "ratio",
+      "r8": true,
+      "r9": true,
+      "r10": true,
+      "reason": "Pass",
+      "sign": 1,
+      "bracket": [
+        20,
+        24
+      ],
+      "level": 1.55000058,
+      "fit_age": 20,
+      "first_age": 20,
+      "last_age": null,
+      "external": false,
+      "favorable": "lower"
+    },
+    {
+      "metric": 7081,
+      "sex": 2,
+      "name": "Atherogenic index of plasma (AIP)",
+      "unit": "log10 ratio",
+      "r8": true,
+      "r9": true,
+      "r10": true,
+      "reason": "Pass",
+      "sign": 1,
+      "bracket": [
+        20,
+        24
+      ],
+      "level": -0.16960272,
+      "fit_age": 20,
+      "first_age": 20,
+      "last_age": null,
+      "external": false,
+      "favorable": "lower"
+    },
+    {
+      "metric": 7082,
+      "sex": 2,
+      "name": "Metabolic score for insulin resistance (METS-IR)",
+      "unit": "index",
+      "r8": true,
+      "r9": true,
+      "r10": true,
+      "reason": "Pass",
+      "sign": 1,
+      "bracket": [
+        20,
+        24
+      ],
+      "level": 33.96507024,
+      "fit_age": 20,
+      "first_age": 20,
+      "last_age": null,
+      "external": false,
+      "favorable": "lower"
+    },
+    {
+      "metric": 7083,
+      "sex": 2,
+      "name": "Triglyceride–glucose index × BMI (TyG-BMI)",
+      "unit": "index",
+      "r8": true,
+      "r9": true,
+      "r10": true,
+      "reason": "Pass",
+      "sign": 1,
+      "bracket": [
+        20,
+        24
+      ],
+      "level": 197.41204386,
+      "fit_age": 20,
+      "first_age": 20,
+      "last_age": null,
+      "external": false,
+      "favorable": "lower"
+    },
+    {
+      "metric": 7084,
+      "sex": 2,
+      "name": "Triglyceride–glucose index × waist circumference (TyG-WC)",
+      "unit": "index",
+      "r8": true,
+      "r9": true,
+      "r10": true,
+      "reason": "Pass",
+      "sign": 1,
+      "bracket": [
+        20,
+        24
+      ],
+      "level": 681.27800518,
+      "fit_age": 20,
+      "first_age": 20,
+      "last_age": null,
+      "external": false,
+      "favorable": "lower"
+    },
+    {
+      "metric": 7085,
+      "sex": 2,
+      "name": "Triglyceride–glucose index × waist-to-height ratio (TyG-WHtR)",
+      "unit": "index",
+      "r8": true,
+      "r9": true,
+      "r10": true,
+      "reason": "Pass",
+      "sign": 1,
+      "bracket": [
+        20,
+        24
+      ],
+      "level": 4.17067776,
+      "fit_age": 20,
+      "first_age": 20,
+      "last_age": null,
+      "external": false,
+      "favorable": "lower"
+    },
+    {
+      "metric": 7086,
+      "sex": 2,
+      "name": "Non-HDL to HDL cholesterol ratio (NHHR)",
+      "unit": "ratio",
       "r8": true,
       "r9": false,
       "r10": false,
-      "reason": "Unresolved reversal"
+      "reason": "Inconsistent or insufficient trend"
+    },
+    {
+      "metric": 7087,
+      "sex": 2,
+      "name": "Free androgen index (FAI)",
+      "unit": "%",
+      "r8": true,
+      "r9": true,
+      "r10": false,
+      "reason": "Uncertain direction",
+      "sign": -1,
+      "bracket": [
+        20,
+        24
+      ],
+      "level": 1.59290675,
+      "fit_age": 20,
+      "first_age": 20,
+      "last_age": null,
+      "external": false,
+      "favorable": "unclear"
+    },
+    {
+      "metric": 7088,
+      "sex": 2,
+      "name": "Body adiposity index (BAI)",
+      "unit": "% estimate",
+      "r8": true,
+      "r9": false,
+      "r10": false,
+      "reason": "Inconsistent or insufficient trend"
     }
   ]
 }

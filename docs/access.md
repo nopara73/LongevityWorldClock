@@ -1,36 +1,23 @@
-# A common blood draw is the access benchmark
+# Can you actually get the reading?
 
-| Round | Kept | Removed at this step |
-|---|---:|---:|
-| 5 · Practical access | 424 | 632 |
-| 6 · Dedicated synthesis | 282 | 142 |
-| 7 · Modifiable | 270 | 12 |
+You can book a dental appointment. Will you leave with **[mean attachment loss](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-21.11#test/1801)** across the same teeth and sites the study used? A routine checkup usually won’t give you that number.
 
-## 5 · Could a person get the actual measurement?
+Both previous equations required it. We rechecked every test that reached this stage, including earlier rejections, against one standard. Can an ordinary person obtain the exact number the equation requires? For each test that passed, we checked the research and asked whether someone could change the result.
 
-Accept a normal outpatient visit, common laboratory service, ordinary gym or affordable home equipment. Judge the specified test, including the required hardware and protocol. A large imaging center, exercise physiology laboratory or unusual send-out assay exceeds the benchmark. The rule is an operational choice. It does not guarantee local availability or affordability.
+| Round | Keep it if… | Kept | Removed |
+|---|---|---:|---:|
+| 5 | [You can reasonably get the exact result](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-21.11#r5) | [374](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-21.11#r5/kept) | [763](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-21.11#r5/lost) |
+| 6 | [A systematic review or meta-analysis focuses on it](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-21.11#r6) | [260](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-21.11#r6/kept) | [114](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-21.11#r6/lost) |
+| 7 | [An adult can realistically change it](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-21.11#r7) | [251](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-21.11#r7/kept) | [9](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-21.11#r7/lost) |
 
-The [decision file](../evidence/access.jsonl) records the assigned [route](../evidence/routes.jsonl) and the previous decision. The review covered the entire list reaching this point, including historical exclusions. Only 1,056 decisions apply after earlier corrections.
+**Access.** A home test, a common gym or the effort of routine outpatient lab work set the bar. We checked the actual output. A home spirometer must give the specified volumes or flows. Owning a peak-flow meter alone won’t supply them. We included [cystatin C](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-21.11#test/117) by design. Access varies by place and provider.
 
-| Case | Decision | What happened later |
-|---|---|---|
-| Cystatin C | Include by explicit exception | Selected for men |
-| Grip strength | Include a hand dynamometer | Selected for men |
-| Leg press | Include a standard gym machine | No matched population for mortality and a usable age profile |
-| Spirometry | Include basic home or clinic measurements | Peak flow entered both equations |
-| Direct VO₂max and VO₂peak | Exclude gas analysis | A Cooper run estimate qualified for access but failed the evidence step |
-| DXA compartments | Exclude imaging | Impedance estimates were reviewed separately |
-| High-sensitivity cardiac troponin T | Exclude specialized assay | Did not reach the mortality screen |
-| Periodontal attachment loss | Include a dental exam | Selected for both sexes, requires probing multiple sites |
+Of 424 earlier passes, [80 lost eligibility](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-21.11#r5/newlyout). We [restored 3](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-21.11#r5/restored) and accepted 27 of the candidates new to this screen. That leaves **374**. [Every changed decision](access-changes.md)
 
-A home device can pass this screen while differing from the research instrument. The access decision says nothing about agreement between devices. In particular, these equations have no validation using a household peak-flow meter or an arbitrary wearable's sleep score.
+**Evidence.** A dedicated meta-analysis within a broader review counts. A review that uses the test incidentally to study a treatment doesn’t. A missing citation records a gap in our search.
 
-## 6 · Does a review focus on the metric?
+**Change.** [Height](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-21.11#test/26) is effectively fixed in adults. A ratio containing height can still change. This judgment says nothing about whether actively changing a result will prolong life.
 
-Keep measurements with an identified dedicated systematic review, meta-analysis or a dedicated pooled analysis within a larger review. A paper can examine multiple methods for measuring one construct if it evaluates the variant under consideration. A trial review using the value as an incidental readout is insufficient. The [review ledger](../evidence/reviews.jsonl) records citations and exclusions. It contains earlier appraisals, not a new literature search. It establishes precedent for studying the measurement, without requiring mortality as the outcome.
+These rules left 251 possible targets. To find a youthful reference for each, we needed to see what people of different ages actually measured.
 
-## 7 · Can the result change?
-
-Use [the decision ledger](../evidence/actionability.jsonl) to exclude traits that are practically fixed in adults. Height can enter a modifiable ratio. This is a feasibility judgment about changing the reading. Changing the reading need not change survival.
-
-[Next, assemble the surveys](surveys.md)
+[Next → Which tests have usable observations?](surveys.md) · [Evidence behind the rules](criteria.md)

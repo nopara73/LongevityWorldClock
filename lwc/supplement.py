@@ -7,7 +7,6 @@ the study directory. Run after lwc.audit.
 import numpy as np
 from scipy.stats import false_discovery_control, t
 
-from .age import curve
 from .audit import Model
 from .files import RESULTS, read_json, write_json
 from .fit import Learner
@@ -16,7 +15,7 @@ from .lock import verify
 from .rank import Cluster, compare, pairs
 from .screen import design
 from .shapes import Training
-from .source import fixed, harmonized_raw
+from .source import fixed
 from .splits import partition, sample
 from .train import name
 
@@ -165,38 +164,6 @@ def early_comparison():
     return result
 
 
-def extra_dental_wave():
-    """Check the omitted 2003-04 cycle using its own dentition-status flag."""
-    d = harmonized_raw("C")
-    if "OHX02CSC" not in d:
-        d = harmonized_raw("C", refresh=True)
-    status = d.OHASCST3.eq(1)
-    calls = d[[f"OHX{i:02}CSC" for i in range(2, 32) if i not in (16, 17)]]
-    counts = calls.apply(lambda x: x.str.contains("[0-4]", na=False)).sum(axis=1).where(status)
-    d.index = "C-" + d.index.astype(int).astype(str)
-    counts.index = d.index
-    f, x, w = sample()
-    y = x[6508].copy()
-    wt = w[6508].copy()
-    extra = f.index[f.wave.eq("C") & counts.reindex(f.index).notna()]
-    if y.loc[extra].notna().any():
-        raise ValueError("Extra cycle already contributes to primary screen")
-    y.loc[extra] = counts.loc[extra]
-    wt.loc[extra] = d.loc[extra].weight
-    result = {}
-    for s in (1, 2):
-        g = f[f.sex.eq(s) & y.notna()]
-        z = curve(
-            y.loc[g.index].to_numpy(),
-            wt.loc[g.index].to_numpy(),
-            g.wave.to_numpy().astype(str),
-            g.age.to_numpy(int),
-            False,
-        )
-        result[name(s)] = dict(added=int(g.wave.eq("C").sum()), profile=z)
-    return result
-
-
 def run():
     verify()
     shape = check_all()
@@ -214,7 +181,6 @@ def run():
     out = dict(
         enumeration={name(s): enumeration(s) for s in (1, 2)},
         sedimentation=early_comparison(),
-        dental=extra_dental_wave(),
         shapes=shape,
         counts=counts,
     )

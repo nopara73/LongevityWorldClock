@@ -34,15 +34,13 @@ def input_limits(key):
     The tuple gives a lower bound, whether it is inclusive, and an inclusive upper bound.
     The ten-metre tape check catches unit errors. It is not a reference range.
     """
-    if key == "sri":
-        return -100, True, 100
     if key.startswith(("hear", "ac_")):
         return None, True, None
     if key == "a1c":
         return 0, False, 100
     if FIELDS[key][1] == "cm":
         return 0, False, 1000
-    return 0, key == "attachment", None
+    return 0, False, None
 
 
 def contribution(term, value):
@@ -84,6 +82,8 @@ def evaluate(model, values):
         raise ValueError("FEV1 exceeds the supplied expiratory volume")
     if "fev6" in values and values["fev6"] > values.get("fvc", math.inf):
         raise ValueError("FEV6 exceeds the supplied vital capacity")
+    if values.get("other_grip", 0) > values.get("grip", math.inf):
+        raise ValueError("Other hand maximum cannot exceed best grip")
     if "sbp" in values and values["sbp"] <= values.get("dbp", 0):
         raise ValueError("Inconsistent blood pressures")
     effects = {}

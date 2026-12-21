@@ -6,7 +6,7 @@ from lwc.inputs import FIELDS, compute
 from lwc.score import contribution
 from lwc.years import FLOOR
 
-from .metadata import CALCULATOR, FULL, PDF, TOOL, download
+from .metadata import CALCULATOR, FULL, PDF, TOOL, download, reader
 from .study import LABELS, SIDES, fixed, interval, signed, value
 
 STEPS = [
@@ -16,13 +16,13 @@ STEPS = [
     ("Link surveys and inspect age curves", "surveys"),
     ("Test mortality rankings within age groups", "screen"),
     ("Select sparse panels and tune each biomarker curve", "model"),
-    ("Reproduce the held-out comparisons", "reproduce"),
+    ("Check the predictions on held-out people", "performance"),
     ("Convert scores to years using age-informed reference distributions", "years"),
 ]
 
 
 # Shared Markdown paragraphs for the paper and README.
-ABSTRACT = (
+OPENING = (
     "Siim Land, perhaps the healthiest human being alive, came up with his own set of health "
     "targets. Bryan Johnson, a longevity influencer, came up with his own. So did Michael "
     "Lustgarten, the most meticulous self-experimenter. XPRIZE Healthspan put $101 million "
@@ -35,13 +35,28 @@ ABSTRACT = (
     "everyone just picking a biological aging clock and trying to beat it? What’s with all "
     "the individual lab targets, fitness tests and whatnot? **There’s a remarkable disconnect "
     "between academia and practice. The Longevity World Clock aims to close this gap.**",
-    "Whereas most biological aging clocks start with the biomarkers available in a particular "
-    "dataset, we approach biological age estimation as a biomarker discovery problem. We set "
-    "out to inventory *all the ways a human being can be measured.* "
-    "We systematically evaluate their individual and combined predictive value for "
-    "all-cause mortality.\\\n"
-    "**Our ultimate ambition is to develop a biological aging clock worth optimizing for.**",
 )
+
+
+def abstract(study):
+    """The paper and the repository quote the same complete-record comparison."""
+    groups = [study[k]["audit"]["measured"] for k in SIDES]
+    numbers = [
+        f"{row['n']:,} {side} (C = {row['estimates']['small']['c']:.3f})"
+        for side, row in zip(SIDES, groups, strict=True)
+    ]
+    sizes = [len(study[k]["formula"]["fields"]) for k in SIDES]
+    results = (
+        f"We started with {study.screen['raw']:,} entries. After screening, {study.screening['summary']['either']} measurements predicted earlier death "
+        f"among peers in at least one sex. The equations require {sizes[0]} readings for men and {sizes[1]} for women. "
+        f"We had every reading for {numbers[0]} and {numbers[1]} in the internal test. "
+        "C measures how often the higher score identified the earlier death in an age-matched pair. "
+        "With missing readings estimated, the panels retained "
+        f"{study['men']['audit']['all']['retained']['fraction']:.0%} and {study['women']['audit']['all']['retained']['fraction']:.0%} "
+        "of the full panel’s gain over chance, below our 95% target.\\\n"
+        "**Our ultimate ambition is to develop a biological aging clock worth optimizing for.**"
+    )
+    return (*OPENING, results)
 
 
 def letter(side):
@@ -85,7 +100,7 @@ def readme(info, study):
         f"Status: Seeking Feedback · [Download Paper (PDF, {info['version']})]({download(info, PDF)})"
         f" · [Open Calculator]({CALCULATOR})",
         "## Abstract",
-        *ABSTRACT,
+        *abstract(study),
     ]
     for side in SIDES:
         form = study[side]["formula"]
@@ -108,11 +123,12 @@ def spec(info, study, side):
         f"{n:,} holdout participants had every measurement. On these people the C-index was "
         f"**{direct}**. The interval is a 95% confidence interval."
         if n
-        else "**No participant had every measurement.** Cystatin C and grip strength came "
-        "from different survey cycles. The performance of the complete equation is unknown."
+        else "**No participant had every measurement.** The performance of the complete equation is unknown."
     )
     parts = [
         f"# {side.title()} · {len(f['fields'])} inputs, {len(f['terms'])} curves",
+        f"[Follow a complete example]({reader(info, 'years/' + side)}) · "
+        f"[Explore every curve]({reader(info, 'bends/' + side)}) · [Input definitions](measurements.md)",
         f"{intro} Across the whole internal holdout, estimating missing tests from auxiliary data "
         f"gave a C-index of **{interval(test['all']['estimates']['small'])}**.",
         "The expression in parentheses adds the measured contributions to form a unitless "
@@ -128,30 +144,25 @@ def spec(info, study, side):
         f"[Years table](../results/years-{side}.json) · "
         "[Measurement protocols](measurements.md) · [Curve checks](curves.md)",
         "## Worked example",
-        f"Use Python 3.12 at the repository root. This fictional profile scores "
-        f"**{signed(d['demo']['score'], 7)}** and reads **{d['demo']['years']:.1f} reference years**. "
-        "Supply every field in the listed units. "
-        "The scorer rejects missing, invalid or extra fields. It lists values beyond the "
-        "training range under `extrapolated`, including ratios calculated from your inputs.",
-        f"```sh\npython -m lwc.score --sex {side} --fields\n"
-        f"python -m lwc.score --sex {side} --input examples/{side}.json\n```",
+        f"The example in the calculator gives a score of **{signed(d['demo']['score'], 7)}** "
+        f"and a reading of **{d['demo']['years']:.1f} years**. "
+        f"[Follow every step]({reader(info, 'years/' + side)}) from the readings below to the result.",
     ]
-    fields = ["| JSON field | Measurement | Unit | Example |", "|---|---|---|---:|"]
+    fields = ["| Measurement | Unit | Example |", "|---|---|---:|"]
     for key in f["fields"]:
         label, unit, _ = FIELDS[key]
-        fields.append(f"| `{key}` | {label} | {unit} | {d['example'][key]} |")
+        fields.append(f"| {label} | {unit} | {d['example'][key]} |")
     parts.extend(
         [
             "\n".join(fields),
             "## How the curves add up",
             "For the urine albumin-to-creatinine ratio in mg/g, multiply urine albumin in mg/L "
             "by 100 and divide by urine creatinine in mg/dL. "
+            "Divide waist by mid-thigh circumference in cm. Use L/min for peak flow."
             + (
-                "Use handgrip strength in kgf, body mass in kg and waist circumference in cm. "
-                "Weight-adjusted waist divides the circumference by the square root of body mass. "
-                "The same reading can enter several curves."
-                if side == "men"
-                else "Waist and thigh are both measured in cm. Their ratio is unitless."
+                " Use L/s for mean flow during the middle 50% of forced expiration."
+                if side == "women"
+                else ""
             ),
             "Each row adds one value to the score. The last column counts the development "
             "folds in which that term appeared at the chosen budget.",
@@ -212,7 +223,7 @@ def spec(info, study, side):
             f"holdout participants, with C = {interval(test['common_small']['estimates']['small'])}. "
             "These participants differ from those in the full comparison. "
             "Only the primary equation has a reference in years.",
-            f"```sh\npython -m lwc.score --sex {side} --family common --input examples/common-{side}.json\n```",
+            "[Run either equation locally](reproduce.md)",
             "[How training works](model.md) · [All comparisons](performance.md) · [Return to the README](../README.md)",
         ]
     )
@@ -222,8 +233,8 @@ def spec(info, study, side):
 def performance(study):
     parts = [
         "# Performance at every measurement budget",
-        "This table reproduces the original search with one smoothing setting per sex. "
-        "For the revised curves on the same inputs, see the [paired comparisons](curves.md). "
+        "This table reports the budget search with one smoothing setting per sex. "
+        "For the subsequent per-term smoothing check, see the [paired comparisons](curves.md). "
         "Each row describes a budget "
         "in distinct readings. Derived terms sharing a measurement pay for it once. A larger "
         "budget may reuse an earlier panel. The first 95% crossing in development is bold.",

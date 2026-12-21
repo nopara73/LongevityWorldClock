@@ -19,7 +19,7 @@ FIELDS = {
     "arm": ("Upper arm circumference", "cm", "A"),
     "triceps": ("Triceps skinfold", "mm", "K"),
     "grip": ("Best hand grip", "kgf", "G"),
-    "sri": ("Sleep regularity index", "points", "SRI"),
+    "other_grip": ("Other hand maximum", "kgf", "G2"),
     "fev1": ("Forced expiratory volume in 1 second", "L", "FEV1"),
     "fev6": ("Forced expiratory volume in 6 seconds", "L", "FEV6"),
     "fvc": ("Forced vital capacity", "L", "FVC"),
@@ -40,13 +40,12 @@ FIELDS = {
     "hcy": ("Total homocysteine", "µmol/L", "Hcy"),
     "fibrinogen": ("Plasma fibrinogen", "g/L", "Fib"),
     "crp": ("C-reactive protein", "mg/L", "CRP"),
-    "ac_final": ("Final right-eye acuity", "logMAR", "VAf"),
     "ac_initial": ("Presenting right-eye acuity", "logMAR", "VAi"),
-    "attachment": ("Mean clinical attachment loss", "mm", "CAL"),
     "hear500": ("Right ear, 500 Hz", "dB HL", "H500"),
     "hear1000": ("Right ear, 1000 Hz", "dB HL", "H1k"),
     "hear2000": ("Right ear, 2000 Hz", "dB HL", "H2k"),
     "hear4000": ("Right ear, 4000 Hz", "dB HL", "H4k"),
+    "ggt": ("Gamma-glutamyltransferase", "U/L", "GGT"),
     "ast": ("Aspartate aminotransferase", "U/L", "AST"),
     "calcium": ("Total calcium", "mg/dL", "Ca"),
     "creatinine": ("Serum creatinine", "mg/dL", "Cr"),
@@ -67,7 +66,6 @@ DIRECT = {
     8: "dbp",
     20: "waist",
     53: "grip",
-    75: "sri",
     81: "fev1",
     82: "fvc",
     84: "pef",
@@ -84,9 +82,8 @@ DIRECT = {
     999: "fibrinogen",
     1125: "crp",
     1594: "fef",
-    1768: "ac_final",
     1770: "ac_initial",
-    1801: "attachment",
+    125: "ggt",
     120: "ast",
     115: "calcium",
     109: "creatinine",
@@ -137,6 +134,15 @@ DERIVED = {
     6641: ("grip mass", "G / M"),
     7048: ("waist thigh", "W / T"),
     7052: ("waist mass", "W / √M"),
+    7074: ("grip other_grip", "G + G2"),
+    7076: ("creatinine cystatin", "100 Cr / Cys"),
+    7077: ("waist mass height tg ggt", "Fatty Liver Index"),
+    7079: ("waist tg", "Lipid accumulation product"),
+    7080: ("tg hdl", "TG / HDL"),
+    7082: ("mass height fpg tg hdl", "BMI × ln(2 FPG + TG) / ln(HDL)"),
+    7083: ("mass height tg fpg", "BMI × ln(TG × FPG / 2)"),
+    7084: ("waist tg fpg", "W × ln(TG × FPG / 2)"),
+    7085: ("waist height tg fpg", "(W / H) × ln(TG × FPG / 2)"),
 }
 
 # These are exclusions from the joint fit only. Keep all individual tests in R11.
@@ -150,6 +156,11 @@ REPLACED = {
     6636: (31, "Relative fat mass is monotone in waist divided by height at fixed sex."),
     6637: (31, "Body roundness is monotone in waist divided by height."),
     6645: (6603, "QUICKI reverses the ordering of the product used in HOMA-IR."),
+    7081: (
+        7080,
+        "The atherogenic index is a log transform of the fasting triglyceride-to-HDL ratio with a unit conversion. Both rank exactly the same observations.",
+    ),
+    7086: (1226, "Non-HDL divided by HDL is total divided by HDL minus one."),
     135: (None, "Only measured in the ancillary 1970s cohort, outside the joint study period."),
 }
 
@@ -186,6 +197,37 @@ def compute(k, x, sex):
     args = [x[name] for name in ingredients(k)]
     if k in (31, 32, 83, 6629, 6641, 7048):
         return args[0] / args[1]
+    if k == 7074:
+        return args[0] + args[1]
+    if k == 7076:
+        return 100 * args[0] / args[1]
+    if k == 7077:
+        waist, mass, height, tg, ggt = args
+        z = (
+            0.953 * math.log(tg)
+            + 0.139 * mass / (height / 100) ** 2
+            + 0.718 * math.log(ggt)
+            + 0.053 * waist
+            - 15.745
+        )
+        return 100 / (1 + math.exp(-z))
+    if k == 7079:
+        delta = args[0] - (65 if sex == 1 else 58)
+        return (delta if delta > 0 else 1.0) * (0.01129 * args[1])
+    if k == 7080:
+        return args[0] / args[1]
+    if k == 7082:
+        mass, height, fpg, tg, hdl = args
+        if hdl <= 1:
+            raise ValueError("METS-IR requires HDL greater than 1 mg/dL")
+        return (mass / (height / 100) ** 2) * math.log(2 * fpg + tg) / math.log(hdl)
+    if k in (7083, 7084, 7085):
+        ty = math.log(args[-2] * args[-1] / 2)
+        if k == 7083:
+            return ty * args[0] / (args[1] / 100) ** 2
+        if k == 7084:
+            return ty * args[0]
+        return ty * args[0] / args[1]
     if k == 118:
         return 100 * args[0] / args[1]
     if k == 6603:

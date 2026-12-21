@@ -1,0 +1,190 @@
+{
+  "as_of": "2026-12-21",
+  "baseline": "8,900 named entries through identifier 8906. Some identifiers were skipped.",
+  "documents": [
+    {
+      "key": "nhanesA",
+      "url": "https://wwwn.cdc.gov/nchs/nhanes/search/variablelist.aspx?Cycle=1999-2000",
+      "sha256": "4c3957be69511b10e4dad42ebb01afee390b5cb209263bac31515813673fcae3"
+    },
+    {
+      "key": "nhanesB",
+      "url": "https://wwwn.cdc.gov/nchs/nhanes/search/variablelist.aspx?Cycle=2001-2002",
+      "sha256": "220946a025154d04b4754820830c4f62c5f2637dbd5f82b1ac255e197a4d2b0b"
+    },
+    {
+      "key": "nhanesC",
+      "url": "https://wwwn.cdc.gov/nchs/nhanes/search/variablelist.aspx?Cycle=2003-2004",
+      "sha256": "20be9b8178747d2c06f0c9af82935d79cf037f78bad2dbf389c87771b7a7ebe0"
+    },
+    {
+      "key": "nhanesD",
+      "url": "https://wwwn.cdc.gov/nchs/nhanes/search/variablelist.aspx?Cycle=2005-2006",
+      "sha256": "5d17d055740b8251df44a7a84c4be8f3dbb43178cbbf2cd41feb9c61b2702b0b"
+    },
+    {
+      "key": "nhanesE",
+      "url": "https://wwwn.cdc.gov/nchs/nhanes/search/variablelist.aspx?Cycle=2007-2008",
+      "sha256": "8fca6657cab5940056377384b025fbbdadd8f8b99ccb373566aae9ce1f1ef9db"
+    },
+    {
+      "key": "nhanesF",
+      "url": "https://wwwn.cdc.gov/nchs/nhanes/search/variablelist.aspx?Cycle=2009-2010",
+      "sha256": "032eebcfc373e560fe33caa024dab8d30318120804f27a4fcd9632241047d528"
+    },
+    {
+      "key": "nhanesG",
+      "url": "https://wwwn.cdc.gov/nchs/nhanes/search/variablelist.aspx?Cycle=2011-2012",
+      "sha256": "025153ecf56dca95444a3e7ac9c208668e5fddcf47a1928e7cdb943f35b20202"
+    },
+    {
+      "key": "nhanesH",
+      "url": "https://wwwn.cdc.gov/nchs/nhanes/search/variablelist.aspx?Cycle=2013-2014",
+      "sha256": "bc37c1d860c441a18329fd571d40d49f71d48a62a48ed4700990d0e630d2ab51"
+    },
+    {
+      "key": "nhanesI",
+      "url": "https://wwwn.cdc.gov/nchs/nhanes/search/variablelist.aspx?Cycle=2015-2016",
+      "sha256": "21e0561aaaf9f0a69b148ec1e8040b33aa9e5d2d6a14b4d7bf2f4767fb7e2fd5"
+    },
+    {
+      "key": "nhanesJ",
+      "url": "https://wwwn.cdc.gov/nchs/nhanes/search/variablelist.aspx?Cycle=2017-2018",
+      "sha256": "33d0e6d7817f3321ed8795062c22950cfbe5afd59bb927c86e5dc297e8e0d4f3"
+    },
+    {
+      "key": "nhanesP",
+      "url": "https://wwwn.cdc.gov/nchs/nhanes/search/variablelist.aspx?Cycle=2017-2020",
+      "sha256": "651d320811d7683bb2791a2d13108729fa27ba23f37b3df8e1a8d13bb44eeb9a"
+    },
+    {
+      "key": "nhanesL",
+      "url": "https://wwwn.cdc.gov/nchs/nhanes/search/variablelist.aspx?Cycle=2021-2023",
+      "sha256": "f93b516eeeab14c096b3efb8f6f66bad75b825502072577b03a90502dd3aaabe"
+    },
+    {
+      "key": "ukfields",
+      "url": "https://biobank.ndph.ox.ac.uk/ukb/scdown.cgi?fmt=txt&id=1",
+      "sha256": "2d7b5f394457002a5a41e278074d64c3b56811f4c50fd916599145aa10210cc6"
+    },
+    {
+      "key": "ukcat",
+      "url": "https://biobank.ndph.ox.ac.uk/ukb/scdown.cgi?fmt=txt&id=3",
+      "sha256": "1c50d4e998a57084e9a8fd67021c9aa4c72eedf17f081f5ec69ead0524b46c9d"
+    },
+    {
+      "key": "phenx",
+      "url": "https://www.phenxtoolkit.org/protocols",
+      "sha256": "e688688f8fa0700ee8fcb595703d4497986cccf39ace42aa374a6b093eceb47f"
+    },
+    {
+      "key": "medline",
+      "url": "https://medlineplus.gov/lab-tests/",
+      "sha256": "9862b054add9714188bca20f5b1d468ebcd295bd90944501c0f2a8d1fb520be0"
+    },
+    {
+      "key": "toolbox.pdf",
+      "url": "https://nihtoolbox.org/wp-content/uploads/2025/09/NIH-Toolbox-V3-Brochure-Sept-2025.pdf",
+      "sha256": "a0627ed6fab4d985aa563bd802006df99c70c8556ed999db9711ea6fad21e5a5"
+    },
+    {
+      "key": "xprRules2",
+      "url": "https://assets-us-01.kc-usercontent.com:443/9bc15d1f-8a5c-007d-b507-e3496e85af86/6ac665ad-aa6e-4c74-915b-dea51773312d/XPRIZE%20Healthspan%20Competition%20Guidelines_V2.2_FINAL.pdf",
+      "sha256": "226b357e09462f3995948494d872cb29c3b2f906107d62d16e718b3b2c861476"
+    },
+    {
+      "key": "dbsnp",
+      "url": "https://ncbiinsights.ncbi.nlm.nih.gov/2025/03/18/dbsnp-release-157/",
+      "sha256": "fbca1f614b04048b1e1f43d7bf0ecae3c5d73bde982889cf22c600e0edffa672"
+    },
+    {
+      "key": "olink",
+      "url": "https://olink.com/products/olink-explore-ht",
+      "sha256": "520785089b89856b50d33b04f4f195a53b85b433da5b7b119ce4fe7c7b8af51b"
+    },
+    {
+      "key": "lipidmaps",
+      "url": "https://www.lipidmaps.org/databases/lmsd/overview",
+      "sha256": "3e2cff2a3def7c975164eb94d3c7261832351338e1f8ca36b980a9687e76aa5c"
+    },
+    {
+      "key": "gencode",
+      "url": "https://www.gencodegenes.org/human/stats_47.html",
+      "sha256": "4898e448ae792de493d0a76bc5b83201ad33b999e0f4e5f89318bbe4be335e90"
+    },
+    {
+      "key": "pgsdata",
+      "url": "https://ftp.ebi.ac.uk/pub/databases/spot/pgs/metadata/pgs_all_metadata_scores.csv",
+      "sha256": "ee7e26470e55c517cb75a7bc939c7425c317b16e01e597a12c69928ecc143401"
+    },
+    {
+      "key": "cdcChem",
+      "url": "https://www.cdc.gov/exposurereport/report/NHANES_chemical_list.json",
+      "sha256": "d0cd327598e14a89d21ab2c7c972da543b9316188fd75ef57a181bbc5cbdbce2"
+    },
+    {
+      "key": "cdcPool",
+      "url": "https://www.cdc.gov/exposurereport/report/POOLED_chemical_list.json",
+      "sha256": "b76229ce9ee5c7f360991e460e21dd6cb1f0f738ec6ba658244c9d2ed80b6220"
+    }
+  ],
+  "comparisons": {
+    "NHANES": {
+      "rows": 33530,
+      "labels": 8569,
+      "matches": 1393,
+      "other": 7176
+    },
+    "UK Biobank": {
+      "rows": 5959,
+      "labels": 5424,
+      "matches": 1325,
+      "other": 4099
+    },
+    "PhenX": {
+      "rows": 1008,
+      "labels": 1008,
+      "matches": 10,
+      "other": 998
+    },
+    "MedlinePlus": {
+      "rows": 303,
+      "labels": 303,
+      "matches": 4,
+      "other": 299
+    }
+  },
+  "families": {
+    "inventory": {
+      "100001": 1172689405,
+      "100003": 7037,
+      "100006": 19433,
+      "100007": 35934,
+      "100008": 7565,
+      "100009": 5400,
+      "100012": 50720,
+      "100014": 251,
+      "100019": 45,
+      "100022": 444,
+      "100023": 139,
+      "100024": 432,
+      "100025": 50,
+      "100028": 420,
+      "100029": 77,
+      "100030": 72,
+      "100031": 120,
+      "100032": 20,
+      "100033": 37,
+      "100034": 82,
+      "100035": 46,
+      "100036": 50,
+      "100037": 76,
+      "100038": 67,
+      "100039": 63,
+      "100040": 93,
+      "100041": 31,
+      "100042": 30
+    },
+    "combined_chemical_labels": 424
+  }
+}

@@ -47,7 +47,9 @@ def sex_record(k, phase, test, panel):
 class Ledger:
     def __init__(self):
         self.primary, self.stages, _ = replay()
-        self.raw = indexed(lines("inventory"), "raw")
+        inventory = indexed(lines("inventory"), "raw")
+        self.raw = {k: v for k, v in inventory.items() if "family" not in v}
+        self.families = {k: v for k, v in inventory.items() if "family" in v}
         self.omitted = exclusions()
         with (ROOT / "provenance" / "rechecks.jsonl").open(encoding="utf8") as stream:
             self.reviews = indexed((json.loads(r) for r in stream), "raw")
@@ -56,10 +58,16 @@ class Ledger:
         self.quant = defaultdict(list)
         for row in lines("quantification"):
             self.quant[row["raw"]].append(row)
+        # Retain historical exclusions even when a later measurement correction is accepted.
+        self.restored = {1221: 7074}
+        if any(
+            k not in self.reviews or not any(q.get("metric") == m for q in self.quant[k])
+            for k, m in self.restored.items()
+        ):
+            raise ValueError("Untraceable inventory correction")
         if (
             self.omitted.keys() & self.quant.keys()
-            or self.raw.keys() != self.omitted.keys() | self.quant.keys()
-        ):
+        ) != self.restored.keys() or self.raw.keys() != self.omitted.keys() | self.quant.keys():
             raise ValueError("Unaccounted inventory entry")
         for k, v in self.omitted.items():
             if self.raw[k]["name"] != v["label"]:
@@ -104,7 +112,11 @@ class Ledger:
             if r == 6 and source:
                 out["review"] = source
             if k not in self.stages[r]:
-                return dict(**out, exit=r, decision=source or {"reason": "No recorded recognition"})
+                return dict(
+                    **out,
+                    exit=r,
+                    decision=source or {"reason": info.get("unmatched", "No recorded recognition")},
+                )
         out["availability"] = self.data[k]
         for sex, side in enumerate(("men", "women"), 1):
             out[side] = sex_record(
@@ -113,9 +125,14 @@ class Ledger:
         return out
 
     def entry(self, k):
+        if k in self.families:
+            item = self.families[k]
+            return dict(**item, shared_exclusion=item["family"]["terminal"])
         entry = dict(**self.raw[k])
         if k in self.omitted:
-            return dict(**entry, exit=1, history=self.omitted[k], recheck=self.reviews.get(k))
+            entry.update(history=self.omitted[k], recheck=self.reviews.get(k))
+            if k not in self.quant:
+                return dict(**entry, exit=1)
         data = []
         for q in self.quant[k]:
             detail = self.metric(q["metric"]) if "metric" in q else {"exit": 1}
@@ -133,6 +150,11 @@ class Ledger:
         key = normalized(phrase)
         if not key:
             raise ValueError("Use part of a measurement name")
+        for k, r in self.families.items():
+            if key in normalized(
+                " ".join((r["name"], r["family"]["samples"], r["family"]["scope"]))
+            ):
+                yield self.entry(k)
         for k, r in self.raw.items():
             if key in normalized(r["name"]) or any(
                 key in normalized(j["name"]) for j in self.quant.get(k, [])
@@ -150,7 +172,7 @@ def main():
         p.error("Use a name, --raw or --metric")
     ledger = Ledger()
     if args.raw is not None:
-        if args.raw not in ledger.raw:
+        if args.raw not in ledger.raw and args.raw not in ledger.families:
             p.error("Unknown raw inventory ID")
         result = [ledger.entry(args.raw)]
     elif args.metric is not None:

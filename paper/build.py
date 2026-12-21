@@ -14,7 +14,7 @@ from pypdf import PdfReader
 from lwc import lock
 from lwc.files import ROOT, read_json, sha256
 
-from . import explorer, ledger, manuscript, metadata, text
+from . import clocks, explorer, guide, ledger, manuscript, metadata, research, text
 from .metadata import BASE, PDF, REPOSITORY, TOOL
 from .study import SIDES, Study
 
@@ -59,9 +59,12 @@ def pages(info, study):
         "paper/release.json": json.dumps(info, indent=2, ensure_ascii=False) + "\n",
         "CITATION.cff": metadata.citation(info),
         "README.md": text.readme(info, study),
-        "docs/performance.md": text.performance(study),
+        "docs/full-results.md": text.performance(study),
+        "docs/clocks.md": clocks.comparison_notes(),
+        **guide.guide(info, study),
         "docs/curves.md": comparison_guide(study),
         "docs/eligibility.md": ledger.appendix(study),
+        "docs/access-changes.md": ledger.access_changes(study),
     }
     for side in SIDES:
         files[f"docs/{side}.md"] = text.spec(info, study, side)
@@ -98,7 +101,13 @@ def verify_pdf(path, info):
         ):
             raise ValueError(f"Check the paper contents on p. {i}")
         for a in page.get("/Annots", []):
-            url = a.get_object()["/A"]["/URI"]
+            annotation = a.get_object()
+            if "/Dest" in annotation:
+                ref = annotation["/Dest"][0]
+                if not any(p.indirect_reference == ref for p in reader.pages):
+                    raise ValueError(f"Broken page reference on p. {i}")
+                continue
+            url = annotation["/A"]["/URI"]
             if not url.startswith("https://"):
                 raise ValueError(f"Unexpected link on p. {i}")
             links.add(url)
@@ -145,7 +154,8 @@ def build(out: Path, info, study):
     body = html.read_text(encoding="utf-8")
     if "@@" in body or info["version"] not in body:
         raise ValueError("Incomplete offline explorer")
-    sums = "".join(f"{sha256(p)}  {p.name}\n" for p in [pdf, html])
+    reader = research.render(out, info, study)
+    sums = "".join(f"{sha256(p)}  {p.name}\n" for p in [pdf, html, reader])
     (out / CHECKSUMS).write_text(sums, encoding="utf-8", newline="\n")
     return sums
 
@@ -176,7 +186,13 @@ def main():
     print(build(out / "pdf", info, study))
     if args.preview or args.release:
         save_text(out / "text" if args.preview else ROOT, files)
-    print(f"Verified {out / 'pdf' / PDF} and {out / 'pdf' / TOOL}")
+        # The release commit must contain every generated chapter, including new ones.
+        (out / "generated.txt").write_text(
+            "".join(f"{name}\n" for name in sorted(files)), encoding="utf-8", newline="\n"
+        )
+    print(
+        f"Verified {out / 'pdf' / PDF} , {out / 'pdf' / TOOL} and {out / 'pdf' / metadata.RESEARCH}"
+    )
 
 
 if __name__ == "__main__":

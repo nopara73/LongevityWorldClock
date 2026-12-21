@@ -80,13 +80,15 @@ def wrap(s, w, font, size):
 
 
 class Document:
-    def __init__(self, path, info, total):
+    def __init__(self, path, info, total, sections=()):
         fonts()
         path.parent.mkdir(exist_ok=True, parents=True)
         self.c = Canvas(str(path), pagesize=(W, H), pageCompression=1, invariant=1, lang="en")
         self.info = info
         self.total = total
         self.n = 0
+        self.sections = {key: i for i, key in enumerate(sections, 1)}
+        self.figures = self.tables = 0
         self.c.setAuthor(", ".join(info["authors"]))
         self.c.setTitle(APP + " • " + info["version"])
         self.c.setCreator("LongevityWorldClock · GitHub Actions")
@@ -153,7 +155,16 @@ class Document:
         self.c.setFont(font, size)
         self.c.setFillColor(HexColor(color))
         self.c.drawString(start, H - y, txt)
-        if url:
+        if url and url.startswith("#"):
+            page = self.sections[url[1:]]
+            self.c.linkRect(
+                txt,
+                f"p{page}",
+                (start, H - y - 3, start + w, H - y + size),
+                relative=0,
+                thickness=0,
+            )
+        elif url:
             self.c.linkURL(
                 url, (start, H - y - 2, start + w, H - y + size), relative=0, thickness=0
             )
@@ -195,6 +206,18 @@ class Document:
     def kicker(self, y, s, x=L, color=TEAL):
         self.text(x, y, s.upper(), SB, 8.1, color)
         return y + 18
+
+    def figure(self, y, description):
+        self.figures += 1
+        return self.kicker(y, f"Figure {self.figures}   /   {description}")
+
+    def table_title(self, y, description):
+        self.tables += 1
+        return self.kicker(y, f"Table {self.tables}   /   {description}")
+
+    def jump(self, x, y, page, label, align="left"):
+        label = f"{label}   /   p. {self.sections[page]}"
+        self.text(x, y, label, SB, 8.5, TEAL, align, url="#" + page)
 
     def table(
         self, y, headers, rows, widths, *, right=None, emphasis=(), fs=9.2, hs=8.35, rh=21, x=L

@@ -1,21 +1,27 @@
 # Inventory all the ways a human being can be measured
 
-The [source workbook](https://docs.google.com/spreadsheets/d/1bJRR2H0Xe8YGeFup7uCGXUHV2sLV7A0i-RXQrIfWEkc/edit) collected **8,900 candidate entries**, from vital signs and laboratory measurements to exercise, cognition, wearable outputs, genetics and multi-input calculators. These include variants, overlapping observations and qualitative concepts. This is a finite starting list. There is no reliable denominator for every possible human measurement.
+If we want to find the best biomarkers of aging, which ones should we investigate in the first place?
 
-Use [the measurement lookup](../provenance/README.md) to trace any original entry. For example, `python -m lwc.trace "VO2max"` distinguishes the direct test from its estimates.
+Start with the 2011–14 US health surveys and you can test handgrip strength. Start a few years earlier and you can test thigh circumference instead. Your choice of survey has already settled which of the two gets a chance.
 
-## Reproduce the starting point
+We started by looking for ways to measure people, wherever we could find them. We collected entries from population surveys, clinical recommendations, laboratory catalogues, fitness tests, consumer devices and research studies.
 
-1. Check out a release. The [inventory](../evidence/inventory.jsonl) gives each entry its workbook row number, `raw`. The [source index](../evidence/sources.jsonl) resolves `source` and `extra` to 2,477 distinct source references.
-2. Follow the mapping from `raw` to `entry` and `metric` in [quantification](../evidence/quantification.jsonl). One source entry can generate several measurements. An alias can lead to the same metric as another entry.
-3. Run `python -m lwc.catalogue` in a working copy or use the [isolated replay](reproduce.md). The script checks keys, foreign references and coverage, then recomputes every set through Round 7. It does not need a login, a language model or the live spreadsheet.
+**[Explore the complete inventory →](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-21.11#inventory)** · [121 additions and their outcomes](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-21.11#inventory/new) · [Other clocks’ starting points](clocks.md)
 
-The records were extracted from a workbook snapshot last modified on 19 December 2026 UTC. The exported XLSX had SHA-256 `a0f127f38c8da55e8b3f3ac232cedd8852355e48106f05f5a722c46150a86105`. A fresh Google export can have different container metadata. The [study lock](../results/lock.json) covers the normalized files that actually enter the study.
+| Largest categories | Individual entries |
+|---|---:|
+| [Proteomics](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-21.11#inventory/individual?category=Proteomics) | 2,923 |
+| [Regional brain imaging](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-21.11#inventory/individual?category=Regional%20brain%20imaging) | 839 |
+| [Environmental and exposure](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-21.11#inventory/individual?category=Environmental%20and%20exposure) | 838 |
+| [Sensory and oral](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-21.11#inventory/individual?category=Sensory%20and%20oral) | 698 |
+| [Immune and inflammation](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-21.11#inventory/individual?category=Immune%20and%20inflammation) | 518 |
+| [Body composition](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-21.11#inventory/individual?category=Body%20composition) | 511 |
+| [All 83 categories](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-21.11#inventory/individual) | **9,021** |
 
-## What is reproducible
+A list of every possible genetic test would bury the rest of the inventory. We gave [inherited variants](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-21.11#entry/100001) one row with a common reason for exclusion. The source catalogue alone has about 1.17 billion identifiers. For mixed families, like [blood chemistry](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-21.11#entry/100042), follow the individual tests.
 
-The archive preserves candidate generation as data. The original search was iterative, with human and AI suggestions, public survey dictionaries, recommendations, commercial tests and follow-up additions. It had no registered search string. Replaying those judgments cannot prove completeness. Sources have their own terms of use. The MIT license applies to the project code.
+Counting [42 families](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-21.11#inventory/families) alongside the individual entries gives **9,063 rows**. We can [estimate the scale of the catalogues](coverage.md), though overlap prevents a reliable total.
 
-To extend the inventory, add stable IDs and source references, resolve the new entries at every applicable step and rerun the whole pipeline. Keep the old release intact.
+The list still has a counting problem. Blood pressure can mean two readings. [Heart rate variability](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-21.11#entry/13) gives us six. And sometimes two lab reports use different names for the same thing.
 
-[Continue to the first four screens](filters.md)
+[Next → What counts as one measurement?](filters.md) · [Save the interactive study](https://github.com/nopara73/LongevityWorldClock/releases/download/v2026-12-21.11/Longevity-World-Clock-Study.html)

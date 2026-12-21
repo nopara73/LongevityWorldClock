@@ -75,6 +75,10 @@ def run(offline=False, workers=2, exact=False):
         ROOT / "lwc", dest / "lwc", ignore=shutil.ignore_patterns("__pycache__", "*.pyc")
     )
     shutil.copytree(EVIDENCE, dest / "evidence")
+    (dest / "examples").mkdir()
+    for side in ("men", "women"):
+        file = ROOT / "examples" / f"{side}.json"
+        shutil.copyfile(file, dest / "examples" / file.name)
     store = dest / "data"
     raw = store / "raw"
     raw.mkdir(parents=True)

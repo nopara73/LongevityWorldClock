@@ -12,6 +12,10 @@ The README is generated. Edit [the generator](paper/text.py) and verify its outp
 
 No badges, introductory boilerplate, hand-edited equations, installation section or changelog in the README. Keep instructions in linked pages.
 
+## Writing for the reader
+
+From the README, let a curious reader follow the investigation from the inventory to a person's age without reading code. Open with the problem that motivates the investigation. Each step should answer a question the previous step made the reader want to ask. Make clear why the question matters before explaining how we tackled it. Show the evidence, use real examples for hard ideas and let the findings lead to the next question. Keep the structure flexible, the technical details separate and the reader's path checked against each release.
+
 ## Scientific integrity
 
 - Use the two recorded sex strata independently. Chronological age can define research comparisons and help estimate associations during training. Never supply age, a birthday, an age-derived estimate, survival information or an auxiliary assay to the personal scoring function.

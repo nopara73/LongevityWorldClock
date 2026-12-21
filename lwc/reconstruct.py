@@ -192,12 +192,18 @@ def hidden_edges(z, frame, w, keys, seed):
         variants.append(("random", q))
     blocks = (
         [81, 82, 83, 84, 1594, 6629],
-        [7, 20, 31, 32, 6638, 6639, 7048, 7052, 6641],
-        [53, 75, 156, 1768, 1770, 1801, 6623],
-        [85, 87, 97, 98, 958, 6603, 6626, 6640],
-        [106, 117, 118, 123, 960, 999, 1125, 6615, 6628],
+        [7, 20, 31, 32, 6638, 6639, 7048, 7052],
+        [53, 6641, 7074, 156, 1770, 6623],
+        [85, 87, 97, 98, 958, 6603, 6626, 6640, 7077, 7079, 7080, 7082, 7083, 7084, 7085],
+        [106, 117, 118, 123, 960, 999, 1125, 6615, 6628, 7076],
     )
-    domain = np.array([next(j for j, g in enumerate(blocks) if k in g) for k in keys])
+    # A new finalist requires a decision about its masking family before fitting.
+    membership = {k: j for j, group in enumerate(blocks) for k in group}
+    if len(membership) != sum(map(len, blocks)):
+        raise ValueError("A biomarker belongs to more than one reconstruction block")
+    if ungrouped := set(keys) - membership.keys():
+        raise ValueError(f"Assign reconstruction blocks to {sorted(ungrouped)}")
+    domain = np.array([membership[k] for k in keys])
     for a in range(len(blocks)):
         for b in range(a + 1, len(blocks)):
             q = pairs[

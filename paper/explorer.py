@@ -6,17 +6,31 @@ from pathlib import Path
 
 from lwc.inputs import DIRECT, FIELDS, ingredients
 from lwc.score import input_limits
-from lwc.years import Scale
 
-from .metadata import BASE, TOOL, validate
-from .study import LABELS, SIDES, dataset, interval
+from .metadata import BASE, TOOL, reader, validate
+from .study import LABELS, SIDES
 
 DIR = Path(__file__).resolve().parent
-OPERATIONS = {118: "acr", 6641: "ratio", 7048: "ratio", 7052: "scaled"}
+OPERATIONS = {83: "ratio", 118: "acr", 7048: "ratio"}
 GROUPS = {
-    "Examination": "sbp waist thigh mass grip sri fev1 pef attachment",
+    "Examination": "sbp waist thigh",
+    "Spirometry": "fev1 fvc pef fef",
     "Blood": "fpg a1c rdw albumin cystatin crp",
     "Spot urine": "urine_albumin urine_creatinine",
+}
+
+
+# Render help from the actual inputs, never from assumptions about a sex-specific panel.
+TIPS = {
+    "waist": "Measure level with the top of the right hip bone after a normal breath out.",
+    "thigh": "Measure the right thigh halfway from the groin crease to just above the kneecap, with most weight on the left leg.",
+    "pef": "Use the baseline peak flow before bronchodilator. Check L/min versus L/s.",
+    "fef": "FEF₂₅–₇₅ is the average flow over the middle half of the exhalation.",
+    "fpg": "Use fasting plasma glucose.",
+    "rdw": "Use RDW-CV in percent. RDW-SD in fL measures something different.",
+    "albumin": "Use serum albumin here.",
+    "urine_albumin": "Enter both concentrations from the same spot urine sample.",
+    "urine_creatinine": "The calculator works out the albumin-to-creatinine ratio.",
 }
 
 
@@ -27,14 +41,8 @@ def payload(study):
         terms = []
         levels = {}
         f = rec["formula"]
-        older = dataset("years-shared-" + side)
-        if older.pop("sex") != side:
-            raise ValueError("Previous reference sex mismatch")
-        for t, old in zip(f["terms"], rec["baseline"]["terms"], strict=True):
+        for t in f["terms"]:
             k = t["metric"]
-            for attr in ("metric", "support", "knots", "scale", "center", "log"):
-                if t[attr] != old[attr]:
-                    raise ValueError("Overlay requires identical term coordinates")
             name, unit = LABELS[k][1:]
             checks = rec["audit"]["extremes"][str(k)]
             terms.append(
@@ -44,12 +52,10 @@ def payload(study):
                     "unit": unit,
                     "fields": ingredients(k),
                     "op": "identity" if k in DIRECT else OPERATIONS[k],
-                    "previous": old,
                     "tail_counts": {edge: checks[edge]["pairs"] for edge in ("low", "high")},
                     "contributors": {
                         edge: checks[edge]["edge_contributors"] for edge in ("low", "high")
                     },
-                    "below90": checks["example"]["edge_contributors"] if k == 7 else None,
                 }
             )
         for group, keys in GROUPS.items():
@@ -60,11 +66,15 @@ def payload(study):
             raise ValueError("Define each displayed field in exactly one group")
         n = rec["audit"]["verified"]["complete"]
         if n:
-            estimate = interval(rec["audit"]["measured"]["estimates"]["small"])
-            note = f"All inputs measured in {n:,} holdout participants. C-index {estimate} with 95% CI."
+            estimate = rec["audit"]["measured"]["estimates"]["small"]
+            note = (
+                f"Among {n:,} {side} with every reading, the score ranked "
+                f"{estimate['c']:.1%} of comparable pairs correctly "
+                f"(95% interval {estimate['lo']:.1%}–{estimate['hi']:.1%})."
+            )
         else:
             note = (
-                "No man in this study had all the inputs measured together. "
+                "No participant in the internal test had all the inputs measured together. "
                 "The accuracy of the full equation is unknown."
             )
         result[side] = dict(
@@ -73,9 +83,8 @@ def payload(study):
             terms=terms,
             example=rec["example"],
             groups=levels,
+            tips={k: TIPS[k] for k in f["fields"]},
             note=note,
-            previous_version=rec["curves"]["baseline"],
-            previous_scale=asdict(Scale(**older)),
             scale=asdict(rec["scale"]),
         )
     return result
@@ -87,6 +96,9 @@ def render(out, info, study):
     data = data.replace("<", r"\u003c").replace(">", r"\u003e").replace("&", r"\u0026")
     body = (DIR / "explorer.html").read_text(encoding="utf-8")
     for token, replacement in {
+        "@@STYLES@@": (DIR / "calculator.css").read_text(encoding="utf-8"),
+        "@@INTERACTION@@": (DIR / "calculator.js").read_text(encoding="utf-8"),
+        "@@READER@@": reader(info),
         "@@VERSION@@": info["version"],
         "@@BASE@@": BASE,
         "@@KERNEL@@": (DIR / "compute.js").read_text(encoding="utf-8"),

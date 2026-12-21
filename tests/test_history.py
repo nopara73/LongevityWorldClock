@@ -10,7 +10,14 @@ from lwc.trace import Ledger
 
 def test_all_inventory_rows_can_be_traced():
     ledger = Ledger()
-    assert len(ledger.raw) == 8900
+    assert len(ledger.raw) == 9021
+    assert len(ledger.families) == 42
+    assert ledger.families[100001]["family"]["terminal"] == 7
+    assert not ledger.families.keys() & ledger.raw.keys()
+    for row in ledger.families.values():
+        family = row["family"]
+        assert family["why"] and family["scope"] and family["count"] and family["unit"]
+        assert all(k in ledger.raw for k in family["examples"])
     assert len(ledger.omitted) == 1307
     assert Counter(row["reason"] for row in ledger.omitted.values()) == {
         "codebook category": 672,
@@ -24,17 +31,19 @@ def test_all_inventory_rows_can_be_traced():
     for k in ledger.raw:
         item = ledger.entry(k)
         assert item.get("exit") == 1 or item["outputs"]
-    assert len(ledger.stages[7]) == 270
+    assert len(ledger.stages[7]) == 251
     assert {r["raw"] for r in ledger.search("vo2max")} == {
         r["raw"] for r in ledger.search("VO₂max")
     }
     assert ledger.metric(6692)["exit"] == 5
-    assert ledger.metric(117)["men"]["exit"] is None
+    assert ledger.metric(117)["men"]["exit"] == "selection"
+    assert ledger.metric(1801)["exit"] == 5
+    assert ledger.entry(1221)["outputs"][0]["result"]["metric"] == 7074
     assert ledger.entry(1221)["recheck"]["related"] == [53]
     assert ledger.metric(53)["women"]["exit"] == 11
     for sex, side in enumerate(("men", "women"), 1):
         counts = Counter(ledger.metric(k)[side]["exit"] for k in ledger.stages[-1])
-        assert counts[None] == (15 if sex == 1 else 8)
+        assert counts[None] == (6 if sex == 1 else 8)
         for i in (8, 9, 10):
             phase = sum(row[f"r{i}"] for (k, j), row in ledger.phase.items() if j == sex)
             assert len(ledger.stages[-1]) - sum(counts[j] for j in range(8, i + 1)) == phase

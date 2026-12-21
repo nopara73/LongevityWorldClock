@@ -12,8 +12,8 @@ from .splits import partition
 MASKS = 32
 MASK_DRAWS = 128
 PERCENTILES = np.arange(0.005, 1, 0.01)
-# These are subsets of the frozen score, never alternative clocks.
-PANELS = {1: {"men11": [53, 75, 117, 6641], "men13": [117, 1125]}, 2: {"women": []}}
+# Both released panels occur in full. Mask the actual panel in each stratum.
+PANELS = {1: {"men": []}, 2: {"women": []}}
 
 
 def equal_ages(frame):
@@ -38,13 +38,13 @@ def hidden_tests(pool, test, x, keys, ids, seed):
     # Withhold every copy of the hidden observation, including derived ratios.
     # Mask glucose alternatives and the whole spirometry block together.
     uses = {k: set(bill([k])) for k in keys}
-    for k in (7, 20, 53, 75, 81, 84, 85, 87, 106, 117, 118, 123, 1125, 1801, MASS, THIGH):
+    for k in (7, 20, 53, 81, 82, 84, 85, 87, 106, 117, 118, 123, 1125, 1594, MASS, THIGH):
         if k in view:
             fields = {MASS: {"mass"}, THIGH: {"thigh"}}.get(k) or set(bill([k]))
             cols = [j for j in keys if fields & uses[j]]
             view.loc[view[k].isna(), cols] = np.nan
     for target, fields in [
-        ([81, 84], {"fev1", "fvc", "fev6", "pef", "fef"}),
+        ([81, 82, 83, 84, 1594], {"fev1", "fvc", "fev6", "pef", "fef"}),
         ([85], {"fpg", "glucose"}),
     ]:
         active = sorted(set(target) & set(ids))
@@ -93,14 +93,15 @@ def older_check(frame, x, sampler, ids, probes, published, scores):
     age = test.age.to_numpy()[:, None] + 0.5
     observed = (truth[:, None] < probes).astype(float)
     result = {"n": len(test)}
-    if sampler.sex == 1:
-        # No men have all inputs. Rebuild all three references for 11 terms only.
+    subset = ids != sampler.ids
+    if subset:
+        # Partial panels require their own reference on the same retained terms.
         values = x.loc[train.index]
         published = sampler.point_scores(values, ids)
     for method in ("original", "basic", "corrected"):
         if method == "original":
             profiles = published[:, None]
-        elif sampler.sex == 1:
+        elif subset:
             profiles = sampler.draw(
                 values, train.age, n=512, seed=5517, ids=ids, basic=method == "basic"
             )
@@ -151,7 +152,7 @@ def check_recovery(frame, x, sampler, scores, old):
             measured_sd=float(np.sqrt(w @ ((truth - w @ truth) ** 2))),
         )
         extreme = None
-        if label != "men13":
+        if test.age.nunique() == 60 and (observed & frame.age.ge(PROJECT_FROM)).any():
             extreme = float(scores_at(old, 100.0)) if not omit else float(probes[-1])
             output["probe"] = "original 100 years" if not omit else "99.5th development percentile"
             output["older_cdf_error"] = older_check(

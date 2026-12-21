@@ -1,37 +1,28 @@
-# Round 11 · Which measurements rank survival among peers?
+# Which readings predicted earlier death?
 
-Compare two participants from the **same sex, survey wave and completed year of baseline age**. The pair is informative if one dies before the other dies or is last known alive. If both follow-up times are equal or the shorter follow-up ends with censoring, skip that pair. Keep the full observed follow-up even if the person later passes a reversal age.
+Higher blood pressure is more common at older ages. Comparing a 30-year-old with a 70-year-old could make a test look useful just because it distinguishes their ages. We only gave it credit for distinguishing people of the same age, sex and survey wave.
 
-[See all 102 individual tests and the disposition of all 270 candidates](eligibility.md)
+Imagine two 55-year-old men from one survey. The first had higher systolic pressure and died after six years. If we know the second was alive at year six, the higher reading ranked this pair correctly. If we lost track of him in year four, we cannot tell.
 
-## What is estimated
+Count a tie as half and weight the comparisons for the survey design. The fraction ranked correctly is the **C-index**. Chance gives 0.50. Age alone cannot win a comparison here.
 
-For participant $i$ let $T_i$ be months from examination, $D_i$ indicate death and $r_i$ be the risk-oriented measurement. For a marker that usually declines with age, use its negative. For a marker that usually rises, use its original value. The [phase ledger](../results/phases.json) fixes the direction and baseline age window.
+| Round | Requirement | Men | Women | Either | Out for both |
+|---|---|---:|---:|---:|---:|
+| 11 | [Predict the earlier death in the expected direction](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-21.11#r11) | [45](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-21.11#r11/kept?sex=men) | [51](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-21.11#r11/kept?sex=women) | [56](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-21.11#r11/kept) | [5](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-21.11#r11/lost) |
 
-```math
-\begin{aligned}
-\mathcal{P}&=\{(i,j):D_i=1,\ T_i<T_j,\ \text{matched at entry}\}\\
-C&=\frac{\sum_{\mathcal{P}}w_iw_j\bigl[1(r_i>r_j)+\tfrac12 1(r_i=r_j)\bigr]}
-         {\sum_{\mathcal{P}}w_iw_j}.
-\end{aligned}
-```
+Look at the women’s results. Combined grip ranked more pairs correctly than systolic pressure, yet only pressure passed.
 
-A value of 0.60 means the score got 60% of the weighted comparable pairs right, counting a tie as half. The calculation is sensitive to censoring and the mix of ages and survey periods. It gives no absolute risk. Age matching reduces confounding by age, with residual variation within a year. It does not control for existing disease, socioeconomic factors or treatment.
+| Test | Men · C | Women · C |
+|---|---:|---:|
+| [Systolic pressure](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-21.11#test/7) | 0.555 | 0.539 |
+| [Combined grip](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-21.11#test/7074) | 0.676 | 0.587 |
 
-The one-measurement screen uses the applicable examination, fasting, phase or specialized [subsample weight](../lwc/measure.py). The joint analysis uses examination weights. Each weight is divided by its survey mean among participants in the comparison. This defines a study-specific weighted pair distribution. Product weights approximate pair sampling, without joint inclusion probabilities. Do not read these values as national population estimates.
+In women we had 3,256 deaths for pressure and 155 for combined grip. The smaller pressure result was more precise. We required C above 0.50 in the expected direction and an adjusted p-value at most 0.05. Pressure passed (0.0117). Combined grip narrowly missed (0.0532).
 
-## Uncertainty and decisions
+We applied Benjamini–Hochberg separately within each sex because testing many candidates gives more chances for a lucky result. A single direction can miss a U-shaped link. We checked that [separately](criteria.md#could-this-screen-miss-a-curved-association).
 
-Each pair's weighted credit minus the weighted mean credit, divided by total pair weight, contributes to **both** people. Sum these influences by primary sampling unit within survey and stratum. Center unit totals within strata, multiplying squared deviations by $m/(m-1)$ for $m$ units. Include frame units with zero contributions where available. For a single unit use its squared total about zero. Degrees of freedom are limited by both the design and the number of units contributing earlier deaths. This is a first-order, design-aware approximation. The effective number of independent observations is much smaller than the number of pairs.
+[Every result for men](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-21.11#r11/all?sex=men) · [Every result for women](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-21.11#r11/all?sex=women) · [All counts and intervals](eligibility.md)
 
-Calculate pointwise 95% intervals and two-sided tests against 0.50 on the logit scale using a Student reference. Use [Benjamini–Hochberg](https://doi.org/10.1111/j.2517-6161.1995.tb02031.x) separately for 50 tests in men and 52 in women. A test with no usable standard error receives $p=1$ for adjustment. A marker passes when adjusted $p\leq 0.05$ **and** $C>0.50$ in its specified direction. There is no 0.60 threshold and no post hoc sign flip. Correlated hypotheses, previous exploration and subjective screening limit formal error-control claims.
+A test can beat chance alone and add nothing once we already know another result. How many of the 56 finalists would we have to measure together?
 
-The [results](../results/screening.json) include 39 passes in men and 45 in women, with 35 in common. [Analysis code](../lwc/screen.py) · [Pair calculation](../lwc/rank.py)
-
-## Could this screen miss a curved association?
-
-Yes. In a separate [post-lock check](../lwc/supplement.py) we fitted one curve at a time on the development participants for **all 102** sex-specific tests. The same age windows, input weights and survey designs apply. We fixed the isolated-curve penalty at 0.01 and curvature multiplier at 1. We scored each curve and the directional rank in the internal holdout using the same measured participants. We adjusted tests of curved concordance and paired improvement as separate families within sex.
-
-[Seven of the 18 exclusions](../results/supplement.json) subsequently ranked above chance after correction. None showed convincing adjusted **improvement over its directional rank**. New data, a reversed association, sampling noise and real curvature have different implications. This check cannot assign all seven discrepancies to curvature. The frozen panel remains unchanged.
-
-[Next, estimate the joint equations](model.md)
+[Next → Choosing the smallest panel](model.md) · [Weights and uncertainty](criteria.md)

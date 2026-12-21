@@ -14,8 +14,8 @@ from lwc.inputs import bill, compute, ingredients
 from lwc.score import biological_age, contribution, evaluate, formula, parse_values, score
 
 CASES = [
-    ("men", "primary", 0.20739387519996752),
-    ("women", "primary", 0.028029111559481807),
+    ("men", "primary", 0.34116135591934726),
+    ("women", "primary", -0.036499262901852486),
     ("men", "common", 0.516686765072389),
     ("women", "common", -0.158328795036273),
 ]
@@ -92,9 +92,9 @@ def test_waist_and_ratio_extrapolate_independently():
     result = evaluate(f, both)
     assert [x["metric"] for x in result["extrapolated"]] == [20, 7048]
     assert [x["value"] for x in result["extrapolated"]] == [50, 50 / 90]
-    assert result["score"] == pytest.approx(0.02629878087082172, abs=1e-12)
+    assert result["score"] == pytest.approx(0.08293450216329039, abs=1e-12)
     with pytest.warns(UserWarning, match="20, 7048"):
-        assert biological_age("women", both) == pytest.approx(32.31388342933815, abs=1e-10)
+        assert biological_age("women", both) == pytest.approx(35.99077751432196, abs=1e-10)
     ratio = evaluate(f, {**values, "waist": 78, "thigh": 90})
     assert [x["metric"] for x in ratio["extrapolated"]] == [7048]
     assert ratio["extrapolated"][0]["value"] == 78 / 90

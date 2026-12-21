@@ -530,3 +530,19 @@
 {"metric":6832,"allow":false,"reason":"The recorded age at the last period is fixed once menopause has occurred.","reference":"https://biobank.ndph.ox.ac.uk/ukb/field.cgi?id=3581"}
 {"metric":6948,"allow":false,"reason":"Future births can add to this lifetime count. Previous births remain part of reproductive history.","reference":"https://biobank.ndph.ox.ac.uk/ukb/field.cgi?id=2734"}
 {"metric":6677,"allow":false,"reason":"Specialist Alzheimer’s treatment can lower plasma p-tau217. No practical route to reliably lowering it in everyday life was identified.","reference":"https://pubmed.ncbi.nlm.nih.gov/42565262/"}
+{"metric":7074,"allow":true,"reason":"Strength training can change maximum grip force in either hand."}
+{"metric":7075,"allow":true,"reason":"Either enzyme can change with hepatocellular injury or recovery."}
+{"metric":7076,"allow":true,"reason":"Creatinine production and both concentrations can change in adulthood."}
+{"metric":7077,"allow":true,"reason":"Waist size, body weight and enzyme and lipid concentrations can all change."}
+{"metric":7079,"allow":true,"reason":"Waist and triglyceride levels both change."}
+{"metric":7080,"allow":true,"reason":"Both circulating lipid measurements can change."}
+{"metric":7081,"allow":true,"reason":"Either lipid component can change."}
+{"metric":7082,"allow":true,"reason":"Glucose, lipids and weight can change."}
+{"metric":7083,"allow":true,"reason":"Both the fasting chemistry and body-size factor can change."}
+{"metric":7084,"allow":true,"reason":"Both the fasting chemistry and body-size factor can change."}
+{"metric":7085,"allow":true,"reason":"Both the fasting chemistry and body-size factor can change."}
+{"metric":7086,"allow":true,"reason":"Both HDL and the non-HDL fraction can change."}
+{"metric":7087,"allow":true,"reason":"Either hormone concentration can change."}
+{"metric":7088,"allow":true,"reason":"Height is largely fixed but hip circumference can change."}
+{"metric":7100,"allow":true,"reason":"Plyometric training can change both contact time and rebound height."}
+{"metric":7113,"allow":true,"reason":"The relative power of the two bands can change with breathing and conditioning."}

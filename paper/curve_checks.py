@@ -1,8 +1,7 @@
 """Readable tables for the post-release paired comparisons."""
 
-from lwc.score import evaluate
+from lwc.score import contribution
 
-from .metadata import BASE
 from .study import LABELS, SIDES, dataset, interval, signed, term_name
 
 
@@ -161,72 +160,73 @@ def plateau_table(sim):
     return "\n".join(rows)
 
 
-def examples(male):
-    """Use the same observed counts and both grip terms in every publication."""
-    c = male["curves"]
-    j, k = c["ids"].index(7), c["ids"].index(53)
-    pressure, grip = c["shapes"][j], c["shapes"][k]
-    low = c["settings"][j]["by_band"][0]
-    refits = c["stability"]
-    turns = sum(bool(fold["shapes"][k]["turns"]) for fold in refits)
-    sbp = male["audit"]["extremes"]["7"]["example"]
-    later = male["later"]["extremes"]["7"]["example"]
-    extra = male["audit"]["extremes"]["53"]["high"]
-    if not (pressure["flat"][0] and len(grip["turns"]) == 1 and extra["deaths"] == 1):
-        raise ValueError("Revisit the two worked examples for the new fit")
+def waist_effects(male, cm, thigh=55):
+    terms = {t["metric"]: t for t in male["formula"]["terms"]}
+    single = contribution(terms[20], cm)
+    return single, single + contribution(terms[7048], cm / thigh)
 
-    def age(force):
-        row = {**male["example"], "grip": force, "mass": 80}
-        return male["scale"](evaluate(male["formula"], row)["score"])
 
+def examples(study):
+    """Use the same worked comparisons in the paper and the reader."""
+    male, female = (study[side] for side in SIDES)
+    a, b = waist_effects(male, 90), waist_effects(male, 100)
+    if not (a[0] > b[0] and a[1] < b[1]):
+        raise ValueError("The waist illustration no longer reverses the ordering")
+    curves = female["curves"]
+    index = curves["ids"].index(123)
+    extrema = curves["shapes"][index]["turns"]
+    if [t["kind"] for t in extrema] != ["min", "max", "min"]:
+        raise ValueError("Update the albumin example after this fit")
+    counts = [len(x["shapes"][index]["turns"]) for x in curves["stability"]]
+    turned = [
+        entry["metric"]
+        for side in SIDES
+        for entry in study[side]["curves"]["settings"]
+        if entry["chosen"]
+    ]
+    if (
+        turned != [20, 123]
+        or male["formula"] != male["baseline"]
+        or female["formula"] == female["baseline"]
+    ):
+        raise ValueError("Review the selected smoothing settings")
     return (
-        f"Below about {pressure['knots'][0]:.1f} mmHg the pressure contribution is constant. "
-        f"On {c['settings'][j]['pairs'][0]:,} low versus middle development pairs the full score "
-        f"ranked {low[0]:.1%} correctly with the original smoothing and {max(low[1:]):.1%} "
-        "with the best more flexible pressure curve.",
-        f"Only {sbp['edge_contributors']} men below 90 mmHg had a matched partner at 110 to under "
-        f"130 in the internal holdout and {later['edge_contributors']} in later waves. "
-        "The equation gives no further reward below the flat point. These records cannot "
-        "establish whether very low pressure is safe.",
-        f"The direct grip term turned in {turns} of {len(refits)} overlapping refits. Its final "
-        f"rise from the minimum near {grip['turns'][0]['at']:.2f} kgf was only "
-        f"{grip['smaller_rise']:.5f} score units. Of {extra['n']} men at or above "
-        f"{grip['knots'][1]:g} kgf in the internal holdout, {extra['edge_contributors']} "
-        f"contributed {extra['pairs']} comparisons with the middle. The high group had one death.",
-        f"With the example measurements and body mass set to 80 kg, increasing grip from 60 to "
-        f"80 kgf changes the reading from {age(60):.3f} to {age(80):.3f} years. "
-        "Both grip terms change. The extra decimals show how little the formula moves.",
+        f"Changing waist from 90 to 100 cm takes the waist term from {signed(a[0], 4)} to "
+        f"{signed(b[0], 4)}. At a fixed thigh circumference of 55 cm, the sum of both waist terms "
+        f"goes from {signed(a[1], 4)} to {signed(b[1], 4)}. The ordering reverses.",
+        f"Serum albumin in women has two fitted minima, at {extrema[0]['at']:.2f} and "
+        f"{extrema[2]['at']:.2f} g/dL. All {len(counts)} refits turned at least once. Only "
+        f"{counts.count(3)} reproduced the three turns. There is little basis for choosing "
+        "either minimum as a target.",
+        "Only waist and serum albumin in women received a smaller penalty. In the internal test the "
+        f"change in women’s C was {difference(female['audit']['all']['deltas']['shared'])} "
+        "(95% CI). The men’s equation stayed the same.",
     )
 
 
 def comparison_guide(study):
-    baseline = study.reference["previous_release"]
-    low, edge, grip, profile = examples(study["men"])
+    waist, protein, change = examples(study)
+    count = sum(len(study[side]["formula"]["terms"]) for side in SIDES)
+    nturns = sum(bool(row["turns"]) for side in SIDES for row in study[side]["curves"]["shapes"])
     sections = [
-        "# When does a fitted curve turn?",
-        f"The [earlier release]({BASE}/releases/tag/{baseline}) used one smoothing setting "
-        "per sex. We kept the input lists and let each curve choose how much to bend. "
-        "Four terms selected less smoothing. The full scores showed **no clear gain in "
-        "mortality prediction**. We had seen both holdouts before proposing this revision. "
-        "These paired checks are exploratory.",
-        "## The two examples that prompted the check",
-        f"**Men’s systolic pressure.** {low} {edge}",
-        "**Men’s grip.** Grip appears on its own and divided by body weight. "
-        f"{grip} The later surveys lack this measurement. The turn gives no basis for a training target.",
-        f"{profile} [Fictional example](../examples/men.json)",
-        "## Same people, same age and survey, same follow-up",
+        "# What do the curves say?",
+        f"{nturns} of {count} fitted terms change direction within the measured range. A turning point "
+        "in one term need not be the lowest point in the score. It can also move when we repeat the fit.",
+        "## Two ways an isolated curve can mislead",
+        f"**Men’s waist.** {waist} See the [two terms](men.md) separately.",
+        f"**Women’s serum albumin.** {protein} See the [women’s terms](women.md).",
+        "## What changed when we allowed more bending?",
+        change
+        + " The [previous release](access-changes.md) used different inputs. We keep that comparison separate.",
         performance(study),
-        "Change means revised minus shared. The first two rows of each period can use estimated "
-        "terms. An outer pair has at least one observed term strictly beyond an outer knot for "
-        "either person. Counts of people and deaths refer to the eligible sample before pair "
-        "restriction. See [the age comparison](years.md) for changes in reference years.",
+        "The settings tables count how many of five development refits show any turn. A high count "
+        "does not establish the location or importance of a minimum. The refits use overlapping data.",
         "## How the choices were made",
-        "A smaller penalty allows more bending. We tried 10, 1, 0.1, 0.01 and 0.001. "
-        "Each row compares the panel when only that term’s smoothing setting changes. "
-        "The C columns average three comparisons with equal weight, using only development "
-        "folds and measured values of that term. The final column describes the joint refit. "
-        "Turn counts describe overlapping training samples with settings held fixed. "
-        "See [the selection rule](model.md) and [original budget search](performance.md).",
+        "A smaller penalty allows more bending. We tried the shared penalty and four successive "
+        "tenfold reductions. Each row compares models where only that term's penalty changes. "
+        "We averaged concordance over three regions with equal weight, using only development "
+        "folds and measured values for the term. The last column describes the joint fit. "
+        "See [the selection rule](model.md) and [panel sizes](performance.md).",
     ]
     for side in SIDES:
         data = study[side]
@@ -235,8 +235,8 @@ def comparison_guide(study):
                 f"### {side.title()}",
                 settings_table(data["curves"]),
                 f"[All grid and fold results](../results/curvature-{side}.json) · "
-                f"[Previous equation](../results/formula-shared-{side}.json) · "
-                f"[Revised equation]({side}.md) · [Holdout audit](../results/audit-{side}.json)",
+                f"[Shared smoothing](../results/formula-shared-{side}.json) · "
+                f"[Tuned equation]({side}.md) · [Holdout audit](../results/audit-{side}.json)",
             ]
         )
     sections.extend(
@@ -259,30 +259,6 @@ def comparison_guide(study):
             sections.append(
                 f"<details>\n<summary>{side.title()} · {label}</summary>\n\n"
                 + bands_table(study[side], which)
-                + "\n\n</details>"
-            )
-    sbp = study["men"]["audit"]["extremes"]["7"]
-    ends = [sbp[key] for key in ("low", "high")]
-    swapped = sum(band["deltas"]["one"]["changed_pairs"] for band in ends)
-    joint = sum(band["deltas"]["small"]["changed_pairs"] for band in ends)
-    pairs = sum(band["pairs"] for band in ends)
-    sections.extend(
-        [
-            "## What if we change just one curve?",
-            "Replace one term of the previous equation with its revised contribution. Leave "
-            "every other contribution fixed, including related ratios. Reuse exactly the same "
-            "pairs as above. The changed count includes ties gained or lost. This isolates "
-            "the effect of replacing a term, without retraining or changing anyone’s measurements.",
-            f"For example, replacing systolic pressure alone changed {swapped:,} of {pairs:,} "
-            f"internal comparisons at the two ends. Replacing all the curves changed {joint:,} "
-            "of those same comparisons. A change in the whole panel can come from other tests.",
-        ]
-    )
-    for side in SIDES:
-        for which, label in [("audit", "Internal"), ("later", "Later")]:
-            sections.append(
-                f"<details>\n<summary>{side.title()} · {label} · One curve at a time</summary>\n\n"
-                + bands_table(study[side], which, isolated=True)
                 + "\n\n</details>"
             )
     sim = dataset("known-shapes")
@@ -323,8 +299,8 @@ def comparison_guide(study):
             "same J simulations.",
             plateau_table(sim),
             "With the strong signal, removing the curvature penalty gave **smaller endpoint "
-            "differences** despite the many false turns. With the modest signal it gave larger "
-            "differences. This check can miss bends between the two endpoints.",
+            "differences** despite the many false turns. The ordering with the modest signal "
+            "depended on the settings. This check can miss bends between the two endpoints.",
             "### Offset U",
             "Here q(y) = 0.6(y + 0.7)² on both sides. This was the first experiment. The "
             "minimum is off-center, but the rises are symmetric. We added the J experiment "

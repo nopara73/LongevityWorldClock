@@ -1,0 +1,48 @@
+{
+  "https://regulatoryinfo.apple.com/cwt/api/ext/file?fileId=afib%2Fafhf-ifu-en_US.pdf": {
+    "url": "https://support.apple.com/en-us/108375",
+    "title": "Apple · AFib History",
+    "note": "The linked guide explains the weekly percentage. The original manual link may be unavailable."
+  },
+  "https://www.accessdata.fda.gov/cdrh_docs/pdf24/K240242.pdf": {
+    "url": "https://www.accessdata.fda.gov/cdrh_docs/pdf25/K251800.pdf#page=5",
+    "title": "FDA · urine strips",
+    "note": "Another strip measuring both analytes. This document describes presence or absence."
+  },
+  "https://www.healthmeasures.net/images/nihtoolbox/Technical_Manuals/Emotion/NIH_TB_Emotion_Raw_Score_to_T-Score_Conversion_Tables_Manual_02.04.20.pdf": {
+    "url": "https://doi.org/10.2147/PROM.S151658",
+    "title": "NIH Toolbox · scoring study",
+    "note": "The adult normative study describes the scores. The original conversion manual has moved."
+  },
+  "https://dam.somalogic.com/m/1bbfa574863ebb49/original/SL00000919-Rev-1-2023-12-SomaScan-11K-Assay-v5-0.pdf": {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11536431/",
+    "title": "SomaScan 11K · assay paper",
+    "note": "The assay paper distinguishes 11,038 reagents from 10,070 unique human protein targets."
+  },
+  "https://www.kidney.org/kidney-health/kidneydisease/siemens_hcp_acr": {
+    "url": "https://www.kidney.org/kidney-topics/urine-albumin-creatinine-ratio-uacr",
+    "title": "National Kidney Foundation · uACR"
+  },
+  "https://prd1.mayocliniclabs.com/test-catalog/overview/614154": {
+    "url": "https://www.kidney.org/kidney-topics/cystatin-c",
+    "title": "National Kidney Foundation · cystatin C"
+  },
+  "https://preview.cde.ca.gov/pft/PhysFitness/gls_pft_tasks1011.asp": {
+    "url": "https://teadev.tea.texas.gov/sites/default/files/PFAI_Testing_Information_Standards%2010-12-17.pdf",
+    "title": "FitnessGram · test battery",
+    "note": "Related Texas guide. The original California protocol link may redirect."
+  },
+  "https://journals.sagepub.com/doi/10.1177/14604582241260607": {
+    "url": "https://pubmed.ncbi.nlm.nih.gov/38900846/",
+    "title": "PubMed · wearable measurements"
+  },
+  "https://www.diamandis.com/longevity-full-book": {
+    "note": "The August 2023 text names the Oura Sleep Score and omega-3 fatty acids. The original link is intermittently unavailable."
+  },
+  "https://www.longevity-tools.com/recommended-blood-tests-for-longevity": {
+    "note": "The site may require a browser check."
+  },
+  "https://tanita.adeptlico.com/en/.downloads/download/?file=855638086&fl=en_US": {
+    "note": "BC-418 instruction manual, body composition mode. The manufacturer may restrict direct downloads."
+  }
+}

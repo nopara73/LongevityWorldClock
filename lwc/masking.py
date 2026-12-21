@@ -17,7 +17,6 @@ def protect(keys, hidden):
         {"fev1", "fev6", "fvc", "pef", "fef"},
         {"hear500", "hear1000", "hear2000", "hear4000"},
         {"fpg", "glucose"},
-        {"ac_initial", "ac_final"},
     ]
     removed = set(bill(hidden))
     for s in repeated:

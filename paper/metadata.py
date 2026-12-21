@@ -14,6 +14,13 @@ BASE = "https://github.com/" + REPOSITORY
 CALCULATOR = "https://nopara73.github.io/LongevityWorldClock/"
 PDF = "Longevity-World-Clock.pdf"
 TOOL = "Longevity-World-Clock.html"
+RESEARCH = "Longevity-World-Clock-Study.html"
+
+
+def reader(info, section="inventory"):
+    return f"{CALCULATOR}research/?v={info['version']}#{section}"
+
+
 VERSION = re.compile(r"v(\d{4}-\d{2}-\d{2})\.([1-9]\d*)")
 LOGIN = re.compile(r"[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?")
 SHA = re.compile(r"[0-9a-f]{40}")

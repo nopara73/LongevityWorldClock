@@ -150,3 +150,5 @@
 {"metric":7044,"criterion":"Tobacco use","reason":"Cumulative amount smoked."}
 {"metric":7045,"criterion":"Activity behavior","reason":"The outcome records what a person normally does. A standardized performance test can still qualify."}
 {"metric":7046,"criterion":"Activity behavior","reason":"The outcome records what a person normally does. A standardized performance test can still qualify."}
+{"metric":7130,"criterion":"Activity behavior","reason":"Directly quantifies how much a person moves in the least active part of their day.","source":"https://pmc.ncbi.nlm.nih.gov/articles/PMC4890079/"}
+{"metric":7131,"criterion":"Activity behavior","reason":"Direct measure of activity volume during the most active hours.","source":"https://pmc.ncbi.nlm.nih.gov/articles/PMC4890079/"}

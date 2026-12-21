@@ -13,7 +13,7 @@ import pandas as pd
 from .age import quantiles
 from .audit import Model
 from .curvature import BASELINE
-from .files import RESULTS, read_json, write_json
+from .files import RESULTS, ROOT, read_json, write_json
 from .lock import reference_hashes, verify, verify_reference
 from .measure import measure
 from .rank import compare
@@ -21,6 +21,7 @@ from .reference_checks import check_recovery
 from .reference_ci import RESAMPLES, sampling_intervals
 from .reference_draws import DRAWS, MASS, SEED, THIGH, SurveySampler
 from .reference_map import ANCHOR_START, FIT_START, Reference, annual_weights, scores_at, trend
+from .score import score
 from .source import WAVES, linked_wave
 from .splits import partition, sample
 from .years import FLOOR, PROJECT_FROM
@@ -168,7 +169,7 @@ def describe(f, people, seed, sampler, x):
     probes = scores_at(old, READINGS)
     inputs = x.loc[measured.index]
     draws = sampler.draw(inputs, measured.age, n=DRAWS, seed=SEED + sampler.sex)
-    # Check the original conditional estimator against the previous study pipeline.
+    # Verify the conditional estimator against the locked mortality fit.
     np.testing.assert_allclose(
         sampler.point_scores(inputs, sampler.ids), measured.score, atol=1e-10, rtol=0
     )
@@ -188,6 +189,28 @@ def describe(f, people, seed, sampler, x):
     # Vary only the projected trend, keeping the same annual mixtures throughout.
     points = np.array([-0.22, 0.0, 0.85, 1.0, 1.2, 1.5, 2.0])
     medians = ref.medians()
+    # Show every annual contribution for the same fictional person as the calculator.
+    # The examples do not enter any fit, distribution or interpolation table.
+    side = "men" if sampler.sex == 1 else "women"
+    example = score(side, read_json(ROOT / "examples" / f"{side}.json"))
+    fractions = {age: float(room.below(example)) for age, room in ref.rooms.items()}
+    synthetic = {
+        "score": example,
+        "observed_years": sum(fractions.values()),
+        "projected_years": float(ref.project(np.asarray(example))),
+        "total": float(ref.evaluate(example)),
+        "published": scale(example),
+    }
+    example_scores = np.array([0.0, 0.5, 1.0])
+    worked = [
+        dict(
+            score=float(q),
+            observed_years=float(sum(g.below(q) for g in ref.rooms.values())),
+            projected_years=float(ref.project(np.asarray(q))),
+            total=float(ref.evaluate(q)),
+        )
+        for q in example_scores
+    ]
     slopes = {
         "half_slope": ref.slope * 0.5,
         "one_and_half_slope": ref.slope * 1.5,
@@ -213,6 +236,7 @@ def describe(f, people, seed, sampler, x):
             lo=float(low),
             hi=float(high),
             mixture_median_score=float(median),
+            synthetic_fraction=fractions[int(a)],
         )
         for (a, g), (low, high), median in zip(
             f[f.age.lt(PROJECT_FROM)].groupby("age"), ci, medians, strict=True
@@ -241,6 +265,8 @@ def describe(f, people, seed, sampler, x):
     print("Checking the scale with hidden observations", flush=True)
     report = dict(
         n=len(measured),
+        worked_examples=worked,
+        synthetic=synthetic,
         complete=int(measured.complete.sum()),
         missing_term_fraction=float(np.average(1 - measured.observed, weights=measured.w)),
         slope=scale.slope,
@@ -256,14 +282,14 @@ def describe(f, people, seed, sampler, x):
     return scale, report
 
 
-def release_comparison(side, model, participants, x, scale):
-    """Replay the tagged reference with the original equation and draw order.
+def smoothing_comparison(side, model, participants, x, scale):
+    """Rebuild the reference for a shared penalty on this same measurement panel.
 
     Survey weights and participants stay fixed. Each equation uses its own
     matching years table. Pair by respondent, even if the score order changes.
     """
     frame = participants[participants.age.lt(PROJECT_FROM)].copy()
-    # Restore the survey order for exact ties before sorting by the old score.
+    # Restore the survey order for exact ties before sorting by the comparator.
     frame = frame.loc[x.index.intersection(frame.index, sort=False)]
     frame["revised"] = frame.score.map(scale)
     frame["score"] = frame.shared
@@ -275,9 +301,9 @@ def release_comparison(side, model, participants, x, scale):
         sampler.point_scores(obs, sampler.ids), frame.score, atol=1e-10, rtol=0
     )
     draws = sampler.draw(obs, frame.age, n=DRAWS, seed=SEED + model.sex)
-    historical = Reference.fit(frame, draws).export()
-    write_json(RESULTS / f"years-shared-{side}.json", dict(sex=side, **asdict(historical)))
-    old = frame.score.map(historical).to_numpy()
+    shared = Reference.fit(frame, draws).export()
+    write_json(RESULTS / f"years-shared-{side}.json", dict(sex=side, **asdict(shared)))
+    old = frame.score.map(shared).to_numpy()
     change = frame.revised.to_numpy() - old
     w = annual_weights(frame)
     lower, upper = quantiles(old, w, [0.05, 0.95])
@@ -313,7 +339,7 @@ def build():
     people = pd.concat([main, extra], verify_integrity=True)
     x = pd.concat([values[keys], edge_values], verify_integrity=True)
     reports = {
-        "previous_release": BASELINE,
+        "comparator": BASELINE,
         "draws_per_person": DRAWS,
         "reference_ages": [FLOOR, PROJECT_FROM - 1],
         "fit_start": FIT_START,
@@ -327,8 +353,8 @@ def build():
         print(side, "building age-informed distributions", flush=True)
         scale, reports[side] = describe(frame, people, seed, sampler, xx)
         write_json(RESULTS / f"years-{side}.json", dict(sex=side, **asdict(scale)))
-        print(side, "replaying the tagged age reference", flush=True)
-        reports[side]["release_change"] = release_comparison(side, models[sex], frame, x, scale)
+        print(side, "fitting shared-smoothing reference", flush=True)
+        reports[side]["smoothing_change"] = smoothing_comparison(side, models[sex], frame, x, scale)
         print(side, reports[side]["n"], "reference participants, slope", scale.slope, flush=True)
     write_json(RESULTS / "reference.json", reports)
     write_json(RESULTS / "years-lock.json", reference_hashes())

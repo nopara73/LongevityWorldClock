@@ -1,6 +1,8 @@
-# Follow a measurement from the inventory to the score
+# Technical appendix · Reconstruct the inventory decisions
 
-The [frozen inventory](../evidence/inventory.jsonl) contains 8,900 starting entries. Use Python 3.12 from the repository root. These commands run locally with the standard library and the published files.
+[Browse the inventory](../docs/inventory.md) · [How the catalogues changed it](../docs/coverage.md)
+
+The [frozen inventory](../evidence/inventory.jsonl) contains 9,021 individual starting entries and 42 family rows. The original 8,900 rows retain their IDs. Use Python 3.12 from the repository root. These commands run locally with the standard library and the published files.
 
 ```sh
 python -m lwc.trace "grip"
@@ -13,9 +15,15 @@ The lookup matches normalized fragments of measurement names, including Unicode 
 
 `exit` is the first failed round. After Round 7 each sex has its own record. `joint` indicates a term kept for the single-marker results and excluded from the joint fit for the listed reason. `selection` means full panel only. A null exit with a term number identifies an input to the published equation. [Full disposition and mortality table](../docs/eligibility.md)
 
+## Comparing catalogues
+
+The [snapshot index](comparison-sources.json) records the URLs, SHA-256 hashes, field counts and exact label matches. Save each public source by the name in `key` in a local folder. Use Python 3.12 with lxml and run `python provenance/compare_labels.py <folder>` at the repository root. This optional check parses the 12 NHANES listings (including overlapping 2017–18 and pre-pandemic releases), the UK Biobank numerical fields, PhenX protocols and MedlinePlus test titles. It also checks 28 family sizes against countable source fields or catalogue totals. Follow the linked individual publications in the inventory for the others. Live catalogues may have changed since the snapshot. A hash mismatch identifies an unavailable or altered snapshot and prevents an unmarked substitution.
+
+The comparison uses the original 8,900 names, ignoring case, punctuation, spaces and accents. The [frozen study](../docs/reproduce.md) needs neither these web pages nor lxml. For the study, the reviewed inventory, sources, routes and decisions are already preserved. Search for a family by name, example or scope, or use `python -m lwc.trace --raw 100001`. A shared exclusion describes the covered family. A null shared exclusion marks a mixed group.
+
 ## Recovering the decisions before Round 1
 
-Of the 8,900 rows, 7,593 have a quantitative mapping in the workbook history. Every one of the other 1,307 is in the [initial exclusions](initial-exclusions.jsonl). The archive contains historical classifications. Some are wrong. We recovered these explanations after locking the equations and report the errors separately so they cannot silently change which tests enter a holdout.
+Of the original 8,900 rows, 7,593 have a quantitative mapping in the workbook history. Every one of the other 1,307 is in the [initial exclusions](initial-exclusions.jsonl). The archive contains historical classifications. Some are wrong. We recovered the explanations after the first fit. The current analysis restores row 1221 as metric 7074 and preserves the original error under `history`. The 121 [additional candidates](../docs/coverage.md) have IDs 8907–9027. Family entries begin at 100001. They carry no individual metric codes. See the [change table](../docs/access-changes.md).
 
 | First recorded reason | Rows |
 |---|---:|

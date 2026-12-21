@@ -80,6 +80,8 @@ def run():
             t = raw.loc[subset]
             if not np.allclose(t.best, x.loc[subset, 53], equal_nan=True):
                 raise ValueError("Single-hand rederivation failed")
+            if not np.allclose(t.both, x.loc[subset, 7074], equal_nan=True):
+                raise ValueError("Two-hand rederivation failed")
             common = t.dropna()
             base = base.loc[common.index].copy()
             base["weight"] = w.loc[base.index, 53]

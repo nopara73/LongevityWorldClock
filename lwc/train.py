@@ -246,7 +246,7 @@ def finalize(job):
         formula = dict(
             sex=sex, fields=bill(ids), family=family, terms=serialize(shape, ids, selected["beta"])
         )
-        # Preserve the exact original primary equations for paired comparisons.
+        # Preserve the shared-penalty equations for paired comparisons.
         # The subsequent development-only curve fit writes the personal equations.
         label = "shared" if family == "primary" else family
         write_json(RESULTS / f"formula-{label}-{name(sex)}.json", formula)

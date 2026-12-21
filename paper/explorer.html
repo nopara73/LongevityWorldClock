@@ -9,524 +9,109 @@
 <meta name="description" content="Explore the Longevity World Clock curves or calculate your biological age without entering your birthday. Your measurements stay in your browser.">
 <meta name="theme-color" content="#006b5b">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23006b5b'/%3E%3Cpath d='M4 24C17 24 15 8 28 8' stroke='white' stroke-width='2.4' fill='none'/%3E%3Ccircle cx='16' cy='16' r='4.2' stroke='%23006b5b' stroke-width='1.6' fill='%23ffb66a'/%3E%3C/svg%3E">
-<style>
-:root{--ink:#16343a;--muted:#50696e;--faint:#e3eae8;--fog:#f4f7f5;--green:#006b5b;--warm:#a44816;--pale:#fcf0e3;--accent:#006b5b;--wash:#e3f3ec;--subtle:#f1f8f4}
-*{box-sizing:border-box}
-body{margin:0;background:#f8faf8;color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
-body.women{--accent:#65448d;--wash:#f0e9f6;--subtle:#f8f5fb}
-button,input,select{font:inherit;color:inherit}
-button,select{cursor:pointer}
-button{border:none;background:transparent;padding:0}
-button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #2687b5;outline-offset:2px}
-h1,h2,h3,p{margin:0}
-a{color:var(--accent);text-underline-offset:3px}
-.frame{width:min(1100px,94vw);margin:auto}
-header{display:flex;justify-content:space-between;align-items:center;height:61px;border-bottom:1px solid #cddad6}
-.brand,.eyebrow,.group,.tab,.area-name{font-weight:700;letter-spacing:.105em;text-transform:uppercase;font-size:11.5px}
-.brand{display:flex;gap:10px;align-items:center;color:var(--green)}
-.version{font-size:12px;color:var(--muted)}
-.banner{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:25px 0}
-h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:normal;letter-spacing:-.03em}
-h1{font-size:clamp(32px,4vw,43px);line-height:1.12}
-.intro{margin-top:7px;color:var(--muted);font-size:14px}
-.switch{display:flex;border:1px solid #cedad6;background:white;border-radius:25px;padding:4px;gap:4px}
-.tab{padding:10px 24px;min-width:96px;letter-spacing:.04em;font-size:13px;border-radius:22px;text-transform:none}
-.tab[aria-pressed=true]{background:var(--accent);color:white}
-.tab:hover:not([aria-pressed=true]){background:var(--fog)}
-main{display:grid;grid-template-columns:minmax(330px, .88fr) minmax(0,1.42fr);align-items:start;gap:22px}
-.panel{border:1px solid #d5e0dd;border-radius:14px;overflow:hidden;background:white}
-.fields{padding:21px 23px 19px}
-.toprow,.subrow,.row,.foot,.tools,.plottop,.measure,.item,.keys{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.toprow h2,.ledger h2{font-size:26px}
-#count{font-size:13px;color:var(--muted)}
-.tools{gap:10px;flex-wrap:wrap;justify-content:flex-start;padding:12px 0 0}
-.tools button{background:white;border:1px solid #c9d7d3;border-radius:6px;font-size:13px;line-height:1;padding:9px 12px;font-weight:600}
-.tools button:hover{background:var(--subtle)}
-.group{margin-top:20px;padding-bottom:5px;color:var(--accent);border-bottom:1px solid #d5e0dd}
-.row{display:grid;grid-template-columns:1fr 80px 48px;font-size:13.5px;gap:8px;min-height:46px;border-radius:6px;margin:0 -8px;padding:5px 8px}
-.row:hover,.row.on{background:var(--subtle)}
-.row label{line-height:1.23;cursor:text}
-.row input{border:1px solid #c6d4d1;border-radius:6px;width:100%;padding:6px;text-align:right;background:white;font-weight:600;font-size:14px;appearance:textfield;-moz-appearance:textfield}
-.row input::-webkit-inner-spin-button,.row input::-webkit-outer-spin-button{appearance:none}
-.row input[aria-invalid=true]{border:1px solid #ad441e;background:#fff3e9}
-.row .unit{font-size:12px;color:var(--muted);white-space:nowrap}
-.hint{color:var(--muted);font-size:12.5px;line-height:1.45}
-.fields>.hint{margin:13px 0 1px}
-.right{display:flex;flex-direction:column;gap:18px}
-.summary{background:var(--accent);color:white;padding:17px 23px 15px}
-.summary .eyebrow{opacity:.93}
-.results,.caption{display:flex;justify-content:space-between;gap:3px 12px;flex-wrap:wrap;align-items:baseline}
-#clock{display:flex;gap:8px;align-items:baseline;font:clamp(40px,5vw,49px)/1.15 Georgia,serif;font-variant-numeric:lining-nums;letter-spacing:-.03em}
-#clock small{font:19px Georgia,serif;letter-spacing:0}
-.results .rank{font-size:13px;opacity:.95;text-align:right}
-#oldAge{margin-bottom:3px;font-variant-numeric:tabular-nums}
-#oldAge::before{content:"";display:inline-block;width:15px;border-top:2px dashed currentColor;vertical-align:middle;margin-right:6px}
-#total{margin-left:4px;font-weight:600}
-#ruler{display:block;width:100%;height:38px;margin:7px 0 3px;overflow:visible}
-.caption{font-size:12px;opacity:.96}
-.caption a{color:inherit}
-.summary .toprow{align-items:center;flex-wrap:wrap}
-#mode{font-size:12px;letter-spacing:.02em;border:1px solid #ffffff80;padding:3px 9px;border-radius:20px;flex-shrink:0}
-#evidence{font-size:13px;color:var(--ink);background:var(--wash);padding:13px 23px}
-.warning{color:var(--warm);font-size:13px;background:var(--pale);padding:11px 22px}
-.warning button{text-decoration:underline;text-align:left;line-height:1.5}
-#beyond{background:#fff7ea;color:#7c410e;border-bottom:1px solid #efe1ca}
-#beyond button{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 10px;width:100%;text-decoration:none;padding:4px 0}
-#beyond button span:first-child{text-decoration:underline;text-underline-offset:3px}
-#beyond button span:last-child{font-size:12px}
-#mode[data-outside=true]{background:#fff0d0;border-color:transparent;color:#69370d;font-weight:600}
-.compare label:has(:disabled){display:none}
-.keys .extension{height:0;width:20px;border:0;border-top:2px dashed var(--warm);border-radius:0}
-.keys span[hidden]{display:none}
-.plot,.ledger{padding:20px 23px}
-.plottop{margin:3px 0 0}
-#select{max-width:100%;background:white;border:0;border-bottom:1px solid #c4d4ce;font-family:Georgia,serif;font-size:clamp(18px,2.6vw,24px);padding:4px 5px 5px 0}
-.eyebrow{color:var(--accent)}
-.summary .eyebrow{color:white}
-.measure{font-size:14px;margin-top:11px;align-items:baseline;flex-wrap:wrap;gap:5px}
-#reading{font-size:15px;font-weight:600}
-#effect{color:var(--accent);font-weight:700}
-#oldEffect{color:var(--muted);font-size:13px}
-#graph{display:block;width:100%;user-select:none;overflow:visible;margin:7px 0 3px}
-#graph text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;fill:var(--muted);font-size:12px}
-.keys{color:var(--muted);font-size:12.5px;flex-wrap:wrap;justify-content:flex-start;gap:4px 15px}
-.keys span{display:inline-flex;align-items:center;gap:6px}
-.keys i{width:9px;height:9px;display:inline-block;border-radius:10px;border:1.4px solid var(--accent)}
-.keys .solid{background:var(--accent)}
-.keys .tail{height:11px;width:14px;border:1px solid #e2bf9d;background:var(--pale);border-radius:2px}
-.compare{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:space-between}
-.compare label,.keys label{display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-size:12px;color:var(--muted)}
-.keys label{margin-left:auto}
-.compare input,.keys input{margin:0;accent-color:var(--accent)}
-.compare i{display:block;border-top:2px dashed #667780;width:22px}
-#detail[data-tail=true]{color:var(--warm)}
-.item[data-tail=true] .id{font-weight:700;color:var(--warm)}
-#detail{margin-top:9px}
-#detail a{font-weight:600}
-.ledger .hint{margin:4px 0 14px}
-.item{display:grid;grid-template-columns:22px 1.3fr 1fr 71px;gap:9px;width:100%;text-align:left;line-height:1.25;border-top:1px solid var(--faint);padding:8px 5px;font-size:13.5px;min-height:37px}
-.item .id{font-size:11px;color:var(--muted)}
-.item[aria-pressed=true],.item:hover{background:var(--subtle)}
-.item b{text-align:right;color:var(--accent);font-weight:600}
-.item[data-error=true] b{color:var(--warm)}
-.track{position:relative;height:14px;background:linear-gradient(to right,transparent calc(50% - .5px),#a7bbb4 calc(50% - .5px),#a7bbb4 calc(50% + .5px),transparent calc(50% + .5px))}
-.track i{position:absolute;background:var(--accent);top:3px;bottom:3px;border-radius:1px}
-.track i.negative{background:#a05228}
-.foot{border-top:1px solid #d4dedb;margin-top:24px;padding:22px 0 35px;color:var(--muted);font-size:13px;flex-wrap:wrap}
-.foot a{margin-left:12px}
-.foot div{margin-left:-12px;white-space:nowrap}
-[hidden]{display:none!important}
-@media(max-width:870px){
-  main{grid-template-columns:minmax(310px,.93fr) minmax(0,1.2fr);gap:12px}
-  .plot,.ledger,.fields{padding:15px}
-  .item{grid-template-columns:18px 1.8fr .8fr 60px;gap:6px;font-size:13px}
-}
-@media(max-width:720px){
-  .frame{width:calc(100% - 28px)}
-  header{height:51px}
-  .brand{font-size:10px;gap:6px;letter-spacing:.06em}
-  .version{font-size:11px}
-  .banner{display:block;padding:18px 0 15px}
-  h1{font-size:clamp(26px,8vw,32px)}
-  .switch{width:100%;margin-top:16px}
-  .tab{flex:1;padding:9px}
-  main{display:flex;flex-direction:column;align-items:stretch;gap:14px}
-  .right{display:contents}
-  .overview{order:0}
-  .fields{order:1}
-  .ledger{order:2}
-  .summary{padding:16px 17px}
-  #evidence{padding:11px 17px}
-  .row input{font-size:16px}
-  .row{min-height:49px;grid-template-columns:1fr 72px 46px}
-  .keys{font-size:12px}
-  .item{grid-template-columns:18px 1.7fr .8fr 56px}
-  .intro{font-size:13px}
-  .measure{font-size:13px}
-}
-@media(max-width:375px){
-  .toprow,.measure{flex-wrap:wrap;gap:4px}
-  #mode{font-size:11px}
-  .results .rank{font-size:12px}
-  .item{grid-template-columns:15px 1fr .48fr 51px;gap:4px}
-  .item b{font-size:12px}
-  #select{font-size:16px}
-  #count{font-size:12px}
-  #graph text{font-size:11px}
-}
-@media print{.switch,.tools,.foot{display:none}.summary,.summary .eyebrow{color:#142e36;background:white}.panel{break-inside:avoid}main{display:block}.row{min-height:31px}.fields{break-after:page}.ledger{break-before:page}}
-</style>
+<style>@@STYLES@@</style>
 </head>
 <body>
 <div class="frame">
-<header><div class="brand"><svg width="35" height="22" viewBox="0 0 35 22" aria-hidden="true"><path d="M1 19C18 19 15 3 34 3" fill="none" stroke="#006b5b" stroke-width="2.5"/><circle cx="17" cy="11.5" r="3.7" stroke="white" stroke-width="1.6" fill="#a44816"/></svg>Longevity World Clock</div><a class="version" href="@@BASE@@/releases/tag/@@VERSION@@" target="_blank" rel="noopener">@@VERSION@@</a></header>
-<section class="banner"><div><h1>Biological age calculator</h1>
-<p class="intro">Explore the example or clear it to enter your own measurements.</p></div>
-<div class="switch" role="group" aria-label="Equation">
-<button type="button" class="tab" data-side="men" aria-pressed="true">Men</button>
-<button type="button" class="tab" data-side="women" aria-pressed="false">Women</button>
-</div></section>
-<noscript>This calculator needs JavaScript. The paper and repository contain the numerical equations.</noscript>
+<header>
+  <a class="brand" id="home" href="#start">
+    <svg width="38" height="30" viewBox="0 0 40 32" fill="none" aria-hidden="true"><path d="M2 16H38M20 2V30" stroke="#c9ddd6"/><path d="M3 27C20 28 18 5 37 5" stroke="#086959" stroke-width="3" stroke-linecap="round"/><circle cx="20" cy="16" r="4.25" fill="#ae5624" stroke="white" stroke-width="1.6"/></svg>
+    Longevity World Clock
+  </a>
+  <nav aria-label="Study">
+    <a id="study" href="@@READER@@" target="_blank" rel="noopener">Explore the study ↗</a>
+    <a href="@@BASE@@/releases/download/@@VERSION@@/Longevity-World-Clock.pdf" target="_blank" rel="noopener">Paper <span>PDF</span> ↗</a>
+  </nav>
+</header>
 <main>
-<section class="panel fields">
-<div class="toprow"><h2>Measurements</h2><span id="count"></span></div>
-<div class="tools"><button type="button" id="example">Load example</button><button type="button" id="clear">Clear all</button></div>
-<div id="rows"></div>
-<p class="hint">Every field is required. Your measurements stay in your browser. <a id="protocol" href="@@BASE@@/blob/@@VERSION@@/docs/measurements.md" target="_blank" rel="noopener">Measurement guide ↗</a></p>
+<noscript>This calculator needs JavaScript. The paper contains the numerical equations.</noscript>
+<section id="start" aria-labelledby="welcome">
+  <div class="welcome">
+    <div class="eyebrow">Biological age calculator</div>
+    <h1 id="welcome" tabindex="-1">Choose your sex</h1>
+    <div class="choices">
+      <button class="pick men" type="button" data-side="men">
+        <svg aria-hidden="true" viewBox="0 0 48 48"><circle cx="19" cy="29" r="13.5"/><path d="M29 19 42 6M29 6H42V19"/></svg>
+        <span>Men<small id="men-count"></small></span><i aria-hidden="true">→</i>
+      </button>
+      <button class="pick women" type="button" data-side="women">
+        <svg aria-hidden="true" viewBox="0 0 48 48"><circle cx="24" cy="17.5" r="13.5"/><path d="M24 31V45M16 38H32"/></svg>
+        <span>Women<small id="women-count"></small></span><i aria-hidden="true">→</i>
+      </button>
+    </div>
+    <div class="need">
+      <h2>What you’ll need</h2>
+      <ul>
+        <li><svg viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="12.5" cy="10.5" rx="9" ry="5"/><ellipse cx="12.5" cy="10.5" rx="3" ry="1.5"/><path d="M3.5 10.5v10c0 3 4.4 5.2 9.2 5.2H29v-10H13M21.5 10.5v5M10 16v4m6-4v3m6-3v4"/></svg><span>Body measurements</span></li>
+        <li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M13 10c-4-3-10 7-10 16 0 5 9 1 11-2 1-2 1-11-1-14Zm6 0c4-3 10 7 10 16 0 5-9 1-11-2-1-2-1-11 1-14ZM16 3v10m-6 6 6-6 6 6"/></svg><span>Spirometry</span></li>
+        <li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C14 7 6 14 6 19a10 10 0 0 0 20 0c0-5-8-12-10-16ZM11 20a5 5 0 0 0 5 5"/></svg><span>Blood tests</span></li>
+        <li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 5h22v5H5zM7 10l2 18h14l2-18M8 18h16m-3-5h4m-5 9h4"/></svg><span>Urine tests</span></li>
+      </ul>
+    </div>
+    <p class="private"><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="8.5" width="12" height="9" rx="2"/><path d="M6.5 8V6a3.5 3.5 0 0 1 7 0v2M10 12v2"/></svg>No birthday required. Your readings stay on this device.</p>
+  </div>
 </section>
-<div class="right">
-<section class="overview panel" id="overview">
-<div class="summary">
-<div class="toprow"><p class="eyebrow">Biological age</p><span id="mode"></span></div>
-<div class="results">
-<div id="clock" role="status" aria-live="polite" aria-atomic="true" aria-describedby="status"><span id="ageValue"></span><small id="yearsUnit">years</small></div>
-<div class="rank"><div id="oldAge" aria-live="polite" hidden></div>Mortality score <span id="total"></span></div>
-</div>
-<svg id="ruler" aria-hidden="true"></svg>
-<div class="caption"><span id="status"></span><a href="@@BASE@@/blob/@@VERSION@@/docs/years.md" target="_blank" rel="noopener">How it works ↗</a></div>
-</div>
-<p id="evidence"></p>
-<div id="bad" class="warning" role="alert" hidden></div>
-<div id="beyond" class="warning" role="status" hidden></div>
-<div class="plot" id="plot">
-<div class="compare"><p class="eyebrow">Fitted contribution</p>
-<label><input id="compare" type="checkbox"><i aria-hidden="true"></i><span id="previous">Previous curve</span></label></div>
-<div class="plottop"><select id="select" aria-label="View a fitted curve"></select></div>
-<div class="measure"><div id="reading"></div><div><span id="oldEffect"></span><span id="effect"></span></div></div>
-<svg id="graph" role="img" aria-label="Contribution by measurement value"></svg>
-<div class="keys"><span><i class="solid"></i><span id="pointLabel">Current value</span></span><span><i></i>Spline knots</span><span><i class="tail"></i>Outer ranges</span><span id="extension" hidden><i class="extension"></i>Extrapolated</span><span id="scale"></span>
-<label title="Show the full observed range of this measurement"><input id="fullRange" type="checkbox" aria-controls="graph">Full range</label></div>
-<p class="hint" id="detail"></p>
-</div>
+<section id="edit" aria-labelledby="heading" hidden>
+  <div class="headline">
+    <div><div class="eyebrow" id="context"></div><h1 id="heading" tabindex="-1">Measurements</h1></div>
+    <div id="switch" role="group" aria-label="Sex">
+      <button class="tab" type="button" data-side="men" aria-pressed="false">Men</button>
+      <button class="tab" type="button" data-side="women" aria-pressed="false">Women</button>
+    </div>
+  </div>
+  <div class="tools">
+    <a id="protocol" href="@@BASE@@/blob/@@VERSION@@/docs/measurements.md" target="_blank" rel="noopener">Measurement guide ↗</a>
+    <button type="button" id="example">Use example</button><button type="button" id="clear">Clear</button>
+  </div>
+  <form id="inputs" autocomplete="off" novalidate>
+    <div id="rows"></div>
+    <div class="actions">
+      <div class="completion"><span id="count" aria-live="polite"></span><div id="bad" role="alert" hidden></div><progress id="progress" max="1" value="0"></progress></div>
+      <button id="calculate" type="submit" class="primary">Calculate age <span>→</span></button>
+    </div>
+  </form>
 </section>
-<section class="panel ledger">
-<h2>What adds up</h2><p class="hint">These terms add up to the mortality score. Select one to see its curve.</p>
-<div id="terms"></div>
+<section id="answer" hidden aria-labelledby="resultHeading">
+  <div class="resultHead">
+    <h1 id="resultHeading" tabindex="-1">Your result</h1><button id="return" type="button">← Edit readings</button>
+  </div>
+  <div class="summary">
+    <div class="readout">
+      <div class="eyebrow">Biological age</div>
+      <div id="clock" role="status" aria-live="polite" aria-atomic="true" aria-describedby="status"><span id="ageValue"></span> <span id="yearsUnit">years</span></div>
+      <div class="profile" id="mode"></div>
+    </div>
+    <div class="gauge">
+      <svg id="ruler" aria-hidden="true"></svg>
+      <div class="caption"><span id="status"></span><a id="years" href="@@BASE@@/blob/@@VERSION@@/docs/years.md" target="_blank" rel="noopener">How it works ↗</a></div>
+    </div>
+  </div>
+  <div id="beyond" class="warning" role="status" hidden></div>
+  <div class="evidence"><p id="evidence"></p><a id="verification" target="_blank" rel="noopener">See the results ↗</a></div>
+  <div class="resultTitle"><h2>Inside the score</h2><span>Mortality score <strong id="total"></strong></span></div>
+  <p class="hint">Choose a measurement to see how it contributes. Positive values push the score up, negative values bring it down.</p>
+  <div class="insights">
+    <div class="ledger"><div id="terms"></div></div>
+    <div class="plot" id="plot">
+      <select id="select" aria-label="Measurement curve"></select>
+      <div class="measure"><span id="reading"></span><span>Contribution <b id="effect"></b></span></div>
+      <svg id="graph" role="img" aria-label="Score contribution by measurement value"></svg>
+      <div class="keys"><span><i class="solid"></i><span id="pointLabel">Current value</span></span><span><i></i>Curve knots</span><span><i class="tail"></i>Outer ranges</span><span id="extension" hidden><i class="extension"></i>Extrapolated</span><span id="scale"></span>
+      <label><input id="fullRange" type="checkbox" aria-controls="graph">Full range</label></div>
+      <p class="hint" id="detail"></p>
+      <div class="coupled" id="related"></div>
+    </div>
+  </div>
+  <div class="endline"><a id="equation" href="@@BASE@@" target="_blank" rel="noopener">Full equation ↗</a><a id="worked" target="_blank" rel="noopener">Worked example ↗</a><button id="another" type="button">Start over</button></div>
 </section>
-</div>
 </main>
-<footer class="foot"><p>Experimental reference years. No estimate of lifespan or treatment effect.</p>
-<div><a href="@@BASE@@/releases/download/@@VERSION@@/Longevity-World-Clock.pdf" target="_blank" rel="noopener">Paper ↗</a><a id="equation" href="@@BASE@@" target="_blank" rel="noopener">Full equation ↗</a></div></footer></div>
+<footer><span>Research use · This result cannot tell you how long you’ll live.</span><a class="version" href="@@BASE@@/releases/tag/@@VERSION@@" target="_blank" rel="noopener">@@VERSION@@</a></footer>
+</div>
 <script id="data" type="application/json">@@PAYLOAD@@</script>
 <script>
 @@KERNEL@@
 </script>
 <script>
-"use strict";
-const dataset = JSON.parse(document.getElementById("data").textContent);
-const el = id => document.getElementById(id);
-const nfmt = (x, digits=4) => Number(x.toPrecision(digits)).toString().replace("-","−");
-const sign = (x, digits=4) => (Math.abs(x)<.5*10**(-digits) ? "0."+"0".repeat(digits) :
-                  (x>0?"+":"−")+Math.abs(x).toFixed(digits));
-let side = "men", model, idx = 0, modified, current, refs, bars;
-const perSide = {};
-const symbol = i => (side === "men" ? "f" : "g") + (i+1);
-function node(tag, label, cls) {
-  const n = document.createElement(tag);
-  if (label !== null) n.textContent = label;
-  if (cls) n.className = cls;
-  return n;
-}
-function mark(i) {
-  idx = Number(i);
-  el("select").value = String(idx);
-  draw();
-}
-function rebuild(key) {
-  if (model) perSide[side] = {values: readings(), modified, idx};
-  side = key;
-  model = dataset[key];
-  const saved = perSide[side];
-  idx = saved ? saved.idx : 0;
-  modified = saved ? saved.modified : false;
-  const data = saved ? saved.values : model.example;
-  document.body.className = side;
-  document.querySelectorAll(".tab").forEach(b => b.setAttribute("aria-pressed", b.dataset.side===side));
-  el("evidence").textContent = model.note;
-  el("previous").textContent = "Compare with "+model.previous_version;
-  el("equation").href = "@@BASE@@/blob/@@VERSION@@/docs/"+side+".md";
-  el("rows").replaceChildren();
-  refs = {};
-  for (const [title,fields] of Object.entries(model.groups)) {
-    const g = node("div",null);
-    g.append(node("h3",title,"group"));
-    for (const k of fields) {
-      const row=node("div",null,"row");
-      const [label,unit] = model.fields[k];
-      const lab=node("label",label);
-      const input=node("input",null);
-      input.type="number";
-      input.step="any";
-      input.autocomplete="off";
-      input.inputMode="decimal";
-      input.id="field-"+k;
-      lab.htmlFor=input.id;
-      input.setAttribute("aria-label",label+" ("+unit+")");
-      input.value = data[k] ?? "";
-      input.addEventListener("focus",()=>mark(model.terms.findIndex(t=>t.fields.includes(k))));
-      input.addEventListener("input",()=>{modified=true;refresh();});
-      row.append(lab,input,node("span",unit,"unit"));
-      refs[k] = input;
-      g.append(row);
-    }
-    el("rows").append(g);
-  }
-  el("select").replaceChildren();
-  el("terms").replaceChildren();
-  bars = model.terms.map((t,i)=>{
-    const opt = node("option",symbol(i)+"  ·  "+t.name);
-    opt.value = String(i);
-    el("select").append(opt);
-    const b = node("button",null,"item");
-    b.type="button";
-    const track=node("div",null,"track");
-    const fill=node("i",null);
-    track.append(fill);
-    const num=node("b",null);
-    b.append(node("span",symbol(i),"id"),node("span",t.name),track,num);
-    b.addEventListener("click",()=>{
-      mark(i);
-      if (el("plot").getBoundingClientRect().top < 0) el("plot").scrollIntoView({block:"center"});
-    });
-    el("terms").append(b);
-    return {b,num,fill};
-  });
-  el("select").value = String(idx);
-  refresh();
-}
-function readings() {
-  return Object.fromEntries(Object.entries(refs).map(([k,input]) =>
-    [k, input.validity.badInput ? NaN : input.value === "" ? null : input.valueAsNumber]));
-}
-function refresh() {
-  const v = readings();
-  current = evaluate(model, v);
-  const present = Object.values(v).filter(Number.isFinite).length;
-  const outside = current.extrapolated.length > 0;
-  el("mode").dataset.outside = outside;
-  el("mode").textContent = outside ? "Extrapolated" : modified ? "Edited profile" : "Fictional example";
-  el("compare").disabled = outside;
-  const ageText = current.years === null ? "—" : current.years.toFixed(1);
-  el("ageValue").textContent = ageText;
-  el("yearsUnit").hidden = current.years === null;
-  el("total").textContent = current.score === null ? "—" : sign(current.score, 5);
-  el("count").textContent = present+" / "+Object.keys(v).length+" filled";
-  el("status").textContent = current.score === null ? "Complete all fields with valid measurements."
-    : Number(ageText) >= 80 ? "Projected beyond 79 · No upper limit"
-    : Number(ageText) === 18 ? "18 is the floor · Lower scores break ties"
-    : "Starts at 18 · Ages 80+ are projected";
-  const bad = el("bad"), beyond = el("beyond");
-  bad.replaceChildren();
-  beyond.replaceChildren();
-  for (const [k,input] of Object.entries(refs)) {
-    input.removeAttribute("aria-invalid");
-    const reason=v[k]===null ? null : invalidReading(v[k],model.limits[k]);
-    if (!reason) continue;
-    input.setAttribute("aria-invalid","true");
-    const btn=node("button",model.fields[k][0]+" · "+reason);
-    btn.type="button";
-    btn.addEventListener("click",()=>input.focus());
-    bad.append(btn,node("br",null));
-  }
-  const max = Math.max(.0001,...current.terms.map(r=>Math.abs(r.effect??0)));
-  current.terms.forEach((r,i)=>{
-    const {b,num,fill} = bars[i];
-    const t = model.terms[i];
-    const length = Math.abs(r.effect??0)/max*49;
-    num.textContent = r.error ? (r.error==="missing"?"—":"Check") : sign(r.effect);
-    b.dataset.error = !!r.error;
-    b.dataset.tail = !!tailOf(t,r);
-    fill.style.left = (r.effect<0 ? 50-length : 50)+"%";
-    fill.style.width = length+"%";
-    fill.className = r.effect < 0 ? "negative" : "";
-    if (r.error==="undefined") {
-      const btn=node("button",t.name+" · Check the values and units");
-      btn.type="button";
-      btn.addEventListener("click",()=>{refs[t.fields[0]].focus();mark(i);});
-      bad.append(btn,node("br",null));
-    }
-    if (r.outside) {
-      const btn=node("button",null);
-      btn.type="button";
-      const unit=t.unit==="ratio" ? "" : " "+t.unit;
-      btn.append(node("span",t.name+" · "+nfmt(r.value,5)+unit),
-                 node("span","Observed "+t.support.map(v=>nfmt(v,5)).join("–")+unit));
-      btn.addEventListener("click",()=>{mark(i);el("select").focus({preventScroll:true});});
-      beyond.append(btn);
-    }
-  });
-  bad.hidden = bad.childElementCount===0;
-  if (!bad.hidden) bad.prepend(node("strong","Check these inputs"),node("br",null));
-  beyond.hidden = !outside;
-  if (outside) beyond.prepend(node("strong","Outside the training data · Check units"));
-  draw();
-}
-function tailOf(t,r) {
-  if(r.error) return null;
-  return r.z <= t.knots[0] ? "low" : r.z >= t.knots.at(-1) ? "high" : null;
-}
-function draw() {
-  if (!current) return;
-  const earlier=el("compare").checked ? current.previousYears : null;
-  el("oldAge").hidden=earlier===null;
-  el("oldAge").textContent=earlier===null?"":model.previous_version+" · "+earlier.toFixed(1)+" years";
-  drawRuler(current.years,earlier);
-  const t=model.terms[idx], r=current.terms[idx];
-  for (const [k,input] of Object.entries(refs)) input.parentElement.classList.toggle("on",t.fields.includes(k));
-  bars.forEach(({b},i)=>b.setAttribute("aria-pressed",i===idx));
-  const unit=t.unit==="ratio" ? "" : " "+t.unit;
-  el("reading").textContent = r.error ? (r.error==="missing" ? "Reading needed" : "Check this reading") :
-                             nfmt(r.value,5)+unit;
-  el("effect").textContent = r.error ? "—" : sign(r.effect,5);
-  el("oldEffect").textContent = !r.error && el("compare").checked && !el("compare").disabled ?
-    sign(atZ(t.previous,r.z),5)+" → " : "";
-  el("scale").textContent = (t.log ? "Log" : "Linear")+" scale"+(unit ? " ·"+unit : "");
-  const notes={ratio:"Divide "+model.fields[t.fields[0]][0].toLowerCase()+" by "+
-                       (t.fields.length===2 ? model.fields[t.fields[1]][0].toLowerCase() : "")+". ",
-               scaled:"Divide waist in cm by the square root of weight in kg. ",
-               acr:"Multiply spot urine albumin by 100 and divide by spot urine creatinine. ",
-               identity:""};
-  const tail=tailOf(t,r), detail=el("detail");
-  detail.dataset.tail=!!tail;
-  let note="The zero point is a reference. No part of this curve establishes a safe range.";
-  if (r.outside) {
-    const flat=t.outward[tail==="low"?0:1]===0;
-    note=(flat ? "The fitted curve stays flat here. " : "The fitted curve extends beyond the data. ")+
-         "Accuracy at this value is unknown.";
-  } else if (tail) {
-    const flat=t.outward[tail==="low"?0:1]===0;
-    const count=t.tail_counts[tail];
-    const people=t.contributors[tail].toLocaleString("en-US");
-    const evidence=t.metric===7 && r.value<90 ?
-      "Only "+t.below90+" men below 90 had a matched comparison at 110 to under 130 mmHg." :
-      count ? people+" people in this range contributed "+count.toLocaleString("en-US")+" comparisons with the middle." :
-      "Nobody in this range had a matched comparison with the middle.";
-    note=(flat ? "The score is flat here. " : "")+"Internal holdout · "+evidence+" A low score does not establish safety.";
-  }
-  detail.textContent=notes[t.op]+"Observed range "+t.support.map(v=>nfmt(v,5)).join(" to ")+unit+". "+note;
-  plot(t,r);
-}
-function drawRuler(years,earlier) {
-  const svg=el("ruler"),w=svg.getBoundingClientRect().width;
-  if (!w) return;
-  const end=Math.max(100,20*Math.ceil((Math.max(years??18,earlier??18)+3)/20));
-  const x=y=>9+(y-18)/(end-18)*(w-22);
-  svg.setAttribute("viewBox","0 0 "+w+" 38");
-  svg.replaceChildren();
-  function add(tag,attrs,text) {
-    const n=document.createElementNS("http://www.w3.org/2000/svg",tag);
-    for (const [key,v] of Object.entries(attrs)) n.setAttribute(key,v);
-    if (text!==undefined) n.textContent=text;
-    svg.append(n);
-  }
-  const style={stroke:"currentColor","stroke-width":1.35,opacity:.78};
-  add("line",{...style,x1:x(18),y1:9,x2:x(80),y2:9});
-  add("line",{...style,x1:x(80),y1:9,x2:w-3,y2:9,"stroke-dasharray":"4 4"});
-  add("path",{...style,d:"M"+(w-7)+" 5 L"+(w-2)+" 9 L"+(w-7)+" 13",fill:"none"});
-  let prev=-100;
-  for (const t of [18,40,60,80,end]){
-    if (t!==18 && t!==80 && t!==end && (x(t)-prev<38 || x(80)-x(t)<38)) continue;
-    add("line",{...style,x1:x(t),y1:5,x2:x(t),y2:13});
-    add("text",{x:x(t),y:30,fill:"currentColor","text-anchor":"middle","font-size":12},t);
-    prev=x(t);
-  }
-  if(years===null)return;
-  if(earlier!==null && Math.abs(x(years)-x(earlier))>8){
-    add("circle",{cx:x(earlier),cy:9,r:5.4,fill:"var(--accent)",stroke:"currentColor","stroke-width":1.5,"stroke-dasharray":"3 2"});
-  }
-  add("circle",{cx:x(years),cy:9,r:8.8,fill:"currentColor",opacity:.23});
-  add("circle",{cx:x(years),cy:9,r:5.4,fill:"currentColor",stroke:"var(--accent)","stroke-width":1.7});
-}
-function plot(t,r){
-  const svg=el("graph"), w=Math.max(245, Math.round(svg.getBoundingClientRect().width)), h=w<400?200:232;
-  const left=49, right=w-18, top=15, bottom=h-31;
-  svg.setAttribute("viewBox","0 0 "+w+" "+h);
-  svg.setAttribute("height",h);
-  svg.setAttribute("aria-label",t.name+". "+el("reading").textContent+". Score contribution "+el("effect").textContent);
-  svg.replaceChildren();
-  const color="var(--accent)", mid="var(--muted)";
-  function add(type,props,text) {
-    const n=document.createElementNS("http://www.w3.org/2000/svg",type);
-    for(const [k,v] of Object.entries(props)) n.setAttribute(k,v);
-    if(text!==undefined) n.textContent=text;
-    svg.appendChild(n);
-  }
-  const knots=t.knots;
-  const full=el("fullRange").checked;
-  const [start,end]=t.support.map(x=>onScale(t,x));
-  // Preserve the shape of the measured region when the typed value is far away.
-  const shown=r.error ? null : Math.min(end+4,Math.max(start-4,r.z));
-  const clipped=!r.error && shown!==r.z;
-  el("pointLabel").textContent=clipped?"Value off scale":"Current value";
-  el("extension").hidden=!r.outside;
-  const lo=shown!==null && shown<start ? shown :
-           full?start:Math.max(start,Math.min(knots[0]-1.2,(shown??Infinity)-.24));
-  const hi=shown!==null && shown>end ? shown :
-           full?end:Math.min(end,Math.max(knots.at(-1)+1.2,(shown??-Infinity)+.24));
-  const curve=(a,b,n)=>Array.from({length:n+1},(_,i)=>a+i*(b-a)/n).map(z=>[z,atZ(t,z)]);
-  const p=curve(Math.max(start,lo),Math.min(end,hi),240);
-  const ext=lo<start ? curve(lo,start,60) : hi>end ? curve(end,hi,60) : [];
-  const previous=el("compare").checked && !el("compare").disabled ?p.map(([z])=>[z,atZ(t.previous,z)]):[];
-  const domain=[0,...p.map(([,v])=>v),...ext.map(([,v])=>v),...previous.map(([,v])=>v)];
-  const low=Math.min(...domain), high=Math.max(...domain);
-  const X=z=>left+(z-lo)/(hi-lo)*(right-left);
-  const Y=v=>bottom-(v-low)/Math.max(high-low,1e-9)*(bottom-top);
-  const line=(x,y,b,c,stroke,dash="none")=>add("line",{x1:x,x2:b,y1:y,y2:c,stroke,"stroke-dasharray":dash});
-  for (const [a,b] of [[lo,knots[0]],[knots.at(-1),hi]]) {
-    add("rect",{x:X(a),y:top,width:X(b)-X(a),height:bottom-top,fill:"var(--pale)"});
-  }
-  const ticks = w>405?5:3;
-  for (let i=0;i<ticks;i++) {
-    const z=lo+(hi-lo)*i/(ticks-1),xx=X(z);
-    line(xx,bottom,xx,bottom+5,mid);
-    // Use the measured limits directly. Undoing standardization can turn 0 into 2e−16.
-    const raw=i===0&&lo===start?t.support[0]:i===ticks-1&&hi===end?t.support[1]:rawValue(t,z);
-    add("text",{x:xx,y:h-8,"text-anchor":i===0?"start":i===ticks-1?"end":"middle"},nfmt(raw,3));
-  }
-  const levels=[low,(high+low)/2,high];
-  for(const v of levels){
-    line(left,Y(v),right,Y(v),"var(--faint)");
-    add("text",{x:left-7,y:Y(v)+4,"text-anchor":"end"},sign(v,3));
-  }
-  line(left,Y(0),right,Y(0),mid,"3 3");
-  const path=data=>data.map(([z,v],i)=>(i?"L":"M")+X(z).toFixed(3)+" "+Y(v).toFixed(3)).join(" ");
-  add("path",{d:path(p),fill:"none",stroke:color,"stroke-width":2.8,"stroke-linecap":"round"});
-  if(ext.length){
-    const boundary=lo<start?start:end;
-    line(X(boundary),top,X(boundary),bottom,"var(--warm)","2 4");
-    add("path",{d:path(ext),fill:"none",stroke:"var(--warm)","stroke-width":2.6,"stroke-dasharray":"6 4"});
-  }
-  if(previous.length) add("path",{d:path(previous),fill:"none",stroke:"#667780","stroke-width":1.9,"stroke-dasharray":"5 4"});
-  knots.forEach((z,i)=>add("circle",{cx:X(z),cy:Y(t.heights[i]),r:3.5,fill:"white",stroke:color,"stroke-width":1.5}));
-  if(!r.error){
-    const x=X(shown),y=Y(atZ(t,shown));
-    if (clipped) {
-      const dx=r.z>shown ? 7 : -7;
-      add("path",{d:"M"+(x-dx)+" "+(y-5)+" L"+x+" "+y+" L"+(x-dx)+" "+(y+5),
-        fill:"none",stroke:"var(--warm)","stroke-width":2.8});
-      return;
-    }
-    line(x,top,x,bottom,color,"4 3");
-    add("circle",{cx:x,cy:y,r:10,fill:color,opacity:.18});
-    add("circle",{cx:x,cy:y,r:5.6,fill:color,stroke:"white","stroke-width":1.5});
-  }
-}
-el("select").addEventListener("change",e=>mark(e.target.value));
-el("compare").addEventListener("change",draw);
-el("fullRange").addEventListener("change",draw);
-document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>rebuild(b.dataset.side)));
-el("example").addEventListener("click",()=>{
-  modified=false;
-  for (const k of Object.keys(refs)) refs[k].value=model.example[k];
-  refresh();
-});
-el("clear").addEventListener("click",()=>{
-  modified=true;
-  for (const input of Object.values(refs)) input.value="";
-  refresh();
-  Object.values(refs)[0].focus();
-});
-window.addEventListener("resize",draw);
-rebuild("men");
+@@INTERACTION@@
 </script>
 </body></html>

@@ -113,7 +113,7 @@ def test_no_privacy_bins_or_missing_exam_ages():
 
 
 @pytest.mark.parametrize(
-    "side,n,young,older", [("men", 32858, 2301, 999), ("women", 35560, 2296, 1060)]
+    "side,n,young,older", [("men", 32853, 2301, 999), ("women", 35519, 2289, 1058)]
 )
 def test_frozen_reference_and_audit(side, n, young, older):
     verify_reference()
@@ -129,7 +129,7 @@ def test_frozen_reference_and_audit(side, n, young, older):
     old = r["checks"]["older"]
     assert old["n"] == older
     assert old["q25"] < 80 < old["q75"]
-    assert old["complete"] == (0 if side == "men" else 81)
+    assert old["complete"] == (375 if side == "men" else 158)
     for label in ("audit", "later"):
         v = r["checks"][label]
         published = read_json(RESULTS / f"audit-{side}.json")[label]["all"]
@@ -142,8 +142,8 @@ def test_frozen_reference_and_audit(side, n, young, older):
         assert d["survival"]["deltas"]["years-score"]["diff"] == pytest.approx(0, abs=1e-12)
     assert s(-1) == 18
     expected = {
-        "men": [19.8643339, 73.6271517, 79.197982, 86.6372124, 97.8985238],
-        "women": [20.3745071, 74.5869596, 81.4486296, 90.4860095, 103.8518835],
+        "men": [24.4349302, 62.2824136, 66.2671126, 71.504335, 79.1322745],
+        "women": [21.2193387, 71.8987907, 78.1189515, 86.495381, 98.8164271],
     }
     assert [s(x) for x in (-0.22, 0.85, 1.0, 1.2, 1.5)] == pytest.approx(expected[side], abs=1e-7)
     last = (s.first_tick + len(s.years) - 1) / s.ticks_per_score
@@ -161,51 +161,50 @@ def test_frozen_reference_and_audit(side, n, young, older):
         (
             "men",
             dict(
-                waist=77,
-                grip=65,
-                albumin=4.95,
-                rdw=11.5,
-                crp=0.15,
-                cystatin=0.57,
-                pef=670,
-                fev1=5.2,
-                sri=93,
-                sbp=110,
-                attachment=0.1,
-                a1c=4.8,
-                urine_albumin=4,
-                urine_creatinine=175,
+                waist=88,
+                thigh=66,
+                albumin=4.9,
+                pef=730,
+                rdw=10.8,
+                urine_albumin=2,
+                urine_creatinine=160,
             ),
             dict(
                 waist=78,
-                grip=54,
+                thigh=58,
                 albumin=4.7,
-                rdw=12.3,
-                crp=0.5,
-                cystatin=0.68,
-                pef=620,
-                fev1=4.3,
-                sri=82,
-                sbp=110,
-                attachment=0.4,
+                pef=625,
+                rdw=11.9,
+                urine_albumin=4,
+                urine_creatinine=155,
             ),
-            dict(rdw=16.2, cystatin=1.45, grip=29, albumin=3.7),
+            dict(rdw=17, pef=205, albumin=3.5, waist=105, urine_albumin=50),
         ),
         (
             "women",
             dict(
-                waist=66,
-                thigh=55,
-                pef=585,
-                rdw=11.7,
-                albumin=4.88,
-                fpg=80,
-                attachment=0.08,
-                urine_albumin=3,
-                urine_creatinine=160,
+                waist=78,
+                thigh=58,
+                albumin=4.44,
+                pef=625,
+                rdw=11.9,
+                urine_albumin=4,
+                urine_creatinine=155,
+                fpg=83,
+                fef=4.6,
             ),
-            dict(waist=70, thigh=56, pef=530, rdw=12.2, albumin=4.6, fpg=83, attachment=0.3),
-            dict(rdw=17, pef=205, albumin=3.5, waist=91),
+            dict(
+                waist=76,
+                thigh=55,
+                albumin=4.44,
+                pef=500,
+                rdw=12.3,
+                urine_albumin=5,
+                urine_creatinine=150,
+                fpg=83,
+                fef=4.6,
+            ),
+            dict(rdw=17, pef=205, albumin=3.5, waist=105, urine_albumin=50),
         ),
     ],
 )
@@ -215,9 +214,9 @@ def test_complete_synthetic_profiles(side, floor, low, high):
     # More possible scores populate the low tail. These examples now display
     # 18.0 without being exact ties on the unrounded reference.
     minimum = biological_age(side, example | floor)
-    assert 18.0 < minimum < 18.00002
+    assert 18.0 < minimum < 18.01
     assert f"{minimum:.1f}" == "18.0"
-    assert 18 < biological_age(side, example | low) < 20
+    assert minimum < biological_age(side, example | low) < 20
     assert biological_age(side, example | high) > 80
     for key in ("age", "birth_year", "date_of_birth", "followup", "predicted_age"):
         with pytest.raises(ValueError):

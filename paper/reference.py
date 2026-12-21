@@ -1,7 +1,6 @@
 """Post-audit reference years. The plotted data are aggregate survey estimates."""
 
 from .layout import LIGHT, PALE, SB, SEA, SEX, SLATE, TEAL, WHITE, B, L, R, S
-from .metadata import BASE
 from .study import SIDES, interval, signed
 
 
@@ -48,33 +47,53 @@ def annual_plot(doc, s, y):
 
 
 def reference_years(doc, s):
+    m, w = (s[side]["reference"] for side in SIDES)
     y = doc.begin(
-        "Appendix    /    Reference years",
-        "How a score becomes years",
-        "Imagine equal groups at every adult age. If 40% of one group have a lower score than yours, "
-        "that group contributes 0.4 years. Sum those fractions and add 18.",
+        "Results    /    Interpretation",
+        "From mortality rank to years",
+        "We assign equal weight to each year of adult age. If 40% of 50-year-olds of the same "
+        "sex score below a given person, that age contributes 0.40 years to the result.",
     )
     y = doc.para(
         y,
-        "A reading of 45 means the fractions add to 27. Those fractions can come from many ages. "
-        "Even the median 18-year-old scores above some older adults, so the youngest group’s "
-        "median exceeds the floor. Your own age never enters the calculation.",
+        "We sum these fractions from 18 to 79, add a projection for older ages and add 18, "
+        "the lower limit. The reference population supplies the ages. The person supplies only "
+        "the measurements and sex.",
     )
-    y = doc.kicker(y + 10, "Figure 6   /   Median clock reading in years by survey age")
+    y = doc.heading(y + 11, "A worked example")
+    example = w["worked_examples"][1]
+    y = doc.para(
+        y,
+        f"For a woman with a score of {example['score']:.2f}, the fractions for ages 18–79 add to "
+        f"{example['observed_years']:.2f}. The projection for older ages contributes another "
+        f"{example['projected_years']:.2f}. Her reading is {example['total']:.1f} years. "
+        "A different reference population would change the answer.",
+    )
+    y = doc.para(
+        y + 4,
+        "The diagonal marks agreement with chronological age. The distributions of scores "
+        "overlap across ages, which pulls the median readings for young adults above that line.",
+    )
+    y = doc.figure(y + 11, "Typical clock reading at each survey age, in years")
     y = annual_plot(doc, s, y)
     y = doc.note(
         y,
-        "Lines show median readings for surveyed participants with the revised curves. Bands show pointwise "
-        f"95% intervals from {s.reference['resamples']:,} survey resamples. Dashes mark equality. "
-        "Open circles show ages 80–84 and 85–89, excluded from fitting the scale.",
+        "Solid lines show medians. Bands are pointwise 95% intervals from "
+        f"{s.reference['resamples']:,} survey resamples. Open circles show ages 80–84 and 85–89, "
+        "held out of the conversion. Missing measurements were estimated.",
     )
-    y = doc.heading(y + 12, "An open upper end")
+    y = doc.para(
+        y + 7,
+        f"At age 20 the medians are {m['annual'][2]['median']:.1f} years for men and "
+        f"{w['annual'][2]['median']:.1f} for women. A reading above calendar age alone does "
+        "not show accelerated aging. A low reading alone says little about the pace of change.",
+    )
+    y = doc.heading(y + 10, "Projection beyond 79")
     y = doc.para(
         y,
-        "Let F(a, S) be the weighted fraction of same-sex reference profiles below S at age a. "
-        "We fit a line to the annual median profile scores at ages 55–79. With its slope b, "
-        "shift every score at ages 70–79 from its year’s midpoint to age 80. Give each year a "
-        "tenth of the weight. Call this distribution X(80).",
+        "We fit a straight line to median reference scores from ages 55 to 79. Using its annual "
+        "rise b, we shift each distribution at 70–79 to age 80 and mix them in equal parts. "
+        "We then shift that distribution up by b every year, with no upper limit.",
     )
     doc.box(L, y, B, 31, SEA)
     doc.text(
@@ -87,30 +106,14 @@ def reference_years(doc, s):
         "center",
         B - 16,
     )
-    m, w = (s[side]["reference"] for side in SIDES)
-    y = doc.para(
-        y + 49,
-        "We move this distribution upward by b each year, keeping its spread fixed. The final term "
-        "counts how long each projected score stays below S, averaged over the group. It can contribute "
-        f"below age 80 too. The annual slopes are {m['slope']:.5f} in men and {w['slope']:.5f} in women.",
+    y = doc.note(
+        y + 47,
+        "F(a, S) is the weighted fraction scoring below S at age a. X(80) is a score in the age-80 mixture. "
+        f"The annual increases are {m['slope']:.5f} in men and {w['slope']:.5f} in women. "
+        "The last term can contribute even when the final reading is below 80.",
     )
-    y = doc.kicker(y + 9, "Table 10   /   From unitless scores to reference years")
-    probes = [-0.22, 0.0, 0.85, 1.0, 1.2, 1.5]
-    y = doc.table(
-        y - 5,
-        ["Score S", *[f"{z:.2f}".replace("-", "−") for z in probes]],
-        [
-            [side.title() + ", years", *[f"{s[side]['scale'](z):.1f}" for z in probes]]
-            for side in SIDES
-        ],
-        [106] + [69] * len(probes),
-        rh=18,
-    )
-    doc.note(
-        y + 15,
-        "Compare scores only within an equation. Projected readings can exceed 100. "
-        "The scale has no upper cutoff and gives no estimate of life expectancy.",
-    )
+    doc.jump(L, y + 8, "correction", "Building the reference")
+    doc.jump(R, y + 8, "boundary_checks", "Checks at the extremes", "right")
 
 
 def changes_plot(doc, panels, y):
@@ -156,21 +159,19 @@ def changes_plot(doc, panels, y):
 
 
 def correction(doc, s):
-    version = s.reference["previous_release"]
     previous = {side: s[side]["reference"]["point_reference"] for side in SIDES}
     panels = {side: {v["before"]: v for v in previous[side]["readings"]} for side in SIDES}
     y = doc.begin(
         "Appendix    /    Change of reference",
-        "One score or many per participant?",
+        "Missing tests and the age distribution",
         f"A score labeled 100 years using one estimate per person reads {panels['men'][100]['after']:.2f} "
         f"in men and {panels['women'][100]['after']:.2f} in women using age-informed draws. "
         "Both calculations use this release’s fitted curves.",
     )
     y = doc.para(
         y,
-        "Consider two people whose grip strength is missing. If their other tests are similar, "
-        "substituting one expected contribution for each can make their scores look too similar. "
-        "In the population reference, we allow each person a range of plausible results.",
+        "Replacing each missing result with one estimate compresses the spread of scores. "
+        "Two participants with identical estimated peak flows could have quite different measured flows.",
     )
     y = doc.para(
         y + 4,
@@ -179,7 +180,12 @@ def correction(doc, s):
         "respondent’s tests and age. A complete panel gives the same score in every draw. "
         "The calculator requires all measurements and never asks for age.",
     )
-    y = doc.kicker(y + 11, "Figure 7   /   Age-informed reference minus point estimate")
+    y = doc.para(
+        y + 5,
+        "We kept the score fixed while changing how we built the reference. Below zero, the "
+        "new calculation gives the same person a younger reading.",
+    )
+    y = doc.figure(y + 10, "Change in years when each survey record can represent many profiles")
     y = changes_plot(doc, panels, y)
     y = doc.note(
         y,
@@ -187,7 +193,7 @@ def correction(doc, s):
         "from paired survey resampling. Intervals exclude the choice of model for missing tests "
         "and the assumption that the upward trend continues.",
     )
-    y = doc.kicker(y + 11, "Table 11   /   Reference years at fixed scores within each sex")
+    y = doc.table_title(y + 11, "Reference years at selected scores, held fixed within each sex")
     rows = []
     for a in (20, 40, 60, 80, 100, 120):
         row = [str(a)]
@@ -218,18 +224,16 @@ def correction(doc, s):
     )
     y = doc.note(
         y + 4,
-        "The comparison fixes a separate score for each sex. When several scores share a reading, "
-        "we use the highest one. To track one person over time, recalculate both visits with "
-        "the same release and the original measurements.",
+        "For tied readings we use the highest score. To track changes, recalculate both visits with the same release.",
     )
     doc.text(
         L,
         y + 8,
-        "Earlier equations   /   " + version,
+        "Reference distributions and age trends",
         SB,
         8.65,
         TEAL,
-        url=BASE + "/releases/tag/" + version,
+        url=doc.source("docs/years.md"),
     )
     doc.text(
         R,
@@ -244,45 +248,33 @@ def correction(doc, s):
 
 
 def recovery(doc, s):
-    men = s["men"]["reference"]["recovery"]
-    women = s["women"]["reference"]["recovery"]["women"]
-    panels = [
-        ("Men, 11 terms", men["men11"]),
-        ("Men, 13 terms", men["men13"]),
-        ("Women, all 8 terms", women),
-    ]
+    panels = [(side.title(), s[side]["reference"]["recovery"][side]) for side in SIDES]
     names = ("original", "basic", "corrected")
     y = doc.begin(
         "Appendix    /    Missing measurements",
-        "Can we recover a measured reference?",
+        "Validation with deliberately hidden tests",
         "We hid known tests, rebuilt the reference and compared it with the same people’s measured "
         "results. This checks how well we recover a distribution. It cannot reveal anyone’s true age.",
     )
-    y = doc.heading(y, "Reconstructing missing survey tests")
     y = doc.para(
         y,
-        "In development we fitted each standardized test to survey indicators and a natural cubic "
-        "age curve with six knots from 20 to 79. We used the age-20 mean at 18 and 19. We drew "
-        "missing residuals jointly from a conditional normal distribution, restored the age means "
-        "and enforced shared ingredients and training ranges on simulated terms.",
+        "We started with complete internal holdout records. We hid the same combinations of tests "
+        "missing from development participants of the same age and sex, including related ratios. "
+        "We could repeat this test for both complete equations.",
     )
     y = doc.para(
         y + 4,
-        "We used internal holdout participants with complete results for each panel. We hid tests "
-        "in patterns drawn from development participants of the same sex and age. We also hid "
-        "dependent ratios and related glucose or breathing tests. Only the women’s equation could "
-        "be evaluated in full.",
+        "The point method substitutes one expected score. The basic method draws missing results "
+        "jointly from the measured tests. The third method also uses age trends fitted in development. "
+        "Each drawing method used 128 profiles per person in each of 32 repetitions.",
     )
-    y = doc.para(
+    y = doc.note(
         y + 5,
-        "The original method used one expected score per respondent. The basic method drew "
-        "missing tests jointly from their relationships with measured tests. The revised method "
-        "also used age trends fitted in development. Both drew 128 profiles per person for each "
-        "of 32 repetitions. The same people appear in every repetition.",
+        "For each test we fitted a natural cubic age curve with six knots from 20 to 79 and survey "
+        "indicators. At 18 and 19 we used the age-20 mean. Joint normal draws preserved shared "
+        "ingredients and stayed within training ranges.",
     )
-    y = doc.kicker(
-        y + 12, "Table 12   /   Mean absolute error in the years contributed by observed ages"
-    )
+    y = doc.table_title(y + 12, "Mean absolute error in the years contributed by observed ages")
     rows = [
         [
             label,
@@ -294,49 +286,63 @@ def recovery(doc, s):
     ]
     y = doc.table(
         y - 4,
-        ["Panel", "People", "Hidden", "Original", "Basic", "Age-informed"],
+        ["Panel", "People", "Hidden", "Point", "Basic", "Age-informed"],
         rows,
         [154, 64, 65, 72, 66, 99],
         rh=20,
     )
     y = doc.note(
         y + 15,
-        "At 100 development score percentiles we summed the fractions below each score across "
-        "represented ages. We averaged absolute differences over percentiles and repetitions. "
-        "The 13-term subset covered 47 ages, the others all 60 ages from 20 to 79. The projection "
-        "is excluded here. Compare across methods within each row.",
+        "At 100 development score percentiles we compared the summed fractions below each score across "
+        "ages 20–79. The average absolute error describes the conversion table before projection.",
+    )
+    y = doc.para(
+        y + 7,
+        "The age-informed draws gave the lowest error in both groups. All 32 repetitions improved "
+        "on single estimates. We introduced the age correction after seeing results on these samples. "
+        "The comparison remains exploratory.",
+    )
+    y = doc.heading(y + 11, "Projection error at high scores")
+    y = doc.para(
+        y,
+        "For each sex we took the score that the single-estimate method labels 100. We then compared "
+        "the reading before and after hiding tests. At such high scores even a small change in the "
+        "assumed annual rise can shift the result by several years.",
+    )
+    y = doc.table_title(
+        y + 10, "Projection error and agreement with measured scores in older people"
+    )
+    rows = []
+    for label, d in panels:
+        old = d["older_cdf_error"]
+        rows.append(
+            [
+                label,
+                *[f"{d[key]['projected_mae']:.2f}" for key in names],
+                old["n"],
+                f"{old['original']:.1%}",
+                f"{old['corrected']:.1%}",
+            ]
+        )
+    y = doc.table(
+        y - 4,
+        ["Panel", "Point", "Basic", "With age", "80–89 n", "Gap, point", "Gap, age"],
+        rows,
+        [145, 52, 52, 66, 66, 71, 68],
+        fs=8.8,
+        hs=8.2,
+        rh=19,
+    )
+    y = doc.note(
+        y + 14,
+        "The first three errors are years at a high score. Gaps are mean absolute differences between "
+        "predicted and measured fractions below the 100 scores at ages 80–89. Smaller is better.",
     )
     y = doc.para(
         y + 6,
-        f"In women the measured score standard deviation was {women['measured_sd']:.3f}. "
-        f"Hiding tests reduced it to {women['original']['score_sd']:.3f} with the original method. "
-        f"The revised reference recovered a spread of {women['corrected']['score_sd']:.3f}. "
-        "We added age after examining the basic method’s results. The comparison is exploratory.",
-    )
-    y = doc.heading(y + 11, "Where the upper projection disagrees")
-    y = doc.para(
-        y,
-        "We repeated the masking test with the slope and projection refitted each time. At the "
-        "women’s score labeled 100 by the point estimate, mean absolute error was "
-        f"{women['original']['projected_mae']:.2f} years for that method, {women['basic']['projected_mae']:.2f} "
-        f"with basic draws and {women['corrected']['projected_mae']:.2f} using age. Only one woman "
-        "represented each of ages 78 and 79 in this comparison.",
-    )
-    male = men["men11"]
-    y = doc.para(
-        y + 4,
-        "At the 99.5th development percentile of the men’s 11-term score, the respective errors were "
-        f"{male['original']['projected_mae']:.2f}, {male['basic']['projected_mae']:.2f} and "
-        f"{male['corrected']['projected_mae']:.2f} years. Here the basic method did best. "
-        "This partial score cannot establish the error of the complete male equation.",
-    )
-    a, b = male["older_cdf_error"], women["older_cdf_error"]
-    y = doc.para(
-        y + 4,
-        "We also compared projected and measured fractions below the same thresholds in people "
-        f"aged 80–89. The mean absolute gap fell from {100 * a['original']:.2f} to {100 * a['corrected']:.2f} "
-        f"percentage points in {a['n']} men with 11 terms and from {100 * b['original']:.2f} to "
-        f"{100 * b['corrected']:.2f} in {b['n']} women with all terms. The groups are small and selected.",
+        f"Even the best method missed by {panels[0][1]['corrected']['projected_mae']:.1f} years for men "
+        f"and {panels[1][1]['corrected']['projected_mae']:.1f} for women at this score. These errors reflect "
+        "missing measurements alone. No observation here tells us how the distribution actually looks at age 100.",
     )
     doc.text(
         L,
@@ -345,7 +351,7 @@ def recovery(doc, s):
         SB,
         8.65,
         TEAL,
-        url=doc.source("lwc/reference_draws.py"),
+        url=doc.source("docs/scale.md"),
     )
     doc.text(
         R,
@@ -355,30 +361,28 @@ def recovery(doc, s):
         8.65,
         TEAL,
         "right",
-        url=doc.source("lwc/reference_checks.py"),
+        url=doc.source("docs/scale.md"),
     )
 
 
 def boundary_checks(doc, s):
     m, w = (s[side]["reference"] for side in SIDES)
-    fully_measured = w["checks"]["older"]["complete_in_range"]
+    n_men, n_women = (d["checks"]["older"]["complete_in_range"] for d in (m, w))
     y = doc.begin(
         "Appendix    /    Reference checks",
-        "How much can we trust the extremes?",
-        f"In their 80s, only {fully_measured} women and no men had every measurement. "
-        "We could not establish how well the complete equations rank people in this age group.",
+        "Evidence at ages 18–19 and 80–89",
+        f"At ages 80–89, {n_men} men and {n_women} women had every input within its training range. "
+        "The age projection is especially uncertain here. A correct ranking cannot establish the number of years.",
     )
     y = doc.para(
         y,
         "We reused all study partitions for a descriptive reference and added ages 18–19. "
-        f"Of {m['n']:,} men and {w['n']:,} women aged 18–79, no man and {w['complete']:,} women "
+        f"Among {m['n']:,} men and {w['n']:,} women aged 18–79, {m['complete']:,} men and {w['complete']:,} women "
         f"had every input. We estimated {m['missing_term_fraction']:.1%} and "
         f"{w['missing_term_fraction']:.1%} of terms, respectively. Within each age we used "
         "examination weights scaled by the original wave and sex mean. Each age counts equally.",
     )
-    y = doc.kicker(
-        y + 8, "Table 13   /   Same-age mortality ranking outside the original 20–79 fit"
-    )
+    y = doc.table_title(y + 8, "Same-age mortality ranking outside the original 20–79 fit")
     rows = []
     for label, group in [("18–19", "young"), ("80–89", "older")]:
         for side in SIDES:
@@ -406,9 +410,9 @@ def boundary_checks(doc, s):
     )
     y = doc.note(
         y + 15,
-        "• Fully measured subset of the preceding row. Estimated refers to the weighted share of "
-        "terms reconstructed. Nobody aged 18–19 had all inputs. We matched within survey, sex "
-        "and age, with all observed follow-up. These intervals describe uncertainty in ordering.",
+        "• All inputs observed within training ranges. Estimated gives the weighted share of terms "
+        "reconstructed. We matched within survey, sex and age, using all follow-up. The intervals "
+        "describe uncertainty in ordering.",
     )
     y = doc.para(
         y + 6,
@@ -426,12 +430,12 @@ def boundary_checks(doc, s):
         "These checks use a single age-free score per person. Only the separate reference "
         "distribution uses age to reconstruct missing tests.",
     )
-    y = doc.kicker(y + 8, "Table 14   /   Sensitivity of reference years at a fixed score of 1.00")
+    y = doc.table_title(y + 8, "Reference age at a fixed score of 2.00 under different projections")
     keys = ("published", "start_at_50", "start_at_65", "half_slope", "one_and_half_slope")
     rows = []
     for side in SIDES:
         sens = s[side]["reference"]["sensitivity"]
-        j = sens["scores"].index(1.0)
+        j = sens["scores"].index(2.0)
         values = [sens["published"][j]] + [sens[k]["years"][j] for k in keys[1:]]
         rows.append([side.title(), *[f"{v:.1f}" for v in values]])
     y = doc.table(
@@ -476,5 +480,5 @@ def boundary_checks(doc, s):
         8.65,
         TEAL,
         "right",
-        url=doc.source("results/reference.json"),
+        url=doc.source("docs/years.md"),
     )

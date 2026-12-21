@@ -1,10 +1,8 @@
-"""The post-release shape investigation. All comparisons use the same input lists."""
+"""Read the fitted terms together, then stress test the estimation method."""
 
-from lwc.score import contribution
-
-from .curve_checks import difference, examples, penalty_check, synthetic_rows
+from .curve_checks import examples, penalty_check, synthetic_rows, waist_effects
 from .layout import GOLD, INK, LIGHT, SB, SLATE, TEAL, L, R, S
-from .study import SIDES, dataset
+from .study import LABELS, SIDES, dataset
 
 
 def axis(ticks, start, end):
@@ -14,195 +12,199 @@ def axis(ticks, start, end):
     return position
 
 
-def contribution_graphs(doc, male, y):
-    old = {v["metric"]: v for v in male["baseline"]["terms"]}
-    new = {v["metric"]: v for v in male["formula"]["terms"]}
-    doc.line(L, y, L + 21, y, TEAL, 2.4)
-    doc.text(L + 27, y + 3, "Revised", SB, 8.5, INK)
-    doc.line(L + 86, y, L + 107, y, GOLD, 1.8, [4, 2])
-    doc.text(L + 113, y + 3, "Earlier fit", S, 8.5, INK)
-    doc.text(
-        R,
-        y + 3,
-        "Vertical axis    /    contribution to the mortality score",
-        S,
-        8.5,
-        SLATE,
-        "right",
-    )
-    for j, (label, x_ticks, y_ticks) in enumerate(
+def waist_graphs(doc, male, y):
+    for j, (title, color) in enumerate(
         [
-            ("Systolic pressure   /   mmHg", range(80, 181, 20), [-0.04, 0, 0.10, 0.20]),
-            ("Grip at 80 kg body mass   /   kgf", range(30, 81, 10), [-0.1, 0, 0.20, 0.40]),
+            ("Waist term alone", SLATE),
+            ("Waist plus waist / thigh at a 55 cm thigh", TEAL),
         ]
     ):
-        left = L + 34 + 268 * j
-        right = left + 211
-        top = y + 40
-        bottom = top + 105
-
-        x = axis(x_ticks, left, right)
-        v = axis(y_ticks, bottom, top)
-
-        doc.text(left - 34, y + 25, label, SB, 9.2, INK)
-        for tick in y_ticks:
-            doc.line(left, v(tick), right, v(tick), LIGHT if tick else SLATE, 0.55)
+        x0 = L + 267 * j
+        x = axis([70, 120], x0 + 30, x0 + 245)
+        z = axis([-0.15, 0.45], y + 105, y + 18)
+        doc.text(x0, y, title, SB, 9.3, color)
+        for k in (-0.10, 0, 0.10, 0.20, 0.30, 0.40):
+            doc.line(x(70), z(k), x(120), z(k), SLATE if k == 0 else LIGHT, 0.65)
             doc.text(
-                left - 5, v(tick) + 2.5, f"{tick:.2f}".replace("-", "−"), S, 7.7, SLATE, "right"
+                x0 + 24,
+                z(k) + 2.5,
+                f"{k:+.1f}".replace("-", "−") if k else "0",
+                S,
+                7.7,
+                SLATE,
+                "right",
             )
-        for tick in x_ticks:
-            doc.line(x(tick), bottom, x(tick), bottom + 3, SLATE)
-            doc.text(x(tick), bottom + 13, str(tick), S, 8, SLATE, "center")
-        for terms, color, width, dash in [(new, TEAL, 2.6, None), (old, GOLD, 1.4, [4, 2])]:
-            points = []
-            for i in range(241):
-                value = x_ticks[0] + (x_ticks[-1] - x_ticks[0]) * i / 240
-                effect = (
-                    contribution(terms[7], value)
-                    if j == 0
-                    else contribution(terms[53], value) + contribution(terms[6641], value / 80)
-                )
-                if not y_ticks[0] <= effect <= y_ticks[-1]:
-                    raise ValueError("Check the displayed contribution range")
-                points.append((x(value), v(effect)))
-            doc.path(points, color, width, dash=dash)
-    return y + 175
+        for k in range(70, 121, 10):
+            if k in (90, 100):
+                doc.line(x(k), z(0.45), x(k), z(-0.15), GOLD, 0.6, [2, 3])
+                doc.text(x(k), z(-0.15) + 12, k, SB, 8.5, GOLD, "center")
+            else:
+                doc.text(x(k), z(-0.15) + 12, k, S, 8, SLATE, "center")
+        doc.path([(x(k / 4), z(waist_effects(male, k / 4)[j])) for k in range(280, 481)], color, 2)
+        for k in (90, 100):
+            doc.dot(x(k), z(waist_effects(male, k)[j]), 3.3, GOLD)
+    return y + 134
 
 
 def curve_comparison(doc, s):
-    male = s["men"]
+    waist, protein, change = examples(s)
     y = doc.begin(
-        "Appendix    /    Post-release analysis",
-        "Which curves actually changed?",
-        f"In {s.reference['previous_release']} all 23 terms flattened at one end. "
-        "One smoothing setting governed each sex’s entire panel. Could it have hidden a change in direction?",
+        "Further results    /    Nonlinear effects",
+        "Waist size enters the equation twice",
+        "The men’s equation uses both waist circumference and the waist-to-thigh ratio. "
+        "Reading just the first curve can reverse the conclusion about a 10 cm difference.",
     )
-    y = doc.para(
-        y,
-        "We kept the selected tests and the limits on rewards at extreme values. In each of five "
-        "development folds we varied one term’s penalty at a time, refitting the entire equation. "
-        "Both members of a validation pair needed an observed value for that term. The other terms "
-        "could include estimates.",
-    )
-    y = doc.para(
-        y + 4,
-        "We gave equal weight to three C-indices. One compared the low end with the middle, "
-        "one compared two middle values and one compared the high end with the middle. The outer "
-        "training knots defined the ends. We chose the smoothest fit within one paired standard "
-        "error of the best, using variation across folds as a guide. We then refitted all terms together.",
-    )
-    y = doc.note(
-        y + 3,
-        "Penalties ranged from 10 to 0.001 in steps of ten. Men’s grip chose 0.1 and grip divided "
-        "by weight chose 1. In women, red cell distribution width and periodontal attachment loss "
-        "chose 1. The other 19 terms kept 10. Coefficients could change even at the same penalty.",
-    )
-    y = doc.kicker(y + 12, "Figure 8   /   Two measurements in the male equation")
-    y = contribution_graphs(doc, male, y)
+    y = doc.para(y, waist + " The dots below show the two comparisons.")
+    y = doc.figure(y + 10, "Changing waist size in the men’s formula")
+    y = waist_graphs(doc, s["men"], y + 4)
     y = doc.note(
         y,
-        "The pressure curves nearly coincide. The right plot adds the grip term and grip divided by "
-        "body mass. Each horizontal axis shows a subset of the measured range. Vertical scales differ.",
+        "Both plots show fitted contributions to the score on the same vertical scale. "
+        "Waist in centimetres runs along the horizontal axis. A higher score means earlier predicted death "
+        "among peers. The right curve changes with thigh size. Neither low point identifies an ideal waist.",
     )
-    low, edge, grip, profile = examples(male)
-    y = doc.heading(y + 11, "A flat score leaves an open question")
-    y = doc.para(y, low + " " + edge)
-    y = doc.para(y + 4, grip)
-    y = doc.note(y + 4, profile)
-    doc.text(
-        L,
-        y + 10,
-        "Every setting and measured comparison",
-        SB,
-        8.7,
-        TEAL,
-        url=doc.source("docs/curves.md"),
-    )
-    doc.text(
-        R, y + 10, "Model specification", SB, 8.7, TEAL, "right", url=doc.source("docs/model.md")
-    )
-
-
-def shape_controls(doc, s):
-    y = doc.begin(
-        "Appendix    /    Paired checks",
-        "Did the rankings improve?",
-        "No clear improvement emerged in the surveys. Simulations with known curves let us "
-        "check which changes in direction the two methods can detect.",
-    )
-    y = doc.kicker(y + 2, "Table 15   /   Revised minus earlier C on the same pairs")
+    y = doc.heading(y + 10, "Which bends survive a change of sample?")
+    n = sum(len(s[side]["formula"]["terms"]) for side in SIDES)
     rows = []
     for side in SIDES:
-        for split, label in [("audit", "Internal"), ("later", "Later")]:
-            for key, suffix in [("all", ""), ("tail_pairs", ", outer")]:
-                a = s[side][split][key]
-                rows.append(
-                    [
-                        side.title(),
-                        label + suffix,
-                        f"{a['pairs']:,}",
-                        f"{a['estimates']['shared']['c']:.4f}",
-                        f"{a['estimates']['small']['c']:.4f}",
-                        difference(a["deltas"]["shared"]),
-                    ]
-                )
+        info = s[side]["curves"]
+        for j, (key, shape) in enumerate(zip(info["ids"], info["shapes"], strict=True)):
+            if not shape["turns"]:
+                continue
+            refits = info["stability"]
+            counts = [len(r["shapes"][j]["turns"]) for r in refits]
+            label = {
+                20: "Waist",
+                85: "Fasting glucose",
+                118: "Urine albumin / creatinine",
+                123: "Serum albumin",
+            }[key]
+            pts = "   ".join(f"{pt['kind']} {pt['at']:.2f}" for pt in shape["turns"])
+            rows.append(
+                [
+                    side.title(),
+                    label,
+                    LABELS[key][2],
+                    pts,
+                    f"{sum(bool(x) for x in counts)} / {len(refits)}",
+                ]
+            )
+    y = doc.para(
+        y,
+        f"{len(rows)} of the {n} fitted terms changed direction. We left out each fifth of the development "
+        "sample in turn and refitted the curves. The last column counts refits with at least one turn.",
+    )
+    y = doc.table_title(y + 9, "Where individual contributions change direction")
     y = doc.table(
-        y - 4,
-        ["Sex", "Sample", "Pairs", "Earlier", "Revised", "Change (95% CI)"],
+        y - 5,
+        ["Sex", "Term", "Unit", "Turning points", "Refits"],
         rows,
-        [57, 104, 60, 55, 55, 189],
-        fs=8.85,
-        rh=17,
-        right={2, 3, 4, 5},
+        [56, 143, 52, 214, 55],
+        right={4},
+        rh=18,
+        fs=8.8,
+        hs=8.2,
     )
     y = doc.note(
         y + 14,
-        "Other measurements can be estimated. Outer pairs have at least one observed reading "
-        "beyond an outer knot. Per-term checks require both people to have that test. "
-        "The earlier results motivated the revision, so neither holdout supplies independent confirmation.",
+        "The refits overlap. Glucose and the urine ratio each turned in just two. The small rises "
+        "from each minimum to the closer endpoint in score were 0.0049 and 0.0002 score units, respectively.",
     )
-    direct = s["women"]["audit"]["measured"]
-    m, w = (s[k]["reference"]["release_change"]["all"] for k in SIDES)
-    y = doc.para(
-        y + 7,
-        f"Among {direct['n']} fully measured women, the paired change in C was "
-        f"{difference(direct['deltas']['shared'])} (95% CI). No man had all inputs. Rebuilding the "
-        f"age reference for each equation changed readings by a median absolute "
-        f"{m['median_absolute_change']:.2f} years in men and {w['median_absolute_change']:.2f} in women "
-        "at ages 18–79, with equal weight per age.",
+    y = doc.para(y + 8, protein)
+    y = doc.heading(y + 9, "Did extra flexibility help?")
+    y = doc.para(y, change)
+    doc.text(
+        L,
+        y + 8,
+        "All terms and smoothing settings",
+        SB,
+        8.6,
+        TEAL,
+        url=doc.source("docs/curves.md"),
     )
+    doc.jump(R, y + 8, "shape_controls", "Simulation study", "right")
+
+
+def examples_graph(doc, y):
+    """Draw the actual log-rate terms in the strong simulation, with a common scale."""
+    for j, (title, func, color) in enumerate(
+        [
+            ("U   /   equal rises", lambda x: 0.75 * x * x, TEAL),
+            ("J   /   unequal rises", lambda x: (0.15 if x < -0.7 else 0.6) * (x + 0.7) ** 2, GOLD),
+            ("Decline to a plateau", lambda x: 1.3 * max(0.3 - x, 0), INK),
+        ]
+    ):
+        x0 = L + 180 * j
+        x = axis([-2, 2], x0 + 16, x0 + 154)
+        z = axis([0, 4.5], y + 88, y + 15)
+        doc.text(x0, y, title, SB, 9, color)
+        for tick in (0, 2, 4):
+            doc.text(x0 + 10, z(tick) + 2.5, tick, S, 7.8, SLATE, "right")
+            doc.line(x(-2), z(tick), x(2), z(tick), LIGHT)
+        doc.path([(x(i / 50), z(func(i / 50))) for i in range(-100, 101)], color, 2)
+        for tick in (-2, -1, 0, 1, 2):
+            doc.text(x(tick), z(0) + 12, str(tick).replace("-", "−"), S, 7.8, SLATE, "center")
+    return y + 119
+
+
+def shape_controls(doc, s):
     sim = dataset("known-shapes")
-    y = doc.heading(y + 11, "A check with known answers")
+    y = doc.begin(
+        "Further results    /    Simulations",
+        "Sensitivity to U- and J-shaped effects",
+        "When we generated a strong J-shaped effect, the men’s settings recovered it in 26 of 40 "
+        "experiments and the women’s in 27. With a true plateau, the same method could create a bend.",
+    )
     y = doc.para(
         y,
-        f"Each of {sim['repeats']} simulations per signal level used {sim['n']:,} training and "
-        f"{sim['test_n']:,} new test records. Three independent inputs followed a U, a J with four "
-        "times the rise on its right and a decline ending in a plateau. Both settings use the same "
-        "complete records. Their labels identify penalties only.",
+        "One test made risk rise equally on either side of its minimum. A second gave it four times "
+        "as much rise on the right. A third leveled off. A reliable method should find the first "
+        "two bends without inventing a reversal in the third.",
     )
-    y = doc.kicker(y + 9, "Table 16   /   Synthetic data, shared → revised")
+    y = doc.figure(y + 11, "Three known relationships used to generate artificial survival times")
+    y = examples_graph(doc, y + 4)
+    y = doc.note(
+        y,
+        "Horizontal axes show standard deviations from the mean. Vertical axes show contributions "
+        "to the log event rate. The weaker simulation divides each effect by four. These curves are "
+        "inputs to the experiment, with no observed NHANES outcomes.",
+    )
+    y = doc.para(
+        y + 9,
+        f"We repeated each experiment {sim['repeats']} times with {sim['n']:,} training records and "
+        f"{sim['test_n']:,} new records each time. We first used one smoothing penalty, then let each "
+        "curve choose its own. An arrow shows the result before and after this change.",
+    )
+    y = doc.table_title(y + 10, "Recoveries and false turns in 40 runs, then mean test C")
     y = doc.table(
         y - 4,
         ["Signal", "Settings", "U found", "J found", "False turns", "Mean test C"],
         list(synthetic_rows(sim, "j")),
         [70, 78, 75, 75, 88, 134],
         right={2, 3, 4, 5},
-        rh=18,
+        rh=19,
         fs=8.95,
     )
     y = doc.note(
-        y + 15,
-        "Recovery requires the fitted contribution at the true bottom to be lower than at points "
-        "one population standard deviation on either side. False turns count any reversal in a "
-        "declining curve that should level off. This test does not require a precisely located plateau.",
+        y + 13,
+        "A recovery means the true minimum scored lower than two points one standard "
+        "deviation to either side. We counted any reversal on a true plateau, however small. "
+        "Men and women designate tuning settings applied to the same data.",
+    )
+    y = doc.heading(y + 9, "Removing the curvature penalty")
+    y = doc.para(
+        y,
+        penalty_check(sim) + " A tiny ripple can count as a false turn. The test checks the "
+        "direction of the fitted line as well as how often it ranks deaths correctly.",
     )
     y = doc.para(
-        y + 6,
-        "The modest setting divides log-rate effects by four. " + penalty_check(sim),
+        y + 4,
+        "A small change in C can hide a large difference in shape. That is why a flat end of a fitted "
+        "curve is weak evidence that the underlying risk really stops changing.",
     )
     doc.text(
         L,
-        y + 9,
+        y + 8,
         "Simulation model and all results",
         SB,
         8.7,
@@ -210,5 +212,5 @@ def shape_controls(doc, s):
         url=doc.source("docs/curves.md"),
     )
     doc.text(
-        R, y + 9, "Simulation code", SB, 8.7, TEAL, "right", url=doc.source("lwc/known_shapes.py")
+        R, y + 8, "Simulation code", SB, 8.7, TEAL, "right", url=doc.source("lwc/known_shapes.py")
     )

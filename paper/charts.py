@@ -1,46 +1,114 @@
 """Vector artwork with axes in data units."""
 
-from lwc.score import contribution
-
 from .layout import GOLD, INK, LIGHT, SB, SEX, SLATE, TEAL, WHITE, L, R, S
-from .study import LABELS, SIDES, grid, signed, term_name, to_raw, value
+from .study import LABELS, SIDES, grid, signed, term_name, value
+
+
+def blood_pressure_plot(doc, profiles, top):
+    """One cuff, two age patterns. Each line uses development observations only."""
+    for offset, (metric, label, ticks) in enumerate(
+        (
+            (7, "Systolic pressure", (100, 115, 130, 145)),
+            (8, "Diastolic pressure", (60, 65, 70, 75, 80)),
+        )
+    ):
+        start = L + offset * 271
+        left, right = start + 30, start + 239
+        bottom = top + 138
+        doc.text(start, top, label, SB, 10.3, INK)
+        doc.text(right, top, "mmHg", S, 8.6, SLATE, "right")
+
+        def xx(age, x0=left, x1=right):
+            return x0 + (x1 - x0) * (age - 20) / 59
+
+        def yy(value, scale=ticks, base=bottom):
+            return base - 112 * (value - scale[0]) / (scale[-1] - scale[0])
+
+        for tick in ticks:
+            doc.line(left, yy(tick), right, yy(tick), LIGHT)
+            doc.text(left - 8, yy(tick) + 3, tick, S, 8, SLATE, "right")
+        for age in (20, 30, 40, 50, 60, 70, 79):
+            doc.text(xx(age), bottom + 14, age, S, 8, SLATE, "center")
+        doc.text(
+            (left + right) / 2, bottom + 30, "Age at examination (years)", S, 8.3, SLATE, "center"
+        )
+        for sex, side in enumerate(SIDES, 1):
+            row = profiles[sex, metric]["reference"]
+            line = [(xx(j + row["start"]), yy(val)) for j, val in enumerate(row["values"])]
+            doc.path(line, SEX[side], 1.8, dash=[4, 2] if sex == 2 else None)
+            if metric == 8:
+                i = row["values"].index(max(row["values"]))
+                a, b = line[i]
+                doc.dot(a, b, 3.4, SEX[side], WHITE, 0.9)
+                doc.text(
+                    a,
+                    b - 8 if sex == 1 else b + 14,
+                    str(i + row["start"]),
+                    SB,
+                    8.25,
+                    SEX[side],
+                    "center",
+                )
+    return top + 186
 
 
 def budget_plot(doc, study, top):
-    left = L + 35
-    bottom = top + 127
-    span = R - left - 6
+    """Show the choice on training folds separately from the held-out comparison."""
     bound = max(len(study[s]["path"]["curve"]) for s in SIDES)
+    ticks = [1, *range(10, bound - 4, 10), bound]
+    for j, side in enumerate(SIDES):
+        record = study[side]
+        path = record["path"]
+        candidates = path["curve"]
+        audit = record["audit"]["budgets"]
+        selected = path["chosen_budget"]
+        start = L + j * 271
+        left, right = start + 33, start + 239
+        doc.text(start, top, side.title(), SB, 10.8, SEX[side])
+        doc.text(right, top, f"{selected} measurements selected", SB, 8.3, SEX[side], "right")
 
-    def x(b):
-        return left + (b - 1) * span / (bound - 1)
+        def x(b, lo=left, hi=right):
+            return lo + (b - 1) * (hi - lo) / (bound - 1)
 
-    def y(c):
-        return bottom - (c - 0.5) / 0.25 * (bottom - top)
+        def y(c):
+            return top + 168 - (c - 0.50) * 142 / 0.25
 
-    for v in [0.5, 0.55, 0.60, 0.65, 0.70, 0.75]:
-        yy = y(v)
-        doc.line(left, yy, x(bound), yy, LIGHT if v != 0.5 else SLATE)
-        doc.text(left - 10, yy + 2.5, f"{v:.2f}", S, 8.25, SLATE, "right")
-    for b in (1, 5, 10, 15, 20, 25, 30, 35, 40, 45):
-        doc.text(x(b), bottom + 14, b, S, 8.3, SLATE, "center")
-    for side in SIDES:
-        data = study[side]
-        rows = data["audit"]["budgets"]
-        path = [(x(v["budget"]), y(v["all"]["estimates"]["small"]["c"])) for v in rows]
-        col = SEX[side]
-        doc.path(path, col, 1.8)
-        k = data["path"]["chosen_budget"]
-        a, b = path[k - 1]
-        doc.line(a, b, a, bottom, col, 0.7, [2, 3])
-        doc.dot(a, b, 4.1, col, WHITE, 1.15)
-        doc.text(
-            a + 6, b + 12 if side == "women" else b - 8, f"{side.title()}  /  {k}", SB, 8.65, col
+        for tick in (0.50, 0.55, 0.60, 0.65, 0.70, 0.75):
+            doc.line(left, y(tick), right, y(tick), LIGHT if tick != 0.5 else SLATE)
+            doc.text(left - 7, y(tick) + 2.8, f"{tick:.2f}", S, 8, SLATE, "right")
+        for b in ticks:
+            doc.text(x(b), top + 182, b, S, 8.2, SLATE, "center")
+        target = 0.50 + 0.95 * (path["full_oof"] - 0.50)
+        doc.line(left, y(target), right, y(target), GOLD, 0.9, [2, 2])
+        doc.line(
+            x(selected),
+            y(0.50),
+            x(selected),
+            y(max(path["oof"], audit[selected - 1]["all"]["estimates"]["small"]["c"])),
+            SEX[side],
+            0.85,
+            [2, 2],
         )
-    doc.text(
-        (left + R) / 2, bottom + 31, "Budget in distinct measurements", S, 8.7, SLATE, "center"
-    )
-    return bottom + 50
+        for series, color, dash in (
+            ([(r["budget"], r["c"]) for r in candidates], SEX[side], None),
+            ([(r["budget"], r["all"]["estimates"]["small"]["c"]) for r in audit], SLATE, [4, 2]),
+        ):
+            if any(not 0.5 <= c <= 0.75 for _, c in series):
+                raise ValueError("Update the budget plot range")
+            doc.path(
+                [(x(b), y(c)) for b, c in series], color, 1.75 if not dash else 1.15, dash=dash
+            )
+        doc.dot(x(selected), y(path["oof"]), 3.7, SEX[side], WHITE, 1.1)
+        doc.text(
+            (left + right) / 2,
+            top + 199,
+            "Maximum number of measurements",
+            S,
+            8.25,
+            SLATE,
+            "center",
+        )
+    return top + 219
 
 
 def paired_plot(doc, study, top):
@@ -48,9 +116,9 @@ def paired_plot(doc, study, top):
     x1 = R - 144
 
     def x(v):
-        return x0 + (v + 0.03) / 0.065 * (x1 - x0)
+        return x0 + (v + 0.04) / 0.08 * (x1 - x0)
 
-    for v in [-0.03, -0.02, -0.01, 0, 0.01, 0.02, 0.03]:
+    for v in [-0.04, -0.02, 0, 0.02, 0.04]:
         doc.line(x(v), top - 5, x(v), top + 137, SLATE if not v else LIGHT, 0.9 if not v else 0.55)
         doc.text(x(v), top + 149, signed(v, 2) if v else "0", S, 7.2, SLATE, "center")
     y = top + 5
@@ -129,53 +197,3 @@ def curve_tile(doc, x, y, w, h, term, side, index, freq):
     for z, u, _ in [vals[0], vals[len(vals) // 2], vals[-1]]:
         doc.text(xx(z), y + h - 10, value(u, 3), S, 7.55, SLATE, "center")
     doc.line(x, y + h - 3, x + w, y + h - 3, LIGHT, 0.6)
-
-
-def profile(doc, study, x, y, w, k, side, profile):
-    term = next(t for t in study[side]["formula"]["terms"] if t["metric"] == k)
-    v = profile["reference"]
-    grid_age = list(range(v["start"], v["end"] + 1))
-    bands = v["bands"]
-    a, b = grid_age[0], grid_age[-1]
-    mn = min(v["values"] + [row[4] for row in bands])
-    mx = max(v["values"] + [row[4] for row in bands])
-    col = SEX[side]
-    doc.text(x, y, "AGE PROFILE", SB, 7.7, SLATE)
-    doc.text(x, y + 17, "Median albumin, g/dL", SB, 10.2)
-
-    def xx(u):
-        return x + 33 + (w - 45) * (u - a) / (b - a)
-
-    def yy(h):
-        return y + 34 + 82 * (mx - h) / (mx - mn)
-
-    for t in [mx, (mx + mn) * 0.5, mn]:
-        doc.line(xx(a), yy(t), xx(b), yy(t), LIGHT)
-        doc.text(x + 25, yy(t) + 2.5, f"{t:.2f}", S, 8, SLATE, "right")
-    for t in [20, 40, 60, b]:
-        if t >= a:
-            doc.text(xx(t), y + 131, t, S, 8, SLATE, "center")
-    doc.text(x + w / 2 + 12, y + 145, "Baseline age (years)", S, 8, SLATE, "center")
-    doc.path([(xx(t), yy(q)) for t, q in zip(grid_age, v["values"], strict=True)], col, 1.7)
-    for low, high, _, _, mid, _ in bands:
-        doc.dot(xx((low + high) / 2), yy(mid), 2.9, WHITE, col, 1.1)
-    x += w + 32
-    doc.text(x, y, "MORTALITY SCORE", SB, 7.7, SLATE)
-    doc.text(x, y + 17, "Fitted contribution of albumin", SB, 10.2)
-    low = max(3.0, term["support"][0])
-    high = min(5.6, term["support"][1])
-    vs = [(low + (high - low) * j / 160) for j in range(161)]
-    pts = [(v, contribution(term, v)) for v in vs]
-    a, b = low, high
-    mn = min(p[1] for p in pts)
-    mx = max(p[1] for p in pts)
-    for t in [0, 0.15, 0.30]:
-        if t >= mn and t <= mx + 0.01:
-            doc.line(xx(a), yy(t), xx(b), yy(t), LIGHT)
-            doc.text(x + 25, yy(t) + 2.5, f"{t:.2f}", S, 8, SLATE, "right")
-    doc.path([(xx(t), yy(v)) for t, v in pts], GOLD, 1.7)
-    for z, v in zip(term["knots"], term["heights"], strict=True):
-        doc.dot(xx(to_raw(term, z)), yy(v), 2.6, GOLD, WHITE, 0.5)
-    for t in [3, 3.5, 4, 4.5, 5, 5.5]:
-        doc.text(xx(t), y + 131, f"{t:g}", S, 8, SLATE, "center")
-    doc.text(x + w / 2 + 12, y + 145, "Albumin (g/dL)", S, 8, SLATE, "center")

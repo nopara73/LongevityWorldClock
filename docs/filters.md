@@ -1,33 +1,25 @@
-# Define the measurement before testing it
+# What counts as one measurement?
 
-Run `python -m lwc.catalogue` to replay the archived choices. Stable keys let a reader challenge one decision and trace its consequences.
+A person squeezes a dynamometer three times with each hand. Their best attempts are 40 kgf on the left and 50 on the right. Their [best grip](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-21.11#test/53) is 50. Their [combined grip](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-21.11#test/7074) is 90. Same six attempts, different answers. We kept both.
 
-| Round | Question | Remaining |
-|---|---|---:|
-| Start | Candidate inventory | 8,900 |
-| 1 | Is the measurement numerical, distinct and independent of personal ratings? | 6,855 |
-| 2 | Does a selected recommendation source recognize it or the construct it measures? | 1,281 |
-| 3 | Can we calculate it without chronological age? | 1,208 |
-| 4 | Does it measure a physiological state or capacity? | 1,056 |
+If two calculations on the same observations always agree after unit conversion, we count them once. We also counted [CRP and hs-CRP](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-21.11#test/1125) as one concentration measured by assays of different sensitivity. That was a decision about the quantity being measured. The assays can disagree near their detection limits.
 
-## 1 · Measurement identity
+We needed objective readings. Asking people to rate their health from 1 to 10 still asks for an opinion. We dropped scores that depend on such ratings, even when some ingredients came from a lab.
 
-The historical [quantitative list](../evidence/quantification.jsonl) has 7,654 entries derived from 7,593 inventory rows. The other 1,307 have no retained quantitative mapping in the archived list. The [recovered audit](../provenance/README.md) accounts for all 1,307 and documents mistakes, including combined grip strength. Among the 7,654 entries, 686 are aliases and 101 require ratings. A [further review](../evidence/adjudication.jsonl) removed 12 instruments that depend on a judgement, including ratings inside composite scores.
+**Round 1** took [9,021 individual entries](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-21.11#inventory/individual) to 7,776 proposed readings and then to **[6,977 distinct objective measurements](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-21.11#r1/kept)**.
 
-Measurements calculated from the same observations that must always agree after unit conversion share one identity. Separate blood pressure readings and their average need not agree. They can enter the inventory separately. A later [joint modelling step](model.md) removes redundant representations. Self-rating one's health and timing a standardized test have different evidential status even if both yield numbers. A numerical recall of an event or duration can still be inaccurate.
+[No numerical output](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-21.11#r1/unmapped) · [Splits](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-21.11#r1/split) · [Replacements](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-21.11#r1/different) · [Merges](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-21.11#r1/merged) · [Ratings](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-21.11#r1/ratings) · [Mixed scores](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-21.11#r1/lost)
 
-## 2 · Recognition
+Which of those could be a target? We wanted someone to have identified a reason to measure it. We also wanted the result to reflect the person’s condition. An age-based kidney estimate can change on a birthday with the blood sample held fixed. A step count records how much someone walked, which tells us little about how far they could walk.
 
-The [85 sources](../evidence/documents.jsonl) include formal guidelines, recommendations and selected public longevity protocols. They do not have equal authority. The [matching record](../evidence/recognition.jsonl) links the metric to the named construct. A proxy can qualify even if the document gives only the target construct. This is a relevance filter. It does not imply endorsement of the proxy or agreement on an optimal value.
+| Round | Keep it if… | Kept | Removed |
+|---|---|---:|---:|
+| 2 | [A chosen source recognizes the test or what it measures](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-21.11#r2) | [1,364](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-21.11#r2/kept) | [5,613](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-21.11#r2/lost) |
+| 3 | [It can be calculated without a birthday](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-21.11#r3) | [1,291](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-21.11#r3/kept) | [73](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-21.11#r3/lost) |
+| 4 | [It measures a state or capacity](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-21.11#r4) | [1,137](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-21.11#r4/kept) | [154](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-21.11#r4/lost) |
 
-## 3 · No birthday
+Our [85 sources](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-21.11#sources) include professional guidance and popular protocols. We accepted a test of the same ability, so a timed run could qualify through aerobic fitness. That judgment widened the search. We still had to check whether anyone had studied the specific test.
 
-The [age audit](../evidence/age_exclusions.jsonl) removes equations, norms and test targets that require age. Raw measurements and independently specified age-free alternatives remain eligible. Sex is used to define separate models. Measured height is allowed as an ingredient.
+[See the kidney estimate](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-21.11#test/116) · [See daily steps](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-21.11#test/67) · [Detailed rules](criteria.md)
 
-## 4 · State or behavior
-
-The [behavior audit](../evidence/behavior_exclusions.jsonl) removes intake, activity prescriptions, adherence and similar scores. An individual's capacity on a standardized test can remain. Ambiguity remains for sleep measurements. Wrist-estimated sleep timing consistency is treated as an observed state, whereas an intended bedtime is a behavior.
-
-The judgments in these four rounds are historical research inputs with the listed corrections. The release does not claim a new systematic review or independent double coding.
-
-[Next, decide what is feasible](access.md)
+[Next → Can someone get the exact reading?](access.md)

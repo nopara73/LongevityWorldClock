@@ -77,7 +77,7 @@ def raw_iii(*, include_young=False):
         WCPSI LMPPCNT LMP MOP GRPDIF MOPDIF EOP BOP RCPSI HGP HTP MVPSI MCPSI MHP RWP
         PLPSI PVPSI DWP FEP TIP PXP FRP FOPSI VBP TCP TGP LCP HDP AAP ABP FBP CRP
         NAPSI SKPSI CLPSI C3PSI SCP PSP UAP SGP BUP TBP CEP TRP ASPSI ATPSI GGPSI LDPSI
-        APPSI TPP AMP GHP G1P I1P URP UBP FHPSI LHPSI
+        APPSI TPP AMP GHP G1P I1P C1PSI URP UBP FHPSI LHPSI
     """,
     )
     exam = fixed(
@@ -88,7 +88,6 @@ def raw_iii(*, include_young=False):
         PEP12A1 SPPPEAK SPPFEV1 SPPFEV6 SPPFVC SPPRELIA SPPMMEF CNPMENRT
         CNPCORR1 CNPCORR2 CNPCORR3 CNPCORR4
     """,
-        patterns=(r"DEP[UL][MB](?:LA|PC)\d+",),
     )
     for other in (
         exam,
@@ -169,9 +168,7 @@ def continuous(wave):
                 and not col.endswith(("YR", "2Y", "4Y"))
             ):
                 continue
-            if not pd.api.types.is_numeric_dtype(t[col]) and not (
-                col in ("SPXNQFV1", "SPXNQFVC") or re.fullmatch(r"OHX\d\dCSC", col)
-            ):
+            if not pd.api.types.is_numeric_dtype(t[col]) and col not in ("SPXNQFV1", "SPXNQFVC"):
                 continue
             # Give each subsample weight a source, e.g. THYROD_WTSA2YR.
             if col.startswith("WT") or col in seen:
