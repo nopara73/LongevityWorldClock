@@ -37,6 +37,24 @@ def verify():
         raise ValueError("Inputs or formula changed. Rerun development and check its consequences.")
 
 
+def reference_hashes():
+    """Seal the later reference without modifying the original development lock."""
+    names = (
+        "lock.json",
+        "formula-primary-men.json",
+        "formula-primary-women.json",
+        "years-men.json",
+        "years-women.json",
+        "reference.json",
+    )
+    return {name: sha256(RESULTS / name) for name in names}
+
+
+def verify_reference():
+    if read_json(RESULTS / "years-lock.json") != reference_hashes():
+        raise ValueError("Reference or equation changed. Reproduce the age analysis.")
+
+
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument(

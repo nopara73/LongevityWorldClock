@@ -1,4 +1,4 @@
-"""Evaluate a published relative mortality score using only the standard library.
+"""Evaluate the primary clock or a comparison score using only the standard library.
 
 Run python -m lwc.score --sex men --fields to see the exact input units.
 """
@@ -10,6 +10,7 @@ import math
 from pathlib import Path
 
 from .inputs import FIELDS, bill, compute
+from .years import scale_for
 
 BASE = Path(__file__).resolve().parent.parent / "results"
 
@@ -79,6 +80,11 @@ def score(sex, values, family="primary"):
     return evaluate(formula(sex, family), values)["score"]
 
 
+def biological_age(sex, values):
+    """Return unrounded reference years for a complete primary panel."""
+    return scale_for(sex)(score(sex, values))
+
+
 def parse_values(pairs):
     out = {}
     for k, v in pairs:
@@ -105,6 +111,8 @@ def main():
     try:
         raw = json.loads(args.input.read_text(encoding="utf-8-sig"), object_pairs_hook=parse_values)
         result = evaluate(model, raw)
+        if args.family == "primary":
+            result["biological_age_years"] = scale_for(args.sex)(result["score"])
     except (OSError, ValueError, OverflowError, ZeroDivisionError) as error:
         parser.error(str(error))
     print(json.dumps(result, indent=2, allow_nan=False))

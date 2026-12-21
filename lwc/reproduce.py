@@ -45,7 +45,7 @@ def review(path):
             raise ValueError("Missing " + file.name)
         same = sha256(file) == sha256(target)
         problem = None
-        if not same and file.name != "lock.json":
+        if not same and file.name not in {"lock.json", "years-lock.json"}:
             problem = difference(read_json(file), read_json(target))
         out[file.name] = dict(exact=same, issue=problem)
     if {i.name for i in replica.glob("*.json")} != set(out):
@@ -103,6 +103,7 @@ def run(offline=False, workers=2, exact=False):
         "audit",
         "supplement",
         "grip",
+        "reference",
     ):
         args = [sys.executable, "-u", "-m", "lwc." + step]
         if step in ("age", "train", "controls"):

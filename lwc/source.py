@@ -68,7 +68,7 @@ def mortality(wave):
     return d
 
 
-def raw_iii():
+def raw_iii(*, include_young=False):
     lab = fixed(
         "III_lab",
         """
@@ -96,7 +96,10 @@ def raw_iii():
         fixed("nh3ecg", "HSAGEIR HSSEX ECPQRS ECPQT ECPRATE"),
     ):
         # Some children in the examination file have no laboratory record.
-        other = other.loc[other.HSAGEIR.ge(20)]
+        keep = other.HSAGEIR.ge(20)
+        if include_young:
+            keep |= other.HSAGEIR.between(18, 19) & other.index.isin(lab.index)
+        other = other.loc[keep]
         cols = ["HSAGEIR", "HSSEX"]
         if not other.index.isin(lab.index).all() or not np.array_equal(
             lab.loc[other.index, cols].values, other[cols].values, equal_nan=True
@@ -179,11 +182,9 @@ def continuous(wave):
     return pd.concat(tables, axis=1, verify_integrity=True)
 
 
-def harmonized_raw(wave, refresh=False):
-    path = CACHE / (wave + ".parquet")
-    if path.exists() and not refresh:
-        return pd.read_parquet(path)
-    frame = raw_iii() if wave == "III" else continuous(wave)
+def linked_wave(wave, minimum, maximum):
+    """Read an interview-age window without writing to the model's 20–79 cache."""
+    frame = raw_iii(include_young=minimum < 20) if wave == "III" else continuous(wave)
     end = mortality(wave)
     if not frame.index.isin(end.index).all() or (wave != "III" and len(frame) != len(end)):
         raise ValueError(f"Mortality and survey denominators differ in {wave}")
@@ -200,9 +201,17 @@ def harmonized_raw(wave, refresh=False):
         ]
     frame[["age", "sex", "stratum", "psu", "weight"]] = frame[keys]
     frame["wave"] = wave
-    frame = frame.loc[frame.age.between(20, 79) & frame.weight.gt(0)].copy()
+    frame = frame.loc[frame.age.between(minimum, maximum) & frame.weight.gt(0)].copy()
     if frame[["stratum", "psu", "age", "sex"]].isna().any().any():
         raise ValueError(f"Incomplete design fields in {wave}")
+    return frame
+
+
+def harmonized_raw(wave, refresh=False):
+    path = CACHE / (wave + ".parquet")
+    if path.exists() and not refresh:
+        return pd.read_parquet(path)
+    frame = linked_wave(wave, 20, 79)
     CACHE.mkdir(parents=True, exist_ok=True)
     frame.to_parquet(path)
     return frame

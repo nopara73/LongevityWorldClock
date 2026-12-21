@@ -90,6 +90,8 @@ def test_readme_contract(study):
         assert eq.startswith("```math\n") and eq.endswith("\n```")
         assert eq.count(text.letter(side) + "_{") == len(f["terms"])
         assert "age" not in eq.lower()
+        assert r"18 + \int_{18}^{\infty}" in eq
+        assert rf"F_{{\mathrm{{{side}}},a}}" in eq
     assert blocks[-2] == "## Steps to reproduce"
     steps = blocks[-1].splitlines()
     assert 1 <= len(steps) <= 8
@@ -147,6 +149,7 @@ def test_pdf_reconstruct_from_printed_values(artifacts, study):
             total += printed(compute(t["metric"], d["example"], d["sex"]))
             assert max(abs(printed(x) - y) for _, x, y in grid(t, 201, margin=100)) < 0.00004
         assert total == pytest.approx(d["demo"]["score"], abs=0.00005)
+        assert d["scale"](total) == pytest.approx(d["demo"]["years"], abs=0.01)
 
 
 def test_public_html_against_python(artifacts, study):
@@ -166,14 +169,30 @@ def test_public_html_against_python(artifacts, study):
         + r"""
     const input=JSON.parse(require("fs").readFileSync(0,"utf8"));
     const out=input.cases.map(([sex,row]) => evaluate(input.model[sex],row));
-    process.stdout.write(JSON.stringify(out));
+    const ages=input.probes.map(([sex,s]) => referenceYears(input.model[sex].scale,s));
+    for (const [sex,row] of input.cases.slice(0,1)) {
+        for (const name of ["age","dob","birth_year"]) {
+            let rejected=false;
+            try { evaluate(input.model[sex],{...row,[name]:25}); }
+            catch(e) { rejected=e.message==="Unrecognized field"; }
+            if(!rejected) throw new Error("Unexpected age input accepted");
+        }
+    }
+    process.stdout.write(JSON.stringify({out, ages}));
     """
     )
     rng = random.Random(4501)
     cases = []
     expected = []
+    probes = []
     for side in SIDES:
         d = study[side]
+        scale = d["scale"]
+        probes.extend(
+            (side, (scale.first_tick + i) / scale.ticks_per_score)
+            for i in range(-1, len(scale.years) + 1)
+        )
+        probes.extend((side, v) for v in (-100, -0.22, 0.85, 1.0, 1.2, 2.5, 10))
         example = d["example"]
         profiles = [example, {}, *[{**example, k: 0} for k in example]]
         for _ in range(150):
@@ -194,17 +213,22 @@ def test_public_html_against_python(artifacts, study):
                 expected.append(None)
     answer = subprocess.run(
         [node, "-e", script],
-        input=json.dumps(dict(model=data, cases=cases)),
+        input=json.dumps(dict(model=data, cases=cases, probes=probes)),
         text=True,
         encoding="utf8",
         check=True,
         capture_output=True,
     )
-    for x, y in zip(json.loads(answer.stdout), expected, strict=True):
+    result = json.loads(answer.stdout)
+    for value, (side, s) in zip(result["ages"], probes, strict=True):
+        assert value == pytest.approx(study[side]["scale"](s), abs=2e-12)
+    for x, y, (side, _) in zip(result["out"], expected, cases, strict=True):
         if y is None:
             assert x["score"] is None
+            assert x["years"] is None
         else:
             assert x["score"] == pytest.approx(y["score"], abs=2e-13)
+            assert x["years"] == pytest.approx(study[side]["scale"](y["score"]), abs=1e-10)
             np.testing.assert_allclose(
                 [t["effect"] for t in x["terms"]],
                 list(y["contributions"].values()),
@@ -216,6 +240,27 @@ def test_public_html_against_python(artifacts, study):
 def test_sums(artifacts):
     rows = (artifacts / build.CHECKSUMS).read_text(encoding="utf-8").splitlines()
     assert rows == [f"{sha256(artifacts / p)}  {p}" for p in (metadata.PDF, metadata.TOOL)]
+
+
+def test_reference_pages(artifacts, study):
+    pdf = PdfReader(artifacts / metadata.PDF)
+    scale, checks = [" ".join(p.extract_text().split()) for p in pdf.pages[-4:-2]]
+    assert "How a score becomes years" in scale
+    assert "80–89" in checks and "18–19" in checks
+    for side in SIDES:
+        d = study[side]
+        ref = d["reference"]
+        assert f"{ref['n']:,}" in checks
+        for age in (18, 20):
+            assert f"At {age} {ref['annual'][age - 18]['median']:.1f}" in scale
+        for score in (-0.22, 0.85, 1.0, 1.2, 1.5):
+            assert f"{d['scale'](score):.1f}" in scale
+        for bound in ("young", "older"):
+            result = ref["checks"][bound]["survival"]
+            for key in ("n", "deaths", "pairs"):
+                assert f"{result[key]:,}" in checks
+            for key in ("c", "lo", "hi"):
+                assert f"{result['estimates']['years'][key]:.3f}" in checks
 
 
 def test_abstract_and_freeze_agree(artifacts, study):

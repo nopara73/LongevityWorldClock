@@ -19,6 +19,7 @@ from .layout import (
     wrap,
 )
 from .metadata import APP, BASE, PDF, TOOL, download
+from .reference import boundary_checks, reference_years
 from .study import SIDES, dataset, fixed, interval, signed, term_name
 
 
@@ -56,9 +57,9 @@ def front(doc, s):
     y = doc.para(
         y + 5,
         "No man had every selected reading. Among the 764 women with complete panels in the "
-        "internal holdout, concordance was 0.630 (95% confidence interval 0.517 to 0.730). These "
-        "are experimental rankings. Their interpretation in years and their value for guiding "
-        "interventions remain open.",
+        "internal holdout, concordance was 0.630 (95% confidence interval 0.517 to 0.730). "
+        "An experimental age scale starts at 18 and projects beyond 79. Its year labels and "
+        "use for guiding interventions remain unvalidated.",
     )
     y = doc.kicker(y + 16, "Figure 1   /   Internal holdout concordance by measurement budget")
     y = budget_plot(doc, s, y + 4)
@@ -94,11 +95,11 @@ def cohort(doc, s):
     y = doc.heading(y + 12, "Sampling and outcome")
     y = doc.para(
         y,
-        "We used NHANES III (1988–94) and ten two-year NHANES surveys (1999–2018), ages "
+        "The mortality fit used NHANES III (1988–94) and ten two-year NHANES surveys (1999–2018), ages "
         "20–79, with positive examination weights [3,4]. The outcome was death from any cause, with "
         "months from examination to death or administrative censoring through 2019. Public linkage "
         "preserves vital status but substitutes some follow-up times to protect confidentiality [5]. "
-        "Within each survey we checked participant keys before joining outcomes.",
+        "We checked participant keys before linking outcomes. Pages 16–17 add ages 18–19 and 80–89.",
     )
     y = doc.kicker(y + 13, "Table 1   /   Participants in the joint prediction study")
     rows = []
@@ -917,9 +918,9 @@ def discussion(doc, s):
     y = doc.para(
         y + 4,
         "Multiplying every score by ten would leave every ordering unchanged. Concordance "
-        "cannot attach a year to the score. An age scale needs a declared reference and evidence "
-        "supporting its meaning. This release provides no clinical prediction of remaining lifespan, "
-        "individual treatment effect or age in years.",
+        "cannot attach a year to the score. After the mortality audit we defined an experimental "
+        "scale in reference years (pp. 16–17). Its meaning depends on the population and the "
+        "projected trend. It cannot establish remaining lifespan or an individual treatment effect.",
     )
     y = doc.kicker(y + 11, "Transparency")
     y = doc.note(
@@ -1008,6 +1009,11 @@ SOURCES = [
     (
         "National Center for Health Statistics. NHANES variance estimation, survey design and subgroups.",
         "https://wwwn.cdc.gov/nchs/nhanes/tutorials/varianceestimation.aspx",
+    ),
+    (
+        "Rao JNK, Wu CFJ, Yue K. Some recent work on resampling methods for complex surveys. "
+        "Survey Methodology, 1992.",
+        "https://www150.statcan.gc.ca/n1/en/pub/12-001-x/1992002/article/14486-eng.pdf",
     ),
 ]
 
@@ -1289,7 +1295,7 @@ def parameters(doc, s, side):
     doc.text(
         R,
         y + 8,
-        "Synthetic example   S = " + signed(d["demo"]["score"], 7),
+        f"Example   S = {signed(d['demo']['score'], 7)}    →    {d['demo']['years']:.1f} years",
         S,
         8.6,
         SLATE,
@@ -1322,6 +1328,8 @@ PAGES = [
     discussion,
     references,
     inventory_audit,
+    reference_years,
+    boundary_checks,
     parameters_men,
     parameters_women,
 ]

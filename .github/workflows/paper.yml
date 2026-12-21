@@ -89,7 +89,7 @@ jobs:
           cat > "$RUNNER_TEMP/notes.md" <<EOF
           [Download the paper](https://github.com/$GITHUB_REPOSITORY/releases/download/$version/Longevity-World-Clock.pdf) · [Offline curve explorer](https://github.com/$GITHUB_REPOSITORY/releases/download/$version/Longevity-World-Clock.html) · [Equations and materials](https://github.com/$GITHUB_REPOSITORY/tree/$version)
 
-          Experimental sex-specific mortality rankings. Complete measurements are required for scoring. The men's panel has no fully observed validation cases. Calibration to age in years remains open.
+          The clock now reports [reference years](https://github.com/$GITHUB_REPOSITORY/blob/$version/docs/years.md) alongside the original mortality score. The scale starts at 18 and projects beyond 79. Complete measurements are required. No man in the study had all 15 readings. The scale is experimental and does not predict lifespan.
 
           Source revision $GITHUB_SHA. SHA256SUMS covers both downloads.
           EOF

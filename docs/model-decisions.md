@@ -13,3 +13,7 @@ We will fit a second version on a dataset with every selected input observed. It
 ## Design limits
 
 The primary analysis uses each survey's common examination population and all 33 or 35 eligible predictors of its sex to estimate absent tests. An individual completing the public equation uses no estimates and no auxiliary measurements. Report the reconstructed comparison, the directly observed overlap and the restricted family separately. Pre-2015 tuning uses five deterministic participant folds. Choose regularization by the full-model pair-weighted validation C-index and use the first raw input budget attaining the 95% target. Freeze all coefficients and choices before the audit and later surveys are evaluated. The holdouts must not select a better-looking panel.
+
+## Reference years after the mortality audit
+
+The first release fixed the equations and their evaluations at ages 20–79. We later chose an [equal weight for every year from 18 onward](years.md) after examining how scores vary with age. A nearly flat median at young ages makes direct inversion unstable. Giving each age its own vote uses the distribution of scores at that age. The decision to continue the trend beyond 79 came before checking participants in their 80s. The fitting window, shift model and age floor are design choices. Record the reference separately and leave the original scores, splits, coefficients and results intact. Reusing participants for this descriptive reference cannot independently validate the scale.

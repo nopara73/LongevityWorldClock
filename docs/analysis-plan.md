@@ -1,6 +1,6 @@
 # Design decisions
 
-The output is a relative mortality ranking. A higher score predicts earlier death within a comparable pair. The meaning of a year on a future age scale remains open.
+The planned output was a relative mortality ranking. A higher score predicts earlier death within a comparable pair. The meaning of a year was left open at the time of this plan. The subsequent [reference scale](years.md) was defined after the mortality audit.
 
 This is an internal redevelopment on previously explored US surveys. These decisions were written during development, before fitting the new screening and prediction models. The historic workbook, individual biomarker hypotheses and some design choices were informed by earlier analyses of these surveys. This document is neither a prospective registration nor a claim of independent replication.
 

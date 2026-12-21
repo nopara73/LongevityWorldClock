@@ -4,6 +4,7 @@ import math
 
 from lwc.inputs import FIELDS, compute
 from lwc.score import contribution
+from lwc.years import FLOOR
 
 from .metadata import FULL, PDF, TOOL, download
 from .study import LABELS, SIDES, fixed, interval, signed, value
@@ -16,7 +17,7 @@ STEPS = [
     ("Test mortality rankings within age groups", "screen"),
     ("Group related tests and fit sparse curves", "model"),
     ("Reproduce the held-out comparisons", "reproduce"),
-    ("Translate scores into years · open question", "years"),
+    ("Translate mortality scores into reference years", "years"),
 ]
 WHY = (
     "People of the same age face different mortality risks, and we want to know "
@@ -37,6 +38,11 @@ def equation(side, form):
     for i in range(0, len(pieces), 3):
         start = rf"S_{{\mathrm{{{side}}}}} = &\; " if i == 0 else r"&+ "
         rows.append(start + " + ".join(pieces[i : i + 3]))
+    sex = rf"\mathrm{{{side}}}"
+    rows.append(
+        rf"\mathrm{{LWC}}_{{{sex}}} = &\; {FLOOR} + \int_{{{FLOOR}}}^{{\infty}} "
+        rf"F_{{{sex},a}}\!\left(S_{{{sex}}}\right)\,\mathrm{{d}}a"
+    )
     body = (" " + r"\\" + "\n").join(rows)
     return "```math\n" + r"\begin{aligned}" + "\n" + body + "\n" + r"\end{aligned}" + "\n```"
 
@@ -79,16 +85,19 @@ def spec(info, study, side):
         f"# {side.title()} · {len(f['fields'])} inputs, {len(f['terms'])} curves",
         f"{intro} Across the whole internal holdout, estimating missing tests from auxiliary data "
         f"gave a C-index of **{interval(test['all']['estimates']['small'])}**.",
-        "A larger score predicts earlier death in a comparable pair. The scale has no units. "
-        "Compare people only within the same equation. No age in years, probability or "
-        "treatment target has been established.",
+        "A larger unitless score $S$ predicts earlier death in a comparable pair. "
+        "The clock expresses its rank in [reference years](years.md). "
+        "At each age $a$, $F$ gives the fraction with lower scores. "
+        "Each age has equal weight, with an upward projection from 80 onward.",
         equation(side, f),
         f"[Download the offline curve explorer]({download(info, TOOL)}) · "
         f"[Full-precision functions](../results/formula-primary-{side}.json) · "
+        f"[Years table](../results/years-{side}.json) · "
         "[Measurement protocols](measurements.md)",
         "## Worked example",
         f"Use Python 3.12 at the repository root. This fictional profile scores "
-        f"**{signed(d['demo']['score'], 7)}**. Supply every field in the listed units. "
+        f"**{signed(d['demo']['score'], 7)}** and reads **{d['demo']['years']:.1f} reference years**. "
+        "Supply every field in the listed units. "
         "The scorer refuses unknown keys and unsupported term values.",
         f"```sh\npython -m lwc.score --sex {side} --fields\n"
         f"python -m lwc.score --sex {side} --input examples/{side}.json\n```",
@@ -164,7 +173,8 @@ def spec(info, study, side):
             f"{len(d['common']['panels']['small']['fields'])} readings. "
             f"The score could be evaluated in {test['common_small']['n']:,} internal "
             f"holdout participants, with C = {interval(test['common_small']['estimates']['small'])}. "
-            "These participants differ from those in the full comparison.",
+            "These participants differ from those in the full comparison. "
+            "Only the primary equation has a reference in years.",
             f"```sh\npython -m lwc.score --sex {side} --family common --input examples/common-{side}.json\n```",
             "[How training works](model.md) · [All comparisons](performance.md) · [Return to the README](../README.md)",
         ]

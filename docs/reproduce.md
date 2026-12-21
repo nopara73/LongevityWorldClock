@@ -2,14 +2,14 @@
 
 ## Run the equations
 
-Use Python 3.12 from the repository root. These two synthetic examples use the standard library only. The score has no unit and no calibration in years.
+Use Python 3.12 from the repository root. These two synthetic examples use the standard library only. The primary equations return both a unitless mortality score and [experimental reference years](years.md). They require every listed measurement and reject extra inputs, including age.
 
 ```sh
 python -m lwc.score --sex men --input examples/men.json
 python -m lwc.score --sex women --input examples/women.json
 ```
 
-Inspect the [men’s](men.md) or [women’s](women.md) curves, [protocols](measurements.md) and [results at each measurement budget](performance.md). The optional `--family common` accepts `examples/common-men.json` or `examples/common-women.json`. Formula versions are pinned by the release tag.
+Inspect the [men’s](men.md) or [women’s](women.md) curves, [protocols](measurements.md) and [results at each measurement budget](performance.md). The optional `--family common` accepts `examples/common-men.json` or `examples/common-women.json` and returns a rank only. Formula versions are pinned by the release tag.
 
 ## Rebuild from the public sources
 
@@ -44,6 +44,7 @@ The runner sets each numerical thread pool to one and executes the following mod
 | `lwc.audit` | Internal and later-period comparisons |
 | `lwc.supplement` | Independent pair enumeration and supplementary checks |
 | `lwc.grip` | Post-lock protocol comparison on identical measured people |
+| `lwc.reference` | Reference distributions from age 18, projected years, checks at both ends and a separate reference lock |
 
 Standalone modules write into the checkout that runs them. Use the isolated runner for reproduction. The [recorded decisions](analysis-plan.md) and [design changes](model-decisions.md) belong to the training process. The runner replays the judgments in the evidence files. It cannot recreate the original human search or turn an existing survey into a new validation cohort.
 
@@ -66,4 +67,4 @@ ruff check lwc paper tests
 python -m paper.build
 ```
 
-The [publication guide](publication.md) explains how the version, byline, PDF, equations and curve explorer are produced. [Age in years remains an open question](years.md).
+The [publication guide](publication.md) explains how the version, byline, PDF, equations and curve explorer are produced. The [reference analysis](../results/reference.json) contains all annual medians, sensitivity checks and uncertainty intervals. Each table in [men's](../results/years-men.json) and [women's](../results/years-women.json) reference years is bound to its own equation in the [reference lock](../results/years-lock.json).

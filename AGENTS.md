@@ -8,7 +8,7 @@ The README is generated. Edit [the generator](paper/text.py) and verify its outp
 2. The next paragraph must read `Status: Seeking Feedback · Download Paper (PDF, v2026-12-20.3)`, replacing the example version with the current UTC CalVer. Link the entire download phrase to that release's PDF.
 3. Give exactly one sentence explaining why the project exists. Put methods and implementation elsewhere.
 4. Show the men's and women's formulas, in that order, generated from the exact scoring files as GitHub display math. Link each to its units, fitted curves and coefficients. Surface how many holdout participants had all inputs. Never omit a term to make the display shorter.
-5. End with `## Steps to reproduce` and a single numbered list. Use progressive disclosure. Keep the whole list on one short screen, at most eight one-line steps of at most ten words each. Link each step to a detailed Markdown page. Start with the inventory, cover every filter and the sparse nonlinear analysis, then finish with interpretation in years. Mark that final step open until a definition is agreed.
+5. End with `## Steps to reproduce` and a single numbered list. Use progressive disclosure. Keep the whole list on one short screen, at most eight one-line steps of at most ten words each. Link each step to a detailed Markdown page. Start with the inventory, cover every filter and the sparse nonlinear analysis, then finish with interpretation in years.
 
 No badges, introductory boilerplate, hand-edited equations, installation section or changelog in the README. Keep instructions in linked pages.
 
@@ -18,6 +18,6 @@ No badges, introductory boilerplate, hand-edited equations, installation section
 - A public score requires every listed input. Count every distinct underlying measurement once, including composite ingredients. State uncertainty and measured overlap next to estimates that use reconstructed values.
 - Preserve development, internal holdout and later waves. A change prompted by a holdout result is further research. Disclose the change, preserve the original result and obtain an independent evaluation before claiming confirmation.
 - Keep the evidence ledger, raw-source hashes and model lock complete. No person-level data, local paths or credentials in version control. Use synthetic examples.
-- A rank is unitless. Do not label it as age, event probability, years gained or a treatment recommendation. No age conversion has been authorized.
+- A mortality rank is unitless. Keep it distinct from the agreed [reference years](docs/years.md). The scale starts at 18 and projects from 80 upward without a cap. Show the projection and its uncertainty. Neither quantity gives event probability, lifespan, years gained or a treatment recommendation.
 - Run `python -m pytest` and `ruff check lwc paper tests` before releasing. Changes to study inputs or numerical methods require a fresh [reproduction](docs/reproduce.md). Review all PDF pages after layout changes.
 - The [release workflow](.github/workflows/paper.yml) owns versions and author attribution. Use contributor data from GitHub, including new contributions to master. Do not set a personal byline manually.

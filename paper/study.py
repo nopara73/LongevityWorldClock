@@ -5,6 +5,7 @@ from statistics import median
 
 from lwc.files import RESULTS, ROOT, read_json
 from lwc.score import contribution, evaluate, formula
+from lwc.years import scale_for
 
 SIDES = ("men", "women")
 # Short labels keep the mathematical display narrow on a printed page.
@@ -117,6 +118,7 @@ class Study:
         self.phases = dataset("phases")
         self.supplement = dataset("supplement")
         self.tuning = dataset("tuning")
+        self.reference = dataset("reference")
         self.phase = {(i["sex"], i["metric"]): i for i in self.phases["rows"]}
         self.single = {(i["sex"], i["metric"]): i for i in self.screening["tests"]}
         self.names = {i["metric"]: i["name"] for i in dataset("availability")}
@@ -129,6 +131,9 @@ class Study:
             if [i["metric"] for i in f["terms"]] != path["panels"]["small"]["ids"]:
                 raise ValueError("Coefficient file does not correspond to selected terms")
             a = checks["audit"]
+            scale = scale_for(side)
+            demo = evaluate(f, examples)
+            demo["years"] = scale(demo["score"])
             tune = next(
                 r for r in self.tuning["results"] if r["sex"] == sex and r["family"] == "primary"
             )
@@ -141,7 +146,9 @@ class Study:
                 common=dataset("path-common-" + side),
                 formula=f,
                 example=examples,
-                demo=evaluate(f, examples),
+                demo=demo,
+                scale=scale,
+                reference=self.reference[side],
                 factors=dataset("factors-" + side),
                 params=tune["smooth"]["setting"],
                 hidden=hidden_summary(side),

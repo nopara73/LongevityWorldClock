@@ -586,7 +586,7 @@ def design_weight(d, wave, k):
     return d.weight
 
 
-def measure(d, eligible):
+def measure(d, eligible, *, ages=(20, 79)):
     wave = d.wave.iloc[0]
     data = {}
     empty = pd.Series(np.nan, index=d.index)
@@ -630,7 +630,7 @@ def measure(d, eligible):
     frame["interview_age"] = d.age
     for key in ("MXPAXTMR", "RIDAGEEX"):
         if key in d:
-            frame["age"] = (d[key] // 12).where(d[key].between(240, 1100), d.age)
+            frame["age"] = (d[key] // 12).where(d[key].between(12 * ages[0], 1100), d.age)
     frame["group"] = wave + "-" + frame.stratum.astype(int).astype(str)
     frame["uid"] = wave + "-" + frame.index.astype(int).astype(str)
     if wave == "III":
@@ -654,7 +654,7 @@ def measure(d, eligible):
         any1 = (d.SPPFEV1 < 8888) if wave == "III" else d.SPXNFEV1.notna()
         audit["fev1_available"] = int(any1.sum())
         audit["fev1_removed"] = int((any1 & get(81).isna()).sum())
-    adult = frame.age.between(20, 79)
+    adult = frame.age.between(*ages)
     return frame[adult], x[adult], w[adult], audit
 
 

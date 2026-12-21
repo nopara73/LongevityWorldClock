@@ -152,6 +152,7 @@ def main():
     )
     args = parser.parse_args()
     lock.verify()
+    lock.verify_reference()
     info = identify(args.release, args.preview)
     study = Study()
     files = pages(info, study)

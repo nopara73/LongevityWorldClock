@@ -43,10 +43,21 @@ function evaluateTerm(t, readings) {
   const z = onScale(t, v);
   return {value: v, z: z, effect: atZ(t, z)};
 }
+// Identical to lwc.years.Scale. Only the score is extended, never an assay.
+function referenceYears(scale, score) {
+  if (!Number.isFinite(score)) throw new Error("A finite score is required");
+  const {first_tick: first, ticks_per_score: resolution, years, slope} = scale;
+  const last = years.length - 1, end = (first + last) / resolution;
+  if (score >= end) return years[last] + (score - end) / slope;
+  if (score <= first / resolution) return years[0];
+  const u = score * resolution - first;
+  const i = Math.min(Math.floor(u), last - 1);
+  return years[i] + (u - i) * (years[i + 1] - years[i]);
+}
 function evaluate(model, readings) {
   if (Object.keys(readings).some(k => !Object.hasOwn(model.fields, k)))
     throw new Error("Unrecognized field");
   const terms = model.terms.map(t => evaluateTerm(t, readings));
   const score = terms.some(r => r.error) ? null : terms.reduce((a,r) => a + r.effect, 0);
-  return {terms, score};
+  return {terms, score, years: score === null ? null : referenceYears(model.scale, score)};
 }

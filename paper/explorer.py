@@ -1,6 +1,7 @@
 """Build a self-contained, network-independent view of both frozen scores."""
 
 import json
+from dataclasses import asdict
 from pathlib import Path
 
 from lwc.inputs import DIRECT, FIELDS, ingredients
@@ -57,6 +58,7 @@ def payload(study):
             example=rec["example"],
             groups=levels,
             note=note,
+            scale=asdict(rec["scale"]),
         )
     return result
 
