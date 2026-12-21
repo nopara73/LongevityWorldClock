@@ -4,7 +4,7 @@ This table reproduces the original search with one smoothing setting per sex. Fo
 
 The five-fold column selected the budget. The internal holdout column uses the same people for every budget within sex, estimating absent measurements. The final columns restrict each panel to people with all its terms measured. Changes in population make the last column unsuitable for choosing a winner. A dash means no comparable pairs.
 
-These are study estimates. The research calculations also evaluate bounded curves on rare readings beyond training support. The public scorer refuses such inputs. The supported column counts measured cases inside all training ranges.
+Both the research code and the calculator use the same bounded curves beyond the training range. The calculator flags extrapolations. The supported column counts measured cases inside all training ranges.
 
 ## Men
 

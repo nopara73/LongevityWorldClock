@@ -20,11 +20,11 @@ The expression in parentheses adds the measured contributions to form a unitless
 \right)\,\mathrm{d}a
 ```
 
-[Open latest calculator](https://nopara73.github.io/LongevityWorldClock/) · [Download this version](https://github.com/nopara73/LongevityWorldClock/releases/download/v2026-12-21.9/Longevity-World-Clock.html) · [Full-precision functions](../results/formula-primary-men.json) · [Years table](../results/years-men.json) · [Measurement protocols](measurements.md) · [Curve checks](curves.md)
+[Open latest calculator](https://nopara73.github.io/LongevityWorldClock/) · [Download this version](https://github.com/nopara73/LongevityWorldClock/releases/download/v2026-12-21.10/Longevity-World-Clock.html) · [Full-precision functions](../results/formula-primary-men.json) · [Years table](../results/years-men.json) · [Measurement protocols](measurements.md) · [Curve checks](curves.md)
 
 ## Worked example
 
-Use Python 3.12 at the repository root. This fictional profile scores **+0.2073939** and reads **45.9 reference years**. Supply every field in the listed units. The scorer refuses unknown keys and unsupported term values.
+Use Python 3.12 at the repository root. This fictional profile scores **+0.2073939** and reads **45.9 reference years**. Supply every field in the listed units. The scorer rejects missing, invalid or extra fields. It lists values beyond the training range under `extrapolated`, including ratios calculated from your inputs.
 
 ```sh
 python -m lwc.score --sex men --fields
@@ -83,7 +83,7 @@ For each term, transform the raw input as shown and standardize it with $z=(T(x)
 h(z)=h(b)+a_b\tanh\!\left(\lvert z-b\rvert\right)
 ```
 
-Stop outside the training range. Values below are rounded for inspection. Use the linked JSON for calculation. Each interval stores four polynomial coefficients in descending powers of distance from the left knot in $z$. The sum has no additional intercept.
+The same bounded curve continues beyond the training range. Its accuracy there is unknown. Values below are rounded for inspection. Use the linked JSON for calculation. Each interval stores four polynomial coefficients in descending powers of distance from the left knot in $z$. The sum has no additional intercept.
 
 | Term | Transform | Center | Scale | Training range | Knot positions in original units |
 |---|---|---:|---:|---|---|
