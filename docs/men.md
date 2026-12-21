@@ -1,25 +1,27 @@
 # Men · 15 inputs, 15 curves
 
-**No participant had every measurement.** Cystatin C and grip strength came from different survey cycles. The performance of the complete equation is unknown. Across the whole internal holdout, estimating missing tests from auxiliary data gave a C-index of **0.701  (0.664, 0.735)**.
+**No participant had every measurement.** Cystatin C and grip strength came from different survey cycles. The performance of the complete equation is unknown. Across the whole internal holdout, estimating missing tests from auxiliary data gave a C-index of **0.699  (0.662, 0.733)**.
 
-A larger unitless score $S$ predicts earlier death in a comparable pair. The clock expresses its rank in [reference years](years.md). At each survey age $a$, $\widehat{F}$ estimates the fraction with lower scores. We use each survey respondent’s age to simulate 1,024 profiles when tests are missing. Each age has equal weight, with an upward projection from 80 onward. Your own age never enters the calculation.
+The expression in parentheses adds the measured contributions to form a unitless mortality score. A larger sum predicts earlier death in a comparable pair. At each reference age $a$, $\widehat{F}$ estimates the fraction with lower scores. Adding these fractions to 18 gives [biological age in years](years.md). We use each survey respondent’s age to simulate 1,024 profiles when tests are missing. Each age has equal weight, with an upward projection from 80 onward. Your own age never enters the calculation.
 
 ```math
+\underbrace{\mathrm{LWC}_{\mathrm{men}}}_{\text{Biological age in years}}
+= 18 + \int_{18}^{\infty} \widehat{F}_{\mathrm{men},a}\!\left(
 \begin{aligned}
-S_{\mathrm{men}} = &\; f_{1}(\mathrm{SBP}) + f_{2}(\mathrm{Waist}) + f_{3}(\mathrm{Grip}) \\
-&+ f_{4}(\mathrm{SRI}) + f_{5}(\mathrm{FEV_1}) + f_{6}(\mathrm{PEF}) \\
-&+ f_{7}(\mathrm{HbA1c}) + f_{8}(\mathrm{RDW}) + f_{9}(\mathrm{CysC}) \\
-&+ f_{10}(\mathrm{UACR}) + f_{11}(\mathrm{Alb}) + f_{12}(\mathrm{CRP}) \\
-&+ f_{13}(\mathrm{CAL}) + f_{14}(\mathrm{Grip/Mass}) + f_{15}(\mathrm{WWI}) \\
-\mathrm{LWC}_{\mathrm{men}} = &\; 18 + \int_{18}^{\infty} \widehat{F}_{\mathrm{men},a}\!\left(S_{\mathrm{men}}\right)\,\mathrm{d}a
+&f_{1}(\mathrm{SBP}) + f_{2}(\mathrm{Waist}) + f_{3}(\mathrm{Grip}) \\
+&{}+ f_{4}(\mathrm{SRI}) + f_{5}(\mathrm{FEV_1}) + f_{6}(\mathrm{PEF}) \\
+&{}+ f_{7}(\mathrm{HbA1c}) + f_{8}(\mathrm{RDW}) + f_{9}(\mathrm{CysC}) \\
+&{}+ f_{10}(\mathrm{UACR}) + f_{11}(\mathrm{Alb}) + f_{12}(\mathrm{CRP}) \\
+&{}+ f_{13}(\mathrm{CAL}) + f_{14}(\mathrm{Grip/Mass}) + f_{15}(\mathrm{WWI})
 \end{aligned}
+\right)\,\mathrm{d}a
 ```
 
-[Download the offline curve explorer](https://github.com/nopara73/LongevityWorldClock/releases/download/v2026-12-21.2/Longevity-World-Clock.html) · [Full-precision functions](../results/formula-primary-men.json) · [Years table](../results/years-men.json) · [Measurement protocols](measurements.md)
+[Download the offline curve explorer](https://github.com/nopara73/LongevityWorldClock/releases/download/v2026-12-21.3/Longevity-World-Clock.html) · [Full-precision functions](../results/formula-primary-men.json) · [Years table](../results/years-men.json) · [Measurement protocols](measurements.md) · [Curve checks](curves.md)
 
 ## Worked example
 
-Use Python 3.12 at the repository root. This fictional profile scores **+0.1947023** and reads **45.9 reference years**. Supply every field in the listed units. The scorer refuses unknown keys and unsupported term values.
+Use Python 3.12 at the repository root. This fictional profile scores **+0.2073939** and reads **45.9 reference years**. Supply every field in the listed units. The scorer refuses unknown keys and unsupported term values.
 
 ```sh
 python -m lwc.score --sex men --fields
@@ -52,21 +54,21 @@ Each row adds one value to the score. The last column counts the development fol
 
 | Term | Measurement | Unit | Example | Contribution | Folds |
 |---|---|---|---:|---:|---:|
-| f1 | Systolic pressure | mmHg | 120 | −0.002191 | 5/5 |
-| f2 | Waist | cm | 90 | −0.002667 | 5/5 |
-| f3 | Hand grip | kgf | 43 | +0.022089 | 5/5 |
-| f4 | Sleep regularity | points | 75 | −0.017165 | 5/5 |
-| f5 | FEV1 | L | 3.6 | +0.008083 | 5/5 |
-| f6 | Peak flow | L/min | 520 | +0.033395 | 5/5 |
+| f1 | Systolic pressure | mmHg | 120 | −0.002172 | 5/5 |
+| f2 | Waist | cm | 90 | −0.002327 | 5/5 |
+| f3 | Hand grip | kgf | 43 | +0.041021 | 5/5 |
+| f4 | Sleep regularity | points | 75 | −0.016701 | 5/5 |
+| f5 | FEV1 | L | 3.6 | +0.007686 | 5/5 |
+| f6 | Peak flow | L/min | 520 | +0.032037 | 5/5 |
 | f7 | HbA1c | % | 5.4 | 0.000000 | 5/5 |
-| f8 | Red cell width, CV | % | 13 | +0.042384 | 5/5 |
-| f9 | Cystatin C | mg/L | 0.9 | +0.047880 | 5/5 |
-| f10 | Urine albumin / creatinine | mg/g | 7.5 | +0.026771 | 5/5 |
-| f11 | Serum albumin | g/dL | 4.2 | +0.046537 | 5/5 |
-| f12 | C-reactive protein | mg/L | 1.5 | −0.018571 | 5/5 |
-| f13 | Attachment loss | mm | 1.4 | +0.017009 | 5/5 |
-| f14 | Grip / mass | kgf/kg | 0.55128 | −0.003233 | 3/5 |
-| f15 | Waist / square root of mass | cm/√kg | 10.19 | −0.005617 | 3/5 |
+| f8 | Red cell width, CV | % | 13 | +0.041423 | 5/5 |
+| f9 | Cystatin C | mg/L | 0.9 | +0.046261 | 5/5 |
+| f10 | Urine albumin / creatinine | mg/g | 7.5 | +0.026164 | 5/5 |
+| f11 | Serum albumin | g/dL | 4.2 | +0.044634 | 5/5 |
+| f12 | C-reactive protein | mg/L | 1.5 | −0.017819 | 5/5 |
+| f13 | Attachment loss | mm | 1.4 | +0.016959 | 5/5 |
+| f14 | Grip / mass | kgf/kg | 0.55128 | −0.004723 | 3/5 |
+| f15 | Waist / square root of mass | cm/√kg | 10.19 | −0.005050 | 3/5 |
 
 ![All men’s component curves](assets/men.svg)
 
@@ -100,21 +102,21 @@ Stop outside the training range. Values below are rounded for inspection. Use th
 
 | Term | Ordinates in knot order | Outward slopes (low, high) |
 |---|---|---|
-| f1 | -0.017206, -0.013944, 0, 0.026495, 0.108229 | 0.000000, 0.063075 |
-| f2 | -0.003633, -0.002932, 0, 0.006651, 0.025750 | 0.000000, 0.017130 |
-| f3 | 0.091070, 0.030917, 0, -0.021129, -0.029372 | 0.061559, 0.000000 |
-| f4 | 0.099519, 0.028645, 0, -0.015377, -0.018008 | 0.056701, 0.000000 |
-| f5 | 0.084014, 0.026763, 0, -0.015451, -0.020187 | 0.052762, 0.000000 |
-| f6 | 0.171306, 0.051216, 0, -0.028744, -0.037635 | 0.105916, 0.000000 |
-| f7 | -0.013412, -0.010324, 0, 0.009601, 0.102839 | 0.000000, 0.065267 |
-| f8 | -0.034823, -0.027642, 0, 0.054653, 0.228071 | 0.000000, 0.136893 |
-| f9 | -0.025528, -0.019775, 0, 0.031398, 0.121272 | 0.000000, 0.078633 |
-| f10 | -0.025606, -0.018054, 0, 0.042492, 0.235654 | 0.000000, 0.134259 |
-| f11 | 0.177624, 0.046537, 0, -0.028909, -0.037974 | 0.112977, 0.000000 |
-| f12 | -0.047149, -0.034863, 0, 0.023573, 0.127238 | 0.000000, 0.092928 |
-| f13 | -0.016015, -0.014049, 0, 0.031881, 0.166822 | 0.000000, 0.093893 |
-| f14 | 0.098695, 0.034494, 0, -0.026133, -0.033148 | 0.070892, 0.000000 |
-| f15 | -0.007642, -0.005852, 0, 0.008716, 0.023534 | 0.000000, 0.015243 |
+| f1 | -0.017055, -0.013821, 0, 0.026248, 0.107217 | 0.000000, 0.062486 |
+| f2 | -0.003161, -0.002556, 0, 0.005923, 0.023181 | 0.000000, 0.015517 |
+| f3 | 0.182914, 0.058354, 0, -0.034836, -0.047563 | 0.129728, 0.000278 |
+| f4 | 0.096733, 0.027857, 0, -0.014961, -0.017521 | 0.055092, 0.000000 |
+| f5 | 0.079901, 0.025452, 0, -0.014686, -0.019186 | 0.050179, 0.000000 |
+| f6 | 0.164520, 0.049143, 0, -0.027565, -0.036091 | 0.101791, 0.000000 |
+| f7 | -0.012673, -0.009754, 0, 0.009061, 0.097034 | 0.000000, 0.061578 |
+| f8 | -0.034025, -0.027008, 0, 0.053418, 0.223082 | 0.000000, 0.133961 |
+| f9 | -0.024659, -0.019102, 0, 0.030336, 0.117173 | 0.000000, 0.075976 |
+| f10 | -0.025035, -0.017651, 0, 0.041520, 0.229873 | 0.000000, 0.130851 |
+| f11 | 0.170684, 0.044634, 0, -0.027677, -0.036352 | 0.108697, 0.000000 |
+| f12 | -0.045239, -0.033451, 0, 0.022618, 0.122042 | 0.000000, 0.089115 |
+| f13 | -0.015956, -0.013997, 0, 0.031796, 0.166548 | 0.000000, 0.093789 |
+| f14 | 0.193105, 0.058947, 0, -0.033989, -0.042077 | 0.153700, 0.000000 |
+| f15 | -0.006874, -0.005261, 0, 0.007778, 0.020839 | 0.000000, 0.013394 |
 
 ## Alternative with more measured cases
 

@@ -1,23 +1,25 @@
 # Women · 9 inputs, 8 curves
 
-764 holdout participants had every measurement. On these people the C-index was **0.630  (0.517, 0.730)**. The interval is a 95% confidence interval. Across the whole internal holdout, estimating missing tests from auxiliary data gave a C-index of **0.645  (0.617, 0.672)**.
+764 holdout participants had every measurement. On these people the C-index was **0.638  (0.522, 0.739)**. The interval is a 95% confidence interval. Across the whole internal holdout, estimating missing tests from auxiliary data gave a C-index of **0.645  (0.616, 0.673)**.
 
-A larger unitless score $S$ predicts earlier death in a comparable pair. The clock expresses its rank in [reference years](years.md). At each survey age $a$, $\widehat{F}$ estimates the fraction with lower scores. We use each survey respondent’s age to simulate 1,024 profiles when tests are missing. Each age has equal weight, with an upward projection from 80 onward. Your own age never enters the calculation.
+The expression in parentheses adds the measured contributions to form a unitless mortality score. A larger sum predicts earlier death in a comparable pair. At each reference age $a$, $\widehat{F}$ estimates the fraction with lower scores. Adding these fractions to 18 gives [biological age in years](years.md). We use each survey respondent’s age to simulate 1,024 profiles when tests are missing. Each age has equal weight, with an upward projection from 80 onward. Your own age never enters the calculation.
 
 ```math
+\underbrace{\mathrm{LWC}_{\mathrm{women}}}_{\text{Biological age in years}}
+= 18 + \int_{18}^{\infty} \widehat{F}_{\mathrm{women},a}\!\left(
 \begin{aligned}
-S_{\mathrm{women}} = &\; g_{1}(\mathrm{Waist}) + g_{2}(\mathrm{PEF}) + g_{3}(\mathrm{FPG}) \\
-&+ g_{4}(\mathrm{RDW}) + g_{5}(\mathrm{UACR}) + g_{6}(\mathrm{Alb}) \\
-&+ g_{7}(\mathrm{CAL}) + g_{8}(\mathrm{Waist/Thigh}) \\
-\mathrm{LWC}_{\mathrm{women}} = &\; 18 + \int_{18}^{\infty} \widehat{F}_{\mathrm{women},a}\!\left(S_{\mathrm{women}}\right)\,\mathrm{d}a
+&g_{1}(\mathrm{Waist}) + g_{2}(\mathrm{PEF}) + g_{3}(\mathrm{FPG}) \\
+&{}+ g_{4}(\mathrm{RDW}) + g_{5}(\mathrm{UACR}) + g_{6}(\mathrm{Alb}) \\
+&{}+ g_{7}(\mathrm{CAL}) + g_{8}(\mathrm{Waist/Thigh})
 \end{aligned}
+\right)\,\mathrm{d}a
 ```
 
-[Download the offline curve explorer](https://github.com/nopara73/LongevityWorldClock/releases/download/v2026-12-21.2/Longevity-World-Clock.html) · [Full-precision functions](../results/formula-primary-women.json) · [Years table](../results/years-women.json) · [Measurement protocols](measurements.md)
+[Download the offline curve explorer](https://github.com/nopara73/LongevityWorldClock/releases/download/v2026-12-21.3/Longevity-World-Clock.html) · [Full-precision functions](../results/formula-primary-women.json) · [Years table](../results/years-women.json) · [Measurement protocols](measurements.md) · [Curve checks](curves.md)
 
 ## Worked example
 
-Use Python 3.12 at the repository root. This fictional profile scores **−0.0008756** and reads **30.5 reference years**. Supply every field in the listed units. The scorer refuses unknown keys and unsupported term values.
+Use Python 3.12 at the repository root. This fictional profile scores **+0.0280291** and reads **32.4 reference years**. Supply every field in the listed units. The scorer refuses unknown keys and unsupported term values.
 
 ```sh
 python -m lwc.score --sex women --fields
@@ -44,14 +46,14 @@ Each row adds one value to the score. The last column counts the development fol
 
 | Term | Measurement | Unit | Example | Contribution | Folds |
 |---|---|---|---:|---:|---:|
-| g1 | Waist | cm | 78 | −0.027395 | 5/5 |
-| g2 | Peak flow | L/min | 410 | −0.007203 | 5/5 |
-| g3 | Fasting glucose | mg/dL | 91 | −0.007797 | 3/5 |
-| g4 | Red cell width, CV | % | 13 | +0.035032 | 5/5 |
-| g5 | Urine albumin / creatinine | mg/g | 7.5 | +0.010666 | 5/5 |
+| g1 | Waist | cm | 78 | −0.026072 | 5/5 |
+| g2 | Peak flow | L/min | 410 | −0.006942 | 5/5 |
+| g3 | Fasting glucose | mg/dL | 91 | −0.007630 | 3/5 |
+| g4 | Red cell width, CV | % | 13 | +0.058782 | 5/5 |
+| g5 | Urine albumin / creatinine | mg/g | 7.5 | +0.010528 | 5/5 |
 | g6 | Serum albumin | g/dL | 4.2 | 0.000000 | 5/5 |
-| g7 | Attachment loss | mm | 1.1 | +0.024862 | 5/5 |
-| g8 | Waist / thigh | ratio | 1.4717 | −0.029040 | 4/5 |
+| g7 | Attachment loss | mm | 1.1 | +0.027880 | 5/5 |
+| g8 | Waist / thigh | ratio | 1.4717 | −0.028518 | 4/5 |
 
 ![All women’s component curves](assets/women.svg)
 
@@ -78,14 +80,14 @@ Stop outside the training range. Values below are rounded for inspection. Use th
 
 | Term | Ordinates in knot order | Outward slopes (low, high) |
 |---|---|---|
-| g1 | -0.029176, -0.024744, 0, 0.048092, 0.143367 | 0.000000, 0.082843 |
-| g2 | 0.356554, 0.109936, 0, -0.062331, -0.081163 | 0.231650, 0.000000 |
-| g3 | -0.017432, -0.013426, 0, 0.028030, 0.163853 | 0.000000, 0.115750 |
-| g4 | -0.051810, -0.041417, 0, 0.088144, 0.338320 | 0.000000, 0.186187 |
-| g5 | -0.061584, -0.044729, 0, 0.099427, 0.495019 | 0.000000, 0.286792 |
-| g6 | 0.278905, 0.066222, 0, -0.037809, -0.049400 | 0.203775, 0.000000 |
-| g7 | -0.026769, -0.022960, 0, 0.049613, 0.262480 | 0.000000, 0.156712 |
-| g8 | -0.029075, -0.024158, 0, 0.046515, 0.140713 | 0.000000, 0.081254 |
+| g1 | -0.027768, -0.023546, 0, 0.045602, 0.135650 | 0.000000, 0.078243 |
+| g2 | 0.345206, 0.106149, 0, -0.060027, -0.078152 | 0.224737, 0.000000 |
+| g3 | -0.017054, -0.013136, 0, 0.027487, 0.161255 | 0.000000, 0.114101 |
+| g4 | -0.093531, -0.074371, 0, 0.139851, 0.433020 | 0.000000, 0.198097 |
+| g5 | -0.060727, -0.044113, 0, 0.098232, 0.489593 | 0.000000, 0.283796 |
+| g6 | 0.266760, 0.062818, 0, -0.035470, -0.046303 | 0.195775, 0.000000 |
+| g7 | -0.030823, -0.026373, 0, 0.056321, 0.323143 | 0.000000, 0.200747 |
+| g8 | -0.028552, -0.023721, 0, 0.045577, 0.137734 | 0.000000, 0.079469 |
 
 ## Alternative with more measured cases
 
