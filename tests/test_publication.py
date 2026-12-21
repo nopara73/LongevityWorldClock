@@ -42,6 +42,7 @@ def test_calver():
     tags = ["v2026-12-20.11", "v2026-12-20.9", "v2026-12-20.90-x", "v2026-12-19.99"]
     assert metadata.next_version(launch, tags) == "v2026-12-20.12"
     assert metadata.next_version(date(2026, 12, 21), tags) == "v2026-12-21.1"
+    assert metadata.next_version(date(2026, 12, 21), [*tags, "v2026-12-21.1"]) == "v2026-12-21.2"
     for bad in (
         {"version": "0.2.0"},
         {"date": "2026-12-12"},
@@ -91,7 +92,7 @@ def test_readme_contract(study):
         assert eq.count(text.letter(side) + "_{") == len(f["terms"])
         assert "age" not in eq.lower()
         assert r"18 + \int_{18}^{\infty}" in eq
-        assert rf"F_{{\mathrm{{{side}}},a}}" in eq
+        assert rf"\widehat{{F}}_{{\mathrm{{{side}}},a}}" in eq
     assert blocks[-2] == "## Steps to reproduce"
     steps = blocks[-1].splitlines()
     assert 1 <= len(steps) <= 8
@@ -99,6 +100,7 @@ def test_readme_contract(study):
         m = re.fullmatch(rf"{i}\. \[([^\]]+)\]\((docs/[a-z-]+\.md)\)", step)
         assert m and len(m[1].split()) <= 10 and (ROOT / m[2]).is_file()
     assert "inventory" in steps[0] and "years" in steps[-1]
+    assert "age-informed reference" in steps[-1]
     for author in INFO["authors"]:
         assert f'  - name: "{author}"' in generated["CITATION.cff"]
 
@@ -242,10 +244,29 @@ def test_sums(artifacts):
     assert rows == [f"{sha256(artifacts / p)}  {p}" for p in (metadata.PDF, metadata.TOOL)]
 
 
+def test_reference_guide_matches_both_calculators(study):
+    guide = (ROOT / "docs" / "years.md").read_text(encoding="utf-8")
+    for s in (-0.22, 0.85, 1.00, 1.20):
+        row = [f"{s:.2f}".replace("-", "−"), *(f"{study[side]['scale'](s):.1f}" for side in SIDES)]
+        assert "| " + " | ".join(row) + " |" in guide
+    for before in (20, 60, 100, 120):
+        row = [str(before)]
+        for side in SIDES:
+            readings = study[side]["reference"]["previous"]["readings"]
+            match = next(r for r in readings if r["before"] == before)
+            after = study[side]["scale"](match["score"])
+            lo, hi = match["change_interval"]
+            row.extend([f"{after:.2f}", f"{after - before:+.2f} ({lo:+.2f} to {hi:+.2f})"])
+        assert "| " + " | ".join(row).replace("-", "−") + " |" in guide
+
+
 def test_reference_pages(artifacts, study):
     pdf = PdfReader(artifacts / metadata.PDF)
-    scale, checks = [" ".join(p.extract_text().split()) for p in pdf.pages[-4:-2]]
+    scale, changes, masked, checks = [" ".join(p.extract_text().split()) for p in pdf.pages[-6:-2]]
     assert "How a score becomes years" in scale
+    assert study.reference["previous_release"] in changes
+    assert f"{study.reference['draws_per_person']:,} profiles" in changes
+    assert "no man" in checks.lower()
     assert "80–89" in checks and "18–19" in checks
     for side in SIDES:
         d = study[side]
@@ -255,6 +276,17 @@ def test_reference_pages(artifacts, study):
             assert f"At {age} {ref['annual'][age - 18]['median']:.1f}" in scale
         for score in (-0.22, 0.85, 1.0, 1.2, 1.5):
             assert f"{d['scale'](score):.1f}" in scale
+        for row in ref["previous"]["readings"]:
+            if row["before"] in (20, 40, 60, 80, 100, 120):
+                assert f"{d['scale'](row['score']):.2f}" in changes
+                for bound in row["change_interval"]:
+                    assert f"{bound:+.2f}".replace("-", "−") in changes
+        for panel in ref["recovery"].values():
+            assert f"{panel['n']:,}" in masked
+            for key in ["original", "basic", "corrected"]:
+                assert f"{panel[key]['mae']:.3f}" in masked
+                if "projected_mae" in panel[key]:
+                    assert f"{panel[key]['projected_mae']:.2f}" in masked
         for bound in ("young", "older"):
             result = ref["checks"][bound]["survival"]
             for key in ("n", "deaths", "pairs"):

@@ -6,10 +6,10 @@ Imagine a room for every adult age, starting at 18. Each room holds the same num
 
 | Unitless score | Men, years | Women, years |
 |---:|---:|---:|
-| −0.22 | 18.6 | 18.9 |
-| 0.85 | 81.5 | 81.4 |
-| 1.00 | 89.5 | 89.7 |
-| 1.20 | 100.1 | 100.9 |
+| −0.22 | 19.5 | 19.6 |
+| 0.85 | 76.4 | 76.6 |
+| 1.00 | 82.6 | 83.7 |
+| 1.20 | 91.0 | 93.0 |
 
 These are illustrations within each equation. Male and female scores have separate scales. Biological age here is an experimental position in a reference population. A ten-year difference tells us neither how long someone will live nor what an intervention would accomplish.
 
@@ -22,22 +22,64 @@ We fixed the mortality equations at ages 20–79 before choosing this scale. The
 | Men | 32,858 | 0 | 36.7% |
 | Women | 35,560 | 2,574 | 28.9% |
 
-For survey participants only, the locked [reconstruction procedure](model.md) estimates missing terms from other measurements. That can compress the spread of scores. The public equations require complete, in-range measurements. Applying the reference to fully measured people assumes that the two distributions are sufficiently comparable. This is particularly uncertain for men.
+### Why one score per survey participant was a problem
 
-Divide each examination weight by its mean for the same survey wave and sex in the original 20–79 sample used for scoring. Within each completed age normalize these weights to sum to one. This gives equal weight to each age regardless of how many people were surveyed. It describes a constructed population rather than the age mix of the US.
+Suppose two men took the same blood tests and neither had his grip tested. A single expected grip contribution can make them look nearly identical. If we had measured both men, one might have had a much stronger grip. Giving each man just his expected score can understate the variation in the population. Extreme readings are especially sensitive to this.
 
-## What happens above 79?
+The [previous release](https://github.com/nopara73/LongevityWorldClock/releases/tag/v2026-12-21.1) used one score per respondent. We now let each respondent contribute **1,024 possible complete profiles**, each with one 1,024th of that person’s weight. We draw missing measurements together using the person’s observed tests and examination age. We preserve actual readings. A complete panel has the same score in all 1,024 profiles.
 
-A final room at 79 would limit the sum to 62 and the clock to 80. We keep adding rooms. We estimate the upward trend in the annual median score from ages 55 through 79, giving each age equal weight. For men this is 0.01853 score units per year (95% interval 0.01657–0.02021), for women 0.01767 (0.01576–0.01944).
+**We use age to estimate missing tests only when building the population reference.** The calculator requires all 15 measurements for men or all nine for women. It looks up the resulting score on the fixed scale. It has no age input and never fills in a missing test for a user. When comparing visits over time, recompute both readings with the same release.
 
-To represent age 80, take the people aged 70–79, give each year a tenth of the weight and shift each score from the midpoint of its year to 80 using that slope. From 80 onward, move this entire distribution upward at the same rate. This assumes a constant spread. A nonpositive slope stops the calculation. There is no upper age cap. A person in their 80s may score well below 80. The clock never sees their age.
+Divide each examination weight by its mean for the same survey wave and sex in the original 20–79 sample used for scoring. Within each completed age normalize these weights to sum to one. This gives equal weight to each age regardless of how many people were surveyed. The result describes a constructed population with equal weight per year.
 
-Let $s$ be the personal score, $F_a(s)$ the weighted fraction with scores strictly below $s$ at age $a$, $b$ the annual slope and $X_{80}$ the shifted distribution. We use the distribution at completed age $a$ throughout $[a,a+1)$ until 80. For later ages the score distribution is $X_{80}+b(a-80)$. Integrating the fraction in the projected rooms gives a simple formula.
+## How we reconstruct the population
+
+We fit two separate [survey models](../lwc/reference_draws.py), one per sex. In the original development participants we regress each available standardized test on survey wave and a natural cubic age curve with six evenly spaced knots from 20 to 79. We average wave intercepts using the training weights for that test. The 18- and 19-year-olds keep their actual measurements and their own age groups. For the missing tests we use the age-20 fitted mean because development starts at 20.
+
+Let $O$ denote observed predictors and $M$ missing terms in the equation. We use the [completed age- and wave-adjusted correlation matrix](model.md) $R$. Subtract the fitted age mean from each observed predictor and divide by its residual standard deviation to obtain $u_O$. The joint draws use
 
 ```math
 \begin{aligned}
-A(s) &= 18 + \int_{18}^{\infty} F_a(s)\,\mathrm{d}a \\
-     &= 18 + \sum_{a=18}^{79} F_a(s) + \frac{\mathbb E[\max(0,s-X_{80})]}{b}.
+B &= (R_{OO}+0.05I)^{-1}R_{OM} \\
+u_M &\sim \mathcal N\!\left(B^\top u_O,\ R_{MM}-R_{MO}B\right).
+\end{aligned}
+```
+
+We restore residual scales and age means, then invert the training transformations. Observed measurements enter the nonlinear score directly. The predictor caps used for estimating missing tests do not cap measured terms in the score. We keep a single body mass for grip divided by mass and waist divided by the square root of mass. We use a measured thigh circumference for waist divided by thigh when available. We redraw the entire simulated vector when a simulated term would exceed training support or when simulated FEV₁ exceeds measured forced vital capacity.
+
+For respondent $i$ at age $a$ let $w_i$ be the weight normalized within that age. With $D=1{,}024$ and complete profile scores $S_{id}$, the reference fraction below a given score is
+
+```math
+\widehat{F}_a(s) = \sum_{i\text{ at }a}\frac{w_i}{D}\sum_{d=1}^{D} \mathbf{1}\{S_{id}<s\}.
+```
+
+The draws approximate a distribution. They do not increase the number of independent people. This calculation assumes the development relationships apply when tests are missing. Screening practices, illness or differences between surveys can violate that assumption.
+
+## What changed for a fixed score?
+
+We inverted the earlier lookup within each sex and held the resulting score fixed. A previous reading of exactly 18 represents a range of scores and has no unique conversion. The [paired estimates](../results/reference.json) use the upper end of flat sections. Each interval below is for the **change** in years.
+
+| Earlier reading | Men now | Men, change (95% CI) | Women now | Women, change (95% CI) |
+|---:|---:|---:|---:|---:|
+| 20 | 21.32 | +1.32 (+1.20 to +1.42) | 20.93 | +0.93 (+0.86 to +1.02) |
+| 60 | 58.46 | −1.54 (−1.82 to −1.30) | 58.19 | −1.81 (−2.18 to −1.52) |
+| 100 | 90.98 | −9.02 (−11.39 to −7.48) | 92.32 | −7.68 (−9.80 to −6.07) |
+| 120 | 106.86 | −13.14 (−17.03 to −10.69) | 108.80 | −11.20 (−14.58 to −8.62) |
+
+Among fixed scores from ages 18–79, the median absolute change was 1.17 years for men and 1.05 for women. For the highest 5% of original readings the median change was −10.53 and −10.91 years, respectively. Both the age-specific distributions and their projected trend changed. Nobody’s recorded health changed in this comparison.
+
+## What happens above 79?
+
+A final room at 79 would limit the sum to 62 and the clock to 80. We keep adding rooms. We estimate the upward trend in the annual median profile score from ages 55 through 79, giving each age equal weight. For men this is 0.02337 score units per year (95% interval 0.02189–0.02478), for women 0.02135 (0.01971–0.02290). The earlier slopes were 0.01853 and 0.01767. A steeper trend reaches a given high score sooner.
+
+To represent age 80, take the profiles for people aged 70–79, give each year a tenth of the weight and shift each score from the midpoint of its year to 80 using that slope. From 80 onward, move this entire distribution upward at the same rate. This assumes a constant spread. A nonpositive slope stops the calculation. There is no upper age cap. A person in their 80s may score well below 80. The clock never sees their age.
+
+Let $s$ be the personal score, $\widehat{F}_a(s)$ the weighted fraction with scores strictly below $s$ at age $a$, $b$ the annual slope and $X_{80}$ the shifted distribution. We use the distribution at completed age $a$ throughout $[a,a+1)$ until 80. For later ages the score distribution is $X_{80}+b(a-80)$. Integrating the fraction in the projected rooms gives a simple formula.
+
+```math
+\begin{aligned}
+A(s) &= 18 + \int_{18}^{\infty} \widehat{F}_a(s)\,\mathrm{d}a \\
+     &= 18 + \sum_{a=18}^{79} \widehat{F}_a(s) + \frac{\mathbb E[\max(0,s-X_{80})]}{b}.
 \end{aligned}
 ```
 
@@ -45,25 +87,43 @@ Someone with an age-80 reference score $x$ contributes until the projected score
 
 | For a score of 1.00 | Men, years | Women, years |
 |---|---:|---:|
-| Published trend, ages 55–79 | 89.5 | 89.7 |
-| Refit over 50–79 | 89.2 | 91.1 |
-| Refit over 65–79 | 88.7 | 89.0 |
-| Half the published slope | 107.2 | 109.3 |
-| One and a half times the slope | 83.6 | 83.3 |
+| Published trend, ages 55–79 | 82.6 | 83.7 |
+| Refit over 50–79 | 82.8 | 84.4 |
+| Refit over 65–79 | 81.5 | 83.1 |
+| Half the published slope | 94.1 | 97.6 |
+| One and a half times the slope | 78.9 | 79.1 |
 
 The last two are stress tests, not confidence limits. At high scores, even precise rankings can correspond to very uncertain numbers of years. These projections have no interpretation as attainable human ages.
+
+## Could we recover a measured reference?
+
+The [masking check](../lwc/reference_checks.py) used people with complete results for the tested terms. We hid sets of tests using the availability patterns of other participants of the same sex and age in development. We hid derived copies too, including related spirometry and glucose readings. We reconstructed the reference on these same internal holdout participants 32 times. Each simulation used 128 draws per person per repetition. The original method used one expected score. Basic draws used other measurements alone. The revised draws also used the survey participant’s age.
+
+At each of 100 development score percentiles we summed the age-specific fractions below the score. We compared those sums with the ones computed from the same people's known readings. The table gives the mean absolute error over thresholds and repetitions, in years contributed by represented groups. **It measures recovery of a reference distribution. It cannot measure the error in a person's true biological age.**
+
+| Panel | People | Ages represented | Terms hidden | Original | Basic | Age-informed |
+|---|---:|---:|---:|---:|---:|---:|
+| Men, 11 terms from 12 readings | 1,854 | 60 | 17.9% | 0.945 | 0.571 | 0.492 |
+| Men, 13 terms from 13 readings | 280 | 47 | 32.0% | 1.264 | 0.781 | 0.675 |
+| Women, all eight terms from nine readings | 764 | 60 | 26.1% | 1.414 | 1.052 | 0.721 |
+
+Only compare methods within a row. The 11-term subset omits grip, relative grip, sleep regularity and cystatin C. The 13-term subset omits cystatin C and CRP. Neither tests the full male score. We left the original coefficients unchanged.
+
+The table excludes the projection. When we also refitted the projection, the result was mixed. At the women’s score previously labeled 100, mean absolute error fell from 7.89 to 1.98 years with age-informed draws. Basic draws gave 8.83 years. Only one woman represented each of ages 78 and 79 in the holdout. At the 99.5th development percentile of the 11-term male score, basic draws did best at 7.90 years. The original gave 13.29 and the revised method 14.54. We have no corresponding test of the complete male equation.
+
+In a separate check we compared projected and observed percentages below the same score thresholds for people in their 80s, matching their survey-weighted age mix. Mean absolute disagreement fell from 2.04 to 1.08 percentage points among 162 men with 11 observed terms and from 4.83 to 1.33 among 81 women with all terms. These are small, selected groups. We added age to the reference after seeing the basic results. These exploratory comparisons reuse the same surveys and require independent validation.
 
 ## Checks at both ends
 
 | Survey age | Men, median reading | Women, median reading |
 |---|---:|---:|
-| 18 | 29.3 | 34.5 |
-| 19 | 28.6 | 36.8 |
-| 20 | 30.6 | 33.8 |
-| 80–84 | 77.6 | 80.3 |
-| 85–89 | 88.8 | 88.5 |
+| 18 | 30.4 | 35.3 |
+| 19 | 29.6 | 37.4 |
+| 20 | 31.5 | 34.6 |
+| 80–84 | 73.3 | 75.7 |
+| 85–89 | 82.1 | 82.7 |
 
-The floor is 18. The median at age 18 is higher because some people in older age groups have lower scores. Neither sex had complete measurements at ages 18–19. The reference uses these young adults, so this check cannot independently validate the conversion.
+The table applies the revised lookup to the original age-free study scores, one per person. The projection slope instead uses the full set of simulated profiles. The floor is 18. The median at age 18 is higher because some people in older age groups have lower scores. Neither sex had complete measurements at ages 18–19. The reference uses these young adults, so this check cannot independently validate the conversion.
 
 We kept exact ages in the 80s out of both the mortality fit and the reference. [NHANES III](https://wwwn.cdc.gov/nchs/data/nhanes3/1a/lab-acc.pdf) supplied ages 80–89 and [1999–2006](https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2005/DataFiles/DEMO_D.htm) supplied ages 80–84. We required individual examination months below each survey’s age cutoff. We excluded privacy groups such as [80 and older from 2007 onward](https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2007/DataFiles/DEMO_E.htm). Survey composition therefore differs between the two older groups.
 
@@ -79,8 +139,8 @@ The first four rows allow estimated terms. No man in the older check had the ent
 
 ## Reproduce the conversion
 
-The [reference calculation](../lwc/reference.py) uses 2,000 survey bootstrap replicates. Within each survey stratum containing $n$ primary sampling units we draw $n-1$ with replacement and multiply each unit’s original weight by its draw count and $n/(n-1)$, following [Rao, Wu and Yue](https://www150.statcan.gc.ca/n1/en/pub/12-001-x/1992002/article/14486-eng.pdf). Each replicate rebuilds the annual distributions and slope with the mortality equations, reconstruction and wave weight divisors fixed. The [pointwise 95% intervals](../results/reference.json) describe sampling uncertainty in group medians and slopes. They exclude uncertainty in model selection, individual measurement error and the choice of projection.
+The [reference calculation](../lwc/reference.py) uses 2,000 [paired survey bootstrap replicates](../lwc/reference_ci.py). Within each survey stratum containing $n$ primary sampling units we draw $n-1$ with replacement and multiply each unit’s original weight by its draw count and $n/(n-1)$, following [Rao, Wu and Yue](https://www150.statcan.gc.ca/n1/en/pub/12-001-x/1992002/article/14486-eng.pdf). Each replicate rebuilds the annual distributions and slope with the mortality equations, fitted age curves, simulated draws and wave weight divisors fixed. Every profile belonging to a participant gets the same survey multiplier. We use the same resampled people for the earlier and revised estimates. The [pointwise 95% intervals](../results/reference.json) describe sampling uncertainty in group medians and slopes. They exclude uncertainty in model selection, individual measurement error and the choice of projection.
 
-The [scorer](../lwc/years.py) interpolates the [men’s](../results/years-men.json) or [women’s](../results/years-women.json) table every 0.0005 score units. It returns 18 at the lower end and continues with slope $1/b$ above the final knot. Across the reference and older check the largest absolute difference from the unrounded integral was under 0.027 years. At full precision the conversion preserved all 63,805 internal and later-period comparison pairs. Keep the unitless score for breaking display ties.
+The [scorer](../lwc/years.py) interpolates the [men’s](../results/years-men.json) or [women’s](../results/years-women.json) table every 0.0005 score units. It returns 18 at the lower end and continues with slope $1/b$ above the final knot. Across the reference and older check the largest absolute difference from the unrounded integral was under 0.001 years for men and 0.015 years for women. At full precision the conversion preserved all 63,805 internal and later-period comparison pairs. The ordering check says nothing about the accuracy of a year label.
 
 [Return to the equations](../README.md)

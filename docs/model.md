@@ -12,8 +12,10 @@ The 39 and 45 screen passes reduce to 33 and 35 joint terms. The blood pressure 
 
 Transform right-skewed positive biomarkers by the natural logarithm as listed in [shapes.py](../lwc/shapes.py). Center and scale using weighted moments after capping only the values used to estimate these moments at the 0.5th and 99.5th percentiles. Preserve uncapped observed values in the mortality curves. For the covariance step use the capped standardized readings.
 
-* The missing-input matrix uses residuals from a weighted regression on wave indicators. Age never enters conditional prediction.
+* The missing-input matrix for the **mortality comparisons** uses residuals from a weighted regression on wave indicators. Age never enters those conditional predictions.
 * The grouping matrix additionally removes a natural cubic age trend with six equally spaced knots from 20 to 79. Only training participants learn these trends. The grouping and penalties are applied to the original standardized inputs. The scorer never subtracts the individual’s expected value at their age.
+
+After the mortality equations were frozen, we used the second matrix again to build the [reference distributions](years.md). At that step only, we use the survey respondent’s age when estimating a missing measurement. Neither the mortality comparison nor the complete personal score uses this procedure.
 
 Compute each Pearson correlation on people with both measurements and use Kish effective sample size $n_e=(\sum w)^2/\sum w^2$. Separate available cells can give an indefinite matrix. The [completion procedure](../lwc/reconstruct.py) uses repeated weighted gradient steps with projection onto the positive semidefinite cone. Correlations with data receive weight $n_e/(n_e+100)$. First use zero with weight 0.04 for unavailable cells. For absent pair $(i,j)$ and common observed neighbors $B$, form a regularized target
 

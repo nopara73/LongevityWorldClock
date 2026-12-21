@@ -44,7 +44,7 @@ The runner sets each numerical thread pool to one and executes the following mod
 | `lwc.audit` | Internal and later-period comparisons |
 | `lwc.supplement` | Independent pair enumeration and supplementary checks |
 | `lwc.grip` | Post-lock protocol comparison on identical measured people |
-| `lwc.reference` | Reference distributions from age 18, projected years, checks at both ends and a separate reference lock |
+| `lwc.reference` | Joint profiles for each survey age, the two conversions, paired resampling, masking checks and a separate reference lock |
 
 Standalone modules write into the checkout that runs them. Use the isolated runner for reproduction. The [recorded decisions](analysis-plan.md) and [design changes](model-decisions.md) belong to the training process. The runner replays the judgments in the evidence files. It cannot recreate the original human search or turn an existing survey into a new validation cohort.
 
@@ -67,4 +67,15 @@ ruff check lwc paper tests
 python -m paper.build
 ```
 
-The [publication guide](publication.md) explains how the version, byline, PDF, equations and curve explorer are produced. The [reference analysis](../results/reference.json) contains all annual medians, sensitivity checks and uncertainty intervals. Each table in [men's](../results/years-men.json) and [women's](../results/years-women.json) reference years is bound to its own equation in the [reference lock](../results/years-lock.json).
+The [publication guide](publication.md) explains how the version, byline, PDF, equations and curve explorer are produced. Each table in [men's](../results/years-men.json) and [women's](../results/years-women.json) reference years is bound to its own equation in the [reference lock](../results/years-lock.json).
+
+## Audit the change in years
+
+The [reference analysis](../results/reference.json) rebuilds the original conversion from the survey scores in the same run. It needs no earlier release files. For each sex inspect these entries.
+
+* `previous.readings` holds the old reading, the unchanged score, the revised reading and a paired 95% interval for the change. The entry at 18 uses the upper boundary of the original flat section.
+* `annual` distinguishes the median of the simulated reference profiles in score units from the median of participants’ fixed study scores expressed in years. Only the first sets the slope.
+* `recovery` compares hidden-test results with measured references. Only the women's panel is complete. The two men's entries list which terms were omitted. Each method uses the same people and masks.
+* `checks` contains the original age-matched pairs, including the two survey groups outside the mortality fitting window. Compare full-precision ordering with the unitless score.
+
+The [numerical checks](../tests/test_reference_correction.py) include a literal expansion of weighted samples, an independent small bootstrap and the previous mortality formula fingerprints. See [reference years](years.md) for the interpretation and limits of each comparison.

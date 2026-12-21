@@ -19,7 +19,7 @@ from .layout import (
     wrap,
 )
 from .metadata import APP, BASE, PDF, TOOL, download
-from .reference import boundary_checks, reference_years
+from .reference import boundary_checks, correction, recovery, reference_years
 from .study import SIDES, dataset, fixed, interval, signed, term_name
 
 
@@ -58,8 +58,8 @@ def front(doc, s):
         y + 5,
         "No man had every selected reading. Among the 764 women with complete panels in the "
         "internal holdout, concordance was 0.630 (95% confidence interval 0.517 to 0.730). "
-        "An experimental age scale starts at 18 and projects beyond 79. Its year labels and "
-        "use for guiding interventions remain unvalidated.",
+        "We used survey ages to estimate missing reference measurements. The resulting scale "
+        "starts at 18 and projects beyond 79. Its year labels remain unvalidated.",
     )
     y = doc.kicker(y + 16, "Figure 1   /   Internal holdout concordance by measurement budget")
     y = budget_plot(doc, s, y + 4)
@@ -99,7 +99,7 @@ def cohort(doc, s):
         "20–79, with positive examination weights [3,4]. The outcome was death from any cause, with "
         "months from examination to death or administrative censoring through 2019. Public linkage "
         "preserves vital status but substitutes some follow-up times to protect confidentiality [5]. "
-        "We checked participant keys before linking outcomes. Pages 16–17 add ages 18–19 and 80–89.",
+        "We checked participant keys before linking outcomes. Pages 16–19 add ages 18–19 and 80–89.",
     )
     y = doc.kicker(y + 13, "Table 1   /   Participants in the joint prediction study")
     rows = []
@@ -317,11 +317,11 @@ def ranking(doc, s):
     y = doc.heading(y + 13, "Keep the birthday out of the equation")
     y = doc.para(
         y,
-        "We formed training correlations from participants with both measurements after "
-        "adjusting for wave. For grouping only, we also removed a nonlinear age trend fitted on "
-        "observed training values. Complete-link clustering grouped markers whose absolute residual "
-        "correlations were at least 0.707 throughout the group. In men, five waist-based terms "
-        "clustered together.",
+        "We estimated correlations using training participants with both measurements, adjusting "
+        "for survey wave. For grouping and the population reference, we also removed a nonlinear "
+        "age trend fitted on observed training values. Complete-link clustering required every "
+        "pair in a group to have an absolute residual correlation of at least 0.707. In men, "
+        "five waist-based terms clustered together.",
     )
     y = doc.para(
         y + 5,
@@ -919,8 +919,8 @@ def discussion(doc, s):
         y + 4,
         "Multiplying every score by ten would leave every ordering unchanged. Concordance "
         "cannot attach a year to the score. After the mortality audit we defined an experimental "
-        "scale in reference years (pp. 16–17). Its meaning depends on the population and the "
-        "projected trend. It cannot establish remaining lifespan or an individual treatment effect.",
+        "scale in reference years (pp. 16–19). A change to that population can move the same score "
+        "by several years. The difference cannot establish a change in lifespan or treatment benefit.",
     )
     y = doc.kicker(y + 11, "Transparency")
     y = doc.note(
@@ -1329,6 +1329,8 @@ PAGES = [
     references,
     inventory_audit,
     reference_years,
+    correction,
+    recovery,
     boundary_checks,
     parameters_men,
     parameters_women,

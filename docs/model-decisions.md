@@ -17,3 +17,9 @@ The primary analysis uses each survey's common examination population and all 33
 ## Reference years after the mortality audit
 
 The first release fixed the equations and their evaluations at ages 20–79. We later chose an [equal weight for every year from 18 onward](years.md) after examining how scores vary with age. A nearly flat median at young ages makes direct inversion unstable. Giving each age its own vote uses the distribution of scores at that age. The decision to continue the trend beyond 79 came before checking participants in their 80s. The fitting window, shift model and age floor are design choices. Record the reference separately and leave the original scores, splits, coefficients and results intact. Reusing participants for this descriptive reference cannot independently validate the scale.
+
+## Correction for incomplete reference profiles
+
+The [first reference](https://github.com/nopara73/LongevityWorldClock/tree/v2026-12-21.1) used one expected score per survey respondent. That can understate variation between people. We first tried joint draws conditioned on measured tests. After inspecting those results, we added survey age to the reference reconstruction and checked the projected upper end. This was an exploratory choice made after seeing holdout results. We kept the original mortality analysis plan and all of its estimates intact.
+
+We chose the age-informed reference for both sexes because it recovered more of the measured distribution in the full female panel and two male subsets. The high end of the male 11-term subset favored draws without age in one test. No man had the complete panel. These checks support the [change of reference](years.md) but cannot confirm accuracy for a new cohort. Use the same release for comparisons over time.

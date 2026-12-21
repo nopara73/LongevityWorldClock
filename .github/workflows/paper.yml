@@ -89,7 +89,9 @@ jobs:
           cat > "$RUNNER_TEMP/notes.md" <<EOF
           [Download the paper](https://github.com/$GITHUB_REPOSITORY/releases/download/$version/Longevity-World-Clock.pdf) · [Offline curve explorer](https://github.com/$GITHUB_REPOSITORY/releases/download/$version/Longevity-World-Clock.html) · [Equations and materials](https://github.com/$GITHUB_REPOSITORY/tree/$version)
 
-          The clock now reports [reference years](https://github.com/$GITHUB_REPOSITORY/blob/$version/docs/years.md) alongside the original mortality score. The scale starts at 18 and projects beyond 79. Complete measurements are required. No man in the study had all 15 readings. The scale is experimental and does not predict lifespan.
+          Both scales use an [age-informed reference](https://github.com/$GITHUB_REPOSITORY/blob/$version/docs/years.md). We estimate missing survey measurements using the respondent's age and other tests. Your own age is never an input. The mortality equations are unchanged from v2026-12-21.1, but the same score can give a different reading in years.
+
+          All 15 readings for men or nine for women are required. No man in the study had a complete panel. The scale starts at 18 and projects beyond 79. High readings are especially uncertain. Reference years do not predict lifespan.
 
           Source revision $GITHUB_SHA. SHA256SUMS covers both downloads.
           EOF

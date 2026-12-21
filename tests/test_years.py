@@ -11,7 +11,9 @@ import pytest
 
 from lwc.files import RESULTS, ROOT, read_json
 from lwc.lock import verify_reference
-from lwc.reference import AGES, Reference, annual_weights, exact_older_ages, reweight_years
+from lwc.reference import exact_older_ages
+from lwc.reference_ci import reweight_years
+from lwc.reference_map import AGES, Reference, annual_weights
 from lwc.score import biological_age, score
 from lwc.years import Scale, scale_for
 
@@ -29,9 +31,10 @@ def test_exact_room_and_continuous_tail():
     panel = artificial_panel()
     ref = Reference.fit(panel)
     assert ref.slope == pytest.approx(0.01)
-    assert ref.mass.sum() == pytest.approx(62)
-    assert ref.projected_mass.sum() == pytest.approx(1)
-    assert ref.projected == pytest.approx(np.full(len(ref.projected), 0.8))
+    assert sum(g.below(100) for g in ref.rooms.values()) == pytest.approx(62)
+    assert ref.project(100, at=80) == pytest.approx(1)
+    assert ref.project(0.79999, at=80) == 0
+    assert ref.project(0.80001, at=80) == pytest.approx(1)
     assert ref.evaluate(np.array([0.01, 0.18, 0.20, 0.50, 0.8, 0.86, 1.1, 3.7])) == pytest.approx(
         [18, 18, 20, 50, 80, 86, 110, 370]
     )
@@ -139,9 +142,9 @@ def test_frozen_reference_and_audit(side, n, young, older):
         assert d["survival"]["deltas"]["years-score"]["diff"] == pytest.approx(0, abs=1e-12)
     assert s(-1) == 18
     assert 18 < s(-0.22) < 20
-    assert 80 < s(0.85) < s(1.0) < s(1.2) < s(4.0)
-    assert s(1.2) > 100
-    assert s(4.0) - s(3.5) == pytest.approx(0.5 / s.slope)
+    assert 75 < s(0.85) < 80 < s(1.0) < s(1.2) < 100 < s(1.5)
+    last = (s.first_tick + len(s.years) - 1) / s.ticks_per_score
+    assert s(last + 0.5) - s(last) == pytest.approx(0.5 / s.slope)
     for bad in [None, True, "18", math.nan, math.inf, -math.inf]:
         with pytest.raises(ValueError):
             s(bad)
@@ -206,7 +209,11 @@ def test_frozen_reference_and_audit(side, n, young, older):
 def test_complete_synthetic_profiles(side, floor, low, high):
     path = ROOT / "examples" / (side + ".json")
     example = read_json(path)
-    assert biological_age(side, example | floor) == 18.0
+    # More possible scores populate the low tail. These examples now display
+    # 18.0 without being exact ties on the unrounded reference.
+    minimum = biological_age(side, example | floor)
+    assert 18.0 < minimum < 18.00002
+    assert f"{minimum:.1f}" == "18.0"
     assert 18 < biological_age(side, example | low) < 20
     assert biological_age(side, example | high) > 80
     for key in ("age", "birth_year", "date_of_birth", "followup", "predicted_age"):

@@ -1,8 +1,8 @@
 """Correlation completion and conditional prediction using training biomarkers alone.
 
 Locations and scales are empirical. Pair-specific moments exclude unavailable
-values. Two covariance estimates separate the age-adjusted geometry of MFA
-from prediction of missing inputs, which has no age available.
+values. The age-adjusted geometry is used for MFA and for population
+reference draws. Individual research scores use the unadjusted geometry.
 """
 
 from dataclasses import dataclass
@@ -96,20 +96,30 @@ def mfa(r):
     return groups, d, axes, val
 
 
-def detrend(z, frame, w, age):
+def age_basis(ages):
+    """The five contrasts used in both MFA and the population reference."""
+    spline = CubicSpline(np.linspace(20, 79, 6), np.eye(6), bc_type="natural")
+    return spline(ages)[:, 1:]
+
+
+def fit_trends(z, frame, w, age):
+    """Weighted observed-only regressions. Do not estimate unmeasured cells."""
     wave = pd.get_dummies(frame.wave, dtype=float).to_numpy()
-    design = wave
-    if age:
-        spline = CubicSpline(np.linspace(20, 79, 6), np.eye(6), bc_type="natural")
-        design = np.column_stack((wave, spline(frame.age)[:, 1:]))
+    design = np.column_stack((wave, age_basis(frame.age))) if age else wave
     x = z.copy()
+    coefficients = []
     for j in range(x.shape[1]):
         good = np.isfinite(x[:, j])
         sw = np.sqrt(w[good])
         a = design[good]
         beta = np.linalg.lstsq(a * sw[:, None], x[good, j] * sw, rcond=1.0e-9)[0]
         x[good, j] -= a @ beta
-    return x
+        coefficients.append(beta)
+    return x, np.column_stack(coefficients)
+
+
+def detrend(z, frame, w, age):
+    return fit_trends(z, frame, w, age)[0]
 
 
 @dataclass

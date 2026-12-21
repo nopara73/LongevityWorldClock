@@ -5,7 +5,7 @@ Exact ages in the 80s supply a separate check. They never set the slope.
 No survival time, death status or personal age enters the score.
 """
 
-from dataclasses import asdict, dataclass
+from dataclasses import asdict
 
 import numpy as np
 import pandas as pd
@@ -16,15 +16,51 @@ from .files import RESULTS, write_json
 from .lock import reference_hashes, verify, verify_reference
 from .measure import measure
 from .rank import compare
+from .reference_checks import check_recovery
+from .reference_ci import RESAMPLES, sampling_intervals
+from .reference_draws import DRAWS, MASS, SEED, THIGH, SurveySampler
+from .reference_map import ANCHOR_START, FIT_START, Reference, annual_weights, scores_at, trend
 from .source import WAVES, linked_wave
 from .splits import partition, sample
-from .years import FLOOR, PROJECT_FROM, Scale
+from .years import FLOOR, PROJECT_FROM
 
-AGES = np.arange(FLOOR, PROJECT_FROM)
-FIT_START = 55
-ANCHOR_START = 70
-RESAMPLES = 2000
-TICKS = 2000
+PREVIOUS = "v2026-12-21.1"
+READINGS = np.array(
+    [
+        18,
+        18.01,
+        18.05,
+        18.1,
+        18.25,
+        18.5,
+        19,
+        20,
+        22,
+        25,
+        30,
+        35,
+        40,
+        45,
+        50,
+        55,
+        60,
+        65,
+        70,
+        75,
+        79,
+        80,
+        85,
+        90,
+        95,
+        100,
+        110,
+        120,
+        125,
+        150,
+        175,
+        200,
+    ]
+)
 
 
 def extra_ages(keys):
@@ -76,141 +112,6 @@ def scored_frame(sex, model, people, x):
     return f.sort_values(["age", "score"], kind="stable")
 
 
-def annual_weights(f):
-    if not np.array_equal(np.sort(f.age.unique()), AGES) or f.sex.nunique() != 1:
-        raise ValueError("One sex and every reference age required")
-    return (f.w / f.groupby("age").w.transform("sum")).to_numpy()
-
-
-def trend(medians, start=FIT_START):
-    """Ordinary slope across annual medians, one vote per year of age."""
-    eligible = AGES >= start
-    x = AGES[eligible]
-    x = x - x.mean()
-    b = (medians[..., eligible] @ x) / (x @ x)
-    if not np.all(np.isfinite(b) & (b > 0)):
-        raise ValueError("A rising older-age trend is required for extrapolation")
-    return b
-
-
-def positive_part(x, w, scores):
-    """Weighted sum of max(score - x, 0) with one sort for many scores."""
-    order = np.argsort(x, kind="stable")
-    k = np.searchsorted(x[order], scores, side="left")
-    mass = np.r_[0.0, np.cumsum(w[order])]
-    moment = np.r_[0.0, np.cumsum((x * w)[order])]
-    return np.maximum(scores * mass[k] - moment[k], 0.0)
-
-
-@dataclass
-class Reference:
-    """In-memory empirical distributions. Only aggregates leave the study."""
-
-    scores: np.ndarray
-    mass: np.ndarray
-    projected: np.ndarray
-    projected_mass: np.ndarray
-    slope: float
-
-    @classmethod
-    def fit(cls, f, start=FIT_START, factor=1.0):
-        w = annual_weights(f)
-        values = np.array(
-            [quantiles(g.score.values, g.w.values, [0.5])[0] for _, g in f.groupby("age")]
-        )
-        b = float(trend(values, start) * factor)
-        if not np.isfinite(b) or b <= 0:
-            raise ValueError("Cannot extrapolate without a positive slope")
-        x = f.score.to_numpy()
-        a = f.age.to_numpy()
-        anchor = a >= ANCHOR_START
-        # Each age represents [a, a+1). Shift the last decade from its
-        # annual midpoints to 80, keeping the spread of individual scores.
-        at80 = x[anchor] + (PROJECT_FROM - 0.5 - a[anchor]) * b
-        return cls(x, w, at80, w[anchor] / (PROJECT_FROM - ANCHOR_START), b)
-
-    def evaluate(self, scores):
-        x = np.asarray(scores)
-        i = np.argsort(self.scores, kind="stable")
-        counts = np.r_[0.0, np.cumsum(self.mass[i])]
-        measured = counts[np.searchsorted(self.scores[i], x, side="left")]
-        # Integrate P(X80 + b*(t-80) < s) from t=80 to infinity analytically.
-        extra = positive_part(self.projected, self.projected_mass, x) / self.slope
-        return FLOOR + measured + extra
-
-    def export(self):
-        # Aggregate on regular score ticks. Include a point strictly above
-        # every empirical knot, where the continuation is exactly linear.
-        start = int(np.floor(min(self.scores.min(), self.projected.min()) * TICKS)) - 1
-        last = int(np.ceil(max(self.scores.max(), self.projected.max()) * TICKS)) + 1
-        ticks = np.arange(start, last + 1) / TICKS
-        values = self.evaluate(ticks).round(7).tolist()
-        return Scale(start, TICKS, self.slope, tuple(values))
-
-
-def resample_weights(f, seed):
-    """Rao–Wu survey bootstrap. Draw n_h−1 PSUs within each masked stratum."""
-    rng = np.random.default_rng(seed)
-    units = f.groupby(["wave", "stratum", "psu"]).ngroup()
-    strata = f.groupby(["wave", "stratum"]).ngroup()
-    ids = pd.DataFrame({"unit": units, "stratum": strata}).drop_duplicates().sort_values("unit")
-    draws = np.zeros((len(ids), RESAMPLES))
-    for _, g in ids.groupby("stratum"):
-        n = len(g)
-        if n < 2:
-            raise ValueError("Insufficient survey units to resample this stratum")
-        draws[g.unit.values] = rng.multinomial(n - 1, [1 / n] * n, size=RESAMPLES).T * n / (n - 1)
-    for start in range(0, RESAMPLES, 40):
-        yield draws[:, start : start + 40].T[:, units.values] * f.w.to_numpy()
-
-
-def reweight_years(scores, ages, weights):
-    """Rows sorted by age then score. Normalize in-place for the reference sum."""
-    boundaries = np.searchsorted(ages, np.arange(FLOOR, PROJECT_FROM + 1))
-    medians = []
-    for left, right in zip(boundaries[:-1], boundaries[1:], strict=True):
-        cw = np.cumsum(weights[:, left:right], axis=1)
-        if np.any(cw[:, -1] <= 0):
-            raise ValueError("A resampled age has zero weight")
-        weights[:, left:right] /= cw[:, [-1]]
-        halfway = cw[:, -1] / 2
-        idx = (cw >= halfway[:, None]).argmax(1)
-        v = scores[idx + left].copy()
-        tie = np.abs(cw[np.arange(len(idx)), idx] - halfway) < 2e-10 * halfway
-        for row in np.flatnonzero(tie):
-            nxt = np.flatnonzero(cw[row] > cw[row, idx[row]])
-            if len(nxt):
-                v[row] = (v[row] + scores[left + nxt[0]]) / 2
-        medians.append(v)
-    return np.column_stack(medians)
-
-
-def sampling_intervals(f, seed):
-    """Pointwise median intervals, refitting the reference but fixing the equations."""
-    f = f.sort_values(["age", "score"], kind="stable")
-    x = f.score.to_numpy()
-    a = f.age.to_numpy()
-    ix = np.argsort(x, kind="stable")
-    anchor = a >= ANCHOR_START
-    estimates, slopes = [], []
-    for weights in resample_weights(f, seed):
-        medians = reweight_years(x, a, weights)
-        beta = trend(medians)
-        slopes.extend(beta)
-        cumulative = np.column_stack([np.zeros(len(weights)), np.cumsum(weights[:, ix], axis=1)])
-        measured = cumulative[np.arange(len(weights))[:, None], np.searchsorted(x[ix], medians)]
-        x80 = x[anchor] + (PROJECT_FROM - 0.5 - a[anchor]) * beta[:, None]
-        mass = weights[:, anchor] / (PROJECT_FROM - ANCHOR_START)
-        projected = np.stack(
-            [positive_part(v, m, s) for v, m, s in zip(x80, mass, medians, strict=True)]
-        )
-        estimates.append(FLOOR + measured + projected / beta[:, None])
-    return (
-        np.percentile(np.vstack(estimates), [2.5, 97.5], axis=0).T,
-        np.percentile(slopes, [2.5, 97.5]).tolist(),
-    )
-
-
 def distribution(g):
     w = g.w.to_numpy()
     q1, mid, q3 = quantiles(g.years.to_numpy(), w, [0.25, 0.5, 0.75])
@@ -236,21 +137,85 @@ def check_survival(g, people):
     )
 
 
-def describe(f, people, seed):
-    """Fit on ages 18–79, then apply the identical map to the older check."""
-    use = f.age.lt(PROJECT_FROM)
-    ref = Reference.fit(f[use])
+def compare_scales(f, old, scale, probes, intervals):
+    """Every person keeps exactly the same mortality score on both scales."""
+    before = f.score.map(old).to_numpy()
+    change = f.score.map(scale).to_numpy() - before
+    w = annual_weights(f)
+    ranges = {}
+    for name, lo, hi in [("lowest_5", 0, 0.05), ("highest_5", 0.95, 1), ("highest_1", 0.99, 1)]:
+        a, b = quantiles(before, w, [lo, hi])
+        take = (before >= a) & (before <= b)
+        ranges[name] = dict(
+            n=int(take.sum()), median_change=float(quantiles(change[take], w[take], [0.5])[0])
+        )
+    return dict(
+        slope=old.slope,
+        median_absolute_change=float(quantiles(abs(change), w, [0.5])[0]),
+        tails=ranges,
+        readings=[
+            dict(before=float(y), score=float(q), after=scale(float(q)), change_interval=interval)
+            for y, q, interval in zip(READINGS, probes, intervals, strict=True)
+        ],
+    )
+
+
+def describe(f, people, seed, sampler, x):
+    """Build the reference from draws, then map the unchanged age-free study scores."""
+    measured = f[f.age.lt(PROJECT_FROM)]
+    old = Reference.fit(measured).export()
+    probes = scores_at(old, READINGS)
+    inputs = x.loc[measured.index]
+    draws = sampler.draw(inputs, measured.age, n=DRAWS, seed=SEED + sampler.sex)
+    # Check the original conditional estimator against the previous study pipeline.
+    np.testing.assert_allclose(
+        sampler.point_scores(inputs, sampler.ids), measured.score, atol=1e-10, rtol=0
+    )
+    complete = measured.complete.to_numpy()
+    if complete.any():
+        actual = measured.score.to_numpy()[complete, None]
+        if not np.allclose(draws[complete], actual, atol=1e-10, rtol=0):
+            raise ArithmeticError("A fully measured reference score changed")
+    ref = Reference.fit(measured, draws)
     scale = ref.export()
     f = f.copy()
     f["years"] = f.score.map(scale)
-    measured = f[use]
     error = np.abs(ref.evaluate(f.score.to_numpy()) - f.years.to_numpy())
     if error.max() >= 0.05:
         raise ArithmeticError("Review rounding error in the published conversion")
-    ci, trend_ci = sampling_intervals(measured, seed)
+
+    # Vary only the projected trend, keeping the same annual mixtures throughout.
+    points = np.array([-0.22, 0.0, 0.85, 1.0, 1.2, 1.5, 2.0])
+    medians = ref.medians()
+    slopes = {
+        "half_slope": ref.slope * 0.5,
+        "one_and_half_slope": ref.slope * 1.5,
+        "start_at_50": float(trend(medians, start=50)),
+        "start_at_65": float(trend(medians, start=65)),
+    }
+    sensitivity = {
+        key: {"slope": b, "years": ref.evaluate(points, slope=b).tolist()}
+        for key, b in slopes.items()
+    }
+    sensitivity.update(
+        scores=points.tolist(),
+        published=[scale(float(x)) for x in points],
+        empirical=ref.evaluate(points).tolist(),
+    )
+    del ref
+    print("Resampling reference and earlier scale", flush=True)
+    ci, trend_ci, delta = sampling_intervals(measured, draws, seed, probes, old, scale)
     annual = [
-        dict(age=int(a), **distribution(g), lo=float(low), hi=float(high))
-        for (a, g), (low, high) in zip(measured.groupby("age"), ci, strict=True)
+        dict(
+            age=int(a),
+            **distribution(g),
+            lo=float(low),
+            hi=float(high),
+            mixture_median_score=float(median),
+        )
+        for (a, g), (low, high), median in zip(
+            f[f.age.lt(PROJECT_FROM)].groupby("age"), ci, medians, strict=True
+        )
     ]
     # The age projection cannot use 80+ people to learn how to extrapolate.
     checks = {}
@@ -272,34 +237,20 @@ def describe(f, people, seed):
     for label, g in original.groupby(partition(original)):
         checks[label] = check_survival(g, people)
 
-    # Vary the projected distribution from the same 70–79 scores.
-    probes = np.array([-0.22, 0.0, 0.85, 1.0, 1.2, 1.5, 2.0])
-    alternatives = {
-        "half_slope": Reference.fit(measured, factor=0.5),
-        "one_and_half_slope": Reference.fit(measured, factor=1.5),
-        "start_at_50": Reference.fit(measured, start=50),
-        "start_at_65": Reference.fit(measured, start=65),
-    }
-    sensitivity = {
-        key: {"slope": r.slope, "years": r.evaluate(probes).tolist()}
-        for key, r in alternatives.items()
-    }
-    sensitivity.update(
-        scores=probes.tolist(),
-        published=[scale(float(x)) for x in probes],
-        empirical=ref.evaluate(probes).tolist(),
-    )
+    print("Checking the scale with hidden observations", flush=True)
     report = dict(
         n=len(measured),
         complete=int(measured.complete.sum()),
         missing_term_fraction=float(np.average(1 - measured.observed, weights=measured.w)),
-        slope=ref.slope,
+        slope=scale.slope,
         slope_interval=trend_ci,
         max_lookup_error=float(error.max()),
         mean_lookup_error=float(error.mean()),
         annual=annual,
         checks=checks,
         sensitivity=sensitivity,
+        previous=compare_scales(measured, old, scale, probes, delta),
+        recovery=check_recovery(f, x, sampler, draws, old),
     )
     return scale, report
 
@@ -307,12 +258,14 @@ def describe(f, people, seed):
 def build():
     verify()
     models = {sex: Model.frozen(sex, "primary") for sex in (1, 2)}
-    keys = sorted(set(models[1].shape.keys) | set(models[2].shape.keys))
+    keys = sorted({MASS, THIGH} | set(models[1].shape.keys) | set(models[2].shape.keys))
     main, values, _ = sample("coverage", joint=True)
     extra, edge_values = extra_ages(keys)
     people = pd.concat([main, extra], verify_integrity=True)
     x = pd.concat([values[keys], edge_values], verify_integrity=True)
     reports = {
+        "previous_release": PREVIOUS,
+        "draws_per_person": DRAWS,
         "reference_ages": [FLOOR, PROJECT_FROM - 1],
         "fit_start": FIT_START,
         "anchor_start": ANCHOR_START,
@@ -320,7 +273,10 @@ def build():
     }
     for sex, side, seed in ((1, "men", 447891), (2, "women", 104913)):
         frame = scored_frame(sex, models[sex], people, x)
-        scale, reports[side] = describe(frame, people, seed)
+        xx = x.loc[frame.index]
+        sampler = SurveySampler(models[sex], xx)
+        print(side, "building age-informed distributions", flush=True)
+        scale, reports[side] = describe(frame, people, seed, sampler, xx)
         write_json(RESULTS / f"years-{side}.json", dict(sex=side, **asdict(scale)))
         print(side, reports[side]["n"], "reference participants, slope", scale.slope, flush=True)
     write_json(RESULTS / "reference.json", reports)

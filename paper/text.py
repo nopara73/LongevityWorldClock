@@ -17,7 +17,7 @@ STEPS = [
     ("Test mortality rankings within age groups", "screen"),
     ("Group related tests and fit sparse curves", "model"),
     ("Reproduce the held-out comparisons", "reproduce"),
-    ("Translate mortality scores into reference years", "years"),
+    ("Convert scores to years using age-informed reference distributions", "years"),
 ]
 WHY = (
     "People of the same age face different mortality risks, and we want to know "
@@ -41,7 +41,7 @@ def equation(side, form):
     sex = rf"\mathrm{{{side}}}"
     rows.append(
         rf"\mathrm{{LWC}}_{{{sex}}} = &\; {FLOOR} + \int_{{{FLOOR}}}^{{\infty}} "
-        rf"F_{{{sex},a}}\!\left(S_{{{sex}}}\right)\,\mathrm{{d}}a"
+        rf"\widehat{{F}}_{{{sex},a}}\!\left(S_{{{sex}}}\right)\,\mathrm{{d}}a"
     )
     body = (" " + r"\\" + "\n").join(rows)
     return "```math\n" + r"\begin{aligned}" + "\n" + body + "\n" + r"\end{aligned}" + "\n```"
@@ -87,8 +87,10 @@ def spec(info, study, side):
         f"gave a C-index of **{interval(test['all']['estimates']['small'])}**.",
         "A larger unitless score $S$ predicts earlier death in a comparable pair. "
         "The clock expresses its rank in [reference years](years.md). "
-        "At each age $a$, $F$ gives the fraction with lower scores. "
-        "Each age has equal weight, with an upward projection from 80 onward.",
+        r"At each survey age $a$, $\widehat{F}$ estimates the fraction with lower scores. "
+        f"We use each survey respondent’s age to simulate {study.reference['draws_per_person']:,} "
+        "profiles when tests are missing. Each age has equal weight, with an upward projection "
+        "from 80 onward. Your own age never enters the calculation.",
         equation(side, f),
         f"[Download the offline curve explorer]({download(info, TOOL)}) · "
         f"[Full-precision functions](../results/formula-primary-{side}.json) · "
