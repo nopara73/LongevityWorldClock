@@ -1,6 +1,6 @@
 # Longevity World Clock (LWC)
 
-Status: Seeking Feedback · [Download Paper (PDF, v2026-12-21.6)](https://github.com/nopara73/LongevityWorldClock/releases/download/v2026-12-21.6/Longevity-World-Clock.pdf) · [Open Calculator](https://nopara73.github.io/LongevityWorldClock/)
+Status: Seeking Feedback · [Download Paper (PDF, v2026-12-21.7)](https://github.com/nopara73/LongevityWorldClock/releases/download/v2026-12-21.7/Longevity-World-Clock.pdf) · [Open Calculator](https://nopara73.github.io/LongevityWorldClock/)
 
 ## Abstract
 
@@ -11,7 +11,7 @@ What are they all trying to measure? Health. And what are biological aging clock
 Whereas most biological aging clocks start with the biomarkers available in a particular dataset, we approach biological age estimation as a biomarker discovery problem. We set out to inventory *all the ways a human being can be measured.* We systematically evaluate their individual and combined predictive value for all-cause mortality.\
 **Our ultimate ambition is to develop a biological aging clock worth optimizing for.**
 
-## [Men · 15 inputs](docs/men.md) · no fully measured holdout cases
+## [Men · 15 inputs](docs/men.md)
 
 ```math
 \underbrace{\mathrm{LWC}_{\mathrm{men}}}_{\text{Biological age in years}}
@@ -26,7 +26,7 @@ Whereas most biological aging clocks start with the biomarkers available in a pa
 \right)\,\mathrm{d}a
 ```
 
-## [Women · 9 inputs](docs/women.md) · 764 fully measured in the holdout
+## [Women · 9 inputs](docs/women.md)
 
 ```math
 \underbrace{\mathrm{LWC}_{\mathrm{women}}}_{\text{Biological age in years}}
