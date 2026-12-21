@@ -5,17 +5,18 @@
 The expression in parentheses adds the measured contributions to form a unitless mortality score. A larger sum predicts earlier death in a comparable pair. At each reference age $a$, $\widehat{F}$ estimates the fraction with lower scores. Adding these fractions to 18 gives [biological age in years](years.md). We use each survey respondent’s age to simulate 1,024 profiles when tests are missing. Each age has equal weight, with an upward projection from 80 onward. Your own age never enters the calculation.
 
 ```math
-\underbrace{\mathrm{LWC}_{\mathrm{women}}}_{\text{Biological age in years}}
+\underbrace{\mathrm{LWC}_{\mathrm{women}}}_{\substack{\text{Biological age}\\\text{in years}}}
 = 18 + \int_{18}^{\infty} \widehat{F}_{\mathrm{women},a}\!\left(
 \begin{aligned}
-&g_{1}(\mathrm{Waist}) + g_{2}(\mathrm{PEF}) + g_{3}(\mathrm{FPG}) \\
-&{}+ g_{4}(\mathrm{RDW}) + g_{5}(\mathrm{UACR}) + g_{6}(\mathrm{Alb}) \\
-&{}+ g_{7}(\mathrm{CAL}) + g_{8}(\mathrm{Waist/Thigh})
+&g_{1}\!\left(\text{Waist circumference}\right) + g_{2}\!\left(\text{Peak expiratory flow}\right) \\
+&{}+ g_{3}\!\left(\text{Fasting plasma glucose}\right) + g_{4}\!\left(\text{Red cell distribution width}\right) \\
+&{}+ g_{5}\!\left(100\,\frac{\text{Urine albumin}}{\text{Urine creatinine}}\right) + g_{6}\!\left(\text{Serum albumin}\right) \\
+&{}+ g_{7}\!\left(\text{Mean gum attachment loss}\right) + g_{8}\!\left(\frac{\text{Waist circumference}}{\text{Thigh circumference}}\right)
 \end{aligned}
 \right)\,\mathrm{d}a
 ```
 
-[Open latest calculator](https://nopara73.github.io/LongevityWorldClock/) · [Download this version](https://github.com/nopara73/LongevityWorldClock/releases/download/v2026-12-21.7/Longevity-World-Clock.html) · [Full-precision functions](../results/formula-primary-women.json) · [Years table](../results/years-women.json) · [Measurement protocols](measurements.md) · [Curve checks](curves.md)
+[Open latest calculator](https://nopara73.github.io/LongevityWorldClock/) · [Download this version](https://github.com/nopara73/LongevityWorldClock/releases/download/v2026-12-21.8/Longevity-World-Clock.html) · [Full-precision functions](../results/formula-primary-women.json) · [Years table](../results/years-women.json) · [Measurement protocols](measurements.md) · [Curve checks](curves.md)
 
 ## Worked example
 
@@ -40,7 +41,7 @@ python -m lwc.score --sex women --input examples/women.json
 
 ## How the curves add up
 
-UACR is 100 × urine albumin in mg/L divided by urine creatinine in mg/dL. Waist and thigh are both measured in cm. Their ratio is unitless.
+For the urine albumin-to-creatinine ratio in mg/g, multiply urine albumin in mg/L by 100 and divide by urine creatinine in mg/dL. Waist and thigh are both measured in cm. Their ratio is unitless.
 
 Each row adds one value to the score. The last column counts the development folds in which that term appeared at the chosen budget.
 

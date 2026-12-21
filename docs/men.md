@@ -5,19 +5,22 @@
 The expression in parentheses adds the measured contributions to form a unitless mortality score. A larger sum predicts earlier death in a comparable pair. At each reference age $a$, $\widehat{F}$ estimates the fraction with lower scores. Adding these fractions to 18 gives [biological age in years](years.md). We use each survey respondent’s age to simulate 1,024 profiles when tests are missing. Each age has equal weight, with an upward projection from 80 onward. Your own age never enters the calculation.
 
 ```math
-\underbrace{\mathrm{LWC}_{\mathrm{men}}}_{\text{Biological age in years}}
+\underbrace{\mathrm{LWC}_{\mathrm{men}}}_{\substack{\text{Biological age}\\\text{in years}}}
 = 18 + \int_{18}^{\infty} \widehat{F}_{\mathrm{men},a}\!\left(
 \begin{aligned}
-&f_{1}(\mathrm{SBP}) + f_{2}(\mathrm{Waist}) + f_{3}(\mathrm{Grip}) \\
-&{}+ f_{4}(\mathrm{SRI}) + f_{5}(\mathrm{FEV_1}) + f_{6}(\mathrm{PEF}) \\
-&{}+ f_{7}(\mathrm{HbA1c}) + f_{8}(\mathrm{RDW}) + f_{9}(\mathrm{CysC}) \\
-&{}+ f_{10}(\mathrm{UACR}) + f_{11}(\mathrm{Alb}) + f_{12}(\mathrm{CRP}) \\
-&{}+ f_{13}(\mathrm{CAL}) + f_{14}(\mathrm{Grip/Mass}) + f_{15}(\mathrm{WWI})
+&f_{1}\!\left(\text{Mean systolic blood pressure}\right) + f_{2}\!\left(\text{Waist circumference}\right) \\
+&{}+ f_{3}\!\left(\text{Handgrip strength}\right) + f_{4}\!\left(\text{Sleep regularity index}\right) \\
+&{}+ f_{5}\!\left(\text{Forced expiratory volume in one second}\right) \\
+&{}+ f_{6}\!\left(\text{Peak expiratory flow}\right) + f_{7}\!\left(\text{Glycated hemoglobin}\right) \\
+&{}+ f_{8}\!\left(\text{Red cell distribution width}\right) + f_{9}\!\left(\text{Serum cystatin C}\right) \\
+&{}+ f_{10}\!\left(100\,\frac{\text{Urine albumin}}{\text{Urine creatinine}}\right) + f_{11}\!\left(\text{Serum albumin}\right) \\
+&{}+ f_{12}\!\left(\text{C-reactive protein}\right) + f_{13}\!\left(\text{Mean gum attachment loss}\right) \\
+&{}+ f_{14}\!\left(\frac{\text{Handgrip strength}}{\text{Body mass}}\right) + f_{15}\!\left(\frac{\text{Waist circumference}}{\sqrt{\text{Body mass}}}\right)
 \end{aligned}
 \right)\,\mathrm{d}a
 ```
 
-[Open latest calculator](https://nopara73.github.io/LongevityWorldClock/) · [Download this version](https://github.com/nopara73/LongevityWorldClock/releases/download/v2026-12-21.7/Longevity-World-Clock.html) · [Full-precision functions](../results/formula-primary-men.json) · [Years table](../results/years-men.json) · [Measurement protocols](measurements.md) · [Curve checks](curves.md)
+[Open latest calculator](https://nopara73.github.io/LongevityWorldClock/) · [Download this version](https://github.com/nopara73/LongevityWorldClock/releases/download/v2026-12-21.8/Longevity-World-Clock.html) · [Full-precision functions](../results/formula-primary-men.json) · [Years table](../results/years-men.json) · [Measurement protocols](measurements.md) · [Curve checks](curves.md)
 
 ## Worked example
 
@@ -48,7 +51,7 @@ python -m lwc.score --sex men --input examples/men.json
 
 ## How the curves add up
 
-UACR is 100 × urine albumin in mg/L divided by urine creatinine in mg/dL. Grip divided by mass uses kgf/kg. WWI is waist in cm divided by the square root of body mass in kg. The same reading can enter several curves.
+For the urine albumin-to-creatinine ratio in mg/g, multiply urine albumin in mg/L by 100 and divide by urine creatinine in mg/dL. Use handgrip strength in kgf, body mass in kg and waist circumference in cm. Weight-adjusted waist divides the circumference by the square root of body mass. The same reading can enter several curves.
 
 Each row adds one value to the score. The last column counts the development folds in which that term appeared at the chosen budget.
 
