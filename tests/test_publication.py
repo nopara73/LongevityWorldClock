@@ -90,8 +90,7 @@ def test_readme_contract(study):
     for i, side in enumerate(SIDES):
         h, eq = formulas[2 * i : 2 * i + 2]
         f = study[side]["formula"]
-        assert h.startswith("## [" + side.title()) and f"({f'docs/{side}.md'})" in h
-        assert f"{len(f['fields'])} inputs" in h
+        assert h == f"## [{side.title()} · {len(f['fields'])} inputs](docs/{side}.md)"
         assert eq == text.equation(side, f) and eq in generated[f"docs/{side}.md"]
         assert eq.startswith("```math\n") and eq.endswith("\n```")
         # A score and an unrelated age equation could satisfy two substring

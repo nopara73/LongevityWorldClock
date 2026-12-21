@@ -82,13 +82,9 @@ def readme(info, study):
         *ABSTRACT,
     ]
     for side in SIDES:
-        d = study[side]
-        n = d["audit"]["verified"]["complete"]
-        label = f"{side.title()} · {len(d['formula']['fields'])} inputs"
-        evidence = (
-            f"{n:,} fully measured in the holdout" if n else "no fully measured holdout cases"
-        )
-        parts.extend([f"## [{label}](docs/{side}.md) · {evidence}", equation(side, d["formula"])])
+        form = study[side]["formula"]
+        label = f"{side.title()} · {len(form['fields'])} inputs"
+        parts.extend([f"## [{label}](docs/{side}.md)", equation(side, form)])
     parts.append("## Steps to reproduce")
     parts.append(
         "\n".join(f"{i}. [{title}](docs/{slug}.md)" for i, (title, slug) in enumerate(STEPS, 1))
