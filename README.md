@@ -1,14 +1,15 @@
 # Longevity World Clock (LWC)
 
-Status: Seeking Feedback · [Download Paper (PDF, v2026-12-21.5)](https://github.com/nopara73/LongevityWorldClock/releases/download/v2026-12-21.5/Longevity-World-Clock.pdf) · [Open Calculator](https://nopara73.github.io/LongevityWorldClock/)
+Status: Seeking Feedback · [Download Paper (PDF, v2026-12-21.6)](https://github.com/nopara73/LongevityWorldClock/releases/download/v2026-12-21.6/Longevity-World-Clock.pdf) · [Open Calculator](https://nopara73.github.io/LongevityWorldClock/)
 
 ## Abstract
 
 Siim Land, perhaps the healthiest human being alive, came up with his own set of health targets. Bryan Johnson, a longevity influencer, came up with his own. So did Michael Lustgarten, the most meticulous self-experimenter. XPRIZE Healthspan put $101 million behind yet another set of targets. Dr. Brad Stanfield, Peter Attia, Andrew Huberman, the WHO, the American Heart Association, every committee ever assembled to tell us how to be healthy—everyone has their own set of targets.
 
-What are they all trying to measure? Health. And what are biological aging clocks supposed to measure? Health. Biological aging clocks are academia’s attempt to put a single number on the very thing everyone else is trying to optimize. So why isn’t everyone just picking a biological aging clock and trying to beat it? What’s with all the individual lab targets, fitness tests and whatnot? There’s a remarkable disconnect between academia and practice. The Longevity World Clock aims to close this gap.
+What are they all trying to measure? Health. And what are biological aging clocks supposed to measure? Health. Biological aging clocks are academia’s attempt to put a single number on the very thing everyone else is trying to optimize. So why isn’t everyone just picking a biological aging clock and trying to beat it? What’s with all the individual lab targets, fitness tests and whatnot? **There’s a remarkable disconnect between academia and practice. The Longevity World Clock aims to close this gap.**
 
-Whereas most biological aging clocks start with the biomarkers available in a particular dataset, we approach biological age estimation as a biomarker discovery problem. We set out to inventory *all the ways a human being can be measured.* We screen 8,900 candidate entries and test how well the eligible measurements predict all-cause mortality, individually and in combination. Our ultimate ambition is to develop a biological aging clock worth optimizing for.
+Whereas most biological aging clocks start with the biomarkers available in a particular dataset, we approach biological age estimation as a biomarker discovery problem. We set out to inventory *all the ways a human being can be measured.* We systematically evaluate their individual and combined predictive value for all-cause mortality.\
+**Our ultimate ambition is to develop a biological aging clock worth optimizing for.**
 
 ## [Men · 15 inputs](docs/men.md) · no fully measured holdout cases
 
