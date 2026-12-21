@@ -14,7 +14,7 @@ from pypdf import PdfReader
 from scipy.interpolate import CubicSpline
 
 from lwc.files import ROOT, sha256
-from lwc.inputs import compute
+from lwc.inputs import compute, ingredients
 from lwc.score import evaluate
 from lwc.years import Scale
 from paper import build, metadata, text
@@ -97,7 +97,7 @@ def test_readme_contract(study):
         # checks. Require the complete sum to be the argument of the year map.
         lhs, rhs = eq.split("=")
         assert rf"\mathrm{{LWC}}_{{\mathrm{{{side}}}}}" in lhs
-        assert "Biological age in years" in lhs
+        assert r"\substack{\text{Biological age}\\\text{in years}}" in lhs
         start = (
             r"18 + \int_{18}^{\infty} "
             rf"\widehat{{F}}_{{\mathrm{{{side}}},a}}\!\left("
@@ -113,7 +113,7 @@ def test_readme_contract(study):
         )
         prefix = "f" if side == "men" else "g"
         assert actual == " + ".join(
-            rf"{prefix}_{{{j}}}(\mathrm{{{LABELS[t['metric']][0]}}})"
+            rf"{prefix}_{{{j}}}\!\left({LABELS[t['metric']][0]}\right)"
             for j, t in enumerate(f["terms"], 1)
         )
         assert not {"age", "birth", "dob"} & set(f["fields"])
@@ -127,6 +127,40 @@ def test_readme_contract(study):
     assert "age-informed reference" in steps[-1]
     for author in INFO["authors"]:
         assert f'  - name: "{author}"' in generated["CITATION.cff"]
+
+
+def test_equations_spell_out_each_input(study):
+    names = {
+        "sbp": "Mean systolic blood pressure",
+        "waist": "Waist circumference",
+        "grip": "Handgrip strength",
+        "sri": "Sleep regularity index",
+        "fev1": "Forced expiratory volume in one second",
+        "pef": "Peak expiratory flow",
+        "a1c": "Glycated hemoglobin",
+        "rdw": "Red cell distribution width",
+        "cystatin": "Serum cystatin C",
+        "urine_albumin": "Urine albumin",
+        "urine_creatinine": "Urine creatinine",
+        "albumin": "Serum albumin",
+        "crp": "C-reactive protein",
+        "attachment": "Mean gum attachment loss",
+        "mass": "Body mass",
+        "fpg": "Fasting plasma glucose",
+        "thigh": "Thigh circumference",
+    }
+    for side in SIDES:
+        for term in study[side]["formula"]["terms"]:
+            fields = ingredients(term["metric"])
+            args = [rf"\text{{{names[field]}}}" for field in fields]
+            expected = args[0]
+            if len(args) == 2:
+                numerator, denominator = args
+                if fields == ("waist", "mass"):
+                    denominator = rf"\sqrt{{{denominator}}}"
+                factor = r"100\," if fields == ("urine_albumin", "urine_creatinine") else ""
+                expected = rf"{factor}\frac{{{numerator}}}{{{denominator}}}"
+            assert LABELS[term["metric"]][0] == expected
 
 
 @pytest.mark.parametrize("side", SIDES)

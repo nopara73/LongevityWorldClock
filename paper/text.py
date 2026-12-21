@@ -50,22 +50,30 @@ def letter(side):
 
 def equation(side, form):
     """Display the complete mapping from measured inputs to biological age."""
-    pieces = []
+    # The full name of forced expiratory volume needs a line of its own.
+    forced_volume = 81
+    rows = []
+    pending = []
     for i, term in enumerate(form["terms"], 1):
-        symbol = LABELS[term["metric"]][0]
-        pieces.append(rf"{letter(side)}_{{{i}}}(\mathrm{{{symbol}}})")
-    rows = [
-        (r"&" if i == 0 else r"&{}+ ") + " + ".join(pieces[i : i + 3])
-        for i in range(0, len(pieces), 3)
-    ]
+        metric = term["metric"]
+        argument = LABELS[metric][0]
+        if metric == forced_volume and pending:
+            rows.append(pending)
+            pending = []
+        pending.append(rf"{letter(side)}_{{{i}}}\!\left({argument}\right)")
+        if len(pending) == 2 or metric == forced_volume or i == len(form["terms"]):
+            rows.append(pending)
+            pending = []
+    lines = [(r"&{}+ " if i else "&") + " + ".join(row) for i, row in enumerate(rows)]
     sex = rf"\mathrm{{{side}}}"
     return "\n".join(
         [
             "```math",
-            rf"\underbrace{{\mathrm{{LWC}}_{{{sex}}}}}_{{\text{{Biological age in years}}}}",
+            rf"\underbrace{{\mathrm{{LWC}}_{{{sex}}}}}"
+            r"_{\substack{\text{Biological age}\\\text{in years}}}",
             rf"= {FLOOR} + \int_{{{FLOOR}}}^{{\infty}} \widehat{{F}}_{{{sex},a}}\!\left(",
             r"\begin{aligned}",
-            (" " + r"\\" + "\n").join(rows),
+            (" " + r"\\" + "\n").join(lines),
             r"\end{aligned}",
             r"\right)\,\mathrm{d}a",
             "```",
@@ -137,10 +145,12 @@ def spec(info, study, side):
         [
             "\n".join(fields),
             "## How the curves add up",
-            "UACR is 100 × urine albumin in mg/L divided by urine creatinine in mg/dL. "
+            "For the urine albumin-to-creatinine ratio in mg/g, multiply urine albumin in mg/L "
+            "by 100 and divide by urine creatinine in mg/dL. "
             + (
-                "Grip divided by mass uses kgf/kg. WWI is waist in cm divided by the square "
-                "root of body mass in kg. The same reading can enter several curves."
+                "Use handgrip strength in kgf, body mass in kg and waist circumference in cm. "
+                "Weight-adjusted waist divides the circumference by the square root of body mass. "
+                "The same reading can enter several curves."
                 if side == "men"
                 else "Waist and thigh are both measured in cm. Their ratio is unitless."
             ),
