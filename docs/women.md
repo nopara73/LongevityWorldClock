@@ -8,15 +8,15 @@ The expression in parentheses adds the measured contributions to form a unitless
 \underbrace{\mathrm{LWC}_{\mathrm{women}}}_{\substack{\text{Biological age}\\\text{in years}}}
 = 18 + \int_{18}^{\infty} \widehat{F}_{\mathrm{women},a}\!\left(
 \begin{aligned}
-&g_{1}\!\left(\text{Waist circumference}\right) + g_{2}\!\left(\text{Peak expiratory flow}\right) \\
-&{}+ g_{3}\!\left(\text{Fasting plasma glucose}\right) + g_{4}\!\left(\text{Red cell distribution width}\right) \\
-&{}+ g_{5}\!\left(100\,\frac{\text{Urine albumin}}{\text{Urine creatinine}}\right) + g_{6}\!\left(\text{Serum albumin}\right) \\
-&{}+ g_{7}\!\left(\text{Mean gum attachment loss}\right) + g_{8}\!\left(\frac{\text{Waist circumference}}{\text{Thigh circumference}}\right)
+&g_{1}(\text{Waist circumference}) + g_{2}(\text{Peak expiratory flow}) \\
+&{}+ g_{3}(\text{Fasting plasma glucose}) + g_{4}(\text{Red cell distribution width}) \\
+&{}+ g_{5}(\text{Urine albumin-to-creatinine ratio}) + g_{6}(\text{Serum albumin}) \\
+&{}+ g_{7}(\text{Mean gum attachment loss}) + g_{8}(\text{Waist-to-thigh ratio})
 \end{aligned}
 \right)\,\mathrm{d}a
 ```
 
-[Open latest calculator](https://nopara73.github.io/LongevityWorldClock/) · [Download this version](https://github.com/nopara73/LongevityWorldClock/releases/download/v2026-12-21.8/Longevity-World-Clock.html) · [Full-precision functions](../results/formula-primary-women.json) · [Years table](../results/years-women.json) · [Measurement protocols](measurements.md) · [Curve checks](curves.md)
+[Open latest calculator](https://nopara73.github.io/LongevityWorldClock/) · [Download this version](https://github.com/nopara73/LongevityWorldClock/releases/download/v2026-12-21.9/Longevity-World-Clock.html) · [Full-precision functions](../results/formula-primary-women.json) · [Years table](../results/years-women.json) · [Measurement protocols](measurements.md) · [Curve checks](curves.md)
 
 ## Worked example
 
