@@ -1,6 +1,6 @@
 # Longevity World Clock (LWC)
 
-Status: Seeking Feedback · [Download Paper (PDF, v2026-12-21.10)](https://github.com/nopara73/LongevityWorldClock/releases/download/v2026-12-21.10/Longevity-World-Clock.pdf) · [Open Calculator](https://nopara73.github.io/LongevityWorldClock/)
+Status: Seeking Feedback · [Download Paper (PDF, v2026-12-21.11)](https://github.com/nopara73/LongevityWorldClock/releases/download/v2026-12-21.11/Longevity-World-Clock.pdf) · [Open Calculator](https://nopara73.github.io/LongevityWorldClock/)
 
 ## Abstract
 
@@ -45,7 +45,7 @@ Whereas most biological aging clocks start with the biomarkers available in a pa
 
 ## Steps to reproduce
 
-1. [Build the biomarker inventory](docs/inventory.md)
+1. [Inventory all the ways a human being can be measured](docs/inventory.md)
 2. [Define and screen measurements](docs/filters.md)
 3. [Apply the access, evidence and actionability rules](docs/access.md)
 4. [Link surveys and inspect age curves](docs/surveys.md)
