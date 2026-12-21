@@ -15,10 +15,10 @@ The shorter panels kept **91.9% (81.6%–102.4%)** of the full panel’s improve
 
 | Look closer | Men | Women |
 |---|---|---|
-| Full panel and straight lines on the same pairs | [Compare](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-21.11#results/men) | [Compare](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-21.11#results/women) |
-| All readings measured, including shorter alternatives | [Check](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-21.11#direct/men) | [Check](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-21.11#direct/women) |
-| Remove early deaths or change assumptions | [Test](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-21.11#robust/men) | [Test](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-21.11#robust/women) |
-| Compare the previous edition | [Changes](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-21.11#changes/men) | [Changes](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-21.11#changes/women) |
+| Full panel and straight lines on the same pairs | [Compare](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-21.12#results/men) | [Compare](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-21.12#results/women) |
+| All readings measured, including shorter alternatives | [Check](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-21.12#direct/men) | [Check](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-21.12#direct/women) |
+| Remove early deaths or change assumptions | [Test](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-21.12#robust/men) | [Test](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-21.12#robust/women) |
+| Compare the previous edition | [Changes](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-21.12#changes/men) | [Changes](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-21.12#changes/women) |
 
 The later surveys had **no complete records** for either equation. Both tests are exploratory because we had seen earlier results before revising the study. On the internal test, allowing curves to bend gave no clear advantage over straight lines on the same inputs.
 

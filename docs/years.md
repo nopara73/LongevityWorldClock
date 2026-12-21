@@ -2,18 +2,18 @@
 
 In our example, a man has a waist of 90 cm and a thigh circumference of 55 cm. His waist-to-thigh ratio is 1.636. We look up the contributions of both his waist and that ratio. After adding the other terms his score is **0.341161**.
 
-[Follow all seven readings in the men’s example](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-21.11#years/men) · [Follow all nine in the women’s example](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-21.11#years/women)
+[Follow all seven readings in the men’s example](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-21.12#years/men) · [Follow all nine in the women’s example](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-21.12#years/women)
 
 We could look for an age with exactly that median score. But what if he scores below the median at every age?
 
 Instead, imagine one room for each age from 18 to 79, all with the same number of people of his sex. In each room, count the fraction who score below him. If 40% do, that room adds 0.40 years. Start at 18, add all 62 fractions and then add a projection for ages 80 and up.
 
-**18 + 28.56135 + 0.06623 = 46.6 years** · [See every addition](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-21.11#distribution/men)
+**18 + 28.56135 + 0.06623 = 46.6 years** · [See every addition](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-21.12#distribution/men)
 
 A reading of 45 means the fractions add up to 27 years above the floor of 18. Someone can beat the median in every room and still have many people below them. The median age-20 reading is **32.5** years for men and **36.4** for women. This scale would be a poor way to guess someone’s birthday.
 
-- **Missing readings.** Filling each gap with a single expected value can squeeze scores toward the middle. For the reference we instead drew 1,024 possible profiles per person from their age and available measurements. A complete record stays the same across all draws. The personal formula takes all the listed readings and never asks for age. [Men](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-21.11#recovery/men) · [Women](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-21.11#recovery/women)
-- **Beyond 79.** We projected the trend at 55–79 upward without a ceiling. The answer at high scores depends strongly on that assumption. Change it and see how much the result moves. [Men](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-21.11#projection/men) · [Women](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-21.11#projection/women)
+- **Missing readings.** Filling each gap with a single expected value can squeeze scores toward the middle. For the reference we instead drew 1,024 possible profiles per person from their age and available measurements. A complete record stays the same across all draws. The personal formula takes all the listed readings and never asks for age. [Men](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-21.12#recovery/men) · [Women](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-21.12#recovery/women)
+- **Beyond 79.** We projected the trend at 55–79 upward without a ceiling. The answer at high scores depends strongly on that assumption. Change it and see how much the result moves. [Men](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-21.12#projection/men) · [Women](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-21.12#projection/women)
 
 The scale describes a position in these reference groups. It cannot tell you how long you’ll live or what a treatment would change.
 
