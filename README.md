@@ -1,6 +1,6 @@
 # Longevity World Clock (LWC)
 
-Status: Seeking Feedback · [Download Paper (PDF, v2026-12-21.3)](https://github.com/nopara73/LongevityWorldClock/releases/download/v2026-12-21.3/Longevity-World-Clock.pdf)
+Status: Seeking Feedback · [Download Paper (PDF, v2026-12-21.4)](https://github.com/nopara73/LongevityWorldClock/releases/download/v2026-12-21.4/Longevity-World-Clock.pdf) · [Open Calculator](https://nopara73.github.io/LongevityWorldClock/)
 
 People of the same age face different mortality risks, and we want to know how much of that difference a practical set of measurements can reveal.
 
