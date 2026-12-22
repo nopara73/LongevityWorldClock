@@ -1135,3 +1135,10 @@
 {"metric":7185,"measure":"Whole-blood MALAT1 expression","allow":false,"route":"Molecular or genetic panel","prior_allow":null,"prior_route":null}
 {"metric":7186,"measure":"Circulating microRNA-21 expression","allow":false,"route":"Molecular or genetic panel","prior_allow":null,"prior_route":null}
 {"metric":7187,"measure":"Faecal Akkermansia muciniphila relative abundance","allow":false,"route":"Molecular or genetic panel","prior_allow":null,"prior_route":null}
+{"metric":7190,"measure":"Whole-body MRI for muscle mass","allow":false,"route":"Imaging or scan","prior_allow":null,"prior_route":null}
+{"metric":7191,"measure":"Other hand maximum","allow":true,"route":"Force gauge","prior_allow":null,"prior_route":null}
+{"metric":7192,"measure":"FFMI by DXA","allow":false,"route":"DXA ingredients","prior_allow":null,"prior_route":null}
+{"metric":7193,"measure":"Cunningham basal metabolic rate (DXA)","allow":false,"route":"DXA ingredients","prior_allow":null,"prior_route":null}
+{"metric":7194,"measure":"Impedance-based fat mass index","allow":false,"route":"Raw impedance","prior_allow":null,"prior_route":null}
+{"metric":7195,"measure":"Impedance fat to fat-free mass ratio","allow":false,"route":"Raw impedance","prior_allow":null,"prior_route":null}
+{"metric":7196,"measure":"Whole-body resistance at 50 kHz","allow":false,"route":"Special apparatus","prior_allow":null,"prior_route":null}

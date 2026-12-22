@@ -264,7 +264,7 @@ def recovery(doc, s):
     )
     y = doc.para(
         y,
-        "We used all seven readings in men. For women we could check eleven together, omitting "
+        f"We used all {s.n_inputs('men')} readings in men. For women we could check {len(s['women']['reference']['recovery']['women']['fields'])} together, omitting "
         "sedimentation rate from the sum. We hid combinations of tests missing from development "
         "participants of the same age and sex, including ratios that use the hidden readings.",
     )

@@ -1,11 +1,42 @@
 """Generate the person-free selection supplement from the frozen evidence chain."""
 
+import re
 from html import escape
+from pathlib import Path
 
 from lwc.files import lines
 from lwc.trace import Ledger
 
-from .study import SIDES, fixed, interval, value
+from .steps import FILTERS
+from .study import SIDES, dataset, fixed, interval, value
+
+
+def criteria(study):
+    """Print counts from the same screening records as the reader and manuscript."""
+    screen = study.screen
+    totals = screen["rounds"]
+    tests = study.screening["tests"]
+    extra = study.supplement["counts"]
+    values = {
+        **screen,
+        **screen["decisions"],
+        **study.access,
+        **study.screening["summary"],
+        **{f"n{i}": n for i, n in enumerate(totals)},
+        **{f"drop{i}": totals[i - 1] - totals[i] for i in (5, 6, 7)},
+        **{f"tests_{s}": sum(t["sex"] == i for t in tests) for i, s in enumerate(SIDES, 1)},
+        "catalogue": study.catalogue_additions,
+        "sources": len(lines("sources")),
+        "reviewed_out": screen["decisions"]["retain"] - totals[1],
+        "omitted": totals[0] - screen["backfilled"] - screen["represented_seeds"],
+        "measured": sum(r["status"] == "Measured" for r in dataset("availability")),
+        "n8": study.phases["summary"]["r8"]["either"],
+        "tests": len(tests),
+        "failed": sum(extra[s]["failed"] for s in SIDES),
+        "hits": sum(len(extra[s]["nonlinear_hits"]) for s in SIDES),
+    }
+    template = Path(__file__).with_name("criteria.md.in").read_text(encoding="utf8")
+    return re.sub(r"@@(\w+)@@", lambda match: f"{values[match[1]]:,}", template)
 
 
 def cell(x):
@@ -20,8 +51,8 @@ def disposition(item):
     if item["exit"] == "selection":
         return "Full panel only"
     if item["exit"] == 11:
-        return "11 · Rank test"
-    return f"{item['exit']} · {item['reason']}"
+        return "Mortality ranking"
+    return f"{FILTERS[item['exit']]} · {item['reason']}"
 
 
 def keytext(row):
@@ -74,8 +105,8 @@ def appendix(study):
     rows = Ledger()
     content = [
         "# Measurement decisions and individual results",
-        "Use Find to search a measurement. The first two tables give all development tests in "
-        "Round 11. The [full disposition table](#disposition) below follows every Round 7 survivor. "
+        "The first two tables give all development mortality tests. The "
+        "[disposition table](#disposition) follows every measurement that reached the data search. "
         "For earlier exclusions, use [the inventory lookup](../provenance/README.md).",
         "The first age is the start of the reference bracket. An open end means there was no "
         "further phase restriction on baseline age. All observed follow-up is retained. A reference "
@@ -114,9 +145,9 @@ def appendix(study):
         content.append("\n".join(table))
     content.append("## Disposition")
     content.append(
-        "Numbers 8–11 indicate the first failed round. A data failure reflects the study archive. "
+        "Each row names the first failed check. A data failure reflects the study archive. "
         "It says nothing about the value of the biomarker in another population. Links open "
-        "the earlier review evidence used for Round 6. Review topics need not be mortality."
+        "the systematic reviews we found. Their topics need not include mortality."
     )
     table = ["| ID | Measurement | Men | Women | Review |", "|---:|---|---|---|---|"]
     reviews = {r["metric"]: r for r in lines("reviews")}

@@ -7,19 +7,8 @@ from lwc.score import contribution
 from lwc.years import FLOOR
 
 from .metadata import CALCULATOR, FULL, PDF, TOOL, download, reader
+from .steps import STEPS as STEPS
 from .study import LABELS, SIDES, fixed, interval, signed, value
-
-STEPS = [
-    ("Inventory all the ways a human being can be measured", "inventory"),
-    ("Define and screen measurements", "filters"),
-    ("Apply the access, evidence and actionability rules", "access"),
-    ("Link cohorts and inspect age curves", "surveys"),
-    ("Test mortality rankings within age groups", "screen"),
-    ("Select sparse panels and tune each biomarker curve", "model"),
-    ("Check the predictions on held-out people", "performance"),
-    ("Convert scores to years using age-informed reference distributions", "years"),
-]
-
 
 # Shared Markdown paragraphs for the paper and README.
 OPENING = (
@@ -114,6 +103,11 @@ def readme(info, study):
         f"<br>We consider ~{study.dna_scale} possible ways a human being can be described. "
         f"Of these, we identify {study.screen['raw']:,} as relevant. "
         "Can you name a metric we missed?"
+    )
+    steps[1] += (
+        "<br>We eliminate duplicates, remove subjective assessments and replace qualitative "
+        "concepts with measurable quantities wherever possible. "
+        f"{study.screen['rounds'][1]:,} biomarkers remain."
     )
     parts.append("\n".join(steps))
     return "\n\n".join(parts) + "\n"

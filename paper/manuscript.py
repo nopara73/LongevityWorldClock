@@ -22,6 +22,7 @@ from .layout import (
 from .metadata import APP, BASE, CALCULATOR, PDF, TOOL, download, reader
 from .reference import boundary_checks, correction, recovery, reference_years
 from .sources import country_results, source_map
+from .steps import STEP_FOR
 from .study import SIDES, dataset, fixed, interval, signed, term_name
 from .text import abstract
 from .turns import curve_comparison, shape_controls
@@ -193,17 +194,17 @@ def discovery(doc, s):
     )
     y = doc.para(
         y + 5,
-        f"We added {s.screen['raw'] - 8900} individual candidates. One missing definition turned out to matter. "
-        "We had included a measure of grip but excluded the sum of the two hands’ best efforts "
-        "because its units were unclear. With the protocol in hand we could test both.",
+        f"The catalogue search added {s.catalogue_additions} candidates. Later steps supplied another "
+        f"{s.screen['backfilled'] + s.screen['later_candidates']} names. Of these, {s.screen['later_candidates']} needed separate screening. "
+        "The rest point to definitions, recommendations or protocols we already used.",
     )
     y = doc.heading(y + 11, "What one row represents")
     y = doc.para(
         y,
-        f"The {s.screen['inventory_rows']:,} rows comprise {s.screen['raw']:,} individual candidates and "
-        f"{s.screen['family_rows']} families. We applied a single decision only when it covered the family. "
-        "An inherited variant stays fixed in adulthood. Blood chemistry requires a decision "
-        "for each test.",
+        f"The {s.screen['inventory_rows']:,} rows comprise {s.screen['raw']:,} individual entries and "
+        f"{s.screen['family_rows']} families. The list includes broad terms and their specific readings. "
+        "For example, heart rate variability appears alongside six ways of measuring it. "
+        "We count each distinct reading once when screening.",
     )
     y = doc.para(
         y + 5,
@@ -221,11 +222,11 @@ def discovery(doc, s):
     doc.text(
         L,
         y + 10,
-        "New candidates and outcomes",
+        "Names we added later",
         SB,
         8.7,
         TEAL,
-        url=reader(doc.info, "inventory/new"),
+        url=reader(doc.info, "inventory/backfilled"),
     )
     doc.text(
         L + B / 2,
@@ -311,7 +312,7 @@ def cohort(doc, s):
     y = doc.heading(y + 12, "Development and test samples")
     y = doc.para(
         y,
-        "In each of 15 samples, a fixed split of participant identifiers reserved about 30% for "
+        f"In each of {s.survey_count} samples, a fixed split of participant identifiers reserved about 30% for "
         "the internal test. The remainder supplied the screening, tuning and fitting data. We reserved "
         "two later US surveys (2015–18) for a separate check with shorter follow-up.",
     )
@@ -338,7 +339,7 @@ def filters(doc, s):
     names = [
         "Individual inventory entries",
         "Distinct quantitative measurements without ratings",
-        "Recognition in 85 sources, directly or by proxy",
+        f"Recognition in {s.screen['documents']} sources, directly or by proxy",
         "No chronological age in the calculation",
         "Physical state or measured capacity, excluding behavior",
         "Practical access to the exact result",
@@ -356,7 +357,9 @@ def filters(doc, s):
         else:
             v = s.phases["summary"][f"r{j}"] if j < 11 else s.screening["summary"]
             a, b, c = v["men"], v["women"], v["either"]
-        rows.append([j, title, a, b, f"{c:,}"])
+        rows.append(
+            [STEP_FOR[j] if STEP_FOR.get(j - 1) != STEP_FOR[j] else "", title, a, b, f"{c:,}"]
+        )
     y = doc.table_title(y + 12, "How the inventory narrowed at each step")
     y = doc.table(
         y - 5,
@@ -371,16 +374,16 @@ def filters(doc, s):
     )
     y = doc.note(
         y + 13,
-        f"Steps 0–7 use one inventory [7]. From Step 8 onward we assessed men and women separately. "
+        f"Steps 1–4 use one inventory [7]. In Step 5 we assessed men and women separately. "
         f"The total counts each measurement once. {s.screening['summary']['both']} passed in both groups.",
     )
     y = doc.heading(y + 10, "Revised access decisions")
     y = doc.para(
         y,
-        "We removed 80 of the 424 earlier passes, including the sleep regularity index [14,15]. A "
-        "nightly summary lacks the minute-by-minute observations needed to calculate it. We restored "
-        "C-peptide, anti-Müllerian hormone and 24-hour urine volume. Of 81 candidates new to this "
-        "step, 27 passed, including combined grip strength.",
+        f"We removed {s.access['removed']} of the {s.access['prior']} earlier passes, including the sleep regularity index [14,15]. "
+        "A nightly summary lacks the minute-by-minute observations needed to calculate it. "
+        f"We restored {s.access['restored']} earlier exclusions. Of {s.access['new']} candidates new to this check, "
+        f"{s.access['new_pass']} passed, including combined grip strength.",
     )
     y = doc.para(
         y + 4,
@@ -407,7 +410,7 @@ def estimand(doc, s):
     )
     y = doc.para(
         y,
-        "At Step 9 we looked for a sustained rise or fall after any early development. "
+        "We looked for a sustained rise or fall after any early development. "
         "If a trend reversed late in life, we asked whether it persisted among people known to live at least "
         "another 15 years. A persistent reversal left us without a single direction for the mortality test.",
     )
@@ -442,7 +445,7 @@ def estimand(doc, s):
     y = doc.heading(y + 12, "Direction of the association")
     y = doc.para(
         y,
-        "At Step 10 we checked the interpretation of the trend separately. C-peptide rose through midlife, "
+        "We checked the interpretation of the trend separately. C-peptide rose through midlife, "
         "but a lower level can reflect either lower insulin demand or reduced insulin production. "
         "That ambiguity excluded it. Higher systolic pressure passed to the next step.",
     )
@@ -735,7 +738,7 @@ def direct(doc, s):
         "Results    /    Direct evidence",
         "Performance on complete records",
         f"The internal test included {s['men']['audit']['measured']['n']:,} men who could use the calculator "
-        "with their own readings. No woman had all twelve inputs measured together.",
+        f"with their own readings. No woman had all {s.n_inputs('women')} inputs measured together.",
     )
     y = doc.para(
         y,
@@ -815,15 +818,16 @@ def direct(doc, s):
     )
     y = doc.note(
         y + 13,
-        "The five-input panel uses peak flow, red cell distribution width, serum albumin and the two urine "
-        "readings. The eleven-input panel omits sedimentation rate and refits the other terms.",
+        "The smaller men’s panel uses peak flow, red cell distribution width, serum albumin and the two urine "
+        "readings. The smaller women’s panel omits sedimentation rate and refits the other terms.",
     )
-    y = doc.heading(y + 9, "A direct check of eleven of twelve readings")
+    n = len(s["women"]["reference"]["recovery"]["women"]["fields"])
+    y = doc.heading(y + 9, f"A direct check of {n} of {s.n_inputs('women')} readings")
     v = s.participation["women"]["direct"]["results"]
     delta = v["deltas"]["reconstructed-observed_sum"]
     y = doc.para(
         y,
-        f"In {v['n']:,} women we could also keep the twelve-input coefficients and simply omit the "
+        f"In {v['n']:,} women we could also keep the published coefficients and simply omit the "
         f"sedimentation term. The remaining terms gave C = {interval(v['estimates']['observed_sum'])}. "
         f"Estimating the missing term changed C by {interval(delta, 'diff', 4)} on the same {v['pairs']:,} pairs.",
     )
@@ -845,8 +849,8 @@ def access_comparison(doc, s):
     )
     y = doc.para(
         y,
-        "The men’s equation still needs seven readings. Two tape measurements gave way to C-reactive "
-        "protein and one-second volume. The women’s equation changed from nine to twelve inputs. "
+        f"The men’s equation needs {s.n_inputs('men')} readings. Two tape measurements gave way to C-reactive "
+        f"protein and one-second volume. The women’s equation changed from nine to {s.n_inputs('women')} inputs. "
         "To compare versions, we kept only participants and pairs that both could score.",
     )
     y = doc.table_title(y + 12, "Earlier and current equations, with missing terms estimated")
@@ -887,7 +891,7 @@ def access_comparison(doc, s):
     w = s.comparison["men"]["audit"]["both_measured"]
     y = doc.para(
         y,
-        f"Of the men with all seven current inputs, {w['n']:,} also had everything for the old equation. "
+        f"Of the men with every current input, {w['n']:,} also had everything for the old equation. "
         "We can compare the two scores here without any estimates.",
     )
     y = doc.table_title(y + 11, "Both equations measured in full")
@@ -1231,7 +1235,7 @@ def discussion(doc, s):
     y = doc.para(
         y,
         "A useful next test would collect every reading in a new cohort and apply the published "
-        "equations unchanged. The five- and eleven-input alternatives could be tested on the same people. "
+        "equations unchanged. The smaller alternatives could be tested on the same people. "
         "Repeated examinations would show how much the reading varies before any intervention [2,16].",
     )
     y = doc.para(

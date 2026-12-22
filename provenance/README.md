@@ -2,7 +2,7 @@
 
 [Browse the inventory](../docs/inventory.md) · [How the catalogues changed it](../docs/coverage.md)
 
-The [frozen inventory](../evidence/inventory.jsonl) contains 9,021 individual starting entries and 42 family rows. The original 8,900 rows retain their IDs. Use Python 3.12 from the repository root. These commands run locally with the standard library and the published files.
+The [inventory overview](../docs/inventory.md) gives the current counts for names and families in the [frozen records](../evidence/inventory.jsonl). The original 8,900 rows retain their IDs. Use Python 3.12 from the repository root. These commands run locally with the standard library and the published files.
 
 ```sh
 python -m lwc.trace "grip"
@@ -13,7 +13,7 @@ python -m lwc.trace --metric 53
 
 The lookup matches normalized fragments of measurement names, including Unicode subscripts. Use `raw` for an inventory row, `entry` for a quantitative translation and `metric` for a canonical measurement. The identifiers are separate. One starting item can yield several measurements, and multiple entries can refer to one metric.
 
-`exit` is the first failed round. After Round 7 each sex has its own record. `joint` indicates a term kept for the single-marker results and excluded from the joint fit for the listed reason. `selection` means full panel only. A null exit with a term number identifies an input to the published equation. [Full disposition and mortality table](../docs/eligibility.md)
+`exit` records the first failed filter using the original workbook keys. The [public steps](../README.md#steps-to-reproduce) combine related filters. After modifiability, each sex has its own record. `joint` indicates a term kept for the single-marker results and excluded from the joint fit for the listed reason. `selection` means full panel only. A null exit with a term number identifies an input to the published equation. [Full disposition and mortality table](../docs/eligibility.md)
 
 ## Comparing catalogues
 
@@ -21,7 +21,13 @@ The [snapshot index](comparison-sources.json) records the URLs, SHA-256 hashes, 
 
 The comparison uses the original 8,900 names, ignoring case, punctuation, spaces and accents. The [frozen study](../docs/reproduce.md) needs neither these web pages nor lxml. For the study, the reviewed inventory, sources, routes and decisions are already preserved. Search for a family by name, example or scope, or use `python -m lwc.trace --raw 100001`. A shared exclusion describes the covered family. A null shared exclusion marks a mixed group.
 
-## Recovering the decisions before Round 1
+## Bringing later names back into the inventory
+
+Keep the original wording even after splitting a measurement. For new candidates, add a stable ID, a source and screening decisions through the first exclusion or the last filter. Put aliases, umbrella terms and older names outside the structured records in [other names](../evidence/other_names.jsonl). Run `python -m lwc.backfill --write` before reproducing the study.
+
+The [inventory builder](../lwc/backfill.py) checks proposals, recommendation wording, access records, study protocols, formula inputs and labels. It ignores case and repeated spaces. A `backfill` row links a later name to existing proposal IDs, preserving the distinction between an ingredient, a related topic and the tested measurement. It contributes no extra vote. The [addition list](https://nopara73.github.io/LongevityWorldClock/research/#inventory/backfilled) also shows the candidates that needed their own decisions after [v2026-12-22.4](https://github.com/nopara73/LongevityWorldClock/releases/tag/v2026-12-22.4).
+
+## Recovering the original exclusions
 
 Of the original 8,900 rows, 7,593 have a quantitative mapping in the workbook history. Every one of the other 1,307 is in the [initial exclusions](initial-exclusions.jsonl). The archive contains historical classifications. Some are wrong. We recovered the explanations after the first fit. The current analysis restores row 1221 as metric 7074 and preserves the original error under `history`. The 121 [additional candidates](../docs/coverage.md) have IDs 8907–9027. Family entries begin at 100001. They carry no individual metric codes. See the [change table](../docs/access-changes.md).
 

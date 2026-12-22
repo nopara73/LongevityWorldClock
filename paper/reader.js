@@ -55,7 +55,7 @@ function renderView() {
     const section = sections.findIndex((g) => Object.hasOwn(g, page));
     if (page === "inventory" || /^r([1-9]|1[01])$/.test(page)) {
         const i = page === "inventory" ? 0 : Number(page.slice(1));
-        ix = !i ? 0 : i < 5 ? 1 : i < 8 ? 2 : i < 11 ? 3 : 4;
+        ix = chapterOf(i);
         if (i >= 8 && people.includes(side)) document.body.className = s;
         browserPage(i, next, params);
     } else if (page === "entry" && /^\d+$/.test(next)) {
@@ -63,14 +63,14 @@ function renderView() {
         markup = showEntry(Number(next));
     } else if (page === "test" && /^\d+$/.test(next)) {
         const n = measures[next]?.exit ?? 11;
-        ix = n < 5 ? 1 : n < 8 ? 2 : n < 11 ? 3 : 4;
+        ix = chapterOf(n);
         markup = showMetric(Number(next), people.includes(detail) ? detail : null);
         if (people.includes(detail)) s = detail;
     } else if (page === "sources") {
-        ix = 1;
+        ix = chapterOf(2);
         markup = showDocs();
     } else if (page === "surveys") {
-        ix = 3;
+        ix = chapterOf(8);
         markup = showSurveys();
     } else if (section >= 0) {
         ix = 5 + section;

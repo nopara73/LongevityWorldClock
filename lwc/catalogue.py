@@ -2,6 +2,7 @@
 
 from collections import Counter
 
+from .backfill import check
 from .files import RESULTS, lines, write_json
 
 
@@ -39,8 +40,9 @@ def replay():
             raise ValueError(f"Incomplete family review {key}")
     q = lines("quantification")
     indexed(q, "entry")
-    if any(i["raw"] not in individuals for i in q):
+    if any(i["raw"] not in individuals or "backfill" in inventory[i["raw"]] for i in q):
         raise ValueError("Unidentified seed")
+    check(list(inventory.values()), q)
     stages = [individuals]
     primary = indexed(row for row in q if row["decision"] == "retain")
     counts = Counter(row["decision"] for row in q)
@@ -89,6 +91,8 @@ def replay():
         raise ValueError("Incomplete data audit")
     details = dict(
         raw=len(individuals),
+        backfilled=sum("backfill" in row for row in inventory.values()),
+        later_candidates=sum(row.get("origin") == "Later candidate" for row in inventory.values()),
         family_rows=len(families),
         inventory_rows=len(inventory),
         expanded=len(q),

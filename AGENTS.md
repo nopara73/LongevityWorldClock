@@ -8,13 +8,19 @@ The README is generated. Edit [the generator](paper/text.py) and verify its outp
 2. The next paragraph must read `Status: Seeking Feedback · Download Paper (PDF, v2026-12-20.3) · Open Calculator`, replacing the example version with the current UTC CalVer. Link the entire download phrase to that release's PDF and `Open Calculator` to the live [GitHub Pages calculator](https://nopara73.github.io/LongevityWorldClock/).
 3. Follow the status line with `## Abstract` and the paper’s full abstract. Generate both from the same source in [paper/text.py](paper/text.py). Keep the wording, emphasis and paragraph breaks identical, with the text grouped into a few compact paragraphs. Do not add a separate introduction.
 4. Show the men's and women's **biological age in years** formulas, in that order, generated from the exact scoring files as GitHub display math. Spell out each measurement inside the equation. Give derived measurements their full names and keep their calculations in the linked specifications. Each must be one complete equation with the sum of every fitted term inside its sex-specific conversion to years. A unitless mortality score alone is never a clock formula. Fail the release if the matching years scale is missing or the conversion is omitted. Use only the sex and distinct input count in each heading, for example `Men · 15 inputs`. Link the heading to the units, curves, coefficients and year scale. Report holdout coverage in the paper's validation results and the linked specifications. Never omit a term to make the display shorter.
-5. End with `## Steps to reproduce` and a single numbered list. Use progressive disclosure. Keep the whole list on one short screen, at most eight linked titles of at most ten words each. Follow the first title with the inventory description using the current coverage estimate and individual candidate count. Link each step to a detailed Markdown page. Start with the inventory, cover every filter and the sparse nonlinear analysis, then finish with interpretation in years.
+5. End with `## Steps to reproduce` and a single numbered list. Use progressive disclosure. Keep the whole list on one short screen, at most eight linked titles of at most ten words each. Follow the first two titles with their approved descriptions and generated counts. Step 2 covers only measurement definitions, duplicates and subjectivity. Step 3 covers guidelines and recommendations alone. Apply the age and behavior filters later. Use the same step numbers throughout the publication. Keep workbook round numbers internal. Link each step to a detailed Markdown page. Start with the inventory, cover every filter and the sparse nonlinear analysis, then finish with interpretation in years.
 
 No badges, introductory boilerplate, hand-edited equations, installation section or changelog in the README. Keep instructions in linked pages.
 
 ## Writing for the reader
 
 From the README, let a curious reader follow the investigation from the inventory to a person's age without reading code. Open with the problem that motivates the investigation. Each step should answer a question the previous step made the reader want to ask. Make clear why the question matters before explaining how we tackled it. Show the evidence, use real examples for hard ideas and let the findings lead to the next question. Keep the structure flexible, the technical details separate and the reader's path checked against each release.
+
+## Inventory and numbers
+
+Add every measurement discovered at any stage to the starting inventory, including splits, proxies, variants, ingredients and rejected ideas. Keep the original wording and parents. Link alternate names to their decisions, screen genuinely new measurements from the start and run `python -m lwc.backfill --write` before reproduction.
+
+Generate current numbers from the released evidence and results wherever they appear. Check the README, paper, calculator, reader and appendices against those records before publishing. Fail the release on disagreement. Label historical comparisons with their edition.
 
 ## Scientific integrity
 

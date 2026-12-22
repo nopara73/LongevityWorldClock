@@ -22,7 +22,7 @@ def sources(study, link):
         "For the survival comparison, though, we need each person’s own reading and follow-up. "
         "We never attach one study’s deaths to another study’s measurements. "
         "Two people enter a pair only within the same sample, sex and age in years at examination.",
-        f"{link('surveys', 'See enrollment and follow-up')} · {link('test/911', 'Follow chair rises through every round')}",
+        f"{link('surveys', 'See enrollment and follow-up')} · {link('test/911', 'Trace the chair test through the study')}",
         "## From examinations to comparable pairs",
         f"**{study.survey_count} samples supplied training records.** Each had its own internal "
         "test group. We used two later US waves to check a change of period. The last row "
@@ -63,12 +63,12 @@ def sources(study, link):
         )
         + ".",
         "## What changed",
-        "**The previous edition ended with 56 measurements. This one ends with "
+        "**Version v2026-12-21.12 ended with 56 measurements. This edition has "
         f"{study.screening['summary']['either']}.** The five-rise test "
         "entered and the laboratory frailty index left. Counting each measurement once also "
         "hides three tests that passed in women for the first time after passing only in men. "
         "[See the changes by sex and why some curves changed for the same people](model-decisions.md#why-the-total-stayed-at-56).",
-        "The preceding edition restricted the combination search to nine US survey samples. "
+        "Version v2026-12-21.12 restricted the combination search to nine US survey samples. "
         "That decision excluded erythrocyte sedimentation rate. We reopened the search to every "
         "eligible sample and repeated the earlier filters. This is an exploratory revision.",
         "The new samples supplied about half the weight in the training comparisons. Most of "
@@ -158,7 +158,7 @@ def sources(study, link):
         f"**Japan illustrates the limit.** Both Japanese studies provided useful candidate tests, "
         f"but none of the {jp['n']:,} men in their internal test samples had a single term of the "
         "final equation measured. That row tests estimates based on other readings. "
-        "We cannot tell how the calculator would perform in those men given all seven inputs.",
+        "We cannot tell how the calculator would perform in those men given every input.",
         "We also hid the Costa Rican chair test when estimating missing readings for the three-country fit. "
         "That way both fits could use the same information about each person. "
         f"{link('robust/men', 'Inspect the men’s comparisons')} · {link('robust/women', 'Inspect the women’s comparisons')}",
@@ -385,7 +385,7 @@ def country_results(doc, s):
         y + 5,
         "Only ESR entered a selected equation, in women. Among the women’s joint candidates, "
         "only serum albumin and systolic pressure overlapped directly with ESR. A modern cohort measuring "
-        "all twelve would test the assumption that the estimated relationships carry over.",
+        "the complete panel would test the assumption that the estimated relationships carry over.",
     )
     doc.text(L, y + 10, "Which tests overlapped", SB, 8.7, TEAL, url=doc.source("docs/cohorts.md"))
     doc.jump(R, y + 10, "direct", "Measured subsets", "right")

@@ -56,8 +56,15 @@ class Ledger:
         if not self.reviews.keys() <= self.omitted.keys():
             raise ValueError("Unmatched audit review")
         self.quant = defaultdict(list)
-        for row in lines("quantification"):
+        self.proposals = indexed(lines("quantification"), "entry")
+        for row in self.proposals.values():
             self.quant[row["raw"]].append(row)
+        self.backfilled = {k for k, r in self.raw.items() if "backfill" in r}
+        self.named = defaultdict(list)
+        for k in sorted(self.backfilled):
+            for role, entries in self.raw[k]["backfill"].items():
+                for entry in entries:
+                    self.named[entry].append({"raw": k, "role": role})
         # Retain historical exclusions even when a later measurement correction is accepted.
         self.restored = {1221: 7074}
         if any(
@@ -66,8 +73,9 @@ class Ledger:
         ):
             raise ValueError("Untraceable inventory correction")
         if (
-            self.omitted.keys() & self.quant.keys()
-        ) != self.restored.keys() or self.raw.keys() != self.omitted.keys() | self.quant.keys():
+            (self.omitted.keys() & self.quant.keys()) != self.restored.keys()
+            or self.raw.keys() != self.omitted.keys() | self.quant.keys() | self.backfilled
+        ):
             raise ValueError("Unaccounted inventory entry")
         for k, v in self.omitted.items():
             if self.raw[k]["name"] != v["label"]:
@@ -129,6 +137,18 @@ class Ledger:
             item = self.families[k]
             return dict(**item, shared_exclusion=item["family"]["terminal"])
         entry = dict(**self.raw[k])
+        if k in self.backfilled:
+            # Link to the specific proposal, not all siblings of the same parent.
+            # The result belongs to that proposal, never to a guideline heading.
+            linked = []
+            for role, refs in entry["backfill"].items():
+                for ref in refs:
+                    q = self.proposals[ref]
+                    detail = self.metric(q["metric"]) if "metric" in q else {"exit": 1}
+                    linked.append(
+                        dict(role=role, entry=ref, parent=q["raw"], label=q["name"], result=detail)
+                    )
+            return dict(**entry, linked=linked)
         if k in self.omitted:
             entry.update(history=self.omitted[k], recheck=self.reviews.get(k))
             if k not in self.quant:
@@ -140,6 +160,7 @@ class Ledger:
                 {
                     "entry": q["entry"],
                     "mapping": q["decision"],
+                    "inventory_names": self.named[q["entry"]],
                     "label": q["name"],
                     "result": detail,
                 }

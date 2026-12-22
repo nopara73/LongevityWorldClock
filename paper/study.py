@@ -3,36 +3,12 @@
 import math
 from statistics import median
 
-from lwc.files import RESULTS, ROOT, read_json
+from lwc.files import RESULTS, ROOT, lines, read_json
+from lwc.names import LABELS as LABELS
 from lwc.score import contribution, evaluate, formula
 from lwc.years import scale_for
 
 SIDES = ("men", "women")
-# Full measurement name for GitHub math, compact chart/table label, and unit.
-LABELS = {
-    7: ("Mean systolic blood pressure", "Systolic pressure", "mmHg"),
-    20: ("Waist circumference", "Waist", "cm"),
-    53: ("Handgrip strength", "Hand grip", "kgf"),
-    75: ("Sleep regularity index", "Sleep regularity", "points"),
-    81: ("Forced expiratory volume in one second", "FEV1", "L"),
-    82: ("Forced vital capacity", "FVC", "L"),
-    83: ("One-second volume to forced vital capacity ratio", "FEV1 / FVC", "ratio"),
-    1594: ("Mid-expiratory flow", "Mid-expiratory flow", "L/s"),
-    84: ("Peak expiratory flow", "Peak flow", "L/min"),
-    85: ("Fasting plasma glucose", "Fasting glucose", "mg/dL"),
-    87: ("Glycated hemoglobin", "HbA1c", "%"),
-    106: ("Red cell distribution width", "Red cell width, CV", "%"),
-    117: ("Serum cystatin C", "Cystatin C", "mg/L"),
-    118: ("Urine albumin-to-creatinine ratio", "Urine albumin / creatinine", "mg/g"),
-    123: ("Serum albumin", "Serum albumin", "g/dL"),
-    135: ("Erythrocyte sedimentation rate", "Sedimentation rate", "mm/h"),
-    958: ("Serum glucose", "Serum glucose", "mg/dL"),
-    1125: ("C-reactive protein", "C-reactive protein", "mg/L"),
-    6641: ("Relative grip strength", "Grip / mass", "kgf/kg"),
-    7074: ("Combined handgrip strength", "Both hand maxima", "kgf"),
-    7048: ("Waist-to-thigh ratio", "Waist / thigh", "ratio"),
-    7052: ("Weight-adjusted waist index", "Waist / square root of mass", "cm/√kg"),
-}
 # Concise labels used only where a second line would make a chart too busy.
 SHORT = {135: "ESR", 118: "Urine ACR", 106: "RDW", 7052: "Weight-adjusted waist", 1125: "CRP"}
 
@@ -134,6 +110,23 @@ class Study:
     def __init__(self):
         self.sides = SIDES
         self.screen = dataset("screen")
+        self.catalogue_additions = sum(
+            r.get("origin") in ("Catalogue comparison", "Family review") and "family" not in r
+            for r in lines("inventory")
+        )
+        access = lines("access")
+        self.access = dict(
+            prior=sum(r["prior_allow"] is True for r in access),
+            removed=sum(r["prior_allow"] is True and not r["allow"] for r in access),
+            restored=sum(r["prior_allow"] is False and r["allow"] for r in access),
+            new=sum(r["prior_allow"] is None for r in access),
+            new_pass=sum(r["prior_allow"] is None and r["allow"] for r in access),
+        )
+        if (
+            len(access) != self.screen["rounds"][4]
+            or sum(r["allow"] for r in access) != self.screen["rounds"][5]
+        ):
+            raise ValueError("Access totals disagree with the decisions")
         # Catalogue scale only. A genotype and a methylation fraction are different
         # readings even at the same locus. Neither count enters a screening denominator.
         self.catalogues = read_json(ROOT / "provenance" / "comparison-sources.json")
@@ -204,6 +197,9 @@ class Study:
                 > 1e-9
             ):
                 raise ValueError("Holdout estimates disagree")
+
+    def n_inputs(self, side):
+        return len(self[side]["formula"]["fields"])
 
     def __getitem__(self, side):
         return self.data[side]

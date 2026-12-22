@@ -54,14 +54,14 @@ The selected panels now need seven and twelve readings. Sedimentation rate enter
 
 ### Why the total stayed at 56
 
-Compare [the previous screen](https://github.com/nopara73/LongevityWorldClock/blob/v2026-12-21.12/docs/screen.md) with [this one](screen.md). Each column counts measurements. A test that passes in both groups contributes once to “Either”.
+Compare [the previous screen](https://github.com/nopara73/LongevityWorldClock/blob/v2026-12-21.12/docs/screen.md) with [the international revision](https://github.com/nopara73/LongevityWorldClock/blob/v2026-12-22.1/docs/screen.md). Each column counts measurements. A test that passes in both groups contributes once to “Either”.
 
-| Round | Men | Women | Either |
+| Check | Men | Women | Either |
 |---|---:|---:|---:|
-| 8 · Data | 158 → 161 | 157 → 160 | 158 → 161 |
-| 9 · Age trend | 100 → 101 | 103 → 109 | 123 → 125 |
-| 10 · Direction | 52 → 52 | 56 → 61 | 61 → 63 |
-| 11 · Survival | 45 → 44 | 51 → 54 | 56 → 56 |
+| Data | 158 → 161 | 157 → 160 | 158 → 161 |
+| Age trend | 100 → 101 | 103 → 109 | 123 → 125 |
+| Direction | 52 → 52 | 56 → 61 | 61 → 63 |
+| Survival | 45 → 44 | 51 → 54 | 56 → 56 |
 
 We gained three measurements with linked data. Five fast chair rises passed the mortality screen in women. Directly measured LDL lacked a consistent trend and DHEA-S lacked a clear direction. The two calculated LDL measures have separate records.
 
@@ -78,6 +78,6 @@ We checked the effect of that change with the same 7,935 men and 8,480 women who
 | Men | 0.125 → 0.184 | 0.150 → 0.150 |
 | Women | 0.128 → 0.187 | 0.152 → 0.152 |
 
-The observed age bands still shift between two and three abnormal results. The fitted median, which allows each survey its own starting level, is now flat. [FI-Lab](https://nopara73.github.io/LongevityWorldClock/research/#test/6615) therefore left at Round 9 despite its earlier association with mortality. In women the same weighting change moved the [visual acuity](https://nopara73.github.io/LongevityWorldClock/research/#test/1770/women) curve the other way. With the same 7,596 women, the fitted endpoints changed from 0.096 and 0.106 to 0.0005 and 0.101 logMAR. Decisions on measurements with only a few common values can be sensitive to this choice.
+The observed age bands still shift between two and three abnormal results. The fitted median, which allows each survey its own starting level, is now flat. [FI-Lab](https://nopara73.github.io/LongevityWorldClock/research/#test/6615) therefore failed the age trend check despite its earlier association with mortality. In women the same weighting change moved the [visual acuity](https://nopara73.github.io/LongevityWorldClock/research/#test/1770/women) curve the other way. With the same 7,596 women, the fitted endpoints changed from 0.096 and 0.106 to 0.0005 and 0.101 logMAR. Decisions on measurements with only a few common values can be sensitive to this choice.
 
 [Download the previous study browser](https://github.com/nopara73/LongevityWorldClock/releases/download/v2026-12-21.12/Longevity-World-Clock-Study.html) · [Current age curves](https://nopara73.github.io/LongevityWorldClock/research/#r9) · [Studies and protocol differences](cohorts.md)

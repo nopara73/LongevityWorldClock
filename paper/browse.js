@@ -7,30 +7,13 @@ const raw = book.raw,
     measures = book.metrics,
     allRaw = Object.values(raw),
     allMetrics = Object.values(measures);
-const chapters = [
-    ["inventory", "Inventory"],
-    ["r1", "Definitions"],
-    ["r5", "Practical tests"],
-    ["r8", "Age profiles"],
-    ["r11", "Survival"],
-    ["joint", "Choosing a panel"],
-    ["results", "Testing the clock"],
-    ["years", "Reading the clock"],
-];
-const roundNames = [
-    "Inventory",
-    "Identity",
-    "Recognition",
-    "Age-free",
-    "Behavior",
-    "Access",
-    "Evidence",
-    "Change",
-    "Data",
-    "Trajectory",
-    "Direction",
-    "Survival",
-];
+const chapters = book.chapters.map((c) => [c.view, c.label]);
+const roundNames = book.filters;
+const chapterOf = (i) => book.chapters.findIndex((c) => c.filters.includes(i));
+const stepLabel = (i) => {
+    const index = chapterOf(i);
+    return "Step " + (index + 1) + " · " + book.chapters[index].label;
+};
 const methodNames = {
     joint: "From finalists to inputs",
     gaps: "Missing tests",
@@ -176,13 +159,40 @@ function spark(
             ink += `<circle cx="${px(x)}" cy="${py(y)}" r="4.4" fill="${color || "#b25223"}" stroke="white" stroke-width="1.1"><title>${tex(l)}</title></circle>`;
     return `<figure><figcaption>${tex(ylabel)}</figcaption><svg class="plot" viewBox="0 0 ${W} ${H}" role="img" aria-label="${tex(desc)}">${ink}</svg>${legend ? `<div class="legend">${usable.map((r, i) => `<span><i style="background:${r.color || ["var(--accent)", "#bd592e", "#5d739d", "#98702c"][i % 4]}"></i>${tex(r.name)}</span>`).join("")}</div>` : ""}<figcaption>${desc}</figcaption></figure>`;
 }
-const variants = {};
-for (const r of allRaw) for (const q of r.choices) if (q.metric) (variants[q.metric] ??= []).push(q);
+const variants = {}, proposalById = {}, inventoryNames = {}, allNames = {};
+for (const r of allRaw) {
+    for (const q of r.choices) {
+        proposalById[q.entry] = q;
+        if (q.metric) (variants[q.metric] ??= []).push(q);
+    }
+    for (const [role, ids] of Object.entries(r.backfill || {})) {
+        for (const id of ids) {
+            (inventoryNames[id] ??= {})[role] ??= r.raw;
+            (allNames[id] ??= new Set()).add(r.raw);
+        }
+    }
+}
+const allReferences = (r) => [...new Set(Object.values(r.backfill || {}).flat())].map(
+    (id) => proposalById[id],
+);
+const laterGroup = (r) => {
+    if (r.origin === "Later candidate") return "screened";
+    if (!r.backfill) return null;
+    if (r.backfill.proposal) return "defined";
+    return Object.keys(r.backfill).every((k) => k === "target") ? "guidance" : "other";
+};
+const groupNames = {
+    screened: "Screened separately",
+    defined: "Definitions",
+    guidance: "Recommendation terms",
+    other: "Other names and protocols",
+};
+const isCatalogue = (r) => ["Catalogue comparison", "Family review"].includes(r.origin);
 const sourceNames = (r) => r.urls.map((url) => sourceLink(url)).join(" · ");
 const owners = (k) => variants[k] || [];
 const outgoing = (status) =>
     typeof status === "number"
-        ? "Out in " + status
+        ? "Out · " + roundNames[status]
         : status === "joint"
           ? "Set aside"
           : status === "selection"
@@ -223,6 +233,7 @@ function topic(k) {
         first.domain,
         first.kind,
         ...owners(k).map((q) => [q.name, raw[q.raw].name]),
+        ...owners(k).flatMap((q) => [...(allNames[q.entry] || [])].map((id) => raw[id].name)),
         r.decisions[2]?.target,
         r.decisions[5]?.route,
         shorthand[k] || "",
@@ -266,7 +277,7 @@ const inRound = (m, i, sex) =>
         : !!m[sex === "either" ? people[0] : sex] &&
           (!Number.isInteger(actualStage(m, sex)) || actualStage(m, sex) >= i);
 const keptIn = (m, i, sex) => inRound(m, i, sex) && actualStage(m, sex) !== i;
-const rawAction = (r) =>
+const rawAction = (r) => r.backfill ? groupNames[laterGroup(r)] :
     !r.choices.length
         ? r.old.reason === "cover"
             ? "Related test kept"
@@ -299,16 +310,16 @@ const individualList = allRaw.filter((r) => !r.family);
 const domains = ordered(countsBy(individualList, (r) => r.domain));
 const familySize = (f) => (typeof f.count === "number" ? fmt(f.count) : tex(f.count));
 const familyDecision = (f) =>
-    f.terminal ? "Out in " + f.terminal + " · " + roundNames[f.terminal] : "Mixed";
-function catalogueGrid(list, view, filter) {
-    return `<div class="grid">${list.map(([key, n]) => `<a href="#${view}?${filter}=${encodeURIComponent(key)}" style="--amount:${(n / list[0][1]) * 100}%">${tex(key)} <strong>${fmt(n)}</strong></a>`).join("")}</div>`;
+    f.terminal ? "Out · " + roundNames[f.terminal] : "Mixed";
+function catalogueGrid(list, view, filter, from) {
+    return `<div class="grid">${list.map(([key, n]) => `<a href="#${view}?${from ? `from=${encodeURIComponent(from)}&amp;` : ""}${filter}=${encodeURIComponent(key)}" style="--amount:${(n / list[0][1]) * 100}%">${tex(key)} <strong>${fmt(n)}</strong></a>`).join("")}</div>`;
 }
 function makeTabs(i) {
-    const group = i === 0 ? [] : i < 5 ? [1, 2, 3, 4] : i < 8 ? [5, 6, 7] : [8, 9, 10, 11];
-    return group.length
+    const group = book.chapters[chapterOf(i)].filters;
+    return group.length > 1
         ? choose(
-              group.map((z) => ["r" + z, z + " · " + roundNames[z], z === i]),
-              "Rounds",
+              group.map((z) => ["r" + z, roundNames[z], z === i]),
+              "Filters in this step",
           )
         : "";
 }
@@ -331,7 +342,7 @@ function reasonShort(m, i, sex) {
     if (i === 6) return tex(d.note) + (d.reference ? " " + sourceLink(d.reference, "Review") : "");
     if (i === 7) return tex(d.reason);
     if (!f) return "—";
-    if (!inRound(m, i, sex)) return `<span class="sub">Out in ${f.exit}</span>`;
+    if (!inRound(m, i, sex)) return `<span class="sub">${tex(outgoing(f.exit))}</span>`;
     const p = f.phase,
         t = f.mortality;
     if (f.exit === i && i < 11) return mark(tex(f.reason), "cut");
@@ -387,8 +398,10 @@ function catRows(i, sex, view) {
             .filter((r) => {
                 if (r.family) return i === 0 && ["families", "all"].includes(view);
                 if (view === "families") return false;
+                if (view === "backfilled") return !!laterGroup(r);
+                if (i === 1 && r.backfill) return false;
                 if (view === "unmapped") return !r.choices.length;
-                if (view === "new") return !!r.origin;
+                if (view === "new") return isCatalogue(r);
                 if (view === "split") return r.choices.length > 1;
                 if (view === "added") return r.origin || (r.old && r.choices.length);
                 if (view === "rechecked") return r.recheck;
@@ -416,6 +429,7 @@ function catRows(i, sex, view) {
                             ? [r.family.samples, r.family.catalogue, r.family.scope, r.family.unit]
                             : []),
                         ...r.choices.map((c) => c.name + " " + (shorthand[c.metric] || "")),
+                        ...allReferences(r).map((c) => [c.name, raw[c.raw].name, shorthand[c.metric] || ""].join(" ")),
                         ...r.urls.map((u) => new URL(u).hostname),
                     ].join(" "),
                 )),
@@ -470,16 +484,26 @@ function roundRows(row, i, sex, view) {
             ? [heading, total, mark(familyDecision(f)) + `<span class="sub">${tex(f.why)}</span>`]
             : [heading, tex(r.domain), total, mark(familyDecision(f))];
     }
-    if (i === 0 && view === "new") {
+    if (i === 0 && (view === "new" || (view === "backfilled" && !r.backfill))) {
         const c = r.choices[0],
             m = measures[c.metric];
         const note = !m.men
             ? reasonShort(m, m.exit, sex)
             : people.map((s) => sideName(s) + " " + tag(m[s].exit)).join(" ");
+        const outcome = m.men ? note : `${tag(m.exit)}<span class="sub">${note}</span>`;
+        const name = metricLink(c.metric) + `<span class="sub">${tex(c.unit)}</span>`;
+        return view === "backfilled"
+            ? [name + entryLink(r.raw, "Screened separately"), outcome]
+            : [name, entryLink(r.raw, r.domain), outcome];
+    }
+    if (view === "backfilled") {
+        const refs = allReferences(r);
+        const label = laterGroup(r) === "guidance" ? "Related to " : "Links to ";
         return [
-            metricLink(c.metric) + `<span class="sub">${tex(c.unit)}</span>`,
-            entryLink(r.raw, r.domain),
-            m.men ? note : `${tag(m.exit)}<span class="sub">${note}</span>`,
+            entryLink(r.raw) + `<span class="sub">${tex(r.kind)}</span>`,
+            refs.length === 1 && refs[0].metric
+                ? metricLink(refs[0].metric, refs[0].name)
+                : entryLink(r.raw, label + fmt(refs.length) + " readings"),
         ];
     }
     if (q)
@@ -537,6 +561,7 @@ function roundHeads(i, sex, view) {
     if (i === 0 && view === "families")
         return ["Family and examples", "Approximate size", "Shared decision or exceptions"];
     if (i === 0 && view === "new") return ["New candidate", "Entry and source", "Outcome"];
+    if (i === 0 && view === "backfilled") return ["Name and origin", "Outcome or related reading"];
     if (i === 0 && view === "all") return ["Starting entry", "Category", "Unit or scope", "Decision"];
     if (i === 0 || ["unmapped", "split", "added", "rechecked", "different"].includes(view))
         return [
@@ -580,7 +605,8 @@ function browserPage(i, choice, params) {
                   ["all", "All entries"],
                   ["individual", "Individual entries"],
                   ["families", "Families"],
-                  ["new", "New candidates"],
+                  ["new", "Catalogue additions"],
+                  ["backfilled", "Added from later steps"],
                   ["rechecked", "Revisited"],
               ]
             : i === 1
@@ -608,9 +634,12 @@ function browserPage(i, choice, params) {
     if (i === 8) views.push(["no", "No matched profile"]);
     if (i === 11) views.push(["selected", "In the clock"]);
     const view = views.some((v) => v[0] === choice) ? choice : views[0][0];
-    const data = catRows(i, sex, view);
+    const candidates = catRows(i, sex, view);
+    const from = view === "backfilled" && Object.hasOwn(groupNames, params.get("from"))
+        ? params.get("from") : "";
+    const data = from ? candidates.filter(({ raw }) => laterGroup(raw) === from) : candidates;
     let h = step(
-        i ? "Round " + i : "1 · The inventory",
+        stepLabel(i),
         i ? title[0] : "The measurement inventory",
         tex(title[1]),
     );
@@ -622,6 +651,8 @@ function browserPage(i, choice, params) {
         ]);
         if (view === "families")
             h += `<p>A shared exclusion gives one reason that covers the stated scope. Individual tests may have stopped sooner. Where the family is mixed, follow its examples for separate decisions.</p>`;
+        if (view === "backfilled")
+            h += `<p>We added ${fmt(candidates.length)} names found later in the study. ${fmt(book.counts.later_candidates)} needed new decisions. The others lead to existing measurements.</p>`;
         if (view === "new")
             h += `<p>These are the ${fmt(data.length)} additions to the original 8,900. Open a name to see the definition and how far it got. We also restored ${entryLink(1221, "a grip test")} from the original list.</p>`;
     } else {
@@ -639,7 +670,7 @@ function browserPage(i, choice, params) {
             i === 1
                 ? bar("Defining measurements", [
                       ["Starting entries", fmt(prev)],
-                      ["With an output", fmt(book.counts.represented_seeds)],
+                      ["With a direct output", fmt(book.counts.represented_seeds)],
                       ["Proposed readings", fmt(book.counts.expanded)],
                       ["Distinct and objective", fmt(n(1))],
                   ])
@@ -652,7 +683,7 @@ function browserPage(i, choice, params) {
                           : []),
                   ]);
         if (i === 1)
-            h += `<p>One entry can produce several readings. Of ${fmt(book.counts.expanded)} outputs, we merged ${fmt(book.counts.decisions.alias)}, removed ${fmt(book.counts.decisions.rating)} ratings and set aside ${fmt(book.counts.decisions.retain - n(1))} more that still depend on judgment.</p>`;
+            h += `<p>The inventory includes ${pathLink("inventory/backfilled", fmt(book.counts.backfilled) + " names linked to earlier decisions")}. One entry can produce several readings. Of ${fmt(book.counts.expanded)} outputs, we merged ${fmt(book.counts.decisions.alias)}, removed ${fmt(book.counts.decisions.rating)} ratings and set aside ${fmt(book.counts.decisions.retain - n(1))} more that still depend on judgment.</p>`;
         if (i === 11)
             h += `<p>We compared people of the same recorded sex, examination age in years and survey wave. C is the share of comparable pairs ranked correctly, counting ties as half. We required C above 0.50 and an adjusted P value (q) at most 0.05. ${docLink("screen", "See a pair worked out")}</p>`;
         h += quick(i);
@@ -666,7 +697,7 @@ function browserPage(i, choice, params) {
     if (i === 0)
         h += explain(
             "How many possible readings do these rows represent?",
-            `<p>${entryLink(100001, "Genotyping")} could report alleles at roughly 1.17 billion catalogue identifiers. ${entryLink(100005, "DNA methylation")} could report fractions at roughly 28.2 million CpG sites. The catalogue includes variants outside our inherited subset.</p><p>Those are two different kinds of reading, even at the same DNA position. Other catalogues overlap or count tests, panels and formulas in different units. We cannot give a reliable grand total. Only the ${fmt(n(0))} individual entries enter the numerical filters. ${docLink("coverage", "What we compared and what we missed")}</p>`,
+            `<p>${entryLink(100001, "Genotyping")} could report alleles at roughly 1.17 billion catalogue identifiers. ${entryLink(100005, "DNA methylation")} could report fractions at roughly 28.2 million CpG sites. The catalogue includes variants outside our inherited subset.</p><p>Those are two different kinds of reading, even at the same DNA position. Other catalogues overlap or count tests, panels and formulas in different units. We cannot give a reliable grand total. The ${fmt(n(0))} entries include related names. We screen each distinct measurement once. ${docLink("coverage", "What we compared and what we missed")}</p>`,
         );
     const categories = ordered(countsBy(data, (r) => r.domain));
     const selected = categories.some((d) => d[0] === params.get("category"))
@@ -679,7 +710,7 @@ function browserPage(i, choice, params) {
     const sorts = [
         ["source", "Original order"],
         ["name", "A to Z"],
-        ["later", "Went furthest"],
+        ...(view !== "backfilled" || from === "screened" ? [["later", "Went furthest"]] : []),
     ];
     if (i === 11 && sex !== "either") sorts.unshift(["rank", "Highest C"], ["q", "Smallest adjusted P"]);
     if (i === 11 && sex !== "either" && !params.get("sort")) sort = "rank";
@@ -691,6 +722,13 @@ function browserPage(i, choice, params) {
         ]),
         "Disposition",
     );
+    if (view === "backfilled") {
+        const totals = countsBy(candidates, (x) => laterGroup(x.raw));
+        h += choose([["inventory/backfilled", "All " + fmt(candidates.length), !from],
+            ...Object.entries(groupNames).map(([id, label]) =>
+                ["inventory/backfilled?from=" + id, label + " · " + fmt(totals[id] || 0), from === id]),
+        ], "Where the name came from");
+    }
     h += `<div class="bar"><input type="search" id="find" aria-label="Find a measurement" placeholder="Find a name, organ or test" value="${tex(text)}"><select id="selectCategory" aria-label="Filter by category"><option value="">All ${categories.length} categories</option>${userOptions(
         categories.map(([c, n]) => [c, c + " (" + fmt(n) + ")"]),
         selected,
@@ -698,13 +736,13 @@ function browserPage(i, choice, params) {
     if (!i)
         h += explain(
             "Browse the " + categories.length + " categories",
-            catalogueGrid(categories, slug + "/" + view, "category"),
+            catalogueGrid(categories, slug + "/" + view, "category", from),
             false,
         );
     h += `<div class="lineup"><span id="nfound" aria-live="polite"></span><span class="pageNav" id="topPages"></span></div><div id="listing"></div><div class="lineup"><span class="share">Open a name for the evidence.</span><span class="pageNav" id="bottomPages"></span></div>`;
     h += pages(
         !i ? null : i === 1 ? chapters[0] : ["r" + (i - 1), roundNames[i - 1]],
-        i === 11 ? ["joint", "What made it into the model?"] : ["r" + (i + 1), book.rounds[i + 1][0]],
+        i === 11 ? ["joint", "What made it into the model?"] : ["r" + (i + 1), chapterOf(i + 1) === chapterOf(i) ? book.rounds[i + 1][0] : book.chapters[chapterOf(i + 1)].title],
     );
     $("main").innerHTML = h;
     const size = 24;
@@ -767,6 +805,7 @@ function browserPage(i, choice, params) {
         if (change) {
             const p = new URLSearchParams();
             if (i >= 8) p.set("sex", sex);
+            if (from) p.set("from", from);
             if (text) p.set("q", text);
             if (category) p.set("category", category);
             if (sort) p.set("sort", sort);
@@ -796,7 +835,42 @@ function browserPage(i, choice, params) {
 }
 
 const rowT = (round, yes, body, label) =>
-    `<section class="decide"><div><h4>${pathLink("r" + round, round + " · " + roundNames[round])}</h4>${mark(label || (yes ? "Kept" : "Out"), yes ? "keep" : "cut")}</div><div>${body}</div></section>`;
+    `<section class="decide"><div><h4>${pathLink("r" + round, roundNames[round])}</h4>${mark(label || (yes ? "Kept" : "Out"), yes ? "keep" : "cut")}</div><div>${body}</div></section>`;
+function linkedEntry(r) {
+    const targets = new Set(r.backfill.target || []);
+    const related = new Set(Object.entries(r.backfill).filter(([role]) => role !== "target").flatMap(([, refs]) => refs));
+    const tests = [...related].map((id) => proposalById[id]);
+    const title = r.backfill.proposal ? "Where we defined it" :
+        r.backfill.umbrella ? "Which readings does this cover?" :
+        r.backfill.ingredient ? "Where we used this reading" : "Related measurements";
+    let h = step("Inventory · " + r.domain, r.name, tex([r.kind, r.unit].filter(Boolean).join(" · ")));
+    if (tests.length) {
+        h += `<h2>${title}</h2>`;
+        h += table(["Starting entry", "Measurement we screened", "Outcome"], tests.map((q) => [
+            entryLink(q.raw),
+            (q.metric ? metricLink(q.metric, q.name) : tex(q.name)) + `<span class="sub">${tex(q.unit)}</span>`,
+            q.metric ? endLabel(measures[q.metric]) : "Rating removed",
+        ]));
+        if (tests.length === 1 && tests[0].definition && r.backfill.proposal)
+            h += `<p>${tex(tests[0].definition)}</p>`;
+        if (r.backfill.protocol || r.backfill.archive)
+            h += "<p>Open the measurement to see the protocol used at each step. The outcome belongs to the version we screened.</p>";
+        if (r.backfill.ingredient)
+            h += "<p>Each result above uses this reading as an ingredient. We tested the combined result.</p>";
+        h += `<p class="share">${sourceNames(r)}</p>`;
+    }
+    if (targets.size) {
+        h += "<h2>Where the recommendations came in</h2>";
+        h += "<p>We recorded this term when matching measurements to recommendations. The table shows the connection we made. A source can discuss a topic without endorsing every test we linked to it.</p>";
+        h += table(["Measurement we screened", "Connection", "Source"], [...targets].map((id) => {
+            const q = proposalById[id], prior = r.priorMatches?.[id];
+            const d = prior || measures[q.metric].decisions[2], doc = book.docs[d.doc];
+            const status = prior ? "Earlier match. Excluded at definition." : d.match;
+            return [metricLink(q.metric), tex(status), sourceLink(doc.url, doc.source)];
+        }));
+    }
+    return h + pages(["inventory/backfilled", "Names added later"], ["r1", book.chapters[1].title]);
+}
 function showEntry(k) {
     const r = raw[k];
     if (!r) return missingPage();
@@ -832,6 +906,7 @@ function showEntry(k) {
             pages(["inventory/families", "All families"], ["inventory/new", "New individual candidates"])
         );
     }
+    if (r.backfill) return linkedEntry(r);
     const old = r.old,
         re = r.recheck,
         q = r.choices;
@@ -840,7 +915,9 @@ function showEntry(k) {
         r.name,
         tex([r.kind, r.specimen, r.unit].filter(Boolean).join(" · ")),
     );
-    h += `<p>${r.origin ? "Added in the family review" : "Original inventory"} · ${sourceNames(r)}</p>`;
+    const origin = r.origin === "Later candidate" ? "First identified in a later step" :
+        isCatalogue(r) ? "Added in the catalogue comparison" : "Original inventory";
+    h += `<p>${origin} · ${sourceNames(r)}</p>`;
     const related = familyList.filter((x) => x.family.examples.includes(k));
     if (related.length)
         h += `<p class="share">Related families · ${related.map((x) => entryLink(x.raw)).join(" · ")}</p>`;
@@ -855,17 +932,17 @@ function showEntry(k) {
             ["Measurement", "First decision", "Last step"],
             q.map((a) => [
                 (a.metric ? metricLink(a.metric, a.name) : tex(a.name)) +
-                    `<span class="sub">${tex(a.unit)}</span>`,
+                    `<span class="sub">${tex(a.unit)}${inventoryNames[a.entry]?.proposal ? " · " + entryLink(inventoryNames[a.entry].proposal, "Inventory entry") : ""}</span>`,
                 a.decision === "alias"
                     ? "Merged into " + metricLink(a.metric)
                     : a.decision === "rating"
                       ? "Depends on a personal rating"
                       : tex(a.definition || "Defined separately"),
-                a.metric ? endLabel(measures[a.metric]) : "Out in 1",
+                a.metric ? endLabel(measures[a.metric]) : "Rating removed",
             ]),
         );
     }
-    return h + pages(chapters[0], ["r1", "See what the first filter changed"]);
+    return h + pages(chapters[0], ["r1", book.chapters[1].title]);
 }
 function endLabel(m) {
     if (!m.men) return tag(m.exit);
@@ -877,6 +954,9 @@ function initial(m) {
         q = m.decisions;
     let h = step("Measurement · " + r.domain, m.name, tex(m.unit) + " · " + endLabel(m));
     h += `<p class="share">From ${entryLink(r.raw)} · ${sourceNames(r)}</p>`;
+    const linked = [...new Set(owners(k).flatMap((a) => [...(allNames[a.entry] || [])]))];
+    if (linked.length)
+        h += `<p class="share">Also in the inventory · ${linked.map((id) => entryLink(id)).join(" · ")}</p>`;
     if (owners(k).length > 1)
         h += explain(
             "Other names merged into this measurement (" + (owners(k).length - 1) + ")",
@@ -899,7 +979,7 @@ function initial(m) {
         2,
         !!d,
         d
-            ? `<p>${tex(d.match)} · ${tex(d.target)}</p>${d.note ? `<p>${tex(d.note)}</p>` : ""}${sourceLink(doc.url, doc.source)} ${d.ref && d.ref !== doc.url ? sourceLink(d.ref, "Additional record") : ""}`
+            ? `<p>${tex(d.match)} · ${inventoryNames[m.entry]?.target ? entryLink(inventoryNames[m.entry].target) : tex(d.target)}</p>${d.note ? `<p>${tex(d.note)}</p>` : ""}${sourceLink(doc.url, doc.source)} ${d.ref && d.ref !== doc.url ? sourceLink(d.ref, "Additional record") : ""}`
             : m.unmatched
               ? tex(m.unmatched)
               : `No recognition match was recorded for this specific result or a related construct in the ${pathLink("sources", "chosen sources")}. The archive has no per-entry negative search notes.`,
@@ -1146,7 +1226,7 @@ function showMetric(k, which) {
         pages(
             chapters[0],
             m.exit
-                ? ["r" + m.exit, "Other decisions in Round " + m.exit]
+                ? ["r" + m.exit, "Other decisions · " + roundNames[m.exit]]
                 : ["joint", "Compare finalists"],
         )
     );
@@ -1158,7 +1238,7 @@ function showDocs() {
     );
     return (
         step(
-            "Round 2",
+            stepLabel(2),
             "What counted as recognition?",
             "We included clinical recommendations, performance guidance and popular protocols. This choice reflects the project’s priorities. The sources differ in authority. Zero means no retained measurement cited that source as its recorded match.",
         ) +
@@ -1190,7 +1270,7 @@ function studySources(p) {
 function showSurveys() {
     return (
         step(
-            "Round 8",
+            stepLabel(8),
             "Where did follow-up come from?",
             "The study that tells us how fast younger adults can rise from a chair needn’t be the one that follows older adults after the test. The survival comparison always uses measurements and follow-up from the same people.",
         ) +

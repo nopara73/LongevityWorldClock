@@ -64,6 +64,7 @@ def pages(info, study):
         **guide.guide(info, study),
         "docs/curves.md": comparison_guide(study),
         "docs/eligibility.md": ledger.appendix(study),
+        "docs/criteria.md": ledger.criteria(study),
         "docs/access-changes.md": ledger.access_changes(study),
     }
     for side in SIDES:

@@ -4,13 +4,14 @@ import json
 from collections import Counter
 from pathlib import Path
 
-from lwc.catalogue import indexed, lookup
+from lwc.catalogue import indexed, lookup, replay
 from lwc.files import ROOT, lines, read_json
 from lwc.inputs import DERIVED, FIELDS, REPLACED, bill, ingredients
 from lwc.trace import Ledger
 
 from .explorer import payload
 from .metadata import BASE, CALCULATOR, PDF, RESEARCH, download, validate
+from .steps import FILTERS, TITLES, navigation
 from .study import SIDES, dataset
 
 DIR = Path(__file__).parent
@@ -22,12 +23,12 @@ ROUNDS = [
         "Two DNA catalogues alone cover about {dna_scale} possible readings. We grouped large families in single rows so you can still find a test like grip strength.",
     ),
     (
-        "What counts as one measurement?",
+        TITLES["filters"],
         "Blood pressure gives us at least two readings. Two names for the same result count once. A health rating stays subjective on a scale of 1 to 10, so we removed ratings and scores that require them.",
     ),
     (
-        "Which measurements appear in recommendations?",
-        "A recommendation can name the measurement or the ability it tests. A timed run can qualify through aerobic fitness. Our choice of 85 sources shaped this list. An unmatched entry means we recorded no match in those sources.",
+        TITLES["recognition"],
+        "A recommendation can name the measurement or the ability it tests. A timed run can qualify through aerobic fitness. Our choice of {documents} sources shaped this list. An unmatched entry means we recorded no match in those sources.",
     ),
     (
         "Does the result already use age?",
@@ -82,7 +83,17 @@ def catalogue():
         entry["urls"] = [
             sources[candidate[k]]["url"] for k in ("source", "extra") if k in candidate
         ]
-        entry["choices"] = ledger.quant[key]
+        entry["choices"] = ledger.quant.get(key, [])
+        if "backfill" in entry:
+            for ref in entry["backfill"].get("target", []):
+                metric = ledger.proposals[ref]["metric"]
+                record = ledger.evidence[2][metric]
+                if metric not in ledger.stages[1]:
+                    entry.setdefault("priorMatches", {})[ref] = record
+                doc = record["doc"]
+                url = ledger.docs[doc]["url"]
+                if url not in entry["urls"]:
+                    entry["urls"].append(url)
         if key in ledger.omitted:
             entry["old"] = ledger.omitted[key]
         if key in ledger.reviews:
@@ -126,6 +137,9 @@ def catalogue():
 
 def check_counts(browse, study):
     """Reconcile the rendered paths against the independent research outputs."""
+    _, stages, actual = replay()
+    if study.screen != {**actual, "ids": sorted(stages[-1])}:
+        raise ValueError("Reproduce the screen before publishing changed inventory decisions")
     measures = browse["metrics"]
     totals = study.screen["rounds"]
     families = {k: r["family"] for k, r in browse["raw"].items() if "family" in r}
@@ -142,6 +156,14 @@ def check_counts(browse, study):
         ):
             raise ValueError("A catalogue cannot substitute for an individual decision")
     entries = [c for r in browse["raw"].values() for c in r["choices"]]
+    seen = {r["entry"] for r in entries}
+    crosslinks = [r for r in browse["raw"].values() if "backfill" in r]
+    if len(crosslinks) != study.screen["backfilled"] or any(
+        r["choices"] or not r["urls"] or not set(refs) <= seen
+        for r in crosslinks
+        for refs in r["backfill"].values()
+    ):
+        raise ValueError("A later name is missing its source or screening history")
     if Counter(r["decision"] for r in entries) != study.screen["decisions"]:
         raise ValueError("Incomplete list of splits, mergers or ratings")
     for step, count in enumerate(totals[1:], 1):
@@ -210,7 +232,12 @@ def for_readers(info, study):
     return dict(
         **cat,
         models=models,
-        rounds=[(ROUNDS[0][0], ROUNDS[0][1].format(dna_scale=study.dna_scale)), *ROUNDS[1:]],
+        chapters=navigation(),
+        filters=FILTERS,
+        rounds=[
+            (label, body.format(dna_scale=study.dna_scale, documents=study.screen["documents"]))
+            for label, body in ROUNDS
+        ],
         version=info["version"],
         repo=BASE,
         latest=CALCULATOR,

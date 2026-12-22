@@ -643,7 +643,7 @@ function direct(s, d) {
         "7 · Testing the clock",
         "Who took every test?",
         n ? `We could apply the calculator to ${fmt(n)} ${s} using their own readings. These records gave ${fmt(a.measured.pairs)} comparable pairs. In the later surveys no one had every required reading.` :
-            "No woman had all twelve readings measured together. Only NHANES I supplied sedimentation rate, and it didn’t measure most of the other inputs.",
+            `No woman had all ${path.panels.small.fields.length} readings measured together. Only NHANES I supplied sedimentation rate, and it didn’t measure most of the other inputs.`,
     );
     h += rowsC([
         rowC("Internal · estimates allowed", a.all),
@@ -772,7 +772,7 @@ function robustness(s, d) {
         table(
             [
                 "Measurement",
-                "Round 11",
+                "Mortality screen",
                 "People",
                 "Deaths",
                 "Pairs",

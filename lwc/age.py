@@ -15,7 +15,7 @@ from scipy.sparse import csc_matrix
 
 from .catalogue import lookup, replay
 from .files import EVIDENCE, RESULTS, read_json, write_json
-from .measure import RENAME, UNITS
+from .names import RENAME, UNITS
 from .splits import sample
 
 EXTERNAL = read_json(EVIDENCE / "external.json")

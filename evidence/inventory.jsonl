@@ -9061,3 +9061,650 @@
 {"raw":100040,"name":"Food-group quantities from diet recall","domain":"Activity and exposures","kind":"Measurement family","source":2606,"origin":"Catalogue comparison","family":{"catalogue":"UK Biobank field catalogue, category 100118 (21 Dec 2026)","count":93,"unit":"numeric food groups","scope":"Grams of foods by group in the 24-hour dietary questionnaire. Food groups and nutrient estimates reflect the same eating occasions.","samples":"Bread, fruit, dairy products","examples":[8797,8804],"terminal":4,"why":"The result describes eating behavior even if expressed in grams. It cannot establish absorption or nutritional status.","uk":100118}}
 {"raw":100041,"name":"Blood-cell panel","domain":"Clinical chemistry","kind":"Measurement family","source":2607,"origin":"Catalogue comparison","family":{"catalogue":"UK Biobank field catalogue, category 100081 (21 Dec 2026)","count":31,"unit":"numeric fields","scope":"Clinical counts and derived indices on the blood count report. Some labs do not report every index and proportions share denominators.","samples":"White cell count, platelets, red cell distribution width","examples":[110,111,1310,8987],"terminal":null,"why":"Most count fields are readily available. Research-only analyzer outputs and novel formulas must pass on their own. See the linked examples.","uk":100081}}
 {"raw":100042,"name":"Routine and specialist serum chemistry","domain":"Clinical chemistry","kind":"Measurement family","source":2608,"origin":"Catalogue comparison","family":{"catalogue":"UK Biobank field catalogue, category 17518 (21 Dec 2026)","count":30,"unit":"numeric fields","scope":"The UK Biobank chemistry panel covers metabolic, kidney, liver and other tests. Each analyte is assessed on its own merits.","samples":"Albumin, cystatin C, HbA1c, bilirubin","examples":[92,121,126,2105],"terminal":null,"why":"A shared blood specimen says little about recognition, accessibility or the age trend. This family has no collective exclusion.","uk":17518}}
+{"raw":9028,"name":"Whole-body MRI for muscle mass","domain":"Body composition","kind":"Imaging feature","specimen":"In vivo","unit":"kg","source":2609,"origin":"Later candidate","extra":2612}
+{"raw":9029,"name":"Other hand maximum","domain":"Fitness and movement","kind":"Functional test","specimen":"In vivo","unit":"kgf","source":2610,"origin":"Later candidate","extra":35}
+{"raw":9030,"name":"FFMI by DXA","domain":"Body composition","kind":"Derived metric","specimen":"In vivo","unit":"kg/m²","source":2611,"origin":"Later candidate","extra":23}
+{"raw":9031,"name":"Cunningham basal metabolic rate (DXA)","domain":"Body composition","kind":"Derived metric","specimen":"In vivo","unit":"kcal/day","source":2130,"origin":"Later candidate","extra":2611}
+{"raw":9032,"name":"Impedance-based fat mass index","domain":"Body composition","kind":"Derived metric","specimen":"In vivo","unit":"kg/m²","source":14,"origin":"Later candidate","extra":2069}
+{"raw":9033,"name":"Impedance fat to fat-free mass ratio","domain":"Body composition","kind":"Derived metric","specimen":"In vivo","unit":"kg/kg","source":14,"origin":"Later candidate","extra":2469}
+{"raw":9034,"name":"Whole-body resistance at 50 kHz","domain":"Body composition","kind":"Measurement","specimen":"In vivo","unit":"Ω","source":14,"origin":"Later candidate"}
+{"raw":9035,"name":"Systolic blood pressure (resting mean)","domain":"Vitals","kind":"Quantitative definition","origin":"Backfill","unit":"mmHg","source":1,"extra":2,"backfill":{"proposal":[7],"access":[7],"protocol":[7]}}
+{"raw":9036,"name":"Diastolic blood pressure (resting mean)","domain":"Vitals","kind":"Quantitative definition","origin":"Backfill","unit":"mmHg","source":1,"extra":2,"backfill":{"proposal":[8],"access":[8],"protocol":[8]}}
+{"raw":9037,"name":"Resting heart rate (pulse)","domain":"Vitals","kind":"Quantitative definition","origin":"Backfill","unit":"beats/min","source":1,"backfill":{"proposal":[9],"access":[9],"protocol":[9]}}
+{"raw":9038,"name":"Heart rate variability (SDNN)","domain":"Vitals","kind":"Quantitative definition","origin":"Backfill","unit":"ms","source":4,"extra":1,"backfill":{"proposal":[13],"access":[13],"protocol":[13],"target":[13]}}
+{"raw":9039,"name":"Orthostatic systolic BP change at 3 minutes","domain":"Vitals","kind":"Quantitative definition","origin":"Backfill","unit":"mmHg","source":11,"backfill":{"proposal":[18],"access":[18]}}
+{"raw":9040,"name":"Whole-body bone mineral density (DXA)","domain":"Body size and composition","kind":"Quantitative definition","origin":"Backfill","unit":"g/cm²","source":24,"extra":16,"backfill":{"proposal":[37],"access":[37],"protocol":[37]}}
+{"raw":9041,"name":"Cooper 12-minute run distance","domain":"Exercise and mobility","kind":"Quantitative definition","origin":"Backfill","unit":"m","source":26,"extra":27,"backfill":{"proposal":[39],"access":[39],"protocol":[39]}}
+{"raw":9042,"name":"Wearable-estimated VO₂max","domain":"Exercise and mobility","kind":"Quantitative definition","origin":"Backfill","unit":"mL O₂/kg/min","source":33,"extra":27,"backfill":{"proposal":[50]}}
+{"raw":9043,"name":"Peak metabolic equivalents on graded exercise test","domain":"Exercise and mobility","kind":"Quantitative definition","origin":"Backfill","unit":"MET","source":27,"backfill":{"proposal":[51]}}
+{"raw":9044,"name":"Leg press one-repetition maximum","domain":"Exercise and mobility","kind":"Quantitative definition","origin":"Backfill","unit":"kg","source":34,"extra":11,"backfill":{"proposal":[52],"access":[52],"protocol":[52]}}
+{"raw":9045,"name":"Sleep Regularity Index","domain":"Sleep","kind":"Quantitative definition","origin":"Backfill","unit":"index (100 = perfectly regular)","source":48,"extra":46,"backfill":{"proposal":[76],"archive":[76],"access":[76],"protocol":[76],"formula":[76]}}
+{"raw":9046,"name":"REM sleep duration","domain":"Sleep","kind":"Quantitative definition","origin":"Backfill","unit":"min/night","source":48,"extra":46,"backfill":{"proposal":[77],"access":[77],"protocol":[77]}}
+{"raw":9047,"name":"Deep (N3) sleep duration","domain":"Sleep","kind":"Quantitative definition","origin":"Backfill","unit":"min/night","source":48,"extra":46,"backfill":{"proposal":[78],"access":[78],"protocol":[78]}}
+{"raw":9048,"name":"Apnea–hypopnea index","domain":"Sleep","kind":"Quantitative definition","origin":"Backfill","unit":"events/hour asleep","source":52,"extra":46,"backfill":{"proposal":[81],"access":[81],"protocol":[81],"target":[81,2187]}}
+{"raw":9049,"name":"FEV₁ (best baseline value)","domain":"Breathing","kind":"Quantitative definition","origin":"Backfill","unit":"litres","source":53,"extra":54,"backfill":{"proposal":[82],"access":[82],"protocol":[82]}}
+{"raw":9050,"name":"Forced vital capacity (best baseline value)","domain":"Breathing","kind":"Quantitative definition","origin":"Backfill","unit":"litres","source":53,"extra":55,"backfill":{"proposal":[83],"access":[83],"protocol":[83]}}
+{"raw":9051,"name":"Peak expiratory flow (best baseline value)","domain":"Breathing","kind":"Quantitative definition","origin":"Backfill","unit":"L/min","source":53,"backfill":{"proposal":[85],"access":[85],"protocol":[85]}}
+{"raw":9052,"name":"CGM time in range (70–180 mg/dL)","domain":"Glucose","kind":"Quantitative definition","origin":"Backfill","unit":"% of monitored time","source":59,"extra":60,"backfill":{"proposal":[90],"access":[90],"protocol":[90]}}
+{"raw":9053,"name":"CGM time below range (<70 mg/dL)","domain":"Glucose","kind":"Quantitative definition","origin":"Backfill","unit":"% of monitored time","source":59,"extra":60,"backfill":{"proposal":[91],"access":[91]}}
+{"raw":9054,"name":"CGM time above range (>180 mg/dL)","domain":"Glucose","kind":"Quantitative definition","origin":"Backfill","unit":"% of monitored time","source":59,"extra":60,"backfill":{"proposal":[92],"access":[92]}}
+{"raw":9055,"name":"CGM glucose coefficient of variation","domain":"Glucose","kind":"Quantitative definition","origin":"Backfill","unit":"%","source":59,"extra":60,"backfill":{"proposal":[93],"access":[93],"protocol":[93]}}
+{"raw":9056,"name":"LDL cholesterol (Friedewald)","domain":"Lipids","kind":"Quantitative definition","origin":"Backfill","unit":"mmol/L","source":61,"extra":62,"backfill":{"proposal":[94],"access":[94],"protocol":[94]}}
+{"raw":9057,"name":"Triglycerides (fasting panel)","domain":"Lipids","kind":"Quantitative definition","origin":"Backfill","unit":"mg/dL","source":61,"extra":14,"backfill":{"proposal":[98],"access":[98],"protocol":[98]}}
+{"raw":9058,"name":"White blood cell count (blood)","domain":"Blood count","kind":"Quantitative definition","origin":"Backfill","unit":"1000 cells/uL","source":64,"extra":14,"backfill":{"proposal":[109],"access":[109],"protocol":[109]}}
+{"raw":9059,"name":"Total bilirubin","domain":"Liver","kind":"Quantitative definition","origin":"Backfill","unit":"mg/dL","source":65,"extra":62,"backfill":{"proposal":[123],"access":[123],"protocol":[123]}}
+{"raw":9060,"name":"Total testosterone","domain":"Hormones","kind":"Quantitative definition","origin":"Backfill","unit":"ng/mL","source":60,"extra":73,"backfill":{"proposal":[139],"access":[139],"protocol":[139]}}
+{"raw":9061,"name":"Quantitative urine glucose concentration","domain":"Urine and digestion","kind":"Quantitative definition","origin":"Backfill","unit":"mg/dL","source":74,"extra":72,"backfill":{"proposal":[142],"access":[142]}}
+{"raw":9062,"name":"Fecal hemoglobin concentration (quantitative FIT)","domain":"Urine and digestion","kind":"Quantitative definition","origin":"Backfill","unit":"µg Hb/g feces","source":80,"extra":81,"backfill":{"proposal":[146],"access":[146],"protocol":[146]}}
+{"raw":9063,"name":"Quantitative urinary luteinizing hormone (LH)","domain":"Cycle and fertility","kind":"Quantitative definition","origin":"Backfill","unit":"mIU/mL","source":83,"backfill":{"proposal":[151],"access":[151],"protocol":[151]}}
+{"raw":9064,"name":"Serum hCG concentration (pregnancy)","domain":"Cycle and fertility","kind":"Quantitative definition","origin":"Backfill","unit":"IU/L","source":84,"backfill":{"proposal":[153]}}
+{"raw":9065,"name":"Spherical equivalent refractive error","domain":"Eyes and hearing","kind":"Quantitative definition","origin":"Backfill","unit":"diopters","source":85,"backfill":{"proposal":[154],"access":[154]}}
+{"raw":9066,"name":"Speech-in-noise 50% threshold","domain":"Eyes and hearing","kind":"Quantitative definition","origin":"Backfill","unit":"dB SNR","source":86,"extra":87,"backfill":{"proposal":[158],"access":[158]}}
+{"raw":9067,"name":"Bleeding on probing, percentage of sites","domain":"Dental","kind":"Quantitative definition","origin":"Backfill","unit":"% of sites","source":88,"backfill":{"proposal":[161],"access":[161]}}
+{"raw":9068,"name":"DMFT count (decayed, missing and filled teeth)","domain":"Dental","kind":"Quantitative definition","origin":"Backfill","unit":"teeth","source":89,"backfill":{"proposal":[163],"access":[163]}}
+{"raw":9069,"name":"Typing speed","domain":"Everyday performance","kind":"Quantitative definition","origin":"Backfill","unit":"words/min","source":90,"backfill":{"proposal":[164]}}
+{"raw":9070,"name":"Typing accuracy","domain":"Everyday performance","kind":"Quantitative definition","origin":"Backfill","unit":"% correct","source":90,"backfill":{"proposal":[165]}}
+{"raw":9071,"name":"Left arm bone mineral content (DXA)","domain":"Body composition","kind":"Quantitative definition","origin":"Backfill","unit":"g","source":108,"backfill":{"proposal":[198],"access":[198]}}
+{"raw":9072,"name":"Left arm bone mineral density (DXA)","domain":"Body composition","kind":"Quantitative definition","origin":"Backfill","unit":"g/cm2","source":109,"backfill":{"proposal":[199],"access":[199],"protocol":[199]}}
+{"raw":9073,"name":"Left arm bone area (DXA)","domain":"Body composition","kind":"Quantitative definition","origin":"Backfill","unit":"cm2","source":110,"backfill":{"proposal":[200]}}
+{"raw":9074,"name":"Left arm lean tissue mass (DXA)","domain":"Body composition","kind":"Quantitative definition","origin":"Backfill","unit":"g","source":115,"backfill":{"proposal":[205],"access":[205]}}
+{"raw":9075,"name":"Left arm total mass (DXA)","domain":"Body composition","kind":"Quantitative definition","origin":"Backfill","unit":"kg","source":119,"backfill":{"proposal":[209]}}
+{"raw":9076,"name":"Both arms, bone mineral content (DXA)","domain":"Body composition","kind":"Quantitative definition","origin":"Backfill","unit":"g","source":120,"backfill":{"proposal":[210],"access":[210]}}
+{"raw":9077,"name":"Both arms, bone mineral density (DXA)","domain":"Body composition","kind":"Quantitative definition","origin":"Backfill","unit":"g/cm2","source":121,"backfill":{"proposal":[211],"access":[211],"protocol":[211]}}
+{"raw":9078,"name":"Whole-body fat mass (DXA)","domain":"Body composition","kind":"Quantitative definition","origin":"Backfill","unit":"kg","source":16,"backfill":{"proposal":[242],"access":[242],"protocol":[242]}}
+{"raw":9079,"name":"L1–L4 area (lumbar DXA)","domain":"Body composition","kind":"Quantitative definition","origin":"Backfill","unit":"cm2","source":199,"backfill":{"proposal":[324]}}
+{"raw":9080,"name":"L1–L4 bone mineral content (lumbar DXA)","domain":"Body composition","kind":"Quantitative definition","origin":"Backfill","unit":"g","source":202,"backfill":{"proposal":[327],"access":[327]}}
+{"raw":9081,"name":"L1–L4 bone mineral density (lumbar DXA)","domain":"Body composition","kind":"Quantitative definition","origin":"Backfill","unit":"g/cm2","source":203,"backfill":{"proposal":[328],"access":[328],"protocol":[328]}}
+{"raw":9082,"name":"Whole-body lean soft tissue mass (DXA)","domain":"Body composition","kind":"Quantitative definition","origin":"Backfill","unit":"kg","source":16,"backfill":{"proposal":[347],"access":[347],"protocol":[347]}}
+{"raw":9083,"name":"Left leg bone area (DXA)","domain":"Body composition","kind":"Quantitative definition","origin":"Backfill","unit":"cm^2","source":2,"backfill":{"proposal":[359]}}
+{"raw":9084,"name":"Left leg bone mineral content (DXA)","domain":"Body composition","kind":"Quantitative definition","origin":"Backfill","unit":"grams","source":2,"backfill":{"proposal":[360],"access":[360]}}
+{"raw":9085,"name":"Left leg total mass (DXA)","domain":"Body composition","kind":"Quantitative definition","origin":"Backfill","unit":"grams","source":2,"backfill":{"proposal":[366]}}
+{"raw":9086,"name":"Right leg bone mineral content (DXA)","domain":"Body composition","kind":"Quantitative definition","origin":"Backfill","unit":"g","source":212,"backfill":{"proposal":[372],"access":[372]}}
+{"raw":9087,"name":"Left leg bone mineral density (DXA)","domain":"Body composition","kind":"Quantitative definition","origin":"Backfill","unit":"g/cm2","source":213,"backfill":{"proposal":[373],"access":[373],"protocol":[373]}}
+{"raw":9088,"name":"Left leg lean tissue mass (DXA)","domain":"Body composition","kind":"Quantitative definition","origin":"Backfill","unit":"g","source":219,"backfill":{"proposal":[379],"access":[379],"protocol":[379]}}
+{"raw":9089,"name":"Both legs, bone mineral content (DXA)","domain":"Body composition","kind":"Quantitative definition","origin":"Backfill","unit":"g","source":224,"backfill":{"proposal":[384],"access":[384]}}
+{"raw":9090,"name":"Both legs, bone mineral density (DXA)","domain":"Body composition","kind":"Quantitative definition","origin":"Backfill","unit":"g/cm2","source":225,"backfill":{"proposal":[385],"access":[385],"protocol":[385]}}
+{"raw":9091,"name":"Both legs, lean tissue mass (DXA)","domain":"Body composition","kind":"Quantitative definition","origin":"Backfill","unit":"g","source":230,"backfill":{"proposal":[390],"access":[390],"protocol":[390]}}
+{"raw":9092,"name":"Lumbar spine bone mineral content (whole-body DXA)","domain":"Body composition","kind":"Quantitative definition","origin":"Backfill","unit":"grams","source":2,"backfill":{"proposal":[395],"access":[395],"protocol":[395]}}
+{"raw":9093,"name":"Lumbar spine bone mineral density (whole-body DXA)","domain":"Body composition","kind":"Quantitative definition","origin":"Backfill","unit":"grams/cm^2","source":2,"backfill":{"proposal":[396],"access":[396],"protocol":[396]}}
+{"raw":9094,"name":"Thoracic and lumbar spine bone mineral density (whole-body DXA)","domain":"Body composition","kind":"Quantitative definition","origin":"Backfill","unit":"g/cm2","source":256,"backfill":{"proposal":[477],"access":[477],"protocol":[477]}}
+{"raw":9095,"name":"Whole-body fat-free mass (DXA)","domain":"Body composition","kind":"Quantitative definition","origin":"Backfill","unit":"g","source":265,"backfill":{"proposal":[511],"access":[511],"protocol":[511]}}
+{"raw":9096,"name":"Whole-body mass including bone mineral (DXA)","domain":"Body composition","kind":"Quantitative definition","origin":"Backfill","unit":"g","source":36,"backfill":{"proposal":[519]}}
+{"raw":9097,"name":"Triceps skinfold thickness","domain":"Body composition","kind":"Quantitative definition","origin":"Backfill","unit":"mm","source":2,"backfill":{"proposal":[539],"access":[539],"protocol":[539]}}
+{"raw":9098,"name":"Total carotid plaque area","domain":"Cardiovascular","kind":"Quantitative definition","origin":"Backfill","unit":"mm²","source":5,"backfill":{"proposal":[619],"access":[619]}}
+{"raw":9099,"name":"Transmitral E/A velocity ratio","domain":"Cardiovascular","kind":"Quantitative definition","origin":"Backfill","unit":"ratio","source":5,"backfill":{"proposal":[642]}}
+{"raw":9100,"name":"High-sensitivity cardiac troponin T (hs-cTnT)","domain":"Cardiovascular","kind":"Quantitative definition","origin":"Backfill","unit":"ng/L","source":5,"backfill":{"proposal":[655],"access":[655],"protocol":[655]}}
+{"raw":9101,"name":"Mean pulse rate (automated cuff)","domain":"Cardiovascular","kind":"Quantitative definition","origin":"Backfill","unit":"bpm","source":456,"backfill":{"proposal":[777],"access":[777],"protocol":[777]}}
+{"raw":9102,"name":"Adjusted 24-hour urine volume","domain":"Clinical chemistry","kind":"Quantitative definition","origin":"Backfill","unit":"mL","source":504,"backfill":{"proposal":[870],"access":[870],"protocol":[870]}}
+{"raw":9103,"name":"Serum beta-cryptoxanthin","domain":"Clinical chemistry","kind":"Quantitative definition","origin":"Backfill","unit":"ug/dL","source":14,"backfill":{"proposal":[954]}}
+{"raw":9104,"name":"WAIS-5 Full Scale IQ","domain":"Cognition","kind":"Quantitative definition","origin":"Backfill","unit":"standard score","source":92,"backfill":{"proposal":[1000]}}
+{"raw":9105,"name":"Center-of-pressure sway path length","domain":"Fitness and movement","kind":"Quantitative definition","origin":"Backfill","unit":"cm","source":553,"backfill":{"proposal":[1050]}}
+{"raw":9106,"name":"Plasma glucose at first draw (no fasting restriction)","domain":"Glucose and energy","kind":"Quantitative definition","origin":"Backfill","unit":"mg/dL","source":14,"backfill":{"proposal":[1074],"access":[1074],"protocol":[1074]}}
+{"raw":9107,"name":"Serum insulin (no verified fasting interval)","domain":"Glucose and energy","kind":"Quantitative definition","origin":"Backfill","unit":"uU/mL","source":14,"backfill":{"proposal":[1083],"access":[1083],"protocol":[1083]}}
+{"raw":9108,"name":"Two-hour plasma glucose (OGTT)","domain":"Glucose and energy","kind":"Quantitative definition","origin":"Backfill","unit":"mg/dL","source":57,"backfill":{"proposal":[1093],"access":[1093],"protocol":[1093]}}
+{"raw":9109,"name":"Absolute reticulocyte count","domain":"Hematology","kind":"Quantitative definition","origin":"Backfill","unit":"10^12 cells/Litre","source":588,"backfill":{"proposal":[1235]}}
+{"raw":9110,"name":"White blood cell count (urine microscopy)","domain":"Hematology","kind":"Quantitative definition","origin":"Backfill","unit":"#/hpf","source":72,"backfill":{"proposal":[1252]}}
+{"raw":9111,"name":"C-reactive protein (CRP / hs-CRP)","domain":"Immune and inflammation","kind":"Quantitative definition","origin":"Backfill","unit":"mg/L","source":505,"backfill":{"proposal":[1302],"access":[1302],"protocol":[1302]}}
+{"raw":9112,"name":"Triglycerides (routine serum panel)","domain":"Lipids","kind":"Quantitative definition","origin":"Backfill","unit":"mg/dL","source":505,"backfill":{"proposal":[1426],"access":[1426],"protocol":[1426]}}
+{"raw":9113,"name":"Spot urine albumin concentration","domain":"Liver and digestion","kind":"Quantitative definition","origin":"Backfill","unit":"mg/L","source":62,"backfill":{"proposal":[1434],"access":[1434],"protocol":[1434]}}
+{"raw":9114,"name":"Urine albumin concentration (24-hour collection 1)","domain":"Liver and digestion","kind":"Quantitative definition","origin":"Backfill","unit":"ug/dL","source":504,"backfill":{"proposal":[1435],"access":[1435],"protocol":[1435]}}
+{"raw":9115,"name":"Urine albumin concentration (24-hour collection 2)","domain":"Liver and digestion","kind":"Quantitative definition","origin":"Backfill","unit":"ug/dL","source":504,"backfill":{"proposal":[1436],"access":[1436],"protocol":[1436]}}
+{"raw":9116,"name":"Liver proton density fat fraction (MRI-PDFF)","domain":"Liver and digestion","kind":"Quantitative definition","origin":"Backfill","unit":"%","source":681,"backfill":{"proposal":[1465],"access":[1465],"protocol":[1465]}}
+{"raw":9117,"name":"Median liver stiffness (transient elastography)","domain":"Liver and digestion","kind":"Quantitative definition","origin":"Backfill","unit":"kPa","source":81,"backfill":{"proposal":[1467],"access":[1467],"protocol":[1467]}}
+{"raw":9118,"name":"Spot urine albumin concentration (second specimen)","domain":"Liver and digestion","kind":"Quantitative definition","origin":"Backfill","unit":"ug/mL","source":572,"backfill":{"proposal":[1475],"access":[1475],"protocol":[1475]}}
+{"raw":9119,"name":"Leukocyte telomere length (unadjusted T/S ratio)","domain":"Molecular aging","kind":"Quantitative definition","origin":"Backfill","unit":"T/S ratio","source":697,"backfill":{"proposal":[1491],"access":[1491],"protocol":[1491]}}
+{"raw":9120,"name":"White matter hyperintensity volume (total)","domain":"Neuroscience","kind":"Quantitative definition","origin":"Backfill","unit":"mm3","source":713,"backfill":{"proposal":[1510],"access":[1510]}}
+{"raw":9121,"name":"Red blood cell folate","domain":"Nutrition and electrolytes","kind":"Quantitative definition","origin":"Backfill","unit":"nmol/L","source":70,"backfill":{"proposal":[1650],"access":[1650],"protocol":[1650]}}
+{"raw":9122,"name":"Ionized calcium normalized to pH 7.4","domain":"Nutrition and electrolytes","kind":"Quantitative definition","origin":"Backfill","unit":"mmol/L","source":14,"backfill":{"proposal":[1660],"access":[1660],"protocol":[1660]}}
+{"raw":9123,"name":"Median controlled attenuation parameter (CAP)","domain":"Physical examination","kind":"Quantitative definition","origin":"Backfill","unit":"dB/m","source":717,"backfill":{"proposal":[1710],"access":[1710],"protocol":[1710]}}
+{"raw":9124,"name":"Urine volume at first void","domain":"Renal and urine","kind":"Quantitative definition","origin":"Backfill","unit":"mL","source":72,"backfill":{"proposal":[1867],"access":[1867],"protocol":[1867]}}
+{"raw":9125,"name":"Total urine volume during examination","domain":"Renal and urine","kind":"Quantitative definition","origin":"Backfill","unit":"mL","source":72,"backfill":{"proposal":[1868],"access":[1868],"protocol":[1868]}}
+{"raw":9126,"name":"Baseline mid-expiratory flow (FEF₂₅–₇₅)","domain":"Respiratory","kind":"Quantitative definition","origin":"Backfill","unit":"mL/s","source":728,"backfill":{"proposal":[1874],"access":[1874],"protocol":[1874]}}
+{"raw":9127,"name":"FEV₃ (best baseline value)","domain":"Respiratory","kind":"Quantitative definition","origin":"Backfill","unit":"mL","source":728,"backfill":{"proposal":[1879],"access":[1879]}}
+{"raw":9128,"name":"FEV₆ (best baseline value)","domain":"Respiratory","kind":"Quantitative definition","origin":"Backfill","unit":"mL","source":728,"backfill":{"proposal":[1880],"access":[1880]}}
+{"raw":9129,"name":"Fractional exhaled nitric oxide (mean of two)","domain":"Respiratory","kind":"Quantitative definition","origin":"Backfill","unit":"ppb","source":53,"backfill":{"proposal":[1910],"access":[1910],"protocol":[1910]}}
+{"raw":9130,"name":"Ionized calcium at sample pH","domain":"Respiratory","kind":"Quantitative definition","origin":"Backfill","unit":"mmol/L","source":72,"backfill":{"proposal":[1913],"access":[1913],"protocol":[1913]}}
+{"raw":9131,"name":"Facial wrinkle depth (3D profilometry)","domain":"Skin and hair","kind":"Quantitative definition","origin":"Backfill","unit":"µm","source":884,"backfill":{"proposal":[2176],"access":[2176]}}
+{"raw":9132,"name":"Cutometer skin elasticity (R7)","domain":"Skin and hair","kind":"Quantitative definition","origin":"Backfill","unit":"ratio","source":884,"backfill":{"proposal":[2182],"access":[2182]}}
+{"raw":9133,"name":"Periodic limb movement index","domain":"Sleep and activity","kind":"Quantitative definition","origin":"Backfill","unit":"events/hour sleep","source":46,"backfill":{"proposal":[2188],"access":[2188],"protocol":[2188]}}
+{"raw":9134,"name":"VLDL cholesterol (estimated from triglycerides)","domain":"Metabolomics","kind":"Quantitative definition","origin":"Backfill","unit":"mmol/l","source":1133,"backfill":{"proposal":[3208],"access":[3208],"protocol":[3208]}}
+{"raw":9135,"name":"WAIS-IV Full Scale IQ","domain":"Cognition","kind":"Quantitative definition","origin":"Backfill","unit":"standard score","source":92,"backfill":{"proposal":[6932]}}
+{"raw":9136,"name":"Stanford–Binet 5 Full Scale IQ","domain":"Cognition","kind":"Quantitative definition","origin":"Backfill","unit":"standard score","source":92,"backfill":{"proposal":[6933]}}
+{"raw":9137,"name":"WASI-II Full Scale IQ (FSIQ-4)","domain":"Cognition","kind":"Quantitative definition","origin":"Backfill","unit":"standard score","source":92,"backfill":{"proposal":[6934]}}
+{"raw":9138,"name":"WASI-II Full Scale IQ (FSIQ-2)","domain":"Cognition","kind":"Quantitative definition","origin":"Backfill","unit":"standard score","source":92,"backfill":{"proposal":[6935]}}
+{"raw":9139,"name":"WAIS-5 General Ability Index","domain":"Cognition","kind":"Quantitative definition","origin":"Backfill","unit":"standard score","source":92,"backfill":{"proposal":[6936]}}
+{"raw":9140,"name":"Raven’s 2 age-normed standard score","domain":"Cognition","kind":"Quantitative definition","origin":"Backfill","unit":"age-normed score","source":92,"backfill":{"proposal":[6937]}}
+{"raw":9141,"name":"Raven’s 2 ability score","domain":"Cognition","kind":"Quantitative definition","origin":"Backfill","unit":"ability-scale points","source":92,"backfill":{"proposal":[6938],"access":[6938]}}
+{"raw":9142,"name":"Raven’s 2 paper-form raw score","domain":"Cognition","kind":"Quantitative definition","origin":"Backfill","unit":"correct responses","source":92,"backfill":{"proposal":[6939],"access":[6939]}}
+{"raw":9143,"name":"ICAR-16 cognitive ability score","domain":"Cognition","kind":"Quantitative definition","origin":"Backfill","unit":"correct answers (0–16)","source":92,"backfill":{"proposal":[6940],"access":[6940]}}
+{"raw":9144,"name":"NIH Toolbox V2 Total Cognition Composite (age-corrected)","domain":"Cognition","kind":"Quantitative definition","origin":"Backfill","unit":"age-corrected score","source":92,"backfill":{"proposal":[6941]}}
+{"raw":9145,"name":"NIH Toolbox V2 Total Cognition Composite (uncorrected)","domain":"Cognition","kind":"Quantitative definition","origin":"Backfill","unit":"uncorrected standard score","source":92,"backfill":{"proposal":[6942],"access":[6942]}}
+{"raw":9146,"name":"NIH Toolbox V2 Fluid Cognition Composite (age-corrected)","domain":"Cognition","kind":"Quantitative definition","origin":"Backfill","unit":"age-corrected score","source":92,"backfill":{"proposal":[6943]}}
+{"raw":9147,"name":"NIH Toolbox V2 Fluid Cognition Composite (uncorrected)","domain":"Cognition","kind":"Quantitative definition","origin":"Backfill","unit":"uncorrected standard score","source":92,"backfill":{"proposal":[6944],"access":[6944]}}
+{"raw":9148,"name":"NIH Toolbox V2 Crystallized Cognition Composite (age-corrected)","domain":"Cognition","kind":"Quantitative definition","origin":"Backfill","unit":"age-corrected score","source":92,"backfill":{"proposal":[6945]}}
+{"raw":9149,"name":"NIH Toolbox V2 Crystallized Cognition Composite (uncorrected)","domain":"Cognition","kind":"Quantitative definition","origin":"Backfill","unit":"uncorrected standard score","source":92,"backfill":{"proposal":[6946],"access":[6946]}}
+{"raw":9150,"name":"Trail Making Test Part B completion time","domain":"Cognition","kind":"Quantitative definition","origin":"Backfill","unit":"s","source":92,"backfill":{"proposal":[6947],"access":[6947],"protocol":[6947]}}
+{"raw":9151,"name":"D-KEFS Color-Word Interference inhibition time","domain":"Cognition","kind":"Quantitative definition","origin":"Backfill","unit":"s","source":92,"backfill":{"proposal":[6948],"access":[6948]}}
+{"raw":9152,"name":"Psychomotor Vigilance Test median reaction time","domain":"Cognition","kind":"Quantitative definition","origin":"Backfill","unit":"ms","source":92,"backfill":{"proposal":[6949],"access":[6949]}}
+{"raw":9153,"name":"NIH Toolbox Pattern Comparison correct responses","domain":"Cognition","kind":"Quantitative definition","origin":"Backfill","unit":"correct responses","source":92,"backfill":{"proposal":[6950],"access":[6950],"protocol":[6950]}}
+{"raw":9154,"name":"Heart rate variability (RMSSD)","domain":"Vitals","kind":"Quantitative definition","origin":"Backfill","unit":"ms","source":4,"extra":1,"backfill":{"proposal":[6951],"access":[6951],"protocol":[6951],"target":[6951]}}
+{"raw":9155,"name":"Heart rate variability (pNN50)","domain":"Vitals","kind":"Quantitative definition","origin":"Backfill","unit":"% of successive pairs","source":4,"extra":1,"backfill":{"proposal":[6952],"access":[6952],"protocol":[6952]}}
+{"raw":9156,"name":"Heart rate variability (SDANN)","domain":"Vitals","kind":"Quantitative definition","origin":"Backfill","unit":"ms","source":4,"extra":1,"backfill":{"proposal":[6953],"access":[6953],"protocol":[6953],"target":[6953]}}
+{"raw":9157,"name":"Heart rate variability (high-frequency power)","domain":"Vitals","kind":"Quantitative definition","origin":"Backfill","unit":"ms²","source":4,"extra":1,"backfill":{"proposal":[6954],"access":[6954],"protocol":[6954]}}
+{"raw":9158,"name":"Heart rate variability (low-frequency power)","domain":"Vitals","kind":"Quantitative definition","origin":"Backfill","unit":"ms²","source":4,"extra":1,"backfill":{"proposal":[6955],"access":[6955],"protocol":[6955]}}
+{"raw":9159,"name":"Orthostatic systolic BP change at 1 minute","domain":"Vitals","kind":"Quantitative definition","origin":"Backfill","unit":"mmHg","source":11,"backfill":{"proposal":[6956],"access":[6956]}}
+{"raw":9160,"name":"Orthostatic diastolic BP change at 1 minute","domain":"Vitals","kind":"Quantitative definition","origin":"Backfill","unit":"mmHg","source":11,"backfill":{"proposal":[6957],"access":[6957]}}
+{"raw":9161,"name":"Orthostatic diastolic BP change at 3 minutes","domain":"Vitals","kind":"Quantitative definition","origin":"Backfill","unit":"mmHg","source":11,"backfill":{"proposal":[6958],"access":[6958]}}
+{"raw":9162,"name":"Premature atrial contraction burden","domain":"Vitals","kind":"Quantitative definition","origin":"Backfill","unit":"% of analyzable beats","source":4,"extra":5,"backfill":{"proposal":[6959],"access":[6959]}}
+{"raw":9163,"name":"Premature ventricular contraction burden","domain":"Vitals","kind":"Quantitative definition","origin":"Backfill","unit":"% of analyzable beats","source":4,"extra":5,"backfill":{"proposal":[6960],"access":[6960],"protocol":[6960]}}
+{"raw":9164,"name":"Rockport one-mile walk completion time","domain":"Exercise and mobility","kind":"Quantitative definition","origin":"Backfill","unit":"min","source":26,"extra":27,"backfill":{"proposal":[6963],"access":[6963]}}
+{"raw":9165,"name":"Rockport estimated VO₂max","domain":"Exercise and mobility","kind":"Quantitative definition","origin":"Backfill","unit":"mL O₂/kg/min","source":33,"extra":27,"backfill":{"proposal":[6964]}}
+{"raw":9166,"name":"Directly measured peak oxygen uptake (CPET VO₂peak)","domain":"Exercise and mobility","kind":"Quantitative definition","origin":"Backfill","unit":"mL O₂/kg/min","source":33,"extra":27,"backfill":{"proposal":[6965],"access":[6965],"protocol":[6965]}}
+{"raw":9167,"name":"Peak cycle ergometer work rate","domain":"Exercise and mobility","kind":"Quantitative definition","origin":"Backfill","unit":"W","source":27,"backfill":{"proposal":[6966],"access":[6966]}}
+{"raw":9168,"name":"Bench press one-repetition maximum","domain":"Exercise and mobility","kind":"Quantitative definition","origin":"Backfill","unit":"kg","source":34,"extra":11,"backfill":{"proposal":[6967],"access":[6967],"protocol":[6967]}}
+{"raw":9169,"name":"Isometric mid-thigh pull peak force","domain":"Exercise and mobility","kind":"Quantitative definition","origin":"Backfill","unit":"N","source":34,"extra":11,"backfill":{"proposal":[6968],"access":[6968],"protocol":[6968]}}
+{"raw":9170,"name":"Night-to-night sleep duration variability","domain":"Sleep","kind":"Quantitative definition","origin":"Backfill","unit":"min, standard deviation","source":48,"extra":46,"backfill":{"proposal":[6969],"access":[6969],"protocol":[6969]}}
+{"raw":9171,"name":"Night-to-night sleep onset variability","domain":"Sleep","kind":"Quantitative definition","origin":"Backfill","unit":"min, standard deviation","source":48,"extra":46,"backfill":{"proposal":[6970],"access":[6970],"protocol":[6970]}}
+{"raw":9172,"name":"Home-test respiratory event index (REI)","domain":"Sleep","kind":"Quantitative definition","origin":"Backfill","unit":"events/hour monitored","source":52,"extra":46,"backfill":{"proposal":[6971],"access":[6971]}}
+{"raw":9173,"name":"Stage N1 sleep duration","domain":"Sleep","kind":"Quantitative definition","origin":"Backfill","unit":"min/night","source":48,"extra":46,"backfill":{"proposal":[6972],"access":[6972],"protocol":[6972]}}
+{"raw":9174,"name":"Stage N2 sleep duration","domain":"Sleep","kind":"Quantitative definition","origin":"Backfill","unit":"min/night","source":48,"extra":46,"backfill":{"proposal":[6973],"access":[6973],"protocol":[6973]}}
+{"raw":9175,"name":"Periodic limb movements with arousal index","domain":"Sleep and activity","kind":"Quantitative definition","origin":"Backfill","unit":"events/hour asleep","source":46,"backfill":{"proposal":[6974],"access":[6974],"protocol":[6974]}}
+{"raw":9176,"name":"CGM time in tight range (70–140 mg/dL)","domain":"Glucose","kind":"Quantitative definition","origin":"Backfill","unit":"% of monitored time","source":59,"extra":60,"backfill":{"proposal":[6975],"access":[6975],"protocol":[6975]}}
+{"raw":9177,"name":"CGM time below 54 mg/dL","domain":"Glucose","kind":"Quantitative definition","origin":"Backfill","unit":"% of monitored time","source":59,"extra":60,"backfill":{"proposal":[6976],"access":[6976]}}
+{"raw":9178,"name":"CGM time above 250 mg/dL","domain":"Glucose","kind":"Quantitative definition","origin":"Backfill","unit":"% of monitored time","source":59,"extra":60,"backfill":{"proposal":[6977],"access":[6977]}}
+{"raw":9179,"name":"CGM glucose standard deviation","domain":"Glucose","kind":"Quantitative definition","origin":"Backfill","unit":"mg/dL","source":59,"extra":60,"backfill":{"proposal":[6978],"access":[6978],"protocol":[6978]}}
+{"raw":9180,"name":"Maximum carotid plaque thickness","domain":"Cardiovascular","kind":"Quantitative definition","origin":"Backfill","unit":"mm","source":5,"backfill":{"proposal":[6979],"access":[6979]}}
+{"raw":9181,"name":"Total carotid plaque volume","domain":"Cardiovascular","kind":"Quantitative definition","origin":"Backfill","unit":"mm³","source":5,"backfill":{"proposal":[6980],"access":[6980]}}
+{"raw":9182,"name":"Septal mitral annular e′ velocity","domain":"Cardiovascular","kind":"Quantitative definition","origin":"Backfill","unit":"cm/s","source":5,"backfill":{"proposal":[6981]}}
+{"raw":9183,"name":"Lateral mitral annular e′ velocity","domain":"Cardiovascular","kind":"Quantitative definition","origin":"Backfill","unit":"cm/s","source":5,"backfill":{"proposal":[6982]}}
+{"raw":9184,"name":"Septal transmitral E/e′ ratio","domain":"Cardiovascular","kind":"Quantitative definition","origin":"Backfill","unit":"ratio","source":5,"backfill":{"proposal":[6983]}}
+{"raw":9185,"name":"Lateral transmitral E/e′ ratio","domain":"Cardiovascular","kind":"Quantitative definition","origin":"Backfill","unit":"ratio","source":5,"backfill":{"proposal":[6984]}}
+{"raw":9186,"name":"Cutometer skin elasticity (R2)","domain":"Skin and hair","kind":"Quantitative definition","origin":"Backfill","unit":"ratio","source":884,"backfill":{"proposal":[6985],"access":[6985]}}
+{"raw":9187,"name":"Cutometer skin elasticity (R5)","domain":"Skin and hair","kind":"Quantitative definition","origin":"Backfill","unit":"ratio","source":884,"backfill":{"proposal":[6986],"access":[6986]}}
+{"raw":9188,"name":"Mean center-of-pressure sway velocity","domain":"Fitness and movement","kind":"Quantitative definition","origin":"Backfill","unit":"cm/s","source":553,"backfill":{"proposal":[6987],"access":[6987],"protocol":[6987]}}
+{"raw":9189,"name":"95% center-of-pressure sway ellipse area","domain":"Fitness and movement","kind":"Quantitative definition","origin":"Backfill","unit":"cm²","source":553,"backfill":{"proposal":[6988],"access":[6988],"protocol":[6988]}}
+{"raw":9190,"name":"Rod intercept time","domain":"Sensory and oral","kind":"Quantitative definition","origin":"Backfill","unit":"min","source":85,"backfill":{"proposal":[6989]}}
+{"raw":9191,"name":"Mean lens nuclear optical density","domain":"Sensory and oral","kind":"Quantitative definition","origin":"Backfill","unit":"densitometry units","source":781,"backfill":{"proposal":[6990]}}
+{"raw":9192,"name":"QuickSIN signal-to-noise ratio loss","domain":"Eyes and hearing","kind":"Quantitative definition","origin":"Backfill","unit":"dB","source":86,"extra":87,"backfill":{"proposal":[6991],"access":[6991]}}
+{"raw":9193,"name":"Quantitative urine hCG concentration","domain":"Hormones and reproduction","kind":"Quantitative definition","origin":"Backfill","unit":"IU/L","source":62,"backfill":{"proposal":[6992]}}
+{"raw":9194,"name":"Normalized Residue Ratio Scale, vallecular","domain":"Sensory and oral","kind":"Quantitative definition","origin":"Backfill","unit":"ratio","source":772,"backfill":{"proposal":[6993]}}
+{"raw":9195,"name":"Normalized Residue Ratio Scale, pyriform sinus","domain":"Sensory and oral","kind":"Quantitative definition","origin":"Backfill","unit":"ratio","source":772,"backfill":{"proposal":[6994]}}
+{"raw":9196,"name":"Surface EMG root-mean-square amplitude","domain":"Neuroscience","kind":"Quantitative definition","origin":"Backfill","unit":"µV","source":704,"backfill":{"proposal":[6995]}}
+{"raw":9197,"name":"Surface EMG median power frequency","domain":"Neuroscience","kind":"Quantitative definition","origin":"Backfill","unit":"Hz","source":704,"backfill":{"proposal":[6996]}}
+{"raw":9198,"name":"Decayed permanent tooth count (DT)","domain":"Dental","kind":"Quantitative definition","origin":"Backfill","unit":"teeth","source":89,"backfill":{"proposal":[6997],"access":[6997],"protocol":[6997]}}
+{"raw":9199,"name":"Permanent teeth missing due to caries (MT)","domain":"Dental","kind":"Quantitative definition","origin":"Backfill","unit":"teeth","source":89,"backfill":{"proposal":[6998],"access":[6998]}}
+{"raw":9200,"name":"Filled permanent tooth count (FT)","domain":"Dental","kind":"Quantitative definition","origin":"Backfill","unit":"teeth","source":89,"backfill":{"proposal":[6999]}}
+{"raw":9201,"name":"Stool water fraction","domain":"Urine and digestion","kind":"Quantitative definition","origin":"Backfill","unit":"% of wet stool mass","source":77,"backfill":{"proposal":[7000]}}
+{"raw":9202,"name":"Feet-together stance duration (10-second cap)","domain":"Exercise and mobility","kind":"Quantitative definition","origin":"Backfill","unit":"s","source":551,"extra":560,"backfill":{"proposal":[7023],"access":[7023]}}
+{"raw":9203,"name":"Laboratory Frailty Index (FI-Lab)","domain":"Exercise and mobility","kind":"Quantitative definition","origin":"Backfill","unit":"fraction (0–1)","source":2041,"backfill":{"proposal":[7110],"access":[7110],"protocol":[7110]}}
+{"raw":9204,"name":"30-second chair stand count","domain":"Exercise and mobility","kind":"Quantitative definition","origin":"Backfill","unit":"repetitions in 30 s","source":2113,"backfill":{"proposal":[7204],"access":[7204],"protocol":[7204]}}
+{"raw":9205,"name":"Combined handgrip strength","domain":"Fitness and movement","kind":"Quantitative definition","origin":"Backfill","unit":"kg force","source":36,"backfill":{"proposal":[7667],"access":[7667],"protocol":[7667],"formula":[7667]}}
+{"raw":9206,"name":"Blood pressure","domain":"Vitals","kind":"Umbrella term","origin":"Backfill","source":1,"extra":2,"backfill":{"umbrella":[7,8],"target":[7768]}}
+{"raw":9207,"name":"VO₂max with a mask","domain":"Exercise and mobility","kind":"Earlier study name","origin":"Backfill","source":2612,"backfill":{"archive":[7225]}}
+{"raw":9208,"name":"DEXA body fat percentage","domain":"Body composition","kind":"Earlier study name","origin":"Backfill","source":2612,"backfill":{"archive":[526]}}
+{"raw":9209,"name":"FFMI · NHANES DXA","domain":"Body composition","kind":"Earlier study name","origin":"Backfill","source":2612,"backfill":{"archive":[7785]}}
+{"raw":9210,"name":"DXA fat mass index","domain":"Body size and composition","kind":"Earlier study name","origin":"Backfill","source":2612,"backfill":{"archive":[7152]}}
+{"raw":9211,"name":"DXA fat mass to fat-free mass ratio","domain":"Body proportions","kind":"Earlier study name","origin":"Backfill","source":2612,"backfill":{"archive":[7649]}}
+{"raw":9212,"name":"Mean clinical attachment loss","domain":"Sensory and oral","kind":"Earlier study name","origin":"Backfill","unit":"mm","source":2613,"backfill":{"archive":[2105]}}
+{"raw":9213,"name":"Mean gum attachment loss","domain":"Sensory and oral","kind":"Earlier study name","origin":"Backfill","unit":"mm","source":2613,"backfill":{"archive":[2105]}}
+{"raw":9214,"name":"Final right-eye acuity","domain":"Sensory and oral","kind":"Earlier study name","origin":"Backfill","unit":"logMAR","source":2613,"backfill":{"archive":[2070]}}
+{"raw":9215,"name":"Reported weekday or workday sleep duration","domain":"Sleep","kind":"Study protocol","origin":"Backfill","unit":"min/night","source":2612,"backfill":{"protocol":[72]}}
+{"raw":9216,"name":"Self-selected treadmill walking speed","domain":"Exercise and mobility","kind":"Study protocol","origin":"Backfill","unit":"m/s","source":2612,"backfill":{"protocol":[65]}}
+{"raw":9217,"name":"FI-Lab with at least 15 of 18 items","domain":"Exercise and mobility","kind":"Earlier study name","origin":"Backfill","unit":"fraction","source":2612,"backfill":{"archive":[7110]}}
+{"raw":9218,"name":"Published combined grip strength (MGDCGSZ)","domain":"Fitness and movement","kind":"Study protocol","origin":"Backfill","unit":"kgf","source":2610,"backfill":{"protocol":[7667]}}
+{"raw":9219,"name":"Best valid grip with the left hand","domain":"Fitness and movement","kind":"Measurement used in a calculation","origin":"Backfill","unit":"kgf","source":2610,"backfill":{"ingredient":[7667,7682]}}
+{"raw":9220,"name":"Best valid grip with the right hand","domain":"Fitness and movement","kind":"Measurement used in a calculation","origin":"Backfill","unit":"kgf","source":2610,"backfill":{"ingredient":[7667,7682]}}
+{"raw":9221,"name":"Active recovery heart rate at about 50 seconds","domain":"Cardiovascular","kind":"Study protocol","origin":"Backfill","unit":"beats/min","source":2614,"backfill":{"protocol":[790]}}
+{"raw":9222,"name":"Active recovery heart rate at about 110 seconds","domain":"Cardiovascular","kind":"Study protocol","origin":"Backfill","unit":"beats/min","source":2614,"backfill":{"protocol":[793]}}
+{"raw":9223,"name":"Heart rate recovery (~50 s)","domain":"Vitals","kind":"Study protocol","origin":"Backfill","unit":"beats/min","source":10,"extra":11,"backfill":{"protocol":[17]}}
+{"raw":9224,"name":"Heart rate recovery (~110 s)","domain":"Exercise and mobility","kind":"Study protocol","origin":"Backfill","unit":"beats/min","source":2091,"backfill":{"protocol":[7177]}}
+{"raw":9225,"name":"Usual gait speed (~6 m)","domain":"Exercise and mobility","kind":"Study protocol","origin":"Backfill","unit":"m/s","source":1981,"backfill":{"protocol":[7027]}}
+{"raw":9226,"name":"Active heart-rate recovery at ~50 s","domain":"Vitals","kind":"Study protocol","origin":"Backfill","unit":"beats/min","source":10,"extra":11,"backfill":{"protocol":[17]}}
+{"raw":9227,"name":"Active heart-rate recovery at ~110 s","domain":"Exercise and mobility","kind":"Study protocol","origin":"Backfill","unit":"beats/min","source":2091,"backfill":{"protocol":[7177]}}
+{"raw":9228,"name":"Impedance-based FFMI","domain":"Body size and composition","kind":"Study protocol","origin":"Backfill","unit":"kg/m²","source":23,"backfill":{"protocol":[36]}}
+{"raw":9229,"name":"Wrist-estimated sleep duration","domain":"Sleep","kind":"Study protocol","origin":"Backfill","unit":"min","source":47,"extra":46,"backfill":{"protocol":[72]}}
+{"raw":9230,"name":"Reported sleep latency","domain":"Sleep","kind":"Study protocol","origin":"Backfill","unit":"min","source":48,"extra":46,"backfill":{"protocol":[73]}}
+{"raw":9231,"name":"Right-ear threshold at 1 kHz","domain":"Eyes and hearing","kind":"Study protocol","origin":"Backfill","unit":"dB HL","source":86,"extra":16,"backfill":{"protocol":[157]}}
+{"raw":9232,"name":"Impedance-based fat-free mass","domain":"Body composition","kind":"Study protocol","origin":"Backfill","unit":"kg","source":2,"backfill":{"protocol":[236]}}
+{"raw":9233,"name":"Impedance-based fat mass","domain":"Body composition","kind":"Study protocol","origin":"Backfill","unit":"kg","source":2,"backfill":{"protocol":[237]}}
+{"raw":9234,"name":"Impedance-based body fat","domain":"Body composition","kind":"Study protocol","origin":"Backfill","unit":"%","source":2,"backfill":{"protocol":[239]}}
+{"raw":9235,"name":"Calculated remnant cholesterol","domain":"Metabolomics","kind":"Study protocol","origin":"Backfill","unit":"mg/dL","source":1067,"backfill":{"protocol":[3142]}}
+{"raw":9236,"name":"Fixed 17-item FI-Lab","domain":"Exercise and mobility","kind":"Study protocol","origin":"Backfill","unit":"fraction","source":2041,"backfill":{"protocol":[7110]}}
+{"raw":9237,"name":"Cunningham basal metabolic rate (impedance)","domain":"Body size and composition","kind":"Study protocol","origin":"Backfill","unit":"kcal/day","source":2130,"extra":2131,"backfill":{"protocol":[7235]}}
+{"raw":9238,"name":"Symbol-digit accuracy (32 items)","domain":"Cognition","kind":"Study protocol","origin":"Backfill","unit":"correct / 32","source":533,"backfill":{"protocol":[1010]}}
+{"raw":9239,"name":"Usual 20-foot walk speed","domain":"Exercise and mobility","kind":"Study protocol","origin":"Backfill","unit":"m/s","source":42,"extra":11,"backfill":{"protocol":[65]}}
+{"raw":9240,"name":"First plasma glucose","domain":"Glucose and energy","kind":"Study protocol","origin":"Backfill","unit":"mg/dL","source":14,"backfill":{"protocol":[1074]}}
+{"raw":9241,"name":"Oscillometric pulse","domain":"Cardiovascular","kind":"Study protocol","origin":"Backfill","unit":"bpm","source":456,"backfill":{"protocol":[777]}}
+{"raw":9242,"name":"Serum progesterone","domain":"Hormones and reproduction","kind":"Study protocol","origin":"Backfill","unit":"ng/dL","source":506,"backfill":{"protocol":[1264],"target":[1264]}}
+{"raw":9243,"name":"Timed 20-foot walk speed","domain":"Exercise and mobility","kind":"Study protocol","origin":"Backfill","unit":"m/s","source":1981,"backfill":{"protocol":[7027]}}
+{"raw":9244,"name":"Mean seated systolic pressure","domain":"Vitals","kind":"Formula input","origin":"Backfill","unit":"mmHg","source":1,"extra":2,"backfill":{"input":[7]}}
+{"raw":9245,"name":"Mean seated diastolic pressure","domain":"Vitals","kind":"Formula input","origin":"Backfill","unit":"mmHg","source":1,"extra":2,"backfill":{"input":[8]}}
+{"raw":9246,"name":"Standing height","domain":"Body size and composition","kind":"Formula input","origin":"Backfill","unit":"cm","source":17,"extra":14,"backfill":{"input":[26],"target":[26,318,7688,7689,7690]}}
+{"raw":9247,"name":"Best hand grip","domain":"Exercise and mobility","kind":"Formula input","origin":"Backfill","unit":"kgf","source":35,"extra":36,"backfill":{"input":[53]}}
+{"raw":9248,"name":"Forced expiratory volume in 1 second","domain":"Breathing","kind":"Formula input","origin":"Backfill","unit":"L","source":53,"extra":54,"backfill":{"input":[82]}}
+{"raw":9249,"name":"Forced expiratory volume in 6 seconds","domain":"Respiratory","kind":"Formula input","origin":"Backfill","unit":"L","source":728,"backfill":{"input":[1880]}}
+{"raw":9250,"name":"Mid-expiratory flow","domain":"Respiratory","kind":"Formula input","origin":"Backfill","unit":"L/s","source":728,"backfill":{"input":[1874],"formula":[1874]}}
+{"raw":9251,"name":"Fasting plasma glucose","domain":"Glucose","kind":"Formula input","origin":"Backfill","unit":"mg/dL","source":56,"extra":57,"backfill":{"input":[86],"formula":[86]}}
+{"raw":9252,"name":"Glycated hemoglobin","domain":"Glucose","kind":"Formula input","origin":"Backfill","unit":"%","source":58,"extra":14,"backfill":{"input":[88],"formula":[88]}}
+{"raw":9253,"name":"Fasting triglycerides","domain":"Lipids","kind":"Formula input","origin":"Backfill","unit":"mg/dL","source":61,"extra":14,"backfill":{"input":[98]}}
+{"raw":9254,"name":"Red cell distribution width, CV","domain":"Blood count","kind":"Formula input","origin":"Backfill","unit":"%","source":64,"extra":62,"backfill":{"input":[107]}}
+{"raw":9255,"name":"Spot urine albumin","domain":"Liver and digestion","kind":"Formula input","origin":"Backfill","unit":"mg/L","source":62,"backfill":{"input":[1434]}}
+{"raw":9256,"name":"Spot urine creatinine","domain":"Liver and digestion","kind":"Formula input","origin":"Backfill","unit":"mg/dL","source":62,"backfill":{"input":[1450]}}
+{"raw":9257,"name":"Total homocysteine","domain":"Glucose and energy","kind":"Formula input","origin":"Backfill","unit":"µmol/L","source":62,"backfill":{"input":[1082]}}
+{"raw":9258,"name":"Five fast chair rises","domain":"Fitness and movement","kind":"Formula input","origin":"Backfill","unit":"s","source":551,"backfill":{"input":[1029]}}
+{"raw":9259,"name":"Presenting right-eye acuity","domain":"Sensory and oral","kind":"Formula input","origin":"Backfill","unit":"logMAR","source":831,"backfill":{"input":[2072]}}
+{"raw":9260,"name":"Right ear, 500 Hz","domain":"Sensory and oral","kind":"Formula input","origin":"Backfill","unit":"dB HL","source":2,"backfill":{"input":[2137]}}
+{"raw":9261,"name":"Right ear, 1000 Hz","domain":"Eyes and hearing","kind":"Formula input","origin":"Backfill","unit":"dB HL","source":86,"extra":16,"backfill":{"input":[157,2132]}}
+{"raw":9262,"name":"Right ear, 2000 Hz","domain":"Sensory and oral","kind":"Formula input","origin":"Backfill","unit":"dB HL","source":2,"backfill":{"input":[2134]}}
+{"raw":9263,"name":"Right ear, 4000 Hz","domain":"Sensory and oral","kind":"Formula input","origin":"Backfill","unit":"dB HL","source":2,"backfill":{"input":[2136]}}
+{"raw":9264,"name":"Gamma-glutamyltransferase","domain":"Liver","kind":"Formula input","origin":"Backfill","unit":"U/L","source":60,"extra":62,"backfill":{"input":[126]}}
+{"raw":9265,"name":"Total calcium","domain":"Kidney and electrolytes","kind":"Formula input","origin":"Backfill","unit":"mg/dL","source":65,"extra":62,"backfill":{"input":[116]}}
+{"raw":9266,"name":"Serum creatinine","domain":"Kidney and electrolytes","kind":"Formula input","origin":"Backfill","unit":"mg/dL","source":65,"extra":14,"backfill":{"input":[110]}}
+{"raw":9267,"name":"Phosphorus","domain":"Clinical chemistry","kind":"Formula input","origin":"Backfill","unit":"mg/dL","source":14,"backfill":{"input":[963],"target":[7584]}}
+{"raw":9268,"name":"White cell count","domain":"Blood count","kind":"Formula input","origin":"Backfill","unit":"10³/µL","source":64,"extra":14,"backfill":{"input":[109]}}
+{"raw":9269,"name":"Serum folate","domain":"Nutrients and inflammation","kind":"Formula input","origin":"Backfill","unit":"nmol/L","source":60,"extra":14,"backfill":{"input":[133]}}
+{"raw":9270,"name":"Mean systolic blood pressure","domain":"Vitals","kind":"Equation label","origin":"Backfill","unit":"mmHg","source":1,"extra":2,"backfill":{"formula":[7]}}
+{"raw":9271,"name":"Handgrip strength","domain":"Exercise and mobility","kind":"Equation label","origin":"Backfill","unit":"kgf","source":35,"extra":36,"backfill":{"formula":[53],"target":[58,59,7011,7016,7651]}}
+{"raw":9272,"name":"Forced expiratory volume in one second","domain":"Breathing","kind":"Equation label","origin":"Backfill","unit":"L","source":53,"extra":54,"backfill":{"formula":[82]}}
+{"raw":9273,"name":"One-second volume to forced vital capacity ratio","domain":"Breathing","kind":"Equation label","origin":"Backfill","unit":"ratio","source":53,"backfill":{"formula":[84]}}
+{"raw":9274,"name":"Serum cystatin C","domain":"Kidney and electrolytes","kind":"Equation label","origin":"Backfill","unit":"mg/L","source":66,"extra":62,"backfill":{"formula":[118]}}
+{"raw":9275,"name":"Relative grip strength","domain":"Exercise and mobility","kind":"Equation label","origin":"Backfill","unit":"kgf/kg","source":2075,"backfill":{"formula":[7158]}}
+{"raw":9276,"name":"Waist-to-thigh ratio","domain":"Body proportions","kind":"Equation label","origin":"Backfill","unit":"ratio","source":2462,"extra":2463,"backfill":{"formula":[7640]}}
+{"raw":9277,"name":"Weight-adjusted waist index","domain":"Body proportions","kind":"Equation label","origin":"Backfill","unit":"cm/√kg","source":2466,"backfill":{"formula":[7644]}}
+{"raw":9278,"name":"Respiratory rate","domain":"Vitals","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[11]}}
+{"raw":9279,"name":"Heart rate","domain":"Multiple categories","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[15,16,17,608,643,654,774,777,790,793,796,822,826,848,1512,7177]}}
+{"raw":9280,"name":"Orthostatic systolic blood pressure change at 3 minutes","domain":"Vitals","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[18]}}
+{"raw":9281,"name":"Appendicular skeletal muscle mass","domain":"Body size and composition","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[29,34,7140]}}
+{"raw":9282,"name":"Total body water","domain":"Body size and composition","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[35,7234]}}
+{"raw":9283,"name":"Lean body mass or fat-free mass","domain":"Multiple categories","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[36,173,175,202,205,214,216,236,271,273,286,287,364,376,388,390,449,450,460,461,511,551,554,555,577,7785]}}
+{"raw":9284,"name":"Frequency of exercise","domain":"Exercise and mobility","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[38]}}
+{"raw":9285,"name":"Cooper test","domain":"Exercise and mobility","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[39]}}
+{"raw":9286,"name":"Cardiorespiratory fitness (VO₂max or VO₂peak)","domain":"Multiple categories","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[48,50,55,775,6963,6964,6965,6966,7017,7018,7019,7210,7211,7212]}}
+{"raw":9287,"name":"One-repetition maximum","domain":"Multiple categories","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[52,56,62,6967,6968,7220,7149,7653]}}
+{"raw":9288,"name":"Muscle power","domain":"Multiple categories","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[54,1040,1067,1045,1054,7403,7404,7406,7693,7775,7776]}}
+{"raw":9289,"name":"Six-minute walk distance","domain":"Exercise and mobility","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[63,6961,6962,7037,7179]}}
+{"raw":9290,"name":"Gait speed","domain":"Multiple categories","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[65,71,1034,1056,7027,7029,7038,7039,66,7508]}}
+{"raw":9291,"name":"Step-to-step gait variability","domain":"Exercise and mobility","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[67]}}
+{"raw":9292,"name":"Step count","domain":"Multiple categories","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[68,2189]}}
+{"raw":9293,"name":"Minutes of physical activity","domain":"Activity","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[69]}}
+{"raw":9294,"name":"Sleep timing and regularity","domain":"Multiple categories","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[76,6969,6970,7726]}}
+{"raw":9295,"name":"Sleep-stage duration","domain":"Sleep","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[77,6972,6973]}}
+{"raw":9296,"name":"Blood glucose","domain":"Multiple categories","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[87,1080]}}
+{"raw":9297,"name":"HbA1c","domain":"Multiple categories","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[88,7517]}}
+{"raw":9298,"name":"Continuous-glucose mean or variability","domain":"Glucose","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[89,93,6978]}}
+{"raw":9299,"name":"Glycemic time in or out of range","domain":"Glucose","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[90,91,92,6975,6976,6977]}}
+{"raw":9300,"name":"Hemoglobin concentration","domain":"Blood count","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[101]}}
+{"raw":9301,"name":"Complete blood count","domain":"Multiple categories","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[103,106,109,1203,1204,1181,1213,1214]}}
+{"raw":9302,"name":"Blood creatinine","domain":"Kidney and electrolytes","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[110]}}
+{"raw":9303,"name":"Blood electrolyte panel","domain":"Kidney and electrolytes","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[112,114]}}
+{"raw":9304,"name":"Serum bicarbonate","domain":"Multiple categories","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[115,1892,1893]}}
+{"raw":9305,"name":"Serum calcium","domain":"Multiple categories","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[116,1660]}}
+{"raw":9306,"name":"Folate status","domain":"Multiple categories","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[133,906,1242,1593,1650]}}
+{"raw":9307,"name":"Blood magnesium","domain":"Nutrients and inflammation","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[134]}}
+{"raw":9308,"name":"Urine specific gravity or osmolality","domain":"Multiple categories","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[143,1866]}}
+{"raw":9309,"name":"Refraction or spherical equivalent","domain":"Multiple categories","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[154,1971,2089]}}
+{"raw":9310,"name":"Quantitative visual field","domain":"Eyes and hearing","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[156]}}
+{"raw":9311,"name":"Hearing threshold by audiometry","domain":"Multiple categories","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[157,2053,2054,2055,2056,2057,2058,2059,2060,2062,2063,2064,2065,2066,2067,2068,2069,2123,2125,2126,2127,2128,2129,2130,2131,2132,2133,2134,2136,2137,2138,2139]}}
+{"raw":9312,"name":"Dental caries counts","domain":"Dental","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[163,6997,6998,6999]}}
+{"raw":9313,"name":"Digit span or working memory","domain":"Multiple categories","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[167,7033,7773]}}
+{"raw":9314,"name":"Liver proton density fat fraction","domain":"Multiple categories","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[168,269,1465,1466]}}
+{"raw":9315,"name":"Fat mass or percent body fat","domain":"Body composition","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[174,176,203,215,237,239,242,272,274,288,354,365,377,389,451,462,479,490,500,526,552,557,578]}}
+{"raw":9316,"name":"Appendicular skeletal muscle mass by DXA","domain":"Body composition","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[197]}}
+{"raw":9317,"name":"Bone mineral content","domain":"Body composition","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[198,210,221,252,256,259,265,279,327,360,368,372,384,395,416,442,446,465,476,483,496,503,544]}}
+{"raw":9318,"name":"Serum β-CTX-I bone resorption marker","domain":"Body composition","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[229]}}
+{"raw":9319,"name":"Bone mineral density T-score","domain":"Body composition","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[250,258,261,264,267,292,329,505]}}
+{"raw":9320,"name":"Procollagen type I N-terminal propeptide (PINP)","domain":"Body composition","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[436]}}
+{"raw":9321,"name":"Visceral adipose tissue","domain":"Body composition","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[469,565,566]}}
+{"raw":9322,"name":"Carotid plaque burden","domain":"Cardiovascular","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[619,6979,6980]}}
+{"raw":9323,"name":"Pulse pressure","domain":"Cardiovascular","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[621,770]}}
+{"raw":9324,"name":"Electrocardiogram intervals","domain":"Multiple categories","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[630,781,782,810,7707,7708,7709]}}
+{"raw":9325,"name":"estimated maximal oxygen uptake","domain":"Cardiovascular","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[653]}}
+{"raw":9326,"name":"Cardiac troponin","domain":"Multiple categories","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[655,5935]}}
+{"raw":9327,"name":"Mean arterial pressure","domain":"Cardiovascular","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[746]}}
+{"raw":9328,"name":"Nocturnal blood-pressure dipping","domain":"Multiple categories","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[763,7051]}}
+{"raw":9329,"name":"Standing pulse change","domain":"Cardiovascular","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[767]}}
+{"raw":9330,"name":"C-peptide concentration","domain":"Clinical chemistry","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[953,955]}}
+{"raw":9331,"name":"General cognitive ability or IQ","domain":"Multiple categories","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[1000,6932,6933,6934,6935,6936,6937,6938,6939,6940,6941,6942,6943,6944,6945,6946,7701]}}
+{"raw":9332,"name":"Mini-Mental State Examination (MMSE) total","domain":"Cognition","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[1002]}}
+{"raw":9333,"name":"Montreal Cognitive Assessment (MoCA) total","domain":"Cognition","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[1003]}}
+{"raw":9334,"name":"Sustained attention or reaction time","domain":"Cognition","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[1013,1014,6949]}}
+{"raw":9335,"name":"Five-times chair stand","domain":"Fitness and movement","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[1029]}}
+{"raw":9336,"name":"Single-leg stance duration","domain":"Fitness and movement","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[1052]}}
+{"raw":9337,"name":"Blood insulin","domain":"Glucose and energy","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[1072,1083,1088]}}
+{"raw":9338,"name":"Fructosamine concentration","domain":"Glucose and energy","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[1073]}}
+{"raw":9339,"name":"CD4 T-cell count","domain":"Hematology","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[1097,1124]}}
+{"raw":9340,"name":"Red-cell distribution width","domain":"Hematology","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[1230]}}
+{"raw":9341,"name":"Reticulocyte hemoglobin content","domain":"Hematology","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[1238]}}
+{"raw":9342,"name":"High-sensitivity or conventional CRP","domain":"Immune and inflammation","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[1302]}}
+{"raw":9343,"name":"Lipoprotein(a) particle concentration","domain":"Lipids","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[1423]}}
+{"raw":9344,"name":"Body fluid albumin-to-creatinine ratio","domain":"Liver and digestion","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[1476]}}
+{"raw":9345,"name":"Stool microbiome observed taxon richness","domain":"Liver and digestion","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[1487]}}
+{"raw":9346,"name":"Telomere length","domain":"Multiple categories","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[1491,7502]}}
+{"raw":9347,"name":"Cognitive/brain MRI hippocampal volume","domain":"Neuroscience","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[1497]}}
+{"raw":9348,"name":"Urinary potassium","domain":"Nutrition and electrolytes","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[1643,1644,1645,1646,1647,1702]}}
+{"raw":9349,"name":"Plasma omega-3 fatty acid status","domain":"Nutrition and electrolytes","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[1651]}}
+{"raw":9350,"name":"Retinol or serum vitamin A","domain":"Nutrition and electrolytes","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[1654]}}
+{"raw":9351,"name":"Vitamin C in circulation","domain":"Nutrition and electrolytes","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[1669]}}
+{"raw":9352,"name":"Urinary sodium","domain":"Nutrition and electrolytes","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[1671,1672,1673,1674,1675,1703,1704]}}
+{"raw":9353,"name":"Forced expiratory time","domain":"Respiratory","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[1896,1875,1885]}}
+{"raw":9354,"name":"Spirometric flow","domain":"Respiratory","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[1897,1874,1884]}}
+{"raw":9355,"name":"VLDL","domain":"Metabolomics","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[2981,2984,2987,3062,3066,3069,3073,3208]}}
+{"raw":9356,"name":"Remnant cholesterol","domain":"Metabolomics","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[3142]}}
+{"raw":9357,"name":"alpha fetoprotein afp","domain":"Proteomics","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[3336]}}
+{"raw":9358,"name":"alpha synuclein","domain":"Proteomics","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[3342]}}
+{"raw":9359,"name":"apolipoprotein e","domain":"Proteomics","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[3402]}}
+{"raw":9360,"name":"brain derived neurotrophic factor bdnf","domain":"Proteomics","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[3521]}}
+{"raw":9361,"name":"Growth differentiation factor 15","domain":"Proteomics","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[4366]}}
+{"raw":9362,"name":"interleukin 6","domain":"Proteomics","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[4604]}}
+{"raw":9363,"name":"Natriuretic peptides","domain":"Proteomics","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[4936]}}
+{"raw":9364,"name":"selenoprotein p","domain":"Proteomics","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[5583]}}
+{"raw":9365,"name":"sex hormone binding globulin shbg","domain":"Proteomics","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[5639]}}
+{"raw":9366,"name":"tumor necrosis factor","domain":"Proteomics","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[5989]}}
+{"raw":9367,"name":"Trail Making Test","domain":"Cognition","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[6947,990,1022,1023]}}
+{"raw":9368,"name":"Heart-rate variability","domain":"Multiple categories","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[6952,6954,6955,7706,7711,7712]}}
+{"raw":9369,"name":"Orthostatic systolic blood pressure change at 1 minute","domain":"Vitals","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[6956]}}
+{"raw":9370,"name":"Orthostatic diastolic blood pressure change at 1 minute","domain":"Vitals","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[6957]}}
+{"raw":9371,"name":"Orthostatic diastolic blood pressure change at 3 minutes","domain":"Vitals","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[6958]}}
+{"raw":9372,"name":"Respiratory event index","domain":"Sleep","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[6971]}}
+{"raw":9373,"name":"Balance stance duration","domain":"Multiple categories","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[6987,6988,7008,7023]}}
+{"raw":9374,"name":"Breath holding","domain":"Respiratory","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7001,7002,7004]}}
+{"raw":9375,"name":"Short Physical Performance Battery","domain":"Exercise and mobility","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7026,7028]}}
+{"raw":9376,"name":"Walking distance or completion time","domain":"Exercise and mobility","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7030]}}
+{"raw":9377,"name":"30-second chair-stand repetition count","domain":"Exercise and mobility","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7204]}}
+{"raw":9378,"name":"Numerical blood PhenoAge","domain":"Biological aging clocks","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7052]}}
+{"raw":9379,"name":"Insulin resistance or sensitivity index","domain":"Glucose and energy","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7141]}}
+{"raw":9380,"name":"Skinfold estimate of body-fat percentage","domain":"Multiple categories","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[481,492,494,539,7213,7214,7215,7216]}}
+{"raw":9381,"name":"Bioelectrical impedance analysis","domain":"Body composition","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[224,7789]}}
+{"raw":9382,"name":"Regional subcutaneous adipose tissue","domain":"Body composition","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[170,480]}}
+{"raw":9383,"name":"Android relative to gynoid fat","domain":"Body composition","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[179]}}
+{"raw":9384,"name":"Regional body-fat percentage","domain":"Body composition","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[204,378,553]}}
+{"raw":9385,"name":"Regional DXA fat fraction","domain":"Body composition","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[177,207,217,275,381,391,559]}}
+{"raw":9386,"name":"Whole-body DXA fat fraction","domain":"Body composition","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[532]}}
+{"raw":9387,"name":"Regional or subtotal DXA fat mass","domain":"Body composition","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[351,362,448,459,485]}}
+{"raw":9388,"name":"Abdominal, whole-body or trunk adipose volume","domain":"Body composition","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[499,501,535]}}
+{"raw":9389,"name":"Regional or total lean mass","domain":"Body composition","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[486]}}
+{"raw":9390,"name":"Regional or total fat-free mass","domain":"Body composition","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[353,488]}}
+{"raw":9391,"name":"Skeletal muscle mass and size","domain":"Multiple categories","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[195,434,531,493,7143]}}
+{"raw":9392,"name":"Cortical porosity","domain":"Body composition","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[232]}}
+{"raw":9393,"name":"Heel quantitative ultrasound","domain":"Body composition","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[294,295,474]}}
+{"raw":9394,"name":"Aerobic endurance","domain":"Multiple categories","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[45,7694]}}
+{"raw":9395,"name":"Cardiorespiratory fitness (VO₂max)","domain":"Fitness and movement","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[1064]}}
+{"raw":9396,"name":"Ventilatory efficiency (V̇E/V̇CO₂ slope)","domain":"Fitness and movement","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[1065]}}
+{"raw":9397,"name":"Cardiopulmonary exercise testing","domain":"Fitness and movement","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[1044]}}
+{"raw":9398,"name":"Trunk muscular endurance","domain":"Exercise and mobility","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[57,7010,7013]}}
+{"raw":9399,"name":"Hamstring extensibility","domain":"Exercise and mobility","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[60,7015,7020]}}
+{"raw":9400,"name":"Shoulder flexibility","domain":"Exercise and mobility","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7021]}}
+{"raw":9401,"name":"Knee-extension strength by dynamometry","domain":"Fitness and movement","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[1041]}}
+{"raw":9402,"name":"Dynamic balance and mobility","domain":"Multiple categories","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[1036,7691]}}
+{"raw":9403,"name":"Gait speed over a fixed distance","domain":"Fitness and movement","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[1060,1062]}}
+{"raw":9404,"name":"Forced expiratory volume in one second (FEV₁)","domain":"Respiratory","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[1888]}}
+{"raw":9405,"name":"Forced vital capacity (FVC)","domain":"Respiratory","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[1880,1890]}}
+{"raw":9406,"name":"Episodic verbal learning and recall","domain":"Cognition","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[984,985]}}
+{"raw":9407,"name":"Digit Symbol Coding","domain":"Multiple categories","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[986,1010,7699]}}
+{"raw":9408,"name":"Cognitive processing speed and attention","domain":"Cognition","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[6950]}}
+{"raw":9409,"name":"Fluid reasoning","domain":"Cognition","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[997]}}
+{"raw":9410,"name":"Episodic learning and recall","domain":"Cognition","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[1011,1025]}}
+{"raw":9411,"name":"Executive function and attention","domain":"Multiple categories","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[6948,7031,7032,7698]}}
+{"raw":9412,"name":"Episodic memory","domain":"Multiple categories","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7034,7696,7697,7700,7772]}}
+{"raw":9413,"name":"Language and crystallized cognitive ability","domain":"Cognition","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7035,7036]}}
+{"raw":9414,"name":"Sleep stages measured by polysomnography","domain":"Multiple categories","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[78,7719]}}
+{"raw":9415,"name":"Snoring","domain":"Sleep","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[80]}}
+{"raw":9416,"name":"Polysomnography and arousal-based scoring","domain":"Sleep and activity","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[2183]}}
+{"raw":9417,"name":"Periodic limb movements of sleep index","domain":"Sleep and activity","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[2188,6974]}}
+{"raw":9418,"name":"Speech perception in noisy environments","domain":"Eyes and hearing","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[158,6991]}}
+{"raw":9419,"name":"Functional speech understanding","domain":"Eyes and hearing","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[159]}}
+{"raw":9420,"name":"Complete blood count with differential","domain":"Hematology","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[1095,1099,1100,1101,1102,1111,1128,1168,1192,1201]}}
+{"raw":9421,"name":"Nicotine exposure","domain":"Environmental and exposure","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[1775,2526,2595,2596,2681,2928,2929,2930,2931]}}
+{"raw":9422,"name":"Body-fat percentage","domain":"Body size and composition","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7142]}}
+{"raw":9423,"name":"FEV₁/FVC ratio","domain":"Respiratory","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7144]}}
+{"raw":9424,"name":"Two-hour plasma glucose after a 75 g oral glucose load","domain":"Glucose and energy","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[1093]}}
+{"raw":9425,"name":"Urine albumin concentration","domain":"Liver and digestion","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[1434]}}
+{"raw":9426,"name":"Urine total protein concentration","domain":"Renal and urine","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[1842]}}
+{"raw":9427,"name":"Urine red blood cells on microscopy","domain":"Hematology","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[1231]}}
+{"raw":9428,"name":"Serum holotranscobalamin","domain":"Clinical chemistry","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[917]}}
+{"raw":9429,"name":"Serum zinc concentration","domain":"Nutrition and electrolytes","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[1709]}}
+{"raw":9430,"name":"Total serum 25-hydroxyvitamin D","domain":"Nutrition and electrolytes","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[1519,1520]}}
+{"raw":9431,"name":"D-dimer concentration","domain":"Hematology","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[1126]}}
+{"raw":9432,"name":"Serum thyroglobulin","domain":"Hormones and reproduction","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[1277]}}
+{"raw":9433,"name":"Serum total thyroxine (T4)","domain":"Hormones and reproduction","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[1280]}}
+{"raw":9434,"name":"Free triiodothyronine (T3)","domain":"Hormones and reproduction","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[1284]}}
+{"raw":9435,"name":"Plasma glial fibrillary acidic protein (GFAP)","domain":"Neuroscience","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[1502]}}
+{"raw":9436,"name":"Neurofilament light chain (NfL)","domain":"Neuroscience","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[1507]}}
+{"raw":9437,"name":"Liver iron concentration","domain":"Liver and digestion","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[1461,1464]}}
+{"raw":9438,"name":"Pure-tone audiometry threshold at 3 kHz","domain":"Sensory and oral","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[2135]}}
+{"raw":9439,"name":"Bone mineral content (whole body or regional DXA)","domain":"Body composition","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[172,244,270,314,320,332,337,342]}}
+{"raw":9440,"name":"Knee-extension strength","domain":"Fitness and movement","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[1028]}}
+{"raw":9441,"name":"Appendicular mass adjusted for body size","domain":"Body composition","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7145,7146,7147]}}
+{"raw":9442,"name":"Digits-triplet-in-noise test","domain":"Multiple categories","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[2143,7148]}}
+{"raw":9443,"name":"Number of remaining natural teeth","domain":"Dental","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[162]}}
+{"raw":9444,"name":"Near-vision chart","domain":"Eyes and hearing","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7217]}}
+{"raw":9445,"name":"Three-word delayed recall","domain":"Cognition","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7218]}}
+{"raw":9446,"name":"Fecal hemoglobin concentration by FIT","domain":"Urine and digestion","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[146]}}
+{"raw":9447,"name":"Single-breath carbon monoxide diffusing capacity (DLCO)","domain":"Respiratory","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[1915]}}
+{"raw":9448,"name":"Arterial carbon dioxide partial pressure (PaCO₂)","domain":"Respiratory","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[1871]}}
+{"raw":9449,"name":"Arterial oxygen partial pressure (PaO₂)","domain":"Respiratory","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[1872]}}
+{"raw":9450,"name":"Static lung volumes by pulmonary function testing","domain":"Respiratory","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[1928]}}
+{"raw":9451,"name":"Fractional exhaled nitric oxide (FeNO)","domain":"Respiratory","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[1910]}}
+{"raw":9452,"name":"Alpha-1 antitrypsin concentration","domain":"Multiple categories","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7221,3323]}}
+{"raw":9453,"name":"Biological Age from NOVOS Age","domain":"Biological aging clocks","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7086]}}
+{"raw":9454,"name":"Framingham general cardiovascular disease risk","domain":"Biological aging clocks","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7082]}}
+{"raw":9455,"name":"Vascular age from pulse-wave velocity","domain":"Biological aging clocks","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7083]}}
+{"raw":9456,"name":"Dynamometer grip strength","domain":"Exercise and mobility","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7158,7159]}}
+{"raw":9457,"name":"Estimated average glucose from HbA1c","domain":"Glucose and energy","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7161]}}
+{"raw":9458,"name":"eGFR based on cystatin C alone","domain":"Renal and urine","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7166,7239]}}
+{"raw":9459,"name":"FibroScan–AST (FAST)","domain":"Liver and digestion","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7167]}}
+{"raw":9460,"name":"Coronary artery calcium percentile","domain":"Cardiovascular","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7169]}}
+{"raw":9461,"name":"Indexed left ventricular mass","domain":"Cardiovascular","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7170]}}
+{"raw":9462,"name":"Heart rate reserve","domain":"Exercise and mobility","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7175,7227]}}
+{"raw":9463,"name":"Percentage of heart rate reserve","domain":"Exercise and mobility","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7176,7228]}}
+{"raw":9464,"name":"Weekly activity in MET-minutes","domain":"Exercise and mobility","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7198]}}
+{"raw":9465,"name":"Percentage of oxygen uptake reserve","domain":"Exercise and mobility","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7199]}}
+{"raw":9466,"name":"MRI–AST (MAST)","domain":"Liver and digestion","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7200]}}
+{"raw":9467,"name":"Healthy Eating Index 2015","domain":"Nutrition and electrolytes","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7201]}}
+{"raw":9468,"name":"Healthy Eating Index","domain":"Nutrition and electrolytes","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7190]}}
+{"raw":9469,"name":"Heart rate during physical activity","domain":"Vitals","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7224]}}
+{"raw":9470,"name":"Maximal oxygen uptake","domain":"Exercise and mobility","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7225]}}
+{"raw":9471,"name":"Cooper test and VO₂max","domain":"Exercise and mobility","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7226]}}
+{"raw":9472,"name":"Skeletal muscle mass","domain":"Body size and composition","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7229]}}
+{"raw":9473,"name":"Fat-free mass","domain":"Body size and composition","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7230]}}
+{"raw":9474,"name":"Measured GFR by iohexol clearance","domain":"Renal and urine","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7236]}}
+{"raw":9475,"name":"Measured GFR by iothalamate clearance","domain":"Renal and urine","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7237]}}
+{"raw":9476,"name":"Measured creatinine clearance","domain":"Renal and urine","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7238]}}
+{"raw":9477,"name":"Prostate-specific antigen (PSA)","domain":"Cancer testing","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[590]}}
+{"raw":9478,"name":"Carotid intima-media thickness","domain":"Cardiovascular","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[748,749,750,751]}}
+{"raw":9479,"name":"Creatine kinase","domain":"Clinical chemistry","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[892]}}
+{"raw":9480,"name":"CD8 T cells","domain":"Hematology","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[1098,1125,1123]}}
+{"raw":9481,"name":"Red cell zinc protoporphyrin","domain":"Hematology","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[1223]}}
+{"raw":9482,"name":"LDL particle count","domain":"Lipids","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[1424]}}
+{"raw":9483,"name":"Albuminuria","domain":"Liver and digestion","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[1435,1436,1437,1439,1475]}}
+{"raw":9484,"name":"Liver fat","domain":"Liver and digestion","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[1459]}}
+{"raw":9485,"name":"Iron-corrected liver T1 (cT1)","domain":"Liver and digestion","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[1462]}}
+{"raw":9486,"name":"Circulating or red-cell folate","domain":"Nutrition and electrolytes","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[1523,1524,1525,1526,1528,1681,1682]}}
+{"raw":9487,"name":"Urinary calcium excretion","domain":"Multiple categories","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[1548,1549,1550,1551,1552,1738]}}
+{"raw":9488,"name":"Urinary magnesium","domain":"Nutrition and electrolytes","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[1612,1613,1614,1615,1616]}}
+{"raw":9489,"name":"Circulating selenium","domain":"Multiple categories","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[1662,2501]}}
+{"raw":9490,"name":"Controlled attenuation parameter","domain":"Physical examination","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[1710]}}
+{"raw":9491,"name":"Urinary volume","domain":"Multiple categories","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[870,976,1867,1868]}}
+{"raw":9492,"name":"Blood gas analysis","domain":"Respiratory","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[1870,1923,1926]}}
+{"raw":9493,"name":"Forced expiratory volume","domain":"Respiratory","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[1876,1877,1879,1886,1887,1889]}}
+{"raw":9494,"name":"Respiratory muscle strength","domain":"Respiratory","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[1916,7005,7006,7007]}}
+{"raw":9495,"name":"Corneal thickness","domain":"Sensory and oral","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[1964]}}
+{"raw":9496,"name":"Tympanometry","domain":"Sensory and oral","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[2091,2093,2106,2108,2167]}}
+{"raw":9497,"name":"Retinal nerve fiber layer","domain":"Sensory and oral","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[2113]}}
+{"raw":9498,"name":"Sense of smell","domain":"Sensory and oral","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[2098,7661,7662,7663]}}
+{"raw":9499,"name":"Periodontal disease","domain":"Multiple categories","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[160,161,2105]}}
+{"raw":9500,"name":"Balance control","domain":"Multiple categories","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[2171,1031]}}
+{"raw":9501,"name":"Facial wrinkles","domain":"Skin and hair","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[2176]}}
+{"raw":9502,"name":"Greying of hair","domain":"Skin and hair","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[2177]}}
+{"raw":9503,"name":"Hair loss","domain":"Skin and hair","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[2175,2178,2179]}}
+{"raw":9504,"name":"Skin firmness","domain":"Skin and hair","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[2182,6985,6986]}}
+{"raw":9505,"name":"Accelerometer activity","domain":"Multiple categories","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[2184,7631,7632,7637,7638,7723,7724]}}
+{"raw":9506,"name":"Cadmium exposure","domain":"Environmental and exposure","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[2469,2952]}}
+{"raw":9507,"name":"Mercury exposure","domain":"Environmental and exposure","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[2489,2597,2604,2606,2608]}}
+{"raw":9508,"name":"Arsenic exposure","domain":"Environmental and exposure","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[2436,2946]}}
+{"raw":9509,"name":"Lead exposure","domain":"Renal and urine","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[1802]}}
+{"raw":9510,"name":"Growth hormone","domain":"Multiple categories","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[5691,7480]}}
+{"raw":9511,"name":"Flow-mediated dilatation","domain":"Cardiovascular","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[612]}}
+{"raw":9512,"name":"Atrial fibrillation","domain":"Multiple categories","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[14,7713]}}
+{"raw":9513,"name":"Cardiac arrhythmias","domain":"Multiple categories","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[631,6959,6960,7714,7715,7716,7717]}}
+{"raw":9514,"name":"Glycosuria","domain":"Urine and digestion","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[142]}}
+{"raw":9515,"name":"Frequent urination","domain":"Urine and digestion","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[145]}}
+{"raw":9516,"name":"Fatigability","domain":"Fitness and movement","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[1032]}}
+{"raw":9517,"name":"Gait characteristics","domain":"Multiple categories","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[1033,7692]}}
+{"raw":9518,"name":"Manual dexterity and coordination","domain":"Multiple categories","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[1035,1048,7009]}}
+{"raw":9519,"name":"Muscle strength","domain":"Multiple categories","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[1049,7777]}}
+{"raw":9520,"name":"Local muscular endurance","domain":"Multiple categories","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[1053,7415]}}
+{"raw":9521,"name":"Male fertility","domain":"Multiple categories","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[1266,1271,1272,1273,1274,1275,7739,7740]}}
+{"raw":9522,"name":"Cardiovascular autonomic function","domain":"Neuroscience","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[1511]}}
+{"raw":9523,"name":"Urinary retention","domain":"Renal and urine","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[1826]}}
+{"raw":9524,"name":"Oxygen flow","domain":"Respiratory","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[1919]}}
+{"raw":9525,"name":"Body fat","domain":"Multiple categories","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7152,7648,7787]}}
+{"raw":9526,"name":"Abdominal obesity","domain":"Body size and composition","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7155,7156,7157]}}
+{"raw":9527,"name":"Insulin sensitivity","domain":"Glucose and energy","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7163,7164]}}
+{"raw":9528,"name":"CGM time in and outside range","domain":"Glucose and energy","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7165]}}
+{"raw":9529,"name":"Left atrial volume index","domain":"Cardiovascular","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7171]}}
+{"raw":9530,"name":"Nocturnal oxygen desaturation","domain":"Multiple categories","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7181,7182,7722]}}
+{"raw":9531,"name":"DNA methylation and epigenetic clocks","domain":"Biological aging clocks","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7060,7061,7062,7066,7070,7084]}}
+{"raw":9532,"name":"Epigenetic clocks","domain":"Multiple categories","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7068,7069,7075,7085,7750]}}
+{"raw":9533,"name":"Epigenetic pace of aging","domain":"Biological aging clocks","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7071]}}
+{"raw":9534,"name":"Protein-based molecular clocks","domain":"Biological aging clocks","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7079]}}
+{"raw":9535,"name":"FEV₁","domain":"Multiple categories","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7180,7683,7684]}}
+{"raw":9536,"name":"Polygenic risk scores for common chronic diseases","domain":"Genetics","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7247,7248,7249,7250,7251,7253,7254,7256,7258,7259,7264,7266,7268,7269,7270,7271,7272,7273,7274,7275,7276,7277,7278,7279,7280,7281,7283,7284,7287,7288,7289,7291,7292,7295,7297,7299,7306,7308,7310,7311,7314,7315,7319,7320,7321,7324,7325,7327,7331,7332,7333,7334]}}
+{"raw":9537,"name":"Cardiovascular polygenic risk score","domain":"Genetics","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7255,7257,7294,7296]}}
+{"raw":9538,"name":"APOE ε4 status","domain":"Genetics","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7335]}}
+{"raw":9539,"name":"MTHFR 677C→T polymorphism","domain":"Genetics","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7337]}}
+{"raw":9540,"name":"HFE mutations","domain":"Genetics","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7338,7339]}}
+{"raw":9541,"name":"PNPLA3 p.I148M","domain":"Genetics","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7340]}}
+{"raw":9542,"name":"TM6SF2 p.E167K","domain":"Genetics","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7341]}}
+{"raw":9543,"name":"LDLR genetic testing","domain":"Genetics","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7350]}}
+{"raw":9544,"name":"PCSK9 genetic testing","domain":"Genetics","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7351]}}
+{"raw":9545,"name":"BRCA1 genetic testing","domain":"Genetics","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7353]}}
+{"raw":9546,"name":"Family history of premature coronary disease","domain":"Personal and family history","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7363]}}
+{"raw":9547,"name":"Number of medications","domain":"Personal and family history","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7367]}}
+{"raw":9548,"name":"Multimorbidity","domain":"Personal and family history","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7368]}}
+{"raw":9549,"name":"Fall frequency in the last 12 months","domain":"Personal and family history","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7369]}}
+{"raw":9550,"name":"nitrogen dioxide","domain":"Environmental exposure","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7370]}}
+{"raw":9551,"name":"PM₁₀","domain":"Environmental exposure","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7372]}}
+{"raw":9552,"name":"PM₂.₅","domain":"Environmental exposure","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7373]}}
+{"raw":9553,"name":"Noise exposure","domain":"Environmental exposure","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7374,7375,7376]}}
+{"raw":9554,"name":"Urban green space","domain":"Environmental exposure","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7377]}}
+{"raw":9555,"name":"Nocturnal erections (NTE)","domain":"Sexual function","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7384,7385]}}
+{"raw":9556,"name":"Floor Transfer Test","domain":"Daily function","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7386,7387]}}
+{"raw":9557,"name":"Tinetti test (POMA)","domain":"Daily function","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7388]}}
+{"raw":9558,"name":"POMA balance subscale","domain":"Daily function","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7389]}}
+{"raw":9559,"name":"POMA gait subscale","domain":"Daily function","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7390]}}
+{"raw":9560,"name":"Mini-BEST test","domain":"Daily function","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7391]}}
+{"raw":9561,"name":"Functional Reach","domain":"Daily function","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7392]}}
+{"raw":9562,"name":"Functional Gait Assessment","domain":"Daily function","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7393,7394]}}
+{"raw":9563,"name":"Dynamic balance and gait assessment","domain":"Daily function","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7395]}}
+{"raw":9564,"name":"Walking speed","domain":"Daily function","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7396]}}
+{"raw":9565,"name":"Dynamic balance","domain":"Daily function","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7399]}}
+{"raw":9566,"name":"Performance fatigability","domain":"Daily function","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7402]}}
+{"raw":9567,"name":"Barthel Index","domain":"Daily function","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7407]}}
+{"raw":9568,"name":"Katz Index of Independence","domain":"Daily function","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7408]}}
+{"raw":9569,"name":"Lawton IADL","domain":"Daily function","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7409]}}
+{"raw":9570,"name":"Mobility","domain":"Daily function","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7412]}}
+{"raw":9571,"name":"Physical activity","domain":"Multiple categories","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7413,7617,7618,7623]}}
+{"raw":9572,"name":"Muscular endurance","domain":"Physical performance","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7414]}}
+{"raw":9573,"name":"Chair stand test","domain":"Physical performance","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7416]}}
+{"raw":9574,"name":"Gait variability","domain":"Physical performance","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7417,7418]}}
+{"raw":9575,"name":"Number of hospitalizations","domain":"Health events","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7430]}}
+{"raw":9576,"name":"Urinary tract infections per year","domain":"Health events","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7431]}}
+{"raw":9577,"name":"Recurrent respiratory tract infections","domain":"Health events","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7432]}}
+{"raw":9578,"name":"Injury rate","domain":"Health events","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7434]}}
+{"raw":9579,"name":"Free testosterone","domain":"Multiple categories","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7475,7476,7680]}}
+{"raw":9580,"name":"Reverse T3 (rT3)","domain":"Hormones","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7478]}}
+{"raw":9581,"name":"TRAb","domain":"Hormones","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7479]}}
+{"raw":9582,"name":"GDF-15","domain":"Immune function","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7481]}}
+{"raw":9583,"name":"TNF-α","domain":"Immune function","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7482]}}
+{"raw":9584,"name":"Interleukin-6","domain":"Immune function","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7483]}}
+{"raw":9585,"name":"Oxidized LDL","domain":"Oxidative damage","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7485]}}
+{"raw":9586,"name":"MDA-LDL","domain":"Oxidative damage","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7486]}}
+{"raw":9587,"name":"8-isoprostane","domain":"Oxidative damage","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7487]}}
+{"raw":9588,"name":"Microplastics","domain":"Environmental exposure","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7489]}}
+{"raw":9589,"name":"Lp-PLA₂","domain":"Lipids","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7490,7491]}}
+{"raw":9590,"name":"Microbiome alpha diversity","domain":"Gut microbiome","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7492,7493,7494,7495]}}
+{"raw":9591,"name":"Transcriptomic markers of aging","domain":"Multiple categories","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7496,7666,7778,7779]}}
+{"raw":9592,"name":"Protein-based molecular age","domain":"Multiple categories","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7498,7751,7752]}}
+{"raw":9593,"name":"Height loss","domain":"Longitudinal change","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7506]}}
+{"raw":9594,"name":"MMSE","domain":"Longitudinal change","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7509]}}
+{"raw":9595,"name":"eGFR slope","domain":"Longitudinal change","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7510,7511]}}
+{"raw":9596,"name":"Blood pressure variability","domain":"Physiological variability","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7512,7514]}}
+{"raw":9597,"name":"Ambulatory blood pressure variability","domain":"Physiological variability","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7513,7515]}}
+{"raw":9598,"name":"Ambulatory blood pressure pattern","domain":"Physiological variability","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7516]}}
+{"raw":9599,"name":"EEG recording","domain":"Electrophysiology","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7521,7522,7523,7524]}}
+{"raw":9600,"name":"Sleep EEG","domain":"Electrophysiology","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7526]}}
+{"raw":9601,"name":"D₃-creatine dilution muscle mass","domain":"Body composition","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7534]}}
+{"raw":9602,"name":"Stool frequency","domain":"Urine and digestion","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[144]}}
+{"raw":9603,"name":"Number of children","domain":"Personal and family history","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7536]}}
+{"raw":9604,"name":"Exposure to sunlight","domain":"Environmental exposure","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7544]}}
+{"raw":9605,"name":"energy","domain":"Nutrition and intake","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7551]}}
+{"raw":9606,"name":"Protein","domain":"Nutrition and intake","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7553]}}
+{"raw":9607,"name":"plant protein","domain":"Nutrition and intake","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7554]}}
+{"raw":9608,"name":"animal protein","domain":"Nutrition and intake","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7555]}}
+{"raw":9609,"name":"Total sugars","domain":"Nutrition and intake","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7559]}}
+{"raw":9610,"name":"free sugars","domain":"Nutrition and intake","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7560]}}
+{"raw":9611,"name":"Carbohydrate","domain":"Nutrition and intake","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7561]}}
+{"raw":9612,"name":"dietary fibre","domain":"Nutrition and intake","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7565]}}
+{"raw":9613,"name":"Iron","domain":"Nutrition and intake","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7567]}}
+{"raw":9614,"name":"Vitamin B6","domain":"Nutrition and intake","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7568]}}
+{"raw":9615,"name":"carotene","domain":"Nutrition and intake","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7575]}}
+{"raw":9616,"name":"alcohol","domain":"Nutrition and intake","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7578]}}
+{"raw":9617,"name":"Starch","domain":"Nutrition and intake","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7579]}}
+{"raw":9618,"name":"Zinc","domain":"Nutrition and intake","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7581]}}
+{"raw":9619,"name":"thiamin","domain":"Nutrition and intake","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7582]}}
+{"raw":9620,"name":"Riboflavin","domain":"Nutrition and intake","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7583]}}
+{"raw":9621,"name":"Cholesterol","domain":"Nutrition and intake","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7585]}}
+{"raw":9622,"name":"Biotin","domain":"Nutrition and intake","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7589]}}
+{"raw":9623,"name":"Copper","domain":"Nutrition and intake","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7591]}}
+{"raw":9624,"name":"Fructose","domain":"Nutrition and intake","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7592]}}
+{"raw":9625,"name":"Glucose","domain":"Nutrition and intake","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7593]}}
+{"raw":9626,"name":"haem iron","domain":"Nutrition and intake","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7594]}}
+{"raw":9627,"name":"Iodine","domain":"Nutrition and intake","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7595]}}
+{"raw":9628,"name":"Lactose","domain":"Nutrition and intake","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7596]}}
+{"raw":9629,"name":"Maltose","domain":"Nutrition and intake","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7597]}}
+{"raw":9630,"name":"milk sugars","domain":"Nutrition and intake","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7598]}}
+{"raw":9631,"name":"Manganese","domain":"Nutrition and intake","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7599]}}
+{"raw":9632,"name":"Non-haem iron","domain":"Nutrition and intake","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7601]}}
+{"raw":9633,"name":"niacin","domain":"Nutrition and intake","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7602]}}
+{"raw":9634,"name":"Pantothenic acid","domain":"Nutrition and intake","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7603]}}
+{"raw":9635,"name":"Sucrose","domain":"Nutrition and intake","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7605]}}
+{"raw":9636,"name":"Trans fatty acids","domain":"Nutrition and intake","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7607]}}
+{"raw":9637,"name":"Vegetable intake","domain":"Nutrition and intake","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7608,7609]}}
+{"raw":9638,"name":"Fruit intake","domain":"Nutrition and intake","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7610]}}
+{"raw":9639,"name":"Tea","domain":"Nutrition and intake","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7613]}}
+{"raw":9640,"name":"Coffee","domain":"Nutrition and intake","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7614]}}
+{"raw":9641,"name":"Hydration","domain":"Nutrition and intake","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7615]}}
+{"raw":9642,"name":"Caffeine consumption","domain":"Nutrition and intake","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7616]}}
+{"raw":9643,"name":"Moderate-intensity physical activity","domain":"Activity and exposures","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7619,7620,7624]}}
+{"raw":9644,"name":"Vigorous physical activity","domain":"Activity and exposures","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7621,7622,7625]}}
+{"raw":9645,"name":"Sedentary behaviour","domain":"Activity and exposures","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7626,7627,7628]}}
+{"raw":9646,"name":"Sunlight exposure","domain":"Activity and exposures","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7629,7630]}}
+{"raw":9647,"name":"Second-hand smoke","domain":"Activity and exposures","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7633,7634]}}
+{"raw":9648,"name":"Cigarettes per day","domain":"Activity and exposures","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7635]}}
+{"raw":9649,"name":"Cigarette pack-years","domain":"Activity and exposures","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7636]}}
+{"raw":9650,"name":"Muscle mass","domain":"Body proportions","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7639,7641,7647]}}
+{"raw":9651,"name":"Waist circumference and body fat distribution","domain":"Body proportions","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7640,7642]}}
+{"raw":9652,"name":"Waist circumference and visceral fat","domain":"Body proportions","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7644]}}
+{"raw":9653,"name":"Handgrip strength and muscle mass","domain":"Body proportions","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7652]}}
+{"raw":9654,"name":"VO₂peak","domain":"Body proportions","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7654]}}
+{"raw":9655,"name":"DNA methylation","domain":"Multiple categories","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7658,7664,7665]}}
+{"raw":9656,"name":"AST/ALT ratio","domain":"Derived laboratory indices","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7668]}}
+{"raw":9657,"name":"Muscle quantity","domain":"Derived laboratory indices","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7669]}}
+{"raw":9658,"name":"Hepatic steatosis","domain":"Derived laboratory indices","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7670,7671]}}
+{"raw":9659,"name":"Abdominal adiposity","domain":"Derived laboratory indices","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7672]}}
+{"raw":9660,"name":"Insulin resistance","domain":"Multiple categories","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7673,7675,7676,7677,7678]}}
+{"raw":9661,"name":"Small dense LDL","domain":"Derived laboratory indices","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7674]}}
+{"raw":9662,"name":"Color vision","domain":"Cognition and sensation","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7702]}}
+{"raw":9663,"name":"Rate–pressure product","domain":"Cardiovascular function","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7710]}}
+{"raw":9664,"name":"Sleep-disordered breathing","domain":"Sleep and circadian rhythms","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7720,7721]}}
+{"raw":9665,"name":"Circadian sleep–wake patterns","domain":"Sleep and circadian rhythms","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7725,7727]}}
+{"raw":9666,"name":"Primary aldosteronism testing","domain":"Endocrine and clinical tests","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7728,7729,7730]}}
+{"raw":9667,"name":"Aldosterone and renin assessment","domain":"Endocrine and clinical tests","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7731]}}
+{"raw":9668,"name":"Plasma free metanephrines","domain":"Endocrine and clinical tests","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7732,7733]}}
+{"raw":9669,"name":"Cardiorespiratory fitness","domain":"Exercise, circulation and cell function","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7763]}}
+{"raw":9670,"name":"Maximal exercise effort","domain":"Exercise, circulation and cell function","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7764]}}
+{"raw":9671,"name":"Ventilatory efficiency","domain":"Exercise, circulation and cell function","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7765]}}
+{"raw":9672,"name":"Ankle–brachial index","domain":"Exercise, circulation and cell function","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7767]}}
+{"raw":9673,"name":"Species relative abundance","domain":"Microbiome","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7780]}}
+{"raw":9674,"name":"Whole-body skeletal muscle mass by MRI","domain":"Body composition","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7783]}}

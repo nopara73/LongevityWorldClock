@@ -23,6 +23,30 @@ for (const study of book.cohorts) {
 assert.equal(catRows(0, "either", "all").length, book.counts.inventory_rows);
 assert.equal(catRows(0, "either", "individual").length, book.counts.raw);
 assert.equal(catRows(0, "either", "families").length, book.counts.family_rows);
+const laterRows = catRows(0, "either", "backfilled");
+assert.equal(laterRows.length, book.counts.backfilled + book.counts.later_candidates);
+assert.equal(laterRows.filter(r => laterGroup(r.raw) === "screened").length, book.counts.later_candidates);
+const noOutput = catRows(1, "either", "unmapped");
+assert.ok(noOutput.every(r => !r.raw.backfill));
+assert.equal(noOutput.length + book.counts.backfilled + book.counts.represented_seeds, book.counts.raw);
+assert.equal(catRows(1, "either", "merged").length, book.counts.decisions.alias);
+assert.equal(catRows(1, "either", "ratings").length, book.counts.decisions.rating);
+assert.equal(book.counts.expanded, Object.values(book.counts.decisions).reduce((sum, n) => sum + n, 0));
+for (const row of laterRows) {
+    const cells = roundRows(row, 0, "either", "backfilled");
+    assert.equal(cells.length, roundHeads(0, "either", "backfilled").length);
+    checked(cells.join(" "), "backfilled " + row.id);
+}
+assert.match(catalogueGrid([["Vitals", 1]], "inventory/backfilled", "category", "defined"),
+    /from=defined&amp;category=Vitals/);
+assert.deepEqual(book.chapters.map(c => c.filters), [[0], [1], [2], [3,4,5,6,7], [8,9,10,11], [], [], []]);
+assert.match(showEntry(9206), /href="#test\/7"/);
+assert.match(showEntry(9206), /href="#test\/8"/);
+assert.match(showEntry(13), /href="#entry\/9038"/);
+assert.match(showEntry(9038), /href="#entry\/13"/);
+assert.match(showEntry(9038), /href="#test\/13"/);
+assert.doesNotMatch(showEntry(9038), /href="#test\/14"/);
+assert.match(showEntry(9556), /Excluded at definition/);
 for (let i = 1; i <= 11; i++) {
     for (const side of i < 8 ? ["either"] : ["either", ...people]) {
         const kept = catRows(i, side, "kept"),

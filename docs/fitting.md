@@ -6,11 +6,11 @@ The public model sums one fitted function per term. It can be evaluated with the
 
 [Input definitions](../lwc/inputs.py) map each derived term to all its ingredients. A urine albumin-to-creatinine ratio costs two readings. Grip, weight and grip divided by weight together cost two. The stronger-hand maximum and the combined sum together require two hand maxima. Repeated trials, sites or wearable minutes contribute to one reported quantity. The budget does not count visits, cost or difficulty.
 
-The 44 men’s and 54 women’s screen passes reduce to 39 and 44 joint terms. Each full panel uses 36 distinct readings. The visit average replaces single pressure readings, fasting protocols replace overlapping versions and specified monotone transformations of the same quantity are represented once. The [decision table](eligibility.md) names each replacement.
+The [panel comparison](model.md) counts eligible measurements, terms used in the model and the distinct readings they require. The visit average replaces single pressure readings, fasting protocols replace overlapping versions and specified monotone transformations of the same quantity are represented once. The [decision table](eligibility.md) names each replacement.
 
 After these substitutions each remaining term enters the joint search. The [source audit](cohorts.md) checks the full list against the observed training data and the measurements used within each training split. No US survey membership is required. We would need new information to resolve a disconnected group. In these data even sedimentation rate, measured in only one historical cohort, had some direct overlaps. For women they were limited to blood albumin and systolic pressure. Inferences about all other correlations with sedimentation rate depend on assumptions.
 
-## 1 · Fit two correlation matrices on each training sample
+## Fit two correlation matrices on each training sample
 
 Transform right-skewed positive biomarkers by the natural logarithm as listed in [shapes.py](../lwc/shapes.py). Center and scale using weighted moments after capping only the values used to estimate these moments at the 0.5th and 99.5th percentiles. Preserve uncapped observed values in the mortality curves. For the covariance step use the capped standardized readings.
 
@@ -29,13 +29,13 @@ Here $R$ comes from the preliminary projection. Clip the target to ±0.995 and r
 
 The men’s and women’s [hidden-edge](../results/hidden-men.json) [diagnostics](../results/hidden-women.json) hold out known entries in five random partitions and in pairs of domains. They compare completion against a simple positive-semidefinite projection and a zero target. These tests share participants across different edges.
 
-## 2 · Use multiple factor analysis to control redundancy
+## Use multiple factor analysis to control redundancy
 
 Cluster on $1-|r|$ by complete linkage. Cut at $1-\sqrt{1/2}$. Every pair in a group must therefore share at least half its squared linear association. Scale columns within group $g$ by $d_g=1/\sqrt{\lambda_{\max}(R_g)}$, the multiple factor analysis (MFA) normalization for standardized columns. Let $D$ contain these multipliers. Diagonalize $DRD=V\Lambda V^\top$ using the age-adjusted matrix, then let $A=DV$.
 
 We use **all** MFA directions to shape the coefficient penalty. The penalization and sparse search are project-specific adaptations. A five-component score could still require dozens of measurements. [Men’s matrix and groups](../results/factors-men.json) · [Women’s matrix and groups](../results/factors-women.json)
 
-## 3 · Estimate a separate mortality curve per term
+## Estimate a separate mortality curve per term
 
 Fit a natural cubic spline on standardized transformed values. Default knots are the weighted 5th, 25th, 50th, 75th and 95th percentiles. Expand tight extremes to the 1st and 99th percentiles if needed. Skip interior knots within 0.15 standardized units of the previous or upper knot. Use a midpoint when no interior knot remains. The interior knot closest to zero is the reference, fixed to zero. This only sets the origin.
 
@@ -56,7 +56,7 @@ For an absent value in a study record estimate a conditional standard-normal mea
 
 When no predictor is available use zero and one. Exclude people missing the entire candidate set from prediction. Integrate **the curve** against this distribution with 13-point Gauss–Hermite quadrature. Observed values are used directly. There is no mortality or age input in this transformation. The public scorer accepts only complete profiles.
 
-## 4 · Optimize learning on comparable survival pairs
+## Optimize learning on comparable survival pairs
 
 For normalized pair weight $p_{ij}$ with $i$ dying earlier, and expected basis rows $H_i$, solve
 
@@ -71,7 +71,7 @@ This smooth loss approximates the ordering objective. The actual age-matched C-i
 * $M$ shrinks low-variance MFA directions. For each basis vector let $L_j$ be its weighted linear projection onto the standardized capped reading. With $L$ formed by placing each $L_j$ on its own row and columns, the linear term is $L^\top A^{-\top}\operatorname{diag}(1+0.5/(\lambda+0.2))A^{-1}L$. Add the per-term residual basis covariance plus $0.01I$, divided by $d_g^2$.
 * $U$ is a block-diagonal approximation to the conditional covariance of the missing basis values, weighted by each person's mass at either end of a pair. The logistic loss has second derivative bounded by 1/4. This motivates a penalty on uncertain scores. It ignores cross-term conditional covariances, so it is not a guaranteed joint upper bound. Refit with $U=0$ as a sensitivity check.
 
-## 5 · Find a small set of readings
+## Find a small set of readings
 
 Use five deterministic training/validation folds of development participants, conditional on the single-marker screen. Each training fold fits all scales, matrices, groups, knots and coefficients from its own data. Use 35 combinations of amplitude and roughness penalties. Tune by the pair-weighted average of within-fold C. The grid was expanded when initial development fits reached its edge. See the [tuning table](../results/tuning.json).
 
@@ -81,7 +81,7 @@ Choose the first budget at which $(C_k-0.50)/(C_{\rm full}-0.50)$ reaches 0.95 i
 
 The separate common-measurement analysis trains on complete records with a smaller fixed set of candidates. It selects against its own full panel. Linear comparators use the same selected terms, with separately tuned penalties on raw and transformed scales.
 
-## 6 · Let each selected term choose how much to bend
+## Let each selected term choose how much to bend
 
 The original search chose one curvature penalty for each sex. A setting that works well overall can miss a change in direction at one end of a single test. In this edition we reran the entire panel search. Only after selecting the panels did we vary the penalty on each curve. That last step holds the inputs, knots, amplitude penalties and end behavior rules fixed. This is an exploratory revision. Both holdouts had already been examined.
 

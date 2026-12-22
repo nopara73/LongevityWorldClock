@@ -125,9 +125,17 @@ def test_readme_contract(study):
         f"Of these, we identify {study.screen['raw']:,} as relevant. "
         "Can you name a metric we missed?"
     )
+    steps[1], definitions = steps[1].split("<br>")
+    assert definitions == (
+        "We eliminate duplicates, remove subjective assessments and replace qualitative "
+        "concepts with measurable quantities wherever possible. "
+        f"{study.screen['rounds'][1]:,} biomarkers remain."
+    )
+    assert steps[1] == "2. [Decide what qualifies as a biomarker](docs/filters.md)"
+    assert steps[2] == "3. [Check guidelines and recommendations](docs/recognition.md)"
     for i, step in enumerate(steps, 1):
         m = re.fullmatch(rf"{i}\. \[([^\]]+)\]\((docs/[a-z-]+\.md)\)", step)
-        assert m and len(m[1].split()) <= 10 and (ROOT / m[2]).is_file()
+        assert m and len(m[1].split()) <= 10 and m[2] in generated
     assert "inventory" in steps[0] and "years" in steps[-1]
     assert "age-informed reference" in steps[-1]
     for author in INFO["authors"]:
@@ -570,7 +578,35 @@ def test_training_weights_distinguish_new_us_and_international_data(artifacts, s
 def test_inventory_and_holdout_tables_agree_with_freeze(artifacts, study):
     pdf = PdfReader(artifacts / metadata.PDF)
     filters = " ".join(section(pdf, "filters").extract_text().split())
-    assert f"Individual inventory entries — — {study.screen['raw']:,}" in filters
+    pages = build.pages(INFO, study)
+    definitions = pages["docs/filters.md"]
+    recognition = pages["docs/recognition.md"]
+    access = pages["docs/access.md"]
+    appendix = pages["docs/criteria.md"]
+    counts = study.screen["rounds"]
+    assert f"1 Individual inventory entries — — {counts[0]:,}" in filters
+    assert f"2 Distinct quantitative measurements without ratings — — {counts[1]:,}" in filters
+    assert (
+        f"3 Recognition in {study.screen['documents']} sources, directly or by proxy — — {counts[2]:,}"
+        in filters
+    )
+    assert f"4 No chronological age in the calculation — — {counts[3]:,}" in filters
+    assert f"[{counts[1]:,} distinct objective measurements]" in definitions
+    assert f"[{counts[2]:,} matched]" in recognition
+    assert set(re.findall(r"#r(\d+)(?=[/?)])", definitions)) == {"1"}
+    assert set(re.findall(r"#r(\d+)(?=[/?)])", recognition)) == {"2"}
+    assert set(re.findall(r"#r(\d+)(?=[/?)])", access)) == {"3", "4", "5", "6", "7"}
+    assert "@@" not in appendix
+    for i, n in enumerate(counts):
+        assert f"— — {n:,} " in filters and f"| {n:,} |" in appendix
+        if i >= 3:
+            assert f"[{n:,}]({metadata.reader(INFO, f'r{i}/kept')})" in access
+    tests = study.phases["summary"]["r10"]
+    assert f"{tests['men']} tests in men and {tests['women']} in women" in appendix
+    for label, meta in [(f"r{i}", study.phases["summary"][f"r{i}"]) for i in range(8, 11)] + [
+        ("r11", study.screening["summary"])
+    ]:
+        assert f"{meta['men']} {meta['women']} {meta['either']}" in filters, label
     results = section(pdf, "results").extract_text()
     direct = section(pdf, "direct").extract_text()
     for side in SIDES:
@@ -584,7 +620,9 @@ def test_inventory_and_holdout_tables_agree_with_freeze(artifacts, study):
             assert a["measured"]["n"] == 2931
             assert f"{a['measured']['estimates']['small']['c']:.3f}" in direct
         else:
-            assert a["measured"]["n"] == 0 and "No woman had all twelve" in " ".join(direct.split())
+            assert a["measured"][
+                "n"
+            ] == 0 and f"No woman had all {study.n_inputs(side)}" in " ".join(direct.split())
             partial = study.participation[side]["direct"]
             assert partial["omitted"] == [135]
             assert f"{partial['results']['estimates']['observed_sum']['c']:.3f}" in direct
@@ -622,7 +660,7 @@ def test_intro_compares_designs_not_cross_cohort_performance(artifacts, study):
         )
     refs = " ".join(section(pdf, "references").extract_text().split())
     assert f"{study.source_count:,} input files" in refs
-    assert f"{study.screen['raw']:,} individual candidates" in " ".join(
+    assert f"{study.screen['raw']:,} individual entries" in " ".join(
         section(pdf, "discovery").extract_text().split()
     )
 

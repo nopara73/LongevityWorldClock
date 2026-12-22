@@ -4,14 +4,16 @@ from collections import Counter
 
 import pytest
 
-from lwc.files import RESULTS, read_json
+from lwc.backfill import check, mentions, reconcile, spelling
+from lwc.files import RESULTS, lines, read_json
 from lwc.trace import Ledger
 
 
 def test_all_inventory_rows_can_be_traced():
     ledger = Ledger()
-    assert len(ledger.raw) == 9021
-    assert len(ledger.families) == 42
+    screen = read_json(RESULTS / "screen.json")
+    assert len(ledger.raw) == screen["raw"]
+    assert len(ledger.families) == screen["family_rows"]
     assert ledger.families[100001]["family"]["terminal"] == 7
     assert not ledger.families.keys() & ledger.raw.keys()
     for row in ledger.families.values():
@@ -30,8 +32,8 @@ def test_all_inventory_rows_can_be_traced():
     assert all(k in ledger.primary for row in ledger.reviews.values() for k in row["related"])
     for k in ledger.raw:
         item = ledger.entry(k)
-        assert item.get("exit") == 1 or item["outputs"]
-    assert len(ledger.stages[7]) == 251
+        assert item.get("exit") == 1 or item.get("linked") or item["outputs"]
+    assert len(ledger.stages[7]) == screen["rounds"][-1]
     assert {r["raw"] for r in ledger.search("vo2max")} == {
         r["raw"] for r in ledger.search("VO₂max")
     }
@@ -51,6 +53,43 @@ def test_all_inventory_rows_can_be_traced():
         for i in (8, 9, 10):
             phase = sum(row[f"r{i}"] for (k, j), row in ledger.phase.items() if j == sex)
             assert len(ledger.stages[-1]) - sum(counts[j] for j in range(8, i + 1)) == phase
+
+
+def test_backfill_covers_later_names_and_never_creates_an_extra_vote():
+    inventory = lines("inventory")
+    proposals = lines("quantification")
+    names = {spelling(r["name"]) for r in inventory if "family" not in r}
+    assert all(spelling(name) in names for _, name, *_ in mentions(proposals))
+    assert reconcile(inventory, proposals) == inventory
+
+    # A new public label for an existing reading needs a traceable name,
+    # even when there is no change to the evidence or fitted equation.
+    newer = [
+        dict(q, name="New definition of one measurement") if q["entry"] == 7 else q
+        for q in proposals
+    ]
+    with pytest.raises(ValueError, match="Inventory missing or stale"):
+        check(inventory, newer)
+    updated = reconcile(inventory, newer)
+    assert len(updated) == len(inventory) + 1
+    assert updated[-1]["backfill"] == {"proposal": [7]}
+    check(updated, newer)
+
+    ledger = Ledger()
+    assert ledger.backfilled.isdisjoint(ledger.quant)
+    assert {
+        link["parent"] for link in ledger.entry(9206)["linked"] if link["role"] == "umbrella"
+    } == {7, 8}
+    assert {link["result"]["metric"] for link in ledger.entry(9038)["linked"]} == {13}
+    assert {m: ledger.metric(m)["exit"] for m in range(7190, 7197)} == {
+        7190: 5,
+        7191: 6,
+        7192: 5,
+        7193: 5,
+        7194: 5,
+        7195: 5,
+        7196: 5,
+    }
 
 
 def test_grip_protocols_on_common_support():

@@ -15,7 +15,7 @@ The JSON result includes `extrapolated`. Each entry identifies the term, its act
 
 ## Rebuild from the public sources
 
-Allow several GB of free space, a 64-bit Python environment and access to the [292 source files](../evidence/files.json). The original environment used Python 3.12.13 on Windows x64. Use `--workers 1` on a smaller machine. Install the pinned dependencies in a fresh virtual environment.
+Allow several GB of free space, a 64-bit Python environment and access to the [source files](../evidence/files.json). The original environment used Python 3.12.13 on Windows x64. Use `--workers 1` on a smaller machine. Install the pinned dependencies in a fresh virtual environment.
 
 ```sh
 python -m venv .venv
@@ -64,7 +64,7 @@ The run directory contains `comparison.json` with an entry per output. Integer c
 
 In the primary comparisons `small` is the revised equation, `shared` the fit with common smoothing across terms of the same selected panel and `full` the full candidate panel, `plain` the linear control in original units, `linear` the control after selected log transforms. Deltas are the selected score minus the named comparison on identical pairs. Pointwise confidence intervals condition on the fitted model. A missing interval indicates insufficient variance information. Retention uses Fieller intervals and may have no bounded interval when the full-model gain is uncertain.
 
-The [participation results](../results/participation.json) also compare the final equation with a refit using the US training participants alone. In `refit_us.tests`, `us` estimates missing values and fits coefficients in the 11 US development samples. `all` uses the published model. `same` uses the published model with any extra auxiliary tests hidden at evaluation. For women this hides the five-rise chair test. All three retain the selected terms and smoothing settings. The comparisons hold out the same records. They cannot isolate the influence of the other countries on panel selection. [Inspect these estimates](cohorts.md#did-the-additional-countries-change-the-fitted-equations).
+The [participation results](../results/participation.json) also compare the final equation with a refit using the US training participants alone. In `refit_us.tests`, `us` estimates missing values and fits coefficients in the US development samples. `all` uses the published model. `same` uses the published model with any extra auxiliary tests hidden at evaluation. For women this hides the five-rise chair test. All three retain the selected terms and smoothing settings. The comparisons hold out the same records. They cannot isolate the influence of the other countries on panel selection. [Inspect these estimates](cohorts.md#did-the-additional-countries-change-the-fitted-equations).
 
 The [per-term audit](curves.md) gives the settings and measured comparisons for every term. In each audit file, `extremes` compares the final, common-smoothing and single-term substitution scores in the same pairs. The substitution, `one`, replaces one contribution in the common-smoothing fit. The budget rows and `path-primary` retain the original search, where `small` refers to the original fit at that budget. Use `formula-primary` for the revised calculator.
 
@@ -88,7 +88,7 @@ The [reference analysis](../results/reference.json) rebuilds the original conver
 * `smoothing_change` contrasts the final per-term fit with the common smoothing fit on the same panel. Each has its own reference in years. The separate [comparison with the older panels](../provenance/access-comparison.json) evaluates pair rankings.
 * `point_reference.readings` holds the revised score fixed and compares one expected score per reference participant with repeated age-informed draws. The paired intervals describe that change alone. The entry at 18 uses the upper boundary of the flat section.
 * `annual` distinguishes the median of the simulated reference profiles in score units from the median of participants’ fixed study scores expressed in years. Only the first sets the slope.
-* `recovery` compares hidden-test results with measured references. For men we could hide readings in complete seven-input records. For women the largest jointly observed subset contained 11 inputs, so the masking check leaves out ESR. Each method uses the same people and masks.
+* `recovery` compares hidden-test results with measured references. We masked [fully observed readings](years.md) in men and left ESR out of the masking check in women because we lacked complete records. Each method uses the same people and masks.
 * `all_pairs` verifies the score and its conversion in years on every internal and later test pair across all contributing studies. `changed` counts altered pair rankings at calculation precision. `display_changed` repeats the count after rounding years to one decimal place.
 * `checks` contains age-matched pairs within the US reference waves, including 18–19 and 80–89 outside the mortality fitting window. Compare the full-precision ordering to the unitless score within those pairs. The international training population and this reference population differ.
 

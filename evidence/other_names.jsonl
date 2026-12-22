@@ -1,0 +1,18 @@
+{"name":"Blood pressure","metrics":[7,8],"role":"umbrella"}
+{"name":"VO₂max with a mask","metrics":[6692],"role":"archive","source":2612}
+{"name":"DEXA body fat percentage","metrics":[464],"role":"archive","source":2612}
+{"name":"FFMI · NHANES DXA","metrics":[7192],"role":"archive","source":2612}
+{"name":"DXA fat mass index","metrics":[6635],"role":"archive","source":2612}
+{"name":"DXA fat mass to fat-free mass ratio","metrics":[7057],"role":"archive","source":2612}
+{"name":"Mean clinical attachment loss","metrics":[1801],"role":"archive","source":2613,"unit":"mm"}
+{"name":"Mean gum attachment loss","metrics":[1801],"role":"archive","source":2613,"unit":"mm"}
+{"name":"Final right-eye acuity","metrics":[1768],"role":"archive","source":2613,"unit":"logMAR"}
+{"name":"Sleep regularity index","metrics":[75],"role":"archive","source":2613}
+{"name":"Reported weekday or workday sleep duration","metrics":[71],"role":"protocol","source":2612,"unit":"min/night"}
+{"name":"Self-selected treadmill walking speed","metrics":[64],"role":"protocol","source":2612,"unit":"m/s"}
+{"name":"FI-Lab with at least 15 of 18 items","metrics":[6615],"role":"archive","source":2612,"unit":"fraction"}
+{"name":"Published combined grip strength (MGDCGSZ)","metrics":[7074],"role":"protocol","source":2610,"unit":"kgf"}
+{"name":"Best valid grip with the left hand","metrics":[7074,7089],"role":"ingredient","source":2610,"unit":"kgf"}
+{"name":"Best valid grip with the right hand","metrics":[7074,7089],"role":"ingredient","source":2610,"unit":"kgf"}
+{"name":"Active recovery heart rate at about 50 seconds","metrics":[698],"role":"protocol","source":2614,"unit":"beats/min"}
+{"name":"Active recovery heart rate at about 110 seconds","metrics":[701],"role":"protocol","source":2614,"unit":"beats/min"}
