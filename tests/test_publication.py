@@ -122,7 +122,8 @@ def test_readme_contract(study):
     steps[0], description = steps[0].split("<br>")
     assert description == (
         f"We consider ~{study.dna_scale} possible ways a human being can be described. "
-        f"Of these, we identify {study.screen['raw']:,} as relevant."
+        f"Of these, we identify {study.screen['raw']:,} as relevant. "
+        "**Can you name a metric we missed?**"
     )
     for i, step in enumerate(steps, 1):
         m = re.fullmatch(rf"{i}\. \[([^\]]+)\]\((docs/[a-z-]+\.md)\)", step)
