@@ -1,6 +1,6 @@
 # Measurement decisions and individual results
 
-Use Find to search a measurement. The first two tables give all development tests in Round 11. The [full disposition table](#disposition) below follows every Round 7 survivor. For earlier exclusions, use [the inventory lookup](../provenance/README.md).
+The first two tables give all development mortality tests. The [disposition table](#disposition) follows every measurement that reached the data search. For earlier exclusions, use [the inventory lookup](../provenance/README.md).
 
 The first age is the start of the reference bracket. An open end means there was no further phase restriction on baseline age. All observed follow-up is retained. A reference is the fitted or external level in its reported units. It is descriptive. An asterisk indicates a separate reference. The reported C-index compares people of the same age, sex and wave with the indicated measurement observed. The people and pairs can differ between rows.
 
@@ -131,260 +131,260 @@ Within each sex we adjusted the two-sided P values for all tests in that table. 
 
 ## Disposition
 
-Numbers 8–11 indicate the first failed round. A data failure reflects the study archive. It says nothing about the value of the biomarker in another population. Links open the earlier review evidence used for Round 6. Review topics need not be mortality.
+Each row names the first failed check. A data failure reflects the study archive. It says nothing about the value of the biomarker in another population. Links open the systematic reviews we found. Their topics need not include mortality.
 
 | ID | Measurement | Men | Women | Review |
 |---:|---|---|---|---|
-| 6679 | 1.5-mile timed run performance | 8 · No matched data | 8 · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/26987118/) |
-| 6860 | 10-metre walk test speed | 8 · No matched data | 8 · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/33967070/) |
-| 55 | 20-meter shuttle-run stages | 8 · No matched data | 8 · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/27208067/) |
-| 860 | 24-hour urine volume | 8 · No matched data | 8 · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/31784814/) |
-| 130 | 25-Hydroxyvitamin D | 10 · Uncertain direction | 9 · Inconsistent or insufficient trend | [Source](https://pubmed.ncbi.nlm.nih.gov/32846186/) |
-| 6676 | 30-second chair stand count | 8 · No matched data | 8 · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/25435687/) |
+| 6679 | 1.5-mile timed run performance | Data · No matched data | Data · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/26987118/) |
+| 6860 | 10-metre walk test speed | Data · No matched data | Data · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/33967070/) |
+| 55 | 20-meter shuttle-run stages | Data · No matched data | Data · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/27208067/) |
+| 860 | 24-hour urine volume | Data · No matched data | Data · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/31784814/) |
+| 130 | 25-Hydroxyvitamin D | Direction · Uncertain direction | Age trend · Inconsistent or insufficient trend | [Source](https://pubmed.ncbi.nlm.nih.gov/32846186/) |
+| 6676 | 30-second chair stand count | Data · No matched data | Data · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/25435687/) |
 | 6638 | A Body Shape Index (ABSI) | Full panel only | Full panel only | [Source](https://pubmed.ncbi.nlm.nih.gov/39897072/) |
-| 6684 | Abdominal skinfold thickness | 8 · No matched data | 8 · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/31034807/) |
-| 967 | Absolute Basophil Count | 9 · Flat or at resolution floor | 9 · Flat or at resolution floor | [Source](https://pubmed.ncbi.nlm.nih.gov/38457562/) |
-| 971 | Absolute Eosinophil Count | 9 · Flat or at resolution floor | 10 · Uncertain direction | [Source](https://pubmed.ncbi.nlm.nih.gov/38339981/) |
-| 972 | Absolute Lymphocyte Count | 10 · Uncertain direction | 10 · Uncertain direction | [Source](https://pubmed.ncbi.nlm.nih.gov/22205504/) |
-| 973 | Absolute Monocyte Count | 9 · Flat or at resolution floor | 9 · Flat or at resolution floor | [Source](https://pubmed.ncbi.nlm.nih.gov/33591628/) |
-| 974 | Absolute Neutrophil Count | 9 · Inconsistent or insufficient trend | 9 · Unresolved reversal | [Source](https://pubmed.ncbi.nlm.nih.gov/31443653/) |
-| 975 | Activated partial thromboplastin time | 8 · No matched data | 8 · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/37244207/) |
-| 6656 | Active heart-rate recovery at ~110 s | 11 · Rank test | 11 · Rank test | [Source](https://pubmed.ncbi.nlm.nih.gov/31493664/) |
-| 17 | Active heart-rate recovery at ~50 s | 11 · Rank test | 11 · Rank test | [Source](https://pubmed.ncbi.nlm.nih.gov/31493664/) |
-| 86 | After-meal glucose in daily life | 8 · No matched data | 8 · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/40409608/) |
-| 119 | Alanine aminotransferase | 9 · Unresolved reversal | 9 · Unresolved reversal | [Source](https://pubmed.ncbi.nlm.nih.gov/24633141/) |
+| 6684 | Abdominal skinfold thickness | Data · No matched data | Data · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/31034807/) |
+| 967 | Absolute Basophil Count | Age trend · Flat or at resolution floor | Age trend · Flat or at resolution floor | [Source](https://pubmed.ncbi.nlm.nih.gov/38457562/) |
+| 971 | Absolute Eosinophil Count | Age trend · Flat or at resolution floor | Direction · Uncertain direction | [Source](https://pubmed.ncbi.nlm.nih.gov/38339981/) |
+| 972 | Absolute Lymphocyte Count | Direction · Uncertain direction | Direction · Uncertain direction | [Source](https://pubmed.ncbi.nlm.nih.gov/22205504/) |
+| 973 | Absolute Monocyte Count | Age trend · Flat or at resolution floor | Age trend · Flat or at resolution floor | [Source](https://pubmed.ncbi.nlm.nih.gov/33591628/) |
+| 974 | Absolute Neutrophil Count | Age trend · Inconsistent or insufficient trend | Age trend · Unresolved reversal | [Source](https://pubmed.ncbi.nlm.nih.gov/31443653/) |
+| 975 | Activated partial thromboplastin time | Data · No matched data | Data · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/37244207/) |
+| 6656 | Active heart-rate recovery at ~110 s | Mortality ranking | Mortality ranking | [Source](https://pubmed.ncbi.nlm.nih.gov/31493664/) |
+| 17 | Active heart-rate recovery at ~50 s | Mortality ranking | Mortality ranking | [Source](https://pubmed.ncbi.nlm.nih.gov/31493664/) |
+| 86 | After-meal glucose in daily life | Data · No matched data | Data · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/40409608/) |
+| 119 | Alanine aminotransferase | Age trend · Unresolved reversal | Age trend · Unresolved reversal | [Source](https://pubmed.ncbi.nlm.nih.gov/24633141/) |
 | 123 | Albumin | **Term 5** | **Term 7** | [Source](https://pubmed.ncbi.nlm.nih.gov/34454823/) |
-| 121 | Alkaline phosphatase | 9 · Unresolved reversal | 9 · Unresolved reversal | [Source](https://pubmed.ncbi.nlm.nih.gov/32176073/) |
-| 866 | Animal fluency correct words | 8 · No matched data | 8 · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/37561948/) |
-| 1093 | Anti-Mullerian hormone | 8 · No development linkage | 8 · No development linkage | [Source](https://pubmed.ncbi.nlm.nih.gov/23775353/) |
-| 1222 | Apolipoprotein A-I | 9 · Inconsistent or insufficient trend | 10 · Uncertain direction | [Source](https://pubmed.ncbi.nlm.nih.gov/30510601/) |
-| 98 | Apolipoprotein B | 9 · Unresolved reversal | Full panel only | [Source](https://pubmed.ncbi.nlm.nih.gov/38051379/) |
-| 120 | Aspartate aminotransferase | 9 · Flat or at resolution floor | 10 · Uncertain direction | [Source](https://pubmed.ncbi.nlm.nih.gov/23729682/) |
-| 7075 | AST-to-ALT ratio (De Ritis ratio) | 10 · Uncertain direction | 10 · Uncertain direction | [Source](https://pubmed.ncbi.nlm.nih.gov/32042266/) |
-| 6610 | AST-to-platelet ratio index (APRI) | 10 · Uncertain direction | 10 · Uncertain direction | [Source](https://pubmed.ncbi.nlm.nih.gov/39923745/) |
-| 7081 | Atherogenic index of plasma (AIP) | 9 · Unresolved reversal | The atherogenic index is a log transform of the fasting triglyceride-to-HDL ratio with a unit conversion. Both rank exactly the same observations. | [Source](https://pubmed.ncbi.nlm.nih.gov/41832710/) |
-| 523 | Average heart rate | 8 · No matched data | 8 · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/40417787/) |
-| 6688 | Back squat one-repetition maximum | 8 · No matched data | 8 · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/32681399/) |
+| 121 | Alkaline phosphatase | Age trend · Unresolved reversal | Age trend · Unresolved reversal | [Source](https://pubmed.ncbi.nlm.nih.gov/32176073/) |
+| 866 | Animal fluency correct words | Data · No matched data | Data · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/37561948/) |
+| 1093 | Anti-Mullerian hormone | Data · No development linkage | Data · No development linkage | [Source](https://pubmed.ncbi.nlm.nih.gov/23775353/) |
+| 1222 | Apolipoprotein A-I | Age trend · Inconsistent or insufficient trend | Direction · Uncertain direction | [Source](https://pubmed.ncbi.nlm.nih.gov/30510601/) |
+| 98 | Apolipoprotein B | Age trend · Unresolved reversal | Full panel only | [Source](https://pubmed.ncbi.nlm.nih.gov/38051379/) |
+| 120 | Aspartate aminotransferase | Age trend · Flat or at resolution floor | Direction · Uncertain direction | [Source](https://pubmed.ncbi.nlm.nih.gov/23729682/) |
+| 7075 | AST-to-ALT ratio (De Ritis ratio) | Direction · Uncertain direction | Direction · Uncertain direction | [Source](https://pubmed.ncbi.nlm.nih.gov/32042266/) |
+| 6610 | AST-to-platelet ratio index (APRI) | Direction · Uncertain direction | Direction · Uncertain direction | [Source](https://pubmed.ncbi.nlm.nih.gov/39923745/) |
+| 7081 | Atherogenic index of plasma (AIP) | Age trend · Unresolved reversal | The atherogenic index is a log transform of the fasting triglyceride-to-HDL ratio with a unit conversion. Both rank exactly the same observations. | [Source](https://pubmed.ncbi.nlm.nih.gov/41832710/) |
+| 523 | Average heart rate | Data · No matched data | Data · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/40417787/) |
+| 6688 | Back squat one-repetition maximum | Data · No matched data | Data · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/32681399/) |
 | 1594 | Baseline mid-expiratory flow (FEF₂₅–₇₅) | Full panel only | Full panel only | [Source](https://pubmed.ncbi.nlm.nih.gov/39762581/) |
-| 6478 | Bench press one-repetition maximum | 8 · No matched data | 8 · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/32681399/) |
-| 114 | Bicarbonate (reported as total CO₂) | 9 · Flat or at resolution floor | 10 · Uncertain direction | [Source](https://pubmed.ncbi.nlm.nih.gov/27120676/) |
-| 1248 | Bilirubin, Indirect | 8 · No matched data | 8 · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/30915934/) |
-| 110 | Blood urea nitrogen | 10 · Uncertain direction | 10 · Uncertain direction | [Source](https://pubmed.ncbi.nlm.nih.gov/37583584/) |
-| 7088 | Body adiposity index (BAI) | 10 · Uncertain direction | 10 · Uncertain direction | [Source](https://pmc.ncbi.nlm.nih.gov/articles/PMC6140443/) |
-| 27 | Body mass index | 9 · Unresolved reversal | 9 · Unresolved reversal | [Source](https://pubmed.ncbi.nlm.nih.gov/27423262/) |
+| 6478 | Bench press one-repetition maximum | Data · No matched data | Data · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/32681399/) |
+| 114 | Bicarbonate (reported as total CO₂) | Age trend · Flat or at resolution floor | Direction · Uncertain direction | [Source](https://pubmed.ncbi.nlm.nih.gov/27120676/) |
+| 1248 | Bilirubin, Indirect | Data · No matched data | Data · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/30915934/) |
+| 110 | Blood urea nitrogen | Direction · Uncertain direction | Direction · Uncertain direction | [Source](https://pubmed.ncbi.nlm.nih.gov/37583584/) |
+| 7088 | Body adiposity index (BAI) | Direction · Uncertain direction | Direction · Uncertain direction | [Source](https://pmc.ncbi.nlm.nih.gov/articles/PMC6140443/) |
+| 27 | Body mass index | Age trend · Unresolved reversal | Age trend · Unresolved reversal | [Source](https://pubmed.ncbi.nlm.nih.gov/27423262/) |
 | 6637 | Body roundness index (BRI) | Body roundness is monotone in waist divided by height. | Body roundness is monotone in waist divided by height. | [Source](https://pubmed.ncbi.nlm.nih.gov/40148946/) |
-| 526 | Body surface area | 9 · Unresolved reversal | 9 · Unresolved reversal | [Source](https://pubmed.ncbi.nlm.nih.gov/40088585/) |
-| 10 | Body temperature | 10 · Uncertain direction | 10 · Uncertain direction | [Source](https://pubmed.ncbi.nlm.nih.gov/12000664/) |
-| 19 | Body weight | 9 · Unresolved reversal | 9 · Unresolved reversal | [Source](https://pubmed.ncbi.nlm.nih.gov/38056057/) |
-| 143 | Bowel movement frequency | 9 · Flat or at resolution floor | 9 · Flat or at resolution floor | [Source](https://pubmed.ncbi.nlm.nih.gov/32232384/) |
+| 526 | Body surface area | Age trend · Unresolved reversal | Age trend · Unresolved reversal | [Source](https://pubmed.ncbi.nlm.nih.gov/40088585/) |
+| 10 | Body temperature | Direction · Uncertain direction | Direction · Uncertain direction | [Source](https://pubmed.ncbi.nlm.nih.gov/12000664/) |
+| 19 | Body weight | Age trend · Unresolved reversal | Age trend · Unresolved reversal | [Source](https://pubmed.ncbi.nlm.nih.gov/38056057/) |
+| 143 | Bowel movement frequency | Age trend · Flat or at resolution floor | Age trend · Flat or at resolution floor | [Source](https://pubmed.ncbi.nlm.nih.gov/32232384/) |
 | 528 | Brachial systolic blood pressure 1 (in millimeters of mercury) | Use the visit average in place of the first cuff reading. | Use the visit average in place of the first cuff reading. | [Source](https://pubmed.ncbi.nlm.nih.gov/18653573/) |
 | 529 | Brachial systolic blood pressure 2 (in millimeters of mercury) | Use the visit average in place of the second cuff reading. | Use the visit average in place of the second cuff reading. | [Source](https://pubmed.ncbi.nlm.nih.gov/18653573/) |
 | 1125 | C-reactive protein | **Term 6** | **Term 10** | [Source](https://pubmed.ncbi.nlm.nih.gov/40713563/) |
-| 115 | Calcium | 10 · Uncertain direction | 9 · Unresolved reversal | [Source](https://pubmed.ncbi.nlm.nih.gov/27608013/) |
-| 6888 | Calculated free testosterone (Vermeulen) | 10 · Uncertain direction | 10 · Uncertain direction | [Source](https://pubmed.ncbi.nlm.nih.gov/39575586/) |
-| 2655 | Calculated remnant cholesterol | 9 · Unresolved reversal | Friedewald remnant is one fifth of triglycerides on its valid domain. | [Source](https://pubmed.ncbi.nlm.nih.gov/39950216/) |
-| 30 | Calf circumference | 10 · Uncertain direction | 10 · Uncertain direction | [Source](https://pubmed.ncbi.nlm.nih.gov/36156674/) |
-| 6530 | Chair sit-and-reach distance | 8 · No matched data | 8 · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/24570599/) |
-| 113 | Chloride | 9 · Flat or at resolution floor | 10 · Uncertain direction | [Source](https://pubmed.ncbi.nlm.nih.gov/41325394/) |
-| 1226 | Cholesterol Ratio | 9 · Unresolved reversal | 9 · Unresolved reversal | [Source](https://pubmed.ncbi.nlm.nih.gov/36737357/) |
-| 1224 | Cholesterol, LDL, Measured | 9 · Unresolved reversal | 9 · Unresolved reversal | [Source](https://doi.org/10.1186/s42269-023-01046-5) |
-| 7074 | Combined handgrip strength | Full panel only | 11 · Rank test | [Source](https://www.clinicalnutritionjournal.com/article/S0261-5614%2822%2900331-4/fulltext) |
+| 115 | Calcium | Direction · Uncertain direction | Age trend · Unresolved reversal | [Source](https://pubmed.ncbi.nlm.nih.gov/27608013/) |
+| 6888 | Calculated free testosterone (Vermeulen) | Direction · Uncertain direction | Direction · Uncertain direction | [Source](https://pubmed.ncbi.nlm.nih.gov/39575586/) |
+| 2655 | Calculated remnant cholesterol | Age trend · Unresolved reversal | Friedewald remnant is one fifth of triglycerides on its valid domain. | [Source](https://pubmed.ncbi.nlm.nih.gov/39950216/) |
+| 30 | Calf circumference | Direction · Uncertain direction | Direction · Uncertain direction | [Source](https://pubmed.ncbi.nlm.nih.gov/36156674/) |
+| 6530 | Chair sit-and-reach distance | Data · No matched data | Data · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/24570599/) |
+| 113 | Chloride | Age trend · Flat or at resolution floor | Direction · Uncertain direction | [Source](https://pubmed.ncbi.nlm.nih.gov/41325394/) |
+| 1226 | Cholesterol Ratio | Age trend · Unresolved reversal | Age trend · Unresolved reversal | [Source](https://pubmed.ncbi.nlm.nih.gov/36737357/) |
+| 1224 | Cholesterol, LDL, Measured | Age trend · Unresolved reversal | Age trend · Unresolved reversal | [Source](https://doi.org/10.1186/s42269-023-01046-5) |
+| 7074 | Combined handgrip strength | Full panel only | Mortality ranking | [Source](https://www.clinicalnutritionjournal.com/article/S0261-5614%2822%2900331-4/fulltext) |
 | 6639 | Conicity index | Full panel only | Full panel only | [Source](https://pubmed.ncbi.nlm.nih.gov/38926783/) |
-| 39 | Cooper 12-minute run distance | 8 · No matched data | 8 · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/38451828/) |
-| 545 | Corrected QT interval | 10 · Uncertain direction | 10 · Uncertain direction | [Source](https://pubmed.ncbi.nlm.nih.gov/29380395/) |
-| 1096 | Cortisol | 8 · No matched data | 8 · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/30909008/) |
-| 792 | Creatine Kinase (CK) | 10 · Uncertain direction | 9 · Inconsistent or insufficient trend | [Source](https://pubmed.ncbi.nlm.nih.gov/40511619/) |
-| 109 | Creatinine | 10 · Uncertain direction | 10 · Uncertain direction | [Source](https://pubmed.ncbi.nlm.nih.gov/32185882/) |
+| 39 | Cooper 12-minute run distance | Data · No matched data | Data · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/38451828/) |
+| 545 | Corrected QT interval | Direction · Uncertain direction | Direction · Uncertain direction | [Source](https://pubmed.ncbi.nlm.nih.gov/29380395/) |
+| 1096 | Cortisol | Data · No matched data | Data · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/30909008/) |
+| 792 | Creatine Kinase (CK) | Direction · Uncertain direction | Age trend · Inconsistent or insufficient trend | [Source](https://pubmed.ncbi.nlm.nih.gov/40511619/) |
+| 109 | Creatinine | Direction · Uncertain direction | Direction · Uncertain direction | [Source](https://pubmed.ncbi.nlm.nih.gov/32185882/) |
 | 7076 | Creatinine-to-cystatin C ratio (sarcopenia index) | Full panel only | Full panel only | [Source](https://pubmed.ncbi.nlm.nih.gov/41340661/) |
 | 117 | Cystatin C | Full panel only | Full panel only | [Source](https://pubmed.ncbi.nlm.nih.gov/34390479/) |
-| 1097 | Dehydroepiandrosterone sulfate | 10 · Uncertain direction | 10 · Uncertain direction | [Source](https://pubmed.ncbi.nlm.nih.gov/26205628/) |
-| 8 | Diastolic blood pressure (resting mean) | 9 · Unresolved reversal | 9 · Unresolved reversal | [Source](https://pubmed.ncbi.nlm.nih.gov/37866417/) |
-| 1254 | Direct bilirubin | 8 · No matched data | 8 · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/38996668/) |
-| 916 | Dual-task walking speed | 8 · No matched data | 8 · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/30594454/) |
-| 872 | Duration to complete numeric path (trail #1) | 8 · No matched data | 8 · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/32493204/) |
-| 558 | ECG, heart rate | 9 · Unresolved reversal | 9 · Flat or at resolution floor | [Source](https://pubmed.ncbi.nlm.nih.gov/26598376/) |
-| 994 | Eosinophil percentage | 10 · Uncertain direction | 10 · Uncertain direction | [Source](https://pubmed.ncbi.nlm.nih.gov/39428746/) |
+| 1097 | Dehydroepiandrosterone sulfate | Direction · Uncertain direction | Direction · Uncertain direction | [Source](https://pubmed.ncbi.nlm.nih.gov/26205628/) |
+| 8 | Diastolic blood pressure (resting mean) | Age trend · Unresolved reversal | Age trend · Unresolved reversal | [Source](https://pubmed.ncbi.nlm.nih.gov/37866417/) |
+| 1254 | Direct bilirubin | Data · No matched data | Data · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/38996668/) |
+| 916 | Dual-task walking speed | Data · No matched data | Data · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/30594454/) |
+| 872 | Duration to complete numeric path (trail #1) | Data · No matched data | Data · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/32493204/) |
+| 558 | ECG, heart rate | Age trend · Unresolved reversal | Age trend · Flat or at resolution floor | [Source](https://pubmed.ncbi.nlm.nih.gov/26598376/) |
+| 994 | Eosinophil percentage | Direction · Uncertain direction | Direction · Uncertain direction | [Source](https://pubmed.ncbi.nlm.nih.gov/39428746/) |
 | 135 | Erythrocyte sedimentation rate | Full panel only | **Term 8** | [Source](https://pubmed.ncbi.nlm.nih.gov/41087969/) |
-| 139 | Estradiol | 9 · Inconsistent or insufficient trend | 10 · Uncertain direction | [Source](https://pubmed.ncbi.nlm.nih.gov/32472447/) |
-| 6520 | EUROFIT 30-second sit-up repetitions | 8 · No matched data | 8 · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/29191931/) |
-| 6518 | EUROFIT Flamingo balance attempts | 8 · No matched data | 8 · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/29191931/) |
-| 6519 | EUROFIT plate-tapping completion time | 8 · No matched data | 8 · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/29191931/) |
+| 139 | Estradiol | Age trend · Inconsistent or insufficient trend | Direction · Uncertain direction | [Source](https://pubmed.ncbi.nlm.nih.gov/32472447/) |
+| 6520 | EUROFIT 30-second sit-up repetitions | Data · No matched data | Data · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/29191931/) |
+| 6518 | EUROFIT Flamingo balance attempts | Data · No matched data | Data · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/29191931/) |
+| 6519 | EUROFIT plate-tapping completion time | Data · No matched data | Data · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/29191931/) |
 | 85 | Fasting glucose | Full panel only | Full panel only | [Source](https://pubmed.ncbi.nlm.nih.gov/26620869/) |
-| 951 | Fasting insulin | 9 · Unresolved reversal | 9 · Unresolved reversal | [Source](https://pubmed.ncbi.nlm.nih.gov/24132974/) |
+| 951 | Fasting insulin | Age trend · Unresolved reversal | Age trend · Unresolved reversal | [Source](https://pubmed.ncbi.nlm.nih.gov/24132974/) |
 | 7077 | Fatty Liver Index (FLI) | Full panel only | Full panel only | [Source](https://pubmed.ncbi.nlm.nih.gov/33925992/) |
-| 126 | Ferritin | 9 · Unresolved reversal | 10 · Uncertain direction | [Source](https://pubmed.ncbi.nlm.nih.gov/34808527/) |
+| 126 | Ferritin | Age trend · Unresolved reversal | Direction · Uncertain direction | [Source](https://pubmed.ncbi.nlm.nih.gov/34808527/) |
 | 83 | FEV1 to FVC ratio | Full panel only | Full panel only | [Source](https://pubmed.ncbi.nlm.nih.gov/23862613/) |
 | 81 | FEV₁ (best baseline value) | **Term 1** | **Term 3** | [Source](https://pubmed.ncbi.nlm.nih.gov/15994265/) |
 | 6629 | FEV₁/FEV₆ ratio | Full panel only | Full panel only | [Source](https://pubmed.ncbi.nlm.nih.gov/19349398/) |
-| 917 | Finger-tapping speed | 8 · No matched data | 8 · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/23725644/) |
+| 917 | Finger-tapping speed | Data · No matched data | Data · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/23725644/) |
 | 953 | First plasma glucose | The fasting subset reuses the first plasma sample. Prefer a reproducible fast. | The fasting subset reuses the first plasma sample. Prefer a reproducible fast. | [Source](https://pubmed.ncbi.nlm.nih.gov/26620869/) |
-| 6528 | FitnessGram 20-meter PACER laps | 8 · No matched data | 8 · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/27208067/) |
-| 6525 | FitnessGram back-saver sit-and-reach distance | 8 · No matched data | 8 · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/24570599/) |
-| 911 | Five-times sit-to-stand completion time (5×STS) | 11 · Rank test | Full panel only | [Source](https://pubmed.ncbi.nlm.nih.gov/39647639/) |
-| 6615 | Fixed 17-item FI-Lab | 9 · Flat or at resolution floor | 9 · Flat or at resolution floor | [Source](https://pubmed.ncbi.nlm.nih.gov/36626319/) |
-| 6521 | Flexed-arm hang time | 8 · No matched data | 8 · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/29191931/) |
-| 132 | Folate | 10 · Uncertain direction | 10 · Uncertain direction | [Source](https://pubmed.ncbi.nlm.nih.gov/31640634/) |
+| 6528 | FitnessGram 20-meter PACER laps | Data · No matched data | Data · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/27208067/) |
+| 6525 | FitnessGram back-saver sit-and-reach distance | Data · No matched data | Data · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/24570599/) |
+| 911 | Five-times sit-to-stand completion time (5×STS) | Mortality ranking | Full panel only | [Source](https://pubmed.ncbi.nlm.nih.gov/39647639/) |
+| 6615 | Fixed 17-item FI-Lab | Age trend · Flat or at resolution floor | Age trend · Flat or at resolution floor | [Source](https://pubmed.ncbi.nlm.nih.gov/36626319/) |
+| 6521 | Flexed-arm hang time | Data · No matched data | Data · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/29191931/) |
+| 132 | Folate | Direction · Uncertain direction | Direction · Uncertain direction | [Source](https://pubmed.ncbi.nlm.nih.gov/31640634/) |
 | 82 | Forced vital capacity (best baseline value) | Full panel only | Full panel only | [Source](https://pubmed.ncbi.nlm.nih.gov/31187190/) |
-| 918 | Four Square Step Test time | 8 · No matched data | 8 · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/28893312/) |
-| 6536 | Four-meter usual gait speed (SPPB) | 8 · No matched data | 8 · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/19924348/) |
-| 7087 | Free androgen index (FAI) | 10 · Uncertain direction | 10 · Uncertain direction | [Source](https://pubmed.ncbi.nlm.nih.gov/40229920/) |
-| 137 | Free thyroxine | 9 · Flat or at resolution floor | 9 · Flat or at resolution floor | [Source](https://pubmed.ncbi.nlm.nih.gov/38563802/) |
-| 6856 | Functional Reach Test distance | 8 · No matched data | 8 · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/30593986/) |
-| 125 | Gamma-glutamyl transferase | 9 · Unresolved reversal | 9 · Unresolved reversal | [Source](https://pubmed.ncbi.nlm.nih.gov/31122026/) |
+| 918 | Four Square Step Test time | Data · No matched data | Data · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/28893312/) |
+| 6536 | Four-meter usual gait speed (SPPB) | Data · No matched data | Data · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/19924348/) |
+| 7087 | Free androgen index (FAI) | Direction · Uncertain direction | Direction · Uncertain direction | [Source](https://pubmed.ncbi.nlm.nih.gov/40229920/) |
+| 137 | Free thyroxine | Age trend · Flat or at resolution floor | Age trend · Flat or at resolution floor | [Source](https://pubmed.ncbi.nlm.nih.gov/38563802/) |
+| 6856 | Functional Reach Test distance | Data · No matched data | Data · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/30593986/) |
+| 125 | Gamma-glutamyl transferase | Age trend · Unresolved reversal | Age trend · Unresolved reversal | [Source](https://pubmed.ncbi.nlm.nih.gov/31122026/) |
 | 958 | Glucose, refrigerated serum | Full panel only | **Term 9** | [Source](https://pubmed.ncbi.nlm.nih.gov/26620869/) |
 | 53 | Grip strength | Full panel only | Full panel only | [Source](https://pubmed.ncbi.nlm.nih.gov/41204181/) |
-| 94 | HDL cholesterol | 9 · Unresolved reversal | 10 · Uncertain direction | [Source](https://pubmed.ncbi.nlm.nih.gov/39278774/) |
-| 6465 | Heart rate variability (high-frequency power) | 8 · No matched data | 8 · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/40527833/) |
-| 6466 | Heart rate variability (low-frequency power) | 8 · No matched data | 8 · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/40527833/) |
-| 6463 | Heart rate variability (pNN50) | 8 · No matched data | 8 · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/40527833/) |
-| 6462 | Heart rate variability (RMSSD) | 8 · No matched data | 8 · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/33065584/) |
-| 13 | Heart rate variability (SDNN) | 8 · No matched data | 8 · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/19157593/) |
-| 101 | Hematocrit | 10 · Uncertain direction | 10 · Uncertain direction | [Source](https://pubmed.ncbi.nlm.nih.gov/39754323/) |
-| 100 | Hemoglobin | 10 · Uncertain direction | 10 · Uncertain direction | [Source](https://pubmed.ncbi.nlm.nih.gov/31361606/) |
+| 94 | HDL cholesterol | Age trend · Unresolved reversal | Direction · Uncertain direction | [Source](https://pubmed.ncbi.nlm.nih.gov/39278774/) |
+| 6465 | Heart rate variability (high-frequency power) | Data · No matched data | Data · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/40527833/) |
+| 6466 | Heart rate variability (low-frequency power) | Data · No matched data | Data · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/40527833/) |
+| 6463 | Heart rate variability (pNN50) | Data · No matched data | Data · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/40527833/) |
+| 6462 | Heart rate variability (RMSSD) | Data · No matched data | Data · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/33065584/) |
+| 13 | Heart rate variability (SDNN) | Data · No matched data | Data · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/19157593/) |
+| 101 | Hematocrit | Direction · Uncertain direction | Direction · Uncertain direction | [Source](https://pubmed.ncbi.nlm.nih.gov/39754323/) |
+| 100 | Hemoglobin | Direction · Uncertain direction | Direction · Uncertain direction | [Source](https://pubmed.ncbi.nlm.nih.gov/31361606/) |
 | 87 | Hemoglobin A1c | Full panel only | Full panel only | [Source](https://pubmed.ncbi.nlm.nih.gov/28760792/) |
-| 21 | Hip circumference | 9 · Unresolved reversal | 9 · Unresolved reversal | [Source](https://pubmed.ncbi.nlm.nih.gov/32967840/) |
-| 6603 | Homeostatic Model Assessment of Insulin Resistance (HOMA-IR) | 9 · Unresolved reversal | Full panel only | [Source](https://pubmed.ncbi.nlm.nih.gov/36181637/) |
+| 21 | Hip circumference | Age trend · Unresolved reversal | Age trend · Unresolved reversal | [Source](https://pubmed.ncbi.nlm.nih.gov/32967840/) |
+| 6603 | Homeostatic Model Assessment of Insulin Resistance (HOMA-IR) | Age trend · Unresolved reversal | Full panel only | [Source](https://pubmed.ncbi.nlm.nih.gov/36181637/) |
 | 960 | Homocysteine | Full panel only | Full panel only | [Source](https://pubmed.ncbi.nlm.nih.gov/28684797/) |
-| 1136 | Immunoglobulin A | 8 · No matched data | 8 · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/30513983/) |
-| 1137 | Immunoglobulin G | 8 · No matched data | 8 · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/32439504/) |
-| 154 | Intraocular pressure | 8 · No matched data | 8 · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/24857243/) |
-| 920 | Joint range of motion | 8 · No matched data | 8 · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/31067247/) |
-| 93 | LDL cholesterol (Friedewald) | 9 · Unresolved reversal | 11 · Rank test | [Source](https://pubmed.ncbi.nlm.nih.gov/36482567/) |
-| 1229 | LDL-Cholesterol, Martin-Hopkins equation | 8 · No development linkage | 8 · No development linkage | [Source](https://doi.org/10.1186/s42269-023-01046-5) |
-| 1230 | LDL-Cholesterol, NIH equation 2 | 9 · Unresolved reversal | 11 · Rank test | [Source](https://doi.org/10.1186/s42269-023-01046-5) |
-| 52 | Leg press one-repetition maximum | 8 · No matched data | 8 · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/32681399/) |
+| 1136 | Immunoglobulin A | Data · No matched data | Data · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/30513983/) |
+| 1137 | Immunoglobulin G | Data · No matched data | Data · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/32439504/) |
+| 154 | Intraocular pressure | Data · No matched data | Data · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/24857243/) |
+| 920 | Joint range of motion | Data · No matched data | Data · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/31067247/) |
+| 93 | LDL cholesterol (Friedewald) | Age trend · Unresolved reversal | Mortality ranking | [Source](https://pubmed.ncbi.nlm.nih.gov/36482567/) |
+| 1229 | LDL-Cholesterol, Martin-Hopkins equation | Data · No development linkage | Data · No development linkage | [Source](https://doi.org/10.1186/s42269-023-01046-5) |
+| 1230 | LDL-Cholesterol, NIH equation 2 | Age trend · Unresolved reversal | Mortality ranking | [Source](https://doi.org/10.1186/s42269-023-01046-5) |
+| 52 | Leg press one-repetition maximum | Data · No matched data | Data · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/32681399/) |
 | 7079 | Lipid accumulation product (LAP) | Full panel only | Full panel only | [Source](https://pubmed.ncbi.nlm.nih.gov/36922815/) |
 | 1770 | LogMAR, initial | Full panel only | Full panel only | [Source](https://pubmed.ncbi.nlm.nih.gov/40288446/) |
-| 6862 | Lower-quarter Y-Balance Test composite reach | 8 · No matched data | 8 · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/34631241/) |
-| 1098 | Luteinizing hormone | 8 · No development linkage | 8 · No young reference | [Source](https://pubmed.ncbi.nlm.nih.gov/16123054/) |
-| 1022 | Lymphocyte percentage | 10 · Uncertain direction | 9 · Unresolved reversal | [Source](https://pubmed.ncbi.nlm.nih.gov/35714138/) |
-| 133 | Magnesium | 9 · Unresolved reversal | 10 · Uncertain direction | [Source](https://pubmed.ncbi.nlm.nih.gov/31622458/) |
-| 6513 | Maximal dry breath-hold time after exhalation | 8 · No matched data | 8 · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/42264026/) |
-| 6512 | Maximal dry breath-hold time after inhalation | 8 · No matched data | 8 · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/42264026/) |
-| 104 | Mean corpuscular hemoglobin | 10 · Uncertain direction | 10 · Uncertain direction | [Source](https://pubmed.ncbi.nlm.nih.gov/39754323/) |
-| 105 | Mean corpuscular hemoglobin concentration | 10 · Uncertain direction | 10 · Uncertain direction | [Source](https://pubmed.ncbi.nlm.nih.gov/39754323/) |
-| 103 | Mean corpuscular volume | 10 · Uncertain direction | 10 · Uncertain direction | [Source](https://pubmed.ncbi.nlm.nih.gov/10757449/) |
-| 6554 | Mean home diastolic blood pressure | 8 · No matched data | 8 · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/22241136/) |
-| 6553 | Mean home systolic blood pressure | 8 · No matched data | 8 · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/22241136/) |
-| 1033 | Mean platelet (thrombocyte) volume | 9 · Inconsistent or insufficient trend | 9 · Flat or at resolution floor | [Source](https://pubmed.ncbi.nlm.nih.gov/29854818/) |
+| 6862 | Lower-quarter Y-Balance Test composite reach | Data · No matched data | Data · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/34631241/) |
+| 1098 | Luteinizing hormone | Data · No development linkage | Data · No young reference | [Source](https://pubmed.ncbi.nlm.nih.gov/16123054/) |
+| 1022 | Lymphocyte percentage | Direction · Uncertain direction | Age trend · Unresolved reversal | [Source](https://pubmed.ncbi.nlm.nih.gov/35714138/) |
+| 133 | Magnesium | Age trend · Unresolved reversal | Direction · Uncertain direction | [Source](https://pubmed.ncbi.nlm.nih.gov/31622458/) |
+| 6513 | Maximal dry breath-hold time after exhalation | Data · No matched data | Data · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/42264026/) |
+| 6512 | Maximal dry breath-hold time after inhalation | Data · No matched data | Data · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/42264026/) |
+| 104 | Mean corpuscular hemoglobin | Direction · Uncertain direction | Direction · Uncertain direction | [Source](https://pubmed.ncbi.nlm.nih.gov/39754323/) |
+| 105 | Mean corpuscular hemoglobin concentration | Direction · Uncertain direction | Direction · Uncertain direction | [Source](https://pubmed.ncbi.nlm.nih.gov/39754323/) |
+| 103 | Mean corpuscular volume | Direction · Uncertain direction | Direction · Uncertain direction | [Source](https://pubmed.ncbi.nlm.nih.gov/10757449/) |
+| 6554 | Mean home diastolic blood pressure | Data · No matched data | Data · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/22241136/) |
+| 6553 | Mean home systolic blood pressure | Data · No matched data | Data · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/22241136/) |
+| 1033 | Mean platelet (thrombocyte) volume | Age trend · Inconsistent or insufficient trend | Age trend · Flat or at resolution floor | [Source](https://pubmed.ncbi.nlm.nih.gov/29854818/) |
 | 7082 | Metabolic score for insulin resistance (METS-IR) | Full panel only | Full panel only | [Source](https://pubmed.ncbi.nlm.nih.gov/41180178/) |
-| 6628 | Mid-arm muscle circumference (skinfold-corrected) | Full panel only | 9 · Unresolved reversal | [Source](https://pubmed.ncbi.nlm.nih.gov/37209044/) |
-| 1040 | Monocyte percentage | 9 · Unresolved reversal | 10 · Uncertain direction | [Source](https://pubmed.ncbi.nlm.nih.gov/35714138/) |
-| 22 | Neck circumference | 8 · No matched data | 8 · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/40259008/) |
-| 6480 | Night-to-night sleep duration variability | 10 · Incompatible direction | 9 · Inconsistent or insufficient trend | [Source](https://pubmed.ncbi.nlm.nih.gov/27818086/) |
-| 6481 | Night-to-night sleep onset variability | 9 · Inconsistent or insufficient trend | 9 · Inconsistent or insufficient trend | [Source](https://pubmed.ncbi.nlm.nih.gov/27818086/) |
-| 930 | Nine-Hole Peg Test completion time | 8 · No matched data | 8 · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/37294322/) |
-| 96 | Non-HDL cholesterol | 9 · Unresolved reversal | 9 · Unresolved reversal | [Source](https://pubmed.ncbi.nlm.nih.gov/30448450/) |
-| 7086 | Non-HDL to HDL cholesterol ratio (NHHR) | 9 · Unresolved reversal | 9 · Unresolved reversal | [Source](https://pubmed.ncbi.nlm.nih.gov/42374245/) |
-| 1049 | Nucleated red blood cell percentage | 8 · No development linkage | 8 · No development linkage | [Source](https://pubmed.ncbi.nlm.nih.gov/43079839/) |
-| 6527 | One-mile run/walk completion time | 8 · No matched data | 8 · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/26987118/) |
-| 6877 | One-minute sit-to-stand test | 8 · No matched data | 8 · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/30489442/) |
-| 687 | Oscillometric pulse | 8 · No development linkage | 8 · No development linkage | [Source](https://pubmed.ncbi.nlm.nih.gov/26598376/) |
-| 1099 | Parathyroid hormone | 10 · Uncertain direction | 10 · Uncertain direction | [Source](https://pubmed.ncbi.nlm.nih.gov/41185019/) |
-| 6517 | Peak cough flow | 8 · No matched data | 8 · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/35107557/) |
-| 16 | Peak exercise heart rate | 8 · No matched data | 8 · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/11153730/) |
+| 6628 | Mid-arm muscle circumference (skinfold-corrected) | Full panel only | Age trend · Unresolved reversal | [Source](https://pubmed.ncbi.nlm.nih.gov/37209044/) |
+| 1040 | Monocyte percentage | Age trend · Unresolved reversal | Direction · Uncertain direction | [Source](https://pubmed.ncbi.nlm.nih.gov/35714138/) |
+| 22 | Neck circumference | Data · No matched data | Data · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/40259008/) |
+| 6480 | Night-to-night sleep duration variability | Direction · Incompatible direction | Age trend · Inconsistent or insufficient trend | [Source](https://pubmed.ncbi.nlm.nih.gov/27818086/) |
+| 6481 | Night-to-night sleep onset variability | Age trend · Inconsistent or insufficient trend | Age trend · Inconsistent or insufficient trend | [Source](https://pubmed.ncbi.nlm.nih.gov/27818086/) |
+| 930 | Nine-Hole Peg Test completion time | Data · No matched data | Data · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/37294322/) |
+| 96 | Non-HDL cholesterol | Age trend · Unresolved reversal | Age trend · Unresolved reversal | [Source](https://pubmed.ncbi.nlm.nih.gov/30448450/) |
+| 7086 | Non-HDL to HDL cholesterol ratio (NHHR) | Age trend · Unresolved reversal | Age trend · Unresolved reversal | [Source](https://pubmed.ncbi.nlm.nih.gov/42374245/) |
+| 1049 | Nucleated red blood cell percentage | Data · No development linkage | Data · No development linkage | [Source](https://pubmed.ncbi.nlm.nih.gov/43079839/) |
+| 6527 | One-mile run/walk completion time | Data · No matched data | Data · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/26987118/) |
+| 6877 | One-minute sit-to-stand test | Data · No matched data | Data · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/30489442/) |
+| 687 | Oscillometric pulse | Data · No development linkage | Data · No development linkage | [Source](https://pubmed.ncbi.nlm.nih.gov/26598376/) |
+| 1099 | Parathyroid hormone | Direction · Uncertain direction | Direction · Uncertain direction | [Source](https://pubmed.ncbi.nlm.nih.gov/41185019/) |
+| 6517 | Peak cough flow | Data · No matched data | Data · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/35107557/) |
+| 16 | Peak exercise heart rate | Data · No matched data | Data · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/11153730/) |
 | 84 | Peak expiratory flow (best baseline value) | **Term 2** | **Term 4** | [Source](https://pubmed.ncbi.nlm.nih.gov/33031812/) |
-| 12 | Peripheral oxygen saturation | 8 · No matched data | 8 · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/35971142/) |
-| 931 | Pinch strength | 8 · No matched data | 8 · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/39086060/) |
+| 12 | Peripheral oxygen saturation | Data · No matched data | Data · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/35971142/) |
+| 931 | Pinch strength | Data · No matched data | Data · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/39086060/) |
 | 999 | Plasma fibrinogen | Full panel only | Full panel only | [Source](https://pubmed.ncbi.nlm.nih.gov/39268235/) |
-| 107 | Platelet count | 10 · Uncertain direction | 9 · Inconsistent or insufficient trend | [Source](https://pubmed.ncbi.nlm.nih.gov/34653708/) |
-| 1055 | Platelet crit | 10 · Uncertain direction | 10 · Uncertain direction | [Source](https://pubmed.ncbi.nlm.nih.gov/31335726/) |
-| 112 | Potassium | 10 · Uncertain direction | 10 · Uncertain direction | [Source](https://pubmed.ncbi.nlm.nih.gov/31532067/) |
-| 1101 | Prolactin | 8 · No matched data | 8 · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/22642493/) |
-| 506 | Prostate-specific antigen | 11 · Rank test | 8 · No development linkage | [Source](https://pubmed.ncbi.nlm.nih.gov/35534215/) |
-| 1561 | Protein/Creatinine Ratio | 8 · No matched data | 8 · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/16020501/) |
-| 1064 | Prothrombin time | 8 · No matched data | 8 · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/22703881/) |
-| 895 | Psychomotor vigilance lapses | 8 · No matched data | 8 · No matched data | [Source](https://doi.org/10.1093/sleep/zsaf090.0812) |
+| 107 | Platelet count | Direction · Uncertain direction | Age trend · Inconsistent or insufficient trend | [Source](https://pubmed.ncbi.nlm.nih.gov/34653708/) |
+| 1055 | Platelet crit | Direction · Uncertain direction | Direction · Uncertain direction | [Source](https://pubmed.ncbi.nlm.nih.gov/31335726/) |
+| 112 | Potassium | Direction · Uncertain direction | Direction · Uncertain direction | [Source](https://pubmed.ncbi.nlm.nih.gov/31532067/) |
+| 1101 | Prolactin | Data · No matched data | Data · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/22642493/) |
+| 506 | Prostate-specific antigen | Mortality ranking | Data · No development linkage | [Source](https://pubmed.ncbi.nlm.nih.gov/35534215/) |
+| 1561 | Protein/Creatinine Ratio | Data · No matched data | Data · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/16020501/) |
+| 1064 | Prothrombin time | Data · No matched data | Data · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/22703881/) |
+| 895 | Psychomotor vigilance lapses | Data · No matched data | Data · No matched data | [Source](https://doi.org/10.1093/sleep/zsaf090.0812) |
 | 6623 | Pure-tone average hearing threshold | Full panel only | Full panel only | [Source](https://pubmed.ncbi.nlm.nih.gov/22963842/) |
-| 690 | QRS duration | 9 · Flat or at resolution floor | 9 · Flat or at resolution floor | [Source](https://pubmed.ncbi.nlm.nih.gov/27577874/) |
-| 691 | QT interval | 10 · Uncertain direction | 10 · Uncertain direction | [Source](https://pubmed.ncbi.nlm.nih.gov/32134952/) |
-| 6645 | QUICKI insulin sensitivity index | 9 · Unresolved reversal | QUICKI reverses the ordering of the product used in HOMA-IR. | [Source](https://pubmed.ncbi.nlm.nih.gov/24891021/) |
-| 1072 | RDW-SD | 8 · No matched data | 8 · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/36263092/) |
-| 165 | Reaction time | 11 · Rank test | 11 · Rank test | [Source](https://pubmed.ncbi.nlm.nih.gov/32162242/) |
-| 7100 | Reactive strength index from a drop jump | 8 · No matched data | 8 · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/34606061/) |
-| 102 | Red blood cell count | 10 · Uncertain direction | 9 · Unresolved reversal | [Source](https://pubmed.ncbi.nlm.nih.gov/39754323/) |
+| 690 | QRS duration | Age trend · Flat or at resolution floor | Age trend · Flat or at resolution floor | [Source](https://pubmed.ncbi.nlm.nih.gov/27577874/) |
+| 691 | QT interval | Direction · Uncertain direction | Direction · Uncertain direction | [Source](https://pubmed.ncbi.nlm.nih.gov/32134952/) |
+| 6645 | QUICKI insulin sensitivity index | Age trend · Unresolved reversal | QUICKI reverses the ordering of the product used in HOMA-IR. | [Source](https://pubmed.ncbi.nlm.nih.gov/24891021/) |
+| 1072 | RDW-SD | Data · No matched data | Data · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/36263092/) |
+| 165 | Reaction time | Mortality ranking | Mortality ranking | [Source](https://pubmed.ncbi.nlm.nih.gov/32162242/) |
+| 7100 | Reactive strength index from a drop jump | Data · No matched data | Data · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/34606061/) |
+| 102 | Red blood cell count | Direction · Uncertain direction | Age trend · Unresolved reversal | [Source](https://pubmed.ncbi.nlm.nih.gov/39754323/) |
 | 106 | Red cell distribution width | **Term 3** | **Term 5** | [Source](https://pubmed.ncbi.nlm.nih.gov/40717922/) |
 | 6636 | Relative fat mass (RFM) | Relative fat mass is monotone in waist divided by height at fixed sex. | Relative fat mass is monotone in waist divided by height at fixed sex. | [Source](https://pubmed.ncbi.nlm.nih.gov/39861925/) |
 | 6641 | Relative grip strength per body mass | Full panel only | Full panel only | [Source](https://pubmed.ncbi.nlm.nih.gov/42207172/) |
-| 72 | Reported sleep latency | 10 · Uncertain direction | 9 · Flat or at resolution floor | [Source](https://pubmed.ncbi.nlm.nih.gov/26949966/) |
-| 11 | Respiratory rate, including during sleep (breaths/min) | 8 · No matched data | 8 · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/29474107/) |
-| 9 | Resting heart rate (pulse) | 10 · Incompatible direction | 10 · Incompatible direction | [Source](https://pubmed.ncbi.nlm.nih.gov/26598376/) |
-| 7113 | Resting LF/HF heart-rate variability ratio | 8 · No matched data | 8 · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/26964804/) |
+| 72 | Reported sleep latency | Direction · Uncertain direction | Age trend · Flat or at resolution floor | [Source](https://pubmed.ncbi.nlm.nih.gov/26949966/) |
+| 11 | Respiratory rate, including during sleep (breaths/min) | Data · No matched data | Data · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/29474107/) |
+| 9 | Resting heart rate (pulse) | Direction · Incompatible direction | Direction · Incompatible direction | [Source](https://pubmed.ncbi.nlm.nih.gov/26598376/) |
+| 7113 | Resting LF/HF heart-rate variability ratio | Data · No matched data | Data · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/26964804/) |
 | 156 | Right-ear threshold at 1 kHz | Full panel only | Full panel only | [Source](https://pubmed.ncbi.nlm.nih.gov/37828806/) |
-| 718 | RR interval | 9 · Unresolved reversal | 9 · Flat or at resolution floor | [Source](https://pubmed.ncbi.nlm.nih.gov/37541968/) |
-| 847 | Serum C-peptide | 10 · Uncertain direction | 10 · Uncertain direction | [Source](https://pubmed.ncbi.nlm.nih.gov/30075605/) |
-| 848 | Serum FSH | 8 · No development linkage | 8 · No young reference | [Source](https://pubmed.ncbi.nlm.nih.gov/12738501/) |
-| 961 | Serum insulin (no verified fasting interval) | 9 · Unresolved reversal | 9 · Unresolved reversal | [Source](https://pubmed.ncbi.nlm.nih.gov/24132974/) |
-| 127 | Serum iron | 10 · Uncertain direction | 9 · Unresolved reversal | [Source](https://pubmed.ncbi.nlm.nih.gov/29884078/) |
-| 965 | Serum lactate dehydrogenase | 10 · Uncertain direction | 10 · Uncertain direction | [Source](https://pubmed.ncbi.nlm.nih.gov/29742740/) |
-| 850 | Serum phosphorus | 10 · Uncertain direction | 9 · Unresolved reversal | [Source](https://pubmed.ncbi.nlm.nih.gov/27475981/) |
-| 1100 | Serum progesterone | 8 · No development linkage | 8 · No development linkage | [Source](https://pubmed.ncbi.nlm.nih.gov/23045257/) |
-| 1104 | Sex hormone-binding globulin | 10 · Uncertain direction | 9 · Inconsistent or insufficient trend | [Source](https://pubmed.ncbi.nlm.nih.gov/39835844/) |
-| 6538 | Short Physical Performance Battery total (SPPB) | 8 · No matched data | 8 · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/40679769/) |
-| 166 | Short-term number memory (digits recalled) | 8 · No matched data | 8 · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/28284872/) |
-| 934 | Single-leg balance time | 8 · No matched data | 8 · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/34748974/) |
-| 935 | Single-leg heel-rise repetitions | 8 · No matched data | 8 · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/38041188/) |
-| 936 | Single-leg hop distance | 8 · No matched data | 8 · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/39414723/) |
-| 60 | Sit-and-reach distance | 8 · No matched data | 8 · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/24570599/) |
-| 6472 | Six-minute walk distance (6MWD) | 8 · No matched data | 8 · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/27982347/) |
-| 6699 | Skinfold-estimated body-fat percentage (Carter athlete equation) | 8 · No matched data | 8 · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/36904159/) |
-| 74 | Sleep efficiency | 8 · No matched data | 8 · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/38714912/) |
-| 111 | Sodium | 9 · Flat or at resolution floor | 10 · Uncertain direction | [Source](https://pubmed.ncbi.nlm.nih.gov/29162909/) |
-| 1239 | Spot urine albumin concentration | 10 · Uncertain direction | 9 · Unresolved reversal | [Source](https://pubmed.ncbi.nlm.nih.gov/24798807/) |
-| 938 | Stair climb time | 8 · No matched data | 8 · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/25019658/) |
-| 54 | Standing long jump distance | 8 · No matched data | 8 · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/33368030/) |
-| 65 | Step length | 8 · No matched data | 8 · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/24450373/) |
-| 438 | Subscapular Skinfold | 9 · Unresolved reversal | 9 · Unresolved reversal | [Source](https://pubmed.ncbi.nlm.nih.gov/19223919/) |
-| 6700 | Sum of six standardized skinfolds | 8 · No matched data | 8 · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/36904159/) |
-| 447 | Suprailiac skinfold | 9 · Unresolved reversal | 9 · Unresolved reversal | [Source](https://pubmed.ncbi.nlm.nih.gov/31034807/) |
+| 718 | RR interval | Age trend · Unresolved reversal | Age trend · Flat or at resolution floor | [Source](https://pubmed.ncbi.nlm.nih.gov/37541968/) |
+| 847 | Serum C-peptide | Direction · Uncertain direction | Direction · Uncertain direction | [Source](https://pubmed.ncbi.nlm.nih.gov/30075605/) |
+| 848 | Serum FSH | Data · No development linkage | Data · No young reference | [Source](https://pubmed.ncbi.nlm.nih.gov/12738501/) |
+| 961 | Serum insulin (no verified fasting interval) | Age trend · Unresolved reversal | Age trend · Unresolved reversal | [Source](https://pubmed.ncbi.nlm.nih.gov/24132974/) |
+| 127 | Serum iron | Direction · Uncertain direction | Age trend · Unresolved reversal | [Source](https://pubmed.ncbi.nlm.nih.gov/29884078/) |
+| 965 | Serum lactate dehydrogenase | Direction · Uncertain direction | Direction · Uncertain direction | [Source](https://pubmed.ncbi.nlm.nih.gov/29742740/) |
+| 850 | Serum phosphorus | Direction · Uncertain direction | Age trend · Unresolved reversal | [Source](https://pubmed.ncbi.nlm.nih.gov/27475981/) |
+| 1100 | Serum progesterone | Data · No development linkage | Data · No development linkage | [Source](https://pubmed.ncbi.nlm.nih.gov/23045257/) |
+| 1104 | Sex hormone-binding globulin | Direction · Uncertain direction | Age trend · Inconsistent or insufficient trend | [Source](https://pubmed.ncbi.nlm.nih.gov/39835844/) |
+| 6538 | Short Physical Performance Battery total (SPPB) | Data · No matched data | Data · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/40679769/) |
+| 166 | Short-term number memory (digits recalled) | Data · No matched data | Data · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/28284872/) |
+| 934 | Single-leg balance time | Data · No matched data | Data · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/34748974/) |
+| 935 | Single-leg heel-rise repetitions | Data · No matched data | Data · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/38041188/) |
+| 936 | Single-leg hop distance | Data · No matched data | Data · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/39414723/) |
+| 60 | Sit-and-reach distance | Data · No matched data | Data · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/24570599/) |
+| 6472 | Six-minute walk distance (6MWD) | Data · No matched data | Data · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/27982347/) |
+| 6699 | Skinfold-estimated body-fat percentage (Carter athlete equation) | Data · No matched data | Data · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/36904159/) |
+| 74 | Sleep efficiency | Data · No matched data | Data · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/38714912/) |
+| 111 | Sodium | Age trend · Flat or at resolution floor | Direction · Uncertain direction | [Source](https://pubmed.ncbi.nlm.nih.gov/29162909/) |
+| 1239 | Spot urine albumin concentration | Direction · Uncertain direction | Age trend · Unresolved reversal | [Source](https://pubmed.ncbi.nlm.nih.gov/24798807/) |
+| 938 | Stair climb time | Data · No matched data | Data · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/25019658/) |
+| 54 | Standing long jump distance | Data · No matched data | Data · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/33368030/) |
+| 65 | Step length | Data · No matched data | Data · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/24450373/) |
+| 438 | Subscapular Skinfold | Age trend · Unresolved reversal | Age trend · Unresolved reversal | [Source](https://pubmed.ncbi.nlm.nih.gov/19223919/) |
+| 6700 | Sum of six standardized skinfolds | Data · No matched data | Data · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/36904159/) |
+| 447 | Suprailiac skinfold | Age trend · Unresolved reversal | Age trend · Unresolved reversal | [Source](https://pubmed.ncbi.nlm.nih.gov/31034807/) |
 | 7 | Systolic blood pressure (resting mean) | Full panel only | **Term 1** | [Source](https://pubmed.ncbi.nlm.nih.gov/18653573/) |
-| 29 | Thigh circumference | 10 · Uncertain direction | 10 · Uncertain direction | [Source](https://pubmed.ncbi.nlm.nih.gov/32967840/) |
-| 1215 | Thyroglobulin antibodies | 9 · Flat or at resolution floor | 9 · Flat or at resolution floor | [Source](https://pubmed.ncbi.nlm.nih.gov/35596568/) |
-| 1216 | Thyroid peroxidase antibodies | 9 · Inconsistent or insufficient trend | 9 · Unresolved reversal | [Source](https://pubmed.ncbi.nlm.nih.gov/36922915/) |
-| 136 | Thyroid-stimulating hormone | 10 · Uncertain direction | 10 · Uncertain direction | [Source](https://pubmed.ncbi.nlm.nih.gov/34140930/) |
-| 1111 | Thyroxine (T4) | 9 · Inconsistent or insufficient trend | 9 · Unresolved reversal | [Source](https://pubmed.ncbi.nlm.nih.gov/36166162/) |
-| 6537 | Timed 20-foot walk speed | 8 · No matched data | 8 · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/33967070/) |
-| 63 | Timed Up and Go | 8 · No matched data | 8 · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/31656104/) |
-| 122 | Total bilirubin | 9 · Flat or at resolution floor | 9 · Flat or at resolution floor | [Source](https://pubmed.ncbi.nlm.nih.gov/33612380/) |
-| 95 | Total cholesterol | 9 · Unresolved reversal | 10 · Uncertain direction | [Source](https://pubmed.ncbi.nlm.nih.gov/18061058/) |
-| 128 | Total iron-binding capacity | 10 · Uncertain direction | 10 · Uncertain direction | [Source](https://pubmed.ncbi.nlm.nih.gov/22652366/) |
-| 124 | Total protein | 10 · Uncertain direction | 10 · Uncertain direction | [Source](https://pubmed.ncbi.nlm.nih.gov/28771192/) |
-| 138 | Total testosterone | 10 · Uncertain direction | 10 · Uncertain direction | [Source](https://pubmed.ncbi.nlm.nih.gov/34536053/) |
-| 6458 | Trail Making Test Part B completion time | 8 · No matched data | 8 · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/32493204/) |
-| 1454 | Transferrin | 8 · No matched data | 8 · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/26765415/) |
-| 129 | Transferrin saturation | 9 · Unresolved reversal | 9 · Inconsistent or insufficient trend | [Source](https://pubmed.ncbi.nlm.nih.gov/21228252/) |
-| 474 | Triceps skinfold thickness | 9 · Unresolved reversal | 9 · Unresolved reversal | [Source](https://pubmed.ncbi.nlm.nih.gov/19223919/) |
-| 7080 | Triglyceride-to-HDL cholesterol ratio | 9 · Unresolved reversal | Full panel only | [Source](https://pubmed.ncbi.nlm.nih.gov/39066659/) |
-| 97 | Triglycerides (fasting panel) | 9 · Unresolved reversal | Full panel only | [Source](https://pubmed.ncbi.nlm.nih.gov/24164719/) |
-| 1235 | Triglycerides (routine serum panel) | 9 · Unresolved reversal | Use a single triglyceride protocol with a verified fast. | [Source](https://pubmed.ncbi.nlm.nih.gov/24164719/) |
-| 6626 | Triglyceride–glucose index (TyG) | 11 · Rank test | Full panel only | [Source](https://pubmed.ncbi.nlm.nih.gov/39151513/) |
+| 29 | Thigh circumference | Direction · Uncertain direction | Direction · Uncertain direction | [Source](https://pubmed.ncbi.nlm.nih.gov/32967840/) |
+| 1215 | Thyroglobulin antibodies | Age trend · Flat or at resolution floor | Age trend · Flat or at resolution floor | [Source](https://pubmed.ncbi.nlm.nih.gov/35596568/) |
+| 1216 | Thyroid peroxidase antibodies | Age trend · Inconsistent or insufficient trend | Age trend · Unresolved reversal | [Source](https://pubmed.ncbi.nlm.nih.gov/36922915/) |
+| 136 | Thyroid-stimulating hormone | Direction · Uncertain direction | Direction · Uncertain direction | [Source](https://pubmed.ncbi.nlm.nih.gov/34140930/) |
+| 1111 | Thyroxine (T4) | Age trend · Inconsistent or insufficient trend | Age trend · Unresolved reversal | [Source](https://pubmed.ncbi.nlm.nih.gov/36166162/) |
+| 6537 | Timed 20-foot walk speed | Data · No matched data | Data · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/33967070/) |
+| 63 | Timed Up and Go | Data · No matched data | Data · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/31656104/) |
+| 122 | Total bilirubin | Age trend · Flat or at resolution floor | Age trend · Flat or at resolution floor | [Source](https://pubmed.ncbi.nlm.nih.gov/33612380/) |
+| 95 | Total cholesterol | Age trend · Unresolved reversal | Direction · Uncertain direction | [Source](https://pubmed.ncbi.nlm.nih.gov/18061058/) |
+| 128 | Total iron-binding capacity | Direction · Uncertain direction | Direction · Uncertain direction | [Source](https://pubmed.ncbi.nlm.nih.gov/22652366/) |
+| 124 | Total protein | Direction · Uncertain direction | Direction · Uncertain direction | [Source](https://pubmed.ncbi.nlm.nih.gov/28771192/) |
+| 138 | Total testosterone | Direction · Uncertain direction | Direction · Uncertain direction | [Source](https://pubmed.ncbi.nlm.nih.gov/34536053/) |
+| 6458 | Trail Making Test Part B completion time | Data · No matched data | Data · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/32493204/) |
+| 1454 | Transferrin | Data · No matched data | Data · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/26765415/) |
+| 129 | Transferrin saturation | Age trend · Unresolved reversal | Age trend · Inconsistent or insufficient trend | [Source](https://pubmed.ncbi.nlm.nih.gov/21228252/) |
+| 474 | Triceps skinfold thickness | Age trend · Unresolved reversal | Age trend · Unresolved reversal | [Source](https://pubmed.ncbi.nlm.nih.gov/19223919/) |
+| 7080 | Triglyceride-to-HDL cholesterol ratio | Age trend · Unresolved reversal | Full panel only | [Source](https://pubmed.ncbi.nlm.nih.gov/39066659/) |
+| 97 | Triglycerides (fasting panel) | Age trend · Unresolved reversal | Full panel only | [Source](https://pubmed.ncbi.nlm.nih.gov/24164719/) |
+| 1235 | Triglycerides (routine serum panel) | Age trend · Unresolved reversal | Use a single triglyceride protocol with a verified fast. | [Source](https://pubmed.ncbi.nlm.nih.gov/24164719/) |
+| 6626 | Triglyceride–glucose index (TyG) | Mortality ranking | Full panel only | [Source](https://pubmed.ncbi.nlm.nih.gov/39151513/) |
 | 7083 | Triglyceride–glucose index × BMI (TyG-BMI) | Full panel only | Full panel only | [Source](https://pubmed.ncbi.nlm.nih.gov/42839230/) |
 | 7084 | Triglyceride–glucose index × waist circumference (TyG-WC) | Full panel only | Full panel only | [Source](https://pubmed.ncbi.nlm.nih.gov/42839230/) |
 | 7085 | Triglyceride–glucose index × waist-to-height ratio (TyG-WHtR) | Full panel only | Full panel only | [Source](https://pubmed.ncbi.nlm.nih.gov/42839230/) |
-| 1112 | Triiodothyronine (T3) | 10 · Uncertain direction | 10 · Uncertain direction | [Source](https://pubmed.ncbi.nlm.nih.gov/37878891/) |
-| 1113 | Triiodothyronine (T3), free | 10 · Uncertain direction | 10 · Uncertain direction | [Source](https://pubmed.ncbi.nlm.nih.gov/37762355/) |
-| 62 | Two-minute step-test count | 8 · No matched data | 8 · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/29210933/) |
-| 6473 | Two-minute walk distance (2MWD) | 8 · No matched data | 8 · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/24814460/) |
-| 28 | Upper arm circumference | 9 · Unresolved reversal | 9 · Unresolved reversal | [Source](https://pubmed.ncbi.nlm.nih.gov/36566609/) |
-| 864 | Urate | 9 · Flat or at resolution floor | 10 · Uncertain direction | [Source](https://pubmed.ncbi.nlm.nih.gov/31439471/) |
-| 144 | Urination frequency (day and night) | 8 · No matched data | 8 · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/31917870/) |
+| 1112 | Triiodothyronine (T3) | Direction · Uncertain direction | Direction · Uncertain direction | [Source](https://pubmed.ncbi.nlm.nih.gov/37878891/) |
+| 1113 | Triiodothyronine (T3), free | Direction · Uncertain direction | Direction · Uncertain direction | [Source](https://pubmed.ncbi.nlm.nih.gov/37762355/) |
+| 62 | Two-minute step-test count | Data · No matched data | Data · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/29210933/) |
+| 6473 | Two-minute walk distance (2MWD) | Data · No matched data | Data · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/24814460/) |
+| 28 | Upper arm circumference | Age trend · Unresolved reversal | Age trend · Unresolved reversal | [Source](https://pubmed.ncbi.nlm.nih.gov/36566609/) |
+| 864 | Urate | Age trend · Flat or at resolution floor | Direction · Uncertain direction | [Source](https://pubmed.ncbi.nlm.nih.gov/31439471/) |
+| 144 | Urination frequency (day and night) | Data · No matched data | Data · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/31917870/) |
 | 118 | Urine albumin-to-creatinine ratio | **Term 4** | **Term 6** | [Source](https://pubmed.ncbi.nlm.nih.gov/39021242/) |
-| 142 | Urine concentration (specific gravity) | 10 · Uncertain direction | 10 · Uncertain direction | [Source](https://pubmed.ncbi.nlm.nih.gov/31526234/) |
-| 1587 | Urine volume at first void | 10 · Uncertain direction | 9 · Inconsistent or insufficient trend | [Source](https://pubmed.ncbi.nlm.nih.gov/31784814/) |
-| 64 | Usual 20-foot walk speed | 9 · Inconsistent or insufficient trend | 9 · Inconsistent or insufficient trend | [Source](https://pubmed.ncbi.nlm.nih.gov/40266699/) |
-| 906 | Verbal fluency | 8 · No matched data | 8 · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/15769208/) |
-| 948 | Vertical jump height | 8 · No matched data | 8 · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/36940054/) |
-| 6640 | Visceral adiposity index (VAI) | 11 · Rank test | Full panel only | [Source](https://pubmed.ncbi.nlm.nih.gov/31336469/) |
-| 131 | Vitamin B12 | 10 · Uncertain direction | 9 · Unresolved reversal | [Source](https://pubmed.ncbi.nlm.nih.gov/36549948/) |
-| 2719 | VLDL cholesterol (estimated from triglycerides) | 9 · Unresolved reversal | Estimated VLDL is one fifth of triglycerides on its valid domain. | [Source](https://pubmed.ncbi.nlm.nih.gov/33362205/) |
+| 142 | Urine concentration (specific gravity) | Direction · Uncertain direction | Direction · Uncertain direction | [Source](https://pubmed.ncbi.nlm.nih.gov/31526234/) |
+| 1587 | Urine volume at first void | Direction · Uncertain direction | Age trend · Inconsistent or insufficient trend | [Source](https://pubmed.ncbi.nlm.nih.gov/31784814/) |
+| 64 | Usual 20-foot walk speed | Age trend · Inconsistent or insufficient trend | Age trend · Inconsistent or insufficient trend | [Source](https://pubmed.ncbi.nlm.nih.gov/40266699/) |
+| 906 | Verbal fluency | Data · No matched data | Data · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/15769208/) |
+| 948 | Vertical jump height | Data · No matched data | Data · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/36940054/) |
+| 6640 | Visceral adiposity index (VAI) | Mortality ranking | Full panel only | [Source](https://pubmed.ncbi.nlm.nih.gov/31336469/) |
+| 131 | Vitamin B12 | Direction · Uncertain direction | Age trend · Unresolved reversal | [Source](https://pubmed.ncbi.nlm.nih.gov/36549948/) |
+| 2719 | VLDL cholesterol (estimated from triglycerides) | Age trend · Unresolved reversal | Estimated VLDL is one fifth of triglycerides on its valid domain. | [Source](https://pubmed.ncbi.nlm.nih.gov/33362205/) |
 | 20 | Waist circumference | Full panel only | **Term 2** | [Source](https://pubmed.ncbi.nlm.nih.gov/38896120/) |
 | 31 | Waist-to-height ratio | Full panel only | Full panel only | [Source](https://pubmed.ncbi.nlm.nih.gov/29700992/) |
 | 32 | Waist-to-hip ratio | Full panel only | Full panel only | [Source](https://pubmed.ncbi.nlm.nih.gov/30045310/) |
 | 7048 | Waist-to-thigh circumference ratio | Full panel only | **Term 11** | [Source](https://pubmed.ncbi.nlm.nih.gov/32967840/) |
-| 73 | Wake after sleep onset | 11 · Rank test | 11 · Rank test | [Source](https://pubmed.ncbi.nlm.nih.gov/26949966/) |
-| 915 | Walking double support time | 8 · No matched data | 8 · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/33460576/) |
+| 73 | Wake after sleep onset | Mortality ranking | Mortality ranking | [Source](https://pubmed.ncbi.nlm.nih.gov/26949966/) |
+| 915 | Walking double support time | Data · No matched data | Data · No matched data | [Source](https://pubmed.ncbi.nlm.nih.gov/33460576/) |
 | 7052 | Weight-adjusted waist index (WWI) | Full panel only | Full panel only | [Source](https://pubmed.ncbi.nlm.nih.gov/41079192/) |
-| 108 | White blood cell count (blood) | 9 · Unresolved reversal | 9 · Unresolved reversal | [Source](https://pubmed.ncbi.nlm.nih.gov/37506668/) |
-| 71 | Wrist-estimated sleep duration | 10 · Uncertain direction | 10 · Uncertain direction | [Source](https://pubmed.ncbi.nlm.nih.gov/39032844/) |
+| 108 | White blood cell count (blood) | Age trend · Unresolved reversal | Age trend · Unresolved reversal | [Source](https://pubmed.ncbi.nlm.nih.gov/37506668/) |
+| 71 | Wrist-estimated sleep duration | Direction · Uncertain direction | Direction · Uncertain direction | [Source](https://pubmed.ncbi.nlm.nih.gov/39032844/) |
 
 [Measurement budgets](performance.md) · [Back to the project](../README.md)

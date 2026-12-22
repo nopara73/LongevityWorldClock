@@ -1,6 +1,6 @@
 # Longevity World Clock (LWC)
 
-Status: Seeking Feedback · [Download Paper (PDF, v2026-12-22.4)](https://github.com/nopara73/LongevityWorldClock/releases/download/v2026-12-22.4/Longevity-World-Clock.pdf) · [Open Calculator](https://nopara73.github.io/LongevityWorldClock/)
+Status: Seeking Feedback · [Download Paper (PDF, v2026-12-22.5)](https://github.com/nopara73/LongevityWorldClock/releases/download/v2026-12-22.5/Longevity-World-Clock.pdf) · [Open Calculator](https://nopara73.github.io/LongevityWorldClock/)
 
 ## Abstract
 
@@ -43,11 +43,11 @@ Our inventory includes two DNA catalogues with about 1.2 billion possible readin
 
 ## Steps to reproduce
 
-1. [Inventory all the ways a human being can be measured](docs/inventory.md)<br>We consider ~1.2 billion possible ways a human being can be described. Of these, we identify 9,021 as relevant. Can you name a metric we missed?
-2. [Define and screen measurements](docs/filters.md)
-3. [Apply the access, evidence and actionability rules](docs/access.md)
-4. [Link cohorts and inspect age curves](docs/surveys.md)
-5. [Test mortality rankings within age groups](docs/screen.md)
+1. [Inventory all the ways a human being can be measured](docs/inventory.md)<br>We consider ~1.2 billion possible ways a human being can be described. Of these, we identify 9,668 as relevant. Can you name a metric we missed?
+2. [Decide what qualifies as a biomarker](docs/filters.md)<br>We eliminate duplicates, remove subjective assessments and replace qualitative concepts with measurable quantities wherever possible. 6,984 biomarkers remain.
+3. [Check guidelines and recommendations](docs/recognition.md)
+4. [Keep practical, studied measurements people can change](docs/access.md)
+5. [Check age trends and compare mortality among peers](docs/surveys.md)
 6. [Select sparse panels and tune each biomarker curve](docs/model.md)
 7. [Check the predictions on held-out people](docs/performance.md)
 8. [Convert scores to years using age-informed reference distributions](docs/years.md)

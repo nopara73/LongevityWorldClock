@@ -4,7 +4,7 @@ A young adult can stand up from a chair five times in a few seconds. What is typ
 
 For the survival comparison, though, we need each person’s own reading and follow-up. We never attach one study’s deaths to another study’s measurements. Two people enter a pair only within the same sample, sex and age in years at examination.
 
-[See enrollment and follow-up](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.4#surveys) · [Follow chair rises through every round](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.4#test/911)
+[See enrollment and follow-up](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.5#surveys) · [Trace the chair test through the study](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.5#test/911)
 
 ## From examinations to comparable pairs
 
@@ -27,9 +27,9 @@ Some measurements come from a separate subsample. A person can count for one tes
 
 ## What changed
 
-**The previous edition ended with 56 measurements. This one ends with 56.** The five-rise test entered and the laboratory frailty index left. Counting each measurement once also hides three tests that passed in women for the first time after passing only in men. [See the changes by sex and why some curves changed for the same people](model-decisions.md#why-the-total-stayed-at-56).
+**Version v2026-12-21.12 ended with 56 measurements. This edition has 56.** The five-rise test entered and the laboratory frailty index left. Counting each measurement once also hides three tests that passed in women for the first time after passing only in men. [See the changes by sex and why some curves changed for the same people](model-decisions.md#why-the-total-stayed-at-56).
 
-The preceding edition restricted the combination search to nine US survey samples. That decision excluded erythrocyte sedimentation rate. We reopened the search to every eligible sample and repeated the earlier filters. This is an exploratory revision.
+Version v2026-12-21.12 restricted the combination search to nine US survey samples. That decision excluded erythrocyte sedimentation rate. We reopened the search to every eligible sample and repeated the earlier filters. This is an exploratory revision.
 
 The new samples supplied about half the weight in the training comparisons. Most of that came from NHANES I and II. Each percentage below is the share of total pair weight within that sex. A person can appear in several pairs.
 
@@ -46,7 +46,7 @@ The new samples supplied about half the weight in the training comparisons. Most
 
 **Sedimentation rate (ESR).** All 4,154 women with training readings came from NHANES I. Only blood albumin (4,007) and systolic pressure (1,211) overlapped directly among the candidates in that search. The formula uses ESR, but we cannot check its joint behavior with most of the other readings. We removed ESR from the fitted panel and from estimation, then refitted the other terms at fixed settings. On test pairs with measured ESR, keeping it changed concordance by +0.004 (95% interval -0.015 to +0.023). Both scores still rely on estimated inputs.
 
-[Trace all men’s candidates](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.4#joint/men) · [Trace all women’s candidates](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.4#joint/women)
+[Trace all men’s candidates](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.5#joint/men) · [Trace all women’s candidates](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.5#joint/women)
 
 ## How much does each country influence the result?
 
@@ -75,9 +75,9 @@ Changing the test weights leaves the fit untouched. Here we changed the training
 
 The intervals include zero. This isolates a change of fit after panel selection. The countries had already influenced which tests we chose. A new selection using only US data could choose a different set.
 
-**Japan illustrates the limit.** Both Japanese studies provided useful candidate tests, but none of the 315 men in their internal test samples had a single term of the final equation measured. That row tests estimates based on other readings. We cannot tell how the calculator would perform in those men given all seven inputs.
+**Japan illustrates the limit.** Both Japanese studies provided useful candidate tests, but none of the 315 men in their internal test samples had a single term of the final equation measured. That row tests estimates based on other readings. We cannot tell how the calculator would perform in those men given every input.
 
-We also hid the Costa Rican chair test when estimating missing readings for the three-country fit. That way both fits could use the same information about each person. [Inspect the men’s comparisons](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.4#robust/men) · [Inspect the women’s comparisons](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.4#robust/women)
+We also hid the Costa Rican chair test when estimating missing readings for the three-country fit. That way both fits could use the same information about each person. [Inspect the men’s comparisons](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.5#robust/men) · [Inspect the women’s comparisons](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.5#robust/women)
 
 ## What the source files allow
 

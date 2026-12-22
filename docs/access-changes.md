@@ -1,6 +1,6 @@
 # Changes to the accessibility screen
 
-Of 1,137 candidates, 374 passed. The earlier screen accepted 424 out of 1,056. See the [rule and the full set of decisions](access.md).
+Of 1,144 candidates, 375 passed. The earlier screen accepted 424 out of 1,056. See the [rule and the full set of decisions](access.md).
 
 ## No longer accessible · 80
 
@@ -145,7 +145,7 @@ Of 1,137 candidates, 374 passed. The earlier screen accepted 424 out of 1,056. S
 
 **Measured urine volume.** Use a graduated container for a first void or the full stated day. No assay, correction for missed samples or clinical visit is needed.
 
-## New to this screen · 81
+## New to this screen · 88
 
 | ID | Measurement | Prior route | Current decision |
 |---:|---|---|---|
@@ -172,6 +172,8 @@ Of 1,137 candidates, 374 passed. The earlier screen accepted 424 out of 1,056. S
 | 7120 | Longest atrial fibrillation episode | — | Remove · Clinical monitoring |
 | 7122 | Longest cardiac pause | — | Remove · Clinical monitoring |
 | 7123 | Ventricular tachycardia episode count | — | Remove · Clinical monitoring |
+| 7193 | Cunningham basal metabolic rate (DXA) | — | Remove · DXA ingredients |
+| 7192 | FFMI by DXA | — | Remove · DXA ingredients |
 | 7183 | Knee extension power per body mass | — | Remove · Dynamic leg power |
 | 7182 | Leg press power per body mass | — | Remove · Dynamic leg power |
 | 7114 | Resting JT interval | — | Keep · ECG printout |
@@ -179,6 +181,8 @@ Of 1,137 candidates, 374 passed. The earlier screen accepted 424 out of 1,056. S
 | 7184 | Knee extension one-repetition maximum | — | Keep · Field or gym test |
 | 7100 | Reactive strength index from a drop jump | — | Keep · Field or gym test |
 | 7074 | Combined handgrip strength | — | Keep · Force gauge |
+| 7191 | Other hand maximum | — | Keep · Force gauge |
+| 7190 | Whole-body MRI for muscle mass | — | Remove · Imaging or scan |
 | 7099 | Mean walking step width | — | Remove · Individual strides |
 | 7127 | Central apnea index | — | Remove · Laboratory sleep staging |
 | 7126 | Latency to first REM period | — | Remove · Laboratory sleep staging |
@@ -205,11 +209,14 @@ Of 1,137 candidates, 374 passed. The earlier screen accepted 424 out of 1,056. S
 | 7119 | Valsalva heart rate ratio | — | Remove · Postural autonomic testing |
 | 7158 | ProtAge, 204-protein clock | — | Remove · Proteomic readout |
 | 7159 | ProtAge20 | — | Remove · Proteomic readout |
+| 7195 | Impedance fat to fat-free mass ratio | — | Remove · Raw impedance |
+| 7194 | Impedance-based fat mass index | — | Remove · Raw impedance |
 | 7091 | FEV₁ divided by height cubed | — | Keep · Reported spirometry |
 | 7090 | FEV₁ quotient (FEV₁Q) | — | Keep · Reported spirometry |
 | 7133 | Interdaily stability of rest and activity | — | Remove · Rest–activity time series |
 | 7134 | Intradaily variability of rest and activity | — | Remove · Rest–activity time series |
 | 7132 | Rest–activity relative amplitude | — | Remove · Rest–activity time series |
+| 7196 | Whole-body resistance at 50 kHz | — | Remove · Special apparatus |
 | 7138 | Aldosterone-to-renin activity ratio | — | Remove · Special assay |
 | 7137 | Direct renin concentration | — | Remove · Special assay |
 | 7135 | Plasma aldosterone concentration | — | Remove · Special assay |
@@ -239,6 +246,8 @@ Of 1,137 candidates, 374 passed. The earlier screen accepted 424 out of 1,056. S
 
 **Clinical monitoring.** Requires a dedicated clinical recorder, monitored night or diagnostic series beyond routine pulse or cuff readings.
 
+**DXA ingredients.** The specified index uses DXA mass. A scale or a different fat estimate does not supply that ingredient.
+
 **Dynamic leg power.** Needs a calibrated velocity or power trace during a loaded maximal effort. Standard gym machines usually report only the load. A leg press one-repetition maximum remains feasible. [Source](https://assets-us-01.kc-usercontent.com/9bc15d1f-8a5c-007d-b507-e3496e85af86/6ac665ad-aa6e-4c74-915b-dea51773312d/XPRIZE%20Healthspan%20Competition%20Guidelines_V2.2_FINAL.pdf#page=42)
 
 **ECG printout.** Read the rate and reported intervals from a routine resting ECG printout. QTc can be calculated from QT and rate. Manual waveform interpretation is excluded.
@@ -246,6 +255,8 @@ Of 1,137 candidates, 374 passed. The earlier screen accepted 424 out of 1,056. S
 **Field or gym test.** Use the specified distance, time, repetitions, load, reach or power calculated from ordinary gym or home readings. This is a feasibility judgment, not an exercise prescription.
 
 **Force gauge.** Use a hand or pinch force gauge with the appropriate scale. For endurance the display must permit timing a sustained force. Use weight and height when specified.
+
+**Imaging or scan.** The exact result needs imaging, a specialized scan or a score made with such measurements. A tape or consumer-scale estimate is not the specified scan.
 
 **Individual strides.** Requires a sequence of valid individual strides with turns excluded. Routine summaries report averages.
 
@@ -261,9 +272,13 @@ Of 1,137 candidates, 374 passed. The earlier screen accepted 424 out of 1,056. S
 
 **Proteomic readout.** A relative abundance from the specified proteomic platform cannot be substituted with a similarly named clinical concentration.
 
+**Raw impedance.** The study version uses a specific resistance measurement at 50 kHz and a calibration equation. A retail scale’s proprietary estimate cannot provide this result. A different tape or skinfold estimate is a separate candidate.
+
 **Reported spirometry.** Read the named baseline volume or flow from a personal spirometer that reports it. Use the displayed measurements for ratios. A peak flow meter alone cannot give forced volumes. [Source](https://spirometry.com/en/products/spirobank-smart/)
 
 **Rest–activity time series.** Requires several days of continuous epoch data, nonwear editing and time-of-day alignment. Daily step and sleep totals cannot recover the distribution by hour. [Source](https://pmc.ncbi.nlm.nih.gov/articles/PMC4890079/)
+
+**Special apparatus.** The exact result depends on phase angle, reactance or resistance from a suitable impedance device. A routine body-weight reading is insufficient.
 
 **Special assay.** Special-purpose diagnostic, research, acute-care or reference-lab test outside the ordinary outpatient benchmark. A blood specimen alone does not establish routine availability.
 
