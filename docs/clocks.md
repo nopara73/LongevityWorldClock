@@ -8,7 +8,7 @@ Of the 17 examples below, 14 used one fitting source and seven require chronolog
 
 Count each data source that fitted the named equation once. We separate earlier target construction, annotation resources and tests of frozen models below. An NHANES cycle counts as one survey dataset. Several samples or waves can come from a single research programme. For example, UK Biobank counts once even when the study reserved a geographic region for testing.
 
-| Clock and original study | Fitting data | Candidate scope or source of target | Target | Age required at use |
+| Clock and original study | Training data | Candidate scope or source of target | Target | Age required at use |
 |---|---|---|---|---|
 | [KDM1](https://pmc.ncbi.nlm.nih.gov/articles/PMC3660119/) | 1 · NHANES III | 21 clinical measures | Age | Yes |
 | [Clinical PhenoAge](https://pmc.ncbi.nlm.nih.gov/articles/PMC5940111/) | 1 · NHANES III | 42 biomarkers | Mortality | Yes |
@@ -136,6 +136,8 @@ Checks included the Normative Aging Study, Framingham and E-Risk.
 
 ### Longevity World Clock
 
-We began with a cross-source [measurement inventory](inventory.md). For the final survival models, NHANES III and eight continuous cycles through 2014 supplied development records. Participants reserved from those waves formed the internal test. Two later waves, 2015–18, supplied a second test. This is one US survey programme. We used the earlier NHANES I follow-up for a separate screen and comparison. The reference in years reuses participants across splits, so the scale has no independent validation.
+We identified possible measurements before choosing cohorts. The training set includes NHANES I, II and III, eight US waves from 1999 to 2014, the two Costa Rican CRELES cohorts, and Japan’s Nomura and Hidaka cohorts. We count each baseline sample once. These are 15 samples from four studies in three countries. A survey, a lab file and the same participants’ death records count together.
+
+We reserved participants within each sample for an internal test. The US waves from 2015–18 form a separate later test. The US age reference uses NHANES III and ten continuous waves, including test records. The scale in years has no independent validation. [Which data reached each calculation?](cohorts.md)
 
 [Open the inventory](inventory.md) · [Study population](surveys.md) · [Results on held-out participants](performance.md)
