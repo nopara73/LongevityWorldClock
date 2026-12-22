@@ -353,6 +353,19 @@ function reasonShort(m, i, sex) {
         `<span class="sub">${dec(t.lo)} to ${dec(t.hi)} · q ${prob(t.q)}</span>`
     );
 }
+function notableExclusions(page, sex) {
+    const block = book.exclusions[page];
+    if (!block) return "";
+    const rows = block.rows.filter(({group}) =>
+        !people.includes(sex) || !group || group === "Both sexes" || group.toLowerCase() === sex
+    );
+    if (!rows.length) return "";
+    const items = rows.map(({path, name, reason, group}) => {
+        const label = group && !people.includes(sex) ? ' <small>(' + tex(group.toLowerCase()) + ')</small>' : "";
+        return '<li>' + pathLink(path, tex(name)) + label + ' — ' + tex(reason) + '</li>';
+    });
+    return explain(tex(block.title), '<ul class="excluded">' + items.join("") + '</ul>');
+}
 function quick(i) {
     const examples = [
         [["entry/13", "One idea, six HRV tests"], ["test/7", "Systolic pressure"]],
@@ -687,6 +700,7 @@ function browserPage(i, choice, params) {
             "How many possible readings do these rows represent?",
             `<p>${entryLink(100001, "Genotyping")} could report alleles at roughly 1.17 billion catalogue identifiers. ${entryLink(100005, "DNA methylation")} could report fractions at roughly 28.2 million CpG sites. The catalogue includes variants outside our inherited subset.</p><p>Those are two different kinds of reading, even at the same DNA position. Other catalogues overlap or count tests, panels and formulas in different units. We cannot give a reliable grand total. The ${fmt(n(0))} entries include related names. We screen each distinct measurement once. ${docLink("coverage", "What we compared and what we missed")}</p>`,
         );
+    h += notableExclusions(book.chapters[chapterOf(i)].page, sex);
     const categories = ordered(countsBy(data, (r) => r.domain));
     const selected = categories.some((d) => d[0] === params.get("category"))
         ? params.get("category")

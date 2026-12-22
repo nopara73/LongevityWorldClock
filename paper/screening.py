@@ -380,7 +380,7 @@ def practical(doc, s):
         y,
         "We excluded traits most adults have little practical scope to change, including height "
         "and inherited variants. We also excluded lipoprotein(a) because of the difficulty of "
-        "changing it. We generally retained uncertain cases.",
+        "changing it.",
     )
     y = doc.para(
         y + 7,

@@ -9,6 +9,7 @@ from lwc.files import ROOT, lines, read_json
 from lwc.inputs import DERIVED, FIELDS, REPLACED, bill, ingredients
 from lwc.trace import Ledger
 
+from .exclusions import exclusions
 from .explorer import payload
 from .metadata import BASE, CALCULATOR, PDF, RESEARCH, download, validate
 from .steps import FILTERS, TITLES, navigation
@@ -36,7 +37,7 @@ ROUNDS = [
     ),
     (
         "Can the result change?",
-        "Height is practically fixed in adults. Waist divided by height can change. We applied this judgment to the result, allowing fixed ingredients. Whether a change helps someone live longer is still open.",
+        "Adult height is practically fixed. Waist-to-height ratio can change because your waist can change.",
     ),
     (
         "Can you get the exact reading?",
@@ -246,6 +247,7 @@ def for_readers(info, study):
         **cat,
         models=models,
         chapters=navigation(),
+        exclusions=exclusions(cat),
         filters=FILTERS,
         rounds=[
             (label, body.format(dna_scale=study.dna_scale, documents=study.screen["documents"]))

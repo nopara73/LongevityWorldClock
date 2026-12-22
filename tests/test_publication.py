@@ -194,6 +194,31 @@ def test_readme_contract(study):
         assert f'  - name: "{author}"' in generated["CITATION.cff"]
 
 
+def test_exclusions_close_the_filter_chapters_and_link_the_exact_decisions(study):
+    pages = build.pages(INFO, study)
+    for step, (_, slug) in enumerate(STEPS, 1):
+        page = pages[f"docs/{slug}.md"]
+        if step not in (*range(2, 14), 17):
+            assert "## Notable exclusions" not in page
+            continue
+        title = {
+            13: "Readings represented by another measurement",
+            17: "Finalists left out of the shorter equations",
+        }.get(step, "Notable exclusions")
+        block = page.split("## " + title + "\n\n")[1].split("\n\n[Next → ")[0]
+        rows = block.splitlines()
+        assert len(rows) >= 3
+        for row in rows:
+            assert row.startswith("- [") and " — " in row
+            assert metadata.reader(INFO, "") in row
+            if step >= 9:
+                assert any(f"({label})" in row for label in ("both sexes", *SIDES))
+    assert "For families such as circulating proteins" not in pages["docs/modifiability.md"]
+    assert "#test/98/men) (men)" in pages["docs/trajectories.md"]
+    assert "#test/98/women) (women)" in pages["docs/panel.md"]
+    assert "#entry/8407)" in pages["docs/filters.md"]
+
+
 def test_each_step_opens_its_own_counts_and_evidence(study):
     pages = build.pages(INFO, study)
     history = pages["docs/screen-history.md"]

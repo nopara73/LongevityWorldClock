@@ -6,7 +6,7 @@ from urllib.parse import quote
 
 from lwc.catalogue import CRITERIA
 
-from . import behavior
+from . import behavior, exclusions
 from .metadata import BASE, RESEARCH, download, reader
 from .research import catalogue
 from .sources import sources
@@ -19,7 +19,15 @@ def guide(info, study):
         return f"[{title}]({reader(info, path)})"
 
     def section(slug, body):
-        files[f"docs/{slug}.md"] = dedent(body).strip() + "\n"
+        article = dedent(body).strip()
+        if slug in highlights:
+            body, marker, destination = article.rpartition("\n\n[Next → ")
+            if not marker:
+                raise ValueError(f"Missing next chapter after {slug}")
+            article = (
+                body + "\n\n" + exclusions.markdown(highlights[slug], link) + marker + destination
+            )
+        files[f"docs/{slug}.md"] = article + "\n"
 
     def age_row(i, title):
         r = bysex[i]
@@ -31,6 +39,7 @@ def guide(info, study):
 
     files = {}
     c = catalogue()
+    highlights = exclusions.exclusions(c)
     cnt = study.screen["rounds"]
     bysex = {
         7: {"either": cnt[7]},
@@ -157,7 +166,7 @@ def guide(info, study):
 
     We dropped {test(26, "adult height")} on its own. The ratio can change even if height stays fixed. It survived as one biomarker that requires two readings.
 
-    We set aside traits that adults have no practical way to change. For families such as circulating proteins, the evidence varied by member. When we were unsure, we kept the reading for the access check. Even a change someone can make might have no effect on their survival.
+    We set aside traits that adults have no practical way to change.
     """,
     )
 

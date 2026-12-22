@@ -73,6 +73,13 @@ assert.deepEqual(book.chapters.flatMap((c,i)=>c.group?[i+1]:[]),[1,3,7,9,13]);
 assert.equal(publicView("r11/kept?sex=women"), "step-12/kept?sex=women");
 assert.equal(catRows(8,"either","new").length,book.newReviews.length);
 assert.deepEqual(book.chapters.slice(12).map(c=>c.view), ["joint","gaps","groups","fit","panel","bends","results","years"]);
+for (const {page} of book.chapters.slice(1, 12)) {
+    assert.match(notableExclusions(page, "either"), /<summary>Notable exclusions<\/summary>/);
+}
+assert.match(notableExclusions("trajectories", "men"), /#test\/98\/men/);
+assert.doesNotMatch(notableExclusions("trajectories", "women"), /#test\/98\//);
+assert.match(notableExclusions("panel", "women"), /#test\/98\/women/);
+assert.doesNotMatch(notableExclusions("panel", "men"), /#test\/98\//);
 const exposureRows = catRows(3,"either","exposure");
 assert.equal(exposureRows.length,556);
 assert.equal(new Set(exposureRows.map(r=>r.id)).size,556);
