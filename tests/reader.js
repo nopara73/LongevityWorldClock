@@ -61,7 +61,7 @@ for (const row of laterRows) {
 }
 assert.match(catalogueGrid([["Vitals", 1]], "inventory/backfilled", "category", "defined"),
     /from=defined&amp;category=Vitals/);
-assert.deepEqual(book.chapters.map(c => c.filters), [...Array.from({length:12}, (_, i) => [i]), [], [], []]);
+assert.deepEqual(book.chapters.map(c => c.filters), [...Array.from({length:12}, (_, i) => [i]), ...Array.from({length:8},()=>[])]);
 assert.match(showEntry(9206), /href="#test\/7"/);
 assert.match(showEntry(9206), /href="#test\/8"/);
 assert.match(showEntry(13), /href="#entry\/9038"/);
@@ -72,6 +72,16 @@ assert.match(showEntry(9556), /Excluded at Step 2 · Definitions/);
 assert.deepEqual(book.chapters.flatMap((c,i)=>c.group?[i+1]:[]),[1,3,7,9,13]);
 assert.equal(publicView("r11/kept?sex=women"), "step-12/kept?sex=women");
 assert.equal(catRows(8,"either","new").length,book.newReviews.length);
+assert.deepEqual(book.chapters.slice(12).map(c=>c.view), ["joint","gaps","groups","fit","panel","bends","results","years"]);
+const exposureRows = catRows(3,"either","exposure");
+assert.equal(exposureRows.length,556);
+assert.equal(new Set(exposureRows.map(r=>r.id)).size,556);
+assert.equal(exposureRows.filter(r=>r.m.decisions[3].allow).length,533);
+for (const row of exposureRows) {
+    const cells = roundRows(row, 3, "either", "exposure");
+    assert.equal(cells.length,roundHeads(3, "either", "exposure").length);
+    checked(cells.join(" "), "exposure " + row.id);
+}
 assert.equal(catRows(1,"either","procedure").length,book.counts.corrections.procedure);
 assert.equal(catRows(1,"either","rating").length,book.counts.corrections.rating);
 assert.equal(allMetrics.filter(m=>m.decisions[6]?.allow).length,book.counts.rounds[6]);
@@ -123,6 +133,7 @@ for (const side of people) {
         byModel,
         fillStory,
         groups,
+        fitting,
         sizeStory,
         bends,
         results,

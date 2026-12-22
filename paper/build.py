@@ -3,6 +3,7 @@
 import argparse
 import json
 import os
+import re
 import subprocess
 from datetime import UTC, datetime
 from pathlib import Path
@@ -82,6 +83,21 @@ def save_text(target, files):
         dest.write_text(source, encoding="utf-8", newline="\n")
 
 
+def verify_source_link(url, info, generated):
+    prefix = f"{BASE}/blob/{info['version']}/"
+    target, _, fragment = url.removeprefix(prefix).partition("#")
+    path = ROOT / target
+    if not url.startswith(prefix) or not (path.is_file() or target in generated):
+        raise ValueError(f"Invalid source reference {url}")
+    if fragment:
+        # Only plain Markdown headings are used for deep links from the paper.
+        content = generated[target] if target in generated else path.read_text(encoding="utf-8")
+        headings = re.findall(r"^#{1,6} +(.+)$", content, re.MULTILINE)
+        anchors = {re.sub(r"[^\w -]", "", title.lower()).replace(" ", "-") for title in headings}
+        if fragment not in anchors:
+            raise ValueError(f"Missing source heading {url}")
+
+
 def verify_pdf(path, info, generated=()):
     reader = PdfReader(path, strict=True)
     auth = ", ".join(info["authors"])
@@ -119,10 +135,7 @@ def verify_pdf(path, info, generated=()):
     }
     for url in links:
         if url.startswith(BASE + "/blob/"):
-            prefix = f"{BASE}/blob/{info['version']}/"
-            target = url.removeprefix(prefix)
-            if not url.startswith(prefix) or not ((ROOT / target).is_file() or target in generated):
-                raise ValueError(f"Invalid source reference {url}")
+            verify_source_link(url, info, generated)
     if not required <= links:
         raise ValueError("Paper has missing release or source links")
     with pypdfium2.PdfDocument(str(path)) as doc:

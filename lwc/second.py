@@ -77,6 +77,7 @@ def _in(frame, key, low, high, divisor=1):
 
 def _laboratory(d, lab):
     d["fast_weight"] = lab[294]
+    d["lead_weight"] = lab[300]
     d["ferritin_weight"] = lab[328]
     d["special_weight"] = lab[334]
     d["hdl_stratum"] = _in(lab, 438, 1, 31)
@@ -86,6 +87,7 @@ def _laboratory(d, lab):
         (127, 381, 7, 343, 1),
         (128, 384, 157, 792, 1),
         (123, 390, 20, 59, 10),
+        (1512, 409, 2, 116, 1),  # Whole-blood lead (µg/dL), 888/999 unavailable
         (94, 434, 15, 187, 1),
         (126, 475, 1, 1596, 1),
         (131, 487, 54, 5553, 1),
@@ -133,6 +135,7 @@ def second_examination():
         "LB",
         [
             294,
+            300,
             328,
             334,
             357,
@@ -148,6 +151,7 @@ def second_examination():
             384,
             387,
             390,
+            409,
             421,
             424,
             426,

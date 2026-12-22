@@ -25,6 +25,11 @@ const fieldNames = {
 // Plasma glucose uses the NHANES GLU_J factor documented in the measurement guide.
 const units = {
     waist: { in: 2.54 },
+    arm: { in: 2.54 },
+    triceps: { cm: 10 },
+    tg: { "mmol/L": 1 / 0.01129 },
+    cadmium: { "ng/mL": 1, "µg/dL": 10 },
+    lead: { "µg/L": 0.1 },
     thigh: { in: 2.54 },
     fev1: { mL: 0.001 },
     fvc: { mL: 0.001 },
@@ -396,6 +401,10 @@ function draw() {
             (t.fields.length === 2 ? model.fields[t.fields[1]][0] : "") +
             ". ",
         acr: "Multiply urine albumin (mg/L) by 100 and divide by urine creatinine (mg/dL). ",
+        arm: "Subtract π times the skinfold thickness in centimetres from the upper arm circumference. ",
+        tyg: "Take the natural logarithm of fasting triglycerides × fasting glucose ÷ 2, with both readings in mg/dL. ",
+        tyg_waist: "Multiply waist in cm by the triglyceride–glucose index. ",
+        lap: `Subtract ${t.offset} from waist in cm. If the difference is zero or less, use 1. Multiply by triglycerides in mmol/L. `,
         identity: "",
     };
     const tail = tailOf(t, r),

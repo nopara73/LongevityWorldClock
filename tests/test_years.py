@@ -129,7 +129,7 @@ def test_frozen_reference_and_audit(side, n, young, older):
     old = r["checks"]["older"]
     assert old["n"] == older
     assert old["q25"] < 80 < old["q75"]
-    assert old["complete"] == (395 if side == "men" else 0)
+    assert old["complete"] == (364 if side == "men" else 0)
     for label in ("audit", "later"):
         v = r["checks"][label]
         # The reference is US-only and begins in 1988. The joint survival models
@@ -148,8 +148,8 @@ def test_frozen_reference_and_audit(side, n, young, older):
         assert d["survival"]["deltas"]["years-score"]["diff"] == pytest.approx(0, abs=1e-12)
     assert s(-1) == 18
     expected = {
-        "men": [21.8653369, 74.3274512, 79.8712733, 87.3630607, 98.5625395],
-        "women": [18.2140542, 75.3069083, 82.6905659, 92.4400375, 106.9075087],
+        "men": [18.0, 75.6674814, 82.6289266, 91.9110346, 106.1065349],
+        "women": [19.041841, 73.7743897, 81.4396782, 91.6972609, 107.0327006],
     }
     assert [s(x) for x in (-0.22, 0.85, 1.0, 1.2, 1.5)] == pytest.approx(expected[side], abs=1e-7)
     last = (s.first_tick + len(s.years) - 1) / s.ticks_per_score
@@ -162,69 +162,28 @@ def test_frozen_reference_and_audit(side, n, young, older):
 
 
 @pytest.mark.parametrize(
-    "side,floor,low,high",
+    "side,floor,higher_waist",
     [
-        (
-            "men",
-            dict(
-                albumin=4.9,
-                pef=740,
-                fev1=5.3,
-                rdw=11.9,
-                crp=0.1,
-                urine_albumin=3,
-                urine_creatinine=185,
-            ),
-            dict(
-                albumin=4.5,
-                pef=700,
-                fev1=4.9,
-                rdw=12,
-                crp=0.2,
-                urine_albumin=4,
-                urine_creatinine=165,
-            ),
-            dict(rdw=17, pef=205, fev1=1.4, albumin=3.5, urine_albumin=50, crp=12),
-        ),
-        (
-            "women",
-            dict(
-                albumin=4.3,
-                pef=500,
-                fev1=3.9,
-                rdw=12,
-                crp=1.9,
-                urine_albumin=5,
-                urine_creatinine=140,
-                sbp=124,
-                glucose=82,
-                esr=12,
-                waist=75,
-                thigh=57,
-            ),
-            dict(
-                albumin=3.9,
-                pef=500,
-                fev1=3.9,
-                rdw=12,
-                crp=1.9,
-                urine_albumin=5,
-                urine_creatinine=140,
-                sbp=124,
-                glucose=82,
-                esr=12,
-                waist=75,
-                thigh=57,
-            ),
-            dict(rdw=17, pef=205, fev1=1.4, albumin=3.5, urine_albumin=50, crp=12),
-        ),
+        ("men", dict(waist=98, thigh=55, a1c=5, arm=34, triceps=13), 110),
+        ("women", dict(waist=74, thigh=59, cadmium=0.20, esr=12, fpg=85, tg=75), 106),
     ],
 )
-def test_complete_synthetic_profiles(side, floor, low, high):
+def test_complete_synthetic_profiles(side, floor, higher_waist):
     path = ROOT / "examples" / (side + ".json")
     example = read_json(path)
-    # More possible scores populate the low tail. These examples now display
-    # 18.0 without being exact ties on the unrounded reference.
+    # Both near-floor scores display 18.0, while the unrounded age exceeds 18.
+    floor.update(
+        rdw=12,
+        crp=1.4,
+        albumin=4.5,
+        fev1=4,
+        pef=625,
+        urine_albumin=5,
+        urine_creatinine=182,
+        sbp=120,
+    )
+    low = floor | dict(waist=higher_waist)
+    high = dict(rdw=17, pef=205, fev1=1.4, albumin=3.5, urine_albumin=50, crp=12)
     minimum = biological_age(side, example | floor)
     assert 18.0 < minimum < 18.01
     assert f"{minimum:.1f}" == "18.0"

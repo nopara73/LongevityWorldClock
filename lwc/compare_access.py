@@ -1,4 +1,4 @@
-"""Paired internal comparison against the archived, single-program model.
+"""Paired comparison with a verified earlier release on the same people.
 
 Run after reproducing both versions. The prior directory supplies its own
 intermediate observations. No individual records or scores are written.
@@ -76,17 +76,25 @@ def check(f, universe, rows, old, side, split, prior_universe):
     return result
 
 
+BEHAVIOR = "v2026-12-22.8"
+BEHAVIOR_LOCK = "03b4e21c1ceeb821190eb6c124e9a85499117887c6dd85a5b2ea99e2e6eb38fb"
+
+
 def run(root):
     verify()
     old = root / "results"
-    if sha256(old / "lock.json") != LOCK:
-        raise ValueError(f"Provide the reproduced {PRIOR} study directory")
+    prior_lock = sha256(old / "lock.json")
+    prior = {LOCK: PRIOR, BEHAVIOR_LOCK: BEHAVIOR}.get(prior_lock)
+    if prior is None:
+        raise ValueError(f"Provide the reproduced {PRIOR} or {BEHAVIOR} study directory")
     folder = root / "data" / "intermediate"
     f, x, _ = sample("coverage", joint=True)
     ref = pd.read_parquet(folder / "people.parquet")
     # Replay the historical restriction ONLY for the archived score. Never
     # condition the new analysis on coverage in the archived data.
-    ref = ref.loc[ref.wave.isin(["III", *"ABCDEFGHIJ"]) & ref.dead.notna() & ref.months.notna()]
+    if prior == PRIOR:
+        ref = ref.loc[ref.wave.isin(["III", *"ABCDEFGHIJ"])]
+    ref = ref.loc[ref.dead.notna() & ref.months.notna()]
     cols = ["wave", "age", "sex", "stratum", "psu", "weight", "months", "dead"]
     pd.testing.assert_frame_equal(
         f.loc[ref.index, cols], ref[cols], check_exact=True, check_dtype=False
@@ -96,7 +104,7 @@ def run(root):
         raise ValueError("Reassigned historical participants")
     v = pd.read_parquet(folder / "values.parquet").loc[ref.index]
     v.columns = v.columns.astype(int)
-    out = dict(prior=PRIOR, prior_lock=LOCK, current_lock=sha256(RESULTS / "lock.json"))
+    out = dict(prior=prior, prior_lock=prior_lock, current_lock=sha256(RESULTS / "lock.json"))
     arms = partition(f)
     for sex, side in enumerate(("men", "women"), 1):
         fitted = Model.frozen(sex, "primary")

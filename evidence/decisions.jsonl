@@ -30,17 +30,17 @@
 {"metric":36,"age":"derived","behavior":"state","change":"prior_change","access":"Raw impedance"}
 {"metric":37,"age":"reading","behavior":"state","change":"prior_change","access":"Imaging or scan"}
 {"metric":38,"age":"reading","behavior":"prior_behavior"}
-{"metric":39,"age":"reading","behavior":"capacity","change":"prior_change","access":"Field or gym test","recognition":"matched","review":"reviewed"}
-{"metric":40,"age":"reading","behavior":"capacity","change":"exercise","access":"Running dynamics","recognition":"running"}
-{"metric":41,"age":"reading","behavior":"capacity","change":"exercise","access":"Running dynamics","recognition":"running"}
-{"metric":42,"age":"reading","behavior":"capacity","change":"exercise","access":"Running dynamics","recognition":"running"}
-{"metric":43,"age":"reading","behavior":"capacity","change":"exercise","access":"Running dynamics","recognition":"running"}
-{"metric":44,"age":"reading","behavior":"capacity","change":"exercise","access":"Stroke and cadence","recognition":"cadence"}
+{"metric":39,"age":"reading","behavior":"distance_test","change":"prior_change","access":"Field or gym test","recognition":"matched","review":"reviewed"}
+{"metric":40,"age":"reading","behavior":"cadence_chosen"}
+{"metric":41,"age":"reading","behavior":"gait_mechanics","change":"exercise","access":"Running dynamics","recognition":"running"}
+{"metric":42,"age":"reading","behavior":"gait_mechanics","change":"exercise","access":"Running dynamics","recognition":"running"}
+{"metric":43,"age":"reading","behavior":"training_output"}
+{"metric":44,"age":"reading","behavior":"cadence_chosen"}
 {"metric":45,"age":"reading","behavior":"capacity","change":"exercise","access":"Gym power display","recognition":"matched","review":"reviewed"}
-{"metric":46,"age":"reading","behavior":"capacity","change":"exercise","access":"Stroke and cadence","recognition":"pace"}
-{"metric":47,"age":"reading","behavior":"capacity","change":"exercise","access":"Stroke and cadence","recognition":"cadence"}
+{"metric":46,"age":"reading","behavior":"training_output"}
+{"metric":47,"age":"reading","behavior":"gait_mechanics","change":"exercise","access":"Stroke and cadence","recognition":"cadence"}
 {"metric":48,"age":"reading","behavior":"capacity","change":"exercise","access":"Field or gym test","recognition":"matched","review":"reviewed"}
-{"metric":49,"age":"reading","behavior":"capacity","change":"exercise","access":"Stroke and cadence","recognition":"cadence"}
+{"metric":49,"age":"reading","behavior":"cadence_chosen"}
 {"metric":50,"age":"prior_age"}
 {"metric":52,"age":"reading","behavior":"capacity","change":"prior_change","access":"Field or gym test","recognition":"matched","review":"reviewed"}
 {"metric":53,"age":"reading","behavior":"capacity","change":"prior_change","access":"Force gauge","recognition":"matched","review":"reviewed"}
@@ -54,9 +54,9 @@
 {"metric":61,"age":"reading","behavior":"capacity","change":"exercise","access":"Field or gym test","recognition":"matched","review":"reviewed"}
 {"metric":62,"age":"reading","behavior":"capacity","change":"prior_change","access":"Field or gym test","recognition":"matched","review":"reviewed"}
 {"metric":63,"age":"reading","behavior":"capacity","change":"prior_change","access":"Field or gym test","recognition":"matched","review":"reviewed"}
-{"metric":64,"age":"reading","behavior":"capacity","change":"prior_change","access":"Field or gym test","recognition":"matched","review":"reviewed"}
-{"metric":65,"age":"reading","behavior":"capacity","change":"prior_change","access":"Field or gym test","recognition":"matched","review":"reviewed"}
-{"metric":66,"age":"reading","behavior":"capacity","change":"exercise","access":"Walking summary","recognition":"matched","review":"reviewed"}
+{"metric":64,"age":"reading","behavior":"usual_test","change":"prior_change","access":"Field or gym test","recognition":"matched","review":"reviewed"}
+{"metric":65,"age":"reading","behavior":"gait_mechanics","change":"prior_change","access":"Field or gym test","recognition":"matched","review":"reviewed"}
+{"metric":66,"age":"reading","behavior":"gait_mechanics","change":"exercise","access":"Walking summary","recognition":"matched","review":"reviewed"}
 {"metric":67,"age":"reading","behavior":"prior_behavior"}
 {"metric":68,"age":"reading","behavior":"prior_behavior"}
 {"metric":69,"age":"reading","behavior":"prior_behavior"}
@@ -507,7 +507,7 @@
 {"metric":521,"age":"reading","behavior":"state","change":"vascular_size"}
 {"metric":522,"age":"reading","behavior":"state","change":"circulation","access":"Specialized hemodynamics"}
 {"metric":523,"age":"reading","behavior":"state","change":"prior_change","access":"Vitals","recognition":"matched","review":"reviewed"}
-{"metric":524,"age":"reading","behavior":"capacity","change":"exercise","access":"Stroke and cadence","recognition":"pace"}
+{"metric":524,"age":"reading","behavior":"pedalling"}
 {"metric":526,"age":"reading","behavior":"state","change":"prior_change","access":"Tape, scale and calipers","recognition":"matched","review":"reviewed"}
 {"metric":527,"age":"reading","behavior":"state","change":"prior_change","access":"Specialized hemodynamics"}
 {"metric":528,"age":"reading","behavior":"state","change":"prior_change","access":"Vitals","recognition":"matched","review":"reviewed"}
@@ -726,97 +726,97 @@
 {"metric":750,"age":"reading","behavior":"state","change":"circulation","access":"Clinical exercise assessment"}
 {"metric":751,"age":"reading","behavior":"state","change":"circulation","access":"Prescribed exercise stages"}
 {"metric":752,"age":"reading","behavior":"state","change":"circulation","access":"Clinical exercise assessment"}
-{"metric":753,"age":"reading","behavior":"intake"}
-{"metric":754,"age":"reading","behavior":"intake"}
-{"metric":755,"age":"reading","behavior":"intake"}
-{"metric":756,"age":"reading","behavior":"intake"}
-{"metric":757,"age":"reading","behavior":"intake"}
-{"metric":758,"age":"reading","behavior":"intake"}
-{"metric":759,"age":"reading","behavior":"intake"}
-{"metric":760,"age":"reading","behavior":"intake"}
+{"metric":753,"age":"reading","behavior":"diet_level","change":"diet_clearance","access":"Clinical collection protocol"}
+{"metric":754,"age":"reading","behavior":"diet_level","change":"diet_clearance","access":"Clinical collection protocol"}
+{"metric":755,"age":"reading","behavior":"diet_level","change":"diet_clearance","access":"Clinical collection protocol"}
+{"metric":756,"age":"reading","behavior":"diet_level","change":"diet_clearance","access":"Clinical collection protocol"}
+{"metric":757,"age":"reading","behavior":"diet_level","change":"diet_clearance","access":"Clinical collection protocol"}
+{"metric":758,"age":"reading","behavior":"diet_level","change":"diet_clearance","access":"Clinical collection protocol"}
+{"metric":759,"age":"reading","behavior":"diet_level","change":"diet_clearance","access":"Clinical collection protocol"}
+{"metric":760,"age":"reading","behavior":"diet_level","change":"diet_clearance","access":"Clinical collection protocol"}
 {"metric":761,"age":"reading","behavior":"state","change":"chemistry","access":"Special assay"}
-{"metric":762,"age":"reading","behavior":"intake"}
-{"metric":763,"age":"reading","behavior":"intake"}
+{"metric":762,"age":"reading","behavior":"diet_level","change":"diet_clearance","access":"Clinical collection protocol"}
+{"metric":763,"age":"reading","behavior":"diet_level","change":"diet_clearance","access":"Clinical collection protocol"}
 {"metric":764,"age":"reading","behavior":"state","change":"chemistry","access":"Special assay"}
-{"metric":765,"age":"reading","behavior":"intake"}
-{"metric":766,"age":"reading","behavior":"intake"}
-{"metric":767,"age":"reading","behavior":"intake"}
-{"metric":768,"age":"reading","behavior":"intake"}
-{"metric":769,"age":"reading","behavior":"intake"}
-{"metric":770,"age":"reading","behavior":"intake"}
-{"metric":771,"age":"reading","behavior":"drug"}
-{"metric":772,"age":"reading","behavior":"chemical"}
+{"metric":765,"age":"reading","behavior":"diet_level","change":"diet_clearance","access":"Clinical collection protocol"}
+{"metric":766,"age":"reading","behavior":"diet_level","change":"diet_clearance","access":"Clinical collection protocol"}
+{"metric":767,"age":"reading","behavior":"diet_level","change":"diet_clearance","access":"Clinical collection protocol"}
+{"metric":768,"age":"reading","behavior":"diet_level","change":"diet_clearance","access":"Clinical collection protocol"}
+{"metric":769,"age":"reading","behavior":"diet_level","change":"diet_clearance","access":"Clinical collection protocol"}
+{"metric":770,"age":"reading","behavior":"diet_level","change":"diet_clearance","access":"Clinical collection protocol"}
+{"metric":771,"age":"reading","behavior":"drug_level","change":"drug_clearance","access":"Medication or acute toxicology"}
+{"metric":772,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Adduct assays"}
 {"metric":773,"age":"reading","behavior":"state","change":"prior_change","access":"Clinical collection protocol"}
-{"metric":774,"age":"reading","behavior":"chemical"}
+{"metric":774,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Adduct assays"}
 {"metric":775,"age":"reading","behavior":"state","change":"prior_change","access":"Special assay"}
-{"metric":776,"age":"reading","behavior":"chemical"}
+{"metric":776,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Volatile analyte in blood"}
 {"metric":777,"age":"reading","behavior":"state","change":"prior_change","access":"Special assay"}
 {"metric":778,"age":"reading","behavior":"state","change":"hormones","access":"Special assay"}
 {"metric":779,"age":"reading","behavior":"state","change":"chemistry","access":"Calculated routine results","recognition":"matched","review":"reviewed"}
-{"metric":780,"age":"reading","behavior":"chemical"}
+{"metric":780,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Volatile analyte in blood"}
 {"metric":781,"age":"reading","behavior":"state","change":"chemistry","access":"Special assay"}
-{"metric":782,"age":"reading","behavior":"chemical"}
-{"metric":783,"age":"reading","behavior":"chemical"}
+{"metric":782,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Volatile analyte in blood"}
+{"metric":783,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Volatile analyte in blood"}
 {"metric":784,"age":"reading","behavior":"state","change":"chemistry","access":"Special assay"}
 {"metric":785,"age":"reading","behavior":"state","change":"chemistry","access":"Special assay"}
 {"metric":786,"age":"reading","behavior":"state","change":"hormones","access":"Special assay"}
-{"metric":787,"age":"reading","behavior":"drug"}
+{"metric":787,"age":"reading","behavior":"drug_level","change":"drug_clearance","access":"Medication or acute toxicology"}
 {"metric":788,"age":"reading","behavior":"state","change":"immune","access":"Special assay"}
-{"metric":789,"age":"reading","behavior":"chemical"}
+{"metric":789,"age":"reading","behavior":"element_in_body","change":"exposed_element","access":"Whole-blood cobalt and chromium","recognition":"cr_species"}
 {"metric":790,"age":"reading","behavior":"state","change":"chemistry","access":"Special assay"}
-{"metric":791,"age":"reading","behavior":"chemical"}
+{"metric":791,"age":"reading","behavior":"element_in_body","change":"exposed_element","access":"Whole-blood cobalt and chromium","recognition":"cobalt_reading"}
 {"metric":792,"age":"reading","behavior":"state","change":"prior_change","access":"Ordinary laboratory","recognition":"matched","review":"reviewed"}
 {"metric":793,"age":"reading","behavior":"state","change":"prior_change","access":"Special assay"}
-{"metric":794,"age":"reading","behavior":"chemical"}
-{"metric":795,"age":"reading","behavior":"chemical"}
-{"metric":796,"age":"reading","behavior":"drug"}
+{"metric":794,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Volatile analyte in blood"}
+{"metric":795,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Volatile analyte in blood"}
+{"metric":796,"age":"reading","behavior":"drug_level","change":"drug_clearance","access":"Medication or acute toxicology"}
 {"metric":797,"age":"reading","behavior":"state","change":"hormones","access":"Special assay"}
 {"metric":798,"age":"reading","behavior":"state","change":"hormones","access":"Special assay"}
-{"metric":799,"age":"reading","behavior":"intake"}
-{"metric":800,"age":"reading","behavior":"chemical"}
-{"metric":801,"age":"reading","behavior":"chemical"}
-{"metric":802,"age":"reading","behavior":"chemical"}
-{"metric":803,"age":"reading","behavior":"chemical"}
-{"metric":804,"age":"reading","behavior":"chemical"}
+{"metric":799,"age":"reading","behavior":"diet_level","change":"diet_clearance","access":"Medication or acute toxicology"}
+{"metric":800,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Adduct assays"}
+{"metric":801,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Specialized exposure chemistry"}
+{"metric":802,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Clinical collection protocol"}
+{"metric":803,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Clinical collection protocol"}
+{"metric":804,"age":"reading","behavior":"water_sample"}
 {"metric":805,"age":"reading","behavior":"state","change":"prior_change","access":"Specialized micronutrient assay"}
-{"metric":806,"age":"reading","behavior":"chemical"}
+{"metric":806,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Volatile analyte in blood"}
 {"metric":807,"age":"reading","behavior":"state","change":"immune","access":"Special assay"}
 {"metric":808,"age":"reading","behavior":"state","change":"immune","access":"Special assay"}
 {"metric":809,"age":"reading","behavior":"state","change":"immune","access":"Special assay"}
 {"metric":810,"age":"reading","behavior":"state","change":"chemistry","access":"Calculated routine results","recognition":"matched","review":"reviewed"}
-{"metric":811,"age":"reading","behavior":"chemical"}
-{"metric":812,"age":"reading","behavior":"chemical"}
-{"metric":813,"age":"reading","behavior":"chemical"}
+{"metric":811,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Adduct assays"}
+{"metric":812,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Volatile analyte in blood"}
+{"metric":813,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Volatile analyte in blood"}
 {"metric":814,"age":"reading","behavior":"state","change":"prior_change","access":"Specialized micronutrient assay"}
 {"metric":815,"age":"reading","behavior":"state","change":"prior_change","access":"Special assay"}
 {"metric":816,"age":"reading","behavior":"state","change":"prior_change","access":"Special assay"}
-{"metric":817,"age":"reading","behavior":"chemical"}
-{"metric":818,"age":"reading","behavior":"prior_behavior"}
-{"metric":819,"age":"reading","behavior":"prior_behavior"}
-{"metric":821,"age":"reading","behavior":"chemical"}
+{"metric":817,"age":"reading","behavior":"water_sample"}
+{"metric":818,"age":"reading","behavior":"nutrient_specimen","change":"nutrient","access":"Clinical collection protocol"}
+{"metric":819,"age":"reading","behavior":"nutrient_specimen","change":"nutrient","access":"Clinical collection protocol"}
+{"metric":821,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Volatile analyte in blood"}
 {"metric":822,"age":"reading","behavior":"state","change":"chemistry","access":"Special assay"}
 {"metric":823,"age":"reading","behavior":"state","change":"immune","access":"Special assay"}
 {"metric":824,"age":"reading","behavior":"state","change":"fluid","access":"Nonroutine fluid sample"}
-{"metric":825,"age":"reading","behavior":"chemical"}
-{"metric":826,"age":"reading","behavior":"chemical"}
-{"metric":827,"age":"reading","behavior":"chemical"}
-{"metric":828,"age":"reading","behavior":"chemical"}
-{"metric":829,"age":"reading","behavior":"chemical"}
-{"metric":830,"age":"reading","behavior":"chemical"}
+{"metric":825,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Volatile analyte in blood"}
+{"metric":826,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Clinical collection protocol"}
+{"metric":827,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Clinical collection protocol"}
+{"metric":828,"age":"reading","behavior":"water_sample"}
+{"metric":829,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Volatile analyte in blood"}
+{"metric":830,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Volatile analyte in blood"}
 {"metric":831,"age":"reading","behavior":"state","change":"chemistry","access":"Special assay"}
 {"metric":832,"age":"reading","behavior":"state","change":"kidney","access":"Special collection series"}
 {"metric":833,"age":"reading","behavior":"state","change":"kidney","access":"Special collection series"}
-{"metric":834,"age":"reading","behavior":"chemical"}
-{"metric":835,"age":"reading","behavior":"chemical"}
-{"metric":836,"age":"reading","behavior":"chemical"}
-{"metric":837,"age":"reading","behavior":"chemical"}
-{"metric":838,"age":"reading","behavior":"drug"}
-{"metric":839,"age":"reading","behavior":"drug"}
+{"metric":834,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Volatile analyte in blood"}
+{"metric":835,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Clinical collection protocol"}
+{"metric":836,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Clinical collection protocol"}
+{"metric":837,"age":"reading","behavior":"water_sample"}
+{"metric":838,"age":"reading","behavior":"drug_level","change":"drug_clearance","access":"Medication or acute toxicology"}
+{"metric":839,"age":"reading","behavior":"drug_level","change":"drug_clearance","access":"Medication or acute toxicology"}
 {"metric":840,"age":"reading","behavior":"state","change":"kidney","access":"Special collection series"}
 {"metric":841,"age":"reading","behavior":"state","change":"kidney","access":"Special collection series"}
-{"metric":842,"age":"reading","behavior":"chemical"}
+{"metric":842,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Volatile analyte in blood"}
 {"metric":843,"age":"reading","behavior":"state","change":"immune","access":"Ordinary laboratory","recognition":"rheumatoid"}
-{"metric":844,"age":"reading","behavior":"drug"}
+{"metric":844,"age":"reading","behavior":"drug_level","change":"drug_clearance","access":"Medication or acute toxicology"}
 {"metric":845,"age":"reading","behavior":"state","change":"prior_change","access":"Special assay"}
 {"metric":846,"age":"reading","behavior":"state","change":"nutrient","access":"Specialized micronutrient assay"}
 {"metric":847,"age":"reading","behavior":"state","change":"prior_change","access":"C-peptide","recognition":"matched","review":"reviewed"}
@@ -824,10 +824,10 @@
 {"metric":849,"age":"reading","behavior":"state","change":"nutrient","access":"Specialized micronutrient assay"}
 {"metric":850,"age":"reading","behavior":"state","change":"prior_change","access":"Ordinary laboratory","recognition":"matched","review":"reviewed"}
 {"metric":851,"age":"reading","behavior":"state","change":"nutrient","access":"Specialized micronutrient assay"}
-{"metric":852,"age":"reading","behavior":"drug"}
-{"metric":853,"age":"reading","behavior":"chemical"}
-{"metric":854,"age":"reading","behavior":"chemical"}
-{"metric":855,"age":"reading","behavior":"drug"}
+{"metric":852,"age":"reading","behavior":"drug_level","change":"drug_clearance","access":"Medication or acute toxicology"}
+{"metric":853,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Clinical collection protocol"}
+{"metric":854,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Clinical collection protocol"}
+{"metric":855,"age":"reading","behavior":"drug_level","change":"drug_clearance","access":"Medication or acute toxicology"}
 {"metric":856,"age":"reading","behavior":"state","change":"fluid","access":"Nonroutine fluid sample"}
 {"metric":857,"age":"reading","behavior":"state","change":"fluid","access":"Nonroutine fluid sample"}
 {"metric":858,"age":"reading","behavior":"state","change":"fluid","access":"Nonroutine fluid sample"}
@@ -837,7 +837,7 @@
 {"metric":862,"age":"reading","behavior":"state","change":"chemistry","access":"Calculated routine results","recognition":"matched","review":"reviewed"}
 {"metric":863,"age":"reading","behavior":"state","change":"hormones","access":"Special assay"}
 {"metric":864,"age":"reading","behavior":"state","change":"prior_change","access":"Ordinary laboratory","recognition":"matched","review":"reviewed"}
-{"metric":865,"age":"reading","behavior":"drug"}
+{"metric":865,"age":"reading","behavior":"drug_level","change":"drug_clearance","access":"Medication or acute toxicology"}
 {"metric":866,"age":"reading","behavior":"capacity","change":"prior_change","access":"Timed or counted performance","recognition":"matched","review":"reviewed"}
 {"metric":867,"age":"reading","behavior":"capacity","change":"learning","access":"Named cognitive assessment"}
 {"metric":868,"age":"reading","behavior":"capacity","change":"learning","access":"Named cognitive assessment"}
@@ -883,7 +883,7 @@
 {"metric":912,"age":"reading","behavior":"state","change":"exercise","access":"Clinical exercise assessment"}
 {"metric":913,"age":"reading","behavior":"capacity","change":"exercise","access":"Clinical exercise assessment"}
 {"metric":914,"age":"reading","behavior":"capacity","change":"exercise","access":"Specialized cycling power"}
-{"metric":915,"age":"reading","behavior":"state","change":"prior_change","access":"Walking summary","recognition":"matched","review":"reviewed"}
+{"metric":915,"age":"reading","behavior":"gait_mechanics","change":"prior_change","access":"Walking summary","recognition":"matched","review":"reviewed"}
 {"metric":916,"age":"reading","behavior":"state","change":"prior_change","access":"Field or gym test","recognition":"matched","review":"reviewed"}
 {"metric":917,"age":"reading","behavior":"state","change":"prior_change","access":"Timed or counted performance","recognition":"matched","review":"reviewed"}
 {"metric":918,"age":"reading","behavior":"state","change":"prior_change","access":"Field or gym test","recognition":"matched","review":"reviewed"}
@@ -910,8 +910,8 @@
 {"metric":939,"age":"reading","behavior":"state","change":"exercise","access":"Sweat rate","recognition":"sweating"}
 {"metric":940,"age":"reading","behavior":"state","change":"exercise","access":"Sweat sodium"}
 {"metric":941,"age":"reading","behavior":"state","change":"exercise","access":"Imaging or scan"}
-{"metric":942,"age":"reading","behavior":"capacity","change":"exercise","access":"Field or gym test","recognition":"matched","review":"reviewed"}
-{"metric":943,"age":"reading","behavior":"capacity","change":"exercise","access":"Field or gym test","recognition":"matched","review":"reviewed"}
+{"metric":942,"age":"reading","behavior":"usual_test","change":"exercise","access":"Field or gym test","recognition":"matched","review":"reviewed"}
+{"metric":943,"age":"reading","behavior":"usual_test","change":"exercise","access":"Field or gym test","recognition":"matched","review":"reviewed"}
 {"metric":944,"age":"reading","behavior":"capacity","change":"exercise","access":"Clinical exercise assessment"}
 {"metric":945,"age":"prior_age"}
 {"metric":946,"age":"reading","behavior":"state","change":"prior_change","access":"Supervised gas or tracer test"}
@@ -982,8 +982,8 @@
 {"metric":1011,"age":"reading","behavior":"state","change":"haem_variant"}
 {"metric":1012,"age":"reading","behavior":"state","change":"haem_variant"}
 {"metric":1013,"age":"reading","behavior":"state","change":"haematology","access":"Special assay"}
-{"metric":1014,"age":"reading","behavior":"drug"}
-{"metric":1015,"age":"reading","behavior":"drug"}
+{"metric":1014,"age":"reading","behavior":"drug_level","change":"drug_clearance","access":"Medication or acute toxicology"}
+{"metric":1015,"age":"reading","behavior":"drug_level","change":"drug_clearance","access":"Medication or acute toxicology"}
 {"metric":1016,"age":"reading","behavior":"state","change":"haematology","access":"Additional differential"}
 {"metric":1017,"age":"reading","behavior":"state","change":"haematology","access":"Additional differential"}
 {"metric":1018,"age":"reading","behavior":"state","change":"haematology","access":"Quantitative sample result"}
@@ -1360,11 +1360,11 @@
 {"metric":1416,"age":"reading","behavior":"state","change":"nutrient","access":"Specialized micronutrient assay"}
 {"metric":1417,"age":"reading","behavior":"state","change":"nutrient","access":"Specialized micronutrient assay"}
 {"metric":1418,"age":"reading","behavior":"state","change":"nutrient","access":"Clinical collection protocol"}
-{"metric":1419,"age":"reading","behavior":"prior_behavior"}
-{"metric":1420,"age":"reading","behavior":"prior_behavior"}
-{"metric":1421,"age":"reading","behavior":"prior_behavior"}
-{"metric":1422,"age":"reading","behavior":"prior_behavior"}
-{"metric":1423,"age":"reading","behavior":"prior_behavior"}
+{"metric":1419,"age":"reading","behavior":"electrolyte_loss","change":"kidney","access":"Routine urine test","recognition":"matched","review":"reviewed"}
+{"metric":1420,"age":"reading","behavior":"electrolyte_loss","change":"kidney","access":"Clinical collection protocol"}
+{"metric":1421,"age":"reading","behavior":"electrolyte_loss","change":"kidney","access":"Clinical collection protocol"}
+{"metric":1422,"age":"reading","behavior":"electrolyte_loss","change":"kidney","access":"Separate AM and PM urine collections"}
+{"metric":1423,"age":"reading","behavior":"electrolyte_loss","change":"kidney","access":"Separate AM and PM urine collections"}
 {"metric":1424,"age":"reading","behavior":"state","change":"nutrient","access":"Ordinary laboratory","recognition":"prealbumin"}
 {"metric":1425,"age":"reading","behavior":"state","change":"prior_change","access":"Specialized micronutrient assay"}
 {"metric":1426,"age":"reading","behavior":"state","change":"prior_change","access":"Specialized micronutrient assay"}
@@ -1377,11 +1377,11 @@
 {"metric":1433,"age":"reading","behavior":"state","change":"prior_change","access":"Blood gas analysis"}
 {"metric":1434,"age":"reading","behavior":"state","change":"prior_change","access":"Specialized micronutrient assay"}
 {"metric":1435,"age":"reading","behavior":"state","change":"prior_change","access":"Specialized micronutrient assay"}
-{"metric":1436,"age":"reading","behavior":"prior_behavior"}
-{"metric":1437,"age":"reading","behavior":"prior_behavior"}
-{"metric":1438,"age":"reading","behavior":"prior_behavior"}
-{"metric":1439,"age":"reading","behavior":"prior_behavior"}
-{"metric":1440,"age":"reading","behavior":"prior_behavior"}
+{"metric":1436,"age":"reading","behavior":"electrolyte_loss","change":"kidney","access":"Routine urine test","recognition":"matched","review":"reviewed"}
+{"metric":1437,"age":"reading","behavior":"electrolyte_loss","change":"kidney","access":"Clinical collection protocol"}
+{"metric":1438,"age":"reading","behavior":"electrolyte_loss","change":"kidney","access":"Clinical collection protocol"}
+{"metric":1439,"age":"reading","behavior":"electrolyte_loss","change":"kidney","access":"Separate AM and PM urine collections"}
+{"metric":1440,"age":"reading","behavior":"electrolyte_loss","change":"kidney","access":"Separate AM and PM urine collections"}
 {"metric":1442,"age":"reading","behavior":"state","change":"nutrient","access":"Specialized micronutrient assay"}
 {"metric":1443,"age":"reading","behavior":"state","change":"nutrient","access":"Specialized micronutrient assay"}
 {"metric":1444,"age":"reading","behavior":"state","change":"nutrient","access":"Specialized micronutrient assay"}
@@ -1397,131 +1397,130 @@
 {"metric":1454,"age":"reading","behavior":"state","change":"prior_change","access":"Ordinary laboratory","recognition":"matched","review":"reviewed"}
 {"metric":1455,"age":"reading","behavior":"state","change":"nutrient","access":"Specialized micronutrient assay"}
 {"metric":1456,"age":"reading","behavior":"state","change":"nutrient","access":"Special collection series"}
-{"metric":1457,"age":"reading","behavior":"prior_behavior"}
-{"metric":1458,"age":"reading","behavior":"prior_behavior"}
-{"metric":1459,"age":"reading","behavior":"prior_behavior"}
+{"metric":1457,"age":"reading","behavior":"electrolyte_loss","change":"kidney","access":"Routine urine test","recognition":"matched","review":"reviewed"}
+{"metric":1458,"age":"reading","behavior":"electrolyte_loss","change":"kidney","access":"Routine urine test","recognition":"matched","review":"reviewed"}
 {"metric":1460,"age":"reading","behavior":"state","change":"nutrient","access":"Specialized micronutrient assay"}
 {"metric":1461,"age":"reading","behavior":"state","change":"prior_change","access":"Specialized micronutrient assay"}
 {"metric":1462,"age":"reading","behavior":"state","change":"prior_change","access":"Imaging or scan"}
-{"metric":1464,"age":"reading","behavior":"intake"}
-{"metric":1465,"age":"reading","behavior":"intake"}
-{"metric":1466,"age":"reading","behavior":"intake"}
-{"metric":1467,"age":"reading","behavior":"intake"}
-{"metric":1468,"age":"reading","behavior":"intake"}
-{"metric":1469,"age":"reading","behavior":"intake"}
-{"metric":1470,"age":"reading","behavior":"intake"}
-{"metric":1471,"age":"reading","behavior":"intake"}
-{"metric":1472,"age":"reading","behavior":"chemical"}
-{"metric":1473,"age":"reading","behavior":"intake"}
-{"metric":1474,"age":"reading","behavior":"intake"}
-{"metric":1475,"age":"reading","behavior":"intake"}
-{"metric":1476,"age":"reading","behavior":"intake"}
-{"metric":1477,"age":"reading","behavior":"intake"}
-{"metric":1478,"age":"reading","behavior":"intake"}
-{"metric":1479,"age":"reading","behavior":"intake"}
-{"metric":1480,"age":"reading","behavior":"intake"}
-{"metric":1481,"age":"reading","behavior":"chemical"}
-{"metric":1482,"age":"reading","behavior":"chemical"}
-{"metric":1483,"age":"reading","behavior":"chemical"}
-{"metric":1484,"age":"reading","behavior":"chemical"}
+{"metric":1464,"age":"reading","behavior":"diet_level","change":"diet_clearance","access":"Urinary caffeine metabolites"}
+{"metric":1465,"age":"reading","behavior":"diet_level","change":"diet_clearance","access":"Clinical collection protocol"}
+{"metric":1466,"age":"reading","behavior":"diet_level","change":"diet_clearance","access":"Clinical collection protocol"}
+{"metric":1467,"age":"reading","behavior":"diet_level","change":"diet_clearance","access":"Urinary caffeine metabolites"}
+{"metric":1468,"age":"reading","behavior":"diet_level","change":"diet_clearance","access":"Urinary caffeine metabolites"}
+{"metric":1469,"age":"reading","behavior":"diet_level","change":"diet_clearance","access":"Clinical collection protocol"}
+{"metric":1470,"age":"reading","behavior":"diet_level","change":"diet_clearance","access":"Clinical collection protocol"}
+{"metric":1471,"age":"reading","behavior":"diet_level","change":"diet_clearance","access":"Urinary caffeine metabolites"}
+{"metric":1472,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Amines and nitrosamines"}
+{"metric":1473,"age":"reading","behavior":"diet_level","change":"diet_clearance","access":"Urinary caffeine metabolites"}
+{"metric":1474,"age":"reading","behavior":"diet_level","change":"diet_clearance","access":"Clinical collection protocol"}
+{"metric":1475,"age":"reading","behavior":"diet_level","change":"diet_clearance","access":"Clinical collection protocol"}
+{"metric":1476,"age":"reading","behavior":"diet_level","change":"diet_clearance","access":"Urinary caffeine metabolites"}
+{"metric":1477,"age":"reading","behavior":"diet_level","change":"diet_clearance","access":"Urinary caffeine metabolites"}
+{"metric":1478,"age":"reading","behavior":"diet_level","change":"diet_clearance","access":"Clinical collection protocol"}
+{"metric":1479,"age":"reading","behavior":"diet_level","change":"diet_clearance","access":"Clinical collection protocol"}
+{"metric":1480,"age":"reading","behavior":"diet_level","change":"diet_clearance","access":"Urinary caffeine metabolites"}
+{"metric":1481,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Amines and nitrosamines"}
+{"metric":1482,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Phenols and preservatives"}
+{"metric":1483,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Phenols and preservatives"}
+{"metric":1484,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Amines and nitrosamines"}
 {"metric":1485,"age":"reading","behavior":"state","change":"prior_change","access":"Clinical collection protocol"}
 {"metric":1486,"age":"reading","behavior":"state","change":"kidney","access":"Clinical collection protocol"}
 {"metric":1487,"age":"reading","behavior":"state","change":"kidney","access":"Clinical collection protocol"}
-{"metric":1488,"age":"reading","behavior":"prior_behavior"}
+{"metric":1488,"age":"reading","behavior":"electrolyte_loss","change":"kidney","access":"Clinical collection protocol"}
 {"metric":1489,"age":"reading","behavior":"state","change":"kidney","access":"Clinical collection protocol"}
 {"metric":1490,"age":"reading","behavior":"state","change":"kidney","access":"Clinical collection protocol"}
-{"metric":1491,"age":"reading","behavior":"intake"}
-{"metric":1492,"age":"reading","behavior":"intake"}
-{"metric":1493,"age":"reading","behavior":"intake"}
-{"metric":1494,"age":"reading","behavior":"intake"}
-{"metric":1495,"age":"reading","behavior":"chemical"}
-{"metric":1496,"age":"reading","behavior":"intake"}
-{"metric":1497,"age":"reading","behavior":"intake"}
-{"metric":1498,"age":"reading","behavior":"intake"}
-{"metric":1499,"age":"reading","behavior":"intake"}
-{"metric":1500,"age":"reading","behavior":"chemical"}
-{"metric":1501,"age":"reading","behavior":"intake"}
-{"metric":1502,"age":"reading","behavior":"chemical"}
-{"metric":1503,"age":"reading","behavior":"intake"}
-{"metric":1504,"age":"reading","behavior":"intake"}
-{"metric":1505,"age":"reading","behavior":"intake"}
-{"metric":1506,"age":"reading","behavior":"intake"}
-{"metric":1507,"age":"reading","behavior":"chemical"}
-{"metric":1508,"age":"reading","behavior":"chemical"}
-{"metric":1509,"age":"reading","behavior":"chemical"}
+{"metric":1491,"age":"reading","behavior":"diet_level","change":"diet_clearance","access":"Urinary caffeine metabolites"}
+{"metric":1492,"age":"reading","behavior":"diet_level","change":"diet_clearance","access":"Clinical collection protocol"}
+{"metric":1493,"age":"reading","behavior":"diet_level","change":"diet_clearance","access":"Clinical collection protocol"}
+{"metric":1494,"age":"reading","behavior":"diet_level","change":"diet_clearance","access":"Urinary caffeine metabolites"}
+{"metric":1495,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Pesticides and repellents"}
+{"metric":1496,"age":"reading","behavior":"diet_level","change":"diet_clearance","access":"Urinary caffeine metabolites"}
+{"metric":1497,"age":"reading","behavior":"diet_level","change":"diet_clearance","access":"Clinical collection protocol"}
+{"metric":1498,"age":"reading","behavior":"diet_level","change":"diet_clearance","access":"Clinical collection protocol"}
+{"metric":1499,"age":"reading","behavior":"diet_level","change":"diet_clearance","access":"Urinary caffeine metabolites"}
+{"metric":1500,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Amines and nitrosamines"}
+{"metric":1501,"age":"reading","behavior":"diet_level","change":"diet_clearance","access":"Urinary caffeine metabolites"}
+{"metric":1502,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Pesticides and repellents"}
+{"metric":1503,"age":"reading","behavior":"diet_level","change":"diet_clearance","access":"Urinary caffeine metabolites"}
+{"metric":1504,"age":"reading","behavior":"diet_level","change":"diet_clearance","access":"Clinical collection protocol"}
+{"metric":1505,"age":"reading","behavior":"diet_level","change":"diet_clearance","access":"Clinical collection protocol"}
+{"metric":1506,"age":"reading","behavior":"diet_level","change":"diet_clearance","access":"Urinary caffeine metabolites"}
+{"metric":1507,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Pesticides and repellents"}
+{"metric":1508,"age":"reading","behavior":"element_in_body","change":"exposed_element","access":"Specialized elemental assay"}
+{"metric":1509,"age":"reading","behavior":"element_in_body","change":"exposed_element","access":"Barium in urine","recognition":"barium_specimen"}
 {"metric":1510,"age":"reading","behavior":"state","change":"kidney","access":"Clinical collection protocol"}
 {"metric":1511,"age":"reading","behavior":"state","change":"kidney","access":"Clinical collection protocol"}
-{"metric":1512,"age":"reading","behavior":"prior_behavior"}
-{"metric":1513,"age":"reading","behavior":"chemical"}
-{"metric":1514,"age":"reading","behavior":"chemical"}
-{"metric":1515,"age":"reading","behavior":"chemical"}
-{"metric":1516,"age":"reading","behavior":"chemical"}
-{"metric":1517,"age":"reading","behavior":"prior_behavior"}
+{"metric":1512,"age":"reading","behavior":"element_in_body","change":"lead_source","access":"Whole-blood lead","recognition":"matched","review":"reviewed"}
+{"metric":1513,"age":"reading","behavior":"element_in_body","change":"exposed_element","access":"Specialized elemental assay"}
+{"metric":1514,"age":"reading","behavior":"element_in_body","change":"exposed_element","access":"Specialized elemental assay"}
+{"metric":1515,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Pesticides and repellents"}
+{"metric":1516,"age":"reading","behavior":"element_in_body","change":"exposed_element","access":"Specialized elemental assay"}
+{"metric":1517,"age":"reading","behavior":"nicotine_specimen","change":"nicotine_clearance","access":"Quantitative serum cotinine","recognition":"matched","review":"reviewed"}
 {"metric":1518,"age":"reading","behavior":"state","change":"fluid","access":"Nonroutine fluid sample"}
 {"metric":1519,"age":"reading","behavior":"state","change":"fluid","access":"Nonroutine fluid sample"}
 {"metric":1520,"age":"reading","behavior":"state","change":"kidney","access":"Special collection series"}
 {"metric":1521,"age":"reading","behavior":"state","change":"kidney","access":"Special collection series"}
 {"metric":1522,"age":"reading","behavior":"state","change":"kidney","access":"Special collection series"}
 {"metric":1523,"age":"reading","behavior":"state","change":"kidney","access":"Special collection series"}
-{"metric":1524,"age":"reading","behavior":"chemical"}
-{"metric":1525,"age":"reading","behavior":"chemical"}
-{"metric":1526,"age":"reading","behavior":"chemical"}
-{"metric":1527,"age":"reading","behavior":"chemical"}
-{"metric":1528,"age":"reading","behavior":"chemical"}
-{"metric":1529,"age":"reading","behavior":"prior_behavior"}
-{"metric":1530,"age":"reading","behavior":"chemical"}
-{"metric":1531,"age":"reading","behavior":"chemical"}
-{"metric":1532,"age":"reading","behavior":"chemical"}
-{"metric":1533,"age":"reading","behavior":"chemical"}
-{"metric":1534,"age":"reading","behavior":"prior_behavior"}
+{"metric":1524,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Pesticides and repellents"}
+{"metric":1525,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Pesticides and repellents"}
+{"metric":1526,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Pesticides and repellents"}
+{"metric":1527,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Pesticides and repellents"}
+{"metric":1528,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Pesticides and repellents"}
+{"metric":1529,"age":"reading","behavior":"carbon_monoxide","change":"gas_clearance","access":"Exhaled carbon monoxide","recognition":"matched","review":"reviewed"}
+{"metric":1530,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Fluoride in urine","recognition":"matched","review":"reviewed"}
+{"metric":1531,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Pesticides and repellents"}
+{"metric":1532,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Pesticides and repellents"}
+{"metric":1533,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Pesticides and repellents"}
+{"metric":1534,"age":"reading","behavior":"nutrient_specimen","change":"nutrient","access":"Urine iodine concentration","recognition":"matched","review":"reviewed"}
 {"metric":1535,"age":"reading","behavior":"state","change":"renal_size"}
 {"metric":1536,"age":"reading","behavior":"state","change":"renal_size"}
 {"metric":1537,"age":"reading","behavior":"state","change":"renal_size"}
 {"metric":1538,"age":"reading","behavior":"state","change":"nutrient","access":"Specialized micronutrient assay"}
-{"metric":1539,"age":"reading","behavior":"prior_behavior"}
-{"metric":1540,"age":"reading","behavior":"chemical"}
-{"metric":1541,"age":"reading","behavior":"chemical"}
+{"metric":1539,"age":"reading","behavior":"element_in_body","change":"lead_source","access":"Urine metals panel","recognition":"matched","review":"reviewed"}
+{"metric":1540,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Pesticides and repellents"}
+{"metric":1541,"age":"reading","behavior":"element_in_body","change":"exposed_element","access":"Specialized elemental assay"}
 {"metric":1542,"age":"reading","behavior":"state","change":"kidney","access":"Clinical collection protocol"}
-{"metric":1543,"age":"reading","behavior":"chemical"}
-{"metric":1544,"age":"reading","behavior":"chemical"}
-{"metric":1545,"age":"reading","behavior":"chemical"}
-{"metric":1546,"age":"reading","behavior":"chemical"}
-{"metric":1547,"age":"reading","behavior":"chemical"}
-{"metric":1548,"age":"reading","behavior":"chemical"}
-{"metric":1549,"age":"reading","behavior":"chemical"}
-{"metric":1550,"age":"reading","behavior":"chemical"}
-{"metric":1551,"age":"reading","behavior":"chemical"}
-{"metric":1552,"age":"reading","behavior":"chemical"}
+{"metric":1543,"age":"reading","behavior":"element_in_body","change":"exposed_element","access":"Specialized elemental assay"}
+{"metric":1544,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Pesticides and repellents"}
+{"metric":1545,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Pesticides and repellents"}
+{"metric":1546,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Amines and nitrosamines"}
+{"metric":1547,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Amines and nitrosamines"}
+{"metric":1548,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Amines and nitrosamines"}
+{"metric":1549,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Amines and nitrosamines"}
+{"metric":1550,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Amines and nitrosamines"}
+{"metric":1551,"age":"reading","behavior":"element_in_body","change":"exposed_element","access":"Nickel in urine","recognition":"nickel_specimen"}
+{"metric":1552,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Specialized exposure chemistry"}
 {"metric":1553,"age":"reading","behavior":"state","change":"kidney","access":"Special collection series"}
 {"metric":1554,"age":"reading","behavior":"state","change":"kidney","access":"Special collection series"}
-{"metric":1555,"age":"reading","behavior":"chemical"}
-{"metric":1556,"age":"reading","behavior":"chemical"}
+{"metric":1555,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Amines and nitrosamines"}
+{"metric":1556,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Specialized exposure chemistry"}
 {"metric":1557,"age":"reading","behavior":"state","change":"kidney","access":"Special collection series"}
 {"metric":1558,"age":"reading","behavior":"state","change":"kidney","access":"Special collection series"}
-{"metric":1559,"age":"reading","behavior":"chemical"}
+{"metric":1559,"age":"reading","behavior":"element_in_body","change":"exposed_element","access":"Specialized elemental assay"}
 {"metric":1560,"age":"reading","behavior":"state","change":"prior_change","access":"Imaging or scan"}
 {"metric":1561,"age":"reading","behavior":"state","change":"prior_change","access":"Routine urine test","recognition":"matched","review":"reviewed"}
-{"metric":1562,"age":"reading","behavior":"chemical"}
-{"metric":1563,"age":"reading","behavior":"chemical"}
-{"metric":1564,"age":"reading","behavior":"chemical"}
-{"metric":1565,"age":"reading","behavior":"chemical"}
+{"metric":1562,"age":"reading","behavior":"element_in_body","change":"exposed_element","access":"Specialized elemental assay"}
+{"metric":1563,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Pesticides and repellents"}
+{"metric":1564,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Pesticides and repellents"}
+{"metric":1565,"age":"reading","behavior":"element_in_body","change":"exposed_element","access":"Thallium in urine","recognition":"thallium_specimen"}
 {"metric":1566,"age":"reading","behavior":"state","change":"kidney","access":"Special collection series"}
 {"metric":1567,"age":"reading","behavior":"state","change":"kidney","access":"Special collection series"}
-{"metric":1568,"age":"reading","behavior":"chemical"}
-{"metric":1569,"age":"reading","behavior":"chemical"}
-{"metric":1570,"age":"reading","behavior":"chemical"}
+{"metric":1568,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Pesticides and repellents"}
+{"metric":1569,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Specialized exposure chemistry"}
+{"metric":1570,"age":"reading","behavior":"element_in_body","change":"exposed_element","access":"Specialized elemental assay"}
 {"metric":1571,"age":"reading","behavior":"state","change":"kidney","access":"Routine urine test","recognition":"matched","review":"reviewed"}
-{"metric":1572,"age":"reading","behavior":"chemical"}
-{"metric":1573,"age":"reading","behavior":"chemical"}
+{"metric":1572,"age":"reading","behavior":"element_in_body","change":"exposed_element","access":"Specialized elemental assay"}
+{"metric":1573,"age":"reading","behavior":"element_in_body","change":"exposed_element","access":"Specialized elemental assay"}
 {"metric":1574,"age":"reading","behavior":"state","change":"kidney","access":"Special collection series"}
 {"metric":1575,"age":"reading","behavior":"state","change":"kidney","access":"Special collection series"}
 {"metric":1576,"age":"reading","behavior":"state","change":"kidney","access":"Special collection series"}
 {"metric":1577,"age":"reading","behavior":"state","change":"kidney","access":"Special collection series"}
 {"metric":1578,"age":"reading","behavior":"state","change":"kidney","access":"Routine urine test","recognition":"urine"}
 {"metric":1579,"age":"reading","behavior":"state","change":"kidney","access":"Routine urine test","recognition":"urine"}
-{"metric":1580,"age":"reading","behavior":"chemical"}
-{"metric":1581,"age":"reading","behavior":"chemical"}
-{"metric":1582,"age":"reading","behavior":"chemical"}
+{"metric":1580,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Phenols and preservatives"}
+{"metric":1581,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Phenols and preservatives"}
+{"metric":1582,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Phenols and preservatives"}
 {"metric":1583,"age":"reading","behavior":"state","change":"kidney","access":"Special collection series"}
 {"metric":1584,"age":"reading","behavior":"state","change":"kidney","access":"Special collection series"}
 {"metric":1585,"age":"reading","behavior":"state","change":"kidney","access":"Special collection series"}
@@ -1551,7 +1550,7 @@
 {"metric":1609,"age":"reading","behavior":"state","change":"breathing","access":"Drug challenge"}
 {"metric":1610,"age":"reading","behavior":"state","change":"breathing","access":"Blood gas analysis"}
 {"metric":1611,"age":"reading","behavior":"state","change":"breathing","access":"Blood gas analysis"}
-{"metric":1612,"age":"reading","behavior":"prior_behavior"}
+{"metric":1612,"age":"reading","behavior":"carbon_monoxide","change":"gas_clearance","access":"Blood gas analysis"}
 {"metric":1613,"age":"reading","behavior":"state","change":"breathing","access":"Specialized respiratory protocol"}
 {"metric":1614,"age":"reading","behavior":"state","change":"breathing","access":"Individual spirometry trials"}
 {"metric":1615,"age":"reading","behavior":"state","change":"breathing","access":"Reported spirometry","recognition":"matched","review":"reviewed"}
@@ -1811,464 +1810,464 @@
 {"metric":1874,"age":"reading","behavior":"state","change":"skin","access":"Instrumented skin or hair test"}
 {"metric":1875,"age":"reading","behavior":"rhythm","change":"prior_change","access":"Laboratory sleep staging"}
 {"metric":1876,"age":"reading","behavior":"prior_behavior"}
-{"metric":1877,"age":"reading","behavior":"environment"}
+{"metric":1877,"age":"reading","behavior":"incident"}
 {"metric":1878,"age":"reading","behavior":"rhythm","change":"sleep","access":"Special assay"}
 {"metric":1879,"age":"reading","behavior":"rhythm","change":"prior_change","access":"Synchronized oxygen and sleep"}
 {"metric":1880,"age":"reading","behavior":"rhythm","change":"prior_change","access":"Laboratory sleep staging"}
 {"metric":1881,"age":"reading","behavior":"prior_behavior"}
-{"metric":1882,"age":"reading","behavior":"biomonitoring"}
-{"metric":1884,"age":"reading","behavior":"biomonitoring"}
-{"metric":1885,"age":"reading","behavior":"biomonitoring"}
-{"metric":1886,"age":"reading","behavior":"biomonitoring"}
-{"metric":1887,"age":"reading","behavior":"biomonitoring"}
-{"metric":1888,"age":"reading","behavior":"biomonitoring"}
-{"metric":1890,"age":"reading","behavior":"biomonitoring"}
-{"metric":1892,"age":"reading","behavior":"biomonitoring"}
-{"metric":1894,"age":"reading","behavior":"biomonitoring"}
-{"metric":1896,"age":"reading","behavior":"biomonitoring"}
-{"metric":1898,"age":"reading","behavior":"biomonitoring"}
-{"metric":1900,"age":"reading","behavior":"biomonitoring"}
-{"metric":1902,"age":"reading","behavior":"biomonitoring"}
-{"metric":1906,"age":"reading","behavior":"biomonitoring"}
-{"metric":1907,"age":"reading","behavior":"biomonitoring"}
-{"metric":1908,"age":"reading","behavior":"biomonitoring"}
-{"metric":1910,"age":"reading","behavior":"biomonitoring"}
-{"metric":1912,"age":"reading","behavior":"biomonitoring"}
-{"metric":1914,"age":"reading","behavior":"biomonitoring"}
-{"metric":1916,"age":"reading","behavior":"biomonitoring"}
-{"metric":1918,"age":"reading","behavior":"biomonitoring"}
-{"metric":1920,"age":"reading","behavior":"biomonitoring"}
-{"metric":1922,"age":"reading","behavior":"biomonitoring"}
-{"metric":1924,"age":"reading","behavior":"biomonitoring"}
-{"metric":1926,"age":"reading","behavior":"biomonitoring"}
-{"metric":1928,"age":"reading","behavior":"biomonitoring"}
-{"metric":1930,"age":"reading","behavior":"biomonitoring"}
-{"metric":1932,"age":"reading","behavior":"biomonitoring"}
-{"metric":1933,"age":"reading","behavior":"biomonitoring"}
-{"metric":1934,"age":"reading","behavior":"biomonitoring"}
-{"metric":1935,"age":"reading","behavior":"biomonitoring"}
-{"metric":1936,"age":"reading","behavior":"biomonitoring"}
-{"metric":1937,"age":"reading","behavior":"biomonitoring"}
-{"metric":1938,"age":"reading","behavior":"biomonitoring"}
-{"metric":1953,"age":"reading","behavior":"biomonitoring"}
-{"metric":1955,"age":"reading","behavior":"biomonitoring"}
-{"metric":1961,"age":"reading","behavior":"biomonitoring"}
-{"metric":1962,"age":"reading","behavior":"biomonitoring"}
-{"metric":1969,"age":"reading","behavior":"biomonitoring"}
-{"metric":1970,"age":"reading","behavior":"biomonitoring"}
-{"metric":1971,"age":"reading","behavior":"biomonitoring"}
-{"metric":1972,"age":"reading","behavior":"biomonitoring"}
-{"metric":1978,"age":"reading","behavior":"biomonitoring"}
-{"metric":1979,"age":"reading","behavior":"biomonitoring"}
-{"metric":1982,"age":"reading","behavior":"biomonitoring"}
-{"metric":1983,"age":"reading","behavior":"biomonitoring"}
-{"metric":1989,"age":"reading","behavior":"biomonitoring"}
-{"metric":1990,"age":"reading","behavior":"biomonitoring"}
-{"metric":1992,"age":"reading","behavior":"biomonitoring"}
-{"metric":1993,"age":"reading","behavior":"biomonitoring"}
-{"metric":1995,"age":"reading","behavior":"biomonitoring"}
-{"metric":1996,"age":"reading","behavior":"biomonitoring"}
-{"metric":2006,"age":"reading","behavior":"biomonitoring"}
-{"metric":2007,"age":"reading","behavior":"biomonitoring"}
-{"metric":2008,"age":"reading","behavior":"biomonitoring"}
-{"metric":2009,"age":"reading","behavior":"biomonitoring"}
-{"metric":2013,"age":"reading","behavior":"biomonitoring"}
-{"metric":2014,"age":"reading","behavior":"biomonitoring"}
-{"metric":2016,"age":"reading","behavior":"biomonitoring"}
-{"metric":2018,"age":"reading","behavior":"biomonitoring"}
-{"metric":2020,"age":"reading","behavior":"biomonitoring"}
-{"metric":2022,"age":"reading","behavior":"biomonitoring"}
-{"metric":2024,"age":"reading","behavior":"biomonitoring"}
-{"metric":2026,"age":"reading","behavior":"biomonitoring"}
-{"metric":2028,"age":"reading","behavior":"biomonitoring"}
-{"metric":2033,"age":"reading","behavior":"biomonitoring"}
-{"metric":2034,"age":"reading","behavior":"biomonitoring"}
-{"metric":2037,"age":"reading","behavior":"biomonitoring"}
-{"metric":2038,"age":"reading","behavior":"biomonitoring"}
-{"metric":2039,"age":"reading","behavior":"biomonitoring"}
-{"metric":2040,"age":"reading","behavior":"biomonitoring"}
-{"metric":2041,"age":"reading","behavior":"biomonitoring"}
-{"metric":2042,"age":"reading","behavior":"biomonitoring"}
-{"metric":2043,"age":"reading","behavior":"biomonitoring"}
-{"metric":2044,"age":"reading","behavior":"biomonitoring"}
-{"metric":2045,"age":"reading","behavior":"biomonitoring"}
-{"metric":2046,"age":"reading","behavior":"biomonitoring"}
-{"metric":2047,"age":"reading","behavior":"biomonitoring"}
-{"metric":2048,"age":"reading","behavior":"biomonitoring"}
-{"metric":2049,"age":"reading","behavior":"biomonitoring"}
-{"metric":2050,"age":"reading","behavior":"biomonitoring"}
-{"metric":2051,"age":"reading","behavior":"biomonitoring"}
-{"metric":2052,"age":"reading","behavior":"biomonitoring"}
-{"metric":2053,"age":"reading","behavior":"biomonitoring"}
-{"metric":2054,"age":"reading","behavior":"biomonitoring"}
-{"metric":2055,"age":"reading","behavior":"biomonitoring"}
-{"metric":2056,"age":"reading","behavior":"biomonitoring"}
-{"metric":2057,"age":"reading","behavior":"biomonitoring"}
-{"metric":2058,"age":"reading","behavior":"biomonitoring"}
-{"metric":2059,"age":"reading","behavior":"biomonitoring"}
-{"metric":2060,"age":"reading","behavior":"biomonitoring"}
-{"metric":2061,"age":"reading","behavior":"biomonitoring"}
-{"metric":2062,"age":"reading","behavior":"biomonitoring"}
-{"metric":2064,"age":"reading","behavior":"biomonitoring"}
-{"metric":2066,"age":"reading","behavior":"biomonitoring"}
-{"metric":2068,"age":"reading","behavior":"biomonitoring"}
-{"metric":2070,"age":"reading","behavior":"biomonitoring"}
-{"metric":2072,"age":"reading","behavior":"biomonitoring"}
-{"metric":2074,"age":"reading","behavior":"biomonitoring"}
-{"metric":2075,"age":"reading","behavior":"biomonitoring"}
-{"metric":2076,"age":"reading","behavior":"biomonitoring"}
-{"metric":2077,"age":"reading","behavior":"biomonitoring"}
-{"metric":2078,"age":"reading","behavior":"biomonitoring"}
-{"metric":2079,"age":"reading","behavior":"biomonitoring"}
-{"metric":2080,"age":"reading","behavior":"biomonitoring"}
-{"metric":2081,"age":"reading","behavior":"biomonitoring"}
-{"metric":2082,"age":"reading","behavior":"biomonitoring"}
-{"metric":2083,"age":"reading","behavior":"biomonitoring"}
-{"metric":2084,"age":"reading","behavior":"biomonitoring"}
-{"metric":2085,"age":"reading","behavior":"biomonitoring"}
-{"metric":2086,"age":"reading","behavior":"biomonitoring"}
-{"metric":2087,"age":"reading","behavior":"biomonitoring"}
-{"metric":2088,"age":"reading","behavior":"biomonitoring"}
-{"metric":2089,"age":"reading","behavior":"biomonitoring"}
-{"metric":2090,"age":"reading","behavior":"biomonitoring"}
-{"metric":2091,"age":"reading","behavior":"biomonitoring"}
-{"metric":2092,"age":"reading","behavior":"biomonitoring"}
-{"metric":2093,"age":"reading","behavior":"biomonitoring"}
-{"metric":2094,"age":"reading","behavior":"biomonitoring"}
-{"metric":2095,"age":"reading","behavior":"biomonitoring"}
-{"metric":2096,"age":"reading","behavior":"biomonitoring"}
-{"metric":2097,"age":"reading","behavior":"prior_behavior"}
-{"metric":2098,"age":"reading","behavior":"biomonitoring"}
-{"metric":2100,"age":"reading","behavior":"biomonitoring"}
-{"metric":2101,"age":"reading","behavior":"biomonitoring"}
-{"metric":2102,"age":"reading","behavior":"biomonitoring"}
-{"metric":2104,"age":"reading","behavior":"biomonitoring"}
-{"metric":2105,"age":"reading","behavior":"biomonitoring"}
-{"metric":2106,"age":"reading","behavior":"biomonitoring"}
-{"metric":2107,"age":"reading","behavior":"biomonitoring"}
-{"metric":2108,"age":"reading","behavior":"biomonitoring"}
-{"metric":2109,"age":"reading","behavior":"biomonitoring"}
-{"metric":2111,"age":"reading","behavior":"biomonitoring"}
-{"metric":2112,"age":"reading","behavior":"biomonitoring"}
-{"metric":2113,"age":"reading","behavior":"biomonitoring"}
-{"metric":2114,"age":"reading","behavior":"biomonitoring"}
-{"metric":2115,"age":"reading","behavior":"biomonitoring"}
-{"metric":2116,"age":"reading","behavior":"biomonitoring"}
-{"metric":2117,"age":"reading","behavior":"biomonitoring"}
-{"metric":2118,"age":"reading","behavior":"biomonitoring"}
-{"metric":2119,"age":"reading","behavior":"biomonitoring"}
-{"metric":2120,"age":"reading","behavior":"biomonitoring"}
-{"metric":2121,"age":"reading","behavior":"biomonitoring"}
-{"metric":2122,"age":"reading","behavior":"biomonitoring"}
-{"metric":2123,"age":"reading","behavior":"biomonitoring"}
-{"metric":2124,"age":"reading","behavior":"biomonitoring"}
-{"metric":2125,"age":"reading","behavior":"prior_behavior"}
-{"metric":2126,"age":"reading","behavior":"biomonitoring"}
-{"metric":2127,"age":"reading","behavior":"biomonitoring"}
-{"metric":2128,"age":"reading","behavior":"biomonitoring"}
-{"metric":2129,"age":"reading","behavior":"biomonitoring"}
-{"metric":2130,"age":"reading","behavior":"biomonitoring"}
-{"metric":2131,"age":"reading","behavior":"biomonitoring"}
-{"metric":2132,"age":"reading","behavior":"biomonitoring"}
-{"metric":2133,"age":"reading","behavior":"biomonitoring"}
-{"metric":2134,"age":"reading","behavior":"biomonitoring"}
-{"metric":2135,"age":"reading","behavior":"biomonitoring"}
-{"metric":2136,"age":"reading","behavior":"biomonitoring"}
-{"metric":2137,"age":"reading","behavior":"biomonitoring"}
-{"metric":2138,"age":"reading","behavior":"biomonitoring"}
-{"metric":2139,"age":"reading","behavior":"biomonitoring"}
-{"metric":2140,"age":"reading","behavior":"biomonitoring"}
-{"metric":2141,"age":"reading","behavior":"biomonitoring"}
-{"metric":2142,"age":"reading","behavior":"biomonitoring"}
-{"metric":2143,"age":"reading","behavior":"biomonitoring"}
+{"metric":1882,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Volatile analyte in blood"}
+{"metric":1884,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":1885,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":1886,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":1887,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":1888,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":1890,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":1892,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":1894,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":1896,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":1898,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":1900,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":1902,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":1906,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":1907,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":1908,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":1910,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":1912,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":1914,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":1916,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":1918,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":1920,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":1922,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":1924,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":1926,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":1928,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":1930,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":1932,"age":"reading","behavior":"nicotine_specimen","change":"nicotine_clearance","access":"Extended tobacco assay"}
+{"metric":1933,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Volatile analyte in blood"}
+{"metric":1934,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Amines and nitrosamines"}
+{"metric":1935,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Aromatic hydrocarbon metabolites"}
+{"metric":1936,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Aromatic hydrocarbon metabolites"}
+{"metric":1937,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Aromatic hydrocarbon metabolites"}
+{"metric":1938,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Amines and nitrosamines"}
+{"metric":1953,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":1955,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":1961,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":1962,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":1969,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":1970,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":1971,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":1972,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":1978,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":1979,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":1982,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":1983,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":1989,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":1990,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":1992,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":1993,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":1995,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":1996,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":2006,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":2007,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":2008,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":2009,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":2013,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Flame-retardant metabolites"}
+{"metric":2014,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":2016,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":2018,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":2020,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":2022,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":2024,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":2026,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":2028,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":2033,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":2034,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":2037,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Pesticides and repellents"}
+{"metric":2038,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Phenols and preservatives"}
+{"metric":2039,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Phenols and preservatives"}
+{"metric":2040,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Pesticides and repellents"}
+{"metric":2041,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Amines and nitrosamines"}
+{"metric":2042,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Amines and nitrosamines"}
+{"metric":2043,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Amines and nitrosamines"}
+{"metric":2044,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Amines and nitrosamines"}
+{"metric":2045,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Amines and nitrosamines"}
+{"metric":2046,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Amines and nitrosamines"}
+{"metric":2047,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Amines and nitrosamines"}
+{"metric":2048,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Amines and nitrosamines"}
+{"metric":2049,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Specific chemical metabolites"}
+{"metric":2050,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Pesticides and repellents"}
+{"metric":2051,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Aromatic hydrocarbon metabolites"}
+{"metric":2052,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Aromatic hydrocarbon metabolites"}
+{"metric":2053,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Aromatic hydrocarbon metabolites"}
+{"metric":2054,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Aromatic hydrocarbon metabolites"}
+{"metric":2055,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Pesticides and repellents"}
+{"metric":2056,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Pesticides and repellents"}
+{"metric":2057,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Flame-retardant metabolites"}
+{"metric":2058,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Specific chemical metabolites"}
+{"metric":2059,"age":"reading","behavior":"persistent_specimen","change":"persistent_fluorochemical","access":"Other PFAS compounds"}
+{"metric":2060,"age":"reading","behavior":"persistent_specimen","change":"persistent_fluorochemical","access":"Individual PFAS results","recognition":"pfas_index"}
+{"metric":2061,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Specific chemical metabolites"}
+{"metric":2062,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":2064,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":2066,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":2068,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":2070,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":2072,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":2074,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Pesticides and repellents"}
+{"metric":2075,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Amines and nitrosamines"}
+{"metric":2076,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Pesticides and repellents"}
+{"metric":2077,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Aromatic hydrocarbon metabolites"}
+{"metric":2078,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Aromatic hydrocarbon metabolites"}
+{"metric":2079,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Specific chemical metabolites"}
+{"metric":2080,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Pesticides and repellents"}
+{"metric":2081,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Amines and nitrosamines"}
+{"metric":2082,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Pesticides and repellents"}
+{"metric":2083,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Aromatic hydrocarbon metabolites"}
+{"metric":2084,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Flame-retardant metabolites"}
+{"metric":2085,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Furan metabolites"}
+{"metric":2086,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Furan metabolites"}
+{"metric":2087,"age":"reading","behavior":"persistent_specimen","change":"persistent_fluorochemical","access":"Other PFAS compounds"}
+{"metric":2088,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Aromatic hydrocarbon metabolites"}
+{"metric":2089,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Pesticides and repellents"}
+{"metric":2090,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Pesticides and repellents"}
+{"metric":2091,"age":"reading","behavior":"persistent_specimen","change":"persistent_fluorochemical","access":"Other PFAS compounds"}
+{"metric":2092,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Pesticides and repellents"}
+{"metric":2093,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":2094,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":2095,"age":"reading","behavior":"nicotine_specimen","change":"nicotine_clearance","access":"Extended tobacco assay"}
+{"metric":2096,"age":"reading","behavior":"nicotine_specimen","change":"nicotine_clearance","access":"Extended tobacco assay"}
+{"metric":2097,"age":"reading","behavior":"element_in_body","change":"exposed_element","access":"Urine metals panel","recognition":"matched","review":"reviewed"}
+{"metric":2098,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Pesticides and repellents"}
+{"metric":2100,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Pesticides and repellents"}
+{"metric":2101,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Volatile analyte in blood"}
+{"metric":2102,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":2104,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":2105,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Flame-retardant metabolites"}
+{"metric":2106,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Flame-retardant metabolites"}
+{"metric":2107,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Flame-retardant metabolites"}
+{"metric":2108,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Volatile analyte in blood"}
+{"metric":2109,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Volatile analyte in blood"}
+{"metric":2111,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Volatile analyte in blood"}
+{"metric":2112,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Volatile analyte in blood"}
+{"metric":2113,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Volatile analyte in blood"}
+{"metric":2114,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Volatile analyte in blood"}
+{"metric":2115,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Volatile analyte in blood"}
+{"metric":2116,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Volatile analyte in blood"}
+{"metric":2117,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Volatile analyte in blood"}
+{"metric":2118,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Volatile analyte in blood"}
+{"metric":2119,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Volatile analyte in blood"}
+{"metric":2120,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Volatile analyte in blood"}
+{"metric":2121,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Volatile analyte in blood"}
+{"metric":2122,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Volatile analyte in blood"}
+{"metric":2123,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Volatile analyte in blood"}
+{"metric":2124,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Volatile analyte in blood"}
+{"metric":2125,"age":"reading","behavior":"element_in_body","change":"cadmium_source","access":"Blood metals panel","recognition":"matched","review":"reviewed"}
+{"metric":2126,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Volatile analyte in blood"}
+{"metric":2127,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Volatile analyte in blood"}
+{"metric":2128,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Volatile analyte in blood"}
+{"metric":2129,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Volatile analyte in blood"}
+{"metric":2130,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Volatile analyte in blood"}
+{"metric":2131,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Volatile analyte in blood"}
+{"metric":2132,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Volatile analyte in blood"}
+{"metric":2133,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Volatile analyte in blood"}
+{"metric":2134,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Volatile analyte in blood"}
+{"metric":2135,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Volatile analyte in blood"}
+{"metric":2136,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Volatile analyte in blood"}
+{"metric":2137,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Volatile analyte in blood"}
+{"metric":2138,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Volatile analyte in blood"}
+{"metric":2139,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Volatile analyte in blood"}
+{"metric":2140,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Volatile analyte in blood"}
+{"metric":2141,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Volatile analyte in blood"}
+{"metric":2142,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Volatile analyte in blood"}
+{"metric":2143,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Volatile analyte in blood"}
 {"metric":2144,"age":"reading","behavior":"state","change":"nutrient","access":"Specialized micronutrient assay"}
-{"metric":2145,"age":"reading","behavior":"prior_behavior"}
-{"metric":2146,"age":"reading","behavior":"biomonitoring"}
-{"metric":2147,"age":"reading","behavior":"biomonitoring"}
-{"metric":2148,"age":"reading","behavior":"biomonitoring"}
-{"metric":2149,"age":"reading","behavior":"biomonitoring"}
-{"metric":2150,"age":"reading","behavior":"biomonitoring"}
-{"metric":2151,"age":"reading","behavior":"biomonitoring"}
-{"metric":2152,"age":"reading","behavior":"biomonitoring"}
-{"metric":2153,"age":"reading","behavior":"biomonitoring"}
+{"metric":2145,"age":"reading","behavior":"element_in_body","change":"exposed_element","access":"Blood metals panel","recognition":"matched","review":"reviewed"}
+{"metric":2146,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Volatile analyte in blood"}
+{"metric":2147,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Volatile analyte in blood"}
+{"metric":2148,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Volatile analyte in blood"}
+{"metric":2149,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Volatile analyte in blood"}
+{"metric":2150,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Volatile analyte in blood"}
+{"metric":2151,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Volatile analyte in blood"}
+{"metric":2152,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Volatile analyte in blood"}
+{"metric":2153,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Volatile analyte in blood"}
 {"metric":2154,"age":"reading","behavior":"state","change":"prior_change","access":"Specialized micronutrient assay"}
-{"metric":2155,"age":"reading","behavior":"biomonitoring"}
-{"metric":2156,"age":"reading","behavior":"biomonitoring"}
-{"metric":2157,"age":"reading","behavior":"biomonitoring"}
-{"metric":2158,"age":"reading","behavior":"biomonitoring"}
-{"metric":2159,"age":"reading","behavior":"biomonitoring"}
-{"metric":2160,"age":"reading","behavior":"biomonitoring"}
-{"metric":2161,"age":"reading","behavior":"biomonitoring"}
-{"metric":2162,"age":"reading","behavior":"biomonitoring"}
-{"metric":2163,"age":"reading","behavior":"biomonitoring"}
-{"metric":2164,"age":"reading","behavior":"biomonitoring"}
-{"metric":2165,"age":"reading","behavior":"biomonitoring"}
-{"metric":2166,"age":"reading","behavior":"biomonitoring"}
-{"metric":2167,"age":"reading","behavior":"biomonitoring"}
-{"metric":2168,"age":"reading","behavior":"prior_behavior"}
-{"metric":2169,"age":"reading","behavior":"biomonitoring"}
-{"metric":2170,"age":"reading","behavior":"biomonitoring"}
-{"metric":2171,"age":"reading","behavior":"biomonitoring"}
-{"metric":2172,"age":"reading","behavior":"biomonitoring"}
-{"metric":2173,"age":"reading","behavior":"biomonitoring"}
-{"metric":2174,"age":"reading","behavior":"biomonitoring"}
-{"metric":2175,"age":"reading","behavior":"biomonitoring"}
-{"metric":2178,"age":"reading","behavior":"biomonitoring"}
-{"metric":2179,"age":"reading","behavior":"biomonitoring"}
-{"metric":2180,"age":"reading","behavior":"biomonitoring"}
-{"metric":2181,"age":"reading","behavior":"biomonitoring"}
-{"metric":2182,"age":"reading","behavior":"biomonitoring"}
-{"metric":2183,"age":"reading","behavior":"biomonitoring"}
-{"metric":2184,"age":"reading","behavior":"biomonitoring"}
-{"metric":2185,"age":"reading","behavior":"biomonitoring"}
-{"metric":2186,"age":"reading","behavior":"biomonitoring"}
-{"metric":2187,"age":"reading","behavior":"biomonitoring"}
-{"metric":2188,"age":"reading","behavior":"biomonitoring"}
-{"metric":2189,"age":"reading","behavior":"biomonitoring"}
-{"metric":2190,"age":"reading","behavior":"biomonitoring"}
-{"metric":2191,"age":"reading","behavior":"biomonitoring"}
-{"metric":2192,"age":"reading","behavior":"biomonitoring"}
-{"metric":2193,"age":"reading","behavior":"biomonitoring"}
-{"metric":2194,"age":"reading","behavior":"biomonitoring"}
-{"metric":2195,"age":"reading","behavior":"biomonitoring"}
-{"metric":2196,"age":"reading","behavior":"biomonitoring"}
-{"metric":2197,"age":"reading","behavior":"biomonitoring"}
-{"metric":2198,"age":"reading","behavior":"biomonitoring"}
-{"metric":2199,"age":"reading","behavior":"biomonitoring"}
-{"metric":2200,"age":"reading","behavior":"biomonitoring"}
-{"metric":2201,"age":"reading","behavior":"biomonitoring"}
-{"metric":2202,"age":"reading","behavior":"biomonitoring"}
-{"metric":2203,"age":"reading","behavior":"biomonitoring"}
-{"metric":2204,"age":"reading","behavior":"biomonitoring"}
-{"metric":2205,"age":"reading","behavior":"biomonitoring"}
-{"metric":2206,"age":"reading","behavior":"biomonitoring"}
-{"metric":2207,"age":"reading","behavior":"biomonitoring"}
-{"metric":2209,"age":"reading","behavior":"biomonitoring"}
-{"metric":2211,"age":"reading","behavior":"biomonitoring"}
-{"metric":2212,"age":"reading","behavior":"biomonitoring"}
-{"metric":2213,"age":"reading","behavior":"biomonitoring"}
-{"metric":2214,"age":"reading","behavior":"biomonitoring"}
-{"metric":2215,"age":"reading","behavior":"biomonitoring"}
-{"metric":2216,"age":"reading","behavior":"biomonitoring"}
-{"metric":2217,"age":"reading","behavior":"biomonitoring"}
-{"metric":2218,"age":"reading","behavior":"biomonitoring"}
-{"metric":2219,"age":"reading","behavior":"biomonitoring"}
-{"metric":2220,"age":"reading","behavior":"biomonitoring"}
-{"metric":2222,"age":"reading","behavior":"biomonitoring"}
-{"metric":2223,"age":"reading","behavior":"prior_behavior"}
-{"metric":2224,"age":"reading","behavior":"prior_behavior"}
-{"metric":2225,"age":"reading","behavior":"prior_behavior"}
-{"metric":2226,"age":"reading","behavior":"biomonitoring"}
-{"metric":2227,"age":"reading","behavior":"biomonitoring"}
-{"metric":2228,"age":"reading","behavior":"biomonitoring"}
-{"metric":2229,"age":"reading","behavior":"prior_behavior"}
-{"metric":2230,"age":"reading","behavior":"prior_behavior"}
-{"metric":2231,"age":"reading","behavior":"prior_behavior"}
-{"metric":2232,"age":"reading","behavior":"biomonitoring"}
-{"metric":2233,"age":"reading","behavior":"biomonitoring"}
-{"metric":2234,"age":"reading","behavior":"biomonitoring"}
+{"metric":2155,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Volatile analyte in blood"}
+{"metric":2156,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Volatile analyte in blood"}
+{"metric":2157,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Volatile analyte in blood"}
+{"metric":2158,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Volatile analyte in blood"}
+{"metric":2159,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Volatile analyte in blood"}
+{"metric":2160,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Volatile analyte in blood"}
+{"metric":2161,"age":"reading","behavior":"persistent_specimen","change":"persistent_fluorochemical","access":"Individual PFAS results","recognition":"pfas_index"}
+{"metric":2162,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Phenols and preservatives"}
+{"metric":2163,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Pesticides and repellents"}
+{"metric":2164,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Pesticides and repellents"}
+{"metric":2165,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Pesticides and repellents"}
+{"metric":2166,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Pesticides and repellents"}
+{"metric":2167,"age":"reading","behavior":"nicotine_specimen","change":"nicotine_clearance","access":"Extended tobacco assay"}
+{"metric":2168,"age":"reading","behavior":"nicotine_specimen","change":"nicotine_clearance","access":"Quantitative urine nicotine panel","recognition":"matched","review":"reviewed"}
+{"metric":2169,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Plasticizer metabolites"}
+{"metric":2170,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Plasticizer metabolites"}
+{"metric":2171,"age":"reading","behavior":"nutrient_specimen","change":"nutrient","access":"Urinary plant metabolites"}
+{"metric":2172,"age":"reading","behavior":"nutrient_specimen","change":"nutrient","access":"Clinical collection protocol"}
+{"metric":2173,"age":"reading","behavior":"nutrient_specimen","change":"nutrient","access":"Clinical collection protocol"}
+{"metric":2174,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":2175,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":2178,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Flame-retardant metabolites"}
+{"metric":2179,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Flame-retardant metabolites"}
+{"metric":2180,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Flame-retardant metabolites"}
+{"metric":2181,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Flame-retardant metabolites"}
+{"metric":2182,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Flame-retardant metabolites"}
+{"metric":2183,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":2184,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":2185,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Pesticides and repellents"}
+{"metric":2186,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Pesticides and repellents"}
+{"metric":2187,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Pesticides and repellents"}
+{"metric":2188,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Pesticides and repellents"}
+{"metric":2189,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Pesticides and repellents"}
+{"metric":2190,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Pesticides and repellents"}
+{"metric":2191,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Pesticides and repellents"}
+{"metric":2192,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Flame-retardant metabolites"}
+{"metric":2193,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":2194,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":2195,"age":"reading","behavior":"nutrient_specimen","change":"nutrient","access":"Urinary plant metabolites"}
+{"metric":2196,"age":"reading","behavior":"nutrient_specimen","change":"nutrient","access":"Clinical collection protocol"}
+{"metric":2197,"age":"reading","behavior":"nutrient_specimen","change":"nutrient","access":"Clinical collection protocol"}
+{"metric":2198,"age":"reading","behavior":"nutrient_specimen","change":"nutrient","access":"Urinary plant metabolites"}
+{"metric":2199,"age":"reading","behavior":"nutrient_specimen","change":"nutrient","access":"Clinical collection protocol"}
+{"metric":2200,"age":"reading","behavior":"nutrient_specimen","change":"nutrient","access":"Clinical collection protocol"}
+{"metric":2201,"age":"reading","behavior":"nutrient_specimen","change":"nutrient","access":"Urinary plant metabolites"}
+{"metric":2202,"age":"reading","behavior":"nutrient_specimen","change":"nutrient","access":"Clinical collection protocol"}
+{"metric":2203,"age":"reading","behavior":"nutrient_specimen","change":"nutrient","access":"Clinical collection protocol"}
+{"metric":2204,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Pesticides and repellents"}
+{"metric":2205,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Phenols and preservatives"}
+{"metric":2206,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Pesticides and repellents"}
+{"metric":2207,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Pesticides and repellents"}
+{"metric":2209,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":2211,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":2212,"age":"reading","behavior":"nutrient_specimen","change":"nutrient","access":"Urinary plant metabolites"}
+{"metric":2213,"age":"reading","behavior":"nutrient_specimen","change":"nutrient","access":"Clinical collection protocol"}
+{"metric":2214,"age":"reading","behavior":"nutrient_specimen","change":"nutrient","access":"Clinical collection protocol"}
+{"metric":2215,"age":"reading","behavior":"persistent_specimen","change":"persistent_fluorochemical","access":"Other PFAS compounds"}
+{"metric":2216,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Pesticides and repellents"}
+{"metric":2217,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Amines and nitrosamines"}
+{"metric":2218,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":2219,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":2220,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":2222,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":2223,"age":"reading","behavior":"nicotine_specimen","change":"nicotine_clearance","access":"Extended tobacco assay"}
+{"metric":2224,"age":"reading","behavior":"nicotine_specimen","change":"nicotine_clearance","access":"Extended tobacco assay"}
+{"metric":2225,"age":"reading","behavior":"element_in_body","change":"exposed_element","access":"Specialized elemental assay"}
+{"metric":2226,"age":"reading","behavior":"persistent_specimen","change":"persistent_fluorochemical","access":"Individual PFAS results","recognition":"pfas_index"}
+{"metric":2227,"age":"reading","behavior":"persistent_specimen","change":"persistent_fluorochemical","access":"Individual PFAS results","recognition":"pfas_index"}
+{"metric":2228,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Specific chemical metabolites"}
+{"metric":2229,"age":"reading","behavior":"element_in_body","change":"exposed_element","access":"Specialized elemental assay"}
+{"metric":2230,"age":"reading","behavior":"element_in_body","change":"exposed_element","access":"Specialized elemental assay"}
+{"metric":2231,"age":"reading","behavior":"element_in_body","change":"exposed_element","access":"Urine metals panel","recognition":"matched","review":"reviewed"}
+{"metric":2232,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Pesticides and repellents"}
+{"metric":2233,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Pesticides and repellents"}
+{"metric":2234,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Phenols and preservatives"}
 {"metric":2235,"age":"reading","behavior":"state","change":"prior_change","access":"Specialized micronutrient assay"}
-{"metric":2236,"age":"reading","behavior":"biomonitoring"}
-{"metric":2237,"age":"reading","behavior":"biomonitoring"}
-{"metric":2238,"age":"reading","behavior":"biomonitoring"}
-{"metric":2240,"age":"reading","behavior":"biomonitoring"}
-{"metric":2241,"age":"reading","behavior":"biomonitoring"}
-{"metric":2242,"age":"reading","behavior":"biomonitoring"}
-{"metric":2243,"age":"reading","behavior":"biomonitoring"}
-{"metric":2244,"age":"reading","behavior":"biomonitoring"}
-{"metric":2245,"age":"reading","behavior":"biomonitoring"}
-{"metric":2246,"age":"reading","behavior":"biomonitoring"}
-{"metric":2247,"age":"reading","behavior":"biomonitoring"}
-{"metric":2248,"age":"reading","behavior":"biomonitoring"}
-{"metric":2249,"age":"reading","behavior":"biomonitoring"}
-{"metric":2250,"age":"reading","behavior":"biomonitoring"}
-{"metric":2251,"age":"reading","behavior":"biomonitoring"}
-{"metric":2252,"age":"reading","behavior":"biomonitoring"}
-{"metric":2253,"age":"reading","behavior":"biomonitoring"}
-{"metric":2254,"age":"reading","behavior":"biomonitoring"}
-{"metric":2255,"age":"reading","behavior":"biomonitoring"}
-{"metric":2256,"age":"reading","behavior":"biomonitoring"}
-{"metric":2257,"age":"reading","behavior":"biomonitoring"}
-{"metric":2258,"age":"reading","behavior":"biomonitoring"}
-{"metric":2259,"age":"reading","behavior":"biomonitoring"}
-{"metric":2260,"age":"reading","behavior":"biomonitoring"}
-{"metric":2261,"age":"reading","behavior":"biomonitoring"}
-{"metric":2262,"age":"reading","behavior":"biomonitoring"}
-{"metric":2263,"age":"reading","behavior":"biomonitoring"}
-{"metric":2264,"age":"reading","behavior":"biomonitoring"}
-{"metric":2265,"age":"reading","behavior":"biomonitoring"}
-{"metric":2266,"age":"reading","behavior":"biomonitoring"}
-{"metric":2267,"age":"reading","behavior":"biomonitoring"}
-{"metric":2268,"age":"reading","behavior":"biomonitoring"}
-{"metric":2269,"age":"reading","behavior":"biomonitoring"}
-{"metric":2270,"age":"reading","behavior":"biomonitoring"}
-{"metric":2271,"age":"reading","behavior":"biomonitoring"}
-{"metric":2272,"age":"reading","behavior":"biomonitoring"}
-{"metric":2273,"age":"reading","behavior":"biomonitoring"}
-{"metric":2274,"age":"reading","behavior":"biomonitoring"}
-{"metric":2275,"age":"reading","behavior":"biomonitoring"}
-{"metric":2276,"age":"reading","behavior":"biomonitoring"}
-{"metric":2277,"age":"reading","behavior":"biomonitoring"}
-{"metric":2278,"age":"reading","behavior":"biomonitoring"}
-{"metric":2279,"age":"reading","behavior":"biomonitoring"}
-{"metric":2280,"age":"reading","behavior":"biomonitoring"}
-{"metric":2281,"age":"reading","behavior":"biomonitoring"}
-{"metric":2282,"age":"reading","behavior":"biomonitoring"}
-{"metric":2283,"age":"reading","behavior":"biomonitoring"}
-{"metric":2284,"age":"reading","behavior":"biomonitoring"}
-{"metric":2285,"age":"reading","behavior":"biomonitoring"}
-{"metric":2286,"age":"reading","behavior":"biomonitoring"}
-{"metric":2287,"age":"reading","behavior":"biomonitoring"}
-{"metric":2288,"age":"reading","behavior":"biomonitoring"}
-{"metric":2289,"age":"reading","behavior":"biomonitoring"}
-{"metric":2290,"age":"reading","behavior":"biomonitoring"}
-{"metric":2291,"age":"reading","behavior":"prior_behavior"}
-{"metric":2292,"age":"reading","behavior":"biomonitoring"}
-{"metric":2293,"age":"reading","behavior":"biomonitoring"}
-{"metric":2294,"age":"reading","behavior":"biomonitoring"}
-{"metric":2295,"age":"reading","behavior":"biomonitoring"}
-{"metric":2296,"age":"reading","behavior":"biomonitoring"}
-{"metric":2297,"age":"reading","behavior":"biomonitoring"}
-{"metric":2298,"age":"reading","behavior":"biomonitoring"}
-{"metric":2299,"age":"reading","behavior":"biomonitoring"}
-{"metric":2300,"age":"reading","behavior":"biomonitoring"}
-{"metric":2302,"age":"reading","behavior":"biomonitoring"}
-{"metric":2303,"age":"reading","behavior":"biomonitoring"}
-{"metric":2304,"age":"reading","behavior":"biomonitoring"}
-{"metric":2308,"age":"reading","behavior":"biomonitoring"}
-{"metric":2309,"age":"reading","behavior":"biomonitoring"}
-{"metric":2311,"age":"reading","behavior":"biomonitoring"}
-{"metric":2312,"age":"reading","behavior":"biomonitoring"}
-{"metric":2313,"age":"reading","behavior":"biomonitoring"}
-{"metric":2315,"age":"reading","behavior":"biomonitoring"}
-{"metric":2316,"age":"reading","behavior":"biomonitoring"}
-{"metric":2318,"age":"reading","behavior":"biomonitoring"}
-{"metric":2321,"age":"reading","behavior":"biomonitoring"}
-{"metric":2328,"age":"reading","behavior":"biomonitoring"}
-{"metric":2329,"age":"reading","behavior":"biomonitoring"}
-{"metric":2356,"age":"reading","behavior":"biomonitoring"}
-{"metric":2357,"age":"reading","behavior":"biomonitoring"}
-{"metric":2358,"age":"reading","behavior":"biomonitoring"}
-{"metric":2359,"age":"reading","behavior":"biomonitoring"}
-{"metric":2360,"age":"reading","behavior":"biomonitoring"}
-{"metric":2361,"age":"reading","behavior":"biomonitoring"}
-{"metric":2362,"age":"reading","behavior":"biomonitoring"}
-{"metric":2363,"age":"reading","behavior":"biomonitoring"}
-{"metric":2364,"age":"reading","behavior":"biomonitoring"}
-{"metric":2365,"age":"reading","behavior":"biomonitoring"}
-{"metric":2367,"age":"reading","behavior":"biomonitoring"}
-{"metric":2368,"age":"reading","behavior":"biomonitoring"}
-{"metric":2370,"age":"reading","behavior":"biomonitoring"}
-{"metric":2371,"age":"reading","behavior":"biomonitoring"}
-{"metric":2372,"age":"reading","behavior":"biomonitoring"}
-{"metric":2373,"age":"reading","behavior":"biomonitoring"}
-{"metric":2374,"age":"reading","behavior":"biomonitoring"}
-{"metric":2375,"age":"reading","behavior":"biomonitoring"}
-{"metric":2376,"age":"reading","behavior":"biomonitoring"}
-{"metric":2377,"age":"reading","behavior":"biomonitoring"}
-{"metric":2378,"age":"reading","behavior":"biomonitoring"}
-{"metric":2379,"age":"reading","behavior":"biomonitoring"}
-{"metric":2380,"age":"reading","behavior":"biomonitoring"}
-{"metric":2381,"age":"reading","behavior":"biomonitoring"}
-{"metric":2382,"age":"reading","behavior":"biomonitoring"}
-{"metric":2383,"age":"reading","behavior":"biomonitoring"}
-{"metric":2384,"age":"reading","behavior":"biomonitoring"}
-{"metric":2385,"age":"reading","behavior":"biomonitoring"}
-{"metric":2386,"age":"reading","behavior":"biomonitoring"}
-{"metric":2387,"age":"reading","behavior":"biomonitoring"}
-{"metric":2388,"age":"reading","behavior":"biomonitoring"}
-{"metric":2389,"age":"reading","behavior":"biomonitoring"}
-{"metric":2390,"age":"reading","behavior":"biomonitoring"}
-{"metric":2391,"age":"reading","behavior":"biomonitoring"}
-{"metric":2392,"age":"reading","behavior":"biomonitoring"}
-{"metric":2393,"age":"reading","behavior":"biomonitoring"}
-{"metric":2394,"age":"reading","behavior":"biomonitoring"}
-{"metric":2395,"age":"reading","behavior":"biomonitoring"}
-{"metric":2396,"age":"reading","behavior":"biomonitoring"}
-{"metric":2397,"age":"reading","behavior":"biomonitoring"}
-{"metric":2398,"age":"reading","behavior":"biomonitoring"}
-{"metric":2399,"age":"reading","behavior":"biomonitoring"}
-{"metric":2400,"age":"reading","behavior":"biomonitoring"}
-{"metric":2401,"age":"reading","behavior":"biomonitoring"}
-{"metric":2402,"age":"reading","behavior":"biomonitoring"}
-{"metric":2403,"age":"reading","behavior":"biomonitoring"}
-{"metric":2405,"age":"reading","behavior":"biomonitoring"}
-{"metric":2406,"age":"reading","behavior":"biomonitoring"}
-{"metric":2408,"age":"reading","behavior":"biomonitoring"}
-{"metric":2409,"age":"reading","behavior":"biomonitoring"}
-{"metric":2410,"age":"reading","behavior":"biomonitoring"}
-{"metric":2411,"age":"reading","behavior":"biomonitoring"}
-{"metric":2412,"age":"reading","behavior":"biomonitoring"}
-{"metric":2413,"age":"reading","behavior":"biomonitoring"}
-{"metric":2414,"age":"reading","behavior":"biomonitoring"}
-{"metric":2415,"age":"reading","behavior":"biomonitoring"}
-{"metric":2416,"age":"reading","behavior":"biomonitoring"}
-{"metric":2417,"age":"reading","behavior":"biomonitoring"}
-{"metric":2418,"age":"reading","behavior":"biomonitoring"}
-{"metric":2419,"age":"reading","behavior":"biomonitoring"}
-{"metric":2420,"age":"reading","behavior":"biomonitoring"}
-{"metric":2421,"age":"reading","behavior":"biomonitoring"}
-{"metric":2422,"age":"reading","behavior":"biomonitoring"}
-{"metric":2423,"age":"reading","behavior":"biomonitoring"}
-{"metric":2424,"age":"reading","behavior":"biomonitoring"}
-{"metric":2425,"age":"reading","behavior":"biomonitoring"}
-{"metric":2426,"age":"reading","behavior":"biomonitoring"}
-{"metric":2427,"age":"reading","behavior":"biomonitoring"}
-{"metric":2428,"age":"reading","behavior":"biomonitoring"}
-{"metric":2429,"age":"reading","behavior":"biomonitoring"}
-{"metric":2430,"age":"reading","behavior":"biomonitoring"}
-{"metric":2431,"age":"reading","behavior":"biomonitoring"}
-{"metric":2432,"age":"reading","behavior":"biomonitoring"}
-{"metric":2433,"age":"reading","behavior":"biomonitoring"}
-{"metric":2434,"age":"reading","behavior":"biomonitoring"}
-{"metric":2435,"age":"reading","behavior":"biomonitoring"}
-{"metric":2436,"age":"reading","behavior":"biomonitoring"}
-{"metric":2437,"age":"reading","behavior":"biomonitoring"}
-{"metric":2438,"age":"reading","behavior":"biomonitoring"}
-{"metric":2439,"age":"reading","behavior":"biomonitoring"}
-{"metric":2440,"age":"reading","behavior":"biomonitoring"}
-{"metric":2441,"age":"reading","behavior":"biomonitoring"}
-{"metric":2442,"age":"reading","behavior":"biomonitoring"}
-{"metric":2443,"age":"reading","behavior":"biomonitoring"}
-{"metric":2444,"age":"reading","behavior":"biomonitoring"}
-{"metric":2445,"age":"reading","behavior":"biomonitoring"}
-{"metric":2446,"age":"reading","behavior":"biomonitoring"}
-{"metric":2447,"age":"reading","behavior":"biomonitoring"}
+{"metric":2236,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Pesticides and repellents"}
+{"metric":2237,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Pesticides and repellents"}
+{"metric":2238,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":2240,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":2241,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Plasticizer metabolites"}
+{"metric":2242,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Plasticizer metabolites"}
+{"metric":2243,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Plasticizer metabolites"}
+{"metric":2244,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Plasticizer metabolites"}
+{"metric":2245,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Plasticizer metabolites"}
+{"metric":2246,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Plasticizer metabolites"}
+{"metric":2247,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Plasticizer metabolites"}
+{"metric":2248,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Plasticizer metabolites"}
+{"metric":2249,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Plasticizer metabolites"}
+{"metric":2250,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Plasticizer metabolites"}
+{"metric":2251,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Plasticizer metabolites"}
+{"metric":2252,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Plasticizer metabolites"}
+{"metric":2253,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Plasticizer metabolites"}
+{"metric":2254,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Plasticizer metabolites"}
+{"metric":2255,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Plasticizer metabolites"}
+{"metric":2256,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Plasticizer metabolites"}
+{"metric":2257,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Plasticizer metabolites"}
+{"metric":2258,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Plasticizer metabolites"}
+{"metric":2259,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Plasticizer metabolites"}
+{"metric":2260,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Plasticizer metabolites"}
+{"metric":2261,"age":"reading","behavior":"persistent_specimen","change":"persistent_fluorochemical","access":"Individual PFAS results","recognition":"pfas_index"}
+{"metric":2262,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Furan metabolites"}
+{"metric":2263,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Specific chemical metabolites"}
+{"metric":2264,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Specific chemical metabolites"}
+{"metric":2265,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Specific chemical metabolites"}
+{"metric":2266,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Specific chemical metabolites"}
+{"metric":2267,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Specific chemical metabolites"}
+{"metric":2268,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Specific chemical metabolites"}
+{"metric":2269,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Specific chemical metabolites"}
+{"metric":2270,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Specific chemical metabolites"}
+{"metric":2271,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Specific chemical metabolites"}
+{"metric":2272,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Specific chemical metabolites"}
+{"metric":2273,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Specific chemical metabolites"}
+{"metric":2274,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Specific chemical metabolites"}
+{"metric":2275,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Specific chemical metabolites"}
+{"metric":2276,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Specific chemical metabolites"}
+{"metric":2277,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Specific chemical metabolites"}
+{"metric":2278,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Specific chemical metabolites"}
+{"metric":2279,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Specific chemical metabolites"}
+{"metric":2280,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Specific chemical metabolites"}
+{"metric":2281,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Specific chemical metabolites"}
+{"metric":2282,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Specific chemical metabolites"}
+{"metric":2283,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Specific chemical metabolites"}
+{"metric":2284,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Specific chemical metabolites"}
+{"metric":2285,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Specific chemical metabolites"}
+{"metric":2286,"age":"reading","behavior":"nicotine_specimen","change":"nicotine_clearance","access":"Extended tobacco assay"}
+{"metric":2287,"age":"reading","behavior":"nicotine_specimen","change":"nicotine_clearance","access":"Extended tobacco assay"}
+{"metric":2288,"age":"reading","behavior":"nicotine_specimen","change":"nicotine_clearance","access":"Extended tobacco assay"}
+{"metric":2289,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Pesticides and repellents"}
+{"metric":2290,"age":"reading","behavior":"nicotine_specimen","change":"nicotine_clearance","access":"Extended tobacco assay"}
+{"metric":2291,"age":"reading","behavior":"nicotine_specimen","change":"nicotine_clearance","access":"Quantitative urine nicotine panel","recognition":"matched","review":"reviewed"}
+{"metric":2292,"age":"reading","behavior":"nicotine_specimen","change":"nicotine_clearance","access":"Extended tobacco assay"}
+{"metric":2293,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Amines and nitrosamines"}
+{"metric":2294,"age":"reading","behavior":"nicotine_specimen","change":"nicotine_clearance","access":"Extended tobacco assay"}
+{"metric":2295,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Amines and nitrosamines"}
+{"metric":2296,"age":"reading","behavior":"nutrient_specimen","change":"nutrient","access":"Urinary plant metabolites"}
+{"metric":2297,"age":"reading","behavior":"nutrient_specimen","change":"nutrient","access":"Clinical collection protocol"}
+{"metric":2298,"age":"reading","behavior":"nutrient_specimen","change":"nutrient","access":"Clinical collection protocol"}
+{"metric":2299,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Pesticides and repellents"}
+{"metric":2300,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":2302,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":2303,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Phenols and preservatives"}
+{"metric":2304,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Amines and nitrosamines"}
+{"metric":2308,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Pesticides and repellents"}
+{"metric":2309,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":2311,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":2312,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Pesticides and repellents"}
+{"metric":2313,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":2315,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":2316,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":2318,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":2321,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Pesticides and repellents"}
+{"metric":2328,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":2329,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":2356,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":2357,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":2358,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":2359,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":2360,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":2361,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":2362,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":2363,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":2364,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":2365,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":2367,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":2368,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":2370,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":2371,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":2372,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":2373,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":2374,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":2375,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":2376,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":2377,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":2378,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":2379,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":2380,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":2381,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":2382,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":2383,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":2384,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":2385,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":2386,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":2387,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":2388,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":2389,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":2390,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":2391,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":2392,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":2393,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":2394,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":2395,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":2396,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":2397,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":2398,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":2399,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":2400,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":2401,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":2402,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":2403,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":2405,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":2406,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":2408,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":2409,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":2410,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":2411,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":2412,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":2413,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":2414,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":2415,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":2416,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":2417,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":2418,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":2419,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":2420,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":2421,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":2422,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":2423,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":2424,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":2425,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":2426,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":2427,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":2428,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":2429,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":2430,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Phenols and preservatives"}
+{"metric":2431,"age":"reading","behavior":"persistent_specimen","change":"persistent_fluorochemical","access":"Other PFAS compounds"}
+{"metric":2432,"age":"reading","behavior":"persistent_specimen","change":"persistent_fluorochemical","access":"Individual PFAS results","recognition":"pfas_index"}
+{"metric":2433,"age":"reading","behavior":"persistent_specimen","change":"persistent_fluorochemical","access":"Other PFAS compounds"}
+{"metric":2434,"age":"reading","behavior":"persistent_specimen","change":"persistent_fluorochemical","access":"Other PFAS compounds"}
+{"metric":2435,"age":"reading","behavior":"persistent_specimen","change":"persistent_fluorochemical","access":"Other PFAS compounds"}
+{"metric":2436,"age":"reading","behavior":"persistent_specimen","change":"persistent_fluorochemical","access":"Individual PFAS results","recognition":"pfas_index"}
+{"metric":2437,"age":"reading","behavior":"persistent_specimen","change":"persistent_fluorochemical","access":"Other PFAS compounds"}
+{"metric":2438,"age":"reading","behavior":"persistent_specimen","change":"persistent_fluorochemical","access":"Individual PFAS results","recognition":"pfas_index"}
+{"metric":2439,"age":"reading","behavior":"persistent_specimen","change":"persistent_fluorochemical","access":"Other PFAS compounds"}
+{"metric":2440,"age":"reading","behavior":"persistent_specimen","change":"persistent_fluorochemical","access":"Other PFAS compounds"}
+{"metric":2441,"age":"reading","behavior":"persistent_specimen","change":"persistent_fluorochemical","access":"Individual PFAS results","recognition":"pfas_index"}
+{"metric":2442,"age":"reading","behavior":"persistent_specimen","change":"persistent_fluorochemical","access":"Other PFAS compounds"}
+{"metric":2443,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Specific chemical metabolites"}
+{"metric":2444,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Pesticides and repellents"}
+{"metric":2445,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Phenols and preservatives"}
+{"metric":2446,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Pesticides and repellents"}
+{"metric":2447,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Pesticides and repellents"}
 {"metric":2448,"age":"reading","behavior":"state","change":"nutrient","access":"Specialized micronutrient assay"}
 {"metric":2449,"age":"reading","behavior":"state","change":"nutrient","access":"Specialized micronutrient assay"}
-{"metric":2450,"age":"reading","behavior":"biomonitoring"}
-{"metric":2451,"age":"reading","behavior":"biomonitoring"}
-{"metric":2452,"age":"reading","behavior":"biomonitoring"}
-{"metric":2453,"age":"reading","behavior":"biomonitoring"}
-{"metric":2454,"age":"reading","behavior":"biomonitoring"}
-{"metric":2455,"age":"reading","behavior":"prior_behavior"}
-{"metric":2456,"age":"reading","behavior":"prior_behavior"}
-{"metric":2457,"age":"reading","behavior":"prior_behavior"}
-{"metric":2458,"age":"reading","behavior":"prior_behavior"}
-{"metric":2459,"age":"reading","behavior":"biomonitoring"}
-{"metric":2460,"age":"reading","behavior":"biomonitoring"}
-{"metric":2462,"age":"reading","behavior":"biomonitoring"}
-{"metric":2463,"age":"reading","behavior":"biomonitoring"}
-{"metric":2464,"age":"reading","behavior":"biomonitoring"}
-{"metric":2465,"age":"reading","behavior":"biomonitoring"}
-{"metric":2466,"age":"reading","behavior":"biomonitoring"}
-{"metric":2467,"age":"reading","behavior":"biomonitoring"}
-{"metric":2468,"age":"reading","behavior":"biomonitoring"}
-{"metric":2469,"age":"reading","behavior":"biomonitoring"}
-{"metric":2470,"age":"reading","behavior":"prior_behavior"}
-{"metric":2471,"age":"reading","behavior":"biomonitoring"}
-{"metric":2472,"age":"reading","behavior":"biomonitoring"}
-{"metric":2473,"age":"reading","behavior":"biomonitoring"}
-{"metric":2474,"age":"reading","behavior":"biomonitoring"}
-{"metric":2475,"age":"reading","behavior":"prior_behavior"}
-{"metric":2476,"age":"reading","behavior":"biomonitoring"}
-{"metric":2477,"age":"reading","behavior":"biomonitoring"}
-{"metric":2478,"age":"reading","behavior":"biomonitoring"}
-{"metric":2479,"age":"reading","behavior":"biomonitoring"}
-{"metric":2480,"age":"reading","behavior":"biomonitoring"}
-{"metric":2481,"age":"reading","behavior":"biomonitoring"}
-{"metric":2482,"age":"reading","behavior":"biomonitoring"}
-{"metric":2483,"age":"reading","behavior":"biomonitoring"}
+{"metric":2450,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Pesticides and repellents"}
+{"metric":2451,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Pesticides and repellents"}
+{"metric":2452,"age":"reading","behavior":"persistent_specimen","change":"persistent_fluorochemical","access":"Total PFOS or PFOA","recognition":"pfas_index"}
+{"metric":2453,"age":"reading","behavior":"persistent_specimen","change":"persistent_fluorochemical","access":"Total PFOS or PFOA","recognition":"pfas_index"}
+{"metric":2454,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Pesticides and repellents"}
+{"metric":2455,"age":"reading","behavior":"nicotine_specimen","change":"nicotine_clearance","access":"Extended tobacco assay"}
+{"metric":2456,"age":"reading","behavior":"nicotine_specimen","change":"nicotine_clearance","access":"Extended tobacco assay"}
+{"metric":2457,"age":"reading","behavior":"nicotine_specimen","change":"nicotine_clearance","access":"Extended tobacco assay"}
+{"metric":2458,"age":"reading","behavior":"nicotine_specimen","change":"nicotine_clearance","access":"Extended tobacco assay"}
+{"metric":2459,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Pesticides and repellents"}
+{"metric":2460,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":2462,"age":"reading","behavior":"persistent_specimen","change":"stored_pollutant","access":"Persistent organic pollutants"}
+{"metric":2463,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Specific chemical metabolites"}
+{"metric":2464,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Pesticides and repellents"}
+{"metric":2465,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Pesticides and repellents"}
+{"metric":2466,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Pesticides and repellents"}
+{"metric":2467,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Phenols and preservatives"}
+{"metric":2468,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Phenols and preservatives"}
+{"metric":2469,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Phenols and preservatives"}
+{"metric":2470,"age":"reading","behavior":"element_in_body","change":"exposed_element","access":"Specialized elemental assay"}
+{"metric":2471,"age":"reading","behavior":"element_in_body","change":"exposed_element","access":"Specialized elemental assay"}
+{"metric":2472,"age":"reading","behavior":"element_in_body","change":"exposed_element","access":"Specialized elemental assay"}
+{"metric":2473,"age":"reading","behavior":"element_in_body","change":"exposed_element","access":"Specialized elemental assay"}
+{"metric":2474,"age":"reading","behavior":"internal_assay","change":"current_exposure","access":"Phenols and preservatives"}
+{"metric":2475,"age":"reading","behavior":"element_in_body","change":"cadmium_source","access":"Urine metals panel","recognition":"matched","review":"reviewed"}
+{"metric":2476,"age":"reading","behavior":"element_in_body","change":"exposed_element","access":"Specialized elemental assay"}
+{"metric":2477,"age":"reading","behavior":"element_in_body","change":"exposed_element","access":"Specialized elemental assay"}
+{"metric":2478,"age":"reading","behavior":"element_in_body","change":"exposed_element","access":"Specialized elemental assay"}
+{"metric":2479,"age":"reading","behavior":"water_sample"}
+{"metric":2480,"age":"reading","behavior":"water_sample"}
+{"metric":2481,"age":"reading","behavior":"water_sample"}
+{"metric":2482,"age":"reading","behavior":"water_sample"}
+{"metric":2483,"age":"reading","behavior":"water_sample"}
 {"metric":2484,"age":"reading","behavior":"state","change":"metabolic","access":"NMR lipoprotein panel"}
 {"metric":2485,"age":"reading","behavior":"state","change":"metabolic","access":"NMR lipoprotein panel"}
 {"metric":2486,"age":"reading","behavior":"state","change":"metabolic","access":"NMR lipoprotein panel"}
@@ -6255,8 +6254,8 @@
 {"metric":6469,"age":"reading","behavior":"state","change":"circulation","access":"Vitals","recognition":"matched","review":"reviewed"}
 {"metric":6470,"age":"reading","behavior":"state","change":"electric","access":"Clinical monitoring"}
 {"metric":6471,"age":"reading","behavior":"state","change":"prior_change","access":"Clinical monitoring"}
-{"metric":6472,"age":"reading","behavior":"capacity","change":"prior_change","access":"Field or gym test","recognition":"matched","review":"reviewed"}
-{"metric":6473,"age":"reading","behavior":"capacity","change":"prior_change","access":"Field or gym test","recognition":"matched","review":"reviewed"}
+{"metric":6472,"age":"reading","behavior":"distance_test","change":"prior_change","access":"Field or gym test","recognition":"matched","review":"reviewed"}
+{"metric":6473,"age":"reading","behavior":"distance_test","change":"prior_change","access":"Field or gym test","recognition":"matched","review":"reviewed"}
 {"metric":6474,"age":"reading","behavior":"capacity","change":"exercise","access":"Field or gym test","recognition":"matched","review":"reviewed"}
 {"metric":6475,"age":"prior_age"}
 {"metric":6476,"age":"reading","behavior":"capacity","change":"prior_change","access":"Supervised gas or tracer test"}
@@ -6293,7 +6292,7 @@
 {"metric":6507,"age":"reading","behavior":"state","change":"exercise","access":"Sensory and electrophysiological apparatus"}
 {"metric":6508,"age":"reading","behavior":"state","change":"prior_change","access":"Dental history by tooth"}
 {"metric":6509,"age":"reading","behavior":"state","change":"prior_change"}
-{"metric":6510,"age":"reading","behavior":"prior_behavior"}
+{"metric":6510,"age":"reading","behavior":"restored_teeth","change":"mouth","access":"Dental history by tooth"}
 {"metric":6511,"age":"reading","behavior":"state","change":"gut","access":"Special assay"}
 {"metric":6512,"age":"reading","behavior":"state","change":"prior_change","access":"Field or gym test","recognition":"matched","review":"reviewed"}
 {"metric":6513,"age":"reading","behavior":"state","change":"prior_change","access":"Field or gym test","recognition":"matched","review":"reviewed"}
@@ -6319,8 +6318,8 @@
 {"metric":6533,"age":"reading","behavior":"capacity","change":"exercise","access":"Field or gym test","recognition":"matched","review":"reviewed"}
 {"metric":6534,"age":"reading","behavior":"capacity","change":"exercise","access":"Field or gym test","recognition":"matched","review":"reviewed"}
 {"metric":6535,"age":"reading","behavior":"capacity","change":"exercise","access":"Field or gym test","recognition":"matched","review":"reviewed"}
-{"metric":6536,"age":"reading","behavior":"capacity","change":"prior_change","access":"Field or gym test","recognition":"matched","review":"reviewed"}
-{"metric":6537,"age":"reading","behavior":"capacity","change":"prior_change","access":"Field or gym test","recognition":"matched","review":"reviewed"}
+{"metric":6536,"age":"reading","behavior":"usual_test","change":"prior_change","access":"Field or gym test","recognition":"matched","review":"reviewed"}
+{"metric":6537,"age":"reading","behavior":"usual_test","change":"prior_change","access":"Field or gym test","recognition":"matched","review":"reviewed"}
 {"metric":6538,"age":"reading","behavior":"capacity","change":"prior_change","access":"Field or gym test","recognition":"matched","review":"reviewed"}
 {"metric":6539,"age":"reading","behavior":"capacity","change":"exercise","access":"Field or gym test","recognition":"matched","review":"reviewed"}
 {"metric":6540,"age":"reading","behavior":"capacity","change":"exercise","access":"Field or gym test","recognition":"matched","review":"reviewed"}
@@ -6330,12 +6329,12 @@
 {"metric":6544,"age":"reading","behavior":"capacity","change":"learning","access":"Licensed or trained testing"}
 {"metric":6545,"age":"reading","behavior":"capacity","change":"learning","access":"Licensed or trained testing"}
 {"metric":6546,"age":"reading","behavior":"capacity","change":"learning","access":"Licensed or trained testing"}
-{"metric":6547,"age":"reading","behavior":"prior_behavior"}
+{"metric":6547,"age":"reading","behavior":"predicted_task","change":"exercise","access":"Watch distance estimate","recognition":"matched","review":"reviewed"}
 {"metric":6548,"age":"reading","behavior":"prior_behavior"}
 {"metric":6549,"age":"reading","behavior":"prior_behavior"}
-{"metric":6550,"age":"reading","behavior":"capacity","change":"exercise","access":"Running dynamics","recognition":"running"}
-{"metric":6551,"age":"reading","behavior":"capacity","change":"exercise","access":"Running dynamics","recognition":"running"}
-{"metric":6552,"age":"reading","behavior":"capacity","change":"exercise","access":"Running dynamics","recognition":"running"}
+{"metric":6550,"age":"reading","behavior":"gait_mechanics","change":"exercise","access":"Running dynamics","recognition":"running"}
+{"metric":6551,"age":"reading","behavior":"gait_mechanics","change":"exercise","access":"Running dynamics","recognition":"running"}
+{"metric":6552,"age":"reading","behavior":"gait_mechanics","change":"exercise","access":"Running dynamics","recognition":"running"}
 {"metric":6553,"age":"reading","behavior":"state","change":"prior_change","access":"Vitals","recognition":"matched","review":"reviewed"}
 {"metric":6554,"age":"reading","behavior":"state","change":"prior_change","access":"Vitals","recognition":"matched","review":"reviewed"}
 {"metric":6555,"age":"reading","behavior":"state","change":"prior_change","access":"Clinical monitoring"}
@@ -6618,15 +6617,15 @@
 {"metric":6833,"age":"reading","behavior":"prior_behavior"}
 {"metric":6834,"age":"reading","behavior":"history","change":"past"}
 {"metric":6835,"age":"reading","behavior":"history","change":"rolling","access":"Known record or count","recognition":"matched","review":"reviewed"}
-{"metric":6836,"age":"reading","behavior":"prior_behavior"}
-{"metric":6837,"age":"reading","behavior":"environment"}
-{"metric":6838,"age":"reading","behavior":"prior_behavior"}
-{"metric":6839,"age":"reading","behavior":"prior_behavior"}
-{"metric":6840,"age":"reading","behavior":"prior_behavior"}
-{"metric":6841,"age":"reading","behavior":"prior_behavior"}
-{"metric":6842,"age":"reading","behavior":"prior_behavior"}
-{"metric":6843,"age":"reading","behavior":"prior_behavior"}
-{"metric":6844,"age":"reading","behavior":"environment"}
+{"metric":6836,"age":"reading","behavior":"address"}
+{"metric":6837,"age":"reading","behavior":"address"}
+{"metric":6838,"age":"reading","behavior":"address"}
+{"metric":6839,"age":"reading","behavior":"address"}
+{"metric":6840,"age":"reading","behavior":"address"}
+{"metric":6841,"age":"reading","behavior":"address"}
+{"metric":6842,"age":"reading","behavior":"address"}
+{"metric":6843,"age":"reading","behavior":"address"}
+{"metric":6844,"age":"reading","behavior":"address"}
 {"metric":6845,"age":"sequence","behavior":"sequence_state","change":"germline"}
 {"metric":6846,"age":"sequence","behavior":"sequence_state","change":"germline"}
 {"metric":6847,"age":"sequence","behavior":"sequence_state","change":"molecules","access":"Molecular or genetic panel"}
@@ -6649,8 +6648,8 @@
 {"metric":6875,"age":"reading","behavior":"capacity","change":"exercise","access":"Force gauge","recognition":"matched","review":"reviewed"}
 {"metric":6876,"age":"reading","behavior":"capacity","change":"exercise","access":"Clinical exercise assessment"}
 {"metric":6877,"age":"reading","behavior":"capacity","change":"prior_change","access":"Field or gym test","recognition":"matched","review":"reviewed"}
-{"metric":6878,"age":"reading","behavior":"capacity","change":"prior_change","access":"Individual strides"}
-{"metric":6879,"age":"reading","behavior":"capacity","change":"prior_change","access":"Individual strides"}
+{"metric":6878,"age":"reading","behavior":"gait_mechanics","change":"prior_change","access":"Individual strides"}
+{"metric":6879,"age":"reading","behavior":"gait_mechanics","change":"prior_change","access":"Individual strides"}
 {"metric":6880,"age":"reading","behavior":"history","change":"rolling","access":"Known record or count","recognition":"matched","review":"reviewed"}
 {"metric":6881,"age":"reading","behavior":"history","change":"rolling","access":"Chart events over time"}
 {"metric":6882,"age":"reading","behavior":"history","change":"rolling","access":"Chart events over time"}
@@ -6672,7 +6671,7 @@
 {"metric":6898,"age":"reading","behavior":"state","change":"chemistry","access":"Special assay"}
 {"metric":6899,"age":"reading","behavior":"state","change":"prior_change","access":"Special assay"}
 {"metric":6900,"age":"reading","behavior":"state","change":"chemistry","access":"Special assay"}
-{"metric":6901,"age":"reading","behavior":"prior_behavior"}
+{"metric":6901,"age":"reading","behavior":"internal_assay","change":"particle_change","access":"Polymer mass in blood"}
 {"metric":6902,"age":"reading","behavior":"state","change":"chemistry","access":"Special assay"}
 {"metric":6903,"age":"reading","behavior":"state","change":"prior_change","access":"Special assay"}
 {"metric":6904,"age":"reading","behavior":"state","change":"prior_change","access":"Molecular or genetic panel"}
@@ -6726,8 +6725,8 @@
 {"metric":6952,"age":"reading","behavior":"history","change":"family"}
 {"metric":6953,"age":"reading","behavior":"history","change":"past"}
 {"metric":6954,"age":"reading","behavior":"history","change":"past"}
-{"metric":6955,"age":"reading","behavior":"environment"}
-{"metric":6956,"age":"reading","behavior":"prior_behavior"}
+{"metric":6955,"age":"reading","behavior":"address"}
+{"metric":6956,"age":"reading","behavior":"incident"}
 {"metric":6957,"age":"reading","behavior":"history","change":"past"}
 {"metric":6958,"age":"reading","behavior":"capacity","change":"learning","access":"Named cognitive assessment"}
 {"metric":6959,"age":"reading","behavior":"prior_behavior"}
@@ -6812,8 +6811,8 @@
 {"metric":7038,"age":"reading","behavior":"prior_behavior"}
 {"metric":7039,"age":"reading","behavior":"prior_behavior"}
 {"metric":7040,"age":"reading","behavior":"prior_behavior"}
-{"metric":7041,"age":"reading","behavior":"prior_behavior"}
-{"metric":7042,"age":"reading","behavior":"prior_behavior"}
+{"metric":7041,"age":"reading","behavior":"hours_near_smoke"}
+{"metric":7042,"age":"reading","behavior":"hours_near_smoke"}
 {"metric":7043,"age":"reading","behavior":"prior_behavior"}
 {"metric":7044,"age":"reading","behavior":"prior_behavior"}
 {"metric":7045,"age":"reading","behavior":"prior_behavior"}
@@ -6870,7 +6869,7 @@
 {"metric":7096,"age":"reading","behavior":"capacity","change":"skeleton"}
 {"metric":7097,"age":"reading","behavior":"capacity","change":"skeleton"}
 {"metric":7098,"age":"reading","behavior":"capacity","change":"exercise","access":"Field or gym test","recognition":"matched","review":"reviewed"}
-{"metric":7099,"age":"reading","behavior":"capacity","change":"exercise","access":"Individual strides"}
+{"metric":7099,"age":"reading","behavior":"gait_mechanics","change":"exercise","access":"Individual strides"}
 {"metric":7100,"age":"reading","behavior":"capacity","change":"prior_change","access":"Field or gym test","recognition":"matched","review":"reviewed"}
 {"metric":7101,"age":"reading","behavior":"capacity","change":"exercise","access":"Specialized cycling power"}
 {"metric":7102,"age":"reading","behavior":"capacity","change":"exercise","access":"Clinical exercise assessment"}
@@ -6968,3 +6967,5 @@
 {"metric":7194,"age":"derived","behavior":"state","change":"impedance","access":"Raw impedance"}
 {"metric":7195,"age":"derived","behavior":"state","change":"impedance","access":"Raw impedance"}
 {"metric":7196,"age":"reading","behavior":"state","change":"impedance","access":"Special apparatus"}
+{"metric":7197,"age":"reading","behavior":"unscripted"}
+{"metric":7198,"age":"reading","behavior":"treadmill_preferred","change":"exercise","access":"Field or gym test","recognition":"matched","review":"reviewed"}

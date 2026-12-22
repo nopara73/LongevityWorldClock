@@ -1,6 +1,6 @@
 # Technical appendix · Screening decisions
 
-[Return to the 15 steps](../README.md#steps-to-reproduce) · [Run the study](reproduce.md)
+[Return to the 20 steps](../README.md#steps-to-reproduce) · [Run the study](reproduce.md)
 
 ## Reproduce the starting point
 
@@ -43,7 +43,9 @@ The [original age exclusions](../evidence/age_exclusions.jsonl) and new decision
 
 ## State or behavior
 
-The [original behavior decisions](../evidence/behavior_exclusions.jsonl) and additional judgments remove intake, activity prescriptions, adherence and similar scores. An individual's capacity on a standardized test can remain. Ambiguity remains for sleep measurements. Wrist-estimated sleep timing consistency is treated as an observed state, whereas an intended bedtime is a behavior.
+We removed reports of actions, intake and adherence, and readings of the external environment. A measure taken from the person, such as serum cotinine, can remain even if it reveals a past exposure. The [earlier list](../evidence/behavior_exclusions.jsonl) includes exclusions we overturned. The [review](behavior-review.md) gives the decisions and subsequent results. The [history](../provenance/behavior-history.json) pins the previous membership by measurement.
+
+Timing an assigned course at usual pace assesses everyday function. We kept it separate from maximal performance and from the speed a person happens to choose on an ordinary trip. Wrist-estimated sleep timing consistency records an observed state. A bedtime plan records intended behavior.
 
 The judgments in these filters are historical research inputs with the listed corrections. The release does not claim a new systematic review or independent double coding.
 
@@ -66,6 +68,7 @@ For each of the @@n4@@ entries that reached this step we recorded a [route](../e
 | Grip and leg press | A dynamometer or common gym machine can give the specified reading. The two-hand grip sum needs a maximum on each hand. Leg press lacked suitable linked records later. |
 | C-peptide, anti-Müllerian hormone and 24-hour urine volume | A routine lab menu or a graduated container can give the result. Survey coverage and direction are separate questions. |
 | Cystatin C | Included by explicit design. An age-adjusted kidney filtration estimate cannot stand in for the concentration. |
+| Blood cadmium | We counted the [standalone whole-blood order](https://caladx.com/tests/cadmium-blood) and the [metals panel](https://requestatest.com/heavy-metal-blood-test). Both have a route through a standard outpatient draw. This is a separate order with an additional cost. |
 | Direct VO₂max, DXA compartments and high-sensitivity cardiac troponin T | Excluded by the project’s access standard. We screened field, tape and other laboratory alternatives individually. |
 
 This is a judgment about obtaining a reading. Availability and cost vary by country. A common device may disagree with the survey instrument. We have no validation of the clock across home devices.
@@ -143,4 +146,8 @@ The [results](../results/screening.json) include @@men@@ passes in men and @@wom
 
 Yes. In a separate [post-lock check](../lwc/supplement.py) we fitted one curve at a time on the development participants for **all @@tests@@** sex-specific tests. The same age windows, input weights and survey designs apply. We fixed the isolated-curve penalty at 0.01 and curvature multiplier at 1. We scored each curve and the directional rank in the internal holdout using the same measured participants. We adjusted tests of curved concordance and paired improvement as separate families within sex.
 
-[Of the @@failed@@ exclusions](../results/supplement.json), @@hits@@ had above-chance curved rankings in the internal test after adjustment. They were prostate-specific antigen and the triglyceride–glucose index in men and combined grip in women. None showed clear improvement over the directional rank after adjustment. The check did not change the frozen panels.
+Of the [@@failed@@ exclusions across both sexes](../results/supplement.json), @@hits@@ had above-chance curved rankings in the internal test after adjustment. The second comparison asks whether learning a curve improved on the prespecified ranking.
+
+@@curve_comparisons@@
+
+The largest difference was for blood mercury in men. Simply reversing the expected direction gave almost the same result as fitting a curve. None of the improvements cleared the correction for multiple tests. We kept the original screening decisions.

@@ -17,7 +17,8 @@ const stepLabel = (i) => {
 const methodNames = {
     joint: "From finalists to inputs",
     gaps: "Missing tests",
-    groups: "Redundancy",
+    groups: "Grouping",
+    fit: "Fitting the score",
     panel: "Panel size",
     bends: "Curves",
 };
@@ -356,11 +357,11 @@ function quick(i) {
     const examples = [
         [["entry/13", "One idea, six HRV tests"], ["test/7", "Systolic pressure"]],
         [["test/1125", "CRP and hs-CRP"], ["entry/703", "Counting a pulse"], ["test/525", "Procedure time"]],
-        [["test/116", "Estimated filtration"], ["test/117", "Cystatin C"]],
-        [["test/67", "Daily steps"], ["test/39", "Twelve-minute run"]],
+        [["test/116", "Estimated filtration"], ["test/109", "Creatinine"], ["test/117", "Cystatin C"]],
+        [["test/7197", "Everyday pace"], ["test/64", "Timed walk"], ["test/39", "Cooper test"], ["test/1517", "Cotinine"], ["test/1512", "Blood lead"]],
         [["test/26", "Height"], ["test/31", "Waist divided by height"]],
         [["test/1801", "A trip to the dentist"], ["test/52", "Leg press"], ["test/7182", "Leg press power"]],
-        [["test/40", "Running cadence"], ["test/6693", "Estimated oxygen uptake"]],
+        [["test/41", "Ground contact time"], ["test/6693", "Estimated oxygen uptake"]],
         [["test/39", "Cooper distance"], ["test/6693", "The conversion equation"]],
         [["test/6462", "Why HRV fell out"], ["test/911", "Chair rises"]],
         [["test/7", "Systolic pressure"], ["test/8", "Diastolic pressure"]],
@@ -438,6 +439,7 @@ function catRows(i, sex, view) {
             if (view === "kept") return keptIn(m, i, sex);
             if (i === 1 && ["procedure", "rating"].includes(view))
                 return m.decisions[1]?.kind === view;
+            if (i === 3 && view === "exposure") return book.exposures.includes(m.metric);
             if (i >= 6 && i <= 7 && view === "rechecked") return !!m.decisions[i].recheck;
             if (i === 8 && view === "new") return book.newReviews.includes(m.metric);
             if (i === 8 && view === "no")
@@ -544,7 +546,7 @@ function roundHeads(i, sex, view) {
     if (i === 0 && view === "new") return ["New candidate", "Entry and source", "Outcome"];
     if (i === 0 && view === "backfilled") return ["Name and origin", "Outcome or related reading"];
     if (i === 0 && view === "all") return ["Starting entry", "Category", "Unit or scope", "Decision"];
-    if (i === 0 || ["unmapped", "split", "added", "rechecked", "different"].includes(view))
+    if (i === 0 || (i === 1 && ["unmapped", "split", "added", "rechecked", "different"].includes(view)))
         return [
             "Starting entry",
             "Category",
@@ -611,6 +613,7 @@ function browserPage(i, choice, params) {
                     ["kept", "Kept"],
                     ["lost", "Excluded"],
                 ];
+    if (i === 3) views.push(["exposure", "Exposure decisions revisited"]);
     if (i === 6 || i === 7) views.push(["rechecked", "Additional checks"]);
     if (i === 8) views.push(["new", "New to the data search"]);
     if (i === 8) views.push(["no", "No matched profile"]);

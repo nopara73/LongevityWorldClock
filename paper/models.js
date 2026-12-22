@@ -17,7 +17,7 @@ function byModel(s, d) {
         ? prior.toSorted((a, b) => rank(b) - rank(a))
         : [...prior].sort((a, b) => rank(b) - rank(a));
     let h = step(
-        "Step 13 · Choosing a panel",
+        "Step 13 · Inputs",
         "Which finalists give the same ranking?",
         "One person can give three blood pressure readings and a visit average. Giving every version a separate place would reward the number of columns in a survey.",
     );
@@ -94,7 +94,7 @@ function fillStory(s, d) {
     const f = d.factors,
         expl = d.audit.one_test.find((t) => t.metric === 106) || d.audit.one_test[0];
     let h = step(
-        "Step 13 · Missing tests",
+        "Step 14 · Missing tests",
         "How do you compare tests given years apart?",
         s === "men"
             ? "Cystatin C and spirometry never occurred together in our joint sample. Other measurements, such as red cell distribution width, occur alongside both. We asked how much those overlaps tell us."
@@ -202,7 +202,7 @@ function groups(s, d, which) {
         coeff = f.weights,
         ids = f.ids;
     let h = step(
-        "Step 13 · Redundancy",
+        "Step 15 · Shared information",
         "How many votes should waist size get?",
         "Several ratios contain the same waist measurement. If we let every version count equally, making more ratios can change the result without measuring anything new.",
     );
@@ -233,7 +233,32 @@ function groups(s, d, which) {
     );
     h +=
         '<p class="share">Signs indicate relative direction. Reversing every sign gives the same pattern. Shared variation cannot establish a physiological mechanism.</p>';
-    return h + pages(["gaps/" + s, "Check missing tests"], ["panel/" + s, methodNames.panel]);
+    return h + pages(["gaps/" + s, "Check missing tests"], ["fit/" + s, methodNames.fit]);
+}
+function fitting(s, d) {
+    const t = book.tuning.results.find((r) => r.sex === d.curves.sex && r.family === "primary");
+    let h = step(
+        "Step 16 · Fitting the score",
+        "Learning from pairs of peers",
+        "In each pair, one person died while the other was still being followed. The model adds the contributions of the measurements. We want the person who died first to receive the higher score.",
+    );
+    h += '<h2>One hypothetical pair</h2><p>Move the first person’s score above or below the second. Once the order is correct, the C-index gives full credit. A smooth penalty still changes as the comparison becomes clearer. That gives the fitting algorithm a direction to move.</p>';
+    h += `<div class="pairdemo">
+    <label for="pairgap">Earlier death’s score minus the other score</label>
+    <input type="range" id="pairgap" min="-3" max="3" step="0.1" value="0">
+    <div><span>Difference <strong id="gapvalue">0.0</strong></span>
+    <span>Credit in C <strong id="credit">0.5</strong></span>
+    <span>Penalty <strong id="pairloss">0.693</strong></span></div></div>`;
+    h += `<p>The penalty is ln(1 + exp(−difference)). We minimized its weighted average, also penalizing large coefficients, sharp bends and dependence on missing readings. We then compared the fitted models by their actual C-index.</p>
+    <h2>Results in ${s}</h2><p>We tested ${t.smooth.grid.length} combinations of penalties. Each of five development groups took a turn outside the fit. The full panel selected a size penalty of <b>${t.smooth.setting[0]}</b> and a bending penalty of <b>${t.smooth.setting[1]}</b>, with C = ${dec(t.smooth.c, 5)}. These choices preceded the search for a smaller panel.</p>`;
+    h += table(
+        ["Size penalty","Bending penalty","Development C", ...t.runs.map((_, j) => "Fold " + (j + 1))],
+        book.tuning.smooth_settings.map((v, j) => [
+            ...v, dec(t.smooth.grid[j], 5), ...t.runs.map((q) => dec(q.smooth[j], 5)),
+        ]), [1,2,3,4,5,6,7], t.smooth.grid.indexOf(t.smooth.c),
+    );
+    h += '<p class="share">' + docLink("fitting", "How the penalties work") + '</p>';
+    return h + pages(["groups/" + s, "Related measurements"], ["panel/" + s, methodNames.panel]);
 }
 function sizeStory(s, d, which) {
     const path = d.path,
@@ -245,7 +270,7 @@ function sizeStory(s, d, which) {
         u = d.audit.budgets[j],
         a = d.audit.budgets[sel - 1];
     let h = step(
-        "Step 13 · Panel size",
+        "Step 17 · Panel size",
         "What would we lose by doing fewer tests?",
         "A coin flip already gets half the pairs right. We asked how many readings preserved 95% of the improvement above that starting point.",
     );
@@ -355,7 +380,7 @@ function sizeStory(s, d, which) {
         ),
         true,
     );
-    return h + pages(["groups/" + s, "Related tests"], ["bends/" + s, methodNames.bends]);
+    return h + pages(["fit/" + s, "Fitting the score"], ["bends/" + s, methodNames.bends]);
 }
 
 const short = (x, n = 6) => (x == null ? "—" : String(Number(x.toPrecision(n))).replace("-", "−"));
@@ -479,9 +504,8 @@ function bends(s, d, which) {
               t.findIndex((q) => q.metric === example),
           );
     const turns = c.shapes.filter((sh) => sh.turns.length).length;
-    const tuning = book.tuning.results.find((r) => r.sex === c.sex && r.family === "primary");
     let h = step(
-        "Step 13 · Choosing a panel",
+        "Step 18 · Risk curves",
         "Can too little and too much both matter?",
         `A straight line can only reward or penalize more. We let each term bend. In ${s}, ${turns} of ${t.length} fitted terms changed direction inside the data.`,
     );
@@ -502,37 +526,19 @@ function bends(s, d, which) {
         [2, 4],
         i,
     );
-    if (t.some((q) => q.metric === 7048) && t.some((q) => q.metric === 20)) {
-        const waist = t.find((q) => q.metric === 20),
-            ratio = t.find((q) => q.metric === 7048);
-        const pairs = [70, 80, 90, 100, 110, 120].map((v) => {
-            const a = atZ(waist, onScale(waist, v)),
-                b = atZ(ratio, onScale(ratio, v / 45));
-            return [v, plus(a, 4), plus(b, 4), plus(a + b, 4)];
+    const related = t.filter(q => q.fields.includes("waist"));
+    if (related.length > 1) {
+        const demo = d.example;
+        const pairs = [70,80,90,100,110,120].map(waist => {
+            const x = {...demo.example, waist, thigh: 45};
+            const scores = related.map(term => evaluateTerm(term, x, demo.limits).effect);
+            return [waist, ...scores.map(v=>plus(v,4)), plus(scores.reduce((a,b)=>a+b,0),4)];
         });
-        h +=
-            `<h2>What happens if only the waist changes?</h2><p>Hold thigh circumference at 45 cm. From 70 to 80 cm the waist term falls. The waist-to-thigh term rises by more. To see the effect on the score, add both columns. A low point in an isolated term is a poor basis for a personal target.</p>` +
-            table(["Waist, cm", "Waist alone", "Waist / thigh", "Sum of both"], pairs, [1, 2, 3]);
+        const held = related.some(q=>q.fields.includes("tg"))
+            ? ` We also fix triglycerides at ${demo.example.tg} and glucose at ${demo.example.fpg} mg/dL.` : "";
+        h += `<h2>When only waist changes</h2><p>Hold thigh circumference at 45 cm.${held} The score changes by the sum of these ${related.length} contributions. ${s==="women" ? "Going from 70 to 80 cm lowers the waist term alone but raises the total." : "The waist term alone reaches its lowest point later than the sum in this example."}</p>` +
+            table(["Waist, cm", ...related.map(q=>tex(q.name)), "Sum"], pairs, related.map((_,i)=>i+1).concat(related.length+1));
     }
-    h += explain(
-        "All 35 settings for the full panel",
-        `<p>Before reducing the panel we compared penalties for overall coefficient size and bending. The highest weighted concordance across the five development folds chose the highlighted row. These internal comparisons are optimistic for selection.</p>` +
-            table(
-                [
-                    "Size penalty",
-                    "Bending penalty",
-                    "Development C",
-                    ...tuning.runs.map((_, j) => "Fold " + (j + 1)),
-                ],
-                book.tuning.smooth_settings.map((v, j) => [
-                    ...v,
-                    dec(tuning.smooth.grid[j], 5),
-                    ...tuning.runs.map((q) => dec(q.smooth[j], 5)),
-                ]),
-                [1, 2, 3, 4, 5, 6, 7],
-                tuning.smooth.grid.indexOf(tuning.smooth.c),
-            ),
-    );
     h += `<h2>Could we miss a real turn?</h2><p>Yes. In artificial data we know which curves make a U, which make a J and which flatten. Each experiment ran 40 times. Finding more true turns can also create false ones.</p>`;
     h += table(
         [
@@ -577,7 +583,7 @@ function results(s, d) {
         p = d.path.panels;
     const ratios = r.retained;
     let h = step(
-        "Step 14 · Testing the clock",
+        "Step 19 · Testing the clock",
         "Could the shorter list keep 95% of the gain?",
         `On the internal test it kept ${pct(ratios.fraction)} in ${s}. The 95% interval runs from ${pct(ratios.lo)} to ${pct(ratios.hi)}. It crosses the target.`,
     );
@@ -628,7 +634,9 @@ function results(s, d) {
     );
     h +=
         testCI +
-        `<p>We couldn’t establish an overall advantage over straight lines in the selected measurements. The curves still change how particular values score.</p>`;
+        (s === "women"
+            ? "<p>The curves beat straight lines fitted in the original units in the internal test. Once both models used the same transformations, the interval for the difference included zero.</p>"
+            : "<p>Neither comparison with straight lines established an advantage for the curves in the internal test.</p>");
     return (
         h +
         pages(["bends/" + s, "Inspect the curves"], ["direct/" + s, viewNames.direct])
@@ -640,7 +648,7 @@ function direct(s, d) {
         n = a.measured.n;
     const path = d.path;
     let h = step(
-        "Step 14 · Testing the clock",
+        "Step 19 · Testing the clock",
         "Who took every test?",
         n ? `We could apply the calculator to ${fmt(n)} ${s} using their own readings. These records gave ${fmt(a.measured.pairs)} comparable pairs. In the later surveys no one had every required reading.` :
             `No woman had all ${path.panels.small.fields.length} readings measured together. Only NHANES I supplied sedimentation rate, and it didn’t measure most of the other inputs.`,
@@ -656,8 +664,8 @@ function direct(s, d) {
     const check = book.participation[s].direct;
     if(check.omitted.length){
         h += `<h2>How much can we check directly?</h2><p>In development, the largest set measured together had ${check.fields.length} inputs. We kept the same coefficients and dropped only ${termLinks(check.omitted)}. We compared that sum with an estimate of the full equation in the same people.</p>`;
-        h += rowsC([rowC("Measured part of the equation",check.results,"observed_sum"),rowC("Include estimated term",check.results,"reconstructed")]);
-        h += `<p>Change in C, with a 95% interval: ${ci(check.results.deltas["reconstructed-observed_sum"],"diff")}. The partial score has no conversion to years. We still need the missing measurement to test the full equation.</p>`;
+        h += rowsC([rowC("Measured part of the equation",check.results,"observed_sum"),rowC("Include estimated terms",check.results,"reconstructed")]);
+        h += `<p>The change in C, with a 95% interval, was ${ci(check.results.deltas["reconstructed-observed_sum"],"diff")}. The partial score has no conversion to years. We still need the missing tests to evaluate the full equation.</p>`;
     }
     const ninety = path.thresholds["90"],
         short = a.budgets[ninety - 1],
@@ -692,7 +700,7 @@ function robustness(s, d) {
     const a = d.audit,
         b = d.later;
     let h = step(
-        "Step 14 · Testing the clock",
+        "Step 19 · Testing the clock",
         "What if illness is already changing the readings?",
         "A person near death may have lost weight before the exam. We repeated the test starting with people who were still alive and under observation two or five years later.",
     );
@@ -734,7 +742,10 @@ function robustness(s, d) {
         "<p>We kept the measurements and smoothing settings fixed. We fitted the curves and rebuilt the missing-test estimates using only US training records. Both fits then ranked the same pairs. Each difference is the three-country fit minus the US fit.</p>";
     h += refitTable("all");
     const japan = refits.Japan;
-    h += `<p>In Japan, ${fmt(japan.no_selected_term)} of ${fmt(japan.n)} ${s} had none of the terms in the selected equation. For these people the full score came from other measurements. Each percentage counts estimated terms, including among people who had some real readings.</p>`;
+    const coverage = japan.no_selected_term
+        ? `We estimated every term for ${fmt(japan.no_selected_term)} of ${fmt(japan.n)} ${s} in Japan. Hidaka measured HbA1c, which the women’s equation leaves out.`
+        : `All ${fmt(japan.n)} ${s} in Japan had HbA1c measured. In Hidaka this was the only term we could observe.`;
+    h += `<p>${coverage} The percentage counts all estimated terms, including those for people with some measured terms.</p>`;
     if (refit.omitted.length) {
         h += explain("Give both fits exactly the same tests at evaluation",
             "<p>Only the three-country fit could use " + termLinks(refit.omitted) +
@@ -798,44 +809,53 @@ function robustness(s, d) {
     h += testCI;
     return h + pages(["direct/" + s, "Measured records"], ["changes/" + s, viewNames.changes]);
 }
-function revisions(s, d) {
-    const prior = book.previous[s],
-        v = book.previous.prior;
-    let h = step(
-        "Step 14 · Testing the clock",
-        "How did the earlier equations compare?",
-        "The earlier equations were fitted in nine US surveys. We opened the search to six more samples from the US, Costa Rica and Japan, then repeated the screening and fitting.",
-    );
-    h += `<p>${pathLink("test/135", "Sedimentation rate")} and ${pathLink("test/911", "five fast chair rises")} could now compete. Every row below uses the same people for both versions. The people who entered only the new analysis cannot contribute to this comparison.</p>`;
-    h += table(
-        ["Same participants", "N", "Deaths", "Pairs", "Earlier C", "New C", "Change"],
+function pairedEditions(s, release) {
+    const prior = release[s];
+    return table(
+        ["Same participants", "N", "Deaths", "Pairs", "Earlier C", "Current C", "Change (95% CI)"],
         ["audit", "later"].flatMap((k) =>
             ["all", "both_measured"].map((g) => {
                 const v = prior[k][g];
                 return [
                     (k === "audit" ? "Internal" : "Later") +
                         (g === "all" ? " · estimates allowed" : " · all measured"),
-                    fmt(v.n),
-                    fmt(v.deaths),
-                    fmt(v.pairs),
-                    ci(v.estimates.prior),
-                    ci(v.estimates.current),
-                    ci(v.deltas["current-prior"], "diff"),
+                    fmt(v.n), fmt(v.deaths), fmt(v.pairs),
+                    ci(v.estimates.prior), ci(v.estimates.current), ci(v.deltas["current-prior"], "diff"),
                 ];
             }),
-        ),
-        [1, 2, 3, 4, 5, 6],
+        ), [1, 2, 3, 4, 5, 6],
     );
-    h += `<p>The intervals for the paired changes include zero. The comparison covers the whole revision. It cannot tell us the value of any one study.</p><p>${further(book.repo + "/releases/tag/" + v, "Earlier paper and equations")} · ${docLink("cohorts", "Source records")}</p>`;
+}
+function revisions(s) {
+    let h = step(
+        "Step 19 · Testing the clock",
+        "What changed on the same people?",
+        "For each comparison we used the same people and the same survival pairs. An empty row means nobody had both panels measured in full.",
+    );
+    const release = v => further(book.repo + "/releases/tag/" + v, v);
+    h += `<h2>Before the exposure review · ${release(book.revision.prior)}</h2>
+        <p>We reconsidered ${pathLink("step-4/exposure", "the exposure exclusions")}. Blood lead and blood cadmium passed in both groups. We repeated the search for a small panel, refitted the curves and checked the revised equations against their predecessors.</p>`;
+    h += pairedEditions(s, book.revision);
+    h += `<p>The intervals for the change include zero. Both fitting and the measurement list changed. ${docLink("behavior-review", "Follow the revised decisions")}</p>
+        <h2>Before expanding beyond nine US surveys · ${release(book.previous.prior)}</h2>
+        <p>Six more samples from the US, Costa Rica and Japan entered the study. ${pathLink("test/135", "Sedimentation rate")} and ${pathLink("test/911", "five fast chair rises")} could then compete. People included only in the newer analysis cannot contribute to this comparison.</p>`;
+    h += pairedEditions(s, book.previous);
+    h += '<p>Each row compares entire revisions. It cannot tell us the value of any one study. ' + docLink("cohorts", "Source records") + '</p>';
     return h + pages(["robust/" + s, "Other checks"], ["years/" + s, "Calculate an example"]);
 }
 
 function exampleStep(t, values, r) {
-    const [a, b] = t.fields.map((k) => values[k]);
+    const [a, b, c] = t.fields.map((k) => values[k]);
     const label = t.name + " · " + t.unit;
-    let intro =
-        (t.op === "ratio" ? `${a} ÷ ${b} = ` : t.op === "acr" ? `100 × ${a} ÷ ${b} = ` : "") +
-        short(r.value, 10);
+    const expressions = {
+        ratio: `${a} ÷ ${b}`,
+        acr: `100 × ${a} ÷ ${b}`,
+        arm: `${a} − π × ${b} ÷ 10`,
+        tyg: `ln(${a} × ${b} ÷ 2)`,
+        tyg_waist: `${a} × ln(${b} × ${c} ÷ 2)`,
+        lap: `${a > t.offset ? "("+a+" − "+t.offset+")" : "1"} × 0.01129 × ${b}`,
+    };
+    const intro = (expressions[t.op] ? expressions[t.op] + " = " : "") + short(r.value, 10);
     const z = r.z,
         left = t.knots[0],
         last = t.knots.length - 1,
@@ -864,7 +884,7 @@ function ageExample(s, d, which) {
         result = evaluate(m, profile),
         S = result.score;
     let h = step(
-        "Step 15 · From a score to years",
+        "Step 20 · From a score to years",
         "Follow one person through the equation",
         `Our fictional example gives ${dec(result.years, 1)} years. You can check every contribution below, or ${further(book.latest + "#example/" + s, "open this example in the live calculator")} and change a reading.`,
     );
@@ -936,7 +956,7 @@ function distribution(s, d) {
         q = r.synthetic,
         a = r.annual;
     let h = step(
-        "Step 15 · Reference years",
+        "Step 20 · Reference years",
         "Why doesn’t the typical 20-year-old score 20?",
         `A score can be typical at several ages. Instead of picking one of them, give each adult year equal weight. Start at 18 and add the share at each age with a lower score.`,
     );
@@ -1027,11 +1047,11 @@ function recovery(s, d) {
     const r = d.reference,
         rows = Object.values(r.recovery);
     let h = step(
-        "Step 15 · Missing readings in the reference",
+        "Step 20 · Missing readings in the reference",
         "What goes wrong if you guess once?",
         `A good single guess often lands near the middle. Guessing once for everyone can make the reference look too uniform and leave extreme scores looking rarer than they really are.`,
     );
-    h += `<p>We borrowed actual patterns of missing tests from development participants of the same age and sex. ${rows[0].partial ? "We could only test the part of the equation observed together. No woman in this reference had ESR. We omitted its contribution before comparing the two distributions." : "We could test the complete panel in people with all the readings measured."}</p>
+    h += `<p>We borrowed actual patterns of missing tests from development participants of the same age and sex. ${rows[0].partial ? "We could only test the part of the equation observed together. The reference lacks sedimentation rate. We also had to omit blood cadmium for this check." : "We could test the complete panel in people with all the readings measured."}</p>
  <p>First we predicted one score. Then we simulated possible readings using other tests. Finally we let age and survey inform the reference population’s missing values. A real user enters every reading, with no age input.</p>`;
     const nm = (v) => (v.omitted.length ? "Without " + termLinks(v.omitted) : "All selected terms");
     h += table(
@@ -1078,7 +1098,7 @@ function projection(s, d) {
     const r = d.reference,
         S = r.sensitivity;
     let h = step(
-        "Step 15 · Older ages",
+        "Step 20 · Older ages",
         "Why the clock can go past 80",
         `If the last reference age were 79, the most we could add to 18 would be 62. Even the highest scores would stop at 80. Continuing beyond that point requires an assumption.`,
     );

@@ -111,9 +111,9 @@ def test_sequential_decisions_must_be_explicit():
     for i in range(2, 8):
         assert evidence[i].keys() == stages[i - 1]
         assert {k for k, row in evidence[i].items() if row["allow"]} == stages[i]
-    # Filtration estimate, daily steps, stature, gum attachment loss, cadence,
+    # Filtration estimate, daily steps, stature, gum attachment loss, running mechanics,
     # Cooper conversion. Each has a different first reason for exclusion.
-    for i, k in enumerate((116, 67, 26, 1801, 40, 6693), 2):
+    for i, k in enumerate((116, 67, 26, 1801, 41, 6693), 2):
         assert k in stages[i - 1] - stages[i]
     # A recognition recorded in the earlier order cannot override an earlier exclusion.
     assert 26 in lookup("recognition") and 26 not in evidence[6]
@@ -144,9 +144,16 @@ def test_newly_reached_candidates_complete_followup():
     pressure = [r for r in phases if r["metric"] == 742]
     assert {r["sex"] for r in pressure if r["r10"]} == {1, 2}
     tests = read_json(RESULTS / "screening.json")["tests"]
-    assert {(t["sex"], t["metric"]) for t in tests if t["metric"] in gained} == {(1, 742), (2, 742)}
+    assert {(t["sex"], t["metric"]) for t in tests if t["metric"] in gained} == {
+        (1, 742),
+        (2, 742),
+        (1, 1512),
+        (2, 1512),
+        (1, 2125),
+        (2, 2125),
+        (1, 2145),
+    }
     for i, side in enumerate(("men", "women"), 1):
-        assert (
-            sorted(t["metric"] for t in tests if t["sex"] == i and t["pass"])
-            == old["finalists"][side]
+        assert sorted(t["metric"] for t in tests if t["sex"] == i and t["pass"]) == sorted(
+            old["finalists"][side] + [1512, 2125]
         )

@@ -406,7 +406,6 @@
 {"metric":1440,"match":"Measurement variant","target":"Urinary sodium","doc":31,"ref":"https://journals.cardiol.br/wp-content/uploads/articles_xml/1678-4170-abc-122-09-e20250624-50624/1678-4170-abc-122-09-e20250624-50624-en.pdf"}
 {"metric":1457,"match":"Measurement variant","target":"Urinary potassium","doc":34}
 {"metric":1458,"match":"Measurement variant","target":"Urinary sodium","doc":31,"ref":"https://journals.cardiol.br/wp-content/uploads/articles_xml/1678-4170-abc-122-09-e20250624-50624/1678-4170-abc-122-09-e20250624-50624-en.pdf"}
-{"metric":1459,"match":"Measurement variant","target":"Urinary sodium","doc":31,"ref":"https://journals.cardiol.br/wp-content/uploads/articles_xml/1678-4170-abc-122-09-e20250624-50624/1678-4170-abc-122-09-e20250624-50624-en.pdf"}
 {"metric":1488,"match":"Direct mention","target":"24-hour urinary sodium excretion","doc":3,"ref":"https://www.ncbi.nlm.nih.gov/books/NBK545429/"}
 {"metric":1512,"match":"Direct mention","target":"Blood lead","doc":60,"ref":"https://iris.who.int/server/api/core/bitstreams/47967c06-bfa9-44b8-9f2b-52f04a353c05/content"}
 {"metric":1520,"match":"Measurement variant","target":"Urinary creatinine","doc":34}
@@ -976,7 +975,7 @@
 {"metric":2229,"match":"Measurement variant","target":"Mercury exposure","doc":34}
 {"metric":2230,"match":"Measurement variant","target":"Mercury exposure","doc":34}
 {"metric":2231,"match":"Measurement variant","target":"Mercury exposure","doc":34}
-{"metric":2097,"match":"Measurement variant","target":"Arsenic exposure","doc":30}
+{"metric":2097,"match":"Proxy","target":"Arsenic exposure","doc":30}
 {"metric":2470,"match":"Measurement variant","target":"Arsenic exposure","doc":30}
 {"metric":1539,"match":"Measurement variant","target":"Lead exposure","doc":60}
 {"metric":2908,"match":"Measurement variant","target":"Lipoprotein(a)","doc":31,"ref":"https://journals.cardiol.br/wp-content/uploads/articles_xml/1678-4170-abc-122-09-e20250624-50624/1678-4170-abc-122-09-e20250624-50624-en.pdf"}
@@ -1407,3 +1406,5 @@
 {"metric":6644,"match":"Proxy","target":"Pancreatic beta-cell function","doc":33,"note":"The standards assess endogenous insulin production with C-peptide in selected situations. HOMA1-β estimates basal secretory function from fasting insulin and glucose. These tests answer different clinical questions.","recheck":true,"ref":"https://doi.org/10.2337/dc26-S002"}
 {"metric":6861,"match":"Proxy","target":"Aerobic endurance","doc":11,"note":"Distance covered by propelling a wheelchair on a six-minute course tests sustained effort. Propulsion skill and chair design also affect the distance.","recheck":true}
 {"metric":6863,"match":"Measurement variant","target":"Ankle flexibility","doc":11,"note":"The guidelines distinguish joint range of motion from strength. Knee-to-wall distance measures usable ankle dorsiflexion under load.","recheck":true}
+{"metric":7198,"match":"Measurement variant","target":"Gait speed","doc":52,"ref":"https://aarhus.dk/media/4bfktvht/world-guidelines-for-falls-prevention-and-mangagement-for-older-adults_okt-2022.pdf"}
+{"metric":1530,"doc":1,"match":"Proxy","target":"Fluoride exposure"}

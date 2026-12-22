@@ -1488,12 +1488,68 @@
     "note": "Test or age mismatch"
   },
   {
+    "metric": 1436,
+    "name": "Sodium, Urine",
+    "unit": "mg/dL",
+    "status": "No matched data",
+    "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2013/DataFiles/SSLT_H_R.htm",
+    "note": "NHANES restricts its examination urine electrolyte files to research data centers. We did not obtain a participant-level release linked to mortality elsewhere. Sodium in blood and daily excretion are separate readings."
+  },
+  {
     "metric": 1454,
     "name": "Transferrin",
     "unit": "mg/dL",
     "status": "No matched data",
     "source": "https://wwwn.cdc.gov/nchs/nhanes/search/default.aspx",
     "note": "No qualifying file"
+  },
+  {
+    "metric": 1512,
+    "name": "Blood lead",
+    "unit": "µg/dL",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 1517,
+    "name": "Serum cotinine",
+    "unit": "ng/mL",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 1529,
+    "name": "Exhaled carbon monoxide",
+    "unit": "ppm",
+    "status": "No matched data",
+    "source": "https://biolincc.nhlbi.nih.gov/studies/framoffspring/",
+    "note": "Exhaled carbon monoxide was recorded in longitudinal research. We did not obtain an unrestricted file with this breath reading and individual survival times. Blood carboxyhemoglobin was not substituted."
+  },
+  {
+    "metric": 1530,
+    "name": "Fluoride, urine",
+    "unit": "mg/L",
+    "status": "No matched data",
+    "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2015/DataFiles/UFLDE_I.htm",
+    "note": "The NHANES urine file covers ages 6–19. We lacked an adult reference and compatible individual mortality follow-up. A drinking-water concentration cannot fill the gap."
+  },
+  {
+    "metric": 1534,
+    "name": "Urinary iodine",
+    "unit": "µg/L",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 1539,
+    "name": "Urinary lead",
+    "unit": "µg/L",
+    "status": "Measured",
+    "source": null,
+    "note": null
   },
   {
     "metric": 1561,
@@ -1523,6 +1579,62 @@
     "metric": 1770,
     "name": "LogMAR, initial",
     "unit": "logMAR",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 2097,
+    "name": "Total urinary arsenic",
+    "unit": "µg/L",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 2125,
+    "name": "Blood cadmium",
+    "unit": "µg/L",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 2145,
+    "name": "Blood mercury",
+    "unit": "µg/L",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 2168,
+    "name": "Total urinary cotinine",
+    "unit": "ng/mL",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 2231,
+    "name": "Urinary mercury",
+    "unit": "µg/L",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 2291,
+    "name": "Nicotine, urine",
+    "unit": "ng/mL",
+    "status": "No matched data",
+    "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/UCOT_J.htm",
+    "note": "NHANES assayed nicotine only when urine cotinine reached 20 ng/mL. Selection depended directly on exposure. No unselected age reference with compatible mortality data was acquired."
+  },
+  {
+    "metric": 2475,
+    "name": "Urinary cadmium",
+    "unit": "µg/L",
     "status": "Measured",
     "source": null,
     "note": null
@@ -1729,11 +1841,11 @@
   },
   {
     "metric": 6537,
-    "name": "Timed 20-foot walk speed",
+    "name": "Six-meter usual gait speed",
     "unit": "m/s",
     "status": "Separate protocol without medians",
     "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7522423/",
-    "note": "Usual gait speed over ~6 m"
+    "note": "The six-metre protocol lacked usable sex-specific medians across the age range and a matching longitudinal series. We did not substitute the 20-foot time."
   },
   {
     "metric": 6538,

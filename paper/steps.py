@@ -25,13 +25,14 @@ CHAPTERS = [
     ("Require a consistent age-related trend", "trajectories", "Age trend"),
     ("Require that trend to be unambiguously unfavorable", "direction", "Direction"),
     ("Require mortality prediction among peers", "screen", "Mortality"),
-    ("Select sparse panels and tune each biomarker curve", "model", "Choosing a panel"),
-    ("Check the predictions on held-out people", "performance", "Testing the clock"),
-    (
-        "Convert scores to years using age-informed reference distributions",
-        "years",
-        "Reading the clock",
-    ),
+    ("Count the readings behind each biomarker", "model", "Inputs"),
+    ("Estimate missing measurements and check the estimates", "missing", "Missing readings"),
+    ("Group biomarkers that carry similar information", "groups", "Shared information"),
+    ("Fit a score that ranks mortality risk", "ranking", "Fitting the score"),
+    ("Find how few readings keep 95% of the gain over chance", "panel", "Panel size"),
+    ("Check for U-shaped curves and plateaus", "risk-curves", "Risk curves"),
+    ("Test the equations on people held out of training", "performance", "Testing the clock"),
+    ("Convert the mortality score to years", "years", "Reading the clock"),
 ]
 STEPS = [(name, page) for name, page, _ in CHAPTERS]
 TITLES = {page: name for name, page in STEPS}
@@ -45,6 +46,11 @@ def navigation():
         view = {
             "inventory": "inventory",
             "model": "joint",
+            "missing": "gaps",
+            "groups": "groups",
+            "ranking": "fit",
+            "panel": "panel",
+            "risk-curves": "bends",
             "performance": "results",
             "years": "years",
         }.get(page, f"r{i}")

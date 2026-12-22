@@ -1,22 +1,22 @@
 {
   "summary": {
     "r8": {
-      "men": 168,
-      "women": 167,
-      "either": 168,
-      "both": 167
+      "men": 177,
+      "women": 176,
+      "either": 177,
+      "both": 176
     },
     "r9": {
-      "men": 104,
-      "women": 112,
-      "either": 128,
-      "both": 88
+      "men": 111,
+      "women": 116,
+      "either": 135,
+      "both": 92
     },
     "r10": {
-      "men": 53,
-      "women": 62,
-      "either": 64,
-      "both": 51
+      "men": 56,
+      "women": 64,
+      "either": 67,
+      "both": 53
     }
   },
   "rows": [
@@ -285,10 +285,10 @@
       "sex": 1,
       "name": "Usual 20-foot walk speed",
       "unit": "m/s",
-      "r8": true,
+      "r8": false,
       "r9": false,
       "r10": false,
-      "reason": "Inconsistent or insufficient trend"
+      "reason": "No young reference"
     },
     {
       "metric": 71,
@@ -2184,6 +2184,79 @@
       "favorable": "unclear"
     },
     {
+      "metric": 1512,
+      "sex": 1,
+      "name": "Blood lead",
+      "unit": "µg/dL",
+      "r8": true,
+      "r9": true,
+      "r10": true,
+      "reason": "Pass",
+      "sign": 1,
+      "bracket": [
+        20,
+        24
+      ],
+      "level": 1.83470818,
+      "fit_age": 20,
+      "first_age": 20,
+      "last_age": null,
+      "external": false,
+      "favorable": "lower"
+    },
+    {
+      "metric": 1517,
+      "sex": 1,
+      "name": "Serum cotinine",
+      "unit": "ng/mL",
+      "r8": true,
+      "r9": true,
+      "r10": false,
+      "reason": "Uncertain direction",
+      "sign": -1,
+      "bracket": [
+        20,
+        24
+      ],
+      "level": 2.19239168,
+      "fit_age": 20,
+      "first_age": 20,
+      "last_age": null,
+      "external": false,
+      "favorable": "unclear"
+    },
+    {
+      "metric": 1534,
+      "sex": 1,
+      "name": "Urinary iodine",
+      "unit": "µg/L",
+      "r8": true,
+      "r9": false,
+      "r10": false,
+      "reason": "Unresolved reversal"
+    },
+    {
+      "metric": 1539,
+      "sex": 1,
+      "name": "Urinary lead",
+      "unit": "µg/L",
+      "r8": true,
+      "r9": true,
+      "r10": false,
+      "reason": "Uncertain direction",
+      "sign": 1,
+      "bracket": [
+        25,
+        29
+      ],
+      "level": 0.47435154,
+      "fit_age": 29,
+      "first_age": 25,
+      "last_age": null,
+      "external": false,
+      "favorable": "unclear"
+    },
+    {
       "metric": 1587,
       "sex": 1,
       "name": "Urine volume at first void",
@@ -2245,6 +2318,110 @@
       "last_age": null,
       "external": false,
       "favorable": "lower"
+    },
+    {
+      "metric": 2097,
+      "sex": 1,
+      "name": "Total urinary arsenic",
+      "unit": "µg/L",
+      "r8": true,
+      "r9": false,
+      "r10": false,
+      "reason": "Inconsistent or insufficient trend"
+    },
+    {
+      "metric": 2125,
+      "sex": 1,
+      "name": "Blood cadmium",
+      "unit": "µg/L",
+      "r8": true,
+      "r9": true,
+      "r10": true,
+      "reason": "Pass",
+      "sign": 1,
+      "bracket": [
+        20,
+        24
+      ],
+      "level": 0.26184175,
+      "fit_age": 20,
+      "first_age": 20,
+      "last_age": null,
+      "external": false,
+      "favorable": "lower"
+    },
+    {
+      "metric": 2145,
+      "sex": 1,
+      "name": "Blood mercury",
+      "unit": "µg/L",
+      "r8": true,
+      "r9": true,
+      "r10": true,
+      "reason": "Pass",
+      "sign": 1,
+      "bracket": [
+        20,
+        24
+      ],
+      "level": 0.59102607,
+      "fit_age": 20,
+      "first_age": 20,
+      "last_age": null,
+      "external": false,
+      "favorable": "lower"
+    },
+    {
+      "metric": 2168,
+      "sex": 1,
+      "name": "Total urinary cotinine",
+      "unit": "ng/mL",
+      "r8": true,
+      "r9": true,
+      "r10": false,
+      "reason": "Uncertain direction",
+      "sign": -1,
+      "bracket": [
+        20,
+        24
+      ],
+      "level": 136.13356764,
+      "fit_age": 20,
+      "first_age": 20,
+      "last_age": null,
+      "external": false,
+      "favorable": "unclear"
+    },
+    {
+      "metric": 2231,
+      "sex": 1,
+      "name": "Urinary mercury",
+      "unit": "µg/L",
+      "r8": true,
+      "r9": false,
+      "r10": false,
+      "reason": "Unresolved reversal"
+    },
+    {
+      "metric": 2475,
+      "sex": 1,
+      "name": "Urinary cadmium",
+      "unit": "µg/L",
+      "r8": true,
+      "r9": true,
+      "r10": false,
+      "reason": "Uncertain direction",
+      "sign": 1,
+      "bracket": [
+        20,
+        24
+      ],
+      "level": 0.17077301,
+      "fit_age": 20,
+      "first_age": 20,
+      "last_age": null,
+      "external": false,
+      "favorable": "unclear"
     },
     {
       "metric": 2655,
@@ -3189,10 +3366,10 @@
       "sex": 2,
       "name": "Usual 20-foot walk speed",
       "unit": "m/s",
-      "r8": true,
+      "r8": false,
       "r9": false,
       "r10": false,
-      "reason": "Inconsistent or insufficient trend"
+      "reason": "No young reference"
     },
     {
       "metric": 71,
@@ -5143,6 +5320,79 @@
       "reason": "Unresolved reversal"
     },
     {
+      "metric": 1512,
+      "sex": 2,
+      "name": "Blood lead",
+      "unit": "µg/dL",
+      "r8": true,
+      "r9": true,
+      "r10": true,
+      "reason": "Pass",
+      "sign": 1,
+      "bracket": [
+        20,
+        24
+      ],
+      "level": 1.11936056,
+      "fit_age": 20,
+      "first_age": 20,
+      "last_age": null,
+      "external": false,
+      "favorable": "lower"
+    },
+    {
+      "metric": 1517,
+      "sex": 2,
+      "name": "Serum cotinine",
+      "unit": "ng/mL",
+      "r8": true,
+      "r9": true,
+      "r10": false,
+      "reason": "Uncertain direction",
+      "sign": -1,
+      "bracket": [
+        20,
+        24
+      ],
+      "level": 0.26837387,
+      "fit_age": 20,
+      "first_age": 20,
+      "last_age": null,
+      "external": false,
+      "favorable": "unclear"
+    },
+    {
+      "metric": 1534,
+      "sex": 2,
+      "name": "Urinary iodine",
+      "unit": "µg/L",
+      "r8": true,
+      "r9": false,
+      "r10": false,
+      "reason": "Unresolved reversal"
+    },
+    {
+      "metric": 1539,
+      "sex": 2,
+      "name": "Urinary lead",
+      "unit": "µg/L",
+      "r8": true,
+      "r9": true,
+      "r10": false,
+      "reason": "Uncertain direction",
+      "sign": 1,
+      "bracket": [
+        30,
+        34
+      ],
+      "level": 0.38690554,
+      "fit_age": 30,
+      "first_age": 30,
+      "last_age": null,
+      "external": false,
+      "favorable": "unclear"
+    },
+    {
       "metric": 1587,
       "sex": 2,
       "name": "Urine volume at first void",
@@ -5193,6 +5443,77 @@
       "last_age": null,
       "external": false,
       "favorable": "lower"
+    },
+    {
+      "metric": 2097,
+      "sex": 2,
+      "name": "Total urinary arsenic",
+      "unit": "µg/L",
+      "r8": true,
+      "r9": false,
+      "r10": false,
+      "reason": "Inconsistent or insufficient trend"
+    },
+    {
+      "metric": 2125,
+      "sex": 2,
+      "name": "Blood cadmium",
+      "unit": "µg/L",
+      "r8": true,
+      "r9": true,
+      "r10": true,
+      "reason": "Pass",
+      "sign": 1,
+      "bracket": [
+        20,
+        24
+      ],
+      "level": 0.27732883,
+      "fit_age": 20,
+      "first_age": 20,
+      "last_age": null,
+      "external": false,
+      "favorable": "lower"
+    },
+    {
+      "metric": 2145,
+      "sex": 2,
+      "name": "Blood mercury",
+      "unit": "µg/L",
+      "r8": true,
+      "r9": false,
+      "r10": false,
+      "reason": "Unresolved reversal"
+    },
+    {
+      "metric": 2168,
+      "sex": 2,
+      "name": "Total urinary cotinine",
+      "unit": "ng/mL",
+      "r8": true,
+      "r9": false,
+      "r10": false,
+      "reason": "Unresolved reversal"
+    },
+    {
+      "metric": 2231,
+      "sex": 2,
+      "name": "Urinary mercury",
+      "unit": "µg/L",
+      "r8": true,
+      "r9": false,
+      "r10": false,
+      "reason": "Unresolved reversal"
+    },
+    {
+      "metric": 2475,
+      "sex": 2,
+      "name": "Urinary cadmium",
+      "unit": "µg/L",
+      "r8": true,
+      "r9": false,
+      "r10": false,
+      "reason": "Unresolved reversal"
     },
     {
       "metric": 2655,

@@ -145,6 +145,16 @@ class Study:
         self.tuning = dataset("tuning")
         self.reference = dataset("reference")
         self.comparison = read_json(ROOT / "provenance" / "access-comparison.json")
+        self.behavior = read_json(ROOT / "provenance" / "behavior-history.json")
+        self.revision = read_json(ROOT / "provenance" / "behavior-comparison.json")
+        self.exposures = sorted(
+            k
+            for key, group in self.behavior["prior_stops"].items()
+            if key != "other"
+            for k in group
+        )
+        if self.revision["prior"] != self.behavior["edition"]:
+            raise ValueError("The screening and score comparisons refer to different releases")
         self.phase = {(i["sex"], i["metric"]): i for i in self.phases["rows"]}
         self.survivors = [
             *self.screen["rounds"],

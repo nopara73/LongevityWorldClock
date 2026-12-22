@@ -53,7 +53,7 @@ def test_all_inventory_rows_can_be_traced():
     assert ledger.metric(135)["men"]["exit"] == "selection"
     for sex, side in enumerate(("men", "women"), 1):
         counts = Counter(ledger.metric(k)[side]["exit"] for k in ledger.stages[-1])
-        assert counts[None] == (6 if sex == 1 else 11)
+        assert counts[None] == (11 if sex == 1 else 16)
         for i in (8, 9, 10):
             phase = sum(row[f"r{i}"] for (k, j), row in ledger.phase.items() if j == sex)
             assert len(ledger.stages[-1]) - sum(counts[j] for j in range(8, i + 1)) == phase

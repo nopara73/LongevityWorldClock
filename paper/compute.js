@@ -32,7 +32,7 @@ function invalidReading(value, limits) {
   return null;
 }
 function evaluateTerm(t, readings, limits) {
-  const [x, y] = t.fields.map(k => readings[k]);
+  const [x, y, z3] = t.fields.map(k => readings[k]);
   for (const key of t.fields) {
     const v = readings[key];
     if (v === null || v === undefined) return {error: "missing"};
@@ -43,6 +43,10 @@ function evaluateTerm(t, readings, limits) {
     case "identity": v = x; break;
     case "ratio": v = x / y; break;
     case "acr": v = 100 * x / y; break;
+    case "arm": v = x - Math.PI * y / 10; break;
+    case "tyg": v = Math.log(x * y / 2); break;
+    case "tyg_waist": v = x * Math.log(y * z3 / 2); break;
+    case "lap": v = (x > t.offset ? x - t.offset : 1) * (0.01129 * y); break;
     default: throw new Error("Unrecognized calculation");
   }
   if (!Number.isFinite(v) || (t.log && v <= 0)) return {error: "undefined"};

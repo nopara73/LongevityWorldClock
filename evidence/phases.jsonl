@@ -13,7 +13,6 @@
 {"metric":31,"men":"+","women":"+","note":"Strong sustained rise followed by a plateau."}
 {"metric":32,"men":"+","women":"+","note":"Small male sag after 70 is minor relative to the rise and is not a distinct aging phase."}
 {"metric":53,"men":"-:20-44","women":"-:20-44","note":"Strength peaks in early adulthood and then falls. Costa Rican dominant-hand maxima and US best-of-either trials differ in level."}
-{"metric":64,"men":"n","women":"n","note":"US walking speed falls after age 50 but the available young treadmill and older field tests do not establish a common peak."}
 {"metric":71,"men":"+","women":"+:42-56","note":"Sleep time rises later. Women have a modest midlife minimum."}
 {"metric":72,"men":"-","women":"f","note":"Male medians shift from 15 minutes to 10. The female median is unchanged."}
 {"metric":73,"men":"+","women":"+:33-50","note":"Wake time increases after a plateau in men and a midlife low in women."}
@@ -67,6 +66,7 @@
 {"metric":137,"men":"f","women":"f","note":"Both shallow U profiles are nearly flat and unsupported by a clear sequence of observed medians."}
 {"metric":138,"men":"-","women":"-","note":"The general decline has a modest late shoulder in men and a small final uptick in women."}
 {"metric":139,"men":"n","women":"-:20-48","note":"Irregular male pattern. Female peak before an abrupt fall toward a low plateau."}
+{"metric":140,"men":"f","women":"f","note":"The fitted median is flat in both groups. Integer strip readings give little resolution."}
 {"metric":142,"men":"-","women":"-","note":"Downward shift with stable portions on a coarse scale."}
 {"metric":143,"men":"f","women":"f","note":"The median stays at one bowel movement per day."}
 {"metric":156,"men":"+","women":"+","note":"Hearing thresholds increase, with a pause in midlife."}
@@ -79,10 +79,15 @@
 {"metric":528,"men":"+","women":"+","note":"Systolic pressure increases across adulthood at the first reading."}
 {"metric":529,"men":"+","women":"+","note":"Similar sustained rise at the second reading."}
 {"metric":545,"men":"+","women":"+","note":"Corrected intervals lengthen in both groups. The increase in women slows in later adulthood."}
+{"metric":556,"men":"r","women":"r","note":"The automated diastolic median peaks in midlife, then falls in both groups. The long follow-up subset starts too late to explain away the reversal."}
 {"metric":558,"men":"r","women":"f","note":"Men rise then fall. The overall female median stays level despite a small drop in the early surveys."}
+{"metric":678,"men":"r","women":"r","note":"The P-wave axis increases to the late sixties and then falls. A downturn remains in both survivor curves."}
+{"metric":682,"men":"+","women":"+","note":"The typical PR interval lengthens in both groups. The increase also appears among people who lived another 15 years."}
 {"metric":690,"men":"f","women":"f","note":"Men have little change in QRS duration. Women show a small rise and fall of about two milliseconds, with no sustained trend."}
 {"metric":691,"men":"+:25-46","women":"+","note":"The interval dips slightly in younger men before lengthening. In women it generally lengthens, with a midlife plateau."}
 {"metric":718,"men":"r","women":"f","note":"The male profile first falls and then rises. The female median stays constant."}
+{"metric":742,"men":"+","women":"+","note":"Automated systolic pressure rises after a plateau in younger men and throughout adult life in women. Only the older cohorts contribute deaths."}
+{"metric":779,"men":"f","women":"n","note":"The fitted gap is flat in men. In women a small rise at the oldest ages follows a long plateau. In the waves with longer follow-up, the median changes direction more than once."}
 {"metric":792,"men":"-","women":"n","note":"Men fall steadily. Women have repeated turns unsupported by consistent band medians."}
 {"metric":847,"men":"+","women":"+:20-39*69","note":"Men rise through midlife with no reversal in the main fit. The downturn in women after 69 disappears in the 15-year survivor check. Their early minimum is shallow."}
 {"metric":850,"men":"-","women":"r","note":"Falling then stable in men. Substantial recovery from a female trough."}
@@ -120,9 +125,19 @@
 {"metric":1230,"men":"r","women":"+*58","note":"The male downturn persists before a rebound at the edge of follow-up. In women the fall after 58 disappears among 15-year survivors."}
 {"metric":1235,"men":"r","women":"+","note":"Male profile turns down again after midlife. Overall female profile plateaus despite a downturn in the earlier surveys."}
 {"metric":1239,"men":"+:20-45","women":"r","note":"Men's initially low plateau precedes increased concentration. Women have a second trough and marked rebound."}
+{"metric":1512,"men":"+","women":"+","note":"Blood lead rises in both sexes. Women have a shallow plateau around ages 60–70. Survey period and birth cohort can both affect lead exposure."}
+{"metric":1517,"men":"-","women":"-","note":"Serum cotinine falls in both sexes. Women have a midlife plateau. Smoking patterns and laboratory reporting limits can affect the trend."}
+{"metric":1534,"men":"r","women":"r","note":"Urinary iodine drops for roughly half of adult life and rises again. The midlife trough remains in the earlier surveys."}
+{"metric":1539,"men":"+:20-38","women":"+:20-38","note":"Both series rise after a low around 30. Men have a midlife shoulder and a less consistent pattern in the earlier surveys. Women level off."}
 {"metric":1587,"men":"-","women":"n","note":"Male first void volumes decline after a plateau. Female values oscillate."}
 {"metric":1594,"men":"-","women":"-","note":"Sustained decline in mid-expiratory flow."}
 {"metric":1770,"men":"+","women":"+","note":"The median moves from near zero to about 0.1 logMAR in each sex. This step occurs earlier in women."}
+{"metric":2097,"men":"n","women":"n","note":"The middle of the distribution shifts little apart from a late bump in men. The direction changes repeatedly in women."}
+{"metric":2125,"men":"+","women":"+","note":"Blood cadmium rises after a long early plateau in men. In women, two periods of increase flank a midlife plateau."}
+{"metric":2145,"men":"+","women":"r","note":"Men show a rise followed by a broad plateau with a small dip. In women the decline after the mid-50s largely reverses the earlier rise and persists in the survivor comparison."}
+{"metric":2168,"men":"-","women":"r","note":"Male urine cotinine generally falls, with highly unstable young medians in this one survey. The female curve rebounds between the mid-30s and late 50s before dropping again. No 15-year comparison is available."}
+{"metric":2231,"men":"r","women":"r","note":"Urine mercury rises through middle age then falls substantially. The decline remains among people alive 15 years later."}
+{"metric":2475,"men":"+","women":"r","note":"Male urinary cadmium increases throughout the pooled age range. The female downturn after the late 60s persists in the earlier surveys among 15-year survivors."}
 {"metric":2655,"men":"r","women":"+","note":"Male post-peak fall persists. Women have a plateau after a sustained rise."}
 {"metric":2719,"men":"r","women":"+","note":"The estimated VLDL and calculated remnant measures reuse triglycerides."}
 {"metric":6480,"men":"-","women":"n","note":"Sleep length variability falls in men after a midlife shoulder. Women's trend depends heavily on one early group."}
@@ -140,6 +155,7 @@
 {"metric":6639,"men":"+","women":"+","note":"The conicity index increases with age."}
 {"metric":6640,"men":"+","women":"+","note":"Small terminal declines relative to the broad increase. Earlier female surveys reverse more markedly."}
 {"metric":6641,"men":"-","women":"-","note":"Weight-relative grip declines beginning with the first age groups."}
+{"metric":6644,"men":"-:20-44","women":"-","note":"The male median falls after a broad high in the thirties. The female median falls steeply early on and more slowly after midlife."}
 {"metric":6645,"men":"r","women":"-:20-42*69","note":"The male rebound persists in survivors. The small female rebound is weak in survivors. Inverse of HOMA-IR."}
 {"metric":6656,"men":"-","women":"-:20-33","note":"Recovery speed declines over available test ages, ending near 50."}
 {"metric":6888,"men":"-","women":"-","note":"Concentrations fall across adulthood."}
@@ -159,10 +175,3 @@
 {"metric":7086,"men":"r","women":"r","note":"Subtracting one from the total-to-HDL ratio preserves the late downward turn in both sexes, even among survivors."}
 {"metric":7087,"men":"-","women":"-","note":"The ratio declines across the adult range in both sexes. No comparable 15-year subset is available in these waves."}
 {"metric":7088,"men":"+","women":"+","note":"The overall hip and height index rises in both sexes, with a midlife shoulder. A late male downturn is confined to the earlier comparison."}
-{"metric":140,"men":"f","women":"f","note":"The fitted median is flat in both groups. Integer strip readings give little resolution."}
-{"metric":556,"men":"r","women":"r","note":"The automated diastolic median peaks in midlife, then falls in both groups. The long follow-up subset starts too late to explain away the reversal."}
-{"metric":678,"men":"r","women":"r","note":"The P-wave axis increases to the late sixties and then falls. A downturn remains in both survivor curves."}
-{"metric":682,"men":"+","women":"+","note":"The typical PR interval lengthens in both groups. The increase also appears among people who lived another 15 years."}
-{"metric":742,"men":"+","women":"+","note":"Automated systolic pressure rises after a plateau in younger men and throughout adult life in women. Only the older cohorts contribute deaths."}
-{"metric":779,"men":"f","women":"n","note":"The fitted gap is flat in men. In women a small rise at the oldest ages follows a long plateau. In the waves with longer follow-up, the median changes direction more than once."}
-{"metric":6644,"men":"-:20-44","women":"-","note":"The male median falls after a broad high in the thirties. The female median falls steeply early on and more slowly after midlife."}

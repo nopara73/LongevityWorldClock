@@ -1,5 +1,6 @@
 """Readable tables for the post-release paired comparisons."""
 
+from lwc.inputs import compute, ingredients
 from lwc.score import contribution
 
 from .study import LABELS, SIDES, dataset, interval, signed, term_name
@@ -119,11 +120,17 @@ def synthetic_rows(sim, variant):
 def penalty_check(sim):
     """Compare against a fit with only the curvature penalty switched off."""
     values = sim["scenarios"]["j_strong"]["summary"]
+    runs = sim["repeats"]
     m, w = (values[k]["unsmoothed"] for k in SIDES)
-    return (
-        f"Dropping the curvature penalty recovered {m['j']} and {w['j']} strong J curves "
-        f"but created false turns on {m['plateau_turns']} and {w['plateau_turns']} of "
-        f"{sim['repeats']} true plateaus with the men’s and women’s settings, respectively."
+    if (m["j"], m["plateau_turns"]) == (w["j"], w["plateau_turns"]):
+        return (
+            f"With the curvature penalty removed, both settings recovered {m['j']} of {runs} "
+            f"strong J curves and produced a false turn on {m['plateau_turns']} of {runs} true plateaus."
+        )
+    return " ".join(
+        f"Without the curvature penalty the {side}’s settings recovered {v['j']} of {runs} "
+        f"strong J curves and produced a false turn on {v['plateau_turns']} of {runs} true plateaus."
+        for side, v in zip(SIDES, (m, w), strict=True)
     )
 
 
@@ -161,41 +168,45 @@ def plateau_table(sim):
 
 
 def waist_effects(profile, cm, thigh=45):
-    terms = {t["metric"]: t for t in profile["formula"]["terms"]}
-    single = contribution(terms[20], cm)
-    return single, single + contribution(terms[7048], cm / thigh)
+    f = profile["formula"]
+    values = dict(profile["example"], waist=cm, thigh=thigh)
+    terms = {t["metric"]: t for t in f["terms"] if "waist" in ingredients(t["metric"])}
+    parts = {k: contribution(t, compute(k, values, f["sex"])) for k, t in terms.items()}
+    return parts[20], sum(parts.values())
 
 
 def examples(study):
-    """The same worked comparisons appear in the paper and the reader."""
-    male, female = (study[side] for side in SIDES)
+    """Recalculate all affected terms whenever a raw measurement changes."""
+    female = study["women"]
     a, b = waist_effects(female, 70), waist_effects(female, 80)
     if not (a[0] > b[0] and a[1] < b[1]):
         raise ValueError("The waist illustration no longer reverses the ordering")
+    x = female["example"]
+    deps = [t["metric"] for t in female["formula"]["terms"] if "waist" in ingredients(t["metric"])]
+    if set(deps) != {20, 7048, 7079, 7084}:
+        raise ValueError("Revisit the waist illustration after a panel change")
     curves = female["curves"]
-    index = curves["ids"].index(958)
+    index = curves["ids"].index(6626)
     extrema = curves["shapes"][index]["turns"]
-    counts = [len(x["shapes"][index]["turns"]) for x in curves["stability"]]
-    if [t["kind"] for t in extrema] != ["min"] or counts.count(3) < 2:
-        raise ValueError("Update the serum glucose example after this fit")
-    changed = [
-        entry["metric"]
+    if [t["kind"] for t in extrema] != ["max", "min"]:
+        raise ValueError("Review the triglyceride–glucose example")
+    changed = {
+        side: [entry["metric"] for entry in study[side]["curves"]["settings"] if entry["chosen"]]
         for side in SIDES
-        for entry in study[side]["curves"]["settings"]
-        if entry["chosen"]
-    ]
-    if changed != [81, 84, 81, 958]:
+    }
+    if changed != {"men": [], "women": [118, 135, 6626]}:
         raise ValueError("Review the selected smoothing settings")
     return (
-        f"When waist rises from 70 to 80 cm, its own term falls from {signed(a[0], 4)} to "
-        f"{signed(b[0], 4)}. With a 45 cm thigh, the two terms together rise from "
-        f"{signed(a[1], 4)} to {signed(b[1], 4)}.",
-        f"The fitted serum glucose curve has one minimum at {extrema[0]['at']:.1f} mg/dL. "
-        f"In {counts.count(3)} of {len(counts)} refits, it had two minima with a maximum in between. "
-        "The number of bends depends on the sample.",
-        "We reduced smoothing for FEV1 in both sexes, peak flow in men and glucose in women. "
-        f"The change in test C was {difference(male['audit']['all']['deltas']['shared'])} "
-        f"in men and {difference(female['audit']['all']['deltas']['shared'])} in women (95% intervals).",
+        f"For a waist of 70 versus 80 cm, the waist term falls from {signed(a[0], 4)} to "
+        f"{signed(b[0], 4)}. The sum of all {len(deps)} affected terms rises from {signed(a[1], 4)} "
+        f"to {signed(b[1], 4)}. We fixed thigh at 45 cm, fasting glucose at {x['fpg']} mg/dL "
+        f"and triglycerides at {x['tg']} mg/dL.",
+        f"The triglyceride–glucose index has a fitted maximum at {extrema[0]['at']:.2f} and a "
+        f"minimum at {extrema[1]['at']:.2f}. Changing either blood reading alters other terms too.",
+        "In development we gave low, middle and high comparisons equal weight. The smoothest "
+        "setting within one standard error of the best kept all men’s penalties unchanged. "
+        "In women, allowing more curvature for the urine ratio, sedimentation rate and "
+        f"triglyceride–glucose index changed internal test C by {difference(female['audit']['all']['deltas']['shared'])} (95% CI).",
     )
 
 
@@ -208,11 +219,11 @@ def comparison_guide(study):
         f"{nturns} of {count} fitted terms change direction within the measured range. A turning point "
         "in one term need not be the lowest point in the score. It can also move when we repeat the fit.",
         "## Two ways an isolated curve can mislead",
-        f"**Women’s waist.** {waist} See the [two terms](women.md) separately.",
-        f"**Women’s serum glucose.** {protein} See the [women’s terms](women.md).",
+        f"**Women’s waist.** {waist} The [other terms](women.md) are the waist-to-thigh ratio, the lipid accumulation product and the triglyceride–glucose index multiplied by waist.",
+        f"**Women’s triglyceride–glucose index.** {protein} See the [women’s terms](women.md).",
         "## What changed when we allowed more bending?",
         change
-        + " The [previous release](access-changes.md) used different inputs. We keep that comparison separate.",
+        + " The [previous release](behavior-review.md) used different inputs. We keep that comparison separate.",
         performance(study),
         "The settings tables count how many of five development refits show any turn. A high count "
         "does not establish the location or importance of a minimum. The refits use overlapping data.",
@@ -221,7 +232,7 @@ def comparison_guide(study):
         "tenfold reductions. Each row compares models where only that term's penalty changes. "
         "We averaged concordance over three regions with equal weight, using only development "
         "folds and measured values for the term. The last column describes the joint fit. "
-        "See [the selection rule](model.md) and [panel sizes](performance.md).",
+        "See [the selection rule](risk-curves.md) and [panel sizes](panel.md).",
     ]
     for side in SIDES:
         data = study[side]

@@ -50,7 +50,7 @@ A test could previously pass the mortality screen and still be excluded merely b
 
 We made sample eligibility depend on the participant’s actual measurements and survival follow-up. NHANES I and II, both CRELES samples, Nomura and Hidaka now contribute training records. The [source audit](cohorts.md) traces which supplied each test, including those the previous search could never see. We reran the age profiles, direction decisions, sex-specific mortality screens, panel search, curve fits and conversion. The US reference series and the later US check kept their respective roles.
 
-The selected panels now need seven and twelve readings. Sedimentation rate entered the women’s equation. That makes the most important limitation worse. No woman had every measurement. A full measurement validation is still needed. The previous versions remain available, including the [nine-input women's equation](https://github.com/nopara73/LongevityWorldClock/blob/v2026-12-21.12/docs/women.md). The [paired comparison](reproduce.md#compare-the-two-releases) reuses known test records and evaluates the entire revision.
+The international revision selected seven readings for men and twelve for women. Sedimentation rate entered the women’s equation. That makes the most important limitation worse. No woman had every measurement. A full measurement validation is still needed. The previous versions remain available, including the [nine-input women's equation](https://github.com/nopara73/LongevityWorldClock/blob/v2026-12-21.12/docs/women.md). The [paired comparison](reproduce.md#compare-the-two-releases) reuses known test records and evaluates the entire revision.
 
 ### Why the total stayed at 56
 
@@ -86,4 +86,10 @@ We moved recognition behind the practical checks. A measurement can now fail acc
 
 The [earlier snapshots](../provenance/screen-history.json) keep the former filter order, list entering the data search and sex-specific finalists. The reanalysis uses previously seen evaluation samples.
 
-[Download the previous study browser](https://github.com/nopara73/LongevityWorldClock/releases/download/v2026-12-21.12/Longevity-World-Clock-Study.html) · [Current age curves](https://nopara73.github.io/LongevityWorldClock/research/#step-10) · [Studies and protocol differences](cohorts.md)
+## Reopening the exposure exclusions
+
+An internal concentration can reflect exposure without being a record of behavior. We [reviewed the exclusions](behavior-review.md), separated usual walking tests from self-selected activities and repeated the later steps. Blood lead and cadmium passed the mortality screen for both sexes. Only the women’s equation selected cadmium. The study measured it in different participants from sedimentation rate.
+
+The two new panels take more readings. The [paired comparisons](behavior-review.md#the-equations-on-the-same-people) use the same participants for both versions. Their intervals include zero. The larger panels follow our development rule, and their practical advantage over the earlier equations remains uncertain.
+
+[Download the nine-survey study browser](https://github.com/nopara73/LongevityWorldClock/releases/download/v2026-12-21.12/Longevity-World-Clock-Study.html) · [Current age curves](https://nopara73.github.io/LongevityWorldClock/research/#step-10) · [Studies and protocol differences](cohorts.md)

@@ -123,8 +123,8 @@ def test_readme_contract(study):
     assert tail[::2] == [f"### {label}" for label in GROUPS.values()]
     assert [int(group.split(".", 1)[0]) for group in tail[1::2]] == [1, 3, 7, 9, 13]
     steps = [line for group in tail[1::2] for line in group.splitlines()]
-    assert len(steps) == len(set(page for title, page in STEPS)) == 15
-    assert len(tail) == 10 and not any("<br>" in row for row in steps[2:])
+    assert len(steps) == len(set(page for title, page in STEPS)) == 20
+    assert len(tail) == 10 and not any("<br>" in row for row in steps[4:])
     steps[0], description = steps[0].split("<br>")
     assert description == (
         f"We consider ~{study.dna_scale} possible ways a human being can be described. "
@@ -137,6 +137,19 @@ def test_readme_contract(study):
         f"{study.screen['rounds'][1]:,} biomarkers remain."
     )
     assert steps[1] == "2. [Decide what qualifies as a biomarker](docs/filters.md)"
+    steps[2], age = steps[2].split("<br>")
+    assert age == (
+        "Most second-generation aging clocks we reviewed use chronological age as an input. "
+        "If we’re trying to measure how old you are biologically, telling the clock how old you "
+        "are chronologically gives it part of the answer. We therefore exclude age-dependent "
+        f"biomarkers. [{study.survivors[2]:,} biomarkers]({metadata.reader(INFO, 'step-3/kept')}) remain."
+    )
+    steps[3], behavior = steps[3].split("<br>")
+    assert behavior == (
+        "How often you exercise is a measure of behavior. How fit you are is a measure of its "
+        "outcome. We’re interested in the latter. "
+        f"[{study.survivors[3]:,} biomarkers]({metadata.reader(INFO, 'step-4/kept')}) remain."
+    )
     assert [page for title, page in STEPS] == [
         "inventory",
         "filters",
@@ -151,6 +164,11 @@ def test_readme_contract(study):
         "direction",
         "screen",
         "model",
+        "missing",
+        "groups",
+        "ranking",
+        "panel",
+        "risk-curves",
         "performance",
         "years",
     ]
@@ -162,7 +180,7 @@ def test_readme_contract(study):
         if i < len(steps):
             assert f"[Next → {STEPS[i][0]}]({STEPS[i][1]}.md)" in generated[m[2]]
     assert "inventory" in steps[0] and "years" in steps[-1]
-    assert "age-informed reference" in steps[-1]
+    assert "Convert the mortality score to years" in steps[-1]
     for name, page in generated.items():
         if name.endswith(".md") and "[Next →" in page:
             ending = page.partition("[Next →")[0].rstrip()
@@ -211,7 +229,9 @@ def test_equations_name_measurements_without_decomposing_them(study):
         assert len(names) == len(form["terms"])
         assert all(len(name.split()) > 1 and "/" not in name for name in names)
         assert "Urine albumin-to-creatinine ratio" in names
-        assert ("Waist-to-thigh ratio" in names) == (side == "women")
+        assert "Waist-to-thigh ratio" in names
+        assert ("Mid-arm muscle circumference" in names) == (side == "men")
+        assert ("Blood cadmium" in names) == (side == "women")
         assert ("Erythrocyte sedimentation rate" in names) == (side == "women")
         assert "Forced expiratory volume in one second" in names
         assert "C-reactive protein" in names
@@ -309,11 +329,19 @@ def test_live_and_versioned_calculator_links(artifacts, study):
         assert live in doc and metadata.download(INFO, metadata.TOOL) in doc
     html = (artifacts / metadata.TOOL).read_text(encoding="utf-8")
     kit = html.split('<div class="need"', 1)[1].split('<p class="private">', 1)[0]
-    shared, extra = kit.split('<section class="women"')
-    assert set(re.findall(r'<use href="#icon-(.*?)"', shared)) == {"spirometer", "blood", "urine"}
-    assert set(re.findall(r'<use href="#icon-(.*?)"', extra)) == {"pressure", "tape"}
-    assert not {"sbp", "waist", "thigh"} & set(study["men"]["formula"]["fields"])
-    assert {"sbp", "waist", "thigh"} <= set(study["women"]["formula"]["fields"])
+    shared, extra = kit.split('<section class="men"')
+    assert set(re.findall(r'<use href="#icon-(.*?)"', shared)) == {
+        "spirometer",
+        "blood",
+        "urine",
+        "pressure",
+        "tape",
+    }
+    assert set(re.findall(r'<use href="#icon-(.*?)"', extra)) == {"calipers"}
+    for side in SIDES:
+        fields = set(study[side]["formula"]["fields"])
+        assert {"sbp", "waist", "thigh", "pef", "a1c" if side == "men" else "cadmium"} <= fields
+        assert ("triceps" in fields) == (side == "men")
     assert metadata.download(INFO, metadata.PDF) in html
     assert f"{metadata.BASE}/releases/tag/{INFO['version']}" in html
     assert 'content="no-referrer"' in html and "form-action 'none'" in html
@@ -377,6 +405,10 @@ def test_public_html_against_python(artifacts, study):
                 {**example, "waist": 78, "thigh": 90},
                 {**example, "thigh": 1e-310},
             ]
+        if side == "women":
+            profiles += [example | dict(waist=w) for w in (57.99, 58, 58.01, 58.5, 59)]
+        if side == "men":
+            profiles += [example | dict(arm=10, triceps=50)]
         # Check each required measurement, including the denominator of a ratio.
         for missing in example:
             profiles.append({k: v for k, v in example.items() if k != missing})
@@ -387,20 +419,26 @@ def test_public_html_against_python(artifacts, study):
             k = t["metric"]
             left, right = t["support"]
             term = next(v for v in data[side]["terms"] if v["metric"] == k)
-            # Every current term is proportional to its first field at fixed denominators.
+            # Invert the actual transformation so the probes cross both training limits.
             a = term["fields"][0]
-            factor = example[a] / compute(k, example, d["formula"]["sex"])
             lower = left * 0.85 if left > 0 else left - 1
-            for x in [left, right, lower, right * 1.15]:
-                profiles.append({**example, a: x * factor})
-            for x in (lower, right * 1.15):
-                candidate = {**example, a: x * factor}
-                if (a == "attachment" and x < 0) or (a == "sri" and x > 100):
-                    with pytest.raises(ValueError):
-                        evaluate(d["formula"], candidate)
-                    continue
-                flags = evaluate(d["formula"], candidate)["extrapolated"]
-                assert k in [r["metric"] for r in flags]
+            for x in (left, right, lower, right * 1.15):
+                candidate = example.copy()
+                if k == 6628:
+                    candidate["arm"] = x + math.pi * example["triceps"] / 10
+                elif k == 6626:
+                    candidate["tg"] = 2 * math.exp(x) / example["fpg"]
+                elif k == 7084:
+                    candidate["waist"] = x / math.log(example["tg"] * example["fpg"] / 2)
+                elif k == 7079:
+                    candidate["tg"] = x / ((example["waist"] - 58) * 0.01129)
+                else:
+                    candidate[a] = x * example[a] / compute(k, example, d["sex"])
+                assert compute(k, candidate, d["sex"]) == pytest.approx(x, rel=1e-13)
+                profiles.append(candidate)
+                if x < left or x > right:
+                    flags = evaluate(d["formula"], candidate)["extrapolated"]
+                    assert k in [r["metric"] for r in flags]
         for row in profiles:
             cases.append([side, row])
             try:
@@ -548,8 +586,8 @@ def test_curve_comparison_in_all_outputs(artifacts, study):
     article = " ".join(
         section(pdf, name).extract_text() for name in ("curve_comparison", "shape_controls")
     )
-    assert "Waist size enters the equation twice" in article
-    assert "Did extra flexibility help?" in article
+    assert "Sum of all four waist terms" in article
+    assert "The cost of allowing more curvature" in article
     guide = build.pages(INFO, study)["docs/curves.md"]
     sim = json.loads((ROOT / "results/known-shapes.json").read_bytes())
     summary = penalty_check(sim)
@@ -561,7 +599,12 @@ def test_curve_comparison_in_all_outputs(artifacts, study):
                 np.median([row["settings"][side][key]["plateau_drift"] for row in scenario["runs"]])
                 for key in ("shared", "revised", "unsmoothed")
             ]
-            assert bool(values[2] < values[1]) == (strength == "strong")
+            assert values == pytest.approx(
+                [
+                    scenario["summary"][side][k]["median_plateau_drift"]
+                    for k in ("shared", "revised", "unsmoothed")
+                ]
+            )
             row = [strength.title(), side.title(), *(f"{x:.3f}" for x in values)]
             assert "| " + " | ".join(row) + " |" in guide
     assert "What changed when we allowed more bending?" in guide
@@ -634,12 +677,15 @@ def test_paper_and_readme_share_abstract(artifacts, study):
 def test_training_weights_distinguish_new_us_and_international_data(artifacts, study):
     mix = study.training_mix
     pdf = section(PdfReader(artifacts / metadata.PDF), "source_map").extract_text()
+    cohorts = build.pages(INFO, study)["docs/cohorts.md"]
     for side in SIDES:
         train = study.participation[side]["sources"]["development"]
         assert sum(g[side]["n"] for g in mix.values()) == sum(row["n"] for row in train.values())
         added = sum(row["share"] for k, row in train.items() if k not in ["III", *"ABCDEFGH"])
         assert 1 - mix["US · previous samples"][side]["share"] == pytest.approx(added)
-        assert f"{added:.1%}" in pdf
+        assert f"{mix['US · added samples'][side]['share']:.1%}" in cohorts
+        share = sum(row["share"] for row in train.values() if row["country"] == "United States")
+        assert f"{share:.1%}" in pdf and f"{1 - share:.1%}" in pdf
         for country in ("Costa Rica", "Japan"):
             assert mix[country][side]["share"] == pytest.approx(
                 sum(row["share"] for row in train.values() if row["country"] == country)
@@ -650,8 +696,14 @@ def test_readme_path_through_the_paper(artifacts, study):
     from paper.screening import PAPER_CHAPTERS
 
     pdf = PdfReader(artifacts / metadata.PDF)
-    index = section(pdf, "design")
+    index = section(pdf, "contents")
     body = " ".join(index.extract_text().split())
+    assert "Contents" in body
+    assert "What we can learn from one visit" not in body
+    assert "Entries left" not in body and "RESULTS AT A GLANCE" not in body
+    assert all(f"{v:,}" not in body for v in study.survivors if v > 1000)
+    order = [f.__name__ for f in manuscript.PAGES]
+    ends = {12: "single", 19: "results", 20: "reference_years"}
     destinations = {
         ref.get_object()["/Contents"]: ref.get_object()["/Dest"][0]
         for ref in index["/Annots"]
@@ -664,6 +716,11 @@ def test_readme_path_through_the_paper(artifacts, study):
         assert title in body
         destination = section(pdf, PAPER_CHAPTERS[step])
         assert destinations[title] == destination.indirect_reference
+        printed = str(order.index(PAPER_CHAPTERS[step]) + 1)
+        if step in ends:
+            printed += f"–{order.index(ends[step]) + 1}"
+        assert f"{step:02} {title} {printed}" in body
+        assert destinations[printed] == destination.indirect_reference
         assert f"{metadata.BASE}/blob/{INFO['version']}/docs/{slug}.md" in links
     for page in pdf.pages:
         for ref in page.get("/Annots", []):
@@ -690,23 +747,35 @@ def test_inventory_and_holdout_tables_agree_with_freeze(artifacts, study):
     from paper.steps import FILTERS
 
     pdf = PdfReader(artifacts / metadata.PDF)
-    index = " ".join(section(pdf, "design").extract_text().split())
-    history = " ".join(section(pdf, "changes").extract_text().split())
-    appendix = build.pages(INFO, study)["docs/criteria.md"]
+    from paper.screening import PAPER_CHAPTERS
+
+    pages = build.pages(INFO, study)
+    history = pages["docs/screen-history.md"]
+    appendix = pages["docs/criteria.md"]
     assert "@@" not in appendix
     for i, (code, name, n) in enumerate(zip(CRITERIA, FILTERS, study.survivors, strict=True)):
         prior = study.history["counts"]
         keys = study.history["keys"]
         j = keys.index(code)
         was = f"{prior[keys[j - 1]]:,}" if j else "—"
+        lost = f"{prior[keys[j - 1]] - prior[code]:,}" if i >= 2 else "—"
         start = f"{study.survivors[i - 1]:,}" if i else "—"
-        assert f"{i + 1}. {name} {was} {prior[code]:,} {start} {n:,} " in history
+        out = f"{study.survivors[i - 1] - n:,}" if i >= 2 else "—"
+        assert (
+            f"| [{i + 1}. {name}]({STEPS[i][1]}.md) | {was} | {lost} | {prior[code]:,} | "
+            f"{start} | {out} | **{n:,}** |"
+        ) in history
+        page = section(pdf, PAPER_CHAPTERS[i + 1] if i != 11 else "single")
+        body = " ".join(page.extract_text().split())
         if i <= 7:
-            assert f"{STEPS[i][0]} {n:,} " in index
+            assert f"{n:,}" in body
             assert f"| {n:,} |" in appendix
+            if i >= 2:
+                assert f"{start} → {n:,} measurements" in body
         else:
             sex = study.phases["summary"][f"r{i}"] if i < 11 else study.screening["summary"]
-            assert f"{STEPS[i][0]} {sex['men']} {sex['women']} {n}" in index
+            assert f"Step {i + 1} / {start} considered" in body
+            assert f"{sex['men']} in men {sex['women']} in women {n} in either sex" in body
     tests = study.phases["summary"]["r10"]
     assert f"{tests['men']} tests in men and {tests['women']} in women" in appendix
     results = section(pdf, "results").extract_text()
@@ -719,15 +788,57 @@ def test_inventory_and_holdout_tables_agree_with_freeze(artifacts, study):
         assert f"{a['verified']['complete']:,} / {main['n']:,}" in direct
         assert a["verified"]["complete"] == a["measured"]["n"]
         if side == "men":
-            assert a["measured"]["n"] == 2931
+            assert a["measured"]["n"] == 1736
             assert f"{a['measured']['estimates']['small']['c']:.3f}" in direct
         else:
             assert a["measured"][
                 "n"
             ] == 0 and f"No woman had all {study.n_inputs(side)}" in " ".join(direct.split())
             partial = study.participation[side]["direct"]
-            assert partial["omitted"] == [135]
+            assert partial["omitted"] == [135, 2125]
             assert f"{partial['results']['estimates']['observed_sum']['c']:.3f}" in direct
+
+
+def test_sample_counts_and_linked_tables(artifacts, study):
+    pdf = PdfReader(artifacts / metadata.PDF)
+    cohort = " ".join(section(pdf, "cohort").extract_text().split())
+    groups = [
+        row
+        for side in SIDES
+        for part in study.participation[side]["sources"].values()
+        for row in part.values()
+    ]
+    assert sum(g["linked"] for g in groups) == study.linked
+    people = sum(g["n"] for g in groups)
+    deaths = sum(g["deaths"] for g in groups)
+    for n in (
+        people,
+        deaths,
+        study.linked,
+        study.deaths,
+        study.linked - people,
+        study.deaths - deaths,
+    ):
+        assert f"{n:,}" in cohort
+    cohorts = build.pages(INFO, study)["docs/cohorts.md"]
+    assert r"|\n|" not in cohorts
+    for side in SIDES:
+        for sample in ("audit", "later"):
+            comp = study.comparison[side][sample]["all"]
+            assert interval(comp["deltas"]["current-prior"], "diff", 4) in cohorts
+        est = study.supplement["sedimentation"][side]["audit"]["estimates"]
+        assert (
+            " | ".join(f"{est[k]['c']:.3f}" for k in ("sedimentation", "albumin", "systolic"))
+            in cohorts
+        )
+
+
+def test_reference_requires_the_linked_heading_in_the_generated_edition():
+    path = "docs/cohorts.md"
+    target = f"{metadata.BASE}/blob/{INFO['version']}/{path}#paired-results"
+    build.verify_source_link(target, INFO, {path: "## Paired results"})
+    with pytest.raises(ValueError, match="Missing source heading"):
+        build.verify_source_link(target, INFO, {path: "## A different table"})
 
 
 def test_intro_compares_designs_not_cross_cohort_performance(artifacts, study):
@@ -747,7 +858,7 @@ def test_intro_compares_designs_not_cross_cohort_performance(artifacts, study):
         assert x.model in rows and x.url in links
         assert x.model in details and x.data in details and x.url in details
     order = [f.__name__ for f in manuscript.PAGES]
-    assert order[:3] == ["front", "clock_comparison", "design"]
+    assert order[:3] == ["front", "clock_comparison", "contents"]
     assert "FIGURE 1" not in opening
     assert f"{study.screen['inventory_rows']:,}" in section(pdf, "discovery").extract_text()
     assert "≈1.2 billion readings*" in rows

@@ -56,7 +56,7 @@
 {"entry":62,"raw":64,"name":"Arm-curl repetitions","unit":"repetitions","definition":"Count of completed curls at the specified load and interval.","decision":"retain","metric":61}
 {"entry":63,"raw":65,"name":"Two-minute step-test count","unit":"steps","definition":"Number of test-side knee raises to target height during two minutes.","decision":"retain","metric":62}
 {"entry":64,"raw":66,"name":"Timed Up and Go","unit":"s","definition":"Time to rise, walk three meters, turn, return and sit.","decision":"retain","metric":63}
-{"entry":65,"raw":67,"name":"Usual walking speed","unit":"m/s","definition":"Distance divided by elapsed time while walking at usual pace.","decision":"retain","metric":64}
+{"entry":65,"raw":67,"name":"Usual walking speed","unit":"m/s","definition":"Distance divided by elapsed time on a fixed course at the requested usual pace. Exclude unprompted walks and maximal-effort trials.","decision":"retain","metric":64}
 {"entry":66,"raw":68,"name":"Step length","unit":"cm","definition":"Distance between successive foot contacts.","decision":"retain","metric":65}
 {"entry":67,"raw":69,"name":"Walking asymmetry","unit":"%","definition":"Percentage of walking time for which left and right step timing differs, using the linked device’s output.","decision":"retain","metric":66}
 {"entry":68,"raw":71,"name":"Daily step count","unit":"steps/day","definition":"Count of detected steps per day.","decision":"retain","metric":67}
@@ -1051,9 +1051,9 @@
 {"entry":1057,"raw":1265,"name":"Sweat rate","unit":"L/hour","decision":"retain","metric":939}
 {"entry":1058,"raw":1266,"name":"Sweat sodium concentration","unit":"mmol/L","decision":"retain","metric":940}
 {"entry":1059,"raw":1267,"name":"Tendon thickness","unit":"mm","decision":"retain","metric":941}
-{"entry":1060,"raw":1268,"name":"Time to complete 20 ft walk","unit":"seconds","decision":"retain","metric":942}
+{"entry":1060,"raw":1268,"name":"Time to complete 20 ft walk","unit":"seconds","decision":"retain","metric":942,"definition":"Seconds to complete the full 20-foot overground course at the instructed usual pace."}
 {"entry":1061,"raw":1269,"name":"Time to complete 20 ft walk (in seconds):","unit":"s","decision":"alias","metric":942}
-{"entry":1062,"raw":1270,"name":"Time to complete 8 ft walk (in seconds):","unit":"s","definition":"CDC codebook records numeric values (1.32 to 17.45 observed).","decision":"retain","metric":943}
+{"entry":1062,"raw":1270,"name":"Time to complete 8 ft walk (in seconds):","unit":"s","definition":"Seconds to the eight-foot mark during the same usual-pace test, recorded from 2001. Do not use it for the full 20 feet.","decision":"retain","metric":943}
 {"entry":1063,"raw":1271,"name":"Time to peak force in seconds","unit":"s","definition":"CDC codebook records numeric values (0 to 19.78 observed).","decision":"retain","metric":944}
 {"entry":1064,"raw":1272,"name":"VO₂max per kg estimated from the exercise test","unit":"mL O₂/min/kg","decision":"retain","metric":945}
 {"entry":1065,"raw":1273,"name":"Ventilatory efficiency slope","unit":"ratio","decision":"retain","metric":946}
@@ -1634,7 +1634,7 @@
 {"entry":1640,"raw":2298,"name":"Phytoene","unit":"ug/dL","decision":"retain","metric":1416}
 {"entry":1641,"raw":2299,"name":"Phytofluene","unit":"ug/dL","decision":"retain","metric":1417}
 {"entry":1642,"raw":2300,"name":"Post-meal triglyceride response","unit":"mg/dL or mmol/L","definition":"Postprandial triglycerides minus baseline, at a stated meal and sampling interval.","decision":"retain","metric":1418}
-{"entry":1643,"raw":2301,"name":"Potassium, Urine","unit":"mg/dL","decision":"retain","metric":1419}
+{"entry":1643,"raw":2301,"name":"Potassium, Urine","unit":"mg/dL","decision":"retain","metric":1419,"definition":"Concentration in one untimed urine sample. An amount over 24 hours or a ratio to creatinine is a different result."}
 {"entry":1644,"raw":2302,"name":"Potassium, Urine 1st Collection","unit":"mmol/L","decision":"retain","metric":1420}
 {"entry":1645,"raw":2303,"name":"Potassium, Urine 2nd Collection","unit":"mg/dL","decision":"retain","metric":1421}
 {"entry":1646,"raw":2304,"name":"Potassium, Urine AM Collection","unit":"mg/dL","decision":"retain","metric":1422}
@@ -1662,7 +1662,7 @@
 {"entry":1668,"raw":2326,"name":"Serum vitamin B12","unit":"pg/mL","decision":"alias","metric":131}
 {"entry":1669,"raw":2327,"name":"Serum vitamin C","unit":"mg/dL","decision":"retain","metric":1435}
 {"entry":1670,"raw":2328,"name":"Serum vitamin E","unit":"ug/dL","decision":"alias","metric":1326}
-{"entry":1671,"raw":2329,"name":"Sodium, Urine","unit":"mg/dL","decision":"retain","metric":1436}
+{"entry":1671,"raw":2329,"name":"Sodium, Urine","unit":"mg/dL","decision":"retain","metric":1436,"definition":"Concentration in one untimed urine sample. An amount over 24 hours or a ratio to creatinine is a different result."}
 {"entry":1672,"raw":2330,"name":"Sodium, Urine 1st Collection","unit":"mmol/L","decision":"retain","metric":1437}
 {"entry":1673,"raw":2331,"name":"Sodium, Urine 2nd Collection","unit":"mg/dL","decision":"retain","metric":1438}
 {"entry":1674,"raw":2332,"name":"Sodium, Urine AM Collection","unit":"mg/dL","decision":"retain","metric":1439}
@@ -1693,9 +1693,9 @@
 {"entry":1699,"raw":2357,"name":"Urine Chloride","unit":"mmol/L","decision":"alias","metric":1340}
 {"entry":1700,"raw":2358,"name":"Urine Chloride (mmol/L) First morning void","unit":"mmol/L","decision":"retain","metric":1456}
 {"entry":1701,"raw":2359,"name":"Urine Potassium","unit":"mmol/L","decision":"alias","metric":1419}
-{"entry":1702,"raw":2360,"name":"Urine Potassium (mmol/L) First morning void","unit":"mmol/L","decision":"retain","metric":1457}
-{"entry":1703,"raw":2361,"name":"Urine Sodium (mmol/L) First morning void","unit":"mmol/L","decision":"retain","metric":1458}
-{"entry":1704,"raw":2362,"name":"Urine Sodium (mmol/L) MEC spot urine","unit":"mmol/L","decision":"retain","metric":1459}
+{"entry":1702,"raw":2360,"name":"Urine Potassium (mmol/L) First morning void","unit":"mmol/L","decision":"retain","metric":1457,"definition":"Concentration in the first urine passed on waking. Do not substitute the concentration in an untimed or pooled collection."}
+{"entry":1703,"raw":2361,"name":"Urine Sodium (mmol/L) First morning void","unit":"mmol/L","decision":"retain","metric":1458,"definition":"Concentration in the first urine passed on waking. Do not substitute the concentration in an untimed or pooled collection."}
+{"entry":1704,"raw":2362,"name":"Urine Sodium (mmol/L) MEC spot urine","unit":"mmol/L","decision":"alias","metric":1436,"definition":"Same untimed examination urine sodium concentration. Divide mg/dL by 2.299 to express mmol/L. Keep first-morning and timed samples separate."}
 {"entry":1705,"raw":2363,"name":"Vitamin B6 (Pyridoxal 5'-phosphate) test results","unit":"nmol/L","decision":"alias","metric":1425}
 {"entry":1706,"raw":2364,"name":"Vitamin C","unit":"mg/dL","decision":"alias","metric":1435}
 {"entry":1707,"raw":2365,"name":"Vitamin D","unit":"nmol/L","decision":"alias","metric":130}
@@ -1761,12 +1761,12 @@
 {"entry":1767,"raw":2429,"name":"Barium, urine","unit":"ug/L","decision":"retain","metric":1509}
 {"entry":1768,"raw":2431,"name":"Bladder capacity","unit":"mL","decision":"retain","metric":1510}
 {"entry":1769,"raw":2432,"name":"Bladder pressure","unit":"cm H₂O","decision":"retain","metric":1511}
-{"entry":1770,"raw":2433,"name":"Blood lead","unit":"ug/dL","decision":"retain","metric":1512}
+{"entry":1770,"raw":2433,"name":"Blood lead","unit":"ug/dL","decision":"retain","metric":1512,"definition":"Lead concentration in whole blood in µg/dL. Do not substitute lead in urine or household water."}
 {"entry":1771,"raw":2434,"name":"Cesium, urine","unit":"ug/L","decision":"retain","metric":1513}
 {"entry":1772,"raw":2436,"name":"Chromium, Urine","unit":"ug/L","decision":"retain","metric":1514}
 {"entry":1773,"raw":2437,"name":"Clothianidin","unit":"ug/L","decision":"retain","metric":1515}
 {"entry":1774,"raw":2438,"name":"Cobalt, urine","unit":"ug/L","decision":"retain","metric":1516}
-{"entry":1775,"raw":2439,"name":"Cotinine","unit":"ng/mL","decision":"retain","metric":1517}
+{"entry":1775,"raw":2439,"name":"Cotinine","unit":"ng/mL","decision":"retain","metric":1517,"definition":"Cotinine concentration in serum, in ng/mL. A nicotine exposure marker, including nicotine replacement and environmental smoke. Do not substitute a binary screen, a urine value or a cigarette count."}
 {"entry":1776,"raw":2440,"name":"Urine creatinine concentration","unit":"mg/dL","decision":"alias","metric":1253}
 {"entry":1777,"raw":2441,"name":"Creatinine, Ascites","unit":"mg/dL","decision":"retain","metric":1518}
 {"entry":1778,"raw":2442,"name":"Creatinine Clearance","unit":"mL/min","decision":"alias","metric":6705}
@@ -1783,7 +1783,7 @@
 {"entry":1789,"raw":2454,"name":"Desisopropyl atrazine","unit":"ug/L","decision":"retain","metric":1526}
 {"entry":1790,"raw":2455,"name":"Desisopropyl atrazine mercapturate","unit":"ug/L","decision":"retain","metric":1527}
 {"entry":1791,"raw":2461,"name":"Diaminochloroatrazine","unit":"ug/L","decision":"retain","metric":1528}
-{"entry":1792,"raw":2462,"name":"Exhaled carbon monoxide","unit":"ppm","decision":"retain","metric":1529}
+{"entry":1792,"raw":2462,"name":"Exhaled carbon monoxide","unit":"ppm","decision":"retain","metric":1529,"definition":"Carbon monoxide in exhaled breath in parts per million. Distinct from the fraction of hemoglobin bound to carbon monoxide or the carbon monoxide level in a room."}
 {"entry":1793,"raw":2463,"name":"Fluoride, urine","unit":"mg/L","decision":"retain","metric":1530}
 {"entry":1794,"raw":2464,"name":"Flupyradifurone","unit":"ug/L","decision":"retain","metric":1531}
 {"entry":1795,"raw":2465,"name":"Glyphosate","unit":"ng/mL","decision":"retain","metric":1532}
@@ -2517,7 +2517,7 @@
 {"entry":2523,"raw":3723,"name":"Cis-3-(2,2-dichlorovinyl)-2,2-dimethylcyclopropane carboxylic acid","unit":"ug/L","definition":"CDC codebook records numeric values (0.07 to 222.69 observed).","decision":"retain","metric":2166}
 {"entry":2524,"raw":3724,"name":"Cotinine, second examination","unit":"ng/mL","decision":"alias","metric":1517}
 {"entry":2525,"raw":3725,"name":"Cotinine-n-oxide, urine","unit":"ng/mL","decision":"retain","metric":2167}
-{"entry":2526,"raw":3726,"name":"Cotinine, urine","unit":"ng/mL","decision":"retain","metric":2168}
+{"entry":2526,"raw":3726,"name":"Cotinine, urine","unit":"ng/mL","decision":"retain","metric":2168,"definition":"Cotinine concentration in urine in ng/mL. In the NHANES analysis use total urinary cotinine. An assay reporting only positive or negative does not supply this reading."}
 {"entry":2527,"raw":3727,"name":"Cyclohexane-1,2-dicarboxylic acid-mono(carboxyoctyl) ester phthalate","unit":"ng/mL","decision":"retain","metric":2169}
 {"entry":2528,"raw":3728,"name":"Cyclohexane 1,2-dicarboxylic acid monohydroxy isononyl ester","unit":"ng/mL","decision":"retain","metric":2170}
 {"entry":2529,"raw":3729,"name":"Daidzein","unit":"ng/mL","decision":"retain","metric":2171}
@@ -7018,7 +7018,7 @@
 {"entry":7024,"raw":8237,"name":"Semi-tandem stance duration","unit":"s","definition":"Time maintaining the prescribed partially staggered stance, recorded up to 10 seconds for the cited protocols.","decision":"retain","metric":6534}
 {"entry":7025,"raw":8238,"name":"Full tandem stance duration","unit":"s","definition":"Time maintaining the prescribed heel-to-toe stance, recorded up to 10 seconds for the cited protocols.","decision":"retain","metric":6535}
 {"entry":7026,"raw":8239,"name":"Four-meter usual gait speed (SPPB)","unit":"m/s","definition":"Four meters divided by the elapsed time of the trial selected under the SPPB protocol. Record walking aid use.","decision":"retain","metric":6536}
-{"entry":7027,"raw":8240,"name":"Six-meter usual gait speed","unit":"m/s","definition":"Six meters divided by elapsed seconds over the measured segment at usual pace. Record start and trial-aggregation rules.","decision":"retain","metric":6537}
+{"entry":7027,"raw":8240,"name":"Six-meter usual gait speed","unit":"m/s","definition":"Speed over a measured six-metre course at the instructed usual pace. The twenty-foot test is separate.","decision":"retain","metric":6537}
 {"entry":7028,"raw":8241,"name":"Short Physical Performance Battery total (SPPB)","unit":"points (0–12)","definition":"Sum of the protocol's standing balance, gait speed and five-chair-rise subscores. Each component contributes zero to four points.","decision":"retain","metric":6538}
 {"entry":7029,"raw":8242,"name":"Forty-meter fast-paced walk speed","unit":"m/s","definition":"Total course distance divided by the protocol's timed walking seconds for the four 10-meter lengths. Apply the OARSI rule for turns.","decision":"retain","metric":6539}
 {"entry":7030,"raw":8243,"name":"400-meter walk completion time","unit":"s","definition":"Elapsed time to complete the prescribed 400-meter course. Record protocol pace, allowable rests and whether the course was completed.","decision":"retain","metric":6540}
@@ -7781,3 +7781,5 @@
 {"entry":7787,"raw":9032,"name":"Impedance-based fat mass index","unit":"kg/m²","definition":"Subtract fat-free mass estimated from 50 kHz resistance from body weight in kg. Divide the difference by standing height in metres squared.","decision":"retain","metric":7194}
 {"entry":7788,"raw":9033,"name":"Impedance fat to fat-free mass ratio","unit":"kg/kg","definition":"Divide body weight minus estimated fat-free mass by the same fat-free mass, in kg. Use the NHANES III resistance equation for both terms.","decision":"retain","metric":7195}
 {"entry":7789,"raw":9034,"name":"Whole-body resistance at 50 kHz","unit":"Ω","definition":"Whole-body electrical resistance at 50 kHz before conversion to a reference device or estimation of body composition. NHANES III recorded it as PEP12A1.","decision":"retain","metric":7196}
+{"entry":7790,"raw":9689,"name":"Free-living walking speed","unit":"m/s","definition":"Speed estimated from walking bouts during ordinary daily life. No prescribed course or instruction to walk at a particular pace.","decision":"retain","metric":7197}
+{"entry":7791,"raw":9216,"name":"Self-selected treadmill walking speed","unit":"m/s","definition":"Preferred walking speed chosen during a supervised treadmill trial. Do not assign the belt speed to a timed walk over ground.","decision":"retain","metric":7198}

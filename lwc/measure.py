@@ -164,6 +164,7 @@ def legacy_iii(d, put, get):
     put(7, average_bp(*(col("PEP6" + t + "1") for t in "GHI")))
     put(8, average_bp(*(col("PEP6" + t + "3") for t in "GHI")))
     put(1125, col("CRP") * 10)
+    put(1534, col("UIP") * 10)  # Iodine, µg/dL to µg/L
     put(999, col("FBP") / 100)
     put(109, -0.184 + 0.96 * col("CEP"))
     for idx, field, phase in [
@@ -273,6 +274,9 @@ III_FIELDS = {
     1098: "LHPSI",
     1111: "T4P",
     1239: "UBP",
+    1512: "PBP",
+    1517: "COP",
+    2475: "UDP",
 }
 III_MISSING = {
     n: code
@@ -280,9 +284,10 @@ III_MISSING = {
         88: "EOP BOP MOPDIF C3PSI",
         888: "GRPDIF FEP TCP HDP AAP ABP SGP BUP ASPSI ATPSI AMP PEP6DR ECPRATE ECPQT ECPQRS PEP6G1 PEP6H1 PEP6I1 PEP6G3 PEP6H3 PEP6I3",
         5555: "BMPTRI BMPSUB BMPSUP",  # Too thick for the caliper
-        8888: "RCPSI MOP TIP PXP FRP TGP FBP SKPSI SCP PSP UAP TBP CEP TRP GGPSI LDPSI APPSI TPP GHP LHPSI BMPARMC SPPFEV1 HOPSI VDPSI T4P",
-        88888: "PHPFAST WCPSI LMPPCNT LMP HGP HTP MVPSI MCPSI MHP RWP PLPSI PVPSI DWP FOPSI CRP NAPSI CLPSI G1P C1PSI URP FHPSI BMPHT BMPWAIST BMPBUTTO BMPTHICI SPPPEAK SPPFEV6 SPPFVC SPPMMEF",
+        8888: "PBP RCPSI MOP TIP PXP FRP TGP FBP SKPSI SCP PSP UAP TBP CEP TRP GGPSI LDPSI APPSI TPP GHP LHPSI BMPARMC SPPFEV1 HOPSI VDPSI T4P",
+        88888: "COP UDP PHPFAST WCPSI LMPPCNT LMP HGP HTP MVPSI MCPSI MHP RWP PLPSI PVPSI DWP FOPSI CRP NAPSI CLPSI G1P C1PSI URP FHPSI BMPHT BMPWAIST BMPBUTTO BMPTHICI SPPPEAK SPPFEV6 SPPFVC SPPMMEF",
         888888: "VBP I1P UBP BMPWT THP",
+        8888888: "UIP",
     }.items()
     for n in names.split()
 }
@@ -373,7 +378,17 @@ DIRECT = {
     1235: "LBXSTR LBDSTR",
     1239: "URXUMA",
     1275: "URXUMA2",
+    1512: "LBXBPB",
+    1517: "LBXCOT",
+    1534: "URXUIO",
+    1539: "URXUPB",
     1587: "URXVOL1",
+    2097: "URXUAS",
+    2125: "LBXBCD",
+    2145: "LBXTHG",
+    2168: "URXCOTT",
+    2231: "URXUHG",
+    2475: "URDUCD URXUCD",  # ng/mL and µg/L are numerically equal
 }
 
 
@@ -419,8 +434,9 @@ def continuous(d, put, get):
             7074,
             valid.filter(regex="^MGXH1").max(axis=1) + valid.filter(regex="^MGXH2").max(axis=1),
         )
-    if "MSXWTIME" in d:
-        put(64, 6.096 / d.MSXWTIME.where(d.MSXWTIME.between(0.5, 300)))
+    # The 2001–02 exam also timed the first eight feet. Use only the full course.
+    walk20 = field("MSXWTIME MSXW20TM")
+    put(64, 6.096 / walk20.where(walk20.gt(0)))
     if wave in "GH":
         for k, v in sleep().reindex(d.index).items():
             put(k, v)
@@ -493,6 +509,8 @@ def design_weight(d, wave, k):
         if k in (125, 1235, 960):
             return d.WTPFEX2
     if wave == "II-1976":
+        if k == 1512:
+            return d.lead_weight
         if k in FAST | TRIG:
             return d.fast_weight
         if k == 126:
@@ -509,6 +527,28 @@ def design_weight(d, wave, k):
     if wave not in "ABCDEFGHIJ" or len(wave) != 1:
         return d.weight
     period = "4YR" if wave in "AB" else "2YR"
+    # Blood and urine had distinct subsamples even inside a survey cycle.
+    if k in {1512, 2125, 2145} and wave in "HI":
+        return d.PBCD_WTSH2YR
+    if k in {1539, 2475}:
+        if wave in "AB":
+            return d["LAB06HM_WTSHM4YR" if wave == "A" else "L06HM_WTSHM4YR"]
+        source = "L06HM" if wave == "C" else "UHM" if wave in "DEFG" else "UM"
+        return d[source + "_WTSA2YR"]
+    if k == 1534:
+        if wave == "B":
+            return d.L06UIO_WTUIO2YR
+        if wave in "CD":
+            return d["L06UIO_WTSC2YR" if wave == "C" else "UIO_WTSC2YR"]
+        if wave in "FGHIJ":
+            return d.UIO_WTSA2YR
+    if k == 2097:
+        source = "L06UAS" if wave == "C" else "UAS" if wave in "DEFG" else "UTAS"
+        return d[source + "_WTSA2YR"]
+    if k == 2231 and wave not in "AB":
+        return d["L06UHG_WTSA2YR" if wave == "C" else "UHG_WTSA2YR"]
+    if k == 2168:
+        return d.UCOT_WTSA2YR
     if k in FAST | TRIG or k == 98:
         suffix = "10AM" if k in FAST else "13AM"
         name = (

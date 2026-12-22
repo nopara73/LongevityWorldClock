@@ -3,6 +3,7 @@ const topics = {
     joint: byModel,
     gaps: fillStory,
     groups,
+    fit: fitting,
     panel: sizeStory,
     bends,
     results,
@@ -77,10 +78,11 @@ function renderView() {
         ix = chapterOf(8);
         markup = showSurveys();
     } else if (section >= 0) {
-        ix = roundNames.length + section;
+        const root = section === 0 ? page : section === 1 ? "results" : "years";
+        ix = book.chapters.findIndex((c) => c.view === root);
         document.body.className = s;
         const v = /^[1-9]\d{0,2}$/.test(detail) ? Number(detail) : undefined;
-        const sub = choose(
+        const sub = section === 0 ? "" : choose(
             Object.entries(sections[section]).map(([key, caption]) => [
                 key + "/" + s,
                 caption,
@@ -104,6 +106,16 @@ function renderView() {
             node.onchange = () => {
                 location.hash = page + "/" + s + "/" + node.value;
             };
+    }
+    const gap = $("pairgap");
+    if (gap) {
+        gap.oninput = () => {
+            const difference = Number(gap.value);
+            $("gapvalue").textContent = plus(difference, 1);
+            $("credit").textContent = difference < 0 ? "0" : difference > 0 ? "1" : "0.5";
+            $("pairloss").textContent = dec(Math.log1p(Math.exp(-difference)), 3);
+        };
+        gap.oninput();
     }
     $("contents").innerHTML =
         chapters

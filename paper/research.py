@@ -28,11 +28,11 @@ ROUNDS = [
     ),
     (
         "Does the result already use age?",
-        "Some scores compare you with people your age before you even see the number. We kept measures that can be calculated without your birthday so that a change of birthday alone can never move the clock.",
+        "The standard kidney filtration estimates use age along with a blood test. The calculator can use the measured creatinine or cystatin C concentration without asking for a birthday. Each reading still has to pass the remaining tests.",
     ),
     (
         "What does the test measure?",
-        "Exercise minutes describe a habit. A timed effort measures capacity. We removed behavior, intake and adherence scores. We also set aside tests of exposure, even when the exposure was involuntary.",
+        "We removed habits and readings of the surroundings. We kept fluoride concentrations in urine and removed fluoride concentrations in water. A timed walk on a fixed course measures function even when the instruction is to use an ordinary pace.",
     ),
     (
         "Can the result change?",
@@ -269,6 +269,8 @@ def for_readers(info, study):
         },
         fields=FIELDS,
         previous=study.comparison,
+        revision=study.revision,
+        exposures=study.exposures,
         history=study.history,
         newReviews=study.new_reviews,
         bibliography=study.review_titles,

@@ -11,11 +11,19 @@ from .metadata import BASE, TOOL, reader, validate
 from .study import LABELS, SIDES
 
 DIR = Path(__file__).resolve().parent
-OPERATIONS = {83: "ratio", 118: "acr", 7048: "ratio"}
+OPERATIONS = {
+    83: "ratio",
+    118: "acr",
+    6626: "tyg",
+    6628: "arm",
+    7048: "ratio",
+    7079: "lap",
+    7084: "tyg_waist",
+}
 GROUPS = {
-    "Examination": "sbp waist thigh",
+    "Examination": "sbp waist thigh arm triceps",
     "Spirometry": "fev1 fvc pef fef",
-    "Blood": "fpg glucose a1c rdw albumin cystatin crp esr",
+    "Blood": "fpg tg glucose a1c rdw albumin cystatin crp esr cadmium lead",
     "Spot urine": "urine_albumin urine_creatinine",
 }
 
@@ -31,7 +39,13 @@ TIPS = {
     "thigh": "Measure the right thigh halfway from the groin crease to just above the kneecap, with most weight on the left leg.",
     "pef": "Use the baseline peak flow before bronchodilator. Check L/min versus L/s.",
     "fef": "FEF₂₅–₇₅ is the average flow over the middle half of the exhalation.",
-    "fpg": "Use fasting plasma glucose.",
+    "fpg": "Use fasting plasma glucose from the same draw as triglycerides.",
+    "tg": "Use fasting triglycerides from the same draw as glucose.",
+    "arm": "Measure around the middle of the relaxed right upper arm, halfway between shoulder and elbow.",
+    "triceps": "Use skinfold calipers on a vertical fold at the back of the same arm, level with the tape measurement. Enter millimetres.",
+    "a1c": "Use HbA1c in percent.",
+    "cadmium": "Use whole blood, not urine. A result below the lab’s detection limit is not an exact concentration.",
+    "lead": "Use the whole-blood result in µg/dL.",
     "rdw": "Use RDW-CV in percent. RDW-SD in fL measures something different.",
     "albumin": "Use serum albumin here.",
     "urine_albumin": "Enter both concentrations from the same spot urine sample.",
@@ -57,6 +71,7 @@ def payload(study):
                     "unit": unit,
                     "fields": ingredients(k),
                     "op": "identity" if k in DIRECT else OPERATIONS[k],
+                    **({"offset": 65 if side == "men" else 58} if k == 7079 else {}),
                     "tail_counts": {edge: checks[edge]["pairs"] for edge in ("low", "high")},
                     "contributors": {
                         edge: checks[edge]["edge_contributors"] for edge in ("low", "high")
@@ -102,7 +117,8 @@ def supplies(models):
         "blood": ("Blood tests", GROUPS["Blood"]),
         "urine": ("Urine tests", GROUPS["Spot urine"]),
         "pressure": ("Blood pressure", "sbp"),
-        "tape": ("Tape measure", "waist thigh"),
+        "tape": ("Tape measure", "waist thigh arm"),
+        "calipers": ("Skinfold calipers", "triceps"),
     }
     owners = {"both": [], "men": [], "women": []}
     for icon, (title, inputs) in by_kit.items():

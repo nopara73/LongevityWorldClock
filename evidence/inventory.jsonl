@@ -58,7 +58,7 @@
 {"raw":64,"name":"Arm-curl repetitions","domain":"Exercise and mobility","kind":"Performance","specimen":"In vivo","source":41}
 {"raw":65,"name":"Two-minute step-test count","domain":"Exercise and mobility","kind":"Performance","specimen":"In vivo","source":41}
 {"raw":66,"name":"Timed Up and Go","domain":"Exercise and mobility","kind":"Performance","specimen":"In vivo","source":11}
-{"raw":67,"name":"Usual walking speed","domain":"Exercise and mobility","kind":"Measurement or estimate","specimen":"In vivo","source":42,"extra":11}
+{"raw":67,"name":"Usual walking speed","domain":"Exercise and mobility","kind":"Measurement or estimate","specimen":"In vivo","source":2616,"extra":11}
 {"raw":68,"name":"Step length","domain":"Exercise and mobility","kind":"Measurement or estimate","specimen":"In vivo","source":42,"extra":43}
 {"raw":69,"name":"Walking asymmetry","domain":"Exercise and mobility","kind":"Measurement or estimate","specimen":"In vivo","source":42,"extra":43}
 {"raw":70,"name":"Walking steadiness","domain":"Exercise and mobility","kind":"Composite score","specimen":"In vivo","source":44}
@@ -1048,7 +1048,7 @@
 {"raw":1054,"name":"Fluoride, plasma (umol/L) average 2 values","domain":"Clinical chemistry","kind":"Laboratory result","specimen":"Plasma","source":504}
 {"raw":1055,"name":"Fluoride, Urine 1st collection","domain":"Clinical chemistry","kind":"Laboratory result","specimen":"24-hour urine","unit":"mg/L","source":504}
 {"raw":1056,"name":"Fluoride, Urine 2nd collection","domain":"Clinical chemistry","kind":"Laboratory result","specimen":"24-hour urine","unit":"mg/L","source":504}
-{"raw":1057,"name":"Fluoride, water (mg/L) average 2 values","domain":"Clinical chemistry","kind":"Laboratory result","specimen":"Blood","source":504}
+{"raw":1057,"name":"Fluoride, water (mg/L) average 2 values","domain":"Clinical chemistry","kind":"Laboratory result","specimen":"Water","source":504}
 {"raw":1058,"name":"Folic Acid ng/ml","domain":"Clinical chemistry","kind":"Laboratory result","specimen":"Blood","source":62}
 {"raw":1059,"name":"Folic Acid pmol/ml","domain":"Clinical chemistry","kind":"Laboratory result","specimen":"Blood","source":62}
 {"raw":1060,"name":"Formaldehyde","domain":"Clinical chemistry","kind":"Laboratory result","specimen":"Blood","unit":"nmol/g HB","source":504}
@@ -1075,7 +1075,7 @@
 {"raw":1081,"name":"IF_Result","domain":"Clinical chemistry","kind":"Laboratory result","specimen":"Blood","source":62}
 {"raw":1082,"name":"IGF-1","domain":"Clinical chemistry","kind":"Laboratory result","specimen":"Blood","unit":"nmol/L","source":507}
 {"raw":1083,"name":"Inhibin B","domain":"Clinical chemistry","kind":"Laboratory result","specimen":"Blood","unit":"pg/ml","source":62}
-{"raw":1084,"name":"Iodide, water","domain":"Clinical chemistry","kind":"Laboratory result","specimen":"Blood","unit":"ng/mL","source":57}
+{"raw":1084,"name":"Iodide, water","domain":"Clinical chemistry","kind":"Laboratory result","specimen":"Water","unit":"ng/mL","source":57}
 {"raw":1085,"name":"Iodine, Urine 1st Collection","domain":"Clinical chemistry","kind":"Laboratory result","specimen":"24-hour urine","unit":"ng/mL","source":504}
 {"raw":1086,"name":"Iodine, Urine 2nd Collection","domain":"Clinical chemistry","kind":"Laboratory result","specimen":"24-hour urine","unit":"ng/mL","source":504}
 {"raw":1087,"name":"Iron Binding Capacity, Total","domain":"Clinical chemistry","kind":"Laboratory result","specimen":"Blood","unit":"ug/dL","source":72}
@@ -1094,7 +1094,7 @@
 {"raw":1100,"name":"Mass spectrometry-based monoclonal gammopathy classification","domain":"Clinical chemistry","kind":"Laboratory result","specimen":"Serum","source":62}
 {"raw":1101,"name":"Nitrate, urine - 1st Collection","domain":"Clinical chemistry","kind":"Laboratory result","specimen":"24-hour urine","unit":"ng/mL","source":504}
 {"raw":1102,"name":"Nitrate, urine - 2nd Collection","domain":"Clinical chemistry","kind":"Laboratory result","specimen":"24-hour urine","unit":"ng/mL","source":504}
-{"raw":1103,"name":"Nitrate, water","domain":"Clinical chemistry","kind":"Laboratory result","specimen":"Blood","unit":"ng/mL","source":57}
+{"raw":1103,"name":"Nitrate, water","domain":"Clinical chemistry","kind":"Laboratory result","specimen":"Water","unit":"ng/mL","source":57}
 {"raw":1104,"name":"O-Tolualdehyde","domain":"Clinical chemistry","kind":"Laboratory result","specimen":"Serum","unit":"ng/mL","source":504}
 {"raw":1105,"name":"Octanaldehyde","domain":"Clinical chemistry","kind":"Laboratory result","specimen":"Serum","unit":"ng/mL","source":504}
 {"raw":1106,"name":"Serum osmolality (NHANES 1999–2000)","domain":"Clinical chemistry","kind":"Laboratory result","specimen":"Blood","unit":"mOsm/kg / mmol/Kg","source":62}
@@ -1107,7 +1107,7 @@
 {"raw":1113,"name":"Pentanaldehyde","domain":"Clinical chemistry","kind":"Laboratory result","specimen":"Serum","unit":"ng/mL","source":504}
 {"raw":1114,"name":"Perchlorate, urine - 1st Collection","domain":"Clinical chemistry","kind":"Laboratory result","specimen":"24-hour urine","unit":"ng/mL","source":504}
 {"raw":1115,"name":"Perchlorate, urine - 2nd Collection","domain":"Clinical chemistry","kind":"Laboratory result","specimen":"24-hour urine","unit":"ng/mL","source":504}
-{"raw":1116,"name":"Perchlorate, water","domain":"Clinical chemistry","kind":"Laboratory result","specimen":"Blood","unit":"ng/mL","source":57}
+{"raw":1116,"name":"Perchlorate, water","domain":"Clinical chemistry","kind":"Laboratory result","specimen":"Water","unit":"ng/mL","source":57}
 {"raw":1117,"name":"PH of Bacterial Vaginosis Specimen","domain":"Clinical chemistry","kind":"Laboratory result","specimen":"Blood","source":68}
 {"raw":1118,"name":"Phenobarbital","domain":"Clinical chemistry","kind":"Laboratory result","specimen":"Blood","unit":"ug/mL","source":72}
 {"raw":1119,"name":"Phenytoin","domain":"Clinical chemistry","kind":"Laboratory result","specimen":"Blood","unit":"ug/mL","source":72}
@@ -1260,8 +1260,8 @@
 {"raw":1266,"name":"Sweat sodium concentration","domain":"Fitness and movement","kind":"Prior readout","specimen":"In vivo","source":563}
 {"raw":1267,"name":"Tendon thickness","domain":"Fitness and movement","kind":"Prior readout","specimen":"In vivo","source":550}
 {"raw":1268,"name":"Time to complete 20 ft walk","domain":"Fitness and movement","kind":"Examination result","specimen":"In vivo","unit":"seconds","source":2}
-{"raw":1269,"name":"Time to complete 20 ft walk (in seconds):","domain":"Fitness and movement","kind":"Examination result","specimen":"In vivo","source":303}
-{"raw":1270,"name":"Time to complete 8 ft walk (in seconds):","domain":"Fitness and movement","kind":"Examination result","specimen":"In vivo","source":303}
+{"raw":1269,"name":"Time to complete 20 ft walk (in seconds):","domain":"Fitness and movement","kind":"Examination result","specimen":"In vivo","source":2619}
+{"raw":1270,"name":"Time to complete 8 ft walk (in seconds):","domain":"Fitness and movement","kind":"Examination result","specimen":"In vivo","source":2619}
 {"raw":1271,"name":"Time to peak force in seconds","domain":"Fitness and movement","kind":"Examination result","specimen":"In vivo","source":2}
 {"raw":1272,"name":"VO₂max per kg estimated from the exercise test","domain":"Fitness and movement","kind":"Examination result","specimen":"In vivo","unit":"ml O2/min/kg","source":564}
 {"raw":1273,"name":"Ventilatory efficiency slope","domain":"Fitness and movement","kind":"Prior readout","specimen":"In vivo","source":559}
@@ -2601,7 +2601,7 @@
 {"raw":2607,"name":"Maximum inspiratory pressure","domain":"Respiratory","kind":"Prior readout","specimen":"In vivo","source":53}
 {"raw":2608,"name":"Mean of two reproducible FENO measurements, in parts per billion","domain":"Respiratory","kind":"Examination result","specimen":"In vivo","source":728}
 {"raw":2609,"name":"Methemoglobin","domain":"Respiratory","kind":"Laboratory result","specimen":"Blood","unit":"%","source":72}
-{"raw":2610,"name":"O2 Flow","domain":"Respiratory","kind":"Laboratory result","specimen":"Blood","unit":"L/min","source":72}
+{"raw":2610,"name":"O2 Flow","domain":"Respiratory","kind":"Laboratory result","specimen":"Delivered gas","unit":"L/min","source":72}
 {"raw":2611,"name":"Oscillometric airway resistance","domain":"Respiratory","kind":"Prior readout","specimen":"In vivo","source":738}
 {"raw":2612,"name":"Inspired oxygen concentration during treatment","domain":"Respiratory","kind":"Laboratory result","specimen":"Blood gas specimen","unit":"%","source":72}
 {"raw":2613,"name":"Oxygen Saturation","domain":"Respiratory","kind":"Laboratory result","specimen":"Blood","unit":"%","source":72}
@@ -3356,7 +3356,7 @@
 {"raw":3362,"name":"Arousal index","domain":"Sleep and activity","kind":"Prior readout","specimen":"In vivo","source":46}
 {"raw":3363,"name":"Daily activity peak timing","domain":"Sleep and activity","kind":"Prior readout","specimen":"In vivo","source":888}
 {"raw":3364,"name":"Day sum: MIMS triaxial value","domain":"Sleep and activity","kind":"Examination result","specimen":"In vivo","source":36}
-{"raw":3365,"name":"Day sum: the ambient light measures (lux) for valid minutes","domain":"Sleep and activity","kind":"Examination result","specimen":"In vivo","source":36}
+{"raw":3365,"name":"Day sum: the ambient light measures (lux) for valid minutes","domain":"Sleep and activity","kind":"Examination result","specimen":"Ambient light","source":36}
 {"raw":3366,"name":"Dim-light melatonin onset","domain":"Sleep and activity","kind":"Prior readout","specimen":"In vivo","source":888}
 {"raw":3367,"name":"Light - Overall average","domain":"Sleep and activity","kind":"Examination result","specimen":"In vivo","source":889}
 {"raw":3368,"name":"Moderate-Vigorous - Overall average","domain":"Sleep and activity","kind":"Examination result","specimen":"In vivo","source":890}
@@ -3705,7 +3705,7 @@
 {"raw":3711,"name":"Bromodichloromethane","domain":"Environmental and exposure","kind":"Laboratory result","specimen":"Blood","source":62}
 {"raw":3712,"name":"Bromoform","domain":"Environmental and exposure","kind":"Laboratory result","specimen":"Blood","source":62}
 {"raw":3713,"name":"Butyl paraben","domain":"Environmental and exposure","kind":"Laboratory result","specimen":"Urine","unit":"ng/ml / ng/mL","source":57}
-{"raw":3714,"name":"Cadmium","domain":"Environmental and exposure","kind":"Laboratory result","specimen":"Serum","unit":"ug/L / umol/L / nmol/L / nmoL/L","source":62}
+{"raw":3714,"name":"Cadmium","domain":"Environmental and exposure","kind":"Laboratory result","specimen":"Blood","unit":"ug/L / umol/L / nmol/L / nmoL/L","source":62}
 {"raw":3715,"name":"Carbofuranphenol","domain":"Environmental and exposure","kind":"Laboratory result","specimen":"Urine","unit":"ug/L","source":62}
 {"raw":3716,"name":"Carbofuranphenol (ug/L)","domain":"Environmental and exposure","kind":"Laboratory result","specimen":"Urine","source":68}
 {"raw":3717,"name":"Carbon Tetrachloride","domain":"Environmental and exposure","kind":"Laboratory result","specimen":"Blood","source":62}
@@ -4197,11 +4197,11 @@
 {"raw":4203,"name":"Urine Mercury","domain":"Environmental and exposure","kind":"Laboratory result","specimen":"Urine","unit":"ng/mL / ug/L","source":505}
 {"raw":4204,"name":"Vitamin A","domain":"Environmental and exposure","kind":"Laboratory result","specimen":"Serum","unit":"ug/dL / umol/L","source":62}
 {"raw":4205,"name":"Vitamin E","domain":"Environmental and exposure","kind":"Laboratory result","specimen":"Serum","unit":"ug/dL / umol/L","source":62}
-{"raw":4206,"name":"Water Bromodichloromethane","domain":"Environmental and exposure","kind":"Laboratory result","specimen":"Blood","unit":"ng/mL","source":68}
-{"raw":4207,"name":"Water Bromoform","domain":"Environmental and exposure","kind":"Laboratory result","specimen":"Blood","unit":"ng/mL","source":68}
-{"raw":4208,"name":"Water Chloroform","domain":"Environmental and exposure","kind":"Laboratory result","specimen":"Blood","unit":"ng/mL","source":68}
-{"raw":4209,"name":"Water Dibromochloromethane","domain":"Environmental and exposure","kind":"Laboratory result","specimen":"Blood","unit":"ng/mL","source":68}
-{"raw":4210,"name":"Water Methyl tert. butyl ether (MTBE)","domain":"Environmental and exposure","kind":"Laboratory result","specimen":"Blood","unit":"ng/mL","source":68}
+{"raw":4206,"name":"Water Bromodichloromethane","domain":"Environmental and exposure","kind":"Laboratory result","specimen":"Water","unit":"ng/mL","source":68}
+{"raw":4207,"name":"Water Bromoform","domain":"Environmental and exposure","kind":"Laboratory result","specimen":"Water","unit":"ng/mL","source":68}
+{"raw":4208,"name":"Water Chloroform","domain":"Environmental and exposure","kind":"Laboratory result","specimen":"Water","unit":"ng/mL","source":68}
+{"raw":4209,"name":"Water Dibromochloromethane","domain":"Environmental and exposure","kind":"Laboratory result","specimen":"Water","unit":"ng/mL","source":68}
+{"raw":4210,"name":"Water Methyl tert. butyl ether (MTBE)","domain":"Environmental and exposure","kind":"Laboratory result","specimen":"Water","unit":"ng/mL","source":68}
 {"raw":4211,"name":"Water MTBE","domain":"Environmental and exposure","kind":"Laboratory result","specimen":"Blood","unit":"ng/mL","source":57}
 {"raw":4212,"name":"3-Hydroxybutyrate","domain":"Metabolomics","kind":"Metabolomics result","specimen":"Plasma","unit":"mmol/l","source":893}
 {"raw":4213,"name":"Acetate","domain":"Metabolomics","kind":"Metabolomics result","specimen":"Plasma","unit":"mmol/l","source":894}
@@ -8241,7 +8241,7 @@
 {"raw":8247,"name":"NIH Toolbox V2 Picture Sequence Memory raw score","domain":"Cognition","kind":"Standardized performance test","specimen":"In vivo","unit":"correct adjacent pairs","source":1984}
 {"raw":8248,"name":"NIH Toolbox V2 Picture Vocabulary ability estimate","domain":"Cognition","kind":"Standardized performance test","specimen":"In vivo","unit":"IRT theta","source":1984}
 {"raw":8249,"name":"NIH Toolbox V2 Oral Reading Recognition ability estimate","domain":"Cognition","kind":"Standardized performance test","specimen":"In vivo","unit":"IRT theta","source":1984}
-{"raw":8250,"name":"Wearable-estimated six-minute walk distance","domain":"Exercise and mobility","kind":"Wearable estimate","specimen":"In vivo","unit":"m","source":1985,"extra":555}
+{"raw":8250,"name":"Wearable-estimated six-minute walk distance","domain":"Exercise and mobility","kind":"Wearable estimate","specimen":"In vivo","unit":"m","source":1985,"extra":2617}
 {"raw":8251,"name":"Stair ascent speed","domain":"Exercise and mobility","kind":"Device-derived speed","specimen":"In vivo","unit":"m/s","source":1986,"extra":555}
 {"raw":8252,"name":"Stair descent speed","domain":"Exercise and mobility","kind":"Device-derived speed","specimen":"In vivo","unit":"m/s","source":1987,"extra":555}
 {"raw":8253,"name":"Running stride length","domain":"Exercise and mobility","kind":"Device-derived distance","specimen":"In vivo","unit":"m","source":1988}
@@ -9249,7 +9249,7 @@
 {"raw":9213,"name":"Mean gum attachment loss","domain":"Sensory and oral","kind":"Earlier study name","origin":"Backfill","unit":"mm","source":2613,"backfill":{"archive":[2105]}}
 {"raw":9214,"name":"Final right-eye acuity","domain":"Sensory and oral","kind":"Earlier study name","origin":"Backfill","unit":"logMAR","source":2613,"backfill":{"archive":[2070]}}
 {"raw":9215,"name":"Reported weekday or workday sleep duration","domain":"Sleep","kind":"Study protocol","origin":"Backfill","unit":"min/night","source":2612,"backfill":{"protocol":[72]}}
-{"raw":9216,"name":"Self-selected treadmill walking speed","domain":"Exercise and mobility","kind":"Study protocol","origin":"Backfill","unit":"m/s","source":2612,"backfill":{"protocol":[65]}}
+{"raw":9216,"name":"Self-selected treadmill walking speed","domain":"Exercise and mobility","kind":"Study protocol","origin":"Later candidate","unit":"m/s","source":2618,"extra":2612,"specimen":"In vivo"}
 {"raw":9217,"name":"FI-Lab with at least 15 of 18 items","domain":"Exercise and mobility","kind":"Earlier study name","origin":"Backfill","unit":"fraction","source":2612,"backfill":{"archive":[7110]}}
 {"raw":9218,"name":"Published combined grip strength (MGDCGSZ)","domain":"Fitness and movement","kind":"Study protocol","origin":"Backfill","unit":"kgf","source":2610,"backfill":{"protocol":[7667]}}
 {"raw":9219,"name":"Best valid grip with the left hand","domain":"Fitness and movement","kind":"Measurement used in a calculation","origin":"Backfill","unit":"kgf","source":2610,"backfill":{"ingredient":[7667,7682]}}
@@ -9272,11 +9272,11 @@
 {"raw":9236,"name":"Fixed 17-item FI-Lab","domain":"Exercise and mobility","kind":"Study protocol","origin":"Backfill","unit":"fraction","source":2041,"backfill":{"protocol":[7110]}}
 {"raw":9237,"name":"Cunningham basal metabolic rate (impedance)","domain":"Body size and composition","kind":"Study protocol","origin":"Backfill","unit":"kcal/day","source":2130,"extra":2131,"backfill":{"protocol":[7235]}}
 {"raw":9238,"name":"Symbol-digit accuracy (32 items)","domain":"Cognition","kind":"Study protocol","origin":"Backfill","unit":"correct / 32","source":533,"backfill":{"protocol":[1010]}}
-{"raw":9239,"name":"Usual 20-foot walk speed","domain":"Exercise and mobility","kind":"Study protocol","origin":"Backfill","unit":"m/s","source":42,"extra":11,"backfill":{"protocol":[65]}}
+{"raw":9239,"name":"Usual 20-foot walk speed","domain":"Exercise and mobility","kind":"Study protocol","origin":"Backfill","unit":"m/s","source":2616,"extra":11,"backfill":{"protocol":[65]}}
 {"raw":9240,"name":"First plasma glucose","domain":"Glucose and energy","kind":"Study protocol","origin":"Backfill","unit":"mg/dL","source":14,"backfill":{"protocol":[1074]}}
 {"raw":9241,"name":"Oscillometric pulse","domain":"Cardiovascular","kind":"Study protocol","origin":"Backfill","unit":"bpm","source":456,"backfill":{"protocol":[777]}}
 {"raw":9242,"name":"Serum progesterone","domain":"Hormones and reproduction","kind":"Study protocol","origin":"Backfill","unit":"ng/dL","source":506,"backfill":{"protocol":[1264],"target":[1264]}}
-{"raw":9243,"name":"Timed 20-foot walk speed","domain":"Exercise and mobility","kind":"Study protocol","origin":"Backfill","unit":"m/s","source":1981,"backfill":{"protocol":[7027]}}
+{"raw":9243,"name":"Timed 20-foot walk speed","domain":"Exercise and mobility","kind":"Study protocol","origin":"Backfill","unit":"m/s","source":2616,"backfill":{"protocol":[65]}}
 {"raw":9244,"name":"Mean seated systolic pressure","domain":"Vitals","kind":"Formula input","origin":"Backfill","unit":"mmHg","source":1,"extra":2,"backfill":{"input":[7]}}
 {"raw":9245,"name":"Mean seated diastolic pressure","domain":"Vitals","kind":"Formula input","origin":"Backfill","unit":"mmHg","source":1,"extra":2,"backfill":{"input":[8]}}
 {"raw":9246,"name":"Standing height","domain":"Body size and composition","kind":"Formula input","origin":"Backfill","unit":"cm","source":17,"extra":14,"backfill":{"input":[26],"target":[26,318,7688,7689,7690]}}
@@ -9286,7 +9286,7 @@
 {"raw":9250,"name":"Mid-expiratory flow","domain":"Respiratory","kind":"Formula input","origin":"Backfill","unit":"L/s","source":728,"backfill":{"input":[1874],"formula":[1874]}}
 {"raw":9251,"name":"Fasting plasma glucose","domain":"Glucose","kind":"Formula input","origin":"Backfill","unit":"mg/dL","source":56,"extra":57,"backfill":{"input":[86],"formula":[86]}}
 {"raw":9252,"name":"Glycated hemoglobin","domain":"Glucose","kind":"Formula input","origin":"Backfill","unit":"%","source":58,"extra":14,"backfill":{"input":[88],"formula":[88]}}
-{"raw":9253,"name":"Fasting triglycerides","domain":"Lipids","kind":"Formula input","origin":"Backfill","unit":"mg/dL","source":61,"extra":14,"backfill":{"input":[98]}}
+{"raw":9253,"name":"Fasting triglycerides","domain":"Lipids","kind":"Formula input","origin":"Backfill","unit":"mg/dL","source":61,"extra":14,"backfill":{"input":[98],"formula":[98]}}
 {"raw":9254,"name":"Red cell distribution width, CV","domain":"Blood count","kind":"Formula input","origin":"Backfill","unit":"%","source":64,"extra":62,"backfill":{"input":[107]}}
 {"raw":9255,"name":"Spot urine albumin","domain":"Liver and digestion","kind":"Formula input","origin":"Backfill","unit":"mg/L","source":62,"backfill":{"input":[1434]}}
 {"raw":9256,"name":"Spot urine creatinine","domain":"Liver and digestion","kind":"Formula input","origin":"Backfill","unit":"mg/dL","source":62,"backfill":{"input":[1450]}}
@@ -9323,7 +9323,7 @@
 {"raw":9287,"name":"One-repetition maximum","domain":"Multiple categories","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[52,56,62,6967,6968,7220,7149,7653]}}
 {"raw":9288,"name":"Muscle power","domain":"Multiple categories","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[54,1040,1067,1045,1054,7403,7404,7406,7693,7775,7776]}}
 {"raw":9289,"name":"Six-minute walk distance","domain":"Exercise and mobility","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[63,6961,6962,7037,7179]}}
-{"raw":9290,"name":"Gait speed","domain":"Multiple categories","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[65,71,1034,1056,7027,7029,7038,7039,66,7508]}}
+{"raw":9290,"name":"Gait speed","domain":"Multiple categories","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[65,71,1034,1056,7027,7029,7038,7039,66,7508,7791]}}
 {"raw":9291,"name":"Step-to-step gait variability","domain":"Exercise and mobility","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[67]}}
 {"raw":9292,"name":"Step count","domain":"Multiple categories","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[68,2189]}}
 {"raw":9293,"name":"Minutes of physical activity","domain":"Activity","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[69]}}
@@ -9385,7 +9385,7 @@
 {"raw":9349,"name":"Plasma omega-3 fatty acid status","domain":"Nutrition and electrolytes","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[1651]}}
 {"raw":9350,"name":"Retinol or serum vitamin A","domain":"Nutrition and electrolytes","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[1654]}}
 {"raw":9351,"name":"Vitamin C in circulation","domain":"Nutrition and electrolytes","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[1669]}}
-{"raw":9352,"name":"Urinary sodium","domain":"Nutrition and electrolytes","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[1671,1672,1673,1674,1675,1703,1704]}}
+{"raw":9352,"name":"Urinary sodium","domain":"Nutrition and electrolytes","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[1671,1672,1673,1674,1675,1703]}}
 {"raw":9353,"name":"Forced expiratory time","domain":"Respiratory","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[1896,1875,1885]}}
 {"raw":9354,"name":"Spirometric flow","domain":"Respiratory","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[1897,1874,1884]}}
 {"raw":9355,"name":"VLDL","domain":"Metabolomics","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[2981,2984,2987,3062,3066,3069,3073,3208]}}
@@ -9722,3 +9722,12 @@
 {"raw":9686,"name":"Trunk flexibility","domain":"Exercise and mobility","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7014]}}
 {"raw":9687,"name":"Pancreatic beta-cell function","domain":"Glucose and energy","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7162]}}
 {"raw":9688,"name":"Ankle flexibility","domain":"Daily function","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[7400]}}
+{"raw":9689,"name":"Free-living walking speed","domain":"Exercise and mobility","kind":"Wearable estimate","specimen":"In vivo","unit":"m/s","source":2615,"origin":"Later candidate"}
+{"raw":9690,"name":"Urinary lead","domain":"Renal and urine","kind":"Study protocol","origin":"Backfill","unit":"ug/L","source":62,"backfill":{"protocol":[1802]}}
+{"raw":9691,"name":"Total urinary arsenic","domain":"Environmental and exposure","kind":"Study protocol","origin":"Backfill","unit":"ug/L","source":506,"backfill":{"protocol":[2436]}}
+{"raw":9692,"name":"Total urinary cotinine","domain":"Environmental and exposure","kind":"Study protocol","origin":"Backfill","unit":"ng/mL","source":506,"backfill":{"protocol":[2526]}}
+{"raw":9693,"name":"Fluoride exposure","domain":"Renal and urine","kind":"Recommendation wording","origin":"Backfill","backfill":{"target":[1793]}}
+{"raw":9694,"name":"Triglyceride-glucose index","domain":"Glucose and energy","kind":"Equation label","origin":"Backfill","unit":"index","source":2035,"extra":2056,"backfill":{"formula":[7141]}}
+{"raw":9695,"name":"Mid-arm muscle circumference","domain":"Body size and composition","kind":"Equation label","origin":"Backfill","unit":"cm","source":2038,"extra":2059,"backfill":{"formula":[7143]}}
+{"raw":9696,"name":"Lipid accumulation product","domain":"Derived laboratory indices","kind":"Equation label","origin":"Backfill","unit":"cm·mmol/L","source":2485,"backfill":{"formula":[7672]}}
+{"raw":9697,"name":"Triglyceride-glucose index times waist","domain":"Derived health measures","kind":"Equation label","origin":"Backfill","unit":"index·cm","source":2489,"backfill":{"formula":[7677]}}

@@ -3,7 +3,7 @@
 from lwc.files import ROOT, read_json
 
 from .layout import SB, TEAL, L, R
-from .study import SIDES, interval, signed
+from .study import SIDES, fixed, interval, signed
 
 
 def sources(study, link):
@@ -63,11 +63,10 @@ def sources(study, link):
         )
         + ".",
         "## What changed",
-        "**Version v2026-12-21.12 ended with 56 measurements. This edition has "
-        f"{study.screening['summary']['either']}.** The five-rise test "
-        "entered and the laboratory frailty index left. Counting each measurement once also "
-        "hides three tests that passed in women for the first time after passing only in men. "
-        "[See the changes by sex and why some curves changed for the same people](model-decisions.md#why-the-total-stayed-at-56).",
+        "The [international revision](model-decisions.md#why-the-total-stayed-at-56) added the "
+        "five-rise test and lost the laboratory frailty index. That left 56 measurements. "
+        "The [exposure review](behavior-review.md) added blood lead and cadmium. "
+        f"**{study.screening['summary']['either']} measurements now pass in at least one sex.**",
         "Version v2026-12-21.12 restricted the combination search to nine US survey samples. "
         "That decision excluded erythrocyte sedimentation rate. We reopened the search to every "
         "eligible sample and repeated the earlier filters. This is an exploratory revision.",
@@ -101,6 +100,25 @@ def sources(study, link):
         f"{change['diff']:+.3f} (95% interval {change['lo']:+.3f} to {change['hi']:+.3f}). "
         "Both scores still rely on estimated inputs.",
         f"{link('joint/men', 'Trace all men’s candidates')} · {link('joint/women', 'Trace all women’s candidates')}",
+        "### Which tests were measured alongside ESR?",
+        "NHANES I recorded serum albumin and systolic pressure alongside ESR. We excluded "
+        "imputed albumin. Each row compares the three single-test rankings on the same internal "
+        "test pairs. It cannot establish what ESR adds to the full panel.",
+    ]
+    rows = [
+        "| Sex | People | Deaths | Pairs | ESR C | Albumin C | Systolic pressure C |",
+        "|---|---:|---:|---:|---:|---:|---:|",
+    ]
+    for side in SIDES:
+        r = study.supplement["sedimentation"][side]["audit"]
+        estimates = " | ".join(
+            fixed(r["estimates"][k]["c"]) for k in ("sedimentation", "albumin", "systolic")
+        )
+        rows.append(
+            f"| {side.title()} | {r['n']:,} | {r['deaths']:,} | {r['pairs']:,} | {estimates} |"
+        )
+    lines += [
+        "\n".join(rows),
         "## How much does each country influence the result?",
         "We kept the study weights within samples. Large surveys with many comparable pairs "
         "therefore carry more of the result. We checked the same fitted equations again, "
@@ -149,19 +167,49 @@ def sources(study, link):
                 f"| {side.title()} | {label} | {row['n']:,} | {row['pairs']:,} | {est['us']['c']:.4f} | "
                 f"{est['all']['c']:.4f} | {interval(row['deltas']['all-us'], 'diff', 4)} |"
             )
-    jp = study.participation["men"]["refit_us"]["tests"]["Japan"]
+    japan = {side: study.participation[side]["refit_us"]["tests"]["Japan"] for side in SIDES}
     lines += [
-        "\\n".join(rows),
+        "\n".join(rows),
         "The intervals include zero. This isolates a change of fit after panel selection. "
         "The countries had already influenced which tests we chose. A new selection using only "
         "US data could choose a different set.",
-        f"**Japan illustrates the limit.** Both Japanese studies provided useful candidate tests, "
-        f"but none of the {jp['n']:,} men in their internal test samples had a single term of the "
-        "final equation measured. That row tests estimates based on other readings. "
-        "We cannot tell how the calculator would perform in those men given every input.",
+        f"**Japan illustrates the limit.** Both studies measured HbA1c. That gave us an actual "
+        f"reading for all {japan['men']['n']:,} men in the internal test. HbA1c did not enter "
+        f"the women’s equation. For the {japan['women']['no_selected_term']:,} women in Hidaka, "
+        "we estimated every selected term from other information. Neither study could test a complete equation.",
         "We also hid the Costa Rican chair test when estimating missing readings for the three-country fit. "
         "That way both fits could use the same information about each person. "
         f"{link('robust/men', 'Inspect the men’s comparisons')} · {link('robust/women', 'Inspect the women’s comparisons')}",
+        "## Comparison with the earlier equations",
+        f"The [earlier release](https://github.com/nopara73/LongevityWorldClock/releases/tag/{study.comparison['prior']}) "
+        "restricted fitting to nine US samples. We repeated screening and refitted the equations "
+        "with all eligible sources. The two studies had participants in common. Each row below "
+        "uses identical people and pairs across versions. Each equation used its own frozen training estimates "
+        "where needed.",
+    ]
+    rows = [
+        "| Sex | Sample | People | Deaths | Pairs | Earlier C | Current C | Change in C (95% CI) |",
+        "|---|---|---:|---:|---:|---:|---:|---:|",
+    ]
+    for side in SIDES:
+        for split, group, label in (
+            ("audit", "all", "Internal, gaps estimated"),
+            ("later", "all", "Later, gaps estimated"),
+            ("audit", "both_measured", "Internal, both complete"),
+        ):
+            r = study.comparison[side][split][group]
+            if not r["pairs"]:
+                continue
+            rows.append(
+                f"| {side.title()} | {label} | {r['n']:,} | {r['deaths']:,} | {r['pairs']:,} | "
+                f"{r['estimates']['prior']['c']:.4f} | {r['estimates']['current']['c']:.4f} | "
+                f"{interval(r['deltas']['current-prior'], 'diff', 4)} |"
+            )
+    lines += [
+        "\n".join(rows),
+        "No woman or participant in the later surveys had every input for both equations. "
+        "All four intervals in the comparisons with gaps include zero. Several parts of the "
+        "study changed together, so no single cohort or biomarker explains the differences.",
         "## What the source files allow",
     ]
     for src in study.cohorts:
@@ -194,16 +242,10 @@ def sources(study, link):
 
 def source_map(doc, s):
     y = doc.begin(
-        "Methods    /    Sources",
-        "Which studies contributed to fitting?",
-        "A study could contribute a single useful test. We required a way to link that test to "
-        "the person’s own survival, even when a different study supplied the age profile.",
-    )
-    y = doc.para(
-        y,
-        "Each row below represents a distinct sample. We used participants with at least one "
-        "eligible candidate in their sex. There are no comparisons between samples. For example, "
-        "a participant in Japan could only be compared with someone in the same Japanese study.",
+        "Appendix   /   Study populations",
+        "Development samples by survey",
+        f"The {s.survey_count} samples contributed participants with at least one usable reading "
+        "among the candidates for their sex. We formed pairs only within each study and survey wave.",
     )
     y = doc.table_title(y + 10, "Observations used to fit the joint equations")
     names = {
@@ -239,11 +281,9 @@ def source_map(doc, s):
     )
     y = doc.note(
         y + 12,
-        "Deaths and unweighted comparable pairs follow the participant count for each sex. "
-        "NHANES is a US program. CRELES followed two Costa Rican cohorts. Nomura and Hidaka are Japanese cohorts. "
-        "The two later US surveys are excluded here.",
+        "Counts of people, deaths and comparable pairs are unweighted. "
+        "NHANES is a US program. CRELES followed two Costa Rican cohorts. Nomura and Hidaka are Japanese cohorts.",
     )
-    old = s.training_mix["US · previous samples"]
     foreign = [
         sum(
             row[side]["share"]
@@ -254,11 +294,11 @@ def source_map(doc, s):
     ]
     y = doc.para(
         y + 6,
-        f"The six samples added after {s.comparison['prior']} supplied {1 - old['men']['share']:.1%} of training "
-        f"pair weight in men and {1 - old['women']['share']:.1%} in women. Most came from NHANES I and II. "
-        f"Costa Rica and Japan together supplied {foreign[0]:.1%} in men and {foreign[1]:.1%} in women.",
+        f"US surveys supplied {1 - foreign[0]:.1%} of the training pair weight in men and "
+        f"{1 - foreign[1]:.1%} in women. Costa Rica and Japan together supplied the remaining "
+        f"{foreign[0]:.1%} and {foreign[1]:.1%}, respectively.",
     )
-    y = doc.heading(y + 9, "What the files let us compare")
+    y = doc.heading(y + 9, "Linkage and verification of mortality records")
     y = doc.para(
         y,
         "In NHANES II, 9,252 mortality records matched the examination tapes. Two lacked usable dates. "
@@ -274,9 +314,26 @@ def source_map(doc, s):
     )
     y = doc.note(
         y + 6,
-        "The US reference for converting scores to years is a separate choice. It covers NHANES III and "
-        "1999–2018 so that changing country composition with age does not determine the scale.",
+        "Development excludes the internal test participants and both later US waves. The age "
+        "reference (Step 20) also includes US test participants and ages 18–19.",
     )
+    y = doc.heading(y + 10, "Original data sources")
+    studies = {v["title"]: next(iter(v["links"].values())) for v in s.cohorts}
+    for j, (label, source) in enumerate(
+        (
+            ("NHANES I", "NHANES I and NHEFS"),
+            ("NHANES II", "NHANES II"),
+            ("NHANES III", "NHANES III"),
+            ("NHANES 1999–2018", "Continuous NHANES"),
+            ("CRELES", "CRELES, original cohort"),
+            ("Hidaka", "Hidaka"),
+            ("Nomura", "Nomura"),
+        )
+    ):
+        doc.text(
+            L + [0, 72, 148, 227, 355, 416, 470][j], y, label, SB, 8.45, TEAL, url=studies[source]
+        )
+    y += 20
     doc.text(
         L,
         y + 7,
@@ -291,10 +348,11 @@ def source_map(doc, s):
 
 def country_results(doc, s):
     y = doc.begin(
-        "Further results    /    Study mix",
-        "How much did each country contribute?",
-        "In the internal test the US surveys supplied "
-        "about 95% of the pair weight. Results varied most in the smaller samples.",
+        "Appendix   /   Study populations",
+        "Internal test results by country",
+        "US surveys supplied about 95% of the pair weight in the internal test. All three "
+        "countries contributed to training, so these estimates cannot establish performance "
+        "in a new country.",
     )
     y = doc.table_title(y + 4, "Internal test, by country, estimating missing readings")
     rows = []
@@ -324,9 +382,9 @@ def country_results(doc, s):
     y = doc.note(
         y + 13,
         "Weight is the fraction of total pair weight. Ages, protocols, follow-up and missing tests differ. "
-        "In Japan we estimated every selected term for every man from other tests.",
+        "Both Japanese cohorts supplied HbA1c for men. In Hidaka we estimated every term for women.",
     )
-    y = doc.heading(y + 9, "What if each country counted equally?")
+    y = doc.heading(y + 9, "Equal weight for each country")
     for side in SIDES:
         b = s.participation[side]["balanced"]["audit"]["overall"]["small"]
         y = doc.para(
@@ -335,16 +393,17 @@ def country_results(doc, s):
             f"(paired difference {signed(b['difference'], 4)}, standard error {b['difference_se']:.3f}).",
         )
     deltas = [s.participation[v]["refit_us"]["tests"]["pooled"]["deltas"]["all-us"] for v in SIDES]
+    y = doc.heading(y + 8, "Training on US records alone")
     y = doc.para(
-        y + 4,
-        "We also refitted the selected panels with US records alone, keeping the tuning fixed. "
+        y,
+        "We refitted the equations on US participants alone, keeping the inputs and smoothing fixed. "
         "On the same internal test pairs, training in three countries changed C by "
         f"{interval(deltas[0], 'diff', 4)} in men and {interval(deltas[1], 'diff', 4)} in women "
-        "(95% intervals). This comparison holds the choice of measurements fixed.",
+        "(95% intervals).",
         size=10.9,
         lead=13.1,
     )
-    y = doc.heading(y + 10, "Tests the previous fit could never select")
+    y = doc.heading(y + 10, "Measurements available in only one country")
     y = doc.para(
         y,
         "Only NHANES I had erythrocyte sedimentation rate (ESR). Only Costa Rica linked five fast chair rises "
@@ -383,9 +442,17 @@ def country_results(doc, s):
     )
     y = doc.para(
         y + 5,
-        "Only ESR entered a selected equation, in women. Among the women’s joint candidates, "
-        "only serum albumin and systolic pressure overlapped directly with ESR. A modern cohort measuring "
-        "the complete panel would test the assumption that the estimated relationships carry over.",
+        "Only ESR entered a selected equation, in women. Of the other candidate terms, just "
+        "serum albumin and systolic pressure were measured alongside ESR. We had to estimate "
+        "all its other correlations.",
     )
-    doc.text(L, y + 10, "Which tests overlapped", SB, 8.7, TEAL, url=doc.source("docs/cohorts.md"))
+    doc.text(
+        L,
+        y + 10,
+        "Tests measured alongside ESR",
+        SB,
+        8.7,
+        TEAL,
+        url=doc.source("docs/cohorts.md#which-tests-were-measured-alongside-esr"),
+    )
     doc.jump(R, y + 10, "direct", "Measured subsets", "right")

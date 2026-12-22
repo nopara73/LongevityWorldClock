@@ -91,6 +91,22 @@ def readme(info, study):
         "concepts with measurable quantities wherever possible. "
         f"{study.screen['rounds'][1]:,} biomarkers remain."
     )
+    descriptions = {
+        3: (
+            "Most second-generation aging clocks we reviewed use chronological age as an input. "
+            "If we’re trying to measure how old you are biologically, telling the clock how old you "
+            "are chronologically gives it part of the answer. We therefore exclude age-dependent biomarkers."
+        ),
+        4: (
+            "How often you exercise is a measure of behavior. How fit you are is a measure of its "
+            "outcome. We’re interested in the latter."
+        ),
+    }
+    for number, description in descriptions.items():
+        url = reader(info, f"step-{number}/kept")
+        steps[number - 1] += (
+            f"<br>{description} [{study.survivors[number - 1]:,} biomarkers]({url}) remain."
+        )
     for first, end in zip(GROUPS, [*list(GROUPS)[1:], len(steps) + 1], strict=True):
         parts.append("### " + GROUPS[first])
         parts.append("\n".join(steps[first - 1 : end - 1]))
@@ -140,13 +156,14 @@ def spec(info, study, side):
         [
             "\n".join(fields),
             "## How the curves add up",
-            "For the urine albumin-to-creatinine ratio in mg/g, multiply urine albumin in mg/L "
-            "by 100 and divide by urine creatinine in mg/dL. "
-            "Divide waist by mid-thigh circumference in cm. Use L/min for peak flow."
+            "Multiply urine albumin in mg/L by 100 and divide by urine creatinine in mg/dL. "
+            "Divide waist by thigh using centimetres for both. "
             + (
-                " Use L/s for mean flow during the middle 50% of forced expiration."
-                if side == "women"
-                else ""
+                "Estimate mid-arm muscle circumference in cm by subtracting π times the triceps skinfold in mm divided by 10 from arm circumference in cm."
+                if side == "men"
+                else "For the triglyceride–glucose index (TyG), take the natural log of fasting triglycerides × fasting glucose ÷ 2, both in mg/dL. "
+                "Multiply TyG by waist in cm for TyG–waist. For lipid accumulation product, subtract 58 from waist in cm. "
+                "If the difference is zero or negative, use 1 instead. Multiply by fasting triglycerides in mg/dL and by 0.01129."
             ),
             "Each row adds one value to the score. The last column counts the development "
             "folds in which that term appeared at the chosen budget.",

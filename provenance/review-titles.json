@@ -117,6 +117,12 @@
     "year": 2009,
     "pmid": "19924348"
   },
+  "https://pubmed.ncbi.nlm.nih.gov/20433745/": {
+    "title": "Exhaled carbon monoxide in asthmatics: a meta-analysis.",
+    "journal": "Respir Res",
+    "year": 2010,
+    "pmid": "20433745"
+  },
   "https://pubmed.ncbi.nlm.nih.gov/21228252/": {
     "title": "Total mortality by transferrin saturation levels: two general population studies and a metaanalysis.",
     "journal": "Clin Chem",
@@ -164,6 +170,12 @@
     "journal": "BMJ",
     "year": 2012,
     "pmid": "23045257"
+  },
+  "https://pubmed.ncbi.nlm.nih.gov/23299293/": {
+    "title": "Systematic review of studies comparing 24-hour and spot urine collections for estimating population salt intake.",
+    "journal": "Rev Panam Salud Publica",
+    "year": 2012,
+    "pmid": "23299293"
   },
   "https://pubmed.ncbi.nlm.nih.gov/23725644/": {
     "title": "Sensitivity of cognitive tests in four cognitive domains in discriminating MDD patients from healthy controls: a meta-analysis.",
@@ -261,11 +273,23 @@
     "year": 2015,
     "pmid": "25704110"
   },
+  "https://pubmed.ncbi.nlm.nih.gov/25997435/": {
+    "title": "Urinary cadmium and mortality from all causes, cancer and cardiovascular disease in the general population: systematic review and meta-analysis of cohort studies.",
+    "journal": "Int J Epidemiol",
+    "year": 2016,
+    "pmid": "25997435"
+  },
   "https://pubmed.ncbi.nlm.nih.gov/26205628/": {
     "title": "Serum DHEAS levels are associated with the development of depression.",
     "journal": "Psychiatry Res",
     "year": 2015,
     "pmid": "26205628"
+  },
+  "https://pubmed.ncbi.nlm.nih.gov/26506324/": {
+    "title": "Systematic review of studies evaluating urinary iodine concentration as a predictor of 24-hour urinary iodine excretion for estimating population iodine intake.",
+    "journal": "Rev Panam Salud Publica",
+    "year": 2015,
+    "pmid": "26506324"
   },
   "https://pubmed.ncbi.nlm.nih.gov/26598376/": {
     "title": "Resting heart rate and all-cause and cardiovascular mortality in the general population: a meta-analysis.",
@@ -476,6 +500,12 @@
     "journal": "Medicine (Baltimore)",
     "year": 2018,
     "pmid": "30075605"
+  },
+  "https://pubmed.ncbi.nlm.nih.gov/30407086/": {
+    "title": "A State-of-the-Science Review of Mercury Biomarkers in Human Populations Worldwide between 2000 and 2018.",
+    "journal": "Environ Health Perspect",
+    "year": 2018,
+    "pmid": "30407086"
   },
   "https://pubmed.ncbi.nlm.nih.gov/30448450/": {
     "title": "Non-high-density lipoprotein cholesterol and risk of cardiovascular disease in the general population and patients with type 2 diabetes: A systematic review and meta-analysis.",
@@ -801,6 +831,12 @@
     "year": 2022,
     "pmid": "34606061"
   },
+  "https://pubmed.ncbi.nlm.nih.gov/34628255/": {
+    "title": "Cadmium exposure and risk of diabetes and prediabetes: A systematic review and dose-response meta-analysis.",
+    "journal": "Environ Int",
+    "year": 2022,
+    "pmid": "34628255"
+  },
   "https://pubmed.ncbi.nlm.nih.gov/34631241/": {
     "title": "Systematic Review and Meta-Analysis of the Y-Balance Test Lower Quarter: Reliability, Discriminant Validity, and Predictive Validity.",
     "journal": "Int J Sports Phys Ther",
@@ -830,6 +866,18 @@
     "journal": "Rev Bras Ter Intensiva",
     "year": 2021,
     "pmid": "35107557"
+  },
+  "https://pubmed.ncbi.nlm.nih.gov/35167676/": {
+    "title": "The association between urinary sodium concentration (UNa) and outcomes of acute heart failure: a systematic review and meta-analysis.",
+    "journal": "Eur Heart J Qual Care Clin Outcomes",
+    "year": 2022,
+    "pmid": "35167676"
+  },
+  "https://pubmed.ncbi.nlm.nih.gov/35511766/": {
+    "title": "Serum cotinine cut-points for secondhand smoke exposure assessment in children under 5 years: A systemic review.",
+    "journal": "PLoS One",
+    "year": 2022,
+    "pmid": "35511766"
   },
   "https://pubmed.ncbi.nlm.nih.gov/35534215/": {
     "title": "Diagnostic accuracy of prostate-specific antigen below 4 ng/mL as a cutoff for diagnosing prostate cancer in a hospital setting: A systematic review and meta-analysis.",
@@ -981,6 +1029,24 @@
     "year": 2023,
     "pmid": "37583584"
   },
+  "https://pubmed.ncbi.nlm.nih.gov/37659570/": {
+    "title": "Association of urinary arsenic with the oxidative DNA damage marker 8-hydroxy-2 deoxyguanosine: A meta-analysis.",
+    "journal": "Sci Total Environ",
+    "year": 2023,
+    "pmid": "37659570"
+  },
+  "https://pubmed.ncbi.nlm.nih.gov/37673037/": {
+    "title": "Fluoride Exposure in Community Prevention Programmes for Oral Health Using Nail Clippings and Spot Urine Samples: A Systematic Review and Meta-Analysis.",
+    "journal": "Caries Res",
+    "year": 2023,
+    "pmid": "37673037"
+  },
+  "https://pubmed.ncbi.nlm.nih.gov/37755763/": {
+    "title": "Does Lead Have a Connection to Autism? A Systematic Review and Meta-Analysis.",
+    "journal": "Toxics",
+    "year": 2023,
+    "pmid": "37755763"
+  },
   "https://pubmed.ncbi.nlm.nih.gov/37762355/": {
     "title": "A Systematic Review and Meta-Analysis of Free Triiodothyronine (FT3) Levels in Humans Depending on Seasonal Air Temperature Changes: Is the Variation in FT3 Levels Related to Nonshivering Thermogenesis?",
     "journal": "Int J Mol Sci",
@@ -1028,6 +1094,12 @@
     "journal": "Pediatr Allergy Immunol",
     "year": 2024,
     "pmid": "38339981"
+  },
+  "https://pubmed.ncbi.nlm.nih.gov/38350022/": {
+    "title": "Physiological, perceptual, and biomechanical differences between treadmill and overground walking in healthy adults: A systematic review and meta-analysis.",
+    "journal": "J Sports Sci",
+    "year": 2023,
+    "pmid": "38350022"
   },
   "https://pubmed.ncbi.nlm.nih.gov/38451828/": {
     "title": "Reliability and criterion-related validity of the Cooper test in pre-adolescents and adolescents: A systematic review and meta-analysis.",
@@ -1335,6 +1407,12 @@
     "year": 2026,
     "pmid": "42374245"
   },
+  "https://pubmed.ncbi.nlm.nih.gov/42405272/": {
+    "title": "A Meta-Analysis of Urinary Cotinine Cut-Off Concentrations in Children Under Five Years for Assessing Environmental Tobacco Smoke Exposure.",
+    "journal": "Tob Use Insights",
+    "year": 2026,
+    "pmid": "42405272"
+  },
   "https://pubmed.ncbi.nlm.nih.gov/42839230/": {
     "title": "Association between triglyceride-glucose-related indices and cardiovascular disease risk in population with cardio-kidney-metabolic syndrome stages 0-3: a systematic review and meta-analysis.",
     "journal": "BMC Cardiovasc Disord",
@@ -1347,10 +1425,20 @@
     "year": 2026,
     "pmid": "43079839"
   },
+  "https://www.apple.com/healthcare/docs/site/Using_Apple_Watch_to_Estimate_Six_Minute_Walk_Distance.pdf": {
+    "title": "Using Apple Watch to Estimate Six-Minute Walk Distance",
+    "journal": "Apple",
+    "year": 2021
+  },
   "https://www.clinicalnutritionjournal.com/article/S0261-5614(22)00331-4/fulltext": {
     "title": "Handgrip strength measurement protocols for all-cause and cause-specific mortality outcomes in more than 3 million participants: A systematic review and meta-regression analysis.",
     "journal": "Clin Nutr",
     "year": 2022,
     "pmid": "36215867"
+  },
+  "https://www.rcp.ac.uk/media/n5skyz1t/e-cigarettes-and-harm-reduction_full-report_updated_0.pdf#page=98": {
+    "title": "E-cigarettes and harm reduction. An evidence review. Chapter 5, Figure 5.2.",
+    "journal": "Royal College of Physicians",
+    "year": 2024
   }
 }

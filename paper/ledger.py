@@ -36,6 +36,24 @@ def criteria(study):
     }
     template = Path(__file__).with_name("criteria.md.in").read_text(encoding="utf8")
     values["sensitivity"] = age_checks(study)
+    hits = [
+        row
+        for row in study.supplement["shapes"]
+        if row["metric"] in extra[SIDES[row["sex"] - 1]]["nonlinear_hits"]
+    ]
+    if len(hits) != values["hits"]:
+        raise ValueError("Unreconciled nonlinear results")
+    values["curve_comparisons"] = "\n".join(
+        [
+            "| Sex | Excluded measurement | Original C | Curve C | Adjusted p vs chance | Adjusted p vs original |",
+            "|---|---|---:|---:|---:|---:|",
+            *[
+                f"| {SIDES[r['sex'] - 1].title()} | {r['label']} | {r['directional']['c']:.3f} | "
+                f"{r['nonlinear']['c']:.3f} | {r['nonlinear']['q']:.5f} | {r['gain']['q']:.5f} |"
+                for r in hits
+            ],
+        ]
+    )
     return re.sub(
         r"@@(\w+)@@",
         lambda match: format(values[match[1]], "" if isinstance(values[match[1]], str) else ","),

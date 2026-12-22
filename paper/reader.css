@@ -1,3 +1,12 @@
+.pairdemo {
+    padding: 1.2rem;
+    background: color-mix(in srgb, var(--accent) 6%, white);
+    border-inline-start: 3px solid var(--accent);
+    font-variant-numeric: tabular-nums;
+}
+.pairdemo input { width: 100%; margin: 1rem 0; accent-color: var(--accent); cursor: ew-resize; }
+.pairdemo div { display: flex; flex-wrap: wrap; gap: 1rem 2.5rem; }
+.pairdemo strong { display: block; font: 600 1.35rem Georgia, serif; color: var(--accent); }
 :root {
     --ink: #182c30;
     --sub: #4b6267;

@@ -77,7 +77,7 @@ def raw_iii(*, include_young=False):
         WCPSI LMPPCNT LMP MOP GRPDIF MOPDIF EOP BOP RCPSI HGP HTP MVPSI MCPSI MHP RWP
         PLPSI PVPSI DWP FEP TIP PXP FRP FOPSI VBP TCP TGP LCP HDP AAP ABP FBP CRP
         NAPSI SKPSI CLPSI C3PSI SCP PSP UAP SGP BUP TBP CEP TRP ASPSI ATPSI GGPSI LDPSI
-        APPSI TPP AMP GHP G1P I1P C1PSI URP UBP FHPSI LHPSI
+        APPSI TPP AMP GHP G1P I1P C1PSI URP UBP FHPSI LHPSI PBP UDP UIP
     """,
     )
     exam = fixed(
@@ -91,7 +91,8 @@ def raw_iii(*, include_young=False):
     )
     for other in (
         exam,
-        fixed("lab2", "HSAGEIR HSSEX HOPSI VDPSI T4P THP TMP TAP"),
+        # COP in III_lab is an empty placeholder. The re-release has serum cotinine.
+        fixed("lab2", "HSAGEIR HSSEX HOPSI VDPSI T4P THP TMP TAP COP"),
         fixed("nh3ecg", "HSAGEIR HSSEX ECPQRS ECPQT ECPRATE ECPPR ECPAXIS1"),
     ):
         # Some children in the examination file have no laboratory record.
@@ -122,6 +123,43 @@ def suffix(stem):
     # A later wave must never be interpreted as the unsuffixed 1999 examination.
     match = re.search(r"_([A-Z])$", stem)
     return match[1] if match else "A"
+
+
+# Restrict the added environmental panels to the intended analytes and weights.
+# Other columns can collide with existing measures, e.g. LBXHCT in both the
+# hydroxycotinine file and the blood count, or duplicate urine creatinine.
+EXPOSURE_PANELS = {
+    "LAB06HM",
+    "L06HM",
+    "L06BMT",
+    "L06COT",
+    "L06UIO",
+    "L06UAS",
+    "L06UHG",
+    "PBCD",
+    "COT",
+    "COTNAL",
+    "UAS",
+    "UTAS",
+    "UHG",
+    "UHM",
+    "UM",
+    "UIO",
+    "UCOT",
+}
+EXPOSURE_FIELDS = {
+    "LBXBPB",
+    "LBXBCD",
+    "LBXTHG",
+    "LBXCOT",
+    "URDUCD",
+    "URXUCD",
+    "URXUPB",
+    "URXUIO",
+    "URXUAS",
+    "URXUHG",
+    "URXCOTT",
+}
 
 
 def continuous(wave):
@@ -162,6 +200,12 @@ def continuous(wave):
         keep = []
         rename = {}
         for col in t:
+            if (
+                base.upper() in EXPOSURE_PANELS
+                and col not in EXPOSURE_FIELDS
+                and not col.startswith("WT")
+            ):
+                continue
             if (
                 col.startswith("WT")
                 and len(col) > 2

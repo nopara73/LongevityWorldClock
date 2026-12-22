@@ -176,8 +176,8 @@ def test_distributed_source_and_overlap_ledger(sex, side):
     if sex == 2:
         assert set(markers["135"]["bridges"]) == {"7", "123"}
         assert set(markers["911"]["sources"]) == {"CRELES-2005", "CRELES-2010"}
-        assert trace["direct"]["omitted"] == [135]
-        assert trace["direct"]["results"]["pairs"] == 12029
+        assert trace["direct"]["omitted"] == [135, 2125]
+        assert trace["direct"]["results"]["pairs"] == 2614
         assert markers["135"]["in_formula"]
     else:
         assert not trace["direct"]["omitted"]
@@ -227,7 +227,12 @@ def test_country_refit_freezes_the_comparison_and_counts_real_measurements(side)
     assert same["pooled"]["no_selected_term"] == audit["coverage"]["small"]["unmeasured"]
     if side == "men":
         assert same["complete"]["estimated"] == 0
-        assert same["Japan"]["no_selected_term"] == same["Japan"]["n"]
+        # HbA1c now enters the male score and is the only measured term in Hidaka.
+        assert us and trace["candidates"]["87"]["in_formula"]
+        assert same["Japan"]["no_selected_term"] == 0
+    else:
+        assert not trace["candidates"]["87"]["in_formula"]
+        assert same["Japan"]["no_selected_term"] == trace["sources"]["audit"]["Hidaka-1993"]["n"]
 
 
 def test_cuff_protocol_age_distribution_and_weight_separation():

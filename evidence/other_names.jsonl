@@ -9,10 +9,11 @@
 {"name":"Final right-eye acuity","metrics":[1768],"role":"archive","source":2613,"unit":"logMAR"}
 {"name":"Sleep regularity index","metrics":[75],"role":"archive","source":2613}
 {"name":"Reported weekday or workday sleep duration","metrics":[71],"role":"protocol","source":2612,"unit":"min/night"}
-{"name":"Self-selected treadmill walking speed","metrics":[64],"role":"protocol","source":2612,"unit":"m/s"}
 {"name":"FI-Lab with at least 15 of 18 items","metrics":[6615],"role":"archive","source":2612,"unit":"fraction"}
 {"name":"Published combined grip strength (MGDCGSZ)","metrics":[7074],"role":"protocol","source":2610,"unit":"kgf"}
 {"name":"Best valid grip with the left hand","metrics":[7074,7089],"role":"ingredient","source":2610,"unit":"kgf"}
 {"name":"Best valid grip with the right hand","metrics":[7074,7089],"role":"ingredient","source":2610,"unit":"kgf"}
 {"name":"Active recovery heart rate at about 50 seconds","metrics":[698],"role":"protocol","source":2614,"unit":"beats/min"}
 {"name":"Active recovery heart rate at about 110 seconds","metrics":[701],"role":"protocol","source":2614,"unit":"beats/min"}
+{"name":"Timed 20-foot walk speed","metrics":[64],"role":"protocol","source":2616,"unit":"m/s"}
+{"name":"Usual gait speed (~6 m)","metrics":[6537],"role":"protocol","unit":"m/s","source":1981}

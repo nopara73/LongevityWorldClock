@@ -16,7 +16,7 @@ def waist_graphs(doc, profile, y):
     for j, (title, color) in enumerate(
         [
             ("Waist term alone", SLATE),
-            ("Waist plus waist / thigh at a 45 cm thigh", TEAL),
+            ("Sum of all four waist terms", TEAL),
         ]
     ):
         x0 = L + 267 * j
@@ -49,76 +49,79 @@ def waist_graphs(doc, profile, y):
 
 
 def curve_comparison(doc, s):
-    waist, protein, change = examples(s)
+    waist, _, change = examples(s)
     y = doc.begin(
-        "Step 13   /   Interpreting a fitted curve",
-        "Waist size enters the equation twice",
-        "The women’s equation uses both waist circumference and the waist-to-thigh ratio. "
-        "Reading just the first curve can reverse the conclusion about a 10 cm difference.",
+        "Step 18   /   Risk curves",
+        "Choosing how much a curve can bend",
+        "A good fit near the middle of a distribution can hide poor rankings at either end. "
+        "We held the selected inputs fixed and tried five degrees of smoothing for each curve.",
     )
-    y = doc.para(y, waist + " The dots below show the two comparisons.")
-    y = doc.figure(y + 10, "Changing waist size in the women’s formula")
+    y = doc.para(
+        y,
+        "For each term we compared people with measured values at the low end against the "
+        "middle, the middle against the middle and the high end against the middle. The outer "
+        "knots marked the boundaries. We judged the entire score on each set of pairs.",
+    )
+    y = doc.para(y + 6, change)
+    y = doc.heading(y + 12, "When one measurement enters several curves")
+    y = doc.para(
+        y,
+        "In women, waist enters directly, through the waist-to-thigh ratio, through a product "
+        "with triglycerides and through the triglyceride–glucose index multiplied by waist.",
+    )
+    y = doc.para(y + 4, waist)
+    y = doc.figure(y + 8, "Changing waist size in the women’s formula")
     y = waist_graphs(doc, s["women"], y + 4)
     y = doc.note(
         y,
-        "Both plots show fitted contributions to the score on the same vertical scale. "
-        "Waist in centimetres runs along the horizontal axis. A higher score means earlier predicted death "
-        "among peers. The right curve changes with thigh size. Neither low point identifies an ideal waist.",
+        "Horizontal axes show waist in cm. Dots mark the two readings. Higher totals predict earlier death.",
     )
-    y = doc.heading(y + 10, "Which bends survive a change of sample?")
     n = sum(len(s[side]["formula"]["terms"]) for side in SIDES)
+    turning = sum(bool(t["turns"]) for side in SIDES for t in s[side]["curves"]["shapes"])
+    y = doc.heading(y + 8, "How often turning points reappeared")
+    y = doc.para(
+        y,
+        f"{turning} of {n} terms changed direction. We repeated each fit five times, leaving "
+        "out a fifth of the development group. A turn can reappear at a different value.",
+    )
     rows = []
     for side in SIDES:
         info = s[side]["curves"]
-        for j, (key, shape) in enumerate(zip(info["ids"], info["shapes"], strict=True)):
-            if not shape["turns"]:
-                continue
-            refits = info["stability"]
-            counts = [len(r["shapes"][j]["turns"]) for r in refits]
-            label = LABELS[key][1]
-            pts = "   ".join(f"{pt['kind']} {pt['at']:.2f}" for pt in shape["turns"])
+        for key in [7, 20]:
+            j = info["ids"].index(key)
+            turns = info["shapes"][j]["turns"]
+            points = ", ".join(f"{pt['kind']} {pt['at']:.2f}" for pt in turns) or "None"
+            count = sum(bool(r["shapes"][j]["turns"]) for r in info["stability"])
             rows.append(
                 [
                     side.title(),
-                    label,
+                    LABELS[key][1],
                     LABELS[key][2],
-                    pts,
-                    f"{sum(bool(x) for x in counts)} / {len(refits)}",
+                    points,
+                    f"{count} / {len(info['stability'])}",
                 ]
             )
-    y = doc.para(
-        y,
-        f"{len(rows)} of the {n} fitted terms changed direction. We left out each fifth of the development "
-        "sample in turn and refitted the curves. The last column counts refits with at least one turn.",
-    )
-    y = doc.table_title(y + 9, "Where individual contributions change direction")
+    y = doc.table_title(y + 8, "Pressure and waist in each equation")
     y = doc.table(
         y - 5,
-        ["Sex", "Term", "Unit", "Turning points", "Refits"],
+        ["Sex", "Reading", "Unit", "Full fit", "Refits with a turn"],
         rows,
-        [56, 143, 52, 214, 55],
+        [61, 127, 62, 137, 133],
         right={4},
-        rh=14,
-        fs=8.8,
-        hs=8.2,
+        rh=15.5,
+        fs=8.85,
+        hs=8.45,
     )
-    y = doc.note(
-        y + 14,
-        "The refits overlap. Their agreement tells us how much the curve moves when the sample changes.",
-    )
-    y = doc.para(y + 8, protein)
-    y = doc.heading(y + 9, "Did extra flexibility help?")
-    y = doc.para(y, change)
     doc.text(
         L,
-        y + 8,
+        y + 19,
         "All terms and smoothing settings",
         SB,
         8.6,
         TEAL,
         url=doc.source("docs/curves.md"),
     )
-    doc.jump(R, y + 8, "shape_controls", "Simulation study", "right")
+    doc.jump(R, y + 19, "shape_controls", "Simulation study", "right")
 
 
 def examples_graph(doc, y):
@@ -146,24 +149,22 @@ def examples_graph(doc, y):
 def shape_controls(doc, s):
     sim = dataset("known-shapes")
     y = doc.begin(
-        "Further results    /    Simulations",
-        "Sensitivity to U- and J-shaped effects",
-        "In simulations we knew exactly where risk changed direction. We could count both the "
-        "turns our method missed and the ones it invented.",
+        "Appendix   /   Simulations",
+        "Recovering U and J shapes",
+        "A fitted curve can predict survival yet miss a reversal. We generated survival times "
+        "from three known curves to see which shapes the fitting procedure could recover.",
     )
     y = doc.para(
         y,
-        "One test made risk rise equally on either side of its minimum. A second gave it four times "
-        "as much rise on the right. A third leveled off. A reliable method should find the first "
-        "two bends without inventing a reversal in the third.",
+        "The U rose equally on either side of the minimum. The J rose four times as much on the "
+        "right. The third curve declined to a plateau, so any subsequent rise was a false turn.",
     )
     y = doc.figure(y + 11, "Three known relationships used to generate artificial survival times")
     y = examples_graph(doc, y + 4)
     y = doc.note(
         y,
         "Horizontal axes show standard deviations from the mean. Vertical axes show contributions "
-        "to the log event rate. The weaker simulation divides each effect by four. These curves are "
-        "inputs to the experiment, with no observed participant outcomes.",
+        "to the log event rate. For a modest signal we divided each effect by four.",
     )
     y = doc.para(
         y + 9,
@@ -171,7 +172,9 @@ def shape_controls(doc, s):
         f"{sim['test_n']:,} new records each time. We first used one smoothing penalty, then let each "
         "curve choose its own. An arrow shows the result before and after this change.",
     )
-    y = doc.table_title(y + 10, "Recoveries and false turns in 40 runs, then mean test C")
+    y = doc.table_title(
+        y + 10, f"Recoveries and false turns in {sim['repeats']} runs, with mean test C"
+    )
     y = doc.table(
         y - 4,
         ["Signal", "Settings", "U found", "J found", "False turns", "Mean test C"],
@@ -187,16 +190,18 @@ def shape_controls(doc, s):
         "deviation to either side. We counted any reversal on a true plateau, however small. "
         "Men and women designate tuning settings applied to the same data.",
     )
-    y = doc.heading(y + 9, "Removing the curvature penalty")
+    y = doc.heading(y + 9, "The cost of allowing more curvature")
+    strong = sim["scenarios"]["j_strong"]["summary"]
+    m, w = (strong[side]["revised"] for side in SIDES)
     y = doc.para(
         y,
-        penalty_check(sim) + " A tiny ripple can count as a false turn. The test checks the "
-        "direction of the fitted line as well as how often it ranks deaths correctly.",
+        f"With separate smoothing, the men’s settings recovered {m['j']} strong J curves and "
+        f"produced {m['plateau_turns']} false turns. The women’s settings recovered {w['j']} "
+        f"but produced {w['plateau_turns']} false turns. Mean test C was nearly identical.",
     )
+    y = doc.para(y + 5, penalty_check(sim))
     y = doc.para(
-        y + 4,
-        "A small change in C can hide a large difference in shape. That is why a flat end of a fitted "
-        "curve is weak evidence that the underlying risk really stops changing.",
+        y + 4, "Concordance alone could not distinguish a genuine reversal from a fitted ripple."
     )
     doc.text(
         L,

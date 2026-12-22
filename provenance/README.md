@@ -17,6 +17,12 @@ The [review bibliography](review-titles.json) maps Step 8 citations to their tit
 
 The command reports the first failed [public step](../README.md#steps-to-reproduce) in `exit`. After the review check each sex has its own record. The internal list indices begin at zero, so the command adds one to a numerical index for display. `joint` indicates a term kept for the single-marker results and excluded from the joint fit for the listed reason. `selection` means full panel only. A null exit with a term number identifies an input to the published equation. [Full disposition and mortality table](../docs/eligibility.md)
 
+## Rechecking behavior and exposure
+
+The [comparison](../docs/behavior-review.md) follows every decision in the [earlier Step 4](behavior-history.json). To recover the starting set at the recorded commit, take records in `evidence/decisions.jsonl` with `behavior` and no `change`. Include `biomonitoring`, `chemical` and `environment`. Also include `prior_behavior` when the same metric’s criterion in `evidence/behavior_exclusions.jsonl` contains “exposure” in any letter case. The other exclusions remain in the file so the boundary can be checked. The [tests](../tests/test_exposures.py) check the archived membership and each revised exit.
+
+The historical development figures use `chosen_budget`, the matching row in `curve` and `full_oof` in that edition’s two `results/path-primary-*.json` files. [Paired differences](behavior-comparison.json) use the earlier and revised formulas on the same participants as described in [reproduction](../docs/reproduce.md).
+
 ## Comparing catalogues
 
 The [snapshot index](comparison-sources.json) records the URLs, SHA-256 hashes, field counts and exact label matches. Save each public source by the name in `key` in a local folder. Use Python 3.12 with lxml and run `python provenance/compare_labels.py <folder>` at the repository root. This optional check parses the 12 NHANES listings (including overlapping 2017–18 and pre-pandemic releases), the UK Biobank numerical fields, PhenX protocols and MedlinePlus test titles. It also checks 28 family sizes against countable source fields or catalogue totals. Follow the linked individual publications in the inventory for the others. Live catalogues may have changed since the snapshot. A hash mismatch identifies an unavailable or altered snapshot and prevents an unmarked substitution.
