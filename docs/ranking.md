@@ -1,0 +1,21 @@
+# Fit a score that ranks mortality risk
+
+Returning to our pair of 55-year-olds, suppose the first man died while the second was still alive. We add up the two men’s test contributions separately. A higher score for the first man puts them in the right order.
+
+Moving the first man’s score from just below the second man’s to just above it changes the credit for that pair from zero to one. While the order stays the same the C-index gives no hint which adjustment helped. To learn from smaller changes we used a penalty that falls smoothly as the first man’s score rises relative to the second’s.
+
+| First man’s score minus second man’s | Credit in C | Fitting penalty |
+|---:|---:|---:|
+| −1 | 0 | 1.313 |
+| 0 | ½ | 0.693 |
+| +1 | 1 | 0.313 |
+
+The penalty is ln(1 + exp(−difference)). We minimized its survey-weighted average. We also penalized large contributions, sharp bends and reliance on uncertain estimates. We judged the resulting rankings by the actual C-index.
+
+We learned a curve for each test. A change from 90 to 100 mmHg can have a different effect from a change from 150 to 160. We joined smooth segments at five points in the training distribution where the data allowed it. Beyond the outer points, the fitted contribution can rise or level off as a reading becomes more extreme.
+
+[How the coefficients and penalties were fitted](fitting.md)
+
+Explore the evidence · [Men](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#fit/men) · [Women](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#fit/women)
+
+[Next → Find how few readings keep 95% of the gain over chance](panel.md)

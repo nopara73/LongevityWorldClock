@@ -1,33 +1,33 @@
 # What do the curves say?
 
-8 of 17 fitted terms change direction within the measured range. A turning point in one term need not be the lowest point in the score. It can also move when we repeat the fit.
+19 of 27 fitted terms change direction within the measured range. A turning point in one term need not be the lowest point in the score. It can also move when we repeat the fit.
 
 ## Two ways an isolated curve can mislead
 
-**Women’s waist.** When waist rises from 70 to 80 cm, its own term falls from +0.0004 to −0.0128. With a 45 cm thigh, the two terms together rise from −0.0561 to +0.0176. See the [two terms](women.md) separately.
+**Women’s waist.** For a waist of 70 versus 80 cm, the waist term falls from +0.0006 to −0.0079. The sum of all 4 affected terms rises from −0.0864 to −0.0078. We fixed thigh at 45 cm, fasting glucose at 91 mg/dL and triglycerides at 98 mg/dL. The [other terms](women.md) are the waist-to-thigh ratio, the lipid accumulation product and the triglyceride–glucose index multiplied by waist.
 
-**Women’s serum glucose.** The fitted serum glucose curve has one minimum at 82.2 mg/dL. In 4 of 5 refits, it had two minima with a maximum in between. The number of bends depends on the sample. See the [women’s terms](women.md).
+**Women’s triglyceride–glucose index.** The triglyceride–glucose index has a fitted maximum at 8.55 and a minimum at 8.99. Changing either blood reading alters other terms too. See the [women’s terms](women.md).
 
 ## What changed when we allowed more bending?
 
-We reduced smoothing for FEV1 in both sexes, peak flow in men and glucose in women. The change in test C was +0.0012  (−0.0019, +0.0042) in men and +0.0010  (−0.0017, +0.0036) in women (95% intervals). The [previous release](access-changes.md) used different inputs. We keep that comparison separate.
+In development we gave low, middle and high comparisons equal weight. The smoothest setting within one standard error of the best kept all men’s penalties unchanged. In women, allowing more curvature for the urine ratio, sedimentation rate and triglyceride–glucose index changed internal test C by +0.0002  (−0.0028, +0.0033) (95% CI). The [previous release](behavior-review.md) used different inputs. We keep that comparison separate.
 
 | Sex | Check | People | Deaths | Pairs | Shared C | Revised C | Paired change (95% CI) |
 |---|---|---:|---:|---:|---:|---:|---:|
-| Men | Internal | 11,565 | 3,206 | 61,065 | 0.6487 | 0.6499 | +0.0012  (−0.0019, +0.0042) |
-| Men | Internal, any outer value | 11,565 | 3,206 | 25,854 | 0.6966 | 0.6990 | +0.0025  (−0.0036, +0.0085) |
-| Men | Internal, all inputs measured | 2,931 | 867 | 15,824 | 0.6880 | 0.6913 | +0.0033  (−0.0052, +0.0119) |
-| Men | Internal, measured with outer value | 2,931 | 867 | 11,574 | 0.6919 | 0.6960 | +0.0041  (−0.0077, +0.0159) |
-| Men | Later | 4,794 | 162 | 5,421 | 0.7111 | 0.7119 | +0.0008  (−0.0039, +0.0054) |
-| Men | Later, any outer value | 4,794 | 162 | 4,381 | 0.7287 | 0.7282 | −0.0005  (−0.0026, +0.0015) |
+| Men | Internal | 11,565 | 3,206 | 61,065 | 0.6551 | 0.6551 | 0.0000  (0.0000, 0.0000) |
+| Men | Internal, any outer value | 11,565 | 3,206 | 40,648 | 0.6786 | 0.6786 | 0.0000  (0.0000, 0.0000) |
+| Men | Internal, all inputs measured | 1,736 | 687 | 12,507 | 0.7076 | 0.7076 | 0.0000  (0.0000, 0.0000) |
+| Men | Internal, measured with outer value | 1,736 | 687 | 10,970 | 0.7079 | 0.7079 | 0.0000  (0.0000, 0.0000) |
+| Men | Later | 4,794 | 162 | 5,421 | 0.7201 | 0.7201 | 0.0000  (0.0000, 0.0000) |
+| Men | Later, any outer value | 4,794 | 162 | 4,838 | 0.7362 | 0.7362 | 0.0000  (0.0000, 0.0000) |
 | Men | Later, all inputs measured | 0 | 0 | 0 | — | — | — |
 | Men | Later, measured with outer value | 0 | 0 | 0 | — | — | — |
-| Women | Internal | 13,467 | 2,612 | 59,380 | 0.6061 | 0.6071 | +0.0010  (−0.0017, +0.0036) |
-| Women | Internal, any outer value | 13,467 | 2,612 | 35,768 | 0.6511 | 0.6526 | +0.0015  (−0.0008, +0.0038) |
+| Women | Internal | 13,468 | 2,612 | 59,381 | 0.6096 | 0.6099 | +0.0002  (−0.0028, +0.0033) |
+| Women | Internal, any outer value | 13,468 | 2,612 | 36,416 | 0.6494 | 0.6497 | +0.0003  (−0.0035, +0.0042) |
 | Women | Internal, all inputs measured | 0 | 0 | 0 | — | — | — |
 | Women | Internal, measured with outer value | 0 | 0 | 0 | — | — | — |
-| Women | Later | 5,160 | 81 | 2,821 | 0.7280 | 0.7255 | −0.0026  (−0.0071, +0.0020) |
-| Women | Later, any outer value | 5,160 | 81 | 2,243 | 0.7458 | 0.7451 | −0.0007  (−0.0029, +0.0015) |
+| Women | Later | 5,160 | 81 | 2,821 | 0.7438 | 0.7431 | −0.0007  (−0.0054, +0.0040) |
+| Women | Later, any outer value | 5,160 | 81 | 2,327 | 0.7524 | 0.7525 | +0.0001  (−0.0037, +0.0040) |
 | Women | Later, all inputs measured | 0 | 0 | 0 | — | — | — |
 | Women | Later, measured with outer value | 0 | 0 | 0 | — | — | — |
 
@@ -35,18 +35,23 @@ The settings tables count how many of five development refits show any turn. A h
 
 ## How the choices were made
 
-A smaller penalty allows more bending. We tried the shared penalty and four successive tenfold reductions. Each row compares models where only that term's penalty changes. We averaged concordance over three regions with equal weight, using only development folds and measured values for the term. The last column describes the joint fit. See [the selection rule](model.md) and [panel sizes](performance.md).
+A smaller penalty allows more bending. We tried the shared penalty and four successive tenfold reductions. Each row compares models where only that term's penalty changes. We averaged concordance over three regions with equal weight, using only development folds and measured values for the term. The last column describes the joint fit. See [the selection rule](risk-curves.md) and [panel sizes](panel.md).
 
 ### Men
 
 | Measurement | Penalty | Low pairs | Middle pairs | High pairs | Shared C | Chosen C | Turns in 5 refits | Final shape |
 |---|---:|---:|---:|---:|---:|---:|---:|---|
-| FEV1 | 1 | 3,763 | 14,138 | 481 | 0.7212 | 0.7240 | 0/5 | Flat at high end |
-| Peak flow | 1 | 3,572 | 14,919 | 767 | 0.7250 | 0.7255 | 0/5 | Flat at high end |
-| RDW | 10 | 814 | 19,562 | 5,771 | 0.7041 | 0.7041 | 0/5 | Flat at low end |
-| Urine ACR | 10 | 3,624 | 17,763 | 5,302 | 0.7063 | 0.7063 | 0/5 | Flat at low end |
-| Serum albumin | 10 | 11,799 | 34,008 | 3,070 | 0.6456 | 0.6456 | 2/5 | Flat at high end |
-| CRP | 10 | 615 | 21,990 | 4,198 | 0.7104 | 0.7104 | 1/5 | Flat at low end |
+| Systolic pressure | 0.1 | 2,906 | 31,442 | 9,049 | 0.6593 | 0.6593 | 5/5 | min at 114.75 mmHg |
+| Waist | 0.1 | 2,234 | 23,705 | 2,342 | 0.7011 | 0.7011 | 5/5 | min at 100.96 cm |
+| FEV1 | 0.1 | 3,763 | 14,138 | 481 | 0.7075 | 0.7075 | 2/5 | min at 4.23 L |
+| Peak flow | 0.1 | 3,572 | 14,919 | 767 | 0.7237 | 0.7237 | 0/5 | Flat at high end |
+| HbA1c | 0.1 | 3,120 | 20,557 | 4,802 | 0.6922 | 0.6922 | 5/5 | min at 5.04 % |
+| RDW | 0.1 | 814 | 19,562 | 5,771 | 0.6954 | 0.6954 | 5/5 | min at 12.08 % |
+| Urine ACR | 0.1 | 3,624 | 17,763 | 5,302 | 0.7062 | 0.7062 | 0/5 | Flat at low end |
+| Serum albumin | 0.1 | 11,799 | 34,008 | 3,070 | 0.6515 | 0.6515 | 4/5 | min at 4.50 g/dL |
+| CRP | 0.1 | 615 | 21,990 | 4,198 | 0.7122 | 0.7122 | 5/5 | min at 1.34 mg/L |
+| Arm muscle estimate | 0.1 | 8,070 | 48,138 | 3,034 | 0.6586 | 0.6586 | 5/5 | min at 29.77 cm |
+| Waist / thigh | 0.1 | 1,148 | 16,899 | 3,922 | 0.6446 | 0.6446 | 5/5 | min at 1.74 ratio |
 
 [All grid and fold results](../results/curvature-men.json) · [Shared smoothing](../results/formula-shared-men.json) · [Tuned equation](men.md) · [Holdout audit](../results/audit-men.json)
 
@@ -54,17 +59,22 @@ A smaller penalty allows more bending. We tried the shared penalty and four succ
 
 | Measurement | Penalty | Low pairs | Middle pairs | High pairs | Shared C | Chosen C | Turns in 5 refits | Final shape |
 |---|---:|---:|---:|---:|---:|---:|---:|---|
-| Systolic pressure | 1 | 1,972 | 29,119 | 8,680 | 0.6633 | 0.6633 | 5/5 | min at 123.63 mmHg |
-| Waist | 1 | 1,499 | 23,181 | 2,772 | 0.6650 | 0.6650 | 4/5 | min at 81.21 cm |
-| FEV1 | 0.1 | 3,666 | 14,088 | 392 | 0.6676 | 0.6733 | 2/5 | Flat at high end |
-| Peak flow | 1 | 3,502 | 15,121 | 515 | 0.6694 | 0.6694 | 3/5 | min at 497.18 L/min |
-| RDW | 1 | 665 | 20,891 | 3,410 | 0.6759 | 0.6759 | 5/5 | min at 11.98 % |
-| Urine ACR | 1 | 3,823 | 16,505 | 4,664 | 0.6955 | 0.6955 | 4/5 | min at 3.58 mg/g |
-| Serum albumin | 1 | 6,135 | 37,397 | 5,239 | 0.6579 | 0.6579 | 1/5 | Flat at high end |
-| ESR | 1 | 1,219 | 10,783 | 3,054 | 0.6367 | 0.6367 | 5/5 | min at 11.72 mm/h |
-| Serum glucose | 0.1 | 1,382 | 18,651 | 5,156 | 0.6901 | 0.6935 | 5/5 | min at 82.23 mg/dL |
-| CRP | 1 | 332 | 22,503 | 3,484 | 0.7110 | 0.7110 | 4/5 | min at 1.92 mg/L |
-| Waist / thigh | 1 | 1,020 | 16,302 | 4,182 | 0.6671 | 0.6671 | 0/5 | Flat at low end |
+| Systolic pressure | 10 | 1,972 | 29,119 | 8,680 | 0.6550 | 0.6550 | 5/5 | min at 126.44 mmHg |
+| Waist | 10 | 1,499 | 23,181 | 2,772 | 0.6697 | 0.6697 | 4/5 | min at 81.40 cm |
+| FEV1 | 10 | 3,666 | 14,088 | 392 | 0.6740 | 0.6740 | 0/5 | Flat at high end |
+| Peak flow | 10 | 3,502 | 15,121 | 515 | 0.6682 | 0.6682 | 2/5 | Flat at high end |
+| Fasting glucose | 10 | 398 | 4,107 | 1,195 | 0.6762 | 0.6762 | 5/5 | min at 89.05 mg/dL |
+| Fasting triglycerides | 10 | 257 | 5,757 | 1,033 | 0.6145 | 0.6145 | 0/5 | Flat at low end |
+| RDW | 10 | 665 | 20,891 | 3,410 | 0.6812 | 0.6812 | 5/5 | min at 11.87 % |
+| Urine ACR | 1 | 3,823 | 16,505 | 4,664 | 0.6990 | 0.7008 | 4/5 | min at 3.70 mg/g |
+| Serum albumin | 10 | 6,135 | 37,397 | 5,239 | 0.6575 | 0.6575 | 1/5 | Flat at high end |
+| ESR | 1 | 1,219 | 10,783 | 3,054 | 0.6326 | 0.6386 | 5/5 | min at 12.11 mm/h |
+| CRP | 10 | 332 | 22,503 | 3,484 | 0.7073 | 0.7073 | 4/5 | min at 1.49 mg/L |
+| Blood cadmium | 10 | 487 | 4,139 | 683 | 0.6988 | 0.6988 | 5/5 | min at 0.20 µg/L |
+| TyG index | 0.1 | 186 | 4,281 | 1,090 | 0.6249 | 0.6278 | 5/5 | max at 8.55 index, min at 8.99 index |
+| Waist / thigh | 10 | 1,020 | 16,302 | 4,182 | 0.6754 | 0.6754 | 0/5 | Flat at low end |
+| Lipid accumulation | 10 | 298 | 4,685 | 703 | 0.5978 | 0.5978 | 4/5 | min at 11.47 cm·mmol/L |
+| TyG × waist | 10 | 239 | 3,610 | 500 | 0.6631 | 0.6631 | 1/5 | Flat at low end |
 
 [All grid and fold results](../results/curvature-women.json) · [Shared smoothing](../results/formula-shared-women.json) · [Tuned equation](women.md) · [Holdout audit](../results/audit-women.json)
 
@@ -79,18 +89,28 @@ The survey-based paired intervals are pointwise. There is no multiplicity correc
 
 | Term | Band | Edge people | Edge deaths | Edge contributors | Pairs | Shared C | Revised C | Change (95% CI) |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
-| FEV1 | ≤ 2.234 L | 286 | 179 | 235 | 3,167 | 0.7538 | 0.7528 | −0.0010  (−0.0035, +0.0015) |
-| FEV1 | ≥ 5.103 L | 123 | 5 | 85 | 609 | 0.5949 | 0.5930 | −0.0019  (−0.0076, +0.0039) |
-| Peak flow | ≤ 310 L/min | 247 | 181 | 229 | 3,381 | 0.7405 | 0.7393 | −0.0012  (−0.0029, +0.0006) |
-| Peak flow | ≥ 744.18 L/min | 159 | 13 | 94 | 823 | 0.6361 | 0.6450 | +0.0089  (−0.0072, +0.0250) |
-| RDW | ≤ 11.7 % | 359 | 34 | 167 | 840 | 0.6858 | 0.7264 | +0.0406  (−0.0524, +0.1336) |
-| RDW | ≥ 14.3 % | 618 | 295 | 450 | 5,762 | 0.7238 | 0.7258 | +0.0020  (−0.0028, +0.0068) |
-| Urine ACR | ≤ 1.7647 mg/g | 433 | 96 | 375 | 4,040 | 0.6460 | 0.6442 | −0.0018  (−0.0110, +0.0074) |
-| Urine ACR | ≥ 51.601 mg/g | 535 | 293 | 436 | 5,088 | 0.7616 | 0.7618 | +0.0002  (−0.0023, +0.0027) |
-| Serum albumin | ≤ 3.9 g/dL | 979 | 526 | 829 | 11,635 | 0.7470 | 0.7479 | +0.0009  (−0.0022, +0.0041) |
-| Serum albumin | ≥ 5 g/dL | 501 | 68 | 299 | 2,818 | 0.6742 | 0.6736 | −0.0006  (−0.0092, +0.0081) |
-| CRP | ≤ 0.3 mg/L | 380 | 40 | 163 | 585 | 0.7021 | 0.7022 | +0.0002  (−0.0086, +0.0089) |
-| CRP | ≥ 11 mg/L | 408 | 201 | 342 | 4,037 | 0.7286 | 0.7296 | +0.0010  (−0.0009, +0.0029) |
+| Systolic pressure | ≤ 103.33 mmHg | 486 | 101 | 339 | 2,666 | 0.6746 | 0.6746 | 0.0000 (CI unavailable) |
+| Systolic pressure | ≥ 159.33 mmHg | 676 | 360 | 615 | 7,645 | 0.6590 | 0.6590 | 0.0000 (CI unavailable) |
+| Waist | ≤ 76.7 cm | 439 | 71 | 256 | 2,114 | 0.6349 | 0.6349 | 0.0000 (CI unavailable) |
+| Waist | ≥ 125.1 cm | 382 | 100 | 238 | 1,954 | 0.7508 | 0.7508 | 0.0000 (CI unavailable) |
+| FEV1 | ≤ 2.234 L | 286 | 179 | 235 | 3,167 | 0.7626 | 0.7626 | 0.0000 (CI unavailable) |
+| FEV1 | ≥ 5.103 L | 123 | 5 | 85 | 609 | 0.6907 | 0.6907 | 0.0000 (CI unavailable) |
+| Peak flow | ≤ 310 L/min | 247 | 181 | 229 | 3,381 | 0.7411 | 0.7411 | 0.0000 (CI unavailable) |
+| Peak flow | ≥ 744.18 L/min | 159 | 13 | 94 | 823 | 0.7346 | 0.7346 | 0.0000 (CI unavailable) |
+| HbA1c | ≤ 4.7 % | 439 | 87 | 293 | 2,834 | 0.7116 | 0.7116 | 0.0000 (CI unavailable) |
+| HbA1c | ≥ 7.1 % | 520 | 244 | 423 | 4,591 | 0.7431 | 0.7431 | 0.0000 (CI unavailable) |
+| RDW | ≤ 11.7 % | 359 | 34 | 167 | 840 | 0.7478 | 0.7478 | 0.0000 (CI unavailable) |
+| RDW | ≥ 14.3 % | 618 | 295 | 450 | 5,762 | 0.7235 | 0.7235 | 0.0000 (CI unavailable) |
+| Urine ACR | ≤ 1.7647 mg/g | 433 | 96 | 375 | 4,040 | 0.6599 | 0.6599 | 0.0000 (CI unavailable) |
+| Urine ACR | ≥ 51.601 mg/g | 535 | 293 | 436 | 5,088 | 0.7787 | 0.7787 | 0.0000 (CI unavailable) |
+| Serum albumin | ≤ 3.9 g/dL | 979 | 526 | 829 | 11,635 | 0.7552 | 0.7552 | 0.0000 (CI unavailable) |
+| Serum albumin | ≥ 5 g/dL | 501 | 68 | 299 | 2,818 | 0.6483 | 0.6483 | 0.0000 (CI unavailable) |
+| CRP | ≤ 0.3 mg/L | 380 | 40 | 163 | 585 | 0.7162 | 0.7162 | 0.0000 (CI unavailable) |
+| CRP | ≥ 11 mg/L | 408 | 201 | 342 | 4,037 | 0.7336 | 0.7336 | 0.0000 (CI unavailable) |
+| Arm muscle estimate | ≤ 23.818 cm | 530 | 271 | 476 | 6,953 | 0.6136 | 0.6136 | 0.0000 (CI unavailable) |
+| Arm muscle estimate | ≥ 33.69 cm | 408 | 83 | 273 | 3,001 | 0.7090 | 0.7090 | 0.0000 (CI unavailable) |
+| Waist / thigh | ≤ 1.5462 ratio | 251 | 16 | 175 | 1,137 | 0.7111 | 0.7111 | 0.0000 (CI unavailable) |
+| Waist / thigh | ≥ 2.1962 ratio | 286 | 229 | 282 | 3,746 | 0.7324 | 0.7324 | 0.0000 (CI unavailable) |
 
 </details>
 
@@ -99,18 +119,28 @@ The survey-based paired intervals are pointwise. There is no multiplicity correc
 
 | Term | Band | Edge people | Edge deaths | Edge contributors | Pairs | Shared C | Revised C | Change (95% CI) |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
+| Systolic pressure | ≤ 103.33 mmHg | 226 | 10 | 75 | 435 | 0.8228 | 0.8228 | 0.0000 (CI unavailable) |
+| Systolic pressure | ≥ 159.33 mmHg | 227 | 20 | 155 | 953 | 0.7173 | 0.7173 | 0.0000 (CI unavailable) |
+| Waist | ≤ 76.7 cm | 205 | 4 | 40 | 197 | 0.8380 | 0.8380 | 0.0000 (CI unavailable) |
+| Waist | ≥ 125.1 cm | 404 | 13 | 175 | 780 | 0.6949 | 0.6949 | 0.0000 (CI unavailable) |
 | FEV1 | ≤ 2.234 L | 0 | 0 | 0 | 0 | — | — | — |
 | FEV1 | ≥ 5.103 L | 0 | 0 | 0 | 0 | — | — | — |
 | Peak flow | ≤ 310 L/min | 0 | 0 | 0 | 0 | — | — | — |
 | Peak flow | ≥ 744.18 L/min | 0 | 0 | 0 | 0 | — | — | — |
+| HbA1c | ≤ 4.7 % | 137 | 3 | 30 | 158 | 0.9098 | 0.9098 | 0.0000 (CI unavailable) |
+| HbA1c | ≥ 7.1 % | 453 | 25 | 274 | 1,220 | 0.7084 | 0.7084 | 0.0000 (CI unavailable) |
 | RDW | ≤ 11.7 % | 2 | 0 | 0 | 0 | — | — | — |
-| RDW | ≥ 14.3 % | 894 | 82 | 363 | 2,474 | 0.8192 | 0.8189 | −0.0002  (−0.0027, +0.0023) |
-| Urine ACR | ≤ 1.7647 mg/g | 28 | 1 | 7 | 58 | 0.6048 | 0.6048 | 0.0000 (CI unavailable) |
-| Urine ACR | ≥ 51.601 mg/g | 403 | 50 | 241 | 1,754 | 0.8257 | 0.8245 | −0.0012  (−0.0046, +0.0022) |
-| Serum albumin | ≤ 3.9 g/dL | 730 | 57 | 230 | 1,901 | 0.7925 | 0.7931 | +0.0006  (−0.0017, +0.0030) |
-| Serum albumin | ≥ 5 g/dL | 93 | 2 | 20 | 65 | 0.8689 | 0.8689 | 0.0000 (CI unavailable) |
-| CRP | ≤ 0.3 mg/L | 320 | 5 | 109 | 328 | 0.5221 | 0.5193 | −0.0027  (−0.0089, +0.0035) |
-| CRP | ≥ 11 mg/L | 233 | 28 | 114 | 1,017 | 0.8093 | 0.8105 | +0.0012  (−0.0027, +0.0050) |
+| RDW | ≥ 14.3 % | 894 | 82 | 363 | 2,474 | 0.8199 | 0.8199 | 0.0000 (CI unavailable) |
+| Urine ACR | ≤ 1.7647 mg/g | 28 | 1 | 7 | 58 | 0.4868 | 0.4868 | 0.0000 (CI unavailable) |
+| Urine ACR | ≥ 51.601 mg/g | 403 | 50 | 241 | 1,754 | 0.8370 | 0.8370 | 0.0000 (CI unavailable) |
+| Serum albumin | ≤ 3.9 g/dL | 730 | 57 | 230 | 1,901 | 0.8028 | 0.8028 | 0.0000 (CI unavailable) |
+| Serum albumin | ≥ 5 g/dL | 93 | 2 | 20 | 65 | 0.7863 | 0.7863 | 0.0000 (CI unavailable) |
+| CRP | ≤ 0.3 mg/L | 320 | 5 | 109 | 328 | 0.5884 | 0.5884 | 0.0000 (CI unavailable) |
+| CRP | ≥ 11 mg/L | 233 | 28 | 114 | 1,017 | 0.8439 | 0.8439 | 0.0000 (CI unavailable) |
+| Arm muscle estimate | ≤ 23.818 cm | 0 | 0 | 0 | 0 | — | — | — |
+| Arm muscle estimate | ≥ 33.69 cm | 0 | 0 | 0 | 0 | — | — | — |
+| Waist / thigh | ≤ 1.5462 ratio | 0 | 0 | 0 | 0 | — | — | — |
+| Waist / thigh | ≥ 2.1962 ratio | 0 | 0 | 0 | 0 | — | — | — |
 
 </details>
 
@@ -119,28 +149,38 @@ The survey-based paired intervals are pointwise. There is no multiplicity correc
 
 | Term | Band | Edge people | Edge deaths | Edge contributors | Pairs | Shared C | Revised C | Change (95% CI) |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
-| Systolic pressure | ≤ 96.667 mmHg | 529 | 53 | 289 | 2,224 | 0.6323 | 0.6392 | +0.0070  (−0.0088, +0.0227) |
-| Systolic pressure | ≥ 164 mmHg | 716 | 307 | 644 | 7,582 | 0.6337 | 0.6348 | +0.0011  (−0.0030, +0.0053) |
-| Waist | ≤ 70.5 cm | 350 | 36 | 224 | 1,347 | 0.6439 | 0.6533 | +0.0094  (−0.0071, +0.0259) |
-| Waist | ≥ 122.3 cm | 491 | 107 | 287 | 2,783 | 0.6765 | 0.6783 | +0.0019  (−0.0077, +0.0114) |
-| FEV1 | ≤ 1.593 L | 289 | 198 | 247 | 4,058 | 0.7559 | 0.7586 | +0.0028  (−0.0009, +0.0064) |
-| FEV1 | ≥ 3.738 L | 144 | 3 | 68 | 438 | 0.5410 | 0.5550 | +0.0140  (−0.0168, +0.0448) |
-| Peak flow | ≤ 218.7 L/min | 280 | 188 | 262 | 3,946 | 0.7244 | 0.7301 | +0.0057  (−0.0022, +0.0136) |
-| Peak flow | ≥ 536.4 L/min | 157 | 3 | 75 | 400 | 0.6901 | 0.7111 | +0.0210  (−0.0256, +0.0675) |
-| RDW | ≤ 11.6 % | 361 | 25 | 147 | 565 | 0.5758 | 0.5786 | +0.0028  (−0.0038, +0.0095) |
-| RDW | ≥ 15.1 % | 540 | 134 | 313 | 3,248 | 0.7522 | 0.7543 | +0.0021  (−0.0044, +0.0085) |
-| Urine ACR | ≤ 2.3481 mg/g | 427 | 76 | 348 | 3,208 | 0.5796 | 0.5827 | +0.0031  (−0.0111, +0.0172) |
-| Urine ACR | ≥ 55.942 mg/g | 527 | 226 | 390 | 4,274 | 0.7736 | 0.7780 | +0.0044  (−0.0021, +0.0110) |
-| Serum albumin | ≤ 3.6 g/dL | 770 | 178 | 474 | 5,165 | 0.6877 | 0.6910 | +0.0034  (−0.0030, +0.0098) |
-| Serum albumin | ≥ 4.8 g/dL | 744 | 105 | 531 | 5,103 | 0.5975 | 0.5999 | +0.0025  (−0.0072, +0.0121) |
-| ESR | ≤ 4 mm/h | 109 | 23 | 100 | 1,059 | 0.4871 | 0.4837 | −0.0034  (−0.0102, +0.0034) |
-| ESR | ≥ 40 mm/h | 113 | 63 | 103 | 2,418 | 0.6643 | 0.6652 | +0.0008  (−0.0014, +0.0031) |
-| Serum glucose | ≤ 74 mg/dL | 456 | 50 | 196 | 1,465 | 0.6996 | 0.6939 | −0.0056  (−0.0200, +0.0087) |
-| Serum glucose | ≥ 137 mg/dL | 543 | 216 | 392 | 4,201 | 0.7306 | 0.7317 | +0.0011  (−0.0026, +0.0047) |
-| CRP | ≤ 0.3 mg/L | 332 | 27 | 116 | 380 | 0.6806 | 0.6779 | −0.0027  (−0.0324, +0.0271) |
-| CRP | ≥ 16.6 mg/L | 412 | 127 | 282 | 3,050 | 0.7649 | 0.7662 | +0.0013  (−0.0032, +0.0058) |
-| Waist / thigh | ≤ 1.4442 ratio | 215 | 13 | 150 | 894 | 0.6010 | 0.6094 | +0.0084  (−0.0065, +0.0232) |
-| Waist / thigh | ≥ 2.134 ratio | 341 | 194 | 295 | 4,111 | 0.6784 | 0.6789 | +0.0006  (−0.0037, +0.0049) |
+| Systolic pressure | ≤ 96.667 mmHg | 529 | 53 | 289 | 2,224 | 0.6230 | 0.6197 | −0.0033  (−0.0176, +0.0110) |
+| Systolic pressure | ≥ 164 mmHg | 716 | 307 | 644 | 7,582 | 0.6350 | 0.6354 | +0.0004  (−0.0021, +0.0028) |
+| Waist | ≤ 70.5 cm | 350 | 36 | 224 | 1,347 | 0.6579 | 0.6452 | −0.0128  (−0.0511, +0.0256) |
+| Waist | ≥ 122.3 cm | 491 | 107 | 287 | 2,783 | 0.6870 | 0.6902 | +0.0032  (−0.0044, +0.0108) |
+| FEV1 | ≤ 1.593 L | 289 | 198 | 247 | 4,058 | 0.7591 | 0.7600 | +0.0009  (−0.0038, +0.0057) |
+| FEV1 | ≥ 3.738 L | 144 | 3 | 68 | 438 | 0.5434 | 0.5325 | −0.0108  (−0.0441, +0.0224) |
+| Peak flow | ≤ 218.7 L/min | 280 | 188 | 262 | 3,946 | 0.7267 | 0.7311 | +0.0044  (−0.0017, +0.0105) |
+| Peak flow | ≥ 536.4 L/min | 157 | 3 | 75 | 400 | 0.7441 | 0.7197 | −0.0244  (−0.0707, +0.0219) |
+| Fasting glucose | ≤ 79.9 mg/dL | 211 | 22 | 82 | 348 | 0.4015 | 0.3878 | −0.0138  (−0.0510, +0.0235) |
+| Fasting glucose | ≥ 128 mg/dL | 275 | 93 | 151 | 859 | 0.6737 | 0.6671 | −0.0067  (−0.0248, +0.0114) |
+| Fasting triglycerides | ≤ 47 mg/dL | 237 | 5 | 86 | 228 | 0.7330 | 0.7444 | +0.0113  (−0.0024, +0.0250) |
+| Fasting triglycerides | ≥ 274 mg/dL | 228 | 59 | 140 | 841 | 0.6449 | 0.6464 | +0.0015  (−0.0350, +0.0380) |
+| RDW | ≤ 11.6 % | 361 | 25 | 147 | 565 | 0.5651 | 0.5550 | −0.0101  (−0.0337, +0.0134) |
+| RDW | ≥ 15.1 % | 540 | 134 | 313 | 3,248 | 0.7495 | 0.7526 | +0.0031  (−0.0008, +0.0070) |
+| Urine ACR | ≤ 2.3481 mg/g | 427 | 76 | 348 | 3,208 | 0.5874 | 0.5775 | −0.0099  (−0.0371, +0.0173) |
+| Urine ACR | ≥ 55.942 mg/g | 527 | 226 | 390 | 4,274 | 0.7839 | 0.7875 | +0.0037  (−0.0019, +0.0092) |
+| Serum albumin | ≤ 3.6 g/dL | 770 | 178 | 474 | 5,165 | 0.6948 | 0.6980 | +0.0032  (−0.0040, +0.0104) |
+| Serum albumin | ≥ 4.8 g/dL | 744 | 105 | 531 | 5,103 | 0.5993 | 0.6036 | +0.0044  (−0.0039, +0.0126) |
+| ESR | ≤ 4 mm/h | 109 | 23 | 100 | 1,059 | 0.4717 | 0.4920 | +0.0203  (−0.0277, +0.0684) |
+| ESR | ≥ 40 mm/h | 113 | 63 | 103 | 2,418 | 0.6712 | 0.6650 | −0.0062  (−0.0265, +0.0140) |
+| CRP | ≤ 0.3 mg/L | 332 | 27 | 116 | 380 | 0.6872 | 0.6863 | −0.0009  (−0.0069, +0.0050) |
+| CRP | ≥ 16.6 mg/L | 412 | 127 | 282 | 3,050 | 0.7690 | 0.7736 | +0.0046  (−0.0022, +0.0113) |
+| Blood cadmium | ≤ 0.14 µg/L | 587 | 25 | 181 | 469 | 0.6748 | 0.6593 | −0.0154  (−0.0691, +0.0382) |
+| Blood cadmium | ≥ 1.65 µg/L | 238 | 50 | 124 | 562 | 0.7527 | 0.7547 | +0.0021  (−0.0030, +0.0071) |
+| TyG index | ≤ 7.6353 index | 206 | 4 | 75 | 193 | 0.7195 | 0.7326 | +0.0131  (−0.0033, +0.0296) |
+| TyG index | ≥ 9.6205 index | 223 | 67 | 142 | 793 | 0.5901 | 0.5968 | +0.0067  (−0.0263, +0.0397) |
+| Waist / thigh | ≤ 1.4442 ratio | 215 | 13 | 150 | 894 | 0.6034 | 0.6094 | +0.0060  (−0.0073, +0.0193) |
+| Waist / thigh | ≥ 2.134 ratio | 341 | 194 | 295 | 4,111 | 0.6937 | 0.6947 | +0.0010  (−0.0020, +0.0040) |
+| Lipid accumulation | ≤ 9.0659 cm·mmol/L | 167 | 5 | 80 | 216 | 0.7420 | 0.7628 | +0.0208  (−0.0037, +0.0454) |
+| Lipid accumulation | ≥ 146.41 cm·mmol/L | 201 | 53 | 110 | 621 | 0.6783 | 0.6883 | +0.0100  (−0.0243, +0.0443) |
+| TyG × waist | ≤ 563.9 index·cm | 149 | 6 | 71 | 195 | 0.6903 | 0.7068 | +0.0165  (−0.0110, +0.0441) |
+| TyG × waist | ≥ 1112.5 index·cm | 187 | 46 | 82 | 503 | 0.7518 | 0.7637 | +0.0119  (−0.0216, +0.0454) |
 
 </details>
 
@@ -149,28 +189,38 @@ The survey-based paired intervals are pointwise. There is no multiplicity correc
 
 | Term | Band | Edge people | Edge deaths | Edge contributors | Pairs | Shared C | Revised C | Change (95% CI) |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
-| Systolic pressure | ≤ 96.667 mmHg | 173 | 2 | 23 | 78 | 0.5841 | 0.5697 | −0.0144  (−0.0594, +0.0306) |
-| Systolic pressure | ≥ 164 mmHg | 193 | 11 | 96 | 517 | 0.8102 | 0.8100 | −0.0002  (−0.0015, +0.0011) |
-| Waist | ≤ 70.5 cm | 117 | 1 | 12 | 40 | 0.9039 | 0.9039 | 0.0000 (CI unavailable) |
-| Waist | ≥ 122.3 cm | 482 | 10 | 137 | 558 | 0.8407 | 0.8394 | −0.0014  (−0.0060, +0.0033) |
+| Systolic pressure | ≤ 96.667 mmHg | 173 | 2 | 23 | 78 | 0.8803 | 0.8803 | 0.0000 (CI unavailable) |
+| Systolic pressure | ≥ 164 mmHg | 193 | 11 | 96 | 517 | 0.8051 | 0.8112 | +0.0061  (−0.0056, +0.0177) |
+| Waist | ≤ 70.5 cm | 117 | 1 | 12 | 40 | 0.9153 | 0.9153 | 0.0000 (CI unavailable) |
+| Waist | ≥ 122.3 cm | 482 | 10 | 137 | 558 | 0.8378 | 0.8387 | +0.0010  (−0.0052, +0.0071) |
 | FEV1 | ≤ 1.593 L | 0 | 0 | 0 | 0 | — | — | — |
 | FEV1 | ≥ 3.738 L | 0 | 0 | 0 | 0 | — | — | — |
 | Peak flow | ≤ 218.7 L/min | 0 | 0 | 0 | 0 | — | — | — |
 | Peak flow | ≥ 536.4 L/min | 0 | 0 | 0 | 0 | — | — | — |
+| Fasting glucose | ≤ 79.9 mg/dL | 31 | 0 | 6 | 6 | 0.6836 | 0.6836 | 0.0000 (CI unavailable) |
+| Fasting glucose | ≥ 128 mg/dL | 274 | 6 | 73 | 163 | 0.8548 | 0.8523 | −0.0025  (−0.0291, +0.0240) |
+| Fasting triglycerides | ≤ 47 mg/dL | 298 | 5 | 31 | 100 | 0.8591 | 0.8405 | −0.0186  (−0.0480, +0.0108) |
+| Fasting triglycerides | ≥ 274 mg/dL | 56 | 0 | 6 | 7 | 0.2013 | 0.2013 | 0.0000 (CI unavailable) |
 | RDW | ≤ 11.6 % | 3 | 0 | 0 | 0 | — | — | — |
-| RDW | ≥ 15.1 % | 754 | 28 | 190 | 996 | 0.8111 | 0.8107 | −0.0004  (−0.0024, +0.0017) |
+| RDW | ≥ 15.1 % | 754 | 28 | 190 | 996 | 0.8053 | 0.8054 | +0.0001  (−0.0007, +0.0009) |
 | Urine ACR | ≤ 2.3481 mg/g | 35 | 0 | 4 | 4 | 0.4714 | 0.4714 | 0.0000 (CI unavailable) |
-| Urine ACR | ≥ 55.942 mg/g | 345 | 18 | 139 | 647 | 0.8619 | 0.8621 | +0.0002  (−0.0004, +0.0007) |
-| Serum albumin | ≤ 3.6 g/dL | 476 | 15 | 87 | 616 | 0.8437 | 0.8433 | −0.0004  (−0.0057, +0.0049) |
-| Serum albumin | ≥ 4.8 g/dL | 118 | 1 | 33 | 87 | 0.6965 | 0.7009 | +0.0044  (−0.0066, +0.0154) |
+| Urine ACR | ≥ 55.942 mg/g | 345 | 18 | 139 | 647 | 0.8639 | 0.8658 | +0.0019  (−0.0045, +0.0083) |
+| Serum albumin | ≤ 3.6 g/dL | 476 | 15 | 87 | 616 | 0.8185 | 0.8211 | +0.0026  (−0.0069, +0.0122) |
+| Serum albumin | ≥ 4.8 g/dL | 118 | 1 | 33 | 87 | 0.7878 | 0.7878 | 0.0000 (CI unavailable) |
 | ESR | ≤ 4 mm/h | 0 | 0 | 0 | 0 | — | — | — |
 | ESR | ≥ 40 mm/h | 0 | 0 | 0 | 0 | — | — | — |
-| Serum glucose | ≤ 74 mg/dL | 156 | 3 | 38 | 121 | 0.8337 | 0.8337 | 0.0000 (CI unavailable) |
-| Serum glucose | ≥ 137 mg/dL | 376 | 15 | 151 | 601 | 0.7502 | 0.7450 | −0.0052  (−0.0156, +0.0052) |
-| CRP | ≤ 0.3 mg/L | 275 | 5 | 40 | 244 | 0.5869 | 0.5783 | −0.0086  (−0.0303, +0.0132) |
-| CRP | ≥ 16.6 mg/L | 235 | 9 | 63 | 370 | 0.9278 | 0.9278 | 0.0000 (CI unavailable) |
+| CRP | ≤ 0.3 mg/L | 275 | 5 | 40 | 244 | 0.6114 | 0.6118 | +0.0004  (−0.0008, +0.0017) |
+| CRP | ≥ 16.6 mg/L | 235 | 9 | 63 | 370 | 0.9203 | 0.9208 | +0.0005  (−0.0014, +0.0024) |
+| Blood cadmium | ≤ 0.14 µg/L | 407 | 2 | 56 | 113 | 0.6876 | 0.6876 | 0.0000 (CI unavailable) |
+| Blood cadmium | ≥ 1.65 µg/L | 168 | 6 | 43 | 195 | 0.6954 | 0.6954 | 0.0000 (CI unavailable) |
+| TyG index | ≤ 7.6353 index | 222 | 3 | 26 | 56 | 0.8067 | 0.8007 | −0.0060  (−0.0251, +0.0130) |
+| TyG index | ≥ 9.6205 index | 119 | 0 | 20 | 26 | 0.5707 | 0.5707 | 0.0000 (CI unavailable) |
 | Waist / thigh | ≤ 1.4442 ratio | 0 | 0 | 0 | 0 | — | — | — |
 | Waist / thigh | ≥ 2.134 ratio | 0 | 0 | 0 | 0 | — | — | — |
+| Lipid accumulation | ≤ 9.0659 cm·mmol/L | 129 | 1 | 14 | 26 | 0.9694 | 0.9694 | 0.0000 (CI unavailable) |
+| Lipid accumulation | ≥ 146.41 cm·mmol/L | 84 | 0 | 12 | 16 | 0.5918 | 0.5918 | 0.0000 (CI unavailable) |
+| TyG × waist | ≤ 563.9 index·cm | 92 | 1 | 9 | 21 | 0.9673 | 0.9673 | 0.0000 (CI unavailable) |
+| TyG × waist | ≥ 1112.5 index·cm | 173 | 1 | 30 | 39 | 0.5334 | 0.5611 | +0.0276  (−0.0461, +0.1013) |
 
 </details>
 
@@ -188,21 +238,21 @@ Here q(y) = 0.15(y + 0.7)² below −0.7 and 0.6(y + 0.7)² above it. At equal d
 
 | Signal | Settings | U recovered | J recovered | False turns on plateau | Test C |
 |---|---|---:|---:|---:|---:|
-| Strong | Men | 40 → 40 | 0 → 26 | 0 → 5 | 0.838 → 0.845 |
-| Strong | Women | 40 → 40 | 40 → 40 | 33 → 34 | 0.845 → 0.846 |
-| Modest | Men | 40 → 40 | 15 → 20 | 5 → 8 | 0.625 → 0.625 |
-| Modest | Women | 40 → 40 | 34 → 35 | 23 → 25 | 0.626 → 0.626 |
+| Strong | Men | 40 → 40 | 40 → 40 | 40 → 40 | 0.845 → 0.845 |
+| Strong | Women | 40 → 40 | 36 → 36 | 17 → 16 | 0.844 → 0.845 |
+| Modest | Men | 40 → 40 | 38 → 38 | 25 → 26 | 0.625 → 0.625 |
+| Modest | Women | 40 → 40 | 33 → 33 | 19 → 19 | 0.626 → 0.626 |
 
 ### What if we let all the curves bend freely?
 
-We then refitted the same synthetic samples with all curvature penalties set to zero. We kept the penalties on effect size, the spline knots and the endpoint constraints. Dropping the curvature penalty recovered 40 and 40 strong J curves but created false turns on 36 and 36 of 40 true plateaus with the men’s and women’s settings, respectively.
+We then refitted the same synthetic samples with all curvature penalties set to zero. We kept the penalties on effect size, the spline knots and the endpoint constraints. Without the curvature penalty the men’s settings recovered 40 of 40 strong J curves and produced a false turn on 39 of 40 true plateaus. Without the curvature penalty the women’s settings recovered 40 of 40 strong J curves and produced a false turn on 36 of 40 true plateaus.
 
 | Signal | Settings | U recovered | J recovered | False turns on plateau | Test C |
 |---|---|---:|---:|---:|---:|
-| Strong | Men | 40 | 40 | 36 | 0.846 |
+| Strong | Men | 40 | 40 | 39 | 0.845 |
 | Strong | Women | 40 | 40 | 36 | 0.846 |
-| Modest | Men | 40 | 36 | 28 | 0.625 |
-| Modest | Women | 40 | 36 | 28 | 0.625 |
+| Modest | Men | 40 | 37 | 32 | 0.625 |
+| Modest | Women | 39 | 35 | 28 | 0.625 |
 
 ### How close was the plateau to flat?
 
@@ -210,10 +260,10 @@ A tiny reversal counts as a turn. A smooth decline can miss the plateau entirely
 
 | Signal | Settings | Shared | Revised | No curvature penalty |
 |---|---|---:|---:|---:|
-| Strong | Men | 0.243 | 0.270 | 0.074 |
-| Strong | Women | 0.157 | 0.149 | 0.074 |
-| Modest | Men | 0.072 | 0.072 | 0.074 |
-| Modest | Women | 0.064 | 0.072 | 0.074 |
+| Strong | Men | 0.027 | 0.028 | 0.066 |
+| Strong | Women | 0.269 | 0.275 | 0.083 |
+| Modest | Men | 0.037 | 0.037 | 0.046 |
+| Modest | Women | 0.052 | 0.054 | 0.076 |
 
 With the strong signal, removing the curvature penalty gave **smaller endpoint differences** despite the many false turns. The ordering with the modest signal depended on the settings. This check can miss bends between the two endpoints.
 
@@ -223,10 +273,10 @@ Here q(y) = 0.6(y + 0.7)² on both sides. This was the first experiment. The min
 
 | Signal | Settings | U recovered | Offset U recovered | False turns on plateau | Test C |
 |---|---|---:|---:|---:|---:|
-| Strong | Men | 40 → 40 | 40 → 40 | 0 → 4 | 0.833 → 0.842 |
-| Strong | Women | 40 → 40 | 40 → 40 | 28 → 29 | 0.843 → 0.843 |
-| Modest | Men | 40 → 40 | 37 → 37 | 10 → 17 | 0.629 → 0.629 |
-| Modest | Women | 40 → 40 | 40 → 40 | 31 → 31 | 0.629 → 0.629 |
+| Strong | Men | 40 → 40 | 40 → 40 | 38 → 39 | 0.842 → 0.842 |
+| Strong | Women | 40 → 40 | 40 → 40 | 12 → 14 | 0.842 → 0.843 |
+| Modest | Men | 40 → 40 | 40 → 40 | 34 → 34 | 0.629 → 0.628 |
+| Modest | Women | 40 → 40 | 40 → 40 | 28 → 28 | 0.629 → 0.629 |
 
 These [simulations](../results/known-shapes.json) with three independent, fully observed variables cannot establish whether any particular survey curve turns.
 

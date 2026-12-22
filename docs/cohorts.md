@@ -4,7 +4,7 @@ A young adult can stand up from a chair five times in a few seconds. What is typ
 
 For the survival comparison, though, we need each person’s own reading and follow-up. We never attach one study’s deaths to another study’s measurements. Two people enter a pair only within the same sample, sex and age in years at examination.
 
-[See enrollment and follow-up](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.8#surveys) · [Trace the chair test through the study](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.8#test/911)
+[See enrollment and follow-up](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#surveys) · [Trace the chair test through the study](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#test/911)
 
 ## From examinations to comparable pairs
 
@@ -13,7 +13,7 @@ For the survival comparison, though, we need each person’s own reading and fol
 | Sample | Examined | Linked | Men | Pairs | Women | Pairs |
 |---|---:|---:|---:|---:|---:|---:|
 | NHANES I and NHEFS · 1971–75 | 14,407 | 13,860 | 3,891 | 109,612 | 5,674 | 123,325 |
-| NHANES II · 1976–80 | 11,886 | 9,250 | 3,108 | 59,687 | 3,406 | 46,332 |
+| NHANES II · 1976–80 | 11,886 | 9,250 | 3,108 | 59,687 | 3,408 | 46,493 |
 | NHANES III · 1988–94 | 15,323 | 15,313 | 4,969 | 103,230 | 5,711 | 106,678 |
 | Continuous NHANES · 1999–2014 | 38,670 | 38,609 | 13,053 | 42,925 | 14,032 | 32,599 |
 | Continuous NHANES · 2015–18 | 10,014 | 9,966 | 0 | 0 | 0 | 0 |
@@ -23,11 +23,11 @@ For the survival comparison, though, we need each person’s own reading and fol
 | Nomura · 2014 | 1,475 | 1,475 | 465 | 627 | 569 | 726 |
 | NHANES, age profiles · 2021–23 | 5,722 | 0 | 0 | 0 | 0 | 0 |
 
-Some measurements come from a separate subsample. A person can count for one test and be missing for another. An age profile alone cannot supply a survival comparison. We also used published age summaries for [Usual 20-foot walk speed](https://osf.io/t72cw/), [Prostate-specific antigen](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0283040), [Five-times sit-to-stand completion time (5×STS)](https://www.revistamedicadechile.cl/index.php/rmedica/article/download/11202/38163/143536), [Plasma fibrinogen](https://www.ahajournals.org/doi/pdf/10.1161/01.ATV.12.7.780), [Cholesterol, LDL, Measured](https://pure.rug.nl/ws/files/49163914/1_s2.0_S1933287417303331_main.pdf).
+Some measurements come from a separate subsample. A person can count for one test and be missing for another. An age profile alone cannot supply a survival comparison. We also used published age summaries for [Prostate-specific antigen](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0283040), [Five-times sit-to-stand completion time (5×STS)](https://www.revistamedicadechile.cl/index.php/rmedica/article/download/11202/38163/143536), [Plasma fibrinogen](https://www.ahajournals.org/doi/pdf/10.1161/01.ATV.12.7.780), [Cholesterol, LDL, Measured](https://pure.rug.nl/ws/files/49163914/1_s2.0_S1933287417303331_main.pdf).
 
 ## What changed
 
-**Version v2026-12-21.12 ended with 56 measurements. This edition has 56.** The five-rise test entered and the laboratory frailty index left. Counting each measurement once also hides three tests that passed in women for the first time after passing only in men. [See the changes by sex and why some curves changed for the same people](model-decisions.md#why-the-total-stayed-at-56).
+The [international revision](model-decisions.md#why-the-total-stayed-at-56) added the five-rise test and lost the laboratory frailty index. That left 56 measurements. The [exposure review](behavior-review.md) added blood lead and cadmium. **58 measurements now pass in at least one sex.**
 
 Version v2026-12-21.12 restricted the combination search to nine US survey samples. That decision excluded erythrocyte sedimentation rate. We reopened the search to every eligible sample and repeated the earlier filters. This is an exploratory revision.
 
@@ -36,17 +36,26 @@ The six samples added after v2026-12-21.12 supplied about half the training weig
 | Training data | Men | Pair weight | Women | Pair weight |
 |---|---:|---:|---:|---:|
 | US · previous samples | 18,022 | 52.7% | 19,743 | 48.3% |
-| US · added samples | 6,999 | 41.4% | 9,080 | 45.4% |
+| US · added samples | 6,999 | 41.4% | 9,082 | 45.5% |
 | Costa Rica | 1,353 | 5.3% | 1,874 | 5.7% |
 | Japan | 782 | 0.6% | 1,004 | 0.5% |
 
-**Grip.** In women, the adjusted p-value for best grip was 0.0568 using US grip data and 0.0032 including Costa Rica. The US test allows more attempts. Having a common unit does not make the procedures identical.
+**Grip.** In women, the adjusted p-value for best grip was 0.0566 using US grip data and 0.0032 including Costa Rica. The US test allows more attempts. Having a common unit does not make the procedures identical.
 
 **Five fast chair rises.** Only Costa Rica supplied survival follow-up. In women the C-index was 0.575  (0.523, 0.625). After removing times under three seconds it was 0.578  (0.527, 0.628). The test entered the panel search in women. The selected equation omitted it.
 
-**Sedimentation rate (ESR).** All 4,154 women with training readings came from NHANES I. Only blood albumin (4,007) and systolic pressure (1,211) overlapped directly among the candidates in that search. The formula uses ESR, but we cannot check its joint behavior with most of the other readings. We removed ESR from the fitted panel and from estimation, then refitted the other terms at fixed settings. On test pairs with measured ESR, keeping it changed concordance by +0.004 (95% interval -0.015 to +0.023). Both scores still rely on estimated inputs.
+**Sedimentation rate (ESR).** All 4,154 women with training readings came from NHANES I. Only blood albumin (4,007) and systolic pressure (1,211) overlapped directly among the candidates in that search. The formula uses ESR, but we cannot check its joint behavior with most of the other readings. We removed ESR from the fitted panel and from estimation, then refitted the other terms at fixed settings. On test pairs with measured ESR, keeping it changed concordance by +0.002 (95% interval -0.017 to +0.020). Both scores still rely on estimated inputs.
 
-[Trace all men’s candidates](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.8#joint/men) · [Trace all women’s candidates](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.8#joint/women)
+[Trace all men’s candidates](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#joint/men) · [Trace all women’s candidates](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#joint/women)
+
+### Which tests were measured alongside ESR?
+
+NHANES I recorded serum albumin and systolic pressure alongside ESR. We excluded imputed albumin. Each row compares the three single-test rankings on the same internal test pairs. It cannot establish what ESR adds to the full panel.
+
+| Sex | People | Deaths | Pairs | ESR C | Albumin C | Systolic pressure C |
+|---|---:|---:|---:|---:|---:|---:|
+| Men | 1,157 | 558 | 11,582 | 0.573 | 0.579 | 0.550 |
+| Women | 1,702 | 470 | 12,363 | 0.557 | 0.538 | 0.567 |
 
 ## How much does each country influence the result?
 
@@ -54,16 +63,16 @@ We kept the study weights within samples. Large surveys with many comparable pai
 
 | Internal test | Country | Pair weight | Pairs | C (95% interval) |
 |---|---|---:|---:|---:|
-| Men | United States | 95.2% | 58,911 | 0.652  (0.627, 0.677) |
-| Men | Costa Rica | 4.3% | 1,934 | 0.616  (0.538, 0.689) |
-| Men | Japan | 0.6% | 220 | 0.482  (0.349, 0.618) |
-| Women | United States | 94.7% | 56,692 | 0.603  (0.581, 0.624) |
-| Women | Costa Rica | 4.6% | 2,385 | 0.715  (0.647, 0.774) |
-| Women | Japan | 0.7% | 303 | 0.503  (0.374, 0.632) |
+| Men | United States | 95.2% | 58,911 | 0.658  (0.634, 0.682) |
+| Men | Costa Rica | 4.3% | 1,934 | 0.603  (0.522, 0.678) |
+| Men | Japan | 0.6% | 220 | 0.509  (0.369, 0.648) |
+| Women | United States | 94.7% | 56,693 | 0.606  (0.585, 0.627) |
+| Women | Costa Rica | 4.6% | 2,385 | 0.704  (0.634, 0.766) |
+| Women | Japan | 0.7% | 303 | 0.474  (0.342, 0.609) |
 
-**Men** · C 0.6499 under study weighting and 0.5835 under equal country weighting (standard error 0.026).
+**Men** · C 0.6551 under study weighting and 0.5900 under equal country weighting (standard error 0.027).
 
-**Women** · C 0.6071 under study weighting and 0.6069 under equal country weighting (standard error 0.024).
+**Women** · C 0.6099 under study weighting and 0.5948 under equal country weighting (standard error 0.025).
 
 All rows allow estimates for missing inputs. The samples differ in ages, measured tests, follow-up and participants. These differences can change C. Every country also contributed training data, so this comparison cannot establish performance in a new country.
 
@@ -71,13 +80,31 @@ All rows allow estimates for missing inputs. The samples differ in ages, measure
 
 Changing the test weights leaves the fit untouched. Here we changed the training records instead. We kept the selected tests and smoothing settings fixed and refitted the equations using only the 11 US training samples. We rebuilt the correlations and estimates of missing tests in those records too. Each row compares the two fits on the same internal test pairs.
 
-| Sex | Test group | People | Pairs | US fit | Three-country fit | Change in C (95% interval) |\n|---|---|---:|---:|---:|---:|---:|\n| Men | All | 11,565 | 61,065 | 0.6489 | 0.6499 | +0.0010  (−0.0025, +0.0044) |\n| Men | All readings measured | 2,931 | 15,824 | 0.6890 | 0.6913 | +0.0023  (−0.0059, +0.0105) |\n| Women | All | 13,467 | 59,380 | 0.6056 | 0.6071 | +0.0015  (−0.0019, +0.0048) |
+| Sex | Test group | People | Pairs | US fit | Three-country fit | Change in C (95% interval) |
+|---|---|---:|---:|---:|---:|---:|
+| Men | All | 11,565 | 61,065 | 0.6547 | 0.6551 | +0.0004  (−0.0032, +0.0039) |
+| Men | All readings measured | 1,736 | 12,507 | 0.7083 | 0.7076 | −0.0007  (−0.0084, +0.0070) |
+| Women | All | 13,468 | 59,381 | 0.6073 | 0.6099 | +0.0025  (−0.0008, +0.0059) |
 
 The intervals include zero. This isolates a change of fit after panel selection. The countries had already influenced which tests we chose. A new selection using only US data could choose a different set.
 
-**Japan illustrates the limit.** Both Japanese studies provided useful candidate tests, but none of the 315 men in their internal test samples had a single term of the final equation measured. That row tests estimates based on other readings. We cannot tell how the calculator would perform in those men given every input.
+**Japan illustrates the limit.** Both studies measured HbA1c. That gave us an actual reading for all 315 men in the internal test. HbA1c did not enter the women’s equation. For the 200 women in Hidaka, we estimated every selected term from other information. Neither study could test a complete equation.
 
-We also hid the Costa Rican chair test when estimating missing readings for the three-country fit. That way both fits could use the same information about each person. [Inspect the men’s comparisons](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.8#robust/men) · [Inspect the women’s comparisons](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.8#robust/women)
+We also hid the Costa Rican chair test when estimating missing readings for the three-country fit. That way both fits could use the same information about each person. [Inspect the men’s comparisons](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#robust/men) · [Inspect the women’s comparisons](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#robust/women)
+
+## Comparison with the earlier equations
+
+The [earlier release](https://github.com/nopara73/LongevityWorldClock/releases/tag/v2026-12-21.12) restricted fitting to nine US samples. We repeated screening and refitted the equations with all eligible sources. The two studies had participants in common. Each row below uses identical people and pairs across versions. Each equation used its own frozen training estimates where needed.
+
+| Sex | Sample | People | Deaths | Pairs | Earlier C | Current C | Change in C (95% CI) |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Men | Internal, gaps estimated | 7,736 | 1,898 | 29,111 | 0.6820 | 0.7046 | +0.0226  (−0.0013, +0.0465) |
+| Men | Later, gaps estimated | 4,794 | 162 | 5,421 | 0.7161 | 0.7201 | +0.0040  (−0.0250, +0.0329) |
+| Men | Internal, both complete | 1,736 | 687 | 12,507 | 0.6766 | 0.7076 | +0.0311  (−0.0116, +0.0738) |
+| Women | Internal, gaps estimated | 8,340 | 1,546 | 26,393 | 0.6417 | 0.6496 | +0.0080  (−0.0112, +0.0272) |
+| Women | Later, gaps estimated | 5,160 | 81 | 2,821 | 0.7343 | 0.7431 | +0.0088  (−0.0257, +0.0433) |
+
+No woman or participant in the later surveys had every input for both equations. All four intervals in the comparisons with gaps include zero. Several parts of the study changed together, so no single cohort or biomarker explains the differences.
 
 ## What the source files allow
 

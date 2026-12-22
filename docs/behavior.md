@@ -1,13 +1,18 @@
 # Eliminate measurements of behavior
 
-Walking fewer steps during a week of rain tells us very little about whether you’ve lost the ability to walk.
+How fast you walk depends on how much of a hurry you’re in. How far you can run in 12 minutes depends on your fitness.
 
-We separated what people do from what they can do. We removed [daily step count](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.8#test/67), [protein intake per kilogram](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.8#test/6624) and scores that grade habits, intake or adherence.
+We dropped records of habits, such as [daily steps](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#test/67), [protein intake per kilogram](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#test/6624) and [walking speed during everyday trips](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#test/7197). Setting a task changes what the number means.
 
-We extended this rule to tests used primarily to measure exposure, including [cotinine](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.8#test/1517) for nicotine and [blood lead](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.8#test/1512). Exposure can be involuntary. Our decision to group these tests with behaviors means the clock can miss information about a person’s environment.
+| Task | What the result tells us |
+|---|---|
+| [Walk 20 feet at your usual pace](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#test/64) | The examiner times the same course for everyone. This measures ordinary walking function. We kept it separate from maximum speed. |
+| [Cover as much ground as possible in 12 minutes](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#test/39) | The Cooper test asks for maximum effort. The result is distance. |
 
-Running as far as you can in twelve minutes is an action too. But the [Cooper test](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.8#test/39) sets the task in advance. The distance you cover measures your capacity under that test.
+We also separated the act of smoking from what a blood sample contains. A cigarette count records behavior. [Serum cotinine](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#test/1517) measures a breakdown product of nicotine. It can reflect several sources, including secondhand smoke. We kept it here, along with [blood lead](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#test/1512) and [blood cadmium](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#test/2125). We excluded [fluoride in drinking water](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#test/804) and kept [fluoride in urine](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#test/1530) at this step.
 
-Of 6,872 measurements, **[6,118 passed](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.8#step-4/kept)** and [754 fell out](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.8#step-4/lost).
+[See all the decisions we revisited](behavior-review.md)
+
+Of 6,873 measurements, **[6,718 passed](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#step-4/kept)** and [155 fell out](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#step-4/lost).
 
 [Next → Eliminate practically immutable measurements](modifiability.md)

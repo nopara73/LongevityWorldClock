@@ -1,10 +1,10 @@
 # Technical appendix · Screening decisions
 
-[Return to the 15 steps](../README.md#steps-to-reproduce) · [Run the study](reproduce.md)
+[Return to the 20 steps](../README.md#steps-to-reproduce) · [Run the study](reproduce.md)
 
 ## Reproduce the starting point
 
-1. Check out a release. The [inventory](../evidence/inventory.jsonl) uses workbook row numbers through 8906 and assigns new IDs above that range. The [source index](../evidence/sources.jsonl) resolves `source` and `extra` to 2,614 source references. The 9,682 individual names include later names traced back to their screening decisions. Another 42 rows describe catalogues and their common exclusions or exceptions. The [comparison](../provenance/README.md#comparing-catalogues) explains the difference.
+1. Check out a release. The [inventory](../evidence/inventory.jsonl) uses workbook row numbers through 8906 and assigns new IDs above that range. The [source index](../evidence/sources.jsonl) resolves `source` and `extra` to 2,619 source references. The 9,691 individual names include later names traced back to their screening decisions. Another 42 rows describe catalogues and their common exclusions or exceptions. The [comparison](../provenance/README.md#comparing-catalogues) explains the difference.
 2. Follow the mapping from `raw` to `entry` and `metric` in [quantification](../evidence/quantification.jsonl). One source entry can generate several measurements. An alias can lead to the same metric as another entry. A `backfill` link points to an existing proposal or to the measurements a recommendation concerns. A link never earns a second pass.
 3. Run `python -m lwc.catalogue` in a working copy or use the [isolated replay](reproduce.md). The script checks keys, foreign references and coverage, then recomputes every set through dedicated reviews. It does not need a login, a language model or the live spreadsheet.
 
@@ -20,20 +20,20 @@ The [decision ledger](../evidence/decisions.jsonl) records one choice for every 
 
 | Step | Kept | Removed at this step |
 |---|---:|---:|
-| 1. Inventory · individual entries | 9,682 | — |
-| 2. Objective, distinct numerical measurements | 6,970 | See splits and mergers below |
-| 3. Age-free calculation | 6,872 | 98 |
-| 4. State or capacity | 6,118 | 754 |
-| 5. Can change in adults | 5,704 | 414 |
-| 6. Practical access | 442 | 5,262 |
-| 7. Guideline or recommendation match | 385 | 57 |
-| 8. Dedicated review or meta-analysis | 266 | 119 |
+| 1. Inventory · individual entries | 9,691 | — |
+| 2. Objective, distinct numerical measurements | 6,971 | See splits and mergers below |
+| 3. Age-free calculation | 6,873 | 98 |
+| 4. State or capacity | 6,718 | 155 |
+| 5. Can change in adults | 6,304 | 414 |
+| 6. Practical access | 471 | 5,833 |
+| 7. Guideline or recommendation match | 404 | 67 |
+| 8. Dedicated review or meta-analysis | 280 | 124 |
 
 ## Measurement identity
 
-The [quantitative list](../evidence/quantification.jsonl) now has 7,783 entries from 7,722 inventory rows. Of these entries, 687 are aliases and 101 require personal ratings. A [further review](../evidence/adjudication.jsonl) removed 12 instruments that depend on judgment, including ratings inside composite scores, and 13 measures of procedure timing or data quality.
+The [quantitative list](../evidence/quantification.jsonl) now has 7,785 entries from 7,724 inventory rows. Of these entries, 688 are aliases and 101 require personal ratings. A [further review](../evidence/adjudication.jsonl) removed 12 instruments that depend on judgment, including ratings inside composite scores, and 13 measures of procedure timing or data quality.
 
-The [recovered audit](../provenance/README.md) preserves the original 1,307 omissions. We restored one of them, the sum of both hand maxima, and added 121 distinct candidates in the [inventory review](inventory.md). Another 7 later candidates received their own decisions. The remaining 1,306 original entries have no quantitative mapping. The 654 later names with links to existing decisions are separate from those omissions.
+The [recovered audit](../provenance/README.md) preserves the original 1,307 omissions. We restored one of them, the sum of both hand maxima, and added 121 distinct candidates in the [inventory review](inventory.md). Another 9 later candidates received their own decisions. The remaining 1,306 original entries have no quantitative mapping. The 661 later names with links to existing decisions are separate from those omissions.
 
 Measurements calculated from the same observations that must always agree after unit conversion share one identity. Separate blood pressure readings and their average need not agree. They can enter the inventory separately. A later [joint modelling step](model.md) removes redundant representations. Self-rating one's health and timing a standardized test have different evidential status even if both yield numbers. A numerical recall of an event or duration can still be inaccurate.
 
@@ -43,7 +43,9 @@ The [original age exclusions](../evidence/age_exclusions.jsonl) and new decision
 
 ## State or behavior
 
-The [original behavior decisions](../evidence/behavior_exclusions.jsonl) and additional judgments remove intake, activity prescriptions, adherence and similar scores. An individual's capacity on a standardized test can remain. Ambiguity remains for sleep measurements. Wrist-estimated sleep timing consistency is treated as an observed state, whereas an intended bedtime is a behavior.
+We removed reports of actions, intake and adherence, and readings of the external environment. A measure taken from the person, such as serum cotinine, can remain even if it reveals a past exposure. The [earlier list](../evidence/behavior_exclusions.jsonl) includes exclusions we overturned. The [review](behavior-review.md) gives the decisions and subsequent results. The [history](../provenance/behavior-history.json) pins the previous membership by measurement.
+
+Timing an assigned course at usual pace assesses everyday function. We kept it separate from maximal performance and from the speed a person happens to choose on an ordinary trip. Wrist-estimated sleep timing consistency records an observed state. A bedtime plan records intended behavior.
 
 The judgments in these filters are historical research inputs with the listed corrections. The release does not claim a new systematic review or independent double coding.
 
@@ -55,7 +57,7 @@ Use [previously documented judgments](../evidence/actionability.jsonl) and the e
 
 Start with the number the formula would ask for. Could someone obtain it at home, in a common gym or at the effort of routine outpatient care or bloodwork? A value that can be calculated from available readings qualifies. Booking the visit, buying a similar device or receiving a related result is insufficient.
 
-For each of the 5,704 entries that reached this step we recorded a [route](../evidence/routes.jsonl) or an exclusion. **442** passed. The [older decisions](../evidence/access.jsonl) cover a different set because the [previous screen](access-changes.md) checked for recognition first.
+For each of the 6,304 entries that reached this step we recorded a [route](../evidence/routes.jsonl) or an exclusion. **471** passed. The [older decisions](../evidence/access.jsonl) cover a different set because the [previous screen](access-changes.md) checked for recognition first.
 
 | Measurement | Decision and reason |
 |---|---|
@@ -66,6 +68,7 @@ For each of the 5,704 entries that reached this step we recorded a [route](../ev
 | Grip and leg press | A dynamometer or common gym machine can give the specified reading. The two-hand grip sum needs a maximum on each hand. Leg press lacked suitable linked records later. |
 | C-peptide, anti-Müllerian hormone and 24-hour urine volume | A routine lab menu or a graduated container can give the result. Survey coverage and direction are separate questions. |
 | Cystatin C | Included by explicit design. An age-adjusted kidney filtration estimate cannot stand in for the concentration. |
+| Blood cadmium | We counted the [standalone whole-blood order](https://caladx.com/tests/cadmium-blood) and the [metals panel](https://requestatest.com/heavy-metal-blood-test). Both have a route through a standard outpatient draw. This is a separate order with an additional cost. |
 | Direct VO₂max, DXA compartments and high-sensitivity cardiac troponin T | Excluded by the project’s access standard. We screened field, tape and other laboratory alternatives individually. |
 
 This is a judgment about obtaining a reading. Availability and cost vary by country. A common device may disagree with the survey instrument. We have no validation of the clock across home devices.
@@ -80,7 +83,7 @@ Keep measurements with an identified dedicated systematic review, meta-analysis 
 
 ## Require both kinds of data
 
-Of 266 measurements, 176 had quantitative observations in the study files. **168** had a usable age profile and mortality linkage for at least one sex. The two requirements can be met in different sources. [See the studies and the decisions for each](cohorts.md).
+Of 280 measurements, 186 had quantitative observations in the study files. **177** had a usable age profile and mortality linkage for at least one sex. The two requirements can be met in different sources. [See the studies and the decisions for each](cohorts.md).
 
 1. [Fetch and verify](../lwc/files.py) all inputs in the [source manifest](../evidence/files.json). Check byte counts and SHA-256 before parsing. Original files contain public-use individual records. Do not commit those files.
 2. Read the [fixed-width files and XPT tables](../lwc/source.py), [earlier tapes](../lwc/second.py), [Stata files and spreadsheets](../lwc/cohorts.py). Within each survey match on participant number or use outcomes on the same examination row. Assert unique keys and matching denominators, check age and sex across historical examination files and use the separate early-survey layout in [legacy.py](../lwc/legacy.py). Preserve the survey identifier in every key.
@@ -136,7 +139,7 @@ Compare the observed direction with [prior judgments](../evidence/directions.jso
 
 Compare two participants from the **same sex, survey wave and completed year of baseline age**. The pair is informative if one dies before the other dies or is last known alive. If both follow-up times are equal or the shorter follow-up ends with censoring, skip that pair. Keep the full observed follow-up even if the person later passes a reversal age.
 
-[See all 115 individual tests and the disposition of all 266 candidates](eligibility.md)
+[See all 120 individual tests and the disposition of all 280 candidates](eligibility.md)
 
 ## What is estimated
 
@@ -158,12 +161,21 @@ The one-measurement screen uses the applicable examination, fasting, phase or sp
 
 Each pair's weighted credit minus the weighted mean credit, divided by total pair weight, contributes to **both** people. Sum these influences by primary sampling unit within survey and stratum. Center unit totals within strata, multiplying squared deviations by $m/(m-1)$ for $m$ units. Include frame units with zero contributions where available. For a single unit use its squared total about zero. Degrees of freedom are limited by both the design and the number of units contributing earlier deaths. This is a first-order, design-aware approximation. The effective number of independent observations is much smaller than the number of pairs.
 
-Calculate pointwise 95% intervals and two-sided tests against 0.50 on the logit scale using a Student reference. Use [Benjamini–Hochberg](https://doi.org/10.1111/j.2517-6161.1995.tb02031.x) separately for 53 tests in men and 62 in women. A test with no usable standard error receives $p=1$ for adjustment. A marker passes when adjusted $p\leq 0.05$ **and** $C>0.50$ in its specified direction. There is no 0.60 threshold and no post hoc sign flip. Correlated hypotheses, previous exploration and subjective screening limit formal error-control claims.
+Calculate pointwise 95% intervals and two-sided tests against 0.50 on the logit scale using a Student reference. Use [Benjamini–Hochberg](https://doi.org/10.1111/j.2517-6161.1995.tb02031.x) separately for 56 tests in men and 64 in women. A test with no usable standard error receives $p=1$ for adjustment. A marker passes when adjusted $p\leq 0.05$ **and** $C>0.50$ in its specified direction. There is no 0.60 threshold and no post hoc sign flip. Correlated hypotheses, previous exploration and subjective screening limit formal error-control claims.
 
-The [results](../results/screening.json) include 44 passes in men and 54 in women, with 42 in common. [Analysis code](../lwc/screen.py) · [Pair calculation](../lwc/rank.py)
+The [results](../results/screening.json) include 46 passes in men and 56 in women, with 44 in common. [Analysis code](../lwc/screen.py) · [Pair calculation](../lwc/rank.py)
 
 ## Could this screen miss a curved association?
 
-Yes. In a separate [post-lock check](../lwc/supplement.py) we fitted one curve at a time on the development participants for **all 115** sex-specific tests. The same age windows, input weights and survey designs apply. We fixed the isolated-curve penalty at 0.01 and curvature multiplier at 1. We scored each curve and the directional rank in the internal holdout using the same measured participants. We adjusted tests of curved concordance and paired improvement as separate families within sex.
+Yes. In a separate [post-lock check](../lwc/supplement.py) we fitted one curve at a time on the development participants for **all 120** sex-specific tests. The same age windows, input weights and survey designs apply. We fixed the isolated-curve penalty at 0.01 and curvature multiplier at 1. We scored each curve and the directional rank in the internal holdout using the same measured participants. We adjusted tests of curved concordance and paired improvement as separate families within sex.
 
-[Of the 17 exclusions](../results/supplement.json), 3 had above-chance curved rankings in the internal test after adjustment. They were prostate-specific antigen and the triglyceride–glucose index in men and combined grip in women. None showed clear improvement over the directional rank after adjustment. The check did not change the frozen panels.
+Of the [18 exclusions across both sexes](../results/supplement.json), 4 had above-chance curved rankings in the internal test after adjustment. The second comparison asks whether learning a curve improved on the prespecified ranking.
+
+| Sex | Excluded measurement | Original C | Curve C | Adjusted p vs chance | Adjusted p vs original |
+|---|---|---:|---:|---:|---:|
+| Men | Prostate-specific antigen | 0.471 | 0.567 | 0.03834 | 0.97972 |
+| Men | Blood mercury | 0.424 | 0.576 | 0.00467 | 0.10430 |
+| Men | Triglyceride–glucose index (TyG) | 0.550 | 0.590 | 0.03224 | 0.97972 |
+| Women | Combined handgrip strength | 0.639 | 0.609 | 0.02854 | 0.83276 |
+
+The largest difference was for blood mercury in men. Simply reversing the expected direction gave almost the same result as fitting a curve. None of the improvements cleared the correction for multiple tests. We kept the original screening decisions.

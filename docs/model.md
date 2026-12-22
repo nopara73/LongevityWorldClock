@@ -1,24 +1,18 @@
-# How many measurements do we need?
+# Count the readings behind each biomarker
 
-In women, [triglycerides divided by HDL](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.8#test/7080) and the [atherogenic index of plasma](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.8#test/7081) ranked exactly the same pairs correctly. Both scored 0.553809. One formula changes the units and takes a logarithm. Neither operation can change who ranks first. Giving both a place in the model would count the same evidence twice.
+A person with an 80 cm waist and a 50 cm thigh has a [waist-to-thigh ratio](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#test/7048) of 1.60. Another person with a 90 cm waist and a 60 cm thigh has a ratio of 1.50. The larger waist goes with the smaller ratio. We let both waist and the ratio compete. Using both costs two tape readings.
 
-We kept one version of equivalent rankings and preferred the visit average to individual pressure readings. We gave every other finalist a chance, including a blood test measured in the early 1970s and a chair test found only in Costa Rica. That left [39 candidates for men](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.8#joint/men) and [44 for women](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.8#joint/women).
+Other differences disappear when we rank people. In women, [triglycerides divided by HDL cholesterol](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#test/7080) and [the logarithm of that ratio after a unit conversion](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#test/7081) gave the same ordering (C = 0.553809). We used one. We also preferred an average of repeated pressure measurements over individual attempts.
 
-A harder case is [waist size](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.8#test/20) and [waist divided by thigh size](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.8#test/7048). They share a tape reading but they can rank people differently. We counted each underlying measurement once. We grouped strongly correlated tests and limited how much influence a group could get simply by having more members. [Men](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.8#groups/men) · [Women](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.8#groups/women)
+A **term** is the contribution of one biomarker to the equation. Several terms can reuse one reading. Others, such as the [urine albumin-to-creatinine ratio](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#test/118), need two readings for a single term. We counted every distinct input once.
 
-**No survey measured everything.** To compare panels on the same people, we estimated missing values from measurements that overlapped across surveys. That can make a short panel look good by borrowing information from tests the calculator won’t have. We hid known relationships to check the errors in [Men](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.8#gaps/men) · [Women](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.8#gaps/women).
+| Group | Passed individually | Terms in the full model | Distinct readings required |
+|---|---:|---:|---:|
+| Men | 46 | 41 | 38 |
+| Women | 56 | 46 | 38 |
 
-**How close is close enough?** Suppose the full panel ranks 70% of comparable pairs correctly. Chance gets 50%. We chose to keep 95% of the 20-point gain. A smaller panel would need 69%.
+No one in the study supplied every reading in either full panel. Requiring complete data at this point would leave us with nobody to test.
 
-| Explore the search | Full C | Selected C | Inputs for 90% | 95% | 99% |
-|---|---:|---:|---:|---:|---:|
-| [Men](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.8#panel/men) | 0.6404 | 0.6344 | 5 | **7** | 15 |
-| [Women](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.8#panel/women) | 0.6288 | 0.6249 | 11 | **12** | 18 |
+Explore the evidence · [Men](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#joint/men) · [Women](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#joint/women)
 
-We tried combinations at every budget, taking turns to leave out one of five groups of development participants. Different groups can produce different selections. These averages describe how the search worked at each budget. [See every combination selected](full-results.md).
-
-The search settled on **7 readings for men** and **12 for women**. Both use two lung measurements, blood albumin, red cell distribution width, C-reactive protein and a urine albumin-to-creatinine ratio. The women’s equation adds systolic pressure, waist, thigh, serum glucose and erythrocyte sedimentation rate (ESR).
-
-The search also allowed each association to bend. The [women’s pressure curve](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.8#bends/women) turns upward at both ends. The [men’s curves](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.8#bends/men) level off without turning back.
-
-[Next → Check the predictions on held-out people](performance.md) · [Model and search details](fitting.md)
+[Next → Estimate missing measurements and check the estimates](missing.md)
