@@ -19,6 +19,7 @@ const fieldNames = {
     a1c: "HbA1c",
     rdw: "Red cell distribution width (RDW-CV)",
     crp: "C-reactive protein (CRP or hs-CRP)",
+    esr: "Erythrocyte sedimentation rate (ESR)",
 };
 // Convert the number as entered once, when preparing values for the scoring kernel.
 // Plasma glucose uses the NHANES GLU_J factor documented in the measurement guide.
@@ -30,6 +31,7 @@ const units = {
     pef: { "L/s": 60, "mL/s": 0.06 },
     fef: { "mL/s": 0.001 },
     fpg: { "mmol/L": 1 / 0.05551 },
+    glucose: { "mmol/L": 1 / 0.05551 },
     albumin: { "g/L": 0.1 },
     crp: { "mg/dL": 10 },
     urine_albumin: { "µg/mL": 1, "mg/dL": 10 },
@@ -171,7 +173,12 @@ function rebuild(key, save = true) {
     el("years").href = research + "#distribution/" + side;
     const columns = [node("div"), node("div")];
     const groups = Object.entries(model.groups);
-    groups.forEach(([title, fields], i) => columns[i < 2 ? 0 : 1].append(makeGroup(title, fields)));
+    // With three groups, place the two shorter cards in the first column.
+    if (groups.length === 3) groups.sort((a, b) => a[1].length - b[1].length);
+    const split = Math.ceil(groups.length / 2);
+    groups.forEach(([title, fields], i) =>
+        columns[i < split ? 0 : 1].append(makeGroup(title, fields)),
+    );
     el("rows").replaceChildren(...columns);
     const inputs = Object.values(refs);
     inputs.forEach((input, j) => (input.enterKeyHint = j === inputs.length - 1 ? "done" : "next"));

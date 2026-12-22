@@ -245,18 +245,26 @@ def clock_comparison(doc, s):
         y,
         "Clinical PhenoAge uses age. DNAm PhenoAge estimates that clinical score from methylation alone. "
         "We counted each cohort, survey wave or experiment used to fit the named equation. "
-        "A separate test of an existing equation adds no fitting data.",
+        f"For LWC, {s.survey_count} samples in three countries contributed to training.",
     )
     y = doc.table_title(y + 10, "Development data and requirements for a new person")
     # Add clickable rectangles to the first column so the article can be opened from the PDF.
     table_top = y - 6
     rows = [[r.model, r.data, r.start, r.target, r.age] for r in CLOCKS]
-    rows.append(["LWC", "9 · NHANES waves", f"{s.screen['raw']:,} candidates", "Mortality", "No"])
+    rows.append(
+        [
+            "LWC",
+            f"{s.survey_count} · Three countries",
+            f"≈{s.dna_scale} readings*",
+            "Mortality",
+            "No",
+        ]
+    )
     widths = [110, 129, 124, 99, 58]
     line_height = 18.5
     y = doc.table(
         table_top,
-        ["Clock", "Fitting sources", "Candidate scope", "Training target", "Age input"],
+        ["Clock", "Training data", "Candidate scope", "Training target", "Age input"],
         rows,
         widths,
         fs=8.35,
@@ -270,8 +278,16 @@ def clock_comparison(doc, s):
         doc.c.linkURL(
             r.url, (L + 2, H - t - line_height, L + widths[0], H - t), relative=0, thickness=0
         )
-    y = doc.note(
+    doc.text(
+        L,
         y + 14,
+        "* LWC counts variant IDs and CpG sites in two catalogues. We considered these as families (p. 4).",
+        size=8.65,
+        color=TEAL,
+        url="#discovery",
+    )
+    y = doc.note(
+        y + 28,
         "Select a clock name to open its paper. “Age” means chronological age. “Pace” means the rate of physiological change. "
         "A CpG is a site at which DNA methylation can be measured. HRS and FHS are the Health and Retirement Study and "
         "Framingham Heart Study. The candidate column names the pool or the traits used to define the target. Units differ.",
@@ -312,7 +328,7 @@ def comparison_notes():
         "",
         "Count each data source that fitted the named equation once. We separate earlier target construction, annotation resources and tests of frozen models below. An NHANES cycle counts as one survey dataset. Several samples or waves can come from a single research programme. For example, UK Biobank counts once even when the study reserved a geographic region for testing.",
         "",
-        "| Clock and original study | Fitting data | Candidate scope or source of target | Target | Age required at use |",
+        "| Clock and original study | Training data | Candidate scope or source of target | Target | Age required at use |",
         "|---|---|---|---|---|",
         *[
             f"| [{r.model}]({r.url}) | {r.data} | {r.start} | {r.target} | {r.age} |"
@@ -329,7 +345,9 @@ def comparison_notes():
     rows += [
         "### Longevity World Clock",
         "",
-        "We began with a cross-source [measurement inventory](inventory.md). For the final survival models, NHANES III and eight continuous cycles through 2014 supplied development records. Participants reserved from those waves formed the internal test. Two later waves, 2015–18, supplied a second test. This is one US survey programme. We used the earlier NHANES I follow-up for a separate screen and comparison. The reference in years reuses participants across splits, so the scale has no independent validation.",
+        "We identified possible measurements before choosing cohorts. The training set includes NHANES I, II and III, eight US waves from 1999 to 2014, the two Costa Rican CRELES cohorts, and Japan’s Nomura and Hidaka cohorts. We count each baseline sample once. These are 15 samples from four studies in three countries. A survey, a lab file and the same participants’ death records count together.",
+        "",
+        "We reserved participants within each sample for an internal test. The US waves from 2015–18 form a separate later test. The US age reference uses NHANES III and ten continuous waves, including test records. The scale in years has no independent validation. [Which data reached each calculation?](cohorts.md)",
         "",
         "[Open the inventory](inventory.md) · [Study population](surveys.md) · [Results on held-out participants](performance.md)",
         "",

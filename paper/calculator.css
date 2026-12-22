@@ -253,10 +253,21 @@ h2 {
     margin-left: auto;
 }
 .need {
+    display: flex;
     margin-top: 42px;
     padding: 24px 0 26px;
     border-top: 1px solid var(--faint);
     border-bottom: 1px solid var(--faint);
+}
+.need section {
+    flex: var(--items);
+}
+.need section + section {
+    border-left: 1px solid var(--faint);
+    color: var(--accent);
+}
+.need section + section svg {
+    color: var(--accent);
 }
 .need h2 {
     font:
@@ -267,7 +278,7 @@ h2 {
 .need ul {
     list-style: none;
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(var(--items), minmax(0, 1fr));
     padding: 0;
     margin: 22px 0 0;
 }
@@ -1040,6 +1051,31 @@ progress::-moz-progress-bar {
         font-size: 0.72rem;
     }
 }
+@media (max-width: 580px) {
+    .need {
+        display: grid;
+        gap: 17px;
+        padding-block: 16px;
+    }
+    .need section + section {
+        border-left: none;
+        border-top: 1px solid var(--faint);
+        padding-top: 14px;
+    }
+    .need h2 {
+        font-size: 0.84rem;
+    }
+    .need ul {
+        margin-top: 12px;
+    }
+    .need li {
+        gap: 6px;
+    }
+    .need section + section ul {
+        max-width: 270px;
+        margin-inline: auto;
+    }
+}
 @media (max-width: 450px) {
     .frame {
         width: 92%;
@@ -1095,9 +1131,6 @@ progress::-moz-progress-bar {
     }
     .item {
         grid-template-columns: 24px minmax(0, 1fr) 60px;
-    }
-    .need ul {
-        grid-template-columns: 1fr 1fr;
     }
     .tools {
         font-size: 0.735rem;

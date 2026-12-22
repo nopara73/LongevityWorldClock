@@ -92,11 +92,9 @@ class Document:
         self.c.setAuthor(", ".join(info["authors"]))
         self.c.setTitle(APP + " • " + info["version"])
         self.c.setCreator("LongevityWorldClock · GitHub Actions")
-        self.c.setSubject(
-            "Sex-specific mortality ranking with nonlinear biomarker curves in NHANES"
-        )
+        self.c.setSubject("Age-matched mortality in the United States, Costa Rica and Japan")
         self.c.setKeywords(
-            "mortality, concordance, NHANES, age matching, biomarker, internal validation"
+            "mortality, concordance, NHANES, CRELES, Hidaka, Nomura, age matching, biomarker, internal validation"
         )
         self.c.showOutline()
         self.high = 0

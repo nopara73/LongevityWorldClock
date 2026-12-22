@@ -83,20 +83,20 @@ Use [the decision ledger](../evidence/actionability.jsonl) to exclude traits tha
 
 ## 8 · Require both kinds of data
 
-Of 251 measurements, 165 had quantitative observations in the study files. **158** had a usable age profile and mortality linkage for at least one sex. The two requirements can be met in different sources.
+Of 251 measurements, 168 had quantitative observations in the study files. **161** had a usable age profile and mortality linkage for at least one sex. The two requirements can be met in different sources. [See the studies and the decisions for each](cohorts.md).
 
-1. [Fetch and verify](../lwc/files.py) the 276 public inputs from the [source manifest](../evidence/files.json). Check byte counts and SHA-256 before parsing. Original files contain public-use individual records. Do not commit those files.
-2. [Read the fixed-width files and XPT tables](../lwc/source.py). Within each survey match on participant number. Assert unique keys and matching denominators, check age and sex across historical examination files and use the separate early-survey layout in [legacy.py](../lwc/legacy.py). Preserve the survey identifier in every key.
+1. [Fetch and verify](../lwc/files.py) all inputs in the [source manifest](../evidence/files.json). Check byte counts and SHA-256 before parsing. Original files contain public-use individual records. Do not commit those files.
+2. Read the [fixed-width files and XPT tables](../lwc/source.py), [earlier tapes](../lwc/second.py), [Stata files and spreadsheets](../lwc/cohorts.py). Within each survey match on participant number or use outcomes on the same examination row. Assert unique keys and matching denominators, check age and sex across historical examination files and use the separate early-survey layout in [legacy.py](../lwc/legacy.py). Preserve the survey identifier in every key.
 3. [Derive measurements](../lwc/measure.py), remove missing-value codes and invalid attempts, and pair each observation with a positive survey weight. The [coverage file](../results/coverage.json) contains checks for each survey. [Wrist data](../lwc/sleep.py) use separate quality flags.
 4. [Split by participant](../lwc/splits.py) before fitting age profiles. Reserve the 2015–18 surveys in full. For earlier surveys use the first 64 bits of SHA-256 on `lwc:boundary1:<wave>-<ID>`. A remainder below 3 modulo 10 assigns the person to the internal holdout. Keep all records from one person together. A separate salt defines development folds.
 
 The main sources are [NHANES III](https://wwwn.cdc.gov/nchs/nhanes/nhanes3/default.aspx) and [continuous NHANES](https://www.cdc.gov/nchs/nhanes/index.html) through 2018. Use the [2019 public mortality release](https://www.cdc.gov/nchs/data/datalinkage/public-use-linked-mortality-files-data-dictionary.pdf), eligible records and follow-up in months from examination. [NCHS](https://www.cdc.gov/nchs/data/datalinkage/public-use-linked-mortality-file-description.pdf) protects confidentiality by substituting some follow-up times. Vital status is unchanged. The outcome here is death from any cause.
 
-The [first follow-up study](https://wwwn.cdc.gov/Nchs/Nhanes/Nhefs/Default.aspx) uses the 1992 vital file and its own baseline and ascertainment dates. NHANES II contributes ECG reference measurements only. These earlier series can inform the single-marker screen. The multivariate analysis starts with NHANES III. See the [search ledger](../evidence/linkage.jsonl), [external reference bands](../evidence/external.json) and [availability table](../results/availability.json) for previous sources, reasons for missing coverage and current status. No available file means no support in this release. It does not establish the absence of data elsewhere.
+The [first US follow-up](https://wwwn.cdc.gov/nchs/nhanes/nhefs/) uses the 1992 vital file and its own examination and ascertainment dates. [NHANES II](https://ftp.cdc.gov/pub/health_statistics/nchs/datasets/NH2MS/) supplies follow-up through 1992, starting at age 30. We also linked the two [CRELES cohorts](https://doi.org/10.7910/DVN/7AUOAO) to their register and used individual all-cause follow-up in [Nomura](https://doi.org/10.1371/journal.pone.0292287) and [Hidaka](https://doi.org/10.1371/journal.pone.0265637). All six contributed to the joint model. The 2021–23 US hormone sample has no linked deaths here. The [search ledger](../evidence/linkage.jsonl), [external age bands](../evidence/external.json) and [availability table](../results/availability.json) distinguish lack of support in this release from proof that a measurement is unavailable.
 
 ## 9 · Inspect age profiles
 
-Fit [weighted median curves](../lwc/age.py) by sex using development observations. A natural cubic spline uses evenly spaced ages and approximately one interval per 12 years, with at least three intervals. Adjust for survey intercepts and predict at the observed weight mix. Selected positive skewed measurements use a logarithm. The fitted median is transformed back to the original units.
+Fit [weighted median curves](../lwc/age.py) by sex using development observations. Normalize the weights for each test within sample and sex to mean one so national population totals do not overwhelm smaller studies. A natural cubic spline uses evenly spaced ages and approximately one interval per 12 years, with at least three intervals. Adjust for survey intercepts and predict at the observed weight mix. Selected positive skewed measurements use a logarithm. Transform the fitted median back to the original units.
 
 Trim endpoints with fewer than four observations at that age. Require at least 12 years of span, an early profile starting before 30 and data through at least 45, unless a separate young reference is recorded. These are pragmatic support checks. No common peak age is imposed.
 
@@ -110,7 +110,7 @@ Compare the observed direction with [prior judgments](../evidence/directions.jso
 
 Compare two participants from the **same sex, survey wave and completed year of baseline age**. The pair is informative if one dies before the other dies or is last known alive. If both follow-up times are equal or the shorter follow-up ends with censoring, skip that pair. Keep the full observed follow-up even if the person later passes a reversal age.
 
-[See all 108 individual tests and the disposition of all 251 candidates](eligibility.md)
+[See all 113 individual tests and the disposition of all 251 candidates](eligibility.md)
 
 ## What is estimated
 
@@ -134,10 +134,10 @@ Each pair's weighted credit minus the weighted mean credit, divided by total pai
 
 Calculate pointwise 95% intervals and two-sided tests against 0.50 on the logit scale using a Student reference. Use [Benjamini–Hochberg](https://doi.org/10.1111/j.2517-6161.1995.tb02031.x) separately for 52 tests in men and 56 in women. A test with no usable standard error receives $p=1$ for adjustment. A marker passes when adjusted $p\leq 0.05$ **and** $C>0.50$ in its specified direction. There is no 0.60 threshold and no post hoc sign flip. Correlated hypotheses, previous exploration and subjective screening limit formal error-control claims.
 
-The [results](../results/screening.json) include 45 passes in men and 51 in women, with 40 in common. [Analysis code](../lwc/screen.py) · [Pair calculation](../lwc/rank.py)
+The [results](../results/screening.json) include 44 passes in men and 54 in women, with 42 in common. [Analysis code](../lwc/screen.py) · [Pair calculation](../lwc/rank.py)
 
 ## Could this screen miss a curved association?
 
-Yes. In a separate [post-lock check](../lwc/supplement.py) we fitted one curve at a time on the development participants for **all 108** sex-specific tests. The same age windows, input weights and survey designs apply. We fixed the isolated-curve penalty at 0.01 and curvature multiplier at 1. We scored each curve and the directional rank in the internal holdout using the same measured participants. We adjusted tests of curved concordance and paired improvement as separate families within sex.
+Yes. In a separate [post-lock check](../lwc/supplement.py) we fitted one curve at a time on the development participants for **all 113** sex-specific tests. The same age windows, input weights and survey designs apply. We fixed the isolated-curve penalty at 0.01 and curvature multiplier at 1. We scored each curve and the directional rank in the internal holdout using the same measured participants. We adjusted tests of curved concordance and paired improvement as separate families within sex.
 
-[The check of 12 exclusions](../results/supplement.json) found four with above-chance curved rankings on the internal holdout after correction. These were PSA and the triglyceride–glucose index in men and single-hand and combined grip in women. None showed convincing adjusted **improvement over its directional rank**. New data, a reversed association, sampling noise and real curvature have different implications. This check cannot assign these discrepancies to curvature. The frozen panel remains unchanged.
+[Of the 15 exclusions](../results/supplement.json), three had above-chance curved rankings in the internal test after adjustment. They were prostate-specific antigen and the triglyceride–glucose index in men and combined grip in women. None showed clear improvement over the directional rank after adjustment. The check did not change the frozen panels.

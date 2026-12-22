@@ -245,6 +245,9 @@ const shorthand = {
     117: "cysC kidney",
     118: "UACR ACR urine albumin creatinine kidney",
     1125: "hscrp c reactive protein",
+    135: "ESR sedimentation rate sed rate",
+    911: "chair stands rises 5xsts five fast",
+    958: "blood sugar serum glucose",
     1594: "FEF2575 lung spirometry",
     7048: "waist thigh",
     7074: "combined hand grip",
@@ -663,7 +666,7 @@ function browserPage(i, choice, params) {
     if (i === 0)
         h += explain(
             "How many possible readings do these rows represent?",
-            `<p>Two families alone represent about 1.20 billion possible site-level results. ${entryLink(100001, "Genotyping")} could report alleles at roughly 1.17 billion catalogue identifiers. ${entryLink(100005, "DNA methylation")} could report fractions at roughly 28.2 million CpG sites. The catalogue includes variants outside our inherited subset.</p><p>Those are two different kinds of reading, even at the same DNA position. Other catalogues overlap or count tests, panels and formulas in different units. We cannot give a reliable grand total. Only the ${fmt(n(0))} individual entries enter the numerical filters. ${docLink("coverage", "What we compared and what we missed")}</p>`,
+            `<p>${entryLink(100001, "Genotyping")} could report alleles at roughly 1.17 billion catalogue identifiers. ${entryLink(100005, "DNA methylation")} could report fractions at roughly 28.2 million CpG sites. The catalogue includes variants outside our inherited subset.</p><p>Those are two different kinds of reading, even at the same DNA position. Other catalogues overlap or count tests, panels and formulas in different units. We cannot give a reliable grand total. Only the ${fmt(n(0))} individual entries enter the numerical filters. ${docLink("coverage", "What we compared and what we missed")}</p>`,
         );
     const categories = ordered(countsBy(data, (r) => r.domain));
     const selected = categories.some((d) => d[0] === params.get("category"))
@@ -934,7 +937,7 @@ function initial(m) {
     if (!c.allow) return h;
     const l = m.link,
         av = m.availability;
-    h += `<h2>Which data did we find?</h2><p><b>${tex(av.status)}.</b> ${tex(l.detail || av.note)} ${sourceLink(l.source, l.search || "Search record")} ${sourceLink(l.alternate, "Another source")}</p>`;
+    h += `<h2>Which data did we find?</h2><p><b>${tex(av.status)}.</b> ${sourceLink(l.source, l.search || "Search record")} ${tex(l.detail || av.note)} ${sourceLink(l.alternate, "Another source")}</p>`;
     if (av.name !== m.name || av.unit !== m.unit)
         h += `<p class="share">Survey definition · ${tex(av.name)} · ${tex(av.unit)}</p>`;
     return h;
@@ -1021,7 +1024,7 @@ function later(m, sex) {
         8,
         d.exit !== 8,
         (p
-            ? `${fmt(p.n)} observations, ${fmt(p.linked)} with linked follow-up in development.<p class="sub">${p.waves.map(period).join(" · ")}</p>`
+            ? `${fmt(p.n)} observations, ${fmt(p.linked)} with linked follow-up in development.<p class="sub">${p.waves.map(period).join(" · ")}</p>${studySources(p)}`
             : "") + (d.exit === 8 ? tex(d.reason) : ""),
     );
     if (d.exit === 8) return h;
@@ -1033,7 +1036,7 @@ function later(m, sex) {
     h += rowT(
         9,
         ph.r9,
-        peak + `<p class="sub">Original visual judgment across sexes · ${tex(d.whyCurve)}</p>`,
+        peak + `<p class="sub">Curve review · ${tex(d.whyCurve)}</p>`,
     );
     if (!ph.r9) return h;
     h += rowT(
@@ -1093,7 +1096,26 @@ function later(m, sex) {
                 : d.exit === "selection"
                   ? "Available to the larger model. The selected measurement budget left it out."
                   : "Term " + d.term + " in the released equation.";
-        h += `<section class="decide"><div>${tag(d.exit)}</div><div>${reason} ${pathLink((d.exit ? "joint/" : "years/") + sex, d.exit ? "See the joint selection" : "See this term in the calculation")}</div></section>`;
+        const next = d.exit ? "joint/" + sex : "years/" + sex + "/" + d.term;
+        h += `<section class="decide"><div>${tag(d.exit)}</div><div>${reason} ${pathLink(next, d.exit ? "See the joint selection" : "See this term in the calculation")}</div></section>`;
+        const training = book.participation[sex].candidates[m.metric];
+        if (training) {
+            const supplied = Object.entries(training.sources);
+            const overlap = Object.entries(training.bridges).sort((a, b) => b[1] - a[1]);
+            const s = supplied.length === 1 ? period(supplied[0][0]) : supplied.length + " samples";
+            const gaps = Object.keys(book.participation[sex].candidates).length - 1 - overlap.length;
+            const unobserved = gaps
+                ? "For " + gaps + (gaps === 1 ? " other test" : " other tests") +
+                  " we had to estimate the correlations through shared measurements."
+                : "Each other candidate had at least some overlap.";
+            h += explain(
+                "Where the joint model got this reading · " + s,
+                `<p>We used ${fmt(training.n)} actual readings in training. In ${fmt(training.pairs)} comparable pairs both people had a reading. The joint fit uses the full adult study range. The individual test above uses the age window shown on the curve.</p>` +
+                    table(["Training sample", "Readings"], supplied.map(([code,n]) => [period(code),fmt(n)]),[1]) +
+                    `<p>We could observe both measurements in the same people for ${overlap.length} tests. ${unobserved} ${pathLink("gaps/" + sex, "Check the estimates")}</p>` +
+                    table(["Other test", "People with both"], overlap.map(([key,n]) => [pathLink("test/" + key + "/" + sex, tex(measures[key].name)),fmt(n)]), [1]),
+            );
+        }
     }
     return h;
 }
@@ -1152,14 +1174,40 @@ function showDocs() {
         pages(["r2", "Review the matches"], ["r3", "Which ones rely on age?"])
     );
 }
+function cohortDetails(src) {
+    const links = Object.entries(src.links).map(([label, url]) => sourceLink(url, label));
+    return explain(
+        tex(src.title + " · " + src.period + " · " + src.country),
+        "<p>" + tex(src.details) + "</p><p>" + tex(src.caveat) + "</p><p>" +
+        tex(src.access) + " · " + links.join(" · ") + "</p>",
+    );
+}
+function studySources(p) {
+    const sources = book.cohorts.filter(src => src.waves.some(wave => p.waves.includes(wave)));
+    if (!sources.length) return "";
+    return explain("Study protocols and source files", sources.map(cohortDetails).join(""));
+}
 function showSurveys() {
     return (
         step(
             "Round 8",
             "Where did follow-up come from?",
-            "We joined measurements and mortality records within each survey using the same participant number. Each person stays in one partition. We set aside 2015–18 to see how the model carried into later surveys.",
+            "The study that tells us how fast younger adults can rise from a chair needn’t be the one that follows older adults after the test. The survival comparison always uses measurements and follow-up from the same people.",
         ) +
-        `<p>Across earlier waves we reserved about 30% for internal testing and used the rest for development. The joint study begins with NHANES III. Earlier surveys contribute only to particular markers or reference profiles.</p>` +
+        `<p>We split ${new Set(people.flatMap(s => Object.keys(book.participation[s].sources.development))).size} samples into training and internal test groups, reserving about 30% within each for testing. Two later US waves (2015–18) provide a separate test. The US hormone study from 2021–23 supplies age profiles only.</p>
+        <p>${docLink("cohorts", "What changed when we included more studies")}</p>` +
+        "<h2>Where did the training comparisons come from?</h2>" +
+        "<p>The previous search included NHANES III and 1999–2014. We added NHANES I and II, two Costa Rican cohorts and two Japanese cohorts. The six additions supplied about half the weight in the training pairs. Each person can appear in several pairs.</p>" +
+        table(
+            ["Training data", "Men", "Pair weight", "Women", "Pair weight"],
+            Object.entries(book.trainingMix).map(([label, group]) => [
+                tex(label), fmt(group.men.n), pct(group.men.share), fmt(group.women.n), pct(group.women.share),
+            ]),
+            [1, 2, 3, 4],
+        ) +
+        "<h2>Study protocols and source files</h2>" +
+        book.cohorts.map(cohortDetails).join("") +
+        "<h2>Who had follow-up?</h2>" +
         table(
             ["Wave", "Recorded sex", "Examined", "Linked", "Deaths"],
             book.coverage.waves.map((w) => [
@@ -1171,9 +1219,15 @@ function showSurveys() {
             ]),
             [2, 3, 4],
         ) +
-        `<p class="share">Counts precede test-specific exclusions. ${docLink("surveys", "Selection, weights and follow-up")}</p>` +
+        `<p class="share">People aged 20–79 before test-specific exclusions. ${docLink("surveys","How we decided which ages to study")}</p>` +
+        "<h2>Which records contributed to the joint model?</h2>" +
+        "<p>Participants needed follow-up and at least one eligible reading. Estimates can fill other measurements. Pairs are formed within the same sample, sex and exam age. Weight represents each sample’s share of the total weight of pairs in its group.</p>" +
+        people.map(s=>explain(sideName(s)+" · training and test samples",
+         table(["Group","Sample","People","Deaths","Pairs","Weight","All inputs measured","Terms estimated"],Object.entries(book.participation[s].sources).flatMap(([key,waves])=>Object.entries(waves).map(([wave,row])=>[
+             ({development:"Training",audit:"Internal test",later:"Later test"})[key],period(wave),fmt(row.n),fmt(row.deaths),fmt(row.pairs),pct(row.share),fmt(row.complete),pct(row.estimated)
+         ])),[2,3,4,5,6,7])+"<p>"+pathLink("joint/"+s,"Check each test and its overlaps")+" · "+pathLink("robust/"+s,"Compare countries")+"</p>")).join("")+
         explain(
-            "All " + Object.keys(book.files).length + " public input files",
+            "All " + Object.keys(book.files).length + " input files and access routes",
             table(
                 ["Original file", "Source"],
                 Object.entries(book.files).map(([f, url]) => [tex(f), sourceLink(url)]),

@@ -16,7 +16,7 @@ from .curvature import BASELINE
 from .files import RESULTS, ROOT, read_json, write_json
 from .lock import reference_hashes, verify, verify_reference
 from .measure import measure
-from .rank import compare
+from .rank import compare, pairs
 from .reference_checks import check_recovery
 from .reference_ci import RESAMPLES, sampling_intervals
 from .reference_draws import DRAWS, MASS, SEED, THIGH, SurveySampler
@@ -282,7 +282,7 @@ def describe(f, people, seed, sampler, x):
     return scale, report
 
 
-def smoothing_comparison(side, model, participants, x, scale):
+def smoothing_comparison(side, model, participants, x, scale, training_values):
     """Rebuild the reference for a shared penalty on this same measurement panel.
 
     Survey weights and participants stay fixed. Each equation uses its own
@@ -295,7 +295,7 @@ def smoothing_comparison(side, model, participants, x, scale):
     frame["score"] = frame.shared
     frame = frame.sort_values(["age", "score"], kind="stable")
     terms = read_json(RESULTS / f"formula-shared-{side}.json")["terms"]
-    sampler = SurveySampler(model, x.loc[participants.index], terms=terms)
+    sampler = SurveySampler(model, training_values, terms=terms)
     obs = x.loc[frame.index]
     np.testing.assert_allclose(
         sampler.point_scores(obs, sampler.ids), frame.score, atol=1e-10, rtol=0
@@ -330,11 +330,57 @@ def smoothing_comparison(side, model, participants, x, scale):
     return out
 
 
+def check_all_pairs(model, records, values, scale):
+    """Apply an already frozen conversion to every joint test population.
+
+    This is separate from defining the reference. No pair or survival outcome
+    contributes to the scale, including in the two US evaluation waves.
+    """
+    side = {1: "men", 2: "women"}[model.sex]
+    audit = read_json(RESULTS / f"audit-{side}.json")
+    keys = model.shape.keys
+    eligible = records.sex.eq(model.sex) & values[keys].notna().any(axis=1)
+    labels = partition(records)
+    out = {}
+    for split in ("audit", "later"):
+        g = records[eligible & labels.eq(split)]
+        t = model.shape.transform(values.loc[g.index, keys])
+        scores = model.scores(t)["smooth"]
+        years = np.array([scale(float(v)) for v in scores])
+        p = pairs(g)
+        target = audit[split]["all"]
+        if (
+            len(g) != target["n"]
+            or len(p.w) != target["pairs"]
+            or abs(p.c(scores) - target["estimates"]["small"]["c"]) > 1e-10
+        ):
+            raise ValueError("Ranking check does not reproduce the locked test")
+        credit = p.credits(scores)
+        mapped = p.credits(years)
+        if ((credit == 1) & (mapped == 0) | (credit == 0) & (mapped == 1)).any():
+            raise ArithmeticError("The conversion reversed a survival ranking")
+        out[split] = dict(
+            n=len(g),
+            pairs=len(p.w),
+            score_c=p.c(scores),
+            years_c=p.c(years),
+            changed=int((mapped != credit).sum()),
+            display_c=p.c(years.round(1)),
+            display_changed=int((p.credits(years.round(1)) != credit).sum()),
+        )
+    return out
+
+
 def build():
     verify()
     models = {sex: Model.frozen(sex, "primary") for sex in (1, 2)}
     keys = sorted({MASS, THIGH} | set(models[1].shape.keys) | set(models[2].shape.keys))
-    main, values, _ = sample("coverage", joint=True)
+    linked, observations, _ = sample("coverage", joint=True)
+    # Keep the published US reference population fixed across editions. Its
+    # membership has no bearing on which records can train a mortality model.
+    training_values = observations.loc[partition(linked).eq("development"), keys]
+    baseline = linked.wave.isin(WAVES)
+    main, values = linked.loc[baseline], observations.loc[baseline]
     extra, edge_values = extra_ages(keys)
     people = pd.concat([main, extra], verify_integrity=True)
     x = pd.concat([values[keys], edge_values], verify_integrity=True)
@@ -349,12 +395,15 @@ def build():
     for sex, side, seed in ((1, "men", 447891), (2, "women", 104913)):
         frame = scored_frame(sex, models[sex], people, x)
         xx = x.loc[frame.index]
-        sampler = SurveySampler(models[sex], xx)
+        sampler = SurveySampler(models[sex], training_values)
         print(side, "building age-informed distributions", flush=True)
         scale, reports[side] = describe(frame, people, seed, sampler, xx)
+        reports[side]["all_pairs"] = check_all_pairs(models[sex], linked, observations, scale)
         write_json(RESULTS / f"years-{side}.json", dict(sex=side, **asdict(scale)))
         print(side, "fitting shared-smoothing reference", flush=True)
-        reports[side]["smoothing_change"] = smoothing_comparison(side, models[sex], frame, x, scale)
+        reports[side]["smoothing_change"] = smoothing_comparison(
+            side, models[sex], frame, x, scale, training_values
+        )
         print(side, reports[side]["n"], "reference participants, slope", scale.slope, flush=True)
     write_json(RESULTS / "reference.json", reports)
     write_json(RESULTS / "years-lock.json", reference_hashes())

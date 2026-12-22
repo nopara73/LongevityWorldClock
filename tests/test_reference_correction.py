@@ -227,15 +227,15 @@ def test_corrected_reference_and_paired_masking():
     assert ref["comparator"] == "Shared smoothing"
     assert ref["draws_per_person"] == 1024 and ref["resamples"] == 2000
     for sex, expected_readings in [
-        ("men", [20.69, 49.60, 94.63, 112.27]),
-        ("women", [21.06, 49.41, 93.96, 111.45]),
+        ("men", [21.264, 49.55, 93.566, 110.788]),
+        ("women", [21.447, 48.865, 92.029, 108.603]),
     ]:
         s = scale_for(sex)
         drift = ref[sex]["smoothing_change"]
         assert drift["all"]["n"] == ref[sex]["n"]
-        assert drift["measured"]["n"] == (6264 if sex == "men" else 3072)
+        assert drift["measured"]["n"] == (10297 if sex == "men" else 0)
         assert drift["all"]["median_absolute_change"] == pytest.approx(
-            0 if sex == "men" else 0.976, abs=0.0005
+            0.339 if sex == "men" else 0.611, abs=0.0005
         )
         previous = ref[sex]["point_reference"]
         assert s.slope > previous["slope"]
@@ -247,12 +247,17 @@ def test_corrected_reference_and_paired_masking():
             lo, hi = entry["change_interval"]
             assert lo < target - age < hi
     for case, n, original, corrected in [
-        ("men", 1819, 0.848, 0.530),
-        ("women", 925, 1.328, 0.630),
+        ("men", 2931, 1.056, 0.321),
+        ("women", 1951, 1.139, 0.351),
     ]:
         data = ref[case]["recovery"][case]
         assert data["n"] == n and data["ages"] == 60
-        assert data["omitted"] == [] and data["probe"] == "original 100 years"
+        assert data["partial"] == (case == "women")
+        assert data["omitted"] == ([135] if case == "women" else [])
+        assert data["probe"] == (
+            "99.5th development percentile" if case == "women" else "original 100 years"
+        )
+        assert data["ids"] == read_json(RESULTS / "participation.json")[case]["direct"]["ids"]
         assert data["corrected"]["projected_mae"] < data["original"]["projected_mae"]
         assert data["original"]["mae"] == pytest.approx(original, abs=0.0005)
         assert data["corrected"]["mae"] == pytest.approx(corrected, abs=0.0005)

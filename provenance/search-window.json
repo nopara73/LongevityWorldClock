@@ -1,0 +1,793 @@
+{
+  "counts": {
+    "DataCite": 1421,
+    "Europe PMC": 1219,
+    "Dryad": 1209,
+    "Figshare": 628,
+    "Zenodo": 308,
+    "Harvard Dataverse": 251
+  },
+  "queries": [
+    {
+      "repository": "DataCite",
+      "query": "titles.title:(mortality AND community) AND types.resourceTypeGeneral:Dataset",
+      "retrieved": 100
+    },
+    {
+      "repository": "DataCite",
+      "query": "titles.title:(mortality AND community) AND types.resourceTypeGeneral:Dataset",
+      "retrieved": 9
+    },
+    {
+      "repository": "DataCite",
+      "query": "titles.title:(mortality AND \"older adults\") AND types.resourceTypeGeneral:Dataset",
+      "retrieved": 100
+    },
+    {
+      "repository": "DataCite",
+      "query": "titles.title:(mortality AND \"older adults\") AND types.resourceTypeGeneral:Dataset",
+      "retrieved": 2
+    },
+    {
+      "repository": "DataCite",
+      "query": "titles.title:(mortality AND \"physical activity\") AND types.resourceTypeGeneral:Dataset",
+      "retrieved": 40
+    },
+    {
+      "repository": "DataCite",
+      "query": "titles.title:(mortality AND \"grip strength\") AND types.resourceTypeGeneral:Dataset",
+      "retrieved": 2
+    },
+    {
+      "repository": "DataCite",
+      "query": "titles.title:(mortality AND fitness) AND types.resourceTypeGeneral:Dataset",
+      "retrieved": 6
+    },
+    {
+      "repository": "DataCite",
+      "query": "titles.title:(mortality AND \"all-cause\") AND types.resourceTypeGeneral:Dataset",
+      "retrieved": 100
+    },
+    {
+      "repository": "DataCite",
+      "query": "titles.title:(mortality AND \"all-cause\") AND types.resourceTypeGeneral:Dataset",
+      "retrieved": 100
+    },
+    {
+      "repository": "DataCite",
+      "query": "titles.title:(mortality AND \"all-cause\") AND types.resourceTypeGeneral:Dataset",
+      "retrieved": 100
+    },
+    {
+      "repository": "DataCite",
+      "query": "titles.title:(mortality AND \"all-cause\") AND types.resourceTypeGeneral:Dataset",
+      "retrieved": 100
+    },
+    {
+      "repository": "DataCite",
+      "query": "titles.title:(mortality AND \"all-cause\") AND types.resourceTypeGeneral:Dataset",
+      "retrieved": 87
+    },
+    {
+      "repository": "DataCite",
+      "query": "titles.title:(mortality AND \"blood pressure\") AND types.resourceTypeGeneral:Dataset",
+      "retrieved": 39
+    },
+    {
+      "repository": "DataCite",
+      "query": "titles.title:(mortality AND \"general population\") AND types.resourceTypeGeneral:Dataset",
+      "retrieved": 7
+    },
+    {
+      "repository": "DataCite",
+      "query": "titles.title:(mortality AND longevity) AND types.resourceTypeGeneral:Dataset",
+      "retrieved": 11
+    },
+    {
+      "repository": "DataCite",
+      "query": "titles.title:(mortality AND \"physical performance\") AND types.resourceTypeGeneral:Dataset",
+      "retrieved": 4
+    },
+    {
+      "repository": "DataCite",
+      "query": "titles.title:(mortality AND \"glucose\") AND types.resourceTypeGeneral:Dataset",
+      "retrieved": 30
+    },
+    {
+      "repository": "DataCite",
+      "query": "titles.title:(mortality AND \"heart rate\") AND types.resourceTypeGeneral:Dataset",
+      "retrieved": 11
+    },
+    {
+      "repository": "DataCite",
+      "query": "titles.title:(mortality AND \"older men\") AND types.resourceTypeGeneral:Dataset",
+      "retrieved": 16
+    },
+    {
+      "repository": "DataCite",
+      "query": "titles.title:(mortality AND \"balance\") AND types.resourceTypeGeneral:Dataset",
+      "retrieved": 9
+    },
+    {
+      "repository": "DataCite",
+      "query": "titles.title:(mortality AND \"walking\") AND types.resourceTypeGeneral:Dataset",
+      "retrieved": 2
+    },
+    {
+      "repository": "DataCite",
+      "query": "titles.title:(mortality AND \"healthy\") AND types.resourceTypeGeneral:Dataset",
+      "retrieved": 14
+    },
+    {
+      "repository": "DataCite",
+      "query": "titles.title:(mortality AND \"obesity\") AND types.resourceTypeGeneral:Dataset",
+      "retrieved": 88
+    },
+    {
+      "repository": "DataCite",
+      "query": "titles.title:(mortality AND \"frailty\") AND types.resourceTypeGeneral:Dataset",
+      "retrieved": 48
+    },
+    {
+      "repository": "DataCite",
+      "query": "titles.title:(mortality AND \"adiposity\") AND types.resourceTypeGeneral:Dataset",
+      "retrieved": 4
+    },
+    {
+      "repository": "DataCite",
+      "query": "titles.title:(mortality AND \"aging\") AND types.resourceTypeGeneral:Dataset",
+      "retrieved": 85
+    },
+    {
+      "repository": "DataCite",
+      "query": "titles.title:(mortality AND \"smoking\") AND types.resourceTypeGeneral:Dataset",
+      "retrieved": 57
+    },
+    {
+      "repository": "DataCite",
+      "query": "titles.title:(mortality AND \"cohort\") AND types.resourceTypeGeneral:Dataset",
+      "retrieved": 100
+    },
+    {
+      "repository": "DataCite",
+      "query": "titles.title:(mortality AND \"cohort\") AND types.resourceTypeGeneral:Dataset",
+      "retrieved": 100
+    },
+    {
+      "repository": "DataCite",
+      "query": "titles.title:(mortality AND \"cohort\") AND types.resourceTypeGeneral:Dataset",
+      "retrieved": 100
+    },
+    {
+      "repository": "DataCite",
+      "query": "titles.title:(mortality AND \"cohort\") AND types.resourceTypeGeneral:Dataset",
+      "retrieved": 100
+    },
+    {
+      "repository": "DataCite",
+      "query": "titles.title:(mortality AND \"cohort\") AND types.resourceTypeGeneral:Dataset",
+      "retrieved": 100
+    },
+    {
+      "repository": "DataCite",
+      "query": "titles.title:(mortality AND \"cohort\") AND types.resourceTypeGeneral:Dataset",
+      "retrieved": 100
+    },
+    {
+      "repository": "Dryad",
+      "query": "\"mortality\" AND \"community\"",
+      "retrieved": 100
+    },
+    {
+      "repository": "Dryad",
+      "query": "\"mortality\" AND \"community\"",
+      "retrieved": 100
+    },
+    {
+      "repository": "Dryad",
+      "query": "\"mortality\" AND \"community\"",
+      "retrieved": 100
+    },
+    {
+      "repository": "Dryad",
+      "query": "\"mortality\" AND \"community\"",
+      "retrieved": 100
+    },
+    {
+      "repository": "Dryad",
+      "query": "\"mortality\" AND \"community\"",
+      "retrieved": 43
+    },
+    {
+      "repository": "Dryad",
+      "query": "\"all-cause mortality\" AND \"cohort\"",
+      "retrieved": 15
+    },
+    {
+      "repository": "Dryad",
+      "query": "\"mortality\" AND \"aging\"",
+      "retrieved": 100
+    },
+    {
+      "repository": "Dryad",
+      "query": "\"mortality\" AND \"aging\"",
+      "retrieved": 100
+    },
+    {
+      "repository": "Dryad",
+      "query": "\"mortality\" AND \"aging\"",
+      "retrieved": 100
+    },
+    {
+      "repository": "Dryad",
+      "query": "\"mortality\" AND \"aging\"",
+      "retrieved": 100
+    },
+    {
+      "repository": "Dryad",
+      "query": "\"mortality\" AND \"aging\"",
+      "retrieved": 100
+    },
+    {
+      "repository": "Dryad",
+      "query": "\"mortality\" AND \"aging\"",
+      "retrieved": 9
+    },
+    {
+      "repository": "Dryad",
+      "query": "\"mortality\" AND \"fitness\"",
+      "retrieved": 100
+    },
+    {
+      "repository": "Dryad",
+      "query": "\"mortality\" AND \"fitness\"",
+      "retrieved": 100
+    },
+    {
+      "repository": "Dryad",
+      "query": "\"mortality\" AND \"fitness\"",
+      "retrieved": 100
+    },
+    {
+      "repository": "Dryad",
+      "query": "\"mortality\" AND \"fitness\"",
+      "retrieved": 94
+    },
+    {
+      "repository": "Dryad",
+      "query": "\"risk of death\" AND \"population\"",
+      "retrieved": 18
+    },
+    {
+      "repository": "Dryad",
+      "query": "\"mortality\" AND \"healthy adults\"",
+      "retrieved": 0
+    },
+    {
+      "repository": "Dryad",
+      "query": "\"mortality\" AND \"handgrip\"",
+      "retrieved": 0
+    },
+    {
+      "repository": "Dryad",
+      "query": "\"mortality\" AND \"sleep\"",
+      "retrieved": 2
+    },
+    {
+      "repository": "Dryad",
+      "query": "\"mortality\" AND \"elderly\" AND \"cohort\"",
+      "retrieved": 3
+    },
+    {
+      "repository": "Dryad",
+      "query": "\"mortality\" AND \"metabolic syndrome\"",
+      "retrieved": 2
+    },
+    {
+      "repository": "Dryad",
+      "query": "\"mortality\" AND \"heart rate variability\"",
+      "retrieved": 0
+    },
+    {
+      "repository": "Dryad",
+      "query": "\"mortality\" AND \"blood pressure\" AND \"follow-up\"",
+      "retrieved": 2
+    },
+    {
+      "repository": "Dryad",
+      "query": "\"mortality\" AND \"population-based\"",
+      "retrieved": 20
+    },
+    {
+      "repository": "Dryad",
+      "query": "\"all-cause death\" AND \"prospective\"",
+      "retrieved": 3
+    },
+    {
+      "repository": "Dryad",
+      "query": "\"mortality\" AND \"walking speed\"",
+      "retrieved": 1
+    },
+    {
+      "repository": "Dryad",
+      "query": "\"mortality\" AND \"grip strength\"",
+      "retrieved": 0
+    },
+    {
+      "repository": "Dryad",
+      "query": "\"mortality\" AND \"physical performance\"",
+      "retrieved": 2
+    },
+    {
+      "repository": "Dryad",
+      "query": "\"mortality\" AND \"exercise test\"",
+      "retrieved": 0
+    },
+    {
+      "repository": "Dryad",
+      "query": "\"mortality\" AND \"balance\" AND \"cohort\"",
+      "retrieved": 2
+    },
+    {
+      "repository": "Dryad",
+      "query": "\"mortality\" AND \"frailty\" AND \"community\"",
+      "retrieved": 0
+    },
+    {
+      "repository": "Harvard Dataverse",
+      "query": "\"mortality\" AND \"biomarkers\"",
+      "retrieved": 96
+    },
+    {
+      "repository": "Harvard Dataverse",
+      "query": "\"mortality\" AND \"handgrip\"",
+      "retrieved": 1
+    },
+    {
+      "repository": "Harvard Dataverse",
+      "query": "\"mortality\" AND \"grip strength\"",
+      "retrieved": 5
+    },
+    {
+      "repository": "Harvard Dataverse",
+      "query": "\"mortality\" AND \"healthy aging\"",
+      "retrieved": 17
+    },
+    {
+      "repository": "Harvard Dataverse",
+      "query": "\"mortality\" AND \"systolic\"",
+      "retrieved": 2
+    },
+    {
+      "repository": "Harvard Dataverse",
+      "query": "\"mortality\" AND \"blood pressure\"",
+      "retrieved": 78
+    },
+    {
+      "repository": "Harvard Dataverse",
+      "query": "\"mortality\" AND \"\"WHO\" \"aging\"\"",
+      "retrieved": 0
+    },
+    {
+      "repository": "Harvard Dataverse",
+      "query": "\"mortality\" AND \"longevity\"",
+      "retrieved": 100
+    },
+    {
+      "repository": "Harvard Dataverse",
+      "query": "\"mortality\" AND \"longevity\"",
+      "retrieved": 9
+    },
+    {
+      "repository": "Harvard Dataverse",
+      "query": "\"mortality\" AND \"anthropometric measures\"",
+      "retrieved": 29
+    },
+    {
+      "repository": "Harvard Dataverse",
+      "query": "\"mortality\" AND \"health and aging\"",
+      "retrieved": 11
+    },
+    {
+      "repository": "Harvard Dataverse",
+      "query": "\"mortality\" AND \"\"community dwelling\"\"",
+      "retrieved": 0
+    },
+    {
+      "repository": "Harvard Dataverse",
+      "query": "\"mortality\" AND \"\"cohort\" \"fitness\"\"",
+      "retrieved": 0
+    },
+    {
+      "repository": "Figshare",
+      "query": "mortality AND \"community-dwelling\"",
+      "retrieved": 100
+    },
+    {
+      "repository": "Figshare",
+      "query": "mortality AND \"community-dwelling\"",
+      "retrieved": 100
+    },
+    {
+      "repository": "Figshare",
+      "query": "mortality AND \"fitness\"",
+      "retrieved": 100
+    },
+    {
+      "repository": "Figshare",
+      "query": "mortality AND \"fitness\"",
+      "retrieved": 100
+    },
+    {
+      "repository": "Figshare",
+      "query": "mortality AND \"blood pressure\"",
+      "retrieved": 100
+    },
+    {
+      "repository": "Figshare",
+      "query": "mortality AND \"blood pressure\"",
+      "retrieved": 100
+    },
+    {
+      "repository": "Figshare",
+      "query": "mortality AND \"older adults\"",
+      "retrieved": 100
+    },
+    {
+      "repository": "Figshare",
+      "query": "mortality AND \"older adults\"",
+      "retrieved": 100
+    },
+    {
+      "repository": "Figshare",
+      "query": "mortality AND \"prospective cohort\"",
+      "retrieved": 100
+    },
+    {
+      "repository": "Figshare",
+      "query": "mortality AND \"prospective cohort\"",
+      "retrieved": 100
+    },
+    {
+      "repository": "Figshare",
+      "query": "mortality AND \"grip strength\"",
+      "retrieved": 100
+    },
+    {
+      "repository": "Figshare",
+      "query": "mortality AND \"grip strength\"",
+      "retrieved": 100
+    },
+    {
+      "repository": "Figshare",
+      "query": "mortality AND \"heart rate variability\"",
+      "retrieved": 100
+    },
+    {
+      "repository": "Figshare",
+      "query": "mortality AND \"heart rate variability\"",
+      "retrieved": 100
+    },
+    {
+      "repository": "Figshare",
+      "query": "mortality AND \"health survey\"",
+      "retrieved": 100
+    },
+    {
+      "repository": "Figshare",
+      "query": "mortality AND \"health survey\"",
+      "retrieved": 100
+    },
+    {
+      "repository": "Figshare",
+      "query": "mortality AND \"general population\"",
+      "retrieved": 100
+    },
+    {
+      "repository": "Figshare",
+      "query": "mortality AND \"general population\"",
+      "retrieved": 100
+    },
+    {
+      "repository": "Figshare",
+      "query": "mortality AND \"older people\"",
+      "retrieved": 100
+    },
+    {
+      "repository": "Figshare",
+      "query": "mortality AND \"older people\"",
+      "retrieved": 100
+    },
+    {
+      "repository": "Figshare",
+      "query": "mortality AND \"cohort study\"",
+      "retrieved": 100
+    },
+    {
+      "repository": "Figshare",
+      "query": "mortality AND \"cohort study\"",
+      "retrieved": 100
+    },
+    {
+      "repository": "Figshare",
+      "query": "mortality AND \"frailty\"",
+      "retrieved": 100
+    },
+    {
+      "repository": "Figshare",
+      "query": "mortality AND \"frailty\"",
+      "retrieved": 100
+    },
+    {
+      "repository": "Figshare",
+      "query": "mortality AND \"healthy adults\"",
+      "retrieved": 100
+    },
+    {
+      "repository": "Figshare",
+      "query": "mortality AND \"healthy adults\"",
+      "retrieved": 100
+    },
+    {
+      "repository": "Europe PMC",
+      "query": "TITLE_ABS:mortality AND TITLE:(community OR population OR ageing OR aging OR \"older people\" OR frailty OR elderly) AND (BODY:\"S1 Dataset\" OR BODY:\"S1 Data\" OR BODY:\"S1 File\" OR BODY:\"S1 Database\")",
+      "retrieved": 263
+    },
+    {
+      "repository": "Europe PMC",
+      "query": "TITLE:mortality AND TITLE_ABS:(fitness OR \"blood pressure\" OR \"population-based\" OR \"general population\" OR \"older adults\" OR \"walking speed\" OR \"grip strength\") AND (BODY:\"S1 Dataset\" OR BODY:\"S1 Data\" OR BODY:\"S1 File\" OR BODY:\"S1 Database\" OR BODY:\"Data S1\")",
+      "retrieved": 176
+    },
+    {
+      "repository": "Europe PMC",
+      "query": "TITLE:(mortality OR survival OR death) AND TITLE_ABS:(\"all-cause mortality\" OR \"community\" OR \"community-dwelling\") AND (BODY:\"data set\" OR BODY:\"raw data\") AND (BODY:\".xlsx\" OR BODY:\".sav\" OR BODY:\".csv\" OR BODY:\".dta\" OR BODY:\"(XLS)\")",
+      "retrieved": 68
+    },
+    {
+      "repository": "Europe PMC",
+      "query": "TITLE:(mortality OR death OR survival) AND TITLE_ABS:(mortality AND (\"community-dwelling\" OR \"community based\" OR \"general population\" OR \"community based cohort\" OR healthy OR \"health examination\")) AND (BODY:\"dryad\" OR BODY:\"figshare\" OR BODY:\"zenodo\" OR BODY:\"Data S1\")",
+      "retrieved": 70
+    },
+    {
+      "repository": "Europe PMC",
+      "query": "TITLE:(mortality OR \"risk of death\" OR survival) AND TITLE_ABS:(mortality AND (\"physical activity\" OR \"physical function\" OR \"handgrip\" OR \"balance\" OR \"cardiorespiratory\" OR \"chair stand\" OR \"walking speed\" OR gait OR \"heart rate\" OR \"exercise\" OR \"sleep duration\")) AND (BODY:\"S1 Data\" OR BODY:\"S1 Dataset\" OR BODY:\"(XLSX)\" OR BODY:\"Data S1\")",
+      "retrieved": 63
+    },
+    {
+      "repository": "Europe PMC",
+      "query": "TITLE:(\"general population\" OR \"community-based\" OR \"older adults\" OR \"population-based\" OR community-dwelling) AND TITLE_ABS:(predict* AND (mortality OR \"death\")) AND (BODY:\"XLS\" OR BODY:\"XLSX\" OR BODY:\"CSV\")",
+      "retrieved": 29
+    },
+    {
+      "repository": "Europe PMC",
+      "query": "TITLE:(\"all-cause mortality\" OR \"frailty\") AND (BODY:\"S1 Dataset\" OR BODY:\"S1 Data\" OR BODY:\"(XLSX)\") AND TITLE_ABS:(cohort OR community OR Japanese OR Chinese OR examination OR \"population\")",
+      "retrieved": 79
+    },
+    {
+      "repository": "Europe PMC",
+      "query": "TITLE:(mortality OR survival) AND TITLE_ABS:(\"community dwelling\" OR \"aging\" OR \"older adults\" OR \"cohort\" OR \"health check\" OR \"fitness\") AND BODY:(\"raw data\" OR \"database\" OR \"dataset\") AND JOURNAL:\"PLoS One\" AND (BODY:\"(XLS)\" OR BODY:\"(XLSX)\" OR BODY:\"(SAV)\" OR BODY:\"(CSV)\" OR BODY:\"(DTA)\")",
+      "retrieved": 267
+    },
+    {
+      "repository": "Europe PMC",
+      "query": "(TITLE:(mortality OR death OR survival) AND TITLE_ABS:(cohort OR population OR health OR longevity) AND (BODY:\"S1 dataset\" OR BODY:\"S1 data\" OR BODY:\"S1 database\" OR BODY:\"S1 file\") AND JOURNAL:\"PLoS One\") NOT TITLE:(hospital* OR \"patients\" OR chronic OR transplant* OR procedures OR \"cancer\" OR infection OR hiv OR covid* OR mice OR \"cardiac arrest\" OR \"in-hospital\" OR liver OR tuberculosis OR \"after stroke\" OR \"HIV\" OR neonatal OR \"hospital\" OR sepsis OR respiratory OR childbirth OR \"disease patients\" OR treated OR \"malaria\" OR tumors OR \"stroke\" OR \"incident cancer\" OR \"trauma\" OR \"bacterial\" OR \"maternal\" OR \"after\" OR \"surgical\" OR rats OR surgery OR insects OR \"young children\" OR \"health care\" OR breastfeeding OR fish OR \"intensive care\" OR postoperative OR critical OR injuries OR trees OR \"mice\" OR \"meningitis\" OR \"heart failure\" OR \"infant\" OR \"drowning\" OR \"forest\" OR birds OR \"pathogens\" OR \"pediatric\" OR dialysis OR trauma OR \"climate\" OR \"children\" OR \"hypertensive\" OR pneumonia OR mosquit* OR mouse OR \"malignant\" OR \"infarction\")",
+      "retrieved": 163
+    },
+    {
+      "repository": "Europe PMC",
+      "query": "(TITLE:(mortality OR death OR survival OR all-cause) AND (BODY:\"The minimal data\" OR BODY:\"minimal dataset\" OR BODY:\"raw data\" OR BODY:\"Data are within\" OR BODY:\"data underlying\") AND (BODY:\"XLSX\" OR BODY:\"XLS\" OR BODY:\"CSV\") AND TITLE_ABS:(population OR health OR community OR screening OR physical OR survival OR men OR age OR adults) AND JOURNAL:\"PLoS One\") NOT TITLE:(hospital* OR \"patients\" OR chronic OR transplant* OR procedures OR \"cancer\" OR infection OR hiv OR covid* OR mice OR \"cardiac arrest\" OR \"in-hospital\" OR liver OR tuberculosis OR \"after stroke\" OR \"HIV\" OR neonatal OR \"hospital\" OR sepsis OR respiratory OR childbirth OR \"disease patients\" OR treated OR \"malaria\" OR tumors OR \"stroke\" OR \"incident cancer\" OR \"trauma\" OR \"bacterial\" OR \"maternal\" OR \"after\" OR \"surgical\" OR rats OR surgery OR insects OR \"young children\" OR \"health care\" OR breastfeeding OR fish OR \"intensive care\" OR postoperative OR critical OR injuries OR trees OR \"mice\" OR \"meningitis\" OR \"heart failure\" OR \"infant\" OR \"drowning\" OR \"forest\" OR birds OR \"pathogens\" OR \"pediatric\" OR dialysis OR trauma OR \"climate\" OR \"children\" OR \"hypertensive\" OR pneumonia OR mosquit* OR mouse OR \"malignant\" OR \"infarction\")",
+      "retrieved": 66
+    },
+    {
+      "repository": "Europe PMC",
+      "query": "(TITLE_ABS:(\"cardiovascular mortality\" OR \"all-cause mortality\" OR \"cause-specific mortality\") AND TITLE:(older OR frailty OR population OR older OR community OR cohort OR \"aging\" OR elderly OR adult* OR risk) AND (BODY:\"xlsx\" OR BODY:\"xls\" OR BODY:\"csv\" OR BODY:\"individual-level data\")) NOT TITLE:(hospital* OR \"patients\" OR chronic OR transplant* OR procedures OR \"cancer\" OR infection OR hiv OR covid* OR mice OR \"cardiac arrest\" OR \"in-hospital\" OR liver OR tuberculosis OR \"after stroke\" OR \"HIV\" OR neonatal OR \"hospital\" OR sepsis OR respiratory OR childbirth OR \"disease patients\" OR treated OR \"malaria\" OR tumors OR \"stroke\" OR \"incident cancer\" OR \"trauma\" OR \"bacterial\" OR \"maternal\" OR \"after\" OR \"surgical\" OR rats OR surgery OR insects OR \"young children\" OR \"health care\" OR breastfeeding OR fish OR \"intensive care\" OR postoperative OR critical OR injuries OR trees OR \"mice\" OR \"meningitis\" OR \"heart failure\" OR \"infant\" OR \"drowning\" OR \"forest\" OR birds OR \"pathogens\" OR \"pediatric\" OR dialysis OR trauma OR \"climate\" OR \"children\" OR \"hypertensive\" OR pneumonia OR mosquit* OR mouse OR \"malignant\" OR \"infarction\")",
+      "retrieved": 165
+    },
+    {
+      "repository": "Europe PMC",
+      "query": "(TITLE_ABS:(mortality AND (walk* OR \"grip strength\" OR \"handgrip\" OR \"fitness\" OR \"sit-to-stand\" OR \"HRV\" OR \"peak expiratory flow\" OR \"frailty\" OR \"processing speed\" OR \"balance test\" OR \"chair stand\" OR \"physical performance\" OR \"sleep quality\" OR exercise)) AND (BODY:\"S1 dataset\" OR BODY:\"S1 data\" OR BODY:\"minimal dataset\" OR BODY:\"raw data\" OR BODY:\"individual data\") AND TITLE:(death OR mortality OR survival) AND TITLE_ABS:(community OR healthy OR \"ageing\" OR aged OR population OR \"older adults\" OR older OR general OR longitudinal OR fitness OR adults)) NOT TITLE:(hospital* OR \"patients\" OR chronic OR transplant* OR procedures OR \"cancer\" OR infection OR hiv OR covid* OR mice OR \"cardiac arrest\" OR \"in-hospital\" OR liver OR tuberculosis OR \"after stroke\" OR \"HIV\" OR neonatal OR \"hospital\" OR sepsis OR respiratory OR childbirth OR \"disease patients\" OR treated OR \"malaria\" OR tumors OR \"stroke\" OR \"incident cancer\" OR \"trauma\" OR \"bacterial\" OR \"maternal\" OR \"after\" OR \"surgical\" OR rats OR surgery OR insects OR \"young children\" OR \"health care\" OR breastfeeding OR fish OR \"intensive care\" OR postoperative OR critical OR injuries OR trees OR \"mice\" OR \"meningitis\" OR \"heart failure\" OR \"infant\" OR \"drowning\" OR \"forest\" OR birds OR \"pathogens\" OR \"pediatric\" OR dialysis OR trauma OR \"climate\" OR \"children\" OR \"hypertensive\" OR pneumonia OR mosquit* OR mouse OR \"malignant\" OR \"infarction\")",
+      "retrieved": 31
+    },
+    {
+      "repository": "Europe PMC",
+      "query": "(TITLE:(mortality OR death OR survival) AND TITLE_ABS:(\"Nomura\" OR \"Japanese\" OR \"health check\" OR \"community dwelling\" OR \"Taiwan\" OR \"Taiwanese\" OR \"Chennai\" OR \"aging cohort\" OR \"health examination\" OR \"population sample\" OR \"population study\" OR \"population-based study\") AND (BODY:\"XLSX\" OR BODY:\"XLS\" OR BODY:\"CSV\" OR BODY:\"DTA\" OR BODY:\"raw data\" OR BODY:\"S1 file\")) NOT TITLE:(hospital* OR \"patients\" OR chronic OR transplant* OR procedures OR \"cancer\" OR infection OR hiv OR covid* OR mice OR \"cardiac arrest\" OR \"in-hospital\" OR liver OR tuberculosis OR \"after stroke\" OR \"HIV\" OR neonatal OR \"hospital\" OR sepsis OR respiratory OR childbirth OR \"disease patients\" OR treated OR \"malaria\" OR tumors OR \"stroke\" OR \"incident cancer\" OR \"trauma\" OR \"bacterial\" OR \"maternal\" OR \"after\" OR \"surgical\" OR rats OR surgery OR insects OR \"young children\" OR \"health care\" OR breastfeeding OR fish OR \"intensive care\" OR postoperative OR critical OR injuries OR trees OR \"mice\" OR \"meningitis\" OR \"heart failure\" OR \"infant\" OR \"drowning\" OR \"forest\" OR birds OR \"pathogens\" OR \"pediatric\" OR dialysis OR trauma OR \"climate\" OR \"children\" OR \"hypertensive\" OR pneumonia OR mosquit* OR mouse OR \"malignant\" OR \"infarction\")",
+      "retrieved": 55
+    },
+    {
+      "repository": "Zenodo",
+      "query": "title:\"mortality\" AND \"\"physical activity\"\"",
+      "retrieved": 25
+    },
+    {
+      "repository": "Zenodo",
+      "query": "title:\"mortality\" AND \"\"physical activity\"\"",
+      "retrieved": 8
+    },
+    {
+      "repository": "Zenodo",
+      "query": "title:\"mortality\" AND \"\"blood pressure\"\"",
+      "retrieved": 25
+    },
+    {
+      "repository": "Zenodo",
+      "query": "title:\"mortality\" AND \"\"blood pressure\"\"",
+      "retrieved": 25
+    },
+    {
+      "repository": "Zenodo",
+      "query": "title:\"mortality\" AND \"prospective cohort\"",
+      "retrieved": 25
+    },
+    {
+      "repository": "Zenodo",
+      "query": "title:\"mortality\" AND \"prospective cohort\"",
+      "retrieved": 25
+    },
+    {
+      "repository": "Zenodo",
+      "query": "title:\"mortality\" AND \"\"grip strength\"\"",
+      "retrieved": 5
+    },
+    {
+      "repository": "Zenodo",
+      "query": "title:\"mortality\" AND \"\"older adults\"\"",
+      "retrieved": 25
+    },
+    {
+      "repository": "Zenodo",
+      "query": "title:\"mortality\" AND \"\"older adults\"\"",
+      "retrieved": 25
+    },
+    {
+      "repository": "Zenodo",
+      "query": "title:\"mortality\" AND \"\"community dwelling\"\"",
+      "retrieved": 4
+    },
+    {
+      "repository": "Zenodo",
+      "query": "title:\"mortality\" AND \"\"general population\"\"",
+      "retrieved": 25
+    },
+    {
+      "repository": "Zenodo",
+      "query": "title:\"mortality\" AND \"\"general population\"\"",
+      "retrieved": 19
+    },
+    {
+      "repository": "Zenodo",
+      "query": "title:\"mortality\" AND \"\"healthy adults\"\"",
+      "retrieved": 1
+    },
+    {
+      "repository": "Zenodo",
+      "query": "title:\"mortality\" AND \"\"cardiorespiratory fitness\"\"",
+      "retrieved": 2
+    },
+    {
+      "repository": "Zenodo",
+      "query": "title:\"mortality\" AND \"\"frailty\"\"",
+      "retrieved": 25
+    },
+    {
+      "repository": "Zenodo",
+      "query": "title:\"mortality\" AND \"\"frailty\"\"",
+      "retrieved": 19
+    },
+    {
+      "repository": "Zenodo",
+      "query": "title:\"mortality\" AND \"\"heart rate variability\"\"",
+      "retrieved": 4
+    },
+    {
+      "repository": "Zenodo",
+      "query": "title:\"mortality\" AND \"\"longevity\"\"",
+      "retrieved": 25
+    },
+    {
+      "repository": "Zenodo",
+      "query": "title:\"mortality\" AND \"\"longevity\"\"",
+      "retrieved": 25
+    }
+  ],
+  "files": [
+    "PMC10159159-pone.0284367.s001.xls",
+    "PMC10361469-pone.0289014.s001.xlsx",
+    "PMC10490947-pone.0291233.s002.xlsx",
+    "PMC10553839-pone.0292287.s002.xlsx",
+    "PMC10699631-pntd.0011750.s001.xlsx",
+    "PMC11081350-pone.0301903.s001.xlsx",
+    "PMC11226118-pone.0306048.s002.xlsx",
+    "PMC11717288-pone.0317002.s001.xlsx",
+    "PMC12289007-pone.0328907.s001.csv",
+    "PMC12289050-pgph.0002066.s003.csv",
+    "PMC12637995-pone.0336845.s002.xlsx",
+    "PMC12919815-pbio.3003606.s003.xlsx",
+    "PMC13221058-pone.0349764.s009.csv",
+    "PMC13832985-pone.0353586.s001.xlsx",
+    "PMC3511554-pone.0050428.s001.xlsx",
+    "PMC3636219-pone.0062200.s005.xls",
+    "PMC3636219-pone.0062200.s006.xls",
+    "PMC3664567-pone.0064592.s001.xlsx",
+    "PMC3664567-pone.0064592.s002.xlsx",
+    "PMC3842331-pone.0080727.s001.csv",
+    "PMC3842331-pone.0080727.s002.zip",
+    "PMC3923074-pone.0089018.s006.xlsx",
+    "PMC3923074-pone.0089018.s007.xlsx",
+    "PMC3923074-pone.0089018.s008.xlsx",
+    "PMC4423889-pone.0125791.s005.xlsx",
+    "PMC4423889-pone.0125791.s006.xlsx",
+    "PMC4506121-pone.0132973.s001.xls",
+    "PMC4506121-pone.0132973.s002.xls",
+    "PMC4506121-pone.0132973.s003.xls",
+    "PMC4619627-pone.0141328.s001.csv",
+    "PMC4938587-pone.0159145.s004.xlsx",
+    "PMC5072581-pone.0164743.s001.xls",
+    "PMC5145170-pone.0167623.s002.dta",
+    "PMC5145170-pone.0167623.s003.dta",
+    "PMC5218502-pone.0169772.s001.xlsx",
+    "PMC5390989-pone.0175160.s006.xlsx",
+    "PMC5528830-pone.0181741.s001.sav",
+    "PMC5565115-pone.0183052.s001.xlsx",
+    "PMC5619733-pone.0185064.s001.xlsx",
+    "PMC5690588-pone.0187056.s001.xls",
+    "PMC5898724-pone.0195248.s004.xlsx",
+    "PMC5898724-pone.0195248.s005.xlsx",
+    "PMC5898724-pone.0195248.s006.csv",
+    "PMC5898724-pone.0195248.s007.csv",
+    "PMC5898724-pone.0195248.s008.csv",
+    "PMC5898724-pone.0195248.s009.csv",
+    "PMC5929522-pone.0196732.s004.zip",
+    "PMC5983426-pone.0198006.s001.xlsx",
+    "PMC6023226-pbio.2005761.s001.xlsx",
+    "PMC6037346-pone.0197376.s001.xls",
+    "PMC6066229-pone.0201376.s001.csv",
+    "PMC6107241-pone.0202938.s004.xlsx",
+    "PMC6117041-pone.0203227.s001.xlsx",
+    "PMC6298665-pone.0209157.s001.xls",
+    "PMC6314634-pone.0208741.s002.xlsx",
+    "PMC6538245-pone.0217423.s001.xlsx",
+    "PMC6623955-pone.0219263.s007.xlsx",
+    "PMC6650053-pone.0219919.s002.dta",
+    "PMC6808431-pone.0223692.s005.xlsx",
+    "PMC6808431-pone.0223692.s006.xlsx",
+    "PMC6808431-pone.0223692.s007.xlsx",
+    "PMC6808431-pone.0223692.s008.xlsx",
+    "PMC6808431-pone.0223692.s009.xlsx",
+    "PMC6808431-pone.0223692.s010.xlsx",
+    "PMC6808431-pone.0223692.s011.xlsx",
+    "PMC6808431-pone.0223692.s012.xlsx",
+    "PMC6821102-pone.0224563.s001.xlsx",
+    "PMC6879165-pone.0225737.s005.xlsx",
+    "PMC6946126-pone.0226956.s005.xlsx",
+    "PMC7015700-pone.0228875.s001.xlsx",
+    "PMC7018066-pone.0228993.s001.xlsx",
+    "PMC7018066-pone.0228993.s002.xlsx",
+    "PMC7018066-pone.0228993.s003.xlsx",
+    "PMC7018066-pone.0228993.s004.xlsx",
+    "PMC7228083-pone.0233186.s001.xlsx",
+    "PMC7228083-pone.0233186.s002.xlsx",
+    "PMC7228083-pone.0233186.s003.xlsx",
+    "PMC7241706-pone.0233495.s002.xlsx",
+    "PMC7241706-pone.0233495.s003.xlsx",
+    "PMC7241706-pone.0233495.s004.xlsx",
+    "PMC7241706-pone.0233495.s005.xlsx",
+    "PMC7723248-pone.0243505.s001.xlsx",
+    "PMC7723248-pone.0243505.s002.xlsx",
+    "PMC7861411-pone.0246301.s001.xls",
+    "PMC7861411-pone.0246301.s002.xls",
+    "PMC7861411-pone.0246301.s003.xlsx",
+    "PMC7861411-pone.0246301.s004.xlsx",
+    "PMC8562854-pmed.1003819.s002.xls",
+    "PMC8947416-pone.0265778.s001.xlsx",
+    "PMC8956177-pone.0265637.s003.xlsx",
+    "PMC9246156-pone.0270510.s006.xlsx",
+    "PMC9348717-pone.0271982.s006.xlsx",
+    "PMC9355228-pone.0272650.s001.csv",
+    "PMC9355228-pone.0272650.s002.xlsx",
+    "PMC9821781-pone.0279654.s007.xlsx",
+    "PMC9990939-pone.0279172.s002.sav",
+    "PMC9990939-pone.0279172.s003.xlsx",
+    "PMC9990939-pone.0279172.s004.sav",
+    "PMC9990939-pone.0279172.s005.xlsx"
+  ]
+}

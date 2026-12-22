@@ -22,7 +22,7 @@ def test_release_boundary_and_access():
     assert {37, 570, 6476, 6692} <= stages[4]
     assert all(not lookup("access")[k]["allow"] for k in (37, 570, 6476, 6692))
     assert {r["metric"] for r in read_json(RESULTS / "availability.json")} == stages[7]
-    assert len(read_json(EVIDENCE / "files.json")) == 276
+    assert len(read_json(EVIDENCE / "files.json")) == 292
     r = read_json(RESULTS / "phases.json")
     for stage in ("r8", "r9", "r10"):
         assert counts(r["rows"], lambda d, k=stage: d[k]) == r["summary"][stage]

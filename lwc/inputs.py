@@ -36,10 +36,12 @@ FIELDS = {
     "urine_albumin": ("Spot urine albumin", "mg/L", "UA"),
     "urine_creatinine": ("Spot urine creatinine", "mg/dL", "UC"),
     "albumin": ("Serum albumin", "g/dL", "Alb"),
+    "esr": ("Erythrocyte sedimentation rate", "mm/h", "ESR"),
     "glucose": ("Serum glucose", "mg/dL", "Glu"),
     "hcy": ("Total homocysteine", "µmol/L", "Hcy"),
     "fibrinogen": ("Plasma fibrinogen", "g/L", "Fib"),
     "crp": ("C-reactive protein", "mg/L", "CRP"),
+    "chair": ("Five fast chair rises", "s", "STS5"),
     "ac_initial": ("Presenting right-eye acuity", "logMAR", "VAi"),
     "hear500": ("Right ear, 500 Hz", "dB HL", "H500"),
     "hear1000": ("Right ear, 1000 Hz", "dB HL", "H1k"),
@@ -76,7 +78,9 @@ DIRECT = {
     106: "rdw",
     117: "cystatin",
     123: "albumin",
+    135: "esr",
     156: "hear1000",
+    911: "chair",
     958: "glucose",
     960: "hcy",
     999: "fibrinogen",
@@ -161,7 +165,6 @@ REPLACED = {
         "The atherogenic index is a log transform of the fasting triglyceride-to-HDL ratio with a unit conversion. Both rank exactly the same observations.",
     ),
     7086: (1226, "Non-HDL divided by HDL is total divided by HDL minus one."),
-    135: (None, "Only measured in the ancillary 1970s cohort, outside the joint study period."),
 }
 
 
@@ -180,7 +183,7 @@ def panel_ids(tests, sex):
     for k in available:
         if k in REPLACED:
             primary, _ = REPLACED[k]
-            if primary is not None and primary not in available:
+            if primary not in available:
                 raise ValueError(f"Review primary {primary} for {k} before excluding it")
         else:
             ingredients(k)

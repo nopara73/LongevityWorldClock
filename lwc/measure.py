@@ -11,9 +11,11 @@ import pandas as pd
 from scipy.special import expit
 
 from .catalogue import replay
+from .cohorts import independent_exams
 from .files import RESULTS, write_json
 from .inputs import FI_BOUNDS
 from .legacy import historical
+from .second import DIFFERENTIAL
 from .sleep import sleep
 from .source import CACHE, WAVES, harmonized_raw
 
@@ -71,7 +73,7 @@ UNITS = {
     131: "pg/mL",
     132: "nmol/L",
     133: "mmol/L",
-    135: "NHANES I scale",
+    135: "mm/h",
     136: "mIU/L",
     137: "ng/dL",
     138: "ng/dL",
@@ -156,7 +158,7 @@ def common(d, put, get, ht, wt, fvc1, fvc, fev6, fast_hours, tg, glucose, insuli
     height_m = ht / 100
     waist, hip = get(20), get(21)
     male = d.sex.eq(1)
-    bmi = wt / height_m**2
+    bmi = d["body_index"] if "body_index" in d else wt / height_m**2
     put(19, wt)
     put(27, bmi)
     put(31, waist / ht)
@@ -181,6 +183,10 @@ def common(d, put, get, ht, wt, fvc1, fvc, fev6, fast_hours, tg, glucose, insuli
     put(953, glucose)
     put(961, insulin)
     fasting = fast_hours.between(8.5, 24, inclusive="left")
+    if "fast_tg" in d and "fast_hours" not in d:
+        # CRELES sampled after a 14-hour fast by protocol. No per-person
+        # fasting duration is recorded, and these are serum specimens.
+        fasting = fasting | d.fast_tg.notna()
     glucose, insulin, tg = [x.where(fasting) for x in (glucose, insulin, tg)]
     put(85, glucose)
     put(951, insulin)
@@ -566,8 +572,20 @@ def design_weight(d, wave, k):
             return d.WTPFEX1
         if k in (125, 1235, 960):
             return d.WTPFEX2
+    if wave == "II-1976":
+        if k in FAST | TRIG:
+            return d.fast_weight
+        if k == 126:
+            return d.ferritin_weight
+        if k in DIFFERENTIAL:
+            return d.special_weight
+        return d.weight
     if wave == "I-1971":
-        return d.SWDP4 if k in (558, 718) else d.SWSP2
+        if k in (7, 8, 109, 110, 111, 112, 115, 529, 558, 718, 850, 864):
+            return d.SWDP4
+        if k in (10, 123, 124, 127, 128, 129, 133, 135):
+            return d.SWSP2
+        return d.weight
     if wave not in "ABCDEFGHIJ" or len(wave) != 1:
         return d.weight
     period = "4YR" if wave in "AB" else "2YR"
@@ -617,29 +635,53 @@ def measure(d, eligible, *, ages=(20, 79)):
     def get(k):
         return data.get(k, empty)
 
-    if wave == "I-1971":
-        put(10, d.temp)
-        put(133, d.magnesium)
-        put(135, d.esr)
-        put(558, d.rate)
-        put(718, 60000 / d.rate)
-    elif wave == "II-1976":
-        ecg(
-            put,
-            d.ECPRATE.where(d.ECPRATE.between(20, 250)),
-            d.ECPQRS.where(d.ECPQRS.between(20, 300)),
-            d.ECPQT.where(d.ECPQT.between(100, 790)),
-        )
-    elif wave == "III":
+    if wave == "III":
         legacy_iii(d, put, get)
-    else:
+    elif wave in WAVES:
         continuous(d, put, get)
+    else:
+        if wave == "II-1976":
+            ecg(
+                put,
+                d.ECPRATE.where(d.ECPRATE.between(20, 250)),
+                d.ECPQRS.where(d.ECPQRS.between(20, 300)),
+                d.ECPQT.where(d.ECPQT.between(100, 790)),
+            )
+        # All other cohort readers expose observed fields in the same units.
+        # Common expressions use measurements from this person and exam only.
+        for key in d:
+            if key.startswith("v") and key[1:].isdigit():
+                put(int(key[1:]), d[key])
+        common(
+            d,
+            put,
+            get,
+            d.get("cm", empty),
+            d.get("kg", empty),
+            empty,
+            empty,
+            empty,
+            # CRELES fasted by protocol (14h). No other adapter infers hours
+            # from a high or low laboratory result.
+            d.get("fast_hours", empty),
+            d.get("fast_tg", empty),
+            d.get("plasma", empty),
+            empty,
+            empty,
+        )
     finite = {k: x for k, x in data.items() if k in eligible and x.notna().any()}
     wts = {k: design_weight(d, wave, k) for k in finite}
     wt = pd.DataFrame(wts, index=d.index)
     x = pd.DataFrame(finite, index=d.index).where(wt.gt(0))
     w = wt.where(x.notna())
     frame = d[DESIGN].copy()
+    if "hdl_stratum" in d:
+        frame["hdl_stratum"] = d.hdl_stratum
+    if "crp_zero" in d:
+        frame["crp_zero"] = d.crp_zero.astype(float)
+    if "cm" in d:
+        frame["measured_height_cm"] = d.cm
+    frame["can15"] = d.get("can15", wave in {"I-1971", "III", "A", "B", "C"})
     # Use age in completed years at the baseline exam when CDC publishes it.
     # RIDAGEYR alone is the public adult age field in 2011 and later.
     frame["interview_age"] = d.age
@@ -693,6 +735,7 @@ def prepare(refresh=True):
         frames.append(measure(harmonized_raw(wave, refresh), stages[-1]))
         print("Measured", wave, len(frames[-1][1].columns), flush=True)
     frames.extend(measure(d, stages[-1]) for d in historical())
+    frames.extend(measure(d, stages[-1]) for d in independent_exams())
     for i, name in enumerate(("people", "values", "weights")):
         out = pd.concat([t[i] for t in frames], axis=0)
         if i:

@@ -1,4 +1,4 @@
-"""Paired internal comparison against the archived, pre-access model.
+"""Paired internal comparison against the archived, single-program model.
 
 Run after reproducing both versions. The prior directory supplies its own
 intermediate observations. No individual records or scores are written.
@@ -18,8 +18,8 @@ from .shapes import Training
 from .splits import partition, sample
 from .train import pick, serialize
 
-PRIOR = "v2026-12-21.11"
-LOCK = "24923255790707637bd160eb815ad5f4744fbd00fa9eb3addd76dd88a8424201"
+PRIOR = "v2026-12-21.12"
+LOCK = "a4d65cd6b5191be9bf48ff1653e4794f3719fef9b1e8c6f075d4bf3b38007d61"
 
 
 def previous(folder, side, train, values):
@@ -45,7 +45,7 @@ def previous(folder, side, train, values):
     return shape, ids, beta
 
 
-def check(f, universe, rows, old, side, split):
+def check(f, universe, rows, old, side, split, prior_universe):
     joined = pd.concat(rows.values(), axis=1, join="inner")
     g = f.loc[joined.index]
     if not g.index.is_unique or not np.isfinite(joined).all().all():
@@ -65,7 +65,8 @@ def check(f, universe, rows, old, side, split):
     for label, folder in (("current", RESULTS), ("prior", old)):
         orig = read_json(folder / f"audit-{side}.json")[split]["all"]
         row = rows[label]
-        own = compare(f.loc[row.index], universe, {label: row[label].to_numpy()})
+        population = prior_universe if label == "prior" else universe
+        own = compare(population.loc[row.index], population, {label: row[label].to_numpy()})
         if (
             own["pairs"] != orig["pairs"]
             or abs(own["estimates"][label]["c"] - orig["estimates"]["small"]["c"]) > 1.0e-9
@@ -82,22 +83,36 @@ def run(root):
         raise ValueError(f"Provide the reproduced {PRIOR} study directory")
     folder = root / "data" / "intermediate"
     f, x, _ = sample("coverage", joint=True)
-    ref = pd.read_parquet(folder / "people.parquet").loc[f.index]
-    pd.testing.assert_frame_equal(f, ref, check_exact=True)
-    v = pd.read_parquet(folder / "values.parquet").loc[f.index]
+    ref = pd.read_parquet(folder / "people.parquet")
+    # Replay the historical restriction ONLY for the archived score. Never
+    # condition the new analysis on coverage in the archived data.
+    ref = ref.loc[ref.wave.isin(["III", *"ABCDEFGHIJ"]) & ref.dead.notna() & ref.months.notna()]
+    cols = ["wave", "age", "sex", "stratum", "psu", "weight", "months", "dead"]
+    pd.testing.assert_frame_equal(
+        f.loc[ref.index, cols], ref[cols], check_exact=True, check_dtype=False
+    )
+    prior_arms = partition(ref)
+    if not prior_arms.equals(partition(f).loc[ref.index]):
+        raise ValueError("Reassigned historical participants")
+    v = pd.read_parquet(folder / "values.parquet").loc[ref.index]
     v.columns = v.columns.astype(int)
     out = dict(prior=PRIOR, prior_lock=LOCK, current_lock=sha256(RESULTS / "lock.json"))
     arms = partition(f)
     for sex, side in enumerate(("men", "women"), 1):
         fitted = Model.frozen(sex, "primary")
-        a = previous(old, side, f[(f.sex == sex) & (arms == "development")], v)
+        a = previous(old, side, ref[(ref.sex == sex) & (prior_arms == "development")], v)
         b = (fitted.shape, fitted.panels["small"]["ids"], fitted.panels["small"]["beta"])
         out[side] = {}
         for split in ("audit", "later"):
             block = f[(f.sex == sex) & (arms == split)]
             rows = {}
             for label, values, (shape, ids, beta) in [("prior", v, a), ("current", x, b)]:
-                x0 = values.loc[block.index, shape.keys].dropna(how="all")
+                idx = (
+                    block.index
+                    if label == "current"
+                    else ref.index[(ref.sex == sex) & (prior_arms == split)]
+                )
+                x0 = values.loc[idx, shape.keys].dropna(how="all")
                 t = shape.transform(x0)
                 cols = shape.indices([shape.keys.index(k) for k in ids])
                 rows[label] = pd.DataFrame(
@@ -107,7 +122,7 @@ def run(root):
                     },
                     index=x0.index,
                 )
-            out[side][split] = check(block, f, rows, old, side, split)
+            out[side][split] = check(block, f, rows, old, side, split, ref)
             print(side, split, out[side][split]["all"]["deltas"])
     return out
 

@@ -256,7 +256,7 @@
 {"metric":845,"measure":"Second serum C-peptide","historical":false,"search":"NHANES III","source":"https://wwwn.cdc.gov/nchs/nhanes/nhanes3/datafiles.aspx","detail":"Second serum C-peptide"}
 {"metric":920,"measure":"Joint range of motion","historical":false,"search":"Maastricht · gait","source":"https://osf.io/t72cw/","detail":"Left active hip flexion measured in the physical examination."}
 {"metric":964,"measure":"Second serum insulin","historical":false,"search":"NHANES III","source":"https://wwwn.cdc.gov/nchs/nhanes/nhanes3/datafiles.aspx","detail":"Second insulin"}
-{"metric":1097,"measure":"Dehydroepiandrosterone sulfate","historical":false,"search":"NHANES","source":"https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2021/DataFiles/TST_L.htm","detail":"LBXDHE · DHEAS (µg/dL)"}
+{"metric":1097,"measure":"Dehydroepiandrosterone sulfate","historical":false,"search":"NHANES","source":"https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2021/DataFiles/TST_L.htm","detail":"NHANES 2021–23 provides LBXDHE for age. CRELES measures serum DHEAS and supplies mortality at older ages."}
 {"metric":1103,"measure":"Serum transferrin receptor","historical":true,"search":"NHANES","source":"https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/TFR_J.htm","detail":"Soluble transferrin receptor, both sexes, sampled at exam."}
 {"metric":1282,"measure":"Stool microbial richness","historical":false,"search":"American Gut","source":"https://zenodo.org/records/6652711","detail":"Observed genera"}
 {"metric":1427,"measure":"Red-cell omega-3 index","historical":false,"search":"NHANES","source":"https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2021/DataFiles/FAR_L.htm","detail":"Erythrocyte EPA + DHA as % of assayed fatty acids"}
@@ -293,7 +293,7 @@
 {"metric":88,"measure":"Mean continuous-monitor glucose","historical":false,"search":"CGMacros","source":"https://physionet.org/content/cgmacros/1.0.0/","detail":"No qualifying file"}
 {"metric":89,"measure":"CGM time in range (70–180 mg/dL)","historical":false,"search":"CGMacros","source":"https://physionet.org/content/cgmacros/1.0.0/","detail":"No qualifying file"}
 {"metric":92,"measure":"CGM glucose coefficient of variation","historical":false,"search":"CGMacros","source":"https://physionet.org/content/cgmacros/1.0.0/","detail":"No qualifying file"}
-{"metric":135,"measure":"Erythrocyte sedimentation rate","historical":false,"search":"NHANES · labs","source":"https://wwwn.cdc.gov/nchs/nhanes/search/default.aspx","detail":"No qualifying file"}
+{"metric":135,"measure":"Erythrocyte sedimentation rate","historical":false,"search":"NHANES I and NHEFS","source":"https://wwwn.cdc.gov/Nchs/data/nhanes1/4800.pdf#page=45","detail":"Baseline tape 4800, positions 280–282. Recorded 1 to 72, 888 missing. Gillum (1993, PMID 8426384) reports the NHANES I scale in mm/h. Agreement across modern ESR methods has not been established."}
 {"metric":150,"measure":"Quantitative urinary luteinizing hormone (LH)","historical":false,"search":"Assay search","source":"https://wwwn.cdc.gov/nchs/nhanes/search/default.aspx","detail":"No qualifying file"}
 {"metric":154,"measure":"Intraocular pressure","historical":false,"search":"NHANES · eye exams","source":"https://wwwn.cdc.gov/nchs/nhanes/search/default.aspx","detail":"No qualifying file"}
 {"metric":155,"measure":"Visual field sensitivity","historical":false,"search":"NHANES · eye exams","source":"https://wwwn.cdc.gov/nchs/nhanes/search/default.aspx","detail":"No qualifying file"}
@@ -312,7 +312,7 @@
 {"metric":895,"measure":"Psychomotor vigilance lapses","historical":false,"search":"Cognitive data search","source":"https://neuropsych.io/research/","detail":"No qualifying file"}
 {"metric":896,"measure":"Stop-signal reaction time","historical":false,"search":"Cognitive data search","source":"https://neuropsych.io/research/","detail":"No qualifying file"}
 {"metric":906,"measure":"Verbal fluency","historical":false,"search":"AgeRisk · fluency","source":"https://osf.io/sh34n/","detail":"Animals named in German across the full 180 seconds."}
-{"metric":911,"measure":"Five-times sit-to-stand completion time (5×STS)","historical":false,"search":"Function tests","source":"https://pmc.ncbi.nlm.nih.gov/articles/PMC10736589/","detail":"No qualifying file"}
+{"metric":911,"measure":"Five-times sit-to-stand completion time (5×STS)","historical":false,"search":"CRELES and Chilean age bands","source":"https://doi.org/10.7910/DVN/7AUOAO","detail":"Five fast chair rises. Both Costa Rican cohorts have timed attempts and registry follow-up. Chile supplies sex-specific young reference medians."}
 {"metric":916,"measure":"Dual-task walking speed","historical":false,"search":"Function tests","source":"https://pmc.ncbi.nlm.nih.gov/articles/PMC10736589/","detail":"No qualifying file"}
 {"metric":924,"measure":"Lactate threshold","historical":false,"search":"Open treadmill tests","source":"https://registry.opendata.aws/treadmill-exercise-cardioresp/","detail":"Test or age mismatch"}
 {"metric":934,"measure":"Single-leg balance time","historical":false,"search":"US · fitness study","source":"https://pmc.ncbi.nlm.nih.gov/articles/PMC12263959/","detail":"One-leg stance up to 60 seconds. Hands on hips, eyes open."}
@@ -330,7 +330,7 @@
 {"metric":1096,"measure":"Cortisol","historical":false,"search":"Assay search","source":"https://wwwn.cdc.gov/nchs/nhanes/search/default.aspx","detail":"No qualifying file"}
 {"metric":1136,"measure":"Immunoglobulin A","historical":false,"search":"Immune and protein panels","detail":"See evidence note"}
 {"metric":1137,"measure":"Immunoglobulin G","historical":false,"search":"Immune and protein panels","detail":"See evidence note"}
-{"metric":1224,"measure":"Cholesterol, LDL, Measured","historical":false,"search":"ENSANUT · Mexico","source":"https://zenodo.org/records/14460947","detail":"Test or age mismatch"}
+{"metric":1224,"measure":"Cholesterol, LDL, Measured","historical":false,"search":"Nomura and Dutch Lifelines","source":"https://doi.org/10.1371/journal.pone.0292287","detail":"Automated LDL in Japan with observed survival days. The directly assayed LDL columns in the Lifelines tables give young reference medians."}
 {"metric":1231,"measure":"LDL particle number","historical":false,"search":"Lipoprotein panels","source":"https://pmc.ncbi.nlm.nih.gov/articles/PMC12648477/","detail":"No qualifying file"}
 {"metric":1232,"measure":"LDL particle size","historical":false,"search":"Lipoprotein panels","source":"https://pmc.ncbi.nlm.nih.gov/articles/PMC12648477/","detail":"No qualifying file"}
 {"metric":1248,"measure":"Bilirubin, Indirect","historical":false,"search":"NHANES · labs","source":"https://wwwn.cdc.gov/nchs/nhanes/search/default.aspx","detail":"Test or age mismatch"}

@@ -113,7 +113,7 @@ def test_no_privacy_bins_or_missing_exam_ages():
 
 
 @pytest.mark.parametrize(
-    "side,n,young,older", [("men", 32853, 2301, 999), ("women", 35519, 2289, 1058)]
+    "side,n,young,older", [("men", 32853, 2301, 999), ("women", 35551, 2295, 1058)]
 )
 def test_frozen_reference_and_audit(side, n, young, older):
     verify_reference()
@@ -129,21 +129,27 @@ def test_frozen_reference_and_audit(side, n, young, older):
     old = r["checks"]["older"]
     assert old["n"] == older
     assert old["q25"] < 80 < old["q75"]
-    assert old["complete"] == (375 if side == "men" else 158)
+    assert old["complete"] == (395 if side == "men" else 0)
     for label in ("audit", "later"):
         v = r["checks"][label]
-        published = read_json(RESULTS / f"audit-{side}.json")[label]["all"]
-        assert v["pairs"] == published["pairs"]
+        # The reference is US-only and begins in 1988. The joint survival models
+        # include additional countries and older US cohorts. Check the same pairs.
+        from lwc.source import WAVES
+
+        trace = read_json(RESULTS / "participation.json")[side]["sources"][label]
+        assert v["pairs"] == sum(t["pairs"] for w, t in trace.items() if w in WAVES)
+        expected = read_json(RESULTS / f"audit-{side}.json")[label]["period"]
+        assert v["pairs"] == sum(t["pairs"] for w, t in expected.items() if w in WAVES)
         assert v["estimates"]["years"]["c"] == pytest.approx(
-            published["estimates"]["small"]["c"], abs=1e-12
+            v["estimates"]["score"]["c"], abs=1e-12
         )
         assert v["deltas"]["years-score"]["diff"] == pytest.approx(0, abs=1e-12)
     for d in (old, r["checks"]["young"]):
         assert d["survival"]["deltas"]["years-score"]["diff"] == pytest.approx(0, abs=1e-12)
     assert s(-1) == 18
     expected = {
-        "men": [24.4349302, 62.2824136, 66.2671126, 71.504335, 79.1322745],
-        "women": [21.2193387, 71.8987907, 78.1189515, 86.495381, 98.8164271],
+        "men": [21.8653369, 74.3274512, 79.8712733, 87.3630607, 98.5625395],
+        "women": [18.2140542, 75.3069083, 82.6905659, 92.4400375, 106.9075087],
     }
     assert [s(x) for x in (-0.22, 0.85, 1.0, 1.2, 1.5)] == pytest.approx(expected[side], abs=1e-7)
     last = (s.first_tick + len(s.years) - 1) / s.ticks_per_score
@@ -161,50 +167,56 @@ def test_frozen_reference_and_audit(side, n, young, older):
         (
             "men",
             dict(
-                waist=88,
-                thigh=66,
                 albumin=4.9,
-                pef=730,
-                rdw=10.8,
-                urine_albumin=2,
-                urine_creatinine=160,
+                pef=740,
+                fev1=5.3,
+                rdw=11.9,
+                crp=0.1,
+                urine_albumin=3,
+                urine_creatinine=185,
             ),
             dict(
-                waist=78,
-                thigh=58,
-                albumin=4.7,
-                pef=625,
-                rdw=11.9,
+                albumin=4.5,
+                pef=700,
+                fev1=4.9,
+                rdw=12,
+                crp=0.2,
                 urine_albumin=4,
-                urine_creatinine=155,
+                urine_creatinine=165,
             ),
-            dict(rdw=17, pef=205, albumin=3.5, waist=105, urine_albumin=50),
+            dict(rdw=17, pef=205, fev1=1.4, albumin=3.5, urine_albumin=50, crp=12),
         ),
         (
             "women",
             dict(
-                waist=78,
-                thigh=58,
-                albumin=4.44,
-                pef=625,
-                rdw=11.9,
-                urine_albumin=4,
-                urine_creatinine=155,
-                fpg=83,
-                fef=4.6,
+                albumin=4.3,
+                pef=500,
+                fev1=3.9,
+                rdw=12,
+                crp=1.9,
+                urine_albumin=5,
+                urine_creatinine=140,
+                sbp=124,
+                glucose=82,
+                esr=12,
+                waist=75,
+                thigh=57,
             ),
             dict(
-                waist=76,
-                thigh=55,
-                albumin=4.44,
+                albumin=3.9,
                 pef=500,
-                rdw=12.3,
+                fev1=3.9,
+                rdw=12,
+                crp=1.9,
                 urine_albumin=5,
-                urine_creatinine=150,
-                fpg=83,
-                fef=4.6,
+                urine_creatinine=140,
+                sbp=124,
+                glucose=82,
+                esr=12,
+                waist=75,
+                thigh=57,
             ),
-            dict(rdw=17, pef=205, albumin=3.5, waist=105, urine_albumin=50),
+            dict(rdw=17, pef=205, fev1=1.4, albumin=3.5, urine_albumin=50, crp=12),
         ),
     ],
 )

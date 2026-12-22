@@ -136,8 +136,10 @@ def test_equations_name_measurements_without_decomposing_them(study):
         assert len(names) == len(form["terms"])
         assert all(len(name.split()) > 1 and "/" not in name for name in names)
         assert "Urine albumin-to-creatinine ratio" in names
-        assert "Waist-to-thigh ratio" in names
-        assert ("Mid-expiratory flow" in names) == (side == "women")
+        assert ("Waist-to-thigh ratio" in names) == (side == "women")
+        assert ("Erythrocyte sedimentation rate" in names) == (side == "women")
+        assert "Forced expiratory volume in one second" in names
+        assert "C-reactive protein" in names
         assert not any("gum" in name.lower() or "attachment" in name.lower() for name in names)
 
 
@@ -230,6 +232,12 @@ def test_live_and_versioned_calculator_links(artifacts, study):
         doc = pages[f"docs/{side}.md"]
         assert live in doc and metadata.download(INFO, metadata.TOOL) in doc
     html = (artifacts / metadata.TOOL).read_text(encoding="utf-8")
+    kit = html.split('<div class="need"', 1)[1].split('<p class="private">', 1)[0]
+    shared, extra = kit.split('<section class="women"')
+    assert set(re.findall(r'<use href="#icon-(.*?)"', shared)) == {"spirometer", "blood", "urine"}
+    assert set(re.findall(r'<use href="#icon-(.*?)"', extra)) == {"pressure", "tape"}
+    assert not {"sbp", "waist", "thigh"} & set(study["men"]["formula"]["fields"])
+    assert {"sbp", "waist", "thigh"} <= set(study["women"]["formula"]["fields"])
     assert metadata.download(INFO, metadata.PDF) in html
     assert f"{metadata.BASE}/releases/tag/{INFO['version']}" in html
     assert 'content="no-referrer"' in html and "form-action 'none'" in html
@@ -281,16 +289,18 @@ def test_public_html_against_python(artifacts, study):
         example = d["example"]
         profiles = [example, {}, *[{**example, k: 0} for k in example]]
         profiles += [
-            {**example, "waist": 1e6},
+            {**example, "pef": 1e6},
             {**example, "urine_albumin": 0.01, "urine_creatinine": 200},
             {**example, "urine_albumin": 3500, "urine_creatinine": 1},
         ]
-        profiles += [
-            {**example, "waist": 50, "thigh": 90},
-            {**example, "waist": 50, "thigh": 32},
-            {**example, "waist": 78, "thigh": 90},
-            {**example, "thigh": 1e-310},
-        ]
+        if "thigh" in example:
+            profiles += [
+                {**example, "waist": 50, "thigh": 90},
+                {**example, "waist": 35, "thigh": 90},
+                {**example, "waist": 35, "thigh": 22},
+                {**example, "waist": 78, "thigh": 90},
+                {**example, "thigh": 1e-310},
+            ]
         # Check each required measurement, including the denominator of a ratio.
         for missing in example:
             profiles.append({k: v for k, v in example.items() if k != missing})
@@ -486,7 +496,11 @@ def test_curve_comparison_in_all_outputs(artifacts, study):
     assert 'id="select"' in html and 'id="fullRange"' in html
     for side in SIDES:
         d = study[side]
-        assert f"Among {d['audit']['measured']['n']:,} {side}" in data[side]["note"]
+        if d["audit"]["measured"]["n"]:
+            assert f"Among {d['audit']['measured']['n']:,} {side}" in data[side]["note"]
+        else:
+            assert side == "women"
+            assert "No participant" in data[side]["note"] and "unknown" in data[side]["note"]
         for term, actual in zip(data[side]["terms"], d["formula"]["terms"], strict=True):
             assert all(term[k] == v for k, v in actual.items())
             checks = d["audit"]["extremes"][str(term["metric"])]
@@ -532,6 +546,21 @@ def test_paper_and_readme_share_abstract(artifacts, study):
     assert " ".join(italics).split() == " ".join(re.findall(r"\*([^*]+)\*", plain)).split()
 
 
+def test_training_weights_distinguish_new_us_and_international_data(artifacts, study):
+    mix = study.training_mix
+    pdf = section(PdfReader(artifacts / metadata.PDF), "source_map").extract_text()
+    for side in SIDES:
+        train = study.participation[side]["sources"]["development"]
+        assert sum(g[side]["n"] for g in mix.values()) == sum(row["n"] for row in train.values())
+        added = sum(row["share"] for k, row in train.items() if k not in ["III", *"ABCDEFGH"])
+        assert 1 - mix["US · previous samples"][side]["share"] == pytest.approx(added)
+        assert f"{added:.1%}" in pdf
+        for country in ("Costa Rica", "Japan"):
+            assert mix[country][side]["share"] == pytest.approx(
+                sum(row["share"] for row in train.values() if row["country"] == country)
+            )
+
+
 def test_inventory_and_holdout_tables_agree_with_freeze(artifacts, study):
     pdf = PdfReader(artifacts / metadata.PDF)
     filters = " ".join(section(pdf, "filters").extract_text().split())
@@ -544,8 +573,15 @@ def test_inventory_and_holdout_tables_agree_with_freeze(artifacts, study):
         assert f"{main['estimates']['small']['c']:.3f}" in results
         assert f"{main['retained']['fraction']:.1%}" in results
         assert f"{a['verified']['complete']:,} / {main['n']:,}" in direct
-        assert a["verified"]["complete"] == a["measured"]["n"] > 0
-        assert f"{a['measured']['estimates']['small']['c']:.3f}" in direct
+        assert a["verified"]["complete"] == a["measured"]["n"]
+        if side == "men":
+            assert a["measured"]["n"] == 2931
+            assert f"{a['measured']['estimates']['small']['c']:.3f}" in direct
+        else:
+            assert a["measured"]["n"] == 0 and "No woman had all twelve" in " ".join(direct.split())
+            partial = study.participation[side]["direct"]
+            assert partial["omitted"] == [135]
+            assert f"{partial['results']['estimates']['observed_sum']['c']:.3f}" in direct
 
 
 def test_intro_compares_designs_not_cross_cohort_performance(artifacts, study):
@@ -568,7 +604,21 @@ def test_intro_compares_designs_not_cross_cohort_performance(artifacts, study):
     assert order[:3] == ["front", "clock_comparison", "design"]
     assert "FIGURE 1" not in opening
     assert f"{study.screen['inventory_rows']:,}" in section(pdf, "discovery").extract_text()
-    assert f"{study.screen['raw']:,} candidates" in rows
+    assert "≈1.2 billion readings*" in rows
+    assert "variant IDs and CpG sites in two catalogues" in rows
+    assert f"{study.survey_count} · Three countries" in rows
+    assert "CRELES" in section(pdf, "source_map").extract_text()
+    assert "ESR" in section(pdf, "country_results").extract_text()
+    for side in SIDES:
+        delta = study.participation[side]["refit_us"]["tests"]["pooled"]["deltas"]["all-us"]
+        assert " ".join(interval(delta, "diff", 4).split()) in " ".join(
+            section(pdf, "country_results").extract_text().split()
+        )
+    refs = " ".join(section(pdf, "references").extract_text().split())
+    assert f"{study.source_count:,} input files" in refs
+    assert f"{study.screen['raw']:,} individual candidates" in " ".join(
+        section(pdf, "discovery").extract_text().split()
+    )
 
 
 def test_multiple_credit_pages(tmp_path, study):

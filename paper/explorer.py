@@ -15,13 +15,18 @@ OPERATIONS = {83: "ratio", 118: "acr", 7048: "ratio"}
 GROUPS = {
     "Examination": "sbp waist thigh",
     "Spirometry": "fev1 fvc pef fef",
-    "Blood": "fpg a1c rdw albumin cystatin crp",
+    "Blood": "fpg glucose a1c rdw albumin cystatin crp esr",
     "Spot urine": "urine_albumin urine_creatinine",
 }
 
 
 # Render help from the actual inputs, never from assumptions about a sex-specific panel.
 TIPS = {
+    "sbp": "Use the average of two or more seated systolic readings from one visit.",
+    "fev1": "Use the volume exhaled in the first second, in litres, before bronchodilator.",
+    "crp": "Choose the unit on your CRP report. The calculator converts mg/dL to mg/L.",
+    "esr": "Use the one-hour sedimentation rate in mm/h. The clock uses historical measurements. Modern assays may differ.",
+    "glucose": "Use the serum glucose result from a chemistry panel. No fasting requirement.",
     "waist": "Measure level with the top of the right hip bone after a normal breath out.",
     "thigh": "Measure the right thigh halfway from the groin crease to just above the kneecap, with most weight on the left leg.",
     "pef": "Use the baseline peak flow before bronchodilator. Check L/min versus L/s.",
@@ -90,9 +95,42 @@ def payload(study):
     return result
 
 
+def supplies(models):
+    """Show equipment shared by the two panels separately from any extras."""
+    by_kit = {
+        "spirometer": ("Spirometry", GROUPS["Spirometry"]),
+        "blood": ("Blood tests", GROUPS["Blood"]),
+        "urine": ("Urine tests", GROUPS["Spot urine"]),
+        "pressure": ("Blood pressure", "sbp"),
+        "tape": ("Tape measure", "waist thigh"),
+    }
+    owners = {"both": [], "men": [], "women": []}
+    for icon, (title, inputs) in by_kit.items():
+        using = [side for side in SIDES if set(inputs.split()).intersection(models[side]["fields"])]
+        if not using:
+            continue
+        key = "both" if len(using) == 2 else using[0]
+        owners[key].append(
+            f'<li><svg aria-hidden="true"><use href="#icon-{icon}"/></svg><span>{title}</span></li>'
+        )
+    for model in models.values():
+        if set(model["fields"]) - {k for _, group in by_kit.values() for k in group.split()}:
+            raise ValueError("Missing equipment on the calculator welcome screen")
+    groups = []
+    for key, items in owners.items():
+        if items:
+            heading = "For everyone" if key == "both" else f"{key.title()} also need"
+            groups.append(
+                f'<section class="{key}" style="--items:{len(items)}"><h2>{heading}</h2>'
+                f"<ul>{''.join(items)}</ul></section>"
+            )
+    return "".join(groups)
+
+
 def render(out, info, study):
     validate(info)
-    data = json.dumps(payload(study), ensure_ascii=False, allow_nan=False, separators=(",", ":"))
+    models = payload(study)
+    data = json.dumps(models, ensure_ascii=False, allow_nan=False, separators=(",", ":"))
     data = data.replace("<", r"\u003c").replace(">", r"\u003e").replace("&", r"\u0026")
     body = (DIR / "explorer.html").read_text(encoding="utf-8")
     for token, replacement in {
@@ -103,6 +141,7 @@ def render(out, info, study):
         "@@BASE@@": BASE,
         "@@KERNEL@@": (DIR / "compute.js").read_text(encoding="utf-8"),
         "@@PAYLOAD@@": data,
+        "@@SUPPLIES@@": supplies(models),
     }.items():
         if token not in body:
             raise ValueError(f"Missing placeholder {token}")

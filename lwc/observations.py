@@ -6,7 +6,7 @@ import pandas as pd
 from .inputs import DIRECT, bill, compute
 from .measure import III_MISSING
 from .score import evaluate
-from .source import harmonized_raw
+from .source import WAVES, harmonized_raw
 
 
 def readings(frame, x):
@@ -28,6 +28,12 @@ def readings(frame, x):
         fields[name] = x[k]
     raw = []
     for wave, f in frame.groupby("wave"):
+        if wave not in WAVES:
+            extra = pd.DataFrame(index=f.index)
+            if "measured_height_cm" in f:
+                extra["height"] = f.measured_height_cm
+            raw.append(extra)
+            continue
         d = harmonized_raw(wave)
         d.index = wave + "-" + d.index.astype(int).astype(str)
         d = d.loc[f.index]

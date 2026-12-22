@@ -1,22 +1,22 @@
 {
   "summary": {
     "r8": {
-      "men": 158,
-      "women": 157,
-      "either": 158,
-      "both": 157
+      "men": 161,
+      "women": 160,
+      "either": 161,
+      "both": 160
     },
     "r9": {
-      "men": 100,
-      "women": 103,
-      "either": 123,
-      "both": 80
+      "men": 101,
+      "women": 109,
+      "either": 125,
+      "both": 85
     },
     "r10": {
       "men": 52,
-      "women": 56,
-      "either": 61,
-      "both": 47
+      "women": 61,
+      "either": 63,
+      "both": 50
     }
   },
   "rows": [
@@ -34,7 +34,7 @@
         20,
         24
       ],
-      "level": 116.94764082,
+      "level": 119.00316075,
       "fit_age": 20,
       "first_age": 20,
       "last_age": null,
@@ -62,12 +62,12 @@
       "reason": "Incompatible direction",
       "sign": -1,
       "bracket": [
-        25,
-        29
+        20,
+        24
       ],
-      "level": 70.73434663,
-      "fit_age": 27,
-      "first_age": 25,
+      "level": 71.80174226,
+      "fit_age": 20,
+      "first_age": 20,
       "last_age": null,
       "external": false,
       "favorable": "lower"
@@ -107,7 +107,7 @@
         25,
         29
       ],
-      "level": 12.47006399,
+      "level": 12.45479792,
       "fit_age": 25,
       "first_age": 25,
       "last_age": null,
@@ -138,7 +138,7 @@
         20,
         24
       ],
-      "level": 84.18975484,
+      "level": 82.47449816,
       "fit_age": 20,
       "first_age": 20,
       "last_age": null,
@@ -186,12 +186,12 @@
       "reason": "Uncertain direction",
       "sign": -1,
       "bracket": [
-        35,
-        39
+        30,
+        34
       ],
-      "level": 54.08554381,
-      "fit_age": 35,
-      "first_age": 35,
+      "level": 53.62771229,
+      "fit_age": 34,
+      "first_age": 30,
       "last_age": null,
       "external": false,
       "favorable": "unclear"
@@ -210,8 +210,8 @@
         40,
         44
       ],
-      "level": 39.78357839,
-      "fit_age": 43,
+      "level": 39.12927576,
+      "fit_age": 42,
       "first_age": 40,
       "last_age": null,
       "external": false,
@@ -231,7 +231,7 @@
         20,
         24
       ],
-      "level": 0.47809563,
+      "level": 0.47061123,
       "fit_age": 20,
       "first_age": 20,
       "last_age": null,
@@ -252,7 +252,7 @@
         20,
         24
       ],
-      "level": 0.86433063,
+      "level": 0.8499952,
       "fit_age": 20,
       "first_age": 20,
       "last_age": null,
@@ -273,7 +273,7 @@
         30,
         34
       ],
-      "level": 51.36885166,
+      "level": 49.49197183,
       "fit_age": 34,
       "first_age": 30,
       "last_age": null,
@@ -304,7 +304,7 @@
         20,
         24
       ],
-      "level": 391.16383599,
+      "level": 390.78358102,
       "fit_age": 20,
       "first_age": 20,
       "last_age": null,
@@ -325,7 +325,7 @@
         20,
         24
       ],
-      "level": 15.07089939,
+      "level": 15.0729139,
       "fit_age": 20,
       "first_age": 20,
       "last_age": null,
@@ -346,7 +346,7 @@
         20,
         24
       ],
-      "level": 28.41234538,
+      "level": 28.43288279,
       "fit_age": 20,
       "first_age": 20,
       "last_age": null,
@@ -367,7 +367,7 @@
         20,
         24
       ],
-      "level": 4.39855001,
+      "level": 4.39351247,
       "fit_age": 20,
       "first_age": 20,
       "last_age": null,
@@ -388,8 +388,8 @@
         25,
         29
       ],
-      "level": 5.2751896,
-      "fit_age": 27,
+      "level": 5.28878713,
+      "fit_age": 26,
       "first_age": 25,
       "last_age": null,
       "external": false,
@@ -409,7 +409,7 @@
         20,
         24
       ],
-      "level": 0.84491678,
+      "level": 0.84372419,
       "fit_age": 20,
       "first_age": 20,
       "last_age": null,
@@ -430,7 +430,7 @@
         30,
         34
       ],
-      "level": 622.27095267,
+      "level": 608.13616893,
       "fit_age": 32,
       "first_age": 30,
       "last_age": null,
@@ -451,7 +451,7 @@
         20,
         24
       ],
-      "level": 94.40895029,
+      "level": 93.25969422,
       "fit_age": 20,
       "first_age": 20,
       "last_age": null,
@@ -472,7 +472,7 @@
         20,
         24
       ],
-      "level": 5.10751432,
+      "level": 5.08629634,
       "fit_age": 20,
       "first_age": 20,
       "last_age": null,
@@ -553,7 +553,7 @@
         20,
         24
       ],
-      "level": 15.5778117,
+      "level": 15.60915393,
       "fit_age": 20,
       "first_age": 20,
       "last_age": null,
@@ -574,7 +574,7 @@
         20,
         24
       ],
-      "level": 45.75001557,
+      "level": 45.72641098,
       "fit_age": 20,
       "first_age": 20,
       "last_age": null,
@@ -595,7 +595,7 @@
         20,
         24
       ],
-      "level": 5.14679501,
+      "level": 5.139397,
       "fit_age": 20,
       "first_age": 20,
       "last_age": null,
@@ -616,8 +616,8 @@
         25,
         29
       ],
-      "level": 89.09733178,
-      "fit_age": 26,
+      "level": 89.03869704,
+      "fit_age": 25,
       "first_age": 25,
       "last_age": null,
       "external": false,
@@ -637,7 +637,7 @@
         20,
         24
       ],
-      "level": 30.49662429,
+      "level": 30.42016846,
       "fit_age": 20,
       "first_age": 20,
       "last_age": null,
@@ -658,8 +658,8 @@
         30,
         34
       ],
-      "level": 34.25659779,
-      "fit_age": 34,
+      "level": 34.23001499,
+      "fit_age": 33,
       "first_age": 30,
       "last_age": null,
       "external": false,
@@ -679,7 +679,7 @@
         20,
         24
       ],
-      "level": 12.41061261,
+      "level": 12.38805532,
       "fit_age": 20,
       "first_age": 20,
       "last_age": null,
@@ -700,7 +700,7 @@
         20,
         24
       ],
-      "level": 246.99697015,
+      "level": 249.54550343,
       "fit_age": 20,
       "first_age": 20,
       "last_age": null,
@@ -731,7 +731,7 @@
         25,
         29
       ],
-      "level": 0.95386123,
+      "level": 0.97068696,
       "fit_age": 28,
       "first_age": 25,
       "last_age": null,
@@ -752,7 +752,7 @@
         20,
         24
       ],
-      "level": 11.53912618,
+      "level": 12.06878965,
       "fit_age": 20,
       "first_age": 20,
       "last_age": null,
@@ -783,7 +783,7 @@
         20,
         24
       ],
-      "level": 3.95503472,
+      "level": 3.98614828,
       "fit_age": 20,
       "first_age": 20,
       "last_age": null,
@@ -824,7 +824,7 @@
         20,
         24
       ],
-      "level": 9.68527213,
+      "level": 9.68511667,
       "fit_age": 20,
       "first_age": 20,
       "last_age": null,
@@ -845,8 +845,8 @@
         30,
         34
       ],
-      "level": 0.70891248,
-      "fit_age": 31,
+      "level": 0.71733176,
+      "fit_age": 32,
       "first_age": 30,
       "last_age": null,
       "external": false,
@@ -866,8 +866,8 @@
         25,
         29
       ],
-      "level": 4.49923772,
-      "fit_age": 25,
+      "level": 4.43759916,
+      "fit_age": 27,
       "first_age": 25,
       "last_age": null,
       "external": false,
@@ -927,7 +927,7 @@
         20,
         24
       ],
-      "level": 4.61701766,
+      "level": 4.68623216,
       "fit_age": 20,
       "first_age": 20,
       "last_age": null,
@@ -948,7 +948,7 @@
         20,
         24
       ],
-      "level": 7.42604376,
+      "level": 7.4435839,
       "fit_age": 20,
       "first_age": 20,
       "last_age": null,
@@ -971,20 +971,9 @@
       "name": "Ferritin",
       "unit": "ng/mL",
       "r8": true,
-      "r9": true,
+      "r9": false,
       "r10": false,
-      "reason": "Uncertain direction",
-      "sign": 1,
-      "bracket": [
-        20,
-        24
-      ],
-      "level": 91.35296707,
-      "fit_age": 20,
-      "first_age": 20,
-      "last_age": 61,
-      "external": false,
-      "favorable": "unclear"
+      "reason": "Unresolved reversal"
     },
     {
       "metric": 127,
@@ -1000,7 +989,7 @@
         20,
         24
       ],
-      "level": 98.27617737,
+      "level": 103.22692237,
       "fit_age": 20,
       "first_age": 20,
       "last_age": null,
@@ -1021,7 +1010,7 @@
         20,
         24
       ],
-      "level": 356.33777288,
+      "level": 362.03136851,
       "fit_age": 20,
       "first_age": 20,
       "last_age": null,
@@ -1052,7 +1041,7 @@
         20,
         24
       ],
-      "level": 60.10778326,
+      "level": 64.03310962,
       "fit_age": 20,
       "first_age": 20,
       "last_age": null,
@@ -1073,7 +1062,7 @@
         20,
         24
       ],
-      "level": 494.82615616,
+      "level": 498.55314666,
       "fit_age": 20,
       "first_age": 20,
       "last_age": null,
@@ -1094,7 +1083,7 @@
         20,
         24
       ],
-      "level": 23.64738308,
+      "level": 19.02541904,
       "fit_age": 20,
       "first_age": 20,
       "last_age": null,
@@ -1115,7 +1104,7 @@
       "metric": 135,
       "sex": 1,
       "name": "Erythrocyte sedimentation rate",
-      "unit": "NHANES I scale",
+      "unit": "mm/h",
       "r8": true,
       "r9": true,
       "r10": true,
@@ -1146,7 +1135,7 @@
         30,
         34
       ],
-      "level": 1.3202145,
+      "level": 1.3204652,
       "fit_age": 32,
       "first_age": 30,
       "last_age": null,
@@ -1177,7 +1166,7 @@
         20,
         24
       ],
-      "level": 491.81094198,
+      "level": 491.8181939,
       "fit_age": 20,
       "first_age": 20,
       "last_age": null,
@@ -1239,7 +1228,7 @@
         20,
         24
       ],
-      "level": 4.7833501,
+      "level": 4.62014908,
       "fit_age": 24,
       "first_age": 20,
       "last_age": null,
@@ -1342,8 +1331,8 @@
         20,
         24
       ],
-      "level": 117.98901344,
-      "fit_age": 23,
+      "level": 119.27229657,
+      "fit_age": 20,
       "first_age": 20,
       "last_age": null,
       "external": false,
@@ -1360,12 +1349,12 @@
       "reason": "Pass",
       "sign": 1,
       "bracket": [
-        25,
-        29
+        20,
+        24
       ],
-      "level": 117.59924552,
-      "fit_age": 25,
-      "first_age": 25,
+      "level": 118.86188881,
+      "fit_age": 24,
+      "first_age": 20,
       "last_age": null,
       "external": false,
       "favorable": "lower"
@@ -1384,7 +1373,7 @@
         25,
         29
       ],
-      "level": 417.95451189,
+      "level": 417.92723824,
       "fit_age": 25,
       "first_age": 25,
       "last_age": null,
@@ -1435,7 +1424,7 @@
         25,
         29
       ],
-      "level": 394.32311034,
+      "level": 394.21342315,
       "fit_age": 25,
       "first_age": 25,
       "last_age": null,
@@ -1466,7 +1455,7 @@
         20,
         24
       ],
-      "level": 147.50443321,
+      "level": 147.57021072,
       "fit_age": 20,
       "first_age": 20,
       "last_age": null,
@@ -1484,12 +1473,12 @@
       "reason": "Uncertain direction",
       "sign": 1,
       "bracket": [
-        20,
-        24
+        25,
+        29
       ],
-      "level": 0.57764576,
-      "fit_age": 22,
-      "first_age": 20,
+      "level": 0.51050542,
+      "fit_age": 28,
+      "first_age": 25,
       "last_age": null,
       "external": false,
       "favorable": "unclear"
@@ -1518,7 +1507,7 @@
         20,
         24
       ],
-      "level": 3.87871816,
+      "level": 3.78932392,
       "fit_age": 20,
       "first_age": 20,
       "last_age": null,
@@ -1534,6 +1523,27 @@
       "r9": false,
       "r10": false,
       "reason": "Flat or at resolution floor"
+    },
+    {
+      "metric": 911,
+      "sex": 1,
+      "name": "Five-times sit-to-stand completion time (5×STS)",
+      "unit": "s",
+      "r8": true,
+      "r9": true,
+      "r10": true,
+      "reason": "Pass",
+      "sign": 1,
+      "bracket": [
+        30,
+        39
+      ],
+      "level": 6.5,
+      "fit_age": null,
+      "first_age": 30,
+      "last_age": null,
+      "external": true,
+      "favorable": "lower"
     },
     {
       "metric": 951,
@@ -1559,7 +1569,7 @@
         20,
         24
       ],
-      "level": 94.00034934,
+      "level": 92.36729712,
       "fit_age": 20,
       "first_age": 20,
       "last_age": null,
@@ -1580,7 +1590,7 @@
         20,
         24
       ],
-      "level": 87.11585217,
+      "level": 87.33932029,
       "fit_age": 20,
       "first_age": 20,
       "last_age": null,
@@ -1598,12 +1608,12 @@
       "reason": "Pass",
       "sign": 1,
       "bracket": [
-        20,
-        24
+        25,
+        29
       ],
-      "level": 7.9572073,
-      "fit_age": 20,
-      "first_age": 20,
+      "level": 8.10062009,
+      "fit_age": 25,
+      "first_age": 25,
       "last_age": null,
       "external": false,
       "favorable": "lower"
@@ -1632,7 +1642,7 @@
         20,
         24
       ],
-      "level": 121.94259252,
+      "level": 127.33246236,
       "fit_age": 20,
       "first_age": 20,
       "last_age": null,
@@ -1670,12 +1680,12 @@
       "reason": "Uncertain direction",
       "sign": -1,
       "bracket": [
-        25,
-        29
+        30,
+        34
       ],
-      "level": 2.12763735,
-      "fit_age": 28,
-      "first_age": 25,
+      "level": 2.1624502,
+      "fit_age": 30,
+      "first_age": 30,
       "last_age": null,
       "external": false,
       "favorable": "unclear"
@@ -1714,7 +1724,7 @@
         20,
         24
       ],
-      "level": 2.27256448,
+      "level": 2.31781038,
       "fit_age": 20,
       "first_age": 20,
       "last_age": null,
@@ -1756,7 +1766,7 @@
         30,
         34
       ],
-      "level": 30.90910228,
+      "level": 31.36232761,
       "fit_age": 31,
       "first_age": 30,
       "last_age": null,
@@ -1807,7 +1817,7 @@
         20,
         24
       ],
-      "level": 0.19958984,
+      "level": 0.20219952,
       "fit_age": 20,
       "first_age": 20,
       "last_age": null,
@@ -1823,6 +1833,27 @@
       "r9": false,
       "r10": false,
       "reason": "No development linkage"
+    },
+    {
+      "metric": 1097,
+      "sex": 1,
+      "name": "Dehydroepiandrosterone sulfate",
+      "unit": "µg/dL",
+      "r8": true,
+      "r9": true,
+      "r10": false,
+      "reason": "Uncertain direction",
+      "sign": -1,
+      "bracket": [
+        20,
+        24
+      ],
+      "level": 240.07321019,
+      "fit_age": 20,
+      "first_age": 20,
+      "last_age": null,
+      "external": false,
+      "favorable": "unclear"
     },
     {
       "metric": 1098,
@@ -1848,7 +1879,7 @@
         20,
         24
       ],
-      "level": 30.80663763,
+      "level": 30.80716618,
       "fit_age": 20,
       "first_age": 20,
       "last_age": null,
@@ -1910,7 +1941,7 @@
         20,
         24
       ],
-      "level": 123.07670921,
+      "level": 123.34035515,
       "fit_age": 20,
       "first_age": 20,
       "last_age": null,
@@ -1931,7 +1962,7 @@
         20,
         24
       ],
-      "level": 3.63707143,
+      "level": 3.61879701,
       "fit_age": 20,
       "first_age": 20,
       "last_age": null,
@@ -1952,7 +1983,7 @@
         20,
         24
       ],
-      "level": 1.26358783,
+      "level": 1.76140373,
       "fit_age": 20,
       "first_age": 20,
       "last_age": null,
@@ -1988,6 +2019,16 @@
       "r9": false,
       "r10": false,
       "reason": "Inconsistent or insufficient trend"
+    },
+    {
+      "metric": 1224,
+      "sex": 1,
+      "name": "Cholesterol, LDL, Measured",
+      "unit": "mg/dL",
+      "r8": true,
+      "r9": false,
+      "r10": false,
+      "reason": "Unresolved reversal"
     },
     {
       "metric": 1226,
@@ -2040,12 +2081,12 @@
       "reason": "Uncertain direction",
       "sign": 1,
       "bracket": [
-        35,
-        39
+        30,
+        34
       ],
-      "level": 6.47530939,
-      "fit_age": 35,
-      "first_age": 35,
+      "level": 6.25329161,
+      "fit_age": 34,
+      "first_age": 30,
       "last_age": null,
       "external": false,
       "favorable": "unclear"
@@ -2064,7 +2105,7 @@
         25,
         29
       ],
-      "level": 125.02920935,
+      "level": 125.47326606,
       "fit_age": 29,
       "first_age": 25,
       "last_age": null,
@@ -2085,7 +2126,7 @@
         20,
         24
       ],
-      "level": 4.59005991,
+      "level": 4.58823093,
       "fit_age": 20,
       "first_age": 20,
       "last_age": null,
@@ -2106,7 +2147,7 @@
         25,
         29
       ],
-      "level": -1.354e-05,
+      "level": -1.019e-05,
       "fit_age": 29,
       "first_age": 25,
       "last_age": null,
@@ -2147,7 +2188,7 @@
         20,
         24
       ],
-      "level": 68.6413401,
+      "level": 68.60125611,
       "fit_age": 20,
       "first_age": 20,
       "last_age": null,
@@ -2188,7 +2229,7 @@
         20,
         24
       ],
-      "level": 0.24238194,
+      "level": 0.23279462,
       "fit_age": 20,
       "first_age": 20,
       "last_age": null,
@@ -2201,20 +2242,9 @@
       "name": "Fixed 17-item FI-Lab",
       "unit": "fraction",
       "r8": true,
-      "r9": true,
-      "r10": true,
-      "reason": "Pass",
-      "sign": 1,
-      "bracket": [
-        25,
-        29
-      ],
-      "level": 0.12483309,
-      "fit_age": 29,
-      "first_age": 25,
-      "last_age": null,
-      "external": false,
-      "favorable": "lower"
+      "r9": false,
+      "r10": false,
+      "reason": "Flat or at resolution floor"
     },
     {
       "metric": 6623,
@@ -2230,7 +2260,7 @@
         20,
         24
       ],
-      "level": 5.68248862,
+      "level": 5.50896009,
       "fit_age": 20,
       "first_age": 20,
       "last_age": null,
@@ -2251,7 +2281,7 @@
         20,
         24
       ],
-      "level": 8.35715112,
+      "level": 8.30324609,
       "fit_age": 20,
       "first_age": 20,
       "last_age": null,
@@ -2272,7 +2302,7 @@
         40,
         44
       ],
-      "level": 29.70991149,
+      "level": 29.13428369,
       "fit_age": 40,
       "first_age": 40,
       "last_age": null,
@@ -2293,7 +2323,7 @@
         20,
         24
       ],
-      "level": 0.84889561,
+      "level": 0.84725284,
       "fit_age": 20,
       "first_age": 20,
       "last_age": null,
@@ -2314,7 +2344,7 @@
         20,
         24
       ],
-      "level": 22.19262093,
+      "level": 21.64024822,
       "fit_age": 20,
       "first_age": 20,
       "last_age": null,
@@ -2335,7 +2365,7 @@
         20,
         24
       ],
-      "level": 2.94584971,
+      "level": 2.80380791,
       "fit_age": 20,
       "first_age": 20,
       "last_age": null,
@@ -2356,7 +2386,7 @@
         20,
         24
       ],
-      "level": 0.07697151,
+      "level": 0.07670141,
       "fit_age": 20,
       "first_age": 20,
       "last_age": null,
@@ -2377,7 +2407,7 @@
         20,
         24
       ],
-      "level": 1.1977848,
+      "level": 1.18727801,
       "fit_age": 20,
       "first_age": 20,
       "last_age": null,
@@ -2398,7 +2428,7 @@
         20,
         24
       ],
-      "level": 0.98960244,
+      "level": 1.00667943,
       "fit_age": 20,
       "first_age": 20,
       "last_age": null,
@@ -2419,7 +2449,7 @@
         20,
         24
       ],
-      "level": 0.63781359,
+      "level": 0.64094875,
       "fit_age": 20,
       "first_age": 20,
       "last_age": null,
@@ -2450,7 +2480,7 @@
         20,
         24
       ],
-      "level": 34.96585947,
+      "level": 35.15324708,
       "fit_age": 20,
       "first_age": 20,
       "last_age": null,
@@ -2492,7 +2522,7 @@
         20,
         24
       ],
-      "level": 1.6317035,
+      "level": 1.62274104,
       "fit_age": 20,
       "first_age": 20,
       "last_age": null,
@@ -2513,7 +2543,7 @@
         20,
         24
       ],
-      "level": 9.83268485,
+      "level": 9.79619233,
       "fit_age": 20,
       "first_age": 20,
       "last_age": null,
@@ -2534,7 +2564,7 @@
         30,
         34
       ],
-      "level": 98.31846621,
+      "level": 98.31642072,
       "fit_age": 34,
       "first_age": 30,
       "last_age": null,
@@ -2555,8 +2585,8 @@
         35,
         39
       ],
-      "level": 0.90028306,
-      "fit_age": 38,
+      "level": 0.93376489,
+      "fit_age": 37,
       "first_age": 35,
       "last_age": null,
       "external": false,
@@ -2576,8 +2606,8 @@
         30,
         34
       ],
-      "level": 136.08285105,
-      "fit_age": 32,
+      "level": 134.29663157,
+      "fit_age": 33,
       "first_age": 30,
       "last_age": null,
       "external": false,
@@ -2597,7 +2627,7 @@
         20,
         24
       ],
-      "level": 14.80338367,
+      "level": 15.60915684,
       "fit_age": 20,
       "first_age": 20,
       "last_age": null,
@@ -2618,7 +2648,7 @@
         20,
         24
       ],
-      "level": 18.12146497,
+      "level": 16.67343389,
       "fit_age": 20,
       "first_age": 20,
       "last_age": null,
@@ -2659,7 +2689,7 @@
         20,
         24
       ],
-      "level": 33.90326846,
+      "level": 33.76420029,
       "fit_age": 20,
       "first_age": 20,
       "last_age": null,
@@ -2680,7 +2710,7 @@
         20,
         24
       ],
-      "level": 193.87274823,
+      "level": 192.43259843,
       "fit_age": 20,
       "first_age": 20,
       "last_age": null,
@@ -2701,7 +2731,7 @@
         20,
         24
       ],
-      "level": 696.8322316,
+      "level": 690.10649145,
       "fit_age": 20,
       "first_age": 20,
       "last_age": null,
@@ -2722,7 +2752,7 @@
         20,
         24
       ],
-      "level": 3.95615134,
+      "level": 3.88141975,
       "fit_age": 20,
       "first_age": 20,
       "last_age": null,
@@ -2766,9 +2796,20 @@
       "name": "Body adiposity index (BAI)",
       "unit": "% estimate",
       "r8": true,
-      "r9": false,
+      "r9": true,
       "r10": false,
-      "reason": "Unresolved reversal"
+      "reason": "Uncertain direction",
+      "sign": 1,
+      "bracket": [
+        20,
+        24
+      ],
+      "level": 22.50831921,
+      "fit_age": 20,
+      "first_age": 20,
+      "last_age": null,
+      "external": false,
+      "favorable": "unclear"
     },
     {
       "metric": 7,
@@ -2781,12 +2822,12 @@
       "reason": "Pass",
       "sign": 1,
       "bracket": [
-        25,
-        29
+        20,
+        24
       ],
-      "level": 108.10946623,
-      "fit_age": 26,
-      "first_age": 25,
+      "level": 109.00523112,
+      "fit_age": 24,
+      "first_age": 20,
       "last_age": null,
       "external": false,
       "favorable": "lower"
@@ -2815,7 +2856,7 @@
         20,
         24
       ],
-      "level": 78.54572726,
+      "level": 79.34541707,
       "fit_age": 20,
       "first_age": 20,
       "last_age": null,
@@ -2849,9 +2890,20 @@
       "name": "Active heart-rate recovery at ~50 s",
       "unit": "beats/min",
       "r8": true,
-      "r9": false,
-      "r10": false,
-      "reason": "Inconsistent or insufficient trend"
+      "r9": true,
+      "r10": true,
+      "reason": "Pass",
+      "sign": -1,
+      "bracket": [
+        20,
+        24
+      ],
+      "level": 9.54229429,
+      "fit_age": 20,
+      "first_age": 20,
+      "last_age": null,
+      "external": false,
+      "favorable": "higher"
     },
     {
       "metric": 19,
@@ -2877,7 +2929,7 @@
         20,
         24
       ],
-      "level": 81.97448416,
+      "level": 80.3784815,
       "fit_age": 20,
       "first_age": 20,
       "last_age": null,
@@ -2925,12 +2977,12 @@
       "reason": "Uncertain direction",
       "sign": -1,
       "bracket": [
-        40,
-        44
+        45,
+        49
       ],
-      "level": 52.96046438,
-      "fit_age": 43,
-      "first_age": 40,
+      "level": 52.36183593,
+      "fit_age": 45,
+      "first_age": 45,
       "last_age": null,
       "external": false,
       "favorable": "unclear"
@@ -2949,8 +3001,8 @@
         40,
         44
       ],
-      "level": 38.40512987,
-      "fit_age": 43,
+      "level": 37.61402608,
+      "fit_age": 42,
       "first_age": 40,
       "last_age": null,
       "external": false,
@@ -2970,7 +3022,7 @@
         20,
         24
       ],
-      "level": 0.50556408,
+      "level": 0.49830626,
       "fit_age": 20,
       "first_age": 20,
       "last_age": null,
@@ -2991,7 +3043,7 @@
         20,
         24
       ],
-      "level": 0.80752134,
+      "level": 0.81010394,
       "fit_age": 20,
       "first_age": 20,
       "last_age": null,
@@ -3012,7 +3064,7 @@
         30,
         34
       ],
-      "level": 32.18167223,
+      "level": 30.7284887,
       "fit_age": 32,
       "first_age": 30,
       "last_age": null,
@@ -3043,7 +3095,7 @@
         50,
         54
       ],
-      "level": 418.93808613,
+      "level": 418.85690337,
       "fit_age": 53,
       "first_age": 50,
       "last_age": null,
@@ -3074,7 +3126,7 @@
         40,
         44
       ],
-      "level": 29.68386211,
+      "level": 29.70394456,
       "fit_age": 43,
       "first_age": 40,
       "last_age": null,
@@ -3095,7 +3147,7 @@
         20,
         24
       ],
-      "level": 3.26014447,
+      "level": 3.24223852,
       "fit_age": 20,
       "first_age": 20,
       "last_age": null,
@@ -3116,7 +3168,7 @@
         25,
         29
       ],
-      "level": 3.82727421,
+      "level": 3.79487381,
       "fit_age": 29,
       "first_age": 25,
       "last_age": null,
@@ -3137,7 +3189,7 @@
         20,
         24
       ],
-      "level": 0.87139197,
+      "level": 0.8746258,
       "fit_age": 20,
       "first_age": 20,
       "last_age": null,
@@ -3155,12 +3207,12 @@
       "reason": "Pass",
       "sign": -1,
       "bracket": [
-        25,
-        29
+        20,
+        24
       ],
-      "level": 449.59929748,
-      "fit_age": 29,
-      "first_age": 25,
+      "level": 430.58958864,
+      "fit_age": 20,
+      "first_age": 20,
       "last_age": null,
       "external": false,
       "favorable": "higher"
@@ -3179,7 +3231,7 @@
         20,
         24
       ],
-      "level": 88.5807677,
+      "level": 87.25725824,
       "fit_age": 20,
       "first_age": 20,
       "last_age": null,
@@ -3200,7 +3252,7 @@
         20,
         24
       ],
-      "level": 5.05539556,
+      "level": 5.02349518,
       "fit_age": 20,
       "first_age": 20,
       "last_age": null,
@@ -3213,9 +3265,20 @@
       "name": "LDL cholesterol (Friedewald)",
       "unit": "mg/dL",
       "r8": true,
-      "r9": false,
-      "r10": false,
-      "reason": "Unresolved reversal"
+      "r9": true,
+      "r10": true,
+      "reason": "Pass",
+      "sign": 1,
+      "bracket": [
+        20,
+        24
+      ],
+      "level": 97.31432275,
+      "fit_age": 20,
+      "first_age": 20,
+      "last_age": 58,
+      "external": false,
+      "favorable": "lower"
     },
     {
       "metric": 94,
@@ -3231,7 +3294,7 @@
         20,
         24
       ],
-      "level": 54.25656007,
+      "level": 53.26676845,
       "fit_age": 20,
       "first_age": 20,
       "last_age": null,
@@ -3252,10 +3315,10 @@
         20,
         24
       ],
-      "level": 169.44359925,
+      "level": 174.61634444,
       "fit_age": 20,
       "first_age": 20,
-      "last_age": 58,
+      "last_age": 60,
       "external": false,
       "favorable": "unclear"
     },
@@ -3280,12 +3343,12 @@
       "reason": "Pass",
       "sign": 1,
       "bracket": [
-        20,
-        24
+        25,
+        29
       ],
-      "level": 83.88268057,
-      "fit_age": 20,
-      "first_age": 20,
+      "level": 85.26715034,
+      "fit_age": 29,
+      "first_age": 25,
       "last_age": null,
       "external": false,
       "favorable": "lower"
@@ -3304,7 +3367,7 @@
         20,
         24
       ],
-      "level": 77.9914763,
+      "level": 79.10090784,
       "fit_age": 20,
       "first_age": 20,
       "last_age": null,
@@ -3317,9 +3380,20 @@
       "name": "Hemoglobin",
       "unit": "g/dL",
       "r8": true,
-      "r9": false,
+      "r9": true,
       "r10": false,
-      "reason": "Unresolved reversal"
+      "reason": "Uncertain direction",
+      "sign": 1,
+      "bracket": [
+        20,
+        24
+      ],
+      "level": 13.43226875,
+      "fit_age": 20,
+      "first_age": 20,
+      "last_age": 58,
+      "external": false,
+      "favorable": "unclear"
     },
     {
       "metric": 101,
@@ -3327,9 +3401,20 @@
       "name": "Hematocrit",
       "unit": "%",
       "r8": true,
-      "r9": false,
+      "r9": true,
       "r10": false,
-      "reason": "Unresolved reversal"
+      "reason": "Uncertain direction",
+      "sign": 1,
+      "bracket": [
+        25,
+        29
+      ],
+      "level": 39.67286587,
+      "fit_age": 29,
+      "first_age": 25,
+      "last_age": 59,
+      "external": false,
+      "favorable": "unclear"
     },
     {
       "metric": 102,
@@ -3355,7 +3440,7 @@
         20,
         24
       ],
-      "level": 88.64005598,
+      "level": 88.87842251,
       "fit_age": 20,
       "first_age": 20,
       "last_age": null,
@@ -3376,7 +3461,7 @@
         20,
         24
       ],
-      "level": 30.19853045,
+      "level": 30.11783226,
       "fit_age": 20,
       "first_age": 20,
       "last_age": null,
@@ -3394,12 +3479,12 @@
       "reason": "Uncertain direction",
       "sign": -1,
       "bracket": [
-        30,
-        34
+        25,
+        29
       ],
-      "level": 34.10750246,
-      "fit_age": 30,
-      "first_age": 30,
+      "level": 33.87234702,
+      "fit_age": 29,
+      "first_age": 25,
       "last_age": null,
       "external": false,
       "favorable": "unclear"
@@ -3418,7 +3503,7 @@
         20,
         24
       ],
-      "level": 12.50446511,
+      "level": 12.48856621,
       "fit_age": 20,
       "first_age": 20,
       "last_age": null,
@@ -3459,7 +3544,7 @@
         25,
         29
       ],
-      "level": 0.70705717,
+      "level": 0.7244429,
       "fit_age": 29,
       "first_age": 25,
       "last_age": null,
@@ -3480,8 +3565,8 @@
         20,
         24
       ],
-      "level": 9.90222274,
-      "fit_age": 23,
+      "level": 10.33172551,
+      "fit_age": 24,
       "first_age": 20,
       "last_age": null,
       "external": false,
@@ -3501,7 +3586,7 @@
         20,
         24
       ],
-      "level": 138.95173352,
+      "level": 139.43847134,
       "fit_age": 20,
       "first_age": 20,
       "last_age": null,
@@ -3522,7 +3607,7 @@
         20,
         24
       ],
-      "level": 3.90452069,
+      "level": 3.93328518,
       "fit_age": 20,
       "first_age": 20,
       "last_age": null,
@@ -3543,8 +3628,8 @@
         25,
         29
       ],
-      "level": 104.75978581,
-      "fit_age": 27,
+      "level": 104.58309062,
+      "fit_age": 26,
       "first_age": 25,
       "last_age": null,
       "external": false,
@@ -3561,12 +3646,12 @@
       "reason": "Uncertain direction",
       "sign": 1,
       "bracket": [
-        25,
-        29
+        20,
+        24
       ],
-      "level": 23.96709163,
-      "fit_age": 26,
-      "first_age": 25,
+      "level": 24.18810564,
+      "fit_age": 20,
+      "first_age": 20,
       "last_age": null,
       "external": false,
       "favorable": "unclear"
@@ -3592,12 +3677,12 @@
       "reason": "Pass",
       "sign": 1,
       "bracket": [
-        20,
-        24
+        25,
+        29
       ],
-      "level": 0.64756103,
-      "fit_age": 20,
-      "first_age": 20,
+      "level": 0.65514835,
+      "fit_age": 29,
+      "first_age": 25,
       "last_age": null,
       "external": false,
       "favorable": "lower"
@@ -3616,8 +3701,8 @@
         35,
         39
       ],
-      "level": 6.31855635,
-      "fit_age": 36,
+      "level": 6.1414347,
+      "fit_age": 35,
       "first_age": 35,
       "last_age": null,
       "external": false,
@@ -3647,8 +3732,8 @@
         20,
         24
       ],
-      "level": 19.34956274,
-      "fit_age": 21,
+      "level": 18.3323522,
+      "fit_age": 20,
       "first_age": 20,
       "last_age": null,
       "external": false,
@@ -3672,7 +3757,7 @@
       "r8": true,
       "r9": false,
       "r10": false,
-      "reason": "Inconsistent or insufficient trend"
+      "reason": "Flat or at resolution floor"
     },
     {
       "metric": 123,
@@ -3685,12 +3770,12 @@
       "reason": "Pass",
       "sign": -1,
       "bracket": [
-        20,
-        24
+        25,
+        29
       ],
-      "level": 4.20083383,
-      "fit_age": 20,
-      "first_age": 20,
+      "level": 4.29494104,
+      "fit_age": 29,
+      "first_age": 25,
       "last_age": null,
       "external": false,
       "favorable": "higher"
@@ -3709,7 +3794,7 @@
         20,
         24
       ],
-      "level": 7.22766032,
+      "level": 7.25444073,
       "fit_age": 20,
       "first_age": 20,
       "last_age": null,
@@ -3740,7 +3825,7 @@
         20,
         24
       ],
-      "level": 30.69511071,
+      "level": 29.24146147,
       "fit_age": 20,
       "first_age": 20,
       "last_age": null,
@@ -3771,7 +3856,7 @@
         20,
         24
       ],
-      "level": 386.49023691,
+      "level": 393.36140257,
       "fit_age": 20,
       "first_age": 20,
       "last_age": null,
@@ -3804,20 +3889,9 @@
       "name": "Vitamin B12",
       "unit": "pg/mL",
       "r8": true,
-      "r9": true,
+      "r9": false,
       "r10": false,
-      "reason": "Uncertain direction",
-      "sign": 1,
-      "bracket": [
-        20,
-        24
-      ],
-      "level": 431.69507969,
-      "fit_age": 20,
-      "first_age": 20,
-      "last_age": null,
-      "external": false,
-      "favorable": "unclear"
+      "reason": "Unresolved reversal"
     },
     {
       "metric": 132,
@@ -3833,7 +3907,7 @@
         20,
         24
       ],
-      "level": 27.14910801,
+      "level": 21.52341601,
       "fit_age": 20,
       "first_age": 20,
       "last_age": null,
@@ -3865,7 +3939,7 @@
       "metric": 135,
       "sex": 2,
       "name": "Erythrocyte sedimentation rate",
-      "unit": "NHANES I scale",
+      "unit": "mm/h",
       "r8": true,
       "r9": true,
       "r10": true,
@@ -3896,7 +3970,7 @@
         20,
         24
       ],
-      "level": 1.22922809,
+      "level": 1.22041089,
       "fit_age": 20,
       "first_age": 20,
       "last_age": null,
@@ -3927,7 +4001,7 @@
         20,
         24
       ],
-      "level": 32.04501684,
+      "level": 32.17550269,
       "fit_age": 20,
       "first_age": 20,
       "last_age": null,
@@ -4000,7 +4074,7 @@
         25,
         29
       ],
-      "level": 5.18725417,
+      "level": 5.31873561,
       "fit_age": 26,
       "first_age": 25,
       "last_age": null,
@@ -4089,12 +4163,12 @@
       "reason": "Pass",
       "sign": 1,
       "bracket": [
-        25,
-        29
+        20,
+        24
       ],
-      "level": 108.67408743,
-      "fit_age": 26,
-      "first_age": 25,
+      "level": 109.57845428,
+      "fit_age": 20,
+      "first_age": 20,
       "last_age": null,
       "external": false,
       "favorable": "lower"
@@ -4113,8 +4187,8 @@
         25,
         29
       ],
-      "level": 107.86758834,
-      "fit_age": 27,
+      "level": 108.85223427,
+      "fit_age": 25,
       "first_age": 25,
       "last_age": null,
       "external": false,
@@ -4134,7 +4208,7 @@
         25,
         29
       ],
-      "level": 432.71436079,
+      "level": 432.63009312,
       "fit_age": 25,
       "first_age": 25,
       "last_age": null,
@@ -4147,20 +4221,9 @@
       "name": "ECG, heart rate",
       "unit": "beats/min",
       "r8": true,
-      "r9": true,
+      "r9": false,
       "r10": false,
-      "reason": "Incompatible direction",
-      "sign": -1,
-      "bracket": [
-        25,
-        29
-      ],
-      "level": 71.98247589,
-      "fit_age": 25,
-      "first_age": 25,
-      "last_age": null,
-      "external": false,
-      "favorable": "lower"
+      "reason": "Flat or at resolution floor"
     },
     {
       "metric": 687,
@@ -4196,8 +4259,8 @@
         35,
         39
       ],
-      "level": 396.20977088,
-      "fit_age": 35,
+      "level": 396.11829406,
+      "fit_age": 36,
       "first_age": 35,
       "last_age": null,
       "external": false,
@@ -4209,20 +4272,9 @@
       "name": "RR interval",
       "unit": "ms",
       "r8": true,
-      "r9": true,
+      "r9": false,
       "r10": false,
-      "reason": "Incompatible direction",
-      "sign": 1,
-      "bracket": [
-        25,
-        29
-      ],
-      "level": 835.212829,
-      "fit_age": 25,
-      "first_age": 25,
-      "last_age": null,
-      "external": false,
-      "favorable": "higher"
+      "reason": "Flat or at resolution floor"
     },
     {
       "metric": 792,
@@ -4248,8 +4300,8 @@
         30,
         34
       ],
-      "level": 0.59163553,
-      "fit_age": 31,
+      "level": 0.51815052,
+      "fit_age": 30,
       "first_age": 30,
       "last_age": 69,
       "external": false,
@@ -4289,12 +4341,33 @@
         25,
         29
       ],
-      "level": 4.28331761,
+      "level": 4.27545355,
       "fit_age": 29,
       "first_age": 25,
       "last_age": null,
       "external": false,
       "favorable": "unclear"
+    },
+    {
+      "metric": 911,
+      "sex": 2,
+      "name": "Five-times sit-to-stand completion time (5×STS)",
+      "unit": "s",
+      "r8": true,
+      "r9": true,
+      "r10": true,
+      "reason": "Pass",
+      "sign": 1,
+      "bracket": [
+        18,
+        29
+      ],
+      "level": 7.4,
+      "fit_age": null,
+      "first_age": 18,
+      "last_age": null,
+      "external": true,
+      "favorable": "lower"
     },
     {
       "metric": 951,
@@ -4320,7 +4393,7 @@
         20,
         24
       ],
-      "level": 88.55696286,
+      "level": 86.69939703,
       "fit_age": 20,
       "first_age": 20,
       "last_age": null,
@@ -4341,7 +4414,7 @@
         20,
         24
       ],
-      "level": 83.21331399,
+      "level": 83.09257409,
       "fit_age": 20,
       "first_age": 20,
       "last_age": null,
@@ -4362,7 +4435,7 @@
         20,
         24
       ],
-      "level": 6.14160685,
+      "level": 6.12845292,
       "fit_age": 20,
       "first_age": 20,
       "last_age": null,
@@ -4393,7 +4466,7 @@
         20,
         24
       ],
-      "level": 116.71958636,
+      "level": 122.29482453,
       "fit_age": 20,
       "first_age": 20,
       "last_age": null,
@@ -4424,7 +4497,7 @@
         20,
         24
       ],
-      "level": 0.099975,
+      "level": 0.09960516,
       "fit_age": 20,
       "first_age": 20,
       "last_age": null,
@@ -4442,12 +4515,12 @@
       "reason": "Uncertain direction",
       "sign": -1,
       "bracket": [
-        25,
-        29
+        20,
+        24
       ],
-      "level": 2.19462667,
-      "fit_age": 25,
-      "first_age": 25,
+      "level": 2.22717488,
+      "fit_age": 20,
+      "first_age": 20,
       "last_age": null,
       "external": false,
       "favorable": "unclear"
@@ -4486,7 +4559,7 @@
         20,
         24
       ],
-      "level": 1.76549176,
+      "level": 1.7407852,
       "fit_age": 20,
       "first_age": 20,
       "last_age": null,
@@ -4548,8 +4621,8 @@
         30,
         34
       ],
-      "level": 6.80414567,
-      "fit_age": 33,
+      "level": 6.53848023,
+      "fit_age": 32,
       "first_age": 30,
       "last_age": null,
       "external": false,
@@ -4579,8 +4652,8 @@
         40,
         44
       ],
-      "level": 0.2204834,
-      "fit_age": 43,
+      "level": 0.22412305,
+      "fit_age": 44,
       "first_age": 40,
       "last_age": null,
       "external": false,
@@ -4595,6 +4668,27 @@
       "r9": false,
       "r10": false,
       "reason": "No development linkage"
+    },
+    {
+      "metric": 1097,
+      "sex": 2,
+      "name": "Dehydroepiandrosterone sulfate",
+      "unit": "µg/dL",
+      "r8": true,
+      "r9": true,
+      "r10": false,
+      "reason": "Uncertain direction",
+      "sign": -1,
+      "bracket": [
+        20,
+        24
+      ],
+      "level": 155.01179929,
+      "fit_age": 20,
+      "first_age": 20,
+      "last_age": null,
+      "external": false,
+      "favorable": "unclear"
     },
     {
       "metric": 1098,
@@ -4620,7 +4714,7 @@
         20,
         24
       ],
-      "level": 31.7503098,
+      "level": 31.74314128,
       "fit_age": 20,
       "first_age": 20,
       "last_age": null,
@@ -4671,7 +4765,7 @@
         20,
         24
       ],
-      "level": 122.24067725,
+      "level": 122.83105197,
       "fit_age": 20,
       "first_age": 20,
       "last_age": null,
@@ -4692,8 +4786,8 @@
         20,
         24
       ],
-      "level": 3.22291396,
-      "fit_age": 20,
+      "level": 3.19851427,
+      "fit_age": 23,
       "first_age": 20,
       "last_age": null,
       "external": false,
@@ -4705,9 +4799,20 @@
       "name": "C-reactive protein",
       "unit": "mg/L",
       "r8": true,
-      "r9": false,
-      "r10": false,
-      "reason": "Unresolved reversal"
+      "r9": true,
+      "r10": true,
+      "reason": "Pass",
+      "sign": 1,
+      "bracket": [
+        20,
+        24
+      ],
+      "level": 2.30128454,
+      "fit_age": 20,
+      "first_age": 20,
+      "last_age": null,
+      "external": false,
+      "favorable": "lower"
     },
     {
       "metric": 1215,
@@ -4751,6 +4856,16 @@
       "favorable": "unclear"
     },
     {
+      "metric": 1224,
+      "sex": 2,
+      "name": "Cholesterol, LDL, Measured",
+      "unit": "mg/dL",
+      "r8": true,
+      "r9": false,
+      "r10": false,
+      "reason": "Unresolved reversal"
+    },
+    {
       "metric": 1226,
       "sex": 2,
       "name": "Cholesterol Ratio",
@@ -4758,7 +4873,7 @@
       "r8": true,
       "r9": false,
       "r10": false,
-      "reason": "Inconsistent or insufficient trend"
+      "reason": "Unresolved reversal"
     },
     {
       "metric": 1229,
@@ -4776,9 +4891,20 @@
       "name": "LDL-Cholesterol, NIH equation 2",
       "unit": "mg/dL",
       "r8": true,
-      "r9": false,
-      "r10": false,
-      "reason": "Unresolved reversal"
+      "r9": true,
+      "r10": true,
+      "reason": "Pass",
+      "sign": 1,
+      "bracket": [
+        20,
+        24
+      ],
+      "level": 100.5560324,
+      "fit_age": 20,
+      "first_age": 20,
+      "last_age": 58,
+      "external": false,
+      "favorable": "lower"
     },
     {
       "metric": 1235,
@@ -4794,7 +4920,7 @@
         20,
         24
       ],
-      "level": 86.03339684,
+      "level": 84.80317729,
       "fit_age": 20,
       "first_age": 20,
       "last_age": null,
@@ -4835,7 +4961,7 @@
         20,
         24
       ],
-      "level": 3.66000428,
+      "level": 3.69359381,
       "fit_age": 20,
       "first_age": 20,
       "last_age": null,
@@ -4848,9 +4974,20 @@
       "name": "LogMAR, initial",
       "unit": "logMAR",
       "r8": true,
-      "r9": false,
-      "r10": false,
-      "reason": "Inconsistent or insufficient trend"
+      "r9": true,
+      "r10": true,
+      "reason": "Pass",
+      "sign": 1,
+      "bracket": [
+        20,
+        24
+      ],
+      "level": 0.0004615,
+      "fit_age": 20,
+      "first_age": 20,
+      "last_age": null,
+      "external": false,
+      "favorable": "lower"
     },
     {
       "metric": 2655,
@@ -4863,12 +5000,12 @@
       "reason": "Pass",
       "sign": 1,
       "bracket": [
-        20,
-        24
+        25,
+        29
       ],
-      "level": 16.60563747,
-      "fit_age": 20,
-      "first_age": 20,
+      "level": 16.98287897,
+      "fit_age": 29,
+      "first_age": 25,
       "last_age": null,
       "external": false,
       "favorable": "lower"
@@ -4884,12 +5021,12 @@
       "reason": "Pass",
       "sign": 1,
       "bracket": [
-        20,
-        24
+        25,
+        29
       ],
-      "level": 16.60574144,
-      "fit_age": 20,
-      "first_age": 20,
+      "level": 16.99263057,
+      "fit_age": 29,
+      "first_age": 25,
       "last_age": null,
       "external": false,
       "favorable": "lower"
@@ -4925,12 +5062,12 @@
       "reason": "Pass",
       "sign": 1,
       "bracket": [
-        30,
-        34
+        35,
+        39
       ],
-      "level": 1.79606414,
-      "fit_age": 34,
-      "first_age": 30,
+      "level": 1.78885294,
+      "fit_age": 35,
+      "first_age": 35,
       "last_age": 69,
       "external": false,
       "favorable": "lower"
@@ -4949,7 +5086,7 @@
         20,
         24
       ],
-      "level": 0.18189404,
+      "level": 0.17099159,
       "fit_age": 20,
       "first_age": 20,
       "last_age": null,
@@ -4962,20 +5099,9 @@
       "name": "Fixed 17-item FI-Lab",
       "unit": "fraction",
       "r8": true,
-      "r9": true,
-      "r10": true,
-      "reason": "Pass",
-      "sign": 1,
-      "bracket": [
-        20,
-        24
-      ],
-      "level": 0.12792054,
-      "fit_age": 20,
-      "first_age": 20,
-      "last_age": null,
-      "external": false,
-      "favorable": "lower"
+      "r9": false,
+      "r10": false,
+      "reason": "Flat or at resolution floor"
     },
     {
       "metric": 6623,
@@ -4991,7 +5117,7 @@
         20,
         24
       ],
-      "level": 5.20899698,
+      "level": 5.44374043,
       "fit_age": 20,
       "first_age": 20,
       "last_age": null,
@@ -5009,12 +5135,12 @@
       "reason": "Pass",
       "sign": 1,
       "bracket": [
-        20,
-        24
+        25,
+        29
       ],
-      "level": 8.2070431,
-      "fit_age": 20,
-      "first_age": 20,
+      "level": 8.24284324,
+      "fit_age": 27,
+      "first_age": 25,
       "last_age": null,
       "external": false,
       "favorable": "lower"
@@ -5043,7 +5169,7 @@
         20,
         24
       ],
-      "level": 0.87399014,
+      "level": 0.87733242,
       "fit_age": 20,
       "first_age": 20,
       "last_age": null,
@@ -5064,7 +5190,7 @@
         20,
         24
       ],
-      "level": 36.47365881,
+      "level": 35.84971313,
       "fit_age": 20,
       "first_age": 20,
       "last_age": null,
@@ -5085,7 +5211,7 @@
         20,
         24
       ],
-      "level": 3.46761552,
+      "level": 3.33839505,
       "fit_age": 20,
       "first_age": 20,
       "last_age": null,
@@ -5106,7 +5232,7 @@
         20,
         24
       ],
-      "level": 0.07790563,
+      "level": 0.07717767,
       "fit_age": 20,
       "first_age": 20,
       "last_age": null,
@@ -5127,7 +5253,7 @@
         20,
         24
       ],
-      "level": 1.2132351,
+      "level": 1.2014603,
       "fit_age": 20,
       "first_age": 20,
       "last_age": null,
@@ -5148,7 +5274,7 @@
         20,
         24
       ],
-      "level": 1.22616747,
+      "level": 1.28807642,
       "fit_age": 20,
       "first_age": 20,
       "last_age": null,
@@ -5169,7 +5295,7 @@
         20,
         24
       ],
-      "level": 0.46096923,
+      "level": 0.45482846,
       "fit_age": 20,
       "first_age": 20,
       "last_age": null,
@@ -5187,12 +5313,12 @@
       "reason": "Pass",
       "sign": -1,
       "bracket": [
-        30,
-        34
+        35,
+        39
       ],
-      "level": 0.34967789,
-      "fit_age": 33,
-      "first_age": 30,
+      "level": 0.34971981,
+      "fit_age": 35,
+      "first_age": 35,
       "last_age": 69,
       "external": false,
       "favorable": "higher"
@@ -5211,8 +5337,8 @@
         20,
         24
       ],
-      "level": 28.11669125,
-      "fit_age": 24,
+      "level": 28.83974246,
+      "fit_age": 20,
       "first_age": 20,
       "last_age": null,
       "external": false,
@@ -5253,7 +5379,7 @@
         20,
         24
       ],
-      "level": 1.62910962,
+      "level": 1.5998886,
       "fit_age": 20,
       "first_age": 20,
       "last_age": null,
@@ -5274,7 +5400,7 @@
         20,
         24
       ],
-      "level": 10.34371761,
+      "level": 10.28436557,
       "fit_age": 20,
       "first_age": 20,
       "last_age": null,
@@ -5295,7 +5421,7 @@
         30,
         34
       ],
-      "level": 61.81972197,
+      "level": 61.80836491,
       "fit_age": 33,
       "first_age": 30,
       "last_age": null,
@@ -5316,8 +5442,8 @@
         55,
         59
       ],
-      "level": 1.12705876,
-      "fit_age": 56,
+      "level": 1.169954,
+      "fit_age": 55,
       "first_age": 55,
       "last_age": null,
       "external": false,
@@ -5337,8 +5463,8 @@
         35,
         39
       ],
-      "level": 112.29847229,
-      "fit_age": 35,
+      "level": 111.74386603,
+      "fit_age": 37,
       "first_age": 35,
       "last_age": null,
       "external": false,
@@ -5358,7 +5484,7 @@
         20,
         24
       ],
-      "level": 12.54864847,
+      "level": 12.38136331,
       "fit_age": 20,
       "first_age": 20,
       "last_age": null,
@@ -5379,7 +5505,7 @@
         20,
         24
       ],
-      "level": 23.59800235,
+      "level": 23.11744213,
       "fit_age": 20,
       "first_age": 20,
       "last_age": null,
@@ -5397,12 +5523,12 @@
       "reason": "Pass",
       "sign": 1,
       "bracket": [
-        20,
-        24
+        25,
+        29
       ],
-      "level": 1.55000058,
-      "fit_age": 20,
-      "first_age": 20,
+      "level": 1.62095957,
+      "fit_age": 29,
+      "first_age": 25,
       "last_age": null,
       "external": false,
       "favorable": "lower"
@@ -5418,12 +5544,12 @@
       "reason": "Pass",
       "sign": 1,
       "bracket": [
-        20,
-        24
+        25,
+        29
       ],
-      "level": -0.16960272,
-      "fit_age": 20,
-      "first_age": 20,
+      "level": -0.1501624,
+      "fit_age": 29,
+      "first_age": 25,
       "last_age": null,
       "external": false,
       "favorable": "lower"
@@ -5442,7 +5568,7 @@
         20,
         24
       ],
-      "level": 33.96507024,
+      "level": 33.50026242,
       "fit_age": 20,
       "first_age": 20,
       "last_age": null,
@@ -5463,7 +5589,7 @@
         20,
         24
       ],
-      "level": 197.41204386,
+      "level": 197.76714637,
       "fit_age": 20,
       "first_age": 20,
       "last_age": null,
@@ -5484,7 +5610,7 @@
         20,
         24
       ],
-      "level": 681.27800518,
+      "level": 677.6397724,
       "fit_age": 20,
       "first_age": 20,
       "last_age": null,
@@ -5505,7 +5631,7 @@
         20,
         24
       ],
-      "level": 4.17067776,
+      "level": 4.12468523,
       "fit_age": 20,
       "first_age": 20,
       "last_age": null,
@@ -5520,7 +5646,7 @@
       "r8": true,
       "r9": false,
       "r10": false,
-      "reason": "Inconsistent or insufficient trend"
+      "reason": "Unresolved reversal"
     },
     {
       "metric": 7087,
@@ -5549,9 +5675,20 @@
       "name": "Body adiposity index (BAI)",
       "unit": "% estimate",
       "r8": true,
-      "r9": false,
+      "r9": true,
       "r10": false,
-      "reason": "Inconsistent or insufficient trend"
+      "reason": "Uncertain direction",
+      "sign": 1,
+      "bracket": [
+        20,
+        24
+      ],
+      "level": 28.34917631,
+      "fit_age": 20,
+      "first_age": 20,
+      "last_age": null,
+      "external": false,
+      "favorable": "unclear"
     }
   ]
 }

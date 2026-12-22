@@ -15,7 +15,7 @@ The JSON result includes `extrapolated`. Each entry identifies the term, its act
 
 ## Rebuild from the public sources
 
-Allow several GB of free space, a 64-bit Python environment and access to the [276 source files](../evidence/files.json). The default two processes trade speed for memory. Use `--workers 1` on a smaller machine. Python 3.12.13 on Windows x64 was used for the original fit. Install the pinned dependencies inside a fresh virtual environment.
+Allow several GB of free space, a 64-bit Python environment and access to the [292 source files](../evidence/files.json). The original environment used Python 3.12.13 on Windows x64. Use `--workers 1` on a smaller machine. Install the pinned dependencies in a fresh virtual environment.
 
 ```sh
 python -m venv .venv
@@ -25,10 +25,13 @@ Activate it with `.venv\Scripts\Activate.ps1` in PowerShell or `. .venv/bin/acti
 
 ```sh
 python -m pip install --require-hashes -r requirements/study.txt
-python -m lwc.reproduce
+python -m lwc.files --creles-guestbook
+python -m lwc.reproduce --offline --exact
 ```
 
-The command in [reproduce.py](../lwc/reproduce.py) checks the source hashes, starts a new study directory under `data/runs/`, and rebuilds the analysis without the published matrices, fitted curves or intermediate caches. Downloads can be reused with `--offline`. Set `LWC_DATA` to a private absolute path outside a synchronized folder to change storage. No record-level data is distributed here. Follow the data owners’ [public-use terms](https://www.cdc.gov/nchs/data_access/restrictions.htm). Never try to identify respondents.
+[Harvard Dataverse](https://doi.org/10.7910/DVN/7AUOAO) requires a guestbook response for CRELES. The first command after installation prompts for your own details, asks before sending them and saves only study files. Alternatively download the three original ZIP archives from Dataverse and place them in `data/raw/` as `CRELES-11002816.zip`, `CRELES-11002819.zip` and `CRELES-11002822.zip`. Run `python -m lwc.files` to fetch remaining files. The guestbook is skipped for archives already in place. Follow [NCHS terms](https://www.cdc.gov/nchs/data_access/restrictions.htm) and each study's conditions. Never try to identify participants.
+
+The [runner](../lwc/reproduce.py) checks the source hashes, starts a new study directory in `data/runs/` and rebuilds the analysis without the published matrices, fitted curves or intermediate caches. Set `LWC_DATA` to a private absolute path before **both** commands to store data separately. The example requires byte identity in the original environment. Drop `--exact` to inspect numerical tolerance on another platform. No participant records are distributed here.
 
 The runner sets each numerical thread pool to one and executes the following modules in order inside the isolated copy.
 
@@ -45,6 +48,7 @@ The runner sets each numerical thread pool to one and executes the following mod
 | `lwc.curvature` | Five-fold comparison of smoothing settings for each primary term, then a joint refit |
 | `lwc.lock --freeze` | Hash boundary for evidence and fitted results |
 | `lwc.audit` | Paired comparisons including measured outer bands, in internal and later periods |
+| `lwc.participation` | Trace every finalist and sample, recheck protocol choices and refit after omitting tests unique to newly admitted samples |
 | `lwc.supplement` | Independent pair enumeration and supplementary checks |
 | `lwc.grip` | Post-lock protocol comparison on identical measured people |
 | `lwc.reference` | Joint profiles for each survey age, the two conversions, paired resampling, masking checks and a separate reference lock |
@@ -59,6 +63,8 @@ The run directory contains `comparison.json` with an entry per output. Integer c
 [Internal men](../results/audit-men.json) and [women](../results/audit-women.json) each contain an `audit` and a `later` section. `all` evaluates one common population with missing tests estimated. `measured` uses only fully observed terms. `in_support` also enforces training limits. `common` evaluates the restricted complete-case family on everyone with that entire family measured. `common_small` requires just its selected inputs in range. These have different denominators.
 
 In the primary comparisons `small` is the revised equation, `shared` the fit with common smoothing across terms of the same selected panel and `full` the full candidate panel, `plain` the linear control in original units, `linear` the control after selected log transforms. Deltas are the selected score minus the named comparison on identical pairs. Pointwise confidence intervals condition on the fitted model. A missing interval indicates insufficient variance information. Retention uses Fieller intervals and may have no bounded interval when the full-model gain is uncertain.
+
+The [participation results](../results/participation.json) also compare the final equation with a refit using the US training participants alone. In `refit_us.tests`, `us` estimates missing values and fits coefficients in the 11 US development samples. `all` uses the published model. `same` uses the published model with any extra auxiliary tests hidden at evaluation. For women this hides the five-rise chair test. All three retain the selected terms and smoothing settings. The comparisons hold out the same records. They cannot isolate the influence of the other countries on panel selection. [Inspect these estimates](cohorts.md#did-the-additional-countries-change-the-fitted-equations).
 
 The [per-term audit](curves.md) gives the settings and measured comparisons for every term. In each audit file, `extremes` compares the final, common-smoothing and single-term substitution scores in the same pairs. The substitution, `one`, replaces one contribution in the common-smoothing fit. The budget rows and `path-primary` retain the original search, where `small` refers to the original fit at that budget. Use `formula-primary` for the revised calculator.
 
@@ -82,14 +88,15 @@ The [reference analysis](../results/reference.json) rebuilds the original conver
 * `smoothing_change` contrasts the final per-term fit with the common smoothing fit on the same panel. Each has its own reference in years. The separate [comparison with the older panels](../provenance/access-comparison.json) evaluates pair rankings.
 * `point_reference.readings` holds the revised score fixed and compares one expected score per reference participant with repeated age-informed draws. The paired intervals describe that change alone. The entry at 18 uses the upper boundary of the flat section.
 * `annual` distinguishes the median of the simulated reference profiles in score units from the median of participants’ fixed study scores expressed in years. Only the first sets the slope.
-* `recovery` compares hidden-test results with measured references. Both complete panels are tested. Each method uses the same people and masks.
-* `checks` contains the original age-matched pairs, including the two survey groups outside the mortality fitting window. Compare full-precision ordering with the unitless score.
+* `recovery` compares hidden-test results with measured references. For men we could hide readings in complete seven-input records. For women the largest jointly observed subset contained 11 inputs, so the masking check leaves out ESR. Each method uses the same people and masks.
+* `all_pairs` verifies the score and its conversion in years on every internal and later test pair across all contributing studies. `changed` counts altered pair rankings at calculation precision. `display_changed` repeats the count after rounding years to one decimal place.
+* `checks` contains age-matched pairs within the US reference waves, including 18–19 and 80–89 outside the mortality fitting window. Compare the full-precision ordering to the unitless score within those pairs. The international training population and this reference population differ.
 
 The [numerical checks](../tests/test_reference_correction.py) include a literal expansion of weighted samples, an independent small bootstrap and paired checks. The [curve tests](../tests/test_curvature.py) check the common-smoothing equations and age tables against their frozen fingerprints. See [reference years](years.md) for the interpretation and limits of each comparison.
 
 ## Compare the two releases
 
-The older equations and the new ones use different panels. To reproduce the separate [paired comparison](../provenance/access-comparison.json), run the study above twice, once from [v2026-12-21.11](https://github.com/nopara73/LongevityWorldClock/tree/v2026-12-21.11) and once from this release. Use `--exact` for byte-level verification. Keep the two directories printed after “Independent reproduction in”. The old lock and fitted coefficients must match the archived release.
+The older equations and the new ones use different panels. To reproduce the separate [paired comparison](../provenance/access-comparison.json), run the study above twice, once from [v2026-12-21.12](https://github.com/nopara73/LongevityWorldClock/tree/v2026-12-21.12) and once from this release. Use `--exact` for byte-level verification. Keep the two directories printed after “Independent reproduction in”. The old lock and fitted coefficients must match the archived release.
 
 In the current checkout and its study environment, replace the two paths below with those run directories. This example uses a POSIX shell. In PowerShell, set the four thread variables to `1` and set `$env:LWC_DATA` to the current run’s `data` subdirectory before running the same Python command.
 
@@ -99,4 +106,4 @@ export LWC_DATA=/absolute/path/to/current-run/data
 python -m lwc.compare_access /absolute/path/to/prior-run
 ```
 
-Compare `output/access-comparison.json` with the published file. The script first checks that the two sets of participant records match and recovers each historical test result on its own participants. It then restricts both scores to shared participants and compares them on exactly the same pairs. The second comparison also requires every measurement in both equations. No participant records go into the output.
+Compare `output/access-comparison.json` with the published file. The script checks the design, age, outcome and assignment of each historical participant in the current data. It recovers each version's original performance on its own population, then compares scores on the intersection of people using the same pairs. A separate comparison requires every measurement in both equations. No participant records go into the output.

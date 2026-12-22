@@ -685,6 +685,10 @@ figcaption,
     .serial > div {
         min-width: 5.7rem;
     }
+    .serial:has(> div:nth-child(4):last-child) {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
     .serial strong {
         font-size: 1.45rem;
     }

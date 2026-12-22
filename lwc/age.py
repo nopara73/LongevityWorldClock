@@ -20,7 +20,6 @@ from .splits import sample
 
 EXTERNAL = read_json(EVIDENCE / "external.json")
 HORIZON = 180
-EARLY = ("I-1971", "III", "A", "B", "C")
 # Use strictly positive responses on the log scale when skew is marked.
 LOG = {
     85,
@@ -39,6 +38,9 @@ LOG = {
     131,
     132,
     135,
+    911,
+    1097,
+    1224,
     136,
     138,
     139,
@@ -176,7 +178,11 @@ def curve(y, w, cycles, age, log):
 
 
 def profiles(args):
-    k, sex, y, w, wave, age, time, dead = args
+    k, sex, y, w, wave, age, time, dead, eligible15 = args
+    # Different survey weights sum to different populations, sometimes to
+    # merely the sample size. Retain within-survey relative weighting.
+    _, group = np.unique(wave, return_inverse=True)
+    w = w / (np.bincount(group, weights=w) / np.bincount(group))[group]
     ext = EXTERNAL.get(str(k), {}).get("bands", {}).get(str(sex))
     out = dict(
         metric=k,
@@ -193,7 +199,7 @@ def profiles(args):
     prof = curve(y, w, wave, age, k in LOG)
     if not prof or (prof["start"] >= 30 or prof["end"] < 45) and not ext:
         return dict(out, status="Insufficient age coverage")
-    early = np.isin(wave, EARLY) & np.isfinite(time)
+    early = eligible15 & np.isfinite(time)
     survived = (time > HORIZON) | ((time == HORIZON) & (dead == 0))
 
     def fitted(mask):
@@ -219,6 +225,7 @@ def tasks(frame, x, w):
                 frame.age.to_numpy(int)[m],
                 frame.months.to_numpy(float)[m],
                 frame.dead.to_numpy(float)[m],
+                frame.can15.to_numpy(bool)[m],
             )
 
 

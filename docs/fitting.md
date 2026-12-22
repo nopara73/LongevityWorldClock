@@ -6,7 +6,9 @@ The public model sums one fitted function per term. It can be evaluated with the
 
 [Input definitions](../lwc/inputs.py) map each derived term to all its ingredients. A urine albumin-to-creatinine ratio costs two readings. Grip, weight and grip divided by weight together cost two. The stronger-hand maximum and the combined sum together require two hand maxima. Repeated trials, sites or wearable minutes contribute to one reported quantity. The budget does not count visits, cost or difficulty.
 
-The 45 men’s and 51 women’s screen passes reduce to 39 and 40 joint terms. Their full sets use 48 and 45 distinct readings, respectively. The blood pressure average replaces single readings, the fasting protocols replace overlapping versions and monotone transformations of the same quantity are represented once where specified. Sedimentation rate was in the ancillary 1970s cohort, outside the joint study period. Its overlap with albumin and systolic pressure is checked [separately](../results/supplement.json). All included inputs must define a connected overlap graph. The [substitution table](eligibility.md) records these decisions.
+The 44 men’s and 54 women’s screen passes reduce to 39 and 44 joint terms. Each full panel uses 36 distinct readings. The visit average replaces single pressure readings, fasting protocols replace overlapping versions and specified monotone transformations of the same quantity are represented once. The [decision table](eligibility.md) names each replacement.
+
+After these substitutions each remaining term enters the joint search. The [source audit](cohorts.md) checks the full list against the observed training data and the measurements used within each training split. No US survey membership is required. We would need new information to resolve a disconnected group. In these data even sedimentation rate, measured in only one historical cohort, had some direct overlaps. For women they were limited to blood albumin and systolic pressure. Inferences about all other correlations with sedimentation rate depend on assumptions.
 
 ## 1 · Fit two correlation matrices on each training sample
 

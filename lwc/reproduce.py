@@ -106,6 +106,7 @@ def run(offline=False, workers=2, exact=False):
         "curvature",
         "lock",
         "audit",
+        "participation",
         "supplement",
         "grip",
         "reference",

@@ -42,6 +42,42 @@ The calculator now shows a result with an extrapolation flag for each affected t
 
 The old rule treated access to a procedure as access to the reported number. Both earlier panels required an average of gum attachment measurements across specified tooth sites. A routine checkup rarely supplies it. We applied the revised [access rule](access.md) to the full candidate list and [recorded the changes](access-changes.md).
 
-We also expanded the [inventory](inventory.md), checked repeated and derived measurements, and reran the study. The joint candidate sets rose to 39 terms for men and 40 for women. The selected panels require seven and nine readings. Both can now be tested on participants with every input measured. The revised equations scored lower in all four [paired comparisons](performance.md) against the earlier equations with missing values estimated. Each interval included zero.
+In [v2026-12-21.12](https://github.com/nopara73/LongevityWorldClock/releases/tag/v2026-12-21.12) the inventory revision left 39 joint terms in men and 40 in women. Seven and nine readings were selected. Both equations could be checked with fully measured inputs. [The comparison at that release](https://github.com/nopara73/LongevityWorldClock/blob/v2026-12-21.12/provenance/access-comparison.json) predates the international analysis.
 
-Several choices changed together, including screening and the sets of auxiliary tests used for estimation. These comparisons cannot tell us the effect of the dental test alone. See the [version comparison](reproduce.md#compare-the-two-releases) to repeat them.
+## Removing the nine-survey restriction
+
+A test could previously pass the mortality screen and still be excluded merely because it was missing from NHANES III and 1999–2014. That happened to erythrocyte sedimentation rate. The previous equation search had a narrower scope than the investigation.
+
+We made sample eligibility depend on the participant’s actual measurements and survival follow-up. NHANES I and II, both CRELES samples, Nomura and Hidaka now contribute training records. The [source audit](cohorts.md) traces which supplied each test, including those the previous search could never see. We reran the age profiles, direction decisions, sex-specific mortality screens, panel search, curve fits and conversion. The US reference series and the later US check kept their respective roles.
+
+The selected panels now need seven and twelve readings. Sedimentation rate entered the women’s equation. That makes the most important limitation worse. No woman had every measurement. A full measurement validation is still needed. The previous versions remain available, including the [nine-input women's equation](https://github.com/nopara73/LongevityWorldClock/blob/v2026-12-21.12/docs/women.md). The [paired comparison](reproduce.md#compare-the-two-releases) reuses known test records and evaluates the entire revision.
+
+### Why the total stayed at 56
+
+Compare [the previous screen](https://github.com/nopara73/LongevityWorldClock/blob/v2026-12-21.12/docs/screen.md) with [this one](screen.md). Each column counts measurements. A test that passes in both groups contributes once to “Either”.
+
+| Round | Men | Women | Either |
+|---|---:|---:|---:|
+| 8 · Data | 158 → 161 | 157 → 160 | 158 → 161 |
+| 9 · Age trend | 100 → 101 | 103 → 109 | 123 → 125 |
+| 10 · Direction | 52 → 52 | 56 → 61 | 61 → 63 |
+| 11 · Survival | 45 → 44 | 51 → 54 | 56 → 56 |
+
+We gained three measurements with linked data. Five fast chair rises passed the mortality screen in women. Directly measured LDL lacked a consistent trend and DHEA-S lacked a clear direction. The two calculated LDL measures have separate records.
+
+Three more tests passed in women for the first time. Best grip, CRP and presenting visual acuity had already passed in men. The 17-item laboratory frailty index (FI-Lab) left both lists. The net change across sexes was one addition and one loss.
+
+### Same people, different curve
+
+The original surveys used weights representing different population sizes. Some added studies assign each person a weight of one. Combining those weights directly would let one person in a national survey count as much as thousands in another study. For each test and sex we divided weights by their mean within each sample before fitting [age curves](surveys.md). Within a sample, people kept their relative weights.
+
+We checked the effect of that change with the same 7,935 men and 8,480 women who had FI-Lab measurements in both versions. The table shows the fitted median fraction of the 17 results outside their specified ranges at ages 20 and 79.
+
+| FI-Lab | Previous weighting, age 20 → 79 | Within-sample weighting, age 20 → 79 |
+|---|---:|---:|
+| Men | 0.125 → 0.184 | 0.150 → 0.150 |
+| Women | 0.128 → 0.187 | 0.152 → 0.152 |
+
+The observed age bands still shift between two and three abnormal results. The fitted median, which allows each survey its own starting level, is now flat. [FI-Lab](https://nopara73.github.io/LongevityWorldClock/research/#test/6615) therefore left at Round 9 despite its earlier association with mortality. In women the same weighting change moved the [visual acuity](https://nopara73.github.io/LongevityWorldClock/research/#test/1770/women) curve the other way. With the same 7,596 women, the fitted endpoints changed from 0.096 and 0.106 to 0.0005 and 0.101 logMAR. Decisions on measurements with only a few common values can be sensitive to this choice.
+
+[Download the previous study browser](https://github.com/nopara73/LongevityWorldClock/releases/download/v2026-12-21.12/Longevity-World-Clock-Study.html) · [Current age curves](https://nopara73.github.io/LongevityWorldClock/research/#r9) · [Studies and protocol differences](cohorts.md)

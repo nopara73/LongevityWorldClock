@@ -21,6 +21,7 @@ from .layout import (
 )
 from .metadata import APP, BASE, CALCULATOR, PDF, TOOL, download, reader
 from .reference import boundary_checks, correction, recovery, reference_years
+from .sources import country_results, source_map
 from .study import SIDES, dataset, fixed, interval, signed, term_name
 from .text import abstract
 from .turns import curve_comparison, shape_controls
@@ -34,7 +35,7 @@ def front(doc, s):
     doc.begin("Original research    /    Preprint", APP, display=False)
     doc.text(L, 89, APP, TB, 41, INK)
     doc.text(
-        L, 121, "All-cause mortality among adults matched by age and sex in NHANES", T, 16.0, SLATE
+        L, 121, "Age-matched survival in the United States, Costa Rica and Japan", T, 16.0, SLATE
     )
     info = doc.info
     byline = "   ·   ".join(info["authors"])
@@ -94,11 +95,11 @@ def design(doc, s):
     )
     y = doc.para(
         y + 5,
-        f"We began with {s.screen['raw']:,} entries from surveys, clinical recommendations, laboratory catalogues, "
-        "fitness protocols and consumer devices. We traced the surviving measurements to studies "
-        "with age and mortality data. Even then, our joint models drew on one US survey programme. "
-        f"Nine NHANES waves supplied {len(s['men']['factors']['ids'])} candidate terms for men and "
-        f"{len(s['women']['factors']['ids'])} for women.",
+        "We searched surveys, laboratory catalogues, clinical recommendations, fitness protocols and "
+        "consumer devices. A timed chair test illustrates what the choice of data can change. A study "
+        "in Chile reported how long younger adults took to stand five times. Costa Rica tracked who "
+        "died after taking that test. The chair test could enter our search alongside blood tests "
+        "from US and Japanese studies.",
     )
     y = doc.heading(y + 12, "What age contributes")
     y = doc.para(
@@ -112,7 +113,7 @@ def design(doc, s):
     y = doc.para(
         y,
         "DunedinPACE used repeated examinations over 20 years to estimate how quickly people changed. "
-        "NHANES usually gives us one examination and subsequent survival. That lets us ask which "
+        "We used a single examination and subsequent survival. That lets us ask which "
         "measurements predict earlier death. It cannot tell us how fast a particular person is aging.",
     )
     y = doc.para(
@@ -131,8 +132,8 @@ def design(doc, s):
     )
     y = doc.para(
         y + 5,
-        "We then tested the chosen panels on people left out of fitting. Only after fixing the equations "
-        "did we use the distribution of scores at each age to express a person’s result in years.",
+        "We tested the selected measurements on people left out of fitting. We then used the "
+        "distribution of scores at each age in a US reference population to express results in years.",
     )
     y = doc.note(
         y + 6,
@@ -144,9 +145,7 @@ def design(doc, s):
 
 
 def discovery(doc, s):
-    from lwc.files import ROOT, read_json
-
-    source = read_json(ROOT / "provenance" / "comparison-sources.json")
+    source = s.catalogues
     y = doc.begin(
         "Methods    /    Discovery",
         "How many ways can we measure a person?",
@@ -194,9 +193,9 @@ def discovery(doc, s):
     )
     y = doc.para(
         y + 5,
-        f"We added {s.screen['raw'] - 8900} individual candidates. Nine passed the mortality screen in at least "
-        "one sex. None appeared in the final short equations. We also restored a two-hand grip score "
-        "that our earlier review had excluded because of uncertainty about the units.",
+        f"We added {s.screen['raw'] - 8900} individual candidates. One missing definition turned out to matter. "
+        "We had included a measure of grip but excluded the sum of the two hands’ best efforts "
+        "because its units were unclear. With the protocol in hand we could test both.",
     )
     y = doc.heading(y + 11, "What one row represents")
     y = doc.para(
@@ -208,10 +207,11 @@ def discovery(doc, s):
     )
     y = doc.para(
         y + 5,
-        "The dbSNP catalogue has about 1.17 billion variant identifiers. DNA methylation can be measured at "
-        "roughly 28 million CpG positions. Together that suggests about 1.20 billion possible site-level "
-        "readings. Some identifiers describe changes acquired during life. The two catalogues give a sense "
-        "of scale. Only named candidates underwent individual screening.",
+        f"Two families alone represent roughly {s.dna_scale} possible readings. "
+        f"dbSNP lists {s.variant_ids:,} variant identifiers. A human reference genome has about "
+        f"{s.cpg_sites / 1e6:.1f} million CpG sites where methylation can be measured. "
+        "The catalogue also includes acquired variants. Our exclusion for fixed traits applies only "
+        "to inherited variants.",
     )
     y = doc.note(
         y + 7,
@@ -272,10 +272,10 @@ def cohort(doc, s):
     y = doc.heading(y + 11, "Examinations and follow-up")
     y = doc.para(
         y,
-        "We linked examinations in NHANES III (1988–94) and ten two-year surveys (1999–2018) "
-        "to public mortality records by survey and participant number [3–5]. We used positive "
-        "examination weights and ages 20–79. Follow-up ran from examination to death from any "
-        "cause or the end of observation through 2019. Some survival times were altered for privacy.",
+        f"At ages 20–79 we linked {s.linked:,} adults to follow-up in the US, Costa Rica and Japan "
+        f"({s.deaths:,} deaths) before test-specific exclusions. We followed each from examination "
+        "to death from any cause or last observation, even after the age window for that test ended. "
+        "Some US times were altered for privacy [3–6].",
     )
     y = doc.table_title(y + 12, "Participants and comparable pairs in the joint analysis")
     rows = []
@@ -311,15 +311,14 @@ def cohort(doc, s):
     y = doc.heading(y + 12, "Development and test samples")
     y = doc.para(
         y,
-        "A fixed rule based on participant identifiers reserved about 30% of people examined before "
-        "2015 for an internal test. We kept everyone examined in 2015–18 for a separate test with shorter "
-        "follow-up. The remaining sample supplied the screening, tuning and fitting data.",
+        "In each of 15 samples, a fixed split of participant identifiers reserved about 30% for "
+        "the internal test. The remainder supplied the screening, tuning and fitting data. We reserved "
+        "two later US surveys (2015–18) for a separate check with shorter follow-up.",
     )
     doc.para(
         y + 5,
-        "We had seen results on these test samples before revising the curve fitting and access rules. "
-        "The new comparisons are exploratory. An independent cohort is still needed. Earlier surveys "
-        "contributed only to individual screens or additional checks [6].",
+        "We revised the study after seeing results on earlier versions of these test sets. The new "
+        "comparisons remain exploratory. In particular, no country was held out of training.",
     )
 
 
@@ -327,7 +326,7 @@ def filters(doc, s):
     y = doc.begin(
         "Methods    /    Candidate selection",
         "Access to the exact measurement",
-        "Both previous equations used mean gum attachment loss. Computing it takes site-by-site "
+        "An earlier edition used mean gum attachment loss in both equations. Computing it takes site-by-site "
         "periodontal measurements that a routine dental appointment may never provide.",
     )
     y = doc.para(
@@ -436,8 +435,9 @@ def estimand(doc, s):
     )
     y = doc.note(
         y + 4,
-        "Each line compares different people at different ages. We fitted weighted median splines with survey "
-        "intercepts and reviewed the profiles visually. Survivor selection cannot establish why a curve turns.",
+        "We fitted median splines with survey intercepts and inspected them visually. For each test and sex, "
+        "we scaled weights to average one within each survey. Each line compares different people at "
+        "different ages. Restricting the sample to survivors cannot establish why a curve turns.",
     )
     y = doc.heading(y + 12, "Direction of the association")
     y = doc.para(
@@ -478,7 +478,7 @@ def ranking(doc, s):
     m, w = (s[side]["path"]["panels"]["full"] for side in SIDES)
     y = doc.para(
         y + 5,
-        f"After removing interchangeable versions and an assay available only in an older cohort, "
+        "All finalists entered the search directly or through a retained representation. "
         f"we could fit {len(m['ids'])} terms in men and {len(w['ids'])} in women. Collecting every "
         f"ingredient would require {len(m['fields'])} and {len(w['fields'])} distinct readings respectively. "
         "We used these large models as benchmarks for choosing smaller panels.",
@@ -671,7 +671,7 @@ def results(doc, s):
         "Performance in the internal test",
         f"Both panels reached the target in development. In the internal test they kept "
         f"{percent(s['men']['audit']['all']['retained']['fraction'])} of the full panel’s gain in men and "
-        f"{percent(s['women']['audit']['all']['retained']['fraction'])} in women. Both estimates fell short of 95%.",
+        f"{percent(s['women']['audit']['all']['retained']['fraction'])} in women. Both intervals include 95%.",
     )
     y = doc.para(
         y,
@@ -719,14 +719,14 @@ def results(doc, s):
     y = paired_plot(doc, s, y + 11)
     y = doc.para(
         y,
-        "In women the smaller panel lost 0.023 in C relative to the full panel. The interval excludes "
-        "zero but spans losses on either side of the 5% allowance. All four comparisons with straight "
-        "lines include zero. We found no clear advantage from fitting curves.",
+        "The smaller equations lost about half to seven tenths of a percentage point of concordance relative "
+        "to the full models. The intervals include zero. Neither the full models nor the smaller ones "
+        "showed a clear advantage for curves over straight lines.",
     )
     doc.note(
         y + 6,
-        "Estimated terms can carry information from tests outside the equation. "
-        "The comparison on complete records removes that source of information.",
+        "Estimates can carry information from tests outside the equation. In a new person the "
+        "calculator has only the listed readings. How much of that situation could we test?",
     )
 
 
@@ -734,13 +734,13 @@ def direct(doc, s):
     y = doc.begin(
         "Results    /    Direct evidence",
         "Performance on complete records",
-        "The calculator requires every reading. The internal test included "
-        f"{s['men']['audit']['measured']['n']:,} men and {s['women']['audit']['measured']['n']:,} women who could actually use it.",
+        f"The internal test included {s['men']['audit']['measured']['n']:,} men who could use the calculator "
+        "with their own readings. No woman had all twelve inputs measured together.",
     )
     y = doc.para(
         y,
-        "The later surveys lack thigh circumference. Neither equation could be tested there "
-        "without estimating at least one term. More people from those same waves would leave that gap intact.",
+        "Only NHANES I measured sedimentation rate. It lacked most of the women’s other tests. "
+        "Neither later US survey measured spirometry, which both equations require.",
     )
     y = doc.table_title(y + 11, "Coverage of the selected equations")
     rows = []
@@ -815,23 +815,24 @@ def direct(doc, s):
     )
     y = doc.note(
         y + 13,
-        "The five men’s inputs are serum albumin, one-second volume, red cell distribution width, urine "
-        "albumin and urine creatinine. The eight women’s inputs omit mid-expiratory flow.",
+        "The five-input panel uses peak flow, red cell distribution width, serum albumin and the two urine "
+        "readings. The eleven-input panel omits sedimentation rate and refits the other terms.",
     )
-    m, w = [s[side]["audit"]["matched_ninety"] for side in SIDES]
+    y = doc.heading(y + 9, "A direct check of eleven of twelve readings")
+    v = s.participation["women"]["direct"]["results"]
+    delta = v["deltas"]["reconstructed-observed_sum"]
     y = doc.para(
-        y + 8,
-        "Comparing each selected panel with the shorter 90% panel on the same people gave differences of "
-        f"{interval(m['deltas']['ninety'], 'diff')} for men and {interval(w['deltas']['ninety'], 'diff')} "
-        "for women (95% CI). Both intervals include zero.",
+        y,
+        f"In {v['n']:,} women we could also keep the twelve-input coefficients and simply omit the "
+        f"sedimentation term. The remaining terms gave C = {interval(v['estimates']['observed_sum'])}. "
+        f"Estimating the missing term changed C by {interval(delta, 'diff', 4)} on the same {v['pairs']:,} pairs.",
     )
-    m, w = [s[side]["audit"]["masked"][-1]["result"] for side in SIDES]
+    m = s["men"]["audit"]["masked"][-1]["result"]
     doc.note(
         y + 6,
-        "When we hid all selected inputs and estimated them from other tests, "
-        f"C fell to {m['estimates']['hidden']['c']:.3f} in men and {w['estimates']['hidden']['c']:.3f} in women. "
-        f"Measured minus estimated C was {interval(m['deltas']['hidden'], 'diff')} and "
-        f"{interval(w['deltas']['hidden'], 'diff')}, respectively (95% CI).",
+        f"In complete male records, hiding every selected test and estimating them from other readings "
+        f"gave C = {m['estimates']['hidden']['c']:.3f}. Measured minus estimated C was "
+        f"{interval(m['deltas']['hidden'], 'diff')} (95% CI). No equivalent check was possible in women.",
     )
 
 
@@ -839,14 +840,14 @@ def access_comparison(doc, s):
     y = doc.begin(
         "Further results    /    Accessibility",
         "Comparison with the earlier clock",
-        "The earlier equations needed a dental examination. The new ones use measurements that "
-        "people can more readily obtain. We compared the two versions on the same pairs.",
+        "The previous analysis let nine US samples determine which tests could enter the joint fit. "
+        "One finalist had no way in. We removed the restriction and repeated the analysis.",
     )
     y = doc.para(
         y,
-        "We repeated all steps after expanding the inventory and revising the access rule. Men needed "
-        "15 readings, including a research sleep measure. They now need seven. Both versions for "
-        "women require nine readings, but mid-expiratory flow replaced gum attachment loss.",
+        "The men’s equation still needs seven readings. Two tape measurements gave way to C-reactive "
+        "protein and one-second volume. The women’s equation changed from nine to twelve inputs. "
+        "To compare versions, we kept only participants and pairs that both could score.",
     )
     y = doc.table_title(y + 12, "Earlier and current equations, with missing terms estimated")
 
@@ -878,21 +879,22 @@ def access_comparison(doc, s):
     )
     y = doc.para(
         y + 10,
-        "All four estimates favored the earlier equations. Each interval includes "
-        "zero. The largest observed decrease was for men in the internal test.",
+        "Both point estimates rose in the internal test and fell in the later US surveys. "
+        "All four intervals include zero. Comparing the overall figures in different editions would "
+        "also reflect a change in which people were tested.",
     )
     y = doc.heading(y + 15, "When both equations can use real measurements")
-    w = s.comparison["women"]["audit"]["both_measured"]
+    w = s.comparison["men"]["audit"]["both_measured"]
     y = doc.para(
         y,
-        f"Of the women with all nine current readings, {w['n']:,} also had the dental measurement. "
-        "Those women allow a comparison that depends on neither model’s method for filling gaps.",
+        f"Of the men with all seven current inputs, {w['n']:,} also had everything for the old equation. "
+        "We can compare the two scores here without any estimates.",
     )
     y = doc.table_title(y + 11, "Both equations measured in full")
     y = doc.table(
         y - 4,
         headers,
-        [row("women", "Internal", w)],
+        [row("men", "Internal", w)],
         widths,
         right=[2, 3, 4, 5, 6],
         rh=22,
@@ -901,15 +903,14 @@ def access_comparison(doc, s):
     )
     y = doc.note(
         y + 15,
-        f"There were {w['deaths']:,} deaths in the common sample. No man and no later-period "
+        f"There were {w['deaths']:,} deaths in this common sample. No woman and no later-period "
         "participant had all readings required by both versions.",
     )
     y = doc.heading(y + 14, "What this comparison can establish")
     y = doc.para(
         y,
-        "Changing the inventory and access rule affected the tests available for estimation, which "
-        "measurements entered the equations and the weights they received. This comparison evaluates "
-        "the whole revision. It cannot isolate the value of a dental measurement.",
+        "We changed the participants, rechecked which measurements passed each screen and refitted "
+        "the equations. We therefore cannot attribute a difference to any one cohort or biomarker.",
     )
     y = doc.para(
         y + 6,
@@ -920,11 +921,11 @@ def access_comparison(doc, s):
     doc.text(
         L,
         y + 11,
-        "Access decisions and changes since the earlier study",
+        "Source records and changes since the earlier study",
         SB,
         8.75,
         TEAL,
-        url=doc.source("docs/access-changes.md"),
+        url=doc.source("docs/cohorts.md"),
     )
 
 
@@ -1054,29 +1055,28 @@ def supplementary(doc, s):
     y = doc.note(
         y + 14,
         "Rank C uses the direction specified before testing. Curve C allows a reversal. "
-        "The adjusted P value tests curve C against 0.50. The last two rows come from the same grip trials.",
+        "The adjusted P value tests curve C against 0.50. The three rows cover different samples.",
     )
-    record = s.single[2, 53]
-    grip = recs[2, 53]
+    record = s.single[2, 7074]
+    grip = recs[2, 7074]
     delta = grip["gain"]
     gains = sum(v["gain"]["q"] <= 0.05 for v in shapes)
-    y = doc.heading(y + 12, "Grip strength narrowly missed the women’s screen")
+    y = doc.heading(y + 12, "The sum of both hands narrowly missed in women")
     y = doc.para(
         y,
-        f"In development, grip strength scored C = {fixed(record['c'])} with adjusted P = {record['q']:.4f}. "
+        f"In development, combined grip scored C = {fixed(record['c'])} with adjusted P = {record['q']:.4f}. "
         f"In {grip['n']:,} women set aside for testing, even the simple ranking reached "
         f"{fixed(grip['directional']['c'])}. Fitting a curve gave {interval(grip['nonlinear'])} "
         f"and a paired difference of {signed(delta['diff'])} (95% CI {signed(delta['lo'])} to {signed(delta['hi'])}). "
         f"Across {len(shapes)} paired comparisons, {gains or 'none'} showed a clear improvement after adjustment. "
         "The screen may have missed a useful predictor. We have little evidence that the shape of the curve explains why.",
     )
-    y = doc.heading(y + 12, "An older source can still answer a narrower question")
+    y = doc.heading(y + 12, "What can we check alongside sedimentation rate?")
     y = doc.para(
         y,
-        "In the 1970s cohort [6] we located measured serum albumin and seated systolic "
-        "pressure alongside erythrocyte sedimentation rate. We excluded imputed albumin. In the "
-        "held-out subset with all three, sedimentation ranked comparably to the other markers. This "
-        "earlier examination protocol was outside the joint training period.",
+        "NHANES I [6] measured serum albumin and systolic pressure alongside erythrocyte sedimentation "
+        "rate. We excluded imputed albumin. These are the only other tests in the women’s joint "
+        "search with any direct overlap. The comparison below uses identical pairs for all three.",
     )
     rows = []
     y = doc.table_title(y + 11, "Individual C in the same participants from the earlier survey")
@@ -1119,11 +1119,11 @@ def atlas(doc, s, side):
         "Add the contributions. Each curve shows the score change from its own zero point. "
         "Higher totals predict earlier death among peers. The vertical scales differ.",
     )
-    cols = 2
+    cols = 2 if male else 3
     rows = (len(form["terms"]) + cols - 1) // cols
     gap = 19
     w = (B - gap * (cols - 1)) / cols
-    h = 145 if male else 107
+    h = 145 if male else 116
     freq = {r["metric"]: r["n"] for r in d["path"]["stability"]}
     for j, t in enumerate(form["terms"]):
         curve_tile(
@@ -1140,10 +1140,12 @@ def atlas(doc, s, side):
     y += rows * (h + 11) + 8
     y = doc.para(
         y,
-        "Waist circumference enters both directly and divided by mid-thigh circumference. "
-        "The urine ratio uses two readings. "
-        f"Together the {len(form['fields'])} measurements supply {len(form['terms'])} terms. "
-        "Changing waist circumference moves the score along two curves at once.",
+        f"The {len(form['fields'])} measurements supply {len(form['terms'])} terms. The urine ratio uses two readings. "
+        + (
+            "Both lung readings come from spirometry."
+            if male
+            else "Changing waist size moves the score along two curves at once, waist and waist divided by thigh."
+        ),
     )
     y = doc.note(
         y + 2,
@@ -1199,9 +1201,18 @@ def discussion(doc, s):
     )
     y = doc.para(
         y + 5,
-        "The people with every reading came from a narrower set of surveys. The women also had "
-        "to attend a fasting examination. These differences prevent us from attributing the change "
-        "in C between the two samples to estimation error alone.",
+        "The men with every reading came from a narrower set of surveys. We could not test "
+        "the women’s full equation without estimation. A larger sample with the same missing "
+        "tests would still leave that question unanswered.",
+    )
+    y = doc.heading(y + 12, "A screening decision that depends on survey weights")
+    y = doc.para(
+        y,
+        "The laboratory frailty index counts how many of 17 test results fall outside fixed ranges. "
+        "In the previous analysis its fitted median rose between ages 20 and 79. When we rescaled "
+        "the survey weights, the same participants gave a flat fitted median in both sexes. The index "
+        "then failed the age screen despite predicting mortality in the earlier analysis. Small shifts "
+        "in weight matter when many people share a measurement value.",
     )
     y = doc.heading(y + 12, "Changes between visits")
     y = doc.para(
@@ -1220,7 +1231,7 @@ def discussion(doc, s):
     y = doc.para(
         y,
         "A useful next test would collect every reading in a new cohort and apply the published "
-        "equations unchanged. The five- and eight-input alternatives could be tested on the same people. "
+        "equations unchanged. The five- and eleven-input alternatives could be tested on the same people. "
         "Repeated examinations would show how much the reading varies before any intervention [2,16].",
     )
     y = doc.para(
@@ -1345,7 +1356,7 @@ def references(doc, s):
     y = doc.para(
         y,
         "Use Python 3.12 and the pinned dependencies. Run python -m lwc.reproduce to verify "
-        "276 input files and rebuild the analyses in isolation. The source manifest checks download "
+        f"{s.source_count:,} input files and rebuild the analyses in isolation. The source manifest checks download "
         "size and SHA-256. The scoring command itself uses the standard library alone.",
         size=11.3,
         lead=14.4,
@@ -1463,7 +1474,7 @@ def inventory_audit(doc, s):
     )
     y = doc.para(
         y + 5,
-        "Both protocols passed the men’s single-marker screen. Neither passed the women’s screen. "
+        "Both passed the men’s screen. In women only best grip passed, with help from Costa Rica. "
         "The earlier study had already examined this comparison as a secondary analysis, so the "
         "results here do not provide independent confirmation.",
     )
@@ -1536,7 +1547,7 @@ def parameters(doc, s, side):
         right=[3, 4, 5],
         fs=8.4,
         hs=8.1,
-        rh=19 if male else 17,
+        rh=19 if male else 12.35,
     )
     y = doc.note(
         y + 14,
@@ -1561,7 +1572,7 @@ def parameters(doc, s, side):
         [47, 69, 69, 69, 69, 69, 64, 64],
         fs=8.5,
         hs=8,
-        rh=19 if male else 17,
+        rh=19 if male else 12.35,
     )
     y = doc.para(
         y + 18,
@@ -1576,8 +1587,8 @@ def parameters(doc, s, side):
     y = doc.para(
         y,
         "Multiply urine albumin (mg/L) by 100 and divide by urine creatinine (mg/dL) "
-        "to obtain mg/g. Divide waist by mid-thigh circumference, both in cm. "
-        "Enter peak flow in L/min." + (" Mid-expiratory flow uses L/s." if not male else ""),
+        "to obtain mg/g. Peak flow uses L/min and one-second volume uses L."
+        + ("" if male else " Divide waist by mid-thigh circumference, both in cm."),
         font=S,
         size=9.15,
         lead=12.4,
@@ -1591,23 +1602,27 @@ def parameters(doc, s, side):
     rows = [
         ["Reading", *[value(v, 4) for v in x]],
         [
-            "Contribution",
-            *[signed(contribution(t, v), 4) for t, v in zip(f["terms"], x, strict=True)],
+            "Term value",
+            *[
+                signed(contribution(t, v), 4 if male else 3)
+                for t, v in zip(f["terms"], x, strict=True)
+            ],
         ],
     ]
     y = doc.table(
         y + 4,
         ["Example", *labels],
         rows,
-        [82] + [(B - 82) / len(seq)] * len(seq),
-        fs=8.25,
+        [58] + [(B - 58) / len(seq)] * len(seq),
+        fs=8.0,
         hs=8.05,
         rh=15.4,
     )
     y = doc.note(
         y + 14,
-        f"Urine albumin {example['urine_albumin']} mg/L, urine creatinine {example['urine_creatinine']} mg/dL, "
-        f"waist {example['waist']} cm and thigh {example['thigh']} cm. We sum before rounding.",
+        f"Urine albumin {example['urine_albumin']} mg/L and creatinine {example['urine_creatinine']} mg/dL. "
+        + ("" if male else f"Waist {example['waist']} cm and thigh {example['thigh']} cm. ")
+        + "We sum before rounding.",
     )
     doc.text(
         L,
@@ -1645,6 +1660,7 @@ PAGES = [
     discovery,
     filters,
     cohort,
+    source_map,
     estimand,
     ranking,
     missing,
@@ -1654,6 +1670,7 @@ PAGES = [
     reference_years,
     discussion,
     access_comparison,
+    country_results,
     sensitivity,
     supplementary,
     inventory_audit,

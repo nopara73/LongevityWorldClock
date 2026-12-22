@@ -16,7 +16,7 @@ def disposition(item):
     if item["exit"] is None:
         return f"**Term {item['term']}**"
     if item["exit"] == "joint":
-        return "Joint exclusion"
+        return item["reason"]
     if item["exit"] == "selection":
         return "Full panel only"
     if item["exit"] == 11:
@@ -86,8 +86,8 @@ def appendix(study):
         "Within each sex we adjusted the two-sided P values for all tests in that table. See "
         "[the screen](screen.md), [machine-readable results](../results/screening.json) and "
         "[descriptive age brackets](../results/phases.json). A term number refers to the "
-        "selected equation. A joint exclusion includes redundant representations and one "
-        "earlier cohort. Read the [exact decisions](../lwc/inputs.py).",
+        "selected equation. The [source comparison](cohorts.md) shows which samples entered. "
+        "We list why each alternative representation was set aside.",
     ]
     for i, side in enumerate(SIDES, 1):
         tests = sorted((v for v in study.screening["tests"] if v["sex"] == i), key=keytext)

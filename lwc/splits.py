@@ -7,7 +7,8 @@ import pandas as pd
 
 from .measure import load
 
-PANEL_WAVES = ("III", *"ABCDEFGHIJ")
+# Only the prospective time check is tied to specific examination years.
+# Eligibility for a joint fit is a property of the record, never a list of surveys.
 LATER = ("I", "J")
 N_FOLDS = 5
 
@@ -30,6 +31,15 @@ def folds(frame):
     return np.array([key(v, "fold1") % N_FOLDS for v in frame.index])
 
 
+def mortality_records(frame):
+    """The same outcome contract for single tests and joint models."""
+    linked = frame.dead.notna() & frame.months.notna()
+    valid = frame.dead.isin([0, 1]) & frame.months.ge(0) & np.isfinite(frame.months)
+    if (linked & ~valid).any() or frame.dead.notna().ne(frame.months.notna()).any():
+        raise ValueError("Invalid or incomplete time and vital status pair")
+    return linked
+
+
 def sample(part="development", sex=None, joint=False):
     frame, x, w = load()
     if part not in ("development", "audit", "later", "coverage"):
@@ -38,5 +48,5 @@ def sample(part="development", sex=None, joint=False):
     if sex is not None:
         keep &= frame.sex.eq(sex)
     if joint:
-        keep &= frame.wave.isin(PANEL_WAVES) & frame.dead.notna() & frame.months.notna()
+        keep &= mortality_records(frame)
     return frame[keep].copy(), x[keep].copy(), w[keep].copy()

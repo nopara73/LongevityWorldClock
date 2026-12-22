@@ -13,7 +13,7 @@ STEPS = [
     ("Inventory all the ways a human being can be measured", "inventory"),
     ("Define and screen measurements", "filters"),
     ("Apply the access, evidence and actionability rules", "access"),
-    ("Link surveys and inspect age curves", "surveys"),
+    ("Link cohorts and inspect age curves", "surveys"),
     ("Test mortality rankings within age groups", "screen"),
     ("Select sparse panels and tune each biomarker curve", "model"),
     ("Check the predictions on held-out people", "performance"),
@@ -25,10 +25,10 @@ STEPS = [
 OPENING = (
     "Siim Land, perhaps the healthiest human being alive, came up with his own set of health "
     "targets. Bryan Johnson, a longevity influencer, came up with his own. So did Michael "
-    "Lustgarten, the most meticulous self-experimenter. XPRIZE Healthspan put $101 million "
-    "behind yet another set of targets. Dr. Brad Stanfield, Peter Attia, Andrew Huberman, "
-    "the WHO, the American Heart Association, every committee ever assembled to tell us how "
-    "to be healthy—everyone has their own set of targets.",
+    "Lustgarten, the most meticulous self-experimenter. Even Siim’s wife, Inka Land, has her "
+    "own set of targets. XPRIZE Healthspan put $101 million behind yet another set. From "
+    "individual researchers to the World Health Organization, there is little consensus on "
+    "what constitutes optimal human health.",
     "What are they all trying to measure? Health. And what are biological aging clocks "
     "supposed to measure? Health. Biological aging clocks are academia’s attempt to put a "
     "single number on the very thing everyone else is trying to optimize. So why isn’t "
@@ -39,21 +39,23 @@ OPENING = (
 
 
 def abstract(study):
-    """The paper and the repository quote the same complete-record comparison."""
-    groups = [study[k]["audit"]["measured"] for k in SIDES]
-    numbers = [
-        f"{row['n']:,} {side} (C = {row['estimates']['small']['c']:.3f})"
-        for side, row in zip(SIDES, groups, strict=True)
-    ]
-    sizes = [len(study[k]["formula"]["fields"]) for k in SIDES]
+    """One abstract for the paper and repository, with the same limitations."""
+    measured = study["men"]["audit"]["measured"]
+    a, b = (study[side]["audit"]["all"] for side in SIDES)
+    if study["women"]["audit"]["measured"]["n"] or not measured["pairs"]:
+        raise ValueError("Review the abstract for changed co-measurement")
+    total = study.screening["summary"]["either"]
+    m, w = (len(study[k]["formula"]["fields"]) for k in SIDES)
     results = (
-        f"We started with {study.screen['raw']:,} entries. After screening, {study.screening['summary']['either']} measurements predicted earlier death "
-        f"among peers in at least one sex. The equations require {sizes[0]} readings for men and {sizes[1]} for women. "
-        f"We had every reading for {numbers[0]} and {numbers[1]} in the internal test. "
-        "C measures how often the higher score identified the earlier death in an age-matched pair. "
-        "With missing readings estimated, the panels retained "
-        f"{study['men']['audit']['all']['retained']['fraction']:.0%} and {study['women']['audit']['all']['retained']['fraction']:.0%} "
-        "of the full panel’s gain over chance, below our 95% target.\\\n"
+        f"Our inventory includes two DNA catalogues with about {study.dna_scale} possible readings, "
+        "considered as groups. We fitted separate equations for men and women using data from "
+        f"the US, Costa Rica and Japan. Of {total} finalists, the selected combinations require "
+        f"{m} measurements for men and {w} for women. The same readings give the same age "
+        "regardless of a person’s birthday. "
+        f"In the internal test, the score ranked {measured['estimates']['small']['c']:.1%} of comparable "
+        f"pairs correctly among {measured['n']:,} men with all inputs. "
+        "No woman had all inputs measured together. With missing readings estimated, "
+        f"concordance was {a['estimates']['small']['c']:.1%} in men and {b['estimates']['small']['c']:.1%} in women.\\\n"
         "**Our ultimate ambition is to develop a biological aging clock worth optimizing for.**"
     )
     return (*OPENING, results)

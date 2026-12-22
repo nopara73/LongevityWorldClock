@@ -28,7 +28,7 @@ function byModel(s, d) {
         ["Selected readings", panel.fields.length],
     ]);
     h +=
-        "<p>We kept the visit average as the common blood pressure measure. We also set aside equivalent rankings and tests from a different study period. A calculated ratio can share its ingredients with another term. Each underlying reading counts once.</p>";
+        "<p>We kept the visit average for pressure and chose one representative for equivalent rankings. We counted each underlying reading once, even when several ratios used it. Any study with usable observations could contribute.</p>";
     h += table(
         ["Set aside", "Reason", "Used instead"],
         pick.map((m) => [
@@ -41,7 +41,7 @@ function byModel(s, d) {
     if (v)
         h += explain(
             "What could the 1970s survey tell us?",
-            `<p>We could compare sedimentation rate with albumin and systolic pressure in the same ${fmt(v.n)} people (${fmt(v.pairs)} comparable pairs). These people were outside the period used to train the combined model.</p>` +
+            `<p>NHANES I is the only source of sedimentation rate. It contributed to the combined model. We could also compare this test with albumin and systolic pressure in the same ${fmt(v.n)} internal test participants (${fmt(v.pairs)} comparable pairs).</p>` +
                 table(
                     ["Test", "C and 95% interval"],
                     ["sedimentation", "albumin", "systolic"].map((k) => [k, ci(v.estimates[k])]),
@@ -63,6 +63,25 @@ function byModel(s, d) {
         [2],
     );
     h += explain("Which readings would the full model require?", markVars(full.fields));
+    h += "<h2>Who supplied each measurement?</h2><p>Counts use only training participants with measured values. A pair counts here if both people have that measurement. The model also used other pairs by estimating missing terms.</p>";
+    const audit = book.participation[s];
+    const src = audit.candidates;
+    const exclusive = Object.keys(audit.changes);
+    h += table(["Test", "People", "Deaths", "Pairs", "Source samples", "Overlapping tests"],
+        [...full.ids].sort((i,j)=>src[j].exclusive-src[i].exclusive || src[j].n-src[i].n).map(k => {
+            const r = src[k];
+            return [metricLink(k),fmt(r.n),fmt(r.deaths),fmt(r.pairs),
+                explain(Object.keys(r.sources).length + " · see counts", Object.entries(r.sources).map(([code,n])=> period(code) + " · " + fmt(n)).join("<br>")),
+                explain(Object.keys(r.bridges).length + " · see tests", Object.entries(r.bridges).sort((a,b)=>b[1]-a[1]).map(([ix,n])=> metricLink(+ix) + " · " + fmt(n)).join("<br>"))];
+        }),[1,2,3]);
+    if (exclusive.length) {
+        h += "<h2>What would the old source restriction have missed?</h2><p>These tests were absent from the nine surveys used in the previous joint model. We removed each from the full model and from reconstruction, refitted the remaining terms and compared the same test pairs with this reading measured.</p>";
+        h += table(["Test", "People", "Pairs", "Without", "With", "Change (95% CI)"], exclusive.map(key=>{
+            const t = audit.changes[key].measured;
+            return [metricLink(+key),fmt(t.n),fmt(t.pairs),ci(t.estimates.without),ci(t.estimates.with),ci(t.deltas["with-without"],"diff")];
+        }),[1,2,3,4,5]);
+        h += '<p class="share">Other inputs could still require estimation. This check uses the full model. ' + pathLink("surveys","Where the tests came from") + "</p>";
+    }
     return (
         h +
         pages(
@@ -341,10 +360,7 @@ function sizeStory(s, d, which) {
 
 const short = (x, n = 6) => (x == null ? "—" : String(Number(x.toPrecision(n))).replace("-", "−"));
 const repeatTurn = (d, i) => d.curves.stability.filter((row) => row.shapes[i].turns.length).length;
-const waveName = (w) =>
-    w === "III"
-        ? "NHANES III"
-        : String(1999 + 2 * (w.charCodeAt(0) - 65)) + "–" + String(2000 + 2 * (w.charCodeAt(0) - 65));
+const waveName = (w) => period(w);
 function curveDetail(s, d, i) {
     const c = d.curves,
         t = d.example.terms[i],
@@ -454,7 +470,7 @@ function curveDetail(s, d, i) {
 function bends(s, d, which) {
     const t = d.example.terms,
         c = d.curves;
-    const example = s === "men" ? 20 : 85,
+    const example = s === "men" ? 81 : 7,
         ix = Number(which) - 1;
     const i = t[ix]
         ? ix
@@ -489,13 +505,13 @@ function bends(s, d, which) {
     if (t.some((q) => q.metric === 7048) && t.some((q) => q.metric === 20)) {
         const waist = t.find((q) => q.metric === 20),
             ratio = t.find((q) => q.metric === 7048);
-        const pairs = [80, 90, 100, 110, 120].map((v) => {
+        const pairs = [70, 80, 90, 100, 110, 120].map((v) => {
             const a = atZ(waist, onScale(waist, v)),
-                b = atZ(ratio, onScale(ratio, v / 55));
+                b = atZ(ratio, onScale(ratio, v / 45));
             return [v, plus(a, 4), plus(b, 4), plus(a + b, 4)];
         });
         h +=
-            `<h2>What happens if only the waist changes?</h2><p>Hold thigh circumference at 55 cm. ${s === "men" ? "From 90 to 100 cm the waist term falls slightly. The waist-to-thigh term rises by much more." : "The waist term has a low point near 81 cm. The contribution from the ratio is changing at the same time."} To see the effect on the score, add both columns. A low point in an isolated term is a poor basis for a personal target.</p>` +
+            `<h2>What happens if only the waist changes?</h2><p>Hold thigh circumference at 45 cm. From 70 to 80 cm the waist term falls. The waist-to-thigh term rises by more. To see the effect on the score, add both columns. A low point in an isolated term is a poor basis for a personal target.</p>` +
             table(["Waist, cm", "Waist alone", "Waist / thigh", "Sum of both"], pairs, [1, 2, 3]);
     }
     h += explain(
@@ -626,7 +642,8 @@ function direct(s, d) {
     let h = step(
         "7 · Testing the clock",
         "Who took every test?",
-        `We could apply the calculator to ${fmt(n)} ${s} using their own readings. These records gave ${fmt(a.measured.pairs)} comparable pairs. In the later surveys no one had every required reading.`,
+        n ? `We could apply the calculator to ${fmt(n)} ${s} using their own readings. These records gave ${fmt(a.measured.pairs)} comparable pairs. In the later surveys no one had every required reading.` :
+            "No woman had all twelve readings measured together. Only NHANES I supplied sedimentation rate, and it didn’t measure most of the other inputs.",
     );
     h += rowsC([
         rowC("Internal · estimates allowed", a.all),
@@ -636,6 +653,12 @@ function direct(s, d) {
         rowC("Later · every input observed", b.measured),
     ]);
     h += `<p>Rows use different people. Subtracting their C values would mix differences in the models with differences in who took the tests. A dash means the comparison cannot be made. ${pathLink("gaps/" + s, "See the hidden-test experiment")}</p>`;
+    const check = book.participation[s].direct;
+    if(check.omitted.length){
+        h += `<h2>How much can we check directly?</h2><p>In development, the largest set measured together had ${check.fields.length} inputs. We kept the same coefficients and dropped only ${termLinks(check.omitted)}. We compared that sum with an estimate of the full equation in the same people.</p>`;
+        h += rowsC([rowC("Measured part of the equation",check.results,"observed_sum"),rowC("Include estimated term",check.results,"reconstructed")]);
+        h += `<p>Change in C, with a 95% interval: ${ci(check.results.deltas["reconstructed-observed_sum"],"diff")}. The partial score has no conversion to years. We still need the missing measurement to test the full equation.</p>`;
+    }
     const ninety = path.thresholds["90"],
         short = a.budgets[ninety - 1],
         smaller = path.development_path[ninety - 1];
@@ -683,6 +706,42 @@ function robustness(s, d) {
         rowC("Equal weight per comparison", a.unweighted),
     ]);
     h += `<p>Excluding early deaths also changes the population. A remaining association can still reflect long-standing illness or other differences.</p>`;
+    const bcountry = book.participation[s].balanced.audit;
+    const original = bcountry.overall.small;
+    h += "<h2>How much does each country count?</h2>";
+    h += table(["Internal test", "People", "Deaths", "Pairs", "Weight", "C (95% CI)"],Object.entries(bcountry.countries)
+        .sort(([a],[b])=>bcountry.shares[b]-bcountry.shares[a])
+        .map(([code,r])=>[tex(code),fmt(r.n),fmt(r.deaths),fmt(r.pairs),pct(bcountry.shares[code]),ci(r.estimates.small)]),[1,2,3,4,5]);
+    h += `<p>If each country had one third of the weight, C would move from ${dec(original.original, 4)} to ${dec(original.equal, 4)}. The paired change is ${plus(original.difference, 4)} with standard error ${dec(original.difference_se)}. Only test weights change. All three countries contributed to training, and all three results allow estimates for missing readings.</p>`;
+    const refit = book.participation[s].refit_us;
+    const refits = refit.tests;
+    const paired = (x) => plus(x.diff, 4) + " (" + plus(x.lo, 4) + ", " + plus(x.hi, 4) + ")";
+    const refitRows = (key) =>
+        ["pooled", "United States", "Costa Rica", "Japan", "complete"]
+            .filter((c) => refits[c].pairs)
+            .map((c) => {
+                const t = refits[c];
+                return [
+                    c === "pooled" ? "All" : c === "complete" ? "Every input measured" : tex(c),
+                    fmt(t.n), fmt(t.deaths), fmt(t.pairs), pct(t.estimated),
+                    dec(t.estimates.us.c, 4), dec(t.estimates[key].c, 4), paired(t.deltas[key + "-us"]),
+                ];
+            });
+    const refitTable = (key) =>
+        table(["Test group", "People", "Deaths", "Pairs", "Est. terms", "US fit", "Three-country fit", "Change (95% CI)"],
+            refitRows(key), [1, 2, 3, 4, 5, 6, 7]);
+    h += "<h2>What did the additional training records change?</h2>" +
+        "<p>We kept the measurements and smoothing settings fixed. We fitted the curves and rebuilt the missing-test estimates using only US training records. Both fits then ranked the same pairs. Each difference is the three-country fit minus the US fit.</p>";
+    h += refitTable("all");
+    const japan = refits.Japan;
+    h += `<p>In Japan, ${fmt(japan.no_selected_term)} of ${fmt(japan.n)} ${s} had none of the terms in the selected equation. For these people the full score came from other measurements. Each percentage counts estimated terms, including among people who had some real readings.</p>`;
+    if (refit.omitted.length) {
+        h += explain("Give both fits exactly the same tests at evaluation",
+            "<p>Only the three-country fit could use " + termLinks(refit.omitted) +
+            " to estimate missing readings. Here we hid it during testing. Both fits now see exactly the same information.</p>" +
+            refitTable("same"));
+    }
+    h += '<p class="share">All three countries informed the original choice of measurements. This check cannot establish performance in a new country.</p>';
     h += explain(
         "Test one survey at a time",
         rowsC(
@@ -745,9 +804,9 @@ function revisions(s, d) {
     let h = step(
         "7 · Testing the clock",
         "How did the earlier equations compare?",
-        `Both previous equations needed a dental measurement that a routine checkup rarely supplies. We tightened the access rule for all candidates, added tests missing from the inventory and repeated the analysis.`,
+        "The earlier equations were fitted in nine US surveys. We opened the search to six more samples from the US, Costa Rica and Japan, then repeated the screening and fitting.",
     );
-    h += `<p>Compare ${pathLink("test/1801", "gum attachment loss")}, ${pathLink("test/7074", "the sum of both hands’ grip maxima")} and ${pathLink("r5/newlyout", "the other access exclusions")}.</p>`;
+    h += `<p>${pathLink("test/135", "Sedimentation rate")} and ${pathLink("test/911", "five fast chair rises")} could now compete. Every row below uses the same people for both versions. The people who entered only the new analysis cannot contribute to this comparison.</p>`;
     h += table(
         ["Same participants", "N", "Deaths", "Pairs", "Earlier C", "New C", "Change"],
         ["audit", "later"].flatMap((k) =>
@@ -767,7 +826,7 @@ function revisions(s, d) {
         ),
         [1, 2, 3, 4, 5, 6],
     );
-    h += `<p>The intervals for the main paired changes include zero. Several terms changed together, so we cannot isolate the effect of removing the dental measurement.</p><p>${further(book.repo + "/releases/tag/" + v, "Earlier paper and equations")} · ${docLink("access-changes", "Decision history")}</p>`;
+    h += `<p>The intervals for the paired changes include zero. The comparison covers the whole revision. It cannot tell us the value of any one study.</p><p>${further(book.repo + "/releases/tag/" + v, "Earlier paper and equations")} · ${docLink("cohorts", "Source records")}</p>`;
     return h + pages(["robust/" + s, "Other checks"], ["years/" + s, "Calculate an example"]);
 }
 
@@ -826,7 +885,7 @@ function ageExample(s, d, which) {
     );
     h += `<h2>Add the ${terms.length} contributions</h2><p>Each input enters a fitted curve, alone or in a ratio. Every curve returns a number on the same score scale. A larger sum predicts earlier death among peers. It has no units.</p>`;
     const ix = Number(which) - 1,
-        i = terms[ix] ? ix : terms.findIndex((v) => v.metric === 7048);
+        i = terms[ix] ? ix : Math.max(0, terms.findIndex((v) => v.op === "acr"));
     let sum = 0;
     h += table(
         ["Choose a calculation", "Curve input", "Contribution", "Running sum"],
@@ -972,7 +1031,7 @@ function recovery(s, d) {
         "What goes wrong if you guess once?",
         `A good single guess often lands near the middle. Guessing once for everyone can make the reference look too uniform and leave extreme scores looking rarer than they really are.`,
     );
-    h += `<p>We hid readings in sets that were actually complete. We borrowed missing-test patterns from development participants of the same age and sex. Could we recover the age scale we had before hiding them? Here we can test all the selected terms together.</p>
+    h += `<p>We borrowed actual patterns of missing tests from development participants of the same age and sex. ${rows[0].partial ? "We could only test the part of the equation observed together. No woman in this reference had ESR. We omitted its contribution before comparing the two distributions." : "We could test the complete panel in people with all the readings measured."}</p>
  <p>First we predicted one score. Then we simulated possible readings using other tests. Finally we let age and survey inform the reference population’s missing values. A real user enters every reading, with no age input.</p>`;
     const nm = (v) => (v.omitted.length ? "Without " + termLinks(v.omitted) : "All selected terms");
     h += table(
@@ -996,7 +1055,7 @@ function recovery(s, d) {
             ]),
             [1, 2, 3],
         ) +
-            `<p>Absolute error in projected years at the 99.5th development percentile. This test is much more sensitive to the slope in older people.</p>`,
+            `<p>Absolute error in projected years at ${rows[0].partial ? "the 99.5th percentile of the partial development score" : "the score the point method labels 100 years"}. At high scores a small change in the fitted slope can shift the answer by several years.</p>`,
         true,
     );
     const old = r.point_reference;

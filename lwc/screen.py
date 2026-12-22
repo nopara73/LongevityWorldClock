@@ -5,13 +5,18 @@ from scipy.stats import false_discovery_control
 from .files import RESULTS, read_json, write_json
 from .phases import counts
 from .rank import Cluster, pairs
-from .splits import sample
+from .splits import mortality_records, sample
 
 PHASE1 = {98, 1222}
 PHASE2 = {125, 1235, 960}
 
 
 def design(universe, k):
+    if k == 94 and "hdl_stratum" in universe:
+        second = universe.wave.eq("II-1976")
+        u = universe[~second | universe.hdl_stratum.notna()].copy()
+        u.loc[second, "stratum"] = u.loc[second, "hdl_stratum"]
+        return u
     if k not in PHASE1 | PHASE2:
         return universe
     phase = 1 if k in PHASE1 else 2
@@ -26,7 +31,7 @@ def test_one(frame, x, w, r):
     base = design(frame, k)
     take = (
         base.sex.eq(r["sex"])
-        & base.dead.notna()
+        & mortality_records(base)
         & base.age.ge(r["first_age"])
         & base.age.le(r["last_age"] or 79)
         & x.loc[base.index, k].notna()

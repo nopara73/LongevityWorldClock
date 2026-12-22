@@ -171,14 +171,84 @@
     {
       "wave": "II-1976",
       "sex": 1,
-      "examined": 4361,
-      "linked": 0,
-      "deaths": 0
+      "examined": 5616,
+      "linked": 4349,
+      "deaths": 1258
     },
     {
       "wave": "II-1976",
       "sex": 2,
-      "examined": 4858,
+      "examined": 6270,
+      "linked": 4901,
+      "deaths": 887
+    },
+    {
+      "wave": "CRELES-2005",
+      "sex": 1,
+      "examined": 831,
+      "linked": 831,
+      "deaths": 448
+    },
+    {
+      "wave": "CRELES-2005",
+      "sex": 2,
+      "examined": 940,
+      "linked": 940,
+      "deaths": 423
+    },
+    {
+      "wave": "CRELES-2010",
+      "sex": 1,
+      "examined": 1088,
+      "linked": 1088,
+      "deaths": 129
+    },
+    {
+      "wave": "CRELES-2010",
+      "sex": 2,
+      "examined": 1700,
+      "linked": 1700,
+      "deaths": 130
+    },
+    {
+      "wave": "Nomura-2014",
+      "sex": 1,
+      "examined": 644,
+      "linked": 644,
+      "deaths": 52
+    },
+    {
+      "wave": "Nomura-2014",
+      "sex": 2,
+      "examined": 831,
+      "linked": 831,
+      "deaths": 42
+    },
+    {
+      "wave": "Hidaka-1993",
+      "sex": 1,
+      "examined": 453,
+      "linked": 453,
+      "deaths": 90
+    },
+    {
+      "wave": "Hidaka-1993",
+      "sex": 2,
+      "examined": 635,
+      "linked": 635,
+      "deaths": 68
+    },
+    {
+      "wave": "US-2021",
+      "sex": 1,
+      "examined": 2558,
+      "linked": 0,
+      "deaths": 0
+    },
+    {
+      "wave": "US-2021",
+      "sex": 2,
+      "examined": 3164,
       "linked": 0,
       "deaths": 0
     }
@@ -240,6 +310,21 @@
       "age_corrected": 0
     },
     "II-1976": {
+      "age_corrected": 0
+    },
+    "CRELES-2005": {
+      "age_corrected": 14
+    },
+    "CRELES-2010": {
+      "age_corrected": 10
+    },
+    "Nomura-2014": {
+      "age_corrected": 0
+    },
+    "Hidaka-1993": {
+      "age_corrected": 0
+    },
+    "US-2021": {
       "age_corrected": 0
     }
   }

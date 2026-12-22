@@ -25,6 +25,8 @@ LABELS = {
     117: ("Serum cystatin C", "Cystatin C", "mg/L"),
     118: ("Urine albumin-to-creatinine ratio", "Urine albumin / creatinine", "mg/g"),
     123: ("Serum albumin", "Serum albumin", "g/dL"),
+    135: ("Erythrocyte sedimentation rate", "Sedimentation rate", "mm/h"),
+    958: ("Serum glucose", "Serum glucose", "mg/dL"),
     1125: ("C-reactive protein", "C-reactive protein", "mg/L"),
     6641: ("Relative grip strength", "Grip / mass", "kgf/kg"),
     7074: ("Combined handgrip strength", "Both hand maxima", "kgf"),
@@ -32,7 +34,7 @@ LABELS = {
     7052: ("Weight-adjusted waist index", "Waist / square root of mass", "cm/√kg"),
 }
 # Concise labels used only where a second line would make a chart too busy.
-SHORT = {118: "Urine ACR", 106: "RDW", 7052: "Weight-adjusted waist", 1125: "CRP"}
+SHORT = {135: "ESR", 118: "Urine ACR", 106: "RDW", 7052: "Weight-adjusted waist", 1125: "CRP"}
 
 
 def dataset(stem):
@@ -111,11 +113,44 @@ def hidden_summary(side):
     return results
 
 
+def training_mix(participation, previous):
+    """How much weight in the training comparisons came from each source group?"""
+    groups = {}
+    for side in SIDES:
+        train = participation[side]["sources"]["development"]
+        for key, row in train.items():
+            label = row["country"]
+            if label == "United States":
+                label = "US · previous samples" if key in previous else "US · added samples"
+            count = groups.setdefault(label, {s: dict(n=0, share=0.0) for s in SIDES})[side]
+            count["n"] += row["n"]
+            count["share"] += row["share"]
+        if not math.isclose(sum(v[side]["share"] for v in groups.values()), 1):
+            raise ValueError(f"Check training pair weights for {side}")
+    return groups
+
+
 class Study:
     def __init__(self):
         self.sides = SIDES
         self.screen = dataset("screen")
+        # Catalogue scale only. A genotype and a methylation fraction are different
+        # readings even at the same locus. Neither count enters a screening denominator.
+        self.catalogues = read_json(ROOT / "provenance" / "comparison-sources.json")
+        self.variant_ids = self.catalogues["families"]["inventory"]["100001"]
+        self.cpg_sites = 28_200_000  # Approximate hg19 count, inventory family 100005.
+        self.dna_scale = f"{(self.variant_ids + self.cpg_sites) / 1e9:.1f} billion"
+        self.source_count = len(read_json(ROOT / "evidence" / "files.json"))
         self.coverage = dataset("coverage")
+        notes = read_json(ROOT / "evidence" / "cohort_notes.json")
+        self.cohorts = notes["sources"]
+        self.participation = dataset("participation")
+        self.training_mix = training_mix(self.participation, notes["previous_fit"])
+        self.survey_count = len(
+            set().union(*(self.participation[v]["sources"]["development"] for v in SIDES))
+        )
+        self.linked = sum(t["linked"] for t in self.coverage["waves"])
+        self.deaths = sum(t["deaths"] for t in self.coverage["waves"])
         self.screening = dataset("screening")
         self.phases = dataset("phases")
         self.supplement = dataset("supplement")

@@ -86,12 +86,12 @@ def test_validation_balances_bands_and_rejects_unstable_weakening():
 def test_frozen_shared_smoothing_formulas_and_scales(side):
     expected = {
         "men": (
-            "98ae36f46c3e96f224b73bfc285862267b683bfe45a60614d1eeddf0035a26f2",
-            "9516253c67efd11cd46755a0fc7e7c49fe646f72a9fd3037cc784ff581b1d1d3",
+            "c7f14e859eff847e461fbcc68627015fcc247eb0d0be0709f84b0e708b4ac904",
+            "2653630796087b656b7d82d09bb74ddc0d9e2d251ad8c4cda10d97470557c800",
         ),
         "women": (
-            "9682e8a1e0cece225d4c16263978ef6749c3375490e1af257a47bc98909423cd",
-            "832741fffba442d122a917b09d201488051cc1beda7fc6ad484cdcf120771af6",
+            "cd4f21ffc30866404ae5d8029c86eb4551ba2ac0372021d1b484b0f51ecd2d56",
+            "b04e2f9d92b8078126ce887dfe1bdcc50ade4383ed0bfc536062df39cebb22f2",
         ),
     }
     for tag, digest in zip(("formula", "years"), expected[side], strict=True):
@@ -115,7 +115,7 @@ def test_all_released_curves_and_tail_comparisons(side):
         assert record["metric"] == new["metric"]
         replay = choose(record["runs"], study["grid"])
         assert replay["rho"] == record["rho"]
-        shared_turns = {"men": {20: 1}, "women": {85: 1, 123: 1}}
+        shared_turns = {"men": {}, "women": dict.fromkeys([7, 20, 84, 106, 118, 135, 958, 1125], 1)}
         assert len(describe(old)["turns"]) == shared_turns[side].get(old["metric"], 0)
         current = describe(new)
         assert current["flat"] == shape["flat"]
@@ -185,21 +185,28 @@ def test_known_shape_counts_come_from_all_repeats():
 
 
 def test_shared_waist_reading_can_reverse_a_single_term():
-    terms = {t["metric"]: t for t in formula("men")["terms"]}
+    terms = {t["metric"]: t for t in formula("women")["terms"]}
 
     def pair(cm):
         waist = contribution(terms[20], cm)
-        return waist, waist + contribution(terms[7048], cm / 55)
+        return waist, waist + contribution(terms[7048], cm / 45)
 
-    start, end = pair(90), pair(100)
+    start, end = pair(70), pair(80)
     assert start[0] > end[0]
     assert start[1] < end[1]
 
 
 def test_revised_curves_allow_multiple_turns_and_plateaus():
     terms = {t["metric"]: t for t in formula("women")["terms"]}
-    turns = describe(terms[123])["turns"]
-    assert [p["kind"] for p in turns] == ["min", "max", "min"]
-    assert [p["at"] for p in turns] == pytest.approx([4.07644, 4.22656, 4.44386], abs=0.00001)
-    assert contribution(terms[84], 650) == contribution(terms[84], 690)
-    assert contribution(terms[84], 300) > contribution(terms[84], 650)
+    turns = describe(terms[7])["turns"]
+    assert [p["kind"] for p in turns] == ["min"]
+    assert turns[0]["at"] == pytest.approx(123.632641, abs=0.00001)
+    assert contribution(terms[7], 95) > contribution(terms[7], 123) < contribution(terms[7], 150)
+    # Four of the leave-group-out refits have two glucose lows.
+    study = read_json(RESULTS / "curvature-women.json")
+    i = study["ids"].index(958)
+    kinds = [[p["kind"] for p in x["shapes"][i]["turns"]] for x in study["stability"]]
+    assert kinds.count(["min", "max", "min"]) == 4
+    flow = next(t for t in formula("men")["terms"] if t["metric"] == 84)
+    assert contribution(flow, 900) == contribution(flow, 950)
+    assert contribution(flow, 300) > contribution(flow, 900)

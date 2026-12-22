@@ -2,9 +2,9 @@
 
 import re
 
-import numpy as np
 import pandas as pd
 
+from .second import second_examination
 from .source import RAW, fixed
 
 
@@ -37,8 +37,46 @@ def nhefs():
 
 def historical():
     early = nhefs()
-    lab = fixed("DU4800", "N1LB0144 N1LB0104 N1LB0242 N1LB0246 N1LB0280")
-    med = fixed("DU4233", "N1ME0144 N1ME0104 N1ME0362")
+    fields = [
+        144,
+        104,
+        227,
+        231,
+        232,
+        236,
+        237,
+        241,
+        242,
+        246,
+        247,
+        251,
+        252,
+        255,
+        256,
+        260,
+        261,
+        265,
+        266,
+        270,
+        271,
+        274,
+        277,
+        280,
+        463,
+        466,
+        469,
+        472,
+        475,
+        526,
+        529,
+    ]
+    lab = fixed("DU4800", " ".join(f"N1LB{n:04d}" for n in fields))
+    med = fixed("DU4233", "N1ME0144 N1ME0104 N1ME0362 N1ME0228 N1ME0231 N1ME0718 N1ME0721")
+    body = fixed(
+        "DU4111",
+        "N1BM0144 N1BM0104 N1BM0217 N1BM0220 N1BM0224 N1BM0227 "
+        "N1BM0231 N1BM0234 N1BM0260 N1BM0265 N1BM0266 N1BM0273",
+    )
     ecg = fixed("nh1ecg", "HSAGEIR HSSEX ECPRATE")
 
     def align(d, age, sex):
@@ -48,19 +86,58 @@ def historical():
 
     lab = align(lab, "N1LB0144", "N1LB0104")
     med = align(med, "N1ME0144", "N1ME0104")
+    body = align(body, "N1BM0144", "N1BM0104")
     ecg = align(ecg, "HSAGEIR", "HSSEX")
-    early["temp"] = ((med.N1ME0362 / 10 - 32) * 5 / 9).where(
+    early["v10"] = ((med.N1ME0362 / 10 - 32) * 5 / 9).where(
         med.N1ME0362.between(860, 1100) & early.SWSP2.gt(0)
     )
-    early["magnesium"] = lab.N1LB0242.where(lab.N1LB0246.eq(0) & lab.N1LB0242.lt(8000)) / 200
-    early["esr"] = lab.N1LB0280.where(lab.N1LB0280.between(1, 72))
-    early["rate"] = ecg.ECPRATE.where(ecg.ECPRATE.between(20, 250))
-    # NHANES II is used only for the young portion of the ECG reference.
-    second = fixed("nh2ecg", "HSAGEIR HSSEX SDPPSU SDPSTRA WTPFEX ECPRATE ECPQRS ECPQT")
-    second = second.rename(
-        columns=dict(HSAGEIR="age", HSSEX="sex", SDPPSU="psu", SDPSTRA="stratum", WTPFEX="weight")
-    )
-    second = second[second.age.between(20, 79) & second.weight.gt(0)].copy()
-    second["wave"] = "II-1976"
-    second["dead"] = second["months"] = np.nan
-    return early, second
+    early["v133"] = lab.N1LB0242.where(lab.N1LB0246.eq(0) & lab.N1LB0242.lt(8000)) / 200
+    early["v135"] = lab.N1LB0280.where(lab.N1LB0280.between(1, 72))
+    early["v558"] = ecg.ECPRATE.where(ecg.ECPRATE.between(20, 250))
+    early["v718"] = 60000 / early.v558
+    early["v528"] = med.N1ME0228.where(med.N1ME0228.between(70, 300))
+    early["v529"] = med.N1ME0718.where(med.N1ME0718.between(70, 300))
+    # The middle pressure was recumbent. Only the other two were seated.
+    early["v7"] = (early.v528 + early.v529) / 2
+    early["v8"] = (
+        med.N1ME0231.where(med.N1ME0231.between(1, 240))
+        + med.N1ME0721.where(med.N1ME0721.between(1, 240))
+    ) / 2
+    for k, col, flag, divisor, upper in [
+        ("v28", 217, 220, 10, 672),
+        ("v474", 224, 227, 10, 650),
+        ("v438", 231, 234, 10, 660),
+        ("kg", 260, 265, 100, 77699),
+        ("cm", 266, 273, 10, 7699),
+    ]:
+        value = body[f"N1BM{col:04d}"]
+        early[k] = value.where(body[f"N1BM{flag:04d}"].eq(0) & value.between(1, upper)) / divisor
+    # Explicit decimal places and imputation flags from the 4800 data dictionary.
+    for k, col, flag, divisor, upper in [
+        (124, 227, 231, 10, 133),
+        (123, 232, 236, 10, 61),
+        (95, 237, 241, 1, 7776),
+        (100, 247, 251, 10, 7776),
+        (101, 252, 255, 1, 776),
+        (127, 256, 260, 1, 7776),
+        (128, 261, 265, 1, 7776),
+        (129, 266, 270, 10, 1000),
+        (111, 271, None, 1, 157),
+        (112, 274, None, 10, 54),
+        (864, 463, None, 10, 125),
+        (115, 466, None, 10, 125),
+        (850, 469, None, 10, 75),
+        (110, 472, None, 10, 490),
+        (109, 475, None, 10, 90),
+        (102, 526, None, 100, 699),
+        (108, 529, None, 10, 560),
+    ]:
+        value = lab[f"N1LB{col:04d}"]
+        good = value.between(1, upper)
+        if flag:
+            good &= lab[f"N1LB{flag:04d}"].eq(0)
+        early[f"v{k}"] = value.where(good) / divisor
+    early["v103"] = 10 * early.v101 / early.v102
+    early["v104"] = 10 * early.v100 / early.v102
+    early["v105"] = 100 * early.v100 / early.v101
+    return early, second_examination()

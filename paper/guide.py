@@ -4,10 +4,9 @@ from collections import Counter
 from textwrap import dedent
 from urllib.parse import quote
 
-from lwc.files import ROOT, read_json
-
 from .metadata import RESEARCH, download, reader
 from .research import catalogue
+from .sources import sources
 from .study import SIDES, interval
 
 
@@ -63,7 +62,7 @@ def guide(info, study):
 
     Start with the 2011–14 US health surveys and you can test handgrip strength. Start a few years earlier and you can test thigh circumference instead. Your choice of survey has already settled which of the two gets a chance.
 
-    We started by looking for ways to measure people, wherever we could find them. We collected entries from population surveys, clinical recommendations, laboratory catalogues, fitness tests, consumer devices and research studies.
+    We searched population surveys, clinical recommendations, laboratory catalogues, fitness tests, consumer devices and research studies. Just two families, {raw_link(100001, "genetic variants")} and {raw_link(100005, "DNA methylation")}, account for [roughly {study.dna_scale} possible readings](coverage.md#how-big-are-the-groups-we-considered-together).
 
     **{link("inventory", "Explore the complete inventory →")}** · {link("inventory/new", f"{additions} additions and their outcomes")} · [Other clocks’ starting points](clocks.md)
 
@@ -72,9 +71,7 @@ def guide(info, study):
     {categories.strip().replace(chr(10), chr(10) + "    ")}
     | {link("inventory/individual", f"All {len(counts)} categories")} | **{cnt[0]:,}** |
 
-    A list of every possible genetic test would bury the rest of the inventory. We gave {raw_link(100001, "inherited variants")} one row with a common reason for exclusion. The source catalogue alone has about 1.17 billion identifiers. For mixed families, like {raw_link(100042, "blood chemistry")}, follow the individual tests.
-
-    Counting {link("inventory/families", str(r["family_rows"]) + " families")} alongside the individual entries gives **{r["inventory_rows"]:,} rows**. We can [estimate the scale of the catalogues](coverage.md), though overlap prevents a reliable total.
+    The table counts individual entries. Another {link("inventory/families", str(r["family_rows"]) + " rows")} cover whole families. For instance, the same rule excludes every inherited variant because your genotype stays fixed. For {raw_link(100042, "blood chemistry")}, each test needs its own decision.
 
     The list still has a counting problem. Blood pressure can mean two readings. {raw_link(13, "Heart rate variability")} gives us six. And sometimes two lab reports use different names for the same thing.
 
@@ -123,7 +120,7 @@ def guide(info, study):
 
     You can book a dental appointment. Will you leave with **{test(1801, "mean attachment loss")}** across the same teeth and sites the study used? A routine checkup usually won’t give you that number.
 
-    Both previous equations required it. We rechecked every test that reached this stage, including earlier rejections, against one standard. Can an ordinary person obtain the exact number the equation requires? For each test that passed, we checked the research and asked whether someone could change the result.
+    An earlier version required it for everyone. We rechecked every test that reached this stage, including earlier rejections. People had to be able to obtain the actual number with everyday equipment, a gym, a routine visit or common lab work. For each test that passed, we checked the research and asked whether someone could change the result.
 
     | Round | Keep it if… | Kept | Removed |
     |---|---|---:|---:|
@@ -151,7 +148,9 @@ def guide(info, study):
 
     A single blood pressure measurement gives two numbers. Across adulthood the typical {test(7, "systolic reading")} rises. The {test(8, "diastolic reading")} rises, then falls. If the second number is the same at 35 and 75, which part of that curve should count as aging?
 
-    First we needed an age profile. We also needed survival follow-up on people who took the test, so we could investigate late reversals and eventually check the prediction. Different studies could supply the two. We kept men and women separate from here on.
+    We needed measurements across adult ages and records of who lived how long after the exam. The same study needn’t supply both. For {test(911, "five fast chair rises")}, a Chilean study helped describe younger adults. Two Costa Rican cohorts followed older adults after the test. Those records also entered our search for combinations.
+
+    We kept the tests for men and women separate, including decisions about which ages to study. [Which studies could we use?](cohorts.md)
 
     Of {cnt[7]} candidates, {bysex[8]["either"]} had usable data for at least one sex. Missing data cost us {test(6462, "one widely recorded measure of heart rate variability")}. {link("surveys", "See the surveys, participants and follow-up")}.
 
@@ -196,6 +195,8 @@ def guide(info, study):
 
     In women we had {sbp[1]["deaths"]:,} deaths for pressure and {grip[1]["deaths"]:,} for combined grip. The smaller pressure result was more precise. We required C above 0.50 in the expected direction and an adjusted p-value at most 0.05. Pressure passed ({sbp[1]["q"]:.4f}). Combined grip narrowly missed ({grip[1]["q"]:.4f}).
 
+    Why does {test(53, "best grip")} survive? The sum of the best readings from both hands requires measurements on both sides. Costa Rica measured one hand. It could contribute to the best effort test, which had {study.single[2, 53]["deaths"]:,} deaths in women, but it couldn’t supply the missing hand. The protocols still differ. [Check the effect of excluding Costa Rica](cohorts.md#what-changed).
+
     We applied Benjamini–Hochberg separately within each sex because testing many candidates gives more chances for a lucky result. A single direction can miss a U-shaped link. We checked that [separately](criteria.md#could-this-screen-miss-a-curved-association).
 
     {link("r11/all?sex=men", "Every result for men")} · {link("r11/all?sex=women", "Every result for women")} · [All counts and intervals](eligibility.md)
@@ -221,7 +222,7 @@ def guide(info, study):
 
     In women, {test(7080, "triglycerides divided by HDL")} and the {test(7081, "atherogenic index of plasma")} ranked exactly the same pairs correctly. Both scored {study.single[2, 7080]["c"]:.6f}. One formula changes the units and takes a logarithm. Neither operation can change who ranks first. Giving both a place in the model would count the same evidence twice.
 
-    We kept one version when the rankings were interchangeable and the protocols agreed. We preferred visit averages to individual readings and left out a test available only in a much earlier study. That left {link("joint/men", str(len(men["path"]["panels"]["full"]["ids"])) + " candidates for men")} and {link("joint/women", str(len(women["path"]["panels"]["full"]["ids"])) + " for women")}.
+    We kept one version of equivalent rankings and preferred the visit average to individual pressure readings. We gave every other finalist a chance, including a blood test measured in the early 1970s and a chair test found only in Costa Rica. That left {link("joint/men", str(len(men["path"]["panels"]["full"]["ids"])) + " candidates for men")} and {link("joint/women", str(len(women["path"]["panels"]["full"]["ids"])) + " for women")}.
 
     A harder case is {test(20, "waist size")} and {test(7048, "waist divided by thigh size")}. They share a tape reading but they can rank people differently. We counted each underlying measurement once. We grouped strongly correlated tests and limited how much influence a group could get simply by having more members. {sides("groups")}
 
@@ -236,9 +237,9 @@ def guide(info, study):
 
     We tried combinations at every budget, taking turns to leave out one of five groups of development participants. Different groups can produce different selections. These averages describe how the search worked at each budget. [See every combination selected](full-results.md).
 
-    The search settled on **{len(men["formula"]["fields"])} readings for men** and **{len(women["formula"]["fields"])} for women**. Both use waist, thigh, peak expiratory flow, red cell distribution width, blood albumin, urine albumin and urine creatinine. The women’s equation also uses fasting glucose and mid-expiratory flow.
+    The search settled on **{len(men["formula"]["fields"])} readings for men** and **{len(women["formula"]["fields"])} for women**. Both use two lung measurements, blood albumin, red cell distribution width, C-reactive protein and a urine albumin-to-creatinine ratio. The women’s equation adds systolic pressure, waist, thigh, serum glucose and erythrocyte sedimentation rate (ESR).
 
-    Finally we let the association bend separately for each test. For example, the {link("bends/women", "women’s fasting glucose curve")} has a low point. In the {link("bends/men", "men’s equation")}, the search retained the same smoothing for every term. To find out whether these choices help, we need people outside the search.
+    The search also allowed each association to bend. The {link("bends/women", "women’s pressure curve")} turns upward at both ends. The {link("bends/men", "men’s curves")} level off without turning back. These shapes describe the fit. To check their predictive value we need people outside the search.
 
     [Next → Testing the equations](performance.md) · [Model and search details](fitting.md)
     """,
@@ -253,6 +254,8 @@ def guide(info, study):
         u = d["audit"]["all"]["retained"]
         return f"{u['fraction']:.1%} ({u['lo']:.1%}–{u['hi']:.1%})"
 
+    direct = study.participation["women"]["direct"]["results"]
+    diff = direct["deltas"]["reconstructed-observed_sum"]
     section(
         "performance",
         f"""
@@ -269,7 +272,9 @@ def guide(info, study):
 
     We can’t subtract these rows to measure the cost of missing data. The rows include different people from different surveys. For a fair comparison with the full panel, both equations had to rank the same pairs. That required estimates.
 
-    The shorter panels kept **{retained(men)}** of the full panel’s improvement over chance in men and **{retained(women)}** in women when we estimated missing inputs. Both intervals cross 95%. The women’s full panel beat the shorter one by 0.023 in C (95% interval 0.003 to 0.042). We can see a loss in accuracy without knowing if it exceeded the 5% allowance.
+    The shorter panels kept **{retained(men)}** of the full panel’s improvement over chance in men and **{retained(women)}** in women when we estimated missing inputs. Both intervals cross 95%. The development target was a way to choose a panel. Neither test result establishes that we achieved it.
+
+    **What can we check directly in women?** {direct["n"]:,} women had every input except ESR. The measured part of the equation scored {direct["estimates"]["observed_sum"]["c"]:.3f}. Adding an estimate of ESR changed C by {diff["diff"]:+.4f} ({diff["lo"]:+.4f} to {diff["hi"]:+.4f}) on the same {direct["pairs"]:,} pairs. We still need a test with real ESR alongside the other readings. [Where the study is most exposed to missing data](cohorts.md#what-changed).
 
     | Look closer | Men | Women |
     |---|---|---|
@@ -313,14 +318,15 @@ def guide(info, study):
     table = ("\n    ").join(scale_rows)
     changes = ("\n    ").join(method_changes)
     q = men["reference"]["synthetic"]
+    rankings = [r for side in SIDES for r in study.reference[side]["all_pairs"].values()]
     section(
         "years",
         f"""
     # What does a biological age of 45 mean?
 
-    In our example, a man has a waist of {men["example"]["waist"]} cm and a thigh circumference of {men["example"]["thigh"]} cm. His waist-to-thigh ratio is {men["example"]["waist"] / men["example"]["thigh"]:.3f}. We look up the contributions of both his waist and that ratio. After adding the other terms his score is **{q["score"]:.6f}**.
+    In our example a man has {men["example"]["urine_albumin"]} mg/L of albumin and {men["example"]["urine_creatinine"]} mg/dL of creatinine in the same urine sample. That gives 100 × {men["example"]["urine_albumin"]} ÷ {men["example"]["urine_creatinine"]} = **{100 * men["example"]["urine_albumin"] / men["example"]["urine_creatinine"]:.1f} mg/g**. We look up the contribution of that ratio. After adding the other five terms his score is **{q["score"]:.6f}**.
 
-    {link("years/men", "Follow all seven readings in the men’s example")} · {link("years/women", "Follow all nine in the women’s example")}
+    {link("years/men", "Follow all seven readings in the men’s example")} · {link("years/women", "Follow all twelve in the women’s example")}
 
     We could look for an age with exactly that median score. But what if he scores below the median at every age?
 
@@ -330,10 +336,11 @@ def guide(info, study):
 
     A reading of 45 means the fractions add up to 27 years above the floor of 18. Someone can beat the median in every room and still have many people below them. The median age-20 reading is **{men["reference"]["annual"][2]["median"]:.1f}** years for men and **{women["reference"]["annual"][2]["median"]:.1f}** for women. This scale would be a poor way to guess someone’s birthday.
 
-    - **Missing readings.** Filling each gap with a single expected value can squeeze scores toward the middle. For the reference we instead drew 1,024 possible profiles per person from their age and available measurements. A complete record stays the same across all draws. The personal formula takes all the listed readings and never asks for age. {sides("recovery")}
+    - **Who’s in each room?** We chose a single reference population, the US health surveys from 1988 to 2018. Comparing each score against the same mix of survey programs keeps the meaning of a year from changing with the mix of countries at each age.
+    - **Missing readings.** A single estimate can squeeze scores toward the middle. We drew 1,024 possible profiles per person using age and available measurements. Every woman in the reference needed an estimate for ESR. We could check the remaining terms together, leaving extra uncertainty about the women’s scale. Your own calculation requires all readings and never asks for age. {sides("recovery")}
     - **Beyond 79.** We projected the trend at 55–79 upward without a ceiling. The answer at high scores depends strongly on that assumption. Change it and see how much the result moves. {sides("projection")}
 
-    The scale describes a position in these reference groups. It cannot tell you how long you’ll live or what a treatment would change.
+    We checked the conversion on all {sum(r["pairs"] for r in rankings):,} internal and later test pairs. Before display rounding, every pair kept its original ranking. The scale describes a position in these reference groups. It cannot tell you how long you’ll live or what a treatment would change.
 
     <details>
     <summary>Look up a few scores and compare the two ways of estimating missing tests</summary>
@@ -355,7 +362,7 @@ def guide(info, study):
     [Age-scale mathematics](scale.md) · [Technical appendix](reproduce.md) · [Return to the equations](../README.md)
     """,
     )
-    origin = read_json(ROOT / "provenance" / "comparison-sources.json")
+    origin = study.catalogues
     documents = {item["key"]: item["url"] for item in origin["documents"]}
     titles = [
         ("NHANES", "nhanesL", "NHANES examination and lab listings, 1999–2023"),
@@ -426,9 +433,9 @@ def guide(info, study):
 
     ## How big are the groups we considered together?
 
-    Two catalogues illustrate the scale. The [dbSNP snapshot]({documents["dbsnp"]}) lists 1,172,689,405 live identifiers. At about [28.2 million CpG positions]({c["raw"][100005]["urls"][0]}) on a human reference genome, a lab could also measure the fraction of DNA molecules carrying a methylation mark.
+    The [dbSNP snapshot]({documents["dbsnp"]}) lists {study.variant_ids:,} live variant identifiers. At about [{study.cpg_sites / 1e6:.1f} million CpG positions]({c["raw"][100005]["urls"][0]}) on a human reference genome, a lab could also measure the fraction of DNA molecules carrying a methylation mark.
 
-    That gives **roughly 1.20 billion potential site-level readouts** under those two conventions. A genotype and a methylation fraction at the same location answer different questions. The variant catalogue includes entries outside our inherited-variant decision. The estimate counts neither independent traits nor tests performed on one person.
+    That gives **roughly {study.dna_scale} possible readings**. A genotype and a methylation fraction at the same location answer different questions. The variant catalogue includes entries outside our inherited-variant decision. This estimate describes catalogue coverage. It cannot tell us how many independent traits a person has.
 
     The other catalogues overlap and have incompatible units. For example the CDC lists 420 chemical names in individual specimens and 77 in pools, but only 424 different names across both lists. We kept the family counts separate. One shared exclusion covers the stated scope of a family. We cannot say every member passed earlier steps. For mixed families, only the linked individual entries received decisions.
 
@@ -441,4 +448,5 @@ def guide(info, study):
     [Browse the whole list]({reader(info)}) · [Continue to the first filter](filters.md) · [Catalogue comparison details](../provenance/README.md#comparing-catalogues)
     """,
     )
+    files["docs/cohorts.md"] = sources(study, link)
     return files

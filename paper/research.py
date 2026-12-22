@@ -19,7 +19,7 @@ DIR = Path(__file__).parent
 ROUNDS = [
     (
         "Where should we look for biomarkers?",
-        "A survey can tell us how well its own tests performed. To see what that choice leaves out, we also collected measurements from clinical catalogues, research studies, devices and performance tests.",
+        "Two DNA catalogues alone cover about {dna_scale} possible readings. We grouped large families in single rows so you can still find a test like grip strength.",
     ),
     (
         "What counts as one measurement?",
@@ -210,7 +210,7 @@ def for_readers(info, study):
     return dict(
         **cat,
         models=models,
-        rounds=ROUNDS,
+        rounds=[(ROUNDS[0][0], ROUNDS[0][1].format(dna_scale=study.dna_scale)), *ROUNDS[1:]],
         version=info["version"],
         repo=BASE,
         latest=CALCULATOR,
@@ -219,6 +219,9 @@ def for_readers(info, study):
         counts=study.screen,
         bySex={**study.phases["summary"], "r11": study.screening["summary"]},
         coverage=dataset("coverage"),
+        participation=study.participation,
+        trainingMix=study.training_mix,
+        cohorts=study.cohorts,
         files={k: r["url"] for k, r in files.items()},
         formula={
             k: dict(fields=ingredients(k), calc=DERIVED[k][1] if k in DERIVED else None)

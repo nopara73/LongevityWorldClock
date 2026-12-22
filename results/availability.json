@@ -634,7 +634,7 @@
   {
     "metric": 135,
     "name": "Erythrocyte sedimentation rate",
-    "unit": "NHANES I scale",
+    "unit": "mm/h",
     "status": "Measured",
     "source": null,
     "note": null
@@ -923,9 +923,9 @@
     "metric": 911,
     "name": "Five-times sit-to-stand completion time (5×STS)",
     "unit": "s",
-    "status": "No matched data",
-    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10736589/",
-    "note": "No qualifying file"
+    "status": "Measured",
+    "source": null,
+    "note": null
   },
   {
     "metric": 915,
@@ -1211,9 +1211,9 @@
     "metric": 1097,
     "name": "Dehydroepiandrosterone sulfate",
     "unit": "µg/dL",
-    "status": "No matched data",
-    "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2021/DataFiles/TST_L.htm",
-    "note": "LBXDHE · DHEAS (µg/dL)"
+    "status": "Measured",
+    "source": null,
+    "note": null
   },
   {
     "metric": 1098,
@@ -1331,9 +1331,9 @@
     "metric": 1224,
     "name": "Cholesterol, LDL, Measured",
     "unit": "mg/dL",
-    "status": "No matched data",
-    "source": "https://zenodo.org/records/14460947",
-    "note": "Test or age mismatch"
+    "status": "Measured",
+    "source": null,
+    "note": null
   },
   {
     "metric": 1226,

@@ -1,0 +1,176 @@
+{
+  "previous_fit": [
+    "III",
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H"
+  ],
+  "sources": [
+    {
+      "title": "NHANES I and NHEFS",
+      "waves": [
+        "I-1971"
+      ],
+      "country": "United States",
+      "period": "1971–75",
+      "access": "Public CDC files",
+      "details": "We matched the first examination to the 1992 follow-up by survey ID and checked sex and age. Survey weights differ between the nutrition and detailed examination samples. Sedimentation rate was recorded only here.",
+      "caveat": "The field laboratory measured sedimentation once. Its units are mm/h. Agreement with a particular modern assay is unknown. We censored at the last known month alive and checked death months against the registry.",
+      "links": {
+        "Study": "https://wwwn.cdc.gov/nchs/nhanes/nhefs/",
+        "Vital status": "https://wwwn.cdc.gov/Nchs/data/nhefs/1992vital.pdf",
+        "Lab codes": "https://wwwn.cdc.gov/Nchs/data/nhanes1/4800.pdf#page=45",
+        "Lab protocol": "https://wwwn.cdc.gov/Nchs/data/nhanes1/manuals/15a71_73.pdf#page=141",
+        "ESR units": "https://pubmed.ncbi.nlm.nih.gov/8426384/"
+      }
+    },
+    {
+      "title": "NHANES II",
+      "waves": [
+        "II-1976"
+      ],
+      "country": "United States",
+      "period": "1976–80",
+      "access": "Public CDC files",
+      "details": "The mortality study followed participants aged 30 and over through 1992. We matched all 9,252 IDs and checked age, sex, stratum, sampling unit and weight on three examination tapes. Two records lacked usable dates. Younger adults inform the curves.",
+      "caveat": "We used seated pressures, removed flagged imputations and required a morning draw after a recorded 10–16 hour fast for fasting measures. Serum creatinine has substantial nonresponse and incomplete lab quality records.",
+      "links": {
+        "Study": "https://wwwn.cdc.gov/nchs/nhanes/nhanes2/Default.aspx",
+        "Mortality archive": "https://ftp.cdc.gov/pub/health_statistics/nchs/datasets/NH2MS/",
+        "Lab codes": "https://wwwn.cdc.gov/nchs/data/nhanes2/5411.pdf",
+        "Examination": "https://wwwn.cdc.gov/nchs/data/nhanes2/5302.pdf",
+        "Anthropometry": "https://wwwn.cdc.gov/nchs/data/nhanes2/5301.pdf"
+      }
+    },
+    {
+      "title": "NHANES III",
+      "waves": [
+        "III"
+      ],
+      "country": "United States",
+      "period": "1988–94",
+      "access": "Public CDC files",
+      "details": "The examination ID links laboratory and physical measurements to the public 2019 mortality release. This is the earliest survey in the US reference for years.",
+      "caveat": "A phase-specific lab can cover only part of the survey. Single-measurement tests use the applicable subsample weights. The joint model uses examination weights.",
+      "links": {
+        "Study": "https://wwwn.cdc.gov/nchs/nhanes/nhanes3/Default.aspx",
+        "Mortality": "https://www.cdc.gov/nchs/linked-data/mortality-files/"
+      }
+    },
+    {
+      "title": "Continuous NHANES",
+      "waves": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H"
+      ],
+      "country": "United States",
+      "period": "1999–2014",
+      "access": "Public CDC files",
+      "details": "Eight two-year survey waves. Each has a separate set of comparisons, even if its field names match the preceding wave. For example, handgrip is available in 2011–14.",
+      "caveat": "US public mortality files through 2019 contain some perturbed follow-up times. A field can be absent because a test was unavailable, the participant was ineligible, or the reading did not meet the protocol.",
+      "links": {
+        "Study": "https://www.cdc.gov/nchs/nhanes/",
+        "Mortality": "https://www.cdc.gov/nchs/linked-data/mortality-files/"
+      }
+    },
+    {
+      "title": "Continuous NHANES",
+      "waves": [
+        "I",
+        "J"
+      ],
+      "country": "United States",
+      "period": "2015–18",
+      "access": "Public CDC files",
+      "details": "These two waves are a later check on the ranking. They also contribute to the US population reference after fitting.",
+      "caveat": "Follow-up ends in 2019. Both sets of results have been examined before. Neither is a new confirmation.",
+      "links": {
+        "Study": "https://www.cdc.gov/nchs/nhanes/",
+        "Mortality": "https://www.cdc.gov/nchs/linked-data/mortality-files/"
+      }
+    },
+    {
+      "title": "CRELES, original cohort",
+      "waves": [
+        "CRELES-2005"
+      ],
+      "country": "Costa Rica",
+      "period": "2004–06",
+      "access": "Harvard Dataverse guestbook",
+      "details": "An older-adult cohort. We joined the main form, anthropometry, biomarkers and register by target participant. We used the study’s adjusted assays only where a specimen was recorded. The peak-flow value is the best of three attempts.",
+      "caveat": "Grip is the better of two efforts on the dominant hand. The fasting protocol requested 14 hours without an individual duration. We treated health areas as clusters within one stratum. This approximates the sampling design.",
+      "links": {
+        "Study": "https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/7AUOAO",
+        "Mortality file": "https://dataverse.harvard.edu/file.xhtml?fileId=11002819"
+      }
+    },
+    {
+      "title": "CRELES, retirement cohort",
+      "waves": [
+        "CRELES-2010"
+      ],
+      "country": "Costa Rica",
+      "period": "2010–11",
+      "access": "Harvard Dataverse guestbook",
+      "details": "We used target respondents from wave one with their sampling weights and primary sampling units. We matched both CRELES cohorts to the same mortality register. For survivors, follow-up stops at the earlier of loss or the registry cutoff.",
+      "caveat": "Spouses have a different sampling frame. We excluded them. CRP was recorded in whole mg/L. A zero does not establish a concentration, so we also tested the ranking with all zeros tied below positive readings.",
+      "links": {
+        "Study": "https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/7AUOAO",
+        "Mortality file": "https://dataverse.harvard.edu/file.xhtml?fileId=11002819"
+      }
+    },
+    {
+      "title": "Hidaka",
+      "waves": [
+        "Hidaka-1993"
+      ],
+      "country": "Japan",
+      "period": "1993",
+      "access": "Open journal supplement",
+      "details": "Of 1,182 people in the worksheet, 230 died and 122 had disability recorded while alive. Only a death counted as an event. Follow-up is in years. We checked sex against all three outcome groups.",
+      "caveat": "The original authors excluded people with some illnesses. Most samples were nonfasting. We did not treat a single pressure field as the mean of two seated readings. The Japanese cohorts use unit weights and individual sampling units.",
+      "links": {
+        "Study and S1 data": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0265637"
+      }
+    },
+    {
+      "title": "Nomura",
+      "waves": [
+        "Nomura-2014"
+      ],
+      "country": "Japan",
+      "period": "2014",
+      "access": "Open journal supplement",
+      "details": "The supplement gives individual days to death or last follow-up. We excluded four rows with conflicting duplicated identifiers, checked the weight and height units against BMI and reversed the log transforms for triglycerides and HbA1c.",
+      "caveat": "The paper’s total days differ from the worksheet sum. We used the individual durations, whose mean agrees with the report. Thigh circumference was measured below the gluteal fold. We excluded it from the mid-thigh ratio.",
+      "links": {
+        "Study and data": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0292287"
+      }
+    },
+    {
+      "title": "NHANES, hormone subsample",
+      "waves": [
+        "US-2021"
+      ],
+      "country": "United States",
+      "period": "2021–23",
+      "access": "Public CDC files",
+      "details": "The hormone file gives a young adult comparison for DHEA-S. Each examination has a measured value, age, sex and subsample weight when available.",
+      "caveat": "No matching public death linkage was available. These records contribute no deaths or pairs.",
+      "links": {
+        "Laboratory methods": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2021/DataFiles/TST_L.htm"
+      }
+    }
+  ]
+}

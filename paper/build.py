@@ -81,7 +81,7 @@ def save_text(target, files):
         dest.write_text(source, encoding="utf-8", newline="\n")
 
 
-def verify_pdf(path, info):
+def verify_pdf(path, info, generated=()):
     reader = PdfReader(path, strict=True)
     auth = ", ".join(info["authors"])
     if reader.metadata.author != auth or info["version"] not in reader.metadata.title:
@@ -119,7 +119,8 @@ def verify_pdf(path, info):
     for url in links:
         if url.startswith(BASE + "/blob/"):
             prefix = f"{BASE}/blob/{info['version']}/"
-            if not url.startswith(prefix) or not (ROOT / url.removeprefix(prefix)).is_file():
+            target = url.removeprefix(prefix)
+            if not url.startswith(prefix) or not ((ROOT / target).is_file() or target in generated):
                 raise ValueError(f"Invalid source reference {url}")
     if not required <= links:
         raise ValueError("Paper has missing release or source links")
@@ -136,7 +137,7 @@ def verify_pdf(path, info):
                 page.close()
 
 
-def build(out: Path, info, study):
+def build(out: Path, info, study, generated=None):
     metadata.validate(info)
     # Date the deterministic PDF at the release's UTC midnight.
     date = datetime.fromisoformat(info["date"]).replace(tzinfo=UTC)
@@ -149,7 +150,7 @@ def build(out: Path, info, study):
             os.environ.pop("SOURCE_DATE_EPOCH", None)
         else:
             os.environ["SOURCE_DATE_EPOCH"] = previous
-    verify_pdf(pdf, info)
+    verify_pdf(pdf, info, generated if generated is not None else pages(info, study))
     html = explorer.render(out, info, study)
     body = html.read_text(encoding="utf-8")
     if "@@" in body or info["version"] not in body:
@@ -183,7 +184,7 @@ def main():
         if drift:
             raise ValueError(f"Unpublished changes to {drift}. Use --preview to inspect them.")
     print(f"Building {info['version']} from {info['source']} · {', '.join(info['authors'])}")
-    print(build(out / "pdf", info, study))
+    print(build(out / "pdf", info, study, files))
     if args.preview or args.release:
         save_text(out / "text" if args.preview else ROOT, files)
         # The release commit must contain every generated chapter, including new ones.

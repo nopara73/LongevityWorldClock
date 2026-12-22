@@ -248,7 +248,13 @@ def correction(doc, s):
 
 
 def recovery(doc, s):
-    panels = [(side.title(), s[side]["reference"]["recovery"][side]) for side in SIDES]
+    panels = [
+        (
+            f"{side.title()} · {len(s[side]['reference']['recovery'][side]['fields'])} inputs",
+            s[side]["reference"]["recovery"][side],
+        )
+        for side in SIDES
+    ]
     names = ("original", "basic", "corrected")
     y = doc.begin(
         "Appendix    /    Missing measurements",
@@ -258,9 +264,9 @@ def recovery(doc, s):
     )
     y = doc.para(
         y,
-        "We started with complete internal holdout records. We hid the same combinations of tests "
-        "missing from development participants of the same age and sex, including related ratios. "
-        "We could repeat this test for both complete equations.",
+        "We used all seven readings in men. For women we could check eleven together, omitting "
+        "sedimentation rate from the sum. We hid combinations of tests missing from development "
+        "participants of the same age and sex, including ratios that use the hidden readings.",
     )
     y = doc.para(
         y + 4,
@@ -270,9 +276,8 @@ def recovery(doc, s):
     )
     y = doc.note(
         y + 5,
-        "For each test we fitted a natural cubic age curve with six knots from 20 to 79 and survey "
-        "indicators. At 18 and 19 we used the age-20 mean. Joint normal draws preserved shared "
-        "ingredients and stayed within training ranges.",
+        "The age curves use six knots and survey indicators. Outside the ages observed in training we "
+        "used the nearest endpoint. Draws respected shared ingredients and stayed within training ranges.",
     )
     y = doc.table_title(y + 12, "Mean absolute error in the years contributed by observed ages")
     rows = [
@@ -305,9 +310,9 @@ def recovery(doc, s):
     y = doc.heading(y + 11, "Projection error at high scores")
     y = doc.para(
         y,
-        "For each sex we took the score that the single-estimate method labels 100. We then compared "
-        "the reading before and after hiding tests. At such high scores even a small change in the "
-        "assumed annual rise can shift the result by several years.",
+        "We checked a high score before and after hiding tests. For men we used the score the point method "
+        "calls 100 years. For women we used the 99.5th percentile of the partial development score. "
+        "The two stress tests differ and neither measures survival to age 100.",
     )
     y = doc.table_title(
         y + 10, "Projection error and agreement with measured scores in older people"
@@ -340,9 +345,9 @@ def recovery(doc, s):
     )
     y = doc.para(
         y + 6,
-        f"Even the best method missed by {panels[0][1]['corrected']['projected_mae']:.1f} years for men "
-        f"and {panels[1][1]['corrected']['projected_mae']:.1f} for women at this score. These errors reflect "
-        "missing measurements alone. No observation here tells us how the distribution actually looks at age 100.",
+        f"The age-informed method still missed by {panels[0][1]['corrected']['projected_mae']:.1f} years in men "
+        f"and {panels[1][1]['corrected']['projected_mae']:.1f} in women in these tests. We have no comparable "
+        "check for the full women’s equation, which adds ESR.",
     )
     doc.text(
         L,
@@ -376,7 +381,7 @@ def boundary_checks(doc, s):
     )
     y = doc.para(
         y,
-        "We reused all study partitions for a descriptive reference and added ages 18–19. "
+        "We used all partitions within NHANES III and 1999–2018, adding ages 18–19. "
         f"Among {m['n']:,} men and {w['n']:,} women aged 18–79, {m['complete']:,} men and {w['complete']:,} women "
         f"had every input. We estimated {m['missing_term_fraction']:.1%} and "
         f"{w['missing_term_fraction']:.1%} of terms, respectively. Within each age we used "
@@ -457,11 +462,16 @@ def boundary_checks(doc, s):
         f"for men and {w['slope_interval'][0]:.5f}–{w['slope_interval'][1]:.5f} for women. These intervals "
         "omit model selection and uncertainty about the assumed shape after 79.",
     )
-    pairs = sum(r["checks"][j]["pairs"] for r in (m, w) for j in ("audit", "later"))
+    rankings = [t for r in (m, w) for t in r["all_pairs"].values()]
+    pairs = sum(t["pairs"] for t in rankings)
+    changed = sum(t["changed"] for t in rankings)
+    ties = sum(t["display_changed"] for t in rankings)
+    if changed:
+        raise ValueError("Revise the description of the score-to-age ordering")
     y = doc.note(
         y + 4,
-        f"Full-precision readings preserved the ordering of all {pairs:,} internal and later holdout pairs. "
-        "This check cannot independently validate a reference built using the same people.",
+        f"Converting scores to years preserved the order of all {pairs:,} internal and later test pairs. "
+        f"Rounding to one decimal added {ties:,} ties. Preserving order cannot establish the meaning of a year.",
     )
     doc.text(
         L,

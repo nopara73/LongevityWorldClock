@@ -14,8 +14,8 @@ from lwc.inputs import bill, compute, ingredients
 from lwc.score import biological_age, contribution, evaluate, formula, parse_values, score
 
 CASES = [
-    ("men", "primary", 0.34116135591934726),
-    ("women", "primary", -0.036499262901852486),
+    ("men", "primary", 0.22492684809199376),
+    ("women", "primary", -0.05012881626319672),
     ("men", "common", 0.516686765072389),
     ("women", "common", -0.158328795036273),
 ]
@@ -88,21 +88,25 @@ def test_invalid_input():
 def test_waist_and_ratio_extrapolate_independently():
     f = formula("women")
     values = read_json(example("women", "primary"))
-    both = {**values, "waist": 50, "thigh": 90}
+    # The earlier edition flagged 50 cm on its own. It is now in training support.
+    original = evaluate(f, {**values, "waist": 50, "thigh": 90})
+    assert [x["metric"] for x in original["extrapolated"]] == [7048]
+    assert original["score"] == pytest.approx(-0.01486263233642954, abs=1e-12)
+    both = {**values, "waist": 35, "thigh": 90}
     result = evaluate(f, both)
     assert [x["metric"] for x in result["extrapolated"]] == [20, 7048]
-    assert [x["value"] for x in result["extrapolated"]] == [50, 50 / 90]
-    assert result["score"] == pytest.approx(0.08293450216329039, abs=1e-12)
+    assert [x["value"] for x in result["extrapolated"]] == [35, 35 / 90]
+    assert result["score"] == pytest.approx(-0.011468637563298604, abs=1e-12)
     with pytest.warns(UserWarning, match="20, 7048"):
-        assert biological_age("women", both) == pytest.approx(35.99077751432196, abs=1e-10)
+        assert biological_age("women", both) == pytest.approx(25.035737967371187, abs=1e-10)
     ratio = evaluate(f, {**values, "waist": 78, "thigh": 90})
     assert [x["metric"] for x in ratio["extrapolated"]] == [7048]
     assert ratio["extrapolated"][0]["value"] == 78 / 90
-    waist = evaluate(f, {**values, "waist": 50, "thigh": 32})
+    waist = evaluate(f, {**values, "waist": 35, "thigh": 22})
     assert [x["metric"] for x in waist["extrapolated"]] == [20]
-    assert waist["contributions"][7048] == contribution(f["terms"][-1], 50 / 32)
-    # The score uses the original numerator. A cap at 58 would change the ratio.
-    assert waist["contributions"][7048] != contribution(f["terms"][-1], 58 / 32)
+    assert waist["contributions"][7048] == contribution(f["terms"][-1], 35 / 22)
+    # The score uses the original numerator. A cap at 39 would change the ratio.
+    assert waist["contributions"][7048] != contribution(f["terms"][-1], 39 / 22)
 
 
 @pytest.mark.parametrize("sex,family,_", CASES)

@@ -12,11 +12,11 @@ def axis(ticks, start, end):
     return position
 
 
-def waist_graphs(doc, male, y):
+def waist_graphs(doc, profile, y):
     for j, (title, color) in enumerate(
         [
             ("Waist term alone", SLATE),
-            ("Waist plus waist / thigh at a 55 cm thigh", TEAL),
+            ("Waist plus waist / thigh at a 45 cm thigh", TEAL),
         ]
     ):
         x0 = L + 267 * j
@@ -35,14 +35,16 @@ def waist_graphs(doc, male, y):
                 "right",
             )
         for k in range(70, 121, 10):
-            if k in (90, 100):
+            if k in (70, 80):
                 doc.line(x(k), z(0.45), x(k), z(-0.15), GOLD, 0.6, [2, 3])
                 doc.text(x(k), z(-0.15) + 12, k, SB, 8.5, GOLD, "center")
             else:
                 doc.text(x(k), z(-0.15) + 12, k, S, 8, SLATE, "center")
-        doc.path([(x(k / 4), z(waist_effects(male, k / 4)[j])) for k in range(280, 481)], color, 2)
-        for k in (90, 100):
-            doc.dot(x(k), z(waist_effects(male, k)[j]), 3.3, GOLD)
+        doc.path(
+            [(x(k / 4), z(waist_effects(profile, k / 4)[j])) for k in range(280, 481)], color, 2
+        )
+        for k in (70, 80):
+            doc.dot(x(k), z(waist_effects(profile, k)[j]), 3.3, GOLD)
     return y + 134
 
 
@@ -51,12 +53,12 @@ def curve_comparison(doc, s):
     y = doc.begin(
         "Further results    /    Nonlinear effects",
         "Waist size enters the equation twice",
-        "The men’s equation uses both waist circumference and the waist-to-thigh ratio. "
+        "The women’s equation uses both waist circumference and the waist-to-thigh ratio. "
         "Reading just the first curve can reverse the conclusion about a 10 cm difference.",
     )
     y = doc.para(y, waist + " The dots below show the two comparisons.")
-    y = doc.figure(y + 10, "Changing waist size in the men’s formula")
-    y = waist_graphs(doc, s["men"], y + 4)
+    y = doc.figure(y + 10, "Changing waist size in the women’s formula")
+    y = waist_graphs(doc, s["women"], y + 4)
     y = doc.note(
         y,
         "Both plots show fitted contributions to the score on the same vertical scale. "
@@ -73,12 +75,7 @@ def curve_comparison(doc, s):
                 continue
             refits = info["stability"]
             counts = [len(r["shapes"][j]["turns"]) for r in refits]
-            label = {
-                20: "Waist",
-                85: "Fasting glucose",
-                118: "Urine albumin / creatinine",
-                123: "Serum albumin",
-            }[key]
+            label = LABELS[key][1]
             pts = "   ".join(f"{pt['kind']} {pt['at']:.2f}" for pt in shape["turns"])
             rows.append(
                 [
@@ -101,14 +98,13 @@ def curve_comparison(doc, s):
         rows,
         [56, 143, 52, 214, 55],
         right={4},
-        rh=18,
+        rh=14,
         fs=8.8,
         hs=8.2,
     )
     y = doc.note(
         y + 14,
-        "The refits overlap. Glucose and the urine ratio each turned in just two. The small rises "
-        "from each minimum to the closer endpoint in score were 0.0049 and 0.0002 score units, respectively.",
+        "The refits overlap. Their agreement tells us how much the curve moves when the sample changes.",
     )
     y = doc.para(y + 8, protein)
     y = doc.heading(y + 9, "Did extra flexibility help?")
@@ -152,8 +148,8 @@ def shape_controls(doc, s):
     y = doc.begin(
         "Further results    /    Simulations",
         "Sensitivity to U- and J-shaped effects",
-        "When we generated a strong J-shaped effect, the men’s settings recovered it in 26 of 40 "
-        "experiments and the women’s in 27. With a true plateau, the same method could create a bend.",
+        "In simulations we knew exactly where risk changed direction. We could count both the "
+        "turns our method missed and the ones it invented.",
     )
     y = doc.para(
         y,
@@ -167,7 +163,7 @@ def shape_controls(doc, s):
         y,
         "Horizontal axes show standard deviations from the mean. Vertical axes show contributions "
         "to the log event rate. The weaker simulation divides each effect by four. These curves are "
-        "inputs to the experiment, with no observed NHANES outcomes.",
+        "inputs to the experiment, with no observed participant outcomes.",
     )
     y = doc.para(
         y + 9,

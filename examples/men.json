@@ -1,9 +1,9 @@
 {
   "albumin": 4.2,
+  "crp": 1.2,
+  "fev1": 3.7,
   "pef": 520,
   "rdw": 13,
-  "thigh": 55,
   "urine_albumin": 9,
-  "urine_creatinine": 120,
-  "waist": 90
+  "urine_creatinine": 120
 }

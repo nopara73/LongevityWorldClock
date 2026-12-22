@@ -16,7 +16,7 @@ from .rank import weights
 from .reconstruct import Geometry, predict
 
 # Positive, right-skewed measures. The log transforms precede study scaling.
-LOG = {85, 87, 97, 98, 106, 117, 118, 958, 960, 999, 1125, 6603, 6640, 7076, 7079, 7080}
+LOG = {85, 87, 97, 98, 106, 117, 118, 135, 911, 958, 960, 999, 1125, 6603, 6640, 7076, 7079, 7080}
 TAPER = 1.0
 GRID, QUAD = hermgauss(13)
 GRID *= np.sqrt(2.0)

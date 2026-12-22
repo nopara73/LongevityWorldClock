@@ -34,7 +34,11 @@ def age_parameters(z, train, w):
         ok = np.isfinite(v)
         # Marginalize the wave intercepts using this measurement's training mix.
         level = np.average(v[ok] - basis[ok] @ beta, weights=w[ok])
-        means.append(level + grid @ beta)
+        # Do not extrapolate an age trend beyond the observed development
+        # ages for this test. Some contributing cohorts start in midlife.
+        a = train.age.to_numpy(int)[ok]
+        bounded = np.clip(np.arange(20, 80), a.min(), a.max()) - 20
+        means.append((level + grid @ beta)[bounded])
         spread.append(np.sqrt(np.average(e[ok] ** 2, weights=w[ok])))
     if not np.all(np.isfinite(spread)) or min(spread) <= 0:
         raise ValueError("A reference predictor has no residual variation")

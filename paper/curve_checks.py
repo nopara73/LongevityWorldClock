@@ -160,47 +160,42 @@ def plateau_table(sim):
     return "\n".join(rows)
 
 
-def waist_effects(male, cm, thigh=55):
-    terms = {t["metric"]: t for t in male["formula"]["terms"]}
+def waist_effects(profile, cm, thigh=45):
+    terms = {t["metric"]: t for t in profile["formula"]["terms"]}
     single = contribution(terms[20], cm)
     return single, single + contribution(terms[7048], cm / thigh)
 
 
 def examples(study):
-    """Use the same worked comparisons in the paper and the reader."""
+    """The same worked comparisons appear in the paper and the reader."""
     male, female = (study[side] for side in SIDES)
-    a, b = waist_effects(male, 90), waist_effects(male, 100)
+    a, b = waist_effects(female, 70), waist_effects(female, 80)
     if not (a[0] > b[0] and a[1] < b[1]):
         raise ValueError("The waist illustration no longer reverses the ordering")
     curves = female["curves"]
-    index = curves["ids"].index(123)
+    index = curves["ids"].index(958)
     extrema = curves["shapes"][index]["turns"]
-    if [t["kind"] for t in extrema] != ["min", "max", "min"]:
-        raise ValueError("Update the albumin example after this fit")
     counts = [len(x["shapes"][index]["turns"]) for x in curves["stability"]]
-    turned = [
+    if [t["kind"] for t in extrema] != ["min"] or counts.count(3) < 2:
+        raise ValueError("Update the serum glucose example after this fit")
+    changed = [
         entry["metric"]
         for side in SIDES
         for entry in study[side]["curves"]["settings"]
         if entry["chosen"]
     ]
-    if (
-        turned != [20, 123]
-        or male["formula"] != male["baseline"]
-        or female["formula"] == female["baseline"]
-    ):
+    if changed != [81, 84, 81, 958]:
         raise ValueError("Review the selected smoothing settings")
     return (
-        f"Changing waist from 90 to 100 cm takes the waist term from {signed(a[0], 4)} to "
-        f"{signed(b[0], 4)}. At a fixed thigh circumference of 55 cm, the sum of both waist terms "
-        f"goes from {signed(a[1], 4)} to {signed(b[1], 4)}. The ordering reverses.",
-        f"Serum albumin in women has two fitted minima, at {extrema[0]['at']:.2f} and "
-        f"{extrema[2]['at']:.2f} g/dL. All {len(counts)} refits turned at least once. Only "
-        f"{counts.count(3)} reproduced the three turns. There is little basis for choosing "
-        "either minimum as a target.",
-        "Only waist and serum albumin in women received a smaller penalty. In the internal test the "
-        f"change in women’s C was {difference(female['audit']['all']['deltas']['shared'])} "
-        "(95% CI). The men’s equation stayed the same.",
+        f"When waist rises from 70 to 80 cm, its own term falls from {signed(a[0], 4)} to "
+        f"{signed(b[0], 4)}. With a 45 cm thigh, the two terms together rise from "
+        f"{signed(a[1], 4)} to {signed(b[1], 4)}.",
+        f"The fitted serum glucose curve has one minimum at {extrema[0]['at']:.1f} mg/dL. "
+        f"In {counts.count(3)} of {len(counts)} refits, it had two minima with a maximum in between. "
+        "The number of bends depends on the sample.",
+        "We reduced smoothing for FEV1 in both sexes, peak flow in men and glucose in women. "
+        f"The change in test C was {difference(male['audit']['all']['deltas']['shared'])} "
+        f"in men and {difference(female['audit']['all']['deltas']['shared'])} in women (95% intervals).",
     )
 
 
@@ -213,8 +208,8 @@ def comparison_guide(study):
         f"{nturns} of {count} fitted terms change direction within the measured range. A turning point "
         "in one term need not be the lowest point in the score. It can also move when we repeat the fit.",
         "## Two ways an isolated curve can mislead",
-        f"**Men’s waist.** {waist} See the [two terms](men.md) separately.",
-        f"**Women’s serum albumin.** {protein} See the [women’s terms](women.md).",
+        f"**Women’s waist.** {waist} See the [two terms](women.md) separately.",
+        f"**Women’s serum glucose.** {protein} See the [women’s terms](women.md).",
         "## What changed when we allowed more bending?",
         change
         + " The [previous release](access-changes.md) used different inputs. We keep that comparison separate.",

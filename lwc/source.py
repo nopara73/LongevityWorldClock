@@ -119,7 +119,8 @@ def xpt(stem):
 
 
 def suffix(stem):
-    match = re.search(r"_([A-J])$", stem)
+    # A later wave must never be interpreted as the unsuffixed 1999 examination.
+    match = re.search(r"_([A-Z])$", stem)
     return match[1] if match else "A"
 
 
