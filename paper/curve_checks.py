@@ -167,9 +167,9 @@ def plateau_table(sim):
     return "\n".join(rows)
 
 
-def waist_effects(profile, cm, thigh=45):
+def waist_effects(profile, cm):
     f = profile["formula"]
-    values = dict(profile["example"], waist=cm, thigh=thigh)
+    values = dict(profile["example"], waist=cm)
     terms = {t["metric"]: t for t in f["terms"] if "waist" in ingredients(t["metric"])}
     parts = {k: contribution(t, compute(k, values, f["sex"])) for k, t in terms.items()}
     return parts[20], sum(parts.values())
@@ -178,35 +178,35 @@ def waist_effects(profile, cm, thigh=45):
 def examples(study):
     """Recalculate all affected terms whenever a raw measurement changes."""
     female = study["women"]
-    a, b = waist_effects(female, 70), waist_effects(female, 80)
+    a, b = waist_effects(female, 70), waist_effects(female, 85)
     if not (a[0] > b[0] and a[1] < b[1]):
         raise ValueError("The waist illustration no longer reverses the ordering")
     x = female["example"]
     deps = [t["metric"] for t in female["formula"]["terms"] if "waist" in ingredients(t["metric"])]
-    if set(deps) != {20, 7048, 7079, 7084}:
+    if set(deps) != {20, 31, 6638, 6639, 7052}:
         raise ValueError("Revisit the waist illustration after a panel change")
     curves = female["curves"]
-    index = curves["ids"].index(6626)
+    index = curves["ids"].index(106)
     extrema = curves["shapes"][index]["turns"]
-    if [t["kind"] for t in extrema] != ["max", "min"]:
-        raise ValueError("Review the triglyceride–glucose example")
+    if [t["kind"] for t in extrema] != ["min"]:
+        raise ValueError("Review the red cell width example")
     changed = {
         side: [entry["metric"] for entry in study[side]["curves"]["settings"] if entry["chosen"]]
         for side in SIDES
     }
-    if changed != {"men": [], "women": [118, 135, 6626]}:
+    if changed != {"men": [84], "women": [20, 31, 135, 1125, 7052]}:
         raise ValueError("Review the selected smoothing settings")
     return (
-        f"For a waist of 70 versus 80 cm, the waist term falls from {signed(a[0], 4)} to "
+        f"For a waist of 70 versus 85 cm, the waist term falls from {signed(a[0], 4)} to "
         f"{signed(b[0], 4)}. The sum of all {len(deps)} affected terms rises from {signed(a[1], 4)} "
-        f"to {signed(b[1], 4)}. We fixed thigh at 45 cm, fasting glucose at {x['fpg']} mg/dL "
-        f"and triglycerides at {x['tg']} mg/dL.",
-        f"The triglyceride–glucose index has a fitted maximum at {extrema[0]['at']:.2f} and a "
-        f"minimum at {extrema[1]['at']:.2f}. Changing either blood reading alters other terms too.",
-        "In development we gave low, middle and high comparisons equal weight. The smoothest "
-        "setting within one standard error of the best kept all men’s penalties unchanged. "
-        "In women, allowing more curvature for the urine ratio, sedimentation rate and "
-        f"triglyceride–glucose index changed internal test C by {difference(female['audit']['all']['deltas']['shared'])} (95% CI).",
+        f"to {signed(b[1], 4)}. Height and weight stay at {x['height']} cm and {x['mass']} kg.",
+        f"Red cell distribution width reaches a fitted minimum at {extrema[0]['at']:.2f}% "
+        "in women. A turn appeared in all five refits in women and none in men. "
+        "Those refits share most of their participants.",
+        "We gave the three comparisons equal weight and took the smoothest setting within "
+        "one standard error of the best. One term in men and five in women changed. "
+        f"Compared with a common penalty, the change in internal test C was {difference(study['men']['audit']['all']['deltas']['shared'])} "
+        f"in men and {difference(female['audit']['all']['deltas']['shared'])} in women (95% CIs).",
     )
 
 
@@ -219,11 +219,11 @@ def comparison_guide(study):
         f"{nturns} of {count} fitted terms change direction within the measured range. A turning point "
         "in one term need not be the lowest point in the score. It can also move when we repeat the fit.",
         "## Two ways an isolated curve can mislead",
-        f"**Women’s waist.** {waist} The [other terms](women.md) are the waist-to-thigh ratio, the lipid accumulation product and the triglyceride–glucose index multiplied by waist.",
-        f"**Women’s triglyceride–glucose index.** {protein} See the [women’s terms](women.md).",
+        f"**Women’s waist.** {waist} The [other terms](women.md) are waist divided by height, A Body Shape Index, conicity index and waist divided by the square root of weight.",
+        f"**Red cell distribution width.** {protein} See the [women’s terms](women.md).",
         "## What changed when we allowed more bending?",
         change
-        + " The [previous release](behavior-review.md) used different inputs. We keep that comparison separate.",
+        + " The [previous release](screen-history.md) used different inputs. We keep that comparison separate.",
         performance(study),
         "The settings tables count how many of five development refits show any turn. A high count "
         "does not establish the location or importance of a minimum. The refits use overlapping data.",
@@ -304,9 +304,9 @@ def comparison_guide(study):
             "difference is zero. These are median absolute differences in score units in the "
             "same J simulations.",
             plateau_table(sim),
-            "With the strong signal, removing the curvature penalty gave **smaller endpoint "
-            "differences** despite the many false turns. The ordering with the modest signal "
-            "depended on the settings. This check can miss bends between the two endpoints.",
+            "With a strong signal, removing the curvature penalty made the fitted plateau "
+            "closer to flat for the men's settings and less flat for the women's. "
+            "The two endpoints can miss bends in between.",
             "### Offset U",
             "Here q(y) = 0.6(y + 0.7)² on both sides. This was the first experiment. The "
             "minimum is off-center, but the rises are symmetric. We added the J experiment "

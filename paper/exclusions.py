@@ -74,6 +74,26 @@ EXAMPLES = {
     ],
     "behavior": [
         Example(
+            1512,
+            "Blood lead",
+            "The concentration measures the dose absorbed. A test of kidney function can capture one possible consequence.",
+        ),
+        Example(
+            2125,
+            "Blood cadmium",
+            "A metal can linger in the body for years. Its concentration still measures exposure.",
+        ),
+        Example(
+            1517,
+            "Serum cotinine",
+            "This nicotine metabolite can reflect passive exposure as well as smoking.",
+        ),
+        Example(
+            6547,
+            "Estimated six-minute walk distance",
+            "The watch infers the distance from everyday activity. We kept the distance walked during the actual test.",
+        ),
+        Example(
             67,
             "Daily step count",
             "Counts how much someone walked that day, including trips of any length or pace.",
@@ -105,6 +125,21 @@ EXAMPLES = {
         ),
     ],
     "modifiability": [
+        Example(
+            6623,
+            "Unaided hearing threshold",
+            "A hearing aid amplifies sound. It cannot raise the ear’s sensitivity when tested without the aid.",
+        ),
+        Example(
+            1770,
+            "Presenting distance vision",
+            "New glasses can improve the chart result through optical correction alone.",
+        ),
+        Example(
+            1651,
+            "Range of near focus",
+            "Reading glasses can compensate for the loss of focusing range without restoring it.",
+        ),
         Example(
             99,
             "Lipoprotein(a)",
@@ -141,23 +176,27 @@ EXAMPLES = {
             689, "Pulse wave velocity", "The protocol requires specialized arterial recordings."
         ),
         Example(
-            36,
-            "Fat-free mass index (FFMI)",
-            "The study equation needs the raw electrical resistance at 50 kHz. A scale’s muscle estimate won’t supply it.",
+            82,
+            "Forced vital capacity",
+            "The affordable home meter measures the first second of a breath and peak flow. We found no comparably accessible way to measure the whole forced breath.",
         ),
-        Example(37, "Whole-body bone density", "The specified measurement requires a DXA scan."),
         Example(
-            77,
-            "Deep sleep duration",
-            "We required recorded brain signals to identify stage N3. A watch provides a different estimate.",
+            37,
+            "Whole-body bone density",
+            "We found an affordable body scan in selected cities. We could not establish routine access to a bone density measurement.",
+        ),
+        Example(
+            6615,
+            "Laboratory Frailty Index",
+            "The lab orders for the 17-item version exceeded the cost of the reference visit even before we added the blood pressure cuff.",
         ),
         Example(
             1285, "White blood cell telomere length", "The protocol needs a specialized DNA assay."
         ),
         Example(
-            570,
-            "High-sensitivity cardiac troponin T",
-            "We classified the assay as a specialist test even though the sample is blood.",
+            75,
+            "Sleep Regularity Index",
+            "A summary of last night’s sleep cannot tell us whether you were asleep at the same minute on successive days. We couldn’t verify an affordable source of those records.",
         ),
     ],
     "recognition": [
@@ -222,6 +261,11 @@ EXAMPLES = {
     ],
     "surveys": [
         Example(
+            77,
+            "Deep sleep duration",
+            "Wrist devices estimate deep sleep. We found laboratory sleep stages in Sleep-EDF, with a gap at ages 35–49, and no suitable linked follow-up for the wrist estimate.",
+        ),
+        Example(
             6462,
             "Heart rate variability (RMSSD)",
             "We found resting ECGs across ages but couldn’t link this reading to usable survival records.",
@@ -280,9 +324,9 @@ EXAMPLES = {
             "The curve levelled off and turned down. We assessed calculated LDL separately.",
         ),
         Example(
-            6615,
-            "Laboratory Frailty Index",
-            "The fitted median stayed flat even though individuals had different numbers of deficits.",
+            36,
+            "Fat-free mass index (FFMI)",
+            "The downturn after midlife persisted in male survivors. In women the fitted median fell and then rose again.",
         ),
         Example(
             98,
@@ -321,9 +365,9 @@ EXAMPLES = {
         ),
         Example(30, "Calf circumference", "A larger calf could reflect muscle, fat or fluid."),
         Example(
-            1517,
-            "Serum cotinine",
-            "Matching the younger group would reward higher nicotine exposure.",
+            815,
+            "Insulin-like growth factor 1 (IGF-1)",
+            "Younger adults had more. We couldn’t justify treating a higher concentration as preferable across the range.",
         ),
         Example(
             130,
@@ -366,9 +410,9 @@ EXAMPLES = {
             "men",
         ),
         Example(
-            2145,
-            "Blood mercury",
-            "C was {men_c}. Deaths tended to occur in the opposite order to the one we predicted.",
+            2489,
+            "ApoB-to-ApoA-I ratio",
+            "C was {men_c} in men (adjusted p = {men_q}). The ratio passed in women.",
             "men",
         ),
         Example(
@@ -430,30 +474,23 @@ EXAMPLES = {
         Example(
             31,
             "Waist-to-height ratio",
-            "Both shorter equations use waist and thigh measurements. Neither asks for height.",
-        ),
-        Example(
-            1512,
-            "Blood lead",
-            "It predicted mortality in both groups but neither shorter equation uses it.",
-        ),
-        Example(
-            2125,
-            "Blood cadmium",
-            "It ranked deaths well on its own (C = {men_c}). Only the women’s equation kept it.",
+            "The women’s equation uses this ratio. The men’s equation requires neither height nor waist.",
             "men",
+        ),
+        Example(
+            570,
+            "High-sensitivity cardiac troponin T",
+            "Its C-index was {men_c} in men and {women_c} in women. Neither short equation needs this test.",
         ),
         Example(
             85,
-            "Fasting glucose",
-            "The men’s equation uses HbA1c. The women’s equation uses fasting glucose.",
-            "men",
+            "Fasting plasma glucose",
+            "The women’s equation uses serum glucose from the routine chemistry panel, which did not require fasting.",
         ),
         Example(
             87,
             "HbA1c",
-            "It passed individually (C = {women_c}). Only the men’s equation kept it.",
-            "women",
+            "It passed individually (C = {men_c} in men and {women_c} in women) but did not make either short equation.",
         ),
         Example(
             98,

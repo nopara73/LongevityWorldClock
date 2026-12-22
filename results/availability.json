@@ -152,6 +152,14 @@
     "note": null
   },
   {
+    "metric": 36,
+    "name": "Impedance-based FFMI",
+    "unit": "kg/m²",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
     "metric": 39,
     "name": "Cooper 12-minute run distance",
     "unit": "m",
@@ -264,25 +272,25 @@
     "note": "Test or age mismatch"
   },
   {
+    "metric": 76,
+    "name": "REM sleep duration",
+    "unit": "min/night",
+    "status": "No matched data",
+    "source": "https://physionet.org/content/sleep-edfx/1.0.0/",
+    "note": "Home PSG · REM in the 12 hours after lights off, averaged over nights. Gap at 35–49."
+  },
+  {
+    "metric": 77,
+    "name": "Deep (N3) sleep duration",
+    "unit": "min/night",
+    "status": "No matched data",
+    "source": "https://physionet.org/content/sleep-edfx/1.0.0/",
+    "note": "Home PSG · deep sleep, R&K stages 3 + 4 in the 12 hours after lights off, averaged over nights. Gap at 35–49."
+  },
+  {
     "metric": 81,
     "name": "FEV₁ (best baseline value)",
     "unit": "L",
-    "status": "Measured",
-    "source": null,
-    "note": null
-  },
-  {
-    "metric": 82,
-    "name": "Forced vital capacity (best baseline value)",
-    "unit": "L",
-    "status": "Measured",
-    "source": null,
-    "note": null
-  },
-  {
-    "metric": 83,
-    "name": "FEV1 to FVC ratio",
-    "unit": "ratio",
     "status": "Measured",
     "source": null,
     "note": null
@@ -318,6 +326,30 @@
     "status": "Measured",
     "source": null,
     "note": null
+  },
+  {
+    "metric": 88,
+    "name": "Mean continuous-monitor glucose",
+    "unit": "mg/dL",
+    "status": "No matched data",
+    "source": "https://physionet.org/content/cgmacros/1.0.0/",
+    "note": "No qualifying file"
+  },
+  {
+    "metric": 89,
+    "name": "CGM time in range (70–180 mg/dL)",
+    "unit": "% of monitored time",
+    "status": "No matched data",
+    "source": "https://physionet.org/content/cgmacros/1.0.0/",
+    "note": "No qualifying file"
+  },
+  {
+    "metric": 92,
+    "name": "CGM glucose coefficient of variation",
+    "unit": "%",
+    "status": "No matched data",
+    "source": "https://physionet.org/content/cgmacros/1.0.0/",
+    "note": "No qualifying file"
   },
   {
     "metric": 93,
@@ -720,6 +752,14 @@
     "note": "No daily record of bleeding with usable mortality follow-up was available. The length of a whole cycle and the number of bleeding days differ."
   },
   {
+    "metric": 150,
+    "name": "Quantitative urinary luteinizing hormone (LH)",
+    "unit": "mIU/mL",
+    "status": "No matched data",
+    "source": "https://wwwn.cdc.gov/nchs/nhanes/search/default.aspx",
+    "note": "No qualifying file"
+  },
+  {
     "metric": 151,
     "name": "Estimated ovulation day",
     "unit": "cycle day",
@@ -736,14 +776,6 @@
     "note": "No qualifying file"
   },
   {
-    "metric": 156,
-    "name": "Right-ear threshold at 1 kHz",
-    "unit": "dB HL",
-    "status": "Measured",
-    "source": null,
-    "note": null
-  },
-  {
     "metric": 165,
     "name": "Reaction time",
     "unit": "ms",
@@ -758,6 +790,30 @@
     "status": "No matched data",
     "source": "https://neuropsych.io/research/",
     "note": "No qualifying file"
+  },
+  {
+    "metric": 221,
+    "name": "Bioimpedance phase angle",
+    "unit": "degrees",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 235,
+    "name": "Estimated total water body volume",
+    "unit": "L",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 236,
+    "name": "Extracellular-to-intracellular water ratio",
+    "unit": "ratio",
+    "status": "Measured",
+    "source": null,
+    "note": null
   },
   {
     "metric": 438,
@@ -784,28 +840,20 @@
     "note": null
   },
   {
+    "metric": 498,
+    "name": "Alpha-fetoprotein",
+    "unit": "ng/mL",
+    "status": "No matched data",
+    "source": "https://wwwn.cdc.gov/nchs/nhanes/search/default.aspx",
+    "note": "No qualifying file"
+  },
+  {
     "metric": 506,
     "name": "Prostate-specific antigen",
     "unit": "ng/mL",
     "status": "Measured",
     "source": null,
     "note": null
-  },
-  {
-    "metric": 508,
-    "name": "Prostate specific antigen ratio",
-    "unit": "%",
-    "status": "Measured",
-    "source": null,
-    "note": null
-  },
-  {
-    "metric": 523,
-    "name": "Average heart rate",
-    "unit": "bpm",
-    "status": "No matched data",
-    "source": "https://physionet.org/content/autonomic-aging-cardiovascular/1.0.0/",
-    "note": "60,000 divided by mean screened RR interval in milliseconds over five minutes. ECG at rest. Automated screening. 21 women at 50–54."
   },
   {
     "metric": 526,
@@ -817,7 +865,7 @@
   },
   {
     "metric": 528,
-    "name": "Brachial systolic blood pressure 1 (in millimeters of mercury)",
+    "name": "Resting systolic blood pressure, first cuff reading",
     "unit": "mmHg",
     "status": "Measured",
     "source": null,
@@ -825,16 +873,8 @@
   },
   {
     "metric": 529,
-    "name": "Brachial systolic blood pressure 2 (in millimeters of mercury)",
+    "name": "Resting systolic blood pressure, second cuff reading",
     "unit": "mmHg",
-    "status": "Measured",
-    "source": null,
-    "note": null
-  },
-  {
-    "metric": 545,
-    "name": "Corrected QT interval",
-    "unit": "ms",
     "status": "Measured",
     "source": null,
     "note": null
@@ -856,17 +896,9 @@
     "note": null
   },
   {
-    "metric": 678,
-    "name": "P axis",
-    "unit": "degrees",
-    "status": "Measured",
-    "source": null,
-    "note": null
-  },
-  {
-    "metric": 682,
-    "name": "PQ interval",
-    "unit": "ms",
+    "metric": 570,
+    "name": "High-sensitivity cardiac troponin T (hs-cTnT)",
+    "unit": "ng/L",
     "status": "Measured",
     "source": null,
     "note": null
@@ -880,36 +912,28 @@
     "note": null
   },
   {
-    "metric": 690,
-    "name": "QRS duration",
-    "unit": "ms",
-    "status": "Measured",
-    "source": null,
-    "note": null
-  },
-  {
-    "metric": 691,
-    "name": "QT interval",
-    "unit": "ms",
-    "status": "Measured",
-    "source": null,
-    "note": null
-  },
-  {
-    "metric": 718,
-    "name": "RR interval",
-    "unit": "ms",
-    "status": "Measured",
-    "source": null,
-    "note": null
-  },
-  {
     "metric": 742,
     "name": "Systolic brachial blood pressure - OSC",
     "unit": "mmHg",
     "status": "Measured",
     "source": null,
     "note": null
+  },
+  {
+    "metric": 773,
+    "name": "Adjusted 24-hour urine volume",
+    "unit": "mL",
+    "status": "No matched data",
+    "source": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/19344269A9B68C4BC41D440B005BD344/S0007114514001779a.pdf/estimation-of-sodium-and-potassium-intakes-assessed-by-two-24-h-urine-collections-in-healthy-japanese-adults-a-nationwide-study.pdf",
+    "note": "24-hour urine collected on one or two days. Time and reported missed volumes corrected per protocol."
+  },
+  {
+    "metric": 777,
+    "name": "Ammonia",
+    "unit": "umol/L",
+    "status": "No matched data",
+    "source": "https://wwwn.cdc.gov/nchs/nhanes/search/default.aspx",
+    "note": "No qualifying file"
   },
   {
     "metric": 779,
@@ -923,6 +947,30 @@
     "metric": 792,
     "name": "Creatine Kinase (CK)",
     "unit": "IU/L",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 793,
+    "name": "Creatine Kinase, MB Isoenzyme",
+    "unit": "ng/mL",
+    "status": "No matched data",
+    "source": "https://wwwn.cdc.gov/nchs/nhanes/search/default.aspx",
+    "note": "No qualifying file"
+  },
+  {
+    "metric": 815,
+    "name": "IGF-1",
+    "unit": "nmol/L",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 816,
+    "name": "Inhibin B",
+    "unit": "pg/ml",
     "status": "Measured",
     "source": null,
     "note": null
@@ -976,17 +1024,17 @@
     "note": "Animals named in German across the full 180 seconds."
   },
   {
-    "metric": 872,
-    "name": "Duration to complete numeric path (trail #1)",
-    "unit": "seconds",
-    "status": "No matched data",
-    "source": "https://physionet.org/content/hbedb/1.0.0/",
-    "note": "Trail Making A, numerical sequence."
-  },
-  {
     "metric": 895,
     "name": "Psychomotor vigilance lapses",
     "unit": "lapses / test",
+    "status": "No matched data",
+    "source": "https://neuropsych.io/research/",
+    "note": "No qualifying file"
+  },
+  {
+    "metric": 896,
+    "name": "Stop-signal reaction time",
+    "unit": "ms",
     "status": "No matched data",
     "source": "https://neuropsych.io/research/",
     "note": "No qualifying file"
@@ -1048,20 +1096,20 @@
     "note": "Left active hip flexion measured in the physical examination."
   },
   {
+    "metric": 922,
+    "name": "Jump power",
+    "unit": "W",
+    "status": "No matched data",
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10293570/",
+    "note": "No qualifying file"
+  },
+  {
     "metric": 930,
     "name": "Nine-Hole Peg Test completion time",
     "unit": "s",
     "status": "No matched data",
     "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6597070/",
     "note": "Dominant hand. Time to insert and then remove all nine pegs."
-  },
-  {
-    "metric": 931,
-    "name": "Pinch strength",
-    "unit": "N",
-    "status": "No matched data",
-    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4853880/",
-    "note": "Right key pinch with a hydraulic pinch gauge. Kilogram-force × 9.80665."
   },
   {
     "metric": 934,
@@ -1120,6 +1168,14 @@
     "note": null
   },
   {
+    "metric": 952,
+    "name": "Fructosamine",
+    "unit": "µmol/L",
+    "status": "No matched data",
+    "source": "https://wwwn.cdc.gov/nchs/nhanes/search/default.aspx",
+    "note": "No qualifying file"
+  },
+  {
     "metric": 953,
     "name": "First plasma glucose",
     "unit": "mg/dL",
@@ -1160,12 +1216,36 @@
     "note": null
   },
   {
+    "metric": 966,
+    "name": "Two-hour plasma glucose (OGTT)",
+    "unit": "mg/dL",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
     "metric": 967,
     "name": "Absolute Basophil Count",
     "unit": "10³/µL",
     "status": "Measured",
     "source": null,
     "note": null
+  },
+  {
+    "metric": 969,
+    "name": "Absolute CD4 Count",
+    "unit": "#/uL",
+    "status": "No matched data",
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10425318/",
+    "note": "No qualifying file"
+  },
+  {
+    "metric": 970,
+    "name": "Absolute CD8 Count",
+    "unit": "#/uL",
+    "status": "No matched data",
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10425318/",
+    "note": "No qualifying file"
   },
   {
     "metric": 971,
@@ -1208,6 +1288,46 @@
     "note": "Inpatient coagulation panel"
   },
   {
+    "metric": 987,
+    "name": "Bone alkaline phosphatase",
+    "unit": "ug/L",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 990,
+    "name": "CD4/CD8 Ratio",
+    "unit": "Ratio",
+    "status": "No matched data",
+    "source": "https://zenodo.org/records/22686194",
+    "note": "No qualifying file"
+  },
+  {
+    "metric": 991,
+    "name": "CD4 Cells, Percent",
+    "unit": "%",
+    "status": "No matched data",
+    "source": "https://zenodo.org/records/22686194",
+    "note": "No qualifying file"
+  },
+  {
+    "metric": 992,
+    "name": "CD8 Cells, Percent",
+    "unit": "%",
+    "status": "No matched data",
+    "source": "https://zenodo.org/records/22686194",
+    "note": "No qualifying file"
+  },
+  {
+    "metric": 993,
+    "name": "D-dimer",
+    "unit": "ng/mL",
+    "status": "No matched data",
+    "source": "https://wwwn.cdc.gov/nchs/nhanes/search/default.aspx",
+    "note": "No qualifying file"
+  },
+  {
     "metric": 994,
     "name": "Eosinophil percentage",
     "unit": "percent",
@@ -1248,14 +1368,6 @@
     "note": null
   },
   {
-    "metric": 1049,
-    "name": "Nucleated red blood cell percentage",
-    "unit": "per 100 WBCs",
-    "status": "Measured",
-    "source": null,
-    "note": null
-  },
-  {
     "metric": 1055,
     "name": "Platelet crit",
     "unit": "%",
@@ -1270,14 +1382,6 @@
     "status": "No matched data",
     "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8906010/",
     "note": "Inpatient coagulation panel"
-  },
-  {
-    "metric": 1072,
-    "name": "RDW-SD",
-    "unit": "fL",
-    "status": "No matched data",
-    "source": "https://wwwn.cdc.gov/nchs/nhanes/search/default.aspx",
-    "note": "No qualifying file"
   },
   {
     "metric": 1093,
@@ -1334,6 +1438,14 @@
     "status": "No matched data",
     "source": "https://wwwn.cdc.gov/nchs/nhanes/search/default.aspx",
     "note": "No qualifying file"
+  },
+  {
+    "metric": 1102,
+    "name": "Semen volume",
+    "unit": "mL",
+    "status": "No matched data",
+    "source": "https://pubmed.ncbi.nlm.nih.gov/12571189/",
+    "note": "Semen volume · men"
   },
   {
     "metric": 1104,
@@ -1440,6 +1552,14 @@
     "note": null
   },
   {
+    "metric": 1228,
+    "name": "HDL particle number",
+    "unit": "per mL",
+    "status": "No matched data",
+    "source": "https://biobank.ndph.ox.ac.uk/ukb/field.cgi?id=23430",
+    "note": "These fields require an approved UK Biobank project. The published variable descriptions have no individual follow-up. We did not obtain a matching open series with mortality."
+  },
+  {
     "metric": 1229,
     "name": "LDL-Cholesterol, Martin-Hopkins equation",
     "unit": "mg/dL",
@@ -1454,6 +1574,30 @@
     "status": "Measured",
     "source": null,
     "note": null
+  },
+  {
+    "metric": 1231,
+    "name": "LDL particle number",
+    "unit": "per mL",
+    "status": "No matched data",
+    "source": "https://biobank.ndph.ox.ac.uk/ukb/field.cgi?id=23429",
+    "note": "These fields require an approved UK Biobank project. The published variable descriptions have no individual follow-up. We did not obtain a matching open series with mortality."
+  },
+  {
+    "metric": 1232,
+    "name": "LDL particle size",
+    "unit": "nm",
+    "status": "No matched data",
+    "source": "https://biobank.ctsu.ox.ac.uk/crystal/field.cgi?id=23432",
+    "note": "These fields require an approved UK Biobank project. The published variable descriptions have no individual follow-up. We did not obtain a matching open series with mortality."
+  },
+  {
+    "metric": 1234,
+    "name": "Small LDL particle concentration",
+    "unit": "per mL",
+    "status": "No matched data",
+    "source": "https://biobank.ctsu.ox.ac.uk/crystal/field.cgi?id=23544",
+    "note": "These fields require an approved UK Biobank project. The published variable descriptions have no individual follow-up. We did not obtain a matching open series with mortality."
   },
   {
     "metric": 1235,
@@ -1488,12 +1632,68 @@
     "note": "Test or age mismatch"
   },
   {
-    "metric": 1436,
-    "name": "Sodium, Urine",
-    "unit": "mg/dL",
+    "metric": 1326,
+    "name": "Alpha-tocopherol",
+    "unit": "ug/dL",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 1425,
+    "name": "Pyridoxal 5'-phosphate",
+    "unit": "nmol/L",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 1426,
+    "name": "Red blood cell folate",
+    "unit": "nmol/L",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 1427,
+    "name": "Red-cell omega-3 index",
+    "unit": "%",
     "status": "No matched data",
-    "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2013/DataFiles/SSLT_H_R.htm",
-    "note": "NHANES restricts its examination urine electrolyte files to research data centers. We did not obtain a participant-level release linked to mortality elsewhere. Sodium in blood and daily excretion are separate readings."
+    "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2021/DataFiles/FAR_L.htm",
+    "note": "Erythrocyte EPA + DHA as % of assayed fatty acids"
+  },
+  {
+    "metric": 1430,
+    "name": "Retinol",
+    "unit": "ug/dL",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 1432,
+    "name": "Serum Copper",
+    "unit": "ug/dL",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 1434,
+    "name": "Serum selenium",
+    "unit": "ug/L",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 1435,
+    "name": "Serum vitamin C",
+    "unit": "mg/dL",
+    "status": "Measured",
+    "source": null,
+    "note": null
   },
   {
     "metric": 1454,
@@ -1504,52 +1704,28 @@
     "note": "No qualifying file"
   },
   {
-    "metric": 1512,
-    "name": "Blood lead",
-    "unit": "µg/dL",
+    "metric": 1461,
+    "name": "Serum zinc",
+    "unit": "ug/dL",
     "status": "Measured",
     "source": null,
     "note": null
   },
   {
-    "metric": 1517,
-    "name": "Serum cotinine",
-    "unit": "ng/mL",
-    "status": "Measured",
-    "source": null,
-    "note": null
-  },
-  {
-    "metric": 1529,
-    "name": "Exhaled carbon monoxide",
-    "unit": "ppm",
+    "metric": 1485,
+    "name": "24-hour urinary calcium",
+    "unit": "mmol/24 h",
     "status": "No matched data",
-    "source": "https://biolincc.nhlbi.nih.gov/studies/framoffspring/",
-    "note": "Exhaled carbon monoxide was recorded in longitudinal research. We did not obtain an unrestricted file with this breath reading and individual survival times. Blood carboxyhemoglobin was not substituted."
+    "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2013/DataFiles/UR2_H_R.htm",
+    "note": "Restricted data"
   },
   {
-    "metric": 1530,
-    "name": "Fluoride, urine",
-    "unit": "mg/L",
+    "metric": 1490,
+    "name": "24 hr Creatinine",
+    "unit": "mg/24hr",
     "status": "No matched data",
-    "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2015/DataFiles/UFLDE_I.htm",
-    "note": "The NHANES urine file covers ages 6–19. We lacked an adult reference and compatible individual mortality follow-up. A drinking-water concentration cannot fill the gap."
-  },
-  {
-    "metric": 1534,
-    "name": "Urinary iodine",
-    "unit": "µg/L",
-    "status": "Measured",
-    "source": null,
-    "note": null
-  },
-  {
-    "metric": 1539,
-    "name": "Urinary lead",
-    "unit": "µg/L",
-    "status": "Measured",
-    "source": null,
-    "note": null
+    "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2013/DataFiles/U1KM_H_R.htm",
+    "note": "The linked 24-hour collection requires restricted access. A spot urine concentration cannot recover daily output."
   },
   {
     "metric": 1561,
@@ -1560,6 +1736,30 @@
     "note": "No qualifying file"
   },
   {
+    "metric": 1566,
+    "name": "The volume of urine collection #2",
+    "unit": "mL",
+    "status": "No matched data",
+    "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2013/DataFiles/UCFLOW_H.htm",
+    "note": "The survey requested extra voids to make up insufficient volume. Inclusion in a later collection therefore depends directly on the quantity being studied. We used the first void separately."
+  },
+  {
+    "metric": 1567,
+    "name": "The volume of urine collection #3",
+    "unit": "mL",
+    "status": "No matched data",
+    "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2013/DataFiles/UCFLOW_H.htm",
+    "note": "The survey requested extra voids to make up insufficient volume. Inclusion in a later collection therefore depends directly on the quantity being studied. We used the first void separately."
+  },
+  {
+    "metric": 1586,
+    "name": "Urine osmolality",
+    "unit": "mOsm/kg",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
     "metric": 1587,
     "name": "Urine volume at first void",
     "unit": "mL",
@@ -1568,76 +1768,124 @@
     "note": null
   },
   {
-    "metric": 1594,
-    "name": "Baseline mid-expiratory flow (FEF₂₅–₇₅)",
-    "unit": "L/s",
+    "metric": 1794,
+    "name": "Odor identification",
+    "unit": "odorants correct",
     "status": "Measured",
     "source": null,
     "note": null
   },
   {
-    "metric": 1770,
-    "name": "LogMAR, initial",
-    "unit": "logMAR",
-    "status": "Measured",
-    "source": null,
-    "note": null
-  },
-  {
-    "metric": 2097,
-    "name": "Total urinary arsenic",
-    "unit": "µg/L",
-    "status": "Measured",
-    "source": null,
-    "note": null
-  },
-  {
-    "metric": 2125,
-    "name": "Blood cadmium",
-    "unit": "µg/L",
-    "status": "Measured",
-    "source": null,
-    "note": null
-  },
-  {
-    "metric": 2145,
-    "name": "Blood mercury",
-    "unit": "µg/L",
-    "status": "Measured",
-    "source": null,
-    "note": null
-  },
-  {
-    "metric": 2168,
-    "name": "Total urinary cotinine",
-    "unit": "ng/mL",
-    "status": "Measured",
-    "source": null,
-    "note": null
-  },
-  {
-    "metric": 2231,
-    "name": "Urinary mercury",
-    "unit": "µg/L",
-    "status": "Measured",
-    "source": null,
-    "note": null
-  },
-  {
-    "metric": 2291,
-    "name": "Nicotine, urine",
-    "unit": "ng/mL",
+    "metric": 1879,
+    "name": "Oxygen desaturation index",
+    "unit": "events/hour sleep",
     "status": "No matched data",
-    "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/UCOT_J.htm",
-    "note": "NHANES assayed nicotine only when urine cotinine reached 20 ng/mL. Selection depended directly on exposure. No unselected age reference with compatible mortality data was acquired."
+    "source": "https://sleepdata.org/datasets",
+    "note": "No qualifying file"
   },
   {
-    "metric": 2475,
-    "name": "Urinary cadmium",
-    "unit": "µg/L",
+    "metric": 2154,
+    "name": "Blood selenium",
+    "unit": "ug/L",
     "status": "Measured",
     "source": null,
     "note": null
+  },
+  {
+    "metric": 2235,
+    "name": "Methylmalonic acid",
+    "unit": "nmol/L",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 2489,
+    "name": "Apolipoprotein B to Apolipoprotein A1 ratio",
+    "unit": "ratio",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 2490,
+    "name": "Average Diameter for HDL Particles",
+    "unit": "nm",
+    "status": "No matched data",
+    "source": "https://biobank.ctsu.ox.ac.uk/crystal/field.cgi?id=23433",
+    "note": "These fields require an approved UK Biobank project. The published variable descriptions have no individual follow-up. We did not obtain a matching open series with mortality."
+  },
+  {
+    "metric": 2491,
+    "name": "Average Diameter for LDL Particles",
+    "unit": "nm",
+    "status": "No matched data",
+    "source": "https://biobank.ctsu.ox.ac.uk/crystal/field.cgi?id=23432",
+    "note": "These fields require an approved UK Biobank project. The published variable descriptions have no individual follow-up. We did not obtain a matching open series with mortality."
+  },
+  {
+    "metric": 2492,
+    "name": "Average Diameter for VLDL Particles",
+    "unit": "nm",
+    "status": "No matched data",
+    "source": "https://biobank.ctsu.ox.ac.uk/crystal/field.cgi?id=23431",
+    "note": "These fields require an approved UK Biobank project. The published variable descriptions have no individual follow-up. We did not obtain a matching open series with mortality."
+  },
+  {
+    "metric": 2556,
+    "name": "Concentration of Large HDL Particles",
+    "unit": "mmol/l",
+    "status": "No matched data",
+    "source": "https://biobank.ctsu.ox.ac.uk/crystal/field.cgi?id=23558",
+    "note": "These fields require an approved UK Biobank project. The published variable descriptions have no individual follow-up. We did not obtain a matching open series with mortality."
+  },
+  {
+    "metric": 2558,
+    "name": "Concentration of Large VLDL Particles",
+    "unit": "mmol/l",
+    "status": "No matched data",
+    "source": "https://biobank.ctsu.ox.ac.uk/crystal/field.cgi?id=23495",
+    "note": "These fields require an approved UK Biobank project. The published variable descriptions have no individual follow-up. We did not obtain a matching open series with mortality."
+  },
+  {
+    "metric": 2562,
+    "name": "Concentration of Small HDL Particles",
+    "unit": "mmol/l",
+    "status": "No matched data",
+    "source": "https://biobank.ctsu.ox.ac.uk/crystal/field.cgi?id=23572",
+    "note": "These fields require an approved UK Biobank project. The published variable descriptions have no individual follow-up. We did not obtain a matching open series with mortality."
+  },
+  {
+    "metric": 2563,
+    "name": "Concentration of Small LDL Particles",
+    "unit": "mmol/l",
+    "status": "No matched data",
+    "source": "https://biobank.ctsu.ox.ac.uk/crystal/field.cgi?id=23544",
+    "note": "These fields require an approved UK Biobank project. The published variable descriptions have no individual follow-up. We did not obtain a matching open series with mortality."
+  },
+  {
+    "metric": 2606,
+    "name": "Isoleucine",
+    "unit": "mmol/l",
+    "status": "No matched data",
+    "source": "https://biobank.ctsu.ox.ac.uk/crystal/field.cgi?id=23465",
+    "note": "These fields require an approved UK Biobank project. The published variable descriptions have no individual follow-up. We did not obtain a matching open series with mortality."
+  },
+  {
+    "metric": 2607,
+    "name": "Lactate",
+    "unit": "mmol/L",
+    "status": "No matched data",
+    "source": "https://biobank.ctsu.ox.ac.uk/crystal/field.cgi?id=23471",
+    "note": "These fields require an approved UK Biobank project. The published variable descriptions have no individual follow-up. We did not obtain a matching open series with mortality."
+  },
+  {
+    "metric": 2608,
+    "name": "Leucine",
+    "unit": "mmol/l",
+    "status": "No matched data",
+    "source": "https://biobank.ctsu.ox.ac.uk/crystal/field.cgi?id=23466",
+    "note": "These fields require an approved UK Biobank project. The published variable descriptions have no individual follow-up. We did not obtain a matching open series with mortality."
   },
   {
     "metric": 2655,
@@ -1646,6 +1894,14 @@
     "status": "Measured",
     "source": null,
     "note": null
+  },
+  {
+    "metric": 2718,
+    "name": "Valine",
+    "unit": "mmol/l",
+    "status": "No matched data",
+    "source": "https://biobank.ctsu.ox.ac.uk/crystal/field.cgi?id=23467",
+    "note": "These fields require an approved UK Biobank project. The published variable descriptions have no individual follow-up. We did not obtain a matching open series with mortality."
   },
   {
     "metric": 2719,
@@ -1736,6 +1992,22 @@
     "note": null
   },
   {
+    "metric": 6486,
+    "name": "CGM time in tight range (70–140 mg/dL)",
+    "unit": "% of monitored time",
+    "status": "No matched data",
+    "source": "https://physionet.org/content/cgmacros/1.0.0/",
+    "note": "No qualifying file"
+  },
+  {
+    "metric": 6489,
+    "name": "CGM glucose standard deviation",
+    "unit": "mg/dL",
+    "status": "No matched data",
+    "source": "https://physionet.org/content/cgmacros/1.0.0/",
+    "note": "No qualifying file"
+  },
+  {
     "metric": 6512,
     "name": "Maximal dry breath-hold time after inhalation",
     "unit": "s",
@@ -1749,22 +2021,6 @@
     "unit": "s",
     "status": "No matched data",
     "source": null,
-    "note": "No qualifying file"
-  },
-  {
-    "metric": 6517,
-    "name": "Peak cough flow",
-    "unit": "L/min",
-    "status": "No matched data",
-    "source": "https://wwwn.cdc.gov/nchs/nhanes/search/default.aspx",
-    "note": "No qualifying file"
-  },
-  {
-    "metric": 6518,
-    "name": "EUROFIT Flamingo balance attempts",
-    "unit": "attempts",
-    "status": "No matched data",
-    "source": "https://www.nature.com/articles/s41597-026-07094-6",
     "note": "No qualifying file"
   },
   {
@@ -1888,20 +2144,12 @@
     "note": null
   },
   {
-    "metric": 6615,
-    "name": "Fixed 17-item FI-Lab",
-    "unit": "fraction",
-    "status": "Measured",
-    "source": null,
-    "note": null
-  },
-  {
-    "metric": 6623,
-    "name": "Pure-tone average hearing threshold",
-    "unit": "dB HL",
-    "status": "Measured",
-    "source": null,
-    "note": null
+    "metric": 6617,
+    "name": "Mini-Cog score",
+    "unit": "points (0–5)",
+    "status": "No matched data",
+    "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2011/DataFiles/CFQ_G.htm",
+    "note": "Test or age mismatch"
   },
   {
     "metric": 6626,
@@ -1920,12 +2168,12 @@
     "note": null
   },
   {
-    "metric": 6629,
-    "name": "FEV₁/FEV₆ ratio",
-    "unit": "ratio",
-    "status": "Measured",
-    "source": null,
-    "note": null
+    "metric": 6634,
+    "name": "Load–velocity estimate of back squat one-repetition maximum",
+    "unit": "kg",
+    "status": "No matched data",
+    "source": "https://pubmed.ncbi.nlm.nih.gov/39060209/",
+    "note": "Population mismatch"
   },
   {
     "metric": 6636,
@@ -2032,6 +2280,14 @@
     "note": "Population mismatch"
   },
   {
+    "metric": 6689,
+    "name": "Serum alpha-1 antitrypsin concentration",
+    "unit": "g/L",
+    "status": "No matched data",
+    "source": "https://wwwn.cdc.gov/nchs/nhanes/search/default.aspx",
+    "note": "No qualifying file"
+  },
+  {
     "metric": 6699,
     "name": "Skinfold-estimated body-fat percentage (Carter athlete equation)",
     "unit": "%",
@@ -2046,6 +2302,22 @@
     "status": "No matched data",
     "source": "https://wwwn.cdc.gov/nchs/nhanes/search/default.aspx",
     "note": "No qualifying file"
+  },
+  {
+    "metric": 6702,
+    "name": "Cunningham basal metabolic rate (impedance)",
+    "unit": "kcal/day",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 6705,
+    "name": "Timed urine creatinine clearance",
+    "unit": "mL/min",
+    "status": "Measured",
+    "source": null,
+    "note": null
   },
   {
     "metric": 6856,
@@ -2064,14 +2336,6 @@
     "note": "Fastest safe 10 m walking speed from a standing start."
   },
   {
-    "metric": 6862,
-    "name": "Lower-quarter Y-Balance Test composite reach",
-    "unit": "% of leg length",
-    "status": "No matched data",
-    "source": "https://www.nature.com/articles/s41597-026-07094-6",
-    "note": "No qualifying file"
-  },
-  {
     "metric": 6863,
     "name": "Weight-bearing lunge test ankle dorsiflexion",
     "unit": "cm",
@@ -2088,12 +2352,100 @@
     "note": "Stands completed in 60 s"
   },
   {
+    "metric": 6878,
+    "name": "Stride time coefficient of variation",
+    "unit": "%",
+    "status": "No matched data",
+    "source": "https://osf.io/t72cw/",
+    "note": "Bilateral mean of stride time coefficients of variation."
+  },
+  {
+    "metric": 6879,
+    "name": "Stride length coefficient of variation",
+    "unit": "%",
+    "status": "No matched data",
+    "source": "https://osf.io/t72cw/",
+    "note": "Bilateral mean of stride length coefficients of variation."
+  },
+  {
+    "metric": 6884,
+    "name": "Time-loss injury incidence",
+    "unit": "injuries per 1,000 h",
+    "status": "No matched data",
+    "source": null,
+    "note": "No qualifying file"
+  },
+  {
     "metric": 6888,
     "name": "Calculated free testosterone (Vermeulen)",
     "unit": "pmol/L",
     "status": "Measured",
     "source": null,
     "note": null
+  },
+  {
+    "metric": 6892,
+    "name": "Serum growth hormone",
+    "unit": "ng/mL",
+    "status": "No matched data",
+    "source": "https://wwwn.cdc.gov/nchs/nhanes/search/default.aspx",
+    "note": "No qualifying file"
+  },
+  {
+    "metric": 6897,
+    "name": "Oxidized LDL concentration",
+    "unit": "U/L",
+    "status": "No matched data",
+    "source": "https://wwwn.cdc.gov/nchs/nhanes/search/default.aspx",
+    "note": "No qualifying file"
+  },
+  {
+    "metric": 6915,
+    "name": "Annual grip strength loss",
+    "unit": "kg/year",
+    "status": "No matched data",
+    "source": "https://academic.oup.com/aje/article/187/11/2265/5047150",
+    "note": "Repeated visits missing"
+  },
+  {
+    "metric": 6924,
+    "name": "Visit-to-visit systolic blood pressure variability",
+    "unit": "mmHg",
+    "status": "No matched data",
+    "source": "https://academic.oup.com/aje/article/187/11/2265/5047150",
+    "note": "Repeated visits missing"
+  },
+  {
+    "metric": 6926,
+    "name": "Visit-to-visit diastolic blood pressure variability",
+    "unit": "mmHg",
+    "status": "No matched data",
+    "source": "https://academic.oup.com/aje/article/187/11/2265/5047150",
+    "note": "Repeated visits missing"
+  },
+  {
+    "metric": 6929,
+    "name": "Visit-to-visit HbA1c variability",
+    "unit": "percentage points",
+    "status": "No matched data",
+    "source": "https://academic.oup.com/aje/article/187/11/2265/5047150",
+    "note": "Repeated visits missing"
+  },
+  {
+    "metric": 6930,
+    "name": "Visit-to-visit fasting glucose variability",
+    "unit": "%",
+    "status": "No matched data",
+    "source": "https://academic.oup.com/aje/article/187/11/2265/5047150",
+    "note": "Repeated visits missing"
+  },
+  {
+    "metric": 6931,
+    "name": "Body weight variability between visits",
+    "unit": "kg",
+    "status": "No matched data",
+    "source": "https://academic.oup.com/aje/article/187/11/2265/5047150",
+    "note": "Repeated visits missing"
   },
   {
     "metric": 7048,
@@ -2224,6 +2576,14 @@
     "note": null
   },
   {
+    "metric": 7099,
+    "name": "Mean walking step width",
+    "unit": "cm",
+    "status": "No matched data",
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6584504/",
+    "note": "The study relates gait dimensions to outcomes in older people. We found summary results but could not obtain participant records with examination ages and survival times."
+  },
+  {
     "metric": 7100,
     "name": "Reactive strength index from a drop jump",
     "unit": "m/s",
@@ -2238,5 +2598,61 @@
     "status": "No matched data",
     "source": "https://physionet.org/content/autonomic-aging-cardiovascular/1.0.0/",
     "note": "The five-minute intervals can support a resting reference. No linked deaths in Autonomic Aging. The NHANES ECG summaries do not give paired five-minute frequency bands."
+  },
+  {
+    "metric": 7118,
+    "name": "Standing 30:15 RR interval ratio",
+    "unit": "ratio",
+    "status": "No matched data",
+    "source": "https://pubmed.ncbi.nlm.nih.gov/21499921/",
+    "note": "The study linked the standing response to survival in people with diabetes. We could not obtain individual paired beat intervals and follow-up. Resting variability is a different measure."
+  },
+  {
+    "metric": 7135,
+    "name": "Plasma aldosterone concentration",
+    "unit": "ng/dL",
+    "status": "No matched data",
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4318894/",
+    "note": "The MESA analysis reports serum aldosterone with plasma renin activity. We could not acquire the specified plasma measurement with linked follow-up."
+  },
+  {
+    "metric": 7136,
+    "name": "Plasma renin activity",
+    "unit": "ng/mL/h",
+    "status": "No matched data",
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4318894/",
+    "note": "MESA collected plasma renin activity. Individual follow-up data require a project request and the cohort recruited adults aged 45 and above."
+  },
+  {
+    "metric": 7138,
+    "name": "Aldosterone-to-renin activity ratio",
+    "unit": "(ng/dL)/(ng/mL/h)",
+    "status": "No matched data",
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4318894/",
+    "note": "The MESA analysis reports serum aldosterone with plasma renin activity. We could not acquire the specified plasma measurement with linked follow-up."
+  },
+  {
+    "metric": 7140,
+    "name": "Plasma free normetanephrine",
+    "unit": "nmol/L",
+    "status": "No matched data",
+    "source": "https://www.sciencedirect.com/science/article/pii/S0009898118306491",
+    "note": "The assay paper reports age differences. We could not obtain individual plasma normetanephrine linked to mortality."
+  },
+  {
+    "metric": 7142,
+    "name": "Serum ceruloplasmin concentration",
+    "unit": "mg/dL",
+    "status": "No matched data",
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5515669/",
+    "note": "ARIC recruited at ages 45–64. A biomarker study supplied summary associations. We could not acquire the specified serum measurement with individual survival data."
+  },
+  {
+    "metric": 7145,
+    "name": "Plasma non-esterified fatty acids",
+    "unit": "mmol/L",
+    "status": "No matched data",
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7492411/",
+    "note": "The authors report fasting free fatty acids and mortality. The cohort data require a request. Published hazard ratios cannot recover matched survival pairs."
   }
 ]

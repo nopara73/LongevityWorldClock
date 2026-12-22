@@ -86,12 +86,12 @@ def test_validation_balances_bands_and_rejects_unstable_weakening():
 def test_frozen_shared_smoothing_formulas_and_scales(side):
     expected = {
         "men": (
-            "17a43f1970b5f4df3aed1d11b8aec3dc29f8a4af0274f2cf4c0f11df3a00c9f5",
-            "a2f19c87d69fd85c8d96fd50840d92c24eb719990778c6be466c83d2d515f186",
+            "42862b5aed40a3a45f54f9c0b2639938770a65ab2b28b8c1eb5e2f12c58bbe06",
+            "df847cd6c39e07c073dac5727d54c3c36639779e1acd535bad78493beb80526b",
         ),
         "women": (
-            "5c4916973a54a9b80e7c0919b4fc877ab7ca689ff6a27761c09a225d1e6eae5b",
-            "ac2903b719d83b7f3f2a83f898f0c7820b9a22c4a0a73a2e5701d04ea42caf82",
+            "4f8beab21ac6f13b6e7993a86e0f97a7ade900b9f4c7973bba731a5f82edaddc",
+            "3758582d57b5e2824f7b7f63d80ee4e7a4083535bb8f145da2e2a5dc8e23c2c7",
         ),
     }
     for tag, digest in zip(("formula", "years"), expected[side], strict=True):
@@ -116,8 +116,8 @@ def test_all_released_curves_and_tail_comparisons(side):
         replay = choose(record["runs"], study["grid"])
         assert replay["rho"] == record["rho"]
         shared_turns = {
-            "men": dict.fromkeys([7, 20, 81, 87, 106, 123, 1125, 6628, 7048], 1),
-            "women": dict.fromkeys([7, 20, 85, 106, 118, 135, 1125, 2125], 1),
+            "men": {},
+            "women": dict.fromkeys([7, 20, 31, 84, 106, 118, 135, 958, 1125], 1),
         }
         assert len(describe(old)["turns"]) == shared_turns[side].get(old["metric"], 0)
         current = describe(new)
@@ -193,30 +193,30 @@ def test_shared_waist_reading_can_reverse_a_single_term():
     from lwc.inputs import compute, ingredients
 
     dependent = {k for k in terms if "waist" in ingredients(k)}
-    assert dependent == {20, 7048, 7079, 7084}
+    assert dependent == {20, 31, 6638, 6639, 7052}
 
     def pair(cm):
-        values = dict(waist=cm, thigh=45, tg=98, fpg=91)
+        values = dict(waist=cm, height=163, mass=62)
         return contribution(terms[20], cm), sum(
             contribution(terms[k], compute(k, values, 2)) for k in dependent
         )
 
-    start, end = pair(70), pair(80)
+    start, end = pair(70), pair(85)
     assert start[0] > end[0]
     assert start[1] < end[1]
 
 
-def test_revised_curves_allow_multiple_turns_and_plateaus():
+def test_revised_curves_allow_turns_and_plateaus():
     terms = {t["metric"]: t for t in formula("women")["terms"]}
     turns = describe(terms[7])["turns"]
     assert [p["kind"] for p in turns] == ["min"]
-    assert turns[0]["at"] == pytest.approx(126.437700, abs=0.00001)
-    assert contribution(terms[7], 95) > contribution(terms[7], 126) < contribution(terms[7], 150)
-    # The triglyceride-glucose index has two turns in each leave-group-out fit.
+    assert turns[0]["at"] == pytest.approx(122.191775, abs=0.00001)
+    assert contribution(terms[7], 95) > contribution(terms[7], 122) < contribution(terms[7], 150)
+    # Women’s RDW has one minimum in every leave-group-out fit.
     study = read_json(RESULTS / "curvature-women.json")
-    i = study["ids"].index(6626)
+    i = study["ids"].index(106)
     kinds = [[p["kind"] for p in x["shapes"][i]["turns"]] for x in study["stability"]]
-    assert kinds == [["max", "min"]] * 5
+    assert kinds == [["min"]] * 5
     flow = next(t for t in formula("men")["terms"] if t["metric"] == 84)
     assert contribution(flow, 900) == contribution(flow, 950)
     assert contribution(flow, 300) > contribution(flow, 900)

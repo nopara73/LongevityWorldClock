@@ -464,7 +464,7 @@ function curveDetail(s, d, i) {
                 ["low", "high"].map(tr),
                 [1, 2, 3, 4, 5, 6],
             ) +
-            `<p>Intervals cover 95% under the survey assumptions. The comparison uses observed pairs in the internal holdout and does not adjust for the other biomarkers. ${t.metric === 7 ? "Below 90 mmHg, only " + fmt(e.example.edge_contributors) + " men contributed pairs with a peer at 110 to under 130. The flat line is especially uncertain there." : ""}</p>`,
+            `<p>Intervals cover 95% under the survey assumptions. The comparison uses observed pairs in the internal holdout and does not adjust for the other biomarkers. ${t.metric === 7 ? "Below 90 mmHg, only " + fmt(e.example.edge_contributors) + " " + s + " contributed pairs with a peer at 110 to under 130. The fitted curve is especially uncertain there." : ""}</p>`,
         true,
     );
     h += explain(
@@ -530,13 +530,13 @@ function bends(s, d, which) {
     if (related.length > 1) {
         const demo = d.example;
         const pairs = [70,80,90,100,110,120].map(waist => {
-            const x = {...demo.example, waist, thigh: 45};
+            const x = {...demo.example, waist};
             const scores = related.map(term => evaluateTerm(term, x, demo.limits).effect);
             return [waist, ...scores.map(v=>plus(v,4)), plus(scores.reduce((a,b)=>a+b,0),4)];
         });
-        const held = related.some(q=>q.fields.includes("tg"))
-            ? ` We also fix triglycerides at ${demo.example.tg} and glucose at ${demo.example.fpg} mg/dL.` : "";
-        h += `<h2>When only waist changes</h2><p>Hold thigh circumference at 45 cm.${held} The score changes by the sum of these ${related.length} contributions. ${s==="women" ? "Going from 70 to 80 cm lowers the waist term alone but raises the total." : "The waist term alone reaches its lowest point later than the sum in this example."}</p>` +
+        const held = [...new Set(related.flatMap(q => q.fields))].filter(k=>k!=="waist")
+            .map(k => tex(demo.fields[k][0]) + " " + demo.example[k] + " " + tex(demo.fields[k][1])).join(" · ");
+        h += `<h2>When only waist changes</h2><p>A new waist reading changes ${related.length} terms at once. Their sum determines how the score moves. We hold the other readings fixed.</p><p class="sub">${held}</p>` +
             table(["Waist, cm", ...related.map(q=>tex(q.name)), "Sum"], pairs, related.map((_,i)=>i+1).concat(related.length+1));
     }
     h += `<h2>Could we miss a real turn?</h2><p>Yes. In artificial data we know which curves make a U, which make a J and which flatten. Each experiment ran 40 times. Finding more true turns can also create false ones.</p>`;
@@ -634,9 +634,7 @@ function results(s, d) {
     );
     h +=
         testCI +
-        (s === "women"
-            ? "<p>The curves beat straight lines fitted in the original units in the internal test. Once both models used the same transformations, the interval for the difference included zero.</p>"
-            : "<p>Neither comparison with straight lines established an advantage for the curves in the internal test.</p>");
+        "<p>Neither comparison with straight lines established an advantage for the curves in the internal test.</p>";
     return (
         h +
         pages(["bends/" + s, "Inspect the curves"], ["direct/" + s, viewNames.direct])
@@ -742,9 +740,7 @@ function robustness(s, d) {
         "<p>We kept the measurements and smoothing settings fixed. We fitted the curves and rebuilt the missing-test estimates using only US training records. Both fits then ranked the same pairs. Each difference is the three-country fit minus the US fit.</p>";
     h += refitTable("all");
     const japan = refits.Japan;
-    const coverage = japan.no_selected_term
-        ? `We estimated every term for ${fmt(japan.no_selected_term)} of ${fmt(japan.n)} ${s} in Japan. Hidaka measured HbA1c, which the women’s equation leaves out.`
-        : `All ${fmt(japan.n)} ${s} in Japan had HbA1c measured. In Hidaka this was the only term we could observe.`;
+    const coverage = `In Japan we estimated every term for ${fmt(japan.no_selected_term)} of ${fmt(japan.n)} ${s}. Both surveys reported HbA1c, which neither equation uses. Only the Nomura survey measured waist and systolic pressure for the women’s equation.`;
     h += `<p>${coverage} The percentage counts all estimated terms, including those for people with some measured terms.</p>`;
     if (refit.omitted.length) {
         h += explain("Give both fits exactly the same tests at evaluation",
@@ -833,8 +829,8 @@ function revisions(s) {
         "For each comparison we used the same people and the same survival pairs. An empty row means nobody had both panels measured in full.",
     );
     const release = v => further(book.repo + "/releases/tag/" + v, v);
-    h += `<h2>Before the exposure review · ${release(book.revision.prior)}</h2>
-        <p>We reconsidered ${pathLink("step-4/exposure", "the exposure exclusions")}. Blood lead and blood cadmium passed in both groups. We repeated the search for a small panel, refitted the curves and checked the revised equations against their predecessors.</p>`;
+    h += `<h2>Before revising Steps 4–6 · ${release(book.revision.prior)}</h2>
+        <p>We excluded ${pathLink("step-4/exposure", "measurements of exposure")}, revisited practical modifiability and checked consumer prices. The previous women’s panel used blood cadmium. Both formulas changed.</p>`;
     h += pairedEditions(s, book.revision);
     h += `<p>The intervals for the change include zero. Both fitting and the measurement list changed. ${docLink("behavior-review", "Follow the revised decisions")}</p>
         <h2>Before expanding beyond nine US surveys · ${release(book.previous.prior)}</h2>
@@ -1051,7 +1047,7 @@ function recovery(s, d) {
         "What goes wrong if you guess once?",
         `A good single guess often lands near the middle. Guessing once for everyone can make the reference look too uniform and leave extreme scores looking rarer than they really are.`,
     );
-    h += `<p>We borrowed actual patterns of missing tests from development participants of the same age and sex. ${rows[0].partial ? "We could only test the part of the equation observed together. The reference lacks sedimentation rate. We also had to omit blood cadmium for this check." : "We could test the complete panel in people with all the readings measured."}</p>
+    h += `<p>We borrowed actual patterns of missing tests from development participants of the same age and sex. ${rows[0].partial ? "We could only test the part of the equation observed together. The reference lacks sedimentation rate." : "We could test the complete panel in people with all the readings measured."}</p>
  <p>First we predicted one score. Then we simulated possible readings using other tests. Finally we let age and survey inform the reference population’s missing values. A real user enters every reading, with no age input.</p>`;
     const nm = (v) => (v.omitted.length ? "Without " + termLinks(v.omitted) : "All selected terms");
     h += table(

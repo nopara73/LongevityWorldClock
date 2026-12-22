@@ -10,10 +10,11 @@ import numpy as np
 import pandas as pd
 from scipy.special import expit
 
+from .assays import angle, bone_phosphatase, harmonize_folate, urine_clearance
 from .catalogue import replay
 from .cohorts import AGE_ONLY, NOMURA, PRE, RC, independent_exams
 from .files import RESULTS, write_json
-from .inputs import FI_BOUNDS
+from .inputs import FI_BOUNDS, report_troponin
 from .legacy import historical
 from .second import DIFFERENTIAL
 from .sleep import sleep
@@ -163,6 +164,19 @@ def legacy_iii(d, put, get):
         put(i, col(name))
     put(7, average_bp(*(col("PEP6" + t + "1") for t in "GHI")))
     put(8, average_bp(*(col("PEP6" + t + "3") for t in "GHI")))
+    serum, red = harmonize_folate(col("FOPSI"), col("RBPSI"), col("HTP"))
+    put(132, serum)
+    put(1426, red)
+    put(815, d.IGP_I * 0.131)
+    put(221, angle(col("PEP12A1"), col("PEP12B1")))
+    # G2P covers the second venipuncture in both morning and afternoon.
+    # Only the morning sample has the overnight-fast design weight used here.
+    protocol = (
+        d.G1PTIM1.between(105, 135)
+        & d.G1PCODE.isna()
+        & col("PHPFAST").between(8.5, 24, inclusive="left")
+    )
+    put(966, col("G2P").where(protocol))
     put(1125, col("CRP") * 10)
     put(1534, col("UIP") * 10)  # Iodine, µg/dL to µg/L
     put(999, col("FBP") / 100)
@@ -175,6 +189,7 @@ def legacy_iii(d, put, get):
         (960, "HOPSI", 2),
     ]:
         put(idx, col(field).where(d.SDPPHASE.eq(phase)))
+    put(2489, get(98) / get(1222))
     put(165, d.CNPMENRT.where(d.CNPMENRT.between(1, 5000)))
     trial = d[[f"CNPCORR{i}" for i in range(1, 5)]]
     put(892, trial.where(trial.ge(0) & trial.le(8)).sum(axis=1, min_count=4))
@@ -252,7 +267,10 @@ III_FIELDS = {
     129: "PXP",
     130: "VDPSI",
     131: "VBP",
-    132: "FOPSI",
+    1326: "VEP",
+    1430: "VAP",
+    1434: "SEP",
+    1435: "VCP",
     136: "THP",
     438: "BMPSUB",
     447: "BMPSUP",
@@ -282,11 +300,11 @@ III_MISSING = {
     n: code
     for code, names in {
         88: "EOP BOP MOPDIF C3PSI",
-        888: "GRPDIF FEP TCP HDP AAP ABP SGP BUP ASPSI ATPSI AMP PEP6DR ECPRATE ECPQT ECPQRS PEP6G1 PEP6H1 PEP6I1 PEP6G3 PEP6H3 PEP6I3",
+        888: "VAP GRPDIF FEP TCP HDP AAP ABP SGP BUP ASPSI ATPSI AMP PEP6DR ECPRATE ECPQT ECPQRS PEP6G1 PEP6H1 PEP6I1 PEP6G3 PEP6H3 PEP6I3",
         5555: "BMPTRI BMPSUB BMPSUP",  # Too thick for the caliper
-        8888: "PBP RCPSI MOP TIP PXP FRP TGP FBP SKPSI SCP PSP UAP TBP CEP TRP GGPSI LDPSI APPSI TPP GHP LHPSI BMPARMC SPPFEV1 HOPSI VDPSI T4P",
-        88888: "COP UDP PHPFAST WCPSI LMPPCNT LMP HGP HTP MVPSI MCPSI MHP RWP PLPSI PVPSI DWP FOPSI CRP NAPSI CLPSI G1P C1PSI URP FHPSI BMPHT BMPWAIST BMPBUTTO BMPTHICI SPPPEAK SPPFEV6 SPPFVC SPPMMEF",
-        888888: "VBP I1P UBP BMPWT THP",
+        8888: "VCP SEP PEP12A1 PEP12B1 PBP RCPSI MOP TIP PXP FRP TGP FBP SKPSI SCP PSP UAP TBP CEP TRP GGPSI LDPSI APPSI TPP GHP LHPSI BMPARMC SPPFEV1 HOPSI VDPSI T4P",
+        88888: "G2P VEP COP UDP PHPFAST WCPSI LMPPCNT LMP HGP HTP MVPSI MCPSI MHP RWP PLPSI PVPSI DWP FOPSI CRP NAPSI CLPSI G1P C1PSI URP FHPSI BMPHT BMPWAIST BMPBUTTO BMPTHICI SPPPEAK SPPFEV6 SPPFVC SPPMMEF",
+        888888: "RBPSI VBP I1P UBP BMPWT THP",
         8888888: "UIP",
     }.items()
     for n in names.split()
@@ -334,7 +352,16 @@ DIRECT = {
     129: "LBDPCT LBXPCT",
     130: "LBXVIDMS LBDVIDMS",
     131: "LBXB12",
-    132: "LBDFOTSI LBDFOLSI LBXFOLSI",
+    816: "SSINHBIN",
+    1326: "LBXVIE LBXATC",
+    1425: "LBXPLP",
+    1430: "LBXVIA",
+    1432: "LBXSCU",
+    1434: "LBXSSE LBXSEL",
+    1435: "LBXVIC",
+    1461: "LBXSZN",
+    1586: "URXOAV",
+    2154: "LBXBSE",
     136: "LBXTSH1 LBXTSH",
     137: "LBXT4F",
     138: "LBXTST",
@@ -401,6 +428,32 @@ def continuous(d, put, get):
 
     for i, fields in DIRECT.items():
         put(i, field(fields))
+    serum = field("LBDFOTSI LBDFOLSI LBXFOLSI")
+    red = field("LBDRFOSI LBXRBFSI LBDRBFSI")
+    if wave in "ABCD":
+        serum, red = harmonize_folate(serum, red, field("LBXHCT"))
+    put(132, serum)
+    put(1426, red)
+    if "BIXS050K" in d:
+        # CDC supplies compartment estimates for Cole fit codes 0–2 only.
+        keep = d.BIAEXSTS.eq(1) & d.BIDFIT.isin([0, 1, 2])
+        put(221, angle(d.BIXS050K, d.BIXC050K).where(keep))
+        put(235, d.BIDTBW.where(keep))
+        put(236, (d.BIDECF / d.BIDICF).where(keep & d.BIDICF.gt(0)))
+    if "SSTNT" in d:
+        # Use only original or unblinded readings. The public Gen 5 assay
+        # cannot separate research values below its 6 ng/L reporting limit.
+        observed = d.SSTNT.where(d.SSTNTLC.isin([0, 1]) & d.SSTNT.ge(0))
+        put(570, observed.map(report_troponin, na_action="ignore"))
+    if "LBXGLT" in d:
+        value = d.LBXGLT
+        # The first cycle released the test result without individual times.
+        if wave != "D":
+            value = value.where(d.GTDDR2MN.between(105, 135) & d.GTXDRANK.eq(1))
+        put(966, value)
+    bap = field("LBDBAP LBXBAP")
+    put(987, bone_phosphatase(bap) if wave == "A" else bap)
+    put(2235, 1000 * d.LBXMMA if "LBXMMA" in d else field("LBXMMASI"))
     put(7, average_bp(*(field(f"BPXSY{k}") for k in (1, 2, 3))))
     put(8, average_bp(*(field(f"BPXDI{k}") for k in (1, 2, 3))))
     if "BPXOPLS1" in d:
@@ -412,6 +465,8 @@ def continuous(d, put, get):
     if wave == "D":
         v = 0.978 * v - 0.016
     put(109, v)
+    if "URDTIME1" in d:
+        put(6705, urine_clearance(d, v))
     put(1125, 10 * d.LBXCRP if "LBXCRP" in d else field("LBXHSCRP"))
     put(999, field("LBXFB") / 100)
     put(
@@ -504,14 +559,16 @@ def design_weight(d, wave, k):
     if wave == "III":
         if k in (FAST | TRIG) - {847, 953, 961}:
             return d.WTPFSD6
-        if k in (98, 1222):
+        if k in (815, 966):
+            return d.WTPFSD6
+        if k in (98, 1222, 2489):
             return d.WTPFEX1
         if k in (125, 1235, 960):
             return d.WTPFEX2
     if wave == "II-1976":
         if k == 1512:
             return d.lead_weight
-        if k in FAST | TRIG:
+        if k in FAST | TRIG | {966}:
             return d.fast_weight
         if k == 126:
             return d.ferritin_weight
@@ -528,7 +585,13 @@ def design_weight(d, wave, k):
         return d.weight
     period = "4YR" if wave in "AB" else "2YR"
     # Blood and urine had distinct subsamples even inside a survey cycle.
-    if k in {1512, 2125, 2145} and wave in "HI":
+    if k == 570:
+        return d["SSTROP_WTSSCB4Y" if wave in "AB" else "SSTROP_WTSSCB2Y"]
+    if k == 966:
+        return d.OGTT_WTSOG2YR
+    if k in {1432, 1434, 1461} and wave in "GHI":
+        return d.CUSEZN_WTSA2YR
+    if k in {1512, 2125, 2145, 2154} and wave in "HI":
         return d.PBCD_WTSH2YR
     if k in {1539, 2475}:
         if wave in "AB":
@@ -574,6 +637,8 @@ def design_weight(d, wave, k):
         return d.SSUSG_WTSSUG2Y
     if k in SEX_STEROIDS and wave == "J":
         return d.SSTST_WTSSTS2Y
+    if k == 1426 and wave == "J":
+        return d.FOLATE_WTFOL2YR
     if k == 132 and wave == "J":
         return d.FOLFMS_WTFOL2YR
     return d.weight

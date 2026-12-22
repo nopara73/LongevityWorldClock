@@ -77,6 +77,10 @@ UNITS = {
     973: "10³/µL",
     974: "10³/µL",
     999: "g/L",
+    221: "degrees",
+    570: "ng/L",
+    966: "mg/dL",
+    2235: "nmol/L",
     1049: "per 100 WBCs",
     1055: "%",
     1056: "%",
@@ -117,8 +121,16 @@ UNITS = {
 
 # Full measurement name for GitHub math, compact chart/table label, and unit.
 LABELS = {
+    221: ("Whole-body phase angle at 50 kHz", "Phase angle", "degrees"),
+    570: ("High-sensitivity cardiac troponin T", "Troponin T", "ng/L"),
+    966: ("Two-hour plasma glucose after 75 g", "Two-hour glucose", "mg/dL"),
+    2235: ("Methylmalonic acid", "Methylmalonic acid", "nmol/L"),
+    2489: ("Apolipoprotein B to apolipoprotein A-I ratio", "ApoB / ApoA-I", "ratio"),
     7: ("Mean systolic blood pressure", "Systolic pressure", "mmHg"),
     20: ("Waist circumference", "Waist", "cm"),
+    31: ("Waist-to-height ratio", "Waist / height", "ratio"),
+    6638: ("A Body Shape Index (ABSI)", "Body shape index", "m¹¹ᐟ⁶/kg²ᐟ³"),
+    6639: ("Conicity index", "Conicity index", "ratio"),
     53: ("Handgrip strength", "Hand grip", "kgf"),
     75: ("Sleep regularity index", "Sleep regularity", "points"),
     81: ("Forced expiratory volume in one second", "FEV1", "L"),

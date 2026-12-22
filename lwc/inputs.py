@@ -28,6 +28,11 @@ FIELDS = {
     "fpg": ("Fasting plasma glucose", "mg/dL", "FPG"),
     "a1c": ("Glycated hemoglobin", "%", "A1c"),
     "tg": ("Fasting triglycerides", "mg/dL", "TG"),
+    "phase": ("Whole-body phase angle at 50 kHz", "degrees", "PhA"),
+    "tnt": ("High-sensitivity cardiac troponin T", "ng/L", "TnT"),
+    "ogtt": ("Two-hour plasma glucose after 75 g", "mg/dL", "G2"),
+    "mma": ("Methylmalonic acid", "nmol/L", "MMA"),
+    "apoa1": ("Apolipoprotein A-I", "mg/dL", "ApoA1"),
     "apob": ("Apolipoprotein B", "mg/dL", "ApoB"),
     "hdl": ("HDL cholesterol", "mg/dL", "HDL"),
     "insulin": ("Fasting insulin", "µIU/mL", "Ins"),
@@ -78,6 +83,11 @@ DIRECT = {
     97: "tg",
     98: "apob",
     106: "rdw",
+    221: "phase",
+    570: "tnt",
+    966: "ogtt",
+    1222: "apoa1",
+    2235: "mma",
     117: "cystatin",
     123: "albumin",
     135: "esr",
@@ -126,6 +136,7 @@ FI_BOUNDS = {
     136: (0.5, 5),
 }
 DERIVED = {
+    2489: ("apob apoa1", "ApoB / ApoA1"),
     31: ("waist height", "W / H"),
     32: ("waist hip", "W / P"),
     83: ("fev1 fvc", "FEV1 / FVC"),
@@ -194,7 +205,14 @@ def panel_ids(tests, sex):
     return [k for k in available if k not in REPLACED]
 
 
+def report_troponin(value):
+    """Gen 5 US report. Tie readings at or below 6, then use whole ng/L."""
+    return max(6, math.floor(value + 0.5))
+
+
 def compute(k, x, sex):
+    if k == 570:
+        return report_troponin(x["tnt"])
     if k in DIRECT:
         return x[DIRECT[k]]
     if k == 6615:
@@ -202,7 +220,7 @@ def compute(k, x, sex):
             FI_BOUNDS
         )
     args = [x[name] for name in ingredients(k)]
-    if k in (31, 32, 83, 6629, 6641, 7048):
+    if k in (31, 32, 83, 2489, 6629, 6641, 7048):
         return args[0] / args[1]
     if k == 7074:
         return args[0] + args[1]

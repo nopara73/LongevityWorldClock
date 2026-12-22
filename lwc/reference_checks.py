@@ -54,14 +54,36 @@ def hidden_tests(pool, test, x, keys, ids, seed):
     # Withhold every copy of the hidden observation, including derived ratios.
     # Mask glucose alternatives and the whole spirometry block together.
     uses = {k: set(bill([k])) for k in keys}
-    for k in (7, 20, 53, 81, 82, 84, 85, 87, 106, 117, 118, 123, 1125, 1594, MASS, THIGH):
+    for k in (
+        7,
+        20,
+        53,
+        81,
+        82,
+        84,
+        85,
+        87,
+        98,
+        106,
+        117,
+        118,
+        123,
+        221,
+        570,
+        966,
+        1125,
+        1594,
+        2235,
+        MASS,
+        THIGH,
+    ):
         if k in view:
             fields = {MASS: {"mass"}, THIGH: {"thigh"}}.get(k) or set(bill([k]))
             cols = [j for j in keys if fields & uses[j]]
             view.loc[view[k].isna(), cols] = np.nan
     for target, fields in [
         ([81, 82, 83, 84, 1594], {"fev1", "fvc", "fev6", "pef", "fef"}),
-        ([85], {"fpg", "glucose"}),
+        ([85, 958, 966], {"fpg", "glucose", "ogtt"}),
     ]:
         active = sorted(set(target) & set(ids))
         if active:

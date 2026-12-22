@@ -2,7 +2,7 @@
 
 from collections import Counter
 
-from lwc.files import lines
+from lwc.files import ROOT, lines, read_json
 
 from .charts import blood_pressure_plot
 from .layout import GOLD, INK, LIGHT, SB, SEX, SLATE, TB, TEAL, B, L, R, S
@@ -196,7 +196,7 @@ def discovery(doc, s):
         f"Of these, {s.screen['later_candidates']} required a new decision and "
         f"{s.screen['backfilled']} referred to existing entries.",
     )
-    y = doc.heading(y + 16, "Counting catalogues separately")
+    y = doc.heading(y + 16, "Counting families and individual tests")
     y = doc.para(
         y,
         f"The {s.dna_scale} possible readings in Table 1 come from two catalogues. "
@@ -206,14 +206,14 @@ def discovery(doc, s):
     )
     y = doc.para(
         y + 6,
-        f"The {s.screen['inventory_rows']:,} inventory rows comprise {s.screen['family_rows']} families "
-        f"and {s.screen['raw']:,} individual entries. Only individual entries enter the counts in Step 2. "
-        "Family membership can overlap, so adding the family sizes would double count some measurements.",
+        f"Of the names we gathered, {s.screen['grouped_names']:,} shared a decision with other members "
+        f"of a family. We kept their records together. This leaves {s.screen['raw']:,} individual "
+        f"entries and {s.screen['family_rows']} families in {s.screen['inventory_rows']:,} rows. Only individual entries count toward Step 2.",
     )
     y = doc.note(
         y + 7,
-        "We applied a common exclusion to an entire family only when it held for all members. "
-        "For example, the rule on inherited variants does not cover acquired mutations.",
+        "Some research panels measure the same proteins. We kept tests with distinct uses or decisions "
+        "separate, including neurofilament light. Adding panel sizes would count some targets twice.",
     )
     bottom(
         doc,
@@ -338,9 +338,9 @@ def age_and_behavior(doc, s):
     y = split_next(doc, s, 4, y, "Behavior, exposure and physical capacity")
     y = doc.para(
         y,
-        "We excluded records of habits and the external environment. We kept measurements "
-        "of the body, including substances in a blood sample. A fixed course and a timing "
-        "protocol also distinguish a walking test from pace on everyday trips.",
+        "A blood test can describe a habit as well as a questionnaire can. We excluded records "
+        "of behavior, intake and exposure, including the dose found inside the body. We kept "
+        "measures of physical capacity and physiological response.",
     )
     y = doc.table_title(y + 12, "Where the distinction changes a decision")
     y = doc.table(
@@ -349,8 +349,8 @@ def age_and_behavior(doc, s):
         [
             ["Daily step count", "Cooper run", "Maximum distance in twelve minutes"],
             ["Everyday walking speed", "Timed 20-foot walk", "Usual pace on a fixed course"],
-            ["Cigarettes per day", "Serum cotinine", "Nicotine uptake from several sources"],
-            ["Fluoride in water", "Urinary fluoride", "Concentration in a human specimen"],
+            ["Serum cotinine", "FEV₁", "Air exhaled in the first second"],
+            ["24-hour urinary sodium", "Blood pressure", "Pressure in the arteries"],
         ],
         [139, 132, 249],
         rh=20,
@@ -358,12 +358,12 @@ def age_and_behavior(doc, s):
         fs=9.1,
     )
     n = len(s.exposures)
-    outside = len(s.behavior["external_readings"])
     y = doc.para(
         y + 23,
-        f"Our earlier screen grouped exposure measurements with behavior. We reexamined "
-        f"{n} records and retained {n - outside} at this step. The other {outside} describe "
-        "the surroundings or time spent in them. Step 11 shows why serum cotinine later failed.",
+        f"We removed {n} individual measurements of exposure or dose. Cadmium, for example, "
+        "can accumulate for years. Its concentration in blood still describes exposure. "
+        "A substance can also have a normal function in the body. We kept serum sodium, which "
+        "reflects water and electrolyte balance.",
     )
     bottom(
         doc,
@@ -378,9 +378,9 @@ def practical(doc, s):
     y = split_title(doc, s, 5, 65, "Modifiability in adulthood")
     y = doc.para(
         y,
-        "We excluded traits most adults have little practical scope to change, including height "
-        "and inherited variants. We also excluded lipoprotein(a) because of the difficulty of "
-        "changing it.",
+        "We used lipoprotein(a) as a benchmark. We excluded readings at least as difficult "
+        "for an ordinary adult to change deliberately. Preventing further hearing loss does "
+        "not restore hearing. Better glasses can improve a test result through compensation alone.",
     )
     y = doc.para(
         y + 7,
@@ -396,7 +396,7 @@ def practical(doc, s):
     y = doc.table_title(y + 15, "Exclusions by primary reason")
     y = doc.table(
         y - 3,
-        ["Eye anatomy or optics", "Inherited DNA", "Skeletal dimensions", "Other reasons", "Total"],
+        ["Eye structure", "Inherited DNA", "Skeletal size", "Other reasons", "Total"],
         [
             [
                 eye,
@@ -419,30 +419,38 @@ def practical(doc, s):
     y = split_next(doc, s, 6, y, "Access to the required reading")
     y = doc.para(
         y,
-        "We required the exact result, or enough data to calculate it, at home, in an ordinary "
-        "gym or through routine outpatient care or bloodwork. A dental examination can reveal "
-        "gum disease without reporting the mean attachment loss across the required sites. "
-        "We excluded that mean.",
+        "We priced one blood count, comprehensive metabolic panel and lipid panel together. "
+        "For each candidate we required a widely available way to obtain the exact reading "
+        "within that budget. A dental visit, for instance, may yield no chart of gum attachment loss.",
     )
+    visit = read_json(ROOT / "evidence" / "consumer.json")
+    price = {r["route"]: r.get("total") for r in lines("routes")}
+    by_metric = {r["metric"]: price[r["access"]] for r in decisions if "access" in r}
+    quotes = sorted(q["total"] for q in visit["options"])
     y = doc.para(
         y + 7,
-        "We accepted spirometry, grip strength and cystatin C. We included blood cadmium "
-        "because a person can order it separately at a regular collection center. It costs extra. "
-        "We excluded DXA scans, cardiac troponin T and direct measurement of maximal oxygen uptake.",
+        f"Our three US cash quotes including required fees were ${quotes[0]:.2f}, ${quotes[1]:.2f} and "
+        f"${quotes[2]:.2f}. We used the middle price. Cystatin C qualified at ${by_metric[117]:.2f}. "
+        f"An airway meter reporting peak flow and one-second volume cost ${by_metric[81]:.2f}. "
+        f"The meter we found for forced vital capacity cost ${by_metric[82]:.2f}.",
     )
-    routes = Counter(r["access"] for r in decisions if "access" in r and "recognition" not in r)
-    rejected = s.survivors[4] - s.survivors[5]
-    y = doc.heading(y + 15, "Effects on the candidate pool")
+    y = doc.heading(y + 15, "Sensitivity to the cost of a routine visit")
+    available = {r["route"]: r["total"] for r in lines("routes") if r["available"]}
+    totals = [
+        sum(r.get("access") in available and available[r["access"]] <= q for r in decisions)
+        for q in quotes
+    ]
+    if totals[1] != s.survivors[5]:
+        raise ValueError("Pricing and Step 6 disagree")
     y = doc.para(
         y,
-        f"Protein profiling accounted for {routes['Proteomic readout']:,} of the {rejected:,} "
-        f"exclusions and imaging for {routes['Imaging or scan']:,}. The remaining "
-        f"{s.survivors[5]:,} measurements favored routine clinical and field tests.",
+        f"Of {s.survivors[4]:,} candidates, {totals[0]} qualified at the lowest price, "
+        f"{totals[1]} at the middle one and {totals[2]} at the highest. We priced a composite "
+        "with all its inputs together. The final clock combines several such purchases.",
     )
     y = doc.note(
         y + 7,
-        "Access varies locally. Even a device that reports sleep regularity can withhold the "
-        "minute-by-minute data needed to reproduce a particular index [14,15].",
+        "We used advertised offers. Local stock, travel, shipping and state restrictions can affect access.",
     )
     bottom(
         doc,
@@ -735,9 +743,9 @@ def direction(doc, s):
     )
     y = doc.para(
         y + 6,
-        "Serum cotinine, a marker of nicotine uptake, was higher in younger adults in both "
-        "sexes. Calling the younger level favorable would reward greater nicotine exposure. "
-        "We excluded cotinine. Blood lead and cadmium advanced in both sexes.",
+        "Resting heart rate declined with age in both sexes. Treating the typical younger "
+        "reading as the target would favor a faster pulse. We excluded this measurement "
+        "because the age trend ran counter to the direction we judged favorable.",
     )
     y = doc.para(
         y + 6,

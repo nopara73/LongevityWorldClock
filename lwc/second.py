@@ -11,7 +11,7 @@ import pandas as pd
 from .source import RAW, fixed
 
 SHARED = {55: "sex", 190: "age", 282: "weight", 324: "stratum", 326: "psu"}
-DIFFERENTIAL = {131, 132, 967, 971, 972, 973, 974, 994, 1022, 1040}
+DIFFERENTIAL = {131, 132, 1426, 967, 971, 972, 973, 974, 994, 1022, 1040}
 
 
 def _tape(code, prefix, columns):
@@ -87,6 +87,9 @@ def _laboratory(d, lab):
         (127, 381, 7, 343, 1),
         (128, 384, 157, 792, 1),
         (123, 390, 20, 59, 10),
+        (1435, 393, 1, 181, 10),
+        (1461, 396, 42, 240, 1),
+        (1432, 399, 11, 346, 1),
         (1512, 409, 2, 116, 1),  # Whole-blood lead (µg/dL), 888/999 unavailable
         (94, 434, 15, 187, 1),
         (126, 475, 1, 1596, 1),
@@ -95,6 +98,7 @@ def _laboratory(d, lab):
         (140, 514, 5, 9, 1),  # Urine pH, 1 and 2 are missing codes.
     ]:
         d[f"v{metric}"] = _in(lab, key, low, high, divisor)
+    d["v1426"] = _in(lab, 479, 25, 3089) * 2.266
     d["v132"] = _in(lab, 483, 2, 795, 10) * 2.266
     # The hematology and cholesterol flags have opposite meanings.
     d["v101"] = _in(lab, 357, 145, 617, 10).where(lab[360].eq(1))
@@ -112,6 +116,7 @@ def _laboratory(d, lab):
     # the morning session and actual duration for fasting lipids and glucose.
     d["fast_hours"] = _in(lab, 430, 10, 16).where(lab[433].eq(1))
     d["plasma"] = _in(lab, 466, 31, 400)
+    d["v966"] = _in(lab, 472, 26, 703).where(d.fast_hours.notna())
     d["fast_tg"] = _in(lab, 426, 16, 2604)
     counts = lab[list(range(491, 510, 2))]
     valid = counts.sum(axis=1).eq(100) & counts.ne(99).all(axis=1)
@@ -151,6 +156,9 @@ def second_examination():
             384,
             387,
             390,
+            393,
+            396,
+            399,
             409,
             421,
             424,
@@ -160,7 +168,9 @@ def second_examination():
             434,
             438,
             466,
+            472,
             475,
+            479,
             483,
             487,
             *range(491, 512, 2),

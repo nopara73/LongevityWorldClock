@@ -4,7 +4,7 @@ import numpy as np
 import pytest
 
 from lwc.catalogue import CRITERIA, Decisions, assessment, lookup, replay
-from lwc.files import EVIDENCE, RESULTS, read_json
+from lwc.files import EVIDENCE, RESULTS, lines, read_json
 from lwc.inputs import bill, panel_ids
 from lwc.lock import verify
 from lwc.phases import counts
@@ -17,10 +17,17 @@ def test_release_boundary_and_access():
     _, stages, details = replay()
     assert details["rounds"] == read_json(RESULTS / "screen.json")["rounds"]
     assert sorted(stages[-1]) == read_json(RESULTS / "screen.json")["ids"]
-    assert {52, 53, 81, 84, 117, 6693} <= stages[5]
-    assert not {37, 570, 6476, 6692} & stages[5]
-    assert {37, 570, 6476, 6692} <= stages[4]
-    assert all(not lookup("access")[k]["allow"] for k in (37, 570, 6476, 6692))
+    # Current eligibility must come from the costed route, not a historical exception.
+    routes = {r["route"]: r for r in lines("routes")}
+    votes = lookup("decisions")
+    visit = read_json(EVIDENCE / "consumer.json")
+    limit = sorted(q["total"] for q in visit["options"])[1]
+    assert limit == visit["benchmark"]
+    for k in stages[4]:
+        r = routes[votes[k]["access"]]
+        assert (k in stages[5]) == (r["available"] and r["total"] <= limit)
+    prior = lookup("access")
+    assert any(not prior.get(k, {}).get("allow") for k in stages[5])
     assert {r["metric"] for r in read_json(RESULTS / "availability.json")} == stages[7]
     assert "BPXO_L.xpt" in read_json(EVIDENCE / "files.json")
     r = read_json(RESULTS / "phases.json")
@@ -134,26 +141,19 @@ def test_sequential_decisions_must_be_explicit():
 def test_newly_reached_candidates_complete_followup():
     from lwc.files import ROOT
 
-    old = read_json(ROOT / "provenance" / "screen-history.json")
+    old = read_json(ROOT / "provenance" / "screening-revision.json")["study"]
     screen = read_json(RESULTS / "screen.json")
     gained = set(screen["ids"]) - set(old["reviewed"])
     links = lookup("linkage")
-    assert all(links[k]["recheck"] for k in gained)
-    assert {140, 508, 556, 678, 682, 742, 779, 6644} <= gained
+    assert len(gained) == 89 and all(links[k]["search"] and links[k]["detail"] for k in gained)
     phases = read_json(RESULTS / "phases.json")["rows"]
-    pressure = [r for r in phases if r["metric"] == 742]
-    assert {r["sex"] for r in pressure if r["r10"]} == {1, 2}
     tests = read_json(RESULTS / "screening.json")["tests"]
-    assert {(t["sex"], t["metric"]) for t in tests if t["metric"] in gained} == {
-        (1, 742),
-        (2, 742),
-        (1, 1512),
-        (2, 1512),
-        (1, 2125),
-        (2, 2125),
-        (1, 2145),
+    assert {(r["metric"], r["sex"]) for r in phases if r["metric"] in gained and r["r10"]} == {
+        (t["metric"], t["sex"]) for t in tests if t["metric"] in gained
     }
     for i, side in enumerate(("men", "women"), 1):
-        assert sorted(t["metric"] for t in tests if t["sex"] == i and t["pass"]) == sorted(
-            old["finalists"][side] + [1512, 2125]
-        )
+        earlier = set(old["finalists"][side])
+        current = {t["metric"] for t in tests if t["sex"] == i and t["pass"]}
+        assert current - earlier == ({221, 570, 966, 2235} | ({2489} if i == 2 else set()))
+        assert earlier - current == {82, 83, 156, 1512, 1594, 1770, 2125, 6623, 6629}
+        assert current - earlier <= gained

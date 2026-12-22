@@ -145,15 +145,14 @@ class Study:
         self.tuning = dataset("tuning")
         self.reference = dataset("reference")
         self.comparison = read_json(ROOT / "provenance" / "access-comparison.json")
-        self.behavior = read_json(ROOT / "provenance" / "behavior-history.json")
-        self.revision = read_json(ROOT / "provenance" / "behavior-comparison.json")
-        self.exposures = sorted(
-            k
-            for key, group in self.behavior["prior_stops"].items()
-            if key != "other"
-            for k in group
-        )
-        if self.revision["prior"] != self.behavior["edition"]:
+        self.changes = read_json(ROOT / "provenance" / "screening-revision.json")
+        self.behavior = self.changes["study"]
+        self.revision = read_json(ROOT / "provenance" / "revision-comparison.json")
+        self.exposures = self.changes["behavior"]["dose"]
+        if (
+            self.revision["prior"] != self.behavior["edition"]
+            or self.revision["prior_lock"] != self.behavior["lock"]
+        ):
             raise ValueError("The screening and score comparisons refer to different releases")
         self.phase = {(i["sex"], i["metric"]): i for i in self.phases["rows"]}
         self.survivors = [
@@ -161,7 +160,7 @@ class Study:
             *(self.phases["summary"][f"r{i}"]["either"] for i in range(8, 11)),
             self.screening["summary"]["either"],
         ]
-        self.new_reviews = sorted(set(self.screen["ids"]) - set(self.history["reviewed"]))
+        self.new_reviews = sorted(set(self.screen["ids"]) - set(self.behavior["reviewed"]))
         self.single = {(i["sex"], i["metric"]): i for i in self.screening["tests"]}
         self.names = {i["metric"]: i["name"] for i in dataset("availability")}
         self.data = {}

@@ -17,11 +17,13 @@ The [review bibliography](review-titles.json) maps Step 8 citations to their tit
 
 The command reports the first failed [public step](../README.md#steps-to-reproduce) in `exit`. After the review check each sex has its own record. The internal list indices begin at zero, so the command adds one to a numerical index for display. `joint` indicates a term kept for the single-marker results and excluded from the joint fit for the listed reason. `selection` means full panel only. A null exit with a term number identifies an input to the published equation. [Full disposition and mortality table](../docs/eligibility.md)
 
-## Rechecking behavior and exposure
+## Rechecking the candidate pool
 
-The [comparison](../docs/behavior-review.md) follows every decision in the [earlier Step 4](behavior-history.json). To recover the starting set at the recorded commit, take records in `evidence/decisions.jsonl` with `behavior` and no `change`. Include `biomonitoring`, `chemical` and `environment`. Also include `prior_behavior` when the same metric’s criterion in `evidence/behavior_exclusions.jsonl` contains “exposure” in any letter case. The other exclusions remain in the file so the boundary can be checked. The [tests](../tests/test_exposures.py) check the archived membership and each revised exit.
+The [change table](../docs/screen-history.md) traces the [current reassessment](screening-revision.json) to v2026-12-22.11. The [earlier decisions](decisions-v2026-12-22.11.jsonl) and [reasons](rationales-v2026-12-22.11.jsonl) retain their original keys. [Grouped records](../evidence/grouped.jsonl) preserve raw IDs, source IDs, candidate definitions, the family assignment and the revised first exclusion. Only names in the active inventory count individually. See the [consumer price check](../docs/costs.md) for the benchmark and how we handled fees.
 
-The historical development figures use `chosen_budget`, the matching row in `curve` and `full_oof` in that edition’s two `results/path-primary-*.json` files. [Paired differences](behavior-comparison.json) use the earlier and revised formulas on the same participants as described in [reproduction](../docs/reproduce.md).
+An earlier [Step 4 review](behavior-history.json) had retained internal dose measurements. To recover its starting set at the recorded v2026-12-22.8 commit, take records in `evidence/decisions.jsonl` with `behavior` and no `change`. Include `biomonitoring`, `chemical` and `environment`. Also include `prior_behavior` when the same metric’s criterion in `evidence/behavior_exclusions.jsonl` contains “exposure” in any letter case. The other exclusions remain in the file so the boundary can be checked. The [tests](../tests/test_exposures.py) check the archived membership and each revised exit.
+
+The historical development figures use `chosen_budget`, the matching row in `curve` and `full_oof` in that edition’s two `results/path-primary-*.json` files. [Paired differences](revision-comparison.json) compare the revised equations with v2026-12-22.11 on the same participants, as described in [reproduction](../docs/reproduce.md#compare-two-editions). The [earlier comparison](behavior-comparison.json) remains the historical comparison of v2026-12-22.8 and v2026-12-22.11.
 
 ## Comparing catalogues
 

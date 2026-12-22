@@ -11,7 +11,7 @@ import json
 import unicodedata
 from collections import defaultdict
 
-from .catalogue import assessment, indexed
+from .catalogue import GATES, Decisions, assessment, indexed
 from .files import RESULTS, ROOT, lines, read_json
 from .inputs import REPLACED
 
@@ -50,7 +50,16 @@ class Ledger:
         inventory = indexed(lines("inventory"), "raw")
         self.raw = {k: v for k, v in inventory.items() if "family" not in v}
         self.families = {k: v for k, v in inventory.items() if "family" in v}
-        self.omitted = exclusions()
+        # The archive keeps its own namespace. A historical link still resolves,
+        # while the live screening denominators count individual decisions only.
+        self.rules = Decisions(self.primary)
+        self.grouped = self.rules.grouped
+        self.archive = self.grouped.entries
+        recovered = exclusions()
+        self.omitted = {k: v for k, v in recovered.items() if k in self.raw}
+        self.legacy = {k: v for k, v in recovered.items() if k in self.archive}
+        if len(self.omitted) + len(self.legacy) != len(recovered):
+            raise ValueError("An original exclusion lost its inventory record")
         with (ROOT / "provenance" / "rechecks.jsonl").open(encoding="utf8") as stream:
             self.reviews = indexed((json.loads(r) for r in stream), "raw")
         if not self.reviews.keys() <= self.omitted.keys():
@@ -81,7 +90,8 @@ class Ledger:
             if self.raw[k]["name"] != v["label"]:
                 raise ValueError("Recovered label mismatch")
         self.docs = indexed(lines("documents"), "doc")
-        self.routing = indexed(lines("routes"), "route")
+        self.routing = self.rules.routes
+        self.prior_routes = self.rules.old_routes
         self.data = indexed(read_json(RESULTS / "availability.json"))
         self.phase = {
             (r["metric"], r["sex"]): r for r in read_json(RESULTS / "phases.json")["rows"]
@@ -93,7 +103,30 @@ class Ledger:
             s: read_json(RESULTS / f"path-primary-{s}.json")["panels"] for s in ("men", "women")
         }
 
+    def grouped_metric(self, k):
+        key = self.grouped.metrics[k]
+        entry = self.archive[key]
+        info = next(q for q in entry["definitions"] if q["decision"] == "retain")
+        last = entry["exit"]
+        result = {
+            "metric": k,
+            "raw": key,
+            "name": info["name"],
+            "unit": info["unit"],
+            "grouped_in": entry["family"],
+            "exit": last - 1,
+            "decisions": {
+                i: self.rules.resolve(k, gate, entry["current"])
+                for i, gate in enumerate(GATES[: last - 2], 3)
+            },
+        }
+        if last == 6:
+            result["access"] = self.routing[entry["current"]["access"]]
+        return result
+
     def metric(self, k):
+        if k in self.grouped.metrics:
+            return self.grouped_metric(k)
         info = self.primary[k]
         out = {"metric": k, "name": info["name"], "unit": info["unit"]}
         for r in range(1, 8):
@@ -120,9 +153,23 @@ class Ledger:
         return out
 
     def entry(self, k):
+        if k in self.archive:
+            record = self.archive[k]
+            result = dict(**record["seed"], grouped_in=record["family"], exit=record["exit"] - 1)
+            if k in self.legacy:
+                result.update(history=self.legacy[k])
+            result["outputs"] = [
+                dict(label=q["name"], mapping=q["decision"], result=self.metric(q["metric"]))
+                for q in record["definitions"]
+            ]
+            return result
         if k in self.families:
             item = self.families[k]
-            return dict(**item, shared_exclusion=item["family"]["stop_step"])
+            return dict(
+                **item,
+                shared_exclusion=item["family"]["stop_step"],
+                archived_names=self.grouped.members.get(k, []),
+            )
         entry = dict(**self.raw[k])
         if k in self.backfilled:
             # Link to the specific proposal, not all siblings of the same parent.
@@ -163,6 +210,9 @@ class Ledger:
                 " ".join((r["name"], r["family"]["samples"], r["family"]["scope"]))
             ):
                 yield self.entry(k)
+        for k, r in self.archive.items():
+            if any(key in normalized(v["name"]) for v in [r["seed"], *r["definitions"]]):
+                yield self.entry(k)
         for k, r in self.raw.items():
             if key in normalized(r["name"]) or any(
                 key in normalized(j["name"]) for j in self.quant.get(k, [])
@@ -192,11 +242,11 @@ def main():
         p.error("Use a name, --raw or --metric")
     ledger = Ledger()
     if args.raw is not None:
-        if args.raw not in ledger.raw and args.raw not in ledger.families:
+        if args.raw not in ledger.raw | ledger.families | ledger.archive:
             p.error("Unknown raw inventory ID")
         result = [ledger.entry(args.raw)]
     elif args.metric is not None:
-        if args.metric not in ledger.primary:
+        if args.metric not in ledger.primary and args.metric not in ledger.grouped.metrics:
             p.error("Unknown metric ID")
         result = [ledger.metric(args.metric)]
     else:

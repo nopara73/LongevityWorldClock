@@ -102,6 +102,11 @@ def readme(info, study):
             "outcome. We’re interested in the latter."
         ),
         5: "We want targets we can actually do something about.",
+        6: (
+            "We want measurements that are widely available and reasonably affordable. "
+            "To make this less arbitrary, we use routine bloodwork as our benchmark for "
+            "both cost and accessibility."
+        ),
     }
     for number, description in descriptions.items():
         url = reader(info, f"step-{number}/kept")

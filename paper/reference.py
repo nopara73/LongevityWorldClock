@@ -72,7 +72,7 @@ def scorecard(doc, s):
         118: "Urine albumin / creatinine",
         106: "Red cell distribution width",
         135: "Sedimentation rate",
-        7048: "Waist / thigh",
+        7052: "Weight-adjusted waist",
     }
     for k in sorted(keys, key=lambda k: (k not in s["men"]["demo"]["contributions"], k)):
         _, label, unit = LABELS[k]
@@ -97,15 +97,14 @@ def scorecard(doc, s):
         rows,
         [149, 66, 64, 86, 68, 87],
         fs=8.55,
-        rh=13.9,
+        rh=16.2,
         emphasis=[len(keys)],
         right=[2, 3, 4, 5],
     )
     data = s["women"]["example"]
     y = doc.note(
         y + 14,
-        f"Her waist of {data['waist']} cm enters four terms. Thigh circumference is {data['thigh']} cm. "
-        f"His arm estimate uses {s['men']['example']['arm']} cm around the arm and a {s['men']['example']['triceps']} mm skinfold. "
+        f"Her waist of {data['waist']} cm enters five terms. Height is {data['height']} cm and weight is {data['mass']} kg. "
         "Sums use unrounded contributions.",
     )
     y = doc.heading(y + 8, "How each age contributes to the total")
@@ -356,7 +355,7 @@ def recovery(doc, s):
         y,
         f"We used all {s.n_inputs('men')} inputs for men and "
         f"{len(s['women']['reference']['recovery']['women']['fields'])} for women, omitting "
-        "sedimentation rate and blood cadmium. For each participant, we copied a pattern of missing "
+        "sedimentation rate. For each participant, we copied a pattern of missing "
         "tests from a development participant of the same age and sex. We hid related ratios too.",
     )
     y = doc.para(
@@ -433,7 +432,7 @@ def recovery(doc, s):
         y + 6,
         f"The age-informed method still missed by {panels[0][1]['corrected']['projected_mae']:.1f} years in men "
         f"and {panels[1][1]['corrected']['projected_mae']:.1f} in women in these tests. We have no comparable "
-        "check for the women’s equation with sedimentation rate and blood cadmium.",
+        "check for the women’s equation with sedimentation rate.",
     )
     doc.text(
         L,

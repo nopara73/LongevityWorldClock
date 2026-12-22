@@ -82,14 +82,20 @@ The observed age bands still shift between two and three abnormal results. The f
 
 ## Reordering the screen
 
-We moved recognition behind the practical checks. A measurement can now fail access before we look for recommendations. We also reran the data search on the additional qualifying measurements. [Before and after, including every new candidate that reached the data search](screen-history.md).
+We moved recognition behind the practical checks. A measurement can now fail access before we look for recommendations. We also reran the data search on the additional qualifying measurements. [Before and after, including every new candidate that reached the data search](https://github.com/nopara73/LongevityWorldClock/blob/v2026-12-22.11/docs/screen-history.md).
 
 The [earlier snapshots](../provenance/screen-history.json) keep the former filter order, list entering the data search and sex-specific finalists. The reanalysis uses previously seen evaluation samples.
 
-## Reopening the exposure exclusions
+## Exposure and behavior in v2026-12-22.11
 
-An internal concentration can reflect exposure without being a record of behavior. We [reviewed the exclusions](behavior-review.md), separated usual walking tests from self-selected activities and repeated the later steps. Blood lead and cadmium passed the mortality screen for both sexes. Only the women’s equation selected cadmium. The study measured it in different participants from sedimentation rate.
+In [v2026-12-22.11](https://github.com/nopara73/LongevityWorldClock/blob/v2026-12-22.11/docs/behavior-review.md), blood lead and cadmium passed the mortality screen for both sexes. That edition accepted an exposure if it was measured in a person. The women’s equation used cadmium.
 
-The two new panels take more readings. The [paired comparisons](behavior-review.md#the-equations-on-the-same-people) use the same participants for both versions. Their intervals include zero. The larger panels follow our development rule, and their practical advantage over the earlier equations remains uncertain.
+## Dose, physical change and access
+
+We now distinguish dose from effect. Lead and cadmium concentrations stop at Step 4. A timed walk on a fixed course qualifies as a performance test. An estimate from a watch observing daily activity does not. [Step 4 review](behavior-review.md)
+
+We used lipoprotein(a) as the threshold for deliberate change. Compensation alone does not qualify. For access, we priced each result or all its ingredients against a single visit for a blood count, comprehensive metabolic panel and lipids. No test had a guaranteed pass. [Step 6 purchases](costs.md)
+
+We grouped bulk catalogue entries with shared decisions. We kept the individual records and exceptions, including separate definitions for seated and Doppler pressure measurements. The [comparison with the previous equations](screen-history.md#the-equations-on-the-same-people) uses the same participants for both editions. The held-out records had already contributed to earlier evaluations.
 
 [Download the nine-survey study browser](https://github.com/nopara73/LongevityWorldClock/releases/download/v2026-12-21.12/Longevity-World-Clock-Study.html) · [Current age curves](https://nopara73.github.io/LongevityWorldClock/research/#step-10) · [Studies and protocol differences](cohorts.md)

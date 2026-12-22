@@ -1408,3 +1408,35 @@
 {"metric":6863,"match":"Measurement variant","target":"Ankle flexibility","doc":11,"note":"The guidelines distinguish joint range of motion from strength. Knee-to-wall distance measures usable ankle dorsiflexion under load.","recheck":true}
 {"metric":7198,"match":"Measurement variant","target":"Gait speed","doc":52,"ref":"https://aarhus.dk/media/4bfktvht/world-guidelines-for-falls-prevention-and-mangagement-for-older-adults_okt-2022.pdf"}
 {"metric":1530,"doc":1,"match":"Proxy","target":"Fluoride exposure"}
+{"metric":230,"match":"Direct mention","target":"Extracellular and total body water","doc":8}
+{"metric":235,"match":"Direct mention","target":"Extracellular and total body water","doc":8}
+{"metric":233,"match":"Derived compartments","target":"Extracellular and total body water","doc":8}
+{"metric":236,"match":"Derived compartments","target":"Extracellular and total body water","doc":8}
+{"metric":293,"match":"Constituent measure","target":"Bioelectrical impedance analysis","doc":24}
+{"metric":294,"match":"Constituent measure","target":"Bioelectrical impedance analysis","doc":24}
+{"metric":790,"match":"Measurement variant","target":"Creatine kinase","doc":9,"ref":"https://link.springer.com/article/10.1186/S12970-017-0177-8"}
+{"metric":987,"match":"Assay variant","target":"Alkaline phosphatase in bone assessment","doc":54}
+{"metric":1095,"match":"Estimate","target":"Free thyroxine","doc":36}
+{"metric":1432,"match":"Direct mention","target":"Copper in the blood evaluation","doc":41,"ref":"https://rcastoragev2.blob.core.windows.net/7475fe1cd24842991c8863259d1647aa/ALZ-21-e14333.PMC12173843.pdf"}
+{"metric":7142,"match":"Direct mention","target":"Ceruloplasmin for suspected Wilson disease","doc":36}
+{"metric":1490,"match":"Measurement variant","target":"Urinary creatinine excretion","doc":34}
+{"metric":1566,"match":"Measurement variant","target":"Urinary volume","doc":3,"ref":"https://www.ncbi.nlm.nih.gov/books/NBK545454/"}
+{"metric":1567,"match":"Measurement variant","target":"Urinary volume","doc":3,"ref":"https://www.ncbi.nlm.nih.gov/books/NBK545454/"}
+{"metric":1583,"match":"Measurement variant","target":"Urinary volume per hour","doc":4}
+{"metric":1584,"match":"Measurement variant","target":"Urinary volume per hour","doc":4}
+{"metric":1585,"match":"Measurement variant","target":"Urinary volume per hour","doc":4}
+{"metric":2489,"match":"Direct mention","target":"ApoB/AI ratio","doc":30,"ref":"https://www.jstage.jst.go.jp/article/jat/31/6/31_GL2022/_pdf"}
+{"metric":2491,"match":"Direct mention","target":"LDL particle size","doc":28,"ref":"https://www.ahajournals.org/doi/pdf/10.1161/CIR.0000000000001423#page=13"}
+{"metric":1228,"match":"Measurement variant","target":"Lipoprotein subclasses and particle dimensions","doc":28,"ref":"https://www.ahajournals.org/doi/pdf/10.1161/CIR.0000000000001423#page=13"}
+{"metric":2490,"match":"Measurement variant","target":"Lipoprotein subclasses and particle dimensions","doc":28,"ref":"https://www.ahajournals.org/doi/pdf/10.1161/CIR.0000000000001423#page=13"}
+{"metric":2492,"match":"Measurement variant","target":"Lipoprotein subclasses and particle dimensions","doc":28,"ref":"https://www.ahajournals.org/doi/pdf/10.1161/CIR.0000000000001423#page=13"}
+{"metric":2556,"match":"Measurement variant","target":"Lipoprotein subclasses and particle dimensions","doc":28,"ref":"https://www.ahajournals.org/doi/pdf/10.1161/CIR.0000000000001423#page=13"}
+{"metric":2558,"match":"Measurement variant","target":"Lipoprotein subclasses and particle dimensions","doc":28,"ref":"https://www.ahajournals.org/doi/pdf/10.1161/CIR.0000000000001423#page=13"}
+{"metric":2562,"match":"Measurement variant","target":"Lipoprotein subclasses and particle dimensions","doc":28,"ref":"https://www.ahajournals.org/doi/pdf/10.1161/CIR.0000000000001423#page=13"}
+{"metric":2563,"match":"Measurement variant","target":"Lipoprotein subclasses and particle dimensions","doc":28,"ref":"https://www.ahajournals.org/doi/pdf/10.1161/CIR.0000000000001423#page=13"}
+{"metric":2606,"match":"Constituent measure","target":"Plasma branched-chain amino acid response","doc":9,"ref":"https://link.springer.com/article/10.1186/S12970-017-0177-8"}
+{"metric":2608,"match":"Constituent measure","target":"Plasma branched-chain amino acid response","doc":9,"ref":"https://link.springer.com/article/10.1186/S12970-017-0177-8"}
+{"metric":2718,"match":"Constituent measure","target":"Plasma branched-chain amino acid response","doc":9,"ref":"https://link.springer.com/article/10.1186/S12970-017-0177-8"}
+{"metric":2661,"match":"Direct mention","target":"Plasma branched-chain amino acid response","doc":9,"ref":"https://link.springer.com/article/10.1186/S12970-017-0177-8"}
+{"metric":2607,"match":"Constituent measure","target":"Blood lactate threshold","doc":17,"ref":"https://helda.helsinki.fi/server/api/core/bitstreams/f3bc2de6-d05d-4e01-bd4b-c4aaf859293f/content"}
+{"metric":7145,"match":"Direct mention","target":"Free fatty acids and fatty acid fractions","doc":30,"ref":"https://www.jstage.jst.go.jp/article/jat/31/6/31_GL2022/_pdf"}

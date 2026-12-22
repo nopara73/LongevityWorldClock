@@ -36,6 +36,8 @@ def input_limits(key):
     """
     if key.startswith(("hear", "ac_")):
         return None, True, None
+    if key == "tnt":
+        return 0, True, None
     if key == "a1c":
         return 0, False, 100
     if FIELDS[key][1] == "cm":

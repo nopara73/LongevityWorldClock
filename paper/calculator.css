@@ -407,9 +407,11 @@ h2 {
 .help {
     color: var(--muted);
     font-size: 0.84rem;
-    padding: 7px 9px 10px;
+    grid-column: 1 / -1;
+    padding: 6px 9px;
     background: var(--item);
-    margin: 0 0 7px;
+    border-radius: 4px;
+    margin: 6px 0 1px;
 }
 .row {
     display: grid;

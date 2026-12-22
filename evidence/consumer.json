@@ -1,0 +1,36 @@
+{
+  "market": "United States",
+  "currency": "USD",
+  "date": "2026-12-22",
+  "visit": "One blood count, comprehensive metabolic panel and lipid panel in a single visit",
+  "basis": "Middle price of the three complete consumer purchases, including mandatory ordering and collection charges. The bundle at HealthLabs includes two additional tests. No membership, insurance, negotiated discount or recurring referral assumed.",
+  "options": [
+    {
+      "provider": "Own Your Labs",
+      "items": [
+        "o0",
+        "o2",
+        "o3"
+      ],
+      "total": 41.5
+    },
+    {
+      "provider": "HealthLabs",
+      "items": [
+        "h8"
+      ],
+      "total": 79.0
+    },
+    {
+      "provider": "Quest Health",
+      "items": [
+        "qcbc",
+        "qcmp",
+        "qlip"
+      ],
+      "total": 143
+    }
+  ],
+  "benchmark": 79.0,
+  "limits": "Prices reflect listed offers and required fees we could verify. Local taxes, delivery, travel and time off work can change the comparison. We checked whether a consumer could ordinarily obtain the exact result, including the equipment or all ingredients. One cheap specialist site did not establish wide availability."
+}

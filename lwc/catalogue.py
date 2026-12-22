@@ -3,7 +3,9 @@
 from collections import Counter
 
 from .backfill import check
+from .consumer import check_costs
 from .files import RESULTS, lines, write_json
+from .grouped import Grouped
 
 
 def indexed(rows, key="metric"):
@@ -31,9 +33,13 @@ class Decisions:
 
     def __init__(self, primary):
         self.primary = primary
+        self.grouped = Grouped()
         self.votes = lookup("decisions")
         self.rules = indexed(lines("rationales"), "code")
         self.routes = indexed(lines("routes"), "route")
+        self.quotes = indexed(lines("quotes"), "item")
+        self.price = check_costs(self.routes, self.quotes)
+        self.old_routes = indexed(lines("legacy_routes"), "route")
         self.docs = indexed(lines("documents"), "doc")
         self.matches = lookup("recognition")
         self.reviews = lookup("reviews")
@@ -43,7 +49,7 @@ class Decisions:
             "change": lookup("actionability"),
             "access": lookup("access"),
         }
-        if not self.matches.keys() <= primary.keys() or any(
+        if not self.matches.keys() <= primary.keys() | self.grouped.metrics.keys() or any(
             rec["doc"] not in self.docs or not rec.get("target") or not rec.get("match")
             for rec in self.matches.values()
         ):
@@ -52,7 +58,7 @@ class Decisions:
             if not route.get("definition") or type(route.get("allow")) is not bool:
                 raise ValueError(f"Incomplete measurement route {route}")
         for record in self.prior["access"].values():
-            if self.routes[record["route"]]["allow"] is not record["allow"]:
+            if self.old_routes[record["route"]]["allow"] is not record["allow"]:
                 raise ValueError(f"Contradictory archived route for {record['metric']}")
         for key, vote in self.votes.items():
             if set(vote) - {"metric", *GATES}:
@@ -65,8 +71,8 @@ class Decisions:
             ):
                 raise ValueError(f"Incomplete reason {code}")
 
-    def resolve(self, k, gate):
-        code = self.votes[k][gate]
+    def resolve(self, k, gate, vote=None):
+        code = (self.votes[k] if vote is None else vote)[gate]
         if gate == "access":
             route = self.routes.get(code)
             if route:
@@ -158,6 +164,7 @@ def assessment():
     if stages[-1] - lookup("linkage").keys():
         raise ValueError("Incomplete data audit")
     details = dict(
+        **decisions.grouped.check(inventory, q, primary, GATES, decisions),
         raw=len(individuals),
         backfilled=sum("backfill" in row for row in inventory.values()),
         later_candidates=sum(row.get("origin") == "Later candidate" for row in inventory.values()),

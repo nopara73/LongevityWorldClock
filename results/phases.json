@@ -2,21 +2,21 @@
   "summary": {
     "r8": {
       "men": 177,
-      "women": 176,
+      "women": 175,
       "either": 177,
-      "both": 176
+      "both": 175
     },
     "r9": {
-      "men": 111,
-      "women": 116,
-      "either": 135,
-      "both": 92
+      "men": 110,
+      "women": 117,
+      "either": 137,
+      "both": 90
     },
     "r10": {
-      "men": 56,
-      "women": 64,
-      "either": 67,
-      "both": 53
+      "men": 52,
+      "women": 60,
+      "either": 63,
+      "both": 49
     }
   },
   "rows": [
@@ -260,6 +260,16 @@
       "favorable": "lower"
     },
     {
+      "metric": 36,
+      "sex": 1,
+      "name": "Impedance-based FFMI",
+      "unit": "kg/m²",
+      "r8": true,
+      "r9": false,
+      "r10": false,
+      "reason": "Unresolved reversal"
+    },
+    {
       "metric": 53,
       "sex": 1,
       "name": "Grip strength",
@@ -368,48 +378,6 @@
         24
       ],
       "level": 4.39351247,
-      "fit_age": 20,
-      "first_age": 20,
-      "last_age": null,
-      "external": false,
-      "favorable": "higher"
-    },
-    {
-      "metric": 82,
-      "sex": 1,
-      "name": "Forced vital capacity (best baseline value)",
-      "unit": "L",
-      "r8": true,
-      "r9": true,
-      "r10": true,
-      "reason": "Pass",
-      "sign": -1,
-      "bracket": [
-        25,
-        29
-      ],
-      "level": 5.28878713,
-      "fit_age": 26,
-      "first_age": 25,
-      "last_age": null,
-      "external": false,
-      "favorable": "higher"
-    },
-    {
-      "metric": 83,
-      "sex": 1,
-      "name": "FEV1 to FVC ratio",
-      "unit": "ratio",
-      "r8": true,
-      "r9": true,
-      "r10": true,
-      "reason": "Pass",
-      "sign": -1,
-      "bracket": [
-        20,
-        24
-      ],
-      "level": 0.84372419,
       "fit_age": 20,
       "first_age": 20,
       "last_age": null,
@@ -1083,7 +1051,7 @@
         20,
         24
       ],
-      "level": 19.02541904,
+      "level": 23.87456919,
       "fit_age": 20,
       "first_age": 20,
       "last_age": null,
@@ -1225,27 +1193,6 @@
       "reason": "Flat or at resolution floor"
     },
     {
-      "metric": 156,
-      "sex": 1,
-      "name": "Right-ear threshold at 1 kHz",
-      "unit": "dB HL",
-      "r8": true,
-      "r9": true,
-      "r10": true,
-      "reason": "Pass",
-      "sign": 1,
-      "bracket": [
-        20,
-        24
-      ],
-      "level": 4.62014908,
-      "fit_age": 24,
-      "first_age": 20,
-      "last_age": null,
-      "external": false,
-      "favorable": "lower"
-    },
-    {
       "metric": 165,
       "sex": 1,
       "name": "Reaction time",
@@ -1265,6 +1212,69 @@
       "last_age": null,
       "external": false,
       "favorable": "lower"
+    },
+    {
+      "metric": 221,
+      "sex": 1,
+      "name": "Bioimpedance phase angle",
+      "unit": "degrees",
+      "r8": true,
+      "r9": true,
+      "r10": true,
+      "reason": "Pass",
+      "sign": -1,
+      "bracket": [
+        20,
+        24
+      ],
+      "level": 8.28022993,
+      "fit_age": 20,
+      "first_age": 20,
+      "last_age": null,
+      "external": false,
+      "favorable": "higher"
+    },
+    {
+      "metric": 235,
+      "sex": 1,
+      "name": "Estimated total water body volume",
+      "unit": "L",
+      "r8": true,
+      "r9": true,
+      "r10": false,
+      "reason": "Uncertain direction",
+      "sign": 1,
+      "bracket": [
+        20,
+        24
+      ],
+      "level": 45.08995111,
+      "fit_age": 20,
+      "first_age": 20,
+      "last_age": null,
+      "external": false,
+      "favorable": "unclear"
+    },
+    {
+      "metric": 236,
+      "sex": 1,
+      "name": "Extracellular-to-intracellular water ratio",
+      "unit": "ratio",
+      "r8": true,
+      "r9": true,
+      "r10": false,
+      "reason": "Uncertain direction",
+      "sign": 1,
+      "bracket": [
+        20,
+        24
+      ],
+      "level": 0.67886927,
+      "fit_age": 22,
+      "first_age": 20,
+      "last_age": null,
+      "external": false,
+      "favorable": "unclear"
     },
     {
       "metric": 438,
@@ -1318,16 +1328,6 @@
       "favorable": "lower"
     },
     {
-      "metric": 508,
-      "sex": 1,
-      "name": "Prostate specific antigen ratio",
-      "unit": "%",
-      "r8": false,
-      "r9": false,
-      "r10": false,
-      "reason": "No young reference"
-    },
-    {
       "metric": 526,
       "sex": 1,
       "name": "Body surface area",
@@ -1340,7 +1340,7 @@
     {
       "metric": 528,
       "sex": 1,
-      "name": "Brachial systolic blood pressure 1 (in millimeters of mercury)",
+      "name": "Resting systolic blood pressure, first cuff reading",
       "unit": "mmHg",
       "r8": true,
       "r9": true,
@@ -1361,7 +1361,7 @@
     {
       "metric": 529,
       "sex": 1,
-      "name": "Brachial systolic blood pressure 2 (in millimeters of mercury)",
+      "name": "Resting systolic blood pressure, second cuff reading",
       "unit": "mmHg",
       "r8": true,
       "r9": true,
@@ -1378,27 +1378,6 @@
       "last_age": null,
       "external": false,
       "favorable": "lower"
-    },
-    {
-      "metric": 545,
-      "sex": 1,
-      "name": "Corrected QT interval",
-      "unit": "ms",
-      "r8": true,
-      "r9": true,
-      "r10": false,
-      "reason": "Uncertain direction",
-      "sign": 1,
-      "bracket": [
-        25,
-        29
-      ],
-      "level": 416.56173641,
-      "fit_age": 25,
-      "first_age": 25,
-      "last_age": null,
-      "external": false,
-      "favorable": "unclear"
     },
     {
       "metric": 556,
@@ -1421,35 +1400,25 @@
       "reason": "Unresolved reversal"
     },
     {
-      "metric": 678,
+      "metric": 570,
       "sex": 1,
-      "name": "P axis",
-      "unit": "degrees",
-      "r8": true,
-      "r9": false,
-      "r10": false,
-      "reason": "Unresolved reversal"
-    },
-    {
-      "metric": 682,
-      "sex": 1,
-      "name": "PQ interval",
-      "unit": "ms",
+      "name": "High-sensitivity cardiac troponin T (hs-cTnT)",
+      "unit": "ng/L",
       "r8": true,
       "r9": true,
-      "r10": false,
-      "reason": "Uncertain direction",
+      "r10": true,
+      "reason": "Pass",
       "sign": 1,
       "bracket": [
-        25,
-        29
+        20,
+        24
       ],
-      "level": 156.62045228,
-      "fit_age": 25,
-      "first_age": 25,
+      "level": 6.0,
+      "fit_age": 20,
+      "first_age": 20,
       "last_age": null,
       "external": false,
-      "favorable": "unclear"
+      "favorable": "lower"
     },
     {
       "metric": 687,
@@ -1460,47 +1429,6 @@
       "r9": false,
       "r10": false,
       "reason": "No development linkage"
-    },
-    {
-      "metric": 690,
-      "sex": 1,
-      "name": "QRS duration",
-      "unit": "ms",
-      "r8": true,
-      "r9": false,
-      "r10": false,
-      "reason": "Flat or at resolution floor"
-    },
-    {
-      "metric": 691,
-      "sex": 1,
-      "name": "QT interval",
-      "unit": "ms",
-      "r8": true,
-      "r9": true,
-      "r10": false,
-      "reason": "Uncertain direction",
-      "sign": 1,
-      "bracket": [
-        35,
-        39
-      ],
-      "level": 395.02273484,
-      "fit_age": 38,
-      "first_age": 35,
-      "last_age": null,
-      "external": false,
-      "favorable": "unclear"
-    },
-    {
-      "metric": 718,
-      "sex": 1,
-      "name": "RR interval",
-      "unit": "ms",
-      "r8": true,
-      "r9": false,
-      "r10": false,
-      "reason": "Unresolved reversal"
     },
     {
       "metric": 742,
@@ -1553,6 +1481,48 @@
       "last_age": null,
       "external": false,
       "favorable": "unclear"
+    },
+    {
+      "metric": 815,
+      "sex": 1,
+      "name": "IGF-1",
+      "unit": "nmol/L",
+      "r8": true,
+      "r9": true,
+      "r10": false,
+      "reason": "Uncertain direction",
+      "sign": -1,
+      "bracket": [
+        20,
+        24
+      ],
+      "level": 52.22475298,
+      "fit_age": 20,
+      "first_age": 20,
+      "last_age": null,
+      "external": false,
+      "favorable": "unclear"
+    },
+    {
+      "metric": 816,
+      "sex": 1,
+      "name": "Inhibin B",
+      "unit": "pg/ml",
+      "r8": true,
+      "r9": true,
+      "r10": true,
+      "reason": "Pass",
+      "sign": -1,
+      "bracket": [
+        30,
+        34
+      ],
+      "level": 161.74796178,
+      "fit_age": 31,
+      "first_age": 30,
+      "last_age": null,
+      "external": false,
+      "favorable": "higher"
     },
     {
       "metric": 847,
@@ -1742,6 +1712,27 @@
       "favorable": "unclear"
     },
     {
+      "metric": 966,
+      "sex": 1,
+      "name": "Two-hour plasma glucose (OGTT)",
+      "unit": "mg/dL",
+      "r8": true,
+      "r9": true,
+      "r10": true,
+      "reason": "Pass",
+      "sign": 1,
+      "bracket": [
+        20,
+        24
+      ],
+      "level": 92.6603546,
+      "fit_age": 20,
+      "first_age": 20,
+      "last_age": null,
+      "external": false,
+      "favorable": "lower"
+    },
+    {
       "metric": 967,
       "sex": 1,
       "name": "Absolute Basophil Count",
@@ -1801,6 +1792,27 @@
       "r9": false,
       "r10": false,
       "reason": "Inconsistent or insufficient trend"
+    },
+    {
+      "metric": 987,
+      "sex": 1,
+      "name": "Bone alkaline phosphatase",
+      "unit": "ug/L",
+      "r8": true,
+      "r9": true,
+      "r10": false,
+      "reason": "Uncertain direction",
+      "sign": -1,
+      "bracket": [
+        20,
+        24
+      ],
+      "level": 18.50420264,
+      "fit_age": 20,
+      "first_age": 20,
+      "last_age": null,
+      "external": false,
+      "favorable": "unclear"
     },
     {
       "metric": 994,
@@ -1884,16 +1896,6 @@
       "r9": false,
       "r10": false,
       "reason": "Unresolved reversal"
-    },
-    {
-      "metric": 1049,
-      "sex": 1,
-      "name": "Nucleated red blood cell percentage",
-      "unit": "per 100 WBCs",
-      "r8": false,
-      "r9": false,
-      "r10": false,
-      "reason": "No development linkage"
     },
     {
       "metric": 1055,
@@ -2184,31 +2186,124 @@
       "favorable": "unclear"
     },
     {
-      "metric": 1512,
+      "metric": 1326,
       "sex": 1,
-      "name": "Blood lead",
-      "unit": "µg/dL",
+      "name": "Alpha-tocopherol",
+      "unit": "ug/dL",
       "r8": true,
       "r9": true,
-      "r10": true,
-      "reason": "Pass",
+      "r10": false,
+      "reason": "Uncertain direction",
       "sign": 1,
       "bracket": [
         20,
         24
       ],
-      "level": 1.83470818,
+      "level": 804.76221193,
       "fit_age": 20,
       "first_age": 20,
       "last_age": null,
       "external": false,
-      "favorable": "lower"
+      "favorable": "unclear"
     },
     {
-      "metric": 1517,
+      "metric": 1425,
       "sex": 1,
-      "name": "Serum cotinine",
-      "unit": "ng/mL",
+      "name": "Pyridoxal 5'-phosphate",
+      "unit": "nmol/L",
+      "r8": true,
+      "r9": false,
+      "r10": false,
+      "reason": "Inconsistent or insufficient trend"
+    },
+    {
+      "metric": 1426,
+      "sex": 1,
+      "name": "Red blood cell folate",
+      "unit": "nmol/L",
+      "r8": true,
+      "r9": true,
+      "r10": false,
+      "reason": "Uncertain direction",
+      "sign": 1,
+      "bracket": [
+        20,
+        24
+      ],
+      "level": 808.86728857,
+      "fit_age": 20,
+      "first_age": 20,
+      "last_age": null,
+      "external": false,
+      "favorable": "unclear"
+    },
+    {
+      "metric": 1430,
+      "sex": 1,
+      "name": "Retinol",
+      "unit": "ug/dL",
+      "r8": true,
+      "r9": true,
+      "r10": false,
+      "reason": "Uncertain direction",
+      "sign": 1,
+      "bracket": [
+        20,
+        24
+      ],
+      "level": 55.51508576,
+      "fit_age": 20,
+      "first_age": 20,
+      "last_age": null,
+      "external": false,
+      "favorable": "unclear"
+    },
+    {
+      "metric": 1432,
+      "sex": 1,
+      "name": "Serum Copper",
+      "unit": "ug/dL",
+      "r8": true,
+      "r9": true,
+      "r10": false,
+      "reason": "Uncertain direction",
+      "sign": 1,
+      "bracket": [
+        20,
+        24
+      ],
+      "level": 100.51791348,
+      "fit_age": 20,
+      "first_age": 20,
+      "last_age": null,
+      "external": false,
+      "favorable": "unclear"
+    },
+    {
+      "metric": 1434,
+      "sex": 1,
+      "name": "Serum selenium",
+      "unit": "ug/L",
+      "r8": true,
+      "r9": false,
+      "r10": false,
+      "reason": "Inconsistent or insufficient trend"
+    },
+    {
+      "metric": 1435,
+      "sex": 1,
+      "name": "Serum vitamin C",
+      "unit": "mg/dL",
+      "r8": true,
+      "r9": false,
+      "r10": false,
+      "reason": "Unresolved reversal"
+    },
+    {
+      "metric": 1461,
+      "sex": 1,
+      "name": "Serum zinc",
+      "unit": "ug/dL",
       "r8": true,
       "r9": true,
       "r10": false,
@@ -2218,7 +2313,7 @@
         20,
         24
       ],
-      "level": 2.19239168,
+      "level": 92.46392758,
       "fit_age": 20,
       "first_age": 20,
       "last_age": null,
@@ -2226,35 +2321,14 @@
       "favorable": "unclear"
     },
     {
-      "metric": 1534,
+      "metric": 1586,
       "sex": 1,
-      "name": "Urinary iodine",
-      "unit": "µg/L",
+      "name": "Urine osmolality",
+      "unit": "mOsm/kg",
       "r8": true,
       "r9": false,
       "r10": false,
       "reason": "Unresolved reversal"
-    },
-    {
-      "metric": 1539,
-      "sex": 1,
-      "name": "Urinary lead",
-      "unit": "µg/L",
-      "r8": true,
-      "r9": true,
-      "r10": false,
-      "reason": "Uncertain direction",
-      "sign": 1,
-      "bracket": [
-        25,
-        29
-      ],
-      "level": 0.47435154,
-      "fit_age": 29,
-      "first_age": 25,
-      "last_age": null,
-      "external": false,
-      "favorable": "unclear"
     },
     {
       "metric": 1587,
@@ -2278,62 +2352,30 @@
       "favorable": "unclear"
     },
     {
-      "metric": 1594,
+      "metric": 1794,
       "sex": 1,
-      "name": "Baseline mid-expiratory flow (FEF₂₅–₇₅)",
-      "unit": "L/s",
+      "name": "Odor identification",
+      "unit": "odorants correct",
       "r8": true,
-      "r9": true,
-      "r10": true,
-      "reason": "Pass",
-      "sign": -1,
-      "bracket": [
-        20,
-        24
-      ],
-      "level": 4.58823093,
-      "fit_age": 20,
-      "first_age": 20,
-      "last_age": null,
-      "external": false,
-      "favorable": "higher"
+      "r9": false,
+      "r10": false,
+      "reason": "Flat or at resolution floor"
     },
     {
-      "metric": 1770,
+      "metric": 2154,
       "sex": 1,
-      "name": "LogMAR, initial",
-      "unit": "logMAR",
-      "r8": true,
-      "r9": true,
-      "r10": true,
-      "reason": "Pass",
-      "sign": 1,
-      "bracket": [
-        25,
-        29
-      ],
-      "level": -1.019e-05,
-      "fit_age": 29,
-      "first_age": 25,
-      "last_age": null,
-      "external": false,
-      "favorable": "lower"
-    },
-    {
-      "metric": 2097,
-      "sex": 1,
-      "name": "Total urinary arsenic",
-      "unit": "µg/L",
+      "name": "Blood selenium",
+      "unit": "ug/L",
       "r8": true,
       "r9": false,
       "r10": false,
       "reason": "Inconsistent or insufficient trend"
     },
     {
-      "metric": 2125,
+      "metric": 2235,
       "sex": 1,
-      "name": "Blood cadmium",
-      "unit": "µg/L",
+      "name": "Methylmalonic acid",
+      "unit": "nmol/L",
       "r8": true,
       "r9": true,
       "r10": true,
@@ -2343,7 +2385,7 @@
         20,
         24
       ],
-      "level": 0.26184175,
+      "level": 121.20649524,
       "fit_age": 20,
       "first_age": 20,
       "last_age": null,
@@ -2351,10 +2393,10 @@
       "favorable": "lower"
     },
     {
-      "metric": 2145,
+      "metric": 2489,
       "sex": 1,
-      "name": "Blood mercury",
-      "unit": "µg/L",
+      "name": "Apolipoprotein B to Apolipoprotein A1 ratio",
+      "unit": "ratio",
       "r8": true,
       "r9": true,
       "r10": true,
@@ -2364,64 +2406,12 @@
         20,
         24
       ],
-      "level": 0.59102607,
+      "level": 0.61157025,
       "fit_age": 20,
       "first_age": 20,
-      "last_age": null,
+      "last_age": 63,
       "external": false,
       "favorable": "lower"
-    },
-    {
-      "metric": 2168,
-      "sex": 1,
-      "name": "Total urinary cotinine",
-      "unit": "ng/mL",
-      "r8": true,
-      "r9": true,
-      "r10": false,
-      "reason": "Uncertain direction",
-      "sign": -1,
-      "bracket": [
-        20,
-        24
-      ],
-      "level": 136.13356764,
-      "fit_age": 20,
-      "first_age": 20,
-      "last_age": null,
-      "external": false,
-      "favorable": "unclear"
-    },
-    {
-      "metric": 2231,
-      "sex": 1,
-      "name": "Urinary mercury",
-      "unit": "µg/L",
-      "r8": true,
-      "r9": false,
-      "r10": false,
-      "reason": "Unresolved reversal"
-    },
-    {
-      "metric": 2475,
-      "sex": 1,
-      "name": "Urinary cadmium",
-      "unit": "µg/L",
-      "r8": true,
-      "r9": true,
-      "r10": false,
-      "reason": "Uncertain direction",
-      "sign": 1,
-      "bracket": [
-        20,
-        24
-      ],
-      "level": 0.17077301,
-      "fit_age": 20,
-      "first_age": 20,
-      "last_age": null,
-      "external": false,
-      "favorable": "unclear"
     },
     {
       "metric": 2655,
@@ -2506,37 +2496,6 @@
       "favorable": "unclear"
     },
     {
-      "metric": 6615,
-      "sex": 1,
-      "name": "Fixed 17-item FI-Lab",
-      "unit": "fraction",
-      "r8": true,
-      "r9": false,
-      "r10": false,
-      "reason": "Flat or at resolution floor"
-    },
-    {
-      "metric": 6623,
-      "sex": 1,
-      "name": "Pure-tone average hearing threshold",
-      "unit": "dB HL",
-      "r8": true,
-      "r9": true,
-      "r10": true,
-      "reason": "Pass",
-      "sign": 1,
-      "bracket": [
-        20,
-        24
-      ],
-      "level": 5.50896009,
-      "fit_age": 20,
-      "first_age": 20,
-      "last_age": null,
-      "external": false,
-      "favorable": "lower"
-    },
-    {
       "metric": 6626,
       "sex": 1,
       "name": "Triglyceride–glucose index (TyG)",
@@ -2574,27 +2533,6 @@
       "level": 29.13428369,
       "fit_age": 40,
       "first_age": 40,
-      "last_age": null,
-      "external": false,
-      "favorable": "higher"
-    },
-    {
-      "metric": 6629,
-      "sex": 1,
-      "name": "FEV₁/FEV₆ ratio",
-      "unit": "ratio",
-      "r8": true,
-      "r9": true,
-      "r10": true,
-      "reason": "Pass",
-      "sign": -1,
-      "bracket": [
-        20,
-        24
-      ],
-      "level": 0.84725284,
-      "fit_age": 20,
-      "first_age": 20,
       "last_age": null,
       "external": false,
       "favorable": "higher"
@@ -2776,6 +2714,37 @@
       "last_age": null,
       "external": false,
       "favorable": "higher"
+    },
+    {
+      "metric": 6702,
+      "sex": 1,
+      "name": "Cunningham basal metabolic rate (impedance)",
+      "unit": "kcal/day",
+      "r8": true,
+      "r9": false,
+      "r10": false,
+      "reason": "Unresolved reversal"
+    },
+    {
+      "metric": 6705,
+      "sex": 1,
+      "name": "Timed urine creatinine clearance",
+      "unit": "mL/min",
+      "r8": true,
+      "r9": true,
+      "r10": false,
+      "reason": "Uncertain direction",
+      "sign": -1,
+      "bracket": [
+        30,
+        34
+      ],
+      "level": 136.22066534,
+      "fit_age": 31,
+      "first_age": 30,
+      "last_age": null,
+      "external": false,
+      "favorable": "unclear"
     },
     {
       "metric": 6888,
@@ -3341,6 +3310,16 @@
       "favorable": "lower"
     },
     {
+      "metric": 36,
+      "sex": 2,
+      "name": "Impedance-based FFMI",
+      "unit": "kg/m²",
+      "r8": true,
+      "r9": false,
+      "r10": false,
+      "reason": "Inconsistent or insufficient trend"
+    },
+    {
       "metric": 53,
       "sex": 2,
       "name": "Grip strength",
@@ -3438,48 +3417,6 @@
         24
       ],
       "level": 3.24223852,
-      "fit_age": 20,
-      "first_age": 20,
-      "last_age": null,
-      "external": false,
-      "favorable": "higher"
-    },
-    {
-      "metric": 82,
-      "sex": 2,
-      "name": "Forced vital capacity (best baseline value)",
-      "unit": "L",
-      "r8": true,
-      "r9": true,
-      "r10": true,
-      "reason": "Pass",
-      "sign": -1,
-      "bracket": [
-        25,
-        29
-      ],
-      "level": 3.79487381,
-      "fit_age": 29,
-      "first_age": 25,
-      "last_age": null,
-      "external": false,
-      "favorable": "higher"
-    },
-    {
-      "metric": 83,
-      "sex": 2,
-      "name": "FEV1 to FVC ratio",
-      "unit": "ratio",
-      "r8": true,
-      "r9": true,
-      "r10": true,
-      "reason": "Pass",
-      "sign": -1,
-      "bracket": [
-        20,
-        24
-      ],
-      "level": 0.8746258,
       "fit_age": 20,
       "first_age": 20,
       "last_age": null,
@@ -4197,7 +4134,7 @@
         20,
         24
       ],
-      "level": 21.52341601,
+      "level": 27.21987688,
       "fit_age": 20,
       "first_age": 20,
       "last_age": null,
@@ -4361,27 +4298,6 @@
       "reason": "Flat or at resolution floor"
     },
     {
-      "metric": 156,
-      "sex": 2,
-      "name": "Right-ear threshold at 1 kHz",
-      "unit": "dB HL",
-      "r8": true,
-      "r9": true,
-      "r10": true,
-      "reason": "Pass",
-      "sign": 1,
-      "bracket": [
-        25,
-        29
-      ],
-      "level": 5.31873561,
-      "fit_age": 26,
-      "first_age": 25,
-      "last_age": null,
-      "external": false,
-      "favorable": "lower"
-    },
-    {
       "metric": 165,
       "sex": 2,
       "name": "Reaction time",
@@ -4401,6 +4317,58 @@
       "last_age": null,
       "external": false,
       "favorable": "lower"
+    },
+    {
+      "metric": 221,
+      "sex": 2,
+      "name": "Bioimpedance phase angle",
+      "unit": "degrees",
+      "r8": true,
+      "r9": true,
+      "r10": true,
+      "reason": "Pass",
+      "sign": -1,
+      "bracket": [
+        20,
+        24
+      ],
+      "level": 7.26381423,
+      "fit_age": 20,
+      "first_age": 20,
+      "last_age": null,
+      "external": false,
+      "favorable": "higher"
+    },
+    {
+      "metric": 235,
+      "sex": 2,
+      "name": "Estimated total water body volume",
+      "unit": "L",
+      "r8": true,
+      "r9": false,
+      "r10": false,
+      "reason": "Inconsistent or insufficient trend"
+    },
+    {
+      "metric": 236,
+      "sex": 2,
+      "name": "Extracellular-to-intracellular water ratio",
+      "unit": "ratio",
+      "r8": true,
+      "r9": true,
+      "r10": false,
+      "reason": "Uncertain direction",
+      "sign": 1,
+      "bracket": [
+        30,
+        34
+      ],
+      "level": 0.7872215,
+      "fit_age": 31,
+      "first_age": 30,
+      "last_age": null,
+      "external": false,
+      "favorable": "unclear"
     },
     {
       "metric": 438,
@@ -4443,16 +4411,6 @@
       "reason": "No development linkage"
     },
     {
-      "metric": 508,
-      "sex": 2,
-      "name": "Prostate specific antigen ratio",
-      "unit": "%",
-      "r8": false,
-      "r9": false,
-      "r10": false,
-      "reason": "No development linkage"
-    },
-    {
       "metric": 526,
       "sex": 2,
       "name": "Body surface area",
@@ -4465,7 +4423,7 @@
     {
       "metric": 528,
       "sex": 2,
-      "name": "Brachial systolic blood pressure 1 (in millimeters of mercury)",
+      "name": "Resting systolic blood pressure, first cuff reading",
       "unit": "mmHg",
       "r8": true,
       "r9": true,
@@ -4486,7 +4444,7 @@
     {
       "metric": 529,
       "sex": 2,
-      "name": "Brachial systolic blood pressure 2 (in millimeters of mercury)",
+      "name": "Resting systolic blood pressure, second cuff reading",
       "unit": "mmHg",
       "r8": true,
       "r9": true,
@@ -4503,27 +4461,6 @@
       "last_age": null,
       "external": false,
       "favorable": "lower"
-    },
-    {
-      "metric": 545,
-      "sex": 2,
-      "name": "Corrected QT interval",
-      "unit": "ms",
-      "r8": true,
-      "r9": true,
-      "r10": false,
-      "reason": "Uncertain direction",
-      "sign": 1,
-      "bracket": [
-        25,
-        29
-      ],
-      "level": 432.3033876,
-      "fit_age": 25,
-      "first_age": 25,
-      "last_age": null,
-      "external": false,
-      "favorable": "unclear"
     },
     {
       "metric": 556,
@@ -4546,35 +4483,25 @@
       "reason": "Flat or at resolution floor"
     },
     {
-      "metric": 678,
+      "metric": 570,
       "sex": 2,
-      "name": "P axis",
-      "unit": "degrees",
-      "r8": true,
-      "r9": false,
-      "r10": false,
-      "reason": "Unresolved reversal"
-    },
-    {
-      "metric": 682,
-      "sex": 2,
-      "name": "PQ interval",
-      "unit": "ms",
+      "name": "High-sensitivity cardiac troponin T (hs-cTnT)",
+      "unit": "ng/L",
       "r8": true,
       "r9": true,
-      "r10": false,
-      "reason": "Uncertain direction",
+      "r10": true,
+      "reason": "Pass",
       "sign": 1,
       "bracket": [
-        25,
-        29
+        20,
+        24
       ],
-      "level": 151.70596929,
-      "fit_age": 25,
-      "first_age": 25,
+      "level": 6.0,
+      "fit_age": 20,
+      "first_age": 20,
       "last_age": null,
       "external": false,
-      "favorable": "unclear"
+      "favorable": "lower"
     },
     {
       "metric": 687,
@@ -4585,47 +4512,6 @@
       "r9": false,
       "r10": false,
       "reason": "No development linkage"
-    },
-    {
-      "metric": 690,
-      "sex": 2,
-      "name": "QRS duration",
-      "unit": "ms",
-      "r8": true,
-      "r9": false,
-      "r10": false,
-      "reason": "Flat or at resolution floor"
-    },
-    {
-      "metric": 691,
-      "sex": 2,
-      "name": "QT interval",
-      "unit": "ms",
-      "r8": true,
-      "r9": true,
-      "r10": false,
-      "reason": "Uncertain direction",
-      "sign": 1,
-      "bracket": [
-        25,
-        29
-      ],
-      "level": 395.95191257,
-      "fit_age": 25,
-      "first_age": 25,
-      "last_age": null,
-      "external": false,
-      "favorable": "unclear"
-    },
-    {
-      "metric": 718,
-      "sex": 2,
-      "name": "RR interval",
-      "unit": "ms",
-      "r8": true,
-      "r9": false,
-      "r10": false,
-      "reason": "Flat or at resolution floor"
     },
     {
       "metric": 742,
@@ -4667,6 +4553,37 @@
       "r9": false,
       "r10": false,
       "reason": "Inconsistent or insufficient trend"
+    },
+    {
+      "metric": 815,
+      "sex": 2,
+      "name": "IGF-1",
+      "unit": "nmol/L",
+      "r8": true,
+      "r9": true,
+      "r10": false,
+      "reason": "Uncertain direction",
+      "sign": -1,
+      "bracket": [
+        20,
+        24
+      ],
+      "level": 49.59861403,
+      "fit_age": 20,
+      "first_age": 20,
+      "last_age": null,
+      "external": false,
+      "favorable": "unclear"
+    },
+    {
+      "metric": 816,
+      "sex": 2,
+      "name": "Inhibin B",
+      "unit": "pg/ml",
+      "r8": false,
+      "r9": false,
+      "r10": false,
+      "reason": "No development linkage"
     },
     {
       "metric": 847,
@@ -4856,6 +4773,27 @@
       "favorable": "unclear"
     },
     {
+      "metric": 966,
+      "sex": 2,
+      "name": "Two-hour plasma glucose (OGTT)",
+      "unit": "mg/dL",
+      "r8": true,
+      "r9": true,
+      "r10": true,
+      "reason": "Pass",
+      "sign": 1,
+      "bracket": [
+        20,
+        24
+      ],
+      "level": 92.65956823,
+      "fit_age": 20,
+      "first_age": 20,
+      "last_age": null,
+      "external": false,
+      "favorable": "lower"
+    },
+    {
       "metric": 967,
       "sex": 2,
       "name": "Absolute Basophil Count",
@@ -4926,6 +4864,27 @@
       "r9": false,
       "r10": false,
       "reason": "Unresolved reversal"
+    },
+    {
+      "metric": 987,
+      "sex": 2,
+      "name": "Bone alkaline phosphatase",
+      "unit": "ug/L",
+      "r8": true,
+      "r9": true,
+      "r10": false,
+      "reason": "Uncertain direction",
+      "sign": 1,
+      "bracket": [
+        35,
+        39
+      ],
+      "level": 10.66488413,
+      "fit_age": 37,
+      "first_age": 35,
+      "last_age": null,
+      "external": false,
+      "favorable": "unclear"
     },
     {
       "metric": 994,
@@ -5009,16 +4968,6 @@
       "last_age": null,
       "external": false,
       "favorable": "unclear"
-    },
-    {
-      "metric": 1049,
-      "sex": 2,
-      "name": "Nucleated red blood cell percentage",
-      "unit": "per 100 WBCs",
-      "r8": false,
-      "r9": false,
-      "r10": false,
-      "reason": "No development linkage"
     },
     {
       "metric": 1055,
@@ -5320,41 +5269,20 @@
       "reason": "Unresolved reversal"
     },
     {
-      "metric": 1512,
+      "metric": 1326,
       "sex": 2,
-      "name": "Blood lead",
-      "unit": "µg/dL",
+      "name": "Alpha-tocopherol",
+      "unit": "ug/dL",
       "r8": true,
       "r9": true,
-      "r10": true,
-      "reason": "Pass",
+      "r10": false,
+      "reason": "Uncertain direction",
       "sign": 1,
       "bracket": [
         20,
         24
       ],
-      "level": 1.11936056,
-      "fit_age": 20,
-      "first_age": 20,
-      "last_age": null,
-      "external": false,
-      "favorable": "lower"
-    },
-    {
-      "metric": 1517,
-      "sex": 2,
-      "name": "Serum cotinine",
-      "unit": "ng/mL",
-      "r8": true,
-      "r9": true,
-      "r10": false,
-      "reason": "Uncertain direction",
-      "sign": -1,
-      "bracket": [
-        20,
-        24
-      ],
-      "level": 0.26837387,
+      "level": 850.62944558,
       "fit_age": 20,
       "first_age": 20,
       "last_age": null,
@@ -5362,20 +5290,72 @@
       "favorable": "unclear"
     },
     {
-      "metric": 1534,
+      "metric": 1425,
       "sex": 2,
-      "name": "Urinary iodine",
-      "unit": "µg/L",
+      "name": "Pyridoxal 5'-phosphate",
+      "unit": "nmol/L",
       "r8": true,
       "r9": false,
       "r10": false,
-      "reason": "Unresolved reversal"
+      "reason": "Inconsistent or insufficient trend"
     },
     {
-      "metric": 1539,
+      "metric": 1426,
       "sex": 2,
-      "name": "Urinary lead",
-      "unit": "µg/L",
+      "name": "Red blood cell folate",
+      "unit": "nmol/L",
+      "r8": true,
+      "r9": true,
+      "r10": false,
+      "reason": "Uncertain direction",
+      "sign": 1,
+      "bracket": [
+        20,
+        24
+      ],
+      "level": 821.55568898,
+      "fit_age": 20,
+      "first_age": 20,
+      "last_age": null,
+      "external": false,
+      "favorable": "unclear"
+    },
+    {
+      "metric": 1430,
+      "sex": 2,
+      "name": "Retinol",
+      "unit": "ug/dL",
+      "r8": true,
+      "r9": true,
+      "r10": false,
+      "reason": "Uncertain direction",
+      "sign": 1,
+      "bracket": [
+        20,
+        24
+      ],
+      "level": 46.77961812,
+      "fit_age": 20,
+      "first_age": 20,
+      "last_age": null,
+      "external": false,
+      "favorable": "unclear"
+    },
+    {
+      "metric": 1432,
+      "sex": 2,
+      "name": "Serum Copper",
+      "unit": "ug/dL",
+      "r8": true,
+      "r9": false,
+      "r10": false,
+      "reason": "Inconsistent or insufficient trend"
+    },
+    {
+      "metric": 1434,
+      "sex": 2,
+      "name": "Serum selenium",
+      "unit": "ug/L",
       "r8": true,
       "r9": true,
       "r10": false,
@@ -5385,9 +5365,61 @@
         30,
         34
       ],
-      "level": 0.38690554,
-      "fit_age": 30,
+      "level": 122.4710731,
+      "fit_age": 33,
       "first_age": 30,
+      "last_age": null,
+      "external": false,
+      "favorable": "unclear"
+    },
+    {
+      "metric": 1435,
+      "sex": 2,
+      "name": "Serum vitamin C",
+      "unit": "mg/dL",
+      "r8": true,
+      "r9": true,
+      "r10": false,
+      "reason": "Uncertain direction",
+      "sign": 1,
+      "bracket": [
+        35,
+        39
+      ],
+      "level": 0.90152364,
+      "fit_age": 38,
+      "first_age": 35,
+      "last_age": null,
+      "external": false,
+      "favorable": "unclear"
+    },
+    {
+      "metric": 1461,
+      "sex": 2,
+      "name": "Serum zinc",
+      "unit": "ug/dL",
+      "r8": true,
+      "r9": false,
+      "r10": false,
+      "reason": "Inconsistent or insufficient trend"
+    },
+    {
+      "metric": 1586,
+      "sex": 2,
+      "name": "Urine osmolality",
+      "unit": "mOsm/kg",
+      "r8": true,
+      "r9": true,
+      "r10": false,
+      "reason": "Uncertain direction",
+      "sign": -1,
+      "bracket": [
+        20,
+        24
+      ],
+      "level": 752.27456465,
+      "fit_age": 20,
+      "first_age": 20,
       "last_age": null,
       "external": false,
       "favorable": "unclear"
@@ -5403,62 +5435,30 @@
       "reason": "Inconsistent or insufficient trend"
     },
     {
-      "metric": 1594,
+      "metric": 1794,
       "sex": 2,
-      "name": "Baseline mid-expiratory flow (FEF₂₅–₇₅)",
-      "unit": "L/s",
+      "name": "Odor identification",
+      "unit": "odorants correct",
       "r8": true,
-      "r9": true,
-      "r10": true,
-      "reason": "Pass",
-      "sign": -1,
-      "bracket": [
-        20,
-        24
-      ],
-      "level": 3.69359381,
-      "fit_age": 20,
-      "first_age": 20,
-      "last_age": null,
-      "external": false,
-      "favorable": "higher"
+      "r9": false,
+      "r10": false,
+      "reason": "Flat or at resolution floor"
     },
     {
-      "metric": 1770,
+      "metric": 2154,
       "sex": 2,
-      "name": "LogMAR, initial",
-      "unit": "logMAR",
-      "r8": true,
-      "r9": true,
-      "r10": true,
-      "reason": "Pass",
-      "sign": 1,
-      "bracket": [
-        20,
-        24
-      ],
-      "level": 0.0004615,
-      "fit_age": 20,
-      "first_age": 20,
-      "last_age": null,
-      "external": false,
-      "favorable": "lower"
-    },
-    {
-      "metric": 2097,
-      "sex": 2,
-      "name": "Total urinary arsenic",
-      "unit": "µg/L",
+      "name": "Blood selenium",
+      "unit": "ug/L",
       "r8": true,
       "r9": false,
       "r10": false,
       "reason": "Inconsistent or insufficient trend"
     },
     {
-      "metric": 2125,
+      "metric": 2235,
       "sex": 2,
-      "name": "Blood cadmium",
-      "unit": "µg/L",
+      "name": "Methylmalonic acid",
+      "unit": "nmol/L",
       "r8": true,
       "r9": true,
       "r10": true,
@@ -5468,7 +5468,7 @@
         20,
         24
       ],
-      "level": 0.27732883,
+      "level": 108.01913244,
       "fit_age": 20,
       "first_age": 20,
       "last_age": null,
@@ -5476,44 +5476,25 @@
       "favorable": "lower"
     },
     {
-      "metric": 2145,
+      "metric": 2489,
       "sex": 2,
-      "name": "Blood mercury",
-      "unit": "µg/L",
+      "name": "Apolipoprotein B to Apolipoprotein A1 ratio",
+      "unit": "ratio",
       "r8": true,
-      "r9": false,
-      "r10": false,
-      "reason": "Unresolved reversal"
-    },
-    {
-      "metric": 2168,
-      "sex": 2,
-      "name": "Total urinary cotinine",
-      "unit": "ng/mL",
-      "r8": true,
-      "r9": false,
-      "r10": false,
-      "reason": "Unresolved reversal"
-    },
-    {
-      "metric": 2231,
-      "sex": 2,
-      "name": "Urinary mercury",
-      "unit": "µg/L",
-      "r8": true,
-      "r9": false,
-      "r10": false,
-      "reason": "Unresolved reversal"
-    },
-    {
-      "metric": 2475,
-      "sex": 2,
-      "name": "Urinary cadmium",
-      "unit": "µg/L",
-      "r8": true,
-      "r9": false,
-      "r10": false,
-      "reason": "Unresolved reversal"
+      "r9": true,
+      "r10": true,
+      "reason": "Pass",
+      "sign": 1,
+      "bracket": [
+        20,
+        24
+      ],
+      "level": 0.58685938,
+      "fit_age": 20,
+      "first_age": 20,
+      "last_age": null,
+      "external": false,
+      "favorable": "lower"
     },
     {
       "metric": 2655,
@@ -5620,37 +5601,6 @@
       "favorable": "unclear"
     },
     {
-      "metric": 6615,
-      "sex": 2,
-      "name": "Fixed 17-item FI-Lab",
-      "unit": "fraction",
-      "r8": true,
-      "r9": false,
-      "r10": false,
-      "reason": "Flat or at resolution floor"
-    },
-    {
-      "metric": 6623,
-      "sex": 2,
-      "name": "Pure-tone average hearing threshold",
-      "unit": "dB HL",
-      "r8": true,
-      "r9": true,
-      "r10": true,
-      "reason": "Pass",
-      "sign": 1,
-      "bracket": [
-        20,
-        24
-      ],
-      "level": 5.44374043,
-      "fit_age": 20,
-      "first_age": 20,
-      "last_age": null,
-      "external": false,
-      "favorable": "lower"
-    },
-    {
       "metric": 6626,
       "sex": 2,
       "name": "Triglyceride–glucose index (TyG)",
@@ -5680,27 +5630,6 @@
       "r9": false,
       "r10": false,
       "reason": "Unresolved reversal"
-    },
-    {
-      "metric": 6629,
-      "sex": 2,
-      "name": "FEV₁/FEV₆ ratio",
-      "unit": "ratio",
-      "r8": true,
-      "r9": true,
-      "r10": true,
-      "reason": "Pass",
-      "sign": -1,
-      "bracket": [
-        20,
-        24
-      ],
-      "level": 0.87733242,
-      "fit_age": 20,
-      "first_age": 20,
-      "last_age": null,
-      "external": false,
-      "favorable": "higher"
     },
     {
       "metric": 6636,
@@ -5890,6 +5819,37 @@
       "last_age": null,
       "external": false,
       "favorable": "higher"
+    },
+    {
+      "metric": 6702,
+      "sex": 2,
+      "name": "Cunningham basal metabolic rate (impedance)",
+      "unit": "kcal/day",
+      "r8": true,
+      "r9": false,
+      "r10": false,
+      "reason": "Unresolved reversal"
+    },
+    {
+      "metric": 6705,
+      "sex": 2,
+      "name": "Timed urine creatinine clearance",
+      "unit": "mL/min",
+      "r8": true,
+      "r9": true,
+      "r10": false,
+      "reason": "Uncertain direction",
+      "sign": -1,
+      "bracket": [
+        25,
+        29
+      ],
+      "level": 106.43601961,
+      "fit_age": 29,
+      "first_age": 25,
+      "last_age": null,
+      "external": false,
+      "favorable": "unclear"
     },
     {
       "metric": 6888,

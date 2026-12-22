@@ -1,15 +1,8 @@
 {
-  "a1c": 5.3,
   "albumin": 4.2,
-  "arm": 32,
-  "crp": 1.2,
   "fev1": 3.7,
   "pef": 520,
   "rdw": 13,
-  "sbp": 122,
-  "thigh": 56,
-  "triceps": 13,
   "urine_albumin": 9,
-  "urine_creatinine": 120,
-  "waist": 90
+  "urine_creatinine": 120
 }

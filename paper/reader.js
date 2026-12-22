@@ -67,7 +67,8 @@ function renderView() {
         ix = 0;
         markup = showEntry(Number(next));
     } else if (page === "test" && /^\d+$/.test(next)) {
-        const n = measures[next]?.exit ?? 11;
+        const member = book.grouped.rows[book.grouped.lookup[next]];
+        const n = measures[next]?.exit ?? (member ? member.stop - 1 : 11);
         ix = chapterOf(n);
         markup = showMetric(Number(next), people.includes(detail) ? detail : null);
         if (people.includes(detail)) s = detail;

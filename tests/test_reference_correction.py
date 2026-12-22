@@ -227,15 +227,15 @@ def test_corrected_reference_and_paired_masking():
     assert ref["comparator"] == "Shared smoothing"
     assert ref["draws_per_person"] == 1024 and ref["resamples"] == 2000
     for sex, expected_readings in [
-        ("men", [20.815525, 49.6428, 94.499581, 112.040323]),
-        ("women", [21.583861, 48.587482, 92.508865, 109.860509]),
+        ("men", [21.47437, 49.46978, 93.10997, 110.12539]),
+        ("women", [21.11178, 49.36746, 91.44324, 107.61420]),
     ]:
         s = scale_for(sex)
         drift = ref[sex]["smoothing_change"]
         assert drift["all"]["n"] == ref[sex]["n"]
-        assert drift["measured"]["n"] == (5996 if sex == "men" else 0)
+        assert drift["measured"]["n"] == (12138 if sex == "men" else 0)
         assert drift["all"]["median_absolute_change"] == pytest.approx(
-            0.0 if sex == "men" else 0.478, abs=0.0005
+            0.234 if sex == "men" else 0.336, abs=0.0005
         )
         previous = ref[sex]["point_reference"]
         assert s.slope > previous["slope"]
@@ -247,13 +247,13 @@ def test_corrected_reference_and_paired_masking():
             lo, hi = entry["change_interval"]
             assert lo < target - age < hi
     for case, n, original, corrected in [
-        ("men", 1736, 0.886, 0.337),
-        ("women", 893, 1.362, 0.501),
+        ("men", 3474, 0.934, 0.330),
+        ("women", 3020, 0.724, 0.348),
     ]:
         data = ref[case]["recovery"][case]
         assert data["n"] == n and data["ages"] == 60
         assert data["partial"] == (case == "women")
-        assert data["omitted"] == ([135, 2125] if case == "women" else [])
+        assert data["omitted"] == ([135] if case == "women" else [])
         assert data["probe"] == (
             "99.5th development percentile" if case == "women" else "original 100 years"
         )

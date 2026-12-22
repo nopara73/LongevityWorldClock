@@ -2,7 +2,6 @@
 
 import hashlib
 import json
-from collections import Counter
 
 import numpy as np
 import pandas as pd
@@ -10,12 +9,15 @@ import pytest
 
 from lwc import source
 from lwc.catalogue import lookup, replay
-from lwc.compare_access import BEHAVIOR, BEHAVIOR_LOCK, LOCK, PRIOR
+from lwc.compare_access import BEHAVIOR, BEHAVIOR_LOCK, LAST, LAST_LOCK, LOCK, PRIOR
 from lwc.files import RESULTS, ROOT, read_json, sha256
 from lwc.inputs import FIELDS
 from lwc.measure import continuous, design_weight
 from lwc.score import formula
+from lwc.trace import Ledger
+from paper.measurements import measurements
 from paper.research import catalogue
+from paper.study import Study
 
 
 def test_every_previously_excluded_exposure_is_accounted_for():
@@ -32,47 +34,41 @@ def test_every_previously_excluded_exposure_is_accounted_for():
     other = set(previous.pop("other"))
     exposure = {i for group in previous.values() for i in group}
     assert len(exposure) == 556 and not other & exposure
-    _, stages, _ = replay()
-    assert exposure <= stages[2]
-    assert exposure - stages[3] == set(ledger["external_readings"])
+    # The historical bridge and its results must stay frozen.
+    past = read_json(ROOT / "provenance/behavior-comparison.json")
+    assert past["prior"] == BEHAVIOR and past["prior_lock"] == BEHAVIOR_LOCK
+    assert past["current_lock"] == LAST_LOCK
     assert set(ledger["now_behavior"]) == {40, 43, 44, 46, 49, 524}
     assert ledger["aliases"] == {"1459": 1436}
-    restored = set(ledger["reconsidered_outside_exposures"]) - {1459}
-    assert len(restored) == 72 and restored == other & stages[3]
-    assert 1459 not in stages[1] and 1436 in stages[1]
-    assert stages[2] - stages[3] == (
-        (other - {1459} - restored)
-        | set(ledger["external_readings"])
-        | set(ledger["now_behavior"])
-        | {7197}
-    )
-    data = catalogue()["metrics"]
-    # Internal exits are zero-based. A later sex-specific success still counts.
-    assert Counter(data[k]["exit"] for k in exposure) == {
-        3: 23,
-        5: 504,
-        6: 16,
-        8: 3,
-        9: 3,
-        10: 4,
-        11: 1,
-        None: 2,
-    }
-    for sex in ("men", "women"):
-        assert {k for k in exposure if data[k]["exit"] is None} == {1512, 2125}
-        assert all(data[k][sex]["mortality"]["pass"] for k in (1512, 2125))
-        assert data[1517][sex]["exit"] == 10
-        selected = {t["metric"] for t in formula(sex)["terms"]}
-        assert selected & exposure == (set() if sex == "men" else {2125})
-    assert {804, 817, 828, 837} <= exposure - stages[3]
-    assert {1512, 1517, 1530, 2125} <= exposure & stages[3]
+    revised = read_json(ROOT / "provenance/screening-revision.json")
+    archived = Ledger()
+    _, stages, _ = replay()
+    active = stages[2] & exposure
+    grouped = archived.grouped.metrics.keys() & exposure
+    assert (len(active), len(grouped)) == (153, 403) and active | grouped == exposure
+    assert active <= stages[2] - stages[3]
+    assert {804, 817, 828, 837} <= set(ledger["external_readings"]) <= active
+    assert set(revised["behavior"]["dose"]) <= stages[2] - stages[3]
+    assert all(archived.metric(k)["exit"] == 3 for k in grouped)
+    assert set(revised["behavior"]["dose_archived"]) <= archived.grouped.metrics.keys()
+    assert not {1459} & stages[1] and 1436 in stages[1]
+    assert {1512, 1517, 1530, 2125, 2376, 2377, 1488} <= stages[2] - stages[3]
+    assert {7, 81, 83, 111, 117} <= stages[3]
+    for side in ("men", "women"):
+        assert {1512, 2125} <= set(revised["study"]["finalists"][side])
+        assert {t["metric"] for t in formula(side)["terms"]}.isdisjoint(exposure)
 
 
 def test_walk_and_performance_protocols():
     _, stages, _ = replay()
-    assert {39, 64, 911, 7198} <= stages[3]
+    assert {39, 64, 911, 6472, 942, 943} <= stages[3]
+    review = read_json(ROOT / "provenance/screening-revision.json")["behavior"]
+    nine = {7132, 7133, 7134, 7198, 47, 6547, 6883, 6953, 6510}
+    assert nine == set(review["activity"]) <= stages[2] - stages[3]
+    assert {42, 75, 6481, 6550, 7066} == set(review["borderline"]) <= stages[3]
+    assert set(review["prior"]) - stages[3] == nine | set(review["dose"])
+    assert stages[3] - set(review["prior"]) == {7199, 7200, 7201}
     assert {7197, 40, 43, 44, 46, 49, 524} <= stages[2] - stages[3]
-    assert 7198 in stages[6] - stages[7]
     assert {39, 64, 911} <= stages[7]
     measures = catalogue()["metrics"]
     assert measures[64]["exit"] == measures[39]["exit"] == 8
@@ -138,7 +134,7 @@ def test_metals_use_their_actual_subsamples():
 
 
 def test_paired_updates_belong_to_this_fit():
-    for stem, tag, digest in (("behavior", BEHAVIOR, BEHAVIOR_LOCK), ("access", PRIOR, LOCK)):
+    for stem, tag, digest in (("revision", LAST, LAST_LOCK), ("access", PRIOR, LOCK)):
         records = read_json(ROOT / f"provenance/{stem}-comparison.json")
         assert records["prior"] == tag and records["prior_lock"] == digest
         assert records["current_lock"] == sha256(RESULTS / "lock.json")
@@ -152,16 +148,17 @@ def test_paired_updates_belong_to_this_fit():
                 diff = row["deltas"]["current-prior"]
                 assert diff["diff"] == pytest.approx(c["current"]["c"] - c["prior"]["c"])
                 assert diff["lo"] < 0 < diff["hi"]
-            if stem == "behavior":
+            if stem == "revision":
                 assert records[side]["audit"]["both_measured"]["n"] == (
                     1736 if side == "men" else 0
                 )
 
 
 def test_measurement_guide_tracks_the_actual_arrays():
-    body = (ROOT / "docs/measurements.md").read_text("utf8")
-    common, sexes = body.split("| Also needed for men |")
-    men, women = sexes.split("| Also needed for women |")
+    body = measurements(Study())
+    common, women = body.split("| Also needed for women |")
+    assert "| Also needed for men |" not in body
+    men = ""
     for side, more in (("men", men), ("women", women.split("## Shared")[0])):
         cells = [
             tuple(c.strip() for c in line.split("|")[1:3])

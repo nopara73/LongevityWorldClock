@@ -176,8 +176,8 @@ def test_distributed_source_and_overlap_ledger(sex, side):
     if sex == 2:
         assert set(markers["135"]["bridges"]) == {"7", "123"}
         assert set(markers["911"]["sources"]) == {"CRELES-2005", "CRELES-2010"}
-        assert trace["direct"]["omitted"] == [135, 2125]
-        assert trace["direct"]["results"]["pairs"] == 2614
+        assert trace["direct"]["omitted"] == [135]
+        assert trace["direct"]["results"]["pairs"] == 12375
         assert markers["135"]["in_formula"]
     else:
         assert not trace["direct"]["omitted"]
@@ -227,12 +227,13 @@ def test_country_refit_freezes_the_comparison_and_counts_real_measurements(side)
     assert same["pooled"]["no_selected_term"] == audit["coverage"]["small"]["unmeasured"]
     if side == "men":
         assert same["complete"]["estimated"] == 0
-        # HbA1c now enters the male score and is the only measured term in Hidaka.
-        assert us and trace["candidates"]["87"]["in_formula"]
-        assert same["Japan"]["no_selected_term"] == 0
-    else:
-        assert not trace["candidates"]["87"]["in_formula"]
-        assert same["Japan"]["no_selected_term"] == trace["sources"]["audit"]["Hidaka-1993"]["n"]
+    assert us and not trace["candidates"]["87"]["in_formula"]
+    assert same["Japan"]["no_selected_term"] == sum(
+        h["n"]
+        for h in trace["sources"]["audit"].values()
+        if h["country"] == "Japan"
+        and not any(trace["candidates"][k]["in_formula"] for k in h["terms"])
+    )
 
 
 def test_cuff_protocol_age_distribution_and_weight_separation():
@@ -316,7 +317,7 @@ def test_new_derivations_keep_participants_and_missingness():
 def test_profile_checks_report_only_aggregate_changes():
     checks = read_json(RESULTS / "supplement.json")["profile_sensitivity"]
     assert {(r["metric"], r["sex"]) for r in checks} == {
-        (k, s) for k in [678, 682, 779, 6644] for s in [1, 2]
+        (k, s) for k in [221, 570, 779, 966, 2235, 2489, 6644] for s in [1, 2]
     }
     for row in checks:
         assert row["max_delta"] >= 0 and row["end"] > row["start"]

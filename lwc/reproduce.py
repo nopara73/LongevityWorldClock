@@ -62,15 +62,54 @@ def review(path):
     return out
 
 
-def run(offline=False, workers=2, exact=False):
+def candidate_inputs():
+    """Allow a new ledger, never silent edits to the previous published fit."""
+    from .catalogue import replay
+    from .lock import inputs, verify_reference
+
+    verify_reference()
+    frozen = read_json(RESULTS / "lock.json")
+    actual = inputs()
+
+    def prior_result(data):
+        return {k: v for k, v in data.items() if k.startswith("results/")}
+
+    if prior_result(actual) != prior_result(frozen):
+        raise ValueError("Results changed before development. Restore the last frozen fit.")
+    replay()
+    return {
+        k: [frozen.get(k), actual.get(k)]
+        for k in sorted(frozen.keys() | actual.keys())
+        if frozen.get(k) != actual.get(k)
+    }
+
+
+def candidate_examples(dest):
+    """Use the same fictional people across panels. Write only inside the replica."""
+    fixed = read_json(ROOT / "examples" / "synthetic.json")
+    for side in ("men", "women"):
+        fields = read_json(dest / "results" / f"formula-primary-{side}.json")["fields"]
+        write_json(dest / "examples" / f"{side}.json", {k: fixed[side][k] for k in fields})
+
+
+def run(offline=False, workers=2, exact=False, candidate=False):
     from .lock import verify
 
-    verify()
+    if candidate:
+        if exact:
+            raise ValueError("Run exact verification separately after candidate review.")
+        delta = candidate_inputs()
+    else:
+        verify()
     fetch(offline=offline, workers=workers)
     work = DATA.resolve() / "runs"
     work.mkdir(exist_ok=True, parents=True)
     dest = Path(tempfile.mkdtemp(dir=work, prefix="study-"))
-    print("Independent reproduction in", dest, flush=True)
+    if candidate:
+        write_json(dest / "changed-inputs.json", delta)
+        print("Revision for review in", dest, flush=True)
+    else:
+        print("Independent reproduction in", dest, flush=True)
     shutil.copytree(
         ROOT / "lwc", dest / "lwc", ignore=shutil.ignore_patterns("__pycache__", "*.pyc")
     )
@@ -115,11 +154,16 @@ def run(offline=False, workers=2, exact=False):
         args = [sys.executable, "-u", "-m", "lwc." + step]
         if step in ("age", "train", "controls", "curvature", "known_shapes"):
             args.extend(("--workers", str(workers)))
+        if step == "reference" and candidate:
+            candidate_examples(dest)
         if step == "lock":
             args.append("--freeze")
         print("Running", step, flush=True)
         subprocess.run(args, env=env, cwd=dest, check=True)
     out = review(dest)
+    if candidate:
+        print("Candidate only. Check the study changes before promotion:", dest / "comparison.json")
+        return
     if any(r["issue"] or (exact and not r["exact"]) for r in out.values()):
         raise SystemExit("Review the differences in " + str(dest / "comparison.json"))
     print("All checks passed. Comparison:", dest / "comparison.json")
@@ -128,6 +172,11 @@ def run(offline=False, workers=2, exact=False):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--offline", action="store_true")
+    parser.add_argument(
+        "--candidate",
+        action="store_true",
+        help="Refit in isolation after an evidence revision. Review all differences.",
+    )
     parser.add_argument("--exact", action="store_true", help="Require byte identity")
     parser.add_argument("--workers", type=int, choices=range(1, 7), default=2)
     run(**vars(parser.parse_args()))

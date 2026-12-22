@@ -4,9 +4,7 @@ from collections import Counter
 from textwrap import dedent
 from urllib.parse import quote
 
-from lwc.catalogue import CRITERIA
-
-from . import behavior, exclusions
+from . import behavior, costs, exclusions
 from .metadata import BASE, RESEARCH, download, reader
 from .research import catalogue
 from .sources import sources
@@ -68,6 +66,7 @@ def guide(info, study):
         return link(f"test/{k}", name)
 
     r = study.screen
+    olink = c["raw"][100009]["family"]["batch"]
     section(
         "inventory",
         f"""
@@ -88,6 +87,8 @@ def guide(info, study):
 
     The table counts individual entries. Another {link("inventory/families", str(r["family_rows"]) + " rows")} cover whole families. For instance, the same rule excludes every inherited variant because your genotype stays fixed. For {raw_link(100042, "blood chemistry")}, each test needs its own decision.
 
+    A single plasma panel contributed thousands of protein names. We kept {len(olink["keep"]):,} separate entries, including {raw_link(6226, "neurofilament light")}, and grouped the rest under {raw_link(100009, "the assay they share")}. An ordinary lab test for the same protein can have a different price, unit and interpretation. We considered those assays separately. You can still {link("inventory/grouped", f"search all {r['grouped_names']:,} names filed under families")} and see where each stopped.
+
     Whenever we found a new measurement, we added it here and kept the original label. Take {raw_link(9206, "blood pressure")}. We listed both numbers from a cuff, {raw_link(7, "systolic pressure")} and {raw_link(8, "diastolic pressure")}, as well as the original label. That gives us three entries for two readings.
 
     [Next → {TITLES["filters"]}](filters.md) · [Save the interactive study]({download(info, RESEARCH)})
@@ -97,6 +98,8 @@ def guide(info, study):
         "filters",
         f"""
     # {TITLES["filters"]}
+
+    Different names can mean the same thing. A single name can also hide several measurements. We had to decide what to count.
 
     Someone squeezes a grip gauge three times with each hand. The best attempt on the left measures 40 kilograms of force and the best on the right measures 50. Their {test(53, "strongest grip")} is 50. Their {test(7074, "combined grip")} is 40 + 50 = 90. The same six attempts give two distinct measurements. We kept both.
 
@@ -153,45 +156,69 @@ def guide(info, study):
     | {test(64, "Walk 20 feet at your usual pace")} | The examiner times the same course for everyone. This measures ordinary walking function. We kept it separate from maximum speed. |
     | {test(39, "Cover as much ground as possible in 12 minutes")} | The Cooper test asks for maximum effort. The result is distance. |
 
-    We also separated the act of smoking from what a blood sample contains. A cigarette count records behavior. {test(1517, "Serum cotinine")} measures a breakdown product of nicotine. It can reflect several sources, including secondhand smoke. We kept it here, along with {test(1512, "blood lead")} and {test(2125, "blood cadmium")}. We excluded {test(804, "fluoride in drinking water")} and kept {test(1530, "fluoride in urine")} at this step.
+    A watch can {test(6547, "predict a six-minute walk")} from ordinary trips. That estimate went out. We kept {test(6472, "distance measured on the six-minute walk itself")}.
 
-    [See all the decisions we revisited](behavior-review.md)
+    **Eliminate measurements of what enters the body. Keep measurements of what happens to the body.** A cigarette count records a habit. {test(1517, "Blood cotinine")} tells us how much nicotine reached the person, whether they smoked or breathed someone else’s smoke. Both went out. We kept {test(81, "how much air they can exhale in one second")}.
+
+    We applied the same distinction to food. We excluded {test(1488, "24-hour urinary sodium excretion")} as an estimate of salt intake. {test(111, "Blood sodium concentration")} reflects how the body regulates the balance between sodium and water. It passed.
+
+    [Decisions on exposure, activity and physical tests](behavior-review.md)
     """,
     )
 
     early_step(
         4,
         f"""
+    People can lower their cardiovascular risk while their blood level of {test(99, "lipoprotein(a)")} barely moves. We used that gap to set a practical limit. We excluded readings that an ordinary adult would find at least as hard to change deliberately as lipoprotein(a).
+
+    Protecting your hearing can prevent further loss. A hearing aid can make a conversation easier to follow. Neither improves the {test(6623, "unaided hearing threshold")} measured in the examination. We also excluded {test(1770, "distance vision with the usual glasses or contacts")} because new lenses alone can improve the result.
+
     An adult who stands 180 cm tall and has a 90 cm waist has a {test(31, "waist-to-height ratio")} of 0.50. At 81 cm around the waist, it’s 0.45.
 
     We dropped {test(26, "adult height")} on its own. The ratio can change even if height stays fixed. It survived as one biomarker that requires two readings.
 
-    We set aside traits that adults have no practical way to change.
+    We counted changes in the measurement itself, even when their effect on survival is unknown. We marked uncertain decisions in the {link("step-5/uncertain", "evidence for this step")}.
     """,
     )
+
+    visit = c["visit"]
+    prices = ", ".join(f"${v['total']:.2f}" for v in visit["options"])
+
+    def price(k):
+        name = c["metrics"][k]["decisions"][5]["route"]
+        return f"${c['routes'][name]['total']:.2f}"
 
     early_step(
         5,
         f"""
-    An earlier equation asked for {test(1801, "mean gum attachment loss")}. A dentist can assess gum health, but a routine appointment rarely produces that average across the specified sites. Most people couldn’t fill in the box.
+    A biomarker can be an excellent target on paper and practically useless if you can’t get it measured.
 
-    We required a way to obtain the exact reading or all its ingredients at home, in an ordinary gym or with the effort of a routine clinic visit or blood test.
+    How accessible is accessible enough? We settled on routine bloodwork as our benchmark for both cost and availability.
 
-    | Measurement | What someone can actually get |
+    This rules out some otherwise promising measurements, including VO₂max and DEXA body composition scans.
+
+    We mean {test(6692, "direct VO₂max testing")}, which requires gas analysis during exercise. We kept the {test(6693, "estimate from a timed run")} as a separate candidate. Some cities have inexpensive {test(37, "DEXA scans")}, but we couldn’t establish broad access at that price.
+
+    The catch is getting **the exact number**. You can book a dental appointment. Getting {test(1801, "mean gum attachment loss")} requires measurements at specified sites around the teeth, recorded in enough detail to calculate the average. A routine checkup doesn’t guarantee you’ll go home with that chart.
+
+    For one visit covering a blood count, a comprehensive metabolic panel and lipids, we found three US cash prices including required fees ({prices}). We used the middle quote, **${visit["benchmark"]:g}**, for each candidate. For a formula we priced all its ingredients together.
+
+    | Measurement | What the purchase covers |
     |---|---|
-    | {test(52, "Leg press maximum")} | The load on a gym machine. It qualifies. |
-    | {test(7182, "Leg press power per kilogram")} | Load alone leaves the speed of the lift unknown. We excluded it. |
-    | {test(117, "Cystatin C")} | A blood concentration. We explicitly included it although local availability varies. |
-    | {test(2125, "Blood cadmium")} | An outpatient lab offers a [separate test](https://caladx.com/tests/cadmium-blood) or a [metals panel](https://requestatest.com/heavy-metal-blood-test). We counted the ordinary blood draw. It costs extra and a routine blood count won’t include it. |
-    | {test(7190, "Whole-body MRI muscle mass")} | A scan plus specialized processing. We excluded it. |
+    | {test(52, "Leg press maximum")} | A {price(52)} gym pass gives access to the machine. {test(7182, "Power per kilogram")} also needs the speed of the lift. |
+    | {test(81, "Air exhaled in one second (FEV₁)")} | A {price(81)} meter also measures peak flow. The meter we found for {test(82, "forced vital capacity")} cost {price(82)}. |
+    | {test(117, "Cystatin C")} | We found the concentration for {price(117)} including the order fee. The age-dependent estimate on the same report remains excluded. |
+    | {test(6615, "Laboratory Frailty Index")} | The tests and cuff for all 17 items totalled {price(6615)}. |
 
-    This was the largest cut. The [decision rules and examples](criteria.md#follow-the-number-back-to-the-person) make our judgment calls visible. [Compare editions](screen-history.md).
+    {link("step-6", "See the price quotes and what each order includes")}. These are advertised offers. Local availability, travel and delivery can change what someone actually pays. [What the full panels cost](costs.md) · [How the decisions changed](screen-history.md)
     """,
     )
 
     early_step(
         6,
         f"""
+    A cheap measurement can still be obscure. To narrow the list, we checked which measurements had attracted attention outside the catalogues we started with.
+
     A running watch can record {test(41, "how long your foot touches the ground")} at each step and {test(39, "how far you can run in twelve minutes")}. Both passed the access check.
 
     We looked for a reason someone had already singled out the measurement or the ability it estimates. Our {link("sources", f"{r['documents']} sources")} range from clinical guidelines to sports recommendations and public longevity protocols. A source that considered a test and advised against it could still establish recognition. A passing mention in a bibliography was insufficient.
@@ -205,6 +232,8 @@ def guide(info, study):
     early_step(
         7,
         f"""
+    A recommendation can point to a promising test without telling us how well it works. We looked for researchers who had examined the test itself across the published literature.
+
     Suppose you run 2,400 metres in twelve minutes. One formula turns that distance into an estimated maximum oxygen uptake of about 42 mL per kilogram per minute. The distance is measured. The conversion needs evidence of its own.
 
     We found a review that tested how reliably children and teenagers repeated {test(39, "the distance test")}. We couldn’t verify one for {test(6693, "the particular conversion equation")}. Only the distance passed.
@@ -244,7 +273,7 @@ def guide(info, study):
         f"""
     # {TITLES["trajectories"]}
 
-    The same cuff gives us two readings. Typical {test(7, "systolic pressure")} rises across adulthood. {test(8, "Diastolic pressure")} rises and then falls. The same diastolic reading could put you on either side of the bend.
+    We wanted a typical change with age that we could follow in one direction. The same cuff gives us two readings. Typical {test(7, "systolic pressure")} rises across adulthood. {test(8, "Diastolic pressure")} rises and then falls. The same diastolic reading could put you on either side of the bend.
 
     We fitted a smooth curve to estimate the survey-weighted median at each age and inspected each curve. We allowed an early period of development, then looked for a sustained rise or fall. A flat or erratic curve gave us no direction to follow.
 
@@ -264,7 +293,7 @@ def guide(info, study):
         f"""
     # {TITLES["direction"]}
 
-    A younger group can have higher readings for the wrong reason. In both sexes, younger adults had more {test(1517, "cotinine in their blood")}. Treating the younger value as a target would reward greater nicotine exposure.
+    Seeing a difference by age gives us no reason on its own to prefer the younger value. Younger adults in our surveys had a faster {test(9, "resting pulse")}. Matching their typical reading would mean rewarding a faster heart rate.
 
     Some readings have two plausible interpretations. The pancreas releases {test(847, "C-peptide")} as it makes insulin. A lower level could mean the body needs less insulin or that the pancreas has lost the ability to produce enough.
 
@@ -311,8 +340,8 @@ def guide(info, study):
     {pair_example(7, "Systolic pressure")}
     {pair_example(53, "Best grip")}
     {pair_example(7074, "Combined grip")}
-    {pair_example(1512, "Blood lead")}
-    {pair_example(2125, "Blood cadmium")}
+    {pair_example(570, "High-sensitivity troponin T")}
+    {pair_example(2489, "ApoB-to-ApoA-I ratio")}
 
     In women, combined grip had a higher C than systolic pressure. Pressure passed and combined grip fell short. We observed {sbp[1]["deaths"]:,} deaths for pressure and {grip[1]["deaths"]:,} for combined grip. The pressure estimate was more precise. The adjusted p-values were {sbp[1]["q"]:.4f} for pressure and {grip[1]["q"]:.4f} for combined grip.
 
@@ -352,6 +381,8 @@ def guide(info, study):
     model_step(
         "model",
         f"""
+    Several finalists can give the same ranking, or reuse the same tape reading. We had to decide which results deserve separate places in the equation and how many readings a person would need to supply.
+
     A person with an 80 cm waist and a 50 cm thigh has a {test(7048, "waist-to-thigh ratio")} of 1.60. Another person with a 90 cm waist and a 60 cm thigh has a ratio of 1.50. The larger waist goes with the smaller ratio. We let both waist and the ratio compete. Using both costs two tape readings.
 
     Other differences disappear when we rank people. In women, {test(7080, "triglycerides divided by HDL cholesterol")} and {test(7081, "the logarithm of that ratio after a unit conversion")} gave the same ordering (C = {study.single[2, 7080]["c"]:.6f}). We used one. We also preferred an average of repeated pressure measurements over individual attempts.
@@ -380,7 +411,9 @@ def guide(info, study):
     model_step(
         "missing",
         f"""
-    None of the women with {test(135, "a blood sedimentation test")} in our training data had a lung function reading. But {esr["bridges"]["123"]:,} of those women had serum albumin measured. Other surveys measured both albumin and lung function. The common measurements let us estimate how the missing tests might vary together.
+    No survey collected the entire list. Restricting the analysis to complete records would leave us with nobody. We used overlaps between surveys to investigate how tests might perform together.
+
+    None of the women with {test(135, "a blood sedimentation test")} in our training data also had {test(81, "their one-second exhaled volume")} measured. But {esr["bridges"]["123"]:,} of those women had serum albumin measured. Other surveys measured both albumin and lung function. The common measurements let us estimate how the missing tests might vary together.
 
     A correlation measures how closely two readings move together, from −1 for perfectly opposite movement to +1 for perfectly parallel movement. We measured it wherever people supplied both readings. We estimated the missing correlations from shared tests, using only the training group. We used neither age nor survival outcomes to fill gaps when predicting mortality.
 
@@ -432,7 +465,7 @@ def guide(info, study):
     model_step(
         "ranking",
         """
-    Returning to our pair of 55-year-olds, suppose the first man died while the second was still alive. We add up the two men’s test contributions separately. A higher score for the first man puts them in the right order.
+    We need to learn how much each reading contributes to the score. Our only clue about the right order for two men aged 55 comes from their follow-up. If the first died while the second was still alive, we want the first man’s total to be higher.
 
     Moving the first man’s score from just below the second man’s to just above it changes the credit for that pair from zero to one. While the order stays the same the C-index gives no hint which adjustment helped. To learn from smaller changes we used a penalty that falls smoothly as the first man’s score rises relative to the second’s.
 
@@ -457,11 +490,13 @@ def guide(info, study):
     model_step(
         "panel",
         f"""
+    A formula built from every useful test would be expensive to use. We tried smaller sets of readings and measured how much predictive ability we could keep.
+
     The men’s full panel ranked {demo["full_oof"]:.2%} of comparable pairs correctly during development. A coin flip would get 50%. We chose to keep at least 95% of the **improvement over chance**.
 
     **50% + 0.95 × ({demo["full_oof"]:.2%} − 50%) = {target:.2%}**
 
-    With {size - 1} readings the search reached {demo["curve"][size - 2]["c"]:.2%}. That fell just short. With {size} it reached {demo["curve"][size - 1]["c"]:.2%}. Those few hundredths of a percentage point at the boundary are a reason to treat the exact panel size cautiously.
+    With {size - 1} readings the search reached {demo["curve"][size - 2]["c"]:.2%}. That fell just short. With {size} it reached {demo["curve"][size - 1]["c"]:.2%}. The selected panel clears the target by only {(demo["curve"][size - 1]["c"] - target) * 100:.2f} percentage points. A different sample could move the cutoff.
 
     | Group | Full C | Chosen C | Inputs for 90% | 95% | 99% |
     |---|---:|---:|---:|---:|---:|
@@ -477,13 +512,15 @@ def guide(info, study):
         "panel",
     )
 
-    def curve_row(side):
+    def curve_row(side, k, label):
         data = study[side]["curves"]
-        j = data["ids"].index(7)
+        j = data["ids"].index(k)
         turns = data["shapes"][j]["turns"]
-        t = next(turn["at"] for turn in turns if turn["kind"] == "min")
+        where = ", ".join(f"{t['kind']} at {t['at']:.1f}" for t in turns) or "No turn"
         hits = sum(bool(r["shapes"][j]["turns"]) for r in data["stability"])
-        return f"| {side.title()} | {t:.1f} mmHg | {hits} of {len(data['stability'])} |"
+        return (
+            f"| {side.title()} | {test(k, label)} | {where} | {hits} of {len(data['stability'])} |"
+        )
 
     model_step(
         "risk-curves",
@@ -492,12 +529,15 @@ def guide(info, study):
 
     We gave equal weight to three comparisons using measured values. Low against middle, middle against middle, and high against middle. We kept the smoothest setting close to the best result, then refitted the curves together.
 
-    | Group | Lowest fitted contribution of systolic pressure | Refits with a turn |
-    |---|---:|---:|
-    {curve_row("men")}
-    {curve_row("women")}
+    | Group | Reading | Fitted curve | Refits with a turn |
+    |---|---|---|---:|
+    {curve_row("men", 106, "Red cell distribution width (%)")}
+    {curve_row("women", 106, "Red cell distribution width (%)")}
+    {curve_row("women", 7, "Systolic pressure (mmHg)")}
 
-    Each refit left out one fifth of the development records. A turn can move or disappear. The table describes the equation with the other inputs fixed. It cannot establish an ideal blood pressure. The model also restricts the shape at the extremes, where there are few observations.
+    Red cell distribution width measures variation in red blood cell size. The men’s fitted curve flattens at low readings. The women’s bends upwards again. Each refit left out one fifth of the development records. We counted how often the bend returned.
+
+    The table holds other inputs fixed. It cannot establish an ideal blood pressure or a treatment target. The model restricts the shape at the extremes, where there are few observations.
 
     [See each fitted curve and the limits of the method](curves.md)
     """,
@@ -533,7 +573,7 @@ def guide(info, study):
 
     The shorter panels kept **{retained(men)}** of the full panel’s improvement over chance in men and **{retained(women)}** in women when we estimated missing inputs. Both intervals cross 95%. The development target was a way to choose a panel. Neither test result establishes that we achieved it.
 
-    **What we could measure directly in women.** {direct["n"]:,} women provided every reading except sedimentation rate and blood cadmium. The measured terms alone gave C = {direct["estimates"]["observed_sum"]["c"]:.3f}. Adding estimates for both missing tests changed C by {diff["diff"]:+.4f} ({diff["lo"]:+.4f} to {diff["hi"]:+.4f}) on the same {direct["pairs"]:,} pairs. Those predictions could borrow information from other tests. We still need a study that measures all {study.n_inputs("women")} readings together.
+    **What we could measure directly in women.** {direct["n"]:,} women provided every reading except sedimentation rate (ESR). The measured terms alone gave C = {direct["estimates"]["observed_sum"]["c"]:.3f}. Adding an estimate of ESR changed C by {diff["diff"]:+.4f} ({diff["lo"]:+.4f} to {diff["hi"]:+.4f}) on the same {direct["pairs"]:,} pairs. Those predictions could borrow information from other tests. We still need a study that measures all {study.n_inputs("women")} readings together.
 
     | Look closer | Men | Women |
     |---|---|---|
@@ -542,9 +582,9 @@ def guide(info, study):
     | Remove early deaths or change assumptions | {link("robust/men", "Test")} | {link("robust/women", "Test")} |
     | Compare with the earlier US-only study | {link("changes/men", "Changes")} | {link("changes/women", "Changes")} |
 
-    For women, curves beat straight lines fitted to raw measurements in the internal test. When we let both models use the same transformations, such as taking the logarithm of a concentration, neither sex showed a clear advantage for the curves.
+    We refitted the same inputs with straight lines. We tried raw values and then let the straight lines use the same transformations as the curves. In both comparisons the interval for the difference included zero for each sex.
 
-    The later surveys had **no complete records** for either equation. We had seen earlier results from both test samples when we revised the study. [Comparing the larger panels with the previous equations on the same pairs](behavior-review.md#the-equations-on-the-same-people) showed no clear improvement.
+    The later surveys had **no complete records** for either equation. We had seen earlier results from both test samples when we revised the study. The [paired comparisons with the earlier release](screen-history.md#the-equations-on-the-same-people) therefore remain exploratory.
 
     [Next → {TITLES["years"]}](years.md) · [Technical appendix](reproduce.md)
     """,
@@ -583,6 +623,8 @@ def guide(info, study):
         f"""
     # {TITLES["years"]}
 
+    A mortality score tells us which person the equation ranks higher. It has no natural unit. We chose to express it in years by comparing a person with people of the same sex at each age.
+
     In our example a man has {men["example"]["urine_albumin"]} mg/L of albumin and {men["example"]["urine_creatinine"]} mg/dL of creatinine in the same urine sample. That gives 100 × {men["example"]["urine_albumin"]} ÷ {men["example"]["urine_creatinine"]} = **{100 * men["example"]["urine_albumin"] / men["example"]["urine_creatinine"]:.1f} mg/g**. We look up the contribution of that ratio. After adding the other {len(men["formula"]["terms"]) - 1} terms his score is **{q["score"]:.6f}**.
 
     {link("years/men", "Follow the men’s example")} · {link("years/women", "Follow the women’s example")}
@@ -596,7 +638,7 @@ def guide(info, study):
     A reading of 45 means the fractions add up to 27 years above the floor of 18. Someone can beat the median in every room and still have many people below them. The median clock reading at age 20 is **{men["reference"]["annual"][2]["median"]:.1f}** years for men and **{women["reference"]["annual"][2]["median"]:.1f}** for women. This scale would be a poor way to guess someone’s birthday.
 
     - **Who’s in each room?** We chose a single reference population, the US health surveys from 1988 to 2018. Comparing each score against the same mix of survey programs keeps the meaning of a year from changing with the mix of countries at each age.
-    - **Missing readings.** A single estimate can squeeze scores toward the middle. We drew 1,024 possible profiles per person using age and available measurements. Every woman in the reference needed an estimate for sedimentation rate. Our check using jointly observed readings also had to omit blood cadmium. That leaves extra uncertainty about the women’s scale. Your own calculation requires all readings and never asks for age. {sides("recovery")}
+    - **Missing readings.** A single estimate can squeeze scores toward the middle. We drew 1,024 possible profiles per person using age and available measurements. Every woman in the reference needed an estimate for sedimentation rate. Our check using jointly observed readings could cover only the other {study.n_inputs("women") - 1} tests. That leaves extra uncertainty about the women’s scale. Your own calculation requires all readings and never asks for age. {sides("recovery")}
     - **Beyond 79.** We projected the trend at 55–79 upward without a ceiling. The answer at high scores depends strongly on that assumption. Change it and see how much the result moves. {sides("projection")}
 
     We checked the conversion on all {sum(r["pairs"] for r in rankings):,} internal and later test pairs. Before display rounding, every pair kept its original ranking. The scale describes a position in these reference groups. It cannot tell you how long you’ll live or what a treatment would change.
@@ -676,7 +718,7 @@ def guide(info, study):
     |---|---:|---:|
     {changes.strip().replace(chr(10), chr(10) + "    ")}
 
-    The {added_passes[-1]} new finalists all used existing readings. Two gave the same mortality ranking. None entered the short equations. Rebuilding the candidate set can still change the benchmark and the measurements selected. See {link("inventory/new", "every addition, source and decision")}.
+    {added_passes[-1]} of these candidates passed the mortality screen in at least one sex. One new ratio can change the list of finalists without adding a single new blood draw. See {link("inventory/new", "every addition, source and decision")}.
 
     ## What surfaced later?
 
@@ -696,103 +738,17 @@ def guide(info, study):
     |---|---|---|
     {families.replace(chr(10), chr(10) + "    ")}
 
+    ## Which names now share a decision?
+
+    We moved {link("inventory/grouped", f"{r['grouped_names']:,} labels")} under {r["groups_with_archive"]} families, including regional MRI measurements, chemical panels and relative protein signals. Every label still links to its source and decision. We kept distinct consumer assays, individual exceptions and informative examples in the main list. On the plasma panel alone, {len(olink["keep"])} names kept their own entries. The [family records]({reader(info, "inventory/families")}) explain each grouping.
+
     The inventory cannot cover every possible ratio, sampling interval, tissue, laboratory platform or feature of an image. A missing entry marks a limit of this search.
 
     [Browse the whole list]({reader(info)}) · [Continue to the first filter](filters.md) · [Catalogue comparison details](../provenance/README.md#comparing-catalogues)
     """,
     )
-    section("screen-history", history(study, c, link))
+    section("screen-history", behavior.history(study, c, link))
+    section("costs", costs.report(study, c, link))
     section("behavior-review", behavior.report(study, c, link))
     files["docs/cohorts.md"] = sources(study, link)
     return files
-
-
-def history(study, c, link):
-    """Compare each gate at its own former denominator, including the reordered ones."""
-    past = study.history
-    previous = past["counts"]
-    current = study.survivors
-    rows = []
-    for i, (code, name) in enumerate(zip(CRITERIA, FILTERS, strict=True)):
-        j = past["keys"].index(code)
-        old_in = previous[past["keys"][j - 1]] if j else None
-        old_out = previous[code]
-        prior_change = "—" if not j or j == 1 else f"{old_in - old_out:,}"
-        loss = "—" if i <= 1 else f"{current[i - 1] - current[i]:,}"
-        before = f"{old_in:,}" if j else "—"
-        now = f"{current[i - 1]:,}" if i else "—"
-        rows.append(
-            f"| [{i + 1}. {name}]({STEPS[i][1]}.md) | {before} | {prior_change} | {old_out:,} | {now} | {loss} | **{current[i]:,}** |"
-        )
-    measures = c["metrics"]
-    matched = [v for v in measures.values() if v["decisions"].get(6, {}).get("recheck")]
-    extra = study.new_reviews
-
-    def count(i):
-        return sum(measures[k]["exit"] is None or measures[k]["exit"] > i for k in extra)
-
-    changes_by_sex = [
-        "| Passed | Men · before → now | Women · before → now | Either · before → now |",
-        "|---|---:|---:|---:|",
-    ]
-    for i in range(8, 12):
-        was = past["sides"][CRITERIA[i]]
-        now = study.phases["summary"][f"r{i}"] if i < 11 else study.screening["summary"]
-        cells = " | ".join(f"{was[v]} → {now[v]}" for v in (*SIDES, "either"))
-        changes_by_sex.append(f"| {i + 1}. {FILTERS[i]} | {cells} |")
-
-    parts = [
-        "# What changed when we moved the filters?",
-        f"In [{past['edition']}]({BASE}/tree/{past['edition']}), we looked for a recommendation immediately after defining the measurement. That left {previous['definition'] - previous['recognition']:,} without a recorded match. We moved the practical checks ahead of recognition and made an explicit decision for every measurement that reached each one.",
-        "Read the table across. The previous edition ran these filters in a different order, so each column starts with the measurements that actually reached that test. Step 2 can turn one name into several tests. Below Step 8 the counts include a measurement if it passed for either sex.",
-        "\n".join(
-            [
-                "| Step now | Before · in | Out | Left | Now · in | Out | Left |",
-                "|---|---:|---:|---:|---:|---:|---:|",
-                *rows,
-            ]
-        ),
-        f"The inventory grew by {current[0] - previous['inventory']} names. [See the subsequent corrections to exposure and walking tests](behavior-review.md). One more {link('entry/703', 'pulse entry')} now shares an identity with resting heart rate. We removed {study.screen['corrections']['procedure']} procedure and quality-control fields from the list of human measurements.",
-        f"Changing the order exposed gaps in our earlier work. We documented {link('r6/rechecked', str(len(matched)) + ' additional recommendation matches')} and {link('r8/new', str(len(extra)) + ' more measurements')} met the review rule. We reused earlier decisions where they still applied. We could not retrieve every source in full, so missed matches remain possible.",
-        "\n".join(changes_by_sex),
-        f"## The {len(extra)} additional candidates we checked for data",
-        f"Of these, {count(8)} had suitable data, {count(9)} had a sustained trend and {count(10)} passed the direction test. {count(11) or 'None'} passed the mortality screen. Each link leads to the evidence for that measurement.",
-    ]
-
-    def reason(k, side):
-        record = measures[k][side]
-        i = record["exit"]
-        if i == 11:
-            score = record["mortality"]
-            q = "&lt;0.0001" if score["q"] < 0.0001 else f"{score['q']:.4f}"
-            return f"12 · C {score['c']:.3f}, adjusted p {q}"
-        if i in (8, 9, 10):
-            return f"{i + 1} · {record['reason']}"
-        return "Passed"
-
-    table = ["| Measurement | Men · first exclusion | Women · first exclusion |", "|---|---|---|"]
-    for k in sorted(
-        extra, key=lambda k: (measures[k]["exit"] or 12, measures[k]["name"].casefold())
-    ):
-        row = measures[k]
-        table.append(
-            f"| {link('test/' + str(k), row['link']['measure'])} | {reason(k, 'men')} | {reason(k, 'women')} |"
-        )
-    parts.append("\n".join(table))
-    parts += [
-        f"Blood lead and cadmium passed in both sexes. Mercury ranked deaths in the unexpected direction in men. The estimate for {link('test/742', 'automated systolic pressure')} was inconclusive in both sexes. The more general {link('test/7', 'resting systolic average')} still passes. It includes the same automated readings and many more observations. This comparison cannot tell us which cuff works better.",
-        "## Mortality finalists",
-    ]
-    for side in SIDES:
-        was = set(past["finalists"][side])
-        now = {k for k, r in measures.items() if side in r and r[side]["exit"] not in range(8, 12)}
-        parts.append(
-            f"**{side.title()}** · {len(now)} passed, {len(now - was)} gained and {len(was - now)} lost. "
-            + link(f"r11/all?sex={side}", "See every test.")
-        )
-    parts += [
-        "Additional age data shifted the fitted bracket for QT intervals in both sexes and the second systolic reading in women. See the [age windows and their effects](criteria.md#sensitivity-of-the-new-profiles).",
-        "We repeated the adjustment for multiple testing over the revised set of tests in each sex. The same people had already contributed to earlier evaluations. These results remain exploratory.",
-        "[See every measurement](inventory.md) · [Inspect the mortality comparisons](screen.md) · [Earlier accessibility comparison](access-changes.md)",
-    ]
-    return "\n\n".join(parts)

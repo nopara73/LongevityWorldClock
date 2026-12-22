@@ -7,7 +7,7 @@ from .phases import counts
 from .rank import Cluster, pairs
 from .splits import mortality_records, sample
 
-PHASE1 = {98, 1222}
+PHASE1 = {98, 1222, 2489}
 PHASE2 = {125, 1235, 960}
 
 

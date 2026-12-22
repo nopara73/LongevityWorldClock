@@ -165,7 +165,7 @@ def early_comparison():
 
 
 def profile_sensitivity():
-    """Post hoc sensitivity of four newly reached profiles with unusual tails.
+    """Check two previously reviewed profiles and all new mortality finalists.
 
     Preserve every source-coded observation in the main fit. Use unweighted
     quantiles in each development sex stratum for trimming only, then repeat
@@ -174,7 +174,7 @@ def profile_sensitivity():
     from .age import profiles, tasks
 
     frame, x, w = sample()
-    ids = [678, 682, 779, 6644]
+    ids = [779, 6644, 221, 570, 966, 2235, 2489]
     saved = {(r["metric"], r["sex"]): r for r in read_json(RESULTS / "profiles.json")}
     out = []
     for k, sex, *data in tasks(frame, x[ids], w[ids]):

@@ -194,9 +194,28 @@ def hidden_edges(z, frame, w, keys, seed):
         [81, 82, 83, 84, 1594, 6629],
         [7, 20, 31, 32, 6638, 6639, 7048, 7052],
         [53, 6641, 7074, 156, 1770, 6623, 911],
-        [85, 87, 97, 98, 958, 6603, 6626, 6640, 7077, 7079, 7080, 7082, 7083, 7084, 7085],
+        [
+            85,
+            87,
+            97,
+            98,
+            958,
+            966,
+            2489,
+            6603,
+            6626,
+            6640,
+            7077,
+            7079,
+            7080,
+            7082,
+            7083,
+            7084,
+            7085,
+        ],
         [106, 117, 118, 123, 135, 960, 999, 1125, 6615, 6628, 7076],
-        [1512, 2125],  # Blood metals often came from a separate subsample.
+        [221],  # Impedance spectroscopy / measured reactance and resistance.
+        [570, 2235],  # Stored specimens with only partial coverage across waves.
     )
     # A new finalist requires a decision about its masking family before fitting.
     membership = {k: j for j, group in enumerate(blocks) for k in group}

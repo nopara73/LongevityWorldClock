@@ -20,8 +20,9 @@ def test_all_inventory_rows_can_be_traced():
         family = row["family"]
         assert family["why"] and family["scope"] and family["count"] and family["unit"]
         assert all(k in ledger.raw for k in family["examples"])
-    assert len(ledger.omitted) == 1307
-    assert Counter(row["reason"] for row in ledger.omitted.values()) == {
+    assert len(ledger.omitted) == 446
+    assert len(ledger.omitted | ledger.legacy) == 1307
+    assert Counter(row["reason"] for row in (ledger.omitted | ledger.legacy).values()) == {
         "codebook category": 672,
         "quantitative scale unconfirmed": 523,
         "category or procedure": 60,
@@ -53,7 +54,7 @@ def test_all_inventory_rows_can_be_traced():
     assert ledger.metric(135)["men"]["exit"] == "selection"
     for sex, side in enumerate(("men", "women"), 1):
         counts = Counter(ledger.metric(k)[side]["exit"] for k in ledger.stages[-1])
-        assert counts[None] == (11 if sex == 1 else 16)
+        assert counts[None] == (5 if sex == 1 else 14)
         for i in (8, 9, 10):
             phase = sum(row[f"r{i}"] for (k, j), row in ledger.phase.items() if j == sex)
             assert len(ledger.stages[-1]) - sum(counts[j] for j in range(8, i + 1)) == phase
@@ -63,7 +64,10 @@ def test_backfill_covers_later_names_and_never_creates_an_extra_vote():
     inventory = lines("inventory")
     proposals = lines("quantification")
     names = {spelling(r["name"]) for r in inventory if "family" not in r}
-    assert all(spelling(name) in names for _, name, *_ in mentions(proposals))
+    members = lines("grouped")
+    archived = {r["current"]["metric"] for r in members if "current" in r}
+    names.update(spelling(r["seed"]["name"]) for r in members)
+    assert all(spelling(name) in names for _, name, *_ in mentions(proposals, archived))
     assert reconcile(inventory, proposals) == inventory
 
     # A new public label for an existing reading needs a traceable name,

@@ -5,7 +5,7 @@ function checked(html, page) {
     assert.doesNotMatch(html, /\? →<\/a>/, page);
     for (const [, type, key] of html.matchAll(/href="#(entry|test)\/(\d+)/g)) {
         assert.ok(
-            (type === "entry" ? raw : measures)[key],
+            (type === "entry" ? (raw[key] || book.grouped.rows[key]) : (measures[key] || book.grouped.lookup[key])),
             page + " links to missing " + type + " " + key,
         );
     }
@@ -13,6 +13,8 @@ function checked(html, page) {
 
 for (const k of Object.keys(raw)) checked(showEntry(k), "entry " + k);
 for (const k of Object.keys(measures)) checked(showMetric(k), "measurement " + k);
+for (const k of Object.keys(book.grouped.rows)) checked(showEntry(k), "grouped label " + k);
+for (const k of Object.keys(book.grouped.lookup)) checked(showMetric(k), "grouped measurement " + k);
 const sources = showDocs();
 checked(sources, "sources");
 const recognized = catRows(6, "either", "kept");
@@ -45,6 +47,28 @@ for (const study of book.cohorts) {
 assert.equal(catRows(0, "either", "all").length, book.counts.inventory_rows);
 assert.equal(catRows(0, "either", "individual").length, book.counts.raw);
 assert.equal(catRows(0, "either", "families").length, book.counts.family_rows);
+assert.equal(catRows(0,"either","grouped").length,book.counts.grouped_names);
+assert.equal(Object.keys(book.grouped.lookup).length,book.counts.grouped_metrics);
+assert.equal(groupedByFamily.size,book.counts.groups_with_archive);
+for (let i = 3; i <= 5; ++i) {
+    const expected = allMetrics.filter(m => {
+        const d = m.decisions[i];
+        return d && (i === 5 ? book.routes[d.route].uncertain : d.uncertain);
+    }).map(m => m.metric);
+    const actual = catRows(i, "either", "uncertain").map(r => r.id);
+    assert.ok(actual.length);
+    assert.deepEqual(actual, expected);
+}
+for (const [k, r] of Object.entries(book.routes)) {
+    const h = accessEvidence(k);
+    assert.equal(h.includes(mark("Borderline")), !!r.uncertain, k);
+    const fees = new Set(r.items.map(key => book.quotes[key]).filter(q => q.fee).map(q => q.provider));
+    assert.equal((h.match(/ required fee/g) || []).length, fees.size, k);
+    for (const item of r.items) assert.ok(purchaseTerms(k).includes(normalize(book.quotes[item].provider)));
+}
+for(const id of groupedByFamily.keys()){
+    assert.match(showEntry(String(id)),/Search [0-9,]+ grouped labels/);
+}
 const laterRows = catRows(0, "either", "backfilled");
 assert.equal(laterRows.length, book.counts.backfilled + book.counts.later_candidates);
 assert.equal(laterRows.filter(r => laterGroup(r.raw) === "screened").length, book.counts.later_candidates);
@@ -81,9 +105,9 @@ assert.doesNotMatch(notableExclusions("trajectories", "women"), /#test\/98\//);
 assert.match(notableExclusions("panel", "women"), /#test\/98\/women/);
 assert.doesNotMatch(notableExclusions("panel", "men"), /#test\/98\//);
 const exposureRows = catRows(3,"either","exposure");
-assert.equal(exposureRows.length,556);
-assert.equal(new Set(exposureRows.map(r=>r.id)).size,556);
-assert.equal(exposureRows.filter(r=>r.m.decisions[3].allow).length,533);
+assert.equal(exposureRows.length,book.exposures.length);
+assert.equal(new Set(exposureRows.map(r=>r.id)).size,book.exposures.length);
+assert.equal(exposureRows.filter(r=>r.m.decisions[3].allow).length,0);
 for (const row of exposureRows) {
     const cells = roundRows(row, 3, "either", "exposure");
     assert.equal(cells.length,roundHeads(3, "either", "exposure").length);

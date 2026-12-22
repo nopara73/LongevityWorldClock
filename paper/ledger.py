@@ -13,7 +13,12 @@ from .study import SIDES, dataset, fixed, interval, value
 
 def criteria(study):
     """Print counts from the same screening records as the reader and manuscript."""
+    from .costs import pricing
+    from .research import catalogue
+
     screen = study.screen
+    offers = catalogue()
+    access = pricing(offers)
     totals = screen["rounds"]
     tests = study.screening["tests"]
     extra = study.supplement["counts"]
@@ -26,6 +31,9 @@ def criteria(study):
         **{f"drop{i}": totals[i - 1] - totals[i] for i in range(2, 8)},
         **{f"tests_{s}": sum(t["sex"] == i for t in tests) for i, s in enumerate(SIDES, 1)},
         "catalogue": study.catalogue_additions,
+        "benchmark": offers["visit"]["benchmark"],
+        "purchase_count": access["routes"],
+        "close_pass": access["close_pass"],
         "sources": len(lines("sources")),
         "omitted": totals[0] - screen["backfilled"] - screen["represented_seeds"],
         "measured": sum(r["status"] == "Measured" for r in dataset("availability")),
@@ -62,29 +70,6 @@ def criteria(study):
 
 
 def age_checks(study):
-    old = study.history
-    ages = [
-        "| Measurement | Sex | Former bracket | New bracket | Outcome |",
-        "|---|---|---:|---:|---|",
-    ]
-
-    def bracket(profile):
-        return "–".join(map(str, profile["bracket"]))
-
-    for row in old["prior_phases"]:
-        k, sex = row["metric"], row["sex"]
-        new = study.phase[sex, k]
-        ages.append(
-            f"| {cell(study.names[k])} | {SIDES[sex - 1].title()} | {bracket(row)} | {bracket(new)} | {new['reason']} |"
-        )
-    a = old["prior_screening"][0]
-    b = study.single[a["sex"], a["metric"]]
-    if (
-        b["metric"] != 529
-        or not b["pass"]
-        or any(t["metric"] == b["metric"] for t in study["women"]["formula"]["terms"])
-    ):
-        raise ValueError("Revisit the interpretation of the second pressure reading")
     rows = [
         "| Measurement | Sex | Removed / measured | Largest shift in fitted median |",
         "|---|---|---:|---:|",
@@ -97,10 +82,7 @@ def age_checks(study):
         )
     return "\n\n".join(
         [
-            "Extra surveys shifted some five-year brackets. These are descriptive references. An apparent shift of a decade in the fitted low point of QT can leave the decision unchanged.",
-            "\n".join(ages),
-            f"For the second systolic reading in women, eligibility widened from {a['n']:,} participants and {a['deaths']:,} deaths in [{old['edition']}](https://github.com/nopara73/LongevityWorldClock/tree/{old['edition']}) to {b['n']:,} participants and {b['deaths']:,} deaths. C went from {a['c']:.5f} to {b['c']:.5f}. We use the visit average in the equation.",
-            "We also checked unusual readings in two ECG fields and two calculated measures. The main profiles used the recorded values after protocol checks. In a separate sensitivity analysis we removed observations below the 0.1st or above the 99.9th percentile in each development sex stratum. We used unweighted percentiles for this exclusion and refitted the weighted median at each age. The table reports the largest absolute change over the ages covered by both fits.",
+            "An unusual value can affect even a smoothed median near the ends of the age range. We checked the newly admitted finalists and two other fields with unusual readings. We removed observations below the 0.1st or above the 99.9th percentile separately by sex in development, using unweighted percentiles, then refitted the weighted medians. We report the largest absolute change over the ages covered by both fits.",
             "\n".join(rows),
             "This is a check on the influence of extreme records. It cannot verify the accuracy of an individual measurement. [Calculation](../lwc/supplement.py) · [Results](../results/supplement.json)",
         ]
@@ -156,7 +138,7 @@ def access_changes(study):
         selected.sort(key=lambda x: (x["route"], x["measure"].casefold()))
         routes = {}
         for x in selected:
-            routes[x["route"]] = ledger.routing[x["route"]]
+            routes[x["route"]] = ledger.prior_routes[x["route"]]
             status = "Keep" if x["allow"] else "Remove"
             table.append(
                 f"| {x['metric']} | {cell(x['measure'])} | {cell(x['prior_route'] or '—')} | "

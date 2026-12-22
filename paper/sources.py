@@ -63,9 +63,9 @@ def sources(study, link):
         )
         + ".",
         "## What changed",
-        "The [international revision](model-decisions.md#why-the-total-stayed-at-56) added the "
-        "five-rise test and lost the laboratory frailty index. That left 56 measurements. "
-        "The [exposure review](behavior-review.md) added blood lead and cadmium. "
+        f"The [previous screen](behavior-review.md) included {study.behavior['sex'][-1]['either']} measurements "
+        "at this point. We removed measures of exposure and revised the tests for practical "
+        "modifiability and availability. We also checked earlier surveys for new candidates. "
         f"**{study.screening['summary']['either']} measurements now pass in at least one sex.**",
         "Version v2026-12-21.12 restricted the combination search to nine US survey samples. "
         "That decision excluded erythrocyte sedimentation rate. We reopened the search to every "
@@ -173,10 +173,10 @@ def sources(study, link):
         "The intervals include zero. This isolates a change of fit after panel selection. "
         "The countries had already influenced which tests we chose. A new selection using only "
         "US data could choose a different set.",
-        f"**Japan illustrates the limit.** Both studies measured HbA1c. That gave us an actual "
-        f"reading for all {japan['men']['n']:,} men in the internal test. HbA1c did not enter "
-        f"the women’s equation. For the {japan['women']['no_selected_term']:,} women in Hidaka, "
-        "we estimated every selected term from other information. Neither study could test a complete equation.",
+        f"**Japan illustrates the limit.** Both surveys measured HbA1c, which neither equation uses. "
+        f"We estimated every term for all {japan['men']['no_selected_term']:,} men in Japan and "
+        f"{japan['women']['no_selected_term']:,} women in Hidaka. Nomura measured waist and pressure, "
+        "which enter the women’s equation. Neither survey could test a complete equation.",
         "We also hid the Costa Rican chair test when estimating missing readings for the three-country fit. "
         "That way both fits could use the same information about each person. "
         f"{link('robust/men', 'Inspect the men’s comparisons')} · {link('robust/women', 'Inspect the women’s comparisons')}",
@@ -234,6 +234,7 @@ def sources(study, link):
         "- [CURES, India](https://doi.org/10.1371/journal.pone.0197376) gives an age field that agrees with age at follow-up. We couldn’t verify age at the exam for matching.\n"
         "- [Golestan, Iran](https://doi.org/10.1371/journal.pone.0126779) reports cardiovascular deaths in the available supplement. We need death from any cause.\n"
         "- The [Kenyan dataset](https://doi.org/10.7910/DVN/SEXUNG) restricts access to anthropometry. The [Hong Kong record](https://doi.org/10.48668/NZET9U) gave a citation. The [Beijing archive](https://doi.org/10.5061/dryad.bq0rm) required sign-in. We could not establish a usable measurement and mortality pair from these records.\n"
+        "- [College injury surveillance](https://www.ncaa.org/what-we-do/health-safety-and-performance/injury-surveillance-program/) records time lost to injury. [Access requires a request](https://www.datalyscenter.org/request-data/). We found no public linkage to all-cause mortality or comparable records covering adult ages.\n"
         "- For verbal fluency, older US adults named animals aloud for one minute. A [three-minute spoken task](https://osf.io/sh34n/) without word times and a [typed task](https://osf.io/yc625/) could not supply the corresponding young-adult reading.",
         "[Back to age profiles](surveys.md) · [Search records and file list](../provenance/search-window.json) · [Technical appendix](reproduce.md)",
     ]
@@ -382,7 +383,7 @@ def country_results(doc, s):
     y = doc.note(
         y + 13,
         "Weight is the fraction of total pair weight. Ages, protocols, follow-up and missing tests differ. "
-        "Both Japanese cohorts supplied HbA1c for men. In Hidaka we estimated every term for women.",
+        "We estimated every term for all men in Japan and for women in Hidaka.",
     )
     y = doc.heading(y + 9, "Equal weight for each country")
     for side in SIDES:
@@ -442,7 +443,7 @@ def country_results(doc, s):
     )
     y = doc.para(
         y + 5,
-        "Only ESR entered a selected equation, in women. Of the other candidate terms, just "
+        "Only ESR entered a selected equation, in women. Among the women’s candidates, just "
         "serum albumin and systolic pressure were measured alongside ESR. We had to estimate "
         "all its other correlations.",
     )

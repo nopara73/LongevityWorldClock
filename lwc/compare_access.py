@@ -80,13 +80,17 @@ BEHAVIOR = "v2026-12-22.8"
 BEHAVIOR_LOCK = "03b4e21c1ceeb821190eb6c124e9a85499117887c6dd85a5b2ea99e2e6eb38fb"
 
 
+LAST = "v2026-12-22.11"
+LAST_LOCK = "fd70923f71a71dbad69709946928cbef483fbe2b33a6d10f0eb3db2a8e056725"
+
+
 def run(root):
     verify()
     old = root / "results"
     prior_lock = sha256(old / "lock.json")
-    prior = {LOCK: PRIOR, BEHAVIOR_LOCK: BEHAVIOR}.get(prior_lock)
+    prior = {LOCK: PRIOR, BEHAVIOR_LOCK: BEHAVIOR, LAST_LOCK: LAST}.get(prior_lock)
     if prior is None:
-        raise ValueError(f"Provide the reproduced {PRIOR} or {BEHAVIOR} study directory")
+        raise ValueError(f"Provide the reproduced {PRIOR}, {BEHAVIOR} or {LAST} study directory")
     folder = root / "data" / "intermediate"
     f, x, _ = sample("coverage", joint=True)
     ref = pd.read_parquet(folder / "people.parquet")

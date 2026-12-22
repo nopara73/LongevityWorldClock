@@ -29,19 +29,19 @@ ROUNDS = [
     ),
     (
         "Does the result already use age?",
-        "The standard kidney filtration estimates use age along with a blood test. The calculator can use the measured creatinine or cystatin C concentration without asking for a birthday. Each reading still has to pass the remaining tests.",
+        "The standard kidney filtration estimates use age along with a blood test. The laboratory can report creatinine and cystatin C concentrations without knowing anyone’s birthday. Both passed this step.",
     ),
     (
         "What does the test measure?",
-        "We removed habits and readings of the surroundings. We kept fluoride concentrations in urine and removed fluoride concentrations in water. A timed walk on a fixed course measures function even when the instruction is to use an ordinary pace.",
+        "We removed habits and measurements of intake or exposure, including substances measured in blood. We kept the effects on the body. Cigarettes smoked and blood cotinine go out. Lung function stays.",
     ),
     (
         "Can the result change?",
-        "Adult height is practically fixed. Waist-to-height ratio can change because your waist can change.",
+        "We excluded readings at least as hard for an adult to change as lipoprotein(a). Maintaining function, correcting a reading with glasses and waiting for time to pass are different from changing the underlying trait. A changing waist can change the waist-to-height ratio.",
     ),
     (
         "Can you get the exact reading?",
-        "A dentist can look at your gums. A routine visit rarely gives you the average attachment loss across a specified set of sites. We required the number itself, or all its ingredients, at the effort of a home test, a common gym visit or routine outpatient bloodwork.",
+        "We compared the cost and availability of each reading with one visit for a blood count, a comprehensive metabolic panel and lipids. The offer had to supply the reading or all its ingredients. For instance, a dental visit doesn’t guarantee a chart with enough detail to calculate mean gum attachment loss.",
     ),
     (
         TITLES["recognition"],
@@ -68,6 +68,41 @@ ROUNDS = [
         "We fixed the direction first. A measurement had to rank more than half the weighted pairs correctly and pass the multiple-testing check within sex. The youngest eligible age comes from the previous curves. Later deaths still count.",
     ),
 ]
+
+
+def family_members(ledger, sources):
+    """A separate search index for source labels, with shared reasons stored once."""
+    rows = {}
+    identifiers = {}
+    explain = {}
+    compressed = {}
+    for key, item in ledger.archive.items():
+        seed = item["seed"]
+        family = item["family"]
+        row = dict(
+            **{k: v for k, v in seed.items() if k not in ("source", "extra")},
+            urls=[sources[seed[k]]["url"] for k in ("source", "extra") if k in seed],
+            group=family,
+            stop=item["exit"],
+            choices=item["definitions"],
+        )
+        if key in ledger.legacy:
+            old = ledger.legacy[key]
+            row["recovered"] = old.get("note") or old["reason"]
+        for q in row["choices"]:
+            if q["decision"] == "retain":
+                m = q["metric"]
+                identifiers[m] = key
+                row["reasonIds"] = []
+                for d in ledger.grouped_metric(m)["decisions"].values():
+                    resolved = {k: v for k, v in d.items() if k != "metric"}
+                    rid = compressed.setdefault(
+                        json.dumps(resolved, sort_keys=True), len(compressed)
+                    )
+                    explain[rid] = resolved
+                    row["reasonIds"].append(rid)
+        rows[key] = row
+    return dict(rows=rows, lookup=identifiers, reasons=explain)
 
 
 def catalogue():
@@ -133,6 +168,10 @@ def catalogue():
         metrics=metrics,
         docs=ledger.docs,
         routes=ledger.routing,
+        quotes=ledger.rules.quotes,
+        visit=ledger.rules.price,
+        grouped=family_members(ledger, sources),
+        changes=read_json(ROOT / "provenance" / "screening-revision.json"),
         externals=read_json(ROOT / "evidence" / "external.json"),
     )
 
@@ -151,6 +190,21 @@ def check_counts(browse, study):
         or len(browse["raw"]) - len(families) != totals[0]
     ):
         raise ValueError("Missing starting entries or families")
+    archive = browse["grouped"]
+    if (
+        len(archive["rows"]) != study.screen["grouped_names"]
+        or len(archive["lookup"]) != study.screen["grouped_metrics"]
+        or archive["rows"].keys() & browse["raw"].keys()
+        or archive["lookup"].keys() & measures.keys()
+    ):
+        raise ValueError("Grouped imports have changed the active counts")
+    for row in archive["rows"].values():
+        if row["group"] not in families or not row["urls"]:
+            raise ValueError("Grouped entry lost its family or sources")
+        for q in row["choices"]:
+            owner = archive["rows"][archive["lookup"][q["metric"]]]
+            if not owner.get("reasonIds") or owner["stop"] != len(owner["reasonIds"]) + 2:
+                raise ValueError("A grouped label lost its exclusion history")
     for k, f in families.items():
         if (
             browse["raw"][k]["choices"]

@@ -124,7 +124,7 @@ def test_readme_contract(study):
     assert [int(group.split(".", 1)[0]) for group in tail[1::2]] == [1, 3, 7, 9, 13]
     steps = [line for group in tail[1::2] for line in group.splitlines()]
     assert len(steps) == len(set(page for title, page in STEPS)) == 20
-    assert len(tail) == 10 and not any("<br>" in row for row in steps[5:])
+    assert len(tail) == 10 and not any("<br>" in row for row in steps[6:])
     steps[0], description = steps[0].split("<br>")
     assert description == (
         f"We consider ~{study.dna_scale} possible ways a human being can be described. "
@@ -154,6 +154,13 @@ def test_readme_contract(study):
     assert modifiability == (
         "We want targets we can actually do something about. "
         f"[{study.survivors[4]:,} biomarkers]({metadata.reader(INFO, 'step-5/kept')}) remain."
+    )
+    steps[5], access = steps[5].split("<br>")
+    assert access == (
+        "We want measurements that are widely available and reasonably affordable. "
+        "To make this less arbitrary, we use routine bloodwork as our benchmark for "
+        "both cost and accessibility."
+        f" [{study.survivors[5]:,} biomarkers]({metadata.reader(INFO, 'step-6/kept')}) remain."
     )
     assert [page for title, page in STEPS] == [
         "inventory",
@@ -227,7 +234,12 @@ def test_each_step_opens_its_own_counts_and_evidence(study):
         n = study.survivors[step - 1]
         assert body.startswith("# " + title + "\n")
         row = next(line for line in history.splitlines() if line.startswith(f"| [{step}. "))
-        assert f"({slug}.md)" in row and row.endswith(f"**{n:,}** |")
+        assert f"({slug}.md)" in row
+        if step <= 8:
+            previous = study.behavior["counts"][step - 1]
+            assert row.endswith(f"| {previous:,} | {n:,} | {n - previous:+,} |")
+        else:
+            assert row.endswith(f"→ {n:,} |")
         if step == 1:
             assert f"{n:,}" in body and "#inventory" in body
             continue
@@ -259,12 +271,14 @@ def test_equations_name_measurements_without_decomposing_them(study):
         assert len(names) == len(form["terms"])
         assert all(len(name.split()) > 1 and "/" not in name for name in names)
         assert "Urine albumin-to-creatinine ratio" in names
-        assert "Waist-to-thigh ratio" in names
-        assert ("Mid-arm muscle circumference" in names) == (side == "men")
-        assert ("Blood cadmium" in names) == (side == "women")
+        assert ("Waist-to-height ratio" in names) == (side == "women")
+        assert ("A Body Shape Index" in names or "A Body Shape Index (ABSI)" in names) == (
+            side == "women"
+        )
+        assert "Blood cadmium" not in names
         assert ("Erythrocyte sedimentation rate" in names) == (side == "women")
         assert "Forced expiratory volume in one second" in names
-        assert "C-reactive protein" in names
+        assert ("C-reactive protein" in names) == (side == "women")
         assert not any("gum" in name.lower() or "attachment" in name.lower() for name in names)
 
 
@@ -359,19 +373,19 @@ def test_live_and_versioned_calculator_links(artifacts, study):
         assert live in doc and metadata.download(INFO, metadata.TOOL) in doc
     html = (artifacts / metadata.TOOL).read_text(encoding="utf-8")
     kit = html.split('<div class="need"', 1)[1].split('<p class="private">', 1)[0]
-    shared, extra = kit.split('<section class="men"')
+    shared, extra = kit.split('<section class="women"')
     assert set(re.findall(r'<use href="#icon-(.*?)"', shared)) == {
         "spirometer",
         "blood",
         "urine",
-        "pressure",
-        "tape",
     }
-    assert set(re.findall(r'<use href="#icon-(.*?)"', extra)) == {"calipers"}
+    assert set(re.findall(r'<use href="#icon-(.*?)"', extra)) == {"pressure", "tape", "scale"}
     for side in SIDES:
         fields = set(study[side]["formula"]["fields"])
-        assert {"sbp", "waist", "thigh", "pef", "a1c" if side == "men" else "cadmium"} <= fields
-        assert ("triceps" in fields) == (side == "men")
+        assert {"albumin", "rdw", "urine_albumin", "urine_creatinine", "fev1", "pef"} <= fields
+        assert ({"sbp", "waist", "height", "mass", "esr", "crp", "glucose"} <= fields) == (
+            side == "women"
+        )
     assert metadata.download(INFO, metadata.PDF) in html
     assert f"{metadata.BASE}/releases/tag/{INFO['version']}" in html
     assert 'content="no-referrer"' in html and "form-action 'none'" in html
@@ -427,18 +441,14 @@ def test_public_html_against_python(artifacts, study):
             {**example, "urine_albumin": 0.01, "urine_creatinine": 200},
             {**example, "urine_albumin": 3500, "urine_creatinine": 1},
         ]
-        if "thigh" in example:
-            profiles += [
-                {**example, "waist": 50, "thigh": 90},
-                {**example, "waist": 35, "thigh": 90},
-                {**example, "waist": 35, "thigh": 22},
-                {**example, "waist": 78, "thigh": 90},
-                {**example, "thigh": 1e-310},
-            ]
         if side == "women":
-            profiles += [example | dict(waist=w) for w in (57.99, 58, 58.01, 58.5, 59)]
-        if side == "men":
-            profiles += [example | dict(arm=10, triceps=50)]
+            profiles += [
+                example | dict(waist=w) for w in (35, 38.99, 39, 39.01, 58, 58.01, 58.5, 59)
+            ]
+            profiles += [
+                example | dict(waist=49, height=194, mass=103),
+                example | dict(height=1e-310),
+            ]
         # Check each required measurement, including the denominator of a ratio.
         for missing in example:
             profiles.append({k: v for k, v in example.items() if k != missing})
@@ -616,7 +626,7 @@ def test_curve_comparison_in_all_outputs(artifacts, study):
     article = " ".join(
         section(pdf, name).extract_text() for name in ("curve_comparison", "shape_controls")
     )
-    assert "Sum of all four waist terms" in article
+    assert "Sum of all five waist terms" in article
     assert "The cost of allowing more curvature" in article
     guide = build.pages(INFO, study)["docs/curves.md"]
     sim = json.loads((ROOT / "results/known-shapes.json").read_bytes())
@@ -773,7 +783,6 @@ def test_readme_path_through_the_paper(artifacts, study):
 
 
 def test_inventory_and_holdout_tables_agree_with_freeze(artifacts, study):
-    from lwc.catalogue import CRITERIA
     from paper.steps import FILTERS
 
     pdf = PdfReader(artifacts / metadata.PDF)
@@ -783,18 +792,16 @@ def test_inventory_and_holdout_tables_agree_with_freeze(artifacts, study):
     history = pages["docs/screen-history.md"]
     appendix = pages["docs/criteria.md"]
     assert "@@" not in appendix
-    for i, (code, name, n) in enumerate(zip(CRITERIA, FILTERS, study.survivors, strict=True)):
-        prior = study.history["counts"]
-        keys = study.history["keys"]
-        j = keys.index(code)
-        was = f"{prior[keys[j - 1]]:,}" if j else "—"
-        lost = f"{prior[keys[j - 1]] - prior[code]:,}" if i >= 2 else "—"
+    for i, (name, n) in enumerate(zip(FILTERS, study.survivors, strict=True)):
         start = f"{study.survivors[i - 1]:,}" if i else "—"
-        out = f"{study.survivors[i - 1] - n:,}" if i >= 2 else "—"
-        assert (
-            f"| [{i + 1}. {name}]({STEPS[i][1]}.md) | {was} | {lost} | {prior[code]:,} | "
-            f"{start} | {out} | **{n:,}** |"
-        ) in history
+        prev = study.behavior
+        if i < 8:
+            old = prev["counts"][i]
+            line = f"{old:,} | {n:,} | {n - old:+,}"
+        else:
+            current = study.phases["summary"][f"r{i}"] if i < 11 else study.screening["summary"]
+            line = " | ".join(f"{prev['sex'][i - 8][s]} → {current[s]}" for s in (*SIDES, "either"))
+        assert f"| [{i + 1}. {name}]({STEPS[i][1]}.md) | {line} |" in history
         page = section(pdf, PAPER_CHAPTERS[i + 1] if i != 11 else "single")
         body = " ".join(page.extract_text().split())
         if i <= 7:
@@ -818,14 +825,14 @@ def test_inventory_and_holdout_tables_agree_with_freeze(artifacts, study):
         assert f"{a['verified']['complete']:,} / {main['n']:,}" in direct
         assert a["verified"]["complete"] == a["measured"]["n"]
         if side == "men":
-            assert a["measured"]["n"] == 1736
+            assert a["measured"]["n"] == 3474
             assert f"{a['measured']['estimates']['small']['c']:.3f}" in direct
         else:
             assert a["measured"][
                 "n"
             ] == 0 and f"No woman had all {study.n_inputs(side)}" in " ".join(direct.split())
             partial = study.participation[side]["direct"]
-            assert partial["omitted"] == [135, 2125]
+            assert partial["omitted"] == [135]
             assert f"{partial['results']['estimates']['observed_sum']['c']:.3f}" in direct
 
 

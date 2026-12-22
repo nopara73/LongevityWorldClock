@@ -51,7 +51,7 @@ def spelling(name):
     return " ".join(name.split()).casefold()
 
 
-def mentions(proposals):
+def mentions(proposals, archived=frozenset()):
     """Emit (role, name, unit, proposal IDs, optional source) in priority order."""
     primary = {q["metric"]: q for q in proposals if q["decision"] == "retain"}
 
@@ -67,7 +67,8 @@ def mentions(proposals):
     for ledger, role in (("access", "access"), ("linkage", "protocol")):
         for row in lines(ledger):
             k = row["metric"]
-            yield linked(role, row["measure"], [k], primary[k]["unit"])
+            if k not in archived:
+                yield linked(role, row["measure"], [k], primary[k]["unit"])
     for k, name in RENAME.items():
         yield linked("protocol", name, [k], UNITS.get(k, primary[k]["unit"]))
     fields = {field: [k] for k, field in DIRECT.items()}
@@ -82,21 +83,28 @@ def mentions(proposals):
     # A guideline can mention a general subject or a proxy. Its associations
     # are links to the review, never extra decisions on behalf of that subject.
     for row in lines("recognition"):
-        yield linked("target", row["target"], [row["metric"]])
+        if row["metric"] not in archived:
+            yield linked("target", row["target"], [row["metric"]])
 
 
 def reconcile(inventory, proposals):
     """Rebuild cross-references while retaining existing order and public links."""
     individuals = [r for r in inventory if "family" not in r]
     seeds = {r["raw"]: r for r in individuals if "backfill" not in r}
+    # Grouped imports keep their original public IDs. A citation to a grouped
+    # row is not a discovery and must not put the row back into the numerator.
+    group = lines("grouped")
+    reserved = {r["seed"]["raw"] for r in group}
+    archived = {r["current"]["metric"] for r in group if "current" in r}
     original = {spelling(r["name"]) for r in seeds.values()}
+    original.update(spelling(row["seed"]["name"]) for row in group)
     previous = {spelling(r["name"]): r for r in individuals if "backfill" in r}
     if len(previous) + len(seeds) != len(individuals):
         raise ValueError("Duplicate backfill or raw ID")
     by_id = {q["entry"]: q for q in proposals}
-    next_id = max(seeds.keys() | {r["raw"] for r in individuals}) + 1
+    next_id = max(reserved | {r["raw"] for r in individuals}) + 1
     found = {}
-    for role, label, unit, entries, source in mentions(proposals):
+    for role, label, unit, entries, source in mentions(proposals, archived):
         key = spelling(label)
         if key in original:
             continue

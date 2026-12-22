@@ -1,9 +1,9 @@
 {
   "summary": {
-    "men": 46,
-    "women": 56,
-    "either": 58,
-    "both": 44
+    "men": 41,
+    "women": 52,
+    "either": 54,
+    "both": 39
   },
   "tests": [
     {
@@ -50,7 +50,7 @@
       "dof": 663,
       "event_psus": 664,
       "singleton_strata": 0,
-      "q": 1.8029384207888195e-08,
+      "q": 1.9531832891878877e-08,
       "pass": true
     },
     {
@@ -86,7 +86,7 @@
       "dof": 29,
       "event_psus": 30,
       "singleton_strata": 0,
-      "q": 0.7208296342352543,
+      "q": 0.7218391995493092,
       "pass": false
     },
     {
@@ -131,7 +131,7 @@
       "dof": 495,
       "event_psus": 496,
       "singleton_strata": 0,
-      "q": 8.607893179273874e-05,
+      "q": 9.922399034236879e-05,
       "pass": true
     },
     {
@@ -176,7 +176,7 @@
       "dof": 495,
       "event_psus": 496,
       "singleton_strata": 0,
-      "q": 8.507701498025989e-08,
+      "q": 9.875010667351594e-08,
       "pass": true
     },
     {
@@ -213,7 +213,7 @@
       "dof": 260,
       "event_psus": 261,
       "singleton_strata": 0,
-      "q": 1.17144949331145e-06,
+      "q": 1.2949696779803442e-06,
       "pass": true
     },
     {
@@ -250,7 +250,7 @@
       "dof": 179,
       "event_psus": 180,
       "singleton_strata": 0,
-      "q": 9.117580015359519e-06,
+      "q": 1.0159589159972035e-05,
       "pass": true
     },
     {
@@ -285,7 +285,7 @@
       "dof": 32,
       "event_psus": 45,
       "singleton_strata": 0,
-      "q": 0.45032973531486253,
+      "q": 0.45229910733518996,
       "pass": false
     },
     {
@@ -322,81 +322,7 @@
       "dof": 98,
       "event_psus": 188,
       "singleton_strata": 0,
-      "q": 1.5965189317545758e-09,
-      "pass": true
-    },
-    {
-      "metric": 82,
-      "sex": 1,
-      "name": "Forced vital capacity (best baseline value)",
-      "sign": -1,
-      "age_from": 25,
-      "age_to": null,
-      "n": 7802,
-      "deaths": 2248,
-      "pairs": 89189,
-      "p": 9.380259401336314e-09,
-      "c": 0.5967658997837131,
-      "lo": 0.566626658932876,
-      "hi": 0.626191870256676,
-      "unweighted": 0.5845171489757706,
-      "waves": [
-        "E",
-        "F",
-        "G",
-        "III"
-      ],
-      "earlier_deaths": 2240,
-      "contributors": 6668,
-      "followup_years": 125665.66666666667,
-      "median_followup": 12.0,
-      "age": [
-        25,
-        79
-      ],
-      "ties": 0.00014720103012088082,
-      "se": 0.01502489938612818,
-      "dof": 98,
-      "event_psus": 186,
-      "singleton_strata": 0,
-      "q": 3.28309079046771e-08,
-      "pass": true
-    },
-    {
-      "metric": 83,
-      "sex": 1,
-      "name": "FEV1 to FVC ratio",
-      "sign": -1,
-      "age_from": 20,
-      "age_to": null,
-      "n": 8627,
-      "deaths": 2284,
-      "pairs": 92988,
-      "p": 3.139352110798647e-05,
-      "c": 0.5545461341097395,
-      "lo": 0.5298373782061443,
-      "hi": 0.5789881783778074,
-      "unweighted": 0.5365799888157612,
-      "waves": [
-        "E",
-        "F",
-        "G",
-        "III"
-      ],
-      "earlier_deaths": 2277,
-      "contributors": 7230,
-      "followup_years": 143262.08333333334,
-      "median_followup": 12.166666666666666,
-      "age": [
-        20,
-        79
-      ],
-      "ties": 1.1296130948103446e-06,
-      "se": 0.01239374023700501,
-      "dof": 98,
-      "event_psus": 185,
-      "singleton_strata": 0,
-      "q": 5.0229633772778354e-05,
+      "q": 1.667792098350762e-09,
       "pass": true
     },
     {
@@ -434,7 +360,7 @@
       "dof": 157,
       "event_psus": 240,
       "singleton_strata": 0,
-      "q": 5.953094636768102e-11,
+      "q": 6.6334483095416e-11,
       "pass": true
     },
     {
@@ -477,7 +403,7 @@
       "dof": 204,
       "event_psus": 375,
       "singleton_strata": 0,
-      "q": 0.0010819663355052804,
+      "q": 0.0012000380586258963,
       "pass": true
     },
     {
@@ -523,7 +449,7 @@
       "dof": 553,
       "event_psus": 554,
       "singleton_strata": 0,
-      "q": 5.605582050445675e-06,
+      "q": 6.289596526839343e-06,
       "pass": true
     },
     {
@@ -565,7 +491,7 @@
       "dof": 172,
       "event_psus": 333,
       "singleton_strata": 0,
-      "q": 6.72870981699934e-14,
+      "q": 6.248087687213673e-14,
       "pass": true
     },
     {
@@ -601,7 +527,7 @@
       "dof": 44,
       "event_psus": 87,
       "singleton_strata": 0,
-      "q": 0.00010728489353396935,
+      "q": 0.00012211690646493287,
       "pass": true
     },
     {
@@ -643,7 +569,7 @@
       "dof": 172,
       "event_psus": 335,
       "singleton_strata": 0,
-      "q": 1.3786037233308003e-13,
+      "q": 1.2801320288071718e-13,
       "pass": true
     },
     {
@@ -687,7 +613,7 @@
       "dof": 274,
       "event_psus": 476,
       "singleton_strata": 0,
-      "q": 1.9069439312324817e-10,
+      "q": 2.065855925501855e-10,
       "pass": true
     },
     {
@@ -721,46 +647,7 @@
       "dof": 70,
       "event_psus": 79,
       "singleton_strata": 0,
-      "q": 8.01134969890485e-07,
-      "pass": true
-    },
-    {
-      "metric": 156,
-      "sex": 1,
-      "name": "Right-ear threshold at 1 kHz",
-      "sign": 1,
-      "age_from": 20,
-      "age_to": null,
-      "n": 3494,
-      "deaths": 565,
-      "pairs": 7209,
-      "p": 9.720913081953443e-05,
-      "c": 0.5798466238118447,
-      "lo": 0.5411985429183638,
-      "hi": 0.6175398081547758,
-      "unweighted": 0.5507005132473297,
-      "waves": [
-        "A",
-        "B",
-        "C",
-        "D",
-        "F",
-        "G"
-      ],
-      "earlier_deaths": 564,
-      "contributors": 2386,
-      "followup_years": 43191.416666666664,
-      "median_followup": 10.5,
-      "age": [
-        20,
-        79
-      ],
-      "ties": 0.15195283822278122,
-      "se": 0.019255455648869334,
-      "dof": 92,
-      "event_psus": 159,
-      "singleton_strata": 0,
-      "q": 0.0001360927831473482,
+      "q": 8.926932521636833e-07,
       "pass": true
     },
     {
@@ -794,8 +681,45 @@
       "dof": 49,
       "event_psus": 92,
       "singleton_strata": 0,
-      "q": 0.08683577115725885,
+      "q": 0.09138431155121049,
       "pass": false
+    },
+    {
+      "metric": 221,
+      "sex": 1,
+      "name": "Bioimpedance phase angle",
+      "sign": -1,
+      "age_from": 20,
+      "age_to": null,
+      "n": 6506,
+      "deaths": 2058,
+      "pairs": 90135,
+      "p": 9.849230893405854e-05,
+      "c": 0.5650674654138241,
+      "lo": 0.5334621137010316,
+      "hi": 0.5961525995044155,
+      "unweighted": 0.5526598990403284,
+      "waves": [
+        "A",
+        "B",
+        "C",
+        "III"
+      ],
+      "earlier_deaths": 2051,
+      "contributors": 5929,
+      "followup_years": 137028.91666666666,
+      "median_followup": 20.75,
+      "age": [
+        20,
+        79
+      ],
+      "ties": 0.00030763828117845915,
+      "se": 0.01580503636206427,
+      "dof": 93,
+      "event_psus": 162,
+      "singleton_strata": 0,
+      "q": 0.0001552000019566983,
+      "pass": true
     },
     {
       "metric": 506,
@@ -832,13 +756,13 @@
       "dof": 77,
       "event_psus": 151,
       "singleton_strata": 0,
-      "q": 0.29831804323236655,
+      "q": 0.3064787191870514,
       "pass": false
     },
     {
       "metric": 528,
       "sex": 1,
-      "name": "Brachial systolic blood pressure 1 (in millimeters of mercury)",
+      "name": "Resting systolic blood pressure, first cuff reading",
       "sign": 1,
       "age_from": 20,
       "age_to": null,
@@ -878,13 +802,13 @@
       "dof": 541,
       "event_psus": 628,
       "singleton_strata": 0,
-      "q": 5.173932822825383e-09,
+      "q": 5.241126755589349e-09,
       "pass": true
     },
     {
       "metric": 529,
       "sex": 1,
-      "name": "Brachial systolic blood pressure 2 (in millimeters of mercury)",
+      "name": "Resting systolic blood pressure, second cuff reading",
       "sign": 1,
       "age_from": 20,
       "age_to": null,
@@ -924,7 +848,43 @@
       "dof": 541,
       "event_psus": 626,
       "singleton_strata": 0,
-      "q": 1.1150169649014433e-07,
+      "q": 1.2789900479751849e-07,
+      "pass": true
+    },
+    {
+      "metric": 570,
+      "sex": 1,
+      "name": "High-sensitivity cardiac troponin T (hs-cTnT)",
+      "sign": 1,
+      "age_from": 20,
+      "age_to": null,
+      "n": 3780,
+      "deaths": 1014,
+      "pairs": 15012,
+      "p": 1.4758906930347498e-05,
+      "c": 0.5854875986750969,
+      "lo": 0.5504402731266886,
+      "hi": 0.6196904335242226,
+      "unweighted": 0.6090794031441513,
+      "waves": [
+        "A",
+        "B",
+        "C"
+      ],
+      "earlier_deaths": 1010,
+      "contributors": 3071,
+      "followup_years": 58948.666666666664,
+      "median_followup": 16.833333333333332,
+      "age": [
+        20,
+        79
+      ],
+      "ties": 0.2550858702085862,
+      "se": 0.017207192320205747,
+      "dof": 44,
+      "event_psus": 87,
+      "singleton_strata": 0,
+      "q": 2.7409398584931067e-05,
       "pass": true
     },
     {
@@ -960,7 +920,43 @@
       "dof": 161,
       "event_psus": 162,
       "singleton_strata": 0,
-      "q": 0.6543370321795453,
+      "q": 0.6562065665572012,
+      "pass": false
+    },
+    {
+      "metric": 816,
+      "sex": 1,
+      "name": "Inhibin B",
+      "sign": -1,
+      "age_from": 30,
+      "age_to": null,
+      "n": 456,
+      "deaths": 136,
+      "pairs": 278,
+      "p": 0.3827865388317388,
+      "c": 0.5657199255328679,
+      "lo": 0.4157990445867183,
+      "hi": 0.7045088235386046,
+      "unweighted": 0.60431654676259,
+      "waves": [
+        "A",
+        "B",
+        "C"
+      ],
+      "earlier_deaths": 113,
+      "contributors": 238,
+      "followup_years": 7007.75,
+      "median_followup": 16.833333333333332,
+      "age": [
+        30,
+        79
+      ],
+      "ties": 0.0,
+      "se": 0.07368502381929586,
+      "dof": 44,
+      "event_psus": 57,
+      "singleton_strata": 0,
+      "q": 0.414685417067717,
       "pass": false
     },
     {
@@ -995,7 +991,7 @@
       "dof": 118,
       "event_psus": 119,
       "singleton_strata": 0,
-      "q": 0.061460267924404906,
+      "q": 0.06522314147079704,
       "pass": false
     },
     {
@@ -1038,7 +1034,7 @@
       "dof": 204,
       "event_psus": 376,
       "singleton_strata": 0,
-      "q": 0.04161374365775639,
+      "q": 0.04429616267402293,
       "pass": true
     },
     {
@@ -1081,7 +1077,7 @@
       "dof": 231,
       "event_psus": 391,
       "singleton_strata": 0,
-      "q": 0.01975378560190606,
+      "q": 0.0216350985163733,
       "pass": true
     },
     {
@@ -1119,7 +1115,47 @@
       "dof": 82,
       "event_psus": 162,
       "singleton_strata": 0,
-      "q": 0.00024362737272006646,
+      "q": 0.0002714705010309312,
+      "pass": true
+    },
+    {
+      "metric": 966,
+      "sex": 1,
+      "name": "Two-hour plasma glucose (OGTT)",
+      "sign": 1,
+      "age_from": 20,
+      "age_to": null,
+      "n": 4638,
+      "deaths": 1165,
+      "pairs": 19901,
+      "p": 0.030755771651345798,
+      "c": 0.5501370020746668,
+      "lo": 0.504722499427766,
+      "hi": 0.5947309496957845,
+      "unweighted": 0.5330887895080649,
+      "waves": [
+        "D",
+        "E",
+        "F",
+        "G",
+        "H",
+        "II-1976",
+        "III"
+      ],
+      "earlier_deaths": 1153,
+      "contributors": 3008,
+      "followup_years": 58091.25,
+      "median_followup": 11.5,
+      "age": [
+        20,
+        79
+      ],
+      "ties": 0.0029430859185742703,
+      "se": 0.02284928475133463,
+      "dof": 160,
+      "event_psus": 262,
+      "singleton_strata": 0,
+      "q": 0.03998250314674954,
       "pass": true
     },
     {
@@ -1155,7 +1191,7 @@
       "dof": 78,
       "event_psus": 155,
       "singleton_strata": 0,
-      "q": 1.8184249439636515e-05,
+      "q": 2.0012295679599976e-05,
       "pass": true
     },
     {
@@ -1197,245 +1233,80 @@
       "dof": 395,
       "event_psus": 396,
       "singleton_strata": 0,
-      "q": 5.450466385883407e-17,
+      "q": 5.061147358320307e-17,
       "pass": true
     },
     {
-      "metric": 1512,
+      "metric": 2235,
       "sex": 1,
-      "name": "Blood lead",
+      "name": "Methylmalonic acid",
       "sign": 1,
       "age_from": 20,
       "age_to": null,
-      "n": 17831,
-      "deaths": 4477,
-      "pairs": 145942,
-      "p": 1.7924458454266595e-08,
-      "c": 0.5578977504701608,
-      "lo": 0.5385294518999373,
-      "hi": 0.5770915206383602,
-      "unweighted": 0.558735662112346,
+      "n": 7300,
+      "deaths": 1312,
+      "pairs": 21974,
+      "p": 0.001006421967637558,
+      "c": 0.5610955147780021,
+      "lo": 0.5256339480063159,
+      "hi": 0.5959439221883075,
+      "unweighted": 0.5704013834531719,
       "waves": [
         "A",
         "B",
         "C",
-        "D",
-        "E",
-        "F",
-        "G",
-        "H",
-        "II-1976",
-        "III"
-      ],
-      "earlier_deaths": 4463,
-      "contributors": 15023,
-      "followup_years": 262756.75,
-      "median_followup": 13.5,
-      "age": [
-        20,
-        79
-      ],
-      "ties": 0.016157166932062553,
-      "se": 0.00978386630903556,
-      "dof": 204,
-      "event_psus": 391,
-      "singleton_strata": 0,
-      "q": 5.9045274908172306e-08,
-      "pass": true
-    },
-    {
-      "metric": 1594,
-      "sex": 1,
-      "name": "Baseline mid-expiratory flow (FEF₂₅–₇₅)",
-      "sign": -1,
-      "age_from": 20,
-      "age_to": null,
-      "n": 8627,
-      "deaths": 2284,
-      "pairs": 92988,
-      "p": 3.4484556019370896e-09,
-      "c": 0.5857266494465623,
-      "lo": 0.5598405970430553,
-      "hi": 0.6111477331156709,
-      "unweighted": 0.5675893663698541,
-      "waves": [
-        "E",
-        "F",
-        "G",
-        "III"
-      ],
-      "earlier_deaths": 2277,
-      "contributors": 7230,
-      "followup_years": 143262.08333333334,
-      "median_followup": 12.166666666666666,
-      "age": [
-        20,
-        79
-      ],
-      "ties": 0.0003893226712721094,
-      "se": 0.012938176358554376,
-      "dof": 98,
-      "event_psus": 185,
-      "singleton_strata": 0,
-      "q": 1.4854885669882847e-08,
-      "pass": true
-    },
-    {
-      "metric": 1770,
-      "sex": 1,
-      "name": "LogMAR, initial",
-      "sign": 1,
-      "age_from": 25,
-      "age_to": null,
-      "n": 6455,
-      "deaths": 1517,
-      "pairs": 25216,
-      "p": 0.009909990341348056,
-      "c": 0.5353741618546645,
-      "lo": 0.5087590130372354,
-      "hi": 0.5617893530120179,
-      "unweighted": 0.535572652284264,
-      "waves": [
-        "A",
-        "B",
-        "C",
-        "D",
-        "E"
-      ],
-      "earlier_deaths": 1511,
-      "contributors": 5622,
-      "followup_years": 89635.91666666667,
-      "median_followup": 14.166666666666666,
-      "age": [
-        25,
-        79
-      ],
-      "ties": 0.3316168208746141,
-      "se": 0.013322580332680542,
-      "dof": 75,
-      "event_psus": 149,
-      "singleton_strata": 0,
-      "q": 0.012332432424788693,
-      "pass": true
-    },
-    {
-      "metric": 2125,
-      "sex": 1,
-      "name": "Blood cadmium",
-      "sign": 1,
-      "age_from": 20,
-      "age_to": null,
-      "n": 11574,
-      "deaths": 2027,
-      "pairs": 36655,
-      "p": 1.4490590057402235e-14,
-      "c": 0.6214817039752158,
-      "lo": 0.5947218061264598,
-      "hi": 0.6475218971883383,
-      "unweighted": 0.6061655981448643,
-      "waves": [
-        "A",
-        "B",
-        "C",
-        "D",
-        "E",
-        "F",
         "G",
         "H"
       ],
-      "earlier_deaths": 2021,
-      "contributors": 8902,
-      "followup_years": 136584.41666666666,
-      "median_followup": 11.416666666666666,
+      "earlier_deaths": 1308,
+      "contributors": 5544,
+      "followup_years": 85316.08333333333,
+      "median_followup": 8.833333333333334,
       "age": [
         20,
         79
       ],
-      "ties": 0.06877676240066968,
-      "se": 0.013348675796563599,
-      "dof": 123,
-      "event_psus": 230,
+      "ties": 0.031424787803609654,
+      "se": 0.01767970378560389,
+      "dof": 76,
+      "event_psus": 144,
       "singleton_strata": 0,
-      "q": 2.028682608036313e-13,
+      "q": 0.001414430873436568,
       "pass": true
     },
     {
-      "metric": 2145,
+      "metric": 2489,
       "sex": 1,
-      "name": "Blood mercury",
+      "name": "Apolipoprotein B to Apolipoprotein A1 ratio",
       "sign": 1,
       "age_from": 20,
-      "age_to": null,
-      "n": 8863,
-      "deaths": 1255,
-      "pairs": 24536,
-      "p": 1.0370232002894795e-06,
-      "c": 0.4162356914033804,
-      "lo": 0.3853891799061816,
-      "hi": 0.4477524891154384,
-      "unweighted": 0.4309585914574503,
+      "age_to": 63,
+      "n": 1927,
+      "deaths": 611,
+      "pairs": 18406,
+      "p": 0.09228352788006962,
+      "c": 0.5252032075841858,
+      "lo": 0.49552000325823564,
+      "hi": 0.554709370774132,
+      "unweighted": 0.4968760186895578,
       "waves": [
-        "C",
-        "D",
-        "E",
-        "F",
-        "G",
-        "H"
+        "III"
       ],
-      "earlier_deaths": 1251,
-      "contributors": 6552,
-      "followup_years": 92215.25,
-      "median_followup": 10.333333333333334,
+      "earlier_deaths": 609,
+      "contributors": 1927,
+      "followup_years": 49896.083333333336,
+      "median_followup": 29.0,
       "age": [
         20,
-        79
+        63
       ],
-      "ties": 0.018149886011940418,
-      "se": 0.015724284548812122,
-      "dof": 94,
-      "event_psus": 173,
+      "ties": 0.0002081465285260942,
+      "se": 0.014322925290251693,
+      "dof": 23,
+      "event_psus": 46,
       "singleton_strata": 0,
-      "q": 2.233588431392725e-06,
+      "q": 0.10432050977747,
       "pass": false
-    },
-    {
-      "metric": 6623,
-      "sex": 1,
-      "name": "Pure-tone average hearing threshold",
-      "sign": 1,
-      "age_from": 20,
-      "age_to": null,
-      "n": 3479,
-      "deaths": 563,
-      "pairs": 7122,
-      "p": 2.445508261799189e-05,
-      "c": 0.5975831153771995,
-      "lo": 0.5544709201854419,
-      "hi": 0.6392378569486752,
-      "unweighted": 0.5551109238977815,
-      "waves": [
-        "A",
-        "B",
-        "C",
-        "D",
-        "F",
-        "G"
-      ],
-      "earlier_deaths": 562,
-      "contributors": 2374,
-      "followup_years": 42992.416666666664,
-      "median_followup": 10.416666666666666,
-      "age": [
-        20,
-        79
-      ],
-      "ties": 0.03483348499266349,
-      "se": 0.021389336327867357,
-      "dof": 92,
-      "event_psus": 159,
-      "singleton_strata": 0,
-      "q": 4.107086314690045e-05,
-      "pass": true
     },
     {
       "metric": 6626,
@@ -1477,7 +1348,7 @@
       "dof": 204,
       "event_psus": 375,
       "singleton_strata": 0,
-      "q": 0.07195147747060951,
+      "q": 0.07613470290494727,
       "pass": false
     },
     {
@@ -1521,44 +1392,7 @@
       "dof": 509,
       "event_psus": 571,
       "singleton_strata": 0,
-      "q": 3.0068193797906744e-08,
-      "pass": true
-    },
-    {
-      "metric": 6629,
-      "sex": 1,
-      "name": "FEV₁/FEV₆ ratio",
-      "sign": -1,
-      "age_from": 20,
-      "age_to": null,
-      "n": 8627,
-      "deaths": 2284,
-      "pairs": 92988,
-      "p": 2.4935881196332416e-05,
-      "c": 0.5546973759502302,
-      "lo": 0.5302572918633884,
-      "hi": 0.5788757532605016,
-      "unweighted": 0.5378973631006151,
-      "waves": [
-        "E",
-        "F",
-        "G",
-        "III"
-      ],
-      "earlier_deaths": 2277,
-      "contributors": 7230,
-      "followup_years": 143262.08333333334,
-      "median_followup": 12.166666666666666,
-      "age": [
-        20,
-        79
-      ],
-      "ties": 0.0,
-      "se": 0.012259295864635266,
-      "dof": 98,
-      "event_psus": 185,
-      "singleton_strata": 0,
-      "q": 4.107086314690045e-05,
+      "q": 3.221592192632865e-08,
       "pass": true
     },
     {
@@ -1603,7 +1437,7 @@
       "dof": 495,
       "event_psus": 496,
       "singleton_strata": 0,
-      "q": 8.507701498025989e-08,
+      "q": 9.875010667351594e-08,
       "pass": true
     },
     {
@@ -1648,7 +1482,7 @@
       "dof": 495,
       "event_psus": 496,
       "singleton_strata": 0,
-      "q": 8.507701498025989e-08,
+      "q": 9.875010667351594e-08,
       "pass": true
     },
     {
@@ -1693,7 +1527,7 @@
       "dof": 495,
       "event_psus": 496,
       "singleton_strata": 0,
-      "q": 4.560051505780641e-09,
+      "q": 4.6577668951902255e-09,
       "pass": true
     },
     {
@@ -1738,7 +1572,7 @@
       "dof": 495,
       "event_psus": 496,
       "singleton_strata": 0,
-      "q": 3.813096876367993e-10,
+      "q": 4.0465517871660334e-10,
       "pass": true
     },
     {
@@ -1818,7 +1652,7 @@
       "dof": 179,
       "event_psus": 180,
       "singleton_strata": 0,
-      "q": 7.218389286709027e-07,
+      "q": 8.165762976370975e-07,
       "pass": true
     },
     {
@@ -1854,7 +1688,7 @@
       "dof": 34,
       "event_psus": 35,
       "singleton_strata": 0,
-      "q": 0.07363030254220305,
+      "q": 0.07769431274745452,
       "pass": false
     },
     {
@@ -1892,7 +1726,7 @@
       "dof": 108,
       "event_psus": 215,
       "singleton_strata": 0,
-      "q": 2.076040658987122e-09,
+      "q": 2.1419467116533802e-09,
       "pass": true
     },
     {
@@ -1937,7 +1771,7 @@
       "dof": 495,
       "event_psus": 496,
       "singleton_strata": 0,
-      "q": 3.137552733171987e-12,
+      "q": 3.641802279574628e-12,
       "pass": true
     },
     {
@@ -1972,7 +1806,7 @@
       "dof": 32,
       "event_psus": 56,
       "singleton_strata": 0,
-      "q": 1.2612936404373976e-05,
+      "q": 1.3964322447699759e-05,
       "pass": true
     },
     {
@@ -2008,7 +1842,7 @@
       "dof": 44,
       "event_psus": 87,
       "singleton_strata": 0,
-      "q": 7.264524922122673e-07,
+      "q": 8.165762976370975e-07,
       "pass": true
     },
     {
@@ -2049,7 +1883,7 @@
       "dof": 123,
       "event_psus": 213,
       "singleton_strata": 0,
-      "q": 0.00021506679227732264,
+      "q": 0.0002408205888315398,
       "pass": true
     },
     {
@@ -2092,7 +1926,7 @@
       "dof": 231,
       "event_psus": 368,
       "singleton_strata": 0,
-      "q": 0.001477743660888791,
+      "q": 0.0015888522068202792,
       "pass": true
     },
     {
@@ -2135,7 +1969,7 @@
       "dof": 204,
       "event_psus": 373,
       "singleton_strata": 0,
-      "q": 0.00010817215533456014,
+      "q": 0.0001224180418629955,
       "pass": true
     },
     {
@@ -2178,7 +2012,7 @@
       "dof": 204,
       "event_psus": 374,
       "singleton_strata": 0,
-      "q": 0.00010728489353396935,
+      "q": 0.00012211690646493287,
       "pass": true
     },
     {
@@ -2220,7 +2054,7 @@
       "dof": 172,
       "event_psus": 310,
       "singleton_strata": 0,
-      "q": 4.473584169607215e-06,
+      "q": 5.057095148251634e-06,
       "pass": true
     },
     {
@@ -2262,7 +2096,7 @@
       "dof": 172,
       "event_psus": 310,
       "singleton_strata": 0,
-      "q": 2.29438077371926e-06,
+      "q": 2.6147001674527937e-06,
       "pass": true
     },
     {
@@ -2309,7 +2143,7 @@
       "dof": 656,
       "event_psus": 657,
       "singleton_strata": 0,
-      "q": 0.00010717549378397526,
+      "q": 0.00011387396214547371,
       "pass": true
     },
     {
@@ -2345,7 +2179,7 @@
       "dof": 17,
       "event_psus": 18,
       "singleton_strata": 0,
-      "q": 0.14353579151401782,
+      "q": 0.14435133578398385,
       "pass": false
     },
     {
@@ -2390,7 +2224,7 @@
       "dof": 485,
       "event_psus": 486,
       "singleton_strata": 0,
-      "q": 6.715313461360958e-06,
+      "q": 7.082557166279136e-06,
       "pass": true
     },
     {
@@ -2435,7 +2269,7 @@
       "dof": 484,
       "event_psus": 485,
       "singleton_strata": 0,
-      "q": 2.285729977260293e-06,
+      "q": 2.4643026317337535e-06,
       "pass": true
     },
     {
@@ -2472,7 +2306,7 @@
       "dof": 252,
       "event_psus": 253,
       "singleton_strata": 0,
-      "q": 1.3425211242780393e-07,
+      "q": 1.4159402482619946e-07,
       "pass": true
     },
     {
@@ -2509,7 +2343,7 @@
       "dof": 179,
       "event_psus": 180,
       "singleton_strata": 0,
-      "q": 0.003186422396825621,
+      "q": 0.0031092004254739797,
       "pass": true
     },
     {
@@ -2544,7 +2378,7 @@
       "dof": 32,
       "event_psus": 50,
       "singleton_strata": 0,
-      "q": 0.21093153538255777,
+      "q": 0.21187319402265847,
       "pass": false
     },
     {
@@ -2581,81 +2415,7 @@
       "dof": 98,
       "event_psus": 182,
       "singleton_strata": 0,
-      "q": 5.174122313996901e-12,
-      "pass": true
-    },
-    {
-      "metric": 82,
-      "sex": 2,
-      "name": "Forced vital capacity (best baseline value)",
-      "sign": -1,
-      "age_from": 25,
-      "age_to": null,
-      "n": 8456,
-      "deaths": 1978,
-      "pairs": 89900,
-      "p": 2.325335537890033e-13,
-      "c": 0.5939520364480271,
-      "lo": 0.5723310124651385,
-      "hi": 0.6152148773810772,
-      "unweighted": 0.5790322580645161,
-      "waves": [
-        "E",
-        "F",
-        "G",
-        "III"
-      ],
-      "earlier_deaths": 1973,
-      "contributors": 6934,
-      "followup_years": 146150.58333333334,
-      "median_followup": 12.666666666666666,
-      "age": [
-        25,
-        79
-      ],
-      "ties": 0.00034584431504375697,
-      "se": 0.01081125025462654,
-      "dof": 98,
-      "event_psus": 182,
-      "singleton_strata": 0,
-      "q": 3.7205368606240525e-12,
-      "pass": true
-    },
-    {
-      "metric": 83,
-      "sex": 2,
-      "name": "FEV1 to FVC ratio",
-      "sign": -1,
-      "age_from": 20,
-      "age_to": null,
-      "n": 9410,
-      "deaths": 2001,
-      "pairs": 92365,
-      "p": 0.002706877121053785,
-      "c": 0.540342704281451,
-      "lo": 0.5143557642183678,
-      "hi": 0.5661120984429131,
-      "unweighted": 0.5191576896010394,
-      "waves": [
-        "E",
-        "F",
-        "G",
-        "III"
-      ],
-      "earlier_deaths": 1996,
-      "contributors": 7567,
-      "followup_years": 166713.91666666666,
-      "median_followup": 12.916666666666666,
-      "age": [
-        20,
-        79
-      ],
-      "ties": 0.0,
-      "se": 0.013051943680882501,
-      "dof": 98,
-      "event_psus": 182,
-      "singleton_strata": 0,
-      "q": 0.003331541072066197,
+      "q": 7.276109504058143e-12,
       "pass": true
     },
     {
@@ -2693,7 +2453,7 @@
       "dof": 157,
       "event_psus": 235,
       "singleton_strata": 0,
-      "q": 2.405027401691317e-10,
+      "q": 2.505236876761789e-10,
       "pass": true
     },
     {
@@ -2736,7 +2496,7 @@
       "dof": 204,
       "event_psus": 367,
       "singleton_strata": 0,
-      "q": 0.0001499780823457636,
+      "q": 0.00015874696216033448,
       "pass": true
     },
     {
@@ -2782,7 +2542,7 @@
       "dof": 531,
       "event_psus": 532,
       "singleton_strata": 0,
-      "q": 4.876984360683993e-10,
+      "q": 5.029390121955368e-10,
       "pass": true
     },
     {
@@ -2869,7 +2629,7 @@
       "dof": 263,
       "event_psus": 426,
       "singleton_strata": 0,
-      "q": 0.0007903884954541222,
+      "q": 0.0007754538291155996,
       "pass": true
     },
     {
@@ -2908,7 +2668,7 @@
       "dof": 102,
       "event_psus": 170,
       "singleton_strata": 0,
-      "q": 0.0026505443500554754,
+      "q": 0.0026434950299755408,
       "pass": true
     },
     {
@@ -2950,7 +2710,7 @@
       "dof": 172,
       "event_psus": 332,
       "singleton_strata": 0,
-      "q": 5.174122313996901e-12,
+      "q": 7.276109504058143e-12,
       "pass": true
     },
     {
@@ -2986,7 +2746,7 @@
       "dof": 44,
       "event_psus": 86,
       "singleton_strata": 0,
-      "q": 1.8184881302624886e-05,
+      "q": 1.909412536775613e-05,
       "pass": true
     },
     {
@@ -3028,7 +2788,7 @@
       "dof": 172,
       "event_psus": 332,
       "singleton_strata": 0,
-      "q": 3.733812730924546e-13,
+      "q": 3.500449435241762e-13,
       "pass": true
     },
     {
@@ -3072,7 +2832,7 @@
       "dof": 274,
       "event_psus": 475,
       "singleton_strata": 0,
-      "q": 2.4104982278530913e-09,
+      "q": 2.465282278486116e-09,
       "pass": true
     },
     {
@@ -3110,45 +2870,6 @@
       "pass": true
     },
     {
-      "metric": 156,
-      "sex": 2,
-      "name": "Right-ear threshold at 1 kHz",
-      "sign": 1,
-      "age_from": 25,
-      "age_to": null,
-      "n": 3255,
-      "deaths": 411,
-      "pairs": 5299,
-      "p": 0.000650327090505151,
-      "c": 0.5863530133265944,
-      "lo": 0.5380823367943893,
-      "hi": 0.6330196742875901,
-      "unweighted": 0.5546329496131346,
-      "waves": [
-        "A",
-        "B",
-        "C",
-        "D",
-        "F",
-        "G"
-      ],
-      "earlier_deaths": 410,
-      "contributors": 2133,
-      "followup_years": 41829.916666666664,
-      "median_followup": 13.833333333333334,
-      "age": [
-        25,
-        79
-      ],
-      "ties": 0.1421188419901633,
-      "se": 0.023970449190903572,
-      "dof": 92,
-      "event_psus": 151,
-      "singleton_strata": 0,
-      "q": 0.0008855517828155248,
-      "pass": true
-    },
-    {
       "metric": 165,
       "sex": 2,
       "name": "Reaction time",
@@ -3179,13 +2900,50 @@
       "dof": 49,
       "event_psus": 86,
       "singleton_strata": 0,
-      "q": 0.9231217926981719,
+      "q": 0.9240996759531488,
       "pass": false
+    },
+    {
+      "metric": 221,
+      "sex": 2,
+      "name": "Bioimpedance phase angle",
+      "sign": -1,
+      "age_from": 20,
+      "age_to": null,
+      "n": 6756,
+      "deaths": 1803,
+      "pairs": 86492,
+      "p": 0.0023492980526152486,
+      "c": 0.5345552822693591,
+      "lo": 0.5126363043413746,
+      "hi": 0.5563416160289927,
+      "unweighted": 0.5394834204319474,
+      "waves": [
+        "A",
+        "B",
+        "C",
+        "III"
+      ],
+      "earlier_deaths": 1799,
+      "contributors": 5847,
+      "followup_years": 149797.91666666666,
+      "median_followup": 25.333333333333332,
+      "age": [
+        20,
+        79
+      ],
+      "ties": 0.00017069097923119066,
+      "se": 0.01101143031624007,
+      "dof": 93,
+      "event_psus": 141,
+      "singleton_strata": 0,
+      "q": 0.002936622565769061,
+      "pass": true
     },
     {
       "metric": 528,
       "sex": 2,
-      "name": "Brachial systolic blood pressure 1 (in millimeters of mercury)",
+      "name": "Resting systolic blood pressure, first cuff reading",
       "sign": 1,
       "age_from": 20,
       "age_to": null,
@@ -3225,13 +2983,13 @@
       "dof": 541,
       "event_psus": 628,
       "singleton_strata": 0,
-      "q": 3.3221315197331924e-08,
+      "q": 3.336962464017716e-08,
       "pass": true
     },
     {
       "metric": 529,
       "sex": 2,
-      "name": "Brachial systolic blood pressure 2 (in millimeters of mercury)",
+      "name": "Resting systolic blood pressure, second cuff reading",
       "sign": 1,
       "age_from": 20,
       "age_to": null,
@@ -3271,7 +3029,43 @@
       "dof": 541,
       "event_psus": 629,
       "singleton_strata": 0,
-      "q": 0.00010174190943174915,
+      "q": 0.00010853932148430135,
+      "pass": true
+    },
+    {
+      "metric": 570,
+      "sex": 2,
+      "name": "High-sensitivity cardiac troponin T (hs-cTnT)",
+      "sign": 1,
+      "age_from": 20,
+      "age_to": null,
+      "n": 4132,
+      "deaths": 782,
+      "pairs": 11852,
+      "p": 1.2295857642191026e-11,
+      "c": 0.611488213172709,
+      "lo": 0.5873008968554481,
+      "hi": 0.6351386298142409,
+      "unweighted": 0.6118798515018562,
+      "waves": [
+        "A",
+        "B",
+        "C"
+      ],
+      "earlier_deaths": 778,
+      "contributors": 3126,
+      "followup_years": 68129.08333333333,
+      "median_followup": 17.25,
+      "age": [
+        20,
+        79
+      ],
+      "ties": 0.43707962729304856,
+      "se": 0.011876782114115724,
+      "dof": 44,
+      "event_psus": 86,
+      "singleton_strata": 0,
+      "q": 9.221893231643269e-11,
       "pass": true
     },
     {
@@ -3307,7 +3101,7 @@
       "dof": 157,
       "event_psus": 158,
       "singleton_strata": 0,
-      "q": 0.25408405385698446,
+      "q": 0.2549198566657245,
       "pass": false
     },
     {
@@ -3342,7 +3136,7 @@
       "dof": 118,
       "event_psus": 119,
       "singleton_strata": 0,
-      "q": 0.005813711326644452,
+      "q": 0.005877833142747148,
       "pass": true
     },
     {
@@ -3385,7 +3179,7 @@
       "dof": 204,
       "event_psus": 367,
       "singleton_strata": 0,
-      "q": 8.995133255192505e-08,
+      "q": 9.557329083642036e-08,
       "pass": true
     },
     {
@@ -3428,7 +3222,7 @@
       "dof": 231,
       "event_psus": 390,
       "singleton_strata": 0,
-      "q": 5.6562980511814226e-09,
+      "q": 5.710685532442783e-09,
       "pass": true
     },
     {
@@ -3466,7 +3260,47 @@
       "dof": 82,
       "event_psus": 160,
       "singleton_strata": 0,
-      "q": 0.00024549567962221954,
+      "q": 0.00025722892901592856,
+      "pass": true
+    },
+    {
+      "metric": 966,
+      "sex": 2,
+      "name": "Two-hour plasma glucose (OGTT)",
+      "sign": 1,
+      "age_from": 20,
+      "age_to": null,
+      "n": 4951,
+      "deaths": 902,
+      "pairs": 16582,
+      "p": 0.0002834744598436842,
+      "c": 0.566569873657476,
+      "lo": 0.5312974864051173,
+      "hi": 0.6011803828299427,
+      "unweighted": 0.565432396574599,
+      "waves": [
+        "D",
+        "E",
+        "F",
+        "G",
+        "H",
+        "II-1976",
+        "III"
+      ],
+      "earlier_deaths": 889,
+      "contributors": 2724,
+      "followup_years": 65587.16666666667,
+      "median_followup": 12.333333333333334,
+      "age": [
+        20,
+        79
+      ],
+      "ties": 0.002984469730974609,
+      "se": 0.01772110061010332,
+      "dof": 160,
+      "event_psus": 242,
+      "singleton_strata": 0,
+      "q": 0.00047076281505774797,
       "pass": true
     },
     {
@@ -3502,7 +3336,7 @@
       "dof": 78,
       "event_psus": 154,
       "singleton_strata": 0,
-      "q": 3.3999265617330498e-06,
+      "q": 3.6427784589996967e-06,
       "pass": true
     },
     {
@@ -3544,7 +3378,7 @@
       "dof": 398,
       "event_psus": 399,
       "singleton_strata": 0,
-      "q": 2.035704443377494e-26,
+      "q": 1.9084729156664006e-26,
       "pass": true
     },
     {
@@ -3587,7 +3421,7 @@
       "dof": 204,
       "event_psus": 228,
       "singleton_strata": 0,
-      "q": 0.6511545088004324,
+      "q": 0.6525578590349161,
       "pass": false
     },
     {
@@ -3632,166 +3466,79 @@
       "dof": 411,
       "event_psus": 412,
       "singleton_strata": 0,
-      "q": 6.715313461360958e-06,
+      "q": 7.082557166279136e-06,
       "pass": true
     },
     {
-      "metric": 1512,
+      "metric": 2235,
       "sex": 2,
-      "name": "Blood lead",
+      "name": "Methylmalonic acid",
       "sign": 1,
       "age_from": 20,
       "age_to": null,
-      "n": 19508,
-      "deaths": 3642,
-      "pairs": 134769,
-      "p": 2.3544352539719298e-08,
-      "c": 0.5516462241922668,
-      "lo": 0.5341932010942618,
-      "hi": 0.5689729557093713,
-      "unweighted": 0.5545192143593853,
+      "n": 7973,
+      "deaths": 1027,
+      "pairs": 17734,
+      "p": 4.0721374538840316e-05,
+      "c": 0.5644670679301805,
+      "lo": 0.5351365807176457,
+      "hi": 0.593353213336921,
+      "unweighted": 0.5797620390210895,
       "waves": [
         "A",
         "B",
         "C",
-        "D",
-        "E",
-        "F",
-        "G",
-        "H",
-        "II-1976",
-        "III"
-      ],
-      "earlier_deaths": 3633,
-      "contributors": 15011,
-      "followup_years": 305717.75,
-      "median_followup": 14.5,
-      "age": [
-        20,
-        79
-      ],
-      "ties": 0.028796760145295343,
-      "se": 0.008823432554124301,
-      "dof": 204,
-      "event_psus": 386,
-      "singleton_strata": 0,
-      "q": 8.995133255192505e-08,
-      "pass": true
-    },
-    {
-      "metric": 1594,
-      "sex": 2,
-      "name": "Baseline mid-expiratory flow (FEF₂₅–₇₅)",
-      "sign": -1,
-      "age_from": 20,
-      "age_to": null,
-      "n": 9410,
-      "deaths": 2001,
-      "pairs": 92365,
-      "p": 5.815154895169299e-07,
-      "c": 0.5716798609448074,
-      "lo": 0.545271610105864,
-      "hi": 0.5976860232697983,
-      "unweighted": 0.5516645915660694,
-      "waves": [
-        "E",
-        "F",
-        "G",
-        "III"
-      ],
-      "earlier_deaths": 1996,
-      "contributors": 7567,
-      "followup_years": 166713.91666666666,
-      "median_followup": 12.916666666666666,
-      "age": [
-        20,
-        79
-      ],
-      "ties": 0.0002324823780647601,
-      "se": 0.013218014767293665,
-      "dof": 98,
-      "event_psus": 182,
-      "singleton_strata": 0,
-      "q": 1.860849566454176e-06,
-      "pass": true
-    },
-    {
-      "metric": 1770,
-      "sex": 2,
-      "name": "LogMAR, initial",
-      "sign": 1,
-      "age_from": 20,
-      "age_to": null,
-      "n": 7587,
-      "deaths": 1135,
-      "pairs": 19568,
-      "p": 2.022007665897044e-05,
-      "c": 0.5607247911393879,
-      "lo": 0.5342583090889509,
-      "hi": 0.5868503385018873,
-      "unweighted": 0.5466322567457073,
-      "waves": [
-        "A",
-        "B",
-        "C",
-        "D",
-        "E"
-      ],
-      "earlier_deaths": 1130,
-      "contributors": 5406,
-      "followup_years": 112375.33333333333,
-      "median_followup": 15.0,
-      "age": [
-        20,
-        79
-      ],
-      "ties": 0.2760115187944816,
-      "se": 0.013212136129122478,
-      "dof": 75,
-      "event_psus": 146,
-      "singleton_strata": 0,
-      "q": 4.4623617454279596e-05,
-      "pass": true
-    },
-    {
-      "metric": 2125,
-      "sex": 2,
-      "name": "Blood cadmium",
-      "sign": 1,
-      "age_from": 20,
-      "age_to": null,
-      "n": 12461,
-      "deaths": 1501,
-      "pairs": 27484,
-      "p": 1.3864640543099912e-13,
-      "c": 0.6155864062615234,
-      "lo": 0.5887652411628221,
-      "hi": 0.6417227589525565,
-      "unweighted": 0.6109372725949643,
-      "waves": [
-        "A",
-        "B",
-        "C",
-        "D",
-        "E",
-        "F",
         "G",
         "H"
       ],
-      "earlier_deaths": 1497,
-      "contributors": 8171,
-      "followup_years": 154180.33333333334,
-      "median_followup": 12.083333333333334,
+      "earlier_deaths": 1025,
+      "contributors": 5363,
+      "followup_years": 98385.66666666667,
+      "median_followup": 13.666666666666666,
       "age": [
         20,
         79
       ],
-      "ties": 0.06228723800220797,
-      "se": 0.01338864223060258,
-      "dof": 123,
-      "event_psus": 227,
+      "ties": 0.031310033130091924,
+      "se": 0.014631266096693874,
+      "dof": 76,
+      "event_psus": 142,
       "singleton_strata": 0,
-      "q": 2.957789982527981e-12,
+      "q": 8.726008829751496e-05,
+      "pass": true
+    },
+    {
+      "metric": 2489,
+      "sex": 2,
+      "name": "Apolipoprotein B to Apolipoprotein A1 ratio",
+      "sign": 1,
+      "age_from": 20,
+      "age_to": null,
+      "n": 2406,
+      "deaths": 885,
+      "pairs": 20699,
+      "p": 0.00044856728006242006,
+      "c": 0.5811090251283176,
+      "lo": 0.540365609969879,
+      "hi": 0.6207754276543969,
+      "unweighted": 0.5570075849074835,
+      "waves": [
+        "III"
+      ],
+      "earlier_deaths": 879,
+      "contributors": 2353,
+      "followup_years": 59457.833333333336,
+      "median_followup": 28.833333333333332,
+      "age": [
+        20,
+        79
+      ],
+      "ties": 0.0001309413392514889,
+      "se": 0.019476118525763787,
+      "dof": 23,
+      "event_psus": 46,
+      "singleton_strata": 0,
+      "q": 0.0006728509200936301,
       "pass": true
     },
     {
@@ -3835,7 +3582,7 @@
       "dof": 263,
       "event_psus": 417,
       "singleton_strata": 0,
-      "q": 0.0008855517828155248,
+      "q": 0.0008697792578266631,
       "pass": true
     },
     {
@@ -3879,7 +3626,7 @@
       "dof": 263,
       "event_psus": 423,
       "singleton_strata": 0,
-      "q": 0.0007714402020374517,
+      "q": 0.0007576644841439258,
       "pass": true
     },
     {
@@ -3921,46 +3668,7 @@
       "dof": 172,
       "event_psus": 256,
       "singleton_strata": 0,
-      "q": 7.017049202820594e-05,
-      "pass": true
-    },
-    {
-      "metric": 6623,
-      "sex": 2,
-      "name": "Pure-tone average hearing threshold",
-      "sign": 1,
-      "age_from": 20,
-      "age_to": null,
-      "n": 3659,
-      "deaths": 415,
-      "pairs": 5352,
-      "p": 4.6611410690874454e-05,
-      "c": 0.6029048349148931,
-      "lo": 0.55566421103672,
-      "hi": 0.6483018640248608,
-      "unweighted": 0.5759529147982063,
-      "waves": [
-        "A",
-        "B",
-        "C",
-        "D",
-        "F",
-        "G"
-      ],
-      "earlier_deaths": 414,
-      "contributors": 2195,
-      "followup_years": 47597.833333333336,
-      "median_followup": 14.75,
-      "age": [
-        20,
-        79
-      ],
-      "ties": 0.03654947079419244,
-      "se": 0.023385491203218752,
-      "dof": 92,
-      "event_psus": 151,
-      "singleton_strata": 0,
-      "q": 9.322282138174891e-05,
+      "q": 7.553073794702723e-05,
       "pass": true
     },
     {
@@ -4003,44 +3711,7 @@
       "dof": 204,
       "event_psus": 366,
       "singleton_strata": 0,
-      "q": 3.851520939600596e-06,
-      "pass": true
-    },
-    {
-      "metric": 6629,
-      "sex": 2,
-      "name": "FEV₁/FEV₆ ratio",
-      "sign": -1,
-      "age_from": 20,
-      "age_to": null,
-      "n": 9403,
-      "deaths": 1999,
-      "pairs": 92169,
-      "p": 0.0028008231021528253,
-      "c": 0.5418686607549377,
-      "lo": 0.5148023903999958,
-      "hi": 0.5686900559065703,
-      "unweighted": 0.5211893369788106,
-      "waves": [
-        "E",
-        "F",
-        "G",
-        "III"
-      ],
-      "earlier_deaths": 1994,
-      "contributors": 7565,
-      "followup_years": 166643.08333333334,
-      "median_followup": 12.916666666666666,
-      "age": [
-        20,
-        79
-      ],
-      "ties": 2.446272867126535e-06,
-      "se": 0.013590432887887688,
-      "dof": 98,
-      "event_psus": 182,
-      "singleton_strata": 0,
-      "q": 0.003382126010146808,
+      "q": 4.10318281917677e-06,
       "pass": true
     },
     {
@@ -4085,7 +3756,7 @@
       "dof": 484,
       "event_psus": 485,
       "singleton_strata": 0,
-      "q": 2.285729977260293e-06,
+      "q": 2.4643026317337535e-06,
       "pass": true
     },
     {
@@ -4130,7 +3801,7 @@
       "dof": 484,
       "event_psus": 485,
       "singleton_strata": 0,
-      "q": 2.285729977260293e-06,
+      "q": 2.4643026317337535e-06,
       "pass": true
     },
     {
@@ -4175,7 +3846,7 @@
       "dof": 484,
       "event_psus": 485,
       "singleton_strata": 0,
-      "q": 2.1231698466235633e-11,
+      "q": 2.653962308279454e-11,
       "pass": true
     },
     {
@@ -4220,7 +3891,7 @@
       "dof": 484,
       "event_psus": 485,
       "singleton_strata": 0,
-      "q": 7.333041544457659e-12,
+      "q": 9.624617027100679e-12,
       "pass": true
     },
     {
@@ -4263,7 +3934,7 @@
       "dof": 231,
       "event_psus": 360,
       "singleton_strata": 0,
-      "q": 0.00046448597752364465,
+      "q": 0.00047076281505774797,
       "pass": true
     },
     {
@@ -4300,7 +3971,7 @@
       "dof": 177,
       "event_psus": 178,
       "singleton_strata": 0,
-      "q": 0.015131898192809336,
+      "q": 0.015277397213894041,
       "pass": true
     },
     {
@@ -4342,7 +4013,7 @@
       "dof": 172,
       "event_psus": 256,
       "singleton_strata": 0,
-      "q": 7.017049202820594e-05,
+      "q": 7.553073794702723e-05,
       "pass": true
     },
     {
@@ -4378,7 +4049,7 @@
       "dof": 17,
       "event_psus": 18,
       "singleton_strata": 0,
-      "q": 0.05920710746872463,
+      "q": 0.05961826793725745,
       "pass": false
     },
     {
@@ -4416,7 +4087,7 @@
       "dof": 108,
       "event_psus": 213,
       "singleton_strata": 0,
-      "q": 2.991487652320611e-09,
+      "q": 3.03822964688812e-09,
       "pass": true
     },
     {
@@ -4461,7 +4132,7 @@
       "dof": 484,
       "event_psus": 485,
       "singleton_strata": 0,
-      "q": 7.153966394762475e-11,
+      "q": 8.623084493686912e-11,
       "pass": true
     },
     {
@@ -4496,7 +4167,7 @@
       "dof": 32,
       "event_psus": 51,
       "singleton_strata": 0,
-      "q": 0.05656660441507992,
+      "q": 0.05703354572511007,
       "pass": false
     },
     {
@@ -4532,7 +4203,7 @@
       "dof": 44,
       "event_psus": 86,
       "singleton_strata": 0,
-      "q": 1.860849566454176e-06,
+      "q": 2.0349011151819885e-06,
       "pass": true
     },
     {
@@ -4573,7 +4244,7 @@
       "dof": 123,
       "event_psus": 206,
       "singleton_strata": 0,
-      "q": 0.005667104009107807,
+      "q": 0.005737942809221654,
       "pass": true
     },
     {
@@ -4616,7 +4287,7 @@
       "dof": 231,
       "event_psus": 361,
       "singleton_strata": 0,
-      "q": 0.0006863308259343126,
+      "q": 0.000674822229767731,
       "pass": true
     },
     {
@@ -4660,7 +4331,7 @@
       "dof": 263,
       "event_psus": 420,
       "singleton_strata": 0,
-      "q": 0.000485995629597132,
+      "q": 0.0004906686644971045,
       "pass": true
     },
     {
@@ -4704,7 +4375,7 @@
       "dof": 263,
       "event_psus": 420,
       "singleton_strata": 0,
-      "q": 0.000485995629597132,
+      "q": 0.0004906686644971045,
       "pass": true
     },
     {
@@ -4747,7 +4418,7 @@
       "dof": 204,
       "event_psus": 360,
       "singleton_strata": 0,
-      "q": 0.0003764052128060272,
+      "q": 0.0003932090169491534,
       "pass": true
     },
     {
@@ -4790,7 +4461,7 @@
       "dof": 204,
       "event_psus": 365,
       "singleton_strata": 0,
-      "q": 0.0012721844195760167,
+      "q": 0.0012704559081363755,
       "pass": true
     },
     {
@@ -4832,7 +4503,7 @@
       "dof": 172,
       "event_psus": 304,
       "singleton_strata": 0,
-      "q": 0.00022880543714013605,
+      "q": 0.00024131823448373725,
       "pass": true
     },
     {
@@ -4874,7 +4545,7 @@
       "dof": 172,
       "event_psus": 304,
       "singleton_strata": 0,
-      "q": 0.00024549567962221954,
+      "q": 0.00025722892901592856,
       "pass": true
     }
   ]

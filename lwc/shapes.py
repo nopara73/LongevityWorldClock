@@ -25,7 +25,11 @@ LOG = {
     117,
     118,
     135,
+    570,
     911,
+    966,
+    2235,
+    2489,
     958,
     960,
     999,
@@ -151,6 +155,19 @@ class Feature:
             raise ValueError(f"Non-positive measurement for {self.key}")
         return ((np.log(x) if self.log else x) - self.center) / self.scale
 
+    def reported(self, z):
+        """Give a missing Gen 5 result the same resolution as an observed one."""
+        if self.key != 570:
+            return z
+        return self.raw(np.maximum(6, np.floor(np.exp(z * self.scale + self.center) + 0.5)))
+
+    def cloud(self, mu, sd):
+        grid = self.reported(mu[:, None] + sd[:, None] * GRID)
+        return self.basis.at(grid)
+
+    def expected_basis(self, mu, sd):
+        return np.einsum("ijk,j->ik", self.cloud(mu, sd), QUAD, optimize=True)
+
     def export(self, beta):
         b = self.basis
         return dict(
@@ -236,10 +253,9 @@ class Training:
             H[obs] = f.basis.at(raw[obs, j])
             if missed.any():
                 if mass is None:
-                    H[missed] = f.basis.integrate(mu[missed, j], sd[missed, j])
+                    H[missed] = f.expected_basis(mu[missed, j], sd[missed, j])
                 else:
-                    grid = mu[missed, j, None] + sd[missed, j, None] * GRID
-                    cloud = f.basis.at(grid)
+                    cloud = f.cloud(mu[missed, j], sd[missed, j])
                     H[missed] = np.einsum("ijk,j->ik", cloud, QUAD, optimize=True)
                     dev = cloud - H[missed, None, :]
                     v = (mass[missed, None] * QUAD).reshape(-1)
@@ -255,6 +271,10 @@ class Training:
                     np.expm1(f.scale * mu[missed, j] + 0.5 * (sd[missed, j] * f.scale) ** 2)
                     / f.scale
                 )
+            if f.key == 570 and missed.any():
+                grid = f.reported(mu[missed, j, None] + sd[missed, j, None] * GRID)
+                linear[missed, j] = grid @ QUAD
+                plain[missed, j] = np.expm1(f.scale * grid) @ QUAD / f.scale
             out[:, j] = (x[:, j] < f.limits[0]) | (x[:, j] > f.limits[1])
         return Design(observed, raw, mu, sd, np.column_stack(smooth), linear, plain, out, second)
 

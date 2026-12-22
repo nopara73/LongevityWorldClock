@@ -45,6 +45,18 @@ LOG = {
     138,
     139,
     506,
+    570,
+    815,
+    816,
+    966,
+    987,
+    1326,
+    1425,
+    1426,
+    1586,
+    2235,
+    2489,
+    6705,
     792,
     847,
     848,
@@ -217,9 +229,12 @@ def profiles(args):
         return curve(y[mask], w[mask], wave[mask], age[mask], k in LOG) if mask.any() else None
 
     same = prof if early.all() else fitted(early)
-    return dict(
-        out, status="Review", reference=prof, early=same, survivors=fitted(early & survived)
-    )
+    survivors = fitted(early & survived)
+    if k == 570:
+        for fit in (prof, same, survivors):
+            if fit:
+                fit["values"] = [max(6.0, v) for v in fit["values"]]
+    return dict(out, status="Review", reference=prof, early=same, survivors=survivors)
 
 
 def tasks(frame, x, w):

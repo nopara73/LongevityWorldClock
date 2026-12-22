@@ -9,12 +9,6 @@
     "journal": "Bulletin of the National Research Centre",
     "year": 2023
   },
-  "https://pmc.ncbi.nlm.nih.gov/articles/PMC11942089/": {
-    "title": "Reliability and Validity of Laboratory and Field Cardiorespiratory Exercise Tests for Wheelchair Users: A Systematic Review.",
-    "journal": "Int J Environ Res Public Health",
-    "year": 2025,
-    "pmid": "40238447"
-  },
   "https://pmc.ncbi.nlm.nih.gov/articles/PMC12886881/": {
     "title": "The diagnostic accuracy of wearable digital technology in detecting fertility window and menstrual cycles: a systematic review and Bayesian network meta-analysis.",
     "journal": "NPJ Digit Med",
@@ -27,11 +21,23 @@
     "year": 2018,
     "pmid": "30239583"
   },
+  "https://pmc.ncbi.nlm.nih.gov/articles/PMC7804291/": {
+    "title": "Gait parameters of Parkinson's disease compared with healthy controls: a systematic review and meta-analysis.",
+    "journal": "Sci Rep",
+    "year": 2021,
+    "pmid": "33436993"
+  },
   "https://pubmed.ncbi.nlm.nih.gov/10757449/": {
     "title": "Diagnostic value of the mean corpuscular volume in the detection of vitamin B12 deficiency.",
     "journal": "Scand J Clin Lab Invest",
     "year": 2000,
     "pmid": "10757449"
+  },
+  "https://pubmed.ncbi.nlm.nih.gov/11138607/": {
+    "title": "Reference distributions for the positive acute phase proteins, alpha1-acid glycoprotein (orosomucoid), alpha1-antitrypsin, and haptoglobin: a comparison of a large cohort to the world's literature.",
+    "journal": "J Clin Lab Anal",
+    "year": 2000,
+    "pmid": "11138607"
   },
   "https://pubmed.ncbi.nlm.nih.gov/11153730/": {
     "title": "Age-predicted maximal heart rate revisited.",
@@ -45,11 +51,29 @@
     "year": 2002,
     "pmid": "12000664"
   },
+  "https://pubmed.ncbi.nlm.nih.gov/12227124/": {
+    "title": "Use of plasma aldosterone concentration-to-plasma renin activity ratio as a screening test for primary aldosteronism. A systematic review of the literature.",
+    "journal": "Endocrinol Metab Clin North Am",
+    "year": 2002,
+    "pmid": "12227124"
+  },
   "https://pubmed.ncbi.nlm.nih.gov/12738501/": {
     "title": "Performance of basal follicle-stimulating hormone in the prediction of poor ovarian response and failure to become pregnant after in vitro fertilization: a meta-analysis.",
     "journal": "Fertil Steril",
     "year": 2003,
     "pmid": "12738501"
+  },
+  "https://pubmed.ncbi.nlm.nih.gov/14618473/": {
+    "title": "Total body water estimation using bioelectrical impedance: a meta-analysis of the data available in the literature.",
+    "journal": "Acta Diabetol",
+    "year": 2003,
+    "pmid": "14618473"
+  },
+  "https://pubmed.ncbi.nlm.nih.gov/14630440/": {
+    "title": "Short-term risk of disease progression in HIV-1-infected children receiving no antiretroviral therapy or zidovudine monotherapy: a meta-analysis.",
+    "journal": "Lancet",
+    "year": 2003,
+    "pmid": "14630440"
   },
   "https://pubmed.ncbi.nlm.nih.gov/15769208/": {
     "title": "A meta-analytic review of verbal fluency deficits in Huntington's disease.",
@@ -75,11 +99,23 @@
     "year": 2006,
     "pmid": "16123054"
   },
+  "https://pubmed.ncbi.nlm.nih.gov/16629854/": {
+    "title": "Associations between apolipoprotein B, apolipoprotein AI, the apolipoprotein B/AI ratio and coronary heart disease: a literature-based meta-analysis of prospective studies.",
+    "journal": "J Intern Med",
+    "year": 2006,
+    "pmid": "16629854"
+  },
   "https://pubmed.ncbi.nlm.nih.gov/18061058/": {
     "title": "Blood cholesterol and vascular mortality by age, sex, and blood pressure: a meta-analysis of individual data from 61 prospective studies with 55,000 vascular deaths.",
     "journal": "Lancet",
     "year": 2007,
     "pmid": "18061058"
+  },
+  "https://pubmed.ncbi.nlm.nih.gov/18524797/": {
+    "title": "A meta-analysis of the effect of lowering serum levels of GH and IGF-I on mortality in acromegaly.",
+    "journal": "Eur J Endocrinol",
+    "year": 2008,
+    "pmid": "18524797"
   },
   "https://pubmed.ncbi.nlm.nih.gov/18653573/": {
     "title": "Quantifying the paradoxical effect of higher systolic blood pressure on mortality in chronic heart failure.",
@@ -99,11 +135,11 @@
     "year": 2009,
     "pmid": "19223919"
   },
-  "https://pubmed.ncbi.nlm.nih.gov/19349398/": {
-    "title": "Should FEV1/FEV6 replace FEV1/FVC ratio to detect airway obstruction? A metaanalysis.",
-    "journal": "Chest",
+  "https://pubmed.ncbi.nlm.nih.gov/19349632/": {
+    "title": "Systematic review: association of low-density lipoprotein subfractions with cardiovascular outcomes.",
+    "journal": "Ann Intern Med",
     "year": 2009,
-    "pmid": "19349398"
+    "pmid": "19349632"
   },
   "https://pubmed.ncbi.nlm.nih.gov/19664074/": {
     "title": "Meta-analysis: deamidated gliadin peptide antibody and tissue transglutaminase antibody compared as screening tests for coeliac disease.",
@@ -117,17 +153,29 @@
     "year": 2009,
     "pmid": "19924348"
   },
-  "https://pubmed.ncbi.nlm.nih.gov/20433745/": {
-    "title": "Exhaled carbon monoxide in asthmatics: a meta-analysis.",
-    "journal": "Respir Res",
+  "https://pubmed.ncbi.nlm.nih.gov/20233826/": {
+    "title": "Vitamin B6 and risk of colorectal cancer: a meta-analysis of prospective studies.",
+    "journal": "JAMA",
     "year": 2010,
-    "pmid": "20433745"
+    "pmid": "20233826"
   },
   "https://pubmed.ncbi.nlm.nih.gov/21228252/": {
     "title": "Total mortality by transferrin saturation levels: two general population studies and a metaanalysis.",
     "journal": "Clin Chem",
     "year": 2011,
     "pmid": "21228252"
+  },
+  "https://pubmed.ncbi.nlm.nih.gov/21775970/": {
+    "title": "Defining hypercalciuria in nephrolithiasis.",
+    "journal": "Kidney Int",
+    "year": 2011,
+    "pmid": "21775970"
+  },
+  "https://pubmed.ncbi.nlm.nih.gov/21795450/": {
+    "title": "Meta-analysis and dose-response metaregression: circulating insulin-like growth factor I (IGF-I) and mortality.",
+    "journal": "J Clin Endocrinol Metab",
+    "year": 2011,
+    "pmid": "21795450"
   },
   "https://pubmed.ncbi.nlm.nih.gov/22205504/": {
     "title": "Prognostic significance of absolute lymphocyte count at diagnosis of diffuse large B-cell lymphoma: a meta-analysis.",
@@ -140,6 +188,12 @@
     "journal": "J Hypertens",
     "year": 2012,
     "pmid": "22241136"
+  },
+  "https://pubmed.ncbi.nlm.nih.gov/22552846/": {
+    "title": "Olfactory identification testing as a predictor of the development of Alzheimer's dementia: a systematic review.",
+    "journal": "Laryngoscope",
+    "year": 2012,
+    "pmid": "22552846"
   },
   "https://pubmed.ncbi.nlm.nih.gov/22642493/": {
     "title": "Lack of correlation between blood lead and serum prolactin levels among lead exposed workers.",
@@ -159,23 +213,17 @@
     "year": 2012,
     "pmid": "22703881"
   },
-  "https://pubmed.ncbi.nlm.nih.gov/22963842/": {
-    "title": "The relationship between vestibular aqueduct diameter and sensorineural hearing loss is linear: a review and meta-analysis of large case series.",
-    "journal": "J Laryngol Otol",
-    "year": 2012,
-    "pmid": "22963842"
-  },
   "https://pubmed.ncbi.nlm.nih.gov/23045257/": {
     "title": "Accuracy of single progesterone test to predict early pregnancy outcome in women with pain or bleeding: meta-analysis of cohort studies.",
     "journal": "BMJ",
     "year": 2012,
     "pmid": "23045257"
   },
-  "https://pubmed.ncbi.nlm.nih.gov/23299293/": {
-    "title": "Systematic review of studies comparing 24-hour and spot urine collections for estimating population salt intake.",
-    "journal": "Rev Panam Salud Publica",
-    "year": 2012,
-    "pmid": "23299293"
+  "https://pubmed.ncbi.nlm.nih.gov/23709415/": {
+    "title": "Association of Helicobacter pylori with elevated blood ammonia levels in cirrhotic patients: a meta-analysis.",
+    "journal": "Yonsei Med J",
+    "year": 2013,
+    "pmid": "23709415"
   },
   "https://pubmed.ncbi.nlm.nih.gov/23725644/": {
     "title": "Sensitivity of cognitive tests in four cognitive domains in discriminating MDD patients from healthy controls: a meta-analysis.",
@@ -195,11 +243,11 @@
     "year": 2013,
     "pmid": "23775353"
   },
-  "https://pubmed.ncbi.nlm.nih.gov/23862613/": {
-    "title": "Clinical relevance of diagnosing COPD by fixed ratio or lower limit of normal: a systematic review.",
-    "journal": "COPD",
+  "https://pubmed.ncbi.nlm.nih.gov/24065153/": {
+    "title": "HbA1c, fasting and 2 h plasma glucose in current, ex- and never-smokers: a meta-analysis.",
+    "journal": "Diabetologia",
     "year": 2014,
-    "pmid": "23862613"
+    "pmid": "24065153"
   },
   "https://pubmed.ncbi.nlm.nih.gov/24132974/": {
     "title": "Fasting insulin concentrations and incidence of hypertension, stroke, and coronary heart disease: a meta-analysis of prospective cohort studies.",
@@ -231,6 +279,12 @@
     "year": 2014,
     "pmid": "24633141"
   },
+  "https://pubmed.ncbi.nlm.nih.gov/24667740/": {
+    "title": "Blood α-tocopherol, γ-tocopherol levels and risk of prostate cancer: a meta-analysis of prospective studies.",
+    "journal": "PLoS One",
+    "year": 2014,
+    "pmid": "24667740"
+  },
   "https://pubmed.ncbi.nlm.nih.gov/24798807/": {
     "title": "Diagnostic performance of random urine samples using albumin concentration vs ratio of albumin to creatinine for microalbuminuria screening in patients with diabetes mellitus: a systematic review and meta-analysis.",
     "journal": "JAMA Intern Med",
@@ -261,11 +315,23 @@
     "year": 2014,
     "pmid": "25019658"
   },
+  "https://pubmed.ncbi.nlm.nih.gov/25069669/": {
+    "title": "Visit-to-visit variability of blood pressure and cardiovascular disease and all-cause mortality: a systematic review and meta-analysis.",
+    "journal": "Hypertension",
+    "year": 2014,
+    "pmid": "25069669"
+  },
   "https://pubmed.ncbi.nlm.nih.gov/25435687/": {
     "title": "The Reference Values for the Chair Stand Test in Healthy Japanese Older People: Determination by Meta-analysis.",
     "journal": "J Phys Ther Sci",
     "year": 2014,
     "pmid": "25435687"
+  },
+  "https://pubmed.ncbi.nlm.nih.gov/25450272/": {
+    "title": "Serum bone-specific alkaline phosphatase as a biomarker for osseous metastases in patients with malignant carcinomas: a systematic review and meta-analysis.",
+    "journal": "J Cancer Res Ther",
+    "year": 2014,
+    "pmid": "25450272"
   },
   "https://pubmed.ncbi.nlm.nih.gov/25704110/": {
     "title": "Reliability and minimal detectable change of the weight-bearing lunge test: A systematic review.",
@@ -273,23 +339,17 @@
     "year": 2015,
     "pmid": "25704110"
   },
-  "https://pubmed.ncbi.nlm.nih.gov/25997435/": {
-    "title": "Urinary cadmium and mortality from all causes, cancer and cardiovascular disease in the general population: systematic review and meta-analysis of cohort studies.",
-    "journal": "Int J Epidemiol",
-    "year": 2016,
-    "pmid": "25997435"
-  },
   "https://pubmed.ncbi.nlm.nih.gov/26205628/": {
     "title": "Serum DHEAS levels are associated with the development of depression.",
     "journal": "Psychiatry Res",
     "year": 2015,
     "pmid": "26205628"
   },
-  "https://pubmed.ncbi.nlm.nih.gov/26506324/": {
-    "title": "Systematic review of studies evaluating urinary iodine concentration as a predictor of 24-hour urinary iodine excretion for estimating population iodine intake.",
-    "journal": "Rev Panam Salud Publica",
+  "https://pubmed.ncbi.nlm.nih.gov/26520888/": {
+    "title": "The effects of exercise on the lipoprotein subclass profile: A meta-analysis of 10 interventions.",
+    "journal": "Atherosclerosis",
     "year": 2015,
-    "pmid": "26506324"
+    "pmid": "26520888"
   },
   "https://pubmed.ncbi.nlm.nih.gov/26598376/": {
     "title": "Resting heart rate and all-cause and cardiovascular mortality in the general population: a meta-analysis.",
@@ -303,17 +363,17 @@
     "year": 2015,
     "pmid": "26620869"
   },
+  "https://pubmed.ncbi.nlm.nih.gov/26726000/": {
+    "title": "Accuracy and Usefulness of Select Methods for Assessing Complete Collection of 24-Hour Urine: A Systematic Review.",
+    "journal": "J Clin Hypertens (Greenwich)",
+    "year": 2016,
+    "pmid": "26726000"
+  },
   "https://pubmed.ncbi.nlm.nih.gov/26765415/": {
     "title": "The Relationship Between Body Iron Status, Iron Intake And Gestational Diabetes: A Systematic Review and Meta-Analysis.",
     "journal": "Medicine (Baltimore)",
     "year": 2016,
     "pmid": "26765415"
-  },
-  "https://pubmed.ncbi.nlm.nih.gov/26879241/": {
-    "title": "Prolonged PR interval, first-degree heart block and adverse cardiovascular outcomes: a systematic review and meta-analysis.",
-    "journal": "Heart",
-    "year": 2016,
-    "pmid": "26879241"
   },
   "https://pubmed.ncbi.nlm.nih.gov/26949966/": {
     "title": "Polysomnographic Characteristics of Sleep in Stroke: A Systematic Review and Meta-Analysis.",
@@ -369,17 +429,17 @@
     "year": 2016,
     "pmid": "27577038"
   },
-  "https://pubmed.ncbi.nlm.nih.gov/27577874/": {
-    "title": "Fine-mapping, novel loci identification, and SNP association transferability in a genome-wide association study of QRS duration in African Americans.",
-    "journal": "Hum Mol Genet",
-    "year": 2016,
-    "pmid": "27577874"
-  },
   "https://pubmed.ncbi.nlm.nih.gov/27608013/": {
     "title": "Serum Calcium and the Risk of Breast Cancer: Findings from the Swedish AMORIS Study and a Meta-Analysis of Prospective Studies.",
     "journal": "Int J Mol Sci",
     "year": 2016,
     "pmid": "27608013"
+  },
+  "https://pubmed.ncbi.nlm.nih.gov/27663764/": {
+    "title": "The countermovement jump to monitor neuromuscular status: A meta-analysis.",
+    "journal": "J Sci Med Sport",
+    "year": 2017,
+    "pmid": "27663764"
   },
   "https://pubmed.ncbi.nlm.nih.gov/27818086/": {
     "title": "Intraindividual variability of sleep/wake patterns in relation to child and adolescent functioning: A systematic review.",
@@ -411,6 +471,12 @@
     "year": 2017,
     "pmid": "28684797"
   },
+  "https://pubmed.ncbi.nlm.nih.gov/28704098/": {
+    "title": "ACCURACY OF PLASMA FREE METANEPHRINES IN THE DIAGNOSIS OF PHEOCHROMOCYTOMA AND PARAGANGLIOMA: A SYSTEMATIC REVIEW AND META-ANALYSIS.",
+    "journal": "Endocr Pract",
+    "year": 2017,
+    "pmid": "28704098"
+  },
   "https://pubmed.ncbi.nlm.nih.gov/28760792/": {
     "title": "Glycated haemoglobin A1c as a risk factor of cardiovascular outcomes and all-cause mortality in diabetic and non-diabetic populations: a systematic review and meta-analysis.",
     "journal": "BMJ Open",
@@ -435,6 +501,12 @@
     "year": 2017,
     "pmid": "29162909"
   },
+  "https://pubmed.ncbi.nlm.nih.gov/29173602/": {
+    "title": "Association Between Circulating Oxidized LDL and Atherosclerotic Cardiovascular Disease: A Meta-analysis of Observational Studies.",
+    "journal": "Can J Cardiol",
+    "year": 2017,
+    "pmid": "29173602"
+  },
   "https://pubmed.ncbi.nlm.nih.gov/29191931/": {
     "title": "European normative values for physical fitness in children and adolescents aged 9-17 years: results from 2 779 165 Eurofit performances representing 30 countries.",
     "journal": "Br J Sports Med",
@@ -447,23 +519,11 @@
     "year": 2019,
     "pmid": "29210933"
   },
-  "https://pubmed.ncbi.nlm.nih.gov/29380395/": {
-    "title": "Prolonged corrected QT interval in predicting atrial fibrillation: A systematic review and meta-analysis.",
-    "journal": "Pacing Clin Electrophysiol",
-    "year": 2018,
-    "pmid": "29380395"
-  },
   "https://pubmed.ncbi.nlm.nih.gov/29474107/": {
     "title": "A Systematic Review of Tools to Measure Respiratory Rate in Order to Identify Childhood Pneumonia.",
     "journal": "Am J Respir Crit Care Med",
     "year": 2018,
     "pmid": "29474107"
-  },
-  "https://pubmed.ncbi.nlm.nih.gov/29595681/": {
-    "title": "Value of free/total prostate-specific antigen (f/t PSA) ratios for prostate cancer detection in patients with total serum prostate-specific antigen between 4 and 10 ng/mL: A meta-analysis.",
-    "journal": "Medicine (Baltimore)",
-    "year": 2018,
-    "pmid": "29595681"
   },
   "https://pubmed.ncbi.nlm.nih.gov/29700992/": {
     "title": "Waist-to-height ratio as a risk marker for metabolic syndrome in childhood. A meta-analysis.",
@@ -500,12 +560,6 @@
     "journal": "Medicine (Baltimore)",
     "year": 2018,
     "pmid": "30075605"
-  },
-  "https://pubmed.ncbi.nlm.nih.gov/30407086/": {
-    "title": "A State-of-the-Science Review of Mercury Biomarkers in Human Populations Worldwide between 2000 and 2018.",
-    "journal": "Environ Health Perspect",
-    "year": 2018,
-    "pmid": "30407086"
   },
   "https://pubmed.ncbi.nlm.nih.gov/30448450/": {
     "title": "Non-high-density lipoprotein cholesterol and risk of cardiovascular disease in the general population and patients with type 2 diabetes: A systematic review and meta-analysis.",
@@ -561,6 +615,12 @@
     "year": 2019,
     "pmid": "31034807"
   },
+  "https://pubmed.ncbi.nlm.nih.gov/31060563/": {
+    "title": "Association between serum zinc levels and lung cancer: a meta-analysis of observational studies.",
+    "journal": "World J Surg Oncol",
+    "year": 2019,
+    "pmid": "31060563"
+  },
   "https://pubmed.ncbi.nlm.nih.gov/31067247/": {
     "title": "Reliability and validity of clinically accessible smartphone applications to measure joint range of motion: A systematic review.",
     "journal": "PLoS One",
@@ -572,12 +632,6 @@
     "journal": "Angiology",
     "year": 2019,
     "pmid": "31122026"
-  },
-  "https://pubmed.ncbi.nlm.nih.gov/31187190/": {
-    "title": "Forced vital capacity and cross-domain late-onset Pompe disease outcomes: an individual patient-level data meta-analysis.",
-    "journal": "J Neurol",
-    "year": 2019,
-    "pmid": "31187190"
   },
   "https://pubmed.ncbi.nlm.nih.gov/31335726/": {
     "title": "Platelet distribution width, platelet count, and plateletcrit in diabetic retinopathy: A systematic review and meta-analysis of PRISMA guidelines.",
@@ -621,6 +675,12 @@
     "year": 2020,
     "pmid": "31526234"
   },
+  "https://pubmed.ncbi.nlm.nih.gov/31531374/": {
+    "title": "Plasma Levels of Free Fatty Acids in Women with Gestational Diabetes and Its Intrinsic and Extrinsic Determinants: Systematic Review and Meta-Analysis.",
+    "journal": "J Diabetes Res",
+    "year": 2019,
+    "pmid": "31531374"
+  },
   "https://pubmed.ncbi.nlm.nih.gov/31532067/": {
     "title": "Associations between serum potassium and adverse clinical outcomes: A systematic literature review.",
     "journal": "Int J Clin Pract",
@@ -632,6 +692,12 @@
     "journal": "Am J Clin Nutr",
     "year": 2020,
     "pmid": "31622458"
+  },
+  "https://pubmed.ncbi.nlm.nih.gov/31639377/": {
+    "title": "Revealing the optimal thresholds for movement performance: A systematic review and meta-analysis to benchmark pathological walking behaviour.",
+    "journal": "Neurosci Biobehav Rev",
+    "year": 2020,
+    "pmid": "31639377"
   },
   "https://pubmed.ncbi.nlm.nih.gov/31640634/": {
     "title": "Serum folate levels in bipolar disorder: a systematic review and meta-analysis.",
@@ -675,11 +741,11 @@
     "year": 2020,
     "pmid": "32042266"
   },
-  "https://pubmed.ncbi.nlm.nih.gov/32134952/": {
-    "title": "Factors affecting the electrocardiographic QT interval in malaria: A systematic review and meta-analysis of individual patient data.",
-    "journal": "PLoS Med",
+  "https://pubmed.ncbi.nlm.nih.gov/32053643/": {
+    "title": "The threshold of alpha-fetoprotein (AFP) for the diagnosis of hepatocellular carcinoma: A systematic review and meta-analysis.",
+    "journal": "PLoS One",
     "year": 2020,
-    "pmid": "32134952"
+    "pmid": "32053643"
   },
   "https://pubmed.ncbi.nlm.nih.gov/32162242/": {
     "title": "Examination of Reaction Time Deficits Following Concussion: A Systematic Review and Meta-analysis.",
@@ -705,11 +771,17 @@
     "year": 2020,
     "pmid": "32232384"
   },
-  "https://pubmed.ncbi.nlm.nih.gov/32285458/": {
-    "title": "Normal ranges and potential modifiers of T-wave morphology parameters among healthy individuals: A meta-analysis.",
-    "journal": "Pacing Clin Electrophysiol",
+  "https://pubmed.ncbi.nlm.nih.gov/32333683/": {
+    "title": "The Value of Oxygen Desaturation Index for Diagnosing Obstructive Sleep Apnea: A Systematic Review.",
+    "journal": "Laryngoscope",
+    "year": 2021,
+    "pmid": "32333683"
+  },
+  "https://pubmed.ncbi.nlm.nih.gov/32426036/": {
+    "title": "Association between Serum Vitamin C and the Blood Pressure: A Systematic Review and Meta-Analysis of Observational Studies.",
+    "journal": "Cardiovasc Ther",
     "year": 2020,
-    "pmid": "32285458"
+    "pmid": "32426036"
   },
   "https://pubmed.ncbi.nlm.nih.gov/32439504/": {
     "title": "Serum IgG Levels and Risk of COPD Hospitalization: A Pooled Meta-analysis.",
@@ -759,6 +831,18 @@
     "year": 2021,
     "pmid": "33065584"
   },
+  "https://pubmed.ncbi.nlm.nih.gov/33085785/": {
+    "title": "Effect of diuretics on plasma renin activity in primary hypertension: A systematic review and meta-analysis.",
+    "journal": "Br J Clin Pharmacol",
+    "year": 2021,
+    "pmid": "33085785"
+  },
+  "https://pubmed.ncbi.nlm.nih.gov/33260149/": {
+    "title": "Impact of metabolic syndrome on sex hormones and reproductive function: a meta-analysis of 2923 cases and 14062 controls.",
+    "journal": "Aging (Albany NY)",
+    "year": 2020,
+    "pmid": "33260149"
+  },
   "https://pubmed.ncbi.nlm.nih.gov/33362205/": {
     "title": "Maternal lipid profile and risk of pre-eclampsia in African pregnant women: A systematic review and meta-analysis.",
     "journal": "PLoS One",
@@ -770,6 +854,12 @@
     "journal": "Sports Med",
     "year": 2021,
     "pmid": "33368030"
+  },
+  "https://pubmed.ncbi.nlm.nih.gov/33382883/": {
+    "title": "Which blood cutoff value should be used for vitamin A deficiency in children aged 3-10 years? A systematic review.",
+    "journal": "Nutr Rev",
+    "year": 2021,
+    "pmid": "33382883"
   },
   "https://pubmed.ncbi.nlm.nih.gov/33460576/": {
     "title": "Influence of Multiple Sclerosis on Spatiotemporal Gait Parameters: A Systematic Review and Meta-Regression.",
@@ -789,6 +879,12 @@
     "year": 2021,
     "pmid": "33612380"
   },
+  "https://pubmed.ncbi.nlm.nih.gov/33678488/": {
+    "title": "Prognostic value of non-acute high sensitive troponin-T for cardiovascular morbidity and mortality in adults with congenital heart disease: A systematic review.",
+    "journal": "J Cardiol",
+    "year": 2021,
+    "pmid": "33678488"
+  },
   "https://pubmed.ncbi.nlm.nih.gov/33925992/": {
     "title": "Performance of Fatty Liver Index in Identifying Non-Alcoholic Fatty Liver Disease in Population Studies. A Meta-Analysis.",
     "journal": "J Clin Med",
@@ -807,6 +903,12 @@
     "year": 2021,
     "pmid": "34140930"
   },
+  "https://pubmed.ncbi.nlm.nih.gov/34256241/": {
+    "title": "Serum CK-MB, COVID-19 severity and mortality: An updated systematic review and meta-analysis with meta-regression.",
+    "journal": "Adv Med Sci",
+    "year": 2021,
+    "pmid": "34256241"
+  },
   "https://pubmed.ncbi.nlm.nih.gov/34390479/": {
     "title": "Cystatin C, COVID-19 severity and mortality: a systematic review and meta-analysis.",
     "journal": "J Nephrol",
@@ -818,6 +920,12 @@
     "journal": "Urol Oncol",
     "year": 2022,
     "pmid": "34454823"
+  },
+  "https://pubmed.ncbi.nlm.nih.gov/34496645/": {
+    "title": "Effect of bioimpedance-defined overhydration parameters on mortality and cardiovascular events in patients undergoing dialysis: a systematic review and meta-analysis.",
+    "journal": "J Int Med Res",
+    "year": 2021,
+    "pmid": "34496645"
   },
   "https://pubmed.ncbi.nlm.nih.gov/34536053/": {
     "title": "Association between obstructive sleep apnea and male serum testosterone: A systematic review and meta-analysis.",
@@ -831,18 +939,6 @@
     "year": 2022,
     "pmid": "34606061"
   },
-  "https://pubmed.ncbi.nlm.nih.gov/34628255/": {
-    "title": "Cadmium exposure and risk of diabetes and prediabetes: A systematic review and dose-response meta-analysis.",
-    "journal": "Environ Int",
-    "year": 2022,
-    "pmid": "34628255"
-  },
-  "https://pubmed.ncbi.nlm.nih.gov/34631241/": {
-    "title": "Systematic Review and Meta-Analysis of the Y-Balance Test Lower Quarter: Reliability, Discriminant Validity, and Predictive Validity.",
-    "journal": "Int J Sports Phys Ther",
-    "year": 2021,
-    "pmid": "34631241"
-  },
   "https://pubmed.ncbi.nlm.nih.gov/34653708/": {
     "title": "Influence of Platelet Count on Procedure-Related Outcomes After Mechanical Thrombectomy for Large Vessel Occlusion: A Systematic Review and Meta-Analysis.",
     "journal": "World Neurosurg",
@@ -855,29 +951,29 @@
     "year": 2022,
     "pmid": "34748974"
   },
+  "https://pubmed.ncbi.nlm.nih.gov/34753797/": {
+    "title": "An Expanded Genome-Wide Association Study of Fructosamine Levels Identifies RCN3 as a Replicating Locus and Implicates FCGRT as the Effector Transcript.",
+    "journal": "Diabetes",
+    "year": 2022,
+    "pmid": "34753797"
+  },
   "https://pubmed.ncbi.nlm.nih.gov/34808527/": {
     "title": "Serum ferritin as a predictive biomarker in COVID-19. A systematic review, meta-analysis and meta-regression analysis.",
     "journal": "J Crit Care",
     "year": 2022,
     "pmid": "34808527"
   },
-  "https://pubmed.ncbi.nlm.nih.gov/35107557/": {
-    "title": "Cough peak flow to predict extubation outcome: a systematic review and meta-analysis.",
-    "journal": "Rev Bras Ter Intensiva",
-    "year": 2021,
-    "pmid": "35107557"
-  },
-  "https://pubmed.ncbi.nlm.nih.gov/35167676/": {
-    "title": "The association between urinary sodium concentration (UNa) and outcomes of acute heart failure: a systematic review and meta-analysis.",
-    "journal": "Eur Heart J Qual Care Clin Outcomes",
+  "https://pubmed.ncbi.nlm.nih.gov/34968087/": {
+    "title": "Obsessive compulsive disorder and response inhibition: Meta-analysis of the stop-signal task.",
+    "journal": "J Psychopathol Clin Sci",
     "year": 2022,
-    "pmid": "35167676"
+    "pmid": "34968087"
   },
-  "https://pubmed.ncbi.nlm.nih.gov/35511766/": {
-    "title": "Serum cotinine cut-points for secondhand smoke exposure assessment in children under 5 years: A systemic review.",
-    "journal": "PLoS One",
+  "https://pubmed.ncbi.nlm.nih.gov/34980591/": {
+    "title": "Time in range, as measured by continuous glucose monitor, as a predictor of microvascular complications in type 2 diabetes: a systematic review.",
+    "journal": "BMJ Open Diabetes Res Care",
     "year": 2022,
-    "pmid": "35511766"
+    "pmid": "34980591"
   },
   "https://pubmed.ncbi.nlm.nih.gov/35534215/": {
     "title": "Diagnostic accuracy of prostate-specific antigen below 4 ng/mL as a cutoff for diagnosing prostate cancer in a hospital setting: A systematic review and meta-analysis.",
@@ -896,6 +992,12 @@
     "journal": "PLoS Negl Trop Dis",
     "year": 2022,
     "pmid": "35714138"
+  },
+  "https://pubmed.ncbi.nlm.nih.gov/35902824/": {
+    "title": "The value of urinary gonadotropins in the diagnosis of central precocious puberty: a meta-analysis.",
+    "journal": "BMC Pediatr",
+    "year": 2022,
+    "pmid": "35902824"
   },
   "https://pubmed.ncbi.nlm.nih.gov/35971142/": {
     "title": "The accuracy of pulse oximetry in measuring oxygen saturation by levels of skin pigmentation: a systematic review and meta-analysis.",
@@ -921,23 +1023,29 @@
     "year": 2022,
     "pmid": "36181637"
   },
-  "https://pubmed.ncbi.nlm.nih.gov/36263092/": {
-    "title": "Is red blood cell distribution width a prognostic factor for colorectal cancer? A meta-analysis.",
-    "journal": "Front Surg",
+  "https://pubmed.ncbi.nlm.nih.gov/36208588/": {
+    "title": "A systematic review of the validity of non-invasive sleep-measuring devices in mid-to-late life adults: Future utility for Alzheimer's disease research.",
+    "journal": "Sleep Med Rev",
     "year": 2022,
-    "pmid": "36263092"
+    "pmid": "36208588"
   },
-  "https://pubmed.ncbi.nlm.nih.gov/36454918/": {
-    "title": "The predictive value of abnormal P-wave axis for the detection of incident atrial fibrillation: A systematic review with meta-analysis.",
-    "journal": "PLoS One",
+  "https://pubmed.ncbi.nlm.nih.gov/36297095/": {
+    "title": "The Association between Circulating Branched Chain Amino Acids and the Temporal Risk of Developing Type 2 Diabetes Mellitus: A Systematic Review &amp; Meta-Analysis.",
+    "journal": "Nutrients",
     "year": 2022,
-    "pmid": "36454918"
+    "pmid": "36297095"
   },
   "https://pubmed.ncbi.nlm.nih.gov/36482567/": {
     "title": "Association of low-density lipoprotein cholesterol levels with the risk of mortality and cardiovascular events: A meta-analysis of cohort studies with 1,232,694 participants.",
     "journal": "Medicine (Baltimore)",
     "year": 2022,
     "pmid": "36482567"
+  },
+  "https://pubmed.ncbi.nlm.nih.gov/36522243/": {
+    "title": "The benefits of measuring the size and number of lipoprotein particles for cardiovascular risk prediction: A systematic review and meta-analysis.",
+    "journal": "Clin Investig Arterioscler",
+    "year": 2023,
+    "pmid": "36522243"
   },
   "https://pubmed.ncbi.nlm.nih.gov/36549948/": {
     "title": "Meta-analysis of Serum Vitamin B12 Levels and Diabetic Retinopathy in Type 2 Diabetes.",
@@ -951,11 +1059,11 @@
     "year": 2023,
     "pmid": "36566609"
   },
-  "https://pubmed.ncbi.nlm.nih.gov/36626319/": {
-    "title": "The frailty index based on laboratory test data as a tool to investigate the impact of frailty on health outcomes: a systematic review and meta-analysis.",
-    "journal": "Age Ageing",
+  "https://pubmed.ncbi.nlm.nih.gov/36624453/": {
+    "title": "Weight variability and cardiovascular outcomes: a systematic review and meta-analysis.",
+    "journal": "Cardiovasc Diabetol",
     "year": 2023,
-    "pmid": "36626319"
+    "pmid": "36624453"
   },
   "https://pubmed.ncbi.nlm.nih.gov/36737357/": {
     "title": "Non-traditional lipid profiles and the risk of stroke: A systematic review and meta-analysis.",
@@ -1011,12 +1119,6 @@
     "year": 2023,
     "pmid": "37506668"
   },
-  "https://pubmed.ncbi.nlm.nih.gov/37541968/": {
-    "title": "Day and night heart rate variability using 24-h ECG recordings: a systematic review with meta-analysis using a gender lens.",
-    "journal": "Clin Auton Res",
-    "year": 2023,
-    "pmid": "37541968"
-  },
   "https://pubmed.ncbi.nlm.nih.gov/37561948/": {
     "title": "Meta-Analysis of Animal Fluency Performance in Amnestic Mild Cognitive Impairment and Cognitively Unimpaired Older Adults.",
     "journal": "Alzheimer Dis Assoc Disord",
@@ -1029,35 +1131,11 @@
     "year": 2023,
     "pmid": "37583584"
   },
-  "https://pubmed.ncbi.nlm.nih.gov/37659570/": {
-    "title": "Association of urinary arsenic with the oxidative DNA damage marker 8-hydroxy-2 deoxyguanosine: A meta-analysis.",
-    "journal": "Sci Total Environ",
-    "year": 2023,
-    "pmid": "37659570"
-  },
-  "https://pubmed.ncbi.nlm.nih.gov/37673037/": {
-    "title": "Fluoride Exposure in Community Prevention Programmes for Oral Health Using Nail Clippings and Spot Urine Samples: A Systematic Review and Meta-Analysis.",
-    "journal": "Caries Res",
-    "year": 2023,
-    "pmid": "37673037"
-  },
-  "https://pubmed.ncbi.nlm.nih.gov/37755763/": {
-    "title": "Does Lead Have a Connection to Autism? A Systematic Review and Meta-Analysis.",
-    "journal": "Toxics",
-    "year": 2023,
-    "pmid": "37755763"
-  },
   "https://pubmed.ncbi.nlm.nih.gov/37762355/": {
     "title": "A Systematic Review and Meta-Analysis of Free Triiodothyronine (FT3) Levels in Humans Depending on Seasonal Air Temperature Changes: Is the Variation in FT3 Levels Related to Nonshivering Thermogenesis?",
     "journal": "Int J Mol Sci",
     "year": 2023,
     "pmid": "37762355"
-  },
-  "https://pubmed.ncbi.nlm.nih.gov/37828806/": {
-    "title": "Mobile audiometry for hearing threshold assessment: A systematic review and meta-analysis.",
-    "journal": "Clin Otolaryngol",
-    "year": 2024,
-    "pmid": "37828806"
   },
   "https://pubmed.ncbi.nlm.nih.gov/37866417/": {
     "title": "Association of low diastolic blood pressure with cardiovascular outcomes and all-cause mortality: A meta-analysis.",
@@ -1070,6 +1148,12 @@
     "journal": "J Clin Endocrinol Metab",
     "year": 2024,
     "pmid": "37878891"
+  },
+  "https://pubmed.ncbi.nlm.nih.gov/37915007/": {
+    "title": "Association of serum copper (Cu) with cardiovascular mortality and all-cause mortality in a general population: a prospective cohort study.",
+    "journal": "BMC Public Health",
+    "year": 2023,
+    "pmid": "37915007"
   },
   "https://pubmed.ncbi.nlm.nih.gov/38041188/": {
     "title": "The Single Leg Heel Rise Test-A Helpful Tool for Dance Science?: A Systematic Review.",
@@ -1089,17 +1173,23 @@
     "year": 2024,
     "pmid": "38056057"
   },
+  "https://pubmed.ncbi.nlm.nih.gov/38263483/": {
+    "title": "Injury Profile in Youth Female Athletes: A Systematic Review and Meta-Analysis.",
+    "journal": "Sports Med",
+    "year": 2024,
+    "pmid": "38263483"
+  },
   "https://pubmed.ncbi.nlm.nih.gov/38339981/": {
     "title": "A systematic review and meta-analysis on absolute eosinophil counts and the risk of asthma in preschool children with wheezing: An EAACI Task Force Report.",
     "journal": "Pediatr Allergy Immunol",
     "year": 2024,
     "pmid": "38339981"
   },
-  "https://pubmed.ncbi.nlm.nih.gov/38350022/": {
-    "title": "Physiological, perceptual, and biomechanical differences between treadmill and overground walking in healthy adults: A systematic review and meta-analysis.",
-    "journal": "J Sports Sci",
-    "year": 2023,
-    "pmid": "38350022"
+  "https://pubmed.ncbi.nlm.nih.gov/38416447/": {
+    "title": "Validity of Using the Load-Velocity Relationship to Estimate 1 Repetition Maximum in the Back Squat Exercise: A Systematic Review and Meta-Analysis.",
+    "journal": "J Strength Cond Res",
+    "year": 2024,
+    "pmid": "38416447"
   },
   "https://pubmed.ncbi.nlm.nih.gov/38451828/": {
     "title": "Reliability and criterion-related validity of the Cooper test in pre-adolescents and adolescents: A systematic review and meta-analysis.",
@@ -1113,17 +1203,35 @@
     "year": 2024,
     "pmid": "38457562"
   },
+  "https://pubmed.ncbi.nlm.nih.gov/38548479/": {
+    "title": "Adequacy of basal metabolic rate prediction equations in individuals with severe obesity: A systematic review and meta-analysis.",
+    "journal": "Obes Rev",
+    "year": 2024,
+    "pmid": "38548479"
+  },
   "https://pubmed.ncbi.nlm.nih.gov/38563802/": {
     "title": "Analysis of Serum Free Thyroxine Concentrations in Healthy Term Neonates Underlines Need for Local and Laboratory-Specific Reference Interval: A Systematic Review and Meta-Analysis of Individual Participant Data.",
     "journal": "Thyroid",
     "year": 2024,
     "pmid": "38563802"
   },
+  "https://pubmed.ncbi.nlm.nih.gov/38619016/": {
+    "title": "Abbreviated Urine Collection Compared With 24-Hour Urine Collection for Measuring Creatinine Clearance in Adult Critically Ill Patients: A Systematic Review.",
+    "journal": "Ann Pharmacother",
+    "year": 2025,
+    "pmid": "38619016"
+  },
   "https://pubmed.ncbi.nlm.nih.gov/38714912/": {
     "title": "Sleep duration, sleep efficiency, and amyloid β among cognitively healthy later-life adults: a systematic review and meta-analysis.",
     "journal": "BMC Geriatr",
     "year": 2024,
     "pmid": "38714912"
+  },
+  "https://pubmed.ncbi.nlm.nih.gov/38780173/": {
+    "title": "Effects of potassium supplementation on plasma aldosterone: a systematic review and meta-analysis in humans.",
+    "journal": "J Hypertens",
+    "year": 2024,
+    "pmid": "38780173"
   },
   "https://pubmed.ncbi.nlm.nih.gov/38896120/": {
     "title": "Correlation and comparison between different measurement sites of waist circumference and cardiovascular risk in children: a systematic review and meta-analysis.",
@@ -1173,17 +1281,23 @@
     "year": 2025,
     "pmid": "39066659"
   },
-  "https://pubmed.ncbi.nlm.nih.gov/39086060/": {
-    "title": "Reliability, validity, and responsiveness of pinch strength assessment: a systematic review.",
-    "journal": "Disabil Rehabil",
-    "year": 2025,
-    "pmid": "39086060"
-  },
   "https://pubmed.ncbi.nlm.nih.gov/39151513/": {
     "title": "Association between the triglyceride-glucose index and mortality in critically ill patients: A meta-analysis.",
     "journal": "Medicine (Baltimore)",
     "year": 2024,
     "pmid": "39151513"
+  },
+  "https://pubmed.ncbi.nlm.nih.gov/39183633/": {
+    "title": "Factors associated with handgrip strength across the life course: A systematic review.",
+    "journal": "J Cachexia Sarcopenia Muscle",
+    "year": 2024,
+    "pmid": "39183633"
+  },
+  "https://pubmed.ncbi.nlm.nih.gov/39233504/": {
+    "title": "Glycated haemoglobin variability and risk of renal function decline in type 2 diabetes mellitus: An updated systematic review and meta-analysis.",
+    "journal": "Diabetes Obes Metab",
+    "year": 2024,
+    "pmid": "39233504"
   },
   "https://pubmed.ncbi.nlm.nih.gov/39268235/": {
     "title": "The prognostic value of preoperative plasma fibrinogen in Asian patients with urothelial cancer: a systematic review and meta-analysis.",
@@ -1197,6 +1311,12 @@
     "year": 2024,
     "pmid": "39278774"
   },
+  "https://pubmed.ncbi.nlm.nih.gov/39373282/": {
+    "title": "A systematic review and meta-analysis of functional vitamin B12 status among adult vegans.",
+    "journal": "Nutr Bull",
+    "year": 2024,
+    "pmid": "39373282"
+  },
   "https://pubmed.ncbi.nlm.nih.gov/39414723/": {
     "title": "Hop to It! A Systematic Review and Longitudinal Meta-analysis of Hop Performance After ACL Reconstruction.",
     "journal": "Sports Med",
@@ -1208,6 +1328,12 @@
     "journal": "J Laryngol Otol",
     "year": 2025,
     "pmid": "39428746"
+  },
+  "https://pubmed.ncbi.nlm.nih.gov/39574108/": {
+    "title": "Alteration of ceruloplasmin in patients with malaria: a systematic review and meta-analysis of observational studies.",
+    "journal": "Malar J",
+    "year": 2024,
+    "pmid": "39574108"
   },
   "https://pubmed.ncbi.nlm.nih.gov/39575586/": {
     "title": "Sociodemographic, lifestyle, and medical factors associated with calculated free testosterone concentrations in men: individual participant data meta-analyses.",
@@ -1227,12 +1353,6 @@
     "year": 2025,
     "pmid": "39754323"
   },
-  "https://pubmed.ncbi.nlm.nih.gov/39762581/": {
-    "title": "Diagnostic Accuracy of FEF(25-75) for Bronchial Hyperresponsiveness in Patients with Suspected Asthma and/or Allergic Rhinitis: A Systematic Review and Meta-analysis.",
-    "journal": "Lung",
-    "year": 2025,
-    "pmid": "39762581"
-  },
   "https://pubmed.ncbi.nlm.nih.gov/39835844/": {
     "title": "Association Between SHBG Levels and Hypertensive Disorders of Pregnancy: A Systematic Review and Meta-Analysis.",
     "journal": "J Clin Hypertens (Greenwich)",
@@ -1250,6 +1370,12 @@
     "journal": "Sovrem Tekhnologii Med",
     "year": 2024,
     "pmid": "39897072"
+  },
+  "https://pubmed.ncbi.nlm.nih.gov/39905568/": {
+    "title": "Effect of exercise training on cardiac autonomic function in type 2 diabetes mellitus: a systematic review and meta-analysis.",
+    "journal": "Syst Rev",
+    "year": 2025,
+    "pmid": "39905568"
   },
   "https://pubmed.ncbi.nlm.nih.gov/39923745/": {
     "title": "Aspartate Aminotransferase-to-platelet Ratio Index (APRi) as Biomarker for Liver Damage in Biliary Atresia (BA): A Meta-analysis.",
@@ -1275,11 +1401,23 @@
     "year": 2025,
     "pmid": "40148946"
   },
+  "https://pubmed.ncbi.nlm.nih.gov/40193171/": {
+    "title": "The Omega-3 Index in Military Personnel: A Systematic Review.",
+    "journal": "Mil Med",
+    "year": 2025,
+    "pmid": "40193171"
+  },
   "https://pubmed.ncbi.nlm.nih.gov/40229920/": {
     "title": "Diagnostic Accuracy of the Serum-free Androgen Index in Diagnosing Polycystic Ovary Syndrome: An Updated Systematic Review and Meta-analysis.",
     "journal": "Ann Afr Med",
     "year": 2026,
     "pmid": "40229920"
+  },
+  "https://pubmed.ncbi.nlm.nih.gov/40233869/": {
+    "title": "Appraising the causal relevance of maternal red blood cell folate and congenital heart disease in offspring: 2-sample Mendelian randomization.",
+    "journal": "Ann Epidemiol",
+    "year": 2025,
+    "pmid": "40233869"
   },
   "https://pubmed.ncbi.nlm.nih.gov/40259008/": {
     "title": "Neck circumference as a metabolic health marker among women with polycystic ovary syndrome (PCOS): a systematic review and meta-analysis.",
@@ -1293,11 +1431,11 @@
     "year": 2025,
     "pmid": "40266699"
   },
-  "https://pubmed.ncbi.nlm.nih.gov/40288446/": {
-    "title": "Determining the Variability Associated with Visual Acuity and Refractive Error Measurements: A Systematic Review.",
-    "journal": "Ophthalmology",
+  "https://pubmed.ncbi.nlm.nih.gov/40343388/": {
+    "title": "Predictive ability of Mini-Cog for postoperative delirium: A systematic review and meta-analysis.",
+    "journal": "Geriatr Gerontol Int",
     "year": 2025,
-    "pmid": "40288446"
+    "pmid": "40343388"
   },
   "https://pubmed.ncbi.nlm.nih.gov/40409608/": {
     "title": "One-hour vs Two-hour Postprandial Glucose Targets and Fetomaternal Outcomes in Gestational Diabetes Mellitus: A Systematic Review and Meta-Analysis.",
@@ -1305,11 +1443,11 @@
     "year": 2025,
     "pmid": "40409608"
   },
-  "https://pubmed.ncbi.nlm.nih.gov/40417787/": {
-    "title": "Holter Monitor Rhythm Parameters in Healthy Infants, Children, and Adolescents: Defining Reference Limits With Meta-Analysis.",
-    "journal": "J Am Heart Assoc",
+  "https://pubmed.ncbi.nlm.nih.gov/40491119/": {
+    "title": "Correlation of Peripheral Blood CD4/CD8 Ratio with Efficacy and Prognosis in Patients with Non-Small Cell Lung Cancer Receiving PD-1/PD-L1 Inhibitors.",
+    "journal": "J Coll Physicians Surg Pak",
     "year": 2025,
-    "pmid": "40417787"
+    "pmid": "40491119"
   },
   "https://pubmed.ncbi.nlm.nih.gov/40511619/": {
     "title": "What Are the Normal Serum Creatine Kinase Values for Skeletal Muscle? A Worldwide Systematic Review.",
@@ -1322,6 +1460,18 @@
     "journal": "Medicine (Baltimore)",
     "year": 2025,
     "pmid": "40527833"
+  },
+  "https://pubmed.ncbi.nlm.nih.gov/40543000/": {
+    "title": "Association between continuous glucose monitoring metrics and cardiovascular autonomic neuropathy in diabetic patients: a systematic review.",
+    "journal": "Rev Endocr Metab Disord",
+    "year": 2025,
+    "pmid": "40543000"
+  },
+  "https://pubmed.ncbi.nlm.nih.gov/40676666/": {
+    "title": "High-density lipoprotein particles are associated with the risk of mortality from all-causes and cardiovascular diseases (CVDs) in patients with CVD: a systematic review and meta-analysis study.",
+    "journal": "Lipids Health Dis",
+    "year": 2025,
+    "pmid": "40676666"
   },
   "https://pubmed.ncbi.nlm.nih.gov/40679769/": {
     "title": "Reliability of the Short Physical Performance Battery (SPPB): a systematic review with meta-analysis.",
@@ -1340,6 +1490,18 @@
     "journal": "Sultan Qaboos Univ Med J",
     "year": 2025,
     "pmid": "40717922"
+  },
+  "https://pubmed.ncbi.nlm.nih.gov/40734724/": {
+    "title": "The Association Between COPD, Acute Exacerbations of COPD, and Survival in COPD, with Fat-Free Body Mass Index: A Systematic Review and Meta-Analysis.",
+    "journal": "Int J Chron Obstruct Pulmon Dis",
+    "year": 2025,
+    "pmid": "40734724"
+  },
+  "https://pubmed.ncbi.nlm.nih.gov/41025050/": {
+    "title": "Association of circulating branched-chain amino acids with risk of pre-diabetes: a systematic review and meta-analysis.",
+    "journal": "PeerJ",
+    "year": 2025,
+    "pmid": "41025050"
   },
   "https://pubmed.ncbi.nlm.nih.gov/41079192/": {
     "title": "Association between weight-adjusted waist index and cardiovascular disease: a systematic review and meta-analysis.",
@@ -1371,6 +1533,18 @@
     "year": 2025,
     "pmid": "41204181"
   },
+  "https://pubmed.ncbi.nlm.nih.gov/41250018/": {
+    "title": "Dose-response association between circulating selenium and blood pressure: a systematic review and meta-analysis.",
+    "journal": "BMC Public Health",
+    "year": 2025,
+    "pmid": "41250018"
+  },
+  "https://pubmed.ncbi.nlm.nih.gov/41317520/": {
+    "title": "Utility of phase angle from bioelectrical impedance analysis as a disease-related clinical marker in people with dementia: A systematic review and meta-analysis.",
+    "journal": "Clin Nutr",
+    "year": 2025,
+    "pmid": "41317520"
+  },
   "https://pubmed.ncbi.nlm.nih.gov/41325394/": {
     "title": "Dysregulated serum chloride and clinical outcomes in critically ill adults: A systematic review and meta-analysis.",
     "journal": "PLoS One",
@@ -1382,6 +1556,24 @@
     "journal": "Front Nutr",
     "year": 2025,
     "pmid": "41340661"
+  },
+  "https://pubmed.ncbi.nlm.nih.gov/41382012/": {
+    "title": "Relationship of D-dimer with survival and metastasis in gastric cancer patients: a meta-analysis and systematic review.",
+    "journal": "BMC Gastroenterol",
+    "year": 2025,
+    "pmid": "41382012"
+  },
+  "https://pubmed.ncbi.nlm.nih.gov/41572155/": {
+    "title": "Relationship between body water distribution and sarcopenia in older adults: a systematic review.",
+    "journal": "Eur Rev Aging Phys Act",
+    "year": 2026,
+    "pmid": "41572155"
+  },
+  "https://pubmed.ncbi.nlm.nih.gov/41773692/": {
+    "title": "Differences in Continuous Glucose Monitoring Metrics Between Prediabetes and Normoglycemia: A Systematic Review and Meta-Analysis.",
+    "journal": "J Diabetes Sci Technol",
+    "year": 2026,
+    "pmid": "41773692"
   },
   "https://pubmed.ncbi.nlm.nih.gov/41832710/": {
     "title": "Association Between Atherogenic Index of Plasma and Cardiovascular Events or Mortality in the General Population: A Meta-Analysis of Longitudinal Studies.",
@@ -1407,11 +1599,17 @@
     "year": 2026,
     "pmid": "42374245"
   },
-  "https://pubmed.ncbi.nlm.nih.gov/42405272/": {
-    "title": "A Meta-Analysis of Urinary Cotinine Cut-Off Concentrations in Children Under Five Years for Assessing Environmental Tobacco Smoke Exposure.",
-    "journal": "Tob Use Insights",
+  "https://pubmed.ncbi.nlm.nih.gov/42487439/": {
+    "title": "The accuracy of serum lactate in mortality prediction in sepsis patients: A systematic review and meta-analysis.",
+    "journal": "J Investig Med",
     "year": 2026,
-    "pmid": "42405272"
+    "pmid": "42487439"
+  },
+  "https://pubmed.ncbi.nlm.nih.gov/42577554/": {
+    "title": "CD4 Count and Clinical Outcomes of Mpox in People Living With HIV: A Systematic Review and Meta-Analysis.",
+    "journal": "Health Sci Rep",
+    "year": 2026,
+    "pmid": "42577554"
   },
   "https://pubmed.ncbi.nlm.nih.gov/42839230/": {
     "title": "Association between triglyceride-glucose-related indices and cardiovascular disease risk in population with cardio-kidney-metabolic syndrome stages 0-3: a systematic review and meta-analysis.",
@@ -1419,26 +1617,22 @@
     "year": 2026,
     "pmid": "42839230"
   },
-  "https://pubmed.ncbi.nlm.nih.gov/43079839/": {
-    "title": "Evaluation of the Clinical Value of Nucleated Red Blood Cells in the Diagnosis of Perinatal Asphyxia: A Systematic Review and Meta-analysis.",
-    "journal": "Curr Pediatr Rev",
+  "https://pubmed.ncbi.nlm.nih.gov/43108286/": {
+    "title": "Glycemic variability and cardiovascular outcomes in adults with type 2 diabetes mellitus, a systematic review and meta-analysis.",
+    "journal": "Egypt Heart J",
     "year": 2026,
-    "pmid": "43079839"
+    "pmid": "43108286"
   },
-  "https://www.apple.com/healthcare/docs/site/Using_Apple_Watch_to_Estimate_Six_Minute_Walk_Distance.pdf": {
-    "title": "Using Apple Watch to Estimate Six-Minute Walk Distance",
-    "journal": "Apple",
-    "year": 2021
+  "https://pubmed.ncbi.nlm.nih.gov/43121487/": {
+    "title": "Reduced CD4+ T-cell counts in Parkinson's disease: a systematic review and meta-analysis of peripheral lymphocyte subsets.",
+    "journal": "Front Aging Neurosci",
+    "year": 2026,
+    "pmid": "43121487"
   },
   "https://www.clinicalnutritionjournal.com/article/S0261-5614(22)00331-4/fulltext": {
     "title": "Handgrip strength measurement protocols for all-cause and cause-specific mortality outcomes in more than 3 million participants: A systematic review and meta-regression analysis.",
     "journal": "Clin Nutr",
     "year": 2022,
     "pmid": "36215867"
-  },
-  "https://www.rcp.ac.uk/media/n5skyz1t/e-cigarettes-and-harm-reduction_full-report_updated_0.pdf#page=98": {
-    "title": "E-cigarettes and harm reduction. An evidence review. Chapter 5, Figure 5.2.",
-    "journal": "Royal College of Physicians",
-    "year": 2024
   }
 }

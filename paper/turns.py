@@ -16,14 +16,14 @@ def waist_graphs(doc, profile, y):
     for j, (title, color) in enumerate(
         [
             ("Waist term alone", SLATE),
-            ("Sum of all four waist terms", TEAL),
+            ("Sum of all five waist terms", TEAL),
         ]
     ):
         x0 = L + 267 * j
         x = axis([70, 120], x0 + 30, x0 + 245)
-        z = axis([-0.15, 0.45], y + 105, y + 18)
+        z = axis([-0.25, 0.25], y + 105, y + 18)
         doc.text(x0, y, title, SB, 9.3, color)
-        for k in (-0.10, 0, 0.10, 0.20, 0.30, 0.40):
+        for k in (-0.20, -0.10, 0, 0.10, 0.20):
             doc.line(x(70), z(k), x(120), z(k), SLATE if k == 0 else LIGHT, 0.65)
             doc.text(
                 x0 + 24,
@@ -34,16 +34,16 @@ def waist_graphs(doc, profile, y):
                 SLATE,
                 "right",
             )
-        for k in range(70, 121, 10):
-            if k in (70, 80):
-                doc.line(x(k), z(0.45), x(k), z(-0.15), GOLD, 0.6, [2, 3])
-                doc.text(x(k), z(-0.15) + 12, k, SB, 8.5, GOLD, "center")
+        for k in (70, 80, 85, 90, 100, 110, 120):
+            if k in (70, 85):
+                doc.line(x(k), z(0.25), x(k), z(-0.25), GOLD, 0.6, [2, 3])
+                doc.text(x(k), z(-0.25) + 12, k, SB, 8.5, GOLD, "center")
             else:
-                doc.text(x(k), z(-0.15) + 12, k, S, 8, SLATE, "center")
+                doc.text(x(k), z(-0.25) + 12, k, S, 8, SLATE, "center")
         doc.path(
             [(x(k / 4), z(waist_effects(profile, k / 4)[j])) for k in range(280, 481)], color, 2
         )
-        for k in (70, 80):
+        for k in (70, 85):
             doc.dot(x(k), z(waist_effects(profile, k)[j]), 3.3, GOLD)
     return y + 134
 
@@ -66,8 +66,8 @@ def curve_comparison(doc, s):
     y = doc.heading(y + 12, "When one measurement enters several curves")
     y = doc.para(
         y,
-        "In women, waist enters directly, through the waist-to-thigh ratio, through a product "
-        "with triglycerides and through the triglyceride–glucose index multiplied by waist.",
+        "In women, four more terms use the waist reading. These are waist divided by height, "
+        "A Body Shape Index, conicity index and waist divided by the square root of weight.",
     )
     y = doc.para(y + 4, waist)
     y = doc.figure(y + 8, "Changing waist size in the women’s formula")
@@ -87,7 +87,7 @@ def curve_comparison(doc, s):
     rows = []
     for side in SIDES:
         info = s[side]["curves"]
-        for key in [7, 20]:
+        for key in [106, 84]:
             j = info["ids"].index(key)
             turns = info["shapes"][j]["turns"]
             points = ", ".join(f"{pt['kind']} {pt['at']:.2f}" for pt in turns) or "None"
@@ -101,7 +101,7 @@ def curve_comparison(doc, s):
                     f"{count} / {len(info['stability'])}",
                 ]
             )
-    y = doc.table_title(y + 8, "Pressure and waist in each equation")
+    y = doc.table_title(y + 8, "Red cell distribution width and peak flow in each equation")
     y = doc.table(
         y - 5,
         ["Sex", "Reading", "Unit", "Full fit", "Refits with a turn"],
@@ -197,7 +197,7 @@ def shape_controls(doc, s):
         y,
         f"With separate smoothing, the men’s settings recovered {m['j']} strong J curves and "
         f"produced {m['plateau_turns']} false turns. The women’s settings recovered {w['j']} "
-        f"but produced {w['plateau_turns']} false turns. Mean test C was nearly identical.",
+        f"but produced {w['plateau_turns']} false turns. Mean test C differed by 0.002.",
     )
     y = doc.para(y + 5, penalty_check(sim))
     y = doc.para(

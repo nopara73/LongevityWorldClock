@@ -77,7 +77,8 @@ def raw_iii(*, include_young=False):
         WCPSI LMPPCNT LMP MOP GRPDIF MOPDIF EOP BOP RCPSI HGP HTP MVPSI MCPSI MHP RWP
         PLPSI PVPSI DWP FEP TIP PXP FRP FOPSI VBP TCP TGP LCP HDP AAP ABP FBP CRP
         NAPSI SKPSI CLPSI C3PSI SCP PSP UAP SGP BUP TBP CEP TRP ASPSI ATPSI GGPSI LDPSI
-        APPSI TPP AMP GHP G1P I1P C1PSI URP UBP FHPSI LHPSI PBP UDP UIP
+        APPSI TPP AMP GHP G1P G2P G1PTIM1 G1PCODE I1P C1PSI URP UBP FHPSI LHPSI PBP UDP UIP
+        RBPSI VEP VAP VCP SEP
     """,
     )
     exam = fixed(
@@ -85,7 +86,7 @@ def raw_iii(*, include_young=False):
         """
         HSAGEIR HSSEX BMPWT BMPHT BMPHTFLG BMPWTFLG BMPARMC BMPWAIST BMPBUTTO BMPTHICI
         BMPTRI BMPSUB BMPSUP BMPTHI PEP6DR PEP6G1 PEP6H1 PEP6I1 PEP6G3 PEP6H3 PEP6I3
-        PEP12A1 SPPPEAK SPPFEV1 SPPFEV6 SPPFVC SPPRELIA SPPMMEF CNPMENRT
+        PEP12A1 PEP12B1 SPPPEAK SPPFEV1 SPPFEV6 SPPFVC SPPRELIA SPPMMEF CNPMENRT
         CNPCORR1 CNPCORR2 CNPCORR3 CNPCORR4
     """,
     )
@@ -106,7 +107,10 @@ def raw_iii(*, include_young=False):
         ):
             raise ValueError("Inconsistent NHANES III participant linkage")
         lab = lab.join(other.drop(columns=cols), validate="1:1")
-    return lab
+    igf = xpt("ssigf")[["IGP_I"]]
+    if not igf.index.isin(lab.index).all():
+        raise ValueError("IGF subsample outside the NHANES III laboratory file")
+    return lab.join(igf, validate="1:1")
 
 
 @lru_cache(maxsize=2)
@@ -148,6 +152,7 @@ EXPOSURE_PANELS = {
     "UCOT",
 }
 EXPOSURE_FIELDS = {
+    "LBXBSE",
     "LBXBPB",
     "LBXBCD",
     "LBXTHG",
@@ -159,6 +164,25 @@ EXPOSURE_FIELDS = {
     "URXUAS",
     "URXUHG",
     "URXCOTT",
+}
+
+
+# Only read the added fields from these releases. In particular OGTT and
+# FASTQX repeat fasting fields, and BIX also supplies a second body mass index.
+STUDY_FIELDS = {
+    "BIX": "BIAEXSTS BIDFIT BIXS050K BIXC050K BIDTBW BIDECF BIDICF",
+    "CUSEZN": "WTSA2YR LBXSCU LBXSSE LBXSZN",
+    "L06VIT": "LBXVIA LBXVIE LBXVIC",
+    "L39EPP": "LBXSEL",
+    "L45VIT": "LBXATC LBXVIA",
+    "MMA": "LBXMMASI",
+    "OGTT": "WTSOG2YR LBXGLT GTDDR2MN GTXDRANK",
+    "SSAMH": "SSINHBIN",
+    "SSTROP": "WTSSCB2Y WTSSCB4Y SSTNT SSTNTLC",
+    "UCOSMO": "URXOAV",
+    "VIC": "LBXVIC",
+    "VITAEC": "LBXVIA LBXVIE",
+    "VIT_B6": "LBXPLP",
 }
 
 
@@ -184,12 +208,12 @@ def continuous(wave):
         ]
     ]
     seen = set(tables[0].columns)
-    # The surplus cardiac file spans three surveys, even though it ends in '_A'.
+    # Both surplus cardiac files span three cycles despite their A suffix.
     for name in MANIFEST:
-        if not name.endswith(".xpt") or name.startswith("DEMO"):
+        if not name.endswith(".xpt") or name.startswith("DEMO") or name == "ssigf.xpt":
             continue
         stem = Path(name).stem
-        extended = stem == "SSCARD_A"
+        extended = stem in {"SSCARD_A", "SSTROP_A"}
         if not (wave in "ABC" if extended else suffix(stem) == wave):
             continue
         t = xpt(stem)
@@ -200,6 +224,8 @@ def continuous(wave):
         keep = []
         rename = {}
         for col in t:
+            if base in STUDY_FIELDS and col not in STUDY_FIELDS[base].split():
+                continue
             if (
                 base.upper() in EXPOSURE_PANELS
                 and col not in EXPOSURE_FIELDS

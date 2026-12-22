@@ -41,6 +41,15 @@ function evaluateTerm(t, readings, limits) {
   let v;
   switch (t.op) {
     case "identity": v = x; break;
+    case "troponin": v = Math.max(6, Math.floor(x + 0.5)); break;
+    case "absi": {
+      const metres = z3 / 100;
+      const bmi = y / (metres * metres);
+      v = (x / 100) / (bmi ** (2 / 3) * Math.sqrt(metres));
+      break;
+    }
+    case "conicity": v = (x / 100) / (0.109 * Math.sqrt(100 * y / z3)); break;
+    case "wwi": v = x / Math.sqrt(y); break;
     case "ratio": v = x / y; break;
     case "acr": v = 100 * x / y; break;
     case "arm": v = x - Math.PI * y / 10; break;

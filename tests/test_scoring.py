@@ -14,8 +14,8 @@ from lwc.inputs import bill, compute, ingredients
 from lwc.score import biological_age, contribution, evaluate, formula, parse_values, score
 
 CASES = [
-    ("men", "primary", 0.1734581384089918),
-    ("women", "primary", -0.108429220561155),
+    ("men", "primary", 0.2811276674521561),
+    ("women", "primary", -0.15860970245142525),
     ("men", "common", 0.516686765072389),
     ("women", "common", -0.158328795036273),
 ]
@@ -78,36 +78,43 @@ def test_invalid_input():
     with pytest.raises(ValueError):
         score("men", {**read_json(example("men", "primary")), "attachment": -1})
     with pytest.raises(ValueError):
-        score("women", {**read_json(example("women", "primary")), "thigh": 0})
+        score("women", {**read_json(example("women", "primary")), "height": 0})
     with pytest.raises(ValueError):
         score("men", {**read_json(example("men", "primary")), "a1c": 101})
     with pytest.raises(ValueError):
-        score("women", {**read_json(example("women", "primary")), "thigh": 1e-310})
+        score("women", {**read_json(example("women", "primary")), "height": 1e-310})
 
 
 def test_waist_and_ratio_extrapolate_independently():
     f = formula("women")
     values = read_json(example("women", "primary"))
     # The earlier edition flagged 50 cm on its own. It is now in training support.
-    original = evaluate(f, {**values, "waist": 50, "thigh": 90})
-    assert [x["metric"] for x in original["extrapolated"]] == [7048, 7084]
-    assert original["score"] == pytest.approx(-0.0911899856018792, abs=1e-12)
-    both = {**values, "waist": 35, "thigh": 90}
+    original = evaluate(f, {**values, "waist": 50})
+    assert not original["extrapolated"]
+    assert original["score"] == pytest.approx(-0.064494851, abs=1e-10)
+    both = {**values, "waist": 35}
     result = evaluate(f, both)
-    assert [x["metric"] for x in result["extrapolated"]] == [20, 7048, 7084]
-    assert [x["value"] for x in result["extrapolated"]] == [35, 35 / 90, 35 * math.log(98 * 91 / 2)]
-    assert result["score"] == pytest.approx(-0.08904679087379735, abs=1e-12)
-    with pytest.warns(UserWarning, match="20, 7048"):
-        assert biological_age("women", both) == pytest.approx(22.94921853430541, abs=1e-10)
-    ratio = evaluate(f, {**values, "waist": 78, "thigh": 90})
-    assert [x["metric"] for x in ratio["extrapolated"]] == [7048]
-    assert ratio["extrapolated"][0]["value"] == 78 / 90
-    waist = evaluate(f, {**values, "waist": 35, "thigh": 22})
-    assert [x["metric"] for x in waist["extrapolated"]] == [20, 7084]
-    term = next(t for t in f["terms"] if t["metric"] == 7048)
-    assert waist["contributions"][7048] == contribution(term, 35 / 22)
-    # The score uses the original numerator. A cap at 39 would change the ratio.
-    assert waist["contributions"][7048] != contribution(term, 39 / 22)
+    terms = {t["metric"]: t for t in f["terms"]}
+    assert [x["metric"] for x in result["extrapolated"]] == [20, 31, 6638, 6639, 7052]
+    assert [x["value"] for x in result["extrapolated"]] == pytest.approx(
+        [
+            35,
+            35 / 163,
+            0.35 / ((62 / 1.63**2) ** (2 / 3) * math.sqrt(1.63)),
+            0.35 / (0.109 * math.sqrt(62 / 1.63)),
+            35 / math.sqrt(62),
+        ]
+    )
+    assert result["score"] == pytest.approx(-0.05465690816000137, abs=1e-12)
+    with pytest.warns(UserWarning, match="Extrapolated"):
+        assert biological_age("women", both) == pytest.approx(25.9539738075, abs=1e-10)
+    ratios = evaluate(f, {**values, "waist": 49, "height": 194, "mass": 103})
+    assert [x["metric"] for x in ratios["extrapolated"]] == [31, 7052]
+    waist = evaluate(f, {**values, "waist": 38, "height": 120, "mass": 40})
+    assert [x["metric"] for x in waist["extrapolated"]] == [20]
+    assert waist["contributions"][31] == contribution(terms[31], 38 / 120)
+    # The ratio must use the raw waist, even outside the support of the waist term.
+    assert waist["contributions"][31] != contribution(terms[31], 39 / 120)
 
 
 @pytest.mark.parametrize("sex,family,_", CASES)

@@ -12,7 +12,13 @@ from .study import LABELS, SIDES
 
 DIR = Path(__file__).resolve().parent
 OPERATIONS = {
+    31: "ratio",
     83: "ratio",
+    570: "troponin",
+    2489: "ratio",
+    6638: "absi",
+    6639: "conicity",
+    7052: "wwi",
     118: "acr",
     6626: "tyg",
     6628: "arm",
@@ -21,9 +27,9 @@ OPERATIONS = {
     7084: "tyg_waist",
 }
 GROUPS = {
-    "Examination": "sbp waist thigh arm triceps",
+    "Examination": "height mass waist sbp thigh arm triceps",
     "Spirometry": "fev1 fvc pef fef",
-    "Blood": "fpg tg glucose a1c rdw albumin cystatin crp esr cadmium lead",
+    "Blood": "fpg tg glucose a1c rdw albumin cystatin crp esr tnt apob apoa1",
     "Spot urine": "urine_albumin urine_creatinine",
 }
 
@@ -31,25 +37,28 @@ GROUPS = {
 # Render help from the actual inputs, never from assumptions about a sex-specific panel.
 TIPS = {
     "sbp": "Use the average of two or more seated systolic readings from one visit.",
-    "fev1": "Use the volume exhaled in the first second, in litres, before bronchodilator.",
+    "fev1": "Best one-second volume before bronchodilator. Enter the volume, not a percentage of the predicted value.",
     "crp": "Choose the unit on your CRP report. The calculator converts mg/dL to mg/L.",
     "esr": "Use the one-hour sedimentation rate in mm/h. The clock uses historical measurements. Modern assays may differ.",
-    "glucose": "Use the serum glucose result from a chemistry panel. No fasting requirement.",
+    "glucose": "Serum glucose from a chemistry panel. Fasting is optional.",
     "waist": "Measure level with the top of the right hip bone after a normal breath out.",
     "thigh": "Measure the right thigh halfway from the groin crease to just above the kneecap, with most weight on the left leg.",
-    "pef": "Use the baseline peak flow before bronchodilator. Check L/min versus L/s.",
+    "pef": "Best flow before bronchodilator. Check whether your report uses L/min or L/s.",
     "fef": "FEF₂₅–₇₅ is the average flow over the middle half of the exhalation.",
     "fpg": "Use fasting plasma glucose from the same draw as triglycerides.",
     "tg": "Use fasting triglycerides from the same draw as glucose.",
     "arm": "Measure around the middle of the relaxed right upper arm, halfway between shoulder and elbow.",
     "triceps": "Use skinfold calipers on a vertical fold at the back of the same arm, level with the tape measurement. Enter millimetres.",
     "a1c": "Use HbA1c in percent.",
-    "cadmium": "Use whole blood, not urine. A result below the lab’s detection limit is not an exact concentration.",
-    "lead": "Use the whole-blood result in µg/dL.",
+    "height": "Stand straight without shoes.",
+    "mass": "Weigh yourself in light clothing on a firm surface.",
+    "tnt": "Use high-sensitivity cardiac troponin T in ng/L. Readings below 6 share the same value.",
+    "apob": "Use apolipoprotein B in mg/dL.",
+    "apoa1": "Use apolipoprotein A-I in mg/dL.",
     "rdw": "Use RDW-CV in percent. RDW-SD in fL measures something different.",
-    "albumin": "Use serum albumin here.",
-    "urine_albumin": "Enter both concentrations from the same spot urine sample.",
-    "urine_creatinine": "The calculator works out the albumin-to-creatinine ratio.",
+    "albumin": "Enter the concentration from your blood chemistry panel.",
+    "urine_albumin": "Enter the concentration. A ratio in mg/g won’t work here.",
+    "urine_creatinine": "Use the same urine sample as for albumin. The calculator computes the ratio.",
 }
 
 
@@ -70,7 +79,7 @@ def payload(study):
                     "name": name,
                     "unit": unit,
                     "fields": ingredients(k),
-                    "op": "identity" if k in DIRECT else OPERATIONS[k],
+                    "op": OPERATIONS[k] if k in OPERATIONS or k not in DIRECT else "identity",
                     **({"offset": 65 if side == "men" else 58} if k == 7079 else {}),
                     "tail_counts": {edge: checks[edge]["pairs"] for edge in ("low", "high")},
                     "contributors": {
@@ -117,7 +126,8 @@ def supplies(models):
         "blood": ("Blood tests", GROUPS["Blood"]),
         "urine": ("Urine tests", GROUPS["Spot urine"]),
         "pressure": ("Blood pressure", "sbp"),
-        "tape": ("Tape measure", "waist thigh arm"),
+        "tape": ("Tape measure", "height waist thigh arm"),
+        "scale": ("Body scale", "mass"),
         "calipers": ("Skinfold calipers", "triceps"),
     }
     owners = {"both": [], "men": [], "women": []}

@@ -448,10 +448,9 @@ def budget(doc, s):
     )
     y = doc.para(
         y,
-        "Both use systolic pressure, waist, thigh, two lung readings, red cell distribution width, "
-        "albumin, C-reactive protein and two urine tests. Men also need arm circumference, triceps "
-        "skinfold and HbA1c. Women also need fasting glucose and triglycerides, blood cadmium "
-        "and sedimentation rate.",
+        "Both equations require one-second expiratory volume, peak flow, red cell distribution width, "
+        "serum albumin and the two urine concentrations. The women’s equation also uses systolic "
+        "pressure, waist, height, weight, C-reactive protein, serum glucose and sedimentation rate.",
     )
     y = doc.note(
         y + 5,
@@ -554,7 +553,7 @@ def direct(doc, s):
     )
     y = doc.note(
         y + 13,
-        "The women’s 90% panel still requires blood cadmium and spirometry. No woman in the "
+        "The women’s 90% panel still requires sedimentation rate and spirometry. No woman in the "
         "internal test had all its inputs. The common tests form a separate model with different inputs.",
     )
     n = len(s.participation["women"]["direct"]["fields"])
@@ -566,9 +565,8 @@ def direct(doc, s):
     delta = v["deltas"]["reconstructed-observed_sum"]
     y = doc.para(
         y,
-        f"For {v['n']:,} women we could sum the fitted terms except sedimentation rate and blood "
-        f"cadmium. This gave C = {interval(v['estimates']['observed_sum'])}. Adding estimates "
-        f"for both changed C by {interval(delta, 'diff', 4)} on the same {v['pairs']:,} pairs. "
+        f"For {v['n']:,} women we could sum every term except sedimentation rate. This gave C = {interval(v['estimates']['observed_sum'])}. Adding an "
+        f"estimate of that term changed C by {interval(delta, 'diff', 4)} on the same {v['pairs']:,} pairs. "
         "This tests information borrowed from other readings.",
     )
     m = s["men"]["audit"]["masked"][-1]["result"]
@@ -642,8 +640,7 @@ def results(doc, s):
     )
     doc.para(
         y + 6,
-        "In women the curves outperformed straight lines on raw readings. Both comparisons "
-        "with straight lines on transformed readings had intervals that included zero.",
+        "All four comparisons with straight lines had confidence intervals that included zero.",
     )
 
 
@@ -702,7 +699,7 @@ def sensitivity(doc, s):
         y,
         f"In men, removing survey weights reduced C from {s['men']['audit']['all']['estimates']['small']['c']:.3f} "
         f"to {s['men']['audit']['unweighted']['estimates']['small']['c']:.3f}. The later-period "
-        "scores were higher but had only 162 male and 81 female deaths, a median of three years "
+        f"scores were higher but had only {s['men']['later']['all']['deaths']} male and {s['women']['later']['all']['deaths']} female deaths, a median of three years "
         "observed and no complete primary panels. They cannot establish improvement over time. The "
         "two- and five-year analyses condition on continued observation past the stated landmark.",
     )
@@ -768,7 +765,7 @@ def supplementary(doc, s):
         fs=8.45,
         hs=8,
         rh=19.5,
-        emphasis=[i for i, row in enumerate(rows) if row[1] == "Blood mercury"],
+        emphasis=[i for i, row in enumerate(rows) if row[1] == "Prostate-specific antigen"],
     )
     y = doc.note(
         y + 14,
@@ -778,13 +775,13 @@ def supplementary(doc, s):
     grip = recs[2, 7074]
     delta = grip["gain"]
     gains = sum(v["gain"]["q"] <= 0.05 and v["gain"]["diff"] > 0 for v in shapes)
-    mercury = recs[1, 2145]["gain"]
+    antigen = recs[1, 506]["gain"]
     y = doc.para(
         y + 10,
         f"Across {len(shapes)} comparisons, {gains or 'none'} of the curves clearly improved on the "
-        "original ranking after adjustment. In men, reversing the mercury ranking alone gave "
-        f"C = {fixed(1 - recs[1, 2145]['directional']['c'])}. The fitted curve beat chance, "
-        f"but its improvement over the original direction had adjusted P = {mercury['q']:.3f}. "
+        "original ranking after adjustment. In men, reversing the prostate antigen ranking gave "
+        f"C = {fixed(1 - recs[1, 506]['directional']['c'])}. The fitted curve beat chance, "
+        f"but its improvement over the original direction had adjusted P = {antigen['q']:.3f}. "
         f"For combined grip in women the change was {signed(delta['diff'])} "
         f"(95% CI {signed(delta['lo'])} to {signed(delta['hi'])}).",
     )
@@ -856,11 +853,11 @@ def atlas(doc, s, side, start=0, stop=None):
         "survival, with higher totals predicting earlier death. Vertical scales differ.",
     )
     terms = form["terms"][start:stop]
-    cols = 3 if male else 2
+    cols = 2
     rows = (len(terms) + cols - 1) // cols
     gap = 19
     w = (B - gap * (cols - 1)) / cols
-    h = 114
+    h = 146 if male or start else 114
     freq = {r["metric"]: r["n"] for r in d["path"]["stability"]}
     for j, t in enumerate(terms):
         curve_tile(
@@ -880,9 +877,9 @@ def atlas(doc, s, side, start=0, stop=None):
         "Both lung readings come from spirometry. The urine ratio requires two measurements."
         if male
         else (
-            "Waist also contributes to the three derived terms on the next page."
+            "Waist contributes to two terms here and another three on the next page."
             if not start
-            else "Waist enters four terms. TyG is the triglyceride–glucose index."
+            else "The last three curves use the same waist reading together with weight, height or both."
         ),
     )
     y = doc.note(
@@ -951,17 +948,17 @@ def discussion(doc, s):
     delta = [s.revision[side]["audit"]["all"]["deltas"]["current-prior"] for side in SIDES]
     y = doc.para(
         y + 5,
-        f"Compared with {s.revision['prior']} on the same pairs, the larger panels changed C by "
+        f"Compared with {s.revision['prior']} on the same pairs, the revised panels changed C by "
         f"{interval(delta[0], 'diff', 4)} in men and {interval(delta[1], 'diff', 4)} in women "
-        "(95% CI, estimates allowed). Neither change establishes a benefit from the extra tests.",
+        "(95% CI, estimates allowed). Both estimates fell. The intervals include zero.",
     )
     y = doc.heading(y + 12, "What the search could miss")
     y = doc.para(
         y,
         "The inventory included the Cooper run, but only tests available in mortality studies "
         "could reach the equations. That favors routinely collected measurements. Local access "
-        "varies. Blood cadmium requires a separate order. It can reflect smoking. Our age-matched "
-        "analysis leaves smoking and occupation as possible explanations for part of its association.",
+        "varies. Home meters and survey spirometers can also differ in technique and precision. "
+        "Self-testing may give different results from an examination with trained staff.",
     )
     y = doc.para(
         y + 5,
@@ -979,9 +976,9 @@ def discussion(doc, s):
     y = doc.heading(y + 12, "Independent validation")
     y = doc.para(
         y,
-        "A new cohort would need all inputs at the same visit, including spirometry and sedimentation "
-        "rate and blood cadmium in women. Testing the equations unchanged would allow comparison with "
-        "the smaller panels. Repeating the exam would also quantify variation between visits [2,16].",
+        "An independent cohort could measure all the inputs at the same visit, including lung "
+        "function in both sexes and sedimentation rate in women, then test the equations unchanged. "
+        "Repeating the examination would quantify variation between visits [2,16].",
     )
     y = doc.kicker(y + 10, "Transparency")
     y = doc.note(
@@ -1173,11 +1170,11 @@ def parameters(doc, s, side):
         y + 1,
         ["Term", "Reading", "Use", "Center", "Scale", "Knot locations on z"],
         rows,
-        [36, 119, 34, 64, 61, 206],
+        [36, 108, 34, 67, 67, 208],
         right=[3, 4, 5],
         fs=8.4,
         hs=8.1,
-        rh=16.7 if male else 11.95,
+        rh=22 if male else 13.25,
     )
     pages = (
         f"p. {doc.sections[side]}"
@@ -1207,7 +1204,7 @@ def parameters(doc, s, side):
         [47, 69, 69, 69, 69, 69, 64, 64],
         fs=8.5,
         hs=8,
-        rh=16.7 if male else 11.95,
+        rh=22 if male else 13.25,
     )
     y = doc.para(
         y + 18,
@@ -1222,14 +1219,14 @@ def parameters(doc, s, side):
     y = doc.para(
         y,
         "Multiply urine albumin (mg/L) by 100 and divide by urine creatinine (mg/dL) to obtain mg/g. "
-        "Divide waist by mid-thigh circumference, both in cm. "
         + (
-            "For arm muscle circumference in cm, subtract π times the triceps skinfold in mm divided by 10 "
-            "from the arm circumference in cm. The example gives 32 − π × 13 / 10 = 27.92 cm."
+            "For example, 9 mg/L of albumin and 120 mg/dL of creatinine give 7.5 mg/g. "
+            "Serum albumin enters as a separate blood test."
             if male
-            else "TyG = ln(fasting triglycerides × fasting glucose / 2), both in mg/dL. Use waist in cm "
-            "for TyG × waist. Lipid accumulation = (waist − 58) × 0.01129 × triglycerides. "
-            "Replace the difference with 1 only if it is zero or negative."
+            else "Use waist W and height H in metres and weight M in kg. BMI = M / H². "
+            "In table order, the four derived waist terms are W / H, "
+            "W / (BMI^(2/3) × √H), W / (0.109 × √(M / H)) and 100 W / √M. "
+            "The waist term itself takes centimetres."
         ),
         font=S,
         size=9.1,

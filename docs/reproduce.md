@@ -38,7 +38,7 @@ The runner sets each numerical thread pool to one and executes the following mod
 | Command after `python -m` | Product |
 |---|---|
 | `lwc.files` | SHA-256 and byte count for each source |
-| `lwc.catalogue` | Steps 1–8, from inventory to dedicated reviews |
+| `lwc.catalogue` | Steps 1–8, including the [archived labels](../evidence/grouped.jsonl), [provider quotes](../evidence/quotes.jsonl) and [purchase calculations](../evidence/routes.jsonl) |
 | `lwc.measure` | Participant, measurement and weight tables |
 | `lwc.age` | Development-only weighted median profiles |
 | `lwc.phases` | Recorded visual assessments and age windows |
@@ -88,15 +88,15 @@ The [reference analysis](../results/reference.json) rebuilds the original conver
 * `smoothing_change` contrasts the final per-term fit with the common smoothing fit on the same panel. Each has its own reference in years. The separate [comparison with the older panels](../provenance/access-comparison.json) evaluates pair rankings.
 * `point_reference.readings` holds the revised score fixed and compares one expected score per reference participant with repeated age-informed draws. The paired intervals describe that change alone. The entry at 18 uses the upper boundary of the flat section.
 * `annual` distinguishes the median of the simulated reference profiles in score units from the median of participants’ fixed study scores expressed in years. Only the first sets the slope.
-* `recovery` compares hidden-test results with measured references. We masked [fully observed readings](years.md) in men and left ESR and blood cadmium out of the masking check in women because we lacked complete records. Each method uses the same people and masks.
+* `recovery` compares hidden-test results with measured references. We masked [fully observed readings](years.md) in men and left ESR out of the masking check in women because we lacked complete records. Each method uses the same people and masks.
 * `all_pairs` verifies the score and its conversion in years on every internal and later test pair across all contributing studies. `changed` counts altered pair rankings at calculation precision. `display_changed` repeats the count after rounding years to one decimal place.
 * `checks` contains age-matched pairs within the US reference waves, including 18–19 and 80–89 outside the mortality fitting window. Compare the full-precision ordering to the unitless score within those pairs. The international training population and this reference population differ.
 
 The [numerical checks](../tests/test_reference_correction.py) include a literal expansion of weighted samples, an independent small bootstrap and paired checks. The [curve tests](../tests/test_curvature.py) check the common-smoothing equations and age tables against their frozen fingerprints. See [reference years](years.md) for the interpretation and limits of each comparison.
 
-## Compare the two releases
+## Compare two editions
 
-Run the study from this release and from each earlier release you wish to compare. The [nine-survey comparison](../provenance/access-comparison.json) uses [v2026-12-21.12](https://github.com/nopara73/LongevityWorldClock/tree/v2026-12-21.12). The [exposure revision](../provenance/behavior-comparison.json) uses [v2026-12-22.8](https://github.com/nopara73/LongevityWorldClock/tree/v2026-12-22.8). Use `--exact` for byte-level verification. Keep each directory printed after “Independent reproduction in”. The old lock and fitted coefficients must match the archived release.
+Run the study from this release and from each earlier release you wish to compare. The [nine-survey comparison](../provenance/access-comparison.json) uses [v2026-12-21.12](https://github.com/nopara73/LongevityWorldClock/tree/v2026-12-21.12). The [comparison of Steps 4–6](../provenance/revision-comparison.json) uses [v2026-12-22.11](https://github.com/nopara73/LongevityWorldClock/tree/v2026-12-22.11). Use `--exact` for byte-level verification. Keep each directory printed after “Independent reproduction in”. The old lock and fitted coefficients must match the archived release.
 
 In the current checkout and its study environment, replace the paths below with those run directories. This example uses a POSIX shell. In PowerShell, set the four thread variables to `1` and set `$env:LWC_DATA` to the current run’s `data` subdirectory before running the same Python command.
 
@@ -104,7 +104,7 @@ In the current checkout and its study environment, replace the paths below with 
 export OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1
 export LWC_DATA=/absolute/path/to/current-run/data
 python -m lwc.compare_access /absolute/path/to/nine-survey-run
-python -m lwc.compare_access /absolute/path/to/pre-exposure-run --output output/behavior-comparison.json
+python -m lwc.compare_access /absolute/path/to/v2026-12-22.11-run --output output/revision-comparison.json
 ```
 
 Compare each output file with its published counterpart. The script checks the design, age, outcome and assignment of each historical participant in the current data. It recovers each version's original performance on its own population, then compares scores on the intersection of people using the same pairs. A separate comparison requires every measurement in both equations. No participant records go into the output.

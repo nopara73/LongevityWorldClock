@@ -16,7 +16,7 @@ def protect(keys, hidden):
     repeated = [
         {"fev1", "fev6", "fvc", "pef", "fef"},
         {"hear500", "hear1000", "hear2000", "hear4000"},
-        {"fpg", "glucose"},
+        {"fpg", "glucose", "ogtt"},
     ]
     removed = set(bill(hidden))
     for s in repeated:
@@ -45,7 +45,7 @@ def expanded_score(model, data, hidden, mode="conditional"):
         f = shape.features[j]
         end = start + f.basis.size
         if j in idx:
-            H[:, start:end] = f.basis.integrate(predicted[:, j], sd[:, j])
+            H[:, start:end] = f.expected_basis(predicted[:, j], sd[:, j])
         start = end
     return H @ betas, np.isfinite(z).sum(axis=1)
 

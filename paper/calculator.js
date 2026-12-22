@@ -24,12 +24,12 @@ const fieldNames = {
 // Convert the number as entered once, when preparing values for the scoring kernel.
 // Plasma glucose uses the NHANES GLU_J factor documented in the measurement guide.
 const units = {
+    height: { in: 2.54, m: 100 },
+    mass: { lb: 0.45359237 },
     waist: { in: 2.54 },
     arm: { in: 2.54 },
     triceps: { cm: 10 },
     tg: { "mmol/L": 1 / 0.01129 },
-    cadmium: { "ng/mL": 1, "µg/dL": 10 },
-    lead: { "µg/L": 0.1 },
     thigh: { in: 2.54 },
     fev1: { mL: 0.001 },
     fvc: { mL: 0.001 },
@@ -82,18 +82,17 @@ function makeGroup(title, fields) {
         counter = node("span");
     show.type = "button";
     show.setAttribute("aria-expanded", "false");
-    const note = node("p", fields.map((k) => model.tips[k]).join(" "), "help");
-    note.id = "tip-" + fields[0];
-    note.hidden = true;
+    const tips = [];
     show.setAttribute("aria-label", "Measurement tips for " + title.toLowerCase());
-    show.setAttribute("aria-controls", note.id);
+    show.setAttribute("aria-controls", fields.map((k) => "tip-" + k).join(" "));
     show.onclick = () => {
-        note.hidden = !note.hidden;
-        show.setAttribute("aria-expanded", String(!note.hidden));
+        const expand = show.getAttribute("aria-expanded") !== "true";
+        for (const tip of tips) tip.hidden = !expand;
+        show.setAttribute("aria-expanded", String(expand));
     };
     heading.append(show, counter);
     groupCounters.push({ counter, fields });
-    panel.append(heading, note);
+    panel.append(heading);
     for (const k of fields) {
         const row = node("div", null, "row");
         const [long, unit] = model.fields[k],
@@ -154,6 +153,12 @@ function makeGroup(title, fields) {
             row.append(lab, input, display, msg, conv);
             input.setAttribute("aria-describedby", msg.id + " " + conv.id);
         } else row.append(lab, input, display, msg);
+        const note = node("p", model.tips[k], "help");
+        note.id = "tip-" + k;
+        note.hidden = true;
+        tips.push(note);
+        row.append(note);
+        input.setAttribute("aria-describedby", input.getAttribute("aria-describedby") + " " + note.id);
         refs[k] = input;
         panel.append(row);
     }
@@ -401,6 +406,10 @@ function draw() {
             (t.fields.length === 2 ? model.fields[t.fields[1]][0] : "") +
             ". ",
         acr: "Multiply urine albumin (mg/L) by 100 and divide by urine creatinine (mg/dL). ",
+        troponin: "Whole ng/L, with all readings under 6 counted as 6. ",
+        absi: "Divide waist in metres by BMI to the power of ⅔ times the square root of height in metres. ",
+        conicity: "Divide waist in metres by 0.109 times the square root of weight in kg divided by height in metres. ",
+        wwi: "Divide waist in centimetres by the square root of weight in kg. ",
         arm: "Subtract π times the skinfold thickness in centimetres from the upper arm circumference. ",
         tyg: "Take the natural logarithm of fasting triglycerides × fasting glucose ÷ 2, with both readings in mg/dL. ",
         tyg_waist: "Multiply waist in cm by the triglyceride–glucose index. ",

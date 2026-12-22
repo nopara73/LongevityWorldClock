@@ -154,7 +154,7 @@ class SurveySampler:
             known = np.isfinite(raw[:, j])
             out[known] += self.effect(k, raw[known, j])
             grid = mu[~known, j, None] + sigma[~known, j, None] * GRID
-            out[~known] += self.effect(k, grid) @ QUAD
+            out[~known] += self.effect(k, self.features[k].reported(grid)) @ QUAD
         return out
 
     def score_draws(self, z, lost, measured, base):
@@ -164,6 +164,8 @@ class SurveySampler:
             f = self.features[k]
             v = z[:, :, j] * f.scale + f.center
             drawn[k] = np.exp(v) if f.log else v
+            if k == 570:
+                drawn[k] = np.maximum(6, np.floor(drawn[k] + 0.5))
         enforce_ratios(drawn, measured)
         valid = np.ones(z.shape[:2], dtype=bool)
         if FEV1 in drawn and FVC in measured:

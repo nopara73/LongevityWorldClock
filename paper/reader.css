@@ -387,6 +387,10 @@ td {
 td a {
     overflow-wrap: anywhere;
 }
+th,
+.badge {
+    overflow-wrap: normal;
+}
 th {
     font-size: 0.78rem;
     font-weight: 660;
@@ -836,6 +840,10 @@ figcaption,
 }
 .badge {
     margin: 0.14rem;
+}
+.badge.keep,
+.badge.cut {
+    min-width: min-content;
 }
 .scroll table .sub {
     display: block;
