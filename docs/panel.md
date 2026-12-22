@@ -1,15 +1,17 @@
 # Find how few readings keep 95% of the gain over chance
 
-The men’s full panel ranked 64.08% of comparable pairs correctly during development. A coin flip would get 50%. We chose to keep at least 95% of the **improvement over chance**.
+A formula built from every useful test would be expensive to use. We tried smaller sets of readings and measured how much predictive ability we could keep.
 
-**50% + 0.95 × (64.08% − 50%) = 63.37%**
+The men’s full panel ranked 63.93% of comparable pairs correctly during development. A coin flip would get 50%. We chose to keep at least 95% of the **improvement over chance**.
 
-With 12 readings the search reached 63.35%. That fell just short. With 13 it reached 63.82%. Those few hundredths of a percentage point at the boundary are a reason to treat the exact panel size cautiously.
+**50% + 0.95 × (63.93% − 50%) = 63.24%**
+
+With 5 readings the search reached 63.06%. That fell just short. With 6 it reached 63.28%. The selected panel clears the target by only 0.04 percentage points. A different sample could move the cutoff.
 
 | Group | Full C | Chosen C | Inputs for 90% | 95% | 99% |
 |---|---:|---:|---:|---:|---:|
-| [Men](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.11#panel/men) | 0.6408 | 0.6382 | 6 | **13** | 15 |
-| [Women](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.11#panel/women) | 0.6311 | 0.6252 | 12 | **14** | 23 |
+| [Men](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#panel/men) | 0.6393 | 0.6328 | 5 | **6** | 14 |
+| [Women](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#panel/women) | 0.6306 | 0.6243 | 12 | **13** | 23 |
 
 At each size we kept up to ten promising combinations and tried swaps. We refitted the leading combination and scored it on people left out of fitting. Five groups took turns as that check. A larger budget could replace earlier choices.
 
@@ -17,17 +19,16 @@ These are the smallest budgets we **found** that reached each target. An exhaust
 
 [Every budget and selected combination](full-results.md)
 
-Explore the evidence · [Men](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.11#panel/men) · [Women](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.11#panel/women)
+Explore the evidence · [Men](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#panel/men) · [Women](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#panel/women)
 
 ## Finalists left out of the shorter equations
 
-- [Best grip strength](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.11#test/53) (both sexes) — It passed the mortality screen with C = 0.605 in men and 0.564 in women.
-- [Cystatin C](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.11#test/117) (both sexes) — Its individual C-index was 0.593 in men and 0.600 in women.
-- [Waist-to-height ratio](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.11#test/31) (both sexes) — Both shorter equations use waist and thigh measurements. Neither asks for height.
-- [Blood lead](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.11#test/1512) (both sexes) — It predicted mortality in both groups but neither shorter equation uses it.
-- [Blood cadmium](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.11#test/2125/men) (men) — It ranked deaths well on its own (C = 0.621). Only the women’s equation kept it.
-- [Fasting glucose](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.11#test/85/men) (men) — The men’s equation uses HbA1c. The women’s equation uses fasting glucose.
-- [HbA1c](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.11#test/87/women) (women) — It passed individually (C = 0.566). Only the men’s equation kept it.
-- [Apolipoprotein B](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.11#test/98/women) (women) — Women’s readings passed the mortality test (C = 0.553). Men’s readings had already failed the age-trend check.
+- [Best grip strength](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/53) (both sexes) — It passed the mortality screen with C = 0.605 in men and 0.564 in women.
+- [Cystatin C](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/117) (both sexes) — Its individual C-index was 0.593 in men and 0.600 in women.
+- [Waist-to-height ratio](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/31/men) (men) — The women’s equation uses this ratio. The men’s equation requires neither height nor waist.
+- [High-sensitivity cardiac troponin T](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/570) (both sexes) — Its C-index was 0.585 in men and 0.611 in women. Neither short equation needs this test.
+- [Fasting plasma glucose](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/85) (both sexes) — The women’s equation uses serum glucose from the routine chemistry panel, which did not require fasting.
+- [HbA1c](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/87) (both sexes) — It passed individually (C = 0.563 in men and 0.566 in women) but did not make either short equation.
+- [Apolipoprotein B](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/98/women) (women) — Women’s readings passed the mortality test (C = 0.553). Men’s readings had already failed the age-trend check.
 
 [Next → Check for U-shaped curves and plateaus](risk-curves.md)

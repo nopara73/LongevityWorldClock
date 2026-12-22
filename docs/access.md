@@ -1,29 +1,36 @@
 # Eliminate inaccessible measurements
 
-An earlier equation asked for [mean gum attachment loss](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.11#test/1801). A dentist can assess gum health, but a routine appointment rarely produces that average across the specified sites. Most people couldn’t fill in the box.
+A biomarker can be an excellent target on paper and practically useless if you can’t get it measured.
 
-We required a way to obtain the exact reading or all its ingredients at home, in an ordinary gym or with the effort of a routine clinic visit or blood test.
+How accessible is accessible enough? We settled on routine bloodwork as our benchmark for both cost and availability.
 
-| Measurement | What someone can actually get |
+This rules out some otherwise promising measurements, including VO₂max and DEXA body composition scans.
+
+We mean [direct VO₂max testing](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/6692), which requires gas analysis during exercise. We kept the [estimate from a timed run](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/6693) as a separate candidate. Some cities have inexpensive [DEXA scans](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/37), but we couldn’t establish broad access at that price.
+
+The catch is getting **the exact number**. You can book a dental appointment. Getting [mean gum attachment loss](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/1801) requires measurements at specified sites around the teeth, recorded in enough detail to calculate the average. A routine checkup doesn’t guarantee you’ll go home with that chart.
+
+For one visit covering a blood count, a comprehensive metabolic panel and lipids, we found three US cash prices including required fees ($41.50, $79.00, $143.00). We used the middle quote, **$79**, for each candidate. For a formula we priced all its ingredients together.
+
+| Measurement | What the purchase covers |
 |---|---|
-| [Leg press maximum](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.11#test/52) | The load on a gym machine. It qualifies. |
-| [Leg press power per kilogram](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.11#test/7182) | Load alone leaves the speed of the lift unknown. We excluded it. |
-| [Cystatin C](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.11#test/117) | A blood concentration. We explicitly included it although local availability varies. |
-| [Blood cadmium](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.11#test/2125) | An outpatient lab offers a [separate test](https://caladx.com/tests/cadmium-blood) or a [metals panel](https://requestatest.com/heavy-metal-blood-test). We counted the ordinary blood draw. It costs extra and a routine blood count won’t include it. |
-| [Whole-body MRI muscle mass](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.11#test/7190) | A scan plus specialized processing. We excluded it. |
+| [Leg press maximum](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/52) | A $20.00 gym pass gives access to the machine. [Power per kilogram](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/7182) also needs the speed of the lift. |
+| [Air exhaled in one second (FEV₁)](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/81) | A $56.99 meter also measures peak flow. The meter we found for [forced vital capacity](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/82) cost $189.95. |
+| [Cystatin C](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/117) | We found the concentration for $61.98 including the order fee. The age-dependent estimate on the same report remains excluded. |
+| [Laboratory Frailty Index](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/6615) | The tests and cuff for all 17 items totalled $111.49. |
 
-This was the largest cut. The [decision rules and examples](criteria.md#follow-the-number-back-to-the-person) make our judgment calls visible. [Compare editions](screen-history.md).
+[See the price quotes and what each order includes](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#step-6). These are advertised offers. Local availability, travel and delivery can change what someone actually pays. [What the full panels cost](costs.md) · [How the decisions changed](screen-history.md)
 
-Of 6,304 measurements, **[471 passed](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.11#step-6/kept)** and [5,833 fell out](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.11#step-6/lost).
+Of 1,483 measurements, **[543 passed](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#step-6/kept)** and [940 fell out](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#step-6/lost).
 
 ## Notable exclusions
 
-- [Directly measured VO₂max](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.11#test/6692) — The test requires gas analysis during maximal exercise.
-- [Pulse wave velocity](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.11#test/689) — The protocol requires specialized arterial recordings.
-- [Fat-free mass index (FFMI)](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.11#test/36) — The study equation needs the raw electrical resistance at 50 kHz. A scale’s muscle estimate won’t supply it.
-- [Whole-body bone density](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.11#test/37) — The specified measurement requires a DXA scan.
-- [Deep sleep duration](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.11#test/77) — We required recorded brain signals to identify stage N3. A watch provides a different estimate.
-- [White blood cell telomere length](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.11#test/1285) — The protocol needs a specialized DNA assay.
-- [High-sensitivity cardiac troponin T](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.11#test/570) — We classified the assay as a specialist test even though the sample is blood.
+- [Directly measured VO₂max](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/6692) — The test requires gas analysis during maximal exercise.
+- [Pulse wave velocity](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/689) — The protocol requires specialized arterial recordings.
+- [Forced vital capacity](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/82) — The affordable home meter measures the first second of a breath and peak flow. We found no comparably accessible way to measure the whole forced breath.
+- [Whole-body bone density](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/37) — We found an affordable body scan in selected cities. We could not establish routine access to a bone density measurement.
+- [Laboratory Frailty Index](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/6615) — The lab orders for the 17-item version exceeded the cost of the reference visit even before we added the blood pressure cuff.
+- [White blood cell telomere length](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/1285) — The protocol needs a specialized DNA assay.
+- [Sleep Regularity Index](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/75) — A summary of last night’s sleep cannot tell us whether you were asleep at the same minute on successive days. We couldn’t verify an affordable source of those records.
 
 [Next → Require recognition in guidelines or recommendations](recognition.md)

@@ -1,6 +1,6 @@
 # Longevity World Clock (LWC)
 
-Status: Seeking Feedback · [Download Paper (PDF, v2026-12-22.11)](https://github.com/nopara73/LongevityWorldClock/releases/download/v2026-12-22.11/Longevity-World-Clock.pdf) · [Open Calculator](https://nopara73.github.io/LongevityWorldClock/)
+Status: Seeking Feedback · [Download Paper (PDF, v2026-12-22.12)](https://github.com/nopara73/LongevityWorldClock/releases/download/v2026-12-22.12/Longevity-World-Clock.pdf) · [Open Calculator](https://nopara73.github.io/LongevityWorldClock/)
 
 ## Abstract
 
@@ -11,38 +11,33 @@ What are they all trying to measure? Health. And what are biological aging clock
 Whereas most biological aging clocks start with the biomarkers available in a particular dataset, we approach biological age estimation as a biomarker discovery problem. We set out to inventory *all the ways a human being can be measured.* We systematically evaluate their individual and combined predictive value for all-cause mortality.\
 **Our ultimate ambition is to develop a biological aging clock worth optimizing for.**
 
-## [Men · 13 inputs](docs/men.md)
+## [Men · 6 inputs](docs/men.md)
 
 ```math
 \underbrace{\mathrm{LWC}_{\mathrm{men}}}_{\substack{\text{Biological age}\\\text{in years}}}
 = 18 + \int_{18}^{\infty} \widehat{F}_{\mathrm{men},a}\!\left(
 \begin{aligned}
-&f_{1}(\text{Mean systolic blood pressure}) + f_{2}(\text{Waist circumference}) \\
-&{}+ f_{3}(\text{Forced expiratory volume in one second}) \\
-&{}+ f_{4}(\text{Peak expiratory flow}) + f_{5}(\text{Glycated hemoglobin}) \\
-&{}+ f_{6}(\text{Red cell distribution width}) \\
-&{}+ f_{7}(\text{Urine albumin-to-creatinine ratio}) + f_{8}(\text{Serum albumin}) \\
-&{}+ f_{9}(\text{C-reactive protein}) + f_{10}(\text{Mid-arm muscle circumference}) \\
-&{}+ f_{11}(\text{Waist-to-thigh ratio})
+&f_{1}(\text{Forced expiratory volume in one second}) \\
+&{}+ f_{2}(\text{Peak expiratory flow}) + f_{3}(\text{Red cell distribution width}) \\
+&{}+ f_{4}(\text{Urine albumin-to-creatinine ratio}) + f_{5}(\text{Serum albumin})
 \end{aligned}
 \right)\,\mathrm{d}a
 ```
 
-## [Women · 14 inputs](docs/women.md)
+## [Women · 13 inputs](docs/women.md)
 
 ```math
 \underbrace{\mathrm{LWC}_{\mathrm{women}}}_{\substack{\text{Biological age}\\\text{in years}}}
 = 18 + \int_{18}^{\infty} \widehat{F}_{\mathrm{women},a}\!\left(
 \begin{aligned}
 &g_{1}(\text{Mean systolic blood pressure}) + g_{2}(\text{Waist circumference}) \\
-&{}+ g_{3}(\text{Forced expiratory volume in one second}) \\
-&{}+ g_{4}(\text{Peak expiratory flow}) + g_{5}(\text{Fasting plasma glucose}) \\
-&{}+ g_{6}(\text{Fasting triglycerides}) + g_{7}(\text{Red cell distribution width}) \\
-&{}+ g_{8}(\text{Urine albumin-to-creatinine ratio}) + g_{9}(\text{Serum albumin}) \\
-&{}+ g_{10}(\text{Erythrocyte sedimentation rate}) + g_{11}(\text{C-reactive protein}) \\
-&{}+ g_{12}(\text{Blood cadmium}) + g_{13}(\text{Triglyceride-glucose index}) \\
-&{}+ g_{14}(\text{Waist-to-thigh ratio}) + g_{15}(\text{Lipid accumulation product}) \\
-&{}+ g_{16}(\text{Triglyceride-glucose index times waist})
+&{}+ g_{3}(\text{Waist-to-height ratio}) \\
+&{}+ g_{4}(\text{Forced expiratory volume in one second}) \\
+&{}+ g_{5}(\text{Peak expiratory flow}) + g_{6}(\text{Red cell distribution width}) \\
+&{}+ g_{7}(\text{Urine albumin-to-creatinine ratio}) + g_{8}(\text{Serum albumin}) \\
+&{}+ g_{9}(\text{Erythrocyte sedimentation rate}) + g_{10}(\text{Serum glucose}) \\
+&{}+ g_{11}(\text{C-reactive protein}) + g_{12}(\text{A Body Shape Index (ABSI)}) \\
+&{}+ g_{13}(\text{Conicity index}) + g_{14}(\text{Weight-adjusted waist index})
 \end{aligned}
 \right)\,\mathrm{d}a
 ```
@@ -51,15 +46,15 @@ Whereas most biological aging clocks start with the biomarkers available in a pa
 
 ### What qualifies as a biomarker?
 
-1. [Inventory all the ways a human being can be measured](docs/inventory.md)<br>We consider ~1.2 billion possible ways a human being can be described. Of these, we identify 9,691 as relevant.
-2. [Decide what qualifies as a biomarker](docs/filters.md)<br>We eliminate duplicates, remove subjective assessments and replace qualitative concepts with measurable quantities wherever possible. 6,971 biomarkers remain.
+1. [Inventory all the ways a human being can be measured](docs/inventory.md)<br>We consider ~1.2 billion possible ways a human being can be described. Of these, we identify 3,797 as relevant.
+2. [Decide what qualifies as a biomarker](docs/filters.md)<br>We eliminate duplicates, remove subjective assessments and replace qualitative concepts with measurable quantities wherever possible. 2,210 biomarkers remain.
 
 ### What makes a worthwhile target?
 
-3. [Eliminate measurements that require chronological age](docs/age-dependency.md)<br>Most second-generation aging clocks we reviewed use chronological age as an input. If we’re trying to measure how old you are biologically, telling the clock how old you are chronologically gives it part of the answer. We therefore exclude age-dependent biomarkers. [6,873 biomarkers](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.11#step-3/kept) remain.
-4. [Eliminate measurements of behavior](docs/behavior.md)<br>How often you exercise is a measure of behavior. How fit you are is a measure of its outcome. We’re interested in the latter. [6,718 biomarkers](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.11#step-4/kept) remain.
-5. [Eliminate practically immutable measurements](docs/modifiability.md)<br>We want targets we can actually do something about. [6,304 biomarkers](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.11#step-5/kept) remain.
-6. [Eliminate inaccessible measurements](docs/access.md)
+3. [Eliminate measurements that require chronological age](docs/age-dependency.md)<br>Most second-generation aging clocks we reviewed use chronological age as an input. If we’re trying to measure how old you are biologically, telling the clock how old you are chronologically gives it part of the answer. We therefore exclude age-dependent biomarkers. [2,112 biomarkers](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#step-3/kept) remain.
+4. [Eliminate measurements of behavior](docs/behavior.md)<br>How often you exercise is a measure of behavior. How fit you are is a measure of its outcome. We’re interested in the latter. [1,794 biomarkers](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#step-4/kept) remain.
+5. [Eliminate practically immutable measurements](docs/modifiability.md)<br>We want targets we can actually do something about. [1,483 biomarkers](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#step-5/kept) remain.
+6. [Eliminate inaccessible measurements](docs/access.md)<br>We want measurements that are widely available and reasonably affordable. To make this less arbitrary, we use routine bloodwork as our benchmark for both cost and accessibility. [543 biomarkers](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#step-6/kept) remain.
 
 ### What makes a credible target?
 
