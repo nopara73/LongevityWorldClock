@@ -2,19 +2,19 @@
 
 In our example a man has 9 mg/L of albumin and 120 mg/dL of creatinine in the same urine sample. That gives 100 × 9 ÷ 120 = **7.5 mg/g**. We look up the contribution of that ratio. After adding the other five terms his score is **0.224927**.
 
-[Follow all seven readings in the men’s example](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.2#years/men) · [Follow all twelve in the women’s example](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.2#years/women)
+[Follow all seven readings in the men’s example](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.3#years/men) · [Follow all twelve in the women’s example](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.3#years/women)
 
 We could look for an age with exactly that median score. But what if he scores below the median at every age?
 
 Instead, imagine one room for each age from 18 to 79, all with the same number of people of his sex. In each room, count the fraction who score below him. If 40% do, that room adds 0.40 years. Start at 18, add all 62 fractions and then add a projection for ages 80 and up.
 
-**18 + 29.82728 + 0.15783 = 48.0 years** · [See every addition](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.2#distribution/men)
+**18 + 29.82728 + 0.15783 = 48.0 years** · [See every addition](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.3#distribution/men)
 
 A reading of 45 means the fractions add up to 27 years above the floor of 18. Someone can beat the median in every room and still have many people below them. The median age-20 reading is **33.4** years for men and **35.7** for women. This scale would be a poor way to guess someone’s birthday.
 
 - **Who’s in each room?** We chose a single reference population, the US health surveys from 1988 to 2018. Comparing each score against the same mix of survey programs keeps the meaning of a year from changing with the mix of countries at each age.
-- **Missing readings.** A single estimate can squeeze scores toward the middle. We drew 1,024 possible profiles per person using age and available measurements. Every woman in the reference needed an estimate for ESR. We could check the remaining terms together, leaving extra uncertainty about the women’s scale. Your own calculation requires all readings and never asks for age. [Men](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.2#recovery/men) · [Women](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.2#recovery/women)
-- **Beyond 79.** We projected the trend at 55–79 upward without a ceiling. The answer at high scores depends strongly on that assumption. Change it and see how much the result moves. [Men](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.2#projection/men) · [Women](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.2#projection/women)
+- **Missing readings.** A single estimate can squeeze scores toward the middle. We drew 1,024 possible profiles per person using age and available measurements. Every woman in the reference needed an estimate for ESR. We could check the remaining terms together, leaving extra uncertainty about the women’s scale. Your own calculation requires all readings and never asks for age. [Men](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.3#recovery/men) · [Women](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.3#recovery/women)
+- **Beyond 79.** We projected the trend at 55–79 upward without a ceiling. The answer at high scores depends strongly on that assumption. Change it and see how much the result moves. [Men](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.3#projection/men) · [Women](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.3#projection/women)
 
 We checked the conversion on all 128,687 internal and later test pairs. Before display rounding, every pair kept its original ranking. The scale describes a position in these reference groups. It cannot tell you how long you’ll live or what a treatment would change.
 
