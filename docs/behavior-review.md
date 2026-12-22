@@ -1,6 +1,6 @@
 # Fluoride in water and fluoride in urine
 
-In [v2026-12-22.8](https://github.com/nopara73/LongevityWorldClock/tree/v2026-12-22.8) we excluded both [water fluoride](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#test/804) and [urinary fluoride](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#test/1530) as exposures. Only the urine sample measures something in the person. We reopened the [556 exposure decisions](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#step-4/exposure) and followed each human measurement through the remaining filters.
+In [v2026-12-22.8](https://github.com/nopara73/LongevityWorldClock/tree/v2026-12-22.8) we excluded both [water fluoride](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.10#test/804) and [urinary fluoride](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.10#test/1530) as exposures. Only the urine sample measures something in the person. We reopened the [556 exposure decisions](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.10#step-4/exposure) and followed each human measurement through the remaining filters.
 
 | Previous classification | Rechecked | Kept at Step 4 | Excluded at Step 4 |
 |---|---:|---:|---:|
@@ -31,123 +31,123 @@ From Step 9 we count a measurement as lost only once it has failed in both sexes
 
 | Reading | Men | Women |
 |---|---|---|
-| [Arsenic, Total - Urine](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#test/2097) | 10 · Inconsistent or insufficient trend | 10 · Inconsistent or insufficient trend |
-| [Blood cadmium](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#test/2125) | Passed · full panel | Selected |
-| [Blood lead](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#test/1512) | Passed · full panel | Passed · full panel |
-| [Blood mercury](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#test/2145) | 12 · Failed oriented concordance or multiplicity check | 10 · Unresolved reversal |
-| [Cotinine](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#test/1517) | 11 · Uncertain direction | 11 · Uncertain direction |
-| [Cotinine, urine](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#test/2168) | 11 · Uncertain direction | 10 · Unresolved reversal |
-| [Exhaled carbon monoxide](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#test/1529) | 9 · No matched data | 9 · No matched data |
-| [Fluoride, urine](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#test/1530) | 9 · No matched data | 9 · No matched data |
-| [Iodine, urine](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#test/1534) | 10 · Unresolved reversal | 10 · Unresolved reversal |
-| [Lead, urine](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#test/1539) | 11 · Uncertain direction | 11 · Uncertain direction |
-| [Mercury, urine](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#test/2231) | 10 · Unresolved reversal | 10 · Unresolved reversal |
-| [Nicotine, urine](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#test/2291) | 9 · No matched data | 9 · No matched data |
-| [Urinary cadmium](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#test/2475) | 11 · Uncertain direction | 10 · Unresolved reversal |
+| [Arsenic, Total - Urine](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.10#test/2097) | 10 · Inconsistent or insufficient trend | 10 · Inconsistent or insufficient trend |
+| [Blood cadmium](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.10#test/2125) | Passed · full panel | Selected |
+| [Blood lead](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.10#test/1512) | Passed · full panel | Passed · full panel |
+| [Blood mercury](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.10#test/2145) | 12 · Failed oriented concordance or multiplicity check | 10 · Unresolved reversal |
+| [Cotinine](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.10#test/1517) | 11 · Uncertain direction | 11 · Uncertain direction |
+| [Cotinine, urine](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.10#test/2168) | 11 · Uncertain direction | 10 · Unresolved reversal |
+| [Exhaled carbon monoxide](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.10#test/1529) | 9 · No matched data | 9 · No matched data |
+| [Fluoride, urine](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.10#test/1530) | 9 · No matched data | 9 · No matched data |
+| [Iodine, urine](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.10#test/1534) | 10 · Unresolved reversal | 10 · Unresolved reversal |
+| [Lead, urine](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.10#test/1539) | 11 · Uncertain direction | 11 · Uncertain direction |
+| [Mercury, urine](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.10#test/2231) | 10 · Unresolved reversal | 10 · Unresolved reversal |
+| [Nicotine, urine](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.10#test/2291) | 9 · No matched data | 9 · No matched data |
+| [Urinary cadmium](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.10#test/2475) | 11 · Uncertain direction | 10 · Unresolved reversal |
 
-[Serum cotinine](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#test/1517) fell with age. Keeping it would have treated higher nicotine exposure as a favorable youthful trait. [Blood mercury](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#test/2145) illustrates a different problem. In men the mortality association ran in the opposite direction to our prediction.
+[Serum cotinine](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.10#test/1517) fell with age. Keeping it would have treated higher nicotine exposure as a favorable youthful trait. [Blood mercury](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.10#test/2145) illustrates a different problem. In men the mortality association ran in the opposite direction to our prediction.
 
-[Blood lead](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#test/1512) and [blood cadmium](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#test/2125) passed the mortality screen in both sexes. The women’s equation includes cadmium. [Smoking can raise blood cadmium](https://pubmed.ncbi.nlm.nih.gov/24002489/). We matched on age and survey within sex, leaving smoking, occupation and birth cohort as possible explanations for part of the signal.
+[Blood lead](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.10#test/1512) and [blood cadmium](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.10#test/2125) passed the mortality screen in both sexes. The women’s equation includes cadmium. [Smoking can raise blood cadmium](https://pubmed.ncbi.nlm.nih.gov/24002489/). We matched on age and survey within sex, leaving smoking, occupation and birth cohort as possible explanations for part of the signal.
 
 ## What else changed
 
-Outside those 556 decisions we rechecked 73 more entries. We restored 70 internal readings, [the count of filled teeth](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#test/6510) and [a watch estimate of six-minute walking distance](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#test/6547). We merged [a second name for spot urine sodium](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#entry/2362) with [the same concentration](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#test/1436) in Step 2.
+Outside those 556 decisions we rechecked 73 more entries. We restored 70 internal readings, [the count of filled teeth](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.10#test/6510) and [a watch estimate of six-minute walking distance](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.10#test/6547). We merged [a second name for spot urine sodium](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.10#entry/2362) with [the same concentration](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.10#test/1436) in Step 2.
 
-The old list combined different walking protocols. We separated [pace on everyday walks](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#test/7197) from [speed on a timed 20-foot course](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#test/64) and [preferred speed on a treadmill](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#test/7198). The first stops at Step 4. The treadmill protocol lacks a qualifying review. Its [young reference group](https://osf.io/t72cw/) no longer supplies young ages for the overground walk. The latter now stops at Step 9.
+The old list combined different walking protocols. We separated [pace on everyday walks](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.10#test/7197) from [speed on a timed 20-foot course](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.10#test/64) and [preferred speed on a treadmill](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.10#test/7198). The first stops at Step 4. The treadmill protocol lacks a qualifying review. Its [young reference group](https://osf.io/t72cw/) no longer supplies young ages for the overground walk. The latter now stops at Step 9.
 
 We also moved 6 measurements of pace, power or cadence to Step 4. A speed chosen while cycling at a prescribed load, for example, cannot tell us the fastest speed someone can sustain. All changes are shown below.
 
 | Reading | Men | Women |
 |---|---|---|
-| [Bicycle speed](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#test/524) | 4 · Behavior | 4 · Behavior |
-| [Cooper 12-minute run distance](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#test/39) | 9 · No matched data | 9 · No matched data |
-| [Cycling cadence](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#test/44) | 4 · Behavior | 4 · Behavior |
-| [Five-times sit-to-stand completion time (5×STS)](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#test/911) | 12 · Failed oriented concordance or multiplicity check | Passed · full panel |
-| [Free-living walking speed](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#test/7197) | 4 · Behavior | 4 · Behavior |
-| [Rowing stroke rate](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#test/49) | 4 · Behavior | 4 · Behavior |
-| [Running cadence](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#test/40) | 4 · Behavior | 4 · Behavior |
-| [Running power](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#test/43) | 4 · Behavior | 4 · Behavior |
-| [Self-selected treadmill walking speed](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#test/7198) | 8 · Reviews | 8 · Reviews |
-| [Swim lap pace](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#test/46) | 4 · Behavior | 4 · Behavior |
-| [Usual walking speed](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#test/64) | 9 · No young reference | 9 · No young reference |
+| [Bicycle speed](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.10#test/524) | 4 · Behavior | 4 · Behavior |
+| [Cooper 12-minute run distance](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.10#test/39) | 9 · No matched data | 9 · No matched data |
+| [Cycling cadence](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.10#test/44) | 4 · Behavior | 4 · Behavior |
+| [Five-times sit-to-stand completion time (5×STS)](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.10#test/911) | 12 · Failed oriented concordance or multiplicity check | Passed · full panel |
+| [Free-living walking speed](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.10#test/7197) | 4 · Behavior | 4 · Behavior |
+| [Rowing stroke rate](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.10#test/49) | 4 · Behavior | 4 · Behavior |
+| [Running cadence](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.10#test/40) | 4 · Behavior | 4 · Behavior |
+| [Running power](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.10#test/43) | 4 · Behavior | 4 · Behavior |
+| [Self-selected treadmill walking speed](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.10#test/7198) | 8 · Reviews | 8 · Reviews |
+| [Swim lap pace](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.10#test/46) | 4 · Behavior | 4 · Behavior |
+| [Usual walking speed](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.10#test/64) | 9 · No young reference | 9 · No young reference |
 
 <details>
 <summary>All additional readings restored outside the exposure list</summary>
 
 | Reading | Men | Women |
 |---|---|---|
-| [1,3,7-trimethyluric acid](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#test/1464) | 6 · Access | 6 · Access |
-| [1,3,7-Trimethyluric acid, Urine 1st Collection](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#test/1465) | 6 · Access | 6 · Access |
-| [1,3,7-Trimethyluric acid, Urine 2nd Collection](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#test/1466) | 6 · Access | 6 · Access |
-| [1,3,7-trimethylxanthine (caffeine), Urine 1st Collection](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#test/753) | 6 · Access | 6 · Access |
-| [1,3,7-trimethylxanthine (caffeine), Urine 2nd Collection](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#test/754) | 6 · Access | 6 · Access |
-| [1,3,7-trimethylxanthine(caffeine)](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#test/1467) | 6 · Access | 6 · Access |
-| [1,3-dimethyluric acid](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#test/1468) | 6 · Access | 6 · Access |
-| [1,3-Dimethyluric acid, Urine 1st Collection](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#test/1469) | 6 · Access | 6 · Access |
-| [1,3-Dimethyluric acid, Urine 2nd Collection](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#test/1470) | 6 · Access | 6 · Access |
-| [1,3-dimethylxanthine (theophylline)](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#test/1471) | 6 · Access | 6 · Access |
-| [1,3-dimethylxanthine (theophylline), Urine 1st Collection](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#test/755) | 6 · Access | 6 · Access |
-| [1,3-dimethylxanthine (theophylline), Urine 2nd Collection](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#test/756) | 6 · Access | 6 · Access |
-| [1,7-dimethyluric acid](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#test/1473) | 6 · Access | 6 · Access |
-| [1,7-Dimethyluric acid, Urine 1st Collection](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#test/1474) | 6 · Access | 6 · Access |
-| [1,7-Dimethyluric acid, Urine 2nd Collection](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#test/1475) | 6 · Access | 6 · Access |
-| [1,7-dimethylxanthine (paraxanthine), Urine 1st Collection](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#test/757) | 6 · Access | 6 · Access |
-| [1,7-dimethylxanthine (paraxanthine), Urine 2nd Collection](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#test/758) | 6 · Access | 6 · Access |
-| [1,7-dimethylxanthine(paraxanthine)](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#test/1476) | 6 · Access | 6 · Access |
-| [1-methyluric acid](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#test/1477) | 6 · Access | 6 · Access |
-| [1-methyluric acid, Urine 1st Collection](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#test/1478) | 6 · Access | 6 · Access |
-| [1-methyluric acid, Urine 2nd Collection](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#test/1479) | 6 · Access | 6 · Access |
-| [1-methylxanthine](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#test/1480) | 6 · Access | 6 · Access |
-| [1-methylxanthine, Urine 1st Collection](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#test/759) | 6 · Access | 6 · Access |
-| [1-methylxanthine, Urine 2nd Collection](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#test/760) | 6 · Access | 6 · Access |
-| [24-hour urinary sodium excretion](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#test/1488) | 6 · Access | 6 · Access |
-| [3,7-dimethyluric acid](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#test/1491) | 6 · Access | 6 · Access |
-| [3,7-Dimethyluric acid, Urine 1st Collection](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#test/1492) | 6 · Access | 6 · Access |
-| [3,7-Dimethyluric acid, Urine 2nd Collection](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#test/1493) | 6 · Access | 6 · Access |
-| [3,7-dimethylxanthine (theobromine), Urine 1st Collection](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#test/762) | 6 · Access | 6 · Access |
-| [3,7-dimethylxanthine (theobromine), Urine 2nd Collection](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#test/763) | 6 · Access | 6 · Access |
-| [3,7-dimethylxanthine(theobromine)](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#test/1494) | 6 · Access | 6 · Access |
-| [3-methyluric acid](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#test/1496) | 6 · Access | 6 · Access |
-| [3-methyluric acid, Urine 1st Collection](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#test/1497) | 6 · Access | 6 · Access |
-| [3-methyluric acid, Urine 2nd Collection](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#test/1498) | 6 · Access | 6 · Access |
-| [3-methylxanthine](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#test/1499) | 6 · Access | 6 · Access |
-| [3-methylxanthine, Urine 1st Collection](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#test/765) | 6 · Access | 6 · Access |
-| [3-methylxanthine, Urine 2nd Collection](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#test/766) | 6 · Access | 6 · Access |
-| [5-acetylamino-6-amino-3-methyluracil](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#test/1501) | 6 · Access | 6 · Access |
-| [5-acetylamino-6-amino-3-methyluracil (AAMU), Urine 1st collection](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#test/767) | 6 · Access | 6 · Access |
-| [5-acetylamino-6-amino-3-methyluracil (AAMU), Urine 2nd collection](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#test/768) | 6 · Access | 6 · Access |
-| [7-methyluric acid](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#test/1503) | 6 · Access | 6 · Access |
-| [7-methyluric acid, Urine 1st Collection](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#test/1504) | 6 · Access | 6 · Access |
-| [7-methyluric acid, Urine 2nd Collection](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#test/1505) | 6 · Access | 6 · Access |
-| [7-methylxanthine](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#test/1506) | 6 · Access | 6 · Access |
-| [7-methylxanthine, Urine 1st Collection](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#test/769) | 6 · Access | 6 · Access |
-| [7-methylxanthine, Urine 2nd Collection](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#test/770) | 6 · Access | 6 · Access |
-| [Acetaminophen](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#test/771) | 6 · Access | 6 · Access |
-| [Carbamazepine](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#test/787) | 6 · Access | 6 · Access |
-| [Digoxin](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#test/796) | 6 · Access | 6 · Access |
-| [Ethanol](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#test/799) | 6 · Access | 6 · Access |
-| [Filled permanent tooth count (FT)](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#test/6510) | 6 · Access | 6 · Access |
-| [Heparin](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#test/1014) | 6 · Access | 6 · Access |
-| [Heparin, LMW](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#test/1015) | 6 · Access | 6 · Access |
-| [Phenobarbital](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#test/838) | 6 · Access | 6 · Access |
-| [Phenytoin](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#test/839) | 6 · Access | 6 · Access |
-| [Potassium, Urine](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#test/1419) | 8 · Reviews | 8 · Reviews |
-| [Potassium, Urine 1st Collection](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#test/1420) | 6 · Access | 6 · Access |
-| [Potassium, Urine 2nd Collection](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#test/1421) | 6 · Access | 6 · Access |
-| [Potassium, Urine AM Collection](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#test/1422) | 6 · Access | 6 · Access |
-| [Potassium, Urine PM Collection](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#test/1423) | 6 · Access | 6 · Access |
-| [Salicylate](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#test/844) | 6 · Access | 6 · Access |
-| [Sodium, Urine](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#test/1436) | 9 · No matched data | 9 · No matched data |
-| [Sodium, Urine 1st Collection](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#test/1437) | 6 · Access | 6 · Access |
-| [Sodium, Urine 2nd Collection](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#test/1438) | 6 · Access | 6 · Access |
-| [Sodium, Urine AM Collection](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#test/1439) | 6 · Access | 6 · Access |
-| [Sodium, Urine PM Collection](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#test/1440) | 6 · Access | 6 · Access |
-| [TacroFK](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#test/852) | 6 · Access | 6 · Access |
-| [Tobramycin](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#test/855) | 6 · Access | 6 · Access |
-| [Urine Potassium (mmol/L) First morning void](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#test/1457) | 8 · Reviews | 8 · Reviews |
-| [Urine Sodium (mmol/L) First morning void](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#test/1458) | 8 · Reviews | 8 · Reviews |
-| [Vancomycin](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#test/865) | 6 · Access | 6 · Access |
-| [Wearable-estimated six-minute walk distance](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#test/6547) | 8 · Reviews | 8 · Reviews |
+| [1,3,7-trimethyluric acid](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.10#test/1464) | 6 · Access | 6 · Access |
+| [1,3,7-Trimethyluric acid, Urine 1st Collection](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.10#test/1465) | 6 · Access | 6 · Access |
+| [1,3,7-Trimethyluric acid, Urine 2nd Collection](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.10#test/1466) | 6 · Access | 6 · Access |
+| [1,3,7-trimethylxanthine (caffeine), Urine 1st Collection](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.10#test/753) | 6 · Access | 6 · Access |
+| [1,3,7-trimethylxanthine (caffeine), Urine 2nd Collection](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.10#test/754) | 6 · Access | 6 · Access |
+| [1,3,7-trimethylxanthine(caffeine)](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.10#test/1467) | 6 · Access | 6 · Access |
+| [1,3-dimethyluric acid](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.10#test/1468) | 6 · Access | 6 · Access |
+| [1,3-Dimethyluric acid, Urine 1st Collection](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.10#test/1469) | 6 · Access | 6 · Access |
+| [1,3-Dimethyluric acid, Urine 2nd Collection](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.10#test/1470) | 6 · Access | 6 · Access |
+| [1,3-dimethylxanthine (theophylline)](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.10#test/1471) | 6 · Access | 6 · Access |
+| [1,3-dimethylxanthine (theophylline), Urine 1st Collection](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.10#test/755) | 6 · Access | 6 · Access |
+| [1,3-dimethylxanthine (theophylline), Urine 2nd Collection](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.10#test/756) | 6 · Access | 6 · Access |
+| [1,7-dimethyluric acid](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.10#test/1473) | 6 · Access | 6 · Access |
+| [1,7-Dimethyluric acid, Urine 1st Collection](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.10#test/1474) | 6 · Access | 6 · Access |
+| [1,7-Dimethyluric acid, Urine 2nd Collection](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.10#test/1475) | 6 · Access | 6 · Access |
+| [1,7-dimethylxanthine (paraxanthine), Urine 1st Collection](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.10#test/757) | 6 · Access | 6 · Access |
+| [1,7-dimethylxanthine (paraxanthine), Urine 2nd Collection](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.10#test/758) | 6 · Access | 6 · Access |
+| [1,7-dimethylxanthine(paraxanthine)](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.10#test/1476) | 6 · Access | 6 · Access |
+| [1-methyluric acid](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.10#test/1477) | 6 · Access | 6 · Access |
+| [1-methyluric acid, Urine 1st Collection](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.10#test/1478) | 6 · Access | 6 · Access |
+| [1-methyluric acid, Urine 2nd Collection](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.10#test/1479) | 6 · Access | 6 · Access |
+| [1-methylxanthine](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.10#test/1480) | 6 · Access | 6 · Access |
+| [1-methylxanthine, Urine 1st Collection](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.10#test/759) | 6 · Access | 6 · Access |
+| [1-methylxanthine, Urine 2nd Collection](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.10#test/760) | 6 · Access | 6 · Access |
+| [24-hour urinary sodium excretion](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.10#test/1488) | 6 · Access | 6 · Access |
+| [3,7-dimethyluric acid](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.10#test/1491) | 6 · Access | 6 · Access |
+| [3,7-Dimethyluric acid, Urine 1st Collection](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.10#test/1492) | 6 · Access | 6 · Access |
+| [3,7-Dimethyluric acid, Urine 2nd Collection](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.10#test/1493) | 6 · Access | 6 · Access |
+| [3,7-dimethylxanthine (theobromine), Urine 1st Collection](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.10#test/762) | 6 · Access | 6 · Access |
+| [3,7-dimethylxanthine (theobromine), Urine 2nd Collection](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.10#test/763) | 6 · Access | 6 · Access |
+| [3,7-dimethylxanthine(theobromine)](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.10#test/1494) | 6 · Access | 6 · Access |
+| [3-methyluric acid](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.10#test/1496) | 6 · Access | 6 · Access |
+| [3-methyluric acid, Urine 1st Collection](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.10#test/1497) | 6 · Access | 6 · Access |
+| [3-methyluric acid, Urine 2nd Collection](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.10#test/1498) | 6 · Access | 6 · Access |
+| [3-methylxanthine](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.10#test/1499) | 6 · Access | 6 · Access |
+| [3-methylxanthine, Urine 1st Collection](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.10#test/765) | 6 · Access | 6 · Access |
+| [3-methylxanthine, Urine 2nd Collection](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.10#test/766) | 6 · Access | 6 · Access |
+| [5-acetylamino-6-amino-3-methyluracil](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.10#test/1501) | 6 · Access | 6 · Access |
+| [5-acetylamino-6-amino-3-methyluracil (AAMU), Urine 1st collection](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.10#test/767) | 6 · Access | 6 · Access |
+| [5-acetylamino-6-amino-3-methyluracil (AAMU), Urine 2nd collection](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.10#test/768) | 6 · Access | 6 · Access |
+| [7-methyluric acid](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.10#test/1503) | 6 · Access | 6 · Access |
+| [7-methyluric acid, Urine 1st Collection](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.10#test/1504) | 6 · Access | 6 · Access |
+| [7-methyluric acid, Urine 2nd Collection](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.10#test/1505) | 6 · Access | 6 · Access |
+| [7-methylxanthine](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.10#test/1506) | 6 · Access | 6 · Access |
+| [7-methylxanthine, Urine 1st Collection](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.10#test/769) | 6 · Access | 6 · Access |
+| [7-methylxanthine, Urine 2nd Collection](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.10#test/770) | 6 · Access | 6 · Access |
+| [Acetaminophen](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.10#test/771) | 6 · Access | 6 · Access |
+| [Carbamazepine](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.10#test/787) | 6 · Access | 6 · Access |
+| [Digoxin](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.10#test/796) | 6 · Access | 6 · Access |
+| [Ethanol](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.10#test/799) | 6 · Access | 6 · Access |
+| [Filled permanent tooth count (FT)](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.10#test/6510) | 6 · Access | 6 · Access |
+| [Heparin](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.10#test/1014) | 6 · Access | 6 · Access |
+| [Heparin, LMW](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.10#test/1015) | 6 · Access | 6 · Access |
+| [Phenobarbital](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.10#test/838) | 6 · Access | 6 · Access |
+| [Phenytoin](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.10#test/839) | 6 · Access | 6 · Access |
+| [Potassium, Urine](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.10#test/1419) | 8 · Reviews | 8 · Reviews |
+| [Potassium, Urine 1st Collection](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.10#test/1420) | 6 · Access | 6 · Access |
+| [Potassium, Urine 2nd Collection](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.10#test/1421) | 6 · Access | 6 · Access |
+| [Potassium, Urine AM Collection](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.10#test/1422) | 6 · Access | 6 · Access |
+| [Potassium, Urine PM Collection](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.10#test/1423) | 6 · Access | 6 · Access |
+| [Salicylate](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.10#test/844) | 6 · Access | 6 · Access |
+| [Sodium, Urine](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.10#test/1436) | 9 · No matched data | 9 · No matched data |
+| [Sodium, Urine 1st Collection](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.10#test/1437) | 6 · Access | 6 · Access |
+| [Sodium, Urine 2nd Collection](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.10#test/1438) | 6 · Access | 6 · Access |
+| [Sodium, Urine AM Collection](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.10#test/1439) | 6 · Access | 6 · Access |
+| [Sodium, Urine PM Collection](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.10#test/1440) | 6 · Access | 6 · Access |
+| [TacroFK](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.10#test/852) | 6 · Access | 6 · Access |
+| [Tobramycin](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.10#test/855) | 6 · Access | 6 · Access |
+| [Urine Potassium (mmol/L) First morning void](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.10#test/1457) | 8 · Reviews | 8 · Reviews |
+| [Urine Sodium (mmol/L) First morning void](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.10#test/1458) | 8 · Reviews | 8 · Reviews |
+| [Vancomycin](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.10#test/865) | 6 · Access | 6 · Access |
+| [Wearable-estimated six-minute walk distance](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.10#test/6547) | 8 · Reviews | 8 · Reviews |
 
 </details>
 

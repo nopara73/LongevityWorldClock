@@ -4,7 +4,7 @@ A young adult can stand up from a chair five times in a few seconds. What is typ
 
 For the survival comparison, though, we need each person’s own reading and follow-up. We never attach one study’s deaths to another study’s measurements. Two people enter a pair only within the same sample, sex and age in years at examination.
 
-[See enrollment and follow-up](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#surveys) · [Trace the chair test through the study](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#test/911)
+[See enrollment and follow-up](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.10#surveys) · [Trace the chair test through the study](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.10#test/911)
 
 ## From examinations to comparable pairs
 
@@ -46,7 +46,7 @@ The six samples added after v2026-12-21.12 supplied about half the training weig
 
 **Sedimentation rate (ESR).** All 4,154 women with training readings came from NHANES I. Only blood albumin (4,007) and systolic pressure (1,211) overlapped directly among the candidates in that search. The formula uses ESR, but we cannot check its joint behavior with most of the other readings. We removed ESR from the fitted panel and from estimation, then refitted the other terms at fixed settings. On test pairs with measured ESR, keeping it changed concordance by +0.002 (95% interval -0.017 to +0.020). Both scores still rely on estimated inputs.
 
-[Trace all men’s candidates](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#joint/men) · [Trace all women’s candidates](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#joint/women)
+[Trace all men’s candidates](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.10#joint/men) · [Trace all women’s candidates](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.10#joint/women)
 
 ### Which tests were measured alongside ESR?
 
@@ -90,7 +90,7 @@ The intervals include zero. This isolates a change of fit after panel selection.
 
 **Japan illustrates the limit.** Both studies measured HbA1c. That gave us an actual reading for all 315 men in the internal test. HbA1c did not enter the women’s equation. For the 200 women in Hidaka, we estimated every selected term from other information. Neither study could test a complete equation.
 
-We also hid the Costa Rican chair test when estimating missing readings for the three-country fit. That way both fits could use the same information about each person. [Inspect the men’s comparisons](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#robust/men) · [Inspect the women’s comparisons](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#robust/women)
+We also hid the Costa Rican chair test when estimating missing readings for the three-country fit. That way both fits could use the same information about each person. [Inspect the men’s comparisons](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.10#robust/men) · [Inspect the women’s comparisons](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.10#robust/women)
 
 ## Comparison with the earlier equations
 

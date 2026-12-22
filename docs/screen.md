@@ -10,17 +10,17 @@ Count a tie as half and weight the comparisons for the survey design. The fracti
 
 | Requirement | Men | Women | Either | Out for both |
 |---|---:|---:|---:|---:|
-| [Predict the earlier death in the expected direction](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#step-12) | [46](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#step-12/kept?sex=men) | [56](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#step-12/kept?sex=women) | [58](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#step-12/kept) | [9](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#step-12/lost) |
+| [Predict the earlier death in the expected direction](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.10#step-12) | [46](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.10#step-12/kept?sex=men) | [56](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.10#step-12/kept?sex=women) | [58](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.10#step-12/kept) | [9](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.10#step-12/lost) |
 
 We required C above 0.50 in the expected direction. Testing many candidates creates more chances for a lucky result. We used the Benjamini–Hochberg adjustment separately in each sex and required an adjusted p-value of at most 0.05.
 
 | Test | Men | Deaths | C | Women | Deaths | C |
 |---|---:|---:|---:|---:|---:|---:|
-| [Systolic pressure](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#test/7) | 23,845 | 6,096 | 0.546 | 26,453 | 4,900 | 0.543 |
-| [Best grip](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#test/53) | 3,917 | 604 | 0.605 | 4,479 | 537 | 0.564 |
-| [Combined grip](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#test/7074) | 2,552 | 206 | 0.676 | 2,623 | 155 | 0.587 |
-| [Blood lead](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#test/1512) | 17,831 | 4,477 | 0.558 | 19,508 | 3,642 | 0.552 |
-| [Blood cadmium](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#test/2125) | 11,574 | 2,027 | 0.621 | 12,461 | 1,501 | 0.616 |
+| [Systolic pressure](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.10#test/7) | 23,845 | 6,096 | 0.546 | 26,453 | 4,900 | 0.543 |
+| [Best grip](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.10#test/53) | 3,917 | 604 | 0.605 | 4,479 | 537 | 0.564 |
+| [Combined grip](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.10#test/7074) | 2,552 | 206 | 0.676 | 2,623 | 155 | 0.587 |
+| [Blood lead](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.10#test/1512) | 17,831 | 4,477 | 0.558 | 19,508 | 3,642 | 0.552 |
+| [Blood cadmium](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.10#test/2125) | 11,574 | 2,027 | 0.621 | 12,461 | 1,501 | 0.616 |
 
 In women, combined grip had a higher C than systolic pressure. Pressure passed and combined grip fell short. We observed 4,900 deaths for pressure and 155 for combined grip. The pressure estimate was more precise. The adjusted p-values were 0.0001 for pressure and 0.0566 for combined grip.
 
@@ -28,6 +28,6 @@ Best grip passed in women. Costa Rica measured one hand. Those observations cont
 
 Each row uses whoever took that test. A head-to-head comparison requires the same people. Screening in one direction can also miss a U-shaped association. [Check the readings this rule rejected](criteria.md#could-this-screen-miss-a-curved-association).
 
-[Every result for men](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#step-12/all?sex=men) · [Every result for women](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#step-12/all?sex=women) · [All counts and intervals](eligibility.md)
+[Every result for men](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.10#step-12/all?sex=men) · [Every result for women](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.10#step-12/all?sex=women) · [All counts and intervals](eligibility.md)
 
 [Next → Count the readings behind each biomarker](model.md) · [Weights and uncertainty](criteria.md)

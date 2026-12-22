@@ -1,6 +1,6 @@
 # Estimate missing measurements and check the estimates
 
-None of the women with [a blood sedimentation test](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#test/135) in our training data had a lung function reading. But 4,007 of those women had serum albumin measured. Other surveys measured both albumin and lung function. The common measurements let us estimate how the missing tests might vary together.
+None of the women with [a blood sedimentation test](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.10#test/135) in our training data had a lung function reading. But 4,007 of those women had serum albumin measured. Other surveys measured both albumin and lung function. The common measurements let us estimate how the missing tests might vary together.
 
 A correlation measures how closely two readings move together, from −1 for perfectly opposite movement to +1 for perfectly parallel movement. We measured it wherever people supplied both readings. We estimated the missing correlations from shared tests, using only the training group. We used neither age nor survival outcomes to fill gaps when predicting mortality.
 
@@ -17,6 +17,6 @@ For a missing reading we used the person’s other tests to estimate a range of 
 
 **An estimate can predict death better than the measurement it replaces.** We hid systolic pressure in 10,170 men in the internal test. Our estimate correlated only 0.33 with actual pressure. Yet it ranked mortality better on those pairs (C = 0.591 estimated, 0.543 measured). The estimate carried information from other tests. That’s why we show results for complete records separately. The calculator requires every input.
 
-Explore the evidence · [Men](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#gaps/men) · [Women](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#gaps/women)
+Explore the evidence · [Men](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.10#gaps/men) · [Women](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.10#gaps/women)
 
 [Next → Group biomarkers that carry similar information](groups.md)

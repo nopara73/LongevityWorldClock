@@ -8,8 +8,8 @@ With 12 readings the search reached 63.35%. That fell just short. With 13 it rea
 
 | Group | Full C | Chosen C | Inputs for 90% | 95% | 99% |
 |---|---:|---:|---:|---:|---:|
-| [Men](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#panel/men) | 0.6408 | 0.6382 | 6 | **13** | 15 |
-| [Women](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#panel/women) | 0.6311 | 0.6252 | 12 | **14** | 23 |
+| [Men](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.10#panel/men) | 0.6408 | 0.6382 | 6 | **13** | 15 |
+| [Women](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.10#panel/women) | 0.6311 | 0.6252 | 12 | **14** | 23 |
 
 At each size we kept up to ten promising combinations and tried swaps. We refitted the leading combination and scored it on people left out of fitting. Five groups took turns as that check. A larger budget could replace earlier choices.
 
@@ -17,6 +17,6 @@ These are the smallest budgets we **found** that reached each target. An exhaust
 
 [Every budget and selected combination](full-results.md)
 
-Explore the evidence · [Men](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#panel/men) · [Women](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#panel/women)
+Explore the evidence · [Men](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.10#panel/men) · [Women](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.10#panel/women)
 
 [Next → Check for U-shaped curves and plateaus](risk-curves.md)

@@ -17,10 +17,10 @@ The shorter panels kept **98.2% (91.7%–104.9%)** of the full panel’s improve
 
 | Look closer | Men | Women |
 |---|---|---|
-| Full panel and straight lines on the same pairs | [Compare](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#results/men) | [Compare](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#results/women) |
-| All readings measured, including shorter alternatives | [Check](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#direct/men) | [Check](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#direct/women) |
-| Remove early deaths or change assumptions | [Test](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#robust/men) | [Test](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#robust/women) |
-| Compare with the earlier US-only study | [Changes](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#changes/men) | [Changes](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.9#changes/women) |
+| Full panel and straight lines on the same pairs | [Compare](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.10#results/men) | [Compare](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.10#results/women) |
+| All readings measured, including shorter alternatives | [Check](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.10#direct/men) | [Check](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.10#direct/women) |
+| Remove early deaths or change assumptions | [Test](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.10#robust/men) | [Test](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.10#robust/women) |
+| Compare with the earlier US-only study | [Changes](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.10#changes/men) | [Changes](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.10#changes/women) |
 
 For women, curves beat straight lines fitted to raw measurements in the internal test. When we let both models use the same transformations, such as taking the logarithm of a concentration, neither sex showed a clear advantage for the curves.
 
