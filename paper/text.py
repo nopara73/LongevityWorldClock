@@ -101,6 +101,7 @@ def readme(info, study):
             "How often you exercise is a measure of behavior. How fit you are is a measure of its "
             "outcome. We’re interested in the latter."
         ),
+        5: "We want targets we can actually do something about.",
     }
     for number, description in descriptions.items():
         url = reader(info, f"step-{number}/kept")

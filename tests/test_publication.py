@@ -124,7 +124,7 @@ def test_readme_contract(study):
     assert [int(group.split(".", 1)[0]) for group in tail[1::2]] == [1, 3, 7, 9, 13]
     steps = [line for group in tail[1::2] for line in group.splitlines()]
     assert len(steps) == len(set(page for title, page in STEPS)) == 20
-    assert len(tail) == 10 and not any("<br>" in row for row in steps[4:])
+    assert len(tail) == 10 and not any("<br>" in row for row in steps[5:])
     steps[0], description = steps[0].split("<br>")
     assert description == (
         f"We consider ~{study.dna_scale} possible ways a human being can be described. "
@@ -149,6 +149,11 @@ def test_readme_contract(study):
         "How often you exercise is a measure of behavior. How fit you are is a measure of its "
         "outcome. We’re interested in the latter. "
         f"[{study.survivors[3]:,} biomarkers]({metadata.reader(INFO, 'step-4/kept')}) remain."
+    )
+    steps[4], modifiability = steps[4].split("<br>")
+    assert modifiability == (
+        "We want targets we can actually do something about. "
+        f"[{study.survivors[4]:,} biomarkers]({metadata.reader(INFO, 'step-5/kept')}) remain."
     )
     assert [page for title, page in STEPS] == [
         "inventory",
