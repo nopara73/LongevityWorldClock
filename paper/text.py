@@ -109,9 +109,12 @@ def readme(info, study):
         label = f"{side.title()} · {len(form['fields'])} inputs"
         parts.extend([f"## [{label}](docs/{side}.md)", equation(side, form)])
     parts.append("## Steps to reproduce")
-    parts.append(
-        "\n".join(f"{i}. [{title}](docs/{slug}.md)" for i, (title, slug) in enumerate(STEPS, 1))
+    steps = [f"{i}. [{title}](docs/{slug}.md)" for i, (title, slug) in enumerate(STEPS, 1)]
+    steps[0] += (
+        f"<br>We consider ~{study.dna_scale} possible ways a human being can be described. "
+        f"Of these, we identify {study.screen['raw']:,} as relevant."
     )
+    parts.append("\n".join(steps))
     return "\n\n".join(parts) + "\n"
 
 

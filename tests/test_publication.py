@@ -119,6 +119,11 @@ def test_readme_contract(study):
     assert blocks[-2] == "## Steps to reproduce"
     steps = blocks[-1].splitlines()
     assert 1 <= len(steps) <= 8
+    steps[0], description = steps[0].split("<br>")
+    assert description == (
+        f"We consider ~{study.dna_scale} possible ways a human being can be described. "
+        f"Of these, we identify {study.screen['raw']:,} as relevant."
+    )
     for i, step in enumerate(steps, 1):
         m = re.fullmatch(rf"{i}\. \[([^\]]+)\]\((docs/[a-z-]+\.md)\)", step)
         assert m and len(m[1].split()) <= 10 and (ROOT / m[2]).is_file()
