@@ -36,7 +36,7 @@ In women the two tape readings supply both waist and waist divided by thigh. A c
 
 ## Other readings used in the research
 
-The larger comparison models and the individual screening tests also considered these measurements. The linked [study browser](https://nopara73.github.io/LongevityWorldClock/research/#r11) gives the decisions for each.
+The larger comparison models and the individual screening tests also considered these measurements. The [mortality comparisons](screen.md) link to the evidence for each decision.
 
 | Reading | Unit | Study definition |
 |---|---|---|

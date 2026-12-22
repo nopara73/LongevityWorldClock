@@ -7,7 +7,7 @@ from lwc.score import contribution
 from lwc.years import FLOOR
 
 from .metadata import CALCULATOR, FULL, PDF, TOOL, download, reader
-from .steps import STEPS as STEPS
+from .steps import GROUPS, STEPS
 from .study import LABELS, SIDES, fixed, interval, signed, value
 
 # Shared Markdown paragraphs for the paper and README.
@@ -108,7 +108,9 @@ def readme(info, study):
         "concepts with measurable quantities wherever possible. "
         f"{study.screen['rounds'][1]:,} biomarkers remain."
     )
-    parts.append("\n".join(steps))
+    for first, end in zip(GROUPS, [*list(GROUPS)[1:], len(steps) + 1], strict=True):
+        parts.append("### " + GROUPS[first])
+        parts.append("\n".join(steps[first - 1 : end - 1]))
     return "\n\n".join(parts) + "\n"
 
 

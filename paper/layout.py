@@ -267,11 +267,12 @@ class Document:
         self.high = 0
         dest = f"p{self.n}"
         self.c.bookmarkPage(dest)
-        self.c.addOutlineEntry(title, dest)
+        entry = f"{section.split('   /')[0]}  ·  {title}" if section.startswith("Step ") else title
+        self.c.addOutlineEntry(entry, dest)
         self.box(L, 25, 13, 3.2, TEAL)
         self.box(L + 16, 25, 4, 3.2, GOLD)
         self.text(L + 27, 30, "LONGEVITY WORLD CLOCK", SB, 8.35, TEAL, url=BASE, body=False)
-        self.text(R, 30, section.upper(), SB, 8.05, SLATE, "right", body=False)
+        self.text(R, 30, section.upper(), SB, 8.05, SLATE, "right", limit=B - 165, body=False)
         self.line(L, 41, R, 41, LIGHT, 0.7)
         self.line(L, 754, R, 754, LIGHT, 0.7)
         self.text(
@@ -287,6 +288,10 @@ class Document:
         self.text(
             L + 96, 770, "Research preprint    /    Seeking feedback", S, 8, SLATE, body=False
         )
+        if "design" in self.sections and self.n != self.sections["design"]:
+            self.text(
+                R - 80, 770, "Steps and counts", SB, 8.0, TEAL, "right", url="#design", body=False
+            )
         self.text(R, 770, f"{self.n:02}   /   {self.total:02}", M, 8.2, SLATE, "right", body=False)
         if display:
             self.text(L, 79, title, TB, 27, INK, limit=B)

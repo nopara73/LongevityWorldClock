@@ -71,7 +71,7 @@ def sources(study, link):
         "Version v2026-12-21.12 restricted the combination search to nine US survey samples. "
         "That decision excluded erythrocyte sedimentation rate. We reopened the search to every "
         "eligible sample and repeated the earlier filters. This is an exploratory revision.",
-        "The new samples supplied about half the weight in the training comparisons. Most of "
+        "The six samples added after v2026-12-21.12 supplied about half the training weight. Most of "
         "that came from NHANES I and II. Each percentage below is the share of total pair weight "
         "within that sex. A person can appear in several pairs.",
         "\n".join(
@@ -254,7 +254,7 @@ def source_map(doc, s):
     ]
     y = doc.para(
         y + 6,
-        f"The six samples added in this revision supplied {1 - old['men']['share']:.1%} of training "
+        f"The six samples added after {s.comparison['prior']} supplied {1 - old['men']['share']:.1%} of training "
         f"pair weight in men and {1 - old['women']['share']:.1%} in women. Most came from NHANES I and II. "
         f"Costa Rica and Japan together supplied {foreign[0]:.1%} in men and {foreign[1]:.1%} in women.",
     )
@@ -292,8 +292,8 @@ def source_map(doc, s):
 def country_results(doc, s):
     y = doc.begin(
         "Further results    /    Study mix",
-        "How much do the new studies change?",
-        "Fifteen samples entered the fit. In the internal test the US surveys still supplied "
+        "How much did each country contribute?",
+        "In the internal test the US surveys supplied "
         "about 95% of the pair weight. Results varied most in the smaller samples.",
     )
     y = doc.table_title(y + 4, "Internal test, by country, estimating missing readings")

@@ -1,22 +1,22 @@
 {
   "summary": {
     "r8": {
-      "men": 161,
-      "women": 160,
-      "either": 161,
-      "both": 160
+      "men": 168,
+      "women": 167,
+      "either": 168,
+      "both": 167
     },
     "r9": {
-      "men": 101,
-      "women": 109,
-      "either": 125,
-      "both": 85
+      "men": 104,
+      "women": 112,
+      "either": 128,
+      "both": 88
     },
     "r10": {
-      "men": 52,
-      "women": 61,
-      "either": 63,
-      "both": 50
+      "men": 53,
+      "women": 62,
+      "either": 64,
+      "both": 51
     }
   },
   "rows": [
@@ -34,7 +34,7 @@
         20,
         24
       ],
-      "level": 119.00316075,
+      "level": 118.82545859,
       "fit_age": 20,
       "first_age": 20,
       "last_age": null,
@@ -1184,6 +1184,16 @@
       "reason": "Inconsistent or insufficient trend"
     },
     {
+      "metric": 140,
+      "sex": 1,
+      "name": "Urine pH",
+      "unit": "pH",
+      "r8": true,
+      "r9": false,
+      "r10": false,
+      "reason": "Flat or at resolution floor"
+    },
+    {
       "metric": 142,
       "sex": 1,
       "name": "Urine concentration (specific gravity)",
@@ -1308,6 +1318,16 @@
       "favorable": "lower"
     },
     {
+      "metric": 508,
+      "sex": 1,
+      "name": "Prostate specific antigen ratio",
+      "unit": "%",
+      "r8": false,
+      "r9": false,
+      "r10": false,
+      "reason": "No young reference"
+    },
+    {
       "metric": 526,
       "sex": 1,
       "name": "Body surface area",
@@ -1331,7 +1351,7 @@
         20,
         24
       ],
-      "level": 119.27229657,
+      "level": 119.02612872,
       "fit_age": 20,
       "first_age": 20,
       "last_age": null,
@@ -1352,8 +1372,8 @@
         20,
         24
       ],
-      "level": 118.86188881,
-      "fit_age": 24,
+      "level": 118.69596006,
+      "fit_age": 22,
       "first_age": 20,
       "last_age": null,
       "external": false,
@@ -1373,12 +1393,22 @@
         25,
         29
       ],
-      "level": 417.92723824,
+      "level": 416.56173641,
       "fit_age": 25,
       "first_age": 25,
       "last_age": null,
       "external": false,
       "favorable": "unclear"
+    },
+    {
+      "metric": 556,
+      "sex": 1,
+      "name": "Diastolic brachial blood pressure - OSC",
+      "unit": "mmHg",
+      "r8": true,
+      "r9": false,
+      "r10": false,
+      "reason": "Unresolved reversal"
     },
     {
       "metric": 558,
@@ -1389,6 +1419,37 @@
       "r9": false,
       "r10": false,
       "reason": "Unresolved reversal"
+    },
+    {
+      "metric": 678,
+      "sex": 1,
+      "name": "P axis",
+      "unit": "degrees",
+      "r8": true,
+      "r9": false,
+      "r10": false,
+      "reason": "Unresolved reversal"
+    },
+    {
+      "metric": 682,
+      "sex": 1,
+      "name": "PQ interval",
+      "unit": "ms",
+      "r8": true,
+      "r9": true,
+      "r10": false,
+      "reason": "Uncertain direction",
+      "sign": 1,
+      "bracket": [
+        25,
+        29
+      ],
+      "level": 156.62045228,
+      "fit_age": 25,
+      "first_age": 25,
+      "last_age": null,
+      "external": false,
+      "favorable": "unclear"
     },
     {
       "metric": 687,
@@ -1421,12 +1482,12 @@
       "reason": "Uncertain direction",
       "sign": 1,
       "bracket": [
-        25,
-        29
+        35,
+        39
       ],
-      "level": 394.21342315,
-      "fit_age": 25,
-      "first_age": 25,
+      "level": 395.02273484,
+      "fit_age": 38,
+      "first_age": 35,
       "last_age": null,
       "external": false,
       "favorable": "unclear"
@@ -1440,6 +1501,37 @@
       "r9": false,
       "r10": false,
       "reason": "Unresolved reversal"
+    },
+    {
+      "metric": 742,
+      "sex": 1,
+      "name": "Systolic brachial blood pressure - OSC",
+      "unit": "mmHg",
+      "r8": true,
+      "r9": true,
+      "r10": true,
+      "reason": "Pass",
+      "sign": 1,
+      "bracket": [
+        20,
+        24
+      ],
+      "level": 121.26671601,
+      "fit_age": 20,
+      "first_age": 20,
+      "last_age": null,
+      "external": false,
+      "favorable": "lower"
+    },
+    {
+      "metric": 779,
+      "sex": 1,
+      "name": "Anion Gap",
+      "unit": "mEq/L",
+      "r8": true,
+      "r9": false,
+      "r10": false,
+      "reason": "Flat or at resolution floor"
     },
     {
       "metric": 792,
@@ -2457,6 +2549,27 @@
       "favorable": "higher"
     },
     {
+      "metric": 6644,
+      "sex": 1,
+      "name": "HOMA1-β beta-cell function estimate",
+      "unit": "% of reference beta-cell function",
+      "r8": true,
+      "r9": true,
+      "r10": false,
+      "reason": "Uncertain direction",
+      "sign": -1,
+      "bracket": [
+        35,
+        39
+      ],
+      "level": 96.96908486,
+      "fit_age": 35,
+      "first_age": 35,
+      "last_age": null,
+      "external": false,
+      "favorable": "unclear"
+    },
+    {
       "metric": 6645,
       "sex": 1,
       "name": "QUICKI insulin sensitivity index",
@@ -2825,8 +2938,8 @@
         20,
         24
       ],
-      "level": 109.00523112,
-      "fit_age": 24,
+      "level": 108.75080774,
+      "fit_age": 20,
       "first_age": 20,
       "last_age": null,
       "external": false,
@@ -4030,6 +4143,16 @@
       "favorable": "unclear"
     },
     {
+      "metric": 140,
+      "sex": 2,
+      "name": "Urine pH",
+      "unit": "pH",
+      "r8": true,
+      "r9": false,
+      "r10": false,
+      "reason": "Flat or at resolution floor"
+    },
+    {
       "metric": 142,
       "sex": 2,
       "name": "Urine concentration (specific gravity)",
@@ -4143,6 +4266,16 @@
       "reason": "No development linkage"
     },
     {
+      "metric": 508,
+      "sex": 2,
+      "name": "Prostate specific antigen ratio",
+      "unit": "%",
+      "r8": false,
+      "r9": false,
+      "r10": false,
+      "reason": "No development linkage"
+    },
+    {
       "metric": 526,
       "sex": 2,
       "name": "Body surface area",
@@ -4166,7 +4299,7 @@
         20,
         24
       ],
-      "level": 109.57845428,
+      "level": 109.18133023,
       "fit_age": 20,
       "first_age": 20,
       "last_age": null,
@@ -4184,12 +4317,12 @@
       "reason": "Pass",
       "sign": 1,
       "bracket": [
-        25,
-        29
+        20,
+        24
       ],
-      "level": 108.85223427,
-      "fit_age": 25,
-      "first_age": 25,
+      "level": 108.63801491,
+      "fit_age": 24,
+      "first_age": 20,
       "last_age": null,
       "external": false,
       "favorable": "lower"
@@ -4208,12 +4341,22 @@
         25,
         29
       ],
-      "level": 432.63009312,
+      "level": 432.3033876,
       "fit_age": 25,
       "first_age": 25,
       "last_age": null,
       "external": false,
       "favorable": "unclear"
+    },
+    {
+      "metric": 556,
+      "sex": 2,
+      "name": "Diastolic brachial blood pressure - OSC",
+      "unit": "mmHg",
+      "r8": true,
+      "r9": false,
+      "r10": false,
+      "reason": "Unresolved reversal"
     },
     {
       "metric": 558,
@@ -4224,6 +4367,37 @@
       "r9": false,
       "r10": false,
       "reason": "Flat or at resolution floor"
+    },
+    {
+      "metric": 678,
+      "sex": 2,
+      "name": "P axis",
+      "unit": "degrees",
+      "r8": true,
+      "r9": false,
+      "r10": false,
+      "reason": "Unresolved reversal"
+    },
+    {
+      "metric": 682,
+      "sex": 2,
+      "name": "PQ interval",
+      "unit": "ms",
+      "r8": true,
+      "r9": true,
+      "r10": false,
+      "reason": "Uncertain direction",
+      "sign": 1,
+      "bracket": [
+        25,
+        29
+      ],
+      "level": 151.70596929,
+      "fit_age": 25,
+      "first_age": 25,
+      "last_age": null,
+      "external": false,
+      "favorable": "unclear"
     },
     {
       "metric": 687,
@@ -4256,12 +4430,12 @@
       "reason": "Uncertain direction",
       "sign": 1,
       "bracket": [
-        35,
-        39
+        25,
+        29
       ],
-      "level": 396.11829406,
-      "fit_age": 36,
-      "first_age": 35,
+      "level": 395.95191257,
+      "fit_age": 25,
+      "first_age": 25,
       "last_age": null,
       "external": false,
       "favorable": "unclear"
@@ -4275,6 +4449,37 @@
       "r9": false,
       "r10": false,
       "reason": "Flat or at resolution floor"
+    },
+    {
+      "metric": 742,
+      "sex": 2,
+      "name": "Systolic brachial blood pressure - OSC",
+      "unit": "mmHg",
+      "r8": true,
+      "r9": true,
+      "r10": true,
+      "reason": "Pass",
+      "sign": 1,
+      "bracket": [
+        20,
+        24
+      ],
+      "level": 110.99258948,
+      "fit_age": 20,
+      "first_age": 20,
+      "last_age": null,
+      "external": false,
+      "favorable": "lower"
+    },
+    {
+      "metric": 779,
+      "sex": 2,
+      "name": "Anion Gap",
+      "unit": "mEq/L",
+      "r8": true,
+      "r9": false,
+      "r10": false,
+      "reason": "Inconsistent or insufficient trend"
     },
     {
       "metric": 792,
@@ -5301,6 +5506,27 @@
       "last_age": null,
       "external": false,
       "favorable": "higher"
+    },
+    {
+      "metric": 6644,
+      "sex": 2,
+      "name": "HOMA1-β beta-cell function estimate",
+      "unit": "% of reference beta-cell function",
+      "r8": true,
+      "r9": true,
+      "r10": false,
+      "reason": "Uncertain direction",
+      "sign": -1,
+      "bracket": [
+        20,
+        24
+      ],
+      "level": 138.5306897,
+      "fit_age": 20,
+      "first_age": 20,
+      "last_age": null,
+      "external": false,
+      "favorable": "unclear"
     },
     {
       "metric": 6645,

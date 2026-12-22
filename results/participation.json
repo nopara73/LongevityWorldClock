@@ -3838,7 +3838,7 @@
         "dof": 383,
         "event_psus": 397,
         "singleton_strata": 0,
-        "q": 3.243056954384061e-17,
+        "q": 3.305423434276062e-17,
         "pass": true
       },
       "fast_chair": {
@@ -3873,7 +3873,7 @@
         "dof": 118,
         "event_psus": 119,
         "singleton_strata": 0,
-        "q": 0.059237292429469096,
+        "q": 0.060376471130035816,
         "pass": false
       },
       "us_grip": {
@@ -3908,7 +3908,7 @@
         "dof": 32,
         "event_psus": 57,
         "singleton_strata": 0,
-        "q": 4.952183222653429e-06,
+        "q": 5.047417515396764e-06,
         "pass": true
       }
     },
@@ -8947,7 +8947,7 @@
         "dof": 399,
         "event_psus": 400,
         "singleton_strata": 0,
-        "q": 1.20339242603995e-26,
+        "q": 1.2231201707291296e-26,
         "pass": true
       },
       "fast_chair": {
@@ -8982,7 +8982,7 @@
         "dof": 118,
         "event_psus": 119,
         "singleton_strata": 0,
-        "q": 0.003966074882500328,
+        "q": 0.004031092503524924,
         "pass": true
       },
       "us_grip": {
@@ -9017,7 +9017,7 @@
         "dof": 32,
         "event_psus": 55,
         "singleton_strata": 0,
-        "q": 0.055875591917963895,
+        "q": 0.056791585228094445,
         "pass": false
       }
     },

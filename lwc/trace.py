@@ -11,7 +11,7 @@ import json
 import unicodedata
 from collections import defaultdict
 
-from .catalogue import indexed, lookup, replay
+from .catalogue import assessment, indexed
 from .files import RESULTS, ROOT, lines, read_json
 from .inputs import REPLACED
 
@@ -46,7 +46,7 @@ def sex_record(k, phase, test, panel):
 
 class Ledger:
     def __init__(self):
-        self.primary, self.stages, _ = replay()
+        self.primary, self.stages, _, self.evidence = assessment()
         inventory = indexed(lines("inventory"), "raw")
         self.raw = {k: v for k, v in inventory.items() if "family" not in v}
         self.families = {k: v for k, v in inventory.items() if "family" in v}
@@ -82,21 +82,6 @@ class Ledger:
                 raise ValueError("Recovered label mismatch")
         self.docs = indexed(lines("documents"), "doc")
         self.routing = indexed(lines("routes"), "route")
-        self.evidence = {
-            i: lookup(name)
-            for i, name in enumerate(
-                (
-                    "adjudication",
-                    "recognition",
-                    "age_exclusions",
-                    "behavior_exclusions",
-                    "access",
-                    "reviews",
-                    "actionability",
-                ),
-                1,
-            )
-        }
         self.data = indexed(read_json(RESULTS / "availability.json"))
         self.phase = {
             (r["metric"], r["sex"]): r for r in read_json(RESULTS / "phases.json")["rows"]
@@ -113,17 +98,19 @@ class Ledger:
         out = {"metric": k, "name": info["name"], "unit": info["unit"]}
         for r in range(1, 8):
             source = self.evidence[r].get(k)
-            if r == 2 and source:
+            if source:
+                out.setdefault("decisions", {})[r + 1] = source
+            if r == 6 and source and source["allow"]:
                 out["recognition"] = {**source, "document": self.docs[source["doc"]]}
             if r == 5 and source:
                 out["access"] = self.routing[source["route"]]
-            if r == 6 and source:
+            if r == 7 and source:
                 out["review"] = source
             if k not in self.stages[r]:
                 return dict(
                     **out,
                     exit=r,
-                    decision=source or {"reason": info.get("unmatched", "No recorded recognition")},
+                    decision=source,
                 )
         out["availability"] = self.data[k]
         for sex, side in enumerate(("men", "women"), 1):
@@ -135,7 +122,7 @@ class Ledger:
     def entry(self, k):
         if k in self.families:
             item = self.families[k]
-            return dict(**item, shared_exclusion=item["family"]["terminal"])
+            return dict(**item, shared_exclusion=item["family"]["stop_step"])
         entry = dict(**self.raw[k])
         if k in self.backfilled:
             # Link to the specific proposal, not all siblings of the same parent.
@@ -183,6 +170,18 @@ class Ledger:
                 yield self.entry(k)
 
 
+def public_record(value):
+    """Use the same step numbers in terminal output as in the reader."""
+    if isinstance(value, list):
+        return [public_record(row) for row in value]
+    if isinstance(value, dict):
+        return {
+            key: item + 1 if key == "exit" and type(item) is int else public_record(item)
+            for key, item in value.items()
+        }
+    return value
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("phrase", nargs="?")
@@ -204,7 +203,7 @@ def main():
         if not normalized(args.phrase):
             p.error("Please include letters or numbers")
         result = list(ledger.search(args.phrase))
-    print(json.dumps(result, indent=2, ensure_ascii=False))
+    print(json.dumps(public_record(result), indent=2, ensure_ascii=False))
 
 
 if __name__ == "__main__":

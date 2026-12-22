@@ -1,7 +1,11 @@
 """Post-audit reference years. The plotted data are aggregate survey estimates."""
 
+from lwc.inputs import compute
+
 from .layout import LIGHT, PALE, SB, SEA, SEX, SLATE, TEAL, WHITE, B, L, R, S
-from .study import SIDES, interval, signed
+from .metadata import reader
+from .screening import bottom
+from .study import LABELS, SIDES, interval, signed, value
 
 
 def annual_plot(doc, s, y):
@@ -46,33 +50,119 @@ def annual_plot(doc, s, y):
     return bottom + 44
 
 
+def scorecard(doc, s):
+    y = doc.begin(
+        "Step 15   /   Worked examples",
+        "From a urine sample to a clock reading",
+        "Both people in our example have 9 mg/L of albumin and 120 mg/dL of creatinine in "
+        "a urine sample. Converting the units gives 100 × 9 ÷ 120 = 7.5 mg/g. That one "
+        "reading on a curve takes two tests.",
+    )
+    y = doc.para(
+        y,
+        "The calculator looks up each reading on its curve. The next column shows the amount to add. "
+        "A dash means the equation for that sex skips the test.",
+    )
+    y = doc.table_title(y + 13, "Two fictional profiles from the calculator")
+    rows = []
+    keys = sorted(set.union(*(set(s[side]["demo"]["contributions"]) for side in SIDES)))
+    names = {
+        81: "Air exhaled in 1 second",
+        84: "Peak expiratory flow",
+        118: "Urine albumin / creatinine",
+        106: "Red cell distribution width",
+        135: "Sedimentation rate",
+        7048: "Waist / thigh",
+    }
+    for k in sorted(keys, key=lambda k: (k not in s["men"]["demo"]["contributions"], k)):
+        _, label, unit = LABELS[k]
+        row = [names.get(k, label), unit]
+        for side in SIDES:
+            d = s[side]
+            if k in d["demo"]["contributions"]:
+                row.extend(
+                    [
+                        value(compute(k, d["example"], d["formula"]["sex"]), 6),
+                        signed(d["demo"]["contributions"][k], 6),
+                    ]
+                )
+            else:
+                row.extend(["—", "—"])
+        rows.append(row)
+    m, w = (s[side]["demo"] for side in SIDES)
+    rows.append(["Sum of contributions", "", "", signed(m["score"], 6), "", signed(w["score"], 6)])
+    y = doc.table(
+        y - 3,
+        ["Quantity", "Unit", "Man", "Add", "Woman", "Add"],
+        rows,
+        [157, 49, 64, 91, 68, 91],
+        fs=9.1,
+        rh=18.1,
+        emphasis=[len(keys)],
+        right=[2, 3, 4, 5],
+    )
+    data = s["women"]["example"]
+    y = doc.note(
+        y + 14,
+        f"The woman’s waist of {data['waist']} cm and thigh of {data['thigh']} cm supply the last ratio. "
+        "Waist also enters on its own. We show rounded terms and use full precision for the sum.",
+    )
+    y = doc.heading(y + 8, "Which age has that score?")
+    y = doc.para(
+        y,
+        "We could look for a group whose median equals the score. But someone could score below "
+        "every median. Instead we use their position among all the people at each age. "
+        "Imagine equally full rooms for ages 18 to 79. If 40% of the people in one room score "
+        "below our visitor, it adds 0.40 years. We start at 18 and project past 79.",
+    )
+    y = doc.table_title(y + 10, "Adding the years, one age group at a time")
+    rows = []
+    for sex, side in zip(("Man", "Woman"), SIDES, strict=True):
+        t = s[side]["reference"]["synthetic"]
+        rows.append(
+            [
+                sex,
+                signed(t["score"], 6),
+                "18",
+                f"+{t['observed_years']:.5f}",
+                f"+{t['projected_years']:.5f}",
+                f"{t['published']:.1f} y",
+            ]
+        )
+    y = doc.table(
+        y - 3,
+        ["Profile", "Score", "Start", "Ages 18–79", "Ages 80+", "Clock"],
+        rows,
+        [84, 101, 62, 102, 92, 79],
+        rh=20,
+    )
+    y = doc.note(
+        y + 14,
+        "Each person uses the reference for their sex. The calculator interpolates between tabulated "
+        "scores. Both examples agree with the direct sums to the displayed precision.",
+    )
+    bottom(
+        doc,
+        y,
+        ("Each age group   /   Man", reader(doc.info, "distribution/men")),
+        ("Each age group   /   Woman", reader(doc.info, "distribution/women")),
+    )
+
+
 def reference_years(doc, s):
     m, w = (s[side]["reference"] for side in SIDES)
     y = doc.begin(
-        "Results    /    Interpretation",
+        "Step 15   /   Interpreting a reading",
         "From mortality rank to years",
-        "We assign equal weight to each year of adult age. If 40% of 50-year-olds of the same "
-        "sex score below a given person, that age contributes 0.40 years to the result.",
+        f"The median 20-year-old man gets a clock reading of {m['annual'][2]['median']:.1f} years. "
+        f"The median 20-year-old woman gets {w['annual'][2]['median']:.1f}. "
+        "Even a young adult can rank above many older adults. Every one of those age groups adds time.",
     )
     y = doc.para(
         y,
-        "We sum these fractions from 18 to 79, add a projection for older ages and add 18, "
-        "the lower limit. The reference population supplies the ages. The person supplies only "
-        "the measurements and sex.",
-    )
-    y = doc.heading(y + 11, "A worked example")
-    example = w["worked_examples"][1]
-    y = doc.para(
-        y,
-        f"For a woman with a score of {example['score']:.2f}, the fractions for ages 18–79 add to "
-        f"{example['observed_years']:.2f}. The projection for older ages contributes another "
-        f"{example['projected_years']:.2f}. Her reading is {example['total']:.1f} years. "
-        "A different reference population would change the answer.",
-    )
-    y = doc.para(
-        y + 4,
-        "The diagonal marks agreement with chronological age. The distributions of scores "
-        "overlap across ages, which pulls the median readings for young adults above that line.",
+        "We filled the rooms with participants in the 1988–2018 US surveys. A single reference "
+        "keeps changes in the mix of countries across ages from moving the scale. The dashed line "
+        "shows where the clock would agree with a person’s birthday.",
     )
     y = doc.figure(y + 11, "Typical clock reading at each survey age, in years")
     y = annual_plot(doc, s, y)
@@ -80,20 +170,21 @@ def reference_years(doc, s):
         y,
         "Solid lines show medians. Bands are pointwise 95% intervals from "
         f"{s.reference['resamples']:,} survey resamples. Open circles show ages 80–84 and 85–89, "
-        "held out of the conversion. Missing measurements were estimated.",
+        "held out of the conversion. The shaded region marks the projection.",
     )
-    y = doc.para(
-        y + 7,
-        f"At age 20 the medians are {m['annual'][2]['median']:.1f} years for men and "
-        f"{w['annual'][2]['median']:.1f} for women. A reading above calendar age alone does "
-        "not show accelerated aging. A low reading alone says little about the pace of change.",
-    )
-    y = doc.heading(y + 10, "Projection beyond 79")
+    y = doc.heading(y + 12, "Whose age enters the calculation")
     y = doc.para(
         y,
-        "We fit a straight line to median reference scores from ages 55 to 79. Using its annual "
-        "rise b, we shift each distribution at 70–79 to age 80 and mix them in equal parts. "
-        "We then shift that distribution up by b every year, with no upper limit.",
+        f"We drew {s.reference['draws_per_person']:,} possible profiles for each reference participant, "
+        "using age and available measurements to fill gaps. Every woman in this reference needed an "
+        "estimate of sedimentation rate. A person using the clock gives every reading and no age.",
+    )
+    y = doc.heading(y + 11, "A scale without an upper limit")
+    y = doc.para(
+        y,
+        "We fitted a line to median scores at 55–79. Using its annual rise b, we shifted each "
+        "distribution at 70–79 to 80 and mixed them equally. Beyond 80 we assumed scores continued "
+        "to rise at b per year. The same measurements could give a different age under another projection.",
     )
     doc.box(L, y, B, 31, SEA)
     doc.text(
@@ -107,13 +198,20 @@ def reference_years(doc, s):
         B - 16,
     )
     y = doc.note(
-        y + 47,
+        y + 46,
         "F(a, S) is the weighted fraction scoring below S at age a. X(80) is a score in the age-80 mixture. "
         f"The annual increases are {m['slope']:.5f} in men and {w['slope']:.5f} in women. "
-        "The last term can contribute even when the final reading is below 80.",
+        "Even a reading below 80 can include a contribution from older people.",
     )
-    doc.jump(L, y + 8, "correction", "Building the reference")
-    doc.jump(R, y + 8, "boundary_checks", "Checks at the extremes", "right")
+    checks = [r for side in SIDES for r in s[side]["reference"]["all_pairs"].values()]
+    y = doc.para(
+        y + 7,
+        f"Converting to years preserved the order of all {sum(r['pairs'] for r in checks):,} test pairs "
+        "before display rounding. A reading above calendar age alone tells us little about how "
+        "fast a person is aging.",
+    )
+    doc.jump(L, y + 7, "correction", "Building the reference")
+    doc.jump(R, y + 7, "boundary_checks", "Checks at the extremes", "right")
 
 
 def changes_plot(doc, panels, y):

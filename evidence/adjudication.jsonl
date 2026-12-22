@@ -1,12 +1,25 @@
-{"metric":6616,"round":1,"reason":"Berg includes graded judgements of balance and safety."}
-{"metric":6851,"round":1,"reason":"The sit-rise test additionally scores partial loss of balance by observation."}
-{"metric":6852,"round":1,"reason":"The Tinetti total includes qualitative ratings of balance and gait."}
-{"metric":6853,"round":1,"reason":"The balance subscore includes a judgement of steadiness."}
-{"metric":6854,"round":1,"reason":"The gait subscore includes ratings of path and trunk stability."}
-{"metric":6855,"round":1,"reason":"The Mini-BESTest includes judgement of mild versus severe impairment."}
-{"metric":6857,"round":1,"reason":"The Functional Gait Assessment grades severity in addition to timed items."}
-{"metric":6858,"round":1,"reason":"The Dynamic Gait Index grades observable impairment on an ordinal scale."}
-{"metric":6859,"round":1,"reason":"The total combines times with ratings of movement control."}
-{"metric":6870,"round":1,"reason":"The Barthel Index grades assistance with daily activities."}
-{"metric":6871,"round":1,"reason":"The Katz Index scores classified independence across six tasks."}
-{"metric":6872,"round":1,"reason":"The Lawton scale grades independence across activity domains."}
+{"metric":6616,"reason":"Berg includes graded judgements of balance and safety.","kind":"rating","step":2}
+{"metric":6851,"reason":"The sit-rise test additionally scores partial loss of balance by observation.","kind":"rating","step":2}
+{"metric":6852,"reason":"The Tinetti total includes qualitative ratings of balance and gait.","kind":"rating","step":2}
+{"metric":6853,"reason":"The balance subscore includes a judgement of steadiness.","kind":"rating","step":2}
+{"metric":6854,"reason":"The gait subscore includes ratings of path and trunk stability.","kind":"rating","step":2}
+{"metric":6855,"reason":"The Mini-BESTest includes judgement of mild versus severe impairment.","kind":"rating","step":2}
+{"metric":6857,"reason":"The Functional Gait Assessment grades severity in addition to timed items.","kind":"rating","step":2}
+{"metric":6858,"reason":"The Dynamic Gait Index grades observable impairment on an ordinal scale.","kind":"rating","step":2}
+{"metric":6859,"reason":"The total combines times with ratings of movement control.","kind":"rating","step":2}
+{"metric":6870,"reason":"The Barthel Index grades assistance with daily activities.","kind":"rating","step":2}
+{"metric":6871,"reason":"The Katz Index scores classified independence across six tasks.","kind":"rating","step":2}
+{"metric":6872,"reason":"The Lawton scale grades independence across activity domains.","kind":"rating","step":2}
+{"metric":525,"kind":"procedure","reason":"This field times the blood pressure examination. It does not measure a participant’s blood pressure or the time to complete a performance task.","source":"https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/1999/DataFiles/BPX.htm","step":2}
+{"metric":560,"kind":"procedure","reason":"The ECG record gives the timing of the exercise protocol. This field alone specifies neither a heartbeat interval nor time to a personal performance limit.","step":2}
+{"metric":561,"kind":"procedure","reason":"The ECG record gives the timing of the exercise protocol. This field alone specifies neither a heartbeat interval nor time to a personal performance limit.","step":2}
+{"metric":589,"kind":"procedure","reason":"The duration of the survey examination includes the protocol itself. It has no defined endurance endpoint.","source":"https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/1999/DataFiles/CVX.htm","step":2}
+{"metric":683,"kind":"procedure","reason":"This coefficient estimates how well software outlined the fat around the heart. The area it estimated has a separate entry.","source":"https://biobank.ndph.ox.ac.uk/ukb/field.cgi?id=31086","step":2}
+{"metric":733,"kind":"procedure","reason":"The standard deviation describes uncertainty in an area estimate. The area of fat around the heart has a separate entry.","source":"https://biobank.ndph.ox.ac.uk/ukb/field.cgi?id=31087","step":2}
+{"metric":1463,"kind":"procedure","reason":"This ratio checks agreement between repeated liver stiffness readings. The liver stiffness estimate is a separate quantity.","source":"https://wwwn.cdc.gov/nchs/data/nhanes/public/2017/manuals/2018_Liver_Ultrasound_Elastography_Procedures_Manual.pdf","step":2}
+{"metric":1667,"kind":"procedure","reason":"Responses at the mapped blind spot check that the participant held their gaze during visual field testing. They cannot be interpreted as field sensitivity.","source":"https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2007/DataFiles/OPXFDT_E.htm","step":2}
+{"metric":1668,"kind":"procedure","reason":"Responses at the mapped blind spot check that the participant held their gaze during visual field testing. They cannot be interpreted as field sensitivity.","source":"https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2007/DataFiles/OPXFDT_E.htm","step":2}
+{"metric":1669,"kind":"procedure","reason":"Responses at the mapped blind spot check that the participant held their gaze during visual field testing. They cannot be interpreted as field sensitivity.","source":"https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2007/DataFiles/OPXFDT_E.htm","step":2}
+{"metric":1670,"kind":"procedure","reason":"Responses at the mapped blind spot check that the participant held their gaze during visual field testing. They cannot be interpreted as field sensitivity.","source":"https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2007/DataFiles/OPXFDT_E.htm","step":2}
+{"metric":6067,"kind":"procedure","reason":"These holes are defects in the reconstructed cortical surface before software repair. They count reconstruction errors.","source":"https://surfer.nmr.mgh.harvard.edu/fswiki/TopologyFixer","step":2}
+{"metric":6068,"kind":"procedure","reason":"These holes are defects in the reconstructed cortical surface before software repair. They count reconstruction errors.","source":"https://surfer.nmr.mgh.harvard.edu/fswiki/TopologyFixer","step":2}

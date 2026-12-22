@@ -90,6 +90,7 @@ def _laboratory(d, lab):
         (126, 475, 1, 1596, 1),
         (131, 487, 54, 5553, 1),
         (109, 511, 3, 169, 10),
+        (140, 514, 5, 9, 1),  # Urine pH, 1 and 2 are missing codes.
     ]:
         d[f"v{metric}"] = _in(lab, key, low, high, divisor)
     d["v132"] = _in(lab, 483, 2, 795, 10) * 2.266
@@ -159,6 +160,7 @@ def second_examination():
             483,
             487,
             *range(491, 512, 2),
+            514,
         ],
     )
     d = _verified_exam(body, exam, lab, _linkage())
@@ -179,10 +181,11 @@ def second_examination():
     d["v7"] = (d.v528 + d.v529) / 2
     d["v8"] = (_in(exam, 414, 1, 240) + _in(exam, 774, 1, 240)) / 2
     _laboratory(d, lab)
-    ecg = fixed("nh2ecg", "HSAGEIR HSSEX ECPRATE ECPQRS ECPQT")
+    fields = ["ECPRATE", "ECPQRS", "ECPQT", "ECPPR", "ECPAXIS1"]
+    ecg = fixed("nh2ecg", "HSAGEIR HSSEX " + " ".join(fields))
     check = d.reindex(ecg.index)
     if not (check.sex.eq(ecg.HSSEX) & (check.age - ecg.HSAGEIR).between(0, 1)).all():
         raise ValueError("NHANES II ECG and examination records disagree")
-    d = d.join(ecg[["ECPRATE", "ECPQRS", "ECPQT"]], validate="1:1")
+    d = d.join(ecg[fields], validate="1:1")
     d["can15"] = d.can15.eq(True)
     return d.loc[d.age.between(20, 79) & d.weight.gt(0)].copy()

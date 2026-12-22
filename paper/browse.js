@@ -69,8 +69,10 @@ const bar = (h, items) =>
     `<div class="serial" aria-label="${tex(h)}">${items.map(([label, n]) => `<div><strong>${n}</strong><small>${label}</small></div>`).join("")}</div>`;
 const step = (n, title, body) =>
     `<div class="brow">${tex(n)}</div><h1>${tex(title)}</h1>${body ? `<p class="intro">${body}</p>` : ""}`;
+// The released URLs use the same public step numbers as the chapters.
+const publicView = (path) => path.replace(/^r(\d+)(?=\/|\?|$)/, (_, n) => "step-" + (Number(n)+1));
 const pathLink = (dest, label, active = false) =>
-    `<a href="#${tex(dest)}"${active ? ' aria-current="page"' : ""}>${label}</a>`;
+    `<a href="#${tex(publicView(dest))}"${active ? ' aria-current="page"' : ""}>${label}</a>`;
 const further = (url, name) =>
     `<a href="${tex(url)}" target="_blank" rel="noopener noreferrer">${tex(name)} ↗</a>`;
 const docLink = (target, title) =>
@@ -192,7 +194,7 @@ const sourceNames = (r) => r.urls.map((url) => sourceLink(url)).join(" · ");
 const owners = (k) => variants[k] || [];
 const outgoing = (status) =>
     typeof status === "number"
-        ? "Out · " + roundNames[status]
+        ? "Out · " + stepLabel(status)
         : status === "joint"
           ? "Set aside"
           : status === "selection"
@@ -234,7 +236,7 @@ function topic(k) {
         first.kind,
         ...owners(k).map((q) => [q.name, raw[q.raw].name]),
         ...owners(k).flatMap((q) => [...(allNames[q.entry] || [])].map((id) => raw[id].name)),
-        r.decisions[2]?.target,
+        r.decisions[6]?.target,
         r.decisions[5]?.route,
         shorthand[k] || "",
     ]
@@ -310,37 +312,31 @@ const individualList = allRaw.filter((r) => !r.family);
 const domains = ordered(countsBy(individualList, (r) => r.domain));
 const familySize = (f) => (typeof f.count === "number" ? fmt(f.count) : tex(f.count));
 const familyDecision = (f) =>
-    f.terminal ? "Out · " + roundNames[f.terminal] : "Mixed";
+    f.stop_step ? "Out · " + stepLabel(f.stop_step - 1) : "Mixed";
 function catalogueGrid(list, view, filter, from) {
-    return `<div class="grid">${list.map(([key, n]) => `<a href="#${view}?${from ? `from=${encodeURIComponent(from)}&amp;` : ""}${filter}=${encodeURIComponent(key)}" style="--amount:${(n / list[0][1]) * 100}%">${tex(key)} <strong>${fmt(n)}</strong></a>`).join("")}</div>`;
+    return `<div class="grid">${list.map(([key, n]) => `<a href="#${publicView(view)}?${from ? `from=${encodeURIComponent(from)}&amp;` : ""}${filter}=${encodeURIComponent(key)}" style="--amount:${(n / list[0][1]) * 100}%">${tex(key)} <strong>${fmt(n)}</strong></a>`).join("")}</div>`;
 }
-function makeTabs(i) {
-    const group = book.chapters[chapterOf(i)].filters;
-    return group.length > 1
-        ? choose(
-              group.map((z) => ["r" + z, roundNames[z], z === i]),
-              "Filters in this step",
-          )
-        : "";
+
+function reviewLink(d, full = false) {
+    const work = book.bibliography[d.reference];
+    if (!work) return "";
+    const label = work.journal + " · " + work.year;
+    const title = full ? "<p>" + tex(work.title) + "</p>" : "";
+    const alt = full && work.pmid
+        ? " · " + further("https://europepmc.org/article/MED/" + work.pmid, "Europe PMC") : "";
+    return title + sourceLink(d.reference, label) + alt;
+}
+function decisionText(d) {
+    return (d.criterion ? "<b>" + tex(d.criterion) + ".</b> " : "") + tex(d.reason);
 }
 function reasonShort(m, i, sex) {
     const d = m.decisions[i],
         f = m[sex];
     if (i === 1) return tex(d?.reason || m.definition || m.unit);
-    if (i === 2) return d ? tex(d.match + " · " + d.target) : tex(m.unmatched || "No match recorded");
-    if (i === 3 || i === 4)
-        return tex(d?.reason || (i === 3 ? "No age requirement recorded" : "State or capacity"));
-    if (i === 5)
-        return (
-            tex(d.route) +
-            (d.prior_allow == null
-                ? " " + mark("New")
-                : d.prior_allow !== d.allow
-                  ? " " + mark("Revised")
-                  : "")
-        );
-    if (i === 6) return tex(d.note) + (d.reference ? " " + sourceLink(d.reference, "Review") : "");
-    if (i === 7) return tex(d.reason);
+    if (i <= 4) return decisionText(d);
+    if (i === 5) return tex(d.route) + '<span class="sub">' + tex(book.routes[d.route].definition) + "</span>";
+    if (i === 6) return tex(d.allow ? d.match + " · " + d.target : d.reason);
+    if (i === 7) return tex(d.note) + " " + reviewLink(d);
     if (!f) return "—";
     if (!inRound(m, i, sex)) return `<span class="sub">${tex(outgoing(f.exit))}</span>`;
     const p = f.phase,
@@ -357,33 +353,21 @@ function reasonShort(m, i, sex) {
     );
 }
 function quick(i) {
-    const snippets = [
-        ["entry/13", "One idea, six HRV tests"],
-        ["test/1125", "CRP and hs-CRP"],
-        ["test/1801", "A trip to the dentist"],
-        ["test/7", "Follow systolic pressure"],
-        ["test/8", "Diastolic pressure"],
-        ["test/7074", "Two-hand grip"],
-        ["test/87", "HbA1c"],
-        ["test/75", "Sleep regularity"],
-        ["test/6462", "Why HRV fell out"],
-        ["entry/1221", "A restored test"],
+    const examples = [
+        [["entry/13", "One idea, six HRV tests"], ["test/7", "Systolic pressure"]],
+        [["test/1125", "CRP and hs-CRP"], ["entry/703", "Counting a pulse"], ["test/525", "Procedure time"]],
+        [["test/116", "Estimated filtration"], ["test/117", "Cystatin C"]],
+        [["test/67", "Daily steps"], ["test/39", "Twelve-minute run"]],
+        [["test/26", "Height"], ["test/31", "Waist divided by height"]],
+        [["test/1801", "A trip to the dentist"], ["test/52", "Leg press"], ["test/7182", "Leg press power"]],
+        [["test/40", "Running cadence"], ["test/6693", "Estimated oxygen uptake"]],
+        [["test/39", "Cooper distance"], ["test/6693", "The conversion equation"]],
+        [["test/6462", "Why HRV fell out"], ["test/911", "Chair rises"]],
+        [["test/7", "Systolic pressure"], ["test/8", "Diastolic pressure"]],
+        [["test/847", "C-peptide"], ["test/6644", "HOMA1-β"]],
+        [["test/7", "Systolic pressure"], ["test/742", "Automated cuff only"], ["test/7074", "Two-hand grip"]],
     ];
-    const x = [
-        [0, 3, 9],
-        [0, 1, 9],
-        [0, 3],
-        [3, 6],
-        [7, 5],
-        [2, 7, 8],
-        [5, 1],
-        [3, 6],
-        [8, 3],
-        [3, 4],
-        [3, 1],
-        [3, 5],
-    ][i];
-    return `<p class="share">Follow an example · ${x.map((k) => pathLink(...snippets[k])).join(" · ")}</p>`;
+    return '<p class="share">Follow an example · ' + examples[i].map(([path, text]) => pathLink(path, text)).join(" · ") + '</p>';
 }
 const userOptions = (pairs, selected) =>
     pairs
@@ -452,14 +436,10 @@ function catRows(i, sex, view) {
             if (!inRound(m, i, sex)) return false;
             if (view === "lost") return actualStage(m, sex) === i;
             if (view === "kept") return keptIn(m, i, sex);
-            if (i === 5 && view === "changed") {
-                const a = m.decisions[5];
-                return a.prior_allow != null && a.allow !== a.prior_allow;
-            }
-            if (i === 5 && view === "restored")
-                return m.decisions[5].prior_allow === false && m.exit !== 5;
-            if (i === 5 && view === "newlyout")
-                return m.decisions[5].prior_allow === true && m.exit === 5;
+            if (i === 1 && ["procedure", "rating"].includes(view))
+                return m.decisions[1]?.kind === view;
+            if (i >= 6 && i <= 7 && view === "rechecked") return !!m.decisions[i].recheck;
+            if (i === 8 && view === "new") return book.newReviews.includes(m.metric);
             if (i === 8 && view === "no")
                 return !(sex === "either" ? people : [sex]).some((s) => m[s]?.profile);
             if (i === 11 && view === "selected")
@@ -471,7 +451,8 @@ function catRows(i, sex, view) {
             m,
             name: m.name,
             domain: raw[m.raw].domain,
-            search: (keysFor[m.metric] ??= normalize(topic(m.metric))),
+            search: (keysFor[m.metric] ??= normalize(topic(m.metric))) +
+                (i === 7 ? normalize(Object.values(book.bibliography[m.decisions[7].reference] || {}).join(" ")) : ""),
         }));
 }
 function roundRows(row, i, sex, view) {
@@ -589,8 +570,11 @@ function roundHeads(i, sex, view) {
     return [
         "Measurement",
         "Result",
-        ["", "", "Match", "Age", "What it measures", "Route", "Assessment", "Why"][i],
+        ["", "", "Age", "What it measures", "Can it change?", "Route", "Match", "Review evidence"][i],
     ];
+}
+function recognizedBy(rows, doc) {
+    return rows.filter(({m}) => m.decisions[6]?.allow && m.decisions[6].doc === doc);
 }
 function browserPage(i, choice, params) {
     const title = book.rounds[i],
@@ -615,7 +599,9 @@ function browserPage(i, choice, params) {
                     ["unmapped", "No quantitative output"],
                     ["merged", "Merged"],
                     ["ratings", "Ratings"],
-                    ["lost", "Mixed with judgment"],
+                    ["lost", "Further exclusions"],
+                    ["rating", "Scores with ratings"],
+                    ["procedure", "Procedure and quality"],
                     ["split", "Split"],
                     ["different", "Renamed or redefined"],
                     ["added", "Added or restored"],
@@ -625,19 +611,17 @@ function browserPage(i, choice, params) {
                     ["kept", "Kept"],
                     ["lost", "Excluded"],
                 ];
-    if (i === 5)
-        views.push(
-            ["newlyout", "Removed on review"],
-            ["restored", "Restored"],
-            ["changed", "All changes"],
-        );
+    if (i === 6 || i === 7) views.push(["rechecked", "Additional checks"]);
+    if (i === 8) views.push(["new", "New to the data search"]);
     if (i === 8) views.push(["no", "No matched profile"]);
     if (i === 11) views.push(["selected", "In the clock"]);
     const view = views.some((v) => v[0] === choice) ? choice : views[0][0];
     const candidates = catRows(i, sex, view);
     const from = view === "backfilled" && Object.hasOwn(groupNames, params.get("from"))
         ? params.get("from") : "";
-    const data = from ? candidates.filter(({ raw }) => laterGroup(raw) === from) : candidates;
+    const source = i === 6 && view === "kept" ? book.docs[Number(params.get("source"))] : null;
+    const data = source ? recognizedBy(candidates, source.doc)
+        : from ? candidates.filter(({ raw }) => laterGroup(raw) === from) : candidates;
     let h = step(
         stepLabel(i),
         i ? title[0] : "The measurement inventory",
@@ -656,7 +640,6 @@ function browserPage(i, choice, params) {
         if (view === "new")
             h += `<p>These are the ${fmt(data.length)} additions to the original 8,900. Open a name to see the definition and how far it got. We also restored ${entryLink(1221, "a grip test")} from the original list.</p>`;
     } else {
-        h += makeTabs(i);
         if (i >= 8)
             h += choose(
                 ["either", ...people].map((s) => [
@@ -683,14 +666,16 @@ function browserPage(i, choice, params) {
                           : []),
                   ]);
         if (i === 1)
-            h += `<p>The inventory includes ${pathLink("inventory/backfilled", fmt(book.counts.backfilled) + " names linked to earlier decisions")}. One entry can produce several readings. Of ${fmt(book.counts.expanded)} outputs, we merged ${fmt(book.counts.decisions.alias)}, removed ${fmt(book.counts.decisions.rating)} ratings and set aside ${fmt(book.counts.decisions.retain - n(1))} more that still depend on judgment.</p>`;
+            h += `<p>The inventory includes ${pathLink("inventory/backfilled", fmt(book.counts.backfilled) + " names linked to earlier decisions")}. One entry can produce several readings. Of ${fmt(book.counts.expanded)} outputs, we merged ${fmt(book.counts.decisions.alias)}, removed ${fmt(book.counts.decisions.rating)} ratings and set aside ${fmt(book.counts.corrections.rating)} more that depend on judgment and ${fmt(book.counts.corrections.procedure)} that describe the procedure or data quality.</p>`;
         if (i === 11)
             h += `<p>We compared people of the same recorded sex, examination age in years and survey wave. C is the share of comparable pairs ranked correctly, counting ties as half. We required C above 0.50 and an adjusted P value (q) at most 0.05. ${docLink("screen", "See a pair worked out")}</p>`;
         h += quick(i);
     }
     if (i === 8)
         h += `<p class="share">${pathLink("surveys", "Participants and survey files")}</p>`;
-    if (i === 2)
+    if (i === 5)
+        h += '<p class="share">' + docLink("screen-history", "Compare this order with the earlier screening") + '</p>';
+    if (i === 6)
         h += `<p class="share">${pathLink("sources", "Browse all " + book.counts.documents + " recommendation sources")}</p>`;
     if (i === 9)
         h += `<p class="share">Open a measurement to see its curve, age bands and the comparison among known 15-year survivors.</p>`;
@@ -722,6 +707,9 @@ function browserPage(i, choice, params) {
         ]),
         "Disposition",
     );
+    if (source) {
+        h += `<p>${sourceLink(source.url, source.source)} · ${fmt(data.length)} of ${fmt(candidates.length)} matches · ${pathLink("r6/kept", "Clear source")}</p>`;
+    }
     if (view === "backfilled") {
         const totals = countsBy(candidates, (x) => laterGroup(x.raw));
         h += choose([["inventory/backfilled", "All " + fmt(candidates.length), !from],
@@ -729,7 +717,7 @@ function browserPage(i, choice, params) {
                 ["inventory/backfilled?from=" + id, label + " · " + fmt(totals[id] || 0), from === id]),
         ], "Where the name came from");
     }
-    h += `<div class="bar"><input type="search" id="find" aria-label="Find a measurement" placeholder="Find a name, organ or test" value="${tex(text)}"><select id="selectCategory" aria-label="Filter by category"><option value="">All ${categories.length} categories</option>${userOptions(
+    h += `<div class="bar"><input type="search" id="find" aria-label="Find a measurement" placeholder="${i === 7 ? "Find a test, paper or PMID" : "Find a name, organ or test"}" value="${tex(text)}"><select id="selectCategory" aria-label="Filter by category"><option value="">All ${categories.length} categories</option>${userOptions(
         categories.map(([c, n]) => [c, c + " (" + fmt(n) + ")"]),
         selected,
     )}</select><select aria-label="Order" id="order">${userOptions(sorts, sort)}</select></div>`;
@@ -744,7 +732,7 @@ function browserPage(i, choice, params) {
         !i ? null : i === 1 ? chapters[0] : ["r" + (i - 1), roundNames[i - 1]],
         i === 11
             ? ["joint", methodNames.joint]
-            : ["r" + (i + 1), chapterOf(i + 1) === chapterOf(i) ? roundNames[i + 1] : book.chapters[chapterOf(i + 1)].title],
+            : ["r" + (i + 1), book.chapters[chapterOf(i + 1)].title],
     );
     $("main").innerHTML = h;
     const size = 24;
@@ -753,7 +741,7 @@ function browserPage(i, choice, params) {
         let rows = data.filter((r) => (!category || r.domain === category) && queryTerm(r, search));
         const end = (r) =>
             r.raw?.family
-                ? (r.raw.family.terminal ?? 0)
+                ? (r.raw.family.stop_step ?? 1) - 1
                 : r.m
                   ? actualStage(r.m, sex)
                   : Math.max(
@@ -808,11 +796,12 @@ function browserPage(i, choice, params) {
             const p = new URLSearchParams();
             if (i >= 8) p.set("sex", sex);
             if (from) p.set("from", from);
+            if (source) p.set("source", source.doc);
             if (text) p.set("q", text);
             if (category) p.set("category", category);
             if (sort) p.set("sort", sort);
             if (page !== 1) p.set("page", page);
-            const route = "#" + slug + "/" + view + "?" + p;
+            const route = "#" + publicView(slug) + "/" + view + "?" + p;
             try {
                 history.replaceState(null, "", route);
             } catch {}
@@ -837,7 +826,7 @@ function browserPage(i, choice, params) {
 }
 
 const rowT = (round, yes, body, label) =>
-    `<section class="decide"><div><h4>${pathLink("r" + round, roundNames[round])}</h4>${mark(label || (yes ? "Kept" : "Out"), yes ? "keep" : "cut")}</div><div>${body}</div></section>`;
+    `<section class="decide"><div><h4>${pathLink("r" + round, stepLabel(round))}</h4>${mark(label || (yes ? "Kept" : "Out"), yes ? "keep" : "cut")}</div><div>${body}</div></section>`;
 function linkedEntry(r) {
     const targets = new Set(r.backfill.target || []);
     const related = new Set(Object.entries(r.backfill).filter(([role]) => role !== "target").flatMap(([, refs]) => refs));
@@ -866,8 +855,8 @@ function linkedEntry(r) {
         h += "<p>We recorded this term when matching measurements to recommendations. The table shows the connection we made. A source can discuss a topic without endorsing every test we linked to it.</p>";
         h += table(["Measurement we screened", "Connection", "Source"], [...targets].map((id) => {
             const q = proposalById[id], prior = r.priorMatches?.[id];
-            const d = prior || measures[q.metric].decisions[2], doc = book.docs[d.doc];
-            const status = prior ? "Earlier match. Excluded at definition." : d.match;
+            const d = prior || measures[q.metric].decisions[6], doc = book.docs[d.doc];
+            const status = prior ? "Earlier match. Excluded at " + stepLabel(measures[q.metric].exit) + "." : d.match;
             return [metricLink(q.metric), tex(status), sourceLink(doc.url, doc.source)];
         }));
     }
@@ -881,8 +870,8 @@ function showEntry(k) {
         return (
             step("Measurement family · " + r.domain, r.name, familySize(f) + " " + tex(f.unit)) +
             `<p>${tex(f.scope)}</p><p>${sourceLink(r.urls[0], f.catalogue)}</p>
-    <h2>${f.terminal ? pathLink("r" + f.terminal, familyDecision(f)) : "Members have different outcomes"}</h2>
-    <p>${tex(f.why)}</p><p class="share">${f.terminal ? "This exclusion applies to the whole group as defined here. Individual examples may stop at an earlier round." : "This count describes the catalogue. Its members have no single exclusion."} We counted this as one family entry.</p>
+    <h2>${f.stop_step ? pathLink("r" + (f.stop_step - 1), familyDecision(f)) : "Members have different outcomes"}</h2>
+    <p>${tex(f.why)}</p><p class="share">${f.stop_step ? "This exclusion applies to the whole group as defined here. Individual examples may stop at an earlier step." : "This count describes the catalogue. Its members have no single exclusion."} We counted this as one family entry.</p>
     <h2>Examples</h2><p>${tex(f.samples)}</p><h3>Related entries screened individually</h3>` +
             table(
                 ["Entry", "What we counted", "Disposition"],
@@ -975,48 +964,23 @@ function initial(m) {
         tex(m.definition || "Reported in " + m.unit + ".") + (q[1] ? " " + tex(q[1].reason) : ""),
     );
     if (m.exit === 1) return h;
-    let d = q[2],
-        doc = d && book.docs[d.doc];
-    h += rowT(
-        2,
-        !!d,
-        d
-            ? `<p>${tex(d.match)} · ${inventoryNames[m.entry]?.target ? entryLink(inventoryNames[m.entry].target) : tex(d.target)}</p>${d.note ? `<p>${tex(d.note)}</p>` : ""}${sourceLink(doc.url, doc.source)} ${d.ref && d.ref !== doc.url ? sourceLink(d.ref, "Additional record") : ""}`
-            : m.unmatched
-              ? tex(m.unmatched)
-              : `No recognition match was recorded for this specific result or a related construct in the ${pathLink("sources", "chosen sources")}. The archive has no per-entry negative search notes.`,
-    );
-    if (!d) return h;
-    h += rowT(
-        3,
-        !q[3],
-        q[3]
-            ? tex(q[3].reason) + " " + sourceLink(q[3].source, "Evidence")
-            : "No age input recorded for this version.",
-    );
-    if (q[3]) return h;
-    h += rowT(
-        4,
-        !q[4],
-        q[4]
-            ? tex(q[4].reason)
-            : "Classified as a state or capacity. Only exclusions have separate behavior notes.",
-    );
-    if (q[4]) return h;
-    const e = q[5],
-        a = book.routes[e.route];
-    h += rowT(
-        5,
-        e.allow,
-        `<p><b>${tex(e.route)}.</b> ${tex(a.definition)}</p>${sourceLink(a.reference || a.source, "Route evidence")}${e.prior_allow == null ? '<p class="sub">New to this screen.</p>' : e.allow !== e.prior_allow ? `<p class="sub">Earlier edition · ${e.prior_allow ? "kept" : "excluded"} under ${tex(e.prior_route)}.</p>` : ""}`,
-    );
+    for (const i of [2, 3, 4]) {
+        const d = q[i];
+        h += rowT(i, d.allow, decisionText(d) + " " + sourceLink(d.reference || d.source, "Evidence"));
+        if (!d.allow) return h;
+    }
+    const e = q[5], a = book.routes[e.route];
+    h += rowT(5, e.allow,
+        `<p><b>${tex(e.route)}.</b> ${tex(a.definition)}</p>${sourceLink(a.reference || a.source, "Route evidence")}`);
     if (!e.allow) return h;
-    const b = q[6];
-    h += rowT(6, b.allow, tex(b.note) + " " + sourceLink(b.reference, "Synthesis"));
+    const d = q[6], doc = book.docs[d.doc];
+    h += rowT(6, d.allow, d.allow
+        ? `<p>${tex(d.match)} · ${inventoryNames[m.entry]?.target ? entryLink(inventoryNames[m.entry].target) : tex(d.target)}</p>${d.note ? `<p>${tex(d.note)}</p>` : ""}${sourceLink(doc.url, doc.source)} ${d.ref && d.ref !== doc.url ? sourceLink(d.ref, "Additional record") : ""}`
+        : tex(d.reason) + " " + pathLink("sources", "Recommendation sources"));
+    if (!d.allow) return h;
+    const b = q[7];
+    h += rowT(7, b.allow, tex(b.note) + reviewLink(b, true));
     if (!b.allow) return h;
-    const c = q[7];
-    h += rowT(7, c.allow, tex(c.reason) + " " + sourceLink(c.reference, "Evidence"));
-    if (!c.allow) return h;
     const l = m.link,
         av = m.availability;
     h += `<h2>Which data did we find?</h2><p><b>${tex(av.status)}.</b> ${sourceLink(l.source, l.search || "Search record")} ${tex(l.detail || av.note)} ${sourceLink(l.alternate, "Another source")}</p>`;
@@ -1235,12 +1199,12 @@ function showMetric(k, which) {
 }
 function showDocs() {
     const counts = countsBy(
-        allMetrics.filter((m) => m.decisions[2]),
-        (m) => m.decisions[2].doc,
+        allMetrics.filter((m) => m.decisions[6]?.allow),
+        (m) => m.decisions[6].doc,
     );
     return (
         step(
-            stepLabel(2),
+            stepLabel(6),
             "What counted as recognition?",
             "We included clinical recommendations, performance guidance and popular protocols. This choice reflects the project’s priorities. The sources differ in authority. Zero means no retained measurement cited that source as its recorded match.",
         ) +
@@ -1249,11 +1213,11 @@ function showDocs() {
             Object.values(book.docs).map((d) => [
                 sourceLink(d.url, d.source),
                 tex(d.area),
-                counts[d.doc] || 0,
+                counts[d.doc] ? pathLink("r6/kept?source=" + d.doc, fmt(counts[d.doc])) : 0,
             ]),
             [2],
         ) +
-        pages(["r2", "Review the matches"], ["r3", roundNames[3]])
+        pages(["r6", "Review the matches"], ["r7", roundNames[7]])
     );
 }
 function cohortDetails(src) {
@@ -1276,7 +1240,7 @@ function showSurveys() {
             "Where did follow-up come from?",
             "The study that tells us how fast younger adults can rise from a chair needn’t be the one that follows older adults after the test. The survival comparison always uses measurements and follow-up from the same people.",
         ) +
-        `<p>We split ${new Set(people.flatMap(s => Object.keys(book.participation[s].sources.development))).size} samples into training and internal test groups, reserving about 30% within each for testing. Two later US waves (2015–18) provide a separate test. The US hormone study from 2021–23 supplies age profiles only.</p>
+        `<p>We split ${new Set(people.flatMap(s => Object.keys(book.participation[s].sources.development))).size} samples into training and internal test groups, reserving about 30% within each for testing. Two later US waves (2015–18) provide a separate test. The 2021–23 US examinations supply age profiles for hormones and cuff readings only.</p>
         <p>${docLink("cohorts", "What changed when we included more studies")}</p>` +
         "<h2>Where did the training comparisons come from?</h2>" +
         "<p>The previous search included NHANES III and 1999–2014. We added NHANES I and II, two Costa Rican cohorts and two Japanese cohorts. The six additions supplied about half the weight in the training pairs. Each person can appear in several pairs.</p>" +

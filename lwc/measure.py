@@ -11,7 +11,7 @@ import pandas as pd
 from scipy.special import expit
 
 from .catalogue import replay
-from .cohorts import independent_exams
+from .cohorts import AGE_ONLY, NOMURA, PRE, RC, independent_exams
 from .files import RESULTS, write_json
 from .inputs import FI_BOUNDS
 from .legacy import historical
@@ -44,6 +44,19 @@ def average_bp(a, b, c):
     # Drop zero diastolics in mixed sets. Require two actual positive readings.
     valid = d.where(d.gt(0))
     return valid.mean(axis=1).where(valid.count(axis=1) >= 2)
+
+
+def cuff_readings(d, put, *, primary=False):
+    """Keep the automatic protocol distinct when both techniques were used."""
+    for prefix, k in [("BPXOSY", 742), ("BPXODI", 556), ("BPXOPLS", 687)]:
+        trials = [d[prefix + str(j)] for j in (1, 2, 3)]
+        value = average_bp(*trials)
+        put(k, value)
+        if primary and k in (742, 556):
+            put(7 if k == 742 else 8, value)
+        if primary and k == 742:
+            for reading, field in zip(trials[:2], (528, 529), strict=True):
+                put(field, reading.where(reading.gt(0)))
 
 
 def ecg(put, rate, qrs, qt):
@@ -92,6 +105,9 @@ def common(d, put, get, ht, wt, fvc1, fvc, fev6, fast_hours, tg, glucose, insuli
     put(85, glucose)
     put(951, insulin)
     put(6603, glucose * insulin / 405)
+    # HOMA1-β is undefined at 3.5 mmol/L and unphysical below it.
+    delta = glucose / 18 - 3.5
+    put(6644, 20 * insulin.where(insulin.gt(0)) / delta.where(delta.gt(0)))
     put(6645, 1 / (np.log10(glucose) + np.log10(insulin)))
     put(97, tg)
     put(6626, np.log(tg * glucose / 2))
@@ -322,6 +338,7 @@ DIRECT = {
     438: "BMXSUB",
     474: "BMXTRI",
     506: "LBXP1",
+    508: "LBDP3",
     528: "BPXSY1",
     529: "BPXSY2",
     792: "LBXSCK",
@@ -372,7 +389,7 @@ def continuous(d, put, get):
     put(7, average_bp(*(field(f"BPXSY{k}") for k in (1, 2, 3))))
     put(8, average_bp(*(field(f"BPXDI{k}") for k in (1, 2, 3))))
     if "BPXOPLS1" in d:
-        put(687, average_bp(d.BPXOPLS1, d.BPXOPLS2, d.BPXOPLS3))
+        cuff_readings(d, put)
     # US creatinine assays changed calibration in several cycles.
     v = field("LBXSCR LBDSCR")
     if wave == "A":
@@ -459,13 +476,15 @@ def continuous(d, put, get):
     )
 
 
-FAST = {85, 847, 951, 953, 961, 6603, 6645}
+FAST = {85, 847, 951, 953, 961, 6603, 6644, 6645}
 TRIG = {93, 97, 1229, 1230, 2655, 2719, 6626, 6640, 7077, 7079, 7080, 7081, 7082, 7083, 7084, 7085}
 THYROID = {136, 137, 1111, 1112, 1113, 1215, 1216}
 SEX_STEROIDS = {139, 848, 1093, 1098, 1100, 1104, 7087}
 
 
 def design_weight(d, wave, k):
+    if wave == AGE_ONLY and k == 1097:
+        return d.WTPH2YR
     if wave == "III":
         if k in (FAST | TRIG) - {847, 953, 961}:
             return d.WTPFSD6
@@ -482,7 +501,7 @@ def design_weight(d, wave, k):
             return d.special_weight
         return d.weight
     if wave == "I-1971":
-        if k in (7, 8, 109, 110, 111, 112, 115, 529, 558, 718, 850, 864):
+        if k in (7, 8, 109, 110, 111, 112, 115, 529, 545, 558, 678, 682, 690, 691, 718, 850, 864):
             return d.SWDP4
         if k in (10, 123, 124, 127, 128, 129, 133, 135):
             return d.SWSP2
@@ -541,7 +560,9 @@ def measure(d, eligible, *, ages=(20, 79)):
     elif wave in WAVES:
         continuous(d, put, get)
     else:
-        if wave == "II-1976":
+        if wave == AGE_ONLY:
+            cuff_readings(d, put, primary=True)
+        if wave in ("I-1971", "II-1976"):
             ecg(
                 put,
                 d.ECPRATE.where(d.ECPRATE.between(20, 250)),
@@ -570,6 +591,15 @@ def measure(d, eligible, *, ages=(20, 79)):
             empty,
             empty,
         )
+    if wave in (PRE, RC, NOMURA):
+        # Two seated, automated upper-arm readings also supply the general mean.
+        put(742, get(7))
+        put(556, get(8))
+    if wave in ("I-1971", "II-1976", "III"):
+        # Keep true signed angles. The unavailable codes are 8888 and 888.
+        put(678, d.ECPAXIS1.where(d.ECPAXIS1.between(-180, 180)))
+        put(682, d.ECPPR.where(d.ECPPR.between(1, 887)))
+    put(779, get(111) - get(113) - get(114))
     finite = {k: x for k, x in data.items() if k in eligible and x.notna().any()}
     wts = {k: design_weight(d, wave, k) for k in finite}
     wt = pd.DataFrame(wts, index=d.index)

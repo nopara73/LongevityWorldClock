@@ -4,7 +4,7 @@ The earlier sections below preserve the choices that led to the [first panels](h
 
 ## Uncertainty in estimated measurements
 
-A pilot on the men's development sample selected sleep regularity as the best single approximation to the full fitted score. Most participants never wore the monitor. In the absence of a measurement, a prediction of the sleep test from blood, breathing and body composition can be a proxy for the entire panel. A score trained on the imputed mean alone can make an unreliable test look unusually attractive. We therefore include a penalty for the conditional uncertainty of unobserved values before cross-validation. We will also fit the unpenalized-for-missingness variant as a sensitivity check. The calculation is in [the model specification](model.md).
+A pilot on the men's development sample selected sleep regularity as the best single approximation to the full fitted score. Most participants never wore the monitor. In the absence of a measurement, a prediction of the sleep test from blood, breathing and body composition can be a proxy for the entire panel. A score trained on the imputed mean alone can make an unreliable test look unusually attractive. We therefore include a penalty for the conditional uncertainty of unobserved values before cross-validation. We will also fit the unpenalized-for-missingness variant as a sensitivity check. The calculation is in [the model specification](fitting.md).
 
 ## Common measurements
 
@@ -69,7 +69,7 @@ Three more tests passed in women for the first time. Best grip, CRP and presenti
 
 ### Same people, different curve
 
-The original surveys used weights representing different population sizes. Some added studies assign each person a weight of one. Combining those weights directly would let one person in a national survey count as much as thousands in another study. For each test and sex we divided weights by their mean within each sample before fitting [age curves](surveys.md). Within a sample, people kept their relative weights.
+The original surveys used weights representing different population sizes. Some added studies assign each person a weight of one. Combining those weights directly would let one person in a national survey count as much as thousands in another study. For each test and sex we divided weights by their mean within each sample before fitting [age curves](trajectories.md). Within a sample, people kept their relative weights.
 
 We checked the effect of that change with the same 7,935 men and 8,480 women who had FI-Lab measurements in both versions. The table shows the fitted median fraction of the 17 results outside their specified ranges at ages 20 and 79.
 
@@ -80,4 +80,10 @@ We checked the effect of that change with the same 7,935 men and 8,480 women who
 
 The observed age bands still shift between two and three abnormal results. The fitted median, which allows each survey its own starting level, is now flat. [FI-Lab](https://nopara73.github.io/LongevityWorldClock/research/#test/6615) therefore failed the age trend check despite its earlier association with mortality. In women the same weighting change moved the [visual acuity](https://nopara73.github.io/LongevityWorldClock/research/#test/1770/women) curve the other way. With the same 7,596 women, the fitted endpoints changed from 0.096 and 0.106 to 0.0005 and 0.101 logMAR. Decisions on measurements with only a few common values can be sensitive to this choice.
 
-[Download the previous study browser](https://github.com/nopara73/LongevityWorldClock/releases/download/v2026-12-21.12/Longevity-World-Clock-Study.html) · [Current age curves](https://nopara73.github.io/LongevityWorldClock/research/#r9) · [Studies and protocol differences](cohorts.md)
+## Reordering the screen
+
+We moved recognition behind the practical checks. A measurement can now fail access before we look for recommendations. We also reran the data search on the additional qualifying measurements. [Before and after, including every new candidate that reached the data search](screen-history.md).
+
+The [earlier snapshots](../provenance/screen-history.json) keep the former filter order, list entering the data search and sex-specific finalists. The reanalysis uses previously seen evaluation samples.
+
+[Download the previous study browser](https://github.com/nopara73/LongevityWorldClock/releases/download/v2026-12-21.12/Longevity-World-Clock-Study.html) · [Current age curves](https://nopara73.github.io/LongevityWorldClock/research/#step-10) · [Studies and protocol differences](cohorts.md)

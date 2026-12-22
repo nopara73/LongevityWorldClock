@@ -27,28 +27,28 @@ ROUNDS = [
         "Blood pressure gives us at least two readings. Two names for the same result count once. A health rating stays subjective on a scale of 1 to 10, so we removed ratings and scores that require them.",
     ),
     (
-        TITLES["recognition"],
-        "A recommendation can name the measurement or the ability it tests. A timed run can qualify through aerobic fitness. Our choice of {documents} sources shaped this list. An unmatched entry means we recorded no match in those sources.",
-    ),
-    (
         "Does the result already use age?",
         "Some scores compare you with people your age before you even see the number. We kept measures that can be calculated without your birthday so that a change of birthday alone can never move the clock.",
     ),
     (
         "What does the test measure?",
-        "Exercise minutes describe a habit. A timed effort measures capacity. We kept measured states and abilities, and removed behavior, intake and adherence scores.",
+        "Exercise minutes describe a habit. A timed effort measures capacity. We removed behavior, intake and adherence scores. We also set aside tests of exposure, even when the exposure was involuntary.",
+    ),
+    (
+        "Can the result change?",
+        "Height is practically fixed in adults. Waist divided by height can change. We applied this judgment to the result, allowing fixed ingredients. Whether a change helps someone live longer is still open.",
     ),
     (
         "Can you get the exact reading?",
         "A dentist can look at your gums. A routine visit rarely gives you the average attachment loss across a specified set of sites. We required the number itself, or all its ingredients, at the effort of a home test, a common gym visit or routine outpatient bloodwork.",
     ),
     (
-        "Has anyone studied this measurement?",
-        "We looked for a systematic review or meta-analysis dedicated to the measurement. A separate pooled analysis within a broader review counts. Appearing in a list of outcomes is insufficient. We did not require a study of mortality here.",
+        TITLES["recognition"],
+        "A recommendation can name the measurement or the ability it tests. A timed run can qualify through aerobic fitness. Our choice of {documents} sources shaped this list. An unmatched entry means we recorded no match in those sources.",
     ),
     (
-        "Can the result change?",
-        "Height is practically fixed in adults. Waist divided by height can change. We applied this judgment to the result, allowing fixed ingredients. Whether a change helps someone live longer is still open.",
+        "Has anyone studied this measurement?",
+        "We looked for a systematic review or meta-analysis dedicated to the measurement. A separate pooled analysis within a broader review counts. Appearing in a list of outcomes is insufficient. We did not require a study of mortality here.",
     ),
     (
         "Do we have the right data?",
@@ -74,6 +74,7 @@ def catalogue():
     sources = indexed(lines("sources"), "ref")
     metrics = {}
     raw = {}
+    matches = lookup("recognition")
     matched = lookup("linkage")
     directions = lookup("directions") | lookup("direction_updates")
     curve = lookup("phases")
@@ -87,8 +88,8 @@ def catalogue():
         if "backfill" in entry:
             for ref in entry["backfill"].get("target", []):
                 metric = ledger.proposals[ref]["metric"]
-                record = ledger.evidence[2][metric]
-                if metric not in ledger.stages[1]:
+                record = matches[metric]
+                if metric not in ledger.stages[6]:
                     entry.setdefault("priorMatches", {})[ref] = record
                 doc = record["doc"]
                 url = ledger.docs[doc]["url"]
@@ -167,8 +168,13 @@ def check_counts(browse, study):
     if Counter(r["decision"] for r in entries) != study.screen["decisions"]:
         raise ValueError("Incomplete list of splits, mergers or ratings")
     for step, count in enumerate(totals[1:], 1):
+        if step >= 2:
+            for k in stages[step - 1]:
+                record = measures[k]["decisions"].get(step)
+                if not record or record["allow"] is not (k in stages[step]):
+                    raise ValueError(f"Missing or inconsistent decision for {k} in Step {step + 1}")
         if sum((r["exit"] or 12) > step for r in measures.values()) != count:
-            raise ValueError(f"Measurement count changed in Round {step}")
+            raise ValueError(f"Measurement count changed in Step {step + 1}")
     for i in range(8, 12):
         counts = study.phases["summary"][f"r{i}"] if i < 11 else study.screening["summary"]
         groups = [
@@ -177,9 +183,9 @@ def check_counts(browse, study):
         ]
         a, b = groups
         if counts != dict(men=len(a), women=len(b), either=len(a | b), both=len(a & b)):
-            raise ValueError(f"Sex-specific counts changed in Round {i}")
+            raise ValueError(f"Sex-specific counts changed in Step {i + 1}")
         if sum((r["exit"] or 12) > i for r in measures.values()) != counts["either"]:
-            raise ValueError(f"Combined counts changed in Round {i}")
+            raise ValueError(f"Combined counts changed in Step {i + 1}")
     for side in SIDES:
         fit = study[side]["formula"]
         kept = {
@@ -202,6 +208,13 @@ def for_readers(info, study):
     validate(info)
     cat = catalogue()
     check_counts(cat, study)
+    cited = {
+        review["reference"]
+        for m in cat["metrics"].values()
+        if (review := m["decisions"].get(7)) and review.get("reference")
+    }
+    if cited != study.review_titles.keys():
+        raise ValueError("The Step 8 bibliography and cited papers differ")
     calculators = payload(study)
     models = {}
     for side in SIDES:
@@ -256,6 +269,9 @@ def for_readers(info, study):
         },
         fields=FIELDS,
         previous=study.comparison,
+        history=study.history,
+        newReviews=study.new_reviews,
+        bibliography=study.review_titles,
         tuning=study.tuning,
         controls=dataset("controls"),
         experiments={

@@ -6,12 +6,12 @@ from zipfile import ZipFile
 import numpy as np
 import pandas as pd
 
-from .source import RAW, indexed
+from .source import RAW, indexed, xpt
 
 PRE, RC = "CRELES-2005", "CRELES-2010"
 NOMURA = "Nomura-2014"
 HIDAKA = "Hidaka-1993"
-HORMONES = "US-2021"
+AGE_ONLY = "US-2021"
 CR_ARCHIVES = {PRE: "11002822", RC: "11002816", "survival": "11002819"}
 
 
@@ -245,16 +245,16 @@ def hidaka():
     return d
 
 
-def hormone_reference():
-    """An age-distribution source only. It has no released death linkage."""
-
-    def read(name):
-        return indexed(pd.read_sas(RAW / (name + "_L.xpt"), format="xport"))
-
-    x = read("DEMO").join(read("TST")[["LBXDHE", "WTPH2YR"]], validate="1:1")
-    d = x[["RIDAGEYR", "RIAGENDR", "SDMVSTRA", "SDMVPSU", "WTPH2YR", "LBXDHE"]].copy()
-    d.columns = ["age", "sex", "stratum", "psu", "weight", "v1097"]
-    d["wave"] = HORMONES
+def us_reference():
+    """Age profiles only. Examination and phlebotomy have different survey weights."""
+    d = xpt("DEMO_L")[["RIDAGEYR", "RIAGENDR", "SDMVSTRA", "SDMVPSU", "WTMEC2YR"]].copy()
+    d.columns = ["age", "sex", "stratum", "psu", "weight"]
+    for table in (xpt("TST_L")[["LBXDHE", "WTPH2YR"]], xpt("BPXO_L")):
+        if not table.index.isin(d.index).all():
+            raise ValueError("Unmatched US reference examination")
+        d = d.join(table, validate="1:1")
+    d = d.rename(columns={"LBXDHE": "v1097"})
+    d["wave"] = AGE_ONLY
     d["dead"] = d["months"] = np.nan
     return d.loc[d.weight.gt(0)].copy()
 
@@ -263,4 +263,4 @@ def independent_exams():
     yield from creles()
     yield nomura()
     yield hidaka()
-    yield hormone_reference()
+    yield us_reference()

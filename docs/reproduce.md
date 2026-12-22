@@ -38,7 +38,7 @@ The runner sets each numerical thread pool to one and executes the following mod
 | Command after `python -m` | Product |
 |---|---|
 | `lwc.files` | SHA-256 and byte count for each source |
-| `lwc.catalogue` | Inventory and seven selection rounds |
+| `lwc.catalogue` | Steps 1–8, from inventory to dedicated reviews |
 | `lwc.measure` | Participant, measurement and weight tables |
 | `lwc.age` | Development-only weighted median profiles |
 | `lwc.phases` | Recorded visual assessments and age windows |

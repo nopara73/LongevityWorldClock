@@ -20,14 +20,13 @@ def criteria(study):
     values = {
         **screen,
         **screen["decisions"],
-        **study.access,
+        **{f"corrected_{k}": v for k, v in screen["corrections"].items()},
         **study.screening["summary"],
         **{f"n{i}": n for i, n in enumerate(totals)},
-        **{f"drop{i}": totals[i - 1] - totals[i] for i in (5, 6, 7)},
+        **{f"drop{i}": totals[i - 1] - totals[i] for i in range(2, 8)},
         **{f"tests_{s}": sum(t["sex"] == i for t in tests) for i, s in enumerate(SIDES, 1)},
         "catalogue": study.catalogue_additions,
         "sources": len(lines("sources")),
-        "reviewed_out": screen["decisions"]["retain"] - totals[1],
         "omitted": totals[0] - screen["backfilled"] - screen["represented_seeds"],
         "measured": sum(r["status"] == "Measured" for r in dataset("availability")),
         "n8": study.phases["summary"]["r8"]["either"],
@@ -36,7 +35,58 @@ def criteria(study):
         "hits": sum(len(extra[s]["nonlinear_hits"]) for s in SIDES),
     }
     template = Path(__file__).with_name("criteria.md.in").read_text(encoding="utf8")
-    return re.sub(r"@@(\w+)@@", lambda match: f"{values[match[1]]:,}", template)
+    values["sensitivity"] = age_checks(study)
+    return re.sub(
+        r"@@(\w+)@@",
+        lambda match: format(values[match[1]], "" if isinstance(values[match[1]], str) else ","),
+        template,
+    )
+
+
+def age_checks(study):
+    old = study.history
+    ages = [
+        "| Measurement | Sex | Former bracket | New bracket | Outcome |",
+        "|---|---|---:|---:|---|",
+    ]
+
+    def bracket(profile):
+        return "–".join(map(str, profile["bracket"]))
+
+    for row in old["prior_phases"]:
+        k, sex = row["metric"], row["sex"]
+        new = study.phase[sex, k]
+        ages.append(
+            f"| {cell(study.names[k])} | {SIDES[sex - 1].title()} | {bracket(row)} | {bracket(new)} | {new['reason']} |"
+        )
+    a = old["prior_screening"][0]
+    b = study.single[a["sex"], a["metric"]]
+    if (
+        b["metric"] != 529
+        or not b["pass"]
+        or any(t["metric"] == b["metric"] for t in study["women"]["formula"]["terms"])
+    ):
+        raise ValueError("Revisit the interpretation of the second pressure reading")
+    rows = [
+        "| Measurement | Sex | Removed / measured | Largest shift in fitted median |",
+        "|---|---|---:|---:|",
+    ]
+    for r in study.supplement["profile_sensitivity"]:
+        k, sex = r["metric"], r["sex"]
+        unit = study.phase[sex, k]["unit"]
+        rows.append(
+            f"| {cell(study.names[k])} | {SIDES[sex - 1].title()} | {r['removed']:,} / {r['n']:,} | {value(r['max_delta'])} {unit} |"
+        )
+    return "\n\n".join(
+        [
+            "Extra surveys shifted some five-year brackets. These are descriptive references. An apparent shift of a decade in the fitted low point of QT can leave the decision unchanged.",
+            "\n".join(ages),
+            f"For the second systolic reading in women, eligibility widened from {a['n']:,} participants and {a['deaths']:,} deaths in [{old['edition']}](https://github.com/nopara73/LongevityWorldClock/tree/{old['edition']}) to {b['n']:,} participants and {b['deaths']:,} deaths. C went from {a['c']:.5f} to {b['c']:.5f}. We use the visit average in the equation.",
+            "We also checked unusual readings in two ECG fields and two calculated measures. The main profiles used the recorded values after protocol checks. In a separate sensitivity analysis we removed observations below the 0.1st or above the 99.9th percentile in each development sex stratum. We used unweighted percentiles for this exclusion and refitted the weighted median at each age. The table reports the largest absolute change over the ages covered by both fits.",
+            "\n".join(rows),
+            "This is a check on the influence of extreme records. It cannot verify the accuracy of an individual measurement. [Calculation](../lwc/supplement.py) · [Results](../results/supplement.json)",
+        ]
+    )
 
 
 def cell(x):
@@ -65,13 +115,15 @@ def access_changes(study):
     rows = lines("access")
     previous = sum(x["prior_allow"] is True for x in rows)
     kept = sum(x["allow"] for x in rows)
-    if kept != study.screen["rounds"][5]:
+    if kept != study.history["counts"]["access"]:
         raise ValueError("Change log and access screen disagree")
     result = [
-        "# Changes to the accessibility screen",
+        f"# Historical access decisions · {study.history['edition']}",
+        "These two earlier screens considered only measurements with a recommendation match. "
+        "The [current screen](access.md) assesses practical access earlier.",
         f"Of {len(rows):,} candidates, {kept:,} passed. The earlier screen accepted "
         f"{previous} out of {sum(x['prior_allow'] is not None for x in rows):,}. "
-        "See the [rule and the full set of decisions](access.md).",
+        "See the [comparison with this release](screen-history.md).",
     ]
     for heading, prior, now in [
         ("No longer accessible", True, False),
@@ -82,7 +134,7 @@ def access_changes(study):
             x for x in rows if x["prior_allow"] is prior and (now is None or x["allow"] is now)
         ]
         result.append(f"## {heading} · {len(selected)}")
-        table = ["| ID | Measurement | Prior route | Current decision |", "|---:|---|---|---|"]
+        table = ["| ID | Measurement | Prior route | Archived decision |", "|---:|---|---|---|"]
         selected.sort(key=lambda x: (x["route"], x["measure"].casefold()))
         routes = {}
         for x in selected:
@@ -156,8 +208,10 @@ def appendix(study):
         detail = rows.metric(k)
         sides = " | ".join(disposition(detail[side]) for side in SIDES)
         review = reviews[k]["reference"]
+        record = study.review_titles[review]
+        label = cell(f"{record['journal']} · {record['year']}")
         review = review.replace("(", "%28").replace(")", "%29")
-        table.append(f"| {k} | {cell(item['name'])} | {sides} | [Source]({review}) |")
+        table.append(f"| {k} | {cell(item['name'])} | {sides} | [{label}]({review}) |")
     content.extend(
         [
             "\n".join(table),

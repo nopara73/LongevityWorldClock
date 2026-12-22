@@ -13,7 +13,9 @@ python -m lwc.trace --metric 53
 
 The lookup matches normalized fragments of measurement names, including Unicode subscripts. Use `raw` for an inventory row, `entry` for a quantitative translation and `metric` for a canonical measurement. The identifiers are separate. One starting item can yield several measurements, and multiple entries can refer to one metric.
 
-`exit` records the first failed filter using the original workbook keys. The [public steps](../README.md#steps-to-reproduce) combine related filters. After modifiability, each sex has its own record. `joint` indicates a term kept for the single-marker results and excluded from the joint fit for the listed reason. `selection` means full panel only. A null exit with a term number identifies an input to the published equation. [Full disposition and mortality table](../docs/eligibility.md)
+The [review bibliography](review-titles.json) maps Step 8 citations to their titles, journals and publication years. We fetched the metadata from [Europe PMC](https://europepmc.org/RestfulWebService) by PMID or PMCID and [Crossref](https://api.crossref.org/) by DOI. It includes related papers we rejected. The [decisions](../evidence/reviews.jsonl) explain which reviews counted. To check a result, open the measurement or search Step 8 by title or PMID.
+
+The command reports the first failed [public step](../README.md#steps-to-reproduce) in `exit`. After the review check each sex has its own record. The internal list indices begin at zero, so the command adds one to a numerical index for display. `joint` indicates a term kept for the single-marker results and excluded from the joint fit for the listed reason. `selection` means full panel only. A null exit with a term number identifies an input to the published equation. [Full disposition and mortality table](../docs/eligibility.md)
 
 ## Comparing catalogues
 
@@ -29,7 +31,7 @@ The [inventory builder](../lwc/backfill.py) checks proposals, recommendation wor
 
 ## Recovering the original exclusions
 
-Of the original 8,900 rows, 7,593 have a quantitative mapping in the workbook history. Every one of the other 1,307 is in the [initial exclusions](initial-exclusions.jsonl). The archive contains historical classifications. Some are wrong. We recovered the explanations after the first fit. The current analysis restores row 1221 as metric 7074 and preserves the original error under `history`. The 121 [additional candidates](../docs/coverage.md) have IDs 8907–9027. Family entries begin at 100001. They carry no individual metric codes. See the [change table](../docs/access-changes.md).
+Of the original 8,900 rows, 7,593 have a quantitative mapping in the workbook history. Every one of the other 1,307 is in the [initial exclusions](initial-exclusions.jsonl). The archive contains historical classifications. Some are wrong. We recovered the explanations after the first fit. The current analysis restores row 1221 as metric 7074 and preserves the original error under `history`. The 121 [additional candidates](../docs/coverage.md) have IDs 8907–9027. Family entries begin at 100001. They carry no individual metric codes. See the [comparison of screens](../docs/screen-history.md) and [earlier access decisions](../docs/access-changes.md).
 
 | First recorded reason | Rows |
 |---|---:|

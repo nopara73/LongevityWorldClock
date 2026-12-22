@@ -51,7 +51,7 @@ def waist_graphs(doc, profile, y):
 def curve_comparison(doc, s):
     waist, protein, change = examples(s)
     y = doc.begin(
-        "Further results    /    Nonlinear effects",
+        "Step 13   /   Interpreting a fitted curve",
         "Waist size enters the equation twice",
         "The women’s equation uses both waist circumference and the waist-to-thigh ratio. "
         "Reading just the first curve can reverse the conclusion about a 10 cm difference.",

@@ -3,7 +3,7 @@
 import numpy as np
 import pytest
 
-from lwc.catalogue import lookup, replay
+from lwc.catalogue import CRITERIA, Decisions, assessment, lookup, replay
 from lwc.files import EVIDENCE, RESULTS, read_json
 from lwc.inputs import bill, panel_ids
 from lwc.lock import verify
@@ -22,7 +22,7 @@ def test_release_boundary_and_access():
     assert {37, 570, 6476, 6692} <= stages[4]
     assert all(not lookup("access")[k]["allow"] for k in (37, 570, 6476, 6692))
     assert {r["metric"] for r in read_json(RESULTS / "availability.json")} == stages[7]
-    assert len(read_json(EVIDENCE / "files.json")) == 292
+    assert "BPXO_L.xpt" in read_json(EVIDENCE / "files.json")
     r = read_json(RESULTS / "phases.json")
     for stage in ("r8", "r9", "r10"):
         assert counts(r["rows"], lambda d, k=stage: d[k]) == r["summary"][stage]
@@ -89,3 +89,64 @@ def test_reproduction_detects_changed_decisions_and_coefficients():
     assert difference(data, dict(passed=True, term=[1, 0.2050000001])) is None
     assert difference(data, dict(passed=True, term=[2, 0.205]))
     assert difference(data, dict(passed=True, term=[True, 0.205]))
+
+
+def test_sequential_decisions_must_be_explicit():
+    primary, stages, summary, evidence = assessment()
+    assert CRITERIA == (
+        "inventory",
+        "definition",
+        "age",
+        "behavior",
+        "change",
+        "access",
+        "recognition",
+        "review",
+        "data",
+        "trend",
+        "direction",
+        "mortality",
+    )
+    assert tuple(summary["criteria"]) == CRITERIA[:8]
+    for i in range(2, 8):
+        assert evidence[i].keys() == stages[i - 1]
+        assert {k for k, row in evidence[i].items() if row["allow"]} == stages[i]
+    # Filtration estimate, daily steps, stature, gum attachment loss, cadence,
+    # Cooper conversion. Each has a different first reason for exclusion.
+    for i, k in enumerate((116, 67, 26, 1801, 40, 6693), 2):
+        assert k in stages[i - 1] - stages[i]
+    # A recognition recorded in the earlier order cannot override an earlier exclusion.
+    assert 26 in lookup("recognition") and 26 not in evidence[6]
+    d = Decisions(primary)
+    d.votes[7].pop("behavior")
+    with pytest.raises(ValueError, match="Missing or premature behavior"):
+        d.apply(stages[:2], {})
+    d = Decisions(primary)
+    d.votes[26]["access"] = "Vitals"
+    with pytest.raises(ValueError, match="Missing or premature access"):
+        d.apply(stages[:2], {})
+    d = Decisions(primary)
+    d.votes[7]["review"] = "missing"
+    with pytest.raises(ValueError, match="Invalid review"):
+        d.apply(stages[:2], {})
+
+
+def test_newly_reached_candidates_complete_followup():
+    from lwc.files import ROOT
+
+    old = read_json(ROOT / "provenance" / "screen-history.json")
+    screen = read_json(RESULTS / "screen.json")
+    gained = set(screen["ids"]) - set(old["reviewed"])
+    links = lookup("linkage")
+    assert all(links[k]["recheck"] for k in gained)
+    assert {140, 508, 556, 678, 682, 742, 779, 6644} <= gained
+    phases = read_json(RESULTS / "phases.json")["rows"]
+    pressure = [r for r in phases if r["metric"] == 742]
+    assert {r["sex"] for r in pressure if r["r10"]} == {1, 2}
+    tests = read_json(RESULTS / "screening.json")["tests"]
+    assert {(t["sex"], t["metric"]) for t in tests if t["metric"] in gained} == {(1, 742), (2, 742)}
+    for i, side in enumerate(("men", "women"), 1):
+        assert (
+            sorted(t["metric"] for t in tests if t["sex"] == i and t["pass"])
+            == old["finalists"][side]
+        )

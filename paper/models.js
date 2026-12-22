@@ -17,7 +17,7 @@ function byModel(s, d) {
         ? prior.toSorted((a, b) => rank(b) - rank(a))
         : [...prior].sort((a, b) => rank(b) - rank(a));
     let h = step(
-        "6 · Choosing a panel",
+        "Step 13 · Choosing a panel",
         "Which finalists give the same ranking?",
         "One person can give three blood pressure readings and a visit average. Giving every version a separate place would reward the number of columns in a survey.",
     );
@@ -94,7 +94,7 @@ function fillStory(s, d) {
     const f = d.factors,
         expl = d.audit.one_test.find((t) => t.metric === 106) || d.audit.one_test[0];
     let h = step(
-        "6 · Missing tests",
+        "Step 13 · Missing tests",
         "How do you compare tests given years apart?",
         s === "men"
             ? "Cystatin C and spirometry never occurred together in our joint sample. Other measurements, such as red cell distribution width, occur alongside both. We asked how much those overlaps tell us."
@@ -202,7 +202,7 @@ function groups(s, d, which) {
         coeff = f.weights,
         ids = f.ids;
     let h = step(
-        "6 · Redundancy",
+        "Step 13 · Redundancy",
         "How many votes should waist size get?",
         "Several ratios contain the same waist measurement. If we let every version count equally, making more ratios can change the result without measuring anything new.",
     );
@@ -245,7 +245,7 @@ function sizeStory(s, d, which) {
         u = d.audit.budgets[j],
         a = d.audit.budgets[sel - 1];
     let h = step(
-        "6 · Panel size",
+        "Step 13 · Panel size",
         "What would we lose by doing fewer tests?",
         "A coin flip already gets half the pairs right. We asked how many readings preserved 95% of the improvement above that starting point.",
     );
@@ -481,7 +481,7 @@ function bends(s, d, which) {
     const turns = c.shapes.filter((sh) => sh.turns.length).length;
     const tuning = book.tuning.results.find((r) => r.sex === c.sex && r.family === "primary");
     let h = step(
-        "6 · Choosing a panel",
+        "Step 13 · Choosing a panel",
         "Can too little and too much both matter?",
         `A straight line can only reward or penalize more. We let each term bend. In ${s}, ${turns} of ${t.length} fitted terms changed direction inside the data.`,
     );
@@ -577,7 +577,7 @@ function results(s, d) {
         p = d.path.panels;
     const ratios = r.retained;
     let h = step(
-        "7 · Testing the clock",
+        "Step 14 · Testing the clock",
         "Could the shorter list keep 95% of the gain?",
         `On the internal test it kept ${pct(ratios.fraction)} in ${s}. The 95% interval runs from ${pct(ratios.lo)} to ${pct(ratios.hi)}. It crosses the target.`,
     );
@@ -640,7 +640,7 @@ function direct(s, d) {
         n = a.measured.n;
     const path = d.path;
     let h = step(
-        "7 · Testing the clock",
+        "Step 14 · Testing the clock",
         "Who took every test?",
         n ? `We could apply the calculator to ${fmt(n)} ${s} using their own readings. These records gave ${fmt(a.measured.pairs)} comparable pairs. In the later surveys no one had every required reading.` :
             `No woman had all ${path.panels.small.fields.length} readings measured together. Only NHANES I supplied sedimentation rate, and it didn’t measure most of the other inputs.`,
@@ -692,7 +692,7 @@ function robustness(s, d) {
     const a = d.audit,
         b = d.later;
     let h = step(
-        "7 · Testing the clock",
+        "Step 14 · Testing the clock",
         "What if illness is already changing the readings?",
         "A person near death may have lost weight before the exam. We repeated the test starting with people who were still alive and under observation two or five years later.",
     );
@@ -802,7 +802,7 @@ function revisions(s, d) {
     const prior = book.previous[s],
         v = book.previous.prior;
     let h = step(
-        "7 · Testing the clock",
+        "Step 14 · Testing the clock",
         "How did the earlier equations compare?",
         "The earlier equations were fitted in nine US surveys. We opened the search to six more samples from the US, Costa Rica and Japan, then repeated the screening and fitting.",
     );
@@ -864,7 +864,7 @@ function ageExample(s, d, which) {
         result = evaluate(m, profile),
         S = result.score;
     let h = step(
-        "8 · From a score to years",
+        "Step 15 · From a score to years",
         "Follow one person through the equation",
         `Our fictional example gives ${dec(result.years, 1)} years. You can check every contribution below, or ${further(book.latest + "#example/" + s, "open this example in the live calculator")} and change a reading.`,
     );
@@ -936,7 +936,7 @@ function distribution(s, d) {
         q = r.synthetic,
         a = r.annual;
     let h = step(
-        "8 · Reference years",
+        "Step 15 · Reference years",
         "Why doesn’t the typical 20-year-old score 20?",
         `A score can be typical at several ages. Instead of picking one of them, give each adult year equal weight. Start at 18 and add the share at each age with a lower score.`,
     );
@@ -1027,7 +1027,7 @@ function recovery(s, d) {
     const r = d.reference,
         rows = Object.values(r.recovery);
     let h = step(
-        "8 · Missing readings in the reference",
+        "Step 15 · Missing readings in the reference",
         "What goes wrong if you guess once?",
         `A good single guess often lands near the middle. Guessing once for everyone can make the reference look too uniform and leave extreme scores looking rarer than they really are.`,
     );
@@ -1078,7 +1078,7 @@ function projection(s, d) {
     const r = d.reference,
         S = r.sensitivity;
     let h = step(
-        "8 · Older ages",
+        "Step 15 · Older ages",
         "Why the clock can go past 80",
         `If the last reference age were 79, the most we could add to 18 would be 62. Even the highest scores would stop at 80. Continuing beyond that point requires an assumption.`,
     );

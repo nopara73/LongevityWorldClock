@@ -164,6 +164,48 @@ def early_comparison():
     return result
 
 
+def profile_sensitivity():
+    """Post hoc sensitivity of four newly reached profiles with unusual tails.
+
+    Preserve every source-coded observation in the main fit. Use unweighted
+    quantiles in each development sex stratum for trimming only, then repeat
+    the same weighted-median estimator, including weight normalization.
+    """
+    from .age import profiles, tasks
+
+    frame, x, w = sample()
+    ids = [678, 682, 779, 6644]
+    saved = {(r["metric"], r["sex"]): r for r in read_json(RESULTS / "profiles.json")}
+    out = []
+    for k, sex, *data in tasks(frame, x[ids], w[ids]):
+        original = saved[k, sex]["reference"]
+        y = data[0]
+        lo, hi = np.quantile(y, [0.001, 0.999])
+        keep = (y >= lo) & (y <= hi)
+        new = profiles((k, sex, *[a[keep] for a in data]))["reference"]
+        start = max(original["start"], new["start"])
+        end = min(original["end"], new["end"])
+
+        baseline, trimmed = (
+            np.array(r["values"])[start - r["start"] : end - r["start"] + 1]
+            for r in (original, new)
+        )
+
+        out.append(
+            dict(
+                metric=k,
+                sex=sex,
+                n=len(y),
+                removed=int((~keep).sum()),
+                limits=[float(lo), float(hi)],
+                start=start,
+                end=end,
+                max_delta=float(np.max(abs(baseline - trimmed))),
+            )
+        )
+    return out
+
+
 def run():
     verify()
     shape = check_all()
@@ -181,6 +223,7 @@ def run():
     out = dict(
         enumeration={name(s): enumeration(s) for s in (1, 2)},
         sedimentation=early_comparison(),
+        profile_sensitivity=profile_sensitivity(),
         shapes=shape,
         counts=counts,
     )

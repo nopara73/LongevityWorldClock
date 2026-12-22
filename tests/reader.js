@@ -13,7 +13,28 @@ function checked(html, page) {
 
 for (const k of Object.keys(raw)) checked(showEntry(k), "entry " + k);
 for (const k of Object.keys(measures)) checked(showMetric(k), "measurement " + k);
-checked(showDocs(), "sources");
+const sources = showDocs();
+checked(sources, "sources");
+const recognized = catRows(6, "either", "kept");
+const bySource = Object.values(book.docs).flatMap(d => {
+    const rows = recognizedBy(recognized, d.doc);
+    const link = 'href="#step-7/kept?source=' + d.doc + '">' + fmt(rows.length) + '</a>';
+    assert.equal(sources.includes(link), rows.length > 0, d.source);
+    return rows.map(r => r.id);
+});
+assert.deepEqual(bySource.sort(), recognized.map(r => r.id).sort());
+const papers = catRows(7, "either", "all");
+for (const {m,search} of papers) {
+    const d = m.decisions[7];
+    if (!d.reference) {
+        assert.equal(d.allow, false);
+        continue;
+    }
+    const work = book.bibliography[d.reference];
+    assert.ok(work.title && work.year && work.journal);
+    assert.ok(initial(m).includes(tex(work.title)));
+    if (work.pmid) assert.ok(queryTerm({search}, String(work.pmid)));
+}
 const surveys = showSurveys();
 checked(surveys, "surveys");
 assert.ok(surveys.includes(Object.keys(book.files).length + " input files"));
@@ -40,14 +61,30 @@ for (const row of laterRows) {
 }
 assert.match(catalogueGrid([["Vitals", 1]], "inventory/backfilled", "category", "defined"),
     /from=defined&amp;category=Vitals/);
-assert.deepEqual(book.chapters.map(c => c.filters), [[0], [1], [2], [3,4,5,6,7], [8,9,10,11], [], [], []]);
+assert.deepEqual(book.chapters.map(c => c.filters), [...Array.from({length:12}, (_, i) => [i]), [], [], []]);
 assert.match(showEntry(9206), /href="#test\/7"/);
 assert.match(showEntry(9206), /href="#test\/8"/);
 assert.match(showEntry(13), /href="#entry\/9038"/);
 assert.match(showEntry(9038), /href="#entry\/13"/);
 assert.match(showEntry(9038), /href="#test\/13"/);
 assert.doesNotMatch(showEntry(9038), /href="#test\/14"/);
-assert.match(showEntry(9556), /Excluded at definition/);
+assert.match(showEntry(9556), /Excluded at Step 2 · Definitions/);
+assert.deepEqual(book.chapters.flatMap((c,i)=>c.group?[i+1]:[]),[1,3,7,9,13]);
+assert.equal(publicView("r11/kept?sex=women"), "step-12/kept?sex=women");
+assert.equal(catRows(8,"either","new").length,book.newReviews.length);
+assert.equal(catRows(1,"either","procedure").length,book.counts.corrections.procedure);
+assert.equal(catRows(1,"either","rating").length,book.counts.corrections.rating);
+assert.equal(allMetrics.filter(m=>m.decisions[6]?.allow).length,book.counts.rounds[6]);
+for(const m of allMetrics){
+    const html=showMetric(m.metric);
+    for(let n=2;n<=7;n++){
+        const reached = m.exit == null || m.exit >= n;
+        const d=m.decisions[n];
+        assert.equal(!!d,reached);
+        assert.equal(html.includes('href="#step-'+(n+1)+'"'),reached, m.metric+" in "+n);
+        if (reached) assert.equal(d.allow,m.exit!==n);
+    }
+}
 for (let i = 1; i <= 11; i++) {
     for (const side of i < 8 ? ["either"] : ["either", ...people]) {
         const kept = catRows(i, side, "kept"),

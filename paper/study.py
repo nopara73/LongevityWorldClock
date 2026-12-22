@@ -115,18 +115,13 @@ class Study:
             for r in lines("inventory")
         )
         access = lines("access")
-        self.access = dict(
-            prior=sum(r["prior_allow"] is True for r in access),
-            removed=sum(r["prior_allow"] is True and not r["allow"] for r in access),
-            restored=sum(r["prior_allow"] is False and r["allow"] for r in access),
-            new=sum(r["prior_allow"] is None for r in access),
-            new_pass=sum(r["prior_allow"] is None and r["allow"] for r in access),
-        )
+        self.review_titles = read_json(ROOT / "provenance" / "review-titles.json")
+        self.history = read_json(ROOT / "provenance" / "screen-history.json")
         if (
-            len(access) != self.screen["rounds"][4]
-            or sum(r["allow"] for r in access) != self.screen["rounds"][5]
+            len(access) != self.history["counts"]["behavior"]
+            or sum(r["allow"] for r in access) != self.history["counts"]["access"]
         ):
-            raise ValueError("Access totals disagree with the decisions")
+            raise ValueError("Historic access totals disagree with the archived decisions")
         # Catalogue scale only. A genotype and a methylation fraction are different
         # readings even at the same locus. Neither count enters a screening denominator.
         self.catalogues = read_json(ROOT / "provenance" / "comparison-sources.json")
@@ -151,6 +146,12 @@ class Study:
         self.reference = dataset("reference")
         self.comparison = read_json(ROOT / "provenance" / "access-comparison.json")
         self.phase = {(i["sex"], i["metric"]): i for i in self.phases["rows"]}
+        self.survivors = [
+            *self.screen["rounds"],
+            *(self.phases["summary"][f"r{i}"]["either"] for i in range(8, 11)),
+            self.screening["summary"]["either"],
+        ]
+        self.new_reviews = sorted(set(self.screen["ids"]) - set(self.history["reviewed"]))
         self.single = {(i["sex"], i["metric"]): i for i in self.screening["tests"]}
         self.names = {i["metric"]: i["name"] for i in dataset("availability")}
         self.data = {}

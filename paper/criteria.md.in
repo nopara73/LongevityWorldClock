@@ -1,12 +1,12 @@
 # Technical appendix · Screening decisions
 
-[Return to the eight steps](../README.md#steps-to-reproduce) · [Run the study](reproduce.md)
+[Return to the 15 steps](../README.md#steps-to-reproduce) · [Run the study](reproduce.md)
 
 ## Reproduce the starting point
 
 1. Check out a release. The [inventory](../evidence/inventory.jsonl) uses workbook row numbers through 8906 and assigns new IDs above that range. The [source index](../evidence/sources.jsonl) resolves `source` and `extra` to @@sources@@ source references. The @@raw@@ individual names include later names traced back to their screening decisions. Another @@family_rows@@ rows describe catalogues and their common exclusions or exceptions. The [comparison](../provenance/README.md#comparing-catalogues) explains the difference.
 2. Follow the mapping from `raw` to `entry` and `metric` in [quantification](../evidence/quantification.jsonl). One source entry can generate several measurements. An alias can lead to the same metric as another entry. A `backfill` link points to an existing proposal or to the measurements a recommendation concerns. A link never earns a second pass.
-3. Run `python -m lwc.catalogue` in a working copy or use the [isolated replay](reproduce.md). The script checks keys, foreign references and coverage, then recomputes every set through modifiability. It does not need a login, a language model or the live spreadsheet.
+3. Run `python -m lwc.catalogue` in a working copy or use the [isolated replay](reproduce.md). The script checks keys, foreign references and coverage, then recomputes every set through dedicated reviews. It does not need a login, a language model or the live spreadsheet.
 
 The first 8,900 records were extracted from a workbook snapshot last modified on 19 December 2026 UTC. The exported XLSX had SHA-256 `a0f127f38c8da55e8b3f3ac232cedd8852355e48106f05f5a722c46150a86105`. A fresh Google export can have different container metadata. The [study lock](../results/lock.json) covers the normalized files that actually enter the study.
 
@@ -16,47 +16,46 @@ The archive preserves candidate generation as data. The original search was iter
 
 To extend the inventory, add stable IDs and source references, resolve the new entries at every applicable step and run `python -m lwc.backfill --write` before a fresh reproduction. Check the [inventory notes](../provenance/README.md) for later names and full candidate additions. Keep the old release intact.
 
-| Question | Remaining |
-|---|---:|
-| Individually considered entries | @@n0@@ |
-| Is the measurement numerical, distinct and independent of personal ratings? | @@n1@@ |
-| Does a selected recommendation source recognize it or the construct it measures? | @@n2@@ |
-| Can we calculate it without chronological age? | @@n3@@ |
-| Does it measure a physiological state or capacity? | @@n4@@ |
+The [decision ledger](../evidence/decisions.jsonl) records one choice for every measurement that reached each of Steps 3–8, ending with its first failure. The [reasons](../evidence/rationales.jsonl), access routes and earlier workpapers resolve those choices. An absent decision stops reproduction. An old match for a measurement excluded earlier in this sequence cannot advance it. [Compare editions](screen-history.md).
+
+| Step | Kept | Removed at this step |
+|---|---:|---:|
+| 1. Inventory · individual entries | @@n0@@ | — |
+| 2. Objective, distinct numerical measurements | @@n1@@ | See splits and mergers below |
+| 3. Age-free calculation | @@n2@@ | @@drop2@@ |
+| 4. State or capacity | @@n3@@ | @@drop3@@ |
+| 5. Can change in adults | @@n4@@ | @@drop4@@ |
+| 6. Practical access | @@n5@@ | @@drop5@@ |
+| 7. Guideline or recommendation match | @@n6@@ | @@drop6@@ |
+| 8. Dedicated review or meta-analysis | @@n7@@ | @@drop7@@ |
 
 ## Measurement identity
 
-The [quantitative list](../evidence/quantification.jsonl) now has @@expanded@@ entries from @@represented_seeds@@ inventory rows. Of these entries, @@alias@@ are aliases and @@rating@@ require personal ratings. A [further review](../evidence/adjudication.jsonl) removed @@reviewed_out@@ instruments that depend on judgment, including ratings inside composite scores.
+The [quantitative list](../evidence/quantification.jsonl) now has @@expanded@@ entries from @@represented_seeds@@ inventory rows. Of these entries, @@alias@@ are aliases and @@rating@@ require personal ratings. A [further review](../evidence/adjudication.jsonl) removed @@corrected_rating@@ instruments that depend on judgment, including ratings inside composite scores, and @@corrected_procedure@@ measures of procedure timing or data quality.
 
 The [recovered audit](../provenance/README.md) preserves the original 1,307 omissions. We restored one of them, the sum of both hand maxima, and added @@catalogue@@ distinct candidates in the [inventory review](inventory.md). Another @@later_candidates@@ later candidates received their own decisions. The remaining @@omitted@@ original entries have no quantitative mapping. The @@backfilled@@ later names with links to existing decisions are separate from those omissions.
 
 Measurements calculated from the same observations that must always agree after unit conversion share one identity. Separate blood pressure readings and their average need not agree. They can enter the inventory separately. A later [joint modelling step](model.md) removes redundant representations. Self-rating one's health and timing a standardized test have different evidential status even if both yield numbers. A numerical recall of an event or duration can still be inaccurate.
 
-## Recognition
-
-The [@@documents@@ sources](../evidence/documents.jsonl) include formal guidelines, recommendations and selected public longevity protocols. They do not have equal authority. The [matching record](../evidence/recognition.jsonl) links the metric to the named construct. A proxy can qualify even if the document gives only the target construct. This is a relevance filter. It does not imply endorsement of the proxy or agreement on an optimal value.
-
 ## No birthday
 
-The [age audit](../evidence/age_exclusions.jsonl) removes equations, norms and test targets that require age. Raw measurements and independently specified age-free alternatives remain eligible. Sex is used to define separate models. Measured height is allowed as an ingredient.
+The [original age exclusions](../evidence/age_exclusions.jsonl) and new decisions remove equations, norms and test targets that require age. Raw measurements and independently specified age-free alternatives remain eligible. Sex is used to define separate models. Measured height is allowed as an ingredient.
 
 ## State or behavior
 
-The [behavior audit](../evidence/behavior_exclusions.jsonl) removes intake, activity prescriptions, adherence and similar scores. An individual's capacity on a standardized test can remain. Ambiguity remains for sleep measurements. Wrist-estimated sleep timing consistency is treated as an observed state, whereas an intended bedtime is a behavior.
+The [original behavior decisions](../evidence/behavior_exclusions.jsonl) and additional judgments remove intake, activity prescriptions, adherence and similar scores. An individual's capacity on a standardized test can remain. Ambiguity remains for sleep measurements. Wrist-estimated sleep timing consistency is treated as an observed state, whereas an intended bedtime is a behavior.
 
 The judgments in these filters are historical research inputs with the listed corrections. The release does not claim a new systematic review or independent double coding.
 
-| Check | Kept | Removed at this step |
-|---|---:|---:|
-| Practical access | @@n5@@ | @@drop5@@ |
-| Dedicated synthesis | @@n6@@ | @@drop6@@ |
-| Modifiable | @@n7@@ | @@drop7@@ |
+## Can the result change?
+
+Use [previously documented judgments](../evidence/actionability.jsonl) and the expanded decision ledger to exclude traits that are practically fixed in adults. Height can enter a modifiable ratio. This is a feasibility judgment about changing the reading. Changing the reading need not change survival.
 
 ## Follow the number back to the person
 
 Start with the number the formula would ask for. Could someone obtain it at home, in a common gym or at the effort of routine outpatient care or bloodwork? A value that can be calculated from available readings qualifies. Booking the visit, buying a similar device or receiving a related result is insufficient.
 
-We reviewed **all @@n4@@ measurements** that described a state or capacity. We rechecked @@prior@@ previous passes, excluded @@removed@@ of those and restored @@restored@@ earlier exclusions. Of @@new@@ measurements reaching this check for the first time, @@new_pass@@ passed. That leaves @@prior@@ − @@removed@@ + @@restored@@ + @@new_pass@@ = **@@n5@@**. The [decisions](../evidence/access.jsonl) record the [route and rationale](../evidence/routes.jsonl) for each entry. A null prior decision means the measurement was absent from the earlier access screen. The [change table](access-changes.md) lists every difference.
+For each of the @@n4@@ entries that reached this step we recorded a [route](../evidence/routes.jsonl) or an exclusion. **@@n5@@** passed. The [older decisions](../evidence/access.jsonl) cover a different set because the [previous screen](access-changes.md) checked for recognition first.
 
 | Measurement | Decision and reason |
 |---|---|
@@ -65,19 +64,19 @@ We reviewed **all @@n4@@ measurements** that described a state or capacity. We r
 | Visual acuity | An initial chart reading qualifies. A result after the [survey’s conditional refraction procedure](https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2007/DataFiles/VIX_E.htm) needs the exact procedure and fails. |
 | Spirometry | A [personal spirometer](https://spirometry.com/en/products/spirobank-smart/) can report specific baseline volumes and flows. A peak-flow meter alone cannot produce them. Individual research trials and specialist procedures require separate review. |
 | Grip and leg press | A dynamometer or common gym machine can give the specified reading. The two-hand grip sum needs a maximum on each hand. Leg press lacked suitable linked records later. |
-| C-peptide, anti-Müllerian hormone and 24-hour urine volume | Restored. A routine lab menu or a graduated container can give the result. Survey coverage and direction are separate questions. |
+| C-peptide, anti-Müllerian hormone and 24-hour urine volume | A routine lab menu or a graduated container can give the result. Survey coverage and direction are separate questions. |
 | Cystatin C | Included by explicit design. An age-adjusted kidney filtration estimate cannot stand in for the concentration. |
 | Direct VO₂max, DXA compartments and high-sensitivity cardiac troponin T | Excluded by the project’s access standard. We screened field, tape and other laboratory alternatives individually. |
 
 This is a judgment about obtaining a reading. Availability and cost vary by country. A common device may disagree with the survey instrument. We have no validation of the clock across home devices.
 
+## Recognition
+
+The [@@documents@@ sources](../evidence/documents.jsonl) include formal guidelines, recommendations and selected public longevity protocols. They do not have equal authority. The [matching record](../evidence/recognition.jsonl) links each documented match to a construct, including historical matches for measures that now exit before this step. The decision ledger selects the applicable matches. We retained documented precedents and investigated new cases. Some cited material was inaccessible during the recheck. A proxy can qualify even if the document gives only the target construct. This is a relevance filter. It does not imply endorsement of the proxy or agreement on an optimal value.
+
 ## Does a review focus on the metric?
 
-Keep measurements with an identified dedicated systematic review, meta-analysis or a dedicated pooled analysis within a larger review. A paper can examine multiple methods for measuring one construct if it evaluates the variant under consideration. A trial review using the value as an incidental readout is insufficient. The [review ledger](../evidence/reviews.jsonl) records citations and exclusions. We reused existing appraisals and checked new measurements that passed access. It establishes precedent for studying the measurement, without requiring mortality as the outcome.
-
-## Can the result change?
-
-Use [the decision ledger](../evidence/actionability.jsonl) to exclude traits that are practically fixed in adults. Height can enter a modifiable ratio. This is a feasibility judgment about changing the reading. Changing the reading need not change survival.
+Keep measurements with an identified dedicated systematic review, meta-analysis or a dedicated pooled analysis within a larger review. A paper can examine multiple methods for measuring one construct if it evaluates the variant under consideration. A trial review using the value as an incidental readout is insufficient. The [review ledger](../evidence/reviews.jsonl) records citations and exclusions. We reused existing appraisals and checked additional measurements that passed recognition. It establishes precedent for studying the measurement, without requiring mortality as the outcome.
 
 ## Require both kinds of data
 
@@ -90,7 +89,7 @@ Of @@n7@@ measurements, @@measured@@ had quantitative observations in the study 
 
 The main sources are [NHANES III](https://wwwn.cdc.gov/nchs/nhanes/nhanes3/default.aspx) and [continuous NHANES](https://www.cdc.gov/nchs/nhanes/index.html) through 2018. Use the [2019 public mortality release](https://www.cdc.gov/nchs/data/datalinkage/public-use-linked-mortality-files-data-dictionary.pdf), eligible records and follow-up in months from examination. [NCHS](https://www.cdc.gov/nchs/data/datalinkage/public-use-linked-mortality-file-description.pdf) protects confidentiality by substituting some follow-up times. Vital status is unchanged. The outcome here is death from any cause.
 
-The [first US follow-up](https://wwwn.cdc.gov/nchs/nhanes/nhefs/) uses the 1992 vital file and its own examination and ascertainment dates. [NHANES II](https://ftp.cdc.gov/pub/health_statistics/nchs/datasets/NH2MS/) supplies follow-up through 1992, starting at age 30. We also linked the two [CRELES cohorts](https://doi.org/10.7910/DVN/7AUOAO) to their register and used individual all-cause follow-up in [Nomura](https://doi.org/10.1371/journal.pone.0292287) and [Hidaka](https://doi.org/10.1371/journal.pone.0265637). All six contributed to the joint model. The 2021–23 US hormone sample has no linked deaths here. The [search ledger](../evidence/linkage.jsonl), [external age bands](../evidence/external.json) and [availability table](../results/availability.json) distinguish lack of support in this release from proof that a measurement is unavailable.
+The [first US follow-up](https://wwwn.cdc.gov/nchs/nhanes/nhefs/) uses the 1992 vital file and its own examination and ascertainment dates. [NHANES II](https://ftp.cdc.gov/pub/health_statistics/nchs/datasets/NH2MS/) supplies follow-up through 1992, starting at age 30. We also linked the two [CRELES cohorts](https://doi.org/10.7910/DVN/7AUOAO) to their register and used individual all-cause follow-up in [Nomura](https://doi.org/10.1371/journal.pone.0292287) and [Hidaka](https://doi.org/10.1371/journal.pone.0265637). All six contributed to the joint model. The 2021–23 US sample adds hormone measurements and [automated arm-cuff readings](https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2021/DataFiles/BPXO_L.htm) for the age curves. The two measurements use their respective survey weights. That wave has no linked mortality in this analysis. The [first Costa Rican cohort](https://pmc.ncbi.nlm.nih.gov/articles/PMC4912461/), the [retirement cohort](https://populationsciences.berkeley.edu/wp-content/uploads/2025/03/Methods_RC_w2.pdf#page=8) and [Nomura](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0292287) supply automated cuff measurements with follow-up. Their readings also contribute to the broader blood pressure variables. Comparing these results does not isolate the effect of the device. The [search ledger](../evidence/linkage.jsonl), [external age bands](../evidence/external.json) and [availability table](../results/availability.json) distinguish lack of support in this release from proof that a measurement is unavailable.
 
 ## Inspect age profiles
 
@@ -101,6 +100,10 @@ Trim endpoints with fewer than four observations at that age. Require at least 1
 Inspect the [curves and five-year summaries](../results/profiles.json) for a sustained rise or fall after any development or plateau. For earlier cohorts compare the same waves with and without people not known to survive 15 years after the exam. This survivor comparison can itself induce selection. It cannot prove why a curve turns. An unresolved substantial reversal, a flat or floor-limited median or no consistent trend fails.
 
 The [visual ledger](../evidence/phases.jsonl) uses `+` for rising and `-` for falling. A range after a colon selects the reviewed extremum window. The default is the first ten observed years. An asterisk specifies a confirmed upper measurement age. Codes `r`, `n`, `f` and `x` mean reversal, inconsistent trend, flat and unavailable. [Phase resolution](../lwc/phases.py) finds the fitted extremum, records the containing five-year bracket and uses its start as the first eligible measurement age. An early boundary extremum may predate observation. These descriptive ages are uncertain and do not establish individual trajectories.
+
+## Sensitivity of the new profiles
+
+@@sensitivity@@
 
 ## Check direction separately
 

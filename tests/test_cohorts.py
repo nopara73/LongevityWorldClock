@@ -228,3 +228,92 @@ def test_country_refit_freezes_the_comparison_and_counts_real_measurements(side)
     if side == "men":
         assert same["complete"]["estimated"] == 0
         assert same["Japan"]["no_selected_term"] == same["Japan"]["n"]
+
+
+def test_cuff_protocol_age_distribution_and_weight_separation():
+    from lwc.cohorts import AGE_ONLY
+    from lwc.measure import cuff_readings, measure
+
+    records = pd.DataFrame(
+        {
+            "wave": AGE_ONLY,
+            "age": [25, 37, 60],
+            "sex": [2, 2, 1],
+            "psu": [1, 1, 2],
+            "weight": [2.0, 3.0, 4.0],
+            "stratum": 1,
+            "WTPH2YR": [0.0, 7.0, 9.0],
+            "v1097": [2.0, 3.0, 4.0],
+            "months": np.nan,
+            "dead": np.nan,
+        }
+    )
+    for prefix in ("BPXOSY", "BPXODI", "BPXOPLS"):
+        records[prefix + "1"] = [90.0, 0.0, 70.0]
+        records[prefix + "2"] = [100.0, 90.0, np.nan]
+        records[prefix + "3"] = [np.nan, 80.0, np.nan]
+    distinct = {}
+    cuff_readings(records, distinct.__setitem__)
+    assert set(distinct) == {742, 556, 687}
+    frame, x, w, _ = measure(records, {7, 8, 528, 529, 556, 687, 742, 1097})
+    for k in (7, 8, 742, 556, 687):
+        np.testing.assert_allclose(x[k], [95, 85, np.nan], equal_nan=True)
+        np.testing.assert_allclose(w[k], [2, 3, np.nan], equal_nan=True)
+    np.testing.assert_allclose(x[1097], [np.nan, 3, 4], equal_nan=True)
+    np.testing.assert_allclose(w[1097], [np.nan, 7, 9], equal_nan=True)
+    np.testing.assert_allclose(x[528], [90, np.nan, 70], equal_nan=True)
+    np.testing.assert_allclose(x[529], [100, 90, np.nan], equal_nan=True)
+    assert frame[["months", "dead"]].isna().all().all()
+
+
+def test_new_derivations_keep_participants_and_missingness():
+    from lwc.measure import common, measure
+
+    d = pd.DataFrame(
+        {
+            "wave": "Example",
+            "age": 50,
+            "sex": 1,
+            "stratum": 1,
+            "psu": 1,
+            "weight": 1.0,
+            "months": 100.0,
+            "dead": 0,
+            "v111": [140.0, 142.0, 139.0, 135.0],
+            "v113": [101.0, np.nan, 104.0, 100.0],
+            "v114": [26.0, 23.0, np.nan, 25.0],
+        }
+    )
+    _, x, _, _ = measure(d, {779})
+    np.testing.assert_allclose(x[779], [13, np.nan, np.nan, 10], equal_nan=True)
+    empty = pd.Series(np.nan, index=d.index)
+    y = {}
+    common(
+        d,
+        y.__setitem__,
+        lambda k: y.get(k, empty),
+        empty,
+        empty,
+        empty,
+        empty,
+        empty,
+        pd.Series([12.0, 12.0, 10.0, 6.0]),
+        empty,
+        pd.Series([90.0, 63.0, 61.0, 100.0]),
+        pd.Series([9.0, 5.0, 3.0, 8.0]),
+        empty,
+    )
+    # The standard expression has a singularity at 3.5 mmol/L. Exclude values
+    # at or below it and do not use insulin from a non-fasting participant.
+    np.testing.assert_allclose(y[6644], [120.0, np.nan, np.nan, np.nan], equal_nan=True)
+
+
+def test_profile_checks_report_only_aggregate_changes():
+    checks = read_json(RESULTS / "supplement.json")["profile_sensitivity"]
+    assert {(r["metric"], r["sex"]) for r in checks} == {
+        (k, s) for k in [678, 682, 779, 6644] for s in [1, 2]
+    }
+    for row in checks:
+        assert row["max_delta"] >= 0 and row["end"] > row["start"]
+        assert 0 < row["removed"] <= 2 * np.ceil(row["n"] * 0.001)
+        assert row["limits"][0] < row["limits"][1]

@@ -67,6 +67,7 @@ def historical():
         469,
         472,
         475,
+        503,
         526,
         529,
     ]
@@ -77,7 +78,7 @@ def historical():
         "N1BM0144 N1BM0104 N1BM0217 N1BM0220 N1BM0224 N1BM0227 "
         "N1BM0231 N1BM0234 N1BM0260 N1BM0265 N1BM0266 N1BM0273",
     )
-    ecg = fixed("nh1ecg", "HSAGEIR HSSEX ECPRATE")
+    ecg = fixed("nh1ecg", "HSAGEIR HSSEX ECPRATE ECPPR ECPAXIS1 ECPQRS ECPQT")
 
     def align(d, age, sex):
         z = d.reindex(early.index)
@@ -93,8 +94,9 @@ def historical():
     )
     early["v133"] = lab.N1LB0242.where(lab.N1LB0246.eq(0) & lab.N1LB0242.lt(8000)) / 200
     early["v135"] = lab.N1LB0280.where(lab.N1LB0280.between(1, 72))
-    early["v558"] = ecg.ECPRATE.where(ecg.ECPRATE.between(20, 250))
-    early["v718"] = 60000 / early.v558
+    # Tape 4800 uses 4 for a missing urine pH. Only 5 to 9 were readings.
+    early["v140"] = lab.N1LB0503.where(lab.N1LB0503.between(5, 9))
+    early = early.join(ecg.drop(columns=["HSAGEIR", "HSSEX"]), validate="1:1")
     early["v528"] = med.N1ME0228.where(med.N1ME0228.between(70, 300))
     early["v529"] = med.N1ME0718.where(med.N1ME0718.between(70, 300))
     # The middle pressure was recumbent. Only the other two were seated.

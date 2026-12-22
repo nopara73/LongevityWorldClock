@@ -92,7 +92,7 @@ def raw_iii(*, include_young=False):
     for other in (
         exam,
         fixed("lab2", "HSAGEIR HSSEX HOPSI VDPSI T4P THP TMP TAP"),
-        fixed("nh3ecg", "HSAGEIR HSSEX ECPQRS ECPQT ECPRATE"),
+        fixed("nh3ecg", "HSAGEIR HSSEX ECPQRS ECPQT ECPRATE ECPPR ECPAXIS1"),
     ):
         # Some children in the examination file have no laboratory record.
         keep = other.HSAGEIR.ge(20)

@@ -6,7 +6,7 @@ import pytest
 
 from lwc.backfill import check, mentions, reconcile, spelling
 from lwc.files import RESULTS, lines, read_json
-from lwc.trace import Ledger
+from lwc.trace import Ledger, public_record
 
 
 def test_all_inventory_rows_can_be_traced():
@@ -14,7 +14,7 @@ def test_all_inventory_rows_can_be_traced():
     screen = read_json(RESULTS / "screen.json")
     assert len(ledger.raw) == screen["raw"]
     assert len(ledger.families) == screen["family_rows"]
-    assert ledger.families[100001]["family"]["terminal"] == 7
+    assert ledger.families[100001]["family"]["stop_step"] == 5
     assert not ledger.families.keys() & ledger.raw.keys()
     for row in ledger.families.values():
         family = row["family"]
@@ -45,6 +45,10 @@ def test_all_inventory_rows_can_be_traced():
     assert ledger.metric(53)["women"]["exit"] == "selection"
     assert ledger.metric(7074)["women"]["exit"] == 11
     assert ledger.metric(911)["women"]["exit"] == "selection"
+    assert public_record(ledger.metric(26))["exit"] == 5
+    assert public_record(ledger.metric(742))["women"]["exit"] == 12
+    assert public_record(ledger.entry(100001))["shared_exclusion"] == 5
+    assert 6 in public_record(ledger.metric(742))["decisions"]
     assert ledger.metric(135)["women"]["exit"] is None
     assert ledger.metric(135)["men"]["exit"] == "selection"
     for sex, side in enumerate(("men", "women"), 1):
@@ -83,7 +87,7 @@ def test_backfill_covers_later_names_and_never_creates_an_extra_vote():
     assert {link["result"]["metric"] for link in ledger.entry(9038)["linked"]} == {13}
     assert {m: ledger.metric(m)["exit"] for m in range(7190, 7197)} == {
         7190: 5,
-        7191: 6,
+        7191: 7,
         7192: 5,
         7193: 5,
         7194: 5,

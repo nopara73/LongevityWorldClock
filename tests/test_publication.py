@@ -18,6 +18,7 @@ from lwc.inputs import compute
 from lwc.score import evaluate
 from paper import build, clocks, manuscript, metadata, text
 from paper.curve_checks import penalty_check
+from paper.steps import GROUPS, STEPS
 from paper.study import LABELS, SIDES, Study, grid, interval
 
 INFO = dict(
@@ -83,9 +84,10 @@ def test_readme_contract(study):
         " · [Open Calculator](https://nopara73.github.io/LongevityWorldClock/)",
         "## Abstract",
     ]
-    assert 1 <= len(blocks[3:-6]) <= 3
-    assert blocks[3:-6] == list(text.abstract(study))
-    formulas = blocks[-6:-2]
+    split_at = blocks.index("## Steps to reproduce")
+    assert 1 <= len(blocks[3 : split_at - 4]) <= 3
+    assert blocks[3 : split_at - 4] == list(text.abstract(study))
+    formulas = blocks[split_at - 4 : split_at]
     for i, side in enumerate(SIDES):
         h, eq = formulas[2 * i : 2 * i + 2]
         f = study[side]["formula"]
@@ -116,9 +118,12 @@ def test_readme_contract(study):
             for j, t in enumerate(f["terms"], 1)
         )
         assert not {"age", "birth", "dob"} & set(f["fields"])
-    assert blocks[-2] == "## Steps to reproduce"
-    steps = blocks[-1].splitlines()
-    assert 1 <= len(steps) <= 8
+    tail = blocks[split_at + 1 :]
+    assert tail[::2] == [f"### {label}" for label in GROUPS.values()]
+    assert [int(group.split(".", 1)[0]) for group in tail[1::2]] == [1, 3, 7, 9, 13]
+    steps = [line for group in tail[1::2] for line in group.splitlines()]
+    assert len(steps) == len(set(page for title, page in STEPS)) == 15
+    assert len(tail) == 10 and not any("<br>" in row for row in steps[2:])
     steps[0], description = steps[0].split("<br>")
     assert description == (
         f"We consider ~{study.dna_scale} possible ways a human being can be described. "
@@ -131,10 +136,30 @@ def test_readme_contract(study):
         f"{study.screen['rounds'][1]:,} biomarkers remain."
     )
     assert steps[1] == "2. [Decide what qualifies as a biomarker](docs/filters.md)"
-    assert steps[2] == "3. [Check guidelines and recommendations](docs/recognition.md)"
+    assert [page for title, page in STEPS] == [
+        "inventory",
+        "filters",
+        "age-dependency",
+        "behavior",
+        "modifiability",
+        "access",
+        "recognition",
+        "reviews",
+        "surveys",
+        "trajectories",
+        "direction",
+        "screen",
+        "model",
+        "performance",
+        "years",
+    ]
     for i, step in enumerate(steps, 1):
         m = re.fullmatch(rf"{i}\. \[([^\]]+)\]\((docs/[a-z-]+\.md)\)", step)
-        assert m and len(m[1].split()) <= 10 and m[2] in generated
+        assert m and m[2] in generated
+        name, slug = STEPS[i - 1]
+        assert step == f"{i}. [{name}](docs/{slug}.md)"
+        if i < len(steps):
+            assert f"[Next → {STEPS[i][0]}]({STEPS[i][1]}.md)" in generated[m[2]]
     assert "inventory" in steps[0] and "years" in steps[-1]
     assert "age-informed reference" in steps[-1]
     for name, page in generated.items():
@@ -143,6 +168,38 @@ def test_readme_contract(study):
             assert not ending.endswith("?"), name
     for author in INFO["authors"]:
         assert f'  - name: "{author}"' in generated["CITATION.cff"]
+
+
+def test_each_step_opens_its_own_counts_and_evidence(study):
+    pages = build.pages(INFO, study)
+    history = pages["docs/screen-history.md"]
+    for step, (title, slug) in enumerate(STEPS[:12], 1):
+        body = pages[f"docs/{slug}.md"]
+        n = study.survivors[step - 1]
+        assert body.startswith("# " + title + "\n")
+        row = next(line for line in history.splitlines() if line.startswith(f"| [{step}. "))
+        assert f"({slug}.md)" in row and row.endswith(f"**{n:,}** |")
+        if step == 1:
+            assert f"{n:,}" in body and "#inventory" in body
+            continue
+        url = metadata.reader(INFO, f"step-{step}")
+        assert set(re.findall(r"#step-(\d+)", body)) == {str(step)}
+        assert f"{url}/kept)" in body and f"{url}/lost)" in body
+        if step == 2:
+            assert f"[{n:,} distinct objective measurements]" in body
+            continue
+        before = study.survivors[step - 2]
+        if step <= 8:
+            assert f"[{n:,} passed]({url}/kept)" in body
+            assert f"[{before - n:,} fell out]({url}/lost)" in body
+            continue
+        by_sex = (
+            study.screening["summary"] if step == 12 else study.phases["summary"][f"r{step - 1}"]
+        )
+        for sex in SIDES:
+            assert f"[{by_sex[sex]}]({url}/kept?sex={sex})" in body
+        assert f"[{n}]({url}/kept)" in body
+        assert f"[{before - n}]({url}/lost)" in body
 
 
 def test_equations_name_measurements_without_decomposing_them(study):
@@ -186,6 +243,7 @@ def test_local_links(study):
         docs.setdefault(path.relative_to(ROOT).as_posix(), path.read_text(encoding="utf-8"))
     for name, body in docs.items():
         if name.endswith(".md"):
+            assert not re.search(r"/research/(?:\?[^#]*)?#r\d+", body), name
             for link in re.findall(r"\]\(([^)\s]+)\)", body):
                 if link.startswith(("https://", "#")):
                     continue
@@ -402,7 +460,7 @@ def test_reader_matches_the_released_study(artifacts, study):
     anchors = set()
     for body in pages.values():
         anchors.update(re.findall(re.escape(metadata.reader(INFO, "")) + r"([^\s)]+)", body))
-    assert {"inventory", "r11", "years/men", "years/women"} <= anchors
+    assert {"inventory", "step-12", "years/men", "years/women"} <= anchors
     for anchor in anchors:
         name, _, key = anchor.partition("?")[0].partition("/")
         if name in ("entry", "test"):
@@ -578,38 +636,69 @@ def test_training_weights_distinguish_new_us_and_international_data(artifacts, s
             )
 
 
-def test_inventory_and_holdout_tables_agree_with_freeze(artifacts, study):
+def test_readme_path_through_the_paper(artifacts, study):
+    from paper.screening import PAPER_CHAPTERS
+
     pdf = PdfReader(artifacts / metadata.PDF)
-    filters = " ".join(section(pdf, "filters").extract_text().split())
-    pages = build.pages(INFO, study)
-    definitions = pages["docs/filters.md"]
-    recognition = pages["docs/recognition.md"]
-    access = pages["docs/access.md"]
-    appendix = pages["docs/criteria.md"]
-    counts = study.screen["rounds"]
-    assert f"1 Individual inventory entries — — {counts[0]:,}" in filters
-    assert f"2 Distinct quantitative measurements without ratings — — {counts[1]:,}" in filters
-    assert (
-        f"3 Recognition in {study.screen['documents']} sources, directly or by proxy — — {counts[2]:,}"
-        in filters
-    )
-    assert f"4 No chronological age in the calculation — — {counts[3]:,}" in filters
-    assert f"[{counts[1]:,} distinct objective measurements]" in definitions
-    assert f"[{counts[2]:,} matched]" in recognition
-    assert set(re.findall(r"#r(\d+)(?=[/?)])", definitions)) == {"1"}
-    assert set(re.findall(r"#r(\d+)(?=[/?)])", recognition)) == {"2"}
-    assert set(re.findall(r"#r(\d+)(?=[/?)])", access)) == {"3", "4", "5", "6", "7"}
+    index = section(pdf, "design")
+    body = " ".join(index.extract_text().split())
+    destinations = {
+        ref.get_object()["/Contents"]: ref.get_object()["/Dest"][0]
+        for ref in index["/Annots"]
+        if "/Dest" in ref.get_object()
+    }
+    links = {ref.get_object()["/A"]["/URI"] for ref in index["/Annots"] if "/A" in ref.get_object()}
+    for title in GROUPS.values():
+        assert title in body
+    for step, (title, slug) in enumerate(STEPS, 1):
+        assert title in body
+        destination = section(pdf, PAPER_CHAPTERS[step])
+        assert destinations[title] == destination.indirect_reference
+        assert f"{metadata.BASE}/blob/{INFO['version']}/docs/{slug}.md" in links
+    for page in pdf.pages:
+        for ref in page.get("/Annots", []):
+            obj = ref.get_object()
+            if "/A" in obj:
+                assert not re.search(r"#r\d+", obj["/A"]["/URI"])
+    for side in SIDES:
+        demo = study[side]["demo"]
+        ref = study[side]["reference"]["synthetic"]
+        table = section(pdf, "scorecard").extract_text().replace("−", "-")
+        for v in demo["contributions"].values():
+            assert f"{v:+.6f}" in table
+        assert f"{demo['score']:+.6f}" in table
+        for key in ("observed_years", "projected_years"):
+            assert f"{ref[key]:+.5f}" in table
+        assert f"{demo['years']:.1f} y" in table
+        assert round(18 + ref["observed_years"] + ref["projected_years"], 1) == round(
+            demo["years"], 1
+        )
+
+
+def test_inventory_and_holdout_tables_agree_with_freeze(artifacts, study):
+    from lwc.catalogue import CRITERIA
+    from paper.steps import FILTERS
+
+    pdf = PdfReader(artifacts / metadata.PDF)
+    index = " ".join(section(pdf, "design").extract_text().split())
+    history = " ".join(section(pdf, "changes").extract_text().split())
+    appendix = build.pages(INFO, study)["docs/criteria.md"]
     assert "@@" not in appendix
-    for i, n in enumerate(counts):
-        assert f"— — {n:,} " in filters and f"| {n:,} |" in appendix
-        if i >= 3:
-            assert f"[{n:,}]({metadata.reader(INFO, f'r{i}/kept')})" in access
+    for i, (code, name, n) in enumerate(zip(CRITERIA, FILTERS, study.survivors, strict=True)):
+        prior = study.history["counts"]
+        keys = study.history["keys"]
+        j = keys.index(code)
+        was = f"{prior[keys[j - 1]]:,}" if j else "—"
+        start = f"{study.survivors[i - 1]:,}" if i else "—"
+        assert f"{i + 1}. {name} {was} {prior[code]:,} {start} {n:,} " in history
+        if i <= 7:
+            assert f"{STEPS[i][0]} {n:,} " in index
+            assert f"| {n:,} |" in appendix
+        else:
+            sex = study.phases["summary"][f"r{i}"] if i < 11 else study.screening["summary"]
+            assert f"{STEPS[i][0]} {sex['men']} {sex['women']} {n}" in index
     tests = study.phases["summary"]["r10"]
     assert f"{tests['men']} tests in men and {tests['women']} in women" in appendix
-    for label, meta in [(f"r{i}", study.phases["summary"][f"r{i}"]) for i in range(8, 11)] + [
-        ("r11", study.screening["summary"])
-    ]:
-        assert f"{meta['men']} {meta['women']} {meta['either']}" in filters, label
     results = section(pdf, "results").extract_text()
     direct = section(pdf, "direct").extract_text()
     for side in SIDES:

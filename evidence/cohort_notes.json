@@ -159,17 +159,18 @@
       }
     },
     {
-      "title": "NHANES, hormone subsample",
+      "title": "NHANES, age profiles",
       "waves": [
         "US-2021"
       ],
       "country": "United States",
       "period": "2021–23",
       "access": "Public CDC files",
-      "details": "The hormone file gives a young adult comparison for DHEA-S. Each examination has a measured value, age, sex and subsample weight when available.",
+      "details": "The DHEA-S assay uses phlebotomy weights. Automated arm pressure and pulse averages require at least two positive cuff readings and use examination weights. We linked both files to demographics by examination ID.",
       "caveat": "No matching public death linkage was available. These records contribute no deaths or pairs.",
       "links": {
-        "Laboratory methods": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2021/DataFiles/TST_L.htm"
+        "Laboratory methods": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2021/DataFiles/TST_L.htm",
+        "Automated measurements": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2021/DataFiles/BPXO_L.htm"
       }
     }
   ]

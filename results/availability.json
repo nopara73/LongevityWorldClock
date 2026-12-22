@@ -672,6 +672,14 @@
     "note": null
   },
   {
+    "metric": 140,
+    "name": "Urine pH",
+    "unit": "pH",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
     "metric": 142,
     "name": "Urine concentration (specific gravity)",
     "unit": "ratio",
@@ -694,6 +702,30 @@
     "status": "No matched data",
     "source": "https://wwwn.cdc.gov/nchs/nhanes/search/default.aspx",
     "note": "No qualifying file"
+  },
+  {
+    "metric": 146,
+    "name": "Menstrual cycle length",
+    "unit": "days",
+    "status": "No matched data",
+    "source": "https://www.bmj.com/content/371/bmj.m3464",
+    "note": "The cohorts include cycle history, but we do not have the linked individual files. Categories of usual cycle length cannot reproduce intervals from consecutive period dates."
+  },
+  {
+    "metric": 147,
+    "name": "Days of menstrual bleeding",
+    "unit": "days",
+    "status": "No matched data",
+    "source": "https://pubmed.ncbi.nlm.nih.gov/38936536/",
+    "note": "No daily record of bleeding with usable mortality follow-up was available. The length of a whole cycle and the number of bleeding days differ."
+  },
+  {
+    "metric": 151,
+    "name": "Estimated ovulation day",
+    "unit": "cycle day",
+    "status": "No matched data",
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12886881/",
+    "note": "Timing estimates exist. No matching age and death follow-up file was obtained. A date inferred by counting back a fixed number of days would use a different protocol."
   },
   {
     "metric": 154,
@@ -760,6 +792,14 @@
     "note": null
   },
   {
+    "metric": 508,
+    "name": "Prostate specific antigen ratio",
+    "unit": "%",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
     "metric": 523,
     "name": "Average heart rate",
     "unit": "bpm",
@@ -800,9 +840,33 @@
     "note": null
   },
   {
+    "metric": 556,
+    "name": "Diastolic brachial blood pressure - OSC",
+    "unit": "mmHg",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
     "metric": 558,
     "name": "ECG, heart rate",
     "unit": "beats/min",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 678,
+    "name": "P axis",
+    "unit": "degrees",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 682,
+    "name": "PQ interval",
+    "unit": "ms",
     "status": "Measured",
     "source": null,
     "note": null
@@ -835,6 +899,22 @@
     "metric": 718,
     "name": "RR interval",
     "unit": "ms",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 742,
+    "name": "Systolic brachial blood pressure - OSC",
+    "unit": "mmHg",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
+    "metric": 779,
+    "name": "Anion Gap",
+    "unit": "mEq/L",
     "status": "Measured",
     "source": null,
     "note": null
@@ -1022,6 +1102,14 @@
     "status": "No matched data",
     "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5116214/",
     "note": "Vertical jump height in the Norwegian population fitness study."
+  },
+  {
+    "metric": 950,
+    "name": "Blood beta-hydroxybutyrate",
+    "unit": "mmol/L",
+    "status": "No matched data",
+    "source": "https://pubmed.ncbi.nlm.nih.gov/41717916/",
+    "note": "A linked UK Biobank analysis reports circulating ketones. We did not acquire its individual measurements. A urine strip for ketones is not a measurement of blood β-hydroxybutyrate."
   },
   {
     "metric": 951,
@@ -1320,6 +1408,14 @@
     "note": null
   },
   {
+    "metric": 1217,
+    "name": "Tissue Transglutaminase Ab, IgA",
+    "unit": "units",
+    "status": "No matched data",
+    "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2009/DataFiles/TGEMA_F.htm",
+    "note": "LBXTTG codes positive, negative or weakly positive. These numbers are categories. No quantitative titres linked to survival were available here."
+  },
+  {
     "metric": 1222,
     "name": "Apolipoprotein A-I",
     "unit": "mg/dL",
@@ -1584,6 +1680,14 @@
     "note": "No qualifying file"
   },
   {
+    "metric": 6522,
+    "name": "EUROFIT 10 × 5 m shuttle-run time",
+    "unit": "s",
+    "status": "No matched data",
+    "source": "https://bjsm.bmj.com/content/52/22/1445",
+    "note": "The pooled reference gives 10 × 5 m times for ages 9–17. We found no matching adult linkage. A progressive 20 m shuttle test measures a different ability."
+  },
+  {
     "metric": 6525,
     "name": "FitnessGram back-saver sit-and-reach distance",
     "unit": "in",
@@ -1760,6 +1864,14 @@
     "note": null
   },
   {
+    "metric": 6644,
+    "name": "HOMA1-β beta-cell function estimate",
+    "unit": "% of reference beta-cell function",
+    "status": "Measured",
+    "source": null,
+    "note": null
+  },
+  {
     "metric": 6645,
     "name": "QUICKI insulin sensitivity index",
     "unit": "index",
@@ -1846,6 +1958,14 @@
     "status": "No matched data",
     "source": "https://www.nature.com/articles/s41597-026-07094-6",
     "note": "No qualifying file"
+  },
+  {
+    "metric": 6863,
+    "name": "Weight-bearing lunge test ankle dorsiflexion",
+    "unit": "cm",
+    "status": "No matched data",
+    "source": "https://pubmed.ncbi.nlm.nih.gov/41723909/",
+    "note": "Reference data are available for this test. We found no linked adult cohort with the specified foot-to-wall distance and time to death or last follow-up."
   },
   {
     "metric": 6877,

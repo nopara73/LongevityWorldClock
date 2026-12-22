@@ -582,10 +582,10 @@
 {"entry":588,"raw":696,"name":"HE4 IgG luminescent units","unit":"luminescence units","definition":"CDC codebook records numeric values (1740 to 656600 observed).","decision":"retain","metric":505}
 {"entry":589,"raw":697,"name":"Prostate-specific antigen","unit":"ng/mL","decision":"retain","metric":506}
 {"entry":590,"raw":698,"name":"Prostate specific antigen (PSA), free","unit":"ng/mL","decision":"retain","metric":507}
-{"entry":591,"raw":699,"name":"Prostate specific antigen ratio","unit":"%","decision":"retain","metric":508}
+{"entry":591,"raw":699,"name":"Prostate specific antigen ratio","unit":"%","decision":"retain","metric":508,"definition":"Free serum PSA as a percentage of total PSA in the same specimen."}
 {"entry":592,"raw":700,"name":"Prostate specific antigen, total","unit":"ng/mL","decision":"alias","metric":506}
 {"entry":593,"raw":701,"name":"Total prostate specific antigen","unit":"ng/mL","decision":"alias","metric":506}
-{"entry":594,"raw":703,"name":"60 sec. pulse (30 sec. pulse * 2):","unit":"beats/min","definition":"CDC codebook records numeric values (34 to 136 observed).","decision":"retain","metric":509}
+{"entry":594,"raw":703,"name":"60 sec. pulse (30 sec. pulse * 2):","unit":"beats/min","definition":"NHANES BPXPLS is the resting pulse already used for this measurement. Doubling the 30-second count reports beats per minute.","decision":"alias","metric":9}
 {"entry":595,"raw":704,"name":"Abdominal descending aorta (horizontal diameter)","unit":"mm","decision":"retain","metric":510}
 {"entry":596,"raw":705,"name":"Abdominal descending aorta (vertical diameter)","unit":"mm","decision":"retain","metric":511}
 {"entry":597,"raw":706,"name":"Ankle-brachial index","unit":"ratio","decision":"retain","metric":512}
@@ -632,7 +632,7 @@
 {"entry":638,"raw":751,"name":"Diastole standard deviation of proximal descending aorta mean","unit":"mm^2","decision":"retain","metric":553}
 {"entry":639,"raw":752,"name":"Diastolic blood pressure average:","unit":"mmHg","decision":"alias","metric":8}
 {"entry":640,"raw":753,"name":"Diastolic brachial blood pressure during PWA - PVR","unit":"mmHg","decision":"retain","metric":555}
-{"entry":641,"raw":754,"name":"Diastolic brachial blood pressure - OSC","unit":"mmHg","decision":"retain","metric":556}
+{"entry":641,"raw":754,"name":"Diastolic brachial blood pressure - OSC","unit":"mmHg","decision":"retain","metric":556,"definition":"Mean of valid resting brachial diastolic readings from an automated cuff. Require at least two readings."}
 {"entry":642,"raw":755,"name":"Transmitral E/A velocity ratio","unit":"ratio","definition":"Peak early mitral inflow velocity divided by peak atrial mitral inflow velocity on pulsed-wave Doppler. Replaces Diastolic filling indices.","decision":"retain","metric":557}
 {"entry":643,"raw":756,"name":"ECG, heart rate","unit":"beats/min","decision":"retain","metric":558}
 {"entry":644,"raw":757,"name":"ECG, load","unit":"Watts","decision":"retain","metric":559}
@@ -757,13 +757,13 @@
 {"entry":763,"raw":879,"name":"Nighttime blood pressure dip","unit":"mmHg","decision":"retain","metric":674}
 {"entry":764,"raw":880,"name":"NT-proBNP","unit":"pg/mL","decision":"retain","metric":675}
 {"entry":765,"raw":881,"name":"NTproBNP","unit":"pg/mL","decision":"alias","metric":675}
-{"entry":766,"raw":883,"name":"# of dropped beats in 30 seconds","unit":"s","definition":"CDC codebook records numeric values (1 to 18 observed).","decision":"retain","metric":676}
+{"entry":766,"raw":883,"name":"# of dropped beats in 30 seconds","unit":"beats","definition":"Missed beats counted during the 30-second pulse examination.","decision":"retain","metric":676}
 {"entry":767,"raw":884,"name":"Orthostatic heart rate change","unit":"beats/min","decision":"retain","metric":677}
-{"entry":768,"raw":885,"name":"P axis","unit":"degrees","decision":"retain","metric":678}
+{"entry":768,"raw":885,"name":"P axis","unit":"degrees","decision":"retain","metric":678,"definition":"Direction of atrial depolarization in the frontal plane on the resting ECG, measured in degrees."}
 {"entry":769,"raw":886,"name":"P duration","unit":"ms","decision":"retain","metric":679}
 {"entry":770,"raw":887,"name":"Peripheral pulse pressure during PWA - PVR","unit":"mmHg","decision":"retain","metric":680}
 {"entry":771,"raw":892,"name":"PP interval","unit":"ms","decision":"retain","metric":681}
-{"entry":772,"raw":893,"name":"PQ interval","unit":"ms","decision":"retain","metric":682}
+{"entry":772,"raw":893,"name":"PQ interval","unit":"ms","decision":"retain","metric":682,"definition":"On a resting ECG, time from the onset of the P wave to the start of the QRS complex, also called the PR interval."}
 {"entry":773,"raw":894,"name":"Predicted dice similarity coefficient","unit":"arbitrary units","decision":"retain","metric":683}
 {"entry":774,"raw":895,"name":"Predicted maximal heart rate (per minute)","unit":"beats/min","definition":"CDC codebook records numeric values (171 to 208 observed).","decision":"retain","metric":684}
 {"entry":775,"raw":896,"name":"Predicted maximal oxygen uptake (ml/kg/min)","unit":"ml/kg","definition":"CDC codebook records numeric values (3.52 to 65.03 observed).","decision":"retain","metric":685}
@@ -829,7 +829,7 @@
 {"entry":835,"raw":968,"name":"Systole standard deviation of proximal descending aorta area","unit":"mm^2","decision":"retain","metric":739}
 {"entry":836,"raw":969,"name":"Systolic blood pressure average:","unit":"mmHg","decision":"alias","metric":7}
 {"entry":837,"raw":970,"name":"Systolic brachial blood pressure during PWA - PVR","unit":"mmHg","decision":"retain","metric":741}
-{"entry":838,"raw":971,"name":"Systolic brachial blood pressure - OSC","unit":"mmHg","decision":"retain","metric":742}
+{"entry":838,"raw":971,"name":"Systolic brachial blood pressure - OSC","unit":"mmHg","decision":"retain","metric":742,"definition":"Mean of valid resting brachial systolic readings from an automated cuff. Require at least two readings."}
 {"entry":839,"raw":972,"name":"T axis","unit":"degrees","decision":"retain","metric":743}
 {"entry":840,"raw":973,"name":"Thoracic ascending aorta (horizontal diameter)","unit":"mm","decision":"retain","metric":744}
 {"entry":841,"raw":974,"name":"Thoracic ascending aorta (vertical diameter)","unit":"mm","decision":"retain","metric":745}
@@ -868,7 +868,7 @@
 {"entry":874,"raw":1008,"name":"Α-Pinene","unit":"ng/mL","decision":"retain","metric":776}
 {"entry":875,"raw":1011,"name":"Ammonia","unit":"umol/L","decision":"retain","metric":777}
 {"entry":876,"raw":1012,"name":"Androstenedione","unit":"ng/dL","decision":"retain","metric":778}
-{"entry":877,"raw":1013,"name":"Anion Gap","unit":"mEq/L","decision":"retain","metric":779}
+{"entry":877,"raw":1013,"name":"Anion Gap","unit":"mEq/L","decision":"retain","metric":779,"definition":"Serum sodium minus chloride minus bicarbonate, using the same specimen. Do not add potassium or correct for albumin."}
 {"entry":878,"raw":1016,"name":"Benzaldehyde","unit":"ng/mL","decision":"retain","metric":780}
 {"entry":879,"raw":1018,"name":"Beta-2 Microglobulin","unit":"mg/L","decision":"retain","metric":781}
 {"entry":880,"raw":1019,"name":"Β-Pinene","unit":"ng/mL","decision":"retain","metric":782}
@@ -1034,7 +1034,7 @@
 {"entry":1040,"raw":1234,"name":"Jump power","unit":"W","decision":"retain","metric":922}
 {"entry":1041,"raw":1235,"name":"Knee-extension torque","unit":"N·m","decision":"retain","metric":923}
 {"entry":1042,"raw":1236,"name":"Lactate threshold","unit":"W or speed","definition":"Work rate or speed at the specified numeric blood lactate threshold, with the threshold rule recorded.","decision":"retain","metric":924}
-{"entry":1043,"raw":1247,"name":"Balance test duration (NHANES BAXFTC11)","unit":"s","definition":"CDC codebook records numeric values (0 to 29 observed).","decision":"retain","metric":925}
+{"entry":1043,"raw":1247,"name":"Balance test duration (NHANES BAXFTC11)","unit":"s","definition":"Time to failure on trial one while standing with feet together and eyes open on a firm surface. A participant completing 30 seconds has no observed failure time.","decision":"retain","metric":925}
 {"entry":1044,"raw":1248,"name":"Oxygen pulse","unit":"mL O₂/beat","decision":"retain","metric":926}
 {"entry":1045,"raw":1250,"name":"Peak cycle sprint power","unit":"W","decision":"retain","metric":927}
 {"entry":1046,"raw":1251,"name":"Peak force","unit":"Newtons","decision":"retain","metric":928}
@@ -2132,7 +2132,7 @@
 {"entry":2138,"raw":3187,"name":"Right threshold @ 6000Hz in decibels (Hearing Level)","unit":"dB HL","definition":"CDC codebook records numeric values (-10 to 100 observed).","decision":"retain","metric":1831}
 {"entry":2139,"raw":3188,"name":"Right threshold @ 8000Hz in decibels (Hearing Level)","unit":"dB HL","definition":"CDC codebook records numeric values (-10 to 95 observed).","decision":"retain","metric":1832}
 {"entry":2140,"raw":3200,"name":"Salivary flow rate","unit":"mL/min","decision":"retain","metric":1833}
-{"entry":2141,"raw":3201,"name":"Signal-to-noise-ratio (SNR) of triplet","unit":"ratio or fraction","decision":"retain","metric":1834}
+{"entry":2141,"raw":3201,"name":"Signal-to-noise-ratio (SNR) of triplet","unit":"dB","decision":"retain","metric":1834,"definition":"Signal-to-noise ratio of a presented digit triplet. Distinct from the fitted hearing threshold."}
 {"entry":2142,"raw":3204,"name":"Skin hydration","unit":"instrument units","definition":"Corneometer capacitance reading at the stated skin site and ambient conditions.","decision":"retain","metric":1835}
 {"entry":2143,"raw":3217,"name":"Right-ear digits-in-noise speech reception threshold","unit":"dB SNR","definition":"Signal-to-noise ratio at which half of the speech is understood in the digit-triplet test. Record the tested ear.","decision":"retain","metric":1836}
 {"entry":2144,"raw":3218,"name":"Spherical dioptric power (averaging three objective refractions) of the examinee's left eye","unit":"diopters","definition":"CDC codebook records numeric values (-19.25 to 11.75 observed).","decision":"retain","metric":1837}

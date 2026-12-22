@@ -53,8 +53,12 @@ function renderView() {
         from = focusView;
     document.body.className = "";
     const section = sections.findIndex((g) => Object.hasOwn(g, page));
-    if (page === "inventory" || /^r([1-9]|1[01])$/.test(page)) {
-        const i = page === "inventory" ? 0 : Number(page.slice(1));
+    // Old release links used the workbook order. Preserve the subject of each bookmark.
+    const historic = [0, 1, 6, 2, 3, 5, 7, 4, 8, 9, 10, 11];
+    const stepRoute = /^step-([2-9]|1[0-2])$/.exec(page);
+    const oldRoute = /^r([1-9]|1[01])$/.exec(page);
+    if (page === "inventory" || stepRoute || oldRoute) {
+        const i = oldRoute ? historic[+oldRoute[1]] : stepRoute ? +stepRoute[1] - 1 : 0;
         ix = chapterOf(i);
         if (i >= 8 && people.includes(side)) document.body.className = s;
         browserPage(i, next, params);
@@ -67,13 +71,13 @@ function renderView() {
         markup = showMetric(Number(next), people.includes(detail) ? detail : null);
         if (people.includes(detail)) s = detail;
     } else if (page === "sources") {
-        ix = chapterOf(2);
+        ix = chapterOf(6);
         markup = showDocs();
     } else if (page === "surveys") {
         ix = chapterOf(8);
         markup = showSurveys();
     } else if (section >= 0) {
-        ix = 5 + section;
+        ix = roundNames.length + section;
         document.body.className = s;
         const v = /^[1-9]\d{0,2}$/.test(detail) ? Number(detail) : undefined;
         const sub = choose(
@@ -102,12 +106,12 @@ function renderView() {
             };
     }
     $("contents").innerHTML =
-        '<div class="mini brow">The investigation</div>' +
         chapters
             .map(([key, title], index) =>
+                (book.chapters[index].group ? '<div class="groupTitle">' + tex(book.chapters[index].group) + '</div>' : '') +
                 pathLink(
-                    index >= 5 ? key + "/" + s : key,
-                    `<b>0${index + 1}</b> ${title}`,
+                    index >= roundNames.length ? key + "/" + s : key,
+                    `<b>${String(index + 1).padStart(2, "0")}</b> ${title}`,
                     ix === index,
                 ),
             )
@@ -117,6 +121,8 @@ function renderView() {
     const activeLink = qs("#contents [aria-current]");
     if (activeLink && matchMedia("(max-width:1010px)").matches)
         $("contents").scrollLeft = Math.max(0, activeLink.offsetLeft - $("contents").clientWidth / 3);
+    else if (activeLink && (activeLink.offsetTop < $("contents").scrollTop || activeLink.offsetTop + activeLink.offsetHeight > $("contents").scrollTop + $("contents").clientHeight))
+        $("contents").scrollTop = activeLink.offsetTop - $("contents").clientHeight / 2;
     focusView = rawPath;
     if (spot && $(spot)) {
         $(spot).focus({ preventScroll: true });

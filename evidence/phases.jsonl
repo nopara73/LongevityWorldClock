@@ -78,10 +78,10 @@
 {"metric":526,"men":"r","women":"r","note":"Late declines persist in the earlier survivor sample."}
 {"metric":528,"men":"+","women":"+","note":"Systolic pressure increases across adulthood at the first reading."}
 {"metric":529,"men":"+","women":"+","note":"Similar sustained rise at the second reading."}
-{"metric":545,"men":"+","women":"+","note":"Corrected intervals lengthen with an earlier plateau in women."}
+{"metric":545,"men":"+","women":"+","note":"Corrected intervals lengthen in both groups. The increase in women slows in later adulthood."}
 {"metric":558,"men":"r","women":"f","note":"Men rise then fall. The overall female median stays level despite a small drop in the early surveys."}
-{"metric":690,"men":"f","women":"f","note":"Very small movement compared with recording resolution."}
-{"metric":691,"men":"+","women":"+:25-40","note":"Both show longer QT later in life. Women have a small dip in early adulthood."}
+{"metric":690,"men":"f","women":"f","note":"Men have little change in QRS duration. Women show a small rise and fall of about two milliseconds, with no sustained trend."}
+{"metric":691,"men":"+:25-46","women":"+","note":"The interval dips slightly in younger men before lengthening. In women it generally lengthens, with a midlife plateau."}
 {"metric":718,"men":"r","women":"f","note":"The male profile first falls and then rises. The female median stays constant."}
 {"metric":792,"men":"-","women":"n","note":"Men fall steadily. Women have repeated turns unsupported by consistent band medians."}
 {"metric":847,"men":"+","women":"+:20-39*69","note":"Men rise through midlife with no reversal in the main fit. The downturn in women after 69 disappears in the 15-year survivor check. Their early minimum is shallow."}
@@ -159,3 +159,10 @@
 {"metric":7086,"men":"r","women":"r","note":"Subtracting one from the total-to-HDL ratio preserves the late downward turn in both sexes, even among survivors."}
 {"metric":7087,"men":"-","women":"-","note":"The ratio declines across the adult range in both sexes. No comparable 15-year subset is available in these waves."}
 {"metric":7088,"men":"+","women":"+","note":"The overall hip and height index rises in both sexes, with a midlife shoulder. A late male downturn is confined to the earlier comparison."}
+{"metric":140,"men":"f","women":"f","note":"The fitted median is flat in both groups. Integer strip readings give little resolution."}
+{"metric":556,"men":"r","women":"r","note":"The automated diastolic median peaks in midlife, then falls in both groups. The long follow-up subset starts too late to explain away the reversal."}
+{"metric":678,"men":"r","women":"r","note":"The P-wave axis increases to the late sixties and then falls. A downturn remains in both survivor curves."}
+{"metric":682,"men":"+","women":"+","note":"The typical PR interval lengthens in both groups. The increase also appears among people who lived another 15 years."}
+{"metric":742,"men":"+","women":"+","note":"Automated systolic pressure rises after a plateau in younger men and throughout adult life in women. Only the older cohorts contribute deaths."}
+{"metric":779,"men":"f","women":"n","note":"The fitted gap is flat in men. In women a small rise at the oldest ages follows a long plateau. In the waves with longer follow-up, the median changes direction more than once."}
+{"metric":6644,"men":"-:20-44","women":"-","note":"The male median falls after a broad high in the thirties. The female median falls steeply early on and more slowly after midlife."}

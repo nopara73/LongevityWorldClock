@@ -281,7 +281,7 @@ def clock_comparison(doc, s):
     doc.text(
         L,
         y + 14,
-        "* LWC counts variant IDs and CpG sites in two catalogues. We considered these as families (p. 4).",
+        f"* LWC counts variant IDs and CpG sites in two catalogues. We considered these as families (p. {doc.sections['discovery']}).",
         size=8.65,
         color=TEAL,
         url="#discovery",
