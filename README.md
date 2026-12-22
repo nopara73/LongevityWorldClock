@@ -1,6 +1,6 @@
 # Longevity World Clock (LWC)
 
-Status: Seeking Feedback · [Download Paper (PDF, v2026-12-22.1)](https://github.com/nopara73/LongevityWorldClock/releases/download/v2026-12-22.1/Longevity-World-Clock.pdf) · [Open Calculator](https://nopara73.github.io/LongevityWorldClock/)
+Status: Seeking Feedback · [Download Paper (PDF, v2026-12-22.2)](https://github.com/nopara73/LongevityWorldClock/releases/download/v2026-12-22.2/Longevity-World-Clock.pdf) · [Open Calculator](https://nopara73.github.io/LongevityWorldClock/)
 
 ## Abstract
 
@@ -43,7 +43,7 @@ Our inventory includes two DNA catalogues with about 1.2 billion possible readin
 
 ## Steps to reproduce
 
-1. [Inventory all the ways a human being can be measured](docs/inventory.md)
+1. [Inventory all the ways a human being can be measured](docs/inventory.md)<br>We consider ~1.2 billion possible ways a human being can be described. Of these, we identify 9,021 as relevant.
 2. [Define and screen measurements](docs/filters.md)
 3. [Apply the access, evidence and actionability rules](docs/access.md)
 4. [Link cohorts and inspect age curves](docs/surveys.md)
