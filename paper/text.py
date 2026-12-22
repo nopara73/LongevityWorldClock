@@ -113,7 +113,7 @@ def readme(info, study):
     steps[0] += (
         f"<br>We consider ~{study.dna_scale} possible ways a human being can be described. "
         f"Of these, we identify {study.screen['raw']:,} as relevant. "
-        "**Can you name a metric we missed?**"
+        "Can you name a metric we missed?"
     )
     parts.append("\n".join(steps))
     return "\n\n".join(parts) + "\n"
