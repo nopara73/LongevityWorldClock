@@ -4,7 +4,7 @@ A young adult can stand up from a chair five times in a few seconds. What is typ
 
 For the survival comparison, though, we need each person’s own reading and follow-up. We never attach one study’s deaths to another study’s measurements. Two people enter a pair only within the same sample, sex and age in years at examination.
 
-[See enrollment and follow-up](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.6#surveys) · [Trace the chair test through the study](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.6#test/911)
+[See enrollment and follow-up](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.7#surveys) · [Trace the chair test through the study](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.7#test/911)
 
 ## From examinations to comparable pairs
 
@@ -21,7 +21,7 @@ For the survival comparison, though, we need each person’s own reading and fol
 | CRELES, retirement cohort · 2010–11 | 2,788 | 2,788 | 768 | 4,959 | 1,197 | 8,220 |
 | Hidaka · 1993 | 1,088 | 1,088 | 317 | 594 | 435 | 545 |
 | Nomura · 2014 | 1,475 | 1,475 | 465 | 627 | 569 | 726 |
-| NHANES, hormone subsample · 2021–23 | 5,722 | 0 | 0 | 0 | 0 | 0 |
+| NHANES, age profiles · 2021–23 | 5,722 | 0 | 0 | 0 | 0 | 0 |
 
 Some measurements come from a separate subsample. A person can count for one test and be missing for another. An age profile alone cannot supply a survival comparison. We also used published age summaries for [Usual 20-foot walk speed](https://osf.io/t72cw/), [Prostate-specific antigen](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0283040), [Five-times sit-to-stand completion time (5×STS)](https://www.revistamedicadechile.cl/index.php/rmedica/article/download/11202/38163/143536), [Plasma fibrinogen](https://www.ahajournals.org/doi/pdf/10.1161/01.ATV.12.7.780), [Cholesterol, LDL, Measured](https://pure.rug.nl/ws/files/49163914/1_s2.0_S1933287417303331_main.pdf).
 
@@ -31,7 +31,7 @@ Some measurements come from a separate subsample. A person can count for one tes
 
 Version v2026-12-21.12 restricted the combination search to nine US survey samples. That decision excluded erythrocyte sedimentation rate. We reopened the search to every eligible sample and repeated the earlier filters. This is an exploratory revision.
 
-The new samples supplied about half the weight in the training comparisons. Most of that came from NHANES I and II. Each percentage below is the share of total pair weight within that sex. A person can appear in several pairs.
+The six samples added after v2026-12-21.12 supplied about half the training weight. Most of that came from NHANES I and II. Each percentage below is the share of total pair weight within that sex. A person can appear in several pairs.
 
 | Training data | Men | Pair weight | Women | Pair weight |
 |---|---:|---:|---:|---:|
@@ -40,13 +40,13 @@ The new samples supplied about half the weight in the training comparisons. Most
 | Costa Rica | 1,353 | 5.3% | 1,874 | 5.7% |
 | Japan | 782 | 0.6% | 1,004 | 0.5% |
 
-**Grip.** In women, the adjusted p-value for best grip was 0.0559 using US grip data and 0.0032 including Costa Rica. The US test allows more attempts. Having a common unit does not make the procedures identical.
+**Grip.** In women, the adjusted p-value for best grip was 0.0568 using US grip data and 0.0032 including Costa Rica. The US test allows more attempts. Having a common unit does not make the procedures identical.
 
 **Five fast chair rises.** Only Costa Rica supplied survival follow-up. In women the C-index was 0.575  (0.523, 0.625). After removing times under three seconds it was 0.578  (0.527, 0.628). The test entered the panel search in women. The selected equation omitted it.
 
 **Sedimentation rate (ESR).** All 4,154 women with training readings came from NHANES I. Only blood albumin (4,007) and systolic pressure (1,211) overlapped directly among the candidates in that search. The formula uses ESR, but we cannot check its joint behavior with most of the other readings. We removed ESR from the fitted panel and from estimation, then refitted the other terms at fixed settings. On test pairs with measured ESR, keeping it changed concordance by +0.004 (95% interval -0.015 to +0.023). Both scores still rely on estimated inputs.
 
-[Trace all men’s candidates](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.6#joint/men) · [Trace all women’s candidates](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.6#joint/women)
+[Trace all men’s candidates](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.7#joint/men) · [Trace all women’s candidates](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.7#joint/women)
 
 ## How much does each country influence the result?
 
@@ -77,7 +77,7 @@ The intervals include zero. This isolates a change of fit after panel selection.
 
 **Japan illustrates the limit.** Both Japanese studies provided useful candidate tests, but none of the 315 men in their internal test samples had a single term of the final equation measured. That row tests estimates based on other readings. We cannot tell how the calculator would perform in those men given every input.
 
-We also hid the Costa Rican chair test when estimating missing readings for the three-country fit. That way both fits could use the same information about each person. [Inspect the men’s comparisons](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.6#robust/men) · [Inspect the women’s comparisons](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.6#robust/women)
+We also hid the Costa Rican chair test when estimating missing readings for the three-country fit. That way both fits could use the same information about each person. [Inspect the men’s comparisons](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.7#robust/men) · [Inspect the women’s comparisons](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.7#robust/women)
 
 ## What the source files allow
 
@@ -135,11 +135,11 @@ The supplement gives individual days to death or last follow-up. We excluded fou
 
 Open journal supplement · [Study and data](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0292287)
 
-### NHANES, hormone subsample · United States, 2021–23
+### NHANES, age profiles · United States, 2021–23
 
-The hormone file gives a young adult comparison for DHEA-S. Each examination has a measured value, age, sex and subsample weight when available. No matching public death linkage was available. These records contribute no deaths or pairs.
+The DHEA-S assay uses phlebotomy weights. Automated arm pressure and pulse averages require at least two positive cuff readings and use examination weights. We linked both files to demographics by examination ID. No matching public death linkage was available. These records contribute no deaths or pairs.
 
-Public CDC files · [Laboratory methods](https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2021/DataFiles/TST_L.htm)
+Public CDC files · [Laboratory methods](https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2021/DataFiles/TST_L.htm) · [Automated measurements](https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2021/DataFiles/BPXO_L.htm)
 
 ## Where the search stopped
 

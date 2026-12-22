@@ -1,10 +1,12 @@
-# Changes to the accessibility screen
+# Historical access decisions · v2026-12-22.6
 
-Of 1,144 candidates, 375 passed. The earlier screen accepted 424 out of 1,056. See the [rule and the full set of decisions](access.md).
+These two earlier screens considered only measurements with a recommendation match. The [current screen](access.md) assesses practical access earlier.
+
+Of 1,144 candidates, 375 passed. The earlier screen accepted 424 out of 1,056. See the [comparison with this release](screen-history.md).
 
 ## No longer accessible · 80
 
-| ID | Measurement | Prior route | Current decision |
+| ID | Measurement | Prior route | Archived decision |
 |---:|---|---|---|
 | 1056 | Platelet distribution width | Routine laboratory | Remove · Analyzer-specific platelet indices |
 | 6920 | Annual change in walking speed | Field test | Remove · Annual change |
@@ -133,7 +135,7 @@ Of 1,144 candidates, 375 passed. The earlier screen accepted 424 out of 1,056. S
 
 ## Restored · 3
 
-| ID | Measurement | Prior route | Current decision |
+| ID | Measurement | Prior route | Archived decision |
 |---:|---|---|---|
 | 1093 | Anti-Mullerian hormone | Special assay | Keep · Anti-Müllerian hormone |
 | 847 | Serum C-peptide | Special assay | Keep · C-peptide |
@@ -147,7 +149,7 @@ Of 1,144 candidates, 375 passed. The earlier screen accepted 424 out of 1,056. S
 
 ## New to this screen · 88
 
-| ID | Measurement | Prior route | Current decision |
+| ID | Measurement | Prior route | Archived decision |
 |---:|---|---|---|
 | 7113 | Resting LF/HF heart-rate variability ratio | — | Keep · Beat intervals |
 | 7075 | AST-to-ALT ratio (De Ritis ratio) | — | Keep · Calculated routine results |

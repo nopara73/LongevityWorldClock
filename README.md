@@ -1,6 +1,6 @@
 # Longevity World Clock (LWC)
 
-Status: Seeking Feedback · [Download Paper (PDF, v2026-12-22.6)](https://github.com/nopara73/LongevityWorldClock/releases/download/v2026-12-22.6/Longevity-World-Clock.pdf) · [Open Calculator](https://nopara73.github.io/LongevityWorldClock/)
+Status: Seeking Feedback · [Download Paper (PDF, v2026-12-22.7)](https://github.com/nopara73/LongevityWorldClock/releases/download/v2026-12-22.7/Longevity-World-Clock.pdf) · [Open Calculator](https://nopara73.github.io/LongevityWorldClock/)
 
 ## Abstract
 
@@ -43,11 +43,32 @@ Our inventory includes two DNA catalogues with about 1.2 billion possible readin
 
 ## Steps to reproduce
 
-1. [Inventory all the ways a human being can be measured](docs/inventory.md)<br>We consider ~1.2 billion possible ways a human being can be described. Of these, we identify 9,668 as relevant.
-2. [Decide what qualifies as a biomarker](docs/filters.md)<br>We eliminate duplicates, remove subjective assessments and replace qualitative concepts with measurable quantities wherever possible. 6,984 biomarkers remain.
-3. [Check guidelines and recommendations](docs/recognition.md)
-4. [Keep practical, studied measurements people can change](docs/access.md)
-5. [Check age trends and compare mortality among peers](docs/surveys.md)
-6. [Select sparse panels and tune each biomarker curve](docs/model.md)
-7. [Check the predictions on held-out people](docs/performance.md)
-8. [Convert scores to years using age-informed reference distributions](docs/years.md)
+### What qualifies as a biomarker?
+
+1. [Inventory all the ways a human being can be measured](docs/inventory.md)<br>We consider ~1.2 billion possible ways a human being can be described. Of these, we identify 9,682 as relevant.
+2. [Decide what qualifies as a biomarker](docs/filters.md)<br>We eliminate duplicates, remove subjective assessments and replace qualitative concepts with measurable quantities wherever possible. 6,970 biomarkers remain.
+
+### What makes a worthwhile target?
+
+3. [Eliminate measurements that require chronological age](docs/age-dependency.md)
+4. [Eliminate measurements of behavior](docs/behavior.md)
+5. [Eliminate practically immutable measurements](docs/modifiability.md)
+6. [Eliminate inaccessible measurements](docs/access.md)
+
+### What makes a credible target?
+
+7. [Require recognition in guidelines or recommendations](docs/recognition.md)
+8. [Require a dedicated systematic review or meta-analysis](docs/reviews.md)
+
+### What makes an aging biomarker?
+
+9. [Acquire sufficient age and mortality data](docs/surveys.md)
+10. [Require a consistent age-related trend](docs/trajectories.md)
+11. [Require that trend to be unambiguously unfavorable](docs/direction.md)
+12. [Require mortality prediction among peers](docs/screen.md)
+
+### How do we build the clock?
+
+13. [Select sparse panels and tune each biomarker curve](docs/model.md)
+14. [Check the predictions on held-out people](docs/performance.md)
+15. [Convert scores to years using age-informed reference distributions](docs/years.md)

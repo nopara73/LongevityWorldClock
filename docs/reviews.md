@@ -1,0 +1,15 @@
+# Require a dedicated systematic review or meta-analysis
+
+Suppose you run 2,400 metres in twelve minutes. Anyone can check the distance. Converting it to oxygen uptake makes a second claim about what your result means.
+
+We found a review that tested how reliably children and teenagers repeated [the distance test](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.7#test/39). We couldn’t verify one for [the particular conversion equation](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.7#test/6693). Only the distance passed.
+
+A systematic review or meta-analysis had to focus on the measurement itself. A dedicated meta-analysis inside a larger review qualified too. A drug trial review that happened to report the reading as an outcome was insufficient.
+
+Consider the blood test [erythrocyte sedimentation rate (ESR)](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.7#test/135). The [review we found](https://pubmed.ncbi.nlm.nih.gov/41087969/) examined how ESR varied with malaria severity. That was enough here. It tells us very little about how well ESR predicts death among people of the same age. We tested that in [Step 12](screen.md).
+
+[What changed when we reran the filters](screen-history.md) · [Review decisions and citations](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.7#step-8)
+
+Of 385 measurements, **[266 passed](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.7#step-8/kept)** and [119 fell out](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.7#step-8/lost).
+
+[Next → Acquire sufficient age and mortality data](surveys.md)
