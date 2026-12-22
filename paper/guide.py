@@ -4,7 +4,7 @@ from collections import Counter
 from textwrap import dedent
 from urllib.parse import quote
 
-from .metadata import RESEARCH, download, reader
+from .metadata import BASE, RESEARCH, download, reader
 from .research import catalogue
 from .sources import sources
 from .steps import FILTERS, TITLES
@@ -66,11 +66,11 @@ def guide(info, study):
 
     If we want to find the best biomarkers of aging, which ones should we investigate in the first place?
 
-    Start with the 2011–14 US health surveys and you can test handgrip strength. Start a few years earlier and you can test thigh circumference instead. Your choice of survey has already settled which of the two gets a chance.
+    Start with the 2011–14 US health surveys and you can test handgrip strength. Start a few years earlier and you can test thigh circumference instead. Your choice of survey has already settled which of the two gets a chance. [Other clocks’ starting points](clocks.md)
 
     We searched population surveys, clinical recommendations, laboratory catalogues, fitness tests, consumer devices and research studies. Just two families, {raw_link(100001, "genetic variants")} and {raw_link(100005, "DNA methylation")}, account for [roughly {study.dna_scale} possible readings](coverage.md#how-big-are-the-groups-we-considered-together).
 
-    **{link("inventory", "Explore the complete inventory →")}** · {link("inventory/backfilled", f"{later} entries found in later steps")} · [Other clocks’ starting points](clocks.md)
+    **{link("inventory", "Explore the complete inventory →")}** · {link("inventory/backfilled", f"{later} entries found in later steps")} · [Suggest a missing metric]({BASE}/issues/new)
 
     | Largest categories | Individual entries |
     |---|---:|
@@ -79,7 +79,7 @@ def guide(info, study):
 
     The table counts individual entries. Another {link("inventory/families", str(r["family_rows"]) + " rows")} cover whole families. For instance, the same rule excludes every inherited variant because your genotype stays fixed. For {raw_link(100042, "blood chemistry")}, each test needs its own decision.
 
-    Whenever we found another way to measure someone, we added it here. So you’ll find {raw_link(13, "heart rate variability")} alongside {raw_link(9038, "SDNN")} and the other ways we defined it. {raw_link(9206, "Blood pressure")} sits alongside {raw_link(7, "systolic")} and {raw_link(8, "diastolic pressure")}. Counting names would count some results several times. Which ones deserve separate entries in the analysis?
+    Whenever we found a new measurement, we added it here and kept the original label. That’s why {raw_link(13, "heart rate variability")} appears alongside {raw_link(9038, "SDNN")}. For {raw_link(9206, "blood pressure")}, {raw_link(7, "systolic pressure")} and {raw_link(8, "diastolic pressure")}, the inventory has three entries for two readings.
 
     [Next → {TITLES["filters"]}](filters.md) · [Save the interactive study]({download(info, RESEARCH)})
     """,
@@ -101,8 +101,6 @@ def guide(info, study):
 
     {link("r1/split", "Splits")} · {link("r1/different", "Replacements")} · {link("r1/merged", "Merges")} · {link("r1/ratings", "Ratings")} · {link("r1/lost", "Mixed scores")}
 
-    Which of these measurements have people already singled out as worth tracking?
-
     [Next → {TITLES["recognition"]}](recognition.md)
     """,
     )
@@ -117,9 +115,7 @@ def guide(info, study):
 
     Our {link("sources", f"{r['documents']} sources")} include clinical guidelines, sports recommendations and popular longevity protocols. You can see exactly which source we used for {link("r2/kept", "each match")} and {link("r2/lost", "what we couldn’t match")}.
 
-    Out of {cnt[1]:,} measurements, **{link("r2/kept", f"{cnt[2]:,} matched")}** and {cnt[1] - cnt[2]:,} fell out. A different set of sources could give a different list.
-
-    Which of those numbers could someone actually use as a personal target?
+    Out of {cnt[1]:,} measurements, **{link("r2/kept", f"{cnt[2]:,} matched")}** and {cnt[1] - cnt[2]:,} fell out.
 
     [Next → {TITLES["access"]}](access.md)
     """,
@@ -152,7 +148,7 @@ def guide(info, study):
 
     **Change.** {test(26, "Height")} is effectively fixed in adults. A ratio containing height can still change. This judgment says nothing about whether actively changing a result will prolong life.
 
-    These rules left {cnt[7]} possible targets. To find a youthful reference for each, we needed to see what people of different ages actually measured.
+    **{cnt[7]} possible targets remained.**
 
     [Next → {TITLES["surveys"]}](surveys.md) · [Evidence behind the rules](criteria.md)
     """,
@@ -182,7 +178,7 @@ def guide(info, study):
 
     The age window limits **when the measurement was taken**. We kept all subsequent follow-up. For each qualifying test we could now say which of two readings we expected to be worse.
 
-    We then compared people of the same age and sex in the same survey. How often did the person with the worse reading die first? After accounting for how many tests we ran, {link("r11/kept?sex=men", bysex[11]["men"])} measures passed in men and {link("r11/kept?sex=women", bysex[11]["women"])} in women. **{link("r11/kept", bysex[11]["either"])} passed in at least one group.**
+    We paired people of the same age and sex in the same survey and counted how often the person with the worse reading died first. After accounting for how many tests we ran, {link("r11/kept?sex=men", bysex[11]["men"])} measures passed in men and {link("r11/kept?sex=women", bysex[11]["women"])} in women. **{link("r11/kept", bysex[11]["either"])} passed in at least one group.**
 
     [How we tested mortality, with a worked example](screen.md) · [How we chose the age windows](criteria.md)
 
@@ -221,8 +217,6 @@ def guide(info, study):
 
     {link("r11/all?sex=men", "Every result for men")} · {link("r11/all?sex=women", "Every result for women")} · [All counts and intervals](eligibility.md)
 
-    A test can beat chance alone and add nothing once we already know another result. How many of the {bysex[11]["either"]} finalists would we have to measure together?
-
     [Next → {TITLES["model"]}](model.md) · [Weights and uncertainty](criteria.md)
     """,
     )
@@ -259,7 +253,7 @@ def guide(info, study):
 
     The search settled on **{len(men["formula"]["fields"])} readings for men** and **{len(women["formula"]["fields"])} for women**. Both use two lung measurements, blood albumin, red cell distribution width, C-reactive protein and a urine albumin-to-creatinine ratio. The women’s equation adds systolic pressure, waist, thigh, serum glucose and erythrocyte sedimentation rate (ESR).
 
-    The search also allowed each association to bend. The {link("bends/women", "women’s pressure curve")} turns upward at both ends. The {link("bends/men", "men’s curves")} level off without turning back. These shapes describe the fit. To check their predictive value we need people outside the search.
+    The search also allowed each association to bend. The {link("bends/women", "women’s pressure curve")} turns upward at both ends. The {link("bends/men", "men’s curves")} level off without turning back.
 
     [Next → {TITLES["performance"]}](performance.md) · [Model and search details](fitting.md)
     """,
@@ -304,8 +298,6 @@ def guide(info, study):
     | Compare the previous edition | {link("changes/men", "Changes")} | {link("changes/women", "Changes")} |
 
     The later surveys had **no complete records** for either equation. Both tests are exploratory because we had seen earlier results before revising the study. On the internal test, allowing curves to bend gave no clear advantage over straight lines on the same inputs.
-
-    We now have a score that can put people in order. Its units are arbitrary. Where do the years in a biological age come from?
 
     [Next → {TITLES["years"]}](years.md) · [Technical appendix](reproduce.md)
     """,

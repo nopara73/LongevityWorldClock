@@ -689,7 +689,7 @@ function browserPage(i, choice, params) {
         h += quick(i);
     }
     if (i === 8)
-        h += `<p class="share">${pathLink("surveys", "Which people and survey files did we use?")}</p>`;
+        h += `<p class="share">${pathLink("surveys", "Participants and survey files")}</p>`;
     if (i === 2)
         h += `<p class="share">${pathLink("sources", "Browse all " + book.counts.documents + " recommendation sources")}</p>`;
     if (i === 9)
@@ -742,7 +742,9 @@ function browserPage(i, choice, params) {
     h += `<div class="lineup"><span id="nfound" aria-live="polite"></span><span class="pageNav" id="topPages"></span></div><div id="listing"></div><div class="lineup"><span class="share">Open a name for the evidence.</span><span class="pageNav" id="bottomPages"></span></div>`;
     h += pages(
         !i ? null : i === 1 ? chapters[0] : ["r" + (i - 1), roundNames[i - 1]],
-        i === 11 ? ["joint", "What made it into the model?"] : ["r" + (i + 1), chapterOf(i + 1) === chapterOf(i) ? book.rounds[i + 1][0] : book.chapters[chapterOf(i + 1)].title],
+        i === 11
+            ? ["joint", methodNames.joint]
+            : ["r" + (i + 1), chapterOf(i + 1) === chapterOf(i) ? roundNames[i + 1] : book.chapters[chapterOf(i + 1)].title],
     );
     $("main").innerHTML = h;
     const size = 24;
@@ -1251,7 +1253,7 @@ function showDocs() {
             ]),
             [2],
         ) +
-        pages(["r2", "Review the matches"], ["r3", "Which ones rely on age?"])
+        pages(["r2", "Review the matches"], ["r3", roundNames[3]])
     );
 }
 function cohortDetails(src) {

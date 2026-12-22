@@ -86,7 +86,7 @@ function byModel(s, d) {
         h +
         pages(
             ["r11/all?sex=" + s, "See the individual tests"],
-            ["gaps/" + s, "Why estimate missing tests?"],
+            ["gaps/" + s, methodNames.gaps],
         )
     );
 }
@@ -194,7 +194,7 @@ function fillStory(s, d) {
             ),
     );
     return (
-        h + pages(["joint/" + s, "Finalists"], ["groups/" + s, "What if five tests say the same thing?"])
+        h + pages(["joint/" + s, "Finalists"], ["groups/" + s, methodNames.groups])
     );
 }
 function groups(s, d, which) {
@@ -233,7 +233,7 @@ function groups(s, d, which) {
     );
     h +=
         '<p class="share">Signs indicate relative direction. Reversing every sign gives the same pattern. Shared variation cannot establish a physiological mechanism.</p>';
-    return h + pages(["gaps/" + s, "Check missing tests"], ["panel/" + s, "How few readings?"]);
+    return h + pages(["gaps/" + s, "Check missing tests"], ["panel/" + s, methodNames.panel]);
 }
 function sizeStory(s, d, which) {
     const path = d.path,
@@ -355,7 +355,7 @@ function sizeStory(s, d, which) {
         ),
         true,
     );
-    return h + pages(["groups/" + s, "Related tests"], ["bends/" + s, "Can the curves bend?"]);
+    return h + pages(["groups/" + s, "Related tests"], ["bends/" + s, methodNames.bends]);
 }
 
 const short = (x, n = 6) => (x == null ? "—" : String(Number(x.toPrecision(n))).replace("-", "−"));
@@ -631,7 +631,7 @@ function results(s, d) {
         `<p>We couldn’t establish an overall advantage over straight lines in the selected measurements. The curves still change how particular values score.</p>`;
     return (
         h +
-        pages(["bends/" + s, "Inspect the curves"], ["direct/" + s, "What if all inputs were measured?"])
+        pages(["bends/" + s, "Inspect the curves"], ["direct/" + s, viewNames.direct])
     );
 }
 function direct(s, d) {
@@ -796,7 +796,7 @@ function robustness(s, d) {
         ),
     );
     h += testCI;
-    return h + pages(["direct/" + s, "Measured records"], ["changes/" + s, "What changed?"]);
+    return h + pages(["direct/" + s, "Measured records"], ["changes/" + s, viewNames.changes]);
 }
 function revisions(s, d) {
     const prior = book.previous[s],
@@ -926,7 +926,7 @@ function ageExample(s, d, which) {
         [1, 2],
     );
     h += `<p class="math">${dec(scale.years[n], 7)} + ${dec(frac, 7)} × (${dec(scale.years[n + 1], 7)} − ${dec(scale.years[n], 7)}) = <strong>${dec(result.years, 5)} years</strong></p>
- <p>We rounded numbers for display. This lookup has no place for the person’s age. ${docLink("years", "Why did we choose this scale?")}</p>`;
+ <p>We rounded numbers for display. This lookup has no place for the person’s age. ${docLink("years", "How we chose the scale")}</p>`;
     return (
         h + pages(["changes/" + s, "Compare editions"], ["distribution/" + s, "Build the scale itself"])
     );
@@ -1021,7 +1021,7 @@ function distribution(s, d) {
         ) +
             `<p>We resampled survey clusters 2,000 times. These intervals keep the fitted mortality equation and the simulated completions fixed.</p>`,
     );
-    return h + pages(["years/" + s, "Example formula"], ["recovery/" + s, "Why simulated profiles?"]);
+    return h + pages(["years/" + s, "Example formula"], ["recovery/" + s, edNames.recovery]);
 }
 function recovery(s, d) {
     const r = d.reference,

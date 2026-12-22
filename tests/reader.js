@@ -2,6 +2,7 @@
 const assert = require("node:assert/strict");
 function checked(html, page) {
     assert.doesNotMatch(html, /undefined|NaN|Infinity|\[object Object\]|@@/, page);
+    assert.doesNotMatch(html, /\? →<\/a>/, page);
     for (const [, type, key] of html.matchAll(/href="#(entry|test)\/(\d+)/g)) {
         assert.ok(
             (type === "entry" ? raw : measures)[key],

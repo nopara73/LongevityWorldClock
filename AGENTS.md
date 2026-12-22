@@ -14,7 +14,7 @@ No badges, introductory boilerplate, hand-edited equations, installation section
 
 ## Writing for the reader
 
-From the README, let a curious reader follow the investigation from the inventory to a person's age without reading code. Open with the problem that motivates the investigation. Each step should answer a question the previous step made the reader want to ask. Make clear why the question matters before explaining how we tackled it. Show the evidence, use real examples for hard ideas and let the findings lead to the next question. Keep the structure flexible, the technical details separate and the reader's path checked against each release.
+From the README, let a curious reader follow the investigation from the inventory to a person's age without reading code. Open with the problem that motivates the investigation. Each step should answer a question the previous step made the reader want to ask. Make clear why the question matters before explaining how we tackled it. Show the evidence and use real examples for hard ideas. End on the finding. Let a direct link to the next step handle the transition. Skip closing questions. Keep the structure flexible, the technical details separate and the reader's path checked against each release.
 
 ## Inventory and numbers
 

@@ -122,8 +122,7 @@ def test_readme_contract(study):
     steps[0], description = steps[0].split("<br>")
     assert description == (
         f"We consider ~{study.dna_scale} possible ways a human being can be described. "
-        f"Of these, we identify {study.screen['raw']:,} as relevant. "
-        "Can you name a metric we missed?"
+        f"Of these, we identify {study.screen['raw']:,} as relevant."
     )
     steps[1], definitions = steps[1].split("<br>")
     assert definitions == (
@@ -138,6 +137,10 @@ def test_readme_contract(study):
         assert m and len(m[1].split()) <= 10 and m[2] in generated
     assert "inventory" in steps[0] and "years" in steps[-1]
     assert "age-informed reference" in steps[-1]
+    for name, page in generated.items():
+        if name.endswith(".md") and "[Next →" in page:
+            ending = page.partition("[Next →")[0].rstrip()
+            assert not ending.endswith("?"), name
     for author in INFO["authors"]:
         assert f'  - name: "{author}"' in generated["CITATION.cff"]
 
