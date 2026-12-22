@@ -10,8 +10,8 @@ from .metadata import CALCULATOR, FULL, PDF, TOOL, download, reader
 from .steps import GROUPS, STEPS
 from .study import LABELS, SIDES, fixed, interval, signed, value
 
-# Shared Markdown paragraphs for the paper and README.
-OPENING = (
+# Author-approved Markdown shared verbatim by the paper and README.
+ABSTRACT = (
     "Siim Land, perhaps the healthiest human being alive, came up with his own set of health "
     "targets. Bryan Johnson, a longevity influencer, came up with his own. So did Michael "
     "Lustgarten, the most meticulous self-experimenter. Even Siim’s wife, Inka Land, has her "
@@ -24,30 +24,13 @@ OPENING = (
     "everyone just picking a biological aging clock and trying to beat it? What’s with all "
     "the individual lab targets, fitness tests and whatnot? **There’s a remarkable disconnect "
     "between academia and practice. The Longevity World Clock aims to close this gap.**",
+    "Whereas most biological aging clocks start with the biomarkers available in a particular "
+    "dataset, we approach biological age estimation as a biomarker discovery problem. We set "
+    "out to inventory *all the ways a human being can be measured.* "
+    "We systematically evaluate their individual and combined predictive value for "
+    "all-cause mortality.\\\n"
+    "**Our ultimate ambition is to develop a biological aging clock worth optimizing for.**",
 )
-
-
-def abstract(study):
-    """One abstract for the paper and repository, with the same limitations."""
-    measured = study["men"]["audit"]["measured"]
-    a, b = (study[side]["audit"]["all"] for side in SIDES)
-    if study["women"]["audit"]["measured"]["n"] or not measured["pairs"]:
-        raise ValueError("Review the abstract for changed co-measurement")
-    total = study.screening["summary"]["either"]
-    m, w = (len(study[k]["formula"]["fields"]) for k in SIDES)
-    results = (
-        f"Our inventory includes two DNA catalogues with about {study.dna_scale} possible readings, "
-        "considered as groups. We fitted separate equations for men and women using data from "
-        f"the US, Costa Rica and Japan. Of {total} finalists, the selected combinations require "
-        f"{m} measurements for men and {w} for women. The same readings give the same age "
-        "regardless of a person’s birthday. "
-        f"In the internal test, the score ranked {measured['estimates']['small']['c']:.1%} of comparable "
-        f"pairs correctly among {measured['n']:,} men with all inputs. "
-        "No woman had all inputs measured together. With missing readings estimated, "
-        f"concordance was {a['estimates']['small']['c']:.1%} in men and {b['estimates']['small']['c']:.1%} in women.\\\n"
-        "**Our ultimate ambition is to develop a biological aging clock worth optimizing for.**"
-    )
-    return (*OPENING, results)
 
 
 def letter(side):
@@ -91,7 +74,7 @@ def readme(info, study):
         f"Status: Seeking Feedback · [Download Paper (PDF, {info['version']})]({download(info, PDF)})"
         f" · [Open Calculator]({CALCULATOR})",
         "## Abstract",
-        *abstract(study),
+        *ABSTRACT,
     ]
     for side in SIDES:
         form = study[side]["formula"]

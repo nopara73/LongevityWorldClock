@@ -41,7 +41,7 @@ from .screening import (
 from .sources import country_results, source_map
 from .steps import FILTERS
 from .study import SIDES, dataset, fixed, interval, signed, term_name
-from .text import abstract
+from .text import ABSTRACT
 from .turns import curve_comparison, shape_controls
 
 
@@ -62,7 +62,7 @@ def front(doc, s):
     doc.text(L, 151, byline, SB, 10, TEAL, url=BASE + "/graphs/contributors")
     doc.text(R, 151, info["date"] + "     /     " + info["version"], S, 9, SLATE, "right")
     doc.line(L, 165, R, 165)
-    y = doc.abstract(doc.kicker(188, "Abstract"), abstract(s))
+    y = doc.abstract(doc.kicker(188, "Abstract"), ABSTRACT)
     doc.line(L, y + 7, R, y + 7)
     y = doc.kicker(y + 26, "Introduction")
     y = doc.para(
@@ -80,9 +80,7 @@ def front(doc, s):
     y = doc.para(
         y + 5,
         "Why those nine tests? The authors chose them from 42 biomarkers available in one survey. "
-        "Any test missing from that survey had no chance of being chosen. We approached biological "
-        "age estimation as a biomarker discovery problem. We set out to inventory all the ways a human "
-        "being can be measured before deciding which data to use.",
+        "Any test missing from that survey had no chance of being chosen.",
     )
     if y > 671:
         raise ValueError(f"Cover text leaves no room for navigation ({y:.1f})")

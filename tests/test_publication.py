@@ -1,5 +1,6 @@
 """Exercise the files a reader receives, separately from the training code."""
 
+import hashlib
 import json
 import math
 import random
@@ -86,7 +87,7 @@ def test_readme_contract(study):
     ]
     split_at = blocks.index("## Steps to reproduce")
     assert 1 <= len(blocks[3 : split_at - 4]) <= 3
-    assert blocks[3 : split_at - 4] == list(text.abstract(study))
+    assert blocks[3 : split_at - 4] == list(text.ABSTRACT)
     formulas = blocks[split_at - 4 : split_at]
     for i, side in enumerate(SIDES):
         h, eq = formulas[2 * i : 2 * i + 2]
@@ -589,6 +590,15 @@ def test_curve_comparison_in_all_outputs(artifacts, study):
                     value = f"{result['estimates'][model]['c']:.4f}"
                     assert value in guide
                 assert interval(result["deltas"]["shared"], "diff", 4) in guide
+
+
+def test_author_approved_abstract(study):
+    # Pin the published words, paragraph breaks and emphasis across study updates.
+    abstract = text.readme(INFO, study).split("## Abstract\n\n")[1].split("\n\n## ")[0]
+    approved = "7a8bb153a36e9911d715d1256ab4e39cd02a0f2979a8281cc7e0715e8e39033c"
+    assert hashlib.sha256(abstract.encode()).hexdigest() == approved, (
+        "The author’s abstract changed. Only update this check for an explicitly approved edit."
+    )
 
 
 def test_paper_and_readme_share_abstract(artifacts, study):
