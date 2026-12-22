@@ -1,6 +1,6 @@
 # Women · 14 inputs, 16 curves
 
-[Follow a complete example](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.10#years/women) · [Explore every curve](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.10#bends/women) · [Input definitions](measurements.md)
+[Follow a complete example](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.11#years/women) · [Explore every curve](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.11#bends/women) · [Input definitions](measurements.md)
 
 **No participant had every measurement.** The performance of the complete equation is unknown. Across the whole internal holdout, estimating missing tests from auxiliary data gave a C-index of **0.610  (0.589, 0.630)**.
 
@@ -23,11 +23,11 @@ The expression in parentheses adds the measured contributions to form a unitless
 \right)\,\mathrm{d}a
 ```
 
-[Open latest calculator](https://nopara73.github.io/LongevityWorldClock/) · [Download this version](https://github.com/nopara73/LongevityWorldClock/releases/download/v2026-12-22.10/Longevity-World-Clock.html) · [Full-precision functions](../results/formula-primary-women.json) · [Years table](../results/years-women.json) · [Measurement protocols](measurements.md) · [Curve checks](curves.md)
+[Open latest calculator](https://nopara73.github.io/LongevityWorldClock/) · [Download this version](https://github.com/nopara73/LongevityWorldClock/releases/download/v2026-12-22.11/Longevity-World-Clock.html) · [Full-precision functions](../results/formula-primary-women.json) · [Years table](../results/years-women.json) · [Measurement protocols](measurements.md) · [Curve checks](curves.md)
 
 ## Worked example
 
-The example in the calculator gives a score of **−0.1084292** and a reading of **22.2 years**. [Follow every step](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.10#years/women) from the readings below to the result.
+The example in the calculator gives a score of **−0.1084292** and a reading of **22.2 years**. [Follow every step](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.11#years/women) from the readings below to the result.
 
 | Measurement | Unit | Example |
 |---|---|---:|

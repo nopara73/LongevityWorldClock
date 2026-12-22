@@ -1,6 +1,6 @@
 # Longevity World Clock (LWC)
 
-Status: Seeking Feedback · [Download Paper (PDF, v2026-12-22.10)](https://github.com/nopara73/LongevityWorldClock/releases/download/v2026-12-22.10/Longevity-World-Clock.pdf) · [Open Calculator](https://nopara73.github.io/LongevityWorldClock/)
+Status: Seeking Feedback · [Download Paper (PDF, v2026-12-22.11)](https://github.com/nopara73/LongevityWorldClock/releases/download/v2026-12-22.11/Longevity-World-Clock.pdf) · [Open Calculator](https://nopara73.github.io/LongevityWorldClock/)
 
 ## Abstract
 
@@ -56,9 +56,9 @@ Whereas most biological aging clocks start with the biomarkers available in a pa
 
 ### What makes a worthwhile target?
 
-3. [Eliminate measurements that require chronological age](docs/age-dependency.md)<br>Most second-generation aging clocks we reviewed use chronological age as an input. If we’re trying to measure how old you are biologically, telling the clock how old you are chronologically gives it part of the answer. We therefore exclude age-dependent biomarkers. [6,873 biomarkers](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.10#step-3/kept) remain.
-4. [Eliminate measurements of behavior](docs/behavior.md)<br>How often you exercise is a measure of behavior. How fit you are is a measure of its outcome. We’re interested in the latter. [6,718 biomarkers](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.10#step-4/kept) remain.
-5. [Eliminate practically immutable measurements](docs/modifiability.md)<br>We want targets we can actually do something about. [6,304 biomarkers](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.10#step-5/kept) remain.
+3. [Eliminate measurements that require chronological age](docs/age-dependency.md)<br>Most second-generation aging clocks we reviewed use chronological age as an input. If we’re trying to measure how old you are biologically, telling the clock how old you are chronologically gives it part of the answer. We therefore exclude age-dependent biomarkers. [6,873 biomarkers](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.11#step-3/kept) remain.
+4. [Eliminate measurements of behavior](docs/behavior.md)<br>How often you exercise is a measure of behavior. How fit you are is a measure of its outcome. We’re interested in the latter. [6,718 biomarkers](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.11#step-4/kept) remain.
+5. [Eliminate practically immutable measurements](docs/modifiability.md)<br>We want targets we can actually do something about. [6,304 biomarkers](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.11#step-5/kept) remain.
 6. [Eliminate inaccessible measurements](docs/access.md)
 
 ### What makes a credible target?

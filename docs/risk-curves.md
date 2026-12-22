@@ -13,6 +13,6 @@ Each refit left out one fifth of the development records. A turn can move or dis
 
 [See each fitted curve and the limits of the method](curves.md)
 
-Explore the evidence · [Men](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.10#bends/men) · [Women](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.10#bends/women)
+Explore the evidence · [Men](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.11#bends/men) · [Women](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.11#bends/women)
 
 [Next → Test the equations on people held out of training](performance.md)

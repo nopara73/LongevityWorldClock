@@ -16,6 +16,6 @@ We learned a curve for each test. A change from 90 to 100 mmHg can have a differ
 
 [How the coefficients and penalties were fitted](fitting.md)
 
-Explore the evidence · [Men](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.10#fit/men) · [Women](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.10#fit/women)
+Explore the evidence · [Men](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.11#fit/men) · [Women](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.11#fit/women)
 
 [Next → Find how few readings keep 95% of the gain over chance](panel.md)
