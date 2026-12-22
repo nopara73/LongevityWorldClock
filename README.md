@@ -1,6 +1,6 @@
 # Longevity World Clock (LWC)
 
-Status: Seeking Feedback · [Download Paper (PDF, v2026-12-22.7)](https://github.com/nopara73/LongevityWorldClock/releases/download/v2026-12-22.7/Longevity-World-Clock.pdf) · [Open Calculator](https://nopara73.github.io/LongevityWorldClock/)
+Status: Seeking Feedback · [Download Paper (PDF, v2026-12-22.8)](https://github.com/nopara73/LongevityWorldClock/releases/download/v2026-12-22.8/Longevity-World-Clock.pdf) · [Open Calculator](https://nopara73.github.io/LongevityWorldClock/)
 
 ## Abstract
 
@@ -8,7 +8,7 @@ Siim Land, perhaps the healthiest human being alive, came up with his own set of
 
 What are they all trying to measure? Health. And what are biological aging clocks supposed to measure? Health. Biological aging clocks are academia’s attempt to put a single number on the very thing everyone else is trying to optimize. So why isn’t everyone just picking a biological aging clock and trying to beat it? What’s with all the individual lab targets, fitness tests and whatnot? **There’s a remarkable disconnect between academia and practice. The Longevity World Clock aims to close this gap.**
 
-Our inventory includes two DNA catalogues with about 1.2 billion possible readings, considered as groups. We fitted separate equations for men and women using data from the US, Costa Rica and Japan. Of 56 finalists, the selected combinations require 7 measurements for men and 12 for women. The same readings give the same age regardless of a person’s birthday. In the internal test, the score ranked 69.1% of comparable pairs correctly among 2,931 men with all inputs. No woman had all inputs measured together. With missing readings estimated, concordance was 65.0% in men and 60.7% in women.\
+Whereas most biological aging clocks start with the biomarkers available in a particular dataset, we approach biological age estimation as a biomarker discovery problem. We set out to inventory *all the ways a human being can be measured.* We systematically evaluate their individual and combined predictive value for all-cause mortality.\
 **Our ultimate ambition is to develop a biological aging clock worth optimizing for.**
 
 ## [Men · 7 inputs](docs/men.md)

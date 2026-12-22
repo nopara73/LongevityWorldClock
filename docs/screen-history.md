@@ -19,9 +19,9 @@ Read the table across. The previous edition ran these filters in a different ord
 | [11. Direction](direction.md) | 125 | 62 | 63 | 128 | 64 | **64** |
 | [12. Mortality](screen.md) | 63 | 7 | 56 | 64 | 8 | **56** |
 
-We added 14 names to the inventory for protocols and targets we had already considered. One more [pulse entry](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.7#entry/703) now shares an identity with resting heart rate. We removed 13 procedure and quality-control fields from the list of human measurements.
+We added 14 names to the inventory for protocols and targets we had already considered. One more [pulse entry](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.8#entry/703) now shares an identity with resting heart rate. We removed 13 procedure and quality-control fields from the list of human measurements.
 
-Changing the order exposed gaps in our earlier work. We documented [26 additional recommendation matches](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.7#step-7/rechecked) and [15 more measurements](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.7#step-9/new) met the review rule. We reused earlier decisions where they still applied. We could not retrieve every source in full, so missed matches remain possible.
+Changing the order exposed gaps in our earlier work. We documented [26 additional recommendation matches](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.8#step-7/rechecked) and [15 more measurements](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.8#step-9/new) met the review rule. We reused earlier decisions where they still applied. We could not retrieve every source in full, so missed matches remain possible.
 
 | Passed | Men · before → now | Women · before → now | Either · before → now |
 |---|---:|---:|---:|
@@ -36,29 +36,29 @@ Of these, 7 had suitable data, 3 had a sustained trend and 1 passed the directio
 
 | Measurement | Men · first exclusion | Women · first exclusion |
 |---|---|---|
-| [Blood beta-hydroxybutyrate](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.7#test/950) | 9 · No matched data | 9 · No matched data |
-| [Days of menstrual bleeding](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.7#test/147) | 9 · No matched data | 9 · No matched data |
-| [Estimated ovulation day](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.7#test/151) | 9 · No matched data | 9 · No matched data |
-| [EUROFIT 10 × 5 m shuttle-run time](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.7#test/6522) | 9 · No matched data | 9 · No matched data |
-| [Menstrual cycle length](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.7#test/146) | 9 · No matched data | 9 · No matched data |
-| [Free PSA as a percentage of total PSA](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.7#test/508) | 9 · No young reference | 9 · No development linkage |
-| [Tissue Transglutaminase Ab, IgA](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.7#test/1217) | 9 · No matched data | 9 · No matched data |
-| [Weight-bearing lunge test ankle dorsiflexion](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.7#test/6863) | 9 · No matched data | 9 · No matched data |
-| [Serum anion gap](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.7#test/779) | 10 · Flat or at resolution floor | 10 · Inconsistent or insufficient trend |
-| [Mean automated brachial diastolic pressure](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.7#test/556) | 10 · Unresolved reversal | 10 · Unresolved reversal |
-| [Frontal P-wave axis](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.7#test/678) | 10 · Unresolved reversal | 10 · Unresolved reversal |
-| [Urine pH](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.7#test/140) | 10 · Flat or at resolution floor | 10 · Flat or at resolution floor |
-| [HOMA1-β beta-cell function estimate](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.7#test/6644) | 11 · Uncertain direction | 11 · Uncertain direction |
-| [Resting PR interval (PQ)](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.7#test/682) | 11 · Uncertain direction | 11 · Uncertain direction |
-| [Mean automated brachial systolic pressure](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.7#test/742) | 12 · C 0.488, adjusted p 0.656 | 12 · C 0.528, adjusted p 0.254 |
+| [Blood beta-hydroxybutyrate](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.8#test/950) | 9 · No matched data | 9 · No matched data |
+| [Days of menstrual bleeding](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.8#test/147) | 9 · No matched data | 9 · No matched data |
+| [Estimated ovulation day](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.8#test/151) | 9 · No matched data | 9 · No matched data |
+| [EUROFIT 10 × 5 m shuttle-run time](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.8#test/6522) | 9 · No matched data | 9 · No matched data |
+| [Menstrual cycle length](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.8#test/146) | 9 · No matched data | 9 · No matched data |
+| [Free PSA as a percentage of total PSA](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.8#test/508) | 9 · No young reference | 9 · No development linkage |
+| [Tissue Transglutaminase Ab, IgA](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.8#test/1217) | 9 · No matched data | 9 · No matched data |
+| [Weight-bearing lunge test ankle dorsiflexion](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.8#test/6863) | 9 · No matched data | 9 · No matched data |
+| [Serum anion gap](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.8#test/779) | 10 · Flat or at resolution floor | 10 · Inconsistent or insufficient trend |
+| [Mean automated brachial diastolic pressure](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.8#test/556) | 10 · Unresolved reversal | 10 · Unresolved reversal |
+| [Frontal P-wave axis](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.8#test/678) | 10 · Unresolved reversal | 10 · Unresolved reversal |
+| [Urine pH](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.8#test/140) | 10 · Flat or at resolution floor | 10 · Flat or at resolution floor |
+| [HOMA1-β beta-cell function estimate](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.8#test/6644) | 11 · Uncertain direction | 11 · Uncertain direction |
+| [Resting PR interval (PQ)](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.8#test/682) | 11 · Uncertain direction | 11 · Uncertain direction |
+| [Mean automated brachial systolic pressure](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.8#test/742) | 12 · C 0.488, adjusted p 0.656 | 12 · C 0.528, adjusted p 0.254 |
 
-Only [automated systolic pressure](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.7#test/742) reached the mortality test. The more general [resting systolic average](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.7#test/7) still passes. It includes the same automated readings and many more observations. This comparison cannot tell us which cuff works better.
+Only [automated systolic pressure](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.8#test/742) reached the mortality test. The more general [resting systolic average](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.8#test/7) still passes. It includes the same automated readings and many more observations. This comparison cannot tell us which cuff works better.
 
 ## Mortality finalists
 
-**Men** · 44 passed, 0 gained and 0 lost. [See every test.](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.7#step-12/all?sex=men)
+**Men** · 44 passed, 0 gained and 0 lost. [See every test.](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.8#step-12/all?sex=men)
 
-**Women** · 54 passed, 0 gained and 0 lost. [See every test.](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.7#step-12/all?sex=women)
+**Women** · 54 passed, 0 gained and 0 lost. [See every test.](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.8#step-12/all?sex=women)
 
 Additional age data shifted the fitted bracket for QT intervals in both sexes and the second systolic reading in women. See the [age windows and their effects](criteria.md#sensitivity-of-the-new-profiles).
 

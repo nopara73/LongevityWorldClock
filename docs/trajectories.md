@@ -1,6 +1,6 @@
 # Require a consistent age-related trend
 
-The same cuff gives us two readings. Typical [systolic pressure](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.7#test/7) rises across adulthood. [Diastolic pressure](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.7#test/8) rises and then falls. The same diastolic reading could put you on either side of the bend.
+The same cuff gives us two readings. Typical [systolic pressure](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.8#test/7) rises across adulthood. [Diastolic pressure](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.8#test/8) rises and then falls. The same diastolic reading could put you on either side of the bend.
 
 We plotted the median reading at each age. We allowed an early period of development, then looked for a sustained rise or fall. A flat or erratic curve gave us no direction to follow.
 
@@ -8,8 +8,8 @@ Illness before death could account for some late turns. Where follow-up allowed 
 
 | Requirement | Men | Women | Either | Out for both |
 |---|---:|---:|---:|---:|
-| [A sustained trend in the median](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.7#step-10) | [104](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.7#step-10/kept?sex=men) | [112](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.7#step-10/kept?sex=women) | [128](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.7#step-10/kept) | [40](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.7#step-10/lost) |
+| [A sustained trend in the median](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.8#step-10) | [104](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.8#step-10/kept?sex=men) | [112](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.8#step-10/kept?sex=women) | [128](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.8#step-10/kept) | [40](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.8#step-10/lost) |
 
-For [best grip](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.7#test/53), the fitted reference falls in the 30–34 age bracket for men and 30–34 for women. We used the start of each bracket to decide which examinations counted. The curves compare people of different ages. An individual could peak much earlier or later.
+For [best grip](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.8#test/53), the fitted reference falls in the 30–34 age bracket for men and 30–34 for women. We used the start of each bracket to decide which examinations counted. The curves compare people of different ages. An individual could peak much earlier or later.
 
 [Next → Require that trend to be unambiguously unfavorable](direction.md) · [How we fitted and reviewed the curves](criteria.md#inspect-age-profiles)
