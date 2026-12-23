@@ -2,11 +2,11 @@ cff-version: 1.2.0
 message: "Please cite the exact release used. The byline lists GitHub contributors."
 type: software
 title: "Longevity World Clock"
-version: "v2026-12-22.12"
-date-released: 2026-12-22
+version: "v2026-12-23.1"
+date-released: 2026-12-23
 authors:
   - name: "nopara73"
     website: "https://github.com/nopara73"
 repository-code: "https://github.com/nopara73/LongevityWorldClock"
-url: "https://github.com/nopara73/LongevityWorldClock/releases/tag/v2026-12-22.12"
+url: "https://github.com/nopara73/LongevityWorldClock/releases/tag/v2026-12-23.1"
 license: MIT

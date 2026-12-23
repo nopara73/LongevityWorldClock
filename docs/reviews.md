@@ -1,26 +1,24 @@
 # Require a dedicated systematic review or meta-analysis
 
-A recommendation can point to a promising test without telling us how well it works. We looked for researchers who had examined the test itself across the published literature.
+A recommendation tells us someone has a use for a reading. We also wanted evidence that researchers had studied the reading itself.
 
-Suppose you run 2,400 metres in twelve minutes. One formula turns that distance into an estimated maximum oxygen uptake of about 42 mL per kilogram per minute. The distance is measured. The conversion needs evidence of its own.
+We required a systematic review or meta-analysis dedicated to the measurement. A separate meta-analysis within a broader review qualified. A review could compare methods of measuring the same thing. Listing a test in a battery or using it to follow the effects of a treatment was insufficient.
 
-We found a review that tested how reliably children and teenagers repeated [the distance test](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/39). We couldn’t verify one for [the particular conversion equation](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/6693). Only the distance passed.
+Suppose you run 2,400 metres in twelve minutes. The Cooper equation estimates maximum oxygen uptake at about 42 mL/kg/min. A reliable distance test could still give a poor estimate of oxygen uptake. We found a [review of the distance test](https://pubmed.ncbi.nlm.nih.gov/38451828/) in young people. We couldn’t verify a dedicated review of [the conversion](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/6693). Only [the distance](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/39) passed.
 
-A systematic review or meta-analysis had to focus on the measurement itself. A dedicated meta-analysis inside a larger review qualified too. A drug trial review that happened to report the reading as an outcome was insufficient.
+A review could answer a different question from ours. [Erythrocyte sedimentation rate](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/135) measures how far red blood cells settle in an hour. A [review of that rate in malaria](https://pubmed.ncbi.nlm.nih.gov/41087969/) met this rule. Whether it predicts earlier death among peers is a [separate test](screen.md).
 
-The [erythrocyte sedimentation rate (ESR)](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/135) measures how far red blood cells settle in an hour. The [review we found](https://pubmed.ncbi.nlm.nih.gov/41087969/) examined how ESR varied with malaria severity. That was enough here. It tells us very little about how well ESR predicts death among people of the same age. We tested that in [Step 12](screen.md).
+[Review decisions and citations](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#step-8)
 
-[What changed when we reran the filters](screen-history.md) · [Review decisions and citations](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#step-8)
-
-Of 450 measurements, **[332 passed](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#step-8/kept)** and [118 fell out](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#step-8/lost).
+Of 364 measurements, **[259 passed](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#step-8/kept)** and [105 fell out](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#step-8/lost).
 
 ## Notable exclusions
 
-- [Push-up count](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/56) — A military review discussed injury risk. We couldn’t verify a dedicated review or pooled analysis of the count.
-- [Pull-up count](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/58) — A review of climbing tests listed studies of pull-ups without a dedicated analysis.
-- [Dead hang time](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/59) — The reviews we found covered climbing holds or bent-arm hangs. Our test used straight arms on a bar.
-- [Waist-to-calf ratio](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/6625) — We found it in one study within a broader review of obesity and muscle loss.
-- [VO₂max calculated from the Cooper run](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/6693) — The reviews we found assessed running distance. We couldn’t verify one dedicated to this conversion.
-- [Three-word delayed recall](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/6687) — Reviews of dementia screens assessed the combined score. We found no separate analysis of this item.
+- [Weaker hand’s best grip](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/7191) — The smaller of two hand maxima differs from grip by side, dominance or asymmetry. Both hands still contribute to the combined result.
+- [Dead hang time](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/59) — One climbing review covers the bar test among 63 tests. A dedicated pooled analysis used narrow climbing edges. Neither establishes a review devoted to the ordinary bar hang.
+- [Push-up count](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/56) — We found push-ups within a review of military injuries, without a dedicated analysis of the test.
+- [Pull-up count](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/58) — A climbing review listed studies of pull-ups without a dedicated synthesis.
+- [VO₂max calculated from the Cooper run](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/6693) — We found reviews of running distance but couldn’t verify one dedicated to the conversion.
+- [Three-word delayed recall](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/6687) — Reviews of dementia screens assessed the combined score. We found no dedicated analysis of this item.
 
-[Next → Acquire sufficient age and mortality data](surveys.md)
+[Next → Acquire age and mortality data](surveys.md)

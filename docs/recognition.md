@@ -1,24 +1,26 @@
-# Require recognition in guidelines or recommendations
+# Require a recommended use
 
-A cheap measurement can still be obscure. To narrow the list, we checked which measurements had attracted attention outside the catalogues we started with.
+We selected 97 guidelines and recommendations covering preventive medicine, clinical practice, sports science and longevity. We excluded measurements for which none of these sources recommended a use.
 
-A running watch can record [how long your foot touches the ground](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/41) at each step and [how far you can run in twelve minutes](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/39). Both passed the access check.
+A recommendation can be as specific as testing adults with a suspected sleep disorder. The [American Academy of Sleep Medicine](https://pmc.ncbi.nlm.nih.gov/articles/PMC6040807/) supports using wrist activity recordings to assess the timing of sleep in adults with circadian rhythm disorders.
 
-We looked for a reason someone had already singled out the measurement or the ability it estimates. Our [85 sources](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#sources) range from clinical guidelines to sports recommendations and public longevity protocols. A source that considered a test and advised against it could still establish recognition. A passing mention in a bibliography was insufficient.
+We accepted an established way of measuring the recommended feature, even if the guideline didn't name the index. The [Sleep Regularity Index](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/75) compares whether someone is asleep or awake at the same minute on successive days. It captures naps and awakenings as well as shifts in bedtime. We counted it as an [indirect measure of regularity](https://pubmed.ncbi.nlm.nih.gov/33864369/).
 
-We found a match for the timed run. We also accepted its [oxygen uptake estimate](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/6693) as a proxy. That gives the estimate a chance to be studied even if the source never endorsed that conversion. We found no match for ground contact time in these sources.
+The distinction matters for calculated measurements. A recommendation for a blood count gives a reason to measure several types of white blood cells. It doesn't establish a use for the [ratio of neutrophils to lymphocytes](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/6669).
 
-The choice of sources matters. We reused documented matches and rechecked newly eligible readings. Some source material was unavailable. An unmatched result records a gap in this search.
+A mention, a recommendation for children alone or a proposal in a research paper was insufficient. We counted optional uses, even when another source discouraged the test in a different setting.
 
-Of 543 measurements, **[450 passed](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#step-7/kept)** and [93 fell out](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#step-7/lost).
+[Browse the recommendations](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#sources) · [Inspect the indirect matches](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#step-7/proxy) · [How we chose and applied the sources](criteria.md#eligibility)
+
+Of 479 measurements, **[364 passed](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#step-7/kept)** and [115 fell out](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#step-7/lost).
 
 ## Notable exclusions
 
-- [Neutrophil-to-lymphocyte ratio](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/6669) — Our sources recognized the two cell counts individually. We found no match for their ratio.
-- [CRP-to-albumin ratio](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/7153) — Both blood tests qualified separately. The combination had no matching recommendation in our search.
-- [Grip strength asymmetry](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/7089) — The sources assessed strength. We found no match for the gap between hands.
-- [Chest circumference](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/23) — Guidance on abdominal size didn’t cover chest size.
-- [Running ground contact time](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/41) — Guidance on fitness and walking didn’t single out this aspect of running technique.
-- [Rheumatoid factor](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/843) — It appeared in a cited paper’s title. We found no assessment in the recommendations themselves.
+- [Neutrophil-to-lymphocyte ratio](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/6669) — Recommendations for a blood count don’t establish a use for the ratio.
+- [CRP-to-albumin ratio](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/7153) — We could verify uses of both ingredients separately. We found no qualifying use for the ratio.
+- [Grip strength asymmetry](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/7089) — Guidance on low strength doesn’t establish how to use the gap between hands.
+- [Chest circumference](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/23) — A newborn screening procedure would not justify this measurement in adults.
+- [Insulin without a verified fast](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/961) — An arbitrary draw can’t substitute for a fasting sample or a specified challenge.
+- [Rheumatoid factor](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/843) — An assay interference note gave no reason to measure rheumatoid factor itself.
 
 [Next → Require a dedicated systematic review or meta-analysis](reviews.md)

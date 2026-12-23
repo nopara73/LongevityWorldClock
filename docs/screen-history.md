@@ -1,179 +1,218 @@
-# What changed in the clock
+# How the study changed
 
-We compared this edition with [v2026-12-22.11](https://github.com/nopara73/LongevityWorldClock/tree/v2026-12-22.11). We changed how we count large families, which measurements qualify and how we check what a test costs. We then repeated the search and fitted both equations from the beginning.
+We changed both the pool of measurements and how we tested them. [The previous release](https://github.com/nopara73/LongevityWorldClock/tree/v2026-12-22.12) required an age trend, then judged its direction, then tested mortality. In v2026-12-23.1 a flat age profile can still predict an earlier death among peers.
 
-| Step | Earlier | Now | Change |
+The study grew from 94,120 to 111,028 examinations linked to mortality. The [study list](surveys.md) describes what each source contributed.
+
+## Comparing editions
+
+Each column describes a separate analysis. A count can increase between releases even though a filter only removes candidates within one release.
+
+| Result | v2026-12-22.12 | v2026-12-23.1 | Difference across editions |
 |---|---:|---:|---:|
-| [1. Inventory](inventory.md) | 9,691 | 3,797 | -5,894 |
-| [2. Definitions](filters.md) | 6,971 | 2,210 | -4,761 |
-| [3. Age input](age-dependency.md) | 6,873 | 2,112 | -4,761 |
-| [4. Behavior](behavior.md) | 6,718 | 1,794 | -4,924 |
-| [5. Modifiability](modifiability.md) | 6,304 | 1,483 | -4,821 |
-| [6. Access](access.md) | 471 | 543 | +72 |
-| [7. Recognition](recognition.md) | 404 | 450 | +46 |
-| [8. Reviews](reviews.md) | 280 | 332 | +52 |
+| [Inventory](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#inventory/individual) | 3,797 | 4,167 | +370 |
+| [Definitions](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#step-2/kept) | 2,210 | 2,272 | +62 |
+| [Age input](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#step-3/kept) | 2,112 | 2,194 | +82 |
+| [Behavior](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#step-4/kept) | 1,794 | 1,882 | +88 |
+| [Modifiability](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#step-5/kept) | 1,483 | 1,554 | +71 |
+| [Access](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#step-6/kept) | 543 | 479 | -64 |
+| [Recommended use](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#step-7/kept) | 450 | 364 | -86 |
+| [Reviews](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#step-8/kept) | 332 | 259 | -73 |
 
-## Where the numbers changed
+Of the [370 names added since v2026-12-22.12](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#inventory/edition), 247 refer to existing decisions. We assessed [123 candidates](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#inventory/edition?from=screened) at Step 2, merged 7 with existing quantities and excluded 11 ratings. That left 105 distinct additions. Rechecks of older names also changed the list.
 
-**Inventory.** We moved 5,911 labels covering 4,764 distinct measurements into 66 groups. We also added 17 names. The number of family entries changed (42 → **97**). You can still [find the original names and decisions](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#inventory/grouped). Family sizes never enter the count of individually screened measurements.
+**New entries in the final pool.** [Geriatric Nutritional Risk Index (GNRI)](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/7482). **New entries in the equations.** [Geriatric Nutritional Risk Index (GNRI)](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/7482).
 
-**Pressure readings.** The previous labels mixed a [supine Doppler exam](https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/1999/DataFiles/LEXABPI.htm) with a [seated arm-cuff exam](https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/1999/DataFiles/BPX.htm). We separated the Doppler readings ([first](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/7199), [second](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/7200), [average](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/7201)) from the seated readings ([first](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/528), [second](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/529), [average](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/7)). Only the seated readings met the access rule. We use the average in place of individual trials in the joint model.
+In v2026-12-22.11, 471 measurements passed the access filter. In v2026-12-22.12 the figure was 543. That difference of 72 compares editions. Within v2026-12-22.12, Step 6 removed 940 of 1,483 readings.
 
-**Activity and exposure.** Applying the old rule to the revised list would leave 1,973 after Step 4. We removed 9 measures of activity or treatment history and 170 exposure readings. [What changed and why](behavior-review.md)
+[What changed at the access check](access-changes.md) · [What we did with the 67 unresolved names](rechecks.md) · [Which methods now count once](methods.md)
 
-**Ability to change.** Among the 1,794 remaining, 132 previous passes now fail at the lipoprotein(a) threshold. We also restored [an aortic diameter](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/510) because it changed in a [weight-loss study](https://pubmed.ncbi.nlm.nih.gov/36203934/). Its imaging protocol still fails at Step 6.
+## Filtering within v2026-12-23.1
 
-**Hearing.** Could clearing earwax make unaided hearing an ordinary target? Among people with [a right-ear average](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/6623) above 25 dB HL in the previous development sample, examiners recorded impacted wax in 41 of 737 men and 19 of 446 women. Those unweighted counts [use the same ear](https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2011/DataFiles/AUX_G.htm). They cannot tell us whether treatment would restore hearing in the others. We judged the exception too narrow.
+The inventory contains 4,167 individual entries and 97 additional families. Step 2 changed what we counted. It produced 2,272 distinct readings after splits, combinations and exclusions. The next table starts with those readings. From Step 9 onward a reading leaves the combined count only when neither sex qualifies.
 
-**Practical access.** Of the 471 former passes, 58 stopped before this step. Among those reconsidered here, 43 lost eligibility and 173 gained it. [Prices, fees and alternative budgets](costs.md)
-
-**Evidence.** 37 former candidates stopped before the data search (14 at Step 4, 4 at Step 5, 19 at Step 6). We checked [89 additional candidates](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#step-9/new) for data. We also distinguished reviews of a spot urine concentration from daily excretion, and single voids from 24-hour urine volume. [Assays and protocols](assays.md)
-
-| Step | Men | Women | Either |
+| Step | Entering | Removed here | Remaining |
 |---|---:|---:|---:|
-| [9. Data](surveys.md) | 177 → 177 | 176 → 175 | 177 → 177 |
-| [10. Age trend](trajectories.md) | 111 → 110 | 116 → 117 | 135 → 137 |
-| [11. Direction](direction.md) | 56 → 52 | 64 → 60 | 67 → 63 |
-| [12. Mortality](screen.md) | 46 → 41 | 56 → 52 | 58 → 54 |
+| [3. Age input](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#step-3) | 2,272 | [78](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#step-3/lost) | [2,194](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#step-3/kept) |
+| [4. Behavior](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#step-4) | 2,194 | [312](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#step-4/lost) | [1,882](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#step-4/kept) |
+| [5. Modifiability](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#step-5) | 1,882 | [328](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#step-5/lost) | [1,554](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#step-5/kept) |
+| [6. Access](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#step-6) | 1,554 | [1,075](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#step-6/lost) | [479](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#step-6/kept) |
+| [7. Recommended use](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#step-7) | 479 | [115](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#step-7/lost) | [364](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#step-7/kept) |
+| [8. Reviews](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#step-8) | 364 | [105](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#step-8/lost) | [259](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#step-8/kept) |
+| [9. Data](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#step-9) | 259 | [89](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#step-9/lost) | [170](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#step-9/kept) |
+| [10. Mortality](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#step-10) | 170 | [76](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#step-10/lost) | [94](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#step-10/kept) |
+| [11. Medical evidence](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#step-11) | 94 | [36](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#step-11/lost) | [58](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#step-11/kept) |
 
-The same test can clear the screen in just one sex. “Either” counts it once.
+## Which measurements qualified?
 
-<details>
-<summary>Each additional candidate checked for data</summary>
-
-| Newly eligible measurement | Men | Women |
-|---|---|---|
-| [24 hr Creatinine](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/1490) | Step 9 · No matched data | Step 9 · No matched data |
-| [24-hour urinary calcium](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/1485) | Step 9 · No matched data | Step 9 · No matched data |
-| [Absolute CD4 Count](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/969) | Step 9 · No matched data | Step 9 · No matched data |
-| [Absolute CD8 Count](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/970) | Step 9 · No matched data | Step 9 · No matched data |
-| [Adjusted 24-hour urine volume](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/773) | Step 9 · No matched data | Step 9 · No matched data |
-| [Aldosterone-to-renin activity ratio](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/7138) | Step 9 · No matched data | Step 9 · No matched data |
-| [Alpha-fetoprotein](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/498) | Step 9 · No matched data | Step 9 · No matched data |
-| [Alpha-tocopherol](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/1326) | Step 11 · Uncertain direction | Step 11 · Uncertain direction |
-| [Ammonia](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/777) | Step 9 · No matched data | Step 9 · No matched data |
-| [Annual grip strength loss](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/6915) | Step 9 · No matched data | Step 9 · No matched data |
-| [Apolipoprotein B to Apolipoprotein A1 ratio](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/2489) | Step 12 · C 0.525, q 0.1043 | Passed · C 0.581, q 0.0007 |
-| [Average Diameter for HDL Particles](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/2490) | Step 9 · No matched data | Step 9 · No matched data |
-| [Average Diameter for LDL Particles](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/2491) | Step 9 · No matched data | Step 9 · No matched data |
-| [Average Diameter for VLDL Particles](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/2492) | Step 9 · No matched data | Step 9 · No matched data |
-| [Basal metabolic rate from fat-free mass (Cunningham 1980)](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/6702) | Step 10 · Unresolved reversal | Step 10 · Unresolved reversal |
-| [Bioimpedance phase angle](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/221) | Passed · C 0.565, q 0.0002 | Passed · C 0.535, q 0.0029 |
-| [Blood selenium](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/2154) | Step 10 · Inconsistent or insufficient trend | Step 10 · Inconsistent or insufficient trend |
-| [Body weight variability between visits](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/6931) | Step 9 · No matched data | Step 9 · No matched data |
-| [Bone alkaline phosphatase](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/987) | Step 11 · Uncertain direction | Step 11 · Uncertain direction |
-| [CD4 Cells, Percent](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/991) | Step 9 · No matched data | Step 9 · No matched data |
-| [CD4/CD8 Ratio](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/990) | Step 9 · No matched data | Step 9 · No matched data |
-| [CD8 Cells, Percent](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/992) | Step 9 · No matched data | Step 9 · No matched data |
-| [CGM glucose coefficient of variation](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/92) | Step 9 · No matched data | Step 9 · No matched data |
-| [CGM glucose standard deviation](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/6489) | Step 9 · No matched data | Step 9 · No matched data |
-| [CGM time in range (70–180 mg/dL)](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/89) | Step 9 · No matched data | Step 9 · No matched data |
-| [CGM time in tight range (70–140 mg/dL)](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/6486) | Step 9 · No matched data | Step 9 · No matched data |
-| [Concentration of Large HDL Particles](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/2556) | Step 9 · No matched data | Step 9 · No matched data |
-| [Concentration of Large VLDL Particles](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/2558) | Step 9 · No matched data | Step 9 · No matched data |
-| [Concentration of Small HDL Particles](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/2562) | Step 9 · No matched data | Step 9 · No matched data |
-| [Concentration of Small LDL Particles](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/2563) | Step 9 · No matched data | Step 9 · No matched data |
-| [Creatine Kinase, MB Isoenzyme](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/793) | Step 9 · No matched data | Step 9 · No matched data |
-| [D-dimer](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/993) | Step 9 · No matched data | Step 9 · No matched data |
-| [Deep (N3) sleep duration](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/77) | Step 9 · No matched data | Step 9 · No matched data |
-| [Estimated total water body volume](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/235) | Step 11 · Uncertain direction | Step 10 · Inconsistent or insufficient trend |
-| [Extracellular-to-intracellular water ratio](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/236) | Step 11 · Uncertain direction | Step 11 · Uncertain direction |
-| [Fat-free mass index (FFMI)](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/36) | Step 10 · Unresolved reversal | Step 10 · Inconsistent or insufficient trend |
-| [Fructosamine](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/952) | Step 9 · No matched data | Step 9 · No matched data |
-| [HDL particle number](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/1228) | Step 9 · No matched data | Step 9 · No matched data |
-| [High-sensitivity cardiac troponin T (hs-cTnT)](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/570) | Passed · C 0.585, q &lt;0.0001 | Passed · C 0.611, q &lt;0.0001 |
-| [IGF-1](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/815) | Step 11 · Uncertain direction | Step 11 · Uncertain direction |
-| [Inhibin B](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/816) | Step 12 · C 0.566, q 0.4147 | Step 9 · No development linkage |
-| [Isoleucine](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/2606) | Step 9 · No matched data | Step 9 · No matched data |
-| [Jump power](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/922) | Step 9 · No matched data | Step 9 · No matched data |
-| [Lactate](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/2607) | Step 9 · No matched data | Step 9 · No matched data |
-| [LDL particle number](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/1231) | Step 9 · No matched data | Step 9 · No matched data |
-| [LDL particle size](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/1232) | Step 9 · No matched data | Step 9 · No matched data |
-| [Leucine](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/2608) | Step 9 · No matched data | Step 9 · No matched data |
-| [Load–velocity estimate of back squat one-repetition maximum](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/6634) | Step 9 · No matched data | Step 9 · No matched data |
-| [Mean continuous-monitor glucose](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/88) | Step 9 · No matched data | Step 9 · No matched data |
-| [Mean walking step width](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/7099) | Step 9 · No matched data | Step 9 · No matched data |
-| [Methylmalonic acid](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/2235) | Passed · C 0.561, q 0.0014 | Passed · C 0.564, q &lt;0.0001 |
-| [Mini-Cog score](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/6617) | Step 9 · No matched data | Step 9 · No matched data |
-| [Odor identification](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/1794) | Step 10 · Flat or at resolution floor | Step 10 · Flat or at resolution floor |
-| [Oxidized LDL concentration](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/6897) | Step 9 · No matched data | Step 9 · No matched data |
-| [Oxygen desaturation index](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/1879) | Step 9 · No matched data | Step 9 · No matched data |
-| [Plasma aldosterone concentration](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/7135) | Step 9 · No matched data | Step 9 · No matched data |
-| [Plasma free normetanephrine](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/7140) | Step 9 · No matched data | Step 9 · No matched data |
-| [Plasma non-esterified fatty acids](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/7145) | Step 9 · No matched data | Step 9 · No matched data |
-| [Plasma renin activity](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/7136) | Step 9 · No matched data | Step 9 · No matched data |
-| [Pyridoxal 5'-phosphate](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/1425) | Step 10 · Inconsistent or insufficient trend | Step 10 · Inconsistent or insufficient trend |
-| [Quantitative urinary luteinizing hormone (LH)](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/150) | Step 9 · No matched data | Step 9 · No matched data |
-| [Red blood cell folate](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/1426) | Step 11 · Uncertain direction | Step 11 · Uncertain direction |
-| [Red-cell omega-3 index](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/1427) | Step 9 · No matched data | Step 9 · No matched data |
-| [REM sleep duration](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/76) | Step 9 · No matched data | Step 9 · No matched data |
-| [Retinol](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/1430) | Step 11 · Uncertain direction | Step 11 · Uncertain direction |
-| [Semen volume](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/1102) | Step 9 · No matched data | Step 9 · No matched data |
-| [Serum alpha-1 antitrypsin concentration](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/6689) | Step 9 · No matched data | Step 9 · No matched data |
-| [Serum ceruloplasmin concentration](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/7142) | Step 9 · No matched data | Step 9 · No matched data |
-| [Serum Copper](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/1432) | Step 11 · Uncertain direction | Step 10 · Inconsistent or insufficient trend |
-| [Serum growth hormone](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/6892) | Step 9 · No matched data | Step 9 · No matched data |
-| [Serum selenium](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/1434) | Step 10 · Inconsistent or insufficient trend | Step 11 · Uncertain direction |
-| [Serum vitamin C](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/1435) | Step 10 · Unresolved reversal | Step 11 · Uncertain direction |
-| [Serum zinc](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/1461) | Step 11 · Uncertain direction | Step 10 · Inconsistent or insufficient trend |
-| [Small LDL particle concentration](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/1234) | Step 9 · No matched data | Step 9 · No matched data |
-| [Standing 30:15 RR interval ratio](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/7118) | Step 9 · No matched data | Step 9 · No matched data |
-| [Stop-signal reaction time](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/896) | Step 9 · No matched data | Step 9 · No matched data |
-| [Stride length coefficient of variation](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/6879) | Step 9 · No matched data | Step 9 · No matched data |
-| [Stride time coefficient of variation](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/6878) | Step 9 · No matched data | Step 9 · No matched data |
-| [The volume of urine collection #2](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/1566) | Step 9 · No matched data | Step 9 · No matched data |
-| [The volume of urine collection #3](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/1567) | Step 9 · No matched data | Step 9 · No matched data |
-| [Time-loss injury incidence](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/6884) | Step 9 · No matched data | Step 9 · No matched data |
-| [Timed urine creatinine clearance](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/6705) | Step 11 · Uncertain direction | Step 11 · Uncertain direction |
-| [Two-hour plasma glucose (OGTT)](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/966) | Passed · C 0.550, q 0.0400 | Passed · C 0.567, q 0.0005 |
-| [Urine osmolality](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/1586) | Step 10 · Unresolved reversal | Step 11 · Uncertain direction |
-| [Valine](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/2718) | Step 9 · No matched data | Step 9 · No matched data |
-| [Visit-to-visit diastolic blood pressure variability](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/6926) | Step 9 · No matched data | Step 9 · No matched data |
-| [Visit-to-visit fasting glucose variability](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/6930) | Step 9 · No matched data | Step 9 · No matched data |
-| [Visit-to-visit HbA1c variability](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/6929) | Step 9 · No matched data | Step 9 · No matched data |
-| [Visit-to-visit systolic blood pressure variability](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/6924) | Step 9 · No matched data | Step 9 · No matched data |
-
-</details>
-
-## Finalists and formula inputs
-
-| Panel | Passed individually | Terms tried together | Readings chosen | Development gain retained |
+| Edition and rule | Men | Women | Either | Both |
 |---|---:|---:|---:|---:|
-| Men | 46 → 41 | 41 → 36 | 13 → 6 | 98.1% → 95.3% |
-| Women | 56 → 52 | 46 → 42 | 14 → 13 | 95.4% → 95.2% |
+| v2026-12-22.12 · Age and follow-up evidence | 177 | 175 | 177 | 175 |
+| v2026-12-22.12 · Age trend | 110 | 117 | 137 | 90 |
+| v2026-12-22.12 · Unfavorable age trend | 52 | 60 | 63 | 49 |
+| v2026-12-22.12 · Mortality | 41 | 52 | 54 | 39 |
+| v2026-12-23.1 · Linked records | 170 | 168 | 170 | 168 |
+| v2026-12-23.1 · Mortality | 79 | 76 | 94 | 61 |
+| v2026-12-23.1 · Medical consistency | 45 | 43 | 58 | 30 |
+
+For the next lists we followed methods to their new identity first. A retired label alone does not imply loss of a measurement. A change in the protocol used to represent the same quantity can still change its estimate.
 
 ### Men
 
-**New finalists** · [Bioimpedance phase angle](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/221), [High-sensitivity cardiac troponin T (hs-cTnT)](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/570), [Two-hour plasma glucose (OGTT)](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/966), [Methylmalonic acid](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/2235)
+**New to the final pool.** [Resting heart rate](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/9), [Body mass index](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/27), [Upper arm circumference](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/28), [Forced vital capacity (best baseline value)](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/82), [FEV1 to FVC ratio](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/83), [Hematocrit](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/101), [Creatinine](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/109), [Aspartate aminotransferase](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/120), [Alkaline phosphatase](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/121), [Gamma-glutamyl transferase](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/125), [25-Hydroxyvitamin D](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/130), [Folate](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/132), [Absolute Lymphocyte Count](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/972), [Baseline mid-expiratory flow (FEF₂₅–₇₅)](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/1594), [FEV₁/FEV₆ ratio](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/6629), [Body adiposity index (BAI)](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/7088), [Resting brachial pulse pressure](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/7414), [Geriatric Nutritional Risk Index (GNRI)](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/7482).
 
-**Lost finalists** · [Forced vital capacity (best baseline value)](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/82), [FEV1 to FVC ratio](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/83), [Audiometric hearing threshold](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/156), [Blood lead](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/1512), [Baseline mid-expiratory flow (FEF₂₅–₇₅)](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/1594), [LogMAR, initial](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/1770), [Blood cadmium](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/2125), [Pure-tone average hearing threshold](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/6623), [FEV₁/FEV₆ ratio](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/6629)
+**Left the final pool.** [Cystatin C](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/117), [Erythrocyte sedimentation rate](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/135), [Bioimpedance phase angle](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/221), [High-sensitivity cardiac troponin T (hs-cTnT)](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/570), [Glucose, refrigerated serum](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/958), [Two-hour plasma glucose (OGTT)](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/966), [Plasma fibrinogen](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/999), [Methylmalonic acid](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/2235), [Creatinine-to-cystatin C ratio (sarcopenia index)](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/7076), [Lipid accumulation product (LAP)](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/7079).
 
-**Added to the equation** · None
-
-**Removed from the equation** · Glycated hemoglobin, Upper arm circumference, C-reactive protein, Mean seated systolic pressure, Thigh circumference, Triceps skinfold, Waist circumference
+**Previous definitions combined or corrected.** [Resting systolic blood pressure, first cuff reading](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/528), [Resting systolic blood pressure, second cuff reading](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/529), [Plasma glucose at first draw (no fasting restriction)](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/953), [Body roundness index (BRI)](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/6637).
 
 ### Women
 
-**New finalists** · [Bioimpedance phase angle](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/221), [High-sensitivity cardiac troponin T (hs-cTnT)](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/570), [Two-hour plasma glucose (OGTT)](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/966), [Methylmalonic acid](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/2235), [Apolipoprotein B to Apolipoprotein A1 ratio](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/2489)
+**New to the final pool.** [Resting heart rate](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/9), [Upper arm circumference](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/28), [Calf circumference](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/30), [Forced vital capacity (best baseline value)](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/82), [HDL cholesterol](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/94), [Hemoglobin](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/100), [Alkaline phosphatase](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/121), [Gamma-glutamyl transferase](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/125), [25-Hydroxyvitamin D](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/130), [Folate](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/132), [Urate](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/864), [Serum lactate dehydrogenase](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/965), [Absolute Lymphocyte Count](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/972), [Absolute Monocyte Count](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/973), [Cholesterol Ratio](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/1226), [Spot urine albumin concentration](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/1239), [Baseline mid-expiratory flow (FEF₂₅–₇₅)](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/1594), [Resting brachial pulse pressure](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/7414), [Geriatric Nutritional Risk Index (GNRI)](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/7482).
 
-**Lost finalists** · [Forced vital capacity (best baseline value)](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/82), [FEV1 to FVC ratio](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/83), [Audiometric hearing threshold](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/156), [Blood lead](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/1512), [Baseline mid-expiratory flow (FEF₂₅–₇₅)](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/1594), [LogMAR, initial](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/1770), [Blood cadmium](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/2125), [Pure-tone average hearing threshold](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/6623), [FEV₁/FEV₆ ratio](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/6629)
+**Left the final pool.** [Grip strength](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/53), [Hemoglobin A1c](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/87), [Triglycerides (fasting panel)](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/97), [Apolipoprotein B](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/98), [Cystatin C](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/117), [Urine albumin-to-creatinine ratio](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/118), [Bioimpedance phase angle](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/221), [High-sensitivity cardiac troponin T (hs-cTnT)](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/570), [Five-times sit-to-stand completion time (5×STS)](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/911), [Plasma fibrinogen](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/999), [Methylmalonic acid](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/2235), [Apolipoprotein B to Apolipoprotein A1 ratio](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/2489), [Calculated remnant cholesterol](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/2655), [VLDL cholesterol (estimated from triglycerides)](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/2719), [Homeostatic Model Assessment of Insulin Resistance (HOMA-IR)](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/6603), [Visceral adiposity index (VAI)](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/6640), [Relative grip strength per body mass](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/6641), [Creatinine-to-cystatin C ratio (sarcopenia index)](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/7076), [Fatty Liver Index (FLI)](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/7077), [Lipid accumulation product (LAP)](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/7079), [Triglyceride-to-HDL cholesterol ratio](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/7080), [Metabolic score for insulin resistance (METS-IR)](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/7082).
 
-**Added to the equation** · Serum glucose, Standing height, Body weight
+**Previous definitions combined or corrected.** [Resting systolic blood pressure, first cuff reading](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/528), [Resting systolic blood pressure, second cuff reading](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/529), [Plasma glucose at first draw (no fasting restriction)](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/953), [Body roundness index (BRI)](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/6637), [QUICKI insulin sensitivity index](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/6645), [Atherogenic index of plasma (AIP)](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/7081).
 
-**Removed from the equation** · Blood cadmium, Fasting plasma glucose, Fasting triglycerides, Thigh circumference
+## The measurements behind each equation
+
+Each row gives the smallest number of readings we found that retained the stated fraction of the full model’s gain over chance in development. The last column counts the readings in the full panel. We used the 95% choice for publication.
+
+| Edition | Sex | 90% | 95% | 99% | Full |
+|---|---|---:|---:|---:|---:|
+| v2026-12-22.12 | Men | 5 | 6 | 14 | 32 |
+| v2026-12-22.12 | Women | 12 | 13 | 23 | 33 |
+| v2026-12-23.1 | Men | 8 | 14 | 26 | 35 |
+| v2026-12-23.1 | Women | 12 | 17 | 20 | 36 |
+
+### Men’s inputs
+
+- Both equations — Serum albumin, Forced expiratory volume in 1 second, Peak expiratory flow, Red cell distribution width, CV, Spot urine albumin, Spot urine creatinine.
+- v2026-12-22.12 alone — none.
+- v2026-12-23.1 alone — Alkaline phosphatase, Upper arm circumference, Gamma-glutamyltransferase, Hematocrit, Standing height, Body weight, Resting pulse, Waist circumference.
+
+### Women’s inputs
+
+- Both equations — Serum albumin, C-reactive protein, Erythrocyte sedimentation rate, Serum glucose, Standing height, Body weight, Peak expiratory flow, Red cell distribution width, CV, Mean seated systolic pressure, Waist circumference.
+- v2026-12-22.12 alone — Forced expiratory volume in 1 second, Spot urine albumin, Spot urine creatinine.
+- v2026-12-23.1 alone — Upper arm circumference, Gamma-glutamyltransferase, Hemoglobin, HDL cholesterol, Absolute lymphocyte count, Resting pulse, Serum uric acid.
+
+### How many people had every reading?
+
+| Edition | Sex | Inputs | Internal test | Complete | Complete · deaths | Complete · pairs | C when complete (95% CI) |
+|---|---|---:|---:|---:|---:|---:|---:|
+| v2026-12-22.12 | Men | 6 | 11,556 | 3,474 | 903 | 16,062 | 0.6766  (0.6261, 0.7234) |
+| v2026-12-22.12 | Women | 13 | 13,454 | 0 | 0 | 0 | — |
+| v2026-12-23.1 | Men | 14 | 13,449 | 2,418 | 453 | 3,978 | 0.7064  (0.6447, 0.7614) |
+| v2026-12-23.1 | Women | 17 | 14,013 | 0 | 0 | 0 | — |
+
+The group with a complete set of readings changes with the equation. These C-indices describe separate samples. A dash means there were no comparable pairs.
 
 ## The equations on the same people
 
-We applied each frozen model to the same test records. In the first comparison each model could estimate missing readings from its own auxiliary tests. The second requires all inputs for both equations. It was possible only for men in the internal test.
+We recalculated the predictions from v2026-12-22.12 on its own records. The comparisons below use the overlap with v2026-12-23.1. We kept the same age, sex, follow-up, survey wave and weights. Each equation can estimate missing terms in these research comparisons. The calculator requires all inputs.
 
-| Population | Test | People | Deaths | Pairs | Previous C | Revised C | Change (95% interval) |
-|---|---|---:|---:|---:|---:|---:|---:|
-| Men | Internal, estimates allowed | 11,556 | 3,203 | 61,045 | 0.6551 | 0.6412 | -0.0139 (-0.0298 to +0.0021) |
-| Women | Internal, estimates allowed | 13,454 | 2,609 | 59,349 | 0.6098 | 0.6066 | -0.0033 (-0.0110 to +0.0044) |
-| Men | Internal, fully measured | 1,736 | 687 | 12,507 | 0.7076 | 0.6746 | -0.0330 (-0.0721 to +0.0061) |
-| Men | Later US surveys, estimates allowed | 4,794 | 162 | 5,421 | 0.7201 | 0.7038 | -0.0163 (-0.0528 to +0.0203) |
-| Women | Later US surveys, estimates allowed | 5,158 | 81 | 2,820 | 0.7431 | 0.7305 | -0.0126 (-0.0481 to +0.0229) |
+| Group and data | People | Deaths | Pairs | v2026-12-22.12 | v2026-12-23.1 | Difference (95% CI) |
+|---|---:|---:|---:|---:|---:|---:|
+| Men · internal, estimates allowed | 11,556 | 3,203 | 61,045 | 0.6412  (0.6159, 0.6658) | 0.6516  (0.6284, 0.6742) | +0.0104  (−0.0058, +0.0266) |
+| Men · internal, fully measured | 2,416 | 453 | 3,978 | 0.7108  (0.6383, 0.7739) | 0.7064  (0.6447, 0.7614) | −0.0044  (−0.0494, +0.0405) |
+| Women · internal, estimates allowed | 13,454 | 2,609 | 59,349 | 0.6066  (0.5864, 0.6264) | 0.6120  (0.5890, 0.6346) | +0.0055  (−0.0141, +0.0250) |
+| Women · internal, fully measured | 0 | 0 | 0 | — | — | — |
+| Men · later US, estimates allowed | 4,794 | 162 | 5,421 | 0.7038  (0.6020, 0.7887) | 0.7064  (0.5953, 0.7974) | +0.0026  (−0.0507, +0.0560) |
+| Men · later US, fully measured | 0 | 0 | 0 | — | — | — |
+| Women · later US, estimates allowed | 5,158 | 81 | 2,820 | 0.7305  (0.6118, 0.8234) | 0.7433  (0.6028, 0.8468) | +0.0128  (−0.0247, +0.0504) |
+| Women · later US, fully measured | 0 | 0 | 0 | — | — | — |
 
-The estimates favor the prior equations, but every interval for the difference includes zero. These are comparisons of the entire revision. They cannot isolate the contribution of cadmium or any other single change. We had seen earlier results in both groups before revising the study.
+A positive difference favors the current equation. The intervals account for sharing the same people and pairs. They condition on the fitted equations. These samples had already been used to assess earlier designs.
 
-[Previous filter order](https://github.com/nopara73/LongevityWorldClock/blob/v2026-12-22.11/docs/screen-history.md) · [All mortality comparisons](eligibility.md) · [How to reproduce the comparison](reproduce.md#compare-two-editions)
+## What happens if we leave something out?
+
+We reran the filters and selection separately by sex. One analysis removed every cohort recruited through the clinical settings marked in [the study list](surveys.md). Another removed all support credited to the twelve added guidance documents. It retained the two updated editions and the expanded inventory. A test with a second possible source may also disappear in that exercise. This is a stress test of the recorded citations.
+
+The access revision was an earlier development run with the old statistical design. It includes changes needed to process the revised measurements. It does not isolate the effect of a single decision.
+
+| Analysis | Finalists in either sex | Men · inputs | C | Women · inputs | C |
+|---|---:|---:|---:|---:|---:|
+| v2026-12-22.12 | 54 | 6 | 0.6412  (0.6159, 0.6658) | 13 | 0.6066  (0.5864, 0.6264) |
+| Access revision · earlier design | 55 | 8 | 0.6482  (0.6237, 0.6719) | 13 | 0.6095  (0.5876, 0.6309) |
+| Without clinical cohorts | 58 | 13 | 0.6532  (0.6317, 0.6741) | 17 | 0.6128  (0.5899, 0.6353) |
+| Without support from documents 86–97 | 56 | 14 | 0.6438  (0.6218, 0.6653) | 18 | 0.6117  (0.5885, 0.6343) |
+| v2026-12-23.1 | 58 | 14 | 0.6438  (0.6218, 0.6653) | 17 | 0.6123  (0.5895, 0.6347) |
+
+Each estimate above uses its own internal test sample, which can change with eligibility. The next comparisons use only matched records.
+
+### Without clinical cohorts
+
+| Group and data | People | Deaths | Pairs | Alternative | v2026-12-23.1 | Difference (95% CI) |
+|---|---:|---:|---:|---:|---:|---:|
+| Men · internal, estimates allowed | 12,480 | 3,454 | 62,418 | 0.6532  (0.6317, 0.6741) | 0.6478  (0.6253, 0.6697) | −0.0053  (−0.0123, +0.0016) |
+| Men · internal, fully measured | 2,418 | 453 | 3,978 | 0.7257  (0.6674, 0.7772) | 0.7064  (0.6447, 0.7614) | −0.0193  (−0.0506, +0.0120) |
+| Women · internal, estimates allowed | 13,580 | 2,643 | 60,059 | 0.6128  (0.5899, 0.6353) | 0.6123  (0.5893, 0.6347) | −0.0006  (−0.0018, +0.0007) |
+| Women · internal, fully measured | 0 | 0 | 0 | — | — | — |
+| Men · later US, estimates allowed | 4,798 | 162 | 5,421 | 0.7175  (0.6086, 0.8059) | 0.7064  (0.5953, 0.7974) | −0.0111  (−0.0367, +0.0145) |
+| Men · later US, fully measured | 0 | 0 | 0 | — | — | — |
+| Women · later US, estimates allowed | 5,158 | 81 | 2,820 | 0.7425  (0.6013, 0.8465) | 0.7433  (0.6028, 0.8468) | +0.0008  (−0.0013, +0.0029) |
+| Women · later US, fully measured | 0 | 0 | 0 | — | — | — |
+
+**Men** · Inputs exclusive to v2026-12-23.1 — Alkaline phosphatase. Inputs exclusive to this alternative — none.
+
+Finalists only in v2026-12-23.1 after matching methods — None. Finalists only in the alternative — None.
+
+**Women** · Inputs exclusive to v2026-12-23.1 — none. Inputs exclusive to this alternative — none.
+
+Finalists only in v2026-12-23.1 after matching methods — None. Finalists only in the alternative — None.
+
+### Without support from documents 86–97
+
+| Group and data | People | Deaths | Pairs | Alternative | v2026-12-23.1 | Difference (95% CI) |
+|---|---:|---:|---:|---:|---:|---:|
+| Men · internal, estimates allowed | 13,449 | 3,612 | 63,619 | 0.6438  (0.6218, 0.6653) | 0.6438  (0.6218, 0.6653) | 0.0000  (0.0000, 0.0000) |
+| Men · internal, fully measured | 2,418 | 453 | 3,978 | 0.7064  (0.6447, 0.7614) | 0.7064  (0.6447, 0.7614) | 0.0000  (0.0000, 0.0000) |
+| Women · internal, estimates allowed | 14,013 | 2,701 | 60,264 | 0.6117  (0.5885, 0.6343) | 0.6123  (0.5895, 0.6347) | +0.0007  (−0.0051, +0.0064) |
+| Women · internal, fully measured | 0 | 0 | 0 | — | — | — |
+| Men · later US, estimates allowed | 4,798 | 162 | 5,421 | 0.7064  (0.5953, 0.7974) | 0.7064  (0.5953, 0.7974) | 0.0000  (0.0000, 0.0000) |
+| Men · later US, fully measured | 0 | 0 | 0 | — | — | — |
+| Women · later US, estimates allowed | 5,158 | 81 | 2,820 | 0.7631  (0.6242, 0.8620) | 0.7433  (0.6028, 0.8468) | −0.0197  (−0.0315, −0.0080) |
+| Women · later US, fully measured | 0 | 0 | 0 | — | — | — |
+
+**Men** · Inputs exclusive to v2026-12-23.1 — none. Inputs exclusive to this alternative — none.
+
+Finalists only in v2026-12-23.1 after matching methods — None. Finalists only in the alternative — None.
+
+**Women** · Inputs exclusive to v2026-12-23.1 — Serum glucose. Inputs exclusive to this alternative — Mean seated diastolic pressure, Spot urine albumin.
+
+Finalists only in v2026-12-23.1 after matching methods — [Glucose, refrigerated serum](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/958), [Cholesterol Ratio](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/1226). Finalists only in the alternative — None.
+
+### Access revision · earlier design
+
+| Group and data | People | Deaths | Pairs | Alternative | v2026-12-23.1 | Difference (95% CI) |
+|---|---:|---:|---:|---:|---:|---:|
+| Men · internal, estimates allowed | 11,556 | 3,203 | 61,045 | 0.6482  (0.6237, 0.6719) | 0.6516  (0.6284, 0.6742) | +0.0035  (−0.0142, +0.0211) |
+| Men · internal, fully measured | 1,886 | 419 | 3,759 | 0.7158  (0.6550, 0.7696) | 0.7009  (0.6355, 0.7591) | −0.0148  (−0.0560, +0.0264) |
+| Women · internal, estimates allowed | 13,454 | 2,609 | 59,349 | 0.6095  (0.5876, 0.6309) | 0.6120  (0.5890, 0.6346) | +0.0025  (−0.0184, +0.0235) |
+| Women · internal, fully measured | 0 | 0 | 0 | — | — | — |
+| Men · later US, estimates allowed | 4,794 | 162 | 5,421 | 0.7133  (0.6155, 0.7946) | 0.7064  (0.5953, 0.7974) | −0.0069  (−0.0565, +0.0427) |
+| Men · later US, fully measured | 0 | 0 | 0 | — | — | — |
+| Women · later US, estimates allowed | 5,158 | 81 | 2,820 | 0.7383  (0.6275, 0.8253) | 0.7433  (0.6028, 0.8468) | +0.0051  (−0.0406, +0.0508) |
+| Women · later US, fully measured | 0 | 0 | 0 | — | — | — |
+
+**Men** · Inputs exclusive to v2026-12-23.1 — Alkaline phosphatase, Upper arm circumference, Gamma-glutamyltransferase, Hematocrit, Standing height, Body weight, Resting pulse, Waist circumference. Inputs exclusive to this alternative — C-reactive protein, Mean seated systolic pressure.
+
+Finalists only in v2026-12-23.1 after matching methods — [Resting heart rate](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/9), [Body mass index](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/27), [Upper arm circumference](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/28), [Hematocrit](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/101), [Creatinine](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/109), [Aspartate aminotransferase](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/120), [Alkaline phosphatase](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/121), [Gamma-glutamyl transferase](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/125), [25-Hydroxyvitamin D](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/130), [Folate](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/132), [Absolute Lymphocyte Count](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/972), [Body adiposity index (BAI)](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/7088), [Resting brachial pulse pressure](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/7414), [Geriatric Nutritional Risk Index (GNRI)](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/7482). Finalists only in the alternative — [Sleep Regularity Index](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/75), [Erythrocyte sedimentation rate](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/135), [Glucose, refrigerated serum](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/958), [Two-hour plasma glucose (OGTT)](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/966), [Plasma fibrinogen](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/999), [Laboratory Frailty Index (FI-Lab)](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/6615), [Lipid accumulation product (LAP)](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/7079).
+
+**Women** · Inputs exclusive to v2026-12-23.1 — Upper arm circumference, Gamma-glutamyltransferase, Hemoglobin, HDL cholesterol, Standing height, Absolute lymphocyte count, Body weight, Resting pulse, Serum uric acid. Inputs exclusive to this alternative — Forced expiratory volume in 1 second, Forced vital capacity, Thigh circumference, Spot urine albumin, Spot urine creatinine.
+
+Finalists only in v2026-12-23.1 after matching methods — [Resting heart rate](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/9), [Upper arm circumference](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/28), [Calf circumference](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/30), [HDL cholesterol](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/94), [Hemoglobin](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/100), [Alkaline phosphatase](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/121), [Gamma-glutamyl transferase](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/125), [25-Hydroxyvitamin D](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/130), [Folate](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/132), [Urate](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/864), [Serum lactate dehydrogenase](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/965), [Absolute Lymphocyte Count](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/972), [Absolute Monocyte Count](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/973), [Cholesterol Ratio](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/1226), [Spot urine albumin concentration](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/1239), [Resting brachial pulse pressure](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/7414), [Geriatric Nutritional Risk Index (GNRI)](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/7482). Finalists only in the alternative — [Grip strength](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/53), [Sleep Regularity Index](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/75), [FEV1 to FVC ratio](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/83), [Hemoglobin A1c](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/87), [Triglycerides (fasting panel)](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/97), [Apolipoprotein B](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/98), [Urine albumin-to-creatinine ratio](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/118), [Five-times sit-to-stand completion time (5×STS)](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/911), [Plasma fibrinogen](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/999), [Apolipoprotein B to Apolipoprotein A1 ratio](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/2489), [Calculated remnant cholesterol](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/2655), [VLDL cholesterol (estimated from triglycerides)](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/2719), [Homeostatic Model Assessment of Insulin Resistance (HOMA-IR)](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/6603), [FEV₁/FEV₆ ratio](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/6629), [Visceral adiposity index (VAI)](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/6640), [Relative grip strength per body mass](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/6641), [Fatty Liver Index (FLI)](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/7077), [Lipid accumulation product (LAP)](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/7079), [Triglyceride-to-HDL cholesterol ratio](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/7080), [Metabolic score for insulin resistance (METS-IR)](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/7082).
+
+## The same fictional people in each analysis
+
+We kept one [set of example measurements](../examples/synthetic.json) per sex, then used the inputs each equation calls for. Each equation has its own reference scale. A change here reflects both the weights and the conversion to years.
+
+| Equation | Man · years | Woman · years |
+|---|---:|---:|
+| v2026-12-22.12 | 51.82 | 21.20 |
+| Access revision · earlier design | 48.34 | 23.08 |
+| Without clinical cohorts | 36.38 | 21.49 |
+| Without support from documents 86–97 | 36.42 | 20.46 |
+| v2026-12-23.1 | 36.42 | 21.63 |
+
+[Testing the equations](performance.md) · [Reference years](years.md) · [Reproduce these comparisons](reproduce.md)

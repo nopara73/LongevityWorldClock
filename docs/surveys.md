@@ -1,29 +1,72 @@
-# Acquire sufficient age and mortality data
+# Acquire age and mortality data
 
-To recognize aging, we needed measurements at different ages. To test whether the change matters, we needed to know what happened to people after their exam.
+Of the 259 biomarkers remaining, which ones actually predict mortality?
 
-For [five fast chair rises](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/911), a Chilean study helped describe younger adults. Two Costa Rican cohorts followed older adults after the test. The two sources answer different questions. We linked each Costa Rican result to that person’s own follow-up. A chair test at usual pace could not substitute for [five rises as fast as possible](https://ccp.ucr.ac.cr/sites/default/files/creles/documentacion/primera_ronda/manual_Antropometria.pdf).
+To answer this question, we need individual records containing five things.
 
-We judged men and women independently. A usable age curve needed to span at least 12 years, start before 30 and reach 45. We allowed a separate young reference for the same test. The [timed US walk](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/64) starts at age 50. We set aside the young treadmill results because the instructions and setting differ.
+- The biomarker measurement.
+- Age at measurement.
+- Sex.
+- Duration of follow-up.
+- Whether the person died during follow-up.
 
-Before fitting the age curves we reserved about 30% of the linked participants for an internal check. Two later US surveys (2015–18) stayed separate. Only the remaining development records could enter the search. [See which surveys contributed people, measurements and follow-up](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#surveys).
+### Finding the data
 
-| Requirement | Men | Women | Either | Out for both |
+Our most valuable resource was the [US National Health and Nutrition Examination Survey (NHANES)](https://www.cdc.gov/nchs/nhanes/), which has collected health measurements since the 1970s. Researchers have [linked examinations to mortality records](https://www.cdc.gov/nchs/data-linkage/mortality-public.htm).
+
+Relying exclusively on NHANES would reintroduce the selection bias we set out to avoid. Only measurements the survey happened to collect could reach the clock.
+
+We therefore searched for additional datasets internationally. We found usable records in the following studies. The last two rows list separate checks. Those records contributed no participants to the clock.
+
+| Study | Country | Exams | Use |
+|---|---|---|---|
+| [NHANES I and NHEFS](https://wwwn.cdc.gov/nchs/nhanes/nhefs/) | United States | 1971–75 | Development and internal test |
+| [NHANES II](https://wwwn.cdc.gov/nchs/nhanes/nhanes2/Default.aspx) | United States | 1976–80 | Development and internal test |
+| [NHANES III](https://wwwn.cdc.gov/nchs/nhanes/nhanes3/Default.aspx) | United States | 1988–94 | Development, internal test and US reference |
+| [Continuous NHANES](https://www.cdc.gov/nchs/nhanes/) | United States | 1999–2014 | Development, internal test and US reference |
+| [Continuous NHANES](https://www.cdc.gov/nchs/nhanes/) | United States | 2015–18 | Later validation and US reference |
+| [CRELES, original cohort](https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/7AUOAO) | Costa Rica | 2004–06 | Development and internal test |
+| [CRELES, retirement cohort](https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/7AUOAO) | Costa Rica | 2010–11 | Development and internal test |
+| [Hidaka](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0265637) | Japan | 1993 | Development and internal test |
+| [Nomura](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0292287) | Japan | 2014 | Development and internal test |
+| [Olmsted County free light chain study](https://pmc.ncbi.nlm.nih.gov/articles/PMC3538473/) | United States | 1995–2003 | Development and internal test |
+| [Health ABC energy expenditure substudy](https://doi.org/10.1371/journal.pone.0186289) | United States | 1997–2000 | Development and internal test |
+| [Flemish dialysis cohort](https://doi.org/10.1371/journal.pone.0268115) | Belgium | 2016–18 | Development and internal test · clinical |
+| [MUSIC](https://physionet.org/content/music-sudden-cardiac-death/1.0.1/) | Spain | 2003–04 | Development and internal test · clinical |
+| [Houston Alzheimer’s center](https://doi.org/10.1371/journal.pone.0160671) | United States | 1989–2008 | Individual screening only · clinical |
+| [Shinshu IMPACT-ABI](https://doi.org/10.1371/journal.pone.0177609) | Japan | 2005–12 | Development and internal test · clinical |
+| [Birmingham chronic kidney disease study](https://doi.org/10.1371/journal.pone.0204239) | United Kingdom | 2011–14 | Development and internal test · clinical |
+| [Kitano Hospital echocardiography series](https://doi.org/10.1371/journal.pone.0203227) | Japan | 2013 | Individual screening only · clinical |
+| [MIMIC-IV demonstration cohort](https://physionet.org/content/mimic-iv-demo/2.2/) | United States | 2008–19 | Development and internal test · clinical |
+| [Goiânia Older Adult Project](https://doi.org/10.1371/journal.pone.0240104) | Brazil | 2008 | Development and internal test |
+| [Utano Parkinson’s cohort](https://doi.org/10.1371/journal.pone.0134118) | Japan | 2004–2007 | Development and internal test · clinical |
+| [Swiss community-acquired pneumonia trial](https://doi.org/10.1371/journal.pone.0157350) | Switzerland | 2009–2013 | Development and internal test · clinical |
+| [Tongji Hospital COVID-19 cohort](https://doi.org/10.1371/journal.pone.0243195) | China | 2020 | Development and internal test · clinical |
+| [INCART](https://physionet.org/content/incartdb/1.0.0/) | Russia | 2008 release | ECG method check only |
+| [Mayo primary biliary cholangitis](https://stat.ethz.ch/R-manual/R-devel/library/survival/html/pbc.html) | United States | 1974–84 | Separate survival check only |
+
+Altogether, we obtained **111,028 examinations linked to mortality follow-up**. 22 biomarkers depended entirely on datasets outside NHANES, including [five rapid chair rises](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/911) and [short-term heart rate variability](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/6462).
+
+Data availability was particularly limiting for physical and cognitive performance. Even when researchers had studied a biomarker’s relationship with mortality, we often couldn’t obtain the underlying individual records. For example, the [Cooper Center study](https://www.bmj.com/content/337/bmj.a439) reported on 8,762 men. Its published summaries don’t tell us each man’s [maximum leg press](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/52) and how long he was followed.
+
+We checked for linked records separately in men and women [aged 20–79 at baseline](cohorts.md#what-counts-as-the-same-age). We kept a measurement even if only a handful of people had it. The mortality test comes next.
+
+| At this step | Men | Women | Either sex | Dropped from either-sex total |
 |---|---:|---:|---:|---:|
-| [Age and survival data](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#step-9) | [177](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#step-9/kept?sex=men) | [175](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#step-9/kept?sex=women) | [177](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#step-9/kept) | [155](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#step-9/lost) |
+| [Data](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#step-9) | [170](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#step-9/kept?sex=men) | [168](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#step-9/kept?sex=women) | [170](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#step-9/kept) | [89](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#step-9/lost) |
 
-Of 332 candidates, **177 had both kinds of evidence in at least one sex**. We lost [heart rate variability measured by RMSSD](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/6462) and the [Cooper test](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/39) here. We can’t tell how well they would have performed. [Data sources and limits](cohorts.md) · [All individual decisions](eligibility.md#disposition)
+[Enrollment, follow-up and clinical cohorts](cohorts.md) · [Participants by study](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#surveys) · [Other datasets we checked](data-search.md)
 
 ## Notable exclusions
 
-- [Deep sleep duration](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/77) (both sexes) — Wrist devices estimate deep sleep. We found laboratory sleep stages in Sleep-EDF, with a gap at ages 35–49, and no suitable linked follow-up for the wrist estimate.
-- [Heart rate variability (RMSSD)](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/6462) (both sexes) — We found resting ECGs across ages but couldn’t link this reading to usable survival records.
-- [Cooper 12-minute run distance](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/39) (both sexes) — We couldn’t obtain usable follow-up linked to individual distances.
-- [Single-leg balance time](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/934) (both sexes) — One age study timed up to 60 seconds. A test capped at 10 seconds can’t distinguish a 15-second stand from a 50-second one.
-- [Leg press maximum](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/52) (both sexes) — The competition records we checked reported squats, bench presses and deadlifts. They contained no leg press result.
-- [Back squat maximum](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/6688) (both sexes) — The reference group consisted of competitive powerlifters, selected for the very ability being tested.
-- [Vertical jump height](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/948) (both sexes) — The Norwegian fitness data supplied jump heights. We lacked usable mortality follow-up for this test.
-- [Trail Making Test B](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/6458) (both sexes) — We had completion times for alternating numbers and letters, but no suitable mortality linkage.
-- [Usual walking speed](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/64) (both sexes) — The timed 20-foot walk started at age 50. The younger group walked on a treadmill.
+- [Cooper 12-minute run distance](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/39) (both sexes) — We couldn’t obtain individual follow-up linked to the distances.
+- [Single-leg balance time](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/934) (both sexes) — A ten-second pass or fail cannot distinguish a 15-second stand from a 50-second one.
+- [Leg press maximum](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/52) (both sexes) — The Cooper Center records require research approval. We couldn’t get individual loads together with follow-up.
+- [Back squat maximum](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/6688) (both sexes) — We found lifting results and a mortality study using a different leg exercise. Neither supplied the required link.
+- [Vertical jump height](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/948) (both sexes) — The Norwegian performance study reported jump heights without usable individual mortality follow-up.
+- [Trail Making Test B](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/6458) (both sexes) — The records we found for alternating numbers and letters lacked matching survival times.
+- [One-minute heart rate recovery](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/17) (both sexes) — The US treadmill test measured the drop about 50 seconds after a submaximal stage. That cannot supply a drop from peak at 60 seconds.
 
-[Next → Require a consistent age-related trend](trajectories.md)
+**[170 biomarkers](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#step-9/kept) remain.**
+
+[Next → Require mortality prediction among peers](screen.md)

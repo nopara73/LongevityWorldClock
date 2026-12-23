@@ -1,34 +1,36 @@
 # Find how few readings keep 95% of the gain over chance
 
-A formula built from every useful test would be expensive to use. We tried smaller sets of readings and measured how much predictive ability we could keep.
+A formula built from every useful test would be hard to complete. We tried smaller sets of readings and measured how much predictive ability we could keep.
 
-The men’s full panel ranked 63.93% of comparable pairs correctly during development. A coin flip would get 50%. We chose to keep at least 95% of the **improvement over chance**.
+The men’s full panel ranked 65.671% of comparable pairs correctly during development. We estimated missing measurements to compare all panel sizes on the same people. A coin flip would get 50%. We chose to keep at least 95% of the **improvement over chance**.
 
-**50% + 0.95 × (63.93% − 50%) = 63.24%**
+**50% + 0.95 × (65.671% − 50%) ≈ 64.887%**
 
-With 5 readings the search reached 63.06%. That fell just short. With 6 it reached 63.28%. The selected panel clears the target by only 0.04 percentage points. A different sample could move the cutoff.
+With 13 readings the search reached 64.819%. With 14 it reached 64.935%, just 0.047 percentage points above the target. A different sample could move the cutoff.
 
 | Group | Full C | Chosen C | Inputs for 90% | 95% | 99% |
 |---|---:|---:|---:|---:|---:|
-| [Men](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#panel/men) | 0.6393 | 0.6328 | 5 | **6** | 14 |
-| [Women](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#panel/women) | 0.6306 | 0.6243 | 12 | **13** | 23 |
+| [Men](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#panel/men) | 0.6567 | 0.6493 | 8 | **14** | 26 |
+| [Women](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#panel/women) | 0.6438 | 0.6376 | 12 | **17** | 20 |
 
 At each size we kept up to ten promising combinations and tried swaps. We refitted the leading combination and scored it on people left out of fitting. Five groups took turns as that check. A larger budget could replace earlier choices.
 
-These are the smallest budgets we **found** that reached each target. An exhaustive search might find smaller ones. The table describes the search across groups. We chose the final inputs by repeating the search at the selected budget on all development records.
+These are the smallest budgets we **found** that reached each target. An exhaustive search might find smaller ones. All five groups helped screen the individual biomarkers and choose the overall penalties. The estimates in this table belong to model development. We repeated the search at the selected budget on all development records to choose the final inputs.
+
+A strong predictor on its own may add little to the readings already selected. The individual C-indices below each use the people who had that particular test. The search judged whole combinations on the same people.
 
 [Every budget and selected combination](full-results.md)
 
-Explore the evidence · [Men](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#panel/men) · [Women](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#panel/women)
+Explore the evidence · [Men](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#panel/men) · [Women](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#panel/women)
 
 ## Finalists left out of the shorter equations
 
-- [Best grip strength](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/53) (both sexes) — It passed the mortality screen with C = 0.605 in men and 0.564 in women.
-- [Cystatin C](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/117) (both sexes) — Its individual C-index was 0.593 in men and 0.600 in women.
-- [Waist-to-height ratio](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/31/men) (men) — The women’s equation uses this ratio. The men’s equation requires neither height nor waist.
-- [High-sensitivity cardiac troponin T](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/570) (both sexes) — Its C-index was 0.585 in men and 0.611 in women. Neither short equation needs this test.
-- [Fasting plasma glucose](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/85) (both sexes) — The women’s equation uses serum glucose from the routine chemistry panel, which did not require fasting.
-- [HbA1c](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/87) (both sexes) — It passed individually (C = 0.563 in men and 0.566 in women) but did not make either short equation.
-- [Apolipoprotein B](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/98/women) (women) — Women’s readings passed the mortality test (C = 0.553). Men’s readings had already failed the age-trend check.
+- [Grip strength](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/53/men) (men) — C = 0.602 on 3,089 pairs.
+- [Combined handgrip strength](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/7074/men) (men) — C = 0.669 on 923 pairs.
+- [Systolic blood pressure (resting mean)](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/7/men) (men) — C = 0.541 on 44,725 pairs.
+- [Hemoglobin A1c](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/87/men) (men) — C = 0.569 on 29,237 pairs.
+- [C-reactive protein (CRP / hs-CRP)](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/1125/men) (men) — C = 0.581 on 27,153 pairs.
+- [FEV₁ (best baseline value)](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/81/women) (women) — C = 0.619 on 18,664 pairs.
+- [Forced vital capacity (best baseline value)](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/82) (both sexes) — C = 0.588 on 18,838 pairs in men and 0.604 on 18,575 pairs in women.
 
 [Next → Check for U-shaped curves and plateaus](risk-curves.md)

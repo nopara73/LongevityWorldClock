@@ -1,190 +1,263 @@
-# Which studies could we use?
+# Who contributed to the study?
 
-A young adult can stand up from a chair five times in a few seconds. What is typical at 25? Does a slower time at 70 predict earlier death? A [Chilean reference study](https://www.revistamedicadechile.cl/index.php/rmedica/article/download/11202/38163/143536) helps with the first question. Two Costa Rican studies followed people after the test and help with the second. The participants never have to be the same across the two questions.
+A participant can contribute to a study of one biomarker and have no measurement of another. Even with the right reading and follow-up, some people have no peer of the same age and sex in their study to compare with.
 
-For the survival comparison, though, we need each person’s own reading and follow-up. We never attach one study’s deaths to another study’s measurements. Two people enter a pair only within the same sample, sex and age in years at examination.
+The first two numeric columns count examinations at ages 20–79. A link requires both vital status and a follow-up time. The last four columns cover the joint development sample only. The 2015–18 US surveys supplied a later test. For survival ranking we compare people within the same study and wave.
 
-[See enrollment and follow-up](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#surveys) · [Trace the chair test through the study](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/911)
+[Examine enrollment and follow-up](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#surveys) · [All studies and their roles](surveys.md) · [Selection and uncertainty](criteria.md)
 
-## From examinations to comparable pairs
-
-**15 samples supplied training records.** Each had its own internal test group. We used two later US waves to check a change of period. The last row has age information only. Counts in the first two columns cover ages 20–79. The remaining columns count people and comparable pairs in the joint training set after eligibility and the test split.
-
-| Sample | Examined | Linked | Men | Pairs | Women | Pairs |
+| Study | Examined | Linked | Men | Pairs | Women | Pairs |
 |---|---:|---:|---:|---:|---:|---:|
-| NHANES I and NHEFS · 1971–75 | 14,407 | 13,860 | 3,891 | 109,612 | 5,674 | 123,325 |
-| NHANES II · 1976–80 | 11,886 | 9,250 | 3,108 | 59,687 | 3,406 | 46,332 |
-| NHANES III · 1988–94 | 15,323 | 15,313 | 4,969 | 103,230 | 5,711 | 106,678 |
-| Continuous NHANES · 1999–2014 | 38,670 | 38,609 | 13,040 | 42,805 | 14,016 | 32,500 |
+| NHANES I and NHEFS · 1971–75 | 14,407 | 13,860 | 3,891 | 109,612 | 5,725 | 126,134 |
+| NHANES II · 1976–80 | 11,886 | 9,250 | 3,108 | 59,687 | 3,411 | 46,754 |
+| NHANES III · 1988–94 | 15,342 | 15,332 | 4,978 | 103,551 | 5,718 | 106,722 |
+| Continuous NHANES · 1999–2014 | 38,738 | 38,677 | 13,081 | 42,993 | 14,057 | 32,707 |
 | Continuous NHANES · 2015–18 | 10,014 | 9,966 | 0 | 0 | 0 | 0 |
 | CRELES, original cohort · 2004–06 | 1,771 | 1,771 | 585 | 6,664 | 677 | 7,586 |
 | CRELES, retirement cohort · 2010–11 | 2,788 | 2,788 | 768 | 4,959 | 1,197 | 8,220 |
 | Hidaka · 1993 | 1,088 | 1,088 | 317 | 594 | 435 | 545 |
 | Nomura · 2014 | 1,475 | 1,475 | 465 | 627 | 569 | 726 |
-| NHANES, age profiles · 2021–23 | 5,722 | 0 | 0 | 0 | 0 | 0 |
+| Olmsted County free light chain study · 1995–2003 | 7,109 | 7,109 | 1,879 | 6,074 | 0 | 0 |
+| Health ABC energy expenditure substudy · 1997–2000 | 298 | 292 | 64 | 77 | 0 | 0 |
+| Flemish dialysis cohort · 2016–18 | 84 | 84 | 37 | 8 | 0 | 0 |
+| MUSIC · 2003–04 | 919 | 919 | 460 | 1,449 | 155 | 137 |
+| Houston Alzheimer’s center · 1989–2008 | 719 | 719 | 0 | 0 | 0 | 0 |
+| Shinshu IMPACT-ABI · 2005–12 | 2,578 | 2,578 | 1,333 | 5,609 | 469 | 463 |
+| Birmingham chronic kidney disease study · 2011–14 | 408 | 407 | 159 | 70 | 94 | 7 |
+| Kitano Hospital echocardiography series · 2013 | 3,557 | 3,556 | 0 | 0 | 0 | 0 |
+| MIMIC-IV demonstration cohort · 2008–19 | 84 | 84 | 17 | 1 | 9 | 0 |
+| Goiânia Older Adult Project · 2008 | 371 | 318 | 73 | 73 | 133 | 223 |
+| Utano Parkinson’s cohort · 2004–2007 | 276 | 276 | 73 | 30 | 116 | 47 |
+| Swiss community-acquired pneumonia trial · 2009–2013 | 356 | 356 | 152 | 1 | 0 | 0 |
+| Tongji Hospital COVID-19 cohort · 2020 | 126 | 123 | 49 | 9 | 41 | 0 |
 
-Some measurements come from a separate subsample. A person can count for one test and be missing for another. An age profile alone cannot supply a survival comparison. We also used published age summaries for [Prostate-specific antigen](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0283040), [Five-times sit-to-stand completion time (5×STS)](https://www.revistamedicadechile.cl/index.php/rmedica/article/download/11202/38163/143536), [Plasma fibrinogen](https://www.ahajournals.org/doi/pdf/10.1161/01.ATV.12.7.780), [Cholesterol, LDL, Measured](https://pure.rug.nl/ws/files/49163914/1_s2.0_S1933287417303331_main.pdf), [Odor identification](https://pmc.ncbi.nlm.nih.gov/articles/PMC10770295/).
+## Where the comparisons came from
 
-## What changed
+We scaled the weights within each sample. Large surveys with many same-age pairs can dominate the result. Each percentage below is the share of total training pair weight for that sex. Recruitment through clinics can also change what a high reading means.
 
-The [previous screen](behavior-review.md) included 58 measurements at this point. We removed measures of exposure and revised the tests for practical modifiability and availability. We also checked earlier surveys for new candidates. **54 measurements now pass in at least one sex.**
-
-Version v2026-12-21.12 restricted the combination search to nine US survey samples. That decision excluded erythrocyte sedimentation rate. We reopened the search to every eligible sample and repeated the earlier filters. This is an exploratory revision.
-
-The six samples added after v2026-12-21.12 supplied about half the training weight. Most of that came from NHANES I and II. Each percentage below is the share of total pair weight within that sex. A person can appear in several pairs.
-
-| Training data | Men | Pair weight | Women | Pair weight |
+| Training sample | Men | Pair weight | Women | Pair weight |
 |---|---:|---:|---:|---:|
-| US · previous samples | 18,009 | 52.7% | 19,727 | 48.3% |
-| US · added samples | 6,999 | 41.5% | 9,080 | 45.4% |
-| Costa Rica | 1,353 | 5.3% | 1,874 | 5.7% |
-| Japan | 782 | 0.6% | 1,004 | 0.5% |
+| NHANES III & 1999–2014 | 18,059 | 49.7% | 19,775 | 47.8% |
+| Other US studies | 8,959 | 41.6% | 9,145 | 45.7% |
+| Costa Rica | 1,353 | 4.9% | 1,874 | 5.6% |
+| Japan | 2,188 | 3.1% | 1,589 | 0.7% |
+| Belgium | 37 | 0.0% | 0 | 0.0% |
+| United Kingdom | 159 | 0.0% | 94 | 0.0% |
+| Switzerland | 152 | 0.0% | 0 | 0.0% |
+| China | 49 | 0.0% | 41 | 0.0% |
+| Brazil | 73 | 0.0% | 133 | 0.1% |
+| Spain | 460 | 0.6% | 155 | 0.1% |
 
-**Grip.** In women, the adjusted p-value for best grip was 0.0570 using US grip data and 0.0031 including Costa Rica. The US test allows more attempts. Having a common unit does not make the procedures identical.
+NHANES III and eight continuous cycles through 2014 also supplied the reference for years, along with two later cycles. Other US studies include NHANES I and II.
 
-**Five fast chair rises.** Only Costa Rica supplied survival follow-up. In women the C-index was 0.575  (0.523, 0.625). After removing times under three seconds it was 0.578  (0.527, 0.628). The test entered the panel search in women. The selected equation omitted it.
+## Follow-up in clinical cohorts
 
-**Sedimentation rate (ESR).** All 4,154 women with training readings came from NHANES I. Only blood albumin (4,007) and systolic pressure (1,211) overlapped directly among the candidates in that search. The formula uses ESR, but we cannot check its joint behavior with most of the other readings. We removed ESR from the fitted panel and from estimation, then refitted the other terms at fixed settings. On test pairs with measured ESR, keeping it changed concordance by +0.002 (95% interval -0.016 to +0.020). Both scores still rely on estimated inputs.
+A sample of patients can tell us which readings distinguish people who already have the same diagnosis. It need not represent people without that diagnosis. We kept the cohorts separate when forming pairs and repeated [the whole analysis without the clinical cohorts](sensitivity.md).
 
-[Trace all men’s candidates](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#joint/men) · [Trace all women’s candidates](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#joint/women)
+Two inpatient studies, in Switzerland and China, recorded death and length of stay. For people who left hospital alive we stopped at discharge. We made no assumption that they survived beyond that date. Discharge can depend on a patient’s condition, so comparisons inside hospital can differ systematically from longer follow-up.
 
-### Which tests were measured alongside ESR?
+We used the time from measurement to the last known observation or death, respecting delayed entry. For a hospital measurement taken after admission, the person had to survive to the reading. A test recorded on another day could inform its own analysis without becoming part of an admission panel.
 
-NHANES I recorded serum albumin and systolic pressure alongside ESR. We excluded imputed albumin. Each row compares the three single-test rankings on the same internal test pairs. It cannot establish what ESR adds to the full panel.
+## Linkage and measurement conditions
 
-| Sex | People | Deaths | Pairs | ESR C | Albumin C | Systolic pressure C |
-|---|---:|---:|---:|---:|---:|---:|
-| Men | 1,157 | 558 | 11,582 | 0.573 | 0.579 | 0.550 |
-| Women | 1,702 | 470 | 12,363 | 0.557 | 0.538 | 0.567 |
+### What counts as the same age?
 
-## How much does each country influence the result?
+We matched age in completed years at the baseline visit. In NHANES III and the 1999–2010 surveys, we used examination age in months when available. A birthday between the interview and the exam can change the match. In the later US surveys, the [public adult age](https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/DEMO_J.htm#RIDAGEYR) refers to screening, so we could miss that birthday. Everyone aged 80 or more in those files has the same recorded age. We couldn’t make single-year comparisons there. We used ages 20–79 for fitting and checked [younger and older adults](interpretation.md) separately where we knew their ages.
 
-We kept the study weights within samples. Large surveys with many comparable pairs therefore carry more of the result. We checked the same fitted equations again, giving each country a third of the weight. A small sample can then move the answer a long way.
+### NHANES I and NHEFS · United States · 1971–75
 
-| Internal test | Country | Pair weight | Pairs | C (95% interval) |
-|---|---|---:|---:|---:|
-| Men | United States | 95.2% | 58,891 | 0.644  (0.617, 0.669) |
-| Men | Costa Rica | 4.3% | 1,934 | 0.611  (0.534, 0.682) |
-| Men | Japan | 0.6% | 220 | 0.473  (0.341, 0.609) |
-| Women | United States | 94.7% | 56,661 | 0.602  (0.581, 0.623) |
-| Women | Costa Rica | 4.6% | 2,385 | 0.714  (0.641, 0.777) |
-| Women | Japan | 0.7% | 303 | 0.493  (0.360, 0.627) |
+We matched the first examination to the 1992 follow-up by survey ID and checked sex and age. Survey weights differ between the nutrition and detailed examination samples. Sedimentation rate was recorded only here.
 
-**Men** · C 0.6412 under study weighting and 0.5757 under equal country weighting (standard error 0.026).
+The field laboratory measured sedimentation once. Its units are mm/h. Agreement with a particular modern assay is unknown. We censored at the last known month alive and checked death months against the registry.
 
-**Women** · C 0.6066 under study weighting and 0.6031 under equal country weighting (standard error 0.025).
+Public CDC files · [Study](https://wwwn.cdc.gov/nchs/nhanes/nhefs/) · [Vital status](https://wwwn.cdc.gov/Nchs/data/nhefs/1992vital.pdf) · [Lab codes](https://wwwn.cdc.gov/Nchs/data/nhanes1/4800.pdf#page=45) · [Lab protocol](https://wwwn.cdc.gov/Nchs/data/nhanes1/manuals/15a71_73.pdf#page=141) · [ESR units](https://pubmed.ncbi.nlm.nih.gov/8426384/) · [Pressure in the eye](https://wwwn.cdc.gov/nchs/data/nhanes1/4161.pdf#page=47)
 
-All rows allow estimates for missing inputs. The samples differ in ages, measured tests, follow-up and participants. These differences can change C. Every country also contributed training data, so this comparison cannot establish performance in a new country.
+### NHANES II · United States · 1976–80
 
-## Did the additional countries change the fitted equations?
+The mortality study followed participants aged 30 and over through 1992. We matched all 9,252 IDs and checked age, sex, stratum, sampling unit and weight on three examination tapes. Two records lacked usable dates.
 
-Changing the test weights leaves the fit untouched. Here we changed the training records instead. We kept the selected tests and smoothing settings fixed and refitted the equations using only the 11 US training samples. We rebuilt the correlations and estimates of missing tests in those records too. Each row compares the two fits on the same internal test pairs.
-
-| Sex | Test group | People | Pairs | US fit | Three-country fit | Change in C (95% interval) |
-|---|---|---:|---:|---:|---:|---:|
-| Men | All | 11,556 | 61,045 | 0.6407 | 0.6412 | +0.0005  (−0.0016, +0.0027) |
-| Men | All readings measured | 3,474 | 16,062 | 0.6761 | 0.6766 | +0.0006  (−0.0013, +0.0025) |
-| Women | All | 13,454 | 59,349 | 0.6055 | 0.6066 | +0.0011  (−0.0024, +0.0045) |
-
-The intervals include zero. This isolates a change of fit after panel selection. The countries had already influenced which tests we chose. A new selection using only US data could choose a different set.
-
-**Japan illustrates the limit.** Both surveys measured HbA1c, which neither equation uses. We estimated every term for all 315 men in Japan and 200 women in Hidaka. Nomura measured waist and pressure, which enter the women’s equation. Neither survey could test a complete equation.
-
-We also hid the Costa Rican chair test when estimating missing readings for the three-country fit. That way both fits could use the same information about each person. [Inspect the men’s comparisons](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#robust/men) · [Inspect the women’s comparisons](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#robust/women)
-
-## Comparison with the earlier equations
-
-The [earlier release](https://github.com/nopara73/LongevityWorldClock/releases/tag/v2026-12-21.12) restricted fitting to nine US samples. We repeated screening and refitted the equations with all eligible sources. The two studies had participants in common. Each row below uses identical people and pairs across versions. Each equation used its own frozen training estimates where needed.
-
-| Sex | Sample | People | Deaths | Pairs | Earlier C | Current C | Change in C (95% CI) |
-|---|---|---:|---:|---:|---:|---:|---:|
-| Men | Internal, gaps estimated | 7,727 | 1,895 | 29,091 | 0.6820 | 0.6791 | −0.0029  (−0.0165, +0.0106) |
-| Men | Later, gaps estimated | 4,794 | 162 | 5,421 | 0.7161 | 0.7038 | −0.0123  (−0.0426, +0.0180) |
-| Men | Internal, both complete | 1,819 | 732 | 13,893 | 0.6777 | 0.6740 | −0.0037  (−0.0236, +0.0162) |
-| Women | Internal, gaps estimated | 8,340 | 1,546 | 26,393 | 0.6417 | 0.6413 | −0.0004  (−0.0186, +0.0178) |
-| Women | Later, gaps estimated | 5,158 | 81 | 2,820 | 0.7343 | 0.7305 | −0.0038  (−0.0381, +0.0306) |
-
-No woman or participant in the later surveys had every input for both equations. All four intervals in the comparisons with gaps include zero. Several parts of the study changed together, so no single cohort or biomarker explains the differences.
-
-## What the source files allow
-
-### NHANES I and NHEFS · United States, 1971–75
-
-We matched the first examination to the 1992 follow-up by survey ID and checked sex and age. Survey weights differ between the nutrition and detailed examination samples. Sedimentation rate was recorded only here. The field laboratory measured sedimentation once. Its units are mm/h. Agreement with a particular modern assay is unknown. We censored at the last known month alive and checked death months against the registry.
-
-Public CDC files · [Study](https://wwwn.cdc.gov/nchs/nhanes/nhefs/) · [Vital status](https://wwwn.cdc.gov/Nchs/data/nhefs/1992vital.pdf) · [Lab codes](https://wwwn.cdc.gov/Nchs/data/nhanes1/4800.pdf#page=45) · [Lab protocol](https://wwwn.cdc.gov/Nchs/data/nhanes1/manuals/15a71_73.pdf#page=141) · [ESR units](https://pubmed.ncbi.nlm.nih.gov/8426384/)
-
-### NHANES II · United States, 1976–80
-
-The mortality study followed participants aged 30 and over through 1992. We matched all 9,252 IDs and checked age, sex, stratum, sampling unit and weight on three examination tapes. Two records lacked usable dates. Younger adults inform the curves. We used seated pressures, removed flagged imputations and required a morning draw after a recorded 10–16 hour fast for fasting measures. Serum creatinine has substantial nonresponse and incomplete lab quality records.
+We used seated pressures, removed flagged imputations and required a morning draw after a recorded 10–16 hour fast for fasting measures. Serum creatinine has substantial nonresponse and incomplete lab quality records.
 
 Public CDC files · [Study](https://wwwn.cdc.gov/nchs/nhanes/nhanes2/Default.aspx) · [Mortality archive](https://ftp.cdc.gov/pub/health_statistics/nchs/datasets/NH2MS/) · [Lab codes](https://wwwn.cdc.gov/nchs/data/nhanes2/5411.pdf) · [Examination](https://wwwn.cdc.gov/nchs/data/nhanes2/5302.pdf) · [Anthropometry](https://wwwn.cdc.gov/nchs/data/nhanes2/5301.pdf)
 
-### NHANES III · United States, 1988–94
+### NHANES III · United States · 1988–94
 
-The examination ID links laboratory and physical measurements to the public 2019 mortality release. This is the earliest survey in the US reference for years. A phase-specific lab can cover only part of the survey. Single-measurement tests use the applicable subsample weights. The joint model uses examination weights.
+The examination ID links laboratory and physical measurements to the public 2019 mortality release. This is the earliest survey in the US reference for years.
+
+A phase-specific lab can cover only part of the survey. Single-measurement tests use the applicable subsample weights. The joint model uses examination weights.
 
 Public CDC files · [Study](https://wwwn.cdc.gov/nchs/nhanes/nhanes3/Default.aspx) · [Mortality](https://www.cdc.gov/nchs/linked-data/mortality-files/)
 
-### Continuous NHANES · United States, 1999–2014
+### Continuous NHANES · United States · 1999–2014
 
-Eight two-year survey waves. Each has a separate set of comparisons, even if its field names match the preceding wave. For example, handgrip is available in 2011–14. US public mortality files through 2019 contain some perturbed follow-up times. A field can be absent because a test was unavailable, the participant was ineligible, or the reading did not meet the protocol.
+Eight two-year survey waves. Each has a separate set of comparisons, even if its field names match the preceding wave. For example, handgrip is available in 2011–14.
+
+US public mortality files through 2019 contain some perturbed follow-up times. A field can be absent because a test was unavailable, the participant was ineligible, or the reading did not meet the protocol.
+
+Public CDC files · [Study](https://www.cdc.gov/nchs/nhanes/) · [Mortality](https://www.cdc.gov/nchs/linked-data/mortality-files/) · [Handgrip protocol](https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2011/DataFiles/MGX_G.htm) · [Lipid methods](https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/TRIGLY_J.htm)
+
+### Continuous NHANES · United States · 2015–18
+
+These two waves are a later check on the ranking. They also contribute to the US population reference after fitting.
+
+Follow-up ends in 2019. Both sets of results have been examined before. Neither is a new confirmation.
 
 Public CDC files · [Study](https://www.cdc.gov/nchs/nhanes/) · [Mortality](https://www.cdc.gov/nchs/linked-data/mortality-files/)
 
-### Continuous NHANES · United States, 2015–18
+### CRELES, original cohort · Costa Rica · 2004–06
 
-These two waves are a later check on the ranking. They also contribute to the US population reference after fitting. Follow-up ends in 2019. Both sets of results have been examined before. Neither is a new confirmation.
+An older-adult cohort. We joined the main form, anthropometry, biomarkers and register by target participant. We used the study’s adjusted assays only where a specimen was recorded. The peak-flow value is the best of three attempts.
 
-Public CDC files · [Study](https://www.cdc.gov/nchs/nhanes/) · [Mortality](https://www.cdc.gov/nchs/linked-data/mortality-files/)
-
-### CRELES, original cohort · Costa Rica, 2004–06
-
-An older-adult cohort. We joined the main form, anthropometry, biomarkers and register by target participant. We used the study’s adjusted assays only where a specimen was recorded. The peak-flow value is the best of three attempts. Grip is the better of two efforts on the dominant hand. The fasting protocol requested 14 hours without an individual duration. We treated health areas as clusters within one stratum. This approximates the sampling design.
+Grip is the better of two efforts on the dominant hand. The fasting protocol requested 14 hours without an individual duration. We treated health areas as clusters within one stratum. This approximates the sampling design.
 
 Harvard Dataverse guestbook · [Study](https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/7AUOAO) · [Mortality file](https://dataverse.harvard.edu/file.xhtml?fileId=11002819)
 
-### CRELES, retirement cohort · Costa Rica, 2010–11
+### CRELES, retirement cohort · Costa Rica · 2010–11
 
-We used target respondents from wave one with their sampling weights and primary sampling units. We matched both CRELES cohorts to the same mortality register. For survivors, follow-up stops at the earlier of loss or the registry cutoff. Spouses have a different sampling frame. We excluded them. CRP was recorded in whole mg/L. A zero does not establish a concentration, so we also tested the ranking with all zeros tied below positive readings.
+We used target respondents from wave one with their sampling weights and primary sampling units. We matched both CRELES cohorts to the same mortality register. For survivors, follow-up stops at the earlier of loss or the registry cutoff.
+
+Spouses have a different sampling frame. We excluded them. CRP was recorded in whole mg/L. A zero does not establish a concentration, so we also tested the ranking with all zeros tied below positive readings.
 
 Harvard Dataverse guestbook · [Study](https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/7AUOAO) · [Mortality file](https://dataverse.harvard.edu/file.xhtml?fileId=11002819)
 
-### Hidaka · Japan, 1993
+### Hidaka · Japan · 1993
 
-Of 1,182 people in the worksheet, 230 died and 122 had disability recorded while alive. Only a death counted as an event. Follow-up is in years. We checked sex against all three outcome groups. The original authors excluded people with some illnesses. Most samples were nonfasting. We did not treat a single pressure field as the mean of two seated readings. The Japanese cohorts use unit weights and individual sampling units.
+Of 1,182 people in the worksheet, 230 died and 122 had disability recorded while alive. Only a death counted as an event. Follow-up is in years. We checked sex against all three outcome groups.
+
+The original authors excluded people with some illnesses. Most samples were nonfasting. We did not treat a single pressure field as the mean of two seated readings. The Japanese cohorts use unit weights and individual sampling units.
 
 Open journal supplement · [Study and S1 data](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0265637)
 
-### Nomura · Japan, 2014
+### Nomura · Japan · 2014
 
-The supplement gives individual days to death or last follow-up. We excluded four rows with conflicting duplicated identifiers, checked the weight and height units against BMI and reversed the log transforms for triglycerides and HbA1c. The paper’s total days differ from the worksheet sum. We used the individual durations, whose mean agrees with the report. Thigh circumference was measured below the gluteal fold. We excluded it from the mid-thigh ratio.
+The supplement gives individual days to death or last follow-up. We excluded four rows with conflicting duplicated identifiers, checked the weight and height units against BMI and reversed the log transforms for triglycerides and HbA1c.
+
+The paper’s total days differ from the worksheet sum. We used the individual durations, whose mean agrees with the report. Thigh circumference was measured below the gluteal fold. We excluded it from the mid-thigh ratio.
 
 Open journal supplement · [Study and data](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0292287)
 
-### NHANES, age profiles · United States, 2021–23
+### Olmsted County free light chain study · United States · 1995–2003
 
-The DHEA-S assay uses phlebotomy weights. Automated arm pressure and pulse averages require at least two positive cuff readings and use examination weights. We linked both files to demographics by examination ID. No matching public death linkage was available. These records contribute no deaths or pairs.
+The public half-sample supplies serum creatinine and time in days to death or last follow-up. Comparisons stay within sampling year.
 
-Public CDC files · [Laboratory methods](https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2021/DataFiles/TST_L.htm) · [Automated measurements](https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2021/DataFiles/BPXO_L.htm)
+We left out other Olmsted County files with possible participant overlap. The reporting unit for creatinine was checked against the study documentation.
 
-## Where the search stopped
+Public survival package · [Study](https://pmc.ncbi.nlm.nih.gov/articles/PMC3538473/) · [Dictionary](https://stat.ethz.ch/R-manual/R-devel/library/survival/html/flchain.html)
 
-The latest search recorded 136 result batches across six services. We inspected file structures for 99 journal supplements. The same paper or cohort can appear more than once. Searches cannot establish that a dataset does not exist.
+### Health ABC energy expenditure substudy · United States · 1997–2000
 
-| Catalogue | Records within the service |
-|---|---:|
-| DataCite | 1,421 |
-| Europe PMC | 1,219 |
-| Dryad | 1,209 |
-| Figshare | 628 |
-| Zenodo | 308 |
-| Harvard Dataverse | 251 |
+We used the rapid 20-metre walk and weight at the visit corresponding to enrolment. The usual-speed walk and the full performance battery stop at Step 4. Year two supplies two grip trials per hand. An earlier valid maximum can supply the single-test comparison when a later trial is missing.
 
-- [CURES, India](https://doi.org/10.1371/journal.pone.0197376) gives an age field that agrees with age at follow-up. We couldn’t verify age at the exam for matching.
-- [Golestan, Iran](https://doi.org/10.1371/journal.pone.0126779) reports cardiovascular deaths in the available supplement. We need death from any cause.
-- The [Kenyan dataset](https://doi.org/10.7910/DVN/SEXUNG) restricts access to anthropometry. The [Hong Kong record](https://doi.org/10.48668/NZET9U) gave a citation. The [Beijing archive](https://doi.org/10.5061/dryad.bq0rm) required sign-in. We could not establish a usable measurement and mortality pair from these records.
-- [College injury surveillance](https://www.ncaa.org/what-we-do/health-safety-and-performance/injury-surveillance-program/) records time lost to injury. [Access requires a request](https://www.datalyscenter.org/request-data/). We found no public linkage to all-cause mortality or comparable records covering adult ages.
-- For verbal fluency, older US adults named animals aloud for one minute. A [three-minute spoken task](https://osf.io/sh34n/) without word times and a [typed task](https://osf.io/yc625/) could not supply the corresponding young-adult reading.
+Follow-up includes only participants who reached the energy expenditure substudy. Both people must have entered it before the first death in a pair. We verified follow-up times against the corresponding status update. We never put two visits into one profile.
 
-[Back to age profiles](surveys.md) · [Search records and file list](../provenance/search-window.json) · [Technical appendix](reproduce.md)
+Public study supplement · [Study](https://doi.org/10.1371/journal.pone.0186289) · [Grip protocol](https://pmc.ncbi.nlm.nih.gov/articles/PMC3760384/) · [Rapid walking protocol](https://pmc.ncbi.nlm.nih.gov/articles/PMC6232847/)
+
+### Flemish dialysis cohort · Belgium · 2016–18
+
+Patients on haemodialysis had a six-minute walk and handgrip testing. The grip reading is the best of three efforts with the arm away from the vascular access. Follow-up is in days.
+
+A zero for someone unable to complete the walk and a penalty for a failed chair test are administrative codes. They are not timed performances.
+
+Public study supplement · [Study](https://doi.org/10.1371/journal.pone.0268115)
+
+### MUSIC · Spain · 2003–04
+
+Eight clinics enrolled heart failure patients. We used resting ECG intervals and derived five-minute heart rate variability from verified sinus recordings. We used the recorded days to death or last observation, censoring at transplant or loss.
+
+These patients were under cardiac care. The recordings cannot establish the performance of an overnight wrist sensor. The separate INCART database tests beat detection and contributes no deaths.
+
+Open PhysioNet release 1.0.1 · [Study](https://physionet.org/content/music-sudden-cardiac-death/1.0.1/) · [Field definitions](https://cinc.org/archives/2024/pdf/CinC2024-355.pdf)
+
+### Houston Alzheimer’s center · United States · 1989–2008
+
+The initial Mini-Mental State Examination score, age at baseline and follow-up in years are linked to vital status. We checked the sex coding against the paper.
+
+These scores come from patients with Alzheimer’s disease. The Houston data do not let us compare the cognitive score with blood markers in the same participants. The Utano study does, in patients with Parkinson’s disease. Neither sample represents adults without these conditions.
+
+Public study supplement · [Study](https://doi.org/10.1371/journal.pone.0160671)
+
+### Shinshu IMPACT-ABI · Japan · 2005–12
+
+We used all-cause mortality and days to death or last follow-up in a cardiology cohort. We checked recorded height and weight against BMI and accepted hemoglobin in g/dL.
+
+We omitted inconsistent units and implausible values. We did not infer laboratory units from a column heading alone.
+
+Public study supplement · [Study](https://doi.org/10.1371/journal.pone.0177609)
+
+### Birmingham chronic kidney disease study · United Kingdom · 2011–14
+
+The serum substudy records C-reactive protein, BMI and days to death or last contact. We verified that the identifiers matched across its two blocks.
+
+We omitted measurements that determined kidney disease eligibility. The worksheet provides BMI without both component readings.
+
+Public study supplement · [Study](https://doi.org/10.1371/journal.pone.0204239)
+
+### Kitano Hospital echocardiography series · Japan · 2013
+
+We checked sex codes against the published subgroup. Vital status and follow-up in years accompany BMI in the full examination series.
+
+Seventeen implausible BMI entries were left blank. Without height and weight, the remaining BMI readings inform individual tests only.
+
+Public study supplement · [Study](https://doi.org/10.1371/journal.pone.0203227)
+
+### MIMIC-IV demonstration cohort · United States · 2008–19
+
+We linked hospital tests and initial emergency observations to the first admission. Follow-up starts at measurement and ends at recorded death or one year after the last discharge. We used the first available draw of each analyte for the individual tests.
+
+Joint fitting uses only the admission day. Different dates cannot be combined into one visit. Recorded years are shifted and follow-up is limited by the data release.
+
+Public PhysioNet demonstration files · [Study](https://physionet.org/content/mimic-iv-demo/2.2/) · [Emergency observations](https://physionet.org/content/mimic-iv-ed-demo/2.2/) · [Followup](https://physionet.org/content/mimiciv/2.2/)
+
+### Goiânia Older Adult Project · Brazil · 2008
+
+Community recruitment through primary care. The 2018 follow-up records 219 survivors and 145 deaths. Only 142 deaths have a duration in days. We verified the separate days-to-death and days-alive fields and kept 361 complete follow-ups before age restrictions.
+
+There are two stored pairs of seated pressures. The measurement protocol describes three trials. We used the mean of the two stored pairs without assigning a trial number. The published person-time rate does not reconcile with the available durations. Without complete survey design information we weighted participants equally.
+
+Public study supplement, field-restricted import · [Study](https://doi.org/10.1371/journal.pone.0240104) · [Baseline survey](https://pubmed.ncbi.nlm.nih.gov/21109910/) · [Pressure protocol](https://assets-eu.researchsquare.com/files/rs-1314515/v1/56c60d36-9e10-45f9-8eef-228837e5585a.pdf?c=1644247428#page=4)
+
+### Utano Parkinson’s cohort · Japan · 2004–2007
+
+The 313 records match uniquely across three worksheets using eight shared fields across the first two and verifying survival days and outcome in the third. The study recorded 56 deaths. We used individual follow-up to death, transfer or the end of observation in 2014. Of the 276 adults aged 20–79, 234 had both CRP and a 30-point MMSE score.
+
+The mean follow-up in the file is 1,749 days, about four days shorter than in the article. The paper labels albumin in mg/dL, but uses 4.0 as its split. We interpreted these values as g/dL. This unit is inferred. The analysis without clinical cohorts omits this source.
+
+Dryad, sign-in required · [Study](https://doi.org/10.1371/journal.pone.0134118) · [Workbook](https://datadryad.org/dataset/doi%3A10.5061/dryad.63vc5) · [Albumin units](https://medlineplus.gov/ency/article/003480.htm)
+
+### Swiss community-acquired pneumonia trial · Switzerland · 2009–2013
+
+The supplement pairs admission blood counts, sodium and respiratory rate with hospital stay and in-hospital death for 580 people. Of 356 aged 20–79, five died in hospital.
+
+We censored survivors at the recorded stay, which never exceeds 30 days. Fixed 30- and 90-day outcomes do not give the timing of deaths after discharge. Healthier patients may leave hospital earlier.
+
+Public study supplement · [Study](https://doi.org/10.1371/journal.pone.0157350)
+
+### Tongji Hospital COVID-19 cohort · China · 2020
+
+The supplement includes 138 admissions, 25 in-hospital deaths and 135 lengths of stay. We censored survivors at discharge. For ages 20–79 there were 123 usable durations and 18 deaths.
+
+Three people who died had no recorded duration. We omitted those survival comparisons. The outcome describes acute illness, and discharge may depend on recovery.
+
+Public study supplement · [Study](https://doi.org/10.1371/journal.pone.0243195)
+
+### ECG extraction check
+
+The [INCART recordings](https://physionet.org/content/incartdb/1.0.0/) have reference beat labels. We compared our detector to the labels in 450 five-minute segments. It found 99.7% of the reference beats. Of the beats it marked, 99.6% matched a reference label. Only 141 segments passed our quality criteria. This checks beat timing in a different recording environment. It does not verify the mortality results in MUSIC.
+
+### Mayo liver cohort
+
+The [Mayo Clinic series](https://stat.ethz.ch/R-manual/R-devel/library/survival/html/pbc.html) followed 418 people with primary biliary cholangitis and recorded 161 deaths. We treated liver transplant as the end of observation. We couldn’t rule out overlap with the Olmsted County sample, so these records played no part in selecting or fitting the clock.
+
+We checked how the individual curves that passed Step 10 ranked patients of the same age and sex here. We applied the curves unchanged. The table includes every such curve we could check using albumin, bilirubin, total cholesterol and triglycerides.
+
+| Reading | Sex | People | Deaths | Pairs | C (95% CI) |
+|---|---|---:|---:|---:|---:|
+| [Total cholesterol](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/95/men) | Men | 35 | 21 | 6 | 0.500  (0.051, 0.949) |
+| [Total bilirubin](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/122/men) | Men | 44 | 24 | 8 | 0.562  (0.059, 0.964) |
+| [Albumin](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/123/men) | Men | 44 | 24 | 8 | 0.812  (0.229, 0.984) |
+| [Albumin](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/123/women) | Women | 374 | 137 | 929 | 0.718  (0.649, 0.778) |
+| [Triglycerides (routine serum panel)](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/1235/women) | Women | 247 | 92 | 379 | 0.649  (0.549, 0.738) |
+
+Only a few pairs of men could be compared. In women, both intervals were above chance. These intervals treat the curves as fixed, with no correction across these checks. The results concern people with this particular illness and do not validate the complete clock.
+
+[Return to data availability](surveys.md) · [Check the individual comparisons](eligibility.md) · [Sensitivity to study selection](sensitivity.md)

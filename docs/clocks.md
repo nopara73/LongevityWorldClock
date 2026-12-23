@@ -136,7 +136,7 @@ Checks included the Normative Aging Study, Framingham and E-Risk.
 
 ### Longevity World Clock
 
-We identified possible measurements before choosing cohorts. The training set includes NHANES I, II and III, eight US waves from 1999 to 2014, the two Costa Rican CRELES cohorts, and Japan’s Nomura and Hidaka cohorts. We count each baseline sample once. These are 15 samples from four studies in three countries. A survey, a lab file and the same participants’ death records count together.
+The joint models use 26 samples from 9 countries. These include NHANES I, II and III, eight continuous survey waves through 2014 and both Costa Rican CRELES cohorts. We count separate US national survey cycles but count one cohort once if it is divided by enrollment year or visit for matching. The 35 matching strata with eligible development records include some without comparable deaths. A source used only for individual screening does not contribute to this fitting count. [Which data reached each calculation?](cohorts.md)
 
 We reserved participants within each sample for an internal test. The US waves from 2015–18 form a separate later test. The US age reference uses NHANES III and ten continuous waves, including test records. The scale in years has no independent validation. [Which data reached each calculation?](cohorts.md)
 

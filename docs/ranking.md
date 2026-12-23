@@ -10,12 +10,12 @@ Moving the first man’s score from just below the second man’s to just above 
 | 0 | ½ | 0.693 |
 | +1 | 1 | 0.313 |
 
-The penalty is ln(1 + exp(−difference)). We minimized its survey-weighted average. We also penalized large contributions, sharp bends and reliance on uncertain estimates. We judged the resulting rankings by the actual C-index.
+We calculated this penalty as ln(1 + exp(−difference)) and minimized its weighted average across pairs. We also penalized large contributions, sharp bends and reliance on uncertain estimates. We judged the resulting rankings by the actual C-index.
 
-We learned a curve for each test. A change from 90 to 100 mmHg can have a different effect from a change from 150 to 160. We joined smooth segments at five points in the training distribution where the data allowed it. Beyond the outer points, the fitted contribution can rise or level off as a reading becomes more extreme.
+We learned a curve for each test. A change in systolic pressure from 90 to 100 mmHg can have a different effect from a change from 150 to 160. Where we had enough distinct values, we used five points in the training distribution to shape each curve. Beyond the outer points, the fitted contribution can rise or level off as a reading becomes more extreme.
 
 [How the coefficients and penalties were fitted](fitting.md)
 
-Explore the evidence · [Men](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#fit/men) · [Women](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#fit/women)
+Explore the evidence · [Men](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#fit/men) · [Women](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#fit/women)
 
 [Next → Find how few readings keep 95% of the gain over chance](panel.md)

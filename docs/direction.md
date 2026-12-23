@@ -1,26 +1,45 @@
-# Require that trend to be unambiguously unfavorable
+# Require consistency with established medical knowledge
 
-Seeing a difference by age gives us no reason on its own to prefer the younger value. Younger adults in our surveys had a faster [resting pulse](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/9). Matching their typical reading would mean rewarding a faster heart rate.
+If illness causes weight loss before death, a clock might learn to reward weight gain even in people who are already overweight. Correctly predicting who dies first wouldn’t make that a sensible target.
 
-Some readings have two plausible interpretations. The pancreas releases [C-peptide](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/847) as it makes insulin. A lower level could mean the body needs less insulin or that the pancreas has lost the ability to produce enough.
+For each measurement, we used [published medical evidence](eligibility.md#medical-evidence) to specify what would be cause for concern. For some tests only a range made sense. For others we could defend a direction. We excluded measurements with no defensible interpretation.
 
-We required an interpretation of the trend before testing deaths. If higher readings usually indicate better function, the typical reading had to decline. If lower readings usually indicate better function, it had to rise. We removed cases with a conflicting or ambiguous direction, separately for each sex.
+### The same shape can lead to two decisions
 
-| Requirement | Men | Women | Either | Out for both |
+The curve for body mass index dipped near 26.0 kg/m² in [men](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/27/men) and 23.9 in [women](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/27/women). Both curves predicted mortality. To justify using a range, we also needed evidence on each side of the dip.
+
+We compared people on the same side of the dip, still matching age and study wave. Below the dip, does the person with the lower body mass index tend to die first? Above it, does the person with the higher index tend to die first?
+
+| Side of the dip | Men · C (interval) | Women · C (interval) |
+|---|---:|---:|
+| Lower | 0.566  (0.529, 0.603) | 0.558  (0.498, 0.616) |
+| Higher | 0.566  (0.533, 0.599) | 0.561  (0.533, 0.589) |
+
+The intervals allow for the different places we could have split the curve. Only the lower side in women includes 0.50. We kept body mass index for men alone. The difference in decisions doesn’t establish a sex difference, and neither dip identifies an ideal weight.
+
+### When only one side is clear
+
+A bend can be a fitting error. In [a simulation](criteria.md#which-shapes-did-we-recover) where risk fell and then stayed flat, the curve turned upward in 24 of 40 trials.
+
+A single side can suffice when the medical evidence supports that direction on its own. We required it to cover at least as far as the median and agree with the ordering from one end of the curve to the other.
+
+In [women’s systolic pressure](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/7/women), the evidence supported concern about high pressure. The small bend at low pressure was inconclusive. We kept the reading and flagged the uncertainty. For [blood urea nitrogen](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/110), only the low side was clear. That would miss the concern about high values in kidney disease. We excluded it in both sexes.
+
+We also checked how much the list depended on that judgment. [Requiring evidence on both sides of every turn](sensitivity.md#uncertain-tails) would leave 38 of the 58 biomarkers.
+
+| At this step | Men | Women | Either sex | Dropped from either-sex total |
 |---|---:|---:|---:|---:|
-| [An unfavorable age trend](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#step-11) | [52](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#step-11/kept?sex=men) | [60](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#step-11/kept?sex=women) | [63](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#step-11/kept) | [74](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#step-11/lost) |
+| [Medical evidence](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#step-11) | [45](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#step-11/kept?sex=men) | [43](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#step-11/kept?sex=women) | [58](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#step-11/kept) | [36](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#step-11/lost) |
 
-[Systolic pressure](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/7) passed. This gives us a prediction for a pair of peers. The higher reading should more often belong to the one who dies earlier. It leaves open what happens at unusually low pressures.
+[How we checked each side](criteria.md#medical-interpretation) · [All medical expectations and decisions](eligibility.md#medical-evidence)
 
 ## Notable exclusions
 
-- [Resting heart rate](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/9) (both sexes) — The younger groups had faster pulses. Treating that as the target would reward a faster resting pulse.
-- [Sleep duration](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/71) (both sexes) — Both short and long sleep can signal trouble. A single direction would reward one extreme.
-- [Blood creatinine](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/109) (both sexes) — A lower reading can reflect better kidney filtration or less muscle.
-- [Total testosterone](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/138) (both sexes) — The age-related decline alone couldn’t establish that higher levels are better throughout the observed range.
-- [Calf circumference](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/30) (both sexes) — A larger calf could reflect muscle, fat or fluid.
-- [Insulin-like growth factor 1 (IGF-1)](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/815) (both sexes) — Younger adults had more. We couldn’t justify treating a higher concentration as preferable across the range.
-- [Vitamin D](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/130/men) (men) — The younger men had lower levels. We had no basis for treating that lower level as the goal.
-- [Total cholesterol](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#test/95/women) (women) — A decline can reflect changes in very different cholesterol fractions.
+- [Body weight](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/19) (both sexes) — Height, muscle and fat contribute to weight. A general direction of improvement is hard to defend.
+- [Fat-free mass index](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/36) (both sexes) — Earlier death at both ends. We could justify concern about low lean mass but could not justify penalizing high values of this estimate.
+- [Blood urea nitrogen](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/110) (both sexes) — High values can signal impaired kidney function. Only the association with low values was clear.
+- [Rate-corrected QT interval](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/545) (both sexes) — The data favored shorter intervals. A pathologically short interval is also a concern.
+- [Body mass index](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/27/women) (women) — The low end of the curve remained uncertain. We needed evidence for both ends.
+- [Diastolic blood pressure](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/8/women) (women) — The curve passed the overall test, but neither side of its dip gave clear evidence alone.
 
-[Next → Require mortality prediction among peers](screen.md) · [Each direction and its evidence](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-22.12#step-11)
+[Next → Count the readings behind each biomarker](model.md)

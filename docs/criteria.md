@@ -1,10 +1,10 @@
 # Technical appendix · Screening decisions
 
-[Return to the 20 steps](../README.md#steps-to-reproduce) · [Run the study](reproduce.md)
+[Return to the 19 steps](../README.md#steps-to-reproduce) · [Run the study](reproduce.md)
 
 ## Reproduce the starting point
 
-1. Check out a release. The [inventory](../evidence/inventory.jsonl) uses workbook row numbers through 8906 and assigns new IDs above that range. The [source index](../evidence/sources.jsonl) resolves `source` and `extra` to 2,621 source references. The 3,797 individual names include later names traced back to their screening decisions. Another 97 rows describe catalogues and their common exclusions or exceptions. The [comparison](../provenance/README.md#comparing-catalogues) explains the difference.
+1. Check out a release. The [inventory](../evidence/inventory.jsonl) uses stable row identifiers. The [source index](../evidence/sources.jsonl) resolves `source` and `extra` to 2,780 source references. The 4,167 individual names include later names traced back to their screening decisions. Another 97 rows describe catalogues and their common exclusions or exceptions. The [comparison](../provenance/README.md#comparing-catalogues) explains the difference.
 2. Follow the mapping from `raw` to `entry` and `metric` in [quantification](../evidence/quantification.jsonl). One source entry can generate several measurements. An alias can lead to the same metric as another entry. A `backfill` link points to an existing proposal or to the measurements a recommendation concerns. A link never earns a second pass.
 3. Run `python -m lwc.catalogue` in a working copy or use the [isolated replay](reproduce.md). The script checks keys, foreign references and coverage, then recomputes every set through dedicated reviews. It does not need a login, a language model or the live spreadsheet.
 
@@ -18,127 +18,45 @@ The archive preserves candidate generation as data. The original search was iter
 
 To extend the inventory, add stable IDs and source references, resolve the new entries at every applicable step and run `python -m lwc.backfill --write` before a fresh reproduction. Check the [inventory notes](../provenance/README.md) for later names and full candidate additions. Keep the old release intact.
 
-The [decision ledger](../evidence/decisions.jsonl) records one choice for every measurement that reached each of Steps 3–8, ending with its first failure. The [reasons](../evidence/rationales.jsonl), access routes and earlier workpapers resolve those choices. An absent decision stops reproduction. An old match for a measurement excluded earlier in this sequence cannot advance it. [Compare editions](screen-history.md).
+The [decision ledger](../evidence/decisions.jsonl) records one choice for every measurement that reached each of Steps 3–8, ending with its first failure. The [reasons](../evidence/rationales.jsonl), access routes and supporting records resolve those choices. An absent decision stops reproduction. Only survivors advance. [Versioned decision archive](screen-history.md).
 
 | Step | Kept | Removed at this step |
 |---|---:|---:|
-| 1. Inventory · individual entries | 3,797 | — |
-| 2. Objective, distinct numerical measurements | 2,210 | See splits and mergers below |
-| 3. Age-free calculation | 2,112 | 98 |
-| 4. State or capacity | 1,794 | 318 |
-| 5. Can change in adults | 1,483 | 311 |
-| 6. Practical access | 543 | 940 |
-| 7. Guideline or recommendation match | 450 | 93 |
-| 8. Dedicated review or meta-analysis | 332 | 118 |
+| 1. Inventory · individual entries | 4,167 | — |
+| 2. Objective, distinct numerical measurements | 2,272 | See splits and mergers below |
+| 3. Age-free calculation | 2,194 | 78 |
+| 4. State or capacity | 1,882 | 312 |
+| 5. Can change in adults | 1,554 | 328 |
+| 6. Practical access | 479 | 1,075 |
+| 7. Recommended adult use | 364 | 115 |
+| 8. Dedicated review or meta-analysis | 259 | 105 |
 
 ## Measurement identity
 
-The [quantitative list](../evidence/quantification.jsonl) now has 2,737 entries from 2,676 inventory rows. Of these entries, 401 are aliases and 101 require personal ratings. A [further review](../evidence/adjudication.jsonl) removed 12 instruments that depend on judgment, including ratings inside composite scores, and 13 measures of procedure timing or data quality.
+Of 3,157 proposed definitions, 746 names and procedures point to other definitions. We excluded 114 ratings at definition and excluded a further 12 ratings and 13 procedure records. This leaves 2,272 distinct measurements. The [mapping](methods.md) accounts for 216 alternative procedures under 150 shared identities. It is included in the alias total.
 
-The [recovered audit](../provenance/README.md) preserves the original 1,307 omissions. We restored one of them, the sum of both hand maxima, and added 121 distinct candidates in the [inventory review](inventory.md). Another 11 later candidates received their own decisions. Among the individual names, 445 entries have no quantitative mapping. The 676 later names with links to existing decisions are separate from those omissions.
+We count one target when the method changes without materially changing the quantity. A matrix, a sampling condition or an instruction that changes the interpretation can define a different target. The [paired comparisons](methods.md) show whether two methods agree where people had both readings. A method can supply observations only on a compatible scale and under the specified protocol. The same rule covers reversible changes of scale. [HOMA-IR and QUICKI](https://pmc.ncbi.nlm.nih.gov/articles/PMC6019831/) use the same fasting product. We used HOMA-IR. A spline depends on spacing, so a different scale can change its fit even when the ranking of the raw readings is identical. We had seen some of those differences during development. Treat this choice and the resulting evidence as exploratory.
 
-Measurements calculated from the same observations that must always agree after unit conversion share one identity. Separate blood pressure readings and their average need not agree. They can enter the inventory separately. A later [joint modelling step](model.md) removes redundant representations. Self-rating one's health and timing a standardized test have different evidential status even if both yield numbers. A numerical recall of an event or duration can still be inaccurate.
+## Eligibility
 
-## No birthday
-
-The [original age exclusions](../evidence/age_exclusions.jsonl) and new decisions remove equations, norms and test targets that require age. Raw measurements and independently specified age-free alternatives remain eligible. Sex is used to define separate models. Measured height is allowed as an ingredient.
-
-## State or behavior
-
-We excluded actions, intake, treatment history, external readings and internal dose, including exposure metabolites. We kept physiological responses. Serum cotinine reflects nicotine exposure. A one-second exhaled volume measures function. Our [review of the choices](behavior-review.md) distinguishes assigned tests from daily activity and explains the borderline decisions. [Prior decisions](../provenance/decisions-v2026-12-22.11.jsonl) remain available.
-
-Timing an assigned course at usual pace assesses everyday function. We kept it separate from maximal performance and from the speed a person happens to choose on an ordinary trip. Wrist-estimated sleep timing consistency records an observed state. A bedtime plan records intended behavior.
-
-The judgments in these filters are historical research inputs with the listed corrections. The release does not claim a new systematic review or independent double coding.
-
-## Can the result change?
-
-The benchmark was [lipoprotein(a)](https://pmc.ncbi.nlm.nih.gov/articles/PMC9639807/). Could an ordinary adult deliberately alter this quantity more readily than lipoprotein(a)? We reviewed both prior passes and prior failures. Preserving current function, passive change over time, compensating for a deficit, rare treatments and measurement variation alone do not qualify. We kept genuinely uncertain cases when there was a plausible way to change them. A fixed ingredient such as height can enter a modifiable ratio. Changing the reading need not change survival.
-
-## Follow the number back to the person
-
-We priced the precise reading or all inputs for a derived result. The reference was a single visit for a complete blood count, comprehensive metabolic panel and lipid panel. We used the median of three posted US cash prices, **$79.0** including mandatory fees, and required a broadly available way to get the result. The decision applies to each candidate separately. We did not optimize the final equations for total price.
-
-For 1,483 candidates the review identified 470 different ways to measure or reasons we could not obtain the requested quantity. **543** passed, including 124 borderline decisions. The [price comparison](costs.md) includes the exact basket, fees, geographic limits, incomplete offers and sensitivity to the benchmark. Its [price file](../evidence/quotes.jsonl), [protocols](../evidence/routes.jsonl) and [three reference visits](../evidence/consumer.json) preserve the inputs.
-
-- A [personal meter](https://microlifeusa.com/product/respiratory-care/digital-peak-flow-meter/) can supply FEV₁ and peak flow. It cannot give forced vital capacity, so we cannot calculate the FEV₁/FVC ratio from this purchase.
-- A [direct lab order](https://www.drsays.com/home/test-cystatin-c-estimated-egfr/) gives cystatin C and a calculated eGFR. Only the concentration qualifies. We used the same cost and availability checks for this test as for all others.
-- The [gum attachment protocol](https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2013/DataFiles/OHXPER_H.htm) requires a record of the sites examined and the individual readings. A standard visit does not guarantee that result.
-- A [troponin T order](https://www.drsays.com/home/test-troponin-t-highly-sensitive/) meets the price test. The sample needs [specific processing](https://www.labcorp.com/tests/140150/troponin-t-highly-sensitive), so we marked the decision as uncertain.
-
-The study does not validate interchangeability between research instruments and home devices. [Protocol and assay notes](assays.md) document the mappings used in analysis.
-
-## Recognition
-
-The [85 sources](../evidence/documents.jsonl) include formal guidelines, recommendations and selected public longevity protocols. They do not have equal authority. The [matching record](../evidence/recognition.jsonl) links each documented match to a construct, including historical matches for measures that now exit before this step. The decision ledger selects the applicable matches. We retained documented precedents and investigated new cases. Some cited material was inaccessible during the recheck. A proxy can qualify even if the document gives only the target construct. This is a relevance filter. It does not imply endorsement of the proxy or agreement on an optimal value.
-
-## Does a review focus on the metric?
-
-Keep measurements with an identified dedicated systematic review, meta-analysis or a dedicated pooled analysis within a larger review. A paper can examine multiple methods for measuring one construct if it evaluates the variant under consideration. A trial review using the value as an incidental readout is insufficient. The [review ledger](../evidence/reviews.jsonl) records citations and exclusions. We reused existing appraisals and checked additional measurements that passed recognition. It establishes precedent for studying the measurement, without requiring mortality as the outcome.
-
-## Require both kinds of data
-
-Of 332 measurements, 184 had quantitative observations in the study files. **177** had a usable age profile and mortality linkage for at least one sex. The two requirements can be met in different sources. [See the studies and the decisions for each](cohorts.md).
-
-1. [Fetch and verify](../lwc/files.py) all inputs in the [source manifest](../evidence/files.json). Check byte counts and SHA-256 before parsing. Original files contain public-use individual records. Do not commit those files.
-2. Read the [fixed-width files and XPT tables](../lwc/source.py), [earlier tapes](../lwc/second.py), [Stata files and spreadsheets](../lwc/cohorts.py). Within each survey match on participant number or use outcomes on the same examination row. Assert unique keys and matching denominators, check age and sex across historical examination files and use the separate early-survey layout in [legacy.py](../lwc/legacy.py). Preserve the survey identifier in every key.
-3. [Derive measurements](../lwc/measure.py), remove missing-value codes and invalid attempts, and pair each observation with a positive survey weight. The [coverage file](../results/coverage.json) contains checks for each survey. [Wrist data](../lwc/sleep.py) use separate quality flags.
-4. [Split by participant](../lwc/splits.py) before fitting age profiles. Reserve the 2015–18 surveys in full. For earlier surveys use the first 64 bits of SHA-256 on `lwc:boundary1:<wave>-<ID>`. A remainder below 3 modulo 10 assigns the person to the internal holdout. Keep all records from one person together. A separate salt defines development folds.
-
-The main sources are [NHANES III](https://wwwn.cdc.gov/nchs/nhanes/nhanes3/default.aspx) and [continuous NHANES](https://www.cdc.gov/nchs/nhanes/index.html) through 2018. Use the [2019 public mortality release](https://www.cdc.gov/nchs/data/datalinkage/public-use-linked-mortality-files-data-dictionary.pdf), eligible records and follow-up in months from examination. [NCHS](https://www.cdc.gov/nchs/data/datalinkage/public-use-linked-mortality-file-description.pdf) protects confidentiality by substituting some follow-up times. Vital status is unchanged. The outcome here is death from any cause.
-
-The [first US follow-up](https://wwwn.cdc.gov/nchs/nhanes/nhefs/) uses the 1992 vital file and its own examination and ascertainment dates. [NHANES II](https://ftp.cdc.gov/pub/health_statistics/nchs/datasets/NH2MS/) supplies follow-up through 1992, starting at age 30. We also linked the two [CRELES cohorts](https://doi.org/10.7910/DVN/7AUOAO) to their register and used individual all-cause follow-up in [Nomura](https://doi.org/10.1371/journal.pone.0292287) and [Hidaka](https://doi.org/10.1371/journal.pone.0265637). All six contributed to the joint model. The 2021–23 US sample adds hormone measurements and [automated arm-cuff readings](https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2021/DataFiles/BPXO_L.htm) for the age curves. The two measurements use their respective survey weights. That wave has no linked mortality in this analysis. The [first Costa Rican cohort](https://pmc.ncbi.nlm.nih.gov/articles/PMC4912461/), the [retirement cohort](https://populationsciences.berkeley.edu/wp-content/uploads/2025/03/Methods_RC_w2.pdf#page=8) and [Nomura](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0292287) supply automated cuff measurements with follow-up. Their readings also contribute to the broader blood pressure variables. Comparing these results does not isolate the effect of the device. The [search ledger](../evidence/linkage.jsonl), [external age bands](../evidence/external.json) and [availability table](../results/availability.json) distinguish lack of support in this release from proof that a measurement is unavailable.
-
-## Inspect age profiles
-
-Fit [weighted median curves](../lwc/age.py) by sex using development observations. Normalize the weights for each test within sample and sex to mean one so national population totals do not overwhelm smaller studies. A natural cubic spline uses evenly spaced ages and approximately one interval per 12 years, with at least three intervals. Adjust for survey intercepts and predict at the observed weight mix. Selected positive skewed measurements use a logarithm. Transform the fitted median back to the original units.
-
-Trim endpoints with fewer than four observations at that age. Require at least 12 years of span, an early profile starting before 30 and data through at least 45, unless a separate young reference is recorded. These are pragmatic support checks. No common peak age is imposed.
-
-Inspect the [curves and five-year summaries](../results/profiles.json) for a sustained rise or fall after any development or plateau. For earlier cohorts compare the same waves with and without people not known to survive 15 years after the exam. This survivor comparison can itself induce selection. It cannot prove why a curve turns. An unresolved substantial reversal, a flat or floor-limited median or no consistent trend fails.
-
-The [visual ledger](../evidence/phases.jsonl) uses `+` for rising and `-` for falling. A range after a colon selects the reviewed extremum window. The default is the first ten observed years. An asterisk specifies a confirmed upper measurement age. Codes `r`, `n`, `f` and `x` mean reversal, inconsistent trend, flat and unavailable. [Phase resolution](../lwc/phases.py) finds the fitted extremum, records the containing five-year bracket and uses its start as the first eligible measurement age. An early boundary extremum may predate observation. These descriptive ages are uncertain and do not establish individual trajectories.
-
-## Sensitivity of the new profiles
-
-An unusual value can affect even a smoothed median near the ends of the age range. We checked the newly admitted finalists and two other fields with unusual readings. We removed observations below the 0.1st or above the 99.9th percentile separately by sex in development, using unweighted percentiles, then refitted the weighted medians. We report the largest absolute change over the ages covered by both fits.
-
-| Measurement | Sex | Removed / measured | Largest shift in fitted median |
-|---|---|---:|---:|
-| Bioimpedance phase angle | Men | 14 / 6,513 | 0.0114 degrees |
-| High-sensitivity cardiac troponin T (hs-cTnT) | Men | 4 / 3,786 | 0.148 ng/L |
-| Anion Gap | Men | 33 / 16,947 | 0.00125 mEq/L |
-| Two-hour plasma glucose (OGTT) | Men | 10 / 4,893 | 0.274 mg/dL |
-| Methylmalonic acid | Men | 11 / 7,314 | 0.169 nmol/L |
-| Apolipoprotein B to Apolipoprotein A1 ratio | Men | 6 / 2,446 | 0 ratio |
-| HOMA1-β beta-cell function estimate | Men | 16 / 7,521 | 0.478 % of reference beta-cell function |
-| Bioimpedance phase angle | Women | 14 / 6,761 | 0.0144 degrees |
-| High-sensitivity cardiac troponin T (hs-cTnT) | Women | 5 / 4,136 | 0.396 ng/L |
-| Anion Gap | Women | 38 / 18,529 | 0.0222 mEq/L |
-| Two-hour plasma glucose (OGTT) | Women | 12 / 5,202 | 0.108 mg/dL |
-| Methylmalonic acid | Women | 11 / 7,984 | 0.676 nmol/L |
-| Apolipoprotein B to Apolipoprotein A1 ratio | Women | 6 / 2,406 | 0.00374 ratio |
-| HOMA1-β beta-cell function estimate | Women | 18 / 8,382 | 0.155 % of reference beta-cell function |
-
-This is a check on the influence of extreme records. It cannot verify the accuracy of an individual measurement. [Calculation](../lwc/supplement.py) · [Results](../results/supplement.json)
-
-## Check direction separately
-
-Compare the observed direction with [prior judgments](../evidence/directions.jsonl) and [recorded updates](../evidence/direction_updates.jsonl). A higher-is-favorable measurement should fall after its peak, a lower-is-favorable one should rise after its trough. Uncertain and incompatible cases fail. The sexes never have to agree. The [decision table](../results/phases.json) records level, bracket and any end of eligibility at measurement. An end of record coverage never truncates follow-up.
+- [Step 3](age-dependency.md) excludes measurements that must take chronological age as an input. The research can still use age to form peer groups and calibrate a reference.
+- [Step 4](behavior.md) excludes behavior, exposure proxies and freely chosen levels of effort. A measured substance can qualify when it is itself harmful at relevant exposures and accumulates in the body. A distance maximized over a fixed duration measures capacity even if people manage their own pace. [Protocol decisions](behavior-review.md)
+- [Step 5](modifiability.md) asks if an ordinary adult can deliberately change the underlying trait more readily than lipoprotein(a). Slowing its decline, waiting and compensating with an aid are insufficient. For a composite we judge the result, even when an ingredient is fixed.
+- [Step 6](access.md) compares the full route to obtaining the number in most countries with routine bloodwork. A plausible route near the boundary can pass. If we could establish only technical feasibility, we excluded it. [Routes and uncertainties](routes.md)
+- [Step 7](recognition.md) requires an affirmative recommended use in adults in one of [97 specified documents](../evidence/documents.jsonl). A proxy must have a documented basis for assessing the recommended capacity or state in that setting. It can capture additional features. The [record](../evidence/recognition.jsonl) explains the setting and the connection. We fixed the source list before applying this rule. We knew many candidates and prior findings when choosing sources. The list was neither comprehensive nor selected blind. Research on a proxy can establish validity but cannot supply a missing recommendation.
+- [Step 8](reviews.md) requires a systematic review or meta-analysis dedicated to the specific measurement. A pooled analysis devoted to it within a broader review qualifies. A review may cover several methods if it evaluates our variant. An outcome reported incidentally is insufficient. [Citations and exclusions](../evidence/reviews.jsonl)
+- [Step 9](surveys.md) requires an actual reading with examination age, sex, vital status and follow-up time for the same person. We checked linkage separately by sex across the [enrolled data](cohorts.md). We imposed no minimum age span, number of deaths or reference at young ages. We found linked readings for 170 of 259 measurements in at least one sex. Some have no informative development pairs. [Search record](data-search.md)
 
 ## Compare mortality within peer groups
 
-Compare two participants from the **same sex, survey wave and completed year of baseline age**. The pair is informative if one dies before the other dies or is last known alive. If both follow-up times are equal or the shorter follow-up ends with censoring, skip that pair. Keep the full observed follow-up even if the person later passes a reversal age.
+Use only the development partition for individual survival tests. We held out NHANES 2015–18 and reserved about 30% of the remaining participants using a fixed split by person. We tested each measurement only where observed. We included all eligible adult ages, whether or not the measurement changed consistently with age.
 
-[See all 112 individual tests and the disposition of all 332 candidates](eligibility.md)
-
-## What is estimated
-
-For participant $i$ let $T_i$ be months from examination, $D_i$ indicate death and $r_i$ be the risk-oriented measurement. For a marker that usually declines with age, use its negative. For a marker that usually rises, use its original value. The [phase ledger](../results/phases.json) fixes the direction and baseline age window.
+For participant $i$ let $T_i$ be follow-up, $D_i$ indicate death and $r_i$ be the risk ranking. A comparable pair belongs to the same sex, examination wave of the same study and completed year of age at measurement. Both must be under observation when the first person dies. A shorter observation ending in censoring or a tie in follow-up gives no order. We used all observed follow-up. In studies that stopped at discharge, a living discharge ends observation. Let $E_i$ denote time from measurement to entry into observation, zero for immediate entry. We require both people to have entered before the death. For immediate entry we allow an event in the first recorded time unit, including a recorded zero.
 
 ```math
 \begin{aligned}
-\mathcal{P}&=\{(i,j):D_i=1,\ T_i<T_j,\ \text{matched at entry}\}\\
+R_k(t)&=\mathbf{1}\{E_k=0 \ \text{or}\ E_k<t\}\\
+\mathcal{P}&=\{(i,j)\ \text{matched}:D_i=1,\ T_i<T_j,\ R_i(T_i)R_j(T_i)=1\}\\
 C&=\frac{\sum_{\mathcal{P}}w_iw_j\bigl[1(r_i>r_j)+\tfrac12 1(r_i=r_j)\bigr]}
          {\sum_{\mathcal{P}}w_iw_j}.
 \end{aligned}
@@ -150,22 +68,85 @@ The one-measurement screen uses the applicable examination, fasting, phase or sp
 
 ## Uncertainty and decisions
 
-Each pair's weighted credit minus the weighted mean credit, divided by total pair weight, contributes to **both** people. Sum these influences by primary sampling unit within survey and stratum. Center unit totals within strata, multiplying squared deviations by $m/(m-1)$ for $m$ units. Include frame units with zero contributions where available. For a single unit use its squared total about zero. Degrees of freedom are limited by both the design and the number of units contributing earlier deaths. This is a first-order, design-aware approximation. The effective number of independent observations is much smaller than the number of pairs.
+For each pair, subtract C from its credit and multiply the difference by the pair’s share of the total weight. Add that quantity to the influence of **both** people. Sum these influences by primary sampling unit within survey and stratum. Center unit totals within strata, multiplying squared deviations by $m/(m-1)$ for $m$ units. Include frame units with zero contributions where available. For a single unit use its squared total about zero. Degrees of freedom are limited by both the design and the number of units contributing earlier deaths. This is a first-order, design-aware approximation. The effective number of independent observations is much smaller than the number of pairs.
 
-Calculate pointwise 95% intervals and two-sided tests against 0.50 on the logit scale using a Student reference. Use [Benjamini–Hochberg](https://doi.org/10.1111/j.2517-6161.1995.tb02031.x) separately for 52 tests in men and 60 in women. A test with no usable standard error receives $p=1$ for adjustment. A marker passes when adjusted $p\leq 0.05$ **and** $C>0.50$ in its specified direction. There is no 0.60 threshold and no post hoc sign flip. Correlated hypotheses, previous exploration and subjective screening limit formal error-control claims.
+## Allowing for direction and shape
 
-The [results](../results/screening.json) include 41 passes in men and 52 in women, with 39 in common. [Analysis code](../lwc/screen.py) · [Pair calculation](../lwc/rank.py)
+A measurement can be informative even if a very low and a very high reading carry similar risks. We let the score $f$ increase, decrease, flatten out or turn once. The two sides of a turn need not be symmetric. We use the [shape-constrained spline principle](https://pubmed.ncbi.nlm.nih.gov/24975523/) with a loss for survival pairs.
 
-## Could this screen miss a curved association?
+**Fit.** On each training sample, rescale to the interval between the weighted 0.5th and 99.5th percentiles. If those coincide, use the observed range. Use a cubic B-spline with up to seven unique interior knots at evenly spaced probabilities between those endpoints. Hold the function constant outside the interval. Fix the leftmost coefficient at zero since only differences matter.
 
-Yes. In a separate [post-lock check](../lwc/supplement.py) we fitted one curve at a time on the development participants for **all 112** sex-specific tests. The same age windows, input weights and survey designs apply. We fixed the isolated-curve penalty at 0.01 and curvature multiplier at 1. We scored each curve and the directional rank in the internal holdout using the same measured participants. We adjusted tests of curved concordance and paired improvement as separate families within sex.
+Write $b$ for the coefficients of the derivative in the quadratic spline basis and $\Delta b$ for their first differences. With $a_{ij}$ equal to pair weights normalized to sum to one, minimize
 
-Of the [19 exclusions across both sexes](../results/supplement.json), 3 had above-chance curved rankings in the internal test after adjustment. The second comparison asks whether learning a curve improved on the prespecified ranking.
+```math
+\sum_{(i,j)\in\mathcal P}a_{ij}\left[1-f(x_i)+f(x_j)\right]^2
++\lambda\lVert\Delta b\rVert^2+10^{-9}\lVert b\rVert^2.
+```
 
-| Sex | Excluded measurement | Original C | Curve C | Adjusted p vs chance | Adjusted p vs original |
-|---|---|---:|---:|---:|---:|
-| Men | Prostate-specific antigen | 0.471 | 0.567 | 0.04005 | 0.96147 |
-| Men | Triglyceride–glucose index (TyG) | 0.550 | 0.590 | 0.03393 | 0.96147 |
-| Women | Combined handgrip strength | 0.639 | 0.609 | 0.02937 | 0.82075 |
+For each smoothing setting, allow at most one sign change in $b$ after dropping zeros. Nonnegative B-spline basis functions and their variation-diminishing property then allow at most one turn in $f$. If the unconstrained minimum obeys the signs, keep it. Otherwise solve nonnegative least squares for every permitted sign pattern and keep the minimum. Locate any turn from the derivative, using the midpoint for a flat turning region. A flat tail beyond the fitted interval reflects our decision to stop extrapolating.
 
-The largest difference was for blood mercury in men. Simply reversing the expected direction gave almost the same result as fitting a curve. None of the improvements cleared the correction for multiple tests. We kept the original screening decisions.
+**Test on other participants.** Each of five participant folds takes a turn as the test set. On the other four folds, choose $\lambda$ from 0.00001, 0.0003, 0.01, 0.3 and 10 by leaving one of those four out at a time. Minimize weighted squared pair error, then refit on four. Recompute knots and weight normalization in each fit. Test only pairs whose two members belong to the same left-out fold. Omit folds that cannot train, tune or test. Pool the resulting comparisons with the measurement’s development weights. A 95% interval for C uses the logit scale and a Student reference. It conditions on the fitted predictions and ignores some variation from fitting on overlapping samples. **We don’t use this interval to decide significance.**
+
+**Allow for learning the shape.** A score can look good by chance when we can choose which values count as unfavorable. For inference we refit using all development observations, choosing smoothness by five-fold cross-validation. We test whether the mean score difference between the earlier death and the surviving peer is positive. This tests a weighted *margin*. C counts wins and ties regardless of margin. We require evidence from both.
+
+Let $h$ be the pair-weighted mean difference in cubic basis values and $V$ its design covariance, using the two-person influence calculation above. For coefficients $c$, the difference is $c^\top h$ and its estimated variance is $c^\top Vc$. Simultaneously over the estimable space, the squared standardized difference cannot exceed $h^\top V^+h$ by Cauchy–Schwarz. This includes both directions, every allowed turn and every smoothing choice on these knots. We use the [adjusted Wald reference](https://www.stata.com/support/errata/i/stata11/svy_tab2.pdf#page=11) for the **whole space** to judge the selected difference.
+
+```math
+F_\text{selected}=\frac{\nu-d+1}{\nu d}
+\frac{\max(0,c^\top h)^2}{c^\top Vc},\qquad
+p=\Pr\!\left(F_{d,\nu-d+1}\ge F_\text{selected}\right).
+```
+
+Here $d$ is the rank of pairwise basis differences and $\nu$ is the survey degrees of freedom, capped at one less than the number of sampling units with earlier deaths. We require positive denominator degrees of freedom, positive variance and an estimated covariance spanning the same rank. This is a large-sample approximation conditional on the measured design and knot locations. It can sacrifice power by allowing more directions than the fitted model can use. Sparse data, informative loss to follow-up or a few influential sampling units can still distort inference.
+
+**Count hypotheses.** At fixed sex relative fat mass is 64 (men) or 76 (women) minus 20 divided by the waist-to-height ratio. Body fat percentage and abdominal proportions have different meanings. Here the tape formula gives us the very same individuals, values up to a change of scale and weights. We checked that identity, fit once on the ratio and expressed the same spline on both axes. The medical assessment still concerns each target. In contrast, the Friedewald estimate of VLDL cholesterol omits fasting triglycerides of 400 mg/dL and above. It has a different target and population. We corrected for both tests and kept the measured triglyceride concentration in preference to its proxy if both reached panel selection.
+
+**Test the collection.** Apply [Benjamini–Hochberg](https://doi.org/10.1111/j.2517-6161.1995.tb02031.x) separately to all 169 tests in men and 167 in women. An unestimable test receives P = 1 in the adjustment and is displayed as unavailable. Step 10 requires adjusted P at most 0.05 and C above 0.50 on the left-out pairs. 34 sex-specific tests lacked an estimable P. Dependence among tests and prior use of the data limit formal error-control claims.
+
+The [individual results](eligibility.md) show 79 predictive measurements in men and 76 in women, with 61 in common. See the [fitted curves](../results/mortality.json), [pair calculation](../lwc/rank.py) and [implementation](../lwc/turn.py).
+
+## A check with known answers
+
+We ran the whole single-measurement procedure on artificial samples where we knew the relation between the measurement and mortality. Each sample had 3,200 people in 160 sampling units across two waves. Age, sampling unit and survey wave influenced the readings. Age and a separate sampling-unit effect influenced survival. In the first two scenarios the measurement added no mortality signal. In the others we added a strong effect with the stated shape and independent censoring. Each row tests one measurement at a time, before correction across biomarkers.
+
+| Simulated effect | Detected / simulated | Fraction (95% interval) | Mean C |
+|---|---:|---:|---:|
+| None · continuous | 0 / 300 | 0.0% (0.0%–1.2%) | 0.498 |
+| None · binary | 12 / 300 | 4.0% (2.1%–6.9%) | 0.501 |
+| Rising | 40 / 40 | 100.0% (91.2%–100.0%) | 0.673 |
+| U shape | 40 / 40 | 100.0% (91.2%–100.0%) | 0.717 |
+| Peak | 40 / 40 | 100.0% (91.2%–100.0%) | 0.636 |
+| J shape | 40 / 40 | 100.0% (91.2%–100.0%) | 0.763 |
+| Decline to a plateau | 40 / 40 | 100.0% (91.2%–100.0%) | 0.647 |
+
+Detection requires C above chance and a shape-adjusted P at most 0.05. The intervals describe simulation uncertainty in that fraction. A detection can occur even if the fit misplaces the bend. These are checks on specific artificial populations. They cannot establish an error rate for real biomarkers. [Design and all outcomes](../results/turn-checks.json) · [Simulation](../lwc/turn_checks.py)
+
+### Which shapes did we recover?
+
+The columns describe the fitted curve in every simulation, including the ones that failed the test. Rising and falling curves can include flat stretches. A dip means the curve turned upward, regardless of how small the upturn was.
+
+| Actual effect | Rising | Falling | Dip | Peak | Flat |
+|---|---:|---:|---:|---:|---:|
+| None · continuous | 109 | 94 | 44 | 53 | 0 |
+| None · binary | 144 | 156 | 0 | 0 | 0 |
+| Rising | 34 | 0 | 4 | 2 | 0 |
+| U shape | 0 | 0 | 40 | 0 | 0 |
+| Peak | 0 | 0 | 0 | 40 | 0 |
+| J shape | 0 | 0 | 40 | 0 | 0 |
+| Decline to a plateau | 0 | 16 | 24 | 0 | 0 |
+
+In the last row, mortality risk fell and then stayed constant. We detected the association each time, but the curve turned up in 24 of 40 simulations. The fit alone can suggest a turning point even when there is none. We checked each side separately in the real data.
+
+## Medical interpretation
+
+Step 11 compares the full development curve with a [separately documented medical expectation](../evidence/medicine.jsonl). Unclear expectations fail. For a curve without a turn we require the expected adverse direction. If only a healthy range is defensible, a one-sided penalty must be flat through the median on the opposite side.
+
+For a turn, the fitted curve identifies the direction we check on each side. We use the original values to assess how much evidence supports it. Choose the largest lower and upper subsets bounded by one of the seven interior quantiles and contained on their respective sides. Compare the **raw** values within each subset in the direction suggested by the curve. Use two-sided logit intervals with a Bonferroni correction for all 14 possible subsets. A side has support only if its lower limit exceeds 0.50. Sparse or missing comparisons leave the side unresolved.
+
+- If both sides are clear, keep a trough only when both extremes could be adverse. A peak that favors both extremes fails.
+- If one side is clear, its direction must stand on its own medically, extend to at least the median on the fitted curve and agree with the difference between the two ends. We flag the other side as uncertain. The [check on uncertain tails](sensitivity.md#uncertain-tails) shows what happens if we drop all such cases.
+- If neither is clear, exclude the measurement. We never retry a different shape to rescue it.
+
+This checks the interpretation of a single measurement. [Joint fitting](analysis-plan.md) can change its contribution in the presence of other tests. Neither analysis identifies a treatment effect or a safe clinical target. The team knew results from these populations, so this investigation remains exploratory.
+
+[Decisions and medical sources](eligibility.md#medical-evidence) · [Model development](analysis-plan.md) · [Reproduce the results](reproduce.md)
