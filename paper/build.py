@@ -63,10 +63,11 @@ def pages(info, study):
         "README.md": text.readme(info, study),
         "docs/full-results.md": text.performance(study),
         "docs/measurements.md": measurements(study),
-        "docs/clocks.md": clocks.comparison_notes(),
+        "docs/clocks.md": clocks.comparison_notes(study),
         **guide.guide(info, study),
         "docs/curves.md": comparison_guide(study),
         "docs/eligibility.md": ledger.appendix(study),
+        "docs/data-search.md": ledger.search(study, info),
         "docs/criteria.md": ledger.criteria(study),
         "docs/access-changes.md": ledger.access_changes(study),
     }
@@ -105,7 +106,7 @@ def verify_pdf(path, info, generated=()):
     auth = ", ".join(info["authors"])
     if reader.metadata.author != auth or info["version"] not in reader.metadata.title:
         raise ValueError("Inconsistent PDF metadata")
-    if len(reader.pages) != len(manuscript.PAGES) + len(manuscript.credits(info)) or len(
+    if len(reader.pages) != len(manuscript.pages()) + len(manuscript.credits(info)) or len(
         reader.outline
     ) != len(reader.pages):
         raise ValueError("Page count or outline changed")
@@ -187,8 +188,11 @@ def main():
     args = parser.parse_args()
     lock.verify()
     lock.verify_reference()
+    from lwc.editions import validate
+
     info = identify(args.release, args.preview)
     study = Study()
+    validate(study.editions)
     files = pages(info, study)
     out = OUT / "preview" if args.preview else OUT
     if not args.preview and not args.release:

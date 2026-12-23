@@ -15,11 +15,11 @@ from .audit import Model
 from .curvature import BASELINE
 from .files import RESULTS, ROOT, read_json, write_json
 from .lock import reference_hashes, verify, verify_reference
-from .measure import measure
+from .measure import measure, survey_height
 from .rank import compare, pairs
 from .reference_checks import check_recovery
 from .reference_ci import RESAMPLES, sampling_intervals
-from .reference_draws import DRAWS, MASS, SEED, THIGH, SurveySampler
+from .reference_draws import DRAWS, HEIGHT, MASS, SEED, THIGH, SurveySampler
 from .reference_map import ANCHOR_START, FIT_START, Reference, annual_weights, scores_at, trend
 from .score import score
 from .source import WAVES, linked_wave
@@ -66,11 +66,14 @@ READINGS = np.array(
 
 def extra_ages(keys):
     """Read boundary ages directly. Never write them into the development cache."""
-    blocks = []
+    blocks, heights = [], []
     for wave in WAVES:
         # Exclude the privacy bins entirely. Later waves code everyone 80+ as 80.
         last = 89 if wave == "III" else 84 if wave in "ABCD" else 79
         raw = linked_wave(wave, FLOOR, last)
+        h = survey_height(raw)
+        h.index = wave + "-" + raw.index.astype(int).astype(str)
+        heights.append(h)
         outside = raw.age.lt(20) | (raw.age.ge(79) & (last >= PROJECT_FROM))
         edge = raw[exact_older_ages(raw, outside, last)]
         frame, x, _, _ = measure(edge, keys, ages=(FLOOR, last))
@@ -81,7 +84,7 @@ def extra_ages(keys):
     x = pd.concat([t[1] for t in blocks]).reindex(columns=keys)
     if not f.index.equals(x.index) or f.index.has_duplicates:
         raise ValueError("Nonunique or misaligned boundary participants")
-    return f, x
+    return f, x, pd.concat(heights, verify_integrity=True)
 
 
 def exact_older_ages(raw, eligible, last):
@@ -264,6 +267,7 @@ def describe(f, people, seed, sampler, x):
 
     print("Checking the scale with hidden observations", flush=True)
     report = dict(
+        forced_index_tails={str(k): v for k, v in sampler.forced.items()},
         n=len(measured),
         worked_examples=worked,
         synthetic=synthetic,
@@ -381,9 +385,15 @@ def build():
     training_values = observations.loc[partition(linked).eq("development"), keys]
     baseline = linked.wave.isin(WAVES)
     main, values = linked.loc[baseline], observations.loc[baseline]
-    extra, edge_values = extra_ages(keys)
+    extra, edge_values, height = extra_ages(keys)
     people = pd.concat([main, extra], verify_integrity=True)
     x = pd.concat([values[keys], edge_values], verify_integrity=True)
+    # Keep recorded height when mass and/or waist are absent. Only the
+    # reference sampler uses this column, and only to enforce identities.
+    x[HEIGHT] = height.loc[x.index]
+    if 31 in x:
+        rows = x[31].notna()
+        np.testing.assert_allclose(x.loc[rows, 20] / x.loc[rows, HEIGHT], x.loc[rows, 31])
     reports = {
         "comparator": BASELINE,
         "draws_per_person": DRAWS,

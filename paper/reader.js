@@ -55,11 +55,11 @@ function renderView() {
     document.body.className = "";
     const section = sections.findIndex((g) => Object.hasOwn(g, page));
     // Old release links used the workbook order. Preserve the subject of each bookmark.
-    const historic = [0, 1, 6, 2, 3, 5, 7, 4, 8, 9, 10, 11];
-    const stepRoute = /^step-([2-9]|1[0-2])$/.exec(page);
+    const historic = [0, 1, 6, 2, 3, 5, 7, 4, 8, 9, 10, 9];
+    const stepRoute = /^step-([1-9]|1[0-2])$/.exec(page);
     const oldRoute = /^r([1-9]|1[01])$/.exec(page);
     if (page === "inventory" || stepRoute || oldRoute) {
-        const i = oldRoute ? historic[+oldRoute[1]] : stepRoute ? +stepRoute[1] - 1 : 0;
+        const i = oldRoute ? historic[+oldRoute[1]] : stepRoute ? (+stepRoute[1]===12 ? 9 : +stepRoute[1] - 1) : 0;
         ix = chapterOf(i);
         if (i >= 8 && people.includes(side)) document.body.className = s;
         browserPage(i, next, params);
@@ -68,7 +68,7 @@ function renderView() {
         markup = showEntry(Number(next));
     } else if (page === "test" && /^\d+$/.test(next)) {
         const member = book.grouped.rows[book.grouped.lookup[next]];
-        const n = measures[next]?.exit ?? (member ? member.stop - 1 : 11);
+        const n = measures[next]?.exit ?? (member ? member.stop - 1 : book.retired[next] ? 1 : roundNames.length-1);
         ix = chapterOf(n);
         markup = showMetric(Number(next), people.includes(detail) ? detail : null);
         if (people.includes(detail)) s = detail;
@@ -107,6 +107,18 @@ function renderView() {
             node.onchange = () => {
                 location.hash = page + "/" + s + "/" + node.value;
             };
+    }
+    const reading = $("sharedReading");
+    if (reading) {
+        reading.onchange = () => {
+            $("jointCalculation").innerHTML = combinedTable(book.models[s].example, reading.value);
+        };
+        const requestedReading = params.get("input");
+        if (sharedReadings(book.models[s].example).includes(requestedReading)) {
+            reading.value = requestedReading;
+            reading.onchange();
+            spot = "sharedReading";
+        }
     }
     const gap = $("pairgap");
     if (gap) {

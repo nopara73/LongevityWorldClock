@@ -3,7 +3,7 @@
 import math
 from statistics import median
 
-from lwc.files import RESULTS, ROOT, lines, read_json
+from lwc.files import RESULTS, ROOT, lines, read_json, sha256
 from lwc.names import LABELS as LABELS
 from lwc.score import contribution, evaluate, formula
 from lwc.years import scale_for
@@ -97,7 +97,7 @@ def training_mix(participation, previous):
         for key, row in train.items():
             label = row["country"]
             if label == "United States":
-                label = "US · previous samples" if key in previous else "US · added samples"
+                label = "NHANES III & 1999–2014" if key in previous else "Other US studies"
             count = groups.setdefault(label, {s: dict(n=0, share=0.0) for s in SIDES})[side]
             count["n"] += row["n"]
             count["share"] += row["share"]
@@ -110,6 +110,8 @@ class Study:
     def __init__(self):
         self.sides = SIDES
         self.screen = dataset("screen")
+        if self.screen.get("sensitivity"):
+            raise ValueError("A sensitivity fit cannot be the release")
         self.catalogue_additions = sum(
             r.get("origin") in ("Catalogue comparison", "Family review") and "family" not in r
             for r in lines("inventory")
@@ -134,33 +136,90 @@ class Study:
         self.cohorts = notes["sources"]
         self.participation = dataset("participation")
         self.training_mix = training_mix(self.participation, notes["previous_fit"])
-        self.survey_count = len(
-            set().union(*(self.participation[v]["sources"]["development"] for v in SIDES))
+        # A study can contribute several matching strata. Only independent survey
+        # cycles get their own count. Determine actual roles from participation.
+        contributing = {
+            wave
+            for side in SIDES
+            for wave, group in self.participation[side]["sources"]["development"].items()
+            if group["n"]
+        }
+        fit_sources = [row for row in self.cohorts if contributing.intersection(row["waves"])]
+        for row in self.cohorts:
+            if not contributing.intersection(row["waves"]) and any(
+                w in self.participation[side]["sources"]["development"]
+                for w in row["waves"]
+                for side in SIDES
+            ):
+                row["role"] = "Individual screening only"
+        self.fitting_waves = len(contributing)
+        self.fitting_studies = len(fit_sources)
+        self.survey_count = sum(
+            len(contributing.intersection(row["waves"]))
+            if row["title"] == "Continuous NHANES"
+            else 1
+            for row in fit_sources
         )
+        self.country_count = len({row["country"] for row in fit_sources})
         self.linked = sum(t["linked"] for t in self.coverage["waves"])
         self.deaths = sum(t["deaths"] for t in self.coverage["waves"])
         self.screening = dataset("screening")
-        self.phases = dataset("phases")
+        from lwc.age import counts
+
+        self.availability = dataset("availability")
+        self.mortality = dataset("mortality")
+        self.sex_counts = {
+            "r8": counts(
+                [q for row in self.availability for q in row["by_sex"]], lambda r: r["available"]
+            ),
+            "r9": self.mortality["summary"],
+            "r10": self.screening["summary"],
+        }
+        self.medical = {x["metric"]: x for x in lines("medicine")}
+        self.methods = dataset("methods")
+        self.editions = read_json(ROOT / "provenance" / "edition-comparison.json")
+        self.decision_history = read_json(ROOT / "provenance" / "decision-history.json")
+        self.ecg = dataset("ecg")
+        self.robustness = dataset("robustness")
+        self.turn_checks = dataset("turn-checks")
         self.supplement = dataset("supplement")
         self.tuning = dataset("tuning")
         self.reference = dataset("reference")
+        self.limits = dataset("interpretation")
+        if self.limits["years_lock"] != sha256(RESULTS / "years-lock.json"):
+            raise ValueError("Subgroup checks do not match the released equations and years")
         self.comparison = read_json(ROOT / "provenance" / "access-comparison.json")
         self.changes = read_json(ROOT / "provenance" / "screening-revision.json")
         self.behavior = self.changes["study"]
         self.revision = read_json(ROOT / "provenance" / "revision-comparison.json")
-        self.exposures = self.changes["behavior"]["dose"]
+        # Recompute from this edition, including newly named metabolites. Keep
+        # the historical list intact for comparisons using its old identities.
+        from lwc.catalogue import assessment
+
+        decisions = assessment()[3][3]
+        self.burdens = sorted(
+            k
+            for k, v in decisions.items()
+            if v["allow"] and v.get("code", "").startswith("burden_")
+        )
+        self.exposures = sorted(
+            k
+            for k, v in decisions.items()
+            if not v["allow"]
+            and (
+                v.get("code", "").endswith("_x")
+                or v.get("code") in {"salt_collect", "salt_spot", "salt_wake"}
+            )
+        )
         if (
             self.revision["prior"] != self.behavior["edition"]
             or self.revision["prior_lock"] != self.behavior["lock"]
         ):
             raise ValueError("The screening and score comparisons refer to different releases")
-        self.phase = {(i["sex"], i["metric"]): i for i in self.phases["rows"]}
-        self.survivors = [
-            *self.screen["rounds"],
-            *(self.phases["summary"][f"r{i}"]["either"] for i in range(8, 11)),
-            self.screening["summary"]["either"],
-        ]
-        self.new_reviews = sorted(set(self.screen["ids"]) - set(self.behavior["reviewed"]))
+        self.survivors = [*self.screen["rounds"], *(r["either"] for r in self.sex_counts.values())]
+        self.new_reviews = sorted(
+            set(self.screen["ids"]) - set(self.editions["baseline"]["reviewed"])
+        )
         self.single = {(i["sex"], i["metric"]): i for i in self.screening["tests"]}
         self.names = {i["metric"]: i["name"] for i in dataset("availability")}
         self.data = {}

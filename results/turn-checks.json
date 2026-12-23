@@ -1,0 +1,119 @@
+{
+  "n": 3200,
+  "units": 160,
+  "seed": 438031,
+  "cases": {
+    "null": {
+      "simulations": 300,
+      "answered": 300,
+      "detected": 0,
+      "low": 0.0,
+      "high": 0.01222097469429355,
+      "p_under_05": 0,
+      "mean_c": 0.49846468114955766,
+      "shapes": {
+        "tails": 44,
+        "middle": 53,
+        "high": 109,
+        "low": 94,
+        "flat": 0
+      }
+    },
+    "binary_null": {
+      "simulations": 300,
+      "answered": 300,
+      "detected": 12,
+      "low": 0.02083657630641371,
+      "high": 0.06882898818949616,
+      "p_under_05": 12,
+      "mean_c": 0.5012257172445178,
+      "shapes": {
+        "tails": 0,
+        "middle": 0,
+        "high": 144,
+        "low": 156,
+        "flat": 0
+      }
+    },
+    "increasing": {
+      "simulations": 40,
+      "answered": 40,
+      "detected": 40,
+      "low": 0.9119026971211976,
+      "high": 1.0,
+      "p_under_05": 40,
+      "mean_c": 0.6730849294699318,
+      "shapes": {
+        "tails": 4,
+        "middle": 2,
+        "high": 34,
+        "low": 0,
+        "flat": 0
+      }
+    },
+    "trough": {
+      "simulations": 40,
+      "answered": 40,
+      "detected": 40,
+      "low": 0.9119026971211976,
+      "high": 1.0,
+      "p_under_05": 40,
+      "mean_c": 0.717202876972763,
+      "shapes": {
+        "tails": 40,
+        "middle": 0,
+        "high": 0,
+        "low": 0,
+        "flat": 0
+      }
+    },
+    "peak": {
+      "simulations": 40,
+      "answered": 40,
+      "detected": 40,
+      "low": 0.9119026971211976,
+      "high": 1.0,
+      "p_under_05": 40,
+      "mean_c": 0.6357602197340775,
+      "shapes": {
+        "tails": 0,
+        "middle": 40,
+        "high": 0,
+        "low": 0,
+        "flat": 0
+      }
+    },
+    "j": {
+      "simulations": 40,
+      "answered": 40,
+      "detected": 40,
+      "low": 0.9119026971211976,
+      "high": 1.0,
+      "p_under_05": 40,
+      "mean_c": 0.7632184459138869,
+      "shapes": {
+        "tails": 40,
+        "middle": 0,
+        "high": 0,
+        "low": 0,
+        "flat": 0
+      }
+    },
+    "plateau": {
+      "simulations": 40,
+      "answered": 40,
+      "detected": 40,
+      "low": 0.9119026971211976,
+      "high": 1.0,
+      "p_under_05": 40,
+      "mean_c": 0.6470492358315161,
+      "shapes": {
+        "tails": 24,
+        "middle": 0,
+        "high": 0,
+        "low": 16,
+        "flat": 0
+      }
+    }
+  }
+}

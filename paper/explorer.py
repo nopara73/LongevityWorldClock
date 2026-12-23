@@ -12,6 +12,20 @@ from .study import LABELS, SIDES
 
 DIR = Path(__file__).resolve().parent
 OPERATIONS = {
+    27: "bmi",
+    7482: "gnri",
+    32: "ratio",
+    103: "ratio10",
+    104: "ratio10",
+    105: "ratio100",
+    129: "ratio100",
+    1226: "ratio",
+    1276: "acr",
+    6629: "ratio",
+    6641: "ratio",
+    7074: "sum",
+    7235: "corrected_ca",
+    7414: "difference",
     31: "ratio",
     83: "ratio",
     570: "troponin",
@@ -27,34 +41,48 @@ OPERATIONS = {
     7084: "tyg_waist",
 }
 GROUPS = {
-    "Examination": "height mass waist sbp thigh arm triceps",
-    "Spirometry": "fev1 fvc pef fef",
-    "Blood": "fpg tg glucose a1c rdw albumin cystatin crp esr tnt apob apoa1",
+    "Body measurements": "height mass waist thigh arm calf",
+    "Heart and circulation": "sbp dbp pulse",
+    "Strength and mobility": "grip",
+    "Spirometry": "fev1 fvc pef",
+    "Blood count": "hb hct rbc rdw wbc lymphocytes",
+    "Blood chemistry": "glucose hdl creatinine urate albumin alp ggt calcium chloride iron",
+    "Other blood tests": "crp esr",
     "Spot urine": "urine_albumin urine_creatinine",
 }
 
 
 # Render help from the actual inputs, never from assumptions about a sex-specific panel.
 TIPS = {
-    "sbp": "Use the average of two or more seated systolic readings from one visit.",
-    "fev1": "Best one-second volume before bronchodilator. Enter the volume, not a percentage of the predicted value.",
+    "dbp": "Use the lower number, averaged over the same readings as systolic pressure.",
+    "pulse": "While seated at rest, count beats at the wrist for 30 seconds and double the count. Use the pulse count here. The ECG and automated cuff readings can differ.",
+    "grip": "Use the strongest valid effort from either hand on a handgrip dynamometer. Test both hands and record the maximum in kg of force.",
+    "fvc": "Use the largest valid volume from your baseline spirometry, before a bronchodilator. Use the same test session as FEV₁.",
+    "hb": "Use the hemoglobin concentration from your complete blood count.",
+    "hct": "Hematocrit is the fraction of blood made up of red cells. For 0.42 L/L, enter 42% or switch to L/L.",
+    "rbc": "Use the red blood cell count from the same blood draw as your hematocrit.",
+    "wbc": "Use your total white blood cell count.",
+    "lymphocytes": "Use the absolute lymphocyte count from the same blood count. A percentage has different units.",
+    "iron": "Use serum iron. Ferritin and transferrin saturation are different tests.",
+    "chloride": "Use serum chloride. The number is the same in mEq/L and mmol/L.",
+    "creatinine": "Use serum creatinine. The urine measurement has its own field.",
+    "urate": "Look for uric acid or urate on your blood report.",
+    "hdl": "Use HDL cholesterol. LDL and total cholesterol have their own values.",
+    "ggt": "Look for GGT or gamma-GT. Use the enzyme activity in units per litre.",
+    "alp": "Use total ALP activity in serum.",
+    "calcium": "Use unadjusted total calcium from the same blood sample as albumin. The calculator adjusts for albumin.",
+    "sbp": "Average the upper number across two or three seated readings from one visit.",
+    "fev1": "Best one-second volume before bronchodilator. Use the actual volume in litres or millilitres.",
     "crp": "Choose the unit on your CRP report. The calculator converts mg/dL to mg/L.",
-    "esr": "Use the one-hour sedimentation rate in mm/h. The clock uses historical measurements. Modern assays may differ.",
+    "esr": "Use the one-hour sedimentation rate in mm/h. Enter 0 only for a measured zero. Modern assays may differ from the study method.",
     "glucose": "Serum glucose from a chemistry panel. Fasting is optional.",
     "waist": "Measure level with the top of the right hip bone after a normal breath out.",
     "thigh": "Measure the right thigh halfway from the groin crease to just above the kneecap, with most weight on the left leg.",
-    "pef": "Best flow before bronchodilator. Check whether your report uses L/min or L/s.",
-    "fef": "FEF₂₅–₇₅ is the average flow over the middle half of the exhalation.",
-    "fpg": "Use fasting plasma glucose from the same draw as triglycerides.",
-    "tg": "Use fasting triglycerides from the same draw as glucose.",
+    "pef": "Best baseline peak flow before bronchodilator. If FEV₁ is required, use the same session. Check whether your report uses L/min or L/s.",
+    "calf": "Sit with your feet on the floor. Move the tape up and down the right calf to find the largest circumference. Keep it perpendicular to the lower leg.",
     "arm": "Measure around the middle of the relaxed right upper arm, halfway between shoulder and elbow.",
-    "triceps": "Use skinfold calipers on a vertical fold at the back of the same arm, level with the tape measurement. Enter millimetres.",
-    "a1c": "Use HbA1c in percent.",
-    "height": "Stand straight without shoes.",
+    "height": "Measure standing height without shoes against a vertical surface. Use the measured height, even for calculations that also use weight.",
     "mass": "Weigh yourself in light clothing on a firm surface.",
-    "tnt": "Use high-sensitivity cardiac troponin T in ng/L. Readings below 6 share the same value.",
-    "apob": "Use apolipoprotein B in mg/dL.",
-    "apoa1": "Use apolipoprotein A-I in mg/dL.",
     "rdw": "Use RDW-CV in percent. RDW-SD in fL measures something different.",
     "albumin": "Enter the concentration from your blood chemistry panel.",
     "urine_albumin": "Enter the concentration. A ratio in mg/g won’t work here.",
@@ -80,6 +108,7 @@ def payload(study):
                     "unit": unit,
                     "fields": ingredients(k),
                     "op": OPERATIONS[k] if k in OPERATIONS or k not in DIRECT else "identity",
+                    **({"divisor": 4 if f["sex"] == 1 else 2.5} if k == 7482 else {}),
                     **({"offset": 65 if side == "men" else 58} if k == 7079 else {}),
                     "tail_counts": {edge: checks[edge]["pairs"] for edge in ("low", "high")},
                     "contributors": {
@@ -106,6 +135,8 @@ def payload(study):
                 "No participant in the internal test had all the inputs measured together. "
                 "The accuracy of the full equation is unknown."
             )
+        if side == "women":
+            note += " Do not use this estimate during pregnancy."
         result[side] = dict(
             fields={k: FIELDS[k][:2] for k in f["fields"]},
             limits={k: input_limits(k) for k in f["fields"]},
@@ -123,12 +154,16 @@ def supplies(models):
     """Show equipment shared by the two panels separately from any extras."""
     by_kit = {
         "spirometer": ("Spirometry", GROUPS["Spirometry"]),
-        "blood": ("Blood tests", GROUPS["Blood"]),
+        "blood": (
+            "Blood tests",
+            " ".join(GROUPS[k] for k in ("Blood count", "Blood chemistry", "Other blood tests")),
+        ),
         "urine": ("Urine tests", GROUPS["Spot urine"]),
-        "pressure": ("Blood pressure", "sbp"),
-        "tape": ("Tape measure", "height waist thigh arm"),
+        "pressure": ("BP cuff", "sbp dbp"),
+        "watch": ("Pulse timer", "pulse"),
+        "grip": ("Grip meter", "grip"),
+        "tape": ("Tape measure", "height waist thigh arm calf"),
         "scale": ("Body scale", "mass"),
-        "calipers": ("Skinfold calipers", "triceps"),
     }
     owners = {"both": [], "men": [], "women": []}
     for icon, (title, inputs) in by_kit.items():

@@ -4,8 +4,8 @@ import numpy as np
 import pandas as pd
 
 from .age import quantiles
-from .inputs import bill
-from .reference_draws import DRAWS, MASS, SEED, THIGH
+from .inputs import DIRECT, bill
+from .reference_draws import DRAWS, HEIGHT, MASS, SEED, THIGH
 from .reference_map import FIT_START, PROJECT_FROM, Reference, scores_at
 from .splits import partition
 
@@ -54,41 +54,24 @@ def hidden_tests(pool, test, x, keys, ids, seed):
     # Withhold every copy of the hidden observation, including derived ratios.
     # Mask glucose alternatives and the whole spirometry block together.
     uses = {k: set(bill([k])) for k in keys}
-    for k in (
-        7,
-        20,
-        53,
-        81,
-        82,
-        84,
-        85,
-        87,
-        98,
-        106,
-        117,
-        118,
-        123,
-        221,
-        570,
-        966,
-        1125,
-        1594,
-        2235,
-        MASS,
-        THIGH,
-    ):
-        if k in view:
-            fields = {MASS: {"mass"}, THIGH: {"thigh"}}.get(k) or set(bill([k]))
-            cols = [j for j in keys if fields & uses[j]]
-            view.loc[view[k].isna(), cols] = np.nan
-    for target, fields in [
-        ([81, 82, 83, 84, 1594], {"fev1", "fvc", "fev6", "pef", "fef"}),
-        ([85, 958, 966], {"fpg", "glucose", "ogtt"}),
+    raw = {**DIRECT, MASS: "mass", HEIGHT: "height"}
+    for k in sorted(({HEIGHT, MASS, THIGH} | set(keys)) & raw.keys() & set(view.columns)):
+        dependent = [j for j in keys if raw[k] in uses[j]]
+        view.loc[view[k].isna(), dependent] = np.nan
+    # Where the original test is hidden, remove alternative ways to read it.
+    # Including a derived quantity here must not expose the target by subtraction.
+    for fields in [
+        {"fev1", "fvc", "fev6", "pef", "fef"},
+        {"fpg", "glucose", "ogtt"},
+        {"hb", "rbc", "hct"},
+        {"sbp", "dbp"},
+        {"wbc", "lymphocytes", "neutrophils", "monocytes"},
+        {"urine_albumin", "urine_creatinine", "morning_albumin", "morning_creatinine"},
     ]:
-        active = sorted(set(target) & set(ids))
-        if active:
-            cols = [j for j in keys if fields & uses[j]]
-            view.loc[view[active].isna().any(axis=1), cols] = np.nan
+        target = [k for k in ids if fields & uses[k]]
+        if target:
+            linked = [j for j in keys if fields & uses[j]]
+            view.loc[view[target].isna().any(axis=1), linked] = np.nan
     return view
 
 

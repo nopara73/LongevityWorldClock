@@ -7,8 +7,9 @@ scores. Examination age is known for these respondents only.
 
 import numpy as np
 from scipy.interpolate import PPoly
-from scipy.special import ndtr, ndtri
+from scipy.special import log_ndtr, ndtri_exp
 
+from .inputs import lorentz
 from .rank import weights
 from .reconstruct import age_basis, fit_trends, predict
 from .score import formula
@@ -17,9 +18,17 @@ from .splits import partition
 
 DRAWS = 1024
 SEED = 116720
+# HEIGHT is an ingredient of ratios, never an additional predictor.
+HEIGHT = -1
+BMI, WAIST_HEIGHT, BODY_SHAPE, CONICITY, GNRI = 27, 31, 6638, 6639, 7482
 MASS, WAIST, THIGH, GRIP = 19, 20, 29, 53
 FEV1, FVC, FEV1_FVC = 81, 82, 83
 RELATIVE_GRIP, WAIST_THIGH, WWI = 6641, 7048, 7052
+SBP, DBP, PULSE_PRESSURE = 7, 8, 7414
+HB, HCT, RBC, MCV, MCH = 100, 101, 102, 103, 104
+WBC, LYMPHOCYTES = 108, 972
+CALCIUM, ALBUMIN, TOTAL_PROTEIN, ADJUSTED = 115, 123, 124, 7235
+UACR, URINE_ALBUMIN = 118, 1239
 
 
 def age_parameters(z, train, w):
@@ -57,48 +66,214 @@ def enforce_ratios(drawn, measured):
     """Recompute shared terms without overwriting a single observed value."""
 
     def value(k):
-        return drawn[k] if k in drawn else measured[k]
+        return drawn.get(k, measured.get(k, np.nan))
 
-    if WWI in drawn or RELATIVE_GRIP in drawn:
-        mass = measured[MASS]
-        if RELATIVE_GRIP not in drawn and RELATIVE_GRIP in measured:
-            mass = np.where(np.isfinite(mass), mass, value(GRIP) / value(RELATIVE_GRIP))
-        waist = value(WAIST)
-        if WWI in drawn:
-            drawn[WWI] = np.where(np.isfinite(mass), waist / np.sqrt(mass), drawn[WWI])
-        if RELATIVE_GRIP in drawn:
-            # With no weight, waist and WWI imply one shared mass.
-            mass = np.where(np.isfinite(mass), mass, (waist / value(WWI)) ** 2)
-            drawn[RELATIVE_GRIP] = value(GRIP) / np.maximum(mass, 1e-10)
-    if WAIST_THIGH in drawn:
-        thigh = measured[THIGH]
-        drawn[WAIST_THIGH] = np.where(np.isfinite(thigh), value(WAIST) / thigh, drawn[WAIST_THIGH])
-    if FEV1_FVC in drawn:
-        # A sampled ratio cannot contradict either observed or drawn volumes.
-        # Invalid proposals are rejected with the whole joint draw.
-        with np.errstate(divide="ignore", invalid="ignore"):
-            drawn[FEV1_FVC] = value(FEV1) / value(FVC)
+    def replace(k, reading):
+        drawn[k] = np.where(np.isfinite(reading), reading, drawn[k])
+
+    with np.errstate(divide="ignore", invalid="ignore"):
+        if WWI in drawn or RELATIVE_GRIP in drawn:
+            mass = value(MASS)
+            if RELATIVE_GRIP not in drawn:
+                mass = np.where(np.isfinite(mass), mass, value(GRIP) / value(RELATIVE_GRIP))
+            waist = value(WAIST)
+            if WWI in drawn:
+                replace(WWI, waist / np.sqrt(mass))
+            if RELATIVE_GRIP in drawn:
+                # With no weight, waist and WWI imply one shared mass.
+                mass = np.where(np.isfinite(mass), mass, (waist / value(WWI)) ** 2)
+                replace(RELATIVE_GRIP, value(GRIP) / mass)
+        if WAIST_THIGH in drawn:
+            replace(WAIST_THIGH, value(WAIST) / value(THIGH))
+        if FEV1_FVC in drawn:
+            replace(FEV1_FVC, value(FEV1) / value(FVC))
+        if PULSE_PRESSURE in drawn:
+            replace(PULSE_PRESSURE, value(SBP) - value(DBP))
+        if ADJUSTED in drawn:
+            replace(ADJUSTED, value(CALCIUM) + 0.8 * (4 - value(ALBUMIN)))
+        if MCV in drawn or MCH in drawn:
+            # A count need not be its own term. Recover the common denominator
+            # from a measured index or, if both are missing, from the MCV draw.
+            red = value(RBC)
+            for index, source in ((MCV, HCT), (MCH, HB)):
+                if index not in drawn:
+                    red = np.where(np.isfinite(red), red, 10 * value(source) / value(index))
+            for index, source in ((MCV, HCT), (MCH, HB)):
+                if index in drawn:
+                    replace(index, 10 * value(source) / red)
+                    red = np.where(np.isfinite(red), red, 10 * value(source) / value(index))
 
 
-def truncate_waist(z, rng, mass, waist, limits, center, sd, factor):
-    """For extreme known mass, sample admissible waist before conditioning the rest.
+def body_profile(drawn, measured, sex, limits=None):
+    """Keep a single height, weight and waist for all terms in a survey draw.
 
-    Rejection alone can take millions of proposals. A transport along the
-    covariance column preserves the conditional law of every other coordinate.
+    Observed ingredients take precedence. For missing ones, invert waist/height
+    and either BMI or waist/sqrt(weight). This supplies ingredients for the
+    other terms without adding height or weight to the set of predictors.
     """
-    rare = (mass > 130) | (mass < 55)
+    if drawn.keys().isdisjoint({BMI, WAIST_HEIGHT, BODY_SHAPE, CONICITY, WWI, GNRI}):
+        return True
+
+    def value(k):
+        return drawn.get(k, measured.get(k, np.nan))
+
+    def prefer(observed, candidate):
+        return np.where(np.isfinite(observed), observed, candidate)
+
+    def replace(k, reading):
+        if k in drawn:
+            drawn[k] = prefer(reading, drawn[k])
+
+    with np.errstate(divide="ignore", invalid="ignore", over="ignore"):
+        w = value(WAIST)
+        m, h = value(MASS), value(HEIGHT)
+        if BMI not in drawn:
+            h = prefer(h, 100 * np.sqrt(m / value(BMI)))
+        h = prefer(h, w / value(WAIST_HEIGHT))
+        meters = h / 100
+        m = prefer(m, value(BMI) * meters**2)
+        m = prefer(m, (w / value(WWI)) ** 2)
+        bmi = m / meters**2
+        valid = True
+        for k, a in [(HEIGHT, h), (MASS, m)]:
+            if limits and k in limits:
+                low, high = limits[k]
+                valid = valid & (
+                    np.isfinite(value(k)) | ~np.isfinite(a) | ((a >= low) & (a <= high))
+                )
+        # Reject impossible inversions, even when a squared term looks valid.
+        for k in (BMI, WWI, WAIST_HEIGHT):
+            if k in drawn:
+                # A provisional ratio can be discarded if its denominator was recorded.
+                key = HEIGHT if k == WAIST_HEIGHT else MASS
+                valid = valid & (np.isfinite(value(key)) | (drawn[k] > 0))
+        replace(BMI, bmi)
+        replace(WAIST_HEIGHT, w / h)
+        replace(WWI, w / np.sqrt(m))
+        replace(BODY_SHAPE, (w / 100) / (bmi ** (2 / 3) * np.sqrt(meters)))
+        replace(CONICITY, (w / 100) / (0.109 * np.sqrt(m / meters)))
+        if GNRI in drawn:
+            ref = lorentz(h, sex)
+            valid = valid & (~np.isfinite(ref) | (ref > 0))
+            replace(GNRI, 14.89 * value(ALBUMIN) + 41.7 * np.minimum(1.0, m / ref))
+    return valid
+
+
+def compatible(drawn, measured):
+    """Check only combinations with simulated readings. Leave measurements fixed."""
+    valid = True
+    for lower, higher, strict in (
+        (FEV1, FVC, False),
+        (DBP, SBP, True),
+        (ALBUMIN, TOTAL_PROTEIN, True),
+        (LYMPHOCYTES, WBC, False),
+    ):
+        if lower not in drawn and higher not in drawn:
+            continue
+        a = drawn.get(lower, measured.get(lower, np.nan))
+        b = drawn.get(higher, measured.get(higher, np.nan))
+        valid = valid & (~np.isfinite(a) | ~np.isfinite(b) | (a < b if strict else a <= b))
+    return valid
+
+
+def implied_ingredients(values):
+    """Some ingredients have no separate term. Bound their implied values in draws."""
+    limits = {}
+    for k, v, factor in (
+        (URINE_ALBUMIN, UACR, 100),
+        (HCT, MCV, 10),
+        (HB, MCH, 10),
+        (GRIP, RELATIVE_GRIP, 1),
+    ):
+        if k not in values or v not in values:
+            continue
+        implied = (factor * values[k] / values[v]).dropna()
+        if len(implied) and implied.min() > 0:
+            limits[k, v] = (factor, float(implied.min()), float(implied.max()))
+    return limits
+
+
+def waist_limits(x, features, lost):
+    """Intersect training ranges implied by every recorded common ingredient.
+
+    Conditional on fixed height and mass, all these equations are linear in
+    waist. A single draw in their intersection avoids impossible independent
+    simulated values or repeated rejection for a person with an unusual build.
+    A missing denominator supplies no bound at this point.
+    """
+    mass = x[MASS]
+    height = x.get(HEIGHT, np.full(len(mass), np.nan))
+    if BMI in x and BMI not in lost:
+        use = np.isfinite(x[BMI])
+        height = np.where(use & ~np.isfinite(height), 100 * np.sqrt(mass / x[BMI]), height)
+        mass = np.where(use & ~np.isfinite(mass), x[BMI] * (height / 100) ** 2, mass)
+    metres = height / 100
+    limits = np.broadcast_to(features[WAIST].limits, (len(mass), 2)).astype(float, copy=True)
+    forced = {}
+    for k, scale in [
+        (WWI, np.sqrt(mass)),
+        (WAIST_HEIGHT, height),
+        (BODY_SHAPE, 100 * (mass / metres**2) ** (2 / 3) * np.sqrt(metres)),
+        (CONICITY, 10.9 * np.sqrt(mass / metres)),
+        (WAIST_THIGH, x.get(THIGH)),
+    ]:
+        if k in lost and scale is not None:
+            lower, upper = features[k].limits
+            # A measured person's mass/height can force a derived index
+            # beyond its training range for EVERY possible sampled waist.
+            # Keep the actual ingredients and evaluate that term on the
+            # same tapered tail as a measured profile. Never relax the
+            # range of the simulated ingredient itself.
+            wlo, whi = features[WAIST].limits
+            beyond = (lower * scale >= whi) | (upper * scale <= wlo)
+            if np.any(beyond):
+                forced[k] = beyond
+                scale = np.where(beyond, np.nan, scale)
+            limits[:, 0] = np.fmax(limits[:, 0], lower * scale)
+            limits[:, 1] = np.fmin(limits[:, 1], upper * scale)
+    if np.any(limits[:, 0] >= limits[:, 1]):
+        raise ArithmeticError("No admissible waist for measured ingredients")
+    return limits, forced
+
+
+def forced_nutrition_tail(x, features, limits, lost, sex):
+    """Does a measured albumin force GNRI outside support for all body sizes?"""
+    if GNRI not in lost or ALBUMIN in lost or ALBUMIN not in x:
+        return None
+    albumin = x[ALBUMIN]
+
+    def span(k):
+        v = x.get(k, np.full(len(albumin), np.nan))
+        return [np.where(np.isfinite(v), v, z) for z in limits.get(k, (np.nan, np.nan))]
+
+    low, high = features[GNRI].limits
+    min_mass, max_mass = span(MASS)
+    min_height, max_height = span(HEIGHT)
+    low_ratio = np.minimum(1.0, min_mass / lorentz(max_height, sex))
+    high_ratio = np.minimum(1.0, max_mass / lorentz(min_height, sex))
+    base = 14.89 * albumin
+    return (base + 41.7 * np.nan_to_num(high_ratio, nan=1.0) < low) | (
+        base + 41.7 * np.nan_to_num(low_ratio, nan=0.0) > high
+    )
+
+
+def truncate_waist(z, rng, limits, waist, center, sd, factor):
+    """Transport one Gaussian coordinate while preserving its conditional law."""
+    bounds = waist.raw(limits)
+    # Use direct conditional draws for people whose allowable waist interval
+    # excludes the mean. Ordinary cases can use the joint rejection sampler.
+    rare = (bounds[:, 0] > center) | (bounds[:, 1] < center)
     if not rare.any():
         return
-    bounds = waist.raw(np.clip(np.sqrt(mass[rare, None]) * limits, *waist.limits))
-    if np.any(bounds[:, 1] <= bounds[:, 0]):
-        raise ArithmeticError("No admissible waist for a measured body mass")
     mu = center[rare, None]
-    # Reflect upper tails before inversion to avoid subtraction from one.
-    sign = np.where(bounds.mean(axis=1, keepdims=True) > mu, -1.0, 1.0)
-    cdf = np.sort(ndtr((bounds - mu) * sign / sd), axis=1)
-    u = rng.random((rare.sum(), z.shape[1])) * (cdf[:, 1:] - cdf[:, :1]) + cdf[:, :1]
-    new = mu + sign * sd * ndtri(u)
-    # The caller supplies the column index and corresponding covariance column.
+    # Reflect positive tails. Compute quantiles in log space even if the
+    # original tail probabilities would underflow.
+    sign = np.where(bounds[rare, 0:1] > mu, -1.0, 1.0)
+    cdf = np.sort(log_ndtr((bounds[rare] - mu) * sign / sd), axis=1)
+    u = rng.random((rare.sum(), z.shape[1]))
+    with np.errstate(divide="ignore"):
+        p = np.logaddexp(np.log1p(-u) + cdf[:, :1], np.log(u) + cdf[:, 1:])
+    new = mu + sign * sd * ndtri_exp(p)
     j, covariance = factor
     z[rare] += (new - z[rare, :, j])[:, :, None] * (covariance / sd**2)
 
@@ -123,6 +298,13 @@ class SurveySampler:
         self.curves = {
             k: PPoly(np.asarray(t["pieces"]).T, t["knots"]) for k, t in self.terms.items()
         }
+        self.ranges = implied_ingredients(values.loc[train.index, self.ids])
+        self.ingredient_limits = {}
+        if {MASS, WAIST, WAIST_HEIGHT} <= set(values.columns):
+            X = values.loc[train.index]
+            for k, v in [(MASS, X[MASS]), (HEIGHT, X[WAIST] / X[WAIST_HEIGHT])]:
+                if v.notna().any():
+                    self.ingredient_limits[k] = (float(v.min()), float(v.max()))
         _, z = self.standardize(values.loc[train.index])
         self.means, self.sd = age_parameters(z, train[["sex", "wave", "age"]], weights(train))
 
@@ -157,7 +339,7 @@ class SurveySampler:
             out[~known] += self.effect(k, self.features[k].reported(grid)) @ QUAD
         return out
 
-    def score_draws(self, z, lost, measured, base):
+    def score_draws(self, z, lost, measured, base, forced=None):
         """Return complete scores and eligibility of the entire proposed vector."""
         drawn = {}
         for j, k in enumerate(lost):
@@ -168,25 +350,51 @@ class SurveySampler:
                 drawn[k] = np.maximum(6, np.floor(drawn[k] + 0.5))
         enforce_ratios(drawn, measured)
         valid = np.ones(z.shape[:2], dtype=bool)
-        if FEV1 in drawn and FVC in measured:
-            fvc = measured[FVC]
-            valid &= ~np.isfinite(fvc) | (drawn[FEV1] <= fvc)
-        if FVC in drawn and FEV1 in measured:
-            first = measured[FEV1]
-            valid &= ~np.isfinite(first) | (first <= drawn[FVC])
-        if FEV1 in drawn and FVC in drawn:
-            valid &= drawn[FEV1] <= drawn[FVC]
+        valid &= body_profile(drawn, measured, self.sex, self.ingredient_limits)
+        valid &= compatible(drawn, measured)
+        for (k, index), (factor, low, high) in self.ranges.items():
+            if k not in drawn and index not in drawn:
+                continue
+            upper = drawn.get(k, measured.get(k))
+            lower = drawn.get(index, measured.get(index))
+            if upper is None or lower is None:
+                continue
+            with np.errstate(divide="ignore", invalid="ignore"):
+                implied = factor * upper / lower
+                # Respect a recorded ingredient even if its value exceeds
+                # the range among people observed with the complete ratio.
+                known = np.isfinite(measured.get(MASS, np.nan)) if index == RELATIVE_GRIP else False
+                valid &= (
+                    known
+                    | ~np.isfinite(upper)
+                    | ~np.isfinite(lower)
+                    | ((implied >= low - 1e-8) & (implied <= high + 1e-8))
+                )
         score = np.broadcast_to(base[:, None], valid.shape).copy()
         for k, v in drawn.items():
             f = self.features[k]
             lo, hi = f.limits
-            valid &= (v >= lo) & (v <= hi)
+            allowed = (v >= lo) & (v <= hi)
+            if forced and k in forced:
+                allowed |= forced[k] & np.isfinite(v) & (v > 0)
+            valid &= allowed
             score += self.effect(k, f.raw(v))
         return score, valid
 
     def _fill(self, rng, x, ix, lost, mean, sd, factor, base, out):
         """Bound peak memory and replenish rejected draws for the same person."""
         n = out.shape[1]
+        limits, forced = None, {}
+        subset = {k: v[ix] for k, v in x.items()}
+        if WAIST in lost:
+            limits, forced = waist_limits(subset, self.features, lost)
+        outside = forced_nutrition_tail(
+            subset, self.features, self.ingredient_limits, lost, self.sex
+        )
+        if outside is not None and outside.any():
+            forced[GNRI] = outside
+        for k, which in forced.items():
+            self.forced[k] = self.forced.get(k, 0) + int(which.sum())
         batch = max(1, 48_000 // n)
         for start in range(0, len(ix), batch):
             rows = np.arange(start, min(len(ix), start + batch))
@@ -199,20 +407,20 @@ class SurveySampler:
                 )
                 h = ix[rows]
                 z = rng.standard_normal((len(rows), take, len(lost))) @ factor + mean[rows, None, :]
-                if WAIST in lost and WWI in lost:
+                if limits is not None:
                     j = lost.index(WAIST)
                     truncate_waist(
                         z,
                         rng,
-                        x[MASS][h],
+                        limits[rows],
                         self.features[WAIST],
-                        self.features[WWI].limits,
                         mean[rows, j],
                         sd[j],
                         (j, (factor.T @ factor)[j]),
                     )
                 observed = {k: v[h, None] for k, v in x.items() if k not in lost}
-                scores, valid = self.score_draws(z, lost, observed, base[h])
+                flags = {k: v[rows, None] for k, v in forced.items()}
+                scores, valid = self.score_draws(z, lost, observed, base[h], flags)
                 good = valid.all(axis=1) & (need == n) & (take == n)
                 if good.any():
                     out[h[good]] = scores[good]
@@ -225,7 +433,9 @@ class SurveySampler:
                 if not len(rows):
                     break
             else:
-                raise ArithmeticError("Unable to complete all joint profiles within support")
+                raise ArithmeticError(
+                    f"Unable to complete {len(rows)} reference profiles. Missing terms {lost}"
+                )
 
     def draw(self, values, ages, *, n, seed, ids=None, basic=False):
         """Return one row per respondent. The unadjusted option is an audit control."""
@@ -241,12 +451,15 @@ class SurveySampler:
         masks, inverse = np.unique(known, axis=0, return_inverse=True)
         groups = np.split(np.argsort(inverse, kind="stable"), np.cumsum(np.bincount(inverse))[:-1])
         columns = set(ids) | {MASS, THIGH} | ({FVC} & set(self.keys))
+        if HEIGHT in values:
+            columns.add(HEIGHT)
         x = {k: values[k].to_numpy() for k in columns}
         base = np.zeros(len(values))
         for k in ids:
             j = self.keys.index(k)
             good = known[:, j]
             base[good] += self.effect(k, raw[good, j])
+        self.forced = {}
         out = np.full((len(values), n), np.nan)
         rng = np.random.default_rng(seed)
         for obs, ix in zip(masks, groups, strict=True):

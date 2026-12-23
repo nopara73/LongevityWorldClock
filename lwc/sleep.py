@@ -32,12 +32,12 @@ def summarize(days):
         interval = day[s[0] : s[-1] + 1]
         if np.mean(interval == 0) > 0.05:
             continue
-        bouts.append((len(s), s[0], np.sum(interval == 1)))
+        bouts.append((len(s), s[0], np.sum(interval == 1), (s[0] + s[-1] + 1) / 2))
     if len(bouts) < 3:
-        return [np.nan] * 4 + [sri]
-    duration, _, wake = np.mean(bouts, axis=0)
-    spread, start, _ = np.std(bouts, axis=0, ddof=1)
-    return [duration, wake, spread, start, sri]
+        return [np.nan] * 5 + [sri]
+    duration, _, wake, _ = np.mean(bouts, axis=0)
+    spread, start, _, midpoint = np.std(bouts, axis=0, ddof=1)
+    return [duration, wake, spread, start, midpoint, sri]
 
 
 @lru_cache(maxsize=1)
@@ -68,5 +68,7 @@ def sleep():
             st[(np.frombuffer(bad[::2], dtype="uint8") != 48) | (st > 2)] = 0
             group[int(day)] = st
     return pd.DataFrame.from_dict(
-        {i: summarize(d) for i, d in days.items()}, orient="index", columns=[71, 73, 6480, 6481, 75]
+        {i: summarize(d) for i, d in days.items()},
+        orient="index",
+        columns=[71, 73, 6480, 6481, 7066, 75],
     )

@@ -4,7 +4,7 @@ import numpy as np
 import pandas as pd
 
 from .inputs import DIRECT, bill, compute
-from .measure import III_MISSING
+from .measure import III_MISSING, survey_height
 from .score import evaluate
 from .source import WAVES, harmonized_raw
 
@@ -25,30 +25,36 @@ def readings(frame, x):
         (951, "insulin"),
         (94, "hdl"),
     ]:
-        fields[name] = x[k]
+        if k in x:
+            fields[name] = x[k]
     raw = []
     for wave, f in frame.groupby("wave"):
         if wave not in WAVES:
             extra = pd.DataFrame(index=f.index)
             if "measured_height_cm" in f:
                 extra["height"] = f.measured_height_cm
+            if 7074 in x and 53 in x:
+                # In Health ABC the bilateral sum and higher maximum come
+                # from the same four recorded trials, with both hands present.
+                extra["other_grip"] = x.loc[f.index, 7074] - x.loc[f.index, 53]
             raw.append(extra)
             continue
         d = harmonized_raw(wave)
         d.index = wave + "-" + d.index.astype(int).astype(str)
         d = d.loc[f.index]
         extra = pd.DataFrame(index=d.index)
+        extra["height"] = survey_height(d)
         if wave == "III":
-            extra["height"] = d.BMPHT.where(
-                d.BMPHTFLG.isin([0, 2]) & (d.BMPHT < III_MISSING["BMPHT"])
-            )
             extra["urine_creatinine"] = d.URP.where(d.URP < III_MISSING["URP"])
             extra["fev6"] = (
                 d.SPPFEV6.where(d.SPPRELIA.eq(1) & (d.SPPFEV6 < III_MISSING["SPPFEV6"])) / 1000
             )
         else:
-            extra["height"] = d.BMXHT
             extra["urine_creatinine"] = d.URXUCR
+            if "URXUMA2" in d:
+                if "morning_albumin" not in fields:
+                    extra["morning_albumin"] = d.URXUMA2
+                extra["morning_creatinine"] = d.URXUCR2
             if "MGXH1T1" in d:
                 trials = d.filter(regex=r"^MGXH[12]T[123]$")
                 valid = trials.where(

@@ -1,0 +1,1949 @@
+[
+  {
+    "first": 9,
+    "second": 558,
+    "label": "Pulse and resting ECG",
+    "context": false,
+    "total": {
+      "first": 44792,
+      "second": 15955,
+      "paired": 11397,
+      "quantiles": [
+        -24.0,
+        -6.0,
+        12.0
+      ],
+      "median_absolute": 7.0,
+      "correlation": 0.7307434073723291
+    },
+    "sex": [
+      {
+        "sex": 1,
+        "first": 21453,
+        "second": 7509,
+        "paired": 5468,
+        "quantiles": [
+          -24.0,
+          -6.0,
+          12.0
+        ],
+        "median_absolute": 7.0,
+        "correlation": 0.7323411151872724,
+        "comparison": {
+          "n": 5135,
+          "deaths": 2322,
+          "pairs": 100606,
+          "earlier_deaths": 2313,
+          "contributors": 5049,
+          "followup_years": 81906.5,
+          "median_followup": 14.666666666666666,
+          "age": [
+            30,
+            79
+          ],
+          "estimates": {
+            "primary": {
+              "c": 0.561237219880413,
+              "ties": 0.07497365116780422,
+              "se": 0.012489247562845841,
+              "dof": 81,
+              "event_psus": 160,
+              "singleton_strata": 0,
+              "lo": 0.5362543478613785,
+              "hi": 0.5859134786649732,
+              "p": 5.788635793813356e-06
+            },
+            "other": {
+              "c": 0.5780914338411552,
+              "ties": 0.022983879731104516,
+              "se": 0.01236956479265131,
+              "dof": 81,
+              "event_psus": 160,
+              "singleton_strata": 0,
+              "lo": 0.5533055948870952,
+              "hi": 0.602490026812545,
+              "p": 2.150086221440579e-08
+            }
+          },
+          "deltas": {
+            "other-primary": {
+              "diff": 0.016854213960742277,
+              "se": 0.009333653502276896,
+              "lo": -0.0017168287606236822,
+              "hi": 0.03542525668210823
+            }
+          }
+        },
+        "other_alone": {
+          "n": 7117,
+          "deaths": 3038,
+          "pairs": 122123,
+          "earlier_deaths": 3022,
+          "contributors": 6888,
+          "followup_years": 112672.91666666667,
+          "median_followup": 15.416666666666666,
+          "age": [
+            24,
+            79
+          ],
+          "estimates": {
+            "other": {
+              "c": 0.5828947109653887,
+              "ties": 0.023431531285998224,
+              "se": 0.011065216311115135,
+              "dof": 151,
+              "event_psus": 260,
+              "singleton_strata": 0,
+              "lo": 0.5608828205853741,
+              "hi": 0.6045810905456567,
+              "p": 1.1409816683325651e-11
+            }
+          },
+          "deltas": {}
+        }
+      },
+      {
+        "sex": 2,
+        "first": 23339,
+        "second": 8446,
+        "paired": 5929,
+        "quantiles": [
+          -24.0,
+          -6.0,
+          13.0
+        ],
+        "median_absolute": 7.0,
+        "correlation": 0.7215494787176417,
+        "comparison": {
+          "n": 5564,
+          "deaths": 1943,
+          "pairs": 91165,
+          "earlier_deaths": 1939,
+          "contributors": 5340,
+          "followup_years": 96256.58333333333,
+          "median_followup": 15.416666666666666,
+          "age": [
+            30,
+            79
+          ],
+          "estimates": {
+            "primary": {
+              "c": 0.5577808967887036,
+              "ties": 0.08272585223390776,
+              "se": 0.01057283110065983,
+              "dof": 81,
+              "event_psus": 162,
+              "singleton_strata": 0,
+              "lo": 0.5366529685026108,
+              "hi": 0.5787017397933991,
+              "p": 6.084436412376824e-07
+            },
+            "other": {
+              "c": 0.5835315795993413,
+              "ties": 0.023428251098776744,
+              "se": 0.014254145138452776,
+              "dof": 81,
+              "event_psus": 162,
+              "singleton_strata": 0,
+              "lo": 0.5549238858278467,
+              "hi": 0.6115875238208984,
+              "p": 1.5194545988085836e-07
+            }
+          },
+          "deltas": {
+            "other-primary": {
+              "diff": 0.025750682810637616,
+              "se": 0.011726263381208892,
+              "lo": 0.002419096935792793,
+              "hi": 0.04908226868548244
+            }
+          }
+        },
+        "other_alone": {
+          "n": 7980,
+          "deaths": 2535,
+          "pairs": 112510,
+          "earlier_deaths": 2531,
+          "contributors": 7578,
+          "followup_years": 136689.91666666666,
+          "median_followup": 16.333333333333332,
+          "age": [
+            25,
+            79
+          ],
+          "estimates": {
+            "other": {
+              "c": 0.5752025294705222,
+              "ties": 0.024114218111305964,
+              "se": 0.012318924985928324,
+              "dof": 151,
+              "event_psus": 264,
+              "singleton_strata": 0,
+              "lo": 0.5506995141240658,
+              "hi": 0.5993414643578138,
+              "p": 1.3206368927063549e-08
+            }
+          },
+          "deltas": {}
+        }
+      }
+    ]
+  },
+  {
+    "first": 9,
+    "second": 687,
+    "label": "Pulse and automated cuff",
+    "context": false,
+    "total": {
+      "first": 44792,
+      "second": 0,
+      "paired": 0
+    },
+    "sex": [
+      {
+        "sex": 1,
+        "first": 21453,
+        "second": 0,
+        "paired": 0
+      },
+      {
+        "sex": 2,
+        "first": 23339,
+        "second": 0,
+        "paired": 0
+      }
+    ]
+  },
+  {
+    "first": 9,
+    "second": 718,
+    "label": "Pulse and mean sinus interval",
+    "context": false,
+    "total": {
+      "first": 44792,
+      "second": 225,
+      "paired": 0
+    },
+    "sex": [
+      {
+        "sex": 1,
+        "first": 21453,
+        "second": 169,
+        "paired": 0,
+        "other_alone": {
+          "n": 169,
+          "deaths": 39,
+          "pairs": 133,
+          "earlier_deaths": 37,
+          "contributors": 107,
+          "followup_years": 728.5475701574264,
+          "median_followup": 5.103353867214238,
+          "age": [
+            30,
+            78
+          ],
+          "estimates": {
+            "other": {
+              "c": 0.5864661654135339,
+              "ties": 0.0,
+              "se": 0.0714156538695633,
+              "dof": 36,
+              "event_psus": 37,
+              "singleton_strata": 0,
+              "lo": 0.4383564680652037,
+              "hi": 0.7204281199978856,
+              "p": 0.24321180121114389
+            }
+          },
+          "deltas": {}
+        }
+      },
+      {
+        "sex": 2,
+        "first": 23339,
+        "second": 56,
+        "paired": 0,
+        "other_alone": {
+          "n": 56,
+          "deaths": 11,
+          "pairs": 14,
+          "earlier_deaths": 8,
+          "contributors": 20,
+          "followup_years": 254.83367556468178,
+          "median_followup": 5.069130732375085,
+          "age": [
+            20,
+            79
+          ],
+          "estimates": {
+            "other": {
+              "c": 0.7142857142857141,
+              "ties": 0.0,
+              "se": 0.173910696965158,
+              "dof": 7,
+              "event_psus": 8,
+              "singleton_strata": 0,
+              "lo": 0.24997358357395788,
+              "hi": 0.9493738607746369,
+              "p": 0.317919862687852
+            }
+          },
+          "deltas": {}
+        }
+      }
+    ]
+  },
+  {
+    "first": 7,
+    "second": 528,
+    "label": "Systolic visit mean and first reading",
+    "context": false,
+    "total": {
+      "first": 52643,
+      "second": 56112,
+      "paired": 50241,
+      "quantiles": [
+        -8.0,
+        0.6666666666666714,
+        10.0
+      ],
+      "median_absolute": 2.666666666666657,
+      "correlation": 0.9771854528581224
+    },
+    "sex": [
+      {
+        "sex": 1,
+        "first": 24914,
+        "second": 26011,
+        "paired": 23891,
+        "quantiles": [
+          -8.0,
+          0.6666666666666714,
+          10.0
+        ],
+        "median_absolute": 2.666666666666657,
+        "correlation": 0.9736006757972426,
+        "comparison": {
+          "n": 22921,
+          "deaths": 5955,
+          "pairs": 219900,
+          "earlier_deaths": 5935,
+          "contributors": 19979,
+          "followup_years": 323008.9500020345,
+          "median_followup": 13.333333333333334,
+          "age": [
+            20,
+            79
+          ],
+          "estimates": {
+            "primary": {
+              "c": 0.547404526517662,
+              "ties": 0.013308604131112968,
+              "se": 0.007780658197412155,
+              "dof": 541,
+              "event_psus": 625,
+              "singleton_strata": 0,
+              "lo": 0.5320805695714057,
+              "hi": 0.5626391459727934,
+              "p": 2.612421477337104e-09
+            },
+            "other": {
+              "c": 0.5422178559508625,
+              "ties": 0.03557432854390774,
+              "se": 0.007962855355867033,
+              "dof": 541,
+              "event_psus": 625,
+              "singleton_strata": 0,
+              "lo": 0.5265394289984645,
+              "hi": 0.5578131087456513,
+              "p": 1.9072719764909748e-07
+            }
+          },
+          "deltas": {
+            "other-primary": {
+              "diff": -0.005186670566799637,
+              "se": 0.002417700384746351,
+              "lo": -0.009935901155368795,
+              "hi": -0.00043743997823047793
+            }
+          }
+        }
+      },
+      {
+        "sex": 2,
+        "first": 27729,
+        "second": 30101,
+        "paired": 26350,
+        "quantiles": [
+          -8.0,
+          0.6666666666666714,
+          10.666666666666657
+        ],
+        "median_absolute": 2.666666666666657,
+        "correlation": 0.9792863815359742,
+        "comparison": {
+          "n": 25259,
+          "deaths": 4772,
+          "pairs": 200633,
+          "earlier_deaths": 4763,
+          "contributors": 20411,
+          "followup_years": 378851.3333333333,
+          "median_followup": 14.333333333333334,
+          "age": [
+            20,
+            79
+          ],
+          "estimates": {
+            "primary": {
+              "c": 0.544103073222962,
+              "ties": 0.011912275005758362,
+              "se": 0.010627665935346326,
+              "dof": 541,
+              "event_psus": 626,
+              "singleton_strata": 0,
+              "lo": 0.5231611543389352,
+              "hi": 0.56489019535416,
+              "p": 4.232243772276037e-05
+            },
+            "other": {
+              "c": 0.5460990265098574,
+              "ties": 0.03514093495336256,
+              "se": 0.010137441710140808,
+              "dof": 541,
+              "event_psus": 626,
+              "singleton_strata": 0,
+              "lo": 0.5261222152140036,
+              "hi": 0.5659284958288726,
+              "p": 7.546586501253528e-06
+            }
+          },
+          "deltas": {
+            "other-primary": {
+              "diff": 0.0019959532868953573,
+              "se": 0.002886135404204571,
+              "lo": -0.00367345166951689,
+              "hi": 0.007665358243307605
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "first": 7,
+    "second": 529,
+    "label": "Systolic visit mean and second reading",
+    "context": false,
+    "total": {
+      "first": 52643,
+      "second": 50713,
+      "paired": 50437,
+      "quantiles": [
+        -10.0,
+        0.0,
+        8.0
+      ],
+      "median_absolute": 2.0,
+      "correlation": 0.9784211782299796
+    },
+    "sex": [
+      {
+        "sex": 1,
+        "first": 24914,
+        "second": 24027,
+        "paired": 23905,
+        "quantiles": [
+          -10.0,
+          0.0,
+          8.0
+        ],
+        "median_absolute": 2.0,
+        "correlation": 0.9750515001315757,
+        "comparison": {
+          "n": 22935,
+          "deaths": 5950,
+          "pairs": 219891,
+          "earlier_deaths": 5929,
+          "contributors": 19940,
+          "followup_years": 322601.53333536786,
+          "median_followup": 13.333333333333334,
+          "age": [
+            20,
+            79
+          ],
+          "estimates": {
+            "primary": {
+              "c": 0.5459644057286709,
+              "ties": 0.013303498452188287,
+              "se": 0.007810718529988498,
+              "dof": 541,
+              "event_psus": 625,
+              "singleton_strata": 0,
+              "lo": 0.5305825026537416,
+              "hi": 0.5612590624631726,
+              "p": 8.442225753147153e-09
+            },
+            "other": {
+              "c": 0.541629565364107,
+              "ties": 0.036470121642880625,
+              "se": 0.007501172516068083,
+              "dof": 541,
+              "event_psus": 625,
+              "singleton_strata": 0,
+              "lo": 0.5268624208456473,
+              "hi": 0.5563239385208473,
+              "p": 5.1529875472342975e-08
+            }
+          },
+          "deltas": {
+            "other-primary": {
+              "diff": -0.004334840364563937,
+              "se": 0.0024220908579944593,
+              "lo": -0.00909269541709884,
+              "hi": 0.000423014687970966
+            }
+          }
+        }
+      },
+      {
+        "sex": 2,
+        "first": 27729,
+        "second": 26686,
+        "paired": 26532,
+        "quantiles": [
+          -10.0,
+          0.0,
+          8.0
+        ],
+        "median_absolute": 2.0,
+        "correlation": 0.9803687464352068,
+        "comparison": {
+          "n": 25441,
+          "deaths": 4811,
+          "pairs": 201864,
+          "earlier_deaths": 4797,
+          "contributors": 20602,
+          "followup_years": 380237.8333333333,
+          "median_followup": 14.25,
+          "age": [
+            20,
+            79
+          ],
+          "estimates": {
+            "primary": {
+              "c": 0.5429800040585322,
+              "ties": 0.012094012736071861,
+              "se": 0.010761891645487938,
+              "dof": 541,
+              "event_psus": 629,
+              "singleton_strata": 0,
+              "lo": 0.5217749705079716,
+              "hi": 0.5640304136023618,
+              "p": 8.02512544639781e-05
+            },
+            "other": {
+              "c": 0.5417262815826203,
+              "ties": 0.032958792988323035,
+              "se": 0.01019911869333232,
+              "dof": 541,
+              "event_psus": 629,
+              "singleton_strata": 0,
+              "lo": 0.5216348026982139,
+              "hi": 0.5616829773903368,
+              "p": 5.354583861595079e-05
+            }
+          },
+          "deltas": {
+            "other-primary": {
+              "diff": -0.0012537224759118658,
+              "se": 0.002809413597823854,
+              "lo": -0.006772418290706547,
+              "hi": 0.004264973338882815
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "first": 7,
+    "second": 742,
+    "label": "Systolic mean and automated subset",
+    "context": false,
+    "total": {
+      "first": 52643,
+      "second": 4437,
+      "paired": 4437,
+      "quantiles": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "median_absolute": 0.0,
+      "correlation": 1.0
+    },
+    "sex": [
+      {
+        "sex": 1,
+        "first": 24914,
+        "second": 1871,
+        "paired": 1871,
+        "quantiles": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "median_absolute": 0.0,
+        "correlation": 0.9999999999999999,
+        "comparison": {
+          "n": 1863,
+          "deaths": 471,
+          "pairs": 11850,
+          "earlier_deaths": 466,
+          "contributors": 1723,
+          "followup_years": 16895.622315518423,
+          "median_followup": 8.916666666666666,
+          "age": [
+            24,
+            79
+          ],
+          "estimates": {
+            "primary": {
+              "c": 0.4886856954725856,
+              "ties": 0.0067970448961473095,
+              "se": 0.024962746985191214,
+              "dof": 185,
+              "event_psus": 186,
+              "singleton_strata": 0,
+              "lo": 0.43970512369886633,
+              "hi": 0.5378844993729986,
+              "p": 0.6510128517538898
+            },
+            "other": {
+              "c": 0.4886856954725856,
+              "ties": 0.0067970448961473095,
+              "se": 0.024962746985191214,
+              "dof": 185,
+              "event_psus": 186,
+              "singleton_strata": 0,
+              "lo": 0.43970512369886633,
+              "hi": 0.5378844993729986,
+              "p": 0.6510128517538898
+            }
+          },
+          "deltas": {
+            "other-primary": {
+              "diff": 0.0,
+              "se": 0.0,
+              "lo": 0.0,
+              "hi": 0.0
+            }
+          }
+        }
+      },
+      {
+        "sex": 2,
+        "first": 27729,
+        "second": 2566,
+        "paired": 2566,
+        "quantiles": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "median_absolute": 0.0,
+        "correlation": 0.9999999999999999,
+        "comparison": {
+          "n": 2540,
+          "deaths": 464,
+          "pairs": 16007,
+          "earlier_deaths": 462,
+          "contributors": 2345,
+          "followup_years": 23757.83692676249,
+          "median_followup": 9.166666666666666,
+          "age": [
+            29,
+            79
+          ],
+          "estimates": {
+            "primary": {
+              "c": 0.5283688029791545,
+              "ties": 0.007042535948203375,
+              "se": 0.023406459031967166,
+              "dof": 201,
+              "event_psus": 202,
+              "singleton_strata": 0,
+              "lo": 0.48210418450950626,
+              "hi": 0.5741511645040415,
+              "p": 0.2279279872932692
+            },
+            "other": {
+              "c": 0.5283688029791545,
+              "ties": 0.007042535948203375,
+              "se": 0.023406459031967166,
+              "dof": 201,
+              "event_psus": 202,
+              "singleton_strata": 0,
+              "lo": 0.48210418450950626,
+              "hi": 0.5741511645040415,
+              "p": 0.2279279872932692
+            }
+          },
+          "deltas": {
+            "other-primary": {
+              "diff": 0.0,
+              "se": 0.0,
+              "lo": 0.0,
+              "hi": 0.0
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "first": 8,
+    "second": 556,
+    "label": "Diastolic mean and automated subset",
+    "context": false,
+    "total": {
+      "first": 52467,
+      "second": 4438,
+      "paired": 4438,
+      "quantiles": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "median_absolute": 0.0,
+      "correlation": 1.0
+    },
+    "sex": [
+      {
+        "sex": 1,
+        "first": 24840,
+        "second": 1872,
+        "paired": 1872,
+        "quantiles": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "median_absolute": 0.0,
+        "correlation": 1.0,
+        "comparison": {
+          "n": 1864,
+          "deaths": 471,
+          "pairs": 11861,
+          "earlier_deaths": 466,
+          "contributors": 1724,
+          "followup_years": 16905.12231551842,
+          "median_followup": 8.916666666666666,
+          "age": [
+            24,
+            79
+          ],
+          "estimates": {
+            "primary": {
+              "c": 0.48440911820621374,
+              "ties": 0.01352520070670853,
+              "se": 0.025613386906003843,
+              "dof": 185,
+              "event_psus": 186,
+              "singleton_strata": 0,
+              "lo": 0.43420673261928405,
+              "hi": 0.5349281413575014,
+              "p": 0.54373073662455
+            },
+            "other": {
+              "c": 0.48440911820621374,
+              "ties": 0.01352520070670853,
+              "se": 0.025613386906003843,
+              "dof": 185,
+              "event_psus": 186,
+              "singleton_strata": 0,
+              "lo": 0.43420673261928405,
+              "hi": 0.5349281413575014,
+              "p": 0.54373073662455
+            }
+          },
+          "deltas": {
+            "other-primary": {
+              "diff": 0.0,
+              "se": 0.0,
+              "lo": 0.0,
+              "hi": 0.0
+            }
+          }
+        }
+      },
+      {
+        "sex": 2,
+        "first": 27627,
+        "second": 2566,
+        "paired": 2566,
+        "quantiles": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "median_absolute": 0.0,
+        "correlation": 1.0,
+        "comparison": {
+          "n": 2540,
+          "deaths": 464,
+          "pairs": 16007,
+          "earlier_deaths": 462,
+          "contributors": 2345,
+          "followup_years": 23757.83692676249,
+          "median_followup": 9.166666666666666,
+          "age": [
+            29,
+            79
+          ],
+          "estimates": {
+            "primary": {
+              "c": 0.4941477376803883,
+              "ties": 0.011218398374593746,
+              "se": 0.020622157391982154,
+              "dof": 201,
+              "event_psus": 202,
+              "singleton_strata": 0,
+              "lo": 0.4536121594835098,
+              "hi": 0.5347604010972619,
+              "p": 0.7768869630866083
+            },
+            "other": {
+              "c": 0.4941477376803883,
+              "ties": 0.011218398374593746,
+              "se": 0.020622157391982154,
+              "dof": 201,
+              "event_psus": 202,
+              "singleton_strata": 0,
+              "lo": 0.4536121594835098,
+              "hi": 0.5347604010972619,
+              "p": 0.7768869630866083
+            }
+          },
+          "deltas": {
+            "other-primary": {
+              "diff": 0.0,
+              "se": 0.0,
+              "lo": 0.0,
+              "hi": 0.0
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "first": 93,
+    "second": 1229,
+    "label": "Friedewald and Martin–Hopkins LDL",
+    "context": false,
+    "total": {
+      "first": 19222,
+      "second": 19222,
+      "paired": 19222,
+      "quantiles": [
+        -4.200000000000003,
+        0.19999999999998863,
+        16.200000000000003
+      ],
+      "median_absolute": 2.200000000000003,
+      "correlation": 0.9911769089608501
+    },
+    "sex": [
+      {
+        "sex": 1,
+        "first": 8990,
+        "second": 8990,
+        "paired": 8990,
+        "quantiles": [
+          -4.0,
+          0.4000000000000057,
+          17.0
+        ],
+        "median_absolute": 2.200000000000003,
+        "correlation": 0.9897934771589467,
+        "comparison": {
+          "n": 8763,
+          "deaths": 2249,
+          "pairs": 34203,
+          "earlier_deaths": 2221,
+          "contributors": 6349,
+          "followup_years": 123337.61666870117,
+          "median_followup": 13.25,
+          "age": [
+            20,
+            79
+          ],
+          "estimates": {
+            "primary": {
+              "c": 0.4980318575750708,
+              "ties": 0.0009735224387765021,
+              "se": 0.015249022120818589,
+              "dof": 263,
+              "event_psus": 428,
+              "singleton_strata": 0,
+              "lo": 0.4680492728084834,
+              "hi": 0.5280286034241565,
+              "p": 0.8974044968194702
+            },
+            "other": {
+              "c": 0.4954974843068997,
+              "ties": 0.0079635099684844,
+              "se": 0.015334959797268328,
+              "dof": 263,
+              "event_psus": 428,
+              "singleton_strata": 0,
+              "lo": 0.4653555971970322,
+              "hi": 0.5256721351312744,
+              "p": 0.7692987089375054
+            }
+          },
+          "deltas": {
+            "other-primary": {
+              "diff": -0.002534373268171041,
+              "se": 0.004464833385402333,
+              "lo": -0.011325741708345346,
+              "hi": 0.006256995172003265
+            }
+          }
+        },
+        "other_alone": {
+          "n": 8763,
+          "deaths": 2249,
+          "pairs": 34203,
+          "earlier_deaths": 2221,
+          "contributors": 6349,
+          "followup_years": 123337.61666870117,
+          "median_followup": 13.25,
+          "age": [
+            20,
+            79
+          ],
+          "estimates": {
+            "other": {
+              "c": 0.4954974843068997,
+              "ties": 0.0079635099684844,
+              "se": 0.015334959797268328,
+              "dof": 263,
+              "event_psus": 428,
+              "singleton_strata": 0,
+              "lo": 0.4653555971970322,
+              "hi": 0.5256721351312744,
+              "p": 0.7692987089375054
+            }
+          },
+          "deltas": {}
+        }
+      },
+      {
+        "sex": 2,
+        "first": 10232,
+        "second": 10232,
+        "paired": 10232,
+        "quantiles": [
+          -4.200000000000003,
+          0.0,
+          14.400000000000006
+        ],
+        "median_absolute": 2.200000000000003,
+        "correlation": 0.9923177700315228,
+        "comparison": {
+          "n": 9978,
+          "deaths": 1850,
+          "pairs": 32756,
+          "earlier_deaths": 1827,
+          "contributors": 6571,
+          "followup_years": 149210.08333333334,
+          "median_followup": 14.083333333333334,
+          "age": [
+            20,
+            79
+          ],
+          "estimates": {
+            "primary": {
+              "c": 0.5046334917133021,
+              "ties": 0.0011663755191272762,
+              "se": 0.012756844824771478,
+              "dof": 263,
+              "event_psus": 417,
+              "singleton_strata": 0,
+              "lo": 0.4795243784511108,
+              "hi": 0.5297192545734085,
+              "p": 0.7167507219846533
+            },
+            "other": {
+              "c": 0.5115907336589075,
+              "ties": 0.007854008463282842,
+              "se": 0.013036281478626796,
+              "dof": 263,
+              "event_psus": 417,
+              "singleton_strata": 0,
+              "lo": 0.4859139737357853,
+              "hi": 0.537206472281264,
+              "p": 0.3749254858449495
+            }
+          },
+          "deltas": {
+            "other-primary": {
+              "diff": 0.006957241945605729,
+              "se": 0.0033448016058913108,
+              "lo": 0.00037124405085395447,
+              "hi": 0.013543239840357504
+            }
+          }
+        },
+        "other_alone": {
+          "n": 9978,
+          "deaths": 1850,
+          "pairs": 32756,
+          "earlier_deaths": 1827,
+          "contributors": 6571,
+          "followup_years": 149210.08333333334,
+          "median_followup": 14.083333333333334,
+          "age": [
+            20,
+            79
+          ],
+          "estimates": {
+            "other": {
+              "c": 0.5115907336589075,
+              "ties": 0.007854008463282842,
+              "se": 0.013036281478626796,
+              "dof": 263,
+              "event_psus": 417,
+              "singleton_strata": 0,
+              "lo": 0.4859139737357853,
+              "hi": 0.537206472281264,
+              "p": 0.3749254858449495
+            }
+          },
+          "deltas": {}
+        }
+      }
+    ]
+  },
+  {
+    "first": 93,
+    "second": 1230,
+    "label": "Friedewald and Sampson LDL",
+    "context": false,
+    "total": {
+      "first": 19222,
+      "second": 19575,
+      "paired": 19222,
+      "quantiles": [
+        -1.1470667918599278,
+        2.25771235910193,
+        7.830382873082935
+      ],
+      "median_absolute": 2.2751504080167493,
+      "correlation": 0.9984180014004705
+    },
+    "sex": [
+      {
+        "sex": 1,
+        "first": 8990,
+        "second": 9225,
+        "paired": 8990,
+        "quantiles": [
+          -1.0237584295409259,
+          2.2426064480977317,
+          8.135692128763408
+        ],
+        "median_absolute": 2.256074402147199,
+        "correlation": 0.9982598860095989,
+        "comparison": {
+          "n": 8763,
+          "deaths": 2249,
+          "pairs": 34203,
+          "earlier_deaths": 2221,
+          "contributors": 6349,
+          "followup_years": 123337.61666870117,
+          "median_followup": 13.25,
+          "age": [
+            20,
+            79
+          ],
+          "estimates": {
+            "primary": {
+              "c": 0.4980318575750708,
+              "ties": 0.0009735224387765021,
+              "se": 0.015249022120818589,
+              "dof": 263,
+              "event_psus": 428,
+              "singleton_strata": 0,
+              "lo": 0.4680492728084834,
+              "hi": 0.5280286034241565,
+              "p": 0.8974044968194702
+            },
+            "other": {
+              "c": 0.49650089924294566,
+              "ties": 0.0,
+              "se": 0.015204535461296907,
+              "dof": 263,
+              "event_psus": 428,
+              "singleton_strata": 0,
+              "lo": 0.466611029413322,
+              "hi": 0.526415800135801,
+              "p": 0.8181713436471529
+            }
+          },
+          "deltas": {
+            "other-primary": {
+              "diff": -0.0015309583321250584,
+              "se": 0.002254925918963787,
+              "lo": -0.00597096378086655,
+              "hi": 0.002909047116616434
+            }
+          }
+        },
+        "other_alone": {
+          "n": 8998,
+          "deaths": 2333,
+          "pairs": 36247,
+          "earlier_deaths": 2305,
+          "contributors": 6619,
+          "followup_years": 126522.28333536784,
+          "median_followup": 13.25,
+          "age": [
+            20,
+            79
+          ],
+          "estimates": {
+            "other": {
+              "c": 0.4940910890246808,
+              "ties": 0.0,
+              "se": 0.015138173825184665,
+              "dof": 263,
+              "event_psus": 432,
+              "singleton_strata": 0,
+              "lo": 0.4643398560517258,
+              "hi": 0.5238842282985975,
+              "p": 0.6966339899930692
+            }
+          },
+          "deltas": {}
+        }
+      },
+      {
+        "sex": 2,
+        "first": 10232,
+        "second": 10350,
+        "paired": 10232,
+        "quantiles": [
+          -1.225894997058934,
+          2.2793199831181994,
+          7.531778663101926
+        ],
+        "median_absolute": 2.2944954235116626,
+        "correlation": 0.998545744164115,
+        "comparison": {
+          "n": 9978,
+          "deaths": 1850,
+          "pairs": 32756,
+          "earlier_deaths": 1827,
+          "contributors": 6571,
+          "followup_years": 149210.08333333334,
+          "median_followup": 14.083333333333334,
+          "age": [
+            20,
+            79
+          ],
+          "estimates": {
+            "primary": {
+              "c": 0.5046334917133021,
+              "ties": 0.0011663755191272762,
+              "se": 0.012756844824771478,
+              "dof": 263,
+              "event_psus": 417,
+              "singleton_strata": 0,
+              "lo": 0.4795243784511108,
+              "hi": 0.5297192545734085,
+              "p": 0.7167507219846533
+            },
+            "other": {
+              "c": 0.5070290544271562,
+              "ties": 0.0,
+              "se": 0.012823296843538326,
+              "dof": 263,
+              "event_psus": 417,
+              "singleton_strata": 0,
+              "lo": 0.48178320156085463,
+              "hi": 0.5322391111202738,
+              "p": 0.5841052923528766
+            }
+          },
+          "deltas": {
+            "other-primary": {
+              "diff": 0.0023955627138542972,
+              "se": 0.002476265523633168,
+              "lo": -0.0024802659441950847,
+              "hi": 0.007271391371903679
+            }
+          }
+        },
+        "other_alone": {
+          "n": 10096,
+          "deaths": 1888,
+          "pairs": 33833,
+          "earlier_deaths": 1865,
+          "contributors": 6679,
+          "followup_years": 150983.5,
+          "median_followup": 14.083333333333334,
+          "age": [
+            20,
+            79
+          ],
+          "estimates": {
+            "other": {
+              "c": 0.5081310976209787,
+              "ties": 0.0,
+              "se": 0.013118221533204142,
+              "dof": 263,
+              "event_psus": 419,
+              "singleton_strata": 0,
+              "lo": 0.48230227225002814,
+              "hi": 0.5339165884620599,
+              "p": 0.5359766773281043
+            }
+          },
+          "deltas": {}
+        }
+      }
+    ]
+  },
+  {
+    "first": 93,
+    "second": 1224,
+    "label": "Friedewald and direct LDL",
+    "context": false,
+    "total": {
+      "first": 19222,
+      "second": 1034,
+      "paired": 0
+    },
+    "sex": [
+      {
+        "sex": 1,
+        "first": 8990,
+        "second": 465,
+        "paired": 0,
+        "other_alone": {
+          "n": 465,
+          "deaths": 38,
+          "pairs": 627,
+          "earlier_deaths": 38,
+          "contributors": 354,
+          "followup_years": 3780.158795345654,
+          "median_followup": 8.366872005475702,
+          "age": [
+            24,
+            79
+          ],
+          "estimates": {
+            "other": {
+              "c": 0.3859649122807017,
+              "ties": 0.009569377990430622,
+              "se": 0.054941998530959095,
+              "dof": 37,
+              "event_psus": 38,
+              "singleton_strata": 0,
+              "lo": 0.2821076067720636,
+              "hi": 0.501354968919843,
+              "p": 0.05256501606670832
+            }
+          },
+          "deltas": {}
+        }
+      },
+      {
+        "sex": 2,
+        "first": 10232,
+        "second": 569,
+        "paired": 0,
+        "other_alone": {
+          "n": 569,
+          "deaths": 28,
+          "pairs": 726,
+          "earlier_deaths": 28,
+          "contributors": 421,
+          "followup_years": 4672.257357973991,
+          "median_followup": 8.27378507871321,
+          "age": [
+            29,
+            79
+          ],
+          "estimates": {
+            "other": {
+              "c": 0.4235537190082645,
+              "ties": 0.006887052341597796,
+              "se": 0.062273499844239064,
+              "dof": 27,
+              "event_psus": 28,
+              "singleton_strata": 0,
+              "lo": 0.3033208211014111,
+              "hi": 0.5535761167265989,
+              "p": 0.23738288941605692
+            }
+          },
+          "deltas": {}
+        }
+      }
+    ]
+  },
+  {
+    "first": 958,
+    "second": 953,
+    "label": "Routine serum and unrestricted first plasma glucose",
+    "context": false,
+    "total": {
+      "first": 36770,
+      "second": 24662,
+      "paired": 21526,
+      "quantiles": [
+        -9.400000000000006,
+        4.0,
+        14.299999999999997
+      ],
+      "median_absolute": 4.900000000000006,
+      "correlation": 0.9817151544458177
+    },
+    "sex": [
+      {
+        "sex": 1,
+        "first": 17546,
+        "second": 11629,
+        "paired": 10162,
+        "quantiles": [
+          -9.297499999999996,
+          4.0,
+          14.997500000000036
+        ],
+        "median_absolute": 5.0,
+        "correlation": 0.9815670844302661,
+        "comparison": {
+          "n": 10151,
+          "deaths": 2867,
+          "pairs": 98579,
+          "earlier_deaths": 2844,
+          "contributors": 7866,
+          "followup_years": 167213.75,
+          "median_followup": 14.916666666666666,
+          "age": [
+            20,
+            79
+          ],
+          "estimates": {
+            "primary": {
+              "c": 0.5313699703512687,
+              "ties": 0.024227802883724867,
+              "se": 0.015528195635221016,
+              "dof": 172,
+              "event_psus": 314,
+              "singleton_strata": 0,
+              "lo": 0.5006397395704063,
+              "hi": 0.5618640994730975,
+              "p": 0.0454738199725311
+            },
+            "other": {
+              "c": 0.5343360791491475,
+              "ties": 0.003285589712383491,
+              "se": 0.01774111879950666,
+              "dof": 172,
+              "event_psus": 314,
+              "singleton_strata": 0,
+              "lo": 0.49920593771966804,
+              "hi": 0.5691288843764558,
+              "p": 0.05533895847211455
+            }
+          },
+          "deltas": {
+            "other-primary": {
+              "diff": 0.0029661087978788124,
+              "se": 0.01216105408702158,
+              "lo": -0.02103801419512876,
+              "hi": 0.02697023179088639
+            }
+          }
+        },
+        "other_alone": {
+          "n": 11365,
+          "deaths": 3244,
+          "pairs": 110762,
+          "earlier_deaths": 3219,
+          "contributors": 8996,
+          "followup_years": 183707.83333333334,
+          "median_followup": 14.666666666666666,
+          "age": [
+            20,
+            79
+          ],
+          "estimates": {
+            "other": {
+              "c": 0.5358609958156163,
+              "ties": 0.004655670198248162,
+              "se": 0.01683267953344632,
+              "dof": 204,
+              "event_psus": 376,
+              "singleton_strata": 0,
+              "lo": 0.5025627131324801,
+              "hi": 0.5688425803819884,
+              "p": 0.0349485545321609
+            }
+          },
+          "deltas": {}
+        }
+      },
+      {
+        "sex": 2,
+        "first": 19224,
+        "second": 13033,
+        "paired": 11364,
+        "quantiles": [
+          -9.5,
+          4.0,
+          14.0
+        ],
+        "median_absolute": 4.700000000000003,
+        "correlation": 0.9817574969242997,
+        "comparison": {
+          "n": 11354,
+          "deaths": 2485,
+          "pairs": 99308,
+          "earlier_deaths": 2469,
+          "contributors": 8325,
+          "followup_years": 198716.0,
+          "median_followup": 16.666666666666668,
+          "age": [
+            20,
+            79
+          ],
+          "estimates": {
+            "primary": {
+              "c": 0.5615772837494075,
+              "ties": 0.023399572152007338,
+              "se": 0.011009517297720194,
+              "dof": 172,
+              "event_psus": 306,
+              "singleton_strata": 0,
+              "lo": 0.5397416208640663,
+              "hi": 0.5831770276311343,
+              "p": 1.1366918108503945e-07
+            },
+            "other": {
+              "c": 0.5721968107398758,
+              "ties": 0.003559100233619323,
+              "se": 0.012113419357341854,
+              "dof": 172,
+              "event_psus": 306,
+              "singleton_strata": 0,
+              "lo": 0.5481361636379677,
+              "hi": 0.5959207504327458,
+              "p": 2.117141218891694e-08
+            }
+          },
+          "deltas": {
+            "other-primary": {
+              "diff": 0.010619526990468368,
+              "se": 0.009634424858932093,
+              "lo": -0.008397403419166543,
+              "hi": 0.02963645740010328
+            }
+          }
+        },
+        "other_alone": {
+          "n": 12758,
+          "deaths": 2716,
+          "pairs": 108711,
+          "earlier_deaths": 2699,
+          "contributors": 9406,
+          "followup_years": 219152.66666666666,
+          "median_followup": 15.833333333333334,
+          "age": [
+            20,
+            79
+          ],
+          "estimates": {
+            "other": {
+              "c": 0.5704963746234974,
+              "ties": 0.004166092964657731,
+              "se": 0.011974799842397483,
+              "dof": 204,
+              "event_psus": 367,
+              "singleton_strata": 0,
+              "lo": 0.5467431550692405,
+              "hi": 0.5939293167302558,
+              "p": 2.3890826801094558e-08
+            }
+          },
+          "deltas": {}
+        }
+      }
+    ]
+  },
+  {
+    "first": 6636,
+    "second": 234,
+    "label": "Body fat percentage by tape and impedance",
+    "context": false,
+    "total": {
+      "first": 40202,
+      "second": 9411,
+      "paired": 9247,
+      "quantiles": [
+        -11.37910619877512,
+        -2.371792277503051,
+        5.415715720630006
+      ],
+      "median_absolute": 3.1686050563530905,
+      "correlation": 0.8873001366386696
+    },
+    "sex": [
+      {
+        "sex": 1,
+        "first": 19007,
+        "second": 4510,
+        "paired": 4445,
+        "quantiles": [
+          -10.973843075619248,
+          -1.873270805652453,
+          6.010520931640448
+        ],
+        "median_absolute": 3.000909710004226,
+        "correlation": 0.722643151623795
+      },
+      {
+        "sex": 2,
+        "first": 21195,
+        "second": 4901,
+        "paired": 4802,
+        "quantiles": [
+          -11.561237086943867,
+          -2.8469597050836377,
+          4.657013847957916
+        ],
+        "median_absolute": 3.3437710275007504,
+        "correlation": 0.8318072742806124
+      }
+    ]
+  },
+  {
+    "first": 7221,
+    "second": 231,
+    "label": "Fat-free mass by tape and impedance",
+    "context": false,
+    "total": {
+      "first": 39953,
+      "second": 9411,
+      "paired": 9247,
+      "quantiles": [
+        -4.235341677082303,
+        1.7261933884297562,
+        8.462890273436015
+      ],
+      "median_absolute": 2.338832222663271,
+      "correlation": 0.9618697143276055
+    },
+    "sex": [
+      {
+        "sex": 1,
+        "first": 18888,
+        "second": 4510,
+        "paired": 4445,
+        "quantiles": [
+          -4.674325764443023,
+          1.4755893384986791,
+          9.086449178481697
+        ],
+        "median_absolute": 2.3585195565537376,
+        "correlation": 0.9347865593011614
+      },
+      {
+        "sex": 2,
+        "first": 21065,
+        "second": 4901,
+        "paired": 4802,
+        "quantiles": [
+          -3.6612819319336065,
+          1.9152622949510345,
+          7.722895967617379
+        ],
+        "median_absolute": 2.328444913804404,
+        "correlation": 0.9202604722685225
+      }
+    ]
+  },
+  {
+    "first": 36,
+    "second": 7219,
+    "label": "Fat-free mass index by tape and impedance",
+    "context": false,
+    "total": {
+      "first": 39953,
+      "second": 9411,
+      "paired": 9247,
+      "quantiles": [
+        -1.4629026181106661,
+        0.6215642271216275,
+        3.057464972907904
+      ],
+      "median_absolute": 0.8390576898652,
+      "correlation": 0.9180771473538099
+    },
+    "sex": [
+      {
+        "sex": 1,
+        "first": 18888,
+        "second": 4510,
+        "paired": 4445,
+        "quantiles": [
+          -1.5148804204101776,
+          0.49058072360200455,
+          3.0226495401284224
+        ],
+        "median_absolute": 0.7818059134071618,
+        "correlation": 0.9003553462875197
+      },
+      {
+        "sex": 2,
+        "first": 21065,
+        "second": 4901,
+        "paired": 4802,
+        "quantiles": [
+          -1.3525369073048714,
+          0.7433845957140459,
+          3.088346326054787
+        ],
+        "median_absolute": 0.9049513379845804,
+        "correlation": 0.8881792917272224
+      }
+    ]
+  },
+  {
+    "first": 1226,
+    "second": 7086,
+    "label": "Total/HDL and non-HDL/HDL plus one",
+    "context": false,
+    "total": {
+      "first": 46948,
+      "second": 46948,
+      "paired": 46948,
+      "quantiles": [
+        -8.881784197001252e-16,
+        0.0,
+        8.881784197001252e-16
+      ],
+      "median_absolute": 0.0,
+      "correlation": 0.9999999999999999
+    },
+    "sex": [
+      {
+        "sex": 1,
+        "first": 22310,
+        "second": 22310,
+        "paired": 22310,
+        "quantiles": [
+          -8.881784197001252e-16,
+          0.0,
+          8.881784197001252e-16
+        ],
+        "median_absolute": 0.0,
+        "correlation": 1.0
+      },
+      {
+        "sex": 2,
+        "first": 24638,
+        "second": 24638,
+        "paired": 24638,
+        "quantiles": [
+          -8.881784197001252e-16,
+          0.0,
+          8.881784197001252e-16
+        ],
+        "median_absolute": 0.0,
+        "correlation": 1.0
+      }
+    ]
+  },
+  {
+    "first": 7080,
+    "second": 7081,
+    "label": "Triglycerides/HDL and back-transformed AIP",
+    "context": false,
+    "total": {
+      "first": 19635,
+      "second": 19635,
+      "paired": 19635,
+      "quantiles": [
+        -8.881784197001252e-16,
+        0.0,
+        0.0
+      ],
+      "median_absolute": 0.0,
+      "correlation": 1.0
+    },
+    "sex": [
+      {
+        "sex": 1,
+        "first": 9267,
+        "second": 9267,
+        "paired": 9267,
+        "quantiles": [
+          -1.7763568394002505e-15,
+          0.0,
+          0.0
+        ],
+        "median_absolute": 0.0,
+        "correlation": 1.0
+      },
+      {
+        "sex": 2,
+        "first": 10368,
+        "second": 10368,
+        "paired": 10368,
+        "quantiles": [
+          -8.881784197001252e-16,
+          0.0,
+          0.0
+        ],
+        "median_absolute": 0.0,
+        "correlation": 0.9999999999999999
+      }
+    ]
+  },
+  {
+    "first": 6603,
+    "second": 6645,
+    "label": "HOMA-IR and back-transformed QUICKI",
+    "context": false,
+    "total": {
+      "first": 15934,
+      "second": 15934,
+      "paired": 15934,
+      "quantiles": [
+        -6.217248937900877e-15,
+        0.0,
+        7.105427357601002e-15
+      ],
+      "median_absolute": 6.661338147750939e-16,
+      "correlation": 1.0
+    },
+    "sex": [
+      {
+        "sex": 1,
+        "first": 7538,
+        "second": 7538,
+        "paired": 7538,
+        "quantiles": [
+          -6.217248937900877e-15,
+          0.0,
+          7.105427357601002e-15
+        ],
+        "median_absolute": 8.881784197001252e-16,
+        "correlation": 1.0
+      },
+      {
+        "sex": 2,
+        "first": 8396,
+        "second": 8396,
+        "paired": 8396,
+        "quantiles": [
+          -6.2727600891321345e-15,
+          0.0,
+          7.105427357601002e-15
+        ],
+        "median_absolute": 6.661338147750939e-16,
+        "correlation": 0.9999999999999999
+      }
+    ]
+  },
+  {
+    "first": 31,
+    "second": 6637,
+    "label": "Waist/height and back-transformed body roundness",
+    "context": false,
+    "total": {
+      "first": 40202,
+      "second": 40202,
+      "paired": 40202,
+      "quantiles": [
+        -2.6645352591003757e-15,
+        0.0,
+        2.6645352591003757e-15
+      ],
+      "median_absolute": 7.771561172376096e-16,
+      "correlation": 1.0
+    },
+    "sex": [
+      {
+        "sex": 1,
+        "first": 19007,
+        "second": 19007,
+        "paired": 19007,
+        "quantiles": [
+          -2.6645352591003757e-15,
+          0.0,
+          2.6645352591003757e-15
+        ],
+        "median_absolute": 7.771561172376096e-16,
+        "correlation": 1.0
+      },
+      {
+        "sex": 2,
+        "first": 21195,
+        "second": 21195,
+        "paired": 21195,
+        "quantiles": [
+          -2.55351295663786e-15,
+          0.0,
+          2.6645352591003757e-15
+        ],
+        "median_absolute": 7.771561172376096e-16,
+        "correlation": 1.0
+      }
+    ]
+  },
+  {
+    "first": 118,
+    "second": 1276,
+    "label": "Random and first-morning urine ACR",
+    "context": true,
+    "total": {
+      "first": 37063,
+      "second": 3457,
+      "paired": 3457,
+      "quantiles": [
+        -80.30821283979178,
+        -1.4020310633213846,
+        14.947226890756191
+      ],
+      "median_absolute": 2.2535852492601864,
+      "correlation": 0.7819612339165719
+    },
+    "sex": [
+      {
+        "sex": 1,
+        "first": 17667,
+        "second": 1643,
+        "paired": 1643,
+        "quantiles": [
+          -77.47699068366926,
+          -1.0606060606060694,
+          11.289481642775097
+        ],
+        "median_absolute": 1.8619844834626367,
+        "correlation": 0.9780074368372087
+      },
+      {
+        "sex": 2,
+        "first": 19396,
+        "second": 1814,
+        "paired": 1814,
+        "quantiles": [
+          -82.5331300160023,
+          -1.773935267406908,
+          17.39026496173795
+        ],
+        "median_absolute": 2.6490665154702326,
+        "correlation": 0.4941760690621854
+      }
+    ]
+  },
+  {
+    "first": 1239,
+    "second": 1275,
+    "label": "Random and first-morning urine albumin",
+    "context": true,
+    "total": {
+      "first": 37064,
+      "second": 3457,
+      "paired": 3457,
+      "quantiles": [
+        -111.42,
+        -1.0999999999999996,
+        18.15999999999999
+      ],
+      "median_absolute": 3.7,
+      "correlation": 0.7069351574303594
+    },
+    "sex": [
+      {
+        "sex": 1,
+        "first": 17668,
+        "second": 1643,
+        "paired": 1643,
+        "quantiles": [
+          -131.27,
+          -0.9000000000000004,
+          14.090000000000009
+        ],
+        "median_absolute": 3.499999999999999,
+        "correlation": 0.8251221593564935
+      },
+      {
+        "sex": 2,
+        "first": 19396,
+        "second": 1814,
+        "paired": 1814,
+        "quantiles": [
+          -93.36749999999999,
+          -1.2999999999999998,
+          23.709999999999944
+        ],
+        "median_absolute": 4.0,
+        "correlation": 0.566050698926887
+      }
+    ]
+  },
+  {
+    "first": 97,
+    "second": 1235,
+    "label": "Fasting and routine triglycerides",
+    "context": true,
+    "total": {
+      "first": 20108,
+      "second": 33731,
+      "paired": 15019,
+      "quantiles": [
+        -28.0,
+        -4.0,
+        16.0
+      ],
+      "median_absolute": 6.0,
+      "correlation": 0.9827609695545141
+    },
+    "sex": [
+      {
+        "sex": 1,
+        "first": 9500,
+        "second": 15904,
+        "paired": 7030,
+        "quantiles": [
+          -30.0,
+          -4.0,
+          16.0
+        ],
+        "median_absolute": 6.0,
+        "correlation": 0.9803916115893603
+      },
+      {
+        "sex": 2,
+        "first": 10608,
+        "second": 17827,
+        "paired": 7989,
+        "quantiles": [
+          -27.0,
+          -3.0,
+          16.0
+        ],
+        "median_absolute": 6.0,
+        "correlation": 0.9866354558973395
+      }
+    ]
+  }
+]

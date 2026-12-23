@@ -2,14 +2,27 @@
 
 import numpy as np
 import pytest
+from scipy.stats import f as f_dist
+from scipy.stats import false_discovery_control
 
-from lwc.catalogue import CRITERIA, Decisions, assessment, lookup, replay
+from lwc.age import counts
+from lwc.catalogue import (
+    CRITERIA,
+    Decisions,
+    assessment,
+    check_documents,
+    check_use,
+    lookup,
+    replay,
+)
 from lwc.files import EVIDENCE, RESULTS, lines, read_json
 from lwc.inputs import bill, panel_ids
 from lwc.lock import verify
-from lwc.phases import counts
+from lwc.medical import expectations, interpretation
 from lwc.reproduce import difference
 from lwc.score import formula
+from lwc.turn import PENALTIES, describe, position, reading
+from lwc.turn import score as curve_score
 
 
 def test_release_boundary_and_access():
@@ -17,30 +30,109 @@ def test_release_boundary_and_access():
     _, stages, details = replay()
     assert details["rounds"] == read_json(RESULTS / "screen.json")["rounds"]
     assert sorted(stages[-1]) == read_json(RESULTS / "screen.json")["ids"]
-    # Current eligibility must come from the costed route, not a historical exception.
     routes = {r["route"]: r for r in lines("routes")}
     votes = lookup("decisions")
-    visit = read_json(EVIDENCE / "consumer.json")
-    limit = sorted(q["total"] for q in visit["options"])[1]
-    assert limit == visit["benchmark"]
     for k in stages[4]:
         r = routes[votes[k]["access"]]
-        assert (k in stages[5]) == (r["available"] and r["total"] <= limit)
+        assert (k in stages[5]) == r["allow"]
+        assert not r.get("unverified") or k not in stages[5]
     prior = lookup("access")
     assert any(not prior.get(k, {}).get("allow") for k in stages[5])
-    assert {r["metric"] for r in read_json(RESULTS / "availability.json")} == stages[7]
-    assert "BPXO_L.xpt" in read_json(EVIDENCE / "files.json")
-    r = read_json(RESULTS / "phases.json")
-    for stage in ("r8", "r9", "r10"):
-        assert counts(r["rows"], lambda d, k=stage: d[k]) == r["summary"][stage]
+    files = read_json(EVIDENCE / "files.json")
+    assert "BPXO_J.xpt" in files and "BPXO_L.xpt" not in files
+    available = read_json(RESULTS / "availability.json")
+    assert {r["metric"] for r in available} == stages[7]
+    linked = {}
+    for m in available:
+        assert {r["sex"] for r in m["by_sex"]} == {1, 2}
+        for r in m["by_sex"]:
+            assert r["available"] == (r["total"] > 0)
+            assert (
+                sum(r["waves"].values()) == r["development"] + r["audit"] + r["later"] == r["total"]
+            )
+            if r["available"]:
+                linked[m["metric"], r["sex"]] = r
+    # An older-only walk qualifies. A later-wave-only test cannot use that
+    # sample to learn its direction. Information passes only forward.
+    assert all((6860, i) in linked for i in (1, 2))
+    assert linked[1100, 1]["later"] and not linked[1100, 1]["development"]
+    assert (52, 1) not in linked and (52, 2) not in linked
+    mortality = read_json(RESULTS / "mortality.json")
     screened = read_json(RESULTS / "screening.json")
-    assert {(r["metric"], r["sex"]) for r in r["rows"] if r["r10"]} == {
-        (k["metric"], k["sex"]) for k in screened["tests"]
-    }
-    assert all(
-        d["pass"] == (d["q"] <= 0.05 and d["c"] is not None and d["c"] > 0.5)
-        for d in screened["tests"]
-    )
+    rules = expectations()
+    assert {k for k, _ in linked} == set(rules)
+    assert len(mortality["tests"]) == len(screened["tests"]) == len(linked)
+    assert {(x["metric"], x["sex"]) for x in screened["tests"]} == set(linked)
+    for t, d in zip(mortality["tests"], screened["tests"], strict=True):
+        assert all(d[k] == v for k, v in t.items())
+        assert d["n"] == linked[t["metric"], t["sex"]]["development"]
+        assert d["predicts"] == (d["q"] <= 0.05 and d["c"] is not None and d["c"] > 0.5)
+        if d["p"] is None:
+            assert not d["predicts"] and d["q"] == 1
+        else:
+            assert d["shape"] == "single-turn" and d["rank"] == d["variance_rank"] <= 10
+            assert describe(d["curve"])["direction"] == d["direction"]
+            assert d["pairs"] == sum(v["pairs"] for v in d["folds"]) <= d["training_pairs"]
+            for r in (d, *d["folds"]):
+                assert r["curve"]["penalty"] == PENALTIES[np.argmin(r["loss"])]
+                diff = np.diff(r["curve"]["coefficients"])
+                assert np.count_nonzero(np.diff(np.sign(diff[abs(diff) > 1e-11]))) <= 1
+            k, nu = d["rank"], d["design_df"]
+            statistic = (max(0.0, d["margin"]) / d["margin_se"]) ** 2 * (nu - k + 1) / (nu * k)
+            assert f_dist.sf(statistic, k, nu - k + 1) == pytest.approx(d["p"])
+        assert (d["pass"], d["medical_reason"]) == interpretation(t, rules[t["metric"]])
+    for s in (1, 2):
+        rows = [d for d in screened["tests"] if d["sex"] == s and "shared_test" not in d]
+        shared = [d for d in screened["tests"] if d["sex"] == s and "shared_test" in d]
+        assert [(d["metric"], d["shared_test"]) for d in shared] == [(6636, 31)]
+        source = next(d for d in rows if d["metric"] == 31)
+        for key in ("c", "lo", "hi", "p", "q", "n", "deaths", "pairs", "predicts"):
+            assert shared[0][key] == source[key]
+        for ratio, fat in zip(
+            [source, *source["folds"]], [shared[0], *shared[0]["folds"]], strict=True
+        ):
+            values = np.linspace(0.15, 1.20, 231)
+            adiposity = (64 if s == 1 else 76) - 20 / values
+            np.testing.assert_allclose(
+                curve_score(values, ratio), curve_score(adiposity, fat), rtol=0, atol=1e-12
+            )
+            raw = np.asarray([reading(u, fat["curve"]) for u in position(adiposity, fat["curve"])])
+            np.testing.assert_allclose(
+                raw, np.clip(adiposity, *fat["curve"]["support"]), rtol=0, atol=1e-11
+            )
+        q = false_discovery_control([1 if d["p"] is None else d["p"] for d in rows], method="bh")
+        np.testing.assert_allclose(q, [d["q"] for d in rows])
+    assert counts(screened["tests"], lambda d: d["pass"]) == screened["summary"]
+    assert counts(mortality["tests"], lambda d: d["predicts"]) == mortality["summary"]
+
+
+def test_frozen_scope_and_recommendation_evidence():
+    docs = {r["doc"]: r for r in lines("documents")}
+    check_documents(docs)
+    assert len(docs) == 97
+    for k in [6, 26, 86, 97]:
+        other = {**docs, k: {**docs[k], "source": "Another edition"}}
+        with pytest.raises(ValueError):
+            check_documents(other)
+    votes = lookup("recognition")
+    _, stages, _ = replay()
+    assert votes.keys() == stages[5]
+    assert {k for k, r in votes.items() if r["allow"]} == stages[6]
+    assert votes[39]["allow"] and votes[17]["match"] == "Established proxy"
+    assert not any(votes[k]["allow"] for k in (23, 961, 1055))
+    for k, doc, match in (
+        (59, 13, "Established proxy"),
+        (75, 38, "Established proxy"),
+        (7191, 15, "Measurement variant"),
+    ):
+        assert votes[k]["allow"] and votes[k]["doc"] == doc and votes[k]["match"] == match
+        assert (k in stages[7]) == (k == 75)
+    assert votes[7074]["allow"] and votes[951]["allow"]
+    for key in ("doc", "locator", "note", "target", "basis"):
+        with pytest.raises(ValueError):
+            check_use({**votes[17], key: ""}, docs)
+    with pytest.raises(ValueError):
+        check_use({**votes[23], "allow": True}, docs)
 
 
 @pytest.mark.parametrize("side,sex", [("men", 1), ("women", 2)])
@@ -110,20 +202,19 @@ def test_sequential_decisions_must_be_explicit():
         "recognition",
         "review",
         "data",
-        "trend",
-        "direction",
         "mortality",
+        "consistency",
     )
     assert tuple(summary["criteria"]) == CRITERIA[:8]
     for i in range(2, 8):
         assert evidence[i].keys() == stages[i - 1]
         assert {k for k, row in evidence[i].items() if row["allow"]} == stages[i]
-    # Filtration estimate, daily steps, stature, gum attachment loss, running mechanics,
+    # Age-prescribed bike load, daily steps, stature, gum attachment loss, running mechanics,
     # Cooper conversion. Each has a different first reason for exclusion.
-    for i, k in enumerate((116, 67, 26, 1801, 41, 6693), 2):
+    for i, k in enumerate((654, 67, 26, 1771, 41, 6693), 2):
         assert k in stages[i - 1] - stages[i]
-    # A recognition recorded in the earlier order cannot override an earlier exclusion.
-    assert 26 in lookup("recognition") and 26 not in evidence[6]
+    # Each recommended-use decision belongs to an accessible measurement.
+    assert 26 not in lookup("recognition") and 26 not in evidence[6]
     d = Decisions(primary)
     d.votes[7].pop("behavior")
     with pytest.raises(ValueError, match="Missing or premature behavior"):
@@ -141,19 +232,24 @@ def test_sequential_decisions_must_be_explicit():
 def test_newly_reached_candidates_complete_followup():
     from lwc.files import ROOT
 
-    old = read_json(ROOT / "provenance" / "screening-revision.json")["study"]
+    old = read_json(ROOT / "provenance" / "edition-comparison.json")["baseline"]
     screen = read_json(RESULTS / "screen.json")
     gained = set(screen["ids"]) - set(old["reviewed"])
     links = lookup("linkage")
-    assert len(gained) == 89 and all(links[k]["search"] and links[k]["detail"] for k in gained)
-    phases = read_json(RESULTS / "phases.json")["rows"]
+    assert gained and all(links[k]["search"] and links[k]["detail"] for k in gained)
     tests = read_json(RESULTS / "screening.json")["tests"]
-    assert {(r["metric"], r["sex"]) for r in phases if r["metric"] in gained and r["r10"]} == {
-        (t["metric"], t["sex"]) for t in tests if t["metric"] in gained
-    }
+    avail = read_json(RESULTS / "availability.json")
+    assert {
+        (r["metric"], r["sex"])
+        for m in avail
+        if m["metric"] in gained
+        for r in m["by_sex"]
+        if r["available"]
+    } == {(t["metric"], t["sex"]) for t in tests if t["metric"] in gained}
     for i, side in enumerate(("men", "women"), 1):
         earlier = set(old["finalists"][side])
         current = {t["metric"] for t in tests if t["sex"] == i and t["pass"]}
-        assert current - earlier == ({221, 570, 966, 2235} | ({2489} if i == 2 else set()))
-        assert earlier - current == {82, 83, 156, 1512, 1594, 1770, 2125, 6623, 6629}
-        assert current - earlier <= gained
+        assert current - earlier and earlier - current
+        assert 64 not in current and 884 not in current
+        assert {9, 82, 7482} <= current - earlier
+        assert 117 in earlier - current

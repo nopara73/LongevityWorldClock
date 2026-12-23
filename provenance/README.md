@@ -19,7 +19,7 @@ The command reports the first failed [public step](../README.md#steps-to-reprodu
 
 ## Rechecking the candidate pool
 
-The [change table](../docs/screen-history.md) traces the [current reassessment](screening-revision.json) to v2026-12-22.11. The [earlier decisions](decisions-v2026-12-22.11.jsonl) and [reasons](rationales-v2026-12-22.11.jsonl) retain their original keys. [Grouped records](../evidence/grouped.jsonl) preserve raw IDs, source IDs, candidate definitions, the family assignment and the revised first exclusion. Only names in the active inventory count individually. See the [consumer price check](../docs/costs.md) for the benchmark and how we handled fees.
+The [change table](../docs/screen-history.md) compares the [current analysis](edition-comparison.json) with v2026-12-22.12. The [protocol archive](protocols.jsonl) and [active method mapping](../evidence/methods.jsonl) distinguish combining names from combining observations. The [original rechecks](rechecks.jsonl) link to [individual resolutions](../docs/rechecks.md). The [earlier review](screening-revision.json) compared v2026-12-22.12 with v2026-12-22.11. [Grouped records](../evidence/grouped.jsonl) preserve the bulk catalogue labels under their families. Only names in the active inventory count individually.
 
 An earlier [Step 4 review](behavior-history.json) had retained internal dose measurements. To recover its starting set at the recorded v2026-12-22.8 commit, take records in `evidence/decisions.jsonl` with `behavior` and no `change`. Include `biomonitoring`, `chemical` and `environment`. Also include `prior_behavior` when the same metric’s criterion in `evidence/behavior_exclusions.jsonl` contains “exposure” in any letter case. The other exclusions remain in the file so the boundary can be checked. The [tests](../tests/test_exposures.py) check the archived membership and each revised exit.
 
@@ -57,19 +57,12 @@ We restored 1,276 reasons from the original quantitative audit. We matched names
 
 The 523 uncertain scales include categorical outputs, unnamed assays, imaging parameters, trial metadata and real numerical measurements. The historical label describes a gap in that extraction. It is poor evidence that the quantity cannot be measured. The [additional review](rechecks.jsonl) makes specific corrections and links to related measurements without assuming protocols are interchangeable.
 
-Examples include free triiodothyronine, total T3 and total T4, which were already evaluated under IDs 1113, 1112 and 1111. A single automated pulse reading differs from the visit mean. The international normalized ratio and a clotting time in seconds are distinct tests. These relationships should not create extra votes for the measurement or be used to claim exhaustive coverage.
+Examples include free triiodothyronine, total T3 and total T4, which were already evaluated under IDs 1113, 1112 and 1111. Pulse and ECG can describe the same resting rate with different readings. The international normalized ratio and a clotting time in seconds are distinct tests. These relationships should not create extra votes for the measurement or be used to claim exhaustive coverage.
 
 ### Grip strength is the consequential example
 
 Raw entry 1221 has a numerical definition. The public [2011–12](https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2011/DataFiles/MGX_G.htm) and [2013–14](https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2013/DataFiles/MGX_H.htm) examinations report the sum of the two hand maxima in kg (`MGDCGSZ`). For example, maxima of 50 and 35 give a single-hand maximum of 50 and a sum of 85. A second person with 47 and 45 scores 47 and 92. The two rankings reverse. [Cooper et al.](https://www.bmj.com/content/341/bmj.c4467) explicitly excluded a sum-based study from the maximum-grip meta-analysis.
 
-We did not transfer the single-hand review decision to the two-hand sum. In a separate [paired analysis](../lwc/grip.py), we reconstructed the official sum independently and checked it against the published variable. We also calculated both measures from trials marked as maximal by the examiner. For the comparison we required all three results, identical participants and pairs, two examination waves, the existing grip baseline age window of 30–79 years, full follow-up, examination weights and the same design-based uncertainty as in the main screen. We checked that the weighted development medians peaked in the same five-year bracket. No mortality result affected the definitions.
+We required review evidence for each protocol. The [paired analysis](../lwc/grip.py) used the same participants and pairs for best hand, sum of two maxima and the official sum. We reconstructed the published variable separately from the examiner's effort flags. Both hands must have valid trials for a two-hand sum. We used the full study age range, full follow-up, examination weights and survey uncertainty.
 
-| Internal holdout | People | Deaths | Pairs | Best hand C | Two-hand sum C | Sum minus best, 95% CI |
-|---|---:|---:|---:|---:|---:|---:|
-| Men | 1,097 | 86 | 685 | 0.648 | 0.637 | −0.011 (−0.100, 0.078) |
-| Women | 1,173 | 74 | 627 | 0.637 | 0.639 | +0.002 (−0.033, 0.036) |
-
-Replacing the sum from maximal efforts with the official sum changed three values in men and four in women, with the same displayed C-indices. The differences are imprecise. This exploratory comparison does not establish equivalence or authorize using the sum in the published formula. [Results, fitted medians and uncertainty](../results/grip.json)
-
-Other candidate omissions remain open for a new development cycle. The published discovery counts and 95% budget target are conditional on the archived list. Challenging them requires selecting and testing a new model with separate evaluation data.
+[See the measured comparison](../docs/measurements.md#comparing-research-protocols) · [Numerical results](../results/grip.json)

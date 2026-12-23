@@ -1,0 +1,277 @@
+{
+  "description": "Working decisions before method consolidation. The screen uses evidence only. These records document the origin of the changes.",
+  "draft": [
+    4105,
+    2478,
+    2377,
+    2021,
+    1659,
+    522,
+    357,
+    250
+  ],
+  "effort": [
+    63,
+    64,
+    870,
+    903,
+    916,
+    1849,
+    1850,
+    6538,
+    6920
+  ],
+  "added_behavior": [
+    7476,
+    7477
+  ],
+  "initial_leads": {
+    "7202": 9715,
+    "7203": 9716,
+    "7204": 463,
+    "7205": 479,
+    "7206": 577,
+    "7207": 9717,
+    "7208": 9718,
+    "7209": 9719,
+    "7210": 9720,
+    "7211": 9721,
+    "7212": 9722,
+    "7213": 9723,
+    "7214": 9724,
+    "7215": 9725,
+    "7216": 9727,
+    "7217": 9729,
+    "7218": 9730,
+    "7221": 9731,
+    "7222": 9732,
+    "7223": 9726,
+    "7224": 9728
+  },
+  "access": {
+    "145": {
+      "route": "Fecal immunochemical testing",
+      "allow": false,
+      "definition": "Screening programs can use a quantitative assay and still send only an above- or below-threshold result. Home cards also commonly give a yes or no. Access to screening did not establish routine access to the stool hemoglobin concentration.",
+      "reference": "https://www.faecal-immunochemical-test.co.uk/wp2/wp-content/uploads/2021/11/TH-0031-NI-FIT-resource-FINAL-2021.pdf#page=1",
+      "unverified": true,
+      "target": 145
+    },
+    "498": {
+      "route": "Serum cancer markers",
+      "allow": false,
+      "definition": "Our strongest cross-country evidence concerns laboratories performing tumor marker assays. A few direct-order tests for AFP and CEA establish local access. We found too little evidence that general services routinely offer these assays to an adult without such an indication.",
+      "reference": "https://academic.oup.com/clinchem/article/70/4/669/7612541",
+      "unverified": true,
+      "target": 498
+    },
+    "503": {
+      "route": "Serum cancer markers",
+      "allow": false,
+      "definition": "Our strongest cross-country evidence concerns laboratories performing tumor marker assays. A few direct-order tests for AFP and CEA establish local access. We found too little evidence that general services routinely offer these assays to an adult without such an indication.",
+      "reference": "https://academic.oup.com/clinchem/article/70/4/669/7612541",
+      "unverified": true,
+      "target": 503
+    },
+    "507": {
+      "route": "Free prostate-specific antigen",
+      "allow": false,
+      "definition": "Outpatient services offer total PSA. The free fraction is often released only after total PSA falls within a particular interval. Some labs offer a standalone request, but a similarly widespread independent route was unclear.",
+      "reference": "https://www.labcorp.com/tests/480772/prostate-specific-antigen-psa-free-total-ratio-reflex?letter=Q",
+      "unverified": true,
+      "target": 507
+    },
+    "698": {
+      "route": "Treadmill pulse by stage",
+      "allow": false,
+      "definition": "The survey assigned one of eight exercise protocols, monitored the participant and adjusted the workload before recovery. A heart monitor on an ordinary gym treadmill gives a pulse but does not reproduce that supervised sequence.",
+      "reference": "https://wwwn.cdc.gov/nchs/data/nhanes/public/2003/manuals/cv_99-04.pdf#page=15",
+      "unverified": true,
+      "target": 698
+    },
+    "701": {
+      "route": "Treadmill pulse by stage",
+      "allow": false,
+      "definition": "The survey assigned one of eight exercise protocols, monitored the participant and adjusted the workload before recovery. A heart monitor on an ordinary gym treadmill gives a pulse but does not reproduce that supervised sequence.",
+      "reference": "https://wwwn.cdc.gov/nchs/data/nhanes/public/2003/manuals/cv_99-04.pdf#page=15",
+      "unverified": true,
+      "target": 701
+    },
+    "704": {
+      "route": "Treadmill pulse by stage",
+      "allow": false,
+      "definition": "The survey assigned one of eight exercise protocols, monitored the participant and adjusted the workload before recovery. A heart monitor on an ordinary gym treadmill gives a pulse but does not reproduce that supervised sequence.",
+      "reference": "https://wwwn.cdc.gov/nchs/data/nhanes/public/2003/manuals/cv_99-04.pdf#page=15",
+      "unverified": true,
+      "target": 704
+    },
+    "726": {
+      "route": "Treadmill pulse by stage",
+      "allow": false,
+      "definition": "The survey assigned one of eight exercise protocols, monitored the participant and adjusted the workload before recovery. A heart monitor on an ordinary gym treadmill gives a pulse but does not reproduce that supervised sequence.",
+      "reference": "https://wwwn.cdc.gov/nchs/data/nhanes/public/2003/manuals/cv_99-04.pdf#page=15",
+      "unverified": true,
+      "target": 726
+    },
+    "730": {
+      "route": "Treadmill pulse by stage",
+      "allow": false,
+      "definition": "The survey assigned one of eight exercise protocols, monitored the participant and adjusted the workload before recovery. A heart monitor on an ordinary gym treadmill gives a pulse but does not reproduce that supervised sequence.",
+      "reference": "https://wwwn.cdc.gov/nchs/data/nhanes/public/2003/manuals/cv_99-04.pdf#page=15",
+      "unverified": true,
+      "target": 730
+    },
+    "751": {
+      "route": "Treadmill pulse by stage",
+      "allow": false,
+      "definition": "The survey assigned one of eight exercise protocols, monitored the participant and adjusted the workload before recovery. A heart monitor on an ordinary gym treadmill gives a pulse but does not reproduce that supervised sequence.",
+      "reference": "https://wwwn.cdc.gov/nchs/data/nhanes/public/2003/manuals/cv_99-04.pdf#page=15",
+      "unverified": true,
+      "target": 751
+    },
+    "998": {
+      "route": "Routine sediment counts",
+      "allow": false,
+      "definition": "A typical urine report can describe the cells or casts in words or broad categories. The requested count by type and microscope field requires a specific sediment report. We found insufficient evidence that an ordinary service returns it routinely.",
+      "reference": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13810436/",
+      "unverified": true,
+      "target": 998
+    },
+    "1001": {
+      "route": "Routine sediment counts",
+      "allow": false,
+      "definition": "A typical urine report can describe the cells or casts in words or broad categories. The requested count by type and microscope field requires a specific sediment report. We found insufficient evidence that an ordinary service returns it routinely.",
+      "reference": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13810436/",
+      "unverified": true,
+      "target": 1001
+    },
+    "1018": {
+      "route": "Routine sediment counts",
+      "allow": false,
+      "definition": "A typical urine report can describe the cells or casts in words or broad categories. The requested count by type and microscope field requires a specific sediment report. We found insufficient evidence that an ordinary service returns it routinely.",
+      "reference": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13810436/",
+      "unverified": true,
+      "target": 1018
+    },
+    "1019": {
+      "route": "Extended automated differential",
+      "allow": false,
+      "definition": "Some analyzers enumerate immature granulocytes and nucleated red cells. A usual five-part differential can be issued without those channels or with only a flag. We could not establish routine delivery of a separate numerical result.",
+      "reference": "https://onlinelibrary.wiley.com/doi/10.1111/ijlh.12201",
+      "unverified": true,
+      "target": 1019
+    },
+    "1048": {
+      "route": "Extended automated differential",
+      "allow": false,
+      "definition": "Some analyzers enumerate immature granulocytes and nucleated red cells. A usual five-part differential can be issued without those channels or with only a flag. We could not establish routine delivery of a separate numerical result.",
+      "reference": "https://onlinelibrary.wiley.com/doi/10.1111/ijlh.12201",
+      "unverified": true,
+      "target": 1048
+    },
+    "1049": {
+      "route": "Extended automated differential",
+      "allow": false,
+      "definition": "Some analyzers enumerate immature granulocytes and nucleated red cells. A usual five-part differential can be issued without those channels or with only a flag. We could not establish routine delivery of a separate numerical result.",
+      "reference": "https://onlinelibrary.wiley.com/doi/10.1111/ijlh.12201",
+      "unverified": true,
+      "target": 1049
+    },
+    "1056": {
+      "route": "Cell width fields",
+      "allow": false,
+      "definition": "The usual red-cell distribution width in percent does not supply the absolute width in fL. Platelet count and mean volume do not supply the spread of platelet volumes. Both additional fields depend on analyzer and reporting policy, with too little evidence for a reliable route to the specific number across routine services.",
+      "reference": "https://onlinelibrary.wiley.com/doi/10.1111/ijlh.12201",
+      "unverified": true,
+      "target": 1056
+    },
+    "1072": {
+      "route": "Cell width fields",
+      "allow": false,
+      "definition": "The usual red-cell distribution width in percent does not supply the absolute width in fL. Platelet count and mean volume do not supply the spread of platelet volumes. Both additional fields depend on analyzer and reporting policy, with too little evidence for a reliable route to the specific number across routine services.",
+      "reference": "https://onlinelibrary.wiley.com/doi/10.1111/ijlh.12201",
+      "unverified": true,
+      "target": 1072
+    },
+    "1206": {
+      "route": "Quantitative rubella antibody",
+      "allow": false,
+      "definition": "Prenatal testing can give an immunity category only. A numeric result on a specified antibody scale is a separate requirement. Routine prenatal testing does not establish that an adult in general can obtain this result.",
+      "reference": "https://www.cdc.gov/rubella/php/laboratories/serology-testing.html",
+      "unverified": true,
+      "target": 1185
+    },
+    "1211": {
+      "route": "Quantitative RPR",
+      "allow": false,
+      "definition": "The usual screening path reports reactivity. The laboratory determines the endpoint by serial dilution when the result is reactive. Most screened people would get no numerical titer.",
+      "reference": "https://www.cdc.gov/mmwr/volumes/73/rr/rr7301a1.htm",
+      "unverified": true,
+      "target": 1211
+    },
+    "1216": {
+      "route": "Thyroid peroxidase antibodies",
+      "allow": false,
+      "definition": "Access is often conditional on an abnormal thyroid result or a specific autoimmune workup. Standalone antibody testing is available in individual markets. We could not establish comparable access through ordinary thyroid screening.",
+      "reference": "https://www.ouh.nhs.uk/immunology/diagnostic-tests/tests-catalogue/thyroid-antibodies/",
+      "unverified": true,
+      "target": 1216
+    },
+    "1217": {
+      "route": "IgA tissue transglutaminase",
+      "allow": false,
+      "definition": "This first-line serology can be ordered by a family doctor in established coeliac testing programs. Elsewhere access depends on a specialized testing service and some clinics only have rapid screening. We could not establish a routine path to a quantitative IgA result across settings.",
+      "reference": "https://bmjopengastro.bmj.com/content/12/1/e001900",
+      "unverified": true,
+      "target": 1217
+    },
+    "1595": {
+      "route": "Extra spirometry outputs",
+      "allow": false,
+      "definition": "These additional timing and flow fields require an extended flow–volume report. In the personal device checked, unlocking that version requires a supplier or manufacturer. The standard home report lacks the fields.",
+      "reference": "https://spirometry.com/media/dealer/MIR065%20spirobank%20smart%20NOXI/SpirobankSmart_EN_REV.2.8_V.pdf#page=5",
+      "unverified": true,
+      "target": 1595
+    },
+    "1596": {
+      "route": "Extra spirometry outputs",
+      "allow": false,
+      "definition": "These additional timing and flow fields require an extended flow–volume report. In the personal device checked, unlocking that version requires a supplier or manufacturer. The standard home report lacks the fields.",
+      "reference": "https://spirometry.com/media/dealer/MIR065%20spirobank%20smart%20NOXI/SpirobankSmart_EN_REV.2.8_V.pdf#page=5",
+      "unverified": true,
+      "target": 1596
+    },
+    "1597": {
+      "route": "Extra spirometry outputs",
+      "allow": false,
+      "definition": "These additional timing and flow fields require an extended flow–volume report. In the personal device checked, unlocking that version requires a supplier or manufacturer. The standard home report lacks the fields.",
+      "reference": "https://spirometry.com/media/dealer/MIR065%20spirobank%20smart%20NOXI/SpirobankSmart_EN_REV.2.8_V.pdf#page=5",
+      "unverified": true,
+      "target": 1597
+    },
+    "1598": {
+      "route": "Extra spirometry outputs",
+      "allow": false,
+      "definition": "These additional timing and flow fields require an extended flow–volume report. In the personal device checked, unlocking that version requires a supplier or manufacturer. The standard home report lacks the fields.",
+      "reference": "https://spirometry.com/media/dealer/MIR065%20spirobank%20smart%20NOXI/SpirobankSmart_EN_REV.2.8_V.pdf#page=5",
+      "unverified": true,
+      "target": 1598
+    },
+    "1614": {
+      "route": "Time from the largest forced vital capacity trial",
+      "allow": false,
+      "definition": "This requires expiratory time and vital capacity from each saved effort so the two can be paired. The standard home report lacks expiratory time and a summary of best values cannot identify that pair.",
+      "reference": "https://spirometry.com/media/dealer/MIR065%20spirobank%20smart%20NOXI/SpirobankSmart_EN_REV.2.8_V.pdf#page=5",
+      "unverified": true,
+      "target": 1595
+    },
+    "1615": {
+      "route": "Extra spirometry outputs",
+      "allow": false,
+      "definition": "These additional timing and flow fields require an extended flow–volume report. In the personal device checked, unlocking that version requires a supplier or manufacturer. The standard home report lacks the fields.",
+      "reference": "https://spirometry.com/media/dealer/MIR065%20spirobank%20smart%20NOXI/SpirobankSmart_EN_REV.2.8_V.pdf#page=5",
+      "unverified": true,
+      "target": 1615
+    }
+  }
+}

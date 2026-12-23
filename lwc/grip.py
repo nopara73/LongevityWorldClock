@@ -1,15 +1,9 @@
-"""Audit an omitted two-hand quantity without reopening the locked selection.
-
-The published bilateral sum, the sum of best technician-accepted attempts
-and the best single accepted attempt are distinct measurements. Compare them
-on identical participants using the age window already set for grip strength.
-"""
+"""Compare the best valid grip, valid bilateral sum and survey sum on identical people."""
 
 import numpy as np
 import pandas as pd
 
-from .age import curve
-from .files import RESULTS, read_json, write_json
+from .files import RESULTS, write_json
 from .lock import verify
 from .rank import compare
 from .source import harmonized_raw
@@ -43,31 +37,18 @@ def raw_grip():
     return pd.concat(records, verify_integrity=True)
 
 
-def profile(f, v):
-    return curve(
-        v.to_numpy(dtype=float),
-        f.weight.to_numpy(dtype=float),
-        f.wave.to_numpy(dtype=str),
-        f.age.to_numpy(dtype=int),
-        False,
-    )
-
-
 def run():
     verify()
-    r = read_json(RESULTS / "phases.json")["rows"]
-    ages = {x["sex"]: x for x in r if x["metric"] == 53 and x["r10"]}
     raw = raw_grip()
     out = {
         "raw": 1221,
         "comparison": 53,
-        "age_source": "single-hand baseline window",
+        "age_source": "whole examination sample",
         "variables": {
             "best": "best valid single hand",
             "both": "sum of two valid hand maxima",
             "published": "official MGDCGSZ",
         },
-        "profiles": {},
         "development": {},
         "audit": {},
     }
@@ -85,11 +66,8 @@ def run():
             common = t.dropna()
             base = base.loc[common.index].copy()
             base["weight"] = w.loc[base.index, 53]
-            if part == "development":
-                out["profiles"][side] = {k: profile(base, common[k]) for k in t}
-            age = ages[sex]
-            a = base[base.age.between(age["first_age"], age["last_age"] or 79)]
-            if set(a.wave.unique()) != {"G", "H"} or age["sign"] != -1:
+            a = base
+            if set(a.wave.unique()) != {"G", "H"}:
                 raise ValueError("Verify grip protocol and orientation")
             inputs = common.loc[a.index]
             scores = {k: -inputs[k].to_numpy(dtype=float) for k in common}

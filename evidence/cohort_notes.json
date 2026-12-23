@@ -26,8 +26,11 @@
         "Vital status": "https://wwwn.cdc.gov/Nchs/data/nhefs/1992vital.pdf",
         "Lab codes": "https://wwwn.cdc.gov/Nchs/data/nhanes1/4800.pdf#page=45",
         "Lab protocol": "https://wwwn.cdc.gov/Nchs/data/nhanes1/manuals/15a71_73.pdf#page=141",
-        "ESR units": "https://pubmed.ncbi.nlm.nih.gov/8426384/"
-      }
+        "ESR units": "https://pubmed.ncbi.nlm.nih.gov/8426384/",
+        "Pressure in the eye": "https://wwwn.cdc.gov/nchs/data/nhanes1/4161.pdf#page=47"
+      },
+      "clinical": false,
+      "role": "Development and internal test"
     },
     {
       "title": "NHANES II",
@@ -37,7 +40,7 @@
       "country": "United States",
       "period": "1976–80",
       "access": "Public CDC files",
-      "details": "The mortality study followed participants aged 30 and over through 1992. We matched all 9,252 IDs and checked age, sex, stratum, sampling unit and weight on three examination tapes. Two records lacked usable dates. Younger adults inform the curves.",
+      "details": "The mortality study followed participants aged 30 and over through 1992. We matched all 9,252 IDs and checked age, sex, stratum, sampling unit and weight on three examination tapes. Two records lacked usable dates.",
       "caveat": "We used seated pressures, removed flagged imputations and required a morning draw after a recorded 10–16 hour fast for fasting measures. Serum creatinine has substantial nonresponse and incomplete lab quality records.",
       "links": {
         "Study": "https://wwwn.cdc.gov/nchs/nhanes/nhanes2/Default.aspx",
@@ -45,7 +48,9 @@
         "Lab codes": "https://wwwn.cdc.gov/nchs/data/nhanes2/5411.pdf",
         "Examination": "https://wwwn.cdc.gov/nchs/data/nhanes2/5302.pdf",
         "Anthropometry": "https://wwwn.cdc.gov/nchs/data/nhanes2/5301.pdf"
-      }
+      },
+      "clinical": false,
+      "role": "Development and internal test"
     },
     {
       "title": "NHANES III",
@@ -60,7 +65,9 @@
       "links": {
         "Study": "https://wwwn.cdc.gov/nchs/nhanes/nhanes3/Default.aspx",
         "Mortality": "https://www.cdc.gov/nchs/linked-data/mortality-files/"
-      }
+      },
+      "clinical": false,
+      "role": "Development, internal test and US reference"
     },
     {
       "title": "Continuous NHANES",
@@ -81,8 +88,12 @@
       "caveat": "US public mortality files through 2019 contain some perturbed follow-up times. A field can be absent because a test was unavailable, the participant was ineligible, or the reading did not meet the protocol.",
       "links": {
         "Study": "https://www.cdc.gov/nchs/nhanes/",
-        "Mortality": "https://www.cdc.gov/nchs/linked-data/mortality-files/"
-      }
+        "Mortality": "https://www.cdc.gov/nchs/linked-data/mortality-files/",
+        "Handgrip protocol": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2011/DataFiles/MGX_G.htm",
+        "Lipid methods": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/TRIGLY_J.htm"
+      },
+      "clinical": false,
+      "role": "Development, internal test and US reference"
     },
     {
       "title": "Continuous NHANES",
@@ -98,7 +109,9 @@
       "links": {
         "Study": "https://www.cdc.gov/nchs/nhanes/",
         "Mortality": "https://www.cdc.gov/nchs/linked-data/mortality-files/"
-      }
+      },
+      "clinical": false,
+      "role": "Later validation and US reference"
     },
     {
       "title": "CRELES, original cohort",
@@ -113,7 +126,9 @@
       "links": {
         "Study": "https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/7AUOAO",
         "Mortality file": "https://dataverse.harvard.edu/file.xhtml?fileId=11002819"
-      }
+      },
+      "clinical": false,
+      "role": "Development and internal test"
     },
     {
       "title": "CRELES, retirement cohort",
@@ -128,7 +143,9 @@
       "links": {
         "Study": "https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/7AUOAO",
         "Mortality file": "https://dataverse.harvard.edu/file.xhtml?fileId=11002819"
-      }
+      },
+      "clinical": false,
+      "role": "Development and internal test"
     },
     {
       "title": "Hidaka",
@@ -142,7 +159,9 @@
       "caveat": "The original authors excluded people with some illnesses. Most samples were nonfasting. We did not treat a single pressure field as the mean of two seated readings. The Japanese cohorts use unit weights and individual sampling units.",
       "links": {
         "Study and S1 data": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0265637"
-      }
+      },
+      "clinical": false,
+      "role": "Development and internal test"
     },
     {
       "title": "Nomura",
@@ -156,21 +175,236 @@
       "caveat": "The paper’s total days differ from the worksheet sum. We used the individual durations, whose mean agrees with the report. Thigh circumference was measured below the gluteal fold. We excluded it from the mid-thigh ratio.",
       "links": {
         "Study and data": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0292287"
+      },
+      "clinical": false,
+      "role": "Development and internal test"
+    },
+    {
+      "title": "Olmsted County free light chain study",
+      "country": "United States",
+      "period": "1995–2003",
+      "waves": [
+        "Olmsted-1995",
+        "Olmsted-1996",
+        "Olmsted-1997",
+        "Olmsted-1998",
+        "Olmsted-1999",
+        "Olmsted-2000",
+        "Olmsted-2001",
+        "Olmsted-2002",
+        "Olmsted-2003"
+      ],
+      "access": "Public survival package",
+      "clinical": false,
+      "role": "Development and internal test",
+      "details": "The public half-sample supplies serum creatinine and time in days to death or last follow-up. Comparisons stay within sampling year.",
+      "caveat": "We left out other Olmsted County files with possible participant overlap. The reporting unit for creatinine was checked against the study documentation.",
+      "links": {
+        "Study": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3538473/",
+        "Dictionary": "https://stat.ethz.ch/R-manual/R-devel/library/survival/html/flchain.html"
       }
     },
     {
-      "title": "NHANES, age profiles",
-      "waves": [
-        "US-2021"
-      ],
+      "title": "Health ABC energy expenditure substudy",
       "country": "United States",
-      "period": "2021–23",
-      "access": "Public CDC files",
-      "details": "The DHEA-S assay uses phlebotomy weights. Automated arm pressure and pulse averages require at least two positive cuff readings and use examination weights. We linked both files to demographics by examination ID.",
-      "caveat": "No matching public death linkage was available. These records contribute no deaths or pairs.",
+      "period": "1997–2000",
+      "waves": [
+        "HealthABC-EE1",
+        "HealthABC-EE2",
+        "HealthABC-EE3"
+      ],
+      "access": "Public study supplement",
+      "clinical": false,
+      "role": "Development and internal test",
+      "details": "We used the rapid 20-metre walk and weight at the visit corresponding to enrolment. The usual-speed walk and the full performance battery stop at Step 4. Year two supplies two grip trials per hand. An earlier valid maximum can supply the single-test comparison when a later trial is missing.",
+      "caveat": "Follow-up includes only participants who reached the energy expenditure substudy. Both people must have entered it before the first death in a pair. We verified follow-up times against the corresponding status update. We never put two visits into one profile.",
       "links": {
-        "Laboratory methods": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2021/DataFiles/TST_L.htm",
-        "Automated measurements": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2021/DataFiles/BPXO_L.htm"
+        "Study": "https://doi.org/10.1371/journal.pone.0186289",
+        "Grip protocol": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3760384/",
+        "Rapid walking protocol": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6232847/"
+      }
+    },
+    {
+      "title": "Flemish dialysis cohort",
+      "country": "Belgium",
+      "period": "2016–18",
+      "waves": [
+        "Flanders-HD"
+      ],
+      "access": "Public study supplement",
+      "clinical": true,
+      "role": "Development and internal test",
+      "details": "Patients on haemodialysis had a six-minute walk and handgrip testing. The grip reading is the best of three efforts with the arm away from the vascular access. Follow-up is in days.",
+      "caveat": "A zero for someone unable to complete the walk and a penalty for a failed chair test are administrative codes. They are not timed performances.",
+      "links": {
+        "Study": "https://doi.org/10.1371/journal.pone.0268115"
+      }
+    },
+    {
+      "title": "MUSIC",
+      "country": "Spain",
+      "period": "2003–04",
+      "waves": [
+        "MUSIC-2003"
+      ],
+      "access": "Open PhysioNet release 1.0.1",
+      "clinical": true,
+      "role": "Development and internal test",
+      "details": "Eight clinics enrolled heart failure patients. We used resting ECG intervals and derived five-minute heart rate variability from verified sinus recordings. We used the recorded days to death or last observation, censoring at transplant or loss.",
+      "caveat": "These patients were under cardiac care. The recordings cannot establish the performance of an overnight wrist sensor. The separate INCART database tests beat detection and contributes no deaths.",
+      "links": {
+        "Study": "https://physionet.org/content/music-sudden-cardiac-death/1.0.1/",
+        "Field definitions": "https://cinc.org/archives/2024/pdf/CinC2024-355.pdf"
+      }
+    },
+    {
+      "title": "Houston Alzheimer’s center",
+      "country": "United States",
+      "period": "1989–2008",
+      "waves": [
+        "Houston-ADMDC"
+      ],
+      "access": "Public study supplement",
+      "clinical": true,
+      "role": "Development and internal test",
+      "details": "The initial Mini-Mental State Examination score, age at baseline and follow-up in years are linked to vital status. We checked the sex coding against the paper.",
+      "caveat": "These scores come from patients with Alzheimer’s disease. The Houston data do not let us compare the cognitive score with blood markers in the same participants. The Utano study does, in patients with Parkinson’s disease. Neither sample represents adults without these conditions.",
+      "links": {
+        "Study": "https://doi.org/10.1371/journal.pone.0160671"
+      }
+    },
+    {
+      "title": "Shinshu IMPACT-ABI",
+      "country": "Japan",
+      "period": "2005–12",
+      "waves": [
+        "Shinshu-IMPACT"
+      ],
+      "access": "Public study supplement",
+      "clinical": true,
+      "role": "Development and internal test",
+      "details": "We used all-cause mortality and days to death or last follow-up in a cardiology cohort. We checked recorded height and weight against BMI and accepted hemoglobin in g/dL.",
+      "caveat": "We omitted inconsistent units and implausible values. We did not infer laboratory units from a column heading alone.",
+      "links": {
+        "Study": "https://doi.org/10.1371/journal.pone.0177609"
+      }
+    },
+    {
+      "title": "Birmingham chronic kidney disease study",
+      "country": "United Kingdom",
+      "period": "2011–14",
+      "waves": [
+        "Birmingham-CKD"
+      ],
+      "access": "Public study supplement",
+      "clinical": true,
+      "role": "Development and internal test",
+      "details": "The serum substudy records C-reactive protein, BMI and days to death or last contact. We verified that the identifiers matched across its two blocks.",
+      "caveat": "We omitted measurements that determined kidney disease eligibility. The worksheet provides BMI without both component readings.",
+      "links": {
+        "Study": "https://doi.org/10.1371/journal.pone.0204239"
+      }
+    },
+    {
+      "title": "Kitano Hospital echocardiography series",
+      "country": "Japan",
+      "period": "2013",
+      "waves": [
+        "Kitano-2013"
+      ],
+      "access": "Public study supplement",
+      "clinical": true,
+      "role": "Development and internal test",
+      "details": "We checked sex codes against the published subgroup. Vital status and follow-up in years accompany BMI in the full examination series.",
+      "caveat": "Seventeen implausible BMI entries were left blank. Without height and weight, the remaining BMI readings inform individual tests only.",
+      "links": {
+        "Study": "https://doi.org/10.1371/journal.pone.0203227"
+      }
+    },
+    {
+      "title": "MIMIC-IV demonstration cohort",
+      "country": "United States",
+      "period": "2008–19",
+      "waves": [
+        "Boston-MIMIC"
+      ],
+      "access": "Public PhysioNet demonstration files",
+      "clinical": true,
+      "role": "Development and internal test",
+      "details": "We linked hospital tests and initial emergency observations to the first admission. Follow-up starts at measurement and ends at recorded death or one year after the last discharge. We used the first available draw of each analyte for the individual tests.",
+      "caveat": "Joint fitting uses only the admission day. Different dates cannot be combined into one visit. Recorded years are shifted and follow-up is limited by the data release.",
+      "links": {
+        "Study": "https://physionet.org/content/mimic-iv-demo/2.2/",
+        "Emergency observations": "https://physionet.org/content/mimic-iv-ed-demo/2.2/",
+        "Followup": "https://physionet.org/content/mimiciv/2.2/"
+      }
+    },
+    {
+      "title": "Goiânia Older Adult Project",
+      "country": "Brazil",
+      "period": "2008",
+      "waves": [
+        "Goiania-2008"
+      ],
+      "clinical": false,
+      "role": "Development and internal test",
+      "access": "Public study supplement, field-restricted import",
+      "details": "Community recruitment through primary care. The 2018 follow-up records 219 survivors and 145 deaths. Only 142 deaths have a duration in days. We verified the separate days-to-death and days-alive fields and kept 361 complete follow-ups before age restrictions.",
+      "caveat": "There are two stored pairs of seated pressures. The measurement protocol describes three trials. We used the mean of the two stored pairs without assigning a trial number. The published person-time rate does not reconcile with the available durations. Without complete survey design information we weighted participants equally.",
+      "links": {
+        "Study": "https://doi.org/10.1371/journal.pone.0240104",
+        "Baseline survey": "https://pubmed.ncbi.nlm.nih.gov/21109910/",
+        "Pressure protocol": "https://assets-eu.researchsquare.com/files/rs-1314515/v1/56c60d36-9e10-45f9-8eef-228837e5585a.pdf?c=1644247428#page=4"
+      }
+    },
+    {
+      "title": "Utano Parkinson’s cohort",
+      "country": "Japan",
+      "period": "2004–2007",
+      "waves": [
+        "Utano-PD"
+      ],
+      "access": "Dryad, sign-in required",
+      "clinical": true,
+      "role": "Development and internal test",
+      "details": "The 313 records match uniquely across three worksheets using eight shared fields across the first two and verifying survival days and outcome in the third. The study recorded 56 deaths. We used individual follow-up to death, transfer or the end of observation in 2014. Of the 276 adults aged 20–79, 234 had both CRP and a 30-point MMSE score.",
+      "caveat": "The mean follow-up in the file is 1,749 days, about four days shorter than in the article. The paper labels albumin in mg/dL, but uses 4.0 as its split. We interpreted these values as g/dL. This unit is inferred. The analysis without clinical cohorts omits this source.",
+      "links": {
+        "Study": "https://doi.org/10.1371/journal.pone.0134118",
+        "Workbook": "https://datadryad.org/dataset/doi%3A10.5061/dryad.63vc5",
+        "Albumin units": "https://medlineplus.gov/ency/article/003480.htm"
+      }
+    },
+    {
+      "title": "Swiss community-acquired pneumonia trial",
+      "country": "Switzerland",
+      "period": "2009–2013",
+      "waves": [
+        "Swiss-CAP"
+      ],
+      "access": "Public study supplement",
+      "clinical": true,
+      "role": "Development and internal test",
+      "details": "The supplement pairs admission blood counts, sodium and respiratory rate with hospital stay and in-hospital death for 580 people. Of 356 aged 20–79, five died in hospital.",
+      "caveat": "We censored survivors at the recorded stay, which never exceeds 30 days. Fixed 30- and 90-day outcomes do not give the timing of deaths after discharge. Healthier patients may leave hospital earlier.",
+      "links": {
+        "Study": "https://doi.org/10.1371/journal.pone.0157350"
+      }
+    },
+    {
+      "title": "Tongji Hospital COVID-19 cohort",
+      "country": "China",
+      "period": "2020",
+      "waves": [
+        "Wuhan"
+      ],
+      "access": "Public study supplement",
+      "clinical": true,
+      "role": "Development and internal test",
+      "details": "The supplement includes 138 admissions, 25 in-hospital deaths and 135 lengths of stay. We censored survivors at discharge. For ages 20–79 there were 123 usable durations and 18 deaths.",
+      "caveat": "Three people who died had no recorded duration. We omitted those survival comparisons. The outcome describes acute illness, and discharge may depend on recovery.",
+      "links": {
+        "Study": "https://doi.org/10.1371/journal.pone.0243195"
       }
     }
   ]

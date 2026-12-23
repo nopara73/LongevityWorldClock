@@ -2,6 +2,7 @@
 
 import hashlib
 import json
+from collections import Counter
 
 import numpy as np
 import pandas as pd
@@ -9,8 +10,8 @@ import pytest
 
 from lwc import source
 from lwc.catalogue import lookup, replay
-from lwc.compare_access import BEHAVIOR, BEHAVIOR_LOCK, LAST, LAST_LOCK, LOCK, PRIOR
-from lwc.files import RESULTS, ROOT, read_json, sha256
+from lwc.compare_access import BEFORE_LOCK, BEHAVIOR, BEHAVIOR_LOCK, LAST, LAST_LOCK, LOCK, PRIOR
+from lwc.files import ROOT, read_json
 from lwc.inputs import FIELDS
 from lwc.measure import continuous, design_weight
 from lwc.score import formula
@@ -45,14 +46,30 @@ def test_every_previously_excluded_exposure_is_accounted_for():
     _, stages, _ = replay()
     active = stages[2] & exposure
     grouped = archived.grouped.metrics.keys() & exposure
-    assert (len(active), len(grouped)) == (153, 403) and active | grouped == exposure
-    assert active <= stages[2] - stages[3]
+    merged = archived.retired.keys() & exposure
+    assert len(active) + len(merged) == 153 and len(grouped) == 403
+    assert active | grouped | merged == exposure
+    assert all(set(archived.retired[i]["metrics"]) <= active for i in merged)
+
+    def exits(keys):
+        return Counter(archived.metric(k)["exit"] + 1 for k in keys)
+
+    # The historical labels cover both short-lived proxies and retained toxicants.
+    assert exits(active) == {4: 105, 5: 11, 6: 32}
     assert {804, 817, 828, 837} <= set(ledger["external_readings"]) <= active
-    assert set(revised["behavior"]["dose"]) <= stages[2] - stages[3]
-    assert all(archived.metric(k)["exit"] == 3 for k in grouped)
+    targets = {
+        j
+        for i in revised["behavior"]["dose"]
+        for j in archived.retired.get(i, {"metrics": [i]})["metrics"]
+    }
+    assert targets <= stages[2]
+    assert exits(targets) == {4: 116, 5: 12, 6: 33}
+    assert exits(grouped) == {4: 254, 5: 140, 6: 9}
     assert set(revised["behavior"]["dose_archived"]) <= archived.grouped.metrics.keys()
     assert not {1459} & stages[1] and 1436 in stages[1]
-    assert {1512, 1517, 1530, 2125, 2376, 2377, 1488} <= stages[2] - stages[3]
+    assert {1517, 1488} <= stages[2] - stages[3]
+    assert {2026, 2028, 2313, 2376, 2377} <= stages[3] - stages[4]
+    assert {1512, 1530, 2125, 2145, 2225, 2226, 2227, 2230, 2475} <= stages[4] - stages[5]
     assert {7, 81, 83, 111, 117} <= stages[3]
     for side in ("men", "women"):
         assert {1512, 2125} <= set(revised["study"]["finalists"][side])
@@ -61,19 +78,26 @@ def test_every_previously_excluded_exposure_is_accounted_for():
 
 def test_walk_and_performance_protocols():
     _, stages, _ = replay()
-    assert {39, 64, 911, 6472, 942, 943} <= stages[3]
+    assert {39, 911, 6472, 6860} <= stages[3]
     review = read_json(ROOT / "provenance/screening-revision.json")["behavior"]
     nine = {7132, 7133, 7134, 7198, 47, 6547, 6883, 6953, 6510}
     assert nine == set(review["activity"]) <= stages[2] - stages[3]
     assert {42, 75, 6481, 6550, 7066} == set(review["borderline"]) <= stages[3]
-    assert set(review["prior"]) - stages[3] == nine | set(review["dose"])
-    assert stages[3] - set(review["prior"]) == {7199, 7200, 7201}
+    chosen = {63, 64, 870, 903, 916, 1849, 1850, 6538, 6920, 7476, 7477}
+    assert chosen <= stages[2] - stages[3]
+    historical = Ledger()
+    for old in (942, 943):
+        assert historical.metric(old)["equivalents"][0]["metric"] == 64
     assert {7197, 40, 43, 44, 46, 49, 524} <= stages[2] - stages[3]
-    assert {39, 64, 911} <= stages[7]
+    assert {39, 6860, 911} <= stages[7]
     measures = catalogue()["metrics"]
-    assert measures[64]["exit"] == measures[39]["exit"] == 8
-    assert measures[911]["women"]["mortality"]["pass"]
-    assert "usual" in lookup("linkage")[64]["detail"].lower()
+    assert measures[39]["exit"] == 8
+    assert measures[64]["exit"] == 3 and 64 not in lookup("linkage")
+    assert (
+        measures[911]["women"]["mortality"]["n"]
+        and not measures[911]["women"]["mortality"]["predicts"]
+    )
+    assert "rapid" in lookup("linkage")[6860]["detail"].lower()
     # These synthetic times make the short split appear much faster than the full walk.
     for wave, column in (("A", "MSXWTIME"), ("B", "MSXW20TM")):
         frame = pd.DataFrame(
@@ -91,7 +115,7 @@ def test_walk_and_performance_protocols():
         continuous(
             frame, readings.__setitem__, lambda k, out=readings, blank=empty: out.get(k, blank)
         )
-        np.testing.assert_allclose(readings[64], [1.0, np.nan, np.nan])
+        assert 64 not in readings and 6860 not in readings
         assert readings.get(911, empty).isna().all()
 
 
@@ -133,13 +157,15 @@ def test_metals_use_their_actual_subsamples():
     assert design_weight(d, "J", 2168).item() == 5
 
 
-def test_paired_updates_belong_to_this_fit():
+def test_historical_paired_updates_belong_to_their_own_edition():
+    archived = read_json(ROOT / "provenance/edition-comparison.json")["baseline"]
+    assert archived["lock"] == BEFORE_LOCK
     for stem, tag, digest in (("revision", LAST, LAST_LOCK), ("access", PRIOR, LOCK)):
         records = read_json(ROOT / f"provenance/{stem}-comparison.json")
         assert records["prior"] == tag and records["prior_lock"] == digest
-        assert records["current_lock"] == sha256(RESULTS / "lock.json")
+        assert records["current_lock"] == BEFORE_LOCK
         for side in ("men", "women"):
-            audit = read_json(RESULTS / f"audit-{side}.json")
+            audit = archived[side]
             for group in ("audit", "later"):
                 row = records[side][group]["all"]
                 assert 0 < row["pairs"] <= audit[group]["all"]["pairs"]
@@ -156,13 +182,12 @@ def test_paired_updates_belong_to_this_fit():
 
 def test_measurement_guide_tracks_the_actual_arrays():
     body = measurements(Study())
-    common, women = body.split("| Also needed for women |")
-    assert "| Also needed for men |" not in body
-    men = ""
+    common, grouped = body.split("| Also needed for men |")
+    men, women = grouped.split("| Also needed for women |")
     for side, more in (("men", men), ("women", women.split("## Shared")[0])):
         cells = [
             tuple(c.strip() for c in line.split("|")[1:3])
-            for line in (common + more).splitlines()
+            for line in (common + "\n" + more).splitlines()
             if line.startswith("| ") and "What to enter" not in line
         ]
         fields = formula(side)["fields"]

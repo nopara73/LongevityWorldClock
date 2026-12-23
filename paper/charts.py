@@ -4,54 +4,6 @@ from .layout import GOLD, INK, LIGHT, SB, SEX, SLATE, TEAL, WHITE, L, R, S
 from .study import LABELS, SIDES, grid, signed, term_name, value
 
 
-def blood_pressure_plot(doc, profiles, top):
-    """One cuff, two age patterns. Each line uses development observations only."""
-    for offset, (metric, label, ticks) in enumerate(
-        (
-            (7, "Systolic pressure", (100, 115, 130, 145)),
-            (8, "Diastolic pressure", (60, 65, 70, 75, 80)),
-        )
-    ):
-        start = L + offset * 271
-        left, right = start + 30, start + 239
-        bottom = top + 138
-        doc.text(start, top, label, SB, 10.3, INK)
-        doc.text(right, top, "mmHg", S, 8.6, SLATE, "right")
-
-        def xx(age, x0=left, x1=right):
-            return x0 + (x1 - x0) * (age - 20) / 59
-
-        def yy(value, scale=ticks, base=bottom):
-            return base - 112 * (value - scale[0]) / (scale[-1] - scale[0])
-
-        for tick in ticks:
-            doc.line(left, yy(tick), right, yy(tick), LIGHT)
-            doc.text(left - 8, yy(tick) + 3, tick, S, 8, SLATE, "right")
-        for age in (20, 30, 40, 50, 60, 70, 79):
-            doc.text(xx(age), bottom + 14, age, S, 8, SLATE, "center")
-        doc.text(
-            (left + right) / 2, bottom + 30, "Age at examination (years)", S, 8.3, SLATE, "center"
-        )
-        for sex, side in enumerate(SIDES, 1):
-            row = profiles[sex, metric]["reference"]
-            line = [(xx(j + row["start"]), yy(val)) for j, val in enumerate(row["values"])]
-            doc.path(line, SEX[side], 1.8, dash=[4, 2] if sex == 2 else None)
-            if metric == 8:
-                i = row["values"].index(max(row["values"]))
-                a, b = line[i]
-                doc.dot(a, b, 3.4, SEX[side], WHITE, 0.9)
-                doc.text(
-                    a,
-                    b - 8 if sex == 1 else b + 14,
-                    str(i + row["start"]),
-                    SB,
-                    8.25,
-                    SEX[side],
-                    "center",
-                )
-    return top + 186
-
-
 def budget_plot(doc, study, top):
     """Show the choice on training folds separately from the held-out comparison."""
     bound = max(len(study[s]["path"]["curve"]) for s in SIDES)

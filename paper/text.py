@@ -2,7 +2,7 @@
 
 import math
 
-from lwc.inputs import FIELDS, compute
+from lwc.inputs import DERIVED, FIELDS, compute, ingredients
 from lwc.score import contribution
 from lwc.years import FLOOR
 
@@ -84,14 +84,13 @@ def readme(info, study):
     steps = [f"{i}. [{title}](docs/{slug}.md)" for i, (title, slug) in enumerate(STEPS, 1)]
     steps[0] += (
         f"<br>We consider ~{study.dna_scale} possible ways a human being can be described. "
-        f"Of these, we identify {study.screen['raw']:,} as relevant."
-    )
-    steps[1] += (
-        "<br>We eliminate duplicates, remove subjective assessments and replace qualitative "
-        "concepts with measurable quantities wherever possible. "
-        f"{study.screen['rounds'][1]:,} biomarkers remain."
+        f"Of these, we identify [{study.screen['raw']:,}]({reader(info, 'inventory/individual')}) as relevant."
     )
     descriptions = {
+        2: (
+            "We eliminate duplicates, remove subjective assessments and replace qualitative "
+            "concepts with measurable quantities wherever possible."
+        ),
         3: (
             "Most second-generation aging clocks we reviewed use chronological age as an input. "
             "If we’re trying to measure how old you are biologically, telling the clock how old you "
@@ -103,10 +102,18 @@ def readme(info, study):
         ),
         5: "We want targets we can actually do something about.",
         6: (
-            "We want measurements that are widely available and reasonably affordable. "
+            "We want measurements that are widely available. "
             "To make this less arbitrary, we use routine bloodwork as our benchmark for "
-            "both cost and accessibility."
+            "accessibility."
         ),
+        7: "We excluded measurements with no documented recommendation for their use.",
+        8: (
+            "We want well-researched biomarkers. We use the existence of a dedicated "
+            "systematic review or meta-analysis as a proxy for that."
+        ),
+        9: "We need to know each person’s age and sex at the time of measurement, how long they were followed and whether they died during that period.",
+        10: "We can argue endlessly about what constitutes good health. Death leaves considerably less room for interpretation.",
+        11: "If our data suggest that higher LDL cholesterol is better, we’d rather question our data than recommend raising LDL cholesterol.",
     }
     for number, description in descriptions.items():
         url = reader(info, f"step-{number}/kept")
@@ -117,6 +124,43 @@ def readme(info, study):
         parts.append("### " + GROUPS[first])
         parts.append("\n".join(steps[first - 1 : end - 1]))
     return "\n\n".join(parts) + "\n"
+
+
+def calculations(formula, example):
+    """Show the actual arithmetic for every derived quantity in the public score."""
+    expressions = {
+        27: "{0} ÷ ({1} ÷ 100)²",
+        31: "{0} ÷ {1}",
+        6638: "({0} ÷ 100) ÷ (({1} ÷ ({2} ÷ 100)²)^(2/3) × √({2} ÷ 100))",
+        6639: "({0} ÷ 100) ÷ (0.109 × √(100 × {1} ÷ {2}))",
+        7482: "14.89 × {0} + 41.7 × min(1, {1} ÷ ({2} − 100 − ({2} − 150) ÷ "
+        + ("4" if formula["sex"] == 1 else "2.5")
+        + "))",
+        83: "{0} ÷ {1}",
+        103: "10 × {0} ÷ {1}",
+        104: "10 × {0} ÷ {1}",
+        118: "100 × {0} ÷ {1}",
+        6641: "{0} ÷ {1}",
+        7048: "{0} ÷ {1}",
+        7052: "{0} ÷ √{1}",
+        7235: "{0} + 0.8 × (4 − {1})",
+        7414: "{0} − {1}",
+    }
+    rows = [
+        "| Derived measurement | Calculation in the units above | Example | Result |",
+        "|---|---|---|---:|",
+    ]
+    for term in formula["terms"]:
+        k = term["metric"]
+        if k in DERIVED:
+            names = ingredients(k)
+            expr = expressions[k]
+            title, unit = LABELS[k][1:]
+            symbols = expr.format(*(FIELDS[name][0] for name in names))
+            numbers = expr.format(*(example[name] for name in names))
+            result = compute(k, example, formula["sex"])
+            rows.append(f"| {title} | {symbols} | {numbers} | {value(result, 5)} {unit} |")
+    return "\n".join(rows)
 
 
 def spec(info, study, side):
@@ -131,6 +175,8 @@ def spec(info, study, side):
         if n
         else "**No participant had every measurement.** The performance of the complete equation is unknown."
     )
+    if side == "women":
+        intro += " **[Unsuitable during pregnancy](interpretation.md#pregnancy).**"
     parts = [
         f"# {side.title()} · {len(f['fields'])} inputs, {len(f['terms'])} curves",
         f"[Follow a complete example]({reader(info, 'years/' + side)}) · "
@@ -162,16 +208,8 @@ def spec(info, study, side):
         [
             "\n".join(fields),
             "## How the curves add up",
-            "Multiply urine albumin in mg/L by 100 and divide by urine creatinine in mg/dL. "
-            "Divide waist by thigh using centimetres for both. "
-            + (
-                "Estimate mid-arm muscle circumference in cm by subtracting π times the triceps skinfold in mm divided by 10 from arm circumference in cm."
-                if side == "men"
-                else "For the triglyceride–glucose index (TyG), take the natural log of fasting triglycerides × fasting glucose ÷ 2, both in mg/dL. "
-                "Multiply TyG by waist in cm for TyG–waist. For lipid accumulation product, subtract 58 from waist in cm. "
-                "If the difference is zero or negative, use 1 instead. Multiply by fasting triglycerides in mg/dL and by 0.01129."
-            ),
-            "Each row adds one value to the score. The last column counts the development "
+            calculations(f, d["example"]),
+            "Each row below adds one value to the score. The last column counts the development "
             "folds in which that term appeared at the chosen budget.",
         ]
     )
@@ -220,7 +258,12 @@ def spec(info, study, side):
             "is unknown. Values below are rounded for inspection. "
             "Use the linked JSON for calculation. Each interval stores four polynomial "
             "coefficients in descending powers of distance from the left knot in $z$. "
-            "The sum has no additional intercept.",
+            "The sum has no additional intercept."
+            + (
+                " For a measured sedimentation rate of 0 mm/h, the limiting value from above is the left boundary height plus its outward slope. This is an extrapolation."
+                if any(t["metric"] == 135 and t["log"] for t in f["terms"])
+                else ""
+            ),
             "\n".join(gridrows),
             "\n".join(curve_table),
             "## Alternative with more measured cases",

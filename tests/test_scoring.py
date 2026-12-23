@@ -14,10 +14,10 @@ from lwc.inputs import bill, compute, ingredients
 from lwc.score import biological_age, contribution, evaluate, formula, parse_values, score
 
 CASES = [
-    ("men", "primary", 0.2811276674521561),
-    ("women", "primary", -0.15860970245142525),
-    ("men", "common", 0.516686765072389),
-    ("women", "common", -0.158328795036273),
+    ("men", "primary", 0.1660712958059822),
+    ("women", "primary", -0.3889569579433717),
+    ("men", "common", 0.5354566605507234),
+    ("women", "common", -0.2451703599874283),
 ]
 
 
@@ -60,6 +60,7 @@ def test_release_equations(sex, family, target):
         {},
         {**values, "albumin": False},
         {**values, "rdw": float("nan")},
+        {**values, "rdw": 10**500},
         {**values, "urine_creatinine": 0},
         {**values, "waist": 1e6},
     ):
@@ -81,17 +82,31 @@ def test_invalid_input():
         score("women", {**read_json(example("women", "primary")), "height": 0})
     with pytest.raises(ValueError):
         score("men", {**read_json(example("men", "primary")), "a1c": 101})
+    for side in ("men", "women"):
+        with pytest.raises(ValueError):
+            score(side, {**read_json(example(side, "primary")), "height": 1e-310})
+
+
+def test_sedimentation_rate_zero_is_an_extrapolated_observation():
+    f = formula("women")
+    values = read_json(example("women", "primary"))
+    observed = evaluate(f, dict(values, esr=0))
+    near = evaluate(f, dict(values, esr=1e-100))
+    assert observed["score"] == near["score"]
+    assert [(v["metric"], v["value"]) for v in observed["extrapolated"]] == [(135, 0)]
     with pytest.raises(ValueError):
-        score("women", {**read_json(example("women", "primary")), "height": 1e-310})
+        evaluate(f, dict(values, esr=-0.01))
+    with pytest.raises(ValueError):
+        evaluate(f, dict(values, esr="<1"))
 
 
 def test_waist_and_ratio_extrapolate_independently():
     f = formula("women")
     values = read_json(example("women", "primary"))
-    # The earlier edition flagged 50 cm on its own. It is now in training support.
+    # A small waist can still be inside the support of all five terms.
     original = evaluate(f, {**values, "waist": 50})
     assert not original["extrapolated"]
-    assert original["score"] == pytest.approx(-0.064494851, abs=1e-10)
+    assert original["score"] == pytest.approx(-0.36011019418881, abs=1e-10)
     both = {**values, "waist": 35}
     result = evaluate(f, both)
     terms = {t["metric"]: t for t in f["terms"]}
@@ -105,16 +120,20 @@ def test_waist_and_ratio_extrapolate_independently():
             35 / math.sqrt(62),
         ]
     )
-    assert result["score"] == pytest.approx(-0.05465690816000137, abs=1e-12)
+    assert result["score"] == pytest.approx(-0.35675670187789177, abs=1e-12)
     with pytest.warns(UserWarning, match="Extrapolated"):
-        assert biological_age("women", both) == pytest.approx(25.9539738075, abs=1e-10)
+        assert biological_age("women", both) == pytest.approx(22.484662006395556, abs=1e-10)
     ratios = evaluate(f, {**values, "waist": 49, "height": 194, "mass": 103})
     assert [x["metric"] for x in ratios["extrapolated"]] == [31, 7052]
     waist = evaluate(f, {**values, "waist": 38, "height": 120, "mass": 40})
     assert [x["metric"] for x in waist["extrapolated"]] == [20]
     assert waist["contributions"][31] == contribution(terms[31], 38 / 120)
-    # The ratio must use the raw waist, even outside the support of the waist term.
-    assert waist["contributions"][31] != contribution(terms[31], 39 / 120)
+    # Both ratios lie on the same lower plateau. The opposite end distinguishes
+    # recomputing from the raw reading from capping at the waist term's limit.
+    wide = evaluate(f, {**values, "waist": 178, "height": 172, "mass": 110})
+    assert [x["metric"] for x in wide["extrapolated"]] == [20]
+    assert wide["contributions"][31] == contribution(terms[31], 178 / 172)
+    assert wide["contributions"][31] != contribution(terms[31], terms[20]["support"][1] / 172)
 
 
 @pytest.mark.parametrize("sex,family,_", CASES)
@@ -156,7 +175,13 @@ def test_polynomials_against_scipy(sex, family, _):
                 contribution(f, v)
         if f["log"]:
             with pytest.raises(ValueError):
-                contribution(f, 0)
+                contribution(f, -0.01)
+            if f["metric"] == 135:
+                limit = f["heights"][0] + f["outward"][0] * f["taper"]
+                assert contribution(f, 0) == contribution(f, 1e-100) == limit
+            else:
+                with pytest.raises(ValueError):
+                    contribution(f, 0)
 
 
 def test_composites_and_cost():
@@ -166,4 +191,7 @@ def test_composites_and_cost():
     assert compute(7052, x, 1) == 10
     assert compute(7048, x, 2) == 1.6
     assert bill([53, 6641, 20, 7052]) == ["grip", "mass", "waist"]
-    assert len(bill([6615])) == 17
+    # The laboratory frailty index has 17 items. One (MCV) uses two readings.
+    assert len(bill([6615])) == 18
+    assert ingredients(103) == ("hct", "rbc")
+    assert {"hct", "rbc"}.issubset(bill([6615]))

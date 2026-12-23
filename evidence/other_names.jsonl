@@ -1,11 +1,11 @@
 {"name":"Blood pressure","metrics":[7,8],"role":"umbrella"}
-{"name":"VO₂max with a mask","metrics":[6692],"role":"archive","source":2612}
-{"name":"DEXA body fat percentage","metrics":[464],"role":"archive","source":2612}
-{"name":"FFMI · NHANES DXA","metrics":[7192],"role":"archive","source":2612}
+{"name":"VO₂max with a mask","metrics":[6693],"role":"archive","source":2612}
+{"name":"DEXA body fat percentage","metrics":[6636],"role":"archive","source":2612}
+{"name":"FFMI · NHANES DXA","metrics":[36],"role":"archive","source":2612}
 {"name":"DXA fat mass index","metrics":[6635],"role":"archive","source":2612}
-{"name":"DXA fat mass to fat-free mass ratio","metrics":[7057],"role":"archive","source":2612}
-{"name":"Mean clinical attachment loss","metrics":[1801],"role":"archive","source":2613,"unit":"mm"}
-{"name":"Mean gum attachment loss","metrics":[1801],"role":"archive","source":2613,"unit":"mm"}
+{"name":"DXA fat mass to fat-free mass ratio","metrics":[6636],"role":"archive","source":2612}
+{"name":"Mean clinical attachment loss","metrics":[1771],"role":"archive","source":2613,"unit":"mm"}
+{"name":"Mean gum attachment loss","metrics":[1771],"role":"archive","source":2613,"unit":"mm"}
 {"name":"Final right-eye acuity","metrics":[1768],"role":"archive","source":2613,"unit":"logMAR"}
 {"name":"Sleep regularity index","metrics":[75],"role":"archive","source":2613}
 {"name":"Reported weekday or workday sleep duration","metrics":[71],"role":"protocol","source":2612,"unit":"min/night"}
@@ -16,4 +16,643 @@
 {"name":"Active recovery heart rate at about 50 seconds","metrics":[698],"role":"protocol","source":2614,"unit":"beats/min"}
 {"name":"Active recovery heart rate at about 110 seconds","metrics":[701],"role":"protocol","source":2614,"unit":"beats/min"}
 {"name":"Timed 20-foot walk speed","metrics":[64],"role":"protocol","source":2616,"unit":"m/s"}
-{"name":"Usual gait speed (~6 m)","metrics":[6537],"role":"protocol","unit":"m/s","source":1981}
+{"name":"Usual gait speed (~6 m)","metrics":[64],"role":"protocol","unit":"m/s","source":1981}
+{"role":"target","name":"Heart rate variability (SDNN)","metrics":[13],"source":4,"unit":"ms"}
+{"role":"target","name":"Apnea–hypopnea index","metrics":[80,1879],"source":52,"unit":"events/hour asleep"}
+{"role":"target","name":"Heart rate variability (RMSSD)","metrics":[6462],"source":4,"unit":"ms"}
+{"role":"target","name":"Heart rate variability (SDANN)","metrics":[6464],"source":4,"unit":"ms"}
+{"role":"target","name":"Blood pressure","metrics":[7175],"source":1}
+{"role":"protocol","name":"Published combined grip strength (MGDCGSZ)","metrics":[7074],"source":2610,"unit":"kgf"}
+{"role":"protocol","name":"Active recovery heart rate at about 50 seconds","metrics":[698],"source":2614,"unit":"beats/min"}
+{"role":"protocol","name":"Active recovery heart rate at about 110 seconds","metrics":[701],"source":2614,"unit":"beats/min"}
+{"role":"protocol","name":"Usual gait speed (~6 m)","metrics":[64],"source":1981,"unit":"m/s"}
+{"role":"protocol","name":"Active heart-rate recovery at ~50 s","metrics":[7422],"source":10,"unit":"beats/min"}
+{"role":"protocol","name":"Active heart-rate recovery at ~110 s","metrics":[7423],"source":2091,"unit":"beats/min"}
+{"role":"protocol","name":"Wrist-estimated sleep duration","metrics":[71],"source":47,"unit":"min"}
+{"role":"protocol","name":"Right-ear threshold at 1 kHz","metrics":[156],"source":86,"unit":"dB HL"}
+{"role":"protocol","name":"Impedance-based fat-free mass","metrics":[7221],"source":2,"unit":"kg"}
+{"role":"protocol","name":"Impedance-based fat mass","metrics":[237],"source":2,"unit":"kg"}
+{"role":"protocol","name":"Impedance-based body fat","metrics":[6636],"source":2,"unit":"%"}
+{"role":"protocol","name":"Fixed 17-item FI-Lab","metrics":[6615],"source":2041,"unit":"fraction"}
+{"role":"protocol","name":"Symbol-digit accuracy (32 items)","metrics":[892],"source":533,"unit":"correct / 32"}
+{"role":"protocol","name":"Usual 20-foot walk speed","metrics":[64],"source":2616,"unit":"m/s"}
+{"role":"protocol","name":"First plasma glucose","metrics":[958],"source":14,"unit":"mg/dL"}
+{"role":"protocol","name":"Oscillometric pulse","metrics":[9],"source":456,"unit":"bpm"}
+{"role":"protocol","name":"Serum progesterone","metrics":[1100],"source":506,"unit":"ng/dL"}
+{"role":"target","name":"Serum progesterone","metrics":[1100],"source":506,"unit":"ng/dL"}
+{"role":"protocol","name":"Timed 20-foot walk speed","metrics":[64],"source":2616,"unit":"m/s"}
+{"role":"target","name":"Standing height","metrics":[26,301,7095,7096,7097],"source":17,"unit":"cm"}
+{"role":"target","name":"Phosphorus","metrics":[6992],"source":14,"unit":"mg/dL"}
+{"role":"target","name":"Handgrip strength","metrics":[58,59,6521,6526,7059],"source":35,"unit":"kgf"}
+{"role":"target","name":"Respiratory rate","metrics":[11]}
+{"role":"target","name":"Heart rate","metrics":[15,16,17,9,684,698,701,704,726,730,751,1304,6656]}
+{"role":"target","name":"Orthostatic systolic blood pressure change at 3 minutes","metrics":[18]}
+{"role":"target","name":"Appendicular skeletal muscle mass","metrics":[29,34,6625]}
+{"role":"target","name":"Total body water","metrics":[6701]}
+{"role":"target","name":"Lean body mass or fat-free mass","metrics":[36,172,174,411,203,211,213,7221,262,264,274,275,332,421,352,354,410,420,483,482]}
+{"role":"target","name":"Frequency of exercise","metrics":[38]}
+{"role":"target","name":"Cooper test","metrics":[39]}
+{"role":"target","name":"Cardiorespiratory fitness (VO₂max or VO₂peak)","metrics":[48,6693,55,6474,6476,6477,6527,6528,6529,6679,6680,6681]}
+{"role":"target","name":"One-repetition maximum","metrics":[52,56,61,6478,6479,6634,6688,7061]}
+{"role":"target","name":"Muscle power","metrics":[54,922,927,936,948,6866,6867,6869,7100,7182,7183]}
+{"role":"target","name":"Six-minute walk distance","metrics":[62,6472,6473,6547,6657]}
+{"role":"target","name":"Gait speed","metrics":[64,65,70,916,938,6539,6548,6549,6920,7198]}
+{"role":"target","name":"Step count","metrics":[67,1881]}
+{"role":"target","name":"Minutes of physical activity","metrics":[68]}
+{"role":"target","name":"Sleep timing and regularity","metrics":[75,6480,6481,7133]}
+{"role":"target","name":"Sleep-stage duration","metrics":[76,6483,6484]}
+{"role":"target","name":"Blood glucose","metrics":[86,958]}
+{"role":"target","name":"HbA1c","metrics":[87,6929]}
+{"role":"target","name":"Continuous-glucose mean or variability","metrics":[88,92,6489]}
+{"role":"target","name":"Glycemic time in or out of range","metrics":[89,90,91,6486,6487,6488]}
+{"role":"target","name":"Hemoglobin concentration","metrics":[100]}
+{"role":"target","name":"Complete blood count","metrics":[102,105,108,1033,1048,1049,1055,1056]}
+{"role":"target","name":"Blood creatinine","metrics":[109]}
+{"role":"target","name":"Blood electrolyte panel","metrics":[111,113]}
+{"role":"target","name":"Serum bicarbonate","metrics":[114,1610,1611]}
+{"role":"target","name":"Serum calcium","metrics":[115,1433]}
+{"role":"target","name":"Folate status","metrics":[132,805,1376,1426]}
+{"role":"target","name":"Blood magnesium","metrics":[133]}
+{"role":"target","name":"Urine specific gravity or osmolality","metrics":[142,1586]}
+{"role":"target","name":"Refraction or spherical equivalent","metrics":[153,1678]}
+{"role":"target","name":"Quantitative visual field","metrics":[155]}
+{"role":"target","name":"Hearing threshold by audiometry","metrics":[156,1760,1762,1763,1764,1765,1766,1767,1827,1828,1829,1830,1831,1832]}
+{"role":"target","name":"Dental caries counts","metrics":[162,6508,6509,6510]}
+{"role":"target","name":"Digit span or working memory","metrics":[166,6543,7180]}
+{"role":"target","name":"Liver proton density fat fraction","metrics":[1266]}
+{"role":"target","name":"Fat mass or percent body fat","metrics":[173,175,409,212,237,6636,263,265,276,325,333,419,353,412,422,436,445,455,478,484]}
+{"role":"target","name":"Appendicular skeletal muscle mass by DXA","metrics":[196]}
+{"role":"target","name":"Bone mineral content","metrics":[197,208,243,247,250,256,270,308,330,336,340,349,359,378,403,407,425,433,440,451,458,475]}
+{"role":"target","name":"Serum β-CTX-I bone resorption marker","metrics":[224]}
+{"role":"target","name":"Bone mineral density T-score","metrics":[242,249,252,255,258,279,310,459]}
+{"role":"target","name":"Procollagen type I N-terminal propeptide (PINP)","metrics":[397]}
+{"role":"target","name":"Visceral adipose tissue","metrics":[429,491,492]}
+{"role":"target","name":"Carotid plaque burden","metrics":[534,6490,6491]}
+{"role":"target","name":"Electrocardiogram intervals","metrics":[545,682,690,691,9,7114,7115,7116]}
+{"role":"target","name":"estimated maximal oxygen uptake","metrics":[6693]}
+{"role":"target","name":"Cardiac troponin","metrics":[570,5446]}
+{"role":"target","name":"Mean arterial pressure","metrics":[657]}
+{"role":"target","name":"Nocturnal blood-pressure dipping","metrics":[674,6561]}
+{"role":"target","name":"Standing pulse change","metrics":[677]}
+{"role":"target","name":"C-peptide concentration","metrics":[845,847]}
+{"role":"target","name":"General cognitive ability or IQ","metrics":[882,6443,6444,6445,6446,6447,6448,6449,6450,6451,6452,6453,6454,6455,6456,6457,7108]}
+{"role":"target","name":"Mini-Mental State Examination (MMSE) total","metrics":[884]}
+{"role":"target","name":"Montreal Cognitive Assessment (MoCA) total","metrics":[885]}
+{"role":"target","name":"Sustained attention or reaction time","metrics":[895,896,6460]}
+{"role":"target","name":"Five-times chair stand","metrics":[911]}
+{"role":"target","name":"Single-leg stance duration","metrics":[934]}
+{"role":"target","name":"Blood insulin","metrics":[951,961,964]}
+{"role":"target","name":"Fructosamine concentration","metrics":[952]}
+{"role":"target","name":"CD4 T-cell count","metrics":[969,991]}
+{"role":"target","name":"Red-cell distribution width","metrics":[1072]}
+{"role":"target","name":"Reticulocyte hemoglobin content","metrics":[1077]}
+{"role":"target","name":"High-sensitivity or conventional CRP","metrics":[1125]}
+{"role":"target","name":"Lipoprotein(a) particle concentration","metrics":[99]}
+{"role":"target","name":"Body fluid albumin-to-creatinine ratio","metrics":[1276]}
+{"role":"target","name":"Stool microbiome observed taxon richness","metrics":[1282]}
+{"role":"target","name":"Telomere length","metrics":[1285,6914]}
+{"role":"target","name":"Cognitive/brain MRI hippocampal volume","metrics":[1290]}
+{"role":"target","name":"Urinary potassium","metrics":[1419,1420,1422,1423,1457]}
+{"role":"target","name":"Plasma omega-3 fatty acid status","metrics":[1427]}
+{"role":"target","name":"Retinol or serum vitamin A","metrics":[1430]}
+{"role":"target","name":"Vitamin C in circulation","metrics":[1435]}
+{"role":"target","name":"Urinary sodium","metrics":[1436,1437,1439,1440,1458]}
+{"role":"target","name":"Forced expiratory time","metrics":[1595,1603]}
+{"role":"target","name":"Spirometric flow","metrics":[1594,1602,1615]}
+{"role":"target","name":"VLDL","metrics":[2719]}
+{"role":"target","name":"Remnant cholesterol","metrics":[2655]}
+{"role":"target","name":"alpha fetoprotein afp","metrics":[498]}
+{"role":"target","name":"Growth differentiation factor 15","metrics":[6893]}
+{"role":"target","name":"interleukin 6","metrics":[6895]}
+{"role":"target","name":"Natriuretic peptides","metrics":[675]}
+{"role":"target","name":"sex hormone binding globulin shbg","metrics":[1104]}
+{"role":"target","name":"tumor necrosis factor","metrics":[6894]}
+{"role":"target","name":"Trail Making Test","metrics":[7437,904,905,6458]}
+{"role":"target","name":"Heart-rate variability","metrics":[6463,6465,6466,7113,7118,7119]}
+{"role":"target","name":"Orthostatic systolic blood pressure change at 1 minute","metrics":[6467]}
+{"role":"target","name":"Orthostatic diastolic blood pressure change at 1 minute","metrics":[6468]}
+{"role":"target","name":"Orthostatic diastolic blood pressure change at 3 minutes","metrics":[6469]}
+{"role":"target","name":"Respiratory event index","metrics":[6482]}
+{"role":"target","name":"Balance stance duration","metrics":[925,6498,6499,6518]}
+{"role":"target","name":"Breath holding","metrics":[6512,6513,6514]}
+{"role":"target","name":"Short Physical Performance Battery","metrics":[64,6538]}
+{"role":"target","name":"Walking distance or completion time","metrics":[6540]}
+{"role":"target","name":"30-second chair-stand repetition count","metrics":[6676]}
+{"role":"target","name":"Numerical blood PhenoAge","metrics":[6562]}
+{"role":"target","name":"Insulin resistance or sensitivity index","metrics":[6626]}
+{"role":"target","name":"Skinfold estimate of body-fat percentage","metrics":[438,447,449,474,6682,6683,6684,6685]}
+{"role":"target","name":"Bioelectrical impedance analysis","metrics":[221,293,294,7196]}
+{"role":"target","name":"Regional subcutaneous adipose tissue","metrics":[169,437]}
+{"role":"target","name":"Android relative to gynoid fat","metrics":[178]}
+{"role":"target","name":"Regional body-fat percentage","metrics":[412,422,484]}
+{"role":"target","name":"Regional DXA fat fraction","metrics":[176,205,214,266,347,355,486]}
+{"role":"target","name":"Whole-body DXA fat fraction","metrics":[469]}
+{"role":"target","name":"Regional or subtotal DXA fat mass","metrics":[323,331,409,419,442]}
+{"role":"target","name":"Abdominal, whole-body or trunk adipose volume","metrics":[454,456,470]}
+{"role":"target","name":"Regional or total lean mass","metrics":[443]}
+{"role":"target","name":"Regional or total fat-free mass","metrics":[324,444]}
+{"role":"target","name":"Skeletal muscle mass and size","metrics":[194,395,448,468,6628]}
+{"role":"target","name":"Cortical porosity","metrics":[227]}
+{"role":"target","name":"Heel quantitative ultrasound","metrics":[279,281,432]}
+{"role":"target","name":"Aerobic endurance","metrics":[45,6861,7101]}
+{"role":"target","name":"Cardiorespiratory fitness (VO₂max)","metrics":[6693]}
+{"role":"target","name":"Ventilatory efficiency (V̇E/V̇CO₂ slope)","metrics":[946]}
+{"role":"target","name":"Cardiopulmonary exercise testing","metrics":[926]}
+{"role":"target","name":"Trunk muscular endurance","metrics":[57,6520,6523]}
+{"role":"target","name":"Hamstring extensibility","metrics":[60,6525,6530]}
+{"role":"target","name":"Shoulder flexibility","metrics":[6531]}
+{"role":"target","name":"Knee-extension strength by dynamometry","metrics":[923]}
+{"role":"target","name":"Dynamic balance and mobility","metrics":[918,937,6522,7098]}
+{"role":"target","name":"Gait speed over a fixed distance","metrics":[64]}
+{"role":"target","name":"Forced expiratory volume in one second (FEV₁)","metrics":[1606]}
+{"role":"target","name":"Forced vital capacity (FVC)","metrics":[1599,1608]}
+{"role":"target","name":"Episodic verbal learning and recall","metrics":[867,868]}
+{"role":"target","name":"Digit Symbol Coding","metrics":[869,892,7106]}
+{"role":"target","name":"Cognitive processing speed and attention","metrics":[6461]}
+{"role":"target","name":"Fluid reasoning","metrics":[879]}
+{"role":"target","name":"Episodic learning and recall","metrics":[893,907]}
+{"role":"target","name":"Executive function and attention","metrics":[7448,6541,6542,7105]}
+{"role":"target","name":"Episodic memory","metrics":[6544,7103,7104,7107,7179]}
+{"role":"target","name":"Language and crystallized cognitive ability","metrics":[6545,6546]}
+{"role":"target","name":"Sleep stages measured by polysomnography","metrics":[77,7126]}
+{"role":"target","name":"Snoring","metrics":[79]}
+{"role":"target","name":"Polysomnography and arousal-based scoring","metrics":[1875]}
+{"role":"target","name":"Periodic limb movements of sleep index","metrics":[1880,6485]}
+{"role":"target","name":"Speech perception in noisy environments","metrics":[157,6502]}
+{"role":"target","name":"Functional speech understanding","metrics":[158]}
+{"role":"target","name":"Complete blood count with differential","metrics":[967,971,972,973,974,982,994,1002,1019,1022,1040,1047]}
+{"role":"target","name":"Nicotine exposure","metrics":[1517,2168,2223,2224,2291,2455]}
+{"role":"target","name":"Body-fat percentage","metrics":[6636]}
+{"role":"target","name":"FEV₁/FVC ratio","metrics":[6629]}
+{"role":"target","name":"Two-hour plasma glucose after a 75 g oral glucose load","metrics":[966]}
+{"role":"target","name":"Urine albumin concentration","metrics":[1239]}
+{"role":"target","name":"Urine total protein concentration","metrics":[1571]}
+{"role":"target","name":"Urine red blood cells on microscopy","metrics":[1073]}
+{"role":"target","name":"Serum holotranscobalamin","metrics":[814]}
+{"role":"target","name":"Serum zinc concentration","metrics":[1461]}
+{"role":"target","name":"Total serum 25-hydroxyvitamin D","metrics":[1311,1312]}
+{"role":"target","name":"D-dimer concentration","metrics":[993]}
+{"role":"target","name":"Serum thyroglobulin","metrics":[1110]}
+{"role":"target","name":"Serum total thyroxine (T4)","metrics":[1111]}
+{"role":"target","name":"Free triiodothyronine (T3)","metrics":[1113]}
+{"role":"target","name":"Plasma glial fibrillary acidic protein (GFAP)","metrics":[1295]}
+{"role":"target","name":"Neurofilament light chain (NfL)","metrics":[1299]}
+{"role":"target","name":"Liver iron concentration","metrics":[1263]}
+{"role":"target","name":"Pure-tone audiometry threshold at 3 kHz","metrics":[1828]}
+{"role":"target","name":"Bone mineral content (whole body or regional DXA)","metrics":[171,239,261,298,303,313,316,319]}
+{"role":"target","name":"Knee-extension strength","metrics":[910]}
+{"role":"target","name":"Appendicular mass adjusted for body size","metrics":[6630,6631,6632]}
+{"role":"target","name":"Digits-triplet-in-noise test","metrics":[1836,6633]}
+{"role":"target","name":"Number of remaining natural teeth","metrics":[161]}
+{"role":"target","name":"Near-vision chart","metrics":[6686]}
+{"role":"target","name":"Three-word delayed recall","metrics":[6687]}
+{"role":"target","name":"Fecal hemoglobin concentration by FIT","metrics":[145]}
+{"role":"target","name":"Single-breath carbon monoxide diffusing capacity (DLCO)","metrics":[1625]}
+{"role":"target","name":"Arterial carbon dioxide partial pressure (PaCO₂)","metrics":[1591]}
+{"role":"target","name":"Arterial oxygen partial pressure (PaO₂)","metrics":[1592]}
+{"role":"target","name":"Static lung volumes by pulmonary function testing","metrics":[1635]}
+{"role":"target","name":"Fractional exhaled nitric oxide (FeNO)","metrics":[1621]}
+{"role":"target","name":"Alpha-1 antitrypsin concentration","metrics":[6689]}
+{"role":"target","name":"Biological Age from NOVOS Age","metrics":[6595]}
+{"role":"target","name":"Framingham general cardiovascular disease risk","metrics":[6591]}
+{"role":"target","name":"Vascular age from pulse-wave velocity","metrics":[6592]}
+{"role":"target","name":"Dynamometer grip strength","metrics":[6641,6642]}
+{"role":"target","name":"Estimated average glucose from HbA1c","metrics":[87]}
+{"role":"target","name":"eGFR based on cystatin C alone","metrics":[6706]}
+{"role":"target","name":"FibroScan–AST (FAST)","metrics":[6649]}
+{"role":"target","name":"Coronary artery calcium percentile","metrics":[6650]}
+{"role":"target","name":"Indexed left ventricular mass","metrics":[6651]}
+{"role":"target","name":"Heart rate reserve","metrics":[6654,6694]}
+{"role":"target","name":"Percentage of heart rate reserve","metrics":[6655,6695]}
+{"role":"target","name":"Weekly activity in MET-minutes","metrics":[6672]}
+{"role":"target","name":"Percentage of oxygen uptake reserve","metrics":[6673]}
+{"role":"target","name":"MRI–AST (MAST)","metrics":[6674]}
+{"role":"target","name":"Healthy Eating Index 2015","metrics":[6675]}
+{"role":"target","name":"Healthy Eating Index","metrics":[6668]}
+{"role":"target","name":"Heart rate during physical activity","metrics":[6691]}
+{"role":"target","name":"Maximal oxygen uptake","metrics":[6693]}
+{"role":"target","name":"Cooper test and VO₂max","metrics":[6693]}
+{"role":"target","name":"Skeletal muscle mass","metrics":[6696]}
+{"role":"target","name":"Fat-free mass","metrics":[7221]}
+{"role":"target","name":"Measured GFR by iohexol clearance","metrics":[6703]}
+{"role":"target","name":"Measured GFR by iothalamate clearance","metrics":[6703]}
+{"role":"target","name":"Measured creatinine clearance","metrics":[6705]}
+{"role":"target","name":"Prostate-specific antigen (PSA)","metrics":[507]}
+{"role":"target","name":"Carotid intima-media thickness","metrics":[659]}
+{"role":"target","name":"Creatine kinase","metrics":[790,793]}
+{"role":"target","name":"CD8 T cells","metrics":[970,990,992]}
+{"role":"target","name":"Red cell zinc protoporphyrin","metrics":[1065]}
+{"role":"target","name":"LDL particle count","metrics":[1234]}
+{"role":"target","name":"Albuminuria","metrics":[1240,1242,1243,1275]}
+{"role":"target","name":"Liver fat","metrics":[1266]}
+{"role":"target","name":"Iron-corrected liver T1 (cT1)","metrics":[1264]}
+{"role":"target","name":"Circulating or red-cell folate","metrics":[1319,1446]}
+{"role":"target","name":"Urinary calcium excretion","metrics":[1334,1335,1337,1338,1485]}
+{"role":"target","name":"Urinary magnesium","metrics":[1391,1392,1394,1395]}
+{"role":"target","name":"Circulating selenium","metrics":[1434,2154]}
+{"role":"target","name":"Controlled attenuation parameter","metrics":[1462]}
+{"role":"target","name":"Urinary volume","metrics":[860,1587,1588]}
+{"role":"target","name":"Blood gas analysis","metrics":[1590,1632,1633]}
+{"role":"target","name":"Forced expiratory volume","metrics":[1596,1597,1598,1604,1605,1607]}
+{"role":"target","name":"Respiratory muscle strength","metrics":[1626,6515,6516,6517]}
+{"role":"target","name":"Corneal thickness","metrics":[1671]}
+{"role":"target","name":"Tympanometry","metrics":[1789,1790,1802,1803,1859]}
+{"role":"target","name":"Retinal nerve fiber layer","metrics":[1807]}
+{"role":"target","name":"Sense of smell","metrics":[1794,7068,7069,7070]}
+{"role":"target","name":"Periodontal disease","metrics":[159,160,1771]}
+{"role":"target","name":"Balance control","metrics":[913,1863]}
+{"role":"target","name":"Facial wrinkles","metrics":[1868]}
+{"role":"target","name":"Greying of hair","metrics":[1869]}
+{"role":"target","name":"Hair loss","metrics":[1867,1870,1871]}
+{"role":"target","name":"Skin firmness","metrics":[1874,6496,6497]}
+{"role":"target","name":"Accelerometer activity","metrics":[1876,7039,7040,7045,7046,7130,7131]}
+{"role":"target","name":"Cadmium exposure","metrics":[2125,2475]}
+{"role":"target","name":"Mercury exposure","metrics":[2145,2225,2229,2230,2231]}
+{"role":"target","name":"Arsenic exposure","metrics":[2097,2470]}
+{"role":"target","name":"Lead exposure","metrics":[1539]}
+{"role":"target","name":"Growth hormone","metrics":[6892]}
+{"role":"target","name":"Flow-mediated dilatation","metrics":[527]}
+{"role":"target","name":"Atrial fibrillation","metrics":[14,7120]}
+{"role":"target","name":"Cardiac arrhythmias","metrics":[546,6470,6471,7121,7122,7123,7124]}
+{"role":"target","name":"Glycosuria","metrics":[141]}
+{"role":"target","name":"Frequent urination","metrics":[144]}
+{"role":"target","name":"Fatigability","metrics":[914]}
+{"role":"target","name":"Gait characteristics","metrics":[915,7099]}
+{"role":"target","name":"Manual dexterity and coordination","metrics":[917,930,6519]}
+{"role":"target","name":"Muscle strength","metrics":[931,7184]}
+{"role":"target","name":"Local muscular endurance","metrics":[935,6876]}
+{"role":"target","name":"Male fertility","metrics":[1102,1105,1106,1107,1108,1109,7146,7147]}
+{"role":"target","name":"Cardiovascular autonomic function","metrics":[1303]}
+{"role":"target","name":"Urinary retention","metrics":[1560]}
+{"role":"target","name":"Oxygen flow","metrics":[1628]}
+{"role":"target","name":"Body fat","metrics":[6635,7056]}
+{"role":"target","name":"Abdominal obesity","metrics":[6638,6639,6640]}
+{"role":"target","name":"Insulin sensitivity","metrics":[6603,6646]}
+{"role":"target","name":"CGM time in and outside range","metrics":[6647]}
+{"role":"target","name":"Left atrial volume index","metrics":[6652]}
+{"role":"target","name":"Nocturnal oxygen desaturation","metrics":[6659,6660,7129]}
+{"role":"target","name":"DNA methylation and epigenetic clocks","metrics":[6570,6571,6572,6576,6580,6593]}
+{"role":"target","name":"Epigenetic clocks","metrics":[6578,6579,6585,6594,7157]}
+{"role":"target","name":"Epigenetic pace of aging","metrics":[6581]}
+{"role":"target","name":"Protein-based molecular clocks","metrics":[6588]}
+{"role":"target","name":"FEV₁","metrics":[6658,7090,7091]}
+{"role":"target","name":"Polygenic risk scores for common chronic diseases","metrics":[6714,6720,6744,6745,6750,6798]}
+{"role":"target","name":"Cardiovascular polygenic risk score","metrics":[6721,6723,6760,6762]}
+{"role":"target","name":"APOE ε4 status","metrics":[6801]}
+{"role":"target","name":"MTHFR 677C→T polymorphism","metrics":[6803]}
+{"role":"target","name":"HFE mutations","metrics":[6804,6805]}
+{"role":"target","name":"PNPLA3 p.I148M","metrics":[6806]}
+{"role":"target","name":"TM6SF2 p.E167K","metrics":[6807]}
+{"role":"target","name":"LDLR genetic testing","metrics":[6816]}
+{"role":"target","name":"PCSK9 genetic testing","metrics":[6817]}
+{"role":"target","name":"BRCA1 genetic testing","metrics":[6819]}
+{"role":"target","name":"Family history of premature coronary disease","metrics":[6829]}
+{"role":"target","name":"Number of medications","metrics":[6833]}
+{"role":"target","name":"Multimorbidity","metrics":[6834]}
+{"role":"target","name":"Fall frequency in the last 12 months","metrics":[6835]}
+{"role":"target","name":"nitrogen dioxide","metrics":[6836]}
+{"role":"target","name":"PM₁₀","metrics":[6838]}
+{"role":"target","name":"PM₂.₅","metrics":[6839]}
+{"role":"target","name":"Noise exposure","metrics":[6840,6841,6842]}
+{"role":"target","name":"Urban green space","metrics":[6843]}
+{"role":"target","name":"Nocturnal erections (NTE)","metrics":[6848,6849]}
+{"role":"target","name":"Floor Transfer Test","metrics":[6850,6851]}
+{"role":"target","name":"Tinetti test (POMA)","metrics":[6852]}
+{"role":"target","name":"POMA balance subscale","metrics":[6853]}
+{"role":"target","name":"POMA gait subscale","metrics":[6854]}
+{"role":"target","name":"Mini-BEST test","metrics":[6855]}
+{"role":"target","name":"Functional Reach","metrics":[6856]}
+{"role":"target","name":"Functional Gait Assessment","metrics":[6857,6858]}
+{"role":"target","name":"Dynamic balance and gait assessment","metrics":[6859]}
+{"role":"target","name":"Walking speed","metrics":[6860]}
+{"role":"target","name":"Dynamic balance","metrics":[6862]}
+{"role":"target","name":"Performance fatigability","metrics":[6865]}
+{"role":"target","name":"Barthel Index","metrics":[6870]}
+{"role":"target","name":"Katz Index of Independence","metrics":[6871]}
+{"role":"target","name":"Lawton IADL","metrics":[6872]}
+{"role":"target","name":"Mobility","metrics":[6873]}
+{"role":"target","name":"Physical activity","metrics":[6874,7025,7026,7031]}
+{"role":"target","name":"Muscular endurance","metrics":[6875]}
+{"role":"target","name":"Chair stand test","metrics":[6877]}
+{"role":"target","name":"Gait variability","metrics":[6878,6879]}
+{"role":"target","name":"Number of hospitalizations","metrics":[6880]}
+{"role":"target","name":"Urinary tract infections per year","metrics":[6881]}
+{"role":"target","name":"Recurrent respiratory tract infections","metrics":[6882]}
+{"role":"target","name":"Injury rate","metrics":[6884]}
+{"role":"target","name":"Free testosterone","metrics":[6888,7087]}
+{"role":"target","name":"Reverse T3 (rT3)","metrics":[6890]}
+{"role":"target","name":"TRAb","metrics":[6891]}
+{"role":"target","name":"GDF-15","metrics":[6893]}
+{"role":"target","name":"TNF-α","metrics":[6894]}
+{"role":"target","name":"Interleukin-6","metrics":[6895]}
+{"role":"target","name":"Oxidized LDL","metrics":[6897]}
+{"role":"target","name":"MDA-LDL","metrics":[6898]}
+{"role":"target","name":"8-isoprostane","metrics":[6899]}
+{"role":"target","name":"Microplastics","metrics":[6901]}
+{"role":"target","name":"Lp-PLA₂","metrics":[6902,6903]}
+{"role":"target","name":"Microbiome alpha diversity","metrics":[6904,6905,6906,6907]}
+{"role":"target","name":"Transcriptomic markers of aging","metrics":[6908,7073,7185,7186]}
+{"role":"target","name":"Protein-based molecular age","metrics":[6910,7158,7159]}
+{"role":"target","name":"MMSE","metrics":[6921]}
+{"role":"target","name":"eGFR slope","metrics":[6922,6923]}
+{"role":"target","name":"Blood pressure variability","metrics":[6924,6926]}
+{"role":"target","name":"Ambulatory blood pressure variability","metrics":[6925,6927]}
+{"role":"target","name":"Ambulatory blood pressure pattern","metrics":[6928]}
+{"role":"target","name":"EEG recording","metrics":[6933,6934,6935,6936]}
+{"role":"target","name":"Sleep EEG","metrics":[6938]}
+{"role":"target","name":"D₃-creatine dilution muscle mass","metrics":[6946]}
+{"role":"target","name":"Stool frequency","metrics":[143]}
+{"role":"target","name":"Exposure to sunlight","metrics":[6956]}
+{"role":"target","name":"energy","metrics":[6959]}
+{"role":"target","name":"Protein","metrics":[6961]}
+{"role":"target","name":"plant protein","metrics":[6962]}
+{"role":"target","name":"animal protein","metrics":[6963]}
+{"role":"target","name":"Total sugars","metrics":[6967]}
+{"role":"target","name":"free sugars","metrics":[6968]}
+{"role":"target","name":"Carbohydrate","metrics":[6969]}
+{"role":"target","name":"dietary fibre","metrics":[6973]}
+{"role":"target","name":"Iron","metrics":[6975]}
+{"role":"target","name":"Vitamin B6","metrics":[6976]}
+{"role":"target","name":"carotene","metrics":[6983]}
+{"role":"target","name":"alcohol","metrics":[6986]}
+{"role":"target","name":"Starch","metrics":[6987]}
+{"role":"target","name":"Zinc","metrics":[6989]}
+{"role":"target","name":"thiamin","metrics":[6990]}
+{"role":"target","name":"Riboflavin","metrics":[6991]}
+{"role":"target","name":"Cholesterol","metrics":[6993]}
+{"role":"target","name":"Biotin","metrics":[6997]}
+{"role":"target","name":"Copper","metrics":[6999]}
+{"role":"target","name":"Fructose","metrics":[7000]}
+{"role":"target","name":"Glucose","metrics":[7001]}
+{"role":"target","name":"haem iron","metrics":[7002]}
+{"role":"target","name":"Iodine","metrics":[7003]}
+{"role":"target","name":"Lactose","metrics":[7004]}
+{"role":"target","name":"Maltose","metrics":[7005]}
+{"role":"target","name":"milk sugars","metrics":[7006]}
+{"role":"target","name":"Manganese","metrics":[7007]}
+{"role":"target","name":"Non-haem iron","metrics":[7009]}
+{"role":"target","name":"niacin","metrics":[7010]}
+{"role":"target","name":"Pantothenic acid","metrics":[7011]}
+{"role":"target","name":"Sucrose","metrics":[7013]}
+{"role":"target","name":"Trans fatty acids","metrics":[7015]}
+{"role":"target","name":"Vegetable intake","metrics":[7016,7017]}
+{"role":"target","name":"Fruit intake","metrics":[7018]}
+{"role":"target","name":"Tea","metrics":[7021]}
+{"role":"target","name":"Coffee","metrics":[7022]}
+{"role":"target","name":"Hydration","metrics":[7023]}
+{"role":"target","name":"Caffeine consumption","metrics":[7024]}
+{"role":"target","name":"Moderate-intensity physical activity","metrics":[7027,7028,7032]}
+{"role":"target","name":"Vigorous physical activity","metrics":[7029,7030,7033]}
+{"role":"target","name":"Sedentary behaviour","metrics":[7034,7035,7036]}
+{"role":"target","name":"Sunlight exposure","metrics":[7037,7038]}
+{"role":"target","name":"Second-hand smoke","metrics":[7041,7042]}
+{"role":"target","name":"Cigarettes per day","metrics":[7043]}
+{"role":"target","name":"Cigarette pack-years","metrics":[7044]}
+{"role":"target","name":"Muscle mass","metrics":[7047,7049,7055]}
+{"role":"target","name":"Waist circumference and body fat distribution","metrics":[7048,7050]}
+{"role":"target","name":"Waist circumference and visceral fat","metrics":[7052]}
+{"role":"target","name":"Handgrip strength and muscle mass","metrics":[7060]}
+{"role":"target","name":"VO₂peak","metrics":[7062]}
+{"role":"target","name":"DNA methylation","metrics":[7065,7071,7072]}
+{"role":"target","name":"AST/ALT ratio","metrics":[7075]}
+{"role":"target","name":"Muscle quantity","metrics":[7076]}
+{"role":"target","name":"Hepatic steatosis","metrics":[7077,7078]}
+{"role":"target","name":"Abdominal adiposity","metrics":[7079]}
+{"role":"target","name":"Insulin resistance","metrics":[7080,7082,7083,7084,7085]}
+{"role":"target","name":"Color vision","metrics":[7109]}
+{"role":"target","name":"Rate–pressure product","metrics":[7117]}
+{"role":"target","name":"Sleep-disordered breathing","metrics":[7127,7128]}
+{"role":"target","name":"Circadian sleep–wake patterns","metrics":[7132,7134]}
+{"role":"target","name":"Primary aldosteronism testing","metrics":[7135,7136,7137]}
+{"role":"target","name":"Aldosterone and renin assessment","metrics":[7138]}
+{"role":"target","name":"Plasma free metanephrines","metrics":[7139,7140]}
+{"role":"target","name":"Cardiorespiratory fitness","metrics":[7170]}
+{"role":"target","name":"Maximal exercise effort","metrics":[7171]}
+{"role":"target","name":"Ventilatory efficiency","metrics":[7172]}
+{"role":"target","name":"Ankle–brachial index","metrics":[7174]}
+{"role":"target","name":"Species relative abundance","metrics":[7187]}
+{"role":"target","name":"Whole-body skeletal muscle mass by MRI","metrics":[7190]}
+{"role":"protocol","name":"Free PSA as a percentage of total PSA","metrics":[508],"source":68,"unit":"%"}
+{"role":"protocol","name":"Mean automated brachial systolic pressure","metrics":[7],"source":496,"unit":"mmHg"}
+{"role":"protocol","name":"Mean automated brachial diastolic pressure","metrics":[8],"source":333,"unit":"mmHg"}
+{"role":"protocol","name":"Frontal P-wave axis","metrics":[678],"source":446,"unit":"degrees"}
+{"role":"protocol","name":"Resting PR interval (PQ)","metrics":[682],"source":453,"unit":"ms"}
+{"role":"protocol","name":"Serum anion gap","metrics":[779],"source":72,"unit":"mEq/L"}
+{"role":"target","name":"Urinalysis","metrics":[140]}
+{"role":"target","name":"Changes in menstrual cycle","metrics":[146,147,148]}
+{"role":"target","name":"Ovulation timing","metrics":[149,151]}
+{"role":"target","name":"Resting 12-lead ECG","metrics":[678,692,743]}
+{"role":"target","name":"Comprehensive metabolic panel","metrics":[779]}
+{"role":"target","name":"Trunk flexibility","metrics":[6524]}
+{"role":"target","name":"Pancreatic beta-cell function","metrics":[6644]}
+{"role":"target","name":"Ankle flexibility","metrics":[6863]}
+{"role":"protocol","name":"Urinary lead","metrics":[1539],"source":62,"unit":"ug/L"}
+{"role":"protocol","name":"Total urinary arsenic","metrics":[2097],"source":506,"unit":"ug/L"}
+{"role":"protocol","name":"Total urinary cotinine","metrics":[2168],"source":506,"unit":"ng/mL"}
+{"role":"target","name":"Fluoride exposure","metrics":[1530]}
+{"role":"target","name":"Extracellular and total body water","metrics":[230,233,235,236]}
+{"role":"target","name":"Alkaline phosphatase in bone assessment","metrics":[987]}
+{"role":"target","name":"Copper in the blood evaluation","metrics":[1432]}
+{"role":"target","name":"Ceruloplasmin for suspected Wilson disease","metrics":[7142]}
+{"role":"target","name":"Urinary creatinine excretion","metrics":[1490]}
+{"role":"target","name":"Urinary volume per hour","metrics":[1583]}
+{"role":"target","name":"ApoB/AI ratio","metrics":[2489]}
+{"role":"target","name":"Lipoprotein subclasses and particle dimensions","metrics":[1228,2490,2492,2556,2558,2562,2563]}
+{"role":"target","name":"Plasma branched-chain amino acid response","metrics":[2606,2608,2661,2718]}
+{"role":"target","name":"Blood lactate threshold","metrics":[2607]}
+{"role":"target","name":"Free fatty acids and fatty acid fractions","metrics":[7145]}
+{"role":"archive","name":"Resting heart rate (pulse)","metrics":[9],"unit":"beats/min"}
+{"role":"archive","name":"Respiratory rate, including during sleep (breaths/min)","metrics":[11],"unit":"breaths/min"}
+{"role":"archive","name":"Timed Up and Go","metrics":[63],"unit":"s"}
+{"role":"archive","name":"Spot urine albumin concentration (second specimen)","metrics":[1275],"unit":"ug/mL"}
+{"role":"archive","name":"Second albumin creatinine ratio","metrics":[1276],"unit":"mg/g"}
+{"role":"archive","name":"Second creatinine, urine","metrics":[1277],"unit":"umol/L"}
+{"role":"archive","name":"Eight-foot up-and-go completion time","metrics":[6532],"unit":"s"}
+{"role":"archive","name":"400-meter walk completion time","metrics":[6540],"unit":"s"}
+{"role":"archive","name":"Floor Transfer Test completion time","metrics":[6850],"unit":"s"}
+{"role":"archive","name":"10-metre walk test speed","metrics":[6860],"unit":"m/s"}
+{"role":"archive","name":"Systolic blood pressure (resting mean)","metrics":[7]}
+{"role":"archive","name":"Diastolic blood pressure (resting mean)","metrics":[8]}
+{"role":"archive","name":"Resting heart rate (pulse)","metrics":[9]}
+{"role":"archive","name":"Respiratory rate, including during sleep (breaths/min)","metrics":[11]}
+{"role":"archive","name":"Body weight","metrics":[19]}
+{"role":"archive","name":"Fat-free mass index (FFMI)","metrics":[36]}
+{"role":"archive","name":"Timed Up and Go","metrics":[63]}
+{"role":"archive","name":"Usual walking speed","metrics":[64]}
+{"role":"archive","name":"Peak expiratory flow (best baseline value)","metrics":[84]}
+{"role":"archive","name":"LDL cholesterol (Friedewald)","metrics":[93]}
+{"role":"archive","name":"Triglycerides (fasting panel)","metrics":[97]}
+{"role":"archive","name":"Intraocular pressure","metrics":[154]}
+{"role":"archive","name":"Resting systolic blood pressure, first cuff reading","metrics":[7]}
+{"role":"archive","name":"Resting systolic blood pressure, second cuff reading","metrics":[7]}
+{"role":"archive","name":"Diastolic brachial blood pressure - OSC","metrics":[8]}
+{"role":"archive","name":"ECG, heart rate","metrics":[9]}
+{"role":"archive","name":"Mean pulse rate (automated cuff)","metrics":[9]}
+{"role":"archive","name":"RR interval","metrics":[9]}
+{"role":"archive","name":"Systolic brachial blood pressure - OSC","metrics":[7]}
+{"role":"archive","name":"Adjusted 24-hour urine volume","metrics":[860]}
+{"role":"archive","name":"24-hour urine volume","metrics":[860]}
+{"role":"archive","name":"Verbal fluency","metrics":[906]}
+{"role":"archive","name":"Five-times sit-to-stand completion time (5×STS)","metrics":[911]}
+{"role":"archive","name":"Dual-task walking speed","metrics":[916]}
+{"role":"archive","name":"Plasma glucose at first draw (no fasting restriction)","metrics":[958]}
+{"role":"archive","name":"Glucose, refrigerated serum","metrics":[958]}
+{"role":"archive","name":"Parathyroid hormone","metrics":[1099]}
+{"role":"archive","name":"Sex hormone-binding globulin","metrics":[1104]}
+{"role":"archive","name":"Apolipoprotein A-I","metrics":[1222]}
+{"role":"archive","name":"Cholesterol, LDL, Measured","metrics":[93]}
+{"role":"archive","name":"Cholesterol Ratio","metrics":[1226]}
+{"role":"archive","name":"LDL-Cholesterol, Martin-Hopkins equation","metrics":[93]}
+{"role":"archive","name":"LDL-Cholesterol, NIH equation 2","metrics":[93]}
+{"role":"archive","name":"Triglycerides (routine serum panel)","metrics":[1235]}
+{"role":"archive","name":"Spot urine albumin concentration (second specimen)","metrics":[1275]}
+{"role":"archive","name":"Second albumin creatinine ratio","metrics":[1276]}
+{"role":"archive","name":"VLDL cholesterol (estimated from triglycerides)","metrics":[2719]}
+{"role":"archive","name":"Four-meter usual gait speed (SPPB)","metrics":[64]}
+{"role":"archive","name":"Six-meter usual gait speed","metrics":[64]}
+{"role":"archive","name":"Short Physical Performance Battery total (SPPB)","metrics":[6538]}
+{"role":"archive","name":"Relative fat mass (RFM)","metrics":[6636]}
+{"role":"archive","name":"10-metre walk test speed","metrics":[6860]}
+{"role":"archive","name":"Calculated free testosterone (Vermeulen)","metrics":[6888]}
+{"role":"archive","name":"Triglyceride-to-HDL cholesterol ratio","metrics":[7080]}
+{"role":"archive","name":"Atherogenic index of plasma (AIP)","metrics":[7080]}
+{"role":"archive","name":"Non-HDL to HDL cholesterol ratio (NHHR)","metrics":[1226]}
+{"role":"archive","name":"Resting brachial pulse pressure","metrics":[7414]}
+{"role":"archive","name":"HOMA2-IR from fasting insulin","metrics":[7434]}
+{"role":"archive","name":"Trail Making Test Part A completion time","metrics":[7437]}
+{"role":"archive","name":"Systolic blood pressure (resting mean)","metrics":[7]}
+{"role":"archive","name":"Diastolic blood pressure (resting mean)","metrics":[8]}
+{"role":"archive","name":"Resting heart rate (pulse)","metrics":[9]}
+{"role":"archive","name":"Heart rate variability (SDNN)","metrics":[13]}
+{"role":"archive","name":"Cooper 12-minute run distance","metrics":[39]}
+{"role":"archive","name":"Leg press one-repetition maximum","metrics":[52]}
+{"role":"archive","name":"Sleep Regularity Index","metrics":[75]}
+{"role":"archive","name":"FEV₁ (best baseline value)","metrics":[81]}
+{"role":"archive","name":"Forced vital capacity (best baseline value)","metrics":[82]}
+{"role":"archive","name":"Peak expiratory flow (best baseline value)","metrics":[84]}
+{"role":"archive","name":"CGM time in range (70–180 mg/dL)","metrics":[89]}
+{"role":"archive","name":"CGM glucose coefficient of variation","metrics":[92]}
+{"role":"archive","name":"LDL cholesterol (Friedewald)","metrics":[93]}
+{"role":"archive","name":"Triglycerides (fasting panel)","metrics":[97]}
+{"role":"archive","name":"White blood cell count (blood)","metrics":[108]}
+{"role":"archive","name":"Total bilirubin","metrics":[122]}
+{"role":"archive","name":"Total testosterone","metrics":[138]}
+{"role":"archive","name":"Triceps skinfold thickness","metrics":[474]}
+{"role":"archive","name":"Mean pulse rate (automated cuff)","metrics":[9]}
+{"role":"archive","name":"Adjusted 24-hour urine volume","metrics":[860]}
+{"role":"archive","name":"Plasma glucose at first draw (no fasting restriction)","metrics":[958]}
+{"role":"archive","name":"Two-hour plasma glucose (OGTT)","metrics":[966]}
+{"role":"archive","name":"White blood cell count (urine microscopy)","metrics":[1091]}
+{"role":"archive","name":"C-reactive protein (CRP / hs-CRP)","metrics":[1125]}
+{"role":"archive","name":"Triglycerides (routine serum panel)","metrics":[1235]}
+{"role":"archive","name":"Spot urine albumin concentration","metrics":[1239]}
+{"role":"archive","name":"Spot urine albumin concentration (second specimen)","metrics":[1275]}
+{"role":"archive","name":"Trail Making Test Part B completion time","metrics":[6458]}
+{"role":"archive","name":"Heart rate variability (RMSSD)","metrics":[6462]}
+{"role":"archive","name":"Heart rate variability (pNN50)","metrics":[6463]}
+{"role":"archive","name":"Heart rate variability (high-frequency power)","metrics":[6465]}
+{"role":"archive","name":"Bench press one-repetition maximum","metrics":[6478]}
+{"role":"archive","name":"Night-to-night sleep onset variability","metrics":[6481]}
+{"role":"archive","name":"CGM glucose standard deviation","metrics":[6489]}
+{"role":"archive","name":"30-second chair stand count","metrics":[6676]}
+{"role":"archive","name":"Combined handgrip strength","metrics":[7074]}
+{"role":"archive","name":"Published combined grip strength (MGDCGSZ)","metrics":[7074]}
+{"role":"archive","name":"Active recovery heart rate at about 50 seconds","metrics":[698]}
+{"role":"archive","name":"Active recovery heart rate at about 110 seconds","metrics":[701]}
+{"role":"archive","name":"Usual gait speed (~6 m)","metrics":[64]}
+{"role":"archive","name":"Active heart-rate recovery at ~50 s","metrics":[7422]}
+{"role":"archive","name":"Active heart-rate recovery at ~110 s","metrics":[7423]}
+{"role":"archive","name":"Wrist-estimated sleep duration","metrics":[71]}
+{"role":"archive","name":"Right-ear threshold at 1 kHz","metrics":[156]}
+{"role":"archive","name":"Impedance-based fat-free mass","metrics":[7221]}
+{"role":"archive","name":"Impedance-based fat mass","metrics":[237]}
+{"role":"archive","name":"Impedance-based body fat","metrics":[6636]}
+{"role":"archive","name":"Fixed 17-item FI-Lab","metrics":[6615]}
+{"role":"archive","name":"Symbol-digit accuracy (32 items)","metrics":[892]}
+{"role":"archive","name":"Usual 20-foot walk speed","metrics":[64]}
+{"role":"archive","name":"First plasma glucose","metrics":[958]}
+{"role":"archive","name":"Oscillometric pulse","metrics":[9]}
+{"role":"archive","name":"Serum progesterone","metrics":[1100]}
+{"role":"archive","name":"Timed 20-foot walk speed","metrics":[64]}
+{"role":"archive","name":"Mean seated systolic pressure","metrics":[7]}
+{"role":"archive","name":"Mean seated diastolic pressure","metrics":[8]}
+{"role":"archive","name":"Standing height","metrics":[26,301,7095,7096,7097]}
+{"role":"archive","name":"Best hand grip","metrics":[53]}
+{"role":"archive","name":"Forced expiratory volume in 1 second","metrics":[81]}
+{"role":"archive","name":"Forced expiratory volume in 6 seconds","metrics":[1599]}
+{"role":"archive","name":"Mid-expiratory flow","metrics":[1594]}
+{"role":"archive","name":"Fasting plasma glucose","metrics":[85]}
+{"role":"archive","name":"Glycated hemoglobin","metrics":[87]}
+{"role":"archive","name":"Fasting triglycerides","metrics":[97]}
+{"role":"archive","name":"Red cell distribution width, CV","metrics":[106]}
+{"role":"archive","name":"Spot urine albumin","metrics":[1239]}
+{"role":"archive","name":"Spot urine creatinine","metrics":[1253]}
+{"role":"archive","name":"Total homocysteine","metrics":[960]}
+{"role":"archive","name":"Five fast chair rises","metrics":[911]}
+{"role":"archive","name":"Presenting right-eye acuity","metrics":[1770]}
+{"role":"archive","name":"Right ear, 500 Hz","metrics":[1830]}
+{"role":"archive","name":"Right ear, 1000 Hz","metrics":[156]}
+{"role":"archive","name":"Right ear, 2000 Hz","metrics":[1827]}
+{"role":"archive","name":"Right ear, 4000 Hz","metrics":[1829]}
+{"role":"archive","name":"Gamma-glutamyltransferase","metrics":[125]}
+{"role":"archive","name":"Total calcium","metrics":[115]}
+{"role":"archive","name":"Serum creatinine","metrics":[109]}
+{"role":"archive","name":"Phosphorus","metrics":[850,6992]}
+{"role":"archive","name":"White cell count","metrics":[108]}
+{"role":"archive","name":"Serum folate","metrics":[132]}
+{"role":"archive","name":"Mean systolic blood pressure","metrics":[7]}
+{"role":"archive","name":"Handgrip strength","metrics":[53,58,59,6521,6526,7059]}
+{"role":"archive","name":"Forced expiratory volume in one second","metrics":[81]}
+{"role":"archive","name":"One-second volume to forced vital capacity ratio","metrics":[83]}
+{"role":"archive","name":"Serum cystatin C","metrics":[117]}
+{"role":"archive","name":"Relative grip strength","metrics":[6641]}
+{"role":"archive","name":"Waist-to-thigh ratio","metrics":[7048]}
+{"role":"archive","name":"Weight-adjusted waist index","metrics":[7052]}
+{"role":"archive","name":"Free PSA as a percentage of total PSA","metrics":[508]}
+{"role":"archive","name":"Mean automated brachial systolic pressure","metrics":[7]}
+{"role":"archive","name":"Mean automated brachial diastolic pressure","metrics":[8]}
+{"role":"archive","name":"Frontal P-wave axis","metrics":[678]}
+{"role":"archive","name":"Resting PR interval (PQ)","metrics":[682]}
+{"role":"archive","name":"Serum anion gap","metrics":[779]}
+{"role":"archive","name":"Urinary lead","metrics":[1539]}
+{"role":"archive","name":"Total urinary arsenic","metrics":[2097]}
+{"role":"archive","name":"Total urinary cotinine","metrics":[2168]}
+{"role":"archive","name":"Triglyceride-glucose index","metrics":[6626]}
+{"role":"archive","name":"Mid-arm muscle circumference","metrics":[6628]}
+{"role":"archive","name":"Lipid accumulation product","metrics":[7079]}
+{"role":"archive","name":"Triglyceride-glucose index times waist","metrics":[7084]}
+{"role":"archive","name":"Whole-body phase angle at 50 kHz","metrics":[221]}
+{"role":"archive","name":"High-sensitivity cardiac troponin T","metrics":[570]}
+{"role":"archive","name":"Two-hour plasma glucose after 75 g","metrics":[966]}
+{"role":"archive","name":"Apolipoprotein B to apolipoprotein A-I ratio","metrics":[2489]}
+{"role":"archive","name":"Resting brachial pulse pressure","metrics":[7414]}
+{"role":"archive","name":"Fat-free mass index (RFM estimate)","metrics":[36]}
+{"role":"archive","name":"Cunningham basal metabolic rate (RFM estimate)","metrics":[6702]}
+{"role":"archive","name":"Usual walking speed on a timed course","metrics":[64]}
+{"role":"archive","name":"Resting pulse","metrics":[9]}
+{"role":"archive","name":"Maximum calf circumference","metrics":[30]}
+{"role":"archive","name":"Serum total CO₂","metrics":[114]}
+{"role":"archive","name":"Total 25-hydroxyvitamin D","metrics":[130]}
+{"role":"archive","name":"Serum magnesium","metrics":[133]}
+{"role":"archive","name":"Resting ECG heart rate","metrics":[9]}
+{"role":"archive","name":"Mini-Mental State Examination","metrics":[884]}
+{"role":"archive","name":"Intact parathyroid hormone","metrics":[1099]}
+{"role":"archive","name":"First morning urine albumin","metrics":[1275]}
+{"role":"archive","name":"First morning urine creatinine","metrics":[1277]}
+{"role":"archive","name":"Homeostatic model assessment of insulin resistance","metrics":[6603]}
+{"role":"archive","name":"Total-to-HDL cholesterol ratio","metrics":[1226]}
+{"role":"archive","name":"Visceral adiposity index","metrics":[6640]}
+{"role":"archive","name":"Metabolic score for insulin resistance","metrics":[7082]}
+{"role":"archive","name":"Triglyceride-glucose index times BMI","metrics":[7083]}
+{"role":"archive","name":"Triglyceride-glucose index times waist-to-height ratio","metrics":[7085]}
+{"role":"archive","name":"Albumin-adjusted calcium","metrics":[7235]}
+{"role":"archive","name":"Neutrophil-to-lymphocyte ratio","metrics":[6669]}
+{"role":"archive","name":"Platelet-to-lymphocyte ratio","metrics":[6670]}
+{"role":"archive","name":"Systemic immune-inflammation index","metrics":[6671]}
+{"role":"archive","name":"Systemic inflammation response index","metrics":[7150]}
+{"role":"archive","name":"Albumin-to-globulin ratio","metrics":[7154]}
+{"role":"archive","name":"Laboratory frailty index with 17 items","metrics":[6615]}
+{"role":"archive","name":"One-second to six-second exhaled volume ratio","metrics":[6629]}
+{"role":"archive","name":"Morning urine albumin-to-creatinine ratio","metrics":[1276]}
+{"role":"archive","name":"Body roundness index (BRI)","metrics":[31]}
+{"role":"archive","name":"QUICKI insulin sensitivity index","metrics":[6603]}

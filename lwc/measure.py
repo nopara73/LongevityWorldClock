@@ -10,12 +10,13 @@ import numpy as np
 import pandas as pd
 from scipy.special import expit
 
-from .assays import angle, bone_phosphatase, harmonize_folate, urine_clearance
+from .assays import angle, bone_phosphatase, harmonize_folate, martin_ldl, urine_clearance
 from .catalogue import replay
-from .cohorts import AGE_ONLY, NOMURA, PRE, RC, independent_exams
-from .files import RESULTS, write_json
-from .inputs import FI_BOUNDS, report_troponin
+from .cohorts import NOMURA, PRE, RC, independent_exams
+from .files import RESULTS, clinical_exclusions, write_json
+from .inputs import FI_BOUNDS, conut, lorentz, report_troponin
 from .legacy import historical
+from .methods import COLUMNS, compare_methods
 from .second import DIFFERENTIAL
 from .sleep import sleep
 from .source import CACHE, WAVES, harmonized_raw
@@ -47,6 +48,17 @@ def average_bp(a, b, c):
     return valid.mean(axis=1).where(valid.count(axis=1) >= 2)
 
 
+def seated(put, systolic, diastolic):
+    """Prefer paired trials, keeping valid single-pressure means if needed."""
+    valid = [(s > d) & (d > 0) for s, d in zip(systolic, diastolic, strict=True)]
+    paired = []
+    for k, group in [(7, systolic), (8, diastolic)]:
+        value = average_bp(*(v.where(m) for v, m in zip(group, valid, strict=True)))
+        paired.append(value)
+        put(k, value.fillna(average_bp(*group)))
+    put(7414, paired[0] - paired[1])
+
+
 def cuff_readings(d, put, *, primary=False):
     """Keep the automatic protocol distinct when both techniques were used."""
     for prefix, k in [("BPXOSY", 742), ("BPXODI", 556), ("BPXOPLS", 687)]:
@@ -65,7 +77,27 @@ def ecg(put, rate, qrs, qt):
     put(558, rate)
     put(690, qrs)
     put(691, qt)
-    put(718, 60000 / rate)
+
+
+def inflammation(put, get):
+    """Calculate indices before filtering out their constituent assays.
+
+    Cell counts in 10³/µL = 10⁹/L. Serum proteins in g/dL except CRP (mg/L).
+    Series share one examination index. A missing term propagates to the result.
+    """
+    lymph, mono, neut = get(972), get(973), get(974)
+    denominator = lymph.where(lymph > 0)
+    put(6669, neut / denominator)
+    put(6670, get(107) / denominator)
+    put(6671, get(107) * neut / denominator)
+    put(7149, mono / denominator)
+    put(7222, lymph / mono.where(mono > 0))
+    put(7150, neut * mono / denominator)
+    albumin = get(123).where(get(123) > 0)
+    globulin = get(124) - albumin
+    put(7152, 10 * albumin + 5 * lymph)
+    put(7153, get(1125) / (10 * albumin))
+    put(7154, albumin / globulin.where(globulin > 0))
 
 
 def common(d, put, get, ht, wt, fvc1, fvc, fev6, fast_hours, tg, glucose, insulin, urine_creat):
@@ -78,9 +110,16 @@ def common(d, put, get, ht, wt, fvc1, fvc, fev6, fast_hours, tg, glucose, insuli
     put(27, bmi)
     put(31, waist / ht)
     put(32, waist / hip)
-    put(526, np.sqrt(wt * ht / 3600))
+    put(526, 0.20247 * wt**0.425 * height_m**0.725)
     put(6628, get(28) - np.pi * get(474) / 10)
-    put(6636, 64 - 20 * ht / waist + 12 * (1 - male.astype(float)))
+    rfm = 64 - 20 * ht / waist + 12 * (1 - male.astype(float))
+    put(6636, rfm)
+    # Generic FFMI and Cunningham require an age-free route to fat-free kg
+    # available to a reader. Keep the survey's impedance estimates separate.
+    kg = wt * (1 - rfm.where(rfm.between(0, 100, inclusive="neither")) / 100)
+    put(36, kg / height_m**2)
+    put(7221, kg)
+    put(6702, 500 + 22 * kg)
     put(6637, 364.2 - 365.5 * np.sqrt(1 - (waist / (np.pi * ht)) ** 2))
     put(6638, (waist / 100) / (bmi ** (2 / 3) * np.sqrt(height_m)))
     put(6639, (waist / 100) / (0.109 * np.sqrt(wt / height_m)))
@@ -92,6 +131,25 @@ def common(d, put, get, ht, wt, fvc1, fvc, fev6, fast_hours, tg, glucose, insuli
     put(83, (fvc1 / fvc).where((fvc1 <= fvc) & (fvc1 > 0)))
     put(6629, (fvc1 / fev6).where((fvc1 <= fev6) & (fvc1 > 0)))
     put(118, 100 * get(1239) / urine_creat)
+    inflammation(put, get)
+    alb, lymph, total = get(123), get(972), get(95)
+    ref = lorentz(ht, d.sex)
+    put(7482, 14.89 * alb + 41.7 * (wt / ref.where(ref.gt(0))).clip(upper=1))
+    score = conut(alb, lymph, total)
+    put(7483, score.where(alb.gt(0) & lymph.ge(0) & total.gt(0)))
+    # Use the public formula on the same reported quantities in every era.
+    # Analyzer indices can differ from ratios of rounded published fields.
+    for k, numerator, denominator, scale in (
+        (103, 101, 102, 10),
+        (104, 100, 102, 10),
+        (105, 100, 101, 100),
+        (129, 127, 128, 100),
+    ):
+        value = scale * get(numerator) / get(denominator).where(get(denominator) > 0)
+        pair = f"specimen_{k}"
+        if pair in d:
+            value = value.where(d[pair])
+        put(k, value)
     put(1055, get(107) * get(1033) / 10000)
     put(6610, 100 * (get(120) / 40) / get(107))
     put(6615, frailty(get))
@@ -115,12 +173,12 @@ def common(d, put, get, ht, wt, fvc1, fvc, fev6, fast_hours, tg, glucose, insuli
     tc, hdl = get(95), get(94)
     non_hdl = tc - hdl
     put(96, non_hdl)
+    put(1229, martin_ldl(non_hdl, tg))
     put(1226, tc / hdl)
     # Friedewald remnant and estimated VLDL are the same calculation on this domain.
     vldl = (tg / 5).where(tg.lt(400))
     put(93, (non_hdl - vldl).where(non_hdl > vldl))
     put(2719, vldl)
-    put(2655, vldl.where(get(93).notna()))
     sampson = tc / 0.948 - hdl / 0.971 - (tg / 8.56 + tg * non_hdl / 2140 - tg**2 / 16100) - 9.44
     put(1230, sampson.where(tg.lt(800) & sampson.gt(0)))
     base = (waist / (39.68 + 1.88 * bmi) * 1.31 / 1.03).where(
@@ -130,15 +188,16 @@ def common(d, put, get, ht, wt, fvc1, fvc, fev6, fast_hours, tg, glucose, insuli
     # These composite measures all require measurements from the same examination.
     put(7075, get(120) / get(119).where(get(119) > 0))
     put(7076, 100 * get(109) / get(117).where(get(117) > 0))
-    if d.wave.iloc[0] != "III":  # GGT available only in phase 2 of III
-        z = (
-            0.953 * np.log(tg.where(tg > 0))
-            + 0.139 * bmi
-            + 0.718 * np.log(get(125).where(get(125) > 0))
-            + 0.053 * waist
-            - 15.745
-        )
-        put(7077, 100 * expit(z))
+    # Phase-2 GGT in III already selects those observations. Use that
+    # phase's fasting subsample weight and design, including for this index.
+    z = (
+        0.953 * np.log(tg.where(tg > 0))
+        + 0.139 * bmi
+        + 0.718 * np.log(get(125).where(get(125) > 0))
+        + 0.053 * waist
+        - 15.745
+    )
+    put(7077, 100 * expit(z))
     # Kahn reassigns only a nonpositive difference. Preserve 0.1 through 0.9 cm.
     excess = waist - np.where(male, 65, 58)
     put(7079, excess.mask(excess <= 0, 1.0) * (0.01129 * tg))
@@ -154,6 +213,28 @@ def common(d, put, get, ht, wt, fvc1, fvc, fev6, fast_hours, tg, glucose, insuli
     put(7088, hip / height_m**1.5 - 18)
 
 
+def reaction_time(d):
+    """Rebuild the two SRTT summaries under the NHANES III protocol (exam, p. 804)."""
+    trials = d[[f"CNPRT{i}" for i in range(11, 51)]]
+    valid = trials.where(trials.gt(50) & trials.lt(750))
+    enough = valid.count(axis=1).ge(20)
+    output = []
+    for code, summary in (("CNPMENRT", valid.mean(axis=1)), ("CNPSDRT", valid.std(axis=1, ddof=1))):
+        # Both fields use 88888888 for absent tests. The published precision is four decimals.
+        reported = d[code].where(d[code].between(0, 750))
+        if not np.allclose(summary[enough], reported[enough], rtol=0, atol=0.000051):
+            raise ValueError(f"NHANES III {code} disagrees with the recorded trials")
+        output.append(reported.where(enough))
+    return tuple(output)
+
+
+def survey_height(d):
+    """Standing height in cm, including the examination flags in NHANES III."""
+    if d.wave.iloc[0] == "III":
+        return d.BMPHT.where(d.BMPHTFLG.isin([0, 2]) & d.BMPHT.lt(III_MISSING["BMPHT"]))
+    return d.BMXHT
+
+
 def legacy_iii(d, put, get):
     def col(k):
         s = d[k]
@@ -162,8 +243,8 @@ def legacy_iii(d, put, get):
 
     for i, name in III_FIELDS.items():
         put(i, col(name))
-    put(7, average_bp(*(col("PEP6" + t + "1") for t in "GHI")))
-    put(8, average_bp(*(col("PEP6" + t + "3") for t in "GHI")))
+    seated(put, [col("PEP6" + t + "1") for t in "GHI"], [col("PEP6" + t + "3") for t in "GHI"])
+    put(847, col("C1PSI").where(col("PHPFAST").between(8, 24, inclusive="left")))
     serum, red = harmonize_folate(col("FOPSI"), col("RBPSI"), col("HTP"))
     put(132, serum)
     put(1426, red)
@@ -177,6 +258,7 @@ def legacy_iii(d, put, get):
         & col("PHPFAST").between(8.5, 24, inclusive="left")
     )
     put(966, col("G2P").where(protocol))
+    put(964, col("I2P").where(protocol))
     put(1125, col("CRP") * 10)
     put(1534, col("UIP") * 10)  # Iodine, µg/dL to µg/L
     put(999, col("FBP") / 100)
@@ -190,21 +272,22 @@ def legacy_iii(d, put, get):
     ]:
         put(idx, col(field).where(d.SDPPHASE.eq(phase)))
     put(2489, get(98) / get(1222))
-    put(165, d.CNPMENRT.where(d.CNPMENRT.between(1, 5000)))
+    rt, rt_sd = reaction_time(d)
+    put(165, rt)
+    put(7479, rt_sd)
     trial = d[[f"CNPCORR{i}" for i in range(1, 5)]]
     put(892, trial.where(trial.ge(0) & trial.le(8)).sum(axis=1, min_count=4))
     ecg(put, col("ECPRATE"), col("ECPQRS"), col("ECPQT"))
-    ht = col("BMPHT").where(d.BMPHTFLG.isin([0, 2]))
+    ht = survey_height(d)
     wt = col("BMPWT").where(d.BMPWTFLG.eq(0))
     lean = fat_free_mass(wt, ht, d.PEP12A1.where(d.PEP12A1.between(100, 2000)), d.sex.eq(1))
     fat = wt - lean
     for idx, v in {
-        36: lean / (ht / 100) ** 2,
         231: lean,
         232: fat,
         234: 100 * fat / wt,
+        7219: lean / (ht / 100) ** 2,
         7194: fat / (ht / 100) ** 2,
-        6702: 500 + 22 * lean,
         7195: fat / lean,
     }.items():
         put(idx, v)
@@ -243,9 +326,6 @@ III_FIELDS = {
     100: "HGP",
     101: "HTP",
     102: "RCPSI",
-    103: "MVPSI",
-    104: "MCPSI",
-    105: "MHP",
     106: "RWP",
     107: "PLPSI",
     108: "WCPSI",
@@ -264,7 +344,6 @@ III_FIELDS = {
     126: "FRP",
     127: "FEP",
     128: "TIP",
-    129: "PXP",
     130: "VDPSI",
     131: "VBP",
     1326: "VEP",
@@ -277,17 +356,16 @@ III_FIELDS = {
     474: "BMPTRI",
     528: "PEP6G1",
     529: "PEP6H1",
-    847: "C1PSI",
     848: "FHPSI",
     850: "PSP",
     864: "UAP",
     958: "SGP",
     965: "LDPSI",
     972: "LMP",
-    994: "EOP",
+    # Exclude EOP and MOPDIF here. NHANES III selected its manual smears
+    # for abnormal cell counts plus a random tenth, without matching weights.
     1022: "LMPPCNT",
     1033: "PVPSI",
-    1040: "MOPDIF",
     1056: "DWP",
     1098: "LHPSI",
     1111: "T4P",
@@ -299,12 +377,12 @@ III_FIELDS = {
 III_MISSING = {
     n: code
     for code, names in {
-        88: "EOP BOP MOPDIF C3PSI",
-        888: "VAP GRPDIF FEP TCP HDP AAP ABP SGP BUP ASPSI ATPSI AMP PEP6DR ECPRATE ECPQT ECPQRS PEP6G1 PEP6H1 PEP6I1 PEP6G3 PEP6H3 PEP6I3",
+        88: "C3PSI",
+        888: "VAP FEP TCP HDP AAP ABP SGP BUP ASPSI ATPSI AMP PEP6DR ECPRATE ECPQT ECPQRS PEP6G1 PEP6H1 PEP6I1 PEP6G3 PEP6H3 PEP6I3",
         5555: "BMPTRI BMPSUB BMPSUP",  # Too thick for the caliper
         8888: "VCP SEP PEP12A1 PEP12B1 PBP RCPSI MOP TIP PXP FRP TGP FBP SKPSI SCP PSP UAP TBP CEP TRP GGPSI LDPSI APPSI TPP GHP LHPSI BMPARMC SPPFEV1 HOPSI VDPSI T4P",
         88888: "G2P VEP COP UDP PHPFAST WCPSI LMPPCNT LMP HGP HTP MVPSI MCPSI MHP RWP PLPSI PVPSI DWP FOPSI CRP NAPSI CLPSI G1P C1PSI URP FHPSI BMPHT BMPWAIST BMPBUTTO BMPTHICI SPPPEAK SPPFEV6 SPPFVC SPPMMEF",
-        888888: "RBPSI VBP I1P UBP BMPWT THP",
+        888888: "RBPSI VBP I1P I2P UBP BMPWT THP",
         8888888: "UIP",
     }.items()
     for n in names.split()
@@ -313,6 +391,10 @@ III_MISSING = {
 
 # First available named field per cycle. Different units are harmonized below.
 DIRECT = {
+    1208: "LBXIGE",
+    7204: "ARDDINEX",
+    7205: "ARXO2WD",
+    7206: "ARDLFTL",
     9: "BPXPLS",
     20: "BMXWAIST",
     21: "BMXHIP",
@@ -326,9 +408,6 @@ DIRECT = {
     100: "LBXHGB",
     101: "LBXHCT",
     102: "LBXRBCSI",
-    103: "LBXMCVSI",
-    104: "LBXMCHSI",
-    105: "LBXMC",
     106: "LBXRDW",
     107: "LBXPLTSI",
     108: "LBXWBCSI",
@@ -349,7 +428,6 @@ DIRECT = {
     126: "LBXFER LBDFER",
     127: "LBXIRN LBXSIR",
     128: "LBXTIB LBDTIB",
-    129: "LBDPCT LBXPCT",
     130: "LBXVIDMS LBDVIDMS",
     131: "LBXB12",
     816: "SSINHBIN",
@@ -374,7 +452,7 @@ DIRECT = {
     528: "BPXSY1",
     529: "BPXSY2",
     792: "LBXSCK",
-    847: "LBXCPSI",
+    866: "CFDAST",
     848: "SSTFSH LBXFSH",
     850: "LBXSPH LBDSPH",
     864: "LBXSUA",
@@ -401,7 +479,6 @@ DIRECT = {
     1113: "LBXT3F",
     1215: "LBXATG",
     1216: "LBXTPO",
-    1229: "LBDLDLM",
     1235: "LBXSTR LBDSTR",
     1239: "URXUMA",
     1275: "URXUMA2",
@@ -419,6 +496,15 @@ DIRECT = {
 }
 
 
+def word_recall(d):
+    """Keep the three learning trials separate from the delayed CERAD test."""
+    trial_scores = d[["CFDCST1", "CFDCST2", "CFDCST3"]]
+    trial_scores = trial_scores.where(trial_scores.ge(0) & trial_scores.le(10))
+    learning = trial_scores.sum(axis=1, min_count=3)
+    valid = d.CFDCCS.eq(1) & learning.notna() & d.CFDCSR.between(0, 10)
+    return learning, d.CFDCSR.where(valid)
+
+
 def continuous(d, put, get):
     wave = d.wave.iloc[0]
     empty = pd.Series(np.nan, index=d.index)
@@ -428,6 +514,13 @@ def continuous(d, put, get):
 
     for i, fields in DIRECT.items():
         put(i, field(fields))
+    if wave in ("G", "H"):
+        learned, recalled = word_recall(d)
+        put(868, learned)
+        put(867, recalled)
+    # Facial exam hard edits permit 0–65 mm. Code 99 means the opening could not be assessed.
+    if "OHXMAXIN" in d:
+        put(1694, d.OHXMAXIN.where(d.OHXMAXIN.between(0, 65)))
     serum = field("LBDFOTSI LBDFOLSI LBXFOLSI")
     red = field("LBDRFOSI LBXRBFSI LBDRBFSI")
     if wave in "ABCD":
@@ -454,8 +547,7 @@ def continuous(d, put, get):
     bap = field("LBDBAP LBXBAP")
     put(987, bone_phosphatase(bap) if wave == "A" else bap)
     put(2235, 1000 * d.LBXMMA if "LBXMMA" in d else field("LBXMMASI"))
-    put(7, average_bp(*(field(f"BPXSY{k}") for k in (1, 2, 3))))
-    put(8, average_bp(*(field(f"BPXDI{k}") for k in (1, 2, 3))))
+    seated(put, [field(f"BPXSY{k}") for k in (1, 2, 3)], [field(f"BPXDI{k}") for k in (1, 2, 3)])
     if "BPXOPLS1" in d:
         cuff_readings(d, put)
     # US creatinine assays changed calibration in several cycles.
@@ -474,11 +566,6 @@ def continuous(d, put, get):
         pd.concat([field("URXVOL" + str(k)) for k in [1, 2, 3]], axis=1).sum(axis=1, min_count=1),
     )
     put(1276, 100 * get(1275) / field("URXUCR2"))
-    if "CVDS2TIM" in d:
-        # The submaximal test reports HR during active recovery. These are proxies.
-        complete = d.CVDS2TIM.eq(3) & d.CVDR1TIM.eq(1)
-        put(17, (d.CVDS2HR - d.CVDR1HR).where(complete))
-        put(6656, (d.CVDS2HR - d.CVDR2HR).where(complete & d.CVDR2TIM.eq(1)))
     if "MGXH1T1" in d:
         trials = d.filter(regex=r"^MGXH[12]T[123]$")
         flags = d[[k + "E" for k in trials]].set_axis(trials.columns, axis=1)
@@ -489,16 +576,10 @@ def continuous(d, put, get):
             7074,
             valid.filter(regex="^MGXH1").max(axis=1) + valid.filter(regex="^MGXH2").max(axis=1),
         )
-    # The 2001–02 exam also timed the first eight feet. Use only the full course.
-    walk20 = field("MSXWTIME MSXW20TM")
-    put(64, 6.096 / walk20.where(walk20.gt(0)))
     if wave in "GH":
         for k, v in sleep().reindex(d.index).items():
             put(k, v)
-    if "SLD020M" in d:
-        put(72, d.SLD020M.where(d.SLD020M.between(0, 60)))
-    if "BHD050" in d:
-        put(143, d.BHD050.where(d.BHD050.between(0, 106)) / 7)
+    # BHD050 asks about usual frequency. It is not an event diary.
     if "AUXU1K1R" in d:
         cols = [
             field(name).where(field(name).between(-10, 130))
@@ -530,11 +611,12 @@ def continuous(d, put, get):
     put(1594, 0.001 * field("SPXNF257").where(a & b))
     minutes = field("PHAFSTMN")
     hours = field("PHAFSTHR").where(minutes.between(0, 59)) + minutes / 60
+    put(847, field("LBXCPSI").where(hours.between(8, 24, inclusive="left")))
     common(
         d,
         put,
         get,
-        d.BMXHT,
+        survey_height(d),
         d.BMXWT,
         field("SPXNFEV1").where(a),
         field("SPXNFVC").where(b),
@@ -548,18 +630,20 @@ def continuous(d, put, get):
 
 
 FAST = {85, 847, 951, 953, 961, 6603, 6644, 6645}
-TRIG = {93, 97, 1229, 1230, 2655, 2719, 6626, 6640, 7077, 7079, 7080, 7081, 7082, 7083, 7084, 7085}
+TRIG = {93, 97, 1229, 1230, 2719, 6626, 6640, 7077, 7079, 7080, 7081, 7082, 7083, 7084, 7085}
 THYROID = {136, 137, 1111, 1112, 1113, 1215, 1216}
 SEX_STEROIDS = {139, 848, 1093, 1098, 1100, 1104, 7087}
 
 
 def design_weight(d, wave, k):
-    if wave == AGE_ONLY and k == 1097:
-        return d.WTPH2YR
     if wave == "III":
-        if k in (FAST | TRIG) - {847, 953, 961}:
+        if k == 7077:
+            return d.WTPFSD2
+        if k in (165, 7479, 892):
+            return d.WTPFCNS6
+        if k in (FAST | TRIG) - {953, 961}:
             return d.WTPFSD6
-        if k in (815, 966):
+        if k in (815, 964, 966):
             return d.WTPFSD6
         if k in (98, 1222, 2489):
             return d.WTPFEX1
@@ -576,9 +660,33 @@ def design_weight(d, wave, k):
             return d.special_weight
         return d.weight
     if wave == "I-1971":
-        if k in (7, 8, 109, 110, 111, 112, 115, 529, 545, 558, 678, 682, 690, 691, 718, 850, 864):
+        if k == 154:
+            return d.SWSP1
+        if k in (
+            7,
+            8,
+            7235,
+            7414,
+            109,
+            110,
+            111,
+            112,
+            115,
+            529,
+            545,
+            558,
+            678,
+            679,
+            682,
+            690,
+            691,
+            692,
+            718,
+            850,
+            864,
+        ):
             return d.SWDP4
-        if k in (10, 123, 124, 127, 128, 129, 133, 135):
+        if k in (10, 123, 124, 127, 128, 129, 133, 135, 7154, 7482):
             return d.SWSP2
         return d.weight
     if wave not in "ABCDEFGHIJ" or len(wave) != 1:
@@ -665,8 +773,6 @@ def measure(d, eligible, *, ages=(20, 79)):
     elif wave in WAVES:
         continuous(d, put, get)
     else:
-        if wave == AGE_ONLY:
-            cuff_readings(d, put, primary=True)
         if wave in ("I-1971", "II-1976"):
             ecg(
                 put,
@@ -677,8 +783,13 @@ def measure(d, eligible, *, ages=(20, 79)):
         # All other cohort readers expose observed fields in the same units.
         # Common expressions use measurements from this person and exam only.
         for key in d:
-            if key.startswith("v") and key[1:].isdigit():
+            if (
+                key.startswith("v")
+                and key[1:].isdigit()
+                and int(key[1:]) not in (103, 104, 105, 129)
+            ):
                 put(int(key[1:]), d[key])
+        put(7414, (get(7) - get(8)).where(get(7) > get(8)))
         common(
             d,
             put,
@@ -703,7 +814,19 @@ def measure(d, eligible, *, ages=(20, 79)):
     if wave in ("I-1971", "II-1976", "III"):
         # Keep true signed angles. The unavailable codes are 8888 and 888.
         put(678, d.ECPAXIS1.where(d.ECPAXIS1.between(-180, 180)))
+        put(692, d.ECPAXIS2.where(d.ECPAXIS2.between(-180, 180)))
+        # Duration in lead II. Zero means no measurable P wave.
+        put(679, d.ECPP2.where(d.ECPP2.between(1, 887)))
         put(682, d.ECPPR.where(d.ECPPR.between(1, 887)))
+    if "decayed_teeth" in d:
+        put(6508, d.decayed_teeth)
+    if 115 in data:
+        # Two historical records (0.2, 1.2 mg/dL) are isolated below
+        # the next-lowest result (5.4). A negative adjusted concentration
+        # would be impossible. Do not guess a decimal place or substitute.
+        data[115] = get(115).where(get(115) >= 2)
+    adjusted = get(115) + 0.8 * (4 - get(123))
+    put(7235, adjusted.where(d.specimen_7235) if "specimen_7235" in d else adjusted)
     put(779, get(111) - get(113) - get(114))
     finite = {k: x for k, x in data.items() if k in eligible and x.notna().any()}
     wts = {k: design_weight(d, wave, k) for k in finite}
@@ -711,19 +834,32 @@ def measure(d, eligible, *, ages=(20, 79)):
     x = pd.DataFrame(finite, index=d.index).where(wt.gt(0))
     w = wt.where(x.notna())
     frame = d[DESIGN].copy()
+    for key in (
+        "first_age",
+        "first_time",
+        "first_entry",
+        "first_grip",
+        "entry_months",
+    ):
+        if key in d:
+            frame[key] = d[key]
     if "hdl_stratum" in d:
         frame["hdl_stratum"] = d.hdl_stratum
     if "crp_zero" in d:
         frame["crp_zero"] = d.crp_zero.astype(float)
+    if "body_index" in d:
+        frame["reported_bmi_only"] = d.body_index.notna()
     if "cm" in d:
         frame["measured_height_cm"] = d.cm
-    frame["can15"] = d.get("can15", wave in {"I-1971", "III", "A", "B", "C"})
+    if wave == "I-1971":
+        for col in ("RVSTRTA1", "REVPSU1", "SWSP1"):
+            frame[col] = d[col]
     # Use age in completed years at the baseline exam when CDC publishes it.
     # RIDAGEYR alone is the public adult age field in 2011 and later.
     frame["interview_age"] = d.age
     for key in ("MXPAXTMR", "RIDAGEEX"):
         if key in d:
-            frame["age"] = (d[key] // 12).where(d[key].between(12 * ages[0], 1100), d.age)
+            frame["age"] = (d[key] // 12).where(d[key].between(12 * 18, 1100), d.age)
     frame["group"] = wave + "-" + frame.stratum.astype(int).astype(str)
     frame["uid"] = wave + "-" + frame.index.astype(int).astype(str)
     if wave == "III":
@@ -766,16 +902,23 @@ def load():
 
 def prepare(refresh=True):
     _, stages, _ = replay()
+    evidence_fields = stages[-1] | COLUMNS
     frames = []
     for wave in WAVES:
-        frames.append(measure(harmonized_raw(wave, refresh), stages[-1]))
+        frames.append(measure(harmonized_raw(wave, refresh), evidence_fields))
         print("Measured", wave, len(frames[-1][1].columns), flush=True)
-    frames.extend(measure(d, stages[-1]) for d in historical())
-    frames.extend(measure(d, stages[-1]) for d in independent_exams())
+    frames.extend(measure(d, evidence_fields) for d in historical())
+    omit = clinical_exclusions()
+    frames.extend(
+        measure(d, evidence_fields) for d in independent_exams() if d.wave.iloc[0] not in omit
+    )
+    compare_methods(frames)
     for i, name in enumerate(("people", "values", "weights")):
         out = pd.concat([t[i] for t in frames], axis=0)
         if i:
-            out = out.reindex(sorted(out.columns), axis=1).dropna(axis=1, how="all")
+            out = out.reindex(sorted(stages[-1] & set(out.columns)), axis=1).dropna(
+                axis=1, how="all"
+            )
             out.columns = out.columns.astype(str)
         out.to_parquet(CACHE / f"{name}.parquet")
     people, X, _ = load()

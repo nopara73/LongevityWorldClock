@@ -9,6 +9,7 @@ import numpy as np
 from .inputs import bill
 from .rank import weights
 from .reconstruct import predict
+from .screen import score
 from .uncertainty import summarize
 
 
@@ -17,6 +18,16 @@ def protect(keys, hidden):
         {"fev1", "fev6", "fvc", "pef", "fef"},
         {"hear500", "hear1000", "hear2000", "hear4000"},
         {"fpg", "glucose", "ogtt"},
+        {"sbp", "dbp"},
+        {"grip", "other_grip", "prior_grip"},
+        {"response", "response_sd"},
+        {"learning", "recall"},
+        {"hf", "lf", "axis", "qt", "ecg_rate", "pulse", "pr", "qrs", "rmssd", "pnn50", "sdnn"},
+        {"tg", "serum_tg"},
+        {"sri", "onset_sd", "midpoint_sd", "duration_sd", "sleep", "waso"},
+        {"hb", "hct", "rbc"},
+        {"wbc", "lymphocytes", "neutrophils", "monocytes", "basophils", "eosinophils"},
+        {"morning_albumin", "morning_creatinine", "urine_albumin", "urine_creatinine", "timed_uc"},
     ]
     removed = set(bill(hidden))
     for s in repeated:
@@ -72,7 +83,7 @@ def stress(model, frame, universe, data, actual):
     return out
 
 
-def metrics(model, frame, universe, data, signs):
+def metrics(model, frame, universe, data, rules):
     shape = model.shape
     result = []
     for j, k in enumerate(shape.keys):
@@ -91,7 +102,15 @@ def metrics(model, frame, universe, data, signs):
         w /= w.sum()
         uu, vv = truth - w @ truth, v - w @ v
         den = np.sqrt((w @ uu**2) * (w @ vv**2))
-        check = summarize(frame[m], universe, dict(small=signs[k] * truth, hidden=signs[k] * v))
+        rule = rules[k]
+
+        def fixed(z, feature=shape.features[j], rule=rule):
+            values = z * feature.scale + feature.center
+            if feature.log:
+                values = np.exp(values)
+            return score(values, rule)
+
+        check = summarize(frame[m], universe, dict(small=fixed(truth), hidden=fixed(v)))
         result.append(
             dict(
                 metric=k,

@@ -11,8 +11,9 @@ import json
 import unicodedata
 from collections import defaultdict
 
+from .backfill import spelling
 from .catalogue import GATES, Decisions, assessment, indexed
-from .files import RESULTS, ROOT, lines, read_json
+from .files import RESULTS, ROOT, lines, read_json, sha256
 from .inputs import REPLACED
 
 
@@ -26,16 +27,56 @@ def exclusions():
         return indexed((json.loads(v) for v in f), "raw")
 
 
-def sex_record(k, phase, test, panel):
-    if phase is None:
+def former_targets():
+    """Recover source captions without turning prior mentions into current endorsements."""
+
+    def previous(stem, digest):
+        path = ROOT / "provenance" / f"{stem}-v2026-12-22.12.jsonl"
+        if sha256(path) != digest:
+            raise ValueError(f"Earlier {stem} must match the released file")
+        return map(json.loads, path.read_text(encoding="utf8").splitlines())
+
+    docs = indexed(
+        previous("documents", "e28e1a1f4cb5bb2e543b98aeae73506fe30c94e5625fdcfca51c2708ee0d7803"),
+        "doc",
+    )
+    targets = defaultdict(list)
+    for row in previous(
+        "recognition", "c6e4c78220893b69e62e29bdee2d58a4e571553c93fb292418bb199a086bd028"
+    ):
+        if row.get("target") and row.get("doc"):
+            source = docs[row["doc"]]
+            targets[spelling(row["target"])].append(
+                {
+                    "metric": row["metric"],
+                    "source": source["source"],
+                    "url": row.get("ref") or source["url"],
+                    "match": row["match"],
+                }
+            )
+    return targets
+
+
+def sex_record(k, available, test, rule, panel):
+    # exit uses zero-based gate positions internally, like the reader arrays.
+    if not available["available"]:
+        if test:
+            raise ValueError(f"Mortality result without linked data for {k}")
         return {"exit": 8, "reason": "No matched data"}
-    for n in (8, 9, 10):
-        if not phase["r" + str(n)]:
-            return {"exit": n, "reason": phase["reason"], "phase": phase}
-    result = {"phase": phase, "mortality": test}
+    if not test or not rule:
+        raise ValueError(f"Missing mortality assessment for {k}")
+    result = {"mortality": test, "evidence": rule}
+    if not test["predicts"]:
+        return dict(**result, exit=9, reason=test["reason"])
     if not test["pass"]:
-        return dict(**result, exit=11, reason="Failed oriented concordance or multiplicity check")
-    if k in REPLACED:
+        return dict(**result, exit=10, reason=test["medical_reason"])
+    if test.get("separate"):
+        return dict(
+            **result,
+            exit="separate",
+            reason="Assessed alone. No observed path connects this test to the joint panel.",
+        )
+    if k in REPLACED and REPLACED[k][0] in panel["full"]["ids"]:
         return dict(**result, exit="joint", reason=REPLACED[k][1])
     if k not in panel["full"]["ids"]:
         raise ValueError(f"Missing joint entry {k}")
@@ -75,14 +116,43 @@ class Ledger:
                 for entry in entries:
                     self.named[entry].append({"raw": k, "role": role})
         # Retain historical exclusions even when a later measurement correction is accepted.
-        self.restored = {1221: 7074}
-        if any(
-            k not in self.reviews or not any(q.get("metric") == m for q in self.quant[k])
-            for k, m in self.restored.items()
-        ):
-            raise ValueError("Untraceable inventory correction")
+        self.reconciled = indexed(lines("reconciliation"), "raw")
+        self.rediscovered = indexed(lines("rediscoveries"), "raw")
+        self.retired = indexed(lines("retired"))
+        self.methods = indexed(lines("methods"), "keep")
+        for parent, group in self.methods.items():
+            for method in group["former"]:
+                self.retired[method["metric"]] = {
+                    **method,
+                    "name": self.proposals[method["entry"]]["name"],
+                    "metrics": [parent],
+                    "policy": group["policy"],
+                }
+        self.target_history = {}
+        archive = former_targets()
+        for k in sorted(self.backfilled):
+            record = self.raw[k]
+            if "target" not in record["backfill"]:
+                continue
+            target = {self.proposals[e]["metric"] for e in record["backfill"]["target"]}
+            matches = []
+            for past in archive[spelling(record["name"])]:
+                old = past["metric"]
+                current = sorted(
+                    target.intersection(self.retired.get(old, {"metrics": [old]})["metrics"])
+                )
+                if not current and old not in self.grouped.metrics:
+                    raise ValueError(f"Unresolved historical measurement {old} under entry {k}")
+                matches.append({**past, "current": current})
+            if target != {m for row in matches for m in row["current"]}:
+                raise ValueError(f"Incomplete historical caption {k}")
+            self.target_history[k] = matches
+        self.restored = {
+            k: [q.get("metric") for q in self.quant[k]]
+            for k in self.omitted.keys() & self.quant.keys()
+        }
         if (
-            (self.omitted.keys() & self.quant.keys()) != self.restored.keys()
+            self.reconciled.keys() | {1221} != self.omitted.keys()
             or self.raw.keys() != self.omitted.keys() | self.quant.keys() | self.backfilled
         ):
             raise ValueError("Unaccounted inventory entry")
@@ -93,9 +163,7 @@ class Ledger:
         self.routing = self.rules.routes
         self.prior_routes = self.rules.old_routes
         self.data = indexed(read_json(RESULTS / "availability.json"))
-        self.phase = {
-            (r["metric"], r["sex"]): r for r in read_json(RESULTS / "phases.json")["rows"]
-        }
+        self.medical = indexed(lines("medicine"))
         self.tests = {
             (r["metric"], r["sex"]): r for r in read_json(RESULTS / "screening.json")["tests"]
         }
@@ -127,8 +195,17 @@ class Ledger:
     def metric(self, k):
         if k in self.grouped.metrics:
             return self.grouped_metric(k)
+        if k in self.retired:
+            item = self.retired[k]
+            return {
+                **item,
+                "exit": "merged",
+                "equivalents": [self.metric(j) for j in item["metrics"]],
+            }
         info = self.primary[k]
         out = {"metric": k, "name": info["name"], "unit": info["unit"]}
+        if k in self.methods:
+            out["methods"] = self.methods[k]
         for r in range(1, 8):
             source = self.evidence[r].get(k)
             if source:
@@ -148,7 +225,11 @@ class Ledger:
         out["availability"] = self.data[k]
         for sex, side in enumerate(("men", "women"), 1):
             out[side] = sex_record(
-                k, self.phase.get((k, sex)), self.tests.get((k, sex)), self.panels[side]
+                k,
+                next(r for r in self.data[k]["by_sex"] if r["sex"] == sex),
+                self.tests.get((k, sex)),
+                self.medical.get(k),
+                self.panels[side],
             )
         return out
 
@@ -178,22 +259,31 @@ class Ledger:
             for role, refs in entry["backfill"].items():
                 for ref in refs:
                     q = self.proposals[ref]
-                    detail = self.metric(q["metric"]) if "metric" in q else {"exit": 1}
+                    detail = (
+                        self.metric(q["metric"]) if q.get("metric") is not None else {"exit": 1}
+                    )
                     linked.append(
                         dict(role=role, entry=ref, parent=q["raw"], label=q["name"], result=detail)
                     )
+            if k in self.target_history:
+                entry["historical_matches"] = self.target_history[k]
             return dict(**entry, linked=linked)
+        if k in self.rediscovered:
+            entry["rediscovery"] = self.rediscovered[k]
         if k in self.omitted:
-            entry.update(history=self.omitted[k], recheck=self.reviews.get(k))
+            entry.update(
+                history=self.omitted[k], recheck=self.reviews.get(k), review=self.reconciled.get(k)
+            )
             if k not in self.quant:
                 return dict(**entry, exit=1)
         data = []
         for q in self.quant[k]:
-            detail = self.metric(q["metric"]) if "metric" in q else {"exit": 1}
+            detail = self.metric(q["metric"]) if q.get("metric") is not None else {"exit": 1}
             data.append(
                 {
                     "entry": q["entry"],
                     "mapping": q["decision"],
+                    "method": q.get("method"),
                     "inventory_names": self.named[q["entry"]],
                     "label": q["name"],
                     "result": detail,
@@ -246,7 +336,11 @@ def main():
             p.error("Unknown raw inventory ID")
         result = [ledger.entry(args.raw)]
     elif args.metric is not None:
-        if args.metric not in ledger.primary and args.metric not in ledger.grouped.metrics:
+        if (
+            args.metric not in ledger.primary
+            and args.metric not in ledger.grouped.metrics
+            and args.metric not in ledger.retired
+        ):
             p.error("Unknown metric ID")
         result = [ledger.metric(args.metric)]
     else:

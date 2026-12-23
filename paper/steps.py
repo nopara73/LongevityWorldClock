@@ -7,8 +7,8 @@ GROUPS = {
     1: "What qualifies as a biomarker?",
     3: "What makes a worthwhile target?",
     7: "What makes a credible target?",
-    9: "What makes an aging biomarker?",
-    13: "How do we build the clock?",
+    9: "What makes a longevity biomarker?",
+    12: "How do we build the clock?",
 }
 
 # Title, chapter, short navigation label. Lists in the data use zero-based positions.
@@ -19,12 +19,11 @@ CHAPTERS = [
     ("Eliminate measurements of behavior", "behavior", "Behavior"),
     ("Eliminate practically immutable measurements", "modifiability", "Modifiability"),
     ("Eliminate inaccessible measurements", "access", "Access"),
-    ("Require recognition in guidelines or recommendations", "recognition", "Recognition"),
+    ("Require a recommended use", "recognition", "Recommended use"),
     ("Require a dedicated systematic review or meta-analysis", "reviews", "Reviews"),
-    ("Acquire sufficient age and mortality data", "surveys", "Data"),
-    ("Require a consistent age-related trend", "trajectories", "Age trend"),
-    ("Require that trend to be unambiguously unfavorable", "direction", "Direction"),
+    ("Acquire age and mortality data", "surveys", "Data"),
     ("Require mortality prediction among peers", "screen", "Mortality"),
+    ("Require consistency with established medical knowledge", "direction", "Medical evidence"),
     ("Count the readings behind each biomarker", "model", "Inputs"),
     ("Estimate missing measurements and check the estimates", "missing", "Missing readings"),
     ("Group biomarkers that carry similar information", "groups", "Shared information"),

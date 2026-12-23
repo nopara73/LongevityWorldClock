@@ -245,7 +245,7 @@ def clock_comparison(doc, s):
         y,
         "Clinical PhenoAge uses age. DNAm PhenoAge estimates that clinical score from methylation alone. "
         "We counted each cohort, survey wave or experiment used to fit the named equation. "
-        f"For LWC, {s.survey_count} samples in three countries contributed to training.",
+        f"For LWC, {s.survey_count} samples in {s.country_count} countries contributed to training.",
     )
     y = doc.table_title(y + 10, "Development data and requirements for a new person")
     # Add clickable rectangles to the first column so the article can be opened from the PDF.
@@ -254,7 +254,7 @@ def clock_comparison(doc, s):
     rows.append(
         [
             "LWC",
-            f"{s.survey_count} · Three countries",
+            f"{s.survey_count} · {s.country_count} countries",
             f"≈{s.dna_scale} readings*",
             "Mortality",
             "No",
@@ -316,7 +316,7 @@ def clock_comparison(doc, s):
     )
 
 
-def comparison_notes():
+def comparison_notes(study):
     rows = [
         "# The measurements behind 17 aging clocks",
         "",
@@ -345,7 +345,7 @@ def comparison_notes():
     rows += [
         "### Longevity World Clock",
         "",
-        "We identified possible measurements before choosing cohorts. The training set includes NHANES I, II and III, eight US waves from 1999 to 2014, the two Costa Rican CRELES cohorts, and Japan’s Nomura and Hidaka cohorts. We count each baseline sample once. These are 15 samples from four studies in three countries. A survey, a lab file and the same participants’ death records count together.",
+        f"The joint models use {study.survey_count} samples from {study.country_count} countries. These include NHANES I, II and III, eight continuous survey waves through 2014 and both Costa Rican CRELES cohorts. We count separate US national survey cycles but count one cohort once if it is divided by enrollment year or visit for matching. The {study.fitting_waves} matching strata with eligible development records include some without comparable deaths. A source used only for individual screening does not contribute to this fitting count. [Which data reached each calculation?](cohorts.md)",
         "",
         "We reserved participants within each sample for an internal test. The US waves from 2015–18 form a separate later test. The US age reference uses NHANES III and ten continuous waves, including test records. The scale in years has no independent validation. [Which data reached each calculation?](cohorts.md)",
         "",

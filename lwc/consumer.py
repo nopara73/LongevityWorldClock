@@ -1,58 +1,30 @@
-"""Check itemized consumer offers independently of the screening verdicts."""
+"""Validate evidence for the exact measurement available to an ordinary person."""
 
-from decimal import Decimal
-from statistics import median
-
-from .files import EVIDENCE, read_json
+from urllib.parse import urlsplit
 
 
-def cost(items, quotes):
-    """Include purchase prices and one mandatory charge per checkout.
-
-    A quote for repeated visits already includes the charge for each visit.
-    No prices are inferred for protocols that we could not locate.
-    """
-    if not items:
-        return None
-    if len(items) != len(set(items)):
-        raise ValueError("Count each item once or use an explicit multiple-visit quote")
-    purchases = Decimal(0)
-    fees = {}
-    for item in items:
-        q = quotes[item]
-        purchases += Decimal(str(q["price"]))
-        service = Decimal(str(q.get("fee", 0)))
-        provider = q["provider"]
-        if provider in fees and fees[provider] != service:
-            raise ValueError(f"Conflicting charges from {provider}")
-        fees[provider] = service
-    return float(purchases + sum(fees.values()))
-
-
-def check_costs(routes, quotes):
-    price = read_json(EVIDENCE / "consumer.json")
-    for item, q in quotes.items():
+def check_routes(routes, used):
+    if set(routes) != set(used):
+        raise ValueError("Every reviewed route must have a decision and vice versa.")
+    for name, row in routes.items():
         if (
-            not q.get("product")
-            or not q["provider"]
-            or not q["source"].startswith("https://")
-            or q["price"] < 0
-            or q.get("fee", 0) < 0
-            or (q.get("fee") and not q.get("service"))
+            set(row) - {"route", "allow", "definition", "borderline", "unverified", "reference"}
+            or not name.strip()
+            or row.get("route") != name
+            or type(row.get("allow")) is not bool
+            or not row.get("definition", "").strip()
         ):
-            raise ValueError(f"Untraceable price {item}")
-    referenced = set()
-    for r in [*routes.values(), *price["options"]]:
-        items = r["items"]
-        referenced.update(items)
-        if r.get("total") != cost(items, quotes):
-            raise ValueError(f"Price discrepancy in {items}")
-    benchmark = median(o["total"] for o in price["options"])
-    if price["benchmark"] != benchmark or benchmark <= 0 or referenced != quotes.keys():
-        raise ValueError("Reference visit or consumer quote coverage mismatch")
-    for name, r in routes.items():
-        if type(r["available"]) is not bool or (r["available"] and not r["items"]):
-            raise ValueError(f"Missing cost or availability for {name}")
-        if r["allow"] is not (r["available"] and r["total"] <= benchmark):
-            raise ValueError(f"Inconsistent access decision for {name}")
-    return price
+            raise ValueError(f"Incomplete or obsolete measurement route {name}")
+        if "borderline" in row and not (
+            row["allow"]
+            and isinstance(row["borderline"], str)
+            and row["borderline"].strip()
+            and row.get("reference")
+        ):
+            raise ValueError(f"A borderline pass needs a documented route and limitation: {name}")
+        if "unverified" in row and (row["unverified"] is not True or row["allow"]):
+            raise ValueError(f"Unverified access is insufficient for a pass: {name}")
+        if "reference" in row:
+            url = urlsplit(row["reference"])
+            if url.scheme != "https" or not url.netloc:
+                raise ValueError(f"Missing route reference for {name}")

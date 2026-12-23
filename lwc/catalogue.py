@@ -1,11 +1,14 @@
 """Replay the human evidence decisions. A missing judgement is never a positive vote."""
 
+import hashlib
+import json
 from collections import Counter
 
 from .backfill import check
-from .consumer import check_costs
-from .files import RESULTS, lines, write_json
+from .consumer import check_routes
+from .files import EVIDENCE, RESULTS, lines, read_json, write_json
 from .grouped import Grouped
+from .methods import identity_map
 
 
 def indexed(rows, key="metric"):
@@ -25,7 +28,42 @@ def lookup(name):
 # Step n occupies position n - 1 in the sequence. The column order in a
 # JSON object cannot advance a candidate. Only this order drives the replay.
 GATES = ("age", "behavior", "change", "access", "recognition", "review")
-CRITERIA = ("inventory", "definition", *GATES, "data", "trend", "direction", "mortality")
+CRITERIA = ("inventory", "definition", *GATES, "data", "mortality", "consistency")
+
+
+# Freeze both the identity and the scope of each recommendation source. Formatting
+# and line endings do not matter. Replacing a document requires a new audit.
+DOCUMENTS_SHA256 = "43f0f601bec9ca4a4be38af6645ce164cf9008ef5d6d51e40de2d8387d4ae447"
+SUPPORT = {
+    "Direct recommendation",
+    "Measurement variant",
+    "Required component",
+    "Established proxy",
+}
+
+
+def check_documents(docs):
+    encoded = json.dumps(
+        list(docs.values()), sort_keys=True, ensure_ascii=False, separators=(",", ":")
+    )
+    if (
+        list(docs) != list(range(1, 98))
+        or hashlib.sha256(encoded.encode()).hexdigest() != DOCUMENTS_SHA256
+    ):
+        raise ValueError("The frozen recommendation documents or their editions changed")
+
+
+def check_use(record, docs):
+    if record.get("doc") not in docs or not all(
+        str(record.get(field, "")).strip() for field in ("target", "locator", "note")
+    ):
+        raise ValueError(f"Missing adult-use evidence for {record['metric']}")
+    if record.get("match") not in SUPPORT | {"No supported use"} or (
+        record.get("allow") is not (record.get("match") in SUPPORT)
+    ):
+        raise ValueError(f"Contradictory use decision for {record['metric']}")
+    if record["match"] == "Established proxy" and not record.get("basis"):
+        raise ValueError(f"Missing proxy evidence for {record['metric']}")
 
 
 class Decisions:
@@ -37,8 +75,6 @@ class Decisions:
         self.votes = lookup("decisions")
         self.rules = indexed(lines("rationales"), "code")
         self.routes = indexed(lines("routes"), "route")
-        self.quotes = indexed(lines("quotes"), "item")
-        self.price = check_costs(self.routes, self.quotes)
         self.old_routes = indexed(lines("legacy_routes"), "route")
         self.docs = indexed(lines("documents"), "doc")
         self.matches = lookup("recognition")
@@ -49,14 +85,9 @@ class Decisions:
             "change": lookup("actionability"),
             "access": lookup("access"),
         }
-        if not self.matches.keys() <= primary.keys() | self.grouped.metrics.keys() or any(
-            rec["doc"] not in self.docs or not rec.get("target") or not rec.get("match")
-            for rec in self.matches.values()
-        ):
-            raise ValueError("Untraceable recognition")
-        for route in self.routes.values():
-            if not route.get("definition") or type(route.get("allow")) is not bool:
-                raise ValueError(f"Incomplete measurement route {route}")
+        check_documents(self.docs)
+        for record in self.matches.values():
+            check_use(record, self.docs)
         for record in self.prior["access"].values():
             if self.old_routes[record["route"]]["allow"] is not record["allow"]:
                 raise ValueError(f"Contradictory archived route for {record['metric']}")
@@ -83,13 +114,10 @@ class Decisions:
                 if r["allow"] and not r.get("reference"):
                     raise ValueError(f"Missing review reference for {k}")
                 return r
-        elif gate == "recognition" and code == "matched":
-            if k in self.matches:
-                return dict(self.matches[k], allow=True)
-        elif gate == "recognition" and code == "prior_negative":
-            reason = self.primary[k].get("unmatched")
-            if reason:
-                return dict(reason=reason, allow=False)
+        elif gate == "recognition":
+            record = self.matches.get(k)
+            if record and code == ("matched" if record["allow"] else "no_use"):
+                return record
         elif gate in self.prior and code == f"prior_{gate}":
             record = self.prior[gate].get(k)
             if record and record.get("reason"):
@@ -112,6 +140,9 @@ class Decisions:
                 raise ValueError(
                     f"Missing or premature {gate} decisions: {sorted(current ^ entered)}"
                 )
+            source = {"recognition": self.matches, "review": self.reviews}.get(gate)
+            if source is not None and set(source) != current:
+                raise ValueError(f"Evidence and eligible measurements disagree at {gate}")
             rows = {k: self.resolve(k, gate) for k in sorted(current)}
             evidence[len(stages)] = rows
             stages.append({k for k, r in rows.items() if r["allow"]})
@@ -142,6 +173,7 @@ def assessment():
     check(list(inventory.values()), q)
     stages = [individuals]
     primary = indexed(row for row in q if row["decision"] == "retain")
+    redirects = identity_map(q)
     counts = Counter(row["decision"] for row in q)
     if any(row["decision"] == "alias" and row["metric"] not in primary for row in q):
         raise ValueError("Alias without primary")
@@ -161,7 +193,12 @@ def assessment():
     evidence = {1: corrections}
     decisions = Decisions(primary)
     decisions.apply(stages, evidence)
-    if stages[-1] - lookup("linkage").keys():
+    used = {v["route"] for v in evidence[5].values()}
+    for family in families.values():
+        if route := family.get("batch", {}).get("access"):
+            used.add(route)
+    check_routes(decisions.routes, used)
+    if stages[-1] != lookup("linkage").keys():
         raise ValueError("Incomplete data audit")
     details = dict(
         **decisions.grouped.check(inventory, q, primary, GATES, decisions),
@@ -171,6 +208,8 @@ def assessment():
         family_rows=len(families),
         inventory_rows=len(inventory),
         expanded=len(q),
+        grouped_methods=len(redirects),
+        targets_with_methods=len(set(redirects.values())),
         represented_seeds=len({r["raw"] for r in q}),
         decisions=dict(counts),
         documents=len(decisions.docs),
@@ -178,6 +217,22 @@ def assessment():
         corrections=dict(Counter(r["kind"] for r in corrections.values())),
         rounds=[len(s) for s in stages],
     )
+    # An isolated, explicitly labelled secondary analysis. Never reinterpret a use
+    # as a clinical rejection. Retain both the evidence and the full discovery list.
+    marker = EVIDENCE / "sensitivity.json"
+    if marker.exists():
+        aside = read_json(marker)
+        if aside == {"omit_clinical": True}:
+            details["sensitivity"] = aside
+            return primary, stages, details, evidence
+        if aside != {"set_aside": list(range(86, 98))}:
+            raise ValueError("Unknown sensitivity analysis")
+        removed = {k for k in stages[6] if decisions.matches[k]["doc"] in aside["set_aside"]}
+        stages[6] = stages[6] - removed
+        stages[7] = stages[7] - removed
+        details.update(
+            sensitivity={**aside, "affected": sorted(removed)}, rounds=[len(s) for s in stages]
+        )
     return primary, stages, details, evidence
 
 

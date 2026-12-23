@@ -54,17 +54,19 @@ EXAMPLES = {
             "The original formula combines DNA methylation estimates with chronological age.",
         ),
         Example(
-            116,
-            "Estimated kidney filtration (CKD-EPI)",
-            "Age changes the estimate even when the blood results stay fixed.",
+            6657,
+            "Six-minute walk as a percentage of predicted distance",
+            "The reference distance depends on age. The measured distance survived this check.",
         ),
         Example(
-            50, "Apple Watch VO₂max", "The watch uses the wearer’s age to estimate aerobic fitness."
+            654,
+            "Final exercise bike workload in UK Biobank",
+            "Age helped determine the workload the rider was assigned.",
         ),
         Example(
-            33,
-            "Body fat percentage from a smart scale",
-            "We couldn’t establish that the scale estimates in our sources work without age.",
+            6922,
+            "Annual change in CKD-EPI filtration estimate",
+            "Both estimates use age. Subtracting them does not remove its effect.",
         ),
         Example(
             15,
@@ -74,14 +76,24 @@ EXAMPLES = {
     ],
     "behavior": [
         Example(
-            1512,
-            "Blood lead",
-            "The concentration measures the dose absorbed. A test of kidney function can capture one possible consequence.",
+            64,
+            "Usual walking speed",
+            "Timing a 20-foot or 20-metre course does not change the instruction to walk at a comfortable pace.",
         ),
         Example(
-            2125,
-            "Blood cadmium",
-            "A metal can linger in the body for years. Its concentration still measures exposure.",
+            63,
+            "Timed Up and Go at normal pace",
+            "The separate fast up-and-go test has a different goal.",
+        ),
+        Example(
+            6538,
+            "Short Physical Performance Battery",
+            "The total includes a usual-pace walk. We assessed rapid chair rises separately.",
+        ),
+        Example(
+            1849,
+            "Time to enter the first digit during a hearing test",
+            "Participants were never instructed to respond quickly.",
         ),
         Example(
             1517,
@@ -111,7 +123,7 @@ EXAMPLES = {
         Example(
             7197,
             "Everyday walking speed",
-            "People chose their own routes and pace. The timed walk on a fixed course passed.",
+            "People chose the pace and route. We also removed walks at usual pace on a fixed course.",
         ),
         Example(
             6624,
@@ -125,6 +137,11 @@ EXAMPLES = {
         ),
     ],
     "modifiability": [
+        Example(
+            2376,
+            "PCB-153",
+            "It accumulates in fat and clears slowly. Cutting exposure changes future intake much faster than the stored amount.",
+        ),
         Example(
             6623,
             "Unaided hearing threshold",
@@ -168,338 +185,277 @@ EXAMPLES = {
     ],
     "access": [
         Example(
-            6692,
-            "Directly measured VO₂max",
-            "The test requires gas analysis during maximal exercise.",
+            1512,
+            "Blood lead",
+            "Blood lead testing often depends on a recognized exposure risk or access to a specialist laboratory.",
         ),
         Example(
-            689, "Pulse wave velocity", "The protocol requires specialized arterial recordings."
+            2125,
+            "Blood cadmium",
+            "We couldn’t establish that local providers in most countries routinely offer this trace-metal assay.",
         ),
         Example(
-            82,
-            "Forced vital capacity",
-            "The affordable home meter measures the first second of a breath and peak flow. We found no comparably accessible way to measure the whole forced breath.",
+            117,
+            "Cystatin C",
+            "Some laboratories offer it. We couldn’t establish routine access in most countries.",
         ),
         Example(
-            37,
-            "Whole-body bone density",
-            "We found an affordable body scan in selected cities. We could not establish routine access to a bone density measurement.",
+            570,
+            "High-sensitivity troponin T",
+            "The requested cardiac assay is mainly available through acute care. Some hospitals use a different assay.",
+        ),
+        Example(689, "Pulse wave velocity", "The protocol needs specialized arterial recordings."),
+        Example(37, "Whole-body bone density", "This result requires a DXA scan."),
+        Example(
+            1771,
+            "Mean gum attachment loss",
+            "A routine dental visit rarely yields measurements at all the specified sites.",
         ),
         Example(
-            6615,
-            "Laboratory Frailty Index",
-            "The lab orders for the 17-item version exceeded the cost of the reference visit even before we added the blood pressure cuff.",
+            1285,
+            "White blood cell telomere length",
+            "The exact assay requires specialized DNA testing.",
         ),
         Example(
-            1285, "White blood cell telomere length", "The protocol needs a specialized DNA assay."
-        ),
-        Example(
-            75,
-            "Sleep Regularity Index",
-            "A summary of last night’s sleep cannot tell us whether you were asleep at the same minute on successive days. We couldn’t verify an affordable source of those records.",
+            7182,
+            "Leg press power per kilogram",
+            "A standard gym can provide the weight lifted but usually cannot measure the velocity of the lift.",
         ),
     ],
     "recognition": [
         Example(
             6669,
             "Neutrophil-to-lymphocyte ratio",
-            "Our sources recognized the two cell counts individually. We found no match for their ratio.",
+            "Recommendations for a blood count don’t establish a use for the ratio.",
         ),
         Example(
             7153,
             "CRP-to-albumin ratio",
-            "Both blood tests qualified separately. The combination had no matching recommendation in our search.",
+            "We could verify uses of both ingredients separately. We found no qualifying use for the ratio.",
         ),
         Example(
             7089,
             "Grip strength asymmetry",
-            "The sources assessed strength. We found no match for the gap between hands.",
+            "Guidance on low strength doesn’t establish how to use the gap between hands.",
         ),
-        Example(23, "Chest circumference", "Guidance on abdominal size didn’t cover chest size."),
         Example(
-            41,
-            "Running ground contact time",
-            "Guidance on fitness and walking didn’t single out this aspect of running technique.",
+            23,
+            "Chest circumference",
+            "A newborn screening procedure would not justify this measurement in adults.",
+        ),
+        Example(
+            961,
+            "Insulin without a verified fast",
+            "An arbitrary draw can’t substitute for a fasting sample or a specified challenge.",
         ),
         Example(
             843,
             "Rheumatoid factor",
-            "It appeared in a cited paper’s title. We found no assessment in the recommendations themselves.",
+            "An assay interference note gave no reason to measure rheumatoid factor itself.",
         ),
     ],
     "reviews": [
         Example(
-            56,
-            "Push-up count",
-            "A military review discussed injury risk. We couldn’t verify a dedicated review or pooled analysis of the count.",
-        ),
-        Example(
-            58,
-            "Pull-up count",
-            "A review of climbing tests listed studies of pull-ups without a dedicated analysis.",
+            7191,
+            "Weaker hand’s best grip",
+            "The smaller of two hand maxima differs from grip by side, dominance or asymmetry. Both hands still contribute to the combined result.",
         ),
         Example(
             59,
             "Dead hang time",
-            "The reviews we found covered climbing holds or bent-arm hangs. Our test used straight arms on a bar.",
+            "One climbing review covers the bar test among 63 tests. A dedicated pooled analysis used narrow climbing edges. Neither establishes a review devoted to the ordinary bar hang.",
         ),
         Example(
-            6625,
-            "Waist-to-calf ratio",
-            "We found it in one study within a broader review of obesity and muscle loss.",
+            56,
+            "Push-up count",
+            "We found push-ups within a review of military injuries, without a dedicated analysis of the test.",
+        ),
+        Example(
+            58,
+            "Pull-up count",
+            "A climbing review listed studies of pull-ups without a dedicated synthesis.",
         ),
         Example(
             6693,
             "VO₂max calculated from the Cooper run",
-            "The reviews we found assessed running distance. We couldn’t verify one dedicated to this conversion.",
+            "We found reviews of running distance but couldn’t verify one dedicated to the conversion.",
         ),
         Example(
             6687,
             "Three-word delayed recall",
-            "Reviews of dementia screens assessed the combined score. We found no separate analysis of this item.",
+            "Reviews of dementia screens assessed the combined score. We found no dedicated analysis of this item.",
         ),
     ],
     "surveys": [
         Example(
-            77,
-            "Deep sleep duration",
-            "Wrist devices estimate deep sleep. We found laboratory sleep stages in Sleep-EDF, with a gap at ages 35–49, and no suitable linked follow-up for the wrist estimate.",
-        ),
-        Example(
-            6462,
-            "Heart rate variability (RMSSD)",
-            "We found resting ECGs across ages but couldn’t link this reading to usable survival records.",
-        ),
-        Example(
             39,
             "Cooper 12-minute run distance",
-            "We couldn’t obtain usable follow-up linked to individual distances.",
+            "We couldn’t obtain individual follow-up linked to the distances.",
         ),
         Example(
             934,
             "Single-leg balance time",
-            "One age study timed up to 60 seconds. A test capped at 10 seconds can’t distinguish a 15-second stand from a 50-second one.",
+            "A ten-second pass or fail cannot distinguish a 15-second stand from a 50-second one.",
         ),
         Example(
             52,
             "Leg press maximum",
-            "The competition records we checked reported squats, bench presses and deadlifts. They contained no leg press result.",
+            "The Cooper Center records require research approval. We couldn’t get individual loads together with follow-up.",
         ),
         Example(
             6688,
             "Back squat maximum",
-            "The reference group consisted of competitive powerlifters, selected for the very ability being tested.",
+            "We found lifting results and a mortality study using a different leg exercise. Neither supplied the required link.",
         ),
         Example(
             948,
             "Vertical jump height",
-            "The Norwegian fitness data supplied jump heights. We lacked usable mortality follow-up for this test.",
+            "The Norwegian performance study reported jump heights without usable individual mortality follow-up.",
         ),
         Example(
             6458,
             "Trail Making Test B",
-            "We had completion times for alternating numbers and letters, but no suitable mortality linkage.",
+            "The records we found for alternating numbers and letters lacked matching survival times.",
         ),
         Example(
-            64,
-            "Usual walking speed",
-            "The timed 20-foot walk started at age 50. The younger group walked on a treadmill.",
-        ),
-    ],
-    "trajectories": [
-        Example(
-            8,
-            "Diastolic blood pressure",
-            "The midlife rise gave way to a fall even among people who lived another 15 years.",
-        ),
-        Example(
-            27,
-            "Body mass index",
-            "The median flattened in midlife and then fell, including among long-term survivors.",
-        ),
-        Example(951, "Fasting insulin", "The late decline persisted among survivors."),
-        Example(
-            1224,
-            "Directly measured LDL cholesterol",
-            "The curve levelled off and turned down. We assessed calculated LDL separately.",
-        ),
-        Example(
-            36,
-            "Fat-free mass index (FFMI)",
-            "The downturn after midlife persisted in male survivors. In women the fitted median fell and then rose again.",
-        ),
-        Example(
-            98,
-            "Apolipoprotein B",
-            "The late decline persisted in men. The curve in women levelled off and passed.",
-            "men",
-        ),
-        Example(
-            97,
-            "Fasting triglycerides",
-            "The downturn persisted among male survivors. Women’s readings rose to a plateau.",
-            "men",
-        ),
-        Example(130, "Vitamin D", "The women’s curve changed direction repeatedly.", "women"),
-    ],
-    "direction": [
-        Example(
-            9,
-            "Resting heart rate",
-            "The younger groups had faster pulses. Treating that as the target would reward a faster resting pulse.",
-        ),
-        Example(
-            71,
-            "Sleep duration",
-            "Both short and long sleep can signal trouble. A single direction would reward one extreme.",
-        ),
-        Example(
-            109,
-            "Blood creatinine",
-            "A lower reading can reflect better kidney filtration or less muscle.",
-        ),
-        Example(
-            138,
-            "Total testosterone",
-            "The age-related decline alone couldn’t establish that higher levels are better throughout the observed range.",
-        ),
-        Example(30, "Calf circumference", "A larger calf could reflect muscle, fat or fluid."),
-        Example(
-            815,
-            "Insulin-like growth factor 1 (IGF-1)",
-            "Younger adults had more. We couldn’t justify treating a higher concentration as preferable across the range.",
-        ),
-        Example(
-            130,
-            "Vitamin D",
-            "The younger men had lower levels. We had no basis for treating that lower level as the goal.",
-            "men",
-        ),
-        Example(
-            95,
-            "Total cholesterol",
-            "A decline can reflect changes in very different cholesterol fractions.",
-            "women",
+            17,
+            "One-minute heart rate recovery",
+            "The US treadmill test measured the drop about 50 seconds after a submaximal stage. That cannot supply a drop from peak at 60 seconds.",
         ),
     ],
     "screen": [
         Example(
-            6656,
-            "Heart rate recovery at about 110 seconds",
-            "In women, C reached {women_c} with only {women_deaths} deaths. The adjusted p-value was {women_q}.",
-        ),
-        Example(
-            17,
-            "Heart rate recovery at about 50 seconds",
-            "C was {men_c} in men and {women_c} in women, based on {men_deaths} and {women_deaths} deaths respectively.",
-        ),
-        Example(
-            165,
-            "Visual reaction time",
-            "C was {men_c} in men and {women_c} in women. Neither passed after adjustment.",
-        ),
-        Example(
-            73,
-            "Time awake after falling asleep",
-            "C was {men_c} in men and {women_c} in women. Both estimates were inconclusive.",
+            6860,
+            "Fast walking speed",
+            "C was {men_c} in men and {women_c} in women. Only {women_pairs} comparable pairs were available in women.",
         ),
         Example(
             911,
             "Five fast chair rises",
-            "The result missed the cutoff in men (adjusted p = {men_q}). It passed in women.",
-            "men",
+            "The adjusted p-value was {men_q} in men and {women_q} in women. Neither cleared 0.05.",
         ),
         Example(
-            2489,
-            "ApoB-to-ApoA-I ratio",
-            "C was {men_c} in men (adjusted p = {men_q}). The ratio passed in women.",
-            "men",
+            6462,
+            "Resting heart rate variability (RMSSD)",
+            "Only {men_pairs} pairs in men could test the curve. In women we couldn’t fit and test it on separate groups.",
+        ),
+        Example(
+            93,
+            "LDL cholesterol",
+            "C was {men_c} in men and {women_c} in women, close to chance in both groups.",
+        ),
+        Example(
+            138,
+            "Total testosterone",
+            "After correcting for shape and multiple tests, neither group showed a clear signal.",
         ),
         Example(
             7074,
             "Combined grip strength",
-            "The sum of both hand maxima fell short (adjusted p = {women_q}). The strongest single grip passed.",
+            "We couldn’t establish a signal for the sum of the two best efforts in women. It passed in men.",
             "women",
         ),
         Example(
-            93,
-            "Calculated LDL cholesterol (Friedewald)",
-            "C was {women_c}, close to chance. Men’s readings had already fallen out at the age-trend check.",
+            98,
+            "Apolipoprotein B",
+            "C was {men_c} in men and {women_c} in women. Neither association was clear after correction.",
+        ),
+        Example(
+            884,
+            "Mini-Mental State Examination",
+            "C reached {men_c} in men on just {men_pairs} pairs. In women the adjusted p-value was {women_q}.",
+        ),
+    ],
+    "direction": [
+        Example(
+            19,
+            "Body weight",
+            "Height, muscle and fat contribute to weight. A general direction of improvement is hard to defend.",
+        ),
+        Example(
+            36,
+            "Fat-free mass index",
+            "Earlier death at both ends. We could justify concern about low lean mass but could not justify penalizing high values of this estimate.",
+        ),
+        Example(
+            110,
+            "Blood urea nitrogen",
+            "High values can signal impaired kidney function. Only the association with low values was clear.",
+        ),
+        Example(
+            545,
+            "Rate-corrected QT interval",
+            "The data favored shorter intervals. A pathologically short interval is also a concern.",
+        ),
+        Example(
+            27,
+            "Body mass index",
+            "The low end of the curve remained uncertain. We needed evidence for both ends.",
+            "women",
+        ),
+        Example(
+            8,
+            "Diastolic blood pressure",
+            "The curve passed the overall test, but neither side of its dip gave clear evidence alone.",
             "women",
         ),
     ],
     "model": [
         Example(
-            528,
-            "First systolic pressure reading",
-            "The visit average represents the cuff readings in the model.",
-        ),
-        Example(
-            953,
-            "Plasma glucose regardless of fasting",
-            "We kept the fasting result from the same draw when the fast was verified.",
-        ),
-        Example(
             6636,
             "Relative fat mass",
-            "Within each sex, it ranks people in the same order as waist divided by height.",
-        ),
-        Example(
-            6637,
-            "Body roundness index",
-            "It gives the same ordering as waist divided by height too.",
-        ),
-        Example(
-            6645,
-            "QUICKI insulin sensitivity index",
-            "It reverses the ordering of HOMA-IR. We kept HOMA-IR.",
-            "women",
-        ),
-        Example(
-            7081,
-            "Atherogenic index of plasma",
-            "We kept the triglyceride-to-HDL ratio. Taking its logarithm leaves the ranking intact.",
-            "women",
-        ),
-    ],
-    "panel": [
-        Example(
-            53,
-            "Best grip strength",
-            "It passed the mortality screen with C = {men_c} in men and {women_c} in women.",
-        ),
-        Example(
-            117, "Cystatin C", "Its individual C-index was {men_c} in men and {women_c} in women."
-        ),
-        Example(
-            31,
-            "Waist-to-height ratio",
-            "The women’s equation uses this ratio. The men’s equation requires neither height nor waist.",
-            "men",
-        ),
-        Example(
-            570,
-            "High-sensitivity cardiac troponin T",
-            "Its C-index was {men_c} in men and {women_c} in women. Neither short equation needs this test.",
-        ),
-        Example(
-            85,
-            "Fasting plasma glucose",
-            "The women’s equation uses serum glucose from the routine chemistry panel, which did not require fasting.",
-        ),
-        Example(
-            87,
-            "HbA1c",
-            "It passed individually (C = {men_c} in men and {women_c} in women) but did not make either short equation.",
-        ),
-        Example(
-            98,
-            "Apolipoprotein B",
-            "Women’s readings passed the mortality test (C = {women_c}). Men’s readings had already failed the age-trend check.",
-            "women",
+            "Within each sex this gives the same ranking as waist divided by height.",
         ),
     ],
 }
+
+
+def panel_examples(cat):
+    examples = []
+    for k in (
+        53,
+        7074,
+        884,
+        31,
+        135,
+        7,
+        8,
+        9,
+        27,
+        87,
+        1125,
+        98,
+        81,
+        82,
+        85,
+        118,
+        106,
+        20,
+        100,
+        6603,
+        123,
+    ):
+        record = cat["metrics"].get(k, {})
+        omitted = [s for s in SIDES if record.get(s, {}).get("exit") == "selection"]
+        if not omitted:
+            continue
+        label = record["name"]
+        note = (
+            "C = "
+            + " and ".join(
+                "{"
+                + s
+                + "_c} on {"
+                + s
+                + "_pairs} pairs"
+                + (" in " + s if len(omitted) > 1 else "")
+                for s in omitted
+            )
+            + "."
+        )
+        examples.append(Example(k, label, note, None if len(omitted) == 2 else omitted[0]))
+    return examples[:7]
+
 
 HEADINGS = {
     "model": "Readings represented by another measurement",
@@ -510,11 +466,12 @@ HEADINGS = {
 def exclusions(cat):
     """Reject stale examples at build time, including a change in just one sex."""
     chapters = {}
+    examples = {**EXAMPLES, "panel": panel_examples(cat)}
     for step, (_, slug) in enumerate(STEPS, 1):
-        if slug not in EXAMPLES:
+        if slug not in examples:
             continue
         rows = []
-        for example in EXAMPLES[slug]:
+        for example in examples[slug]:
             key = example.key
             values = {}
             path = f"test/{key}"
@@ -536,7 +493,10 @@ def exclusions(cat):
                 label = example.side.title() if example.side else "Both sexes"
                 for s in exits:
                     if stats := record[s].get("mortality"):
-                        values[s + "_c"] = f"{stats['c']:.3f}"
+                        values[s + "_pairs"] = f"{stats['pairs']:,}"
+                        values[s + "_c"] = (
+                            f"{stats['c']:.3f}" if stats.get("c") is not None else "unavailable"
+                        )
                         values[s + "_q"] = f"{stats['q']:.4f}"
                         values[s + "_deaths"] = f"{stats['deaths']:,}"
             if not valid:

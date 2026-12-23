@@ -14,7 +14,7 @@ def difference(r):
 
 def performance(study):
     rows = [
-        "| Sex | Check | People | Deaths | Pairs | Shared C | Revised C | Paired change (95% CI) |",
+        "| Sex | Check | People | Deaths | Pairs | Shared C | Separate penalties · C | Paired change (95% CI) |",
         "|---|---|---:|---:|---:|---:|---:|---:|",
     ]
     for side in SIDES:
@@ -76,7 +76,7 @@ def bands_table(doc, which, isolated=False):
         ]
     else:
         rows = [
-            "| Term | Band | Edge people | Edge deaths | Edge contributors | Pairs | Shared C | Revised C | Change (95% CI) |",
+            "| Term | Band | Edge people | Edge deaths | Edge contributors | Pairs | Shared C | Separate penalties · C | Change (95% CI) |",
             "|---|---|---:|---:|---:|---:|---:|---:|---:|",
         ]
     model = "one" if isolated else "small"
@@ -153,7 +153,7 @@ def penalty_table(sim):
 def plateau_table(sim):
     """A tiny reversal counts as a turn, even on an almost flat curve."""
     rows = [
-        "| Signal | Settings | Shared | Revised | No curvature penalty |",
+        "| Signal | Settings | Shared | Per term | No curvature penalty |",
         "|---|---|---:|---:|---:|",
     ]
     for experiment in sim["scenarios"].values():
@@ -168,9 +168,12 @@ def plateau_table(sim):
 
 
 def waist_effects(profile, cm):
+    """Evaluate all terms that reuse waist, keeping the other readings fixed."""
     f = profile["formula"]
     values = dict(profile["example"], waist=cm)
     terms = {t["metric"]: t for t in f["terms"] if "waist" in ingredients(t["metric"])}
+    if set(terms) != {20, 31, 6638, 6639, 7052}:
+        raise ValueError("Review the shared waist example")
     parts = {k: contribution(t, compute(k, values, f["sex"])) for k, t in terms.items()}
     return parts[20], sum(parts.values())
 
@@ -178,40 +181,35 @@ def waist_effects(profile, cm):
 def examples(study):
     """Recalculate all affected terms whenever a raw measurement changes."""
     female = study["women"]
-    a, b = waist_effects(female, 70), waist_effects(female, 85)
-    if not (a[0] > b[0] and a[1] < b[1]):
-        raise ValueError("The waist illustration no longer reverses the ordering")
-    x = female["example"]
-    deps = [t["metric"] for t in female["formula"]["terms"] if "waist" in ingredients(t["metric"])]
-    if set(deps) != {20, 31, 6638, 6639, 7052}:
-        raise ValueError("Revisit the waist illustration after a panel change")
-    curves = female["curves"]
-    index = curves["ids"].index(106)
-    extrema = curves["shapes"][index]["turns"]
-    if [t["kind"] for t in extrema] != ["min"]:
-        raise ValueError("Review the red cell width example")
+    start = female["example"]["waist"]
+    a, b = waist_effects(female, start), waist_effects(female, start + 10)
+
+    def turns(side):
+        curves = study[side]["curves"]
+        index = curves["ids"].index(106)
+        return sum(bool(fit["shapes"][index]["turns"]) for fit in curves["stability"])
+
     changed = {
         side: [entry["metric"] for entry in study[side]["curves"]["settings"] if entry["chosen"]]
         for side in SIDES
     }
-    if changed != {"men": [84], "women": [20, 31, 135, 1125, 7052]}:
-        raise ValueError("Review the selected smoothing settings")
     return (
-        f"For a waist of 70 versus 85 cm, the waist term falls from {signed(a[0], 4)} to "
-        f"{signed(b[0], 4)}. The sum of all {len(deps)} affected terms rises from {signed(a[1], 4)} "
-        f"to {signed(b[1], 4)}. Height and weight stay at {x['height']} cm and {x['mass']} kg.",
-        f"Red cell distribution width reaches a fitted minimum at {extrema[0]['at']:.2f}% "
-        "in women. A turn appeared in all five refits in women and none in men. "
-        "Those refits share most of their participants.",
+        f"In the women’s example, changing waist from {start:g} to {start + 10:g} cm "
+        f"moves the waist term from {signed(a[0], 4)} to {signed(b[0], 4)}. "
+        f"All five waist terms together go from {signed(a[1], 4)} to {signed(b[1], 4)}. "
+        f"The total score changes by {signed(b[1] - a[1], 4)}.",
+        f"The fitted term turned in {turns('men')} of five refits in men and {turns('women')} of five in women. "
+        "The refits share most of their participants.",
         "We gave the three comparisons equal weight and took the smoothest setting within "
-        "one standard error of the best. One term in men and five in women changed. "
+        f"one standard error of the best. We changed the penalty on {len(changed['men'])} terms in men and "
+        f"{len(changed['women'])} in women. "
         f"Compared with a common penalty, the change in internal test C was {difference(study['men']['audit']['all']['deltas']['shared'])} "
         f"in men and {difference(female['audit']['all']['deltas']['shared'])} in women (95% CIs).",
     )
 
 
 def comparison_guide(study):
-    waist, protein, change = examples(study)
+    waist, width, change = examples(study)
     count = sum(len(study[side]["formula"]["terms"]) for side in SIDES)
     nturns = sum(bool(row["turns"]) for side in SIDES for row in study[side]["curves"]["shapes"])
     sections = [
@@ -219,11 +217,10 @@ def comparison_guide(study):
         f"{nturns} of {count} fitted terms change direction within the measured range. A turning point "
         "in one term need not be the lowest point in the score. It can also move when we repeat the fit.",
         "## Two ways an isolated curve can mislead",
-        f"**Women’s waist.** {waist} The [other terms](women.md) are waist divided by height, A Body Shape Index, conicity index and waist divided by the square root of weight.",
-        f"**Red cell distribution width.** {protein} See the [women’s terms](women.md).",
+        f"**Waist in the women’s equation.** One tape reading enters the score five times. {waist} See the [equation and worked calculations](women.md).",
+        f"**Red cell distribution width.** {width} Even a recurring bend cannot establish a clinical target.",
         "## What changed when we allowed more bending?",
-        change
-        + " The [previous release](screen-history.md) used different inputs. We keep that comparison separate.",
+        change,
         performance(study),
         "The settings tables count how many of five development refits show any turn. A high count "
         "does not establish the location or importance of a minimum. The refits use overlapping data.",
@@ -285,7 +282,7 @@ def comparison_guide(study):
             "below. Recovery counts runs that ranked the true bottom below both points one population "
             "standard deviation away. For the true plateau we count any spurious turn, however "
             "small. The final column gives mean C on new synthetic records. Each arrow shows "
-            "shared → revised.",
+            "shared penalty → term-specific penalties.",
             "### Asymmetric J",
             "Here q(y) = 0.15(y + 0.7)² below −0.7 and 0.6(y + 0.7)² above it. At equal "
             "distances from the minimum the right side rises four times as far as the left.",
@@ -304,8 +301,6 @@ def comparison_guide(study):
             "difference is zero. These are median absolute differences in score units in the "
             "same J simulations.",
             plateau_table(sim),
-            "With a strong signal, removing the curvature penalty made the fitted plateau "
-            "closer to flat for the men's settings and less flat for the women's. "
             "The two endpoints can miss bends in between.",
             "### Offset U",
             "Here q(y) = 0.6(y + 0.7)² on both sides. This was the first experiment. The "

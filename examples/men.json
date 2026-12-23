@@ -1,8 +1,16 @@
 {
   "albumin": 4.2,
+  "alp": 74,
+  "arm": 32,
   "fev1": 3.7,
+  "ggt": 21,
+  "hct": 45,
+  "height": 177,
+  "mass": 78,
   "pef": 520,
+  "pulse": 68,
   "rdw": 13,
   "urine_albumin": 9,
-  "urine_creatinine": 120
+  "urine_creatinine": 120,
+  "waist": 90
 }

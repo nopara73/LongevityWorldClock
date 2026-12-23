@@ -11,7 +11,26 @@ import pandas as pd
 from .source import RAW, fixed
 
 SHARED = {55: "sex", 190: "age", 282: "weight", 324: "stratum", 326: "psu"}
-DIFFERENTIAL = {131, 132, 1426, 967, 971, 972, 973, 974, 994, 1022, 1040}
+DIFFERENTIAL = {
+    131,
+    132,
+    1426,
+    967,
+    971,
+    972,
+    973,
+    974,
+    994,
+    1022,
+    1040,
+    6669,
+    6670,
+    6671,
+    7149,
+    7150,
+    7152,
+    7483,
+}
 
 
 def _tape(code, prefix, columns):
@@ -54,8 +73,6 @@ def _linkage():
     m["months"] = 12 * (m.last_year - m.exam_year) + m.last_month - m.exam_month
     if not m.months.notna().equals(m.dead.notna()) or m.months.lt(0).any():
         raise ValueError("Unusable NHANES II follow-up")
-    # Eligibility for the sensitivity analysis cannot depend on observed survival.
-    m["can15"] = 12 * (92 - m.exam_year) + 12 - m.exam_month >= 180
     return m
 
 
@@ -67,7 +84,7 @@ def _verified_exam(body, exam, lab, follow):
             raise ValueError("NHANES II baseline tapes disagree")
     if not d.reindex(follow.index).eq(follow[d.columns]).all().all():
         raise ValueError("NHANES II registered mortality does not match the examination")
-    return d.join(follow[["dead", "months", "can15"]], how="left", validate="1:1")
+    return d.join(follow[["dead", "months"]], how="left", validate="1:1")
 
 
 def _in(frame, key, low, high, divisor=1):
@@ -195,11 +212,10 @@ def second_examination():
     d["v7"] = (d.v528 + d.v529) / 2
     d["v8"] = (_in(exam, 414, 1, 240) + _in(exam, 774, 1, 240)) / 2
     _laboratory(d, lab)
-    fields = ["ECPRATE", "ECPQRS", "ECPQT", "ECPPR", "ECPAXIS1"]
+    fields = ["ECPRATE", "ECPQRS", "ECPQT", "ECPPR", "ECPAXIS1", "ECPAXIS2", "ECPP2"]
     ecg = fixed("nh2ecg", "HSAGEIR HSSEX " + " ".join(fields))
     check = d.reindex(ecg.index)
     if not (check.sex.eq(ecg.HSSEX) & (check.age - ecg.HSAGEIR).between(0, 1)).all():
         raise ValueError("NHANES II ECG and examination records disagree")
     d = d.join(ecg[fields], validate="1:1")
-    d["can15"] = d.can15.eq(True)
     return d.loc[d.age.between(20, 79) & d.weight.gt(0)].copy()

@@ -5,14 +5,15 @@ import pandas as pd
 import pytest
 from scipy.optimize import check_grad
 
-from lwc.age import curve
+from lwc.age import linkage
 from lwc.fit import Learner, conditional_loss
 from lwc.masking import protect
 from lwc.measure import average_bp
-from lwc.phases import extremum
+from lwc.medical import interpretation
 from lwc.rank import Cluster, pairs
 from lwc.reconstruct import complete, mfa, pairwise, predict
-from lwc.screen import adjust
+from lwc.screen import adjust, score
+from lwc.screen import test_one as mortality_test
 from lwc.shapes import Basis, Feature, Training
 from lwc.sleep import summarize
 from lwc.splits import folds, partition
@@ -94,19 +95,150 @@ def test_disjoint_samples_and_stable_folds():
         partition(pd.concat([d, d]))
 
 
-def test_median_age_profile_and_actual_reversal():
-    age = np.repeat(np.arange(20, 80), 8)
-    y = age.astype(float)
-    y[::7] += 1000
-    result = curve(y, np.ones(len(y)), np.array(["A"] * len(age)), age, False)
-    np.testing.assert_allclose(result["values"], np.arange(20, 80))
-    row = dict(reference=result, external=None)
-    assert extremum(row, "+")["last_age"] is None
-    r = extremum(row, "+:25-40*66")
-    assert (r["first_age"], r["last_age"], r["sign"]) == (25, 66, 1)
-    assert extremum(row, "-:30-39")["fit_age"] == 39
-    with pytest.raises(ValueError):
-        extremum(row, "+*90")
+def test_one_linked_person_requires_neither_age_span_nor_deaths():
+    frame = people(3).assign(sex=[1, 2, 2], age=72, dead=[0, np.nan, 0], months=[12, np.nan, 13])
+    x = pd.DataFrame({53: [0.1, 0.2, np.nan]}, index=frame.index)
+    w = x.notna().astype(float)
+    values = linkage(
+        frame,
+        x,
+        w,
+        {53: dict(name="Grip", unit="kgf")},
+        [53],
+        {53: dict(source="demo", detail="demo")},
+    )
+    yes, no = values[0]["by_sex"]
+    assert yes["available"] and yes["total"] == 1 and not no["available"]
+    sample = mortality_test(frame, x, w, dict(metric=53, sex=1, name="Grip"))
+    assert sample["reason"] == "No deaths in development"
+    assert adjust([sample])[0]["q"] == 1
+
+
+def test_delayed_entry_and_no_age_curve_restriction():
+    f = people(5).assign(
+        wave="study",
+        age=71,
+        dead=[1, 1, 1, 0, 1],
+        months=[5, 12, 156, 360, 350],
+        weight=1.0,
+        entry_months=[0, 0, 24, 12, 180],
+    )
+    P = pairs(f)
+    # The 5-month death cannot be compared to an as-yet unenrolled person.
+    # The 350-month death still counts.
+    assert set(zip(P.earlier, P.later, strict=True)) == {(0, 1), (2, 3), (4, 3)}
+    values = np.arange(len(f), dtype=float)
+    n, c = independently_rank(f, values)
+    assert n == 3 and P.c(values) == pytest.approx(c)
+    with pytest.raises(ValueError, match="delayed entry"):
+        pairs(f.assign(entry_months=8))
+
+
+def test_zero_month_death_in_a_study_with_delayed_entry():
+    # Month zero means within the first month for these public records.
+    frame = people(3).assign(
+        wave="study", age=71, dead=[1, 0, 0], months=[0, 10, 20], entry_months=[0, 0, 2], weight=1.0
+    )
+    p = pairs(frame)
+    assert list(zip(p.earlier, p.later, strict=True)) == [(0, 1)]
+    assert independently_rank(frame, [2, 1, 0]) == (1, 1.0)
+
+
+def test_cubic_curve_accounts_for_the_entire_space_and_separates_folds():
+    from scipy.stats import f as fisher
+
+    from lwc.turn import PENALTIES
+
+    f = people(700).assign(wave="A", age=55, weight=1.0, psu=np.arange(700), stratum=1)
+    rng = np.random.default_rng(731)
+    x = pd.DataFrame({777: rng.normal(size=len(f))}, index=f.index)
+    f["months"] = np.exp(-x[777].abs() + rng.normal(size=len(f)))
+    f["dead"] = 1
+    r = mortality_test(f, x, x * 0 + 1, dict(metric=777, sex=1, name="mock"))
+    assert r["shape"] == "single-turn" and r["direction"] == "tails"
+    assert r["rank"] == r["variance_rank"] == 10
+    assert r["p"] < 0.005 and r["c"] > 0.6
+    nu, k = r["design_df"], r["rank"]
+    expected = fisher.sf(
+        (r["margin"] / r["margin_se"]) ** 2 * (nu - k + 1) / (nu * k), k, nu - k + 1
+    )
+    assert r["p"] == pytest.approx(expected)
+    assert r["curve"]["penalty"] == PENALTIES[np.argmin(r["loss"])]
+    assert len(r["folds"]) == 5
+    z = np.empty(len(f))
+    for row in r["folds"]:
+        held = folds(f) == row["fold"]
+        z[held] = score(x[777].to_numpy()[held], row)
+        assert row["penalty"] == PENALTIES[np.argmin(row["loss"])]
+    p = pairs(f)
+    q = p.selected(folds(f)[p.earlier] == folds(f)[p.later])
+    assert r["pairs"] == len(q.w) < r["training_pairs"] == len(p.w)
+    assert r["c"] == pytest.approx(q.c(z))
+    # Changing a held fold's readings, event times and sampling weights
+    # cannot affect that fold's fitted curve or choice of smoothing.
+    change = folds(f) == 0
+    f.loc[change, "months"] = 1 / f.loc[change, "months"]
+    x.loc[change, 777] *= 100
+    wt = x * 0 + 1
+    wt.loc[change, 777] = 8.0
+    other = mortality_test(f, x, wt, dict(metric=777, sex=1, name="mock"))
+    for field in ("curve", "loss", "penalty"):
+        assert other["folds"][0][field] == r["folds"][0][field]
+
+
+def test_single_turn_and_low_rank_inputs():
+    from lwc.turn_checks import artificial
+
+    for key in ("trough", "j", "increasing", "plateau", "peak", "binary_null"):
+        f, x, w = artificial(key, 438035)
+        r = mortality_test(f, x, w, dict(metric=-1, sex=1, name="artificial"))
+        lo, hi = r["curve"]["support"]
+        values = score(np.linspace(lo - 1, hi + 1, 20001), r)
+        diff = np.diff(values)
+        assert np.count_nonzero(np.diff(np.sign(diff[abs(diff) > 1.0e-10]))) <= 1
+        assert values[0] == pytest.approx(score([lo], r)[0])
+        assert values[-1] == pytest.approx(score([hi], r)[0])
+        if key == "binary_null":
+            assert r["rank"] == r["variance_rank"] == 1
+        elif key in ("trough", "peak"):
+            assert r["direction"] == ("tails" if key == "trough" else "middle")
+            assert r["p"] < 0.05
+    z = mortality_test(f, x * 0, w, dict(metric=-1, sex=1, name="constant"))
+    assert z["c"] is None and z["p"] is None
+
+
+def test_medical_consistency_is_a_separate_filter():
+    def check(expected, direction, plateaus=(0, 1)):
+        row = dict(
+            predicts=True,
+            direction=direction,
+            median=0.5,
+            plateaus=plateaus,
+            arms=[dict(supported=True), dict(supported=True)],
+        )
+        return interpretation(row, dict(expected=expected))[0]
+
+    assert not check(["high"], "low")
+    assert not check(["range"], "high")
+    assert check(["range"], "high", (0.5, 1)) and check(["range"], "low", (0, 0.5))
+    assert check(["range"], "tails")
+    assert not check(["range"], "middle")
+    assert not check(["low"], "tails")
+    assert not check(["unclear"], "high")
+    case = dict(
+        predicts=True,
+        direction="tails",
+        bend=3.0,
+        median=5.0,
+        curve={"coefficients": [0.0, 0.1]},
+        arms=[None, dict(supported=True, adverse="high")],
+    )
+    assert interpretation(case, dict(expected=["high"]))[0]
+    assert not interpretation(case, dict(expected=["range"]))[0]
+    assert not interpretation(case, dict(expected=["high"]), strict=True)[0]
+    assert not interpretation(case, dict(expected=["low"]))[0]
+    case["curve"]["coefficients"] = [0.0, -0.1]
+    assert not interpretation(case, dict(expected=["high"]))[0]
 
 
 def test_adjust_separately_without_inverting():
@@ -118,7 +250,7 @@ def test_adjust_separately_without_inverting():
         dict(sex=2, c=0.55, p=None),
     ]
     result = adjust(data)
-    assert [r["pass"] for r in result] == [True, False, False, False, False]
+    assert [r["predicts"] for r in result] == [True, False, False, False, False]
     assert result[0]["q"] == pytest.approx(0.045)
     assert result[-2]["q"] == pytest.approx(0.07)
 
@@ -228,3 +360,50 @@ def test_wrist_and_cuff_quality():
     assert np.isnan(summarize({1: pattern, 2: pattern})[-1])
     p = average_bp(pd.Series([100, 0, 110]), pd.Series([110, 0, 0]), pd.Series([0, 80, 130]))
     np.testing.assert_allclose(p, [105, np.nan, 120])
+
+
+@pytest.mark.parametrize("sex", [1, 2])
+def test_reversible_scales_share_one_test_on_the_same_rows(sex):
+    from lwc.screen import screen
+    from lwc.turn import describe
+    from paper.screening import spline_value
+
+    n = 420
+    f = people(n)
+    f["sex"] = sex
+    f["psu"] = np.arange(n) // 4
+    z = 0.31 + np.random.default_rng(303).uniform(0.0, 0.76, n)
+    a = 64 + 12 * (sex - 1)
+    data = pd.DataFrame({31: z, 6636: a - 20 / z}, index=f.index)
+    w = pd.DataFrame({k: f.weight for k in data})
+    rows = [dict(sex=sex, metric=k, name=str(k), unit="ratio") for k in (6636, 31)]
+    other, primary = screen(f, data, w, rows)
+    assert other["shared_test"] == 31 and primary["p"] is not None
+    assert other["q"] == primary["q"] == primary["p"]
+    for first, second in zip([primary, *primary["folds"]], [other, *other["folds"]], strict=True):
+        values = np.linspace(0.25, 1.1, 150)
+        np.testing.assert_allclose(score(values, first), score(a - 20 / values, second), atol=1e-11)
+        for r, axis in [(first, values), (second, a - 20 / values)]:
+            np.testing.assert_allclose(
+                score(axis, r), [spline_value(r["curve"], x) for x in axis], atol=1e-11
+            )
+            assert describe(r["curve"])["direction"] == r["direction"]
+    for col in (data, w):
+        col.iloc[0, 1] += 1
+        with pytest.raises(ValueError, match="same test"):
+            screen(f, data, w, rows)
+        col.iloc[0, 1] -= 1
+
+
+def test_martin_ldl_missing_lipids_never_load_a_lookup(monkeypatch):
+    from lwc import assays
+
+    def unexpected():
+        raise AssertionError("No eligible fasting result")
+
+    monkeypatch.setattr(assays, "_martin_factors", unexpected)
+    non_hdl = pd.Series([45.0, np.nan, 62.0])
+    tg = pd.Series([np.nan, 56.0, 401.0])
+    assert assays.martin_ldl(non_hdl, tg).isna().all()
+    with pytest.raises(ValueError, match="different examinations"):
+        assays.martin_ldl(non_hdl, tg.iloc[::-1])

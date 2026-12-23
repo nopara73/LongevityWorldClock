@@ -113,7 +113,7 @@ def test_no_privacy_bins_or_missing_exam_ages():
 
 
 @pytest.mark.parametrize(
-    "side,n,young,older", [("men", 32826, 2296, 998), ("women", 35515, 2290, 1058)]
+    "side,n,young,older", [("men", 32905, 2301, 999), ("women", 35593, 2294, 1063)]
 )
 def test_frozen_reference_and_audit(side, n, young, older):
     verify_reference()
@@ -121,7 +121,15 @@ def test_frozen_reference_and_audit(side, n, young, older):
     s = scale_for(side)
     assert r["n"] == n == sum(t["n"] for t in r["annual"])
     assert [z["age"] for z in r["annual"]] == list(range(18, 80))
-    assert 18 < r["annual"][0]["median"] < 40
+    assert r["annual"][0]["median"] == pytest.approx(
+        41.22424 if side == "men" else 39.50568, abs=0.00001
+    )
+    assert r["annual"][2]["median"] == pytest.approx(
+        36.64521 if side == "men" else 39.56942, abs=0.00001
+    )
+    assert r["checks"]["young"]["over_80"] == pytest.approx(
+        0.0143681 if side == "men" else 0.0972236, abs=1e-7
+    )
     assert r["annual"][0]["below_20"] > 0
     assert r["max_lookup_error"] < 0.05
     assert r["slope"] == s.slope > 0
@@ -129,7 +137,7 @@ def test_frozen_reference_and_audit(side, n, young, older):
     old = r["checks"]["older"]
     assert old["n"] == older
     assert old["q25"] < 80 < old["q75"]
-    assert old["complete"] == (395 if side == "men" else 0)
+    assert old["complete"] == (199 if side == "men" else 0)
     for label in ("audit", "later"):
         v = r["checks"][label]
         # The reference is US-only and begins in 1988. The joint survival models
@@ -148,8 +156,8 @@ def test_frozen_reference_and_audit(side, n, young, older):
         assert d["survival"]["deltas"]["years-score"]["diff"] == pytest.approx(0, abs=1e-12)
     assert s(-1) == 18
     expected = {
-        "men": [22.5807269, 74.757706, 80.1230996, 87.3539573, 98.2813451],
-        "women": [19.4131893, 79.1488353, 86.8480655, 97.0684624, 112.1482331],
+        "men": [19.7437161, 66.7446781, 72.455073, 80.0773095, 91.228629],
+        "women": [27.2805273, 90.1443685, 99.5259883, 112.0037749, 130.7170548],
     }
     assert [s(x) for x in (-0.22, 0.85, 1.0, 1.2, 1.5)] == pytest.approx(expected[side], abs=1e-7)
     last = (s.first_tick + len(s.years) - 1) / s.ticks_per_score
@@ -162,24 +170,37 @@ def test_frozen_reference_and_audit(side, n, young, older):
 
 
 @pytest.mark.parametrize(
-    "side,floor",
+    "side,floor,high",
     [
         (
             "men",
-            dict(rdw=11.5, albumin=5.1, fev1=5.5, pef=750, urine_albumin=3, urine_creatinine=170),
+            dict(
+                albumin=4.9,
+                alp=55,
+                arm=36,
+                fev1=5.5,
+                ggt=10,
+                hct=44,
+                mass=86,
+                pef=720,
+                pulse=48,
+                rdw=12.3,
+                urine_albumin=2,
+            ),
+            dict(rdw=17, pef=205, fev1=1.4, albumin=3.5, urine_albumin=50),
         ),
         (
             "women",
-            dict(rdw=12, albumin=4.5, fev1=4.5, pef=488, urine_albumin=6, urine_creatinine=174),
+            dict(albumin=4.8, glucose=82, hb=12.6, pef=478, sbp=112, urate=5.55),
+            dict(rdw=17, pef=205, crp=15, sbp=162, hb=10, esr=46, glucose=164),
         ),
     ],
 )
-def test_complete_synthetic_profiles(side, floor):
+def test_complete_synthetic_profiles(side, floor, high):
     path = ROOT / "examples" / (side + ".json")
     example = read_json(path)
     # Both near-floor scores display 18.0, while the unrounded age exceeds 18.
-    low = floor | dict(rdw=12.3)
-    high = dict(rdw=17, pef=205, fev1=1.4, albumin=3.5, urine_albumin=50)
+    low = floor | dict(rdw=13.5)
     minimum = biological_age(side, example | floor)
     assert 18.0 < minimum < 18.01
     assert f"{minimum:.1f}" == "18.0"

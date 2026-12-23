@@ -26,7 +26,7 @@ const viewNames = {
     results: "Overall",
     direct: "Complete records",
     robust: "Other checks",
-    changes: "Earlier edition",
+    changes: "Source checks",
 };
 const edNames = {
     years: "Worked example",
@@ -62,7 +62,7 @@ const normalize = (s) =>
         .replace(/[\u0300-\u036f]/g, "")
         .replace(/[^a-z0-9]/g, "");
 const entryLink = (k, text) => `<a href="#entry/${k}">${tex(text || raw[k]?.name || book.grouped.rows[k]?.name)}</a>`;
-const metricLink = (k, text) => `<a href="#test/${k}">${tex(text || measures[k]?.name || book.grouped.rows[book.grouped.lookup[k]]?.choices[0].name)}</a>`;
+const metricLink = (k, text) => `<a href="#test/${k}">${tex(text || measures[k]?.name || book.retired[k]?.name || book.grouped.rows[book.grouped.lookup[k]]?.choices[0].name)}</a>`;
 const explain = (name, body, open = false) =>
     `<details ${open ? "open" : ""}><summary>${name}</summary>${body}</details>`;
 const mark = (s, cl = "") => `<span class="badge ${cl}">${s}</span>`;
@@ -178,6 +178,8 @@ for (const r of allRaw) {
 const allReferences = (r) => [...new Set(Object.values(r.backfill || {}).flat())].map(
     (id) => proposalById[id],
 );
+const currentAdditions = new Set(book.editions.changes[0].added);
+const isLater = (view) => view === "backfilled" || view === "edition";
 const laterGroup = (r) => {
     if (r.origin === "Later candidate") return "screened";
     if (!r.backfill) return null;
@@ -185,7 +187,7 @@ const laterGroup = (r) => {
     return Object.keys(r.backfill).every((k) => k === "target") ? "guidance" : "other";
 };
 const groupNames = {
-    screened: "Screened separately",
+    screened: "Assessed at Step 2",
     defined: "Definitions",
     guidance: "Recommendation terms",
     other: "Other names and protocols",
@@ -196,7 +198,7 @@ const owners = (k) => variants[k] || [];
 const outgoing = (status) =>
     typeof status === "number"
         ? "Out · " + stepLabel(status)
-        : status === "joint"
+        : status === "joint" || status === "separate"
           ? "Set aside"
           : status === "selection"
             ? "Larger panel"
@@ -220,12 +222,7 @@ const period = (code) =>
         I: "2015–16",
         J: "2017–18",
     })[code] || tex(code);
-const duration = (ph) =>
-    ph?.first_age != null
-        ? ph.last_age
-            ? ph.first_age + "–" + ph.last_age
-            : ph.first_age + " onward"
-        : "—";
+
 function topic(k) {
     const r = measures[k],
         first = raw[r.raw];
@@ -238,6 +235,8 @@ function topic(k) {
         ...owners(k).map((q) => [q.name, raw[q.raw].name]),
         ...owners(k).flatMap((q) => [...(allNames[q.entry] || [])].map((id) => raw[id].name)),
         r.decisions[6]?.target,
+        r.decisions[6]?.note,
+        r.methods?.policy,
         r.decisions[5]?.route,
         shorthand[k] || "",
     ]
@@ -247,6 +246,7 @@ function topic(k) {
 const shorthand = {
     7: "sbp bp systolic",
     8: "dbp bp diastolic",
+    9: "rhr resting pulse ecg heart rate",
     20: "abdominal girth",
     53: "grip strength handgrip",
     81: "fev1 forced expiratory volume",
@@ -287,9 +287,7 @@ const inRound = (m, i, sex) =>
 const keptIn = (m, i, sex) => inRound(m, i, sex) && actualStage(m, sex) !== i;
 const rawAction = (r) => r.backfill ? groupNames[laterGroup(r)] :
     !r.choices.length
-        ? r.old.reason === "cover"
-            ? "Related test kept"
-            : "No direct output"
+        ? r.resolution?.resolution || "No direct output"
         : r.choices.length > 1
           ? "Split into " + r.choices.length
           : r.choices[0].decision === "rating"
@@ -298,11 +296,7 @@ const rawAction = (r) => r.backfill ? groupNames[laterGroup(r)] :
               ? "Merged"
               : measures[r.choices[0].metric].exit === 1
                 ? "Removed"
-                : r.recheck
-                  ? "Restored"
-                  : r.origin
-                    ? "Added"
-                    : r.name === r.choices[0].name
+                : r.name === r.choices[0].name
                       ? "Kept"
                       : "Defined";
 const namesByMetric = (k) => owners(k).map((q) => raw[q.raw].name);
@@ -357,47 +351,36 @@ function memberList(key, family) {
             "<ul>" + separately.map((j) => "<li>" + entryLink(j) + "</li>").join("") + "</ul>") : ""}`;
 }
 
-const dollars = (n) => n == null ? "No complete price" : "$" + fmt(n, 2);
-function quoteLines(route) {
-    const paid = new Set();
-    const parts = [];
-    for (const key of route.items) {
-        const q = book.quotes[key];
-        const fee = q.fee && !paid.has(q.provider);
-        paid.add(q.provider);
-        parts.push(sourceLink(q.source, q.provider + " · " + q.product) +
-            " " + dollars(q.price) +
-            (fee ? " + " + sourceLink(q.service, dollars(q.fee) + " required fee") : "") +
-            (q.note ? '<span class="sub">' + tex(q.note) + "</span>" : ""));
-    }
-    return parts.join("<br>");
+function routeTerms(key) {
+    const a = book.routes[key];
+    return normalize([a.definition, a.borderline, a.reference].filter(Boolean).join(" "));
 }
-function purchaseTerms(key) {
-    const route = book.routes[key];
-    const terms = route.items.flatMap((id) => {
-        const q = book.quotes[id];
-        return [q.provider, q.product];
-    });
-    return normalize([route.definition, ...terms].join(" "));
-}
-function visitSummary() {
-    const v = book.visit;
-    return bar("Reference visit", v.options.map((o) => [tex(o.provider), dollars(o.total)])) +
-        `<p>We used the middle quote, <strong>${dollars(v.benchmark)}</strong>. A price within that budget counted only where the exact result was widely available.</p>` +
-        explain("What each visit includes", `<p>${tex(v.visit)} · ${tex(v.market)} · ${tex(v.date)}</p>` +
-            table(["Order", "Price with fees"], v.options.map((o) => [quoteLines(o), dollars(o.total)])) +
-            `<p>${tex(v.basis)}</p><p>${tex(v.limits)}</p>`);
+function routeBadge(a) {
+    if (a.borderline) return mark("Borderline · kept") + " ";
+    if (a.unverified) return mark("Access unverified", "cut") + " ";
+    return "";
 }
 function accessEvidence(key) {
     const a = book.routes[key];
-    let h = `<p><b>${tex(key)}.</b> ${a.uncertain ? mark("Borderline") + " " : ""}${tex(a.definition)}</p>`;
-    if (a.items.length) {
-        const caption = a.available ? "Listed cost" : "Related costs";
-        h += `<p>${caption} · ${dollars(a.total)} · ${pathLink("step-6", dollars(book.visit.benchmark) + " benchmark")}</p>` +
-            explain("Price and source" + (a.items.length > 1 ? "s" : ""), quoteLines(a));
-    }
-    if (a.caution) h += `<p>${tex(a.caution)}</p>`;
-    return h + sourceLink(a.reference || a.source, "Protocol or availability");
+    return `<p><b>${tex(key)}.</b> ${routeBadge(a)}${tex(a.definition)}</p>` +
+        (a.borderline ? `<p>${tex(a.borderline)}</p>` : "") +
+        sourceLink(a.reference, "Protocol or availability");
+}
+function useEvidence(d) {
+    const doc = book.docs[d.doc];
+    const passage = [doc?.source, d.locator].filter(Boolean).join(" · ");
+    return `<p><b>${tex(d.match)}</b> · ${tex(d.target)}</p><p>${tex(d.note || d.reason)}</p>` +
+        sourceLink(d.ref || doc?.url, passage) +
+        (d.basis ? " · " + sourceLink(d.basis, "Evidence for this protocol") : "") +
+        (d.allow && d.doc ? " · " + pathLink("r6/kept?source=" + d.doc, "Other uses from this source") : "");
+}
+const linkedData = (m, s) => m.availability.by_sex.find(v => people[v.sex - 1] === s);
+const trendDescription = {high:"Higher readings", low:"Lower readings", tails:"Both extremes", middle:"Middle readings", flat:"Flat"};
+const expectation = {high:"high readings", low:"low readings", tails:"both extremes", range:"values outside a healthy range", unclear:"no established direction"};
+function shapeName(t, unit="") {
+    if (!t?.direction) return "No estimate";
+    const turn = t.bend == null ? "" : " · turn near " + val(t.bend) + (unit ? " " + tex(unit) : "");
+    return trendDescription[t.direction] + turn;
 }
 function decisionEvidence(d) {
     return (d.uncertain ? mark("Uncertain") + " " : "") + decisionText(d) + " " +
@@ -433,25 +416,25 @@ function reasonShort(m, i, sex) {
     if (i <= 4) return (d.uncertain ? mark("Uncertain") + " " : "") + decisionText(d);
     if (i === 5) {
         const a = book.routes[d.route];
-        return tex(d.route) + (a.total == null ? "" : " · " + (a.available ? "" : "related offer ") + dollars(a.total)) +
-            (a.uncertain ? " " + mark("Borderline") : "") + '<span class="sub">' + tex(a.definition) + "</span>";
+        return routeBadge(a) + tex(d.route) + '<span class="sub">' + tex(a.definition) + "</span>";
     }
-    if (i === 6) return tex(d.allow ? d.match + " · " + d.target : d.reason);
+    if (i === 6) return tex(d.match) + " · " + tex(d.target) + '<span class="sub">' + tex(d.note || d.reason) + "</span>";
     if (i === 7) return tex(d.note) + " " + reviewLink(d);
     if (!f) return "—";
     if (!inRound(m, i, sex)) return `<span class="sub">${tex(outgoing(f.exit))}</span>`;
-    const p = f.phase,
-        t = f.mortality;
-    if (f.exit === i && i < 11) return mark(tex(f.reason), "cut");
-    if (i === 8)
-        return `${fmt(f.profile?.n)} measured<span class="sub">${fmt(f.profile?.linked)} with linkage</span>`;
-    if (i === 9)
-        return `${p.sign === 1 ? "↑ after low" : "↓ after high"} · ${p.bracket.join("–")}<span class="sub">${val(p.level)} ${tex(p.unit)}</span>`;
-    if (i === 10) return mark(p.favorable === "higher" ? "Higher favorable" : "Lower favorable", "keep");
-    return (
-        mark(dec(t.c), t.pass ? "keep" : "cut") +
-        `<span class="sub">${dec(t.lo)} to ${dec(t.hi)} · q ${prob(t.q)}</span>`
-    );
+    if (i === 8) {
+        const a=linkedData(m, sex);
+        return a.available ? `${fmt(a.total)} linked<span class="sub">${fmt(a.development)} in development</span>` : mark("No linked readings", "cut");
+    }
+    const t = f.mortality;
+    if (i === 9) {
+        if (t.p == null) return tex(t.reason);
+        return mark(dec(t.c), t.predicts ? "keep" : "cut") +
+            `<span class="sub">${dec(t.lo)} to ${dec(t.hi)} · q ${prob(t.q)}</span>` +
+            `<span class="sub">${shapeName(t)}</span>`;
+    }
+    return mark(t.pass ? "Keep" : "Out", t.pass ? "keep" : "cut") + " " +
+        shapeName(t) + '<span class="sub">' + tex(t.medical_reason) + "</span>";
 }
 function notableExclusions(page, sex) {
     const block = book.exclusions[page];
@@ -469,17 +452,16 @@ function notableExclusions(page, sex) {
 function quick(i) {
     const examples = [
         [["entry/13", "One idea, six HRV tests"], ["test/7", "Systolic pressure"]],
-        [["test/1125", "CRP and hs-CRP"], ["entry/703", "Counting a pulse"], ["test/525", "Procedure time"]],
-        [["test/116", "Estimated filtration"], ["test/109", "Creatinine"], ["test/117", "Cystatin C"]],
-        [["test/7197", "Everyday pace"], ["test/64", "Timed walk"], ["test/39", "Cooper test"], ["test/1517", "Cotinine"], ["test/1512", "Blood lead"]],
+        [["test/9", "Pulse and resting ECG"], ["test/1125", "CRP and hs-CRP"], ["test/525", "Procedure time"]],
+        [["test/6706", "Filtration equations"], ["test/109", "Creatinine"], ["test/117", "Cystatin C"]],
+        [["test/64", "Usual pace"], ["test/6860", "Rapid walk"], ["test/39", "Cooper test"], ["test/1517", "Cotinine"], ["test/1512", "Blood lead"]],
         [["test/26", "Height"], ["test/31", "Waist divided by height"]],
-        [["test/1801", "A trip to the dentist"], ["test/52", "Leg press"], ["test/7182", "Leg press power"]],
-        [["test/41", "Ground contact time"], ["test/6693", "Estimated oxygen uptake"]],
+        [["test/1771", "Mean gum attachment loss"], ["test/52", "Leg press"], ["test/82", "Spirometry"]],
+        [["test/59", "Bar hang to exhaustion"], ["test/6693", "Estimated oxygen uptake"]],
         [["test/39", "Cooper distance"], ["test/6693", "The conversion equation"]],
-        [["test/6462", "Why HRV fell out"], ["test/911", "Chair rises"]],
-        [["test/7", "Systolic pressure"], ["test/8", "Diastolic pressure"]],
-        [["test/847", "C-peptide"], ["test/6644", "HOMA1-β"]],
-        [["test/7", "Systolic pressure"], ["test/742", "Automated cuff only"], ["test/7074", "Two-hand grip"]],
+        [["test/6462", "Resting HRV"], ["test/52", "Leg press 1RM"], ["test/884","Cognition"]],
+        [["test/27/men","A turn in BMI"], ["test/911", "Chair rises"], ["test/6860","A high C with few pairs"]],
+        [["test/36", "Fat-free mass index"], ["test/847", "C-peptide"], ["test/9", "Resting pulse"]],
     ];
     return '<p class="share">Follow an example · ' + examples[i].map(([path, text]) => pathLink(path, text)).join(" · ") + '</p>';
 }
@@ -497,6 +479,7 @@ function catRows(i, sex, view) {
             .filter((r) => {
                 if (r.family) return i === 0 && ["families", "all"].includes(view);
                 if (view === "families") return false;
+                if (view === "edition") return currentAdditions.has(r.raw);
                 if (view === "backfilled") return !!laterGroup(r);
                 if (i === 1 && r.backfill) return false;
                 if (view === "unmapped") return !r.choices.length;
@@ -555,14 +538,17 @@ function catRows(i, sex, view) {
                 return m.decisions[1]?.kind === view;
             if (view === "uncertain" && i >= 3 && i <= 5) {
                 const d = m.decisions[i];
-                return i === 5 ? !!book.routes[d.route].uncertain : !!d.uncertain;
+                return i === 5 ? !!book.routes[d.route].borderline : !!d.uncertain;
             }
+            if (i === 3 && view === "burden") return book.burdens.includes(m.metric);
             if (i === 3 && view === "exposure") return book.exposures.includes(m.metric);
-            if (i >= 6 && i <= 7 && view === "rechecked") return !!m.decisions[i].recheck;
+            if (i === 5 && view === "unverified") return !!book.routes[m.decisions[5].route].unverified;
+            if (i === 6 && view === "proxy") return m.decisions[6].match === "Established proxy";
+            if (i === 6 && view === "added") return m.decisions[6].allow && m.decisions[6].doc >= 86;
             if (i === 8 && view === "new") return book.newReviews.includes(m.metric);
-            if (i === 8 && view === "no")
-                return !(sex === "either" ? people : [sex]).some((s) => m[s]?.profile);
-            if (i === 11 && view === "selected")
+            if (i === 9 && view === "insufficient")
+                return (sex === "either" ? people : [sex]).some((s) => m[s].mortality && m[s].mortality.p == null);
+            if (i === 10 && view === "selected")
                 return (sex === "either" ? people : [sex]).some((s) => m[s].exit === null);
             return true;
         })
@@ -572,7 +558,7 @@ function catRows(i, sex, view) {
             name: m.name,
             domain: raw[m.raw].domain,
             search: (keysFor[m.metric] ??= normalize(topic(m.metric))) +
-                (i === 5 ? " " + purchaseTerms(m.decisions[5].route) : "") +
+                (i === 5 ? " " + routeTerms(m.decisions[5].route) : "") +
                 (i === 7 ? " " + normalize(Object.values(book.bibliography[m.decisions[7].reference] || {}).join(" ")) : ""),
         }));
 }
@@ -589,19 +575,27 @@ function roundRows(row, i, sex, view) {
             ? [heading, total, mark(familyDecision(f)) + `<span class="sub">${tex(f.why)}</span>`]
             : [heading, tex(r.domain), total, mark(familyDecision(f))];
     }
-    if (i === 0 && (view === "new" || (view === "backfilled" && !r.backfill))) {
+    if (i === 0 && (view === "new" || (isLater(view) && !r.backfill))) {
         const c = r.choices[0],
-            m = measures[c.metric];
+            m = measures[c?.metric];
+        if (!m) {
+            const label = tex(rawAction(r));
+            return isLater(view) ? [entryLink(r.raw), label] : [entryLink(r.raw),tex(r.domain),label];
+        }
+        if (c.decision === "alias") {
+            const merged = "Merged into " + metricLink(c.metric);
+            return isLater(view) ? [entryLink(r.raw), merged] : [entryLink(r.raw), tex(r.domain), merged];
+        }
         const note = !m.men
             ? reasonShort(m, m.exit, sex)
             : people.map((s) => sideName(s) + " " + tag(m[s].exit)).join(" ");
         const outcome = m.men ? note : `${tag(m.exit)}<span class="sub">${note}</span>`;
         const name = metricLink(c.metric) + `<span class="sub">${tex(c.unit)}</span>`;
-        return view === "backfilled"
-            ? [name + entryLink(r.raw, "Screened separately"), outcome]
+        return isLater(view)
+            ? [name + entryLink(r.raw, r.name === m.name ? "Source" : r.name), outcome]
             : [name, entryLink(r.raw, r.domain), outcome];
     }
-    if (view === "backfilled") {
+    if (isLater(view)) {
         const refs = allReferences(r);
         const label = laterGroup(r) === "guidance" ? "Related to " : "Links to ";
         return [
@@ -626,19 +620,19 @@ function roundRows(row, i, sex, view) {
             i === 0
                 ? rawAction(r)
                 : view === "unmapped"
-                  ? tex(r.old.note || r.old.reason)
+                  ? tex(r.resolution?.note || r.old?.note || r.old?.reason)
                   : r.choices
                         .map((q) => (q.metric ? metricLink(q.metric, q.name) : tex(q.name)))
                         .join(" · "),
         ];
     const title = metricLink(m.metric) + `<span class="sub">${tex(m.unit)}</span>`;
-    if (i === 11 && sex !== "either") {
+    if (i === 9 && sex !== "either") {
         const t = m[sex].mortality;
         return [
-            title,
-            mark(t.pass ? "Pass" : "Out", t.pass ? "keep" : "cut"),
+            title + '<span class="sub">' + shapeName(t) + '</span>',
+            t.p == null ? tex(t.reason) : mark(t.predicts ? "Pass" : "Out", t.predicts ? "keep" : "cut"),
             ci(t),
-            prob(t.q),
+            t.p == null ? "—" : prob(t.q),
             fmt(t.n),
             fmt(t.deaths),
             fmt(t.pairs),
@@ -667,7 +661,7 @@ function roundHeads(i, sex, view) {
     if (i === 0 && view === "families")
         return ["Family and examples", "Approximate size", "Shared decision or exceptions"];
     if (i === 0 && view === "new") return ["New candidate", "Entry and source", "Outcome"];
-    if (i === 0 && view === "backfilled") return ["Name and origin", "Outcome or related reading"];
+    if (i === 0 && isLater(view)) return ["Name and origin", "Outcome or related reading"];
     if (i === 0 && view === "all") return ["Starting entry", "Category", "Unit or scope", "Decision"];
     if (i === 0 || (i === 1 && ["unmapped", "split", "added", "rechecked", "different"].includes(view)))
         return [
@@ -677,7 +671,7 @@ function roundHeads(i, sex, view) {
             i === 0
                 ? "First decision"
                 : view === "unmapped"
-                  ? "Archived reason"
+                  ? "Resolution"
                   : "Resulting measurements",
         ];
     if (["merged", "ratings"].includes(view))
@@ -688,7 +682,7 @@ function roundHeads(i, sex, view) {
             "Starting entry",
         ];
     if (i === 1) return ["Measurement", "From", "Decision"];
-    if (i === 11 && sex !== "either")
+    if (i === 9 && sex !== "either")
         return ["Measurement", "Result", "C and 95% CI", "Adjusted P", "People", "Deaths", "Pairs"];
     if (i >= 8)
         return ["Measurement", ...(sex === "either" ? ["Men", "Women"] : [sideName(sex)]), "Result"];
@@ -715,14 +709,15 @@ function browserPage(i, choice, params) {
                   ["individual", "Individual entries"],
                   ["families", "Families"],
                   ["grouped", "Grouped labels"],
+
                   ["new", "Catalogue additions"],
                   ["backfilled", "Added from later steps"],
-                  ["rechecked", "Revisited"],
+
               ]
             : i === 1
               ? [
                     ["kept", "Kept"],
-                    ["unmapped", "No quantitative output"],
+                    ["unmapped", "Other starting entries"],
                     ["merged", "Merged"],
                     ["ratings", "Ratings"],
                     ["lost", "Further exclusions"],
@@ -730,7 +725,7 @@ function browserPage(i, choice, params) {
                     ["procedure", "Procedure and quality"],
                     ["split", "Split"],
                     ["different", "Renamed or redefined"],
-                    ["added", "Added or restored"],
+
                 ]
               : [
                     ["all", "All considered"],
@@ -738,14 +733,17 @@ function browserPage(i, choice, params) {
                     ["lost", "Excluded"],
                 ];
     if (i >= 3 && i <= 5) views.push(["uncertain", i === 5 ? "Borderline" : "Uncertain"]);
-    if (i === 3) views.push(["exposure", "New dose exclusions"]);
-    if (i === 6 || i === 7) views.push(["rechecked", "Additional checks"]);
-    if (i === 8) views.push(["new", "New to the data search"]);
-    if (i === 8) views.push(["no", "No matched profile"]);
-    if (i === 11) views.push(["selected", "In the clock"]);
-    const view = views.some((v) => v[0] === choice) ? choice : views[0][0];
+    if (i === 3) views.push(["exposure", "Exposure exclusions"], ["burden", "Accumulated toxicants"]);
+    if (i === 5) views.push(["unverified", "Access unverified"]);
+    if (i === 6) views.push(["proxy", "Established proxies"],["added","Sources 86–97"]);
+    if (i === 9) views.push(["insufficient","Too little information"]);
+    if (i === 10) views.push(["selected", "In the clock"]);
+    // Keep the archived comparisons addressable without mixing them into the study.
+    const archiveView = (i === 0 && ["edition","rechecked"].includes(choice)) ||
+        (i === 1 && choice === "added") || (i === 8 && choice === "new");
+    const view = archiveView || views.some((v) => v[0] === choice) ? choice : views[0][0];
     const candidates = catRows(i, sex, view);
-    const from = view === "backfilled" && Object.hasOwn(groupNames, params.get("from"))
+    const from = isLater(view) && Object.hasOwn(groupNames, params.get("from"))
         ? params.get("from") : "";
     const source = i === 6 && view === "kept" ? book.docs[Number(params.get("source"))] : null;
     const group = view === "grouped" && groupedByFamily.has(Number(params.get("group"))) ? Number(params.get("group")) : null;
@@ -753,7 +751,7 @@ function browserPage(i, choice, params) {
         : source ? recognizedBy(candidates, source.doc)
         : from ? candidates.filter(({ raw }) => laterGroup(raw) === from) : candidates;
     // A link on a count should open the list itself. The chapter link opens the rationale first.
-    const focused = i >= 2 && ["kept", "lost", "uncertain", "exposure"].includes(view);
+    const focused = i >= 2 && ["kept", "lost", "uncertain", "exposure","burden"].includes(view);
     let h = step(
         stepLabel(i),
         i ? title[0] : "The measurement inventory",
@@ -767,17 +765,22 @@ function browserPage(i, choice, params) {
             ["Total rows", fmt(book.counts.inventory_rows)],
         ]);
         if (view === "grouped") {
-            h += '<p>' + fmt(candidates.length) + " original labels are now grouped into " +
+            h += '<p>' + fmt(candidates.length) + " labels share decisions across " +
                 fmt(groupedByFamily.size) + " families. Search here to see which family contains a particular result. " +
                 "These labels add no extra rows to the screening counts.</p>";
             if (group) h += '<p>' + entryLink(group) + ' · ' + pathLink("inventory/grouped", "All groups") + '</p>';
         }
         if (view === "families")
             h += `<p>A shared exclusion gives one reason that covers the stated scope. Individual tests may have stopped sooner. Where the family is mixed, follow its examples for separate decisions.</p>`;
-        if (view === "backfilled")
-            h += `<p>We added ${fmt(candidates.length)} names found later in the study. ${fmt(book.counts.later_candidates)} needed new decisions. The others lead to existing measurements.</p>`;
+        if (isLater(view)) {
+            const added = candidates.filter(({raw}) => !raw.backfill);
+            const since = view === "edition" ? " since " + tex(book.editions.baseline.edition) : " during later steps";
+            h += "<p>We added " + fmt(candidates.length) + " names" + since + ". We assessed " +
+                fmt(added.length) + " at Step 2. The other " + fmt(candidates.length - added.length) +
+                " link back to existing decisions.</p>";
+        }
         if (view === "new")
-            h += `<p>These are the ${fmt(data.length)} additions to the original 8,900. Open a name to see the definition and how far it got. We also restored ${entryLink(1221, "a grip test")} from the original list.</p>`;
+            h += `<p>These ${fmt(data.length)} entries came from comparing measurement catalogues. Open a name to see what we could measure and how far it got.</p>`;
     } else {
         if (i >= 8)
             h += choose(
@@ -805,27 +808,28 @@ function browserPage(i, choice, params) {
                           : []),
                   ]);
         if (i === 1)
-            context += `<p>The inventory includes ${pathLink("inventory/backfilled", fmt(book.counts.backfilled) + " names linked to earlier decisions")}. One entry can produce several readings. Of ${fmt(book.counts.expanded)} outputs, we merged ${fmt(book.counts.decisions.alias)}, removed ${fmt(book.counts.decisions.rating)} ratings and set aside ${fmt(book.counts.corrections.rating)} more that depend on judgment and ${fmt(book.counts.corrections.procedure)} that describe the procedure or data quality.</p>`;
-        if (i === 11)
-            context += `<p>We compared people of the same recorded sex, examination age in years and survey wave. C is the share of comparable pairs ranked correctly, counting ties as half. We required C above 0.50 and an adjusted P value (q) at most 0.05. ${docLink("screen", "See a pair worked out")}</p>`;
+            context += `<p>Of the ${pathLink("inventory/backfilled", fmt(book.counts.backfilled + book.counts.later_candidates) + " entries discovered later")}, ${fmt(book.counts.backfilled)} point to earlier decisions. We assessed ${pathLink("inventory/backfilled?from=screened",fmt(book.counts.later_candidates) + " additional candidates")}. An entry can yield several readings. Across all ${fmt(book.counts.expanded)} proposals, we merged ${fmt(book.counts.decisions.alias)}, removed ${fmt(book.counts.decisions.rating)} ratings and set aside ${fmt(book.counts.corrections.rating)} more that depend on judgment and ${fmt(book.counts.corrections.procedure)} that describe the procedure or data quality.</p>`;
+        if (i === 1) context += "<p>" + docLink("methods", "Which methods share a decision?") + "</p>";
+        if (i === 9)
+            context += `<p>We compared people of the same recorded sex, examination age in years and survey wave. C is the weighted share of comparable pairs ranked correctly, counting ties as half. We required C above 0.50 and an adjusted P value (q) at most 0.05. ${docLink("screen", "See a pair worked out")}</p>`;
         context += quick(i);
     }
     if (i === 8)
         context += `<p class="share">${pathLink("surveys", "Participants and survey files")}</p>`;
     if (i === 3)
-        context += `<p class="share">${pathLink("step-4/exposure", fmt(book.exposures.length) + " newly excluded dose readings")} · ${docLink("behavior-review", "Exposure, activity and the grouped measurements")}</p>`;
-    if (i === 5) context += visitSummary() + '<p class="share">' + docLink("costs", "Prices, access and sensitivity to the budget") + '</p>';
+        context += `<p class="share">${pathLink("step-4/exposure", fmt(book.exposures.length) + " dose and exposure exclusions")} · ${pathLink("step-4/burden", fmt(book.burdens.length) + " accumulated toxicants kept")} · ${docLink("behavior-review", "Exposure, activity and the grouped measurements")}</p>`;
+    if (i === 5) context += '<p class="share">' + docLink("routes", "All procedures and close calls") + '</p>';
     if (i === 6)
         context += `<p class="share">${pathLink("sources", "Browse all " + book.counts.documents + " recommendation sources")}</p>`;
     if (i === 9)
-        context += `<p class="share">Open a measurement to see its curve, age bands and the comparison among known 15-year survivors.</p>`;
+        context += '<p class="share">Open a measurement to inspect its curve and the evidence on either side of a turn. ' + docLink("eligibility", "All mortality and medical decisions") + '</p>';
     if (i === 0)
         context += explain(
             "How many possible readings do these rows represent?",
             `<p>${entryLink(100001, "Genotyping")} could report alleles at roughly 1.17 billion catalogue identifiers. ${entryLink(100005, "DNA methylation")} could report fractions at roughly 28.2 million CpG sites. The catalogue includes variants outside our inherited subset.</p><p>Those are two different kinds of reading, even at the same DNA position. Other catalogues overlap or count tests, panels and formulas in different units. We cannot give a reliable grand total. The ${fmt(n(0))} entries include related names. We screen each distinct measurement once. ${docLink("coverage", "What we compared and what we missed")}</p>`,
         );
     context += notableExclusions(book.chapters[chapterOf(i)].page, sex);
-    const summary = i === 5 ? "How we set the " + dollars(book.visit.benchmark) + " budget" : "Rule and examples";
+    const summary = "Rule and examples";
     h += focused ? explain(summary, context) : context;
     const categories = ordered(countsBy(data, (r) => r.domain));
     const selected = categories.some((d) => d[0] === params.get("category"))
@@ -838,10 +842,10 @@ function browserPage(i, choice, params) {
     const sorts = [
         ["source", "Original order"],
         ["name", "A to Z"],
-        ...(view !== "backfilled" || from === "screened" ? [["later", "Went furthest"]] : []),
+        ...(!isLater(view) || from === "screened" ? [["later", "Went furthest"]] : []),
     ];
-    if (i === 11 && sex !== "either") sorts.unshift(["rank", "Highest C"], ["q", "Smallest adjusted P"]);
-    if (i === 11 && sex !== "either" && !params.get("sort")) sort = "rank";
+    if (i === 9 && sex !== "either") sorts.unshift(["rank", "Highest C"], ["q", "Smallest adjusted P"]);
+    if (i === 9 && sex !== "either" && !params.get("sort")) sort = "rank";
     h += choose(
         views.map(([key, name]) => [
             slug + "/" + key + (i >= 8 ? "?sex=" + sex : ""),
@@ -853,11 +857,11 @@ function browserPage(i, choice, params) {
     if (source) {
         h += `<p>${sourceLink(source.url, source.source)} · ${fmt(data.length)} of ${fmt(candidates.length)} matches · ${pathLink("r6/kept", "Clear source")}</p>`;
     }
-    if (view === "backfilled") {
+    if (isLater(view)) {
         const totals = countsBy(candidates, (x) => laterGroup(x.raw));
-        h += choose([["inventory/backfilled", "All " + fmt(candidates.length), !from],
+        h += choose([["inventory/" + view, "All " + fmt(candidates.length), !from],
             ...Object.entries(groupNames).map(([id, label]) =>
-                ["inventory/backfilled?from=" + id, label + " · " + fmt(totals[id] || 0), from === id]),
+                ["inventory/" + view + "?from=" + id, label + " · " + fmt(totals[id] || 0), from === id]),
         ], "Where the name came from");
     }
     h += `<div class="bar"><input type="search" id="find" aria-label="Find a measurement" placeholder="${i === 7 ? "Find a test, paper or PMID" : i === 5 ? "Find a test, product or lab" : "Find a name, organ or test"}" value="${tex(text)}"><select id="selectCategory" aria-label="Filter by category"><option value="">All ${categories.length} categories</option>${userOptions(
@@ -874,7 +878,7 @@ function browserPage(i, choice, params) {
     h += `<div class="lineup"><span id="nfound" aria-live="polite"></span><span class="pageNav" id="topPages"></span></div><div id="listing"></div><div class="lineup"><span class="share">Open a name for the evidence.</span><span class="pageNav" id="bottomPages"></span></div>`;
     h += pages(
         !i ? null : i === 1 ? chapters[0] : ["r" + (i - 1), roundNames[i - 1]],
-        i === 11
+        i === 10
             ? ["joint", methodNames.joint]
             : ["r" + (i + 1), book.chapters[chapterOf(i + 1)].title],
     );
@@ -899,10 +903,10 @@ function browserPage(i, choice, params) {
                     (end(b) === 0 ? 0 : Number(end(b)) || 12) -
                     (end(a) === 0 ? 0 : Number(end(a)) || 12),
             );
-        if (i === 11 && sex !== "either" && ["rank", "q"].includes(sort))
+        if (i === 9 && sex !== "either" && ["rank", "q"].includes(sort))
             rows.sort((a, b) =>
                 sort === "rank"
-                    ? b.m[sex].mortality.c - a.m[sex].mortality.c
+                    ? (b.m[sex].mortality.c ?? -1) - (a.m[sex].mortality.c ?? -1)
                     : a.m[sex].mortality.q - b.m[sex].mortality.q,
             );
         const n = Math.max(1, Math.ceil(rows.length / size));
@@ -912,7 +916,7 @@ function browserPage(i, choice, params) {
             ? table(
                   roundHeads(i, sex, view),
                   rows.slice(pos, pos + size).map((r) => roundRows(r, i, sex, view)),
-                  i === 11 && sex !== "either" ? [2, 3, 4, 5, 6] : [],
+                  i === 9 && sex !== "either" ? [2, 3, 4, 5, 6] : [],
                   -1,
                   "rows",
               )
@@ -1003,14 +1007,11 @@ function linkedEntry(r) {
         h += `<p class="share">${sourceNames(r)}</p>`;
     }
     if (targets.size) {
-        h += "<h2>Where the recommendations came in</h2>";
-        h += "<p>We recorded this term when matching measurements to recommendations. The table shows the connection we made. A source can discuss a topic without endorsing every test we linked to it.</p>";
-        h += table(["Measurement we screened", "Connection", "Source"], [...targets].map((id) => {
-            const q = proposalById[id], prior = r.priorMatches?.[id];
-            const d = prior || measures[q.metric].decisions[6], doc = book.docs[d.doc];
-            const status = prior ? "Earlier match. Excluded at " + stepLabel(measures[q.metric].exit) + "." : d.match;
-            return [metricLink(q.metric), tex(status), sourceLink(doc.url, doc.source)];
-        }));
+        h += "<h2>Where this name leads</h2><p>This label points to assessments in the source material. We counted each distinct measurement once. A mention alone cannot satisfy Step 7.</p>";
+        h += table(["Related measurement", "Connection", "Source", "Screening decision"], r.previousTargets.map(old => [
+            metricLink(old.metric), tex(old.match), sourceLink(old.url,old.source),
+            old.current.length ? old.current.map(k => metricLink(k) + '<span class="sub">' + endLabel(measures[k]) + '</span>').join(" ") : "Grouped in the archive"
+        ]));
     }
     return h + pages(["inventory/backfilled", "Names added later"], ["r1", book.chapters[1].title]);
 }
@@ -1062,12 +1063,17 @@ function showEntry(k) {
         isCatalogue(r) ? "Added in the catalogue comparison" : "Original inventory";
     h += `<p>${origin} · ${sourceNames(r)}</p>`;
     const related = familyList.filter((x) => x.family.examples.includes(k) || x.family.batch?.keep.includes(k));
+    if (r.resolution) {
+        const a=r.resolution;
+        h += `<h2>${tex(a.resolution)}</h2><p>${tex(a.note)}</p>` +
+            (a.metrics || []).map(j=>metricLink(j)).join(" · ");
+    }
+    if (r.rediscovery) h += `<p>${tex(r.rediscovery.note)}</p>`;
     if (related.length)
         h += `<p class="share">Related families · ${related.map((x) => entryLink(x.raw)).join(" · ")}</p>`;
-    if (old) {
-        h += `<h2>${q.length ? "Why we brought it back" : "Why it stopped here"}</h2><p>${tex(old.note || "The archive labels this “" + old.reason + "”. No individual rationale survives in the original list.")}</p>`;
-        if (re)
-            h += `<p><b>On review.</b> ${tex(re.review)} ${(re.related || []).map((j) => metricLink(j)).join(" · ")}</p>`;
+    if (old && !q.length && !r.resolution) {
+        if (re) h += `<p>${tex(re.review)} ${(re.related || []).map(j => metricLink(j)).join(" · ")}</p>`;
+        else h += `<p>${tex(old.note || ("The source lists “" + old.reason + "”. We have no more specific reason."))}</p>`;
     }
     if (q.length) {
         h += `<h2>${q.length === 1 ? "Which result did we use?" : "One entry became " + q.length + " readings"}</h2>`;
@@ -1097,6 +1103,11 @@ function initial(m) {
         q = m.decisions;
     let h = step("Measurement · " + r.domain, m.name, tex(m.unit) + " · " + endLabel(m));
     h += `<p class="share">From ${entryLink(r.raw)} · ${sourceNames(r)}</p>`;
+    if (m.methods) {
+        h += `<h2>Which methods count together?</h2><p>${tex(m.methods.policy)}</p>`+
+            (m.methods.reference ? sourceLink(m.methods.reference,"Protocol")+" · " : "")+
+            docLink("methods","Paired measurements and overlap");
+    }
     const linked = [...new Set(owners(k).flatMap((a) => [...(allNames[a.entry] || [])]))];
     if (linked.length)
         h += `<p class="share">Also in the inventory · ${linked.map((id) => entryLink(id)).join(" · ")}</p>`;
@@ -1124,10 +1135,8 @@ function initial(m) {
     const e = q[5];
     h += rowT(5, e.allow, accessEvidence(e.route));
     if (!e.allow) return h;
-    const d = q[6], doc = book.docs[d.doc];
-    h += rowT(6, d.allow, d.allow
-        ? `<p>${tex(d.match)} · ${inventoryNames[m.entry]?.target ? entryLink(inventoryNames[m.entry].target) : tex(d.target)}</p>${d.note ? `<p>${tex(d.note)}</p>` : ""}${sourceLink(doc.url, doc.source)} ${d.ref && d.ref !== doc.url ? sourceLink(d.ref, "Additional record") : ""}`
-        : tex(d.reason) + " " + pathLink("sources", "Recommendation sources"));
+    const d = q[6];
+    h += rowT(6, d.allow, useEvidence(d));
     if (!d.allow) return h;
     const b = q[7];
     h += rowT(7, b.allow, tex(b.note) + reviewLink(b, true));
@@ -1139,140 +1148,101 @@ function initial(m) {
         h += `<p class="share">Survey definition · ${tex(av.name)} · ${tex(av.unit)}</p>`;
     return h;
 }
-function agePlot(m, sex) {
-    const d = m[sex],
-        p = d.profile,
-        ph = d.phase;
-    if (!p?.reference) return "";
-    const r = p.reference,
-        unit = ph.unit;
-    const make = (name, r, color, dash = false) => ({
-        name,
-        arr: r?.values.map((v, i) => [r.start + i, v]),
-        color,
-        dash,
-    });
-    const observed = r.bands.map(([from, to, n, q1, median, q3]) => [
-        (from + to) / 2,
-        median,
-        "Ages " + from + "–" + to + " · " + fmt(n) + " people · " + val(median),
-    ]);
-    let h = spark(
-        [make("All available waves", r, "var(--accent)")],
-        "Dots mark weighted medians in age bands. The line fits individual readings. These are different people at different ages.",
-        { points: observed, xlabel: "Age at examination", ylabel: m.availability.name + " · " + unit },
-    );
-    if (p.external) {
-        const source = book.externals[m.metric];
-        h +=
-            `<p>${sourceLink(source.source, "Separate age reference")} · ${tex(source.note)}</p>` +
-            table(
-                ["Age", "People", "Median"],
-                p.external.map(([a, b, n, v]) => [a + "–" + b, fmt(n), val(v)]),
-                [1, 2],
-            );
+function evidenceFor(m, sex) {
+    const method = book.methods.find(v => v.first === m.metric && !v.context);
+    if (!method) return "";
+    const q = method.sex[people.indexOf(sex)];
+    if (!q?.paired) return "";
+    const [lo, mid, hi] = q.quantiles || [];
+    return explain("How closely did two methods agree?",
+        `<p>${tex(method.label)}. We found ${fmt(q.paired)} people with both readings in development. Subtracting the first reading from the second gave a median difference of ${val(mid)} ${tex(m.unit)}. The middle 95% ran from ${val(lo)} to ${val(hi)}. ${docLink("methods","All paired comparisons")}</p>`);
+}
+// de Boor evaluation for the cubic screening spline. The clock uses a
+// different set of curves, fitted together and evaluated in compute.js.
+function peerScore(curve, x) {
+    const [lo, hi] = curve.support, v = Math.max(lo, Math.min(hi, x));
+    const a = curve.rfm_offset;
+    const u = (v - lo) / (hi - lo) * (a ? (a - hi) / (a - v) : 1);
+    const t = curve.knots, c = curve.coefficients;
+    let span = 3;
+    while (span + 1 < c.length && t[span + 1] <= u) span++;
+    const d = c.slice(span-3, span+1);
+    for (let r = 1; r <= 3; r++) {
+        for (let j = 3; j >= r; j--) {
+            const k = j + span - 3;
+            const f = (u - t[k])/(t[k+4-r] - t[k]);
+            d[j] = (1-f) * d[j-1] + f * d[j];
+        }
     }
-    if (p.early && p.survivors) {
-        h += explain(
-            "What if we require 15 years of survival?",
-            spark(
-                [
-                    make("Earlier surveys", p.early, "#315e79"),
-                    make("Known 15-year survivors", p.survivors, "#b45423", true),
-                ],
-                "Only the earlier surveys permit this comparison. Restricting the sample can itself change its composition. A difference cannot tell us what caused it.",
-                { xlabel: "Age at examination", ylabel: unit },
-            ) +
-                `<p class="sub">${fmt(p.early.n)} records before and ${fmt(p.survivors.n)} after restriction. The full follow-up remains in the mortality test.</p>`,
-        );
-    } else h += '<p class="share">No pair of usable 15-year comparison curves in these data.</p>';
-    h += explain(
-        "Observed quartiles and fitted values",
-        table(
-            ["Age", "People", "25th percentile", "Median", "75th percentile"],
-            r.bands.map(([a, b, n, q1, median, q3]) => [
-                a + "–" + b,
-                fmt(n),
-                val(q1),
-                val(median),
-                val(q3),
-            ]),
-            [1, 2, 3, 4],
-        ) +
-            table(
-                ["Age", "All waves", "Earlier waves", "15-year survivors"],
-                r.values.map((v, j) => [
-                    r.start + j,
-                    val(v),
-                    ...[p.early, p.survivors].map((sub) => val(sub?.values[r.start + j - sub?.start])),
-                ]),
-                [1, 2, 3],
-            ),
-    );
-    return h;
+    return d[3];
+}
+function peerPoints(t, median) {
+    const [lo, hi] = t.curve.support;
+    const a = t.curve.rfm_offset;
+    const mark = k => lo+(hi-lo)*(a ? k*(a-lo)/(a-hi+k*(hi-lo)) : k);
+    const points = new Set([lo, hi, ...t.plateaus, ...t.curve.knots.map(mark)]);
+    if (t.bend != null) points.add(t.bend);
+    for (let j=1; j<120; j++) points.add(lo+(hi-lo)*j/120);
+    const ref = peerScore(t.curve,median);
+    return [...points].sort((a,b)=>a-b).map(x=>[x,peerScore(t.curve,x)-ref]);
+}
+function shapeTable(t) {
+    if (!t.curve) return "";
+    const v = peerScore(t.curve,t.median);
+    const points = t.bend == null ? [] : [[t.bend, peerScore(t.curve,t.bend)-v, "Fitted turn"]];
+    const units = t.unit ? " (" + t.unit + ")" : "";
+    const description = (t.bend == null ? "No turn." : "The dot marks a fitted turn near " + val(t.bend) + ".") +
+        " Higher scores predict earlier death. Zero is the score at the median reading. The curve alone cannot identify a health target.";
+    const chart = spark([{arr:peerPoints(t,t.median)}],description,
+        {legend:false, points, xlabel:"Reading" + (units.length <= 38 ? units : ""), ylabel:"Single measurement · development fit"});
+    const compared = t.folds.map(f=>({color:"#9baaad",arr:peerPoints(f,t.median)}));
+    const folds = spark([...compared,{color:"var(--accent)",arr:peerPoints(t,t.median)}],
+        "Grey lines show the fits that made the predictions. The colored line uses all development participants. Each line is centered at the same reading.",
+        {legend:false, xlabel:"Reading", ylabel:"How stable was the shape?"});
+    const evidence = t.arms.length ? '<p>To check each side separately we compared people on the same side of the bend, up to the nearest prespecified cut. A dash means there was no usable comparison. An uncertain tail does not establish a plateau.</p>' +
+        table(["Within", "People", "Pairs", "Adverse", "C and adjusted limits", "Support"],
+            t.arms.map((r,j) => r ? [(j ? "≥ " : "≤ ") + val(r.cut), fmt(r.n),fmt(r.pairs),
+                r.adverse==="high"?"Higher":"Lower", ci(r), r.supported ? "Clear" : "Uncertain"]
+                : [j?"High end":"Low end","—","—","—","—","Unresolved"]),[1,2,4]) : "";
+    const shared = t.shared_test === 31 ? '<p>At fixed sex this tape estimate is a change of scale for waist divided by height. We show the same curve in percent body fat. It counts as one test.</p>' : '';
+    return shared + chart + explain("Predictions, refits and uncertainty",
+        '<p>We used a smooth curve that could change direction once. Each group was scored by a fit learned on the other participants, including the choice of how much to smooth. Only pairs within that test group count toward C.</p>' +
+        folds + table(["Group", "Pairs", "C", "Higher risk", "Smoothing"],
+            t.folds.map(f => [f.fold+1,fmt(f.pairs),dec(f.c),shapeName(f),val(f.penalty)]),[0,1,2,4]) +
+        '<p>We refitted the curve on all ' + fmt(t.training_pairs) + ' development pairs. A small smoothing penalty allows sharper changes. The full fit used ' + val(t.curve.penalty) + '.</p>' +
+        '<p>The 95% interval for C treats the predictions as fixed. The P value tests the score gap between peers and allows for choosing the curve. The adjusted P also accounts for all the measurements tested in this sex. ' +
+        docLink("criteria","Method and simulations") + '</p>' + evidence);
 }
 function later(m, sex) {
-    const d = m[sex],
-        p = d.profile,
-        ph = d.phase,
-        t = d.mortality;
-    let h = `<h2>${sideName(sex)} · ${outgoing(d.exit)}</h2>`;
-    h += rowT(
-        8,
-        d.exit !== 8,
-        (p
-            ? `${fmt(p.n)} observations, ${fmt(p.linked)} with linked follow-up in development.<p class="sub">${p.waves.map(period).join(" · ")}</p>${studySources(p)}`
-            : "") + (d.exit === 8 ? tex(d.reason) : ""),
-    );
-    if (d.exit === 8) return h;
-    h += agePlot(m, sex);
-    const dir = ph.sign === 1 ? "rise" : "fall";
-    const peak = ph.r9
-        ? `<p>${ph.sign === 1 ? "Low" : "High"} of ${val(ph.level)} ${tex(ph.unit)} ${ph.fit_age == null ? "in the external age band" : "at age " + ph.fit_age}. The reference bracket is ${ph.bracket.join("–")}. The subsequent ${dir} gives a measurement window of ages ${duration(ph)}.</p>`
-        : `<p>${tex(d.reason)}.</p>`;
-    h += rowT(
-        9,
-        ph.r9,
-        peak + `<p class="sub">Curve review · ${tex(d.whyCurve)}</p>`,
-    );
-    if (!ph.r9) return h;
-    h += rowT(
-        10,
-        ph.r10,
-        `<p>${ph.favorable === "unclear" ? "No clear preferred direction" : ph.favorable === "higher" ? "Higher judged favorable" : "Lower judged favorable"}. ${!ph.r10 ? tex(d.reason) + ". " : ""}${tex(d.direction.reason)}</p>${sourceLink(d.direction.reference, "Direction evidence")}`,
-    );
-    if (!ph.r10) return h;
-    h += rowT(
-        11,
-        t.pass,
-        `<p>${t.sign === 1 ? "Higher" : "Lower"} values predicted the earlier death in <b>${pct(t.c)}</b> of weighted pairs, including half credit for ties. The rule required more than half and an adjusted P value of 0.05 or less.</p>` +
-            table(
-                ["C", "95% interval", "P", "Adjusted P"],
-                [[dec(t.c), dec(t.lo) + " to " + dec(t.hi), prob(t.p), prob(t.q)]],
-                [1, 2, 3],
-            ) +
-            table(
-                ["People", "Deaths", "Pairs", "Median follow-up", "Ties"],
-                [
-                    [
-                        fmt(t.n),
-                        fmt(t.deaths),
-                        fmt(t.pairs),
-                        dec(t.median_followup, 1) + " years",
-                        pct(t.ties),
-                    ],
-                ],
-                [1, 2, 3, 4],
-            ) +
-            `<p class="sub">Ages ${t.age.join("–")} · ${t.waves.map(period).join(" · ")} · ${fmt(t.contributors)} people contributed comparable pairs. Without survey weights, C was ${dec(t.unweighted)}.</p>`,
-    );
+    const d = m[sex], a = linkedData(m,sex), t = d.mortality;
+    let h = `<h2>${sideName(sex)}</h2>`;
+    if (!a.available) return h + rowT(8, false, "We could not link any measurements to individual follow-up in this group.");
+    h += rowT(8,true,
+        `<p>${fmt(a.total)} linked readings. ${fmt(a.development)} in development, ${fmt(a.audit)} in the internal test and ${fmt(a.later)} in later waves.</p>`+
+        (a.individual_only ? `<p>${fmt(a.individual_only)} readings were usable only in the individual test.</p>` : "") +
+        explain("Observations by sample",table(["Sample","People"],Object.entries(a.waves).map(([key,n]) => [period(key),fmt(n)]),[1]))+
+        studySources({waves:Object.keys(a.waves)}) + evidenceFor(m,sex));
+    const ranking = t.p == null ? `<p>${tex(t.reason)}. We cannot infer a reliable ordering.</p>` :
+        `<p>The curve assigns higher scores to ${shapeName(t,t.unit).replace(/^./,c=>c.toLowerCase())}. Models trained on other participants ranked ${pct(t.c)} of the weighted pairs correctly, counting ties as half. ${tex(t.reason)}.</p>`;
+    h += rowT(9, t.predicts, ranking +
+        table(["People","Deaths","Test pairs","C and 95% CI","P for score gap","Adjusted P"],
+        [[fmt(t.n),fmt(t.deaths),fmt(t.pairs),ci(t),prob(t.p),t.p==null?"—":prob(t.q)]],[0,1,2,3,4,5]) +
+        (t.age ? `<p class="sub">Examination ages ${t.age.join("–")} · Median follow-up ${dec(t.median_followup,1)} years · ${fmt(t.contributors)} people in comparisons · ${pct(t.ties)} ties · Unweighted C ${dec(t.unweighted)}.</p>` : "") + shapeTable(t),
+        t.p == null ? "Insufficient evidence" : undefined);
+    if (t.predicts) {
+    const medical = d.evidence;
+    h += rowT(10,t.pass,
+        `<p>We checked for ${medical.expected.map(k=>expectation[k]).join(" or ")}. ${tex(medical.reason)}</p>`+
+        `<p>${tex(t.medical_reason)}</p>`+
+        medical.sources.map((url,n)=>sourceLink(url, "Source "+(n+1))).join(" · "));
+    }
     const test = book.models[sex].tests[m.metric];
-    if (test) {
+    if (test?.gain) {
         h += explain(
-            "Would a curved score change the result?",
-            `<p>After selection we tested a curve against the original ordering on ${fmt(test.n)} held-out people (${fmt(test.pairs)} comparable pairs). The screen above used the development sample.</p>` +
+            "How did the curve do in the internal test sample?",
+            `<p>We compared this single-turn fit with a curve that can change direction more than once on the same ${fmt(test.n)} people (${fmt(test.pairs)} pairs). Neither curve used their outcomes for fitting.</p>` +
                 table(
-                    ["Directional C", "Curved C", "Paired change", "Adjusted P for change"],
+                    ["Single turn · C", "Flexible · C", "Paired change", "Adjusted P for change"],
                     [
                         [
                             ci(test.directional),
@@ -1288,7 +1258,7 @@ function later(m, sex) {
     }
     if (t.pass) {
         const reason =
-            d.exit === "joint"
+            d.exit === "joint" || d.exit === "separate"
                 ? tex(d.reason) + (d.replace ? " " + metricLink(d.replace, "Retained version") : "")
                 : d.exit === "selection"
                   ? "Available to the larger model. The selected measurement budget left it out."
@@ -1307,7 +1277,7 @@ function later(m, sex) {
                 : "Each other candidate had at least some overlap.";
             h += explain(
                 "Where the joint model got this reading · " + s,
-                `<p>We used ${fmt(training.n)} actual readings in training. In ${fmt(training.pairs)} comparable pairs both people had a reading. The joint fit uses the full adult study range. The individual test above uses the age window shown on the curve.</p>` +
+                `<p>We used ${fmt(training.n)} actual readings in training. In ${fmt(training.pairs)} comparable pairs both people had a reading. Both analyses used all follow-up. The joint model also requires compatible underlying inputs.</p>` +
                     table(["Training sample", "Readings"], supplied.map(([code,n]) => [period(code),fmt(n)]),[1]) +
                     `<p>We could observe both measurements in the same people for ${overlap.length} tests. ${unobserved} ${pathLink("gaps/" + sex, "Check the estimates")}</p>` +
                     table(["Other test", "People with both"], overlap.map(([key,n]) => [pathLink("test/" + key + "/" + sex, tex(measures[key].name)),fmt(n)]), [1]),
@@ -1318,11 +1288,17 @@ function later(m, sex) {
 }
 function showMetric(k, which) {
     const m = measures[k];
+    if (book.retired[k]) {
+        const prev=book.retired[k];
+        return step("Related protocol",prev.name,tex(prev.policy || "We reconciled this name with the following measurement.")) +
+            "<p>" + entryLink(prev.raw,"Original entry") + " · " + prev.metrics.map(j=>metricLink(j)).join(" · ") + "</p>" +
+            (prev.metrics.length===1 ? initial(measures[prev.metrics[0]]) + '<p>'+metricLink(prev.metrics[0],"Follow this measurement through all steps")+'</p>' : "");
+    }
     if (!m) return book.grouped.lookup[k] ? sourceMember(book.grouped.rows[book.grouped.lookup[k]]) : missingPage();
     let h = initial(m);
     if (m.men) {
         const group = people.includes(which) ? [which] : people;
-        if (m.men.profile || m.women.profile) {
+        if (m.availability.by_sex.some(q=>q.available)) {
             h += choose(
                 [
                     ["test/" + k, "Both results", !which],
@@ -1335,7 +1311,7 @@ function showMetric(k, which) {
             h += rowT(
                 8,
                 false,
-                "Neither sex had a usable pair of age and survival sources in this study. Other datasets may exist.",
+                "We found no usable records connecting this measurement to individual follow-up for either sex. Other datasets may exist.",
             );
     }
     return (
@@ -1356,8 +1332,8 @@ function showDocs() {
     return (
         step(
             stepLabel(6),
-            "What counted as recognition?",
-            "We included clinical recommendations, performance guidance and popular protocols. This choice reflects the project’s priorities. The sources differ in authority. Zero means no retained measurement cited that source as its recorded match.",
+            "Which sources recommended a use?",
+            "We selected guidelines, professional practice guides and published advice with some knowledge of the candidates. Each retained measurement cites one supported use in adults. A zero means no decision relied on that source.",
         ) +
         table(
             ["Source", "Area", "Matches"],
@@ -1389,12 +1365,12 @@ function showSurveys() {
         step(
             stepLabel(8),
             "Where did follow-up come from?",
-            "The study that tells us how fast younger adults can rise from a chair needn’t be the one that follows older adults after the test. The survival comparison always uses measurements and follow-up from the same people.",
+            "A study can supply one test, a set of overlapping measurements or a complete panel. We only compare people within the same sample, age and sex.",
         ) +
-        `<p>We split ${new Set(people.flatMap(s => Object.keys(book.participation[s].sources.development))).size} samples into training and internal test groups, reserving about 30% within each for testing. Two later US waves (2015–18) provide a separate test. The 2021–23 US examinations supply age profiles for hormones and cuff readings only.</p>
-        <p>${docLink("cohorts", "What changed when we included more studies")}</p>` +
+        `<p>We reserved about 30% of participants for internal testing. Two NHANES waves from 2015–18 provide a separate test. Follow-up in two hospital series ends at death or discharge. ${docLink("sensitivity", "Does including patients change the result?")}</p>
+        <p>${docLink("cohorts", "Enrollment and sources")} · ${docLink("data-search","Other studies checked")}</p>` +
         "<h2>Where did the training comparisons come from?</h2>" +
-        "<p>The previous search included NHANES III and 1999–2014. We added NHANES I and II, two Costa Rican cohorts and two Japanese cohorts. The six additions supplied about half the weight in the training pairs. Each person can appear in several pairs.</p>" +
+        "<p>Pair weight describes the influence of each population on the score. A person may contribute to several comparisons. The US survey row combines NHANES III with eight cycles from 1999 to 2014.</p>" +
         table(
             ["Training data", "Men", "Pair weight", "Women", "Pair weight"],
             Object.entries(book.trainingMix).map(([label, group]) => [
@@ -1416,7 +1392,7 @@ function showSurveys() {
             ]),
             [2, 3, 4],
         ) +
-        `<p class="share">People aged 20–79 before test-specific exclusions. ${docLink("surveys","How we decided which ages to study")}</p>` +
+        `<p class="share">People aged 20–79 before test-specific exclusions. ${docLink("surveys","Which studies qualified")}</p>` +
         "<h2>Which records contributed to the joint model?</h2>" +
         "<p>Participants needed follow-up and at least one eligible reading. Estimates can fill other measurements. Pairs are formed within the same sample, sex and exam age. Weight represents each sample’s share of the total weight of pairs in its group.</p>" +
         people.map(s=>explain(sideName(s)+" · training and test samples",
@@ -1430,6 +1406,6 @@ function showSurveys() {
                 Object.entries(book.files).map(([f, url]) => [tex(f), sourceLink(url)]),
             ),
         ) +
-        pages(["r8", "Check measurement coverage"], ["r9", "Compare age profiles"])
+        pages(["r8", "Check measurement coverage"], ["r9", "Compare mortality rankings"])
     );
 }

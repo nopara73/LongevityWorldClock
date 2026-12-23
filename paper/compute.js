@@ -50,6 +50,18 @@ function evaluateTerm(t, readings, limits) {
     }
     case "conicity": v = (x / 100) / (0.109 * Math.sqrt(100 * y / z3)); break;
     case "wwi": v = x / Math.sqrt(y); break;
+    case "gnri": {
+      const reference = z3 - 100 - (z3 - 150) / t.divisor;
+      if (!(reference > 0)) return {error:"undefined",field:"height"};
+      v = 14.89 * x + 41.7 * Math.min(1, y / reference);
+      break;
+    }
+    case "bmi": v = x / (y / 100) ** 2; break;
+    case "sum": v = x + y; break;
+    case "ratio10": v = 10 * x / y; break;
+    case "ratio100": v = 100 * x / y; break;
+    case "difference": v = x - y; break;
+    case "corrected_ca": v = x + 0.8 * (4 - y); break;
     case "ratio": v = x / y; break;
     case "acr": v = 100 * x / y; break;
     case "arm": v = x - Math.PI * y / 10; break;
@@ -58,6 +70,9 @@ function evaluateTerm(t, readings, limits) {
     case "lap": v = (x > t.offset ? x - t.offset : 1) * (0.01129 * y); break;
     default: throw new Error("Unrecognized calculation");
   }
+  // A measured ESR can be zero. Evaluate the left tail at its limit.
+  if (t.metric === 135 && t.log && v === 0)
+    return {value: 0, z: -Infinity, effect: atZ(t, -Infinity), outside: true, limit: true};
   if (!Number.isFinite(v) || (t.log && v <= 0)) return {error: "undefined"};
   const z = onScale(t, v);
   if (!Number.isFinite(z)) return {error: "undefined"};
@@ -79,15 +94,31 @@ function inconsistentVolumes(values) {
   const {fev1, fvc} = values;
   return Number.isFinite(fev1) && Number.isFinite(fvc) && fev1 > fvc && fvc > 0;
 }
+function conflicts(values) {
+  const out = {};
+  const {sbp, dbp, total_protein, albumin, wbc, lymphocytes, grip, other_grip} = values;
+  if (inconsistentVolumes(values)) {
+    out.fev1 = "FEV₁ cannot exceed FVC";
+    out.fvc = "Check both volumes and their units";
+  }
+  if (dbp > 0 && sbp > 0 && dbp >= sbp)
+    out.dbp = out.sbp = "Systolic pressure must exceed diastolic";
+  if (albumin > 0 && total_protein > 0 && albumin >= total_protein)
+    out.albumin = out.total_protein = "Total protein must exceed albumin";
+  if (lymphocytes > wbc && wbc > 0)
+    out.lymphocytes = out.wbc = "Lymphocytes cannot exceed total white cells";
+  if (other_grip > grip && grip > 0)
+    out.other_grip = out.grip = "Enter the stronger hand first";
+  return out;
+}
 function evaluate(model, readings) {
   if (Object.keys(readings).some(k => !Object.hasOwn(model.fields, k)))
     throw new Error("Unrecognized field");
-  const volumes = inconsistentVolumes(readings);
+  const invalid = conflicts(readings);
   const terms = model.terms.map(t =>
-    volumes && t.fields.includes("fev1") && t.fields.includes("fvc")
-      ? {error:"volumes"} : evaluateTerm(t, readings, model.limits));
+    t.fields.some(k => invalid[k]) ? {error:"inconsistent"} : evaluateTerm(t, readings, model.limits));
   const extrapolated = terms.flatMap((r,i) => r.outside ?
     [{metric:model.terms[i].metric,value:r.value,support:model.terms[i].support}] : []);
-  const score = volumes || terms.some(r => r.error) ? null : terms.reduce((a,r) => a + r.effect, 0);
+  const score = Object.keys(invalid).length || terms.some(r => r.error) ? null : terms.reduce((a,r) => a + r.effect, 0);
   return {terms, score, extrapolated, years:score === null ? null : referenceYears(model.scale, score)};
 }

@@ -117,7 +117,7 @@ def extent(model, t, raw):
     return bills
 
 
-def apply(sex, models, split, universe, raw, values, signs):
+def apply(sex, models, split, universe, raw, values, rules):
     main = models["primary"]
     selector = partition(universe).eq(split) & universe.sex.eq(sex) & universe.dead.notna()
     valid = values[main.shape.keys].notna().any(axis=1)
@@ -175,7 +175,7 @@ def apply(sex, models, split, universe, raw, values, signs):
         c: summarize(frame, universe, subset, mask=frame.wave.eq(c).to_numpy())
         for c in frame.wave.unique()
     }
-    result["one_test"] = metrics(main, frame, universe, t, signs)
+    result["one_test"] = metrics(main, frame, universe, t, rules)
     routes = read_json(RESULTS / f"path-primary-{name(sex)}.json")
     budget_rows = []
     for step in routes["development_path"]:
@@ -226,10 +226,10 @@ def audit(sex):
     raw = readings(universe, x)
     models = {family: Model.frozen(sex, family) for family in FAMILIES}
     tests = read_json(RESULTS / "screening.json")["tests"]
-    signs = {r["metric"]: r["sign"] for r in tests if r["sex"] == sex}
+    rules = {r["metric"]: r for r in tests if r["sex"] == sex}
     result = {}
     for split in ("audit", "later"):
-        out = apply(sex, models, split, universe, raw, x, signs)
+        out = apply(sex, models, split, universe, raw, x, rules)
         print(
             sex,
             split,

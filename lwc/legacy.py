@@ -14,7 +14,7 @@ def nhefs():
         n: (int(a) - 1, int(a) - 1 + int(width))
         for a, n, width in re.findall(r"@(\d+)\s+(\w+)\s+\$CHAR(\d+)\.", text.split(";")[1])
     }
-    keys = "SEQNUM CVITALST DTLKAMO DTLKAYR NEXAMMO NEXAMYR NEXAMAGE SEXSUBJ SWSP2 SWDP4 RVSTRTA2 REVPSU2 DTDTHMO DTDTHYR".split()
+    keys = "SEQNUM CVITALST DTLKAMO DTLKAYR NEXAMMO NEXAMYR NEXAMAGE SEXSUBJ SWSP1 RVSTRTA1 REVPSU1 SWSP2 SWDP4 RVSTRTA2 REVPSU2 DTDTHMO DTDTHYR".split()
     d = pd.read_fwf(RAW / "n92vitl.txt", colspecs=[spec[k] for k in keys], names=keys).set_index(
         "SEQNUM"
     )
@@ -78,13 +78,19 @@ def historical():
         "N1BM0144 N1BM0104 N1BM0217 N1BM0220 N1BM0224 N1BM0227 "
         "N1BM0231 N1BM0234 N1BM0260 N1BM0265 N1BM0266 N1BM0273",
     )
-    ecg = fixed("nh1ecg", "HSAGEIR HSSEX ECPRATE ECPPR ECPAXIS1 ECPQRS ECPQT")
+    ecg = fixed("nh1ecg", "HSAGEIR HSSEX ECPRATE ECPPR ECPAXIS1 ECPAXIS2 ECPP2 ECPQRS ECPQT")
 
     def align(d, age, sex):
         z = d.reindex(early.index)
         ok = (z[age] - early.age).abs().le(1) & z[sex].eq(early.sex)
         return z.where(ok, axis=0)
 
+    # The eye examination was conducted only at the first 35 stands.
+    # Keep right-eye applanation tonometry, averaging the actual trials.
+    trials = ["N1OP0268", "N1OP0272", "N1OP0276"]
+    eye = align(fixed("DU4161", "N1OP0144 N1OP0104 " + " ".join(trials)), "N1OP0144", "N1OP0104")
+    press = eye[trials]
+    early["v154"] = press.where(press.ge(1) & press.le(71)).mean(axis=1).where(early.SWSP1.gt(0))
     lab = align(lab, "N1LB0144", "N1LB0104")
     med = align(med, "N1ME0144", "N1ME0104")
     body = align(body, "N1BM0144", "N1BM0104")
@@ -92,7 +98,8 @@ def historical():
     early["v10"] = ((med.N1ME0362 / 10 - 32) * 5 / 9).where(
         med.N1ME0362.between(860, 1100) & early.SWSP2.gt(0)
     )
-    early["v133"] = lab.N1LB0242.where(lab.N1LB0246.eq(0) & lab.N1LB0242.lt(8000)) / 200
+    # Stored as hundredths of mEq/L (divalent Mg). Convert to mg/dL.
+    early["v133"] = lab.N1LB0242.where(lab.N1LB0246.eq(0) & lab.N1LB0242.lt(8000)) * 24.305 / 2000
     early["v135"] = lab.N1LB0280.where(lab.N1LB0280.between(1, 72))
     # Tape 4800 uses 4 for a missing urine pH. Only 5 to 9 were readings.
     early["v140"] = lab.N1LB0503.where(lab.N1LB0503.between(5, 9))

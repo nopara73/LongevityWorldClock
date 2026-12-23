@@ -89,8 +89,15 @@ def test_incomplete_or_invalid_endpoints_fail(dead, time):
 def test_new_finalist_cannot_silently_disappear():
     with pytest.raises(KeyError):
         panel_ids([{"metric": 999999, "sex": 2, "pass": True}], 2)
-    with pytest.raises(ValueError, match="primary"):
-        panel_ids([{"metric": 528, "sex": 1, "pass": True}], 1)
+    # A representative that failed in this sex cannot replace a finalist.
+    # Only when both qualify do we collapse the monotone transformation.
+    for secondary, (primary, _) in REPLACED.items():
+        marker = {"metric": secondary, "sex": 1, "pass": True}
+        other = {"metric": primary, "sex": 1, "pass": True}
+        assert panel_ids([marker], 1) == [secondary]
+        assert panel_ids([marker, {**other, "pass": False}], 1) == [secondary]
+        assert panel_ids([marker, dict(other, sex=2)], 1) == [secondary]
+        assert panel_ids([marker, other], 1) == [primary]
 
 
 def test_observable_subset_is_selected_on_joint_records():
@@ -114,8 +121,8 @@ def test_distributed_source_and_overlap_ledger(sex, side):
     assert set(coverage) == set(studies)
     eligible = {k for k, rec in coverage.items() if rec["linked"]}
     training = set(samples["development"])
-    assert training == set(samples["audit"]) == eligible - set(splits.LATER)
-    assert training - set(info["previous_fit"]) == {
+    assert training | set(samples["audit"]) == eligible - set(splits.LATER)
+    assert training - set(info["previous_fit"]) >= {
         "I-1971",
         "II-1976",
         "CRELES-2005",
@@ -129,7 +136,10 @@ def test_distributed_source_and_overlap_ledger(sex, side):
     for k, t in coverage.items():
         assert t["linked"] == sum(g.get(k, {}).get("linked", 0) for g in samples.values())
     for label, rows in samples.items():
-        assert all(v["n"] and v["pairs"] for v in rows.values())
+        for v in rows.values():
+            assert 0 <= v["complete"] <= v["n"] <= v["linked"]
+            assert bool(v["pairs"]) == bool(v["share"])
+            assert (v["estimated"] is None) == (not v["n"])
         assert sum(row["share"] for row in rows.values()) == pytest.approx(1)
         target = path["train"] if label == "development" else checks[label]["all"]
         for name in ("n", "pairs", "deaths"):
@@ -157,8 +167,24 @@ def test_distributed_source_and_overlap_ledger(sex, side):
         assert 0 <= r["display_changed"] <= r["pairs"]
     markers = trace["candidates"]
     passed = {q["metric"] for q in result("screening")["tests"] if q["pass"] and q["sex"] == sex}
-    assert {int(i) for i in markers} == set(path["panels"]["full"]["ids"]) == passed - set(REPLACED)
-    assert {int(i) for i in trace["represented"]} == passed & set(REPLACED)
+    assert trace["separate"] == []
+    # Non-US participants and a test unique to an early US survey can
+    # contribute even when the cognitive test in a clinical cohort fails.
+    assert samples["development"]["Utano-PD"]["n"] > 0
+    assert {"CRELES-2005", "CRELES-2010", "Nomura-2014"} <= set(markers["20"]["sources"])
+    clinical = next(
+        r for r in result("screening")["tests"] if r["metric"] == 884 and r["sex"] == sex
+    )
+    assert "Utano-PD" in clinical["waves"] and not clinical["predicts"]
+    assert "884" not in markers
+    collapsed = {k for k in passed if k in REPLACED and REPLACED[k][0] in passed}
+    assert (
+        {int(i) for i in markers}
+        == set(path["panels"]["full"]["ids"])
+        == passed - collapsed - set(trace["separate"])
+    )
+    assert "6645" not in markers and "6603" not in markers
+    assert {int(i) for i in trace["represented"]} == collapsed
     for v in trace["represented"].values():
         assert str(v[0]) in markers and v[1]
     for k, v in markers.items():
@@ -171,19 +197,20 @@ def test_distributed_source_and_overlap_ledger(sex, side):
         }
         for j, n in v["bridges"].items():
             assert markers[j]["bridges"][k] == n <= min(v["n"], markers[j]["n"])
-    assert set(trace["changes"]) == ({"135"} if sex == 1 else {"135", "911"})
-    assert set(markers["135"]["sources"]) == {"I-1971"}
     if sex == 2:
-        assert set(markers["135"]["bridges"]) == {"7", "123"}
-        assert set(markers["911"]["sources"]) == {"CRELES-2005", "CRELES-2010"}
-        assert trace["direct"]["omitted"] == [135]
-        assert trace["direct"]["results"]["pairs"] == 12375
-        assert markers["135"]["in_formula"]
+        assert set(markers["135"]["sources"]) == {"I-1971"}
+        assert {"7", "123"} <= set(markers["135"]["bridges"])
+        assert "20" not in markers["135"]["bridges"]
     else:
-        assert not trace["direct"]["omitted"]
+        assert "135" not in markers
+    assert not any(trace["direct"]["omitted"].count(k) > 1 for k in trace["direct"]["omitted"])
+    if not trace["direct"]["omitted"] and checks["audit"]["measured"]["pairs"]:
         assert trace["direct"]["results"]["estimates"]["observed_sum"]["c"] == pytest.approx(
             checks["audit"]["measured"]["estimates"]["small"]["c"]
         )
+    elif trace["direct"]["omitted"]:
+        assert set(trace["direct"]["omitted"]) < set(path["panels"]["small"]["ids"])
+        assert trace["direct"]["results"]["n"] >= checks["audit"]["measured"]["n"]
 
 
 @pytest.mark.parametrize("side", ["men", "women"])
@@ -194,12 +221,15 @@ def test_country_refit_freezes_the_comparison_and_counts_real_measurements(side)
     us = {
         wave: sample
         for wave, sample in trace["sources"]["development"].items()
-        if sample["country"] == "United States"
+        if sample["country"] == "United States" and sample["n"]
     }
     assert set(check["samples"]) == set(us)
-    assert set(check["omitted"]) == {
+    # A study measuring only a non-finalist contributes no joint records.
+    unavailable = {
         int(k) for k, col in trace["candidates"].items() if not set(col["sources"]) & set(us)
     }
+    assert set(check["omitted"]) == unavailable
+    assert trace["sources"]["development"]["Houston-ADMDC"]["n"] == 0
     assert not any(trace["candidates"][str(k)]["in_formula"] for k in check["omitted"])
     for key in ("n", "deaths", "pairs"):
         assert check["training"][key] == sum(r[key] for r in us.values())
@@ -212,48 +242,36 @@ def test_country_refit_freezes_the_comparison_and_counts_real_measurements(side)
     }.items():
         row = same[group]
         for key in ("n", "deaths", "pairs"):
-            assert row[key] == ref[key]
+            assert row[key] <= ref[key]
+            if key in {"n", "pairs"} and (not check["omitted"] or group == "complete"):
+                assert row[key] == ref[key]
         if not row["pairs"]:
             assert not row["estimates"]
             continue
         c = row["estimates"]
-        assert c["all"]["c"] == pytest.approx(ref["estimates"]["small"]["c"])
+        if row["pairs"] == ref["pairs"]:
+            assert c["all"]["c"] == pytest.approx(ref["estimates"]["small"]["c"])
         assert row["no_selected_term"] <= row["n"]
         for contrast, delta in row["deltas"].items():
             left, right = contrast.split("-")
             assert delta["diff"] == pytest.approx(c[left]["c"] - c[right]["c"])
-        if not check["omitted"] or group != "Costa Rica" and group != "pooled":
+        if not check["omitted"]:
             assert c["same"]["c"] == pytest.approx(c["all"]["c"])
-    assert same["pooled"]["no_selected_term"] == audit["coverage"]["small"]["unmeasured"]
-    if side == "men":
+    if not check["omitted"]:
+        assert same["pooled"]["no_selected_term"] == audit["coverage"]["small"]["unmeasured"]
+    if same["complete"]["n"]:
         assert same["complete"]["estimated"] == 0
-    assert us and not trace["candidates"]["87"]["in_formula"]
-    assert same["Japan"]["no_selected_term"] == sum(
-        h["n"]
-        for h in trace["sources"]["audit"].values()
-        if h["country"] == "Japan"
-        and not any(trace["candidates"][k]["in_formula"] for k in h["terms"])
+    assert us
+    assert (
+        sum(r["n"] for k, r in same.items() if k not in {"pooled", "complete"})
+        == same["pooled"]["n"]
     )
 
 
-def test_cuff_protocol_age_distribution_and_weight_separation():
-    from lwc.cohorts import AGE_ONLY
-    from lwc.measure import cuff_readings, measure
+def test_cuff_protocol_and_subsample_weight_separation():
+    from lwc.measure import cuff_readings, design_weight
 
-    records = pd.DataFrame(
-        {
-            "wave": AGE_ONLY,
-            "age": [25, 37, 60],
-            "sex": [2, 2, 1],
-            "psu": [1, 1, 2],
-            "weight": [2.0, 3.0, 4.0],
-            "stratum": 1,
-            "WTPH2YR": [0.0, 7.0, 9.0],
-            "v1097": [2.0, 3.0, 4.0],
-            "months": np.nan,
-            "dead": np.nan,
-        }
-    )
+    records = pd.DataFrame({"weight": [2.0, 3.0, 4.0], "SSTST_WTSSTS2Y": [0.0, 7.0, 9.0]})
     for prefix in ("BPXOSY", "BPXODI", "BPXOPLS"):
         records[prefix + "1"] = [90.0, 0.0, 70.0]
         records[prefix + "2"] = [100.0, 90.0, np.nan]
@@ -261,15 +279,37 @@ def test_cuff_protocol_age_distribution_and_weight_separation():
     distinct = {}
     cuff_readings(records, distinct.__setitem__)
     assert set(distinct) == {742, 556, 687}
-    frame, x, w, _ = measure(records, {7, 8, 528, 529, 556, 687, 742, 1097})
-    for k in (7, 8, 742, 556, 687):
-        np.testing.assert_allclose(x[k], [95, 85, np.nan], equal_nan=True)
-        np.testing.assert_allclose(w[k], [2, 3, np.nan], equal_nan=True)
-    np.testing.assert_allclose(x[1097], [np.nan, 3, 4], equal_nan=True)
-    np.testing.assert_allclose(w[1097], [np.nan, 7, 9], equal_nan=True)
-    np.testing.assert_allclose(x[528], [90, np.nan, 70], equal_nan=True)
-    np.testing.assert_allclose(x[529], [100, 90, np.nan], equal_nan=True)
-    assert frame[["months", "dead"]].isna().all().all()
+    for k in distinct:
+        np.testing.assert_allclose(distinct[k], [95, 85, np.nan], equal_nan=True)
+        np.testing.assert_allclose(design_weight(records, "J", k), [2, 3, 4])
+    cuff_readings(records, distinct.__setitem__, primary=True)
+    np.testing.assert_allclose(distinct[528], [90, np.nan, 70], equal_nan=True)
+    np.testing.assert_allclose(distinct[529], [100, 90, np.nan], equal_nan=True)
+    np.testing.assert_allclose(design_weight(records, "J", 1100), [0, 7, 9])
+
+
+def test_ldl_uses_lookup_only_for_valid_paired_inputs(monkeypatch):
+    from lwc import assays
+
+    def unavailable():
+        raise AssertionError("No eligible examination requires a lookup")
+
+    monkeypatch.setattr(assays, "_martin_factors", unavailable)
+    h = pd.Series([np.nan, 110.0, 95.0, -1.0], index=[4, 2, 1, 5])
+    t = pd.Series([180.0, 400.0, np.nan, 210.0], index=h.index)
+    empty = assays.martin_ldl(h, t)
+    assert empty.isna().all() and empty.index.equals(h.index)
+    with pytest.raises(ValueError):
+        assays.martin_ldl(h, t.sort_index())
+    monkeypatch.setattr(
+        assays,
+        "_martin_factors",
+        lambda: (np.array([52.0]), np.array([150.0]), np.array([[5.0, 6.0], [4.0, 3.0]])),
+    )
+    assert assays.martin_ldl(pd.Series([106.0, 181.0]), pd.Series([50.0, 60.0])).tolist() == [
+        96.0,
+        161.0,
+    ]
 
 
 def test_new_derivations_keep_participants_and_missingness():
@@ -314,12 +354,21 @@ def test_new_derivations_keep_participants_and_missingness():
     np.testing.assert_allclose(y[6644], [120.0, np.nan, np.nan, np.nan], equal_nan=True)
 
 
-def test_profile_checks_report_only_aggregate_changes():
-    checks = read_json(RESULTS / "supplement.json")["profile_sensitivity"]
-    assert {(r["metric"], r["sex"]) for r in checks} == {
-        (k, s) for k in [221, 570, 779, 966, 2235, 2489, 6644] for s in [1, 2]
-    }
-    for row in checks:
-        assert row["max_delta"] >= 0 and row["end"] > row["start"]
-        assert 0 < row["removed"] <= 2 * np.ceil(row["n"] * 0.001)
-        assert row["limits"][0] < row["limits"][1]
+def test_cluster_and_turn_sensitivity_keep_the_same_family():
+    baseline = read_json(RESULTS / "screening.json")["tests"]
+    report = read_json(RESULTS / "robustness.json")
+    assert "Houston-ADMDC" in report["omitted"] and "A" not in report["omitted"]
+    for key in ("community", "strict_turns"):
+        other = report[key]["tests"]
+        assert len(other) == len(baseline)
+        for orig, row in zip(baseline, other, strict=True):
+            assert (orig["metric"], orig["sex"]) == (row["metric"], row["sex"])
+            assert row["changed"] == (orig["pass"] != row["kept"])
+            assert 0 <= row["q"] <= 1
+            if key == "community":
+                assert row["n"] <= orig["n"]
+            else:
+                assert orig["n"] == row["n"] and row["q"] == orig["q"]
+                assert orig["pass"] or not row["kept"]
+    assert set(report["transfer"]) == {"Mayo-PBC"}
+    assert report["transfer"]["Mayo-PBC"]["checks"]

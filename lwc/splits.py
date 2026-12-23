@@ -1,5 +1,6 @@
 """Participant-level partitions are deterministic and never use outcomes."""
 
+from functools import lru_cache
 from hashlib import sha256
 
 import numpy as np
@@ -13,6 +14,7 @@ LATER = ("I", "J")
 N_FOLDS = 5
 
 
+@lru_cache(maxsize=262144)
 def key(uid, salt="boundary1"):
     return int.from_bytes(sha256(f"lwc:{salt}:{uid}".encode("ascii")).digest()[:8], "big")
 
@@ -40,6 +42,22 @@ def mortality_records(frame):
     return linked
 
 
+def joint_source(frame, x, w):
+    """Require the raw quantities behind a composite in a joint fit.
+
+    Some public files report a BMI but withhold height and/or weight. These
+    genuine observations can inform the single-test screen. They cannot be
+    audited against a public equation that asks separately for both readings.
+    """
+    if "reported_bmi_only" in frame and 27 in x:
+        rows = frame.reported_bmi_only.eq(True)
+        x = x.copy()
+        w = w.copy()
+        x.loc[rows, 27] = np.nan
+        w.loc[rows, 27] = np.nan
+    return frame, x, w
+
+
 def sample(part="development", sex=None, joint=False):
     frame, x, w = load()
     if part not in ("development", "audit", "later", "coverage"):
@@ -49,4 +67,5 @@ def sample(part="development", sex=None, joint=False):
         keep &= frame.sex.eq(sex)
     if joint:
         keep &= mortality_records(frame)
+        frame, x, w = joint_source(frame, x, w)
     return frame[keep].copy(), x[keep].copy(), w[keep].copy()

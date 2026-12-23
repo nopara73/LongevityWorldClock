@@ -3,7 +3,7 @@
 {"doc":3,"area":"Nutrition","source":"NASEM sodium and potassium","url":"https://www.nationalacademies.org/read/25353/chapter/1"}
 {"doc":4,"area":"Nutrition","source":"EFSA dietary reference values","url":"https://www.efsa.europa.eu/sites/default/files/2017_09_DRVs_summary_report.pdf"}
 {"doc":5,"area":"Nutrition","source":"Nordic Nutrition Recommendations","url":"https://pub.norden.org/nord2023-003/"}
-{"doc":6,"area":"Nutrition","source":"AHA cardiovascular dietary guidance","url":"https://doi.org/10.1161/CIR.0000000000001031"}
+{"doc":6,"area":"Nutrition","source":"AHA — 2026 Dietary Guidance to Improve Cardiovascular Health","url":"https://professional.heart.org/en/science-news/2026-dietary-guidance-to-improve-cardiovascular-health"}
 {"doc":7,"area":"Nutrition","source":"WHO ferritin","url":"https://www.who.int/publications/i/item/9789240000124"}
 {"doc":8,"area":"Nutrition","source":"ESPEN nutrition and hydration in older adults","url":"https://www.espen.org/files/ESPEN-Guidelines/ESPEN_practical_guideline_Clinical_nutrition_and_hydration_in_geriatrics.pdf"}
 {"doc":9,"area":"Nutrition","source":"ISSN protein and exercise","url":"https://doi.org/10.1186/s12970-017-0177-8"}
@@ -23,7 +23,7 @@
 {"doc":23,"area":"Adult preventive care","source":"USPSTF osteoporosis screening","url":"https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/osteoporosis-screening"}
 {"doc":24,"area":"Adult preventive care","source":"Abu Dhabi Department of Health — Healthy Longevity Medicine Clinic Standard (2024), Appendix 1","url":"https://www.doh.gov.ae/-/media/Feature/Resources/Standards/11102024--Healthy-Longevity-Medicine-Clinic-Standardfor-Publication.ashx#page=20"}
 {"doc":25,"area":"Cardiovascular health","source":"AHA Life’s Essential 8","url":"https://doi.org/10.1161/CIR.0000000000001078"}
-{"doc":26,"area":"Cardiovascular health","source":"ACC/AHA primary prevention","url":"https://doi.org/10.1161/CIR.0000000000000678"}
+{"doc":26,"area":"Cardiovascular health","source":"ACC/AHA — 2026 Guideline on the Primary Prevention of Cardiovascular Disease","url":"https://professional.heart.org/en/science-news/2026-guideline-on-the-primary-prevention-of-cardiovascular-disease"}
 {"doc":27,"area":"Cardiovascular health","source":"AHA/ACC blood pressure","url":"https://doi.org/10.1161/CIR.0000000000001356"}
 {"doc":28,"area":"Cardiovascular health","source":"ACC/AHA dyslipidemia","url":"https://doi.org/10.1161/CIR.0000000000001423"}
 {"doc":29,"area":"Cardiovascular health","source":"ESC cardiovascular prevention","url":"https://www.escardio.org/guidelines/clinical-practice-guidelines/all-esc-practice-guidelines/cvd-prevention"}
@@ -83,3 +83,15 @@
 {"doc":83,"area":"Cognition, mental health, and substance use","source":"Consensus-harmonized cognitive assessment in vascular cognitive impairment","url":"https://jamanetwork.com/journals/jamanetworkopen/fullarticle/2842572"}
 {"doc":84,"area":"Cancer prevention","source":"USPSTF colorectal cancer screening","url":"https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/colorectal-cancer-screening"}
 {"doc":85,"area":"Lung function and sleep","source":"GOLD global strategy for COPD (2027)","url":"https://goldcopd.org/2027-gold-report-and-pocket-guide/"}
+{"doc":86,"area":"Prevention","source":"RACGP — Guidelines for preventive activities in general practice (Red Book) (10th edition, August 2025)","url":"https://www.racgp.org.au/getattachment/9755764e-25f8-4799-bbca-29ddaf8c6d65/Guidelines-for-preventive-activities-in-general-practice.aspx"}
+{"doc":87,"area":"Prevention","source":"England — NHS Health Check best practice guidance (October 2019)","url":"https://www.healthcheck.nhs.uk/seecmsfile/?id=2515"}
+{"doc":88,"area":"Prevention","source":"Japan — MHLW, 標準的な健診・保健指導プログラム (令和６年度版) · 2024","url":"https://kennet.mhlw.go.jp/information/information/policy/metabolic.html"}
+{"doc":89,"area":"Prevention","source":"France — Mon bilan prévention, livret pour les professionnels de santé (2026 update)","url":"https://sante.gouv.fr/prevention-en-sante/preserver-sa-sante/mon-bilan-prevention-les-rendez-vous-sante-aux-ages-cles-de-la-vie/espace-professionnels/article/mon-bilan-prevention-pour-les-professionnels-de-sante"}
+{"doc":90,"area":"Prevention","source":"WHO — Package of essential noncommunicable disease interventions for primary health care (PEN), 2020","url":"https://www.who.int/publications/i/item/9789240009226"}
+{"doc":91,"area":"Exercise and fitness","source":"China — General Administration of Sport, 全民健身指南 (2017)","url":"https://www.sport.gov.cn/n315/n20067006/c20324479/content.html"}
+{"doc":92,"area":"Exercise and fitness","source":"IOC — Consensus statement on periodic health evaluation of elite athletes (2009)","url":"https://www.olympics.com/ioc/news/the-ioc-consensus-statement-on-periodic-health-evaluation-of-elite-athletes"}
+{"doc":93,"area":"Exercise and fitness","source":"ESC — Sports cardiology and exercise in patients with cardiovascular disease (2020)","url":"https://www.escardio.org/guidelines/clinical-practice-guidelines/all-esc-practice-guidelines/sports-cardiology-and-exercise/"}
+{"doc":94,"area":"Cancer","source":"American Cancer Society — Guidelines for the early detection of cancer (12 November 2026)","url":"https://www.cancer.org/cancer/screening/american-cancer-society-guidelines-for-the-early-detection-of-cancer.html"}
+{"doc":95,"area":"Respiratory health","source":"GINA — Global Strategy for Asthma Management and Prevention (2026)","url":"https://ginasthma.org/wp-content/uploads/2026/05/GINA-2026-Strategy-Report-WMS.pdf"}
+{"doc":96,"area":"Nutrition","source":"NICE CG32 — Nutrition support for adults (4 August 2017)","url":"https://www.nice.org.uk/guidance/cg32/chapter/Recommendations"}
+{"doc":97,"area":"Oral health","source":"UK — Delivering better oral health, chapter 2, summary guidance tables for dental teams (10 September 2025)","url":"https://www.gov.uk/government/publications/delivering-better-oral-health-an-evidence-based-toolkit-for-prevention/chapter-2-summary-guidance-tables-for-dental-teams"}

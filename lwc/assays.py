@@ -4,6 +4,10 @@ The source notes, handling of special samples and survey documentation are
 collected in docs/assays.md. No outcome, age or predicted value is an argument.
 """
 
+import bz2
+from functools import lru_cache
+from struct import pack
+
 import numpy as np
 import pandas as pd
 
@@ -60,3 +64,53 @@ def urine_clearance(d, serum):
         minutes += t.where(t.gt(0)).where(include, 0)
     rate = total / minutes.where(minutes.gt(0))
     return (rate * d.URXUCR / serum).where((serum > 0) & (d.URXUCR > 0) & (total > 0))
+
+
+@lru_cache
+def _martin_factors():
+    """Read the published 360-cell lookup as numeric data only.
+
+    The archived LDLcalc package stores the six columns and two sets of bounds in the
+    pinned XDR file. Parse just those fixed arrays, without loading R code.
+    """
+    from .source import RAW
+
+    raw = bz2.decompress((RAW / "LDLcalc-lookup.rda").read_bytes())
+
+    def vector(offset, count):
+        if raw[offset : offset + 8] != pack(">ii", 14, count):
+            raise ValueError("Unexpected Martin table shape")
+        return np.frombuffer(raw, dtype=">f8", count=count, offset=offset + 8)
+
+    def after(name):
+        if raw.count(name) != 1:
+            raise ValueError("Missing LDL factors")
+        return raw.index(name) + len(name)
+
+    def cuts(name, n):
+        grid = vector(after(name), 2 * n).reshape(n, 2)
+        if not np.array_equal(grid[1:, 0], grid[:-1, 1] + 1):
+            raise ValueError("Ambiguous Martin table limits")
+        return grid[:-1, 1]
+
+    offset = after(b"dfCell360")
+    if raw[offset : offset + 8] != pack(">ii", 787, 6):
+        raise ValueError("Expected six non-HDL strata")
+    lookup = np.column_stack([vector(offset + 8 + j * (8 + 60 * 8), 60) for j in range(6)])
+    return cuts(b"TGRanges360", 60), cuts(b"nonHDLRanges360", 6), lookup
+
+
+def martin_ldl(non_hdl, tg):
+    """Martin–Hopkins with the 360 strata used by NHANES, all in mg/dL."""
+    if not non_hdl.index.equals(tg.index):
+        raise ValueError("Lipids are from different examinations")
+    # Many cohorts do not contain both lipid measurements. There is no
+    # stratum to look up for these records, even in an otherwise valid exam.
+    eligible = tg.between(7, 400, inclusive="left") & non_hdl.ge(0)
+    if not eligible.any():
+        return pd.Series(np.nan, index=tg.index, dtype=float)
+    t, n, factors = _martin_factors()
+    divisor = factors[np.searchsorted(t, tg), np.searchsorted(n, non_hdl)]
+    estimate = non_hdl - tg / divisor
+    valid = eligible & estimate.gt(0)
+    return np.floor(estimate + 0.5 + 1e-10).where(valid)

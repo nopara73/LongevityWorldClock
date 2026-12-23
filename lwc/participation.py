@@ -8,7 +8,7 @@ from collections import Counter
 import numpy as np
 
 from .audit import Model
-from .files import EVIDENCE, RESULTS, read_json, write_json
+from .files import EVIDENCE, RESULTS, clinical_exclusions, read_json, write_json
 from .fit import Learner
 from .inputs import REPLACED, bill, panel_ids
 from .lock import verify
@@ -17,7 +17,7 @@ from .rank import Cluster, compare, pairs
 from .reference_checks import measured_subset
 from .screen import adjust, test_one
 from .shapes import Training
-from .splits import N_FOLDS, folds, mortality_records, partition
+from .splits import N_FOLDS, folds, joint_source, mortality_records, partition
 from .train import name, pick, setting
 
 
@@ -27,9 +27,20 @@ def verify_entry(f, x, train, keys, tests, sex):
         raise ValueError("Participation keys disagree")
     winners = {r["metric"] for r in tests if r["sex"] == sex and r["pass"]}
     expected = panel_ids(tests, sex)
-    if list(keys) != expected or winners - set(keys) != winners.intersection(REPLACED):
+    isolated = {r["metric"] for r in tests if r["sex"] == sex and r.get("separate")}
+    if list(keys) != expected or winners - set(keys) != (
+        {k for k in winners if k in REPLACED and REPLACED[k][0] in winners} | isolated
+    ):
         raise ValueError("A mortality finalist is unaccounted for in the joint fit")
     base = f.sex.eq(sex) & mortality_records(f) & partition(f).eq("development")
+    if (
+        isolated
+        and (
+            x.loc[base, list(isolated)].notna().any(axis=1) & x.loc[base, keys].notna().any(axis=1)
+        ).sum()
+        >= 2
+    ):
+        raise ValueError("Isolated test now has a route to the panel")
     available = x[keys].notna().any(axis=1)
     if not f.index[base & available].equals(train.index):
         raise ValueError("Joint sample dropped or added participants")
@@ -153,11 +164,10 @@ def sensitivity(sex, f, x, w):
     p = partition(f).eq("development")
     base = read_json(RESULTS / "screening.json")["tests"]
     tests = [r for r in base if r["sex"] == sex]
-    phases = read_json(RESULTS / "phases.json")["rows"]
     d = f[p].copy()
     out = {}
     for label, k in (("zero_crp", 1125), ("fast_chair", 911), ("us_grip", 53)):
-        info = next((r for r in phases if r["sex"] == sex and r["r10"] and r["metric"] == k), None)
+        info = next((r for r in tests if r["metric"] == k), None)
         if not info:
             continue
         z, weights = x.loc[d.index, [k]].copy(), w.loc[d.index, [k]].copy()
@@ -170,9 +180,12 @@ def sensitivity(sex, f, x, w):
         elif label == "fast_chair":
             z.loc[z[k] < 3, k] = np.nan
         else:
-            z.loc[d.wave.str.startswith("CRELES-"), k] = np.nan
+            z.loc[~d.wave.isin(["G", "H"]), k] = np.nan
         row = test_one(d, z, weights, info)
         adjust([row if r["metric"] == k else r.copy() for r in tests])
+        from .medical import expectations, interpretation
+
+        row["pass"], row["medical_reason"] = interpretation(row, expectations()[k])
         out[label] = row
     return out
 
@@ -210,25 +223,61 @@ def directly_checkable(fitted, f, x):
     return dict(ids=actual, fields=bill(actual), omitted=omit, results=estimates)
 
 
-def refit_us(model, f, x, groups):
+def linked_predictors(values, required):
+    """Only use the training component containing the fixed score.
+
+    The full study can link populations via a measurement missing entirely
+    in a restricted-training experiment. After dropping studies, rebuild
+    the graph from the remaining people. An isolated auxiliary may not be
+    used for reconstruction. Never change the target terms to enable a refit.
+    """
+    from scipy.sparse.csgraph import connected_components
+
+    if not set(required) <= set(values.columns) or not required:
+        raise ValueError("Unidentified target for restricted refit")
+    seen = values.notna().to_numpy(dtype=np.int64)
+    overlap = seen.T @ seen
+    edges = overlap >= 2
+    # At a shared visit each quantity must vary to identify an association.
+    for j, k in zip(*np.where(np.triu(edges, 1)), strict=True):
+        both = (seen[:, j] & seen[:, k]).astype(bool)
+        pair = values.iloc[both, [j, k]].to_numpy()
+        if (np.ptp(pair, axis=0) == 0).any():
+            edges[j, k] = edges[k, j] = False
+    _, labels = connected_components(edges, directed=False)
+    blocks = dict(zip(values.columns, labels, strict=True))
+    supported = {k for k in values.columns if values[k].nunique() >= 2}
+    if not set(required) <= supported:
+        return [], sorted(set(required) - supported)
+    targets = {blocks[k] for k in required}
+    if len(targets) != 1:
+        return [], sorted(required)
+    return [k for k in values.columns if k in supported and blocks[k] in targets], []
+
+
+def refit_restricted(model, f, x, groups, *, omit_clinical=None):
     """Post-lock training sensitivity. Keep the published panel and tuning fixed.
 
     Every learned transform, correlation, basis and coefficient is re-estimated
-    on US development records. A test not measured there cannot aid the US
+    on retained development records. A test not measured there cannot aid the
     refit. Also hide that test at prediction in the international fit to
     separate the training change from extra information at test time.
     """
     country = f.wave.map(groups)
-    us = model.train.loc[country.loc[model.train.index].eq("United States")]
-    available = x.loc[us.index, model.shape.keys].notna().any()
-    keys = available.index[available].tolist()
-    omit = available.index[~available].tolist()
+    if omit_clinical is None:
+        selected = model.train.loc[country.loc[model.train.index].eq("United States")]
+        label = "us"
+    else:
+        selected = model.train.loc[~model.train.wave.isin(omit_clinical)]
+        label = "community"
     side = name(model.sex)
     final = read_json(RESULTS / f"curvature-{side}.json")
     ids = final["ids"]
-    if not set(ids) <= set(keys):
-        return dict(unsupported=sorted(set(ids) - set(keys)))
-    train, values = pick(us, x.loc[us.index], keys, False)
+    keys, unsupported = linked_predictors(x.loc[selected.index, model.shape.keys], ids)
+    if unsupported:
+        return dict(unsupported=unsupported)
+    omit = [k for k in model.shape.keys if k not in keys]
+    train, values = pick(selected, x.loc[selected.index], keys, False)
     shape = Training.fit(train, values, keys)
     p = pairs(train)
     learner = Learner.build(shape, values, p)
@@ -246,22 +295,25 @@ def refit_us(model, f, x, groups):
             model.shape.transform(original, drop=[model.shape.keys.index(k) for k in omit])
         )["smooth"]
     if not np.array_equal(original[keys].notna(), z.notna()):
-        raise ValueError("US comparison inputs disagree")
+        raise ValueError("Refit comparison inputs disagree")
     sources = country.loc[g.index]
     actual = z[ids].notna()
-    scores = {"all": fitted, "same": restricted, "us": controls}
-    comparisons = [("all", "us"), ("same", "us"), ("all", "same")]
+    scores = {"all": fitted, "same": restricted, label: controls}
+    comparisons = [("all", label), ("same", label), ("all", "same")]
     universe = f[mortality_records(f)]
     masks = {
         "pooled": np.ones(len(g), dtype=bool),
         "complete": actual.all(axis=1).to_numpy(),
         **{c: sources.eq(c).to_numpy() for c in sorted(sources.unique())},
     }
+    if omit_clinical is not None:
+        masks["community"] = ~g.wave.isin(omit_clinical).to_numpy()
+        masks["clinical"] = ~masks["community"]
     output = dict(
         unsupported=[],
         omitted=omit,
         training=p.stats(train),
-        samples=sorted(us.wave.unique()),
+        samples=sorted(selected.wave.unique()),
         tests={},
     )
     for label, mask in masks.items():
@@ -286,10 +338,20 @@ def trace(sex, frame, values, w, tests, country, previous):
         sources={}, balanced={}, candidates={}, changes={}, protocols=sensitivity(sex, f, x, w)
     )
     out["direct"] = directly_checkable(fitted, f, x)
-    out["refit_us"] = refit_us(fitted, f, x, country)
+    out["refit_us"] = refit_restricted(fitted, f, x, country)
+    excluded = {
+        wave
+        for r in read_json(EVIDENCE / "cohort_notes.json")["sources"]
+        if r["clinical"]
+        for wave in r["waves"]
+    }
+    out["refit_community"] = refit_restricted(fitted, f, x, country, omit_clinical=excluded)
     winners = [r for r in tests if r["sex"] == sex and r["pass"]]
+    out["separate"] = [r["metric"] for r in winners if r.get("separate")]
     out["represented"] = {
-        r["metric"]: REPLACED[r["metric"]] for r in winners if r["metric"] in REPLACED
+        r["metric"]: REPLACED[r["metric"]]
+        for r in winners
+        if r["metric"] in REPLACED and REPLACED[r["metric"]][0] in keys
     }
     for split in ("development", "audit", "later"):
         rows, p, g, v = survey_rows(f, x, part, keys, ids, split, country)
@@ -342,10 +404,12 @@ def trace(sex, frame, values, w, tests, country, previous):
 
 def run():
     verify()
-    f, x, w = load()
+    f, x, w = joint_source(*load())
     notes = read_json(EVIDENCE / "cohort_notes.json")
     groups = {wave: row["country"] for row in notes["sources"] for wave in row["waves"]}
-    if set(groups) != set(f.wave) or len(groups) != sum(len(r["waves"]) for r in notes["sources"]):
+    if set(groups) - clinical_exclusions() != set(f.wave) or len(groups) != sum(
+        len(r["waves"]) for r in notes["sources"]
+    ):
         raise ValueError("Describe each supplied research population once")
     previous = set(notes["previous_fit"])
     tests = read_json(RESULTS / "screening.json")["tests"]

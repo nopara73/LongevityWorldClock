@@ -1,15 +1,19 @@
 {
   "albumin": 4.2,
+  "arm": 28,
   "crp": 1.2,
   "esr": 12,
-  "fev1": 2.8,
+  "ggt": 21,
   "glucose": 94,
+  "hb": 13.3,
+  "hdl": 63,
   "height": 163,
+  "lymphocytes": 2.1,
   "mass": 62,
   "pef": 410,
+  "pulse": 68,
   "rdw": 13,
   "sbp": 118,
-  "urine_albumin": 9,
-  "urine_creatinine": 120,
+  "urate": 4.6,
   "waist": 78
 }

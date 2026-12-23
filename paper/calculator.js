@@ -12,6 +12,8 @@ const label = { men: "Men", women: "Women" };
 const fieldNames = {
     sbp: "Systolic blood pressure, mean",
     thigh: "Mid-thigh circumference",
+    dbp: "Diastolic blood pressure, mean",
+    pulse: "Resting pulse at the wrist",
     fev1: "FEV₁, first second",
     fvc: "Forced vital capacity (FVC)",
     fef: "Mid-expiratory flow (FEF₂₅–₇₅)",
@@ -22,12 +24,26 @@ const fieldNames = {
     esr: "Erythrocyte sedimentation rate (ESR)",
 };
 // Convert the number as entered once, when preparing values for the scoring kernel.
-// Plasma glucose uses the NHANES GLU_J factor documented in the measurement guide.
+// Glucose uses the NHANES GLU_J factor documented in the measurement guide.
 const units = {
     height: { in: 2.54, m: 100 },
     mass: { lb: 0.45359237 },
+    grip: { lbf: 0.45359237 },
+    hb: { "g/L": 0.1 },
+    hct: { "L/L": 100 },
+    wbc: { "10⁹/L": 1, "/µL": 0.001 },
+    lymphocytes: { "10⁹/L": 1, "/µL": 0.001 },
+    rbc: { "10¹²/L": 1 },
+    total_protein: { "g/L": 0.1 },
+    creatinine: { "µmol/L": 1 / 88.4 },
+    calcium: { "mmol/L": 4 },
+    hdl: { "mmol/L": 1 / 0.02586 },
+    urate: { "µmol/L": 1 / 59.48 },
+    iron: { "µmol/L": 1 / 0.1791 },
+    magnesium: { "mmol/L": 1 / 0.4114 },
     waist: { in: 2.54 },
     arm: { in: 2.54 },
+    calf: { in: 2.54 },
     triceps: { cm: 10 },
     tg: { "mmol/L": 1 / 0.01129 },
     thigh: { in: 2.54 },
@@ -176,6 +192,7 @@ function rebuild(key, save = true) {
     document
         .querySelectorAll(".tab")
         .forEach((b) => b.setAttribute("aria-pressed", b.dataset.side === side));
+    el("scope").hidden = side !== "women";
     el("evidence").textContent = model.note;
     el("equation").href = "@@BASE@@/blob/@@VERSION@@/docs/" + side + ".md";
     el("verification").href = research + "#direct/" + side;
@@ -246,12 +263,10 @@ function refresh() {
         if (issue && Number(refs[k].dataset.multiplier ?? 1) !== 1 && Number.isFinite(value))
             errors[k] += " (" + model.fields[k][1] + ")";
     }
-    if (inconsistentVolumes(v)) {
-        errors.fev1 = "FEV₁ cannot exceed FVC";
-        errors.fvc = "Check the units of both volumes";
-    }
+    Object.assign(errors, conflicts(v));
     current.terms.forEach((r, i) => {
-        if (r.error === "undefined") errors[model.terms[i].fields[0]] = "Check the numbers and units";
+        if (r.error === "undefined") errors[r.field || model.terms[i].fields[0]] =
+            r.field === "height" ? "Check height and units. This gives a nonpositive reference weight." : "Check the numbers and units";
     });
     for (const [k, input] of Object.entries(refs)) {
         const msg = el("check-" + k);
@@ -405,6 +420,13 @@ function draw() {
             " by " +
             (t.fields.length === 2 ? model.fields[t.fields[1]][0] : "") +
             ". ",
+        sum: "Add the two readings. ",
+        difference: "Subtract mean diastolic from mean systolic pressure. ",
+        ratio10: "Multiply " + model.fields[t.fields[0]][0].toLowerCase() + " by ten and divide by the red cell count in millions per microlitre. ",
+        ratio100: "Multiply the first reading by 100 and divide by the second. ",
+        corrected_ca: "Add 0.8 times (4 minus serum albumin in g/dL) to total calcium in mg/dL. ",
+        gnri: `Reference weight = height in cm − 100 − (height − 150) ÷ ${t.divisor}. Multiply albumin in g/dL by 14.89 and add 41.7 times the ratio of weight to reference weight, capped at one. `,
+        bmi: "Divide weight in kilograms by height in metres squared. ",
         acr: "Multiply urine albumin (mg/L) by 100 and divide by urine creatinine (mg/dL). ",
         troponin: "Whole ng/L, with all readings under 6 counted as 6. ",
         absi: "Divide waist in metres by BMI to the power of ⅔ times the square root of height in metres. ",
@@ -420,7 +442,9 @@ function draw() {
         detail = el("detail");
     detail.dataset.tail = !!tail;
     let note = "The zero point is a reference. No part of this curve establishes a safe range.";
-    if (r.outside) {
+    if (r.limit) {
+        note = "At 0 mm/h we use the limit of the curve as the rate approaches zero. No training result was this low.";
+    } else if (r.outside) {
         const flat = t.outward[tail === "low" ? 0 : 1] === 0;
         note =
             (flat

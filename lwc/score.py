@@ -7,6 +7,7 @@ import argparse
 import bisect
 import json
 import math
+import sys
 import warnings
 from pathlib import Path
 
@@ -34,11 +35,31 @@ def input_limits(key):
     The tuple gives a lower bound, whether it is inclusive, and an inclusive upper bound.
     The ten-metre tape check catches unit errors. It is not a reference range.
     """
-    if key.startswith(("hear", "ac_")):
+    if key.startswith(("hear", "ac_")) or key in {"axis", "temp"}:
         return None, True, None
-    if key == "tnt":
+    if key in {"pnn50", "sri"}:
+        return 0, True, 100
+    if key == "spo2":
+        return 0, False, 100
+    if key in {
+        "esr",
+        "head_gap",
+        "tnt",
+        "animals",
+        "mmse",
+        "recall",
+        "learning",
+        "pyuria",
+        "basophils",
+        "eosinophils",
+        "waso",
+        "onset_sd",
+        "duration_sd",
+        "midpoint_sd",
+        "response_sd",
+    }:
         return 0, True, None
-    if key == "a1c":
+    if key in ("a1c", "hct"):
         return 0, False, 100
     if FIELDS[key][1] == "cm":
         return 0, False, 1000
@@ -47,6 +68,10 @@ def input_limits(key):
 
 def contribution(term, value):
     """Use the same bounded continuation as the research fit, even beyond support."""
+    if term["log"] and term["metric"] == 135 and value == 0:
+        # Zero mm in one hour can be an exact result. Use the right-hand
+        # limit of this bounded tail, without inventing a positive reading.
+        return term["heights"][0] + term["outward"][0] * term["taper"]
     if not math.isfinite(value) or (term["log"] and value <= 0):
         raise ValueError(f"Invalid value for metric {term['metric']}")
     v = math.log(value) if term["log"] else value
@@ -73,7 +98,7 @@ def evaluate(model, values):
             + ", ".join(model["fields"])
         )
     for key, x in values.items():
-        if type(x) not in (int, float) or not math.isfinite(x):
+        if type(x) not in (int, float) or not abs(x) <= sys.float_info.max:
             raise ValueError(f"Expected a finite number for {key}")
         low, inclusive, high = input_limits(key)
         if (low is not None and (x < low or (x == low and not inclusive))) or (
@@ -88,12 +113,19 @@ def evaluate(model, values):
         raise ValueError("Other hand maximum cannot exceed best grip")
     if "sbp" in values and values["sbp"] <= values.get("dbp", 0):
         raise ValueError("Inconsistent blood pressures")
+    if values.get("total_protein", math.inf) <= values.get("albumin", 0):
+        raise ValueError("Total protein must exceed albumin")
+    if values.get("lymphocytes", 0) > values.get("wbc", math.inf):
+        raise ValueError("Lymphocytes exceed total white cell count")
     effects = {}
     extrapolated = []
     for term in model["terms"]:
         k = term["metric"]
-        value = compute(k, values, model["sex"])
-        effects[k] = contribution(term, value)
+        try:
+            value = compute(k, values, model["sex"])
+            effects[k] = contribution(term, value)
+        except ArithmeticError as error:
+            raise ValueError(f"Undefined measurement for metric {k}") from error
         lo, hi = term["support"]
         if not lo <= value <= hi:
             extrapolated.append({"metric": k, "value": value, "support": [lo, hi]})

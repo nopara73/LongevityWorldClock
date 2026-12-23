@@ -6,12 +6,25 @@ from zipfile import ZipFile
 import numpy as np
 import pandas as pd
 
-from .source import RAW, indexed, xpt
+from .clinical import (
+    birmingham,
+    boston,
+    goiania,
+    health_abc,
+    houston,
+    kitano,
+    olmsted,
+    shinshu,
+    utano,
+)
+from .inpatient import admitted
+from .music import music
+from .source import RAW, indexed
 
 PRE, RC = "CRELES-2005", "CRELES-2010"
 NOMURA = "Nomura-2014"
 HIDAKA = "Hidaka-1993"
-AGE_ONLY = "US-2021"
+FLANDERS = "Flanders-HD"
 CR_ARCHIVES = {PRE: "11002822", RC: "11002816", "survival": "11002819"}
 
 
@@ -61,7 +74,6 @@ def creles_followup(link, core, sex, age):
     # covered by death ascertainment. An earlier loss is censored when lost.
     last = m.modeath.fillna(np.minimum(m.mocensor, m.moexit))
     d["months"] = last.astype(float) - m.moentry
-    d["can15"] = (m.moexit - m.moentry) >= 180
     if not (d.months.ge(0) & d.months.notna()).all():
         raise ValueError("Missing or negative registry follow-up")
     return d
@@ -245,22 +257,49 @@ def hidaka():
     return d
 
 
-def us_reference():
-    """Age profiles only. Examination and phlebotomy have different survey weights."""
-    d = xpt("DEMO_L")[["RIDAGEYR", "RIAGENDR", "SDMVSTRA", "SDMVPSU", "WTMEC2YR"]].copy()
-    d.columns = ["age", "sex", "stratum", "psu", "weight"]
-    for table in (xpt("TST_L")[["LBXDHE", "WTPH2YR"]], xpt("BPXO_L")):
-        if not table.index.isin(d.index).all():
-            raise ValueError("Unmatched US reference examination")
-        d = d.join(table, validate="1:1")
-    d = d.rename(columns={"LBXDHE": "v1097"})
-    d["wave"] = AGE_ONLY
-    d["dead"] = d["months"] = np.nan
-    return d.loc[d.weight.gt(0)].copy()
+def flanders():
+    """Flemish haemodialysis cohort, open supplement to doi:10.1371/journal.pone.0268115."""
+    x = pd.read_excel(RAW / "Flanders.xlsx", engine="calamine").set_index("Number")
+    if (
+        not x.index.is_unique
+        or not x.Sex.isin([0, 1]).all()
+        or not x.Mortality.isin([0, 1]).all()
+        or not x.Survival_Days.gt(0).all()
+    ):
+        raise ValueError("Invalid Flanders cohort linkage")
+    d = pd.DataFrame(index=x.index)
+    d["wave"] = FLANDERS
+    d["sex"] = x.Sex.map({1: 1, 0: 2})
+    d["age"] = np.floor(x.Age)
+    d["months"] = x.Survival_Days * (12 / 365.25)
+    d["dead"] = x.Mortality.astype(int)
+    d["weight"] = d["stratum"] = 1
+    d["psu"] = x.index
+    d["cm"] = x.Length.replace(999000, np.nan)
+    d["kg"] = x.Weight.replace(999000, np.nan)
+    bmi = d.kg / (d.cm / 100) ** 2
+    if not np.allclose(bmi.dropna(), x.BMI[bmi.notna()], atol=0.05):
+        raise ValueError("Flanders height and weight disagree with BMI")
+    # A zero was assigned to participants unable to complete the walk.
+    # The chair-test file also substitutes a penalty for failure.
+    d["v6472"] = x.MWT6_m.where(x.MWT6_m.between(1, 9999))
+    d["v53"] = x.HGF_kg.where(x.HGF_kg.between(1, 250))
+    return d
 
 
 def independent_exams():
     yield from creles()
     yield nomura()
     yield hidaka()
-    yield us_reference()
+    yield flanders()
+    yield birmingham()
+    yield kitano()
+    yield boston()
+    yield from olmsted()
+    yield from health_abc()
+    yield houston()
+    yield utano()
+    yield from admitted()
+    yield shinshu()
+    yield goiania()
+    yield music()

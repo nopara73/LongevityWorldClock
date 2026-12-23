@@ -7,16 +7,8 @@ intermediate observations. No individual records or scores are written.
 import argparse
 from pathlib import Path
 
-import numpy as np
-import pandas as pd
-
-from .audit import Model
 from .files import RESULTS, read_json, sha256, write_json
 from .lock import verify
-from .rank import compare
-from .shapes import Training
-from .splits import partition, sample
-from .train import pick, serialize
 
 PRIOR = "v2026-12-21.12"
 LOCK = "a4d65cd6b5191be9bf48ff1653e4794f3719fef9b1e8c6f075d4bf3b38007d61"
@@ -24,6 +16,10 @@ LOCK = "a4d65cd6b5191be9bf48ff1653e4794f3719fef9b1e8c6f075d4bf3b38007d61"
 
 def previous(folder, side, train, values):
     """Recover the old transformations on the old candidate set with no refitting of coefficients."""
+
+    from .reproduce import difference
+    from .shapes import Training
+    from .train import pick, serialize
 
     def frozen(stem):
         p = folder / f"{stem}-{side}.json"
@@ -38,14 +34,17 @@ def previous(folder, side, train, values):
     model = frozen("formula-primary")
     ids = panels["small"]["ids"]
     beta = frozen("curvature")["beta"]
-    from .reproduce import difference
-
     if difference(model["terms"], serialize(shape, ids, beta)):
         raise ValueError("Previous features or coefficients changed")
     return shape, ids, beta
 
 
 def check(f, universe, rows, old, side, split, prior_universe):
+    import numpy as np
+    import pandas as pd
+
+    from .rank import compare
+
     joined = pd.concat(rows.values(), axis=1, join="inner")
     g = f.loc[joined.index]
     if not g.index.is_unique or not np.isfinite(joined).all().all():
@@ -84,13 +83,50 @@ LAST = "v2026-12-22.11"
 LAST_LOCK = "fd70923f71a71dbad69709946928cbef483fbe2b33a6d10f0eb3db2a8e056725"
 
 
+BEFORE = "v2026-12-22.12"
+BEFORE_LOCK = "1911be80391cf8d7198a4c2ff013e61a3482980cc40817da4bae55de6c6ef085"
+ACCESS_ONLY = "Access revision with the earlier study design"
+ACCESS_LOCK = "53522c5f197d5cd318284c4b635d38ae0343f61421235770248e11c916ae8d0f"
+CLINICAL_CONTROL = "Exclude clinical cohorts"
+SOURCE_CONTROL = "Set aside recommendations from documents 86–97"
+
+
+def identify(root, prior_lock):
+    known = {
+        LOCK: PRIOR,
+        BEHAVIOR_LOCK: BEHAVIOR,
+        LAST_LOCK: LAST,
+        BEFORE_LOCK: BEFORE,
+        ACCESS_LOCK: ACCESS_ONLY,
+    }
+    if prior_lock in known:
+        return known[prior_lock]
+    manifest = read_json(root / "results" / "lock.json")
+    frozen = read_json(RESULTS / "lock.json")
+    marker = root / "evidence" / "sensitivity.json"
+    if not marker.is_file() or read_json(marker) not in (
+        {"set_aside": list(range(86, 98))},
+        {"omit_clinical": True},
+    ):
+        raise ValueError("Need a recorded release or a controlled sensitivity run")
+    inputs = {k: v for k, v in manifest.items() if k.startswith("evidence/")}
+    expected = {k: v for k, v in frozen.items() if k.startswith("evidence/")}
+    expected["evidence/sensitivity.json"] = sha256(marker)
+    if inputs != expected:
+        raise ValueError("Source comparison changed other evidence")
+    return CLINICAL_CONTROL if read_json(marker).get("omit_clinical") else SOURCE_CONTROL
+
+
 def run(root):
+    import pandas as pd
+
+    from .audit import Model
+    from .splits import joint_source, partition, sample
+
     verify()
     old = root / "results"
     prior_lock = sha256(old / "lock.json")
-    prior = {LOCK: PRIOR, BEHAVIOR_LOCK: BEHAVIOR, LAST_LOCK: LAST}.get(prior_lock)
-    if prior is None:
-        raise ValueError(f"Provide the reproduced {PRIOR}, {BEHAVIOR} or {LAST} study directory")
+    prior = identify(root, prior_lock)
     folder = root / "data" / "intermediate"
     f, x, _ = sample("coverage", joint=True)
     ref = pd.read_parquet(folder / "people.parquet")
@@ -108,6 +144,16 @@ def run(root):
         raise ValueError("Reassigned historical participants")
     v = pd.read_parquet(folder / "values.parquet").loc[ref.index]
     v.columns = v.columns.astype(int)
+    if "reported_bmi_only" in ref:
+        _, v, _ = joint_source(ref, v, v)
+    if prior in (SOURCE_CONTROL, CLINICAL_CONTROL):
+        extra = ["entry_months", "reported_bmi_only"]
+        pd.testing.assert_frame_equal(
+            ref[extra], f.loc[ref.index, extra], check_exact=True, check_dtype=False
+        )
+        pd.testing.assert_frame_equal(
+            v, x.loc[ref.index, v.columns], check_exact=True, check_dtype=False, check_names=False
+        )
     out = dict(prior=prior, prior_lock=prior_lock, current_lock=sha256(RESULTS / "lock.json"))
     arms = partition(f)
     for sex, side in enumerate(("men", "women"), 1):

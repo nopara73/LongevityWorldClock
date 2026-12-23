@@ -18,6 +18,7 @@ RESEARCH = "Longevity-World-Clock-Study.html"
 
 
 def reader(info, section="inventory"):
+    section = re.sub(r"^(?:r0|step-1)(?=/|\?|$)", "inventory", section)
     section = re.sub(r"^r(\d+)(?=/|\?|$)", lambda m: f"step-{int(m[1]) + 1}", section)
     return f"{CALCULATOR}research/?v={info['version']}#{section}"
 

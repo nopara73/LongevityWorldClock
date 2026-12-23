@@ -2,27 +2,27 @@
   "sex": 2,
   "family": "common",
   "train": {
-    "n": 16278,
-    "deaths": 2759,
-    "pairs": 90469,
-    "earlier_deaths": 2747,
-    "contributors": 11904,
-    "followup_years": 251464.41666666666,
-    "median_followup": 14.0,
+    "n": 16453,
+    "deaths": 2821,
+    "pairs": 93971,
+    "earlier_deaths": 2809,
+    "contributors": 12084,
+    "followup_years": 254285.83333333334,
+    "median_followup": 14.083333333333334,
     "age": [
       20,
       79
     ]
   },
-  "n_candidates": 230,
+  "n_candidates": 75,
   "thresholds": {
-    "90": 7,
-    "95": 9,
-    "99": 10
+    "90": 6,
+    "95": 7,
+    "99": 7
   },
-  "chosen_budget": 9,
-  "oof": 0.6509452207375614,
-  "full_oof": 0.6549196929036141,
+  "chosen_budget": 7,
+  "oof": 0.6421913828445005,
+  "full_oof": 0.6421913828445005,
   "stability": [
     {
       "metric": 7,
@@ -40,17 +40,7 @@
       "selected": true
     },
     {
-      "metric": 87,
-      "n": 0,
-      "selected": false
-    },
-    {
       "metric": 106,
-      "n": 5,
-      "selected": true
-    },
-    {
-      "metric": 118,
       "n": 5,
       "selected": true
     },
@@ -83,85 +73,85 @@
   "curve": [
     {
       "budget": 1,
-      "c": 0.5645583823364033,
-      "measured": 16278,
+      "c": 0.5679025679218894,
+      "measured": 16453,
       "folds": [
         {
           "budget": 1,
-          "projection": 0.3348382562863096,
+          "projection": 0.37531819349825923,
           "ids": [
             958
           ],
           "fields": [
             "glucose"
           ],
-          "c": 0.6028886545331418,
-          "observed": 3242,
+          "c": 0.6009734392414949,
+          "observed": 3280,
           "estimated": 0.0
         },
         {
           "budget": 1,
-          "projection": 0.37845971863369776,
+          "projection": 0.411903780850658,
           "ids": [
             958
           ],
           "fields": [
             "glucose"
           ],
-          "c": 0.5857878940261144,
-          "observed": 3253,
+          "c": 0.584499593127358,
+          "observed": 3281,
           "estimated": 0.0
         },
         {
           "budget": 1,
-          "projection": 0.38911983292697333,
+          "projection": 0.42197189749528874,
           "ids": [
             958
           ],
           "fields": [
             "glucose"
           ],
-          "c": 0.5270176749146688,
-          "observed": 3276,
+          "c": 0.530451076117049,
+          "observed": 3319,
           "estimated": 0.0
         },
         {
           "budget": 1,
-          "projection": 0.40584963486087505,
-          "ids": [
-            87
-          ],
-          "fields": [
-            "a1c"
-          ],
-          "c": 0.5284887449249122,
-          "observed": 3258,
-          "estimated": 0.0
-        },
-        {
-          "budget": 1,
-          "projection": 0.36602934876442494,
+          "projection": 0.412712892054566,
           "ids": [
             958
           ],
           "fields": [
             "glucose"
           ],
-          "c": 0.5861473063626176,
-          "observed": 3249,
+          "c": 0.534940320392464,
+          "observed": 3292,
+          "estimated": 0.0
+        },
+        {
+          "budget": 1,
+          "projection": 0.3841240835803917,
+          "ids": [
+            958
+          ],
+          "fields": [
+            "glucose"
+          ],
+          "c": 0.594678518261029,
+          "observed": 3281,
           "estimated": 0.0
         }
       ],
-      "retained": 0.41672160024593785
+      "retained": 0.47754348093053706
     },
     {
       "budget": 2,
-      "c": 0.5735677339244648,
-      "measured": 16278,
+      "c": 0.5855717075461482,
+      "measured": 16453,
       "folds": [
         {
           "budget": 2,
-          "projection": 0.5281322173051203,
+          "projection": 0.5983802783031773,
           "ids": [
             106,
             958
@@ -170,13 +160,13 @@
             "glucose",
             "rdw"
           ],
-          "c": 0.6359810508363725,
-          "observed": 3242,
+          "c": 0.6317389087264955,
+          "observed": 3280,
           "estimated": 0.0
         },
         {
           "budget": 2,
-          "projection": 0.5753771457569491,
+          "projection": 0.6466460457031044,
           "ids": [
             106,
             958
@@ -185,28 +175,13 @@
             "glucose",
             "rdw"
           ],
-          "c": 0.5905289927465655,
-          "observed": 3253,
+          "c": 0.5900875564163351,
+          "observed": 3281,
           "estimated": 0.0
         },
         {
           "budget": 2,
-          "projection": 0.5674330380892693,
-          "ids": [
-            20,
-            958
-          ],
-          "fields": [
-            "glucose",
-            "waist"
-          ],
-          "c": 0.5445236140341688,
-          "observed": 3276,
-          "estimated": 0.0
-        },
-        {
-          "budget": 2,
-          "projection": 0.5931784820303704,
+          "projection": 0.6343383160849493,
           "ids": [
             106,
             958
@@ -215,13 +190,28 @@
             "glucose",
             "rdw"
           ],
-          "c": 0.5446061324901228,
-          "observed": 3258,
+          "c": 0.5957217869953544,
+          "observed": 3319,
           "estimated": 0.0
         },
         {
           "budget": 2,
-          "projection": 0.5295938236747761,
+          "projection": 0.6646073101620209,
+          "ids": [
+            106,
+            958
+          ],
+          "fields": [
+            "glucose",
+            "rdw"
+          ],
+          "c": 0.5465772033447479,
+          "observed": 3292,
+          "estimated": 0.0
+        },
+        {
+          "budget": 2,
+          "projection": 0.5954549634317136,
           "ids": [
             123,
             958
@@ -230,37 +220,38 @@
             "albumin",
             "glucose"
           ],
-          "c": 0.5609155352332292,
-          "observed": 3249,
+          "c": 0.5726672369452276,
+          "observed": 3281,
           "estimated": 0.0
         }
       ],
-      "retained": 0.474876579895083
+      "retained": 0.6018065640428352
     },
     {
       "budget": 3,
-      "c": 0.5951086107527765,
-      "measured": 16278,
+      "c": 0.5945728407758814,
+      "measured": 16453,
       "folds": [
         {
           "budget": 3,
-          "projection": 0.6383311085952442,
+          "projection": 0.6968578921778246,
           "ids": [
             20,
-            118
+            106,
+            958
           ],
           "fields": [
-            "urine_albumin",
-            "urine_creatinine",
+            "glucose",
+            "rdw",
             "waist"
           ],
-          "c": 0.6570834304590534,
-          "observed": 3242,
+          "c": 0.6551172321780778,
+          "observed": 3280,
           "estimated": 0.0
         },
         {
           "budget": 3,
-          "projection": 0.6758676226533556,
+          "projection": 0.767862625348908,
           "ids": [
             106,
             123,
@@ -271,29 +262,13 @@
             "glucose",
             "rdw"
           ],
-          "c": 0.5958461823037559,
-          "observed": 3253,
+          "c": 0.5862589649200759,
+          "observed": 3281,
           "estimated": 0.0
         },
         {
           "budget": 3,
-          "projection": 0.6950897187737646,
-          "ids": [
-            20,
-            118
-          ],
-          "fields": [
-            "urine_albumin",
-            "urine_creatinine",
-            "waist"
-          ],
-          "c": 0.5717831235726205,
-          "observed": 3276,
-          "estimated": 0.0
-        },
-        {
-          "budget": 3,
-          "projection": 0.6894031944074964,
+          "projection": 0.7443115712814412,
           "ids": [
             20,
             106,
@@ -304,639 +279,511 @@
             "rdw",
             "waist"
           ],
-          "c": 0.5464409621057662,
-          "observed": 3258,
+          "c": 0.572947335622753,
+          "observed": 3319,
           "estimated": 0.0
         },
         {
           "budget": 3,
-          "projection": 0.6639950942077861,
+          "projection": 0.7536270967578687,
           "ids": [
             20,
-            118
+            106,
+            958
           ],
           "fields": [
-            "urine_albumin",
-            "urine_creatinine",
+            "glucose",
+            "rdw",
             "waist"
           ],
-          "c": 0.6164340732772573,
-          "observed": 3249,
+          "c": 0.5407000468465969,
+          "observed": 3292,
+          "estimated": 0.0
+        },
+        {
+          "budget": 3,
+          "projection": 0.7208831671287868,
+          "ids": [
+            106,
+            123,
+            958
+          ],
+          "fields": [
+            "albumin",
+            "glucose",
+            "rdw"
+          ],
+          "c": 0.6287460163757764,
+          "observed": 3281,
           "estimated": 0.0
         }
       ],
-      "retained": 0.6139220196618256
+      "retained": 0.6651095086353126
     },
     {
       "budget": 4,
-      "c": 0.6152679427428787,
-      "measured": 16278,
+      "c": 0.6062859632100979,
+      "measured": 16453,
       "folds": [
         {
           "budget": 4,
-          "projection": 0.7575911110853023,
+          "projection": 0.7931236542217173,
           "ids": [
             20,
-            118,
-            123
-          ],
-          "fields": [
-            "albumin",
-            "urine_albumin",
-            "urine_creatinine",
-            "waist"
-          ],
-          "c": 0.6822584310851459,
-          "observed": 3242,
-          "estimated": 0.0
-        },
-        {
-          "budget": 4,
-          "projection": 0.7794395120511336,
-          "ids": [
             106,
-            118,
-            123
-          ],
-          "fields": [
-            "albumin",
-            "rdw",
-            "urine_albumin",
-            "urine_creatinine"
-          ],
-          "c": 0.5948592386664615,
-          "observed": 3253,
-          "estimated": 0.0
-        },
-        {
-          "budget": 4,
-          "projection": 0.8058657830710135,
-          "ids": [
-            20,
-            118,
-            123
-          ],
-          "fields": [
-            "albumin",
-            "urine_albumin",
-            "urine_creatinine",
-            "waist"
-          ],
-          "c": 0.6322405048650355,
-          "observed": 3276,
-          "estimated": 0.0
-        },
-        {
-          "budget": 4,
-          "projection": 0.7736138618779332,
-          "ids": [
-            106,
-            118,
-            958
+            958,
+            7052
           ],
           "fields": [
             "glucose",
+            "mass",
             "rdw",
-            "urine_albumin",
-            "urine_creatinine"
+            "waist"
           ],
-          "c": 0.5792025592868539,
-          "observed": 3258,
+          "c": 0.6849365231639284,
+          "observed": 3280,
           "estimated": 0.0
         },
         {
           "budget": 4,
-          "projection": 0.815006066769118,
+          "projection": 0.8162837468812715,
           "ids": [
-            20,
-            118,
-            123
+            7,
+            106,
+            123,
+            958
           ],
           "fields": [
             "albumin",
-            "urine_albumin",
-            "urine_creatinine",
+            "glucose",
+            "rdw",
+            "sbp"
+          ],
+          "c": 0.6011696896442907,
+          "observed": 3281,
+          "estimated": 0.0
+        },
+        {
+          "budget": 4,
+          "projection": 0.8422127966572291,
+          "ids": [
+            20,
+            106,
+            123,
+            958
+          ],
+          "fields": [
+            "albumin",
+            "glucose",
+            "rdw",
             "waist"
           ],
-          "c": 0.5995857025719775,
-          "observed": 3249,
+          "c": 0.5964205195729522,
+          "observed": 3319,
+          "estimated": 0.0
+        },
+        {
+          "budget": 4,
+          "projection": 0.8399020200453104,
+          "ids": [
+            20,
+            106,
+            958,
+            7052
+          ],
+          "fields": [
+            "glucose",
+            "mass",
+            "rdw",
+            "waist"
+          ],
+          "c": 0.5613190336467561,
+          "observed": 3292,
+          "estimated": 0.0
+        },
+        {
+          "budget": 4,
+          "projection": 0.8293689427342166,
+          "ids": [
+            20,
+            123,
+            958,
+            7052
+          ],
+          "fields": [
+            "albumin",
+            "glucose",
+            "mass",
+            "waist"
+          ],
+          "c": 0.599047761389729,
+          "observed": 3281,
           "estimated": 0.0
         }
       ],
-      "retained": 0.7440496465132718
+      "retained": 0.7474852630579693
     },
     {
       "budget": 5,
-      "c": 0.6228843359139593,
-      "measured": 16278,
+      "c": 0.6264359337026828,
+      "measured": 16453,
       "folds": [
         {
           "budget": 5,
-          "projection": 0.8291125708788734,
+          "projection": 0.8789282516969994,
           "ids": [
             20,
             106,
-            118,
-            123
-          ],
-          "fields": [
-            "albumin",
-            "rdw",
-            "urine_albumin",
-            "urine_creatinine",
-            "waist"
-          ],
-          "c": 0.7053967174170006,
-          "observed": 3242,
-          "estimated": 0.0
-        },
-        {
-          "budget": 5,
-          "projection": 0.8763213603244592,
-          "ids": [
-            106,
-            118,
             123,
-            958
-          ],
-          "fields": [
-            "albumin",
-            "glucose",
-            "rdw",
-            "urine_albumin",
-            "urine_creatinine"
-          ],
-          "c": 0.6088256011468366,
-          "observed": 3253,
-          "estimated": 0.0
-        },
-        {
-          "budget": 5,
-          "projection": 0.8735100924482284,
-          "ids": [
-            20,
-            118,
-            123,
+            958,
             7052
           ],
           "fields": [
             "albumin",
+            "glucose",
             "mass",
-            "urine_albumin",
-            "urine_creatinine",
+            "rdw",
             "waist"
           ],
-          "c": 0.6305361194059661,
-          "observed": 3276,
+          "c": 0.6948574612429893,
+          "observed": 3280,
           "estimated": 0.0
         },
         {
           "budget": 5,
-          "projection": 0.8619574143360692,
+          "projection": 0.9075830455045925,
           "ids": [
             20,
             106,
-            118,
-            958
-          ],
-          "fields": [
-            "glucose",
-            "rdw",
-            "urine_albumin",
-            "urine_creatinine",
-            "waist"
-          ],
-          "c": 0.5762647573690902,
-          "observed": 3258,
-          "estimated": 0.0
-        },
-        {
-          "budget": 5,
-          "projection": 0.8847424522034024,
-          "ids": [
-            20,
-            118,
             123,
+            958,
             7052
           ],
           "fields": [
             "albumin",
+            "glucose",
             "mass",
-            "urine_albumin",
-            "urine_creatinine",
+            "rdw",
             "waist"
           ],
-          "c": 0.6078118257182088,
-          "observed": 3249,
+          "c": 0.6184448854152818,
+          "observed": 3281,
+          "estimated": 0.0
+        },
+        {
+          "budget": 5,
+          "projection": 0.93178253509773,
+          "ids": [
+            20,
+            106,
+            123,
+            958,
+            7052
+          ],
+          "fields": [
+            "albumin",
+            "glucose",
+            "mass",
+            "rdw",
+            "waist"
+          ],
+          "c": 0.6223708340423322,
+          "observed": 3319,
+          "estimated": 0.0
+        },
+        {
+          "budget": 5,
+          "projection": 0.9152515305002302,
+          "ids": [
+            20,
+            106,
+            123,
+            958,
+            7052
+          ],
+          "fields": [
+            "albumin",
+            "glucose",
+            "mass",
+            "rdw",
+            "waist"
+          ],
+          "c": 0.5771389021057463,
+          "observed": 3292,
+          "estimated": 0.0
+        },
+        {
+          "budget": 5,
+          "projection": 0.9060586067911177,
+          "ids": [
+            20,
+            106,
+            123,
+            958,
+            7052
+          ],
+          "fields": [
+            "albumin",
+            "glucose",
+            "mass",
+            "rdw",
+            "waist"
+          ],
+          "c": 0.630749729228891,
+          "observed": 3281,
           "estimated": 0.0
         }
       ],
-      "retained": 0.793213139083705
+      "retained": 0.8891954714369171
     },
     {
       "budget": 6,
-      "c": 0.6375264712294854,
-      "measured": 16278,
+      "c": 0.6334799354566147,
+      "measured": 16453,
       "folds": [
         {
           "budget": 6,
-          "projection": 0.8928125106083912,
+          "projection": 0.9527696682389786,
           "ids": [
+            7,
             20,
             106,
-            118,
             123,
-            958
-          ],
-          "fields": [
-            "albumin",
-            "glucose",
-            "rdw",
-            "urine_albumin",
-            "urine_creatinine",
-            "waist"
-          ],
-          "c": 0.6919285269285094,
-          "observed": 3242,
-          "estimated": 0.0
-        },
-        {
-          "budget": 6,
-          "projection": 0.9098111568786729,
-          "ids": [
-            20,
-            106,
-            118,
-            123,
-            958
-          ],
-          "fields": [
-            "albumin",
-            "glucose",
-            "rdw",
-            "urine_albumin",
-            "urine_creatinine",
-            "waist"
-          ],
-          "c": 0.6366158058026786,
-          "observed": 3253,
-          "estimated": 0.0
-        },
-        {
-          "budget": 6,
-          "projection": 0.9246354892833648,
-          "ids": [
-            20,
-            106,
-            118,
-            123,
+            958,
             7052
           ],
           "fields": [
             "albumin",
+            "glucose",
             "mass",
             "rdw",
-            "urine_albumin",
-            "urine_creatinine",
+            "sbp",
             "waist"
           ],
-          "c": 0.6348253640870267,
-          "observed": 3276,
+          "c": 0.6783107557178726,
+          "observed": 3280,
           "estimated": 0.0
         },
         {
           "budget": 6,
-          "projection": 0.9189206213312245,
+          "projection": 0.948302070355827,
           "ids": [
             20,
+            31,
             106,
-            118,
             123,
-            958
-          ],
-          "fields": [
-            "albumin",
-            "glucose",
-            "rdw",
-            "urine_albumin",
-            "urine_creatinine",
-            "waist"
-          ],
-          "c": 0.6091192074219117,
-          "observed": 3258,
-          "estimated": 0.0
-        },
-        {
-          "budget": 6,
-          "projection": 0.9236958709899469,
-          "ids": [
-            20,
-            106,
-            118,
-            123,
+            958,
+            6638,
+            6639,
             7052
           ],
           "fields": [
             "albumin",
+            "glucose",
+            "height",
             "mass",
             "rdw",
-            "urine_albumin",
-            "urine_creatinine",
             "waist"
           ],
-          "c": 0.623993273807142,
-          "observed": 3249,
+          "c": 0.6414310920048893,
+          "observed": 3281,
+          "estimated": 0.0
+        },
+        {
+          "budget": 6,
+          "projection": 0.9653168593996866,
+          "ids": [
+            7,
+            20,
+            106,
+            123,
+            958,
+            7052
+          ],
+          "fields": [
+            "albumin",
+            "glucose",
+            "mass",
+            "rdw",
+            "sbp",
+            "waist"
+          ],
+          "c": 0.6223520599217288,
+          "observed": 3319,
+          "estimated": 0.0
+        },
+        {
+          "budget": 6,
+          "projection": 0.9574127073109371,
+          "ids": [
+            7,
+            20,
+            106,
+            123,
+            958,
+            7052
+          ],
+          "fields": [
+            "albumin",
+            "glucose",
+            "mass",
+            "rdw",
+            "sbp",
+            "waist"
+          ],
+          "c": 0.5866392680119016,
+          "observed": 3292,
+          "estimated": 0.0
+        },
+        {
+          "budget": 6,
+          "projection": 0.9490118449737674,
+          "ids": [
+            20,
+            31,
+            106,
+            123,
+            958,
+            6638,
+            6639,
+            7052
+          ],
+          "fields": [
+            "albumin",
+            "glucose",
+            "height",
+            "mass",
+            "rdw",
+            "waist"
+          ],
+          "c": 0.6479979472441135,
+          "observed": 3281,
           "estimated": 0.0
         }
       ],
-      "retained": 0.8877274970784367
+      "retained": 0.9387343507488598
     },
     {
       "budget": 7,
-      "c": 0.6411273503190387,
-      "measured": 16278,
+      "c": 0.6421913828445005,
+      "measured": 16453,
       "folds": [
         {
           "budget": 7,
-          "projection": 0.9470829159468168,
+          "projection": 0.9885205076315515,
           "ids": [
+            7,
             20,
+            31,
             106,
-            118,
             123,
             958,
+            6638,
+            6639,
             7052
           ],
           "fields": [
             "albumin",
             "glucose",
+            "height",
             "mass",
             "rdw",
-            "urine_albumin",
-            "urine_creatinine",
+            "sbp",
             "waist"
           ],
-          "c": 0.7103309257303206,
-          "observed": 3242,
+          "c": 0.699220715235868,
+          "observed": 3280,
           "estimated": 0.0
         },
         {
           "budget": 7,
-          "projection": 0.9636314122315129,
+          "projection": 0.9888380327742837,
           "ids": [
+            7,
             20,
+            31,
             106,
-            118,
             123,
             958,
+            6638,
+            6639,
             7052
           ],
           "fields": [
             "albumin",
             "glucose",
+            "height",
             "mass",
             "rdw",
-            "urine_albumin",
-            "urine_creatinine",
+            "sbp",
             "waist"
           ],
-          "c": 0.6295938175617728,
-          "observed": 3253,
+          "c": 0.638589483043949,
+          "observed": 3281,
           "estimated": 0.0
         },
         {
           "budget": 7,
-          "projection": 0.9747718643407614,
+          "projection": 0.990981153925422,
           "ids": [
+            7,
             20,
+            31,
             106,
-            118,
             123,
             958,
+            6638,
+            6639,
             7052
           ],
           "fields": [
             "albumin",
             "glucose",
+            "height",
             "mass",
             "rdw",
-            "urine_albumin",
-            "urine_creatinine",
+            "sbp",
             "waist"
           ],
-          "c": 0.637322432531561,
-          "observed": 3276,
+          "c": 0.63512223025092,
+          "observed": 3319,
           "estimated": 0.0
         },
         {
           "budget": 7,
-          "projection": 0.9631144308998972,
+          "projection": 0.9888567848066221,
           "ids": [
+            7,
             20,
+            31,
             106,
-            118,
             123,
             958,
+            6638,
+            6639,
             7052
           ],
           "fields": [
             "albumin",
             "glucose",
+            "height",
             "mass",
             "rdw",
-            "urine_albumin",
-            "urine_creatinine",
+            "sbp",
             "waist"
           ],
-          "c": 0.604928309445397,
-          "observed": 3258,
+          "c": 0.5967136068907952,
+          "observed": 3292,
           "estimated": 0.0
         },
         {
           "budget": 7,
-          "projection": 0.9660530247167072,
-          "ids": [
-            20,
-            106,
-            118,
-            123,
-            958,
-            7052
-          ],
-          "fields": [
-            "albumin",
-            "glucose",
-            "mass",
-            "rdw",
-            "urine_albumin",
-            "urine_creatinine",
-            "waist"
-          ],
-          "c": 0.6348304363147679,
-          "observed": 3249,
-          "estimated": 0.0
-        }
-      ],
-      "retained": 0.9109710177830229
-    },
-    {
-      "budget": 8,
-      "c": 0.6397074340519232,
-      "measured": 16278,
-      "folds": [
-        {
-          "budget": 8,
-          "projection": 0.9765418658334333,
-          "ids": [
-            7,
-            20,
-            106,
-            118,
-            123,
-            958,
-            7052
-          ],
-          "fields": [
-            "albumin",
-            "glucose",
-            "mass",
-            "rdw",
-            "sbp",
-            "urine_albumin",
-            "urine_creatinine",
-            "waist"
-          ],
-          "c": 0.6911967871936371,
-          "observed": 3242,
-          "estimated": 0.0
-        },
-        {
-          "budget": 8,
-          "projection": 0.9783718394231715,
-          "ids": [
-            20,
-            31,
-            106,
-            118,
-            123,
-            958,
-            6638,
-            6639,
-            7052
-          ],
-          "fields": [
-            "albumin",
-            "glucose",
-            "height",
-            "mass",
-            "rdw",
-            "urine_albumin",
-            "urine_creatinine",
-            "waist"
-          ],
-          "c": 0.6423116975485985,
-          "observed": 3253,
-          "estimated": 0.0
-        },
-        {
-          "budget": 8,
-          "projection": 0.9852026593645388,
-          "ids": [
-            20,
-            31,
-            106,
-            118,
-            123,
-            958,
-            6638,
-            6639,
-            7052
-          ],
-          "fields": [
-            "albumin",
-            "glucose",
-            "height",
-            "mass",
-            "rdw",
-            "urine_albumin",
-            "urine_creatinine",
-            "waist"
-          ],
-          "c": 0.6302259048097906,
-          "observed": 3276,
-          "estimated": 0.0
-        },
-        {
-          "budget": 8,
-          "projection": 0.9765177758569981,
-          "ids": [
-            7,
-            20,
-            106,
-            118,
-            123,
-            958,
-            7052
-          ],
-          "fields": [
-            "albumin",
-            "glucose",
-            "mass",
-            "rdw",
-            "sbp",
-            "urine_albumin",
-            "urine_creatinine",
-            "waist"
-          ],
-          "c": 0.5989372648159919,
-          "observed": 3258,
-          "estimated": 0.0
-        },
-        {
-          "budget": 8,
-          "projection": 0.9806108616813011,
-          "ids": [
-            20,
-            31,
-            106,
-            118,
-            123,
-            958,
-            6638,
-            6639,
-            7052
-          ],
-          "fields": [
-            "albumin",
-            "glucose",
-            "height",
-            "mass",
-            "rdw",
-            "urine_albumin",
-            "urine_creatinine",
-            "waist"
-          ],
-          "c": 0.6461634750315183,
-          "observed": 3249,
-          "estimated": 0.0
-        }
-      ],
-      "retained": 0.9018055189332487
-    },
-    {
-      "budget": 9,
-      "c": 0.6509452207375614,
-      "measured": 16278,
-      "folds": [
-        {
-          "budget": 9,
-          "projection": 0.9880694605373379,
+          "projection": 0.9896611880262652,
           "ids": [
             7,
             20,
             31,
             106,
-            118,
             123,
             958,
             6638,
@@ -950,300 +797,10 @@
             "mass",
             "rdw",
             "sbp",
-            "urine_albumin",
-            "urine_creatinine",
             "waist"
           ],
-          "c": 0.7076441050716438,
-          "observed": 3242,
-          "estimated": 0.0
-        },
-        {
-          "budget": 9,
-          "projection": 0.9890844553327371,
-          "ids": [
-            7,
-            20,
-            31,
-            106,
-            118,
-            123,
-            958,
-            6638,
-            6639,
-            7052
-          ],
-          "fields": [
-            "albumin",
-            "glucose",
-            "height",
-            "mass",
-            "rdw",
-            "sbp",
-            "urine_albumin",
-            "urine_creatinine",
-            "waist"
-          ],
-          "c": 0.6493733287176633,
-          "observed": 3253,
-          "estimated": 0.0
-        },
-        {
-          "budget": 9,
-          "projection": 0.9935721118381161,
-          "ids": [
-            7,
-            20,
-            31,
-            106,
-            118,
-            123,
-            958,
-            6638,
-            6639,
-            7052
-          ],
-          "fields": [
-            "albumin",
-            "glucose",
-            "height",
-            "mass",
-            "rdw",
-            "sbp",
-            "urine_albumin",
-            "urine_creatinine",
-            "waist"
-          ],
-          "c": 0.6427692921216317,
-          "observed": 3276,
-          "estimated": 0.0
-        },
-        {
-          "budget": 9,
-          "projection": 0.9858737172444382,
-          "ids": [
-            7,
-            20,
-            31,
-            106,
-            118,
-            123,
-            958,
-            6638,
-            6639,
-            7052
-          ],
-          "fields": [
-            "albumin",
-            "glucose",
-            "height",
-            "mass",
-            "rdw",
-            "sbp",
-            "urine_albumin",
-            "urine_creatinine",
-            "waist"
-          ],
-          "c": 0.6090500018248819,
-          "observed": 3258,
-          "estimated": 0.0
-        },
-        {
-          "budget": 9,
-          "projection": 0.9906432385655519,
-          "ids": [
-            7,
-            20,
-            31,
-            106,
-            118,
-            123,
-            958,
-            6638,
-            6639,
-            7052
-          ],
-          "fields": [
-            "albumin",
-            "glucose",
-            "height",
-            "mass",
-            "rdw",
-            "sbp",
-            "urine_albumin",
-            "urine_creatinine",
-            "waist"
-          ],
-          "c": 0.6568738758294952,
-          "observed": 3249,
-          "estimated": 0.0
-        }
-      ],
-      "retained": 0.9743449519453579
-    },
-    {
-      "budget": 10,
-      "c": 0.6549196929036141,
-      "measured": 16278,
-      "folds": [
-        {
-          "budget": 10,
-          "projection": 0.994731041459057,
-          "ids": [
-            7,
-            20,
-            31,
-            87,
-            106,
-            118,
-            123,
-            958,
-            6638,
-            6639,
-            7052
-          ],
-          "fields": [
-            "a1c",
-            "albumin",
-            "glucose",
-            "height",
-            "mass",
-            "rdw",
-            "sbp",
-            "urine_albumin",
-            "urine_creatinine",
-            "waist"
-          ],
-          "c": 0.7078634707839934,
-          "observed": 3242,
-          "estimated": 0.0
-        },
-        {
-          "budget": 10,
-          "projection": 0.9945101096468932,
-          "ids": [
-            7,
-            20,
-            31,
-            87,
-            106,
-            118,
-            123,
-            958,
-            6638,
-            6639,
-            7052
-          ],
-          "fields": [
-            "a1c",
-            "albumin",
-            "glucose",
-            "height",
-            "mass",
-            "rdw",
-            "sbp",
-            "urine_albumin",
-            "urine_creatinine",
-            "waist"
-          ],
-          "c": 0.6521646170281623,
-          "observed": 3253,
-          "estimated": 0.0
-        },
-        {
-          "budget": 10,
-          "projection": 0.9954792741835575,
-          "ids": [
-            7,
-            20,
-            31,
-            87,
-            106,
-            118,
-            123,
-            958,
-            6638,
-            6639,
-            7052
-          ],
-          "fields": [
-            "a1c",
-            "albumin",
-            "glucose",
-            "height",
-            "mass",
-            "rdw",
-            "sbp",
-            "urine_albumin",
-            "urine_creatinine",
-            "waist"
-          ],
-          "c": 0.657940397390711,
-          "observed": 3276,
-          "estimated": 0.0
-        },
-        {
-          "budget": 10,
-          "projection": 0.9952279454333324,
-          "ids": [
-            7,
-            20,
-            31,
-            87,
-            106,
-            118,
-            123,
-            958,
-            6638,
-            6639,
-            7052
-          ],
-          "fields": [
-            "a1c",
-            "albumin",
-            "glucose",
-            "height",
-            "mass",
-            "rdw",
-            "sbp",
-            "urine_albumin",
-            "urine_creatinine",
-            "waist"
-          ],
-          "c": 0.6105823883086374,
-          "observed": 3258,
-          "estimated": 0.0
-        },
-        {
-          "budget": 10,
-          "projection": 0.9952490971790804,
-          "ids": [
-            7,
-            20,
-            31,
-            87,
-            106,
-            118,
-            123,
-            958,
-            6638,
-            6639,
-            7052
-          ],
-          "fields": [
-            "a1c",
-            "albumin",
-            "glucose",
-            "height",
-            "mass",
-            "rdw",
-            "sbp",
-            "urine_albumin",
-            "urine_creatinine",
-            "waist"
-          ],
-          "c": 0.6574036274782639,
-          "observed": 3249,
+          "c": 0.6513188475343237,
+          "observed": 3281,
           "estimated": 0.0
         }
       ],
@@ -1253,7 +810,7 @@
   "development_path": [
     {
       "budget": 1,
-      "projection": 0.37184315745507923,
+      "projection": 0.4025544927049376,
       "ids": [
         958
       ],
@@ -1261,15 +818,15 @@
         "glucose"
       ],
       "beta": [
-        0.13142380780129637,
-        -0.01880161568406307,
-        0.0725051407345522,
-        0.44576482848890825
+        0.47590972523525144,
+        -0.012553688210743066,
+        0.10461228410758054,
+        0.5021243166531749
       ]
     },
     {
       "budget": 2,
-      "projection": 0.5579560684752588,
+      "projection": 0.6279884284405394,
       "ids": [
         106,
         958
@@ -1280,198 +837,124 @@
       ],
       "beta": [
         0.0,
-        -0.11249470587497225,
-        0.16972287115462012,
-        0.2287738600296612,
-        0.1414647677859024,
-        -0.013220123946250318,
-        0.0633686613850721,
-        0.43625772142503166
+        -0.15954328235717205,
+        0.2278876397401687,
+        0.24135995404145053,
+        0.4802034639135806,
+        -0.008107916373763688,
+        0.08624000303589949,
+        0.5020567158385139
       ]
     },
     {
       "budget": 3,
-      "projection": 0.659434960730727,
+      "projection": 0.7390839588475078,
       "ids": [
-        20,
-        118
+        106,
+        123,
+        958
       ],
       "fields": [
-        "urine_albumin",
-        "urine_creatinine",
-        "waist"
+        "albumin",
+        "glucose",
+        "rdw"
       ],
       "beta": [
         0.0,
-        -0.08235401870212895,
-        0.14728582028612328,
-        0.23001058676942934,
-        0.0,
-        -0.07177458686396924,
-        0.1407273318571972,
-        0.43203948577228823
+        -0.1561460336302809,
+        0.20932229515080683,
+        0.20116041243358454,
+        0.45460275001592304,
+        -0.0015420681816617973,
+        0.018878767386234185,
+        0.0076092891695327455,
+        0.3625177321028262,
+        -0.021164830058050213,
+        0.08490793365645652,
+        0.46700767674917393
       ]
     },
     {
       "budget": 4,
-      "projection": 0.7852384894701752,
+      "projection": 0.8141103762406731,
       "ids": [
         20,
-        118,
-        123
+        106,
+        958,
+        7052
       ],
       "fields": [
-        "albumin",
-        "urine_albumin",
-        "urine_creatinine",
+        "glucose",
+        "mass",
+        "rdw",
         "waist"
       ],
       "beta": [
+        0.13628793240588646,
+        -4.6111132447509245e-05,
+        0.05164765908931478,
+        0.2086142605860989,
         0.0,
-        -0.07747228225020876,
-        0.1375690344544835,
-        0.20062681518806827,
+        -0.14437238849764697,
+        0.18964894963985454,
+        0.21255125615500461,
+        0.48895765005681924,
+        0.0188686590078849,
+        0.04491845182039537,
+        0.44648361215222854,
         0.0,
-        -0.08366409645919537,
-        0.15260341471772895,
-        0.40288185245684094,
-        0.3951841375470359,
-        0.06530033473869142,
-        -0.02342316456742185,
+        -0.19302414454099717,
+        0.17873073182986568,
         0.0
       ]
     },
     {
       "budget": 5,
-      "projection": 0.8509127121979159,
+      "projection": 0.9100726532130538,
       "ids": [
         20,
         106,
-        118,
-        123
+        123,
+        958,
+        7052
       ],
       "fields": [
         "albumin",
+        "glucose",
+        "mass",
         "rdw",
-        "urine_albumin",
-        "urine_creatinine",
         "waist"
       ],
       "beta": [
+        0.16164096319230975,
+        -0.0018124060217454378,
+        0.05666766839600704,
+        0.1878795741590362,
         0.0,
-        -0.07209524978138986,
-        0.12169441067963577,
-        0.16823177688101754,
+        -0.1418904340348065,
+        0.17412074610599593,
+        0.17567075645626964,
+        0.45173167738300374,
+        -0.010078280615691482,
+        0.030258679352246954,
+        0.028466106613580327,
+        0.3768608944984068,
+        0.004538737226061623,
+        0.04597498704827848,
+        0.4143048493687579,
         0.0,
-        -0.09426255339616131,
-        0.13844640648195608,
-        0.13485286895126095,
-        0.0,
-        -0.07843474386943036,
-        0.1459789414515341,
-        0.3962495386776354,
-        0.36959489416204494,
-        0.0492549529224123,
-        -0.010991009017796918,
-        0.0
+        -0.18462517324233035,
+        0.18054295383155247,
+        0.00010891494062062541
       ]
     },
     {
       "budget": 6,
-      "projection": 0.9112974238071434,
-      "ids": [
-        20,
-        106,
-        118,
-        123,
-        7052
-      ],
-      "fields": [
-        "albumin",
-        "mass",
-        "rdw",
-        "urine_albumin",
-        "urine_creatinine",
-        "waist"
-      ],
-      "beta": [
-        0.0,
-        -0.046457510213912055,
-        0.0873644908966816,
-        0.14434312590172302,
-        0.0,
-        -0.09168436696372124,
-        0.1337933843831176,
-        0.13107855383809983,
-        0.0,
-        -0.07644949267491788,
-        0.14296459243064186,
-        0.3869183668185178,
-        0.3652489253413449,
-        0.04919002681759207,
-        -0.010661075192135229,
-        0.0023399562782966377,
-        0.0,
-        -0.08553174300170054,
-        0.09711491963355932,
-        0.05725659892777872
-      ]
-    },
-    {
-      "budget": 7,
-      "projection": 0.9645731277181697,
-      "ids": [
-        20,
-        106,
-        118,
-        123,
-        958,
-        7052
-      ],
-      "fields": [
-        "albumin",
-        "glucose",
-        "mass",
-        "rdw",
-        "urine_albumin",
-        "urine_creatinine",
-        "waist"
-      ],
-      "beta": [
-        0.0,
-        -0.039442740829408164,
-        0.07309411554285315,
-        0.11742296674499494,
-        0.0,
-        -0.09088230231238045,
-        0.13187274410734437,
-        0.14442420367000067,
-        0.0,
-        -0.0707708158384653,
-        0.12820044903343966,
-        0.3312753599049291,
-        0.348294899633497,
-        0.03982337278152975,
-        -0.0038016593884698004,
-        0.0,
-        0.12703198261290466,
-        0.0011730958827633883,
-        0.029488357919402533,
-        0.25044073599557637,
-        0.0,
-        -0.07968460411335845,
-        0.08999560278010765,
-        0.04290860103240607
-      ]
-    },
-    {
-      "budget": 8,
-      "projection": 0.9784152492208587,
+      "projection": 0.9552842430712869,
       "ids": [
         7,
         20,
         106,
-        118,
         123,
         958,
         7052
@@ -1482,120 +965,43 @@
         "mass",
         "rdw",
         "sbp",
-        "urine_albumin",
-        "urine_creatinine",
         "waist"
       ],
       "beta": [
-        0.1792245874954749,
-        0.03168691413179894,
-        0.022137432431604005,
-        0.11110463482259454,
+        0.353188710437394,
+        0.04996518879012169,
+        0.05914292010888186,
+        0.18218791900204362,
+        0.1455729187963896,
+        -0.006684799798201843,
+        0.059922591606923536,
+        0.17978171116549346,
         0.0,
-        -0.04083753145990953,
-        0.07456067988212589,
-        0.1163017228971715,
+        -0.14203598717697996,
+        0.17171982479156458,
+        0.1686847875683299,
+        0.45096977224530793,
+        -0.008467900094416225,
+        0.023624492691993435,
+        0.013347263799556393,
+        0.3519801963364819,
+        0.0019759321749577546,
+        0.043649615690363686,
+        0.40292515334998147,
         0.0,
-        -0.09107041082160693,
-        0.1316873483465506,
-        0.14222519658610447,
-        0.0,
-        -0.06948419217464981,
-        0.12396356569984761,
-        0.3148967872969443,
-        0.3483150890109534,
-        0.04056204024192858,
-        -0.005584787211458192,
-        0.0,
-        0.12020075811360398,
-        -3.134319383823134e-05,
-        0.029640692939959423,
-        0.24980751107346671,
-        0.0,
-        -0.08044636291771512,
-        0.08897080566505369,
-        0.039509456481895036
-      ]
-    },
-    {
-      "budget": 9,
-      "projection": 0.9898117373080748,
-      "ids": [
-        7,
-        20,
-        31,
-        106,
-        118,
-        123,
-        958,
-        6638,
-        6639,
-        7052
-      ],
-      "fields": [
-        "albumin",
-        "glucose",
-        "height",
-        "mass",
-        "rdw",
-        "sbp",
-        "urine_albumin",
-        "urine_creatinine",
-        "waist"
-      ],
-      "beta": [
-        0.17234772906991455,
-        0.029988562565089586,
-        0.022522979608498476,
-        0.10824929816113428,
-        0.03853196326021663,
-        -0.013800411095507498,
-        0.04532128779220884,
-        0.09424491750759523,
-        0.007666734139400426,
-        -0.004180356987316141,
-        0.024002694445678072,
-        0.0690459468169787,
-        0.0,
-        -0.08794357695973158,
-        0.12550919750252335,
-        0.13760449677676742,
-        0.0,
-        -0.06629062401415868,
-        0.12060919472258046,
-        0.30975877146488917,
-        0.3426098394045891,
-        0.043229289918079804,
-        -0.007956357071249321,
-        0.0,
-        0.12023270961422343,
-        0.002662567898450618,
-        0.024219462772830037,
-        0.23694874364114957,
-        0.0,
-        -0.0831860546401468,
-        0.06756890465333369,
-        0.07727238981506601,
-        0.0,
-        -0.06629081283602711,
-        0.06307545701781785,
-        0.0030274036978853837,
-        0.0,
-        -0.04950894099359023,
-        0.0467419057398118,
+        -0.18534076598267113,
+        0.17280880771453708,
         0.0
       ]
     },
     {
-      "budget": 10,
-      "projection": 0.9952299478468419,
+      "budget": 7,
+      "projection": 0.9897916856620214,
       "ids": [
         7,
         20,
         31,
-        87,
         106,
-        118,
         123,
         958,
         6638,
@@ -1603,61 +1009,50 @@
         7052
       ],
       "fields": [
-        "a1c",
         "albumin",
         "glucose",
         "height",
         "mass",
         "rdw",
         "sbp",
-        "urine_albumin",
-        "urine_creatinine",
         "waist"
       ],
       "beta": [
-        0.17369962526315114,
-        0.03075468347480331,
-        0.021345937359480694,
-        0.10745825022215057,
-        0.040492357856161426,
-        -0.01202396476541278,
-        0.04286618973557372,
-        0.09136015133011426,
-        0.009061057864582417,
-        -0.002448483291162637,
-        0.021299415422149325,
-        0.06463262578755506,
+        0.31300446828659867,
+        0.03610233654572111,
+        0.0717006365070707,
+        0.17499410623580683,
+        0.17331182948885795,
+        -0.008897152230788822,
+        0.06264216696932975,
+        0.14947978356380073,
+        0.057063720452655696,
+        0.04721563866461128,
+        -0.026119342529554966,
+        0.06868631136118789,
         0.0,
-        -0.02943801748919682,
-        0.03887202826254676,
-        0.062251360283406734,
+        -0.14219928415235122,
+        0.16618835916035957,
+        0.17062655422226317,
+        0.44014111350241625,
+        0.0031606165601216624,
+        0.013086585626427089,
+        0.01335300021482849,
+        0.33150466654580013,
+        -0.0043068506777459,
+        0.044107021352671714,
+        0.3895916343156056,
         0.0,
-        -0.08479764487188254,
-        0.12102038218492209,
-        0.13934038319631215,
+        -0.18566249392535922,
+        0.08463051468677686,
+        0.10621286982020081,
         0.0,
-        -0.06655900675333672,
-        0.11958276312576553,
-        0.3032013250896751,
-        0.34341006136910895,
-        0.04110110967018259,
-        -0.005436874880370476,
+        -0.11070614293198693,
+        0.08977915641618746,
         0.0,
-        0.12308155886593389,
-        0.00538674548421578,
-        0.018018518343938052,
-        0.18677012110100746,
         0.0,
-        -0.0826676656854747,
-        0.06782380188644095,
-        0.07895505476988716,
-        0.0,
-        -0.06538243341085251,
-        0.06244800030442119,
-        0.00040807214756455014,
-        0.0,
-        -0.04847513461931323,
-        0.04611624582436339,
+        -0.04704504279244959,
+        0.03035601913446342,
         0.0
       ]
     }
@@ -1669,7 +1064,6 @@
         20,
         31,
         106,
-        118,
         123,
         958,
         6638,
@@ -1683,77 +1077,69 @@
         "mass",
         "rdw",
         "sbp",
-        "urine_albumin",
-        "urine_creatinine",
         "waist"
       ],
       "beta": [
-        0.17234772906991455,
-        0.029988562565089586,
-        0.022522979608498476,
-        0.10824929816113428,
-        0.03853196326021663,
-        -0.013800411095507498,
-        0.04532128779220884,
-        0.09424491750759523,
-        0.007666734139400426,
-        -0.004180356987316141,
-        0.024002694445678072,
-        0.0690459468169787,
+        0.31300446828659867,
+        0.03610233654572111,
+        0.0717006365070707,
+        0.17499410623580683,
+        0.17331182948885795,
+        -0.008897152230788822,
+        0.06264216696932975,
+        0.14947978356380073,
+        0.057063720452655696,
+        0.04721563866461128,
+        -0.026119342529554966,
+        0.06868631136118789,
         0.0,
-        -0.08794357695973158,
-        0.12550919750252335,
-        0.13760449677676742,
+        -0.14219928415235122,
+        0.16618835916035957,
+        0.17062655422226317,
+        0.44014111350241625,
+        0.0031606165601216624,
+        0.013086585626427089,
+        0.01335300021482849,
+        0.33150466654580013,
+        -0.0043068506777459,
+        0.044107021352671714,
+        0.3895916343156056,
         0.0,
-        -0.06629062401415868,
-        0.12060919472258046,
-        0.30975877146488917,
-        0.3426098394045891,
-        0.043229289918079804,
-        -0.007956357071249321,
+        -0.18566249392535922,
+        0.08463051468677686,
+        0.10621286982020081,
         0.0,
-        0.12023270961422343,
-        0.002662567898450618,
-        0.024219462772830037,
-        0.23694874364114957,
+        -0.11070614293198693,
+        0.08977915641618746,
         0.0,
-        -0.0831860546401468,
-        0.06756890465333369,
-        0.07727238981506601,
         0.0,
-        -0.06629081283602711,
-        0.06307545701781785,
-        0.0030274036978853837,
-        0.0,
-        -0.04950894099359023,
-        0.0467419057398118,
+        -0.04704504279244959,
+        0.03035601913446342,
         0.0
       ],
       "linear": [
-        0.04509582357136965,
-        0.10926484927645772,
-        -0.009965815363772269,
-        0.17335480897743094,
-        0.2151263132756251,
-        -0.16775416087171513,
-        0.11292910339578155,
-        0.20011842231740767,
-        0.047011910055895396,
-        -0.03966938007104392
+        0.08812417981033212,
+        0.04481382202459844,
+        -0.023732679891201466,
+        0.19472789459877912,
+        -0.14788596237101012,
+        0.16659855174566598,
+        0.15608923578148165,
+        0.07823229731142532,
+        0.022243853742429705
       ],
       "plain": [
-        0.00207918839195535,
-        0.0017378268829473342,
-        0.001727423105242552,
-        0.0027504625611955145,
-        0.00816151808350243,
-        -0.0025307037870124175,
-        0.005259048959287012,
-        0.0011813424990397205,
-        0.0014655239850337317,
-        0.0014128172729774297
+        0.08917891944400035,
+        0.048990519826592076,
+        -0.01942005306976664,
+        0.16810590264400654,
+        -0.14734968312629218,
+        0.1028658045638748,
+        0.15482967713986645,
+        0.07932728732677935,
+        0.023362731814394213
       ],
-      "complete_train": 16278,
+      "complete_train": 16453,
       "estimated": 0.0
     },
     "full": {
@@ -1761,9 +1147,7 @@
         7,
         20,
         31,
-        87,
         106,
-        118,
         123,
         958,
         6638,
@@ -1771,90 +1155,75 @@
         7052
       ],
       "fields": [
-        "a1c",
         "albumin",
         "glucose",
         "height",
         "mass",
         "rdw",
         "sbp",
-        "urine_albumin",
-        "urine_creatinine",
         "waist"
       ],
       "beta": [
-        0.17369962526315114,
-        0.03075468347480331,
-        0.021345937359480694,
-        0.10745825022215057,
-        0.040492357856161426,
-        -0.01202396476541278,
-        0.04286618973557372,
-        0.09136015133011426,
-        0.009061057864582417,
-        -0.002448483291162637,
-        0.021299415422149325,
-        0.06463262578755506,
+        0.31300446828659867,
+        0.03610233654572111,
+        0.0717006365070707,
+        0.17499410623580683,
+        0.17331182948885795,
+        -0.008897152230788822,
+        0.06264216696932975,
+        0.14947978356380073,
+        0.057063720452655696,
+        0.04721563866461128,
+        -0.026119342529554966,
+        0.06868631136118789,
         0.0,
-        -0.02943801748919682,
-        0.03887202826254676,
-        0.062251360283406734,
+        -0.14219928415235122,
+        0.16618835916035957,
+        0.17062655422226317,
+        0.44014111350241625,
+        0.0031606165601216624,
+        0.013086585626427089,
+        0.01335300021482849,
+        0.33150466654580013,
+        -0.0043068506777459,
+        0.044107021352671714,
+        0.3895916343156056,
         0.0,
-        -0.08479764487188254,
-        0.12102038218492209,
-        0.13934038319631215,
+        -0.18566249392535922,
+        0.08463051468677686,
+        0.10621286982020081,
         0.0,
-        -0.06655900675333672,
-        0.11958276312576553,
-        0.3032013250896751,
-        0.34341006136910895,
-        0.04110110967018259,
-        -0.005436874880370476,
+        -0.11070614293198693,
+        0.08977915641618746,
         0.0,
-        0.12308155886593389,
-        0.00538674548421578,
-        0.018018518343938052,
-        0.18677012110100746,
         0.0,
-        -0.0826676656854747,
-        0.06782380188644095,
-        0.07895505476988716,
-        0.0,
-        -0.06538243341085251,
-        0.06244800030442119,
-        0.00040807214756455014,
-        0.0,
-        -0.04847513461931323,
-        0.04611624582436339,
+        -0.04704504279244959,
+        0.03035601913446342,
         0.0
       ],
       "linear": [
-        0.04377684538056959,
-        0.10796112056912009,
-        -0.01302956753439593,
-        0.061534748288878165,
-        0.17048705934533828,
-        0.21168828102261314,
-        -0.16701766026937723,
-        0.068474436093049,
-        0.20049195225217625,
-        0.047386435868166724,
-        -0.04024590594481691
+        0.08812417981033212,
+        0.04481382202459844,
+        -0.023732679891201466,
+        0.19472789459877912,
+        -0.14788596237101012,
+        0.16659855174566598,
+        0.15608923578148165,
+        0.07823229731142532,
+        0.022243853742429705
       ],
       "plain": [
-        0.002132993980821685,
-        0.0018265692126316533,
-        0.0018372185238485833,
-        0.005442642036413297,
-        0.0029205525350061716,
-        0.008110007019137321,
-        -0.0025874591627659325,
-        0.00616618237829198,
-        0.0011692106761243635,
-        0.0014967577266555845,
-        0.001460957471921433
+        0.08917891944400035,
+        0.048990519826592076,
+        -0.01942005306976664,
+        0.16810590264400654,
+        -0.14734968312629218,
+        0.1028658045638748,
+        0.15482967713986645,
+        0.07932728732677935,
+        0.023362731814394213
       ],
-      "complete_train": 16278,
+      "complete_train": 16453,
       "estimated": 0.0
     }
   }

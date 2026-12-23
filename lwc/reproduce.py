@@ -9,7 +9,17 @@ import sys
 import tempfile
 from pathlib import Path
 
-from .files import DATA, EVIDENCE, RESULTS, ROOT, fetch, read_json, sha256, write_json
+from .files import (
+    DATA,
+    EVIDENCE,
+    RESULTS,
+    ROOT,
+    fetch,
+    read_json,
+    sha256,
+    waveform_specs,
+    write_json,
+)
 
 
 def difference(ref, other, location=""):
@@ -36,19 +46,41 @@ def difference(ref, other, location=""):
     return None
 
 
-def review(path):
+def comparable(file):
+    """Check reference identity locally, then compare numerical results across platforms."""
+    data = read_json(file)
+    if file.name == "interpretation.json":
+        if data.pop("years_lock", None) != sha256(file.with_name("years-lock.json")):
+            raise ValueError("Subgroup checks do not belong to this reference")
+    return data
+
+
+def review(path, *, candidate=False, sensitivity=False):
     replica = path / "results"
     out = {}
     for file in sorted(RESULTS.glob("*.json")):
         target = replica / file.name
         if not target.exists():
+            if sensitivity and file.name in {
+                "known-shapes.json",
+                "turn-checks.json",
+                "interpretation.json",
+            }:
+                continue
+            if candidate and file.name in {"profiles.json", "phases.json"}:
+                out[file.name] = dict(exact=False, issue="Retired age-trajectory analysis")
+                continue
             raise ValueError("Missing " + file.name)
         same = sha256(file) == sha256(target)
         problem = None
         if not same and file.name not in {"lock.json", "years-lock.json"}:
-            problem = difference(read_json(file), read_json(target))
+            problem = difference(comparable(file), comparable(target))
         out[file.name] = dict(exact=same, issue=problem)
-    if {i.name for i in replica.glob("*.json")} != set(out):
+    files = {i.name for i in replica.glob("*.json")}
+    if candidate:
+        for added in sorted(files - set(out)):
+            out[added] = dict(exact=False, issue="New output")
+    if not candidate and files != set(out):
         raise ValueError("Unexpected result files")
     write_json(path / "comparison.json", out)
     print(
@@ -65,11 +97,14 @@ def review(path):
 def candidate_inputs():
     """Allow a new ledger, never silent edits to the previous published fit."""
     from .catalogue import replay
-    from .lock import inputs, verify_reference
+    from .lock import verify_reference
 
     verify_reference()
     frozen = read_json(RESULTS / "lock.json")
-    actual = inputs()
+    # Verify the complete prior locked result set under its own schema.
+    # New and retired outputs are identified only in the isolated comparison.
+    actual = {k: sha256(ROOT / k) for k in frozen if k.startswith("results/")}
+    actual.update({p.relative_to(ROOT).as_posix(): sha256(p) for p in EVIDENCE.glob("*.json*")})
 
     def prior_result(data):
         return {k: v for k, v in data.items() if k.startswith("results/")}
@@ -92,9 +127,21 @@ def candidate_examples(dest):
         write_json(dest / "examples" / f"{side}.json", {k: fixed[side][k] for k in fields})
 
 
-def run(offline=False, workers=2, exact=False, candidate=False):
+def run(
+    offline=False,
+    workers=2,
+    exact=False,
+    candidate=False,
+    without_additions=False,
+    without_clinical=False,
+):
     from .lock import verify
 
+    sensitivity = without_additions or without_clinical
+    if without_additions and without_clinical:
+        raise ValueError("Change only one study condition in each sensitivity analysis")
+    if sensitivity and not candidate:
+        raise ValueError("The source sensitivity is an isolated --candidate, never a release fit.")
     if candidate:
         if exact:
             raise ValueError("Run exact verification separately after candidate review.")
@@ -102,7 +149,7 @@ def run(offline=False, workers=2, exact=False, candidate=False):
     else:
         verify()
     fetch(offline=offline, workers=workers)
-    work = DATA.resolve() / "runs"
+    work = Path(os.environ.get("LWC_RUNS", DATA.resolve() / "runs")).resolve()
     work.mkdir(exist_ok=True, parents=True)
     dest = Path(tempfile.mkdtemp(dir=work, prefix="study-"))
     if candidate:
@@ -114,6 +161,13 @@ def run(offline=False, workers=2, exact=False, candidate=False):
         ROOT / "lwc", dest / "lwc", ignore=shutil.ignore_patterns("__pycache__", "*.pyc")
     )
     shutil.copytree(EVIDENCE, dest / "evidence")
+    shutil.copytree(ROOT / "provenance", dest / "provenance")
+    if without_additions:
+        # Keep every actual decision. Remove support from documents 86–97 only
+        # for this additional fit, clearly marked in both its inputs and its lock.
+        write_json(dest / "evidence" / "sensitivity.json", {"set_aside": list(range(86, 98))})
+    if without_clinical:
+        write_json(dest / "evidence" / "sensitivity.json", {"omit_clinical": True})
     (dest / "examples").mkdir()
     for side in ("men", "women"):
         file = ROOT / "examples" / f"{side}.json"
@@ -122,7 +176,7 @@ def run(offline=False, workers=2, exact=False, candidate=False):
     raw = store / "raw"
     raw.mkdir(parents=True)
     # Make private copies to avoid modifying existing local data or reusing caches.
-    for file in read_json(EVIDENCE / "files.json"):
+    for file in [*read_json(EVIDENCE / "files.json"), *waveform_specs(DATA / "raw")]:
         shutil.copyfile(DATA / "raw" / file, raw / file)
     env = dict(
         os.environ,
@@ -136,23 +190,39 @@ def run(offline=False, workers=2, exact=False, candidate=False):
     )
     for step in (
         "catalogue",
+        "waveform",
         "measure",
         "age",
-        "phases",
         "screen",
+        "medical",
         "train",
         "controls",
         "curvature",
         "lock",
         "audit",
         "participation",
+        "robustness",
         "supplement",
         "grip",
         "reference",
+        "interpretation",
         "known_shapes",
+        "turn_checks",
     ):
+        # Sensitivities refit both clocks, including validation and the year
+        # conversion. Descriptive and synthetic checks use the primary fit.
+        if sensitivity and step in ("interpretation", "known_shapes", "turn_checks"):
+            continue
         args = [sys.executable, "-u", "-m", "lwc." + step]
-        if step in ("age", "train", "controls", "curvature", "known_shapes"):
+        if step in (
+            "waveform",
+            "screen",
+            "train",
+            "controls",
+            "curvature",
+            "known_shapes",
+            "turn_checks",
+        ):
             args.extend(("--workers", str(workers)))
         if step == "reference" and candidate:
             candidate_examples(dest)
@@ -160,8 +230,11 @@ def run(offline=False, workers=2, exact=False, candidate=False):
             args.append("--freeze")
         print("Running", step, flush=True)
         subprocess.run(args, env=env, cwd=dest, check=True)
-    out = review(dest)
+    out = review(dest, candidate=candidate, sensitivity=sensitivity)
     if candidate:
+        if sensitivity:
+            print("Sensitivity analysis only. Never promote this fit.", dest)
+            return
         print("Candidate only. Check the study changes before promotion:", dest / "comparison.json")
         return
     if any(r["issue"] or (exact and not r["exact"]) for r in out.values()):
@@ -176,6 +249,16 @@ if __name__ == "__main__":
         "--candidate",
         action="store_true",
         help="Refit in isolation after an evidence revision. Review all differences.",
+    )
+    parser.add_argument(
+        "--without-additions",
+        action="store_true",
+        help="With --candidate only, remove the recorded uses from documents 86–97.",
+    )
+    parser.add_argument(
+        "--without-clinical",
+        action="store_true",
+        help="With --candidate only, rebuild without the patient cohorts from Step 9 onward.",
     )
     parser.add_argument("--exact", action="store_true", help="Require byte identity")
     parser.add_argument("--workers", type=int, choices=range(1, 7), default=2)

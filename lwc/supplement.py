@@ -8,12 +8,14 @@ import numpy as np
 from scipy.stats import false_discovery_control, t
 
 from .audit import Model
+from .clinical import boston, single_exam
 from .files import RESULTS, read_json, write_json
 from .fit import Learner
 from .legacy import nhefs
 from .lock import verify
 from .rank import Cluster, compare, pairs
 from .screen import design
+from .screen import score as screen_score
 from .shapes import Training
 from .source import fixed
 from .splits import partition, sample
@@ -30,17 +32,21 @@ def independently_rank(frame, scores):
         sums[r.wave] = sums.get(r.wave, 0.0) + r.weight
         counts[r.wave] = counts.get(r.wave, 0) + 1
         blocks.setdefault((r.wave, int(r.age)), []).append(
-            (r.months, r.dead, r.weight, float(np.round(v, 12)))
+            (r.months, r.dead, r.weight, float(np.round(v, 12)), getattr(r, "entry_months", 0))
         )
     n = 0
     num = den = 0.0
     for (wave, _), records in blocks.items():
         norm = (counts[wave] / sums[wave]) ** 2
-        for time, died, w, score in records:
+        for time, died, w, score, entered in records:
             if not died:
                 continue
-            for stop, _, u, other in records:
-                if stop <= time:
+            for stop, _, u, other, peer_entry in records:
+                if (
+                    stop <= time
+                    or (entered > 0 and time <= entered)
+                    or (peer_entry > 0 and time <= peer_entry)
+                ):
                     continue
                 p = w * u * norm
                 den += p
@@ -67,18 +73,16 @@ def enumeration(sex):
     return result
 
 
-def shape_check(row, data):
+def shape_check(row, data, extra=None):
     """Fit an isolated curve in development and compare its audit ranking on measured inputs."""
     key, sex = row["metric"], row["sex"]
     out = dict(metric=key, sex=sex, label=row["name"], survived=row["pass"])
     groups = []
-    for frame, x, w in data:
+    for part in data:
+        frame, x, w = single_exam(*part, key, extra)
         universe = design(frame, key)
         f = universe[
-            universe.sex.eq(sex)
-            & universe.dead.notna()
-            & universe.age.between(row["age_from"], row["age_to"] or 79)
-            & x.loc[universe.index, key].notna()
+            universe.sex.eq(sex) & universe.dead.notna() & x.loc[universe.index, key].notna()
         ].copy()
         f["weight"] = w.loc[f.index, key]
         groups.append((f, x.loc[f.index, [key]]))
@@ -86,12 +90,12 @@ def shape_check(row, data):
     tp = pairs(train) if len(train) else None
     p = pairs(test) if len(test) else None
     out.update(train=len(train), test=len(test))
-    if tp is None or p is None:
+    if tp is None or p is None or row["curve"] is None:
         return dict(out, reason="No comparable pairs in one partition")
     try:
         shape = Training.fit(train, a, [key])
     except ValueError as exc:
-        if "variation" not in str(exc):
+        if "variation" not in str(exc) and "insufficient" not in str(exc).lower():
             raise
         return dict(out, reason=str(exc))
     learn = Learner.build(shape, a, tp)
@@ -99,7 +103,7 @@ def shape_check(row, data):
     beta = learn.smooth([0], (0.01, 1.0))
     test_data = shape.transform(b)
     fitted = test_data.smooth @ beta
-    oriented = b[key].to_numpy() * row["sign"]
+    oriented = screen_score(b[key].to_numpy(), row)
     cluster = Cluster(test, universe, p)
     d = cluster.diff(p, fitted, oriented)
     if d["se"] and cluster.df > 0:
@@ -120,7 +124,8 @@ def shape_check(row, data):
 def check_all():
     tests = read_json(RESULTS / "screening.json")["tests"]
     data = [sample(p) for p in ("development", "audit")]
-    out = [shape_check(row, data) for row in tests]
+    extra = boston(landmarks=True)
+    out = [shape_check(row, data, extra) for row in tests]
     for sex in (1, 2):
         family = [r for r in out if r["sex"] == sex]
         for outcome in ("nonlinear", "gain"):
@@ -164,48 +169,6 @@ def early_comparison():
     return result
 
 
-def profile_sensitivity():
-    """Check two previously reviewed profiles and all new mortality finalists.
-
-    Preserve every source-coded observation in the main fit. Use unweighted
-    quantiles in each development sex stratum for trimming only, then repeat
-    the same weighted-median estimator, including weight normalization.
-    """
-    from .age import profiles, tasks
-
-    frame, x, w = sample()
-    ids = [779, 6644, 221, 570, 966, 2235, 2489]
-    saved = {(r["metric"], r["sex"]): r for r in read_json(RESULTS / "profiles.json")}
-    out = []
-    for k, sex, *data in tasks(frame, x[ids], w[ids]):
-        original = saved[k, sex]["reference"]
-        y = data[0]
-        lo, hi = np.quantile(y, [0.001, 0.999])
-        keep = (y >= lo) & (y <= hi)
-        new = profiles((k, sex, *[a[keep] for a in data]))["reference"]
-        start = max(original["start"], new["start"])
-        end = min(original["end"], new["end"])
-
-        baseline, trimmed = (
-            np.array(r["values"])[start - r["start"] : end - r["start"] + 1]
-            for r in (original, new)
-        )
-
-        out.append(
-            dict(
-                metric=k,
-                sex=sex,
-                n=len(y),
-                removed=int((~keep).sum()),
-                limits=[float(lo), float(hi)],
-                start=start,
-                end=end,
-                max_delta=float(np.max(abs(baseline - trimmed))),
-            )
-        )
-    return out
-
-
 def run():
     verify()
     shape = check_all()
@@ -223,7 +186,6 @@ def run():
     out = dict(
         enumeration={name(s): enumeration(s) for s in (1, 2)},
         sedimentation=early_comparison(),
-        profile_sensitivity=profile_sensitivity(),
         shapes=shape,
         counts=counts,
     )

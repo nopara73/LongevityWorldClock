@@ -1,0 +1,24 @@
+{
+  "redirects": {
+    "6645": 6603,
+    "6637": 31,
+    "7057": 6636,
+    "7053": 7054,
+    "6604": 88,
+    "6643": 87
+  },
+  "review_titles": {
+    "https://pubmed.ncbi.nlm.nih.gov/24891021/": {
+      "journal": "Diabetologia",
+      "pmid": "24891021",
+      "title": "Surrogate measures of insulin sensitivity vs the hyperinsulinaemic-euglycaemic clamp: a meta-analysis.",
+      "year": 2014
+    },
+    "https://pubmed.ncbi.nlm.nih.gov/40148946/": {
+      "journal": "Lipids Health Dis",
+      "pmid": "40148946",
+      "title": "Effectiveness of body roundness index for the prediction of nonalcoholic fatty liver disease: a systematic review and meta-analysis.",
+      "year": 2025
+    }
+  }
+}

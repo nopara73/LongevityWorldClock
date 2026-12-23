@@ -25,7 +25,7 @@ ROUNDS = [
     ),
     (
         TITLES["filters"],
-        "Blood pressure gives us at least two readings. Two names for the same result count once. A health rating stays subjective on a scale of 1 to 10, so we removed ratings and scores that require them.",
+        "Blood pressure gives us at least two readings. Resting pulse and an ECG estimate the same heart rate. They count once, even when the readings disagree. A health rating stays subjective on a scale of 1 to 10, so we removed ratings and scores that require them.",
     ),
     (
         "Does the result already use age?",
@@ -33,7 +33,7 @@ ROUNDS = [
     ),
     (
         "What does the test measure?",
-        "We removed habits and measurements of intake or exposure, including substances measured in blood. We kept the effects on the body. Cigarettes smoked and blood cotinine go out. Lung function stays.",
+        "We excluded habits and markers of exposure. We kept physiological effects and substances that are themselves harmful and accumulate in the body, including lead and cadmium. For a timed walk, the instruction matters. The fastest safe pace measures capacity. A usual pace leaves the effort to the walker.",
     ),
     (
         "Can the result change?",
@@ -41,11 +41,11 @@ ROUNDS = [
     ),
     (
         "Can you get the exact reading?",
-        "We compared the cost and availability of each reading with one visit for a blood count, a comprehensive metabolic panel and lipids. The offer had to supply the reading or all its ingredients. For instance, a dental visit doesn’t guarantee a chart with enough detail to calculate mean gum attachment loss.",
+        "Can an ordinary person in most countries get this particular number about as easily as routine bloodwork? A tape is enough for many unusual measurements. Booking a dental visit doesn’t guarantee that you can get an average attachment loss across specific sites on all the teeth.",
     ),
     (
         TITLES["recognition"],
-        "A recommendation can name the measurement or the ability it tests. A timed run can qualify through aerobic fitness. Our choice of {documents} sources shaped this list. An unmatched entry means we recorded no match in those sources.",
+        "We looked in {documents} fixed sources for a recommendation to use this measurement in adults. A recommendation to assess aerobic fitness can cover a validated field test. A recommendation for two blood tests says nothing on its own about the ratio between them.",
     ),
     (
         "Has anyone studied this measurement?",
@@ -53,19 +53,15 @@ ROUNDS = [
     ),
     (
         "Do we have the right data?",
-        "We need an age profile and people with this measurement followed for survival. The two sources may differ. For the mortality comparison we must know which follow-up belongs to each measurement. Each sex qualifies independently.",
+        "We need the measurement, age and sex at that visit, then a date or duration to death or last follow-up for the same person. We counted linked observations here even if too few people could be compared later.",
     ),
     (
-        "How does the typical reading change with age?",
-        "We looked for a sustained rise or fall in the fitted median after any early development. We checked late reversals against earlier surveys with 15 years of follow-up. A flat or erratic curve or an unresolved reversal failed. This was a visual judgment.",
+        TITLES["screen"],
+        "Among people of the same sex examined at the same age in the same study wave, how often did the measurement rank the person who died first as higher risk? We fitted a curve that can rise, fall, flatten or turn once. We checked its predictions on separate groups in the development sample and allowed for the search across shapes and measurements.",
     ),
     (
-        "Does the age trend run in the expected direction?",
-        "A downward profile makes sense for a measure where higher is generally favorable. For a measure where lower is favorable, we expect a rise. We dropped uncertain directions and mismatches before testing the ranking.",
-    ),
-    (
-        "Which readings predicted earlier death within an age group?",
-        "We fixed the direction first. A measurement had to rank more than half the weighted pairs correctly and pass the multiple-testing check within sex. The youngest eligible age comes from the previous curves. Later deaths still count.",
+        TITLES["direction"],
+        "A low reading can be a consequence of illness. A ranking that rewards high LDL cholesterol, for example, would conflict with the evidence on vascular disease. We compared each result with medical evidence before admitting it to a panel.",
     ),
 ]
 
@@ -110,27 +106,22 @@ def catalogue():
     sources = indexed(lines("sources"), "ref")
     metrics = {}
     raw = {}
-    matches = lookup("recognition")
     matched = lookup("linkage")
-    directions = lookup("directions") | lookup("direction_updates")
-    curve = lookup("phases")
-    profiles = {(r["metric"], r["sex"]): r for r in dataset("profiles")}
     for key, candidate in (ledger.raw | ledger.families).items():
         entry = {k: v for k, v in candidate.items() if k not in ("source", "extra")}
         entry["urls"] = [
             sources[candidate[k]]["url"] for k in ("source", "extra") if k in candidate
         ]
         entry["choices"] = ledger.quant.get(key, [])
-        if "backfill" in entry:
-            for ref in entry["backfill"].get("target", []):
-                metric = ledger.proposals[ref]["metric"]
-                record = matches[metric]
-                if metric not in ledger.stages[6]:
-                    entry.setdefault("priorMatches", {})[ref] = record
-                doc = record["doc"]
-                url = ledger.docs[doc]["url"]
-                if url not in entry["urls"]:
-                    entry["urls"].append(url)
+        if key in ledger.target_history:
+            entry["previousTargets"] = ledger.target_history[key]
+            entry["urls"] = list(
+                dict.fromkeys(entry["urls"] + [row["url"] for row in entry["previousTargets"]])
+            )
+        if key in ledger.reconciled:
+            entry["resolution"] = ledger.reconciled[key]
+        if key in ledger.rediscovered:
+            entry["rediscovery"] = ledger.rediscovered[key]
         if key in ledger.omitted:
             entry["old"] = ledger.omitted[key]
         if key in ledger.reviews:
@@ -145,34 +136,28 @@ def catalogue():
                 i: v[k] for i, v in ledger.evidence.items() if k in v and (not step or i <= step)
             },
         }
+        if k in ledger.methods:
+            rec["methods"] = ledger.methods[k]
         metrics[k] = rec
         if step:
             continue
         rec.update(link=matched[k], availability=ledger.data[k])
         record = ledger.metric(k)
-        for sex, side in enumerate(SIDES, 1):
+        for side in SIDES:
             d = record[side]
-            if (k, sex) in profiles:
-                d["profile"] = profiles[k, sex]
-            if d["exit"] != 8:
-                d["whyCurve"] = curve[k]["note"]
-            if d["exit"] not in (8, 9):
-                d["direction"] = directions[k]
             if d["exit"] == "joint":
                 d["replace"] = REPLACED[k][0]
             rec[side] = d
-        if all(record[side]["exit"] in (8, 9, 10, 11) for side in SIDES):
+        if all(record[side]["exit"] in (8, 9, 10) for side in SIDES):
             rec["exit"] = max(record[side]["exit"] for side in SIDES)
     return dict(
         raw=raw,
         metrics=metrics,
         docs=ledger.docs,
         routes=ledger.routing,
-        quotes=ledger.rules.quotes,
-        visit=ledger.rules.price,
+        retired=ledger.retired,
+        methods=dataset("methods"),
         grouped=family_members(ledger, sources),
-        changes=read_json(ROOT / "provenance" / "screening-revision.json"),
-        externals=read_json(ROOT / "evidence" / "external.json"),
     )
 
 
@@ -230,8 +215,8 @@ def check_counts(browse, study):
                     raise ValueError(f"Missing or inconsistent decision for {k} in Step {step + 1}")
         if sum((r["exit"] or 12) > step for r in measures.values()) != count:
             raise ValueError(f"Measurement count changed in Step {step + 1}")
-    for i in range(8, 12):
-        counts = study.phases["summary"][f"r{i}"] if i < 11 else study.screening["summary"]
+    for i in range(8, len(FILTERS)):
+        counts = study.sex_counts[f"r{i}"]
         groups = [
             {k for k, r in measures.items() if side in r and r[side]["exit"] not in range(8, i + 1)}
             for side in SIDES
@@ -313,8 +298,11 @@ def for_readers(info, study):
         paper=download(info, PDF),
         offline=download(info, RESEARCH),
         counts=study.screen,
-        bySex={**study.phases["summary"], "r11": study.screening["summary"]},
+        bySex=study.sex_counts,
+        ecg=study.ecg,
+        robustness=study.robustness,
         coverage=dataset("coverage"),
+        pregnancy=study.limits["pregnancy"]["total"],
         participation=study.participation,
         trainingMix=study.training_mix,
         cohorts=study.cohorts,
@@ -324,10 +312,9 @@ def for_readers(info, study):
             for k in sorted(keys)
         },
         fields=FIELDS,
-        previous=study.comparison,
-        revision=study.revision,
+        editions=study.editions,
         exposures=study.exposures,
-        history=study.history,
+        burdens=study.burdens,
         newReviews=study.new_reviews,
         bibliography=study.review_titles,
         tuning=study.tuning,

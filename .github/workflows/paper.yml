@@ -103,7 +103,9 @@ jobs:
 
           The calculator runs in your browser. Your measurements stay on your device. To reproduce a result later, download Longevity-World-Clock.html. The second HTML file contains the complete study browser for this version. See [the curve checks](https://github.com/$GITHUB_REPOSITORY/blob/$version/docs/curves.md) and [the conversion to years](https://github.com/$GITHUB_REPOSITORY/blob/$version/docs/years.md).
 
-          The calculator requires all $men readings for men or $women for women. The internal test had complete panels for $complete_men men and $complete_women women. The scale starts at 18 and projects from 80 onward. Projected readings are especially uncertain. Reference years do not predict lifespan.
+          The calculator requires all $men readings for men or $women for women. The internal test had complete panels for $complete_men men and $complete_women women. The scale starts at 18 and projects from 80 onward. Projected readings are especially uncertain. Reference years do not predict lifespan. See [limitations at ages 18–19 and during pregnancy](https://github.com/$GITHUB_REPOSITORY/blob/$version/docs/interpretation.md).
+
+          [What changed in this edition](https://github.com/$GITHUB_REPOSITORY/blob/$version/docs/screen-history.md) includes paired tests of the equations and the same two examples scored both ways.
 
           Source revision $GITHUB_SHA. SHA256SUMS covers all three downloads.
           EOF

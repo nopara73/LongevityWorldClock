@@ -1,5 +1,7 @@
 """Read the fitted terms together, then stress test the estimation method."""
 
+from math import ceil, floor
+
 from .curve_checks import examples, penalty_check, synthetic_rows, waist_effects
 from .layout import GOLD, INK, LIGHT, SB, SLATE, TEAL, L, R, S
 from .study import LABELS, SIDES, dataset
@@ -13,45 +15,49 @@ def axis(ticks, start, end):
 
 
 def waist_graphs(doc, profile, y):
+    """Show the change in a single term beside the net change on the same scale."""
+    at = profile["example"]["waist"]
+    grid = [at - 10 + v / 4 for v in range(161)]
+    points = [(cm, waist_effects(profile, cm)) for cm in grid]
+    values = [value for _, pair in points for value in pair] + [0]
+    low, high = floor(10 * min(values)), ceil(10 * max(values))
+    tick = max(1, ceil((high - low) / 7))
+    high = low + tick * ceil((high - low) / tick)
+    z = axis([low / 10, high / 10], y + 105, y + 18)
     for j, (title, color) in enumerate(
-        [
-            ("Waist term alone", SLATE),
-            ("Sum of all five waist terms", TEAL),
-        ]
+        [("Waist circumference alone", SLATE), ("All five terms that use waist", TEAL)]
     ):
         x0 = L + 267 * j
-        x = axis([70, 120], x0 + 30, x0 + 245)
-        z = axis([-0.25, 0.25], y + 105, y + 18)
+        x = axis([grid[0], grid[-1]], x0 + 30, x0 + 244)
         doc.text(x0, y, title, SB, 9.3, color)
-        for k in (-0.20, -0.10, 0, 0.10, 0.20):
-            doc.line(x(70), z(k), x(120), z(k), SLATE if k == 0 else LIGHT, 0.65)
+        for p in range(low, high + 1, tick):
+            pos = z(p / 10)
+            doc.line(x(grid[0]), pos, x(grid[-1]), pos, SLATE if not p else LIGHT, 0.65)
+            label = f"{p / 10:+.1f}".replace("-", "−") if p else "0"
+            doc.text(x0 + 24, pos + 2.5, label, S, 7.7, SLATE, "right")
+        for k in grid[::40]:
+            chosen = k in (at, at + 10)
+            if chosen:
+                doc.line(x(k), y + 18, x(k), y + 105, GOLD, 0.6, [2, 3])
             doc.text(
-                x0 + 24,
-                z(k) + 2.5,
-                f"{k:+.1f}".replace("-", "−") if k else "0",
-                S,
-                7.7,
-                SLATE,
-                "right",
+                x(k),
+                y + 117,
+                f"{k:g}",
+                SB if chosen else S,
+                8.2,
+                GOLD if chosen else SLATE,
+                "center",
             )
-        for k in (70, 80, 85, 90, 100, 110, 120):
-            if k in (70, 85):
-                doc.line(x(k), z(0.25), x(k), z(-0.25), GOLD, 0.6, [2, 3])
-                doc.text(x(k), z(-0.25) + 12, k, SB, 8.5, GOLD, "center")
-            else:
-                doc.text(x(k), z(-0.25) + 12, k, S, 8, SLATE, "center")
-        doc.path(
-            [(x(k / 4), z(waist_effects(profile, k / 4)[j])) for k in range(280, 481)], color, 2
-        )
-        for k in (70, 85):
+        doc.path([(x(cm), z(pair[j])) for cm, pair in points], color, 2)
+        for k in (at, at + 10):
             doc.dot(x(k), z(waist_effects(profile, k)[j]), 3.3, GOLD)
-    return y + 134
+    return y + 132
 
 
 def curve_comparison(doc, s):
     waist, _, change = examples(s)
     y = doc.begin(
-        "Step 18   /   Risk curves",
+        "Step 17   /   Risk curves",
         "Choosing how much a curve can bend",
         "A good fit near the middle of a distribution can hide poor rankings at either end. "
         "We held the selected inputs fixed and tried five degrees of smoothing for each curve.",
@@ -66,15 +72,15 @@ def curve_comparison(doc, s):
     y = doc.heading(y + 12, "When one measurement enters several curves")
     y = doc.para(
         y,
-        "In women, four more terms use the waist reading. These are waist divided by height, "
-        "A Body Shape Index, conicity index and waist divided by the square root of weight.",
+        "A tape reading changes the waist term, the waist-to-height ratio, the weight-adjusted "
+        "waist index, the conicity index and A Body Shape Index. The score adds all five.",
     )
     y = doc.para(y + 4, waist)
-    y = doc.figure(y + 8, "Changing waist size in the women’s formula")
+    y = doc.figure(y + 8, "Changing waist circumference in the women’s example")
     y = waist_graphs(doc, s["women"], y + 4)
     y = doc.note(
         y,
-        "Horizontal axes show waist in cm. Dots mark the two readings. Higher totals predict earlier death.",
+        "Waist circumference in cm along the bottom. Both graphs use the same score scale. All other readings stay fixed.",
     )
     n = sum(len(s[side]["formula"]["terms"]) for side in SIDES)
     turning = sum(bool(t["turns"]) for side in SIDES for t in s[side]["curves"]["shapes"])
@@ -87,7 +93,7 @@ def curve_comparison(doc, s):
     rows = []
     for side in SIDES:
         info = s[side]["curves"]
-        for key in [106, 84]:
+        for key in [106, 20]:
             j = info["ids"].index(key)
             turns = info["shapes"][j]["turns"]
             points = ", ".join(f"{pt['kind']} {pt['at']:.2f}" for pt in turns) or "None"
@@ -101,7 +107,9 @@ def curve_comparison(doc, s):
                     f"{count} / {len(info['stability'])}",
                 ]
             )
-    y = doc.table_title(y + 8, "Red cell distribution width and peak flow in each equation")
+    y = doc.table_title(
+        y + 8, "Red cell distribution width and waist circumference in each equation"
+    )
     y = doc.table(
         y - 5,
         ["Sex", "Reading", "Unit", "Full fit", "Refits with a turn"],
@@ -197,7 +205,7 @@ def shape_controls(doc, s):
         y,
         f"With separate smoothing, the men’s settings recovered {m['j']} strong J curves and "
         f"produced {m['plateau_turns']} false turns. The women’s settings recovered {w['j']} "
-        f"but produced {w['plateau_turns']} false turns. Mean test C differed by 0.002.",
+        f"but produced {w['plateau_turns']} false turns. Mean test C differed by {abs(m['mean_c'] - w['mean_c']):.3f}.",
     )
     y = doc.para(y + 5, penalty_check(sim))
     y = doc.para(

@@ -8,6 +8,7 @@ import numpy as np
 import pandas as pd
 import pyreadstat
 
+from . import dentition
 from .files import DATA, EVIDENCE, read_json
 
 RAW = DATA / "raw"
@@ -73,11 +74,11 @@ def raw_iii(*, include_young=False):
         "III_lab",
         """
         HSAGEIR HSSEX SDPPHASE SDPSTRA6 SDPPSU6 SDPSTRA1 SDPPSU1 SDPSTRA2 SDPPSU2
-        WTPFEX6 WTPFEX1 WTPFEX2 WTPFSD6 PHPFAST MXPAXTMR
-        WCPSI LMPPCNT LMP MOP GRPDIF MOPDIF EOP BOP RCPSI HGP HTP MVPSI MCPSI MHP RWP
+        WTPFEX6 WTPFEX1 WTPFEX2 WTPFSD6 WTPFSD2 WTPFCNS6 PHPFAST MXPAXTMR
+        WCPSI LMPPCNT LMP MOP RCPSI HGP HTP MVPSI MCPSI MHP RWP
         PLPSI PVPSI DWP FEP TIP PXP FRP FOPSI VBP TCP TGP LCP HDP AAP ABP FBP CRP
         NAPSI SKPSI CLPSI C3PSI SCP PSP UAP SGP BUP TBP CEP TRP ASPSI ATPSI GGPSI LDPSI
-        APPSI TPP AMP GHP G1P G2P G1PTIM1 G1PCODE I1P C1PSI URP UBP FHPSI LHPSI PBP UDP UIP
+        APPSI TPP AMP GHP G1P G2P G1PTIM1 G1PCODE I1P I2P C1PSI URP UBP FHPSI LHPSI PBP UDP UIP
         RBPSI VEP VAP VCP SEP
     """,
     )
@@ -86,15 +87,18 @@ def raw_iii(*, include_young=False):
         """
         HSAGEIR HSSEX BMPWT BMPHT BMPHTFLG BMPWTFLG BMPARMC BMPWAIST BMPBUTTO BMPTHICI
         BMPTRI BMPSUB BMPSUP BMPTHI PEP6DR PEP6G1 PEP6H1 PEP6I1 PEP6G3 PEP6H3 PEP6I3
-        PEP12A1 PEP12B1 SPPPEAK SPPFEV1 SPPFEV6 SPPFVC SPPRELIA SPPMMEF CNPMENRT
-        CNPCORR1 CNPCORR2 CNPCORR3 CNPCORR4
+        PEP12A1 PEP12B1 SPPPEAK SPPFEV1 SPPFEV6 SPPFVC SPPRELIA SPPMMEF CNPMENRT CNPSDRT
+        CNPCORR1 CNPCORR2 CNPCORR3 CNPCORR4 DEPCCFLG
     """,
+        patterns=(r"DEPCS\d+", r"CNPRT(?:1[1-9]|[234]\d|50)"),
     )
+    exam["decayed_teeth"] = dentition.third_survey(exam)
+    exam = exam.drop(columns=exam.filter(regex=r"^DEPCS\d+$").columns)
     for other in (
         exam,
         # COP in III_lab is an empty placeholder. The re-release has serum cotinine.
         fixed("lab2", "HSAGEIR HSSEX HOPSI VDPSI T4P THP TMP TAP COP"),
-        fixed("nh3ecg", "HSAGEIR HSSEX ECPQRS ECPQT ECPRATE ECPPR ECPAXIS1"),
+        fixed("nh3ecg", "HSAGEIR HSSEX ECPQRS ECPQT ECPRATE ECPPR ECPAXIS1 ECPAXIS2 ECPP2"),
     ):
         # Some children in the examination file have no laboratory record.
         keep = other.HSAGEIR.ge(20)
@@ -170,6 +174,10 @@ EXPOSURE_FIELDS = {
 # Only read the added fields from these releases. In particular OGTT and
 # FASTQX repeat fasting fields, and BIX also supplies a second body mass index.
 STUDY_FIELDS = {
+    "CFQ": "CFDAST CFDCCS CFDCST1 CFDCST2 CFDCST3 CFDCSR",
+    "ARX": "ARDDINEX ARXO2WD ARDLFTL",
+    "AL_IGE": "LBXIGE",
+    "OHXADD": "OHXMAXIN",
     "BIX": "BIAEXSTS BIDFIT BIXS050K BIXC050K BIDTBW BIDECF BIDICF",
     "CUSEZN": "WTSA2YR LBXSCU LBXSSE LBXSZN",
     "L06VIT": "LBXVIA LBXVIE LBXVIC",
@@ -221,6 +229,10 @@ def continuous(wave):
             raise ValueError(f"Participant outside {wave} in {name}")
         t = t.reindex(demo.index)
         base = re.sub(r"_[A-J]$", "", stem)
+        # Convert the character-coded dental chart before the general
+        # numeric column filter. Cycle F has no comparable tooth chart.
+        if base in {"OHXDENT", "OHXDEN"} and wave in "ABCGHIJ":
+            t = t.assign(decayed_teeth=dentition.continuous_survey(t, wave))
         keep = []
         rename = {}
         for col in t:
@@ -276,10 +288,12 @@ def linked_wave(wave, minimum, maximum):
 
 
 def harmonized_raw(wave, refresh=False):
-    path = CACHE / (wave + ".parquet")
+    path = CACHE / (wave + "-interviews18.parquet")
     if path.exists() and not refresh:
         return pd.read_parquet(path)
-    frame = linked_wave(wave, 20, 79)
+    # Apply the 20–79 research domain at examination. Someone who turned
+    # 20 since the interview also belongs in that domain.
+    frame = linked_wave(wave, 18, 79)
     CACHE.mkdir(parents=True, exist_ok=True)
     frame.to_parquet(path)
     return frame

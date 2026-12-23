@@ -12,10 +12,11 @@ from .files import EVIDENCE, RESULTS, ROOT, read_json, sha256, write_json
 def inputs():
     output_names = [
         "coverage.json",
+        "methods.json",
         "screen.json",
         "availability.json",
-        "profiles.json",
-        "phases.json",
+        "ecg.json",
+        "mortality.json",
         "screening.json",
         "selection.json",
         "controls.json",

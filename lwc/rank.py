@@ -25,6 +25,11 @@ def risk_sets(frame):
     age = frame.age.to_numpy()
     time = frame.months.to_numpy(float)
     event = frame.dead.to_numpy(float)
+    entry = frame.entry_months.fillna(0).to_numpy(float) if "entry_months" in frame else None
+    if entry is not None and (
+        not np.isfinite(entry).all() or (entry < 0).any() or (entry > time).any()
+    ):
+        raise ValueError("Invalid delayed entry")
     wave = pd.factorize(frame.wave)[0]
     if (
         (age % 1 != 0).any()
@@ -50,6 +55,13 @@ def risk_sets(frame):
             continue
         i = np.repeat(group[where], sizes)
         j = group[np.arange(npairs) + np.repeat(after - np.cumsum(sizes) + sizes, sizes)]
+        # A person sampled after the measurement is only at risk after
+        # entering the substudy. Death on a tied entry day is ambiguous.
+        if entry is not None and entry[group].any():
+            ok = ((entry[j] == 0) | (entry[j] < time[i])) & ((entry[i] == 0) | (entry[i] < time[i]))
+            if not ok.any():
+                continue
+            i, j = i[ok], j[ok]
         yield i, j
 
 
@@ -128,14 +140,22 @@ class Cluster:
         self.single = int((self.count == 1).sum())
         self.df = int(min(self.event_units - 1, len(units) - len(self.count) + self.single))
 
-    def se(self, influence):
+    def _components(self, influence):
         z = np.bincount(self.which, weights=influence, minlength=len(self.strata))
         center = np.bincount(self.strata, weights=z) / self.count
         n = self.count[self.strata]
         dev = z - np.where(n > 1, center[self.strata], 0.0)
+        return dev, n
+
+    def design_vector(self, influence):
+        dev, n = self._components(influence)
+        return dev * np.sqrt(n / np.maximum(1, n - 1))
+
+    def se(self, influence):
+        dev, n = self._components(influence)
         return float(np.sqrt(np.sum(dev**2 * n / np.maximum(1, n - 1))))
 
-    def estimate(self, p, score):
+    def estimate(self, p, score, *, family=1):
         credit = p.credits(score)
         c, v = p.linearize(credit)
         stderr = self.se(v)
@@ -153,7 +173,9 @@ class Cluster:
         if self.df > 0 and 0 < c < 1 and stderr > 1.0e-12:
             logse = stderr / (c * (1 - c))
             location = logit(c)
-            lo, hi = expit(location + np.array([-1.0, 1.0]) * t.ppf(0.975, self.df) * logse)
+            lo, hi = expit(
+                location + np.array([-1.0, 1.0]) * t.ppf(1 - 0.025 / family, self.df) * logse
+            )
             out.update(
                 lo=float(lo), hi=float(hi), p=float(2 * t.sf(abs(location / logse), self.df))
             )

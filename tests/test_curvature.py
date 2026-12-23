@@ -85,13 +85,17 @@ def test_validation_balances_bands_and_rejects_unstable_weakening():
 @pytest.mark.parametrize("side", ["men", "women"])
 def test_frozen_shared_smoothing_formulas_and_scales(side):
     expected = {
-        "men": (
-            "42862b5aed40a3a45f54f9c0b2639938770a65ab2b28b8c1eb5e2f12c58bbe06",
-            "df847cd6c39e07c073dac5727d54c3c36639779e1acd535bad78493beb80526b",
+        "men": tuple(
+            [
+                "dfedc02c6167aee38f6b626a64e7bb0178cc9a820474e66379ebc1c2d9485cbf",
+                "3aa4efac69344341441d8e1f32b0e63aa9726e9e78a8ddb463c55f4f1947b812",
+            ]
         ),
-        "women": (
-            "4f8beab21ac6f13b6e7993a86e0f97a7ade900b9f4c7973bba731a5f82edaddc",
-            "3758582d57b5e2824f7b7f63d80ee4e7a4083535bb8f145da2e2a5dc8e23c2c7",
+        "women": tuple(
+            [
+                "12498328d25d758799b04d919b1ea2861950872c1802267e4688e510e1cfdeb3",
+                "7cfd22e7a1afb54c371b4d25a1224f7071ac5daadda673ac53855e53faa2a7aa",
+            ]
         ),
     }
     for tag, digest in zip(("formula", "years"), expected[side], strict=True):
@@ -116,8 +120,25 @@ def test_all_released_curves_and_tail_comparisons(side):
         replay = choose(record["runs"], study["grid"])
         assert replay["rho"] == record["rho"]
         shared_turns = {
-            "men": {},
-            "women": dict.fromkeys([7, 20, 31, 84, 106, 118, 135, 958, 1125], 1),
+            "men": {20: 1, 27: 1, 28: 1, 31: 1, 101: 1},
+            "women": {
+                7: 3,
+                9: 3,
+                20: 1,
+                28: 3,
+                84: 1,
+                94: 1,
+                100: 3,
+                106: 1,
+                125: 1,
+                135: 1,
+                864: 2,
+                958: 3,
+                972: 1,
+                1125: 1,
+                6638: 3,
+                7482: 2,
+            },
         }
         assert len(describe(old)["turns"]) == shared_turns[side].get(old["metric"], 0)
         current = describe(new)
@@ -187,36 +208,39 @@ def test_known_shape_counts_come_from_all_repeats():
             assert summary == experiment["summary"][side]
 
 
-def test_shared_waist_reading_can_reverse_a_single_term():
-    terms = {t["metric"]: t for t in formula("women")["terms"]}
-
+def test_changing_waist_updates_every_ratio_even_when_the_direct_term_disagrees():
+    from lwc.files import ROOT
     from lwc.inputs import compute, ingredients
+    from lwc.score import evaluate
 
-    dependent = {k for k in terms if "waist" in ingredients(k)}
-    assert dependent == {20, 31, 6638, 6639, 7052}
+    model = formula("men")
+    base = read_json(ROOT / "examples" / "men.json")
+    terms = {t["metric"]: t for t in model["terms"] if "waist" in ingredients(t["metric"])}
+    assert set(terms) == {20, 31, 6638, 6639, 7052}
 
     def pair(cm):
-        values = dict(waist=cm, height=163, mass=62)
-        return contribution(terms[20], cm), sum(
-            contribution(terms[k], compute(k, values, 2)) for k in dependent
-        )
+        values = dict(base, waist=cm)
+        effects = {k: contribution(t, compute(k, values, 1)) for k, t in terms.items()}
+        return effects[20], sum(effects.values()), evaluate(model, values)["score"]
 
-    start, end = pair(70), pair(85)
-    assert start[0] > end[0]
-    assert start[1] < end[1]
+    a, b = pair(85), pair(95)
+    assert a[0] > b[0]
+    assert a[1] < b[1]
+    assert b[2] - a[2] == pytest.approx(b[1] - a[1])
 
 
 def test_revised_curves_allow_turns_and_plateaus():
     terms = {t["metric"]: t for t in formula("women")["terms"]}
-    turns = describe(terms[7])["turns"]
+    turns = describe(terms[106])["turns"]
     assert [p["kind"] for p in turns] == ["min"]
-    assert turns[0]["at"] == pytest.approx(122.191775, abs=0.00001)
-    assert contribution(terms[7], 95) > contribution(terms[7], 122) < contribution(terms[7], 150)
-    # Women’s RDW has one minimum in every leave-group-out fit.
+    assert turns[0]["at"] == pytest.approx(11.99348, abs=0.0001)
+    assert (
+        contribution(terms[106], 10) > contribution(terms[106], 12) < contribution(terms[106], 15)
+    )
     study = read_json(RESULTS / "curvature-women.json")
     i = study["ids"].index(106)
-    kinds = [[p["kind"] for p in x["shapes"][i]["turns"]] for x in study["stability"]]
-    assert kinds == [["min"]] * 5
-    flow = next(t for t in formula("men")["terms"] if t["metric"] == 84)
-    assert contribution(flow, 900) == contribution(flow, 950)
-    assert contribution(flow, 300) > contribution(flow, 900)
+    assert all(q["shapes"][i]["turns"] for q in study["stability"])
+    assert [p["kind"] for p in describe(terms[7])["turns"]] == ["min", "max", "min"]
+    pulse = next(t for t in formula("men")["terms"] if t["metric"] == 9)
+    assert contribution(pulse, 20) == pytest.approx(contribution(pulse, 30), abs=1e-7)
+    assert contribution(pulse, 60) < contribution(pulse, 90)

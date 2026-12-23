@@ -30,7 +30,11 @@ def test_all_inventory_rows_can_be_traced():
         "cover": 12,
         "drop": 9,
     }
-    assert all(k in ledger.primary for row in ledger.reviews.values() for k in row["related"])
+    assert all(
+        k in ledger.primary or k in ledger.retired
+        for row in ledger.reviews.values()
+        for k in row["related"]
+    )
     for k in ledger.raw:
         item = ledger.entry(k)
         assert item.get("exit") == 1 or item.get("linked") or item["outputs"]
@@ -38,26 +42,59 @@ def test_all_inventory_rows_can_be_traced():
     assert {r["raw"] for r in ledger.search("vo2max")} == {
         r["raw"] for r in ledger.search("VO₂max")
     }
-    assert ledger.metric(6692)["exit"] == 5
-    assert ledger.metric(117)["men"]["exit"] == "selection"
-    assert ledger.metric(1801)["exit"] == 5
+    assert ledger.metric(6692)["equivalents"][0]["metric"] == 6693
+    assert ledger.metric(6693)["exit"] == 7
+    assert ledger.metric(117)["exit"] == 5
+    assert ledger.metric(1801)["equivalents"][0]["exit"] == 5
     assert ledger.entry(1221)["outputs"][0]["result"]["metric"] == 7074
     assert ledger.entry(1221)["recheck"]["related"] == [53]
-    assert ledger.metric(53)["women"]["exit"] == "selection"
-    assert ledger.metric(7074)["women"]["exit"] == 11
-    assert ledger.metric(911)["women"]["exit"] == "selection"
+    assert ledger.metric(53)["men"]["mortality"]["pass"]
+    assert ledger.metric(53)["women"]["exit"] == 9
+    assert ledger.metric(7074)["women"]["exit"] == 9
+    assert ledger.metric(911)["women"]["exit"] == 9
     assert public_record(ledger.metric(26))["exit"] == 5
-    assert public_record(ledger.metric(742))["women"]["exit"] == 12
+    assert public_record(ledger.metric(742))["exit"] == "merged"
     assert public_record(ledger.entry(100001))["shared_exclusion"] == 5
-    assert 6 in public_record(ledger.metric(742))["decisions"]
-    assert ledger.metric(135)["women"]["exit"] is None
-    assert ledger.metric(135)["men"]["exit"] == "selection"
+    assert 6 in public_record(ledger.metric(7))["decisions"]
+    assert public_record(ledger.metric(884))["women"]["exit"] == 10
+    assert public_record(ledger.metric(135))["women"]["exit"] is None
+    assert public_record(ledger.metric(6645))["exit"] == "merged"
     for sex, side in enumerate(("men", "women"), 1):
-        counts = Counter(ledger.metric(k)[side]["exit"] for k in ledger.stages[-1])
-        assert counts[None] == (5 if sex == 1 else 14)
-        for i in (8, 9, 10):
-            phase = sum(row[f"r{i}"] for (k, j), row in ledger.phase.items() if j == sex)
-            assert len(ledger.stages[-1]) - sum(counts[j] for j in range(8, i + 1)) == phase
+        count = Counter(ledger.metric(k)[side]["exit"] for k in ledger.stages[-1])
+        assert count[None] == len(ledger.panels[side]["small"]["ids"])
+        available = sum(
+            r["available"] for row in ledger.data.values() for r in row["by_sex"] if r["sex"] == sex
+        )
+        tests = [r for (_, s), r in ledger.tests.items() if s == sex]
+        assert len(ledger.stages[-1]) - count[8] == available == len(tests)
+        assert count[9] == sum(not t["predicts"] for t in tests)
+        assert count[10] == sum(t["predicts"] and not t["pass"] for t in tests)
+
+
+def test_all_prior_unmapped_entries_are_accounted_for():
+    ledger = Ledger()
+    reviewed = {k: r for k, r in ledger.reconciled.items() if r["review"] == "Recheck"}
+    assert set(reviewed) == ledger.reviews.keys() - {1221}
+    assert len(reviewed) == 67 and len(ledger.reconciled) == 445
+    assert Counter(t["resolution"] for t in reviewed.values()) == {
+        "Screened": 29,
+        "Equivalent": 35,
+        "Split": 1,
+        "Response record": 1,
+        "Procedure": 1,
+    }
+    for k, r in ledger.reconciled.items():
+        record = ledger.entry(k)
+        assert record["review"] == r and r["note"]
+        if r.get("metrics") and r["resolution"] in {"Screened", "Equivalent", "Split"}:
+            assert {x["result"]["metric"] for x in record["outputs"]} == set(r["metrics"])
+    assert 9717 not in ledger.raw or ledger.raw[9717]["name"] != ledger.raw[463]["name"]
+    assert ledger.reconciled[1378]["metrics"] == [7234]
+    assert ledger.reconciled[1167]["metrics"] == [867]
+    for k, item in ledger.retired.items():
+        assert {t["metric"] for t in ledger.metric(k)["equivalents"]} == set(item["metrics"])
+    for k in ledger.rediscovered:
+        assert ledger.entry(k)["rediscovery"] and ledger.quant[k]
 
 
 def test_backfill_covers_later_names_and_never_creates_an_extra_vote():
@@ -92,10 +129,10 @@ def test_backfill_covers_later_names_and_never_creates_an_extra_vote():
     assert {m: ledger.metric(m)["exit"] for m in range(7190, 7197)} == {
         7190: 5,
         7191: 7,
-        7192: 5,
-        7193: 5,
-        7194: 5,
-        7195: 5,
+        7192: "merged",
+        7193: "merged",
+        7194: "merged",
+        7195: "merged",
         7196: 5,
     }
 
@@ -103,12 +140,9 @@ def test_backfill_covers_later_names_and_never_creates_an_extra_vote():
 def test_grip_protocols_on_common_support():
     data = read_json(RESULTS / "grip.json")
     for side in ("men", "women"):
-        for key in ("best", "both", "published"):
-            p = data["profiles"][side][key]
-            assert 30 <= p["values"].index(max(p["values"])) + p["start"] <= 34
         for part in ("development", "audit"):
             test = data[part][side]
-            assert test["age"] == [30, 79]
+            assert test["age"] == [20, 79]
             assert test["distinct_sums"] == test["n"] > test["deaths"] > 0
             for key in ("both", "published"):
                 v = test["deltas"][f"{key}-best"]
