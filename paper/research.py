@@ -103,6 +103,7 @@ def family_members(ledger, sources):
 
 def catalogue():
     ledger = Ledger()
+    links = ROOT / "provenance" / "source-links.json"
     sources = indexed(lines("sources"), "ref")
     metrics = {}
     raw = {}
@@ -154,6 +155,7 @@ def catalogue():
         raw=raw,
         metrics=metrics,
         docs=ledger.docs,
+        links=read_json(links) if links.exists() else {},
         routes=ledger.routing,
         retired=ledger.retired,
         methods=dataset("methods"),
@@ -281,7 +283,6 @@ def for_readers(info, study):
         }
     keys = set().union(*(m["path"]["panels"]["full"]["ids"] for m in models.values()))
     files = read_json(ROOT / "evidence" / "files.json")
-    links = ROOT / "provenance" / "source-links.json"
     return dict(
         **cat,
         models=models,
@@ -324,7 +325,6 @@ def for_readers(info, study):
             for k, v in dataset("known-shapes")["scenarios"].items()
         },
         sedimentation=study.supplement["sedimentation"],
-        links=read_json(links) if links.exists() else {},
     )
 
 

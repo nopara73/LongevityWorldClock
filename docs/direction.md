@@ -33,7 +33,7 @@ We also checked how much the list depended on that judgment. [Requiring evidence
 
 [How we checked each side](criteria.md#medical-interpretation) · [All medical expectations and decisions](eligibility.md#medical-evidence)
 
-## Notable exclusions
+## Painful losses
 
 - [Body weight](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/19) (both sexes) — Height, muscle and fat contribute to weight. A general direction of improvement is hard to defend.
 - [Fat-free mass index](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/36) (both sexes) — Earlier death at both ends. We could justify concern about low lean mass but could not justify penalizing high values of this estimate.

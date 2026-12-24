@@ -113,10 +113,10 @@ assert.equal(publicView("r10/kept?sex=women"), "step-11/kept?sex=women");
 assert.equal(catRows(8,"either","new").length,book.newReviews.length);
 assert.deepEqual(book.chapters.slice(11).map(c=>c.view), ["joint","gaps","groups","fit","panel","bends","results","years"]);
 for (const {page} of book.chapters.slice(1, 11)) {
-    assert.match(notableExclusions(page, "either"), /<summary>Notable exclusions<\/summary>/);
+    assert.match(painfulLosses(page, "either"), /<summary>Painful losses<\/summary>/);
 }
-assert.match(notableExclusions("screen","women"), /#test\/7074\/women/);
-assert.doesNotMatch(notableExclusions("screen","men"), /#test\/7074\/women/);
+assert.match(painfulLosses("screen","women"), /#test\/7074\/women/);
+assert.doesNotMatch(painfulLosses("screen","men"), /#test\/7074\/women/);
 for (const m of Object.values(measures)) {
     for (const side of people) {
         const t=m[side]?.mortality;

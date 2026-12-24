@@ -436,7 +436,7 @@ function reasonShort(m, i, sex) {
     return mark(t.pass ? "Keep" : "Out", t.pass ? "keep" : "cut") + " " +
         shapeName(t) + '<span class="sub">' + tex(t.medical_reason) + "</span>";
 }
-function notableExclusions(page, sex) {
+function painfulLosses(page, sex) {
     const block = book.exclusions[page];
     if (!block) return "";
     const rows = block.rows.filter(({group}) =>
@@ -828,7 +828,7 @@ function browserPage(i, choice, params) {
             "How many possible readings do these rows represent?",
             `<p>${entryLink(100001, "Genotyping")} could report alleles at roughly 1.17 billion catalogue identifiers. ${entryLink(100005, "DNA methylation")} could report fractions at roughly 28.2 million CpG sites. The catalogue includes variants outside our inherited subset.</p><p>Those are two different kinds of reading, even at the same DNA position. Other catalogues overlap or count tests, panels and formulas in different units. We cannot give a reliable grand total. The ${fmt(n(0))} entries include related names. We screen each distinct measurement once. ${docLink("coverage", "What we compared and what we missed")}</p>`,
         );
-    context += notableExclusions(book.chapters[chapterOf(i)].page, sex);
+    context += painfulLosses(book.chapters[chapterOf(i)].page, sex);
     const summary = "Rule and examples";
     h += focused ? explain(summary, context) : context;
     const categories = ordered(countsBy(data, (r) => r.domain));

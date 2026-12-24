@@ -12,7 +12,7 @@ We counted changes in the measurement itself, even when their effect on survival
 
 Of 1,882 measurements, **[1,554 passed](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#step-5/kept)** and [328 fell out](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#step-5/lost).
 
-## Notable exclusions
+## Painful losses
 
 - [PCB-153](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/2376) — It accumulates in fat and clears slowly. Cutting exposure changes future intake much faster than the stored amount.
 - [Unaided hearing threshold](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/6623) — A hearing aid amplifies sound. It cannot raise the ear’s sensitivity when tested without the aid.

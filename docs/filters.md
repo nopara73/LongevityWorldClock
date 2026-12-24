@@ -18,7 +18,7 @@ We merged 746 duplicates, including 216 alternative methods for 150 quantities. 
 
 [Splits](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#step-2/split) · [Replacements](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#step-2/different) · [Merges](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#step-2/merged) · [Ratings](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#step-2/ratings) · [Scores and procedural exclusions](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#step-2/lost)
 
-## Notable exclusions
+## Painful losses
 
 - [Self-rated health (EQ VAS)](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#entry/8407) — The person chooses where to put their health on a 0–100 scale.
 - [Subjective age](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#entry/8666) — The number records how old someone feels.

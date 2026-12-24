@@ -1,4 +1,6 @@
-"""Enrollment and linkage, with a link to every contributing study."""
+"""The recommendation register, study populations and linked records."""
+
+from collections import Counter, defaultdict
 
 from .layout import SB, TEAL, L, R
 from .study import SIDES, interval
@@ -7,18 +9,82 @@ MAYO = "https://stat.ethz.ch/R-manual/R-devel/library/survival/html/pbc.html"
 INCART = "https://physionet.org/content/incartdb/1.0.0/"
 
 
+# Group related headings for readers without changing the frozen source records.
+TOPICS = {
+    "Adult preventive care": "Preventive care",
+    "Prevention": "Preventive care",
+    "Nutrition": "Nutrition, iron and gut health",
+    "Iron and anemia": "Nutrition, iron and gut health",
+    "Gut health": "Nutrition, iron and gut health",
+    "Metabolic, kidney, liver, and endocrine health": "Metabolism, kidneys, liver and hormones",
+    "Reproductive health": "Metabolism, kidneys, liver and hormones",
+    "Respiratory health": "Lung function and sleep",
+    "Cancer prevention": "Cancer prevention and screening",
+    "Cancer": "Cancer prevention and screening",
+    "Vision and hearing": "Vision, hearing and oral health",
+    "Oral health": "Vision, hearing and oral health",
+    "Immunity and exposure": "Immunization and lead exposure",
+}
+
+
+def recommendation_list(cat, link):
+    """Count the single supporting source recorded for each Step 7 pass."""
+    counts = Counter(
+        decision["doc"]
+        for m in cat["metrics"].values()
+        if (decision := m["decisions"].get(6)) and decision["allow"]
+    )
+    groups = defaultdict(list)
+    for doc in cat["docs"].values():
+        area = doc["area"]
+        groups[TOPICS.get(area, area)].append(doc)
+    topics = sorted(groups)
+    index = " · ".join(
+        f"[{title}](#{title.lower().replace(',', '').replace(' ', '-')})" for title in topics
+    )
+    blocks = [
+        "## Guidelines and recommendations",
+        f"We reviewed {len(cat['docs'])} sources and cited {len(counts)} of them to support the "
+        f"{counts.total():,} measurements that passed. Each measurement counts once. "
+        "Select a number in the Measurements column to see the list. "
+        "A zero means no measurement relied on that source to pass.",
+        index,
+    ]
+    for title in topics:
+        rows = ["| No. | Source | Measurements |", "|---:|---|---:|"]
+        for doc in sorted(groups[title], key=lambda d: d["source"].casefold()):
+            number, url = doc["doc"], doc["url"]
+            target = cat["links"].get(url, {})
+            source = f"[{doc['source']}]({target.get('url', url)})"
+            if note := target.get("note"):
+                source += f" · {note}"
+            n = counts[number]
+            matches = link(f"step-7/kept?source={number}", f"{n:,}") if n else "0"
+            rows.append(f"| {number} | {source} | {matches} |")
+        blocks.extend((f"### {title}", "\n".join(rows)))
+    return "\n\n".join(blocks)
+
+
 def study_table(study):
     waves = {r["wave"] for r in study.coverage["waves"]}
     documented = [w for source in study.cohorts for w in source["waves"]]
     if set(documented) != waves or len(documented) != len(waves):
         raise ValueError("Check study boundaries against the measured data")
-    table = ["| Study | Country | Exams | Use |", "|---|---|---|---|"]
+    table = [
+        "## Databases",
+        "",
+        "| Study | Country | Examination years | Use |",
+        "|---|---|---|---|",
+    ]
     for src in study.cohorts:
         link = next(iter(src["links"].values()))
         role = src["role"]
         if src["clinical"]:
             role += " · clinical"
         table.append(f"| [{src['title']}]({link}) | {src['country']} | {src['period']} | {role} |")
+    table.extend(
+        ["", "### Separate checks", "", "| Study | Country | Period | Use |", "|---|---|---|---|"]
+    )
     table.append(f"| [INCART]({INCART}) | Russia | 2008 release | ECG method check only |")
     table.append(
         f"| [Mayo primary biliary cholangitis]({MAYO}) | United States | 1974–84 | Separate survival check only |"
@@ -31,7 +97,7 @@ def sources(study, link):
         "# Who contributed to the study?",
         "A participant can contribute to a study of one biomarker and have no measurement of another. Even with the right reading and follow-up, some people have no peer of the same age and sex in their study to compare with.",
         "The first two numeric columns count examinations at ages 20–79. A link requires both vital status and a follow-up time. The last four columns cover the joint development sample only. The 2015–18 US surveys supplied a later test. For survival ranking we compare people within the same study and wave.",
-        f"{link('surveys', 'Examine enrollment and follow-up')} · [All studies and their roles](surveys.md) · [Selection and uncertainty](criteria.md)",
+        f"{link('surveys', 'Examine enrollment and follow-up')} · [All studies and their roles](surveys.md#databases) · [Selection and uncertainty](criteria.md)",
     ]
     counts = {s: study.participation[s]["sources"]["development"] for s in SIDES}
     rows = [

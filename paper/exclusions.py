@@ -509,7 +509,7 @@ def exclusions(cat):
                     group=label,
                 )
             )
-        chapters[slug] = dict(title=HEADINGS.get(slug, "Notable exclusions"), rows=rows)
+        chapters[slug] = dict(title=HEADINGS.get(slug, "Painful losses"), rows=rows)
     return chapters
 
 

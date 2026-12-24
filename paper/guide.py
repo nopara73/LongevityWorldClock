@@ -8,7 +8,7 @@ from . import behavior, exclusions, interpretation, routes
 from .clocks import CLOCKS
 from .metadata import BASE, RESEARCH, download, reader
 from .research import catalogue
-from .sources import sources, study_table
+from .sources import recommendation_list, sources, study_table
 from .steps import FILTERS, STEPS, TITLES
 from .study import LABELS, SIDES, dataset, fixed, interval
 
@@ -17,7 +17,7 @@ def guide(info, study):
     def link(path, title):
         return f"[{title}]({reader(info, path)})"
 
-    def section(slug, body):
+    def section(slug, body, *, directory=""):
         article = dedent(body).strip()
         if slug in highlights:
             body, marker, destination = article.rpartition("\n\n[Next → ")
@@ -35,6 +35,8 @@ def guide(info, study):
                 + marker
                 + destination
             )
+        if directory:
+            article += "\n\n" + directory
         files[f"docs/{slug}.md"] = article + "\n"
 
     def age_row(i, title):
@@ -129,7 +131,7 @@ def guide(info, study):
     """,
     )
 
-    def early_step(i, body):
+    def early_step(i, body, *, directory=""):
         _, slug = STEPS[i]
         next_title, route = STEPS[i + 1]
         outcome = (
@@ -141,6 +143,7 @@ def guide(info, study):
             f"# {TITLES[slug]}\n\n"
             + dedent(body).strip()
             + f"\n\n{outcome}\n\n[Next → {next_title}]({route}.md)",
+            directory=directory,
         )
 
     mortality_clocks = [clock for clock in CLOCKS if clock.target == "Mortality"]
@@ -236,8 +239,9 @@ def guide(info, study):
 
     A mention, a recommendation for children alone or a proposal in a research paper was insufficient. We counted optional uses, even when another source discouraged the test in a different setting.
 
-    {link("sources", "Browse the recommendations")} · {link("step-7/proxy", "Inspect the indirect matches")} · [How we chose and applied the sources](criteria.md#eligibility)
+    [Guidelines by topic](#guidelines-and-recommendations) · {link("sources", "Study browser")} · {link("step-7/proxy", "Indirect matches")} · [How we chose the sources](criteria.md#eligibility)
     """,
+        directory=recommendation_list(c, link),
     )
 
     early_step(
@@ -291,19 +295,9 @@ def guide(info, study):
     - Duration of follow-up.
     - Whether the person died during follow-up.
 
-    ### Finding the data
+    Our [databases](#databases) contained **{study.linked:,} examinations linked to mortality follow-up**. For {len(outside)} biomarkers, including {test(911, "five rapid chair rises")} and {test(6462, "short-term heart rate variability")}, every linked record came from outside the US National Health and Nutrition Examination Survey (NHANES).
 
-    Our most valuable resource was the [US National Health and Nutrition Examination Survey (NHANES)](https://www.cdc.gov/nchs/nhanes/), which has collected health measurements since the 1970s. Researchers have [linked examinations to mortality records](https://www.cdc.gov/nchs/data-linkage/mortality-public.htm).
-
-    Relying exclusively on NHANES would reintroduce the selection bias we set out to avoid. Only measurements the survey happened to collect could reach the clock.
-
-    We therefore searched for additional datasets internationally. We found usable records in the following studies. The last two rows list separate checks. Those records contributed no participants to the clock.
-
-    {study_table(study).replace(chr(10), chr(10) + "    ")}
-
-    Altogether, we obtained **{study.linked:,} examinations linked to mortality follow-up**. {len(outside)} biomarkers depended entirely on datasets outside NHANES, including {test(911, "five rapid chair rises")} and {test(6462, "short-term heart rate variability")}.
-
-    Data availability was particularly limiting for physical and cognitive performance. Even when researchers had studied a biomarker’s relationship with mortality, we often couldn’t obtain the underlying individual records. For example, the [Cooper Center study](https://www.bmj.com/content/337/bmj.a439) reported on 8,762 men. Its published summaries don’t tell us each man’s {test(52, "maximum leg press")} and how long he was followed.
+    Data availability was particularly limiting for physical and cognitive performance. The [Cooper Center study](https://www.bmj.com/content/337/bmj.a439), for example, reported on 8,762 men. Its published summaries don’t tell us each man’s {test(52, "maximum leg press")} and how long he was followed.
 
     We checked for linked records separately in men and women [aged 20–79 at baseline](cohorts.md#what-counts-as-the-same-age). We kept a measurement even if only a handful of people had it. The mortality test comes next.
 
@@ -313,6 +307,7 @@ def guide(info, study):
 
     [Next → {TITLES["screen"]}](screen.md)
     """,
+        directory=study_table(study),
     )
 
     def pair_example(k, label):

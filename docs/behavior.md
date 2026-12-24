@@ -26,7 +26,7 @@ Food presents a similar distinction. We excluded [24-hour urinary sodium excreti
 
 Of 2,194 measurements, **[1,882 passed](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#step-4/kept)** and [312 fell out](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#step-4/lost).
 
-## Notable exclusions
+## Painful losses
 
 - [Usual walking speed](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/64) — Timing a 20-foot or 20-metre course does not change the instruction to walk at a comfortable pace.
 - [Timed Up and Go at normal pace](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/63) — The separate fast up-and-go test has a different goal.

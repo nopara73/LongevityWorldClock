@@ -7,6 +7,7 @@ import random
 import re
 import shutil
 import subprocess
+from collections import Counter
 from datetime import date
 
 import numpy as np
@@ -14,7 +15,7 @@ import pytest
 from pypdf import PdfReader
 from scipy.interpolate import CubicSpline
 
-from lwc.files import ROOT, sha256
+from lwc.files import ROOT, lines, sha256
 from lwc.inputs import compute, lorentz
 from lwc.score import evaluate
 from paper import build, clocks, manuscript, metadata, text
@@ -267,17 +268,17 @@ def test_readme_contract(study):
         assert f'  - name: "{author}"' in generated["CITATION.cff"]
 
 
-def test_exclusions_close_the_filter_chapters_and_link_the_exact_decisions(study):
+def test_painful_losses_link_the_exact_decisions(study):
     pages = build.pages(INFO, study)
     for step, (_, slug) in enumerate(STEPS, 1):
         page = pages[f"docs/{slug}.md"]
         if step not in (*range(2, 13), 16):
-            assert "## Notable exclusions" not in page
+            assert "## Painful losses" not in page
             continue
         title = {
             12: "Readings represented by another measurement",
             16: "Finalists left out of the shorter equations",
-        }.get(step, "Notable exclusions")
+        }.get(step, "Painful losses")
         block = page.split("## " + title + "\n\n")[1].split("\n\n[Next → ")[0]
         rows = block.partition("\n\n")[0].splitlines()
         if step == 12:
@@ -294,6 +295,37 @@ def test_exclusions_close_the_filter_chapters_and_link_the_exact_decisions(study
     assert "#test/884) (both sexes)" in pages["docs/screen.md"]
     assert "#test/53/men)" in pages["docs/panel.md"]
     assert "#entry/8407)" in pages["docs/filters.md"]
+
+
+def test_guidelines_are_grouped_and_link_their_own_step_7_decisions(study):
+    page = build.pages(INFO, study)["docs/recognition.md"]
+    body, directory = page.split("\n## Guidelines and recommendations\n")
+    assert body.index("## Painful losses") < body.index("[Next → ")
+    assert "](#guidelines-and-recommendations)" in body
+    docs = {d["doc"]: d for d in lines("documents")}
+    counts = Counter(r["doc"] for r in lines("recognition") if r["allow"])
+    assert len(docs) == study.screen["documents"]
+    assert counts.total() == study.survivors[6]
+    notes = json.loads((ROOT / "provenance/source-links.json").read_text(encoding="utf-8"))
+    index, *sections = directory.split("\n### ")
+    assert len(sections) > 1
+    found = []
+    for section in sections:
+        heading, _, table = section.partition("\n")
+        slug = heading.lower().replace(",", "").replace(" ", "-")
+        assert f"[{heading}](#{slug})" in index
+        rows = [line for line in table.splitlines() if re.match(r"^\| \d+ \|", line)]
+        assert rows, heading
+        for row in rows:
+            number, source, matches = row.strip("| ").split(" | ")
+            doc = docs[int(number)]
+            found.append(doc["doc"])
+            url = notes.get(doc["url"], {}).get("url", doc["url"])
+            assert source.startswith(f"[{doc['source']}]({url})")
+            n = counts[doc["doc"]]
+            target = metadata.reader(INFO, "step-7/kept?source=" + number)
+            assert matches == (f"[{n:,}]({target})" if n else "0")
+    assert sorted(found) == sorted(docs)
 
 
 def test_each_step_opens_its_own_counts_and_evidence(study):
@@ -1101,8 +1133,16 @@ def test_sample_counts_and_linked_tables(artifacts, study):
     cohorts = build.pages(INFO, study)["docs/cohorts.md"]
     pages = build.pages(INFO, study)
     assert r"|\n|" not in cohorts
+    intro, directory = pages["docs/surveys.md"].split("\n## Databases\n")
+    assert "](#databases)" in intro
+    assert intro.index("## Painful losses") < intro.index("[Next → ")
+    assert "| Study |" not in intro
+    cohorts_table, checks = directory.split("\n### Separate checks\n")
+    assert "| [INCART]" in checks and "| [Mayo primary biliary cholangitis]" in checks
+    assert len(re.findall(r"^\| \[", cohorts_table, re.M)) == len(study.cohorts)
     for src in study.cohorts:
-        assert next(iter(src["links"].values())) in pages["docs/surveys.md"]
+        url = next(iter(src["links"].values()))
+        assert f"| [{src['title']}]({url}) | {src['country']} | {src['period']} |" in cohorts_table
         assert src["title"] in cohorts
         counts = [
             sum(row[key] for row in study.coverage["waves"] if row["wave"] in src["waves"])

@@ -12,7 +12,7 @@ A review could answer a different question from ours. [Erythrocyte sedimentation
 
 Of 364 measurements, **[259 passed](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#step-8/kept)** and [105 fell out](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#step-8/lost).
 
-## Notable exclusions
+## Painful losses
 
 - [Weaker hand’s best grip](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/7191) — The smaller of two hand maxima differs from grip by side, dominance or asymmetry. Both hands still contribute to the combined result.
 - [Dead hang time](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/59) — One climbing review covers the bar test among 63 tests. A dedicated pooled analysis used narrow climbing edges. Neither establishes a review devoted to the ordinary bar hang.

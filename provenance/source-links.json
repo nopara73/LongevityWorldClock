@@ -36,8 +36,15 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/38900846/",
     "title": "PubMed · wearable measurements"
   },
+  "https://www.who.int/publications/i/item/9789240123557%E2%81%A0": {
+    "url": "https://www.who.int/publications/i/item/9789240123557"
+  },
+  "https://www.olympics.com/ioc/news/the-ioc-consensus-statement-on-periodic-health-evaluation-of-elite-athletes": {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2742466/"
+  },
   "https://www.diamandis.com/longevity-full-book": {
-    "note": "The August 2023 text names the Oura Sleep Score and omega-3 fatty acids. The original link is intermittently unavailable."
+    "url": "https://web.archive.org/web/20260716133014/https://www.diamandis.com/longevity-full-book",
+    "note": "Archived page. The original link is intermittently unavailable."
   },
   "https://www.longevity-tools.com/recommended-blood-tests-for-longevity": {
     "note": "The site may require a browser check."

@@ -12,7 +12,7 @@ We still use age in research, for instance to compare two 55-year-olds. The calc
 
 Of 2,272 measurements, **[2,194 passed](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#step-3/kept)** and [78 fell out](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#step-3/lost).
 
-## Notable exclusions
+## Painful losses
 
 - [Blood PhenoAge](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/6562) — Age contributes to the score alongside nine blood measurements.
 - [GrimAge](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/6574) — The original formula combines DNA methylation estimates with chronological age.

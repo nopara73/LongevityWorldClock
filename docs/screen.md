@@ -56,7 +56,7 @@ For 34 of the 336 sex-specific tests we couldn’t obtain a valid p-value. Some 
 
 [Men’s curves](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#step-10/all?sex=men) · [Women’s curves](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#step-10/all?sex=women) · [Estimates, uncertainty and missing evidence](eligibility.md)
 
-## Notable exclusions
+## Painful losses
 
 - [Fast walking speed](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/6860) (both sexes) — C was 0.455 in men and 0.667 in women. Only 15 comparable pairs were available in women.
 - [Five fast chair rises](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/911) (both sexes) — The adjusted p-value was 1.0000 in men and 0.8371 in women. Neither cleared 0.05.

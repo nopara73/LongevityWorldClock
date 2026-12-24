@@ -378,7 +378,7 @@ function sizeStory(s, d, which) {
         ),
         true,
     );
-    return h + notableExclusions("panel", s) + pages(["fit/" + s, "Fitting the score"], ["bends/" + s, methodNames.bends]);
+    return h + painfulLosses("panel", s) + pages(["fit/" + s, "Fitting the score"], ["bends/" + s, methodNames.bends]);
 }
 
 const short = (x, n = 6) => (x == null ? "—" : String(Number(x.toPrecision(n))).replace("-", "−"));

@@ -16,7 +16,7 @@ We kept [forced vital capacity](https://nopara73.github.io/LongevityWorldClock/r
 
 Of 1,554 measurements, **[479 passed](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#step-6/kept)** and [1,075 fell out](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#step-6/lost).
 
-## Notable exclusions
+## Painful losses
 
 - [Blood lead](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/1512) — Blood lead testing often depends on a recognized exposure risk or access to a specialist laboratory.
 - [Blood cadmium](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/2125) — We couldn’t establish that local providers in most countries routinely offer this trace-metal assay.
