@@ -4,7 +4,7 @@ import json
 from collections import Counter
 from pathlib import Path
 
-from lwc.catalogue import SET_ASIDE, SOURCE_SPAN, indexed, lookup, replay
+from lwc.catalogue import POSITION, SET_ASIDE, SOURCE_SPAN, indexed, lookup, replay
 from lwc.files import ROOT, lines, read_json
 from lwc.inputs import DERIVED, FIELDS, REPLACED, bill, ingredients
 from lwc.trace import Ledger
@@ -32,8 +32,16 @@ ROUNDS = [
         "The standard kidney filtration estimates use age along with a blood test. The laboratory can report creatinine and cystatin C concentrations without knowing anyone’s birthday. Both passed this step.",
     ),
     (
-        "What does the test measure?",
-        "You can walk faster simply by deciding to. You cannot increase your maximum walking speed the same way. We excluded readings that a person could improve by choice alone, even if the change takes time. We kept recorded capacity, involuntary exposures and past events.",
+        TITLES["personal-history"],
+        "Two people with the same lung function can have very different smoking histories. Pack-years count how much someone has smoked. A breathing test measures the lungs today.",
+    ),
+    (
+        TITLES["progression"],
+        "A week of weighings can tell you what someone typically weighs or how much they gained. We kept the average and excluded the change. A timed response to a specified exercise test can still measure current fitness.",
+    ),
+    (
+        TITLES["behavior"],
+        "You can walk faster simply by deciding to. You cannot increase your maximum walking speed the same way. We excluded readings that a person could improve by choice alone, even if the change takes time. We kept tests of capacity and readings of involuntary exposures.",
     ),
     (
         "Can the result change?",
@@ -129,7 +137,7 @@ def catalogue():
             entry["recheck"] = ledger.reviews[key]
         raw[key] = entry
     for k, q in ledger.primary.items():
-        step = next((i for i in range(1, 8) if k not in ledger.stages[i]), None)
+        step = next((i for i in range(1, len(ledger.stages)) if k not in ledger.stages[i]), None)
         rec = {
             **q,
             "exit": step,
@@ -149,7 +157,7 @@ def catalogue():
             if d["exit"] == "joint":
                 d["replace"] = REPLACED[k][0]
             rec[side] = d
-        if all(record[side]["exit"] in (8, 9, 10) for side in SIDES):
+        if all(record[side]["exit"] in range(POSITION["data"], len(FILTERS)) for side in SIDES):
             rec["exit"] = max(record[side]["exit"] for side in SIDES)
     return dict(
         raw=raw,
@@ -215,18 +223,22 @@ def check_counts(browse, study):
                 record = measures[k]["decisions"].get(step)
                 if not record or record["allow"] is not (k in stages[step]):
                     raise ValueError(f"Missing or inconsistent decision for {k} in Step {step + 1}")
-        if sum((r["exit"] or 12) > step for r in measures.values()) != count:
+        if sum((r["exit"] or len(FILTERS)) > step for r in measures.values()) != count:
             raise ValueError(f"Measurement count changed in Step {step + 1}")
-    for i in range(8, len(FILTERS)):
+    for i in range(POSITION["data"], len(FILTERS)):
         counts = study.sex_counts[f"r{i}"]
         groups = [
-            {k for k, r in measures.items() if side in r and r[side]["exit"] not in range(8, i + 1)}
+            {
+                k
+                for k, r in measures.items()
+                if side in r and r[side]["exit"] not in range(POSITION["data"], i + 1)
+            }
             for side in SIDES
         ]
         a, b = groups
         if counts != dict(men=len(a), women=len(b), either=len(a | b), both=len(a & b)):
             raise ValueError(f"Sex-specific counts changed in Step {i + 1}")
-        if sum((r["exit"] or 12) > i for r in measures.values()) != counts["either"]:
+        if sum((r["exit"] or len(FILTERS)) > i for r in measures.values()) != counts["either"]:
             raise ValueError(f"Combined counts changed in Step {i + 1}")
     for side in SIDES:
         fit = study[side]["formula"]
@@ -253,10 +265,10 @@ def for_readers(info, study):
     cited = {
         review["reference"]
         for m in cat["metrics"].values()
-        if (review := m["decisions"].get(7)) and review.get("reference")
+        if (review := m["decisions"].get(POSITION["review"])) and review.get("reference")
     }
     if cited != study.review_titles.keys():
-        raise ValueError("The Step 8 bibliography and cited papers differ")
+        raise ValueError("The Step 10 bibliography and cited papers differ")
     calculators = payload(study)
     models = {}
     for side in SIDES:
@@ -289,6 +301,7 @@ def for_readers(info, study):
         chapters=navigation(),
         exclusions=exclusions(cat),
         filters=FILTERS,
+        positions=POSITION,
         rounds=[
             (label, body.format(dna_scale=study.dna_scale, documents=study.screen["documents"]))
             for label, body in ROUNDS

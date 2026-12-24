@@ -15,19 +15,30 @@ for (const k of Object.keys(raw)) checked(showEntry(k), "entry " + k);
 for (const k of Object.keys(measures)) checked(showMetric(k), "measurement " + k);
 for (const k of Object.keys(book.grouped.rows)) checked(showEntry(k), "grouped label " + k);
 for (const k of Object.keys(book.grouped.lookup)) checked(showMetric(k), "grouped measurement " + k);
+assert.equal(roundNames.length,13);
+assert.equal(book.rounds.length,13);
+assert.deepEqual(Object.values(book.positions).sort((a,b)=>a-b),Array.from({length:13},(_,i)=>i));
+assert.match(showMetric(7044),/Step 4 · Personal history/);
+assert.doesNotMatch(showMetric(7044),/Step 5 · Progression/);
+assert.match(showMetric(7524),/Step 5 · Progression/);
+assert.doesNotMatch(showMetric(7524),/Step 6 · Volition/);
+assert.match(showMetric(6462),/Step 12 · Mortality/);
+assert.match(showEntry(10179), /href="#entry\/13"/);
+assert.match(showEntry(10179), /does not make overnight readings interchangeable/);
+assert.match(showEntry(10183), /first standardized weigh/);
 const sources = showDocs();
 checked(sources, "sources");
-const recognized = catRows(6, "either", "kept");
+const recognized = catRows(8, "either", "kept");
 const bySource = Object.values(book.docs).flatMap(d => {
     const rows = recognizedBy(recognized, d.doc);
-    const link = 'href="#step-7/kept?source=' + d.doc + '">' + fmt(rows.length) + '</a>';
+    const link = 'href="#step-9/kept?source=' + d.doc + '">' + fmt(rows.length) + '</a>';
     assert.equal(sources.includes(link), rows.length > 0, d.source);
     return rows.map(r => r.id);
 });
 assert.deepEqual(bySource.sort(), recognized.map(r => r.id).sort());
-const papers = catRows(7, "either", "all");
+const papers = catRows(9, "either", "all");
 for (const {m,search} of papers) {
-    const d = m.decisions[7];
+    const d = m.decisions[9];
     if (!d.reference) {
         assert.equal(d.allow, false);
         continue;
@@ -50,10 +61,10 @@ assert.equal(catRows(0, "either", "families").length, book.counts.family_rows);
 assert.equal(catRows(0,"either","grouped").length,book.counts.grouped_names);
 assert.equal(Object.keys(book.grouped.lookup).length,book.counts.grouped_metrics);
 assert.equal(groupedByFamily.size,book.counts.groups_with_archive);
-for (let i = 3; i <= 5; ++i) {
+for (let i = 5; i <= 7; ++i) {
     const expected = allMetrics.filter(m => {
         const d = m.decisions[i];
-        return d && (i === 5 ? book.routes[d.route].borderline : d.uncertain);
+        return d && (i === 7 ? book.routes[d.route].borderline : d.uncertain);
     }).map(m => m.metric);
     const actual = catRows(i, "either", "uncertain").map(r => r.id);
     assert.ok(actual.length);
@@ -97,7 +108,7 @@ for (const row of laterRows) {
 }
 assert.match(catalogueGrid([["Vitals", 1]], "inventory/backfilled", "category", "defined"),
     /from=defined&amp;category=Vitals/);
-assert.deepEqual(book.chapters.map(c => c.filters), [...Array.from({length:11}, (_, i) => [i]), ...Array.from({length:8},()=>[])]);
+assert.deepEqual(book.chapters.map(c => c.filters), [...Array.from({length:13}, (_, i) => [i]), ...Array.from({length:8},()=>[])]);
 assert.match(showEntry(9206), /href="#test\/7"/);
 assert.match(showEntry(9206), /href="#test\/8"/);
 assert.match(showEntry(13), /href="#entry\/9038"/);
@@ -107,12 +118,12 @@ assert.doesNotMatch(showEntry(9038), /href="#test\/14"/);
 assert.match(showEntry(9556), /Related measurement table/);
 assert.match(showEntry(9556), /World Falls Guidelines/);
 assert.match(showEntry(9556), /#test\/6850/);
-assert.match(showEntry(9556), /Out · Step 8 · Reviews/);
-assert.deepEqual(book.chapters.flatMap((c,i)=>c.group?[i+1]:[]),[1,3,7,9,12]);
-assert.equal(publicView("r10/kept?sex=women"), "step-11/kept?sex=women");
-assert.equal(catRows(8,"either","new").length,book.newReviews.length);
-assert.deepEqual(book.chapters.slice(11).map(c=>c.view), ["joint","gaps","groups","fit","panel","bends","results","years"]);
-for (const {page} of book.chapters.slice(1, 11)) {
+assert.match(showEntry(9556), /Out · Step 10 · Reviews/);
+assert.deepEqual(book.chapters.flatMap((c,i)=>c.group?[i+1]:[]),[1,3,9,11,14]);
+assert.equal(publicView("r12/kept?sex=women"), "step-13/kept?sex=women");
+assert.equal(catRows(gateIx.data,"either","new").length,book.newReviews.length);
+assert.deepEqual(book.chapters.slice(roundNames.length).map(c=>c.view), ["joint","gaps","groups","fit","panel","bends","results","years"]);
+for (const {page} of book.chapters.slice(1, roundNames.length)) {
     assert.match(painfulLosses(page, "either"), /<summary>Painful losses<\/summary>/);
 }
 assert.match(painfulLosses("screen","women"), /#test\/7074\/women/);
@@ -151,8 +162,8 @@ assert.match(showMetric(558),/#test\/9/);
 assert.match(showMetric(27, "men"),/Higher risk/);
 assert.match(showMetric(52),/Cooper Center/);
 assert.match(showMetric(6693),/Established proxy/);
-for(let i=0;i<11;++i) checked(quick(i), "step "+(i+1)+" examples");
-for(const [stage, view] of [[0,"new"],[5,"unverified"],[6,"proxy"],[6,"added"],[9,"insufficient"]]){
+for(let i=0;i<roundNames.length;++i) checked(quick(i), "step "+(i+1)+" examples");
+for(const [stage, view] of [[0,"new"],[7,"unverified"],[8,"proxy"],[8,"added"],[11,"insufficient"]]){
     const items=catRows(stage,"either",view);
     assert.ok(items.length);
     for(const r of items) checked(roundRows(r,stage,"either",view).join(" "),view+" "+r.id);
@@ -161,23 +172,23 @@ for (const [view, ids, kept] of [
     ["exposure", book.exposures, false],
     ["incidental", book.incidental, true],
 ]) {
-    const rows = catRows(3, "either", view);
+    const rows = catRows(5, "either", view);
     assert.ok(rows.length > 0);
     assert.equal(new Set(rows.map(r => r.id)).size, ids.length);
     assert.deepEqual(rows.map(r => r.m.metric).sort((a,b)=>a-b), ids);
     for (const row of rows) {
-        assert.equal(row.m.decisions[3].allow, kept);
-        const cells = roundRows(row, 3, "either", view);
-        assert.equal(cells.length,roundHeads(3, "either", view).length);
+        assert.equal(row.m.decisions[5].allow, kept);
+        const cells = roundRows(row, 5, "either", view);
+        assert.equal(cells.length,roundHeads(5, "either", view).length);
         checked(cells.join(" "), view + " " + row.id);
     }
 }
 assert.equal(catRows(1,"either","procedure").length,book.counts.corrections.procedure);
 assert.equal(catRows(1,"either","rating").length,book.counts.corrections.rating);
-assert.equal(allMetrics.filter(m=>m.decisions[6]?.allow).length,book.counts.rounds[6]);
+assert.equal(allMetrics.filter(m=>m.decisions[8]?.allow).length,book.counts.rounds[8]);
 for(const m of allMetrics){
     const html=showMetric(m.metric);
-    for(let n=2;n<=7;n++){
+    for(let n=gateIx.age;n<gateIx.data;n++){
         const reached = m.exit == null || m.exit >= n;
         const d=m.decisions[n];
         assert.equal(!!d,reached);
@@ -185,11 +196,15 @@ for(const m of allMetrics){
         if (reached) assert.equal(d.allow,m.exit!==n);
     }
 }
-for (let i = 1; i <= 10; i++) {
-    for (const side of i < 8 ? ["either"] : ["either", ...people]) {
+for (let i = 1; i < roundNames.length; i++) {
+    for (const side of i < gateIx.data ? ["either"] : ["either", ...people]) {
+        for (const view of ["all", "kept", "lost"]) {
+            const headers = roundHeads(i, side, view);
+            assert.ok(headers.every(h => typeof h === "string" && h.trim()), "Missing table heading at step " + (i + 1));
+        }
         const kept = catRows(i, side, "kept"),
             lost = catRows(i, side, "lost");
-        const n = (j) => (j < 8 ? book.counts.rounds[j] : book.bySex["r" + j][side]);
+        const n = (j) => (j < gateIx.data ? book.counts.rounds[j] : book.bySex["r" + j][side]);
         assert.equal(kept.length, n(i), side + " kept, round " + i);
         if (i > 1) assert.equal(kept.length + lost.length, n(i - 1), side + " at risk, round " + i);
         for (const row of [...kept, ...lost]) {
@@ -219,7 +234,7 @@ for (const side of people) {
             assert.ok(robustnessPage.includes(dec(t.estimates.all.c)));
         }
     }
-    const chosen = catRows(10, side, "selected").map((v) => v.id);
+    const chosen = catRows(gateIx.consistency, side, "selected").map((v) => v.id);
     assert.deepEqual(chosen.sort(), data.example.terms.map((t) => t.metric).sort());
     for (const view of [
         byModel,

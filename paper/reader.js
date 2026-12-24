@@ -55,13 +55,14 @@ function renderView() {
     document.body.className = "";
     const section = sections.findIndex((g) => Object.hasOwn(g, page));
     // Old release links used the workbook order. Preserve the subject of each bookmark.
-    const historic = [0, 1, 6, 2, 3, 5, 7, 4, 8, 9, 10, 9];
-    const stepRoute = /^step-([1-9]|1[0-2])$/.exec(page);
+    const historic = [0, 1, gateIx.recognition, gateIx.age, gateIx.behavior, gateIx.access,
+        gateIx.review, gateIx.change, gateIx.data, gateIx.mortality, gateIx.consistency, gateIx.mortality];
+    const stepRoute = /^step-([1-9]\d*)$/.exec(page);
     const oldRoute = /^r([1-9]|1[01])$/.exec(page);
-    if (page === "inventory" || stepRoute || oldRoute) {
-        const i = oldRoute ? historic[+oldRoute[1]] : stepRoute ? (+stepRoute[1]===12 ? 9 : +stepRoute[1] - 1) : 0;
+    if (page === "inventory" || (stepRoute && +stepRoute[1] <= roundNames.length) || oldRoute) {
+        const i = oldRoute ? historic[+oldRoute[1]] : stepRoute ? +stepRoute[1] - 1 : 0;
         ix = chapterOf(i);
-        if (i >= 8 && people.includes(side)) document.body.className = s;
+        if (i >= gateIx.data && people.includes(side)) document.body.className = s;
         browserPage(i, next, params);
     } else if (page === "entry" && /^\d+$/.test(next)) {
         ix = 0;
@@ -73,10 +74,10 @@ function renderView() {
         markup = showMetric(Number(next), people.includes(detail) ? detail : null);
         if (people.includes(detail)) s = detail;
     } else if (page === "sources") {
-        ix = chapterOf(6);
+        ix = chapterOf(gateIx.recognition);
         markup = showDocs();
     } else if (page === "surveys") {
-        ix = chapterOf(8);
+        ix = chapterOf(gateIx.data);
         markup = showSurveys();
     } else if (section >= 0) {
         const root = section === 0 ? page : section === 1 ? "results" : "years";

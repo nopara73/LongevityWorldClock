@@ -17,7 +17,7 @@ function byModel(s, d) {
         ? prior.toSorted((a, b) => rank(b) - rank(a))
         : [...prior].sort((a, b) => rank(b) - rank(a));
     let h = step(
-        "Step 12 · Inputs",
+        "Step 14 · Inputs",
         "How many measurements would the full model take?",
         "Weight and grip strength give us a third number, grip per kilogram. Reusing either reading in a ratio does not require measuring it twice.",
     );
@@ -85,7 +85,7 @@ function byModel(s, d) {
     return (
         h +
         pages(
-            ["r10/all?sex=" + s, "See the individual tests"],
+            ["r12/all?sex=" + s, "See the individual tests"],
             ["gaps/" + s, methodNames.gaps],
         )
     );
@@ -94,7 +94,7 @@ function fillStory(s, d) {
     const f = d.factors,
         expl = d.audit.one_test.find((t) => t.metric === 106) || d.audit.one_test[0];
     let h = step(
-        "Step 13 · Missing tests",
+        "Step 15 · Missing tests",
         "How do you compare tests given years apart?",
         "A laboratory may run one test only for people who fasted. Even if others had different tests, a shared measurement can connect the two sets of records.",
     );
@@ -200,7 +200,7 @@ function groups(s, d, which) {
         coeff = f.weights,
         ids = f.ids;
     let h = step(
-        "Step 14 · Shared information",
+        "Step 16 · Shared information",
         "How many votes should waist size get?",
         "Several ratios contain the same waist measurement. If we let every version count equally, making more ratios can change the result without measuring anything new.",
     );
@@ -236,7 +236,7 @@ function groups(s, d, which) {
 function fitting(s, d) {
     const t = book.tuning.results.find((r) => r.sex === d.curves.sex && r.family === "primary");
     let h = step(
-        "Step 15 · Fitting the score",
+        "Step 17 · Fitting the score",
         "Learning from pairs of peers",
         "In each pair, one person died while the other was still being followed. The model adds the contributions of the measurements. We want the person who died first to receive the higher score.",
     );
@@ -268,7 +268,7 @@ function sizeStory(s, d, which) {
         u = d.audit.budgets[j],
         a = d.audit.budgets[sel - 1];
     let h = step(
-        "Step 16 · Panel size",
+        "Step 18 · Panel size",
         "What would we lose by doing fewer tests?",
         "A coin flip already gets half the pairs right. We asked how many readings preserved 95% of the improvement above that starting point.",
     );
@@ -547,7 +547,7 @@ function bends(s, d, which) {
           );
     const turns = c.shapes.filter((sh) => sh.turns.length).length;
     let h = step(
-        "Step 17 · Risk curves",
+        "Step 19 · Risk curves",
         "Can too little and too much both matter?",
         `A straight line can only reward or penalize more. We let each term bend. In ${s}, ${turns} of ${t.length} fitted terms changed direction inside the data.`,
     );
@@ -613,7 +613,7 @@ function results(s, d) {
         p = d.path.panels;
     const ratios = r.retained;
     let h = step(
-        "Step 18 · Testing the clock",
+        "Step 20 · Testing the clock",
         "Could the shorter list keep 95% of the gain?",
         `On the internal test it kept ${pct(ratios.fraction)} in ${s}. The 95% interval runs from ${pct(ratios.lo)} to ${pct(ratios.hi)}. ${ratios.lo>=.95?"The lower bound reaches the target.":ratios.hi<.95?"The interval falls short of the target.":"The interval includes the target."}`,
     );
@@ -676,7 +676,7 @@ function direct(s, d) {
         n = a.measured.n;
     const path = d.path;
     let h = step(
-        "Step 18 · Testing the clock",
+        "Step 20 · Testing the clock",
         "Who took every test?",
         n ? `We could apply the calculator to ${fmt(n)} ${s} using their own readings. These records gave ${fmt(a.measured.pairs)} comparable pairs.` :
             `We could not find a single person with all ${path.panels.small.fields.length} readings in the internal test. The result with estimates cannot tell us how well the exact calculator will work in someone who supplies every input.`,
@@ -728,7 +728,7 @@ function robustness(s, d) {
     const a = d.audit,
         b = d.later;
     let h = step(
-        "Step 18 · Testing the clock",
+        "Step 20 · Testing the clock",
         "What if illness is already changing the readings?",
         "A person near death may have lost weight before the exam. We repeated the test starting with people who were still alive and under observation two or five years later.",
     );
@@ -793,13 +793,13 @@ function robustness(s, d) {
         true,
     );
     const rows = Object.values(d.tests).filter(r=>r.nonlinear).sort((a, b) => (b.nonlinear.c ?? -1) - (a.nonlinear.c ?? -1));
-    h += "<h2>What if the curve could turn more than once?</h2><p>For each measurement we compared the Step 10 spline with a curve fitted using the clock’s method. Both ranked the same internal test pairs, using actual readings. The decision column includes the medical check. These comparisons played no part in selection.</p>";
+    h += "<h2>What if the curve could turn more than once?</h2><p>For each measurement we compared the Step 12 spline with a curve fitted using the clock’s method. Both ranked the same internal test pairs, using actual readings. The decision column includes the medical check. These comparisons played no part in selection.</p>";
     h += explain(
         "See all " + rows.length + " individual checks",
         table(
             [
                 "Measurement",
-                "Steps 10–11",
+                "Steps 12–13",
                 "People",
                 "Deaths",
                 "Pairs",
@@ -846,7 +846,7 @@ function revisions(s) {
     const all=book.editions, now=all.current[s];
     const studies = {current:"Main study", community:"Without patient cohorts",documents:"Without uses credited to sources " + book.aside.span};
     let h = step(
-        "Step 18 · Testing the clock",
+        "Step 20 · Testing the clock",
         "How much do the sources matter?",
         "We repeated the entire analysis with two changes, one at a time. We removed the clinical cohorts to see how much the clock depended on patients with known illness. We also checked how much the choice of recommendations mattered.",
     );
@@ -858,7 +858,7 @@ function revisions(s) {
     h += "<p>These overall C-indices allow estimated readings. Complete records count people in the internal test who supplied every reading. The ages use the same fictional person and the age scale learned for each fit.</p>";
     const descriptions={
         community:"We excluded patient cohorts from both training and testing. The remaining studies still include people with health conditions.",
-        documents:"We set aside support from "+pathLink("step-7/added",book.aside.sources.length + " of the " + book.counts.documents + " sources")+". We used only the documented recommendations. We didn’t search the other sources again.",
+        documents:"We set aside support from "+pathLink("step-9/added",book.aside.sources.length + " of the " + book.counts.documents + " sources")+". We used only the documented recommendations. We didn’t search the other sources again.",
     };
     h+="<p>Each comparison below uses identical participants and survival pairs for the two fits. Positive differences favor the main study. A dash means we couldn’t estimate that result.</p>";
     for(const key of Object.keys(descriptions)){
@@ -922,7 +922,7 @@ function ageExample(s, d, which) {
         result = evaluate(m, profile),
         S = result.score;
     let h = step(
-        "Step 19 · From a score to years",
+        "Step 21 · From a score to years",
         "Follow one person through the equation",
         `Our fictional example gives ${dec(result.years, 1)} years. You can check every contribution below, or ${further(book.latest + "#example/" + s, "open this example in the live calculator")} and change a reading.`,
     );
@@ -994,7 +994,7 @@ function distribution(s, d) {
         q = r.synthetic,
         a = r.annual;
     let h = step(
-        "Step 19 · Reference years",
+        "Step 21 · Reference years",
         "Why doesn’t the typical 20-year-old score 20?",
         `A score can be typical at several ages. Instead of picking one of them, give each adult year equal weight. Start at 18 and add the share at each age with a lower score.`,
     );
@@ -1089,7 +1089,7 @@ function recovery(s, d) {
     const r = d.reference,
         rows = Object.values(r.recovery);
     let h = step(
-        "Step 19 · Missing readings in the reference",
+        "Step 21 · Missing readings in the reference",
         "What goes wrong if you guess once?",
         `A good single guess often lands near the middle. Guessing once for everyone can make the reference look too uniform and leave extreme scores looking rarer than they really are.`,
     );
@@ -1140,7 +1140,7 @@ function projection(s, d) {
     const r = d.reference,
         S = r.sensitivity;
     let h = step(
-        "Step 19 · Older ages",
+        "Step 21 · Older ages",
         "Why the clock can go past 80",
         `If the last reference age were 79, the most we could add to 18 would be 62. Even the highest scores would stop at 80. Continuing beyond that point requires an assumption.`,
     );

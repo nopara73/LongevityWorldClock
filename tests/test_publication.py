@@ -129,21 +129,21 @@ def test_readme_contract(study):
 
 Three steps in particular lend themselves to personalization.
 
-- **[Step 6 — Accessibility](docs/access.md).** If you already get an annual DEXA scan, you have little reason to exclude it.
-- **[Step 7 — Recommendations](docs/recognition.md).** You may be familiar with guidelines and recommendations we overlooked.
-- **[Step 9 — Databases](docs/surveys.md).** If you have access to better data, you might be able to identify better targets.
+- **[Step 8 — Accessibility](docs/access.md).** If you already get an annual DEXA scan, you have little reason to exclude it.
+- **[Step 9 — Recommendations](docs/recognition.md).** You may be familiar with guidelines and recommendations we overlooked.
+- **[Step 11 — Databases](docs/surveys.md).** If you have access to better data, you might be able to identify better targets.
 
 Just point your clanker at this repository, tell it what you’d change and let it get to work."""
     )
-    for i in (6, 7, 9):
+    for i in (8, 9, 11):
         path = f"docs/{STEPS[i - 1][1]}.md"
         assert f"]({path})" in blocks[end + 2]
         assert generated[path].startswith("# " + STEPS[i - 1][0])
     assert tail[::2] == [f"### {label}" for label in GROUPS.values()]
-    assert [int(group.split(".", 1)[0]) for group in tail[1::2]] == [1, 3, 7, 9, 12]
+    assert [int(group.split(".", 1)[0]) for group in tail[1::2]] == [1, 3, 9, 11, 14]
     steps = [line for group in tail[1::2] for line in group.splitlines()]
-    assert len(steps) == len(set(page for title, page in STEPS)) == 19
-    assert len(tail) == 10 and all(("<br>" in row) == (i < 11) for i, row in enumerate(steps))
+    assert len(steps) == len(set(page for title, page in STEPS)) == 21
+    assert len(tail) == 10 and all(("<br>" in row) == (i < 13) for i, row in enumerate(steps))
     for step, line in enumerate(steps, 1):
         if "<br>" in line:
             view = "inventory/individual" if step == 1 else f"step-{step}/kept"
@@ -170,66 +170,88 @@ Just point your clanker at this repository, tell it what you’d change and let 
         "are chronologically gives it part of the answer. We therefore exclude age-dependent "
         f"biomarkers. [{study.survivors[2]:,} biomarkers]({metadata.reader(INFO, 'step-3/kept')}) remain."
     )
-    steps[3], behavior = steps[3].split("<br>")
-    assert steps[3] == "4. [Eliminate measurements of volition](docs/behavior.md)"
+    for n, title, slug, sentence in [
+        (
+            4,
+            "personal history",
+            "personal-history",
+            "We want to know what shape you’re in, regardless of how you got there.",
+        ),
+        (
+            5,
+            "progression",
+            "progression",
+            "We want to know what shape you’re in, regardless of whether you’re getting better or worse.",
+        ),
+    ]:
+        steps[n - 1], copy = steps[n - 1].split("<br>")
+        assert steps[n - 1] == f"{n}. [Eliminate measurements of {title}](docs/{slug}.md)"
+        assert (
+            copy
+            == f"{sentence} [{study.survivors[n - 1]:,} biomarkers]({metadata.reader(INFO, f'step-{n}/kept')}) remain."
+        )
+    steps[5], behavior = steps[5].split("<br>")
+    assert steps[5] == "6. [Eliminate measurements of volition](docs/behavior.md)"
     assert behavior == (
         "You can walk faster simply by deciding to. You cannot increase your maximum walking "
         "speed the same way. We exclude measurements that can be improved by an act of will alone. "
-        f"[{study.survivors[3]:,} biomarkers]({metadata.reader(INFO, 'step-4/kept')}) remain."
+        f"[{study.survivors[5]:,} biomarkers]({metadata.reader(INFO, 'step-6/kept')}) remain."
     )
-    steps[4], modifiability = steps[4].split("<br>")
+    steps[6], modifiability = steps[6].split("<br>")
     assert modifiability == (
         "We want targets we can actually do something about. "
-        f"[{study.survivors[4]:,} biomarkers]({metadata.reader(INFO, 'step-5/kept')}) remain."
+        f"[{study.survivors[6]:,} biomarkers]({metadata.reader(INFO, 'step-7/kept')}) remain."
     )
-    steps[5], access = steps[5].split("<br>")
+    steps[7], access = steps[7].split("<br>")
     assert access == (
         "We want measurements that are widely available. "
         "To make this less arbitrary, we use routine bloodwork as our benchmark for "
         "accessibility."
-        f" [{study.survivors[5]:,} biomarkers]({metadata.reader(INFO, 'step-6/kept')}) remain."
+        f" [{study.survivors[7]:,} biomarkers]({metadata.reader(INFO, 'step-8/kept')}) remain."
     )
-    steps[6], use = steps[6].split("<br>")
-    assert steps[6] == "7. [Require a recommended use](docs/recognition.md)"
+    steps[8], use = steps[8].split("<br>")
+    assert steps[8] == "9. [Require a recommended use](docs/recognition.md)"
     assert use == (
         "We excluded measurements with no documented recommendation for their use. "
-        f"[{study.survivors[6]:,} biomarkers]({metadata.reader(INFO, 'step-7/kept')}) remain."
+        f"[{study.survivors[8]:,} biomarkers]({metadata.reader(INFO, 'step-9/kept')}) remain."
     )
-    steps[7], research = steps[7].split("<br>")
+    steps[9], research = steps[9].split("<br>")
     assert (
-        steps[7] == "8. [Require a dedicated systematic review or meta-analysis](docs/reviews.md)"
+        steps[9] == "10. [Require a dedicated systematic review or meta-analysis](docs/reviews.md)"
     )
     assert research == (
         "We want well-researched biomarkers. We use the existence of a dedicated "
         "systematic review or meta-analysis as a proxy for that. "
-        f"[{study.survivors[7]:,} biomarkers]({metadata.reader(INFO, 'step-8/kept')}) remain."
-    )
-    steps[8], description = steps[8].split("<br>")
-    assert steps[8] == "9. [Acquire age and mortality data](docs/surveys.md)"
-    assert description == (
-        "We need to know each person’s age and sex at the time of measurement, how long they were followed and whether they died during that period. "
-        f"[{study.survivors[8]:,} biomarkers]({metadata.reader(INFO, 'step-9/kept')}) remain."
-    )
-    steps[9], description = steps[9].split("<br>")
-    assert steps[9] == "10. [Require mortality prediction among peers](docs/screen.md)"
-    assert description == (
-        "We can argue endlessly about what constitutes good health. Death leaves considerably less room for interpretation. "
         f"[{study.survivors[9]:,} biomarkers]({metadata.reader(INFO, 'step-10/kept')}) remain."
     )
     steps[10], description = steps[10].split("<br>")
+    assert steps[10] == "11. [Acquire age and mortality data](docs/surveys.md)"
+    assert description == (
+        "We need to know each person’s age and sex at the time of measurement, how long they were followed and whether they died during that period. "
+        f"[{study.survivors[10]:,} biomarkers]({metadata.reader(INFO, 'step-11/kept')}) remain."
+    )
+    steps[11], description = steps[11].split("<br>")
+    assert steps[11] == "12. [Require mortality prediction among peers](docs/screen.md)"
+    assert description == (
+        "We can argue endlessly about what constitutes good health. Death leaves considerably less room for interpretation. "
+        f"[{study.survivors[11]:,} biomarkers]({metadata.reader(INFO, 'step-12/kept')}) remain."
+    )
+    steps[12], description = steps[12].split("<br>")
     assert (
-        steps[10]
-        == "11. [Require consistency with established medical knowledge](docs/direction.md)"
+        steps[12]
+        == "13. [Require consistency with established medical knowledge](docs/direction.md)"
     )
     assert description == (
         "If our data suggest that higher LDL cholesterol is better, we’d rather question our data than recommend raising LDL cholesterol. "
-        f"[{study.survivors[10]:,} biomarkers]({metadata.reader(INFO, 'step-11/kept')}) remain."
+        f"[{study.survivors[12]:,} biomarkers]({metadata.reader(INFO, 'step-13/kept')}) remain."
     )
-    assert all("<br>" not in step for step in steps[11:])
+    assert all("<br>" not in step for step in steps[13:])
     assert [page for title, page in STEPS] == [
         "inventory",
         "filters",
         "age-dependency",
+        "personal-history",
+        "progression",
         "behavior",
         "modifiability",
         "access",
@@ -255,7 +277,7 @@ Just point your clanker at this repository, tell it what you’d change and let 
         if i < len(steps):
             assert f"[Next → {STEPS[i][0]}]({STEPS[i][1]}.md)" in generated[m[2]]
     assert "inventory" in steps[0] and "years" in steps[-1]
-    assert GROUPS[9] == "What makes a longevity biomarker?"
+    assert GROUPS[11] == "What makes a longevity biomarker?"
     assert generated["docs/screen.md"].startswith(
         "# Require mortality prediction among peers\n\n"
         + "Given two people, can we predict which one will die first using this biomarker alone?\n\nA biomarker could do that simply by telling us who’s older. So we control for age.\n\nBut why not control for smoking as well?\n\nBecause we want our biomarkers to capture the effects of smoking.\n\nDon’t we want them to capture the effects of aging as well? Isn’t that the whole point of a biological aging clock?\n\nWe control for how old you are chronologically. If that also controls for how old you are biologically, we might as well wrap up this entire research project."
@@ -291,23 +313,23 @@ def test_painful_losses_link_the_exact_decisions(study):
     pages = build.pages(INFO, study)
     for step, (_, slug) in enumerate(STEPS, 1):
         page = pages[f"docs/{slug}.md"]
-        if step not in (*range(2, 13), 16):
+        if step not in (*range(2, 15), 18):
             assert "## Painful losses" not in page
             continue
         title = {
-            12: "Readings represented by another measurement",
-            16: "Finalists left out of the shorter equations",
+            14: "Readings represented by another measurement",
+            18: "Finalists left out of the shorter equations",
         }.get(step, "Painful losses")
         block = page.split("## " + title + "\n\n")[1].split("\n\n[Next → ")[0]
         rows = block.partition("\n\n")[0].splitlines()
-        if step == 12:
+        if step == 14:
             assert len(rows) == 1 and "#test/6636" in rows[0]
         else:
             assert len(rows) >= 3
         for row in rows:
             assert row.startswith("- [") and " — " in row
             assert metadata.reader(INFO, "") in row
-            if step >= 9:
+            if step >= 11:
                 assert any(f"({label})" in row for label in ("both sexes", *SIDES))
     assert "For families such as circulating proteins" not in pages["docs/modifiability.md"]
     assert "#test/98) (both sexes)" in pages["docs/screen.md"]
@@ -316,7 +338,7 @@ def test_painful_losses_link_the_exact_decisions(study):
     assert "#entry/8407)" in pages["docs/filters.md"]
 
 
-def test_guidelines_are_grouped_and_link_their_own_step_7_decisions(study):
+def test_guidelines_are_grouped_and_link_their_own_step_9_decisions(study):
     page = build.pages(INFO, study)["docs/recognition.md"]
     body, directory = page.split("\n## Guidelines and recommendations\n")
     assert body.index("## Painful losses") < body.index("[Next → ")
@@ -324,7 +346,7 @@ def test_guidelines_are_grouped_and_link_their_own_step_7_decisions(study):
     docs = {d["doc"]: d for d in lines("documents")}
     counts = Counter(r["doc"] for r in lines("recognition") if r["allow"])
     assert len(docs) == study.screen["documents"]
-    assert counts.total() == study.survivors[6]
+    assert counts.total() == study.survivors[8]
     notes = json.loads((ROOT / "provenance/source-links.json").read_text(encoding="utf-8"))
     index, *sections = directory.split("\n### ")
     assert len(sections) > 1
@@ -342,7 +364,7 @@ def test_guidelines_are_grouped_and_link_their_own_step_7_decisions(study):
             url = notes.get(doc["url"], {}).get("url", doc["url"])
             assert source.startswith(f"[{doc['source']}]({url})")
             n = counts[doc["doc"]]
-            target = metadata.reader(INFO, "step-7/kept?source=" + number)
+            target = metadata.reader(INFO, "step-9/kept?source=" + number)
             assert matches == (f"[{n:,}]({target})" if n else "0")
     assert sorted(found) == sorted(docs)
 
@@ -362,30 +384,29 @@ def test_recommendation_and_volition_history_stays_separate(study):
     assert len(set(check["entered4"])) == check["counts"][2]
     assert len(set(check["step4"])) == check["counts"][3]
     assert set(check["step4"]) <= set(check["entered4"])
-    assert len(study.passed_volition) == study.survivors[3]
+    assert len(study.passed_volition) == study.survivors[5]
     text = build.pages(INFO, study)["docs/screen-history.md"]
+    from lwc.compare_access import BEFORE_STATE, BEFORE_STATE_LOCK
+    from lwc.editions import aligned
+
+    prev = study.editions["previous"]
+    assert prev["edition"] == BEFORE_STATE and prev["lock"] == BEFORE_STATE_LOCK
     section = text.split("## The change from age trends to mortality")[0]
-    entries = set(check["changes_from_97"][0]["added"])
+    assert f"/blob/{BEFORE_STATE}/docs/screen-history.md" in section
+    entries = set(study.editions["from_previous"][0]["added"])
     assert set(map(int, re.findall(r"#entry/(\d+)\)", section))) == entries
-    entered, passed = set(check["entered4"]), set(check["step4"])
-    switched = (passed ^ study.passed_volition) & entered & study.entered_volition
-    fresh = study.entered_volition - entered
-    panel = section.split(
-        f"See all {len(switched)} changed decisions and {len(fresh)} new Step 4 entrants</summary>"
-    )[1].split("</details>")[0]
-    actual = list(map(int, re.findall(r"#test/(\d+)\)", panel)))
-    assert sorted(actual) == sorted(switched | fresh)
-    assert (
-        f"| Step | {GUIDELINES97} | 100 sources · original Step 4 | {INFO['version']} |" in section
-    )
-    for n in range(8):
-        row = next(line for line in section.splitlines() if line.startswith(f"| {n + 1}. "))
-        assert row.endswith(
-            " | ".join(f"{run['counts'][n]:,}" for run in (before, check, after)) + " |"
-        )
+    assert f"| Criterion | {BEFORE_STATE} | {INFO['version']} |" in section
+    for old, n, d in zip(
+        aligned(prev["counts"]), after["counts"], study.editions["from_previous"], strict=True
+    ):
+        if old is None:
+            assert d is None and f"| — | {n:,} | New filter |" in section
+        else:
+            assert f"| {old:,} | {n:,} | {n - old:+,} |" in section
+            assert old + len(d["added"]) - len(d["removed"]) == n
     for side in SIDES:
         for split in ("audit", "later"):
-            paired = before["paired"][side][split]["all"]
+            paired = prev["paired"][side][split]["all"]
             assert f"| {paired['n']:,} | {paired['deaths']:,} | {paired['pairs']:,} |" in section
         for k, file in (("equation", "formula-primary"), ("scale", "years")):
             assert after[side][k] == sha256(ROOT / f"results/{file}-{side}.json")
@@ -398,12 +419,14 @@ def test_each_step_opens_its_own_counts_and_evidence(study):
     history = pages["docs/screen-history.md"]
     assert INFO["version"] in history and study.editions["baseline"]["edition"] in history
     assert "Difference across editions" in history and "Removed here" in history
-    for step, (title, slug) in enumerate(STEPS[:11], 1):
+    for step, (title, slug) in enumerate(STEPS[:13], 1):
         body = pages[f"docs/{slug}.md"]
         n = study.survivors[step - 1]
         assert body.startswith("# " + title + "\n")
-        if step <= 8:
-            previous = study.editions["baseline"]["counts"][step - 1]
+        if step <= 10 and step not in (4, 5):
+            from lwc.editions import aligned
+
+            previous = aligned(study.editions["baseline"]["counts"])[step - 1]
             assert f"| {previous:,} | {n:,} | {n - previous:+,} |" in history
         if step >= 3:
             before = study.survivors[step - 2]
@@ -420,7 +443,7 @@ def test_each_step_opens_its_own_counts_and_evidence(study):
             assert f"[{n:,} distinct objective measurements]" in body
             continue
         before = study.survivors[step - 2]
-        if step <= 8:
+        if step <= 10:
             assert f"[{n:,} passed]({url}/kept)" in body
             assert f"[{before - n:,} fell out]({url}/lost)" in body
             continue
@@ -809,7 +832,7 @@ def test_reader_matches_the_released_study(artifacts, study):
     anchors = set()
     for body in pages.values():
         anchors.update(re.findall(re.escape(metadata.reader(INFO, "")) + r"([^\s)]+)", body))
-    assert {"inventory", "step-11", "years/men", "years/women"} <= anchors
+    assert {"inventory", "step-13", "years/men", "years/women"} <= anchors
     valid_views = (
         {
             "entry",
@@ -824,8 +847,8 @@ def test_reader_matches_the_released_study(artifacts, study):
             "projection",
             "recovery",
         }
-        | {chapter["view"] for chapter in edition["chapters"][11:]}
-        | {f"step-{n}" for n in range(2, 12)}
+        | {chapter["view"] for chapter in edition["chapters"][13:]}
+        | {f"step-{n}" for n in range(2, 14)}
     )
     for anchor in anchors:
         name, _, key = anchor.partition("?")[0].partition("/")
@@ -1039,21 +1062,23 @@ def test_training_weights_distinguish_new_us_and_international_data(artifacts, s
 
 
 def test_paper_examples_follow_actual_first_exclusions(artifacts, study):
-    # Steps 4–8 use these tests as illustrations in the printed tables and text.
+    # Steps 4–10 use these tests as illustrations in the printed tables and text.
     for step, readings in {
-        4: {67, 64, 11, 7008, 799, 41},
-        5: {7044},
-        6: {7182, 7279, 6476, 117, 1771},
-        8: {6693},
+        4: {7044, 6707, 6835},
+        5: {7522, 7523, 7524, 7561, 6582},
+        6: {67, 64, 11, 7008, 799, 41},
+        7: {99, 6623, 1770},
+        8: {7182, 7279, 6476, 117, 1771},
+        10: {6693},
     }.items():
         assert all(study.first_exclusion[k] == step for k in readings)
     assert {39, 135} <= set(study.screen["ids"])
     assert {6860, 7478, 111, 1512} <= study.passed_volition
-    assert all(study.first_exclusion.get(k, 9) > 6 for k in (52, 82, 6693))
+    assert all(study.first_exclusion.get(k, 11) > 8 for k in (52, 82, 6693))
     pdf = PdfReader(artifacts / metadata.PDF)
     content = " ".join(section(pdf, "literature").extract_text().split())
-    assert "Ground contact time Unexamined Unexamined Excluded in Step 4" in content
-    assert "Estimated oxygen uptake Yes None verified Excluded in Step 8" in content
+    assert "Ground contact time Unexamined Unexamined Excluded in Step 6" in content
+    assert "Estimated oxygen uptake Yes None verified Excluded in Step 10" in content
     assert "Distance run Yes Yes Eligible" in content
 
 
@@ -1068,7 +1093,7 @@ def test_readme_path_through_the_paper(artifacts, study):
     assert "Entries left" not in body and "RESULTS AT A GLANCE" not in body
     assert all(f"{v:,}" not in body for v in study.survivors if v > 1000)
     order = [f.__name__ for f in manuscript.pages()]
-    ends = {10: "single", 18: "results", 19: "scorecard_women"}
+    ends = {12: "single", 20: "results", 21: "scorecard_women"}
     destinations = {
         ref.get_object()["/Contents"]: ref.get_object()["/Dest"][0]
         for ref in index["/Annots"]
@@ -1122,9 +1147,14 @@ def test_inventory_and_holdout_tables_agree_with_freeze(artifacts, study):
     for i, (_, n) in enumerate(zip(FILTERS, study.survivors, strict=True)):
         start = f"{study.survivors[i - 1]:,}" if i else "—"
         prev = study.editions["baseline"]
-        if i < 8:
-            old = prev["counts"][i]
-            assert f"| {old:,} | {n:,} | {n - old:+,} |" in history
+        if i < 10:
+            from lwc.editions import aligned
+
+            old = aligned(prev["counts"])[i]
+            if old is None:
+                assert i in (3, 4) and f"| — | {n:,} | New filter |" in history
+            else:
+                assert f"| {old:,} | {n:,} | {n - old:+,} |" in history
         else:
             sex = study.sex_counts[f"r{i}"]
             assert " | ".join(str(sex[k]) for k in (*SIDES, "either", "both")) + " |" in history
@@ -1134,9 +1164,9 @@ def test_inventory_and_holdout_tables_agree_with_freeze(artifacts, study):
                 f"| {start} | [{lost:,}]({metadata.reader(INFO, f'r{i}/lost')}) | [{n:,}]({metadata.reader(INFO, f'r{i}/kept')}) |"
                 in history
             )
-        page = section(pdf, PAPER_CHAPTERS[i + 1] if i != 9 else "single")
+        page = section(pdf, PAPER_CHAPTERS[i + 1] if i != 11 else "single")
         body = " ".join(page.extract_text().split())
-        if i <= 7:
+        if i <= 9:
             assert f"{n:,}" in body
             assert f"| {n:,} |" in appendix
             if i >= 2:
@@ -1255,7 +1285,7 @@ def test_curve_uncertainty_and_separate_clinical_checks(artifacts, study):
         in checks
     )
     direction = pages["docs/direction.md"]
-    assert f"would leave {counts['either']} of the {study.survivors[10]} biomarkers" in direction
+    assert f"would leave {counts['either']} of the {study.survivors[12]} biomarkers" in direction
     page = " ".join(
         section(PdfReader(artifacts / metadata.PDF), "direction").extract_text().split()
     )

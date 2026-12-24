@@ -68,7 +68,7 @@ def worked(doc, s, side):
     share = d["reference"]["annual"][50 - 18]["synthetic_fraction"]
     code = "f" if m else "g"
     y = doc.begin(
-        "Step 19   /   Worked examples",
+        "Step 21   /   Worked examples",
         "From readings to years   /   " + ("Men" if m else "Women"),
         f"This fictional {profile} supplied {len(data)} readings. The equation turns them into "
         f"{len(d['formula']['terms'])} terms. The last column adds them up. "
@@ -142,7 +142,7 @@ def worked(doc, s, side):
 def reference_years(doc, s):
     m, w = (s[side]["reference"] for side in SIDES)
     y = doc.begin(
-        "Step 19   /   Interpreting a score",
+        "Step 21   /   Interpreting a score",
         "From a mortality score to years",
         "Some people score below the median at every age. Matching them to the age group "
         "with the nearest median would give nearly all of them the same answer.",

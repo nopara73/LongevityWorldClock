@@ -10,7 +10,7 @@ def refits(doc, s):
     runs = s.editions
     now = runs["current"]
     skip = sum(src["clinical"] for src in s.cohorts)
-    doc_change = now["counts"][6] - runs["documents"]["counts"][6]
+    doc_change = now["counts"][8] - runs["documents"]["counts"][8]
     y = doc.begin(
         "Appendix   /   Sensitivity to sources",
         "How source selection affects the equations",
@@ -20,12 +20,12 @@ def refits(doc, s):
     y = doc.para(
         y,
         f"Leaving out the {skip} patient cohorts removed {now['linked'] - runs['community']['linked']:,} examination records. "
-        "We repeated Steps 9–19 and compared predictions on people from the remaining studies.",
+        "We repeated Steps 11–21 and compared predictions on people from the remaining studies.",
     )
     y = doc.para(
         y + 5,
         "We also checked how the choice of guidelines affected selection. Setting aside "
-        f"recommendations from {len(SET_ASIDE)} sources (documents {SOURCE_SPAN}) removed {doc_change} measurements at Step 7. We used all the "
+        f"recommendations from {len(SET_ASIDE)} sources (documents {SOURCE_SPAN}) removed {doc_change} measurements at Step 9. We used all the "
         "cohorts and repeated the remaining steps without seeking substitute recommendations.",
     )
     alternatives = [

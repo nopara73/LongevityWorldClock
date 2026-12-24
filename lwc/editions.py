@@ -6,9 +6,12 @@ from collections import Counter
 from pathlib import Path
 
 from .age import counts
+from .catalogue import CRITERIA, GATES, POSITION
 from .compare_access import (
     ACCESS_ONLY,
     BEFORE,
+    BEFORE_STATE,
+    BEFORE_STATE_LOCK,
     CLINICAL_CONTROL,
     GUIDELINES97,
     GUIDELINES97_LOCK,
@@ -116,10 +119,15 @@ def early(folder):
             return [json.loads(x) for x in f]
 
     votes = lines("decisions")
+    gates = result_at(folder / "results", "screen")["criteria"][2:]
+    if gates not in (
+        list(GATES),
+        [g for g in GATES if g not in ("personal_history", "progression")],
+    ):
+        raise ValueError("Unknown order of assessment")
     inv = lines("inventory")
     stage = [[x["raw"] for x in inv if "family" not in x]] + [
-        sorted(r["metric"] for r in votes if gate in r)
-        for gate in ("age", "behavior", "change", "access", "recognition", "review")
+        sorted(r["metric"] for r in votes if gate in r) for gate in gates
     ]
     stage.append(result_at(folder / "results", "screen")["ids"])
     if list(map(len, stage)) != result_at(folder / "results", "screen")["rounds"]:
@@ -127,7 +135,58 @@ def early(folder):
     return list(map(set, stage))
 
 
-def compare(baseline, access, clinical, documents, guidelines97):
+def aligned(stages):
+    """Match criteria by identity. There is no prior count for either new step."""
+    if len(stages) == POSITION["data"]:
+        return stages
+    if len(stages) != POSITION["data"] - 2:
+        raise ValueError("Cannot align criteria")
+    return [*stages[:3], None, None, *stages[3:]]
+
+
+def differences(prior, current):
+    """Compare matched criteria. A new test has no prior survivor list."""
+    return [
+        None if a is None else dict(added=sorted(b - a), removed=sorted(a - b))
+        for a, b in zip(aligned(prior), current, strict=True)
+    ]
+
+
+def prior_dispositions(previous, current):
+    """Trace each current history or progression exclusion to its former outcome."""
+    before = aligned(early(previous))
+    linked = {
+        row["metric"]
+        for row in result_at(previous / "results", "availability")
+        if any(sex["available"] for sex in row["by_sex"])
+    }
+    tests = result_at(previous / "results", "screening")["tests"]
+    if linked != {t["metric"] for t in tests}:
+        raise ValueError("Prior mortality screen disagrees with linkage")
+    before.extend(
+        [
+            linked,
+            {t["metric"] for t in tests if t["predicts"]},
+            {t["metric"] for t in tests if t["pass"]},
+        ]
+    )
+    stopped = current[POSITION["age"]] - current[POSITION["progression"]]
+    return {
+        str(k): next(
+            (
+                CRITERIA[i]
+                for i, group in enumerate(before)
+                if i and group is not None and k not in group
+            ),
+            "finalist",
+        )
+        if k in before[1]
+        else "new"
+        for k in sorted(stopped)
+    }
+
+
+def compare(baseline, access, clinical, documents, guidelines97, previous):
     verify()
     verify_reference()
     table = {"current": summary(RESULTS)}
@@ -135,6 +194,7 @@ def compare(baseline, access, clinical, documents, guidelines97):
         ("baseline", baseline, BEFORE),
         ("access", access, ACCESS_ONLY),
         ("guidelines97", guidelines97, GUIDELINES97),
+        ("previous", previous, BEFORE_STATE),
         ("community", clinical, CLINICAL_CONTROL),
         ("documents", documents, SOURCE_CONTROL),
     ]:
@@ -143,12 +203,10 @@ def compare(baseline, access, clinical, documents, guidelines97):
             raise ValueError(f"Wrong comparison for {key}")
         record = summary(root / "results")
         table[key] = {**record, "edition": edition, "paired": delta}
-    earlier = early(baseline)
     current = early(ROOT)
-    table["changes"] = [
-        dict(added=sorted(b - a), removed=sorted(a - b))
-        for a, b in zip(earlier, current, strict=True)
-    ]
+    table["changes"] = differences(early(baseline), current)
+    table["from_previous"] = differences(early(previous), current)
+    table["prior_dispositions"] = prior_dispositions(previous, current)
     if table["changes"][0]["removed"]:
         raise ValueError("Missing historical entries")
     # Backfill and historical exclusions have already been reconciled by the catalogue.
@@ -175,28 +233,50 @@ def validate(table):
         raise ValueError("Historical editions changed")
     if table["guidelines97"]["lock"] != GUIDELINES97_LOCK:
         raise ValueError("Wrong comparison with the 97-source edition")
+    if table["previous"]["lock"] != BEFORE_STATE_LOCK:
+        raise ValueError("Previous edition changed")
     stages = early(ROOT)
-    for step, (d, kept, n) in enumerate(
-        zip(table["changes"], stages, old["counts"], strict=True), 1
-    ):
-        added, removed = set(d["added"]), set(d["removed"])
-        if (
-            len(kept) - len(added) + len(removed) != n
-            or not added <= kept
-            or removed & kept
-            or sorted(added) != d["added"]
-            or sorted(removed) != d["removed"]
+    for key, source in [("changes", "baseline"), ("from_previous", "previous")]:
+        for step, (d, kept, n) in enumerate(
+            zip(table[key], stages, aligned(table[source]["counts"]), strict=True), 1
         ):
-            raise ValueError(f"Edition change at Step {step} conflicts with the actual lists")
+            if n is None and d is None:
+                continue
+            if n is None or d is None:
+                raise ValueError(f"Unmatched criterion at Step {step}")
+            added, removed = set(d["added"]), set(d["removed"])
+            if (
+                len(kept) - len(added) + len(removed) != n
+                or not added <= kept
+                or removed & kept
+                or sorted(added) != d["added"]
+                or sorted(removed) != d["removed"]
+            ):
+                raise ValueError(f"Edition change at Step {step} conflicts with the actual lists")
     if table["rechecks"] != dict(Counter(r["resolution"] for r in read_rechecks(ROOT))):
         raise ValueError("Historical rechecks changed")
+    stopped = stages[POSITION["age"]] - stages[POSITION["progression"]]
+    outcomes = {int(k): value for k, value in table["prior_dispositions"].items()}
+    prior = table["previous"]
+    if (
+        outcomes.keys() != stopped
+        or not set(outcomes.values()) <= {"new", "finalist", *CRITERIA[POSITION["behavior"] :]}
+        or {k for k, v in outcomes.items() if v == "new"}
+        != stopped & set(table["from_previous"][1]["added"])
+        or {k for k, v in outcomes.items() if v in ("mortality", "consistency", "finalist")}
+        != stopped & set(prior["with_linkage"])
+        or {k for k, v in outcomes.items() if v == "finalist"}
+        != stopped & set().union(*prior["finalists"].values())
+    ):
+        raise ValueError("Reconcile history and progression against the preceding edition")
     uses = lookup("recognition")
-    set_aside = {k for k in stages[6] if uses[k]["doc"] in SET_ASIDE}
+    rec = POSITION["recognition"]
+    set_aside = {k for k in stages[rec] if uses[k]["doc"] in SET_ASIDE}
     if (
         table["community"]["counts"] != now["counts"]
         or table["community"]["reviewed"] != now["reviewed"]
         or table["documents"]["counts"]
-        != now["counts"][:6] + [len(group - set_aside) for group in stages[6:]]
+        != now["counts"][:rec] + [len(group - set_aside) for group in stages[rec:]]
         or table["documents"]["reviewed"] != sorted(stages[-1] - set_aside)
     ):
         raise ValueError("Sensitivity runs changed unrelated screening decisions")
@@ -220,6 +300,7 @@ def validate(table):
         ("baseline", BEFORE),
         ("access", ACCESS_ONLY),
         ("guidelines97", GUIDELINES97),
+        ("previous", BEFORE_STATE),
         ("community", CLINICAL_CONTROL),
         ("documents", SOURCE_CONTROL),
     ):
@@ -277,7 +358,7 @@ def read_rechecks(root):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    for key in ("baseline", "access", "clinical", "documents", "guidelines97"):
+    for key in ("baseline", "access", "clinical", "documents", "guidelines97", "previous"):
         parser.add_argument(key, type=Path)
     parser.add_argument(
         "--output", type=Path, default=ROOT / "provenance" / "edition-comparison.json"

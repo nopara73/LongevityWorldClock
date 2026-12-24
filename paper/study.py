@@ -169,11 +169,11 @@ class Study:
         self.availability = dataset("availability")
         self.mortality = dataset("mortality")
         self.sex_counts = {
-            "r8": counts(
+            "r10": counts(
                 [q for row in self.availability for q in row["by_sex"]], lambda r: r["available"]
             ),
-            "r9": self.mortality["summary"],
-            "r10": self.screening["summary"],
+            "r11": self.mortality["summary"],
+            "r12": self.screening["summary"],
         }
         self.medical = {x["metric"]: x for x in lines("medicine")}
         self.methods = dataset("methods")
@@ -193,16 +193,18 @@ class Study:
         self.changes = read_json(ROOT / "provenance" / "screening-revision.json")
         self.behavior = self.changes["study"]
         self.revision = read_json(ROOT / "provenance" / "revision-comparison.json")
-        from lwc.catalogue import assessment
+        from lwc.catalogue import POSITION, assessment
 
         # Use the judgments on the measurements in this edition. An assay's
         # persistence or severity does not decide which list it belongs to.
         _, stages, _, votes = assessment()
         # A quoted example may have left before the step that discusses it.
         self.first_exclusion = {
-            metric: step for step in range(3, 9) for metric in stages[step - 2] - stages[step - 1]
+            metric: step
+            for step in range(3, len(stages) + 1)
+            for metric in stages[step - 2] - stages[step - 1]
         }
-        decisions = votes[3]
+        decisions = votes[POSITION["behavior"]]
         self.entered_volition = set(decisions)
         self.passed_volition = {k for k, v in decisions.items() if v["allow"]}
         self.incidental = sorted(
@@ -212,7 +214,7 @@ class Study:
         if any(not decisions[k]["allow"] for k in self.incidental) or any(
             decisions[k]["allow"] for k in self.exposures
         ):
-            raise ValueError("Step 4 exposure views conflict with decisions")
+            raise ValueError("Step 6 exposure views conflict with decisions")
         if (
             self.revision["prior"] != self.behavior["edition"]
             or self.revision["prior_lock"] != self.behavior["lock"]

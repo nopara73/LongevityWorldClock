@@ -32,16 +32,16 @@ def test_release_boundary_and_access():
     assert sorted(stages[-1]) == read_json(RESULTS / "screen.json")["ids"]
     routes = {r["route"]: r for r in lines("routes")}
     votes = lookup("decisions")
-    for k in stages[4]:
+    for k in stages[6]:
         r = routes[votes[k]["access"]]
-        assert (k in stages[5]) == r["allow"]
-        assert not r.get("unverified") or k not in stages[5]
+        assert (k in stages[7]) == r["allow"]
+        assert not r.get("unverified") or k not in stages[7]
     prior = lookup("access")
-    assert any(not prior.get(k, {}).get("allow") for k in stages[5])
+    assert any(not prior.get(k, {}).get("allow") for k in stages[7])
     files = read_json(EVIDENCE / "files.json")
     assert "BPXO_J.xpt" in files and "BPXO_L.xpt" not in files
     available = read_json(RESULTS / "availability.json")
-    assert {r["metric"] for r in available} == stages[7]
+    assert {r["metric"] for r in available} == stages[9]
     linked = {}
     for m in available:
         assert {r["sex"] for r in m["by_sex"]} == {1, 2}
@@ -124,29 +124,30 @@ def test_frozen_scope_and_recommendation_evidence():
             check_documents(other)
     votes = lookup("recognition")
     _, stages, _ = replay()
-    assert votes.keys() == stages[5]
-    assert {k for k, r in votes.items() if r["allow"]} == stages[6]
+    assert votes.keys() == stages[7]
+    assert {k for k, r in votes.items() if r["allow"]} == stages[8]
     assert votes[39]["allow"] and votes[17]["match"] == "Established proxy"
-    assert not any(votes[k]["allow"] for k in (961, 1055, 7550, 7553))
+    assert not any(votes[k]["allow"] for k in (961, 1055))
     # A site-specific tape reading can implement the adult training advice.
-    # A dosage illustration or seasonal comparison is not advice to measure it.
+    # Tracking a change in response to a dose or season stopped at progression.
     for k, doc, match in (
         (23, 99, "Measurement variant"),
         (24, 99, "Measurement variant"),
         (142, 98, "Established proxy"),
-        (7524, 99, "Direct recommendation"),
-        (7549, 100, "Direct recommendation"),
     ):
         assert votes[k]["allow"] and votes[k]["doc"] == doc and votes[k]["match"] == match
-    assert 23 in stages[7] and 24 not in stages[7]
-    assert {142, 7524, 7549} <= stages[7]
+    assert 23 in stages[9] and 24 not in stages[9]
+    assert 142 in stages[9]
+    stopped = {7524, 7549, 7550, 7553}
+    assert stopped <= stages[3] - stages[4]
+    assert stopped.isdisjoint(votes)
     for k, doc, match in (
         (59, 13, "Established proxy"),
         (75, 38, "Established proxy"),
         (7191, 15, "Measurement variant"),
     ):
         assert votes[k]["allow"] and votes[k]["doc"] == doc and votes[k]["match"] == match
-        assert (k in stages[7]) == (k == 75)
+        assert (k in stages[9]) == (k == 75)
     assert votes[7074]["allow"] and votes[951]["allow"]
     for key in ("doc", "locator", "note", "target", "basis"):
         with pytest.raises(ValueError):
@@ -216,6 +217,8 @@ def test_sequential_decisions_must_be_explicit():
         "inventory",
         "definition",
         "age",
+        "personal_history",
+        "progression",
         "behavior",
         "change",
         "access",
@@ -225,16 +228,16 @@ def test_sequential_decisions_must_be_explicit():
         "mortality",
         "consistency",
     )
-    assert tuple(summary["criteria"]) == CRITERIA[:8]
-    for i in range(2, 8):
+    assert tuple(summary["criteria"]) == CRITERIA[:10]
+    for i in range(2, 10):
         assert evidence[i].keys() == stages[i - 1]
         assert {k for k, row in evidence[i].items() if row["allow"]} == stages[i]
-    # Age-prescribed bike load, daily steps, stature, gum attachment loss, cell ratio,
+    # Age-prescribed bike load, pack-years, weight change, daily steps, stature, gum attachment loss, cell ratio,
     # Cooper conversion. Each has a different first reason for exclusion.
-    for i, k in enumerate((654, 67, 26, 1771, 6669, 6693), 2):
+    for i, k in enumerate((654, 7044, 7522, 67, 26, 1771, 6669, 6693), 2):
         assert k in stages[i - 1] - stages[i]
     # Each recommended-use decision belongs to an accessible measurement.
-    assert 26 not in lookup("recognition") and 26 not in evidence[6]
+    assert 26 not in lookup("recognition") and 26 not in evidence[8]
     d = Decisions(primary)
     d.votes[7].pop("behavior")
     with pytest.raises(ValueError, match="Missing or premature behavior"):

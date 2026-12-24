@@ -1,4 +1,7 @@
-"""Repeat measurements enter the individual tests only at the second exam.
+"""Historical paired-exam calculations for the v2026-12-24.2 study only.
+
+The current screen excludes progression before acquiring data. The older
+study used the files listed in that edition's manifest, with this rule:
 
 A change is unknowable at the first exam. Its measurement age and remaining
 observation time must move together. Never copy these results onto the first

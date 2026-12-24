@@ -13,23 +13,25 @@ from .study import SIDES, interval
 PAPER_CHAPTERS = {
     1: "discovery",
     2: "definitions",
-    3: "age_and_behavior",
-    4: "age_and_behavior",
-    5: "practical",
-    6: "practical",
-    7: "literature",
-    8: "literature",
-    9: "cohort",
-    10: "peers",
-    11: "direction",
-    12: "ranking",
-    13: "missing",
-    14: "grouping",
-    15: "fitting",
-    16: "budget",
-    17: "curve_comparison",
-    18: "direct",
-    19: "reference_years",
+    3: "age_and_history",
+    4: "age_and_history",
+    5: "progression_and_behavior",
+    6: "progression_and_behavior",
+    7: "practical",
+    8: "practical",
+    9: "literature",
+    10: "literature",
+    11: "cohort",
+    12: "peers",
+    13: "direction",
+    14: "ranking",
+    15: "missing",
+    16: "grouping",
+    17: "fitting",
+    18: "budget",
+    19: "curve_comparison",
+    20: "direct",
+    21: "reference_years",
 }
 
 
@@ -52,7 +54,7 @@ def contents(doc, s):
             doc.text(L, y, f"{step:02}", SB, 9.1, TEAL, url=evidence(doc, step))
         doc.text(L + (24 if step else 0), y, title, S, 10, INK, limit=B - 77, url="#" + section)
         doc.text(R, y, pages, SB, 9.15, TEAL, "right", url="#" + section)
-        return y + 16
+        return y + 15
 
     def group(y, title):
         doc.text(L, y, title, TB, 14.5, INK)
@@ -61,7 +63,7 @@ def contents(doc, s):
 
     y = item(107, "front", "Abstract and introduction")
     y = item(y, "clock_comparison", "Comparison of published clocks")
-    ends = {10: "single", 18: "results", 19: "scorecard_women"}
+    ends = {12: "single", 20: "results", 21: "scorecard_women"}
     for i, (title, _, _) in enumerate(CHAPTERS, 1):
         if i in GROUPS:
             y = group(y + 6, GROUPS[i])
@@ -313,8 +315,8 @@ def definitions(doc, s):
     )
 
 
-def age_and_behavior(doc, s):
-    split_start(doc, 3, "Age and volition")
+def age_and_history(doc, s):
+    split_start(doc, 3, "Age and personal history")
     y = split_title(doc, s, 3, 65, "Excluding age from the personal score")
     y = doc.para(
         y,
@@ -336,7 +338,68 @@ def age_and_behavior(doc, s):
         "It cannot distinguish two 55-year-olds. We evaluated mortality prediction within the "
         "same year of age to isolate that second task.",
     )
-    y = split_next(doc, s, 4, y, "Eliminate measurements of volition")
+    y = split_next(doc, s, 4, y, "Personal history")
+    y = doc.para(
+        y,
+        "Someone who smoked a pack a day for twenty years has a smoking history of twenty "
+        "pack-years. Someone who smoked the same amount for two years has two. Either could "
+        "have the stronger lungs today.",
+    )
+    y = doc.para(
+        y + 8,
+        "We excluded records of past events and exposures. We kept present measurements "
+        "that may reflect their consequences. A fall remains in a person’s history after "
+        "their balance returns. A current balance test can register that recovery.",
+    )
+    y = doc.heading(y + 17, "When a composite requires a history")
+    y = doc.para(
+        y,
+        "The American Heart Association’s Life’s Essential 8 assigns former smokers different "
+        "points according to time since quitting. That ingredient excluded the entire score. "
+        "We considered its individual measurements, including blood pressure, separately.",
+    )
+    bottom(
+        doc,
+        y,
+        ("Step 3   /   Age dependency", evidence(doc, 3)),
+        ("Step 4   /   Personal history", evidence(doc, 4)),
+    )
+
+
+def progression_and_behavior(doc, s):
+    split_start(doc, 5, "Progression and volition")
+    y = split_title(doc, s, 5, 65, "Current level and change over time")
+    y = doc.para(
+        y,
+        "Take seven nightly readings of heart rate variability. Averaging them estimates "
+        "a typical level. Subtracting the first from the last describes a change. "
+        "The same readings in reverse order illustrate the difference.",
+    )
+    y = doc.table_title(y + 11, "Two illustrative weeks of heart rate variability (RMSSD, ms)")
+    y = doc.table(
+        y - 3,
+        ["Nightly readings, in order", "Mean", "Last minus first"],
+        [
+            ["47, 48, 49, 50, 51, 52, 53", "50 ms", "+6 ms"],
+            ["53, 52, 51, 50, 49, 48, 47", "50 ms", "−6 ms"],
+        ],
+        [267, 96, 157],
+        rh=19,
+        right=[1, 2],
+        fs=9.2,
+    )
+    y = doc.para(
+        y + 19,
+        "We kept the mean. We excluded changes between assessments, including weight "
+        "gain or loss, and measures that estimate a pace of aging from one blood sample.",
+    )
+    y = doc.para(
+        y + 7,
+        "Heart rate recovery also uses subtraction. The fall during the first minute "
+        "after exercise tests the body’s response to a defined challenge. It can measure "
+        "present function, so it passed.",
+    )
+    y = split_next(doc, s, 6, y, "Volition")
     y = doc.para(
         y,
         "A stopwatch cannot tell us whether a walk measures a person’s speed or their choice "
@@ -361,21 +424,20 @@ def age_and_behavior(doc, s):
     y = doc.para(
         y + 23,
         "The choice need not be immediate. Abstaining before a test can lower blood alcohol "
-        "without improving liver function. A person cannot undo years of smoking by quitting "
-        "today. We kept cumulative pack-years here and excluded them at Step 5. We also "
-        "kept involuntary exposures such as lead in blood.",
+        "without improving liver function. We kept readings of involuntary exposure such "
+        "as the concentration of lead in blood.",
     )
     bottom(
         doc,
         y,
-        ("Step 3   /   All decisions about age", evidence(doc, 3)),
-        ("Step 4   /   Volition and capacity", evidence(doc, 4)),
+        ("Step 5   /   Progression", evidence(doc, 5)),
+        ("Step 6   /   Volition and capacity", evidence(doc, 6)),
     )
 
 
 def practical(doc, s):
-    split_start(doc, 5, "Modifiability and access")
-    y = split_title(doc, s, 5, 65, "Modifiability in adulthood")
+    split_start(doc, 7, "Modifiability and access")
+    y = split_title(doc, s, 7, 65, "Modifiability in adulthood")
     y = doc.para(
         y,
         "We used lipoprotein(a) as a benchmark. We excluded readings at least as difficult "
@@ -416,7 +478,7 @@ def practical(doc, s):
         "An inherited risk score can stay fixed while the risk it predicts changes. "
         "Exclusion here says nothing about predictive value.",
     )
-    y = split_next(doc, s, 6, y, "Access to the required reading")
+    y = split_next(doc, s, 8, y, "Access to the required reading")
     y = doc.para(
         y,
         "Could someone in most countries obtain the exact result about as easily as routine "
@@ -457,8 +519,8 @@ def practical(doc, s):
     bottom(
         doc,
         y,
-        ("Step 5   /   What can change", evidence(doc, 5)),
-        ("Step 6   /   Routes to a measurement", evidence(doc, 6)),
+        ("Step 7   /   What can change", evidence(doc, 7)),
+        ("Step 8   /   Routes to a measurement", evidence(doc, 8)),
     )
 
 
@@ -483,8 +545,8 @@ def run_comparison(s):
         rows.append(
             [
                 name,
-                decision(step, 7, "No"),
-                decision(step, 8, "None verified"),
+                decision(step, 9, "No"),
+                decision(step, 10, "None verified"),
                 "Eligible" if step is None else f"Excluded in Step {step}",
             ]
         )
@@ -492,8 +554,8 @@ def run_comparison(s):
 
 
 def literature(doc, s):
-    split_start(doc, 7, "Recommended use and dedicated reviews")
-    y = split_title(doc, s, 7, 65, "Recommendations for adult health or fitness")
+    split_start(doc, 9, "Recommended use and dedicated reviews")
+    y = split_title(doc, s, 9, 65, "Recommendations for adult health or fitness")
     y = doc.para(
         y,
         "We required a guideline, practice guide or practitioner’s published advice supporting "
@@ -504,7 +566,7 @@ def literature(doc, s):
         y + 7,
         "The American College of Sports Medicine recommends using the distance covered in "
         "a twelve-minute run to assess aerobic fitness. A watch can also time each foot’s "
-        "contact with the ground. We excluded that reading at Step 4 because a runner "
+        "contact with the ground. We excluded that reading at Step 6 because a runner "
         "can change it by adjusting cadence.",
     )
     y = doc.para(
@@ -517,7 +579,7 @@ def literature(doc, s):
         f"We used a fixed list of {s.screen['documents']} sources. Knowledge of the measurements influenced "
         "which sources we chose. We may have missed uses endorsed elsewhere.",
     )
-    y = split_next(doc, s, 8, y, "Evidence specific to the measurement")
+    y = split_next(doc, s, 10, y, "Evidence specific to the measurement")
     y = doc.para(
         y,
         "At this step each measurement needed a dedicated systematic review or meta-analysis. "
@@ -527,7 +589,7 @@ def literature(doc, s):
     y = doc.table_title(y + 14, "Three measurements from a single twelve-minute run")
     y = doc.table(
         y - 3,
-        ["Measurement", "Supported use", "Dedicated review", "After Step 8"],
+        ["Measurement", "Supported use", "Dedicated review", "After Step 10"],
         run_comparison(s),
         [142, 106, 143, 129],
         right=[],
@@ -541,7 +603,7 @@ def literature(doc, s):
     y = doc.para(
         y + 6,
         "The review could address any outcome. Erythrocyte sedimentation rate (ESR) qualified "
-        "through a review of malaria severity. Step 10 tests its association with all-cause mortality.",
+        "through a review of malaria severity. Step 12 tests its association with all-cause mortality.",
     )
     docs = {r["metric"]: r for r in lines("reviews")}
     bottom(
@@ -561,7 +623,7 @@ def cohort(doc, s):
     people = sum(h["n"] for h in samples)
     deaths = sum(h["deaths"] for h in samples)
     y = doc.begin(
-        header(9),
+        header(11),
         "Linking measurements to subsequent deaths",
         "A test can be studied for decades and still lack the records we need. We required the "
         "reading, age and sex at examination, length of observation and vital status for the same person.",
@@ -580,16 +642,6 @@ def cohort(doc, s):
         "We included patient cohorts. Where observation stopped at discharge, we counted deaths "
         "during the admission and ended follow-up at discharge for survivors.",
     )
-    repeat = sum(
-        row["total"] for item in s.availability if item["metric"] == 7522 for row in item["by_sex"]
-    )
-    if repeat:
-        y = doc.para(
-            y + 6,
-            f"For {repeat:,} people we could calculate a change in weight. They had to survive "
-            "to the second weighing for us to know that change. We therefore used their age "
-            "at the second weighing and counted only deaths and follow-up after it.",
-        )
     y = doc.para(
         y + 6,
         "We set aside two later US surveys (2015–18) and reserved about 30% of each remaining "
@@ -626,11 +678,11 @@ def cohort(doc, s):
 
     y = doc.note(
         y + 12,
-        "Pairs compare people of the same age and sex in the same study wave (Step 10). "
+        "Pairs compare people of the same age and sex in the same study wave (Step 12). "
         "Some US follow-up times were altered for privacy [3–6]. We had seen previous results "
         "in both test samples. These comparisons are exploratory.",
     )
-    sex_counts(doc, s, 9, y + 7)
+    sex_counts(doc, s, 11, y + 7)
     bottom(
         doc,
         y + 24,
@@ -641,7 +693,7 @@ def cohort(doc, s):
 
 def peers(doc, s):
     y = doc.begin(
-        header(10),
+        header(12),
         "Who died first among peers?",
         "Two people enter the same study at the same age. To check which of them a measurement "
         "ranks at greater risk, we must know that one was still alive when the other died. We "
@@ -717,7 +769,7 @@ def single(doc, s):
     if sleep["predicts"] or not grip["predicts"] or sleep["c"] <= grip["c"]:
         raise ValueError("Check the contrast between grip and sleep regularity")
     y = doc.begin(
-        header(10, "Individual results"),
+        header(12, "Individual results"),
         "Why a higher C can be less convincing",
         f"In men, sleep regularity ranked {sleep['c']:.1%} of pairs correctly, compared with "
         f"{grip['c']:.1%} for grip strength. The first result rested on {sleep['earlier_deaths']:,} "
@@ -790,11 +842,11 @@ def single(doc, s):
         f"{s.mortality['summary']['both']} measurements passed in both sexes. Another "
         f"{s.mortality['summary']['either'] - s.mortality['summary']['both']} passed in one sex.",
     )
-    sex_counts(doc, s, 10, y + 7)
+    sex_counts(doc, s, 12, y + 7)
     bottom(
         doc,
         y + 30,
-        ("All curves and results", reader(doc.info, "step-10")),
+        ("All curves and results", reader(doc.info, "step-12")),
         ("Checks on the screen", "#supplementary"),
     )
 
@@ -859,7 +911,7 @@ def bmi_figure(doc, s, y):
 
 def direction(doc, s):
     y = doc.begin(
-        header(11),
+        header(13),
         "Which part of a curve can we trust?",
         "An accurate prediction can reward an unhealthy reading. We checked which directions "
         "or ranges the medical literature could support.",
@@ -927,7 +979,7 @@ def direction(doc, s):
         f"Requiring evidence on both sides of every turn would leave {strict['men']} readings in men, "
         f"{strict['women']} in women and {strict['either']} in either sex.",
     )
-    sex_counts(doc, s, 11, y + 6)
+    sex_counts(doc, s, 13, y + 6)
     bottom(
         doc,
         y + 28,

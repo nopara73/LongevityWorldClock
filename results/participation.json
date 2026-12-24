@@ -5926,7 +5926,7 @@
         "design_df": 427,
         "variance_rank": 9,
         "statistic": 10.654281685378356,
-        "q": 2.740543701054461e-13,
+        "q": 2.661337235706066e-13,
         "predicts": true,
         "reason": "Peer ranking supported",
         "pass": true,
@@ -6309,7 +6309,7 @@
         "predicts": false,
         "reason": "No clear signal after correction",
         "pass": false,
-        "medical_reason": "Step 10 did not establish a mortality signal."
+        "medical_reason": "Step 12 did not establish a mortality signal."
       },
       "us_grip": {
         "metric": 53,
@@ -6684,7 +6684,7 @@
         "design_df": 32,
         "variance_rank": 10,
         "statistic": 3.7898613312562146,
-        "q": 0.009958354441153767,
+        "q": 0.010110110762117226,
         "predicts": true,
         "reason": "Peer ranking supported",
         "pass": true,
@@ -14144,7 +14144,7 @@
         "design_df": 419,
         "variance_rank": 9,
         "statistic": 13.437324142750484,
-        "q": 1.078656814380221e-16,
+        "q": 1.0471171414451268e-16,
         "predicts": true,
         "reason": "Peer ranking supported",
         "pass": true,
@@ -14523,11 +14523,11 @@
         "design_df": 118,
         "variance_rank": 10,
         "statistic": 0.930996180597366,
-        "q": 0.7686832944558664,
+        "q": 0.7665582795004329,
         "predicts": false,
         "reason": "No clear signal after correction",
         "pass": false,
-        "medical_reason": "Step 10 did not establish a mortality signal."
+        "medical_reason": "Step 12 did not establish a mortality signal."
       },
       "us_grip": {
         "metric": 53,
@@ -14906,7 +14906,7 @@
         "predicts": false,
         "reason": "No clear signal after correction",
         "pass": false,
-        "medical_reason": "Step 10 did not establish a mortality signal."
+        "medical_reason": "Step 12 did not establish a mortality signal."
       }
     },
     "direct": {

@@ -259,7 +259,7 @@ if __name__ == "__main__":
     parser.add_argument(
         "--without-clinical",
         action="store_true",
-        help="With --candidate only, rebuild without the patient cohorts from Step 9 onward.",
+        help="With --candidate only, rebuild without the patient cohorts from Step 11 onward.",
     )
     parser.add_argument("--exact", action="store_true", help="Require byte identity")
     parser.add_argument("--workers", type=int, choices=range(1, 7), default=2)

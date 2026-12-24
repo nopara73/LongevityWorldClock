@@ -40,7 +40,7 @@ The runner sets each numerical thread pool to one and executes the following mod
 | Command after `python -m` | Product |
 |---|---|
 | `lwc.files` | SHA-256 and byte count for each source |
-| `lwc.catalogue` | Steps 1–8, including [grouped labels](../evidence/grouped.jsonl), [measurement methods](../evidence/methods.jsonl) and [access routes](access.md) |
+| `lwc.catalogue` | Steps 1–10, including [grouped labels](../evidence/grouped.jsonl), [measurement methods](../evidence/methods.jsonl) and [access routes](access.md) |
 | `lwc.waveform` | Process MUSIC resting ECGs and check beat detection against INCART annotations |
 | `lwc.measure` | Participant, measurement, protocol agreement and weight tables |
 | `lwc.age` | Availability of each linked measurement in each sex and partition |
@@ -112,16 +112,17 @@ python -m lwc.reproduce --offline --candidate --without-clinical
 python -m lwc.reproduce --offline --candidate --without-additions
 ```
 
-For the historical comparisons, reproduce [v2026-12-22.12](https://github.com/nopara73/LongevityWorldClock/tree/v2026-12-22.12) and [v2026-12-24.1](https://github.com/nopara73/LongevityWorldClock/tree/v2026-12-24.1) using each edition’s code and files. The first used an age trend. The second used 97 sources and the mortality spline. Keep the output directories. In the current checkout set `LWC_DATA` to the primary reproduction’s `data` subdirectory. Supply the run directories in the following commands. Limit the numerical thread pools to one for repeatability.
+For the historical comparisons, reproduce [v2026-12-22.12](https://github.com/nopara73/LongevityWorldClock/tree/v2026-12-22.12), [v2026-12-24.1](https://github.com/nopara73/LongevityWorldClock/tree/v2026-12-24.1) and [v2026-12-24.2](https://github.com/nopara73/LongevityWorldClock/tree/v2026-12-24.2) using each edition’s code and files. The first used an age trend. The second used 97 sources and the mortality spline. The third used 100 sources and the volition rule before personal history and progression were separated. Keep the output directories. In the current checkout set `LWC_DATA` to the primary reproduction’s `data` subdirectory. Supply the run directories in the following commands. Limit the numerical thread pools to one for repeatability.
 
 ```sh
 python -m lwc.compare_access /path/to/v2026-12-22.12-run --output output/baseline.json
 python -m lwc.compare_access /path/to/v2026-12-24.1-run --output output/guidelines97.json
+python -m lwc.compare_access /path/to/v2026-12-24.2-run --output output/previous.json
 python -m lwc.compare_access /path/to/without-clinical --output output/clinical.json
 python -m lwc.compare_access /path/to/without-additions --output output/sources.json
 ```
 
-Compare each output to the corresponding `paired` record under `baseline`, `guidelines97`, `community` or `documents` in [the edition comparison](../provenance/edition-comparison.json). The intermediate access experiment predates later changes and was never a public release. Its frozen results show the sequence of changes. It is not required for these comparisons.
+Compare each output to the corresponding `paired` record under `baseline`, `guidelines97`, `previous`, `community` or `documents` in [the edition comparison](../provenance/edition-comparison.json). The intermediate access experiment predates later changes and was never a public release. Its frozen results show the sequence of changes. It is not required for these comparisons.
 
 The [100-document development run](../provenance/source-check.json) records the intermediate screen before the change to volition. It includes the IDs added at each step, the two fitted equations’ fingerprints and the fingerprints of their year scales. New ways to measure body composition and additional data on repeated measurements were part of that run, so differences from the 97-document release cannot all be attributed to the recommendations.
 

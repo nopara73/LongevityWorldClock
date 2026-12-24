@@ -30,7 +30,7 @@ def guide(info, study):
                 + "\n\n"
                 + exclusions.markdown(highlights[slug], link)
                 + (
-                    f"\n\n**{link('step-9/kept', format(bysex[8]['either'], ',') + ' biomarkers')} remain.**"
+                    f"\n\n**{link('step-11/kept', format(bysex[10]['either'], ',') + ' biomarkers')} remain.**"
                     if slug == "surveys"
                     else ""
                 )
@@ -53,7 +53,7 @@ def guide(info, study):
     c = catalogue()
     highlights = exclusions.exclusions(c)
     cnt = study.screen["rounds"]
-    bysex = {7: {"either": cnt[7]}, **{i: study.sex_counts["r" + str(i)] for i in (8, 9, 10)}}
+    bysex = {9: {"either": cnt[9]}, **{i: study.sex_counts["r" + str(i)] for i in (10, 11, 12)}}
     individuals = [x for x in c["raw"].values() if "family" not in x]
     added_entries = [
         x for x in individuals if x.get("origin") in ("Family review", "Catalogue comparison")
@@ -168,6 +168,40 @@ def guide(info, study):
     early_step(
         3,
         f"""
+    Take two people who have both quit smoking. One smoked a pack a day for twenty years, the other for two. Their {test(7044, "smoking histories")} differ by eighteen pack-years. How well their lungs work today is a separate question.
+
+    We excluded measurements that require a record of what happened to someone. We kept measurements of their present condition, even when it bears the marks of their past.
+
+    That distinction can be surprisingly narrow. A dentist can count {test(6510, "teeth that have fillings today")} by looking at them. Counting {test(6509, "teeth lost to decay")} requires knowing why each tooth is missing.
+
+    History can enter a score through a single ingredient. The American Heart Association’s {test(6707, "Life’s Essential 8")} gives former smokers different scores depending on {test(7559, "how long ago they quit")}. We excluded the total and assessed readings such as blood pressure separately.
+    """,
+    )
+
+    early_step(
+        4,
+        f"""
+    We both weigh 75 kg today. A year ago you weighed 80 kg and I weighed 70 kg. You’ve lost 5 kg. I’ve gained 5 kg.
+
+    We excluded measurements of how much or how fast a person is changing. We can still use repeated readings to estimate a person’s current condition.
+
+    | Same readings | Keep at this step | Exclude |
+    |---|---|---|
+    | Seven nights of heart rate variability | {raw_link(10179, "Average across the seven nights")} | {test(7561, "Change from the first night to the last")} |
+    | A week of morning weighings | {raw_link(10127, "Average weight")} | {raw_link(10183, "Weight gained or lost over the week")} |
+    | Grip tests a year apart | {test(53, "Current grip strength")} | {test(6915, "Annual loss of strength")} |
+
+    A single blood sample can still give a measure of progression. We excluded {test(6582, "DunedinPACE")} because it estimates how fast someone is aging.
+
+    We kept {test(17, "heart rate recovery")} even though it takes two readings. The fall in heart rate during the first minute after exercise tells us how the body responds to a specific challenge today.
+
+    The seven-night average illustrates the rule. Our {test(6462, "mortality data for heart rate variability")} came from five minutes of a resting ECG. Those data can’t tell us how well the overnight average predicts mortality.
+    """,
+    )
+
+    early_step(
+        5,
+        f"""
     How fast you walk depends on how much of a hurry you’re in. How far you can run in 12 minutes depends on your fitness.
 
     **Eliminate measurements that can be improved by an act of will alone.**
@@ -182,7 +216,7 @@ def guide(info, study):
 
     The distinction carries over to composite scores. The {test(6538, "Short Physical Performance Battery")} includes a usual-pace walk, so we excluded the total. We kept the time to {test(911, "stand up five times as fast as possible")}.
 
-    A choice can take time to show up. Abstaining before a blood draw can lower {test(799, "blood alcohol")} without improving liver function. But quitting smoking today cannot undo the {test(7044, "pack-years")} already accumulated. We kept that history here.
+    A choice can take time to show up. Abstaining before a blood draw can lower {test(799, "blood alcohol")} without improving liver function.
 
     Some exposures happen without a person’s knowledge. A family may have little control over the fluoride in their water. We kept {test(1530, "fluoride measured in a person’s urine")}. We excluded {test(804, "fluoride measured in the water")} because it describes the water supply.
 
@@ -191,7 +225,7 @@ def guide(info, study):
     )
 
     early_step(
-        4,
+        6,
         f"""
     We want targets an adult can deliberately change. Consider {test(99, "lipoprotein(a)")}. A person can reduce their cardiovascular risk through exercise and diet while the concentration barely moves. We excluded readings at least that hard to change in practice.
 
@@ -201,12 +235,12 @@ def guide(info, study):
 
     We dropped {test(26, "adult height")} on its own. The ratio can change even if height stays fixed. It survived as one biomarker that requires two readings.
 
-    We counted changes in the measurement itself, even when their effect on survival is unknown. We marked uncertain decisions in the {link("step-5/uncertain", "evidence for this step")}.
+    We counted changes in the measurement itself, even when their effect on survival is unknown. We marked uncertain decisions in the {link("step-7/uncertain", "evidence for this step")}.
     """,
     )
 
     early_step(
-        5,
+        7,
         f"""
     A biomarker can be an excellent target on paper and practically useless if you can’t get it measured.
 
@@ -214,18 +248,18 @@ def guide(info, study):
 
     A gym can provide the machine for a {test(52, "leg press maximum")}. To measure {test(7182, "power per kilogram")} you also need to know how fast the weight moved. We kept the maximum and dropped the power measurement.
 
-    You can book a dental appointment. Getting {test(1771, "mean gum attachment loss")} requires a [chart of readings at specified sites around each tooth]({c["routes"][c["metrics"][1771]["decisions"][5]["route"]]["reference"]}). A routine checkup rarely returns that chart.
+    You can book a dental appointment. Getting {test(1771, "mean gum attachment loss")} requires a [chart of readings at specified sites around each tooth]({c["routes"][c["metrics"][1771]["decisions"][7]["route"]]["reference"]}). A routine checkup rarely returns that chart.
 
     We excluded direct VO₂max testing, which requires analysis of breathing gases during exercise, and {test(37, "DXA scans for bone density")}. The {test(6693, "Cooper estimate of VO₂max")} needs only a measured course and a timer. Its evidence has to stand on its own.
 
     We kept {test(82, "forced vital capacity")} because basic spirometers report the volume of a whole forced breath. We excluded {test(117, "cystatin C")}. Some labs offer it, but we couldn’t establish routine local access across countries. This is a judgment about access. We didn’t survey every country.
 
-    [How to obtain each reading](routes.md) · {link("r5/uncertain", "Close calls and gaps in the evidence")}
+    [How to obtain each reading](routes.md) · {link("r7/uncertain", "Close calls and gaps in the evidence")}
     """,
     )
 
     early_step(
-        6,
+        8,
         f"""
     We selected {r["documents"]} guidelines and recommendations covering preventive medicine, clinical practice, sports science and longevity. We excluded measurements for which none of these sources recommended a use.
 
@@ -237,23 +271,23 @@ def guide(info, study):
 
     A mention, a recommendation for children alone or a proposal in a research paper was insufficient. We counted optional uses, even when another source discouraged the test in a different setting.
 
-    [Guidelines by topic](#guidelines-and-recommendations) · {link("sources", "Study browser")} · {link("step-7/proxy", "Indirect matches")} · [How we chose the sources](criteria.md#eligibility)
+    [Guidelines by topic](#guidelines-and-recommendations) · {link("sources", "Study browser")} · {link("step-9/proxy", "Indirect matches")} · [How we chose the sources](criteria.md#eligibility)
     """,
         directory=recommendation_list(c, link),
     )
 
     early_step(
-        7,
+        9,
         f"""
     A recommendation tells us someone has a use for a reading. We also wanted evidence that researchers had studied the reading itself.
 
     We required a systematic review or meta-analysis dedicated to the measurement. A separate meta-analysis within a broader review qualified. A review could compare methods of measuring the same thing. Listing a test in a battery or using it to follow the effects of a treatment was insufficient.
 
-    Suppose you run 2,400 metres in twelve minutes. The Cooper equation estimates maximum oxygen uptake at about 42 mL/kg/min. A reliable distance test could still give a poor estimate of oxygen uptake. We found a [review of the distance test]({c["metrics"][39]["decisions"][7]["reference"]}) in young people. We couldn’t verify a dedicated review of {test(6693, "the conversion")}. Only {test(39, "the distance")} passed.
+    Suppose you run 2,400 metres in twelve minutes. The Cooper equation estimates maximum oxygen uptake at about 42 mL/kg/min. A reliable distance test could still give a poor estimate of oxygen uptake. We found a [review of the distance test]({c["metrics"][39]["decisions"][9]["reference"]}) in young people. We couldn’t verify a dedicated review of {test(6693, "the conversion")}. Only {test(39, "the distance")} passed.
 
-    A review could answer a different question from ours. {test(135, "Erythrocyte sedimentation rate")} measures how far red blood cells settle in an hour. A [review of that rate in malaria]({c["metrics"][135]["decisions"][7]["reference"]}) met this rule. Whether it predicts earlier death among peers is a [separate test](screen.md).
+    A review could answer a different question from ours. {test(135, "Erythrocyte sedimentation rate")} measures how far red blood cells settle in an hour. A [review of that rate in malaria]({c["metrics"][135]["decisions"][9]["reference"]}) met this rule. Whether it predicts earlier death among peers is a [separate test](screen.md).
 
-    {link("r7", "Review decisions and citations")}
+    {link("r9", "Review decisions and citations")}
     """,
     )
 
@@ -283,7 +317,7 @@ def guide(info, study):
         f"""
     # {TITLES["surveys"]}
 
-    Of the {cnt[7]:,} biomarkers remaining, which ones actually predict mortality?
+    Of the {cnt[9]:,} biomarkers remaining, which ones actually predict mortality?
 
     To answer this question, we need individual records containing five things.
 
@@ -299,7 +333,7 @@ def guide(info, study):
 
     We checked for linked records separately in men and women [aged 20–79 at baseline](cohorts.md#what-counts-as-the-same-age). We kept a measurement even if only a handful of people had it. The mortality test comes next.
 
-    {by_step(8)}
+    {by_step(10)}
 
     [Enrollment, follow-up and clinical cohorts](cohorts.md) · {link("surveys", "Participants by study")} · [Other datasets we checked](data-search.md)
 
@@ -375,9 +409,9 @@ def guide(info, study):
 
     For {sum(t["p"] is None for t in hypotheses)} of the {len(hypotheses)} sex-specific tests we couldn’t obtain a valid p-value. Some had too few deaths to test the fit on a separate group. We set them aside for lack of evidence.
 
-    {by_step(9)}
+    {by_step(11)}
 
-    {link("r9/all?sex=men", "Men’s curves")} · {link("r9/all?sex=women", "Women’s curves")} · [Estimates, uncertainty and missing evidence](eligibility.md)
+    {link("r11/all?sex=men", "Men’s curves")} · {link("r11/all?sex=women", "Women’s curves")} · [Estimates, uncertainty and missing evidence](eligibility.md)
 
     [Next → {TITLES["direction"]}](direction.md)
     """,
@@ -385,23 +419,18 @@ def guide(info, study):
     plateau = study.turn_checks["cases"]["plateau"]
     bm = study.single[1, 27]
     bw = study.single[2, 27]
-    change = [study.single[s, 7524] for s in (1, 2)]
-    if not all(q["predicts"] and not q["pass"] and q["c"] is not None for q in change):
-        raise ValueError("Revisit the medical interpretation of BMI change")
     section(
         "direction",
         f"""
     # {TITLES["direction"]}
 
-    Two people can lose the same amount of weight. One planned to lose it. The other lost their appetite during an illness. The scales can’t tell us which happened.
-
-    {test(7524, "Change in body mass index")} predicted mortality in men (C = {change[0]["c"]:.3f}) and women (C = {change[1]["c"]:.3f}). But the change alone tells us neither where someone started nor why their weight changed. We couldn’t justify a target for everyone and excluded it.
+    A curve can predict who dies first and still point us toward a harmful target. If people with an illness have low readings, the model may reward higher values even when raising them would be dangerous.
 
     For each measurement, we used [published medical evidence](eligibility.md#medical-evidence) to specify what would be cause for concern. For some tests only a range made sense. For others we could defend a direction. We excluded measurements with no defensible interpretation.
 
     ### The same shape can lead to two decisions
 
-    Body mass index itself carried different information. Its curve dipped near {bm["bend"]:.1f} kg/m² in {link("test/27/men", "men")} and {bw["bend"]:.1f} in {link("test/27/women", "women")}. Both curves predicted mortality. To justify using a range, we also needed evidence on each side of the dip.
+    The curve for {test(27, "body mass index")} dipped near {bm["bend"]:.1f} kg/m² in {link("test/27/men", "men")} and {bw["bend"]:.1f} in {link("test/27/women", "women")}. Both curves predicted mortality. To justify using a range, we also needed evidence on each side of the dip.
 
     We compared people on the same side of the dip, still matching age and study wave. Below the dip, does the person with the lower body mass index tend to die first? Above it, does the person with the higher index tend to die first?
 
@@ -420,9 +449,9 @@ def guide(info, study):
 
     In {link("test/7/women", "women’s systolic pressure")}, the evidence supported concern about high pressure. The small bend at low pressure was inconclusive. We kept the reading and flagged the uncertainty. For {test(110, "blood urea nitrogen")}, only the low side was clear. That would miss the concern about high values in kidney disease. We excluded it in both sexes.
 
-    We also checked how much the list depended on that judgment. [Requiring evidence on both sides of every turn](sensitivity.md#uncertain-tails) would leave {study.robustness["strict_turns"]["clinical"]["either"]} of the {study.survivors[10]} biomarkers.
+    We also checked how much the list depended on that judgment. [Requiring evidence on both sides of every turn](sensitivity.md#uncertain-tails) would leave {study.robustness["strict_turns"]["clinical"]["either"]} of the {study.survivors[12]} biomarkers.
 
-    {by_step(10)}
+    {by_step(12)}
 
     [How we checked each side](criteria.md#medical-interpretation) · [All medical expectations and decisions](eligibility.md#medical-evidence)
 
@@ -619,7 +648,7 @@ def guide(info, study):
     model_step(
         "risk-curves",
         f"""
-    If most people have blood pressure near the middle of the range, a model can get a good average result while ranking unusually low readings badly. Step 10 let the curve for a reading turn once when used alone. In the combined equation we let each term turn more than once. The panel search applied the same penalty for bending to all terms. We then held the inputs fixed and tried a different penalty for each term.
+    If most people have blood pressure near the middle of the range, a model can get a good average result while ranking unusually low readings badly. Step 12 let the curve for a reading turn once when used alone. In the combined equation we let each term turn more than once. The panel search applied the same penalty for bending to all terms. We then held the inputs fixed and tried a different penalty for each term.
 
     For each measured biomarker we gave equal weight to comparisons of low against middle values, middle against middle, and high against middle. We kept the smoothest setting close to the best result, then refitted the curves together.
 
@@ -895,7 +924,7 @@ def guide(info, study):
 
     We ignored punctuation, accents, case and spacing. A label miss can be as simple as a study using an abbreviation. These counts guided the search. They cannot measure completeness. We inspected promising gaps and did not adjudicate every unmatched label.
 
-    Two familiar tests can give a third measurement. We screened the {test(7076, "ratio of creatinine to cystatin C")} separately. Like cystatin C it fell out at Step 6. The [NIH Toolbox]({documents["toolbox.pdf"]}) and [XPRIZE Healthspan protocol]({documents["xprRules2"]}#page=42) also prompted checks of specific tasks. {raw_link(9020, "Leg press power per kilogram")} requires velocity. A machine can tell you how much you lifted and leave that number unknown.
+    Two familiar tests can give a third measurement. We screened the {test(7076, "ratio of creatinine to cystatin C")} separately. Like cystatin C it fell out at Step 8. The [NIH Toolbox]({documents["toolbox.pdf"]}) and [XPRIZE Healthspan protocol]({documents["xprRules2"]}#page=42) also prompted checks of specific tasks. {raw_link(9020, "Leg press power per kilogram")} requires velocity. A machine can tell you how much you lifted and leave that number unknown.
 
     ## What happened to the {additions} catalogue additions?
 

@@ -1,6 +1,6 @@
 # Technical appendix · Screening decisions
 
-[Return to the 19 steps](../README.md#steps-to-reproduce) · [Run the study](reproduce.md)
+[Return to the 21 steps](../README.md#steps-to-reproduce) · [Run the study](reproduce.md)
 
 ## Reproduce the starting point
 
@@ -18,18 +18,20 @@ The archive preserves candidate generation as data. The original search was iter
 
 To extend the inventory, add stable IDs and source references, resolve the new entries at every applicable step and run `python -m lwc.backfill --write` before a fresh reproduction. Check the [inventory notes](../provenance/README.md) for later names and full candidate additions. Keep the old release intact.
 
-The [decision ledger](../evidence/decisions.jsonl) records one choice for every measurement that reached each of Steps 3–8, ending with its first failure. The [reasons](../evidence/rationales.jsonl), access routes and supporting records resolve those choices. An absent decision stops reproduction. Only survivors advance. [Versioned decision archive](screen-history.md).
+The [decision ledger](../evidence/decisions.jsonl) records one choice for every measurement that reached each of Steps 3–10, ending with its first failure. The [reasons](../evidence/rationales.jsonl), access routes and supporting records resolve those choices. An absent decision stops reproduction. Only survivors advance. [Versioned decision archive](screen-history.md).
 
 | Step | Kept | Removed at this step |
 |---|---:|---:|
 | 1. Inventory · individual entries | @@n0@@ | — |
 | 2. Objective, distinct numerical measurements | @@n1@@ | See splits and mergers below |
 | 3. Age-free calculation | @@n2@@ | @@drop2@@ |
-| 4. State or capacity | @@n3@@ | @@drop3@@ |
-| 5. Can change in adults | @@n4@@ | @@drop4@@ |
-| 6. Practical access | @@n5@@ | @@drop5@@ |
-| 7. Recommended adult use | @@n6@@ | @@drop6@@ |
-| 8. Dedicated review or meta-analysis | @@n7@@ | @@drop7@@ |
+| 4. Personal history | @@n3@@ | @@drop3@@ |
+| 5. Progression | @@n4@@ | @@drop4@@ |
+| 6. Volition | @@n5@@ | @@drop5@@ |
+| 7. Can change in adults | @@n6@@ | @@drop6@@ |
+| 8. Practical access | @@n7@@ | @@drop7@@ |
+| 9. Recommended adult use | @@n8@@ | @@drop8@@ |
+| 10. Dedicated review or meta-analysis | @@n9@@ | @@drop9@@ |
 
 ## Measurement identity
 
@@ -40,12 +42,14 @@ We count one target when the method changes without materially changing the quan
 ## Eligibility
 
 - [Step 3](age-dependency.md) excludes measurements that must take chronological age as an input. The research can still use age to form peer groups and calibrate a reference.
-- [Step 4](behavior.md) excludes readings people can improve by choice alone, including voluntary pace, technique, intake or dose. We assume honest testing. A best effort can measure capacity even when the person chooses how to pace it. We kept involuntary exposures and past events. A reading of the environment alone does not measure a person. [Protocol decisions](behavior-review.md)
-- [Step 5](modifiability.md) asks if an ordinary adult can deliberately change the underlying trait more readily than lipoprotein(a). Slowing its decline, waiting and compensating with an aid are insufficient. For a composite we judge the result, even when an ingredient is fixed.
-- [Step 6](access.md) compares the full route to obtaining the number in most countries with routine bloodwork. A plausible route near the boundary can pass. If we could establish only technical feasibility, we excluded it. [Routes and uncertainties](routes.md)
-- [Step 7](recognition.md) requires an affirmative recommended use in adults in one of [@@documents@@ specified documents](../evidence/documents.jsonl). A proxy must have a documented basis for assessing the recommended capacity or state in that setting. It can capture additional features. The [record](../evidence/recognition.jsonl) explains the setting and the connection. We fixed the source list before applying this rule. We knew many candidates and prior findings when choosing sources. The list was neither comprehensive nor selected blind. Research on a proxy can establish validity but cannot supply a missing recommendation.
-- [Step 8](reviews.md) requires a systematic review or meta-analysis dedicated to the specific measurement. A pooled analysis devoted to it within a broader review qualifies. A review may cover several methods if it evaluates our variant. An outcome reported incidentally is insufficient. [Citations and exclusions](../evidence/reviews.jsonl)
-- [Step 9](surveys.md) requires an actual reading with examination age, sex, vital status and follow-up time for the same person. We checked linkage separately by sex across the [enrolled data](cohorts.md). We imposed no minimum age span, number of deaths or reference at young ages. We found linked readings for @@n8@@ of @@n7@@ measurements in at least one sex. Some have no informative development pairs. [Search record](data-search.md)
+- [Step 4](personal-history.md) excludes histories of past events and exposures, including any composite that needs them. Present findings can reflect the past.
+- [Step 5](progression.md) excludes change across assessments and estimates of its pace. Repeated measurements can establish a current level or variability. A response measured within a defined challenge can describe function.
+- [Step 6](behavior.md) excludes readings people can improve by choice alone, including voluntary pace, technique, intake or dose. We assume honest testing. A best effort can measure capacity even when the person chooses how to pace it. We kept involuntary exposures. A reading of the environment alone does not measure a person. [Protocol decisions](behavior-review.md)
+- [Step 7](modifiability.md) asks if an ordinary adult can deliberately change the underlying trait more readily than lipoprotein(a). Slowing its decline, waiting and compensating with an aid are insufficient. For a composite we judge the result, even when an ingredient is fixed.
+- [Step 8](access.md) compares the full route to obtaining the number in most countries with routine bloodwork. A plausible route near the boundary can pass. If we could establish only technical feasibility, we excluded it. [Routes and uncertainties](routes.md)
+- [Step 9](recognition.md) requires an affirmative recommended use in adults in one of [@@documents@@ specified documents](../evidence/documents.jsonl). A proxy must have a documented basis for assessing the recommended capacity or state in that setting. It can capture additional features. The [record](../evidence/recognition.jsonl) explains the setting and the connection. We fixed the source list before applying this rule. We knew many candidates and prior findings when choosing sources. The list was neither comprehensive nor selected blind. Research on a proxy can establish validity but cannot supply a missing recommendation.
+- [Step 10](reviews.md) requires a systematic review or meta-analysis dedicated to the specific measurement. A pooled analysis devoted to it within a broader review qualifies. A review may cover several methods if it evaluates our variant. An outcome reported incidentally is insufficient. [Citations and exclusions](../evidence/reviews.jsonl)
+- [Step 11](surveys.md) requires an actual reading with examination age, sex, vital status and follow-up time for the same person. We checked linkage separately by sex across the [enrolled data](cohorts.md). We imposed no minimum age span, number of deaths or reference at young ages. We found linked readings for @@n10@@ of @@n9@@ measurements in at least one sex. Some have no informative development pairs. [Search record](data-search.md)
 
 ## Compare mortality within peer groups
 
@@ -101,7 +105,7 @@ Here $d$ is the rank of pairwise basis differences and $\nu$ is the survey degre
 
 **Count hypotheses.** At fixed sex relative fat mass is 64 (men) or 76 (women) minus 20 divided by the waist-to-height ratio. Body fat percentage and abdominal proportions have different meanings. Here the tape formula gives us the very same individuals, values up to a change of scale and weights. We checked that identity, fit once on the ratio and expressed the same spline on both axes. The medical assessment still concerns each target. In contrast, the Friedewald estimate of VLDL cholesterol omits fasting triglycerides of 400 mg/dL and above. It has a different target and population. We corrected for both tests and kept the measured triglyceride concentration in preference to its proxy if both reached panel selection.
 
-**Test the collection.** Apply [Benjamini–Hochberg](https://doi.org/10.1111/j.2517-6161.1995.tb02031.x) separately to all @@tests_men@@ tests in men and @@tests_women@@ in women. An unestimable test receives P = 1 in the adjustment and is displayed as unavailable. Step 10 requires adjusted P at most 0.05 and C above 0.50 on the left-out pairs. @@unsupported@@ sex-specific tests lacked an estimable P. Dependence among tests and prior use of the data limit formal error-control claims.
+**Test the collection.** Apply [Benjamini–Hochberg](https://doi.org/10.1111/j.2517-6161.1995.tb02031.x) separately to all @@tests_men@@ tests in men and @@tests_women@@ in women. An unestimable test receives P = 1 in the adjustment and is displayed as unavailable. Step 12 requires adjusted P at most 0.05 and C above 0.50 on the left-out pairs. @@unsupported@@ sex-specific tests lacked an estimable P. Dependence among tests and prior use of the data limit formal error-control claims.
 
 The [individual results](eligibility.md) show @@men@@ predictive measurements in men and @@women@@ in women, with @@both@@ in common. See the [fitted curves](../results/mortality.json), [pair calculation](../lwc/rank.py) and [implementation](../lwc/turn.py).
 
@@ -123,7 +127,7 @@ In the last row, mortality risk fell and then stayed constant. We detected the a
 
 ## Medical interpretation
 
-Step 11 compares the full development curve with a [separately documented medical expectation](../evidence/medicine.jsonl). Unclear expectations fail. For a curve without a turn we require the expected adverse direction. If only a healthy range is defensible, a one-sided penalty must be flat through the median on the opposite side.
+Step 13 compares the full development curve with a [separately documented medical expectation](../evidence/medicine.jsonl). Unclear expectations fail. For a curve without a turn we require the expected adverse direction. If only a healthy range is defensible, a one-sided penalty must be flat through the median on the opposite side.
 
 For a turn, the fitted curve identifies the direction we check on each side. We use the original values to assess how much evidence supports it. Choose the largest lower and upper subsets bounded by one of the seven interior quantiles and contained on their respective sides. Compare the **raw** values within each subset in the direction suggested by the curve. Use two-sided logit intervals with a Bonferroni correction for all 14 possible subsets. A side has support only if its lower limit exceeds 0.50. Sparse or missing comparisons leave the side unresolved.
 

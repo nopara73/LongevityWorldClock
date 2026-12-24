@@ -1,9 +1,9 @@
 {
   "summary": {
-    "men": 82,
-    "women": 79,
-    "either": 97,
-    "both": 64
+    "men": 79,
+    "women": 76,
+    "either": 94,
+    "both": 61
   },
   "tests": [
     {
@@ -392,7 +392,7 @@
       "design_df": 687,
       "variance_rank": 10,
       "statistic": 3.738957257993731,
-      "q": 0.00024342233858683002,
+      "q": 0.0002525043070785089,
       "predicts": true,
       "reason": "Peer ranking supported"
     },
@@ -813,7 +813,7 @@
       "design_df": 700,
       "variance_rank": 10,
       "statistic": 6.822326531243659,
-      "q": 4.401676921848117e-09,
+      "q": 4.2729729182853065e-09,
       "predicts": true,
       "reason": "Peer ranking supported"
     },
@@ -1234,7 +1234,7 @@
       "design_df": 687,
       "variance_rank": 10,
       "statistic": 1.9718383050288006,
-      "q": 0.0712965501420471,
+      "q": 0.07186516973416557,
       "predicts": false,
       "reason": "No clear signal after correction"
     },
@@ -1655,7 +1655,7 @@
       "design_df": 700,
       "variance_rank": 10,
       "statistic": 5.6614592425828905,
-      "q": 2.656361599145734e-07,
+      "q": 2.5786902073578466e-07,
       "predicts": true,
       "reason": "Peer ranking supported"
     },
@@ -2040,7 +2040,7 @@
       "design_df": 204,
       "variance_rank": 10,
       "statistic": 7.813047571192381,
-      "q": 2.064235053894746e-09,
+      "q": 2.0045750812388284e-09,
       "predicts": true,
       "reason": "Peer ranking supported"
     },
@@ -2425,7 +2425,7 @@
       "design_df": 204,
       "variance_rank": 10,
       "statistic": 6.29792124770216,
-      "q": 1.9319608159878435e-07,
+      "q": 1.875470733649018e-07,
       "predicts": true,
       "reason": "Peer ranking supported"
     },
@@ -4066,7 +4066,7 @@
       "design_df": 1040,
       "variance_rank": 10,
       "statistic": 6.366382483839795,
-      "q": 1.3695377130494758e-08,
+      "q": 1.3299556982214566e-08,
       "predicts": true,
       "reason": "Peer ranking supported"
     },
@@ -4492,7 +4492,7 @@
       "design_df": 784,
       "variance_rank": 10,
       "statistic": 8.81405847657618,
-      "q": 2.9338777267213567e-12,
+      "q": 2.848091828279212e-12,
       "predicts": true,
       "reason": "Peer ranking supported"
     },
@@ -4910,7 +4910,7 @@
       "design_df": 495,
       "variance_rank": 10,
       "statistic": 4.645628448089113,
-      "q": 1.1692117336591971e-05,
+      "q": 1.1354194870216482e-05,
       "predicts": true,
       "reason": "Peer ranking supported"
     },
@@ -5314,7 +5314,7 @@
       "design_df": 485,
       "variance_rank": 10,
       "statistic": 3.79166963835381,
-      "q": 0.00025700262405167946,
+      "q": 0.0002494879274419812,
       "predicts": true,
       "reason": "Peer ranking supported"
     },
@@ -5724,7 +5724,7 @@
       "design_df": 260,
       "variance_rank": 10,
       "statistic": 3.0393367971711935,
-      "q": 0.003467074192195257,
+      "q": 0.00354723775733272,
       "predicts": true,
       "reason": "Peer ranking supported"
     },
@@ -6134,7 +6134,7 @@
       "design_df": 252,
       "variance_rank": 10,
       "statistic": 3.3555277681250444,
-      "q": 0.0014899178386826356,
+      "q": 0.001446352989598348,
       "predicts": true,
       "reason": "Peer ranking supported"
     },
@@ -6563,7 +6563,7 @@
       "design_df": 1274,
       "variance_rank": 10,
       "statistic": 10.747733646350627,
-      "q": 1.8935104937392944e-15,
+      "q": 1.8387847569260203e-15,
       "predicts": true,
       "reason": "Peer ranking supported"
     },
@@ -6992,7 +6992,7 @@
       "design_df": 915,
       "variance_rank": 10,
       "statistic": 9.880131453393794,
-      "q": 4.4964340879402245e-14,
+      "q": 4.3649594070063e-14,
       "predicts": true,
       "reason": "Peer ranking supported"
     },
@@ -7411,7 +7411,7 @@
       "design_df": 541,
       "variance_rank": 10,
       "statistic": 7.964123306980317,
-      "q": 1.0157625368853006e-10,
+      "q": 9.864052381313903e-11,
       "predicts": true,
       "reason": "Peer ranking supported"
     },
@@ -7830,7 +7830,7 @@
       "design_df": 541,
       "variance_rank": 10,
       "statistic": 11.039980812106865,
-      "q": 2.8597649114274356e-15,
+      "q": 2.776146054368154e-15,
       "predicts": true,
       "reason": "Peer ranking supported"
     },
@@ -8241,7 +8241,7 @@
       "design_df": 108,
       "variance_rank": 10,
       "statistic": 4.849547643985243,
-      "q": 4.656686812454666e-05,
+      "q": 4.7482055128150475e-05,
       "predicts": true,
       "reason": "Peer ranking supported"
     },
@@ -8652,7 +8652,7 @@
       "design_df": 108,
       "variance_rank": 10,
       "statistic": 3.0990353305350657,
-      "q": 0.005902058170080672,
+      "q": 0.005729483369785915,
       "predicts": true,
       "reason": "Peer ranking supported"
     },
@@ -9064,7 +9064,7 @@
       "design_df": 241,
       "variance_rank": 10,
       "statistic": 1.9358487837485086,
-      "q": 0.08530184175077984,
+      "q": 0.08590448803161388,
       "predicts": false,
       "reason": "No clear signal after correction"
     },
@@ -9476,7 +9476,7 @@
       "design_df": 243,
       "variance_rank": 10,
       "statistic": 2.791931974031478,
-      "q": 0.008197628425656604,
+      "q": 0.007957931688064307,
       "predicts": true,
       "reason": "Peer ranking supported"
     },
@@ -9894,7 +9894,7 @@
       "design_df": 495,
       "variance_rank": 10,
       "statistic": 5.766424312037326,
-      "q": 2.160638340241723e-07,
+      "q": 2.0981921454370488e-07,
       "predicts": true,
       "reason": "Peer ranking supported"
     },
@@ -10281,7 +10281,7 @@
       "design_df": 484,
       "variance_rank": 10,
       "statistic": 2.2476640816959335,
-      "q": 0.03279381059713854,
+      "q": 0.03316138254827606,
       "predicts": true,
       "reason": "Peer ranking supported"
     },
@@ -10660,7 +10660,7 @@
       "design_df": 260,
       "variance_rank": 10,
       "statistic": 2.592119360001707,
-      "q": 0.012416097423235116,
+      "q": 0.012573989991623076,
       "predicts": true,
       "reason": "Peer ranking supported"
     },
@@ -11039,7 +11039,7 @@
       "design_df": 252,
       "variance_rank": 10,
       "statistic": 3.117369183880715,
-      "q": 0.0030895562525660365,
+      "q": 0.0029992183504442224,
       "predicts": true,
       "reason": "Peer ranking supported"
     },
@@ -11457,7 +11457,7 @@
       "design_df": 495,
       "variance_rank": 10,
       "statistic": 6.92916092901569,
-      "q": 3.8357018314433805e-09,
+      "q": 3.7248433970086006e-09,
       "predicts": true,
       "reason": "Peer ranking supported"
     },
@@ -11875,7 +11875,7 @@
       "design_df": 484,
       "variance_rank": 10,
       "statistic": 6.754316663049822,
-      "q": 8.858028197154962e-09,
+      "q": 8.599021524723532e-09,
       "predicts": true,
       "reason": "Peer ranking supported"
     },
@@ -12257,7 +12257,7 @@
       "design_df": 208,
       "variance_rank": 10,
       "statistic": 3.0543252197012505,
-      "q": 0.0035669264574791026,
+      "q": 0.0036430000335106482,
       "predicts": true,
       "reason": "Peer ranking supported"
     },
@@ -12639,7 +12639,7 @@
       "design_df": 195,
       "variance_rank": 10,
       "statistic": 1.041323388359834,
-      "q": 0.6560574453391866,
+      "q": 0.655245858306041,
       "predicts": false,
       "reason": "No clear signal after correction"
     },
@@ -14555,7 +14555,7 @@
       "design_df": 32,
       "variance_rank": 10,
       "statistic": 1.188949913131838,
-      "q": 0.5835293866157134,
+      "q": 0.5836643067051044,
       "predicts": false,
       "reason": "No clear signal after correction"
     },
@@ -14949,7 +14949,7 @@
       "design_df": 32,
       "variance_rank": 10,
       "statistic": 2.0286696415969043,
-      "q": 0.1446587276744709,
+      "q": 0.14516250010148626,
       "predicts": false,
       "reason": "No clear signal after correction"
     },
@@ -15328,7 +15328,7 @@
       "design_df": 98,
       "variance_rank": 10,
       "statistic": 6.890043673095721,
-      "q": 4.249329680709234e-07,
+      "q": 4.1265166841569433e-07,
       "predicts": true,
       "reason": "Peer ranking supported"
     },
@@ -15707,7 +15707,7 @@
       "design_df": 98,
       "variance_rank": 10,
       "statistic": 6.8705361808792595,
-      "q": 4.750236200208199e-07,
+      "q": 4.6113404048804746e-07,
       "predicts": true,
       "reason": "Peer ranking supported"
     },
@@ -16086,7 +16086,7 @@
       "design_df": 98,
       "variance_rank": 10,
       "statistic": 3.2150811309237803,
-      "q": 0.003980711280586851,
+      "q": 0.004062220897285455,
       "predicts": true,
       "reason": "Peer ranking supported"
     },
@@ -16465,7 +16465,7 @@
       "design_df": 98,
       "variance_rank": 10,
       "statistic": 7.007920827405295,
-      "q": 3.648843846981109e-07,
+      "q": 3.542152506426106e-07,
       "predicts": true,
       "reason": "Peer ranking supported"
     },
@@ -16844,7 +16844,7 @@
       "design_df": 98,
       "variance_rank": 10,
       "statistic": 6.249738916743845,
-      "q": 1.8398755433451541e-06,
+      "q": 1.786699949606855e-06,
       "predicts": true,
       "reason": "Peer ranking supported"
     },
@@ -17254,7 +17254,7 @@
       "design_df": 98,
       "variance_rank": 10,
       "statistic": 2.7887452938182724,
-      "q": 0.01277885244442266,
+      "q": 0.01280536958777083,
       "predicts": true,
       "reason": "Peer ranking supported"
     },
@@ -17634,7 +17634,7 @@
       "design_df": 157,
       "variance_rank": 10,
       "statistic": 6.869466387992898,
-      "q": 6.519682412148626e-08,
+      "q": 6.33125228462988e-08,
       "predicts": true,
       "reason": "Peer ranking supported"
     },
@@ -18014,7 +18014,7 @@
       "design_df": 157,
       "variance_rank": 10,
       "statistic": 5.590266099090323,
-      "q": 2.590174025888757e-06,
+      "q": 2.51443794326043e-06,
       "predicts": true,
       "reason": "Peer ranking supported"
     },
@@ -18430,7 +18430,7 @@
       "design_df": 204,
       "variance_rank": 10,
       "statistic": 3.1397435195695125,
-      "q": 0.002911834051207953,
+      "q": 0.0029847701642439902,
       "predicts": true,
       "reason": "Peer ranking supported"
     },
@@ -18846,7 +18846,7 @@
       "design_df": 204,
       "variance_rank": 10,
       "statistic": 4.169864587270742,
-      "q": 0.00013357011893169024,
+      "q": 0.00012966455989859988,
       "predicts": true,
       "reason": "Peer ranking supported"
     },
@@ -19252,7 +19252,7 @@
       "design_df": 554,
       "variance_rank": 10,
       "statistic": 7.2034075647132,
-      "q": 1.3435956790142515e-09,
+      "q": 1.304763433956036e-09,
       "predicts": true,
       "reason": "Peer ranking supported"
     },
@@ -19658,7 +19658,7 @@
       "design_df": 531,
       "variance_rank": 10,
       "statistic": 8.055156078857156,
-      "q": 9.38903829434055e-11,
+      "q": 9.114505010880301e-11,
       "predicts": true,
       "reason": "Peer ranking supported"
     },
@@ -20883,7 +20883,7 @@
       "design_df": 738,
       "variance_rank": 10,
       "statistic": 1.4754737014659018,
-      "q": 0.26765612196710464,
+      "q": 0.2685844090953143,
       "predicts": false,
       "reason": "No clear signal after correction"
     },
@@ -21291,7 +21291,7 @@
       "design_df": 619,
       "variance_rank": 10,
       "statistic": 6.402331280970712,
-      "q": 2.2189714378497976e-08,
+      "q": 2.1540892320647157e-08,
       "predicts": true,
       "reason": "Peer ranking supported"
     },
@@ -21713,7 +21713,7 @@
       "design_df": 811,
       "variance_rank": 10,
       "statistic": 2.599435213001912,
-      "q": 0.01026091856614044,
+      "q": 0.010410525609335827,
       "predicts": true,
       "reason": "Peer ranking supported"
     },
@@ -22135,7 +22135,7 @@
       "design_df": 701,
       "variance_rank": 10,
       "statistic": 1.7695761593190134,
-      "q": 0.11892177434843665,
+      "q": 0.11942537532873856,
       "predicts": false,
       "reason": "No clear signal after correction"
     },
@@ -22556,7 +22556,7 @@
       "design_df": 700,
       "variance_rank": 10,
       "statistic": 2.549542792504597,
-      "q": 0.012075031457174269,
+      "q": 0.012235870026470634,
       "predicts": true,
       "reason": "Peer ranking supported"
     },
@@ -22945,7 +22945,7 @@
       "design_df": 591,
       "variance_rank": 10,
       "statistic": 0.9500801525766209,
-      "q": 0.7493782486137394,
+      "q": 0.7476740095818043,
       "predicts": false,
       "reason": "No clear signal after correction"
     },
@@ -23734,7 +23734,7 @@
       "design_df": 263,
       "variance_rank": 10,
       "statistic": 0.9025640083217056,
-      "q": 0.7970590301732359,
+      "q": 0.7946654595120549,
       "predicts": false,
       "reason": "No clear signal after correction"
     },
@@ -24527,7 +24527,7 @@
       "design_df": 102,
       "variance_rank": 10,
       "statistic": 0.8666491756212796,
-      "q": 0.8286059036265125,
+      "q": 0.8255454940101635,
       "predicts": false,
       "reason": "No clear signal after correction"
     },
@@ -24948,7 +24948,7 @@
       "design_df": 830,
       "variance_rank": 10,
       "statistic": 8.022178022690408,
-      "q": 4.366093450715276e-11,
+      "q": 4.2399057787292854e-11,
       "predicts": true,
       "reason": "Peer ranking supported"
     },
@@ -25369,7 +25369,7 @@
       "design_df": 564,
       "variance_rank": 10,
       "statistic": 5.094627881696436,
-      "q": 2.306597182196151e-06,
+      "q": 2.239152820143632e-06,
       "predicts": true,
       "reason": "Peer ranking supported"
     },
@@ -25788,7 +25788,7 @@
       "design_df": 503,
       "variance_rank": 10,
       "statistic": 6.925810038673238,
-      "q": 3.8357018314433805e-09,
+      "q": 3.7248433970086006e-09,
       "predicts": true,
       "reason": "Peer ranking supported"
     },
@@ -26207,7 +26207,7 @@
       "design_df": 497,
       "variance_rank": 10,
       "statistic": 6.080905592530798,
-      "q": 8.157053411576569e-08,
+      "q": 7.91854307790474e-08,
       "predicts": true,
       "reason": "Peer ranking supported"
     },
@@ -26625,7 +26625,7 @@
       "design_df": 324,
       "variance_rank": 10,
       "statistic": 6.544191372487734,
-      "q": 2.7359458463599543e-08,
+      "q": 2.6568722669853893e-08,
       "predicts": true,
       "reason": "Peer ranking supported"
     },
@@ -27043,7 +27043,7 @@
       "design_df": 324,
       "variance_rank": 10,
       "statistic": 4.592615891831551,
-      "q": 2.1138551415954225e-05,
+      "q": 2.0520465117242115e-05,
       "predicts": true,
       "reason": "Peer ranking supported"
     },
@@ -27461,7 +27461,7 @@
       "design_df": 324,
       "variance_rank": 10,
       "statistic": 6.707570131131833,
-      "q": 1.582029704700028e-08,
+      "q": 1.536306302830085e-08,
       "predicts": true,
       "reason": "Peer ranking supported"
     },
@@ -27879,7 +27879,7 @@
       "design_df": 324,
       "variance_rank": 10,
       "statistic": 2.841146016476706,
-      "q": 0.006887098974041572,
+      "q": 0.006685721811057901,
       "predicts": true,
       "reason": "Peer ranking supported"
     },
@@ -28297,7 +28297,7 @@
       "design_df": 324,
       "variance_rank": 10,
       "statistic": 5.278400679233501,
-      "q": 1.8398755433451541e-06,
+      "q": 1.786699949606855e-06,
       "predicts": true,
       "reason": "Peer ranking supported"
     },
@@ -28715,7 +28715,7 @@
       "design_df": 324,
       "variance_rank": 10,
       "statistic": 1.9699271910758083,
-      "q": 0.07339404603458319,
+      "q": 0.07388683690031249,
       "predicts": false,
       "reason": "No clear signal after correction"
     },
@@ -29119,7 +29119,7 @@
       "design_df": 324,
       "variance_rank": 10,
       "statistic": 1.4539461693499507,
-      "q": 0.2867428487154121,
+      "q": 0.2876353342383147,
       "predicts": false,
       "reason": "No clear signal after correction"
     },
@@ -29537,7 +29537,7 @@
       "design_df": 324,
       "variance_rank": 10,
       "statistic": 0.8681122618200879,
-      "q": 0.8286059036265125,
+      "q": 0.8255454940101635,
       "predicts": false,
       "reason": "No clear signal after correction"
     },
@@ -29939,7 +29939,7 @@
       "design_df": 222,
       "variance_rank": 10,
       "statistic": 11.522687746665843,
-      "q": 5.521955471495941e-14,
+      "q": 5.3623613827243825e-14,
       "predicts": true,
       "reason": "Peer ranking supported"
     },
@@ -30341,7 +30341,7 @@
       "design_df": 222,
       "variance_rank": 10,
       "statistic": 7.760260918339884,
-      "q": 2.022962328769589e-09,
+      "q": 1.9638113834839284e-09,
       "predicts": true,
       "reason": "Peer ranking supported"
     },
@@ -30744,7 +30744,7 @@
       "design_df": 314,
       "variance_rank": 10,
       "statistic": 3.2577479459566026,
-      "q": 0.0016738487779434123,
+      "q": 0.0017229999443708836,
       "predicts": true,
       "reason": "Peer ranking supported"
     },
@@ -31161,7 +31161,7 @@
       "design_df": 314,
       "variance_rank": 10,
       "statistic": 1.6187378855302887,
-      "q": 0.18048909693475912,
+      "q": 0.180925060937017,
       "predicts": false,
       "reason": "No clear signal after correction"
     },
@@ -31581,7 +31581,7 @@
       "design_df": 511,
       "variance_rank": 10,
       "statistic": 8.443194610417727,
-      "q": 2.6298173007241024e-11,
+      "q": 2.5538110203563537e-11,
       "predicts": true,
       "reason": "Peer ranking supported"
     },
@@ -31970,7 +31970,7 @@
       "design_df": 497,
       "variance_rank": 10,
       "statistic": 6.156650871601579,
-      "q": 6.753102022694254e-08,
+      "q": 6.55564289922366e-08,
       "predicts": true,
       "reason": "Peer ranking supported"
     },
@@ -32401,7 +32401,7 @@
       "design_df": 1161,
       "variance_rank": 10,
       "statistic": 10.213339045249464,
-      "q": 1.0828284381511965e-14,
+      "q": 1.051532818551451e-14,
       "predicts": true,
       "reason": "Peer ranking supported"
     },
@@ -32832,7 +32832,7 @@
       "design_df": 995,
       "variance_rank": 10,
       "statistic": 7.635941569428884,
-      "q": 1.7071698289461766e-10,
+      "q": 1.6572525824857622e-10,
       "predicts": true,
       "reason": "Peer ranking supported"
     },
@@ -33237,7 +33237,7 @@
       "design_df": 452,
       "variance_rank": 10,
       "statistic": 3.512327852082362,
-      "q": 0.0006018560722762659,
+      "q": 0.0006209902248630836,
       "predicts": true,
       "reason": "Peer ranking supported"
     },
@@ -33642,7 +33642,7 @@
       "design_df": 417,
       "variance_rank": 10,
       "statistic": 9.822968130262181,
-      "q": 3.8513301160602386e-13,
+      "q": 3.738718124362571e-13,
       "predicts": true,
       "reason": "Peer ranking supported"
     },
@@ -34047,7 +34047,7 @@
       "design_df": 511,
       "variance_rank": 10,
       "statistic": 2.7003714753845083,
-      "q": 0.00791412093037397,
+      "q": 0.008040099378265206,
       "predicts": true,
       "reason": "Peer ranking supported"
     },
@@ -34452,7 +34452,7 @@
       "design_df": 400,
       "variance_rank": 10,
       "statistic": 3.837003535480359,
-      "q": 0.0002445829826454413,
+      "q": 0.00023743143344528216,
       "predicts": true,
       "reason": "Peer ranking supported"
     },
@@ -34856,7 +34856,7 @@
       "design_df": 510,
       "variance_rank": 10,
       "statistic": 1.6966496336039467,
-      "q": 0.15429767833617095,
+      "q": 0.15512661520040472,
       "predicts": false,
       "reason": "No clear signal after correction"
     },
@@ -35274,7 +35274,7 @@
       "design_df": 400,
       "variance_rank": 10,
       "statistic": 2.017703811253827,
-      "q": 0.06432818503741614,
+      "q": 0.06484906102962193,
       "predicts": false,
       "reason": "No clear signal after correction"
     },
@@ -35690,7 +35690,7 @@
       "design_df": 222,
       "variance_rank": 10,
       "statistic": 3.0657987293736078,
-      "q": 0.003467074192195257,
+      "q": 0.00354723775733272,
       "predicts": true,
       "reason": "Peer ranking supported"
     },
@@ -36106,7 +36106,7 @@
       "design_df": 222,
       "variance_rank": 10,
       "statistic": 2.8302926648477813,
-      "q": 0.00790575612314446,
+      "q": 0.007674593663403393,
       "predicts": true,
       "reason": "Peer ranking supported"
     },
@@ -36496,7 +36496,7 @@
       "design_df": 222,
       "variance_rank": 9,
       "statistic": 2.480442962288204,
-      "q": 0.02288531989161094,
+      "q": 0.023112850239666263,
       "predicts": true,
       "reason": "Peer ranking supported"
     },
@@ -36912,7 +36912,7 @@
       "design_df": 222,
       "variance_rank": 10,
       "statistic": 1.8593738845954204,
-      "q": 0.10292585612365604,
+      "q": 0.10348476845849629,
       "predicts": false,
       "reason": "No clear signal after correction"
     },
@@ -37329,7 +37329,7 @@
       "design_df": 292,
       "variance_rank": 10,
       "statistic": 1.3726592275703868,
-      "q": 0.3467596073617572,
+      "q": 0.34760015833988567,
       "predicts": false,
       "reason": "No clear signal after correction"
     },
@@ -37746,7 +37746,7 @@
       "design_df": 292,
       "variance_rank": 10,
       "statistic": 1.0266920833378657,
-      "q": 0.6663218603100313,
+      "q": 0.6653198725501666,
       "predicts": false,
       "reason": "The curve did not beat chance on other development participants"
     },
@@ -38147,7 +38147,7 @@
       "design_df": 172,
       "variance_rank": 10,
       "statistic": 9.76871072784669,
-      "q": 2.6298173007241024e-11,
+      "q": 2.5538110203563537e-11,
       "predicts": true,
       "reason": "Peer ranking supported"
     },
@@ -38548,7 +38548,7 @@
       "design_df": 172,
       "variance_rank": 10,
       "statistic": 9.417653044972907,
-      "q": 8.376204639645325e-11,
+      "q": 8.131286375328211e-11,
       "predicts": true,
       "reason": "Peer ranking supported"
     },
@@ -38966,7 +38966,7 @@
       "design_df": 467,
       "variance_rank": 10,
       "statistic": 3.096220169140762,
-      "q": 0.002435568291320407,
+      "q": 0.0024990540391255744,
       "predicts": true,
       "reason": "Peer ranking supported"
     },
@@ -39384,7 +39384,7 @@
       "design_df": 360,
       "variance_rank": 10,
       "statistic": 1.9670266113503052,
-      "q": 0.07339404603458319,
+      "q": 0.07388683690031249,
       "predicts": false,
       "reason": "No clear signal after correction"
     },
@@ -39802,7 +39802,7 @@
       "design_df": 467,
       "variance_rank": 10,
       "statistic": 3.5731477412232016,
-      "q": 0.0004951411725663555,
+      "q": 0.0005121892601867602,
       "predicts": true,
       "reason": "Peer ranking supported"
     },
@@ -40220,7 +40220,7 @@
       "design_df": 360,
       "variance_rank": 10,
       "statistic": 2.5196013604942493,
-      "q": 0.015673036181226445,
+      "q": 0.01568290673932528,
       "predicts": true,
       "reason": "Peer ranking supported"
     },
@@ -40605,7 +40605,7 @@
       "design_df": 222,
       "variance_rank": 10,
       "statistic": 7.065534208346267,
-      "q": 1.3695377130494758e-08,
+      "q": 1.3299556982214566e-08,
       "predicts": true,
       "reason": "Peer ranking supported"
     },
@@ -40990,7 +40990,7 @@
       "design_df": 222,
       "variance_rank": 10,
       "statistic": 6.111415604414003,
-      "q": 2.656361599145734e-07,
+      "q": 2.5786902073578466e-07,
       "predicts": true,
       "reason": "Peer ranking supported"
     },
@@ -41380,7 +41380,7 @@
       "design_df": 222,
       "variance_rank": 9,
       "statistic": 5.109728627579166,
-      "q": 1.3053052079067182e-05,
+      "q": 1.2675796238631716e-05,
       "predicts": true,
       "reason": "Peer ranking supported"
     },
@@ -41772,7 +41772,7 @@
       "design_df": 222,
       "variance_rank": 8,
       "statistic": 0.912162462862401,
-      "q": 0.7743911307197584,
+      "q": 0.7724384302989297,
       "predicts": false,
       "reason": "No clear signal after correction"
     },
@@ -42162,7 +42162,7 @@
       "design_df": 621,
       "variance_rank": 10,
       "statistic": 6.157120005504621,
-      "q": 4.127375558612839e-08,
+      "q": 4.008087247670272e-08,
       "predicts": true,
       "reason": "Peer ranking supported"
     },
@@ -42552,7 +42552,7 @@
       "design_df": 518,
       "variance_rank": 10,
       "statistic": 5.1036643328303,
-      "q": 2.306597182196151e-06,
+      "q": 2.239152820143632e-06,
       "predicts": true,
       "reason": "Peer ranking supported"
     },
@@ -42970,7 +42970,7 @@
       "design_df": 539,
       "variance_rank": 10,
       "statistic": 2.800731778420837,
-      "q": 0.005780292328112082,
+      "q": 0.005884839849243328,
       "predicts": true,
       "reason": "Peer ranking supported"
     },
@@ -43388,7 +43388,7 @@
       "design_df": 440,
       "variance_rank": 10,
       "statistic": 1.9979062561950047,
-      "q": 0.06697835341456945,
+      "q": 0.06748903299127391,
       "predicts": false,
       "reason": "No clear signal after correction"
     },
@@ -43791,7 +43791,7 @@
       "design_df": 407,
       "variance_rank": 10,
       "statistic": 6.924551500132399,
-      "q": 5.204720054433776e-09,
+      "q": 5.054294619334534e-09,
       "predicts": true,
       "reason": "Peer ranking supported"
     },
@@ -44176,7 +44176,7 @@
       "design_df": 308,
       "variance_rank": 10,
       "statistic": 5.7528165169302685,
-      "q": 4.4678212904686043e-07,
+      "q": 4.337183241039698e-07,
       "predicts": true,
       "reason": "Peer ranking supported"
     },
@@ -44971,7 +44971,7 @@
       "design_df": 222,
       "variance_rank": 10,
       "statistic": 1.389173368198427,
-      "q": 0.32255924405995534,
+      "q": 0.32291292744160005,
       "predicts": false,
       "reason": "No clear signal after correction"
     },
@@ -45387,7 +45387,7 @@
       "design_df": 294,
       "variance_rank": 10,
       "statistic": 2.130618077891534,
-      "q": 0.04760386171466856,
+      "q": 0.048006028621106395,
       "predicts": true,
       "reason": "Peer ranking supported"
     },
@@ -45805,7 +45805,7 @@
       "design_df": 324,
       "variance_rank": 10,
       "statistic": 2.527261456294152,
-      "q": 0.015673036181226445,
+      "q": 0.01568290673932528,
       "predicts": true,
       "reason": "Peer ranking supported"
     },
@@ -46217,7 +46217,7 @@
       "design_df": 230,
       "variance_rank": 10,
       "statistic": 1.5714656120058936,
-      "q": 0.22128032836142458,
+      "q": 0.22221056621055302,
       "predicts": false,
       "reason": "No clear signal after correction"
     },
@@ -46998,7 +46998,7 @@
       "design_df": 230,
       "variance_rank": 10,
       "statistic": 1.5136835589122228,
-      "q": 0.2550364444035741,
+      "q": 0.25601372245902715,
       "predicts": false,
       "reason": "No clear signal after correction"
     },
@@ -47411,7 +47411,7 @@
       "design_df": 210,
       "variance_rank": 10,
       "statistic": 2.277009155790248,
-      "q": 0.0340600858462278,
+      "q": 0.0344229786939045,
       "predicts": true,
       "reason": "Peer ranking supported"
     },
@@ -47825,7 +47825,7 @@
       "design_df": 158,
       "variance_rank": 10,
       "statistic": 2.343947186556369,
-      "q": 0.02945899213447493,
+      "q": 0.029736822604863957,
       "predicts": true,
       "reason": "Peer ranking supported"
     },
@@ -48208,7 +48208,7 @@
       "design_df": 158,
       "variance_rank": 10,
       "statistic": 3.739359061998283,
-      "q": 0.0006545486023741837,
+      "q": 0.0006354097543515467,
       "predicts": true,
       "reason": "Peer ranking supported"
     },
@@ -49436,7 +49436,7 @@
       "design_df": 204,
       "variance_rank": 10,
       "statistic": 2.2426384507062918,
-      "q": 0.036653705866626245,
+      "q": 0.036981143070899836,
       "predicts": true,
       "reason": "Peer ranking supported"
     },
@@ -49838,7 +49838,7 @@
       "design_df": 204,
       "variance_rank": 10,
       "statistic": 2.2123086809782198,
-      "q": 0.04077109254039428,
+      "q": 0.041162113544875256,
       "predicts": true,
       "reason": "Peer ranking supported"
     },
@@ -50623,7 +50623,7 @@
       "design_df": 79,
       "variance_rank": 10,
       "statistic": 1.7477794628512924,
-      "q": 0.1600903009524677,
+      "q": 0.16058960793399588,
       "predicts": false,
       "reason": "No clear signal after correction"
     },
@@ -50999,7 +50999,7 @@
       "design_df": 70,
       "variance_rank": 10,
       "statistic": 2.10938944020524,
-      "q": 0.07737290314638787,
+      "q": 0.07795431802552258,
       "predicts": false,
       "reason": "No clear signal after correction"
     },
@@ -51406,7 +51406,7 @@
       "design_df": 70,
       "variance_rank": 10,
       "statistic": 2.6462155947246164,
-      "q": 0.022266274606988993,
+      "q": 0.02254158025793589,
       "predicts": true,
       "reason": "Peer ranking supported"
     },
@@ -52234,7 +52234,7 @@
       "design_df": 250,
       "variance_rank": 10,
       "statistic": 0.7885432647516097,
-      "q": 0.9042723066243066,
+      "q": 0.9001493483425425,
       "predicts": false,
       "reason": "No clear signal after correction"
     },
@@ -53016,7 +53016,7 @@
       "design_df": 49,
       "variance_rank": 8,
       "statistic": 0.6708454099919938,
-      "q": 1.0,
+      "q": 0.9959750577009358,
       "predicts": false,
       "reason": "No clear signal after correction"
     },
@@ -57429,7 +57429,7 @@
       "design_df": 509,
       "variance_rank": 10,
       "statistic": 2.7054721206007204,
-      "q": 0.007897057813692477,
+      "q": 0.008028295046145459,
       "predicts": true,
       "reason": "Peer ranking supported"
     },
@@ -57846,7 +57846,7 @@
       "design_df": 509,
       "variance_rank": 10,
       "statistic": 1.875026862416907,
-      "q": 0.0931661359366435,
+      "q": 0.09375083283882754,
       "predicts": false,
       "reason": "No clear signal after correction"
     },
@@ -58253,7 +58253,7 @@
       "design_df": 49,
       "variance_rank": 10,
       "statistic": 1.0720267780311852,
-      "q": 0.6556575298178162,
+      "q": 0.6550744639842744,
       "predicts": false,
       "reason": "No clear signal after correction"
     },
@@ -59077,7 +59077,7 @@
       "design_df": 509,
       "variance_rank": 10,
       "statistic": 4.040692378340784,
-      "q": 8.932064674001962e-05,
+      "q": 9.279069202942218e-05,
       "predicts": true,
       "reason": "Peer ranking supported"
     },
@@ -59494,7 +59494,7 @@
       "design_df": 509,
       "variance_rank": 10,
       "statistic": 5.215725875905898,
-      "q": 1.6264425763509491e-06,
+      "q": 1.5788857758728514e-06,
       "predicts": true,
       "reason": "Peer ranking supported"
     },
@@ -60284,7 +60284,7 @@
       "design_df": 340,
       "variance_rank": 10,
       "statistic": 7.492681144322924,
-      "q": 1.3344714147957716e-09,
+      "q": 1.295902876795894e-09,
       "predicts": true,
       "reason": "Peer ranking supported"
     },
@@ -60663,7 +60663,7 @@
       "design_df": 280,
       "variance_rank": 10,
       "statistic": 2.5165915563802006,
-      "q": 0.016269850685248614,
+      "q": 0.016274730421256864,
       "predicts": true,
       "reason": "Peer ranking supported"
     },
@@ -61831,7 +61831,7 @@
       "design_df": 340,
       "variance_rank": 10,
       "statistic": 2.7146096191614415,
-      "q": 0.008110609298601844,
+      "q": 0.008234207653651477,
       "predicts": true,
       "reason": "Peer ranking supported"
     },
@@ -62241,7 +62241,7 @@
       "design_df": 281,
       "variance_rank": 10,
       "statistic": 0.9654751312878316,
-      "q": 0.7366968585623866,
+      "q": 0.7352071179619162,
       "predicts": false,
       "reason": "No clear signal after correction"
     },
@@ -62620,7 +62620,7 @@
       "design_df": 340,
       "variance_rank": 10,
       "statistic": 1.2560261998847795,
-      "q": 0.4446771033349983,
+      "q": 0.4453197003051357,
       "predicts": false,
       "reason": "No clear signal after correction"
     },
@@ -63030,7 +63030,7 @@
       "design_df": 280,
       "variance_rank": 10,
       "statistic": 2.518621628470252,
-      "q": 0.016269850685248614,
+      "q": 0.016274730421256864,
       "predicts": true,
       "reason": "Peer ranking supported"
     },
@@ -63848,7 +63848,7 @@
       "design_df": 151,
       "variance_rank": 10,
       "statistic": 1.2629517010913656,
-      "q": 0.42664800154839067,
+      "q": 0.4265981011973324,
       "predicts": false,
       "reason": "No clear signal after correction"
     },
@@ -64243,7 +64243,7 @@
       "design_df": 57,
       "variance_rank": 10,
       "statistic": 1.4833327630501276,
-      "q": 0.3185394690263849,
+      "q": 0.3194200757515144,
       "predicts": false,
       "reason": "No clear signal after correction"
     },
@@ -65031,7 +65031,7 @@
       "design_df": 93,
       "variance_rank": 10,
       "statistic": 1.871043541883,
-      "q": 0.12214571811740423,
+      "q": 0.12290280210044265,
       "predicts": false,
       "reason": "No clear signal after correction"
     },
@@ -65410,7 +65410,7 @@
       "design_df": 93,
       "variance_rank": 10,
       "statistic": 2.8206511292599017,
-      "q": 0.012420159590892503,
+      "q": 0.012452308407780058,
       "predicts": true,
       "reason": "Peer ranking supported"
     },
@@ -66215,7 +66215,7 @@
       "design_df": 292,
       "variance_rank": 10,
       "statistic": 2.4438862060857574,
-      "q": 0.018754376872865394,
+      "q": 0.018960795305467206,
       "predicts": true,
       "reason": "Peer ranking supported"
     },
@@ -66632,7 +66632,7 @@
       "design_df": 292,
       "variance_rank": 10,
       "statistic": 1.6347186695666134,
-      "q": 0.1753292579473844,
+      "q": 0.1758137485387177,
       "predicts": false,
       "reason": "The curve did not beat chance on other development participants"
     },
@@ -67050,7 +67050,7 @@
       "design_df": 473,
       "variance_rank": 10,
       "statistic": 1.679841590267381,
-      "q": 0.15886402173151642,
+      "q": 0.15959232001730972,
       "predicts": false,
       "reason": "No clear signal after correction"
     },
@@ -67437,7 +67437,7 @@
       "design_df": 464,
       "variance_rank": 10,
       "statistic": 7.657967224829237,
-      "q": 4.2803286755634436e-10,
+      "q": 4.155172866336442e-10,
       "predicts": true,
       "reason": "Peer ranking supported"
     },
@@ -67845,7 +67845,7 @@
       "design_df": 32,
       "variance_rank": 10,
       "statistic": 1.276834984485623,
-      "q": 0.5120546288200754,
+      "q": 0.5123237063969646,
       "predicts": false,
       "reason": "No clear signal after correction"
     },
@@ -68222,7 +68222,7 @@
       "design_df": 32,
       "variance_rank": 10,
       "statistic": 1.1515446505595812,
-      "q": 0.5965248850639331,
+      "q": 0.5959491215343761,
       "predicts": false,
       "reason": "No clear signal after correction"
     },
@@ -68587,7 +68587,7 @@
       "design_df": 32,
       "variance_rank": 9,
       "statistic": 0.9668688830958172,
-      "q": 0.7778987779947125,
+      "q": 0.7767958568349426,
       "predicts": false,
       "reason": "No clear signal after correction"
     },
@@ -69702,7 +69702,7 @@
       "design_df": 32,
       "variance_rank": 10,
       "statistic": 0.8889374524188522,
-      "q": 0.828330337510559,
+      "q": 0.8255454940101635,
       "predicts": false,
       "reason": "No clear signal after correction"
     },
@@ -70096,7 +70096,7 @@
       "design_df": 70,
       "variance_rank": 10,
       "statistic": 1.372992460517458,
-      "q": 0.38191044537895286,
+      "q": 0.38258433664247515,
       "predicts": false,
       "reason": "No clear signal after correction"
     },
@@ -70473,7 +70473,7 @@
       "design_df": 162,
       "variance_rank": 10,
       "statistic": 2.145547377910349,
-      "q": 0.052181411942736775,
+      "q": 0.05265520438727686,
       "predicts": false,
       "reason": "No clear signal after correction"
     },
@@ -71227,7 +71227,7 @@
       "design_df": 118,
       "variance_rank": 10,
       "statistic": 0.8559923165039247,
-      "q": 0.8353085483899941,
+      "q": 0.8320378258765933,
       "predicts": false,
       "reason": "No clear signal after correction"
     },
@@ -71642,7 +71642,7 @@
       "design_df": 172,
       "variance_rank": 10,
       "statistic": 1.9071128436213753,
-      "q": 0.0967056318056085,
+      "q": 0.09734642761765751,
       "predicts": false,
       "reason": "No clear signal after correction"
     },
@@ -72026,7 +72026,7 @@
       "design_df": 172,
       "variance_rank": 10,
       "statistic": 1.6174763623700026,
-      "q": 0.1882018136028563,
+      "q": 0.18859234745489012,
       "predicts": false,
       "reason": "No clear signal after correction"
     },
@@ -72442,7 +72442,7 @@
       "design_df": 231,
       "variance_rank": 10,
       "statistic": 4.420148617617028,
-      "q": 4.656686812454666e-05,
+      "q": 4.7482055128150475e-05,
       "predicts": true,
       "reason": "Peer ranking supported"
     },
@@ -72858,7 +72858,7 @@
       "design_df": 231,
       "variance_rank": 10,
       "statistic": 8.091090884999216,
-      "q": 6.321731695588496e-10,
+      "q": 6.136885739577137e-10,
       "predicts": true,
       "reason": "Peer ranking supported"
     },
@@ -73238,7 +73238,7 @@
       "design_df": 82,
       "variance_rank": 10,
       "statistic": 2.7226792878081496,
-      "q": 0.01546988648210755,
+      "q": 0.01564872910039781,
       "predicts": true,
       "reason": "Peer ranking supported"
     },
@@ -73618,7 +73618,7 @@
       "design_df": 82,
       "variance_rank": 10,
       "statistic": 2.876202281311565,
-      "q": 0.01223615634525645,
+      "q": 0.012274319795845942,
       "predicts": true,
       "reason": "Peer ranking supported"
     },
@@ -74035,7 +74035,7 @@
       "design_df": 314,
       "variance_rank": 10,
       "statistic": 1.7251930446497699,
-      "q": 0.14787179189846558,
+      "q": 0.14872654214065326,
       "predicts": false,
       "reason": "No clear signal after correction"
     },
@@ -74421,7 +74421,7 @@
       "design_df": 314,
       "variance_rank": 10,
       "statistic": 2.4144509152068547,
-      "q": 0.021495258401307102,
+      "q": 0.02178733363586219,
       "predicts": true,
       "reason": "Peer ranking supported"
     },
@@ -75185,7 +75185,7 @@
       "design_df": 160,
       "variance_rank": 10,
       "statistic": 2.771664893628578,
-      "q": 0.01008854035191717,
+      "q": 0.010125538666221953,
       "predicts": true,
       "reason": "Peer ranking supported"
     },
@@ -75498,7 +75498,7 @@
       "design_df": 205,
       "variance_rank": 4,
       "statistic": 0.6425286595665073,
-      "q": 0.9951726691361762,
+      "q": 0.9935060734501937,
       "predicts": false,
       "reason": "No clear signal after correction"
     },
@@ -75811,7 +75811,7 @@
       "design_df": 205,
       "variance_rank": 4,
       "statistic": 1.3476047379116,
-      "q": 0.42516101554529906,
+      "q": 0.4252363586279759,
       "predicts": false,
       "reason": "No clear signal after correction"
     },
@@ -76532,7 +76532,7 @@
       "design_df": 205,
       "variance_rank": 6,
       "statistic": 2.9304697779737463,
-      "q": 0.02188053877047913,
+      "q": 0.022164268106175656,
       "predicts": true,
       "reason": "Peer ranking supported"
     },
@@ -76950,7 +76950,7 @@
       "design_df": 346,
       "variance_rank": 10,
       "statistic": 4.705414806083419,
-      "q": 1.2196843795967104e-05,
+      "q": 1.1844333859667475e-05,
       "predicts": true,
       "reason": "Peer ranking supported"
     },
@@ -77368,7 +77368,7 @@
       "design_df": 346,
       "variance_rank": 10,
       "statistic": 2.7935687896292563,
-      "q": 0.007797950619713991,
+      "q": 0.00756994036767557,
       "predicts": true,
       "reason": "Peer ranking supported"
     },
@@ -77752,7 +77752,7 @@
       "design_df": 205,
       "variance_rank": 9,
       "statistic": 1.2527327810180808,
-      "q": 0.4586516782377483,
+      "q": 0.4591709787494292,
       "predicts": false,
       "reason": "No clear signal after correction"
     },
@@ -78117,7 +78117,7 @@
       "design_df": 205,
       "variance_rank": 8,
       "statistic": 2.387207199297196,
-      "q": 0.03940567056547274,
+      "q": 0.0398042738397244,
       "predicts": true,
       "reason": "Peer ranking supported"
     },
@@ -78534,7 +78534,7 @@
       "design_df": 297,
       "variance_rank": 10,
       "statistic": 3.705684544950474,
-      "q": 0.0003941532229160781,
+      "q": 0.00040827894535584513,
       "predicts": true,
       "reason": "Peer ranking supported"
     },
@@ -78951,7 +78951,7 @@
       "design_df": 285,
       "variance_rank": 10,
       "statistic": 3.3198436625610697,
-      "q": 0.0015419235917054565,
+      "q": 0.0014968381065678703,
       "predicts": true,
       "reason": "Peer ranking supported"
     },
@@ -79405,7 +79405,7 @@
       "design_df": 205,
       "variance_rank": 10,
       "statistic": 1.0936114583601244,
-      "q": 0.6134267725376168,
+      "q": 0.6133916654139094,
       "predicts": false,
       "reason": "No clear signal after correction"
     },
@@ -80238,7 +80238,7 @@
       "design_df": 254,
       "variance_rank": 10,
       "statistic": 4.850048786817886,
-      "q": 1.09254610955133e-05,
+      "q": 1.0609696323966672e-05,
       "predicts": true,
       "reason": "Peer ranking supported"
     },
@@ -80655,7 +80655,7 @@
       "design_df": 254,
       "variance_rank": 10,
       "statistic": 5.677165393709056,
-      "q": 7.616423636019286e-07,
+      "q": 7.393721190521646e-07,
       "predicts": true,
       "reason": "Peer ranking supported"
     },
@@ -82422,7 +82422,7 @@
       "design_df": 30,
       "variance_rank": 10,
       "statistic": 1.4767314125756237,
-      "q": 0.38191044537895286,
+      "q": 0.38258433664247515,
       "predicts": false,
       "reason": "No clear signal after correction"
     },
@@ -82799,7 +82799,7 @@
       "design_df": 30,
       "variance_rank": 10,
       "statistic": 0.80335295575445,
-      "q": 0.8945531309768319,
+      "q": 0.8906631863377064,
       "predicts": false,
       "reason": "No clear signal after correction"
     },
@@ -84410,7 +84410,7 @@
       "design_df": 49,
       "variance_rank": 10,
       "statistic": 0.9158667297254132,
-      "q": 0.7970590301732359,
+      "q": 0.7946654595120549,
       "predicts": false,
       "reason": "No clear signal after correction"
     },
@@ -84802,7 +84802,7 @@
       "design_df": 426,
       "variance_rank": 9,
       "statistic": 10.449726003080922,
-      "q": 5.544959119478792e-13,
+      "q": 5.384700185389809e-13,
       "predicts": true,
       "reason": "Peer ranking supported"
     },
@@ -85177,7 +85177,7 @@
       "design_df": 418,
       "variance_rank": 9,
       "statistic": 13.275158434295044,
-      "q": 1.861436986039121e-16,
+      "q": 1.8070090039911936e-16,
       "predicts": true,
       "reason": "Peer ranking supported"
     },
@@ -87133,7 +87133,7 @@
       "design_df": 700,
       "variance_rank": 10,
       "statistic": 1.0148411791224528,
-      "q": 0.6870707376742166,
+      "q": 0.6862764362433794,
       "predicts": false,
       "reason": "No clear signal after correction"
     },
@@ -87522,7 +87522,7 @@
       "design_df": 591,
       "variance_rank": 10,
       "statistic": 4.153148340781808,
-      "q": 6.684063270360975e-05,
+      "q": 6.488622823859193e-05,
       "predicts": true,
       "reason": "Peer ranking supported"
     },
@@ -88298,7 +88298,7 @@
       "design_df": 411,
       "variance_rank": 10,
       "statistic": 2.7655308926340596,
-      "q": 0.007924970096383408,
+      "q": 0.007693245824559332,
       "predicts": true,
       "reason": "Peer ranking supported"
     },
@@ -88699,7 +88699,7 @@
       "design_df": 172,
       "variance_rank": 10,
       "statistic": 10.864042597621205,
-      "q": 1.6546284145773818e-12,
+      "q": 1.6068067840982666e-12,
       "predicts": true,
       "reason": "Peer ranking supported"
     },
@@ -89100,7 +89100,7 @@
       "design_df": 172,
       "variance_rank": 10,
       "statistic": 8.689202360814987,
-      "q": 4.2803286755634436e-10,
+      "q": 4.155172866336442e-10,
       "predicts": true,
       "reason": "Peer ranking supported"
     },
@@ -90656,7 +90656,7 @@
       "design_df": 16,
       "variance_rank": 10,
       "statistic": 2.0015719459208365,
-      "q": 0.32225375345995205,
+      "q": 0.3227100068505079,
       "predicts": false,
       "reason": "No clear signal after correction"
     },
@@ -91139,7 +91139,7 @@
       "design_df": 98,
       "variance_rank": 10,
       "statistic": 6.601629571699416,
-      "q": 7.950416913313756e-07,
+      "q": 7.720636077668849e-07,
       "predicts": true,
       "reason": "Peer ranking supported"
     },
@@ -91518,7 +91518,7 @@
       "design_df": 98,
       "variance_rank": 10,
       "statistic": 3.8526151970709464,
-      "q": 0.0008891171902208985,
+      "q": 0.0008631196115594688,
       "predicts": true,
       "reason": "Peer ranking supported"
     },
@@ -92307,7 +92307,7 @@
       "design_df": 263,
       "variance_rank": 10,
       "statistic": 1.797472328477478,
-      "q": 0.11794011820512118,
+      "q": 0.11848546894889571,
       "predicts": false,
       "reason": "No clear signal after correction"
     },
@@ -95900,7 +95900,7 @@
       "design_df": 172,
       "variance_rank": 10,
       "statistic": 2.6532239384260166,
-      "q": 0.012075031457174269,
+      "q": 0.012235870026470634,
       "predicts": true,
       "reason": "Peer ranking supported"
     },
@@ -96284,7 +96284,7 @@
       "design_df": 172,
       "variance_rank": 10,
       "statistic": 2.09592401024015,
-      "q": 0.05873264093401222,
+      "q": 0.059236688053746656,
       "predicts": false,
       "reason": "No clear signal after correction"
     },
@@ -96701,7 +96701,7 @@
       "design_df": 314,
       "variance_rank": 10,
       "statistic": 5.667932640053489,
-      "q": 4.973851766184179e-07,
+      "q": 4.830098824964983e-07,
       "predicts": true,
       "reason": "Peer ranking supported"
     },
@@ -97118,7 +97118,7 @@
       "design_df": 314,
       "variance_rank": 10,
       "statistic": 4.4489896207736805,
-      "q": 3.466283765211555e-05,
+      "q": 3.3649304387433806e-05,
       "predicts": true,
       "reason": "Peer ranking supported"
     },
@@ -97503,7 +97503,7 @@
       "design_df": 204,
       "variance_rank": 10,
       "statistic": 1.0744925338296045,
-      "q": 0.6261438297223837,
+      "q": 0.6257572994947084,
       "predicts": false,
       "reason": "No clear signal after correction"
     },
@@ -97888,7 +97888,7 @@
       "design_df": 204,
       "variance_rank": 10,
       "statistic": 2.4159548190932614,
-      "q": 0.022892870123406843,
+      "q": 0.023162508573917277,
       "predicts": true,
       "reason": "Peer ranking supported"
     },
@@ -98305,7 +98305,7 @@
       "design_df": 509,
       "variance_rank": 10,
       "statistic": 5.837588104756963,
-      "q": 1.6527649078800532e-07,
+      "q": 1.6049971359760052e-07,
       "predicts": true,
       "reason": "Peer ranking supported"
     },
@@ -98722,7 +98722,7 @@
       "design_df": 509,
       "variance_rank": 10,
       "statistic": 4.8569937556847025,
-      "q": 5.50016914180506e-06,
+      "q": 5.339345482687953e-06,
       "predicts": true,
       "reason": "Peer ranking supported"
     },
@@ -99132,7 +99132,7 @@
       "design_df": 98,
       "variance_rank": 10,
       "statistic": 6.024020001044223,
-      "q": 3.208203644443751e-06,
+      "q": 3.115480995760406e-06,
       "predicts": true,
       "reason": "Peer ranking supported"
     },
@@ -99542,7 +99542,7 @@
       "design_df": 98,
       "variance_rank": 10,
       "statistic": 3.402371338052634,
-      "q": 0.00286524051628396,
+      "q": 0.002781461553819516,
       "predicts": true,
       "reason": "Peer ranking supported"
     },
@@ -99967,7 +99967,7 @@
       "variance_rank": 10,
       "statistic": 5.766424312037326,
       "shared_test": 31,
-      "q": 2.160638340241723e-07,
+      "q": 2.0981921454370488e-07,
       "predicts": true,
       "reason": "Peer ranking supported"
     },
@@ -100361,7 +100361,7 @@
       "variance_rank": 10,
       "statistic": 2.2476640816959335,
       "shared_test": 31,
-      "q": 0.03279381059713854,
+      "q": 0.03316138254827606,
       "predicts": true,
       "reason": "Peer ranking supported"
     },
@@ -100748,7 +100748,7 @@
       "design_df": 495,
       "variance_rank": 10,
       "statistic": 5.664119434677016,
-      "q": 3.092419929346385e-07,
+      "q": 3.0030436308103623e-07,
       "predicts": true,
       "reason": "Peer ranking supported"
     },
@@ -101135,7 +101135,7 @@
       "design_df": 484,
       "variance_rank": 10,
       "statistic": 6.267703610704206,
-      "q": 4.811448175507582e-08,
+      "q": 4.670762556340694e-08,
       "predicts": true,
       "reason": "Peer ranking supported"
     },
@@ -101553,7 +101553,7 @@
       "design_df": 495,
       "variance_rank": 10,
       "statistic": 6.285991470779705,
-      "q": 3.39967763327956e-08,
+      "q": 3.301421054283041e-08,
       "predicts": true,
       "reason": "Peer ranking supported"
     },
@@ -101940,7 +101940,7 @@
       "design_df": 484,
       "variance_rank": 10,
       "statistic": 4.919523060873336,
-      "q": 4.638228591452862e-06,
+      "q": 4.502607872404532e-06,
       "predicts": true,
       "reason": "Peer ranking supported"
     },
@@ -102741,7 +102741,7 @@
       "design_df": 231,
       "variance_rank": 10,
       "statistic": 1.364510402161252,
-      "q": 0.3388061696591288,
+      "q": 0.3390717077435062,
       "predicts": false,
       "reason": "No clear signal after correction"
     },
@@ -103153,7 +103153,7 @@
       "design_df": 196,
       "variance_rank": 10,
       "statistic": 3.716376673936004,
-      "q": 0.0005039673139453896,
+      "q": 0.0005206401964261803,
       "predicts": true,
       "reason": "Peer ranking supported"
     },
@@ -103565,7 +103565,7 @@
       "design_df": 188,
       "variance_rank": 10,
       "statistic": 1.1490977322625873,
-      "q": 0.5348806923639448,
+      "q": 0.5345126973915582,
       "predicts": false,
       "reason": "No clear signal after correction"
     },
@@ -105807,661 +105807,6 @@
       "reason": "No clear signal after correction"
     },
     {
-      "metric": 6915,
-      "sex": 1,
-      "name": "Annual grip strength loss",
-      "unit": "kg/year",
-      "n": 56,
-      "deaths": 11,
-      "pairs": 15,
-      "training_pairs": 67,
-      "p": 0.9999450245689062,
-      "c": 0.36666666666666664,
-      "lo": 0.05611837916822598,
-      "hi": 0.8493420519435364,
-      "curve": {
-        "support": [
-          -12.847989949748744,
-          20.462184873949578
-        ],
-        "knots": [
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.21437770103411025,
-          0.28602477935708376,
-          0.385707670936873,
-          0.49454258978329313,
-          0.5630411168739645,
-          1.0,
-          1.0,
-          1.0,
-          1.0
-        ],
-        "coefficients": [
-          0.0,
-          0.07048713416038534,
-          0.1645170212138818,
-          0.29125680122696224,
-          0.38323365086757666,
-          0.4740623802756443,
-          0.6753952508492586,
-          0.8410384650075544,
-          0.9841981859348111
-        ],
-        "penalty": 10.0
-      },
-      "direction": "high",
-      "shape": "single-turn",
-      "bend": null,
-      "arms": [],
-      "unweighted": 0.36666666666666664,
-      "waves": [
-        "HealthABC-EE2"
-      ],
-      "rank": 8,
-      "loss": [
-        1.486447168328964,
-        1.47542212394615,
-        1.3221719936952805,
-        1.0811357146225287,
-        1.060777598546554
-      ],
-      "folds": [
-        {
-          "fold": 0,
-          "penalty": 10.0,
-          "curve": {
-            "support": [
-              -12.847989949748744,
-              20.462184873949578
-            ],
-            "knots": [
-              0.0,
-              0.0,
-              0.0,
-              0.0,
-              0.2600329652202333,
-              0.3182300212520926,
-              0.385707670936873,
-              0.43842458475310775,
-              0.4953588516746412,
-              0.5630411168739645,
-              1.0,
-              1.0,
-              1.0,
-              1.0
-            ],
-            "coefficients": [
-              0.0,
-              0.13343889119192265,
-              0.29673057678917225,
-              0.49458706150077164,
-              0.5859959705151303,
-              0.6766222126458673,
-              0.7672408123799466,
-              1.0540142910953574,
-              1.3115960035281438,
-              1.5345622521457294
-            ],
-            "penalty": 10.0
-          },
-          "loss": [
-            1.0786716201954787,
-            0.99048152591216,
-            0.9531370643709802,
-            0.7807636417344489,
-            0.7675678475955013
-          ],
-          "pairs": 1,
-          "c": 0.0,
-          "direction": "high",
-          "bend": null,
-          "plateaus": [
-            -12.847989949748744,
-            20.462184873949575
-          ]
-        },
-        {
-          "fold": 2,
-          "penalty": 10.0,
-          "curve": {
-            "support": [
-              -10.80621301775148,
-              20.462184873949578
-            ],
-            "knots": [
-              0.0,
-              0.0,
-              0.0,
-              0.0,
-              0.15514226187970878,
-              0.232460990696835,
-              0.28141335914811233,
-              0.3455953533397871,
-              0.4017545982575025,
-              0.46153702026668336,
-              0.534508392847358,
-              1.0,
-              1.0,
-              1.0,
-              1.0
-            ],
-            "coefficients": [
-              0.0,
-              0.05450866579556719,
-              0.13616996733720946,
-              0.23498672239952817,
-              0.3018348937341298,
-              0.36122118311987594,
-              0.42435409461328627,
-              0.49052731259530147,
-              0.7000780860059721,
-              0.8886202621537115,
-              1.0515394459223
-            ],
-            "penalty": 10.0
-          },
-          "loss": [
-            1.6820125149969403,
-            1.9429182634117856,
-            1.5658527645788565,
-            1.1095604928169358,
-            1.0686770946085096
-          ],
-          "pairs": 3,
-          "c": 0.5,
-          "direction": "high",
-          "bend": null,
-          "plateaus": [
-            -10.80621301775148,
-            20.462184873949575
-          ]
-        },
-        {
-          "fold": 3,
-          "penalty": 10.0,
-          "curve": {
-            "support": [
-              -12.847989949748744,
-              20.462184873949578
-            ],
-            "knots": [
-              0.0,
-              0.0,
-              0.0,
-              0.0,
-              0.21437770103411025,
-              0.2741034157330377,
-              0.385707670936873,
-              0.4517625990921551,
-              0.5649739064754586,
-              1.0,
-              1.0,
-              1.0,
-              1.0
-            ],
-            "coefficients": [
-              0.0,
-              0.09152025227529849,
-              0.20852644461317424,
-              0.3731398175420936,
-              0.4744226411826764,
-              0.5984375607768287,
-              0.8603234358107819,
-              1.0941367456977389,
-              1.279678127370526
-            ],
-            "penalty": 10.0
-          },
-          "loss": [
-            7.594385224666086,
-            6.431201037490371,
-            3.1396134576620303,
-            1.5406409676815993,
-            1.4658783379346798
-          ],
-          "pairs": 7,
-          "c": 0.5714285714285714,
-          "direction": "high",
-          "bend": null,
-          "plateaus": [
-            -12.847989949748744,
-            20.462184873949575
-          ]
-        },
-        {
-          "fold": 4,
-          "penalty": 1e-05,
-          "curve": {
-            "support": [
-              -12.847989949748744,
-              20.462184873949578
-            ],
-            "knots": [
-              0.0,
-              0.0,
-              0.0,
-              0.0,
-              0.19773421824355614,
-              0.27950798014968836,
-              0.385707670936873,
-              0.43972303090621695,
-              0.49454258978329313,
-              0.5649739064754586,
-              1.0,
-              1.0,
-              1.0,
-              1.0
-            ],
-            "coefficients": [
-              0.0,
-              0.1362358936155533,
-              0.8468845966938499,
-              0.8468845966938499,
-              0.8644837116565868,
-              1.5478529791590268,
-              0.26772480480746963,
-              0.26772480480746963,
-              0.26772480480746963,
-              -0.5305220333617232
-            ],
-            "penalty": 1e-05
-          },
-          "loss": [
-            0.6772284727246654,
-            0.7592027241360856,
-            0.8976959606646179,
-            1.0929068469275303,
-            1.1149100834061187
-          ],
-          "pairs": 4,
-          "c": 0.0,
-          "direction": "middle",
-          "bend": 1.406161528532909,
-          "plateaus": [
-            -12.847989949748744,
-            20.462184873949575
-          ]
-        }
-      ],
-      "plateaus": [
-        -12.847989949748744,
-        20.462184873949575
-      ],
-      "earlier_deaths": 6,
-      "contributors": 21,
-      "followup_years": 322.28062970568106,
-      "median_followup": 6.301163586584532,
-      "age": [
-        70,
-        79
-      ],
-      "ties": 0.06666666666666667,
-      "se": 0.2056096025042977,
-      "dof": 5,
-      "event_psus": 6,
-      "singleton_strata": 0,
-      "median": 0.0,
-      "margin": 0.06330926942412275,
-      "margin_se": 0.07340145791075493,
-      "dimension": 8,
-      "design_df": 10,
-      "variance_rank": 8,
-      "statistic": 0.027896935572954463,
-      "q": 1.0,
-      "predicts": false,
-      "reason": "The curve did not beat chance on other development participants"
-    },
-    {
-      "metric": 6915,
-      "sex": 2,
-      "name": "Annual grip strength loss",
-      "unit": "kg/year",
-      "n": 61,
-      "deaths": 9,
-      "pairs": 9,
-      "training_pairs": 41,
-      "p": null,
-      "c": 0.2222222222222222,
-      "lo": 0.01734785381928009,
-      "hi": 0.8221906584450444,
-      "curve": {
-        "support": [
-          -11.4140625,
-          11.65691489361702
-        ],
-        "knots": [
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.262488740187878,
-          0.37169348241068995,
-          0.42161176613589396,
-          0.49473684210526314,
-          0.5748967355096603,
-          0.6409869940440015,
-          0.6726197516262568,
-          1.0,
-          1.0,
-          1.0,
-          1.0
-        ],
-        "coefficients": [
-          0.0,
-          -0.15305265845360852,
-          -0.3439507835159077,
-          -0.5594087013776124,
-          -0.6395116918936647,
-          -0.6417807535562552,
-          -0.5637847213469065,
-          -0.4623428103620703,
-          -0.18300981894476243,
-          0.07421314879025609,
-          0.3185409027243693
-        ],
-        "penalty": 0.01
-      },
-      "direction": "tails",
-      "shape": "single-turn",
-      "bend": -0.7664008178050086,
-      "arms": [
-        {
-          "n": 23,
-          "pairs": 7,
-          "cut": -1.6870669745958429,
-          "adverse": "low",
-          "supported": false,
-          "c": 0.5714285714285714,
-          "ties": 0.0,
-          "se": 0.24073848620897895,
-          "dof": 2,
-          "event_psus": 3,
-          "singleton_strata": 0,
-          "lo": 1.0008753973914793e-07,
-          "hi": 0.9999999437007564
-        },
-        {
-          "n": 36,
-          "pairs": 13,
-          "cut": 0.0,
-          "adverse": "high",
-          "supported": false,
-          "c": 0.7692307692307692,
-          "ties": 0.0,
-          "se": 0.15562430157374538,
-          "dof": 5,
-          "event_psus": 6,
-          "singleton_strata": 0,
-          "lo": 0.03476998995543806,
-          "hi": 0.9967684525088454
-        }
-      ],
-      "unweighted": 0.2222222222222222,
-      "waves": [
-        "HealthABC-EE2"
-      ],
-      "rank": 10,
-      "loss": [
-        1.6370729985988923,
-        1.7478519178481198,
-        1.0116842411403766,
-        1.1470508370400134,
-        1.1891660418998564
-      ],
-      "folds": [
-        {
-          "fold": 0,
-          "penalty": 10.0,
-          "curve": {
-            "support": [
-              -7.91869918699187,
-              11.65691489361702
-            ],
-            "knots": [
-              0.0,
-              0.0,
-              0.0,
-              0.0,
-              0.19368897074242578,
-              0.299989603157024,
-              0.3185350629519364,
-              0.40451855836471223,
-              0.4989915634511546,
-              0.5096364090946974,
-              0.6141637101014803,
-              1.0,
-              1.0,
-              1.0,
-              1.0
-            ],
-            "coefficients": [
-              0.0,
-              0.009554783985864722,
-              0.024322282983284288,
-              0.04003209823588311,
-              0.05056029561804355,
-              0.06068118698399705,
-              0.07059475420849798,
-              0.08166579306000687,
-              0.1085023819520417,
-              0.13502699328556478,
-              0.15598976100815515
-            ],
-            "penalty": 10.0
-          },
-          "loss": [
-            2.1238475514102366,
-            2.3623444830170928,
-            2.044853755291261,
-            2.0129489665214804,
-            2.001235650452074
-          ],
-          "pairs": 3,
-          "c": 0.0,
-          "direction": "high",
-          "bend": null,
-          "plateaus": [
-            -7.91869918699187,
-            11.65691489361702
-          ]
-        },
-        {
-          "fold": 1,
-          "penalty": 1e-05,
-          "curve": {
-            "support": [
-              -11.4140625,
-              11.65691489361702
-            ],
-            "knots": [
-              0.0,
-              0.0,
-              0.0,
-              0.0,
-              0.262488740187878,
-              0.33401015228426395,
-              0.42437426900584796,
-              0.49473684210526314,
-              0.5736973356083476,
-              0.6562835660580022,
-              0.6726197516262568,
-              1.0,
-              1.0,
-              1.0,
-              1.0
-            ],
-            "coefficients": [
-              0.0,
-              -2.8030765836765763,
-              -2.1305964136414968,
-              -1.8218286284669314,
-              -1.8218286284669314,
-              -1.116752648945943,
-              -0.8197198256851599,
-              -0.8197198256851599,
-              -0.8197198256851599,
-              -0.5257856236479088,
-              -0.009885190504299701
-            ],
-            "penalty": 1e-05
-          },
-          "loss": [
-            0.4425781922025873,
-            2.963178582216593,
-            4.1136764458980135,
-            3.3962265203159405,
-            3.316347332093374
-          ],
-          "pairs": 4,
-          "c": 0.25,
-          "direction": "tails",
-          "bend": -7.50286872900021,
-          "plateaus": [
-            -11.4140625,
-            11.65691489361702
-          ]
-        },
-        {
-          "fold": 3,
-          "penalty": 0.01,
-          "curve": {
-            "support": [
-              -11.4140625,
-              11.65691489361702
-            ],
-            "knots": [
-              0.0,
-              0.0,
-              0.0,
-              0.0,
-              0.3115009746588694,
-              0.40604452307238686,
-              0.4217802570943488,
-              0.49473684210526314,
-              0.5748967355096603,
-              0.6409869940440015,
-              0.6726197516262568,
-              1.0,
-              1.0,
-              1.0,
-              1.0
-            ],
-            "coefficients": [
-              0.0,
-              -0.19436740571817282,
-              -0.4480182420685588,
-              -0.7424975697529319,
-              -0.8465496665352485,
-              -0.8940455967612123,
-              -0.889383394789342,
-              -0.8543939349795169,
-              -0.7141614437578161,
-              -0.5499531134462039,
-              -0.3797531587493891
-            ],
-            "penalty": 0.01
-          },
-          "loss": [
-            1.7053988123170545,
-            1.580835929742276,
-            0.8379744557206016,
-            0.8653035698940255,
-            0.882982015593033
-          ],
-          "pairs": 1,
-          "c": 1.0,
-          "direction": "tails",
-          "bend": 0.8834357191406603,
-          "plateaus": [
-            -11.4140625,
-            11.65691489361702
-          ]
-        },
-        {
-          "fold": 4,
-          "penalty": 10.0,
-          "curve": {
-            "support": [
-              -11.4140625,
-              7.197044334975369
-            ],
-            "knots": [
-              0.0,
-              0.0,
-              0.0,
-              0.0,
-              0.3253902008435577,
-              0.5033469581185949,
-              0.6132930513595166,
-              0.7163134064435298,
-              0.8061714557182835,
-              0.829550656246619,
-              1.0,
-              1.0,
-              1.0,
-              1.0
-            ],
-            "coefficients": [
-              0.0,
-              -0.04410076903998219,
-              -0.11219135043085743,
-              -0.19494008948848124,
-              -0.2474128802190411,
-              -0.28779869896099436,
-              -0.3165104533959998,
-              -0.35412166223741987,
-              -0.37981996504873555,
-              -0.40241859522789875
-            ],
-            "penalty": 10.0
-          },
-          "loss": [
-            1.6535392375534859,
-            1.867145195238051,
-            1.1343928778988355,
-            0.7555851940168591,
-            0.7392393261515497
-          ],
-          "pairs": 1,
-          "c": 0.0,
-          "direction": "low",
-          "bend": null,
-          "plateaus": [
-            -11.4140625,
-            7.19704433497537
-          ]
-        }
-      ],
-      "plateaus": [
-        -11.4140625,
-        11.65691489361702
-      ],
-      "earlier_deaths": 6,
-      "contributors": 13,
-      "followup_years": 371.315537303217,
-      "median_followup": 6.379192334017795,
-      "age": [
-        70,
-        79
-      ],
-      "ties": 0.0,
-      "se": 0.18719078552221288,
-      "dof": 5,
-      "event_psus": 6,
-      "singleton_strata": 0,
-      "median": 0.0,
-      "margin": 0.10640199544017633,
-      "margin_se": 0.07692439034966633,
-      "dimension": 10,
-      "design_df": 8,
-      "reason": "Too few independent sampling units with events for the spline test",
-      "q": 1.0,
-      "predicts": false
-    },
-    {
       "metric": 7048,
       "sex": 1,
       "name": "Waist-to-thigh circumference ratio",
@@ -106868,7 +106213,7 @@
       "design_df": 108,
       "variance_rank": 10,
       "statistic": 4.5972342991700685,
-      "q": 8.919419421145882e-05,
+      "q": 9.279069202942218e-05,
       "predicts": true,
       "reason": "Peer ranking supported"
     },
@@ -107248,7 +106593,7 @@
       "design_df": 108,
       "variance_rank": 10,
       "statistic": 4.556639178089726,
-      "q": 0.00011726553801230795,
+      "q": 0.00011383672111136326,
       "predicts": true,
       "reason": "Peer ranking supported"
     },
@@ -107666,7 +107011,7 @@
       "design_df": 495,
       "variance_rank": 10,
       "statistic": 7.475684911108635,
-      "q": 6.668092635464516e-10,
+      "q": 6.475373195133172e-10,
       "predicts": true,
       "reason": "Peer ranking supported"
     },
@@ -108053,7 +107398,7 @@
       "design_df": 484,
       "variance_rank": 10,
       "statistic": 4.426765867296647,
-      "q": 2.7740943433025403e-05,
+      "q": 2.692980473615331e-05,
       "predicts": true,
       "reason": "Peer ranking supported"
     },
@@ -108855,7 +108200,7 @@
       "design_df": 32,
       "variance_rank": 10,
       "statistic": 2.0636979984559374,
-      "q": 0.13727940012365158,
+      "q": 0.13780852061854604,
       "predicts": false,
       "reason": "No clear signal after correction"
     },
@@ -109233,7 +108578,7 @@
       "design_df": 65,
       "variance_rank": 10,
       "statistic": 3.377738584026908,
-      "q": 0.004581924022053664,
+      "q": 0.004671973395897493,
       "predicts": true,
       "reason": "Peer ranking supported"
     },
@@ -110416,7 +109761,7 @@
       "design_df": 360,
       "variance_rank": 10,
       "statistic": 0.840241692091392,
-      "q": 0.8479024168983597,
+      "q": 0.8443972748240672,
       "predicts": false,
       "reason": "The curve did not beat chance on other development participants"
     },
@@ -110831,7 +110176,7 @@
       "design_df": 146,
       "variance_rank": 10,
       "statistic": 2.866510912542579,
-      "q": 0.0074200391822356266,
+      "q": 0.007548710381927574,
       "predicts": true,
       "reason": "Peer ranking supported"
     },
@@ -111246,7 +110591,7 @@
       "design_df": 146,
       "variance_rank": 10,
       "statistic": 1.6195235444730234,
-      "q": 0.1888230058769149,
+      "q": 0.18915192488677887,
       "predicts": false,
       "reason": "No clear signal after correction"
     },
@@ -111631,7 +110976,7 @@
       "design_df": 231,
       "variance_rank": 10,
       "statistic": 1.1852667547880433,
-      "q": 0.5120546288200754,
+      "q": 0.5123237063969646,
       "predicts": false,
       "reason": "No clear signal after correction"
     },
@@ -112016,7 +111361,7 @@
       "design_df": 231,
       "variance_rank": 10,
       "statistic": 1.0202842621398565,
-      "q": 0.6700728565790369,
+      "q": 0.6688898966645203,
       "predicts": false,
       "reason": "No clear signal after correction"
     },
@@ -112788,7 +112133,7 @@
       "design_df": 263,
       "variance_rank": 10,
       "statistic": 1.3019310247153586,
-      "q": 0.3887354226009173,
+      "q": 0.38892099864703306,
       "predicts": false,
       "reason": "No clear signal after correction"
     },
@@ -113204,7 +112549,7 @@
       "design_df": 204,
       "variance_rank": 10,
       "statistic": 3.0575042945698465,
-      "q": 0.0035669264574791026,
+      "q": 0.0036430000335106482,
       "predicts": true,
       "reason": "Peer ranking supported"
     },
@@ -113620,7 +112965,7 @@
       "design_df": 204,
       "variance_rank": 10,
       "statistic": 3.682656957224264,
-      "q": 0.0006254174544615213,
+      "q": 0.0006071303943895471,
       "predicts": true,
       "reason": "Peer ranking supported"
     },
@@ -114036,7 +113381,7 @@
       "design_df": 204,
       "variance_rank": 10,
       "statistic": 3.255141490505919,
-      "q": 0.0020986014845501924,
+      "q": 0.002157827572009446,
       "predicts": true,
       "reason": "Peer ranking supported"
     },
@@ -114452,7 +113797,7 @@
       "design_df": 204,
       "variance_rank": 10,
       "statistic": 3.191541859730133,
-      "q": 0.002821690302109946,
+      "q": 0.0027391847377207664,
       "predicts": true,
       "reason": "Peer ranking supported"
     },
@@ -114867,7 +114212,7 @@
       "design_df": 172,
       "variance_rank": 10,
       "statistic": 2.573164709763615,
-      "q": 0.015082811118911115,
+      "q": 0.015265774471245054,
       "predicts": true,
       "reason": "Peer ranking supported"
     },
@@ -115268,7 +114613,7 @@
       "design_df": 172,
       "variance_rank": 10,
       "statistic": 3.556084412750457,
-      "q": 0.0010367538392627132,
+      "q": 0.0010064393995181894,
       "predicts": true,
       "reason": "Peer ranking supported"
     },
@@ -115652,7 +114997,7 @@
       "design_df": 172,
       "variance_rank": 10,
       "statistic": 3.2464632120480674,
-      "q": 0.0023910745661520163,
+      "q": 0.0024559280781730358,
       "predicts": true,
       "reason": "Peer ranking supported"
     },
@@ -116053,7 +115398,7 @@
       "design_df": 172,
       "variance_rank": 10,
       "statistic": 2.854256403664511,
-      "q": 0.00800144526542481,
+      "q": 0.007767484877546892,
       "predicts": true,
       "reason": "Peer ranking supported"
     },
@@ -116463,7 +115808,7 @@
       "design_df": 260,
       "variance_rank": 10,
       "statistic": 2.4015645128570466,
-      "q": 0.021801969922133107,
+      "q": 0.02203017363792484,
       "predicts": true,
       "reason": "Peer ranking supported"
     },
@@ -116873,7 +116218,7 @@
       "design_df": 252,
       "variance_rank": 10,
       "statistic": 1.2371333264907272,
-      "q": 0.4403163139768944,
+      "q": 0.44013785215083695,
       "predicts": false,
       "reason": "No clear signal after correction"
     },
@@ -117723,7 +117068,7 @@
       "design_df": 296,
       "variance_rank": 10,
       "statistic": 2.889770766139768,
-      "q": 0.005038668078913493,
+      "q": 0.0051336832355233465,
       "predicts": true,
       "reason": "Peer ranking supported"
     },
@@ -118140,7 +117485,7 @@
       "design_df": 296,
       "variance_rank": 10,
       "statistic": 2.5514328577361973,
-      "q": 0.015200072993061793,
+      "q": 0.015224058998898797,
       "predicts": true,
       "reason": "Peer ranking supported"
     },
@@ -118432,7 +117777,7 @@
       "design_df": 16,
       "variance_rank": 3,
       "statistic": 1.1188682531429677,
-      "q": 0.617502956936481,
+      "q": 0.6172929933333065,
       "predicts": false,
       "reason": "The curve did not beat chance on other development participants"
     },
@@ -118741,61 +118086,9 @@
       "design_df": 16,
       "variance_rank": 3,
       "statistic": 3.3019589715546083,
-      "q": 0.10285192793884611,
+      "q": 0.10345340120164638,
       "predicts": false,
       "reason": "No clear signal after correction"
-    },
-    {
-      "metric": 7227,
-      "sex": 1,
-      "name": "Percentage weight loss over six months",
-      "unit": "%",
-      "n": 3,
-      "deaths": 2,
-      "pairs": 0,
-      "training_pairs": 0,
-      "p": null,
-      "c": null,
-      "lo": null,
-      "hi": null,
-      "curve": null,
-      "direction": null,
-      "shape": null,
-      "bend": null,
-      "arms": [],
-      "unweighted": null,
-      "waves": [
-        "Boston-MIMIC"
-      ],
-      "reason": "No comparable peer pairs",
-      "q": 1.0,
-      "predicts": false
-    },
-    {
-      "metric": 7227,
-      "sex": 2,
-      "name": "Percentage weight loss over six months",
-      "unit": "%",
-      "n": 3,
-      "deaths": 1,
-      "pairs": 0,
-      "training_pairs": 0,
-      "p": null,
-      "c": null,
-      "lo": null,
-      "hi": null,
-      "curve": null,
-      "direction": null,
-      "shape": null,
-      "bend": null,
-      "arms": [],
-      "unweighted": null,
-      "waves": [
-        "Boston-MIMIC"
-      ],
-      "reason": "No comparable peer pairs",
-      "q": 1.0,
-      "predicts": false
     },
     {
       "metric": 7234,
@@ -119248,7 +118541,7 @@
       "design_df": 292,
       "variance_rank": 10,
       "statistic": 5.712858030311667,
-      "q": 4.924226758673554e-07,
+      "q": 4.781908066226342e-07,
       "predicts": true,
       "reason": "Peer ranking supported"
     },
@@ -119634,7 +118927,7 @@
       "design_df": 292,
       "variance_rank": 10,
       "statistic": 1.8013291144690429,
-      "q": 0.11677531451607602,
+      "q": 0.11736180216380038,
       "predicts": false,
       "reason": "No clear signal after correction"
     },
@@ -120024,7 +119317,7 @@
       "design_df": 687,
       "variance_rank": 10,
       "statistic": 3.343838785746909,
-      "q": 0.0009672285722259903,
+      "q": 0.0009967805599818628,
       "predicts": true,
       "reason": "Peer ranking supported"
     },
@@ -120445,7 +119738,7 @@
       "design_df": 700,
       "variance_rank": 10,
       "statistic": 6.4604691233857965,
-      "q": 1.64046919548687e-08,
+      "q": 1.5925022599463182e-08,
       "predicts": true,
       "reason": "Peer ranking supported"
     },
@@ -120838,7 +120131,7 @@
       "design_df": 49,
       "variance_rank": 10,
       "statistic": 1.8642419139143993,
-      "q": 0.1556694200033323,
+      "q": 0.15644368650959972,
       "predicts": false,
       "reason": "No clear signal after correction"
     },
@@ -121601,7 +120894,7 @@
       "design_df": 601,
       "variance_rank": 10,
       "statistic": 7.831912697165498,
-      "q": 1.262166453083043e-10,
+      "q": 1.2256876538609899e-10,
       "predicts": true,
       "reason": "Peer ranking supported"
     },
@@ -121988,7 +121281,7 @@
       "design_df": 502,
       "variance_rank": 10,
       "statistic": 6.118180846461565,
-      "q": 7.336717781577782e-08,
+      "q": 7.122193869835741e-08,
       "predicts": true,
       "reason": "Peer ranking supported"
     },
@@ -122344,7 +121637,7 @@
       "design_df": 204,
       "variance_rank": 4,
       "statistic": 7.191721333351194,
-      "q": 7.751641483411391e-05,
+      "q": 8.078406012318767e-05,
       "predicts": true,
       "reason": "Peer ranking supported"
     },
@@ -122700,2428 +121993,7 @@
       "design_df": 204,
       "variance_rank": 4,
       "statistic": 6.482580642154587,
-      "q": 0.00025709536465452965,
-      "predicts": true,
-      "reason": "Peer ranking supported"
-    },
-    {
-      "metric": 7522,
-      "sex": 1,
-      "name": "Change in measured body weight",
-      "unit": "kg",
-      "n": 2424,
-      "deaths": 547,
-      "pairs": 4340,
-      "training_pairs": 21651,
-      "p": 1.2117421280163748e-05,
-      "c": 0.6170600133736641,
-      "lo": 0.573607207582284,
-      "hi": 0.6587192838675281,
-      "curve": {
-        "support": [
-          -20.071437680000003,
-          26.194016200000007
-        ],
-        "knots": [
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.33337390010276075,
-          0.4018852093881156,
-          0.443741711326317,
-          0.48537764134434574,
-          0.5220676071318379,
-          0.563709874059491,
-          0.6347290184630521,
-          1.0,
-          1.0,
-          1.0,
-          1.0
-        ],
-        "coefficients": [
-          0.0,
-          -0.009226963379430282,
-          -0.009226963379430282,
-          -0.46857600626885165,
-          -0.8218850422730957,
-          -0.7429498700546343,
-          -0.5605436972936962,
-          -0.5605436972936962,
-          -0.4260549901854608,
-          -0.07317777147907145,
-          -0.07317777147907145
-        ],
-        "penalty": 1e-05
-      },
-      "direction": "tails",
-      "shape": "single-turn",
-      "bend": 1.0613016324851081,
-      "arms": [
-        {
-          "n": 980,
-          "pairs": 6518,
-          "cut": 0.4584739999999954,
-          "adverse": "low",
-          "supported": true,
-          "c": 0.6308800762924146,
-          "ties": 1.8205096816657697e-05,
-          "se": 0.02651545502220235,
-          "dof": 95,
-          "event_psus": 96,
-          "singleton_strata": 0,
-          "lo": 0.5487811090354766,
-          "hi": 0.7060427253537445
-        },
-        {
-          "n": 1149,
-          "pairs": 2750,
-          "cut": 2.384779200000011,
-          "adverse": "high",
-          "supported": false,
-          "c": 0.570888758744991,
-          "ties": 0.0008136857781105746,
-          "se": 0.04004694188584187,
-          "dof": 76,
-          "event_psus": 77,
-          "singleton_strata": 0,
-          "lo": 0.4486450168583088,
-          "hi": 0.685055463392107
-        }
-      ],
-      "unweighted": 0.6119815668202765,
-      "waves": [
-        "Boston-MIMIC",
-        "HealthABC-EE3",
-        "I-1971"
-      ],
-      "rank": 10,
-      "loss": [
-        0.9212667039408453,
-        0.9232762370614298,
-        0.9343407618196945,
-        0.9742431799477899,
-        0.9803679160912779
-      ],
-      "folds": [
-        {
-          "fold": 0,
-          "penalty": 1e-05,
-          "curve": {
-            "support": [
-              -21.316481839999994,
-              25.284016199999996
-            ],
-            "knots": [
-              0.0,
-              0.0,
-              0.0,
-              0.0,
-              0.35523609030509823,
-              0.4234171869378587,
-              0.4660139859741293,
-              0.508513749566785,
-              0.5449981396808266,
-              0.5864099127555163,
-              0.6568891912641027,
-              1.0,
-              1.0,
-              1.0,
-              1.0
-            ],
-            "coefficients": [
-              0.0,
-              0.0,
-              0.0,
-              -0.42052856269158717,
-              -0.7412830611121541,
-              -0.7137575666024816,
-              -0.5565515545559574,
-              -0.5565515545559574,
-              -0.47171930569024456,
-              0.07082981568210167,
-              0.07082981568210167
-            ],
-            "penalty": 1e-05
-          },
-          "loss": [
-            0.9272024907138596,
-            0.9291547298526251,
-            0.9428784598670156,
-            0.9825208119353264,
-            0.9882445073349616
-          ],
-          "pairs": 686,
-          "c": 0.6608886904443225,
-          "direction": "tails",
-          "bend": 1.2982399057739507,
-          "plateaus": [
-            -21.316481839999994,
-            25.284016199999996
-          ]
-        },
-        {
-          "fold": 1,
-          "penalty": 1e-05,
-          "curve": {
-            "support": [
-              -24.27007420999999,
-              26.194016200000007
-            ],
-            "knots": [
-              0.0,
-              0.0,
-              0.0,
-              0.0,
-              0.38659992643271723,
-              0.4495284463802543,
-              0.48994189153363943,
-              0.5281311212283077,
-              0.5617702144173056,
-              0.5999443244497784,
-              0.6607718230742601,
-              1.0,
-              1.0,
-              1.0,
-              1.0
-            ],
-            "coefficients": [
-              0.0,
-              -0.144333871799193,
-              -0.15056464914536613,
-              -0.5762355972335673,
-              -0.9180810443479221,
-              -0.9332672609869963,
-              -0.6623461981716143,
-              -0.6126158020526125,
-              -0.5925438991429036,
-              -0.4576965819791293,
-              -0.4576965819791293
-            ],
-            "penalty": 1e-05
-          },
-          "loss": [
-            0.9374121618163178,
-            0.9378667504397031,
-            0.9474625516691815,
-            0.9794454216004098,
-            0.9836950739561469
-          ],
-          "pairs": 899,
-          "c": 0.6298611119670477,
-          "direction": "tails",
-          "bend": 1.4696308720669862,
-          "plateaus": [
-            -24.27007420999999,
-            26.194016200000007
-          ]
-        },
-        {
-          "fold": 2,
-          "penalty": 0.0003,
-          "curve": {
-            "support": [
-              -19.849297099999987,
-              26.419544290000005
-            ],
-            "knots": [
-              0.0,
-              0.0,
-              0.0,
-              0.0,
-              0.32846855385673596,
-              0.39461423285057956,
-              0.4388704259706987,
-              0.48048429833397216,
-              0.5172954831147544,
-              0.5589892105141384,
-              0.6298814639499232,
-              1.0,
-              1.0,
-              1.0,
-              1.0
-            ],
-            "coefficients": [
-              0.0,
-              -0.06268867547917949,
-              -0.206570092072074,
-              -0.6210711680063974,
-              -0.7649665031115138,
-              -0.7868793940952461,
-              -0.732644131195671,
-              -0.6537595076947742,
-              -0.4302521607584807,
-              -0.2392269715481253,
-              -0.17306433205215613
-            ],
-            "penalty": 0.0003
-          },
-          "loss": [
-            0.94361814840599,
-            0.9385246251815299,
-            0.9427862197751462,
-            0.9804233288947604,
-            0.9862007196882224
-          ],
-          "pairs": 810,
-          "c": 0.6434611169410057,
-          "direction": "tails",
-          "bend": 1.9394820164574789,
-          "plateaus": [
-            -19.849297099999987,
-            26.419544290000005
-          ]
-        },
-        {
-          "fold": 3,
-          "penalty": 1e-05,
-          "curve": {
-            "support": [
-              -19.849297099999987,
-              26.194016200000007
-            ],
-            "knots": [
-              0.0,
-              0.0,
-              0.0,
-              0.0,
-              0.33750829135052696,
-              0.39911768925630275,
-              0.4410114968854771,
-              0.4828947941937098,
-              0.5197197331148626,
-              0.561604948616936,
-              0.6329667320010177,
-              1.0,
-              1.0,
-              1.0,
-              1.0
-            ],
-            "coefficients": [
-              0.0,
-              0.0,
-              0.0,
-              -0.5845498512384001,
-              -0.9263520710526049,
-              -0.7766963302924789,
-              -0.6447861219928123,
-              -0.6447861219928123,
-              -0.49801918799873884,
-              -0.23434196487097247,
-              -0.23434196487097247
-            ],
-            "penalty": 1e-05
-          },
-          "loss": [
-            0.9098078848665373,
-            0.9109410200064132,
-            0.923498062409044,
-            0.9573654265437227,
-            0.9628948261080132
-          ],
-          "pairs": 992,
-          "c": 0.5940110282541133,
-          "direction": "tails",
-          "bend": 0.7831442766932319,
-          "plateaus": [
-            -19.849297099999987,
-            26.194016200000007
-          ]
-        },
-        {
-          "fold": 4,
-          "penalty": 1e-05,
-          "curve": {
-            "support": [
-              -20.071437680000003,
-              26.194016200000007
-            ],
-            "knots": [
-              0.0,
-              0.0,
-              0.0,
-              0.0,
-              0.3357908045232821,
-              0.40204050322828055,
-              0.4485409325892473,
-              0.49012044037900193,
-              0.5244914584203361,
-              0.5613763435103256,
-              0.6299865244075714,
-              1.0,
-              1.0,
-              1.0,
-              1.0
-            ],
-            "coefficients": [
-              0.0,
-              0.0,
-              0.0,
-              -0.4207601387857636,
-              -0.879111492907112,
-              -0.6954171347766038,
-              -0.5662853702910778,
-              -0.5662853702910778,
-              -0.41484856833930134,
-              0.09249440570451356,
-              0.09249440570451356
-            ],
-            "penalty": 1e-05
-          },
-          "loss": [
-            0.901317529044407,
-            0.9071808009674536,
-            0.923426193575012,
-            0.9761672171594178,
-            0.9843034611996675
-          ],
-          "pairs": 953,
-          "c": 0.5658552886740505,
-          "direction": "tails",
-          "bend": 0.9848724435274931,
-          "plateaus": [
-            -20.071437680000003,
-            26.194016200000007
-          ]
-        }
-      ],
-      "plateaus": [
-        -20.071437680000003,
-        26.194016200000007
-      ],
-      "earlier_deaths": 532,
-      "contributors": 1638,
-      "followup_years": 19668.085044490075,
-      "median_followup": 9.083333333333334,
-      "age": [
-        32,
-        79
-      ],
-      "ties": 0.0006345034538685256,
-      "se": 0.021508706790944892,
-      "dof": 104,
-      "event_psus": 105,
-      "singleton_strata": 0,
-      "median": 2.384779200000011,
-      "margin": 0.09170283702496812,
-      "margin_se": 0.012671193363763171,
-      "dimension": 10,
-      "design_df": 110,
-      "variance_rank": 10,
-      "statistic": 4.809048924481541,
-      "q": 4.8751485615542524e-05,
-      "predicts": true,
-      "reason": "Peer ranking supported"
-    },
-    {
-      "metric": 7522,
-      "sex": 2,
-      "name": "Change in measured body weight",
-      "unit": "kg",
-      "n": 4080,
-      "deaths": 477,
-      "pairs": 6266,
-      "training_pairs": 31033,
-      "p": 0.006660172795131011,
-      "c": 0.5880647860976858,
-      "lo": 0.5382793473472984,
-      "hi": 0.6361110619711071,
-      "curve": {
-        "support": [
-          -22.338240919999997,
-          28.9125503
-        ],
-        "knots": [
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.3452034477683522,
-          0.4114397453784325,
-          0.451384196796016,
-          0.48673477240416363,
-          0.5221288380725998,
-          0.5663224160854232,
-          0.6306435705793968,
-          1.0,
-          1.0,
-          1.0,
-          1.0
-        ],
-        "coefficients": [
-          0.0,
-          -0.17859255064021326,
-          -0.39557000056377023,
-          -0.6295381260363869,
-          -0.6918913524468994,
-          -0.7328319253717105,
-          -0.7675035182286469,
-          -0.7979717392341367,
-          -0.8586925927689463,
-          -0.9018571103833147,
-          -0.9370890990257162
-        ],
-        "penalty": 0.01
-      },
-      "direction": "low",
-      "shape": "single-turn",
-      "bend": null,
-      "arms": [],
-      "unweighted": 0.5825087775295245,
-      "waves": [
-        "Boston-MIMIC",
-        "HealthABC-EE3",
-        "I-1971"
-      ],
-      "rank": 10,
-      "loss": [
-        0.9535779802527989,
-        0.9465114710832777,
-        0.9460674927835062,
-        0.952827426462724,
-        0.9542323880713133
-      ],
-      "folds": [
-        {
-          "fold": 0,
-          "penalty": 0.0003,
-          "curve": {
-            "support": [
-              -21.656481839999998,
-              29.139646720000002
-            ],
-            "knots": [
-              0.0,
-              0.0,
-              0.0,
-              0.0,
-              0.33483167088039206,
-              0.3973546187906569,
-              0.4419206749877554,
-              0.47549112746792366,
-              0.511227099311838,
-              0.5536715154734618,
-              0.6205292573186606,
-              1.0,
-              1.0,
-              1.0,
-              1.0
-            ],
-            "coefficients": [
-              0.0,
-              -0.027208880392712447,
-              -0.2750737082439415,
-              -0.6558327249466879,
-              -0.6694314617683155,
-              -0.6813323024234388,
-              -0.738699978170806,
-              -0.7752441811419053,
-              -0.7093191930620456,
-              -0.6573422716579516,
-              -0.6570812457224533
-            ],
-            "penalty": 0.0003
-          },
-          "loss": [
-            0.9677254787191826,
-            0.9578754216136867,
-            0.9629137751741422,
-            0.9738345671573427,
-            0.9758413484621974
-          ],
-          "pairs": 1088,
-          "c": 0.6546239827556156,
-          "direction": "tails",
-          "bend": 7.301536782387611,
-          "plateaus": [
-            -21.656481839999998,
-            29.139646720000002
-          ]
-        },
-        {
-          "fold": 1,
-          "penalty": 0.01,
-          "curve": {
-            "support": [
-              -22.338240919999997,
-              28.9125503
-            ],
-            "knots": [
-              0.0,
-              0.0,
-              0.0,
-              0.0,
-              0.3363301195879566,
-              0.4049742165131788,
-              0.44905221192017347,
-              0.4846073488580182,
-              0.5220910685093615,
-              0.5663621842519527,
-              0.630527987973568,
-              1.0,
-              1.0,
-              1.0,
-              1.0
-            ],
-            "coefficients": [
-              0.0,
-              -0.1812403567466282,
-              -0.3990449246397886,
-              -0.6298811180861074,
-              -0.6921475173864815,
-              -0.7303434361938159,
-              -0.7572273303338977,
-              -0.7746198499900677,
-              -0.7856086439256076,
-              -0.7831832241124494,
-              -0.7799460997263138
-            ],
-            "penalty": 0.01
-          },
-          "loss": [
-            0.9638432497041887,
-            0.9537691867276608,
-            0.9474399759080737,
-            0.9605159232890224,
-            0.9632097412783766
-          ],
-          "pairs": 1079,
-          "c": 0.6182647374099822,
-          "direction": "tails",
-          "bend": 19.242645170307668,
-          "plateaus": [
-            -22.338240919999997,
-            28.9125503
-          ]
-        },
-        {
-          "fold": 2,
-          "penalty": 0.01,
-          "curve": {
-            "support": [
-              -22.338240919999997,
-              28.45876718000001
-            ],
-            "knots": [
-              0.0,
-              0.0,
-              0.0,
-              0.0,
-              0.3504411802158875,
-              0.4152546693000998,
-              0.45544914445463186,
-              0.4932463683820779,
-              0.5268199947390209,
-              0.571377768998958,
-              0.6406177670137231,
-              1.0,
-              1.0,
-              1.0,
-              1.0
-            ],
-            "coefficients": [
-              0.0,
-              -0.17560060006017178,
-              -0.38634982205640456,
-              -0.6111349211284735,
-              -0.6721156562109858,
-              -0.713411268969236,
-              -0.749764912533439,
-              -0.7840112887814648,
-              -0.8539870823089077,
-              -0.9035866362041673,
-              -0.9427500922713018
-            ],
-            "penalty": 0.01
-          },
-          "loss": [
-            0.9576244777461492,
-            0.9455544403942515,
-            0.9405722746022263,
-            0.943782415406049,
-            0.9448029338345143
-          ],
-          "pairs": 1329,
-          "c": 0.5611649780513652,
-          "direction": "low",
-          "bend": null,
-          "plateaus": [
-            -22.338240919999997,
-            28.45876718000001
-          ]
-        },
-        {
-          "fold": 3,
-          "penalty": 1e-05,
-          "curve": {
-            "support": [
-              -22.338240919999997,
-              28.9125503
-            ],
-            "knots": [
-              0.0,
-              0.0,
-              0.0,
-              0.0,
-              0.34733831510201607,
-              0.4104959439492532,
-              0.4514334073533551,
-              0.48679914584936235,
-              0.52214972145751,
-              0.5642350360186302,
-              0.6327993212979709,
-              1.0,
-              1.0,
-              1.0,
-              1.0
-            ],
-            "coefficients": [
-              0.0,
-              0.0,
-              -0.0801309097485885,
-              -0.5701055860181512,
-              -0.5701055860181512,
-              -0.5701055860181512,
-              -0.9779885105771909,
-              -0.8023493958711456,
-              -0.6042024909516394,
-              -0.6042024909516394,
-              -0.6042024909516394
-            ],
-            "penalty": 1e-05
-          },
-          "loss": [
-            0.9187521598646349,
-            0.9279109897838502,
-            0.9291709352624817,
-            0.930196103213701,
-            0.9309589646374666
-          ],
-          "pairs": 1478,
-          "c": 0.5135052683042279,
-          "direction": "tails",
-          "bend": 5.137598802384808,
-          "plateaus": [
-            -22.338240919999997,
-            28.9125503
-          ]
-        },
-        {
-          "fold": 4,
-          "penalty": 0.0003,
-          "curve": {
-            "support": [
-              -22.338240919999997,
-              29.254588450000014
-            ],
-            "knots": [
-              0.0,
-              0.0,
-              0.0,
-              0.0,
-              0.34936399088980613,
-              0.411004160441143,
-              0.45060081766940313,
-              0.4857303847455185,
-              0.5187503293929157,
-              0.5648225068451987,
-              0.6307418972242342,
-              1.0,
-              1.0,
-              1.0,
-              1.0
-            ],
-            "coefficients": [
-              0.0,
-              -0.07451075309337184,
-              -0.27746595832565074,
-              -0.598164791005412,
-              -0.6256528280433348,
-              -0.642347865291688,
-              -0.7001428043405054,
-              -0.7416534261828096,
-              -0.7507846427334347,
-              -0.890283771132467,
-              -1.1273657732147537
-            ],
-            "penalty": 0.0003
-          },
-          "loss": [
-            0.9641591248517095,
-            0.9579556406664628,
-            0.9586453154056207,
-            0.9604204977861353,
-            0.9608434863502942
-          ],
-          "pairs": 1292,
-          "c": 0.609047722013517,
-          "direction": "low",
-          "bend": null,
-          "plateaus": [
-            -22.338240919999997,
-            29.254588450000014
-          ]
-        }
-      ],
-      "plateaus": [
-        -22.338240919999997,
-        28.9125503
-      ],
-      "earlier_deaths": 470,
-      "contributors": 2587,
-      "followup_years": 35518.062114989734,
-      "median_followup": 9.25,
-      "age": [
-        29,
-        79
-      ],
-      "ties": 0.0,
-      "se": 0.02474359352785128,
-      "dof": 104,
-      "event_psus": 105,
-      "singleton_strata": 0,
-      "median": 2.6073012800000086,
-      "margin": 0.07039143733224551,
-      "margin_se": 0.01305402636759789,
-      "dimension": 10,
-      "design_df": 104,
-      "variance_rank": 10,
-      "statistic": 2.6560788354533704,
-      "q": 0.016269850685248614,
-      "predicts": true,
-      "reason": "Peer ranking supported"
-    },
-    {
-      "metric": 7523,
-      "sex": 1,
-      "name": "Rate of body weight change",
-      "unit": "kg/week",
-      "n": 2387,
-      "deaths": 539,
-      "pairs": 4334,
-      "training_pairs": 21613,
-      "p": 1.0487441289809419e-05,
-      "c": 0.615340223387047,
-      "lo": 0.5716691838046628,
-      "hi": 0.6572284562058321,
-      "curve": {
-        "support": [
-          -0.047362940494974595,
-          0.05852804774193552
-        ],
-        "knots": [
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.35963001736859374,
-          0.4177879281101822,
-          0.45645281406750715,
-          0.49269769376528266,
-          0.5223080279175895,
-          0.5615174247242638,
-          0.6196968553310914,
-          1.0,
-          1.0,
-          1.0,
-          1.0
-        ],
-        "coefficients": [
-          0.0,
-          -0.05841514270556816,
-          -0.05841514270556816,
-          -0.4680239134506041,
-          -0.8863458992664122,
-          -0.7502469805383774,
-          -0.6336008169191316,
-          -0.6336008169191316,
-          -0.2986157276413632,
-          -0.1927584283369848,
-          -0.1927584283369848
-        ],
-        "penalty": 1e-05
-      },
-      "direction": "tails",
-      "shape": "single-turn",
-      "bend": 0.0018292686823468199,
-      "arms": [
-        {
-          "n": 960,
-          "pairs": 6465,
-          "cut": 0.0009712990701523326,
-          "adverse": "low",
-          "supported": true,
-          "c": 0.6279230470933987,
-          "ties": 0.0,
-          "se": 0.027587123626212174,
-          "dof": 94,
-          "event_psus": 95,
-          "singleton_strata": 0,
-          "lo": 0.5424927310099197,
-          "hi": 0.7060449294952534
-        },
-        {
-          "n": 1138,
-          "pairs": 2726,
-          "cut": 0.0048093051998776976,
-          "adverse": "high",
-          "supported": false,
-          "c": 0.5563716882045663,
-          "ties": 0.0,
-          "se": 0.04757730216545806,
-          "dof": 77,
-          "event_psus": 78,
-          "singleton_strata": 0,
-          "lo": 0.412653415260972,
-          "hi": 0.6912364174595415
-        }
-      ],
-      "unweighted": 0.6091370558375635,
-      "waves": [
-        "Boston-MIMIC",
-        "I-1971"
-      ],
-      "rank": 10,
-      "loss": [
-        0.9296930848399945,
-        0.9329463722983158,
-        0.9455278640441084,
-        0.9781333719194862,
-        0.982394639589425
-      ],
-      "folds": [
-        {
-          "fold": 0,
-          "penalty": 1e-05,
-          "curve": {
-            "support": [
-              -0.04612908024369133,
-              0.05852804774193552
-            ],
-            "knots": [
-              0.0,
-              0.0,
-              0.0,
-              0.0,
-              0.34984934315025346,
-              0.41012500456905765,
-              0.4479406762168507,
-              0.48487408478679905,
-              0.5174351050281238,
-              0.5564988840179718,
-              0.6125899777071958,
-              1.0,
-              1.0,
-              1.0,
-              1.0
-            ],
-            "coefficients": [
-              0.0,
-              0.0,
-              0.0,
-              -0.331732723686686,
-              -0.7240509613213262,
-              -0.6411978964424356,
-              -0.5578771034884237,
-              -0.5578771034884237,
-              -0.18371600798623738,
-              0.036789088693626154,
-              0.036789088693626154
-            ],
-            "penalty": 1e-05
-          },
-          "loss": [
-            0.9362990959731695,
-            0.9387952809471142,
-            0.9546989370803829,
-            0.9871344757826435,
-            0.9911188330804529
-          ],
-          "pairs": 683,
-          "c": 0.663869751689874,
-          "direction": "tails",
-          "bend": 0.002097326692286995,
-          "plateaus": [
-            -0.04612908024369133,
-            0.05852804774193552
-          ]
-        },
-        {
-          "fold": 1,
-          "penalty": 1e-05,
-          "curve": {
-            "support": [
-              -0.0545728441792487,
-              0.05715964556605068
-            ],
-            "knots": [
-              0.0,
-              0.0,
-              0.0,
-              0.0,
-              0.40276638888908534,
-              0.4597341866164022,
-              0.49554600448735064,
-              0.5293425919753112,
-              0.5580478960455056,
-              0.5944479143518734,
-              0.649293502553507,
-              1.0,
-              1.0,
-              1.0,
-              1.0
-            ],
-            "coefficients": [
-              0.0,
-              -0.07273770448084282,
-              -0.07273770448084282,
-              -0.49187248891478896,
-              -0.8846082212594066,
-              -0.8543130258079594,
-              -0.5891632025427451,
-              -0.5891632025427451,
-              -0.47892443033735643,
-              -0.47892443033735643,
-              -0.47892443033735643
-            ],
-            "penalty": 1e-05
-          },
-          "loss": [
-            0.944822708846543,
-            0.9468013059186596,
-            0.957529654447049,
-            0.9812134735687311,
-            0.9840631010314064
-          ],
-          "pairs": 899,
-          "c": 0.6416418308224234,
-          "direction": "tails",
-          "bend": 0.0024102615846339007,
-          "plateaus": [
-            -0.0545728441792487,
-            0.05715964482419487
-          ]
-        },
-        {
-          "fold": 2,
-          "penalty": 0.0003,
-          "curve": {
-            "support": [
-              -0.04612908024369133,
-              0.06015794743489135
-            ],
-            "knots": [
-              0.0,
-              0.0,
-              0.0,
-              0.0,
-              0.3444844425651532,
-              0.40299556653447677,
-              0.44193388851674387,
-              0.4787708589109105,
-              0.5096001244727105,
-              0.5497134542184443,
-              0.6074696811742794,
-              1.0,
-              1.0,
-              1.0,
-              1.0
-            ],
-            "coefficients": [
-              0.0,
-              -0.11027923717585889,
-              -0.25957601851299755,
-              -0.6712631769259523,
-              -0.8114488843719762,
-              -0.8363924982099432,
-              -0.794700610823452,
-              -0.7409855279688734,
-              -0.4762508744046412,
-              -0.29677834999505825,
-              -0.1589247704952381
-            ],
-            "penalty": 0.0003
-          },
-          "loss": [
-            0.9502180492548636,
-            0.9469465738339646,
-            0.953074479044521,
-            0.9838969088802199,
-            0.9879360582536768
-          ],
-          "pairs": 809,
-          "c": 0.6500778991685842,
-          "direction": "tails",
-          "bend": 0.004163204054362622,
-          "plateaus": [
-            -0.04612908024369133,
-            0.06015794743489134
-          ]
-        },
-        {
-          "fold": 3,
-          "penalty": 1e-05,
-          "curve": {
-            "support": [
-              -0.04090337174797365,
-              0.06015794743489135
-            ],
-            "knots": [
-              0.0,
-              0.0,
-              0.0,
-              0.0,
-              0.319282869168431,
-              0.3753225671996287,
-              0.4142793208294339,
-              0.45181413646144547,
-              0.4819148875461458,
-              0.5236283978379775,
-              0.5861645019213924,
-              1.0,
-              1.0,
-              1.0,
-              1.0
-            ],
-            "coefficients": [
-              0.0,
-              0.0,
-              0.0,
-              -0.528450356980746,
-              -0.9280382668087719,
-              -0.7064446651632061,
-              -0.6713263631456978,
-              -0.6713263631456978,
-              -0.27113621160146056,
-              -0.2556662346810678,
-              -0.2556662346810678
-            ],
-            "penalty": 1e-05
-          },
-          "loss": [
-            0.9180172463453793,
-            0.9224542535707517,
-            0.9349374334886987,
-            0.9627012728422224,
-            0.9668648466515873
-          ],
-          "pairs": 990,
-          "c": 0.596267139735728,
-          "direction": "tails",
-          "bend": 0.0013047295936338618,
-          "plateaus": [
-            -0.04090337174797365,
-            0.06015794743489135
-          ]
-        },
-        {
-          "fold": 4,
-          "penalty": 1e-05,
-          "curve": {
-            "support": [
-              -0.056570011242903735,
-              0.05715964556605068
-            ],
-            "knots": [
-              0.0,
-              0.0,
-              0.0,
-              0.0,
-              0.4181544773860066,
-              0.4724784446474835,
-              0.5091877149076176,
-              0.542189676396739,
-              0.5681902117420392,
-              0.6037094952831532,
-              0.6571146439669822,
-              1.0,
-              1.0,
-              1.0,
-              1.0
-            ],
-            "coefficients": [
-              0.0,
-              0.0,
-              0.0,
-              -0.432578658377543,
-              -0.915168352720517,
-              -0.7150972125445283,
-              -0.6555378071985244,
-              -0.6555378071985244,
-              -0.25381596982292304,
-              -0.008057209784462921,
-              -0.008057209784462921
-            ],
-            "penalty": 1e-05
-          },
-          "loss": [
-            0.9090336463349659,
-            0.9175813776224928,
-            0.93496320326076,
-            0.9798573162585478,
-            0.9858725897605443
-          ],
-          "pairs": 953,
-          "c": 0.5359089536205616,
-          "direction": "tails",
-          "bend": 0.0018812943635811846,
-          "plateaus": [
-            -0.056570011242903735,
-            0.05715964556605068
-          ]
-        }
-      ],
-      "plateaus": [
-        -0.047362940494974595,
-        0.05852804774193553
-      ],
-      "earlier_deaths": 529,
-      "contributors": 1629,
-      "followup_years": 19489.25410677618,
-      "median_followup": 9.083333333333334,
-      "age": [
-        32,
-        79
-      ],
-      "ties": 0.0,
-      "se": 0.02161479286348641,
-      "dof": 101,
-      "event_psus": 102,
-      "singleton_strata": 0,
-      "median": 0.0048093051998776976,
-      "margin": 0.08760719682194448,
-      "margin_se": 0.011914093881636495,
-      "dimension": 10,
-      "design_df": 102,
-      "variance_rank": 10,
-      "statistic": 4.929924969535422,
-      "q": 4.535818357842574e-05,
-      "predicts": true,
-      "reason": "Peer ranking supported"
-    },
-    {
-      "metric": 7523,
-      "sex": 2,
-      "name": "Rate of body weight change",
-      "unit": "kg/week",
-      "n": 4051,
-      "deaths": 474,
-      "pairs": 6261,
-      "training_pairs": 31019,
-      "p": 0.003499655275530571,
-      "c": 0.5860757738252317,
-      "lo": 0.5349201727921769,
-      "hi": 0.6354393814835397,
-      "curve": {
-        "support": [
-          -0.04781074890896644,
-          0.06027638544653752
-        ],
-        "knots": [
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.3580627806396948,
-          0.4177500754220459,
-          0.4574495746339305,
-          0.4905656947260664,
-          0.521956106665657,
-          0.5629719682001236,
-          0.6263711194193857,
-          1.0,
-          1.0,
-          1.0,
-          1.0
-        ],
-        "coefficients": [
-          0.0,
-          0.0,
-          -0.17938887218409438,
-          -0.562387344898551,
-          -0.603486715073289,
-          -0.6468415316882039,
-          -0.715856896028694,
-          -0.7616326715033909,
-          -0.6698348062686009,
-          -0.6698348062686009,
-          -0.6698348062686009
-        ],
-        "penalty": 0.0003
-      },
-      "direction": "tails",
-      "shape": "single-turn",
-      "bend": 0.014614248738956392,
-      "arms": [
-        {
-          "n": 3026,
-          "pairs": 23305,
-          "cut": 0.013039277856262828,
-          "adverse": "low",
-          "supported": true,
-          "c": 0.6011260424775203,
-          "ties": 0.0,
-          "se": 0.021549796671678778,
-          "dof": 98,
-          "event_psus": 99,
-          "singleton_strata": 0,
-          "lo": 0.5353912992709083,
-          "hi": 0.6634074019705604
-        },
-        {
-          "n": 533,
-          "pairs": 187,
-          "cut": 0.019891910432124123,
-          "adverse": "high",
-          "supported": false,
-          "c": 0.5494826186932258,
-          "ties": 0.0,
-          "se": 0.10654437539034584,
-          "dof": 17,
-          "event_psus": 18,
-          "singleton_strata": 0,
-          "lo": 0.22176245137485381,
-          "hi": 0.8392402504544129
-        }
-      ],
-      "unweighted": 0.5833732630570196,
-      "waves": [
-        "Boston-MIMIC",
-        "I-1971"
-      ],
-      "rank": 10,
-      "loss": [
-        0.9532106938140199,
-        0.9469618996159305,
-        0.9486041637109214,
-        0.9553982376264566,
-        0.956442388985664
-      ],
-      "folds": [
-        {
-          "fold": 0,
-          "penalty": 0.0003,
-          "curve": {
-            "support": [
-              -0.05601440688550191,
-              0.0613716262775698
-            ],
-            "knots": [
-              0.0,
-              0.0,
-              0.0,
-              0.0,
-              0.3947925246895109,
-              0.45305884796310625,
-              0.49027934877050433,
-              0.5197132046834669,
-              0.5489930648667325,
-              0.5866533153445881,
-              0.6442252264035441,
-              1.0,
-              1.0,
-              1.0,
-              1.0
-            ],
-            "coefficients": [
-              0.0,
-              0.0,
-              -0.16954071687166936,
-              -0.6486573846383769,
-              -0.6813689220698641,
-              -0.704455667375783,
-              -0.7576259086978286,
-              -0.8018013264289597,
-              -0.7285311993113206,
-              -0.7122117499015175,
-              -0.6921579533008467
-            ],
-            "penalty": 0.0003
-          },
-          "loss": [
-            0.9685171724778594,
-            0.9583736465918832,
-            0.9641007696343004,
-            0.9723204702723887,
-            0.9734289765543862
-          ],
-          "pairs": 1088,
-          "c": 0.6624687331245989,
-          "direction": "tails",
-          "bend": 0.014757932752055156,
-          "plateaus": [
-            -0.05601440688550191,
-            0.0613716262775698
-          ]
-        },
-        {
-          "fold": 1,
-          "penalty": 0.01,
-          "curve": {
-            "support": [
-              -0.044830611848049276,
-              0.06518914590328945
-            ],
-            "knots": [
-              0.0,
-              0.0,
-              0.0,
-              0.0,
-              0.317338178348807,
-              0.3803918821074174,
-              0.41968787852071077,
-              0.4537402441632955,
-              0.4848429837064232,
-              0.5259859222408554,
-              0.587369141114384,
-              1.0,
-              1.0,
-              1.0,
-              1.0
-            ],
-            "coefficients": [
-              0.0,
-              -0.17310920348988934,
-              -0.384140834560482,
-              -0.6124834677305292,
-              -0.6750733352125808,
-              -0.7137887635766585,
-              -0.7431076927444307,
-              -0.7656580634103475,
-              -0.7994832455477091,
-              -0.8183359061185624,
-              -0.8307389407751905
-            ],
-            "penalty": 0.01
-          },
-          "loss": [
-            0.9631866295433917,
-            0.9548091233964698,
-            0.9504476963464238,
-            0.9618134852902338,
-            0.9636092997002863
-          ],
-          "pairs": 1077,
-          "c": 0.6184317586561963,
-          "direction": "low",
-          "bend": null,
-          "plateaus": [
-            -0.044830611848049276,
-            0.06518914590328945
-          ]
-        },
-        {
-          "fold": 2,
-          "penalty": 0.01,
-          "curve": {
-            "support": [
-              -0.04781074890896644,
-              0.057723989541827996
-            ],
-            "knots": [
-              0.0,
-              0.0,
-              0.0,
-              0.0,
-              0.3658864099365245,
-              0.42850614968693074,
-              0.46833980086294413,
-              0.5029572746773276,
-              0.534742820701575,
-              0.5765777382851182,
-              0.642048452948874,
-              1.0,
-              1.0,
-              1.0,
-              1.0
-            ],
-            "coefficients": [
-              0.0,
-              -0.18368808774883616,
-              -0.405254310231647,
-              -0.6476754898021364,
-              -0.7105890565697184,
-              -0.7537596366213483,
-              -0.7911734400903732,
-              -0.8276678837117795,
-              -0.9082908532184357,
-              -0.9692203513649085,
-              -1.0172000575847884
-            ],
-            "penalty": 0.01
-          },
-          "loss": [
-            0.9569604423731898,
-            0.9441678744510277,
-            0.9414184063413402,
-            0.9460546510272135,
-            0.9469278287297975
-          ],
-          "pairs": 1327,
-          "c": 0.5514303996982604,
-          "direction": "low",
-          "bend": null,
-          "plateaus": [
-            -0.04781074890896644,
-            0.057723989541827996
-          ]
-        },
-        {
-          "fold": 3,
-          "penalty": 1e-05,
-          "curve": {
-            "support": [
-              -0.04742911511567419,
-              0.05891945320860904
-            ],
-            "knots": [
-              0.0,
-              0.0,
-              0.0,
-              0.0,
-              0.3615123235729103,
-              0.4210135448654757,
-              0.46214630112913496,
-              0.495130234137266,
-              0.5271995468362449,
-              0.5685217880952413,
-              0.6321416636371107,
-              1.0,
-              1.0,
-              1.0,
-              1.0
-            ],
-            "coefficients": [
-              0.0,
-              0.0,
-              0.0,
-              -0.5548895828059105,
-              -0.5548895828059105,
-              -0.5548895828059105,
-              -0.9172771186917881,
-              -0.7890959977218976,
-              -0.5763776794514167,
-              -0.5763776794514167,
-              -0.5538804113262968
-            ],
-            "penalty": 1e-05
-          },
-          "loss": [
-            0.92096012770276,
-            0.9277388896942262,
-            0.9326377069944206,
-            0.9359532822761919,
-            0.9366039720467499
-          ],
-          "pairs": 1478,
-          "c": 0.5061779078083406,
-          "direction": "tails",
-          "bend": 0.010356743644521514,
-          "plateaus": [
-            -0.04742911511567419,
-            0.05891945320860905
-          ]
-        },
-        {
-          "fold": 4,
-          "penalty": 1e-05,
-          "curve": {
-            "support": [
-              -0.045889153694519035,
-              0.06294056530666903
-            ],
-            "knots": [
-              0.0,
-              0.0,
-              0.0,
-              0.0,
-              0.34596961960078004,
-              0.4008895736800505,
-              0.43783450441045574,
-              0.47066072440113077,
-              0.5014517883677899,
-              0.543799902891085,
-              0.6059010565379496,
-              1.0,
-              1.0,
-              1.0,
-              1.0
-            ],
-            "coefficients": [
-              0.0,
-              0.34579561065408915,
-              0.05176927067698117,
-              -0.36079087342402577,
-              -0.36079087342402577,
-              -0.36079087342402577,
-              -0.5100363110228857,
-              -0.5100363110228857,
-              -0.5100363110228857,
-              -0.5100363110228857,
-              -1.578295062259158
-            ],
-            "penalty": 1e-05
-          },
-          "loss": [
-            0.9536018148291245,
-            0.9571913106036171,
-            0.96019292425491,
-            0.9630843422942496,
-            0.9635157308968343
-          ],
-          "pairs": 1291,
-          "c": 0.6092786756987433,
-          "direction": "middle",
-          "bend": -0.0330782396964783,
-          "plateaus": [
-            -0.045889153694519035,
-            0.06294056530666903
-          ]
-        }
-      ],
-      "plateaus": [
-        -0.04781074890896644,
-        0.060276385446537524
-      ],
-      "earlier_deaths": 467,
-      "contributors": 2579,
-      "followup_years": 35369.36943874059,
-      "median_followup": 9.25,
-      "age": [
-        29,
-        79
-      ],
-      "ties": 0.0010864663588259775,
-      "se": 0.02541896967753667,
-      "dof": 101,
-      "event_psus": 102,
-      "singleton_strata": 0,
-      "median": 0.005213091247091045,
-      "margin": 0.07462608789897353,
-      "margin_se": 0.013249896663243438,
-      "dimension": 10,
-      "design_df": 101,
-      "variance_rank": 10,
-      "statistic": 2.889500818508213,
-      "q": 0.009974017535262128,
-      "predicts": true,
-      "reason": "Peer ranking supported"
-    },
-    {
-      "metric": 7524,
-      "sex": 1,
-      "name": "Change in body mass index",
-      "unit": "kg/m²",
-      "n": 2421,
-      "deaths": 547,
-      "pairs": 4340,
-      "training_pairs": 21650,
-      "p": 6.84589912908361e-06,
-      "c": 0.6256617119276522,
-      "lo": 0.582073827247695,
-      "hi": 0.6673019586653507,
-      "curve": {
-        "support": [
-          -7.038056798370578,
-          8.244049566311093
-        ],
-        "knots": [
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.3615723075339091,
-          0.42764122037764185,
-          0.47071052658250756,
-          0.5118746439743913,
-          0.5472049972031913,
-          0.5888344855330978,
-          0.6535793082866497,
-          1.0,
-          1.0,
-          1.0,
-          1.0
-        ],
-        "coefficients": [
-          0.0,
-          -0.007672401370024543,
-          -0.007672401370024543,
-          -0.46451914103683284,
-          -0.8328851375592936,
-          -0.7556824872663696,
-          -0.5580773168599971,
-          -0.5580773168599971,
-          -0.5196970977740973,
-          -0.050288395590781854,
-          -0.050288395590781854
-        ],
-        "penalty": 1e-05
-      },
-      "direction": "tails",
-      "shape": "single-turn",
-      "bend": 0.3560233328732334,
-      "arms": [
-        {
-          "n": 975,
-          "pairs": 6469,
-          "cut": 0.1553915358386211,
-          "adverse": "low",
-          "supported": true,
-          "c": 0.6263791173746728,
-          "ties": 0.0,
-          "se": 0.0271066283250322,
-          "dof": 95,
-          "event_psus": 96,
-          "singleton_strata": 0,
-          "lo": 0.5425473859237492,
-          "hi": 0.7032508082552278
-        },
-        {
-          "n": 1146,
-          "pairs": 2815,
-          "cut": 0.7844659562296314,
-          "adverse": "high",
-          "supported": false,
-          "c": 0.5535252688099069,
-          "ties": 0.0,
-          "se": 0.03936397372738463,
-          "dof": 76,
-          "event_psus": 77,
-          "singleton_strata": 0,
-          "lo": 0.43435804891394203,
-          "hi": 0.6668431115778934
-        }
-      ],
-      "unweighted": 0.6138248847926268,
-      "waves": [
-        "Boston-MIMIC",
-        "HealthABC-EE3",
-        "I-1971"
-      ],
-      "rank": 10,
-      "loss": [
-        0.9182838331849318,
-        0.9212231883482163,
-        0.9324068940086109,
-        0.9747739490217486,
-        0.9817592957086283
-      ],
-      "folds": [
-        {
-          "fold": 0,
-          "penalty": 1e-05,
-          "curve": {
-            "support": [
-              -7.322107456035252,
-              7.658367542645151
-            ],
-            "knots": [
-              0.0,
-              0.0,
-              0.0,
-              0.0,
-              0.38518297460315504,
-              0.4547736982431468,
-              0.4969360175868828,
-              0.5395013109391863,
-              0.5766827410344947,
-              0.620249549500379,
-              0.686835618949257,
-              1.0,
-              1.0,
-              1.0,
-              1.0
-            ],
-            "coefficients": [
-              0.0,
-              0.0,
-              0.0,
-              -0.41772366391112903,
-              -0.7410124560604612,
-              -0.7406193267920873,
-              -0.5450998012981536,
-              -0.5450998012981536,
-              -0.5450998012981536,
-              -0.0196557411814563,
-              0.07024155490733915
-            ],
-            "penalty": 1e-05
-          },
-          "loss": [
-            0.9239180784954497,
-            0.9248480459438589,
-            0.9385787067525894,
-            0.982161435144491,
-            0.989034279540158
-          ],
-          "pairs": 686,
-          "c": 0.6636848912100184,
-          "direction": "tails",
-          "bend": 0.45760855906936193,
-          "plateaus": [
-            -7.322107456035252,
-            7.658367542645151
-          ]
-        },
-        {
-          "fold": 1,
-          "penalty": 1e-05,
-          "curve": {
-            "support": [
-              -8.681575731582377,
-              7.946132635776036
-            ],
-            "knots": [
-              0.0,
-              0.0,
-              0.0,
-              0.0,
-              0.42963172641971314,
-              0.4918764130480436,
-              0.5305035328903495,
-              0.56819102482542,
-              0.6008711433578429,
-              0.6380952590183132,
-              0.6993377788716661,
-              1.0,
-              1.0,
-              1.0,
-              1.0
-            ],
-            "coefficients": [
-              0.0,
-              -0.035992156786940094,
-              -0.15779761231385775,
-              -0.5626441276264185,
-              -0.9149721590307187,
-              -0.9425429269727801,
-              -0.6542666362732867,
-              -0.6158012755475706,
-              -0.6158012755475706,
-              -0.381806907811274,
-              -0.381806907811274
-            ],
-            "penalty": 1e-05
-          },
-          "loss": [
-            0.9321774816168269,
-            0.9347972822405347,
-            0.9429711769049458,
-            0.9795224552020949,
-            0.9851820997221614
-          ],
-          "pairs": 899,
-          "c": 0.6486406586280092,
-          "direction": "tails",
-          "bend": 0.4857120955543124,
-          "plateaus": [
-            -8.681575731582377,
-            7.946132635776035
-          ]
-        },
-        {
-          "fold": 2,
-          "penalty": 0.0003,
-          "curve": {
-            "support": [
-              -6.445130099826541,
-              8.45628715137743
-            ],
-            "knots": [
-              0.0,
-              0.0,
-              0.0,
-              0.0,
-              0.3306430215341465,
-              0.39768451017336615,
-              0.4425299838538751,
-              0.48464511032894325,
-              0.523414493719963,
-              0.5657964607339451,
-              0.6336124237458804,
-              1.0,
-              1.0,
-              1.0,
-              1.0
-            ],
-            "coefficients": [
-              0.0,
-              -0.04027841211345162,
-              -0.18758807749202072,
-              -0.5938884762517972,
-              -0.7351096700141069,
-              -0.7543812537238076,
-              -0.7027873582697424,
-              -0.6360685439110743,
-              -0.4513709004024187,
-              -0.2187994139895946,
-              -0.04713863263329582
-            ],
-            "penalty": 0.0003
-          },
-          "loss": [
-            0.9422176579457708,
-            0.9367810448138106,
-            0.9401629574458944,
-            0.9804098661401747,
-            0.9872923262128044
-          ],
-          "pairs": 810,
-          "c": 0.6581991551628936,
-          "direction": "tails",
-          "bend": 0.6287474137852573,
-          "plateaus": [
-            -6.445130099826541,
-            8.45628715137743
-          ]
-        },
-        {
-          "fold": 3,
-          "penalty": 1e-05,
-          "curve": {
-            "support": [
-              -6.735414199405542,
-              8.45628715137743
-            ],
-            "knots": [
-              0.0,
-              0.0,
-              0.0,
-              0.0,
-              0.3491375414720937,
-              0.4112713186630848,
-              0.45336642718788345,
-              0.4949992092391682,
-              0.529585693877466,
-              0.5724170347580056,
-              0.6350709810523082,
-              1.0,
-              1.0,
-              1.0,
-              1.0
-            ],
-            "coefficients": [
-              0.0,
-              0.0,
-              0.0,
-              -0.5600792158712966,
-              -0.9287112586086896,
-              -0.796948726628874,
-              -0.625738517151211,
-              -0.625738517151211,
-              -0.5859834955968126,
-              -0.16778651836412706,
-              -0.16778651836412706
-            ],
-            "penalty": 1e-05
-          },
-          "loss": [
-            0.9093149152906502,
-            0.9102429495786136,
-            0.9223841441320317,
-            0.9597702509026236,
-            0.9662756537643018
-          ],
-          "pairs": 992,
-          "c": 0.5888712513471934,
-          "direction": "tails",
-          "bend": 0.2866255670199198,
-          "plateaus": [
-            -6.735414199405542,
-            8.456287151377428
-          ]
-        },
-        {
-          "fold": 4,
-          "penalty": 1e-05,
-          "curve": {
-            "support": [
-              -7.322107456035252,
-              8.244049566311093
-            ],
-            "knots": [
-              0.0,
-              0.0,
-              0.0,
-              0.0,
-              0.3761816273979654,
-              0.4393540394871399,
-              0.4841363562389411,
-              0.5240728537844024,
-              0.5577717887803393,
-              0.5938807005522512,
-              0.6574841768994594,
-              1.0,
-              1.0,
-              1.0,
-              1.0
-            ],
-            "coefficients": [
-              0.0,
-              0.0,
-              0.0,
-              -0.42667276523556513,
-              -0.9019899685711381,
-              -0.6993372575472018,
-              -0.5788432698565112,
-              -0.5788432698565112,
-              -0.5029188593690315,
-              0.04913007385369772,
-              0.04913007385369772
-            ],
-            "penalty": 1e-05
-          },
-          "loss": [
-            0.8997843149530639,
-            0.90581498578052,
-            0.921671542943085,
-            0.9759734103521572,
-            0.9851545384942866
-          ],
-          "pairs": 953,
-          "c": 0.5734320345607793,
-          "direction": "tails",
-          "bend": 0.30304451887696704,
-          "plateaus": [
-            -7.322107456035252,
-            8.244049566311094
-          ]
-        }
-      ],
-      "plateaus": [
-        -7.038056798370578,
-        8.244049566311093
-      ],
-      "earlier_deaths": 532,
-      "contributors": 1638,
-      "followup_years": 19656.837953456536,
-      "median_followup": 9.083333333333334,
-      "age": [
-        32,
-        79
-      ],
-      "ties": 0.0,
-      "se": 0.02153755329712806,
-      "dof": 104,
-      "event_psus": 105,
-      "singleton_strata": 0,
-      "median": 0.7844659562296314,
-      "margin": 0.0926748759955812,
-      "margin_se": 0.012530977948370815,
-      "dimension": 10,
-      "design_df": 109,
-      "variance_rank": 10,
-      "statistic": 5.017964653070547,
-      "q": 3.036770639311448e-05,
-      "predicts": true,
-      "reason": "Peer ranking supported"
-    },
-    {
-      "metric": 7524,
-      "sex": 2,
-      "name": "Change in body mass index",
-      "unit": "kg/m²",
-      "n": 4072,
-      "deaths": 475,
-      "pairs": 6265,
-      "training_pairs": 31028,
-      "p": 0.0030638377123897564,
-      "c": 0.5897632915627757,
-      "lo": 0.5394629695969456,
-      "hi": 0.6382537590980837,
-      "curve": {
-        "support": [
-          -9.097267762144321,
-          10.863676653368648
-        ],
-        "knots": [
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.36868013403943367,
-          0.430602335833287,
-          0.4708393296736292,
-          0.5061598832588062,
-          0.5392488779091177,
-          0.5826403070086144,
-          0.6467992156849086,
-          1.0,
-          1.0,
-          1.0,
-          1.0
-        ],
-        "coefficients": [
-          0.0,
-          -0.07703280760414159,
-          -0.2908031020847833,
-          -0.6415028370975597,
-          -0.6726209088079307,
-          -0.7100492230094129,
-          -0.7868028014092147,
-          -0.8300943377585804,
-          -0.748665166284559,
-          -0.6820751679547346,
-          -0.6820751679547346
-        ],
-        "penalty": 0.0003
-      },
-      "direction": "tails",
-      "shape": "single-turn",
-      "bend": 2.8124238441634084,
-      "arms": [
-        {
-          "n": 3036,
-          "pairs": 23210,
-          "cut": 2.53278302029204,
-          "adverse": "low",
-          "supported": true,
-          "c": 0.6065075956828053,
-          "ties": 0.0,
-          "se": 0.020714235488277104,
-          "dof": 102,
-          "event_psus": 103,
-          "singleton_strata": 0,
-          "lo": 0.543327793382738,
-          "hi": 0.666314762012985
-        },
-        {
-          "n": 536,
-          "pairs": 188,
-          "cut": 3.813455430139524,
-          "adverse": "high",
-          "supported": false,
-          "c": 0.522666559699628,
-          "ties": 0.0,
-          "se": 0.09579845188464711,
-          "dof": 22,
-          "event_psus": 23,
-          "singleton_strata": 0,
-          "lo": 0.23835293027245877,
-          "hi": 0.7930136620616999
-        }
-      ],
-      "unweighted": 0.581803671189146,
-      "waves": [
-        "Boston-MIMIC",
-        "HealthABC-EE3",
-        "I-1971"
-      ],
-      "rank": 10,
-      "loss": [
-        0.9469082530703158,
-        0.9423667839909372,
-        0.9433527234053496,
-        0.9522565630191769,
-        0.9539399112224177
-      ],
-      "folds": [
-        {
-          "fold": 0,
-          "penalty": 0.0003,
-          "curve": {
-            "support": [
-              -8.99221300947621,
-              11.124892565276333
-            ],
-            "knots": [
-              0.0,
-              0.0,
-              0.0,
-              0.0,
-              0.3600932322320501,
-              0.4196041498016098,
-              0.46157646000138264,
-              0.4953826089024472,
-              0.528585086495278,
-              0.5698592382666353,
-              0.6338850564332691,
-              1.0,
-              1.0,
-              1.0,
-              1.0
-            ],
-            "coefficients": [
-              0.0,
-              -0.02979031383230687,
-              -0.27650049678126454,
-              -0.6689391400979892,
-              -0.6820899254920604,
-              -0.6961208958544141,
-              -0.7576990890341748,
-              -0.8043786370903958,
-              -0.7418267041446784,
-              -0.6408499236028983,
-              -0.5939082860377565
-            ],
-            "penalty": 0.0003
-          },
-          "loss": [
-            0.9645431333244712,
-            0.9533919758890006,
-            0.9600804947484817,
-            0.9735160420270054,
-            0.9757960201565832
-          ],
-          "pairs": 1088,
-          "c": 0.6558376743266721,
-          "direction": "tails",
-          "bend": 2.87683865688547,
-          "plateaus": [
-            -8.99221300947621,
-            11.124892565276333
-          ]
-        },
-        {
-          "fold": 1,
-          "penalty": 0.01,
-          "curve": {
-            "support": [
-              -9.097267762144321,
-              10.784821995555555
-            ],
-            "knots": [
-              0.0,
-              0.0,
-              0.0,
-              0.0,
-              0.3621542193473855,
-              0.4280622575768635,
-              0.4700606451143712,
-              0.5069054777058593,
-              0.5398604987231176,
-              0.585130788087716,
-              0.6488396151379852,
-              1.0,
-              1.0,
-              1.0,
-              1.0
-            ],
-            "coefficients": [
-              0.0,
-              -0.19279313055425754,
-              -0.4210231522642821,
-              -0.6618873350661972,
-              -0.722554978864171,
-              -0.7591279460199721,
-              -0.785475578642113,
-              -0.8014664298026304,
-              -0.8035503825107511,
-              -0.7885909363879635,
-              -0.774241886074634
-            ],
-            "penalty": 0.01
-          },
-          "loss": [
-            0.9587229230217208,
-            0.9487228808161091,
-            0.9435344898977538,
-            0.9597200902487097,
-            0.9628572187097711
-          ],
-          "pairs": 1078,
-          "c": 0.6156038448894776,
-          "direction": "tails",
-          "bend": 3.6823999768491227,
-          "plateaus": [
-            -9.097267762144321,
-            10.784821995555555
-          ]
-        },
-        {
-          "fold": 2,
-          "penalty": 0.01,
-          "curve": {
-            "support": [
-              -9.097267762144321,
-              10.784821995555555
-            ],
-            "knots": [
-              0.0,
-              0.0,
-              0.0,
-              0.0,
-              0.37065850647384035,
-              0.43417129414231437,
-              0.47299692559260864,
-              0.5095263194872228,
-              0.5416698411177827,
-              0.5856124974274356,
-              0.6514263537363457,
-              1.0,
-              1.0,
-              1.0,
-              1.0
-            ],
-            "coefficients": [
-              0.0,
-              -0.18538762475445825,
-              -0.40631516318381283,
-              -0.6412687279157858,
-              -0.7010944134558053,
-              -0.7413189812429868,
-              -0.7767775522006006,
-              -0.8088917567137011,
-              -0.86975769334215,
-              -0.9098722525714381,
-              -0.9412197571621758
-            ],
-            "penalty": 0.01
-          },
-          "loss": [
-            0.9558710579446723,
-            0.9411595827078009,
-            0.936820791408911,
-            0.9415879503853619,
-            0.9428222149479402
-          ],
-          "pairs": 1329,
-          "c": 0.5595488170652861,
-          "direction": "low",
-          "bend": null,
-          "plateaus": [
-            -9.097267762144321,
-            10.784821995555555
-          ]
-        },
-        {
-          "fold": 3,
-          "penalty": 1e-05,
-          "curve": {
-            "support": [
-              -9.097267762144321,
-              10.784821995555555
-            ],
-            "knots": [
-              0.0,
-              0.0,
-              0.0,
-              0.0,
-              0.37063545264141146,
-              0.4323101542899712,
-              0.4741356515519221,
-              0.5084537669574778,
-              0.5422301648982308,
-              0.5843959125193028,
-              0.6501026140327806,
-              1.0,
-              1.0,
-              1.0,
-              1.0
-            ],
-            "coefficients": [
-              0.0,
-              -0.07428887001628677,
-              -0.07428887001628677,
-              -0.5941746151225167,
-              -0.5941746151225167,
-              -0.5941746151225167,
-              -1.016832911075671,
-              -0.8566564088847973,
-              -0.5922589221061366,
-              -0.5922589221061366,
-              -0.5922589221061366
-            ],
-            "penalty": 1e-05
-          },
-          "loss": [
-            0.9018859130632728,
-            0.9208625637444283,
-            0.9260728205664459,
-            0.9299725516172903,
-            0.9310257335516481
-          ],
-          "pairs": 1478,
-          "c": 0.5112431974496896,
-          "direction": "tails",
-          "bend": 1.991757495438744,
-          "plateaus": [
-            -9.097267762144321,
-            10.784821933132777
-          ]
-        },
-        {
-          "fold": 4,
-          "penalty": 0.01,
-          "curve": {
-            "support": [
-              -9.078146097353233,
-              10.863676653368648
-            ],
-            "knots": [
-              0.0,
-              0.0,
-              0.0,
-              0.0,
-              0.3718195222800691,
-              0.4341913037275151,
-              0.4729919491260661,
-              0.5070412308623251,
-              0.5405596134361846,
-              0.5842055425288314,
-              0.6471964484117569,
-              1.0,
-              1.0,
-              1.0,
-              1.0
-            ],
-            "coefficients": [
-              0.0,
-              -0.17216627139858956,
-              -0.3766673018564815,
-              -0.5977036571799761,
-              -0.6531009730762501,
-              -0.6915748412656056,
-              -0.7275515655486666,
-              -0.7651423965633527,
-              -0.8655146214484746,
-              -0.9532247926846283,
-              -1.030412569849693
-            ],
-            "penalty": 0.01
-          },
-          "loss": [
-            0.9707057393261601,
-            0.9588974215982777,
-            0.9583297087222142,
-            0.9615152664196157,
-            0.9621382733909577
-          ],
-          "pairs": 1292,
-          "c": 0.621589370695747,
-          "direction": "low",
-          "bend": null,
-          "plateaus": [
-            -9.078146097353233,
-            10.86367665336865
-          ]
-        }
-      ],
-      "plateaus": [
-        -9.097267762144321,
-        10.863676653368648
-      ],
-      "earlier_deaths": 469,
-      "contributors": 2585,
-      "followup_years": 35479.5357631759,
-      "median_followup": 9.25,
-      "age": [
-        32,
-        79
-      ],
-      "ties": 0.0,
-      "se": 0.024984719090229892,
-      "dof": 103,
-      "event_psus": 104,
-      "singleton_strata": 0,
-      "median": 1.006161532947244,
-      "margin": 0.07840045354681917,
-      "margin_se": 0.013837110057388215,
-      "dimension": 10,
-      "design_df": 103,
-      "variance_rank": 10,
-      "statistic": 2.9297933478312657,
-      "q": 0.008879936420655056,
+      "q": 0.0002495779563312978,
       "predicts": true,
       "reason": "Peer ranking supported"
     }

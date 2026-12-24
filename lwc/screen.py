@@ -1,4 +1,4 @@
-"""Step 10: a two-sided, shape-adjusted test of ranking survival among peers.
+"""Step 12: a two-sided, shape-adjusted test of ranking survival among peers.
 
 Only measurements, weights and survey design define the possible score
 functions. No person's age, cohort or time of death enters a score.

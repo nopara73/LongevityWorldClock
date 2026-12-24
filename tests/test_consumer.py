@@ -1,4 +1,4 @@
-"""Step 6 considers the exact result an ordinary person could obtain."""
+"""Step 8 considers the exact result an ordinary person could obtain."""
 
 import pytest
 
@@ -28,32 +28,32 @@ def test_every_access_route_has_one_decision_including_the_grouped_families():
     _, stages, _, evidence = assessment()
     routes = {r["route"]: r for r in lines("routes")}
     votes = lookup("decisions")
-    checks = {votes[k]["access"] for k in stages[4]}
+    checks = {votes[k]["access"] for k in stages[6]}
     checks.update(
         r["family"]["batch"]["access"]
         for r in lines("inventory")
         if "access" in r.get("family", {}).get("batch", {})
     )
     check_routes(routes, checks)
-    for k in stages[4]:
-        route = routes[evidence[5][k]["route"]]
-        assert (k in stages[5]) is route["allow"]
+    for k in stages[6]:
+        route = routes[evidence[7][k]["route"]]
+        assert (k in stages[7]) is route["allow"]
         if route.get("borderline"):
             assert route["reference"] and not route.get("unverified")
-    assert {82, 83, 84, 53, 52} <= stages[5]
-    assert {117, 1771, 7190, 7196} <= stages[4] - stages[5]
+    assert {82, 83, 84, 53, 52} <= stages[7]
+    assert {117, 1771, 7190, 7196} <= stages[6] - stages[7]
 
 
 def test_benchmark_and_compensation():
     c = catalogue()
     m = c["metrics"]
     for k in (99, 2908):
-        assert m[k]["decisions"][4]["code"] == "benchmark"
+        assert m[k]["decisions"][6]["code"] == "benchmark"
     for k in (99, 2908, 156, 6623, 1770, 269, 1009, 1007, 1651, 1220):
-        assert m[k]["exit"] == 4
-        assert m[k]["decisions"][4]["source"].startswith("https://")
-        assert 5 not in m[k]["decisions"]
-    assert m[31]["decisions"][4]["allow"]  # Height is fixed, waist-to-height can change.
+        assert m[k]["exit"] == 6
+        assert m[k]["decisions"][6]["source"].startswith("https://")
+        assert 7 not in m[k]["decisions"]
+    assert m[31]["decisions"][6]["allow"]  # Height is fixed, waist-to-height can change.
 
 
 def test_body_shape_dimensions_match_the_definition():

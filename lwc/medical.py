@@ -1,4 +1,4 @@
-"""Step 11. Compare the winning mortality shape to an external expectation.
+"""Step 13. Compare the winning mortality shape to an external expectation.
 
 Never rescue a rejected result by picking another direction, bend or sample.
 The cited evidence states which interpretation is credible, not an optimal value.
@@ -34,7 +34,7 @@ def expectations():
 
 def interpretation(row, rule, *, strict=False):
     if not row["predicts"]:
-        return False, "Step 10 did not establish a mortality signal."
+        return False, "Step 12 did not establish a mortality signal."
     expected = rule["expected"]
     actual = row["direction"]
     if expected == ["unclear"]:

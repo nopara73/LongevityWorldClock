@@ -51,7 +51,7 @@ def test_every_previously_excluded_exposure_is_accounted_for():
     assert active | grouped | merged == exposure
     assert all(set(archived.retired[i]["metrics"]) <= active for i in merged)
 
-    # Beyond Step 8 the two sexes can leave at different steps. Use the
+    # Beyond Step 10 the two sexes can leave at different steps. Use the
     # reader's combined result, which follows the last qualifying sex.
     current = catalogue()["metrics"]
 
@@ -64,7 +64,7 @@ def test_every_previously_excluded_exposure_is_accounted_for():
 
     # These are the current dispositions of the historical set. The historical
     # counts and the link to each member's original decision stay frozen above.
-    assert exits(active) == {4: 42, 5: 11, 6: 93, 8: 1, 9: 1}
+    assert exits(active) == {6: 42, 7: 11, 8: 93, 10: 1, 11: 1}
     assert {804, 817, 828, 837} <= set(ledger["external_readings"]) <= active
     targets = {
         j
@@ -72,14 +72,14 @@ def test_every_previously_excluded_exposure_is_accounted_for():
         for j in archived.retired.get(i, {"metrics": [i]})["metrics"]
     }
     assert targets <= stages[2]
-    assert exits(targets) == {4: 54, 5: 11, 6: 96}
-    assert exits(grouped) == {4: 23, 5: 140, 6: 240}
+    assert exits(targets) == {6: 54, 7: 11, 8: 96}
+    assert exits(grouped) == {6: 23, 7: 140, 8: 240}
     assert set(revised["behavior"]["dose_archived"]) <= archived.grouped.metrics.keys()
     assert not {1459} & stages[1] and 1436 in stages[1]
-    assert {1517, 1488} <= stages[2] - stages[3]
-    assert {2026, 2028, 2313, 2376, 2377} <= stages[3] - stages[4]
-    assert {1512, 1530, 2125, 2145, 2225, 2226, 2227, 2230, 2475} <= stages[4] - stages[5]
-    assert {7, 81, 83, 111, 117} <= stages[3]
+    assert {1517, 1488} <= stages[4] - stages[5]
+    assert {2026, 2028, 2313, 2376, 2377} <= stages[5] - stages[6]
+    assert {1512, 1530, 2125, 2145, 2225, 2226, 2227, 2230, 2475} <= stages[6] - stages[7]
+    assert {7, 81, 83, 111, 117} <= stages[5]
     for side in ("men", "women"):
         assert {1512, 2125} <= set(revised["study"]["finalists"][side])
         assert {t["metric"] for t in formula(side)["terms"]}.isdisjoint(exposure)
@@ -87,7 +87,7 @@ def test_every_previously_excluded_exposure_is_accounted_for():
 
 def test_volition_contract_on_released_decisions():
     primary, stages, _ = replay()
-    before, after = stages[2:4]
+    before, after = stages[4:6]
     chosen = {
         64,
         7476,
@@ -104,8 +104,6 @@ def test_volition_contract_on_released_decisions():
         7008,
         7554,
         6833,
-        6883,
-        6886,
     }
     kept = {
         6860,
@@ -113,8 +111,6 @@ def test_volition_contract_on_released_decisions():
         39,
         53,
         7478,
-        7044,
-        6953,
         6510,
         1512,
         111,
@@ -137,20 +133,20 @@ def test_volition_contract_on_released_decisions():
     }
     assert chosen <= before - after
     assert kept <= after
-    assert {7044, 6953, 7555} <= after - stages[4]
-    assert {6510, 6901, 2474, 1540, 2097} <= stages[4] - stages[5]
+    assert {7044, 6953, 7555, 6883, 6886, 6884, 6885} <= stages[2] - stages[3]
+    assert {6510, 6901, 2474, 1540, 2097} <= stages[6] - stages[7]
     assert primary[6833]["name"] == "Current medication count"
     assert "three months" in primary[6886]["definition"]
     assert primary[6886]["unit"] == "count"
     assert "childhood" in primary[7555]["name"]
     assert {913, 917} <= after
     assert primary[7554]["name"] == "Medication dose taken per administration"
-    assert {7227, 7522, 7523, 7524} <= stages[7]
+    assert {7227, 7522, 7523, 7524} <= stages[3] - stages[4]
     # A person can choose a new pace, spending less time in bed or changing
-    # dose. Measurement of capacity, physiology and fixed history differs.
+    # dose. Measurement of capacity, and physiology differs.
     assert {41, 66, 72, 74, 144, 855, 915, 1587, 2292, 6552, 6865, 7355, 7420} <= before - after
-    assert {71, 75, 143, 1583, 6540, 6878, 6879, 6884, 6885} <= after
-    assert {7041} <= stages[7] and {7042} <= stages[6] - stages[7]
+    assert {71, 75, 143, 1583, 6540, 6878, 6879} <= after
+    assert {7041} <= stages[9] and {7042} <= stages[8] - stages[9]
     assert not chosen.intersection(lookup("recognition") | lookup("linkage"))
     assert {11, 144, 72, 74}.isdisjoint(lookup("medicine"))
 
@@ -162,9 +158,9 @@ def test_families_distinguish_volition_from_contact_and_task_timing():
     assert decisions[1525]["behavior"] == "deet_residue"
     for raw, row in archive.entries.items():
         if row["family"] == 100048 and (vote := row.get("current")):
-            assert row["exit"] == (4 if vote["behavior"] == "deet_residue" else 6), raw
+            assert row["exit"] == (6 if vote["behavior"] == "deet_residue" else 8), raw
         if row["family"] == 100094:
-            assert row["exit"] == (4 if raw in range(1202, 1208) else 6), raw
+            assert row["exit"] == (6 if raw in range(1202, 1208) else 8), raw
     for code in ("pest_x", "plasticizer_x", "phenols_x", "metab_x"):
         assert any(d.get("behavior") == code for d in decisions.values())
         assert all("access" in d for d in decisions.values() if d.get("behavior") == code)
@@ -172,25 +168,27 @@ def test_families_distinguish_volition_from_contact_and_task_timing():
 
 def test_walk_and_performance_protocols():
     _, stages, _ = replay()
-    assert {39, 911, 6472, 6860} <= stages[3]
+    assert {39, 911, 6472, 6860} <= stages[5]
     review = read_json(ROOT / "provenance/screening-revision.json")["behavior"]
     nine = {7132, 7133, 7134, 7198, 47, 6547, 6883, 6953, 6510}
     assert nine == set(review["activity"])
-    assert nine - {6953, 6510} <= stages[2] - stages[3]
-    assert {6953, 6510} <= stages[3]
+    assert nine - {6953, 6510, 6883} <= stages[4] - stages[5]
+    assert 6510 in stages[5]
+    assert {6953, 6883} <= stages[2] - stages[3]
     assert {42, 75, 6481, 6550, 7066} == set(review["borderline"])
-    assert {75, 6481, 7066} <= stages[3]
-    assert {6550, 42} <= stages[2] - stages[3]
-    chosen = {63, 64, 870, 903, 916, 1849, 1850, 6538, 6920, 7476, 7477}
-    assert chosen <= stages[2] - stages[3]
+    assert {75, 6481, 7066} <= stages[5]
+    assert {6550, 42} <= stages[4] - stages[5]
+    chosen = {63, 64, 870, 903, 916, 1849, 1850, 6538, 7476, 7477}
+    assert chosen <= stages[4] - stages[5]
+    assert 6920 in stages[3] - stages[4]
     historical = Ledger()
     for old in (942, 943):
         assert historical.metric(old)["equivalents"][0]["metric"] == 64
-    assert {7197, 40, 43, 44, 46, 49, 524} <= stages[2] - stages[3]
-    assert {39, 6860, 911} <= stages[7]
+    assert {7197, 40, 43, 44, 46, 49, 524} <= stages[4] - stages[5]
+    assert {39, 6860, 911} <= stages[9]
     measures = catalogue()["metrics"]
-    assert measures[39]["exit"] == 8
-    assert measures[64]["exit"] == 3 and 64 not in lookup("linkage")
+    assert measures[39]["exit"] == 10
+    assert measures[64]["exit"] == 5 and 64 not in lookup("linkage")
     assert (
         measures[911]["women"]["mortality"]["n"]
         and not measures[911]["women"]["mortality"]["predicts"]

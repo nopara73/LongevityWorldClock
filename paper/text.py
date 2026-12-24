@@ -73,9 +73,9 @@ INDIVIDUALIZATION = """\
 
 Three steps in particular lend themselves to personalization.
 
-- **[Step 6 — Accessibility](docs/access.md).** If you already get an annual DEXA scan, you have little reason to exclude it.
-- **[Step 7 — Recommendations](docs/recognition.md).** You may be familiar with guidelines and recommendations we overlooked.
-- **[Step 9 — Databases](docs/surveys.md).** If you have access to better data, you might be able to identify better targets.
+- **[Step 8 — Accessibility](docs/access.md).** If you already get an annual DEXA scan, you have little reason to exclude it.
+- **[Step 9 — Recommendations](docs/recognition.md).** You may be familiar with guidelines and recommendations we overlooked.
+- **[Step 11 — Databases](docs/surveys.md).** If you have access to better data, you might be able to identify better targets.
 
 Just point your clanker at this repository, tell it what you’d change and let it get to work."""
 
@@ -108,24 +108,26 @@ def readme(info, study):
             "If we’re trying to measure how old you are biologically, telling the clock how old you "
             "are chronologically gives it part of the answer. We therefore exclude age-dependent biomarkers."
         ),
-        4: (
+        4: "We want to know what shape you’re in, regardless of how you got there.",
+        5: "We want to know what shape you’re in, regardless of whether you’re getting better or worse.",
+        6: (
             "You can walk faster simply by deciding to. You cannot increase your maximum walking "
             "speed the same way. We exclude measurements that can be improved by an act of will alone."
         ),
-        5: "We want targets we can actually do something about.",
-        6: (
+        7: "We want targets we can actually do something about.",
+        8: (
             "We want measurements that are widely available. "
             "To make this less arbitrary, we use routine bloodwork as our benchmark for "
             "accessibility."
         ),
-        7: "We excluded measurements with no documented recommendation for their use.",
-        8: (
+        9: "We excluded measurements with no documented recommendation for their use.",
+        10: (
             "We want well-researched biomarkers. We use the existence of a dedicated "
             "systematic review or meta-analysis as a proxy for that."
         ),
-        9: "We need to know each person’s age and sex at the time of measurement, how long they were followed and whether they died during that period.",
-        10: "We can argue endlessly about what constitutes good health. Death leaves considerably less room for interpretation.",
-        11: "If our data suggest that higher LDL cholesterol is better, we’d rather question our data than recommend raising LDL cholesterol.",
+        11: "We need to know each person’s age and sex at the time of measurement, how long they were followed and whether they died during that period.",
+        12: "We can argue endlessly about what constitutes good health. Death leaves considerably less room for interpretation.",
+        13: "If our data suggest that higher LDL cholesterol is better, we’d rather question our data than recommend raising LDL cholesterol.",
     }
     for number, description in descriptions.items():
         url = reader(info, f"step-{number}/kept")

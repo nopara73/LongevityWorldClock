@@ -40,6 +40,7 @@ class Grouped:
             k for k, v in inventory.items() if "batch" in v.get("family", {})
         } != self.members.keys():
             raise ValueError("Orphaned group or empty batch")
+        access_step = gates.index("access") + 3
         individual = {k for k, v in inventory.items() if "family" not in v}
         exceptions = set()
         for key, ids in self.members.items():
@@ -61,7 +62,7 @@ class Grouped:
             for raw in ids:
                 row = self.entries[raw]
                 stop = row["exit"]
-                if not 2 <= stop <= 6:
+                if not 2 <= stop <= access_step:
                     raise ValueError(f"Reopen individually for evidence screening: {raw}")
                 if not row["definitions"] and stop != 2:
                     raise ValueError(f"Missing grouped definition for {raw}")
@@ -80,7 +81,7 @@ class Grouped:
                         for n, gate in enumerate(gates[: stop - 2], start=3):
                             if decisions.resolve(m, gate, vote)["allow"] is not (n < stop):
                                 raise ValueError(f"Inconsistent group exit at {raw}, {gate}")
-                        if stop == 6 and vote["access"] != b["access"]:
+                        if stop == access_step and vote["access"] != b["access"]:
                             raise ValueError(f"Wrong shared protocol for {raw}")
                     elif stop != 2:
                         raise ValueError(f"No quantitative definition for {raw}")

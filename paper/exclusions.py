@@ -74,6 +74,47 @@ EXAMPLES = {
             "The recorded protocol allowed zones based on an age-predicted maximum.",
         ),
     ],
+    "personal-history": [
+        Example(
+            7044,
+            "Smoking pack-years",
+            "The same current lung function can follow very different amounts of smoking.",
+        ),
+        Example(6830, "Birth weight", "The reading describes the person at birth."),
+        Example(
+            6953, "Previous operations", "The count stays on the record after a complete recovery."
+        ),
+        Example(
+            6835,
+            "Falls in the past year",
+            "A fall remains in the count even after someone has regained their balance.",
+        ),
+        Example(6707, "Life’s Essential 8", "The total depends on when a former smoker quit."),
+    ],
+    "progression": [
+        Example(
+            7522, "Change in body weight", "The difference between weighings measures gain or loss."
+        ),
+        Example(
+            7523,
+            "Average weekly weight change",
+            "Dividing the difference by elapsed time gives the rate of change.",
+        ),
+        Example(
+            7524,
+            "Change in body mass index",
+            "Two people at the same BMI can have opposite changes.",
+        ),
+        Example(
+            6916,
+            "Annual decline in lung function",
+            "The result measures the loss in forced expiratory volume between tests.",
+        ),
+        Example(6914, "Telomere attrition", "The rate of shortening depends on two examinations."),
+        Example(
+            6582, "DunedinPACE", "The output estimates a pace of aging, even from one blood sample."
+        ),
+    ],
     "behavior": [
         Example(
             64,
@@ -370,11 +411,6 @@ EXAMPLES = {
             "After correcting for shape and multiple tests, neither group showed a clear signal.",
         ),
         Example(
-            7227,
-            "Percentage weight loss over six months",
-            "We found weights six months apart, but no comparable pairs in the training data.",
-        ),
-        Example(
             7074,
             "Combined grip strength",
             "We couldn’t establish a signal for the sum of the two best efforts in women. It passed in men.",
@@ -396,11 +432,6 @@ EXAMPLES = {
             19,
             "Body weight",
             "Height, muscle and fat contribute to weight. A general direction of improvement is hard to defend.",
-        ),
-        Example(
-            7522,
-            "Change in body weight",
-            "C was {men_c} in men and {women_c} in women. The difference in kilograms cannot separate intended loss from illness.",
         ),
         Example(
             36,
@@ -511,7 +542,7 @@ def exclusions(cat):
                 valid = step == 2 and any(
                     item["decision"] == "rating" for item in cat["raw"][key]["choices"]
                 )
-            elif step < 9:
+            elif step < 11:
                 valid = cat["metrics"][key]["exit"] == step - 1
             else:
                 record = cat["metrics"][key]

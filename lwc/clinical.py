@@ -3,7 +3,6 @@
 import numpy as np
 import pandas as pd
 
-from .changes import BMI_CHANGE, WEIGHT_CHANGE, clinic_changes
 from .source import RAW
 
 HEALTH_ABC = "HealthABC-EE"
@@ -179,13 +178,6 @@ def health_abc():
     mass = visit("y2wtk").where(x.eeyear.eq(2), visit("y3wtk"))
     d["kg"] = mass.where(mass.gt(0) & np.isclose(mass, x.eewtk))
     d["body_index"] = x.bmi23ee.where(d.kg.notna())
-    # For visits in year 3 we know weight at the preceding annual visit.
-    # The file dates only the index clinic visit. Do not invent an elapsed
-    # number of weeks from a visit label. Use one recorded height for BMI.
-    previous = visit("y2wtk").where(x.eeyear.eq(3))
-    height = visit("height_y1")
-    d[f"v{WEIGHT_CHANGE}"] = d.kg - previous.where(previous.gt(0))
-    d[f"v{BMI_CHANGE}"] = d[f"v{WEIGHT_CHANGE}"] / height.where(height.gt(0)) ** 2
     # The two hand trials correspond to years 2 and 4. No year 3 trial.
     right = pd.concat([visit("b3rtr1"), visit("b3rtr2")], axis=1).max(axis=1)
     left = pd.concat([visit("b3ltr1"), visit("b3ltr2")], axis=1).max(axis=1)
@@ -194,10 +186,6 @@ def health_abc():
         raise ValueError("Health ABC grip trial mismatch")
     d["v53"] = best.where(x.eeyear.eq(2))  # one visit per person
     d["v7074"] = (right + left).where(x.eeyear.eq(2))
-    # Annual change is evaluated at the second test, thus no immortal
-    # time between visits enters the outcome.
-    elapsed = (x.days2ee - x.ee_cvdate).where(x.eeyear.eq(2))
-    d["v6915"] = (visit("maxgrprl_y1") - d.v53) * 365.25 / elapsed.where(elapsed.gt(0))
     # Some year-one measurements predate inclusion in the substudy.
     # One person, one contribution. Use the early visit in place of an
     # out-of-domain visit and retain the visit dates for grip strength.
@@ -217,9 +205,6 @@ def health_abc():
         "kg",
         "body_index",
         "v7074",
-        "v6915",
-        f"v{WEIGHT_CHANGE}",
-        f"v{BMI_CHANGE}",
     ]
     d.loc[early, later_only] = np.nan
     d.loc[early, "v53"] = d.first_grip
@@ -475,14 +460,7 @@ def boston(*, landmarks=False):
         & ~v.value.str.contains("[<>-]", na=False)
     ].sort_values(["charttime", "labevent_id"])
     if landmarks:
-        chart = pd.read_csv(RAW / "omr.csv.gz", parse_dates=["chartdate"])
-        return pd.concat(
-            [
-                first_assays(ev, pat, day, observed),
-                clinic_changes(BOSTON, chart, pat, day, observed),
-            ],
-            ignore_index=True,
-        )
+        return first_assays(ev, pat, day, observed)
     specimens = {}
     for metric, (item, unit) in ADMISSION.items():
         if items.loc[item, "fluid"] != ("Urine" if metric in (1091, 1561) else "Blood"):

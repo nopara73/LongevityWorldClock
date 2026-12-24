@@ -60,11 +60,6 @@
     "title": "Diagnostic value of the mean corpuscular volume in the detection of vitamin B12 deficiency.",
     "year": 2000
   },
-  "https://pubmed.ncbi.nlm.nih.gov/10937543/": {
-    "title": "Tracking cognitive decline in Alzheimer's disease using the mini-mental state examination: a meta-analysis",
-    "journal": "Int Psychogeriatr",
-    "year": 2000
-  },
   "https://pubmed.ncbi.nlm.nih.gov/11153730/": {
     "journal": "J Am Coll Cardiol",
     "pmid": "11153730",
@@ -1033,12 +1028,6 @@
     "journal": "Metab Syndr Relat Disord",
     "year": 2024
   },
-  "https://pubmed.ncbi.nlm.nih.gov/39183633/": {
-    "journal": "J Cachexia Sarcopenia Muscle",
-    "pmid": "39183633",
-    "title": "Factors associated with handgrip strength across the life course: A systematic review.",
-    "year": 2024
-  },
   "https://pubmed.ncbi.nlm.nih.gov/39278774/": {
     "journal": "J Clin Lipidol",
     "pmid": "39278774",
@@ -1181,11 +1170,6 @@
     "title": "Association between continuous glucose monitoring metrics and cardiovascular autonomic neuropathy in diabetic patients: a systematic review.",
     "year": 2025
   },
-  "https://pubmed.ncbi.nlm.nih.gov/40711436/": {
-    "journal": "Gastrointest Endosc",
-    "title": "Association for Bariatric Endoscopy systematic review and meta-analysis assessing the American Society for Gastrointestinal Endoscopy preservation and incorporation of valuable endoscopic innovations thresholds for transoral outlet reduction.",
-    "year": 2025
-  },
   "https://pubmed.ncbi.nlm.nih.gov/40713563/": {
     "journal": "BMC Nephrol",
     "pmid": "40713563",
@@ -1314,11 +1298,6 @@
     "journal": "Exp Ther Med",
     "year": 2014
   },
-  "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0319843": {
-    "journal": "PLoS One",
-    "title": "Effects of nutritional interventions on nutritional and immunological status and adherence to antiretroviral treatment among adults living with HIV in low- and middle-income countries: Systematic review and meta-analysis",
-    "year": 2025
-  },
   "https://pmc.ncbi.nlm.nih.gov/articles/PMC13567585/": {
     "journal": "Nutrients",
     "title": "Adjunctive Ashwagandha (Withania somnifera) Supplementation and Resistance-Training Adaptations in Healthy Adults: A Systematic Review and Random-Effects Meta-Analysis of Muscular Strength, Chest Circumference, and Body Composition",
@@ -1334,24 +1313,9 @@
     "title": "Relationship Between Secondhand Smoke Exposure and Depressive Symptoms: A Systematic Review and Dose⁻Response Meta-Analysis",
     "year": 2019
   },
-  "https://pubmed.ncbi.nlm.nih.gov/24993750/": {
-    "journal": "Nutrition",
-    "title": "Serum 25(OH)D response to vitamin D3 supplementation: a meta-regression analysis",
-    "year": 2014
-  },
   "https://pubmed.ncbi.nlm.nih.gov/30820653/": {
     "journal": "Eur J Nutr",
     "title": "Fluid balance and hydration status in combat sport Olympic athletes: a systematic review with meta-analysis of controlled and uncontrolled studies",
     "year": 2019
-  },
-  "https://pubmed.ncbi.nlm.nih.gov/32576318/": {
-    "journal": "Br J Nutr",
-    "title": "Effects of gradual weight loss v. rapid weight loss on body composition and RMR: a systematic review and meta-analysis",
-    "year": 2020
-  },
-  "https://www.mdpi.com/2075-1729/16/12/2120": {
-    "journal": "Life",
-    "title": "Effects of Passive Blood Flow Restriction on Muscle Size and Strength During Short-Term Lower-Limb Disuse: An Updated Systematic Review and Meta-Analysis",
-    "year": 2026
   }
 }

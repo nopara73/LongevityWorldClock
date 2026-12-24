@@ -6,9 +6,9 @@ from lwc.catalogue import CRITERIA
 GROUPS = {
     1: "What qualifies as a biomarker?",
     3: "What makes a worthwhile target?",
-    7: "What makes a credible target?",
-    9: "What makes a longevity biomarker?",
-    12: "How do we build the clock?",
+    9: "What makes a credible target?",
+    11: "What makes a longevity biomarker?",
+    14: "How do we build the clock?",
 }
 
 # Title, chapter, short navigation label. Lists in the data use zero-based positions.
@@ -16,6 +16,8 @@ CHAPTERS = [
     ("Inventory all the ways a human being can be measured", "inventory", "Inventory"),
     ("Decide what qualifies as a biomarker", "filters", "Definitions"),
     ("Eliminate measurements that require chronological age", "age-dependency", "Age input"),
+    ("Eliminate measurements of personal history", "personal-history", "Personal history"),
+    ("Eliminate measurements of progression", "progression", "Progression"),
     ("Eliminate measurements of volition", "behavior", "Volition"),
     ("Eliminate practically immutable measurements", "modifiability", "Modifiability"),
     ("Eliminate inaccessible measurements", "access", "Access"),

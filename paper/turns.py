@@ -57,7 +57,7 @@ def waist_graphs(doc, profile, y):
 def curve_comparison(doc, s):
     waist, _, change = examples(s)
     y = doc.begin(
-        "Step 17   /   Risk curves",
+        "Step 19   /   Risk curves",
         "Choosing how much a curve can bend",
         "A good fit near the middle of a distribution can hide poor rankings at either end. "
         "We held the selected inputs fixed and tried five degrees of smoothing for each curve.",

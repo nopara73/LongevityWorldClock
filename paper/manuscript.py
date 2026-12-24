@@ -30,7 +30,7 @@ from .reference import (
     scorecard_women,
 )
 from .screening import (
-    age_and_behavior,
+    age_and_history,
     bottom,
     cohort,
     contents,
@@ -41,6 +41,7 @@ from .screening import (
     literature,
     peers,
     practical,
+    progression_and_behavior,
     single,
 )
 from .sources import country_results, source_map
@@ -114,7 +115,7 @@ def ranking(doc, s):
     ):
         raise ValueError("Check the relative fat mass example")
     y = doc.begin(
-        header(12),
+        header(14),
         "Counting the required measurements",
         "We sought the fewest readings that would retain 95% of the full panel’s gain in "
         "concordance over chance. We counted each input once, even when several terms in "
@@ -173,7 +174,7 @@ def ranking(doc, s):
 
 def grouping(doc, s):
     y = doc.begin(
-        header(14),
+        header(16),
         "The influence of related measurements",
         "A waist measurement and a waist-to-height ratio often carry similar information. "
         "A scoring method that rewards having many versions of a measurement can give "
@@ -249,7 +250,7 @@ def grouping(doc, s):
 
 def fitting(doc, s):
     y = doc.begin(
-        header(15),
+        header(17),
         "Fitting the mortality score",
         "We add one contribution for each term. The fitting target is the order of deaths "
         "within comparable pairs. The score has no unit. A higher total predicts an earlier death.",
@@ -287,7 +288,7 @@ def fitting(doc, s):
         y,
         "A rise from 90 to 100 mmHg can carry a different implication from a rise from 150 to "
         "160 mmHg. We joined cubic segments at points called knots, allowing contributions "
-        "to turn or flatten. Step 11 checked each measurement by itself. In the combined score "
+        "to turn or flatten. Step 13 checked each measurement by itself. In the combined score "
         "its contribution can look different because other tests carry some of the same information.",
     )
     y = doc.note(
@@ -300,7 +301,7 @@ def fitting(doc, s):
         y + 12,
         "We compared 35 combinations of penalties in five development folds. We first selected "
         "a common degree of smoothing for the panel search, then allowed individual curves to "
-        "bend more in Step 17.",
+        "bend more in Step 19.",
     )
     bottom(
         doc,
@@ -312,7 +313,7 @@ def fitting(doc, s):
 
 def missing(doc, s):
     y = doc.begin(
-        header(13, "Missing measurements"),
+        header(15, "Missing measurements"),
         "Estimating missing measurements",
         "No survey measured the full panel. To compare panels on the same people we first "
         "estimated correlations between tests, then used each person’s recorded readings to "
@@ -414,7 +415,7 @@ def missing(doc, s):
 
 def budget(doc, s):
     y = doc.begin(
-        header(16, "Choosing the panel size"),
+        header(18, "Choosing the panel size"),
         "Selecting the number of inputs",
         "We allowed a loss of up to 5% of the full panel’s gain over chance in exchange for "
         "fewer tests. For example, a full panel with C = 0.70 sets a target of "
@@ -484,7 +485,7 @@ def budget(doc, s):
 
 def direct(doc, s):
     y = doc.begin(
-        header(18),
+        header(20),
         "Which predictions can we check directly?",
         f"The internal test included {s['men']['audit']['measured']['n']:,} men who supplied all {s.n_inputs('men')} readings. "
         f"No woman had all {s.n_inputs('women')} readings. Only NHANES I supplied sedimentation rate, "
@@ -593,7 +594,7 @@ def direct(doc, s):
 
 def results(doc, s):
     y = doc.begin(
-        header(18, "Internal test"),
+        header(20, "Internal test"),
         "Validation with estimated inputs",
         "To compare the selected and full panels on identical pairs, we included everyone in "
         "the internal test and estimated missing terms. This comparison can use information "
@@ -778,7 +779,7 @@ def supplementary(doc, s):
             )
     y = doc.table(
         y - 4,
-        ["Sex", "Measurement", "Deaths", "Pairs", "Step 10 C", "Alternative (95% CI)"],
+        ["Sex", "Measurement", "Deaths", "Pairs", "Step 12 C", "Alternative (95% CI)"],
         rows,
         [57, 141, 54, 55, 74, 139],
         fs=8.72,
@@ -799,7 +800,7 @@ def supplementary(doc, s):
     y = doc.heading(y + 13, "Best hand versus the sum of both hands")
     y = doc.para(
         y,
-        "The two grip definitions had different coverage in Step 10. To compare them directly, "
+        "The two grip definitions had different coverage in Step 12. To compare them directly, "
         "we used trials marked maximal for both hands in NHANES 2011–14 and required that each "
         "person qualify for both calculations.",
     )
@@ -1268,7 +1269,8 @@ def pages():
         contents,
         discovery,
         definitions,
-        age_and_behavior,
+        age_and_history,
+        progression_and_behavior,
         practical,
         literature,
         cohort,

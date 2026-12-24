@@ -1,4 +1,4 @@
-"""Single-turn prediction of which peer dies first (Step 10 only).
+"""Single-turn prediction of which peer dies first (Step 12 only).
 
 The fitted *screening* curve is separate from the jointly fitted clock.
 Its slope is a nonnegative B-spline basis times signed derivative coefficients.

@@ -94,7 +94,7 @@ def mentions(proposals, archived=frozenset()):
         yield linked("formula", name, [k], unit)
     # Recommendation captions describe uses, often spanning multiple tests.
     # Store previously catalogued names in other_names. A new test or distinct
-    # protocol needs its own definition and decisions before Step 7 can cite it.
+    # protocol needs its own definition and decisions before Step 9 can cite it.
 
 
 def reconcile(inventory, proposals):

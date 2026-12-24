@@ -1,4 +1,4 @@
-"""Checks of the complete Step 10 screen on invented data.
+"""Checks of the complete Step 12 screen on invented data.
 
 The assignments and coefficients here never guide fitting or selection.
 """

@@ -27,8 +27,21 @@ def lookup(name):
 
 # Step n occupies position n - 1 in the sequence. The column order in a
 # JSON object cannot advance a candidate. Only this order drives the replay.
-GATES = ("age", "behavior", "change", "access", "recognition", "review")
+GATES = (
+    "age",
+    "personal_history",
+    "progression",
+    "behavior",
+    "change",
+    "access",
+    "recognition",
+    "review",
+)
 CRITERIA = ("inventory", "definition", *GATES, "data", "mortality", "consistency")
+
+
+# Positions in the public screening ledger. The human numbering starts at one.
+POSITION = {gate: index for index, gate in enumerate(CRITERIA)}
 
 
 # Freeze both the identity and the scope of each recommendation source. Formatting
@@ -160,7 +173,7 @@ def assessment():
     individuals = inventory.keys() - families.keys()
     for key, family in families.items():
         if (
-            family.get("stop_step") not in (None, *range(2, 9))
+            family.get("stop_step") not in (None, *range(2, POSITION["data"] + 1))
             or "stop_step" not in family
             or not all(
                 family.get(attr)
@@ -196,7 +209,7 @@ def assessment():
     evidence = {1: corrections}
     decisions = Decisions(primary)
     decisions.apply(stages, evidence)
-    used = {v["route"] for v in evidence[5].values()}
+    used = {v["route"] for v in evidence[POSITION["access"]].values()}
     for family in families.values():
         if route := family.get("batch", {}).get("access"):
             used.add(route)
@@ -230,9 +243,10 @@ def assessment():
             return primary, stages, details, evidence
         if aside != {"set_aside": list(SET_ASIDE)}:
             raise ValueError("Unknown sensitivity analysis")
-        removed = {k for k in stages[6] if decisions.matches[k]["doc"] in aside["set_aside"]}
-        stages[6] = stages[6] - removed
-        stages[7] = stages[7] - removed
+        start = POSITION["recognition"]
+        removed = {k for k in stages[start] if decisions.matches[k]["doc"] in aside["set_aside"]}
+        for passed in stages[start:]:
+            passed.difference_update(removed)
         details.update(
             sensitivity={**aside, "affected": sorted(removed)}, rounds=[len(s) for s in stages]
         )
@@ -247,7 +261,7 @@ def replay():
 def main():
     _, stages, counts = replay()
     write_json(RESULTS / "screen.json", dict(**counts, ids=sorted(stages[-1])))
-    print("Steps 1 to 8", *counts["rounds"])
+    print(f"Steps 1 to {len(stages)}", *counts["rounds"])
 
 
 if __name__ == "__main__":

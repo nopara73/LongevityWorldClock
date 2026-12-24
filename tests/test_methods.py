@@ -43,7 +43,7 @@ def test_identification_is_not_interchangeability():
     assert len(merged) == sum(len(g["former"]) for g in groups)
     assert merged[558] == merged[687] == merged[718] == 9
     assert merged[528] == merged[529] == merged[742] == 7
-    assert merged[1233] == 99 and ledger.metric(99)["exit"] == 4
+    assert merged[1233] == 99 and ledger.metric(99)["exit"] == 6
     assert merged[1224] == merged[1229] == merged[1230] == 93
     assert merged[116] == 6706 and merged[6692] == 6693
     assert merged[942] == merged[943] == 64

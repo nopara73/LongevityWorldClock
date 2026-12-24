@@ -37,7 +37,7 @@ We use **all** MFA directions to shape the coefficient penalty. The penalization
 
 ## Estimate a separate mortality curve per term
 
-[Step 10](criteria.md#allowing-for-direction-and-shape) asks whether a measurement ranks peers on its own. Here we fit all contributions together. We estimate how a measurement changes the score given the others. We allow its curve to change direction more than once and re-estimate all coefficients. The single-measurement curves supply no weights to this equation.
+[Step 12](criteria.md#allowing-for-direction-and-shape) asks whether a measurement ranks peers on its own. Here we fit all contributions together. We estimate how a measurement changes the score given the others. We allow its curve to change direction more than once and re-estimate all coefficients. The single-measurement curves supply no weights to this equation.
 
 Fit a natural cubic spline on standardized transformed values. Default knots are the weighted 5th, 25th, 50th, 75th and 95th percentiles. Expand tight extremes to the 1st and 99th percentiles if needed. Skip interior knots within 0.15 standardized units of the previous or upper knot. Use a midpoint when no interior knot remains. The interior knot closest to zero is the reference, fixed to zero. This only sets the origin.
 

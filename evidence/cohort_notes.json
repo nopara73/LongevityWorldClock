@@ -17,14 +17,13 @@
         "I-1971"
       ],
       "country": "United States",
-      "period": "1971–75, 1982–84",
+      "period": "1971–75",
       "access": "Public CDC files",
-      "details": "We matched examinations to the 1992 follow-up by survey ID, age, date and sex. The first examination provides sedimentation rate. For weight change we used the scale again in 1982–84, with age and remaining follow-up measured at that visit. Survey weights differ between examination samples.",
+      "details": "We matched examinations to the 1992 follow-up by survey ID, age, date and sex. The first examination provides sedimentation rate. Survey weights differ between examination samples.",
       "caveat": "The field laboratory measured sedimentation once. Its units are mm/h. Agreement with a particular modern assay is unknown. We censored at the last known month alive and checked death months against the registry.",
       "links": {
         "Study": "https://wwwn.cdc.gov/nchs/nhanes/nhefs/",
         "Vital status": "https://wwwn.cdc.gov/Nchs/data/nhefs/1992vital.pdf",
-        "Repeat weights": "https://wwwn.cdc.gov/Nchs/data/nhefs/1982intv.pdf",
         "Lab codes": "https://wwwn.cdc.gov/Nchs/data/nhanes1/4800.pdf#page=45",
         "Lab protocol": "https://wwwn.cdc.gov/Nchs/data/nhanes1/manuals/15a71_73.pdf#page=141",
         "ESR units": "https://pubmed.ncbi.nlm.nih.gov/8426384/",
@@ -217,8 +216,8 @@
       "access": "Public study supplement",
       "clinical": false,
       "role": "Development and internal test",
-      "details": "We used the rapid 20-metre walk and weight at the visit corresponding to enrolment. The usual-speed walk and the full performance battery stop at Step 4. Year two supplies two grip trials per hand. An earlier valid maximum can supply the single-test comparison when a later trial is missing.",
-      "caveat": "Both people must have entered the substudy before the first death in a pair. We verified times against the same vital status update. For changes in weight and BMI we used years two and three and counted survival from the year-three exam. We used the same recorded height for both weights.",
+      "details": "We used the rapid 20-metre walk and weight at the visit corresponding to enrolment. The usual-speed walk and the full performance battery stop at Step 6. Year two supplies two grip trials per hand. An earlier valid maximum can supply the single-test comparison when a later trial is missing.",
+      "caveat": "Both people must have entered the substudy before the first death in a pair. We verified times against the same vital status update.",
       "links": {
         "Study": "https://doi.org/10.1371/journal.pone.0186289",
         "Grip protocol": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3760384/",
@@ -332,12 +331,11 @@
       "access": "Public PhysioNet demonstration files",
       "clinical": true,
       "role": "Development and internal test",
-      "details": "We linked hospital tests and emergency observations to the first admission. Individual tests use the first eligible draw or, for a change, the second qualifying outpatient visit. Observation ends at death or one year after the last discharge.",
-      "caveat": "Joint fitting uses only the admission day. Dates shift together within a person. Six calendar months can span 181–184 days. We required a weight in pounds on both dates and recalculated BMI only from same-day ingredients. The chart does not establish an identical weighing protocol.",
+      "details": "We linked hospital tests and emergency observations to the first admission. Individual tests use the first eligible draw. Observation ends at death or one year after the last discharge.",
+      "caveat": "Joint fitting uses only the admission day. Dates shift together within a person.",
       "links": {
         "Study": "https://physionet.org/content/mimic-iv-demo/2.2/",
         "Emergency observations": "https://physionet.org/content/mimic-iv-ed-demo/2.2/",
-        "Outpatient measurements": "https://mimic.mit.edu/docs/iv/modules/hosp/omr.html",
         "Followup": "https://physionet.org/content/mimiciv/2.2/"
       }
     },

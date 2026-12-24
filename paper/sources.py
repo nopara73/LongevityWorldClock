@@ -28,11 +28,11 @@ TOPICS = {
 
 
 def recommendation_list(cat, link):
-    """Count the single supporting source recorded for each Step 7 pass."""
+    """Count the single supporting source recorded for each Step 9 pass."""
     counts = Counter(
         decision["doc"]
         for m in cat["metrics"].values()
-        if (decision := m["decisions"].get(6)) and decision["allow"]
+        if (decision := m["decisions"].get(8)) and decision["allow"]
     )
     groups = defaultdict(list)
     for doc in cat["docs"].values():
@@ -59,7 +59,7 @@ def recommendation_list(cat, link):
             if note := target.get("note"):
                 source += f" · {note}"
             n = counts[number]
-            matches = link(f"step-7/kept?source={number}", f"{n:,}") if n else "0"
+            matches = link(f"step-9/kept?source={number}", f"{n:,}") if n else "0"
             rows.append(f"| {number} | {source} | {matches} |")
         blocks.extend((f"### {title}", "\n".join(rows)))
     return "\n\n".join(blocks)
@@ -139,11 +139,6 @@ def sources(study, link):
             "A sample of patients can tell us which readings distinguish people who already have the same diagnosis. It need not represent people without that diagnosis. We kept the cohorts separate when forming pairs and repeated [the whole analysis without the clinical cohorts](sensitivity.md).",
             "Two inpatient studies, in Switzerland and China, recorded death and length of stay. For people who left hospital alive we stopped at discharge. We made no assumption that they survived beyond that date. Discharge can depend on a patient’s condition, so comparisons inside hospital can differ systematically from longer follow-up.",
             "We used the time from measurement to the last known observation or death, respecting delayed entry. For a hospital measurement taken after admission, the person had to survive to the reading. A test recorded on another day could inform its own analysis without becoming part of an admission panel.",
-            "## When a measurement needs two visits",
-            "Weight change becomes known at the second weighing. We matched people on their age then and counted only the remaining follow-up. Counting the interval between visits would give everyone credit for surviving long enough to be weighed again.",
-            f"We used measured weights in [NHEFS](https://wwwn.cdc.gov/Nchs/data/nhefs/1982intv.pdf), Health ABC and the [MIMIC-IV demonstration data](https://physionet.org/content/mimic-iv-demo/2.2/). We calculated {link('test/7522', 'change in kilograms')} as the second reading minus the first. Only NHEFS and MIMIC provided dates precise enough to calculate the {link('test/7523', 'average weekly rate')}. The intervals between visits varied. An average over a decade can conceal several cycles of weight loss and gain.",
-            f"For {link('test/7524', 'change in body mass index')}, NHEFS and Health ABC used one measured height for both weights. In Boston each visit needed a same-day height. We excluded an implausible height and did not guess which units were intended when the two weights suggested a switch between pounds and kilograms.",
-            f"Only Boston supplied weights {link('test/7227', 'six months apart')}. We used 181–184 days because the hospital shifts dates together for each patient. When more than one qualifying pair existed, we used the first completed pair. A later reading never filled a gap at an earlier visit.",
             "## Linkage and measurement conditions",
             "### What counts as the same age?",
             "We matched age in completed years at the baseline visit. In NHANES III and the "
@@ -186,7 +181,7 @@ def sources(study, link):
             f"The [INCART recordings]({INCART}) have reference beat labels. We compared our detector to the labels in {ecg['windows']:,} five-minute segments. It found {ecg['sensitivity']:.1%} of the reference beats. Of the beats it marked, {ecg['ppv']:.1%} matched a reference label. Only {ecg['reported']:,} segments passed our quality criteria. This checks beat timing in a different recording environment. It does not verify the mortality results in MUSIC.",
             "### Mayo liver cohort",
             f"The [Mayo Clinic series]({MAYO}) followed {mayo['n']:,} people with primary biliary cholangitis and recorded {mayo['deaths']:,} deaths. We treated liver transplant as the end of observation. We couldn’t rule out overlap with the Olmsted County sample, so these records played no part in selecting or fitting the clock.",
-            "We checked how the individual curves that passed Step 10 ranked patients of the same age and sex here. We applied the curves unchanged. The table includes every such curve we could check using albumin, bilirubin, total cholesterol and triglycerides.",
+            "We checked how the individual curves that passed Step 12 ranked patients of the same age and sex here. We applied the curves unchanged. The table includes every such curve we could check using albumin, bilirubin, total cholesterol and triglycerides.",
             "\n".join(checks),
             "Only a few pairs of men could be compared. In women, both intervals were above chance. These intervals treat the curves as fixed, with no correction across these checks. The results concern people with this particular illness and do not validate the complete clock.",
             "[Return to data availability](surveys.md) · [Check the individual comparisons](eligibility.md) · [Sensitivity to study selection](sensitivity.md)",

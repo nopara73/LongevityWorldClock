@@ -21,12 +21,12 @@ def criteria(study):
         **{f"corrected_{k}": v for k, v in screen["corrections"].items()},
         **study.mortality["summary"],
         **{f"n{i}": n for i, n in enumerate(totals)},
-        **{f"drop{i}": totals[i - 1] - totals[i] for i in range(2, 8)},
+        **{f"drop{i}": totals[i - 1] - totals[i] for i in range(2, len(totals))},
         **{f"tests_{s}": sum(t["sex"] == i for t in tests) for i, s in enumerate(SIDES, 1)},
         "sources": len(lines("sources")),
         "sim_people": study.turn_checks["n"],
         "sim_units": study.turn_checks["units"],
-        "n8": study.sex_counts["r8"]["either"],
+        "n10": study.sex_counts["r10"]["either"],
         "unsupported": sum(t["p"] is None for t in tests),
     }
     template = Path(__file__).with_name("criteria.md.in").read_text(encoding="utf8")
@@ -252,10 +252,10 @@ def search(study, info):
 
     content = [
         "# Where we looked for linked measurements",
-        f"Finding a distribution by age is much easier than finding the same people again years later. We found at least one linked reading for {study.survivors[8]} of {len(raw)} candidates. For {len(external)} of these we had to go outside the US National Health and Nutrition Examination Surveys. [See the populations and their roles](cohorts.md).",
+        f"Finding a distribution by age is much easier than finding the same people again years later. We found at least one linked reading for {study.survivors[10]} of {len(raw)} candidates. For {len(external)} of these we had to go outside the US National Health and Nutrition Examination Surveys. [See the populations and their roles](cohorts.md).",
         "## What qualifies as a linked reading?",
         "An older cohort can tell us who died first among peers even if it includes no younger adults. The result must match the protocol and have individual follow-up.",
-        f"- Health ABC recorded a {test(6860, 'rapid walk')} separately from a usual walk. We matched the rapid test to the correct examination and checked the times and speeds. A freely chosen usual pace had already failed Step 4.",
+        f"- Health ABC recorded a {test(6860, 'rapid walk')} separately from a usual walk. We matched the rapid test to the correct examination and checked the times and speeds. A freely chosen usual pace had already failed Step 6.",
         f"- Costa Rica’s CRELES studies recorded {test(911, 'five chair rises')} with death follow-up. A usual-pace series cannot supply the fastest possible completion time.",
         f"- In MUSIC we derived {test(6462, 'short-term heart rate variability')} from recorded beats. We checked the extraction against annotated beats. The heart failure cohort and its recording conditions matter to the interpretation.",
         f"- The Parkinson’s study in Japan recorded {test(884, 'cognition')} alongside blood tests. We downloaded its [supplement](https://datadryad.org/dataset/doi%3A10.5061/dryad.63vc5) after signing in and verified the paired sheets. [Study](https://doi.org/10.1371/journal.pone.0134118)",
@@ -293,7 +293,7 @@ def search(study, info):
             "We followed study reports, data dictionaries and secondary analyses back to repositories. We checked archived files and searched again for primary records, supplements and signal recordings. Exact methods, subject identifiers, dates and vital status mattered more than the words in a catalogue. We did not submit applications on behalf of research institutions.",
             f"An [earlier saved search](../provenance/search-window.json) records {len(archive['queries']):,} queries and {len(archive['files']):,} file names. Its counts below are returned records before removing overlap. The later hand searches are documented by lead in the tables above. We cannot reconstruct an exhaustive count of papers or records inspected across all searches.",
             " | ".join(f"{name} · {n:,}" for name, n in archive["counts"].items()),
-            "[Study population](cohorts.md) · [Back to Step 9](surveys.md)",
+            "[Study population](cohorts.md) · [Back to Step 11](surveys.md)",
         ]
     )
     return "\n\n".join(content) + "\n"

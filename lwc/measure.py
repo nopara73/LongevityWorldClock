@@ -12,7 +12,6 @@ from scipy.special import expit
 
 from .assays import angle, bone_phosphatase, harmonize_folate, martin_ldl, urine_clearance
 from .catalogue import replay
-from .changes import survey_changes, survey_interviews
 from .clinical import BOSTON, boston
 from .cohorts import NOMURA, PRE, RC, independent_exams
 from .files import RESULTS, clinical_exclusions, write_json
@@ -917,10 +916,11 @@ def prepare(refresh=True):
     first, second = historical()
     frames.extend(measure(d, evidence_fields) for d in (first, second))
     omit = clinical_exclusions()
-    separate = [survey_changes(first, survey_interviews())]
-    if BOSTON not in omit:
-        separate.append(boston(landmarks=True))
-    origins = pd.concat(separate, ignore_index=True)
+    if BOSTON in omit:
+        origins = pd.DataFrame(columns=["uid", "metric", "age", "months", "valuenum"])
+    else:
+        origins = boston(landmarks=True)
+        origins = origins.loc[origins.metric.isin(stages[-1])].copy()
     if origins.duplicated(["uid", "metric"]).any():
         raise ValueError("A person has multiple individual readings for a test")
     origins.to_parquet(CACHE / "landmarks.parquet", index=False)

@@ -12,7 +12,7 @@ import unicodedata
 from collections import defaultdict
 
 from .backfill import spelling
-from .catalogue import GATES, Decisions, assessment, indexed
+from .catalogue import GATES, POSITION, Decisions, assessment, indexed
 from .files import RESULTS, ROOT, lines, read_json, sha256
 from .inputs import REPLACED
 
@@ -62,14 +62,14 @@ def sex_record(k, available, test, rule, panel):
     if not available["available"]:
         if test:
             raise ValueError(f"Mortality result without linked data for {k}")
-        return {"exit": 8, "reason": "No matched data"}
+        return {"exit": POSITION["data"], "reason": "No matched data"}
     if not test or not rule:
         raise ValueError(f"Missing mortality assessment for {k}")
     result = {"mortality": test, "evidence": rule}
     if not test["predicts"]:
-        return dict(**result, exit=9, reason=test["reason"])
+        return dict(**result, exit=POSITION["mortality"], reason=test["reason"])
     if not test["pass"]:
-        return dict(**result, exit=10, reason=test["medical_reason"])
+        return dict(**result, exit=POSITION["consistency"], reason=test["medical_reason"])
     if test.get("separate"):
         return dict(
             **result,
@@ -188,7 +188,7 @@ class Ledger:
                 for i, gate in enumerate(GATES[: last - 2], 3)
             },
         }
-        if last == 6:
+        if last == POSITION["access"] + 1:
             result["access"] = self.routing[entry["current"]["access"]]
         return result
 
@@ -206,15 +206,15 @@ class Ledger:
         out = {"metric": k, "name": info["name"], "unit": info["unit"]}
         if k in self.methods:
             out["methods"] = self.methods[k]
-        for r in range(1, 8):
+        for r in range(1, len(self.stages)):
             source = self.evidence[r].get(k)
             if source:
                 out.setdefault("decisions", {})[r + 1] = source
-            if r == 6 and source and source["allow"]:
+            if r == POSITION["recognition"] and source and source["allow"]:
                 out["recognition"] = {**source, "document": self.docs[source["doc"]]}
-            if r == 5 and source:
+            if r == POSITION["access"] and source:
                 out["access"] = self.routing[source["route"]]
-            if r == 7 and source:
+            if r == POSITION["review"] and source:
                 out["review"] = source
             if k not in self.stages[r]:
                 return dict(

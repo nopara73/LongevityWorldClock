@@ -14,7 +14,7 @@ def caption(name):
 def report(study, c, link):
     by_route = defaultdict(list)
     for k, row in c["metrics"].items():
-        if (vote := row["decisions"].get(5)) is not None:
+        if (vote := row["decisions"].get(7)) is not None:
             by_route[vote["route"]].append(k)
     family_routes = defaultdict(list)
     for k, row in c["raw"].items():
@@ -36,7 +36,7 @@ def report(study, c, link):
         "# How could someone obtain the exact reading?",
         "The same equipment can give several readings. A field test can estimate fitness without measuring gas exchange. These judgments concern the complete procedure and the number a person actually receives.",
         "We compared access in most countries to routine bloodwork. A borderline pass requires a credible way to do the whole test. We removed readings where we couldn’t establish broad access. A local provider may still offer them. Protocol references describe how a measurement is made. They do not establish how common that service is worldwide.",
-        f"{link('r5', 'All decisions')} · [Back to Step 6](access.md)",
+        f"{link('r7', 'All decisions')} · [Back to Step 8](access.md)",
     ]
     for title in ("Close call · retained", "Broad access unverified", "Retained", "Excluded"):
         entries = sorted(

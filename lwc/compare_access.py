@@ -94,6 +94,10 @@ GUIDELINES97 = "v2026-12-24.1"
 GUIDELINES97_LOCK = "02f559e686066fe3c3225c822dd73b2f3ec19d1562e2736ad6313762668e62b7"
 
 
+BEFORE_STATE = "v2026-12-24.2"
+BEFORE_STATE_LOCK = "79956787ca822b7a5c73077fa2e38049cfb948d078dec736d2faba65fb30b07f"
+
+
 def identify(root, prior_lock):
     known = {
         LOCK: PRIOR,
@@ -102,6 +106,7 @@ def identify(root, prior_lock):
         BEFORE_LOCK: BEFORE,
         ACCESS_LOCK: ACCESS_ONLY,
         GUIDELINES97_LOCK: GUIDELINES97,
+        BEFORE_STATE_LOCK: BEFORE_STATE,
     }
     if prior_lock in known:
         return known[prior_lock]
