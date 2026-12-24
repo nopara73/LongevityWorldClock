@@ -15,6 +15,12 @@ For a measured sedimentation rate of zero, the logarithm is undefined. We use th
 
 The JSON result includes `extrapolated`. Each entry identifies the term, its actual value and the two training endpoints. An empty array means every term was inside its individual training range. It cannot establish that anyone had that combination of values. The scalar Python functions `score` and `biological_age` issue a warning when the array would be nonempty.
 
+## Rerun a changed step
+
+Start from a verified release and preserve its files. For an early filter change, run `python -m lwc.catalogue` in a working copy. It checks the full decision sequence without opening participant records. Compare the actual survivor IDs at each step, including the final list in [screen.json](../results/screen.json).
+
+Before reusing any analysis, verify that it receives the same measurements, protocols, source records, assignments to study groups and folds, settings and numerical methods. Check the sensitivity analyses separately. If anything differs or cannot be verified, rerun the affected analysis and follow its outputs forward. Only then update the [study and reference locks](../lwc/lock.py) and dependent checksums. Record the comparison and rebuild the publication even when the fitted equations stay the same.
+
 ## Rebuild from the public sources
 
 Allow free space for two full copies of the raw files plus temporary tables, a 64-bit Python environment and access to the [source files](../evidence/files.json). The original environment used Python 3.12.13 on Windows x64. Use `--workers 1` on a smaller machine. Install the pinned dependencies in a fresh virtual environment.

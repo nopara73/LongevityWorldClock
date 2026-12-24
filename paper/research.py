@@ -37,7 +37,7 @@ ROUNDS = [
     ),
     (
         TITLES["progression"],
-        "A week of weighings can tell you what someone typically weighs or how much they gained. We kept the average and excluded the change. A timed response to a specified exercise test can still measure current fitness.",
+        "A week of weighings can tell you what someone typically weighs or how much they gained. We kept the average and excluded the change from their own baseline. DunedinPACE estimates a rate from one blood sample, so it passed this step.",
     ),
     (
         TITLES["behavior"],

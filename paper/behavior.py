@@ -312,7 +312,7 @@ def recent_history(study, version, names, catalogue, link):
         "\n".join(inventory),
         "For a merged entry, the outcome belongs to the biomarker. The heart rate variability test used a resting ECG. We had no mortality test of the seven-night average.",
         "### Where did those exclusions occur before?",
-        "The rows identify the first failed criterion in the previous edition. For sex-specific decisions we follow the last qualifying sex.",
+        f"The rows identify the first failed criterion in {tag}. For sex-specific decisions we follow the last qualifying sex.",
         "\n".join(stops),
         f"<details>\n<summary>Trace all {len(previous_exits)} measurements</summary>\n\n"
         + "\n".join(details)
@@ -351,7 +351,8 @@ def history(study, c, link, info):
     # Offline previews may still carry the checked-out release metadata.
     now = (
         "Unreleased preview"
-        if info["version"] in (v, obj["guidelines97"]["edition"], obj["previous"]["edition"])
+        if info["version"]
+        in (v, obj["guidelines97"]["edition"], obj["previous"]["edition"], "v2026-12-24.3")
         else info["version"]
     )
     screen = study.screen
@@ -367,6 +368,8 @@ def history(study, c, link, info):
 
     out = [
         "# How the study changed",
+        "[Why two single-sample clocks moved from progression to accessibility after "
+        "v2026-12-24.3](../provenance/README.md#checking-the-progression-filter)",
         *recent_history(study, now, names, c, link),
         "## The change from age trends to mortality",
         f"[{v}]({BASE}/tree/{v}) required an age trend, then judged its direction, then tested mortality. In {now} a flat age profile can still predict an earlier death among peers.",

@@ -111,9 +111,6 @@ EXAMPLES = {
             "The result measures the loss in forced expiratory volume between tests.",
         ),
         Example(6914, "Telomere attrition", "The rate of shortening depends on two examinations."),
-        Example(
-            6582, "DunedinPACE", "The output estimates a pace of aging, even from one blood sample."
-        ),
     ],
     "behavior": [
         Example(
@@ -240,6 +237,11 @@ EXAMPLES = {
         ),
     ],
     "access": [
+        Example(
+            6582,
+            "DunedinPACE",
+            "A routine blood draw supplies the sample. Reading the DNA methylation pattern requires a specialized assay.",
+        ),
         Example(
             1512,
             "Blood lead",

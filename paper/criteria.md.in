@@ -16,7 +16,7 @@ The first 8,900 records were extracted from a workbook snapshot last modified on
 
 The archive preserves candidate generation as data. The original search was iterative, with human and AI suggestions, public survey dictionaries, recommendations, commercial tests and follow-up additions. It had no registered search string. Replaying those judgments cannot prove completeness. Sources have their own terms of use. The MIT license applies to the project code.
 
-To extend the inventory, add stable IDs and source references, resolve the new entries at every applicable step and run `python -m lwc.backfill --write` before a fresh reproduction. Check the [inventory notes](../provenance/README.md) for later names and full candidate additions. Keep the old release intact.
+To extend the inventory, add stable IDs and source references, resolve the new entries at every applicable step and run `python -m lwc.backfill --write` before [rerunning the affected steps](reproduce.md). Check the [inventory notes](../provenance/README.md) for later names and full candidate additions. Keep the old release intact.
 
 The [decision ledger](../evidence/decisions.jsonl) records one choice for every measurement that reached each of Steps 3–10, ending with its first failure. The [reasons](../evidence/rationales.jsonl), access routes and supporting records resolve those choices. An absent decision stops reproduction. Only survivors advance. [Versioned decision archive](screen-history.md).
 
@@ -43,7 +43,7 @@ We count one target when the method changes without materially changing the quan
 
 - [Step 3](age-dependency.md) excludes measurements that must take chronological age as an input. The research can still use age to form peer groups and calibrate a reference.
 - [Step 4](personal-history.md) excludes histories of past events and exposures, including any composite that needs them. Present findings can reflect the past.
-- [Step 5](progression.md) excludes change across assessments and estimates of its pace. Repeated measurements can establish a current level or variability. A response measured within a defined challenge can describe function.
+- [Step 5](progression.md) excludes change measured against a person’s own earlier condition. A rate estimated from present measurements can qualify. Repeated measurements can establish a typical level, variability or a response to a defined challenge.
 - [Step 6](behavior.md) excludes readings people can improve by choice alone, including voluntary pace, technique, intake or dose. We assume honest testing. A best effort can measure capacity even when the person chooses how to pace it. We kept involuntary exposures. A reading of the environment alone does not measure a person. [Protocol decisions](behavior-review.md)
 - [Step 7](modifiability.md) asks if an ordinary adult can deliberately change the underlying trait more readily than lipoprotein(a). Slowing its decline, waiting and compensating with an aid are insufficient. For a composite we judge the result, even when an ingredient is fixed.
 - [Step 8](access.md) compares the full route to obtaining the number in most countries with routine bloodwork. A plausible route near the boundary can pass. If we could establish only technical feasibility, we excluded it. [Routes and uncertainties](routes.md)

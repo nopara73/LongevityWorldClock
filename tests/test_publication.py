@@ -1065,10 +1065,10 @@ def test_paper_examples_follow_actual_first_exclusions(artifacts, study):
     # Steps 4–10 use these tests as illustrations in the printed tables and text.
     for step, readings in {
         4: {7044, 6707, 6835},
-        5: {7522, 7523, 7524, 7561, 6582},
+        5: {7522, 7523, 7524, 7561},
         6: {67, 64, 11, 7008, 799, 41},
         7: {99, 6623, 1770},
-        8: {7182, 7279, 6476, 117, 1771},
+        8: {7182, 7279, 6476, 117, 1771, 6581, 6582},
         10: {6693},
     }.items():
         assert all(study.first_exclusion[k] == step for k in readings)

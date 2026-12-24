@@ -17,6 +17,12 @@ The [review bibliography](review-titles.json) maps Step 10 citations to their ti
 
 The command reports the first failed [public step](../README.md#steps-to-reproduce) in `exit`. After the review check each sex has its own record. The internal list indices begin at zero, so the command adds one to a numerical index for display. `joint` indicates a term kept for the single-marker results and excluded from the joint fit for the listed reason. `selection` means full panel only. A null exit with a term number identifies an input to the published equation. [Full disposition and mortality table](../docs/eligibility.md)
 
+## Checking the progression filter
+
+The [v2026-12-24.3 ledger](https://github.com/nopara73/LongevityWorldClock/blob/v2026-12-24.3/evidence/decisions.jsonl) excluded DunedinPoAm (6581) and DunedinPACE (6582) for estimating a rate. Both use a present blood sample. We corrected the description of their inputs at Step 4 without changing that verdict. Those two IDs alone joined the retained lists at Steps 5–7. Both stopped at Step 8.
+
+We replayed the [catalogue](../lwc/catalogue.py) against the archived primary run, the run omitting clinical cohorts and the run setting aside documents 86–100. Each retained exactly its own prior IDs from Step 8 onward. The definitions and protocols entering linkage matched in full. The only changed entries in each analysis lock were the decisions, rationales and screening counts. The data sources, participant and fold rules, analysis code, settings, equations, estimates and year scales were unchanged. We reused each run’s results and updated the dependent checksums in the [comparison record](edition-comparison.json).
+
 ## Rechecking the candidate pool
 
 The [change table](../docs/screen-history.md) compares the [current analysis](edition-comparison.json) with v2026-12-24.2 and v2026-12-22.12. In the comparison file, `from_previous` and `changes` align the early steps by criterion. A null entry means that the comparison edition had no such filter. The [protocol archive](protocols.jsonl) and [active method mapping](../evidence/methods.jsonl) distinguish combining names from combining observations. The [original rechecks](rechecks.jsonl) link to [individual resolutions](../docs/rechecks.md). The [earlier review](screening-revision.json) compared v2026-12-22.12 with v2026-12-22.11. [Grouped records](../evidence/grouped.jsonl) preserve the bulk catalogue labels under their families. Only names in the active inventory count individually.

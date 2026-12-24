@@ -1,14 +1,14 @@
 {
   "current": {
-    "lock": "39afd831d0bf6cf9b0a214b77290ae817fe7490ae8ed4ed8274f244d1a2210d5",
+    "lock": "9c87e3ced6de83119f68289dcb20194e901aff47dfe4e5b41ff9d3b55107ceef",
     "counts": [
       4266,
       2351,
       2273,
       2239,
-      2200,
-      1922,
-      1612,
+      2202,
+      1924,
+      1614,
       459,
       358,
       253
@@ -1895,7 +1895,7 @@
     "paired": {
       "prior": "v2026-12-22.12",
       "prior_lock": "1911be80391cf8d7198a4c2ff013e61a3482980cc40817da4bae55de6c6ef085",
-      "current_lock": "39afd831d0bf6cf9b0a214b77290ae817fe7490ae8ed4ed8274f244d1a2210d5",
+      "current_lock": "9c87e3ced6de83119f68289dcb20194e901aff47dfe4e5b41ff9d3b55107ceef",
       "men": {
         "audit": {
           "all": {
@@ -3028,7 +3028,7 @@
     "paired": {
       "prior": "Access revision with the earlier study design",
       "prior_lock": "53522c5f197d5cd318284c4b635d38ae0343f61421235770248e11c916ae8d0f",
-      "current_lock": "39afd831d0bf6cf9b0a214b77290ae817fe7490ae8ed4ed8274f244d1a2210d5",
+      "current_lock": "9c87e3ced6de83119f68289dcb20194e901aff47dfe4e5b41ff9d3b55107ceef",
       "men": {
         "audit": {
           "all": {
@@ -4321,7 +4321,7 @@
     "paired": {
       "prior": "v2026-12-24.1",
       "prior_lock": "02f559e686066fe3c3225c822dd73b2f3ec19d1562e2736ad6313762668e62b7",
-      "current_lock": "39afd831d0bf6cf9b0a214b77290ae817fe7490ae8ed4ed8274f244d1a2210d5",
+      "current_lock": "9c87e3ced6de83119f68289dcb20194e901aff47dfe4e5b41ff9d3b55107ceef",
       "men": {
         "audit": {
           "all": {
@@ -5623,7 +5623,7 @@
     "paired": {
       "prior": "v2026-12-24.2",
       "prior_lock": "79956787ca822b7a5c73077fa2e38049cfb948d078dec736d2faba65fb30b07f",
-      "current_lock": "39afd831d0bf6cf9b0a214b77290ae817fe7490ae8ed4ed8274f244d1a2210d5",
+      "current_lock": "9c87e3ced6de83119f68289dcb20194e901aff47dfe4e5b41ff9d3b55107ceef",
       "men": {
         "audit": {
           "all": {
@@ -5893,15 +5893,15 @@
     }
   },
   "community": {
-    "lock": "826075dede7ab8251ddce2952fece49c0d99b310a02d1b069f4f983a8ddd4eba",
+    "lock": "9824beb1684ec21da6286f17ec3423b90440d0bb6f89066b35e8295b58c99da3",
     "counts": [
       4266,
       2351,
       2273,
       2239,
-      2200,
-      1922,
-      1612,
+      2202,
+      1924,
+      1614,
       459,
       358,
       253
@@ -6889,8 +6889,8 @@
     "edition": "Exclude clinical cohorts",
     "paired": {
       "prior": "Exclude clinical cohorts",
-      "prior_lock": "826075dede7ab8251ddce2952fece49c0d99b310a02d1b069f4f983a8ddd4eba",
-      "current_lock": "39afd831d0bf6cf9b0a214b77290ae817fe7490ae8ed4ed8274f244d1a2210d5",
+      "prior_lock": "9824beb1684ec21da6286f17ec3423b90440d0bb6f89066b35e8295b58c99da3",
+      "current_lock": "9c87e3ced6de83119f68289dcb20194e901aff47dfe4e5b41ff9d3b55107ceef",
       "men": {
         "audit": {
           "all": {
@@ -7160,15 +7160,15 @@
     }
   },
   "documents": {
-    "lock": "6812c0a12b98367a90e79cfcda3ab1c14dd09f0410ce4de611fc8f052034dd53",
+    "lock": "27d9f03a050c1ecc08a6b8bee3cb0b470255caa81cbfbf1a9f5fdc845076a670",
     "counts": [
       4266,
       2351,
       2273,
       2239,
-      2200,
-      1922,
-      1612,
+      2202,
+      1924,
+      1614,
       459,
       316,
       223
@@ -8130,8 +8130,8 @@
     "edition": "Set aside recommendations from documents 86–100",
     "paired": {
       "prior": "Set aside recommendations from documents 86–100",
-      "prior_lock": "6812c0a12b98367a90e79cfcda3ab1c14dd09f0410ce4de611fc8f052034dd53",
-      "current_lock": "39afd831d0bf6cf9b0a214b77290ae817fe7490ae8ed4ed8274f244d1a2210d5",
+      "prior_lock": "27d9f03a050c1ecc08a6b8bee3cb0b470255caa81cbfbf1a9f5fdc845076a670",
+      "current_lock": "9c87e3ced6de83119f68289dcb20194e901aff47dfe4e5b41ff9d3b55107ceef",
       "men": {
         "audit": {
           "all": {
@@ -10449,8 +10449,6 @@
         6550,
         6551,
         6552,
-        6581,
-        6582,
         6604,
         6637,
         6643,
@@ -10929,8 +10927,6 @@
         6550,
         6551,
         6552,
-        6581,
-        6582,
         6604,
         6637,
         6643,
@@ -11799,8 +11795,6 @@
         78,
         162,
         6509,
-        6581,
-        6582,
         6827,
         6828,
         6829,
@@ -11864,8 +11858,6 @@
       "added": [],
       "removed": [
         78,
-        6581,
-        6582,
         6835,
         6880,
         6881,
@@ -11994,8 +11986,6 @@
     "78": "recognition",
     "162": "change",
     "6509": "change",
-    "6581": "access",
-    "6582": "access",
     "6707": "behavior",
     "6827": "change",
     "6828": "change",

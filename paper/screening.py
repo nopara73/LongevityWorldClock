@@ -390,14 +390,16 @@ def progression_and_behavior(doc, s):
     )
     y = doc.para(
         y + 19,
-        "We kept the mean. We excluded changes between assessments, including weight "
-        "gain or loss, and measures that estimate a pace of aging from one blood sample.",
+        "We kept the mean and excluded the change from the first night. Heart rate recovery "
+        "also uses subtraction. It passed because the fall in the first minute after exercise "
+        "measures the response to a defined challenge.",
     )
     y = doc.para(
         y + 7,
-        "Heart rate recovery also uses subtraction. The fall during the first minute "
-        "after exercise tests the body’s response to a defined challenge. It can measure "
-        "present function, so it passed.",
+        "A rate can describe a present condition. Researchers needed years of follow-up to "
+        "develop DunedinPoAm and DunedinPACE. Each clock estimates the pace of aging from "
+        "one blood sample. Both passed here. Their specialized DNA methylation assays "
+        "ruled them out at Step 8.",
     )
     y = split_next(doc, s, 6, y, "Volition")
     y = doc.para(

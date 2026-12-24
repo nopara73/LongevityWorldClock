@@ -23,7 +23,8 @@ def test_current_condition_and_direction_are_separate_questions():
     assert {6827, 6830, 6835, 6953, 7044, 7555, 7559, 7560, 6707, 6509, 162} <= past
     # A present examination or usual pattern can reflect a history.
     assert {6510, 1512, 7043, 6833, 75, 19, 53, 6462} <= now
-    assert {78, 6581, 6582, 6914, 6915, 6916, 7227, 7522, 7523, 7524, 7561, 7562, 7563} <= change
+    assert {78, 6914, 6915, 6916, 7227, 7522, 7523, 7524, 7561, 7562, 7563} <= change
+    assert {6581, 6582} <= now
     assert {17, 18, 6467, 7244, 7247, 7251} <= now
     assert {7, 8, 6932, 7538} <= now
     assert past.isdisjoint(records[trend]) and change <= records[trend].keys()
@@ -50,8 +51,17 @@ def test_same_duration_can_give_two_different_quantities():
         result = public_record(ledger.metric(target))
         assert result["decisions"][5]["allow"] == (decision == "alias" and target != 7522)
     assert public_record(ledger.metric(6953))["exit"] == 4
-    assert public_record(ledger.metric(6582))["exit"] == 5
     assert public_record(ledger.metric(64))["exit"] == 6
+
+
+def test_training_on_longitudinal_data_does_not_require_a_personal_baseline():
+    ledger = Ledger()
+    for metric, article in ((6581, "54870"), (6582, "73420")):
+        record = public_record(ledger.metric(metric))
+        assert record["exit"] == 8
+        assert all(record["decisions"][n]["allow"] for n in range(4, 8))
+        assert not record["decisions"][8]["allow"]
+        assert record["decisions"][5]["source"].endswith(article)
 
 
 @pytest.mark.parametrize(

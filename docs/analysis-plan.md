@@ -20,7 +20,7 @@ Start with the [inventory](inventory.md) and keep the first exclusion and its re
 2. Define the objective quantities. Combine methods that measure the same thing, documenting which protocols can be used. Keep distinct capacities and contexts apart.
 3. Remove quantities requiring chronological age.
 4. Exclude [personal history](personal-history.md), including composites that need it. Past events may affect a measurement without entering its definition.
-5. Exclude [progression](progression.md). Judge what the result describes. A trend or estimated pace fails. Repeated readings can estimate a present level or its variability. A response within a defined challenge can measure current function.
+5. Exclude [progression](progression.md) measured against the same person’s earlier condition. A rate estimated from present measurements can qualify even if the model learned from changes in a study population. Repeated readings can establish a typical level, variability or the response to a defined challenge.
 6. Exclude results a person can improve by choice alone under honest testing. Keep involuntary exposure and best effort, including tests that allow pacing toward a fixed objective.
 7. Compare deliberate changes in adults with the difficulty of changing lipoprotein(a). Compensation alone does not qualify.
 8. Judge whether an ordinary person in most countries can get the exact reading as readily as routine bloodwork.

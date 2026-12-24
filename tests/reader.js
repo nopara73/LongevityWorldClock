@@ -22,6 +22,11 @@ assert.match(showMetric(7044),/Step 4 · Personal history/);
 assert.doesNotMatch(showMetric(7044),/Step 5 · Progression/);
 assert.match(showMetric(7524),/Step 5 · Progression/);
 assert.doesNotMatch(showMetric(7524),/Step 6 · Volition/);
+for (const id of [6581,6582]) {
+    assert.match(showMetric(id),/Step 5 · Progression/);
+    assert.match(showMetric(id),/Step 8 · Access/);
+    assert.doesNotMatch(showMetric(id),/Step 9 ·/);
+}
 assert.match(showMetric(6462),/Step 12 · Mortality/);
 assert.match(showEntry(10179), /href="#entry\/13"/);
 assert.match(showEntry(10179), /does not make overnight readings interchangeable/);

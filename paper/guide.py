@@ -183,7 +183,7 @@ def guide(info, study):
         f"""
     We both weigh 75 kg today. A year ago you weighed 80 kg and I weighed 70 kg. You’ve lost 5 kg. I’ve gained 5 kg.
 
-    We excluded measurements of how much or how fast a person is changing. We can still use repeated readings to estimate a person’s current condition.
+    To measure weight change we need to know where each of us started. We excluded measurements that track a change from a person’s own earlier baseline.
 
     | Same readings | Keep at this step | Exclude |
     |---|---|---|
@@ -191,11 +191,13 @@ def guide(info, study):
     | A week of morning weighings | {raw_link(10127, "Average weight")} | {raw_link(10183, "Weight gained or lost over the week")} |
     | Grip tests a year apart | {test(53, "Current grip strength")} | {test(6915, "Annual loss of strength")} |
 
-    A single blood sample can still give a measure of progression. We excluded {test(6582, "DunedinPACE")} because it estimates how fast someone is aging.
+    The seven-night average illustrates the rule. Our {test(6462, "mortality data for heart rate variability")} came from five minutes of a resting ECG. Those data can’t tell us how well the overnight average predicts mortality.
 
     We kept {test(17, "heart rate recovery")} even though it takes two readings. The fall in heart rate during the first minute after exercise tells us how the body responds to a specific challenge today.
 
-    The seven-night average illustrates the rule. Our {test(6462, "mortality data for heart rate variability")} came from five minutes of a resting ECG. Those data can’t tell us how well the overnight average predicts mortality.
+    A speedometer tells you how fast you’re going now. In the same way, a rate can describe your present condition.
+
+    Researchers used [12 years of follow-up](https://elifesciences.org/articles/54870) to develop {test(6581, "DunedinPoAm")} and [20 years](https://elifesciences.org/articles/73420) to develop {test(6582, "DunedinPACE")}. To estimate your pace of aging, either clock needs just one blood sample. Both passed this step. The specialized DNA methylation test put them out of reach at [Step 8](access.md).
     """,
     )
 

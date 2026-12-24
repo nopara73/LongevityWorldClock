@@ -85,7 +85,7 @@ def front(doc, s):
     y = doc.para(
         y + 5,
         "We tested how well measurements from one examination ranked subsequent survival "
-        "among peers. Estimating an individual’s rate of change would require repeated examinations.",
+        "among peers. We did not track how each person’s measurements changed over time.",
     )
     y = doc.para(
         y + 5,

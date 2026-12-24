@@ -1519,8 +1519,8 @@
 {"metric":6578,"age":"prior_age"}
 {"metric":6579,"age":"prior_age"}
 {"metric":6580,"age":"trained","personal_history":"observed_now","progression":"level_now","behavior":"state","change":"other_clock","access":"Molecular clocks"}
-{"metric":6581,"age":"trained","personal_history":"repeat_protocol","progression":"pace_target"}
-{"metric":6582,"age":"trained","personal_history":"repeat_protocol","progression":"pace_target"}
+{"metric":6581,"age":"trained","personal_history":"observed_now","progression":"poam_rate","behavior":"state","change":"clock_dna","access":"Molecular clocks"}
+{"metric":6582,"age":"trained","personal_history":"observed_now","progression":"pace_rate","behavior":"state","change":"pace_response","access":"Molecular clocks"}
 {"metric":6583,"age":"undisclosed_age"}
 {"metric":6584,"age":"undisclosed_age"}
 {"metric":6585,"age":"prior_age"}
