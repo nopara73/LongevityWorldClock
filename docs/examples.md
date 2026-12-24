@@ -4,7 +4,7 @@ We used one man and one woman to compare our main equations with the two [altern
 
 ## Men
 
-| Measurement | Unit | Main study | No patient cohorts | Without sources 86–97 |
+| Measurement | Unit | Main study | No patient cohorts | Without sources 86–100 |
 |---|---|---:|---:|---:|
 | Serum albumin | g/dL | 4.2 | 4.2 | 4.2 |
 | Alkaline phosphatase | U/L | 74 | — | 74 |
@@ -25,7 +25,7 @@ We used one man and one woman to compare our main equations with the two [altern
 
 ## Women
 
-| Measurement | Unit | Main study | No patient cohorts | Without sources 86–97 |
+| Measurement | Unit | Main study | No patient cohorts | Without sources 86–100 |
 |---|---|---:|---:|---:|
 | Serum albumin | g/dL | 4.2 | 4.2 | 4.2 |
 | Upper arm circumference | cm | 28 | 28 | 28 |

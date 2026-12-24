@@ -4,7 +4,7 @@
 
 ## Reproduce the starting point
 
-1. Check out a release. The [inventory](../evidence/inventory.jsonl) uses stable row identifiers. The [source index](../evidence/sources.jsonl) resolves `source` and `extra` to 2,780 source references. The 4,167 individual names include later names traced back to their screening decisions. Another 97 rows describe catalogues and their common exclusions or exceptions. The [comparison](../provenance/README.md#comparing-catalogues) explains the difference.
+1. Check out a release. The [inventory](../evidence/inventory.jsonl) uses stable row identifiers. The [source index](../evidence/sources.jsonl) resolves `source` and `extra` to 2,799 source references. The 4,259 individual names include later names traced back to their screening decisions. Another 97 rows describe catalogues and their common exclusions or exceptions. The [comparison](../provenance/README.md#comparing-catalogues) explains the difference.
 2. Follow the mapping from `raw` to `entry` and `metric` in [quantification](../evidence/quantification.jsonl). One source entry can generate several measurements. An alias can lead to the same metric as another entry. A `backfill` link points to an existing proposal or to the measurements a recommendation concerns. A link never earns a second pass.
 3. Run `python -m lwc.catalogue` in a working copy or use the [isolated replay](reproduce.md). The script checks keys, foreign references and coverage, then recomputes every set through dedicated reviews. It does not need a login, a language model or the live spreadsheet.
 
@@ -22,30 +22,30 @@ The [decision ledger](../evidence/decisions.jsonl) records one choice for every 
 
 | Step | Kept | Removed at this step |
 |---|---:|---:|
-| 1. Inventory · individual entries | 4,167 | — |
-| 2. Objective, distinct numerical measurements | 2,272 | See splits and mergers below |
-| 3. Age-free calculation | 2,194 | 78 |
-| 4. State or capacity | 1,882 | 312 |
-| 5. Can change in adults | 1,554 | 328 |
-| 6. Practical access | 479 | 1,075 |
-| 7. Recommended adult use | 364 | 115 |
-| 8. Dedicated review or meta-analysis | 259 | 105 |
+| 1. Inventory · individual entries | 4,259 | — |
+| 2. Objective, distinct numerical measurements | 2,346 | See splits and mergers below |
+| 3. Age-free calculation | 2,268 | 78 |
+| 4. State or capacity | 1,984 | 284 |
+| 5. Can change in adults | 1,653 | 331 |
+| 6. Practical access | 492 | 1,161 |
+| 7. Recommended adult use | 382 | 110 |
+| 8. Dedicated review or meta-analysis | 264 | 118 |
 
 ## Measurement identity
 
-Of 3,157 proposed definitions, 746 names and procedures point to other definitions. We excluded 114 ratings at definition and excluded a further 12 ratings and 13 procedure records. This leaves 2,272 distinct measurements. The [mapping](methods.md) accounts for 216 alternative procedures under 150 shared identities. It is included in the alias total.
+Of 3,248 proposed definitions, 754 names and procedures point to other definitions. We excluded 123 ratings at definition and excluded a further 12 ratings and 13 procedure records. This leaves 2,346 distinct measurements. The [mapping](methods.md) accounts for 216 alternative procedures under 150 shared identities. It is included in the alias total.
 
 We count one target when the method changes without materially changing the quantity. A matrix, a sampling condition or an instruction that changes the interpretation can define a different target. The [paired comparisons](methods.md) show whether two methods agree where people had both readings. A method can supply observations only on a compatible scale and under the specified protocol. The same rule covers reversible changes of scale. [HOMA-IR and QUICKI](https://pmc.ncbi.nlm.nih.gov/articles/PMC6019831/) use the same fasting product. We used HOMA-IR. A spline depends on spacing, so a different scale can change its fit even when the ranking of the raw readings is identical. We had seen some of those differences during development. Treat this choice and the resulting evidence as exploratory.
 
 ## Eligibility
 
 - [Step 3](age-dependency.md) excludes measurements that must take chronological age as an input. The research can still use age to form peer groups and calibrate a reference.
-- [Step 4](behavior.md) excludes behavior, exposure proxies and freely chosen levels of effort. A measured substance can qualify when it is itself harmful at relevant exposures and accumulates in the body. A distance maximized over a fixed duration measures capacity even if people manage their own pace. [Protocol decisions](behavior-review.md)
+- [Step 4](behavior.md) excludes readings people can improve by choice alone, including voluntary pace, technique, intake or dose. We assume honest testing. A best effort can measure capacity even when the person chooses how to pace it. We kept involuntary exposures and past events. A reading of the environment alone does not measure a person. [Protocol decisions](behavior-review.md)
 - [Step 5](modifiability.md) asks if an ordinary adult can deliberately change the underlying trait more readily than lipoprotein(a). Slowing its decline, waiting and compensating with an aid are insufficient. For a composite we judge the result, even when an ingredient is fixed.
 - [Step 6](access.md) compares the full route to obtaining the number in most countries with routine bloodwork. A plausible route near the boundary can pass. If we could establish only technical feasibility, we excluded it. [Routes and uncertainties](routes.md)
-- [Step 7](recognition.md) requires an affirmative recommended use in adults in one of [97 specified documents](../evidence/documents.jsonl). A proxy must have a documented basis for assessing the recommended capacity or state in that setting. It can capture additional features. The [record](../evidence/recognition.jsonl) explains the setting and the connection. We fixed the source list before applying this rule. We knew many candidates and prior findings when choosing sources. The list was neither comprehensive nor selected blind. Research on a proxy can establish validity but cannot supply a missing recommendation.
+- [Step 7](recognition.md) requires an affirmative recommended use in adults in one of [100 specified documents](../evidence/documents.jsonl). A proxy must have a documented basis for assessing the recommended capacity or state in that setting. It can capture additional features. The [record](../evidence/recognition.jsonl) explains the setting and the connection. We fixed the source list before applying this rule. We knew many candidates and prior findings when choosing sources. The list was neither comprehensive nor selected blind. Research on a proxy can establish validity but cannot supply a missing recommendation.
 - [Step 8](reviews.md) requires a systematic review or meta-analysis dedicated to the specific measurement. A pooled analysis devoted to it within a broader review qualifies. A review may cover several methods if it evaluates our variant. An outcome reported incidentally is insufficient. [Citations and exclusions](../evidence/reviews.jsonl)
-- [Step 9](surveys.md) requires an actual reading with examination age, sex, vital status and follow-up time for the same person. We checked linkage separately by sex across the [enrolled data](cohorts.md). We imposed no minimum age span, number of deaths or reference at young ages. We found linked readings for 170 of 259 measurements in at least one sex. Some have no informative development pairs. [Search record](data-search.md)
+- [Step 9](surveys.md) requires an actual reading with examination age, sex, vital status and follow-up time for the same person. We checked linkage separately by sex across the [enrolled data](cohorts.md). We imposed no minimum age span, number of deaths or reference at young ages. We found linked readings for 174 of 264 measurements in at least one sex. Some have no informative development pairs. [Search record](data-search.md)
 
 ## Compare mortality within peer groups
 
@@ -101,9 +101,9 @@ Here $d$ is the rank of pairwise basis differences and $\nu$ is the survey degre
 
 **Count hypotheses.** At fixed sex relative fat mass is 64 (men) or 76 (women) minus 20 divided by the waist-to-height ratio. Body fat percentage and abdominal proportions have different meanings. Here the tape formula gives us the very same individuals, values up to a change of scale and weights. We checked that identity, fit once on the ratio and expressed the same spline on both axes. The medical assessment still concerns each target. In contrast, the Friedewald estimate of VLDL cholesterol omits fasting triglycerides of 400 mg/dL and above. It has a different target and population. We corrected for both tests and kept the measured triglyceride concentration in preference to its proxy if both reached panel selection.
 
-**Test the collection.** Apply [Benjamini–Hochberg](https://doi.org/10.1111/j.2517-6161.1995.tb02031.x) separately to all 169 tests in men and 167 in women. An unestimable test receives P = 1 in the adjustment and is displayed as unavailable. Step 10 requires adjusted P at most 0.05 and C above 0.50 on the left-out pairs. 34 sex-specific tests lacked an estimable P. Dependence among tests and prior use of the data limit formal error-control claims.
+**Test the collection.** Apply [Benjamini–Hochberg](https://doi.org/10.1111/j.2517-6161.1995.tb02031.x) separately to all 173 tests in men and 171 in women. An unestimable test receives P = 1 in the adjustment and is displayed as unavailable. Step 10 requires adjusted P at most 0.05 and C above 0.50 on the left-out pairs. 34 sex-specific tests lacked an estimable P. Dependence among tests and prior use of the data limit formal error-control claims.
 
-The [individual results](eligibility.md) show 79 predictive measurements in men and 76 in women, with 61 in common. See the [fitted curves](../results/mortality.json), [pair calculation](../lwc/rank.py) and [implementation](../lwc/turn.py).
+The [individual results](eligibility.md) show 82 predictive measurements in men and 79 in women, with 64 in common. See the [fitted curves](../results/mortality.json), [pair calculation](../lwc/rank.py) and [implementation](../lwc/turn.py).
 
 ## A check with known answers
 

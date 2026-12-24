@@ -4,11 +4,11 @@ A participant can contribute to a study of one biomarker and have no measurement
 
 The first two numeric columns count examinations at ages 20–79. A link requires both vital status and a follow-up time. The last four columns cover the joint development sample only. The 2015–18 US surveys supplied a later test. For survival ranking we compare people within the same study and wave.
 
-[Examine enrollment and follow-up](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.1#surveys) · [All studies and their roles](surveys.md#databases) · [Selection and uncertainty](criteria.md)
+[Examine enrollment and follow-up](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.2#surveys) · [All studies and their roles](surveys.md#databases) · [Selection and uncertainty](criteria.md)
 
 | Study | Examined | Linked | Men | Pairs | Women | Pairs |
 |---|---:|---:|---:|---:|---:|---:|
-| NHANES I and NHEFS · 1971–75 | 14,407 | 13,860 | 3,891 | 109,612 | 5,725 | 126,134 |
+| NHANES I and NHEFS · 1971–75, 1982–84 | 14,407 | 13,860 | 3,891 | 109,612 | 5,725 | 126,134 |
 | NHANES II · 1976–80 | 11,886 | 9,250 | 3,108 | 59,687 | 3,411 | 46,754 |
 | NHANES III · 1988–94 | 15,342 | 15,332 | 4,978 | 103,551 | 5,718 | 106,722 |
 | Continuous NHANES · 1999–2014 | 38,738 | 38,677 | 13,081 | 42,993 | 14,057 | 32,707 |
@@ -58,19 +58,29 @@ Two inpatient studies, in Switzerland and China, recorded death and length of st
 
 We used the time from measurement to the last known observation or death, respecting delayed entry. For a hospital measurement taken after admission, the person had to survive to the reading. A test recorded on another day could inform its own analysis without becoming part of an admission panel.
 
+## When a measurement needs two visits
+
+Weight change becomes known at the second weighing. We matched people on their age then and counted only the remaining follow-up. Counting the interval between visits would give everyone credit for surviving long enough to be weighed again.
+
+We used measured weights in [NHEFS](https://wwwn.cdc.gov/Nchs/data/nhefs/1982intv.pdf), Health ABC and the [MIMIC-IV demonstration data](https://physionet.org/content/mimic-iv-demo/2.2/). We calculated [change in kilograms](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.2#test/7522) as the second reading minus the first. Only NHEFS and MIMIC provided dates precise enough to calculate the [average weekly rate](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.2#test/7523). The intervals between visits varied. An average over a decade can conceal several cycles of weight loss and gain.
+
+For [change in body mass index](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.2#test/7524), NHEFS and Health ABC used one measured height for both weights. In Boston each visit needed a same-day height. We excluded an implausible height and did not guess which units were intended when the two weights suggested a switch between pounds and kilograms.
+
+Only Boston supplied weights [six months apart](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.2#test/7227). We used 181–184 days because the hospital shifts dates together for each patient. When more than one qualifying pair existed, we used the first completed pair. A later reading never filled a gap at an earlier visit.
+
 ## Linkage and measurement conditions
 
 ### What counts as the same age?
 
 We matched age in completed years at the baseline visit. In NHANES III and the 1999–2010 surveys, we used examination age in months when available. A birthday between the interview and the exam can change the match. In the later US surveys, the [public adult age](https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/DEMO_J.htm#RIDAGEYR) refers to screening, so we could miss that birthday. Everyone aged 80 or more in those files has the same recorded age. We couldn’t make single-year comparisons there. We used ages 20–79 for fitting and checked [younger and older adults](interpretation.md) separately where we knew their ages.
 
-### NHANES I and NHEFS · United States · 1971–75
+### NHANES I and NHEFS · United States · 1971–75, 1982–84
 
-We matched the first examination to the 1992 follow-up by survey ID and checked sex and age. Survey weights differ between the nutrition and detailed examination samples. Sedimentation rate was recorded only here.
+We matched examinations to the 1992 follow-up by survey ID, age, date and sex. The first examination provides sedimentation rate. For weight change we used the scale again in 1982–84, with age and remaining follow-up measured at that visit. Survey weights differ between examination samples.
 
 The field laboratory measured sedimentation once. Its units are mm/h. Agreement with a particular modern assay is unknown. We censored at the last known month alive and checked death months against the registry.
 
-Public CDC files · [Study](https://wwwn.cdc.gov/nchs/nhanes/nhefs/) · [Vital status](https://wwwn.cdc.gov/Nchs/data/nhefs/1992vital.pdf) · [Lab codes](https://wwwn.cdc.gov/Nchs/data/nhanes1/4800.pdf#page=45) · [Lab protocol](https://wwwn.cdc.gov/Nchs/data/nhanes1/manuals/15a71_73.pdf#page=141) · [ESR units](https://pubmed.ncbi.nlm.nih.gov/8426384/) · [Pressure in the eye](https://wwwn.cdc.gov/nchs/data/nhanes1/4161.pdf#page=47)
+Public CDC files · [Study](https://wwwn.cdc.gov/nchs/nhanes/nhefs/) · [Vital status](https://wwwn.cdc.gov/Nchs/data/nhefs/1992vital.pdf) · [Repeat weights](https://wwwn.cdc.gov/Nchs/data/nhefs/1982intv.pdf) · [Lab codes](https://wwwn.cdc.gov/Nchs/data/nhanes1/4800.pdf#page=45) · [Lab protocol](https://wwwn.cdc.gov/Nchs/data/nhanes1/manuals/15a71_73.pdf#page=141) · [ESR units](https://pubmed.ncbi.nlm.nih.gov/8426384/) · [Pressure in the eye](https://wwwn.cdc.gov/nchs/data/nhanes1/4161.pdf#page=47)
 
 ### NHANES II · United States · 1976–80
 
@@ -148,7 +158,7 @@ Public survival package · [Study](https://pmc.ncbi.nlm.nih.gov/articles/PMC3538
 
 We used the rapid 20-metre walk and weight at the visit corresponding to enrolment. The usual-speed walk and the full performance battery stop at Step 4. Year two supplies two grip trials per hand. An earlier valid maximum can supply the single-test comparison when a later trial is missing.
 
-Follow-up includes only participants who reached the energy expenditure substudy. Both people must have entered it before the first death in a pair. We verified follow-up times against the corresponding status update. We never put two visits into one profile.
+Both people must have entered the substudy before the first death in a pair. We verified times against the same vital status update. For changes in weight and BMI we used years two and three and counted survival from the year-three exam. We used the same recorded height for both weights.
 
 Public study supplement · [Study](https://doi.org/10.1371/journal.pone.0186289) · [Grip protocol](https://pmc.ncbi.nlm.nih.gov/articles/PMC3760384/) · [Rapid walking protocol](https://pmc.ncbi.nlm.nih.gov/articles/PMC6232847/)
 
@@ -202,11 +212,11 @@ Public study supplement · [Study](https://doi.org/10.1371/journal.pone.0203227)
 
 ### MIMIC-IV demonstration cohort · United States · 2008–19
 
-We linked hospital tests and initial emergency observations to the first admission. Follow-up starts at measurement and ends at recorded death or one year after the last discharge. We used the first available draw of each analyte for the individual tests.
+We linked hospital tests and emergency observations to the first admission. Individual tests use the first eligible draw or, for a change, the second qualifying outpatient visit. Observation ends at death or one year after the last discharge.
 
-Joint fitting uses only the admission day. Different dates cannot be combined into one visit. Recorded years are shifted and follow-up is limited by the data release.
+Joint fitting uses only the admission day. Dates shift together within a person. Six calendar months can span 181–184 days. We required a weight in pounds on both dates and recalculated BMI only from same-day ingredients. The chart does not establish an identical weighing protocol.
 
-Public PhysioNet demonstration files · [Study](https://physionet.org/content/mimic-iv-demo/2.2/) · [Emergency observations](https://physionet.org/content/mimic-iv-ed-demo/2.2/) · [Followup](https://physionet.org/content/mimiciv/2.2/)
+Public PhysioNet demonstration files · [Study](https://physionet.org/content/mimic-iv-demo/2.2/) · [Emergency observations](https://physionet.org/content/mimic-iv-ed-demo/2.2/) · [Outpatient measurements](https://mimic.mit.edu/docs/iv/modules/hosp/omr.html) · [Followup](https://physionet.org/content/mimiciv/2.2/)
 
 ### Goiânia Older Adult Project · Brazil · 2008
 
@@ -252,11 +262,11 @@ We checked how the individual curves that passed Step 10 ranked patients of the 
 
 | Reading | Sex | People | Deaths | Pairs | C (95% CI) |
 |---|---|---:|---:|---:|---:|
-| [Total cholesterol](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.1#test/95/men) | Men | 35 | 21 | 6 | 0.500  (0.051, 0.949) |
-| [Total bilirubin](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.1#test/122/men) | Men | 44 | 24 | 8 | 0.562  (0.059, 0.964) |
-| [Albumin](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.1#test/123/men) | Men | 44 | 24 | 8 | 0.812  (0.229, 0.984) |
-| [Albumin](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.1#test/123/women) | Women | 374 | 137 | 929 | 0.718  (0.649, 0.778) |
-| [Triglycerides (routine serum panel)](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.1#test/1235/women) | Women | 247 | 92 | 379 | 0.649  (0.549, 0.738) |
+| [Total cholesterol](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.2#test/95/men) | Men | 35 | 21 | 6 | 0.500  (0.051, 0.949) |
+| [Total bilirubin](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.2#test/122/men) | Men | 44 | 24 | 8 | 0.562  (0.059, 0.964) |
+| [Albumin](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.2#test/123/men) | Men | 44 | 24 | 8 | 0.812  (0.229, 0.984) |
+| [Albumin](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.2#test/123/women) | Women | 374 | 137 | 929 | 0.718  (0.649, 0.778) |
+| [Triglycerides (routine serum panel)](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.2#test/1235/women) | Women | 247 | 92 | 379 | 0.649  (0.549, 0.738) |
 
 Only a few pairs of men could be compared. In women, both intervals were above chance. These intervals treat the curves as fixed, with no correction across these checks. The results concern people with this particular illness and do not validate the complete clock.
 

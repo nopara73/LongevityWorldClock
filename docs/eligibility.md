@@ -8,23 +8,23 @@ People and deaths count eligible development records. Pairs count only compariso
 
 ## Men
 
-Of 170 linked measurements, 79 passed the mortality test and 45 also passed the medical evidence check. The 169 distinct tests count waist-to-height ratio and relative fat mass together. Within a sex the formulas use exactly the same information.
+Of 174 linked measurements, 82 passed the mortality test and 45 also passed the medical evidence check. The 173 distinct tests count waist-to-height ratio and relative fat mass together. Within a sex the formulas use exactly the same information.
 
 | ID | Measurement | People / deaths / pairs | Higher risk | C (95% CI) | Adjusted P | First failure or use |
 |---:|---|---:|---|---|---:|---|
-| 130 | 25-Hydroxyvitamin D | 15,616 / 3,645 / 25,337 | Both ends · turn near 93.81 nmol/L | 0.535  (0.503, 0.568) | 0.0299 | Full panel only |
+| 130 | 25-Hydroxyvitamin D | 15,616 / 3,645 / 25,337 | Both ends · turn near 93.81 nmol/L | 0.535  (0.503, 0.568) | 0.0295 | Full panel only |
 | 6638 | A Body Shape Index (ABSI) | 18,867 / 4,402 / 27,489 | Higher | 0.560  (0.535, 0.585) | &lt;0.0001 | **Term 14** |
-| 967 | Absolute Basophil Count | 13,002 / 2,279 / 8,108 | Higher | 0.517  (0.487, 0.547) | 0.9994 | Mortality · No clear signal after correction |
+| 967 | Absolute Basophil Count | 13,002 / 2,279 / 8,108 | Higher | 0.517  (0.487, 0.547) | 0.9952 | Mortality · No clear signal after correction |
 | 971 | Absolute Eosinophil Count | 13,002 / 2,279 / 8,108 | Lower | 0.491  (0.455, 0.528) | 1.0000 | Mortality · The curve did not beat chance on other development participants |
 | 972 | Absolute Lymphocyte Count | 17,807 / 4,317 / 27,276 | Both ends · turn near 1.769 10³/µL | 0.558  (0.534, 0.582) | &lt;0.0001 | Full panel only |
-| 973 | Absolute Monocyte Count | 13,002 / 2,279 / 8,108 | Both ends · turn near 0.1614 10³/µL | 0.554  (0.522, 0.587) | 0.4619 | Mortality · No clear signal after correction |
+| 973 | Absolute Monocyte Count | 13,002 / 2,279 / 8,108 | Both ends · turn near 0.1614 10³/µL | 0.554  (0.522, 0.587) | 0.4587 | Mortality · No clear signal after correction |
 | 974 | Absolute Neutrophil Count | 13,051 / 2,289 / 8,109 | Both ends · turn near 3.2 10³/µL | 0.577  (0.541, 0.612) | 0.0004 | Medical evidence · The supported side alone does not match the expected direction or establish a range. |
 | 975 | Activated partial thromboplastin time | 24 / 6 / 0 | — | — | — | Mortality · Insufficient comparable pairs or variation to fit and test a curve in separate folds |
-| 119 | Alanine aminotransferase | 17,479 / 4,174 / 26,122 | Both ends · turn near 23.21 U/L | 0.549  (0.529, 0.569) | 0.0025 | Medical evidence · The supported side alone does not match the expected direction or establish a range. |
+| 119 | Alanine aminotransferase | 17,479 / 4,174 / 26,122 | Both ends · turn near 23.21 U/L | 0.549  (0.529, 0.569) | 0.0024 | Medical evidence · The supported side alone does not match the expected direction or establish a range. |
 | 123 | Albumin | 23,347 / 6,436 / 51,238 | Lower | 0.563  (0.542, 0.584) | &lt;0.0001 | **Term 12** |
 | 7235 | Albumin-adjusted serum calcium | 18,022 / 4,482 / 27,205 | Both ends · turn near 8.507 mg/dL | 0.544  (0.519, 0.569) | &lt;0.0001 | Medical evidence · The supported side alone does not match the expected direction or establish a range. |
 | 121 | Alkaline phosphatase | 16,993 / 4,041 / 25,879 | Higher | 0.580  (0.556, 0.603) | &lt;0.0001 | **Term 11** |
-| 866 | Animal fluency correct words | 892 / 155 / 623 | Both ends · turn near 21.43 correct words | 0.652  (0.481, 0.791) | 0.5154 | Mortality · No clear signal after correction |
+| 866 | Animal fluency correct words | 892 / 155 / 623 | Both ends · turn near 21.43 correct words | 0.652  (0.481, 0.791) | 0.5121 | Mortality · No clear signal after correction |
 | 6915 | Annual grip strength loss | 56 / 11 / 15 | Higher | 0.367  (0.056, 0.849) | 1.0000 | Mortality · The curve did not beat chance on other development participants |
 | 1222 | Apolipoprotein A-I | 2,456 / 1,111 / 5,509 | Lower | 0.459  (0.411, 0.508) | 1.0000 | Mortality · The curve did not beat chance on other development participants |
 | 98 | Apolipoprotein B | 6,126 / 1,520 / 6,348 | Higher | 0.531  (0.475, 0.587) | 1.0000 | Mortality · No clear signal after correction |
@@ -32,37 +32,39 @@ Of 170 linked measurements, 79 passed the mortality test and 45 also passed the 
 | 7075 | AST-to-ALT ratio (De Ritis ratio) | 17,463 / 4,172 / 26,120 | Higher | 0.504  (0.473, 0.536) | 1.0000 | Mortality · No clear signal after correction |
 | 6610 | AST-to-platelet ratio index (APRI) | 16,921 / 4,009 / 25,356 | Both ends · turn near 0.2628 index | 0.560  (0.534, 0.585) | &lt;0.0001 | Medical evidence · The two observed adverse extremes conflict with a one-direction expectation. |
 | 1594 | Baseline mid-expiratory flow (FEF₂₅–₇₅) | 8,635 / 2,285 / 18,763 | Lower | 0.593  (0.556, 0.629) | &lt;0.0001 | Full panel only |
-| 114 | Bicarbonate (reported as total CO₂) | 16,975 / 4,037 / 25,843 | Both ends · turn near 31.27 mmol/L | 0.527  (0.496, 0.558) | 0.0233 | Medical evidence · The supported side alone does not match the expected direction or establish a range. |
+| 114 | Bicarbonate (reported as total CO₂) | 16,975 / 4,037 / 25,843 | Both ends · turn near 31.27 mmol/L | 0.527  (0.496, 0.558) | 0.0229 | Medical evidence · The supported side alone does not match the expected direction or establish a range. |
 | 110 | Blood urea nitrogen | 18,225 / 4,350 / 26,577 | Both ends · turn near 19.17 mg/dL | 0.555  (0.530, 0.580) | 0.0006 | Medical evidence · The supported side alone does not match the expected direction or establish a range. |
-| 7088 | Body adiposity index (BAI) | 6,526 / 2,438 / 21,038 | Both ends · turn near 23.03 % estimate | 0.532  (0.500, 0.563) | 0.0222 | Full panel only |
+| 7088 | Body adiposity index (BAI) | 6,526 / 2,438 / 21,038 | Both ends · turn near 23.03 % estimate | 0.532  (0.500, 0.563) | 0.0218 | Full panel only |
 | 27 | Body mass index | 30,265 / 7,770 / 65,072 | Both ends · turn near 26.02 Kg/m2 | 0.556  (0.537, 0.575) | &lt;0.0001 | **Term 3** |
 | 10 | Body temperature | 2,910 / 1,414 / 15,010 | Higher | 0.495  (0.457, 0.533) | 1.0000 | Mortality · The curve did not beat chance on other development participants |
 | 19 | Body weight | 28,431 / 7,566 / 64,080 | Both ends · turn near 84.7 kg | 0.554  (0.537, 0.571) | &lt;0.0001 | Medical evidence · No general direction or range could be justified for this protocol. |
 | 1125 | C-reactive protein | 15,240 / 4,253 / 27,153 | Middle · turn near 32.93 mg/L | 0.581  (0.558, 0.603) | &lt;0.0001 | Full panel only |
-| 115 | Calcium | 18,903 / 4,722 / 29,487 | Both ends · turn near 9.468 mg/dL | 0.519  (0.494, 0.543) | 0.3497 | Mortality · No clear signal after correction |
+| 115 | Calcium | 18,903 / 4,722 / 29,487 | Both ends · turn near 9.468 mg/dL | 0.519  (0.494, 0.543) | 0.3468 | Mortality · No clear signal after correction |
 | 6888 | Calculated free testosterone (Vermeulen) | 1,451 / 81 / 334 | Lower | 0.616  (0.450, 0.758) | 1.0000 | Mortality · No clear signal after correction |
-| 30 | Calf circumference | 6,867 / 1,725 / 6,336 | Both ends · turn near 39.92 cm | 0.540  (0.504, 0.576) | 0.0864 | Mortality · No clear signal after correction |
-| 867 | CERAD delayed word recall | 901 / 157 / 646 | Lower | 0.575  (0.408, 0.726) | 0.7814 | Mortality · No clear signal after correction |
+| 30 | Calf circumference | 6,867 / 1,725 / 6,336 | Both ends · turn near 39.92 cm | 0.540  (0.504, 0.576) | 0.0853 | Mortality · No clear signal after correction |
+| 867 | CERAD delayed word recall | 901 / 157 / 646 | Lower | 0.575  (0.408, 0.726) | 0.7779 | Mortality · No clear signal after correction |
 | 868 | CERAD immediate word recall | 903 / 157 / 646 | Lower | 0.582  (0.434, 0.716) | 1.0000 | Mortality · No clear signal after correction |
-| 113 | Chloride | 16,994 / 4,040 / 25,867 | Both ends · turn near 105.6 mmol/L | 0.559  (0.528, 0.590) | 0.0036 | Medical evidence · The supported side alone does not match the expected direction or establish a range. |
-| 1226 | Cholesterol Ratio | 21,564 / 5,330 / 35,973 | Both ends · turn near 4.586 Ratio | 0.512  (0.490, 0.535) | 0.6904 | Mortality · No clear signal after correction |
-| 7074 | Combined handgrip strength | 3,216 / 227 / 923 | Lower | 0.669  (0.564, 0.760) | 0.0047 | Full panel only |
+| 7524 | Change in body mass index | 2,421 / 547 / 4,340 | Both ends · turn near 0.356 kg/m² | 0.626  (0.582, 0.667) | &lt;0.0001 | Medical evidence · No general direction or range could be justified for this protocol. |
+| 7522 | Change in measured body weight | 2,424 / 547 / 4,340 | Both ends · turn near 1.061 kg | 0.617  (0.574, 0.659) | &lt;0.0001 | Medical evidence · No general direction or range could be justified for this protocol. |
+| 113 | Chloride | 16,994 / 4,040 / 25,867 | Both ends · turn near 105.6 mmol/L | 0.559  (0.528, 0.590) | 0.0035 | Medical evidence · The supported side alone does not match the expected direction or establish a range. |
+| 1226 | Cholesterol Ratio | 21,564 / 5,330 / 35,973 | Both ends · turn near 4.586 Ratio | 0.512  (0.490, 0.535) | 0.6871 | Mortality · No clear signal after correction |
+| 7074 | Combined handgrip strength | 3,216 / 227 / 923 | Lower | 0.669  (0.564, 0.760) | 0.0046 | Full panel only |
 | 6639 | Conicity index | 18,867 / 4,402 / 27,489 | Both ends · turn near 1.271 index | 0.564  (0.537, 0.591) | &lt;0.0001 | **Term 15** |
 | 7483 | Controlling Nutritional Status (CONUT) score | 17,413 / 4,178 / 25,811 | Both ends · turn near 0.9349 points | 0.533  (0.511, 0.554) | &lt;0.0001 | Medical evidence · No general direction or range could be justified for this protocol. |
 | 545 | Corrected QT interval | 7,310 / 3,018 / 23,316 | Higher | 0.593  (0.563, 0.621) | &lt;0.0001 | Medical evidence · The score favors an extreme where the evidence calls for a range. |
 | 1096 | Cortisol | 3 / 1 / 0 | — | — | — | Mortality · No comparable peer pairs |
-| 792 | Creatine Kinase (CK) | 3,269 / 236 / 1,020 | Both ends · turn near 690.2 IU/L | 0.618  (0.472, 0.746) | 0.3213 | Mortality · No clear signal after correction |
+| 792 | Creatine Kinase (CK) | 3,269 / 236 / 1,020 | Both ends · turn near 690.2 IU/L | 0.618  (0.472, 0.746) | 0.3185 | Mortality · No clear signal after correction |
 | 109 | Creatinine | 23,096 / 5,789 / 33,897 | Both ends · turn near 1.07 mg/dL | 0.561  (0.539, 0.583) | &lt;0.0001 | Full panel only |
-| 8 | Diastolic blood pressure (resting mean) | 23,867 / 6,098 / 44,514 | Both ends · turn near 75.04 mmHg | 0.523  (0.498, 0.548) | 0.0723 | Mortality · No clear signal after correction |
+| 8 | Diastolic blood pressure (resting mean) | 23,867 / 6,098 / 44,514 | Both ends · turn near 75.04 mmHg | 0.523  (0.498, 0.548) | 0.0713 | Mortality · No clear signal after correction |
 | 1254 | Direct bilirubin | 6 / 3 / 0 | — | — | — | Mortality · No comparable peer pairs |
-| 994 | Eosinophil percentage | 13,015 / 2,283 / 8,112 | Both ends · turn near 9.415 percent | 0.539  (0.501, 0.576) | 0.6170 | Mortality · No clear signal after correction |
-| 135 | Erythrocyte sedimentation rate | 2,718 / 1,314 / 12,990 | Higher | 0.565  (0.522, 0.608) | 0.0784 | Mortality · No clear signal after correction |
+| 994 | Eosinophil percentage | 13,015 / 2,283 / 8,112 | Both ends · turn near 9.415 percent | 0.539  (0.501, 0.576) | 0.6134 | Mortality · No clear signal after correction |
+| 135 | Erythrocyte sedimentation rate | 2,718 / 1,314 / 12,990 | Higher | 0.565  (0.522, 0.608) | 0.0774 | Mortality · No clear signal after correction |
 | 139 | Estradiol | 1,638 / 91 / 412 | Both ends · turn near 26.71 pg/mL | 0.644  (0.520, 0.750) | 1.0000 | Mortality · No clear signal after correction |
 | 6860 | Fast short-course walking speed | 98 / 20 / 22 | Lower | 0.455  (0.109, 0.851) | 1.0000 | Mortality · The curve did not beat chance on other development participants |
-| 85 | Fasting glucose | 8,690 / 2,112 / 6,704 | Both ends · turn near 96.74 mg/dL | 0.572  (0.520, 0.622) | 0.0030 | Full panel only |
-| 951 | Fasting insulin | 7,541 / 1,775 / 5,226 | Both ends · turn near 7.026 µIU/mL | 0.595  (0.532, 0.656) | 0.0979 | Mortality · No clear signal after correction |
+| 85 | Fasting glucose | 8,690 / 2,112 / 6,704 | Both ends · turn near 96.74 mg/dL | 0.572  (0.520, 0.622) | 0.0029 | Full panel only |
+| 951 | Fasting insulin | 7,541 / 1,775 / 5,226 | Both ends · turn near 7.026 µIU/mL | 0.595  (0.532, 0.656) | 0.0967 | Mortality · No clear signal after correction |
 | 36 | Fat-free mass index (RFM estimate) | 18,867 / 4,402 / 27,489 | Both ends · turn near 19.33 kg/m² | 0.572  (0.547, 0.598) | &lt;0.0001 | Medical evidence · The two observed adverse extremes conflict with a one-direction expectation. |
-| 7077 | Fatty Liver Index (FLI) | 6,277 / 1,206 / 2,092 | Both ends · turn near 22.97 0–100 | 0.580  (0.511, 0.645) | 0.0076 | Full panel only |
+| 7077 | Fatty Liver Index (FLI) | 6,277 / 1,206 / 2,092 | Both ends · turn near 22.97 0–100 | 0.580  (0.511, 0.645) | 0.0074 | Full panel only |
 | 126 | Ferritin | 8,378 / 3,084 / 22,562 | Higher | 0.522  (0.489, 0.554) | 1.0000 | Mortality · No clear signal after correction |
 | 83 | FEV1 to FVC ratio | 8,635 / 2,285 / 18,763 | Lower | 0.547  (0.517, 0.576) | &lt;0.0001 | Full panel only |
 | 81 | FEV₁ (best baseline value) | 8,898 / 2,328 / 19,016 | Lower | 0.623  (0.588, 0.657) | &lt;0.0001 | **Term 6** |
@@ -70,15 +72,15 @@ Of 170 linked measurements, 79 passed the mortality test and 45 also passed the 
 | 1275 | First-morning urine albumin | 1,639 / 183 / 791 | Higher | 0.545  (0.413, 0.670) | 1.0000 | Mortality · No clear signal after correction |
 | 1276 | First-morning urine albumin-to-creatinine ratio | 1,639 / 183 / 791 | Higher | 0.569  (0.429, 0.699) | 1.0000 | Mortality · No clear signal after correction |
 | 911 | Five-times sit-to-stand completion time (5×STS) | 1,219 / 353 / 1,797 | Higher | 0.556  (0.478, 0.632) | 1.0000 | Mortality · No clear signal after correction |
-| 132 | Folate | 17,607 / 4,264 / 27,046 | Both ends · turn near 69.07 nmol/L | 0.539  (0.511, 0.566) | 0.0372 | Full panel only |
-| 82 | Forced vital capacity (best baseline value) | 8,762 / 2,298 / 18,838 | Lower | 0.588  (0.558, 0.617) | 0.0041 | Full panel only |
+| 132 | Folate | 17,607 / 4,264 / 27,046 | Both ends · turn near 69.07 nmol/L | 0.539  (0.511, 0.566) | 0.0367 | Full panel only |
+| 82 | Forced vital capacity (best baseline value) | 8,762 / 2,298 / 18,838 | Lower | 0.588  (0.558, 0.617) | 0.0040 | Full panel only |
 | 137 | Free thyroxine | 2,920 / 424 / 1,574 | Both ends · turn near 0.7109 ng/dL | 0.529  (0.419, 0.635) | 1.0000 | Mortality · No clear signal after correction |
 | 692 | Frontal QRS axis | 7,081 / 3,018 / 24,116 | Both ends · turn near 50.5 degrees | 0.523  (0.500, 0.546) | 1.0000 | Mortality · No clear signal after correction |
 | 125 | Gamma-glutamyl transferase | 15,010 / 3,073 / 11,823 | Both ends · turn near 12.52 U/L | 0.593  (0.559, 0.627) | &lt;0.0001 | **Term 13** |
 | 7482 | Geriatric Nutritional Risk Index (GNRI) | 22,829 / 6,203 / 48,703 | Lower | 0.567  (0.545, 0.589) | &lt;0.0001 | **Term 17** |
 | 958 | Glucose, refrigerated serum | 17,523 / 4,342 / 27,035 | Both ends · turn near 92.2 mg/dL | 0.520  (0.491, 0.548) | &lt;0.0001 | Medical evidence · The supported direction covers only an outer part of the distribution. |
-| 53 | Grip strength | 4,678 / 652 / 3,089 | Lower | 0.602  (0.545, 0.656) | 0.0037 | Full panel only |
-| 94 | HDL cholesterol | 22,036 / 5,369 / 36,104 | Both ends · turn near 39.25 mg/dL | 0.517  (0.494, 0.540) | 0.2702 | Mortality · No clear signal after correction |
+| 53 | Grip strength | 4,678 / 652 / 3,089 | Lower | 0.602  (0.545, 0.656) | 0.0036 | Full panel only |
+| 94 | HDL cholesterol | 22,036 / 5,369 / 36,104 | Both ends · turn near 39.25 mg/dL | 0.517  (0.494, 0.540) | 0.2677 | Mortality · No clear signal after correction |
 | 6465 | Heart rate variability (high-frequency power) | 141 / 31 / 11 | Both ends · turn near 30.49 ms² | 0.636  (0.183, 0.932) | 1.0000 | Mortality · No clear signal after correction |
 | 6466 | Heart rate variability (low-frequency power) | 141 / 31 / 11 | Both ends · turn near 1131 ms² | 0.455  (0.116, 0.841) | 1.0000 | Mortality · The curve did not beat chance on other development participants |
 | 6463 | Heart rate variability (pNN50) | 169 / 39 / 22 | Lower | 0.409  (0.165, 0.708) | 1.0000 | Mortality · The curve did not beat chance on other development participants |
@@ -87,95 +89,97 @@ Of 170 linked measurements, 79 passed the mortality test and 45 also passed the 
 | 101 | Hematocrit | 24,129 / 6,614 / 58,056 | Both ends · turn near 44.04 % | 0.549  (0.530, 0.568) | &lt;0.0001 | **Term 8** |
 | 100 | Hemoglobin | 25,690 / 6,901 / 58,353 | Both ends · turn near 14.96 g/dL | 0.555  (0.534, 0.576) | &lt;0.0001 | Medical evidence · The supported side alone does not match the expected direction or establish a range. |
 | 87 | Hemoglobin A1c | 19,262 / 4,604 / 29,237 | Both ends · turn near 4.839 % | 0.569  (0.540, 0.598) | &lt;0.0001 | Full panel only |
-| 21 | Hip circumference | 6,551 / 2,446 / 21,197 | Both ends · turn near 98.47 cm | 0.568  (0.533, 0.601) | 0.0036 | Medical evidence · No general direction or range could be justified for this protocol. |
-| 6603 | Homeostatic Model Assessment of Insulin Resistance (HOMA-IR) | 7,530 / 1,771 / 5,195 | Middle · turn near 18.01 index | 0.601  (0.537, 0.662) | 0.0123 | Medical evidence · Neither side of the fitted turn has a clear ordering on its own. |
-| 960 | Homocysteine | 7,493 / 2,117 / 7,378 | Higher | 0.542  (0.506, 0.577) | 0.0157 | Full panel only |
+| 21 | Hip circumference | 6,551 / 2,446 / 21,197 | Both ends · turn near 98.47 cm | 0.568  (0.533, 0.601) | 0.0035 | Medical evidence · No general direction or range could be justified for this protocol. |
+| 6603 | Homeostatic Model Assessment of Insulin Resistance (HOMA-IR) | 7,530 / 1,771 / 5,195 | Middle · turn near 18.01 index | 0.601  (0.537, 0.662) | 0.0121 | Medical evidence · Neither side of the fitted turn has a clear ordering on its own. |
+| 960 | Homocysteine | 7,493 / 2,117 / 7,378 | Higher | 0.542  (0.506, 0.577) | 0.0155 | Full panel only |
 | 7234 | International normalized ratio | 25 / 7 / 0 | — | — | — | Mortality · Insufficient comparable pairs or variation to fit and test a curve in separate folds |
 | 154 | Intraocular pressure | 1,310 / 655 / 2,983 | Middle · turn near 14.01 mmHg | 0.469  (0.360, 0.581) | 1.0000 | Mortality · The curve did not beat chance on other development participants |
 | 93 | LDL cholesterol (Friedewald) | 8,763 / 2,249 / 6,843 | Lower | 0.462  (0.422, 0.504) | 1.0000 | Mortality · The curve did not beat chance on other development participants |
-| 7079 | Lipid accumulation product (LAP) | 7,927 / 2,005 / 5,984 | Higher | 0.567  (0.512, 0.621) | 0.5154 | Mortality · No clear signal after correction |
+| 7079 | Lipid accumulation product (LAP) | 7,927 / 2,005 / 5,984 | Higher | 0.567  (0.512, 0.621) | 0.5121 | Mortality · No clear signal after correction |
 | 1098 | Luteinizing hormone | 0 / 0 / 0 | — | — | — | Mortality · No linked development readings |
 | 1022 | Lymphocyte percentage | 17,771 / 4,311 / 27,279 | Both ends · turn near 34.84 percent | 0.559  (0.531, 0.587) | &lt;0.0001 | Medical evidence · No general direction or range could be justified for this protocol. |
 | 133 | Magnesium | 2,875 / 1,401 / 14,737 | Lower | 0.543  (0.498, 0.588) | 1.0000 | Mortality · No clear signal after correction |
 | 104 | Mean corpuscular hemoglobin | 23,036 / 6,225 / 49,489 | Both ends · turn near 30.15 pg | 0.549  (0.528, 0.569) | &lt;0.0001 | Medical evidence · The supported side alone does not match the expected direction or establish a range. |
-| 105 | Mean corpuscular hemoglobin concentration | 23,818 / 6,559 / 56,818 | Both ends · turn near 36.09 g/dL | 0.523  (0.503, 0.543) | 0.2893 | Mortality · No clear signal after correction |
+| 105 | Mean corpuscular hemoglobin concentration | 23,818 / 6,559 / 56,818 | Both ends · turn near 36.09 g/dL | 0.523  (0.503, 0.543) | 0.2867 | Mortality · No clear signal after correction |
 | 103 | Mean corpuscular volume | 23,104 / 6,241 / 49,982 | Both ends · turn near 89.29 fL | 0.549  (0.529, 0.569) | &lt;0.0001 | Medical evidence · The supported side alone does not match the expected direction or establish a range. |
-| 7082 | Metabolic score for insulin resistance (METS-IR) | 8,300 / 1,951 / 5,634 | Both ends · turn near 37.31 index | 0.591  (0.529, 0.651) | 0.0037 | Full panel only |
+| 7082 | Metabolic score for insulin resistance (METS-IR) | 8,300 / 1,951 / 5,634 | Both ends · turn near 37.31 index | 0.591  (0.529, 0.651) | 0.0036 | Full panel only |
 | 6628 | Mid-arm muscle circumference (skinfold-corrected) | 21,870 / 6,746 / 60,064 | Both ends · turn near 29.65 cm | 0.546  (0.529, 0.562) | &lt;0.0001 | Full panel only |
-| 884 | Mini-Mental State Examination score | 228 / 88 / 63 | Middle · turn near 3.744 points (0–30) | 0.770  (0.569, 0.894) | 0.3849 | Mortality · No clear signal after correction |
+| 884 | Mini-Mental State Examination score | 228 / 88 / 63 | Middle · turn near 3.744 points (0–30) | 0.770  (0.569, 0.894) | 0.3819 | Mortality · No clear signal after correction |
 | 1040 | Monocyte percentage | 13,015 / 2,283 / 8,112 | Lower | 0.498  (0.460, 0.535) | 1.0000 | Mortality · The curve did not beat chance on other development participants |
 | 6480 | Night-to-night sleep duration variability | 1,567 / 115 / 242 | Higher | 0.461  (0.274, 0.660) | 1.0000 | Mortality · The curve did not beat chance on other development participants |
 | 6481 | Night-to-night sleep onset variability | 1,567 / 115 / 242 | Lower | 0.458  (0.274, 0.653) | 1.0000 | Mortality · The curve did not beat chance on other development participants |
-| 96 | Non-HDL cholesterol | 21,564 / 5,330 / 35,973 | Both ends · turn near 184.5 mg/dL | 0.513  (0.495, 0.531) | 0.0123 | Medical evidence · The supported direction covers only an outer part of the distribution. |
-| 7205 | Occiput-to-wall distance | 1,681 / 125 / 752 | Higher | 0.469  (0.403, 0.536) | 0.6210 | Mortality · The curve did not beat chance on other development participants |
-| 7152 | Onodera prognostic nutritional index | 17,486 / 4,200 / 25,884 | Both ends · turn near 51.83 points | 0.532  (0.501, 0.562) | 0.0052 | Medical evidence · The supported direction covers only an outer part of the distribution. |
-| 1099 | Parathyroid hormone | 2,782 / 558 / 1,830 | Both ends · turn near 37.93 pg/mL | 0.525  (0.463, 0.586) | 0.3849 | Mortality · No clear signal after correction |
+| 96 | Non-HDL cholesterol | 21,564 / 5,330 / 35,973 | Both ends · turn near 184.5 mg/dL | 0.513  (0.495, 0.531) | 0.0121 | Medical evidence · The supported direction covers only an outer part of the distribution. |
+| 7205 | Occiput-to-wall distance | 1,681 / 125 / 752 | Higher | 0.469  (0.403, 0.536) | 0.6175 | Mortality · The curve did not beat chance on other development participants |
+| 7152 | Onodera prognostic nutritional index | 17,486 / 4,200 / 25,884 | Both ends · turn near 51.83 points | 0.532  (0.501, 0.562) | 0.0050 | Medical evidence · The supported direction covers only an outer part of the distribution. |
+| 1099 | Parathyroid hormone | 2,782 / 558 / 1,830 | Both ends · turn near 37.93 pg/mL | 0.525  (0.463, 0.586) | 0.3819 | Mortality · No clear signal after correction |
 | 84 | Peak expiratory flow (best baseline value) | 9,159 / 2,569 / 19,803 | Lower | 0.608  (0.573, 0.642) | &lt;0.0001 | **Term 7** |
+| 7227 | Percentage weight loss over six months | 3 / 2 / 0 | — | — | — | Mortality · No comparable peer pairs |
 | 12 | Peripheral oxygen saturation | 52 / 11 / 0 | — | — | — | Mortality · Insufficient comparable pairs or variation to fit and test a curve in separate folds |
 | 107 | Platelet count | 17,244 / 4,122 / 26,754 | Both ends · turn near 172.6 1000 cells/uL | 0.513  (0.484, 0.542) | 0.0017 | Medical evidence · Neither side of the fitted turn has a clear ordering on its own. |
-| 112 | Potassium | 18,336 / 4,411 / 26,750 | Both ends · turn near 3.696 mmol/L | 0.529  (0.506, 0.552) | 0.1560 | Mortality · No clear signal after correction |
+| 112 | Potassium | 18,336 / 4,411 / 26,750 | Both ends · turn near 3.696 mmol/L | 0.529  (0.506, 0.552) | 0.1543 | Mortality · No clear signal after correction |
 | 682 | PQ interval | 7,401 / 3,090 / 24,080 | Lower | 0.506  (0.477, 0.535) | 1.0000 | Mortality · No clear signal after correction |
 | 1101 | Prolactin | 0 / 0 / 0 | — | — | — | Mortality · No linked development readings |
 | 506 | Prostate-specific antigen | 4,704 / 1,189 / 4,074 | Both ends · turn near 1.098 ng/mL | 0.504  (0.446, 0.562) | 1.0000 | Mortality · No clear signal after correction |
 | 1561 | Protein/Creatinine Ratio | 3 / 0 / 0 | — | — | — | Mortality · No deaths in development |
 | 1064 | Prothrombin time | 25 / 7 / 0 | — | — | — | Mortality · Insufficient comparable pairs or variation to fit and test a curve in separate folds |
-| 690 | QRS duration | 7,441 / 3,121 / 24,527 | Both ends · turn near 100.6 ms | 0.555  (0.528, 0.581) | 0.0083 | Medical evidence · The supported direction covers only an outer part of the distribution. |
-| 691 | QT interval | 7,312 / 3,020 / 23,340 | Lower | 0.527  (0.498, 0.556) | 0.4480 | Mortality · No clear signal after correction |
+| 690 | QRS duration | 7,441 / 3,121 / 24,527 | Both ends · turn near 100.6 ms | 0.555  (0.528, 0.581) | 0.0081 | Medical evidence · The supported direction covers only an outer part of the distribution. |
+| 691 | QT interval | 7,312 / 3,020 / 23,340 | Lower | 0.527  (0.498, 0.556) | 0.4447 | Mortality · No clear signal after correction |
+| 7523 | Rate of body weight change | 2,387 / 539 / 4,334 | Both ends · turn near 0.001829 kg/week | 0.615  (0.572, 0.657) | &lt;0.0001 | Medical evidence · No general direction or range could be justified for this protocol. |
 | 165 | Reaction time | 1,600 / 386 / 2,187 | Middle · turn near 339.2 ms | 0.539  (0.425, 0.650) | 1.0000 | Mortality · No clear signal after correction |
 | 102 | Red blood cell count | 23,123 / 6,248 / 50,073 | Both ends · turn near 5.074 million cells/uL | 0.534  (0.513, 0.555) | &lt;0.0001 | Medical evidence · The supported side alone does not match the expected direction or establish a range. |
 | 106 | Red cell distribution width | 17,196 / 4,112 / 26,756 | Both ends · turn near 11.61 % | 0.616  (0.584, 0.646) | &lt;0.0001 | **Term 9** |
 | 6636 | Relative fat mass (RFM) | 18,986 / 4,462 / 28,366 | Both ends · turn near 27.15 % | 0.569  (0.540, 0.597) | &lt;0.0001 | Relative fat mass is monotone in waist divided by height at fixed sex. |
 | 6641 | Relative grip strength per body mass | 4,598 / 632 / 3,028 | Both ends · turn near 0.6142 kg/kg | 0.642  (0.584, 0.696) | 0.0005 | Full panel only |
-| 11 | Respiratory rate at examination | 188 / 9 / 0 | — | — | — | Mortality · Insufficient comparable pairs or variation to fit and test a curve in separate folds |
 | 7414 | Resting brachial pulse pressure | 23,860 / 6,097 / 44,488 | Higher | 0.525  (0.506, 0.544) | 0.0010 | Full panel only |
 | 9 | Resting heart rate | 20,544 / 5,092 / 39,350 | Higher | 0.575  (0.553, 0.596) | &lt;0.0001 | **Term 1** |
 | 7113 | Resting LF/HF heart-rate variability ratio | 141 / 31 / 11 | Middle · turn near 2.682 ratio | 0.773  (0.292, 0.966) | 1.0000 | Mortality · No clear signal after correction |
-| 847 | Serum C-peptide | 3,940 / 1,382 / 4,504 | Higher | 0.622  (0.566, 0.675) | 0.1236 | Mortality · No clear signal after correction |
+| 847 | Serum C-peptide | 3,940 / 1,382 / 4,504 | Higher | 0.622  (0.566, 0.675) | 0.1221 | Mortality · No clear signal after correction |
 | 848 | Serum FSH | 0 / 0 / 0 | — | — | — | Mortality · No linked development readings |
-| 127 | Serum iron | 19,933 / 5,679 / 48,291 | Both ends · turn near 123.2 µg/dL | 0.534  (0.514, 0.554) | 0.0483 | Medical evidence · Neither side of the fitted turn has a clear ordering on its own. |
-| 965 | Serum lactate dehydrogenase | 17,010 / 4,044 / 25,813 | Both ends · turn near 125 U/L | 0.561  (0.528, 0.592) | 0.1496 | Mortality · No clear signal after correction |
-| 850 | Serum phosphorus | 18,867 / 4,725 / 29,392 | Both ends · turn near 2.529 mg/dL | 0.526  (0.504, 0.549) | 0.0191 | Medical evidence · The supported side alone does not match the expected direction or establish a range. |
+| 127 | Serum iron | 19,933 / 5,679 / 48,291 | Both ends · turn near 123.2 µg/dL | 0.534  (0.514, 0.554) | 0.0476 | Medical evidence · Neither side of the fitted turn has a clear ordering on its own. |
+| 965 | Serum lactate dehydrogenase | 17,010 / 4,044 / 25,813 | Both ends · turn near 125 U/L | 0.561  (0.528, 0.592) | 0.1479 | Mortality · No clear signal after correction |
+| 850 | Serum phosphorus | 18,867 / 4,725 / 29,392 | Both ends · turn near 2.529 mg/dL | 0.526  (0.504, 0.549) | 0.0188 | Medical evidence · The supported side alone does not match the expected direction or establish a range. |
 | 1100 | Serum progesterone | 0 / 0 / 0 | — | — | — | Mortality · No linked development readings |
 | 1208 | Serum Total IgE antibody, | 1,381 / 237 / 762 | Middle · turn near 92.2 kU/L | 0.561  (0.486, 0.634) | 1.0000 | Mortality · No clear signal after correction |
 | 1104 | Sex hormone-binding globulin | 1,451 / 81 / 334 | Higher | 0.701  (0.569, 0.806) | 1.0000 | Mortality · No clear signal after correction |
-| 7479 | Simple reaction time variability | 1,600 / 386 / 2,187 | Both ends · turn near 22.4 ms | 0.571  (0.467, 0.670) | 0.1574 | Mortality · No clear signal after correction |
+| 7479 | Simple reaction time variability | 1,600 / 386 / 2,187 | Both ends · turn near 22.4 ms | 0.571  (0.467, 0.670) | 0.1557 | Mortality · No clear signal after correction |
 | 6472 | Six-minute walk distance (6MWD) | 28 / 6 / 0 | — | — | — | Mortality · Insufficient comparable pairs or variation to fit and test a curve in separate folds |
 | 7066 | Sleep midpoint variability | 1,567 / 115 / 242 | Middle · turn near 51.83 min | 0.425  (0.273, 0.592) | 1.0000 | Mortality · The curve did not beat chance on other development participants |
-| 75 | Sleep Regularity Index | 2,625 / 205 / 770 | Lower | 0.651  (0.529, 0.756) | 0.5871 | Mortality · No clear signal after correction |
-| 111 | Sodium | 18,490 / 4,414 / 26,762 | Both ends · turn near 144.3 mmol/L | 0.546  (0.518, 0.574) | 0.0081 | Medical evidence · The supported side alone does not match the expected direction or establish a range. |
+| 75 | Sleep Regularity Index | 2,625 / 205 / 770 | Lower | 0.651  (0.529, 0.756) | 0.5835 | Mortality · No clear signal after correction |
+| 111 | Sodium | 18,490 / 4,414 / 26,762 | Both ends · turn near 144.3 mmol/L | 0.546  (0.518, 0.574) | 0.0079 | Medical evidence · The supported side alone does not match the expected direction or establish a range. |
 | 1239 | Spot urine albumin concentration | 17,645 / 4,183 / 27,854 | Middle · turn near 632.6 mg/L | 0.607  (0.579, 0.634) | &lt;0.0001 | Medical evidence · Neither side of the fitted turn has a clear ordering on its own. |
-| 438 | Subscapular Skinfold | 20,464 / 6,351 / 56,500 | Both ends · turn near 17.62 mm | 0.518  (0.500, 0.536) | 0.0081 | Medical evidence · The supported side alone does not match the expected direction or establish a range. |
-| 447 | Suprailiac skinfold | 4,666 / 1,960 / 17,909 | Both ends · turn near 31.87 mm | 0.521  (0.494, 0.548) | 0.6590 | Mortality · No clear signal after correction |
-| 7 | Systolic blood pressure (resting mean) | 23,936 / 6,126 / 44,725 | Higher | 0.541  (0.521, 0.562) | 0.0003 | Full panel only |
+| 438 | Subscapular Skinfold | 20,464 / 6,351 / 56,500 | Both ends · turn near 17.62 mm | 0.518  (0.500, 0.536) | 0.0079 | Medical evidence · The supported side alone does not match the expected direction or establish a range. |
+| 447 | Suprailiac skinfold | 4,666 / 1,960 / 17,909 | Both ends · turn near 31.87 mm | 0.521  (0.494, 0.548) | 0.6557 | Mortality · No clear signal after correction |
+| 7 | Systolic blood pressure (resting mean) | 23,936 / 6,126 / 44,725 | Higher | 0.541  (0.521, 0.562) | 0.0002 | Full panel only |
 | 29 | Thigh circumference | 10,241 / 3,297 / 22,762 | Both ends · turn near 54.36 cm | 0.572  (0.541, 0.603) | &lt;0.0001 | Medical evidence · The other end of the curve reverses the overall ordering. |
 | 136 | Thyroid-stimulating hormone | 8,915 / 2,768 / 20,034 | Both ends · turn near 1.355 mIU/L | 0.494  (0.457, 0.531) | 1.0000 | Mortality · The curve did not beat chance on other development participants |
 | 6705 | Timed urine creatinine clearance | 4,675 / 379 / 1,558 | Lower | 0.488  (0.399, 0.577) | 1.0000 | Mortality · The curve did not beat chance on other development participants |
 | 122 | Total bilirubin | 16,985 / 4,039 / 25,871 | Both ends · turn near 1.342 mg/dL | 0.561  (0.539, 0.584) | &lt;0.0001 | Medical evidence · The supported side alone does not match the expected direction or establish a range. |
-| 95 | Total cholesterol | 25,951 / 7,185 / 60,873 | Both ends · turn near 222.3 mg/dL | 0.526  (0.509, 0.542) | 0.0105 | Medical evidence · Neither side of the fitted turn has a clear ordering on its own. |
-| 128 | Total iron-binding capacity | 12,882 / 4,904 / 43,792 | Both ends · turn near 340.1 µg/dL | 0.523  (0.501, 0.545) | 0.2235 | Mortality · No clear signal after correction |
-| 124 | Total protein | 20,275 / 5,564 / 40,761 | Both ends · turn near 7.122 g/dL | 0.534  (0.510, 0.559) | 0.0059 | Medical evidence · The supported side alone does not match the expected direction or establish a range. |
+| 95 | Total cholesterol | 25,951 / 7,185 / 60,873 | Both ends · turn near 222.3 mg/dL | 0.526  (0.509, 0.542) | 0.0103 | Medical evidence · Neither side of the fitted turn has a clear ordering on its own. |
+| 128 | Total iron-binding capacity | 12,882 / 4,904 / 43,792 | Both ends · turn near 340.1 µg/dL | 0.523  (0.501, 0.545) | 0.2213 | Mortality · No clear signal after correction |
+| 124 | Total protein | 20,275 / 5,564 / 40,761 | Both ends · turn near 7.122 g/dL | 0.534  (0.510, 0.559) | 0.0058 | Medical evidence · The supported side alone does not match the expected direction or establish a range. |
 | 138 | Total testosterone | 3,242 / 229 / 1,003 | Both ends · turn near 448.1 ng/dL | 0.525  (0.410, 0.637) | 1.0000 | Mortality · No clear signal after correction |
 | 1454 | Transferrin | 5 / 2 / 0 | — | — | — | Mortality · No comparable peer pairs |
-| 129 | Transferrin saturation | 12,793 / 4,855 / 42,928 | Both ends · turn near 41.93 % | 0.517  (0.494, 0.540) | 0.2575 | Mortality · No clear signal after correction |
+| 129 | Transferrin saturation | 12,793 / 4,855 / 42,928 | Both ends · turn near 41.93 % | 0.517  (0.494, 0.540) | 0.2550 | Mortality · No clear signal after correction |
 | 474 | Triceps skinfold thickness | 21,890 / 6,755 / 60,171 | Both ends · turn near 14.63 mm | 0.545  (0.526, 0.563) | &lt;0.0001 | Medical evidence · The supported side alone does not match the expected direction or establish a range. |
 | 7080 | Triglyceride-to-HDL cholesterol ratio | 9,039 / 2,343 / 7,291 | Higher | 0.531  (0.486, 0.575) | 1.0000 | Mortality · No clear signal after correction |
 | 97 | Triglycerides (fasting panel) | 9,226 / 2,414 / 7,855 | Middle · turn near 688.8 mg/dL | 0.513  (0.474, 0.551) | 1.0000 | Mortality · No clear signal after correction |
 | 1235 | Triglycerides (routine serum panel) | 15,888 / 3,347 / 12,944 | Higher | 0.525  (0.489, 0.560) | 1.0000 | Mortality · No clear signal after correction |
-| 6626 | Triglyceride–glucose index (TyG) | 8,618 / 2,082 / 6,520 | Higher | 0.534  (0.490, 0.577) | 0.6295 | Mortality · No clear signal after correction |
-| 7083 | Triglyceride–glucose index × BMI (TyG-BMI) | 8,473 / 2,014 / 6,122 | Both ends · turn near 215.8 index | 0.596  (0.531, 0.657) | 0.0022 | Full panel only |
-| 7084 | Triglyceride–glucose index × waist circumference (TyG-WC) | 7,370 / 1,700 / 4,822 | Both ends · turn near 700.7 index | 0.614  (0.547, 0.676) | 0.0154 | Full panel only |
-| 7085 | Triglyceride–glucose index × waist-to-height ratio (TyG-WHtR) | 7,353 / 1,693 / 4,794 | Higher | 0.624  (0.557, 0.687) | 0.0025 | Full panel only |
+| 6626 | Triglyceride–glucose index (TyG) | 8,618 / 2,082 / 6,520 | Higher | 0.534  (0.490, 0.577) | 0.6261 | Mortality · No clear signal after correction |
+| 7083 | Triglyceride–glucose index × BMI (TyG-BMI) | 8,473 / 2,014 / 6,122 | Both ends · turn near 215.8 index | 0.596  (0.531, 0.657) | 0.0021 | Full panel only |
+| 7084 | Triglyceride–glucose index × waist circumference (TyG-WC) | 7,370 / 1,700 / 4,822 | Both ends · turn near 700.7 index | 0.614  (0.547, 0.676) | 0.0151 | Full panel only |
+| 7085 | Triglyceride–glucose index × waist-to-height ratio (TyG-WHtR) | 7,353 / 1,693 / 4,794 | Higher | 0.624  (0.557, 0.687) | 0.0024 | Full panel only |
 | 1113 | Triiodothyronine (T3), free | 2,915 / 423 / 1,569 | Higher | 0.547  (0.472, 0.620) | 1.0000 | Mortality · No clear signal after correction |
 | 966 | Two-hour plasma glucose (OGTT) | 4,639 / 1,165 / 3,945 | Higher | 0.524  (0.456, 0.592) | 1.0000 | Mortality · No clear signal after correction |
 | 28 | Upper arm circumference | 25,665 / 7,089 / 62,364 | Both ends · turn near 33.23 cm | 0.556  (0.538, 0.574) | &lt;0.0001 | **Term 4** |
-| 864 | Urate | 19,477 / 4,821 / 30,202 | Both ends · turn near 5.828 umol/L | 0.538  (0.513, 0.563) | 0.1605 | Mortality · No clear signal after correction |
+| 864 | Urate | 19,477 / 4,821 / 30,202 | Both ends · turn near 5.828 umol/L | 0.538  (0.513, 0.563) | 0.1589 | Mortality · No clear signal after correction |
 | 118 | Urine albumin-to-creatinine ratio | 17,644 / 4,183 / 27,848 | Middle · turn near 490.2 mg/g | 0.613  (0.579, 0.646) | &lt;0.0001 | **Term 10** |
+| 142 | Urine concentration (specific gravity) | 1,567 / 274 / 1,169 | Both ends · turn near 1.025 ratio | 0.512  (0.388, 0.635) | 1.0000 | Mortality · No clear signal after correction |
 | 6640 | Visceral adiposity index (VAI) | 7,853 / 1,968 / 5,732 | Both ends · turn near 1.921 index | 0.527  (0.469, 0.584) | 1.0000 | Mortality · No clear signal after correction |
 | 131 | Vitamin B12 | 9,814 / 2,540 / 9,277 | Both ends · turn near 447 pg/mL | 0.501  (0.466, 0.537) | 1.0000 | Mortality · No clear signal after correction |
 | 2719 | VLDL cholesterol (estimated from triglycerides) | 8,925 / 2,312 / 7,335 | Higher | 0.487  (0.445, 0.530) | 1.0000 | Mortality · The curve did not beat chance on other development participants |
 | 20 | Waist circumference | 19,036 / 4,487 / 28,589 | Both ends · turn near 93.44 cm | 0.574  (0.550, 0.598) | &lt;0.0001 | **Term 2** |
 | 31 | Waist-to-height ratio | 18,986 / 4,462 / 28,366 | Both ends · turn near 0.5427 ratio | 0.569  (0.540, 0.597) | &lt;0.0001 | **Term 5** |
-| 32 | Waist-to-hip ratio | 6,539 / 2,439 / 21,071 | Higher | 0.581  (0.547, 0.613) | 0.0126 | Full panel only |
+| 32 | Waist-to-hip ratio | 6,539 / 2,439 / 21,071 | Higher | 0.581  (0.547, 0.613) | 0.0124 | Full panel only |
 | 7048 | Waist-to-thigh circumference ratio | 10,203 / 3,279 / 22,566 | Both ends · turn near 1.653 ratio | 0.575  (0.543, 0.607) | &lt;0.0001 | Full panel only |
 | 73 | Wake after sleep onset | 1,567 / 115 / 242 | Higher | 0.484  (0.253, 0.723) | 1.0000 | Mortality · The curve did not beat chance on other development participants |
 | 7052 | Weight-adjusted waist index (WWI) | 18,908 / 4,423 / 27,685 | Both ends · turn near 10.13 cm/√kg | 0.567  (0.541, 0.593) | &lt;0.0001 | **Term 16** |
@@ -185,76 +189,78 @@ Of 170 linked measurements, 79 passed the mortality test and 45 also passed the 
 
 ## Women
 
-Of 168 linked measurements, 76 passed the mortality test and 43 also passed the medical evidence check. The 167 distinct tests count waist-to-height ratio and relative fat mass together. Within a sex the formulas use exactly the same information.
+Of 172 linked measurements, 79 passed the mortality test and 43 also passed the medical evidence check. The 171 distinct tests count waist-to-height ratio and relative fat mass together. Within a sex the formulas use exactly the same information.
 
 | ID | Measurement | People / deaths / pairs | Higher risk | C (95% CI) | Adjusted P | First failure or use |
 |---:|---|---:|---|---|---:|---|
-| 130 | 25-Hydroxyvitamin D | 17,035 / 3,032 / 23,880 | Lower | 0.566  (0.537, 0.595) | 0.0006 | Full panel only |
+| 130 | 25-Hydroxyvitamin D | 17,035 / 3,032 / 23,880 | Lower | 0.566  (0.537, 0.595) | 0.0007 | Full panel only |
 | 6638 | A Body Shape Index (ABSI) | 21,043 / 3,662 / 26,669 | Higher | 0.580  (0.552, 0.607) | &lt;0.0001 | **Term 17** |
-| 967 | Absolute Basophil Count | 13,961 / 1,672 / 5,996 | Higher | 0.513  (0.483, 0.542) | 0.4278 | Mortality · No clear signal after correction |
-| 971 | Absolute Eosinophil Count | 13,961 / 1,672 / 5,996 | Both ends · turn near 0.1443 10³/µL | 0.545  (0.513, 0.576) | 0.0223 | Medical evidence · The supported side alone does not match the expected direction or establish a range. |
-| 972 | Absolute Lymphocyte Count | 19,441 / 3,534 / 25,447 | Both ends · turn near 1.833 10³/µL | 0.553  (0.522, 0.583) | 0.0076 | **Term 15** |
-| 973 | Absolute Monocyte Count | 13,961 / 1,672 / 5,996 | Higher | 0.532  (0.494, 0.570) | 0.0400 | Full panel only |
+| 967 | Absolute Basophil Count | 13,961 / 1,672 / 5,996 | Higher | 0.513  (0.483, 0.542) | 0.4252 | Mortality · No clear signal after correction |
+| 971 | Absolute Eosinophil Count | 13,961 / 1,672 / 5,996 | Both ends · turn near 0.1443 10³/µL | 0.545  (0.513, 0.576) | 0.0219 | Medical evidence · The supported side alone does not match the expected direction or establish a range. |
+| 972 | Absolute Lymphocyte Count | 19,441 / 3,534 / 25,447 | Both ends · turn near 1.833 10³/µL | 0.553  (0.522, 0.583) | 0.0078 | **Term 15** |
+| 973 | Absolute Monocyte Count | 13,961 / 1,672 / 5,996 | Higher | 0.532  (0.494, 0.570) | 0.0394 | Full panel only |
 | 974 | Absolute Neutrophil Count | 14,002 / 1,674 / 5,996 | Both ends · turn near 3.192 10³/µL | 0.569  (0.529, 0.608) | 0.0015 | Medical evidence · The supported side alone does not match the expected direction or establish a range. |
 | 975 | Activated partial thromboplastin time | 25 / 6 / 0 | — | — | — | Mortality · No comparable peer pairs |
-| 119 | Alanine aminotransferase | 18,748 / 3,382 / 24,318 | Both ends · turn near 15.22 U/L | 0.553  (0.526, 0.579) | 0.0743 | Mortality · No clear signal after correction |
+| 119 | Alanine aminotransferase | 18,748 / 3,382 / 24,318 | Both ends · turn near 15.22 U/L | 0.553  (0.526, 0.579) | 0.0734 | Mortality · No clear signal after correction |
 | 123 | Albumin | 26,423 / 5,207 / 49,831 | Lower | 0.554  (0.534, 0.574) | &lt;0.0001 | **Term 10** |
-| 7235 | Albumin-adjusted serum calcium | 19,729 / 3,692 / 25,541 | Higher | 0.549  (0.520, 0.579) | 0.1181 | Mortality · No clear signal after correction |
+| 7235 | Albumin-adjusted serum calcium | 19,729 / 3,692 / 25,541 | Higher | 0.549  (0.520, 0.579) | 0.1168 | Mortality · No clear signal after correction |
 | 121 | Alkaline phosphatase | 18,575 / 3,350 / 24,314 | Higher | 0.575  (0.552, 0.598) | &lt;0.0001 | Full panel only |
-| 866 | Animal fluency correct words | 916 / 116 / 377 | Lower | 0.566  (0.482, 0.646) | 0.5995 | Mortality · No clear signal after correction |
+| 866 | Animal fluency correct words | 916 / 116 / 377 | Lower | 0.566  (0.482, 0.646) | 0.5965 | Mortality · No clear signal after correction |
 | 6915 | Annual grip strength loss | 61 / 9 / 9 | Both ends · turn near -0.7664 kg/year | 0.222  (0.017, 0.822) | — | Mortality · Too few independent sampling units with events for the spline test |
 | 1222 | Apolipoprotein A-I | 2,419 / 889 / 4,220 | Lower | 0.559  (0.495, 0.621) | 1.0000 | Mortality · No clear signal after correction |
-| 98 | Apolipoprotein B | 6,403 / 1,194 / 4,760 | Both ends · turn near 74.93 mg/dL | 0.550  (0.495, 0.604) | 0.8305 | Mortality · No clear signal after correction |
-| 120 | Aspartate aminotransferase | 18,747 / 3,382 / 24,318 | Both ends · turn near 20.45 U/L | 0.547  (0.512, 0.582) | 0.0158 | Medical evidence · The supported direction covers only an outer part of the distribution. |
-| 7075 | AST-to-ALT ratio (De Ritis ratio) | 18,735 / 3,376 / 24,318 | Both ends · turn near 1.347 ratio | 0.495  (0.472, 0.518) | 0.8495 | Mortality · The curve did not beat chance on other development participants |
+| 98 | Apolipoprotein B | 6,403 / 1,194 / 4,760 | Both ends · turn near 74.93 mg/dL | 0.550  (0.495, 0.604) | 0.8286 | Mortality · No clear signal after correction |
+| 120 | Aspartate aminotransferase | 18,747 / 3,382 / 24,318 | Both ends · turn near 20.45 U/L | 0.547  (0.512, 0.582) | 0.0157 | Medical evidence · The supported direction covers only an outer part of the distribution. |
+| 7075 | AST-to-ALT ratio (De Ritis ratio) | 18,735 / 3,376 / 24,318 | Both ends · turn near 1.347 ratio | 0.495  (0.472, 0.518) | 0.8479 | Mortality · The curve did not beat chance on other development participants |
 | 6610 | AST-to-platelet ratio index (APRI) | 18,497 / 3,316 / 23,802 | Both ends · turn near 0.1983 index | 0.550  (0.518, 0.582) | &lt;0.0001 | Medical evidence · The supported direction covers only an outer part of the distribution. |
 | 1594 | Baseline mid-expiratory flow (FEF₂₅–₇₅) | 9,418 / 2,001 / 18,536 | Lower | 0.573  (0.539, 0.608) | 0.0009 | Full panel only |
-| 114 | Bicarbonate (reported as total CO₂) | 18,565 / 3,346 / 24,271 | Both ends · turn near 27.26 mmol/L | 0.521  (0.495, 0.548) | 0.1041 | Mortality · No clear signal after correction |
+| 114 | Bicarbonate (reported as total CO₂) | 18,565 / 3,346 / 24,271 | Both ends · turn near 27.26 mmol/L | 0.521  (0.495, 0.548) | 0.1029 | Mortality · No clear signal after correction |
 | 110 | Blood urea nitrogen | 20,178 / 3,574 / 24,972 | Both ends · turn near 17.31 mg/dL | 0.559  (0.534, 0.583) | &lt;0.0001 | Medical evidence · The supported side alone does not match the expected direction or establish a range. |
-| 7088 | Body adiposity index (BAI) | 7,828 / 2,236 / 22,096 | Both ends · turn near 29.91 % estimate | 0.532  (0.495, 0.568) | 0.4428 | Mortality · No clear signal after correction |
+| 7088 | Body adiposity index (BAI) | 7,828 / 2,236 / 22,096 | Both ends · turn near 29.91 % estimate | 0.532  (0.495, 0.568) | 0.4403 | Mortality · No clear signal after correction |
 | 27 | Body mass index | 33,277 / 6,187 / 63,232 | Both ends · turn near 23.87 Kg/m2 | 0.564  (0.547, 0.581) | &lt;0.0001 | Medical evidence · The supported side alone does not match the expected direction or establish a range. |
 | 10 | Body temperature | 4,470 / 1,282 / 18,358 | Both ends · turn near 36.72 °C | 0.499  (0.463, 0.536) | 1.0000 | Mortality · The curve did not beat chance on other development participants |
 | 19 | Body weight | 31,737 / 6,089 / 63,067 | Both ends · turn near 63.73 kg | 0.557  (0.540, 0.574) | &lt;0.0001 | Medical evidence · No general direction or range could be justified for this protocol. |
 | 1125 | C-reactive protein | 17,117 / 3,579 / 26,499 | Higher | 0.577  (0.561, 0.593) | &lt;0.0001 | **Term 16** |
-| 115 | Calcium | 20,846 / 3,883 / 27,630 | Both ends · turn near 9.279 mg/dL | 0.499  (0.475, 0.523) | 0.6693 | Mortality · The curve did not beat chance on other development participants |
+| 115 | Calcium | 20,846 / 3,883 / 27,630 | Both ends · turn near 9.279 mg/dL | 0.499  (0.475, 0.523) | 0.6663 | Mortality · The curve did not beat chance on other development participants |
 | 6888 | Calculated free testosterone (Vermeulen) | 1,589 / 79 / 288 | Higher | 0.537  (0.394, 0.674) | 1.0000 | Mortality · No clear signal after correction |
-| 30 | Calf circumference | 8,038 / 1,410 / 6,396 | Both ends · turn near 38.18 cm | 0.559  (0.524, 0.593) | 0.0080 | Full panel only |
+| 30 | Calf circumference | 8,038 / 1,410 / 6,396 | Both ends · turn near 38.18 cm | 0.559  (0.524, 0.593) | 0.0082 | Full panel only |
 | 867 | CERAD delayed word recall | 918 / 118 / 391 | Lower | 0.449  (0.346, 0.555) | 1.0000 | Mortality · The curve did not beat chance on other development participants |
-| 868 | CERAD immediate word recall | 922 / 119 / 396 | Lower | 0.558  (0.431, 0.678) | 0.8305 | Mortality · No clear signal after correction |
-| 113 | Chloride | 18,587 / 3,350 / 24,322 | Both ends · turn near 105.9 mmol/L | 0.511  (0.484, 0.539) | 0.0077 | Medical evidence · The supported side alone does not match the expected direction or establish a range. |
+| 868 | CERAD immediate word recall | 922 / 119 / 396 | Lower | 0.558  (0.431, 0.678) | 0.8283 | Mortality · No clear signal after correction |
+| 7524 | Change in body mass index | 4,072 / 475 / 6,265 | Both ends · turn near 2.812 kg/m² | 0.590  (0.539, 0.638) | 0.0089 | Medical evidence · No general direction or range could be justified for this protocol. |
+| 7522 | Change in measured body weight | 4,080 / 477 / 6,266 | Lower | 0.588  (0.538, 0.636) | 0.0163 | Medical evidence · No general direction or range could be justified for this protocol. |
+| 113 | Chloride | 18,587 / 3,350 / 24,322 | Both ends · turn near 105.9 mmol/L | 0.511  (0.484, 0.539) | 0.0079 | Medical evidence · The supported side alone does not match the expected direction or establish a range. |
 | 1226 | Cholesterol Ratio | 23,786 / 4,268 / 33,166 | Higher | 0.554  (0.531, 0.577) | &lt;0.0001 | Full panel only |
 | 7074 | Combined handgrip strength | 3,295 / 166 / 580 | Lower | 0.590  (0.469, 0.701) | 1.0000 | Mortality · No clear signal after correction |
 | 6639 | Conicity index | 21,043 / 3,662 / 26,669 | Higher | 0.587  (0.557, 0.616) | &lt;0.0001 | **Term 18** |
 | 7483 | Controlling Nutritional Status (CONUT) score | 18,947 / 3,415 / 23,910 | Both ends · turn near 0.594 points | 0.540  (0.516, 0.564) | 0.0003 | Medical evidence · No general direction or range could be justified for this protocol. |
-| 545 | Corrected QT interval | 7,942 / 2,466 / 21,440 | Higher | 0.544  (0.519, 0.569) | 0.0164 | Medical evidence · The score favors an extreme where the evidence calls for a range. |
+| 545 | Corrected QT interval | 7,942 / 2,466 / 21,440 | Higher | 0.544  (0.519, 0.569) | 0.0163 | Medical evidence · The score favors an extreme where the evidence calls for a range. |
 | 1096 | Cortisol | 2 / 1 / 0 | — | — | — | Mortality · No comparable peer pairs |
 | 792 | Creatine Kinase (CK) | 3,475 / 182 / 716 | Both ends · turn near 86.12 IU/L | 0.520  (0.381, 0.656) | 1.0000 | Mortality · No clear signal after correction |
 | 109 | Creatinine | 25,489 / 4,725 / 32,095 | Both ends · turn near 0.789 mg/dL | 0.556  (0.534, 0.578) | &lt;0.0001 | Medical evidence · The supported direction covers only an outer part of the distribution. |
 | 8 | Diastolic blood pressure (resting mean) | 26,508 / 4,922 / 40,786 | Both ends · turn near 66.87 mmHg | 0.534  (0.513, 0.555) | &lt;0.0001 | Medical evidence · Neither side of the fitted turn has a clear ordering on its own. |
 | 1254 | Direct bilirubin | 2 / 1 / 0 | — | — | — | Mortality · No comparable peer pairs |
 | 994 | Eosinophil percentage | 13,974 / 1,675 / 5,996 | Both ends · turn near 2.848 percent | 0.517  (0.485, 0.549) | 1.0000 | Mortality · No clear signal after correction |
-| 135 | Erythrocyte sedimentation rate | 4,154 / 1,169 / 15,518 | Both ends · turn near 12.32 mm/h | 0.599  (0.560, 0.638) | 0.0227 | **Term 12** |
+| 135 | Erythrocyte sedimentation rate | 4,154 / 1,169 / 15,518 | Both ends · turn near 12.32 mm/h | 0.599  (0.560, 0.638) | 0.0223 | **Term 12** |
 | 139 | Estradiol | 1,729 / 84 / 324 | Middle · turn near 24.82 pg/mL | 0.443  (0.310, 0.585) | 1.0000 | Mortality · The curve did not beat chance on other development participants |
 | 6860 | Fast short-course walking speed | 97 / 13 / 15 | Lower | 0.667  (0.208, 0.938) | 1.0000 | Mortality · No clear signal after correction |
 | 85 | Fasting glucose | 9,731 / 1,664 / 5,855 | Both ends · turn near 89.3 mg/dL | 0.558  (0.520, 0.595) | 0.0001 | Full panel only |
-| 951 | Fasting insulin | 8,390 / 1,472 / 4,879 | Higher | 0.562  (0.522, 0.601) | 0.1897 | Mortality · No clear signal after correction |
+| 951 | Fasting insulin | 8,390 / 1,472 / 4,879 | Higher | 0.562  (0.522, 0.601) | 0.1882 | Mortality · No clear signal after correction |
 | 36 | Fat-free mass index (RFM estimate) | 21,043 / 3,662 / 26,669 | Both ends · turn near 14.95 kg/m² | 0.569  (0.542, 0.596) | &lt;0.0001 | Medical evidence · The two observed adverse extremes conflict with a one-direction expectation. |
-| 7077 | Fatty Liver Index (FLI) | 7,087 / 998 / 1,994 | Both ends · turn near 23.23 0–100 | 0.573  (0.516, 0.629) | 0.1903 | Mortality · No clear signal after correction |
-| 126 | Ferritin | 13,376 / 2,752 / 22,717 | Both ends · turn near 14.68 ng/mL | 0.528  (0.504, 0.553) | 0.3249 | Mortality · No clear signal after correction |
-| 83 | FEV1 to FVC ratio | 9,418 / 2,001 / 18,536 | Both ends · turn near 0.8556 ratio | 0.550  (0.515, 0.584) | 0.0129 | Medical evidence · Neither side of the fitted turn has a clear ordering on its own. |
+| 7077 | Fatty Liver Index (FLI) | 7,087 / 998 / 1,994 | Both ends · turn near 23.23 0–100 | 0.573  (0.516, 0.629) | 0.1888 | Mortality · No clear signal after correction |
+| 126 | Ferritin | 13,376 / 2,752 / 22,717 | Both ends · turn near 14.68 ng/mL | 0.528  (0.504, 0.553) | 0.3226 | Mortality · No clear signal after correction |
+| 83 | FEV1 to FVC ratio | 9,418 / 2,001 / 18,536 | Both ends · turn near 0.8556 ratio | 0.550  (0.515, 0.584) | 0.0128 | Medical evidence · Neither side of the fitted turn has a clear ordering on its own. |
 | 81 | FEV₁ (best baseline value) | 9,614 / 2,022 / 18,664 | Lower | 0.619  (0.591, 0.646) | &lt;0.0001 | Full panel only |
-| 6629 | FEV₁/FEV₆ ratio | 9,411 / 1,999 / 18,485 | Both ends · turn near 0.8639 ratio | 0.552  (0.517, 0.587) | 0.0028 | Medical evidence · Neither side of the fitted turn has a clear ordering on its own. |
+| 6629 | FEV₁/FEV₆ ratio | 9,411 / 1,999 / 18,485 | Both ends · turn near 0.8639 ratio | 0.552  (0.517, 0.587) | 0.0029 | Medical evidence · Neither side of the fitted turn has a clear ordering on its own. |
 | 1275 | First-morning urine albumin | 1,813 / 123 / 631 | Higher | 0.579  (0.458, 0.691) | 1.0000 | Mortality · No clear signal after correction |
-| 1276 | First-morning urine albumin-to-creatinine ratio | 1,813 / 123 / 631 | Higher | 0.654  (0.557, 0.739) | 0.3247 | Mortality · No clear signal after correction |
-| 911 | Five-times sit-to-stand completion time (5×STS) | 1,655 / 313 / 2,222 | Higher | 0.585  (0.519, 0.648) | 0.8371 | Mortality · No clear signal after correction |
-| 132 | Folate | 19,227 / 3,500 / 25,284 | Both ends · turn near 147 nmol/L | 0.555  (0.523, 0.587) | 0.0414 | Full panel only |
+| 1276 | First-morning urine albumin-to-creatinine ratio | 1,813 / 123 / 631 | Higher | 0.654  (0.557, 0.739) | 0.3223 | Mortality · No clear signal after correction |
+| 911 | Five-times sit-to-stand completion time (5×STS) | 1,655 / 313 / 2,222 | Higher | 0.585  (0.519, 0.648) | 0.8353 | Mortality · No clear signal after correction |
+| 132 | Folate | 19,227 / 3,500 / 25,284 | Both ends · turn near 147 nmol/L | 0.555  (0.523, 0.587) | 0.0408 | Full panel only |
 | 82 | Forced vital capacity (best baseline value) | 9,501 / 2,005 / 18,575 | Lower | 0.604  (0.577, 0.630) | &lt;0.0001 | Full panel only |
 | 137 | Free thyroxine | 2,911 / 256 / 930 | Both ends · turn near 0.6956 ng/dL | 0.557  (0.430, 0.677) | 1.0000 | Mortality · No clear signal after correction |
-| 692 | Frontal QRS axis | 7,918 / 2,512 / 22,271 | Both ends · turn near 43.11 degrees | 0.518  (0.494, 0.542) | 0.4292 | Mortality · No clear signal after correction |
+| 692 | Frontal QRS axis | 7,918 / 2,512 / 22,271 | Both ends · turn near 43.11 degrees | 0.518  (0.494, 0.542) | 0.4266 | Mortality · No clear signal after correction |
 | 125 | Gamma-glutamyl transferase | 16,322 / 2,496 / 11,106 | Higher | 0.591  (0.561, 0.620) | &lt;0.0001 | **Term 11** |
 | 7482 | Geriatric Nutritional Risk Index (GNRI) | 25,833 / 4,999 / 47,349 | Lower | 0.558  (0.538, 0.578) | &lt;0.0001 | **Term 20** |
 | 958 | Glucose, refrigerated serum | 19,204 / 3,635 / 25,719 | Both ends · turn near 82.49 mg/dL | 0.570  (0.542, 0.598) | &lt;0.0001 | **Term 14** |
-| 53 | Grip strength | 5,228 / 558 / 3,454 | Lower | 0.558  (0.508, 0.607) | 0.6592 | Mortality · No clear signal after correction |
+| 53 | Grip strength | 5,228 / 558 / 3,454 | Lower | 0.558  (0.508, 0.607) | 0.6561 | Mortality · No clear signal after correction |
 | 94 | HDL cholesterol | 24,362 / 4,298 / 33,319 | Both ends · turn near 76 mg/dL | 0.562  (0.538, 0.586) | &lt;0.0001 | **Term 7** |
 | 6465 | Heart rate variability (high-frequency power) | 39 / 9 / 0 | — | — | — | Mortality · Insufficient comparable pairs or variation to fit and test a curve in separate folds |
 | 6466 | Heart rate variability (low-frequency power) | 39 / 9 / 0 | — | — | — | Mortality · Insufficient comparable pairs or variation to fit and test a curve in separate folds |
@@ -265,92 +271,94 @@ Of 168 linked measurements, 76 passed the mortality test and 43 also passed the 
 | 100 | Hemoglobin | 28,164 / 5,463 / 55,516 | Both ends · turn near 12.7 g/dL | 0.539  (0.520, 0.557) | &lt;0.0001 | **Term 8** |
 | 87 | Hemoglobin A1c | 21,644 / 3,865 / 28,331 | Middle · turn near 10.94 % | 0.570  (0.546, 0.594) | &lt;0.0001 | Medical evidence · Neither side of the fitted turn has a clear ordering on its own. |
 | 21 | Hip circumference | 7,843 / 2,244 / 22,212 | Both ends · turn near 99.47 cm | 0.553  (0.521, 0.585) | 0.0015 | Medical evidence · No general direction or range could be justified for this protocol. |
-| 6603 | Homeostatic Model Assessment of Insulin Resistance (HOMA-IR) | 8,387 / 1,471 / 4,876 | Higher | 0.577  (0.527, 0.625) | 0.0596 | Mortality · No clear signal after correction |
-| 960 | Homocysteine | 8,737 / 1,866 / 7,574 | Higher | 0.558  (0.518, 0.597) | 0.0123 | Full panel only |
+| 6603 | Homeostatic Model Assessment of Insulin Resistance (HOMA-IR) | 8,387 / 1,471 / 4,876 | Higher | 0.577  (0.527, 0.625) | 0.0587 | Mortality · No clear signal after correction |
+| 960 | Homocysteine | 8,737 / 1,866 / 7,574 | Higher | 0.558  (0.518, 0.597) | 0.0122 | Full panel only |
 | 7234 | International normalized ratio | 25 / 6 / 0 | — | — | — | Mortality · No comparable peer pairs |
 | 154 | Intraocular pressure | 1,914 / 572 / 3,504 | Both ends · turn near 11.68 mmHg | 0.444  (0.363, 0.527) | 1.0000 | Mortality · The curve did not beat chance on other development participants |
 | 93 | LDL cholesterol (Friedewald) | 9,978 / 1,850 / 6,548 | Both ends · turn near 94.73 mg/dL | 0.505  (0.466, 0.544) | 1.0000 | Mortality · No clear signal after correction |
-| 7079 | Lipid accumulation product (LAP) | 8,802 / 1,676 / 5,729 | Higher | 0.545  (0.492, 0.596) | 0.6729 | Mortality · No clear signal after correction |
+| 7079 | Lipid accumulation product (LAP) | 8,802 / 1,676 / 5,729 | Higher | 0.545  (0.492, 0.596) | 0.6701 | Mortality · No clear signal after correction |
 | 1098 | Luteinizing hormone | 3,448 / 750 / 8,281 | Higher | 0.529  (0.483, 0.574) | 1.0000 | Mortality · No clear signal after correction |
 | 1022 | Lymphocyte percentage | 19,413 / 3,535 / 25,447 | Both ends · turn near 37.34 percent | 0.553  (0.527, 0.579) | &lt;0.0001 | Medical evidence · No general direction or range could be justified for this protocol. |
-| 133 | Magnesium | 4,388 / 1,248 / 17,585 | Both ends · turn near 2.101 mg/dL | 0.547  (0.505, 0.589) | 0.1616 | Mortality · No clear signal after correction |
-| 104 | Mean corpuscular hemoglobin | 26,322 / 5,067 / 46,703 | Both ends · turn near 29.71 pg | 0.536  (0.514, 0.557) | 0.0743 | Mortality · No clear signal after correction |
-| 105 | Mean corpuscular hemoglobin concentration | 27,462 / 5,377 / 55,316 | Both ends · turn near 34.28 g/dL | 0.527  (0.508, 0.546) | 0.8305 | Mortality · No clear signal after correction |
-| 103 | Mean corpuscular volume | 26,397 / 5,077 / 47,056 | Both ends · turn near 86.72 fL | 0.545  (0.526, 0.563) | 0.0067 | Medical evidence · The supported side alone does not match the expected direction or establish a range. |
+| 133 | Magnesium | 4,388 / 1,248 / 17,585 | Both ends · turn near 2.101 mg/dL | 0.547  (0.505, 0.589) | 0.1601 | Mortality · No clear signal after correction |
+| 104 | Mean corpuscular hemoglobin | 26,322 / 5,067 / 46,703 | Both ends · turn near 29.71 pg | 0.536  (0.514, 0.557) | 0.0734 | Mortality · No clear signal after correction |
+| 105 | Mean corpuscular hemoglobin concentration | 27,462 / 5,377 / 55,316 | Both ends · turn near 34.28 g/dL | 0.527  (0.508, 0.546) | 0.8286 | Mortality · No clear signal after correction |
+| 103 | Mean corpuscular volume | 26,397 / 5,077 / 47,056 | Both ends · turn near 86.72 fL | 0.545  (0.526, 0.563) | 0.0069 | Medical evidence · The supported side alone does not match the expected direction or establish a range. |
 | 7082 | Metabolic score for insulin resistance (METS-IR) | 9,260 / 1,532 / 4,983 | Both ends · turn near 34.48 index | 0.559  (0.514, 0.604) | 0.0006 | Medical evidence · Neither side of the fitted turn has a clear ordering on its own. |
 | 6628 | Mid-arm muscle circumference (skinfold-corrected) | 24,998 / 5,446 / 58,435 | Both ends · turn near 21.53 cm | 0.536  (0.517, 0.554) | &lt;0.0001 | Medical evidence · The supported side alone does not match the expected direction or establish a range. |
-| 884 | Mini-Mental State Examination score | 444 / 173 / 329 | Lower | 0.632  (0.540, 0.716) | 0.0530 | Mortality · No clear signal after correction |
+| 884 | Mini-Mental State Examination score | 444 / 173 / 329 | Lower | 0.632  (0.540, 0.716) | 0.0522 | Mortality · No clear signal after correction |
 | 1040 | Monocyte percentage | 13,974 / 1,675 / 5,996 | Both ends · turn near 8.16 percent | 0.494  (0.454, 0.533) | 1.0000 | Mortality · The curve did not beat chance on other development participants |
 | 6480 | Night-to-night sleep duration variability | 2,109 / 116 / 308 | Higher | 0.490  (0.287, 0.696) | 1.0000 | Mortality · The curve did not beat chance on other development participants |
 | 6481 | Night-to-night sleep onset variability | 2,109 / 116 / 308 | Higher | 0.587  (0.418, 0.737) | 1.0000 | Mortality · No clear signal after correction |
-| 96 | Non-HDL cholesterol | 23,786 / 4,268 / 33,166 | Higher | 0.501  (0.478, 0.523) | 0.7522 | Mortality · No clear signal after correction |
-| 7205 | Occiput-to-wall distance | 1,797 / 76 / 481 | Both ends · turn near 1.301 cm | 0.533  (0.500, 0.565) | 0.1041 | Mortality · No clear signal after correction |
-| 7152 | Onodera prognostic nutritional index | 19,013 / 3,425 / 24,049 | Both ends · turn near 52.09 points | 0.546  (0.512, 0.579) | 0.0153 | Medical evidence · Neither side of the fitted turn has a clear ordering on its own. |
-| 1099 | Parathyroid hormone | 2,994 / 406 / 1,357 | Higher | 0.555  (0.485, 0.623) | 0.8960 | Mortality · No clear signal after correction |
+| 96 | Non-HDL cholesterol | 23,786 / 4,268 / 33,166 | Higher | 0.501  (0.478, 0.523) | 0.7494 | Mortality · No clear signal after correction |
+| 7205 | Occiput-to-wall distance | 1,797 / 76 / 481 | Both ends · turn near 1.301 cm | 0.533  (0.500, 0.565) | 0.1029 | Mortality · No clear signal after correction |
+| 7152 | Onodera prognostic nutritional index | 19,013 / 3,425 / 24,049 | Both ends · turn near 52.09 points | 0.546  (0.512, 0.579) | 0.0152 | Medical evidence · Neither side of the fitted turn has a clear ordering on its own. |
+| 1099 | Parathyroid hormone | 2,994 / 406 / 1,357 | Higher | 0.555  (0.485, 0.623) | 0.8946 | Mortality · No clear signal after correction |
 | 84 | Peak expiratory flow (best baseline value) | 9,995 / 2,245 / 19,603 | Lower | 0.590  (0.562, 0.618) | &lt;0.0001 | **Term 6** |
+| 7227 | Percentage weight loss over six months | 3 / 1 / 0 | — | — | — | Mortality · No comparable peer pairs |
 | 12 | Peripheral oxygen saturation | 48 / 3 / 0 | — | — | — | Mortality · No comparable peer pairs |
-| 107 | Platelet count | 18,940 / 3,424 / 25,206 | Both ends · turn near 238.5 1000 cells/uL | 0.519  (0.495, 0.542) | 0.1820 | Mortality · No clear signal after correction |
-| 112 | Potassium | 19,868 / 3,564 / 24,931 | Both ends · turn near 4.116 mmol/L | 0.535  (0.505, 0.565) | 0.0652 | Mortality · No clear signal after correction |
+| 107 | Platelet count | 18,940 / 3,424 / 25,206 | Both ends · turn near 238.5 1000 cells/uL | 0.519  (0.495, 0.542) | 0.1805 | Mortality · No clear signal after correction |
+| 112 | Potassium | 19,868 / 3,564 / 24,931 | Both ends · turn near 4.116 mmol/L | 0.535  (0.505, 0.565) | 0.0643 | Mortality · No clear signal after correction |
 | 682 | PQ interval | 8,073 / 2,539 / 22,357 | Higher | 0.473  (0.445, 0.501) | 1.0000 | Mortality · The curve did not beat chance on other development participants |
 | 1561 | Protein/Creatinine Ratio | 2 / 1 / 0 | — | — | — | Mortality · No comparable peer pairs |
 | 1064 | Prothrombin time | 25 / 6 / 0 | — | — | — | Mortality · No comparable peer pairs |
-| 690 | QRS duration | 8,101 / 2,558 / 22,661 | Both ends · turn near 95.35 ms | 0.509  (0.492, 0.527) | 0.7396 | Mortality · No clear signal after correction |
-| 691 | QT interval | 7,943 / 2,467 / 21,444 | Both ends · turn near 426.5 ms | 0.546  (0.519, 0.574) | 0.0164 | Medical evidence · No general direction or range could be justified for this protocol. |
+| 690 | QRS duration | 8,101 / 2,558 / 22,661 | Both ends · turn near 95.35 ms | 0.509  (0.492, 0.527) | 0.7367 | Mortality · No clear signal after correction |
+| 691 | QT interval | 7,943 / 2,467 / 21,444 | Both ends · turn near 426.5 ms | 0.546  (0.519, 0.574) | 0.0163 | Medical evidence · No general direction or range could be justified for this protocol. |
+| 7523 | Rate of body weight change | 4,051 / 474 / 6,261 | Both ends · turn near 0.01461 kg/week | 0.586  (0.535, 0.635) | 0.0100 | Medical evidence · No general direction or range could be justified for this protocol. |
 | 165 | Reaction time | 1,950 / 350 / 2,448 | Higher | 0.522  (0.443, 0.599) | 1.0000 | Mortality · No clear signal after correction |
 | 102 | Red blood cell count | 26,419 / 5,083 / 47,099 | Both ends · turn near 4.216 million cells/uL | 0.532  (0.515, 0.549) | &lt;0.0001 | Medical evidence · Neither side of the fitted turn has a clear ordering on its own. |
 | 106 | Red cell distribution width | 18,899 / 3,422 / 25,206 | Middle · turn near 16.8 % | 0.586  (0.559, 0.613) | &lt;0.0001 | **Term 9** |
-| 6636 | Relative fat mass (RFM) | 21,173 / 3,711 / 27,479 | Higher | 0.565  (0.529, 0.601) | 0.0334 | Relative fat mass is monotone in waist divided by height at fixed sex. |
-| 6641 | Relative grip strength per body mass | 5,148 / 543 / 3,357 | Both ends · turn near 0.4418 kg/kg | 0.535  (0.480, 0.590) | 0.5377 | Mortality · No clear signal after correction |
-| 11 | Respiratory rate at examination | 124 / 3 / 0 | — | — | — | Mortality · No comparable peer pairs |
+| 6636 | Relative fat mass (RFM) | 21,173 / 3,711 / 27,479 | Higher | 0.565  (0.529, 0.601) | 0.0328 | Relative fat mass is monotone in waist divided by height at fixed sex. |
+| 6641 | Relative grip strength per body mass | 5,148 / 543 / 3,357 | Both ends · turn near 0.4418 kg/kg | 0.535  (0.480, 0.590) | 0.5349 | Mortality · No clear signal after correction |
 | 7414 | Resting brachial pulse pressure | 26,502 / 4,920 / 40,743 | Both ends · turn near 43.74 mmHg | 0.554  (0.534, 0.574) | &lt;0.0001 | Full panel only |
 | 9 | Resting heart rate | 22,346 / 4,085 / 35,209 | Higher | 0.557  (0.535, 0.579) | &lt;0.0001 | **Term 2** |
 | 7113 | Resting LF/HF heart-rate variability ratio | 39 / 9 / 0 | — | — | — | Mortality · Insufficient comparable pairs or variation to fit and test a curve in separate folds |
-| 847 | Serum C-peptide | 4,490 / 1,176 / 4,387 | Higher | 0.582  (0.539, 0.624) | 0.0125 | Medical evidence · No general direction or range could be justified for this protocol. |
+| 847 | Serum C-peptide | 4,490 / 1,176 / 4,387 | Higher | 0.582  (0.539, 0.624) | 0.0124 | Medical evidence · No general direction or range could be justified for this protocol. |
 | 848 | Serum FSH | 3,445 / 750 / 8,289 | Higher | 0.548  (0.499, 0.596) | 1.0000 | Mortality · No clear signal after correction |
-| 127 | Serum iron | 25,203 / 4,796 / 47,181 | Both ends · turn near 116.3 µg/dL | 0.533  (0.509, 0.557) | 0.0158 | Medical evidence · The supported side alone does not match the expected direction or establish a range. |
-| 965 | Serum lactate dehydrogenase | 18,588 / 3,347 / 24,301 | Higher | 0.552  (0.523, 0.580) | 0.0219 | Full panel only |
-| 850 | Serum phosphorus | 20,797 / 3,885 / 27,621 | Both ends · turn near 4.062 mg/dL | 0.495  (0.472, 0.518) | 0.1769 | Mortality · The curve did not beat chance on other development participants |
+| 127 | Serum iron | 25,203 / 4,796 / 47,181 | Both ends · turn near 116.3 µg/dL | 0.533  (0.509, 0.557) | 0.0157 | Medical evidence · The supported side alone does not match the expected direction or establish a range. |
+| 965 | Serum lactate dehydrogenase | 18,588 / 3,347 / 24,301 | Higher | 0.552  (0.523, 0.580) | 0.0215 | Full panel only |
+| 850 | Serum phosphorus | 20,797 / 3,885 / 27,621 | Both ends · turn near 4.062 mg/dL | 0.495  (0.472, 0.518) | 0.1753 | Mortality · The curve did not beat chance on other development participants |
 | 1100 | Serum progesterone | 0 / 0 / 0 | — | — | — | Mortality · No linked development readings |
 | 1208 | Serum Total IgE antibody, | 1,525 / 178 / 557 | Higher | 0.503  (0.425, 0.582) | 1.0000 | Mortality · No clear signal after correction |
 | 1104 | Sex hormone-binding globulin | 1,589 / 79 / 288 | Lower | 0.409  (0.279, 0.553) | 1.0000 | Mortality · The curve did not beat chance on other development participants |
 | 7479 | Simple reaction time variability | 1,950 / 350 / 2,448 | Higher | 0.514  (0.457, 0.570) | 1.0000 | Mortality · No clear signal after correction |
 | 6472 | Six-minute walk distance (6MWD) | 13 / 1 / 0 | — | — | — | Mortality · No comparable peer pairs |
-| 7066 | Sleep midpoint variability | 2,109 / 116 / 308 | Middle · turn near 186.1 min | 0.660  (0.511, 0.783) | 0.1386 | Mortality · No clear signal after correction |
-| 75 | Sleep Regularity Index | 2,849 / 168 / 577 | Middle · turn near 23.91 index (100 = perfectly regular) | 0.686  (0.570, 0.783) | 0.1460 | Mortality · No clear signal after correction |
+| 7066 | Sleep midpoint variability | 2,109 / 116 / 308 | Middle · turn near 186.1 min | 0.660  (0.511, 0.783) | 0.1373 | Mortality · No clear signal after correction |
+| 75 | Sleep Regularity Index | 2,849 / 168 / 577 | Middle · turn near 23.91 index (100 = perfectly regular) | 0.686  (0.570, 0.783) | 0.1447 | Mortality · No clear signal after correction |
 | 111 | Sodium | 19,965 / 3,566 / 24,938 | Both ends · turn near 142.6 mmol/L | 0.525  (0.498, 0.552) | 0.0002 | Medical evidence · The supported side alone does not match the expected direction or establish a range. |
 | 1239 | Spot urine albumin concentration | 19,370 / 3,445 / 26,153 | Middle · turn near 344.2 mg/L | 0.594  (0.564, 0.624) | &lt;0.0001 | Full panel only |
-| 438 | Subscapular Skinfold | 23,647 / 5,206 / 55,482 | Both ends · turn near 21.65 mm | 0.525  (0.507, 0.543) | 0.0943 | Mortality · No clear signal after correction |
+| 438 | Subscapular Skinfold | 23,647 / 5,206 / 55,482 | Both ends · turn near 21.65 mm | 0.525  (0.507, 0.543) | 0.0932 | Mortality · No clear signal after correction |
 | 447 | Suprailiac skinfold | 5,116 / 1,700 / 16,432 | Both ends · turn near 14.4 mm | 0.520  (0.475, 0.564) | 1.0000 | Mortality · No clear signal after correction |
 | 7 | Systolic blood pressure (resting mean) | 26,612 / 4,945 / 41,088 | Both ends · turn near 109 mmHg | 0.562  (0.537, 0.586) | &lt;0.0001 | **Term 1** |
-| 29 | Thigh circumference | 11,520 / 2,808 / 22,098 | Both ends · turn near 49.22 cm | 0.541  (0.512, 0.570) | 0.0058 | Medical evidence · The supported direction covers only an outer part of the distribution. |
-| 136 | Thyroid-stimulating hormone | 9,393 / 2,281 / 19,341 | Both ends · turn near 1.296 mIU/L | 0.513  (0.484, 0.543) | 0.9056 | Mortality · No clear signal after correction |
+| 29 | Thigh circumference | 11,520 / 2,808 / 22,098 | Both ends · turn near 49.22 cm | 0.541  (0.512, 0.570) | 0.0059 | Medical evidence · The supported direction covers only an outer part of the distribution. |
+| 136 | Thyroid-stimulating hormone | 9,393 / 2,281 / 19,341 | Both ends · turn near 1.296 mIU/L | 0.513  (0.484, 0.543) | 0.9043 | Mortality · No clear signal after correction |
 | 6705 | Timed urine creatinine clearance | 5,020 / 266 / 1,127 | Both ends · turn near 101.8 mL/min | 0.534  (0.461, 0.606) | 1.0000 | Mortality · No clear signal after correction |
-| 122 | Total bilirubin | 18,569 / 3,350 / 24,321 | Both ends · turn near 0.6781 mg/dL | 0.520  (0.494, 0.546) | 0.7771 | Mortality · No clear signal after correction |
-| 95 | Total cholesterol | 29,889 / 5,849 / 59,951 | Both ends · turn near 245.7 mg/dL | 0.521  (0.502, 0.541) | 0.1201 | Mortality · No clear signal after correction |
+| 122 | Total bilirubin | 18,569 / 3,350 / 24,321 | Both ends · turn near 0.6781 mg/dL | 0.520  (0.494, 0.546) | 0.7744 | Mortality · No clear signal after correction |
+| 95 | Total cholesterol | 29,889 / 5,849 / 59,951 | Both ends · turn near 245.7 mg/dL | 0.521  (0.502, 0.541) | 0.1189 | Mortality · No clear signal after correction |
 | 128 | Total iron-binding capacity | 17,798 / 4,273 / 44,002 | Higher | 0.491  (0.472, 0.510) | 1.0000 | Mortality · The curve did not beat chance on other development participants |
-| 124 | Total protein | 23,072 / 4,626 / 41,846 | Both ends · turn near 7.084 g/dL | 0.528  (0.503, 0.553) | 0.0679 | Mortality · No clear signal after correction |
+| 124 | Total protein | 23,072 / 4,626 / 41,846 | Both ends · turn near 7.084 g/dL | 0.528  (0.503, 0.553) | 0.0670 | Mortality · No clear signal after correction |
 | 138 | Total testosterone | 3,436 / 173 / 696 | Higher | 0.534  (0.460, 0.607) | 1.0000 | Mortality · No clear signal after correction |
 | 1454 | Transferrin | 8 / 4 / 0 | — | — | — | Mortality · No comparable peer pairs |
-| 129 | Transferrin saturation | 17,704 / 4,233 / 43,221 | Both ends · turn near 33.34 % | 0.539  (0.514, 0.563) | 0.0346 | Medical evidence · The supported side alone does not match the expected direction or establish a range. |
+| 129 | Transferrin saturation | 17,704 / 4,233 / 43,221 | Both ends · turn near 33.34 % | 0.539  (0.514, 0.563) | 0.0341 | Medical evidence · The supported side alone does not match the expected direction or establish a range. |
 | 474 | Triceps skinfold thickness | 25,024 / 5,457 / 58,618 | Both ends · turn near 20.04 mm | 0.529  (0.511, 0.547) | &lt;0.0001 | Medical evidence · The supported side alone does not match the expected direction or establish a range. |
-| 7080 | Triglyceride-to-HDL cholesterol ratio | 10,114 / 1,894 / 6,802 | Higher | 0.559  (0.516, 0.601) | 0.3913 | Mortality · No clear signal after correction |
-| 97 | Triglycerides (fasting panel) | 10,316 / 1,938 / 7,144 | Higher | 0.552  (0.509, 0.594) | 0.7995 | Mortality · No clear signal after correction |
-| 1235 | Triglycerides (routine serum panel) | 17,813 / 2,830 / 12,737 | Higher | 0.553  (0.518, 0.587) | 0.0077 | Full panel only |
-| 6626 | Triglyceride–glucose index (TyG) | 9,612 / 1,632 / 5,651 | Higher | 0.576  (0.532, 0.619) | 0.0233 | Full panel only |
+| 7080 | Triglyceride-to-HDL cholesterol ratio | 10,114 / 1,894 / 6,802 | Higher | 0.559  (0.516, 0.601) | 0.3887 | Mortality · No clear signal after correction |
+| 97 | Triglycerides (fasting panel) | 10,316 / 1,938 / 7,144 | Higher | 0.552  (0.509, 0.594) | 0.7971 | Mortality · No clear signal after correction |
+| 1235 | Triglycerides (routine serum panel) | 17,813 / 2,830 / 12,737 | Higher | 0.553  (0.518, 0.587) | 0.0079 | Full panel only |
+| 6626 | Triglyceride–glucose index (TyG) | 9,612 / 1,632 / 5,651 | Higher | 0.576  (0.532, 0.619) | 0.0229 | Full panel only |
 | 7083 | Triglyceride–glucose index × BMI (TyG-BMI) | 9,450 / 1,569 / 5,279 | Both ends · turn near 174.8 index | 0.572  (0.526, 0.616) | 0.0028 | Full panel only |
 | 7084 | Triglyceride–glucose index × waist circumference (TyG-WC) | 8,166 / 1,387 / 4,390 | Both ends · turn near 600.7 index | 0.557  (0.495, 0.617) | 0.0010 | Full panel only |
-| 7085 | Triglyceride–glucose index × waist-to-height ratio (TyG-WHtR) | 8,154 / 1,380 / 4,376 | Both ends · turn near 3.627 index | 0.552  (0.486, 0.617) | 0.0078 | Full panel only |
-| 1113 | Triiodothyronine (T3), free | 2,909 / 256 / 930 | Both ends · turn near 3.112 pg/mL | 0.538  (0.415, 0.657) | 0.7995 | Mortality · No clear signal after correction |
-| 966 | Two-hour plasma glucose (OGTT) | 4,953 / 902 / 3,280 | Higher | 0.551  (0.498, 0.603) | 0.0102 | Full panel only |
+| 7085 | Triglyceride–glucose index × waist-to-height ratio (TyG-WHtR) | 8,154 / 1,380 / 4,376 | Both ends · turn near 3.627 index | 0.552  (0.486, 0.617) | 0.0080 | Full panel only |
+| 1113 | Triiodothyronine (T3), free | 2,909 / 256 / 930 | Both ends · turn near 3.112 pg/mL | 0.538  (0.415, 0.657) | 0.7971 | Mortality · No clear signal after correction |
+| 966 | Two-hour plasma glucose (OGTT) | 4,953 / 902 / 3,280 | Higher | 0.551  (0.498, 0.603) | 0.0101 | Full panel only |
 | 28 | Upper arm circumference | 29,951 / 5,877 / 62,464 | Both ends · turn near 27.53 cm | 0.544  (0.526, 0.562) | &lt;0.0001 | **Term 4** |
 | 864 | Urate | 21,555 / 3,948 / 28,314 | Higher | 0.557  (0.536, 0.578) | &lt;0.0001 | **Term 13** |
 | 118 | Urine albumin-to-creatinine ratio | 19,370 / 3,445 / 26,153 | Middle · turn near 360.5 mg/g | 0.594  (0.563, 0.625) | &lt;0.0001 | Medical evidence · Neither side of the fitted turn has a clear ordering on its own. |
-| 6640 | Visceral adiposity index (VAI) | 8,714 / 1,632 / 5,429 | Higher | 0.557  (0.507, 0.605) | 0.3411 | Mortality · No clear signal after correction |
+| 142 | Urine concentration (specific gravity) | 1,528 / 160 / 628 | Both ends · turn near 1.018 ratio | 0.484  (0.371, 0.599) | 1.0000 | Mortality · The curve did not beat chance on other development participants |
+| 6640 | Visceral adiposity index (VAI) | 8,714 / 1,632 / 5,429 | Higher | 0.557  (0.507, 0.605) | 0.3388 | Mortality · No clear signal after correction |
 | 131 | Vitamin B12 | 11,192 / 2,176 / 9,537 | Both ends · turn near 470.7 pg/mL | 0.498  (0.460, 0.537) | 1.0000 | Mortality · The curve did not beat chance on other development participants |
-| 2719 | VLDL cholesterol (estimated from triglycerides) | 10,173 / 1,892 / 6,865 | Middle · turn near 64.78 mg/dL | 0.543  (0.502, 0.584) | 0.1192 | Mortality · No clear signal after correction |
+| 2719 | VLDL cholesterol (estimated from triglycerides) | 10,173 / 1,892 / 6,865 | Middle · turn near 64.78 mg/dL | 0.543  (0.502, 0.584) | 0.1179 | Mortality · No clear signal after correction |
 | 20 | Waist circumference | 21,220 / 3,742 / 27,716 | Both ends · turn near 74.22 cm | 0.562  (0.527, 0.596) | 0.0003 | **Term 3** |
-| 31 | Waist-to-height ratio | 21,173 / 3,711 / 27,479 | Higher | 0.565  (0.529, 0.601) | 0.0334 | **Term 5** |
-| 32 | Waist-to-hip ratio | 7,831 / 2,237 / 22,089 | Higher | 0.586  (0.556, 0.615) | 0.0030 | Full panel only |
+| 31 | Waist-to-height ratio | 21,173 / 3,711 / 27,479 | Higher | 0.565  (0.529, 0.601) | 0.0328 | **Term 5** |
+| 32 | Waist-to-hip ratio | 7,831 / 2,237 / 22,089 | Higher | 0.586  (0.556, 0.615) | 0.0031 | Full panel only |
 | 7048 | Waist-to-thigh circumference ratio | 11,481 / 2,797 / 21,977 | Higher | 0.600  (0.566, 0.634) | 0.0001 | Full panel only |
 | 73 | Wake after sleep onset | 2,109 / 116 / 308 | Higher | 0.589  (0.483, 0.687) | 1.0000 | Mortality · No clear signal after correction |
 | 7052 | Weight-adjusted waist index (WWI) | 21,074 / 3,683 / 26,829 | Higher | 0.580  (0.552, 0.606) | &lt;0.0001 | **Term 19** |
@@ -396,6 +404,8 @@ We recorded the adverse direction or range separately, then compared it with the
 | 30 · Calf circumference | **Low**. A small calf circumference can indicate low muscle mass. Fat and edema can mask this. [Source 1](https://pubmed.ncbi.nlm.nih.gov/33742191/) · [Source 2](https://pubmed.ncbi.nlm.nih.gov/30312372/) | — | Keep · The supported side spans the median and agrees with the expected ordering. The other tail is unresolved. The bend is not a target. |
 | 867 · CERAD delayed word recall | **Low**. Recalling fewer words under the same testing conditions can indicate poorer verbal learning or memory. Language and familiarity matter. [Source 1](https://pubmed.ncbi.nlm.nih.gov/21198445/) · [Source 2](https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2013/DataFiles/CFQ_H.htm) | — | — |
 | 868 · CERAD immediate word recall | **Low**. Recalling fewer words under the same testing conditions can indicate poorer verbal learning or memory. Language and familiarity matter. [Source 1](https://pubmed.ncbi.nlm.nih.gov/21198445/) · [Source 2](https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2013/DataFiles/CFQ_H.htm) | — | — |
+| 7524 · Change in body mass index | **No clear direction**. Change in BMI has no universal target across starting weights and intentions. Modest planned loss can benefit an adult with excess weight. Unintended loss can signal illness or malnutrition. The change alone cannot distinguish them. [Source 1](https://www.nice.org.uk/guidance/cg32/chapter/Recommendations) · [Source 2](https://www.cdc.gov/healthy-weight-growth/losing-weight/index.html) | Remove · No general direction or range could be justified for this protocol. | Remove · No general direction or range could be justified for this protocol. |
+| 7522 · Change in measured body weight | **No clear direction**. Weight change has no universal target across starting weights and intentions. Modest planned loss can benefit an adult with excess weight. Unintended loss can signal illness or malnutrition. The change alone cannot distinguish them. [Source 1](https://www.nice.org.uk/guidance/cg32/chapter/Recommendations) · [Source 2](https://www.cdc.gov/healthy-weight-growth/losing-weight/index.html) | Remove · No general direction or range could be justified for this protocol. | Remove · No general direction or range could be justified for this protocol. |
 | 113 · Chloride | **Outside a healthy range**. Electrolyte and acid–base disturbances can cause harm at both extremes. [Source 1](https://medlineplus.gov/lab-tests/basic-metabolic-panel-bmp/) · [Source 2](https://medlineplus.gov/lab-tests/potassium-blood-test/) · [Source 3](https://medlineplus.gov/lab-tests/comprehensive-metabolic-panel-cmp/) | Remove · The supported side alone does not match the expected direction or establish a range. | Remove · The supported side alone does not match the expected direction or establish a range. |
 | 1226 · Cholesterol Ratio | **High**. A higher ratio indicates a less favorable balance of triglycerides or cholesterol relative to HDL. The logarithm preserves ordering. [Source 1](https://pubmed.ncbi.nlm.nih.gov/41794633/) · [Source 2](https://pubmed.ncbi.nlm.nih.gov/37046893/) | — | Keep · The overall ordering agrees with the expected adverse direction. |
 | 7074 · Combined handgrip strength | **Low**. Weaker grip indicates reduced strength. Both hands contribute to the combined result. High scores need not imply further benefit. [Source 1](https://pubmed.ncbi.nlm.nih.gov/30312372/) · [Source 2](https://www.clinicalnutritionjournal.com/article/S0261-5614%2822%2900331-4/fulltext) | Keep · The overall ordering agrees with the expected adverse direction. | — |
@@ -463,6 +473,7 @@ We recorded the adverse direction or range separately, then compared it with the
 | 7152 · Onodera prognostic nutritional index | **Low**. Low albumin or few circulating lymphocytes can indicate illness or nutritional risk. This index mixes immune and nutritional status. A high lymphocyte count alone need not be favorable. [Source 1](https://pubmed.ncbi.nlm.nih.gov/27215530/) · [Source 2](https://pubmed.ncbi.nlm.nih.gov/36761215/) · [Source 3](https://medlineplus.gov/ency/article/003657.htm) | Remove · The supported direction covers only an outer part of the distribution. | Remove · Neither side of the fitted turn has a clear ordering on its own. |
 | 1099 · Parathyroid hormone | **Outside a healthy range**. Excess and deficient parathyroid hormone can both disrupt calcium homeostasis. [Source 1](https://medlineplus.gov/ency/article/003690.htm) | — | — |
 | 84 · Peak expiratory flow (best baseline value) | **Low**. Lower peak flow can indicate airflow limitation or reduced respiratory effort. [Source 1](https://pubmed.ncbi.nlm.nih.gov/4008033/) | Keep · The overall ordering agrees with the expected adverse direction. | Keep · The overall ordering agrees with the expected adverse direction. |
+| 7227 · Percentage weight loss over six months | **No clear direction**. Percentage weight loss over six months has no universal target across starting weights and intentions. Modest planned loss can benefit an adult with excess weight. Unintended loss can signal illness or malnutrition. The change alone cannot distinguish them. [Source 1](https://www.nice.org.uk/guidance/cg32/chapter/Recommendations) · [Source 2](https://www.cdc.gov/healthy-weight-growth/losing-weight/index.html) | — | — |
 | 12 · Peripheral oxygen saturation | **Low**. Low peripheral saturation can signal poor oxygenation. Supplemental oxygen and chronic respiratory disease complicate comparisons. [Source 1](https://rcp.ac.uk/media/alxev00t/news2-chart-1_the-news-scoring-system_0_0.pdf#page=1) | — | — |
 | 107 · Platelet count | **Outside a healthy range**. Both too few and too many circulating platelets can indicate disease. [Source 1](https://www.nhlbi.nih.gov/health/blood-tests) · [Source 2](https://medlineplus.gov/ency/article/003642.htm) | Remove · Neither side of the fitted turn has a clear ordering on its own. | — |
 | 112 · Potassium | **Outside a healthy range**. Electrolyte and acid–base disturbances can cause harm at both extremes. [Source 1](https://medlineplus.gov/lab-tests/basic-metabolic-panel-bmp/) · [Source 2](https://medlineplus.gov/lab-tests/potassium-blood-test/) · [Source 3](https://medlineplus.gov/lab-tests/comprehensive-metabolic-panel-cmp/) | — | — |
@@ -473,12 +484,12 @@ We recorded the adverse direction or range separately, then compared it with the
 | 1064 · Prothrombin time | **No clear direction**. Prolonged clotting times can reflect disease or intended anticoagulant therapy. Targets depend on the indication. [Source 1](https://medlineplus.gov/lab-tests/prothrombin-time-test-and-inr-ptinr/) · [Source 2](https://medlineplus.gov/lab-tests/partial-thromboplastin-time-ptt-test/) | — | — |
 | 690 · QRS duration | **High**. Wider QRS can indicate ventricular conduction delay. [Source 1](https://pubmed.ncbi.nlm.nih.gov/3835094/) | Remove · The supported direction covers only an outer part of the distribution. | — |
 | 691 · QT interval | **No clear direction**. The raw QT interval changes with heart rate. A rate-corrected reference cannot be transferred to raw QT alone. [Source 1](https://pubmed.ncbi.nlm.nih.gov/40958331/) | — | Remove · No general direction or range could be justified for this protocol. |
+| 7523 · Rate of body weight change | **No clear direction**. Average weight change per week has no universal target across starting weights and intentions. Modest planned loss can benefit an adult with excess weight. Unintended loss can signal illness or malnutrition. The change alone cannot distinguish them. [Source 1](https://www.nice.org.uk/guidance/cg32/chapter/Recommendations) · [Source 2](https://www.cdc.gov/healthy-weight-growth/losing-weight/index.html) | Remove · No general direction or range could be justified for this protocol. | Remove · No general direction or range could be justified for this protocol. |
 | 165 · Reaction time | **High**. Longer response times mean slower visual and motor responses under fixed test conditions. Device delay can also slow the recorded response. [Source 1](https://pubmed.ncbi.nlm.nih.gov/25859198/) · [Source 2](https://pubmed.ncbi.nlm.nih.gov/31408867/) | — | — |
 | 102 · Red blood cell count | **Outside a healthy range**. Low red cell measures can indicate anemia. High concentrations can reflect hemoconcentration or excess red cells. [Source 1](https://medlineplus.gov/ency/article/003642.htm) · [Source 2](https://www.nhlbi.nih.gov/health/blood-tests) | Remove · The supported side alone does not match the expected direction or establish a range. | Remove · Neither side of the fitted turn has a clear ordering on its own. |
 | 106 · Red cell distribution width | **High**. More variation in red cell size can accompany disordered red cell production or anemia. [Source 1](https://medlineplus.gov/lab-tests/rdw-red-cell-distribution-width/) | Keep · The supported side spans the median and agrees with the expected ordering. The other tail is unresolved. The bend is not a target. | Keep · The supported side spans the median and agrees with the expected ordering. The other tail is unresolved. The bend is not a target. |
 | 6636 · Relative fat mass (RFM) | **High**. A higher index reflects a larger waist relative to height for the same sex. This is a proxy for adiposity. [Source 1](https://pubmed.ncbi.nlm.nih.gov/43058573/) · [Source 2](https://pubmed.ncbi.nlm.nih.gov/23519954/) · [Source 3](https://www.nice.org.uk/guidance/ng246/chapter/Identifying-and-assessing-overweight-obesity-and-central-adiposity) | Keep · The supported side spans the median and agrees with the expected ordering. The other tail is unresolved. The bend is not a target. | Keep · The overall ordering agrees with the expected adverse direction. |
 | 6641 · Relative grip strength per body mass | **Low**. Low grip for body weight can indicate limited strength relative to the mass a person moves. [Source 1](https://pubmed.ncbi.nlm.nih.gov/26689977/) · [Source 2](https://pubmed.ncbi.nlm.nih.gov/30312372/) | Keep · The supported side spans the median and agrees with the expected ordering. The other tail is unresolved. The bend is not a target. | — |
-| 11 · Respiratory rate at examination | **Outside a healthy range**. Deviations in either direction from the usual adult vital sign range can indicate acute illness. The early warning score does not define a long-term optimum. [Source 1](https://rcp.ac.uk/media/alxev00t/news2-chart-1_the-news-scoring-system_0_0.pdf#page=1) | — | — |
 | 7414 · Resting brachial pulse pressure | **High or both extremes**. Wider resting pulse pressure can reflect stiffer arteries. Pulse pressure alone does not establish the cause or an optimal pressure. [Source 1](https://pubmed.ncbi.nlm.nih.gov/11025786/) · [Source 2](https://www.heart.org/en/health-topics/high-blood-pressure/understanding-blood-pressure-readings/) | Keep · The overall ordering agrees with the expected adverse direction. | Keep · The supported side spans the median and agrees with the expected ordering. The other tail is unresolved. The bend is not a target. |
 | 9 · Resting heart rate | **High or both extremes**. A persistently rapid pulse can signal stress or disease. A very slow pulse can signal conduction disease, though training can also lower it. [Source 1](https://pubmed.ncbi.nlm.nih.gov/26598376/) · [Source 2](https://www.heart.org/en/health-topics/arrhythmia/about-arrhythmia/bradycardia--slow-heart-rate) | Keep · The overall ordering agrees with the expected adverse direction. | Keep · The overall ordering agrees with the expected adverse direction. |
 | 7113 · Resting LF/HF heart-rate variability ratio | **No clear direction**. Either frequency band can change the ratio. Physiological evidence does not support a general rule that a higher or lower ratio is healthier. [Source 1](https://pubmed.ncbi.nlm.nih.gov/23445494/) · [Source 2](https://pubmed.ncbi.nlm.nih.gov/21890520/) | — | — |
@@ -522,6 +533,7 @@ We recorded the adverse direction or range separately, then compared it with the
 | 28 · Upper arm circumference | **Low or both extremes**. A small upper arm can signal undernutrition. Large values may reflect adipose tissue as well as muscle. [Source 1](https://pubmed.ncbi.nlm.nih.gov/32799964/) | Keep · Both sides support higher risk away from the trough. Its location is uncertain. | Keep · Both sides support higher risk away from the trough. Its location is uncertain. |
 | 864 · Urate | **High**. High urate favors crystal formation. This does not establish a mortality benefit from lowering it. [Source 1](https://medlineplus.gov/lab-tests/uric-acid-test/) | — | Keep · The overall ordering agrees with the expected adverse direction. |
 | 118 · Urine albumin-to-creatinine ratio | **High**. A high urine albumin-to-creatinine ratio indicates greater albumin leakage and can signal kidney damage. [Source 1](https://kdigo.org/wp-content/uploads/2026/04/KDIGO-2024-CKD-Guideline.pdf#page=76) · [Source 2](https://pubmed.ncbi.nlm.nih.gov/25710660/) | Keep · The supported side spans the median and agrees with the expected ordering. The other tail is unresolved. The bend is not a target. | Remove · Neither side of the fitted turn has a clear ordering on its own. |
+| 142 · Urine concentration (specific gravity) | **No clear direction**. A concentrated spot sample can reflect fluid restriction or dissolved solutes. Dilution can follow a drink or impaired kidney concentration. Without sampling conditions there is no general favorable direction or interval for this single reading. [Source 1](https://pubmed.ncbi.nlm.nih.gov/25386829/) · [Source 2](https://medlineplus.gov/ency/article/003608.htm) | — | — |
 | 6640 · Visceral adiposity index (VAI) | **High**. High values combine abdominal adiposity with an adverse lipid profile. [Source 1](https://pubmed.ncbi.nlm.nih.gov/23855278/) | — | — |
 | 131 · Vitamin B12 | **Low or both extremes**. Insufficient B12 can cause neurological and blood disorders. High levels can accompany illness or supplementation. [Source 1](https://pubmed.ncbi.nlm.nih.gov/40961307/) · [Source 2](https://pubmed.ncbi.nlm.nih.gov/43030445/) | — | — |
 | 2719 · VLDL cholesterol (estimated from triglycerides) | **High**. High triglycerides and triglyceride-rich lipoproteins can signal metabolic risk. Estimated VLDL here scales the triglyceride value. [Source 1](https://eas-society.org/wp-content/uploads/2022/05/2019_EAS-ESC_Guidelines_dyslipidaemia_ATH.pdf#page=14) | — | — |
@@ -593,6 +605,14 @@ Each row gives the first failed check or the role in the score. A term number re
 | 89 | CGM time in range (70–180 mg/dL) | Data · No matched data | Data · No matched data | [BMJ Open Diabetes Res Care · 2022](https://pubmed.ncbi.nlm.nih.gov/34980591/) |
 | 6486 | CGM time in tight range (70–140 mg/dL) | Data · No matched data | Data · No matched data | [Diabetes Obes Metab · 2026](https://pubmed.ncbi.nlm.nih.gov/41024422/) |
 | 6530 | Chair sit-and-reach distance | Data · No matched data | Data · No matched data | [J Sports Sci Med · 2014](https://pubmed.ncbi.nlm.nih.gov/24570599/) |
+| 7549 | Change in 25-hydroxyvitamin D during supplementation | Data · No matched data | Data · No matched data | [Nutrition · 2014](https://pubmed.ncbi.nlm.nih.gov/24993750/) |
+| 7524 | Change in body mass index | Medical evidence · No general direction or range could be justified for this protocol. | Medical evidence · No general direction or range could be justified for this protocol. | [Br J Nutr · 2020](https://pubmed.ncbi.nlm.nih.gov/32576318/) |
+| 7528 | Change in chest circumference | Data · No matched data | Data · No matched data | [Nutrients · 2026](https://pmc.ncbi.nlm.nih.gov/articles/PMC13567585/) |
+| 7522 | Change in measured body weight | Medical evidence · No general direction or range could be justified for this protocol. | Medical evidence · No general direction or range could be justified for this protocol. | [Br J Nutr · 2020](https://pubmed.ncbi.nlm.nih.gov/32576318/) |
+| 7527 | Change in relaxed upper arm circumference | Data · No matched data | Data · No matched data | [PLoS One · 2025](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0319843) |
+| 7526 | Change in thigh circumference | Data · No matched data | Data · No matched data | [Life · 2026](https://www.mdpi.com/2075-1729/16/12/2120) |
+| 7525 | Change in waist circumference | Data · No matched data | Data · No matched data | [Br J Nutr · 2020](https://pubmed.ncbi.nlm.nih.gov/32576318/) |
+| 23 | Chest circumference | Data · No matched data | Data · No matched data | [Nutrients · 2026](https://pmc.ncbi.nlm.nih.gov/articles/PMC13567585/) |
 | 113 | Chloride | Medical evidence · The supported side alone does not match the expected direction or establish a range. | Medical evidence · The supported side alone does not match the expected direction or establish a range. | [PLoS One · 2025](https://pubmed.ncbi.nlm.nih.gov/41325394/) |
 | 1226 | Cholesterol Ratio | Mortality · No clear signal after correction | Full panel only | [Nutr Metab Cardiovasc Dis · 2023](https://pubmed.ncbi.nlm.nih.gov/36737357/) |
 | 7074 | Combined handgrip strength | Full panel only | Mortality · No clear signal after correction | [Clin Nutr · 2022](https://www.clinicalnutritionjournal.com/article/S0261-5614%2822%2900331-4/fulltext) |
@@ -675,7 +695,6 @@ Each row gives the first failed check or the role in the score. A term number re
 | 103 | Mean corpuscular volume | Medical evidence · The supported side alone does not match the expected direction or establish a range. | Medical evidence · The supported side alone does not match the expected direction or establish a range. | [Scand J Clin Lab Invest · 2000](https://pubmed.ncbi.nlm.nih.gov/10757449/) |
 | 6554 | Mean home diastolic blood pressure | Data · No matched data | Data · No matched data | [J Hypertens · 2012](https://pubmed.ncbi.nlm.nih.gov/22241136/) |
 | 6553 | Mean home systolic blood pressure | Data · No matched data | Data · No matched data | [J Hypertens · 2012](https://pubmed.ncbi.nlm.nih.gov/22241136/) |
-| 7099 | Mean walking step width | Data · No matched data | Data · No matched data | [Sci Rep · 2021](https://pmc.ncbi.nlm.nih.gov/articles/PMC7804291/) |
 | 146 | Menstrual cycle length | Data · No matched data | Data · No matched data | [Fertil Steril · 2024](https://pubmed.ncbi.nlm.nih.gov/38936536/) |
 | 7082 | Metabolic score for insulin resistance (METS-IR) | Full panel only | Medical evidence · Neither side of the fitted turn has a clear ordering on its own. | [Front Endocrinol (Lausanne) · 2025](https://pubmed.ncbi.nlm.nih.gov/41180178/) |
 | 6628 | Mid-arm muscle circumference (skinfold-corrected) | Full panel only | Medical evidence · The supported side alone does not match the expected direction or establish a range. | [J Cachexia Sarcopenia Muscle · 2023](https://pubmed.ncbi.nlm.nih.gov/37209044/) |
@@ -697,7 +716,7 @@ Each row gives the first failed check or the role in the score. A term number re
 | 1099 | Parathyroid hormone | Mortality · No clear signal after correction | Mortality · No clear signal after correction | [J Orthop Surg Res · 2025](https://pubmed.ncbi.nlm.nih.gov/41185019/) |
 | 16 | Peak exercise heart rate | Data · No matched data | Data · No matched data | [J Am Coll Cardiol · 2001](https://pubmed.ncbi.nlm.nih.gov/11153730/) |
 | 84 | Peak expiratory flow (best baseline value) | **Term 7** | **Term 6** | [Environ Res · 2021](https://pubmed.ncbi.nlm.nih.gov/33031812/) |
-| 7227 | Percentage weight loss over six months | Data · No matched data | Data · No matched data | [Gastrointest Endosc · 2025](https://pubmed.ncbi.nlm.nih.gov/40711436/) |
+| 7227 | Percentage weight loss over six months | Mortality · No comparable peer pairs | Mortality · No comparable peer pairs | [Gastrointest Endosc · 2025](https://pubmed.ncbi.nlm.nih.gov/40711436/) |
 | 12 | Peripheral oxygen saturation | Mortality · Insufficient comparable pairs or variation to fit and test a curve in separate folds | Mortality · No comparable peer pairs | [BMC Med · 2022](https://pubmed.ncbi.nlm.nih.gov/35971142/) |
 | 107 | Platelet count | Medical evidence · Neither side of the fitted turn has a clear ordering on its own. | Mortality · No clear signal after correction | [World Neurosurg · 2022](https://pubmed.ncbi.nlm.nih.gov/34653708/) |
 | 112 | Potassium | Mortality · No clear signal after correction | Mortality · No clear signal after correction | [Int J Clin Pract · 2020](https://pubmed.ncbi.nlm.nih.gov/31532067/) |
@@ -709,18 +728,19 @@ Each row gives the first failed check or the role in the score. A term number re
 | 895 | Psychomotor vigilance lapses | Data · No matched data | Data · No matched data | [Sleep Adv · 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC10104355/) |
 | 690 | QRS duration | Medical evidence · The supported direction covers only an outer part of the distribution. | Mortality · No clear signal after correction | [Hum Mol Genet · 2016](https://pubmed.ncbi.nlm.nih.gov/27577874/) |
 | 691 | QT interval | Mortality · No clear signal after correction | Medical evidence · No general direction or range could be justified for this protocol. | [PLoS Med · 2020](https://pubmed.ncbi.nlm.nih.gov/32134952/) |
+| 7523 | Rate of body weight change | Medical evidence · No general direction or range could be justified for this protocol. | Medical evidence · No general direction or range could be justified for this protocol. | [Br J Nutr · 2020](https://pubmed.ncbi.nlm.nih.gov/32576318/) |
 | 165 | Reaction time | Mortality · No clear signal after correction | Mortality · No clear signal after correction | [Dement Geriatr Cogn Disord · 2019](https://pubmed.ncbi.nlm.nih.gov/31408867/) |
 | 7100 | Reactive strength index from a drop jump | Data · No matched data | Data · No matched data | [Sports (Basel) · 2026](https://pubmed.ncbi.nlm.nih.gov/43083392/) |
 | 102 | Red blood cell count | Medical evidence · The supported side alone does not match the expected direction or establish a range. | Medical evidence · Neither side of the fitted turn has a clear ordering on its own. | [Endocrinol Diabetes Metab · 2025](https://pubmed.ncbi.nlm.nih.gov/39754323/) |
 | 106 | Red cell distribution width | **Term 9** | **Term 9** | [Sultan Qaboos Univ Med J · 2025](https://pubmed.ncbi.nlm.nih.gov/40717922/) |
 | 6636 | Relative fat mass (RFM) | Relative fat mass is monotone in waist divided by height at fixed sex. | Relative fat mass is monotone in waist divided by height at fixed sex. | [Obes Rev · 2025](https://pubmed.ncbi.nlm.nih.gov/39861925/) |
 | 6641 | Relative grip strength per body mass | Full panel only | Mortality · No clear signal after correction | [J Cachexia Sarcopenia Muscle · 2025](https://pubmed.ncbi.nlm.nih.gov/42207172/) |
-| 11 | Respiratory rate at examination | Mortality · Insufficient comparable pairs or variation to fit and test a curve in separate folds | Mortality · No comparable peer pairs | [J Adv Nurs · 2021](https://pubmed.ncbi.nlm.nih.gov/33038030/) |
 | 7414 | Resting brachial pulse pressure | Full panel only | Full panel only | [J Clin Hypertens (Greenwich) · 2014](https://pubmed.ncbi.nlm.nih.gov/25052820/) |
 | 9 | Resting heart rate | **Term 1** | **Term 2** | [CMAJ · 2016](https://pubmed.ncbi.nlm.nih.gov/26598376/) |
 | 7113 | Resting LF/HF heart-rate variability ratio | Mortality · No clear signal after correction | Mortality · Insufficient comparable pairs or variation to fit and test a curve in separate folds | [Psychol Med · 2019](https://pubmed.ncbi.nlm.nih.gov/31239003/) |
 | 6620 | Rowland Universal Dementia Assessment Scale total | Data · No matched data | Data · No matched data | [Int Psychogeriatr · 2020](https://pubmed.ncbi.nlm.nih.gov/32146910/) |
 | 6619 | Saint Louis University Mental Status (SLUMS) total | Data · No matched data | Data · No matched data | [Clin Gerontol · 2022](https://pubmed.ncbi.nlm.nih.gov/35107414/) |
+| 7041 | Second-hand smoke exposure at home | Data · No matched data | Data · No matched data | [Int J Environ Res Public Health · 2019](https://pmc.ncbi.nlm.nih.gov/articles/PMC6518001/) |
 | 847 | Serum C-peptide | Mortality · No clear signal after correction | Medical evidence · No general direction or range could be justified for this protocol. | [Front Cardiovasc Med · 2023](https://pubmed.ncbi.nlm.nih.gov/37485272/) |
 | 848 | Serum FSH | Mortality · No linked development readings | Mortality · No clear signal after correction | [J Endocrinol Invest · 2025](https://pubmed.ncbi.nlm.nih.gov/40748419/) |
 | 127 | Serum iron | Medical evidence · Neither side of the fitted turn has a clear ordering on its own. | Medical evidence · The supported side alone does not match the expected direction or establish a range. | [J Obstet Gynaecol · 2019](https://pubmed.ncbi.nlm.nih.gov/29884078/) |
@@ -735,10 +755,8 @@ Each row gives the first failed check or the role in the score. A term number re
 | 936 | Single-leg hop distance | Data · No matched data | Data · No matched data | [Sports Med · 2025](https://link.springer.com/article/10.1007/s40279-024-02121-1) |
 | 60 | Sit-and-reach distance | Data · No matched data | Data · No matched data | [J Sports Sci Med · 2014](https://pubmed.ncbi.nlm.nih.gov/24570599/) |
 | 6472 | Six-minute walk distance (6MWD) | Mortality · Insufficient comparable pairs or variation to fit and test a curve in separate folds | Mortality · No comparable peer pairs | [Braz J Cardiovasc Surg · 2016](https://pubmed.ncbi.nlm.nih.gov/27982347/) |
-| 74 | Sleep efficiency | Data · No matched data | Data · No matched data | [BMC Geriatr · 2024](https://pubmed.ncbi.nlm.nih.gov/38714912/) |
 | 7066 | Sleep midpoint variability | Mortality · The curve did not beat chance on other development participants | Mortality · No clear signal after correction | [Sleep Health · 2023](https://www.sleephealthjournal.org/article/S2352-7218%2823%2900166-3/fulltext) |
 | 75 | Sleep Regularity Index | Mortality · No clear signal after correction | Mortality · No clear signal after correction | [Sleep Med Rev · 2025](https://pubmed.ncbi.nlm.nih.gov/41259946/) |
-| 72 | Sleep-onset latency | Data · No matched data | Data · No matched data | [PLoS One · 2016](https://pubmed.ncbi.nlm.nih.gov/26949966/) |
 | 111 | Sodium | Medical evidence · The supported side alone does not match the expected direction or establish a range. | Medical evidence · The supported side alone does not match the expected direction or establish a range. | [Sci Rep · 2017](https://pubmed.ncbi.nlm.nih.gov/29162909/) |
 | 7439 | Spoken digit span, backward | Data · No matched data | Data · No matched data | [Ageing Res Rev · 2017](https://pubmed.ncbi.nlm.nih.gov/28284872/) |
 | 7438 | Spoken digit span, forward | Data · No matched data | Data · No matched data | [Ageing Res Rev · 2017](https://pubmed.ncbi.nlm.nih.gov/28284872/) |
@@ -746,7 +764,6 @@ Each row gives the first failed check or the role in the score. A term number re
 | 938 | Stair climb time | Data · No matched data | Data · No matched data | [J Rehabil Res Dev · 2014](https://pubmed.ncbi.nlm.nih.gov/25019658/) |
 | 7118 | Standing 30:15 RR interval ratio | Data · No matched data | Data · No matched data | [Syst Rev · 2025](https://pubmed.ncbi.nlm.nih.gov/39905568/) |
 | 54 | Standing long jump distance | Data · No matched data | Data · No matched data | [Sports Med · 2021](https://pubmed.ncbi.nlm.nih.gov/33368030/) |
-| 65 | Step length | Data · No matched data | Data · No matched data | [J Orthop Sports Phys Ther · 2014](https://pubmed.ncbi.nlm.nih.gov/24450373/) |
 | 896 | Stop-signal reaction time | Data · No matched data | Data · No matched data | [Neuropsychol Rev · 2024](https://pubmed.ncbi.nlm.nih.gov/37300725/) |
 | 438 | Subscapular Skinfold | Medical evidence · The supported side alone does not match the expected direction or establish a range. | Mortality · No clear signal after correction | [Eur J Clin Nutr · 2009](https://pubmed.ncbi.nlm.nih.gov/19223919/) |
 | 7214 | Sum of eight skinfolds | Data · No matched data | Data · No matched data | [Nutrients · 2023](https://pubmed.ncbi.nlm.nih.gov/36904159/) |
@@ -755,6 +772,7 @@ Each row gives the first failed check or the role in the score. A term number re
 | 7 | Systolic blood pressure (resting mean) | Full panel only | **Term 1** | [Heart · 2009](https://pubmed.ncbi.nlm.nih.gov/18653573/) |
 | 29 | Thigh circumference | Medical evidence · The other end of the curve reverses the overall ordering. | Medical evidence · The supported direction covers only an outer part of the distribution. | [BMJ · 2020](https://pubmed.ncbi.nlm.nih.gov/32967840/) |
 | 136 | Thyroid-stimulating hormone | Mortality · The curve did not beat chance on other development participants | Mortality · No clear signal after correction | [Front Endocrinol (Lausanne) · 2021](https://pubmed.ncbi.nlm.nih.gov/34140930/) |
+| 7552 | Time to exhaustion at a fixed cycling workload | Data · No matched data | Data · No matched data | [Respir Res · 2018](https://pmc.ncbi.nlm.nih.gov/articles/PMC5784692/) |
 | 6705 | Timed urine creatinine clearance | Mortality · The curve did not beat chance on other development participants | Mortality · No clear signal after correction | [Ann Pharmacother · 2025](https://pubmed.ncbi.nlm.nih.gov/38619016/) |
 | 122 | Total bilirubin | Medical evidence · The supported side alone does not match the expected direction or establish a range. | Mortality · No clear signal after correction | [Nutr Metab Cardiovasc Dis · 2021](https://pubmed.ncbi.nlm.nih.gov/33612380/) |
 | 95 | Total cholesterol | Medical evidence · Neither side of the fitted turn has a clear ordering on its own. | Mortality · No clear signal after correction | [Lancet · 2007](https://pubmed.ncbi.nlm.nih.gov/18061058/) |
@@ -781,8 +799,8 @@ Each row gives the first failed check or the role in the score. A term number re
 | 6473 | Two-minute walk distance (2MWD) | Data · No matched data | Data · No matched data | [Arch Phys Med Rehabil · 2014](https://pubmed.ncbi.nlm.nih.gov/24814460/) |
 | 28 | Upper arm circumference | **Term 4** | **Term 4** | [Nutrition · 2023](https://pubmed.ncbi.nlm.nih.gov/36566609/) |
 | 864 | Urate | Mortality · No clear signal after correction | **Term 13** | [J Diabetes Complications · 2019](https://pubmed.ncbi.nlm.nih.gov/31439471/) |
-| 144 | Urination frequency (day and night) | Data · No matched data | Data · No matched data | [Neurourol Urodyn · 2020](https://pubmed.ncbi.nlm.nih.gov/31917870/) |
 | 118 | Urine albumin-to-creatinine ratio | **Term 10** | Medical evidence · Neither side of the fitted turn has a clear ordering on its own. | [Diabetes Obes Metab · 2024](https://pubmed.ncbi.nlm.nih.gov/39021242/) |
+| 142 | Urine concentration (specific gravity) | Mortality · No clear signal after correction | Mortality · The curve did not beat chance on other development participants | [Eur J Nutr · 2019](https://pubmed.ncbi.nlm.nih.gov/30820653/) |
 | 906 | Verbal fluency | Data · No matched data | Data · No matched data | [Neuropsychology · 2005](https://pubmed.ncbi.nlm.nih.gov/15769208/) |
 | 948 | Vertical jump height | Data · No matched data | Data · No matched data | [Sports Med · 2023](https://pubmed.ncbi.nlm.nih.gov/36940054/) |
 | 6640 | Visceral adiposity index (VAI) | Mortality · No clear signal after correction | Mortality · No clear signal after correction | [Diabetes Metab Syndr · 2019](https://pubmed.ncbi.nlm.nih.gov/31336469/) |
@@ -794,7 +812,6 @@ Each row gives the first failed check or the role in the score. A term number re
 | 32 | Waist-to-hip ratio | Full panel only | Full panel only | [Medicine (Baltimore) · 2018](https://pubmed.ncbi.nlm.nih.gov/30045310/) |
 | 7048 | Waist-to-thigh circumference ratio | Full panel only | Full panel only | [BMJ · 2020](https://pubmed.ncbi.nlm.nih.gov/32967840/) |
 | 73 | Wake after sleep onset | Mortality · The curve did not beat chance on other development participants | Mortality · No clear signal after correction | [PLoS One · 2016](https://pubmed.ncbi.nlm.nih.gov/26949966/) |
-| 915 | Walking double support time | Data · No matched data | Data · No matched data | [Arch Phys Med Rehabil · 2021](https://pubmed.ncbi.nlm.nih.gov/33460576/) |
 | 7052 | Weight-adjusted waist index (WWI) | **Term 16** | **Term 19** | [Front Endocrinol (Lausanne) · 2025](https://pubmed.ncbi.nlm.nih.gov/41079192/) |
 | 6863 | Weight-bearing lunge test ankle dorsiflexion | Data · No matched data | Data · No matched data | [Man Ther · 2015](https://pubmed.ncbi.nlm.nih.gov/25704110/) |
 | 108 | White blood cell count (blood) | Medical evidence · The supported side alone does not match the expected direction or establish a range. | Medical evidence · The score favors an extreme where the evidence calls for a range. | [Am J Cardiol · 2023](https://pubmed.ncbi.nlm.nih.gov/37506668/) |
