@@ -40,26 +40,26 @@ For each fitted term we subtracted the second group’s weighted mean contributi
 
 | Term | Measured part | Estimated part | Difference in mean score |
 |---|---:|---:|---:|
-| [Serum albumin](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.2#test/123) | +0.1602 | +0.0023 | +0.1625 |
-| [Geriatric Nutritional Risk Index](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.2#test/7482) | +0.1421 | +0.0001 | +0.1422 |
-| [Resting pulse](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.2#test/9) | +0.0639 | +0.0002 | +0.0641 |
-| [C-reactive protein](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.2#test/1125) | +0.0280 | +0.0089 | +0.0369 |
-| [A Body Shape Index (ABSI)](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.2#test/6638) | +0.0361 | -0.0004 | +0.0357 |
-| [Conicity index](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.2#test/6639) | +0.0335 | +0.0005 | +0.0339 |
-| [Weight-adjusted waist index](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.2#test/7052) | +0.0254 | +0.0001 | +0.0255 |
-| [Serum uric acid](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.2#test/864) | -0.0172 | -0.0010 | -0.0182 |
-| [Waist circumference](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.2#test/20) | +0.0133 | +0.0004 | +0.0138 |
-| [Peak expiratory flow](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.2#test/84) | +0.0009 | +0.0106 | +0.0115 |
-| [Absolute lymphocyte count](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.2#test/972) | -0.0139 | +0.0027 | -0.0111 |
-| [Red cell distribution width](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.2#test/106) | +0.0067 | +0.0012 | +0.0080 |
-| [Serum glucose](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.2#test/958) | +0.0054 | +0.0011 | +0.0065 |
-| [Erythrocyte sedimentation rate](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.2#test/135) | +0.0000 | +0.0063 | +0.0063 |
-| [Gamma-glutamyltransferase](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.2#test/125) | -0.0075 | +0.0018 | -0.0057 |
-| [Mean systolic blood pressure](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.2#test/7) | +0.0044 | +0.0007 | +0.0051 |
-| [Waist-to-height ratio](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.2#test/31) | +0.0048 | +0.0002 | +0.0051 |
-| [Upper arm circumference](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.2#test/28) | -0.0039 | +0.0009 | -0.0029 |
-| [HDL cholesterol](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.2#test/94) | -0.0047 | +0.0019 | -0.0028 |
-| [Hemoglobin](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.2#test/100) | +0.0027 | -0.0006 | +0.0021 |
+| [Serum albumin](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.3#test/123) | +0.1602 | +0.0023 | +0.1625 |
+| [Geriatric Nutritional Risk Index](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.3#test/7482) | +0.1421 | +0.0001 | +0.1422 |
+| [Resting pulse](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.3#test/9) | +0.0639 | +0.0002 | +0.0641 |
+| [C-reactive protein](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.3#test/1125) | +0.0280 | +0.0089 | +0.0369 |
+| [A Body Shape Index (ABSI)](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.3#test/6638) | +0.0361 | -0.0004 | +0.0357 |
+| [Conicity index](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.3#test/6639) | +0.0335 | +0.0005 | +0.0339 |
+| [Weight-adjusted waist index](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.3#test/7052) | +0.0254 | +0.0001 | +0.0255 |
+| [Serum uric acid](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.3#test/864) | -0.0172 | -0.0010 | -0.0182 |
+| [Waist circumference](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.3#test/20) | +0.0133 | +0.0004 | +0.0138 |
+| [Peak expiratory flow](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.3#test/84) | +0.0009 | +0.0106 | +0.0115 |
+| [Absolute lymphocyte count](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.3#test/972) | -0.0139 | +0.0027 | -0.0111 |
+| [Red cell distribution width](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.3#test/106) | +0.0067 | +0.0012 | +0.0080 |
+| [Serum glucose](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.3#test/958) | +0.0054 | +0.0011 | +0.0065 |
+| [Erythrocyte sedimentation rate](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.3#test/135) | +0.0000 | +0.0063 | +0.0063 |
+| [Gamma-glutamyltransferase](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.3#test/125) | -0.0075 | +0.0018 | -0.0057 |
+| [Mean systolic blood pressure](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.3#test/7) | +0.0044 | +0.0007 | +0.0051 |
+| [Waist-to-height ratio](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.3#test/31) | +0.0048 | +0.0002 | +0.0051 |
+| [Upper arm circumference](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.3#test/28) | -0.0039 | +0.0009 | -0.0029 |
+| [HDL cholesterol](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.3#test/94) | -0.0047 | +0.0019 | -0.0028 |
+| [Hemoglobin](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.3#test/100) | +0.0027 | -0.0006 | +0.0021 |
 | **Total** | **+0.4802** | **+0.0381** | **+0.5183** |
 
 </details>
@@ -69,23 +69,23 @@ For each fitted term we subtracted the second group’s weighted mean contributi
 
 | Term | Measured part | Estimated part | Difference in mean score |
 |---|---:|---:|---:|
-| [Resting pulse](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.2#test/9) | +0.2303 | +0.0015 | +0.2318 |
-| [Red cell distribution width](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.2#test/106) | +0.1436 | +0.0038 | +0.1474 |
-| [Urine albumin-to-creatinine ratio](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.2#test/118) | +0.1299 | -0.0004 | +0.1295 |
-| [Upper arm circumference](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.2#test/28) | +0.0982 | +0.0002 | +0.0984 |
-| [Alkaline phosphatase](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.2#test/121) | +0.0806 | +0.0009 | +0.0815 |
-| [Hematocrit](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.2#test/101) | +0.0785 | -0.0005 | +0.0780 |
-| [Peak expiratory flow](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.2#test/84) | +0.0188 | +0.0354 | +0.0542 |
-| [Geriatric Nutritional Risk Index](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.2#test/7482) | +0.0480 | +0.0015 | +0.0495 |
-| [Conicity index](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.2#test/6639) | +0.0276 | +0.0175 | +0.0451 |
-| [Waist-to-height ratio](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.2#test/31) | +0.0271 | +0.0164 | +0.0435 |
-| [Body mass index](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.2#test/27) | +0.0423 | -0.0001 | +0.0422 |
-| [Weight-adjusted waist index](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.2#test/7052) | +0.0270 | +0.0129 | +0.0398 |
-| [Forced expiratory volume in one second](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.2#test/81) | +0.0064 | +0.0324 | +0.0388 |
-| [Waist circumference](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.2#test/20) | +0.0213 | +0.0147 | +0.0360 |
-| [A Body Shape Index (ABSI)](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.2#test/6638) | +0.0209 | +0.0056 | +0.0265 |
-| [Serum albumin](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.2#test/123) | +0.0204 | +0.0014 | +0.0218 |
-| [Gamma-glutamyltransferase](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.2#test/125) | +0.0094 | +0.0040 | +0.0135 |
+| [Resting pulse](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.3#test/9) | +0.2303 | +0.0015 | +0.2318 |
+| [Red cell distribution width](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.3#test/106) | +0.1436 | +0.0038 | +0.1474 |
+| [Urine albumin-to-creatinine ratio](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.3#test/118) | +0.1299 | -0.0004 | +0.1295 |
+| [Upper arm circumference](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.3#test/28) | +0.0982 | +0.0002 | +0.0984 |
+| [Alkaline phosphatase](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.3#test/121) | +0.0806 | +0.0009 | +0.0815 |
+| [Hematocrit](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.3#test/101) | +0.0785 | -0.0005 | +0.0780 |
+| [Peak expiratory flow](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.3#test/84) | +0.0188 | +0.0354 | +0.0542 |
+| [Geriatric Nutritional Risk Index](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.3#test/7482) | +0.0480 | +0.0015 | +0.0495 |
+| [Conicity index](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.3#test/6639) | +0.0276 | +0.0175 | +0.0451 |
+| [Waist-to-height ratio](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.3#test/31) | +0.0271 | +0.0164 | +0.0435 |
+| [Body mass index](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.3#test/27) | +0.0423 | -0.0001 | +0.0422 |
+| [Weight-adjusted waist index](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.3#test/7052) | +0.0270 | +0.0129 | +0.0398 |
+| [Forced expiratory volume in one second](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.3#test/81) | +0.0064 | +0.0324 | +0.0388 |
+| [Waist circumference](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.3#test/20) | +0.0213 | +0.0147 | +0.0360 |
+| [A Body Shape Index (ABSI)](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.3#test/6638) | +0.0209 | +0.0056 | +0.0265 |
+| [Serum albumin](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.3#test/123) | +0.0204 | +0.0014 | +0.0218 |
+| [Gamma-glutamyltransferase](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.3#test/125) | +0.0094 | +0.0040 | +0.0135 |
 | **Total** | **+1.0303** | **+0.1471** | **+1.1774** |
 
 </details>
@@ -95,26 +95,26 @@ For each fitted term we subtracted the second group’s weighted mean contributi
 
 | Term | Measured part | Estimated part | Difference in mean score |
 |---|---:|---:|---:|
-| [Upper arm circumference](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.2#test/28) | +0.1195 | +0.0053 | +0.1248 |
-| [Geriatric Nutritional Risk Index](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.2#test/7482) | +0.1061 | +0.0185 | +0.1246 |
-| [Serum albumin](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.2#test/123) | +0.1226 | -0.0001 | +0.1226 |
-| [Resting pulse](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.2#test/9) | +0.0841 | +0.0002 | +0.0843 |
-| [C-reactive protein](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.2#test/1125) | +0.0576 | +0.0093 | +0.0669 |
-| [Hemoglobin](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.2#test/100) | +0.0651 | +0.0005 | +0.0655 |
-| [A Body Shape Index (ABSI)](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.2#test/6638) | +0.0483 | -0.0002 | +0.0481 |
-| [Conicity index](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.2#test/6639) | +0.0423 | +0.0013 | +0.0436 |
-| [Red cell distribution width](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.2#test/106) | +0.0416 | -0.0000 | +0.0416 |
-| [Weight-adjusted waist index](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.2#test/7052) | +0.0345 | +0.0004 | +0.0349 |
-| [Absolute lymphocyte count](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.2#test/972) | +0.0319 | -0.0012 | +0.0307 |
-| [HDL cholesterol](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.2#test/94) | +0.0289 | +0.0007 | +0.0296 |
-| [Waist circumference](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.2#test/20) | +0.0221 | +0.0014 | +0.0235 |
-| [Serum glucose](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.2#test/958) | +0.0237 | -0.0005 | +0.0232 |
-| [Peak expiratory flow](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.2#test/84) | +0.0046 | +0.0163 | +0.0209 |
-| [Serum uric acid](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.2#test/864) | +0.0155 | +0.0027 | +0.0181 |
-| [Erythrocyte sedimentation rate](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.2#test/135) | +0.0000 | +0.0105 | +0.0105 |
-| [Waist-to-height ratio](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.2#test/31) | +0.0087 | +0.0007 | +0.0094 |
-| [Gamma-glutamyltransferase](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.2#test/125) | +0.0114 | -0.0031 | +0.0083 |
-| [Mean systolic blood pressure](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.2#test/7) | +0.0025 | +0.0020 | +0.0045 |
+| [Upper arm circumference](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.3#test/28) | +0.1195 | +0.0053 | +0.1248 |
+| [Geriatric Nutritional Risk Index](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.3#test/7482) | +0.1061 | +0.0185 | +0.1246 |
+| [Serum albumin](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.3#test/123) | +0.1226 | -0.0001 | +0.1226 |
+| [Resting pulse](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.3#test/9) | +0.0841 | +0.0002 | +0.0843 |
+| [C-reactive protein](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.3#test/1125) | +0.0576 | +0.0093 | +0.0669 |
+| [Hemoglobin](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.3#test/100) | +0.0651 | +0.0005 | +0.0655 |
+| [A Body Shape Index (ABSI)](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.3#test/6638) | +0.0483 | -0.0002 | +0.0481 |
+| [Conicity index](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.3#test/6639) | +0.0423 | +0.0013 | +0.0436 |
+| [Red cell distribution width](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.3#test/106) | +0.0416 | -0.0000 | +0.0416 |
+| [Weight-adjusted waist index](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.3#test/7052) | +0.0345 | +0.0004 | +0.0349 |
+| [Absolute lymphocyte count](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.3#test/972) | +0.0319 | -0.0012 | +0.0307 |
+| [HDL cholesterol](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.3#test/94) | +0.0289 | +0.0007 | +0.0296 |
+| [Waist circumference](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.3#test/20) | +0.0221 | +0.0014 | +0.0235 |
+| [Serum glucose](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.3#test/958) | +0.0237 | -0.0005 | +0.0232 |
+| [Peak expiratory flow](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.3#test/84) | +0.0046 | +0.0163 | +0.0209 |
+| [Serum uric acid](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.3#test/864) | +0.0155 | +0.0027 | +0.0181 |
+| [Erythrocyte sedimentation rate](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.3#test/135) | +0.0000 | +0.0105 | +0.0105 |
+| [Waist-to-height ratio](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.3#test/31) | +0.0087 | +0.0007 | +0.0094 |
+| [Gamma-glutamyltransferase](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.3#test/125) | +0.0114 | -0.0031 | +0.0083 |
+| [Mean systolic blood pressure](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.3#test/7) | +0.0025 | +0.0020 | +0.0045 |
 | **Total** | **+0.8710** | **+0.0646** | **+0.9356** |
 
 </details>
