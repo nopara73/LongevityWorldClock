@@ -2,6 +2,7 @@
 
 from collections import Counter
 
+from lwc.catalogue import SOURCE_SPAN
 from lwc.inputs import FIELDS
 
 from .contrasts import conclusion
@@ -12,68 +13,73 @@ from .study import SIDES, interval
 
 
 def report(study, c, link):
-    rec = study.changes["behavior"]
     data = c["metrics"]
 
     def t(k, label=None):
         return link(f"test/{k}", label or data[k]["name"].replace("|", "&#124;"))
 
-    sample = (
-        (47, "Strokes per lap describe how a person swam the lap."),
-        (6510, "A filling records a prior treatment. A filling can replace another filling."),
-        (
+    def contrast(left, right, why):
+        if data[left]["decisions"][3]["allow"] or not data[right]["decisions"][3]["allow"]:
+            raise ValueError(f"Step 4 comparison needs review for {left} and {right}")
+        return f"| {t(left)} | {t(right)} | {why} |"
+
+    rows = [
+        "| Excluded | Kept at Step 4 | What distinguishes them |",
+        "|---|---|---|",
+        contrast(64, 6860, "Both walks use a stopwatch. Only one asks for the fastest safe pace."),
+        contrast(
+            6865,
+            6540,
+            "A walker can improve the last lap relative to the first by redistributing effort, even at the same best total time.",
+        ),
+        contrast(
             6547,
-            "The watch predicts a test result from ordinary activity. It never observes an assigned walk.",
+            6472,
+            "The watch uses everyday trips. The measured walk asks for maximum distance in six minutes.",
         ),
-        (
+        contrast(
+            11,
+            7478,
+            "A person can slow their breathing during an examination. The overnight reading covers actual sleep.",
+        ),
+        contrast(
+            74,
+            71,
+            "Going to bed an hour later can raise the fraction of time in bed spent asleep, without adding a minute of sleep.",
+        ),
+        contrast(7043, 7044, "Stopping now changes the daily count. It cannot undo past smoking."),
+        contrast(
+            7008,
+            111,
+            "Food choices determine intake. The kidneys and other systems regulate the blood concentration.",
+        ),
+        contrast(
             6883,
-            "An absence records time off work. The same illness can lead to different attendance decisions.",
+            6885,
+            "A person can choose to go to work sick. The injury protocol counts days when full participation was impossible.",
         ),
-        (6953, "The count records procedures received."),
-        (7132, "Compares the most and least active periods of the day."),
-        (7133, "Measures how closely activity schedules repeat from day to day."),
-        (7134, "Counts changes in activity across intervals."),
-        (
-            7198,
-            "The participant selected a comfortable treadmill speed. The recorded number was that choice.",
+        contrast(
+            6833,
+            6953,
+            "The first counts medicines someone takes now. The second counts completed operations.",
         ),
-    )
-    if sorted(k for k, _ in sample) != sorted(rec["activity"]):
-        raise ValueError("Step 4 activity decisions changed")
-    loss = [
-        "| Excluded | What the number records |",
-        "|---|---|",
-        *(f"| {t(k)} | {note} |" for k, note in sample),
     ]
-    kept = ", ".join(t(k) for k in rec["borderline"])
-    history = study.decision_history
-    effort = []
-    for k in history["effort"] + history["added_behavior"]:
-        vote = c["metrics"][k]["decisions"][3]
-        if vote["allow"]:
-            raise ValueError("Verify the effort protocol again")
-        reference = f" [Instructions]({vote['source']})" if vote.get("source") else ""
-        effort.append(f"| {t(k)} | {vote['reason']}{reference} |")
     return "\n\n".join(
         [
-            "# Exposure, behavior and performance",
-            f"{t(1517, 'Cotinine')} can tell us that someone absorbed nicotine. Even a nonsmoker can have a measurable level after breathing secondhand smoke. We excluded this marker of exposure. We kept possible consequences of smoking such as impaired {t(81, 'lung function')}.",
-            "## Substances that accumulate",
-            f"A substance can itself be a harmful part of what a person carries. {t(1512, 'Lead')} can accumulate in bone and {t(2125, 'cadmium')} in the kidneys. We kept both at Step 4. Neither blood test was widely available enough at Step 6.",
-            f"Blood cadmium often reflects recent exposure. {t(2475, 'Urinary cadmium')} generally tells us more about accumulated cadmium, although kidney damage can change its excretion. The two readings are separate, imperfect indicators.",
-            f"The case for {t(2292, 'NNAL')} is less certain. This tobacco metabolite shows evidence of retention in people and carcinogenicity in animals. We kept it at this step and marked the uncertainty. We also kept {t(2376, 'PCB-153')} and {t(2377, 'its lipid-adjusted concentration')}. Their persistence counted against them at the next step because adults have little control over the amount already stored.",
-            f"We excluded {t(804, 'fluoride in water')}, a property of the water. We kept {t(1530, 'urinary fluoride')} here because chronic overexposure can cause skeletal accumulation and injury. Recent intake and hydration limit what a urine sample says about stored fluoride.",
-            f"{link('step-4/exposure', str(len(study.exposures)) + ' excluded dose and exposure markers')} · {link('step-4/burden', str(len(study.burdens)) + ' readings kept under this exception')} · {link('inventory/grouped', 'Decisions for grouped assays')}",
-            "## Activities and treatments",
-            "\n".join(loss),
-            "## When the participant chooses the effort",
-            f"The instructions for {t(6472, 'the measured six-minute walk')} give the participant a goal of covering as much ground as possible. They can slow down or pause. That differs from choosing an ordinary pace. We dropped {t(64, 'usual walking speed')} and kept {t(6860, 'fast walking speed')} through this step.",
-            f"We also kept {t(938, 'stair climb time')}. [The examiner’s instructions](https://oarsi.org/sites/oarsi/files/docs/2013/manual.pdf#page=9) ask people to go up and down as quickly as they safely can. Timing the same flight at a comfortable pace would have failed.",
-            "\n".join(["| Reading | Why we excluded it |", "|---|---|", *effort]),
-            "## Five close calls we kept",
-            kept + ".",
-            "The sleep calculations summarize observed sleep timing. The running measurements describe movement during an effort. A person’s schedule and choice of speed can affect them. These are judgment calls, and passing Step 4 still leaves the other filters to clear.",
-            f"{link('step-4', 'All Step 4 decisions')} · [Return to the behavior filter](behavior.md)",
+            "# What can a person change by choice alone?",
+            "We take the test instructions seriously. Someone who gives their best effort twice may improve through practice. The issue here is whether they could obtain a better result simply by choosing a different effort, dose or technique.",
+            "\n".join(rows),
+            f"A person could lower the {t(6886, 'number of antibiotics taken in the past three months')} by declining treatment, even with just as many infections. We excluded that count. It gives no reason to change a prescription. An adult cannot change the {t(7555, 'courses they received as a child')}. That history passed here and fell out at Step 5.",
+            "## When the source of an exposure matters",
+            f"A smoker can lower {t(1517, 'cotinine')} or {t(2292, 'NNAL')} by abstaining. Neither assay in this inventory isolates secondhand exposure. We kept {t(7041, 'hours exposed to other people’s smoke at home')}, since a person might share their home with a smoker.",
+            f"We also kept {t(1512, 'blood lead')}, {t(6901, 'microplastics in blood')}, {t(2474, 'urinary BPA')} and {t(1540, 'a breakdown product of malathion')}. A person can encounter these substances in the environment without knowing it. Applying {t(1545, 'DEET repellent')} directly is a closer call. We excluded this reading because skipping an application can change the result.",
+            f"A single specimen can be hard to interpret. Seafood can raise {t(2097, 'total urinary arsenic')}. {t(2125, 'Blood cadmium')} can reflect recent exposure, while {t(2475, 'urinary cadmium')} generally tells us more about long-term accumulation. We kept the separate measurements. Step 5 considers whether a person can change them in practice.",
+            f"A wrist monitor measures {t(6956, 'light reaching the sensor')}. It cannot tell us how much the wearer’s skin would redden. We kept the {t(7556, 'instrumental reading of skin redness')} here. It requires specialist testing and fell out at Step 6.",
+            f"{link('step-4/exposure', str(len(study.exposures)) + ' intake and dose readings excluded')} · {link('step-4/incidental', str(len(study.incidental)) + ' involuntary exposure readings kept')} · {link('inventory/grouped', 'Grouped assays')}",
+            "## Speed, timing and technique",
+            f"A runner can lengthen their {t(6550, 'stride')} or reduce their {t(42, 'vertical movement')} just by changing technique. We kept {t(6879, 'stride length variability at a constant walking pace')}. Choosing the intended pace does not guarantee that a person can reproduce the same stride each time.",
+            f"We excluded {t(72, 'time to fall asleep')} because someone can delay the attempt until they feel sleepy. The {t(75, 'Sleep Regularity Index')} depends on when sleep actually occurs across days, including naps and awakenings. A regular bedtime alone cannot ensure regular sleep.",
+            f"{link('step-4/uncertain', 'See the close calls and their sources')} · [Return to Step 4](behavior.md)",
         ]
     )
 
@@ -95,7 +101,7 @@ def sensitivity(study, c, link):
     groups = {
         "current": "Main study",
         "community": "Without clinical cohorts",
-        "documents": "Without recommendations from sources 86–97",
+        "documents": f"Without recommendations from sources {SOURCE_SPAN}",
     }
     flow = [
         "| Analysis | Linked examinations | Recommended use | Dedicated review | Linked data | Mortality signal | Medical agreement |",
@@ -148,7 +154,7 @@ def sensitivity(study, c, link):
                 "### " + groups[k],
                 "We removed all patient cohorts marked clinical in the [study list](surveys.md), including hospital stays ending at live discharge. Only the remaining populations can contribute to a paired comparison."
                 if k == "community"
-                else f"We removed support credited to {link('step-7/added', 'these twelve sources')} at Step 7. The inventory stayed the same. A measurement could have another valid use among the other sources. This tests reliance on the cited recommendation and does not repeat a search for alternatives.",
+                else f"We removed support credited to {link('step-7/added', 'this group of sources')} at Step 7. The inventory stayed the same. A measurement could have another valid use among the other sources. This tests reliance on the cited recommendation and does not repeat a search for alternatives.",
                 paired_rows(alt, "Alternative C", "Main C"),
             ]
         )
@@ -236,6 +242,143 @@ def sensitivity(study, c, link):
     return "\n\n".join(out)
 
 
+def changed_lists(study, catalogue, link, names, returned, excluded):
+    """Link the source and volition comparisons to the underlying decisions."""
+    check = study.source_check
+    additions = check["changes_from_97"]
+    readings = catalogue["metrics"]
+
+    def destination(k):
+        stop = readings[k]["exit"]
+        if stop is None:
+            return "Finalist"
+        return f"Step {stop + 1} · {FILTERS[stop]}"
+
+    def details(title, lines):
+        return "\n".join(["<details>", f"<summary>{title}</summary>", "", *lines, "", "</details>"])
+
+    articles = {catalogue["docs"][n]["url"]: n for n in (98, 99, 100)}
+    discoveries = {}
+    for raw in additions[0]["added"]:
+        item = catalogue["raw"][raw]
+        doc = articles[item["urls"][0]]
+        name = link(f"entry/{raw}", caption(item["name"]))
+        (choice,) = item["choices"]
+        k = choice.get("metric")
+        if choice["decision"] == "rating":
+            status, outcome = "Subjective rating", f"Step 2 · {FILTERS[1]}"
+        elif choice["decision"] == "alias":
+            status, outcome = "Same quantity as " + names({k}), "Merged at Step 2"
+        elif choice["decision"] == "retain":
+            status = "Distinct measurement" if k in additions[1]["added"] else "Additional method"
+            outcome = destination(k)
+        else:
+            raise ValueError(f"Explain how the new entry {raw} was handled.")
+        discoveries.setdefault(doc, []).append(f"| {name} | {status} | {outcome} |")
+    listing = [
+        "The articles can suggest candidates even when the author does not recommend tracking them. The last column follows each entry through the current screen. A measurement can qualify in either sex."
+    ]
+    for n, rows in sorted(discoveries.items()):
+        doc = catalogue["docs"][n]
+        listing.extend(
+            [
+                "",
+                f"**[{caption(doc['source'])}]({doc['url']}) · {len(rows)} entries**",
+                "",
+                "| Inventory name | At Step 2 | Outcome |",
+                "|---|---|---|",
+                *rows,
+            ]
+        )
+    yield details(
+        f"Explore the {len(additions[0]['added'])} entries from the three articles", listing
+    )
+
+    new = study.entered_volition - set(check["entered4"])
+    table = [
+        "We compared decisions on the same measurements. The last group entered the inventory after the 100-source development run. Links open the evidence for each decision.",
+        "",
+        "| Change | Outcome in this edition | Count | Measurements |",
+        "|---|---|---:|---|",
+    ]
+    for label, group in (
+        ("Kept after review", returned),
+        ("Removed after review", excluded),
+        ("New to Step 4", new),
+    ):
+        stops = sorted({readings[k]["exit"] for k in group}, key=lambda i: i or len(FILTERS))
+        for stop in stops:
+            ids = {k for k in group if readings[k]["exit"] == stop}
+            table.append(f"| {label} | {destination(min(ids))} | {len(ids)} | {names(ids)} |")
+    yield details(
+        f"See all {len(returned) + len(excluded)} changed decisions and {len(new)} new Step 4 entrants",
+        table,
+    )
+
+
+def recent_history(study, version, names, catalogue, link):
+    """Compare like-for-like screens. Keep the intermediate result out of the release count."""
+    before = study.editions["guidelines97"]
+    after = study.editions["current"]
+    check = study.source_check
+    base = before["edition"]
+    phases = (before, check, after)
+    labels = (base, "100 sources · original Step 4", version)
+    t = [
+        "| Step | " + " | ".join(labels) + " |",
+        "|---|---:|---:|---:|",
+    ]
+    for j, title in enumerate(FILTERS):
+        if j == 3:
+            title = "Behavior and exposure / volition"
+        if j < 8:
+            cells = [f"{r['counts'][j]:,}" for r in phases]
+        else:
+            cells = [
+                " / ".join(str(r["sex"][j - 8][k]) for k in ("men", "women", "either"))
+                for r in phases
+            ]
+        t.append(f"| {j + 1}. {title} | " + " | ".join(cells) + " |")
+    entrants = set(check["entered4"])
+    state = study.passed_volition & entrants
+    kept = set(check["step4"]) & study.entered_volition
+    back = state - kept
+    added = check["changes_from_97"]
+    linked = set(check["with_linkage"]) - set(before["with_linkage"])
+    previous_misses = set(added[6]["added"]) - set(added[5]["added"])
+    new_methods = set(added[6]["added"]) - previous_misses - set(added[1]["added"])
+    out = [
+        "## Recommendations and volition",
+        f"[{base}]({BASE}/tree/{base}) used 97 documents. Three articles by Lyle McDonald led to {len(added[0]['added'])} more inventory entries and {len(added[1]['added'])} new quantities. The middle column shows a [development run](../provenance/source-check.json) with all 100 documents and the original behavior and exposure rule. We also looked for repeated measurements linked to survival.",
+        f"In {version} we asked whether a person could improve a reading by choice alone. We screened further candidates discovered during that review. The first row counts names. From Step 2 we count distinct measurements. Steps 9–11 show men / women / either.",
+        "\n".join(t),
+        f"**Recommendations.** The articles supplied an adult use for {len(previous_misses)} measurements that previously lacked one. These were {names(previous_misses)}. New methods allowed us to consider {names(new_methods)} at this step for the first time. The expanded search found linked data for {names(linked)}.",
+        f"**Volition.** Among measurements considered under both rules, {len(back)} returned, including {names(back & {6953, 7044, 6510})}. We excluded {len(kept - state)} more, including {names((kept - state) & {11, 42, 65})}.",
+        *changed_lists(study, catalogue, link, names, back, kept - state),
+        "## Predictions on the same people",
+        "We reran selection, fitting and conversion to years separately for each sex. The table compares the two public equations on their shared samples. Rows allowing estimates include missing measurements. A dash means there were no usable pairs. Both evaluations reuse data examined during development.",
+        paired_rows(before, base, version),
+    ]
+    for side in SIDES:
+        different = []
+        for part, what in (("equation", "equation"), ("scale", "conversion to years")):
+            if len({r[side][part] for r in phases}) > 1:
+                different.append(what)
+        answer = "All three runs produced the same equation and the same conversion to years."
+        if different:
+            answer = "The runs differed in the " + " and ".join(different) + "."
+        years = [f"{r[side]['example']['years']:.1f}" for r in phases]
+        example = (
+            f"The [example](examples.md) scored {years[0]} years each time."
+            if len(set(years)) == 1
+            else "For the [same example](examples.md) the ages were "
+            + " / ".join(years)
+            + " years, in column order."
+        )
+        out.append(f"**{side.title()}.** {answer} {example}")
+    return out
+
+
 def history(study, c, link, info):
     obj = study.editions
     prev = obj["baseline"]
@@ -244,7 +387,11 @@ def history(study, c, link, info):
     before_access, passed_access = prev["counts"][4:6]
     v = prev["edition"]
     # Offline previews may still carry the checked-out release metadata.
-    now = "Unreleased preview" if info["version"] == v else info["version"]
+    now = (
+        "Unreleased preview"
+        if info["version"] in (v, obj["guidelines97"]["edition"])
+        else info["version"]
+    )
     screen = study.screen
 
     def name(k):
@@ -258,7 +405,9 @@ def history(study, c, link, info):
 
     out = [
         "# How the study changed",
-        f"We changed both the pool of measurements and how we tested them. [The previous release]({BASE}/tree/{v}) required an age trend, then judged its direction, then tested mortality. In {now} a flat age profile can still predict an earlier death among peers.",
+        *recent_history(study, now, names, c, link),
+        "## The change from age trends to mortality",
+        f"[{v}]({BASE}/tree/{v}) required an age trend, then judged its direction, then tested mortality. In {now} a flat age profile can still predict an earlier death among peers.",
         f"The study grew from {prev['linked']:,} to {obj['current']['linked']:,} examinations linked to mortality. The [study list](surveys.md) describes what each source contributed.",
         "## Comparing editions",
         "Each column describes a separate analysis. A count can increase between releases even though a filter only removes candidates within one release.",
@@ -276,9 +425,11 @@ def history(study, c, link, info):
     decisions = Counter(d["decision"] for r in assessed for d in r["choices"])
     if any(len(r["choices"]) != 1 for r in assessed):
         raise ValueError("Explain splits in this edition’s additions")
-    entrants = {
+    retained = {
         r["choices"][0]["metric"] for r in assessed if r["choices"][0]["decision"] == "retain"
     }
+    entrants = retained & set(obj["changes"][1]["added"])
+    variants = retained - entrants
     finalists = set().union(*obj["current"]["finalists"].values())
     chosen = set().union(*(obj["current"][s]["ids"] for s in SIDES))
     out.extend(
@@ -288,7 +439,7 @@ def history(study, c, link, info):
             f"{len(added_entries) - len(assessed):,} refer to existing decisions. We assessed "
             f"{link('inventory/edition?from=screened', f'{len(assessed):,} candidates')} at Step 2, "
             f"merged {decisions['alias']} with existing quantities and excluded {decisions['rating']} ratings. "
-            f"That left {len(entrants)} distinct additions. Rechecks of older names also changed the list.",
+            f"Of the remaining entries, {len(entrants)} introduced distinct measurements and {len(variants)} described methods for quantities already in the study. Rechecks of older names also changed the list.",
             f"**New entries in the final pool.** {names(entrants & finalists)}. "
             f"**New entries in the equations.** {names(entrants & chosen)}.",
             f"In {older['edition']}, {older_access:,} measurements passed the access filter. In {v} the figure was {passed_access:,}. "
@@ -386,7 +537,7 @@ def history(study, c, link, info):
         paired_rows(obj["baseline"], v, now),
         "A positive difference favors the current equation. The intervals account for sharing the same people and pairs. They condition on the fitted equations. These samples had already been used to assess earlier designs.",
         "## What happens if we leave something out?",
-        "We reran the filters and selection separately by sex. One analysis removed every cohort recruited through the clinical settings marked in [the study list](surveys.md). Another removed all support credited to the twelve added guidance documents. It retained the two updated editions and the expanded inventory. A test with a second possible source may also disappear in that exercise. This is a stress test of the recorded citations.",
+        f"We reran the filters and selection separately by sex. One analysis removed every cohort recruited through the clinical settings marked in [the study list](surveys.md). Another removed all support credited to documents {SOURCE_SPAN}. It retained the two updated editions and the expanded inventory. A test with a second possible source may also disappear in that exercise. This is a stress test of the recorded citations.",
         "The access revision was an earlier development run with the old statistical design. It includes changes needed to process the revised measurements. It does not isolate the effect of a single decision.",
     ]
     t = [
@@ -397,7 +548,7 @@ def history(study, c, link, info):
         "baseline": v,
         "access": "Access revision · earlier design",
         "community": "Without clinical cohorts",
-        "documents": "Without support from documents 86–97",
+        "documents": f"Without support from documents {SOURCE_SPAN}",
         "current": now,
     }
     for key, caption_ in labels.items():
@@ -476,7 +627,7 @@ def examples(study, info):
         all_values = {k: y for r in records for k, y in r.items()}
         if any(x != all_values[k] for row in records for k, x in row.items()):
             raise ValueError("The synthetic examples differ")
-        labels = ["Main study", "No patient cohorts", "Without sources 86–97"]
+        labels = ["Main study", "No patient cohorts", f"Without sources {SOURCE_SPAN}"]
         out.append(f"## {s.title()}")
         t = [
             "| Measurement | Unit | " + " | ".join(labels) + " |",

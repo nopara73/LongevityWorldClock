@@ -230,46 +230,6 @@
     "note": "Oral temperature · Fahrenheit converted to Celsius"
   },
   {
-    "metric": 11,
-    "name": "Respiratory rate at examination",
-    "unit": "breaths/min",
-    "status": "Measured",
-    "by_sex": [
-      {
-        "metric": 11,
-        "sex": 1,
-        "available": true,
-        "total": 265,
-        "individual_only": 0,
-        "development": 188,
-        "audit": 77,
-        "later": 0,
-        "waves": {
-          "Boston-MIMIC": 10,
-          "Swiss-CAP": 205,
-          "Wuhan": 50
-        }
-      },
-      {
-        "metric": 11,
-        "sex": 2,
-        "available": true,
-        "total": 184,
-        "individual_only": 0,
-        "development": 124,
-        "audit": 60,
-        "later": 0,
-        "waves": {
-          "Boston-MIMIC": 9,
-          "Swiss-CAP": 134,
-          "Wuhan": 41
-        }
-      }
-    ],
-    "source": "https://mimic.mit.edu/docs/iv/modules/ed/triage.html",
-    "note": "Match admission or initial triage breaths per minute to the same person and stay. We stop at hospital death or live discharge for the two admission series. An acute-care observation does not establish a standardized resting or sleeping rate."
-  },
-  {
     "metric": 12,
     "name": "Peripheral oxygen saturation",
     "unit": "%",
@@ -622,6 +582,38 @@
     ],
     "source": "https://github.com/senihberkay/US-Army-ANSUR-II",
     "note": "ANSUR II supplies neck circumference. The file has no linked individual survival time. A study of neck size and mortality alone cannot replace the underlying records."
+  },
+  {
+    "metric": 23,
+    "name": "Chest circumference",
+    "unit": "cm",
+    "status": "No matched data",
+    "by_sex": [
+      {
+        "metric": 23,
+        "sex": 1,
+        "available": false,
+        "total": 0,
+        "individual_only": 0,
+        "development": 0,
+        "audit": 0,
+        "later": 0,
+        "waves": {}
+      },
+      {
+        "metric": 23,
+        "sex": 2,
+        "available": false,
+        "total": 0,
+        "individual_only": 0,
+        "development": 0,
+        "audit": 0,
+        "later": 0,
+        "waves": {}
+      }
+    ],
+    "source": "https://www.nber.org/programs-projects/projects-and-centers/union-army-data/respiratory",
+    "note": "The respiratory files distinguish resting circumference from full inhalation and exhalation. Downloads required an account and data agreement. We did not acquire linked observations."
   },
   {
     "metric": 27,
@@ -1270,38 +1262,6 @@
     "note": "The available performance data do not link the exact test to subsequent time alive or death. A related chair-rise, gait or balance test cannot supply this result."
   },
   {
-    "metric": 65,
-    "name": "Step length",
-    "unit": "cm",
-    "status": "No matched data",
-    "by_sex": [
-      {
-        "metric": 65,
-        "sex": 1,
-        "available": false,
-        "total": 0,
-        "individual_only": 0,
-        "development": 0,
-        "audit": 0,
-        "later": 0,
-        "waves": {}
-      },
-      {
-        "metric": 65,
-        "sex": 2,
-        "available": false,
-        "total": 0,
-        "individual_only": 0,
-        "development": 0,
-        "audit": 0,
-        "later": 0,
-        "waves": {}
-      }
-    ],
-    "source": "https://osf.io/t72cw/",
-    "note": "We found the examination data but no matching release of person-level vital status and follow-up for those measurements."
-  },
-  {
     "metric": 71,
     "name": "Wrist-estimated sleep duration",
     "unit": "min",
@@ -1340,38 +1300,6 @@
     "note": "Total detected sleep duration within the principal sleep window. No questionnaire duration is used."
   },
   {
-    "metric": 72,
-    "name": "Sleep-onset latency",
-    "unit": "min",
-    "status": "No matched data",
-    "by_sex": [
-      {
-        "metric": 72,
-        "sex": 1,
-        "available": false,
-        "total": 0,
-        "individual_only": 0,
-        "development": 0,
-        "audit": 0,
-        "later": 0,
-        "waves": {}
-      },
-      {
-        "metric": 72,
-        "sex": 2,
-        "available": false,
-        "total": 0,
-        "individual_only": 0,
-        "development": 0,
-        "audit": 0,
-        "later": 0,
-        "waves": {}
-      }
-    ],
-    "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2011/DataFiles/PAXMIN_G.htm",
-    "note": "The monitor estimates when sleep starts. We lack the time when each person tried to fall asleep. The participant’s own latency estimate was excluded at Step 2."
-  },
-  {
     "metric": 73,
     "name": "Wake after sleep onset",
     "unit": "min",
@@ -1408,38 +1336,6 @@
     ],
     "source": "https://physionet.org/content/minute-level-step-count-nhanes/1.0.3/",
     "note": "Mean wake time during main sleep episode"
-  },
-  {
-    "metric": 74,
-    "name": "Sleep efficiency",
-    "unit": "%",
-    "status": "No matched data",
-    "by_sex": [
-      {
-        "metric": 74,
-        "sex": 1,
-        "available": false,
-        "total": 0,
-        "individual_only": 0,
-        "development": 0,
-        "audit": 0,
-        "later": 0,
-        "waves": {}
-      },
-      {
-        "metric": 74,
-        "sex": 2,
-        "available": false,
-        "total": 0,
-        "individual_only": 0,
-        "development": 0,
-        "audit": 0,
-        "later": 0,
-        "waves": {}
-      }
-    ],
-    "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2011/DataFiles/PAXMIN_G.htm",
-    "note": "The interval from first sleep to final waking omits the time spent trying to fall asleep. It cannot supply time in bed for sleep efficiency."
   },
   {
     "metric": 75,
@@ -4394,6 +4290,42 @@
     "note": "LBXEST · Estradiol (pg/mL)"
   },
   {
+    "metric": 142,
+    "name": "Urine concentration (specific gravity)",
+    "unit": "ratio",
+    "status": "Measured",
+    "by_sex": [
+      {
+        "metric": 142,
+        "sex": 1,
+        "available": true,
+        "total": 2156,
+        "individual_only": 0,
+        "development": 1567,
+        "audit": 589,
+        "later": 0,
+        "waves": {
+          "E": 2156
+        }
+      },
+      {
+        "metric": 142,
+        "sex": 2,
+        "available": true,
+        "total": 2202,
+        "individual_only": 0,
+        "development": 1528,
+        "audit": 674,
+        "later": 0,
+        "waves": {
+          "E": 2202
+        }
+      }
+    ],
+    "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2007/DataFiles/SSUSG_E.htm",
+    "note": "The ATAGO PAL-10S refractometer measured specific gravity of a spot specimen. We used the subsample weight. The Boston chart also lists specific gravity but the assay method was not established, so we kept it separate."
+  },
+  {
     "metric": 143,
     "name": "Bowel movement frequency",
     "unit": "per day",
@@ -4424,38 +4356,6 @@
     ],
     "source": "https://wwwn.cdc.gov/nchs/data/nhanes/public/2007/questionnaires/mi_bhq_e.pdf#page=3",
     "note": "The questionnaire asks about a typical week. We could not obtain counts from a prospective diary linked to survival. Recalled frequency has a separate inventory entry."
-  },
-  {
-    "metric": 144,
-    "name": "Urination frequency (day and night)",
-    "unit": "voids/day",
-    "status": "No matched data",
-    "by_sex": [
-      {
-        "metric": 144,
-        "sex": 1,
-        "available": false,
-        "total": 0,
-        "individual_only": 0,
-        "development": 0,
-        "audit": 0,
-        "later": 0,
-        "waves": {}
-      },
-      {
-        "metric": 144,
-        "sex": 2,
-        "available": false,
-        "total": 0,
-        "individual_only": 0,
-        "development": 0,
-        "audit": 0,
-        "later": 0,
-        "waves": {}
-      }
-    ],
-    "source": "https://wwwn.cdc.gov/nchs/nhanes/search/default.aspx",
-    "note": "The available surveys ask about usual voiding. They do not supply a complete 24-hour day and night diary linked to mortality."
   },
   {
     "metric": 146,
@@ -5583,38 +5483,6 @@
     ],
     "source": "https://doi.org/10.7910/DVN/7AUOAO",
     "note": "Five fast chair rises. Both Costa Rican cohorts have timed attempts and linked survival. We excluded usual-pace tests and imputed failure penalties."
-  },
-  {
-    "metric": 915,
-    "name": "Walking double support time",
-    "unit": "%",
-    "status": "No matched data",
-    "by_sex": [
-      {
-        "metric": 915,
-        "sex": 1,
-        "available": false,
-        "total": 0,
-        "individual_only": 0,
-        "development": 0,
-        "audit": 0,
-        "later": 0,
-        "waves": {}
-      },
-      {
-        "metric": 915,
-        "sex": 2,
-        "available": false,
-        "total": 0,
-        "individual_only": 0,
-        "development": 0,
-        "audit": 0,
-        "later": 0,
-        "waves": {}
-      }
-    ],
-    "source": "https://osf.io/t72cw/",
-    "note": "We found the examination data but no matching release of person-level vital status and follow-up for those measurements."
   },
   {
     "metric": 918,
@@ -9870,7 +9738,7 @@
       }
     ],
     "source": "https://academic.oup.com/aje/article/187/11/2265/5047150",
-    "note": "Multiple cuff readings at one examination do not establish variability between visits. We did not verify three visits at a common interval with follow-up from the last visit."
+    "note": "Repeated pressures in one examination do not establish variability over time. Boston outpatient records include dates and readings, but we could not verify visit means under a consistent posture and measurement protocol at three evenly spaced visits."
   },
   {
     "metric": 6928,
@@ -9903,6 +9771,38 @@
     ],
     "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8516806/",
     "note": "Examination pressures cannot reconstruct an ambulatory series or its sleep and waking periods. We did not obtain the participant files for linked ambulatory cohorts."
+  },
+  {
+    "metric": 7041,
+    "name": "Second-hand smoke exposure at home",
+    "unit": "h/week",
+    "status": "No matched data",
+    "by_sex": [
+      {
+        "metric": 7041,
+        "sex": 1,
+        "available": false,
+        "total": 0,
+        "individual_only": 0,
+        "development": 0,
+        "audit": 0,
+        "later": 0,
+        "waves": {}
+      },
+      {
+        "metric": 7041,
+        "sex": 2,
+        "available": false,
+        "total": 0,
+        "individual_only": 0,
+        "development": 0,
+        "audit": 0,
+        "later": 0,
+        "waves": {}
+      }
+    ],
+    "source": "https://biobank.ndph.ox.ac.uk/ukb/field.cgi?id=1269",
+    "note": "UK Biobank records hours per week at home. Linked records require approved access. The US household questions we checked count cigarettes or smokers. The time question concerns exposure at work. None supplies the required home hours with individual follow-up in our data."
   },
   {
     "metric": 7048,
@@ -10597,38 +10497,6 @@
     "note": "Divide buttocks circumference in cm by height in metres to the 1.5 power and subtract 18. Both measurements must come from one visit."
   },
   {
-    "metric": 7099,
-    "name": "Mean walking step width",
-    "unit": "cm",
-    "status": "No matched data",
-    "by_sex": [
-      {
-        "metric": 7099,
-        "sex": 1,
-        "available": false,
-        "total": 0,
-        "individual_only": 0,
-        "development": 0,
-        "audit": 0,
-        "later": 0,
-        "waves": {}
-      },
-      {
-        "metric": 7099,
-        "sex": 2,
-        "available": false,
-        "total": 0,
-        "individual_only": 0,
-        "development": 0,
-        "audit": 0,
-        "later": 0,
-        "waves": {}
-      }
-    ],
-    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6584504/",
-    "note": "The study relates gait dimensions to outcomes in older people. We found summary results but could not obtain participant records with examination ages and survival times."
-  },
-  {
     "metric": 7100,
     "name": "Reactive strength index from a drop jump",
     "unit": "m/s",
@@ -10956,33 +10824,37 @@
     "metric": 7227,
     "name": "Percentage weight loss over six months",
     "unit": "%",
-    "status": "No matched data",
+    "status": "Measured",
     "by_sex": [
       {
         "metric": 7227,
         "sex": 1,
-        "available": false,
-        "total": 0,
-        "individual_only": 0,
-        "development": 0,
-        "audit": 0,
+        "available": true,
+        "total": 7,
+        "individual_only": 7,
+        "development": 3,
+        "audit": 4,
         "later": 0,
-        "waves": {}
+        "waves": {
+          "Boston-MIMIC": 7
+        }
       },
       {
         "metric": 7227,
         "sex": 2,
-        "available": false,
-        "total": 0,
-        "individual_only": 0,
-        "development": 0,
-        "audit": 0,
+        "available": true,
+        "total": 5,
+        "individual_only": 5,
+        "development": 3,
+        "audit": 2,
         "later": 0,
-        "waves": {}
+        "waves": {
+          "Boston-MIMIC": 5
+        }
       }
     ],
-    "source": "https://pubmed.ncbi.nlm.nih.gov/40711436/",
-    "note": "The review gives summary results. We found recalled prior weights and repeats at different intervals, without a linked pair of measured weights six months apart."
+    "source": "https://mimic.mit.edu/docs/iv/modules/hosp/omr.html",
+    "note": "The first complete pair of charted weights spanning six calendar months (181–184 days under date shifting) defines the percentage lost. The chart cannot establish intent, fasting or identical scales. Observation starts with the second weight."
   },
   {
     "metric": 7230,
@@ -11463,5 +11335,315 @@
     ],
     "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13253405/",
     "note": "Compute the three point assignments from one examination. Serum albumin in g/dL, absolute lymphocytes per microlitre and total cholesterol in mg/dL must all be present."
+  },
+  {
+    "metric": 7522,
+    "name": "Change in measured body weight",
+    "unit": "kg",
+    "status": "Measured",
+    "by_sex": [
+      {
+        "metric": 7522,
+        "sex": 1,
+        "available": true,
+        "total": 3497,
+        "individual_only": 3445,
+        "development": 2424,
+        "audit": 1073,
+        "later": 0,
+        "waves": {
+          "Boston-MIMIC": 20,
+          "HealthABC-EE3": 52,
+          "I-1971": 3425
+        }
+      },
+      {
+        "metric": 7522,
+        "sex": 2,
+        "available": true,
+        "total": 5831,
+        "individual_only": 5783,
+        "development": 4080,
+        "audit": 1751,
+        "later": 0,
+        "waves": {
+          "Boston-MIMIC": 18,
+          "HealthABC-EE3": 48,
+          "I-1971": 5765
+        }
+      }
+    ],
+    "source": "https://wwwn.cdc.gov/nchs/nhanes/nhefs/default.aspx#pudf",
+    "note": "Second weight minus first, in kilograms. We used the follow-up scale reading in 1982–84, never reported weight. The Boston outpatient series uses the earliest pair of separate qualifying visits. Follow-up and age refer to the second visit."
+  },
+  {
+    "metric": 7523,
+    "name": "Rate of body weight change",
+    "unit": "kg/week",
+    "status": "Measured",
+    "by_sex": [
+      {
+        "metric": 7523,
+        "sex": 1,
+        "available": true,
+        "total": 3445,
+        "individual_only": 3445,
+        "development": 2387,
+        "audit": 1058,
+        "later": 0,
+        "waves": {
+          "Boston-MIMIC": 20,
+          "I-1971": 3425
+        }
+      },
+      {
+        "metric": 7523,
+        "sex": 2,
+        "available": true,
+        "total": 5783,
+        "individual_only": 5783,
+        "development": 4051,
+        "audit": 1732,
+        "later": 0,
+        "waves": {
+          "Boston-MIMIC": 18,
+          "I-1971": 5765
+        }
+      }
+    ],
+    "source": "https://wwwn.cdc.gov/nchs/nhanes/nhefs/default.aspx#pudf",
+    "note": "Net change in kilograms divided by elapsed weeks. NHEFS records months, converted using 365.25 days per year. The mean over many years cannot resolve weekly fluctuations. Health ABC did not date both weighings. We used the follow-up scale reading in 1982–84, never reported weight. The Boston outpatient series uses the earliest pair of separate qualifying visits. Follow-up and age refer to the second visit."
+  },
+  {
+    "metric": 7524,
+    "name": "Change in body mass index",
+    "unit": "kg/m²",
+    "status": "Measured",
+    "by_sex": [
+      {
+        "metric": 7524,
+        "sex": 1,
+        "available": true,
+        "total": 3491,
+        "individual_only": 3439,
+        "development": 2421,
+        "audit": 1070,
+        "later": 0,
+        "waves": {
+          "Boston-MIMIC": 14,
+          "HealthABC-EE3": 52,
+          "I-1971": 3425
+        }
+      },
+      {
+        "metric": 7524,
+        "sex": 2,
+        "available": true,
+        "total": 5821,
+        "individual_only": 5773,
+        "development": 4072,
+        "audit": 1749,
+        "later": 0,
+        "waves": {
+          "Boston-MIMIC": 11,
+          "HealthABC-EE3": 48,
+          "I-1971": 5762
+        }
+      }
+    ],
+    "source": "https://wwwn.cdc.gov/nchs/nhanes/nhefs/default.aspx#pudf",
+    "note": "Difference in BMI. We used the same measured height at both visits in NHEFS and Health ABC. In the outpatient file each visit requires both measured ingredients on that date. We used the follow-up scale reading in 1982–84, never reported weight. The Boston outpatient series uses the earliest pair of separate qualifying visits. Follow-up and age refer to the second visit."
+  },
+  {
+    "metric": 7525,
+    "name": "Change in waist circumference",
+    "unit": "cm",
+    "status": "No matched data",
+    "by_sex": [
+      {
+        "metric": 7525,
+        "sex": 1,
+        "available": false,
+        "total": 0,
+        "individual_only": 0,
+        "development": 0,
+        "audit": 0,
+        "later": 0,
+        "waves": {}
+      },
+      {
+        "metric": 7525,
+        "sex": 2,
+        "available": false,
+        "total": 0,
+        "individual_only": 0,
+        "development": 0,
+        "audit": 0,
+        "later": 0,
+        "waves": {}
+      }
+    ],
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9463814/",
+    "note": "A study reports repeated waist measurements and survival. Its analysis data require a request. We could not obtain linked repeat records from the archive. The CRELES files we obtained have only one waist visit per person."
+  },
+  {
+    "metric": 7526,
+    "name": "Change in thigh circumference",
+    "unit": "cm",
+    "status": "No matched data",
+    "by_sex": [
+      {
+        "metric": 7526,
+        "sex": 1,
+        "available": false,
+        "total": 0,
+        "individual_only": 0,
+        "development": 0,
+        "audit": 0,
+        "later": 0,
+        "waves": {}
+      },
+      {
+        "metric": 7526,
+        "sex": 2,
+        "available": false,
+        "total": 0,
+        "individual_only": 0,
+        "development": 0,
+        "audit": 0,
+        "later": 0,
+        "waves": {}
+      }
+    ],
+    "source": "https://www.mdpi.com/2075-1729/16/12/2120",
+    "note": "The disuse trials report changes in thigh girth without accessible linked mortality follow-up. NHANES has a single thigh examination, and a second tape reading on the same occasion would not supply change over time."
+  },
+  {
+    "metric": 7527,
+    "name": "Change in relaxed upper arm circumference",
+    "unit": "cm",
+    "status": "No matched data",
+    "by_sex": [
+      {
+        "metric": 7527,
+        "sex": 1,
+        "available": false,
+        "total": 0,
+        "individual_only": 0,
+        "development": 0,
+        "audit": 0,
+        "later": 0,
+        "waves": {}
+      },
+      {
+        "metric": 7527,
+        "sex": 2,
+        "available": false,
+        "total": 0,
+        "individual_only": 0,
+        "development": 0,
+        "audit": 0,
+        "later": 0,
+        "waves": {}
+      }
+    ],
+    "source": "https://pubmed.ncbi.nlm.nih.gov/23168109/",
+    "note": "Repeated arm circumference and subsequent mortality were studied in older adults. The project requests a research proposal for access. We could not use the published aggregate effects as individual records."
+  },
+  {
+    "metric": 7528,
+    "name": "Change in chest circumference",
+    "unit": "cm",
+    "status": "No matched data",
+    "by_sex": [
+      {
+        "metric": 7528,
+        "sex": 1,
+        "available": false,
+        "total": 0,
+        "individual_only": 0,
+        "development": 0,
+        "audit": 0,
+        "later": 0,
+        "waves": {}
+      },
+      {
+        "metric": 7528,
+        "sex": 2,
+        "available": false,
+        "total": 0,
+        "individual_only": 0,
+        "development": 0,
+        "audit": 0,
+        "later": 0,
+        "waves": {}
+      }
+    ],
+    "source": "https://www.nber.org/programs-projects/projects-and-centers/union-army-data/respiratory",
+    "note": "Measuring chest girth at rest on distinct examination dates could provide a change. We did not obtain the restricted records to verify two visits and subsequent follow-up."
+  },
+  {
+    "metric": 7549,
+    "name": "Change in 25-hydroxyvitamin D during supplementation",
+    "unit": "nmol/L",
+    "status": "No matched data",
+    "by_sex": [
+      {
+        "metric": 7549,
+        "sex": 1,
+        "available": false,
+        "total": 0,
+        "individual_only": 0,
+        "development": 0,
+        "audit": 0,
+        "later": 0,
+        "waves": {}
+      },
+      {
+        "metric": 7549,
+        "sex": 2,
+        "available": false,
+        "total": 0,
+        "individual_only": 0,
+        "development": 0,
+        "audit": 0,
+        "later": 0,
+        "waves": {}
+      }
+    ],
+    "source": "https://www.vitalstudy.org/Investigators.html",
+    "note": "The trial measured blood vitamin D in a subset and followed vital status. Its analysis data require a proposal. A single blood result or two tests without documented treatment cannot give this response."
+  },
+  {
+    "metric": 7552,
+    "name": "Time to exhaustion at a fixed cycling workload",
+    "unit": "s",
+    "status": "No matched data",
+    "by_sex": [
+      {
+        "metric": 7552,
+        "sex": 1,
+        "available": false,
+        "total": 0,
+        "individual_only": 0,
+        "development": 0,
+        "audit": 0,
+        "later": 0,
+        "waves": {}
+      },
+      {
+        "metric": 7552,
+        "sex": 2,
+        "available": false,
+        "total": 0,
+        "individual_only": 0,
+        "development": 0,
+        "audit": 0,
+        "later": 0,
+        "waves": {}
+      }
+    ],
+    "source": "https://academic.oup.com/annalsats/article/21/5/727/8382020",
+    "note": "Investigators obtained individual cycle endurance tests from COPD trials under data-sharing agreements. We found no downloadable set with the required survival times. Peak power and exercise duration during an increasing workload do not measure the same capacity."
   }
 ]

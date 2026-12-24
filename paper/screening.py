@@ -314,7 +314,7 @@ def definitions(doc, s):
 
 
 def age_and_behavior(doc, s):
-    split_start(doc, 3, "Age and behavior")
+    split_start(doc, 3, "Age and volition")
     y = split_title(doc, s, 3, 65, "Excluding age from the personal score")
     y = doc.para(
         y,
@@ -336,12 +336,12 @@ def age_and_behavior(doc, s):
         "It cannot distinguish two 55-year-olds. We evaluated mortality prediction within the "
         "same year of age to isolate that second task.",
     )
-    y = split_next(doc, s, 4, y, "Behavior, exposure and physical capacity")
+    y = split_next(doc, s, 4, y, "Eliminate measurements of volition")
     y = doc.para(
         y,
-        "We excluded behavior and exposure. We made one exception for harmful substances "
-        "that build up in the body. We also kept physical capacity and physiological responses. "
-        "The instructions matter. A timed walk at a comfortable speed still measures a choice of pace.",
+        "A stopwatch cannot tell us whether a walk measures a person’s speed or their choice "
+        "of pace. The instructions can. We excluded results people could improve by choice "
+        "alone, assuming honest participation. A best effort tells us what they can do.",
     )
     y = doc.table_title(y + 12, "Where the distinction changes a decision")
     y = doc.table(
@@ -350,8 +350,8 @@ def age_and_behavior(doc, s):
         [
             ["Daily step count", "Cooper run", "Maximum distance in twelve minutes"],
             ["Timed usual walk", "Fast walk", "Maximum speed on a fixed course"],
-            ["Serum cotinine", "FEV₁", "Air exhaled in the first second"],
-            ["24-hour urinary sodium", "Blood pressure", "Pressure in the arteries"],
+            ["Awake breathing rate", "Sleeping rate", "Breaths taken during sleep"],
+            ["Dietary sodium", "Blood sodium", "Regulation of salt and water"],
         ],
         [139, 132, 249],
         rh=20,
@@ -360,16 +360,16 @@ def age_and_behavior(doc, s):
     )
     y = doc.para(
         y + 23,
-        "Cotinine indicates nicotine exposure. Cadmium in cigarette smoke can itself damage "
-        "the kidneys and accumulate for years. Blood cadmium can reflect recent exposure. "
-        "Urinary cadmium usually tells us more about the amount stored. Blood and urinary "
-        f"cadmium were among the {len(s.burdens)} exceptions. Both failed the access check.",
+        "The choice need not be immediate. Abstaining before a test can lower blood alcohol "
+        "without improving liver function. A person cannot undo years of smoking by quitting "
+        "today. We kept cumulative pack-years here and excluded them at Step 5. We also "
+        "kept involuntary exposures such as lead in blood.",
     )
     bottom(
         doc,
         y,
         ("Step 3   /   All decisions about age", evidence(doc, 3)),
-        ("Step 4   /   Behavior and exposure", evidence(doc, 4)),
+        ("Step 4   /   Volition and capacity", evidence(doc, 4)),
     )
 
 
@@ -428,8 +428,16 @@ def practical(doc, s):
         y - 3,
         ["Kept", "Excluded", "What the second test also needs"],
         [
-            ["Leg press maximum", "Leg press power", "Speed of the moving load"],
-            ["Forced vital capacity", "Drug response", "Supervised repeat after medication"],
+            [
+                "Leg press maximum",
+                "Leg press power per kg",
+                "Speed of the moving load and body mass",
+            ],
+            [
+                "Forced vital capacity (FVC)",
+                "FVC after medication",
+                "A bronchodilator and supervision",
+            ],
             ["Cooper estimate", "Direct oxygen uptake", "Respiratory gas analysis"],
         ],
         [142, 138, 240],
@@ -454,6 +462,35 @@ def practical(doc, s):
     )
 
 
+def run_comparison(s):
+    """Describe the same run at several filters without inventing later decisions."""
+
+    def decision(step, at, failed):
+        if step is None or step > at:
+            return "Yes"
+        return failed if step == at else "Unexamined"
+
+    rows = []
+    for metric, name in (
+        (41, "Ground contact time"),
+        (6693, "Estimated oxygen uptake"),
+        (39, "Distance run"),
+    ):
+        step = s.first_exclusion.get(metric)
+        if step is None and metric not in s.screen["ids"]:
+            raise ValueError(f"Review the twelve-minute run example for {metric}")
+
+        rows.append(
+            [
+                name,
+                decision(step, 7, "No"),
+                decision(step, 8, "None verified"),
+                "Eligible" if step is None else f"Excluded in Step {step}",
+            ]
+        )
+    return rows
+
+
 def literature(doc, s):
     split_start(doc, 7, "Recommended use and dedicated reviews")
     y = split_title(doc, s, 7, 65, "Recommendations for adult health or fitness")
@@ -465,9 +502,10 @@ def literature(doc, s):
     )
     y = doc.para(
         y + 7,
-        "In a twelve-minute run a watch can record distance and how long each foot touches the ground. "
-        "The American College of Sports Medicine describes the distance test as a way to assess "
-        "aerobic fitness. We found no qualifying use for ground contact time.",
+        "The American College of Sports Medicine recommends using the distance covered in "
+        "a twelve-minute run to assess aerobic fitness. A watch can also time each foot’s "
+        "contact with the ground. We excluded that reading at Step 4 because a runner "
+        "can change it by adjusting cadence.",
     )
     y = doc.para(
         y + 7,
@@ -490,11 +528,7 @@ def literature(doc, s):
     y = doc.table(
         y - 3,
         ["Measurement", "Supported use", "Dedicated review", "After Step 8"],
-        [
-            ["Ground contact time", "No", "Unexamined", "Excluded in Step 7"],
-            ["Estimated oxygen uptake", "Yes", "None verified", "Excluded in Step 8"],
-            ["Distance run", "Yes", "Yes", "Eligible"],
-        ],
+        run_comparison(s),
         [142, 106, 143, 129],
         right=[],
         rh=21,
@@ -546,6 +580,16 @@ def cohort(doc, s):
         "We included patient cohorts. Where observation stopped at discharge, we counted deaths "
         "during the admission and ended follow-up at discharge for survivors.",
     )
+    repeat = sum(
+        row["total"] for item in s.availability if item["metric"] == 7522 for row in item["by_sex"]
+    )
+    if repeat:
+        y = doc.para(
+            y + 6,
+            f"For {repeat:,} people we could calculate a change in weight. They had to survive "
+            "to the second weighing for us to know that change. We therefore used their age "
+            "at the second weighing and counted only deaths and follow-up after it.",
+        )
     y = doc.para(
         y + 6,
         "We set aside two later US surveys (2015–18) and reserved about 30% of each remaining "

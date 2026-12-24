@@ -120,7 +120,25 @@ def test_readme_contract(study):
             for j, t in enumerate(f["terms"], 1)
         )
         assert not {"age", "birth", "dob"} & set(f["fields"])
-    tail = blocks[split_at + 1 :]
+    end = blocks.index("## Opportunities for individualization")
+    tail = blocks[split_at + 1 : end]
+    assert (
+        "\n\n".join(blocks[end:])
+        == """\
+## Opportunities for individualization
+
+Three steps in particular lend themselves to personalization.
+
+- **[Step 6 — Accessibility](docs/access.md).** If you already get an annual DEXA scan, you have little reason to exclude it.
+- **[Step 7 — Recommendations](docs/recognition.md).** You may be familiar with guidelines and recommendations we overlooked.
+- **[Step 9 — Databases](docs/surveys.md).** If you have access to better data, you might be able to identify better targets.
+
+Just point your clanker at this repository, tell it what you’d change and let it get to work."""
+    )
+    for i in (6, 7, 9):
+        path = f"docs/{STEPS[i - 1][1]}.md"
+        assert f"]({path})" in blocks[end + 2]
+        assert generated[path].startswith("# " + STEPS[i - 1][0])
     assert tail[::2] == [f"### {label}" for label in GROUPS.values()]
     assert [int(group.split(".", 1)[0]) for group in tail[1::2]] == [1, 3, 7, 9, 12]
     steps = [line for group in tail[1::2] for line in group.splitlines()]
@@ -153,9 +171,10 @@ def test_readme_contract(study):
         f"biomarkers. [{study.survivors[2]:,} biomarkers]({metadata.reader(INFO, 'step-3/kept')}) remain."
     )
     steps[3], behavior = steps[3].split("<br>")
+    assert steps[3] == "4. [Eliminate measurements of volition](docs/behavior.md)"
     assert behavior == (
-        "How often you exercise is a measure of behavior. How fit you are is a measure of its "
-        "outcome. We’re interested in the latter. "
+        "You can walk faster simply by deciding to. You cannot increase your maximum walking "
+        "speed the same way. We exclude measurements that can be improved by an act of will alone. "
         f"[{study.survivors[3]:,} biomarkers]({metadata.reader(INFO, 'step-4/kept')}) remain."
     )
     steps[4], modifiability = steps[4].split("<br>")
@@ -243,7 +262,7 @@ def test_readme_contract(study):
         + "\n\n"
     )
     assert (
-        "We selected 97 guidelines and recommendations covering preventive medicine, clinical practice, sports science and longevity. We excluded measurements for which none of these sources recommended a use."
+        f"We selected {study.screen['documents']} guidelines and recommendations covering preventive medicine, clinical practice, sports science and longevity. We excluded measurements for which none of these sources recommended a use."
         in generated["docs/recognition.md"]
     )
     for _, slug in STEPS:
@@ -326,6 +345,52 @@ def test_guidelines_are_grouped_and_link_their_own_step_7_decisions(study):
             target = metadata.reader(INFO, "step-7/kept?source=" + number)
             assert matches == (f"[{n:,}]({target})" if n else "0")
     assert sorted(found) == sorted(docs)
+
+
+def test_recommendation_and_volition_history_stays_separate(study):
+    from lwc.catalogue import SOURCE_SPAN
+    from lwc.compare_access import GUIDELINES97, GUIDELINES97_LOCK
+
+    before = study.editions["guidelines97"]
+    check = study.source_check
+    after = study.editions["current"]
+    assert before["edition"] == GUIDELINES97 and before["lock"] == GUIDELINES97_LOCK
+    assert check["lock"] not in (before["lock"], after["lock"])
+    assert check["documents"] == sha256(ROOT / "evidence/documents.jsonl")
+    for i, d in enumerate(check["changes_from_97"]):
+        assert check["counts"][i] == before["counts"][i] + len(d["added"]) - len(d["removed"])
+    assert len(set(check["entered4"])) == check["counts"][2]
+    assert len(set(check["step4"])) == check["counts"][3]
+    assert set(check["step4"]) <= set(check["entered4"])
+    assert len(study.passed_volition) == study.survivors[3]
+    text = build.pages(INFO, study)["docs/screen-history.md"]
+    section = text.split("## The change from age trends to mortality")[0]
+    entries = set(check["changes_from_97"][0]["added"])
+    assert set(map(int, re.findall(r"#entry/(\d+)\)", section))) == entries
+    entered, passed = set(check["entered4"]), set(check["step4"])
+    switched = (passed ^ study.passed_volition) & entered & study.entered_volition
+    fresh = study.entered_volition - entered
+    panel = section.split(
+        f"See all {len(switched)} changed decisions and {len(fresh)} new Step 4 entrants</summary>"
+    )[1].split("</details>")[0]
+    actual = list(map(int, re.findall(r"#test/(\d+)\)", panel)))
+    assert sorted(actual) == sorted(switched | fresh)
+    assert (
+        f"| Step | {GUIDELINES97} | 100 sources · original Step 4 | {INFO['version']} |" in section
+    )
+    for n in range(8):
+        row = next(line for line in section.splitlines() if line.startswith(f"| {n + 1}. "))
+        assert row.endswith(
+            " | ".join(f"{run['counts'][n]:,}" for run in (before, check, after)) + " |"
+        )
+    for side in SIDES:
+        for split in ("audit", "later"):
+            paired = before["paired"][side][split]["all"]
+            assert f"| {paired['n']:,} | {paired['deaths']:,} | {paired['pairs']:,} |" in section
+        for k, file in (("equation", "formula-primary"), ("scale", "years")):
+            assert after[side][k] == sha256(ROOT / f"results/{file}-{side}.json")
+    assert "The previous release" not in text
+    assert SOURCE_SPAN in (ROOT / "docs/reproduce.md").read_text(encoding="utf-8")
 
 
 def test_each_step_opens_its_own_counts_and_evidence(study):
@@ -973,6 +1038,25 @@ def test_training_weights_distinguish_new_us_and_international_data(artifacts, s
             )
 
 
+def test_paper_examples_follow_actual_first_exclusions(artifacts, study):
+    # Steps 4–8 use these tests as illustrations in the printed tables and text.
+    for step, readings in {
+        4: {67, 64, 11, 7008, 799, 41},
+        5: {7044},
+        6: {7182, 7279, 6476, 117, 1771},
+        8: {6693},
+    }.items():
+        assert all(study.first_exclusion[k] == step for k in readings)
+    assert {39, 135} <= set(study.screen["ids"])
+    assert {6860, 7478, 111, 1512} <= study.passed_volition
+    assert all(study.first_exclusion.get(k, 9) > 6 for k in (52, 82, 6693))
+    pdf = PdfReader(artifacts / metadata.PDF)
+    content = " ".join(section(pdf, "literature").extract_text().split())
+    assert "Ground contact time Unexamined Unexamined Excluded in Step 4" in content
+    assert "Estimated oxygen uptake Yes None verified Excluded in Step 8" in content
+    assert "Distance run Yes Yes Eligible" in content
+
+
 def test_readme_path_through_the_paper(artifacts, study):
     from paper.screening import PAPER_CHAPTERS
 
@@ -1223,7 +1307,7 @@ def test_refits_comparable_and_reported(artifacts, study):
     ]
     assert f"| Result | {previous} | Unreleased preview |" in preview
     assert f"| Result | {previous} | {previous} |" not in preview
-    assert "No patient cohorts" in appendix and "Omit sources 86–97" in appendix
+    assert "No patient cohorts" in appendix and "Omit sources 86–100" in appendix
     from paper.contrasts import conclusion
 
     assert conclusion(compare) in appendix

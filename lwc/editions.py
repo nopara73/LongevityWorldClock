@@ -6,7 +6,14 @@ from collections import Counter
 from pathlib import Path
 
 from .age import counts
-from .compare_access import ACCESS_ONLY, BEFORE, CLINICAL_CONTROL, SOURCE_CONTROL
+from .compare_access import (
+    ACCESS_ONLY,
+    BEFORE,
+    CLINICAL_CONTROL,
+    GUIDELINES97,
+    GUIDELINES97_LOCK,
+    SOURCE_CONTROL,
+)
 from .compare_access import run as paired
 from .files import RESULTS, ROOT, read_json, sha256, write_json
 from .inputs import bill
@@ -86,6 +93,8 @@ def summary(folder):
         if m["fields"] != bill([term["metric"] for term in m["terms"]]):
             raise ValueError("Formula measurement definitions changed")
         d = dict(
+            equation=seal[f"formula-primary-{s}.json"],
+            scale=seal[f"years-{s}.json"],
             ids=[t["metric"] for t in m["terms"]],
             fields=m["fields"],
             example=cases(folder, s),
@@ -118,13 +127,14 @@ def early(folder):
     return list(map(set, stage))
 
 
-def compare(baseline, access, clinical, documents):
+def compare(baseline, access, clinical, documents, guidelines97):
     verify()
     verify_reference()
     table = {"current": summary(RESULTS)}
     for key, root, edition in [
         ("baseline", baseline, BEFORE),
         ("access", access, ACCESS_ONLY),
+        ("guidelines97", guidelines97, GUIDELINES97),
         ("community", clinical, CLINICAL_CONTROL),
         ("documents", documents, SOURCE_CONTROL),
     ]:
@@ -152,7 +162,7 @@ def validate(table):
     """Guard the labels, measurement counts and denominators in release comparisons."""
     from math import isclose
 
-    from .catalogue import lookup
+    from .catalogue import SET_ASIDE, lookup
     from .compare_access import ACCESS_LOCK, BEFORE_LOCK
     from .reproduce import difference
 
@@ -163,6 +173,8 @@ def validate(table):
     old = table["baseline"]
     if old["lock"] != BEFORE_LOCK or table["access"]["lock"] != ACCESS_LOCK:
         raise ValueError("Historical editions changed")
+    if table["guidelines97"]["lock"] != GUIDELINES97_LOCK:
+        raise ValueError("Wrong comparison with the 97-source edition")
     stages = early(ROOT)
     for step, (d, kept, n) in enumerate(
         zip(table["changes"], stages, old["counts"], strict=True), 1
@@ -179,7 +191,7 @@ def validate(table):
     if table["rechecks"] != dict(Counter(r["resolution"] for r in read_rechecks(ROOT))):
         raise ValueError("Historical rechecks changed")
     uses = lookup("recognition")
-    set_aside = {k for k in stages[6] if 86 <= uses[k]["doc"] <= 97}
+    set_aside = {k for k in stages[6] if uses[k]["doc"] in SET_ASIDE}
     if (
         table["community"]["counts"] != now["counts"]
         or table["community"]["reviewed"] != now["reviewed"]
@@ -207,6 +219,7 @@ def validate(table):
     for key, label in (
         ("baseline", BEFORE),
         ("access", ACCESS_ONLY),
+        ("guidelines97", GUIDELINES97),
         ("community", CLINICAL_CONTROL),
         ("documents", SOURCE_CONTROL),
     ):
@@ -264,7 +277,7 @@ def read_rechecks(root):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    for key in ("baseline", "access", "clinical", "documents"):
+    for key in ("baseline", "access", "clinical", "documents", "guidelines97"):
         parser.add_argument(key, type=Path)
     parser.add_argument(
         "--output", type=Path, default=ROOT / "provenance" / "edition-comparison.json"

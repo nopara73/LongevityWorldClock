@@ -157,14 +157,20 @@ for(const [stage, view] of [[0,"new"],[5,"unverified"],[6,"proxy"],[6,"added"],[
     assert.ok(items.length);
     for(const r of items) checked(roundRows(r,stage,"either",view).join(" "),view+" "+r.id);
 }
-const exposureRows = catRows(3,"either","exposure");
-assert.equal(exposureRows.length,book.exposures.length);
-assert.equal(new Set(exposureRows.map(r=>r.id)).size,book.exposures.length);
-assert.equal(exposureRows.filter(r=>r.m.decisions[3].allow).length,0);
-for (const row of exposureRows) {
-    const cells = roundRows(row, 3, "either", "exposure");
-    assert.equal(cells.length,roundHeads(3, "either", "exposure").length);
-    checked(cells.join(" "), "exposure " + row.id);
+for (const [view, ids, kept] of [
+    ["exposure", book.exposures, false],
+    ["incidental", book.incidental, true],
+]) {
+    const rows = catRows(3, "either", view);
+    assert.ok(rows.length > 0);
+    assert.equal(new Set(rows.map(r => r.id)).size, ids.length);
+    assert.deepEqual(rows.map(r => r.m.metric).sort((a,b)=>a-b), ids);
+    for (const row of rows) {
+        assert.equal(row.m.decisions[3].allow, kept);
+        const cells = roundRows(row, 3, "either", view);
+        assert.equal(cells.length,roundHeads(3, "either", view).length);
+        checked(cells.join(" "), view + " " + row.id);
+    }
 }
 assert.equal(catRows(1,"either","procedure").length,book.counts.corrections.procedure);
 assert.equal(catRows(1,"either","rating").length,book.counts.corrections.rating);

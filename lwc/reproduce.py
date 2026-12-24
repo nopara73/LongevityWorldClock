@@ -9,6 +9,7 @@ import sys
 import tempfile
 from pathlib import Path
 
+from .catalogue import SET_ASIDE, SOURCE_SPAN
 from .files import (
     DATA,
     EVIDENCE,
@@ -163,9 +164,9 @@ def run(
     shutil.copytree(EVIDENCE, dest / "evidence")
     shutil.copytree(ROOT / "provenance", dest / "provenance")
     if without_additions:
-        # Keep every actual decision. Remove support from documents 86–97 only
+        # Set aside one pre-specified group of recorded uses
         # for this additional fit, clearly marked in both its inputs and its lock.
-        write_json(dest / "evidence" / "sensitivity.json", {"set_aside": list(range(86, 98))})
+        write_json(dest / "evidence" / "sensitivity.json", {"set_aside": list(SET_ASIDE)})
     if without_clinical:
         write_json(dest / "evidence" / "sensitivity.json", {"omit_clinical": True})
     (dest / "examples").mkdir()
@@ -253,7 +254,7 @@ if __name__ == "__main__":
     parser.add_argument(
         "--without-additions",
         action="store_true",
-        help="With --candidate only, remove the recorded uses from documents 86–97.",
+        help=f"With --candidate only, remove the recorded uses from documents {SOURCE_SPAN}.",
     )
     parser.add_argument(
         "--without-clinical",

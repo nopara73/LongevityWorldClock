@@ -178,6 +178,7 @@ class Study:
         self.medical = {x["metric"]: x for x in lines("medicine")}
         self.methods = dataset("methods")
         self.editions = read_json(ROOT / "provenance" / "edition-comparison.json")
+        self.source_check = read_json(ROOT / "provenance" / "source-check.json")
         self.decision_history = read_json(ROOT / "provenance" / "decision-history.json")
         self.ecg = dataset("ecg")
         self.robustness = dataset("robustness")
@@ -192,25 +193,26 @@ class Study:
         self.changes = read_json(ROOT / "provenance" / "screening-revision.json")
         self.behavior = self.changes["study"]
         self.revision = read_json(ROOT / "provenance" / "revision-comparison.json")
-        # Recompute from this edition, including newly named metabolites. Keep
-        # the historical list intact for comparisons using its old identities.
         from lwc.catalogue import assessment
 
-        decisions = assessment()[3][3]
-        self.burdens = sorted(
-            k
-            for k, v in decisions.items()
-            if v["allow"] and v.get("code", "").startswith("burden_")
+        # Use the judgments on the measurements in this edition. An assay's
+        # persistence or severity does not decide which list it belongs to.
+        _, stages, _, votes = assessment()
+        # A quoted example may have left before the step that discusses it.
+        self.first_exclusion = {
+            metric: step for step in range(3, 9) for metric in stages[step - 2] - stages[step - 1]
+        }
+        decisions = votes[3]
+        self.entered_volition = set(decisions)
+        self.passed_volition = {k for k, v in decisions.items() if v["allow"]}
+        self.incidental = sorted(
+            k for k, v in decisions.items() if v.get("exposure") == "incidental"
         )
-        self.exposures = sorted(
-            k
-            for k, v in decisions.items()
-            if not v["allow"]
-            and (
-                v.get("code", "").endswith("_x")
-                or v.get("code") in {"salt_collect", "salt_spot", "salt_wake"}
-            )
-        )
+        self.exposures = sorted(k for k, v in decisions.items() if v.get("exposure") == "chosen")
+        if any(not decisions[k]["allow"] for k in self.incidental) or any(
+            decisions[k]["allow"] for k in self.exposures
+        ):
+            raise ValueError("Step 4 exposure views conflict with decisions")
         if (
             self.revision["prior"] != self.behavior["edition"]
             or self.revision["prior_lock"] != self.behavior["lock"]

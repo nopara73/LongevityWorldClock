@@ -844,7 +844,7 @@ function pairedEditions(s, release) {
 }
 function revisions(s) {
     const all=book.editions, now=all.current[s];
-    const studies = {current:"Main study", community:"Without patient cohorts",documents:"Without uses credited to sources 86–97"};
+    const studies = {current:"Main study", community:"Without patient cohorts",documents:"Without uses credited to sources " + book.aside.span};
     let h = step(
         "Step 18 · Testing the clock",
         "How much do the sources matter?",
@@ -858,7 +858,7 @@ function revisions(s) {
     h += "<p>These overall C-indices allow estimated readings. Complete records count people in the internal test who supplied every reading. The ages use the same fictional person and the age scale learned for each fit.</p>";
     const descriptions={
         community:"We excluded patient cohorts from both training and testing. The remaining studies still include people with health conditions.",
-        documents:"We set aside support from "+pathLink("step-7/added","twelve of the 97 sources")+". We used only the documented recommendations. We didn’t search the other sources again.",
+        documents:"We set aside support from "+pathLink("step-7/added",book.aside.sources.length + " of the " + book.counts.documents + " sources")+". We used only the documented recommendations. We didn’t search the other sources again.",
     };
     h+="<p>Each comparison below uses identical participants and survival pairs for the two fits. Positive differences favor the main study. A dash means we couldn’t estimate that result.</p>";
     for(const key of Object.keys(descriptions)){

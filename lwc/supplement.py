@@ -8,11 +8,12 @@ import numpy as np
 from scipy.stats import false_discovery_control, t
 
 from .audit import Model
-from .clinical import boston, single_exam
+from .clinical import single_exam
 from .files import RESULTS, read_json, write_json
 from .fit import Learner
 from .legacy import nhefs
 from .lock import verify
+from .measure import landmarks
 from .rank import Cluster, compare, pairs
 from .screen import design
 from .screen import score as screen_score
@@ -124,7 +125,7 @@ def shape_check(row, data, extra=None):
 def check_all():
     tests = read_json(RESULTS / "screening.json")["tests"]
     data = [sample(p) for p in ("development", "audit")]
-    extra = boston(landmarks=True)
+    extra = landmarks()
     out = [shape_check(row, data, extra) for row in tests]
     for sex in (1, 2):
         family = [r for r in out if r["sex"] == sex]

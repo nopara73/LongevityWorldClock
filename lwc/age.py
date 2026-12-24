@@ -80,13 +80,11 @@ def linkage(frame, x, w, primary, metrics, searches, extra=None):
 
 
 def run():
-    from .clinical import boston
+    from .measure import landmarks
     from .splits import sample
 
     primary, stages, _ = replay()
-    rows = linkage(
-        *sample("coverage"), primary, stages[-1], lookup("linkage"), boston(landmarks=True)
-    )
+    rows = linkage(*sample("coverage"), primary, stages[-1], lookup("linkage"), landmarks())
     write_json(RESULTS / "availability.json", rows)
     print(counts([q for r in rows for q in r["by_sex"]], lambda q: q["available"]))
     return rows

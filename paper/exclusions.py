@@ -98,7 +98,22 @@ EXAMPLES = {
         Example(
             1517,
             "Serum cotinine",
-            "This nicotine metabolite can reflect passive exposure as well as smoking.",
+            "Abstaining from smoking can lower it before health improves. The test also picks up secondhand smoke.",
+        ),
+        Example(
+            11,
+            "Awake respiratory rate",
+            "Someone can slow their breathing during the count. We kept the rate measured during sleep.",
+        ),
+        Example(
+            74,
+            "Sleep efficiency",
+            "Spending less time awake in bed can raise this percentage with exactly the same sleep.",
+        ),
+        Example(
+            6550,
+            "Running stride length",
+            "A change of technique can alter stride length at a given speed.",
         ),
         Example(
             6547,
@@ -239,9 +254,9 @@ EXAMPLES = {
             "Guidance on low strength doesn’t establish how to use the gap between hands.",
         ),
         Example(
-            23,
-            "Chest circumference",
-            "A newborn screening procedure would not justify this measurement in adults.",
+            7202,
+            "Chest expansion",
+            "Advice to track muscle size with a tape doesn’t cover the change in chest girth between inhaling and exhaling.",
         ),
         Example(
             961,
@@ -322,6 +337,11 @@ EXAMPLES = {
             "One-minute heart rate recovery",
             "The US treadmill test measured the drop about 50 seconds after a submaximal stage. That cannot supply a drop from peak at 60 seconds.",
         ),
+        Example(
+            23,
+            "Chest circumference",
+            "The Union Army examinations recorded chest girth at rest. We couldn’t obtain the individual records with follow-up.",
+        ),
     ],
     "screen": [
         Example(
@@ -350,6 +370,11 @@ EXAMPLES = {
             "After correcting for shape and multiple tests, neither group showed a clear signal.",
         ),
         Example(
+            7227,
+            "Percentage weight loss over six months",
+            "We found weights six months apart, but no comparable pairs in the training data.",
+        ),
+        Example(
             7074,
             "Combined grip strength",
             "We couldn’t establish a signal for the sum of the two best efforts in women. It passed in men.",
@@ -371,6 +396,11 @@ EXAMPLES = {
             19,
             "Body weight",
             "Height, muscle and fat contribute to weight. A general direction of improvement is hard to defend.",
+        ),
+        Example(
+            7522,
+            "Change in body weight",
+            "C was {men_c} in men and {women_c} in women. The difference in kilograms cannot separate intended loss from illness.",
         ),
         Example(
             36,

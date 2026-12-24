@@ -4,7 +4,7 @@ import json
 from collections import Counter
 from pathlib import Path
 
-from lwc.catalogue import indexed, lookup, replay
+from lwc.catalogue import SET_ASIDE, SOURCE_SPAN, indexed, lookup, replay
 from lwc.files import ROOT, lines, read_json
 from lwc.inputs import DERIVED, FIELDS, REPLACED, bill, ingredients
 from lwc.trace import Ledger
@@ -33,7 +33,7 @@ ROUNDS = [
     ),
     (
         "What does the test measure?",
-        "We excluded habits and markers of exposure. We kept physiological effects and substances that are themselves harmful and accumulate in the body, including lead and cadmium. For a timed walk, the instruction matters. The fastest safe pace measures capacity. A usual pace leaves the effort to the walker.",
+        "You can walk faster simply by deciding to. You cannot increase your maximum walking speed the same way. We excluded readings that a person could improve by choice alone, even if the change takes time. We kept recorded capacity, involuntary exposures and past events.",
     ),
     (
         "Can the result change?",
@@ -299,6 +299,7 @@ def for_readers(info, study):
         paper=download(info, PDF),
         offline=download(info, RESEARCH),
         counts=study.screen,
+        aside={"sources": list(SET_ASIDE), "span": SOURCE_SPAN},
         bySex=study.sex_counts,
         ecg=study.ecg,
         robustness=study.robustness,
@@ -315,7 +316,7 @@ def for_readers(info, study):
         fields=FIELDS,
         editions=study.editions,
         exposures=study.exposures,
-        burdens=study.burdens,
+        incidental=study.incidental,
         newReviews=study.new_reviews,
         bibliography=study.review_titles,
         tuning=study.tuning,

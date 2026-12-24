@@ -7,6 +7,7 @@ intermediate observations. No individual records or scores are written.
 import argparse
 from pathlib import Path
 
+from .catalogue import SET_ASIDE, SOURCE_SPAN
 from .files import RESULTS, read_json, sha256, write_json
 from .lock import verify
 
@@ -88,7 +89,9 @@ BEFORE_LOCK = "1911be80391cf8d7198a4c2ff013e61a3482980cc40817da4bae55de6c6ef085"
 ACCESS_ONLY = "Access revision with the earlier study design"
 ACCESS_LOCK = "53522c5f197d5cd318284c4b635d38ae0343f61421235770248e11c916ae8d0f"
 CLINICAL_CONTROL = "Exclude clinical cohorts"
-SOURCE_CONTROL = "Set aside recommendations from documents 86–97"
+SOURCE_CONTROL = f"Set aside recommendations from documents {SOURCE_SPAN}"
+GUIDELINES97 = "v2026-12-24.1"
+GUIDELINES97_LOCK = "02f559e686066fe3c3225c822dd73b2f3ec19d1562e2736ad6313762668e62b7"
 
 
 def identify(root, prior_lock):
@@ -98,6 +101,7 @@ def identify(root, prior_lock):
         LAST_LOCK: LAST,
         BEFORE_LOCK: BEFORE,
         ACCESS_LOCK: ACCESS_ONLY,
+        GUIDELINES97_LOCK: GUIDELINES97,
     }
     if prior_lock in known:
         return known[prior_lock]
@@ -105,7 +109,7 @@ def identify(root, prior_lock):
     frozen = read_json(RESULTS / "lock.json")
     marker = root / "evidence" / "sensitivity.json"
     if not marker.is_file() or read_json(marker) not in (
-        {"set_aside": list(range(86, 98))},
+        {"set_aside": list(SET_ASIDE)},
         {"omit_clinical": True},
     ):
         raise ValueError("Need a recorded release or a controlled sensitivity run")

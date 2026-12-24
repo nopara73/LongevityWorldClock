@@ -3,6 +3,7 @@
 import numpy as np
 import pandas as pd
 
+from .changes import BMI_CHANGE, WEIGHT_CHANGE, clinic_changes
 from .source import RAW
 
 HEALTH_ABC = "HealthABC-EE"
@@ -178,6 +179,13 @@ def health_abc():
     mass = visit("y2wtk").where(x.eeyear.eq(2), visit("y3wtk"))
     d["kg"] = mass.where(mass.gt(0) & np.isclose(mass, x.eewtk))
     d["body_index"] = x.bmi23ee.where(d.kg.notna())
+    # For visits in year 3 we know weight at the preceding annual visit.
+    # The file dates only the index clinic visit. Do not invent an elapsed
+    # number of weeks from a visit label. Use one recorded height for BMI.
+    previous = visit("y2wtk").where(x.eeyear.eq(3))
+    height = visit("height_y1")
+    d[f"v{WEIGHT_CHANGE}"] = d.kg - previous.where(previous.gt(0))
+    d[f"v{BMI_CHANGE}"] = d[f"v{WEIGHT_CHANGE}"] / height.where(height.gt(0)) ** 2
     # The two hand trials correspond to years 2 and 4. No year 3 trial.
     right = pd.concat([visit("b3rtr1"), visit("b3rtr2")], axis=1).max(axis=1)
     left = pd.concat([visit("b3ltr1"), visit("b3ltr2")], axis=1).max(axis=1)
@@ -204,7 +212,16 @@ def health_abc():
     d.loc[early, ["age", "months", "entry_months"]] = d.loc[
         early, ["first_age", "first_time", "first_entry"]
     ].to_numpy()
-    d.loc[early, ["v6860", "kg", "body_index", "v7074", "v6915"]] = np.nan
+    later_only = [
+        "v6860",
+        "kg",
+        "body_index",
+        "v7074",
+        "v6915",
+        f"v{WEIGHT_CHANGE}",
+        f"v{BMI_CHANGE}",
+    ]
+    d.loc[early, later_only] = np.nan
     d.loc[early, "v53"] = d.first_grip
     for yr in (1, 2, 3):
         part = d.loc[x.eeyear.mask(early, 1).eq(yr)].copy()
@@ -458,7 +475,14 @@ def boston(*, landmarks=False):
         & ~v.value.str.contains("[<>-]", na=False)
     ].sort_values(["charttime", "labevent_id"])
     if landmarks:
-        return first_assays(ev, pat, day, observed)
+        chart = pd.read_csv(RAW / "omr.csv.gz", parse_dates=["chartdate"])
+        return pd.concat(
+            [
+                first_assays(ev, pat, day, observed),
+                clinic_changes(BOSTON, chart, pat, day, observed),
+            ],
+            ignore_index=True,
+        )
     specimens = {}
     for metric, (item, unit) in ADMISSION.items():
         if items.loc[item, "fluid"] != ("Urine" if metric in (1091, 1561) else "Blood"):
@@ -527,7 +551,7 @@ def first_assays(ev, pat, day, observed):
 
 
 def single_exam(frame, x, w, k, extra):
-    """Use the first observed draw for each assay, retaining one row per person."""
+    """Use the first eligible measurement date, retaining one row per person."""
     if k == 53 and "first_grip" in frame:
         field = "first_grip"
         early = frame[field].notna() & frame.first_age.between(20, 79) & x[k].isna()
@@ -541,9 +565,11 @@ def single_exam(frame, x, w, k, extra):
         values.loc[early, k] = frame.loc[early, field]
         weights.loc[early, k] = frame.loc[early, "weight"]
         return f, values, weights
-    if extra is None or k not in ADMISSION:
+    if extra is None or not extra.metric.eq(k).any():
         return frame, x, w
     first = extra[extra.metric.eq(k)].set_index("uid")
+    if not first.index.is_unique:
+        raise ValueError("Multiple time origins for the same test")
     ids = frame.index.intersection(first.index)
     if not len(ids):
         return frame, x.reindex(columns=[k]), w.reindex(columns=[k])

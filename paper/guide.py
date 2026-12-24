@@ -4,6 +4,8 @@ from collections import Counter
 from textwrap import dedent
 from urllib.parse import quote
 
+from lwc.catalogue import SOURCE_SPAN
+
 from . import behavior, exclusions, interpretation, routes
 from .clocks import CLOCKS
 from .metadata import BASE, RESEARCH, download, reader
@@ -168,7 +170,9 @@ def guide(info, study):
         f"""
     How fast you walk depends on how much of a hurry you’re in. How far you can run in 12 minutes depends on your fitness.
 
-    We excluded measurements of behavior, including {test(67, "daily steps")} and {test(6624, "protein intake per kilogram")}. Timing an activity can measure either behavior or ability. The instructions tell us which.
+    **Eliminate measurements that can be improved by an act of will alone.**
+
+    We assume people follow the instructions honestly. On the same course, with the same stopwatch, changing a few words can change what we measure.
 
     | Instruction | Decision |
     |---|---|
@@ -176,19 +180,13 @@ def guide(info, study):
     | {test(6860, "Walk as fast as possible")} | Keep. The result measures maximum walking speed. |
     | {test(39, "Cover as much ground as possible in 12 minutes")} | Keep. In the Cooper run the runner can pace themselves, but the goal is to maximize distance. |
 
-    The {test(6538, "Short Physical Performance Battery")} combines a usual-speed walk, balance tests and chair rises. We removed the total. We kept the time to {test(911, "stand up five times as fast as possible")}.
+    The distinction carries over to composite scores. The {test(6538, "Short Physical Performance Battery")} includes a usual-pace walk, so we excluded the total. We kept the time to {test(911, "stand up five times as fast as possible")}.
 
-    A watch can {test(6547, "predict a six-minute walk")} from ordinary trips. That estimate went out. We kept {test(6472, "distance measured on the six-minute walk itself")}.
+    A choice can take time to show up. Abstaining before a blood draw can lower {test(799, "blood alcohol")} without improving liver function. But quitting smoking today cannot undo the {test(7044, "pack-years")} already accumulated. We kept that history here.
 
-    **We exclude measurements of behavior and exposure, except when the substance itself is harmful and accumulates in the body.**
+    Some exposures happen without a person’s knowledge. A family may have little control over the fluoride in their water. We kept {test(1530, "fluoride measured in a person’s urine")}. We excluded {test(804, "fluoride measured in the water")} because it describes the water supply.
 
-    A cigarette count records a habit. {test(1517, "Blood cotinine")} indicates nicotine exposure, including secondhand smoke. Both went out. We kept {test(81, "how much air a person can exhale in one second")}, a measure of lung function.
-
-    {test(2125, "Cadmium")} in smoke also reaches the bloodstream. Unlike cotinine, cadmium itself can damage organs and build up over years. It passed this step. A blood reading can reflect recent exposure, while {test(2475, "urinary cadmium")} usually tells us more about the amount stored.
-
-    Food presents a similar distinction. We excluded {test(1488, "24-hour urinary sodium excretion")} as an estimate of salt intake. {test(111, "Blood sodium concentration")} reflects how the body regulates the balance between sodium and water. It passed.
-
-    [Decisions on exposure, activity and physical tests](behavior-review.md)
+    [How we judged breathing, sleep, medicines and mixed exposures](behavior-review.md)
     """,
     )
 
@@ -387,18 +385,23 @@ def guide(info, study):
     plateau = study.turn_checks["cases"]["plateau"]
     bm = study.single[1, 27]
     bw = study.single[2, 27]
+    change = [study.single[s, 7524] for s in (1, 2)]
+    if not all(q["predicts"] and not q["pass"] and q["c"] is not None for q in change):
+        raise ValueError("Revisit the medical interpretation of BMI change")
     section(
         "direction",
         f"""
     # {TITLES["direction"]}
 
-    If illness causes weight loss before death, a clock might learn to reward weight gain even in people who are already overweight. Correctly predicting who dies first wouldn’t make that a sensible target.
+    Two people can lose the same amount of weight. One planned to lose it. The other lost their appetite during an illness. The scales can’t tell us which happened.
+
+    {test(7524, "Change in body mass index")} predicted mortality in men (C = {change[0]["c"]:.3f}) and women (C = {change[1]["c"]:.3f}). But the change alone tells us neither where someone started nor why their weight changed. We couldn’t justify a target for everyone and excluded it.
 
     For each measurement, we used [published medical evidence](eligibility.md#medical-evidence) to specify what would be cause for concern. For some tests only a range made sense. For others we could defend a direction. We excluded measurements with no defensible interpretation.
 
     ### The same shape can lead to two decisions
 
-    The curve for body mass index dipped near {bm["bend"]:.1f} kg/m² in {link("test/27/men", "men")} and {bw["bend"]:.1f} in {link("test/27/women", "women")}. Both curves predicted mortality. To justify using a range, we also needed evidence on each side of the dip.
+    Body mass index itself carried different information. Its curve dipped near {bm["bend"]:.1f} kg/m² in {link("test/27/men", "men")} and {bw["bend"]:.1f} in {link("test/27/women", "women")}. Both curves predicted mortality. To justify using a range, we also needed evidence on each side of the dip.
 
     We compared people on the same side of the dip, still matching age and study wave. Below the dip, does the person with the lower body mass index tend to die first? Above it, does the person with the higher index tend to die first?
 
@@ -722,14 +725,14 @@ def guide(info, study):
 
     ### How much did our sources matter?
 
-    A good predictor among people with heart failure might tell us little about someone in good health. We repeated the study without the patient cohorts. We also repeated it without recommendations credited to sources 86–97, keeping every candidate in the inventory. Each comparison uses the same people and pairs for both equations, with estimates allowed. A positive difference favors the full study.
+    A good predictor among people with heart failure might tell us little about someone in good health. We repeated the study without the patient cohorts. We also repeated it without recommendations credited to sources {SOURCE_SPAN}, keeping every candidate in the inventory. Each comparison uses the same people and pairs for both equations, with estimates allowed. A positive difference favors the full study.
 
     | What we left out | Men | Difference in C (95% CI) | Women | Difference in C (95% CI) |
     |---|---:|---:|---:|---:|
     {sensitivity_row("community", "Patient cohorts · internal test")}
-    {sensitivity_row("documents", "Sources 86–97 · internal test")}
+    {sensitivity_row("documents", f"Sources {SOURCE_SPAN} · internal test")}
     {sensitivity_row("community", "Patient cohorts · later US surveys", "later")}
-    {sensitivity_row("documents", "Sources 86–97 · later US surveys", "later")}
+    {sensitivity_row("documents", f"Sources {SOURCE_SPAN} · later US surveys", "later")}
 
     [Compare the input lists, deaths and pairs](sensitivity.md)
 

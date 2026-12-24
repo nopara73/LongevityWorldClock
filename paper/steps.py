@@ -16,7 +16,7 @@ CHAPTERS = [
     ("Inventory all the ways a human being can be measured", "inventory", "Inventory"),
     ("Decide what qualifies as a biomarker", "filters", "Definitions"),
     ("Eliminate measurements that require chronological age", "age-dependency", "Age input"),
-    ("Eliminate measurements of behavior", "behavior", "Behavior"),
+    ("Eliminate measurements of volition", "behavior", "Volition"),
     ("Eliminate practically immutable measurements", "modifiability", "Modifiability"),
     ("Eliminate inaccessible measurements", "access", "Access"),
     ("Require a recommended use", "recognition", "Recommended use"),

@@ -54,12 +54,6 @@
     "journal": "J Sports Sci Med",
     "year": 2014
   },
-  "https://pmc.ncbi.nlm.nih.gov/articles/PMC7804291/": {
-    "journal": "Sci Rep",
-    "pmid": "33436993",
-    "title": "Gait parameters of Parkinson's disease compared with healthy controls: a systematic review and meta-analysis.",
-    "year": 2021
-  },
   "https://pubmed.ncbi.nlm.nih.gov/10757449/": {
     "journal": "Scand J Clin Lab Invest",
     "pmid": "10757449",
@@ -221,12 +215,6 @@
     "pmid": "24164719",
     "title": "Effects of blood triglycerides on cardiovascular and all-cause mortality: a systematic review and meta-analysis of 61 prospective studies.",
     "year": 2013
-  },
-  "https://pubmed.ncbi.nlm.nih.gov/24450373/": {
-    "journal": "J Orthop Sports Phys Ther",
-    "pmid": "24450373",
-    "title": "Spatial-temporal gait characteristics in individuals with hip osteoarthritis: a systematic literature review and meta-analysis.",
-    "year": 2014
   },
   "https://pubmed.ncbi.nlm.nih.gov/24570599/": {
     "journal": "J Sports Sci Med",
@@ -608,12 +596,6 @@
     "title": "A systematic review and meta-analysis of 24-h urinary output of children and adolescents: impact on the assessment of iodine status using urinary biomarkers.",
     "year": 2020
   },
-  "https://pubmed.ncbi.nlm.nih.gov/31917870/": {
-    "journal": "Neurourol Urodyn",
-    "pmid": "31917870",
-    "title": "Normative noninvasive bladder function measurements in healthy women: A systematic review and meta-analysis.",
-    "year": 2020
-  },
   "https://pubmed.ncbi.nlm.nih.gov/32042266/": {
     "journal": "Cancer Cell Int",
     "pmid": "32042266",
@@ -694,11 +676,6 @@
     "title": "The effect of acute outdoor air pollution on peak expiratory flow in individuals with asthma: A systematic review and meta-analysis.",
     "year": 2021
   },
-  "https://pubmed.ncbi.nlm.nih.gov/33038030/": {
-    "title": "Quantitative systematic review: Sources of inaccuracy in manually measured adult respiratory rate data",
-    "journal": "J Adv Nurs",
-    "year": 2021
-  },
   "https://pubmed.ncbi.nlm.nih.gov/33054339/": {
     "title": "Sleep timing, sleep consistency, and health in adults: a systematic review",
     "journal": "Appl Physiol Nutr Metab",
@@ -720,12 +697,6 @@
     "journal": "Sports Med",
     "pmid": "33368030",
     "title": "Temporal Trends in the Standing Broad Jump Performance of 10,940,801 Children and Adolescents Between 1960 and 2017.",
-    "year": 2021
-  },
-  "https://pubmed.ncbi.nlm.nih.gov/33460576/": {
-    "journal": "Arch Phys Med Rehabil",
-    "pmid": "33460576",
-    "title": "Influence of Multiple Sclerosis on Spatiotemporal Gait Parameters: A Systematic Review and Meta-Regression.",
     "year": 2021
   },
   "https://pubmed.ncbi.nlm.nih.gov/33463393/": {
@@ -983,12 +954,6 @@
     "pmid": "38619016",
     "title": "Abbreviated Urine Collection Compared With 24-Hour Urine Collection for Measuring Creatinine Clearance in Adult Critically Ill Patients: A Systematic Review.",
     "year": 2025
-  },
-  "https://pubmed.ncbi.nlm.nih.gov/38714912/": {
-    "journal": "BMC Geriatr",
-    "pmid": "38714912",
-    "title": "Sleep duration, sleep efficiency, and amyloid β among cognitively healthy later-life adults: a systematic review and meta-analysis.",
-    "year": 2024
   },
   "https://pubmed.ncbi.nlm.nih.gov/38745116/": {
     "journal": "BMC Geriatr",
@@ -1348,5 +1313,45 @@
     "title": "Etanercept in the treatment of ankylosing spondylitis: A systematic review and meta-analysis",
     "journal": "Exp Ther Med",
     "year": 2014
+  },
+  "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0319843": {
+    "journal": "PLoS One",
+    "title": "Effects of nutritional interventions on nutritional and immunological status and adherence to antiretroviral treatment among adults living with HIV in low- and middle-income countries: Systematic review and meta-analysis",
+    "year": 2025
+  },
+  "https://pmc.ncbi.nlm.nih.gov/articles/PMC13567585/": {
+    "journal": "Nutrients",
+    "title": "Adjunctive Ashwagandha (Withania somnifera) Supplementation and Resistance-Training Adaptations in Healthy Adults: A Systematic Review and Random-Effects Meta-Analysis of Muscular Strength, Chest Circumference, and Body Composition",
+    "year": 2026
+  },
+  "https://pmc.ncbi.nlm.nih.gov/articles/PMC5784692/": {
+    "journal": "Respir Res",
+    "title": "Long-acting bronchodilators improve exercise capacity in COPD patients: a systematic review and meta-analysis",
+    "year": 2018
+  },
+  "https://pmc.ncbi.nlm.nih.gov/articles/PMC6518001/": {
+    "journal": "Int J Environ Res Public Health",
+    "title": "Relationship Between Secondhand Smoke Exposure and Depressive Symptoms: A Systematic Review and Dose⁻Response Meta-Analysis",
+    "year": 2019
+  },
+  "https://pubmed.ncbi.nlm.nih.gov/24993750/": {
+    "journal": "Nutrition",
+    "title": "Serum 25(OH)D response to vitamin D3 supplementation: a meta-regression analysis",
+    "year": 2014
+  },
+  "https://pubmed.ncbi.nlm.nih.gov/30820653/": {
+    "journal": "Eur J Nutr",
+    "title": "Fluid balance and hydration status in combat sport Olympic athletes: a systematic review with meta-analysis of controlled and uncontrolled studies",
+    "year": 2019
+  },
+  "https://pubmed.ncbi.nlm.nih.gov/32576318/": {
+    "journal": "Br J Nutr",
+    "title": "Effects of gradual weight loss v. rapid weight loss on body composition and RMR: a systematic review and meta-analysis",
+    "year": 2020
+  },
+  "https://www.mdpi.com/2075-1729/16/12/2120": {
+    "journal": "Life",
+    "title": "Effects of Passive Blood Flow Restriction on Muscle Size and Strength During Short-Term Lower-Limb Disuse: An Updated Systematic Review and Meta-Analysis",
+    "year": 2026
   }
 }

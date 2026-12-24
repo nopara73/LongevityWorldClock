@@ -540,11 +540,11 @@ function catRows(i, sex, view) {
                 const d = m.decisions[i];
                 return i === 5 ? !!book.routes[d.route].borderline : !!d.uncertain;
             }
-            if (i === 3 && view === "burden") return book.burdens.includes(m.metric);
+            if (i === 3 && view === "incidental") return book.incidental.includes(m.metric);
             if (i === 3 && view === "exposure") return book.exposures.includes(m.metric);
             if (i === 5 && view === "unverified") return !!book.routes[m.decisions[5].route].unverified;
             if (i === 6 && view === "proxy") return m.decisions[6].match === "Established proxy";
-            if (i === 6 && view === "added") return m.decisions[6].allow && m.decisions[6].doc >= 86;
+            if (i === 6 && view === "added") return m.decisions[6].allow && book.aside.sources.includes(m.decisions[6].doc);
             if (i === 8 && view === "new") return book.newReviews.includes(m.metric);
             if (i === 9 && view === "insufficient")
                 return (sex === "either" ? people : [sex]).some((s) => m[s].mortality && m[s].mortality.p == null);
@@ -696,6 +696,7 @@ function recognizedBy(rows, doc) {
     return rows.filter(({m}) => m.decisions[6]?.allow && m.decisions[6].doc === doc);
 }
 function browserPage(i, choice, params) {
+    if (i === 3 && choice === "burden") choice = "incidental";
     const title = book.rounds[i],
         prev = i < 8 ? book.counts.rounds[i - 1] : null;
     const sex =
@@ -733,9 +734,9 @@ function browserPage(i, choice, params) {
                     ["lost", "Excluded"],
                 ];
     if (i >= 3 && i <= 5) views.push(["uncertain", i === 5 ? "Borderline" : "Uncertain"]);
-    if (i === 3) views.push(["exposure", "Exposure exclusions"], ["burden", "Accumulated toxicants"]);
+    if (i === 3) views.push(["exposure", "Intake and dose"], ["incidental", "Involuntary exposure"]);
     if (i === 5) views.push(["unverified", "Access unverified"]);
-    if (i === 6) views.push(["proxy", "Established proxies"],["added","Sources 86–97"]);
+    if (i === 6) views.push(["proxy", "Established proxies"],["added","Sources " + book.aside.span]);
     if (i === 9) views.push(["insufficient","Too little information"]);
     if (i === 10) views.push(["selected", "In the clock"]);
     // Keep the archived comparisons addressable without mixing them into the study.
@@ -751,7 +752,7 @@ function browserPage(i, choice, params) {
         : source ? recognizedBy(candidates, source.doc)
         : from ? candidates.filter(({ raw }) => laterGroup(raw) === from) : candidates;
     // A link on a count should open the list itself. The chapter link opens the rationale first.
-    const focused = i >= 2 && ["kept", "lost", "uncertain", "exposure","burden"].includes(view);
+    const focused = i >= 2 && ["kept", "lost", "uncertain", "exposure","incidental"].includes(view);
     let h = step(
         stepLabel(i),
         i ? title[0] : "The measurement inventory",
@@ -817,7 +818,7 @@ function browserPage(i, choice, params) {
     if (i === 8)
         context += `<p class="share">${pathLink("surveys", "Participants and survey files")}</p>`;
     if (i === 3)
-        context += `<p class="share">${pathLink("step-4/exposure", fmt(book.exposures.length) + " dose and exposure exclusions")} · ${pathLink("step-4/burden", fmt(book.burdens.length) + " accumulated toxicants kept")} · ${docLink("behavior-review", "Exposure, activity and the grouped measurements")}</p>`;
+        context += `<p class="share">${pathLink("step-4/exposure", fmt(book.exposures.length) + " intake and dose readings excluded")} · ${pathLink("step-4/incidental", fmt(book.incidental.length) + " involuntary exposure readings kept")} · ${docLink("behavior-review", "How we judged close calls")}</p>`;
     if (i === 5) context += '<p class="share">' + docLink("routes", "All procedures and close calls") + '</p>';
     if (i === 6)
         context += `<p class="share">${pathLink("sources", "Browse all " + book.counts.documents + " recommendation sources")}</p>`;

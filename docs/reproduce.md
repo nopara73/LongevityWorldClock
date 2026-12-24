@@ -105,21 +105,24 @@ The [numerical checks](../tests/test_reference_correction.py) include a literal 
 
 [Archived decisions](model-decisions.md) · [Step counts and paired comparisons by edition](screen-history.md)
 
-Run the current edition normally. In this same checkout, with the same raw files, run each of the following separately. Both refit the study from scratch. The clinical comparison removes patient studies. The source comparison sets aside recorded recommendations from documents 86–97 but keeps the two updated editions. Neither is a candidate for publication as the primary model.
+Run the current edition normally. In this same checkout, with the same raw files, run each of the following separately. Both refit the study from scratch. The clinical comparison removes patient studies. The source comparison sets aside recorded recommendations from documents 86–100 but keeps the two updated editions. Neither is a candidate for publication as the primary model.
 
 ```sh
 python -m lwc.reproduce --offline --candidate --without-clinical
 python -m lwc.reproduce --offline --candidate --without-additions
 ```
 
-For the historical comparison run the study at [v2026-12-22.12](https://github.com/nopara73/LongevityWorldClock/tree/v2026-12-22.12) with that edition’s code and source files. Keep the output directories from the three runs. In the current checkout set `LWC_DATA` to the primary reproduction’s `data` subdirectory. Then run the following with the actual run paths. Limit the numerical thread pools to one for repeatability.
+For the historical comparisons, reproduce [v2026-12-22.12](https://github.com/nopara73/LongevityWorldClock/tree/v2026-12-22.12) and [v2026-12-24.1](https://github.com/nopara73/LongevityWorldClock/tree/v2026-12-24.1) using each edition’s code and files. The first used an age trend. The second used 97 sources and the mortality spline. Keep the output directories. In the current checkout set `LWC_DATA` to the primary reproduction’s `data` subdirectory. Supply the run directories in the following commands. Limit the numerical thread pools to one for repeatability.
 
 ```sh
 python -m lwc.compare_access /path/to/v2026-12-22.12-run --output output/baseline.json
+python -m lwc.compare_access /path/to/v2026-12-24.1-run --output output/guidelines97.json
 python -m lwc.compare_access /path/to/without-clinical --output output/clinical.json
 python -m lwc.compare_access /path/to/without-additions --output output/sources.json
 ```
 
-Compare each output to the corresponding `paired` record under `baseline`, `community` or `documents` in [the edition comparison](../provenance/edition-comparison.json). The intermediate access experiment predates later changes and was never a public release. Its frozen results show the sequence of changes. It is not required for any of the three comparisons.
+Compare each output to the corresponding `paired` record under `baseline`, `guidelines97`, `community` or `documents` in [the edition comparison](../provenance/edition-comparison.json). The intermediate access experiment predates later changes and was never a public release. Its frozen results show the sequence of changes. It is not required for these comparisons.
+
+The [100-document development run](../provenance/source-check.json) records the intermediate screen before the change to volition. It includes the IDs added at each step, the two fitted equations’ fingerprints and the fingerprints of their year scales. New ways to measure body composition and additional data on repeated measurements were part of that run, so differences from the 97-document release cannot all be attributed to the recommendations.
 
 The comparison checks each shared person's study design, age, outcomes and partition, recovers each fit's original results and then uses only shared participants and pairs. A separate check requires every measurement for both equations. Only aggregates and fictional profiles are published.

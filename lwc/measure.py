@@ -12,6 +12,8 @@ from scipy.special import expit
 
 from .assays import angle, bone_phosphatase, harmonize_folate, martin_ldl, urine_clearance
 from .catalogue import replay
+from .changes import survey_changes, survey_interviews
+from .clinical import BOSTON, boston
 from .cohorts import NOMURA, PRE, RC, independent_exams
 from .files import RESULTS, clinical_exclusions, write_json
 from .inputs import FI_BOUNDS, conut, lorentz, report_troponin
@@ -900,6 +902,11 @@ def load():
     return people, X, W
 
 
+def landmarks():
+    """A later visit can supply an individual test, never an earlier panel."""
+    return pd.read_parquet(CACHE / "landmarks.parquet")
+
+
 def prepare(refresh=True):
     _, stages, _ = replay()
     evidence_fields = stages[-1] | COLUMNS
@@ -907,8 +914,16 @@ def prepare(refresh=True):
     for wave in WAVES:
         frames.append(measure(harmonized_raw(wave, refresh), evidence_fields))
         print("Measured", wave, len(frames[-1][1].columns), flush=True)
-    frames.extend(measure(d, evidence_fields) for d in historical())
+    first, second = historical()
+    frames.extend(measure(d, evidence_fields) for d in (first, second))
     omit = clinical_exclusions()
+    separate = [survey_changes(first, survey_interviews())]
+    if BOSTON not in omit:
+        separate.append(boston(landmarks=True))
+    origins = pd.concat(separate, ignore_index=True)
+    if origins.duplicated(["uid", "metric"]).any():
+        raise ValueError("A person has multiple individual readings for a test")
+    origins.to_parquet(CACHE / "landmarks.parquet", index=False)
     frames.extend(
         measure(d, evidence_fields) for d in independent_exams() if d.wave.iloc[0] not in omit
     )

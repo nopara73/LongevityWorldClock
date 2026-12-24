@@ -68,6 +68,18 @@ def equation(side, form):
     )
 
 
+INDIVIDUALIZATION = """\
+## Opportunities for individualization
+
+Three steps in particular lend themselves to personalization.
+
+- **[Step 6 — Accessibility](docs/access.md).** If you already get an annual DEXA scan, you have little reason to exclude it.
+- **[Step 7 — Recommendations](docs/recognition.md).** You may be familiar with guidelines and recommendations we overlooked.
+- **[Step 9 — Databases](docs/surveys.md).** If you have access to better data, you might be able to identify better targets.
+
+Just point your clanker at this repository, tell it what you’d change and let it get to work."""
+
+
 def readme(info, study):
     parts = [
         "# " + FULL,
@@ -97,8 +109,8 @@ def readme(info, study):
             "are chronologically gives it part of the answer. We therefore exclude age-dependent biomarkers."
         ),
         4: (
-            "How often you exercise is a measure of behavior. How fit you are is a measure of its "
-            "outcome. We’re interested in the latter."
+            "You can walk faster simply by deciding to. You cannot increase your maximum walking "
+            "speed the same way. We exclude measurements that can be improved by an act of will alone."
         ),
         5: "We want targets we can actually do something about.",
         6: (
@@ -123,6 +135,7 @@ def readme(info, study):
     for first, end in zip(GROUPS, [*list(GROUPS)[1:], len(steps) + 1], strict=True):
         parts.append("### " + GROUPS[first])
         parts.append("\n".join(steps[first - 1 : end - 1]))
+    parts.append(INDIVIDUALIZATION)
     return "\n\n".join(parts) + "\n"
 
 

@@ -1,5 +1,7 @@
 """Compare complete reruns, allowing different samples only between rows."""
 
+from lwc.catalogue import SET_ASIDE, SOURCE_SPAN
+
 from .layout import SB, TEAL, L, R
 from .study import SIDES, fixed, interval
 
@@ -23,12 +25,12 @@ def refits(doc, s):
     y = doc.para(
         y + 5,
         "We also checked how the choice of guidelines affected selection. Setting aside "
-        f"recommendations from 12 sources (documents 86–97) removed {doc_change} measurements at Step 7. We used all the "
+        f"recommendations from {len(SET_ASIDE)} sources (documents {SOURCE_SPAN}) removed {doc_change} measurements at Step 7. We used all the "
         "cohorts and repeated the remaining steps without seeking substitute recommendations.",
     )
     alternatives = [
         ("community", "No patient cohorts"),
-        ("documents", "Omit sources 86–97"),
+        ("documents", f"Omit sources {SOURCE_SPAN}"),
     ]
     y = doc.table_title(y + 11, "Selection and clock ages for the same two fictional profiles")
     rows = []
@@ -126,7 +128,10 @@ def conclusion(runs):
     lines = []
     for period, label in (("audit", "the internal test"), ("later", "later surveys")):
         findings = []
-        for key, name in (("community", "patient cohorts"), ("documents", "the twelve sources")):
+        for key, name in (
+            ("community", "patient cohorts"),
+            ("documents", f"sources {SOURCE_SPAN}"),
+        ):
             for side in SIDES:
                 row = runs[key]["paired"][side][period]["all"]
                 d = row["deltas"]["current-prior"]

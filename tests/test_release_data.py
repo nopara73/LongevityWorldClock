@@ -109,8 +109,16 @@ def test_release_boundary_and_access():
 def test_frozen_scope_and_recommendation_evidence():
     docs = {r["doc"]: r for r in lines("documents")}
     check_documents(docs)
-    assert len(docs) == 97
-    for k in [6, 26, 86, 97]:
+    assert len(docs) == 100
+    assert [docs[k]["url"] for k in (98, 99, 100)] == [
+        "https://bodyrecomposition.com/muscle-gain/the-baseline-diet",
+        "https://bodyrecomposition.com/fat-loss/body-composition-recommendations",
+        "https://bodyrecomposition.com/research/antioxidant-vitamin-d-supplements",
+    ]
+    for k in (98, 99, 100):
+        with pytest.raises(ValueError):
+            check_documents({**docs, k: {**docs[k], "scope": "Whole site"}})
+    for k in [6, 26, 86, 97, 98, 99, 100]:
         other = {**docs, k: {**docs[k], "source": "Another edition"}}
         with pytest.raises(ValueError):
             check_documents(other)
@@ -119,7 +127,19 @@ def test_frozen_scope_and_recommendation_evidence():
     assert votes.keys() == stages[5]
     assert {k for k, r in votes.items() if r["allow"]} == stages[6]
     assert votes[39]["allow"] and votes[17]["match"] == "Established proxy"
-    assert not any(votes[k]["allow"] for k in (23, 961, 1055))
+    assert not any(votes[k]["allow"] for k in (961, 1055, 7550, 7553))
+    # A site-specific tape reading can implement the adult training advice.
+    # A dosage illustration or seasonal comparison is not advice to measure it.
+    for k, doc, match in (
+        (23, 99, "Measurement variant"),
+        (24, 99, "Measurement variant"),
+        (142, 98, "Established proxy"),
+        (7524, 99, "Direct recommendation"),
+        (7549, 100, "Direct recommendation"),
+    ):
+        assert votes[k]["allow"] and votes[k]["doc"] == doc and votes[k]["match"] == match
+    assert 23 in stages[7] and 24 not in stages[7]
+    assert {142, 7524, 7549} <= stages[7]
     for k, doc, match in (
         (59, 13, "Established proxy"),
         (75, 38, "Established proxy"),
@@ -132,7 +152,7 @@ def test_frozen_scope_and_recommendation_evidence():
         with pytest.raises(ValueError):
             check_use({**votes[17], key: ""}, docs)
     with pytest.raises(ValueError):
-        check_use({**votes[23], "allow": True}, docs)
+        check_use({**votes[961], "allow": True}, docs)
 
 
 @pytest.mark.parametrize("side,sex", [("men", 1), ("women", 2)])
@@ -209,9 +229,9 @@ def test_sequential_decisions_must_be_explicit():
     for i in range(2, 8):
         assert evidence[i].keys() == stages[i - 1]
         assert {k for k, row in evidence[i].items() if row["allow"]} == stages[i]
-    # Age-prescribed bike load, daily steps, stature, gum attachment loss, running mechanics,
+    # Age-prescribed bike load, daily steps, stature, gum attachment loss, cell ratio,
     # Cooper conversion. Each has a different first reason for exclusion.
-    for i, k in enumerate((654, 67, 26, 1771, 41, 6693), 2):
+    for i, k in enumerate((654, 67, 26, 1771, 6669, 6693), 2):
         assert k in stages[i - 1] - stages[i]
     # Each recommended-use decision belongs to an accessible measurement.
     assert 26 not in lookup("recognition") and 26 not in evidence[6]

@@ -11,8 +11,9 @@ import numpy as np
 from scipy.stats import false_discovery_control
 
 from .age import counts, quantiles
-from .clinical import boston, single_exam
+from .clinical import single_exam
 from .files import RESULTS, read_json, write_json
+from .measure import landmarks
 from .rank import Cluster, pairs, weights
 from .splits import folds, mortality_records, sample
 from .turn import KNOTS, margin_test, nested
@@ -257,7 +258,7 @@ def screen(frame, x, w, rows, extra=None):
 
 def by_sex(arg):
     _, rows = arg
-    return report_once(*sample("development"), rows, boston(landmarks=True), progress=True)
+    return report_once(*sample("development"), rows, landmarks(), progress=True)
 
 
 def run(workers=1):

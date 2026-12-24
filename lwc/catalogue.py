@@ -33,7 +33,10 @@ CRITERIA = ("inventory", "definition", *GATES, "data", "mortality", "consistency
 
 # Freeze both the identity and the scope of each recommendation source. Formatting
 # and line endings do not matter. Replacing a document requires a new audit.
-DOCUMENTS_SHA256 = "43f0f601bec9ca4a4be38af6645ce164cf9008ef5d6d51e40de2d8387d4ae447"
+DOCUMENTS_SHA256 = "1876f9bba1fc368c979aadb4f34832353744eab8ba9537453ad81825e862981b"
+DOCUMENT_COUNT = 100
+SET_ASIDE = range(86, DOCUMENT_COUNT + 1)
+SOURCE_SPAN = f"{SET_ASIDE[0]}–{SET_ASIDE[-1]}"
 SUPPORT = {
     "Direct recommendation",
     "Measurement variant",
@@ -47,7 +50,7 @@ def check_documents(docs):
         list(docs.values()), sort_keys=True, ensure_ascii=False, separators=(",", ":")
     )
     if (
-        list(docs) != list(range(1, 98))
+        list(docs) != list(range(1, DOCUMENT_COUNT + 1))
         or hashlib.sha256(encoded.encode()).hexdigest() != DOCUMENTS_SHA256
     ):
         raise ValueError("The frozen recommendation documents or their editions changed")
@@ -225,7 +228,7 @@ def assessment():
         if aside == {"omit_clinical": True}:
             details["sensitivity"] = aside
             return primary, stages, details, evidence
-        if aside != {"set_aside": list(range(86, 98))}:
+        if aside != {"set_aside": list(SET_ASIDE)}:
             raise ValueError("Unknown sensitivity analysis")
         removed = {k for k in stages[6] if decisions.matches[k]["doc"] in aside["set_aside"]}
         stages[6] = stages[6] - removed
