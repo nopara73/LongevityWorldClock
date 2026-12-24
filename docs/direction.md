@@ -6,7 +6,7 @@ For each measurement, we used [published medical evidence](eligibility.md#medica
 
 ### The same shape can lead to two decisions
 
-The curve for body mass index dipped near 26.0 kg/m² in [men](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/27/men) and 23.9 in [women](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/27/women). Both curves predicted mortality. To justify using a range, we also needed evidence on each side of the dip.
+The curve for body mass index dipped near 26.0 kg/m² in [men](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.1#test/27/men) and 23.9 in [women](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.1#test/27/women). Both curves predicted mortality. To justify using a range, we also needed evidence on each side of the dip.
 
 We compared people on the same side of the dip, still matching age and study wave. Below the dip, does the person with the lower body mass index tend to die first? Above it, does the person with the higher index tend to die first?
 
@@ -23,23 +23,23 @@ A bend can be a fitting error. In [a simulation](criteria.md#which-shapes-did-we
 
 A single side can suffice when the medical evidence supports that direction on its own. We required it to cover at least as far as the median and agree with the ordering from one end of the curve to the other.
 
-In [women’s systolic pressure](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/7/women), the evidence supported concern about high pressure. The small bend at low pressure was inconclusive. We kept the reading and flagged the uncertainty. For [blood urea nitrogen](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/110), only the low side was clear. That would miss the concern about high values in kidney disease. We excluded it in both sexes.
+In [women’s systolic pressure](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.1#test/7/women), the evidence supported concern about high pressure. The small bend at low pressure was inconclusive. We kept the reading and flagged the uncertainty. For [blood urea nitrogen](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.1#test/110), only the low side was clear. That would miss the concern about high values in kidney disease. We excluded it in both sexes.
 
 We also checked how much the list depended on that judgment. [Requiring evidence on both sides of every turn](sensitivity.md#uncertain-tails) would leave 38 of the 58 biomarkers.
 
 | At this step | Men | Women | Either sex | Dropped from either-sex total |
 |---|---:|---:|---:|---:|
-| [Medical evidence](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#step-11) | [45](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#step-11/kept?sex=men) | [43](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#step-11/kept?sex=women) | [58](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#step-11/kept) | [36](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#step-11/lost) |
+| [Medical evidence](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.1#step-11) | [45](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.1#step-11/kept?sex=men) | [43](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.1#step-11/kept?sex=women) | [58](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.1#step-11/kept) | [36](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.1#step-11/lost) |
 
 [How we checked each side](criteria.md#medical-interpretation) · [All medical expectations and decisions](eligibility.md#medical-evidence)
 
 ## Painful losses
 
-- [Body weight](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/19) (both sexes) — Height, muscle and fat contribute to weight. A general direction of improvement is hard to defend.
-- [Fat-free mass index](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/36) (both sexes) — Earlier death at both ends. We could justify concern about low lean mass but could not justify penalizing high values of this estimate.
-- [Blood urea nitrogen](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/110) (both sexes) — High values can signal impaired kidney function. Only the association with low values was clear.
-- [Rate-corrected QT interval](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/545) (both sexes) — The data favored shorter intervals. A pathologically short interval is also a concern.
-- [Body mass index](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/27/women) (women) — The low end of the curve remained uncertain. We needed evidence for both ends.
-- [Diastolic blood pressure](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/8/women) (women) — The curve passed the overall test, but neither side of its dip gave clear evidence alone.
+- [Body weight](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.1#test/19) (both sexes) — Height, muscle and fat contribute to weight. A general direction of improvement is hard to defend.
+- [Fat-free mass index](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.1#test/36) (both sexes) — Earlier death at both ends. We could justify concern about low lean mass but could not justify penalizing high values of this estimate.
+- [Blood urea nitrogen](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.1#test/110) (both sexes) — High values can signal impaired kidney function. Only the association with low values was clear.
+- [Rate-corrected QT interval](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.1#test/545) (both sexes) — The data favored shorter intervals. A pathologically short interval is also a concern.
+- [Body mass index](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.1#test/27/women) (women) — The low end of the curve remained uncertain. We needed evidence for both ends.
+- [Diastolic blood pressure](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.1#test/8/women) (women) — The curve passed the overall test, but neither side of its dip gave clear evidence alone.
 
 [Next → Count the readings behind each biomarker](model.md)

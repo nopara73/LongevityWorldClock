@@ -21,17 +21,17 @@ We could check shorter equations directly. One set came from the search for 90% 
 
 | Group | Selection | Inputs | People | Deaths | Pairs | C (95% interval) |
 |---|---|---:|---:|---:|---:|---:|
-| [Men](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#direct/men) | 90% target | 8 | 3,346 | 851 | 14,442 | 0.680  (0.634, 0.723) |
-| [Women](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#direct/women) | 90% target | 12 | 2,224 | 412 | 4,140 | 0.617  (0.528, 0.698) |
-| [Men](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#direct/men) | Common readings | 5 | 6,922 | 1,625 | 22,255 | 0.661  (0.614, 0.705) |
-| [Women](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#direct/women) | Common readings | 7 | 6,997 | 1,207 | 17,486 | 0.614  (0.580, 0.646) |
+| [Men](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.1#direct/men) | 90% target | 8 | 3,346 | 851 | 14,442 | 0.680  (0.634, 0.723) |
+| [Women](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.1#direct/women) | 90% target | 12 | 2,224 | 412 | 4,140 | 0.617  (0.528, 0.698) |
+| [Men](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.1#direct/men) | Common readings | 5 | 6,922 | 1,625 | 22,255 | 0.661  (0.614, 0.705) |
+| [Women](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.1#direct/women) | Common readings | 7 | 6,997 | 1,207 | 17,486 | 0.614  (0.580, 0.646) |
 
 **How much did estimates add to the measured part of the published score?** In men we could check the complete equation. In 2,199 women, we had every reading except sedimentation rate. On those same pairs, we compared the sum of the measured terms with the score after adding the estimated term. A partial sum has no interpretation in years.
 
 | Group | Measured terms | Inputs | People | Pairs | C for the measured part | Change after estimating the rest (95% CI) |
 |---|---:|---:|---:|---:|---:|---:|
-| [Men](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#direct/men) | 17 of 17 | 14 | 2,418 | 3,978 | 0.706  (0.645, 0.761) | 0.000  (0.000, 0.000) |
-| [Women](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#direct/women) | 19 of 20 | 16 | 2,199 | 4,030 | 0.621  (0.535, 0.699) | −0.001  (−0.005, +0.003) |
+| [Men](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.1#direct/men) | 17 of 17 | 14 | 2,418 | 3,978 | 0.706  (0.645, 0.761) | 0.000  (0.000, 0.000) |
+| [Women](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.1#direct/women) | 19 of 20 | 16 | 2,199 | 4,030 | 0.621  (0.535, 0.699) | −0.001  (−0.005, +0.003) |
 
 ### How much did our sources matter?
 
@@ -48,10 +48,10 @@ A good predictor among people with heart failure might tell us little about some
 
 | Look closer | Men | Women |
 |---|---|---|
-| Full panel and straight lines on the same pairs | [Compare](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#results/men) | [Compare](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#results/women) |
-| All readings measured, including shorter alternatives | [Check](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#direct/men) | [Check](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#direct/women) |
-| Remove early deaths or change assumptions | [Test](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#robust/men) | [Test](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#robust/women) |
-| Influence of the study populations and recommendations | [Compare](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#changes/men) | [Compare](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#changes/women) |
+| Full panel and straight lines on the same pairs | [Compare](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.1#results/men) | [Compare](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.1#results/women) |
+| All readings measured, including shorter alternatives | [Check](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.1#direct/men) | [Check](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.1#direct/women) |
+| Remove early deaths or change assumptions | [Test](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.1#robust/men) | [Test](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.1#robust/women) |
+| Influence of the study populations and recommendations | [Compare](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.1#changes/men) | [Compare](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.1#changes/women) |
 
 In the 2015–18 US surveys, the equations scored 0.706  (0.595, 0.797) in men and 0.743  (0.603, 0.847) in women, allowing estimates. Those figures rest on 162 and 81 deaths respectively. We knew results from both test samples when making some study choices. Independent confirmation will require new people measured with the published protocols.
 

@@ -1,6 +1,6 @@
 # Longevity World Clock (LWC)
 
-Status: Seeking Feedback · [Download Paper (PDF, v2026-12-23.1)](https://github.com/nopara73/LongevityWorldClock/releases/download/v2026-12-23.1/Longevity-World-Clock.pdf) · [Open Calculator](https://nopara73.github.io/LongevityWorldClock/)
+Status: Seeking Feedback · [Download Paper (PDF, v2026-12-24.1)](https://github.com/nopara73/LongevityWorldClock/releases/download/v2026-12-24.1/Longevity-World-Clock.pdf) · [Open Calculator](https://nopara73.github.io/LongevityWorldClock/)
 
 ## Abstract
 
@@ -58,26 +58,26 @@ Whereas most biological aging clocks start with the biomarkers available in a pa
 
 ### What qualifies as a biomarker?
 
-1. [Inventory all the ways a human being can be measured](docs/inventory.md)<br>We consider ~1.2 billion possible ways a human being can be described. Of these, we identify [4,167](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#inventory/individual) as relevant.
-2. [Decide what qualifies as a biomarker](docs/filters.md)<br>We eliminate duplicates, remove subjective assessments and replace qualitative concepts with measurable quantities wherever possible. [2,272 biomarkers](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#step-2/kept) remain.
+1. [Inventory all the ways a human being can be measured](docs/inventory.md)<br>We consider ~1.2 billion possible ways a human being can be described. Of these, we identify [4,167](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.1#inventory/individual) as relevant.
+2. [Decide what qualifies as a biomarker](docs/filters.md)<br>We eliminate duplicates, remove subjective assessments and replace qualitative concepts with measurable quantities wherever possible. [2,272 biomarkers](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.1#step-2/kept) remain.
 
 ### What makes a worthwhile target?
 
-3. [Eliminate measurements that require chronological age](docs/age-dependency.md)<br>Most second-generation aging clocks we reviewed use chronological age as an input. If we’re trying to measure how old you are biologically, telling the clock how old you are chronologically gives it part of the answer. We therefore exclude age-dependent biomarkers. [2,194 biomarkers](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#step-3/kept) remain.
-4. [Eliminate measurements of behavior](docs/behavior.md)<br>How often you exercise is a measure of behavior. How fit you are is a measure of its outcome. We’re interested in the latter. [1,882 biomarkers](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#step-4/kept) remain.
-5. [Eliminate practically immutable measurements](docs/modifiability.md)<br>We want targets we can actually do something about. [1,554 biomarkers](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#step-5/kept) remain.
-6. [Eliminate inaccessible measurements](docs/access.md)<br>We want measurements that are widely available. To make this less arbitrary, we use routine bloodwork as our benchmark for accessibility. [479 biomarkers](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#step-6/kept) remain.
+3. [Eliminate measurements that require chronological age](docs/age-dependency.md)<br>Most second-generation aging clocks we reviewed use chronological age as an input. If we’re trying to measure how old you are biologically, telling the clock how old you are chronologically gives it part of the answer. We therefore exclude age-dependent biomarkers. [2,194 biomarkers](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.1#step-3/kept) remain.
+4. [Eliminate measurements of behavior](docs/behavior.md)<br>How often you exercise is a measure of behavior. How fit you are is a measure of its outcome. We’re interested in the latter. [1,882 biomarkers](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.1#step-4/kept) remain.
+5. [Eliminate practically immutable measurements](docs/modifiability.md)<br>We want targets we can actually do something about. [1,554 biomarkers](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.1#step-5/kept) remain.
+6. [Eliminate inaccessible measurements](docs/access.md)<br>We want measurements that are widely available. To make this less arbitrary, we use routine bloodwork as our benchmark for accessibility. [479 biomarkers](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.1#step-6/kept) remain.
 
 ### What makes a credible target?
 
-7. [Require a recommended use](docs/recognition.md)<br>We excluded measurements with no documented recommendation for their use. [364 biomarkers](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#step-7/kept) remain.
-8. [Require a dedicated systematic review or meta-analysis](docs/reviews.md)<br>We want well-researched biomarkers. We use the existence of a dedicated systematic review or meta-analysis as a proxy for that. [259 biomarkers](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#step-8/kept) remain.
+7. [Require a recommended use](docs/recognition.md)<br>We excluded measurements with no documented recommendation for their use. [364 biomarkers](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.1#step-7/kept) remain.
+8. [Require a dedicated systematic review or meta-analysis](docs/reviews.md)<br>We want well-researched biomarkers. We use the existence of a dedicated systematic review or meta-analysis as a proxy for that. [259 biomarkers](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.1#step-8/kept) remain.
 
 ### What makes a longevity biomarker?
 
-9. [Acquire age and mortality data](docs/surveys.md)<br>We need to know each person’s age and sex at the time of measurement, how long they were followed and whether they died during that period. [170 biomarkers](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#step-9/kept) remain.
-10. [Require mortality prediction among peers](docs/screen.md)<br>We can argue endlessly about what constitutes good health. Death leaves considerably less room for interpretation. [94 biomarkers](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#step-10/kept) remain.
-11. [Require consistency with established medical knowledge](docs/direction.md)<br>If our data suggest that higher LDL cholesterol is better, we’d rather question our data than recommend raising LDL cholesterol. [58 biomarkers](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#step-11/kept) remain.
+9. [Acquire age and mortality data](docs/surveys.md)<br>We need to know each person’s age and sex at the time of measurement, how long they were followed and whether they died during that period. [170 biomarkers](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.1#step-9/kept) remain.
+10. [Require mortality prediction among peers](docs/screen.md)<br>We can argue endlessly about what constitutes good health. Death leaves considerably less room for interpretation. [94 biomarkers](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.1#step-10/kept) remain.
+11. [Require consistency with established medical knowledge](docs/direction.md)<br>If our data suggest that higher LDL cholesterol is better, we’d rather question our data than recommend raising LDL cholesterol. [58 biomarkers](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.1#step-11/kept) remain.
 
 ### How do we build the clock?
 

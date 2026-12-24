@@ -1,6 +1,6 @@
 # Estimate missing measurements and check the estimates
 
-Nobody in the women’s development sample had both a [waist measurement](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/20) and an [erythrocyte sedimentation rate](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/135) (ESR). We can’t simply look up whether a larger waist tends to go with a higher ESR.
+Nobody in the women’s development sample had both a [waist measurement](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.1#test/20) and an [erythrocyte sedimentation rate](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.1#test/135) (ESR). We can’t simply look up whether a larger waist tends to go with a higher ESR.
 
 We do have **4,007 women with ESR and serum albumin** and **17,820 with waist and serum albumin**. Albumin and other shared tests give us an indirect estimate.
 
@@ -17,8 +17,8 @@ All errors are absolute differences. The harder check was hiding groups. It stil
 
 For a missing reading we used the person’s other tests to estimate a range of plausible values. We averaged the points those values would add to the score.
 
-We also hid a known reading and tried to recover it from the other measurements. For [BMI](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/27) in 12,033 men, the correlation between estimated and measured values was 0.89. On the same pairs the measured reading gave C = 0.561 and the estimate gave 0.548. An estimate can carry information from other tests that the measurement itself lacks. That’s why we report results with complete inputs separately. The calculator requires every reading.
+We also hid a known reading and tried to recover it from the other measurements. For [BMI](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.1#test/27) in 12,033 men, the correlation between estimated and measured values was 0.89. On the same pairs the measured reading gave C = 0.561 and the estimate gave 0.548. An estimate can carry information from other tests that the measurement itself lacks. That’s why we report results with complete inputs separately. The calculator requires every reading.
 
-Explore the evidence · [Men](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#gaps/men) · [Women](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#gaps/women)
+Explore the evidence · [Men](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.1#gaps/men) · [Women](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.1#gaps/women)
 
 [Next → Group biomarkers that carry similar information](groups.md)

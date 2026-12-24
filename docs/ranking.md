@@ -16,6 +16,6 @@ We learned a curve for each test. A change in systolic pressure from 90 to 100 m
 
 [How the coefficients and penalties were fitted](fitting.md)
 
-Explore the evidence · [Men](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#fit/men) · [Women](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#fit/women)
+Explore the evidence · [Men](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.1#fit/men) · [Women](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.1#fit/women)
 
 [Next → Find how few readings keep 95% of the gain over chance](panel.md)

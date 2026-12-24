@@ -4,24 +4,24 @@ We selected 97 guidelines and recommendations covering preventive medicine, clin
 
 A recommendation can be as specific as testing adults with a suspected sleep disorder. The [American Academy of Sleep Medicine](https://pmc.ncbi.nlm.nih.gov/articles/PMC6040807/) supports using wrist activity recordings to assess the timing of sleep in adults with circadian rhythm disorders.
 
-We accepted an established way of measuring the recommended feature, even if the guideline didn't name the index. The [Sleep Regularity Index](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/75) compares whether someone is asleep or awake at the same minute on successive days. It captures naps and awakenings as well as shifts in bedtime. We counted it as an [indirect measure of regularity](https://pubmed.ncbi.nlm.nih.gov/33864369/).
+We accepted an established way of measuring the recommended feature, even if the guideline didn't name the index. The [Sleep Regularity Index](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.1#test/75) compares whether someone is asleep or awake at the same minute on successive days. It captures naps and awakenings as well as shifts in bedtime. We counted it as an [indirect measure of regularity](https://pubmed.ncbi.nlm.nih.gov/33864369/).
 
-The distinction matters for calculated measurements. A recommendation for a blood count gives a reason to measure several types of white blood cells. It doesn't establish a use for the [ratio of neutrophils to lymphocytes](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/6669).
+The distinction matters for calculated measurements. A recommendation for a blood count gives a reason to measure several types of white blood cells. It doesn't establish a use for the [ratio of neutrophils to lymphocytes](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.1#test/6669).
 
 A mention, a recommendation for children alone or a proposal in a research paper was insufficient. We counted optional uses, even when another source discouraged the test in a different setting.
 
-[Guidelines by topic](#guidelines-and-recommendations) · [Study browser](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#sources) · [Indirect matches](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#step-7/proxy) · [How we chose the sources](criteria.md#eligibility)
+[Guidelines by topic](#guidelines-and-recommendations) · [Study browser](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.1#sources) · [Indirect matches](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.1#step-7/proxy) · [How we chose the sources](criteria.md#eligibility)
 
-Of 479 measurements, **[364 passed](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#step-7/kept)** and [115 fell out](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#step-7/lost).
+Of 479 measurements, **[364 passed](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.1#step-7/kept)** and [115 fell out](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.1#step-7/lost).
 
 ## Painful losses
 
-- [Neutrophil-to-lymphocyte ratio](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/6669) — Recommendations for a blood count don’t establish a use for the ratio.
-- [CRP-to-albumin ratio](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/7153) — We could verify uses of both ingredients separately. We found no qualifying use for the ratio.
-- [Grip strength asymmetry](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/7089) — Guidance on low strength doesn’t establish how to use the gap between hands.
-- [Chest circumference](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/23) — A newborn screening procedure would not justify this measurement in adults.
-- [Insulin without a verified fast](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/961) — An arbitrary draw can’t substitute for a fasting sample or a specified challenge.
-- [Rheumatoid factor](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#test/843) — An assay interference note gave no reason to measure rheumatoid factor itself.
+- [Neutrophil-to-lymphocyte ratio](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.1#test/6669) — Recommendations for a blood count don’t establish a use for the ratio.
+- [CRP-to-albumin ratio](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.1#test/7153) — We could verify uses of both ingredients separately. We found no qualifying use for the ratio.
+- [Grip strength asymmetry](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.1#test/7089) — Guidance on low strength doesn’t establish how to use the gap between hands.
+- [Chest circumference](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.1#test/23) — A newborn screening procedure would not justify this measurement in adults.
+- [Insulin without a verified fast](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.1#test/961) — An arbitrary draw can’t substitute for a fasting sample or a specified challenge.
+- [Rheumatoid factor](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.1#test/843) — An assay interference note gave no reason to measure rheumatoid factor itself.
 
 [Next → Require a dedicated systematic review or meta-analysis](reviews.md)
 
@@ -44,21 +44,21 @@ We reviewed 97 sources and cited 35 of them to support the 364 measurements that
 
 | No. | Source | Measurements |
 |---:|---|---:|
-| 28 | [ACC/AHA dyslipidemia](https://doi.org/10.1161/CIR.0000000000001423) | [1](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#step-7/kept?source=28) |
+| 28 | [ACC/AHA dyslipidemia](https://doi.org/10.1161/CIR.0000000000001423) | [1](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.1#step-7/kept?source=28) |
 | 26 | [ACC/AHA — 2026 Guideline on the Primary Prevention of Cardiovascular Disease](https://professional.heart.org/en/science-news/2026-guideline-on-the-primary-prevention-of-cardiovascular-disease) | 0 |
 | 25 | [AHA Life’s Essential 8](https://doi.org/10.1161/CIR.0000000000001078) | 0 |
 | 27 | [AHA/ACC blood pressure](https://doi.org/10.1161/CIR.0000000000001356) | 0 |
-| 31 | [Brazilian hypertension guideline](https://journals.cardiol.br/en/article/brazilian-guidelines-of-hypertension-2025/) | [15](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#step-7/kept?source=31) |
-| 29 | [ESC cardiovascular prevention](https://www.escardio.org/guidelines/clinical-practice-guidelines/all-esc-practice-guidelines/cvd-prevention) | [3](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#step-7/kept?source=29) |
-| 30 | [Japan Atherosclerosis Society prevention](https://www.jstage.jst.go.jp/article/jat/31/6/31_GL2022/_html/-char/en) | [9](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#step-7/kept?source=30) |
+| 31 | [Brazilian hypertension guideline](https://journals.cardiol.br/en/article/brazilian-guidelines-of-hypertension-2025/) | [15](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.1#step-7/kept?source=31) |
+| 29 | [ESC cardiovascular prevention](https://www.escardio.org/guidelines/clinical-practice-guidelines/all-esc-practice-guidelines/cvd-prevention) | [3](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.1#step-7/kept?source=29) |
+| 30 | [Japan Atherosclerosis Society prevention](https://www.jstage.jst.go.jp/article/jat/31/6/31_GL2022/_html/-char/en) | [9](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.1#step-7/kept?source=30) |
 
 ### Cognition, mental health, and substance use
 
 | No. | Source | Measurements |
 |---:|---|---:|
-| 41 | [Alzheimer’s Association cognitive evaluation](https://doi.org/10.1002/alz.14333) | [35](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#step-7/kept?source=41) |
-| 42 | [Canadian CCCDTD5 cognitive assessment](https://doi.org/10.1002/trc2.12057) | [7](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#step-7/kept?source=42) |
-| 83 | [Consensus-harmonized cognitive assessment in vascular cognitive impairment](https://jamanetwork.com/journals/jamanetworkopen/fullarticle/2842572) | [14](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#step-7/kept?source=83) |
+| 41 | [Alzheimer’s Association cognitive evaluation](https://doi.org/10.1002/alz.14333) | [35](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.1#step-7/kept?source=41) |
+| 42 | [Canadian CCCDTD5 cognitive assessment](https://doi.org/10.1002/trc2.12057) | [7](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.1#step-7/kept?source=42) |
+| 83 | [Consensus-harmonized cognitive assessment in vascular cognitive impairment](https://jamanetwork.com/journals/jamanetworkopen/fullarticle/2842572) | [14](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.1#step-7/kept?source=83) |
 | 47 | [OECD well-being survey recommendations](https://www.oecd.org/en/publications/oecd-guidelines-on-measuring-subjective-well-being-2025-update_9203632a-en/full-report/core-and-extended-survey-modules_37f842.html) | 0 |
 | 44 | [USPSTF anxiety screening](https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/anxiety-adults-screening) | 0 |
 | 46 | [USPSTF unhealthy alcohol use](https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/unhealthy-alcohol-use-in-adolescents-and-adults-screening-and-behavioral-counseling-interventions) | 0 |
@@ -69,15 +69,15 @@ We reviewed 97 sources and cited 35 of them to support the 364 measurements that
 
 | No. | Source | Measurements |
 |---:|---|---:|
-| 13 | [ACSM exercise testing and prescription](https://acsm.org/education-resources/books/guidelines-exercise-testing-prescription/) | [34](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#step-7/kept?source=13) |
+| 13 | [ACSM exercise testing and prescription](https://acsm.org/education-resources/books/guidelines-exercise-testing-prescription/) | [34](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.1#step-7/kept?source=13) |
 | 82 | [ACSM resistance training recommendations for healthy adults (2026)](https://doi.org/10.1249/MSS.0000000000003897) | 0 |
-| 16 | [AHA cardiorespiratory fitness assessment](https://pubmed.ncbi.nlm.nih.gov/27881567/) | [9](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#step-7/kept?source=16) |
+| 16 | [AHA cardiorespiratory fitness assessment](https://pubmed.ncbi.nlm.nih.gov/27881567/) | [9](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.1#step-7/kept?source=16) |
 | 12 | [Canadian 24-Hour Movement Guidelines](https://pubmed.ncbi.nlm.nih.gov/33054332/) | 0 |
-| 91 | [China — General Administration of Sport, 全民健身指南 (2017)](https://www.sport.gov.cn/n315/n20067006/c20324479/content.html) | [14](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#step-7/kept?source=91) |
-| 93 | [ESC — Sports cardiology and exercise in patients with cardiovascular disease (2020)](https://www.escardio.org/guidelines/clinical-practice-guidelines/all-esc-practice-guidelines/sports-cardiology-and-exercise/) | [5](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#step-7/kept?source=93) |
-| 15 | [German sports preparticipation evaluation for healthy adults](https://doi.org/10.1007/s40279-025-02230-5) | [22](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#step-7/kept?source=15) |
-| 17 | [ICFSR — Global Consensus on Optimal Exercise Recommendations for Enhancing Healthy Longevity in Older Adults (2025)](https://doi.org/10.1016/j.jnha.2024.100401) | [13](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#step-7/kept?source=17) |
-| 92 | [IOC — Consensus statement on periodic health evaluation of elite athletes (2009)](https://pmc.ncbi.nlm.nih.gov/articles/PMC2742466/) | [6](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#step-7/kept?source=92) |
+| 91 | [China — General Administration of Sport, 全民健身指南 (2017)](https://www.sport.gov.cn/n315/n20067006/c20324479/content.html) | [14](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.1#step-7/kept?source=91) |
+| 93 | [ESC — Sports cardiology and exercise in patients with cardiovascular disease (2020)](https://www.escardio.org/guidelines/clinical-practice-guidelines/all-esc-practice-guidelines/sports-cardiology-and-exercise/) | [5](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.1#step-7/kept?source=93) |
+| 15 | [German sports preparticipation evaluation for healthy adults](https://doi.org/10.1007/s40279-025-02230-5) | [22](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.1#step-7/kept?source=15) |
+| 17 | [ICFSR — Global Consensus on Optimal Exercise Recommendations for Enhancing Healthy Longevity in Older Adults (2025)](https://doi.org/10.1016/j.jnha.2024.100401) | [13](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.1#step-7/kept?source=17) |
+| 92 | [IOC — Consensus statement on periodic health evaluation of elite athletes (2009)](https://pmc.ncbi.nlm.nih.gov/articles/PMC2742466/) | [6](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.1#step-7/kept?source=92) |
 | 14 | [NSCA resistance training for older adults](https://doi.org/10.1519/JSC.0000000000003230) | 0 |
 | 11 | [U.S. Physical Activity Guidelines](https://odphp.health.gov/our-work/nutrition-physical-activity/physical-activity-guidelines/current-guidelines) | 0 |
 | 10 | [WHO Guidelines on Physical Activity and Sedentary Behaviour](https://www.who.int/publications/i/item/9789240015128/) | 0 |
@@ -95,16 +95,16 @@ We reviewed 97 sources and cited 35 of them to support the 364 measurements that
 |---:|---|---:|
 | 53 | [Asian Working Group for Sarcopenia](https://pubmed.ncbi.nlm.nih.gov/41188603/) | 0 |
 | 51 | [BGS Fit for Frailty](https://www.bgs.org.uk/resources/resource-series/fit-for-frailty) | 0 |
-| 81 | [CDC STEADI fall-prevention pathway and assessments](https://www.cdc.gov/steadi/hcp/clinical-resources/) | [8](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#step-7/kept?source=81) |
-| 79 | [European sarcopenia consensus (EWGSOP2)](https://doi.org/10.1093/ageing/afy169) | [6](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#step-7/kept?source=79) |
+| 81 | [CDC STEADI fall-prevention pathway and assessments](https://www.cdc.gov/steadi/hcp/clinical-resources/) | [8](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.1#step-7/kept?source=81) |
+| 79 | [European sarcopenia consensus (EWGSOP2)](https://doi.org/10.1093/ageing/afy169) | [6](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.1#step-7/kept?source=79) |
 | 49 | [ICFSR frailty guidelines](https://pmc.ncbi.nlm.nih.gov/articles/PMC6800406/) | 0 |
 | 50 | [ICFSR sarcopenia guidelines](https://pubmed.ncbi.nlm.nih.gov/30498820/) | 0 |
-| 54 | [IOF/ESCEO osteoporosis](https://doi.org/10.1007/s00198-018-4704-5) | [3](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#step-7/kept?source=54) |
+| 54 | [IOF/ESCEO osteoporosis](https://doi.org/10.1007/s00198-018-4704-5) | [3](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.1#step-7/kept?source=54) |
 | 56 | [NICE falls guidance](https://www.nice.org.uk/guidance/ng249/chapter/Recommendations) | 0 |
 | 55 | [NICE osteoarthritis guidance](https://www.nice.org.uk/guidance/ng226/chapter/Recommendations) | 0 |
 | 48 | [WHO ICOPE](https://www.who.int/publications-detail-redirect/9789241550109) | 0 |
-| 80 | [WHO ICOPE assessment and care pathways, 2nd ed. (2025)](https://www.who.int/publications/i/item/9789240103726) | [5](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#step-7/kept?source=80) |
-| 52 | [World Falls Guidelines](https://doi.org/10.1093/ageing/afac205) | [15](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#step-7/kept?source=52) |
+| 80 | [WHO ICOPE assessment and care pathways, 2nd ed. (2025)](https://www.who.int/publications/i/item/9789240103726) | [5](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.1#step-7/kept?source=80) |
+| 52 | [World Falls Guidelines](https://doi.org/10.1093/ageing/afac205) | [15](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.1#step-7/kept?source=52) |
 
 ### Immunization and lead exposure
 
@@ -118,10 +118,10 @@ We reviewed 97 sources and cited 35 of them to support the 364 measurements that
 | No. | Source | Measurements |
 |---:|---|---:|
 | 76 | [BILM Safety Pathways](https://bilm.org.uk/governance_safety/safety-pathways/) | 0 |
-| 69 | [Brad Stanfield’s Health Roadmap](https://drstanfield.com/pages/roadmap) | [1](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#step-7/kept?source=69) |
+| 69 | [Brad Stanfield’s Health Roadmap](https://drstanfield.com/pages/roadmap) | [1](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.1#step-7/kept?source=69) |
 | 71 | [Bryan Johnson’s Don’t Die Protocol](https://protocol.bryanjohnson.com/) | 0 |
 | 75 | [Huberman Lab’s Longevity and Healthspan Protocols](https://www.hubermanlab.com/subtopics/protocols-for-longevity-and-healthspan) | 0 |
-| 78 | [Longevity Tools’ recommended blood tests](https://www.longevity-tools.com/recommended-blood-tests-for-longevity) · The site may require a browser check. | [30](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#step-7/kept?source=78) |
+| 78 | [Longevity Tools’ recommended blood tests](https://www.longevity-tools.com/recommended-blood-tests-for-longevity) · The site may require a browser check. | [30](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.1#step-7/kept?source=78) |
 | 77 | [Norge’s A Longevity Week for Over-50s](https://thenorge.com/blogs/the-research/a-longevity-week-for-over-50s) | 0 |
 | 72 | [Peter Attia’s Longevity 101](https://podcasts.apple.com/us/podcast/longevity-101-a-foundational-guide-to-peters/id1400828889?i=1000663656611) | 0 |
 | 73 | [Peter Diamandis’s Longevity Practices](https://web.archive.org/web/20260716133014/https://www.diamandis.com/longevity-full-book) · Archived page. The original link is intermittently unavailable. | 0 |
@@ -132,10 +132,10 @@ We reviewed 97 sources and cited 35 of them to support the 364 measurements that
 
 | No. | Source | Measurements |
 |---:|---|---:|
-| 38 | [AASM actigraphy](https://doi.org/10.5664/jcsm.7230) | [8](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#step-7/kept?source=38) |
+| 38 | [AASM actigraphy](https://doi.org/10.5664/jcsm.7230) | [8](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.1#step-7/kept?source=38) |
 | 37 | [AASM sleep apnea testing](https://doi.org/10.5664/jcsm.6506) | 0 |
-| 95 | [GINA — Global Strategy for Asthma Management and Prevention (2026)](https://ginasthma.org/wp-content/uploads/2026/05/GINA-2026-Strategy-Report-WMS.pdf) | [5](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#step-7/kept?source=95) |
-| 85 | [GOLD global strategy for COPD (2027)](https://goldcopd.org/2027-gold-report-and-pocket-guide/) | [14](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#step-7/kept?source=85) |
+| 95 | [GINA — Global Strategy for Asthma Management and Prevention (2026)](https://ginasthma.org/wp-content/uploads/2026/05/GINA-2026-Strategy-Report-WMS.pdf) | [5](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.1#step-7/kept?source=95) |
+| 85 | [GOLD global strategy for COPD (2027)](https://goldcopd.org/2027-gold-report-and-pocket-guide/) | [14](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.1#step-7/kept?source=85) |
 | 39 | [National Sleep Foundation sleep duration recommendations](https://www.sleephealthjournal.org/article/S2352-7218-15-00015-7/fulltext) | 0 |
 | 40 | [National Sleep Foundation sleep regularity recommendations](https://www.sleephealthjournal.org/article/S2352-7218%2823%2900166-3/abstract) | 0 |
 
@@ -143,12 +143,12 @@ We reviewed 97 sources and cited 35 of them to support the 364 measurements that
 
 | No. | Source | Measurements |
 |---:|---|---:|
-| 33 | [ADA Standards of Care in Diabetes (2026)](https://diabetesjournals.org/care/issue/49/Supplement_1) | [17](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#step-7/kept?source=33) |
-| 36 | [EASL–EASD–EASO fatty liver disease](https://easlcampus.eu/sites/default/files/2024-08/EASL_CPGs_management_of_MASLD.pdf) | [23](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#step-7/kept?source=36) |
+| 33 | [ADA Standards of Care in Diabetes (2026)](https://diabetesjournals.org/care/issue/49/Supplement_1) | [17](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.1#step-7/kept?source=33) |
+| 36 | [EASL–EASD–EASO fatty liver disease](https://easlcampus.eu/sites/default/files/2024-08/EASL_CPGs_management_of_MASLD.pdf) | [23](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.1#step-7/kept?source=36) |
 | 35 | [Endocrine Society vitamin D for prevention](https://www.endocrine.org/clinical-practice-guidelines/vitamin-d-for-prevention-of-disease) | 0 |
-| 34 | [KDIGO chronic kidney disease](https://kdigo.org/wp-content/uploads/2024/03/KDIGO-2024-CKD-Guideline.pdf) | [16](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#step-7/kept?source=34) |
+| 34 | [KDIGO chronic kidney disease](https://kdigo.org/wp-content/uploads/2024/03/KDIGO-2024-CKD-Guideline.pdf) | [16](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.1#step-7/kept?source=34) |
 | 61 | [NICE menopause](https://www.nice.org.uk/guidance/ng23/chapter/recommendations) | 0 |
-| 32 | [NICE overweight and obesity](https://www.nice.org.uk/guidance/ng246) | [4](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#step-7/kept?source=32) |
+| 32 | [NICE overweight and obesity](https://www.nice.org.uk/guidance/ng246) | [4](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.1#step-7/kept?source=32) |
 
 ### Nutrition, iron and gut health
 
@@ -158,13 +158,13 @@ We reviewed 97 sources and cited 35 of them to support the 364 measurements that
 | 66 | [ASH diagnosis of iron deficiency](https://ashpublications.org/bloodadvances/article/10/21/7353/570502/American-Society-of-Hematology-2026-guidelines-for) | 0 |
 | 2 | [Dietary Guidelines for Americans 2025–30](https://www.realfood.gov/documents/DGA.pdf) | 0 |
 | 4 | [EFSA dietary reference values](https://www.efsa.europa.eu/sites/default/files/2017_09_DRVs_summary_report.pdf) | 0 |
-| 8 | [ESPEN nutrition and hydration in older adults](https://www.espen.org/files/ESPEN-Guidelines/ESPEN_practical_guideline_Clinical_nutrition_and_hydration_in_geriatrics.pdf) | [2](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#step-7/kept?source=8) |
+| 8 | [ESPEN nutrition and hydration in older adults](https://www.espen.org/files/ESPEN-Guidelines/ESPEN_practical_guideline_Clinical_nutrition_and_hydration_in_geriatrics.pdf) | [2](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.1#step-7/kept?source=8) |
 | 64 | [International consensus on microbiome testing](https://pmc.ncbi.nlm.nih.gov/articles/PMC12343204/) | 0 |
 | 9 | [ISSN protein and exercise](https://doi.org/10.1186/s12970-017-0177-8) | 0 |
 | 3 | [NASEM sodium and potassium](https://www.nationalacademies.org/read/25353/chapter/1) | 0 |
-| 96 | [NICE CG32 — Nutrition support for adults (4 August 2017)](https://www.nice.org.uk/guidance/cg32/chapter/Recommendations) | [6](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#step-7/kept?source=96) |
+| 96 | [NICE CG32 — Nutrition support for adults (4 August 2017)](https://www.nice.org.uk/guidance/cg32/chapter/Recommendations) | [6](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.1#step-7/kept?source=96) |
 | 5 | [Nordic Nutrition Recommendations](https://pub.norden.org/nord2023-003/) | 0 |
-| 7 | [WHO ferritin](https://www.who.int/publications/i/item/9789240000124) | [1](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#step-7/kept?source=7) |
+| 7 | [WHO ferritin](https://www.who.int/publications/i/item/9789240000124) | [1](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.1#step-7/kept?source=7) |
 | 65 | [WHO haemoglobin cutoffs](https://www.who.int/publications/i/item/9789240088542) | 0 |
 | 1 | [WHO sugar intake](https://www.who.int/publications/i/item/9789241549028/) | 0 |
 
@@ -172,9 +172,9 @@ We reviewed 97 sources and cited 35 of them to support the 364 measurements that
 
 | No. | Source | Measurements |
 |---:|---|---:|
-| 24 | [Abu Dhabi Department of Health — Healthy Longevity Medicine Clinic Standard (2024), Appendix 1](https://www.doh.gov.ae/-/media/Feature/Resources/Standards/11102024--Healthy-Longevity-Medicine-Clinic-Standardfor-Publication.ashx#page=20) | [7](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#step-7/kept?source=24) |
-| 87 | [England — NHS Health Check best practice guidance (October 2019)](https://www.healthcheck.nhs.uk/seecmsfile/?id=2515) | [4](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#step-7/kept?source=87) |
-| 89 | [France — Mon bilan prévention, livret pour les professionnels de santé (2026 update)](https://sante.gouv.fr/prevention-en-sante/preserver-sa-sante/mon-bilan-prevention-les-rendez-vous-sante-aux-ages-cles-de-la-vie/espace-professionnels/article/mon-bilan-prevention-pour-les-professionnels-de-sante) | [1](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#step-7/kept?source=89) |
+| 24 | [Abu Dhabi Department of Health — Healthy Longevity Medicine Clinic Standard (2024), Appendix 1](https://www.doh.gov.ae/-/media/Feature/Resources/Standards/11102024--Healthy-Longevity-Medicine-Clinic-Standardfor-Publication.ashx#page=20) | [7](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.1#step-7/kept?source=24) |
+| 87 | [England — NHS Health Check best practice guidance (October 2019)](https://www.healthcheck.nhs.uk/seecmsfile/?id=2515) | [4](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.1#step-7/kept?source=87) |
+| 89 | [France — Mon bilan prévention, livret pour les professionnels de santé (2026 update)](https://sante.gouv.fr/prevention-en-sante/preserver-sa-sante/mon-bilan-prevention-les-rendez-vous-sante-aux-ages-cles-de-la-vie/espace-professionnels/article/mon-bilan-prevention-pour-les-professionnels-de-sante) | [1](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.1#step-7/kept?source=89) |
 | 88 | [Japan — MHLW, 標準的な健診・保健指導プログラム (令和６年度版) · 2024](https://kennet.mhlw.go.jp/information/information/policy/metabolic.html) | 0 |
 | 86 | [RACGP — Guidelines for preventive activities in general practice (Red Book) (10th edition, August 2025)](https://www.racgp.org.au/getattachment/9755764e-25f8-4799-bbca-29ddaf8c6d65/Guidelines-for-preventive-activities-in-general-practice.aspx) | 0 |
 | 21 | [USPSTF COPD screening](https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/chronic-obstructive-pulmonary-disease-screening) | 0 |
@@ -189,6 +189,6 @@ We reviewed 97 sources and cited 35 of them to support the 364 measurements that
 
 | No. | Source | Measurements |
 |---:|---|---:|
-| 62 | [AAO adult eye evaluation](https://doi.org/10.1016/j.ophtha.2025.12.031) | [1](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-23.1#step-7/kept?source=62) |
+| 62 | [AAO adult eye evaluation](https://doi.org/10.1016/j.ophtha.2025.12.031) | [1](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.1#step-7/kept?source=62) |
 | 63 | [NICE adult hearing loss](https://www.nice.org.uk/guidance/ng98/chapter/recommendations) | 0 |
 | 97 | [UK — Delivering better oral health, chapter 2, summary guidance tables for dental teams (10 September 2025)](https://www.gov.uk/government/publications/delivering-better-oral-health-an-evidence-based-toolkit-for-prevention/chapter-2-summary-guidance-tables-for-dental-teams) | 0 |
