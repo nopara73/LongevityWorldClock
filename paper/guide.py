@@ -12,7 +12,7 @@ from .metadata import BASE, RESEARCH, download, reader
 from .research import catalogue
 from .sources import recommendation_list, sources, study_table
 from .steps import FILTERS, STEPS, TITLES
-from .study import LABELS, SIDES, dataset, fixed, interval
+from .study import LABELS, SIDES, dataset, interval
 
 
 def guide(info, study):
@@ -345,13 +345,15 @@ def guide(info, study):
     )
 
     def pair_example(k, label):
-        def row(j):
+        def result(j, side):
             t = study.single[j, k]
-            q = "—" if t["p"] is None else "<0.001" if t["q"] < 0.001 else fixed(t["q"])
-            return f"{t['pairs']:,} | {fixed(t['c'])} | {q}"
+            score = link(f"test/{k}/{side}", f"{t['c']:.1%}")
+            verdict = "Passed" if t["predicts"] else "Excluded"
+            return f"{score} · {verdict}"
 
-        return f"| {test(k, label)} | {row(1)} | {row(2)} |"
+        return f"| {label} | {result(1, 'men')} | {result(2, 'women')} |"
 
+    kept = bysex[11]
     grip = study.single[1, 53]
     sleep = study.single[1, 75]
     bp = study.single[1, 7]
@@ -373,47 +375,69 @@ def guide(info, study):
 
     We control for how old you are chronologically. If that also controls for how old you are biologically, we might as well wrap up this entire research project.
 
-    ### Counting correct predictions
+    ### Comparing pairs
 
-    Two men take a grip test at 55. Suppose the man with the weaker grip dies four years later. If the other man is still alive after five years, a prediction that the weaker man would die first earns one point. If we lost track of the other man after two years, we can’t tell who died first. We leave that pair out.
+    We paired people of the same age and sex examined in the same round of the same study.
 
-    We compared people of the same sex and age in completed years within each study wave. We used all their follow-up. We left out pairs with tied follow-up times. For the rest, a correct prediction scores one, equal scores earn half a point and a wrong prediction scores zero. The weighted average is the **C-index**. Guessing gives 0.50.
+    We only compare people when we know who died first. We don’t need to know when both died. Knowing that the other person was still alive when the first one died is enough.
 
-    ### Learning the shape of the relationship
+    ### How often did we get it right?
 
-    For grip strength, the strongest men might fare best and the weakest worst. For body mass index, both extremes could be bad. We fitted a smooth curve that could flatten out or change direction once. It could rise slowly on one side of a dip and steeply on the other.
+    Take two men of the same age. We found that the man with the weaker grip was more likely to die first.
 
-    To test each prediction on people the curve hadn’t seen, we divided the development sample into five groups. We learned the shape and smoothness from four groups and scored pairs in the fifth. Each group took a turn where we had enough comparisons. The clock’s two test samples stayed out of this exercise.
+    We tested that prediction on men we hadn’t used to discover the pattern. Across {grip["pairs"]:,} pairs, we got it right **{grip["c"]:.1%}** of the time. A coin toss would average **50%**.
 
-    In men, weaker {link("test/53/men", "grip strength")} predicted earlier death. Across **{grip["pairs"]:,} pairs** the weighted score was **{grip["c"]:.1%}**. Only {grip["earlier_deaths"]:,} men accounted for the first deaths in all those pairs. A man who died before ten peers contributed ten comparisons.
+    That percentage is the **C-index**. A correct prediction earns one point, a tie earns half a point and a wrong prediction earns nothing.
 
-    ### Deciding what to keep
+    Sometimes the risk is higher at both ends of the scale. To allow for that, we fitted a curve to each biomarker. It could rise, fall, level off or change direction once.
 
-    The {link("test/75/men", "Sleep Regularity Index")} scored {sleep["c"]:.1%} in men. Those {sleep["pairs"]:,} comparisons rested on just {sleep["earlier_deaths"]:,} first deaths. A high C-index alone tells us little about how easily such a result could arise by chance.
-
-    The C-index tells us how often we got the order right. It gives as much credit for a tiny difference in scores as for a large one. Its 95% confidence interval takes the fitted scores as given.
-
-    A flexible curve can pick up patterns even in random noise. So we also tested whether the person who died first had a higher score **on average**. We used all comparable development pairs and accounted for repeated appearances by the same people, the survey design and the freedom to choose the curve. The more ways a curve can fit noise, the stronger the evidence we demand.
-
-    For men’s sleep regularity the C-index interval ran from {sleep["lo"]:.3f} to {sleep["hi"]:.3f}. Even though the whole interval sits above 0.50, the evidence for a consistent score difference was weak once we allowed for the choice of curve (p = {sleep["p"]:.3f}).
-
-    We counted {sum(t["sex"] == 1 for t in hypotheses)} distinct signals in men and {sum(t["sex"] == 2 for t in hypotheses)} in women. Within each sex, the tape estimate of body fat is a change of scale for waist divided by height, so the two shared a test. With that many chances to get lucky, we applied the Benjamini–Hochberg correction separately in each sex.
-
-    We required a C-index above 0.50 and an adjusted p-value (**q**) at or below 0.05. This aims to limit false discoveries to 5% on average among the findings, subject to the [assumptions of the test](criteria.md#allowing-for-direction-and-shape).
-
-    | Reading | Men · pairs | C | q | Women · pairs | C | q |
-    |---|---:|---:|---:|---:|---:|---:|
+    | Biomarker | Men | Women |
+    |---|---|---|
     {pair_example(53, "Strongest grip")}
     {pair_example(75, "Sleep Regularity Index")}
     {pair_example(7, "Systolic blood pressure")}
 
-    Sleep regularity fell out in both sexes. Systolic pressure passed in men with only {bp["c"]:.1%} correct across {bp["pairs"]:,} pairs. Each test used the people who took it. To decide which of two tests worked better we would need to compare them on the same pairs.
+    ### Why we kept blood pressure and dropped sleep regularity
 
-    For {sum(t["p"] is None for t in hypotheses)} of the {len(hypotheses)} sex-specific tests we couldn’t obtain a valid p-value. Some had too few deaths to test the fit on a separate group. We set them aside for lack of evidence.
+    In men, sleep regularity scored **{sleep["c"]:.1%}**. Systolic blood pressure scored just **{bp["c"]:.1%}**.
 
-    {by_step(11)}
+    We had {bp["pairs"]:,} pairs for blood pressure and only {sleep["pairs"]:,} for sleep regularity. And one person can appear in many pairs. Those {sleep["pairs"]:,} sleep comparisons came down to just {sleep["earlier_deaths"]:,} deaths.
 
-    {link("r11/all?sex=men", "Men’s curves")} · {link("r11/all?sex=women", "Women’s curves")} · [Estimates, uncertainty and missing evidence](eligibility.md)
+    We required two things.
+
+    1. **How often were we right?** We had to beat 50% on people we hadn’t used to fit the curve.
+    2. **How strong was the evidence?** We checked whether the people who died first had higher risk scores on average. We allowed for the extra chances to get lucky when fitting different curves and testing so many biomarkers.
+
+    Sleep regularity beat chance in both sexes, but the evidence was too weak to pass the second test. Blood pressure passed both.
+
+    Different people took the two tests. To find out which predicts better, we’d have to compare them on the same pairs.
+
+    <details>
+    <summary>How we tested the predictions</summary>
+
+    We matched age in whole years, used all available follow-up and excluded pairs with equal follow-up times. We weighted pairs to account for how the studies sampled people.
+
+    We split the development sample into five groups. We learned the curve from four groups and tested it on the fifth. Each group took a turn where we had enough pairs. We reserved two other samples for testing the finished clock.
+
+    The C-index gives a narrow win and a wide win the same credit. The second test also uses the size of the gap between risk scores. We tested the average gap across all comparable development pairs, allowing for repeated appearances by the same people, the survey design and the choice of curve.
+
+    For sleep regularity in men, the 95% confidence interval for the C-index was {sleep["lo"]:.1%} to {sleep["hi"]:.1%}. That interval takes the fitted predictions as given. The evidence for an average gap was weak once we allowed for the choice of curve (p = {sleep["p"]:.3f}).
+
+    We counted {sum(t["sex"] == 1 for t in hypotheses)} distinct tests in men and {sum(t["sex"] == 2 for t in hypotheses)} in women. The tape estimate of body fat and the waist-to-height ratio share a test because one is a change of scale for the other within each sex.
+
+    We applied the Benjamini–Hochberg correction separately in each sex. We required an adjusted p-value of 0.05 or less to limit false discoveries to 5% on average among the findings. For sleep regularity in men, the adjusted p-value was {sleep["q"]:.3f}.
+
+    [Statistical methods and assumptions](criteria.md#allowing-for-direction-and-shape) · [All estimates and confidence intervals](eligibility.md)
+
+    </details>
+
+    ### What survived
+
+    In {sum(t["p"] is None for t in hypotheses)} of {len(hypotheses)} tests we lacked enough data for the second check. We set those results aside as inconclusive.
+
+    Of the {bysex[10]["either"]} biomarkers, **{link("r11/kept", kept["either"])} passed** in at least one sex and {link("r11/lost", bysex[10]["either"] - kept["either"])} fell out. We kept {link("r11/kept?sex=men", kept["men"])} for men and {link("r11/kept?sex=women", kept["women"])} for women.
+
+    {link("r11/all?sex=men", "Men’s curves")} · {link("r11/all?sex=women", "Women’s curves")}
 
     [Next → {TITLES["direction"]}](direction.md)
     """,

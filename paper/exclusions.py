@@ -390,43 +390,43 @@ EXAMPLES = {
         Example(
             6860,
             "Fast walking speed",
-            "C was {men_c} in men and {women_c} in women. Only {women_pairs} comparable pairs were available in women.",
+            "We had just {men_pairs} pairs of men and {women_pairs} pairs of women.",
         ),
         Example(
             911,
             "Five fast chair rises",
-            "The adjusted p-value was {men_q} in men and {women_q} in women. Neither cleared 0.05.",
+            "We got {men_c} right in men and {women_c} in women. Neither result gave us much confidence.",
         ),
         Example(
             6462,
             "Resting heart rate variability (RMSSD)",
-            "Only {men_pairs} pairs in men could test the curve. In women we couldn’t fit and test it on separate groups.",
+            "We could test the prediction on only {men_pairs} pairs of men. In women we couldn’t learn the curve in one group and test it in another.",
         ),
         Example(
             93,
             "LDL cholesterol",
-            "C was {men_c} in men and {women_c} in women, close to chance in both groups.",
+            "We got {men_c} right in men and {women_c} in women, close to the 50% we’d expect by chance.",
         ),
         Example(
             138,
             "Total testosterone",
-            "After correcting for shape and multiple tests, neither group showed a clear signal.",
+            "Predictions were barely above chance in men ({men_c}) and women ({women_c}).",
         ),
         Example(
             7074,
             "Combined grip strength",
-            "We couldn’t establish a signal for the sum of the two best efforts in women. It passed in men.",
+            "Adding up the best effort from each hand worked in men. In women the evidence was too weak.",
             "women",
         ),
         Example(
             98,
             "Apolipoprotein B",
-            "C was {men_c} in men and {women_c} in women. Neither association was clear after correction.",
+            "We got {men_c} right in men and {women_c} in women. Neither result passed the second test.",
         ),
         Example(
             884,
             "Mini-Mental State Examination",
-            "C reached {men_c} in men on just {men_pairs} pairs. In women the adjusted p-value was {women_q}.",
+            "This test of memory and thinking scored {men_c} in men on just {men_pairs} pairs. In women the adjusted p-value was {women_q}, just above our cutoff of 0.05.",
         ),
     ],
     "direction": [
@@ -558,7 +558,7 @@ def exclusions(cat):
                     if stats := record[s].get("mortality"):
                         values[s + "_pairs"] = f"{stats['pairs']:,}"
                         values[s + "_c"] = (
-                            f"{stats['c']:.3f}" if stats.get("c") is not None else "unavailable"
+                            f"{stats['c']:.1%}" if stats.get("c") is not None else "unavailable"
                         )
                         values[s + "_q"] = f"{stats['q']:.4f}"
                         values[s + "_deaths"] = f"{stats['deaths']:,}"
