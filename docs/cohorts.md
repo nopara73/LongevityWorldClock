@@ -1,6 +1,6 @@
 # Who contributed to the study?
 
-> This page describes the [v2026-12-25.5 clock](https://github.com/nopara73/LongevityWorldClock/tree/v2026-12-25.5). For the current Steps 12 and 13, see the [survival study](../research/README.md).
+> This page describes the [v2026-12-25.5 clock](https://github.com/nopara73/LongevityWorldClock/tree/v2026-12-25.5). For the current screening through Step 13, see the [survival study](../research/README.md).
 
 A participant can contribute to a study of one biomarker and have no measurement of another. Even with the right reading and follow-up, some people have no peer of the same age and sex in their study to compare with.
 

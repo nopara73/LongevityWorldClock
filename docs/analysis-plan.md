@@ -1,6 +1,6 @@
 # Study design
 
-> This page describes the [v2026-12-25.5 clock](https://github.com/nopara73/LongevityWorldClock/tree/v2026-12-25.5). For the current Steps 12 and 13, see the [survival study](../research/README.md).
+> This page describes the [v2026-12-25.5 clock](https://github.com/nopara73/LongevityWorldClock/tree/v2026-12-25.5). For the current screening through Step 13, see the [survival study](../research/README.md).
 
 We estimated how often a set of measurements ranks two peers in the order they die. All results concern all-cause mortality. We then mapped the ranking score to a [reference in years](years.md).
 

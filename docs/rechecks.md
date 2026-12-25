@@ -1,6 +1,6 @@
 # What happened to the unresolved entries?
 
-> This page describes the [v2026-12-25.5 clock](https://github.com/nopara73/LongevityWorldClock/tree/v2026-12-25.5). For the current Steps 12 and 13, see the [survival study](../research/README.md).
+> This page describes the [v2026-12-25.5 clock](https://github.com/nopara73/LongevityWorldClock/tree/v2026-12-25.5). For the current screening through Step 13, see the [survival study](../research/README.md).
 
 Of 68 historical notes, one already had a definition for [combined grip strength](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.5#entry/1221). The other 67 names had no direct definition in v2026-12-22.12.
 

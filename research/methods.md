@@ -84,22 +84,20 @@ The comparison grid includes both ends, the age reference, the seven interior di
 
 For each side of a turn, take the two endpoints and an intermediate reading. To keep the middle example close to observed values even when the data have a long tail, take the median of the interior grid percentiles on that side. Use the midpoint when none falls inside. Round to a convenient value inside the interval. The rounding increment is the smallest 1, 2 or 5 times a power of ten at least one sixth of the span. If rounding leaves the interval, keep the original interior reading. A discrete score needs a whole point between the endpoints. For a one-way curve we use the same rule on the entire range.
 
-The question describes the association once when the trend is the same in both sexes. We give the rounded endpoint of a one-way relationship and the location of a turn when it falls inside the illustrated range. We compare each end with the turn, or one end with the other for a one-way relationship. We call the difference uncertain when its approximate interval includes zero. A well-supported difference between endpoints need not hold at every intermediate reading. No test locates an exact peak. The [reader](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#step-13/judgments) shows the separate contrasts and their intervals.
+The question describes the association once when the trend is the same in both sexes. We give the rounded endpoint of a one-way relationship and the location of a turn when it falls inside the illustrated range. We compare each end with the turn, or one end with the other for a one-way relationship. We call the difference uncertain when its approximate interval includes zero. A well-supported difference between endpoints need not hold at every intermediate reading. No test locates an exact peak. The [reader](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#step-13/judgments) shows the separate contrasts and their intervals.
 
 ### Medical judgment and reproducibility
 
-We exclude relationships that contradict established medical knowledge or where the desirable direction of change is medically controversial.
+We exclude a relationship if any of our 100 sources recommends moving in the opposite direction.
 
-We fixed the [inputs and decision rule](review-plan.json) before asking GPT-6.3 Astra (`gpt-6.3-astra`, low reasoning) the following question about each survival association.
+We compared each supported arm with recommendations in the [Step 9 collection](sources.md). The search covered what we could obtain, with gaps in access. We used the population, units and measurement procedure in each passage. For example, a goal for one type of cholesterol cannot be transferred to another. An exact change of scale is different. For each sex we can convert waist-to-height ratio to relative fat mass and back.
 
-Would you generally recommend optimizing this biomarker in the direction suggested by our findings? Judge only the direction of change across the range described. Do not require the exact numerical optimum to be an established target.
+Does any of our 100 sources recommend moving in the opposite direction?
 
-Each request included one description and those instructions. The response format required a verdict and a one-sentence explanation for each eligible sex. We sent no p-values, previous opinions or other biomarkers. The two sex-specific curves were estimated separately. When both qualified we showed them together, so one could influence the judgment of the other.
+We matched the Step 9 measurement advice and relevant additional passages to each biomarker. A recommendation for a specific population counts within its stated scope. We did not assume a diagnosis or medication from a single test. A threshold for diagnosis, a different peak, a warning or a recommendation to measure leaves the direction open. When two arms disagree with each other, one supported conflict is sufficient to exclude the result.
 
-We chose the first run for selection before asking the model. Only **Yes** qualified. The second repeated every request with identical settings and a fresh context. Each request had no tools or conversation history. Neither pass received answers from the other. We kept both [sets of answers](medical.md) and did not seek a deciding vote.
+We froze the [inputs and selection rule](review-plan.json) before asking GPT-6.3 Astra (`gpt-6.3-astra`, low reasoning) to compare the passages and curves. The model saw paraphrases, the population, the supported ranges and a description of any uncertain arms. Both sexes appeared together when eligible. Only a specified directional passage can substantiate a conflict. [All cases](medical.md) include the sources and both readings.
 
-[Exact agreement](agreement.md) counts identical verdicts. Selection agreement also counts a switch between No and Controversial, since both exclude. The denominator is the number of eligible biomarker and sex combinations, so an association seen in both sexes contributes twice. The two answers in a request may be correlated. These descriptive percentages apply to this set of cases.
-
-We knew some of the results when we chose the wording. A model may infer more about treatment than an observational study can establish. Agreement measures repeatability under one prompt and model. No clinician independently validated these answers.
+We chose the first reading for selection in advance. We repeated each comparison independently with the same inputs, no history and no tools. The [repeat](agreement.md) checks interpretation of the same extracts. It cannot detect a passage missing from both runs. We knew some results when we selected the passages. No clinician independently validated the comparisons.
 
 [Back to the worked example](../docs/screen.md) · [Check the calculations](checks.md)

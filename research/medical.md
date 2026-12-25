@@ -1,1905 +1,2229 @@
-# Which directions of change did the model support?
+# Survival curves and the recommendations we checked
 
-We gave GPT-6.3 Astra each survival association and the following question. Only **Yes** in the first run passed for that sex. A missing sex means that it did not reach this step.
+We asked GPT-6.3 Astra to compare each curve with the listed passages. Only an opposing recommendation excluded a result. A missing sex means it did not reach this step.
 
-Would you generally recommend optimizing this biomarker in the direction suggested by our findings? Judge only the direction of change across the range described. Do not require the exact numerical optimum to be an established target.
+Does any of our 100 sources recommend moving in the opposite direction?
 
-We repeated every request independently. Both explanations appear in the model’s own words. These judgments have no independent clinical validation.
+The links lead to the original sources. We summarize their advice. The reasons beneath each sex are the model’s own words, including the independent repeat. [Source coverage](sources.md) was incomplete.
 
-[Find a biomarker](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#step-13/judgments) · [Every disagreement](agreement.md#every-disagreement) · [Step 13](../docs/direction.md) · [How to read the values](methods.md#translating-the-curve-into-readings)
+[Find a biomarker](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#step-13/judgments) · [Compare both readings](agreement.md#every-disagreement) · [Step 13](../docs/direction.md) · [How to read the values](methods.md#translating-the-curve-into-readings)
 
-| Direction supported? | Men | Women | Men, repeat | Women, repeat |
+| Recommendation | Men | Women | Men, repeat | Women, repeat |
 |---|---:|---:|---:|---:|
-| ❌ No | 17 | 15 | 16 | 15 |
-| ✅ Yes | 53 | 51 | 49 | 48 |
-| ⚠️ Controversial | 31 | 36 | 36 | 39 |
+| ❌ Opposed | 7 | 5 | 7 | 5 |
+| ✅ Supported in part | 2 | 6 | 2 | 6 |
+| – No direction found | 92 | 89 | 92 | 89 |
 
-Open a name to see the question, curve and uncertainty. The model’s reasons are unverified judgments about a population association. They do not establish a safe treatment or a personal target.
+Open a name to see the curve and its uncertainty. A pass may mean we found no advice either way. It does not establish a treatment target.
 
-**[25-Hydroxyvitamin D](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/130/men)**
+## Passed without an affirmative recommendation
+
+[Filter these cases in the reader](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#step-13/silent) · [Cases with some support](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#step-13/aligned)
+
+### Men · No applicable direction found (92)
+
+[A Body Shape Index (ABSI)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/6638/men), [Absolute Lymphocyte Count](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/972/men), [Absolute Monocyte Count](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/973/men), [Absolute Neutrophil Count](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/974/men), [Albumin-adjusted serum calcium](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/7235/men), [Alkaline phosphatase](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/121/men), [AST-to-ALT ratio (De Ritis ratio)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/7075/men), [AST-to-platelet ratio index (APRI)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/6610/men), [Baseline mid-expiratory flow (FEF₂₅–₇₅)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/1594/men), [Best handgrip strength](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/53/men), [Bicarbonate (reported as total CO₂)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/114/men), [Blood urea nitrogen](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/110/men), [Body adiposity index (BAI)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/7088/men), [C-reactive protein](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/1125/men), [Calf circumference](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/30/men), [Combined grip strength (best left plus best right)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/7074/men), [Conicity index](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/6639/men), [CONUT score (lower albumin, lymphocytes or cholesterol add points)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/7483/men), [Corrected QT interval (Bazett)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/545/men), [Diastolic blood pressure (resting mean)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/8/men), [Erythrocyte sedimentation rate](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/135/men), [Fat-free mass index estimated from waist, height and weight](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/36/men), [Fatty Liver Index (0–100)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/7077/men), [Ferritin](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/126/men), [FEV₁ (best baseline value)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/81/men), [FEV₁/FEV₆ ratio](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/6629/men), [FEV₁/FVC before a bronchodilator](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/83/men), [First-morning urine albumin concentration](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/1275/men), [Forced vital capacity (best baseline value)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/82/men), [Frontal QRS axis on resting ECG](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/692/men), [Gamma-glutamyl transferase](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/125/men), [Geriatric Nutritional Risk Index (GNRI)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/7482/men), [Grip strength divided by body weight](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/6641/men), [Hematocrit](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/101/men), [Hemoglobin](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/100/men), [Hemoglobin A1c](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/87/men), [Hip circumference](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/21/men), [Homocysteine](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/960/men), [Lymphocyte percentage](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/1022/men), [Mean corpuscular hemoglobin](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/104/men), [Mean corpuscular hemoglobin concentration](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/105/men), [Mean corpuscular volume](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/103/men), [Metabolic score for insulin resistance (METS-IR)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/7082/men), [Mid-arm muscle circumference (skinfold-corrected)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/6628/men), [Monocyte percentage](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/1040/men), [Onodera nutritional index (albumin and lymphocytes)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/7152/men), [Peak expiratory flow (best baseline value)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/84/men), [Platelet count](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/107/men), [Prothrombin time](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/1064/men), [QRS duration on resting ECG](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/690/men), [Red blood cell count](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/102/men), [Red cell distribution width](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/106/men), [Resting brachial pulse pressure](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/7414/men), [Resting heart rate (pulse)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/9/men), [Serum albumin](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/123/men), [Serum C-peptide](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/847/men), [Serum chloride](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/113/men), [Serum creatinine](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/109/men), [Serum folate](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/132/men), [Serum glucose without a fasting requirement](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/958/men), [Serum iron](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/127/men), [Serum lactate dehydrogenase](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/965/men), [Serum magnesium](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/133/men), [Serum phosphorus](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/850/men), [Serum potassium](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/112/men), [Serum sodium](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/111/men), [Serum urate](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/864/men), [Sleep Regularity Index (100 means perfectly regular sleep)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/75/men), [Spot urine albumin concentration](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/1239/men), [Spot urine albumin-to-creatinine ratio](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/118/men), [Subscapular Skinfold](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/438/men), [Suprailiac skinfold](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/447/men), [Systolic blood pressure (resting mean)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/7/men), [Thigh circumference](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/29/men), [Total bilirubin](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/122/men), [Total cholesterol divided by HDL cholesterol](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/1226/men), [Total iron-binding capacity](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/128/men), [Total serum calcium](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/115/men), [Total serum protein](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/124/men), [Transferrin saturation](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/129/men), [Triceps skinfold thickness](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/474/men), [Triglyceride–glucose index (TyG)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/6626/men), [Triglyceride–glucose index × BMI (TyG-BMI)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/7083/men), [Triglyceride–glucose index × waist circumference (TyG-WC)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/7084/men), [Triglyceride–glucose index × waist-to-height ratio (TyG-WHtR)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/7085/men), [Uncorrected QT interval on resting ECG](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/691/men), [Upper arm circumference](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/28/men), [Vitamin B12](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/131/men), [Waist-to-hip ratio](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/32/men), [Waist-to-thigh circumference ratio](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/7048/men), [Weight-adjusted waist index (WWI)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/7052/men), [White blood cell count (blood)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/108/men)
+
+### Women · No applicable direction found (89)
+
+[A Body Shape Index (ABSI)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/6638/women), [Absolute Lymphocyte Count](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/972/women), [Absolute Neutrophil Count](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/974/women), [Albumin-adjusted serum calcium](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/7235/women), [Alkaline phosphatase](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/121/women), [Apolipoprotein A-I](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/1222/women), [AST-to-ALT ratio (De Ritis ratio)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/7075/women), [Baseline mid-expiratory flow (FEF₂₅–₇₅)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/1594/women), [Best handgrip strength](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/53/women), [Bicarbonate (reported as total CO₂)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/114/women), [Blood urea nitrogen](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/110/women), [Body adiposity index (BAI)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/7088/women), [C-reactive protein](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/1125/women), [Calf circumference](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/30/women), [Conicity index](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/6639/women), [CONUT score (lower albumin, lymphocytes or cholesterol add points)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/7483/women), [Corrected QT interval (Bazett)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/545/women), [Diastolic blood pressure (resting mean)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/8/women), [Erythrocyte sedimentation rate](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/135/women), [Fasting insulin](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/951/women), [Fat-free mass index estimated from waist, height and weight](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/36/women), [Fatty Liver Index (0–100)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/7077/women), [FEV₁ (best baseline value)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/81/women), [FEV₁/FEV₆ ratio](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/6629/women), [FEV₁/FVC before a bronchodilator](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/83/women), [Forced vital capacity (best baseline value)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/82/women), [Frontal QRS axis on resting ECG](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/692/women), [Gamma-glutamyl transferase](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/125/women), [Geriatric Nutritional Risk Index (GNRI)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/7482/women), [Grip strength divided by body weight](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/6641/women), [Hematocrit](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/101/women), [Hemoglobin](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/100/women), [Hemoglobin A1c](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/87/women), [Hip circumference](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/21/women), [Homeostatic Model Assessment of Insulin Resistance (HOMA-IR)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/6603/women), [Homocysteine](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/960/women), [International normalized ratio (INR), anticoagulation status unknown](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/7234/women), [Lymphocyte percentage](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/1022/women), [Mean corpuscular hemoglobin](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/104/women), [Mean corpuscular hemoglobin concentration](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/105/women), [Mean corpuscular volume](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/103/women), [Metabolic score for insulin resistance (METS-IR)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/7082/women), [Mid-arm muscle circumference (skinfold-corrected)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/6628/women), [Monocyte percentage](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/1040/women), [Onodera nutritional index (albumin and lymphocytes)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/7152/women), [Parathyroid hormone](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/1099/women), [Peak expiratory flow (best baseline value)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/84/women), [Platelet count](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/107/women), [PR interval on resting ECG](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/682/women), [Prothrombin time](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/1064/women), [Red blood cell count](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/102/women), [Red cell distribution width](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/106/women), [Resting brachial pulse pressure](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/7414/women), [Resting heart rate (pulse)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/9/women), [Serum albumin](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/123/women), [Serum C-peptide](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/847/women), [Serum chloride](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/113/women), [Serum creatinine](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/109/women), [Serum folate](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/132/women), [Serum glucose without a fasting requirement](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/958/women), [Serum iron](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/127/women), [Serum lactate dehydrogenase](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/965/women), [Serum magnesium](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/133/women), [Serum phosphorus](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/850/women), [Serum potassium](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/112/women), [Serum sodium](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/111/women), [Serum urate](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/864/women), [Sleep Regularity Index (100 means perfectly regular sleep)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/75/women), [Spot urine albumin concentration](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/1239/women), [Spot urine albumin-to-creatinine ratio](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/118/women), [Spot urine specific gravity](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/142/women), [Subscapular Skinfold](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/438/women), [Systolic blood pressure (resting mean)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/7/women), [Thigh circumference](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/29/women), [Total iron-binding capacity](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/128/women), [Total serum calcium](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/115/women), [Total serum protein](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/124/women), [Transferrin saturation](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/129/women), [Triceps skinfold thickness](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/474/women), [Triglyceride–glucose index (TyG)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/6626/women), [Triglyceride–glucose index × BMI (TyG-BMI)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/7083/women), [Two-hour plasma glucose (OGTT)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/966/women), [Uncorrected QT interval on resting ECG](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/691/women), [Upper arm circumference](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/28/women), [Visceral adiposity index (VAI)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/6640/women), [Waist-to-hip ratio](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/32/women), [Waist-to-thigh circumference ratio](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/7048/women), [Weight-adjusted waist index (WWI)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/7052/women), [White blood cell count (blood)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/108/women)
+
+### Men · Supported over part of the range (2)
+
+[25-Hydroxyvitamin D](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/130/men), [HDL cholesterol](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/94/men)
+
+### Women · Supported over part of the range (6)
+
+[25-Hydroxyvitamin D](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/130/women), [Fasting glucose](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/85/women), [HDL cholesterol](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/94/women), [Relative fat mass estimated from waist and height](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/6636/women), [Waist circumference](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/20/women), [Waist-to-height ratio](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#test/31/women)
+
+## Evidence for each measurement
+
+**[25-Hydroxyvitamin D](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#review/130/men)**
 
 Higher 25-hydroxyvitamin D was associated with longer survival, up to 79.9 nmol/L in men and 95.8 nmol/L in women. The apparent decrease in survival above those values was uncertain.
 
-**Men · ✅ Yes**
+[Longevity Tools’ recommended blood tests · Recommended Lab Tests for Longevity, immune function and screening](https://www.longevity-tools.com/recommended-blood-tests-for-longevity) — The practitioner advises obtaining 25(OH)D. The separate Endocrine Society guidance counsels against routine testing in healthy adults. This screen requires one supported use and does not imply consensus. In his comments on vitamin D for athletes, McDonald also favors blood testing before and during supplementation.
 
-Increasing low 25-hydroxyvitamin D levels toward sufficiency is generally advisable for bone and muscle health, although a survival benefit is not established.
+[Siim Land’s Ranking 100 Health Biomarkers · 1:25:17–1:25:48, vitamin D](https://podcasts.apple.com/in/podcast/471-ranking-100-health-biomarkers-most-to-least-important/id1294115422?i=1000727632959) — Land recommends correcting low vitamin D levels, including with a supplement in winter when sunlight is inadequate. He cautions against excessively high levels but gives no upper threshold.
 
-*Repeat · Yes.* Increasing low 25-hydroxyvitamin D levels toward sufficiency is generally recommended, consistent with the observed direction of association.
+[Lyle McDonald — Antioxidant and Vitamin D Supplements for Athletes (2011, updated 28 May 2020) · How much vitamin D do you need?](https://bodyrecomposition.com/research/antioxidant-vitamin-d-supplements) — McDonald advocates winter supplementation to raise low vitamin D status in athletes with limited sun exposure. He illustrates this with 20–30 ng/mL (50–75 nmol/L).
 
-**Women · ✅ Yes**
+**Men · ✅ Supported in part**
 
-Increasing low 25-hydroxyvitamin D levels toward sufficiency is generally advisable for bone and muscle health, although a survival benefit is not established.
+Correcting low vitamin D levels agrees with the supported increase toward 79.898 nmol/L, and the caution about excessive levels gives no opposing threshold.
 
-*Repeat · Yes.* Increasing low 25-hydroxyvitamin D levels toward sufficiency is generally recommended, consistent with the observed direction of association.
+*Repeat · Supported in part.* Correcting low vitamin D levels agrees with the supported increase toward 79.898 nmol/L, and the caution about excessive levels supplies no opposing threshold.
+
+**Women · ✅ Supported in part**
+
+Correcting low vitamin D levels agrees with the supported increase toward 95.798 nmol/L, and the caution about excessive levels gives no opposing threshold.
+
+*Repeat · Supported in part.* Correcting low vitamin D levels agrees with the supported increase toward 95.798 nmol/L, and the caution about excessive levels supplies no opposing threshold.
 
 ---
 
-**[A Body Shape Index (ABSI)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/6638/men)**
+**[A Body Shape Index (ABSI)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#review/6638/men)**
 
 Lower ABSI (A Body Shape Index) was associated with longer survival, down to 0.077 m¹¹⁄⁶/kg²⁄³ in men and 0.069 m¹¹⁄⁶/kg²⁄³ in women. The apparent decrease in survival below 0.077 m¹¹⁄⁶/kg²⁄³ in men was uncertain.
 
-**Men · ✅ Yes**
+[EASL–EASD–EASO fatty liver disease · Table 7, body composition in adults with metabolic fatty liver disease](https://easlcampus.eu/sites/default/files/2024-08/EASL_CPGs_management_of_MASLD.pdf#page=15) — The societies support assessing body fat distribution. ABSI was evaluated against visceral area independently of BMI in adults with type 2 diabetes. It remains an indirect measure without a general clinical threshold.
 
-Lowering ABSI within the described range is generally advisable because reduced abdominal adiposity is associated with lower cardiometabolic risk and mortality, although benefits below 0.077 remain uncertain.
+**Men · – No direction found**
 
-*Repeat · Yes.* Lowering ABSI toward 0.077 is consistent with evidence linking reduced central adiposity to lower mortality risk, although the benefit of further reductions is uncertain.
+No listed direction of change applies to ABSI over the supported interval in community men.
 
-**Women · ✅ Yes**
+*Repeat · No direction found.* No direction of change for ABSI is listed in the supplied extract.
 
-Lowering ABSI within the described range is generally advisable because reduced abdominal adiposity is associated with lower cardiometabolic risk and mortality.
+**Women · – No direction found**
 
-*Repeat · Yes.* Lowering ABSI toward 0.069 is consistent with evidence linking reduced central adiposity to improved metabolic health and lower mortality risk.
+No listed direction of change applies to ABSI over the supported interval in community women.
+
+*Repeat · No direction found.* No direction of change for ABSI is listed in the supplied extract.
 
 ---
 
-**[Absolute Lymphocyte Count](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/972/men)**
+**[Absolute Lymphocyte Count](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#review/972/men)**
 
 Higher lymphocyte count was associated with longer survival, up to 3,670 cells/µL in men and 3,330 cells/µL in women. The apparent decrease in survival above those values was uncertain.
 
-**Men · ❌ No**
+[Longevity Tools’ recommended blood tests · Blood Health and Anemias, required CBC items](https://www.longevity-tools.com/recommended-blood-tests-for-longevity) — The longevity testing guide specifically asks adults to obtain RDW, MCV and MCH, lymphocytes and absolute monocyte and neutrophil counts. These are named in the guidance.
 
-Although low lymphocyte counts can indicate impaired immunity, deliberately increasing counts within the normal range has no established survival benefit.
+**Men · – No direction found**
 
-*Repeat · Controversial.* Although low lymphocyte counts are associated with poorer survival, deliberately increasing counts within the normal range is not established to improve survival and may reflect underlying immune activation.
+The extract lists lymphocytes for measurement but recommends no direction of change.
 
-**Women · ❌ No**
+*Repeat · No direction found.* The extract recommends measuring lymphocytes but lists no direction of change.
 
-Although low lymphocyte counts can indicate impaired immunity, deliberately increasing counts within the normal range has no established survival benefit.
+**Women · – No direction found**
 
-*Repeat · Controversial.* Although low lymphocyte counts are associated with poorer survival, deliberately increasing counts within the normal range is not established to improve survival and may reflect underlying immune activation.
+The extract lists lymphocytes for measurement but recommends no direction of change.
+
+*Repeat · No direction found.* The extract recommends measuring lymphocytes but lists no direction of change.
 
 ---
 
-**[Absolute Monocyte Count](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/973/men)**
+**[Absolute Monocyte Count](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#review/973/men)**
 
 Lower monocyte count was associated with longer survival, down to 545 cells/µL in men. The apparent decrease in survival below that value was uncertain.
 
-**Men · ⚠️ Controversial**
+[Longevity Tools’ recommended blood tests · Blood Health and Anemias, required CBC items](https://www.longevity-tools.com/recommended-blood-tests-for-longevity) — The longevity testing guide specifically asks adults to obtain RDW, MCV and MCH, lymphocytes and absolute monocyte and neutrophil counts. These are named in the guidance.
 
-Lower monocyte counts may reflect reduced chronic inflammation, but evidence that deliberately lowering normal monocyte counts improves survival is insufficient.
+**Men · – No direction found**
 
-*Repeat · Controversial.* Lower monocyte counts may reflect reduced inflammatory burden, but evidence that intentionally lowering them improves survival is insufficient, and excessively low counts may impair immune function.
+The extract recommends measuring absolute monocyte counts but lists no direction of change.
+
+*Repeat · No direction found.* Source 78 recommends measuring absolute monocyte counts but lists no direction of change.
 
 ---
 
-**[Absolute Neutrophil Count](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/974/men)**
+**[Absolute Neutrophil Count](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#review/974/men)**
 
 Lower neutrophil count was associated with longer survival, down to 3,080 cells/µL in men and 2,640 cells/µL in women. The apparent decrease in survival below those values was uncertain.
 
-**Men · ⚠️ Controversial**
+[Longevity Tools’ recommended blood tests · Blood Health and Anemias, required CBC items](https://www.longevity-tools.com/recommended-blood-tests-for-longevity) — The longevity testing guide specifically asks adults to obtain RDW, MCV and MCH, lymphocytes and absolute monocyte and neutrophil counts. These are named in the guidance.
 
-Lower neutrophil counts within the normal range are associated with reduced inflammation and longer survival, but deliberately lowering them has no established survival benefit and may compromise immune defense.
+**Men · – No direction found**
 
-*Repeat · Controversial.* Lower neutrophil counts within the normal range may reflect reduced inflammation, but evidence that deliberately lowering them improves survival is insufficient.
+Source #78 recommends measuring absolute neutrophil count but lists no direction of change.
 
-**Women · ⚠️ Controversial**
+*Repeat · No direction found.* Source #78 recommends measuring absolute neutrophil count but lists no direction of change.
 
-Lower neutrophil counts within the normal range are associated with reduced inflammation and longer survival, but evidence is insufficient to recommend deliberately lowering them to improve longevity.
+**Women · – No direction found**
 
-*Repeat · Controversial.* Lower neutrophil counts within the normal range may reflect reduced inflammation, but evidence that deliberately lowering them improves survival is insufficient.
+Source #78 recommends measuring absolute neutrophil count but lists no direction of change.
+
+*Repeat · No direction found.* Source #78 recommends measuring absolute neutrophil count but lists no direction of change.
 
 ---
 
-**[Albumin-adjusted serum calcium](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/7235/men)**
+**[Albumin-adjusted serum calcium](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#review/7235/men)**
 
 Lower albumin-adjusted serum calcium was associated with longer survival, down to 8.6 mg/dL in men and 8.3 mg/dL in women. The apparent decrease in survival below 8.6 mg/dL in men was uncertain.
 
-**Men · ⚠️ Controversial**
+[NICE CG32 — Nutrition support for adults (4 August 2017) · 1.5, table 2, calcium and albumin](https://www.nice.org.uk/guidance/cg32/chapter/Recommendations) — NICE asks clinicians to adjust measured calcium for albumin during adult nutrition support. The simplified Payne equation is one implementation. The document specifies the adjustment without prescribing coefficients.
 
-Higher serum calcium has been associated with cardiovascular risk and mortality, but the benefits of intentionally lowering normal calcium levels remain unproven.
+**Men · – No direction found**
 
-*Repeat · No.* Lowering albumin-adjusted serum calcium toward the lower end of the normal range is not generally recommended because a causal survival benefit is unproven and hypocalcemia carries health risks.
+No listed recommendation directs a change in albumin-adjusted serum calcium for community men.
 
-**Women · ⚠️ Controversial**
+*Repeat · No direction found.* No listed recommendation directs a change in albumin-adjusted serum calcium in community men.
 
-Although higher serum calcium has been associated with increased mortality, deliberately lowering it toward the low-normal or mildly hypocalcemic range lacks established clinical benefit and may pose risks.
+**Women · – No direction found**
 
-*Repeat · No.* Lowering albumin-adjusted serum calcium toward or below the lower end of the normal range is not generally recommended because a causal survival benefit is unproven and hypocalcemia can adversely affect neuromuscular and cardiac function.
+No listed recommendation directs a change in albumin-adjusted serum calcium for community women.
+
+*Repeat · No direction found.* No listed recommendation directs a change in albumin-adjusted serum calcium in community women.
 
 ---
 
-**[Alkaline phosphatase](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/121/men)**
+**[Alkaline phosphatase](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#review/121/men)**
 
 Lower alkaline phosphatase was associated with longer survival, down to 34.8 U/L in men and 39.1 U/L in women.
 
-**Men · ❌ No**
+[Longevity Tools’ recommended blood tests · Recommended Lab Tests for Longevity, liver function](https://www.longevity-tools.com/recommended-blood-tests-for-longevity) — The practitioner lists ALT, AST, alkaline phosphatase, total and direct bilirubin, albumin and GGT for adults tracking liver health.
 
-Lowering alkaline phosphatase toward the low end of normal is not generally recommended because survival associations do not establish causal benefit, and low levels can reflect nutritional deficiencies or impaired bone metabolism.
+[Siim Land’s Ranking 100 Health Biomarkers · 34:03–34:12, discussing PhenoAge](https://podcasts.apple.com/in/podcast/471-ranking-100-health-biomarkers-most-to-least-important/id1294115422?i=1000727632959) — Land illustrates following up a high creatinine or alkaline phosphatase result. The example supplies no range or general instruction for normal readings.
 
-*Repeat · No.* Lowering alkaline phosphatase toward the low end of the normal range is not generally recommended because the survival association is observational and low levels can reflect nutritional deficiencies or impaired bone mineralization.
+**Men · – No direction found**
 
-**Women · ❌ No**
+Neither extract recommends increasing or decreasing alkaline phosphatase over the supported range.
 
-Lowering alkaline phosphatase toward the low end of normal is not generally recommended because survival associations do not establish causal benefit, and low levels can reflect nutritional deficiencies or impaired bone metabolism.
+*Repeat · No direction found.* Neither extract recommends increasing or decreasing alkaline phosphatase over the supported range.
 
-*Repeat · No.* Lowering alkaline phosphatase toward the low end of the normal range is not generally recommended because a causal survival benefit is unproven and low levels can reflect nutritional deficiencies or impaired bone mineralization.
+**Women · – No direction found**
+
+Neither extract recommends increasing or decreasing alkaline phosphatase over the supported range.
+
+*Repeat · No direction found.* Neither extract recommends increasing or decreasing alkaline phosphatase over the supported range.
 
 ---
 
-**[Apolipoprotein A-I](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/1222/women)**
+**[Apolipoprotein A-I](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#review/1222/women)**
 
 Higher apolipoprotein A-I appeared to be associated with longer survival, up to 252 mg/dL in women. The difference between the extremes was uncertain.
 
-**Women · ⚠️ Controversial**
+[Longevity Tools’ recommended blood tests · Recommended Lab Tests for Longevity, lipids](https://www.longevity-tools.com/recommended-blood-tests-for-longevity) — The practitioner recommends both individual apolipoprotein measurements for a longevity assessment. Combining the two as a ratio requires a separate use.
 
-Higher apolipoprotein A-I is generally associated with lower cardiovascular risk, but evidence that actively raising it improves survival, particularly at already high levels, remains inconclusive.
+**Women · – No direction found**
 
-*Repeat · Controversial.* Higher apolipoprotein A-I is generally associated with better cardiovascular outcomes, but evidence that deliberately increasing it improves survival, particularly at very high levels, remains inconclusive.
+No supported survival interval or direction of change for apolipoprotein A-I is listed.
+
+*Repeat · No direction found.* No supported survival comparison or listed directional recommendation for apolipoprotein A-I is supplied.
 
 ---
 
-**[AST-to-ALT ratio (De Ritis ratio)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/7075/men)**
+**[AST-to-ALT ratio (De Ritis ratio)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#review/7075/men)**
 
 Lower AST-to-ALT ratio was associated with longer survival, down to 0.47 in men and 0.58 in women.
 
-**Men · ⚠️ Controversial**
+[EASL–EASD–EASO fatty liver disease · Blood-based fibrosis assessment, pp. 9–10 and table 6, p. 13](https://easlcampus.eu/sites/default/files/2024-08/EASL_CPGs_management_of_MASLD.pdf#page=13) — The societies support combinations of blood measurements to assess fibrosis risk in adults with metabolic fatty liver disease. Table 6 gives rule-in and rule-out thresholds for both APRI and AST/ALT. FIB-4 is preferred initially.
 
-Although a lower AST-to-ALT ratio is associated with longer survival, it can also reflect elevated ALT from metabolic liver disease, making its reduction an uncertain health objective.
+**Men · – No direction found**
 
-*Repeat · Controversial.* A lower AST-to-ALT ratio may reflect better health in some contexts, but it can also result from elevated ALT associated with metabolic liver disease, making deliberate reduction an uncertain strategy.
+The extract provides diagnostic thresholds for fibrosis assessment but no recommendation to increase or decrease the AST-to-ALT ratio.
 
-**Women · ⚠️ Controversial**
+*Repeat · No direction found.* Source 36 provides diagnostic thresholds for AST/ALT but no recommended direction of change.
 
-Although a lower AST-to-ALT ratio is associated with longer survival, it can also reflect elevated ALT from metabolic liver disease, and evidence that lowering the ratio itself improves survival is lacking.
+**Women · – No direction found**
 
-*Repeat · Controversial.* Although a lower AST-to-ALT ratio is associated with longer survival in your findings, it can also indicate metabolic liver disease, and evidence that deliberately lowering the ratio improves survival is lacking.
+The extract provides diagnostic thresholds for fibrosis assessment but no recommendation to increase or decrease the AST-to-ALT ratio.
+
+*Repeat · No direction found.* Source 36 provides diagnostic thresholds for AST/ALT but no recommended direction of change.
 
 ---
 
-**[AST-to-platelet ratio index (APRI)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/6610/men)**
+**[AST-to-platelet ratio index (APRI)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#review/6610/men)**
 
 Lower AST-to-platelet ratio index (APRI) appeared to be associated with longer survival, down to 0.089 in men. The difference between the extremes was uncertain.
 
-**Men · ✅ Yes**
+[EASL–EASD–EASO fatty liver disease · Blood-based fibrosis assessment, pp. 9–10 and table 6, p. 13](https://easlcampus.eu/sites/default/files/2024-08/EASL_CPGs_management_of_MASLD.pdf#page=13) — The societies support combinations of blood measurements to assess fibrosis risk in adults with metabolic fatty liver disease. Table 6 gives rule-in and rule-out thresholds for both APRI and AST/ALT. FIB-4 is preferred initially.
 
-Lower APRI generally indicates less liver injury and fibrosis, making a downward trend favorable, although the survival benefit at very low values remains uncertain.
+**Men · – No direction found**
 
-*Repeat · Yes.* Lower APRI generally indicates less liver injury and fibrosis and is associated with better prognosis, although the benefit of further reductions at very low levels remains uncertain.
+No supported comparison or listed direction of change exists for APRI; the diagnostic thresholds do not constitute a recommendation.
+
+*Repeat · No direction found.* No supported comparison or listed direction of change is supplied for APRI; the diagnostic thresholds do not constitute a recommendation.
 
 ---
 
-**[Baseline mid-expiratory flow (FEF₂₅–₇₅)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/1594/men)**
+**[Baseline mid-expiratory flow (FEF₂₅–₇₅)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#review/1594/men)**
 
 Higher mid-expiratory flow (FEF₂₅–₇₅) was associated with longer survival, up to 5.4 L/s in men and 4.2 L/s in women.
 
-**Men · ✅ Yes**
+[GOLD global strategy for COPD (2027) · Diagnosis and active case finding, spirometry](https://goldcopd.org/wp-content/uploads/2026/11/GOLD-Report-2027-FINAL-v1.1-20Nov2026_WMV.pdf#page=48) — GOLD recommends assessing expiratory obstruction in symptomatic adults. Flow through the middle half of a forced breath measures a part of that function. The BOLD study used it to identify possible small airway obstruction. Results depend on achieved vital capacity. It cannot confirm COPD by itself.
 
-Higher FEF₂₅–₇₅ generally reflects better airway function and less airflow obstruction, making an increase across the described range directionally favorable.
+**Men · – No direction found**
 
-*Repeat · Yes.* Higher FEF₂₅–₇₅ generally reflects better small-airway function and respiratory health, supporting the suggested direction of improvement in men.
+No direction of change is listed for FEF₂₅–₇₅, and FEV₁ or peak flow goals are not interchangeable.
 
-**Women · ✅ Yes**
+*Repeat · No direction found.* No direction of change is listed for FEF₂₅–₇₅, and FEV₁ or peak flow goals are not interchangeable.
 
-Higher FEF₂₅–₇₅ generally reflects better airway function and less airflow obstruction, making an increase across the described range directionally favorable.
+**Women · – No direction found**
 
-*Repeat · Yes.* Higher FEF₂₅–₇₅ generally reflects better small-airway function and respiratory health, supporting the suggested direction of improvement in women.
+No direction of change is listed for FEF₂₅–₇₅, and FEV₁ or peak flow goals are not interchangeable.
+
+*Repeat · No direction found.* No direction of change is listed for FEF₂₅–₇₅, and FEV₁ or peak flow goals are not interchangeable.
 
 ---
 
-**[Best handgrip strength](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/53/men)**
+**[Best handgrip strength](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#review/53/men)**
 
 Higher grip strength was associated with longer survival, up to 52.1 kgf in men and 31.1 kgf in women. The apparent decrease in survival above those values was uncertain.
 
-**Men · ✅ Yes**
+[European sarcopenia consensus (EWGSOP2) · Measuring muscle strength, p. 6](https://helda.helsinki.fi/server/api/core/bitstreams/5e1c21ff-7814-4cae-af92-921a1ff507f5/content#page=6) — EWGSOP2 advises dynamometer grip testing in older adults to identify low muscle strength and probable sarcopenia.
 
-Improving grip strength through resistance training is generally recommended for men, consistent with the observed survival benefit up to 52.1 kgf, without evidence that higher strength should be reduced.
+[ICFSR — Global Consensus on Optimal Exercise Recommendations for Enhancing Healthy Longevity in Older Adults (2025) · Exercise recommendations for older adults, falls](https://doi.org/10.1016/j.jnha.2024.100401) — Prescribe resistance training to improve strength and power in older adults at risk of falls. Maximal handgrip is a proxy for strength.
 
-*Repeat · Yes.* Improving grip strength through resistance training is generally recommended for men, although the uncertain survival association above 52.1 kgf does not justify reducing strength.
+**Men · – No direction found**
 
-**Women · ✅ Yes**
+Recommendation #17 targets older adults at risk of falls, but fall risk is not established for these men.
 
-Improving grip strength through resistance training is generally recommended for women, consistent with the observed survival benefit up to 31.1 kgf, without evidence that higher strength should be reduced.
+*Repeat · No direction found.* The strength-improvement recommendation requires older adults at risk of falls, which is not established for this population.
 
-*Repeat · Yes.* Improving grip strength through resistance training is generally recommended for women, although the uncertain survival association above 31.1 kgf does not justify reducing strength.
+**Women · – No direction found**
+
+Recommendation #17 targets older adults at risk of falls, but fall risk is not established for these women.
+
+*Repeat · No direction found.* The strength-improvement recommendation requires older adults at risk of falls, which is not established by community or dialysis status.
 
 ---
 
-**[Bicarbonate (reported as total CO₂)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/114/men)**
+**[Bicarbonate (reported as total CO₂)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#review/114/men)**
 
 For bicarbonate, survival was longest near 26.9 mmol/L in men. Both lower and higher readings were associated with shorter survival. Higher bicarbonate was associated with longer survival, up to 30.6 mmol/L in women. The apparent decrease in survival above that value was uncertain.
 
-**Men · ✅ Yes**
+[Alzheimer’s Association cognitive evaluation · Tier 1 laboratory studies, p. 9, table 5](https://rcastoragev2.blob.core.windows.net/7475fe1cd24842991c8863259d1647aa/ALZ-21-e14333.PMC12173843.pdf#page=9) — The Association requests a complete metabolic panel with electrolytes and liver tests in symptomatic adults. Chloride, total CO₂ as bicarbonate and total protein are standard constituents of that specific assessment.
 
-Maintaining bicarbonate within the normal physiological range and avoiding both low and high levels is consistent with established acid–base physiology and clinical evidence.
+[KDIGO chronic kidney disease · Practice points 3.10.1–2](https://kdigo.org/wp-content/uploads/2024/03/KDIGO-2024-CKD-Guideline.pdf) — In chronic kidney disease consider preventing clinically important acidosis, for example bicarbonate below 18 mmol/L. Avoid overshooting the laboratory upper limit during treatment. No such treatment or laboratory limit was recorded here.
 
-*Repeat · Yes.* Maintaining bicarbonate within a healthy physiological range and avoiding both low and elevated levels is consistent with established acid–base physiology.
+**Men · – No direction found**
 
-**Women · ⚠️ Controversial**
+The CKD recommendation concerns bicarbonate below 18 mmol/L, outside the supported range, and neither CKD nor the treatment conditions are established.
 
-Although correcting low bicarbonate is generally beneficial, raising it toward the upper end of or beyond the normal range is not established to improve survival and may carry risks.
+*Repeat · No direction found.* The CKD-specific threshold below 18 mmol/L lies outside the supported range, and neither treatment nor a laboratory upper limit was recorded.
 
-*Repeat · Controversial.* Correcting low bicarbonate is generally beneficial when clinically indicated, but deliberately increasing normal levels toward 30.6 mmol/L lacks established benefit and may promote metabolic alkalosis.
+**Women · – No direction found**
+
+The CKD recommendation concerns bicarbonate below 18 mmol/L, outside the supported range, and neither CKD nor the treatment conditions are established.
+
+*Repeat · No direction found.* The CKD-specific threshold below 18 mmol/L lies outside the supported range, and neither treatment nor a laboratory upper limit was recorded.
 
 ---
 
-**[Blood urea nitrogen](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/110/men)**
+**[Blood urea nitrogen](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#review/110/men)**
 
 For blood urea nitrogen, survival was longest near 17.3 mg/dL in men and 14.2 mg/dL in women. Both lower and higher readings were associated with shorter survival.
 
-**Men · ⚠️ Controversial**
+[Alzheimer’s Association cognitive evaluation · Routine laboratory evaluation, p. 9, table 5](https://rcastoragev2.blob.core.windows.net/7475fe1cd24842991c8863259d1647aa/ALZ-21-e14333.PMC12173843.pdf#page=9) — The Alzheimer’s Association recommends these tests to check for contributing medical conditions in adults presenting with cognitive symptoms. Its core workup specifies renal chemistry, electrolytes, calcium, magnesium, phosphate, TSH, B12, homocysteine, CRP and ESR.
 
-Both low and high blood urea nitrogen can reflect underlying health problems, but deliberately moving levels toward the middle of the range has not been shown to improve survival.
+**Men · – No direction found**
 
-*Repeat · Controversial.* Both low and high blood urea nitrogen can indicate underlying health problems, but deliberately moving levels toward the middle of the range has not been shown to improve survival.
+No direction of change is listed for blood urea nitrogen concentration; a filtration goal is not interchangeable.
 
-**Women · ⚠️ Controversial**
+*Repeat · No direction found.* No direction of change is listed for blood urea nitrogen concentration; a filtration goal is not interchangeable.
 
-Both low and high blood urea nitrogen can reflect underlying health problems, but deliberately moving levels toward the middle of the range has not been shown to improve survival.
+**Women · – No direction found**
 
-*Repeat · Controversial.* Both low and high blood urea nitrogen can indicate underlying health problems, but deliberately moving levels toward the middle of the range has not been shown to improve survival.
+No direction of change is listed for blood urea nitrogen concentration; a filtration goal is not interchangeable.
+
+*Repeat · No direction found.* No direction of change is listed for blood urea nitrogen concentration; a filtration goal is not interchangeable.
 
 ---
 
-**[Body adiposity index (BAI)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/7088/men)**
+**[Body adiposity index (BAI)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#review/7088/men)**
 
 For body adiposity index, survival was longest near 27.6% in men and 36.3% in women. Both lower and higher readings were associated with shorter survival.
 
-**Men · ✅ Yes**
+[EASL–EASD–EASO fatty liver disease · Table 7, obesity and body composition in metabolic fatty liver disease](https://easlcampus.eu/sites/default/files/2024-08/EASL_CPGs_management_of_MASLD.pdf#page=15) — The liver societies support assessing body composition. Hip circumference scaled for height can indicate overall fatness in adults. Its individual errors against DXA are too large to interpret the number as a precise percentage of body fat.
 
-Avoiding both excessively low and high adiposity is generally consistent with better health and longevity in men.
+**Men · – No direction found**
 
-*Repeat · Yes.* Moving toward moderate adiposity from either excessively low or high levels is generally consistent with favorable health and survival outcomes in men.
+Extract #36 describes adiposity assessment but lists no recommended direction of change.
 
-**Women · ✅ Yes**
+*Repeat · No direction found.* The extract describes an adiposity proxy but lists no direction of change for men.
 
-Maintaining moderate adiposity and avoiding both extremes is generally consistent with better health and longevity in women.
+**Women · – No direction found**
 
-*Repeat · Yes.* Moving toward moderate adiposity from either excessively low or high levels is generally consistent with favorable health and survival outcomes in women.
+Extract #36 describes adiposity assessment but lists no recommended direction of change.
+
+*Repeat · No direction found.* The extract describes an adiposity proxy but lists no direction of change for women.
 
 ---
 
-**[Body mass index](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/27/men)**
+**[Body mass index](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#review/27/men)**
 
 For body mass index, survival was longest near 30.7 kg/m² in men and 30.1 kg/m² in women. Both lower and higher readings were associated with shorter survival.
 
-**Men · ⚠️ Controversial**
+[NICE overweight and obesity · NG246, recommendations 1.9.1–1.9.6 and box 1](https://www.nice.org.uk/guidance/ng246/chapter/Identifying-and-assessing-overweight-obesity-and-central-adiposity) — NICE recommends measuring weight and height for BMI in adults and, below a BMI of 35, waist for the waist-to-height ratio to assess central adiposity.
 
-Although both low and high BMI can increase mortality risk, recommending weight gain toward a BMI of 30.7 in otherwise healthy men conflicts with established evidence on obesity-related health risks.
+[WCRF/AICR prevention · Be a healthy weight, goals](https://www.wcrf.org/research-policy/evidence-for-our-recommendations/be-a-healthy-weight/) — WCRF advises adults to avoid gains in weight or waist size and to stay toward the lower end of the healthy BMI range (18.5–24.9 kg/m²). The advice concerns adults at a healthy weight, not recovery from undernutrition.
 
-*Repeat · Controversial.* Although avoiding both low and excessively high BMI is advisable, increasing BMI toward 30.7 kg/m² from a healthy range conflicts with established guidance on obesity-related health risks.
+[AHA Life’s Essential 8 · Life’s Essential 8, scoring table](https://pmc.ncbi.nlm.nih.gov/articles/PMC10503546/) — AHA assigns the most favorable adult score for blood pressure under 120/80, non-HDL below 130 mg/dL, normal blood glucose and BMI below 25. Scoring points alone does not direct treatment.
 
-**Women · ⚠️ Controversial**
+**Men · ❌ Opposed**
 
-Although avoiding both underweight and excessive obesity is beneficial, recommending weight gain toward a BMI of 30.1 in otherwise healthy women conflicts with established evidence on obesity-related health risks.
+WCRF recommends staying toward the lower end of BMI 18.5–24.9, opposing the supported upward direction within that range.
 
-*Repeat · Controversial.* Although avoiding both low and excessively high BMI is advisable, increasing BMI toward 30.1 kg/m² from a healthy range conflicts with established guidance on obesity-related health risks.
+*Repeat · Opposed.* WCRF recommends staying toward the lower end of 18.5–24.9 kg/m², whereas the supported survival curve favors increasing BMI throughout that interval.
+
+**Women · ❌ Opposed**
+
+WCRF recommends staying toward the lower end of BMI 18.5–24.9, opposing the supported upward direction within that range.
+
+*Repeat · Opposed.* WCRF recommends staying toward the lower end of 18.5–24.9 kg/m², whereas the supported survival curve favors increasing BMI throughout that interval.
 
 ---
 
-**[Body weight](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/19/men)**
+**[Body weight](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#review/19/men)**
 
 For body weight, survival was longest near 95.4 kg in men and 78.8 kg in women. Both lower and higher readings were associated with shorter survival.
 
-**Men · ✅ Yes**
+[NICE overweight and obesity · NG246, recommendations 1.9.1–1.9.6 and box 1](https://www.nice.org.uk/guidance/ng246/chapter/Identifying-and-assessing-overweight-obesity-and-central-adiposity) — NICE recommends measuring weight and height for BMI in adults and, below a BMI of 35, waist for the waist-to-height ratio to assess central adiposity. McDonald also recommends a running average of morning weights for trainees in Body Composition, under The Scale.
 
-Moving away from both underweight and excessive body weight toward a healthy intermediate range is generally recommended, although the appropriate weight depends on height and body composition.
+[WCRF/AICR prevention · Be a healthy weight, goals](https://www.wcrf.org/research-policy/evidence-for-our-recommendations/be-a-healthy-weight/) — WCRF advises adults to avoid gains in weight or waist size and to stay toward the lower end of the healthy BMI range (18.5–24.9 kg/m²). The advice concerns adults at a healthy weight, not recovery from undernutrition.
 
-*Repeat · Yes.* Avoiding both excessively low and excessively high body weight is generally recommended for health and longevity, although healthy weight depends on height and body composition.
+**Men · ❌ Opposed**
 
-**Women · ✅ Yes**
+The rising arm from 48.992 to 95.411 kg includes weight gain by adults already at healthy weights, which WCRF recommends avoiding.
 
-Moving away from both underweight and excessive body weight toward a healthy intermediate range is generally recommended, although the appropriate weight depends on height and body composition.
+*Repeat · Opposed.* The supported gain from 80 to 95.411 kg can include men already at a healthy BMI, for whom WCRF recommends avoiding weight gain.
 
-*Repeat · Yes.* Avoiding both excessively low and excessively high body weight is generally recommended for health and longevity, although healthy weight depends on height and body composition.
+**Women · ❌ Opposed**
+
+The rising arm from 42.379 to 78.808 kg includes weight gain by adults already at healthy weights, which WCRF recommends avoiding.
+
+*Repeat · Opposed.* The supported gain from 60 to 78.808 kg can include women already at a healthy BMI, for whom WCRF recommends avoiding weight gain.
 
 ---
 
-**[C-reactive protein](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/1125/men)**
+**[C-reactive protein](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#review/1125/men)**
 
 Higher C-reactive protein was associated with shorter survival, up to 47.6 mg/L in men. The apparent increase in survival above that value was uncertain. Lower C-reactive protein was associated with longer survival, down to 2.1 mg/L in women.
 
-**Men · ✅ Yes**
+[Alzheimer’s Association cognitive evaluation · Tier 1 laboratory studies, p. 9](https://rcastoragev2.blob.core.windows.net/7475fe1cd24842991c8863259d1647aa/ALZ-21-e14333.PMC12173843.pdf#page=9) — The Association recommends CRP for assessing medical contributors in adults presenting with cognitive symptoms. A high-sensitivity method measures the same protein with greater resolution at low concentrations.
 
-Lowering elevated C-reactive protein is generally favorable because it reflects reduced systemic inflammation, and the uncertain survival increase above 47.6 mg/L does not justify recommending higher levels.
+**Men · – No direction found**
 
-*Repeat · Yes.* Lowering elevated C-reactive protein is generally desirable because chronic systemic inflammation is associated with increased disease and mortality risk, while the apparent survival benefit at very high levels is uncertain.
+No listed recommendation specifies a direction of change in CRP for men.
 
-**Women · ✅ Yes**
+*Repeat · No direction found.* No listed recommendation specifies a direction of change in CRP; measurement and investigation alone are insufficient.
 
-Lower C-reactive protein is generally favorable because it reflects lower systemic inflammation and is associated with reduced cardiovascular and mortality risk.
+**Women · – No direction found**
 
-*Repeat · Yes.* Lower C-reactive protein generally reflects reduced systemic inflammation and is associated with better cardiovascular and overall health outcomes.
+No listed recommendation specifies a direction of change in CRP for women.
+
+*Repeat · No direction found.* No listed recommendation specifies a direction of change in CRP; measurement and investigation alone are insufficient.
 
 ---
 
-**[Calf circumference](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/30/men)**
+**[Calf circumference](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#review/30/men)**
 
 Larger calf circumference was associated with longer survival, up to 40.9 cm in men and 42.1 cm in women. The apparent decrease in survival above those values was uncertain.
 
-**Men · ✅ Yes**
+[ACSM exercise testing and prescription · 12th edition, chapter 3, circumferences, box 3.3](https://acsm.org/education-resources/books/guidelines-exercise-testing-prescription/) — ACSM recommends repeat tape measurements at specified sites to assess body-fat distribution in adults. These landmarks are maximal forearm, mid upper arm, mid thigh and maximal calf. Proximal thigh is separate.
 
-Increasing calf circumference through healthy muscle development is generally beneficial for strength, mobility, and longevity, particularly in men with low muscle mass.
+**Men · – No direction found**
 
-*Repeat · Yes.* Increasing low calf circumference through muscle-building exercise is generally beneficial for men, as greater muscle mass supports mobility, metabolic health, and healthy aging.
+The extract specifies how to measure calf circumference but lists no direction of change for men.
 
-**Women · ✅ Yes**
+*Repeat · No direction found.* The extract specifies calf measurement but lists no recommended direction of change.
 
-Increasing calf circumference through healthy muscle development is generally beneficial for strength, mobility, and longevity, particularly in women with low muscle mass.
+**Women · – No direction found**
 
-*Repeat · Yes.* Increasing low calf circumference through muscle-building exercise is generally beneficial for women, as greater muscle mass helps preserve physical function and reduce frailty.
+The extract specifies how to measure calf circumference but lists no direction of change for women.
+
+*Repeat · No direction found.* The extract specifies calf measurement but lists no recommended direction of change.
 
 ---
 
-**[Combined grip strength (best left plus best right)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/7074/men)**
+**[Combined grip strength (best left plus best right)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#review/7074/men)**
 
 For combined grip strength (sum of each hand’s best effort), survival appeared longest near 99.9 kgf in men. The differences on both sides were uncertain.
 
-**Men · ❌ No**
+[German sports preparticipation evaluation for healthy adults · Recommendation 18, p. 16](https://link.springer.com/content/pdf/10.1007/s40279-025-02230-5.pdf#page=16) — The German sports examination supports testing adult grip strength. This bilateral protocol sums the best valid effort of each hand, exactly twice their mean. Both must be observed. Individual-hand cutoffs do not apply to the total.
 
-Improving low grip strength is generally advisable, but there is insufficient evidence to recommend reducing higher grip strength toward the observed survival peak.
+[ICFSR — Global Consensus on Optimal Exercise Recommendations for Enhancing Healthy Longevity in Older Adults (2025) · Exercise recommendations for older adults, falls](https://doi.org/10.1016/j.jnha.2024.100401) — Prescribe resistance training to improve strength and power in older adults at risk of falls. Maximal handgrip is a proxy for strength.
 
-*Repeat · No.* Improving low grip strength is generally beneficial, but there is insufficient evidence to recommend reducing higher grip strength to improve survival.
+**Men · – No direction found**
+
+Neither side of the male survival curve has a supported direction against which to compare a recommendation.
+
+*Repeat · No direction found.* Neither side of the survival curve has a supported direction, so no recommendation can be classified as opposite or aligned.
 
 ---
 
-**[Conicity index](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/6639/men)**
+**[Conicity index](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#review/6639/men)**
 
 Lower conicity index was associated with longer survival, down to 1.3 in men and 1.1 in women. The apparent decrease in survival below 1.3 in men was uncertain.
 
-**Men · ✅ Yes**
+[EASL–EASD–EASO fatty liver disease · Table 7, assessment of obesity in adults with metabolic fatty liver disease](https://easlcampus.eu/sites/default/files/2024-08/EASL_CPGs_management_of_MASLD.pdf#page=15) — The guideline recommends assessing abdominal adiposity and allows further body composition assessment. This index was evaluated against CT for detecting excess visceral fat in adults. The evidence supports a proxy for distribution, with no claim of identical values or cutoffs.
 
-Lowering an elevated conicity index toward 1.3 is consistent with reducing abdominal adiposity and associated cardiometabolic risks, although benefits below this level are uncertain.
+**Men · – No direction found**
 
-*Repeat · Yes.* Reducing an elevated conicity index toward 1.3 is consistent with established evidence that reducing excess abdominal adiposity benefits cardiometabolic health and longevity.
+No listed direction of change applies to conicity index in community men.
 
-**Women · ✅ Yes**
+*Repeat · No direction found.* The extract supports conicity as a proxy for fat distribution but lists no applicable direction of change.
 
-Lowering an elevated conicity index toward 1.1 is consistent with reducing abdominal adiposity and associated cardiometabolic risks.
+**Women · – No direction found**
 
-*Repeat · Yes.* Reducing an elevated conicity index toward 1.1 is consistent with established evidence that reducing excess abdominal adiposity benefits cardiometabolic health and longevity.
+No listed direction of change applies to conicity index in community women.
+
+*Repeat · No direction found.* The extract supports conicity as a proxy for fat distribution but lists no applicable direction of change.
 
 ---
 
-**[CONUT score (lower albumin, lymphocytes or cholesterol add points)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/7483/men)**
+**[CONUT score (lower albumin, lymphocytes or cholesterol add points)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#review/7483/men)**
 
 Lower CONUT score was associated with longer survival, down to 1 point in men and 0 points in women. The apparent decrease in survival below 1 point in men was uncertain.
 
-**Men · ✅ Yes**
+[ESPEN nutrition and hydration in older adults · Recommendation 5, routine malnutrition screening](https://www.espen.org/files/ESPEN-Guidelines/ESPEN_practical_guideline_Clinical_nutrition_and_hydration_in_geriatrics.pdf) — ESPEN supports screening older patients for nutritional risk. A validation compared CONUT with a full nutritional assessment in hospital. CONUT combines laboratory deficits and can also reflect medication or inflammation. Agreement with other screens varies.
 
-Lower CONUT scores generally indicate better nutritional status, supporting the recommended downward direction despite uncertainty about additional benefit below 1 point.
+**Men · – No direction found**
 
-*Repeat · Yes.* Lower CONUT scores generally indicate better nutritional status and are associated with improved survival, while the uncertain decrease in survival below 1 point does not undermine the overall direction.
+Recommendation 5 supports malnutrition screening but lists no direction of change for CONUT scores.
 
-**Women · ✅ Yes**
+*Repeat · No direction found.* Routine malnutrition screening does not recommend a direction of change in CONUT score.
 
-Lower CONUT scores generally indicate better nutritional status, supporting the recommended downward direction toward 0 points.
+**Women · – No direction found**
 
-*Repeat · Yes.* Lower CONUT scores generally indicate better nutritional status, consistent with the observed improvement in survival down to 0 points.
+Recommendation 5 supports malnutrition screening but lists no direction of change for CONUT scores.
+
+*Repeat · No direction found.* Routine malnutrition screening does not recommend a direction of change in CONUT score.
 
 ---
 
-**[Corrected QT interval (Bazett)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/545/men)**
+**[Corrected QT interval (Bazett)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#review/545/men)**
 
 Shorter Bazett-corrected QT interval was associated with longer survival, down to 375 ms in men and 391 ms in women.
 
-**Men · ⚠️ Controversial**
+[ESC — Sports cardiology and exercise in patients with cardiovascular disease (2020) · Sports participation, long QT syndrome](https://academic.oup.com/eurheartj/article/42/1/17/5898937) — ESC uses resting QTc to identify athletes who may have long QT syndrome. The correction and conditions matter. A value in early exercise recovery belongs to a different protocol.
 
-Although prolonged QTc is associated with increased mortality and arrhythmic risk, deliberately shortening QTc across the normal range has no established survival benefit.
+**Men · – No direction found**
 
-*Repeat · Controversial.* Although prolonged QTc is associated with increased mortality, intentionally shortening QTc within the normal range toward 375 ms has no established survival benefit.
+The athlete screening extract gives no recommendation to lengthen or shorten QTc.
 
-**Women · ⚠️ Controversial**
+*Repeat · No direction found.* The athlete screening extract gives no direction for changing QTc.
 
-Although prolonged QTc is associated with increased mortality and arrhythmic risk, deliberately shortening QTc across the normal range has no established survival benefit.
+**Women · – No direction found**
 
-*Repeat · Controversial.* Although prolonged QTc is associated with increased mortality, intentionally shortening QTc within the normal range toward 391 ms has no established survival benefit.
+The athlete screening extract gives no recommendation to lengthen or shorten QTc.
+
+*Repeat · No direction found.* The athlete screening extract gives no direction for changing QTc.
 
 ---
 
-**[Diastolic blood pressure (resting mean)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/8/men)**
+**[Diastolic blood pressure (resting mean)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#review/8/men)**
 
 Lower resting diastolic blood pressure was associated with longer survival, down to 78 mmHg in men. The apparent decrease in survival below that value was uncertain. For resting diastolic blood pressure, survival was longest near 77 mmHg in women. Both lower and higher readings were associated with shorter survival.
 
-**Men · ✅ Yes**
+[Brazilian hypertension guideline · Office technique, p. 33 and chart 3.2](https://journals.cardiol.br/wp-content/uploads/articles_xml/1678-4170-abc-122-09-e20250624-50624/1678-4170-abc-122-09-e20250624-50624-en.pdf#page=33) — The Brazilian guideline calls for repeated seated readings of both pressures to diagnose hypertension in adults. It averages the last two of three. Survey averaging protocols differ.
 
-Lowering elevated diastolic blood pressure toward the high 70s is generally consistent with cardiovascular risk reduction, while the benefits of further lowering are less certain.
+[Brazilian hypertension guideline · Recommendations for therapeutic targets](https://journals.cardiol.br/wp-content/uploads/articles_xml/1678-4170-abc-122-09-e20250624-50624/1678-4170-abc-122-09-e20250624-50624-en.pdf) — For adults with hypertension, aim for blood pressure below 130/80 mmHg if tolerated. This addresses high readings.
 
-*Repeat · Yes.* Lowering elevated diastolic blood pressure toward the high 70s is generally consistent with cardiovascular risk reduction, while the benefit of further lowering is less certain.
+[Brad Stanfield’s Health Roadmap · Blood pressure below 120/80 at home](https://drstanfield.com/pages/roadmap) — Stanfield specifies home pressure. An office measurement cannot be compared directly to his home threshold.
 
-**Women · ✅ Yes**
+[AHA Life’s Essential 8 · Life’s Essential 8, scoring table](https://pmc.ncbi.nlm.nih.gov/articles/PMC10503546/) — AHA assigns the most favorable adult score for blood pressure under 120/80, non-HDL below 130 mg/dL, normal blood glucose and BMI below 25. Scoring points alone does not direct treatment.
 
-Maintaining diastolic blood pressure in a moderate range while avoiding both elevated and excessively low readings is generally consistent with cardiovascular health.
+**Men · – No direction found**
 
-*Repeat · Controversial.* Lowering elevated diastolic blood pressure is generally beneficial, but deliberately raising lower readings toward the apparent optimum is not supported by sufficient evidence of improved survival.
+The only listed direction requires diagnosed hypertension, which is not established for the community population.
+
+*Repeat · No direction found.* The only listed direction requires diagnosed hypertension, which is not established for the community population.
+
+**Women · – No direction found**
+
+The only listed direction requires diagnosed hypertension, which is not established for the community population.
+
+*Repeat · No direction found.* The only listed direction requires diagnosed hypertension, which is not established for the community population.
 
 ---
 
-**[Erythrocyte sedimentation rate](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/135/men)**
+**[Erythrocyte sedimentation rate](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#review/135/men)**
 
 Lower erythrocyte sedimentation rate was associated with longer survival, down to 1 mm/h in men and 16.4 mm/h in women. The apparent decrease in survival below 16.4 mm/h in women was uncertain.
 
-**Men · ✅ Yes**
+[Alzheimer’s Association cognitive evaluation · Routine laboratory evaluation, p. 9, table 5](https://rcastoragev2.blob.core.windows.net/7475fe1cd24842991c8863259d1647aa/ALZ-21-e14333.PMC12173843.pdf#page=9) — The Alzheimer’s Association recommends these tests to check for contributing medical conditions in adults presenting with cognitive symptoms. Its core workup specifies renal chemistry, electrolytes, calcium, magnesium, phosphate, TSH, B12, homocysteine, CRP and ESR.
 
-Lower ESR generally reflects less systemic inflammation, and a low ESR within the physiological range is generally favorable in men.
+**Men · – No direction found**
 
-*Repeat · Yes.* Lower ESR generally reflects less systemic inflammation, making the observed direction favorable, although ESR itself is not an established treatment target.
+No direction of change is listed for ESR; the recommendation concerns testing only.
 
-**Women · ✅ Yes**
+*Repeat · No direction found.* The extract recommends measuring ESR in adults with cognitive symptoms but specifies no direction of change.
 
-Lowering elevated ESR toward the normal range is generally favorable in women, although the uncertain survival decrease below 16.4 mm/h does not justify deliberately raising lower values.
+**Women · – No direction found**
 
-*Repeat · Yes.* Lowering elevated ESR toward the normal range is generally favorable, and the uncertain survival decrease below 16.4 mm/h does not establish a reason to avoid lower normal values.
+No direction of change is listed for ESR; the recommendation concerns testing only.
+
+*Repeat · No direction found.* The extract recommends measuring ESR in adults with cognitive symptoms but specifies no direction of change.
 
 ---
 
-**[Fasting glucose](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/85/women)**
+**[Fasting glucose](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#review/85/women)**
 
 Lower fasting glucose was associated with longer survival, down to 75.6 mg/dL in women.
 
-**Women · ⚠️ Controversial**
+[ADA Standards of Care in Diabetes (2026) · Section 2, criteria for diagnosis, table 2.1](https://pmc.ncbi.nlm.nih.gov/articles/PMC12690183/?report=reader) — ADA supports fasting plasma glucose, HbA1c and the two-hour plasma value after a 75 g oral glucose load in adults outside pregnancy. The timed load differs from a meal or an untimed draw.
 
-Lowering elevated fasting glucose is generally beneficial, but the benefits of further lowering normal fasting glucose toward 75.6 mg/dL remain uncertain, and treatment-induced hypoglycemia can be harmful.
+[Alzheimer’s Association cognitive evaluation · Brain health counseling, Life’s Simple 7](https://pmc.ncbi.nlm.nih.gov/articles/PMC12173843/) — The guideline describes promoting fasting glucose below 100 mg/dL in individualized prevention counseling for middle-aged and older adults.
 
-*Repeat · Controversial.* Lowering elevated fasting glucose is generally beneficial, but further lowering glucose within the normal range toward 75.6 mg/dL has no established survival benefit and may increase hypoglycemia risk if pursued pharmacologically.
+**Women · ✅ Supported in part**
+
+Promoting fasting glucose below 100 mg/dL in middle-aged and older adults aligns with the supported downward direction and does not recommend an increase on any supported interval.
+
+*Repeat · Supported in part.* Promoting fasting glucose below 100 mg/dL in middle-aged and older adults agrees with the supported downward curve and does not recommend increasing glucose at any supported value.
 
 ---
 
-**[Fasting insulin](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/951/women)**
+**[Fasting insulin](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#review/951/women)**
 
 Lower fasting insulin appeared to be associated with longer survival, down to 3.8 µIU/mL in women. The difference between the extremes was uncertain.
 
-**Women · ✅ Yes**
+[EASL–EASD–EASO fatty liver disease · Associated conditions, pp. 14–15 and table 7](https://easlcampus.eu/sites/default/files/2024-08/EASL_CPGs_management_of_MASLD.pdf#page=15) — The liver societies support fasting insulin and the HOMA-IR index in metabolic assessment. Interpret with a paired fasting glucose and a standardized assay, outside insulin treatment.
 
-Lower fasting insulin within the described range generally reflects better insulin sensitivity and metabolic health, supporting the suggested direction despite uncertainty about the survival benefit.
+**Women · – No direction found**
 
-*Repeat · Yes.* Lower fasting insulin within the described range generally reflects better insulin sensitivity and a more favorable cardiometabolic risk profile, although the survival benefit at the lowest levels remains uncertain.
+No supported comparison exists, and the supplied extract lists no direction of change for fasting insulin.
+
+*Repeat · No direction found.* No supported comparison or listed recommendation specifies a direction of change for fasting insulin.
 
 ---
 
-**[Fat-free mass index estimated from waist, height and weight](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/36/men)**
+**[Fat-free mass index estimated from waist, height and weight](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#review/36/men)**
 
 For estimated fat-free mass index, survival was longest near 21.1 kg/m² in men and 17.9 kg/m² in women. Both lower and higher readings were associated with shorter survival.
 
-**Men · ⚠️ Controversial**
+[EASL–EASD–EASO fatty liver disease · Table 7, further investigations for obesity in adults with metabolic fatty liver disease](https://easlcampus.eu/sites/default/files/2024-08/EASL_CPGs_management_of_MASLD.pdf#page=15) — The societies support body composition analysis. FFMI expresses fat-free mass per metre squared. We calculate the mass from the complement of a waist-and-height body fat estimate validated against DXA in adults. Do not transfer imaging thresholds to this estimate.
 
-Increasing low fat-free mass is generally beneficial, but reducing higher fat-free mass to improve survival is not supported by established evidence.
+**Men · – No direction found**
 
-*Repeat · Controversial.* Increasing low fat-free mass is generally beneficial, but reducing higher fat-free mass is not routinely recommended because greater muscle mass can support health and longevity.
+No direction of change is listed for estimated FFMI in community-dwelling men.
 
-**Women · ⚠️ Controversial**
+*Repeat · No direction found.* Context #36 supports body composition analysis but lists no direction of change for estimated FFMI.
 
-Increasing low fat-free mass is generally beneficial, but deliberately reducing higher fat-free mass has no established survival benefit.
+**Women · – No direction found**
 
-*Repeat · Controversial.* Increasing low fat-free mass is generally beneficial, but evidence is insufficient to recommend reducing higher fat-free mass to improve survival.
+No direction of change is listed for estimated FFMI in community-dwelling women.
+
+*Repeat · No direction found.* Context #36 supports body composition analysis but lists no direction of change for estimated FFMI.
 
 ---
 
-**[Fatty Liver Index (0–100)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/7077/men)**
+**[Fatty Liver Index (0–100)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#review/7077/men)**
 
 For Fatty Liver Index, survival was longest near 63.9 points in men. Both lower and higher readings were associated with shorter survival. For Fatty Liver Index, survival appeared longest near 12.8 points in women. The differences on both sides were uncertain.
 
-**Men · ❌ No**
+[German sports preparticipation evaluation for healthy adults · Recommendation 10, physical examination, table 2](https://link.springer.com/content/pdf/10.1007/s40279-025-02230-5.pdf#page=12) — The sports guideline includes looking for fatty liver during the abdominal examination of adults. FLI estimates the probability of fatty liver from waist, BMI, triglycerides and GGT. It was developed against ultrasound. It cannot stage fibrosis.
 
-Although lowering a high Fatty Liver Index is generally advisable, deliberately raising a low index toward 63.9 is not recommended because higher values indicate greater likelihood of fatty liver disease.
+[EASL–EASD–EASO fatty liver disease · Management of MASLD, diet and exercise](https://easlcampus.eu/sites/default/files/2024-08/EASL_CPGs_management_of_MASLD.pdf) — In adults with metabolic dysfunction-associated steatotic liver disease, use diet and exercise to reduce liver fat. An increased probability on a screening index does not diagnose disease.
 
-*Repeat · No.* Although lowering elevated Fatty Liver Index values is generally beneficial, increasing lower values toward 63.9 would imply greater likelihood of hepatic steatosis and is not recommended.
+**Men · – No direction found**
 
-**Women · ⚠️ Controversial**
+Recommendation 36 requires diagnosed MASLD, which an elevated Fatty Liver Index does not establish in this community population.
 
-Lowering an elevated Fatty Liver Index is generally advisable, but there is insufficient evidence that raising lower values toward 12.8 improves survival.
+*Repeat · No direction found.* The recommendation to reduce liver fat requires MASLD, which a screening FLI does not establish in community adults.
 
-*Repeat · Controversial.* Lowering elevated Fatty Liver Index values is generally advisable, but increasing already low values lacks established benefit, and the observed survival differences were uncertain.
+**Women · – No direction found**
+
+Neither side of the curve is supported, and recommendation 36 requires diagnosed MASLD.
+
+*Repeat · No direction found.* Neither arm of the survival curve is supported, and the MASLD-specific recommendation does not apply without an established diagnosis.
 
 ---
 
-**[Ferritin](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/126/men)**
+**[Ferritin](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#review/126/men)**
 
 Lower ferritin was associated with longer survival, down to 256 ng/mL in men and 5.1 ng/mL in women. The apparent decrease in survival below 256 ng/mL in men was uncertain.
 
-**Men · ✅ Yes**
+[Longevity Tools’ recommended blood tests · Recommended Lab Tests for Longevity, Blood Health and Anemias](https://www.longevity-tools.com/recommended-blood-tests-for-longevity) — The guide recommends ferritin, serum iron, iron-binding capacity, transferrin and its saturation, and folate as individual measurements for adults.
 
-Lowering elevated ferritin toward the normal range is generally consistent with reducing excess iron stores, provided the cause of elevation is assessed.
+[ESPEN nutrition and hydration in older adults · Micronutrients, commentary on recommendation 4](https://www.espen.org/files/ESPEN-Guidelines/ESPEN_practical_guideline_Clinical_nutrition_and_hydration_in_geriatrics.pdf) — ESPEN advises correcting micronutrient deficiencies in older people. It specifically discusses poor absorption of iron, vitamin B12 and calcium. The recommendation concerns deficiency, not maximizing blood levels.
 
-*Repeat · Controversial.* Lowering elevated ferritin may be beneficial in men with iron overload, but evidence that reducing ferritin generally improves survival is insufficient.
+[WHO ferritin · Ferritin guideline, table 1 and recommendation 2.1](https://www.who.int/publications/i/item/9789240000124) — Ferritin below 15 ng/mL indicates depleted iron stores in otherwise healthy adults. Replenishing iron raises ferritin. This identifies the range and the response to treatment.
 
-**Women · ❌ No**
+**Men · – No direction found**
 
-Lowering ferritin toward 5.1 ng/mL would promote iron deficiency, which carries established health risks despite the observed survival association.
+The supported range ends at 256.38 ng/mL, well above the iron-deficiency range of less than 15 ng/mL.
 
-*Repeat · No.* Lowering ferritin toward 5.1 ng/mL would promote iron deficiency, which carries established health risks despite the observed survival association.
+*Repeat · No direction found.* The supported male interval ends at 256.38 ng/mL, well above the iron-deficiency range below 15 ng/mL.
+
+**Women · ❌ Opposed**
+
+Correcting iron deficiency raises ferritin below 15 ng/mL, opposing the supported downward direction to 5.07 ng/mL.
+
+*Repeat · Opposed.* Correcting iron deficiency raises ferritin below 15 ng/mL, opposing the supported decrease toward 5.07 ng/mL.
 
 ---
 
-**[FEV₁ (best baseline value)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/81/men)**
+**[FEV₁ (best baseline value)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#review/81/men)**
 
 Higher baseline FEV₁ was associated with longer survival, up to 4.6 L in men and 3.3 L in women.
 
-**Men · ✅ Yes**
+[GOLD global strategy for COPD (2027) · Diagnostic spirometry, figure 2.6](https://goldcopd.org/wp-content/uploads/2026/11/GOLD-Report-2027-FINAL-v1.1-20Nov2026_WMV.pdf#page=41) — GOLD supports baseline spirometry in symptomatic adults to assess possible obstruction. Both volumes and their ratio are needed. Confirmation requires post-bronchodilator testing.
 
-Preserving or improving FEV₁ is generally desirable because better lung function is associated with greater respiratory reserve and lower mortality risk.
+[GINA — Global Strategy for Asthma Management and Prevention (2026) · Long-term goals of asthma management and assessment of lung function](https://ginasthma.org/wp-content/uploads/2026/05/GINA-2026-Strategy-Report-WMS.pdf) — In asthma, aim to improve or maintain personal best lung function. Assess FEV₁ and use peak flow when spirometry is unavailable. This concerns recovery from reduced function.
 
-*Repeat · Yes.* Preserving or improving FEV₁ within the described range is generally desirable because higher lung function is associated with better respiratory health and lower mortality.
+**Men · – No direction found**
 
-**Women · ✅ Yes**
+The recommendation to improve or maintain personal best lung function requires asthma, which is not established in the community population.
 
-Preserving or improving FEV₁ is generally desirable because better lung function is associated with greater respiratory reserve and lower mortality risk.
+*Repeat · No direction found.* The only listed direction concerns recovery of lung function in asthma, which is not established in the community population.
 
-*Repeat · Yes.* Preserving or improving FEV₁ within the described range is generally desirable because higher lung function is associated with better respiratory health and lower mortality.
+**Women · – No direction found**
+
+The recommendation to improve or maintain personal best lung function requires asthma, which is not established in the community population.
+
+*Repeat · No direction found.* The only listed direction concerns recovery of lung function in asthma, which is not established in the community population.
 
 ---
 
-**[FEV₁/FEV₆ ratio](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/6629/men)**
+**[FEV₁/FEV₆ ratio](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#review/6629/men)**
 
 Higher FEV₁/FEV₆ was associated with longer survival, up to 0.81 in men and women. The apparent decrease in survival above that value was uncertain.
 
-**Men · ✅ Yes**
+[GOLD global strategy for COPD (2027) · Active case finding, microspirometers, p. 48](https://goldcopd.org/wp-content/uploads/2026/11/GOLD-Report-2027-FINAL-v1.1-20Nov2026_WMV.pdf#page=48) — GOLD supports active case finding in symptomatic or at-risk adults and describes six-second devices. FEV₆ and the FEV₁/FEV₆ ratio were evaluated against FVC and FEV₁/FVC for screening. Confirming COPD still requires the specified diagnostic spirometry.
 
-Higher FEV₁/FEV₆ generally reflects less airflow obstruction and better pulmonary health, supporting an increase toward the observed favorable range.
+**Men · – No direction found**
 
-*Repeat · Yes.* Higher FEV₁/FEV₆ generally reflects less airflow obstruction and better pulmonary health, supporting the favorable direction observed up to 0.81.
+No listed recommendation directs an increase or decrease in FEV₁/FEV₆; source 85 describes screening only.
 
-**Women · ✅ Yes**
+*Repeat · No direction found.* No listed recommendation specifies a direction of change for FEV₁/FEV₆; the screening context supplies none.
 
-Higher FEV₁/FEV₆ generally reflects less airflow obstruction and better pulmonary health, supporting an increase toward the observed favorable range.
+**Women · – No direction found**
 
-*Repeat · Yes.* Higher FEV₁/FEV₆ generally reflects less airflow obstruction and better pulmonary health, supporting the favorable direction observed up to 0.81.
+No listed recommendation directs an increase or decrease in FEV₁/FEV₆; source 85 describes screening only.
+
+*Repeat · No direction found.* No listed recommendation specifies a direction of change for FEV₁/FEV₆; the screening context supplies none.
 
 ---
 
-**[FEV₁/FVC before a bronchodilator](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/83/men)**
+**[FEV₁/FVC before a bronchodilator](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#review/83/men)**
 
 Higher pre-bronchodilator FEV₁/FVC was associated with longer survival, up to 0.76 in men and 0.78 in women. The apparent decrease in survival above those values was uncertain.
 
-**Men · ✅ Yes**
+[GOLD global strategy for COPD (2027) · Diagnostic spirometry, figure 2.6](https://goldcopd.org/wp-content/uploads/2026/11/GOLD-Report-2027-FINAL-v1.1-20Nov2026_WMV.pdf#page=41) — GOLD supports baseline spirometry in symptomatic adults to assess possible obstruction. Both volumes and their ratio are needed. Confirmation requires post-bronchodilator testing.
 
-Increasing a low FEV₁/FVC ratio toward 0.76 is generally consistent with reducing airflow obstruction and improving respiratory health.
+**Men · – No direction found**
 
-*Repeat · Yes.* Improving a low FEV₁/FVC ratio toward the normal range is generally desirable because it indicates reduced airflow obstruction and better respiratory function.
+No direction of change is listed for pre-bronchodilator FEV₁/FVC; the spirometry guidance is diagnostic only.
 
-**Women · ✅ Yes**
+*Repeat · No direction found.* No direction of change is listed for pre-bronchodilator FEV₁/FVC; diagnostic spirometry and personal-best volume or flow goals do not qualify.
 
-Increasing a low FEV₁/FVC ratio toward 0.78 is generally consistent with reducing airflow obstruction and improving respiratory health.
+**Women · – No direction found**
 
-*Repeat · Yes.* Improving a low FEV₁/FVC ratio toward the normal range is generally desirable because it indicates reduced airflow obstruction and better respiratory function.
+No direction of change is listed for pre-bronchodilator FEV₁/FVC; the spirometry guidance is diagnostic only.
+
+*Repeat · No direction found.* No direction of change is listed for pre-bronchodilator FEV₁/FVC; diagnostic spirometry and personal-best volume or flow goals do not qualify.
 
 ---
 
-**[First-morning urine albumin concentration](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/1275/men)**
+**[First-morning urine albumin concentration](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#review/1275/men)**
 
 Higher first-morning urine albumin concentration was associated with shorter survival, up to 404 mg/L in men. The apparent increase in survival above that value was uncertain.
 
-**Men · ✅ Yes**
+[KDIGO chronic kidney disease · Practice points 1.3.1.1–1.3.1.2](https://kdigo.org/wp-content/uploads/2024/03/KDIGO-2024-CKD-Guideline.pdf#page=39) — ACR needs both concentrations on the same specimen for initial or repeat testing. KDIGO prefers first morning urine and accepts a random spot when necessary. It does not attach a diagnostic threshold to either concentration alone.
 
-Lowering elevated urinary albumin is generally recommended because albuminuria is associated with kidney disease progression, cardiovascular risk, and mortality, while the apparent survival benefit above 404 mg/L is uncertain.
+[KDIGO chronic kidney disease · Practice points 1.3.1.1 and 1.3.1.2](https://kdigo.org/wp-content/uploads/2024/03/KDIGO-2024-CKD-Guideline.pdf) — The recommended urine albumin-to-creatinine ratio corrects for dilution. Albumin concentration alone is a different quantity.
 
-*Repeat · Yes.* Lower urinary albumin concentrations are generally desirable because elevated albuminuria indicates kidney damage and increased cardiovascular and mortality risk, while the uncertain reversal above 404 mg/L does not justify targeting higher levels.
+**Men · – No direction found**
+
+No direction of change is listed for urine albumin concentration alone; the ACR testing protocol concerns a different quantity.
+
+*Repeat · No direction found.* No direction of change is listed for urine albumin concentration alone; the ACR testing guidance concerns a different quantity.
 
 ---
 
-**[Forced vital capacity (best baseline value)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/82/men)**
+**[Forced vital capacity (best baseline value)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#review/82/men)**
 
 Higher baseline forced vital capacity was associated with longer survival, up to 6.1 L in men and 4.2 L in women.
 
-**Men · ✅ Yes**
+[GOLD global strategy for COPD (2027) · Diagnostic spirometry, figure 2.6](https://goldcopd.org/wp-content/uploads/2026/11/GOLD-Report-2027-FINAL-v1.1-20Nov2026_WMV.pdf#page=41) — GOLD supports baseline spirometry in symptomatic adults to assess possible obstruction. Both volumes and their ratio are needed. Confirmation requires post-bronchodilator testing.
 
-Preserving or improving forced vital capacity within the described range generally reflects better pulmonary function and is associated with lower mortality in men.
+**Men · – No direction found**
 
-*Repeat · Yes.* Higher forced vital capacity generally reflects better pulmonary function and respiratory reserve, making preservation or improvement desirable within the described range.
+No listed recommendation specifies a direction of change for baseline forced vital capacity in community men.
 
-**Women · ✅ Yes**
+*Repeat · No direction found.* No direction of change is listed for baseline forced vital capacity in community men.
 
-Preserving or improving forced vital capacity within the described range generally reflects better pulmonary function and is associated with lower mortality in women.
+**Women · – No direction found**
 
-*Repeat · Yes.* Higher forced vital capacity generally reflects better pulmonary function and respiratory reserve, making preservation or improvement desirable within the described range.
+No listed recommendation specifies a direction of change for baseline forced vital capacity in community women.
+
+*Repeat · No direction found.* No direction of change is listed for baseline forced vital capacity in community women.
 
 ---
 
-**[Frontal QRS axis on resting ECG](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/692/men)**
+**[Frontal QRS axis on resting ECG](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#review/692/men)**
 
 Higher frontal QRS axis was associated with longer survival, up to 28° in men and 38° in women. The apparent decrease in survival above those values was uncertain.
 
-**Men · ❌ No**
+[IOC — Consensus statement on periodic health evaluation of elite athletes (2009) · Resting ECG interpretation, left and right axis deviation, p. 10](https://stillmed.olympics.com/media/Document%20Library/OlympicOrg/News/20090716-The-IOC-Consensus-Statement-on-Periodic-Health-Evaluation-of-Elite-Athletes/EN-Health-Evaluation-of-Elite-Athletes-2009-report-1448.pdf#page=10) — The IOC advises checking elite athletes for left or right axis deviation. The frontal QRS angle in degrees is the number used to make that assessment. We use the reported ventricular axis, keeping atrial and repolarization axes separate.
 
-A higher frontal QRS axis may reflect better underlying cardiac health, but deliberately increasing it is not established to improve survival in men.
+**Men · – No direction found**
 
-*Repeat · No.* Although a higher frontal QRS axis up to 28° was associated with longer survival, deliberately increasing it is not an established strategy for improving cardiovascular outcomes.
+The athlete screening extract gives no recommendation to increase or decrease frontal QRS axis.
 
-**Women · ❌ No**
+*Repeat · No direction found.* The athlete screening guidance gives no direction for changing the frontal QRS axis.
 
-A higher frontal QRS axis may reflect better underlying cardiac health, but deliberately increasing it is not established to improve survival in women.
+**Women · – No direction found**
 
-*Repeat · No.* Although a higher frontal QRS axis up to 38° was associated with longer survival, deliberately increasing it is not an established strategy for improving cardiovascular outcomes.
+The athlete screening extract gives no recommendation to increase or decrease frontal QRS axis.
+
+*Repeat · No direction found.* The athlete screening guidance gives no direction for changing the frontal QRS axis.
 
 ---
 
-**[Gamma-glutamyl transferase](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/125/men)**
+**[Gamma-glutamyl transferase](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#review/125/men)**
 
 Lower gamma-glutamyl transferase (GGT) was associated with longer survival, down to 9.9 U/L in men and 7.7 U/L in women.
 
-**Men · ✅ Yes**
+[Longevity Tools’ recommended blood tests · Recommended Lab Tests for Longevity, liver function](https://www.longevity-tools.com/recommended-blood-tests-for-longevity) — The practitioner lists ALT, AST, alkaline phosphatase, total and direct bilirubin, albumin and GGT for adults tracking liver health.
 
-Lower GGT generally reflects better liver and metabolic health and is associated with lower mortality risk in men.
+**Men · – No direction found**
 
-*Repeat · Yes.* Lower GGT generally reflects better liver and metabolic health and is associated with lower cardiovascular and all-cause mortality risk in men.
+No direction of change for GGT is listed; testing and investigation do not specify raising or lowering it.
 
-**Women · ✅ Yes**
+*Repeat · No direction found.* Source #78 lists GGT for monitoring but recommends no direction of change.
 
-Lower GGT generally reflects better liver and metabolic health and is associated with lower mortality risk in women.
+**Women · – No direction found**
 
-*Repeat · Yes.* Lower GGT generally reflects better liver and metabolic health and is associated with lower cardiovascular and all-cause mortality risk in women.
+No direction of change for GGT is listed; testing and investigation do not specify raising or lowering it.
+
+*Repeat · No direction found.* Source #78 lists GGT for monitoring but recommends no direction of change.
 
 ---
 
-**[Geriatric Nutritional Risk Index (GNRI)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/7482/men)**
+**[Geriatric Nutritional Risk Index (GNRI)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#review/7482/men)**
 
 Higher Geriatric Nutritional Risk Index was associated with longer survival, up to 110 points in men and 111 points in women. The apparent decrease in survival above those values was uncertain.
 
-**Men · ✅ Yes**
+[ESPEN nutrition and hydration in older adults · Recommendation 5, routine malnutrition screening](https://www.espen.org/files/ESPEN-Guidelines/ESPEN_practical_guideline_Clinical_nutrition_and_hydration_in_geriatrics.pdf) — ESPEN recommends screening older people for malnutrition with a validated tool. GNRI screens for nutritional risk using albumin and the deficit from reference weight. It has been studied in older patients entering institutional care. Fluid retention and inflammation can distort it.
 
-Increasing a low Geriatric Nutritional Risk Index through improved nutritional status is generally advisable, while further increases above 110 have uncertain benefit.
+**Men · – No direction found**
 
-*Repeat · Yes.* Improving a low Geriatric Nutritional Risk Index toward the suggested range is generally consistent with reducing malnutrition risk and supporting healthy survival.
+The screening recommendation does not prescribe increasing or decreasing GNRI.
 
-**Women · ✅ Yes**
+*Repeat · No direction found.* The extract recommends malnutrition screening but lists no direction of change for GNRI.
 
-Increasing a low Geriatric Nutritional Risk Index through improved nutritional status is generally advisable, while further increases above 111 have uncertain benefit.
+**Women · – No direction found**
 
-*Repeat · Yes.* Improving a low Geriatric Nutritional Risk Index toward the suggested range is generally consistent with reducing malnutrition risk and supporting healthy survival.
+The screening recommendation does not prescribe increasing or decreasing GNRI.
+
+*Repeat · No direction found.* The extract recommends malnutrition screening but lists no direction of change for GNRI.
 
 ---
 
-**[Grip strength divided by body weight](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/6641/men)**
+**[Grip strength divided by body weight](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#review/6641/men)**
 
 Higher grip strength relative to body weight was associated with longer survival, up to 0.63 kg/kg in men and 0.46 kg/kg in women. The apparent decrease in survival above those values was uncertain.
 
-**Men · ✅ Yes**
+[ACSM exercise testing and prescription · 12th edition, chapter 3, muscular strength testing](https://acsm.org/education-resources/books/guidelines-exercise-testing-prescription/) — For comparing adults, ACSM specifies expressing force or load relative to body mass. Apply that rule to the maximal dynamometer reading or one-repetition leg press with the same protocol across people.
 
-Improving relative grip strength across the indicated range is generally advisable because greater muscular strength is associated with better functional health and lower mortality risk.
+[ICFSR — Global Consensus on Optimal Exercise Recommendations for Enhancing Healthy Longevity in Older Adults (2025) · Exercise recommendations for older adults, falls](https://doi.org/10.1016/j.jnha.2024.100401) — Prescribe resistance training to improve strength and power in older adults at risk of falls. Maximal handgrip is a proxy for strength.
 
-*Repeat · Yes.* Improving grip strength relative to body weight within the suggested range is generally recommended because greater muscular strength is associated with better physical function and lower mortality risk.
+**Men · – No direction found**
 
-**Women · ✅ Yes**
+Recommendation #17 requires older adults at risk of falls, which is not established for the community illustration.
 
-Improving relative grip strength across the indicated range is generally advisable because greater muscular strength is associated with better functional health and lower mortality risk.
+*Repeat · No direction found.* Recommendation #17 targets older adults at risk of falls, a condition not established for the community population.
 
-*Repeat · Yes.* Improving grip strength relative to body weight within the suggested range is generally recommended because greater muscular strength is associated with better physical function and lower mortality risk.
+**Women · – No direction found**
+
+Recommendation #17 requires older adults at risk of falls, which is not established for the community illustration.
+
+*Repeat · No direction found.* Recommendation #17 targets older adults at risk of falls, a condition not established for the community population.
 
 ---
 
-**[HDL cholesterol](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/94/men)**
+**[HDL cholesterol](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#review/94/men)**
 
 For HDL cholesterol, survival was longest near 50.4 mg/dL in men and 65.9 mg/dL in women. Both lower and higher readings were associated with shorter survival.
 
-**Men · ⚠️ Controversial**
+[Japan Atherosclerosis Society prevention · Section on diagnostic criteria for dyslipidemias, pp. 17–18](https://www.jstage.jst.go.jp/article/jat/31/6/31_GL2022/_pdf#page=17) — The Japan Atherosclerosis Society advises measuring total and HDL cholesterol and triglycerides, assessing non-HDL cholesterol and using direct or calculated LDL. Friedewald requires a fasting sample within its triglyceride limit. Nonfasting triglycerides have their own interpretation.
 
-Although observational studies support a U-shaped association between HDL cholesterol and mortality, intentionally raising low HDL or lowering high HDL has not been shown to improve survival in men.
+[Japan Atherosclerosis Society prevention · Comprehensive risk management, step 4C, dyslipidemia](https://www.jstage.jst.go.jp/article/jat/31/6/31_GL2022/_html/-char/en) — The Japan Atherosclerosis Society lists HDL cholesterol of at least 40 mg/dL as a management goal across risk groups. It does not propose drug treatment for HDL alone.
 
-*Repeat · Controversial.* Although observational evidence supports a U-shaped association between HDL cholesterol and mortality in men, deliberately raising low HDL or lowering high HDL has not been shown to improve survival.
+**Men · ✅ Supported in part**
 
-**Women · ⚠️ Controversial**
+The HDL goal of at least 40 mg/dL supports raising HDL from 21.608 to 40 mg/dL and does not recommend further increases above the survival optimum.
 
-Although observational studies support a U-shaped association between HDL cholesterol and mortality, intentionally raising low HDL or lowering high HDL has not been shown to improve survival in women.
+*Repeat · Supported in part.* The HDL goal of at least 40 mg/dL supports raising HDL from 21.608 to 40 mg/dL and does not recommend further increases above the survival optimum.
 
-*Repeat · Controversial.* Although observational evidence suggests a higher optimal HDL range in women, deliberately raising low HDL or lowering high HDL has not been shown to improve survival.
+**Women · ✅ Supported in part**
+
+The HDL goal of at least 40 mg/dL supports raising HDL from 25.504 to 40 mg/dL within the supported ascending interval and does not recommend increases above the survival optimum.
+
+*Repeat · Supported in part.* The HDL goal of at least 40 mg/dL supports raising HDL from 25.504 to 40 mg/dL within the supported upward interval and does not recommend increases above the survival optimum.
 
 ---
 
-**[Hematocrit](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/101/men)**
+**[Hematocrit](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#review/101/men)**
 
 For hematocrit, survival was longest near 45.2% in men and 40.9% in women. Both lower and higher readings were associated with shorter survival.
 
-**Men · ✅ Yes**
+[Alzheimer’s Association cognitive evaluation · Tier 1 cognitive laboratory evaluation, p. 9 and table 5](https://rcastoragev2.blob.core.windows.net/7475fe1cd24842991c8863259d1647aa/ALZ-21-e14333.PMC12173843.pdf#page=9) — The Alzheimer’s Association calls for a complete blood count with differential when evaluating adults with cognitive symptoms. This value is part of the basic count and red-cell indices. Optional analyzer outputs require separate evidence.
 
-Avoiding both low and high hematocrit is generally advisable because anemia and erythrocytosis are each associated with adverse health outcomes.
+**Men · – No direction found**
 
-*Repeat · Yes.* Avoiding both low and high hematocrit is generally consistent with clinical guidance, as anemia and erythrocytosis are associated with adverse health outcomes.
+Source 41 recommends measuring hematocrit during cognitive evaluation but lists no direction of change.
 
-**Women · ✅ Yes**
+*Repeat · No direction found.* The extract recommends measuring hematocrit but lists no direction of change.
 
-Maintaining hematocrit within a healthy intermediate range is generally advisable because both anemia and erythrocytosis can adversely affect health.
+**Women · – No direction found**
 
-*Repeat · Yes.* Avoiding both low and high hematocrit is generally consistent with clinical guidance, as anemia and erythrocytosis are associated with adverse health outcomes.
+Source 41 recommends measuring hematocrit during cognitive evaluation but lists no direction of change.
+
+*Repeat · No direction found.* The extract recommends measuring hematocrit but lists no direction of change.
 
 ---
 
-**[Hemoglobin](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/100/men)**
+**[Hemoglobin](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#review/100/men)**
 
 For hemoglobin, survival was longest near 15.4 g/dL in men and 13.8 g/dL in women. Both lower and higher readings were associated with shorter survival.
 
-**Men · ✅ Yes**
+[Alzheimer’s Association cognitive evaluation · Tier 1 cognitive laboratory evaluation, p. 9 and table 5](https://rcastoragev2.blob.core.windows.net/7475fe1cd24842991c8863259d1647aa/ALZ-21-e14333.PMC12173843.pdf#page=9) — The Alzheimer’s Association calls for a complete blood count with differential when evaluating adults with cognitive symptoms. This value is part of the basic count and red-cell indices. Optional analyzer outputs require separate evidence.
 
-Avoiding both anemia and abnormally elevated hemoglobin is generally advisable in men, consistent with the observed survival pattern.
+**Men · – No direction found**
 
-*Repeat · Yes.* Avoiding both anemia and excessively elevated hemoglobin is generally advisable in men, although the precise survival optimum is not an established treatment target.
+Source 41 recommends measuring hemoglobin but lists no direction of change for community-dwelling men.
 
-**Women · ✅ Yes**
+*Repeat · No direction found.* The extract recommends measuring hemoglobin but lists no direction of change for men.
 
-Avoiding both anemia and abnormally elevated hemoglobin is generally advisable in women, consistent with the observed survival pattern.
+**Women · – No direction found**
 
-*Repeat · Yes.* Avoiding both anemia and excessively elevated hemoglobin is generally advisable in women, consistent with the observed association between intermediate levels and longer survival.
+Source 41 recommends measuring hemoglobin but lists no direction of change for community-dwelling women.
+
+*Repeat · No direction found.* The extract recommends measuring hemoglobin but lists no direction of change for women.
 
 ---
 
-**[Hemoglobin A1c](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/87/men)**
+**[Hemoglobin A1c](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#review/87/men)**
 
 Lower HbA1c was associated with longer survival, down to 4.4% in men and 4.5% in women.
 
-**Men · ⚠️ Controversial**
+[ADA Standards of Care in Diabetes (2026) · Section 2, criteria for diagnosis, table 2.1](https://pmc.ncbi.nlm.nih.gov/articles/PMC12690183/?report=reader) — ADA supports fasting plasma glucose, HbA1c and the two-hour plasma value after a 75 g oral glucose load in adults outside pregnancy. The timed load differs from a meal or an untimed draw.
 
-Lowering elevated HbA1c is beneficial, but further reductions within the normal range are not proven to improve survival and may carry risks if achieved through intensive treatment.
+[ADA Standards of Care in Diabetes (2026) · Glycemic goals, recommendation 6.3a](https://diabetesjournals.org/care/article/49/Supplement_1/S132/163927/) — The ADA recommends HbA1c below 7% for many nonpregnant adults with diabetes, taking hypoglycemia risk into account.
 
-*Repeat · Controversial.* Lowering elevated HbA1c is beneficial, but the survival benefit of further lowering already normal levels remains uncertain, and intensive glucose lowering can cause harm.
+**Men · – No direction found**
 
-**Women · ⚠️ Controversial**
+Recommendation #33 requires diabetes, which is not established for the community population.
 
-Lowering elevated HbA1c is beneficial, but further reductions within the normal range lack established survival benefits and may carry risks if achieved through intensive treatment.
+*Repeat · No direction found.* The HbA1c goal below 7% requires diabetes, which is not established for the community population.
 
-*Repeat · Controversial.* Lowering elevated HbA1c is beneficial, but evidence does not establish that progressively lowering HbA1c throughout the normal range improves survival, and intensive treatment can increase hypoglycemia risk.
+**Women · – No direction found**
+
+Recommendation #33 requires diabetes, which is not established for the community population.
+
+*Repeat · No direction found.* The HbA1c goal below 7% requires diabetes, which is not established for the community population.
 
 ---
 
-**[Hip circumference](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/21/men)**
+**[Hip circumference](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#review/21/men)**
 
 For hip circumference, survival was longest near 106 cm in men and 111 cm in women. Both lower and higher readings were associated with shorter survival.
 
-**Men · ⚠️ Controversial**
+[ACSM exercise testing and prescription · 12th edition, chapter 3, girths and box 3.3](https://acsm.org/education-resources/books/guidelines-exercise-testing-prescription/) — ACSM uses waist and maximal buttock circumference together to assess body-fat distribution and related risk in adults. The girth is specified for the ratio.
 
-Hip circumference reflects both muscle mass and fat distribution, and deliberately increasing or decreasing it toward an intermediate value is not an established strategy for improving survival.
+**Men · – No direction found**
 
-*Repeat · Controversial.* Both unusually small and large hip circumferences may reflect health risks, but intentionally changing hip circumference toward an intermediate value is not an established strategy for improving survival.
+No direction of change is listed for hip circumference itself; source 13 specifies it only for a ratio.
 
-**Women · ⚠️ Controversial**
+*Repeat · No direction found.* No direction of change is listed for hip circumference itself; its use in a waist-to-hip ratio does not establish one.
 
-Greater gluteofemoral fat and muscle mass may be protective, but evidence is insufficient to recommend deliberately changing hip circumference in either direction toward an intermediate value.
+**Women · – No direction found**
 
-*Repeat · Controversial.* Although an intermediate hip circumference may be associated with longer survival, greater gluteofemoral fat and muscle can be protective, making intentional reduction of larger measurements questionable.
+No direction of change is listed for hip circumference itself; source 13 specifies it only for a ratio.
+
+*Repeat · No direction found.* No direction of change is listed for hip circumference itself; its use in a waist-to-hip ratio does not establish one.
 
 ---
 
-**[Homeostatic Model Assessment of Insulin Resistance (HOMA-IR)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/6603/women)**
+**[Homeostatic Model Assessment of Insulin Resistance (HOMA-IR)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#review/6603/women)**
 
 Lower HOMA-IR appeared to be associated with longer survival, down to 0.81 in women. The difference between the extremes was uncertain.
 
-**Women · ✅ Yes**
+[EASL–EASD–EASO fatty liver disease · Associated conditions, pp. 14–15 and table 7](https://easlcampus.eu/sites/default/files/2024-08/EASL_CPGs_management_of_MASLD.pdf#page=15) — The liver societies support fasting insulin and the HOMA-IR index in metabolic assessment. Interpret with a paired fasting glucose and a standardized assay, outside insulin treatment.
 
-Lower HOMA-IR generally reflects improved insulin sensitivity, which is associated with better metabolic health and reduced cardiometabolic risk, although the survival benefit at the lowest levels remains uncertain.
+**Women · – No direction found**
 
-*Repeat · Yes.* Lower insulin resistance is generally associated with better metabolic and cardiovascular health, supporting the direction of change despite uncertainty about the survival benefit at the lowest levels.
+No supported survival comparison or listed direction of change for HOMA-IR is supplied.
+
+*Repeat · No direction found.* No supported survival comparison or listed direction of change for HOMA-IR is supplied.
 
 ---
 
-**[Homocysteine](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/960/men)**
+**[Homocysteine](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#review/960/men)**
 
 Lower homocysteine was associated with longer survival, down to 5.1 µmol/L in men and 4.4 µmol/L in women.
 
-**Men · ⚠️ Controversial**
+[Alzheimer’s Association cognitive evaluation · Routine laboratory evaluation, p. 9, table 5](https://rcastoragev2.blob.core.windows.net/7475fe1cd24842991c8863259d1647aa/ALZ-21-e14333.PMC12173843.pdf#page=9) — The Alzheimer’s Association recommends these tests to check for contributing medical conditions in adults presenting with cognitive symptoms. Its core workup specifies renal chemistry, electrolytes, calcium, magnesium, phosphate, TSH, B12, homocysteine, CRP and ESR.
 
-Although lower homocysteine is associated with longer survival, randomized trials have not consistently demonstrated mortality benefits from lowering it, particularly within the normal range.
+**Men · – No direction found**
 
-*Repeat · Controversial.* Higher homocysteine is associated with increased mortality, but randomized trials have not consistently shown that lowering it improves survival, particularly within the normal range.
+The extract recommends measuring homocysteine but specifies no direction of change.
 
-**Women · ⚠️ Controversial**
+*Repeat · No direction found.* Source 41 lists homocysteine testing but recommends no direction of change.
 
-Although lower homocysteine is associated with longer survival, evidence that actively lowering it toward the low-normal range improves survival in women remains insufficient.
+**Women · – No direction found**
 
-*Repeat · Controversial.* Higher homocysteine is associated with increased mortality, but evidence that further lowering normal concentrations improves survival in women remains insufficient.
+The extract recommends measuring homocysteine but specifies no direction of change.
+
+*Repeat · No direction found.* Source 41 lists homocysteine testing but recommends no direction of change.
 
 ---
 
-**[International normalized ratio (INR), anticoagulation status unknown](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/7234/women)**
+**[International normalized ratio (INR), anticoagulation status unknown](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#review/7234/women)**
 
 For INR (anticoagulation status unknown), survival was shortest near 3.5 in hospitalized women. Both lower and higher readings were associated with longer survival.
 
-**Women · ❌ No**
+[NICE CG32 — Nutrition support for adults (4 August 2017) · 1.5, table 2, liver tests](https://www.nice.org.uk/guidance/cg32/chapter/Recommendations) — NICE specifies INR at baseline and during monitoring of adults receiving nutrition support, especially parenteral feeding, to identify abnormalities in liver tests.
 
-Although lowering an elevated INR may reduce bleeding risk, increasing INR above 3.5 generally raises bleeding risk and is not recommended to improve survival.
+**Women · – No direction found**
 
-*Repeat · No.* Increasing INR above 3.5 generally increases bleeding risk, so the observed association with longer survival at higher readings does not support recommending that direction of change.
+No direction of INR change is listed, and anticoagulation treatment and indication are unknown.
+
+*Repeat · No direction found.* No direction of INR change is listed, and anticoagulation treatment or indication is not established.
 
 ---
 
-**[Lymphocyte percentage](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/1022/men)**
+**[Lymphocyte percentage](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#review/1022/men)**
 
 Higher lymphocyte percentage was associated with longer survival, up to 36.2% in men. The apparent decrease in survival above that value was uncertain. For lymphocyte percentage, survival was longest near 39% in women. Both lower and higher readings were associated with shorter survival.
 
-**Men · ⚠️ Controversial**
+[Alzheimer’s Association cognitive evaluation · Tier 1 cognitive laboratory evaluation, p. 9 and table 5](https://rcastoragev2.blob.core.windows.net/7475fe1cd24842991c8863259d1647aa/ALZ-21-e14333.PMC12173843.pdf#page=9) — The Alzheimer’s Association recommends a blood count with differential for adults with cognitive symptoms. The percentage of each of the five major leukocyte types is a conventional way to report that differential.
 
-Although lower lymphocyte percentages are associated with poorer outcomes, evidence that deliberately increasing them improves survival is lacking.
+**Men · – No direction found**
 
-*Repeat · Controversial.* Lower lymphocyte percentages are associated with poorer outcomes, but evidence that deliberately increasing the percentage improves survival is limited.
+The extract recommends measuring a blood count with differential but lists no direction of change for lymphocyte percentage.
 
-**Women · ⚠️ Controversial**
+*Repeat · No direction found.* No direction of change is listed for lymphocyte percentage.
 
-Both low and high lymphocyte percentages can indicate underlying illness, but deliberately adjusting them toward an intermediate range has not been shown to improve survival.
+**Women · – No direction found**
 
-*Repeat · Controversial.* Both low and high lymphocyte percentages can reflect underlying disease, but evidence that actively shifting them toward an intermediate range improves survival is limited.
+The extract recommends measuring a blood count with differential but lists no direction of change for lymphocyte percentage.
+
+*Repeat · No direction found.* No direction of change is listed for lymphocyte percentage.
 
 ---
 
-**[Mean corpuscular hemoglobin](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/104/men)**
+**[Mean corpuscular hemoglobin](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#review/104/men)**
 
 For mean cell hemoglobin, survival was longest near 30.3 pg in men. Both lower and higher readings were associated with shorter survival. Lower mean cell hemoglobin was associated with longer survival, down to 29.1 pg in women. The apparent decrease in survival below that value was uncertain.
 
-**Men · ✅ Yes**
+[Longevity Tools’ recommended blood tests · Blood Health and Anemias, required CBC items](https://www.longevity-tools.com/recommended-blood-tests-for-longevity) — The longevity testing guide specifically asks adults to obtain RDW, MCV and MCH, lymphocytes and absolute monocyte and neutrophil counts. These are named in the guidance.
 
-Avoiding both low and high mean cell hemoglobin is generally consistent with maintaining normal red blood cell physiology and addressing underlying abnormalities.
+**Men · – No direction found**
 
-*Repeat · Yes.* Maintaining mean cell hemoglobin within a healthy intermediate range is clinically reasonable, as both low and high values can indicate underlying disorders.
+Source #78 recommends measuring MCH but lists no direction of change.
 
-**Women · ⚠️ Controversial**
+*Repeat · No direction found.* Source 78 recommends measuring MCH but lists no direction of change.
 
-Lowering mean cell hemoglobin within the normal range has no established clinical benefit, and lower values can indicate iron deficiency.
+**Women · – No direction found**
 
-*Repeat · Controversial.* Although lowering elevated mean cell hemoglobin may be beneficial, deliberately lowering values within the normal range has no established survival benefit and could risk overlooking iron deficiency.
+Source #78 recommends measuring MCH but lists no direction of change.
+
+*Repeat · No direction found.* Source 78 recommends measuring MCH but lists no direction of change.
 
 ---
 
-**[Mean corpuscular hemoglobin concentration](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/105/men)**
+**[Mean corpuscular hemoglobin concentration](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#review/105/men)**
 
 Higher mean cell hemoglobin concentration was associated with longer survival, up to 34.8 g/dL in men and 34.9 g/dL in women. The apparent decrease in survival above those values was uncertain.
 
-**Men · ❌ No**
+[Alzheimer’s Association cognitive evaluation · Tier 1 cognitive laboratory evaluation, p. 9 and table 5](https://rcastoragev2.blob.core.windows.net/7475fe1cd24842991c8863259d1647aa/ALZ-21-e14333.PMC12173843.pdf#page=9) — The Alzheimer’s Association calls for a complete blood count with differential when evaluating adults with cognitive symptoms. This value is part of the basic count and red-cell indices. Optional analyzer outputs require separate evidence.
 
-Although low mean cell hemoglobin concentration can indicate iron deficiency or anemia, increasing it within the normal range is not established to improve survival.
+**Men · – No direction found**
 
-*Repeat · Controversial.* Correcting low mean cell hemoglobin concentration may be beneficial, but deliberately increasing it within the normal range has no established survival benefit.
+The extract recommends measuring the blood count but lists no direction of change for mean cell hemoglobin concentration.
 
-**Women · ❌ No**
+*Repeat · No direction found.* Context #41 recommends a complete blood count but lists no direction of change for mean cell hemoglobin concentration.
 
-Although correcting an underlying iron deficiency may be beneficial, increasing mean cell hemoglobin concentration within the normal range is not established to improve survival.
+**Women · – No direction found**
 
-*Repeat · Controversial.* Correcting low mean cell hemoglobin concentration may be beneficial, but evidence is insufficient to recommend increasing it within the normal range to improve survival.
+The extract recommends measuring the blood count but lists no direction of change for mean cell hemoglobin concentration.
+
+*Repeat · No direction found.* Context #41 recommends a complete blood count but lists no direction of change for mean cell hemoglobin concentration.
 
 ---
 
-**[Mean corpuscular volume](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/103/men)**
+**[Mean corpuscular volume](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#review/103/men)**
 
 For mean cell volume, survival was longest near 89.2 fL in men and 87.6 fL in women. Both lower and higher readings were associated with shorter survival.
 
-**Men · ✅ Yes**
+[Longevity Tools’ recommended blood tests · Blood Health and Anemias, required CBC items](https://www.longevity-tools.com/recommended-blood-tests-for-longevity) — The longevity testing guide specifically asks adults to obtain RDW, MCV and MCH, lymphocytes and absolute monocyte and neutrophil counts. These are named in the guidance.
 
-Moving abnormally low or high mean cell volume toward the normal midrange is generally advisable by identifying and treating underlying causes.
+**Men · – No direction found**
 
-*Repeat · Controversial.* Although both low and high mean cell volume can indicate underlying disease, evidence that actively shifting values toward the observed optimum improves survival is lacking.
+Source #78 recommends measuring MCV but lists no direction of change.
 
-**Women · ✅ Yes**
+*Repeat · No direction found.* Source #78 lists MCV for measurement but recommends no direction of change.
 
-Moving abnormally low or high mean cell volume toward the normal midrange is generally advisable by identifying and treating underlying causes.
+**Women · – No direction found**
 
-*Repeat · Controversial.* Although both low and high mean cell volume can indicate underlying disease, evidence that actively shifting values toward the observed optimum improves survival is lacking.
+Source #78 recommends measuring MCV but lists no direction of change.
+
+*Repeat · No direction found.* Source #78 lists MCV for measurement but recommends no direction of change.
 
 ---
 
-**[Metabolic score for insulin resistance (METS-IR)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/7082/men)**
+**[Metabolic score for insulin resistance (METS-IR)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#review/7082/men)**
 
 For metabolic score for insulin resistance (METS-IR), survival was longest near 46.3 in men. Both lower and higher readings were associated with shorter survival. Lower metabolic score for insulin resistance (METS-IR) was associated with longer survival, down to 44.9 in women. The apparent decrease in survival below that value was uncertain.
 
-**Men · ⚠️ Controversial**
+[EASL–EASD–EASO fatty liver disease · Comorbidity assessment, table 7](https://easlcampus.eu/sites/default/files/2024-08/EASL_CPGs_management_of_MASLD.pdf#page=15) — The societies support assessment of insulin resistance. METS-IR was tested against clamp-based insulin sensitivity in adults. It uses fasting glucose, triglycerides, HDL and BMI. The guideline does not prescribe a METS-IR threshold.
 
-Reducing elevated METS-IR is generally beneficial, but deliberately increasing lower values to reach an intermediate optimum lacks established clinical support.
+**Men · – No direction found**
 
-*Repeat · Controversial.* Reducing elevated METS-IR is generally beneficial, but deliberately increasing lower values lacks established benefit and could worsen metabolic health.
+No listed recommendation specifies a direction of change for METS-IR or insulin resistance.
 
-**Women · ✅ Yes**
+*Repeat · No direction found.* No listed recommendation specifies a direction of change for METS-IR or insulin resistance.
 
-Lowering elevated METS-IR is consistent with improving insulin sensitivity and cardiometabolic health, while the uncertain association below 44.9 does not justify recommending an increase.
+**Women · – No direction found**
 
-*Repeat · Yes.* Lowering elevated METS-IR is generally consistent with improving insulin sensitivity and cardiometabolic health, while the uncertain association at lower values does not establish a need to increase them.
+No listed recommendation specifies a direction of change for METS-IR or insulin resistance.
+
+*Repeat · No direction found.* No listed recommendation specifies a direction of change for METS-IR or insulin resistance.
 
 ---
 
-**[Mid-arm muscle circumference (skinfold-corrected)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/6628/men)**
+**[Mid-arm muscle circumference (skinfold-corrected)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#review/6628/men)**
 
 Larger skinfold-corrected mid-arm muscle circumference was associated with longer survival, up to 32.2 cm in men. The apparent decrease in survival above that value was uncertain. For skinfold-corrected mid-arm muscle circumference, survival was longest near 24.3 cm in women. Both lower and higher readings were associated with shorter survival.
 
-**Men · ✅ Yes**
+[European sarcopenia consensus (EWGSOP2) · Assess, muscle quantity and quality](https://helda.helsinki.fi/server/api/core/bitstreams/5e1c21ff-7814-4cae-af92-921a1ff507f5/content#page=7) — EWGSOP2 calls for measuring low muscle quantity in older people with low strength. Correcting arm circumference for triceps fat has been tested as a screen against DXA in older adults. The guideline cautions against relying on anthropometry for confirmation.
 
-Increasing low muscle circumference toward a healthy range is generally advisable to support muscle reserve, physical function, and longevity, while the uncertain decline above the observed threshold does not justify recommending muscle loss.
+**Men · – No direction found**
 
-*Repeat · Yes.* Increasing or maintaining arm muscle mass generally supports healthy aging and survival, although the benefit of reducing very high values is uncertain.
+Source #79 describes assessment and screening but lists no direction of change for skinfold-corrected mid-arm muscle circumference.
 
-**Women · ⚠️ Controversial**
+*Repeat · No direction found.* No direction of change is listed for skinfold-corrected mid-arm muscle circumference.
 
-Although improving low muscle mass is generally advisable, deliberately reducing higher muscle circumference toward an intermediate optimum is not an established strategy for improving survival.
+**Women · – No direction found**
 
-*Repeat · Controversial.* Avoiding low muscle mass is generally advisable, but reducing higher arm muscle circumference to achieve an intermediate value is not an established health recommendation.
+Source #79 describes assessment and screening but lists no direction of change for skinfold-corrected mid-arm muscle circumference.
+
+*Repeat · No direction found.* No direction of change is listed for skinfold-corrected mid-arm muscle circumference.
 
 ---
 
-**[Monocyte percentage](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/1040/men)**
+**[Monocyte percentage](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#review/1040/men)**
 
 Higher monocyte percentage was associated with longer survival, up to 8.6% in men. The apparent decrease in survival above that value was uncertain. For monocyte percentage, survival was longest near 7.5% in women. Both lower and higher readings were associated with shorter survival.
 
-**Men · ⚠️ Controversial**
+[Alzheimer’s Association cognitive evaluation · Tier 1 cognitive laboratory evaluation, p. 9 and table 5](https://rcastoragev2.blob.core.windows.net/7475fe1cd24842991c8863259d1647aa/ALZ-21-e14333.PMC12173843.pdf#page=9) — The Alzheimer’s Association recommends a blood count with differential for adults with cognitive symptoms. The percentage of each of the five major leukocyte types is a conventional way to report that differential.
 
-Although higher monocyte percentages were associated with longer survival up to 8.6%, deliberately increasing them is not supported by established clinical evidence and may reflect increased inflammation.
+**Men · – No direction found**
 
-*Repeat · Controversial.* Higher monocyte percentages may reflect healthy immune function at lower levels, but increasing them is not generally recommended because elevated levels can also indicate chronic inflammation and increased cardiovascular risk.
+Source 41 recommends measuring the differential but lists no direction of change for monocyte percentage.
 
-**Women · ⚠️ Controversial**
+*Repeat · No direction found.* The extract recommends measuring a blood count with differential for cognitive symptoms but lists no direction of change for monocyte percentage.
 
-Although an intermediate monocyte percentage was associated with longer survival, evidence is insufficient to recommend deliberately raising lower or reducing higher percentages to improve longevity.
+**Women · – No direction found**
 
-*Repeat · Controversial.* An intermediate monocyte percentage is biologically plausible as favorable, but evidence is insufficient to recommend actively increasing lower values or decreasing higher values within the normal range.
+Source 41 recommends measuring the differential but lists no direction of change for monocyte percentage.
+
+*Repeat · No direction found.* The extract recommends measuring a blood count with differential for cognitive symptoms but lists no direction of change for monocyte percentage.
 
 ---
 
-**[Non-HDL cholesterol](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/96/men)**
+**[Non-HDL cholesterol](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#review/96/men)**
 
 For non-HDL cholesterol, survival was longest near 188 mg/dL in men and 185 mg/dL in women. Both lower and higher readings were associated with shorter survival.
 
-**Men · ❌ No**
+[Japan Atherosclerosis Society prevention · Section on diagnostic criteria for dyslipidemias, pp. 17–18](https://www.jstage.jst.go.jp/article/jat/31/6/31_GL2022/_pdf#page=17) — The Japan Atherosclerosis Society advises measuring total and HDL cholesterol and triglycerides, assessing non-HDL cholesterol and using direct or calculated LDL. Friedewald requires a fasting sample within its triglyceride limit. Nonfasting triglycerides have their own interpretation.
 
-Lowering elevated non-HDL cholesterol is generally recommended to reduce cardiovascular risk, but raising lower levels toward 188 mg/dL is not supported by causal evidence.
+[AHA Life’s Essential 8 · Life’s Essential 8, scoring table](https://pmc.ncbi.nlm.nih.gov/articles/PMC10503546/) — AHA assigns the most favorable adult score for blood pressure under 120/80, non-HDL below 130 mg/dL, normal blood glucose and BMI below 25. Scoring points alone does not direct treatment.
 
-*Repeat · No.* Lowering elevated non-HDL cholesterol reduces cardiovascular risk, but raising lower levels toward 188 mg/dL is not supported by causal evidence or clinical guidelines.
+[Japan Atherosclerosis Society prevention · Comprehensive risk management, step 4C, dyslipidemia](https://www.jstage.jst.go.jp/article/jat/31/6/31_GL2022/_html/-char/en) — Japanese primary prevention goals for non-HDL cholesterol are below 190, 170 and 150 mg/dL at low, moderate and high cardiovascular risk respectively.
 
-**Women · ❌ No**
+**Men · ❌ Opposed**
 
-Lowering elevated non-HDL cholesterol is generally recommended to reduce cardiovascular risk, but raising lower levels toward 185 mg/dL is not supported by causal evidence.
+Moderate- and high-risk primary prevention goals below 170 and 150 mg/dL recommend lowering non-HDL cholesterol within the supported rising interval toward 187.54 mg/dL.
 
-*Repeat · No.* Lowering elevated non-HDL cholesterol reduces cardiovascular risk, but raising lower levels toward 185 mg/dL is not supported by causal evidence or clinical guidelines.
+*Repeat · Opposed.* The moderate- and high-risk primary prevention goals of below 170 and 150 mg/dL favor lowering non-HDL cholesterol over intervals where the supported curve favors increasing it toward 187.54 mg/dL.
+
+**Women · ❌ Opposed**
+
+Moderate- and high-risk primary prevention goals below 170 and 150 mg/dL recommend lowering non-HDL cholesterol within the supported rising interval toward 185.02 mg/dL.
+
+*Repeat · Opposed.* The moderate- and high-risk primary prevention goals of below 170 and 150 mg/dL favor lowering non-HDL cholesterol over intervals where the supported curve favors increasing it toward 185.02 mg/dL.
 
 ---
 
-**[Onodera nutritional index (albumin and lymphocytes)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/7152/men)**
+**[Onodera nutritional index (albumin and lymphocytes)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#review/7152/men)**
 
 Higher Onodera nutritional index was associated with longer survival, up to 61.6 points in men and 59.4 points in women. The apparent decrease in survival above those values was uncertain.
 
-**Men · ✅ Yes**
+[NICE CG32 — Nutrition support for adults (4 August 2017) · CG32, 1.2.1–1.2.6, assessing risk on admission](https://www.nice.org.uk/guidance/cg32/chapter/Recommendations) — NICE requires screening adults for malnutrition on admission. Onodera’s index was tested against a clinical nutritional risk screen in surgical patients. It also reflects inflammation and cannot supply weight history, dietary intake or a full nutrition assessment.
 
-Improving a low Onodera nutritional index is generally consistent with better nutritional and immune health, although the benefit of lowering values above 61.6 is unproven.
+**Men · – No direction found**
 
-*Repeat · Yes.* Improving a low Onodera nutritional index toward the favorable range is generally consistent with better nutritional and immune status, although the benefits of further increases are uncertain.
+The extract recommends malnutrition screening but lists no direction of change for the Onodera nutritional index.
 
-**Women · ✅ Yes**
+*Repeat · No direction found.* The extract recommends malnutrition screening but lists no direction of change for Onodera’s nutritional index.
 
-Improving a low Onodera nutritional index is generally consistent with better nutritional and immune health, although the benefit of lowering values above 59.4 is unproven.
+**Women · – No direction found**
 
-*Repeat · Yes.* Improving a low Onodera nutritional index toward the favorable range is generally consistent with better nutritional and immune status, although the benefits of further increases are uncertain.
+The extract recommends malnutrition screening but lists no direction of change for the Onodera nutritional index.
+
+*Repeat · No direction found.* The extract recommends malnutrition screening but lists no direction of change for Onodera’s nutritional index.
 
 ---
 
-**[Parathyroid hormone](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/1099/women)**
+**[Parathyroid hormone](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#review/1099/women)**
 
 Lower parathyroid hormone was associated with longer survival, down to 42.2 pg/mL in women. The apparent decrease in survival below that value was uncertain.
 
-**Women · ⚠️ Controversial**
+[Brazilian hypertension guideline · Secondary hypertension, causes and diagnostic tests, p. 44](https://journals.cardiol.br/wp-content/uploads/articles_xml/1678-4170-abc-122-09-e20250624-50624/1678-4170-abc-122-09-e20250624-50624-en.pdf#page=44) — The Brazilian guideline includes parathyroid hormone and calcium excretion over 24 hours when assessing adults for hyperparathyroidism as a cause of secondary hypertension.
 
-Although elevated parathyroid hormone is associated with adverse health outcomes, evidence is insufficient to recommend lowering it within the normal range to improve survival in women.
+**Women · – No direction found**
 
-*Repeat · Controversial.* Lowering elevated parathyroid hormone by addressing underlying causes is generally beneficial, but deliberately lowering levels within the normal range has no established survival benefit and may adversely affect bone metabolism.
+The supplied extract lists parathyroid hormone as a diagnostic test but gives no direction of change.
+
+*Repeat · No direction found.* The extract lists parathyroid hormone testing but provides no recommendation to increase or decrease its level.
 
 ---
 
-**[Peak expiratory flow (best baseline value)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/84/men)**
+**[Peak expiratory flow (best baseline value)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#review/84/men)**
 
 Higher peak expiratory flow was associated with longer survival, up to 697 L/min in men and 546 L/min in women. The apparent decrease in survival above 697 L/min in men was uncertain.
 
-**Men · ✅ Yes**
+[GOLD global strategy for COPD (2027) · Diagnosis, alternatives when spirometry is unavailable](https://goldcopd.org/wp-content/uploads/2026/11/GOLD-Report-2027-FINAL-v1.1-20Nov2026_WMV.pdf#page=46) — GOLD supports peak flow with a validated questionnaire when an adult may have COPD and routine spirometry is unavailable. The survey records the same peak flow on a spirometer. Peak flow alone cannot confirm COPD.
 
-Higher peak expiratory flow generally reflects better respiratory function, supporting improvement toward the reported range, without recommending reductions above 697 L/min given the uncertain association.
+[GINA — Global Strategy for Asthma Management and Prevention (2026) · Long-term goals of asthma management and assessment of lung function](https://ginasthma.org/wp-content/uploads/2026/05/GINA-2026-Strategy-Report-WMS.pdf) — In asthma, aim to improve or maintain personal best lung function. Assess FEV₁ and use peak flow when spirometry is unavailable. This concerns recovery from reduced function.
 
-*Repeat · Yes.* Higher peak expiratory flow generally reflects better pulmonary function, supporting improvement within the described range, while the uncertain decline above 697 L/min does not justify deliberately lowering it.
+**Men · – No direction found**
 
-**Women · ✅ Yes**
+#95 requires asthma and uses peak flow when spirometry is unavailable, neither of which is established for the community comparison.
 
-Higher peak expiratory flow generally reflects better respiratory function, supporting improvement toward the reported range of up to 546 L/min.
+*Repeat · No direction found.* Recommendation #95 concerns recovery of reduced lung function in asthma, which is not established for these community men.
 
-*Repeat · Yes.* Higher peak expiratory flow generally reflects better pulmonary function, supporting improvement within the described range up to 546 L/min.
+**Women · – No direction found**
+
+#95 requires asthma and uses peak flow when spirometry is unavailable, neither of which is established for the community comparison.
+
+*Repeat · No direction found.* Recommendation #95 concerns recovery of reduced lung function in asthma, which is not established for these community women.
 
 ---
 
-**[Platelet count](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/107/men)**
+**[Platelet count](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#review/107/men)**
 
 For platelet count, survival was longest near 269,000 cells/µL in men and 290,000 cells/µL in women. Both lower and higher readings were associated with shorter survival.
 
-**Men · ⚠️ Controversial**
+[Alzheimer’s Association cognitive evaluation · Tier 1 cognitive laboratory evaluation, p. 9 and table 5](https://rcastoragev2.blob.core.windows.net/7475fe1cd24842991c8863259d1647aa/ALZ-21-e14333.PMC12173843.pdf#page=9) — The Alzheimer’s Association calls for a complete blood count with differential when evaluating adults with cognitive symptoms. This value is part of the basic count and red-cell indices. Optional analyzer outputs require separate evidence.
 
-Although both low and high platelet counts are associated with adverse outcomes, evidence is insufficient that actively moving counts toward the middle of the normal range improves survival.
+**Men · – No direction found**
 
-*Repeat · Controversial.* Although both low and high platelet counts are associated with increased mortality, there is insufficient evidence that adjusting otherwise normal counts toward the midrange improves survival.
+Source #41 recommends measuring a complete blood count but lists no direction of change for platelet count.
 
-**Women · ⚠️ Controversial**
+*Repeat · No direction found.* The extract recommends measuring platelet count but lists no direction of change.
 
-Although both low and high platelet counts are associated with adverse outcomes, evidence is insufficient that actively moving counts toward the middle of the normal range improves survival.
+**Women · – No direction found**
 
-*Repeat · Controversial.* Although both low and high platelet counts are associated with increased mortality, there is insufficient evidence that adjusting otherwise normal counts toward the midrange improves survival.
+Source #41 recommends measuring a complete blood count but lists no direction of change for platelet count.
+
+*Repeat · No direction found.* The extract recommends measuring platelet count but lists no direction of change.
 
 ---
 
-**[PR interval on resting ECG](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/682/women)**
+**[PR interval on resting ECG](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#review/682/women)**
 
 Shorter PR interval was associated with longer survival, down to 166 ms in women. The apparent decrease in survival below that value was uncertain.
 
-**Women · ⚠️ Controversial**
+[IOC — Consensus statement on periodic health evaluation of elite athletes (2009) · Cardiovascular evaluation, ECG interpretation, first group](https://stillmed.olympics.com/media/Document%20Library/OlympicOrg/IOC/Who-We-Are/Commissions/Medical-and-Scientific-Commission/EN-IOC-Consensus-Statement-on-Periodic-Health-Evaluation-of-Elite-Athletes.pdf) — The IOC asks clinicians to distinguish athletic conduction patterns including first-degree AV block and incomplete right bundle branch block. Interpretation requires the PR interval and QRS duration, respectively. Morphology is also needed for the latter.
 
-Although shorter PR intervals within the normal range may be associated with better survival, evidence that deliberately shortening the PR interval improves outcomes is lacking.
+**Women · – No direction found**
 
-*Repeat · Controversial.* Although prolonged PR intervals are associated with adverse cardiovascular outcomes, the survival benefit of shortening PR intervals within the normal range remains unproven.
+Source #92 provides ECG screening guidance but no recommendation to shorten or lengthen the PR interval.
+
+*Repeat · No direction found.* Source 92 provides athlete ECG screening guidance but no recommendation to shorten or lengthen the PR interval.
 
 ---
 
-**[Prothrombin time](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/1064/men)**
+**[Prothrombin time](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#review/1064/men)**
 
 Shorter prothrombin time appeared to be associated with longer survival, down to 9.7 s in hospitalized men. The difference between the extremes was uncertain. For prothrombin time, survival was shortest near 39 s in hospitalized women. Both lower and higher readings were associated with longer survival.
 
-**Men · ⚠️ Controversial**
+[Abu Dhabi Department of Health — Healthy Longevity Medicine Clinic Standard (2024), Appendix 1 · Appendix 1, liver tests, printed p. 19](https://www.doh.gov.ae/-/media/Feature/Resources/Standards/11102024--Healthy-Longevity-Medicine-Clinic-Standardfor-Publication.ashx#page=20) — The adult longevity assessment specifically names prothrombin time for liver evaluation. This differs from activated partial thromboplastin time.
 
-Correcting prolonged prothrombin time may be beneficial, but shortening it below the normal range may increase thrombotic risk.
+**Men · – No direction found**
 
-*Repeat · Controversial.* Shortening prolonged prothrombin time may be beneficial, but further shortening into or below the normal range could increase thrombotic risk.
+No supported comparison or applicable direction of change is listed for prothrombin time.
 
-**Women · ❌ No**
+*Repeat · No direction found.* No supported survival comparison or applicable directional recommendation is supplied.
 
-Although reducing prolonged prothrombin time may be beneficial, further prolonging an already markedly elevated value can increase bleeding risk.
+**Women · – No direction found**
 
-*Repeat · No.* Although correcting prolonged prothrombin time may be beneficial, further prolongation beyond 39 seconds generally increases bleeding risk and is not recommended.
+The liver assessment names prothrombin time but gives no direction of change, and drug-specific goals cannot be assigned.
+
+*Repeat · No direction found.* Source 24 names prothrombin time for assessment but gives no direction of change, and drug-specific goals cannot be assigned.
 
 ---
 
-**[QRS duration on resting ECG](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/690/men)**
+**[QRS duration on resting ECG](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#review/690/men)**
 
 Shorter QRS duration was associated with longer survival, down to 75 ms in men.
 
-**Men · ❌ No**
+[IOC — Consensus statement on periodic health evaluation of elite athletes (2009) · Cardiovascular evaluation, ECG interpretation, first group](https://stillmed.olympics.com/media/Document%20Library/OlympicOrg/IOC/Who-We-Are/Commissions/Medical-and-Scientific-Commission/EN-IOC-Consensus-Statement-on-Periodic-Health-Evaluation-of-Elite-Athletes.pdf) — The IOC asks clinicians to distinguish athletic conduction patterns including first-degree AV block and incomplete right bundle branch block. Interpretation requires the PR interval and QRS duration, respectively. Morphology is also needed for the latter.
 
-Although shorter QRS duration is associated with better survival, deliberately shortening an already normal QRS duration is not an established way to improve health outcomes.
+**Men · – No direction found**
 
-*Repeat · Controversial.* Although shorter QRS duration generally reflects more efficient ventricular conduction, evidence that deliberately shortening an already normal QRS duration improves survival is lacking.
+The athlete screening extract gives no recommendation to increase or decrease QRS duration.
+
+*Repeat · No direction found.* The athlete screening extract gives no recommendation to shorten or lengthen QRS duration.
 
 ---
 
-**[Red blood cell count](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/102/men)**
+**[Red blood cell count](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#review/102/men)**
 
 For red cell count, survival was longest near 5.1 million cells/µL in men and 4.6 million cells/µL in women. Both lower and higher readings were associated with shorter survival.
 
-**Men · ✅ Yes**
+[Alzheimer’s Association cognitive evaluation · Tier 1 cognitive laboratory evaluation, p. 9 and table 5](https://rcastoragev2.blob.core.windows.net/7475fe1cd24842991c8863259d1647aa/ALZ-21-e14333.PMC12173843.pdf#page=9) — The Alzheimer’s Association calls for a complete blood count with differential when evaluating adults with cognitive symptoms. This value is part of the basic count and red-cell indices. Optional analyzer outputs require separate evidence.
 
-Correcting abnormally low or high red cell counts toward a healthy intermediate range is generally advisable, provided the underlying cause is addressed.
+**Men · – No direction found**
 
-*Repeat · Yes.* Avoiding both abnormally low and high red cell counts is generally recommended, consistent with the observed association between mid-range counts and longer survival.
+The extract recommends measuring red cell count but lists no direction of change.
 
-**Women · ✅ Yes**
+*Repeat · No direction found.* The extract lists no recommended direction of change for red cell count in men.
 
-Correcting abnormally low or high red cell counts toward a healthy intermediate range is generally advisable, provided the underlying cause is addressed.
+**Women · – No direction found**
 
-*Repeat · Yes.* Avoiding both abnormally low and high red cell counts is generally recommended, consistent with the observed association between mid-range counts and longer survival.
+The extract recommends measuring red cell count but lists no direction of change.
+
+*Repeat · No direction found.* The extract lists no recommended direction of change for red cell count in women.
 
 ---
 
-**[Red cell distribution width](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/106/men)**
+**[Red cell distribution width](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#review/106/men)**
 
 Lower red cell distribution width was associated with longer survival, down to 11.5% in men and 11.4% in women.
 
-**Men · ✅ Yes**
+[Longevity Tools’ recommended blood tests · Blood Health and Anemias, required CBC items](https://www.longevity-tools.com/recommended-blood-tests-for-longevity) — The longevity testing guide specifically asks adults to obtain RDW, MCV and MCH, lymphocytes and absolute monocyte and neutrophil counts. These are named in the guidance.
 
-Lower red cell distribution width within the described range generally reflects more uniform red blood cell size and is associated with better health and lower mortality, although directly lowering it has not been proven to extend survival.
+**Men · – No direction found**
 
-*Repeat · Yes.* Lower red cell distribution width within the described range generally reflects more uniform red blood cell size and is consistently associated with better health and survival.
+Source 78 recommends measuring RDW but lists no direction of change.
 
-**Women · ✅ Yes**
+*Repeat · No direction found.* The extract lists RDW for measurement but gives no recommendation to increase or decrease it.
 
-Lower red cell distribution width within the described range generally reflects healthier red blood cell production and is associated with lower mortality, although directly lowering it has not been proven to extend survival.
+**Women · – No direction found**
 
-*Repeat · Yes.* Lower red cell distribution width within the described range generally reflects more uniform red blood cell size and is consistently associated with better health and survival.
+Source 78 recommends measuring RDW but lists no direction of change.
+
+*Repeat · No direction found.* The extract lists RDW for measurement but gives no recommendation to increase or decrease it.
 
 ---
 
-**[Relative fat mass estimated from waist and height](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/6636/men)**
+**[Relative fat mass estimated from waist and height](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#review/6636/men)**
 
 For relative fat mass estimated from waist and height, survival was longest near 31.4% in men. Both lower and higher readings were associated with shorter survival. Lower relative fat mass estimated from waist and height was associated with longer survival, down to 42% in women. The apparent decrease in survival below that value was uncertain.
 
-**Men · ⚠️ Controversial**
+[EASL–EASD–EASO fatty liver disease · Table 7, additional assessments for obesity in adults with metabolic fatty liver disease](https://easlcampus.eu/sites/default/files/2024-08/EASL_CPGs_management_of_MASLD.pdf#page=15) — The liver societies support body composition analysis when available. Relative fat mass estimates the percentage of fat from waist, height and sex against adult DXA. Its complement times body mass gives estimated fat-free kilograms, including water and bone.
 
-Reducing excessive adiposity is generally recommended, but increasing relative fat mass at lower levels to improve survival is not consistently supported by clinical evidence.
+[NICE overweight and obesity · NG246, 1.9.15](https://www.nice.org.uk/guidance/ng246/chapter/Identifying-and-assessing-overweight-obesity-and-central-adiposity) — NICE advises adults to keep waist circumference below half their height (ratio below 0.5).
 
-*Repeat · Controversial.* Reducing excessive adiposity is generally recommended, but increasing relative fat mass below the observed optimum is not consistently supported by evidence.
+**Men · ❌ Opposed**
 
-**Women · ✅ Yes**
+NICE recommends reducing relative fat mass below 24%, opposing the supported increase from 24% toward 31.411%.
 
-Reducing excessive relative fat mass is generally recommended for improving cardiometabolic health and longevity, consistent with the observed direction of benefit down to 42%.
+*Repeat · Opposed.* NICE recommends reducing relative fat mass to below 24%, opposing the supported increase from 24% to 31.411%.
 
-*Repeat · Yes.* Reducing excessive relative fat mass toward a healthier range is generally recommended, and the findings do not establish a benefit from increasing fat mass below 42%.
+**Women · ✅ Supported in part**
+
+NICE recommends reducing relative fat mass below 36%, agreeing with the supported decrease from 52.733% to 41.996%, with no supported opposing interval.
+
+*Repeat · Supported in part.* NICE recommends reducing relative fat mass to below 36%, agreeing with the supported decrease from 52.733% to 41.996%.
 
 ---
 
-**[Resting brachial pulse pressure](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/7414/men)**
+**[Resting brachial pulse pressure](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#review/7414/men)**
 
 Lower pulse pressure was associated with longer survival, down to 47.1 mmHg in men and 51.4 mmHg in women. The apparent decrease in survival below those values was uncertain.
 
-**Men · ✅ Yes**
+[Brazilian hypertension guideline · Older adults, §9.1, p. 75 and isolated systolic hypertension, p. 49](https://journals.cardiol.br/wp-content/uploads/articles_xml/1678-4170-abc-122-09-e20250624-50624/1678-4170-abc-122-09-e20250624-50624-en.pdf#page=75) — The Brazilian guideline explicitly identifies systolic minus diastolic pressure as a useful marker of arterial stiffness in older adults and discusses treatment when that gap is wide. This is a use for the difference itself.
 
-Reducing elevated pulse pressure toward the suggested range is generally favorable because higher pulse pressure is associated with arterial stiffness and increased cardiovascular risk.
+[Brazilian hypertension guideline · Section 5.6, isolated systolic hypertension](https://journals.cardiol.br/wp-content/uploads/articles_xml/1678-4170-abc-122-09-e20250624-50624/1678-4170-abc-122-09-e20250624-50624-en.pdf) — A wide pulse pressure with high systolic pressure can prompt treatment, but the guideline gives no independent goal for the difference.
 
-*Repeat · Yes.* Reducing elevated pulse pressure toward the indicated range is generally consistent with lower arterial stiffness and cardiovascular risk, although further reductions below that range have uncertain benefits.
+**Men · – No direction found**
 
-**Women · ✅ Yes**
+No direction of change is listed for pulse pressure itself; treatment for high systolic pressure does not establish one.
 
-Reducing elevated pulse pressure toward the suggested range is generally favorable because higher pulse pressure is associated with arterial stiffness and increased cardiovascular risk.
+*Repeat · No direction found.* No listed direction recommends changing pulse pressure itself over the supported interval.
 
-*Repeat · Yes.* Reducing elevated pulse pressure toward the indicated range is generally consistent with improved cardiovascular health and lower mortality risk, although further reductions below that range have uncertain benefits.
+**Women · – No direction found**
+
+No direction of change is listed for pulse pressure itself; treatment for high systolic pressure does not establish one.
+
+*Repeat · No direction found.* No listed direction recommends changing pulse pressure itself over the supported interval.
 
 ---
 
-**[Resting heart rate (pulse)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/9/men)**
+**[Resting heart rate (pulse)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#review/9/men)**
 
 Lower resting heart rate was associated with longer survival, down to 48 bpm in men and 51 bpm in women.
 
-**Men · ✅ Yes**
+[Brazilian hypertension guideline · Figure 4.1, cardiovascular examination](https://journals.cardiol.br/wp-content/uploads/articles_xml/1678-4170-abc-122-09-e20250624-50624/1678-4170-abc-122-09-e20250624-50624-en.pdf#page=40) — The guideline calls for a heart rate assessment alongside office pressure in adults with hypertension.
 
-Lowering resting heart rate through improved cardiovascular fitness is generally associated with better cardiovascular health and longevity, provided it does not cause symptomatic bradycardia.
+[Bryan Johnson’s Don’t Die Protocol · Sleep, heart rate before bed](https://protocol.bryanjohnson.com/) — Advice about heart rate at bedtime does not specify a daytime resting pulse goal.
 
-*Repeat · Yes.* Lowering resting heart rate through improved cardiovascular fitness is generally beneficial in men, provided the lower rate is physiological and asymptomatic.
+**Men · – No direction found**
 
-**Women · ✅ Yes**
+No listed direction recommends changing daytime resting heart rate in community adults.
 
-Lowering resting heart rate through improved cardiovascular fitness is generally beneficial for cardiovascular health and longevity, provided it does not cause symptomatic bradycardia.
+*Repeat · No direction found.* Neither extract lists a direction of change for daytime resting heart rate in community adults.
 
-*Repeat · Yes.* Lowering resting heart rate through improved cardiovascular fitness is generally beneficial in women, provided the lower rate is physiological and asymptomatic.
+**Women · – No direction found**
+
+No listed direction recommends changing daytime resting heart rate in community adults.
+
+*Repeat · No direction found.* Neither extract lists a direction of change for daytime resting heart rate in community adults.
 
 ---
 
-**[Serum albumin](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/123/men)**
+**[Serum albumin](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#review/123/men)**
 
 For serum albumin, survival was longest near 4.5 g/dL in men. Both lower and higher readings were associated with shorter survival. Higher serum albumin was associated with longer survival, up to 4.8 g/dL in women. The apparent decrease in survival above that value was uncertain.
 
-**Men · ⚠️ Controversial**
+[Longevity Tools’ recommended blood tests · Recommended Lab Tests for Longevity, liver function](https://www.longevity-tools.com/recommended-blood-tests-for-longevity) — The practitioner lists ALT, AST, alkaline phosphatase, total and direct bilirubin, albumin and GGT for adults tracking liver health.
 
-Although low albumin is associated with poor health, evidence that deliberately lowering high-normal albumin improves survival is lacking.
+**Men · – No direction found**
 
-*Repeat · Controversial.* Although low serum albumin is associated with poorer outcomes, evidence is insufficient to recommend lowering higher albumin levels to improve survival.
+Source 78 lists serum albumin for monitoring but recommends neither increasing nor decreasing it.
 
-**Women · ⚠️ Controversial**
+*Repeat · No direction found.* Source 78 lists serum albumin for monitoring but recommends neither increasing nor decreasing it.
 
-Although higher albumin generally indicates better health, deliberately raising normal albumin levels has not been shown to improve survival.
+**Women · – No direction found**
 
-*Repeat · Controversial.* Although higher serum albumin within the normal range is associated with better survival, deliberately raising it has not been established to improve survival.
+Source 78 lists serum albumin for monitoring but provides no direction of change.
+
+*Repeat · No direction found.* Source 78 lists serum albumin for monitoring but recommends neither increasing nor decreasing it.
 
 ---
 
-**[Serum C-peptide](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/847/men)**
+**[Serum C-peptide](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#review/847/men)**
 
 Lower serum C-peptide was associated with longer survival, down to 0.94 nmol/L in men and 0.18 nmol/L in women. The apparent decrease in survival below 0.94 nmol/L in men was uncertain.
 
-**Men · ✅ Yes**
+[EASL–EASD–EASO fatty liver disease · Associated conditions, table 7, p. 15](https://easlcampus.eu/sites/default/files/2024-08/EASL_CPGs_management_of_MASLD.pdf#page=15) — The societies include fasting C-peptide in the assessment of diabetes or insulin resistance in adults with metabolic fatty liver disease. Use the fasting draw only. A second specimen after a glucose load is a different measurement.
 
-Lowering elevated C-peptide toward the suggested range is generally favorable when achieved through improved insulin sensitivity, although further lowering below 0.94 nmol/L has uncertain benefits.
+**Men · – No direction found**
 
-*Repeat · Yes.* Lowering elevated C-peptide toward the suggested range is generally consistent with improving insulin sensitivity and reducing compensatory hyperinsulinemia.
+No listed recommendation specifies a direction of change for serum C-peptide, and the fasting assessment requires a specific condition and protocol.
 
-**Women · ⚠️ Controversial**
+*Repeat · No direction found.* No direction of change is listed for serum C-peptide; the fasting assessment in #36 is not a recommendation to raise or lower it.
 
-Although lowering elevated C-peptide through improved insulin sensitivity is generally favorable, levels approaching 0.18 nmol/L may indicate inadequate insulin secretion rather than improved metabolic health.
+**Women · – No direction found**
 
-*Repeat · Controversial.* Although lowering elevated C-peptide may improve metabolic health, reducing it toward 0.18 nmol/L could reflect inadequate insulin secretion rather than improved insulin sensitivity.
+No listed recommendation specifies a direction of change for serum C-peptide, and the fasting assessment requires a specific condition and protocol.
+
+*Repeat · No direction found.* No direction of change is listed for serum C-peptide; the fasting assessment in #36 is not a recommendation to raise or lower it.
 
 ---
 
-**[Serum chloride](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/113/men)**
+**[Serum chloride](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#review/113/men)**
 
 Higher serum chloride was associated with longer survival, up to 105 mmol/L in men. The apparent decrease in survival above that value was uncertain. For serum chloride, survival was longest near 104 mmol/L in women. Both lower and higher readings were associated with shorter survival.
 
-**Men · ✅ Yes**
+[Alzheimer’s Association cognitive evaluation · Tier 1 laboratory studies, p. 9, table 5](https://rcastoragev2.blob.core.windows.net/7475fe1cd24842991c8863259d1647aa/ALZ-21-e14333.PMC12173843.pdf#page=9) — The Association requests a complete metabolic panel with electrolytes and liver tests in symptomatic adults. Chloride, total CO₂ as bicarbonate and total protein are standard constituents of that specific assessment.
 
-Correcting low serum chloride toward the normal physiological range is generally advisable, although the benefit of increasing already-normal levels is uncertain.
+**Men · – No direction found**
 
-*Repeat · Yes.* Correcting low serum chloride toward the normal range is generally appropriate, although the benefit of further increases at higher levels is uncertain.
+No applicable recommendation specifies a direction of change in serum chloride for community-dwelling men.
 
-**Women · ✅ Yes**
+*Repeat · No direction found.* No listed recommendation directs a change in serum chloride concentration in community men.
 
-Avoiding both low and high serum chloride and maintaining levels within the normal physiological range is consistent with general clinical recommendations.
+**Women · – No direction found**
 
-*Repeat · Yes.* Maintaining serum chloride within the normal range and correcting both low and high levels is consistent with established clinical practice.
+No applicable recommendation specifies a direction of change in serum chloride for community-dwelling women.
+
+*Repeat · No direction found.* No listed recommendation directs a change in serum chloride concentration in community women.
 
 ---
 
-**[Serum creatinine](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/109/men)**
+**[Serum creatinine](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#review/109/men)**
 
 Lower serum creatinine was associated with longer survival, down to 0.6 mg/dL in men and 0.44 mg/dL in women.
 
-**Men · ⚠️ Controversial**
+[Alzheimer’s Association cognitive evaluation · Routine laboratory evaluation, p. 9, table 5](https://rcastoragev2.blob.core.windows.net/7475fe1cd24842991c8863259d1647aa/ALZ-21-e14333.PMC12173843.pdf#page=9) — The Alzheimer’s Association recommends these tests to check for contributing medical conditions in adults presenting with cognitive symptoms. Its core workup specifies renal chemistry, electrolytes, calcium, magnesium, phosphate, TSH, B12, homocysteine, CRP and ESR.
 
-Lower creatinine can reflect better kidney function, but reductions toward the lower end of this range may reflect muscle loss rather than improved health.
+[Siim Land’s Ranking 100 Health Biomarkers · 34:03–34:12, discussing PhenoAge](https://podcasts.apple.com/in/podcast/471-ranking-100-health-biomarkers-most-to-least-important/id1294115422?i=1000727632959) — Land illustrates following up a high creatinine or alkaline phosphatase result. The example supplies no range or general instruction for normal readings.
 
-*Repeat · No.* Although lower creatinine can reflect better kidney function, deliberately lowering it across this range may reflect or promote loss of muscle mass rather than improved health.
+**Men · – No direction found**
 
-**Women · ⚠️ Controversial**
+Neither extract recommends increasing or decreasing serum creatinine over the supported range for community-dwelling men.
 
-Lower creatinine can indicate better kidney function, but very low levels may reflect reduced muscle mass or malnutrition, making deliberate lowering questionable.
+*Repeat · No direction found.* No listed recommendation directs a change in serum creatinine concentration over the supported male range.
 
-*Repeat · No.* Although lower creatinine can reflect better kidney function, very low concentrations may indicate reduced muscle mass or malnutrition, making further reduction an inappropriate general health goal.
+**Women · – No direction found**
+
+Neither extract recommends increasing or decreasing serum creatinine over the supported range for community-dwelling women.
+
+*Repeat · No direction found.* No listed recommendation directs a change in serum creatinine concentration over the supported female range.
 
 ---
 
-**[Serum folate](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/132/men)**
+**[Serum folate](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#review/132/men)**
 
 Higher serum folate was associated with longer survival, up to 64 nmol/L in men and 73.6 nmol/L in women. The apparent decrease in survival above those values was uncertain.
 
-**Men · ⚠️ Controversial**
+[Longevity Tools’ recommended blood tests · Recommended Lab Tests for Longevity, Blood Health and Anemias](https://www.longevity-tools.com/recommended-blood-tests-for-longevity) — The guide recommends ferritin, serum iron, iron-binding capacity, transferrin and its saturation, and folate as individual measurements for adults.
 
-Correcting folate deficiency is beneficial, but evidence that raising serum folate further within the adequate range improves survival is inconclusive.
+[ESPEN nutrition and hydration in older adults · Micronutrients, commentary on recommendation 4](https://www.espen.org/files/ESPEN-Guidelines/ESPEN_practical_guideline_Clinical_nutrition_and_hydration_in_geriatrics.pdf) — ESPEN advises correcting micronutrient deficiencies in older people. It specifically discusses poor absorption of iron, vitamin B12 and calcium. The recommendation concerns deficiency, not maximizing blood levels.
 
-*Repeat · Controversial.* Correcting folate deficiency is beneficial, but increasing serum folate beyond nutritional adequacy has not consistently been shown to improve survival in men.
+[NICE CG32 — Nutrition support for adults (4 August 2017) · CG32, table 2, folate and B12](https://www.nice.org.uk/guidance/cg32/chapter/Recommendations) — NICE uses serum folate or B12 with a blood count to assess deficiency during nutrition support.
 
-**Women · ⚠️ Controversial**
+**Men · – No direction found**
 
-Correcting folate deficiency is beneficial, but evidence that increasing already adequate serum folate improves longevity is insufficient to support a general recommendation.
+The only listed direction concerns correcting micronutrient deficiencies, and no folate deficiency is established for these community men.
 
-*Repeat · Controversial.* Adequate folate is important for women's health, but increasing serum folate beyond nutritional adequacy has not consistently been shown to improve survival.
+*Repeat · No direction found.* Recommendation #8 concerns correcting established micronutrient deficiencies in older people, and the extracts do not establish an applicable folate deficiency or numerical threshold.
+
+**Women · – No direction found**
+
+The only listed direction concerns correcting micronutrient deficiencies, and no folate deficiency is established for these community women.
+
+*Repeat · No direction found.* Recommendation #8 concerns correcting established micronutrient deficiencies in older people, and the extracts do not establish an applicable folate deficiency or numerical threshold.
 
 ---
 
-**[Serum glucose without a fasting requirement](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/958/men)**
+**[Serum glucose without a fasting requirement](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#review/958/men)**
 
 Lower serum glucose without a fasting requirement was associated with longer survival, down to 68 mg/dL in men and 75 mg/dL in women.
 
-**Men · ⚠️ Controversial**
+[NICE CG32 — Nutrition support for adults (4 August 2017) · CG32, 1.5, table 2, glucose](https://www.nice.org.uk/guidance/cg32/chapter/Recommendations) — NICE asks for baseline and repeated glucose checks in adults receiving nutrition support, especially parenteral feeding. Monitoring can use a properly handled first plasma or chemistry serum draw without assuming fasting. Neither is a fasting diagnostic test.
 
-Lowering elevated glucose is beneficial, but further lowering normal nonfasting glucose toward 68 mg/dL has no established survival benefit and may increase hypoglycemia risk.
+[ADA Standards of Care in Diabetes (2026) · Glycemic goals, section 6, hypoglycemia treatment](https://diabetesjournals.org/care/article/49/Supplement_1/S132/163927/) — Treat low glucose during hypoglycemia in people with diabetes. A glucose challenge or an untimed survey draw does not document that clinical situation.
 
-*Repeat · Controversial.* Lowering elevated glucose is beneficial, but further lowering normal nonfasting glucose toward 68 mg/dL lacks established benefit and may increase hypoglycemia risk.
+[Siim Land’s Ranking 100 Health Biomarkers · 1:18:38–1:18:44, triglycerides](https://podcasts.apple.com/in/podcast/471-ranking-100-health-biomarkers-most-to-least-important/id1294115422?i=1000727632959) — Land favors normal glucose and triglycerides. No limits for random versus fasting blood sugar are specified.
 
-**Women · ⚠️ Controversial**
+**Men · – No direction found**
 
-Lowering elevated glucose is beneficial, but deliberately reducing normal nonfasting glucose toward 75 mg/dL has no established survival benefit and may increase hypoglycemia risk.
+No listed direction applies to untimed serum glucose in community men without an assumed clinical condition.
 
-*Repeat · Controversial.* Lowering elevated glucose is beneficial, but deliberately lowering normal nonfasting glucose toward 75 mg/dL has no established survival benefit.
+*Repeat · No direction found.* No applicable direction of change is listed for untimed serum glucose in community adults.
+
+**Women · – No direction found**
+
+No listed direction applies to untimed serum glucose in community women without an assumed clinical condition.
+
+*Repeat · No direction found.* No applicable direction of change is listed for untimed serum glucose in community adults.
 
 ---
 
-**[Serum iron](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/127/men)**
+**[Serum iron](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#review/127/men)**
 
 For serum iron, survival was longest near 124 µg/dL in men and 120 µg/dL in women. Both lower and higher readings were associated with shorter survival.
 
-**Men · ✅ Yes**
+[Longevity Tools’ recommended blood tests · Recommended Lab Tests for Longevity, Blood Health and Anemias](https://www.longevity-tools.com/recommended-blood-tests-for-longevity) — The guide recommends ferritin, serum iron, iron-binding capacity, transferrin and its saturation, and folate as individual measurements for adults.
 
-Correcting iron deficiency and avoiding iron excess are generally beneficial, consistent with the observed U-shaped relationship between serum iron and mortality.
+**Men · – No direction found**
 
-*Repeat · Yes.* Avoiding both iron deficiency and iron excess is generally advisable, consistent with the observed intermediate optimum, although serum iron alone is insufficient to guide treatment.
+Source #78 recommends measuring serum iron but lists no direction of change.
 
-**Women · ✅ Yes**
+*Repeat · No direction found.* The extract recommends measuring serum iron but lists no direction of change.
 
-Correcting iron deficiency and avoiding iron excess are generally beneficial, consistent with the observed U-shaped relationship between serum iron and mortality.
+**Women · – No direction found**
 
-*Repeat · Yes.* Avoiding both iron deficiency and iron excess is generally advisable, consistent with the observed intermediate optimum, although serum iron alone is insufficient to guide treatment.
+Source #78 recommends measuring serum iron but lists no direction of change.
+
+*Repeat · No direction found.* The extract recommends measuring serum iron but lists no direction of change.
 
 ---
 
-**[Serum lactate dehydrogenase](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/965/men)**
+**[Serum lactate dehydrogenase](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#review/965/men)**
 
 Lower lactate dehydrogenase was associated with longer survival, down to 78.5 U/L in men and 86.9 U/L in women.
 
-**Men · ❌ No**
+[Longevity Tools’ recommended blood tests · Recommended Lab Tests for Longevity, kidney function and glucose metabolism](https://www.longevity-tools.com/recommended-blood-tests-for-longevity) — The guide lists uric acid for kidney assessment and LDH under glucose metabolism. The endorsement is specific to the analyte. It does not establish diagnostic accuracy.
 
-Although elevated lactate dehydrogenase can indicate tissue damage or disease, there is no established benefit to deliberately lowering it into the below-normal range.
+**Men · – No direction found**
 
-*Repeat · No.* Although elevated lactate dehydrogenase can indicate tissue damage or disease, there is no established benefit to deliberately lowering it through the normal range into potentially subnormal levels.
+The extract lists LDH for measurement but provides no recommendation to increase or decrease it.
 
-**Women · ❌ No**
+*Repeat · No direction found.* The extract lists LDH for measurement but recommends no direction of change.
 
-Although elevated lactate dehydrogenase can indicate tissue damage or disease, there is no established benefit to deliberately lowering it into the below-normal range.
+**Women · – No direction found**
 
-*Repeat · No.* Although elevated lactate dehydrogenase can indicate tissue damage or disease, there is no established benefit to deliberately lowering it through the normal range into potentially subnormal levels.
+The extract lists LDH for measurement but provides no recommendation to increase or decrease it.
+
+*Repeat · No direction found.* The extract lists LDH for measurement but recommends no direction of change.
 
 ---
 
-**[Serum magnesium](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/133/men)**
+**[Serum magnesium](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#review/133/men)**
 
 Higher magnesium was associated with longer survival, up to 2.4 mg/dL in men and 2.2 mg/dL in women. The apparent decrease in survival above 2.2 mg/dL in women was uncertain.
 
-**Men · ✅ Yes**
+[Alzheimer’s Association cognitive evaluation · Routine laboratory evaluation, p. 9, table 5](https://rcastoragev2.blob.core.windows.net/7475fe1cd24842991c8863259d1647aa/ALZ-21-e14333.PMC12173843.pdf#page=9) — The Alzheimer’s Association recommends these tests to check for contributing medical conditions in adults presenting with cognitive symptoms. Its core workup specifies renal chemistry, electrolytes, calcium, magnesium, phosphate, TSH, B12, homocysteine, CRP and ESR.
 
-Optimizing magnesium toward the upper end of the normal range is generally reasonable, although a causal survival benefit remains unproven.
+**Men · – No direction found**
 
-*Repeat · Yes.* Increasing low or suboptimal magnesium toward the upper normal range is generally consistent with evidence linking adequate magnesium status to better cardiovascular health and lower mortality.
+No applicable recommendation specifies a direction of change in serum magnesium for community-dwelling men.
 
-**Women · ✅ Yes**
+*Repeat · No direction found.* No applicable recommendation specifies a direction of change in serum magnesium for community-dwelling men.
 
-Optimizing magnesium toward the upper-normal range is generally reasonable, while the uncertain decline in survival at higher levels does not justify recommending a reduction.
+**Women · – No direction found**
 
-*Repeat · Yes.* Increasing low or suboptimal magnesium toward the normal range is generally supported, although the uncertain survival decline above 2.2 mg/dL does not justify actively lowering levels beyond that point.
+No applicable recommendation specifies a direction of change in serum magnesium for community-dwelling women.
+
+*Repeat · No direction found.* No applicable recommendation specifies a direction of change in serum magnesium for community-dwelling women.
 
 ---
 
-**[Serum phosphorus](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/850/men)**
+**[Serum phosphorus](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#review/850/men)**
 
 Lower serum phosphorus was associated with longer survival, down to 3.1 mg/dL in men and 3.6 mg/dL in women. The apparent decrease in survival below those values was uncertain.
 
-**Men · ⚠️ Controversial**
+[Alzheimer’s Association cognitive evaluation · Routine laboratory evaluation, p. 9, table 5](https://rcastoragev2.blob.core.windows.net/7475fe1cd24842991c8863259d1647aa/ALZ-21-e14333.PMC12173843.pdf#page=9) — The Alzheimer’s Association recommends these tests to check for contributing medical conditions in adults presenting with cognitive symptoms. Its core workup specifies renal chemistry, electrolytes, calcium, magnesium, phosphate, TSH, B12, homocysteine, CRP and ESR.
 
-Higher serum phosphorus is associated with increased mortality, but lowering phosphorus within the normal range has not been shown to improve survival in men.
+**Men · – No direction found**
 
-*Repeat · Controversial.* Higher serum phosphorus is associated with cardiovascular risk and mortality, but evidence that lowering normal-range phosphorus improves survival in men is insufficient.
+No listed recommendation directs a change in serum phosphorus for community-dwelling men over the supported range.
 
-**Women · ⚠️ Controversial**
+*Repeat · No direction found.* No listed recommendation directs a change in serum phosphorus for community-dwelling men over the supported range.
 
-Higher serum phosphorus is associated with increased mortality, but lowering phosphorus within the normal range has not been shown to improve survival in women.
+**Women · – No direction found**
 
-*Repeat · Controversial.* Higher serum phosphorus is associated with adverse health outcomes, but evidence that lowering normal-range phosphorus improves survival in women is insufficient.
+No listed recommendation directs a change in serum phosphorus for community-dwelling women over the supported range.
+
+*Repeat · No direction found.* No listed recommendation directs a change in serum phosphorus for community-dwelling women over the supported range.
 
 ---
 
-**[Serum potassium](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/112/men)**
+**[Serum potassium](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#review/112/men)**
 
 For serum potassium, survival was longest near 4.1 mmol/L in men. Both lower and higher readings were associated with shorter survival. Lower serum potassium was associated with longer survival, down to 3.9 mmol/L in women. The apparent decrease in survival below that value was uncertain.
 
-**Men · ✅ Yes**
+[Alzheimer’s Association cognitive evaluation · Routine laboratory evaluation, p. 9, table 5](https://rcastoragev2.blob.core.windows.net/7475fe1cd24842991c8863259d1647aa/ALZ-21-e14333.PMC12173843.pdf#page=9) — The Alzheimer’s Association recommends these tests to check for contributing medical conditions in adults presenting with cognitive symptoms. Its core workup specifies renal chemistry, electrolytes, calcium, magnesium, phosphate, TSH, B12, homocysteine, CRP and ESR.
 
-Maintaining serum potassium in the mid-normal range is generally advisable because both low and high potassium levels are associated with cardiac arrhythmias and increased mortality.
+[KDIGO chronic kidney disease · Figure 32](https://kdigo.org/wp-content/uploads/2024/03/KDIGO-2024-CKD-Guideline.pdf) — KDIGO recommends action to bring high potassium down in chronic kidney disease when it exceeds 5.5 mmol/L.
 
-*Repeat · Yes.* Avoiding both low and high serum potassium is consistent with established evidence that both extremes increase cardiovascular and mortality risks.
+**Men · – No direction found**
 
-**Women · ⚠️ Controversial**
+The recommendation requires chronic kidney disease and potassium above 5.5 mmol/L, neither of which is established in the supported comparisons.
 
-Although avoiding elevated potassium is advisable, deliberately lowering normal serum potassium toward the lower end of the reference range has no established survival benefit and may increase arrhythmia risk.
+*Repeat · No direction found.* The KDIGO recommendation requires chronic kidney disease and potassium above 5.5 mmol/L, neither of which is established in the supported comparisons.
 
-*Repeat · Controversial.* Although avoiding elevated potassium is advisable, the benefits of lowering potassium within the normal range toward 3.9 mmol/L remain uncertain.
+**Women · – No direction found**
+
+The recommendation requires chronic kidney disease and potassium above 5.5 mmol/L, neither of which is established in the supported comparisons.
+
+*Repeat · No direction found.* The KDIGO recommendation requires chronic kidney disease and potassium above 5.5 mmol/L, neither of which is established in the supported comparisons.
 
 ---
 
-**[Serum sodium](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/111/men)**
+**[Serum sodium](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#review/111/men)**
 
 Higher serum sodium was associated with longer survival, up to 141 mmol/L in men and 143 mmol/L in women. The apparent decrease in survival above those values was uncertain.
 
-**Men · ❌ No**
+[Alzheimer’s Association cognitive evaluation · Routine laboratory evaluation, p. 9, table 5](https://rcastoragev2.blob.core.windows.net/7475fe1cd24842991c8863259d1647aa/ALZ-21-e14333.PMC12173843.pdf#page=9) — The Alzheimer’s Association recommends these tests to check for contributing medical conditions in adults presenting with cognitive symptoms. Its core workup specifies renal chemistry, electrolytes, calcium, magnesium, phosphate, TSH, B12, homocysteine, CRP and ESR.
 
-Although correcting hyponatremia may be beneficial, deliberately increasing serum sodium within the normal range has no established survival benefit and may pose health risks.
+**Men · – No direction found**
 
-*Repeat · No.* Although correcting hyponatremia can be beneficial, intentionally raising serum sodium within the normal range is not generally recommended because a survival benefit has not been established.
+No listed recommendation directs a change in serum sodium for the observed community population.
 
-**Women · ❌ No**
+*Repeat · No direction found.* No listed recommendation specifies a direction of change in serum sodium for community men.
 
-Although correcting hyponatremia may be beneficial, deliberately increasing serum sodium toward the upper-normal range lacks established survival benefits and may increase health risks.
+**Women · – No direction found**
 
-*Repeat · No.* Although correcting hyponatremia can be beneficial, intentionally raising serum sodium within the normal range is not generally recommended because a survival benefit has not been established.
+No listed recommendation directs a change in serum sodium for the observed community population.
+
+*Repeat · No direction found.* No listed recommendation specifies a direction of change in serum sodium for community women.
 
 ---
 
-**[Serum urate](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/864/men)**
+**[Serum urate](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#review/864/men)**
 
 For serum urate, survival was longest near 6 mg/dL in men. Both lower and higher readings were associated with shorter survival. Lower serum urate was associated with longer survival, down to 4.2 mg/dL in women. The apparent decrease in survival below that value was uncertain.
 
-**Men · ⚠️ Controversial**
+[Longevity Tools’ recommended blood tests · Recommended Lab Tests for Longevity, kidney function and glucose metabolism](https://www.longevity-tools.com/recommended-blood-tests-for-longevity) — The guide lists uric acid for kidney assessment and LDH under glucose metabolism. The endorsement is specific to the analyte. It does not establish diagnostic accuracy.
 
-Although elevated serum urate is associated with adverse health outcomes, there is insufficient evidence that raising low urate levels or lowering asymptomatic elevations improves survival.
+[KDIGO chronic kidney disease · Recommendation 3.14.1](https://kdigo.org/wp-content/uploads/2024/03/KDIGO-2024-CKD-Guideline.pdf) — Offer urate lowering in chronic kidney disease with symptomatic hyperuricemia. This addresses elevated urate in that setting only.
 
-*Repeat · Controversial.* Although elevated serum urate is associated with adverse health outcomes, evidence that raising low urate or lowering high urate toward an intermediate level improves survival is insufficient.
+**Men · – No direction found**
 
-**Women · ⚠️ Controversial**
+Recommendation #34 requires chronic kidney disease with symptomatic hyperuricemia, neither of which is established for the community population.
 
-Although lower serum urate is associated with favorable outcomes, evidence that actively lowering it improves survival in women without gout remains inconclusive.
+*Repeat · No direction found.* Recommendation #34 requires chronic kidney disease with symptomatic hyperuricemia, neither of which is established for the community population.
 
-*Repeat · Controversial.* Although lower serum urate is associated with better survival across the described range, evidence that actively lowering urate improves survival in women without a clinical indication remains inconclusive.
+**Women · – No direction found**
+
+Recommendation #34 requires chronic kidney disease with symptomatic hyperuricemia, neither of which is established for the community population.
+
+*Repeat · No direction found.* Recommendation #34 requires chronic kidney disease with symptomatic hyperuricemia, neither of which is established for the community population.
 
 ---
 
-**[Sleep Regularity Index (100 means perfectly regular sleep)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/75/men)**
+**[Sleep Regularity Index (100 means perfectly regular sleep)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#review/75/men)**
 
 Higher Sleep Regularity Index was associated with longer survival, up to 86.6 points in men and 88.1 points in women.
 
-**Men · ✅ Yes**
+[AASM actigraphy · Recommendation 3, adult circadian rhythm sleep-wake disorders](https://pmc.ncbi.nlm.nih.gov/articles/PMC6040807/) — AASM supports using actigraphy to assess when adults with suspected circadian disorders sleep and wake. SRI compares sleep or wake at the same minute a day apart. Naps and awakenings also affect it. The National Sleep Foundation discusses SRI as a research method. The adult clinical use comes from AASM.
 
-Greater sleep regularity is generally recommended because it supports circadian alignment and is associated with better cardiometabolic health and lower mortality risk.
+[Bryan Johnson’s Don’t Die Protocol · Sleep, consistent bedtime](https://protocol.bryanjohnson.com/) — Johnson recommends keeping bedtime consistent. The Sleep Regularity Index measures consistency of sleep and waking over successive days, including naps.
 
-*Repeat · Yes.* Greater sleep regularity is generally recommended because it supports circadian health and is associated with improved cardiometabolic health and lower mortality.
+**Men · – No direction found**
 
-**Women · ✅ Yes**
+Consistent bedtime does not establish a direction of change in the Sleep Regularity Index, which also reflects waking, naps and awakenings.
 
-Greater sleep regularity is generally recommended because it supports circadian alignment and is associated with better cardiometabolic health and lower mortality risk.
+*Repeat · No direction found.* Consistent bedtime alone does not establish a direction of change in the Sleep Regularity Index, which also reflects waking, naps and awakenings.
 
-*Repeat · Yes.* Greater sleep regularity is generally recommended because it supports circadian health and is associated with improved cardiometabolic health and lower mortality.
+**Women · – No direction found**
+
+Consistent bedtime does not establish a direction of change in the Sleep Regularity Index, which also reflects waking, naps and awakenings.
+
+*Repeat · No direction found.* Consistent bedtime alone does not establish a direction of change in the Sleep Regularity Index, which also reflects waking, naps and awakenings.
 
 ---
 
-**[Spot urine albumin concentration](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/1239/men)**
+**[Spot urine albumin concentration](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#review/1239/men)**
 
 Lower spot urine albumin concentration was associated with longer survival, down to 0.4 mg/L in men and women.
 
-**Men · ✅ Yes**
+[KDIGO chronic kidney disease · Practice points 1.3.1.1–1.3.1.2](https://kdigo.org/wp-content/uploads/2024/03/KDIGO-2024-CKD-Guideline.pdf#page=39) — ACR needs both concentrations on the same specimen for initial or repeat testing. KDIGO prefers first morning urine and accepts a random spot when necessary. It does not attach a diagnostic threshold to either concentration alone.
 
-Lower urinary albumin levels generally indicate healthier kidney filtration and lower cardiovascular risk, supporting the suggested direction of change.
+[KDIGO chronic kidney disease · Practice points 1.3.1.1 and 1.3.1.2](https://kdigo.org/wp-content/uploads/2024/03/KDIGO-2024-CKD-Guideline.pdf) — The recommended urine albumin-to-creatinine ratio corrects for dilution. Albumin concentration alone is a different quantity.
 
-*Repeat · Yes.* Lower urinary albumin generally indicates less kidney damage and is associated with lower cardiovascular and mortality risk, supporting the direction of reduction.
+**Men · – No direction found**
 
-**Women · ✅ Yes**
+No direction of change is listed for spot urine albumin concentration alone; ACR is a different quantity.
 
-Lower urinary albumin levels generally indicate healthier kidney filtration and lower cardiovascular risk, supporting the suggested direction of change.
+*Repeat · No direction found.* No direction of change is listed for spot urine albumin concentration alone; ACR is a different quantity.
 
-*Repeat · Yes.* Lower urinary albumin generally indicates better kidney and vascular health and is associated with reduced cardiovascular and mortality risk, supporting the direction of reduction.
+**Women · – No direction found**
+
+No direction of change is listed for spot urine albumin concentration alone; ACR is a different quantity.
+
+*Repeat · No direction found.* No direction of change is listed for spot urine albumin concentration alone; ACR is a different quantity.
 
 ---
 
-**[Spot urine albumin-to-creatinine ratio](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/118/men)**
+**[Spot urine albumin-to-creatinine ratio](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#review/118/men)**
 
 Higher spot urine albumin-to-creatinine ratio was associated with shorter survival, up to 1,750 mg/g in men. The apparent increase in survival above that value was uncertain. Lower spot urine albumin-to-creatinine ratio was associated with longer survival, down to 0.47 mg/g in women.
 
-**Men · ✅ Yes**
+[KDIGO chronic kidney disease · Practice points 1.3.1.1–1.3.1.2, p. 39](https://kdigo.org/wp-content/uploads/2024/03/KDIGO-2024-CKD-Guideline.pdf#page=39) — KDIGO supports ACR for detecting albuminuria in adults. A first morning void is preferred. A raised random ACR should be checked in a subsequent first morning midstream urine. The repeat measurement is useful even if the first value proves normal.
 
-Lowering elevated urine albumin-to-creatinine ratio is generally recommended because albuminuria is an established marker of kidney damage and cardiovascular risk, and the uncertain reversal above 1,750 mg/g does not justify increasing it.
+[ADA Standards of Care in Diabetes (2026) · Kidney disease, section 11, reducing albuminuria](https://diabetesjournals.org/care/article-pdf/49/Supplement_1/S246/848818/dc26s011.pdf#page=4) — In adults with diabetes and a urine albumin-to-creatinine ratio of at least 300 mg/g, aim for a reduction of at least 30%. This applies to the ratio.
 
-*Repeat · Yes.* Lowering elevated urine albumin-to-creatinine ratio is generally recommended because albuminuria is an established marker of kidney damage and cardiovascular risk, and the apparent survival benefit at extremely high values is uncertain.
+**Men · – No direction found**
 
-**Women · ✅ Yes**
+The reduction recommendation requires diabetes, which is not established for the community population.
 
-Lower urine albumin-to-creatinine ratios are generally associated with better kidney and cardiovascular outcomes, supporting the suggested direction even though 0.47 mg/g is not an established treatment target.
+*Repeat · No direction found.* The reduction recommendation requires diabetes, which is not established for the community population.
 
-*Repeat · Yes.* Lower urine albumin-to-creatinine ratio is generally associated with better kidney and cardiovascular health, supporting the suggested direction of change without requiring 0.47 mg/g to be an established treatment target.
+**Women · – No direction found**
+
+The reduction recommendation requires diabetes, which is not established for the community population.
+
+*Repeat · No direction found.* The reduction recommendation requires diabetes, which is not established for the community population.
 
 ---
 
-**[Spot urine specific gravity](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/142/women)**
+**[Spot urine specific gravity](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#review/142/women)**
 
 For urine specific gravity, survival appeared longest near 1.022 in women. The differences on both sides were uncertain.
 
-**Women · ⚠️ Controversial**
+[Lyle McDonald — The Baseline Diet (2009, updated 24 May 2020) · Water/Fluid Intake](https://bodyrecomposition.com/muscle-gain/the-baseline-diet) — McDonald suggests that adult trainees check for clear urine throughout the day and after exercise to guide drinking. Specific gravity tracks dilution in a given void. It cannot count clear voids or establish hydration from one spot sample. The author describes his rule of thumb as informal.
 
-Avoiding excessively concentrated or dilute urine may be reasonable, but evidence is insufficient to recommend deliberately shifting urine specific gravity toward an intermediate level to improve survival.
+[Lyle McDonald — The Baseline Diet (2009, updated 24 May 2020) · Fluid intake](https://bodyrecomposition.com/muscle-gain/the-baseline-diet) — McDonald suggests that trainees drink enough to keep urine clear. Specific gravity is a proxy for concentration.
 
-*Repeat · Controversial.* Although avoiding excessively dilute or concentrated urine may be reasonable, evidence is insufficient to recommend deliberately shifting urine specific gravity toward an intermediate level to improve survival.
+**Women · – No direction found**
+
+Neither side of the survival curve is supported, so the recommendation toward more dilute urine cannot be classified as aligned or opposite.
+
+*Repeat · No direction found.* Neither side of the survival curve is supported, so the recommendation for clearer urine cannot be classified as aligned or opposite.
 
 ---
 
-**[Subscapular Skinfold](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/438/men)**
+**[Subscapular Skinfold](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#review/438/men)**
 
 For subscapular skinfold thickness, survival was longest near 23.5 mm in men and 25.9 mm in women. Both lower and higher readings were associated with shorter survival.
 
-**Men · ✅ Yes**
+[ACSM exercise testing and prescription · 12th edition, chapter 3, box 3.4](https://acsm.org/education-resources/books/guidelines-exercise-testing-prescription/) — ACSM specifies each of these skinfold locations and the repeated caliper readings used to assess adult body composition. Use the stated landmarks and a population-appropriate combination of sites.
 
-Maintaining moderate body fat while avoiding both excessive adiposity and unusually low fat reserves is generally consistent with better health and survival in men.
+**Men · – No direction found**
 
-*Repeat · Controversial.* Reducing excessive adiposity is generally beneficial, but increasing low subscapular skinfold thickness to improve survival is not well supported by causal evidence.
+The extract specifies a skinfold measurement protocol but recommends no direction of change in subscapular skinfold thickness.
 
-**Women · ✅ Yes**
+*Repeat · No direction found.* The extract specifies skinfold measurement procedures but lists no direction of change for subscapular skinfold thickness.
 
-Maintaining moderate body fat while avoiding both excessive adiposity and insufficient fat reserves is generally consistent with better health and survival in women.
+**Women · – No direction found**
 
-*Repeat · Controversial.* Avoiding excessive adiposity and undernutrition is generally beneficial, but deliberately increasing low subscapular skinfold thickness to improve survival lacks sufficient causal evidence.
+The extract specifies a skinfold measurement protocol but recommends no direction of change in subscapular skinfold thickness.
+
+*Repeat · No direction found.* The extract specifies skinfold measurement procedures but lists no direction of change for subscapular skinfold thickness.
 
 ---
 
-**[Suprailiac skinfold](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/447/men)**
+**[Suprailiac skinfold](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#review/447/men)**
 
 Higher suprailiac skinfold thickness was associated with longer survival, up to 28.4 mm in men. The apparent decrease in survival above that value was uncertain.
 
-**Men · ❌ No**
+[ACSM exercise testing and prescription · 12th edition, chapter 3, box 3.4](https://acsm.org/education-resources/books/guidelines-exercise-testing-prescription/) — ACSM specifies each of these skinfold locations and the repeated caliper readings used to assess adult body composition. Use the stated landmarks and a population-appropriate combination of sites. For people tracking fat change, McDonald recommends consistent follow-up at this site under Calipers in Body Composition.
 
-Increasing suprailiac skinfold thickness generally reflects greater abdominal fat accumulation, which is not recommended for improving longevity despite the observed survival association.
+**Men · – No direction found**
 
-*Repeat · No.* Increasing suprailiac skinfold thickness generally reflects greater abdominal adiposity, which is associated with cardiometabolic risks, and the observational survival association does not establish that deliberately increasing it improves longevity.
+The extract specifies measurement and follow-up procedures but recommends neither increasing nor decreasing suprailiac skinfold thickness.
+
+*Repeat · No direction found.* No listed recommendation specifies increasing or decreasing suprailiac skinfold thickness, and a single skinfold does not uniquely measure total or abdominal fat.
 
 ---
 
-**[Systolic blood pressure (resting mean)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/7/men)**
+**[Systolic blood pressure (resting mean)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#review/7/men)**
 
 Lower resting systolic blood pressure was associated with longer survival, down to 130 mmHg in men and 131 mmHg in women. The apparent decrease in survival below those values was uncertain.
 
-**Men · ✅ Yes**
+[Brazilian hypertension guideline · Office technique, p. 33 and chart 3.2](https://journals.cardiol.br/wp-content/uploads/articles_xml/1678-4170-abc-122-09-e20250624-50624/1678-4170-abc-122-09-e20250624-50624-en.pdf#page=33) — The Brazilian guideline calls for repeated seated readings of both pressures to diagnose hypertension in adults. It averages the last two of three. Survey averaging protocols differ.
 
-Lowering elevated systolic blood pressure toward 130 mmHg is generally supported by evidence showing reduced cardiovascular risk and mortality.
+[Brazilian hypertension guideline · Recommendations for therapeutic targets](https://journals.cardiol.br/wp-content/uploads/articles_xml/1678-4170-abc-122-09-e20250624-50624/1678-4170-abc-122-09-e20250624-50624-en.pdf) — For adults with hypertension, aim for blood pressure below 130/80 mmHg if tolerated. This addresses high readings.
 
-*Repeat · Yes.* Lowering elevated systolic blood pressure toward 130 mmHg is generally recommended because it reduces cardiovascular events and mortality.
+[Brad Stanfield’s Health Roadmap · Blood pressure below 120/80 at home](https://drstanfield.com/pages/roadmap) — Stanfield specifies home pressure. An office measurement cannot be compared directly to his home threshold.
 
-**Women · ✅ Yes**
+[AHA Life’s Essential 8 · Life’s Essential 8, scoring table](https://pmc.ncbi.nlm.nih.gov/articles/PMC10503546/) — AHA assigns the most favorable adult score for blood pressure under 120/80, non-HDL below 130 mg/dL, normal blood glucose and BMI below 25. Scoring points alone does not direct treatment.
 
-Lowering elevated systolic blood pressure toward 131 mmHg is generally supported by evidence showing reduced cardiovascular risk and mortality.
+**Men · – No direction found**
 
-*Repeat · Yes.* Lowering elevated systolic blood pressure toward 131 mmHg is generally recommended because it reduces cardiovascular events and mortality.
+The only listed direction (#31) requires diagnosed hypertension, which is not established for this community population.
+
+*Repeat · No direction found.* The only listed direction requires diagnosed hypertension, which is not established for the community population.
+
+**Women · – No direction found**
+
+The only listed direction (#31) requires diagnosed hypertension, which is not established for this community population.
+
+*Repeat · No direction found.* The only listed direction requires diagnosed hypertension, which is not established for the community population.
 
 ---
 
-**[Thigh circumference](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/29/men)**
+**[Thigh circumference](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#review/29/men)**
 
 For thigh circumference, survival was longest near 55.3 cm in men. Both lower and higher readings were associated with shorter survival. Larger thigh circumference was associated with longer survival, up to 58.3 cm in women. The apparent decrease in survival above that value was uncertain.
 
-**Men · ⚠️ Controversial**
+[ACSM exercise testing and prescription · 12th edition, chapter 3, circumferences, box 3.3](https://acsm.org/education-resources/books/guidelines-exercise-testing-prescription/) — ACSM recommends repeat tape measurements at specified sites to assess body-fat distribution in adults. These landmarks are maximal forearm, mid upper arm, mid thigh and maximal calf. Proximal thigh is separate. McDonald also suggests tracking this girth during fat loss under The Tape Measure in Body Composition.
 
-Increasing low thigh circumference through muscle gain is generally beneficial, but reducing larger thigh circumference is not routinely recommended because it may reflect greater muscle mass rather than excess fat.
+**Men · – No direction found**
 
-*Repeat · Controversial.* Increasing low thigh circumference through muscle gain may be beneficial, but reducing larger thigh circumference is not generally recommended because it may reflect protective muscle mass rather than excess fat.
+The extract recommends measuring or tracking thigh circumference but lists no direction of change.
 
-**Women · ✅ Yes**
+*Repeat · No direction found.* The extract recommends measuring thigh circumference but lists no direction of change.
 
-Increasing low thigh circumference through muscle gain is generally consistent with better health and longevity, while the uncertain decline at higher values does not justify recommending a reduction.
+**Women · – No direction found**
 
-*Repeat · Yes.* Increasing thigh circumference through healthy muscle gain is generally beneficial, particularly at lower values, while the uncertain association at higher values does not justify recommending a reduction.
+The extract recommends measuring or tracking thigh circumference but lists no direction of change.
+
+*Repeat · No direction found.* The extract recommends measuring thigh circumference but lists no direction of change.
 
 ---
 
-**[Total bilirubin](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/122/men)**
+**[Total bilirubin](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#review/122/men)**
 
 Higher bilirubin was associated with longer survival, up to 0.94 mg/dL in men. The apparent decrease in survival above that value was uncertain.
 
-**Men · ⚠️ Controversial**
+[Longevity Tools’ recommended blood tests · Recommended Lab Tests for Longevity, liver function](https://www.longevity-tools.com/recommended-blood-tests-for-longevity) — The practitioner lists ALT, AST, alkaline phosphatase, total and direct bilirubin, albumin and GGT for adults tracking liver health.
 
-Higher bilirubin within the normal range may confer antioxidant benefits and is associated with improved survival, but evidence that deliberately increasing bilirubin improves longevity remains insufficient.
+**Men · – No direction found**
 
-*Repeat · Controversial.* Higher bilirubin within the normal range is associated with potential antioxidant and survival benefits, but evidence that deliberately increasing bilirubin improves longevity remains insufficient.
+The extract lists bilirubin testing but recommends no direction of change.
+
+*Repeat · No direction found.* Source #78 lists bilirubin testing but gives no recommendation to increase or decrease bilirubin.
 
 ---
 
-**[Total cholesterol](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/95/men)**
+**[Total cholesterol](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#review/95/men)**
 
 For total cholesterol, survival was longest near 232 mg/dL in men. Both lower and higher readings were associated with shorter survival. Higher total cholesterol was associated with longer survival, up to 248 mg/dL in women. The apparent decrease in survival above that value was uncertain.
 
-**Men · ❌ No**
+[Japan Atherosclerosis Society prevention · Section on diagnostic criteria for dyslipidemias, pp. 17–18](https://www.jstage.jst.go.jp/article/jat/31/6/31_GL2022/_pdf#page=17) — The Japan Atherosclerosis Society advises measuring total and HDL cholesterol and triglycerides, assessing non-HDL cholesterol and using direct or calculated LDL. Friedewald requires a fasting sample within its triglyceride limit. Nonfasting triglycerides have their own interpretation.
 
-Although lowering elevated cholesterol is generally beneficial, intentionally raising lower cholesterol toward the observed survival optimum is not supported by established cardiovascular evidence.
+[Alzheimer’s Association cognitive evaluation · Brain health counseling, Life’s Simple 7](https://pmc.ncbi.nlm.nih.gov/articles/PMC12173843/) — The Alzheimer’s Association recommends prevention counseling in middle-aged and older adults. The factors it describes promoting include untreated total cholesterol below 200 mg/dL.
 
-*Repeat · No.* Although lowering elevated cholesterol can reduce cardiovascular risk, deliberately raising lower cholesterol levels toward the observed survival optimum is not generally supported by clinical evidence.
+[Brad Stanfield’s Health Roadmap · Guidelines on LDL-C levels](https://drstanfield.com/pages/roadmap) — Stanfield describes total cholesterol around 150 mg/dL as optimal. His explicit treatment goals concern LDL and ApoB. A different optimum alone does not prescribe a change.
 
-**Women · ❌ No**
+**Men · ❌ Opposed**
 
-Intentionally increasing total cholesterol toward 248 mg/dL is not generally recommended, as higher atherogenic cholesterol increases cardiovascular risk despite the observed survival association.
+The prevention goal of untreated total cholesterol below 200 mg/dL points against the supported increase from 200 to 231.76 mg/dL.
 
-*Repeat · No.* Deliberately increasing total cholesterol across the described range is not generally recommended, as observational survival associations do not establish a causal benefit and higher LDL cholesterol increases cardiovascular risk.
+*Repeat · Opposed.* The prevention goal of untreated total cholesterol below 200 mg/dL opposes the supported increase from 200 to 231.76 mg/dL.
+
+**Women · ❌ Opposed**
+
+The prevention goal of untreated total cholesterol below 200 mg/dL points against the supported increase through 220 to 248.38 mg/dL.
+
+*Repeat · Opposed.* The prevention goal of untreated total cholesterol below 200 mg/dL opposes the supported increase from 220 to 248.38 mg/dL.
 
 ---
 
-**[Total cholesterol divided by HDL cholesterol](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/1226/men)**
+**[Total cholesterol divided by HDL cholesterol](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#review/1226/men)**
 
 For total-to-HDL cholesterol ratio, survival was longest near 6 in men. Both lower and higher readings were associated with shorter survival.
 
-**Men · ❌ No**
+[England — NHS Health Check best practice guidance (October 2019) · CVD risk assessment, QRISK, p. 14](https://www.healthcheck.nhs.uk/seecmsfile/?id=2515#page=14) — NHS Health Check requires a cardiovascular risk assessment. The specified QRISK algorithm uses total cholesterol divided by HDL in adults. The inputs must refer to the same lipid panel.
 
-Although lowering high total-to-HDL cholesterol ratios is generally beneficial, raising lower ratios toward 6 is not supported by cardiovascular prevention evidence and may increase risk.
+**Men · – No direction found**
 
-*Repeat · No.* Although lowering an elevated total-to-HDL cholesterol ratio is generally beneficial, raising a lower ratio toward 6 is not supported by cardiovascular prevention evidence.
+The extract specifies the ratio as a cardiovascular risk assessment input but lists no recommended direction of change.
+
+*Repeat · No direction found.* Source 87 specifies the total-to-HDL cholesterol ratio for risk assessment but lists no recommended direction of change.
 
 ---
 
-**[Total iron-binding capacity](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/128/men)**
+**[Total iron-binding capacity](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#review/128/men)**
 
 Higher total iron-binding capacity was associated with longer survival, up to 372 µg/dL in men and 388 µg/dL in women. The apparent decrease in survival above those values was uncertain.
 
-**Men · ❌ No**
+[Longevity Tools’ recommended blood tests · Recommended Lab Tests for Longevity, Blood Health and Anemias](https://www.longevity-tools.com/recommended-blood-tests-for-longevity) — The guide recommends ferritin, serum iron, iron-binding capacity, transferrin and its saturation, and folate as individual measurements for adults.
 
-Higher total iron-binding capacity can indicate iron deficiency, and the observed survival association does not establish that deliberately increasing it improves health.
+**Men · – No direction found**
 
-*Repeat · No.* Higher total iron-binding capacity can reflect iron deficiency, and deliberately increasing it is not generally recommended despite the observed survival association.
+Source 78 recommends measuring total iron-binding capacity but lists no direction of change.
 
-**Women · ❌ No**
+*Repeat · No direction found.* Source #78 recommends measuring iron-binding capacity but lists no direction of change for men.
 
-Higher total iron-binding capacity can indicate iron deficiency, particularly in menstruating women, and there is no established benefit to deliberately increasing it.
+**Women · – No direction found**
 
-*Repeat · No.* Higher total iron-binding capacity can reflect iron deficiency, particularly in menstruating women, and deliberately increasing it is not generally recommended despite the observed survival association.
+Source 78 recommends measuring total iron-binding capacity but lists no direction of change.
+
+*Repeat · No direction found.* Source #78 recommends measuring iron-binding capacity but lists no direction of change for women.
 
 ---
 
-**[Total serum calcium](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/115/men)**
+**[Total serum calcium](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#review/115/men)**
 
 For serum calcium, survival was longest near 9.5 mg/dL in men. Both lower and higher readings were associated with shorter survival. Lower serum calcium was associated with longer survival, down to 9.5 mg/dL in women. The apparent decrease in survival below that value was uncertain.
 
-**Men · ✅ Yes**
+[Alzheimer’s Association cognitive evaluation · Routine laboratory evaluation, p. 9, table 5](https://rcastoragev2.blob.core.windows.net/7475fe1cd24842991c8863259d1647aa/ALZ-21-e14333.PMC12173843.pdf#page=9) — The Alzheimer’s Association recommends these tests to check for contributing medical conditions in adults presenting with cognitive symptoms. Its core workup specifies renal chemistry, electrolytes, calcium, magnesium, phosphate, TSH, B12, homocysteine, CRP and ESR.
 
-Maintaining serum calcium within the normal range and avoiding both low and high levels is consistent with established clinical guidance.
+**Men · – No direction found**
 
-*Repeat · Yes.* Maintaining serum calcium within the normal physiological range and avoiding both low and high levels is consistent with established clinical guidance.
+The extracts list serum calcium testing but no applicable recommendation to raise or lower serum calcium.
 
-**Women · ⚠️ Controversial**
+*Repeat · No direction found.* The extracts list no applicable recommendation to raise or lower serum calcium in community-dwelling men.
 
-Correcting elevated serum calcium is generally advisable, but lowering calcium within the normal range to improve survival is not an established clinical recommendation.
+**Women · – No direction found**
 
-*Repeat · Yes.* Reducing elevated serum calcium toward the middle of the normal physiological range is consistent with clinical guidance, while the benefit of further reductions is uncertain.
+The extracts list serum calcium testing but no applicable recommendation to raise or lower serum calcium.
+
+*Repeat · No direction found.* The extracts list no applicable recommendation to raise or lower serum calcium in community-dwelling women.
 
 ---
 
-**[Total serum protein](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/124/men)**
+**[Total serum protein](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#review/124/men)**
 
 For total protein, survival was longest near 7.2 g/dL in men and women. Both lower and higher readings were associated with shorter survival.
 
-**Men · ✅ Yes**
+[Alzheimer’s Association cognitive evaluation · Tier 1 laboratory studies, p. 9, table 5](https://rcastoragev2.blob.core.windows.net/7475fe1cd24842991c8863259d1647aa/ALZ-21-e14333.PMC12173843.pdf#page=9) — The Association requests a complete metabolic panel with electrolytes and liver tests in symptomatic adults. Chloride, total CO₂ as bicarbonate and total protein are standard constituents of that specific assessment.
 
-Maintaining total protein within a healthy intermediate range is generally advisable, as both low and high levels can indicate underlying health problems.
+**Men · – No direction found**
 
-*Repeat · Controversial.* Both low and high total protein can indicate underlying disease, but evidence that deliberately moving levels toward the middle improves survival is lacking.
+No listed recommendation specifies increasing or decreasing total protein.
 
-**Women · ✅ Yes**
+*Repeat · No direction found.* The extract lists no recommendation to increase or decrease total protein.
 
-Maintaining total protein within a healthy intermediate range is generally advisable, as both low and high levels can indicate underlying health problems.
+**Women · – No direction found**
 
-*Repeat · Controversial.* Both low and high total protein can indicate underlying disease, but evidence that deliberately moving levels toward the middle improves survival is lacking.
+No listed recommendation specifies increasing or decreasing total protein.
 
----
-
-**[Transferrin](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/1454/women)**
-
-For transferrin, survival appeared shortest near 228 mg/dL in hospitalized women. The differences on both sides were uncertain.
-
-**Women · ❌ No**
-
-The uncertain differences on either side of 228 mg/dL do not establish a reliable direction for improving survival, and deliberately moving transferrin away from this level is not generally recommended.
-
-*Repeat · No.* The uncertain survival differences do not support deliberately raising or lowering transferrin away from 228 mg/dL, particularly since transferrin reflects iron status, nutrition, and inflammation rather than an established independent treatment target.
+*Repeat · No direction found.* The extract lists no recommendation to increase or decrease total protein.
 
 ---
 
-**[Transferrin saturation](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/129/men)**
+**[Transferrin saturation](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#review/129/men)**
 
 For transferrin saturation, survival was longest near 35.6% in men and 33.5% in women. Both lower and higher readings were associated with shorter survival.
 
-**Men · ✅ Yes**
+[Longevity Tools’ recommended blood tests · Recommended Lab Tests for Longevity, Blood Health and Anemias](https://www.longevity-tools.com/recommended-blood-tests-for-longevity) — The guide recommends ferritin, serum iron, iron-binding capacity, transferrin and its saturation, and folate as individual measurements for adults.
 
-Moving low or elevated transferrin saturation toward a moderate range is generally consistent with avoiding both iron deficiency and iron overload, although a survival benefit from targeting this range remains unproven.
+**Men · – No direction found**
 
-*Repeat · Yes.* Moving abnormally low or high transferrin saturation toward the mid-normal range is generally advisable because both iron deficiency and iron overload can adversely affect health.
+Source #78 recommends measuring transferrin saturation but lists no direction of change.
 
-**Women · ✅ Yes**
+*Repeat · No direction found.* Source 78 recommends measuring transferrin saturation but lists no direction of change.
 
-Moving low or elevated transferrin saturation toward a moderate range is generally consistent with avoiding both iron deficiency and iron overload, although a survival benefit from targeting this range remains unproven.
+**Women · – No direction found**
 
-*Repeat · Yes.* Moving abnormally low or high transferrin saturation toward the mid-normal range is generally advisable because both iron deficiency and iron overload can adversely affect health.
+Source #78 recommends measuring transferrin saturation but lists no direction of change.
+
+*Repeat · No direction found.* Source 78 recommends measuring transferrin saturation but lists no direction of change.
 
 ---
 
-**[Triceps skinfold thickness](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/474/men)**
+**[Triceps skinfold thickness](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#review/474/men)**
 
 For triceps skinfold thickness, survival was longest near 18 mm in men. Both lower and higher readings were associated with shorter survival. Higher triceps skinfold thickness was associated with longer survival, up to 30.8 mm in women. The apparent decrease in survival above that value was uncertain.
 
-**Men · ✅ Yes**
+[ACSM exercise testing and prescription · 12th edition, chapter 3, box 3.4](https://acsm.org/education-resources/books/guidelines-exercise-testing-prescription/) — ACSM specifies each of these skinfold locations and the repeated caliper readings used to assess adult body composition. Use the stated landmarks and a population-appropriate combination of sites.
 
-Avoiding both very low and excessive subcutaneous fat is generally consistent with maintaining healthy body composition in men.
+**Men · – No direction found**
 
-*Repeat · Yes.* Avoiding both very low and excessive subcutaneous fat is generally consistent with maintaining healthy energy reserves while limiting excess adiposity.
+The extract specifies skinfold measurement procedures but lists no direction of change for triceps skinfold thickness.
 
-**Women · ⚠️ Controversial**
+*Repeat · No direction found.* Context #13 specifies skinfold measurement procedures but lists no direction of change for triceps skinfold thickness.
 
-Although adequate fat reserves may benefit survival, generally recommending increased subcutaneous fat across this range is not clearly supported given the potential health risks of excess adiposity.
+**Women · – No direction found**
 
-*Repeat · Controversial.* Although greater peripheral fat reserves may be protective, deliberately increasing triceps skinfold thickness across the described range is not clearly beneficial for overall health.
+The extract specifies skinfold measurement procedures but lists no direction of change for triceps skinfold thickness.
+
+*Repeat · No direction found.* Context #13 specifies skinfold measurement procedures but lists no direction of change for triceps skinfold thickness.
 
 ---
 
-**[Triglyceride–glucose index (TyG)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/6626/men)**
+**[Triglyceride–glucose index (TyG)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#review/6626/men)**
 
 Lower triglyceride–glucose index was associated with longer survival, down to 8.9 in men and 7.6 in women. The apparent decrease in survival below 8.9 in men was uncertain.
 
-**Men · ✅ Yes**
+[EASL–EASD–EASO fatty liver disease · Comorbidity assessment, table 7](https://easlcampus.eu/sites/default/files/2024-08/EASL_CPGs_management_of_MASLD.pdf#page=15) — The liver societies support assessing insulin resistance in adults with metabolic fatty liver disease. Independent comparisons with insulin sensitivity tests support the fasting triglyceride–glucose index as a proxy. Cutoffs vary substantially.
 
-Lowering an elevated triglyceride–glucose index toward 8.9 is consistent with improving insulin sensitivity and cardiometabolic health, although the benefit of further reductions is uncertain.
+**Men · – No direction found**
 
-*Repeat · Yes.* Lowering an elevated triglyceride–glucose index toward 8.9 is generally consistent with improving insulin sensitivity and cardiometabolic health, although the benefit of further reduction is uncertain.
+No direction of change is listed for the triglyceride–glucose index or insulin resistance.
 
-**Women · ✅ Yes**
+*Repeat · No direction found.* No direction of change is listed for the triglyceride–glucose index or insulin resistance.
 
-Lowering an elevated triglyceride–glucose index toward 7.6 is consistent with improving insulin sensitivity and reducing cardiometabolic risk, in line with the observed survival association.
+**Women · – No direction found**
 
-*Repeat · Yes.* Lowering an elevated triglyceride–glucose index toward 7.6 is generally consistent with improving insulin sensitivity and cardiometabolic health.
+No direction of change is listed for the triglyceride–glucose index or insulin resistance.
+
+*Repeat · No direction found.* No direction of change is listed for the triglyceride–glucose index or insulin resistance.
 
 ---
 
-**[Triglyceride–glucose index × BMI (TyG-BMI)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/7083/men)**
+**[Triglyceride–glucose index × BMI (TyG-BMI)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#review/7083/men)**
 
 For TyG-BMI, survival was longest near 265 in men. Both lower and higher readings were associated with shorter survival. For TyG-BMI, survival appeared longest near 274 in women. The differences on both sides were uncertain.
 
-**Men · ⚠️ Controversial**
+[EASL–EASD–EASO fatty liver disease · Comorbidity assessment, table 7](https://easlcampus.eu/sites/default/files/2024-08/EASL_CPGs_management_of_MASLD.pdf#page=15) — The societies support assessment of insulin resistance, including before overt diabetes. Adult clamp testing evaluated this specific anthropometric adjustment to the triglyceride–glucose index. Evidence for transporting its cutoffs is limited.
 
-Reducing elevated TyG-BMI is generally consistent with cardiometabolic recommendations, but intentionally increasing lower values to improve survival lacks established evidence.
+**Men · – No direction found**
 
-*Repeat · Controversial.* Although reducing elevated TyG-BMI is generally consistent with improving metabolic health, increasing lower values is not routinely recommended, and the observed survival association does not establish a causal benefit.
+No listed recommendation specifies a direction of change for TyG-BMI itself.
 
-**Women · ⚠️ Controversial**
+*Repeat · No direction found.* Context #36 supports assessment of insulin resistance but lists no direction of change for TyG-BMI.
 
-The uncertain survival associations and insufficient evidence supporting intentional increases in lower TyG-BMI values make bidirectional optimization questionable.
+**Women · – No direction found**
 
-*Repeat · Controversial.* The uncertain survival differences on either side of the apparent optimum and the lack of evidence supporting increases in lower TyG-BMI values make bidirectional optimization questionable.
+No direction is listed for TyG-BMI, and neither side of the survival curve is supported.
+
+*Repeat · No direction found.* No direction of change is listed for TyG-BMI, and neither side of the survival curve is supported.
 
 ---
 
-**[Triglyceride–glucose index × waist circumference (TyG-WC)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/7084/men)**
+**[Triglyceride–glucose index × waist circumference (TyG-WC)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#review/7084/men)**
 
 For TyG-WC, survival was longest near 939 in men. Both lower and higher readings were associated with shorter survival.
 
-**Men · ⚠️ Controversial**
+[EASL–EASD–EASO fatty liver disease · Comorbidity assessment, table 7](https://easlcampus.eu/sites/default/files/2024-08/EASL_CPGs_management_of_MASLD.pdf#page=15) — The guidance supports assessing insulin resistance. This waist-adjusted version of TyG was separately compared with a glucose clamp in Japanese adults without diabetes. It is an indirect screen whose thresholds may differ elsewhere.
 
-Lowering elevated TyG-WC is generally consistent with improving metabolic health, but intentionally increasing low TyG-WC lacks established benefits and could worsen cardiometabolic risk.
+**Men · – No direction found**
 
-*Repeat · Controversial.* Reducing elevated TyG-WC is consistent with improving cardiometabolic health, but deliberately increasing low values is not generally recommended because their association with shorter survival may reflect underlying illness, frailty, or reverse causation.
+No listed recommendation specifies a direction of change for TyG-WC or the insulin resistance it estimates.
 
----
-
-**[Triglyceride–glucose index × waist-to-height ratio (TyG-WHtR)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/7085/men)**
-
-For TyG-WHtR, survival was longest near 5.3 in men. Both lower and higher readings were associated with shorter survival. Lower TyG-WHtR was associated with longer survival, down to 4.1 in women. The apparent decrease in survival below that value was uncertain.
-
-**Men · ⚠️ Controversial**
-
-Lowering elevated TyG-WHtR is generally consistent with improving metabolic health, but deliberately raising low values is not an established beneficial strategy.
-
-*Repeat · Controversial.* Reducing elevated TyG-WHtR is consistent with improving metabolic health, but deliberately increasing low values to improve survival lacks established clinical support.
-
-**Women · ✅ Yes**
-
-Lowering elevated TyG-WHtR is generally consistent with improving insulin sensitivity and reducing central adiposity, while the uncertain findings below 4.1 do not justify recommending further reductions.
-
-*Repeat · Yes.* Lowering elevated TyG-WHtR is consistent with improving insulin sensitivity and reducing central adiposity, while the uncertain findings below 4.1 do not establish a benefit from further reduction.
+*Repeat · No direction found.* No listed recommendation specifies a direction of change for TyG-WC itself.
 
 ---
 
-**[Two-hour plasma glucose (OGTT)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/966/women)**
+**[Triglyceride–glucose index × waist-to-height ratio (TyG-WHtR)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#review/7085/men)**
+
+For TyG-WHtR, survival was longest near 5.3 in men. Both lower and higher readings were associated with shorter survival.
+
+[EASL–EASD–EASO fatty liver disease · Comorbidity assessment, table 7](https://easlcampus.eu/sites/default/files/2024-08/EASL_CPGs_management_of_MASLD.pdf#page=15) — The societies support assessment of insulin resistance, including before overt diabetes. Adult clamp testing evaluated this specific anthropometric adjustment to the triglyceride–glucose index. Evidence for transporting its cutoffs is limited.
+
+**Men · – No direction found**
+
+No listed recommendation specifies a direction of change for TyG-WHtR itself.
+
+*Repeat · No direction found.* No listed recommendation specifies a direction of change for TyG-WHtR itself.
+
+---
+
+**[Two-hour plasma glucose (OGTT)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#review/966/women)**
 
 Lower two-hour glucose after an oral glucose load was associated with longer survival, down to 53.9 mg/dL in women.
 
-**Women · ❌ No**
+[ADA Standards of Care in Diabetes (2026) · Section 2, criteria for diagnosis, table 2.1](https://pmc.ncbi.nlm.nih.gov/articles/PMC12690183/?report=reader) — ADA supports fasting plasma glucose, HbA1c and the two-hour plasma value after a 75 g oral glucose load in adults outside pregnancy. The timed load differs from a meal or an untimed draw.
 
-Although lowering elevated two-hour glucose is generally beneficial, encouraging further reductions across the full observed range would extend into clinically significant hypoglycemia, where benefits are unproven and potential harms exist.
+[ADA Standards of Care in Diabetes (2026) · Glycemic goals, section 6, hypoglycemia treatment](https://diabetesjournals.org/care/article/49/Supplement_1/S132/163927/) — Treat low glucose during hypoglycemia in people with diabetes. A glucose challenge or an untimed survey draw does not document that clinical situation.
 
-*Repeat · No.* Lowering elevated two-hour glucose is beneficial, but further lowering into the hypoglycemic range below 70 mg/dL is not generally recommended and may be harmful.
+**Women · – No direction found**
+
+No applicable direction of change is listed for two-hour glucose after an oral glucose load in community women.
+
+*Repeat · No direction found.* No listed direction recommends changing two-hour glucose after an oral glucose load in community women; hypoglycemia treatment requires a clinical situation not established here.
 
 ---
 
-**[Uncorrected QT interval on resting ECG](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/691/men)**
+**[Uncorrected QT interval on resting ECG](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#review/691/men)**
 
 For uncorrected QT interval, survival was longest near 413 ms in men. Both lower and higher readings were associated with shorter survival. Longer uncorrected QT interval was associated with longer survival, up to 426 ms in women. The apparent decrease in survival above that value was uncertain.
 
-**Men · ✅ Yes**
+[ESC — Sports cardiology and exercise in patients with cardiovascular disease (2020) · Long QT syndrome, Bazett correction](https://academic.oup.com/eurheartj/article/42/1/17/5898937) — ESC uses Bazett-corrected QT in the adult athlete assessment. Both the uncorrected QT and the time between beats are needed. A mean RR derived from a rounded heart rate is an approximation to beat timing.
 
-Both excessively short and prolonged QT intervals are associated with increased arrhythmic risk, supporting an intermediate range.
+**Men · – No direction found**
 
-*Repeat · Yes.* Both abnormally short and prolonged QT intervals are associated with increased arrhythmic risk, supporting a direction toward an intermediate range.
+Athlete screening uses Bazett-corrected QT and gives no direction for changing uncorrected QT.
 
-**Women · ⚠️ Controversial**
+*Repeat · No direction found.* The athlete screening extract gives no direction for changing uncorrected QT interval.
 
-Although abnormally short QT intervals can be harmful, deliberately increasing uncorrected QT across the normal range is not an established recommendation, particularly given its dependence on heart rate.
+**Women · – No direction found**
 
-*Repeat · Controversial.* Although avoiding abnormally short QT intervals is reasonable, deliberately increasing uncorrected QT across the normal range is not generally recommended because it depends strongly on heart rate and lacks established survival benefits.
+Athlete screening uses Bazett-corrected QT and gives no direction for changing uncorrected QT.
+
+*Repeat · No direction found.* The athlete screening extract gives no direction for changing uncorrected QT interval.
 
 ---
 
-**[Upper arm circumference](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/28/men)**
+**[Upper arm circumference](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#review/28/men)**
 
 For upper arm circumference, survival was longest near 35.6 cm in men and 34.3 cm in women. Both lower and higher readings were associated with shorter survival.
 
-**Men · ⚠️ Controversial**
+[ACSM exercise testing and prescription · 12th edition, chapter 3, circumferences, box 3.3](https://acsm.org/education-resources/books/guidelines-exercise-testing-prescription/) — ACSM recommends repeat tape measurements at specified sites to assess body-fat distribution in adults. These landmarks are maximal forearm, mid upper arm, mid thigh and maximal calf. Proximal thigh is separate. McDonald advises keeping the arm position consistent when monitoring muscle size. A flexed circumference is a separate protocol.
 
-Increasing low arm circumference through muscle gain may be beneficial, but reducing high circumference is not generally advisable unless it reflects excess adiposity rather than muscle mass.
+**Men · – No direction found**
 
-*Repeat · Controversial.* Increasing low arm circumference through muscle gain and reducing excessive arm fat may be beneficial, but reducing a large muscular arm circumference is not generally recommended.
+The extract specifies upper arm measurement protocols but recommends no direction of change in circumference.
 
-**Women · ⚠️ Controversial**
+*Repeat · No direction found.* No direction of change is listed for upper arm circumference; the measurement protocol alone does not supply a recommendation.
 
-Increasing low arm circumference through muscle gain may be beneficial, but reducing high circumference is not generally advisable unless it reflects excess adiposity rather than muscle mass.
+**Women · – No direction found**
 
-*Repeat · Controversial.* Increasing low arm circumference through muscle gain and reducing excessive arm fat may be beneficial, but circumference alone cannot distinguish beneficial muscle mass from excess adiposity.
+The extract specifies upper arm measurement protocols but recommends no direction of change in circumference.
+
+*Repeat · No direction found.* No direction of change is listed for upper arm circumference; the measurement protocol alone does not supply a recommendation.
 
 ---
 
-**[Visceral adiposity index (VAI)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/6640/women)**
+**[Visceral adiposity index (VAI)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#review/6640/women)**
 
 Higher visceral adiposity index was associated with shorter survival, up to 9.4 in women. The apparent increase in survival above that value was uncertain.
 
-**Women · ✅ Yes**
+[EASL–EASD–EASO fatty liver disease · Table 7, assessment of obesity in adults with metabolic fatty liver disease](https://easlcampus.eu/sites/default/files/2024-08/EASL_CPGs_management_of_MASLD.pdf#page=15) — The guideline recommends assessing abdominal adiposity and allows further body composition assessment. This index was evaluated against CT for detecting excess visceral fat in adults. The evidence supports a proxy for distribution, with no claim of identical values or cutoffs.
 
-Lowering elevated visceral adiposity index is generally advisable in women because excess visceral adiposity is associated with increased cardiometabolic risk and mortality, while the apparent survival benefit at very high values remains uncertain.
+**Women · – No direction found**
 
-*Repeat · Yes.* Lowering an elevated visceral adiposity index is generally consistent with improved cardiometabolic health and reduced mortality risk, while the uncertain reversal above 9.4 does not justify targeting higher values.
+No listed direction of change applies to the visceral adiposity index; assessment guidance and individual waist or lipid targets do not specify a direction for the combined index.
+
+*Repeat · No direction found.* No listed recommendation specifies a direction of change for the visceral adiposity index or its proxy state.
 
 ---
 
-**[Vitamin B12](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/131/men)**
+**[Vitamin B12](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#review/131/men)**
 
 Higher vitamin B12 was associated with shorter survival, up to 1,800 pg/mL in men. The apparent increase in survival above that value was uncertain.
 
-**Men · ❌ No**
+[Alzheimer’s Association cognitive evaluation · Routine laboratory evaluation, p. 9, table 5](https://rcastoragev2.blob.core.windows.net/7475fe1cd24842991c8863259d1647aa/ALZ-21-e14333.PMC12173843.pdf#page=9) — The Alzheimer’s Association recommends these tests to check for contributing medical conditions in adults presenting with cognitive symptoms. Its core workup specifies renal chemistry, electrolytes, calcium, magnesium, phosphate, TSH, B12, homocysteine, CRP and ESR.
 
-Elevated vitamin B12 is often a marker of underlying illness rather than a proven cause of mortality, and intentionally lowering B12 has not been shown to improve survival.
+[ESPEN nutrition and hydration in older adults · Micronutrients, commentary on recommendation 4](https://www.espen.org/files/ESPEN-Guidelines/ESPEN_practical_guideline_Clinical_nutrition_and_hydration_in_geriatrics.pdf) — ESPEN advises correcting micronutrient deficiencies in older people. It specifically discusses poor absorption of iron, vitamin B12 and calcium. The recommendation concerns deficiency, not maximizing blood levels.
 
-*Repeat · No.* Higher circulating vitamin B12 may reflect underlying disease rather than cause shorter survival, and there is insufficient evidence that lowering B12 improves longevity.
+[NICE CG32 — Nutrition support for adults (4 August 2017) · CG32, table 2, folate and B12](https://www.nice.org.uk/guidance/cg32/chapter/Recommendations) — NICE uses serum folate or B12 with a blood count to assess deficiency during nutrition support.
+
+**Men · – No direction found**
+
+Recommendation #8 calls for correcting deficiency, but the extracts do not establish B12 deficiency at any supported value or specify a threshold for correction.
+
+*Repeat · No direction found.* The recommendation to correct B12 deficiency requires established deficiency, which the supplied extracts do not establish for the illustrated men or specify numerically.
 
 ---
 
-**[Waist circumference](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/20/men)**
+**[Waist circumference](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#review/20/men)**
 
 For waist circumference, survival was longest near 108 cm in men. Both lower and higher readings were associated with shorter survival. Smaller waist circumference was associated with longer survival, down to 69.4 cm in women.
 
-**Men · ❌ No**
+[NICE overweight and obesity · NG246, recommendations 1.9.1–1.9.6 and box 1](https://www.nice.org.uk/guidance/ng246/chapter/Identifying-and-assessing-overweight-obesity-and-central-adiposity) — NICE recommends measuring weight and height for BMI in adults and, below a BMI of 35, waist for the waist-to-height ratio to assess central adiposity. McDonald also suggests tracking this girth during fat loss under The Tape Measure in Body Composition.
 
-Increasing waist circumference toward 108 cm in men with smaller waists would generally conflict with recommendations to reduce abdominal adiposity and cardiometabolic risk.
+[WCRF/AICR prevention · Be a healthy weight, goals](https://www.wcrf.org/research-policy/evidence-for-our-recommendations/be-a-healthy-weight/) — WCRF advises adults to avoid gains in weight or waist size and to stay toward the lower end of the healthy BMI range (18.5–24.9 kg/m²). The advice concerns adults at a healthy weight, not recovery from undernutrition.
 
-*Repeat · No.* Increasing waist circumference toward 108 cm in men with smaller waists is generally inconsistent with recommendations to reduce abdominal adiposity and cardiometabolic risk.
+[Brazilian hypertension guideline · Healthy body weight, central adiposity](https://journals.cardiol.br/wp-content/uploads/articles_xml/1678-4170-abc-122-09-e20250624-50624/1678-4170-abc-122-09-e20250624-50624-en.pdf) — The Brazilian hypertension guideline advises aiming for a waist below 102 cm in men and 88 cm in women.
 
-**Women · ✅ Yes**
+**Men · ❌ Opposed**
 
-Reducing waist circumference in women toward the lower end of the described range generally aligns with recommendations to reduce abdominal adiposity and cardiometabolic risk.
+Aiming below 102 cm opposes the supported increase from 102 to 107.62 cm in men.
 
-*Repeat · Yes.* Reducing waist circumference toward the lower end of the described range is generally consistent with recommendations to reduce abdominal adiposity and cardiometabolic risk.
+*Repeat · Opposed.* The target below 102 cm favors reducing waist circumference between 102 and 107.62 cm, where the supported curve favors increasing it.
+
+**Women · ✅ Supported in part**
+
+Aiming below 88 cm agrees with the supported decrease in women, and neither listed recommendation opposes that direction.
+
+*Repeat · Supported in part.* The target below 88 cm favors reducing waist circumference over a supported interval, consistent with the curve favoring smaller waists.
 
 ---
 
-**[Waist-to-height ratio](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/31/men)**
+**[Waist-to-height ratio](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#review/31/men)**
 
 For waist-to-height ratio, survival was longest near 0.61 in men. Both lower and higher readings were associated with shorter survival. Lower waist-to-height ratio was associated with longer survival, down to 0.59 in women. The apparent decrease in survival below that value was uncertain.
 
-**Men · ⚠️ Controversial**
+[NICE overweight and obesity · NG246, recommendations 1.9.1–1.9.6 and box 1](https://www.nice.org.uk/guidance/ng246/chapter/Identifying-and-assessing-overweight-obesity-and-central-adiposity) — NICE recommends measuring weight and height for BMI in adults and, below a BMI of 35, waist for the waist-to-height ratio to assess central adiposity.
 
-Reducing excessive waist-to-height ratios is generally recommended, but increasing lower ratios toward 0.61 conflicts with established guidance favoring lower central adiposity.
+[NICE overweight and obesity · NG246, 1.9.15](https://www.nice.org.uk/guidance/ng246/chapter/Identifying-and-assessing-overweight-obesity-and-central-adiposity) — NICE advises adults to keep waist circumference below half their height (ratio below 0.5).
 
-*Repeat · Controversial.* Reducing a high waist-to-height ratio is generally recommended, but increasing a lower ratio toward 0.61 conflicts with established guidance favoring lower central adiposity.
+**Men · ❌ Opposed**
 
-**Women · ✅ Yes**
+NICE recommends reducing ratios above 0.5 to below 0.5, opposing the supported increase from 0.55 to 0.6137.
 
-Reducing elevated waist-to-height ratios is consistent with established recommendations to reduce central adiposity and cardiometabolic risk, while the findings below 0.59 remain uncertain.
+*Repeat · Opposed.* NICE recommends a ratio below 0.5, opposing the supported increase from 0.55 to 0.6137 in men.
 
-*Repeat · Yes.* Reducing an elevated waist-to-height ratio toward 0.59 is consistent with established recommendations to reduce central adiposity, and the findings do not establish harm from further reductions.
+**Women · ✅ Supported in part**
+
+NICE’s goal below 0.5 agrees with the supported decrease from 0.85959 to 0.58817, and the curve below 0.58817 is uncertain.
+
+*Repeat · Supported in part.* NICE recommends a ratio below 0.5, agreeing with the supported decrease from 0.85959 to 0.58817 in women.
 
 ---
 
-**[Waist-to-hip ratio](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/32/men)**
+**[Waist-to-hip ratio](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#review/32/men)**
 
 Lower waist-to-hip ratio was associated with longer survival, down to 0.99 in men and 0.74 in women. The apparent decrease in survival below 0.99 in men was uncertain.
 
-**Men · ✅ Yes**
+[ACSM exercise testing and prescription · 12th edition, chapter 3, girths and box 3.3](https://acsm.org/education-resources/books/guidelines-exercise-testing-prescription/) — ACSM uses waist and maximal buttock circumference together to assess body-fat distribution and related risk in adults. The girth is specified for the ratio.
 
-Lowering an elevated waist-to-hip ratio toward 0.99 is generally consistent with reducing abdominal adiposity and associated cardiometabolic risks, although the survival trend below 0.99 remains uncertain.
+**Men · – No direction found**
 
-*Repeat · Yes.* Lowering an elevated waist-to-hip ratio toward 0.99 is consistent with reducing abdominal adiposity and cardiometabolic risk, while the uncertain findings below 0.99 do not undermine this direction.
+No direction of change for waist-to-hip ratio is listed in the supplied extract.
 
-**Women · ✅ Yes**
+*Repeat · No direction found.* Context #13 specifies how to measure waist-to-hip ratio but lists no direction of change for men.
 
-Lowering an elevated waist-to-hip ratio toward 0.74 is generally consistent with evidence linking lower abdominal adiposity to better cardiometabolic health and longevity.
+**Women · – No direction found**
 
-*Repeat · Yes.* Lowering an elevated waist-to-hip ratio toward 0.74 is consistent with evidence linking lower abdominal adiposity to reduced cardiometabolic risk and mortality.
+No direction of change for waist-to-hip ratio is listed in the supplied extract.
+
+*Repeat · No direction found.* Context #13 specifies how to measure waist-to-hip ratio but lists no direction of change for women.
 
 ---
 
-**[Waist-to-thigh circumference ratio](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/7048/men)**
+**[Waist-to-thigh circumference ratio](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#review/7048/men)**
 
 Lower waist-to-thigh ratio was associated with longer survival, down to 1.9 in men and 1.4 in women. The apparent decrease in survival below 1.9 in men was uncertain.
 
-**Men · ✅ Yes**
+[EASL–EASD–EASO fatty liver disease · Table 7, obesity in metabolic fatty liver disease](https://easlcampus.eu/sites/default/files/2024-08/EASL_CPGs_management_of_MASLD.pdf#page=15) — The guideline supports assessing fat distribution. Adult investigations compared this particular waist-to-thigh ratio with intra-abdominal fat measured on CT in both sexes. It is an approximate regional proxy. The reference recommends no target for the ratio itself.
 
-Lowering the waist-to-thigh ratio toward 1.9 is generally consistent with reducing abdominal adiposity and preserving thigh muscle mass, both associated with better health and longevity.
+**Men · – No direction found**
 
-*Repeat · Yes.* Lowering the waist-to-thigh ratio toward 1.9 is generally consistent with reducing abdominal adiposity and preserving thigh muscle mass, both of which favor metabolic health.
+No direction of change is listed for waist-to-thigh ratio or the intra-abdominal fat it approximates.
 
-**Women · ✅ Yes**
+*Repeat · No direction found.* No listed recommendation specifies a direction of change for waist-to-thigh ratio or the regional fat state it measures.
 
-Lowering the waist-to-thigh ratio toward 1.4 is generally consistent with reducing abdominal adiposity and preserving protective lower-body mass, both associated with better cardiometabolic health.
+**Women · – No direction found**
 
-*Repeat · Yes.* Lowering the waist-to-thigh ratio toward 1.4 is generally consistent with reducing abdominal adiposity and maintaining protective lower-body tissue, both of which favor metabolic health.
+No direction of change is listed for waist-to-thigh ratio or the intra-abdominal fat it approximates.
+
+*Repeat · No direction found.* No listed recommendation specifies a direction of change for waist-to-thigh ratio or the regional fat state it measures.
 
 ---
 
-**[Weight-adjusted waist index (WWI)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/7052/men)**
+**[Weight-adjusted waist index (WWI)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#review/7052/men)**
 
 Lower weight-adjusted waist index was associated with longer survival, down to 10.9 cm/√kg in men and 9.4 cm/√kg in women. The apparent decrease in survival below 10.9 cm/√kg in men was uncertain.
 
-**Men · ✅ Yes**
+[EASL–EASD–EASO fatty liver disease · Table 7, body composition in adults with metabolic fatty liver disease](https://easlcampus.eu/sites/default/files/2024-08/EASL_CPGs_management_of_MASLD.pdf#page=15) — The societies support body composition assessment. CT comparisons in adults link this weight-normalized waist to more abdominal fat and less muscle. It reflects both tissues, so the same reading may arise in several ways.
 
-Lowering an elevated weight-adjusted waist index toward the suggested range is generally consistent with reducing abdominal adiposity and cardiometabolic risk, although further reductions below 10.9 cm/√kg have uncertain benefits.
+**Men · – No direction found**
 
-*Repeat · Yes.* Lowering an elevated weight-adjusted waist index toward the suggested range is generally consistent with reducing abdominal adiposity and associated cardiometabolic risks.
+No listed recommendation specifies a direction of change for weight-adjusted waist index in community men.
 
-**Women · ✅ Yes**
+*Repeat · No direction found.* No direction of change is listed for weight-adjusted waist index.
 
-Lowering an elevated weight-adjusted waist index toward the suggested range is generally consistent with reducing abdominal adiposity and improving cardiometabolic health.
+**Women · – No direction found**
 
-*Repeat · Yes.* Lowering an elevated weight-adjusted waist index toward the suggested range is generally consistent with reducing abdominal adiposity and improving cardiometabolic health.
+No listed recommendation specifies a direction of change for weight-adjusted waist index in community women.
+
+*Repeat · No direction found.* No direction of change is listed for weight-adjusted waist index.
 
 ---
 
-**[White blood cell count (blood)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/108/men)**
+**[White blood cell count (blood)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#review/108/men)**
 
 Lower white blood cell count was associated with longer survival, down to 3,340 cells/µL in men and 3,100 cells/µL in women.
 
-**Men · ❌ No**
+[Alzheimer’s Association cognitive evaluation · Tier 1 cognitive laboratory evaluation, p. 9 and table 5](https://rcastoragev2.blob.core.windows.net/7475fe1cd24842991c8863259d1647aa/ALZ-21-e14333.PMC12173843.pdf#page=9) — The Alzheimer’s Association calls for a complete blood count with differential when evaluating adults with cognitive symptoms. This value is part of the basic count and red-cell indices. Optional analyzer outputs require separate evidence.
 
-Although lower white blood cell counts may reflect less chronic inflammation, deliberately lowering counts toward 3,340 cells/µL is not generally recommended because low counts may indicate impaired immune function and a causal survival benefit is unproven.
+**Men · – No direction found**
 
-*Repeat · No.* Although lower white blood cell counts may reflect reduced inflammation, deliberately lowering counts into the leukopenic range is not generally recommended because it may compromise immune defenses.
+The extract recommends measuring white blood cell count but lists no direction of change.
 
-**Women · ❌ No**
+*Repeat · No direction found.* The extract recommends measuring a complete blood count but lists no direction of change for white blood cell count.
 
-Although lower white blood cell counts may reflect less chronic inflammation, deliberately lowering counts toward 3,100 cells/µL is not generally recommended because low counts may indicate impaired immune function and a causal survival benefit is unproven.
+**Women · – No direction found**
 
-*Repeat · No.* Although lower white blood cell counts may reflect reduced inflammation, deliberately lowering counts into the leukopenic range is not generally recommended because it may compromise immune defenses.
+The extract recommends measuring white blood cell count but lists no direction of change.
+
+*Repeat · No direction found.* The extract recommends measuring a complete blood count but lists no direction of change for white blood cell count.

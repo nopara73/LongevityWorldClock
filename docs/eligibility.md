@@ -1,6 +1,6 @@
 # Mortality rankings and decisions
 
-> This page describes the [v2026-12-25.5 clock](https://github.com/nopara73/LongevityWorldClock/tree/v2026-12-25.5). For the current Steps 12 and 13, see the [survival study](../research/README.md).
+> This page describes the [v2026-12-25.5 clock](https://github.com/nopara73/LongevityWorldClock/tree/v2026-12-25.5). For the current screening through Step 13, see the [survival study](../research/README.md).
 
 The first two tables show all measurements with linked observations, including tests where too few people could be compared. The [medical evidence](#medical-evidence) and the [disposition](#disposition) show how far each measurement went.
 

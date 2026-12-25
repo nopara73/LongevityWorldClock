@@ -1,79 +1,36 @@
-# Require a medically defensible direction of improvement
+# Exclude conflicts with recommendations
 
-According to the [fitted curve](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#test/20/men), men aged 60 with a 108 cm waist lived longer on average than men of the same age with a 90 cm waist.
+[NICE advises adults to keep their waist below half their height](https://www.nice.org.uk/guidance/ng246/chapter/Identifying-and-assessing-overweight-obesity-and-central-adiposity). For men aged 60, our fitted curve predicted longer survival at a waist-to-height ratio of 0.61 than at 0.50. For a man 180 cm tall, that’s a waist of about 110 cm versus 90 cm.
 
-Should a man with a 90 cm waist try to make it larger? Step 12 compared different men. It can’t tell us what would happen if one man gained weight.
+**Does any of our 100 sources recommend moving in the opposite direction?**
 
-We exclude relationships that contradict established medical knowledge or where the desirable direction of change is medically controversial.
+We dropped the [men’s result](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#review/31/men). In [women](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#review/31/women), a smaller waist went with longer survival down to a ratio of 0.59. Below that, the evidence was too weak to tell. We kept the women’s result.
 
-### How we judged the direction
-
-We translated each curve into a short description. When both sexes passed Step 12, we showed the two results together. We asked GPT-6.3 Astra to judge each sex separately. Here is the complete example, followed by the model’s answers.
-
-**[Waist circumference](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/20/men)**
-
-For waist circumference, survival was longest near 108 cm in men. Both lower and higher readings were associated with shorter survival. Smaller waist circumference was associated with longer survival, down to 69.4 cm in women.
-
-Would you generally recommend optimizing this biomarker in the direction suggested by our findings? Judge only the direction of change across the range described. Do not require the exact numerical optimum to be an established target.
-
-**Men · ❌ No**
-
-Increasing waist circumference toward 108 cm in men with smaller waists would generally conflict with recommendations to reduce abdominal adiposity and cardiometabolic risk.
-
-**Women · ✅ Yes**
-
-Reducing waist circumference in women toward the lower end of the described range generally aligns with recommendations to reduce abdominal adiposity and cardiometabolic risk.
-
-The numbers illustrate the [fitted curves](../research/methods.md#translating-the-curve-into-readings), usually at age 60. They don’t establish personal targets.
-
-Only **Yes** passed. Of the 203 judgments across 112 biomarkers, 104 were Yes, 32 were No and 67 were Controversial.
-
-### How often did the answer change?
-
-We fixed every prompt before the first run. Then we asked twice, starting each call with an empty history and no tools. We kept the model and its low reasoning setting the same. We decided in advance to use the first answer for selection.
-
-| Group | Same verdict | Same pass or exclude decision |
-|---|---:|---:|
-| Overall | 185/203 (91.1%) | 194/203 (95.6%) |
-| Men | 92/101 (91.1%) | 97/101 (96.0%) |
-| Women | 93/102 (91.2%) | 97/102 (95.1%) |
-
-A switch between No and Controversial changes the verdict but leaves the decision unchanged. In **9 of 203 cases**, using the second answer would have changed which associations passed.
-
-[See every disagreement](../research/agreement.md#every-disagreement) · [Read both answers for every biomarker](../research/medical.md)
-
-This measures how often the model repeated itself. No clinician independently reviewed the decisions. We knew some of the associations when we chose the wording.
+A recommendation to measure [creatinine](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#review/109/men) helped it pass Step 9. We found no advice to change it in the opposite direction, so it also passed here. That doesn’t make lower creatinine a treatment goal.
 
 ### Painful losses
 
-**[Total cholesterol](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/95/men)**
+| Biomarker | Excluded in | Where the directions disagree |
+|---|---|---|
+| [Body weight](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#review/19/men) | Both | Survival rose with weight up to 95.4 kg in men and 78.8 kg in women. This includes gains from a healthy weight that [WCRF advises avoiding](https://www.wcrf.org/research-policy/evidence-for-our-recommendations/be-a-healthy-weight/). |
+| [Body mass index](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#review/27/men) | Both | Survival rose across the healthy BMI range toward 30.7 kg/m² in men and 30.1 kg/m² in women. [WCRF](https://www.wcrf.org/research-policy/evidence-for-our-recommendations/be-a-healthy-weight/) advises staying near the lower end of 18.5–24.9. |
+| [Total cholesterol](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#review/95/men) | Both | Survival rose above 200 mg/dL, up to 232 mg/dL in men and 248 mg/dL in women. The [Alzheimer’s Association](https://pmc.ncbi.nlm.nih.gov/articles/PMC12173843/) promotes untreated levels below 200 in prevention counseling. |
+| [Non-HDL cholesterol](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#review/96/men) | Both | Survival rose toward 188 mg/dL in men and 185 mg/dL in women. [Japanese prevention guidance, Step 4C](https://www.jstage.jst.go.jp/article/jat/31/6/31_GL2022/_html/-char/en) aims below 170 at moderate risk and below 150 at high risk. |
+| [Waist circumference](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#review/20/men) | Men | Survival rose as waist size increased past the [Brazilian guideline’s](https://journals.cardiol.br/wp-content/uploads/articles_xml/1678-4170-abc-122-09-e20250624-50624/1678-4170-abc-122-09-e20250624-50624-en.pdf) 102 cm limit toward 108 cm. |
+| [Waist-to-height ratio](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#review/31/men) | Men | The rise continued past [half one’s height](https://www.nice.org.uk/guidance/ng246/chapter/Identifying-and-assessing-overweight-obesity-and-central-adiposity) to 0.61. |
+| [Relative fat mass](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#review/6636/men) | Men | Another way to express waist relative to height. In men, [a ratio of 0.50](https://www.nice.org.uk/guidance/ng246/chapter/Identifying-and-assessing-overweight-obesity-and-central-adiposity) converts to 24%. Survival rose beyond it to 31.4%. |
+| [Ferritin](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#review/126/women) | Women | Survival rose as ferritin fell to 5.1 ng/mL, well into the [iron deficiency range](https://www.who.int/publications/i/item/9789240000124). [ESPEN](https://www.espen.org/files/ESPEN-Guidelines/ESPEN_practical_guideline_Clinical_nutrition_and_hydration_in_geriatrics.pdf) advises correcting deficiency in older adults. In men the evidence stopped at 256 ng/mL. |
 
-For total cholesterol, survival was longest near 232 mg/dL in men. Both lower and higher readings were associated with shorter survival. Higher total cholesterol was associated with longer survival, up to 248 mg/dL in women. The apparent decrease in survival above that value was uncertain.
+These comparisons use the fitted curves at age 60. They compare different people. They cannot tell us what would happen if one person changed a measurement.
 
-**Men · ❌ No**
+We checked 201 relationships separately by sex. We found [opposing advice in 12](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#step-13/opposite), [support in 8](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#step-13/aligned) and [no applicable direction in 181](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#step-13/silent). Some [source texts](../research/sources.md) were incomplete. A second reading agreed on 201 of 201 decisions.
 
-Although lowering elevated cholesterol is generally beneficial, intentionally raising lower cholesterol toward the observed survival optimum is not supported by established cardiovascular evidence.
+[Compare the two readings](../research/agreement.md) · [See the passages and decisions](../research/medical.md)
 
-**Women · ❌ No**
+We started with 111 biomarkers with a mortality association. We kept [94 in men](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#step-13/kept?sex=men) and [95 in women](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#step-13/kept?sex=women). 82 passed in both.
 
-Intentionally increasing total cholesterol toward 248 mg/dL is not generally recommended, as higher atherogenic cholesterol increases cardiovascular risk despite the observed survival association.
+**[107 biomarkers](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#step-13/kept) remain.**
 
-**[Serum creatinine](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/109/men)**
-
-Lower serum creatinine was associated with longer survival, down to 0.6 mg/dL in men and 0.44 mg/dL in women.
-
-**Men · ⚠️ Controversial**
-
-Lower creatinine can reflect better kidney function, but reductions toward the lower end of this range may reflect muscle loss rather than improved health.
-
-**Women · ⚠️ Controversial**
-
-Lower creatinine can indicate better kidney function, but very low levels may reflect reduced muscle mass or malnutrition, making deliberate lowering questionable.
-
-We started with 112 biomarkers with a mortality association. We kept [53 in men](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#step-13/kept?sex=men) and [51 in women](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#step-13/kept?sex=women). 42 passed in both.
-
-**[62 biomarkers](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#step-13/kept) remain.**
-
-This screening ends here. The [published equations](https://github.com/nopara73/LongevityWorldClock/tree/v2026-12-25.5) use the [screening that produced them](https://github.com/nopara73/LongevityWorldClock/blob/v2026-12-25.5/docs/direction.md).
+The [published equations](https://github.com/nopara73/LongevityWorldClock/tree/v2026-12-25.5) use the [screening that produced them](https://github.com/nopara73/LongevityWorldClock/blob/v2026-12-25.5/docs/direction.md).
 
 [Continue with the published clock → v2026-12-25.5, Step 14](https://github.com/nopara73/LongevityWorldClock/blob/v2026-12-25.5/docs/model.md)

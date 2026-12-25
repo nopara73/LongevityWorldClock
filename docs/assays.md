@@ -1,6 +1,6 @@
 # Assays, units and comparable readings
 
-> This page describes the [v2026-12-25.5 clock](https://github.com/nopara73/LongevityWorldClock/tree/v2026-12-25.5). For the current Steps 12 and 13, see the [survival study](../research/README.md).
+> This page describes the [v2026-12-25.5 clock](https://github.com/nopara73/LongevityWorldClock/tree/v2026-12-25.5). For the current screening through Step 13, see the [survival study](../research/README.md).
 
 The name of a test often leaves out the part that determines whether two surveys can be combined. The first reading from a seated blood pressure exam and the first arm reading from an ankle circulation study are a case in point. Both use mmHg. One is taken sitting up and the other lying down, with a different instrument.
 
