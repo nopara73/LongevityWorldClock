@@ -10,8 +10,8 @@ With 13 readings the search reached 64.819%. With 14 it reached 64.935%, just 0.
 
 | Group | Full C | Chosen C | Inputs for 90% | 95% | 99% |
 |---|---:|---:|---:|---:|---:|
-| [Men](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.2#panel/men) | 0.6567 | 0.6493 | 8 | **14** | 26 |
-| [Women](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.2#panel/women) | 0.6438 | 0.6376 | 12 | **17** | 20 |
+| [Men](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.3#panel/men) | 0.6567 | 0.6493 | 8 | **14** | 26 |
+| [Women](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.3#panel/women) | 0.6438 | 0.6376 | 12 | **17** | 20 |
 
 At each size we kept up to ten promising combinations and tried swaps. We refitted the leading combination and scored it on people left out of fitting. Five groups took turns as that check. A larger budget could replace earlier choices.
 
@@ -21,16 +21,16 @@ A strong predictor on its own may add little to the readings already selected. T
 
 [Every budget and selected combination](full-results.md)
 
-Explore the evidence · [Men](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.2#panel/men) · [Women](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.2#panel/women)
+Explore the evidence · [Men](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.3#panel/men) · [Women](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.3#panel/women)
 
 ## Finalists left out of the shorter equations
 
-- [Grip strength](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.2#test/53/men) (men) — C = 0.602 on 3,089 pairs.
-- [Combined handgrip strength](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.2#test/7074/men) (men) — C = 0.669 on 923 pairs.
-- [Systolic blood pressure (resting mean)](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.2#test/7/men) (men) — C = 0.541 on 44,725 pairs.
-- [Hemoglobin A1c](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.2#test/87/men) (men) — C = 0.569 on 29,237 pairs.
-- [C-reactive protein (CRP / hs-CRP)](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.2#test/1125/men) (men) — C = 0.581 on 27,153 pairs.
-- [FEV₁ (best baseline value)](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.2#test/81/women) (women) — C = 0.619 on 18,664 pairs.
-- [Forced vital capacity (best baseline value)](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.2#test/82) (both sexes) — C = 0.588 on 18,838 pairs in men and 0.604 on 18,575 pairs in women.
+- [Grip strength](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.3#test/53/men) (men) — C = 60.2% on 3,089 pairs.
+- [Combined handgrip strength](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.3#test/7074/men) (men) — C = 66.9% on 923 pairs.
+- [Systolic blood pressure (resting mean)](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.3#test/7/men) (men) — C = 54.1% on 44,725 pairs.
+- [Hemoglobin A1c](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.3#test/87/men) (men) — C = 56.9% on 29,237 pairs.
+- [C-reactive protein (CRP / hs-CRP)](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.3#test/1125/men) (men) — C = 58.1% on 27,153 pairs.
+- [FEV₁ (best baseline value)](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.3#test/81/women) (women) — C = 61.9% on 18,664 pairs.
+- [Forced vital capacity (best baseline value)](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.3#test/82) (both sexes) — C = 58.8% on 18,838 pairs in men and 60.4% on 18,575 pairs in women.
 
 [Next → Check for U-shaped curves and plateaus](risk-curves.md)
