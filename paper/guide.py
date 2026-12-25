@@ -385,7 +385,9 @@ def guide(info, study):
 
     Take two men of the same age. We found that the man with the weaker grip was more likely to die first.
 
-    We tested that prediction on men we hadn’t used to discover the pattern. Across {grip["pairs"]:,} pairs, we got it right **{grip["c"]:.1%}** of the time. A coin toss would average **50%**.
+    We used **five-fold cross-validation**. We split the men into five groups and used each group in turn to test the pattern we learned from the other four.
+
+    Across {grip["pairs"]:,} pairs, we got it right **{grip["c"]:.1%}** of the time. A coin toss would average **50%**.
 
     That percentage is the **C-index**. A correct prediction earns one point, a tie earns half a point and a wrong prediction earns nothing.
 
@@ -417,7 +419,7 @@ def guide(info, study):
 
     We matched age in whole years, used all available follow-up and excluded pairs with equal follow-up times. We weighted pairs to account for how the studies sampled people.
 
-    We split the development sample into five groups. We learned the curve from four groups and tested it on the fifth. Each group took a turn where we had enough pairs. We reserved two other samples for testing the finished clock.
+    We ran cross-validation separately for men and women wherever we had enough pairs. We reserved two other samples for testing the finished clock.
 
     The C-index gives a narrow win and a wide win the same credit. The second test also uses the size of the gap between risk scores. We tested the average gap across all comparable development pairs, allowing for repeated appearances by the same people, the survey design and the choice of curve.
 
