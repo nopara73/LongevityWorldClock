@@ -433,12 +433,12 @@ EXAMPLES = {
         Example(
             19,
             "Body weight",
-            "Height, muscle and fat contribute to weight. A general direction of improvement is hard to defend.",
+            "Losing muscle and losing fat can look the same on a scale.",
         ),
         Example(
             36,
             "Fat-free mass index",
-            "Earlier death at both ends. We could justify concern about low lean mass but could not justify penalizing high values of this estimate.",
+            "People at both extremes tended to die earlier. We couldn’t justify giving someone a worse score for having more lean mass.",
         ),
         Example(
             110,
@@ -448,18 +448,18 @@ EXAMPLES = {
         Example(
             545,
             "Rate-corrected QT interval",
-            "The data favored shorter intervals. A pathologically short interval is also a concern.",
+            "Our predictions favored shorter intervals, even though an unusually short interval on an ECG can also be a warning sign.",
         ),
         Example(
             27,
             "Body mass index",
-            "The low end of the curve remained uncertain. We needed evidence for both ends.",
+            "We found a clear pattern at high BMI only. We needed evidence at both ends.",
             "women",
         ),
         Example(
             8,
             "Diastolic blood pressure",
-            "The curve passed the overall test, but neither side of its dip gave clear evidence alone.",
+            "The whole curve predicted mortality. When we checked low and high readings separately, neither result was clear.",
             "women",
         ),
     ],
@@ -504,11 +504,11 @@ def panel_examples(cat):
             continue
         label = record["name"]
         note = (
-            "C = "
+            "Used alone, it got "
             + " and ".join(
                 "{"
                 + s
-                + "_c} on {"
+                + "_c} right across {"
                 + s
                 + "_pairs} pairs"
                 + (" in " + s if len(omitted) > 1 else "")
