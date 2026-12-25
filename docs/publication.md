@@ -2,6 +2,12 @@
 
 The [workflow](../.github/workflows/paper.yml) tests contributions on pull requests and on pushes to `master`. It publishes on `master` after a successful push or a manual **Paper and equations** run. A pull request can only run the checks. A newer source commit supersedes a queued one. Release jobs are serialized.
 
+## Publishing just the mortality study
+
+With [the screening lock](../research/scope.json) in place, the workflow runs the [Step 12–13 checks](../research/reproduce.md) and skips the clock jobs. Actions reads contributors from GitHub and issues a separate UTC tag of the form `screening-vYYYY-MM-DD.N`. The supplement, offline reader and checksums ship as a separate prerelease so the clock remains the latest full release. The publication commit records the source and pinned clock in `research/release.json`.
+
+Pages serves the supplement at `screening/<tag>/` and the newest one at `screening/`. It copies the existing calculator and clock study directly from their pinned release. The workflow compares the live files to the downloads. The instructions below apply to a full clock release.
+
 ## What a release identifies
 
 * The version is `vYYYY-MM-DD.N` in UTC. The first release on 20 December 2026 reserves 1 and 2 and starts at 3. On every other date numbering starts at 1. The [versioner](../paper/metadata.py) takes the next integer after all matching tags, releases and the previous publication record. It never overwrites a tag.

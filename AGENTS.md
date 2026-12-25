@@ -10,6 +10,12 @@ Start with the question or requested change. Read only the relevant source and g
 - **Code.** Run focused tests for changed behavior and affected callers. Add regression coverage for bugs. Skip local full builds and suites already covered by Actions unless needed to resolve a specific risk.
 - **Research.** Follow the [research rules](docs/research-rules.md) for inventory, screening, analysis and scoring. [Rerun only affected steps](docs/reproduce.md#rerun-a-changed-step). Trace changed inputs and methods through dependent results and claims. Leave unaffected studies alone.
 
+While [the screening study](research/scope.json) is active, change and publish Steps 12 and 13 independently. Keep the existing clock, calculator and Steps 14–21 pinned to their own screening until the author asks to resume. Use the [scoped checks](research/reproduce.md).
+
+## Step 13 reviewer
+
+For fresh judgments, use the lightest general-purpose model in the newest available generation that can perform the task, at its lowest reasoning setting. [Freeze the model, prompt and settings](docs/research-rules.md). Freeze the survival descriptions and question about the direction of change before running two independent, tool-free passes. Each request covers one biomarker, with separate verdicts and reasons for the eligible sexes. Only “Yes” in the first pass qualifies. Report the repeat’s agreement and every difference. Reproduce the decisions by replaying the recorded inputs and answers. Never silently switch models or substitute the authoring agent’s opinion.
+
 ## Publication
 
 Keep person-level data, local paths and credentials out of Git. Use synthetic examples. Never transmit or store a visitor's measurements.

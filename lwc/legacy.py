@@ -14,7 +14,7 @@ def nhefs():
         n: (int(a) - 1, int(a) - 1 + int(width))
         for a, n, width in re.findall(r"@(\d+)\s+(\w+)\s+\$CHAR(\d+)\.", text.split(";")[1])
     }
-    keys = "SEQNUM CVITALST DTLKAMO DTLKAYR NEXAMMO NEXAMYR NEXAMAGE SEXSUBJ SWSP1 RVSTRTA1 REVPSU1 SWSP2 SWDP4 RVSTRTA2 REVPSU2 DTDTHMO DTDTHYR".split()
+    keys = "SEQNUM CVITALST DTLKAMO DTLKAYR NEXAMMO NEXAMYR NEXAMAGE NDOBMO NDOBYR SEXSUBJ SWSP1 RVSTRTA1 REVPSU1 SWSP2 SWDP4 RVSTRTA2 REVPSU2 DTDTHMO DTDTHYR".split()
     d = pd.read_fwf(RAW / "n92vitl.txt", colspecs=[spec[k] for k in keys], names=keys).set_index(
         "SEQNUM"
     )
@@ -27,6 +27,10 @@ def nhefs():
     d["dead"] = d.CVITALST.eq(3).astype(int).where(ok)
     d["months"] = ((d.DTLKAYR - d.NEXAMYR) * 12 + d.DTLKAMO - d.NEXAMMO).where(ok)
     d["age"] = d.NEXAMAGE
+    elapsed = 12 * (1900 + d.NEXAMYR - d.NDOBYR) + d.NEXAMMO - d.NDOBMO
+    agree = (elapsed - 12 * d.age).between(0, 12) & d.NDOBMO.between(1, 12)
+    d["exam_age"] = (elapsed / 12).where(agree, d.age)
+    d.drop(columns=["NDOBMO", "NDOBYR"], inplace=True)
     d["sex"] = d.SEXSUBJ
     d["weight"] = d.SWSP2.where(d.SWSP2.gt(0), d.SWDP4)
     d["stratum"] = d.RVSTRTA2

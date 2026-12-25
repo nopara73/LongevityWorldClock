@@ -245,10 +245,10 @@ Just point your clanker at this repository, tell it what you’d change and let 
     steps[12], description = steps[12].split("<br>")
     assert (
         steps[12]
-        == "13. [Require consistency with established medical knowledge](docs/direction.md)"
+        == "13. [Require a medically defensible direction of improvement](docs/direction.md)"
     )
     assert description == (
-        "If our data suggest that higher LDL cholesterol is better, we’d rather question our data than recommend raising LDL cholesterol. "
+        "We exclude relationships that contradict established medical knowledge or where the desirable direction of change is medically controversial. "
         f"[{study.survivors[12]:,} biomarkers]({metadata.reader(INFO, 'step-13/kept')}) remain."
     )
     assert all("<br>" not in step for step in steps[13:])

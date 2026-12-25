@@ -25,7 +25,7 @@ CHAPTERS = [
     ("Require a dedicated systematic review or meta-analysis", "reviews", "Reviews"),
     ("Acquire age and mortality data", "surveys", "Data"),
     ("Require predictive value for mortality", "screen", "Mortality"),
-    ("Require consistency with established medical knowledge", "direction", "Medical evidence"),
+    ("Require a medically defensible direction of improvement", "direction", "Medical evidence"),
     ("Count the readings behind each biomarker", "model", "Inputs"),
     ("Estimate missing measurements and check the estimates", "missing", "Missing readings"),
     ("Group biomarkers that carry similar information", "groups", "Shared information"),

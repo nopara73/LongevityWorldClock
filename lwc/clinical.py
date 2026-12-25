@@ -75,6 +75,7 @@ def records(idx, name, sex, age, died, months):
     d["wave"] = name
     d["sex"] = sex
     d["age"] = np.floor(age)
+    d["exam_age"] = age
     d["dead"] = died
     d["months"] = months
     d["weight"] = d["stratum"] = 1
@@ -190,7 +191,8 @@ def health_abc():
     # One person, one contribution. Use the early visit in place of an
     # out-of-domain visit and retain the visit dates for grip strength.
     d["entry_months"] = x.ee_cvdate.clip(lower=0) * (12 / 365.25)
-    d["first_age"] = np.floor(((age * 365.25).round() - x.days2ee) / 365.25)
+    d["first_exam_age"] = ((age * 365.25).round() - x.days2ee) / 365.25
+    d["first_age"] = np.floor(d.first_exam_age)
     d["first_time"] = (days + x.days2ee).where(valid) * (12 / 365.25)
     d["first_entry"] = x.days2ee * (12 / 365.25)
     d["first_grip"] = visit("maxgrprl_y1")
@@ -200,6 +202,7 @@ def health_abc():
     d.loc[early, ["age", "months", "entry_months"]] = d.loc[
         early, ["first_age", "first_time", "first_entry"]
     ].to_numpy()
+    d.loc[early, "exam_age"] = d.loc[early, "first_exam_age"]
     later_only = [
         "v6860",
         "kg",
@@ -538,6 +541,8 @@ def single_exam(frame, x, w, k, extra):
             early, ["first_age", "first_time", "first_entry"]
         ].to_numpy()
         f.loc[early, "wave"] = HEALTH_ABC + "1"
+        if "exam_age" in f:
+            f.loc[early, "exam_age"] = f.loc[early, "first_exam_age"]
         values = x.reindex(columns=[k]).copy()
         weights = w.reindex(columns=[k]).copy()
         values.loc[early, k] = frame.loc[early, field]
@@ -553,6 +558,8 @@ def single_exam(frame, x, w, k, extra):
         return frame, x.reindex(columns=[k]), w.reindex(columns=[k])
     f = frame.copy()
     f.loc[ids, ["age", "months"]] = first.loc[ids, ["age", "months"]].to_numpy()
+    if "exam_age" in f:
+        f.loc[ids, "exam_age"] = f.loc[ids, "age"]
     values = x.reindex(columns=[k]).copy()
     weights = w.reindex(columns=[k]).copy()
     values.loc[ids, k] = first.loc[ids, "valuenum"]

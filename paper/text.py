@@ -10,6 +10,8 @@ from .metadata import CALCULATOR, FULL, PDF, TOOL, download, reader
 from .steps import GROUPS, STEPS
 from .study import LABELS, SIDES, fixed, interval, signed, value
 
+DIRECTION = "We exclude relationships that contradict established medical knowledge or where the desirable direction of change is medically controversial."
+
 # Author-approved Markdown shared verbatim by the paper and README.
 ABSTRACT = (
     "Siim Land, perhaps the healthiest human being alive, came up with his own set of health "
@@ -127,7 +129,7 @@ def readme(info, study):
         ),
         11: "We need to know each person’s age and sex at the time of measurement, how long they were followed and whether they died during that period.",
         12: "We can argue endlessly about what constitutes good health. Death leaves considerably less room for interpretation.",
-        13: "If our data suggest that higher LDL cholesterol is better, we’d rather question our data than recommend raising LDL cholesterol.",
+        13: DIRECTION,
     }
     for number, description in descriptions.items():
         url = reader(info, f"step-{number}/kept")
@@ -139,6 +141,34 @@ def readme(info, study):
         parts.append("\n".join(steps[first - 1 : end - 1]))
     parts.append(INDIVIDUALIZATION)
     return "\n\n".join(parts) + "\n"
+
+
+def screening_readme(original, clock, screening):
+    """Publish the active results alongside the release that supplied the equations."""
+    tag = clock["version"]
+    heading = "## Steps to reproduce"
+    if original.count(heading) != 1 or f"PDF, {tag}" not in original:
+        raise ValueError("Use the README from the pinned clock")
+    note = (
+        f"[Steps 12 and 13]({screening.url}) report the mortality screening "
+        f"([PDF]({screening.url}paper.pdf)). "
+        f"The equations above and Steps 14–21 use the "
+        f"[{tag} screening]({screening.source.replace('/tree/', '/blob/')}/docs/screen.md)."
+    )
+    current = original.replace(heading, heading + "\n\n" + note)
+    for step in (12, 13):
+        title, slug = STEPS[step - 1]
+        before = next(line for line in original.splitlines() if line.startswith(f"{step}. ["))
+        description = DIRECTION if step == 13 else before.split("<br>", 1)[1].rsplit(" [", 1)[0]
+        count = screening.count(step)["either"]
+        updated = (
+            f"{step}. [{title}](docs/{slug}.md)<br>{description} "
+            f"[{count:,} biomarkers]({screening.url}#step-{step}/kept) remain."
+        )
+        if current.count(before) != 1:
+            raise ValueError(f"Check the retained list at Step {step}")
+        current = current.replace(before, updated)
+    return current
 
 
 def calculations(formula, example):

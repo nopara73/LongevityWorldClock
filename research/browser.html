@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Survival by biomarker · Longevity World Clock</title>
+<style>
+:root{--ink:#12343a;--muted:#49646b;--paper:#fff;--tint:#eef5f3;--line:#d4e3e0;--teal:#006b5e;--amber:#96511c;--purple:#684a90;--soft:#faf5ea;--accent:var(--teal);--fill:#d2ece3;--serif:Georgia,'Times New Roman',serif;color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:#f6f9f8}
+a{color:var(--teal);text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+button,input,select{font:inherit;color:inherit;border:1px solid var(--line);border-radius:6px;background:white}
+button,select,summary{cursor:pointer}
+button:hover,select:hover{background:#f3f7f6}
+button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible,select:focus-visible{outline:3px solid #b47019;outline-offset:2px}
+button{padding:7px 11px;font-weight:600}
+main,.bar{max-width:1370px;margin:auto;padding-inline:clamp(16px,3.8vw,60px)}
+nav{background:var(--paper);border-bottom:1px solid var(--line)}
+.bar,.tools,.tabs,.outcome,.checks,.bySex,.section,.navlinks,.labelrow,footer{display:flex;align-items:center}
+.bar{min-height:66px;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-block:13px}
+.brand,.navlinks a{text-decoration:none;font-weight:650}
+.brand{display:flex;align-items:center;gap:10px;font-size:14px;letter-spacing:1.1px;text-transform:uppercase}
+.brand:before{content:"";width:32px;height:6px;border-right:7px solid #aa5720;background:linear-gradient(to right,var(--teal) 0 27px,transparent 27px)}
+.navlinks{gap:19px;font-size:14px;flex-wrap:wrap}
+.navlinks a:hover,.brand:hover{text-decoration:underline}
+header{padding:30px 0 25px}
+h1,h2,h3,p,dl{margin:0}
+h1,h2{font:normal clamp(32px,4vw,52px)/1.14 var(--serif);letter-spacing:-.027em}
+header>p{color:var(--muted);font-size:16px;max-width:80ch;margin-top:10px}
+h2{font-size:clamp(27px,3.3vw,40px);overflow-wrap:anywhere}
+h3{font-size:18px;font-weight:680}
+p{max-width:78ch}
+.kicker,dt,.mini,.pill,.mhead{font-weight:650;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--muted)}
+.kicker{color:var(--accent);margin-bottom:6px}
+.kicker span,.checks dt span{text-transform:none;letter-spacing:0}
+.tabs{gap:0;border:1px solid var(--line);background:white;border-radius:10px;overflow:hidden}
+.tabs a{color:var(--muted);flex:1;display:flex;align-items:center;gap:15px;padding:14px 22px;border-right:1px solid var(--line);text-decoration:none;font-size:16px;line-height:1.23}
+.tabs a:last-child{border:none}
+.tabs a:hover{background:var(--tint)}
+.tabs a[aria-current=true]{background:#17454a;color:white}
+.tabs strong{display:block;font:normal 32px var(--serif)}
+.tabs small{display:block;font-size:11px;font-weight:660;text-transform:uppercase;letter-spacing:1px;margin-bottom:3px;opacity:.87}
+.tabs a:focus-visible{outline-offset:-3px}
+.content{display:grid;grid-template-columns:minmax(330px,31.5%) minmax(0,1fr);align-items:start;gap:20px;margin-top:20px}
+aside,article{background:var(--paper);border:1px solid var(--line);border-radius:10px}
+aside{position:sticky;top:10px;max-height:calc(100vh - 20px);display:flex;flex-direction:column;overflow:hidden}
+.filters{padding:16px 17px 12px}
+input[type=search]{padding:9px 12px;width:100%;background:#f9fbfb;border-color:#bbcfcc}
+.tools{gap:8px;margin-top:10px}
+select{min-width:0;font-size:14px;flex:1;padding:7px}
+.labelrow{margin-top:14px;justify-content:space-between;font-size:13px;color:var(--muted)}
+#reset{font-size:13px;letter-spacing:.1px;border:0;color:var(--teal);padding:2px 4px}
+#list{overflow-y:auto;scrollbar-width:thin;min-height:120px;border-top:1px solid var(--line)}
+.entry{display:grid;grid-template-columns:minmax(0,1fr) 28px 28px;gap:6px;align-items:center;padding:12px 13px 12px 17px;color:var(--ink);font-size:14px;text-decoration:none;line-height:1.34;border-bottom:1px solid #e6edec}
+.entry:hover{background:#f6faf9}
+.entry[aria-current=true]{background:#e5f2ed;box-shadow:inset 4px 0 var(--teal);font-weight:650}
+.entry:focus-visible{outline-offset:-3px}
+.entry span:first-child{overflow-wrap:anywhere}
+.hdkeys{display:flex;gap:7px}
+.hdkeys b{font-size:12px;text-align:center;width:28px}
+.badge{height:24px;border-radius:4px;display:flex;align-items:center;justify-content:center;background:#f2f4f5;color:#536369;font-size:12px;font-weight:650}
+.win{background:#d6ebe1;color:#005f51}
+.out{color:#864011;background:#fcf0e5}
+.key{padding:11px 15px;color:var(--muted);line-height:1.55;border-top:1px solid var(--line);font-size:12px}
+article{min-height:430px;padding:clamp(18px,2.3vw,34px);--accent:var(--teal)}
+article.women{--accent:var(--purple);--fill:#e9dff4}
+.bySex{gap:7px;margin:17px 0;flex-wrap:wrap}
+.bySex.top{margin:0 0 16px}
+#details .bySex.top+#judgment{padding-top:14px;margin-top:0}
+#details .bySex.top+#judgment>.kicker{margin-top:0}
+#details #judgment h2{font-size:clamp(26px,3vw,36px)}
+.bySex button{font-size:14px;display:flex;align-items:center;gap:10px;line-height:1.4;padding:8px 12px}
+.bySex span{font-weight:400;font-size:13px}
+.bySex button[aria-pressed=true]{background:var(--accent);color:white;border-color:var(--accent)}
+.bySex button:disabled{opacity:.58;cursor:default}
+.outcome{gap:9px 22px;flex-wrap:wrap;color:var(--muted);font-weight:500;font-size:14px;justify-content:space-between}
+.outcome b{font-weight:700}.jump{border:0;padding:0;color:inherit;text-decoration:underline;text-underline-offset:3px}
+.yes{color:var(--accent)}
+.no{color:var(--amber)}
+.checks{border-block:1px solid var(--line);padding-block:14px;margin:18px 0 22px;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+dt{font-size:11px;letter-spacing:.7px}
+dd{font-size:clamp(20px,2.4vw,29px);font-variant-numeric:tabular-nums;line-height:1.3;margin:3px 0 0;letter-spacing:-.7px}
+.subtle,.small,footer{font-size:14px;color:var(--muted)}
+.fig{margin:12px 0 7px;display:block;width:100%;height:auto;overflow:visible;touch-action:pan-y}
+pre{background:#f4f7f6;padding:14px;white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.65 ui-monospace,monospace}.explain.declined{border-color:var(--amber);background:var(--soft)}.explain{padding:13px 16px;border-left:3px solid var(--accent);background:#f5f8f8;font-size:15px;margin-top:16px}
+#details p{margin-top:9px}
+#judgment{margin-bottom:24px}#judgment h3{font:normal clamp(21px,2.5vw,28px)/1.24 var(--serif);overflow-wrap:anywhere}#judgment .claim{font-size:16px;line-height:1.48;margin-top:10px}
+.verdictGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(244px,100%),1fr));gap:12px;margin:20px 0 14px}
+.opinion{padding:14px 16px;background:#f4f8f7;border-top:3px solid var(--accent);border-radius:2px 2px 6px 6px}
+.opinion.exclude{border-color:#a15620;background:#fcf6ef}
+.opinion.controversial{color:#795709;border-color:#b48321;background:#fcf9ef}
+.opinion details{margin-top:10px;border-color:#c8d8d5;padding-top:8px}
+.opinion summary{font-size:14px;color:var(--muted)}
+.opinion .diff{color:#92420e;font-weight:700}
+#judgment .ask{font:normal 19px/1.35 var(--serif);color:var(--ink);margin-top:16px}
+#judgment .result{margin-top:0;font-size:16px}#judgment .reason{margin-top:7px;color:var(--ink);font-size:15px}
+#judgment details+details{margin-top:12px}#details .chapter{border-top:1px solid var(--line);padding-top:21px;margin-top:23px}
+#details a{color:var(--accent)}
+.section{justify-content:space-between;gap:6px;flex-wrap:wrap}
+.mark{display:inline-block;width:19px;background:var(--fill);height:10px;border-bottom:2px solid var(--accent);margin-right:5px}
+details{border-top:1px solid var(--line);margin-top:17px;padding-top:12px}
+summary{font-size:15px;color:var(--accent);font-weight:600}
+table{border-collapse:collapse;width:100%;font-size:14px;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+th,td{padding:8px 11px;border-bottom:1px solid var(--line)}
+td:first-child,th:first-child{padding-left:1px;text-align:left}
+th{position:sticky;top:0;background:var(--paper);color:var(--muted);font-size:12px}
+.scroller{overflow:auto;margin-top:10px;max-height:307px}
+.best td{font-weight:650;background:var(--tint)}
+.readout{min-height:44px;color:var(--accent);font-size:14px;font-weight:600;font-variant-numeric:tabular-nums;padding:9px 13px;background:#f5f8f7;border-radius:5px}
+.caption{font-size:13px;color:var(--muted);margin-top:9px}
+.method{padding:17px 0 0;margin-top:18px;border-top:1px solid var(--line);display:flex;gap:15px;flex-wrap:wrap;font-size:14px}
+#choose{display:none}
+footer{margin:24px 0 40px;gap:6px 22px;justify-content:space-between;flex-wrap:wrap}
+.empty{margin:22px;font-size:15px;color:var(--muted)}
+@media(max-width:950px){
+.content{grid-template-columns:minmax(280px,35%) minmax(0,1fr);gap:12px}.tabs a{font-size:14px;gap:9px;padding:12px}.tabs strong{font-size:29px}
+.filters{padding:13px}.entry{padding-left:13px}.checks{grid-template-columns:1fr 1fr}.navlinks{gap:12px}}
+@media(max-width:785px){
+header{padding:16px 0 13px}header>p{font-size:14px}.outcome{font-size:13px;gap:6px}.outcome span:first-child{display:none}.checks{margin:13px 0 15px;padding:11px 0}.bar{gap:6px}.tabs{align-items:stretch}.tabs a{display:block;text-align:center;padding:10px 4px 11px;font-size:12px}.tabs strong{font-size:27px}.tabs small{letter-spacing:.25px;margin:3px 0 1px;font-size:10px}
+.content{display:flex;flex-direction:column;margin-top:14px}.content>*{width:100%}
+aside{position:relative;top:auto;max-height:480px}.checks{grid-template-columns:1fr 1fr}.fig{margin:14px 0 10px}
+.bySex button{display:block;text-align:left;flex:1}.bySex span{display:block;font-size:12px}
+#choose{display:flex;justify-content:space-between;border:none;padding:14px 16px;width:100%;color:var(--teal);text-align:left}
+aside:not(.open)>:not(#choose){display:none}.navlinks{font-size:13px}.brand{font-size:13px}
+article{padding:17px 14px}h3{font-size:17px}.bar{padding-block:11px}.entry{font-size:15px}
+}
+@media(max-height:540px) and (min-width:786px){aside{max-height:none;position:relative}#list{max-height:420px}}
+</style></head><body>
+<nav><div class="bar"><a class="brand" id="home">Longevity World Clock</a><div class="navlinks"><a id="grip">Grip example</a><a id="how">Methods</a><a id="pdf">Study PDF ↗</a></div></div></nav>
+<main>
+<header>
+<h1>Survival by biomarker</h1>
+<p>Step 12 tests the link with survival after accounting for age. Step 13 asks a language model whether it would recommend the direction of change suggested by the curve.</p>
+</header>
+<div class="tabs" id="tabs" aria-label="Biomarkers retained at each step"></div>
+<div class="content">
+<aside id="side"><button id="choose" aria-expanded="false" aria-controls="list"></button>
+<div class="filters"><input type="search" aria-label="Search biomarkers" id="search" placeholder="Find a biomarker" autocomplete="off">
+<div class="tools">
+<select id="sex" aria-label="Filter by sex"><option value="0">Either sex</option><option value="1">Men</option><option value="2">Women</option></select>
+<select id="stage" aria-label="Decision"><option value="11">All entries</option><option value="12">Passed 12</option><option value="-12">Lost at 12</option><option value="13">Passed 13</option><option value="-13">Lost at 13</option><option value="0">Insufficient</option><option value="130">All verdicts</option><option value="131">Controversial</option><option value="132">Yes</option><option value="133">No</option><option value="134">Disagreements</option><option value="135">Selection changes</option></select></div>
+<div class="labelrow"><span id="hits" aria-live="polite"></span><button id="reset" type="button">Reset</button><div class="hdkeys"><b>M</b><b>W</b></div></div></div>
+<div id="list" aria-label="Choose a biomarker"></div><div class="key">M and W show the last step passed by men and women. A question mark means there was too little information to estimate a test.</div></aside>
+<article id="details" aria-live="polite"></article>
+</div>
+<footer><span id="edition"></span><a id="clock">Published clock and its own screening ↗</a></footer>
+</main>
+<noscript>Enable JavaScript to explore these results or read the linked chapters in the repository.</noscript>
+<script>
+"use strict";
+const E=/*STUDY*/;
+const $=id=>document.getElementById(id), esc=x=>String(x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])),
+ fmt=n=>Number(n).toLocaleString("en-US"), pc=(x,d=2)=>(100*x).toFixed(d)+"%", prob=x=>x<.001?x.toFixed(5):x.toFixed(4),
+ num=(n,d=2)=>(Math.abs(n)>0&&Math.abs(n)<.5*10**-d?n.toPrecision(2):n.toFixed(d)).replace("-","−"), sign=(n,d=2)=>(n>0?"+":"")+num(n,d),
+ names=["Men","Women"], label=["Linked data","Mortality","Medical direction"],
+ link=(a,t)=>`<a href="${esc(a)}">${esc(t)}</a>`,
+ stages=[11,12,13], small=()=>matchMedia("(max-width:785px)").matches;
+$("home").href=E.source+"README.md";$("grip").href=E.source+"docs/screen.md";$("how").href=E.source+"research/methods.md";
+$("pdf").href=E.url+"paper.pdf";$("clock").href=E.source.split("/blob/")[0]+"/tree/"+E.clock;
+$("edition").textContent=E.version+"   ·   Steps 12 and 13 only";
+const initials=["M","W"];
+let active=53,side=0,shown=[],step=11,sex=0;
+const normalize=s=>s.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]/g,"");
+const aliases={
+ 7:"sbp",8:"dbp",9:"rhr resting pulse",12:"spo2",13:"hrv",27:"bmi",31:"whtr",32:"whr",53:"handgrip dynamometer strength kgf",75:"sri",
+ 82:"fvc spirometry",83:"spirometry",84:"pef peak flow spirometry",85:"fpg fasting blood sugar",87:"hba1c glycated hemoglobin",
+ 93:"ldlc",94:"hdlc",97:"tg",98:"apob",100:"hgb",101:"hct",102:"rbc erythrocyte",103:"mcv",104:"mch",105:"mchc",106:"rdw",107:"plt",108:"wbc leukocytes",
+ 110:"bun",118:"uacr",119:"alt sgpt",120:"ast sgot",121:"alp",125:"ggt",128:"tibc",129:"tsat",130:"25ohd",135:"esr",136:"tsh",137:"ft4",
+ 911:"5sts chair stand rise",972:"alc",974:"anc",1104:"shbg",1113:"ft3",1125:"crp hs-crp",1222:"apoa1",1276:"uacr",6462:"hrv",6465:"hrv",6466:"hrv",
+ 6628:"mamc",6636:"rfm",7074:"grip strength both hands",7075:"ast alt",7113:"hrv",7234:"inr"
+};
+function last(v){return !v?"–":v.missing?"?":v.passed?13:v.ok?12:11}
+function good(v,s){return !!v&&(s===11||s===0&&!!v.missing||(s===12||s===130)&&v.ok||s===13&&v.passed||s===131&&v.judgment==="controversial"||s===132&&v.judgment==="yes"||s===133&&v.judgment==="no"||s===134&&v.ok&&v.assessment!==v.repeat||s===135&&v.ok&&v.passed!==(v.repeat==="Yes"))}
+function ok(m){
+ const sides=sex?[m.sides[sex-1]]:m.sides;
+ return step>=0?sides.some(z=>good(z,step)):sides.some(z=>good(z,-step-1))&&!sides.some(z=>good(z,-step))
+}
+function stageLink(n){return "#step-"+n+"/kept"+(!sex?"":"?sex="+names[sex-1].toLowerCase())}
+function route(){
+ const [path,query]=location.hash.slice(1).split("?"),a=path.split("/");
+ let force=false;
+ if(a[0]==="test"||a[0]==="review"){
+  active=+a[1];side=a[2]==="women"?1:0;
+  if(a[3]){step=+a[3];sex=+a[4]||0}
+  else {step=a[0]==="review"?130:11;sex=0;$("search").value=""}
+  force=true
+ }else{
+  const st=+a[0].slice(5);step=stages.includes(st)?(a[1]==="lost"&&st>11?-st:st):11;
+  if(st===13&&a[1]==="judgments")step=130;
+  if(st===13&&a[1]==="disagreements")step=134;
+  if(st===13&&a[1]==="changes")step=135;
+  sex=({men:1,women:2})[new URLSearchParams(query).get("sex")]||0;
+  $("search").value="";active=53;side=sex===2?1:0;
+ }
+ if(![0,11,12,-12,13,-13,130,131,132,133,134,135].includes(step))step=11;
+ if(![0,1,2].includes(sex))sex=0;
+ $("stage").value=step;$("sex").value=sex;render(force);
+}
+function render(force=false){
+ let q=normalize($("search").value);
+ shown=E.markers.filter(m=>ok(m)&&normalize(m.name+" "+(aliases[m.k]||"")+" "+m.k).includes(q));
+ let item=shown.find(m=>m.k===active);
+ if(!item){item=shown[0];force=false}
+ if(item){
+  active=item.k;
+  if(!force||!item.sides[side]){
+   side=sex?sex-1:item.sides.findIndex(y=>good(y,step<0?-step-1:step));
+   if(side<0||!item.sides[side])side=item.sides.findIndex(Boolean)
+  }
+ }
+ $("tabs").innerHTML=stages.map((s,i)=>`<a aria-current="${step===s||s===13&&step>=130}" href="${stageLink(s)}"><strong>${E.counts[s][["either","men","women"][sex]]}</strong><span><small>Step ${s}</small>${label[i]}</span></a>`).join("");
+ $("hits").textContent=shown.length+(shown.length===1?" biomarker":" biomarkers");
+ $("list").innerHTML=shown.map(m=>{
+ const ix=sex?sex-1:m.sides.findIndex(y=>good(y,step<0?-step-1:step));
+ return `<a class="entry" href="#test/${m.k}/${names[Math.max(0,ix)].toLowerCase()}/${step}/${sex}" aria-current="${m.k===active}"><span>${esc(m.name)}</span>${m.sides.map((r,i)=>`<span class="badge ${last(r)===13?'win':last(r)===11?'out':''}" aria-label="${names[i]} ${last(r)}">${last(r)}</span>`).join("")}</a>`
+ }).join("")||'<div class="empty">No matches. Try another name or reset the filters.</div>';
+ $("choose").innerHTML=`<span>Browse ${shown.length} biomarkers</span><span aria-hidden="true">⌄</span>`;
+ if(!item){$("details").innerHTML='<p>There are no results for this selection.</p>';return}
+ const a=$("list").querySelector('[aria-current=true]');
+ if(a&&$("list").clientHeight&&(a.offsetTop-$("list").offsetTop<$("list").scrollTop||a.offsetTop-$("list").offsetTop+a.offsetHeight>$("list").scrollTop+$("list").clientHeight))$("list").scrollTop=a.offsetTop-$("list").offsetTop-40;
+ details(item)
+}
+function deselect(){
+ $("side").classList.remove("open");$("choose").setAttribute("aria-expanded","false")
+}
+function sync(){
+ let hash="#test/"+active+"/"+names[side].toLowerCase()+"/"+step+"/"+sex;
+ if(location.hash!==hash){try{history.replaceState(null,"",hash)}catch(err){location.hash=hash}}
+}
+function filter(){
+ step=+$("stage").value;sex=+$("sex").value;render();if(shown.length)sync()
+}
+$("choose").onclick=()=>{
+ const open=$("side").classList.toggle("open");$("choose").setAttribute("aria-expanded",String(open));
+ if(open)$("search").focus()
+};
+$("reset").onclick=()=>{$("stage").value="11";$("sex").value="0";$("search").value="";filter()};
+$("sex").onchange=filter;$("stage").onchange=filter;
+$("search").oninput=()=>{$("list").scrollTop=0;filter()};
+$("list").onclick=evt=>{
+ const a=evt.target.closest("a");if(!a)return;
+ deselect();if(location.hash===a.getAttribute("href"))route();
+ if(!small()&&$("details").getBoundingClientRect().top<0)$("details").scrollIntoView()
+};
+$("tabs").onclick=evt=>{
+ let a=evt.target.closest("a");if(!a)return;
+ $("search").value="";deselect();if(location.hash===a.getAttribute("href"))route()
+};
+function nice(x){let s=10**Math.floor(Math.log10(Math.max(x,1e-10)));return [1,2,2.5,5,10].find(n=>n*s>=x-1e-14)*s}
+function chart(id,data,band,legend,read){
+ const el=$(id),W=Math.max(264,Math.round(el.clientWidth)),H=band?Math.round(Math.max(224,Math.min(320,W*.48))):Math.max(173,Math.min(233,W*.36)),top=13,base=H-48,left=52,right=W-13;
+ const lo=data[0][0],hi=data.at(-1)[0],vals=data.flatMap(d=>band?[d[2],d[3]]:[d[1]]).filter(Number.isFinite);
+ let mn=Math.min(...vals,0),mx=Math.max(...vals,0);if(mx===mn)mx=mn+1;
+ const inc=nice((mx-mn)/5);mn=Math.floor(mn/inc)*inc;mx=Math.ceil(mx/inc)*inc;
+ const x=a=>left+(right-left)*(a-lo)/(hi-lo||1),y=b=>base-(base-top)*(b-mn)/(mx-mn||1),
+ text=(u,v,label,anchor="middle")=>`<text x="${u}" y="${v}" text-anchor="${anchor}" fill="#46636b" font-size="12">${esc(label)}</text>`,
+ path=(q,i)=>q.map(d=>x(d[0]).toFixed(2)+","+y(d[i]).toFixed(2)).join(" "),
+ digits=a=>+a.toPrecision(3);
+ let content="";
+ for(let j=0;j<12;j++){
+  let a=mn+j*inc;if(a>mx+inc*.0001)break;
+  if(Math.abs(a)<inc/1000)a=0;
+  content+=`<path d="M${left},${y(a)}H${right}" stroke="${a===0?'#88a5a6':'#dbe7e5'}"/>`+text(left-7,y(a)+4,digits(a),"end")
+ }
+ let dx=nice((hi-lo)/(W<500?4:7));if(!band)dx=Math.max(1,Math.ceil(dx));
+ if(hi>lo){
+  for(let j=Math.ceil(lo/dx);j<=Math.floor(hi/dx);j++)content+=text(x(dx*j),base+20,digits(dx*j));
+ }else content+=text(x(lo),base+20,digits(lo));
+ content+=text((left+right)/2,H-6,legend);
+ if(band)content+=`<polygon points="${path(data,2)} ${path(data.slice().reverse(),3)}" fill="var(--fill)" opacity=".93"/><path d="M${x(0)} ${top}V${base}" stroke="#5b7774" stroke-dasharray="3 3"/>`;
+ const drawable=data.filter(d=>Number.isFinite(d[1]));
+ let d="",prev;
+ for(let a of drawable){d+=(prev&&(band||prev[0]+1===a[0])?"L":"M")+x(a[0])+","+y(a[1]);prev=a}
+ content+=`<path d="${d}" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linejoin="round"/>`;
+ let ix=band?drawable.findIndex(a=>a[0]===0):drawable.findIndex(a=>a[2]);
+ if(ix<0)ix=0;
+ let p=drawable[ix];
+ content+=`<line class="tip" stroke="#67898b" stroke-dasharray="4 3" y1="${top}" y2="${base}"/><circle class="point" fill="var(--accent)" r="5.5" stroke="#fff" stroke-width="1.6"/>`;
+ el.setAttribute("viewBox",`0 0 ${W} ${H}`);el.innerHTML=content;
+ const point=el.querySelector(".point"),tip=el.querySelector(".tip");
+ function update(i){
+   ix=Math.min(drawable.length-1,Math.max(0,i));p=drawable[ix];
+   tip.setAttribute("x1",x(p[0]));tip.setAttribute("x2",x(p[0]));point.setAttribute("cx",x(p[0]));point.setAttribute("cy",y(p[1]));
+   $(id+"Value").textContent=read(p);
+   el.setAttribute("aria-valuenow",ix);el.setAttribute("aria-valuetext",read(p))
+ }
+ el.setAttribute("aria-valuemax",drawable.length-1);
+ el.onpointermove=el.onpointerdown=evt=>{
+   const rect=el.getBoundingClientRect(),loc=(evt.clientX-rect.left)*W/rect.width;
+   let closest=0;for(let i=1;i<drawable.length;i++)if(Math.abs(x(drawable[i][0])-loc)<Math.abs(x(drawable[closest][0])-loc))closest=i;
+   update(closest)
+ };
+ el.onkeydown=evt=>{
+   const dir=({ArrowLeft:-1,ArrowRight:1,End:drawable.length,Home:-drawable.length})[evt.key];
+   if(dir){evt.preventDefault();update(ix+dir)}
+ };
+ update(ix)
+}
+function graph(id,title){return `<svg id="${id}" class="fig" tabindex="0" role="slider" aria-label="${title}" aria-valuemin="0"></svg><div class="readout" id="${id}Value"></div>`}
+let redraw=()=>{};
+function details(m){
+ let item=m.sides[side],v=item,w=v.w;
+ $("details").className=side?"women":"men";
+ const both=m.sides.map((r,i)=>`<button type="button" data-sex="${i}" aria-pressed="${side===i}" ${!r?"disabled":""}>${names[i]} <span>${!r?'No linked data':r.missing?'Insufficient':r.passed?'Passed Step 13':r.ok?"Out at Step 13":'Out at Step 12'}</span></button>`).join("");
+ const reviewFirst=v.ok&&[13,-13,130,131,132,133,134,135].includes(step);
+ let msg=reviewFirst?`<div class="bySex top">${both}</div>`:`<div class="kicker">${esc(names[side])} · <span>${esc(m.unit)}</span></div><h2>${esc(m.name)}</h2><div class="bySex">${both}</div>`;
+ if(m.k===6636&&!reviewFirst)msg+="<p class='explain'>The same people have waist-to-height ratio. Relative fat mass can be calculated from the ratio and sex. The shared test and curve use the ratio scale.</p>";
+ const inputs=`<p class="caption">${fmt(v.n)} linked development records · ${fmt(v.deaths)} recorded deaths across all follow-up.</p>`;
+ if(!w){
+  msg+=`<div class="explain">${esc(v.missing)}</div>${inputs}`;
+  if(v.descriptive)msg+=`<p>The strongest fit was at ${v.descriptive.month} months in ${fmt(v.descriptive.n)} people. We have no pooled p-value for it.</p>`;
+  redraw=()=>{}
+ }else{
+ const stat=(t,a)=>`<div><dt>${t}</dt><dd>${a}</dd></div>`;
+ msg+=`<div class="outcome"><span>12 · Mortality &nbsp;<b class="${v.ok?'yes':'no'}">${v.ok?'Passed':'Fell short'}</b></span><span>13 · Medical direction &nbsp;${v.ok?`<button class="jump ${v.passed?'yes':'no'}">${v.passed?"Passed":"Excluded"} ↓</button>`:"Not tested"}</span></div>
+ <dl class="checks">${stat("Follow-up",w.month+" mo") + stat("People",fmt(w.n)) + stat("Deaths",fmt(w.deaths))+stat("Adjusted <span>p (q)</span>",prob(v.q))}</dl>
+ <div class="section"><h3>Difference in months lived</h3><span class="small"><span class="mark"></span>Approx. 95% band</span></div>
+ <p class="subtle">Zero on the horizontal axis is the expected reading at that age. The vertical axis compares months lived out of ${w.month} with that reference.</p>
+ ${graph("curve","Position along the fitted curve")}
+ <p class="caption">Move over a curve or use the arrow keys to read values. The band is an approximation for one biomarker across months and positions on the curve.</p>
+ <p>After allowing for age, the curve explained <b>${pc(w.partial,3)}</b> of the remaining variation in months lived. A straight line explained ${pc(w.line,3)}.</p>
+ <p class="subtle">Total R² was ${pc(w.r2_age)} with age alone and ${pc(w.r2)} with both terms added.</p>
+ <div class="chapter"><h3>Which month gave the strongest evidence?</h3>
+ <p class="subtle">We compared ${fmt(v.tested)} follow-up durations and selected the largest test statistic. Each point uses the people eligible for that duration.</p>
+ ${graph("searchPlot","Evidence by follow-up month")}
+ ${inputs}
+ <p>At ${w.month} months we left out ${fmt(v.delayed)} people tested before follow-up began, ${fmt(v.short)} without a long enough study window and ${fmt(v.lost)} with unknown outcomes.</p>
+ <p>${fmt(w.earlier)} died before the cutoff and ${fmt(w.deaths-w.earlier)} at it. Everyone else in the calculation was known to be alive through month ${w.month}.</p>
+ <details><summary>All monthly results</summary>
+ <div class="scroller"><table><thead><tr><th>Month</th><th>People</th><th>Deaths</th><th>Lost</th><th>Partial R²</th><th>Statistic</th></tr></thead><tbody>${v.months.map(a=>`<tr class="${a[0]===w.month?'best':''}"><td>${a[0]}</td><td>${fmt(a[1])}</td><td>${fmt(a[2])}</td><td>${fmt(a[3])}</td><td>${num(a[4],3)}%</td><td>${num(a[5])}</td></tr>`).join("")}</tbody></table></div>
+ </details>
+ <p>We shuffled age-adjusted readings in groups, then refitted every month. <b>${fmt(v.exceed)} of ${fmt(v.draws)}</b> shuffled searches equaled or exceeded the observed statistic. Counting the observed result gives p = ${prob(v.p)}.</p>
+ <p>After correcting for the other biomarkers, <b>q = ${prob(v.q)}</b>. We required q ≤ 0.05.</p>
+ ${v.exchange.exact?"<p class='caption'>We used every possible assignment.</p>":`<p class="caption">Simulation uncertainty for q · ${prob(v.mc[0])} to ${prob(v.mc[1])}. ${v.mc[0]<=.05&&v.mc[1]>=.05?"A different set of shuffles could change the decision.":""}</p>`}
+ ${v.exchange.studies>1&&!v.exchange.between?"<p class='explain'>No groups of the same size could trade readings between study programs. The curve uses everyone, but this shuffle cannot test differences between programs.</p>":""}
+ <details><summary>Which readings moved?</summary>
+ <p>We could move ${fmt(v.exchange.movable)} of ${fmt(v.exchange.n)} readings in groups of matching size. On average ${pc(v.exchange.moved/(v.draws*v.exchange.n))} moved per shuffle.${v.exchange.waves>1?" "+pc(v.exchange.cross/(v.draws*v.exchange.n))+" crossed waves.":""}${v.exchange.studies>1?" "+pc(v.exchange.between/(v.draws*v.exchange.n))+" crossed study programs.":""}</p>
+ <p class="caption">${link(E.source+"research/exchanges.md","Compare all measurements ↗")}</p></details></div>`;
+ redraw=()=>{
+  const span=Math.max(Math.abs(v.curve.at(-1)[0]),Math.abs(v.curve[0][0]));
+  const digits=Math.max(1,Math.min(6,2-Math.floor(Math.log10(span))));
+  chart("curve",v.curve,true,"Deviation from age average ("+m.unit+")",a=>`${a[0]===0?"At the age average":sign(a[0],digits)+" "+m.unit}   ·   ${sign(a[1])} months   ·   ${sign(a[2])} to ${sign(a[3])}`);
+  chart("searchPlot",v.months.map(a=>[a[0],a[5],a[0]===w.month,a]),false,"Common follow-up (months)",a=>`Month ${a[0]}   ·   Statistic ${num(a[1])}   ·   ${fmt(a[3][1])} people   ·   ${fmt(a[3][2])} deaths`)
+ }
+ }
+ if(v.ok){
+ const q=v.basis, rows=q.comparisons;
+ const r=([a,b,d,lo,hi])=>`<tr><td>${esc(a)} → ${esc(b)}</td><td>${sign(d,3)}</td><td>${sign(lo,3)} to ${sign(hi,3)}</td></tr>`;
+ const judged=m.sides.map((a,i)=>a?.ok?{...a,sex:names[i]}:null).filter(Boolean);
+ const claims=`<p class="claim">${esc(v.case)}</p><p class="ask">${esc(E.question)}</p>`;
+ const verdicts=judged.map(a=>`<div class="opinion ${a.passed?"pass":a.judgment==="no"?"exclude":"controversial"}">
+ <p class="result"><b>${a.sex} · ${esc(a.icon)} ${esc(a.assessment)}</b></p><p class="reason">${esc(a.reason)}</p>
+ <details><summary class="${a.assessment===a.repeat?"":"diff"}">Repeat · ${esc(a.repeat)}</summary><p class="repeat">${esc(a.again)}</p></details></div>`).join("");
+ const scope=E.agreement.overall;
+ const tag=reviewFirst?"h2":"h3";
+ const card=`<div class="chapter" id="judgment">
+ <p class="kicker">Step 13 · Medical judgment</p>
+ <${tag}>${esc(v.heading)}</${tag}>${claims}
+ <p class="caption">Only <b>Yes</b> in the first run passes. Each explanation comes from the model.</p>
+ <div class="verdictGrid">${verdicts}</div>
+ <p class="caption">The repeat agreed on ${scope.same_verdict} of ${scope.total} verdicts and ${scope.same_decision} of ${scope.total} decisions. ${link(E.source+"research/agreement.md","Compare both runs ↗")}</p>
+ <details><summary>${names[side]} · Readings and uncertainty</summary>
+ <p>${esc(q.measurement)} The example uses age ${q.reference_age_years}. The age reference is ${q.age_reference_reading} ${esc(q.unit)}. ${esc(q.relationship)}</p>
+ <p class="subtle">Positive months favor the second reading. When the interval spans zero, the direction is uncertain.</p>
+ <div class="scroller"><table aria-label="Fitted differences"><thead><tr><th>Readings (${esc(q.unit)})</th><th>Months</th><th>Approx. 95% interval</th></tr></thead><tbody>${rows.map(r).join("")}</tbody></table></div>
+ <p class="caption">Each difference compares two fitted values over ${q.follow_up_months} months. ${link(E.source+"research/methods.md#translating-the-curve-into-readings","How we chose these readings ↗")}</p>
+ ${v.borderline?`<p class="caption">Another set of shuffles could move an interval across zero. ${link(E.source+"research/checks.md#precision-of-the-simulation","Simulation precision ↗")}</p>`:""}</details>
+ <details><summary>What the model saw</summary><pre>${esc(v.message)}</pre>
+ <p class="caption">${esc(E.model)}, ${esc(E.effort)} reasoning. Two independent calls per biomarker with identical inputs. No tools or prior answers. ${link(E.source+"research/medical.md","All judgments ↗")}</p></details>
+ <p class="caption">The model’s answers have no independent clinical validation. They are not personal medical advice.</p></div>`;
+ if(reviewFirst){
+   const intro=m.k===6636?"<p class='explain'>Relative fat mass and waist-to-height ratio share one test. The graph uses the ratio scale.</p>":"";
+   msg=msg.slice(0,msg.indexOf('<div class="outcome">'))+card+'<div class="kicker">Step 12 · Mortality</div>'+intro+msg.slice(msg.indexOf('<dl class="checks">'));
+ }
+ else msg+=card;
+ }
+ msg+=`<p class="caption">These pooled associations can reflect differences between study populations and incomplete follow-up. They cannot tell you what changing a reading would do to your lifespan.</p>
+ <div class="method">${link(E.source+"docs/screen.md","Step 12")} ${link(E.source+"docs/direction.md","Step 13")} ${link(E.source+"research/follow-up.md","Follow-up rules")} ${link(E.source+"research/methods.md","Methods")}</div>`;
+ $("details").innerHTML=msg;
+ const jump=$("details").querySelector(".jump");
+ if(jump)jump.onclick=()=>{location.hash="#review/"+active+"/"+names[side].toLowerCase();$("details").scrollIntoView({block:"start"})};
+ $("details").querySelectorAll("button[data-sex]").forEach(b=>b.onclick=()=>{side=+b.dataset.sex;details(m);sync();$("details").querySelector('[aria-pressed=true]').focus({preventScroll:true})});
+ redraw()
+}
+addEventListener("hashchange",route);
+let timer;
+addEventListener("resize",()=>{clearTimeout(timer);timer=setTimeout(()=>{if(shown.length)redraw()},80)});
+route();
+</script>
+</body>
+</html>

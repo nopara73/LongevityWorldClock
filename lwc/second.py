@@ -150,7 +150,7 @@ def _laboratory(d, lab):
 
 
 def second_examination():
-    body = _tape("5301", "BM", [368, 371, 384, 387, 391, 394, 412, 417, 418, 425])
+    body = _tape("5301", "BM", [51, 53, 184, 188, 368, 371, 384, 387, 391, 394, 412, 417, 418, 425])
     exam = _tape("5302", "PE", [408, 411, 414, 771, 774])
     lab = _tape(
         "5411",
@@ -195,6 +195,10 @@ def second_examination():
         ],
     )
     d = _verified_exam(body, exam, lab, _linkage())
+    elapsed = 12 * (body[188] - body[53]) + body[184] - body[51]
+    if not (elapsed - 12 * d.age).between(0, 12).all():
+        raise ValueError("NHANES II examination months disagree with completed ages")
+    d["exam_age"] = elapsed / 12
     d["wave"] = "II-1976"
     # Blank imputation fields identify observed anthropometry.
     for name, key, flag, low, high, divisor in [

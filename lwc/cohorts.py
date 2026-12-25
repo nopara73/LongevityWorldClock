@@ -66,6 +66,8 @@ def creles_followup(link, core, sex, age):
     agree = ((m.moentry - m.mobirth) // 12 - age).abs().le(1)
     d = pd.DataFrame(index=core.index)
     d["age"] = age.where(agree)
+    elapsed = m.moentry - m.mobirth
+    d["exam_age"] = (elapsed / 12).where((elapsed - 12 * age).between(0, 12), d.age)
     d["sex"] = m.sex
     d["dead"] = m.dead
     if (m.modeath > m.moexit).any():
@@ -244,6 +246,7 @@ def hidaka():
     d["wave"] = HIDAKA
     d["sex"] = x.Gender.map({1: 1, 0: 2})
     d["age"] = np.floor(x.age)
+    d["exam_age"] = x.age
     d["months"] = 12 * x["Observational time"]
     d["dead"] = x["End point"].eq(2).astype(int)
     d["weight"] = d["stratum"] = 1
@@ -271,6 +274,7 @@ def flanders():
     d["wave"] = FLANDERS
     d["sex"] = x.Sex.map({1: 1, 0: 2})
     d["age"] = np.floor(x.Age)
+    d["exam_age"] = x.Age
     d["months"] = x.Survival_Days * (12 / 365.25)
     d["dead"] = x.Mortality.astype(int)
     d["weight"] = d["stratum"] = 1

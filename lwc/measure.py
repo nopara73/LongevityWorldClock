@@ -837,6 +837,7 @@ def measure(d, eligible, *, ages=(20, 79)):
     frame = d[DESIGN].copy()
     for key in (
         "first_age",
+        "first_exam_age",
         "first_time",
         "first_entry",
         "first_grip",
@@ -855,12 +856,15 @@ def measure(d, eligible, *, ages=(20, 79)):
     if wave == "I-1971":
         for col in ("RVSTRTA1", "REVPSU1", "SWSP1"):
             frame[col] = d[col]
-    # Use age in completed years at the baseline exam when CDC publishes it.
+    # Completed years set study eligibility and reference-year groups only.
+    # Preserve the finest usable time scale for continuous research adjustment.
     # RIDAGEYR alone is the public adult age field in 2011 and later.
     frame["interview_age"] = d.age
+    frame["exam_age"] = d.get("exam_age", d.age).astype(float)
     for key in ("MXPAXTMR", "RIDAGEEX"):
         if key in d:
             frame["age"] = (d[key] // 12).where(d[key].between(12 * 18, 1100), d.age)
+            frame["exam_age"] = (d[key] / 12).where(d[key].between(12 * 18, 1100), d.age)
     frame["group"] = wave + "-" + frame.stratum.astype(int).astype(str)
     frame["uid"] = wave + "-" + frame.index.astype(int).astype(str)
     if wave == "III":
