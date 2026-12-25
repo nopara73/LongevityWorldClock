@@ -286,7 +286,7 @@ Just point your clanker at this repository, tell it what you’d change and let 
     assert GROUPS[11] == "What makes a longevity biomarker?"
     assert pages["docs/screen.md"].startswith(
         "# Require predictive value for mortality\n\n"
-        + "Given two people, can we predict which one will die first using this biomarker alone?\n\nA biomarker could do that simply by telling us who’s older. So we control for age.\n\nBut why not control for smoking as well?\n\nBecause we want our biomarkers to capture the effects of smoking.\n\nDon’t we want them to capture the effects of aging as well?\n\nWe control for how old you are chronologically. If that also controls for how old you are biologically, we might as well wrap up this entire research project."
+        + "Given two people, can this biomarker help predict who dies first?\n\nA biomarker could do that simply by telling us who’s older. So we control for age.\n\nBut why not control for smoking as well?\n\nBecause we want our biomarkers to capture the effects of smoking.\n\nDon’t we want them to capture the effects of aging as well?\n\nWe control for how old you are chronologically. If that also controls for how old you are biologically, we might as well wrap up this entire research project."
         + "\n\n"
     )
     assert (

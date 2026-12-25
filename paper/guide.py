@@ -361,7 +361,7 @@ def guide(info, study):
         f"""
     # {TITLES["screen"]}
 
-    Given two people, can we predict which one will die first using this biomarker alone?
+    Given two people, can this biomarker help predict who dies first?
 
     A biomarker could do that simply by telling us who’s older. So we control for age.
 
