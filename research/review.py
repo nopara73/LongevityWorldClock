@@ -8,6 +8,7 @@ import time
 from pathlib import Path
 
 from .implications import implications
+from .passages import passages
 from .plain import description, heading, profile
 
 MODEL = "gpt-6.3-astra"
@@ -15,14 +16,22 @@ DISPLAY_MODEL = {"gpt-6.3-astra": "GPT-6.3 Astra"}[MODEL]
 EFFORT = "low"
 # The two sex strata share a question, never a statistical decision.
 LABELS = {1: "Men", 2: "Women"}
-CHOICES = ("yes", "no", "controversial")
+CHOICES = ("opposite", "aligned", "silent")
+PASS = frozenset(("aligned", "silent"))
 VERDICT = {
     "type": "object",
     "properties": {
         "verdict": {"type": "string", "enum": list(CHOICES)},
-        "reason": {"type": "string", "description": "One sentence explaining this verdict."},
+        "doc": {
+            "type": "integer",
+            "description": "Number of the applicable directional recommendation, or zero if silent.",
+        },
+        "reason": {
+            "type": "string",
+            "description": "One concise sentence naming the relevant direction or why the evidence is silent.",
+        },
     },
-    "required": ["verdict", "reason"],
+    "required": ["verdict", "doc", "reason"],
     "additionalProperties": False,
 }
 OPTIONS = {
@@ -33,12 +42,15 @@ OPTIONS = {
     "store": False,
     "max_output_tokens": 2048,
 }
-QUESTION = "Would you generally recommend optimizing this biomarker in the direction suggested by our findings? Judge only the direction of change across the range described. Do not require the exact numerical optimum to be an established target."
+QUESTION = "Does any of our 100 sources recommend moving in the opposite direction?"
+RULE = """Use only the supplied extracts from that collection. Classify each sex separately. The summary of what to measure is context. Only a listed direction of change can supply a recommendation.
+Opposite means at least one applicable recommendation points against a supported part of the curve. It takes precedence over agreement elsewhere. Aligned means a recommendation points the same way over at least one supported interval and none points against. Otherwise answer silent, including when no direction is listed. Cite zero for silent.
+Check the numerical overlap, population and protocol. A prevention goal applies to adults it covers, even if not everyone has the same risk. Do not assume a specific diagnosis, treatment or test condition where required. Count a valid proxy only for the state it measures. A different optimum alone, a warning, an association or a diagnostic cutoff is insufficient. Ignore uncertain arms. Do not supply advice or use outside knowledge."""
 POLICY = {
-    "primary": "First complete set of independent requests. Only Yes passes.",
+    "primary": "Use the first comparison. Exclude only an applicable opposing recommendation.",
     "repeat": "Fresh independent requests for agreement only. No tie-breaking or replacements.",
-    "passes": ["yes"],
-    "excludes": ["no", "controversial"],
+    "passes": sorted(PASS),
+    "excludes": ["opposite"],
     "question": QUESTION,
     "model": MODEL,
     "effort": EFFORT,
@@ -53,8 +65,36 @@ def compact(x):
 def on_curve(r, context):
     from .medical import signature
 
-    summary = profile(r["metric"], implications(r, context))
-    return dict(sex=r["sex"], fit=signature(r), context=context, profile=summary)
+    g = implications(r, context)
+    return dict(
+        sex=r["sex"],
+        fit=signature(r),
+        context=context,
+        profile=profile(r["metric"], g),
+        changes=g["changes"],
+    )
+
+
+def source_text(claim, cases, sources):
+    lines = [QUESTION, RULE, claim]
+    for c in cases:
+        arms = [
+            " → ".join(f"{v:g}" for v in a["readings"])
+            for a in c["changes"]
+            if a["resolved"] and not a["flat"]
+        ]
+        ctx = c["context"]
+        lines.append(
+            f"{LABELS[c['sex']]}, age {ctx['age']:g} illustration, {', '.join(ctx['settings'])}. Supported comparisons toward longer survival in the units above: "
+            + (" / ".join(arms) or "none")
+            + "."
+        )
+    for item in [sources["assessment"], *sources["additional"]]:
+        kind = "Direction to check" if item["compare"] else "Context"
+        lines.append(f"{kind} #{item['doc']} ({item['locator']}). {item['text']}")
+    if sources["scope"]:
+        lines.append(sources["scope"])
+    return "\n\n".join(lines)
 
 
 def combine(k, cases):
@@ -71,7 +111,8 @@ def combine(k, cases):
         cases=cases,
         description=claim,
         question=QUESTION,
-        input="\n\n".join([claim, QUESTION]),
+        sources=passages(k),
+        input=source_text(claim, cases, passages(k)),
     )
 
 
@@ -109,8 +150,10 @@ def verify_record(v):
     if set(v["answers"]) != set(expected):
         raise ValueError("Missing or extra sex in model response")
     for response in v["answers"].values():
-        if set(response) != {"verdict", "reason"} or response["verdict"] not in CHOICES:
+        if set(response) != {"verdict", "reason", "doc"} or response["verdict"] not in CHOICES:
             raise ValueError("Invalid verdict")
+        if not isinstance(response["doc"], int):
+            raise ValueError("Invalid source")
         reason = response["reason"]
         if not isinstance(reason, str) or not reason.strip() or "\n" in reason:
             raise ValueError("Missing explanation or unexpected format")
@@ -125,7 +168,18 @@ def expand(v):
     for case in v["cases"]:
         sex = case["sex"]
         opinion = v["answers"][LABELS[sex].lower()]
+        eligible = [
+            item
+            for item in v["sources"]["additional"]
+            if item["compare"] and item["doc"] == opinion["doc"]
+        ]
+        if opinion["verdict"] != "silent":
+            if not eligible or not any(a["resolved"] and not a["flat"] for a in case["changes"]):
+                raise ValueError(f"An applicable direction is required for {v['metric']}/{sex}")
+        elif opinion["doc"]:
+            raise ValueError("Silence cannot claim a direction")
         result[sex] = dict(
+            source=eligible[0] if eligible else None,
             **case,
             metric=v["metric"],
             heading=v["heading"],
@@ -199,9 +253,10 @@ def include(path, *, complete=True):
     """Keep the full family. For early preparation require the same eligibility under both bounds."""
     from copy import deepcopy
 
-    from lwc.files import RESULTS, read_json
+    from lwc.files import read_json
     from lwc.screen import seen_rows
 
+    from .intake import availability
     from .results import SHARED, bh, ident, record
     from .run import output_path, stamp
 
@@ -209,7 +264,7 @@ def include(path, *, complete=True):
         raise ValueError("Stale Step 12 input")
     rows = []
     missing = set()
-    for item in seen_rows(read_json(RESULTS / "availability.json")):
+    for item in seen_rows(availability()):
         k, s = ident(item)
         if all(output_path(path, "primary", j, s).is_file() for j in {k, SHARED.get(k, k)}):
             r = record(path, "primary", k, s)

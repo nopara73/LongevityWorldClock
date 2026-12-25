@@ -1,11 +1,12 @@
 """Reader chapters. The mechanism, the example and both decision tables share the same results."""
 
-from paper.steps import TITLES
-from paper.text import DIRECTION
+from collections import Counter
 
-from .notes import agreement_table, review_card
-from .records import interval, percent, probability, signed
-from .review import DISPLAY_MODEL, EFFORT
+from paper.steps import TITLES
+
+from .passages import DOCUMENTS
+from .records import SEX, interval, percent, probability, signed
+from .review import QUESTION
 
 OPENING = f"# {TITLES['screen']}\n\n"
 
@@ -17,12 +18,6 @@ def ending(e, step):
     return f"""We started with {e.count(step - 1)["either"]} biomarkers with {what}. We kept [{c["men"]} in men]({e.url}#step-{step}/kept?sex=men) and [{c["women"]} in women]({e.url}#step-{step}/kept?sex=women). {c["both"]} passed in both.
 
 {suffix}"""
-
-
-def no_signal(e, k, label):
-    m, w = e.both(k)
-    assert m["p"] is not None and w["p"] is not None and not m["predicts"] and not w["predicts"]
-    return f"- {e.mark(k, label)}. The adjusted p-values were {probability(m['q'])} in men and {probability(w['q'])} in women."
 
 
 def sleep(e):
@@ -260,73 +255,204 @@ We could estimate a test for {maybe["men"]} of {e.count(11)["men"]} biomarkers i
 
 
 def exclusions(e, ill):
-    rows = []
-    for k, label in [(911, "Five rapid chair rises"), (6462, "Heart rate variability (RMSSD)")]:
-        if all(r and r["p"] is not None and not r["predicts"] for r in e.both(k)):
-            rows.append(no_signal(e, k, label))
-    assert all(d["p"] is None for d in e.both(1096))
-    rows.append(
-        f"- {e.mark(1096, 'Cortisol')}. We had only {ill} people across both sexes. We couldn’t estimate a curve in either."
-    )
-    return "\n".join(rows)
+    ldl = e.both(93)
+    apob = e.both(98)
+    assert all(r["p"] is not None and not r["predicts"] for r in ldl + apob)
+    assert all(r["mc"][0] < 0.05 < r["mc"][1] for r in ldl)
+
+    def pair(rows, key):
+        return " and ".join(probability(r[key]) for r in rows)
+
+    examples = [
+        (2489, "ApoB divided by ApoA-I"),
+        (97, "Fasting triglycerides"),
+        (1235, "Triglycerides without a required fast"),
+        (7080, "Triglycerides divided by HDL"),
+        (119, "ALT"),
+        (120, "AST"),
+        (138, "Total testosterone"),
+        (6888, "Calculated free testosterone"),
+        (139, "Estradiol"),
+        (136, "Thyroid-stimulating hormone"),
+        (71, "Wrist-estimated sleep duration"),
+        (73, "Time awake after falling asleep"),
+        (6480, "Night-to-night variation in sleep duration"),
+        (6481, "Variation in sleep onset"),
+        (7066, "Variation in sleep midpoint"),
+        (911, "Five rapid chair rises"),
+        (6472, "Six-minute walk distance"),
+        (165, "Reaction time"),
+        (7479, "Variation in reaction time"),
+        (884, "Mini-Mental State Examination"),
+        (866, "Animal naming"),
+        (867, "Delayed word recall"),
+        (868, "Immediate word recall"),
+    ]
+    hrv = [
+        (13, "SDNN"),
+        (6462, "RMSSD"),
+        (6463, "pNN50"),
+        (6465, "High-frequency power"),
+        (6466, "Low-frequency power"),
+        (7113, "Low-to-high frequency ratio"),
+    ]
+    split = [
+        (7074, "Sum of the best grip in each hand"),
+        (7085, "Triglyceride–glucose index × waist-to-height ratio"),
+        (85, "Fasting glucose"),
+        (951, "Fasting insulin"),
+        (6603, "Insulin resistance (HOMA-IR)"),
+        (966, "Two-hour glucose"),
+        (7084, "Triglyceride–glucose index"),
+        (131, "Vitamin B12"),
+        (1222, "Apolipoprotein A-I"),
+        (1226, "Cholesterol ratio"),
+    ]
+
+    def table(title, pairs, one=False):
+        lines = [f"| {title} | Men | Women |", "|---|---:|---:|"]
+        for k, label in pairs:
+            rows = e.both(k)
+            assert all(r and r["p"] is not None for r in rows) and sum(
+                r["predicts"] for r in rows
+            ) == int(one), k
+            cells = [("Pass · " if r["predicts"] else "") + probability(r["q"]) for r in rows]
+            lines.append(f"| {e.mark(k, label)} | {cells[0]} | {cells[1]} |")
+        return "\n".join(lines)
+
+    m, w = [r["winning"] for r in e.both(6472)]
+    fast = e.both(6860)
+    assert all(r["p"] is None for k in (6860, 1096) for r in e.both(k))
+    assert ldl[0]["p"] == ldl[1]["p"]
+    transfer = e.both(1454)
+    assert transfer[0]["p"] is None and not transfer[1]["predicts"]
+    return f"""**{e.mark(93, "Calculated LDL cholesterol")} came close.** After accounting for the search over follow-up times, its p-value was {probability(ldl[0]["p"])} in each sex. After accounting for the other biomarkers too, the values were {pair(ldl, "q")} in men and women, respectively. Both missed 0.05. The [uncertainty from the shuffles]({e.url}#test/93) spans that cutoff in both sexes.
+
+**{e.mark(98, "Apolipoprotein B")} fell well short.** Even before the second correction the p-values were {pair(apob, "p")}. After it they were {pair(apob, "q")}. This test concerns survival from all causes. It cannot settle the value of either blood test for assessing cardiovascular risk.
+
+The tables show the adjusted p-values (*q*). Smaller values mean stronger evidence. None of these measurements reached 0.05 in either sex.
+
+{table("Measurement", examples)}
+
+For the **six-minute walk**, the best-supported follow-up time left just {m["n"]} men with {m["deaths"]} deaths and {w["n"]} women with {w["deaths"]} death. That gives us very little information about how walking distance relates to survival.
+
+**Heart rate variability.** We tested six ways of measuring the variation between heartbeats. None passed. RMSSD came closest in men and low-frequency power in women.
+
+{table("Measure of heart rate variability", hrv)}
+
+**One sex only.** Maximum grip passed in both sexes, but adding the best readings from the two hands passed only in men. The reverse happened with several measures of glucose metabolism. A difference in the strength of evidence does not establish a difference between the sexes.
+
+{table("Measurement", split, True)}
+
+In women, {e.mark(1454, "transferrin")} and the triglyceride–glucose index multiplied by waist-to-height ratio each had *q* = {transfer[1]["q"]:.5f}. Both narrowly missed the cutoff. In men, only the second test had enough data to run.
+
+**Too little information to run the test.** We had only {ill} people with {e.mark(1096, "cortisol")} measurements. For {e.mark(6860, "fast walking speed")}, follow-up began after the walk for {sum(r["delayed"] for r in fast)} of {sum(r["n"] for r in fast)} people. Including them from the day of the walk would credit them with time they had to survive to enter follow-up.
+
+[All results, including tests we couldn’t estimate](../research/decisions.md)"""
+
+
+def conflicts(e):
+    def point(k, s):
+        return e.reviews[k, s]["profile"]["point"]
+
+    def pair(k):
+        return f"{point(k, 1)} in men and {point(k, 2)} in women"
+
+    def cite(k, s, doc, label):
+        source = e.reviews[k, s]["source"]
+        assert source["doc"] == doc
+        return f"[{label}]({source['url']})"
+
+    rows = [
+        (
+            19,
+            "Body weight",
+            "Both",
+            f"Survival rose with weight up to {pair(19)}. This includes gains from a healthy weight that {cite(19, 1, 58, 'WCRF advises avoiding')}.",
+        ),
+        (
+            27,
+            "Body mass index",
+            "Both",
+            f"Survival rose across the healthy BMI range toward {pair(27)}. {cite(27, 1, 58, 'WCRF')} advises staying near the lower end of 18.5–24.9.",
+        ),
+        (
+            95,
+            "Total cholesterol",
+            "Both",
+            f"Survival rose above 200 mg/dL, up to {pair(95)}. The {cite(95, 1, 41, 'Alzheimer’s Association')} promotes untreated levels below 200 in prevention counseling.",
+        ),
+        (
+            96,
+            "Non-HDL cholesterol",
+            "Both",
+            f"Survival rose toward {pair(96)}. {cite(96, 1, 30, 'Japanese prevention guidance, Step 4C')} aims below 170 at moderate risk and below 150 at high risk.",
+        ),
+        (
+            20,
+            "Waist circumference",
+            "Men",
+            f"Survival rose as waist size increased past the {cite(20, 1, 31, 'Brazilian guideline’s')} 102 cm limit toward {point(20, 1)}.",
+        ),
+        (
+            31,
+            "Waist-to-height ratio",
+            "Men",
+            f"The rise continued past {cite(31, 1, 32, 'half one’s height')} to {point(31, 1)}.",
+        ),
+        (
+            6636,
+            "Relative fat mass",
+            "Men",
+            f"Another way to express waist relative to height. In men, {cite(6636, 1, 32, 'a ratio of 0.50')} converts to 24%. Survival rose beyond it to {point(6636, 1)}.",
+        ),
+        (
+            126,
+            "Ferritin",
+            "Women",
+            f"Survival rose as ferritin fell to {point(126, 2)}, well into the [iron deficiency range]({DOCUMENTS[7]['url']}). {cite(126, 2, 8, 'ESPEN')} advises correcting deficiency in older adults. In men the evidence stopped at {point(126, 1)}.",
+        ),
+    ]
+    actual = {(k, s) for (k, s), r in e.reviews.items() if r["judgment"] == "opposite"}
+    covered = {(k, s) for k, _, group, _ in rows for s in (1, 2) if group in ("Both", SEX[s])}
+    assert actual == covered, actual ^ covered
+    lines = ["| Biomarker | Excluded in | Where the directions disagree |", "|---|---|---|"]
+    for k, label, group, reason in rows:
+        side = "women" if group == "Women" else "men"
+        lines.append(f"| [{label}]({e.url}#review/{k}/{side}) | {group} | {reason} |")
+    return "\n".join(lines)
 
 
 def direction(e):
-    n = e.count(12)
     total = len(e.reviews)
-    changed = e.agreement["overall"]["changed"]
-    counts = {
-        choice: sum(r["judgment"] == choice for r in e.reviews.values())
-        for choice in ("yes", "no", "controversial")
-    }
-    waist = e.reviews[20, 1]
-    assert waist["profile"]["kind"] == "peak" and waist["context"]["bounds"][0] < 90 < float(
-        waist["profile"]["point"].split()[0]
-    )
-    assert [e.reviews[20, s]["judgment"] for s in (1, 2)] == ["no", "yes"]
-    assert all(
-        e.reviews[95, s]["judgment"] == "no" and e.reviews[109, s]["judgment"] == "controversial"
-        for s in (1, 2)
-    )
+    tallies = Counter(r["judgment"] for r in e.reviews.values())
+    men, women = (e.reviews[31, s] for s in (1, 2))
+    assert men["judgment"] == "opposite" and women["judgment"] == "aligned"
+    assert all(e.reviews[109, s]["judgment"] == "silent" for s in (1, 2))
+    assert men["context"]["age"] == women["context"]["age"] == 60
     return f"""# {TITLES["direction"]}
 
-According to the [fitted curve]({e.url}#test/20/men), men aged {waist["context"]["age"]:g} with a {waist["profile"]["point"]} waist lived longer on average than men of the same age with a 90 cm waist.
+[NICE advises adults to keep their waist below half their height]({men["source"]["url"]}). For men aged 60, our fitted curve predicted longer survival at a waist-to-height ratio of {men["profile"]["point"]} than at 0.50. For a man 180 cm tall, that’s a waist of about {round(float(men["profile"]["point"]) * 180)} cm versus 90 cm.
 
-Should a man with a 90 cm waist try to make it larger? Step 12 compared different men. It can’t tell us what would happen if one man gained weight.
+**{QUESTION}**
 
-{DIRECTION}
+We dropped the [men’s result]({e.url}#review/31/men). In [women]({e.url}#review/31/women), a smaller waist went with longer survival down to a ratio of {women["profile"]["point"]}. Below that, the evidence was too weak to tell. We kept the women’s result.
 
-### How we judged the direction
-
-We translated each curve into a short description. When both sexes passed Step 12, we showed the two results together. We asked {DISPLAY_MODEL} to judge each sex separately. Here is the complete example, followed by the model’s answers.
-
-{review_card(e, 20, question=True)}
-
-The numbers illustrate the [fitted curves](../research/methods.md#translating-the-curve-into-readings), usually at age 60. They don’t establish personal targets.
-
-Only **Yes** passed. Of the {total} judgments across {n["either"]} biomarkers, {counts["yes"]} were Yes, {counts["no"]} were No and {counts["controversial"]} were Controversial.
-
-### How often did the answer change?
-
-We fixed every prompt before the first run. Then we asked twice, starting each call with an empty history and no tools. We kept the model and its {EFFORT} reasoning setting the same. We decided in advance to use the first answer for selection.
-
-{agreement_table(e)}
-
-A switch between No and Controversial changes the verdict but leaves the decision unchanged. In **{len(changed)} of {total} cases**, using the second answer would have changed which associations passed.
-
-[See every disagreement](../research/agreement.md#every-disagreement) · [Read both answers for every biomarker](../research/medical.md)
-
-This measures how often the model repeated itself. No clinician independently reviewed the decisions. We knew some of the associations when we chose the wording.
+A recommendation to measure [creatinine]({e.url}#review/109/men) helped it pass Step 9. We found no advice to change it in the opposite direction, so it also passed here. That doesn’t make lower creatinine a treatment goal.
 
 ### Painful losses
 
-{review_card(e, 95, repeat=False)}
+{conflicts(e)}
 
-{review_card(e, 109, repeat=False)}
+These comparisons use the fitted curves at age 60. They compare different people. They cannot tell us what would happen if one person changed a measurement.
+
+We checked {total} relationships separately by sex. We found [opposing advice in {tallies["opposite"]}]({e.url}#step-13/opposite), [support in {tallies["aligned"]}]({e.url}#step-13/aligned) and [no applicable direction in {tallies["silent"]}]({e.url}#step-13/silent). Some [source texts](../research/sources.md) were incomplete. A second reading agreed on {e.agreement["overall"]["same_decision"]} of {total} decisions.
+
+[Compare the two readings](../research/agreement.md) · [See the passages and decisions](../research/medical.md)
 
 {ending(e, 13)}
 
-This screening ends here. The [published equations]({e.source}) use the [screening that produced them]({e.source.replace("/tree/", "/blob/")}/docs/direction.md).
+The [published equations]({e.source}) use the [screening that produced them]({e.source.replace("/tree/", "/blob/")}/docs/direction.md).
 
 [Continue with the published clock → {e.clock}, Step 14]({e.source.replace("/tree/", "/blob/")}/docs/model.md)
 """

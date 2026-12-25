@@ -12,13 +12,15 @@ import pandas as pd
 
 from lwc.clinical import single_exam
 from lwc.cohorts import _stata
-from lwc.files import EVIDENCE, RESULTS, read_json
+from lwc.files import EVIDENCE, read_json
 from lwc.legacy import nhefs
 from lwc.measure import landmarks
 from lwc.screen import design, seen_rows
 from lwc.second import _linkage
 from lwc.source import RAW
 from lwc.splits import mortality_records, sample
+
+from .intake import add_ratio, availability
 
 # Nominal time from the last survey year to December 2019. The public-use
 # file masks dates. Use conservative whole-wave limits from development only.
@@ -139,8 +141,9 @@ class Study:
 
     def __init__(self):
         self.people, self.values, self.weights = sample("development")
+        add_ratio(self.people, self.values, self.weights)
         self.extra = landmarks()
-        self.rows = seen_rows(read_json(RESULTS / "availability.json"))
+        self.rows = seen_rows(availability())
         self.clinical = {
             wave
             for record in read_json(EVIDENCE / "cohort_notes.json")["sources"]

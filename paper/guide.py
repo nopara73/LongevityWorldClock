@@ -15,9 +15,30 @@ from .steps import FILTERS, STEPS, TITLES
 from .study import LABELS, SIDES, dataset, interval, signed
 
 
-def guide(info, study):
+def guide(info, study, *, screening=None):
     def link(path, title):
-        return f"[{title}]({reader(info, path)})"
+        target = reader(info, path)
+        if screening:
+            slug = target.split("#", 1)[1]
+            if slug == "sources":
+                target = "../research/sources.md"
+            elif slug == "test/6637":
+                assert any(v["metric"] == 31 for v in study.catalogue["raw"][8369]["choices"])
+                target = screening.url + "#entry/8369"
+            elif slug.startswith("test/"):
+                target = screening.url + "#metric/" + slug.split("/")[1]
+            elif slug.startswith("entry/") and int(slug.split("/")[1]) < 100000:
+                target = screening.url + "#" + slug
+            elif (
+                slug in ("inventory", "inventory/backfilled")
+                or slug.startswith("inventory/individual")
+                or (
+                    slug.startswith("step-")
+                    and slug.split("/")[-1] not in ("ratings", "different", "merged", "split")
+                )
+            ):
+                target = screening.url + "#" + slug
+        return f"[{title}]({target})"
 
     def section(slug, body, *, directory=""):
         article = dedent(body).strip()
@@ -50,8 +71,8 @@ def guide(info, study):
         return " · ".join(link(f"{key}/{s}", s.title()) for s in SIDES)
 
     files = {}
-    c = catalogue()
-    highlights = exclusions.exclusions(c)
+    c = study.catalogue if screening else catalogue()
+    highlights = exclusions.exclusions(c, through=11 if screening else None)
     cnt = study.screen["rounds"]
     bysex = {9: {"either": cnt[9]}, **{i: study.sex_counts["r" + str(i)] for i in (10, 11, 12)}}
     individuals = [x for x in c["raw"].values() if "family" not in x]
@@ -273,7 +294,9 @@ def guide(info, study):
 
     A mention, a recommendation for children alone or a proposal in a research paper was insufficient. We counted optional uses, even when another source discouraged the test in a different setting.
 
-    [Guidelines by topic](#guidelines-and-recommendations) · {link("sources", "Study browser")} · {link("step-9/proxy", "Indirect matches")} · [How we chose the sources](criteria.md#eligibility)
+    {screening.qualification if screening else ""}
+
+    [Guidelines by topic](#guidelines-and-recommendations) · {link("sources", "Source texts and gaps" if screening else "Study browser")} · {link("step-9/proxy", "Indirect matches")} · [How we chose the sources](criteria.md#eligibility)
     """,
         directory=recommendation_list(c, link),
     )
@@ -287,7 +310,7 @@ def guide(info, study):
 
     Suppose you run 2,400 metres in twelve minutes. The Cooper equation estimates maximum oxygen uptake at about 42 mL/kg/min. A reliable distance test could still give a poor estimate of oxygen uptake. We found a [review of the distance test]({c["metrics"][39]["decisions"][9]["reference"]}) in young people. We couldn’t verify a dedicated review of {test(6693, "the conversion")}. Only {test(39, "the distance")} passed.
 
-    A review could answer a different question from ours. {test(135, "Erythrocyte sedimentation rate")} measures how far red blood cells settle in an hour. A [review of that rate in malaria]({c["metrics"][135]["decisions"][9]["reference"]}) met this rule. Whether it predicts earlier death among peers is a [separate test](screen.md).
+    A review could answer a different question from ours. {test(135, "Erythrocyte sedimentation rate")} measures how far red blood cells settle in an hour. A [review of that rate in malaria]({c["metrics"][135]["decisions"][9]["reference"]}) met this rule. Whether it predicts survival after accounting for age is a [separate test](screen.md).
 
     {link("r9", "Review decisions and citations")}
     """,
@@ -343,6 +366,9 @@ def guide(info, study):
     """,
         directory=study_table(study),
     )
+
+    if screening:
+        return files
 
     def pair_example(k, label):
         def result(j, side):

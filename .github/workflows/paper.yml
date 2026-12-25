@@ -64,7 +64,7 @@ jobs:
           git diff --exit-code
 
   screening:
-    name: Publish Steps 12 and 13 only
+    name: Publish screening through Step 13
     needs: screening-check
     if: >-
       github.repository == 'nopara73/LongevityWorldClock' &&

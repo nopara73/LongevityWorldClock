@@ -19,7 +19,15 @@ def stamp():
         p: hashlib.sha256(
             Path(__file__).with_name(p).read_bytes().replace(b"\r\n", b"\n")
         ).hexdigest()
-        for p in ("cohort.py", "fit.py", "search.py", "permutations.py", "refit.c", "run.py")
+        for p in (
+            "cohort.py",
+            "intake.py",
+            "fit.py",
+            "search.py",
+            "permutations.py",
+            "refit.c",
+            "run.py",
+        )
     }
 
 

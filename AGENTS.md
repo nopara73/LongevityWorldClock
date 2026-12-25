@@ -10,11 +10,17 @@ Start with the question or requested change. Read only the relevant source and g
 - **Code.** Run focused tests for changed behavior and affected callers. Add regression coverage for bugs. Skip local full builds and suites already covered by Actions unless needed to resolve a specific risk.
 - **Research.** Follow the [research rules](docs/research-rules.md) for inventory, screening, analysis and scoring. [Rerun only affected steps](docs/reproduce.md#rerun-a-changed-step). Trace changed inputs and methods through dependent results and claims. Leave unaffected studies alone.
 
-While [the screening study](research/scope.json) is active, change and publish Steps 12 and 13 independently. Keep the existing clock, calculator and Steps 14–21 pinned to their own screening until the author asks to resume. Use the [scoped checks](research/reproduce.md).
+While [the screening study](research/scope.json) is active, publish the inventory and screening through Step 13 separately. Keep a searchable copy of each recommendation source, with scope, access gaps, passage locations and checksums. Redistribute only permitted material. Keep the existing clock, calculator and Steps 14–21 pinned to their own screening until the author asks to resume. Use the [scoped checks](research/reproduce.md).
+
+## Painful losses
+
+Review the entire list of eliminated biomarkers and highlight those whose exclusion a knowledgeable reader would find most surprising, disappointing or consequential. Explain why each failed. Do not impose an arbitrary limit on the number of examples.
 
 ## Step 13 reviewer
 
-For fresh judgments, use the lightest general-purpose model in the newest available generation that can perform the task, at its lowest reasoning setting. [Freeze the model, prompt and settings](docs/research-rules.md). Freeze the survival descriptions and question about the direction of change before running two independent, tool-free passes. Each request covers one biomarker, with separate verdicts and reasons for the eligible sexes. Only “Yes” in the first pass qualifies. Report the repeat’s agreement and every difference. Reproduce the decisions by replaying the recorded inputs and answers. Never silently switch models or substitute the authoring agent’s opinion.
+Use only the 100 frozen Step 9 sources. Exclude a sex-specific association only when an applicable passage recommends the opposite of a statistically supported direction. Cite it. Distinguish support from silence and disclose gaps in access. A model's opinion cannot supply a contradiction.
+
+Freeze the comparisons, passages, model and settings before two independent, tool-free readings. Use the lightest general-purpose model in the newest available generation that can perform the task at its lowest reasoning setting. Use the first reading for selection and report all differences on repeat. Replay the recorded evidence and responses. Never silently switch models.
 
 ## Publication
 

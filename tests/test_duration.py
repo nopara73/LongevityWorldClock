@@ -199,9 +199,9 @@ def replay(r, verdict):
         assert not set(req).intersection(
             {"previous_response_id", "conversation", "instructions", "prompt"}
         )
-        record, prompt = req["input"].split("\n\n", 1)
-        assert prompt == info["question"] == QUESTION
-        assert req["input"] == info["input"] and record == info["description"]
+        record = info["description"]
+        assert req["input"].startswith(QUESTION + "\n\n") and record in req["input"]
+        assert req["input"] == info["input"] and "Context #" in req["input"]
         assert not any(
             x in record.lower() for x in ("clock", "reward", "intervention", "target", "advice")
         )
@@ -224,6 +224,16 @@ def replay(r, verdict):
                                 {
                                     sex: dict(
                                         verdict=verdict,
+                                        doc=next(
+                                            (
+                                                v["doc"]
+                                                for v in info["sources"]["additional"]
+                                                if v["compare"]
+                                            ),
+                                            0,
+                                        )
+                                        if verdict != "silent"
+                                        else 0,
                                         reason="Synthetic test of a recorded answer.",
                                     )
                                 }
@@ -297,12 +307,15 @@ def test_paired_survival_prompt_is_the_entire_input():
         cases.append(on_curve(r, dict(local(), bounds=edges)))
     item = combine(9, cases)
     full = payload(item)["input"]
-    assert (
-        full
-        == """Lower resting heart rate was associated with longer survival, down to 48 bpm in men and 51 bpm in women.
-
-Would you generally recommend optimizing this biomarker in the direction suggested by our findings? Judge only the direction of change across the range described. Do not require the exact numerical optimum to be an established target."""
+    assert full.startswith(
+        "Does any of our 100 sources recommend moving in the opposite direction?"
     )
+    assert (
+        "Lower resting heart rate was associated with longer survival, down to 48 bpm in men and 51 bpm in women."
+        in full
+    )
+    assert "Context #31" in full and "Context #71" in full
+    assert "Supported comparisons" in full
     assert item["question"] == QUESTION
     single = payload(combine(9, cases[1:]))
     assert "in men" not in single["input"] and "51 bpm in women." in single["input"]
@@ -346,7 +359,7 @@ def test_score_and_age_orders_never_extrapolate_an_example():
         implications(r, dict(local(), bounds=[23, 41]))
 
 
-@pytest.mark.parametrize("key,kept", [("yes", True), ("no", False), ("controversial", False)])
+@pytest.mark.parametrize("key,kept", [("aligned", True), ("silent", True), ("opposite", False)])
 def test_decision_uses_the_isolated_answer_only(key, kept):
     r = case()
     saved = replay(r, key)
@@ -365,14 +378,14 @@ def test_decision_uses_the_isolated_answer_only(key, kept):
 
 def test_isolation_and_replay_fail_closed(tmp_path):
     r = case()
-    saved = replay(r, "no")
+    saved = replay(r, "silent")
     batch = saved["batch"]
     for field in ("question", "model", "effort", "receipt", "request_sha256", "input"):
         with pytest.raises(ValueError):
             expand(dict(batch, **{field: "altered"}))
     with pytest.raises(ValueError, match="Changed response"):
-        evaluate(r, dict(saved, judgment="yes"))
-    second = replay(case(7, 2), "yes")
+        evaluate(r, dict(saved, judgment="aligned"))
+    second = replay(case(7, 2), "aligned")
     f = tmp_path / "checks.jsonl"
     f.write_text("\n".join(json.dumps(t["batch"]) for t in [saved, second]), encoding="utf8")
     with pytest.raises(ValueError, match="Reused"):
@@ -394,8 +407,8 @@ def test_one_joint_call_cannot_rescue_either_sex(tmp_path):
     def fake(req):
         calls.append(req["input"])
         data = {
-            "men": {"verdict": "controversial", "reason": "A."},
-            "women": {"verdict": "yes", "reason": "B."},
+            "men": {"verdict": "opposite", "doc": 17, "reason": "A."},
+            "women": {"verdict": "aligned", "doc": 17, "reason": "B."},
         }
         return dict(
             id="one-request",
@@ -421,8 +434,8 @@ def test_one_joint_call_cannot_rescue_either_sex(tmp_path):
 
 
 def test_primary_controls_selection_and_repeat_only_measures_agreement():
-    primary = {(53, 1): replay(case(), "yes")}
-    repeated = replay(case(), "controversial")
+    primary = {(53, 1): replay(case(), "aligned")}
+    repeated = replay(case(), "opposite")
     # Distinct synthetic response receipts. Inputs must be identical.
     repeated["batch"]["receipt"] = "1" * 64
     repeat = {(53, 1): repeated}
@@ -430,27 +443,27 @@ def test_primary_controls_selection_and_repeat_only_measures_agreement():
     check_batches(primary, repeat, lock)
     assert evaluate(case(), primary[53, 1])["pass13"]
     assert not evaluate(case(), repeat[53, 1])["pass13"]
-    assert ICON["yes"] == "✅" and ICON["no"] == "❌"
+    assert ICON["aligned"] == "✅" and ICON["opposite"] == "❌"
     with pytest.raises(ValueError, match="Missing or extra"):
         check_batches(primary, {}, lock)
     with pytest.raises(ValueError, match="Reused"):
         check_batches(primary, primary, lock)
     with pytest.raises(ValueError, match="Wrong prompt"):
-        check_batches(primary, repeat, dict(lock, passes=["no"]))
+        check_batches(primary, repeat, dict(lock, passes=["silent"]))
     a = {
         (k, i): {"judgment": v}
-        for k, i, v in [(53, 1, "yes"), (7, 1, "no"), (8, 2, "controversial")]
+        for k, i, v in [(53, 1, "aligned"), (7, 1, "silent"), (8, 2, "opposite")]
     }
     b = {
         (k, i): {"judgment": v}
-        for k, i, v in [(53, 1, "yes"), (7, 1, "controversial"), (8, 2, "yes")]
+        for k, i, v in [(53, 1, "aligned"), (7, 1, "aligned"), (8, 2, "aligned")]
     }
     stats = agreement(a, b)
     assert stats["overall"]["total"] == 3 and stats["overall"]["same_verdict"] == 1
     assert stats["overall"]["same_decision"] == 2
     assert stats["men"]["different"] == [[7, 1]] and not stats["men"]["changed"]
     assert stats["women"]["changed"] == [[8, 2]]
-    assert stats["men"]["table"]["no"]["controversial"] == 1
+    assert stats["men"]["table"]["silent"]["aligned"] == 1
 
 
 @compiled

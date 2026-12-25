@@ -6,9 +6,8 @@ from pypdf import PdfReader
 from paper.layout import INK, PALE, SB, SLATE, TB, TEAL, B, Document, H, L, R, S, T
 from paper.text import DIRECTION
 
-from .medical import VERDICTS
 from .notes import ratio
-from .records import SEX, interval, percent, probability, signed
+from .records import interval, percent, probability, signed
 from .review import DISPLAY_MODEL, QUESTION
 
 
@@ -36,7 +35,7 @@ class Report(Document):
 def make(e, folder, out):
     doc = Report(out, dict(e.info, version=e.tag), 6)
     doc.c.setTitle("Survival by biomarker · " + e.tag)
-    doc.c.setSubject("Pooled mortality associations and model judgments")
+    doc.c.setSubject("Pooled mortality associations and guideline conflicts")
     doc.c.setKeywords("mortality, grip strength, common follow-up, biomarker screening")
     g = e.grip
     man = e.rows[53, 1]
@@ -54,8 +53,8 @@ def make(e, folder, out):
     def article(slug):
         return e.browse + "docs/" + slug + ".md"
 
-    doc.begin("Research supplement   /   Steps 12 and 13", "Survival by biomarker", display=False)
-    doc.kicker(81, "Mortality associations and model judgments")
+    doc.begin("Screening   /   Steps 1–13", "Survival by biomarker", display=False)
+    doc.kicker(81, "Mortality associations and recommendations")
     doc.text(L, 133, "Survival by biomarker", TB, 43, limit=B)
     doc.text(
         L,
@@ -68,12 +67,19 @@ def make(e, folder, out):
     )
     y = doc.para(
         198,
-        f"Of {n['either']} biomarkers with mortality follow-up, {a['either']} were associated with survival after accounting for age. A language model supported the implied direction of change for {b['either']} in at least one sex.",
+        f"Of {n['either']} biomarkers with mortality follow-up, {a['either']} were associated with survival after accounting for age. For {b['either']}, we found no conflicting recommendation in at least one sex.",
         font=T,
         size=15.7,
         lead=20,
     )
-    y = doc.heading(y + 19, "How the list narrowed")
+    y = doc.heading(y + 12, "How the list narrowed")
+    y = (
+        doc.para(
+            y,
+            f"Of {e.count(1)['either']:,} inventory entries, {e.count(8)['either']} measurements met the definition and practical requirements. We found a recommended use for {e.count(9)['either']} and a dedicated review for {e.count(10)['either']}.",
+        )
+        + 6
+    )
     y = doc.table(
         y,
         ["Requirement", "Men", "Women", "Both", "Either"],
@@ -82,7 +88,7 @@ def make(e, folder, out):
             for label, d in [
                 ("11   Linked examinations and follow-up", n),
                 ("12   Association with time lived", a),
-                ("13   Medically defensible direction", b),
+                ("13   No opposing recommendation", b),
             ]
         ],
         [246, 66, 75, 66, 67],
@@ -93,10 +99,10 @@ def make(e, folder, out):
         y + 17,
         "A measurement can qualify in one sex alone. The last column counts each biomarker once. We used development participants only.",
     )
-    y = doc.heading(y + 21, "What the data can establish")
+    y = doc.heading(y + 12, "What the data can establish")
     y = doc.para(
         y,
-        "We pooled records across studies and ran separate analyses for men and women. At each monthly cutoff we measured how many months each person lived. We fitted a curve to individual readings and tested whether the measurement explained variation in survival beyond age.",
+        "We pooled individual records by sex. At each monthly cutoff we tested how much of the variation in time lived a biomarker could explain after accounting for age.",
     )
     y = doc.para(
         y + 7,
@@ -104,7 +110,7 @@ def make(e, folder, out):
     )
     y = doc.para(
         y + 7,
-        "Study populations and follow-up differ. Either can affect a pooled association. The results describe the people used to fit each curve. They do not establish how well a clock predicts mortality in other people or what a treatment would do.",
+        "Population differences and incomplete follow-up can affect these estimates. They cannot tell us what treatment would do or how well a clock would perform in other people.",
     )
     doc.box(L, 613, B, 75, PALE)
     doc.text(L + 14, 635, "Where these results belong", SB, 10.5, INK)
@@ -276,46 +282,32 @@ def make(e, folder, out):
         ]
     )
 
-    doc.begin("Step 13   /   Medical judgment", "Which direction makes medical sense?")
+    doc.begin("Step 13   /   Recommendations", "When the evidence points both ways")
+    men, women = (e.reviews[31, s] for s in (1, 2))
+    y = doc.para(109, QUESTION, font=SB, size=11.5, color=TEAL)
     y = doc.para(
-        109,
-        f"At age {e.reviews[20, 1]['context']['age']:g}, the curve predicts longer survival for a man with a {e.reviews[20, 1]['profile']['point']} waist than for one with a 90 cm waist. Comparing two men cannot tell us what would happen if the second man gained weight.",
+        y + 3,
+        "NICE advises keeping waist circumference below half of height. At 180 cm tall, that means a waist below 90 cm. We compared that advice with the relationship between waist-to-height ratio and survival at age 60.",
     )
-    y = doc.para(y + 6, DIRECTION)
     y = doc.para(
         y + 6,
-        f"We described each association to {DISPLAY_MODEL}. Here is what it saw for waist size.",
+        f"Men with a ratio near {men['profile']['point']} had the longest predicted survival. The curve rose as waist size increased from 90 to about {round(180 * float(men['profile']['point']))} cm for that height. We excluded this relationship in men.",
     )
-    example = e.reviews[20, 1]
-    y = doc.para(y + 9, example["description"], font=T, size=12.5, lead=15.5)
-    y = doc.para(y + 6, QUESTION, font=SB, size=10.1, lead=13.6, color=TEAL)
-    y += 5
-    doc.line(L, y, R, y)
-    col = (B - 22) / 2
-    ends = []
-    for s in (1, 2):
-        r = e.reviews[20, s]
-        key = r["judgment"]
-        x = L + (s - 1) * (col + 22)
-        color = {"yes": TEAL, "no": "#ad3526", "controversial": "#925100"}[key]
-        cy = y + 15
-        doc.dot(x + 6, cy, 5.5, color)
-        if key == "yes":
-            doc.path([(x + 3.2, cy), (x + 5.2, cy + 2.1), (x + 8.8, cy - 2.2)], "#ffffff", 1.25)
-        elif key == "no":
-            for z in (-1, 1):
-                doc.line(x + 4, cy + z * 2, x + 8, cy - z * 2, "#ffffff", 1.25)
-        else:
-            doc.text(x + 6, cy + 3.3, "?", SB, 8, "#ffffff", "center")
-        doc.text(x + 18, y + 19, f"{SEX[s]}   /   {VERDICTS[key]}", SB, 10.5, color)
-        end = doc.para(y + 35, r["reason"], x=x, w=col, size=10.7, lead=13.7)
-        ends.append(end)
-    y = max(ends) + 16
-    y = doc.heading(y, "How often did the model repeat itself?")
+    y = doc.para(
+        y + 6,
+        f"In women, smaller waists went with longer survival down to a ratio of {women['profile']['point']}. Below that point the apparent reversal was uncertain. We kept the result in women.",
+    )
+    y = doc.heading(y + 14, "How we read the recommendations")
     y = doc.para(
         y,
-        f"We froze the {a['either']} descriptions and the question before the first run. We asked twice with the same settings and a fresh context for each biomarker. Only Yes in the first run passed. No and Controversial both excluded the association.",
+        DIRECTION
+        + " Advice to measure a biomarker says nothing by itself about which way to change it. A difference in the precise optimum also falls short of a conflict.",
     )
+    y = doc.para(
+        y + 6,
+        f"We compared {a['either']} sets of curves with relevant passages. {DISPLAY_MODEL} read each set twice in separate sessions with identical inputs. We used the first reading to decide which associations to retain.",
+    )
+    y = doc.heading(y + 14, "Agreement between readings")
     groups = []
     for name in ("overall", "men", "women"):
         r = e.agreement[name]
@@ -336,21 +328,23 @@ def make(e, folder, out):
         fs=9.6,
     )
     overall = e.agreement["overall"]
-    changed = len(overall["changed"])
+    opposed = sum(r["judgment"] == "opposite" for r in e.reviews.values())
+    aligned = sum(r["judgment"] == "aligned" for r in e.reviews.values())
     y = doc.para(
-        y + 20,
-        f"Both runs returned all {overall['total']} sex-specific answers. Using the second run would have changed {changed} selection decisions. We retained the first answers, including every disagreement.",
+        y + 18,
+        f"Of {overall['total']} associations, {opposed} conflicted with a recommendation and {aligned} had a recommendation in the same direction for at least part of the curve. We kept the latter and those with no applicable advice.",
     )
+    silent = sum(r["judgment"] == "silent" for r in e.reviews.values())
     y = doc.note(
         y + 6,
-        "The model judged the direction across the reported range. Its answers have no independent clinical validation. Reproducibility cannot establish that changing a biomarker would prolong life.",
+        f"We found no applicable direction for {silent} associations. The full ACSM fitness testing chapter and some supplements were unavailable. Both readings used the same extracts, so neither can reveal omissions in the other’s source material.",
     )
     assert y < 715, y
     doc.links(
         [
             (L, "All judgments", path("medical")),
-            (211, "Every disagreement", path("agreement") + "#every-disagreement"),
-            (417, "Waist curves", e.url + "#review/20/men"),
+            (211, "Compare readings", path("agreement")),
+            (417, "Source coverage", path("sources")),
         ]
     )
     doc.end()

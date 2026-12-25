@@ -10,9 +10,10 @@ from pathlib import Path
 import numpy as np
 from scipy.interpolate import CubicSpline
 
-from lwc.files import RESULTS, read_json, write_json
+from lwc.files import write_json
 
 from .cohort import Study
+from .intake import baseline as samples
 from .medical import judgments
 from .results import SHARED, fetch, ident
 
@@ -104,8 +105,7 @@ def check_reference(f, t, context):
 
 def checks(path, partial=False):
     d = Study()
-    old = read_json(RESULTS / "screening.json")["tests"]
-    baseline = {ident(r): r for r in old}
+    baseline = samples()
     errors = {}
     n = 0
     completed = 0

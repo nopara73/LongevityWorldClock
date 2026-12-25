@@ -2,7 +2,7 @@
 
 from functools import lru_cache
 
-from lwc.files import RESULTS, read_json
+from .intake import availability
 
 # Display the units of the actual analysis columns. For urate, all our
 # extractors read mg/dL, despite the inventory's SI reporting preference.
@@ -61,6 +61,7 @@ PROTOCOL = {
     96: "Total cholesterol minus HDL cholesterol.",
     97: "Serum triglycerides on a fasting panel.",
     98: "Circulating apolipoprotein B.",
+    2489: "Serum apolipoprotein B divided by apolipoprotein A-I from the same examination.",
     100: "Whole blood hemoglobin concentration.",
     101: "Red cell fraction of blood volume.",
     102: "Absolute red cell count in blood.",
@@ -205,7 +206,7 @@ PROTOCOL = {
 def names():
     return {
         r["metric"]: (r["name"].rstrip(","), UNITS.get(r["metric"], r["unit"]))
-        for r in read_json(RESULTS / "availability.json")
+        for r in availability()
     }
 
 

@@ -51,6 +51,9 @@ def profile(e, k, s):
         lost=r["lost"],
         critical=r["critical"],
         judgment=r.get("judgment"),
+        supporting=e.reviews[k, s]["source"] if r["predicts"] else None,
+        sources=e.reviews[k, s]["batch"]["sources"] if r["predicts"] else None,
+        repeat_pass=e.repeat[k, s]["judgment"] != "opposite" if r["predicts"] else None,
         assessment=VERDICTS.get(r.get("judgment")),
         case=e.reviews[k, s]["description"] if r["predicts"] else None,
         repeat=VERDICTS[e.repeat[k, s]["judgment"]] if r["predicts"] else None,
@@ -77,6 +80,108 @@ def profile(e, k, s):
     return z
 
 
+def directory(e):
+    """Publish the decision at each gate without including any participant records."""
+    from paper.metadata import reader
+    from paper.steps import CHAPTERS
+
+    c = e.early.catalogue
+    rows = []
+    raw = []
+    for k, record in c["raw"].items():
+        if "family" in record:
+            continue
+        choices = record["choices"]
+        raw.append(
+            dict(
+                k=k,
+                name=record["name"],
+                category=record["domain"],
+                later=record.get("origin") in ("Backfill", "Later candidate"),
+                ids=sorted({r["metric"] for r in choices if "metric" in r}),
+                sources=record["urls"],
+                unmapped=not choices and "backfill" not in record,
+                reason=record.get("resolution", {}).get("note", ""),
+                discovery=record.get("discovery", ""),
+                rating=any(r["decision"] == "rating" for r in choices),
+                readings=[r["name"] for r in choices if r["decision"] == "rating"],
+            )
+        )
+    for k, m in c["metrics"].items():
+        steps = []
+        for j, r in sorted(m["decisions"].items()):
+            ok = r.get("allow", False)
+            note = r.get("reason") or r.get("note") or ""
+            url = r.get("reference") or r.get("source")
+            label = ""
+            uncertain = r.get("uncertain", False)
+            if j == 7:
+                rule = c["routes"][r["route"]]
+                note = rule.get("definition", "")
+                url = rule.get("reference")
+                label = r["route"]
+                uncertain = bool(rule.get("uncertain") or rule.get("borderline"))
+                if rule.get("borderline"):
+                    note += " " + rule["borderline"]
+            if j == 8:
+                doc = c["docs"].get(r["doc"])
+                url = r.get("ref") or (doc and doc["url"])
+                label = f"{r['match']} · {r['doc']} · {r['locator']}"
+                note += " " + r.get("access", "")
+                extra = r.get("basis")
+                if isinstance(extra, str) and not extra.startswith("http"):
+                    note += " " + extra
+            if not isinstance(url, str) or not url.startswith("http"):
+                url = None
+            steps.append(
+                dict(
+                    i=j + 1,
+                    basis=r.get("basis") if j == 8 else None,
+                    ok=ok,
+                    note=note.strip(),
+                    url=url,
+                    label=label,
+                    uncertain=uncertain,
+                )
+            )
+        rec = m["decisions"].get(8, {})
+        if a := m.get("availability"):
+            ok = any(s["available"] for s in a["by_sex"])
+            label = " · ".join(
+                f"{name} {s['total']:,}"
+                for name, s in zip(("Men", "Women"), a["by_sex"], strict=True)
+            )
+            steps.append(
+                dict(
+                    i=11,
+                    ok=ok,
+                    note=a.get("note", ""),
+                    label=label,
+                    url=a.get("source"),
+                    sex=[s["available"] for s in a["by_sex"]],
+                )
+            )
+        rows.append(
+            dict(
+                k=k,
+                name=m["name"],
+                raw=m["raw"],
+                unit=m.get("unit"),
+                definition=m.get("definition"),
+                doc=rec.get("doc"),
+                proxy=rec.get("match") == "Established proxy",
+                steps=steps,
+            )
+        )
+    return dict(
+        titles=CHAPTERS[:11],
+        raw=raw,
+        rows=rows,
+        original=reader({"version": e.clock}, ""),
+        totals=e.early.screen["rounds"],
+    )
+
+
 def build(e):
     entries = []
     for k in e.order:
@@ -90,6 +195,7 @@ def build(e):
         )
     data = dict(
         markers=entries,
+        directory=directory(e),
         question=QUESTION.splitlines()[0],
         agreement=e.agreement,
         counts={i: e.count(i) for i in (11, 12, 13)},
@@ -106,4 +212,6 @@ def build(e):
     template = (HERE / "browser.html").read_text("utf8")
     if template.count("/*STUDY*/") != 1:
         raise ValueError("Invalid study template")
-    return template.replace("/*STUDY*/", text)
+    return template.replace("/*DIRECTORY*/", (HERE / "directory.js").read_text("utf8")).replace(
+        "/*STUDY*/", text
+    )

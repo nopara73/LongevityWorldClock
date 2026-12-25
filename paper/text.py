@@ -10,7 +10,7 @@ from .metadata import CALCULATOR, FULL, PDF, TOOL, download, reader
 from .steps import GROUPS, STEPS
 from .study import LABELS, SIDES, fixed, interval, signed, value
 
-DIRECTION = "We exclude relationships that contradict established medical knowledge or where the desirable direction of change is medically controversial."
+DIRECTION = "We exclude a relationship if any of our 100 sources recommends moving in the opposite direction."
 
 # Author-approved Markdown shared verbatim by the paper and README.
 ABSTRACT = (
@@ -150,13 +150,13 @@ def screening_readme(original, clock, screening):
     if original.count(heading) != 1 or f"PDF, {tag}" not in original:
         raise ValueError("Use the README from the pinned clock")
     note = (
-        f"[Steps 12 and 13]({screening.url}) report the mortality screening "
+        f"[Steps 1–13]({screening.url}#inventory) report the current screening "
         f"([PDF]({screening.url}paper.pdf)). "
         f"The equations above and Steps 14–21 use the "
         f"[{tag} screening]({screening.source.replace('/tree/', '/blob/')}/docs/screen.md)."
     )
     current = original.replace(heading, heading + "\n\n" + note)
-    for step in (12, 13):
+    for step in range(1, 14):
         title, slug = STEPS[step - 1]
         before = next(line for line in original.splitlines() if line.startswith(f"{step}. ["))
         description = DIRECTION if step == 13 else before.split("<br>", 1)[1].rsplit(" [", 1)[0]
@@ -165,6 +165,11 @@ def screening_readme(original, clock, screening):
             f"{step}. [{title}](docs/{slug}.md)<br>{description} "
             f"[{count:,} biomarkers]({screening.url}#step-{step}/kept) remain."
         )
+        if step == 1:
+            updated = (
+                before.rsplit(" [", 1)[0]
+                + f" [{count:,}]({screening.url}#inventory/individual) as relevant."
+            )
         if current.count(before) != 1:
             raise ValueError(f"Check the retained list at Step {step}")
         current = current.replace(before, updated)

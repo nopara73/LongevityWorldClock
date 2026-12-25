@@ -9,6 +9,7 @@ from lwc.age import counts
 from lwc.files import EVIDENCE, RESULTS, read_json, sha256, write_json
 from lwc.screen import FDR, seen_rows
 
+from .intake import availability, baseline
 from .medical import REGISTER, REPEAT, agreement, batches, evaluate
 from .review import FREEZE
 from .run import output_path, stamp
@@ -140,6 +141,11 @@ def seal():
         REGISTER,
         REPEAT,
         FREEZE,
+        EVIDENCE / "documents.jsonl",
+        EVIDENCE / "recognition.jsonl",
+        HERE / "source-access.json",
+        HERE / "guidelines.py",
+        HERE / "linked.json",
         EVIDENCE / "cohort_notes.json",
         EVIDENCE / "files.json",
         RESULTS / "coverage.json",
@@ -171,6 +177,7 @@ def seal():
                     "context",
                     "plain",
                     "review",
+                    "passages",
                     "calibrate",
                     "example",
                     "audit",
@@ -190,8 +197,8 @@ def assemble(path, dest):
         raise ValueError("Wrong source version")
     dest.mkdir(exist_ok=True, parents=True)
     # The published control and the current hypothesis register must agree.
-    old = {ident(t): t for t in read_json(RESULTS / "screening.json")["tests"]}
-    keys = [ident(t) for t in seen_rows(read_json(RESULTS / "availability.json"))]
+    old = baseline()
+    keys = [ident(t) for t in seen_rows(availability())]
     assert set(keys) == set(old) and len(keys) == len(old)
     reviews, repeat = batches()
     rows = [record(path, "primary", k, s) for k, s in keys]

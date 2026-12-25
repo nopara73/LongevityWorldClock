@@ -1,0 +1,54 @@
+{
+  "linked": [
+    {
+      "metric": 2489,
+      "name": "Apolipoprotein B to apolipoprotein A-I ratio",
+      "unit": "ratio",
+      "status": "Measured",
+      "by_sex": [
+        {
+          "metric": 2489,
+          "sex": 1,
+          "available": true,
+          "total": 3536,
+          "individual_only": 0,
+          "development": 2448,
+          "audit": 1088,
+          "later": 0,
+          "waves": {
+            "III": 3536
+          }
+        },
+        {
+          "metric": 2489,
+          "sex": 2,
+          "available": true,
+          "total": 3443,
+          "individual_only": 0,
+          "development": 2410,
+          "audit": 1033,
+          "later": 0,
+          "waves": {
+            "III": 3443
+          }
+        }
+      ],
+      "source": "https://wwwn.cdc.gov/nchs/nhanes/nhanes3/datafiles.aspx",
+      "note": "NHANES III phase 1. Serum ApoB divided by ApoA-I, both in mg/dL at the same examination."
+    }
+  ],
+  "development": [
+    {
+      "metric": 2489,
+      "sex": 1,
+      "n": 2448,
+      "deaths": 1108
+    },
+    {
+      "metric": 2489,
+      "sex": 2,
+      "n": 2410,
+      "deaths": 885
+    }
+  ]
+}

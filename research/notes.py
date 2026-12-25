@@ -7,6 +7,7 @@ from paper.text import DIRECTION
 
 from .cohort import LIMITS, MASKED
 from .medical import ICON, VERDICTS
+from .passages import DOCUMENTS, passages
 from .records import SEX, percent
 from .review import DISPLAY_MODEL, EFFORT, MODEL, QUESTION
 
@@ -27,7 +28,7 @@ def overview(e):
 
 [Explore all biomarkers]({e.url}) · [Read the paper]({e.url}paper.pdf) · [Download the interactive study]({e.download}Mortality-and-medical-evidence.html)
 
-We measured how much of the variation in time lived each biomarker explained after allowing for age. We then asked a language model whether it would generally recommend the direction of change the association suggests. We repeated that judgment with the same question in a fresh conversation. The [worked example](../docs/screen.md) follows grip strength from the original observations to the statistical result.
+We measured how much of the variation in time lived each biomarker explained after allowing for age. We checked for recommendations pointing against a supported part of each curve. We kept an association unless we found a conflict. The [worked example](../docs/screen.md) follows grip strength from the original observations to the statistical result.
 
 | Requirement | Men | Women | Both | Either |
 |---|---:|---:|---:|---:|
@@ -35,6 +36,7 @@ We measured how much of the variation in time lived each biomarker explained aft
 
 A biomarker counts once in “Either” even if it qualified in both sexes. [Every decision](decisions.md) distinguishes a test with too little information from one with a result that fell short.
 
+- [Source access and individual files](sources.md) · [All Step 9 decisions](recommendations.md)
 - [Study dates and who counts at each month](follow-up.md)
 - [The complete monthly search for grip strength](grip.md)
 - [Statistical methods](methods.md) and [checks of the calculations](checks.md)
@@ -144,17 +146,15 @@ The question describes the association once when the trend is the same in both s
 
 {DIRECTION}
 
-We fixed the [inputs and decision rule](review-plan.json) before asking {DISPLAY_MODEL} (`{MODEL}`, {EFFORT} reasoning) the following question about each survival association.
+We compared each supported arm with recommendations in the [Step 9 collection](sources.md). The search covered what we could obtain, with gaps in access. We used the population, units and measurement procedure in each passage. For example, a goal for one type of cholesterol cannot be transferred to another. An exact change of scale is different. For each sex we can convert waist-to-height ratio to relative fat mass and back.
 
 {QUESTION}
 
-Each request included one description and those instructions. The response format required a verdict and a one-sentence explanation for each eligible sex. We sent no p-values, previous opinions or other biomarkers. The two sex-specific curves were estimated separately. When both qualified we showed them together, so one could influence the judgment of the other.
+We matched the Step 9 measurement advice and relevant additional passages to each biomarker. A recommendation for a specific population counts within its stated scope. We did not assume a diagnosis or medication from a single test. A threshold for diagnosis, a different peak, a warning or a recommendation to measure leaves the direction open. When two arms disagree with each other, one supported conflict is sufficient to exclude the result.
 
-We chose the first run for selection before asking the model. Only **Yes** qualified. The second repeated every request with identical settings and a fresh context. Each request had no tools or conversation history. Neither pass received answers from the other. We kept both [sets of answers](medical.md) and did not seek a deciding vote.
+We froze the [inputs and selection rule](review-plan.json) before asking {DISPLAY_MODEL} (`{MODEL}`, {EFFORT} reasoning) to compare the passages and curves. The model saw paraphrases, the population, the supported ranges and a description of any uncertain arms. Both sexes appeared together when eligible. Only a specified directional passage can substantiate a conflict. [All cases](medical.md) include the sources and both readings.
 
-[Exact agreement](agreement.md) counts identical verdicts. Selection agreement also counts a switch between No and Controversial, since both exclude. The denominator is the number of eligible biomarker and sex combinations, so an association seen in both sexes contributes twice. The two answers in a request may be correlated. These descriptive percentages apply to this set of cases.
-
-We knew some of the results when we chose the wording. A model may infer more about treatment than an observational study can establish. Agreement measures repeatability under one prompt and model. No clinician independently validated these answers.
+We chose the first reading for selection in advance. We repeated each comparison independently with the same inputs, no history and no tools. The [repeat](agreement.md) checks interpretation of the same extracts. It cannot detect a passage missing from both runs. We knew some results when we selected the passages. No clinician independently validated the comparisons.
 
 [Back to the worked example](../docs/screen.md) · [Check the calculations](checks.md)
 """
@@ -262,6 +262,11 @@ def review_card(e, k, *, question=False, repeat=True):
     lines = [f"**[{first['heading']}]({ref})**", first["description"]]
     if question:
         lines.append(QUESTION)
+    refs = passages(k)
+    for t in [refs["assessment"], *refs["additional"]]:
+        lines.append(
+            f"[{DOCUMENTS[t['doc']]['source']} · {t['locator']}]({t['url']}) — {t['text']}"
+        )
     for r in group:
         s = r["sex"]
         response = e.repeat[k, s]
@@ -292,34 +297,35 @@ def agreement(e):
     summary = e.agreement["overall"]
     table = summary["table"]
     n = summary["total"]
-    first = sum(table["yes"].values())
-    second = sum(row["yes"] for row in table.values())
+    first = sum(table["opposite"].values())
+    second = sum(row["opposite"] for row in table.values())
     lines = [
         "# How often did the two judgments agree?",
         "",
-        f"We sent {e.count(12)['either']} descriptions to {DISPLAY_MODEL} twice. Each call started with an empty history. The first run determined eligibility. We kept the second for this comparison alone. Both returned all {n} sex-specific answers. None was missing.",
+        f"We sent {e.count(12)['either']} sets of curves and source extracts to {DISPLAY_MODEL} twice. Each call started with an empty history. The first run determined eligibility. We kept the second for this comparison alone. Both returned all {n} sex-specific answers. None was missing.",
         "",
-        "We asked about the direction of change. Only **Yes** passed. Both **No** and **Controversial** excluded an association. A switch between those two answers leaves the decision unchanged.",
+        "An opposing recommendation excluded an association. A switch between support and silence leaves the decision unchanged.",
         "",
         agreement_table(e),
         "",
         "## How the answers were distributed",
         "",
-        f"The model answered Yes in {ratio(first, n)} cases on the first run and {ratio(second, n)} on the repeat. A frequent answer can drive up agreement. These percentages tell us how often the model repeated itself. They cannot tell us whether a physician would agree.",
+        f"The model identified an opposing recommendation in {ratio(first, n)} cases on the first run and {ratio(second, n)} on the repeat. A frequent answer can drive up agreement. These percentages tell us how often the model repeated itself. They cannot tell us whether a physician would agree.",
         "",
-        "| First answer ↓ / Repeat → | No | Yes | Controversial | Total |",
+        "| First answer ↓ / Repeat → | Opposed | Supported in part | No direction found | Total |",
         "|---|---:|---:|---:|---:|",
     ]
-    for key in ("no", "yes", "controversial"):
+    for key in ("opposite", "aligned", "silent"):
         row = table[key]
         lines.append(
-            f"| {VERDICTS[key]} | {row['no']} | {row['yes']} | {row['controversial']} | {sum(row.values())} |"
+            f"| {VERDICTS[key]} | {row['opposite']} | {row['aligned']} | {row['silent']} | {sum(row.values())} |"
         )
     lines.extend(
         [
             "| Total | "
             + " | ".join(
-                str(sum(row[t] for row in table.values())) for t in ("no", "yes", "controversial")
+                str(sum(row[t] for row in table.values()))
+                for t in ("opposite", "aligned", "silent")
             )
             + f" | {n} |",
             "",
@@ -356,20 +362,20 @@ def agreement(e):
 
 def medical(e):
     part = [
-        "# Which directions of change did the model support?",
+        "# Survival curves and the recommendations we checked",
         "",
-        f"We gave {DISPLAY_MODEL} each survival association and the following question. Only **Yes** in the first run passed for that sex. A missing sex means that it did not reach this step.",
+        f"We asked {DISPLAY_MODEL} to compare each curve with the listed passages. Only an opposing recommendation excluded a result. A missing sex means it did not reach this step.",
         "",
         QUESTION,
         "",
-        "We repeated every request independently. Both explanations appear in the model’s own words. These judgments have no independent clinical validation.",
+        "The links lead to the original sources. We summarize their advice. The reasons beneath each sex are the model’s own words, including the independent repeat. [Source coverage](sources.md) was incomplete.",
         "",
-        f"[Find a biomarker]({e.url}#step-13/judgments) · [Every disagreement](agreement.md#every-disagreement) · [Step 13](../docs/direction.md) · [How to read the values](methods.md#translating-the-curve-into-readings)",
+        f"[Find a biomarker]({e.url}#step-13/judgments) · [Compare both readings](agreement.md#every-disagreement) · [Step 13](../docs/direction.md) · [How to read the values](methods.md#translating-the-curve-into-readings)",
         "",
-        "| Direction supported? | Men | Women | Men, repeat | Women, repeat |",
+        "| Recommendation | Men | Women | Men, repeat | Women, repeat |",
         "|---|---:|---:|---:|---:|",
     ]
-    for key in ("no", "yes", "controversial"):
+    for key in ("opposite", "aligned", "silent"):
         counts = [
             sum(s == sex and r["judgment"] == key for (_, s), r in group.items())
             for group in (e.reviews, e.repeat)
@@ -379,10 +385,37 @@ def medical(e):
     part.extend(
         [
             "",
-            "Open a name to see the question, curve and uncertainty. The model’s reasons are unverified judgments about a population association. They do not establish a safe treatment or a personal target.",
+            "Open a name to see the curve and its uncertainty. A pass may mean we found no advice either way. It does not establish a treatment target.",
             "",
         ]
     )
+    part.extend(
+        [
+            "## Passed without an affirmative recommendation",
+            "",
+            f"[Filter these cases in the reader]({e.url}#step-13/silent) · [Cases with some support]({e.url}#step-13/aligned)",
+            "",
+        ]
+    )
+    for key, label in [
+        ("silent", "No applicable direction found"),
+        ("aligned", "Supported over part of the range"),
+    ]:
+        for sex, group in SEX.items():
+            keep = [r for (_, s), r in e.reviews.items() if s == sex and r["judgment"] == key]
+            part.extend(
+                [
+                    f"### {group} · {label} ({len(keep)})",
+                    "",
+                    ", ".join(
+                        e.mark(r["metric"], r["heading"], sex)
+                        for r in sorted(keep, key=lambda x: x["heading"].lower())
+                    )
+                    or "None.",
+                    "",
+                ]
+            )
+    part.extend(["## Evidence for each measurement", ""])
     order = sorted(
         e.set(12),
         key=lambda k: next(

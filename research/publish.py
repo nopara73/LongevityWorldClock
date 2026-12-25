@@ -1,6 +1,7 @@
 """Generate the screening supplement without calling the clock build."""
 
 import argparse
+import json
 import os
 import re
 import subprocess
@@ -8,11 +9,12 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 from lwc.files import ROOT, read_json, sha256, write_json
+from paper.guide import guide
 from paper.metadata import BASE, contributors, github, next_version, validate
 from paper.steps import CHAPTERS
 from paper.text import DIRECTION, screening_readme
 
-from . import articles, browser, figures, notes, paper
+from . import articles, browser, figures, guidelines, notes, paper
 from .records import HTML, PDF, Evidence, history
 from .results import DATA, HERE
 from .review import QUESTION
@@ -66,7 +68,7 @@ def pin():
     return dict(
         clock=tag,
         commit=freeze,
-        active_steps=[12, 13],
+        active_steps=list(range(1, 14)),
         through=13,
         clock_work="paused",
         clock_lock=sha256(ROOT / "results/lock.json"),
@@ -108,14 +110,63 @@ def notice(source, tag):
     )
     note = (
         f"> This page describes the [{tag} clock]({BASE}/tree/{tag}). "
-        "For the current Steps 12 and 13, see the [survival study](../research/README.md)."
+        "For the current screening through Step 13, see the [survival study](../research/README.md)."
     )
     return title + "\n\n" + note + "\n" + rest
+
+
+def comparison(e):
+    previous = "screening-v2026-12-25.2"
+    from lwc.files import RESULTS
+
+    prior = json.loads(git("show", previous + ":research/results/screening.json"))
+    counts = read_json(RESULTS / "screen.json")["rounds"]
+    rows = [
+        f"## Changes since {previous}",
+        "",
+        f"Between [the two screening editions]({BASE}/compare/{previous}...{e.tag}), six entries joined the inventory. Five were quantitative. All six stopped before the recommendation test. The same {counts[7]} measurements therefore reached Step 9.",
+        "",
+        f"| Step | {previous} | {e.tag} |",
+        "|---|---:|---:|",
+    ]
+    for i, n in enumerate(counts, 1):
+        rows.append(f"| {i} · {CHAPTERS[i - 1][0]} | {n:,} | {e.count(i)['either']:,} |")
+    for i, key in [(11, "available"), (12, "predictive"), (13, "consistent")]:
+        for field, sex in [("men", "Men"), ("women", "Women"), ("either", "Either sex")]:
+            rows.append(f"| {i} · {sex} | {prior[key][field]} | {e.count(i)[field]} |")
+    rows += [
+        "",
+        "These columns compare releases. The inventory counts names. Steps 2–10 count distinct measurements. In Steps 11–13 a measurement can qualify in just one sex.",
+        "",
+        f"[Basal temperature shift]({e.url}#metric/149) stopped at the review requirement. [Estimated ovulation day]({e.url}#metric/151) passed that requirement but lacked linked data. The {e.mark(2489)} reached the survival test. It failed in both sexes. Adding its p-value to the correction moved two women’s results just above 0.05, {e.mark(1454, 'transferrin', 2)} and the {e.mark(7085, 'triglyceride–glucose index times waist-to-height ratio', 2)}.",
+        "",
+        "Step 13 changed from asking whether to optimize a measurement to checking for opposing recommendations. The broader retained set reflects that rule. The fitted clocks have not changed.",
+        "",
+    ]
+    for s, label in ((1, "Men"), (2, "Women")):
+        before = {r["metric"] for r in prior["tests"] if r["sex"] == s and r["pass13"]}
+        after = e.set(13, s)
+        rows.append(f"### {label} · Step 13")
+        for title, values in [("Added", after - before), ("Removed", before - after)]:
+            rows.extend(
+                [
+                    "",
+                    f"**{title} ({len(values)})**",
+                    ", ".join(e.mark(k, sex=s) for k in e.order if k in values) or "None.",
+                ]
+            )
+        rows.append("")
+    return "\n".join(rows)
 
 
 def render(e, original):
     pages = {
         "README.md": screening_readme(original("README.md"), clock(), e),
+        **guide(clock(), e.early, screening=e),
+        "research/recommendations.md": guidelines.table(e),
+        "research/decisions-9-11.jsonl": guidelines.ledger(e),
+        "research/discoveries.jsonl": guidelines.additions(e),
+        "research/sources.md": guidelines.sources(e),
         "docs/screen.md": articles.screening(e),
         "docs/direction.md": articles.direction(e),
         "research/README.md": notes.overview(e),
@@ -126,7 +177,7 @@ def render(e, original):
         "research/exchanges.md": notes.exchanges(e),
         "research/methods.md": notes.methods(e),
         "research/follow-up.md": notes.followup(e),
-        "research/changes.md": history(e),
+        "research/changes.md": history(e) + "\n" + comparison(e),
         **{"research/" + k: v for k, v in e.files().items()},
     }
     for slug in APPENDICES:
@@ -143,7 +194,7 @@ def render(e, original):
 
 def validate_links(contents, directory):
     for path, content in contents.items():
-        if path.startswith("docs/") and path[5:-3] in APPENDICES:
+        if not path.endswith(".md") or (path.startswith("docs/") and path[5:-3] in APPENDICES):
             continue
         for target in re.findall(r"\]\(([^)\s]+)\)", content):
             if target.startswith("https://"):
@@ -170,11 +221,17 @@ def check_scope(e, contents, prior, directory=ROOT):
     a, b = [[s for s in doc.splitlines() if re.match(r"^\d+\.\s", s)] for doc in [prior, now]]
     assert len(a) == len(b) == len(CHAPTERS)
     for step, (old, new) in enumerate(zip(a, b, strict=True), 1):
-        if step not in (12, 13):
+        if step > 13:
             assert old == new
         else:
             n = e.count(step)["either"]
+            if step == 1:
+                assert new.endswith(f"[{n:,}]({e.url}#inventory/individual) as relevant.")
+                continue
             assert new.endswith(f"[{n:,} biomarkers]({e.url}#step-{step}/kept) remain.")
+            if step < 12:
+                assert "## Painful losses" in contents[f"docs/{CHAPTERS[step - 1][1]}.md"]
+                continue
             lines = contents[f"research/retained-{step}.md"].splitlines()
             assert sum(line.startswith("| [") for line in lines) == n
     chapter = contents["docs/screen.md"]
@@ -197,16 +254,60 @@ def check_scope(e, contents, prior, directory=ROOT):
     direct = contents["docs/direction.md"]
     assert direct.startswith("# " + CHAPTERS[12][0] + "\n")
     assert CHAPTERS[12][0] in chapter and CHAPTERS[12][0] in b[12]
-    assert DIRECTION in direct and DIRECTION in b[12] and QUESTION in direct
+    assert DIRECTION in b[12] and QUESTION in direct
     records = contents["research/medical.md"]
     for s, label in ((1, "Men"), (2, "Women")):
         assert records.count(f"**{label} · ") == len(e.set(12, s))
     for k in e.set(12):
         assert records.count(notes.review_card(e, k)) == 1
     assert notes.agreement_table(e) in contents["research/agreement.md"]
-    assert notes.agreement_table(e) in direct
-    assert all(v["input"] == v["description"] + "\n\n" + QUESTION for v in e.reviews.values())
+    assert notes.agreement_table(e) not in direct
+    assert all(
+        v["input"].startswith(QUESTION) and v["description"] in v["input"]
+        for v in e.reviews.values()
+    )
+    check_inventory(e, contents)
     validate_links(contents, directory)
+
+
+def check_inventory(e, contents):
+    d = browser.directory(e)
+    assert len(d["raw"]) == e.count(1)["either"]
+    for index, record in (("metric", d["rows"]), ("entry", d["raw"])):
+        keys = {a["k"] for a in record}
+        targets = set(
+            re.findall(re.escape(e.url) + rf"#{index}/(\d+)", "\n".join(contents.values()))
+        )
+        assert set(map(int, targets)) <= keys, (index, set(map(int, targets)) - keys)
+    for n in range(2, 12):
+        accepted = {
+            r["k"]
+            for r in d["rows"]
+            if (n == 2 and all(v["i"] != 2 for v in r["steps"]))
+            or any(v["ok"] and v["i"] == n for v in r["steps"])
+        }
+        assert len(accepted) == e.count(n)["either"]
+    ledger = [json.loads(r) for r in contents["research/decisions-9-11.jsonl"].splitlines()]
+    assert len({r["metric"] for r in ledger}) == len(ledger) == e.count(8)["either"]
+    assert all(r["step9"]["locator"] and r["step9"]["note"] for r in ledger)
+    assert {
+        r["metric"]
+        for r in ledger
+        if any(g["available"] for g in r.get("step11", {}).get("by_sex", []))
+    } == e.set(11)
+    assert len(contents["research/discoveries.jsonl"].splitlines()) == len(guidelines.NEW) + 1
+    for slug, section in (
+        ("recognition", "Guidelines and recommendations"),
+        ("surveys", "Databases"),
+    ):
+        chapter = contents[f"docs/{slug}.md"]
+        assert (
+            chapter.index("## Painful losses")
+            < chapter.index("[Next →")
+            < chapter.index("## " + section)
+        )
+    assert len(re.findall(r"^\| \d+ \|", contents["docs/recognition.md"], re.M)) == 100
+    assert (HERE / "open/README.md").read_text("utf8") == guidelines.archive.public_notes()
 
 
 def publish(out, meta, write=False):

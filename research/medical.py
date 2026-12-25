@@ -11,10 +11,10 @@ from pathlib import Path
 import numpy as np
 
 from .implications import implications, shape
-from .review import CHOICES, FREEZE, expand, on_curve, plan
+from .review import CHOICES, FREEZE, PASS, expand, on_curve, plan
 
-VERDICTS = {"yes": "Yes", "no": "No", "controversial": "Controversial"}
-ICON = {"yes": "✅", "no": "❌", "controversial": "⚠️"}
+VERDICTS = {"opposite": "Opposed", "aligned": "Supported in part", "silent": "No direction found"}
+ICON = {"opposite": "❌", "aligned": "✅", "silent": "–"}
 REGISTER = Path(__file__).with_name("judgments.jsonl")
 REPEAT = REGISTER.with_name("repeat.jsonl")
 
@@ -46,7 +46,7 @@ def judgments(path=REGISTER):
 
 
 def agreement(primary, repeat):
-    """Count each eligible sex-specific verdict once, including a change between the two exclusions."""
+    """Count each eligible sex-specific verdict once, including a change between silence and support."""
     if set(primary) != set(repeat):
         raise ValueError(f"Missing or extra repeat cases: {set(primary) ^ set(repeat)}")
     result = {}
@@ -55,9 +55,7 @@ def agreement(primary, repeat):
         pairs = [(primary[k]["judgment"], repeat[k]["judgment"]) for k in compared]
         different = [list(k) for k, (a, b) in zip(compared, pairs, strict=True) if a != b]
         changed = [
-            list(k)
-            for k, (a, b) in zip(compared, pairs, strict=True)
-            if (a == "yes") != (b == "yes")
+            list(k) for k, (a, b) in zip(compared, pairs, strict=True) if (a in PASS) != (b in PASS)
         ]
         result[label] = dict(
             total=len(pairs),
@@ -152,7 +150,8 @@ def evaluate(result, review):
     ]
     return dict(
         **info,
-        pass13=review["judgment"] == "yes",
+        pass13=review["judgment"] in PASS,
+        recommendation=review["source"]["doc"] if review["source"] else None,
         judgment=review["judgment"],
         decision=review["reason"],
         borderline=any(s != support(evidence) for s in flags),

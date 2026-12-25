@@ -5,14 +5,16 @@ from collections import Counter
 
 import numpy as np
 
-from lwc.files import RESULTS, read_json
+from lwc.files import read_json
 from lwc.screen import FDR, seen_rows
 
 from .calibrate import CASES, N_DRAW, N_SIM, SEED
 from .example import age_trends
 from .implications import contrast, shape
+from .intake import availability, baseline
 from .medical import agreement, batches, evaluate
 from .results import DATA, SHARED, ident, months, seal, summarize
+from .review import PASS
 from .search import DRAWS
 from .search import SEED as SEARCH_SEED
 
@@ -147,8 +149,8 @@ def check_calibration(c):
 
 
 def full_check():
-    prior = {ident(r): r for r in read_json(RESULTS / "screening.json")["tests"]}
-    entry = [ident(r) for r in seen_rows(read_json(RESULTS / "availability.json"))]
+    prior = baseline()
+    entry = [ident(r) for r in seen_rows(availability())]
     report = read_json(DATA / "screening.json")
     for k, v in seal().items():
         assert report[k] == v, k
@@ -166,12 +168,7 @@ def full_check():
         records = report["agreement"][group]
         assert records["total"] == len(matches)
         assert sum(a == b for a, b in matches) == records["same_verdict"]
-        assert (
-            sum(
-                (a in {"no", "controversial"}) == (b in {"no", "controversial"}) for a, b in matches
-            )
-            == records["same_decision"]
-        )
+        assert sum((a in PASS) == (b in PASS) for a, b in matches) == records["same_decision"]
     tests = {ident(r): r for r in report["tests"]}
     assert set(reviews) == {k for k, r in tests.items() if r["predicts"]}
     for k, t in tests.items():
@@ -181,7 +178,7 @@ def full_check():
             assert t["shared"] == key[0] and t["winning"] == tests[key]["winning"]
         track(t, traces[key], reviews.get(k))
         if k in reviews:
-            assert t["pass13"] == (reviews[k]["judgment"] == "yes")
+            assert t["pass13"] == (reviews[k]["judgment"] in PASS)
     assert Counter(ident(t) for t in report["tests"]) == Counter(entry)
     for sex in (1, 2):
         multiplicity(report["tests"], sex)

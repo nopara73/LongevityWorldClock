@@ -5,7 +5,9 @@ from collections import Counter
 from lwc.files import RESULTS, read_json
 from paper.metadata import BASE, CALCULATOR
 
+from . import guidelines
 from .context import names
+from .intake import availability
 from .medical import VERDICTS, batches
 from .results import DATA, SHARED, ident, months
 
@@ -78,7 +80,7 @@ class Evidence:
         self.study = read_json(DATA / "screening.json")
         self.primary = self.study["tests"]
         self.rows = {ident(r): r for r in self.primary}
-        self.register = {r["metric"]: r for r in read_json(RESULTS / "availability.json")}
+        self.register = {r["metric"]: r for r in availability()}
         self.reviews, self.repeat = batches()
         self.agreement = self.study["agreement"]
         self.durations = months()
@@ -92,6 +94,13 @@ class Evidence:
         self.browse = f"{BASE}/blob/{self.tag}/"
         self.source = f"{BASE}/tree/{clock}"
         self.estimate = Counter(r["sex"] for r in self.primary if r["metric"] not in SHARED)
+
+        self.early = guidelines.assemble(self)
+        n = sum(
+            r.get("doc") == 13 and r["allow"]
+            for _, _, r in guidelines.recommendation_records(self.early.catalogue)
+        )
+        self.qualification = f"We relied on recorded passage notes for [the {n} measurements citing the ACSM fitness testing chapter]({self.url}#step-9/kept?source=13). We couldn’t obtain the full chapter. [Check each decision](../research/recommendations.md)."
 
     def name(self, k):
         return self.register[k]["name"].replace("|", "&#124;")
@@ -110,6 +119,8 @@ class Evidence:
         return self.durations[SHARED.get(k, k), s]
 
     def count(self, step):
+        if 1 <= step < 11:
+            return {"either": self.early.screen["rounds"][step - 1]}
         return self.study[STAGES[step]]
 
     def set(self, step, sex=None, rows=None):
@@ -155,7 +166,7 @@ class Evidence:
         head = [
             "# Survival and medical evidence",
             "",
-            "A row represents one biomarker in one sex. Open its name to see the fitted curve, all follow-up windows, the uncertainty and its Step 13 judgment, if eligible. Step 13 asks whether the model would generally recommend the direction suggested by the fit. **Yes** passed. **No** and **Controversial** were excluded. The [independent repeat](agreement.md) had no vote.",
+            "A row represents one biomarker in one sex. Open its name to see the fitted curve, all follow-up windows, the uncertainty and its Step 13 judgment, if eligible. At Step 13 only **Opposed** was excluded. A matching direction on part of a curve and no applicable direction both passed. The [independent repeat](agreement.md) had no vote.",
             "",
             "The selected month gave the strongest statistical evidence. Partial R² measures how much variation in months lived the biomarker explained after age. The p-value accounts for trying all months. The q-value also accounts for the other biomarkers in that sex.",
             "",
@@ -168,7 +179,7 @@ class Evidence:
                 "",
                 f"## {sex}",
                 "",
-                "| Biomarker | Month | People | Deaths by then | Partial R² | p | q | Step 12 | Direction supported? |",
+                "| Biomarker | Month | People | Deaths by then | Partial R² | p | q | Step 12 | Step 13 |",
                 "|---|---:|---:|---:|---:|---:|---:|---|---|",
             ]
             for k in self.order:
@@ -200,7 +211,7 @@ def history(e):
         "",
         f"The {e.clock} equations still use [the screening that produced them]({e.source}). This comparison concerns the development sample only. The new analysis ends after medical review.",
         "",
-        "The two editions used the same starting records. They asked different questions. The clock study evaluated how often a marker ranked survival correctly in age-matched pairs and tested the fitted margin. The association study measures months lived at a common cutoff and adjusts continuously for age. The test, eligibility at each month and treatment of uncertainty changed together. The medical check asks a language model whether it would recommend optimizing each biomarker in the direction suggested by its association. A separate round measures reproducibility. The differences at Step 13 therefore reflect both changes.",
+        "The two editions share the source examinations. The [recommendation check](recommendations.md) also admitted the ApoB to ApoA-I ratio for the survival test. The clock study evaluated how often a marker ranked survival correctly in age-matched pairs and tested the fitted margin. The association study measures months lived at a common cutoff and adjusts continuously for age. The test, eligibility at each month and treatment of uncertainty changed together. Step 13 checks for conflicts with recommendations in the 100 Step 9 sources. A separate reading measures reproducibility. The differences at Step 13 therefore reflect both changes.",
         "",
         f"| Stage | Sex | [{e.clock}]({e.source}) | {e.tag} | Entered | Left |",
         "|---|---|---:|---:|---:|---:|",
@@ -220,7 +231,9 @@ def history(e):
         "",
         "### Superseded review format",
         "",
-        "We archived the [detailed questions](../provenance/superseded-step-13-detailed.jsonl), [individual short questions](../provenance/superseded-step-13-individual.jsonl) and [paired comparisons](../provenance/superseded-step-13-paired.jsonl) with their completed answers. We also preserved the [physician-surprise protocol](../provenance/superseded-step-13-surprise-plan.json), its [first run](../provenance/superseded-step-13-surprise-primary.jsonl) and its [unfinished repeat](../provenance/superseded-step-13-surprise-repeat.jsonl). None counts here. The [frozen plan](review-plan.json) asks about the direction of change. The first run decides eligibility. The [second run](agreement.md) measures reproducibility.",
+        "The first source comparison used the earlier set of qualifiers. We retained its [plan](../provenance/superseded-step-13-initial-sources-plan.json), [primary results](../provenance/superseded-step-13-initial-sources-primary.jsonl) and [repeat](../provenance/superseded-step-13-initial-sources-repeat.jsonl) separately.",
+        "",
+        "We archived the [detailed questions](../provenance/superseded-step-13-detailed.jsonl), [individual short questions](../provenance/superseded-step-13-individual.jsonl) and [paired comparisons](../provenance/superseded-step-13-paired.jsonl) with their completed answers. We also preserved the [physician-surprise protocol](../provenance/superseded-step-13-surprise-plan.json), its [first run](../provenance/superseded-step-13-surprise-primary.jsonl) and its [unfinished repeat](../provenance/superseded-step-13-surprise-repeat.jsonl). We kept the [optimization question](../provenance/superseded-step-13-optimization-plan.json) and [both](../provenance/superseded-step-13-optimization-primary.jsonl) [runs](../provenance/superseded-step-13-optimization-repeat.jsonl) from screening-v2026-12-25.2. None counts here. The [frozen plan](review-plan.json) compares curves with specific recommendations. The first run decides eligibility. The [second run](agreement.md) measures reproducibility.",
         "",
     ]
     return "\n".join([*text, *notes, "[Full decision table](decisions.md)"]) + "\n"

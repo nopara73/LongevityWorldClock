@@ -44,7 +44,7 @@ def recommendation_list(cat, link):
     )
     blocks = [
         "## Guidelines and recommendations",
-        f"We reviewed {len(cat['docs'])} sources and cited {len(counts)} of them to support the "
+        f"We selected {len(cat['docs'])} sources and cited {len(counts)} of them to support the "
         f"{counts.total():,} measurements that passed. Each measurement counts once. "
         "Select a number in the Measurements column to see the list. "
         "A zero means no measurement relied on that source to pass.",

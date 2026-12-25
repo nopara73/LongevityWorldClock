@@ -1,0 +1,4112 @@
+[
+  {
+    "doc": 1,
+    "area": "Nutrition",
+    "source": "WHO sugar intake",
+    "url": "https://www.who.int/publications/i/item/9789241549028/",
+    "access": "main",
+    "edition": "Registered work, snapshot 2026-12-22",
+    "scope": "Registered text or recommendations.",
+    "files": [
+      {
+        "url": "https://iris.who.int/server/api/core/bitstreams/4be74f01-de93-4596-bbd1-02a97afb1221/content",
+        "date": "2026-12-22",
+        "sha256": "0e81d49cffe12469c184a9d377c9ff80fa26f1f08d66b42fed40f1054b67b209",
+        "bytes": 579054,
+        "format": "pdf",
+        "via": "project download",
+        "chars": 147319,
+        "pages": 59,
+        "search_sha256": "dc29fd9c6c2f48ce3bafb30891386573445b50955739a94b9ebf36292a7afddb"
+      },
+      {
+        "url": "https://www.who.int/publications/i/item/9789241549028/",
+        "date": "2026-12-22",
+        "sha256": "cd18c706834d2bf69ed6835a4be07686d3dd380c70f37e41d078c89c4e4201bd",
+        "bytes": 202080,
+        "format": "html",
+        "via": "project download",
+        "chars": 7315,
+        "search_sha256": "b9ea64f7a472453bb5781d4655b12054c9537f2bbb83856396ce2cdc0c7becce"
+      }
+    ]
+  },
+  {
+    "doc": 2,
+    "area": "Nutrition",
+    "source": "Dietary Guidelines for Americans 2025–30",
+    "url": "https://www.realfood.gov/documents/DGA.pdf",
+    "access": "main",
+    "edition": "Registered work, snapshot 2026-12-22",
+    "scope": "Registered text or recommendations.",
+    "files": [
+      {
+        "url": "https://www.realfood.gov/documents/DGA.pdf",
+        "date": "2026-12-22",
+        "sha256": "c34f1bec5c9416265670b7fcb24556bb8616ba95e8de2f2890460b6bbca1a472",
+        "bytes": 3422452,
+        "format": "pdf",
+        "via": "project download",
+        "chars": 17835,
+        "pages": 10,
+        "search_sha256": "0938f04717aaca358c253c3be4f954e39c22ebd6bc1212d1e16e1df1356a47ed"
+      }
+    ]
+  },
+  {
+    "doc": 3,
+    "area": "Nutrition",
+    "source": "NASEM sodium and potassium",
+    "url": "https://www.nationalacademies.org/read/25353/chapter/1",
+    "access": "main",
+    "edition": "Registered work, snapshot 2026-12-25",
+    "scope": "Book text, 31 sections including appendices.",
+    "files": [
+      {
+        "url": "https://www.ncbi.nlm.nih.gov/books/n/nap25353/sec_appC/",
+        "date": "2026-12-25",
+        "sha256": "00f9287daafef7945bfdfcc50f285fe9c2b8279d00007987febdce34477b079b",
+        "bytes": 31231,
+        "format": "txt",
+        "via": "visible article text, browser",
+        "chars": 31076,
+        "search_sha256": "25bf593407facfe3d2fec7acc52f49b06724107bca2312b3b5315314208609e5"
+      },
+      {
+        "url": "https://www.ncbi.nlm.nih.gov/books/n/nap25353/sec_partIV/",
+        "date": "2026-12-25",
+        "sha256": "01cab290d133d29a23d0b2adbdb7bf6d69ef720d6bd88b79c273eeba2ce2b70e",
+        "bytes": 2623,
+        "format": "txt",
+        "via": "visible article text, browser",
+        "chars": 2604,
+        "search_sha256": "8b4bf300bbc5fabb453beab34968d430a2c9d044f1497be5191493e2aa3b739c"
+      },
+      {
+        "url": "https://www.ncbi.nlm.nih.gov/books/n/nap25353/sec_ch6/",
+        "date": "2026-12-25",
+        "sha256": "0b736b7e7159451c79169d9fe83019a3e6ed40d6abf7321d46bdf9272ea125f9",
+        "bytes": 105021,
+        "format": "txt",
+        "via": "visible article text, browser",
+        "chars": 104546,
+        "search_sha256": "723d030d45db8bcd21be53eeff639b06031c6aa93873cc4e7499f5e1a51c910a"
+      },
+      {
+        "url": "https://www.ncbi.nlm.nih.gov/books/n/nap25353/sec_appB/",
+        "date": "2026-12-25",
+        "sha256": "1eb5404044bec2779982819771531cb9695d8574a3be84747adad689e8a49858",
+        "bytes": 4626,
+        "format": "txt",
+        "via": "visible article text, browser",
+        "chars": 4584,
+        "search_sha256": "4d9b7b75bd15b54c06b302b2fa5dbeba63d0f92372e43735807bec2e96789531"
+      },
+      {
+        "url": "https://www.ncbi.nlm.nih.gov/books/n/nap25353/sec_ch12/",
+        "date": "2026-12-25",
+        "sha256": "228023ba398aac3d4d775467340687174b9b0b9715bf6028ccc9ff75a986f95e",
+        "bytes": 54800,
+        "format": "txt",
+        "via": "visible article text, browser",
+        "chars": 54576,
+        "search_sha256": "a5b7234e00062f68abd1d6c3cae11c8c72c1fd738c82c5e0ba02ace2dadbba6c"
+      },
+      {
+        "url": "https://www.ncbi.nlm.nih.gov/books/n/nap25353/sec_ch1/",
+        "date": "2026-12-25",
+        "sha256": "2b297c21a1c57cd1e494f02387728312119f8a2d8d7e2db8721490f466433bc1",
+        "bytes": 31908,
+        "format": "txt",
+        "via": "visible article text, browser",
+        "chars": 31751,
+        "search_sha256": "1a4678889f212c29d4f673bdf01398a4657e4197347f9fda0e17ca1b0e5ecf98"
+      },
+      {
+        "url": "https://www.ncbi.nlm.nih.gov/books/n/nap25353/sec_appE/",
+        "date": "2026-12-25",
+        "sha256": "318ee0ca28cf9083a877b1d09b8cfda8940ef668c607b214198fb3b486bb4ee1",
+        "bytes": 31931,
+        "format": "txt",
+        "via": "visible article text, browser",
+        "chars": 31701,
+        "search_sha256": "a0aa0acdf213babcfa3cc173618d7b5a605fe58fa42c6d57faa5319058db3b1b"
+      },
+      {
+        "url": "https://www.ncbi.nlm.nih.gov/books/n/nap25353/sec_partIII/",
+        "date": "2026-12-25",
+        "sha256": "51fd5a0373a2d85b97c9f38bf6c26611e9a10af20eca23b8ad1f94350d5f099e",
+        "bytes": 3460,
+        "format": "txt",
+        "via": "visible article text, browser",
+        "chars": 3438,
+        "search_sha256": "a3d3227e81cc56edf485bc74215a42bdb87f63e78a890d01888282453b94c209"
+      },
+      {
+        "url": "https://www.ncbi.nlm.nih.gov/books/n/nap25353/sec_ch11/",
+        "date": "2026-12-25",
+        "sha256": "5bdd4cd8e424198bf9bb90a2788c5e6573738914570f8add9a8de86077197564",
+        "bytes": 55011,
+        "format": "txt",
+        "via": "visible article text, browser",
+        "chars": 54685,
+        "search_sha256": "7d235cb1cc6df2ec64835ad9a7b29d7fc6eac39216f11e026ff7ac4ffefb18b6"
+      },
+      {
+        "url": "https://www.ncbi.nlm.nih.gov/books/n/nap25353/sec_appF/",
+        "date": "2026-12-25",
+        "sha256": "5e597042563fd26821f3fe7a03efc303375a0429321e64c941f706a764c7b55f",
+        "bytes": 19701,
+        "format": "txt",
+        "via": "visible article text, browser",
+        "chars": 19521,
+        "search_sha256": "e6d1bf1a83ccbb40d155b02181ee97d70617c884ba3d9dc2bf41561d8334ff98"
+      },
+      {
+        "url": "https://www.ncbi.nlm.nih.gov/books/n/nap25353/sec_ch8/",
+        "date": "2026-12-25",
+        "sha256": "6701ad517344eedfdaf30cb21adf384c0d1b8e44e764c656d4843563434d42b4",
+        "bytes": 81981,
+        "format": "txt",
+        "via": "visible article text, browser",
+        "chars": 81519,
+        "search_sha256": "05a5b31c6e3f42013ca50ca5095b2d6db07c4f067b6c33e5562a290cd570a464"
+      },
+      {
+        "url": "https://www.ncbi.nlm.nih.gov/books/n/nap25353/sec_partII/",
+        "date": "2026-12-25",
+        "sha256": "6b714b1de59b110556ff2b4d737448f02912d019320d82a955eb765e634b0113",
+        "bytes": 3435,
+        "format": "txt",
+        "via": "visible article text, browser",
+        "chars": 3413,
+        "search_sha256": "210a2bf2ab32d950c18b350ec2686005876a3192aceb670f985d94757c562d49"
+      },
+      {
+        "url": "https://nap.nationalacademies.org/resource/25353/030519DRISodiumPotassium.pdf",
+        "date": "2026-12-25",
+        "sha256": "6de28fc7cdac282af9163aee135cc142672bb7812b050d2802de50e6c3127a9a",
+        "bytes": 272299,
+        "format": "pdf",
+        "via": "direct",
+        "chars": 11727,
+        "pages": 4,
+        "search_sha256": "7d06b75a46593a9ef12504c00d4b5727e23430a7c1631e106d12963c37ead350"
+      },
+      {
+        "url": "https://www.ncbi.nlm.nih.gov/books/n/nap25353/sec_sum1/",
+        "date": "2026-12-25",
+        "sha256": "79b9bffd2858030b1e9ee2971d05fb65894f04406038bfa39182e42ee7014b8b",
+        "bytes": 30433,
+        "format": "txt",
+        "via": "visible article text, browser",
+        "chars": 30283,
+        "search_sha256": "8aba605da809c942aba3f4ebd7f7ee9e1e1bd669175cdd8dd1cb370b7e253350"
+      },
+      {
+        "url": "https://www.ncbi.nlm.nih.gov/books/n/nap25353/sec_partI/",
+        "date": "2026-12-25",
+        "sha256": "88801b1afb7a319a7a331b1129d8743247528f55ed5fba059c4b47b4b4ac73c3",
+        "bytes": 3034,
+        "format": "txt",
+        "via": "visible article text, browser",
+        "chars": 3013,
+        "search_sha256": "ba083a1ab51ea51a7e31ec049b2e776cefe419a8adc2afe6365d9cc803db72a3"
+      },
+      {
+        "url": "https://www.ncbi.nlm.nih.gov/books/n/nap25353/sec_ch4/",
+        "date": "2026-12-25",
+        "sha256": "8ed0ac4ceef517d8e29e6a0b5bda61efeb739f27f2bb249b9854e628f048816b",
+        "bytes": 47529,
+        "format": "txt",
+        "via": "visible article text, browser",
+        "chars": 47221,
+        "search_sha256": "4e3206981b509fee27bc15c1bd851bdd00d818bd0567bf12888e3fb39c1a454d"
+      },
+      {
+        "url": "https://www.ncbi.nlm.nih.gov/books/n/nap25353/sec_appD/",
+        "date": "2026-12-25",
+        "sha256": "95e91f168e4cf84b24bf5289f82c6c77a7449ac320ed64d3f510b00d97eb616a",
+        "bytes": 84165,
+        "format": "txt",
+        "via": "visible article text, browser",
+        "chars": 83356,
+        "search_sha256": "e9446bc1e70f84bfe4edcb155295e3ae2f1083100f535787c7c272cba0961d40"
+      },
+      {
+        "url": "https://www.ncbi.nlm.nih.gov/books/n/nap25353/sec_appA/",
+        "date": "2026-12-25",
+        "sha256": "a836b62a5f1851db005051f5f30de94bf808fbc6f35f5799fdbcc5e08948a8a9",
+        "bytes": 4133,
+        "format": "txt",
+        "via": "visible article text, browser",
+        "chars": 3988,
+        "search_sha256": "2cae3aca824f2def9facf3e76cbc235069e05b6d1bb9d1d8573e66e914376836"
+      },
+      {
+        "url": "https://www.ncbi.nlm.nih.gov/books/n/nap25353/fm1/",
+        "date": "2026-12-25",
+        "sha256": "ac03fdc14f70eb505da45b10dc11066cf903d8a16822982e8656374a35e3e4a9",
+        "bytes": 4362,
+        "format": "txt",
+        "via": "visible article text, browser",
+        "chars": 4329,
+        "search_sha256": "fa9d2e79bb43ca9605c6c45eb919a3cb58377b1270c7e330529ca6b7cbaf0c79"
+      },
+      {
+        "url": "https://www.ncbi.nlm.nih.gov/books/n/nap25353/fm4/",
+        "date": "2026-12-25",
+        "sha256": "af5351c7a9b2727828e430ad76a4f717dc5a7ad5b17f5d55d51ef94921ca82dc",
+        "bytes": 9677,
+        "format": "txt",
+        "via": "visible article text, browser",
+        "chars": 9638,
+        "search_sha256": "1d00ffe64bd60b48fa41254820341e48b63ee6dd7ad6eea4b7b3e9b690069abb"
+      },
+      {
+        "url": "https://www.ncbi.nlm.nih.gov/books/n/nap25353/sec_appG/",
+        "date": "2026-12-25",
+        "sha256": "afcd73e3a0cf410166181957e5f4776506b7f3c1c3d38f61ee98590f25269daa",
+        "bytes": 21535,
+        "format": "txt",
+        "via": "visible article text, browser",
+        "chars": 21341,
+        "search_sha256": "fc7fc4d23005066fdc37e5d2481500e2f07199ee814c8dafce48a87e4e884b4c"
+      },
+      {
+        "url": "https://www.ncbi.nlm.nih.gov/books/n/nap25353/sec_appH/",
+        "date": "2026-12-25",
+        "sha256": "b33f77c42ca556004b8576211dac532cb57dc86e1fecea38fda7b913768fa94d",
+        "bytes": 5413,
+        "format": "txt",
+        "via": "visible article text, browser",
+        "chars": 5359,
+        "search_sha256": "271bc27fde893f415ea3039776ee456d97506943b6facd8024de054775367d96"
+      },
+      {
+        "url": "https://www.ncbi.nlm.nih.gov/books/n/nap25353/sec_appJ/",
+        "date": "2026-12-25",
+        "sha256": "b9284a52949ff148a03ceaeda005f7d71e7646d15487704f8b4ef37b6633611f",
+        "bytes": 3455,
+        "format": "txt",
+        "via": "visible article text, browser",
+        "chars": 3411,
+        "search_sha256": "e3c3073853bc3a0c6d3548601827016a2f891b114cef03287de00668ea68d55b"
+      },
+      {
+        "url": "https://www.ncbi.nlm.nih.gov/books/n/nap25353/fm2/",
+        "date": "2026-12-25",
+        "sha256": "bba8f651eb7c3494c3402b2356a3d3d8c1a5105f2459e7ca1ddf143e07b556e0",
+        "bytes": 4535,
+        "format": "txt",
+        "via": "visible article text, browser",
+        "chars": 4515,
+        "search_sha256": "f7390c58a8aac79ac70609eafcd8ec38d2feac08d8eefd5ec847425ccab7511c"
+      },
+      {
+        "url": "https://www.ncbi.nlm.nih.gov/books/n/nap25353/fm3/",
+        "date": "2026-12-25",
+        "sha256": "c48a73c15e2b0b89963e6e4907e66a37ffc1aa3c7d8cc044f4faa17ce32032a3",
+        "bytes": 4003,
+        "format": "txt",
+        "via": "visible article text, browser",
+        "chars": 3976,
+        "search_sha256": "cb796892f1fa66126e26599f9e985b7946666d282fd85d7497205e3f7446d06f"
+      },
+      {
+        "url": "https://www.ncbi.nlm.nih.gov/books/n/nap25353/sec_ch3/",
+        "date": "2026-12-25",
+        "sha256": "d16d7250c78d638872f371f6a34c8387e6a9d4fd4c253cd49eb13cc98b853b3a",
+        "bytes": 112088,
+        "format": "txt",
+        "via": "visible article text, browser",
+        "chars": 111522,
+        "search_sha256": "d384bd3df59b7252575b34bd15ade0f1430442bfd26a399900d8a1786760a90e"
+      },
+      {
+        "url": "https://www.ncbi.nlm.nih.gov/books/n/nap25353/sec_ch9/",
+        "date": "2026-12-25",
+        "sha256": "d80f26044e2fdc478393da452e90690be58949ac7da0a3c583570a51d1239917",
+        "bytes": 36019,
+        "format": "txt",
+        "via": "visible article text, browser",
+        "chars": 35860,
+        "search_sha256": "394149e8557efc1689fa50cb22b0047751051a85e4478661ac4c49e6955b0a89"
+      },
+      {
+        "url": "https://www.ncbi.nlm.nih.gov/books/n/nap25353/sec_ch7/",
+        "date": "2026-12-25",
+        "sha256": "ee7c2d67d3fbbde819314a924686b8175b5b3745265c8b6a0142c4002b2c5caa",
+        "bytes": 43416,
+        "format": "txt",
+        "via": "visible article text, browser",
+        "chars": 43121,
+        "search_sha256": "e2e15db98c7d9135b2533aea0c0f1c3b6741dc1296490b8dc6d865a2952dc3d7"
+      },
+      {
+        "url": "https://www.ncbi.nlm.nih.gov/books/n/nap25353/sec_ch5/",
+        "date": "2026-12-25",
+        "sha256": "f20a0b813ac7f380fa88ee7a96a95b41effbd0927fb4b0576831f4ab769f7cee",
+        "bytes": 23483,
+        "format": "txt",
+        "via": "visible article text, browser",
+        "chars": 23385,
+        "search_sha256": "d18377dddd2b8e8594697510e098fc7153c8d8f73c40613b47e8aa19e62b3c95"
+      },
+      {
+        "url": "https://www.ncbi.nlm.nih.gov/books/n/nap25353/sec_appI/",
+        "date": "2026-12-25",
+        "sha256": "fbb028b06e06fcccc1bf042459d5755659c9265eed4b4d5a9593f8236386d9c0",
+        "bytes": 23983,
+        "format": "txt",
+        "via": "visible article text, browser",
+        "chars": 23938,
+        "search_sha256": "563e138287d68c8b062c825c1e16a6536cd8b8e28cf7f9f4fe5e062f700faf6a"
+      },
+      {
+        "url": "https://www.ncbi.nlm.nih.gov/books/n/nap25353/sec_ch10/",
+        "date": "2026-12-25",
+        "sha256": "fc37a169b5f2503f8b4c4883d4cd272f1817e564fb24060a5fd698bcae0a0437",
+        "bytes": 168837,
+        "format": "txt",
+        "via": "visible article text, browser",
+        "chars": 167578,
+        "search_sha256": "424ef6581bd44e789ee69430dff76575d7bf5c574102a40d7cbf0080384f03ef"
+      },
+      {
+        "url": "https://www.ncbi.nlm.nih.gov/books/n/nap25353/sec_ch2/",
+        "date": "2026-12-25",
+        "sha256": "ff35c088b4d730bad80a4cadcc325c3ad3da67f30e665636502289bbf962ee92",
+        "bytes": 43865,
+        "format": "txt",
+        "via": "visible article text, browser",
+        "chars": 43577,
+        "search_sha256": "4a0494784492a2ac01bec669280bf6327816fb49c8031a990966f7f6633b5578"
+      }
+    ]
+  },
+  {
+    "doc": 4,
+    "area": "Nutrition",
+    "source": "EFSA dietary reference values",
+    "url": "https://www.efsa.europa.eu/sites/default/files/2017_09_DRVs_summary_report.pdf",
+    "access": "main",
+    "edition": "Registered work, snapshot 2026-12-22",
+    "scope": "Registered text or recommendations.",
+    "files": [
+      {
+        "url": "https://www.efsa.europa.eu/sites/default/files/2017_09_DRVs_summary_report.pdf",
+        "date": "2026-12-22",
+        "sha256": "0231c27d944b9d9ec209d9b6c8d42b9a969df6054f0e30ff7e945bb77d532c48",
+        "bytes": 2837722,
+        "format": "pdf",
+        "via": "project download",
+        "chars": 313160,
+        "pages": 92,
+        "search_sha256": "6ce027c50dc0ef2f41dfd5009d4aba88f2f3f16a179204274503751765bc8b8b"
+      }
+    ]
+  },
+  {
+    "doc": 5,
+    "area": "Nutrition",
+    "source": "Nordic Nutrition Recommendations",
+    "url": "https://pub.norden.org/nord2023-003/",
+    "access": "main",
+    "edition": "Registered work, snapshot 2026-12-25",
+    "scope": "Registered text or recommendations.",
+    "files": [
+      {
+        "url": "https://levtill100.se/wp-content/uploads/2023/08/NNR-2023-fulltext-English.pdf",
+        "date": "2026-12-25",
+        "sha256": "0cd5d4ceaf00a4d32ada94fe46ed80a70b5e8c94c65344c741630d0ebc406d08",
+        "bytes": 26778007,
+        "format": "pdf",
+        "via": "direct",
+        "chars": 695072,
+        "pages": 388,
+        "search_sha256": "4d8b8fc3f6e3e59184944922bde80f5a080bc0b91e11b04e43c1dcf3fd3d5415"
+      }
+    ]
+  },
+  {
+    "doc": 6,
+    "area": "Nutrition",
+    "source": "AHA — 2026 Dietary Guidance to Improve Cardiovascular Health",
+    "url": "https://professional.heart.org/en/science-news/2026-dietary-guidance-to-improve-cardiovascular-health",
+    "access": "main",
+    "edition": "Registered work, snapshot 2026-12-25",
+    "scope": "Registered text or recommendations.",
+    "files": [
+      {
+        "url": "https://cprv.fr/recos-alimentation-aha-2026.pdf",
+        "date": "2026-12-25",
+        "sha256": "a29826ff63a10fe291df05a5fe7e728d74a81b6c4f4ad09d146bf5b90e56983f",
+        "bytes": 938521,
+        "format": "pdf",
+        "via": "direct",
+        "chars": 69700,
+        "pages": 11,
+        "search_sha256": "fb336b7249da7886df3cc7f1fd95c8a50e47cbdd92b32505f4ad8ba46c75d73f"
+      }
+    ]
+  },
+  {
+    "doc": 7,
+    "area": "Nutrition",
+    "source": "WHO ferritin",
+    "url": "https://www.who.int/publications/i/item/9789240000124",
+    "access": "main",
+    "edition": "Registered work, snapshot 2026-12-22",
+    "scope": "Registered text or recommendations.",
+    "files": [
+      {
+        "url": "https://iris.who.int/server/api/core/bitstreams/ccf25949-dfa7-4409-8b86-ade1a48dbd8f/content",
+        "date": "2026-12-22",
+        "sha256": "8bd906fa5206bbe4b09308ea4372a60dca2719179708a8cb47beb758fc63f48f",
+        "bytes": 2861054,
+        "format": "pdf",
+        "via": "project download",
+        "chars": 201999,
+        "pages": 82,
+        "search_sha256": "7683db9ab5a486a8131c7154e4f254937ff6557dfae733d148fb83e5b50a85a2"
+      },
+      {
+        "url": "https://www.who.int/publications/i/item/9789240000124",
+        "date": "2026-12-22",
+        "sha256": "ffd9d4dbc00e860437881a139be9856f09c10e7321753b65d1ee263d8526a7e0",
+        "bytes": 202174,
+        "format": "html",
+        "via": "project download",
+        "chars": 7032,
+        "search_sha256": "24e86b55eee0fda0b445c58a51812c6f416a2e154846014fdf718b17abda24a8"
+      }
+    ]
+  },
+  {
+    "doc": 8,
+    "area": "Nutrition",
+    "source": "ESPEN nutrition and hydration in older adults",
+    "url": "https://www.espen.org/files/ESPEN-Guidelines/ESPEN_practical_guideline_Clinical_nutrition_and_hydration_in_geriatrics.pdf",
+    "access": "main",
+    "edition": "Registered work, snapshot 2026-12-22",
+    "scope": "Registered text or recommendations.",
+    "files": [
+      {
+        "url": "https://www.espen.org/files/ESPEN-Guidelines/ESPEN_practical_guideline_Clinical_nutrition_and_hydration_in_geriatrics.pdf",
+        "date": "2026-12-22",
+        "sha256": "b5456f29359f345ab7c4943c54605934beff4c0175f206f96ca435a344f5355c",
+        "bytes": 6547995,
+        "format": "pdf",
+        "via": "project download",
+        "chars": 191100,
+        "pages": 32,
+        "search_sha256": "62043a0c5ab268231dee4da6ab22b92edaab9b36b68c33bab851df748d145da0"
+      }
+    ]
+  },
+  {
+    "doc": 9,
+    "area": "Nutrition",
+    "source": "ISSN protein and exercise",
+    "url": "https://doi.org/10.1186/s12970-017-0177-8",
+    "access": "main",
+    "edition": "Registered work, snapshot 2026-12-25",
+    "scope": "Registered text or recommendations.",
+    "files": [
+      {
+        "url": "https://link.springer.com/article/10.1186/S12970-017-0177-8",
+        "date": "2026-12-22",
+        "sha256": "21c00e3d8b156c461f4ab045e310351e13b9e64a96f2920f8d000e5291da758d",
+        "bytes": 1000494,
+        "format": "html",
+        "via": "project download",
+        "chars": 164367,
+        "search_sha256": "f16d4c3d9855d31166612a462030df7f2237ab19c918f8cf556033859ce6089f"
+      },
+      {
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5477153.1/PMC5477153.1.pdf",
+        "date": "2026-12-25",
+        "sha256": "610a9aae85f564cff35c965c54c873a33b9a7d0095a8d92a4fb4f3871b22ad74",
+        "bytes": 700944,
+        "format": "pdf",
+        "via": "direct",
+        "chars": 157399,
+        "pages": 25,
+        "search_sha256": "7a3a501f36b43cf24dcefb68f0d814b54b48c1c526a4627afd060c8b149395b1",
+        "copy": "open/009.pdf"
+      }
+    ]
+  },
+  {
+    "doc": 10,
+    "area": "Exercise and fitness",
+    "source": "WHO Guidelines on Physical Activity and Sedentary Behaviour",
+    "url": "https://www.who.int/publications/i/item/9789240015128/",
+    "access": "main",
+    "edition": "Registered work, snapshot 2026-12-22",
+    "scope": "Registered text or recommendations.",
+    "files": [
+      {
+        "url": "https://iris.who.int/server/api/core/bitstreams/faa83413-d89e-4be9-bb01-b24671aef7ca/content",
+        "date": "2026-12-22",
+        "sha256": "50b66c44e7083cc3752849f301ae1d60d9360d511e34c0c948b39bdf6e13dc88",
+        "bytes": 4041257,
+        "format": "pdf",
+        "via": "project download",
+        "chars": 315462,
+        "pages": 104,
+        "search_sha256": "38d083a954a05ec8e050eacd46d8bf3d5a03f1a903231a72d92e0cfbe7d0b3cb"
+      },
+      {
+        "url": "https://www.who.int/publications/i/item/9789240015128/",
+        "date": "2026-12-22",
+        "sha256": "d476dd5d22b4bed8388614b9d560efc9854f62cd7fbb71abd5a1c92a794fd5d9",
+        "bytes": 198588,
+        "format": "html",
+        "via": "project download",
+        "chars": 6001,
+        "search_sha256": "1fcf0c4da395f5861026918649093cb85516bef3a7942ae5c87ffafc8793dca5"
+      }
+    ]
+  },
+  {
+    "doc": 11,
+    "area": "Exercise and fitness",
+    "source": "U.S. Physical Activity Guidelines",
+    "url": "https://odphp.health.gov/our-work/nutrition-physical-activity/physical-activity-guidelines/current-guidelines",
+    "access": "main",
+    "edition": "Registered work, snapshot 2026-12-22",
+    "scope": "Registered text or recommendations.",
+    "files": [
+      {
+        "url": "https://odphp.health.gov/sites/default/files/2019-09/Physical_Activity_Guidelines_2nd_edition.pdf",
+        "date": "2026-12-22",
+        "sha256": "0147d4dfc5ae76613a8b8d9d1c95244477527989f1d841845866ae5b5340cda5",
+        "bytes": 15360711,
+        "format": "pdf",
+        "via": "project download",
+        "chars": 273282,
+        "pages": 118,
+        "search_sha256": "15318b2af335129ea8e47260d98d1d2857b6a8ed104776f3310e9d42fb4fa731"
+      },
+      {
+        "url": "https://odphp.health.gov/our-work/nutrition-physical-activity/physical-activity-guidelines/current-guidelines",
+        "date": "2026-12-22",
+        "sha256": "05f0bb90ba4f009901745ce43380240f871dd62c5dbb3e22317c157af67c85d7",
+        "bytes": 57507,
+        "format": "html",
+        "via": "project download",
+        "chars": 4849,
+        "search_sha256": "b2a972a69fce3e6cfb393a5a671977513bdddada077c3e554871358e2270f1f9"
+      }
+    ]
+  },
+  {
+    "doc": 12,
+    "area": "Exercise and fitness",
+    "source": "Canadian 24-Hour Movement Guidelines",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/33054332/",
+    "access": "main",
+    "edition": "Registered work, snapshot 2026-12-25",
+    "scope": "Registered text or recommendations.",
+    "files": [
+      {
+        "url": "https://csepguidelines.ca/guidelines/adults-18-64/",
+        "date": "2026-12-25",
+        "sha256": "999a11df6f093c38afb2ea92745075d4bb8a290205dc0a8b0c0d91dac76746e1",
+        "bytes": 120677,
+        "format": "html",
+        "via": "direct",
+        "chars": 5682,
+        "search_sha256": "88b018c1e41536d0125e3a05b29390cdd40c216ac6987052fe2d1bed53ea9ec4"
+      },
+      {
+        "url": "https://csepguidelines.ca/guidelines/adults-65/",
+        "date": "2026-12-25",
+        "sha256": "a270f4a79dc4a29b99e863ff314750c960ae077ac5c7f9137f49325f1465fc16",
+        "bytes": 123765,
+        "format": "html",
+        "via": "direct",
+        "chars": 5778,
+        "search_sha256": "8a95173ab463074601cf085beb1b119b3fcdb904d35aac59c72605a993ec25d2"
+      },
+      {
+        "url": "https://css-scs.ca/wp-content/uploads/2020/10/24H-Movement-Guidelines-Adults-18-64.pdf",
+        "date": "2026-12-25",
+        "sha256": "ccb9a7190015d8db217de3c9b42f2ae93a0a0f6c4389c3daa803820a72a31fb0",
+        "bytes": 187416,
+        "format": "pdf",
+        "via": "direct",
+        "chars": 3466,
+        "pages": 2,
+        "search_sha256": "7e1b3fe0e737b66940d3e021ebcd57db058fc26b356107ad2139173662e10c98"
+      }
+    ]
+  },
+  {
+    "doc": 13,
+    "area": "Exercise and fitness",
+    "source": "ACSM exercise testing and prescription",
+    "url": "https://acsm.org/education-resources/books/guidelines-exercise-testing-prescription/",
+    "access": "excerpt",
+    "edition": "Registered work, snapshot 2026-12-25",
+    "scope": "12th edition. Publisher excerpt and changes by chapter only. The fitness testing chapter requires access to the book.",
+    "files": [
+      {
+        "url": "https://acsm.org/wp-content/uploads/2025/03/GETP11-12-crosswalk.pdf",
+        "date": "2026-12-25",
+        "sha256": "1df1dfc0cd84811ea0f9ac07c794370319e0ac42c35a9c423eed03fb5b554c28",
+        "bytes": 188815,
+        "format": "pdf",
+        "via": "browser export",
+        "chars": 14447,
+        "pages": 9,
+        "search_sha256": "1abea808b9c9f4531f5b2bcb7cf17857fdf73f5a406f739462738f9461eb3296"
+      },
+      {
+        "url": "https://acsm.org/education-resources/books/guidelines-exercise-testing-prescription/",
+        "date": "2026-12-22",
+        "sha256": "5a03b06ac1a0cc373443115cdf0fefe44c30a666cde00d0b534755c89b6affb7",
+        "bytes": 429318,
+        "format": "html",
+        "via": "project download",
+        "chars": 19731,
+        "search_sha256": "337cf30e88dbdef5a7f7228fad8f864b0908b0c36d12319d161a7ce22dd2245e"
+      },
+      {
+        "url": "https://www.acsm.org/wp-content/uploads/2025/03/GETP12_excerpt.pdf",
+        "date": "2026-12-25",
+        "sha256": "aedeb78a8153f842087902c71c47519c32ea9054e69cd566b36b0d8963d0ad3c",
+        "bytes": 1426684,
+        "format": "pdf",
+        "via": "browser export",
+        "chars": 16877,
+        "pages": 7,
+        "search_sha256": "53a1d70a708b13b8138cd96ee8060839a8591829253cc8635afc7c6b4f68e52f"
+      }
+    ]
+  },
+  {
+    "doc": 14,
+    "area": "Exercise and fitness",
+    "source": "NSCA resistance training for older adults",
+    "url": "https://doi.org/10.1519/JSC.0000000000003230",
+    "access": "main",
+    "edition": "Registered work, snapshot 2026-12-23",
+    "scope": "Registered text or recommendations.",
+    "files": [
+      {
+        "url": "https://www.ovid.com/jnls/nsca-jscr/fulltext/10.1519/jsc.0000000000003230~resistance-training-for-older-adults-position-statement-from",
+        "date": "2026-12-22",
+        "sha256": "09dc4618b204494993d53268b56d1da19b646de4dfae3c77d91a9d659ba35d6d",
+        "bytes": 927141,
+        "format": "html",
+        "via": "project download",
+        "chars": 269835,
+        "search_sha256": "428ae2bc8485ad9915ad7b50724676888908e6ea5f3b56c56cc3563abbde8cf2"
+      },
+      {
+        "url": "https://doi.org/10.1519/JSC.0000000000003230",
+        "date": "2026-12-23",
+        "sha256": "fe30e065e3813535d4240ecbd7758ee69d41cb16aecd12c29650a6c1a2d883c4",
+        "bytes": 270878,
+        "format": "txt",
+        "via": "project download",
+        "chars": 269267,
+        "search_sha256": "fe30e065e3813535d4240ecbd7758ee69d41cb16aecd12c29650a6c1a2d883c4"
+      }
+    ]
+  },
+  {
+    "doc": 15,
+    "area": "Exercise and fitness",
+    "source": "German sports preparticipation evaluation for healthy adults",
+    "url": "https://doi.org/10.1007/s40279-025-02230-5",
+    "access": "main",
+    "edition": "Registered work, snapshot 2026-12-23",
+    "scope": "Registered text or recommendations.",
+    "files": [
+      {
+        "url": "https://doi.org/10.1007/s40279-025-02230-5",
+        "date": "2026-12-22",
+        "sha256": "2e4c2ecc129fda69a6488750bf68e94f144523de9178893fb28ca575e4b2bd8d",
+        "bytes": 871255,
+        "format": "html",
+        "via": "project download",
+        "chars": 125348,
+        "search_sha256": "65012553a2d71b75f16f6cb802f6b8471c9e1a6f3e4692e00eb0e6d99fde8930"
+      },
+      {
+        "url": "https://doi.org/10.1007/s40279-025-02230-5",
+        "date": "2026-12-23",
+        "sha256": "b54ab6714034934aa1f9ebc129de88a820c3bae0d3b3e22a22a49dc214c22d16",
+        "bytes": 125178,
+        "format": "txt",
+        "via": "project download",
+        "chars": 124560,
+        "search_sha256": "b54ab6714034934aa1f9ebc129de88a820c3bae0d3b3e22a22a49dc214c22d16"
+      },
+      {
+        "url": "https://link.springer.com/content/pdf/10.1007/s40279-025-02230-5.pdf",
+        "date": "2026-12-22",
+        "sha256": "d212b428bbae7e1172081a3218e1426218ff651d06172cd6a9a778ad0ce7046e",
+        "bytes": 2492535,
+        "format": "pdf",
+        "via": "project download",
+        "chars": 120646,
+        "pages": 25,
+        "search_sha256": "3b9938806c8bd26739af3376174049a1bc6a4a171f0bf7fb2ee8a174f878492b",
+        "copy": "open/015.pdf"
+      }
+    ]
+  },
+  {
+    "doc": 16,
+    "area": "Exercise and fitness",
+    "source": "AHA cardiorespiratory fitness assessment",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/27881567/",
+    "access": "main",
+    "edition": "Registered work, snapshot 2026-12-25",
+    "scope": "Registered text or recommendations.",
+    "files": [
+      {
+        "url": "https://swisscardiosport.ch/files/users/595/mediathek/file/Importance%20of%20Assessing%20Cardiorespiratory%20Fitness%20in%20Clinical%20Practice-%20A%20Case%20for%20Fitness%20as%20a%20Clinical%20Vital%20Sign.pdf",
+        "date": "2026-12-25",
+        "sha256": "365195e0fda1f340703c140d566cf0d9ab9dbe19b455c14e70b500dff3a67081",
+        "bytes": 847351,
+        "format": "pdf",
+        "via": "direct",
+        "chars": 218675,
+        "pages": 47,
+        "search_sha256": "141e7b28f3634b57603dc0271fc75c4aa857b00ac0d7caa3eec87e45e1658100"
+      },
+      {
+        "url": "https://exermetrx.com/wp-content/uploads/2022/10/AHA-Importance-of-CRF-Dec2016-highlighted.pdf",
+        "date": "2026-12-25",
+        "sha256": "525a100c7c9c4804886c20d8476b45cffe5d41ddfec5c2f69da3c0423c782dc5",
+        "bytes": 1800135,
+        "format": "pdf",
+        "via": "direct",
+        "chars": 218816,
+        "pages": 47,
+        "search_sha256": "0db40cdeebd7b96cd625bd9ac58057be0a00c96e2c85042da488862c89bd5b11"
+      },
+      {
+        "url": "https://www.andyreagan.com/media/paper_ross2016importance/ross2016importance.pdf",
+        "date": "2026-12-25",
+        "sha256": "efd56d4994eb31b06180b77b9a9430cd8e398071d4dc88b1dc39f72b5172c12e",
+        "bytes": 401552,
+        "format": "pdf",
+        "via": "direct",
+        "chars": 218816,
+        "pages": 47,
+        "search_sha256": "b5bfd3511e105db942b17e5406973e3f3f22383159fa25a937a7bb5039353263"
+      }
+    ]
+  },
+  {
+    "doc": 17,
+    "area": "Exercise and fitness",
+    "source": "ICFSR — Global Consensus on Optimal Exercise Recommendations for Enhancing Healthy Longevity in Older Adults (2025)",
+    "url": "https://doi.org/10.1016/j.jnha.2024.100401",
+    "access": "main",
+    "edition": "Registered work, snapshot 2026-12-22",
+    "scope": "Registered text or recommendations.",
+    "files": [
+      {
+        "url": "https://helda.helsinki.fi/server/api/core/bitstreams/f3bc2de6-d05d-4e01-bd4b-c4aaf859293f/content",
+        "date": "2026-12-22",
+        "sha256": "49115826b2fe58e4e56e20cbd12a28e1975e5b597cf9812275bb1b57c33d3473",
+        "bytes": 1372964,
+        "format": "pdf",
+        "via": "project download",
+        "chars": 493189,
+        "pages": 59,
+        "search_sha256": "4b95a4a7e701ffa7515a149754d88a03dbc48470e1d360878fbe72e0559e1b36"
+      }
+    ]
+  },
+  {
+    "doc": 18,
+    "area": "Adult preventive care",
+    "source": "USPSTF hypertension screening",
+    "url": "https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/hypertension-in-adults-screening",
+    "access": "main",
+    "edition": "Registered work, snapshot 2026-12-22",
+    "scope": "Registered text or recommendations.",
+    "files": [
+      {
+        "url": "https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/hypertension-in-adults-screening",
+        "date": "2026-12-22",
+        "sha256": "926ce18a8edb8b3bdc2d468c4ac3feb70a2dff9bf0670c05c589ed3bde4dafbe",
+        "bytes": 117564,
+        "format": "html",
+        "via": "project download",
+        "chars": 41853,
+        "search_sha256": "a1309fc1f319b5f999e22d6a5b265ade2ba0c532a2a50a6efcbf97d935b2ccd9"
+      }
+    ]
+  },
+  {
+    "doc": 19,
+    "area": "Adult preventive care",
+    "source": "USPSTF prediabetes and type 2 diabetes screening",
+    "url": "https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/screening-for-prediabetes-and-type-2-diabetes",
+    "access": "main",
+    "edition": "Registered work, snapshot 2026-12-22",
+    "scope": "Registered text or recommendations.",
+    "files": [
+      {
+        "url": "https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/screening-for-prediabetes-and-type-2-diabetes",
+        "date": "2026-12-22",
+        "sha256": "8d3ba42ea3c5ed989e33be93167871182a6beb2a088dc096c5041f5b68248f36",
+        "bytes": 137754,
+        "format": "html",
+        "via": "project download",
+        "chars": 51513,
+        "search_sha256": "a1003ff3abab86bcfc0f6d1fae387c74709f7cd2808e55374dc29e684cf2c168"
+      }
+    ]
+  },
+  {
+    "doc": 20,
+    "area": "Adult preventive care",
+    "source": "USPSTF weight-loss interventions",
+    "url": "https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/obesity-in-adults-interventions",
+    "access": "main",
+    "edition": "Registered work, snapshot 2026-12-22",
+    "scope": "Registered text or recommendations.",
+    "files": [
+      {
+        "url": "https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/obesity-in-adults-interventions",
+        "date": "2026-12-22",
+        "sha256": "f6add302eb81c1ddccd664d318de84750d3ecc5923ccbe1da8ed377916f87796",
+        "bytes": 120720,
+        "format": "html",
+        "via": "project download",
+        "chars": 49043,
+        "search_sha256": "9010fc5c011ded24dc55cc24f869cda99bfab011818944edbe858bc410ec656e"
+      }
+    ]
+  },
+  {
+    "doc": 21,
+    "area": "Adult preventive care",
+    "source": "USPSTF COPD screening",
+    "url": "https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/chronic-obstructive-pulmonary-disease-screening",
+    "access": "main",
+    "edition": "Registered work, snapshot 2026-12-22",
+    "scope": "Registered text or recommendations.",
+    "files": [
+      {
+        "url": "https://www.uspreventiveservicestaskforce.org/home/getfilebytoken/mggnaKHr496c8QCgHe9-tm",
+        "date": "2026-12-22",
+        "sha256": "46cb30e7d73fdea4cafc2777b4d980423e15d744d3a6f41c39c6f0b9dd0b13f9",
+        "bytes": 430122,
+        "format": "pdf",
+        "via": "project download",
+        "chars": 33403,
+        "pages": 6,
+        "search_sha256": "cf257a2048c567259d6522096c73e29718d9538ca906e216cc9610685ebcef2c"
+      },
+      {
+        "url": "https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/chronic-obstructive-pulmonary-disease-screening",
+        "date": "2026-12-22",
+        "sha256": "88371e05ad44122b4ced1993f29f06ba85ea58abc2beba9a23cfba6c2f32c309",
+        "bytes": 104303,
+        "format": "html",
+        "via": "project download",
+        "chars": 35094,
+        "search_sha256": "61ee8ddbe7da0c69233e2e80f5005d39899af075f0be4fff0628503be6c8723d"
+      }
+    ]
+  },
+  {
+    "doc": 22,
+    "area": "Adult preventive care",
+    "source": "USPSTF depression and suicide risk screening",
+    "url": "https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/screening-depression-suicide-risk-adults",
+    "access": "main",
+    "edition": "Registered work, snapshot 2026-12-22",
+    "scope": "Registered text or recommendations.",
+    "files": [
+      {
+        "url": "https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/screening-depression-suicide-risk-adults",
+        "date": "2026-12-22",
+        "sha256": "16ed31d5f757a15689f9ea85dc2e31a7d107225b35123205688641fb9b3de59e",
+        "bytes": 152479,
+        "format": "html",
+        "via": "project download",
+        "chars": 71732,
+        "search_sha256": "cd011a594ff85a9a1a81c05b9c4796ebc09d51cee12f2d4692d82a068647d27f"
+      }
+    ]
+  },
+  {
+    "doc": 23,
+    "area": "Adult preventive care",
+    "source": "USPSTF osteoporosis screening",
+    "url": "https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/osteoporosis-screening",
+    "access": "main",
+    "edition": "Registered work, snapshot 2026-12-22",
+    "scope": "Registered text or recommendations.",
+    "files": [
+      {
+        "url": "https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/osteoporosis-screening",
+        "date": "2026-12-22",
+        "sha256": "87c334131dfb8877200535816e92c6adc03c88d717ca40fce37640faaf7d5ca3",
+        "bytes": 160779,
+        "format": "html",
+        "via": "project download",
+        "chars": 73656,
+        "search_sha256": "3d8e29612e063a76d0dd99e8c6a129d838bbc8c0a0345b045e7d713825a8585a"
+      }
+    ]
+  },
+  {
+    "doc": 24,
+    "area": "Adult preventive care",
+    "source": "Abu Dhabi Department of Health — Healthy Longevity Medicine Clinic Standard (2024), Appendix 1",
+    "url": "https://www.doh.gov.ae/-/media/Feature/Resources/Standards/11102024--Healthy-Longevity-Medicine-Clinic-Standardfor-Publication.ashx#page=20",
+    "access": "main",
+    "edition": "Registered work, snapshot 2026-12-22",
+    "scope": "Registered text or recommendations.",
+    "files": [
+      {
+        "url": "https://www.doh.gov.ae/-/media/Feature/Resources/Standards/11102024--Healthy-Longevity-Medicine-Clinic-Standardfor-Publication.ashx",
+        "date": "2026-12-22",
+        "sha256": "eee641012c7d331e21c2ac998814d22e1b1e38334a2d9ff61bdc70c0e444d756",
+        "bytes": 984743,
+        "format": "pdf",
+        "via": "project download",
+        "chars": 37980,
+        "pages": 22,
+        "search_sha256": "c82d28d3cf5a6515df85293480ac9aca674afcacb2c2e070a027adedb44cf2d1"
+      }
+    ]
+  },
+  {
+    "doc": 25,
+    "area": "Cardiovascular health",
+    "source": "AHA Life’s Essential 8",
+    "url": "https://doi.org/10.1161/CIR.0000000000001078",
+    "access": "partial",
+    "edition": "Registered work, snapshot 2026-12-25",
+    "scope": "Author manuscript. Separate supplemental material unavailable.",
+    "files": [
+      {
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10503546/",
+        "date": "2026-12-25",
+        "sha256": "f8a7f01faae0c7f0bb12eb1ede9709960a22ac33675de824e99d94088a851a00",
+        "bytes": 171860,
+        "format": "txt",
+        "via": "visible article text, browser",
+        "chars": 170672,
+        "search_sha256": "d4f8837c8f5a13c70c202bc97f2e6f2c44b362293e1a3bac21c7dce11270abb0"
+      }
+    ]
+  },
+  {
+    "doc": 26,
+    "area": "Cardiovascular health",
+    "source": "ACC/AHA — 2026 Guideline on the Primary Prevention of Cardiovascular Disease",
+    "url": "https://professional.heart.org/en/science-news/2026-guideline-on-the-primary-prevention-of-cardiovascular-disease",
+    "access": "partial",
+    "edition": "Registered work, snapshot 2026-12-25",
+    "scope": "2026 recommendations via Guideline Central and AHA highlights. Full journal text unavailable.",
+    "files": [
+      {
+        "url": "https://www.guidelinecentral.com/guideline/6951/",
+        "date": "2026-12-25",
+        "sha256": "5e90ba0323838b111aff510c44e081c2754c618ef1c2ac549e6894fb73151d40",
+        "bytes": 30651,
+        "format": "txt",
+        "via": "visible article text, browser",
+        "chars": 27530,
+        "search_sha256": "bb961fcf6dc997716842206cfd15e12e778a0c0f17e23cb1d43b94dca77c4dc9"
+      },
+      {
+        "url": "https://professional.heart.org/en/-/media/PHD-Files-2/Science-News/2/2026-GL-Primary-Prevention-of-CVD/Top-Messages-for-Cardiology-Professionals.pdf",
+        "date": "2026-12-25",
+        "sha256": "b4b7163dbc531d89bbf496bbfa45701b70a0933a619ace77ede10d19320b5014",
+        "bytes": 117621,
+        "format": "pdf",
+        "via": "direct",
+        "chars": 6084,
+        "pages": 3,
+        "search_sha256": "abfdbb9d6899e658fc6bd26ea1a7e0da91ef6a1ceb920b17fa323ea79120093e"
+      }
+    ]
+  },
+  {
+    "doc": 27,
+    "area": "Cardiovascular health",
+    "source": "AHA/ACC blood pressure",
+    "url": "https://doi.org/10.1161/CIR.0000000000001356",
+    "access": "main",
+    "edition": "Registered work, snapshot 2026-12-25",
+    "scope": "Registered text or recommendations.",
+    "files": [
+      {
+        "url": "https://www.cprv.fr/hta-aha-acc-2025.pdf",
+        "date": "2026-12-25",
+        "sha256": "aede73111003dbf646b5358554ac702c0bdce3b78648bd48161eef67335eabc5",
+        "bytes": 8517262,
+        "format": "pdf",
+        "via": "direct",
+        "chars": 583185,
+        "pages": 105,
+        "search_sha256": "835c68e5f9ecf955395cc39b92b71181b549809b4114f5b25ef29d8da18a1b6a"
+      },
+      {
+        "url": "https://nefro.cl/assets/biblio/guias/56.pdf",
+        "date": "2026-12-25",
+        "sha256": "c78d50347f17da1d38f3c622790f0def786913f5f96fd0b728122b31c3524170",
+        "bytes": 10054940,
+        "format": "pdf",
+        "via": "direct",
+        "chars": 584375,
+        "pages": 105,
+        "search_sha256": "f626ffaac7b5add19c12eacb52b2b5876414196feb2c262fd2bc8d137ac73da5"
+      }
+    ]
+  },
+  {
+    "doc": 28,
+    "area": "Cardiovascular health",
+    "source": "ACC/AHA dyslipidemia",
+    "url": "https://doi.org/10.1161/CIR.0000000000001423",
+    "access": "main",
+    "edition": "Registered work, snapshot 2026-12-25",
+    "scope": "Registered text or recommendations.",
+    "files": [
+      {
+        "url": "https://www.eledrisi.com/uploads/1/3/5/9/135945067/dyslipidemia_acc_2026.pdf",
+        "date": "2026-12-25",
+        "sha256": "7715160313dda38402805ce00bb986783db3392cf9b2b1396107adb9c74451c6",
+        "bytes": 7360692,
+        "format": "pdf",
+        "via": "direct",
+        "chars": 665304,
+        "pages": 123,
+        "search_sha256": "09833e75bab71f2aec526fa5a188c60089c2839ddc9cb26edbf43b6aa0cd341a"
+      },
+      {
+        "url": "https://www.cprv.fr/dyslipidemia-acc-aha-2026.pdf",
+        "date": "2026-12-25",
+        "sha256": "81da59f137a7cc0078732f841756eccaa7f3a4b6b64f2c54742cb1b95f77bf88",
+        "bytes": 7360684,
+        "format": "pdf",
+        "via": "direct",
+        "chars": 665304,
+        "pages": 123,
+        "search_sha256": "73bf7a8632e62665d9fcc4a1a66d28697098241d00c879edc4b6b0d2ceac0bb4"
+      }
+    ]
+  },
+  {
+    "doc": 29,
+    "area": "Cardiovascular health",
+    "source": "ESC cardiovascular prevention",
+    "url": "https://www.escardio.org/guidelines/clinical-practice-guidelines/all-esc-practice-guidelines/cvd-prevention",
+    "access": "main",
+    "edition": "Registered work, snapshot 2026-12-25",
+    "scope": "Registered text or recommendations.",
+    "files": [
+      {
+        "url": "https://pure.rug.nl/ws/files/202788515/ehab484.pdf",
+        "date": "2026-12-25",
+        "sha256": "3fa1b4298be43bf308a236be7c87f2b6c15a3623ae0499ce4820d796392e3033",
+        "bytes": 6842892,
+        "format": "pdf",
+        "via": "direct",
+        "chars": 730530,
+        "pages": 112,
+        "search_sha256": "4749326bfd75ae1d3310dcfcebd828eb4ef34e5bf15f4a916f1611048ca2693e"
+      },
+      {
+        "url": "https://www.escardio.org/guidelines/clinical-practice-guidelines/all-esc-practice-guidelines/cvd-prevention",
+        "date": "2026-12-22",
+        "sha256": "744d13b41017c022ba8ee6ec7f7a34650c19e8605e2a0f47a4a596c1ca7ecfa8",
+        "bytes": 402100,
+        "format": "html",
+        "via": "project download",
+        "chars": 12951,
+        "search_sha256": "86f2ebf5dfadf12fcc615e113c896190e47da97b10c70b610c74e9d732df36ab"
+      },
+      {
+        "url": "https://www.escardio.org/guidelines/clinical-practice-guidelines/all-esc-practice-guidelines/cvd-prevention",
+        "date": "2026-12-23",
+        "sha256": "d5f17eaee51ad2950a6064d045f3a55fe23d987aab30b89193fcda6e5185bc14",
+        "bytes": 11213,
+        "format": "txt",
+        "via": "project download",
+        "chars": 11210,
+        "search_sha256": "d5f17eaee51ad2950a6064d045f3a55fe23d987aab30b89193fcda6e5185bc14"
+      }
+    ]
+  },
+  {
+    "doc": 30,
+    "area": "Cardiovascular health",
+    "source": "Japan Atherosclerosis Society prevention",
+    "url": "https://www.jstage.jst.go.jp/article/jat/31/6/31_GL2022/_html/-char/en",
+    "access": "main",
+    "edition": "Registered work, snapshot 2026-12-23",
+    "scope": "Registered text or recommendations.",
+    "files": [
+      {
+        "url": "https://www.jstage.jst.go.jp/article/jat/31/6/31_GL2022/_html/-char/en",
+        "date": "2026-12-23",
+        "sha256": "2c117b4de503fcf130c69abb338111b301ff9da1faff2b38a55782e19c03e0d9",
+        "bytes": 1788095,
+        "format": "txt",
+        "via": "project download",
+        "chars": 1785616,
+        "search_sha256": "2c117b4de503fcf130c69abb338111b301ff9da1faff2b38a55782e19c03e0d9"
+      },
+      {
+        "url": "https://www.jstage.jst.go.jp/article/jat/31/6/31_GL2022/_html/-char/en",
+        "date": "2026-12-22",
+        "sha256": "4abd0d3c055ea15b832aa67247da971434d80ed857ad0f6099c3564071b36d85",
+        "bytes": 3596085,
+        "format": "html",
+        "via": "project download",
+        "chars": 1606698,
+        "search_sha256": "e64b3080241d5d15d95870861611c47251cc3129225b505ec676af0b31ce1e34"
+      },
+      {
+        "url": "https://www.jstage.jst.go.jp/article/jat/31/6/31_GL2022/_pdf",
+        "date": "2026-12-22",
+        "sha256": "93d486bf3ec3b94435b4ecbbb8d286c1d1d645ea46233644ca01ee85edf5717c",
+        "bytes": 3835566,
+        "format": "pdf",
+        "via": "project download",
+        "chars": 987166,
+        "pages": 213,
+        "search_sha256": "9fbfa1b160f3bee3e0813b02bb2560b9e35ff5a394d7de68650fa0df9bc60588"
+      }
+    ]
+  },
+  {
+    "doc": 31,
+    "area": "Cardiovascular health",
+    "source": "Brazilian hypertension guideline",
+    "url": "https://journals.cardiol.br/en/article/brazilian-guidelines-of-hypertension-2025/",
+    "access": "main",
+    "edition": "Registered work, snapshot 2026-12-23",
+    "scope": "Registered text or recommendations.",
+    "files": [
+      {
+        "url": "https://journals.cardiol.br/en/article/brazilian-guidelines-of-hypertension-2025/",
+        "date": "2026-12-23",
+        "sha256": "13a7ea92b06c1f625d495451dad11d9a1e81cc6a6a776962f2e9d54229d4c85a",
+        "bytes": 18791,
+        "format": "txt",
+        "via": "project download",
+        "chars": 18601,
+        "search_sha256": "13a7ea92b06c1f625d495451dad11d9a1e81cc6a6a776962f2e9d54229d4c85a"
+      },
+      {
+        "url": "https://journals.cardiol.br/wp-content/uploads/articles_xml/1678-4170-abc-122-09-e20250624-50624/1678-4170-abc-122-09-e20250624-50624-en.pdf",
+        "date": "2026-12-22",
+        "sha256": "4f644d0386bdff5e76fb161317d0a3079a59883a9681315b85c4149dabdd9bf0",
+        "bytes": 7742528,
+        "format": "pdf",
+        "via": "project download",
+        "chars": 655919,
+        "pages": 150,
+        "search_sha256": "5bdec046cca482aa8868e43b7ac508c55cc36c3124aa1e994629a2b904af9f88",
+        "copy": "open/031.pdf"
+      },
+      {
+        "url": "https://journals.cardiol.br/en/article/brazilian-guidelines-of-hypertension-2025/",
+        "date": "2026-12-22",
+        "sha256": "d2089c11c41baf51f834c351cb0864ba69dba7109a7d702d3e94794eee158a60",
+        "bytes": 800261,
+        "format": "html",
+        "via": "project download",
+        "chars": 20642,
+        "search_sha256": "8fac38e6fc596531f0efcf9e035dfd485d5cdfaaaf224fc9432f1a82d0c06dad"
+      }
+    ]
+  },
+  {
+    "doc": 32,
+    "area": "Metabolic, kidney, liver, and endocrine health",
+    "source": "NICE overweight and obesity",
+    "url": "https://www.nice.org.uk/guidance/ng246",
+    "access": "main",
+    "edition": "Registered work, snapshot 2026-12-25",
+    "scope": "Registered text or recommendations.",
+    "files": [
+      {
+        "url": "https://www.nice.org.uk/guidance/ng246/chapter/Identifying-and-assessing-overweight-obesity-and-central-adiposity",
+        "date": "2026-12-23",
+        "sha256": "676ab6dfa2f18a9589dc95e93a39a0488bb41364c60a2deef08ede578223f3fe",
+        "bytes": 38947,
+        "format": "txt",
+        "via": "project download",
+        "chars": 38935,
+        "search_sha256": "676ab6dfa2f18a9589dc95e93a39a0488bb41364c60a2deef08ede578223f3fe"
+      },
+      {
+        "url": "https://www.nice.org.uk/guidance/ng246",
+        "date": "2026-12-23",
+        "sha256": "8ec6daba24ce0e5d18fa4d7d9c383fa5872e1adc06d5db0f0432bddf7cc62aea",
+        "bytes": 4804,
+        "format": "txt",
+        "via": "project download",
+        "chars": 4802,
+        "search_sha256": "8ec6daba24ce0e5d18fa4d7d9c383fa5872e1adc06d5db0f0432bddf7cc62aea"
+      },
+      {
+        "url": "https://www.nice.org.uk/guidance/ng246/resources/overweight-and-obesity-management-pdf-66143959958725",
+        "date": "2026-12-25",
+        "sha256": "f21dbb42c537414736fe12f914aa36e95257750e9ef2ebe78ab205b34d695b1f",
+        "bytes": 754855,
+        "format": "pdf",
+        "via": "direct",
+        "chars": 287019,
+        "pages": 167,
+        "search_sha256": "62e1dea4899a3e658ee47cdb29b9ad15895986d7d95671f64c481f9b3481885d"
+      }
+    ]
+  },
+  {
+    "doc": 33,
+    "area": "Metabolic, kidney, liver, and endocrine health",
+    "source": "ADA Standards of Care in Diabetes (2026)",
+    "url": "https://diabetesjournals.org/care/issue/49/Supplement_1",
+    "access": "main",
+    "edition": "Registered work, snapshot 2026-12-25",
+    "scope": "Registered text or recommendations.",
+    "files": [
+      {
+        "url": "https://www.guideline.care/images-recos/standards-of-care-2026.pdf",
+        "date": "2026-12-25",
+        "sha256": "7e16169786974cf26e941a097ad60ef390824a8c09af280dea8ae863eda0cde1",
+        "bytes": 9620154,
+        "format": "pdf",
+        "via": "direct",
+        "chars": 2489814,
+        "pages": 377,
+        "search_sha256": "9fa277f3fee79c006acf76a3bc04b6831582ebbfb7897569cbb443dbd8139627"
+      }
+    ]
+  },
+  {
+    "doc": 34,
+    "area": "Metabolic, kidney, liver, and endocrine health",
+    "source": "KDIGO chronic kidney disease",
+    "url": "https://kdigo.org/wp-content/uploads/2024/03/KDIGO-2024-CKD-Guideline.pdf",
+    "access": "main",
+    "edition": "Registered work, snapshot 2026-12-22",
+    "scope": "Registered text or recommendations.",
+    "files": [
+      {
+        "url": "https://kdigo.org/wp-content/uploads/2024/03/KDIGO-2024-CKD-Guideline.pdf",
+        "date": "2026-12-22",
+        "sha256": "b18db280f7dc889a1a99447b779c0312cd536f939a5180b38894a5d68e4410c0",
+        "bytes": 5966902,
+        "format": "pdf",
+        "via": "project download",
+        "chars": 980332,
+        "pages": 199,
+        "search_sha256": "f5f68f7fdf54ee34040c312fdc527cfe0a05f422067f582e0e3fdae6fddf10be"
+      }
+    ]
+  },
+  {
+    "doc": 35,
+    "area": "Metabolic, kidney, liver, and endocrine health",
+    "source": "Endocrine Society vitamin D for prevention",
+    "url": "https://www.endocrine.org/clinical-practice-guidelines/vitamin-d-for-prevention-of-disease",
+    "access": "main",
+    "edition": "Registered work, snapshot 2026-12-22",
+    "scope": "Registered text or recommendations.",
+    "files": [
+      {
+        "url": "https://www.endocrine.org/clinical-practice-guidelines/vitamin-d-for-prevention-of-disease",
+        "date": "2026-12-22",
+        "sha256": "b8e6eed41a27315d3bf46073de9ed137c83994d969528ac1657d5e17bc318a93",
+        "bytes": 124052,
+        "format": "html",
+        "via": "project download",
+        "chars": 18010,
+        "search_sha256": "b2f73e767c3c0e6c32a532a804558f9c00c78fa4654c34d2e3c230468abc998c"
+      }
+    ]
+  },
+  {
+    "doc": 36,
+    "area": "Metabolic, kidney, liver, and endocrine health",
+    "source": "EASL–EASD–EASO fatty liver disease",
+    "url": "https://easlcampus.eu/sites/default/files/2024-08/EASL_CPGs_management_of_MASLD.pdf",
+    "access": "main",
+    "edition": "Registered work, snapshot 2026-12-22",
+    "scope": "Registered text or recommendations.",
+    "files": [
+      {
+        "url": "https://easlcampus.eu/sites/default/files/2024-08/EASL_CPGs_management_of_MASLD.pdf",
+        "date": "2026-12-22",
+        "sha256": "b3d01d24f8ac527aa6019e29e47ef8a548dfa5935575bb4283371e1121d4d66f",
+        "bytes": 2307817,
+        "format": "pdf",
+        "via": "project download",
+        "chars": 340711,
+        "pages": 51,
+        "search_sha256": "e52b28c1843b813500c945a2835ac2bc4b90df12288c6483976bfe9169117e03"
+      }
+    ]
+  },
+  {
+    "doc": 37,
+    "area": "Lung function and sleep",
+    "source": "AASM sleep apnea testing",
+    "url": "https://doi.org/10.5664/jcsm.6506",
+    "access": "main",
+    "edition": "Registered work, snapshot 2026-12-22",
+    "scope": "Registered text or recommendations.",
+    "files": [
+      {
+        "url": "https://link.springer.com/article/10.5664/jcsm.6506",
+        "date": "2026-12-22",
+        "sha256": "94194578db485eda9ce94ae54c115f4741982c8e370e9af73204339bb63ed0c3",
+        "bytes": 475727,
+        "format": "html",
+        "via": "project download",
+        "chars": 36530,
+        "search_sha256": "01a67be952a59f0d25d40bc1108be30b305af712947481767016ca06463f5a11"
+      },
+      {
+        "url": "https://aasm.org/resources/clinicalguidelines/diagnostic-testing-osa.pdf",
+        "date": "2026-12-22",
+        "sha256": "eedcc5c3fc7e21d26ba3dded83fa2cb05d0712fe4895adc95e8c9a2eb504a26d",
+        "bytes": 1934191,
+        "format": "pdf",
+        "via": "project download",
+        "chars": 262596,
+        "pages": 105,
+        "search_sha256": "a8e66810ef4f693e7d79e94b3a4fb989e585e0dea7a7eb3e3452c14ba8a61cdf"
+      }
+    ]
+  },
+  {
+    "doc": 38,
+    "area": "Lung function and sleep",
+    "source": "AASM actigraphy",
+    "url": "https://doi.org/10.5664/jcsm.7230",
+    "access": "main",
+    "edition": "Registered work, snapshot 2026-12-25",
+    "scope": "Registered text or recommendations.",
+    "files": [
+      {
+        "url": "https://doi.org/10.5664/jcsm.7230",
+        "date": "2026-12-23",
+        "sha256": "827ab4cb9902c3c1645234dc1c70f856632a9a86b5ea7357c793fb37e5995597",
+        "bytes": 10508,
+        "format": "txt",
+        "via": "project download",
+        "chars": 10469,
+        "search_sha256": "827ab4cb9902c3c1645234dc1c70f856632a9a86b5ea7357c793fb37e5995597"
+      },
+      {
+        "url": "https://cme.inova.org/sites/default/files/media/2024-08/smith-et-al-2018-use-of-actigraphy-for-the-evaluation-of-sleep-disorders-and-circadian-rhythm-sleep-wake-disorders-an.pdf",
+        "date": "2026-12-25",
+        "sha256": "b956347ef5ada8edf020ee7d11d3c28dc5559a734c41c2d73ef9054d422c51d9",
+        "bytes": 404105,
+        "format": "pdf",
+        "via": "direct",
+        "chars": 42417,
+        "pages": 7,
+        "search_sha256": "8da5eb77c27493694067e292d262f1c7b2c8dea697a7fd9c1d4098f631808a0c"
+      },
+      {
+        "url": "https://doi.org/10.5664/jcsm.7230",
+        "date": "2026-12-22",
+        "sha256": "da63799e5753391a7e2eae4edfb59ba37465cce07ee1380c2d41382eee5a468f",
+        "bytes": 291469,
+        "format": "html",
+        "via": "project download",
+        "chars": 11294,
+        "search_sha256": "5de2b6e2cfa5abd7e2fb6fed4806fe846686248970a889345639702d43eceb2b"
+      },
+      {
+        "url": "https://link.springer.com/article/10.5664/jcsm.7230",
+        "date": "2026-12-22",
+        "sha256": "f205210d979e94d55bc3971b78d38460e547668e997e426b36981243c36d5e4d",
+        "bytes": 291503,
+        "format": "html",
+        "via": "project download",
+        "chars": 11294,
+        "search_sha256": "5de2b6e2cfa5abd7e2fb6fed4806fe846686248970a889345639702d43eceb2b"
+      }
+    ]
+  },
+  {
+    "doc": 39,
+    "area": "Lung function and sleep",
+    "source": "National Sleep Foundation sleep duration recommendations",
+    "url": "https://www.sleephealthjournal.org/article/S2352-7218-15-00015-7/fulltext",
+    "access": "main",
+    "edition": "Registered work, snapshot 2026-12-25",
+    "scope": "Registered text or recommendations.",
+    "files": [
+      {
+        "url": "https://fatiguemanagersnetwork.org/wp-content/uploads/Hirshkowitz-et-al.2015_National-Sleep-Foundations-Sleep-Time-Duration-Recommendations.pdf",
+        "date": "2026-12-25",
+        "sha256": "c3d1b658bb40a74b2c31a2d4f62a4d8f2c509bc1e1a25fd5eeef4ed66ac0c9dc",
+        "bytes": 372470,
+        "format": "pdf",
+        "via": "direct",
+        "chars": 15999,
+        "pages": 4,
+        "search_sha256": "d3e5551f59792d47092a0ee8fba952b99e69f93faee7cefce433373c5e009b7a"
+      }
+    ]
+  },
+  {
+    "doc": 40,
+    "area": "Lung function and sleep",
+    "source": "National Sleep Foundation sleep regularity recommendations",
+    "url": "https://www.sleephealthjournal.org/article/S2352-7218%2823%2900166-3/abstract",
+    "access": "main",
+    "edition": "Registered work, snapshot 2026-12-25",
+    "scope": "Registered text or recommendations.",
+    "files": [
+      {
+        "url": "https://s3.amazonaws.com/seak_members/production/40249/original/Sletten-Turek-etal_2023_Sleep_Regularity.pdf",
+        "date": "2026-12-25",
+        "sha256": "6d000c6d7f748a36b538518a6e1e00fb4c09ae3fd77b6119b116dbf2248a5a4b",
+        "bytes": 2306257,
+        "format": "pdf",
+        "via": "direct",
+        "chars": 100074,
+        "pages": 20,
+        "search_sha256": "c82af13e4e0a14d6fa8254ae15191d888d300ee6564972464248da4a3729086b"
+      }
+    ]
+  },
+  {
+    "doc": 41,
+    "area": "Cognition, mental health, and substance use",
+    "source": "Alzheimer’s Association cognitive evaluation",
+    "url": "https://doi.org/10.1002/alz.14333",
+    "access": "main",
+    "edition": "Registered work, snapshot 2026-12-22",
+    "scope": "Registered text or recommendations.",
+    "files": [
+      {
+        "url": "https://rcastoragev2.blob.core.windows.net/7475fe1cd24842991c8863259d1647aa/ALZ-21-e14333.PMC12173843.pdf",
+        "date": "2026-12-22",
+        "sha256": "fb311c86f10d9e6f68e4b5fd7aef3406671400d46146ea2d2e8e1a8a8ca568eb",
+        "bytes": 2636561,
+        "format": "pdf",
+        "via": "project download",
+        "chars": 168043,
+        "pages": 32,
+        "search_sha256": "be4e9a4123e69dd4ae428d448cf534a31975955c3c6ce862f6fe550607858f4e"
+      }
+    ]
+  },
+  {
+    "doc": 42,
+    "area": "Cognition, mental health, and substance use",
+    "source": "Canadian CCCDTD5 cognitive assessment",
+    "url": "https://doi.org/10.1002/trc2.12057",
+    "access": "main",
+    "edition": "Registered work, snapshot 2026-12-25",
+    "scope": "Registered text or recommendations.",
+    "files": [
+      {
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7657153/fullTextXML",
+        "date": "2026-12-25",
+        "sha256": "6597a6e9c7f53c08009d65a82b130d3c983b06c2f2cb6b89c6f9ed43269e86d5",
+        "bytes": 212954,
+        "format": "xml",
+        "via": "direct",
+        "chars": 93610,
+        "search_sha256": "79658f070b756d9c52e07df9ad14f42e8541180f0fdd65e2e8fda22c73d578b9"
+      },
+      {
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7657153.1/PMC7657153.1.pdf",
+        "date": "2026-12-25",
+        "sha256": "8f07dc640b5d2c355848fc39f2d1337b16f8f8e7416a093c296d56ee93e18567",
+        "bytes": 936137,
+        "format": "pdf",
+        "via": "direct",
+        "chars": 89468,
+        "pages": 15,
+        "search_sha256": "5179042715b8b974584569f390b1865b7b0128a7e6076e7cefde986f4927d2d1"
+      }
+    ]
+  },
+  {
+    "doc": 43,
+    "area": "Cognition, mental health, and substance use",
+    "source": "WHO dementia risk reduction",
+    "url": "https://www.who.int/publications/i/item/9789240123557%E2%81%A0",
+    "access": "main",
+    "edition": "Registered work, snapshot 2026-12-22",
+    "scope": "Registered text or recommendations.",
+    "files": [
+      {
+        "url": "https://iris.who.int/server/api/core/bitstreams/ea44b7f6-b09f-4e6f-b8c7-2e5b0fcc9a99/content",
+        "date": "2026-12-22",
+        "sha256": "5ba6f314797e205869eebd09c0f13631b65582d6d8549634b7d2fde94bc11454",
+        "bytes": 5042572,
+        "format": "pdf",
+        "via": "project download",
+        "chars": 462289,
+        "pages": 168,
+        "search_sha256": "e81c4f027fa8382ea969e4d29dac967225d54561b9e1e0378b212c61b170966d"
+      },
+      {
+        "url": "https://www.who.int/publications/i/item/9789240123557%E2%81%A0",
+        "date": "2026-12-22",
+        "sha256": "6f7ee2ab1a8208eb03c1e41c0e7d49e55c662add67e8e0675fa6ee5904a46cc8",
+        "bytes": 200189,
+        "format": "html",
+        "via": "project download",
+        "chars": 6659,
+        "search_sha256": "1bed62569a164446411872b5a7746ab8f11b3b86286725b0c68b82816d077394"
+      }
+    ]
+  },
+  {
+    "doc": 44,
+    "area": "Cognition, mental health, and substance use",
+    "source": "USPSTF anxiety screening",
+    "url": "https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/anxiety-adults-screening",
+    "access": "main",
+    "edition": "Registered work, snapshot 2026-12-22",
+    "scope": "Registered text or recommendations.",
+    "files": [
+      {
+        "url": "https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/anxiety-adults-screening",
+        "date": "2026-12-22",
+        "sha256": "3ee6e1a6f18a9b6346827f7ffcf56e9996c6273e6c9573ab14be776276ca8727",
+        "bytes": 119488,
+        "format": "html",
+        "via": "project download",
+        "chars": 49572,
+        "search_sha256": "b99b103c0b20232b0fcb8a576b23230f7f3d78e1459696d546f80e46113f9ad0"
+      }
+    ]
+  },
+  {
+    "doc": 45,
+    "area": "Cognition, mental health, and substance use",
+    "source": "WHO tobacco cessation",
+    "url": "https://www.who.int/publications/i/item/9789240096431",
+    "access": "partial",
+    "edition": "Registered work, snapshot 2026-12-25",
+    "scope": "Main text by chapter. Links to web annexes do not supply the annexes themselves.",
+    "files": [
+      {
+        "url": "https://www.ncbi.nlm.nih.gov/books/n/who377825/annex2/",
+        "date": "2026-12-25",
+        "sha256": "194e56d066f40a5e33978320c0b65dd7c77e4a9ab96ad9e86a85238e89301322",
+        "bytes": 19540,
+        "format": "txt",
+        "via": "visible article text, browser",
+        "chars": 19439,
+        "search_sha256": "a677310989fd600fd56a95f87ef42c94200018cc6b9a7b0dbf53af4850e37d13"
+      },
+      {
+        "url": "https://www.ncbi.nlm.nih.gov/books/n/who377825/fm-ch1/",
+        "date": "2026-12-25",
+        "sha256": "2622d4170404ff66dc1c9216d1e80bf77c228f8764c22c5308bf2cbce70dd20b",
+        "bytes": 4540,
+        "format": "txt",
+        "via": "visible article text, browser",
+        "chars": 4467,
+        "search_sha256": "e8e9f283e187e76f37384d909a6e76098b49412967d2007693fede11f070efd3"
+      },
+      {
+        "url": "https://www.ncbi.nlm.nih.gov/books/n/who377825/ch6/",
+        "date": "2026-12-25",
+        "sha256": "31dd78540bc7111f83bfa4344326c321f8310f21d10f9c49099aac3daa9ac72c",
+        "bytes": 6469,
+        "format": "txt",
+        "via": "visible article text, browser",
+        "chars": 6434,
+        "search_sha256": "48d0d98c75ce6be84fc8b7c53ffeff1b4d769247d51e68505693fa26f9e7e565"
+      },
+      {
+        "url": "https://www.ncbi.nlm.nih.gov/books/n/who377825/gl/",
+        "date": "2026-12-25",
+        "sha256": "34298ff1fc182b91ea3cb71616c84a9074b94a20342ed1ba8d3dcc3b2ddffdec",
+        "bytes": 12301,
+        "format": "txt",
+        "via": "visible article text, browser",
+        "chars": 12260,
+        "search_sha256": "967f2e424bbf6f88e98d426ef27b4cbad5764c6203c94865d429357b7b189e55"
+      },
+      {
+        "url": "https://www.ncbi.nlm.nih.gov/books/n/who377825/webannex1/",
+        "date": "2026-12-25",
+        "sha256": "3c9a3d2f2f9223fb816e14de6a0e033c4b62972aa10bd81fc2b6fc087e175253",
+        "bytes": 3596,
+        "format": "txt",
+        "via": "visible article text, browser",
+        "chars": 3567,
+        "search_sha256": "a7e42470ca871cc611c8b16d4522eae2f8acbeded816205478dbaa77d7ec5c3a"
+      },
+      {
+        "url": "https://www.ncbi.nlm.nih.gov/books/n/who377825/ch5/",
+        "date": "2026-12-25",
+        "sha256": "470ef3ef9bb16c4895c7fdf6ba494b9bb4f51d9a77ada184493158f5ca49b1f5",
+        "bytes": 8878,
+        "format": "txt",
+        "via": "visible article text, browser",
+        "chars": 8833,
+        "search_sha256": "c3d51404e9eb88fa1d2b725b90fc20435b41f90be60b5c1745feac99bde376c9"
+      },
+      {
+        "url": "https://www.ncbi.nlm.nih.gov/books/n/who377825/appendixesappgroup1/",
+        "date": "2026-12-25",
+        "sha256": "4735037abc0230b917e57401dfc598906370163c1c30f9cf8fbb31db75cd4217",
+        "bytes": 3699,
+        "format": "txt",
+        "via": "visible article text, browser",
+        "chars": 3672,
+        "search_sha256": "e030cd25fd8979c16aa20da751a739613f90d0974c4733050eae582eff193574"
+      },
+      {
+        "url": "https://www.ncbi.nlm.nih.gov/books/n/who377825/fm-ch2/",
+        "date": "2026-12-25",
+        "sha256": "4839c2ca28403d4ffcec7d30b17fb769a303172a89964d9dbfadd74b09da1aa0",
+        "bytes": 12573,
+        "format": "txt",
+        "via": "visible article text, browser",
+        "chars": 12421,
+        "search_sha256": "dc59ca977b096e6a3e121d67e3f8b29868e709034f780997820c6675a469ab40"
+      },
+      {
+        "url": "https://www.ncbi.nlm.nih.gov/books/n/who377825/ch3/",
+        "date": "2026-12-25",
+        "sha256": "5348639e7d2f0c774e519143ad7c198c8401fbf302162083af1f40dc4b106761",
+        "bytes": 80524,
+        "format": "txt",
+        "via": "visible article text, browser",
+        "chars": 79914,
+        "search_sha256": "fdc17feb1d950cbfc604798793f0fee289968323c7d08a894fa40191ead59f5d"
+      },
+      {
+        "url": "https://www.ncbi.nlm.nih.gov/books/n/who377825/ch1/",
+        "date": "2026-12-25",
+        "sha256": "55a66600b1ab69959dcd5b297ccdb6856495c9b3248811f1cd001a50a6be8e61",
+        "bytes": 13124,
+        "format": "txt",
+        "via": "visible article text, browser",
+        "chars": 13058,
+        "search_sha256": "876b3c348d9c91514c935521642db34a079cc234912056206c62990098f6422c"
+      },
+      {
+        "url": "https://www.who.int/publications/i/item/9789240096431",
+        "date": "2026-12-22",
+        "sha256": "774474fe260abfbf7486bdb23cf945f135600362d5398250aa0aef7fd7ff5c28",
+        "bytes": 201571,
+        "format": "html",
+        "via": "project download",
+        "chars": 6496,
+        "search_sha256": "ae9a1cd6671e5a7bac825a809adbb4592b308a184134e2d2fe93eb7413201c8d"
+      },
+      {
+        "url": "https://www.ncbi.nlm.nih.gov/books/n/who377825/ch2/",
+        "date": "2026-12-25",
+        "sha256": "96b18d4446893fe0eb8c8478d371c1c66ab2f95f2c2834b3338cd74a944ba37a",
+        "bytes": 18696,
+        "format": "txt",
+        "via": "visible article text, browser",
+        "chars": 18631,
+        "search_sha256": "70f51d6946f54a5c73bc09b85424bfad47133ccc19dbbe866d302a8ec278c414"
+      },
+      {
+        "url": "https://www.ncbi.nlm.nih.gov/books/n/who377825/annex1/",
+        "date": "2026-12-25",
+        "sha256": "ad6e3ba5f7a2f7bd0cbc1432bd8c7727d87bf8822e82b3bc0ec932ae92b6eef6",
+        "bytes": 16173,
+        "format": "txt",
+        "via": "visible article text, browser",
+        "chars": 16124,
+        "search_sha256": "348d5cb246e4fc234de091a4634abca4ccd1d09101861c0ddf7fdec51de00bd9"
+      },
+      {
+        "url": "https://www.ncbi.nlm.nih.gov/books/n/who377825/annex3/",
+        "date": "2026-12-25",
+        "sha256": "ba821c904f2905cde386206d27285d07b4d3c6c967b456c3c96a1bd575252ef4",
+        "bytes": 6671,
+        "format": "txt",
+        "via": "visible article text, browser",
+        "chars": 6628,
+        "search_sha256": "dba674b21a3c53c64fe440df1c84b0e75648a53c53a623f55a0fa9b68e507e5b"
+      },
+      {
+        "url": "https://www.ncbi.nlm.nih.gov/books/n/who377825/ch4/",
+        "date": "2026-12-25",
+        "sha256": "dcbda2d58f048b9ef95cfd604953919ba885077678d7675d94a55b364c18ba24",
+        "bytes": 17484,
+        "format": "txt",
+        "via": "visible article text, browser",
+        "chars": 17381,
+        "search_sha256": "2cd93b2964b43c92f2d2df22e7ee6fa1ddd2410e3100e04139d80d68a0c5a027"
+      },
+      {
+        "url": "https://www.ncbi.nlm.nih.gov/books/n/who377825/fm.ack/",
+        "date": "2026-12-25",
+        "sha256": "df9d84ab4e7184c026e51d3240e3064b4267364fbf85ed8db36af241d4e48356",
+        "bytes": 6776,
+        "format": "txt",
+        "via": "visible article text, browser",
+        "chars": 6740,
+        "search_sha256": "288cd1eeff10c12afc4c20a8912a929cb7a93389472fa196d32d683c81559136"
+      },
+      {
+        "url": "https://www.ncbi.nlm.nih.gov/books/n/who377825/rl.r1/",
+        "date": "2026-12-25",
+        "sha256": "fd89585febcbe592971571ec96826e8e6fb29f61a583ba2a820abd3091e542a9",
+        "bytes": 17790,
+        "format": "txt",
+        "via": "visible article text, browser",
+        "chars": 17582,
+        "search_sha256": "c62d25eef8d81daaef6a7369a4dc03ecf423f4330f4a602079ff4d4e0bf885a2"
+      }
+    ]
+  },
+  {
+    "doc": 46,
+    "area": "Cognition, mental health, and substance use",
+    "source": "USPSTF unhealthy alcohol use",
+    "url": "https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/unhealthy-alcohol-use-in-adolescents-and-adults-screening-and-behavioral-counseling-interventions",
+    "access": "main",
+    "edition": "Registered work, snapshot 2026-12-22",
+    "scope": "Registered text or recommendations.",
+    "files": [
+      {
+        "url": "https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/unhealthy-alcohol-use-in-adolescents-and-adults-screening-and-behavioral-counseling-interventions",
+        "date": "2026-12-22",
+        "sha256": "093b095189b9690c790af3023b220f8956c6b83437b33bae1e8111c710ac2e1b",
+        "bytes": 138576,
+        "format": "html",
+        "via": "project download",
+        "chars": 63505,
+        "search_sha256": "29b54d093646554b6101b0d33bf1567c4755de6179870116eed8f605fa3cb09e"
+      }
+    ]
+  },
+  {
+    "doc": 47,
+    "area": "Cognition, mental health, and substance use",
+    "source": "OECD well-being survey recommendations",
+    "url": "https://www.oecd.org/en/publications/oecd-guidelines-on-measuring-subjective-well-being-2025-update_9203632a-en/full-report/core-and-extended-survey-modules_37f842.html",
+    "access": "main",
+    "edition": "Registered work, snapshot 2026-12-25",
+    "scope": "Registered text or recommendations.",
+    "files": [
+      {
+        "url": "https://www.oecd.org/content/dam/oecd/en/publications/reports/2025/10/oecd-guidelines-on-measuring-subjective-well-being-2025-update_b957f42e/9203632a-en.pdf",
+        "date": "2026-12-25",
+        "sha256": "1c52dad8818379c11a7b1ba2e5052d46ed31e61d062fd5da43c6c17cc4617c47",
+        "bytes": 2454130,
+        "format": "pdf",
+        "via": "direct",
+        "chars": 288921,
+        "pages": 95,
+        "search_sha256": "16db99a4d3094bcaba9298d4dec014cd916bece3cb789b0295903e3a504e22c5",
+        "copy": "open/047.pdf"
+      }
+    ]
+  },
+  {
+    "doc": 48,
+    "area": "Healthy aging, muscle, bone, and falls",
+    "source": "WHO ICOPE",
+    "url": "https://www.who.int/publications-detail-redirect/9789241550109",
+    "access": "main",
+    "edition": "Registered work, snapshot 2026-12-22",
+    "scope": "Registered text or recommendations.",
+    "files": [
+      {
+        "url": "https://www.who.int/publications-detail-redirect/9789241550109",
+        "date": "2026-12-22",
+        "sha256": "99d3caf548ade42b550482ca3d94756fe19caef067e2cfc956672c20d25af650",
+        "bytes": 195674,
+        "format": "html",
+        "via": "project download",
+        "chars": 7810,
+        "search_sha256": "ae2f2a73f2144e287d36979c4c9763924c90663e269435917cc0c7b263bf46ed"
+      },
+      {
+        "url": "https://iris.who.int/server/api/core/bitstreams/4639a0b9-f77e-48db-9617-987aabb143f2/content",
+        "date": "2026-12-22",
+        "sha256": "dfa3e7774776665b2d13329945972344ce3459c0f35809ffcc0fb4a7668f88f7",
+        "bytes": 1322335,
+        "format": "pdf",
+        "via": "project download",
+        "chars": 181027,
+        "pages": 60,
+        "search_sha256": "7f2cded91dc2c3a3aa4512a6a6183f29ba47c146ab558ef068080c757d1a3721"
+      }
+    ]
+  },
+  {
+    "doc": 49,
+    "area": "Healthy aging, muscle, bone, and falls",
+    "source": "ICFSR frailty guidelines",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6800406/",
+    "access": "main",
+    "edition": "Registered work, snapshot 2026-12-25",
+    "scope": "Registered text or recommendations.",
+    "files": [
+      {
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6800406/fullTextXML",
+        "date": "2026-12-25",
+        "sha256": "6736e63b25fab159738e75dbfbfd654a82e89c29aa497b2b608bbf6b6a8ca405",
+        "bytes": 325690,
+        "format": "xml",
+        "via": "direct",
+        "chars": 120099,
+        "search_sha256": "5713bdea7ddd7ce9678640eca131a741dcbe73ab8bf6fa849f4c8bf67351074d"
+      },
+      {
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6800406.1/PMC6800406.1.pdf",
+        "date": "2026-12-25",
+        "sha256": "8ba8b371977d40ff308fa18bc0bc8097d221e8fcf29379b1647462bf847eb040",
+        "bytes": 770687,
+        "format": "pdf",
+        "via": "direct",
+        "chars": 111418,
+        "pages": 17,
+        "search_sha256": "9514369692609eeb95d6e7dfa40212f2dd80e893dbae24d90a9f5b1dd8b5f5a8",
+        "copy": "open/049.pdf"
+      }
+    ]
+  },
+  {
+    "doc": 50,
+    "area": "Healthy aging, muscle, bone, and falls",
+    "source": "ICFSR sarcopenia guidelines",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/30498820/",
+    "access": "main",
+    "edition": "Registered work, snapshot 2026-12-25",
+    "scope": "Registered text or recommendations.",
+    "files": [
+      {
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12280515.1/PMC12280515.1.pdf",
+        "date": "2026-12-25",
+        "sha256": "101caa8f8d994a7a776ad5e7ee504832e2fd6a0dd18d5113df59205ea2a84be7",
+        "bytes": 260405,
+        "format": "pdf",
+        "via": "direct",
+        "chars": 88051,
+        "pages": 14,
+        "search_sha256": "0cd4af8d942f9c5d0c89f716e614eb29d19c8cfd40e4caae5f6aceb083201f7b"
+      },
+      {
+        "url": "https://researchnow-admin.flinders.edu.au/ws/portalfiles/portal/120651490/Dent_International_P2018.pdf",
+        "date": "2026-12-25",
+        "sha256": "559dc617b2b21d7d8aa00ec65729d2d17a00934db0af5f551c6aab5ea82e78d9",
+        "bytes": 260405,
+        "format": "pdf",
+        "via": "direct",
+        "chars": 88051,
+        "pages": 14,
+        "search_sha256": "0cd4af8d942f9c5d0c89f716e614eb29d19c8cfd40e4caae5f6aceb083201f7b"
+      },
+      {
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12280515/fullTextXML",
+        "date": "2026-12-25",
+        "sha256": "6f0a81def1961fa911de3d47df64ed67074af80e55b648f79714b04be1381c47",
+        "bytes": 256395,
+        "format": "xml",
+        "via": "direct",
+        "chars": 95458,
+        "search_sha256": "c4059c892cceeda631f4155324f61122d193ee0111e6ea4fb59fb00d16775d47"
+      }
+    ]
+  },
+  {
+    "doc": 51,
+    "area": "Healthy aging, muscle, bone, and falls",
+    "source": "BGS Fit for Frailty",
+    "url": "https://www.bgs.org.uk/resources/resource-series/fit-for-frailty",
+    "access": "main",
+    "edition": "Registered work, snapshot 2026-12-25",
+    "scope": "Registered text or recommendations.",
+    "files": [
+      {
+        "url": "https://www.bgs.org.uk/sites/default/files/content/resources/files/2018-05-14/fff2_short.pdf",
+        "date": "2026-12-25",
+        "sha256": "0f02c9080afe5eb7b02c6a73967a9fc37a1c7c87b947c793281c713a78f9d136",
+        "bytes": 83436,
+        "format": "pdf",
+        "via": "direct",
+        "chars": 11392,
+        "pages": 4,
+        "search_sha256": "3bdc59f0f866fe2085bff1022191a80875f4aaf37ea56ec03dc3ba3ddf5035bb"
+      },
+      {
+        "url": "https://www.bgs.org.uk/resources/resource-series/fit-for-frailty",
+        "date": "2026-12-22",
+        "sha256": "23eb36d9e6cb43bbecdf199222a360a95fca711431cbdb118d3136ef9b88613c",
+        "bytes": 94504,
+        "format": "html",
+        "via": "project download",
+        "chars": 3372,
+        "search_sha256": "2d9fbd88f829fa9fba8c51bc7e2ed1b98f6b3b2d6539c88097e657a6e903ced4"
+      },
+      {
+        "url": "https://www.bgs.org.uk/sites/default/files/content/resources/files/2018-05-23/fff2_full.pdf",
+        "date": "2026-12-25",
+        "sha256": "73049ed6e04c523ad225d480bb5338ee8276cd108e5653e7a6b3a6249ae55742",
+        "bytes": 347351,
+        "format": "pdf",
+        "via": "direct",
+        "chars": 110962,
+        "pages": 39,
+        "search_sha256": "e06529c70bba13a424ed9c5c4491c9c60c341d2c41673e7132d6efdd7a81bf44"
+      },
+      {
+        "url": "https://www.housinglin.org.uk/_assets/Resources/Housing/OtherOrganisation/FitForFrailty_PartI.pdf",
+        "date": "2026-12-25",
+        "sha256": "d92d92f4bc9899350a5731cb10849415a7423d95cf6a96d805d82a001e260b28",
+        "bytes": 344311,
+        "format": "pdf",
+        "via": "direct",
+        "chars": 83453,
+        "pages": 31,
+        "search_sha256": "febdef5f9c9ec58a3e2f742d6830cb4d17b02e6da15df87d6b218c16ed3af451"
+      }
+    ]
+  },
+  {
+    "doc": 52,
+    "area": "Healthy aging, muscle, bone, and falls",
+    "source": "World Falls Guidelines",
+    "url": "https://doi.org/10.1093/ageing/afac205",
+    "access": "main",
+    "edition": "Registered work, snapshot 2026-12-22",
+    "scope": "Registered text or recommendations.",
+    "files": [
+      {
+        "url": "https://aarhus.dk/media/4bfktvht/world-guidelines-for-falls-prevention-and-mangagement-for-older-adults_okt-2022.pdf",
+        "date": "2026-12-22",
+        "sha256": "c138297b923ea446f728a643bd405fe1f49512a618fb8dc97888bf34b50ff7ed",
+        "bytes": 1411841,
+        "format": "pdf",
+        "via": "project download",
+        "chars": 200614,
+        "pages": 36,
+        "search_sha256": "28b70052d31387351c69bc289480b7ddbb2f7b2accea9f00b7c40ea598978d44"
+      }
+    ]
+  },
+  {
+    "doc": 53,
+    "area": "Healthy aging, muscle, bone, and falls",
+    "source": "Asian Working Group for Sarcopenia",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/41188603/",
+    "access": "main",
+    "edition": "Registered work, snapshot 2026-12-25",
+    "scope": "Registered text or recommendations.",
+    "files": [
+      {
+        "url": "https://www.nutrivitta.cl/wp-content/uploads/2025/11/A-focus-shift-from-sarcopenia-to-muscle-health-in-_251117_104114.pdf",
+        "date": "2026-12-25",
+        "sha256": "c11f2589154fbf37da3ac3c085bb6ea2d78919603450338680c7c0852c2da9aa",
+        "bytes": 1324863,
+        "format": "pdf",
+        "via": "direct",
+        "chars": 76318,
+        "pages": 12,
+        "search_sha256": "e614d085f063aa0e9e705a67aa4d60fcd6032660e1f5c76d9a56bd571ceb1c29"
+      }
+    ]
+  },
+  {
+    "doc": 54,
+    "area": "Healthy aging, muscle, bone, and falls",
+    "source": "IOF/ESCEO osteoporosis",
+    "url": "https://doi.org/10.1007/s00198-018-4704-5",
+    "access": "main",
+    "edition": "Registered work, snapshot 2026-12-22",
+    "scope": "Registered text or recommendations.",
+    "files": [
+      {
+        "url": "https://link.springer.com/article/10.1007/s00198-018-4704-5",
+        "date": "2026-12-22",
+        "sha256": "3bec8a0f596c7317b41d0d7f200779c573417345095d0ce3743f9a3b5f6116f7",
+        "bytes": 1612041,
+        "format": "html",
+        "via": "project download",
+        "chars": 233778,
+        "search_sha256": "f25d6702aaa2240ec898464c1ea27da04f0e8bce7d5429a6d59d708767924160"
+      },
+      {
+        "url": "https://link.springer.com/content/pdf/10.1007/s00198-018-4704-5.pdf",
+        "date": "2026-12-22",
+        "sha256": "451a19d8b38b73321edf58daa06591aef6578f952fb2e7e4a3268611e767c0b9",
+        "bytes": 2532754,
+        "format": "pdf",
+        "via": "project download",
+        "chars": 232564,
+        "pages": 42,
+        "search_sha256": "b593447368016313faaafcb06ffe42c97c5e22768fd63ee92d0f74614e30e19c"
+      }
+    ]
+  },
+  {
+    "doc": 55,
+    "area": "Healthy aging, muscle, bone, and falls",
+    "source": "NICE osteoarthritis guidance",
+    "url": "https://www.nice.org.uk/guidance/ng226/chapter/Recommendations",
+    "access": "main",
+    "edition": "Registered work, snapshot 2026-12-23",
+    "scope": "Registered text or recommendations.",
+    "files": [
+      {
+        "url": "https://www.nice.org.uk/guidance/ng226/chapter/Recommendations",
+        "date": "2026-12-23",
+        "sha256": "65ab15ca8805814a31a6c4336788325731d25c693fdf16e40c912452253fe419",
+        "bytes": 15884,
+        "format": "txt",
+        "via": "project download",
+        "chars": 15880,
+        "search_sha256": "65ab15ca8805814a31a6c4336788325731d25c693fdf16e40c912452253fe419"
+      }
+    ]
+  },
+  {
+    "doc": 56,
+    "area": "Healthy aging, muscle, bone, and falls",
+    "source": "NICE falls guidance",
+    "url": "https://www.nice.org.uk/guidance/ng249/chapter/Recommendations",
+    "access": "main",
+    "edition": "Registered work, snapshot 2026-12-23",
+    "scope": "Registered text or recommendations.",
+    "files": [
+      {
+        "url": "https://www.nice.org.uk/guidance/ng249/chapter/Recommendations",
+        "date": "2026-12-23",
+        "sha256": "f339cc2813f26c647efb322fb833c7c7bcf888b770822f60238f768465839a1c",
+        "bytes": 24918,
+        "format": "txt",
+        "via": "project download",
+        "chars": 24888,
+        "search_sha256": "f339cc2813f26c647efb322fb833c7c7bcf888b770822f60238f768465839a1c"
+      }
+    ]
+  },
+  {
+    "doc": 57,
+    "area": "Cancer prevention",
+    "source": "ACS diet and physical activity",
+    "url": "https://www.cancer.org/cancer/risk-prevention/diet-physical-activity/acs-guidelines-nutrition-physical-activity-cancer-prevention.html",
+    "access": "main",
+    "edition": "Registered work, snapshot 2026-12-22",
+    "scope": "Registered text or recommendations.",
+    "files": [
+      {
+        "url": "https://www.cancer.org/cancer/risk-prevention/diet-physical-activity/acs-guidelines-nutrition-physical-activity-cancer-prevention.html",
+        "date": "2026-12-22",
+        "sha256": "5ffda586a1bddf4146fc28ce3a2e0b7770f12264856942492ae219a91bbbdde6",
+        "bytes": 367542,
+        "format": "html",
+        "via": "project download",
+        "chars": 47549,
+        "search_sha256": "ed3db21519a24f7e88338cf0df016fe184f45f43e369bf865a6f9077a4824e2c"
+      }
+    ]
+  },
+  {
+    "doc": 58,
+    "area": "Cancer prevention",
+    "source": "WCRF/AICR prevention",
+    "url": "https://www.wcrf.org/research-policy/evidence-for-our-recommendations/about-our-recommendations/",
+    "access": "main",
+    "edition": "Registered work, snapshot 2026-12-25",
+    "scope": "Cancer prevention recommendations, including the individual topic pages.",
+    "files": [
+      {
+        "url": "https://www.wcrf.org/research-policy/evidence-for-our-recommendations/eat-wholegrains-vegetables-fruit-and-beans/",
+        "date": "2026-12-25",
+        "sha256": "075536178977e912f083900d566d6201efc1055cb624491eb4c3d44f20f60870",
+        "bytes": 71068,
+        "format": "html",
+        "via": "direct",
+        "chars": 6087,
+        "search_sha256": "d60ba1eb24805a2e2659b01a69c71c5b143f49f1d72fad8729700709de29ba29"
+      },
+      {
+        "url": "https://www.wcrf.org/research-policy/evidence-for-our-recommendations/limit-alcohol-consumption/",
+        "date": "2026-12-25",
+        "sha256": "07d4f33a16ab3da8b114eb405fde3eceb43583e80134add360839d58ee4a790a",
+        "bytes": 72103,
+        "format": "html",
+        "via": "direct",
+        "chars": 8000,
+        "search_sha256": "e531e464efba79700319b2379e400bfaa72cacfa005a0bfa7e849360af2d4eaa"
+      },
+      {
+        "url": "https://www.wcrf.org/research-policy/evidence-for-our-recommendations/for-mothers-breastfeed-your-baby-if-you-can/",
+        "date": "2026-12-25",
+        "sha256": "12770290c59dd48cd053ebf360eaf480d88cc385af6fe0e1a9b99f87aa20c350",
+        "bytes": 81105,
+        "format": "html",
+        "via": "direct",
+        "chars": 11004,
+        "search_sha256": "4eff3d5189bdbba13e6a645b9fd56d1f3b07cb66ead0adc6b7246c61f42224d5"
+      },
+      {
+        "url": "https://www.wcrf.org/research-policy/evidence-for-our-recommendations/regional-variations/",
+        "date": "2026-12-25",
+        "sha256": "17ec284baced7bbef5df28875d327dbe74647d3cb2f16b11a22be8d8585ba910",
+        "bytes": 74431,
+        "format": "html",
+        "via": "direct",
+        "chars": 10237,
+        "search_sha256": "c58947835f7f9fcfb991466df462db3665f8139f46bf73d10f6617a6efa6ad6b"
+      },
+      {
+        "url": "https://www.wcrf.org/research-policy/evidence-for-our-recommendations/be-physically-active/",
+        "date": "2026-12-25",
+        "sha256": "3280ebbbc4db554b86abcee9ead27f0cdf54a706ac7927f3b762d12af3209fc7",
+        "bytes": 78199,
+        "format": "html",
+        "via": "direct",
+        "chars": 9691,
+        "search_sha256": "60a603dbe28dbec4b99ac17ad18c3f60ad35533f5c6c618d22bc0879d37cec5f"
+      },
+      {
+        "url": "https://www.wcrf.org/research-policy/evidence-for-our-recommendations/about-our-recommendations/",
+        "date": "2026-12-22",
+        "sha256": "5fc4e52aa60cf09426caa76b545124a2ac62333038a36f8a78beb05fb2176f75",
+        "bytes": 75004,
+        "format": "html",
+        "via": "project download",
+        "chars": 8754,
+        "search_sha256": "c5ff6cd89e1561eb30931e33d32cb7464ef6ba3037588c3d4d3582a4f2849b9c"
+      },
+      {
+        "url": "https://www.wcrf.org/research-policy/evidence-for-our-recommendations/limit-sugar-sweetened-drinks/",
+        "date": "2026-12-25",
+        "sha256": "6ddfed7a342c7c2b9b2098f2aeda54a97d6a691bc12dd159baccdcd23bf6fde5",
+        "bytes": 76410,
+        "format": "html",
+        "via": "direct",
+        "chars": 9841,
+        "search_sha256": "49487b50122ec7f8f8bf72f712553d6d5eff0c6af905dbad09e7ac8866aa0bae"
+      },
+      {
+        "url": "https://www.wcrf.org/research-policy/evidence-for-our-recommendations/limit-fast-foods/",
+        "date": "2026-12-25",
+        "sha256": "72bcdf9488f00eba5de33774d4e23b1434db94e2ff49e473186ed023e4a6fd41",
+        "bytes": 71961,
+        "format": "html",
+        "via": "direct",
+        "chars": 8041,
+        "search_sha256": "252e6e1f31378b407611f7aed565f11f02d935e34f3c6d17c10d75b8c875ee05"
+      },
+      {
+        "url": "https://www.wcrf.org/research-policy/evidence-for-our-recommendations/limit-red-and-processed-meat/",
+        "date": "2026-12-25",
+        "sha256": "787e87b7453b8a131abccf64089fdca9796a02e4b19785ef480b165714cbfc8f",
+        "bytes": 92792,
+        "format": "html",
+        "via": "direct",
+        "chars": 9497,
+        "search_sha256": "a098976e0cbd7585cc43d3340d733664d7fd14fb8dd2b7e4e76cf59f85675c0f"
+      },
+      {
+        "url": "https://www.wcrf.org/research-policy/evidence-for-our-recommendations/do-not-use-supplements-for-cancer-prevention/",
+        "date": "2026-12-25",
+        "sha256": "81b1e941a7297970836819769a30de5741786c308aa1cf1abc0536a8c9ee3c4e",
+        "bytes": 74711,
+        "format": "html",
+        "via": "direct",
+        "chars": 10716,
+        "search_sha256": "17f9db094a77f577d2bdfdf2e1a1aef58b1f1b055f41b7fd933b9caa3a130aae"
+      },
+      {
+        "url": "https://www.wcrf.org/research-policy/evidence-for-our-recommendations/adherence-to-our-recommendations/",
+        "date": "2026-12-25",
+        "sha256": "8be532a9985f3c92ef41dff811e2460610ed4a7f96ac5bce40a109cb188e76f9",
+        "bytes": 74034,
+        "format": "html",
+        "via": "direct",
+        "chars": 10963,
+        "search_sha256": "11aa6699b8378fb7eae5b9650d52ada34bfe7c9a5e2caa3a8703cf8d6b505712"
+      },
+      {
+        "url": "https://www.wcrf.org/research-policy/evidence-for-our-recommendations/be-a-healthy-weight/",
+        "date": "2026-12-25",
+        "sha256": "9b3dc52e4d59344a13af496e39cf6fdf90bf57214c67355d6318f35a290d6093",
+        "bytes": 86711,
+        "format": "html",
+        "via": "direct",
+        "chars": 11692,
+        "search_sha256": "e719d3075cea391abeb29123bab105851058f7e2acd7e730378bfc069ebff00d"
+      },
+      {
+        "url": "https://www.wcrf.org/research-policy/evidence-for-our-recommendations/after-a-cancer-diagnosis-follow-recommendations/",
+        "date": "2026-12-25",
+        "sha256": "ac47d85c43c493057c7fcfb654f17f78534120b999b6895e7fa162966faea8d0",
+        "bytes": 76663,
+        "format": "html",
+        "via": "direct",
+        "chars": 9946,
+        "search_sha256": "7ed4a4291fe507304b7cddcdfb18d613a4a0f3c74d0a3a1a8f015af1f49344f6"
+      },
+      {
+        "url": "https://www.wcrf.org/research-policy/evidence-for-our-recommendations/be-a-healthy-weight/",
+        "date": "2026-12-22",
+        "sha256": "add73551a0f3ba2cf2644f3181b692a6a9cea456578dcc2b78ba557bf6494671",
+        "bytes": 86932,
+        "format": "html",
+        "via": "project download",
+        "chars": 11855,
+        "search_sha256": "f66697fa666a53b581d2074a003959d045ca1dad7d12d6a0eb393a2d91987082"
+      }
+    ]
+  },
+  {
+    "doc": 59,
+    "area": "Immunity and exposure",
+    "source": "CDC adult immunization",
+    "url": "https://www.cdc.gov/vaccines/hcp/imz-schedules/adult-age-compliant.html",
+    "access": "main",
+    "edition": "Registered work, snapshot 2026-12-25",
+    "scope": "Registered text or recommendations.",
+    "files": [
+      {
+        "url": "https://www.cdc.gov/vaccines/hcp/imz-schedules/downloads/adult/adult-combined-schedule.pdf",
+        "date": "2026-12-25",
+        "sha256": "5dcf29666bf8b870e025ea62649a6fd24a89af82ba5da8710b59ba5c677e9000",
+        "bytes": 384658,
+        "format": "pdf",
+        "via": "direct",
+        "chars": 60003,
+        "pages": 15,
+        "search_sha256": "8b872c344c3e9795c24105a15c2882ea981d5b2d5f4b2a8a285c3d99872855f1"
+      },
+      {
+        "url": "https://www.cdc.gov/vaccines/hcp/imz-schedules/adult-age-compliant.html",
+        "date": "2026-12-23",
+        "sha256": "e57cf281fa21973d6382e0e44ec5443cee26eb44504cdb969505b38397e223fb",
+        "bytes": 5602,
+        "format": "txt",
+        "via": "project download",
+        "chars": 5547,
+        "search_sha256": "e57cf281fa21973d6382e0e44ec5443cee26eb44504cdb969505b38397e223fb"
+      }
+    ]
+  },
+  {
+    "doc": 60,
+    "area": "Immunity and exposure",
+    "source": "WHO lead exposure",
+    "url": "https://www.who.int/publications/i/item/9789240037045",
+    "access": "main",
+    "edition": "Registered work, snapshot 2026-12-22",
+    "scope": "Registered text or recommendations.",
+    "files": [
+      {
+        "url": "https://www.who.int/publications/i/item/9789240037045",
+        "date": "2026-12-22",
+        "sha256": "d93d29b2e499be45cf0720789465809f4fe2cebeea4df6897df0fdc6df743c96",
+        "bytes": 200188,
+        "format": "html",
+        "via": "project download",
+        "chars": 6016,
+        "search_sha256": "8de8330471269c9436ec69b6535ecdf819d553632ba4521c54bdc7a42dfbdf28"
+      },
+      {
+        "url": "https://iris.who.int/server/api/core/bitstreams/47967c06-bfa9-44b8-9f2b-52f04a353c05/content",
+        "date": "2026-12-22",
+        "sha256": "fed7a431b15fbc8b726757d9eed81f1b7570ad0bb349231a427b89addd5c4f1c",
+        "bytes": 6261267,
+        "format": "pdf",
+        "via": "project download",
+        "chars": 293467,
+        "pages": 92,
+        "search_sha256": "844284330e2d8046da7c0ec8f0f53784a21193248dc378091632ab0d8d9b0cc6"
+      }
+    ]
+  },
+  {
+    "doc": 61,
+    "area": "Reproductive health",
+    "source": "NICE menopause",
+    "url": "https://www.nice.org.uk/guidance/ng23/chapter/recommendations",
+    "access": "main",
+    "edition": "Registered work, snapshot 2026-12-23",
+    "scope": "Registered text or recommendations.",
+    "files": [
+      {
+        "url": "https://www.nice.org.uk/guidance/ng23/chapter/recommendations",
+        "date": "2026-12-23",
+        "sha256": "2561cfbde254a3b256eb7c74065b778cd0aeb254bc8ac3093c8945f85c8ce32b",
+        "bytes": 51131,
+        "format": "txt",
+        "via": "project download",
+        "chars": 51023,
+        "search_sha256": "2561cfbde254a3b256eb7c74065b778cd0aeb254bc8ac3093c8945f85c8ce32b"
+      }
+    ]
+  },
+  {
+    "doc": 62,
+    "area": "Vision and hearing",
+    "source": "AAO adult eye evaluation",
+    "url": "https://doi.org/10.1016/j.ophtha.2025.12.031",
+    "access": "main",
+    "edition": "Registered work, snapshot 2026-12-22",
+    "scope": "Registered text or recommendations.",
+    "files": [
+      {
+        "url": "https://www.aao.org/Assets/35e2c761-7283-4c0e-a62a-51f6c9b57627/639069319608200000/comprehensive-adult-medical-eye-eval",
+        "date": "2026-12-22",
+        "sha256": "962048f7e0a3e1fbd06b6adc41566250794ad0a7c42dd6786e26dfed1d77d11a",
+        "bytes": 1254841,
+        "format": "pdf",
+        "via": "project download",
+        "chars": 110838,
+        "pages": 35,
+        "search_sha256": "bf9f825c42416ba8bc65f16ee641c8bb865f9fb1ddd310a25b7fbef12685c3df"
+      }
+    ]
+  },
+  {
+    "doc": 63,
+    "area": "Vision and hearing",
+    "source": "NICE adult hearing loss",
+    "url": "https://www.nice.org.uk/guidance/ng98/chapter/recommendations",
+    "access": "main",
+    "edition": "Registered work, snapshot 2026-12-23",
+    "scope": "Registered text or recommendations.",
+    "files": [
+      {
+        "url": "https://www.nice.org.uk/guidance/ng98/chapter/recommendations",
+        "date": "2026-12-23",
+        "sha256": "2d736c1a98c5cbe1eb80910d1773dfbeb2e4fd399d6c37a25dd8e0d9a649204f",
+        "bytes": 15346,
+        "format": "txt",
+        "via": "project download",
+        "chars": 15336,
+        "search_sha256": "2d736c1a98c5cbe1eb80910d1773dfbeb2e4fd399d6c37a25dd8e0d9a649204f"
+      }
+    ]
+  },
+  {
+    "doc": 64,
+    "area": "Gut health",
+    "source": "International consensus on microbiome testing",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12343204/",
+    "access": "main",
+    "edition": "Registered work, snapshot 2026-12-22",
+    "scope": "Registered text or recommendations.",
+    "files": [
+      {
+        "url": "https://scholarworks.indianapolis.iu.edu/server/api/core/bitstreams/0e063fb3-1e1d-4ade-a1a5-1c2e6f2d6453/content",
+        "date": "2026-12-22",
+        "sha256": "1ae2023150724c0ff5fe851ce2bd1108e8791ece1c897c9d722ffdd349f13e10",
+        "bytes": 481283,
+        "format": "pdf",
+        "via": "project download",
+        "chars": 100737,
+        "pages": 32,
+        "search_sha256": "0a092061e1a771b46c9abc8f6e66e4673f2c76504041c0f835cbc02a46a58057"
+      }
+    ]
+  },
+  {
+    "doc": 65,
+    "area": "Iron and anemia",
+    "source": "WHO haemoglobin cutoffs",
+    "url": "https://www.who.int/publications/i/item/9789240088542",
+    "access": "main",
+    "edition": "Registered work, snapshot 2026-12-25",
+    "scope": "Registered text or recommendations.",
+    "files": [
+      {
+        "url": "https://www.who.int/publications/i/item/9789240088542",
+        "date": "2026-12-23",
+        "sha256": "0ea84ed51b93b7172d91d25df132c54e1b74fb00b184c0bc0e7c08fc4e77e8df",
+        "bytes": 2466,
+        "format": "txt",
+        "via": "project download",
+        "chars": 2403,
+        "search_sha256": "0ea84ed51b93b7172d91d25df132c54e1b74fb00b184c0bc0e7c08fc4e77e8df"
+      },
+      {
+        "url": "https://www.ncbi.nlm.nih.gov/books/NBK602198/pdf/Bookshelf_NBK602198.pdf",
+        "date": "2026-12-25",
+        "sha256": "315a402cb68eaa892b81ae02d41997c3bd4b3bb5d767a320fac544a30dbbab23",
+        "bytes": 1423282,
+        "format": "pdf",
+        "via": "browser export",
+        "chars": 233225,
+        "pages": 79,
+        "search_sha256": "ad993ca92bb39414e23e9f9a79c3739c1b31d558aa37e4483d2e94b015eb2547"
+      },
+      {
+        "url": "https://www.who.int/publications/i/item/9789240088542",
+        "date": "2026-12-22",
+        "sha256": "65fb420911e9f64a09ede9e1a8d39db33bec1ca3786ae410e02a91cc38849726",
+        "bytes": 200258,
+        "format": "html",
+        "via": "project download",
+        "chars": 6902,
+        "search_sha256": "6d0fc9b459792d321eb8697e1aeb2e5d01b51d455c9711a44175dd1d36a1acb3"
+      }
+    ]
+  },
+  {
+    "doc": 66,
+    "area": "Iron and anemia",
+    "source": "ASH diagnosis of iron deficiency",
+    "url": "https://ashpublications.org/bloodadvances/article/10/21/7353/570502/American-Society-of-Hematology-2026-guidelines-for",
+    "access": "main",
+    "edition": "Registered work, snapshot 2026-12-25",
+    "scope": "Registered text or recommendations.",
+    "files": [
+      {
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13743953.1/PMC13743953.1.pdf",
+        "date": "2026-12-25",
+        "sha256": "52027d84d0d412db7677b57fe9aa03e3764caa95d81183b5356203b04b68b07f",
+        "bytes": 1552612,
+        "format": "pdf",
+        "via": "direct",
+        "chars": 131040,
+        "pages": 22,
+        "search_sha256": "768b53bf0135c18b4f58cfacdb89a57bca0ca76e275249084a5339e638d4e2a5"
+      }
+    ]
+  },
+  {
+    "doc": 67,
+    "area": "Geroscience",
+    "source": "Expert consensus on aging biomarkers for intervention studies",
+    "url": "https://doi.org/10.1093/gerona/glae297",
+    "access": "main",
+    "edition": "Registered work, snapshot 2026-12-25",
+    "scope": "Registered text or recommendations.",
+    "files": [
+      {
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11979094/fullTextXML",
+        "date": "2026-12-25",
+        "sha256": "f67384cdcbd79289fa16d45c8a2cdd061bb367b4ab261eab5b2aa9324d8e7afe",
+        "bytes": 140538,
+        "format": "xml",
+        "via": "direct",
+        "chars": 71837,
+        "search_sha256": "058cff8df55593bb0f44ef8c69b0625d6caa1de954af9c137f16755b82aded15"
+      },
+      {
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11979094.1/PMC11979094.1.pdf",
+        "date": "2026-12-25",
+        "sha256": "f7fe1b7a8e6046dec9e13bdd0207fae1ab4dc0b736c2d2fe46b1d00d263f4511",
+        "bytes": 1232322,
+        "format": "pdf",
+        "via": "direct",
+        "chars": 66529,
+        "pages": 12,
+        "search_sha256": "a0e1a851f3bb0768ebb00c8c70f1a13151861f7c7626857c0ab1d1f789aacfe1",
+        "copy": "open/067.pdf"
+      }
+    ]
+  },
+  {
+    "doc": 68,
+    "area": "Geroscience",
+    "source": "Biomarker collection recommendations for longevity trials",
+    "url": "https://www.nature.com/articles/s41514-025-00313-1",
+    "access": "main",
+    "edition": "Registered work, snapshot 2026-12-23",
+    "scope": "Registered text or recommendations.",
+    "files": [
+      {
+        "url": "https://www.nature.com/articles/s41514-025-00313-1.pdf",
+        "date": "2026-12-22",
+        "sha256": "6126856c7144856d2bc06e9cd03d707c82d24d6e339e8d4beac4303d99a3a49f",
+        "bytes": 377805,
+        "format": "pdf",
+        "via": "project download",
+        "chars": 36327,
+        "pages": 6,
+        "search_sha256": "e1d4168595e477482821bf08d150e659f373cacba40b0270713fa558e60344d5",
+        "copy": "open/068.pdf"
+      },
+      {
+        "url": "https://www.nature.com/articles/s41514-025-00313-1",
+        "date": "2026-12-22",
+        "sha256": "7eb6244c8987e13b992797e587f5a73dcbfdf23e3d10e555455a743c82097972",
+        "bytes": 373391,
+        "format": "html",
+        "via": "project download",
+        "chars": 38288,
+        "search_sha256": "55bf3cba1c71f71ea3369e183509b1a802d3a427b4130f8a5f6a8426f0cee9c1"
+      },
+      {
+        "url": "https://www.nature.com/articles/s41514-025-00313-1",
+        "date": "2026-12-23",
+        "sha256": "fb3062705978bc6b756eb0681f21911cd7fb7689f479e15760f2169236cfb05b",
+        "bytes": 36981,
+        "format": "txt",
+        "via": "project download",
+        "chars": 36879,
+        "search_sha256": "fb3062705978bc6b756eb0681f21911cd7fb7689f479e15760f2169236cfb05b"
+      }
+    ]
+  },
+  {
+    "doc": 69,
+    "area": "Longevity Zeitgeist",
+    "source": "Brad Stanfield’s Health Roadmap",
+    "url": "https://drstanfield.com/pages/roadmap",
+    "access": "main",
+    "edition": "Registered work, snapshot 2026-12-22",
+    "scope": "Registered text or recommendations.",
+    "files": [
+      {
+        "url": "https://drstanfield.com/pages/roadmap",
+        "date": "2026-12-22",
+        "sha256": "44a3f536c7ad878abf6b2d6e6102878173eef46b3f8aad24ccd2a0bf687da86e",
+        "bytes": 383461,
+        "format": "html",
+        "via": "project download",
+        "chars": 160600,
+        "search_sha256": "bc7cb0be03ffbdc60bb4e80007fd488ceb750d4874fb93a05aba2b4c4c066957"
+      }
+    ]
+  },
+  {
+    "doc": 70,
+    "area": "Longevity Zeitgeist",
+    "source": "Siim Land’s Ranking 100 Health Biomarkers",
+    "url": "https://podcasts.apple.com/in/podcast/471-ranking-100-health-biomarkers-most-to-least-important/id1294115422?i=1000727632959",
+    "access": "main",
+    "edition": "Registered work, snapshot 2026-12-25",
+    "scope": "Episode 471. Recording with local time-coded transcript.",
+    "files": [
+      {
+        "url": "https://anchor.fm/s/17abb14/podcast/play/108563542/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2025-8-20%2F407821677-44100-2-cddf3cef60752.mp3",
+        "date": "2026-12-25",
+        "sha256": "372820687b91e3818046bca9b7bd311eab57f5d1af9eaf27f7d4150303840c78",
+        "bytes": 99045876,
+        "format": "mp3",
+        "via": "direct",
+        "chars": 0,
+        "search_sha256": "aa52fb6bea2f70b887c3100e657d067740c3700f9111398a6e4d5d3ef00e7168",
+        "segments": 1361
+      },
+      {
+        "url": "https://podcasts.apple.com/in/podcast/471-ranking-100-health-biomarkers-most-to-least-important/id1294115422?i=1000727632959",
+        "date": "2026-12-22",
+        "sha256": "73d07e3771bc3625cabe05b8b4f5d7a8453cfcc4a1269131b248fc6eb310aa15",
+        "bytes": 142899,
+        "format": "html",
+        "via": "project download",
+        "chars": 7479,
+        "search_sha256": "e72233f4d93af24a5bfa0182f4653391b70c6451d53f6ed748d124af7f848fed"
+      },
+      {
+        "url": "https://podcasts.apple.com/in/podcast/471-ranking-100-health-biomarkers-most-to-least-important/id1294115422?i=1000727632959",
+        "date": "2026-12-23",
+        "sha256": "9ed9a3af7d3b51fae9b3ffc2db25bd122bac15764ee81a5cebbd75298821b4f1",
+        "bytes": 5012,
+        "format": "txt",
+        "via": "project download",
+        "chars": 4885,
+        "search_sha256": "9ed9a3af7d3b51fae9b3ffc2db25bd122bac15764ee81a5cebbd75298821b4f1"
+      }
+    ]
+  },
+  {
+    "doc": 71,
+    "area": "Longevity Zeitgeist",
+    "source": "Bryan Johnson’s Don’t Die Protocol",
+    "url": "https://protocol.bryanjohnson.com/",
+    "access": "main",
+    "edition": "Registered work, snapshot 2026-12-23",
+    "scope": "Registered text or recommendations.",
+    "files": [
+      {
+        "url": "https://protocol.bryanjohnson.com/",
+        "date": "2026-12-23",
+        "sha256": "292f9d45cad1c0545fe509adabc2d63dbbb9cc996f2c506b629959210076d0b3",
+        "bytes": 49502,
+        "format": "txt",
+        "via": "project download",
+        "chars": 49083,
+        "search_sha256": "292f9d45cad1c0545fe509adabc2d63dbbb9cc996f2c506b629959210076d0b3"
+      },
+      {
+        "url": "https://protocol.bryanjohnson.com/",
+        "date": "2026-12-22",
+        "sha256": "6d8cf1d53c39581eaa3e41a6b7a1eff01ecf38f434e1ae4dc8613866fdbaa24b",
+        "bytes": 134493,
+        "format": "html",
+        "via": "project download",
+        "chars": 52612,
+        "search_sha256": "b979eb525d59c07ebae2f04ff902df76bf07b4707cdd9683b74e3bb22722d5d3"
+      }
+    ]
+  },
+  {
+    "doc": 72,
+    "area": "Longevity Zeitgeist",
+    "source": "Peter Attia’s Longevity 101",
+    "url": "https://podcasts.apple.com/us/podcast/longevity-101-a-foundational-guide-to-peters/id1400828889?i=1000663656611",
+    "access": "main",
+    "edition": "Registered work, snapshot 2026-12-25",
+    "scope": "Episode 311. Recording with local time-coded transcript.",
+    "files": [
+      {
+        "url": "https://peterattiamd.com/longevity101/",
+        "date": "2026-12-25",
+        "sha256": "1db137aa068760fca9456d301bf5e45df2f6f9e6bfed11a60f24d065381d9c92",
+        "bytes": 341836,
+        "format": "html",
+        "via": "direct",
+        "chars": 33374,
+        "search_sha256": "d9b17bfeeefafa3c10187810dd5eff6d26bcc48946cc910bf98ca7008907f0ff"
+      },
+      {
+        "url": "https://podcasts.apple.com/us/podcast/longevity-101-a-foundational-guide-to-peters/id1400828889?i=1000663656611",
+        "date": "2026-12-23",
+        "sha256": "3930ecbeaee3d6044b243b8dded21290dce405cef10543af19e703e5f46ac739",
+        "bytes": 5278,
+        "format": "txt",
+        "via": "project download",
+        "chars": 5153,
+        "search_sha256": "3930ecbeaee3d6044b243b8dded21290dce405cef10543af19e703e5f46ac739"
+      },
+      {
+        "url": "https://traffic.libsyn.com/secure/peterattiadrive/EP.311_-_Longevity_101_FINAL.mp3",
+        "date": "2026-12-25",
+        "sha256": "3faa146ff7827d5fee6f78eb62073f0427055f658a6ba8fd036bcae361066269",
+        "bytes": 82047121,
+        "format": "mp3",
+        "via": "direct",
+        "chars": 0,
+        "search_sha256": "3b44d2c415bec7291e8b3348ad3b5cf9828b4333ed9b1e4c5761366ee873eedc",
+        "segments": 1183
+      },
+      {
+        "url": "https://peterattiamd.com/longevity101/",
+        "date": "2026-12-23",
+        "sha256": "49ac876515290ba24274d2c822f5cd0f0c550562e7e77e6df969b8f837c8d691",
+        "bytes": 12591,
+        "format": "txt",
+        "via": "project download",
+        "chars": 12496,
+        "search_sha256": "49ac876515290ba24274d2c822f5cd0f0c550562e7e77e6df969b8f837c8d691"
+      },
+      {
+        "url": "https://podcasts.apple.com/us/podcast/longevity-101-a-foundational-guide-to-peters/id1400828889?i=1000663656611",
+        "date": "2026-12-22",
+        "sha256": "5870b047fc999dc04e8d46e56a37708e32a3620e0000c600d17010fc1f8831fb",
+        "bytes": 158640,
+        "format": "html",
+        "via": "project download",
+        "chars": 7785,
+        "search_sha256": "80489339551679c11d83da82a68a4a9055c38de8fe601d0c06f6d578a0f617e3"
+      }
+    ]
+  },
+  {
+    "doc": 73,
+    "area": "Longevity Zeitgeist",
+    "source": "Peter Diamandis’s Longevity Practices",
+    "url": "https://www.diamandis.com/longevity-full-book",
+    "access": "main",
+    "edition": "Registered work, snapshot 2026-12-25",
+    "scope": "Book text, July 2026 archive of the registered page. Excludes publicity pages and bibliographic summaries.",
+    "files": [
+      {
+        "url": "https://web.archive.org/web/20260716133014/https://www.diamandis.com/longevity-full-book",
+        "date": "2026-12-25",
+        "sha256": "48b98e7b1b8340309fdc1affdc077bd0ac0533e319ee2b05489d61492fe8905c",
+        "bytes": 353076,
+        "format": "html",
+        "via": "Internet Archive, 16 July 2026",
+        "chars": 130812,
+        "search_sha256": "8099a5cbc9a3de277e1788a3f6af8dab2040cb603b965783de5b530f6a7ce64c"
+      }
+    ]
+  },
+  {
+    "doc": 74,
+    "area": "Longevity Zeitgeist",
+    "source": "The NOVOS Regimen",
+    "url": "https://novoslabs.com/novos-regimen/",
+    "access": "main",
+    "edition": "Registered work, snapshot 2026-12-22",
+    "scope": "Registered text or recommendations.",
+    "files": [
+      {
+        "url": "https://novoslabs.com/novos-regimen/",
+        "date": "2026-12-22",
+        "sha256": "4098c3e2af71fb9c4f426deb28ac0540b5e085ceeb0a05de1d15bd1f3dafa527",
+        "bytes": 339142,
+        "format": "html",
+        "via": "project download",
+        "chars": 39120,
+        "search_sha256": "e5ee508b72500a1b6e05f963c025c7b933f574b938b24255d49a7f723f0ff13e"
+      }
+    ]
+  },
+  {
+    "doc": 75,
+    "area": "Longevity Zeitgeist",
+    "source": "Huberman Lab’s Longevity and Healthspan Protocols",
+    "url": "https://www.hubermanlab.com/subtopics/protocols-for-longevity-and-healthspan",
+    "access": "main",
+    "edition": "Registered work, snapshot 2026-12-22",
+    "scope": "The named protocol page only. Linked episodes are outside this source.",
+    "files": [
+      {
+        "url": "https://www.hubermanlab.com/subtopics/protocols-for-longevity-and-healthspan",
+        "date": "2026-12-22",
+        "sha256": "6a8b54b8ef313b08f39fde122b7454e6fe51525d040a3be23b5e5144125d5bd8",
+        "bytes": 409400,
+        "format": "html",
+        "via": "project download",
+        "chars": 25580,
+        "search_sha256": "4958b6f94a6a72b1ae3fcc91707b98fb59b10c6e041ca897fd68f7e8e658a47c"
+      }
+    ]
+  },
+  {
+    "doc": 76,
+    "area": "Longevity Zeitgeist",
+    "source": "BILM Safety Pathways",
+    "url": "https://bilm.org.uk/governance_safety/safety-pathways/",
+    "access": "main",
+    "edition": "Registered work, snapshot 2026-12-25",
+    "scope": "The twelve named safety pathways, including the protocol files.",
+    "files": [
+      {
+        "url": "https://bilm.org.uk/wp-content/uploads/2026/11/bilm-sp-002-safety-protocol-exercise-prescription-nov-2026.docx",
+        "date": "2026-12-25",
+        "sha256": "16da414077ad72bc14b6c47b55317424d96a62497cd0cc44241b655e8d4ee880",
+        "bytes": 397166,
+        "format": "docx",
+        "via": "direct",
+        "chars": 17335,
+        "search_sha256": "186d1b2b47e3d558b886c6f092cdd77c5f7b56f1935511f78714ab0f659b0bef"
+      },
+      {
+        "url": "https://bilm.org.uk/wp-content/uploads/2026/11/bilm-sp-005-safety-protocol-longevity-blood-testing-nov-2026.pdf",
+        "date": "2026-12-25",
+        "sha256": "18988f0789056e89bcb4b36cf7bc838856a83f20ed9b46af5b6e4296da4de2f2",
+        "bytes": 192256,
+        "format": "pdf",
+        "via": "direct",
+        "chars": 17579,
+        "pages": 5,
+        "search_sha256": "edb249a311a8d85a27c80faf949ce90b5ddb1e8b78fd0b1694d74d552b2f5f3f"
+      },
+      {
+        "url": "https://bilm.org.uk/wp-content/uploads/2026/11/bilm-sp-010-safety-protocol-peptides-and-compounded-products-nov-2026.docx",
+        "date": "2026-12-25",
+        "sha256": "1ad422d2940fd68fdb9f421168779fb2c0c142626a56321bac320eb844379f73",
+        "bytes": 396981,
+        "format": "docx",
+        "via": "direct",
+        "chars": 16967,
+        "search_sha256": "fd985f655e9f1e07a6ce0e2dd51bb21371da44a866760065968c6bccbf0eda57"
+      },
+      {
+        "url": "https://bilm.org.uk/wp-content/uploads/2026/11/bilm-sp-007-safety-protocol-supplements-and-nutraceuticals-nov-2026.docx",
+        "date": "2026-12-25",
+        "sha256": "1cbe3c9ed186ec30bbf722de9ad586f29ac96753b08a0679ea24f445d8af736a",
+        "bytes": 397833,
+        "format": "docx",
+        "via": "direct",
+        "chars": 17240,
+        "search_sha256": "a6459beaad8d5d4a2e360a96c071714c3eb7c176991fa143e0f431fdf451a01b"
+      },
+      {
+        "url": "https://bilm.org.uk/wp-content/uploads/2026/11/bilm-sp-009-safety-protocol-glp-1-based-therapies-nov-2026.docx",
+        "date": "2026-12-25",
+        "sha256": "2aa2e9ca24e2723c9659d0c461fed7adbf5b8d411891da6a78f6c87236738791",
+        "bytes": 397457,
+        "format": "docx",
+        "via": "direct",
+        "chars": 17571,
+        "search_sha256": "28bd0e89cefaeac512be638816f5b59ed572c7ae30d728ea3b5a2f02350cafac"
+      },
+      {
+        "url": "https://bilm.org.uk/wp-content/uploads/2026/11/bilm-sp-009-safety-protocol-glp-1-based-therapies-nov-2026.pdf",
+        "date": "2026-12-25",
+        "sha256": "41475759cc7a266f6a0055105ba2920a9770f3c166205ff3f424c5281929f3b1",
+        "bytes": 189517,
+        "format": "pdf",
+        "via": "direct",
+        "chars": 18341,
+        "pages": 5,
+        "search_sha256": "77d34dcc91abc76709c7e968c9f35c727e73a5aacc2a32149a15bb37e09c2544"
+      },
+      {
+        "url": "https://bilm.org.uk/wp-content/uploads/2026/11/bilm-sp-001-safety-protocol-new-patient-longevity-assessment-nov-2026.pdf",
+        "date": "2026-12-25",
+        "sha256": "47a69280d5261ccbed6a4ad8bb40086ca75b58484167fe724ad68baca6143f88",
+        "bytes": 183929,
+        "format": "pdf",
+        "via": "direct",
+        "chars": 18524,
+        "pages": 5,
+        "search_sha256": "0cb7455b7e2441cf4ee67c1e9934668fad6c58bbfdaefb4cf683e7a6815f173a"
+      },
+      {
+        "url": "https://bilm.org.uk/wp-content/uploads/2026/11/bilm-sp-007-safety-protocol-supplements-and-nutraceuticals-nov-2026.pdf",
+        "date": "2026-12-25",
+        "sha256": "4a9f54aced2de67621740950b4577f45092133e4b24c03a934bb5bc7285d1599",
+        "bytes": 195579,
+        "format": "pdf",
+        "via": "direct",
+        "chars": 18167,
+        "pages": 6,
+        "search_sha256": "903f49e2c7576680ab87d79dafdfb2a913c4173c364d6ddcf849f8b10ffecd61"
+      },
+      {
+        "url": "https://bilm.org.uk/wp-content/uploads/2026/11/bilm-sp-004-safety-protocol-frailty-sarcopenia-and-falls-nov-2026.pdf",
+        "date": "2026-12-25",
+        "sha256": "4ee510fca9a2e047e1a8ee435c1a564aa5c4f42326aafbac30e4b1845760354e",
+        "bytes": 175797,
+        "format": "pdf",
+        "via": "direct",
+        "chars": 18809,
+        "pages": 5,
+        "search_sha256": "74dd4edd3753f9273b1ff41f58647babed961578e622248ec3bb41200aa118e4"
+      },
+      {
+        "url": "https://bilm.org.uk/wp-content/uploads/2026/11/bilm-sp-008-safety-protocol-testosterone-and-hormone-therapy-nov-2026.docx",
+        "date": "2026-12-25",
+        "sha256": "523751bd02054c84f3e4b37293a3f48aeb354749ecfe35fbb31a0c7da5c2f2a4",
+        "bytes": 396833,
+        "format": "docx",
+        "via": "direct",
+        "chars": 16609,
+        "search_sha256": "f8042933d43cb5a9fbe312d54b45d27abee72645b6067452753b37b9bd282a80"
+      },
+      {
+        "url": "https://bilm.org.uk/wp-content/uploads/2026/11/bilm-sp-003-safety-protocol-cardiometabolic-prevention-nov-2026.docx",
+        "date": "2026-12-25",
+        "sha256": "5642a3cd1157cc3eb21f4d03e9c5c5e42233f813103594f6f3e2420adaed38b0",
+        "bytes": 396497,
+        "format": "docx",
+        "via": "direct",
+        "chars": 15262,
+        "search_sha256": "a0be1a21ce7260c82bc583c36a77a9da9283f08b88d83524f0beefc055f7bc52"
+      },
+      {
+        "url": "https://bilm.org.uk/wp-content/uploads/2026/11/bilm-sp-004-safety-protocol-frailty-sarcopenia-and-falls-nov-2026.docx",
+        "date": "2026-12-25",
+        "sha256": "607f7b7302f45a9c9aa2a164cec082dda9bc154139a3c504b54a3a296110566e",
+        "bytes": 397377,
+        "format": "docx",
+        "via": "direct",
+        "chars": 18039,
+        "search_sha256": "700f8f59ab8bc59de7453973477f444ee789a8e3644a0b6a6f684e2b3a8abfcc"
+      },
+      {
+        "url": "https://bilm.org.uk/wp-content/uploads/2026/11/bilm-sp-001-safety-protocol-new-patient-longevity-assessment-nov-2026.docx",
+        "date": "2026-12-25",
+        "sha256": "71c7a8400f289c487c872e00157e27abe1d3213d5e546937544a0cc005b09717",
+        "bytes": 397408,
+        "format": "docx",
+        "via": "direct",
+        "chars": 17751,
+        "search_sha256": "c449433d23450da21e82052c04686cae09338c103f0e8c4be9db9d93df5e9bca"
+      },
+      {
+        "url": "https://bilm.org.uk/wp-content/uploads/2026/11/bilm-sp-006-safety-protocol-biological-age-testing-nov-2026.docx",
+        "date": "2026-12-25",
+        "sha256": "74d1daf6602ae21a43a3c1605896e23978fe56668ede6fb028590c76a2d2fb37",
+        "bytes": 396510,
+        "format": "docx",
+        "via": "direct",
+        "chars": 15826,
+        "search_sha256": "5d90c06432eca0cbd438ed58e2c038262f7cfdb6c593eb29bb039d46ccf969a2"
+      },
+      {
+        "url": "https://bilm.org.uk/wp-content/uploads/2026/11/bilm-sp-005-safety-protocol-longevity-blood-testing-nov-2026.docx",
+        "date": "2026-12-25",
+        "sha256": "890f1b6d137a884c0a339ec321a87245d12bf941311c270bf29fdf54398ad6a3",
+        "bytes": 397303,
+        "format": "docx",
+        "via": "direct",
+        "chars": 16807,
+        "search_sha256": "10228efdc761067be9fe7ab586a5e2b817ff3a3a552aebb19be5173fb289e84a"
+      },
+      {
+        "url": "https://bilm.org.uk/wp-content/uploads/2026/11/bilm-sp-008-safety-protocol-testosterone-and-hormone-therapy-nov-2026.pdf",
+        "date": "2026-12-25",
+        "sha256": "8f4246a4e5ea6754c3aa2f497b806368ca407f36a301ef9d8475b772c39f920a",
+        "bytes": 180153,
+        "format": "pdf",
+        "via": "direct",
+        "chars": 17412,
+        "pages": 5,
+        "search_sha256": "70dbc5f33f9d7919be03193df5f1737a63ced105470d82e0a34710039fca3809"
+      },
+      {
+        "url": "https://bilm.org.uk/wp-content/uploads/2026/11/bilm-sp-002-safety-protocol-exercise-prescription-nov-2026.pdf",
+        "date": "2026-12-25",
+        "sha256": "95c6492df9981db203233cd6335a055de1d01d2b6ef8a9c88a810f0e42df4bbc",
+        "bytes": 189038,
+        "format": "pdf",
+        "via": "direct",
+        "chars": 18261,
+        "pages": 6,
+        "search_sha256": "0e4ba953c910569e377bdfcbf83fdbcd3dbd50f3458e21cd398fe41c67e1411f"
+      },
+      {
+        "url": "https://bilm.org.uk/wp-content/uploads/2026/11/bilm-sp-011-safety-protocol-orthobiologics-and-regenerative-therapies-nov-2026.docx",
+        "date": "2026-12-25",
+        "sha256": "97cfdd0b3a3299c9ae9e1e9bf4ec26c58fb3880dce38a2f19adb15574e861e01",
+        "bytes": 397467,
+        "format": "docx",
+        "via": "direct",
+        "chars": 17497,
+        "search_sha256": "e3f2a1c76a58c36d0607eb17c36e190a21fba81a56d18db9891fbb0c0f1e168a"
+      },
+      {
+        "url": "https://bilm.org.uk/wp-content/uploads/2026/11/bilm-sp-000-core-longevity-safety-pathway-2026-11-25.pdf",
+        "date": "2026-12-25",
+        "sha256": "abdd09dd2b388c4eca200b1e904a5bea2dc522ee9f40715339148fa14a8f7e36",
+        "bytes": 469698,
+        "format": "pdf",
+        "via": "direct",
+        "chars": 25347,
+        "pages": 9,
+        "search_sha256": "4c2af5d3ecf8790edb2657c2780a1e964cecd622df5d68e1fa346b75f93eaf4c"
+      },
+      {
+        "url": "https://bilm.org.uk/wp-content/uploads/2026/11/bilm-sp-000-core-longevity-safety-pathway-2026-11-25.docx",
+        "date": "2026-12-25",
+        "sha256": "ad487cbed7e963c02917b321bc9746bff44a11f9c4dd3103c3346966fca80d69",
+        "bytes": 671452,
+        "format": "docx",
+        "via": "direct",
+        "chars": 24125,
+        "search_sha256": "c543a4ede54470092fe623c09ab4320ec04496be0d2f19102c986f39c3b1e08b"
+      },
+      {
+        "url": "https://bilm.org.uk/wp-content/uploads/2026/11/bilm-sp-010-safety-protocol-peptides-and-compounded-products-nov-2026.pdf",
+        "date": "2026-12-25",
+        "sha256": "b15b5c04cb3b3a824eeaaf42480ba294aa492817c6fd90e056c69d3d0a766c9b",
+        "bytes": 185589,
+        "format": "pdf",
+        "via": "direct",
+        "chars": 17766,
+        "pages": 5,
+        "search_sha256": "93dd24b24f4f4ab60ffe2841b74f16a7620fd96406f7fcc9a9d33a22cb4ea983"
+      },
+      {
+        "url": "https://bilm.org.uk/wp-content/uploads/2026/11/bilm-sp-003-safety-protocol-cardiometabolic-prevention-nov-2026.pdf",
+        "date": "2026-12-25",
+        "sha256": "b16dba4904d733a6e3447034b335e340d194977ec10d47f32ba053e9815661e0",
+        "bytes": 185452,
+        "format": "pdf",
+        "via": "direct",
+        "chars": 16059,
+        "pages": 5,
+        "search_sha256": "edbb0bf05fb050be7deabef43f29f9ee5548011da5a193aeebe0a1512872d1c4"
+      },
+      {
+        "url": "https://bilm.org.uk/governance_safety/safety-pathways/",
+        "date": "2026-12-22",
+        "sha256": "be279540ef3b73f5f5e2d435e54925af9f774996663f31fce337afa23714c814",
+        "bytes": 106526,
+        "format": "html",
+        "via": "project download",
+        "chars": 5998,
+        "search_sha256": "901c285cb3f2929565a5f5993e72bf29130029edb7fd84b2eceeb2b303840a68"
+      },
+      {
+        "url": "https://bilm.org.uk/wp-content/uploads/2026/11/bilm-sp-011-safety-protocol-orthobiologics-and-regenerative-therapies-nov-2026.pdf",
+        "date": "2026-12-25",
+        "sha256": "c04ddfefedc6024b5a3686aa1bd6c3a8a8f01da807e90888ce7f11eb7ff91d22",
+        "bytes": 190861,
+        "format": "pdf",
+        "via": "direct",
+        "chars": 18269,
+        "pages": 5,
+        "search_sha256": "e90a764bf22075fc29bc41829d7d66edac06c3097efe4f827f526cbdc0f54a8b"
+      },
+      {
+        "url": "https://bilm.org.uk/wp-content/uploads/2026/11/bilm-sp-006-safety-protocol-biological-age-testing-nov-2026.pdf",
+        "date": "2026-12-25",
+        "sha256": "f39da682667149adb1557a526479902c36a4237da212c050905d95f952b18c26",
+        "bytes": 169660,
+        "format": "pdf",
+        "via": "direct",
+        "chars": 16599,
+        "pages": 5,
+        "search_sha256": "dbfaebe4c6b44943b99fab1e9056805298082f5da075aca809d79830a530a085"
+      }
+    ]
+  },
+  {
+    "doc": 77,
+    "area": "Longevity Zeitgeist",
+    "source": "Norge’s A Longevity Week for Over-50s",
+    "url": "https://thenorge.com/blogs/the-research/a-longevity-week-for-over-50s",
+    "access": "main",
+    "edition": "Registered work, snapshot 2026-12-23",
+    "scope": "Registered text or recommendations.",
+    "files": [
+      {
+        "url": "https://thenorge.com/blogs/the-research/a-longevity-week-for-over-50s",
+        "date": "2026-12-23",
+        "sha256": "97757ec03877da2673a9dabfd4421dde2d9926c5250dc7b6e2df696cad883732",
+        "bytes": 5452,
+        "format": "txt",
+        "via": "project download",
+        "chars": 5442,
+        "search_sha256": "97757ec03877da2673a9dabfd4421dde2d9926c5250dc7b6e2df696cad883732"
+      },
+      {
+        "url": "https://thenorge.com/blogs/the-research/a-longevity-week-for-over-50s",
+        "date": "2026-12-22",
+        "sha256": "a6d8e5e0c8c774a84aba5ca3c2f328379bacb62567787234ca0e3656a2fb10c2",
+        "bytes": 281646,
+        "format": "html",
+        "via": "project download",
+        "chars": 6961,
+        "search_sha256": "3683e36e75727a42280b23239b5a21c580148b4d626d3c90db87b3c363f2ed4b"
+      }
+    ]
+  },
+  {
+    "doc": 78,
+    "area": "Longevity Zeitgeist",
+    "source": "Longevity Tools’ recommended blood tests",
+    "url": "https://www.longevity-tools.com/recommended-blood-tests-for-longevity",
+    "access": "main",
+    "edition": "Registered work, snapshot 2026-12-25",
+    "scope": "Rendered test lists for men and women.",
+    "files": [
+      {
+        "url": "https://www.longevity-tools.com/recommended-blood-tests-for-longevity",
+        "date": "2026-12-25",
+        "sha256": "b25088b809e660b660e8a104095ce9a25d23498fc0396b940728b40d3afc02f7",
+        "bytes": 4680,
+        "format": "txt",
+        "via": "visible article text, browser",
+        "chars": 4657,
+        "search_sha256": "8d126c92677cb5105589f21b35f37da8f68c58033bd452a96f03340b8af1cfb5"
+      }
+    ]
+  },
+  {
+    "doc": 79,
+    "area": "Healthy aging, muscle, bone, and falls",
+    "source": "European sarcopenia consensus (EWGSOP2)",
+    "url": "https://doi.org/10.1093/ageing/afy169",
+    "access": "main",
+    "edition": "Registered work, snapshot 2026-12-22",
+    "scope": "Registered text or recommendations.",
+    "files": [
+      {
+        "url": "https://helda.helsinki.fi/server/api/core/bitstreams/5e1c21ff-7814-4cae-af92-921a1ff507f5/content",
+        "date": "2026-12-22",
+        "sha256": "99e71e0d2727ba21b8f961efb191f051419ba6de7f2e053133fa943933b17db2",
+        "bytes": 516671,
+        "format": "pdf",
+        "via": "project download",
+        "chars": 88942,
+        "pages": 17,
+        "search_sha256": "7fcacb0e3be8866d57c3255f3bd5ba534ad326606cf80f49dc6ab0bfbae47513"
+      }
+    ]
+  },
+  {
+    "doc": 80,
+    "area": "Healthy aging, muscle, bone, and falls",
+    "source": "WHO ICOPE assessment and care pathways, 2nd ed. (2025)",
+    "url": "https://www.who.int/publications/i/item/9789240103726",
+    "access": "main",
+    "edition": "Registered work, snapshot 2026-12-22",
+    "scope": "Registered text or recommendations.",
+    "files": [
+      {
+        "url": "https://www.who.int/publications/i/item/9789240103726",
+        "date": "2026-12-22",
+        "sha256": "6c6232484619360c4ea3a4700076c9268c134ca99122c730eebdf91e78db65c0",
+        "bytes": 202413,
+        "format": "html",
+        "via": "project download",
+        "chars": 6617,
+        "search_sha256": "8e23adaba72bb98960999dd5e7539c5f51b05de1701abde94d985fa2cf4c95d0"
+      },
+      {
+        "url": "https://iris.who.int/server/api/core/bitstreams/7516b015-e205-43d1-883f-01f2c31af261/content",
+        "date": "2026-12-22",
+        "sha256": "7addb319b953fe56306e093148431f606bb58feaed3b6557293f93cfa108f5eb",
+        "bytes": 2925159,
+        "format": "pdf",
+        "via": "project download",
+        "chars": 444894,
+        "pages": 168,
+        "search_sha256": "64498b94cf4ebe847d959ad08ec09fd3c569744a481d487135486d4f9e3c83bd"
+      }
+    ]
+  },
+  {
+    "doc": 81,
+    "area": "Healthy aging, muscle, bone, and falls",
+    "source": "CDC STEADI fall-prevention pathway and assessments",
+    "url": "https://www.cdc.gov/steadi/hcp/clinical-resources/",
+    "access": "main",
+    "edition": "Registered work, snapshot 2026-12-25",
+    "scope": "STEADI clinical assessments and their instructions.",
+    "files": [
+      {
+        "url": "https://www.cdc.gov/steadi/hcp/clinical-resources/",
+        "date": "2026-12-23",
+        "sha256": "1780203ab2b7ba6857b69db991a6269890a7628da6d51508dd70cb135e484bf0",
+        "bytes": 5829,
+        "format": "txt",
+        "via": "project download",
+        "chars": 5821,
+        "search_sha256": "1780203ab2b7ba6857b69db991a6269890a7628da6d51508dd70cb135e484bf0"
+      },
+      {
+        "url": "https://www.cdc.gov/steadi/media/pdfs/STEADI-Algorithm-508.pdf",
+        "date": "2026-12-25",
+        "sha256": "5e89b5396e488504b927b4b972e82d277f705ba50d0c41a081ec7e40b6e3bdc0",
+        "bytes": 386620,
+        "format": "pdf",
+        "via": "direct",
+        "chars": 4851,
+        "pages": 2,
+        "search_sha256": "12a175d47bf4c581d290dbd75450af2b211ee72b01c50ca05bb780fdcdb5438d"
+      },
+      {
+        "url": "https://www.cdc.gov/steadi/media/pdfs/STEADI-Assessment-TUG-508.pdf",
+        "date": "2026-12-25",
+        "sha256": "61de31ded81167056b6e7da339076cd234429febe792e889997fcd2960fe7a73",
+        "bytes": 221002,
+        "format": "pdf",
+        "via": "direct",
+        "chars": 1398,
+        "pages": 1,
+        "search_sha256": "e909fdd22a24a4cbc3015f5e9f5d44b582abc08b0fa356aad02489ca296ad34b"
+      },
+      {
+        "url": "https://www.cdc.gov/steadi/media/pdfs/STEADI-Assessment-4Stage-508.pdf",
+        "date": "2026-12-25",
+        "sha256": "667a80f583b8924c2c20c05b007e6561102dc4abe75655948d2f178c188cd7f1",
+        "bytes": 946340,
+        "format": "pdf",
+        "via": "direct",
+        "chars": 2158,
+        "pages": 2,
+        "search_sha256": "b5b3033deb9b555466ec6abfacb17a26353fdcfb3d384800a8535ce24280fc1e"
+      },
+      {
+        "url": "https://www.cdc.gov/steadi/media/pdfs/STEADI-Assessment-MeasuringBP-508.pdf",
+        "date": "2026-12-25",
+        "sha256": "9d356790bd19a4d801bccc5ae03f8a449167a34c7c655bc68faa005652d1cfdc",
+        "bytes": 611177,
+        "format": "pdf",
+        "via": "direct",
+        "chars": 886,
+        "pages": 1,
+        "search_sha256": "7c0f5f770c7fca40dcaf63730609671001e1aaea4542c6182ec92c876bf10777"
+      },
+      {
+        "url": "https://www.cdc.gov/steadi/media/pdfs/STEADI-Assessment-30Sec-508.pdf",
+        "date": "2026-12-25",
+        "sha256": "eae546f67cb49ccced9cd605272ce591ecd62237798b450d32a05099cc6abd74",
+        "bytes": 256775,
+        "format": "pdf",
+        "via": "direct",
+        "chars": 1510,
+        "pages": 1,
+        "search_sha256": "1fe7314676821d9f19c666c31d37b8b0055838682276ddc029f52c6a71043ad4"
+      }
+    ]
+  },
+  {
+    "doc": 82,
+    "area": "Exercise and fitness",
+    "source": "ACSM resistance training recommendations for healthy adults (2026)",
+    "url": "https://doi.org/10.1249/MSS.0000000000003897",
+    "access": "main",
+    "edition": "Registered work, snapshot 2026-12-23",
+    "scope": "Registered text or recommendations.",
+    "files": [
+      {
+        "url": "https://doi.org/10.1249/MSS.0000000000003897",
+        "date": "2026-12-23",
+        "sha256": "08a377b211543b9de33d7120b28620ed672a4e350b73a1c13c67d6846155ff47",
+        "bytes": 121441,
+        "format": "txt",
+        "via": "project download",
+        "chars": 120575,
+        "search_sha256": "08a377b211543b9de33d7120b28620ed672a4e350b73a1c13c67d6846155ff47"
+      },
+      {
+        "url": "https://doi.org/10.1249/MSS.0000000000003897",
+        "date": "2026-12-22",
+        "sha256": "16a1de07657aea80bccde3c8939a9bb93af5714d66a9b1f0fca99f7587d026c1",
+        "bytes": 625342,
+        "format": "html",
+        "via": "project download",
+        "chars": 123307,
+        "search_sha256": "1b7c0576c7fa259f37c1e7fa5ddddafac7172e958d90f6508003256d8e6c895c"
+      }
+    ]
+  },
+  {
+    "doc": 83,
+    "area": "Cognition, mental health, and substance use",
+    "source": "Consensus-harmonized cognitive assessment in vascular cognitive impairment",
+    "url": "https://jamanetwork.com/journals/jamanetworkopen/fullarticle/2842572",
+    "access": "partial",
+    "edition": "Registered work, snapshot 2026-12-25",
+    "scope": "Consensus article and tables. Online supplement unavailable.",
+    "files": [
+      {
+        "url": "https://helda.helsinki.fi/server/api/core/bitstreams/9b7111ba-1c4f-45bd-9b8f-c11b5b0cd71b/content",
+        "date": "2026-12-25",
+        "sha256": "6d164f09c896ca51313752bbd28774a1c61378bca85de5fc4a334a3aa4ea8dde",
+        "bytes": 1104758,
+        "format": "pdf",
+        "via": "direct",
+        "chars": 72353,
+        "pages": 16,
+        "search_sha256": "e31d56c8b57253737619e80a31b7b23299fc3e82c15391615616f23954a1566b",
+        "copy": "open/083.pdf"
+      }
+    ]
+  },
+  {
+    "doc": 84,
+    "area": "Cancer prevention",
+    "source": "USPSTF colorectal cancer screening",
+    "url": "https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/colorectal-cancer-screening",
+    "access": "main",
+    "edition": "Registered work, snapshot 2026-12-22",
+    "scope": "Registered text or recommendations.",
+    "files": [
+      {
+        "url": "https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/colorectal-cancer-screening",
+        "date": "2026-12-22",
+        "sha256": "3b27e19dae8e244eb1b2147e186b6b541cabbca90da03abaf11a2c8fb7a0dd7c",
+        "bytes": 166017,
+        "format": "html",
+        "via": "project download",
+        "chars": 77527,
+        "search_sha256": "4be133a80515df421b55135d65a6dd4b225d05f213851c3c86bf616bb76aea6c"
+      }
+    ]
+  },
+  {
+    "doc": 85,
+    "area": "Lung function and sleep",
+    "source": "GOLD global strategy for COPD (2027)",
+    "url": "https://goldcopd.org/2027-gold-report-and-pocket-guide/",
+    "access": "main",
+    "edition": "Registered work, snapshot 2026-12-23",
+    "scope": "Registered text or recommendations.",
+    "files": [
+      {
+        "url": "https://goldcopd.org/2027-gold-report-and-pocket-guide/",
+        "date": "2026-12-22",
+        "sha256": "165322065df872c5e34767e484f64619a78dbb2f7908bcca47f8655277777ad4",
+        "bytes": 61622,
+        "format": "html",
+        "via": "project download",
+        "chars": 3445,
+        "search_sha256": "53fc401968c116a7c96b499d2e2e0a2df2ed2da5f02901f27e0b32cf726a4b37"
+      },
+      {
+        "url": "https://goldcopd.org/wp-content/uploads/2026/11/GOLD-Report-2027-FINAL-v1.1-20Nov2026_WMV.pdf",
+        "date": "2026-12-22",
+        "sha256": "3686f8d26c4b92b30080c4efec4d84a03443a526fc529b3b66d90b3345112106",
+        "bytes": 23639098,
+        "format": "pdf",
+        "via": "project download",
+        "chars": 1009331,
+        "pages": 275,
+        "search_sha256": "4649713affbe73662d191dfa07416f16afc66f739099a7b4e293109dd461205d"
+      },
+      {
+        "url": "https://goldcopd.org/2027-gold-report-and-pocket-guide/",
+        "date": "2026-12-23",
+        "sha256": "8f4386bda7475a3465668e5169e1e7f5429a349f908bcc2e2a3651037603d6f7",
+        "bytes": 2291,
+        "format": "txt",
+        "via": "project download",
+        "chars": 2288,
+        "search_sha256": "8f4386bda7475a3465668e5169e1e7f5429a349f908bcc2e2a3651037603d6f7"
+      }
+    ]
+  },
+  {
+    "doc": 86,
+    "area": "Prevention",
+    "source": "RACGP — Guidelines for preventive activities in general practice (Red Book) (10th edition, August 2025)",
+    "url": "https://www.racgp.org.au/getattachment/9755764e-25f8-4799-bbca-29ddaf8c6d65/Guidelines-for-preventive-activities-in-general-practice.aspx",
+    "access": "main",
+    "edition": "Registered work, snapshot 2026-12-23",
+    "scope": "Registered text or recommendations.",
+    "files": [
+      {
+        "url": "https://www.racgp.org.au/getattachment/9755764e-25f8-4799-bbca-29ddaf8c6d65/Guidelines-for-preventive-activities-in-general-practice.aspx",
+        "date": "2026-12-23",
+        "sha256": "e34b317b3a259ad987a7aabf06c8f670bc96a546e520cbf52d8c2eecbc5e4840",
+        "bytes": 2039104,
+        "format": "pdf",
+        "via": "project download",
+        "chars": 634261,
+        "pages": 377,
+        "search_sha256": "df39cd60971958f51f915a90daad98944d6063fef3f77e390ac62e05b58fb410"
+      }
+    ]
+  },
+  {
+    "doc": 87,
+    "area": "Prevention",
+    "source": "England — NHS Health Check best practice guidance (October 2019)",
+    "url": "https://www.healthcheck.nhs.uk/seecmsfile/?id=2515",
+    "access": "main",
+    "edition": "Registered work, snapshot 2026-12-23",
+    "scope": "Registered text or recommendations.",
+    "files": [
+      {
+        "url": "https://www.healthcheck.nhs.uk/seecmsfile/?id=2515",
+        "date": "2026-12-23",
+        "sha256": "cce419e088c1ed301d1ec38624180e1437ad137b221d0b2a4693caae9afa600f",
+        "bytes": 2065757,
+        "format": "pdf",
+        "via": "project download",
+        "chars": 120272,
+        "pages": 72,
+        "search_sha256": "2bf1d155ef849e2a371127e824240e5a2f19fdcd9bb012b3d09ddf272a098d2f",
+        "text_copy": "open/087.txt",
+        "text_sha256": "a942c7de83daec19153e2eaa1454dfaa020a431d5752a2d5b2a2697c23b81fda"
+      }
+    ]
+  },
+  {
+    "doc": 88,
+    "area": "Prevention",
+    "source": "Japan — MHLW, 標準的な健診・保健指導プログラム (令和６年度版) · 2024",
+    "url": "https://kennet.mhlw.go.jp/information/information/policy/metabolic.html",
+    "access": "main",
+    "edition": "Registered work, snapshot 2026-12-25",
+    "scope": "2024 programme, manual and associated files.",
+    "files": [
+      {
+        "url": "https://www.mhlw.go.jp/content/10900000/001081574.pdf",
+        "date": "2026-12-25",
+        "sha256": "06613897663f03d11fce826d38eae165e7549b0a16a3b1f353ba76e2810682cc",
+        "bytes": 795586,
+        "format": "pdf",
+        "via": "direct",
+        "chars": 4905,
+        "pages": 6,
+        "search_sha256": "d7174eb14c297634518199074d0abeaba5c4301fa9795895e82ec1e33c4956ba"
+      },
+      {
+        "url": "https://www.mhlw.go.jp/content/10900000/001231390.pdf",
+        "date": "2026-12-25",
+        "sha256": "086fec186822347fbd7334897cccf8c1935c9c8f7f1997a071f847f1d4faee31",
+        "bytes": 15348821,
+        "format": "pdf",
+        "via": "direct",
+        "chars": 354695,
+        "pages": 392,
+        "search_sha256": "d19db3af55cf7f1e4b3145971340fe4b5d2939c2f0980b0a38914881b40718d1"
+      },
+      {
+        "url": "https://www.mhlw.go.jp/content/10900000/001081561.pdf",
+        "date": "2026-12-25",
+        "sha256": "1eba9c1cf312e5c05f3696f62afb5733ee7128f8018e80bb88bc02dbf947f519",
+        "bytes": 1558844,
+        "format": "pdf",
+        "via": "direct",
+        "chars": 2188,
+        "pages": 4,
+        "search_sha256": "dfb1cbd71d5be02165a3de0e3b73776d19ed800861c553c27a14085126302d9d"
+      },
+      {
+        "url": "https://www.mhlw.go.jp/content/10900000/001206391.pdf",
+        "date": "2026-12-25",
+        "sha256": "1f453783c240dd79b5d412225797b62b6a7ef311ba9cfcd25d9ac94fe433513b",
+        "bytes": 4008064,
+        "format": "pdf",
+        "via": "direct",
+        "chars": 59801,
+        "pages": 72,
+        "search_sha256": "856b6d6953432824a30a4bf795dfb22b9e6408aab5ea346a5f5934ed12cfa9f2"
+      },
+      {
+        "url": "https://www.mhlw.go.jp/content/10900000/001231392.pdf",
+        "date": "2026-12-25",
+        "sha256": "209a53ed53e1eddf60df6c041a2a5992e5ad0000ca1df2dabbeb77b078064afb",
+        "bytes": 2310227,
+        "format": "pdf",
+        "via": "direct",
+        "chars": 47344,
+        "pages": 45,
+        "search_sha256": "8d46c299fb36b05ccda779901a60f27d7ef8548445c234eb36228ac410624cf1"
+      },
+      {
+        "url": "https://www.mhlw.go.jp/content/10900000/001081591.pdf",
+        "date": "2026-12-25",
+        "sha256": "2534fc933a58a542187f7b742d45cf6624bd573fc04d5fb70fc37733c7aea399",
+        "bytes": 1341455,
+        "format": "pdf",
+        "via": "direct",
+        "chars": 8895,
+        "pages": 14,
+        "search_sha256": "25bf713d3b3d090c1a9b36b17c12e91b1eeef1808993c6234f702c2a82e1b956"
+      },
+      {
+        "url": "https://www.mhlw.go.jp/content/10900000/001081598.pdf",
+        "date": "2026-12-25",
+        "sha256": "25b8711779d087083e7a742209cad8ecb435fc63bcc843cb627840e754979ff7",
+        "bytes": 985299,
+        "format": "pdf",
+        "via": "direct",
+        "chars": 5176,
+        "pages": 6,
+        "search_sha256": "6c4763b0584c8187757ea79ce330b4636204e06c22184c13ae31044b9d7e3493"
+      },
+      {
+        "url": "https://www.mhlw.go.jp/content/10900000/001081608.pdf",
+        "date": "2026-12-25",
+        "sha256": "25ca236df20c7bb3d72c7dd3d6193316110cf5e4832b512ee72086ced24d3522",
+        "bytes": 799589,
+        "format": "pdf",
+        "via": "direct",
+        "chars": 5442,
+        "pages": 10,
+        "search_sha256": "65027c60d59580e5dff754367ac8cedefc5b764d14029421b3b60be64e220b7e"
+      },
+      {
+        "url": "https://www.mhlw.go.jp/content/10900000/001081605.pdf",
+        "date": "2026-12-25",
+        "sha256": "33800b4e011a42c7cb5af9867e056ec410395ad061d37c7e7002273aff2705d3",
+        "bytes": 783982,
+        "format": "pdf",
+        "via": "direct",
+        "chars": 1783,
+        "pages": 2,
+        "search_sha256": "78cfe4a8697b8063fa1f54e8a2868ba48ec41212307d1f3ef191688cc6167fe1"
+      },
+      {
+        "url": "https://www.mhlw.go.jp/content/10900000/001081635.pdf",
+        "date": "2026-12-25",
+        "sha256": "399962d46b3ed7e1a9177ef4b9dd4d6eb4504605dc298cc633723a5b90d7415d",
+        "bytes": 919821,
+        "format": "pdf",
+        "via": "direct",
+        "chars": 9944,
+        "pages": 11,
+        "search_sha256": "476ba50b97f87556834e054be93a4370f71fa132e4e3572eceb0ac4828102ae3"
+      },
+      {
+        "url": "https://www.mhlw.go.jp/content/10900000/001153023.pdf",
+        "date": "2026-12-25",
+        "sha256": "3aab7d6f94d245a6bd8c856d643baf43ee260d5368a55ce094de58dbe2eb18f7",
+        "bytes": 1117004,
+        "format": "pdf",
+        "via": "direct",
+        "chars": 7029,
+        "pages": 8,
+        "search_sha256": "6f64a7747e7c2f567a54f796b140d0e52d52a48de63ebd235d71438f32a1b9ef"
+      },
+      {
+        "url": "https://www.mhlw.go.jp/content/10900000/001081627.pdf",
+        "date": "2026-12-25",
+        "sha256": "41a6eb08c94325576dd7204e9f84f8a7c40867c063a3129bc6e08ad93033e9ab",
+        "bytes": 3191941,
+        "format": "pdf",
+        "via": "direct",
+        "chars": 19562,
+        "pages": 28,
+        "search_sha256": "a6e51d2229cc2c5ea00ab65b610b751c365e2880e68cb0215419c98587369265"
+      },
+      {
+        "url": "https://www.mhlw.go.jp/content/10900000/001153030.pdf",
+        "date": "2026-12-25",
+        "sha256": "490636e6962f1dcd8eaeea0a3e6c0c5fb1002123014f517a7beac0a791399fa6",
+        "bytes": 2136376,
+        "format": "pdf",
+        "via": "direct",
+        "chars": 49853,
+        "pages": 48,
+        "search_sha256": "cccc35db9704554660d1fab3b0ef645f8c16aa3e8ba6037215c4c711faa94181"
+      },
+      {
+        "url": "https://www.mhlw.go.jp/content/10900000/001081562.pdf",
+        "date": "2026-12-25",
+        "sha256": "5549704b4469d072ad2687635aca309a17ed7465b88b91f84d4b402e9b98ff9e",
+        "bytes": 866945,
+        "format": "pdf",
+        "via": "direct",
+        "chars": 7345,
+        "pages": 7,
+        "search_sha256": "a0d730198b9a0c222010df0e38ed4ffae586932804aab5b422b69dfb79e0016f"
+      },
+      {
+        "url": "https://www.mhlw.go.jp/content/10900000/001153034.pdf",
+        "date": "2026-12-25",
+        "sha256": "5b3219e8ca46d7ecf97942cf0144e8b9125eb625b23693aa5c9a54fa650cf6d7",
+        "bytes": 1640831,
+        "format": "pdf",
+        "via": "direct",
+        "chars": 38806,
+        "pages": 50,
+        "search_sha256": "a770536ef847dc191227af16366b39dfeecf8d1b757ae85431a265e69492d300"
+      },
+      {
+        "url": "https://www.mhlw.go.jp/content/10900000/001081632.pdf",
+        "date": "2026-12-25",
+        "sha256": "5d50215cff8e6714889c2e606c518679b1dd68ef6e40611cff4e51c82393ff62",
+        "bytes": 1355073,
+        "format": "pdf",
+        "via": "direct",
+        "chars": 15919,
+        "pages": 17,
+        "search_sha256": "90b779bd388100b30f1392813ca55d47b8d2fb392cef71a9db4eb943ca496dcc"
+      },
+      {
+        "url": "https://www.mhlw.go.jp/content/10900000/001081577.pdf",
+        "date": "2026-12-25",
+        "sha256": "624ae2b52eb08535876ae3ddf512d390021ad58ad26c2b832de8f7c78503115b",
+        "bytes": 790308,
+        "format": "pdf",
+        "via": "direct",
+        "chars": 3332,
+        "pages": 4,
+        "search_sha256": "d5c4a50aeb84c016d47443d0ae371cb7d618f37ecb6cbf928a083b9c62c1eacf"
+      },
+      {
+        "url": "https://www.mhlw.go.jp/content/10900000/001081601.pdf",
+        "date": "2026-12-25",
+        "sha256": "82d863fae10c304754517138f99d68d37e3dfe733fbaa5723b7868e02f80e91c",
+        "bytes": 803222,
+        "format": "pdf",
+        "via": "direct",
+        "chars": 2976,
+        "pages": 4,
+        "search_sha256": "231a5cfbfcf6c9cb50df273a6855a859da9d1cd3bb2f91eb8cc1baa44eb2fffa"
+      },
+      {
+        "url": "https://www.mhlw.go.jp/content/10900000/001172505.pdf",
+        "date": "2026-12-25",
+        "sha256": "8425c10064bc130b7448aa5a17d7de9638b6a96d27ea92c3fdfa0f8219793623",
+        "bytes": 2937837,
+        "format": "pdf",
+        "via": "direct",
+        "chars": 38923,
+        "pages": 20,
+        "search_sha256": "34d5a7f9dc79249394af5140d773d070b0cb1f2b602147bb384137cde949c5e6"
+      },
+      {
+        "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000194155_00004.html",
+        "date": "2026-12-25",
+        "sha256": "84d9e180624d87a33d246693a57729627900bd80390d0ea09ff2fa3bf76e7742",
+        "bytes": 21061,
+        "format": "html",
+        "via": "direct",
+        "chars": 2520,
+        "search_sha256": "3b50acaa2caa18bbafc2e7ad718e52c87a3949be196a82f8398189f1bcb4f10e"
+      },
+      {
+        "url": "https://www.mhlw.go.jp/content/10900000/001215491.pdf",
+        "date": "2026-12-25",
+        "sha256": "88117571af76be13f39df50d3916ed4887c1952b77e04a1f60d45042fbe6230b",
+        "bytes": 5608486,
+        "format": "pdf",
+        "via": "direct",
+        "chars": 406,
+        "pages": 9,
+        "search_sha256": "c299946681282f5abed9691ee74d0f50d45bfcce0db3dfb9807a47b9575ffd8b"
+      },
+      {
+        "url": "https://www.mhlw.go.jp/content/10900000/001081570.pdf",
+        "date": "2026-12-25",
+        "sha256": "8877b7a1dc112f51a8e72412107bbc0858f2ff491219bc31f03d008676ed5070",
+        "bytes": 1467644,
+        "format": "pdf",
+        "via": "direct",
+        "chars": 3374,
+        "pages": 4,
+        "search_sha256": "111c8977f07e97f5d8b9279facd2b1abeb955af1ca2411c1591251d6b990e65d"
+      },
+      {
+        "url": "https://www.mhlw.go.jp/content/10900000/001081596.pdf",
+        "date": "2026-12-25",
+        "sha256": "8b86e2e1e501c41dc04835c75ab1085e8e913d92f5dba2490aa2618cefd30b68",
+        "bytes": 801571,
+        "format": "pdf",
+        "via": "direct",
+        "chars": 6584,
+        "pages": 7,
+        "search_sha256": "0e7a6c38b4d23d9cb43713a051490b32eb7a45d381e58cd7ab9334ccf39c8dfd"
+      },
+      {
+        "url": "https://www.mhlw.go.jp/content/10900000/001172507.pdf",
+        "date": "2026-12-25",
+        "sha256": "9723dd9c5197d1ba3739bf94c9ba51a0abd0d158a21da8d4d66fdb3c2980eab4",
+        "bytes": 1812329,
+        "format": "pdf",
+        "via": "direct",
+        "chars": 3457,
+        "pages": 21,
+        "search_sha256": "db1108150a9360baf7d5ba2210dc9cd94b4cd4b72b37a2d42b0c04f3c7bc4214"
+      },
+      {
+        "url": "https://www.mhlw.go.jp/content/10900000/001081564.pdf",
+        "date": "2026-12-25",
+        "sha256": "9ada36b239711f030307816d5902e35fb6f7eea698304b0ecef75ea585191d08",
+        "bytes": 828029,
+        "format": "pdf",
+        "via": "direct",
+        "chars": 16186,
+        "pages": 16,
+        "search_sha256": "ba20d18ed8677db6a22b0f509f618904dbf60b6f799a4f920bfd17e85da616a6"
+      },
+      {
+        "url": "https://www.mhlw.go.jp/content/10900000/001081566.pdf",
+        "date": "2026-12-25",
+        "sha256": "9e3033185d1b9aef09247be43640eb989439ac161d0b7c0708b26899daf1f669",
+        "bytes": 784795,
+        "format": "pdf",
+        "via": "direct",
+        "chars": 742,
+        "pages": 2,
+        "search_sha256": "928ab8bd1575246c68e76520c3f02d6700d2ad15bbe766ccb7b65b908221f604"
+      },
+      {
+        "url": "https://www.mhlw.go.jp/content/10900000/001081636.pdf",
+        "date": "2026-12-25",
+        "sha256": "ae0dcc8b26c29411b1abffade5be9c28585ed2f2e63cf864585815d18d3ef4d4",
+        "bytes": 1434649,
+        "format": "pdf",
+        "via": "direct",
+        "chars": 10938,
+        "pages": 12,
+        "search_sha256": "946dd7af74aa64342a3951fd976bfa0b7ec445df6bc59a5f072bf6395946af54"
+      },
+      {
+        "url": "https://www.mhlw.go.jp/content/10900000/001172490.pdf",
+        "date": "2026-12-25",
+        "sha256": "bedb0d1409e2b744f09322ed29fb1a31cdf6bb1213369a48bb7e490ce83aa1c3",
+        "bytes": 1133188,
+        "format": "pdf",
+        "via": "direct",
+        "chars": 7203,
+        "pages": 3,
+        "search_sha256": "b49fb1bc26f2bdffba95ae9c2e9d1938090ecb263c3986f9ea4b032ed010398d"
+      },
+      {
+        "url": "https://kennet.mhlw.go.jp/information/information/policy/metabolic.html",
+        "date": "2026-12-23",
+        "sha256": "c49b20d536ed1d7bf79e563458bd0bcf18da03356eb66a9296c633ec3d19d12e",
+        "bytes": 8931,
+        "format": "txt",
+        "via": "project download",
+        "chars": 3453,
+        "search_sha256": "c49b20d536ed1d7bf79e563458bd0bcf18da03356eb66a9296c633ec3d19d12e"
+      },
+      {
+        "url": "https://www.mhlw.go.jp/content/10900000/001172491.pdf",
+        "date": "2026-12-23",
+        "sha256": "c79fe221fa0f9da8a33ea244896d7f0f6e15eb08242aae9d35c7f1e880bea482",
+        "bytes": 2114577,
+        "format": "pdf",
+        "via": "project download",
+        "chars": 13048,
+        "pages": 18,
+        "search_sha256": "fbc804a394747b506e9e636ec31acc7daf611aea64fcb9938e2fbd7ddfb8533b"
+      },
+      {
+        "url": "https://www.mhlw.go.jp/content/10900000/001081575.pdf",
+        "date": "2026-12-25",
+        "sha256": "caa2d2956a8666f5133f36bb5be7b3e2b5c9b8914e91e3a18a2e9499a0c60413",
+        "bytes": 791959,
+        "format": "pdf",
+        "via": "direct",
+        "chars": 3705,
+        "pages": 5,
+        "search_sha256": "c674a795c3ddcbc6627f1484258219105d5dda7b3446005e19696d291dae8fe5"
+      },
+      {
+        "url": "https://www.mhlw.go.jp/content/10900000/001153033.pdf",
+        "date": "2026-12-25",
+        "sha256": "cd876f79110e6936bacf2575008724712b0e22c9ad14bf3412b6af6877c09517",
+        "bytes": 1306334,
+        "format": "pdf",
+        "via": "direct",
+        "chars": 2684,
+        "pages": 4,
+        "search_sha256": "fc8626d09025d196e2c86ce9c1e4832dbd07b642ad5df084bcb6800994bb7ee3"
+      },
+      {
+        "url": "https://www.mhlw.go.jp/content/10900000/001081579.pdf",
+        "date": "2026-12-25",
+        "sha256": "f227bc234ca336e16d0ecdcbe56fa396b2010dc2dd7ae77b64e1313ab28c5ad2",
+        "bytes": 1142473,
+        "format": "pdf",
+        "via": "direct",
+        "chars": 2929,
+        "pages": 2,
+        "search_sha256": "f4dc500ca5e68d471372d526e7c10877457d7a458e3abf6aba7ba041745e9e97"
+      },
+      {
+        "url": "https://www.mhlw.go.jp/content/10900000/001081589.pdf",
+        "date": "2026-12-25",
+        "sha256": "f4cc045f9b6e3f585e97c5e82dc2de83cd86e9887cbb32d66b2dc3fa5b9f842f",
+        "bytes": 813852,
+        "format": "pdf",
+        "via": "direct",
+        "chars": 6528,
+        "pages": 7,
+        "search_sha256": "2fdee77178146820cc65713e66a01e90f1ea54e1b2ef16b808298babc3a19818"
+      }
+    ]
+  },
+  {
+    "doc": 89,
+    "area": "Prevention",
+    "source": "France — Mon bilan prévention, livret pour les professionnels de santé (2026 update)",
+    "url": "https://sante.gouv.fr/prevention-en-sante/preserver-sa-sante/mon-bilan-prevention-les-rendez-vous-sante-aux-ages-cles-de-la-vie/espace-professionnels/article/mon-bilan-prevention-pour-les-professionnels-de-sante",
+    "access": "main",
+    "edition": "Registered work, snapshot 2026-12-25",
+    "scope": "Registered text or recommendations.",
+    "files": [
+      {
+        "url": "https://sante.gouv.fr/prevention-en-sante/preserver-sa-sante/mon-bilan-prevention-les-rendez-vous-sante-aux-ages-cles-de-la-vie/espace-professionnels/article/mon-bilan-prevention-pour-les-professionnels-de-sante",
+        "date": "2026-12-23",
+        "sha256": "23f0c4efac3d20b5ef9e3df83ee30b6b45d3bf9f7c2a0c6bafeb9125f642bb02",
+        "bytes": 10240,
+        "format": "txt",
+        "via": "project download",
+        "chars": 9865,
+        "search_sha256": "23f0c4efac3d20b5ef9e3df83ee30b6b45d3bf9f7c2a0c6bafeb9125f642bb02"
+      },
+      {
+        "url": "https://sante.gouv.fr/sites/sante-gouv/files/files-spip/pdf/mon_bilan_prevention_livret.pdf",
+        "date": "2026-12-25",
+        "sha256": "7d91669fdc7a0c82cdf8478139c7727ed6c8e15db9b883ac0f5127be6f93a05d",
+        "bytes": 2037105,
+        "format": "pdf",
+        "via": "direct",
+        "chars": 81369,
+        "pages": 49,
+        "search_sha256": "1cf6a20e0253dec65305e4903b05e1b2b69f0aeae07722bac576a6cd1a14d89a"
+      }
+    ]
+  },
+  {
+    "doc": 90,
+    "area": "Prevention",
+    "source": "WHO — Package of essential noncommunicable disease interventions for primary health care (PEN), 2020",
+    "url": "https://www.who.int/publications/i/item/9789240009226",
+    "access": "main",
+    "edition": "Registered work, snapshot 2026-12-25",
+    "scope": "Registered text or recommendations.",
+    "files": [
+      {
+        "url": "https://www.who.int/publications/i/item/9789240009226",
+        "date": "2026-12-23",
+        "sha256": "6684585a790629b4f96a565f63c1a60a76d9ea6b8dfedcc45ca86338dc449817",
+        "bytes": 1902,
+        "format": "txt",
+        "via": "project download",
+        "chars": 1837,
+        "search_sha256": "6684585a790629b4f96a565f63c1a60a76d9ea6b8dfedcc45ca86338dc449817"
+      },
+      {
+        "url": "https://www.knowledge-action-portal.com/sites/default/files/2025-03/WHO%20PEN%20package%20of%20essential%20NCD%20interventions%202021.pdf",
+        "date": "2026-12-25",
+        "sha256": "8bd38e5601e5a3d2b02d661a10b4397cb9c758ee71131156d76240338628e1d2",
+        "bytes": 2603877,
+        "format": "pdf",
+        "via": "direct",
+        "chars": 85504,
+        "pages": 85,
+        "search_sha256": "c76fd117cb97c5b00c7a44c8e8c8579f8e54ef14d51e49b5d1ff890cbba385d7"
+      }
+    ]
+  },
+  {
+    "doc": 91,
+    "area": "Exercise and fitness",
+    "source": "China — General Administration of Sport, 全民健身指南 (2017)",
+    "url": "https://www.sport.gov.cn/n315/n20067006/c20324479/content.html",
+    "access": "main",
+    "edition": "Registered work, snapshot 2026-12-25",
+    "scope": "Registered text or recommendations.",
+    "files": [
+      {
+        "url": "https://www.sport.gov.cn/n315/n20067006/c20324479/content.html",
+        "date": "2026-12-23",
+        "sha256": "8d58528b8fc7db3411760b9a2e78035846973a92ed268d1cffbaf25fe8a777d0",
+        "bytes": 31115,
+        "format": "txt",
+        "via": "project download",
+        "chars": 11411,
+        "search_sha256": "8d58528b8fc7db3411760b9a2e78035846973a92ed268d1cffbaf25fe8a777d0"
+      },
+      {
+        "url": "https://www.sport.gov.cn/n315/n20067006/c20324479/content.html",
+        "date": "2026-12-25",
+        "sha256": "e3e2d87b6e4e97548026de43e8c3bfa1df91a5ccb11e2202428d5716fc9cffac",
+        "bytes": 47598,
+        "format": "html",
+        "via": "direct",
+        "chars": 11391,
+        "search_sha256": "2f38e294f0be2a68b18dcf34ba3ef6075cf40a8672993a9d9555b8e149e07b3f"
+      },
+      {
+        "url": "https://www.sport.gov.cn/n315/n20067006/c20324479/part/20324776.docx",
+        "date": "2026-12-25",
+        "sha256": "e5038f0b1791131bf793c035a6497085d9a7e08748da2422b14b38f627421aab",
+        "bytes": 58614,
+        "format": "docx",
+        "via": "direct",
+        "chars": 9668,
+        "search_sha256": "3861cb0cfa90658687c99288f725a5aa1d06714b181a7e2c7c402989b9411ee1"
+      }
+    ]
+  },
+  {
+    "doc": 92,
+    "area": "Exercise and fitness",
+    "source": "IOC — Consensus statement on periodic health evaluation of elite athletes (2009)",
+    "url": "https://www.olympics.com/ioc/news/the-ioc-consensus-statement-on-periodic-health-evaluation-of-elite-athletes",
+    "access": "main",
+    "edition": "Registered work, snapshot 2026-12-25",
+    "scope": "Registered text or recommendations.",
+    "files": [
+      {
+        "url": "https://stillmed.olympics.com/media/Document%20Library/OlympicOrg/IOC/Who-We-Are/Commissions/Medical-and-Scientific-Commission/EN-IOC-Consensus-Statement-on-Periodic-Health-Evaluation-of-Elite-Athletes.pdf",
+        "date": "2026-12-25",
+        "sha256": "3e002f5c37df8e29ea7da6fd8db19fb0e720e07d1c6538390f159d31a8ab6274",
+        "bytes": 304570,
+        "format": "pdf",
+        "via": "browser export",
+        "chars": 85547,
+        "pages": 36,
+        "search_sha256": "3f39621063ae593e35334e5129bd69c492f717ab0b2d5da9d6c687ab6516ecb7"
+      }
+    ]
+  },
+  {
+    "doc": 93,
+    "area": "Exercise and fitness",
+    "source": "ESC — Sports cardiology and exercise in patients with cardiovascular disease (2020)",
+    "url": "https://www.escardio.org/guidelines/clinical-practice-guidelines/all-esc-practice-guidelines/sports-cardiology-and-exercise/",
+    "access": "main",
+    "edition": "Registered work, snapshot 2026-12-25",
+    "scope": "Registered text or recommendations.",
+    "files": [
+      {
+        "url": "https://swisscardiosport.ch/files/users/595/mediathek//ESC%20Guidelines%20-%20Sports%20Cardiology%202020.pdf",
+        "date": "2026-12-25",
+        "sha256": "1e2eca7a7bc08855aa48d25cb433398375ee4f1aaf2fa16bc4f132a77b6cb200",
+        "bytes": 4801776,
+        "format": "pdf",
+        "via": "direct",
+        "chars": 519784,
+        "pages": 80,
+        "search_sha256": "315d28fa614631126558563bf9b74f6ea6094d1a0d343c41f86ce677d4737196"
+      },
+      {
+        "url": "https://www.escardio.org/guidelines/clinical-practice-guidelines/all-esc-practice-guidelines/sports-cardiology-and-exercise/",
+        "date": "2026-12-23",
+        "sha256": "a6c483dab4cdea5138d2666cc25fe5eb43d4d260fe36b0385fbd2b9a56200edf",
+        "bytes": 11026,
+        "format": "txt",
+        "via": "project download",
+        "chars": 11023,
+        "search_sha256": "a6c483dab4cdea5138d2666cc25fe5eb43d4d260fe36b0385fbd2b9a56200edf"
+      },
+      {
+        "url": "https://www.aicpr.it/wp-content/uploads/2023/06/2020-SPORT-E-ATTIVITA-FISICA-LG-ESC-COMPLETE.pdf",
+        "date": "2026-12-25",
+        "sha256": "c4118afb542b5def2278f26850d8f648c7860d50ff4f32a44b142edf98f54603",
+        "bytes": 4557337,
+        "format": "pdf",
+        "via": "direct",
+        "chars": 515349,
+        "pages": 80,
+        "search_sha256": "5fe4747b05628ab5072c3d938e6c3edb9a2d52ad710de3f4d8f6ffcc09caadac"
+      }
+    ]
+  },
+  {
+    "doc": 94,
+    "area": "Cancer",
+    "source": "American Cancer Society — Guidelines for the early detection of cancer (12 November 2026)",
+    "url": "https://www.cancer.org/cancer/screening/american-cancer-society-guidelines-for-the-early-detection-of-cancer.html",
+    "access": "main",
+    "edition": "Registered work, snapshot 2026-12-23",
+    "scope": "Registered text or recommendations.",
+    "files": [
+      {
+        "url": "https://www.cancer.org/cancer/screening/american-cancer-society-guidelines-for-the-early-detection-of-cancer.html",
+        "date": "2026-12-23",
+        "sha256": "014435bc7c386149b8cd56362d208286c110c1564b5b014ab9d5b803730598fd",
+        "bytes": 12237,
+        "format": "txt",
+        "via": "project download",
+        "chars": 12137,
+        "search_sha256": "014435bc7c386149b8cd56362d208286c110c1564b5b014ab9d5b803730598fd"
+      }
+    ]
+  },
+  {
+    "doc": 95,
+    "area": "Respiratory health",
+    "source": "GINA — Global Strategy for Asthma Management and Prevention (2026)",
+    "url": "https://ginasthma.org/wp-content/uploads/2026/05/GINA-2026-Strategy-Report-WMS.pdf",
+    "access": "main",
+    "edition": "Registered work, snapshot 2026-12-23",
+    "scope": "Registered text or recommendations.",
+    "files": [
+      {
+        "url": "https://ginasthma.org/wp-content/uploads/2026/05/GINA-2026-Strategy-Report-WMS.pdf",
+        "date": "2026-12-23",
+        "sha256": "33d0453df2d6d49be525a93ae547f71943e9af4f138ab44b9e5eaa765a04b445",
+        "bytes": 17114104,
+        "format": "pdf",
+        "via": "project download",
+        "chars": 1034266,
+        "pages": 298,
+        "search_sha256": "86db02fcb10770ebbfc18f06f7bb3b07a787591e6a6ff25a554f10414cea269a"
+      }
+    ]
+  },
+  {
+    "doc": 96,
+    "area": "Nutrition",
+    "source": "NICE CG32 — Nutrition support for adults (4 August 2017)",
+    "url": "https://www.nice.org.uk/guidance/cg32/chapter/Recommendations",
+    "access": "main",
+    "edition": "Registered work, snapshot 2026-12-23",
+    "scope": "Registered text or recommendations.",
+    "files": [
+      {
+        "url": "https://www.nice.org.uk/guidance/cg32/chapter/Recommendations",
+        "date": "2026-12-23",
+        "sha256": "88c677affaf4f34d46967d548c482cf4d0f2b89b4240f948c7b854297dc82ab6",
+        "bytes": 39123,
+        "format": "txt",
+        "via": "project download",
+        "chars": 39089,
+        "search_sha256": "88c677affaf4f34d46967d548c482cf4d0f2b89b4240f948c7b854297dc82ab6"
+      }
+    ]
+  },
+  {
+    "doc": 97,
+    "area": "Oral health",
+    "source": "UK — Delivering better oral health, chapter 2, summary guidance tables for dental teams (10 September 2025)",
+    "url": "https://www.gov.uk/government/publications/delivering-better-oral-health-an-evidence-based-toolkit-for-prevention/chapter-2-summary-guidance-tables-for-dental-teams",
+    "access": "main",
+    "edition": "Registered work, snapshot 2026-12-23",
+    "scope": "Chapter 2, summary guidance for dental teams.",
+    "files": [
+      {
+        "url": "https://www.gov.uk/government/publications/delivering-better-oral-health-an-evidence-based-toolkit-for-prevention/chapter-2-summary-guidance-tables-for-dental-teams",
+        "date": "2026-12-23",
+        "sha256": "8c42a3008c57b17b60edb0a6035bf14c18577e40db91254f0f32f91fc2f2f215",
+        "bytes": 27516,
+        "format": "txt",
+        "via": "project download",
+        "chars": 27354,
+        "search_sha256": "8c42a3008c57b17b60edb0a6035bf14c18577e40db91254f0f32f91fc2f2f215",
+        "text_copy": "open/097.txt",
+        "text_sha256": "f8642919847938f9febb27c820a989dda1af17b6390bab9f02c40ee5f8cf5f3f"
+      }
+    ]
+  },
+  {
+    "doc": 98,
+    "area": "Nutrition",
+    "source": "Lyle McDonald — The Baseline Diet (2009, updated 24 May 2020)",
+    "url": "https://bodyrecomposition.com/muscle-gain/the-baseline-diet",
+    "scope": "Author’s article only, excluding linked works and reader comments.",
+    "published": "2009-02-19",
+    "modified_utc": "2020-05-25T02:05:38Z",
+    "access": "main",
+    "edition": "Registered work, snapshot 2026-12-24",
+    "files": [
+      {
+        "url": "https://bodyrecomposition.com/muscle-gain/the-baseline-diet",
+        "date": "2026-12-24",
+        "sha256": "579b81bb09d0b7968b3cae36b739def8a6529d42925271a5869129d07617549b",
+        "bytes": 125926,
+        "format": "html",
+        "via": "project download",
+        "chars": 38517,
+        "search_sha256": "865385166dfab92764cce56ea49c10b097cff8374cfbcb12fb6d265136d85456"
+      }
+    ]
+  },
+  {
+    "doc": 99,
+    "area": "Exercise and fitness",
+    "source": "Lyle McDonald — Body Composition – Recommendations (2008, updated 24 May 2020)",
+    "url": "https://bodyrecomposition.com/fat-loss/body-composition-recommendations",
+    "scope": "Author’s article only, excluding linked works and reader comments.",
+    "published": "2008-12-09",
+    "modified_utc": "2020-05-25T00:07:40Z",
+    "access": "main",
+    "edition": "Registered work, snapshot 2026-12-24",
+    "files": [
+      {
+        "url": "https://bodyrecomposition.com/fat-loss/body-composition-recommendations",
+        "date": "2026-12-24",
+        "sha256": "9dd7234937b49b2295c7c918764127cb9dab35ee79a2f22da02d008bbd5dbe06",
+        "bytes": 110494,
+        "format": "html",
+        "via": "project download",
+        "chars": 25297,
+        "search_sha256": "afa8d594ae6218bb36fba43e77da385c5abaff85fb812b8d9e8a1b56d023a880"
+      }
+    ]
+  },
+  {
+    "doc": 100,
+    "area": "Nutrition",
+    "source": "Lyle McDonald — Antioxidant and Vitamin D Supplements for Athletes (2011, updated 28 May 2020)",
+    "url": "https://bodyrecomposition.com/research/antioxidant-vitamin-d-supplements",
+    "scope": "Author’s article only, excluding linked works and reader comments.",
+    "published": "2011-09-30",
+    "modified_utc": "2020-05-28T18:54:29Z",
+    "access": "main",
+    "edition": "Registered work, snapshot 2026-12-24",
+    "files": [
+      {
+        "url": "https://bodyrecomposition.com/research/antioxidant-vitamin-d-supplements",
+        "date": "2026-12-24",
+        "sha256": "1803ddd9c9e370a49101025ae890382da802288d388fd6e84e7da7f2c4c05fe6",
+        "bytes": 112748,
+        "format": "html",
+        "via": "project download",
+        "chars": 22896,
+        "search_sha256": "3f972c4754eb975aabdbb57de3e14cb42646cda995bd1a2ca9f5eb0455706b19"
+      }
+    ]
+  }
+]
