@@ -8,7 +8,13 @@ The [workflow](../.github/workflows/paper.yml) tests contributions on pull reque
 * The author list comes from GitHub's default-branch contributors and attributed commit authors through the source revision. The latter covers recent contributions while GitHub's list is cached. It includes unique user logins and skips bots and anonymous commits. GitHub attribution records software contributions. It cannot establish agreement with the conclusions, medical responsibility or authorship under a particular journal policy.
 * The publication commit contains the version, date, source commit and authors in `paper/release.json`. The byline, PDF metadata and `CITATION.cff` use the same list. The paper links to the tagged files and gives the pre-publication source commit. The `README.md` and the numerical supplements in `docs/` come from the fitted parameter files.
 * The [calculator](https://nopara73.github.io/LongevityWorldClock/) and [study browser](https://nopara73.github.io/LongevityWorldClock/research/) follow the latest release. Each release includes a vector PDF, two standalone HTML files and `SHA256SUMS`. Download both HTML files to follow that edition offline. The calculator starts with the choice of a formula. Readers can enter their own measurements or load a fictional example. Calculations run in the browser without sending or storing measurements.
-* Publication checks the [study lock](../results/lock.json) and the separate [reference lock](../results/years-lock.json). The latter binds both tables in years and the reference analysis to the original equations. Publishing uses frozen results. For a change to the science, first [rebuild the study](reproduce.md), update all claims and tests, then review the numerical differences and render every page. The prose and interpretation are edited by people or with assistance. Changing a coefficient cannot safely rewrite a scientific conclusion.
+* Publication checks the [study lock](../results/lock.json) and the separate [reference lock](../results/years-lock.json). The latter binds both tables in years and the reference analysis to the original equations. Publishing uses frozen results.
+
+## Checking a change
+
+For a local edit, check the affected text, behavior or layout. Use the [editorial checks](../paper/EDITORIAL.md) for the relevant passages. A preview is useful when you need to see rendering. Actions runs Ruff, the full test suite and a preview before publication.
+
+For changes to evidence or methods, follow the [research rules](research-rules.md) and [rerun affected analyses](reproduce.md#rerun-a-changed-step). Review numerical differences and update dependent claims and tests. Changing a coefficient cannot safely rewrite a scientific conclusion.
 
 ## GitHub Pages
 
@@ -27,7 +33,7 @@ python -m paper.build
 
 This checks the generated source files for drift, verifies the fitted-parameter lock, embeds fonts from Matplotlib and writes all three artifacts and their checksums to `output/pdf/`. The builder checks headings, source links, author metadata and a rendered image of every page. No survey records, network access or GitHub token are needed after dependency installation. Compare the files in one release to its own checksum list. Platform differences in PDF libraries can affect bytes.
 
-For an unpublished edit use `python -m paper.build --preview`. It writes only to `output/preview/` and cannot allocate a public version. Before the first release, the preview has an unsigned byline. Later previews use the last publication identity for layout, so use the release assets for citation. The [test suite](../tests/test_publication.py) uses Node.js 22 or later and Python to compare the JavaScript calculator with the independent Python scorer. It also rebuilds both examples from the rounded numbers extracted directly from the PDF.
+For an unpublished preview use `python -m paper.build --preview`. It writes only to `output/preview/` and cannot allocate a public version. Before the first release, the preview has an unsigned byline. Later previews use the last publication identity for layout, so use the release assets for citation. The [test suite](../tests/test_publication.py) uses Node.js 22 or later and Python to compare the JavaScript calculator with the independent Python scorer. It also rebuilds both examples from the rounded numbers extracted directly from the PDF.
 
 ## If publication fails
 

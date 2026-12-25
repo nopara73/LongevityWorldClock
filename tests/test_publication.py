@@ -9,6 +9,7 @@ import shutil
 import subprocess
 from collections import Counter
 from datetime import date
+from types import MappingProxyType
 
 import numpy as np
 import pytest
@@ -34,9 +35,15 @@ def study():
 
 
 @pytest.fixture(scope="module")
-def artifacts(tmp_path_factory, study):
+def pages(study):
+    """Build the default edition once. Tests with different metadata build their own."""
+    return MappingProxyType(build.pages(INFO, study))
+
+
+@pytest.fixture(scope="module")
+def artifacts(tmp_path_factory, study, pages):
     out = tmp_path_factory.mktemp("paper")
-    build.build(out, INFO, study)
+    build.build(out, INFO, study, generated=pages)
     return out
 
 
@@ -75,9 +82,8 @@ def test_byline_covers_recent_commits_without_bots(monkeypatch):
         build.identify(release=True)
 
 
-def test_readme_contract(study):
-    generated = build.pages(INFO, study)
-    readme = generated["README.md"]
+def test_readme_contract(study, pages):
+    readme = pages["README.md"]
     blocks = readme.strip().split("\n\n")
     assert blocks[:3] == [
         "# Longevity World Clock (LWC)",
@@ -94,7 +100,7 @@ def test_readme_contract(study):
         h, eq = formulas[2 * i : 2 * i + 2]
         f = study[side]["formula"]
         assert h == f"## [{side.title()} · {len(f['fields'])} inputs](docs/{side}.md)"
-        assert eq == text.equation(side, f) and eq in generated[f"docs/{side}.md"]
+        assert eq == text.equation(side, f) and eq in pages[f"docs/{side}.md"]
         assert eq.startswith("```math\n") and eq.endswith("\n```")
         # A score and an unrelated age equation could satisfy two substring
         # checks. Require the complete sum to be the argument of the year map.
@@ -138,7 +144,7 @@ Just point your clanker at this repository, tell it what you’d change and let 
     for i in (8, 9, 11):
         path = f"docs/{STEPS[i - 1][1]}.md"
         assert f"]({path})" in blocks[end + 2]
-        assert generated[path].startswith("# " + STEPS[i - 1][0])
+        assert pages[path].startswith("# " + STEPS[i - 1][0])
     assert tail[::2] == [f"### {label}" for label in GROUPS.values()]
     assert [int(group.split(".", 1)[0]) for group in tail[1::2]] == [1, 3, 9, 11, 14]
     steps = [line for group in tail[1::2] for line in group.splitlines()]
@@ -271,24 +277,24 @@ Just point your clanker at this repository, tell it what you’d change and let 
     ]
     for i, step in enumerate(steps, 1):
         m = re.fullmatch(rf"{i}\. \[([^\]]+)\]\((docs/[a-z-]+\.md)\)", step)
-        assert m and m[2] in generated
+        assert m and m[2] in pages
         name, slug = STEPS[i - 1]
         assert step == f"{i}. [{name}](docs/{slug}.md)"
         if i < len(steps):
-            assert f"[Next → {STEPS[i][0]}]({STEPS[i][1]}.md)" in generated[m[2]]
+            assert f"[Next → {STEPS[i][0]}]({STEPS[i][1]}.md)" in pages[m[2]]
     assert "inventory" in steps[0] and "years" in steps[-1]
     assert GROUPS[11] == "What makes a longevity biomarker?"
-    assert generated["docs/screen.md"].startswith(
+    assert pages["docs/screen.md"].startswith(
         "# Require predictive value for mortality\n\n"
         + "Given two people, can we predict which one will die first using this biomarker alone?\n\nA biomarker could do that simply by telling us who’s older. So we control for age.\n\nBut why not control for smoking as well?\n\nBecause we want our biomarkers to capture the effects of smoking.\n\nDon’t we want them to capture the effects of aging as well?\n\nWe control for how old you are chronologically. If that also controls for how old you are biologically, we might as well wrap up this entire research project."
         + "\n\n"
     )
     assert (
         f"We selected {study.screen['documents']} guidelines and recommendations covering preventive medicine, clinical practice, sports science and longevity. We excluded measurements for which none of these sources recommended a use."
-        in generated["docs/recognition.md"]
+        in pages["docs/recognition.md"]
     )
     for _, slug in STEPS:
-        body = generated[f"docs/{slug}.md"]
+        body = pages[f"docs/{slug}.md"]
         assert "We fixed the source list before this reassessment" not in body
         assert not any(
             p in body
@@ -301,16 +307,15 @@ Just point your clanker at this repository, tell it what you’d change and let 
             )
         )
     assert "Convert the mortality score to years" in steps[-1]
-    for name, page in generated.items():
+    for name, page in pages.items():
         if name.endswith(".md") and "[Next →" in page:
             ending = page.partition("[Next →")[0].rstrip()
             assert not ending.endswith("?"), name
     for author in INFO["authors"]:
-        assert f'  - name: "{author}"' in generated["CITATION.cff"]
+        assert f'  - name: "{author}"' in pages["CITATION.cff"]
 
 
-def test_painful_losses_link_the_exact_decisions(study):
-    pages = build.pages(INFO, study)
+def test_painful_losses_link_the_exact_decisions(pages):
     for step, (_, slug) in enumerate(STEPS, 1):
         page = pages[f"docs/{slug}.md"]
         if step not in (*range(2, 15), 18):
@@ -338,8 +343,8 @@ def test_painful_losses_link_the_exact_decisions(study):
     assert "#entry/8407)" in pages["docs/filters.md"]
 
 
-def test_guidelines_are_grouped_and_link_their_own_step_9_decisions(study):
-    page = build.pages(INFO, study)["docs/recognition.md"]
+def test_guidelines_are_grouped_and_link_their_own_step_9_decisions(study, pages):
+    page = pages["docs/recognition.md"]
     body, directory = page.split("\n## Guidelines and recommendations\n")
     assert body.index("## Painful losses") < body.index("[Next → ")
     assert "](#guidelines-and-recommendations)" in body
@@ -369,7 +374,7 @@ def test_guidelines_are_grouped_and_link_their_own_step_9_decisions(study):
     assert sorted(found) == sorted(docs)
 
 
-def test_recommendation_and_volition_history_stays_separate(study):
+def test_recommendation_and_volition_history_stays_separate(study, pages):
     from lwc.catalogue import SOURCE_SPAN
     from lwc.compare_access import GUIDELINES97, GUIDELINES97_LOCK
 
@@ -385,7 +390,7 @@ def test_recommendation_and_volition_history_stays_separate(study):
     assert len(set(check["step4"])) == check["counts"][3]
     assert set(check["step4"]) <= set(check["entered4"])
     assert len(study.passed_volition) == study.survivors[5]
-    text = build.pages(INFO, study)["docs/screen-history.md"]
+    text = pages["docs/screen-history.md"]
     from lwc.compare_access import BEFORE_STATE, BEFORE_STATE_LOCK
     from lwc.editions import aligned
 
@@ -414,8 +419,7 @@ def test_recommendation_and_volition_history_stays_separate(study):
     assert SOURCE_SPAN in (ROOT / "docs/reproduce.md").read_text(encoding="utf-8")
 
 
-def test_each_step_opens_its_own_counts_and_evidence(study):
-    pages = build.pages(INFO, study)
+def test_each_step_opens_its_own_counts_and_evidence(study, pages):
     history = pages["docs/screen-history.md"]
     assert INFO["version"] in history and study.editions["baseline"]["edition"] in history
     assert "Difference across editions" in history and "Removed here" in history
@@ -507,8 +511,8 @@ def test_publication_requires_current_years_table(tmp_path, monkeypatch, side):
         lock.verify_reference()
 
 
-def test_local_links(study):
-    docs = build.pages(INFO, study)
+def test_local_links(pages):
+    docs = dict(pages)
     for path in [ROOT / "AGENTS.md", *sorted((ROOT / "docs").glob("*.md"))]:
         docs.setdefault(path.relative_to(ROOT).as_posix(), path.read_text(encoding="utf-8"))
     for name, body in docs.items():
@@ -567,7 +571,7 @@ def test_pdf_reconstruct_from_printed_values(artifacts, study):
         assert d["scale"](total) == pytest.approx(d["demo"]["years"], abs=0.01)
 
 
-def test_live_and_versioned_calculator_links(artifacts, study):
+def test_live_and_versioned_calculator_links(artifacts, study, pages):
     live = metadata.CALCULATOR
     assert live == "https://nopara73.github.io/LongevityWorldClock/"
     pdf = PdfReader(artifacts / metadata.PDF)
@@ -577,7 +581,6 @@ def test_live_and_versioned_calculator_links(artifacts, study):
         if "/A" in link.get_object()
     }
     assert live in cover
-    pages = build.pages(INFO, study)
     for side in SIDES:
         doc = pages[f"docs/{side}.md"]
         assert live in doc and metadata.download(INFO, metadata.TOOL) in doc
@@ -612,8 +615,7 @@ def test_live_and_versioned_calculator_links(artifacts, study):
     assert not re.search(r"\b(?:localStorage|sessionStorage|indexedDB|document\.cookie)\b", html)
 
 
-def test_subgroup_evidence_and_scope_in_the_published_files(artifacts, study):
-    pages = build.pages(INFO, study)
+def test_subgroup_evidence_and_scope_in_the_published_files(artifacts, study, pages):
     check = pages["docs/interpretation.md"]
     route = "interpretation.md#pregnancy"
     html = (artifacts / metadata.TOOL).read_text(encoding="utf-8")
@@ -800,7 +802,7 @@ def test_public_html_against_python(artifacts, study):
             )
 
 
-def test_reader_matches_the_released_study(artifacts, study):
+def test_reader_matches_the_released_study(artifacts, study, pages):
     reader = (artifacts / metadata.RESEARCH).read_text(encoding="utf-8")
     calculator = (artifacts / metadata.TOOL).read_text(encoding="utf-8")
     edition = json.loads(
@@ -826,7 +828,6 @@ def test_reader_matches_the_released_study(artifacts, study):
         assert model["reference"]["synthetic"]["published"] == pytest.approx(
             study[side]["demo"]["years"], abs=1e-8
         )
-    pages = build.pages(INFO, study)
     for _, chapter in text.STEPS:
         assert metadata.reader(INFO, "") in pages[f"docs/{chapter}.md"]
     anchors = set()
@@ -891,8 +892,8 @@ def test_sums(artifacts):
     ]
 
 
-def test_reference_guide_matches_both_calculators(study):
-    guide = build.pages(INFO, study)["docs/years.md"]
+def test_reference_guide_matches_both_calculators(study, pages):
+    guide = pages["docs/years.md"]
     for s in (-0.22, 0.85, 1.00, 1.20):
         row = [f"{s:.2f}".replace("-", "−"), *(f"{study[side]['scale'](s):.1f}" for side in SIDES)]
         assert "| " + " | ".join(row) + " |" in guide
@@ -945,14 +946,14 @@ def test_reference_pages(artifacts, study):
                 assert f"{result['estimates']['years'][key]:.3f}" in checks
 
 
-def test_curve_comparison_in_all_outputs(artifacts, study):
+def test_curve_comparison_in_all_outputs(artifacts, study, pages):
     pdf = PdfReader(artifacts / metadata.PDF)
     article = " ".join(
         section(pdf, name).extract_text() for name in ("curve_comparison", "shape_controls")
     )
     assert "All five terms that use waist" in article
     assert "The cost of allowing more curvature" in article
-    guide = build.pages(INFO, study)["docs/curves.md"]
+    guide = pages["docs/curves.md"]
     sim = json.loads((ROOT / "results/known-shapes.json").read_bytes())
     summary = penalty_check(sim)
     assert summary in " ".join(article.split()) and summary in guide
@@ -1037,10 +1038,10 @@ def test_paper_and_readme_share_abstract(artifacts, study):
     assert " ".join(italics).split() == " ".join(re.findall(r"\*([^*]+)\*", plain)).split()
 
 
-def test_training_weights_distinguish_new_us_and_international_data(artifacts, study):
+def test_training_weights_distinguish_new_us_and_international_data(artifacts, study, pages):
     mix = study.training_mix
     pdf = section(PdfReader(artifacts / metadata.PDF), "source_map").extract_text()
-    cohorts = build.pages(INFO, study)["docs/cohorts.md"]
+    cohorts = pages["docs/cohorts.md"]
     for side in SIDES:
         train = study.participation[side]["sources"]["development"]
         assert sum(g[side]["n"] for g in mix.values()) == sum(row["n"] for row in train.values())
@@ -1134,13 +1135,12 @@ def test_readme_path_through_the_paper(artifacts, study):
         )
 
 
-def test_inventory_and_holdout_tables_agree_with_freeze(artifacts, study):
+def test_inventory_and_holdout_tables_agree_with_freeze(artifacts, study, pages):
     from paper.steps import FILTERS
 
     pdf = PdfReader(artifacts / metadata.PDF)
     from paper.screening import PAPER_CHAPTERS
 
-    pages = build.pages(INFO, study)
     history = pages["docs/screen-history.md"]
     appendix = pages["docs/criteria.md"]
     assert "@@" not in appendix
@@ -1225,7 +1225,7 @@ def test_inventory_and_holdout_tables_agree_with_freeze(artifacts, study):
         assert f"{alt['estimates']['small']['c']:.3f}" in direct
 
 
-def test_sample_counts_and_linked_tables(artifacts, study):
+def test_sample_counts_and_linked_tables(artifacts, study, pages):
     pdf = PdfReader(artifacts / metadata.PDF)
     cohort = " ".join(section(pdf, "cohort").extract_text().split())
     groups = [
@@ -1244,8 +1244,7 @@ def test_sample_counts_and_linked_tables(artifacts, study):
         study.deaths,
     ):
         assert f"{n:,}" in cohort
-    cohorts = build.pages(INFO, study)["docs/cohorts.md"]
-    pages = build.pages(INFO, study)
+    cohorts = pages["docs/cohorts.md"]
     assert r"|\n|" not in cohorts
     intro, directory = pages["docs/surveys.md"].split("\n## Databases\n")
     assert "](#databases)" in intro
@@ -1272,8 +1271,7 @@ def test_sample_counts_and_linked_tables(artifacts, study):
             )
 
 
-def test_curve_uncertainty_and_separate_clinical_checks(artifacts, study):
-    pages = build.pages(INFO, study)
+def test_curve_uncertainty_and_separate_clinical_checks(artifacts, study, pages):
     strict = study.robustness["strict_turns"]
     checks = pages["docs/sensitivity.md"]
     counts = strict["clinical"]
@@ -1315,7 +1313,7 @@ def test_edition_comparisons_dont_report_changed_methods_as_lost_measurements():
     assert current_identities(earlier, Ledger().retired) == {7, 958, 9, 7080}
 
 
-def test_refits_comparable_and_reported(artifacts, study):
+def test_refits_comparable_and_reported(artifacts, study, pages):
     from copy import deepcopy
 
     from lwc.editions import validate
@@ -1329,7 +1327,7 @@ def test_refits_comparable_and_reported(artifacts, study):
 
     pdf = PdfReader(artifacts / metadata.PDF)
     appendix = " ".join(section(pdf, "refits").extract_text().split())
-    chapter = build.pages(INFO, study)["docs/screen-history.md"]
+    chapter = pages["docs/screen-history.md"]
     assert compare["baseline"]["edition"] not in appendix
     previous = compare["baseline"]["edition"]
     preview = build.pages(dict(INFO, version=previous, date=previous[1:11]), study)[
@@ -1341,7 +1339,7 @@ def test_refits_comparable_and_reported(artifacts, study):
     from paper.contrasts import conclusion
 
     assert conclusion(compare) in appendix
-    assert conclusion(compare) in build.pages(INFO, study)["docs/sensitivity.md"]
+    assert conclusion(compare) in pages["docs/sensitivity.md"]
     for alt in ("community", "documents"):
         for sex in SIDES:
             for sample in ("audit", "later"):
@@ -1391,7 +1389,7 @@ def test_reference_requires_the_linked_heading_in_the_generated_edition():
         build.verify_source_link(target, INFO, {path: "## A different table"})
 
 
-def test_intro_compares_designs_not_cross_cohort_performance(artifacts, study):
+def test_intro_compares_designs_not_cross_cohort_performance(artifacts, study, pages):
     pdf = PdfReader(artifacts / metadata.PDF)
     opening = " ".join(pdf.pages[0].extract_text().split())
     assert opening.index("ABSTRACT") < opening.index("INTRODUCTION") < opening.index("17.8 years")
@@ -1399,11 +1397,11 @@ def test_intro_compares_designs_not_cross_cohort_performance(artifacts, study):
     table = section(pdf, "clock_comparison")
     rows = " ".join(table.extract_text().split())
     links = {x.get_object()["/A"]["/URI"] for x in table["/Annots"] if "/A" in x.get_object()}
-    details = build.pages(INFO, study)["docs/clocks.md"]
+    details = pages["docs/clocks.md"]
     assert "0.090165" in details and "0.09165" not in details and clocks.CLINICAL in details
     assert len(clocks.CLOCKS) == 17
     assert sum(x.age == "Yes" for x in clocks.CLOCKS) == 7
-    age_rule = build.pages(INFO, study)["docs/age-dependency.md"]
+    age_rule = pages["docs/age-dependency.md"]
     assert "[17.8 years apart](clocks.md)" in age_rule
     assert "7 clocks trained to predict mortality. Of those, 6 use" in age_rule
     assert sum(x.data.startswith("1 ·") for x in clocks.CLOCKS) == 14
