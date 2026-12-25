@@ -1,5 +1,7 @@
 # What happened to the unresolved entries?
 
+> This page describes the [v2026-12-25.5 clock](https://github.com/nopara73/LongevityWorldClock/tree/v2026-12-25.5). For the current Steps 12 and 13, see the [survival study](../research/README.md).
+
 Of 68 historical notes, one already had a definition for [combined grip strength](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.5#entry/1221). The other 67 names had no direct definition in v2026-12-22.12.
 
 We screened 29 under their original names, including 10 that now share a target with another method. We found 35 equivalents, split one entry into two, identified a response record and found one machine setting. These counts describe source entries. They cannot be added to the number of distinct biomarkers.

@@ -1,5 +1,7 @@
 # Who contributed to the study?
 
+> This page describes the [v2026-12-25.5 clock](https://github.com/nopara73/LongevityWorldClock/tree/v2026-12-25.5). For the current Steps 12 and 13, see the [survival study](../research/README.md).
+
 A participant can contribute to a study of one biomarker and have no measurement of another. Even with the right reading and follow-up, some people have no peer of the same age and sex in their study to compare with.
 
 The first two numeric columns count examinations at ages 20–79. A link requires both vital status and a follow-up time. The last four columns cover the joint development sample only. The 2015–18 US surveys supplied a later test. For survival ranking we compare people within the same study and wave.

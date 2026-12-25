@@ -1,5 +1,7 @@
 # Study design
 
+> This page describes the [v2026-12-25.5 clock](https://github.com/nopara73/LongevityWorldClock/tree/v2026-12-25.5). For the current Steps 12 and 13, see the [survival study](../research/README.md).
+
 We estimated how often a set of measurements ranks two peers in the order they die. All results concern all-cause mortality. We then mapped the ranking score to a [reference in years](years.md).
 
 The analysis is exploratory. We had already examined performance in both US evaluation samples when we made some of these choices. Prior knowledge also influenced our choice of candidate measurements and sources of advice. We fixed the equations before calculating the comparisons reported here. An independent study would need to collect all the required tests and evaluate the frozen equations on new participants.

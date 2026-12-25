@@ -1,5 +1,7 @@
 # Estimate the risk ranking
 
+> This page describes the [v2026-12-25.5 clock](https://github.com/nopara73/LongevityWorldClock/tree/v2026-12-25.5). For the current Steps 12 and 13, see the [survival study](../research/README.md).
+
 The public model sums one fitted function per term. It can be evaluated with the selected measurements alone. A separate research procedure uses overlapping tests to estimate what could be missing in the survey. Its performance includes information from those auxiliary measurements.
 
 ## Which measurements count?

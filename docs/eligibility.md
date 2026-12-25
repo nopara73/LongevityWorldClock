@@ -1,5 +1,7 @@
 # Mortality rankings and decisions
 
+> This page describes the [v2026-12-25.5 clock](https://github.com/nopara73/LongevityWorldClock/tree/v2026-12-25.5). For the current Steps 12 and 13, see the [survival study](../research/README.md).
+
 The first two tables show all measurements with linked observations, including tests where too few people could be compared. The [medical evidence](#medical-evidence) and the [disposition](#disposition) show how far each measurement went.
 
 The higher risk column describes the curve fitted to all development observations. A turn marks a fitted peak or trough. Many turns have little evidence on one side. See the medical decisions below for these cases. Do not interpret a bend as a health target.

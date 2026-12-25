@@ -1,5 +1,7 @@
 # Assays, units and comparable readings
 
+> This page describes the [v2026-12-25.5 clock](https://github.com/nopara73/LongevityWorldClock/tree/v2026-12-25.5). For the current Steps 12 and 13, see the [survival study](../research/README.md).
+
 The name of a test often leaves out the part that determines whether two surveys can be combined. The first reading from a seated blood pressure exam and the first arm reading from an ankle circulation study are a case in point. Both use mmHg. One is taken sitting up and the other lying down, with a different instrument.
 
 ## Matching a reading to the study protocol
@@ -21,6 +23,6 @@ The name of a test often leaves out the part that determines whether two surveys
 - We converted IGF-1 from ng/mL to nmol/L with the [factor 0.131](https://analysenverzeichnis.luks.ch/analysis/IGF-1_%28Somatomedin_C%29). We used the [CDC log spline](https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/1999/DataFiles/LAB11.htm) for bone-specific alkaline phosphatase in 1999–2000 only.
 - Toxoplasma IgG avidity is an index of binding strength. We retain the supplied source label for traceability. We do not interpret the index as an antibody concentration. It stopped at Step 7.
 
-In the surveys we used test-specific subsample weights where available, including those for glucose challenges. For joint scores we used the survey design of the eligible examination sample. A cohort without sampling weights gives each participant equal weight. [Comparisons](screen.md) stay within a study or wave, age and sex. A constant offset within a wave does not change the raw order within that wave. It cannot guarantee that a coefficient will transfer to a new instrument.
+In the surveys we used test-specific subsample weights where available, including those for glucose challenges. For joint scores we used the survey design of the eligible examination sample. A cohort without sampling weights gives each participant equal weight. [Comparisons](https://github.com/nopara73/LongevityWorldClock/blob/v2026-12-25.5/docs/screen.md) stay within a study or wave, age and sex. A constant offset within a wave does not change the raw order within that wave. It cannot guarantee that a coefficient will transfer to a new instrument.
 
 [How the data were selected](surveys.md) · [Screening rules](criteria.md) · [Source records by survey](cohorts.md) · [Reproduction](reproduce.md)

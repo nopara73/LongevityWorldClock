@@ -1,63 +1,79 @@
-# Require consistency with established medical knowledge
+# Require a medically defensible direction of improvement
 
-[Body weight](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.5#test/19) helped predict who died first. Does that mean the clock should give you a better score for losing weight?
+According to the [fitted curve](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.1/#test/20/men), men aged 60 with a 108 cm waist lived longer on average than men of the same age with a 90 cm waist.
 
-You could lose fat. You could also lose muscle. The scale can’t tell the difference.
+Should a man with a 90 cm waist try to make it larger? Step 12 compared different men. It can’t tell us what would happen if one man gained weight.
 
-**We dropped body weight as a target.** We can still use it to calculate other biomarkers.
+We exclude relationships that contradict established medical knowledge or where the desirable direction of change is medically controversial.
 
-For each test we checked what [medical evidence](eligibility.md#medical-evidence) gave us reason to worry about. High readings? Low readings? Both? We only kept a test when the pattern of deaths made sense in light of that evidence.
+### How we judged the direction
 
-### When both extremes matter
+We translated each curve into a short description. When both sexes passed Step 12, we showed the two results together. We asked GPT-6.3 Astra to judge each sex separately. Here is the complete example, followed by the model’s answers.
 
-For [body mass index](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.5#test/27) (BMI), we expected higher risk at both ends. That’s also what the curves suggested. The curves dipped near 26.0 kg/m² in [men](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.5#test/27/men) and 23.9 kg/m² in [women](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.5#test/27/women).
+**[Waist circumference](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.1/#review/20/men)**
 
-We checked each half of the curve separately.
+For waist circumference, survival was longest near 108 cm in men. Both lower and higher readings were associated with shorter survival. Smaller waist circumference was associated with longer survival, down to 69.4 cm in women.
 
-| Among people with… | Who tended to die first? | Men | Women |
-|---|---|---|---|
-| Low BMI | The person with the lower BMI | Supported | Uncertain |
-| High BMI | The person with the higher BMI | Supported | Supported |
+Would you generally recommend optimizing this biomarker in the direction suggested by our findings? Judge only the direction of change across the range described. Do not require the exact numerical optimum to be an established target.
 
-**BMI passed in men only.** In women, we couldn’t tell whether the pattern at the low end was real. That doesn’t establish a difference between men and women. Neither curve tells us anyone’s ideal weight.
+**Men · ❌ No**
 
-### When one side is enough
+Increasing waist circumference toward 108 cm in men with smaller waists would generally conflict with recommendations to reduce abdominal adiposity and cardiometabolic risk.
 
-For [systolic blood pressure in women](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.5#test/7/women), we had clear evidence that higher readings predicted earlier death. We could make sense of that finding on its own. We kept the measurement and marked the low end as uncertain.
+**Women · ✅ Yes**
 
-For [blood urea nitrogen](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.5#test/110), high readings concerned us because they can signal kidney problems. Only the low end showed a clear pattern in our data. We dropped it.
+Reducing waist circumference in women toward the lower end of the described range generally aligns with recommendations to reduce abdominal adiposity and cardiometabolic risk.
 
-<details>
-<summary>How much evidence did we need on each side?</summary>
+The numbers illustrate the [fitted curves](../research/methods.md#translating-the-curve-into-readings), usually at age 60. They don’t establish personal targets.
 
-We compared people on the same side of the dip, matching age, sex and study round as before. Here’s how often the ordering in the BMI table was right.
+Only **Yes** passed. Of the 203 judgments across 112 biomarkers, 104 were Yes, 32 were No and 67 were Controversial.
 
-| BMI | Men · C-index and interval | Women · C-index and interval |
+### How often did the answer change?
+
+We fixed every prompt before the first run. Then we asked twice, starting each call with an empty history and no tools. We kept the model and its low reasoning setting the same. We decided in advance to use the first answer for selection.
+
+| Group | Same verdict | Same pass or exclude decision |
 |---|---:|---:|
-| Low | 56.6% (52.9%–60.3%) | 55.8% (49.8%–61.6%) |
-| High | 56.6% (53.3%–59.9%) | 56.1% (53.3%–58.9%) |
+| Overall | 185/203 (91.1%) | 194/203 (95.6%) |
+| Men | 92/101 (91.1%) | 97/101 (96.0%) |
+| Women | 93/102 (91.2%) | 97/102 (95.1%) |
 
-We allowed for the different places we could split the curve. We required the whole interval to sit above 50%. Only the low end in women missed that mark.
+A switch between No and Controversial changes the verdict but leaves the decision unchanged. In **9 of 203 cases**, using the second answer would have changed which associations passed.
 
-Why tolerate an uncertain bend? In [a simulation](criteria.md#which-shapes-did-we-recover), we made risk fall and then stay flat. The fitted curve still turned upward in 24 of 40 trials.
+[See every disagreement](../research/agreement.md#every-disagreement) · [Read both answers for every biomarker](../research/medical.md)
 
-To keep a measurement on the strength of one side alone, that side had to make medical sense by itself, reach at least the median and agree with the direction from one end of the curve to the other.
+This measures how often the model repeated itself. No clinician independently reviewed the decisions. We knew some of the associations when we chose the wording.
 
-[Requiring evidence on both sides of every turn](sensitivity.md#uncertain-tails) would leave 38 of the 58 biomarkers.
+### Painful losses
 
-[Decision rules](criteria.md#medical-interpretation) · [Medical evidence for each decision](eligibility.md#medical-evidence)
+**[Total cholesterol](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.1/#review/95/men)**
 
-</details>
+For total cholesterol, survival was longest near 232 mg/dL in men. Both lower and higher readings were associated with shorter survival. Higher total cholesterol was associated with longer survival, up to 248 mg/dL in women. The apparent decrease in survival above that value was uncertain.
 
-Of the 94 biomarkers that predicted mortality, **[58](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.5#step-13/kept) passed** in at least one sex and [36](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.5#step-13/lost) fell out. We kept [45](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.5#step-13/kept?sex=men) for men and [43](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.5#step-13/kept?sex=women) for women.
+**Men · ❌ No**
 
-## Painful losses
+Although lowering elevated cholesterol is generally beneficial, intentionally raising lower cholesterol toward the observed survival optimum is not supported by established cardiovascular evidence.
 
-- [Body weight](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.5#test/19) (both sexes) — Losing muscle and losing fat can look the same on a scale.
-- [Fat-free mass index](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.5#test/36) (both sexes) — People at both extremes tended to die earlier. We couldn’t justify giving someone a worse score for having more lean mass.
-- [Blood urea nitrogen](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.5#test/110) (both sexes) — High values can signal impaired kidney function. Only the association with low values was clear.
-- [Rate-corrected QT interval](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.5#test/545) (both sexes) — Our predictions favored shorter intervals, even though an unusually short interval on an ECG can also be a warning sign.
-- [Body mass index](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.5#test/27/women) (women) — We found a clear pattern at high BMI only. We needed evidence at both ends.
-- [Diastolic blood pressure](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.5#test/8/women) (women) — The whole curve predicted mortality. When we checked low and high readings separately, neither result was clear.
+**Women · ❌ No**
 
-[Next → Count the readings behind each biomarker](model.md)
+Intentionally increasing total cholesterol toward 248 mg/dL is not generally recommended, as higher atherogenic cholesterol increases cardiovascular risk despite the observed survival association.
+
+**[Serum creatinine](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.1/#review/109/men)**
+
+Lower serum creatinine was associated with longer survival, down to 0.6 mg/dL in men and 0.44 mg/dL in women.
+
+**Men · ⚠️ Controversial**
+
+Lower creatinine can reflect better kidney function, but reductions toward the lower end of this range may reflect muscle loss rather than improved health.
+
+**Women · ⚠️ Controversial**
+
+Lower creatinine can indicate better kidney function, but very low levels may reflect reduced muscle mass or malnutrition, making deliberate lowering questionable.
+
+We started with 112 biomarkers with a mortality association. We kept [53 in men](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.1/#step-13/kept?sex=men) and [51 in women](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.1/#step-13/kept?sex=women). 42 passed in both.
+
+**[62 biomarkers](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.1/#step-13/kept) remain.**
+
+This screening ends here. The [published equations](https://github.com/nopara73/LongevityWorldClock/tree/v2026-12-25.5) use the [screening that produced them](https://github.com/nopara73/LongevityWorldClock/blob/v2026-12-25.5/docs/direction.md).
+
+[Continue with the published clock → v2026-12-25.5, Step 14](https://github.com/nopara73/LongevityWorldClock/blob/v2026-12-25.5/docs/model.md)

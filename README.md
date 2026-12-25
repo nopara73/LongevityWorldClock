@@ -56,6 +56,8 @@ Whereas most biological aging clocks start with the biomarkers available in a pa
 
 ## Steps to reproduce
 
+[Steps 12 and 13](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.1/) report the mortality screening ([PDF](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.1/paper.pdf)). The equations above and Steps 14–21 use the [v2026-12-25.5 screening](https://github.com/nopara73/LongevityWorldClock/blob/v2026-12-25.5/docs/screen.md).
+
 ### What qualifies as a biomarker?
 
 1. [Inventory all the ways a human being can be measured](docs/inventory.md)<br>We consider ~1.2 billion possible ways a human being can be described. Of these, we identify [4,266](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.5#inventory/individual) as relevant.
@@ -78,8 +80,8 @@ Whereas most biological aging clocks start with the biomarkers available in a pa
 ### What makes a longevity biomarker?
 
 11. [Acquire age and mortality data](docs/surveys.md)<br>We need to know each person’s age and sex at the time of measurement, how long they were followed and whether they died during that period. [169 biomarkers](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.5#step-11/kept) remain.
-12. [Require predictive value for mortality](docs/screen.md)<br>We can argue endlessly about what constitutes good health. Death leaves considerably less room for interpretation. [94 biomarkers](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.5#step-12/kept) remain.
-13. [Require consistency with established medical knowledge](docs/direction.md)<br>If our data suggest that higher LDL cholesterol is better, we’d rather question our data than recommend raising LDL cholesterol. [58 biomarkers](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.5#step-13/kept) remain.
+12. [Require predictive value for mortality](docs/screen.md)<br>We can argue endlessly about what constitutes good health. Death leaves considerably less room for interpretation. [112 biomarkers](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.1/#step-12/kept) remain.
+13. [Require a medically defensible direction of improvement](docs/direction.md)<br>We exclude relationships that contradict established medical knowledge or where the desirable direction of change is medically controversial. [62 biomarkers](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.1/#step-13/kept) remain.
 
 ### How do we build the clock?
 

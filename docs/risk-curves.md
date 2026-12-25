@@ -1,5 +1,7 @@
 # Check for U-shaped curves and plateaus
 
+> This page describes the [v2026-12-25.5 clock](https://github.com/nopara73/LongevityWorldClock/tree/v2026-12-25.5). For the current Steps 12 and 13, see the [survival study](../research/README.md).
+
 A clock could get almost every prediction wrong at very low blood pressure and still look good overall. Most people have readings closer to the middle.
 
 We gave the extremes more say. For each biomarker, we gave equal weight to three comparisons.

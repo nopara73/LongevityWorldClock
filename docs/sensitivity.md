@@ -1,5 +1,7 @@
 # How much do the data sources matter?
 
+> This page describes the [v2026-12-25.5 clock](https://github.com/nopara73/LongevityWorldClock/tree/v2026-12-25.5). For the current Steps 12 and 13, see the [survival study](../research/README.md).
+
 A clock trained in hospitals might pick up signs of acute illness that matter much less in healthy adults. The sources we chose for the recommendation filter can also decide which readings get a chance to compete.
 
 We fitted two alternative clocks for each sex. We repeated selection, tuning and conversion to years for each. We did not choose between them by comparing test scores.
@@ -104,7 +106,7 @@ The alternative uses pulse pressure, the difference between systolic and diastol
 
 ## Uncertain tails
 
-A test can warn us reliably about one extreme even if we have little information about the other. At [Step 13](direction.md), we kept such readings only when the well-supported direction was a concern in its own right, covered at least half the distribution and agreed with the ordering between the endpoints.
+A test can warn us reliably about one extreme even if we have little information about the other. At [Step 13](https://github.com/nopara73/LongevityWorldClock/blob/v2026-12-25.5/docs/direction.md), we kept such readings only when the well-supported direction was a concern in its own right, covered at least half the distribution and agreed with the ordering between the endpoints.
 
 Here we required evidence on **both sides of every fitted turn**. A curve with no turn faced the same rule as before. This check changes the list of finalists only. We didn’t use it to choose or refit the equations.
 
