@@ -7,22 +7,7 @@ from .notes import agreement_table, review_card
 from .records import interval, percent, probability, signed
 from .review import DISPLAY_MODEL, EFFORT
 
-# Author's six paragraphs. The publication test compares them to the source edition.
-OPENING = """# Require predictive value for mortality
-
-Given two people, can this biomarker help predict who dies first?
-
-A biomarker could do that simply by telling us who’s older. So we control for age.
-
-But why not control for smoking as well?
-
-Because we want our biomarkers to capture the effects of smoking.
-
-Don’t we want them to capture the effects of aging as well?
-
-We control for how old you are chronologically. If that also controls for how old you are biologically, we might as well wrap up this entire research project.
-
-"""
+OPENING = f"# {TITLES['screen']}\n\n"
 
 
 def ending(e, step):

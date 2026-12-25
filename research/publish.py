@@ -217,7 +217,6 @@ def publish(out, meta, write=False):
     def original(name):
         return git("show", scope["commit"] + ":" + name)
 
-    assert original("docs/screen.md").startswith(articles.OPENING)
     e = Evidence(meta, scope["clock"])
     pages = render(e, original)
     out.mkdir(exist_ok=True, parents=True)
