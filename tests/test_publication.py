@@ -231,7 +231,7 @@ Just point your clanker at this repository, tell it what you’d change and let 
         f"[{study.survivors[10]:,} biomarkers]({metadata.reader(INFO, 'step-11/kept')}) remain."
     )
     steps[11], description = steps[11].split("<br>")
-    assert steps[11] == "12. [Require mortality prediction among peers](docs/screen.md)"
+    assert steps[11] == "12. [Require predictive value for mortality](docs/screen.md)"
     assert description == (
         "We can argue endlessly about what constitutes good health. Death leaves considerably less room for interpretation. "
         f"[{study.survivors[11]:,} biomarkers]({metadata.reader(INFO, 'step-12/kept')}) remain."
@@ -279,8 +279,8 @@ Just point your clanker at this repository, tell it what you’d change and let 
     assert "inventory" in steps[0] and "years" in steps[-1]
     assert GROUPS[11] == "What makes a longevity biomarker?"
     assert generated["docs/screen.md"].startswith(
-        "# Require mortality prediction among peers\n\n"
-        + "Given two people, can we predict which one will die first using this biomarker alone?\n\nA biomarker could do that simply by telling us who’s older. So we control for age.\n\nBut why not control for smoking as well?\n\nBecause we want our biomarkers to capture the effects of smoking.\n\nDon’t we want them to capture the effects of aging as well? Isn’t that the whole point of a biological aging clock?\n\nWe control for how old you are chronologically. If that also controls for how old you are biologically, we might as well wrap up this entire research project."
+        "# Require predictive value for mortality\n\n"
+        + "Given two people, can we predict which one will die first using this biomarker alone?\n\nA biomarker could do that simply by telling us who’s older. So we control for age.\n\nBut why not control for smoking as well?\n\nBecause we want our biomarkers to capture the effects of smoking.\n\nDon’t we want them to capture the effects of aging as well?\n\nWe control for how old you are chronologically. If that also controls for how old you are biologically, we might as well wrap up this entire research project."
         + "\n\n"
     )
     assert (

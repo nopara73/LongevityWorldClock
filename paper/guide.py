@@ -369,7 +369,7 @@ def guide(info, study):
 
     Because we want our biomarkers to capture the effects of smoking.
 
-    Don’t we want them to capture the effects of aging as well? Isn’t that the whole point of a biological aging clock?
+    Don’t we want them to capture the effects of aging as well?
 
     We control for how old you are chronologically. If that also controls for how old you are biologically, we might as well wrap up this entire research project.
 

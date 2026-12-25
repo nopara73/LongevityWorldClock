@@ -24,7 +24,7 @@ CHAPTERS = [
     ("Require a recommended use", "recognition", "Recommended use"),
     ("Require a dedicated systematic review or meta-analysis", "reviews", "Reviews"),
     ("Acquire age and mortality data", "surveys", "Data"),
-    ("Require mortality prediction among peers", "screen", "Mortality"),
+    ("Require predictive value for mortality", "screen", "Mortality"),
     ("Require consistency with established medical knowledge", "direction", "Medical evidence"),
     ("Count the readings behind each biomarker", "model", "Inputs"),
     ("Estimate missing measurements and check the estimates", "missing", "Missing readings"),
