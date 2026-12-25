@@ -1,21 +1,48 @@
 # Fit a score that ranks mortality risk
 
-We need to learn how much each reading contributes to the score. Our only clue about the right order for two men aged 55 comes from their follow-up. If the first died while the second was still alive, we want the first man’s total to be higher.
+We want the person who dies first to have the higher score.
 
-Moving the first man’s score from just below the second man’s to just above it changes the credit for that pair from zero to one. While the order stays the same the C-index gives no hint which adjustment helped. To learn from smaller changes we used a penalty that falls smoothly as the first man’s score rises relative to the second’s.
+Each biomarker contributes points. We learn how many by trying to get the order right for as many [pairs of people the same age](screen.md) as possible.
 
-| First man’s score minus second man’s | Credit in C | Fitting penalty |
-|---:|---:|---:|
-| −1 | 0 | 1.313 |
-| 0 | ½ | 0.693 |
-| +1 | 1 | 0.313 |
+### Where the points come from
 
-We calculated this penalty as ln(1 + exp(−difference)) and minimized its weighted average across pairs. We also penalized large contributions, sharp bends and reliance on uncertain estimates. We judged the resulting rankings by the actual C-index.
+Take systolic blood pressure. Going from 90 to 100 mmHg might mean something quite different from going from 150 to 160. So we let the points follow a curve.
 
-We learned a curve for each test. A change in systolic pressure from 90 to 100 mmHg can have a different effect from a change from 150 to 160. Where we had enough distinct values, we used five points in the training distribution to shape each curve. Beyond the outer points, the fitted contribution can rise or level off as a reading becomes more extreme.
+We fit all the curves together. That lets us ask how much blood pressure adds once we already know the other readings.
 
-[How the coefficients and penalties were fitted](fitting.md)
+Here’s how the [woman in the calculator](women.md#how-the-curves-add-up) gets her score.
 
-Explore the evidence · [Men](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.3#fit/men) · [Women](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.3#fit/women)
+| Reading | Points |
+|---|---:|
+| Systolic blood pressure of 118 mmHg | −0.0019 |
+| Resting pulse of 68 beats per minute | −0.0860 |
+| Waist of 78 cm | −0.0311 |
+| Other 17 terms combined | −0.2700 |
+| **Total** | **−0.3890** |
+
+**These points only tell us the order.** A score below zero puts her at lower predicted risk than a woman who scores zero. We’ll [convert the total to years](years.md) at the end.
+
+<details>
+<summary>How we learned the curves</summary>
+
+Suppose the equation puts two people in the wrong order. A small adjustment brings their scores closer together. The C-index gives us no credit until they tie or switch places.
+
+To learn from those small improvements, we used a penalty that gets smaller as the score of the person who died first rises relative to the other score.
+
+| Score of the person who died first | Credit in the C-index | Penalty during fitting |
+|---|---:|---:|
+| One point lower | 0 | 1.313 |
+| Equal | ½ | 0.693 |
+| One point higher | 1 | 0.313 |
+
+For a score difference of d, the penalty is ln(1 + exp(−d)). We minimized the weighted average across pairs while discouraging large contributions, sharp bends and reliance on uncertain estimates. We used the C-index to judge the resulting rankings.
+
+Where possible, we used five points along the range of training values to shape each curve. Beyond the outer points, a more extreme reading can raise the score or leave it flat.
+
+[How we fitted the curves](fitting.md#estimate-a-separate-mortality-curve-per-term)
+
+</details>
+
+Explore the evidence · [Men](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.4#fit/men) · [Women](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.4#fit/women)
 
 [Next → Find how few readings keep 95% of the gain over chance](panel.md)

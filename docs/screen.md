@@ -30,9 +30,9 @@ Sometimes the risk is higher at both ends of the scale. To allow for that, we fi
 
 | Biomarker | Men | Women |
 |---|---|---|
-| Strongest grip | [60.2%](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.3#test/53/men) · Passed | [55.8%](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.3#test/53/women) · Excluded |
-| Sleep Regularity Index | [65.1%](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.3#test/75/men) · Excluded | [68.6%](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.3#test/75/women) · Excluded |
-| Systolic blood pressure | [54.1%](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.3#test/7/men) · Passed | [56.2%](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.3#test/7/women) · Passed |
+| Strongest grip | [60.2%](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.4#test/53/men) · Passed | [55.8%](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.4#test/53/women) · Excluded |
+| Sleep Regularity Index | [65.1%](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.4#test/75/men) · Excluded | [68.6%](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.4#test/75/women) · Excluded |
+| Systolic blood pressure | [54.1%](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.4#test/7/men) · Passed | [56.2%](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.4#test/7/women) · Passed |
 
 ### Why we kept blood pressure and dropped sleep regularity
 
@@ -72,19 +72,19 @@ We applied the Benjamini–Hochberg correction separately in each sex. We requir
 
 In 31 of 334 tests we lacked enough data for the second check. We set those results aside as inconclusive.
 
-Of the 169 biomarkers, **[94](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.3#step-12/kept) passed** in at least one sex and [75](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.3#step-12/lost) fell out. We kept [79](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.3#step-12/kept?sex=men) for men and [76](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.3#step-12/kept?sex=women) for women.
+Of the 169 biomarkers, **[94](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.4#step-12/kept) passed** in at least one sex and [75](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.4#step-12/lost) fell out. We kept [79](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.4#step-12/kept?sex=men) for men and [76](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.4#step-12/kept?sex=women) for women.
 
-[Men’s curves](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.3#step-12/all?sex=men) · [Women’s curves](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.3#step-12/all?sex=women)
+[Men’s curves](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.4#step-12/all?sex=men) · [Women’s curves](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.4#step-12/all?sex=women)
 
 ## Painful losses
 
-- [Fast walking speed](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.3#test/6860) (both sexes) — We had just 22 pairs of men and 15 pairs of women.
-- [Five fast chair rises](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.3#test/911) (both sexes) — We got 55.6% right in men and 58.5% in women. Neither result gave us much confidence.
-- [Resting heart rate variability (RMSSD)](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.3#test/6462) (both sexes) — We could test the prediction on only 22 pairs of men. In women we couldn’t learn the curve in one group and test it in another.
-- [LDL cholesterol](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.3#test/93) (both sexes) — We got 46.2% right in men and 50.5% in women, close to the 50% we’d expect by chance.
-- [Total testosterone](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.3#test/138) (both sexes) — Predictions were barely above chance in men (52.5%) and women (53.4%).
-- [Combined grip strength](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.3#test/7074/women) (women) — Adding up the best effort from each hand worked in men. In women the evidence was too weak.
-- [Apolipoprotein B](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.3#test/98) (both sexes) — We got 53.1% right in men and 55.0% in women. Neither result passed the second test.
-- [Mini-Mental State Examination](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.3#test/884) (both sexes) — This test of memory and thinking scored 77.0% in men on just 63 pairs. In women the adjusted p-value was 0.0527, just above our cutoff of 0.05.
+- [Fast walking speed](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.4#test/6860) (both sexes) — We had just 22 pairs of men and 15 pairs of women.
+- [Five fast chair rises](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.4#test/911) (both sexes) — We got 55.6% right in men and 58.5% in women. Neither result gave us much confidence.
+- [Resting heart rate variability (RMSSD)](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.4#test/6462) (both sexes) — We could test the prediction on only 22 pairs of men. In women we couldn’t learn the curve in one group and test it in another.
+- [LDL cholesterol](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.4#test/93) (both sexes) — We got 46.2% right in men and 50.5% in women, close to the 50% we’d expect by chance.
+- [Total testosterone](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.4#test/138) (both sexes) — Predictions were barely above chance in men (52.5%) and women (53.4%).
+- [Combined grip strength](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.4#test/7074/women) (women) — Adding up the best effort from each hand worked in men. In women the evidence was too weak.
+- [Apolipoprotein B](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.4#test/98) (both sexes) — We got 53.1% right in men and 55.0% in women. Neither result passed the second test.
+- [Mini-Mental State Examination](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.4#test/884) (both sexes) — This test of memory and thinking scored 77.0% in men on just 63 pairs. In women the adjusted p-value was 0.0527, just above our cutoff of 0.05.
 
 [Next → Require consistency with established medical knowledge](direction.md)

@@ -1,45 +1,63 @@
 # Require consistency with established medical knowledge
 
-A curve can predict who dies first and still point us toward a harmful target. If people with an illness have low readings, the model may reward higher values even when raising them would be dangerous.
+[Body weight](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.4#test/19) helped predict who died first. Does that mean the clock should give you a better score for losing weight?
 
-For each measurement, we used [published medical evidence](eligibility.md#medical-evidence) to specify what would be cause for concern. For some tests only a range made sense. For others we could defend a direction. We excluded measurements with no defensible interpretation.
+You could lose fat. You could also lose muscle. The scale can’t tell the difference.
 
-### The same shape can lead to two decisions
+**We dropped body weight as a target.** We can still use it to calculate other biomarkers.
 
-The curve for [body mass index](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.3#test/27) dipped near 26.0 kg/m² in [men](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.3#test/27/men) and 23.9 in [women](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.3#test/27/women). Both curves predicted mortality. To justify using a range, we also needed evidence on each side of the dip.
+For each test we checked what [medical evidence](eligibility.md#medical-evidence) gave us reason to worry about. High readings? Low readings? Both? We only kept a test when the pattern of deaths made sense in light of that evidence.
 
-We compared people on the same side of the dip, still matching age and study wave. Below the dip, does the person with the lower body mass index tend to die first? Above it, does the person with the higher index tend to die first?
+### When both extremes matter
 
-| Side of the dip | Men · C (interval) | Women · C (interval) |
+For [body mass index](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.4#test/27) (BMI), we expected higher risk at both ends. That’s also what the curves suggested. The curves dipped near 26.0 kg/m² in [men](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.4#test/27/men) and 23.9 kg/m² in [women](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.4#test/27/women).
+
+We checked each half of the curve separately.
+
+| Among people with… | Who tended to die first? | Men | Women |
+|---|---|---|---|
+| Low BMI | The person with the lower BMI | Supported | Uncertain |
+| High BMI | The person with the higher BMI | Supported | Supported |
+
+**BMI passed in men only.** In women, we couldn’t tell whether the pattern at the low end was real. That doesn’t establish a difference between men and women. Neither curve tells us anyone’s ideal weight.
+
+### When one side is enough
+
+For [systolic blood pressure in women](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.4#test/7/women), we had clear evidence that higher readings predicted earlier death. We could make sense of that finding on its own. We kept the measurement and marked the low end as uncertain.
+
+For [blood urea nitrogen](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.4#test/110), high readings concerned us because they can signal kidney problems. Only the low end showed a clear pattern in our data. We dropped it.
+
+<details>
+<summary>How much evidence did we need on each side?</summary>
+
+We compared people on the same side of the dip, matching age, sex and study round as before. Here’s how often the ordering in the BMI table was right.
+
+| BMI | Men · C-index and interval | Women · C-index and interval |
 |---|---:|---:|
-| Lower | 0.566  (0.529, 0.603) | 0.558  (0.498, 0.616) |
-| Higher | 0.566  (0.533, 0.599) | 0.561  (0.533, 0.589) |
+| Low | 56.6% (52.9%–60.3%) | 55.8% (49.8%–61.6%) |
+| High | 56.6% (53.3%–59.9%) | 56.1% (53.3%–58.9%) |
 
-The intervals allow for the different places we could have split the curve. Only the lower side in women includes 0.50. We kept body mass index for men alone. The difference in decisions doesn’t establish a sex difference, and neither dip identifies an ideal weight.
+We allowed for the different places we could split the curve. We required the whole interval to sit above 50%. Only the low end in women missed that mark.
 
-### When only one side is clear
+Why tolerate an uncertain bend? In [a simulation](criteria.md#which-shapes-did-we-recover), we made risk fall and then stay flat. The fitted curve still turned upward in 24 of 40 trials.
 
-A bend can be a fitting error. In [a simulation](criteria.md#which-shapes-did-we-recover) where risk fell and then stayed flat, the curve turned upward in 24 of 40 trials.
+To keep a measurement on the strength of one side alone, that side had to make medical sense by itself, reach at least the median and agree with the direction from one end of the curve to the other.
 
-A single side can suffice when the medical evidence supports that direction on its own. We required it to cover at least as far as the median and agree with the ordering from one end of the curve to the other.
+[Requiring evidence on both sides of every turn](sensitivity.md#uncertain-tails) would leave 38 of the 58 biomarkers.
 
-In [women’s systolic pressure](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.3#test/7/women), the evidence supported concern about high pressure. The small bend at low pressure was inconclusive. We kept the reading and flagged the uncertainty. For [blood urea nitrogen](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.3#test/110), only the low side was clear. That would miss the concern about high values in kidney disease. We excluded it in both sexes.
+[Decision rules](criteria.md#medical-interpretation) · [Medical evidence for each decision](eligibility.md#medical-evidence)
 
-We also checked how much the list depended on that judgment. [Requiring evidence on both sides of every turn](sensitivity.md#uncertain-tails) would leave 38 of the 58 biomarkers.
+</details>
 
-| At this step | Men | Women | Either sex | Dropped from either-sex total |
-|---|---:|---:|---:|---:|
-| [Medical evidence](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.3#step-13) | [45](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.3#step-13/kept?sex=men) | [43](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.3#step-13/kept?sex=women) | [58](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.3#step-13/kept) | [36](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.3#step-13/lost) |
-
-[How we checked each side](criteria.md#medical-interpretation) · [All medical expectations and decisions](eligibility.md#medical-evidence)
+Of the 94 biomarkers that predicted mortality, **[58](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.4#step-13/kept) passed** in at least one sex and [36](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.4#step-13/lost) fell out. We kept [45](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.4#step-13/kept?sex=men) for men and [43](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.4#step-13/kept?sex=women) for women.
 
 ## Painful losses
 
-- [Body weight](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.3#test/19) (both sexes) — Height, muscle and fat contribute to weight. A general direction of improvement is hard to defend.
-- [Fat-free mass index](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.3#test/36) (both sexes) — Earlier death at both ends. We could justify concern about low lean mass but could not justify penalizing high values of this estimate.
-- [Blood urea nitrogen](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.3#test/110) (both sexes) — High values can signal impaired kidney function. Only the association with low values was clear.
-- [Rate-corrected QT interval](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.3#test/545) (both sexes) — The data favored shorter intervals. A pathologically short interval is also a concern.
-- [Body mass index](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.3#test/27/women) (women) — The low end of the curve remained uncertain. We needed evidence for both ends.
-- [Diastolic blood pressure](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.3#test/8/women) (women) — The curve passed the overall test, but neither side of its dip gave clear evidence alone.
+- [Body weight](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.4#test/19) (both sexes) — Losing muscle and losing fat can look the same on a scale.
+- [Fat-free mass index](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.4#test/36) (both sexes) — People at both extremes tended to die earlier. We couldn’t justify giving someone a worse score for having more lean mass.
+- [Blood urea nitrogen](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.4#test/110) (both sexes) — High values can signal impaired kidney function. Only the association with low values was clear.
+- [Rate-corrected QT interval](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.4#test/545) (both sexes) — Our predictions favored shorter intervals, even though an unusually short interval on an ECG can also be a warning sign.
+- [Body mass index](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.4#test/27/women) (women) — We found a clear pattern at high BMI only. We needed evidence at both ends.
+- [Diastolic blood pressure](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.4#test/8/women) (women) — The whole curve predicted mortality. When we checked low and high readings separately, neither result was clear.
 
 [Next → Count the readings behind each biomarker](model.md)

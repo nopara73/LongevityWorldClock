@@ -1,31 +1,61 @@
 # Convert the mortality score to years
 
-A mortality score tells us which person the equation ranks higher. It has no natural unit. We chose to express it in years by comparing a person with people of the same sex at each age.
+The [woman in our example](women.md#how-the-curves-add-up) has a score of **−0.3890**. How old does that make her?
 
-Take the [woman in the calculator example](women.md). Her systolic blood pressure of 118 mmHg contributes -0.001863. Adding all 20 terms gives **-0.388957**. The equation ranks the person with the higher score as more likely to die first.
+We can’t just look for the age where her score is typical. She scores below the median at **every age** in our reference population.
 
-[Follow the men’s example](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.3#years/men) · [Follow the women’s example](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.3#years/women)
+Instead, we count what fraction of women at each age had a lower score than hers. The higher her score, the more years those fractions add.
 
-If we looked for an age group where her score was typical, we’d find none. She scores below the median at **every** age in our reference population.
+### How she gets 21.6 years
 
-Imagine one room for each age from 18 to 79, all with the same number of women. In each room, count the fraction who score below her. In the room of 20-year-olds, 11.5% do. That room adds 0.115 years. Start at 18, add all 62 fractions and then add a projection for ages 80 and up.
+Start at 18. Compare her with women aged 18, then 19, then 20, all the way through 79. Each age group can add up to one year.
 
-**18 + 3.62613 + 0.00474 ≈ 21.6 years** · [See every addition](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.3#distribution/women)
+Among 20-year-olds, **11.5%** scored lower than she did. That adds **0.115 years**. We do the same calculation at every age.
 
-Some older adults score lower than a typical 20-year-old. Those older groups contribute to the total too. The median clock reading at age 20 is **36.6** years for men and **39.6** for women.
+| | Years |
+|---|---:|
+| Starting age | 18 |
+| [Add up the fractions for ages 18–79](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.4#distribution/women) | +3.626 |
+| Add the projected contribution from ages 80 and up | +0.005 |
+| **Clock reading** | **21.6** |
 
-At ages 18–19, an estimated 1.4% of men and 9.7% of women scored above 80 years, including people with estimated readings. At those ages we couldn’t establish better-than-chance mortality ranking. A high reading does not tell us that a teenager has the risk of an 80-year-old.
+We compare men with other men in the same way. **You never enter your own age.**
 
-We also checked pregnancy separately in the 1999–2018 US surveys. At ages 20–44 the median reading was 78.6 years for pregnant women and 41.4 for other women with known status. Every comparison involved estimated tests. **The clock is unsuitable during pregnancy.** [See which terms account for the difference](interpretation.md#pregnancy).
+[Follow the men’s example](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.4#years/men) · [Follow the women’s example](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.4#years/women)
 
-- **Who’s in each room?** We chose a single reference population, the US health surveys from 1988 to 2018. That way, the mix of countries doesn’t change with age.
-- **Missing readings.** A single estimate can squeeze scores toward the middle. We drew 1,024 possible profiles per person using age and available measurements. We used the same underlying measurements for related calculations, so waist divided by height agrees with the waist and height in the profile. Tests missing from an entire survey depend on what we can learn elsewhere. Simulating more profiles reduces numerical noise. It can’t recover a relationship the data never identified. The personal calculation requires all readings and never asks for age. [Men](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.3#recovery/men) · [Women](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.3#recovery/women)
-- **Beyond 79.** We projected the trend at 55–79 upward without a ceiling. The answer at high scores depends strongly on that assumption. Change it and see how much the result moves. [Men](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.3#projection/men) · [Women](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.3#projection/women)
+### Why a typical 20-year-old can score much older
 
-We checked the conversion on all 132,124 internal and later test pairs. Before display rounding, every pair kept its original ranking. The scale describes a position in these reference groups. It cannot tell you how long you’ll live or what a treatment would change.
+Plenty of people over 20 have lower scores than a typical 20-year-old. Each of those older age groups still adds something.
+
+At age 20, the median clock reading was **36.6 years for men** and **39.6 for women**.
+
+The number tells you where your score falls among people of different ages. It can’t tell you how long you’ll live or how many years a treatment might buy you.
+
+### Where the number can mislead
+
+- **Ages 18–19.** We couldn’t establish that the clock predicted mortality better than chance here. An estimated 1.4% of men and 9.7% of women scored above 80. That doesn’t mean they faced the same risk as 80-year-olds.
+- **Pregnancy.** Among women aged 20–44, the median was 78.6 years during pregnancy and 41.4 for those known not to be pregnant. Every comparison involved estimated readings. **The clock is unsuitable during pregnancy.** [See which terms made the difference](interpretation.md#pregnancy).
+- **High scores.** From 80 onward, we extend the trend we observed at ages 55–79. There’s no ceiling. At very high scores the result depends heavily on that projection. Try changing it for [men](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.4#projection/men) or [women](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.4#projection/women).
 
 <details>
-<summary>Look up a few scores and compare the two ways of estimating missing tests</summary>
+<summary>Whose scores did we compare her with?</summary>
+
+We used US health surveys from 1988 to 2018 so the mix of countries wouldn’t change with age. We gave each age equal weight. The pregnancy check used the 1999–2018 surveys.
+
+Filling in each missing reading with a single estimate would bunch scores toward the middle. Instead, we generated 1,024 possible profiles for each participant using their age and recorded measurements. We kept the measurements we knew. Calculations that shared an ingredient used the same value for it.
+
+We had to estimate sedimentation rate for every woman in this reference population. Generating more profiles can’t tell us whether the relationships we learned from an earlier survey still held decades later.
+
+We used age to build the reference groups. Once we fixed the scale, we needed only the person’s sex and complete measurements to calculate their result.
+
+We checked 132,124 pairs across both test samples. Before rounding for display, converting to years preserved the order of every pair.
+
+Check the estimates · [Men](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.4#recovery/men) · [Women](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.4#recovery/women)
+
+</details>
+
+<details>
+<summary>Look up a score on either scale</summary>
 
 | Score | Men · years | Women · years |
 |---:|---:|---:|
@@ -40,9 +70,14 @@ We checked the conversion on all 132,124 internal and later test pairs. Before d
 
 The two equations use different score scales. Equal scores in the table do not imply equal risk across sexes.
 
+</details>
+
+<details>
+<summary>How sensitive are the ages to the way we estimate missing readings?</summary>
+
 In a few cases, no value we could draw for a missing reading would keep a calculated index inside its training range. We kept the measured inputs and used the same [curve beyond the training range](scale.md) as the calculator. The affected indices and counts were A Body Shape Index (ABSI) · men (1) and Geriatric Nutritional Risk Index · women (2).
 
-We also held the score fixed within each sex and changed how we built the reference. The left column gives the age when we filled each gap with one estimate. The next columns show what happened when we allowed 1,024 possible profiles instead. The intervals cover sampling uncertainty in the change.
+We kept each score fixed and changed how we estimated missing readings in the reference population. The first column gives the result with one estimate per person. The other columns show what happened when we used 1,024 possible profiles instead. The intervals describe sampling uncertainty in the change.
 
 | One estimate · years | Men · profiles | Change (95% CI) | Women · profiles | Change (95% CI) |
 |---:|---:|---:|---:|---:|
