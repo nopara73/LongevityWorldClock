@@ -4,7 +4,7 @@ A participant can contribute to a study of one biomarker and have no measurement
 
 The first two numeric columns count examinations at ages 20–79. A link requires both vital status and a follow-up time. The last four columns cover the joint development sample only. The 2015–18 US surveys supplied a later test. For survival ranking we compare people within the same study and wave.
 
-[Examine enrollment and follow-up](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.4#surveys) · [All studies and their roles](surveys.md#databases) · [Selection and uncertainty](criteria.md)
+[Examine enrollment and follow-up](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.5#surveys) · [All studies and their roles](surveys.md#databases) · [Selection and uncertainty](criteria.md)
 
 | Study | Examined | Linked | Men | Pairs | Women | Pairs |
 |---|---:|---:|---:|---:|---:|---:|
@@ -252,11 +252,11 @@ We checked how the individual curves that passed Step 12 ranked patients of the 
 
 | Reading | Sex | People | Deaths | Pairs | C (95% CI) |
 |---|---|---:|---:|---:|---:|
-| [Total cholesterol](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.4#test/95/men) | Men | 35 | 21 | 6 | 0.500  (0.051, 0.949) |
-| [Total bilirubin](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.4#test/122/men) | Men | 44 | 24 | 8 | 0.562  (0.059, 0.964) |
-| [Albumin](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.4#test/123/men) | Men | 44 | 24 | 8 | 0.812  (0.229, 0.984) |
-| [Albumin](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.4#test/123/women) | Women | 374 | 137 | 929 | 0.718  (0.649, 0.778) |
-| [Triglycerides (routine serum panel)](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.4#test/1235/women) | Women | 247 | 92 | 379 | 0.649  (0.549, 0.738) |
+| [Total cholesterol](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.5#test/95/men) | Men | 35 | 21 | 6 | 0.500  (0.051, 0.949) |
+| [Total bilirubin](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.5#test/122/men) | Men | 44 | 24 | 8 | 0.562  (0.059, 0.964) |
+| [Albumin](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.5#test/123/men) | Men | 44 | 24 | 8 | 0.812  (0.229, 0.984) |
+| [Albumin](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.5#test/123/women) | Women | 374 | 137 | 929 | 0.718  (0.649, 0.778) |
+| [Triglycerides (routine serum panel)](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.5#test/1235/women) | Women | 247 | 92 | 379 | 0.649  (0.549, 0.738) |
 
 Only a few pairs of men could be compared. In women, both intervals were above chance. These intervals treat the curves as fixed, with no correction across these checks. The results concern people with this particular illness and do not validate the complete clock.
 

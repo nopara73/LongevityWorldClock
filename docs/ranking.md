@@ -43,6 +43,6 @@ Where possible, we used five points along the range of training values to shape 
 
 </details>
 
-Explore the evidence · [Men](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.4#fit/men) · [Women](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.4#fit/women)
+Explore the evidence · [Men](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.5#fit/men) · [Women](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.5#fit/women)
 
 [Next → Find how few readings keep 95% of the gain over chance](panel.md)

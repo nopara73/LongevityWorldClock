@@ -10,7 +10,7 @@ We gave the extremes more say. For each biomarker, we gave equal weight to three
 
 ### Did the same bend show up again?
 
-[Red cell distribution width](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.4#test/106) tells us how much red blood cells vary in size. In women, the score fell as this reading rose, then started climbing again.
+[Red cell distribution width](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.5#test/106) tells us how much red blood cells vary in size. In women, the score fell as this reading rose, then started climbing again.
 
 We left out a fifth of the people at a time and fitted the equation again.
 
@@ -32,7 +32,7 @@ Take the [woman from Step 17](ranking.md). Suppose we change her waist measureme
 | Waist circumference alone | +0.0211 |
 | Waist and all four calculations that use it | **+0.3237** |
 
-[Try changing her waist measurement](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.4#bends/women?input=waist). This shows how the equation responds when everything else stays the same. It can’t tell us what losing weight would do to her health.
+[Try changing her waist measurement](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.5#bends/women?input=waist). This shows how the equation responds when everything else stays the same. It can’t tell us what losing weight would do to her health.
 
 <details>
 <summary>How we chose how much each curve could bend</summary>
@@ -47,6 +47,6 @@ We designed this check knowing how the equations had performed in both test samp
 
 </details>
 
-Explore the evidence · [Men](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.4#bends/men) · [Women](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.4#bends/women)
+Explore the evidence · [Men](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.5#bends/men) · [Women](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.5#bends/women)
 
 [Next → Test the equations on people held out of training](performance.md)

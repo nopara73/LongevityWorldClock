@@ -1,6 +1,6 @@
 # Estimate missing measurements and check the estimates
 
-Some studies measured [waist circumference](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.4#test/20). Another measured how fast red blood cells settle in a tube, a blood test called the [erythrocyte sedimentation rate](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.4#test/135) (ESR).
+Some studies measured [waist circumference](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.5#test/20). Another measured how fast red blood cells settle in a tube, a blood test called the [erythrocyte sedimentation rate](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.5#test/135) (ESR).
 
 **No woman in the training data had both.**
 
@@ -16,7 +16,7 @@ We used albumin and other shared measurements to estimate how the missing tests 
 
 ### How close did we get?
 
-We tried to predict who died first in pairs drawn from 12,033 men. First we used their recorded [BMI](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.4#test/27). Then we hid those readings, estimated them from other tests and tried again on the same pairs.
+We tried to predict who died first in pairs drawn from 12,033 men. First we used their recorded [BMI](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.5#test/27). Then we hid those readings, estimated them from other tests and tried again on the same pairs.
 
 | What we used | Predictions correct |
 |---|---:|
@@ -47,6 +47,6 @@ In the individual test above, the correlation between the measured and estimated
 
 We used estimates for research. **The calculator requires every reading.**
 
-Explore the evidence · [Men](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.4#gaps/men) · [Women](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.4#gaps/women)
+Explore the evidence · [Men](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.5#gaps/men) · [Women](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.5#gaps/women)
 
 [Next → Group biomarkers that carry similar information](groups.md)

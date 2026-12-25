@@ -2,7 +2,7 @@
 
 If you entered your waist measurement four times, should it have more say in your score?
 
-Something similar can happen when we use [waist circumference](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.4#test/20) alongside [waist divided by height](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.4#test/31). People with a larger waist tend to have a larger ratio too.
+Something similar can happen when we use [waist circumference](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.5#test/20) alongside [waist divided by height](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.5#test/31). People with a larger waist tend to have a larger ratio too.
 
 We grouped measurements that told us much the same thing. **The more information they shared, the less weight we gave each one during training.**
 
@@ -31,6 +31,6 @@ Before grouping, we removed typical age patterns and differences between surveys
 
 </details>
 
-Explore the evidence · [Men](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.4#groups/men) · [Women](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.4#groups/women)
+Explore the evidence · [Men](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.5#groups/men) · [Women](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.5#groups/women)
 
 [Next → Fit a score that ranks mortality risk](ranking.md)

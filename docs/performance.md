@@ -58,8 +58,8 @@ Here’s the closest we came to testing the complete equations directly. The las
 
 | | Measured terms | Readings | People | Pairs | C-index with measured terms | Change (95% interval) |
 |---|---:|---:|---:|---:|---:|---:|
-| [Men](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.4#direct/men) | 17 of 17 | 14 | 2,418 | 3,978 | 0.706  (0.645, 0.761) | 0.000  (0.000, 0.000) |
-| [Women](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.4#direct/women) | 19 of 20 | 16 | 2,199 | 4,030 | 0.621  (0.535, 0.699) | −0.001  (−0.005, +0.003) |
+| [Men](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.5#direct/men) | 17 of 17 | 14 | 2,418 | 3,978 | 0.706  (0.645, 0.761) | 0.000  (0.000, 0.000) |
+| [Women](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.5#direct/women) | 19 of 20 | 16 | 2,199 | 4,030 | 0.621  (0.535, 0.699) | −0.001  (−0.005, +0.003) |
 
 </details>
 
@@ -72,10 +72,10 @@ Each row covers different people. The C-index is the fraction of pairs ranked co
 
 | | Selection | Readings | People | Deaths | Pairs | C-index (95% interval) |
 |---|---|---:|---:|---:|---:|---:|
-| [Men](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.4#direct/men) | 90% target | 8 | 3,346 | 851 | 14,442 | 0.680  (0.634, 0.723) |
-| [Women](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.4#direct/women) | 90% target | 12 | 2,224 | 412 | 4,140 | 0.617  (0.528, 0.698) |
-| [Men](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.4#direct/men) | Common readings | 5 | 6,922 | 1,625 | 22,255 | 0.661  (0.614, 0.705) |
-| [Women](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.4#direct/women) | Common readings | 7 | 6,997 | 1,207 | 17,486 | 0.614  (0.580, 0.646) |
+| [Men](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.5#direct/men) | 90% target | 8 | 3,346 | 851 | 14,442 | 0.680  (0.634, 0.723) |
+| [Women](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.5#direct/women) | 90% target | 12 | 2,224 | 412 | 4,140 | 0.617  (0.528, 0.698) |
+| [Men](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.5#direct/men) | Common readings | 5 | 6,922 | 1,625 | 22,255 | 0.661  (0.614, 0.705) |
+| [Women](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.5#direct/women) | Common readings | 7 | 6,997 | 1,207 | 17,486 | 0.614  (0.580, 0.646) |
 
 </details>
 
@@ -102,10 +102,10 @@ We compared each alternative with the published clock on identical pairs, allowi
 
 | Explore the results | Men | Women |
 |---|---|---|
-| Short equation, full equation and straight lines | [Compare](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.4#results/men) | [Compare](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.4#results/women) |
-| Equations with every input measured | [Check](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.4#direct/men) | [Check](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.4#direct/women) |
-| Remove early deaths or change assumptions | [Test](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.4#robust/men) | [Test](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.4#robust/women) |
-| Leave out studies or recommendations | [Compare](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.4#changes/men) | [Compare](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.4#changes/women) |
+| Short equation, full equation and straight lines | [Compare](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.5#results/men) | [Compare](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.5#results/women) |
+| Equations with every input measured | [Check](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.5#direct/men) | [Check](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.5#direct/women) |
+| Remove early deaths or change assumptions | [Test](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.5#robust/men) | [Test](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.5#robust/women) |
+| Leave out studies or recommendations | [Compare](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.5#changes/men) | [Compare](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.5#changes/women) |
 
 </details>
 
