@@ -1,6 +1,6 @@
 # Require a medically defensible direction of improvement
 
-According to the [fitted curve](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.1/#test/20/men), men aged 60 with a 108 cm waist lived longer on average than men of the same age with a 90 cm waist.
+According to the [fitted curve](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#test/20/men), men aged 60 with a 108 cm waist lived longer on average than men of the same age with a 90 cm waist.
 
 Should a man with a 90 cm waist try to make it larger? Step 12 compared different men. It can’t tell us what would happen if one man gained weight.
 
@@ -10,7 +10,7 @@ We exclude relationships that contradict established medical knowledge or where 
 
 We translated each curve into a short description. When both sexes passed Step 12, we showed the two results together. We asked GPT-6.3 Astra to judge each sex separately. Here is the complete example, followed by the model’s answers.
 
-**[Waist circumference](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.1/#review/20/men)**
+**[Waist circumference](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/20/men)**
 
 For waist circumference, survival was longest near 108 cm in men. Both lower and higher readings were associated with shorter survival. Smaller waist circumference was associated with longer survival, down to 69.4 cm in women.
 
@@ -46,7 +46,7 @@ This measures how often the model repeated itself. No clinician independently re
 
 ### Painful losses
 
-**[Total cholesterol](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.1/#review/95/men)**
+**[Total cholesterol](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/95/men)**
 
 For total cholesterol, survival was longest near 232 mg/dL in men. Both lower and higher readings were associated with shorter survival. Higher total cholesterol was associated with longer survival, up to 248 mg/dL in women. The apparent decrease in survival above that value was uncertain.
 
@@ -58,7 +58,7 @@ Although lowering elevated cholesterol is generally beneficial, intentionally ra
 
 Intentionally increasing total cholesterol toward 248 mg/dL is not generally recommended, as higher atherogenic cholesterol increases cardiovascular risk despite the observed survival association.
 
-**[Serum creatinine](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.1/#review/109/men)**
+**[Serum creatinine](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/109/men)**
 
 Lower serum creatinine was associated with longer survival, down to 0.6 mg/dL in men and 0.44 mg/dL in women.
 
@@ -70,9 +70,9 @@ Lower creatinine can reflect better kidney function, but reductions toward the l
 
 Lower creatinine can indicate better kidney function, but very low levels may reflect reduced muscle mass or malnutrition, making deliberate lowering questionable.
 
-We started with 112 biomarkers with a mortality association. We kept [53 in men](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.1/#step-13/kept?sex=men) and [51 in women](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.1/#step-13/kept?sex=women). 42 passed in both.
+We started with 112 biomarkers with a mortality association. We kept [53 in men](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#step-13/kept?sex=men) and [51 in women](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#step-13/kept?sex=women). 42 passed in both.
 
-**[62 biomarkers](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.1/#step-13/kept) remain.**
+**[62 biomarkers](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#step-13/kept) remain.**
 
 This screening ends here. The [published equations](https://github.com/nopara73/LongevityWorldClock/tree/v2026-12-25.5) use the [screening that produced them](https://github.com/nopara73/LongevityWorldClock/blob/v2026-12-25.5/docs/direction.md).
 

@@ -17,7 +17,7 @@ This step therefore favors strong evidence over strong predictions. A weak predi
 
 ### Pool the data
 
-Take [grip strength](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.1/#test/53/men). We combined readings from 4,678 men in the United States, Costa Rica and Belgium. We’ll follow those men through the calculation. We did the same analysis separately for women.
+Take [grip strength](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#test/53/men). We combined readings from 4,678 men in the United States, Costa Rica and Belgium. We’ll follow those men through the calculation. We did the same analysis separately for women.
 
 Each dot represents one man. The orange dots show when 652 men died. The others show when we last knew each man was alive.
 
@@ -153,7 +153,7 @@ Even if none of the biomarkers mattered, we’d expect a few small p-values by c
 
 We sorted the p-values from smallest to largest. Grip tied with one other test at 0.0012, taking places 79–80. The last result to qualify was number 100. Its p-value of 0.0272 was at or below 0.05 × 100 ÷ 168 = 0.02976. Everything up to that point passed. The 100 qualifying tests account for 101 biomarkers because the shared test passed.
 
-**Grip passed in both sexes.** The adjusted p-value (*q*) was 0.0025 in men and 0.0089 in women. [Sleep regularity](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.1/#test/75) also passed in both sexes (*q* = 0.0133 in men and 0.0118 in women).
+**Grip passed in both sexes.** The adjusted p-value (*q*) was 0.0025 in men and 0.0089 in women. [Sleep regularity](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#test/75) also passed in both sexes (*q* = 0.0133 in men and 0.0118 in women).
 
 These associations come from the people we used to fit the curves. They can reflect differences between study populations and incomplete follow-up. They tell us neither how well we can predict survival in new people nor how much longer someone would live if they trained their grip.
 
@@ -161,14 +161,14 @@ These associations come from the people we used to fit the curves. They can refl
 
 ### Painful losses
 
-- [Five rapid chair rises](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.1/#test/911). The adjusted p-values were 0.2181 in men and 0.0609 in women.
-- [Heart rate variability (RMSSD)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.1/#test/6462). The adjusted p-values were 0.0626 in men and 1.0000 in women.
-- [Cortisol](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.1/#test/1096). We had only 5 people across both sexes. We couldn’t estimate a curve in either.
+- [Five rapid chair rises](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#test/911). The adjusted p-values were 0.2181 in men and 0.0609 in women.
+- [Heart rate variability (RMSSD)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#test/6462). The adjusted p-values were 0.0626 in men and 1.0000 in women.
+- [Cortisol](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#test/1096). We had only 5 people across both sexes. We couldn’t estimate a curve in either.
 
 We could estimate a test for 159 of 169 biomarkers in men and 161 of 167 in women. The rest had insufficient data for this test.
 
-We started with 169 biomarkers with linked readings. We kept [101 in men](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.1/#step-12/kept?sex=men) and [102 in women](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.1/#step-12/kept?sex=women). 91 passed in both.
+We started with 169 biomarkers with linked readings. We kept [101 in men](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#step-12/kept?sex=men) and [102 in women](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#step-12/kept?sex=women). 91 passed in both.
 
-**[112 biomarkers](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.1/#step-12/kept) remain.**
+**[112 biomarkers](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#step-12/kept) remain.**
 
 [Next → Require a medically defensible direction of improvement](direction.md)

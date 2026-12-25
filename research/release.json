@@ -1,11 +1,11 @@
 {
-  "version": "v2026-12-25.1",
+  "version": "v2026-12-25.2",
   "date": "2026-12-25",
-  "source": "c0ce490642fa10aee549c554d8e9d91b7de3a68c",
+  "source": "2d8724cc2f80e14bedd94ecf230439b605aa316a",
   "authors": [
     "nopara73"
   ],
-  "tag": "screening-v2026-12-25.1",
+  "tag": "screening-v2026-12-25.2",
   "clock": "v2026-12-25.5",
   "through": 13
 }

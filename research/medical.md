@@ -6,7 +6,7 @@ Would you generally recommend optimizing this biomarker in the direction suggest
 
 We repeated every request independently. Both explanations appear in the model’s own words. These judgments have no independent clinical validation.
 
-[Find a biomarker](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.1/#step-13/judgments) · [Every disagreement](agreement.md#every-disagreement) · [Step 13](../docs/direction.md) · [How to read the values](methods.md#translating-the-curve-into-readings)
+[Find a biomarker](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#step-13/judgments) · [Every disagreement](agreement.md#every-disagreement) · [Step 13](../docs/direction.md) · [How to read the values](methods.md#translating-the-curve-into-readings)
 
 | Direction supported? | Men | Women | Men, repeat | Women, repeat |
 |---|---:|---:|---:|---:|
@@ -16,7 +16,7 @@ We repeated every request independently. Both explanations appear in the model�
 
 Open a name to see the question, curve and uncertainty. The model’s reasons are unverified judgments about a population association. They do not establish a safe treatment or a personal target.
 
-**[25-Hydroxyvitamin D](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.1/#review/130/men)**
+**[25-Hydroxyvitamin D](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/130/men)**
 
 Higher 25-hydroxyvitamin D was associated with longer survival, up to 79.9 nmol/L in men and 95.8 nmol/L in women. The apparent decrease in survival above those values was uncertain.
 
@@ -34,7 +34,7 @@ Increasing low 25-hydroxyvitamin D levels toward sufficiency is generally advisa
 
 ---
 
-**[A Body Shape Index (ABSI)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.1/#review/6638/men)**
+**[A Body Shape Index (ABSI)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/6638/men)**
 
 Lower ABSI (A Body Shape Index) was associated with longer survival, down to 0.077 m¹¹⁄⁶/kg²⁄³ in men and 0.069 m¹¹⁄⁶/kg²⁄³ in women. The apparent decrease in survival below 0.077 m¹¹⁄⁶/kg²⁄³ in men was uncertain.
 
@@ -52,7 +52,7 @@ Lowering ABSI within the described range is generally advisable because reduced 
 
 ---
 
-**[Absolute Lymphocyte Count](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.1/#review/972/men)**
+**[Absolute Lymphocyte Count](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/972/men)**
 
 Higher lymphocyte count was associated with longer survival, up to 3,670 cells/µL in men and 3,330 cells/µL in women. The apparent decrease in survival above those values was uncertain.
 
@@ -70,7 +70,7 @@ Although low lymphocyte counts can indicate impaired immunity, deliberately incr
 
 ---
 
-**[Absolute Monocyte Count](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.1/#review/973/men)**
+**[Absolute Monocyte Count](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/973/men)**
 
 Lower monocyte count was associated with longer survival, down to 545 cells/µL in men. The apparent decrease in survival below that value was uncertain.
 
@@ -82,7 +82,7 @@ Lower monocyte counts may reflect reduced chronic inflammation, but evidence tha
 
 ---
 
-**[Absolute Neutrophil Count](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.1/#review/974/men)**
+**[Absolute Neutrophil Count](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/974/men)**
 
 Lower neutrophil count was associated with longer survival, down to 3,080 cells/µL in men and 2,640 cells/µL in women. The apparent decrease in survival below those values was uncertain.
 
@@ -100,7 +100,7 @@ Lower neutrophil counts within the normal range are associated with reduced infl
 
 ---
 
-**[Albumin-adjusted serum calcium](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.1/#review/7235/men)**
+**[Albumin-adjusted serum calcium](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/7235/men)**
 
 Lower albumin-adjusted serum calcium was associated with longer survival, down to 8.6 mg/dL in men and 8.3 mg/dL in women. The apparent decrease in survival below 8.6 mg/dL in men was uncertain.
 
@@ -118,7 +118,7 @@ Although higher serum calcium has been associated with increased mortality, deli
 
 ---
 
-**[Alkaline phosphatase](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.1/#review/121/men)**
+**[Alkaline phosphatase](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/121/men)**
 
 Lower alkaline phosphatase was associated with longer survival, down to 34.8 U/L in men and 39.1 U/L in women.
 
@@ -136,7 +136,7 @@ Lowering alkaline phosphatase toward the low end of normal is not generally reco
 
 ---
 
-**[Apolipoprotein A-I](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.1/#review/1222/women)**
+**[Apolipoprotein A-I](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/1222/women)**
 
 Higher apolipoprotein A-I appeared to be associated with longer survival, up to 252 mg/dL in women. The difference between the extremes was uncertain.
 
@@ -148,7 +148,7 @@ Higher apolipoprotein A-I is generally associated with lower cardiovascular risk
 
 ---
 
-**[AST-to-ALT ratio (De Ritis ratio)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.1/#review/7075/men)**
+**[AST-to-ALT ratio (De Ritis ratio)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/7075/men)**
 
 Lower AST-to-ALT ratio was associated with longer survival, down to 0.47 in men and 0.58 in women.
 
@@ -166,7 +166,7 @@ Although a lower AST-to-ALT ratio is associated with longer survival, it can als
 
 ---
 
-**[AST-to-platelet ratio index (APRI)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.1/#review/6610/men)**
+**[AST-to-platelet ratio index (APRI)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/6610/men)**
 
 Lower AST-to-platelet ratio index (APRI) appeared to be associated with longer survival, down to 0.089 in men. The difference between the extremes was uncertain.
 
@@ -178,7 +178,7 @@ Lower APRI generally indicates less liver injury and fibrosis, making a downward
 
 ---
 
-**[Baseline mid-expiratory flow (FEF₂₅–₇₅)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.1/#review/1594/men)**
+**[Baseline mid-expiratory flow (FEF₂₅–₇₅)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/1594/men)**
 
 Higher mid-expiratory flow (FEF₂₅–₇₅) was associated with longer survival, up to 5.4 L/s in men and 4.2 L/s in women.
 
@@ -196,7 +196,7 @@ Higher FEF₂₅–₇₅ generally reflects better airway function and less air
 
 ---
 
-**[Best handgrip strength](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.1/#review/53/men)**
+**[Best handgrip strength](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/53/men)**
 
 Higher grip strength was associated with longer survival, up to 52.1 kgf in men and 31.1 kgf in women. The apparent decrease in survival above those values was uncertain.
 
@@ -214,7 +214,7 @@ Improving grip strength through resistance training is generally recommended for
 
 ---
 
-**[Bicarbonate (reported as total CO₂)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.1/#review/114/men)**
+**[Bicarbonate (reported as total CO₂)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/114/men)**
 
 For bicarbonate, survival was longest near 26.9 mmol/L in men. Both lower and higher readings were associated with shorter survival. Higher bicarbonate was associated with longer survival, up to 30.6 mmol/L in women. The apparent decrease in survival above that value was uncertain.
 
@@ -232,7 +232,7 @@ Although correcting low bicarbonate is generally beneficial, raising it toward t
 
 ---
 
-**[Blood urea nitrogen](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.1/#review/110/men)**
+**[Blood urea nitrogen](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/110/men)**
 
 For blood urea nitrogen, survival was longest near 17.3 mg/dL in men and 14.2 mg/dL in women. Both lower and higher readings were associated with shorter survival.
 
@@ -250,7 +250,7 @@ Both low and high blood urea nitrogen can reflect underlying health problems, bu
 
 ---
 
-**[Body adiposity index (BAI)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.1/#review/7088/men)**
+**[Body adiposity index (BAI)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/7088/men)**
 
 For body adiposity index, survival was longest near 27.6% in men and 36.3% in women. Both lower and higher readings were associated with shorter survival.
 
@@ -268,7 +268,7 @@ Maintaining moderate adiposity and avoiding both extremes is generally consisten
 
 ---
 
-**[Body mass index](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.1/#review/27/men)**
+**[Body mass index](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/27/men)**
 
 For body mass index, survival was longest near 30.7 kg/m² in men and 30.1 kg/m² in women. Both lower and higher readings were associated with shorter survival.
 
@@ -286,7 +286,7 @@ Although avoiding both underweight and excessive obesity is beneficial, recommen
 
 ---
 
-**[Body weight](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.1/#review/19/men)**
+**[Body weight](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/19/men)**
 
 For body weight, survival was longest near 95.4 kg in men and 78.8 kg in women. Both lower and higher readings were associated with shorter survival.
 
@@ -304,7 +304,7 @@ Moving away from both underweight and excessive body weight toward a healthy int
 
 ---
 
-**[C-reactive protein](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.1/#review/1125/men)**
+**[C-reactive protein](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/1125/men)**
 
 Higher C-reactive protein was associated with shorter survival, up to 47.6 mg/L in men. The apparent increase in survival above that value was uncertain. Lower C-reactive protein was associated with longer survival, down to 2.1 mg/L in women.
 
@@ -322,7 +322,7 @@ Lower C-reactive protein is generally favorable because it reflects lower system
 
 ---
 
-**[Calf circumference](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.1/#review/30/men)**
+**[Calf circumference](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/30/men)**
 
 Larger calf circumference was associated with longer survival, up to 40.9 cm in men and 42.1 cm in women. The apparent decrease in survival above those values was uncertain.
 
@@ -340,7 +340,7 @@ Increasing calf circumference through healthy muscle development is generally be
 
 ---
 
-**[Combined grip strength (best left plus best right)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.1/#review/7074/men)**
+**[Combined grip strength (best left plus best right)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/7074/men)**
 
 For combined grip strength (sum of each hand’s best effort), survival appeared longest near 99.9 kgf in men. The differences on both sides were uncertain.
 
@@ -352,7 +352,7 @@ Improving low grip strength is generally advisable, but there is insufficient ev
 
 ---
 
-**[Conicity index](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.1/#review/6639/men)**
+**[Conicity index](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/6639/men)**
 
 Lower conicity index was associated with longer survival, down to 1.3 in men and 1.1 in women. The apparent decrease in survival below 1.3 in men was uncertain.
 
@@ -370,7 +370,7 @@ Lowering an elevated conicity index toward 1.1 is consistent with reducing abdom
 
 ---
 
-**[CONUT score (lower albumin, lymphocytes or cholesterol add points)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.1/#review/7483/men)**
+**[CONUT score (lower albumin, lymphocytes or cholesterol add points)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/7483/men)**
 
 Lower CONUT score was associated with longer survival, down to 1 point in men and 0 points in women. The apparent decrease in survival below 1 point in men was uncertain.
 
@@ -388,7 +388,7 @@ Lower CONUT scores generally indicate better nutritional status, supporting the 
 
 ---
 
-**[Corrected QT interval (Bazett)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.1/#review/545/men)**
+**[Corrected QT interval (Bazett)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/545/men)**
 
 Shorter Bazett-corrected QT interval was associated with longer survival, down to 375 ms in men and 391 ms in women.
 
@@ -406,7 +406,7 @@ Although prolonged QTc is associated with increased mortality and arrhythmic ris
 
 ---
 
-**[Diastolic blood pressure (resting mean)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.1/#review/8/men)**
+**[Diastolic blood pressure (resting mean)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/8/men)**
 
 Lower resting diastolic blood pressure was associated with longer survival, down to 78 mmHg in men. The apparent decrease in survival below that value was uncertain. For resting diastolic blood pressure, survival was longest near 77 mmHg in women. Both lower and higher readings were associated with shorter survival.
 
@@ -424,7 +424,7 @@ Maintaining diastolic blood pressure in a moderate range while avoiding both ele
 
 ---
 
-**[Erythrocyte sedimentation rate](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.1/#review/135/men)**
+**[Erythrocyte sedimentation rate](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/135/men)**
 
 Lower erythrocyte sedimentation rate was associated with longer survival, down to 1 mm/h in men and 16.4 mm/h in women. The apparent decrease in survival below 16.4 mm/h in women was uncertain.
 
@@ -442,7 +442,7 @@ Lowering elevated ESR toward the normal range is generally favorable in women, a
 
 ---
 
-**[Fasting glucose](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.1/#review/85/women)**
+**[Fasting glucose](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/85/women)**
 
 Lower fasting glucose was associated with longer survival, down to 75.6 mg/dL in women.
 
@@ -454,7 +454,7 @@ Lowering elevated fasting glucose is generally beneficial, but the benefits of f
 
 ---
 
-**[Fasting insulin](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.1/#review/951/women)**
+**[Fasting insulin](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/951/women)**
 
 Lower fasting insulin appeared to be associated with longer survival, down to 3.8 µIU/mL in women. The difference between the extremes was uncertain.
 
@@ -466,7 +466,7 @@ Lower fasting insulin within the described range generally reflects better insul
 
 ---
 
-**[Fat-free mass index estimated from waist, height and weight](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.1/#review/36/men)**
+**[Fat-free mass index estimated from waist, height and weight](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/36/men)**
 
 For estimated fat-free mass index, survival was longest near 21.1 kg/m² in men and 17.9 kg/m² in women. Both lower and higher readings were associated with shorter survival.
 
@@ -484,7 +484,7 @@ Increasing low fat-free mass is generally beneficial, but deliberately reducing 
 
 ---
 
-**[Fatty Liver Index (0–100)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.1/#review/7077/men)**
+**[Fatty Liver Index (0–100)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/7077/men)**
 
 For Fatty Liver Index, survival was longest near 63.9 points in men. Both lower and higher readings were associated with shorter survival. For Fatty Liver Index, survival appeared longest near 12.8 points in women. The differences on both sides were uncertain.
 
@@ -502,7 +502,7 @@ Lowering an elevated Fatty Liver Index is generally advisable, but there is insu
 
 ---
 
-**[Ferritin](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.1/#review/126/men)**
+**[Ferritin](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/126/men)**
 
 Lower ferritin was associated with longer survival, down to 256 ng/mL in men and 5.1 ng/mL in women. The apparent decrease in survival below 256 ng/mL in men was uncertain.
 
@@ -520,7 +520,7 @@ Lowering ferritin toward 5.1 ng/mL would promote iron deficiency, which carries 
 
 ---
 
-**[FEV₁ (best baseline value)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.1/#review/81/men)**
+**[FEV₁ (best baseline value)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/81/men)**
 
 Higher baseline FEV₁ was associated with longer survival, up to 4.6 L in men and 3.3 L in women.
 
@@ -538,7 +538,7 @@ Preserving or improving FEV₁ is generally desirable because better lung functi
 
 ---
 
-**[FEV₁/FEV₆ ratio](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.1/#review/6629/men)**
+**[FEV₁/FEV₆ ratio](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/6629/men)**
 
 Higher FEV₁/FEV₆ was associated with longer survival, up to 0.81 in men and women. The apparent decrease in survival above that value was uncertain.
 
@@ -556,7 +556,7 @@ Higher FEV₁/FEV₆ generally reflects less airflow obstruction and better pulm
 
 ---
 
-**[FEV₁/FVC before a bronchodilator](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.1/#review/83/men)**
+**[FEV₁/FVC before a bronchodilator](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/83/men)**
 
 Higher pre-bronchodilator FEV₁/FVC was associated with longer survival, up to 0.76 in men and 0.78 in women. The apparent decrease in survival above those values was uncertain.
 
@@ -574,7 +574,7 @@ Increasing a low FEV₁/FVC ratio toward 0.78 is generally consistent with reduc
 
 ---
 
-**[First-morning urine albumin concentration](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.1/#review/1275/men)**
+**[First-morning urine albumin concentration](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/1275/men)**
 
 Higher first-morning urine albumin concentration was associated with shorter survival, up to 404 mg/L in men. The apparent increase in survival above that value was uncertain.
 
@@ -586,7 +586,7 @@ Lowering elevated urinary albumin is generally recommended because albuminuria i
 
 ---
 
-**[Forced vital capacity (best baseline value)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.1/#review/82/men)**
+**[Forced vital capacity (best baseline value)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/82/men)**
 
 Higher baseline forced vital capacity was associated with longer survival, up to 6.1 L in men and 4.2 L in women.
 
@@ -604,7 +604,7 @@ Preserving or improving forced vital capacity within the described range general
 
 ---
 
-**[Frontal QRS axis on resting ECG](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.1/#review/692/men)**
+**[Frontal QRS axis on resting ECG](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/692/men)**
 
 Higher frontal QRS axis was associated with longer survival, up to 28° in men and 38° in women. The apparent decrease in survival above those values was uncertain.
 
@@ -622,7 +622,7 @@ A higher frontal QRS axis may reflect better underlying cardiac health, but deli
 
 ---
 
-**[Gamma-glutamyl transferase](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.1/#review/125/men)**
+**[Gamma-glutamyl transferase](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/125/men)**
 
 Lower gamma-glutamyl transferase (GGT) was associated with longer survival, down to 9.9 U/L in men and 7.7 U/L in women.
 
@@ -640,7 +640,7 @@ Lower GGT generally reflects better liver and metabolic health and is associated
 
 ---
 
-**[Geriatric Nutritional Risk Index (GNRI)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.1/#review/7482/men)**
+**[Geriatric Nutritional Risk Index (GNRI)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/7482/men)**
 
 Higher Geriatric Nutritional Risk Index was associated with longer survival, up to 110 points in men and 111 points in women. The apparent decrease in survival above those values was uncertain.
 
@@ -658,7 +658,7 @@ Increasing a low Geriatric Nutritional Risk Index through improved nutritional s
 
 ---
 
-**[Grip strength divided by body weight](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.1/#review/6641/men)**
+**[Grip strength divided by body weight](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/6641/men)**
 
 Higher grip strength relative to body weight was associated with longer survival, up to 0.63 kg/kg in men and 0.46 kg/kg in women. The apparent decrease in survival above those values was uncertain.
 
@@ -676,7 +676,7 @@ Improving relative grip strength across the indicated range is generally advisab
 
 ---
 
-**[HDL cholesterol](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.1/#review/94/men)**
+**[HDL cholesterol](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/94/men)**
 
 For HDL cholesterol, survival was longest near 50.4 mg/dL in men and 65.9 mg/dL in women. Both lower and higher readings were associated with shorter survival.
 
@@ -694,7 +694,7 @@ Although observational studies support a U-shaped association between HDL choles
 
 ---
 
-**[Hematocrit](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.1/#review/101/men)**
+**[Hematocrit](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/101/men)**
 
 For hematocrit, survival was longest near 45.2% in men and 40.9% in women. Both lower and higher readings were associated with shorter survival.
 
@@ -712,7 +712,7 @@ Maintaining hematocrit within a healthy intermediate range is generally advisabl
 
 ---
 
-**[Hemoglobin](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.1/#review/100/men)**
+**[Hemoglobin](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/100/men)**
 
 For hemoglobin, survival was longest near 15.4 g/dL in men and 13.8 g/dL in women. Both lower and higher readings were associated with shorter survival.
 
@@ -730,7 +730,7 @@ Avoiding both anemia and abnormally elevated hemoglobin is generally advisable i
 
 ---
 
-**[Hemoglobin A1c](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.1/#review/87/men)**
+**[Hemoglobin A1c](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/87/men)**
 
 Lower HbA1c was associated with longer survival, down to 4.4% in men and 4.5% in women.
 
@@ -748,7 +748,7 @@ Lowering elevated HbA1c is beneficial, but further reductions within the normal 
 
 ---
 
-**[Hip circumference](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.1/#review/21/men)**
+**[Hip circumference](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/21/men)**
 
 For hip circumference, survival was longest near 106 cm in men and 111 cm in women. Both lower and higher readings were associated with shorter survival.
 
@@ -766,7 +766,7 @@ Greater gluteofemoral fat and muscle mass may be protective, but evidence is ins
 
 ---
 
-**[Homeostatic Model Assessment of Insulin Resistance (HOMA-IR)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.1/#review/6603/women)**
+**[Homeostatic Model Assessment of Insulin Resistance (HOMA-IR)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/6603/women)**
 
 Lower HOMA-IR appeared to be associated with longer survival, down to 0.81 in women. The difference between the extremes was uncertain.
 
@@ -778,7 +778,7 @@ Lower HOMA-IR generally reflects improved insulin sensitivity, which is associat
 
 ---
 
-**[Homocysteine](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.1/#review/960/men)**
+**[Homocysteine](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/960/men)**
 
 Lower homocysteine was associated with longer survival, down to 5.1 µmol/L in men and 4.4 µmol/L in women.
 
@@ -796,7 +796,7 @@ Although lower homocysteine is associated with longer survival, evidence that ac
 
 ---
 
-**[International normalized ratio (INR), anticoagulation status unknown](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.1/#review/7234/women)**
+**[International normalized ratio (INR), anticoagulation status unknown](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/7234/women)**
 
 For INR (anticoagulation status unknown), survival was shortest near 3.5 in hospitalized women. Both lower and higher readings were associated with longer survival.
 
@@ -808,7 +808,7 @@ Although lowering an elevated INR may reduce bleeding risk, increasing INR above
 
 ---
 
-**[Lymphocyte percentage](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.1/#review/1022/men)**
+**[Lymphocyte percentage](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/1022/men)**
 
 Higher lymphocyte percentage was associated with longer survival, up to 36.2% in men. The apparent decrease in survival above that value was uncertain. For lymphocyte percentage, survival was longest near 39% in women. Both lower and higher readings were associated with shorter survival.
 
@@ -826,7 +826,7 @@ Both low and high lymphocyte percentages can indicate underlying illness, but de
 
 ---
 
-**[Mean corpuscular hemoglobin](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.1/#review/104/men)**
+**[Mean corpuscular hemoglobin](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/104/men)**
 
 For mean cell hemoglobin, survival was longest near 30.3 pg in men. Both lower and higher readings were associated with shorter survival. Lower mean cell hemoglobin was associated with longer survival, down to 29.1 pg in women. The apparent decrease in survival below that value was uncertain.
 
@@ -844,7 +844,7 @@ Lowering mean cell hemoglobin within the normal range has no established clinica
 
 ---
 
-**[Mean corpuscular hemoglobin concentration](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.1/#review/105/men)**
+**[Mean corpuscular hemoglobin concentration](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/105/men)**
 
 Higher mean cell hemoglobin concentration was associated with longer survival, up to 34.8 g/dL in men and 34.9 g/dL in women. The apparent decrease in survival above those values was uncertain.
 
@@ -862,7 +862,7 @@ Although correcting an underlying iron deficiency may be beneficial, increasing 
 
 ---
 
-**[Mean corpuscular volume](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.1/#review/103/men)**
+**[Mean corpuscular volume](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/103/men)**
 
 For mean cell volume, survival was longest near 89.2 fL in men and 87.6 fL in women. Both lower and higher readings were associated with shorter survival.
 
@@ -880,7 +880,7 @@ Moving abnormally low or high mean cell volume toward the normal midrange is gen
 
 ---
 
-**[Metabolic score for insulin resistance (METS-IR)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.1/#review/7082/men)**
+**[Metabolic score for insulin resistance (METS-IR)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/7082/men)**
 
 For metabolic score for insulin resistance (METS-IR), survival was longest near 46.3 in men. Both lower and higher readings were associated with shorter survival. Lower metabolic score for insulin resistance (METS-IR) was associated with longer survival, down to 44.9 in women. The apparent decrease in survival below that value was uncertain.
 
@@ -898,7 +898,7 @@ Lowering elevated METS-IR is consistent with improving insulin sensitivity and c
 
 ---
 
-**[Mid-arm muscle circumference (skinfold-corrected)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.1/#review/6628/men)**
+**[Mid-arm muscle circumference (skinfold-corrected)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/6628/men)**
 
 Larger skinfold-corrected mid-arm muscle circumference was associated with longer survival, up to 32.2 cm in men. The apparent decrease in survival above that value was uncertain. For skinfold-corrected mid-arm muscle circumference, survival was longest near 24.3 cm in women. Both lower and higher readings were associated with shorter survival.
 
@@ -916,7 +916,7 @@ Although improving low muscle mass is generally advisable, deliberately reducing
 
 ---
 
-**[Monocyte percentage](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.1/#review/1040/men)**
+**[Monocyte percentage](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/1040/men)**
 
 Higher monocyte percentage was associated with longer survival, up to 8.6% in men. The apparent decrease in survival above that value was uncertain. For monocyte percentage, survival was longest near 7.5% in women. Both lower and higher readings were associated with shorter survival.
 
@@ -934,7 +934,7 @@ Although an intermediate monocyte percentage was associated with longer survival
 
 ---
 
-**[Non-HDL cholesterol](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.1/#review/96/men)**
+**[Non-HDL cholesterol](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/96/men)**
 
 For non-HDL cholesterol, survival was longest near 188 mg/dL in men and 185 mg/dL in women. Both lower and higher readings were associated with shorter survival.
 
@@ -952,7 +952,7 @@ Lowering elevated non-HDL cholesterol is generally recommended to reduce cardiov
 
 ---
 
-**[Onodera nutritional index (albumin and lymphocytes)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.1/#review/7152/men)**
+**[Onodera nutritional index (albumin and lymphocytes)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/7152/men)**
 
 Higher Onodera nutritional index was associated with longer survival, up to 61.6 points in men and 59.4 points in women. The apparent decrease in survival above those values was uncertain.
 
@@ -970,7 +970,7 @@ Improving a low Onodera nutritional index is generally consistent with better nu
 
 ---
 
-**[Parathyroid hormone](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.1/#review/1099/women)**
+**[Parathyroid hormone](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/1099/women)**
 
 Lower parathyroid hormone was associated with longer survival, down to 42.2 pg/mL in women. The apparent decrease in survival below that value was uncertain.
 
@@ -982,7 +982,7 @@ Although elevated parathyroid hormone is associated with adverse health outcomes
 
 ---
 
-**[Peak expiratory flow (best baseline value)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.1/#review/84/men)**
+**[Peak expiratory flow (best baseline value)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/84/men)**
 
 Higher peak expiratory flow was associated with longer survival, up to 697 L/min in men and 546 L/min in women. The apparent decrease in survival above 697 L/min in men was uncertain.
 
@@ -1000,7 +1000,7 @@ Higher peak expiratory flow generally reflects better respiratory function, supp
 
 ---
 
-**[Platelet count](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.1/#review/107/men)**
+**[Platelet count](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/107/men)**
 
 For platelet count, survival was longest near 269,000 cells/µL in men and 290,000 cells/µL in women. Both lower and higher readings were associated with shorter survival.
 
@@ -1018,7 +1018,7 @@ Although both low and high platelet counts are associated with adverse outcomes,
 
 ---
 
-**[PR interval on resting ECG](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.1/#review/682/women)**
+**[PR interval on resting ECG](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/682/women)**
 
 Shorter PR interval was associated with longer survival, down to 166 ms in women. The apparent decrease in survival below that value was uncertain.
 
@@ -1030,7 +1030,7 @@ Although shorter PR intervals within the normal range may be associated with bet
 
 ---
 
-**[Prothrombin time](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.1/#review/1064/men)**
+**[Prothrombin time](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/1064/men)**
 
 Shorter prothrombin time appeared to be associated with longer survival, down to 9.7 s in hospitalized men. The difference between the extremes was uncertain. For prothrombin time, survival was shortest near 39 s in hospitalized women. Both lower and higher readings were associated with longer survival.
 
@@ -1048,7 +1048,7 @@ Although reducing prolonged prothrombin time may be beneficial, further prolongi
 
 ---
 
-**[QRS duration on resting ECG](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.1/#review/690/men)**
+**[QRS duration on resting ECG](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/690/men)**
 
 Shorter QRS duration was associated with longer survival, down to 75 ms in men.
 
@@ -1060,7 +1060,7 @@ Although shorter QRS duration is associated with better survival, deliberately s
 
 ---
 
-**[Red blood cell count](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.1/#review/102/men)**
+**[Red blood cell count](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/102/men)**
 
 For red cell count, survival was longest near 5.1 million cells/µL in men and 4.6 million cells/µL in women. Both lower and higher readings were associated with shorter survival.
 
@@ -1078,7 +1078,7 @@ Correcting abnormally low or high red cell counts toward a healthy intermediate 
 
 ---
 
-**[Red cell distribution width](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.1/#review/106/men)**
+**[Red cell distribution width](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/106/men)**
 
 Lower red cell distribution width was associated with longer survival, down to 11.5% in men and 11.4% in women.
 
@@ -1096,7 +1096,7 @@ Lower red cell distribution width within the described range generally reflects 
 
 ---
 
-**[Relative fat mass estimated from waist and height](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.1/#review/6636/men)**
+**[Relative fat mass estimated from waist and height](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/6636/men)**
 
 For relative fat mass estimated from waist and height, survival was longest near 31.4% in men. Both lower and higher readings were associated with shorter survival. Lower relative fat mass estimated from waist and height was associated with longer survival, down to 42% in women. The apparent decrease in survival below that value was uncertain.
 
@@ -1114,7 +1114,7 @@ Reducing excessive relative fat mass is generally recommended for improving card
 
 ---
 
-**[Resting brachial pulse pressure](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.1/#review/7414/men)**
+**[Resting brachial pulse pressure](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/7414/men)**
 
 Lower pulse pressure was associated with longer survival, down to 47.1 mmHg in men and 51.4 mmHg in women. The apparent decrease in survival below those values was uncertain.
 
@@ -1132,7 +1132,7 @@ Reducing elevated pulse pressure toward the suggested range is generally favorab
 
 ---
 
-**[Resting heart rate (pulse)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.1/#review/9/men)**
+**[Resting heart rate (pulse)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/9/men)**
 
 Lower resting heart rate was associated with longer survival, down to 48 bpm in men and 51 bpm in women.
 
@@ -1150,7 +1150,7 @@ Lowering resting heart rate through improved cardiovascular fitness is generally
 
 ---
 
-**[Serum albumin](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.1/#review/123/men)**
+**[Serum albumin](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/123/men)**
 
 For serum albumin, survival was longest near 4.5 g/dL in men. Both lower and higher readings were associated with shorter survival. Higher serum albumin was associated with longer survival, up to 4.8 g/dL in women. The apparent decrease in survival above that value was uncertain.
 
@@ -1168,7 +1168,7 @@ Although higher albumin generally indicates better health, deliberately raising 
 
 ---
 
-**[Serum C-peptide](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.1/#review/847/men)**
+**[Serum C-peptide](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/847/men)**
 
 Lower serum C-peptide was associated with longer survival, down to 0.94 nmol/L in men and 0.18 nmol/L in women. The apparent decrease in survival below 0.94 nmol/L in men was uncertain.
 
@@ -1186,7 +1186,7 @@ Although lowering elevated C-peptide through improved insulin sensitivity is gen
 
 ---
 
-**[Serum chloride](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.1/#review/113/men)**
+**[Serum chloride](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/113/men)**
 
 Higher serum chloride was associated with longer survival, up to 105 mmol/L in men. The apparent decrease in survival above that value was uncertain. For serum chloride, survival was longest near 104 mmol/L in women. Both lower and higher readings were associated with shorter survival.
 
@@ -1204,7 +1204,7 @@ Avoiding both low and high serum chloride and maintaining levels within the norm
 
 ---
 
-**[Serum creatinine](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.1/#review/109/men)**
+**[Serum creatinine](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/109/men)**
 
 Lower serum creatinine was associated with longer survival, down to 0.6 mg/dL in men and 0.44 mg/dL in women.
 
@@ -1222,7 +1222,7 @@ Lower creatinine can indicate better kidney function, but very low levels may re
 
 ---
 
-**[Serum folate](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.1/#review/132/men)**
+**[Serum folate](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/132/men)**
 
 Higher serum folate was associated with longer survival, up to 64 nmol/L in men and 73.6 nmol/L in women. The apparent decrease in survival above those values was uncertain.
 
@@ -1240,7 +1240,7 @@ Correcting folate deficiency is beneficial, but evidence that increasing already
 
 ---
 
-**[Serum glucose without a fasting requirement](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.1/#review/958/men)**
+**[Serum glucose without a fasting requirement](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/958/men)**
 
 Lower serum glucose without a fasting requirement was associated with longer survival, down to 68 mg/dL in men and 75 mg/dL in women.
 
@@ -1258,7 +1258,7 @@ Lowering elevated glucose is beneficial, but deliberately reducing normal nonfas
 
 ---
 
-**[Serum iron](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.1/#review/127/men)**
+**[Serum iron](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/127/men)**
 
 For serum iron, survival was longest near 124 µg/dL in men and 120 µg/dL in women. Both lower and higher readings were associated with shorter survival.
 
@@ -1276,7 +1276,7 @@ Correcting iron deficiency and avoiding iron excess are generally beneficial, co
 
 ---
 
-**[Serum lactate dehydrogenase](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.1/#review/965/men)**
+**[Serum lactate dehydrogenase](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/965/men)**
 
 Lower lactate dehydrogenase was associated with longer survival, down to 78.5 U/L in men and 86.9 U/L in women.
 
@@ -1294,7 +1294,7 @@ Although elevated lactate dehydrogenase can indicate tissue damage or disease, t
 
 ---
 
-**[Serum magnesium](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.1/#review/133/men)**
+**[Serum magnesium](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/133/men)**
 
 Higher magnesium was associated with longer survival, up to 2.4 mg/dL in men and 2.2 mg/dL in women. The apparent decrease in survival above 2.2 mg/dL in women was uncertain.
 
@@ -1312,7 +1312,7 @@ Optimizing magnesium toward the upper-normal range is generally reasonable, whil
 
 ---
 
-**[Serum phosphorus](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.1/#review/850/men)**
+**[Serum phosphorus](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/850/men)**
 
 Lower serum phosphorus was associated with longer survival, down to 3.1 mg/dL in men and 3.6 mg/dL in women. The apparent decrease in survival below those values was uncertain.
 
@@ -1330,7 +1330,7 @@ Higher serum phosphorus is associated with increased mortality, but lowering pho
 
 ---
 
-**[Serum potassium](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.1/#review/112/men)**
+**[Serum potassium](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/112/men)**
 
 For serum potassium, survival was longest near 4.1 mmol/L in men. Both lower and higher readings were associated with shorter survival. Lower serum potassium was associated with longer survival, down to 3.9 mmol/L in women. The apparent decrease in survival below that value was uncertain.
 
@@ -1348,7 +1348,7 @@ Although avoiding elevated potassium is advisable, deliberately lowering normal 
 
 ---
 
-**[Serum sodium](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.1/#review/111/men)**
+**[Serum sodium](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/111/men)**
 
 Higher serum sodium was associated with longer survival, up to 141 mmol/L in men and 143 mmol/L in women. The apparent decrease in survival above those values was uncertain.
 
@@ -1366,7 +1366,7 @@ Although correcting hyponatremia may be beneficial, deliberately increasing seru
 
 ---
 
-**[Serum urate](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.1/#review/864/men)**
+**[Serum urate](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/864/men)**
 
 For serum urate, survival was longest near 6 mg/dL in men. Both lower and higher readings were associated with shorter survival. Lower serum urate was associated with longer survival, down to 4.2 mg/dL in women. The apparent decrease in survival below that value was uncertain.
 
@@ -1384,7 +1384,7 @@ Although lower serum urate is associated with favorable outcomes, evidence that 
 
 ---
 
-**[Sleep Regularity Index (100 means perfectly regular sleep)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.1/#review/75/men)**
+**[Sleep Regularity Index (100 means perfectly regular sleep)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/75/men)**
 
 Higher Sleep Regularity Index was associated with longer survival, up to 86.6 points in men and 88.1 points in women.
 
@@ -1402,7 +1402,7 @@ Greater sleep regularity is generally recommended because it supports circadian 
 
 ---
 
-**[Spot urine albumin concentration](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.1/#review/1239/men)**
+**[Spot urine albumin concentration](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/1239/men)**
 
 Lower spot urine albumin concentration was associated with longer survival, down to 0.4 mg/L in men and women.
 
@@ -1420,7 +1420,7 @@ Lower urinary albumin levels generally indicate healthier kidney filtration and 
 
 ---
 
-**[Spot urine albumin-to-creatinine ratio](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.1/#review/118/men)**
+**[Spot urine albumin-to-creatinine ratio](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/118/men)**
 
 Higher spot urine albumin-to-creatinine ratio was associated with shorter survival, up to 1,750 mg/g in men. The apparent increase in survival above that value was uncertain. Lower spot urine albumin-to-creatinine ratio was associated with longer survival, down to 0.47 mg/g in women.
 
@@ -1438,7 +1438,7 @@ Lower urine albumin-to-creatinine ratios are generally associated with better ki
 
 ---
 
-**[Spot urine specific gravity](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.1/#review/142/women)**
+**[Spot urine specific gravity](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/142/women)**
 
 For urine specific gravity, survival appeared longest near 1.022 in women. The differences on both sides were uncertain.
 
@@ -1450,7 +1450,7 @@ Avoiding excessively concentrated or dilute urine may be reasonable, but evidenc
 
 ---
 
-**[Subscapular Skinfold](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.1/#review/438/men)**
+**[Subscapular Skinfold](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/438/men)**
 
 For subscapular skinfold thickness, survival was longest near 23.5 mm in men and 25.9 mm in women. Both lower and higher readings were associated with shorter survival.
 
@@ -1468,7 +1468,7 @@ Maintaining moderate body fat while avoiding both excessive adiposity and insuff
 
 ---
 
-**[Suprailiac skinfold](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.1/#review/447/men)**
+**[Suprailiac skinfold](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/447/men)**
 
 Higher suprailiac skinfold thickness was associated with longer survival, up to 28.4 mm in men. The apparent decrease in survival above that value was uncertain.
 
@@ -1480,7 +1480,7 @@ Increasing suprailiac skinfold thickness generally reflects greater abdominal fa
 
 ---
 
-**[Systolic blood pressure (resting mean)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.1/#review/7/men)**
+**[Systolic blood pressure (resting mean)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/7/men)**
 
 Lower resting systolic blood pressure was associated with longer survival, down to 130 mmHg in men and 131 mmHg in women. The apparent decrease in survival below those values was uncertain.
 
@@ -1498,7 +1498,7 @@ Lowering elevated systolic blood pressure toward 131 mmHg is generally supported
 
 ---
 
-**[Thigh circumference](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.1/#review/29/men)**
+**[Thigh circumference](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/29/men)**
 
 For thigh circumference, survival was longest near 55.3 cm in men. Both lower and higher readings were associated with shorter survival. Larger thigh circumference was associated with longer survival, up to 58.3 cm in women. The apparent decrease in survival above that value was uncertain.
 
@@ -1516,7 +1516,7 @@ Increasing low thigh circumference through muscle gain is generally consistent w
 
 ---
 
-**[Total bilirubin](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.1/#review/122/men)**
+**[Total bilirubin](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/122/men)**
 
 Higher bilirubin was associated with longer survival, up to 0.94 mg/dL in men. The apparent decrease in survival above that value was uncertain.
 
@@ -1528,7 +1528,7 @@ Higher bilirubin within the normal range may confer antioxidant benefits and is 
 
 ---
 
-**[Total cholesterol](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.1/#review/95/men)**
+**[Total cholesterol](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/95/men)**
 
 For total cholesterol, survival was longest near 232 mg/dL in men. Both lower and higher readings were associated with shorter survival. Higher total cholesterol was associated with longer survival, up to 248 mg/dL in women. The apparent decrease in survival above that value was uncertain.
 
@@ -1546,7 +1546,7 @@ Intentionally increasing total cholesterol toward 248 mg/dL is not generally rec
 
 ---
 
-**[Total cholesterol divided by HDL cholesterol](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.1/#review/1226/men)**
+**[Total cholesterol divided by HDL cholesterol](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/1226/men)**
 
 For total-to-HDL cholesterol ratio, survival was longest near 6 in men. Both lower and higher readings were associated with shorter survival.
 
@@ -1558,7 +1558,7 @@ Although lowering high total-to-HDL cholesterol ratios is generally beneficial, 
 
 ---
 
-**[Total iron-binding capacity](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.1/#review/128/men)**
+**[Total iron-binding capacity](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/128/men)**
 
 Higher total iron-binding capacity was associated with longer survival, up to 372 µg/dL in men and 388 µg/dL in women. The apparent decrease in survival above those values was uncertain.
 
@@ -1576,7 +1576,7 @@ Higher total iron-binding capacity can indicate iron deficiency, particularly in
 
 ---
 
-**[Total serum calcium](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.1/#review/115/men)**
+**[Total serum calcium](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/115/men)**
 
 For serum calcium, survival was longest near 9.5 mg/dL in men. Both lower and higher readings were associated with shorter survival. Lower serum calcium was associated with longer survival, down to 9.5 mg/dL in women. The apparent decrease in survival below that value was uncertain.
 
@@ -1594,7 +1594,7 @@ Correcting elevated serum calcium is generally advisable, but lowering calcium w
 
 ---
 
-**[Total serum protein](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.1/#review/124/men)**
+**[Total serum protein](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/124/men)**
 
 For total protein, survival was longest near 7.2 g/dL in men and women. Both lower and higher readings were associated with shorter survival.
 
@@ -1612,7 +1612,7 @@ Maintaining total protein within a healthy intermediate range is generally advis
 
 ---
 
-**[Transferrin](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.1/#review/1454/women)**
+**[Transferrin](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/1454/women)**
 
 For transferrin, survival appeared shortest near 228 mg/dL in hospitalized women. The differences on both sides were uncertain.
 
@@ -1624,7 +1624,7 @@ The uncertain differences on either side of 228 mg/dL do not establish a reliabl
 
 ---
 
-**[Transferrin saturation](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.1/#review/129/men)**
+**[Transferrin saturation](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/129/men)**
 
 For transferrin saturation, survival was longest near 35.6% in men and 33.5% in women. Both lower and higher readings were associated with shorter survival.
 
@@ -1642,7 +1642,7 @@ Moving low or elevated transferrin saturation toward a moderate range is general
 
 ---
 
-**[Triceps skinfold thickness](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.1/#review/474/men)**
+**[Triceps skinfold thickness](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/474/men)**
 
 For triceps skinfold thickness, survival was longest near 18 mm in men. Both lower and higher readings were associated with shorter survival. Higher triceps skinfold thickness was associated with longer survival, up to 30.8 mm in women. The apparent decrease in survival above that value was uncertain.
 
@@ -1660,7 +1660,7 @@ Although adequate fat reserves may benefit survival, generally recommending incr
 
 ---
 
-**[Triglyceride–glucose index (TyG)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.1/#review/6626/men)**
+**[Triglyceride–glucose index (TyG)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/6626/men)**
 
 Lower triglyceride–glucose index was associated with longer survival, down to 8.9 in men and 7.6 in women. The apparent decrease in survival below 8.9 in men was uncertain.
 
@@ -1678,7 +1678,7 @@ Lowering an elevated triglyceride–glucose index toward 7.6 is consistent with 
 
 ---
 
-**[Triglyceride–glucose index × BMI (TyG-BMI)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.1/#review/7083/men)**
+**[Triglyceride–glucose index × BMI (TyG-BMI)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/7083/men)**
 
 For TyG-BMI, survival was longest near 265 in men. Both lower and higher readings were associated with shorter survival. For TyG-BMI, survival appeared longest near 274 in women. The differences on both sides were uncertain.
 
@@ -1696,7 +1696,7 @@ The uncertain survival associations and insufficient evidence supporting intenti
 
 ---
 
-**[Triglyceride–glucose index × waist circumference (TyG-WC)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.1/#review/7084/men)**
+**[Triglyceride–glucose index × waist circumference (TyG-WC)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/7084/men)**
 
 For TyG-WC, survival was longest near 939 in men. Both lower and higher readings were associated with shorter survival.
 
@@ -1708,7 +1708,7 @@ Lowering elevated TyG-WC is generally consistent with improving metabolic health
 
 ---
 
-**[Triglyceride–glucose index × waist-to-height ratio (TyG-WHtR)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.1/#review/7085/men)**
+**[Triglyceride–glucose index × waist-to-height ratio (TyG-WHtR)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/7085/men)**
 
 For TyG-WHtR, survival was longest near 5.3 in men. Both lower and higher readings were associated with shorter survival. Lower TyG-WHtR was associated with longer survival, down to 4.1 in women. The apparent decrease in survival below that value was uncertain.
 
@@ -1726,7 +1726,7 @@ Lowering elevated TyG-WHtR is generally consistent with improving insulin sensit
 
 ---
 
-**[Two-hour plasma glucose (OGTT)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.1/#review/966/women)**
+**[Two-hour plasma glucose (OGTT)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/966/women)**
 
 Lower two-hour glucose after an oral glucose load was associated with longer survival, down to 53.9 mg/dL in women.
 
@@ -1738,7 +1738,7 @@ Although lowering elevated two-hour glucose is generally beneficial, encouraging
 
 ---
 
-**[Uncorrected QT interval on resting ECG](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.1/#review/691/men)**
+**[Uncorrected QT interval on resting ECG](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/691/men)**
 
 For uncorrected QT interval, survival was longest near 413 ms in men. Both lower and higher readings were associated with shorter survival. Longer uncorrected QT interval was associated with longer survival, up to 426 ms in women. The apparent decrease in survival above that value was uncertain.
 
@@ -1756,7 +1756,7 @@ Although abnormally short QT intervals can be harmful, deliberately increasing u
 
 ---
 
-**[Upper arm circumference](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.1/#review/28/men)**
+**[Upper arm circumference](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/28/men)**
 
 For upper arm circumference, survival was longest near 35.6 cm in men and 34.3 cm in women. Both lower and higher readings were associated with shorter survival.
 
@@ -1774,7 +1774,7 @@ Increasing low arm circumference through muscle gain may be beneficial, but redu
 
 ---
 
-**[Visceral adiposity index (VAI)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.1/#review/6640/women)**
+**[Visceral adiposity index (VAI)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/6640/women)**
 
 Higher visceral adiposity index was associated with shorter survival, up to 9.4 in women. The apparent increase in survival above that value was uncertain.
 
@@ -1786,7 +1786,7 @@ Lowering elevated visceral adiposity index is generally advisable in women becau
 
 ---
 
-**[Vitamin B12](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.1/#review/131/men)**
+**[Vitamin B12](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/131/men)**
 
 Higher vitamin B12 was associated with shorter survival, up to 1,800 pg/mL in men. The apparent increase in survival above that value was uncertain.
 
@@ -1798,7 +1798,7 @@ Elevated vitamin B12 is often a marker of underlying illness rather than a prove
 
 ---
 
-**[Waist circumference](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.1/#review/20/men)**
+**[Waist circumference](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/20/men)**
 
 For waist circumference, survival was longest near 108 cm in men. Both lower and higher readings were associated with shorter survival. Smaller waist circumference was associated with longer survival, down to 69.4 cm in women.
 
@@ -1816,7 +1816,7 @@ Reducing waist circumference in women toward the lower end of the described rang
 
 ---
 
-**[Waist-to-height ratio](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.1/#review/31/men)**
+**[Waist-to-height ratio](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/31/men)**
 
 For waist-to-height ratio, survival was longest near 0.61 in men. Both lower and higher readings were associated with shorter survival. Lower waist-to-height ratio was associated with longer survival, down to 0.59 in women. The apparent decrease in survival below that value was uncertain.
 
@@ -1834,7 +1834,7 @@ Reducing elevated waist-to-height ratios is consistent with established recommen
 
 ---
 
-**[Waist-to-hip ratio](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.1/#review/32/men)**
+**[Waist-to-hip ratio](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/32/men)**
 
 Lower waist-to-hip ratio was associated with longer survival, down to 0.99 in men and 0.74 in women. The apparent decrease in survival below 0.99 in men was uncertain.
 
@@ -1852,7 +1852,7 @@ Lowering an elevated waist-to-hip ratio toward 0.74 is generally consistent with
 
 ---
 
-**[Waist-to-thigh circumference ratio](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.1/#review/7048/men)**
+**[Waist-to-thigh circumference ratio](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/7048/men)**
 
 Lower waist-to-thigh ratio was associated with longer survival, down to 1.9 in men and 1.4 in women. The apparent decrease in survival below 1.9 in men was uncertain.
 
@@ -1870,7 +1870,7 @@ Lowering the waist-to-thigh ratio toward 1.4 is generally consistent with reduci
 
 ---
 
-**[Weight-adjusted waist index (WWI)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.1/#review/7052/men)**
+**[Weight-adjusted waist index (WWI)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/7052/men)**
 
 Lower weight-adjusted waist index was associated with longer survival, down to 10.9 cm/√kg in men and 9.4 cm/√kg in women. The apparent decrease in survival below 10.9 cm/√kg in men was uncertain.
 
@@ -1888,7 +1888,7 @@ Lowering an elevated weight-adjusted waist index toward the suggested range is g
 
 ---
 
-**[White blood cell count (blood)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.1/#review/108/men)**
+**[White blood cell count (blood)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/#review/108/men)**
 
 Lower white blood cell count was associated with longer survival, down to 3,340 cells/µL in men and 3,100 cells/µL in women.
 

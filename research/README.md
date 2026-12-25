@@ -1,6 +1,6 @@
 # Which measurements are associated with survival?
 
-[Explore all biomarkers](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.1/) · [Read the paper](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.1/paper.pdf) · [Download the interactive study](https://github.com/nopara73/LongevityWorldClock/releases/download/screening-v2026-12-25.1/Mortality-and-medical-evidence.html)
+[Explore all biomarkers](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/) · [Read the paper](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.2/paper.pdf) · [Download the interactive study](https://github.com/nopara73/LongevityWorldClock/releases/download/screening-v2026-12-25.2/Mortality-and-medical-evidence.html)
 
 We measured how much of the variation in time lived each biomarker explained after allowing for age. We then asked a language model whether it would generally recommend the direction of change the association suggests. We repeated that judgment with the same question in a fresh conversation. The [worked example](../docs/screen.md) follows grip strength from the original observations to the statistical result.
 
