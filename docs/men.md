@@ -1,6 +1,6 @@
 # Men · 14 inputs, 17 curves
 
-[Follow a complete example](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.4#years/men) · [Explore every curve](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.4#bends/men) · [Input definitions](measurements.md)
+[Follow a complete example](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.1#years/men) · [Explore every curve](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.1#bends/men) · [Input definitions](measurements.md)
 
 2,418 holdout participants had every measurement. On these people the C-index was **0.706  (0.645, 0.761)**. The interval is a 95% confidence interval. Across the whole internal holdout, estimating missing tests from auxiliary data gave a C-index of **0.644  (0.622, 0.665)**.
 
@@ -26,11 +26,11 @@ The expression in parentheses adds the measured contributions to form a unitless
 \right)\,\mathrm{d}a
 ```
 
-[Open latest calculator](https://nopara73.github.io/LongevityWorldClock/) · [Download this version](https://github.com/nopara73/LongevityWorldClock/releases/download/v2026-12-24.4/Longevity-World-Clock.html) · [Full-precision functions](../results/formula-primary-men.json) · [Years table](../results/years-men.json) · [Measurement protocols](measurements.md) · [Curve checks](curves.md)
+[Open latest calculator](https://nopara73.github.io/LongevityWorldClock/) · [Download this version](https://github.com/nopara73/LongevityWorldClock/releases/download/v2026-12-25.1/Longevity-World-Clock.html) · [Full-precision functions](../results/formula-primary-men.json) · [Years table](../results/years-men.json) · [Measurement protocols](measurements.md) · [Curve checks](curves.md)
 
 ## Worked example
 
-The example in the calculator gives a score of **+0.1660713** and a reading of **36.4 years**. [Follow every step](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.4#years/men) from the readings below to the result.
+The example in the calculator gives a score of **+0.1660713** and a reading of **36.4 years**. [Follow every step](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.1#years/men) from the readings below to the result.
 
 | Measurement | Unit | Example |
 |---|---|---:|

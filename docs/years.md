@@ -4,13 +4,13 @@ A mortality score tells us which person the equation ranks higher. It has no nat
 
 Take the [woman in the calculator example](women.md). Her systolic blood pressure of 118 mmHg contributes -0.001863. Adding all 20 terms gives **-0.388957**. The equation ranks the person with the higher score as more likely to die first.
 
-[Follow the men’s example](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.4#years/men) · [Follow the women’s example](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.4#years/women)
+[Follow the men’s example](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.1#years/men) · [Follow the women’s example](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.1#years/women)
 
 If we looked for an age group where her score was typical, we’d find none. She scores below the median at **every** age in our reference population.
 
 Imagine one room for each age from 18 to 79, all with the same number of women. In each room, count the fraction who score below her. In the room of 20-year-olds, 11.5% do. That room adds 0.115 years. Start at 18, add all 62 fractions and then add a projection for ages 80 and up.
 
-**18 + 3.62613 + 0.00474 ≈ 21.6 years** · [See every addition](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.4#distribution/women)
+**18 + 3.62613 + 0.00474 ≈ 21.6 years** · [See every addition](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.1#distribution/women)
 
 Some older adults score lower than a typical 20-year-old. Those older groups contribute to the total too. The median clock reading at age 20 is **36.6** years for men and **39.6** for women.
 
@@ -19,8 +19,8 @@ At ages 18–19, an estimated 1.4% of men and 9.7% of women scored above 80 year
 We also checked pregnancy separately in the 1999–2018 US surveys. At ages 20–44 the median reading was 78.6 years for pregnant women and 41.4 for other women with known status. Every comparison involved estimated tests. **The clock is unsuitable during pregnancy.** [See which terms account for the difference](interpretation.md#pregnancy).
 
 - **Who’s in each room?** We chose a single reference population, the US health surveys from 1988 to 2018. That way, the mix of countries doesn’t change with age.
-- **Missing readings.** A single estimate can squeeze scores toward the middle. We drew 1,024 possible profiles per person using age and available measurements. We used the same underlying measurements for related calculations, so waist divided by height agrees with the waist and height in the profile. Tests missing from an entire survey depend on what we can learn elsewhere. Simulating more profiles reduces numerical noise. It can’t recover a relationship the data never identified. The personal calculation requires all readings and never asks for age. [Men](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.4#recovery/men) · [Women](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.4#recovery/women)
-- **Beyond 79.** We projected the trend at 55–79 upward without a ceiling. The answer at high scores depends strongly on that assumption. Change it and see how much the result moves. [Men](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.4#projection/men) · [Women](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-24.4#projection/women)
+- **Missing readings.** A single estimate can squeeze scores toward the middle. We drew 1,024 possible profiles per person using age and available measurements. We used the same underlying measurements for related calculations, so waist divided by height agrees with the waist and height in the profile. Tests missing from an entire survey depend on what we can learn elsewhere. Simulating more profiles reduces numerical noise. It can’t recover a relationship the data never identified. The personal calculation requires all readings and never asks for age. [Men](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.1#recovery/men) · [Women](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.1#recovery/women)
+- **Beyond 79.** We projected the trend at 55–79 upward without a ceiling. The answer at high scores depends strongly on that assumption. Change it and see how much the result moves. [Men](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.1#projection/men) · [Women](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.1#projection/women)
 
 We checked the conversion on all 132,124 internal and later test pairs. Before display rounding, every pair kept its original ranking. The scale describes a position in these reference groups. It cannot tell you how long you’ll live or what a treatment would change.
 
