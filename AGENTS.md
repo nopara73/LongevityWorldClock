@@ -18,7 +18,7 @@ Review the entire list of eliminated biomarkers and highlight those whose exclus
 
 ## Step 13 reviewer
 
-Use only the 100 frozen Step 9 sources. Exclude a sex-specific association only when an applicable passage recommends the opposite of a statistically supported direction. Cite it. Distinguish support from silence and disclose gaps in access. A model's opinion cannot supply a contradiction.
+Use only the 99 active Step 9 sources and their [accessible sections](research/sources.md). Neither an unavailable chapter nor a note about its contents can qualify a measurement or exclude a finding. Exclude a sex-specific association only when an applicable passage recommends the opposite of a statistically supported direction. Cite it. Distinguish support from silence and disclose gaps in access. A model's opinion cannot supply a contradiction.
 
 Freeze the comparisons, passages, model and settings before two independent, tool-free readings. Use the lightest general-purpose model in the newest available generation that can perform the task at its lowest reasoning setting. Use the first reading for selection and report all differences on repeat. Replay the recorded evidence and responses. Never silently switch models.
 

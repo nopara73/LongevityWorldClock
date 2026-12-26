@@ -299,6 +299,35 @@ def test_shared_scale_maps_back_to_original_readings_by_sex():
             assert raw[2:] == converted[2:]
 
 
+def test_only_accessible_recommendations_enter_either_filter():
+    from lwc.files import lines
+    from research.accessible import ACTIVE, EXCLUDED, RECHECK, SCOPED, library, revise
+    from research.medical import batches
+
+    documents = library()
+    assert len(documents) == 99 and EXCLUDED == {13}
+    assert {d["doc"] for d in documents} == ACTIVE
+    prior = lines("recognition")
+    assert {r["metric"] for r in prior if r["doc"] in EXCLUDED} == set(RECHECK)
+    for original in prior:
+        item = revise(original)
+        assert item["doc"] not in EXCLUDED
+        if item["allow"]:
+            assert item["doc"] in ACTIVE
+            if item["doc"] in SCOPED:
+                assert item["doc"] == 83 and "table 3" in item["locator"].lower()
+    for run in batches():
+        for case in run.values():
+            src = case["batch"]["sources"]
+            for clause in [src["assessment"], *src["additional"]]:
+                assert clause["doc"] in ACTIVE
+                if clause["doc"] in SCOPED:
+                    assert (
+                        clause["doc"] == 25
+                        and clause["locator"] == "Life’s Essential 8, scoring table"
+                    )
+
+
 def test_paired_survival_prompt_is_the_entire_input():
     cases = []
     for s, ref, edges in ((1, 57, [47.80, 66]), (2, 60, [50.6, 69.4])):
@@ -307,9 +336,7 @@ def test_paired_survival_prompt_is_the_entire_input():
         cases.append(on_curve(r, dict(local(), bounds=edges)))
     item = combine(9, cases)
     full = payload(item)["input"]
-    assert full.startswith(
-        "Does any of our 100 sources recommend moving in the opposite direction?"
-    )
+    assert full.startswith("Does any of our 99 sources recommend moving in the opposite direction?")
     assert (
         "Lower resting heart rate was associated with longer survival, down to 48 bpm in men and 51 bpm in women."
         in full

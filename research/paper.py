@@ -337,7 +337,7 @@ def make(e, folder, out):
     silent = sum(r["judgment"] == "silent" for r in e.reviews.values())
     y = doc.note(
         y + 6,
-        f"We found no applicable direction for {silent} associations. The full ACSM fitness testing chapter and some supplements were unavailable. Both readings used the same extracts, so neither can reveal omissions in the other’s source material.",
+        f"We found no applicable direction for {silent} associations. We used only accessible passages from {len(e.early.catalogue['docs'])} sources. Both readings used the same extracts and could miss the same advice.",
     )
     assert y < 715, y
     doc.links(

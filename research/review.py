@@ -42,7 +42,7 @@ OPTIONS = {
     "store": False,
     "max_output_tokens": 2048,
 }
-QUESTION = "Does any of our 100 sources recommend moving in the opposite direction?"
+QUESTION = "Does any of our 99 sources recommend moving in the opposite direction?"
 RULE = """Use only the supplied extracts from that collection. Classify each sex separately. The summary of what to measure is context. Only a listed direction of change can supply a recommendation.
 Opposite means at least one applicable recommendation points against a supported part of the curve. It takes precedence over agreement elsewhere. Aligned means a recommendation points the same way over at least one supported interval and none points against. Otherwise answer silent, including when no direction is listed. Cite zero for silent.
 Check the numerical overlap, population and protocol. A prevention goal applies to adults it covers, even if not everyone has the same risk. Do not assume a specific diagnosis, treatment or test condition where required. Count a valid proxy only for the state it measures. A different optimum alone, a warning, an association or a diagnostic cutoff is insufficient. Ignore uncertain arms. Do not supply advice or use outside knowledge."""

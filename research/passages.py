@@ -8,6 +8,8 @@ import json
 from functools import lru_cache
 from pathlib import Path
 
+from .accessible import ACTIVE, revise
+
 HERE = Path(__file__).parent
 
 
@@ -22,8 +24,8 @@ def records(name, key):
     return table
 
 
-DOCUMENTS = records("documents.jsonl", "doc")
-MEASURE = records("recognition.jsonl", "metric")
+DOCUMENTS = {k: v for k, v in records("documents.jsonl", "doc").items() if k in ACTIVE}
+MEASURE = {k: revise(v) for k, v in records("recognition.jsonl", "metric").items()}
 WEIGHT = (
     "https://www.wcrf.org/research-policy/evidence-for-our-recommendations/be-a-healthy-weight/"
 )
@@ -151,6 +153,13 @@ evidence = {
     27: [adult_weight, risk_points],
     31: [half],
     53: [strength],
+    32: [
+        extract(
+            70,
+            "Episode 471, 15:16–15:35",
+            "Land favors a lower waist-to-hip ratio and advises keeping the waist narrower than the hips. He does not give a separate target for hip size.",
+        )
+    ],
     7074: [strength],
     6641: [strength],
     75: [

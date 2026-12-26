@@ -10,7 +10,7 @@ from .metadata import CALCULATOR, FULL, PDF, TOOL, download, reader
 from .steps import GROUPS, STEPS
 from .study import LABELS, SIDES, fixed, interval, signed, value
 
-DIRECTION = "We exclude a relationship if any of our 100 sources recommends moving in the opposite direction."
+DIRECTION = "We exclude a relationship if any of our 99 sources recommends moving in the opposite direction."
 
 # Author-approved Markdown shared verbatim by the paper and README.
 ABSTRACT = (

@@ -560,6 +560,31 @@ EXAMPLES = {
     ],
     "recognition": [
         Example(
+            6641,
+            "Grip strength per kilogram",
+            "Grip tests measure strength. The ratio can rise when a person loses weight without getting stronger. We found no recommendation for this adjustment.",
+        ),
+        Example(
+            7061,
+            "Leg press per kilogram",
+            "The maximum load qualified. Dividing by body weight changes what the test measures.",
+        ),
+        Example(
+            57,
+            "Plank hold time",
+            "The guidance supports testing strength. A timed hold tests endurance.",
+        ),
+        Example(
+            59,
+            "Dead hang time",
+            "Hanging from a bar measures how long you can sustain a load. The grip recommendation concerns maximum force.",
+        ),
+        Example(
+            438,
+            "Subscapular skinfold",
+            "We found advice for other sites and evidence for sums that include this fold. Neither establishes a use for this site on its own.",
+        ),
+        Example(
             76,
             "REM sleep duration",
             "Advice to measure sleep and wake times doesn’t establish a use for minutes in REM sleep.",
@@ -637,11 +662,6 @@ EXAMPLES = {
     ],
     "reviews": [
         Example(
-            57,
-            "Plank hold time",
-            "A review covered several fitness tests together. We couldn’t verify a synthesis dedicated to plank time.",
-        ),
-        Example(
             18,
             "Systolic pressure change three minutes after standing",
             "The reviews combined readings taken at different times after standing.",
@@ -680,11 +700,6 @@ EXAMPLES = {
             7191,
             "Weaker hand’s best grip",
             "The smaller of two hand maxima differs from grip by side, dominance or asymmetry. Both hands still contribute to the combined result.",
-        ),
-        Example(
-            59,
-            "Dead hang time",
-            "One climbing review covers the bar test among 63 tests. A dedicated pooled analysis used narrow climbing edges. Neither establishes a review devoted to the ordinary bar hang.",
         ),
         Example(
             56,

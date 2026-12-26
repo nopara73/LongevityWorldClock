@@ -145,6 +145,7 @@ def seal():
         EVIDENCE / "recognition.jsonl",
         HERE / "source-access.json",
         HERE / "guidelines.py",
+        HERE / "accessible.py",
         HERE / "linked.json",
         EVIDENCE / "cohort_notes.json",
         EVIDENCE / "files.json",

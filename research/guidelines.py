@@ -7,7 +7,7 @@ from lwc.files import EVIDENCE, ROOT, read_json
 from paper.research import catalogue
 from paper.study import dataset
 
-from . import archive
+from . import accessible, archive
 from .intake import availability
 
 PHASE = "https://protocol.bryanjohnson.com/"
@@ -229,12 +229,23 @@ def assessments(c):
         locator="Recommended Lab Tests for Longevity, men’s list",
         note="The list recommends luteinizing hormone for men. This establishes a use in adults. It does not establish that the same advice applies to women.",
     )
+    for doc in accessible.EXCLUDED:
+        del c["docs"][doc]
+    for doc, scope in accessible.SCOPED.items():
+        c["docs"][doc]["source"] += " (" + scope + ")"
     for m in c["metrics"].values():
         r = m["decisions"].get(8)
-        if r and r.get("doc") == 13 and r["allow"]:
-            r["access"] = (
-                "The cited ACSM chapter was unavailable for a full-text check. This decision relies on the recorded passage notes."
-            )
+        if not r:
+            continue
+        updated = accessible.revise(r)
+        m["decisions"][8] = updated
+        if updated.get("doc"):
+            assert updated["doc"] in c["docs"]
+        if r["allow"] and not updated["allow"]:
+            m["decisions"] = {i: v for i, v in m["decisions"].items() if i <= 8}
+            for key in ("men", "women", "availability"):
+                m.pop(key, None)
+            m["exit"] = 8
     linked = availability()
     m = c["metrics"][151]
     linked.append(
@@ -297,6 +308,7 @@ def assemble(e):
     assert {(r["metric"], v["sex"]) for r in linked for v in r["by_sex"] if v["available"]} == set(
         e.rows
     )
+    sc["documents"] = len(c["docs"])
     sc["rounds"] = totals
     sc.pop("ids", None)
     cov = dataset("coverage")
@@ -387,17 +399,16 @@ def table(e):
 
 
 def sources(e):
-    docs = archive.contents()
+    archive.contents()  # Verify the permanent acquisition register and open copies.
+    docs = accessible.library()
+    assert {d["doc"] for d in docs} == set(e.early.catalogue["docs"])
     stats = Counter(d["access"] for d in docs)
-    numbers = Counter(
-        r["doc"] for _, _, r in recommendation_records(e.early.catalogue) if r["allow"]
-    )
     lines = [
-        "# The 100 recommendation sources",
+        f"# The {len(docs)} recommendation sources",
         "",
-        f"We obtained the main text or the scoped recommendations for {stats['main']} sources and partial guidance for {stats['partial']}. “Main” refers to the named work. Separate appendices or linked publications may be missing. An index, a synopsis or a set of timestamps alone did not qualify.",
+        f"We used the main text for {stats['main']} sources. For {stats['partial']} we used only the parts specified below. A summary of changes, a table of contents or notes from a missing chapter cannot supply a recommendation.",
         "",
-        f"The American College of Sports Medicine (ACSM) supplied an excerpt and a guide to changes. Neither contains Chapter 3. The [{numbers[13]} decisions citing that chapter]({e.url}#step-9/kept?source=13) rely on recorded passage notes. Missing material could change either the use check or the search for conflicting advice.",
+        "Source numbers are permanent. [The acquisition archive](source-access.json) includes excluded material for provenance. Only the sources and sections below count at Steps 9 and 13.",
         "",
         "[All measurement decisions](recommendations.md) · [Direction and passages](medical.md) · [Source files and checksums](source-access.json) · [Retrieval instructions](reproduce.md#source-library)",
         "",
@@ -413,6 +424,6 @@ def sources(e):
                 paths.append(where)
         parts = " ".join(f"[{i}]({u})" for i, u in enumerate(paths, 1))
         lines.append(
-            f"| {n} | [{d['source']}]({BOOK if n == 73 else d['url']}) | {d['access'].capitalize()} | {d['scope']} {parts} |"
+            f"| {n} | [{e.early.catalogue['docs'][n]['source']}]({BOOK if n == 73 else d['url']}) | {d['access'].capitalize()} | {d['scope']} {parts} |"
         )
     return "\n".join(lines) + "\n"

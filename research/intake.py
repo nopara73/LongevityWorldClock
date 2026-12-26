@@ -4,6 +4,8 @@ from pathlib import Path
 
 from lwc.files import RESULTS, read_json, write_json
 
+from .accessible import DROPPED
+
 EXTRA = Path(__file__).with_name("linked.json")
 RATIO = 2489
 RATIO_SPEC = dict(name="Apolipoprotein B to apolipoprotein A-I ratio", unit="ratio")
@@ -22,12 +24,12 @@ def availability():
     prior = read_json(RESULTS / "availability.json")
     extra = read_json(EXTRA)["linked"]
     assert not {r["metric"] for r in prior} & {r["metric"] for r in extra}
-    return prior + extra
+    return [r for r in prior + extra if r["metric"] not in DROPPED]
 
 
 def baseline():
     tests = read_json(RESULTS / "screening.json")["tests"] + read_json(EXTRA)["development"]
-    return {(r["metric"], r["sex"]): r for r in tests}
+    return {(r["metric"], r["sex"]): r for r in tests if r["metric"] not in DROPPED}
 
 
 def acquire():

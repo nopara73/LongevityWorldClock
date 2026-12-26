@@ -430,7 +430,7 @@ def direction(e):
 
 Just because people with higher readings lived longer doesn’t mean raising yours would help.
 
-We checked the [100 sources from Step 9](recognition.md#guidelines-and-recommendations) separately for men and women. We excluded a finding only when a source recommended the opposite direction over the same range of values.
+We checked the [{len(e.early.catalogue["docs"])} sources from Step 9](recognition.md#guidelines-and-recommendations) separately for men and women. We excluded a finding only when a source recommended the opposite direction over the same range of values.
 
 ### Painful losses
 
@@ -438,7 +438,7 @@ We checked the [100 sources from Step 9](recognition.md#guidelines-and-recommend
 
 The table shows estimates at age 60. We ignored parts of the curves where the direction was uncertain.
 
-Of {total} relationships, we found [opposing advice in {tallies["opposite"]}]({e.url}#step-13/opposite), [support in {tallies["aligned"]}]({e.url}#step-13/aligned) and [no applicable direction in {tallies["silent"]}]({e.url}#step-13/silent). Some [source texts](../research/sources.md) were incomplete. A second reading agreed on {e.agreement["overall"]["same_decision"]} of {total} decisions.
+Of {total} relationships, we found [opposing advice in {tallies["opposite"]}]({e.url}#step-13/opposite), [support in {tallies["aligned"]}]({e.url}#step-13/aligned) and [no applicable direction in {tallies["silent"]}]({e.url}#step-13/silent). A second reading agreed on {e.agreement["overall"]["same_decision"]} of {total} decisions.
 
 [Compare the two readings](../research/agreement.md) · [See the passages and decisions](../research/medical.md)
 

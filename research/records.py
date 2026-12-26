@@ -96,11 +96,11 @@ class Evidence:
         self.estimate = Counter(r["sex"] for r in self.primary if r["metric"] not in SHARED)
 
         self.early = guidelines.assemble(self)
-        n = sum(
-            r.get("doc") == 13 and r["allow"]
-            for _, _, r in guidelines.recommendation_records(self.early.catalogue)
+        self.qualification = (
+            "We used only passages we could read. "
+            "[Source texts and scope](../research/sources.md) · "
+            "[Every decision](../research/recommendations.md)"
         )
-        self.qualification = f"We relied on recorded passage notes for [the {n} measurements citing the ACSM fitness testing chapter]({self.url}#step-9/kept?source=13). We couldn’t obtain the full chapter. [Check each decision](../research/recommendations.md)."
 
     def name(self, k):
         return self.register[k]["name"].replace("|", "&#124;")
@@ -211,7 +211,7 @@ def history(e):
         "",
         f"The {e.clock} equations still use [the screening that produced them]({e.source}). This comparison concerns the development sample only. The new analysis ends after medical review.",
         "",
-        "The two editions share the source examinations. The [recommendation check](recommendations.md) also admitted the ApoB to ApoA-I ratio for the survival test. The clock study evaluated how often a marker ranked survival correctly in age-matched pairs and tested the fitted margin. The association study measures months lived at a common cutoff and adjusts continuously for age. The test, eligibility at each month and treatment of uncertainty changed together. Step 13 checks for conflicts with recommendations in the 100 Step 9 sources. A separate reading measures reproducibility. The differences at Step 13 therefore reflect both changes.",
+        "The two editions share the source examinations. The [recommendation check](recommendations.md) also admitted the ApoB to ApoA-I ratio for the survival test. The clock study evaluated how often a marker ranked survival correctly in age-matched pairs and tested the fitted margin. The association study measures months lived at a common cutoff and adjusts continuously for age. The test, eligibility at each month and treatment of uncertainty changed together. Step 13 checks for conflicts with recommendations in the 99 Step 9 sources. A separate reading measures reproducibility. The differences at Step 13 therefore reflect both changes.",
         "",
         f"| Stage | Sex | [{e.clock}]({e.source}) | {e.tag} | Entered | Left |",
         "|---|---|---:|---:|---:|---:|",
@@ -225,7 +225,10 @@ def history(e):
             )
             notes += ["", f"### Step {step} · {label}", ""]
             for name, ks in [("Entered", add), ("Left", drop)]:
-                links = ", ".join(e.mark(k, sex=s) for k in e.order if k in ks)
+                links = ", ".join(
+                    f"[{e.early.catalogue['metrics'][k]['name']}]({e.url}#metric/{k})"
+                    for k in sorted(ks)
+                )
                 notes += [f"**{name} ({len(ks)})**  ", links or "None.", ""]
     notes += [
         "",

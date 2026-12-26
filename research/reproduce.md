@@ -16,7 +16,7 @@ The checks reconcile all eligible biomarker and sex combinations, every monthly 
 
 ## Source library
 
-The [source register](sources.md) distinguishes the main work, partial material, excerpts and unavailable works. The [manifest](source-access.json) pins the URL, date, byte length, SHA-256, retrieval route and indexed text hash of every archived file. Each source keeps the number and scope of the [frozen register](../evidence/documents.jsonl). The date and hash identify the retrieved edition of an undated web page. The [new inventory entries](discoveries.jsonl) and [decisions for Steps 9–11](decisions-9-11.jsonl) are generated from this edition’s register. Earlier clock inputs remain pinned in the original evidence directory. The [permitted copies](open/README.md) carry their own licenses. Keep other full texts outside Git.
+The [source register](sources.md) distinguishes the main work, partial material, excerpts and unavailable works. The [manifest](source-access.json) pins the URL, date, byte length, SHA-256, retrieval route and indexed text hash of every archived file. Permanent IDs come from the [acquisition register](../evidence/documents.jsonl). Only the [active texts](accessible.py) enter the two recommendation checks. An unavailable section contributes no evidence. The date and hash identify the retrieved edition of an undated web page. The [new inventory entries](discoveries.jsonl) and [decisions for Steps 9–11](decisions-9-11.jsonl) are generated from this edition’s register. Earlier clock inputs remain pinned in the original evidence directory. The [permitted copies](open/README.md) carry their own licenses. Keep other full texts outside Git.
 
 ```sh
 python -m research.archive --fetch

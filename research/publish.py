@@ -116,15 +116,30 @@ def notice(source, tag):
 
 
 def comparison(e):
-    previous = "screening-v2026-12-25.2"
-    from lwc.files import RESULTS
-
+    previous = "screening-v2026-12-26.1"
     prior = json.loads(git("show", previous + ":research/results/screening.json"))
-    counts = read_json(RESULTS / "screen.json")["rounds"]
+    old = [
+        json.loads(t) for t in git("show", previous + ":research/decisions-9-11.jsonl").splitlines()
+    ]
+    affected = {t["metric"] for t in old if t["step9"]["doc"] == 13 and t["step9"]["allow"]}
+    active = {
+        t["metric"]
+        for t in map(json.loads, guidelines.ledger(e).splitlines())
+        if t["step9"]["allow"]
+    }
+    counts = [
+        *e.early.screen["rounds"][:8],
+        sum(t["step9"]["allow"] for t in old),
+        sum(t.get("step10", {}).get("allow", False) for t in old),
+    ]
+
+    def label(k):
+        return f"[{e.early.catalogue['metrics'][k]['name']}]({e.url}#metric/{k})"
+
     rows = [
         f"## Changes since {previous}",
         "",
-        f"Between [the two screening editions]({BASE}/compare/{previous}...{e.tag}), six entries joined the inventory. Five were quantitative. All six stopped before the recommendation test. The same {counts[7]} measurements therefore reached Step 9.",
+        f"The [two editions]({BASE}/compare/{previous}...{e.tag}) start with the same inventory. The ACSM excerpt did not include its exercise testing chapter. We removed it and used only the saved sections of the other sources. Of {len(affected)} passes that cited the missing chapter, {len(affected & active)} had another qualifying recommendation.",
         "",
         f"| Step | {previous} | {e.tag} |",
         "|---|---:|---:|",
@@ -138,9 +153,11 @@ def comparison(e):
         "",
         "These columns compare releases. The inventory counts names. Steps 2–10 count distinct measurements. In Steps 11–13 a measurement can qualify in just one sex.",
         "",
-        f"[Basal temperature shift]({e.url}#metric/149) stopped at the review requirement. [Estimated ovulation day]({e.url}#metric/151) passed that requirement but lacked linked data. The {e.mark(2489)} reached the survival test. It failed in both sexes. Adding its p-value to the correction moved two women’s results just above 0.05, {e.mark(1454, 'transferrin', 2)} and the {e.mark(7085, 'triglyceride–glucose index times waist-to-height ratio', 2)}.",
+        "**Other accessible support.** " + ", ".join(map(label, sorted(affected & active))),
         "",
-        "Step 13 changed from asking whether to optimize a measurement to checking for opposing recommendations. The broader retained set reflects that rule. The fitted clocks have not changed.",
+        "**No qualifying use verified.** " + ", ".join(map(label, sorted(affected - active))),
+        "",
+        "We kept the month-by-month fits for unchanged records, recalculated multiple-testing corrections and repeated both recommendation checks with the accessible texts.",
         "",
     ]
     for s, label in ((1, "Men"), (2, "Women")):
@@ -152,7 +169,11 @@ def comparison(e):
                 [
                     "",
                     f"**{title} ({len(values)})**",
-                    ", ".join(e.mark(k, sex=s) for k in e.order if k in values) or "None.",
+                    ", ".join(
+                        f"[{e.early.catalogue['metrics'][k]['name']}]({e.url}#metric/{k})"
+                        for k in sorted(values)
+                    )
+                    or "None.",
                 ]
             )
         rows.append("")
@@ -307,7 +328,9 @@ def check_inventory(e, contents):
             < chapter.index("[Next →")
             < chapter.index("## " + section)
         )
-    assert len(re.findall(r"^\| \d+ \|", contents["docs/recognition.md"], re.M)) == 100
+    ids = [int(x) for x in re.findall(r"^\| (\d+) \|", contents["docs/recognition.md"], re.M)]
+    assert sorted(ids) == sorted(guidelines.accessible.ACTIVE)
+    assert not any(r["step9"]["doc"] in guidelines.accessible.EXCLUDED for r in ledger)
     assert (HERE / "open/README.md").read_text("utf8") == guidelines.archive.public_notes()
 
 
