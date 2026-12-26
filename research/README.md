@@ -1,14 +1,14 @@
 # Which measurements are associated with survival?
 
-[Explore all biomarkers](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-26.2/) · [Read the paper](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-26.2/paper.pdf) · [Download the interactive study](https://github.com/nopara73/LongevityWorldClock/releases/download/screening-v2026-12-26.2/Mortality-and-medical-evidence.html)
+[Explore all biomarkers](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-26.3/) · [Read the paper](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-26.3/paper.pdf) · [Download the interactive study](https://github.com/nopara73/LongevityWorldClock/releases/download/screening-v2026-12-26.3/Mortality-and-medical-evidence.html)
 
 We measured how much of the variation in time lived each biomarker explained after allowing for age. We checked for recommendations pointing against a supported part of each curve. We kept an association unless we found a conflict. The [worked example](../docs/screen.md) follows grip strength from the original observations to the statistical result.
 
 | Requirement | Men | Women | Both | Either |
 |---|---:|---:|---:|---:|
-| [11 · Linked data](../docs/surveys.md) | 168 | 166 | 166 | 168 |
-| [12 · Survival after accounting for age](retained-12.md) | 99 | 98 | 88 | 109 |
-| [13 · Medical direction](retained-13.md) | 92 | 93 | 80 | 105 |
+| [11 · Linked data](../docs/surveys.md) | 162 | 160 | 160 | 162 |
+| [12 · Survival after accounting for age](retained-12.md) | 98 | 99 | 88 | 109 |
+| [13 · Medical direction](retained-13.md) | 91 | 94 | 80 | 105 |
 
 A biomarker counts once in “Either” even if it qualified in both sexes. [Every decision](decisions.md) distinguishes a test with too little information from one with a result that fell short.
 
@@ -20,6 +20,6 @@ A biomarker counts once in “Either” even if it qualified in both sexes. [Eve
 
 We pooled observations across studies. Differences in population and incomplete follow-up can produce misleading associations. A survival difference between people cannot establish what happens when someone changes a measurement.
 
-The [combined equations](../README.md) start with these results. [Follow the candidates into the panels](../docs/model.md).
+This study ends at Step 13. The [clock paper and equations](https://github.com/nopara73/LongevityWorldClock/tree/v2026-12-26.2) use the v2026-12-26.2 screening.
 
 [Technical appendix](reproduce.md)

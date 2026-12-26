@@ -1,5 +1,7 @@
 # How the candidate list narrowed
 
+> This page describes the [v2026-12-26.2 clock](https://github.com/nopara73/LongevityWorldClock/tree/v2026-12-26.2). For the current screening through Step 13, see the [survival study](../research/README.md).
+
 Each row links to the rule and its evidence. Until Step 2 we count individual names. From Step 11 a reading can survive for just one sex. The last column counts it once if it survived in either.
 
 | Step | Men | Women | Retained |
@@ -15,7 +17,7 @@ Each row links to the rule and its evidence. Until Step 2 we count individual na
 | [9. Require a recommended use](recognition.md) | — | — | 347 |
 | [10. Require a dedicated systematic review or meta-analysis](reviews.md) | — | — | 253 |
 | [11. Acquire age and mortality data](surveys.md) | 168 | 166 | 168 |
-| [12. Require predictive value for mortality](screen.md) | 99 | 98 | 109 |
-| [13. Exclude conflicts with recommendations](direction.md) | 92 | 93 | 105 |
+| [12. Require predictive value for mortality](https://github.com/nopara73/LongevityWorldClock/blob/v2026-12-26.2/docs/screen.md) | 99 | 98 | 109 |
+| [13. Exclude conflicts with recommendations](https://github.com/nopara73/LongevityWorldClock/blob/v2026-12-26.2/docs/direction.md) | 92 | 93 | 105 |
 
 [Individual decisions](eligibility.md) · [Fitting the score](fitting.md) · [Study design](analysis-plan.md)

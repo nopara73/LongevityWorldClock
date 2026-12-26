@@ -1,5 +1,7 @@
 # Reproduce the study
 
+> This page describes the [v2026-12-26.2 clock](https://github.com/nopara73/LongevityWorldClock/tree/v2026-12-26.2). For the current screening through Step 13, see the [survival study](../research/README.md).
+
 [Reproduce the screening](../research/reproduce.md) through Step 13. The clock runner verifies those results, takes the primary decisions for each sex, then fits the two equations and their reference scales in a private directory.
 
 ## Run the equations

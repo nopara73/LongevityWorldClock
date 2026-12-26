@@ -1,5 +1,7 @@
 # From the mortality test to the equations
 
+> This page describes the [v2026-12-26.2 clock](https://github.com/nopara73/LongevityWorldClock/tree/v2026-12-26.2). For the current screening through Step 13, see the [survival study](../research/README.md).
+
 Each row follows one linked measurement. The adjusted p-value accounts for trying different durations and testing many biomarkers. A dash means there was too little information for a test. Open a measurement for its survival curve and the evidence for the decision.
 
 [All candidates reaching the data search](data-search.md) · [Statistical methods](../research/methods.md) · [Recommendation passages](../research/medical.md)

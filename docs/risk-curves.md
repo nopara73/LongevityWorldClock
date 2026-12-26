@@ -1,5 +1,7 @@
 # Check for U-shaped curves and plateaus
 
+> This page describes the [v2026-12-26.2 clock](https://github.com/nopara73/LongevityWorldClock/tree/v2026-12-26.2). For the current screening through Step 13, see the [survival study](../research/README.md).
+
 A reading can be a poor sign at both extremes. It can also stop telling us much beyond a certain point. A straight line can’t express either pattern.
 
 We held the selected measurements fixed. For each curve we tried five degrees of smoothing. A change near the middle of the distribution would affect many more people than a change at either end. To give the ends a fair test, we gave equal importance to comparisons at the low end, in the middle and at the high end where all three were available.
