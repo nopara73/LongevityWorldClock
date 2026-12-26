@@ -4171,7 +4171,7 @@
 {"raw":9991,"name":"NMR remnant cholesterol","domain":"Metabolomics","kind":"Quantitative definition","origin":"Backfill","unit":"mmol/L","source":1067,"backfill":{"proposal":[8153]}}
 {"raw":9992,"name":"VLDL cholesterol by NMR","domain":"Metabolomics","kind":"Quantitative definition","origin":"Backfill","unit":"mmol/L","source":1133,"backfill":{"proposal":[8154]}}
 {"raw":9993,"name":"Cumulative adult height loss","domain":"Longitudinal change","kind":"Quantitative definition","origin":"Backfill","unit":"cm","source":2737,"backfill":{"proposal":[8157]}}
-{"raw":9994,"name":"Fat-free mass index (RFM estimate)","domain":"Body size and composition","kind":"Earlier study name","origin":"Backfill","source":23,"backfill":{"archive":[36],"protocol":[36]}}
+{"raw":9994,"name":"Fat-free mass index (RFM estimate)","domain":"Body size and composition","kind":"Earlier study name","origin":"Backfill","source":23,"backfill":{"archive":[36],"protocol":[36],"formula":[36]}}
 {"raw":9995,"name":"Cunningham basal metabolic rate (RFM estimate)","domain":"Body size and composition","kind":"Earlier study name","origin":"Backfill","source":2130,"extra":2131,"backfill":{"archive":[7235],"protocol":[7235]}}
 {"raw":9996,"name":"Usual walking speed on a timed course","domain":"Exercise and mobility","kind":"Earlier study name","origin":"Backfill","source":2616,"extra":11,"backfill":{"archive":[65]}}
 {"raw":9997,"name":"Resting pulse","domain":"Vitals","kind":"Earlier study name","origin":"Backfill","source":1,"backfill":{"archive":[9],"input":[9],"formula":[9]}}

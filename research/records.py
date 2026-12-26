@@ -72,6 +72,47 @@ def release_tag(info):
     return "screening-" + info["version"]
 
 
+def released():
+    """Join the screened quantities to the fitted panel, after the source audit."""
+    from lwc.inputs import REPLACED
+    from lwc.trace import sex_record
+
+    info = read_json(DATA.parent / "release.json")
+    e = Evidence(info, info["clock"])
+    eligible = read_json(RESULTS / "eligibility.json")
+    separate = {(r["metric"], r["sex"]) for r in eligible["tests"] if r.get("separate")}
+    panels = {
+        side: read_json(RESULTS / f"path-primary-{side}.json")["panels"]
+        for side in ("men", "women")
+    }
+    for r in e.early.availability:
+        k = r["metric"]
+        rec = e.early.catalogue["metrics"][k]
+        for available in r["by_sex"]:
+            sex = available["sex"]
+            side = SEX[sex].lower()
+            t = e.rows.get((k, sex))
+            if (k, sex) in separate:
+                t = {**t, "separate": True}
+            a = e.reviews.get((k, sex))
+            evidence = None
+            if a:
+                b = e.repeat[k, sex]
+                evidence = dict(
+                    description=a["description"],
+                    primary=a["judgment"],
+                    repeat=b["judgment"],
+                    second=b["reason"],
+                )
+            d = sex_record(k, available, t, evidence, panels[side])
+            if d["exit"] == "joint":
+                d["replace"] = REPLACED[k][0]
+            rec[side] = d
+        exits = [rec[side]["exit"] for side in panels]
+        rec["exit"] = max(exits) if all(isinstance(v, int) for v in exits) else None
+    return e
+
+
 class Evidence:
     def __init__(self, info, clock):
         self.info = info

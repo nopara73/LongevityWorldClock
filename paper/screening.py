@@ -4,10 +4,10 @@ from collections import Counter
 
 from lwc.files import lines
 
-from .layout import GOLD, INK, LIGHT, SB, SEX, SLATE, TB, TEAL, B, L, R, S
+from .layout import INK, SB, SEX, SLATE, TB, TEAL, B, L, R, S
 from .metadata import reader
 from .steps import CHAPTERS, GROUPS
-from .study import SIDES, interval
+from .study import SIDES
 
 # Some closely related steps share a page. Both keep their own evidence links.
 PAPER_CHAPTERS = {
@@ -63,7 +63,7 @@ def contents(doc, s):
 
     y = item(107, "front", "Abstract and introduction")
     y = item(y, "clock_comparison", "Comparison of published clocks")
-    ends = {12: "single", 20: "results", 21: "scorecard_women"}
+    ends = {12: "mortality_results", 20: "results", 21: "scorecard_women"}
     for i, (title, _, _) in enumerate(CHAPTERS, 1):
         if i in GROUPS:
             y = group(y + 6, GROUPS[i])
@@ -71,12 +71,7 @@ def contents(doc, s):
     y = group(y + 6, "Discussion and supporting material")
     item_rows = [
         ("discussion", "Interpretation and limitations", None),
-        ("source_map", "Study populations and results by country", "country_results"),
-        (
-            "refits",
-            "Alternative studies, sensitivity analyses and simulations",
-            "shape_controls",
-        ),
+        ("sensitivity", "Age adjustment and incomplete profiles", None),
         ("men", "Fitted curves and scoring equations", "parameters_women"),
         ("correction", "Age reference, missing measurements and extrapolation", "boundary_checks"),
         ("references", "References and study materials", None),
@@ -335,8 +330,8 @@ def age_and_history(doc, s):
     y = doc.para(
         y,
         "A reading that tracks age alone may separate a 35-year-old from a 65-year-old. "
-        "It cannot distinguish two 55-year-olds. We evaluated mortality prediction within the "
-        "same year of age to isolate that second task.",
+        "It cannot distinguish two 55-year-olds. We adjusted for age continuously to estimate "
+        "how much the reading tells us beyond age alone.",
     )
     y = split_next(doc, s, 4, y, "Personal history")
     y = doc.para(
@@ -452,10 +447,12 @@ def practical(doc, s):
         "180 cm, a change in waist circumference from 90 to 81 cm lowers waist-to-height "
         "ratio from 0.50 to 0.45. The ratio qualified and required two inputs.",
     )
-    decisions = list(lines("decisions"))
     rejected_by_reason = Counter(
-        r["change"] for r in decisions if "change" in r and "access" not in r
+        r["decisions"][6].get("code", "other")
+        for r in s.catalogue["metrics"].values()
+        if r["exit"] == 6
     )
+    assert rejected_by_reason.total() == s.survivors[5] - s.survivors[6]
     eye, genetic, bone = (rejected_by_reason[k] for k in ("eye_structure", "germline", "skeleton"))
     y = doc.table_title(y + 15, "Exclusions by primary reason")
     y = doc.table(
@@ -549,7 +546,7 @@ def run_comparison(s):
                 name,
                 decision(step, 9, "No"),
                 decision(step, 10, "None verified"),
-                "Eligible" if step is None else f"Excluded in Step {step}",
+                "Eligible" if step is None or step > 10 else f"Excluded in Step {step}",
             ]
         )
     return rows
@@ -566,10 +563,9 @@ def literature(doc, s):
     )
     y = doc.para(
         y + 7,
-        "The American College of Sports Medicine recommends using the distance covered in "
-        "a twelve-minute run to assess aerobic fitness. A watch can also time each foot’s "
-        "contact with the ground. We excluded that reading at Step 6 because a runner "
-        "can change it by adjusting cadence.",
+        "The American Heart Association supports assessing aerobic fitness with field tests. "
+        "We accepted distance covered in twelve minutes as an established measure of that capacity. "
+        "Foot contact time failed Step 6 because a runner can change it by adjusting cadence.",
     )
     y = doc.para(
         y + 7,
@@ -579,7 +575,7 @@ def literature(doc, s):
     y = doc.note(
         y + 9,
         f"We used a fixed list of {s.screen['documents']} sources. Knowledge of the measurements influenced "
-        "which sources we chose. We may have missed uses endorsed elsewhere.",
+        "which sources we chose. We used only passages available to us.",
     )
     y = split_next(doc, s, 10, y, "Evidence specific to the measurement")
     y = doc.para(
@@ -680,7 +676,7 @@ def cohort(doc, s):
 
     y = doc.note(
         y + 12,
-        "Pairs compare people of the same age and sex in the same study wave (Step 12). "
+        "Pair counts refer to the joint model in Step 17. Step 12 uses individuals. "
         "Some US follow-up times were altered for privacy [3–6]. We had seen previous results "
         "in both test samples. These comparisons are exploratory.",
     )
@@ -693,298 +689,175 @@ def cohort(doc, s):
     )
 
 
-def peers(doc, s):
+def illustration(page):
+    """Use the screening figures and their captions with this release's links."""
+    from copy import copy
+
+    from lwc.files import ROOT
+
+    def draw(doc, s):
+        e = copy(s.evidence)
+        e.browse = doc.source("")
+        page(doc, e, ROOT / "research" / "figures")
+
+    draw.__name__ = page.__name__
+    return draw
+
+
+def mortality_results(doc, s):
+    from research.records import percent, probability
+
+    e = s.evidence
+    n, a, p = (e.study[key] for key in ("available", "answered", "predictive"))
     y = doc.begin(
         header(12),
-        "Who died first among peers?",
-        "Two people enter the same study at the same age. To check which of them a measurement "
-        "ranks at greater risk, we must know that one was still alive when the other died. We "
-        "compare people of the same sex and year of age within each study wave.",
+        "Which associations survived the search?",
+        "We applied the same procedure to every biomarker with linked records. "
+        "The statistical question was whether the reading added information about survival after accounting for age.",
     )
-    y = doc.figure(y + 7, "Example with three women examined at 55 in the same survey")
-    left = L + 167
-    axis = 46
-    doc.text(L, y, "Systolic pressure", SB, 9.2, INK)
-    for t in range(7):
-        x = left + axis * t
-        doc.text(x, y, str(t), S, 8.4, SLATE, "center")
-        doc.line(x, y + 9, x, y + 104, stroke=LIGHT)
-    doc.text(R, y, "Years", SB, 8.8, SLATE, "right")
-    for j, (label, bp, t) in enumerate([("A", 146, 4), ("B", 121, 6), ("C", 167, 2)]):
-        baseline = y + 29 + j * 32
-        color = GOLD if j == 0 else TEAL if j == 1 else SLATE
-        doc.text(L, baseline, label, SB, 10.5, color)
-        doc.text(L + 26, baseline, f"{bp} mmHg", S, 10.5, INK)
-        pos = left + t * axis
-        doc.line(left, baseline - 3, pos, baseline - 3, color, 2.2)
-        doc.dot(pos, baseline - 3, 3.5, color if j == 0 else "#ffffff", color, 1.35)
-        doc.text(pos + 10, baseline, "Died" if not j else "Last seen alive", SB, 8.7, color)
-    y = doc.para(
-        y + 134,
-        "Suppose we rank higher pressure as adverse. A died while B was still alive. The pressure "
-        "ranking was correct for that pair. C had the highest pressure, but her record ends "
-        "after two years. Neither comparison involving C has a known outcome.",
-    )
-    y = doc.heading(y + 14, "How to read the C-index")
-    y = doc.para(
-        y,
-        "We counted a correct ordering as one point, a tie in the score as half and an "
-        "incorrect ordering as zero. We weighted pairs by the product of the two survey weights "
-        "after scaling within surveys.",
-    )
-    y = doc.para(
-        y + 6,
-        "Chance gives C = 0.50. A C-index of 0.60 earns 60% of the available points. "
-        "It gives no probability that an individual will die within a given time.",
-    )
-    y = doc.heading(y + 12, "Learning which reading predicts the earlier death")
-    y = doc.para(
-        y,
-        "For grip strength the relationship ran one way. For body mass index both extremes could "
-        "be unfavorable. We fitted a smooth curve for each measurement. It could rise, fall, level "
-        "off or change direction once. A steep rise at one end need not have a counterpart at the other.",
-    )
-    y = doc.para(
-        y + 4,
-        "We split the development participants five ways. Four groups supplied the data for "
-        "learning the shape and choosing the smoothness. We scored pairs in the fifth. Each "
-        "group took a turn. The two test samples played no part in these fits.",
-    )
-    y = doc.note(
-        y + 6,
-        "The same person can appear in many pairs. Our intervals allow for this dependence and for survey "
-        "sampling. Differences in follow-up can affect which pairs are comparable [8,18,19].",
-    )
-    bottom(
-        doc,
-        y,
-        (
-            "Matching and the single-turn spline",
-            doc.source("docs/criteria.md#allowing-for-direction-and-shape"),
-        ),
-        ("People, deaths and comparable pairs", doc.source("docs/eligibility.md")),
-    )
-
-
-def single(doc, s):
-    sleep, grip = s.single[1, 75], s.single[1, 53]
-    if sleep["predicts"] or not grip["predicts"] or sleep["c"] <= grip["c"]:
-        raise ValueError("Check the contrast between grip and sleep regularity")
-    y = doc.begin(
-        header(12, "Individual results"),
-        "Why a higher C can be less convincing",
-        f"In men, sleep regularity ranked {sleep['c']:.1%} of pairs correctly, compared with "
-        f"{grip['c']:.1%} for grip strength. The first result rested on {sleep['earlier_deaths']:,} "
-        f"earlier deaths, the second on {grip['earlier_deaths']:,}. Only grip passed.",
-    )
-    y = doc.para(
-        y,
-        "C counts a narrow win and a wide one equally. We also tested whether people who died "
-        "first had higher scores on average than their peers. A flexible curve can fit noise, "
-        "so the test allowed for the full range of shapes, directions and smoothing choices. "
-        f"That gave p = {sleep['p']:.3f} for sleep regularity and p = {grip['p']:.4f} for grip.",
-    )
-    hypotheses = [r for r in s.single.values() if "shared_test" not in r]
-    men = sum(t["sex"] == 1 for t in hypotheses)
-    y = doc.para(
-        y + 4,
-        f"We counted {men} distinct signals in men and {len(hypotheses) - men} in women. Relative fat mass "
-        "and waist divided by height share one test because either determines the other within "
-        "a sex. We applied Benjamini–Hochberg [9] separately in each sex. We required an adjusted "
-        "p-value (q) at or below 0.05 and a C-index above 0.50 on people left out of fitting.",
-    )
-    records = [
-        (7, "Systolic pressure"),
-        (9, "Resting heart rate"),
-        (53, "Best grip"),
-        (7074, "Sum of best grips"),
-        (75, "Sleep regularity"),
-        (911, "Five chair rises"),
-    ]
-    rows = []
-    for i, side in [(1, "Men"), (2, "Women")]:
-        for k, label in records:
-            a = s.single[i, k]
-            rows.append(
-                [
-                    side,
-                    label,
-                    f"{a['earlier_deaths']:,}",
-                    f"{a['pairs']:,}",
-                    interval(a),
-                    "<0.0001" if a["q"] < 0.0001 else f"{a['q']:.4f}",
-                    "Yes" if a["predicts"] else "No",
-                ]
-            )
-    y = doc.table_title(y + 11, "Predictions from measured values in development")
+    y = doc.table_title(y + 6, "Biomarkers with a result in each sex")
     y = doc.table(
         y - 3,
-        ["Sex", "Measurement", "Deaths", "Pairs", "C (95% CI)", "q", "Kept"],
-        rows,
-        [52, 116, 53, 62, 135, 61, 41],
-        fs=8.65,
-        hs=8.0,
-        rh=17.8,
-        right=[2, 3, 4, 5],
-        emphasis=[2, 4],
+        ["Eligible", "Men", "Women", "Either sex"],
+        [
+            [name, *[row[k] for k in ("men", "women", "either")]]
+            for name, row in (
+                ("Linked to follow-up", n),
+                ("Permutation test possible", a),
+                ("Adjusted p ≤ 0.05", p),
+            )
+        ],
+        [238, 83, 89, 110],
+        rh=22,
+        emphasis=[2],
     )
-    y = doc.note(
-        y + 13,
-        "Deaths count distinct people whose death came first in at least one comparison. The intervals hold "
-        "the fitted scores fixed. The q-values account for fitting and multiple tests. Each reading has its own sample.",
-    )
-    missing = sum(r["p"] is None for r in hypotheses)
     y = doc.para(
-        y + 9,
-        f"We lacked enough information for a statistical test in {missing} measurement and sex combinations. "
-        "They counted as p = 1 in the adjustment. Their predictive value remains unknown.",
+        y + 19,
+        "The permutation test asks how often a random reassignment gives at least as large a statistic after trying all the follow-up windows. "
+        "We then applied the Benjamini–Hochberg correction within each sex to limit the expected fraction of false discoveries to 5% under its assumptions.",
+    )
+    y = doc.table_title(y + 15, "Selected results in development")
+    rows = []
+    for k, label in [
+        (53, "Best grip"),
+        (7074, "Combined grip"),
+        (93, "Calculated LDL"),
+        (98, "Apolipoprotein B"),
+    ]:
+        for side, r in zip(SIDES, e.both(k), strict=True):
+            w = r["winning"]
+            rows.append(
+                [
+                    label,
+                    side.title(),
+                    str(w["month"]),
+                    f"{w['n']:,}",
+                    percent(w["partial"], 3),
+                    probability(r["p"]),
+                    probability(r["q"]),
+                ]
+            )
+    y = doc.table(
+        y - 3,
+        ["Quantity", "Sex", "Months", "People", "Partial R²", "Duration p", "Adjusted p"],
+        rows,
+        [114, 57, 56, 63, 77, 76, 77],
+        rh=19,
+        right=[2, 3, 4, 5, 6],
+        fs=9.1,
+        hs=8.6,
+    )
+    y = doc.para(
+        y + 20,
+        "Calculated LDL narrowly missed the threshold in both sexes. These data concern all-cause survival. They cannot settle the clinical value of a lipid test for predicting cardiovascular disease.",
     )
     y = doc.note(
-        y + 5,
-        f"{s.mortality['summary']['both']} measurements passed in both sexes. Another "
-        f"{s.mortality['summary']['either'] - s.mortality['summary']['both']} passed in one sex.",
+        y + 7,
+        "A result can reflect differences among study populations or incomplete follow-up. A small p-value can occur with few deaths. Interpretation depends on the exchangeability of sampling groups and on the age model.",
     )
-    sex_counts(doc, s, 12, y + 7)
     bottom(
         doc,
-        y + 30,
-        ("All curves and results", reader(doc.info, "step-12")),
-        ("Checks on the screen", "#supplementary"),
+        y,
+        ("All results and untestable cases", doc.source("research/decisions.md")),
+        ("Study design and simulations", doc.source("research/checks.md")),
     )
-
-
-def spline_value(curve, x):
-    """Evaluate a frozen cubic by de Boor's algorithm without the training stack."""
-    from bisect import bisect_right
-
-    lo, hi = curve["support"]
-    v = min(hi, max(lo, x))
-    u = (v - lo) / (hi - lo)
-    if "rfm_offset" in curve:
-        a = curve["rfm_offset"]
-        u *= (a - hi) / (a - v)
-    knots, c = curve["knots"], curve["coefficients"]
-    if u == 1.0:
-        return c[-1]
-    k = bisect_right(knots, u) - 1
-    v = c[k - 3 : k + 1]
-    for r in range(1, 4):
-        for j in range(3, r - 1, -1):
-            i = k - 3 + j
-            a = (u - knots[i]) / (knots[i + 4 - r] - knots[i])
-            v[j] = (1 - a) * v[j - 1] + a * v[j]
-    return v[3]
-
-
-def bmi_figure(doc, s, y):
-    for j, side in enumerate(SIDES):
-        a = s.single[j + 1, 27]
-        if a["direction"] != "tails" or not a["predicts"] or a["pass"] != (j == 0):
-            raise ValueError("Check the BMI example")
-        color = SEX[side]
-        offset = L + 267 * j
-        x0 = offset + 28
-
-        def at(x, origin=x0):
-            return origin + (x - 18) * 9
-
-        def height(d):
-            return y + 100 - 160 * d
-
-        doc.text(offset, y, side.title(), SB, 9.5, color)
-        doc.text(offset + 244, y, f"Minimum at {a['bend']:.1f} kg/m²", SB, 8.8, color, "right")
-        for tick in (0, 0.15, 0.30, 0.45):
-            doc.line(x0, height(tick), at(42), height(tick), LIGHT)
-            doc.text(x0 - 4, height(tick) + 2, f"{tick:.2f}", S, 7.5, SLATE, "right")
-        for pos in range(18, 43, 4):
-            doc.text(at(pos), y + 112, str(pos), S, 8.2, SLATE, "center")
-        base = spline_value(a["curve"], a["bend"])
-        points = []
-        for i in range(241):
-            x = 18 + i / 10
-            d = spline_value(a["curve"], x) - base
-            if not -1e-8 <= d <= 0.53:
-                raise ValueError("Review the scale for the body mass curves")
-            points.append((at(x), height(d)))
-        doc.path(points, color, 1.9)
-        doc.dot(at(a["bend"]), height(0), 3.2, GOLD)
-    return y + 126
 
 
 def direction(doc, s):
+    from research.review import DISPLAY_MODEL
+
+    e = s.evidence
     y = doc.begin(
         header(13),
-        "Which part of a curve can we trust?",
-        "An accurate prediction can reward an unhealthy reading. We checked which directions "
-        "or ranges the medical literature could support.",
+        "Conflicts with recommendations",
+        "Longer survival at a higher reading need not mean anyone should raise it. We checked whether advice in the Step 9 sources ran counter to a supported part of the curve.",
     )
-    y = doc.heading(y + 4, "Body mass index predicted mortality in both sexes")
     y = doc.para(
         y,
-        "Medical evidence supports concern about both low and high body mass index. We "
-        "therefore required evidence on each side of the fitted minimum.",
+        "A recommendation to measure a quantity cannot settle the direction. Nor does a small difference between two estimated optima imply a conflict. We required opposing directions over the same range, in a population to which the advice applied.",
     )
-    y = doc.figure(y + 8, "Score above the fitted minimum by body mass index (kg/m²)")
-    y = bmi_figure(doc, s, y)
+    y = doc.table_title(y + 18, "Decisions for associations passing Step 12")
+    results = []
+    for sex, side in enumerate(SIDES, 1):
+        c = Counter(r["judgment"] for r in e.reviews.values() if r["sex"] == sex)
+        results.append(
+            [
+                side.title(),
+                c.total(),
+                c["aligned"],
+                c["silent"],
+                c["opposite"],
+                c.total() - c["opposite"],
+            ]
+        )
+    y = doc.table(
+        y - 3,
+        ["Sex", "Assessed", "Support", "No advice", "Opposed", "Retained"],
+        results,
+        [92, 82, 80, 95, 85, 86],
+        rh=24,
+    )
     y = doc.note(
+        y + 14,
+        "Support can apply to part of the range. We retained associations when we found no relevant advice. Silence is weaker evidence than agreement.",
+    )
+    y = doc.heading(y + 20, "How we handled uncertain parts of a curve")
+    man, woman = (e.reviews[31, sex] for sex in (1, 2))
+    assert man["judgment"] == "opposite" and woman["judgment"] != "opposite"
+    y = doc.para(
         y,
-        "Scores are unitless. The two fits use separate samples. The dots locate the lowest fitted "
-        "score and do not establish an ideal weight.",
+        f"NICE recommends a waist smaller than half a person’s height. The men’s curve rose from 0.50 towards a waist-to-height ratio of {man['profile']['point']} at age 60. This conflicted with the recommendation. In women the apparent reversal below {woman['profile']['point']} was uncertain. Only the men’s association failed.",
+    )
+    y = doc.heading(y + 19, "How often the decision depended on the reading")
+    y = doc.para(
+        y,
+        f"{DISPLAY_MODEL} compared the fitted relationships with selected passages in two independent sessions per biomarker. We used the first decision for selection. A second reading of the same material measures repeatability. Both readings could miss the same passage.",
     )
     rows = []
-    for j, side in enumerate(SIDES, 1):
-        for i, arm in enumerate(s.single[j, 27]["arms"]):
-            label = f"{'≤' if i == 0 else '≥'} {arm['cut']:.2f}"
-            rows.append(
-                [
-                    side.title(),
-                    label,
-                    "Lower" if i == 0 else "Higher",
-                    f"{arm['pairs']:,}",
-                    interval(arm),
-                    "Yes" if arm["supported"] else "No",
-                ]
-            )
-    y = doc.table_title(y + 9, "Ranking two people on the same side of the minimum")
+    for name in ("men", "women", "overall"):
+        r = e.agreement[name]
+        rows.append(
+            [
+                name.title(),
+                r["total"],
+                *[
+                    f"{r[key]} ({r[key] / r['total']:.1%})"
+                    for key in ("same_verdict", "same_decision")
+                ],
+            ]
+        )
     y = doc.table(
-        y - 4,
-        ["Sex", "BMI range", "Higher risk", "Pairs", "C (adjusted interval)", "Clear"],
+        y + 7,
+        ["Group", "Assessments", "Same verdict", "Same keep/drop decision"],
         rows,
-        [63, 91, 86, 58, 155, 67],
-        rh=17.5,
-        right=[3, 4],
-        fs=9.05,
-        hs=8.35,
+        [87, 112, 130, 191],
+        rh=20,
         emphasis=[2],
     )
-    y = doc.note(
-        y + 12,
-        "We used the nearest of seven prespecified percentile cutoffs inside each side. "
-        "The intervals allow for testing both sides at all seven cutoffs. A clear result excludes 0.50 in the expected direction.",
-    )
-    y = doc.para(
-        y + 7,
-        "Below the dip in women the interval included 0.50. Only men’s BMI passed. That difference "
-        "in evidence does not establish a difference between the sexes.",
-    )
-    y = doc.heading(y + 6, "When a single direction is enough")
-    y = doc.para(
-        y,
-        "High systolic pressure is a concern in its own right. In women that side spanned the "
-        "median and agreed with the overall ordering. We retained pressure and flagged the low "
-        "end as uncertain. Blood urea nitrogen showed a clear signal only at low readings. We "
-        "excluded it because the test missed the concern about high levels in kidney disease.",
-    )
-    strict = s.robustness["strict_turns"]["clinical"]
-    y = doc.note(
-        y + 4,
-        f"Requiring evidence on both sides of every turn would leave {strict['men']} readings in men, "
-        f"{strict['women']} in women and {strict['either']} in either sex.",
-    )
-    sex_counts(doc, s, 13, y + 6)
+    sex_counts(doc, s, 13, y + 21)
     bottom(
         doc,
-        y + 28,
-        ("Expectations and medical sources", doc.source("docs/eligibility.md#medical-evidence")),
-        ("Which tests depend on one side?", doc.source("docs/sensitivity.md#uncertain-tails")),
+        y + 45,
+        ("Passages and judgments", doc.source("research/medical.md")),
+        ("Both readings", doc.source("research/agreement.md")),
     )

@@ -32,7 +32,7 @@ function invalidReading(value, limits) {
   return null;
 }
 function evaluateTerm(t, readings, limits) {
-  const [x, y, z3] = t.fields.map(k => readings[k]);
+  const [x, y, z3, a4, a5] = t.fields.map(k => readings[k]);
   for (const key of t.fields) {
     const v = readings[key];
     if (v === null || v === undefined) return {error: "missing"};
@@ -56,6 +56,37 @@ function evaluateTerm(t, readings, limits) {
       v = 14.89 * x + 41.7 * Math.min(1, y / reference);
       break;
     }
+    case "qtc": v = x / Math.sqrt(60 / y); break;
+    case "homa": v = x * y / 405; break;
+    case "apri": v = 100 * (x / 40) / y; break;
+    case "ffmi": {
+      const rfm = t.intercept - 20 * z3 / x;
+      if (rfm <= 0 || rfm >= 100) return {error: "Check height and waist"};
+      v = y * (1 - rfm / 100) / (z3 / 100) ** 2;
+      break;
+    }
+    case "vai": {
+      const bmi = y / (z3 / 100) ** 2;
+      const waist = t.male ? x / (39.68 + 1.88 * bmi) * 1.31 / 1.03
+                           : x / (36.58 + 1.89 * bmi) * 1.52 / 0.81;
+      v = waist * (0.01129 * a4) / (0.02586 * a5);
+      break;
+    }
+    case "fli": {
+      const z = 0.953 * Math.log(a4) + 0.139 * y / (z3 / 100) ** 2 +
+        0.718 * Math.log(a5) + 0.053 * x - 15.745;
+      v = 100 / (1 + Math.exp(-z)); break;
+    }
+    case "mets": {
+      if (a5 <= 1) return {error:"METS-IR requires HDL above 1 mg/dL"};
+      v = (x / (y / 100) ** 2) * Math.log(2 * z3 + a4) / Math.log(a5); break;
+    }
+    case "tyg_bmi": v = Math.log(z3 * a4 / 2) * x / (y / 100) ** 2; break;
+    case "tyg_whtr": v = Math.log(z3 * a4 / 2) * x / y; break;
+    case "bai": v = x / (y / 100) ** 1.5 - 18; break;
+    case "pni": v = 10 * x + 5 * y; break;
+    case "conut": v = 2 * [3.5,3,2.5].filter(b => x < b).length +
+        [1.6,1.2,0.8].filter(b => y < b).length + [180,140,100].filter(b => z3 < b).length; break;
     case "bmi": v = x / (y / 100) ** 2; break;
     case "sum": v = x + y; break;
     case "ratio10": v = 10 * x / y; break;
@@ -107,6 +138,12 @@ function conflicts(values) {
     out.albumin = out.total_protein = "Total protein must exceed albumin";
   if (lymphocytes > wbc && wbc > 0)
     out.lymphocytes = out.wbc = "Lymphocytes cannot exceed total white cells";
+  if (values.fev6 > 0 && values.fev1 > values.fev6)
+    out.fev1 = out.fev6 = "FEV₁ cannot exceed FEV₆";
+  if (values.fvc > 0 && values.fev6 > values.fvc)
+    out.fev6 = out.fvc = "FEV₆ cannot exceed FVC";
+  if (values.mono_pct + values.lymph_pct > 100)
+    out.mono_pct = out.lymph_pct = "White cell percentages cannot exceed 100% in total";
   if (other_grip > grip && grip > 0)
     out.other_grip = out.grip = "Enter the stronger hand first";
   return out;

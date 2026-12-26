@@ -94,7 +94,7 @@ class Document:
         self.c.setCreator("LongevityWorldClock · GitHub Actions")
         self.c.setSubject("Mortality among peers in population studies and clinical cohorts")
         self.c.setKeywords(
-            "mortality, concordance, NHANES, CRELES, Hidaka, Nomura, age matching, biomarker, internal validation"
+            "mortality, concordance, NHANES, CRELES, Hidaka, Nomura, age adjustment, biomarker, internal validation"
         )
         self.c.showOutline()
         self.high = 0

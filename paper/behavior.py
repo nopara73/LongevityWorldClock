@@ -2,11 +2,8 @@
 
 from collections import Counter
 
-from lwc.catalogue import POSITION, SOURCE_SPAN
-from lwc.editions import aligned
 from lwc.inputs import FIELDS
 
-from .contrasts import conclusion
 from .metadata import BASE
 from .routes import caption
 from .steps import FILTERS
@@ -84,532 +81,83 @@ def current_identities(earlier, retired):
     return {item for k in earlier for item in retired.get(k, {"metrics": [k]})["metrics"]}
 
 
-def sensitivity(study, c, link):
-    obj = study.editions
-    full = obj["current"]
-    out = [
-        "# How much do the data sources matter?",
-        "A clock trained in hospitals might pick up signs of acute illness that matter much less in healthy adults. The sources we chose for the recommendation filter can also decide which readings get a chance to compete.",
-        "We fitted two alternative clocks for each sex. We repeated selection, tuning and conversion to years for each. We did not choose between them by comparing test scores.",
-        "## How many measurements had evidence?",
-    ]
-    groups = {
-        "current": "Main study",
-        "community": "Without clinical cohorts",
-        "documents": f"Without recommendations from sources {SOURCE_SPAN}",
-    }
-    flow = [
-        "| Analysis | Linked examinations | Recommended use | Dedicated review | Linked data | Mortality signal | Medical agreement |",
-        "|---|---:|---:|---:|---:|---:|---:|",
-    ]
-    for k, label in groups.items():
-        result = obj[k]
-        numbers = [*result["counts"][8:], *(a["either"] for a in result["sex"])]
-        flow.append(f"| {label} | {result['linked']:,} | " + " | ".join(map(str, numbers)) + " |")
-    out.extend(
-        [
-            "\n".join(flow),
-            "The first number counts examinations with follow-up. Each subsequent column counts distinct measurements that passed that step in at least one sex. A person could contribute several measurements. Each comparison below requires both equations to rank the very same pairs.",
-            "## What each analysis selected",
-        ]
-    )
-    rows = [
-        "| Analysis | Finalists · men / women | Men · inputs | Women · inputs | Example man · years | Example woman · years |",
-        "|---|---:|---:|---:|---:|---:|",
-    ]
-    for k, label in groups.items():
-        r = obj[k]
-        rows.append(
-            f"| {label} | {len(r['finalists']['men'])} / {len(r['finalists']['women'])} | {len(r['men']['fields'])} | {len(r['women']['fields'])} | {r['men']['example']['years']:.2f} | {r['women']['example']['years']:.2f} |"
-        )
-    out += [
-        "\n".join(rows),
-        "Each equation uses its own scale and draws inputs from [the same two fictional profiles](examples.md). A difference in reference years can come from the score, the conversion or both.",
-        "## Comparisons on the same people",
-        conclusion(obj)
-        + " These are exploratory comparisons. The intervals make no adjustment for comparing two alternatives in each sex and sample.",
-        "A positive difference favors the main study. Intervals account for paired comparisons and hold the fitted equations fixed. Where no comparison was possible, we show a dash. A comparison with estimates can use other measurements to supply missing terms. The calculator requires every reading.",
-    ]
+def history(study, info):
+    """Compare against the last clock, not an interim screening tag."""
+    from .steps import STEPS
 
-    def measurements(keys):
-        return (
-            ", ".join(
-                link("test/" + str(j), caption(c["metrics"][j]["name"])) for j in sorted(keys)
-            )
-            or "none"
-        )
-
-    def labels(keys):
-        return ", ".join(FIELDS[j][0] for j in sorted(keys)) or "none"
-
-    for k in ("community", "documents"):
-        alt = obj[k]
-        out.extend(
-            [
-                "### " + groups[k],
-                "We removed all patient cohorts marked clinical in the [study list](surveys.md), including hospital stays ending at live discharge. Only the remaining populations can contribute to a paired comparison."
-                if k == "community"
-                else f"We removed support credited to {link('step-9/added', 'this group of sources')} at Step 9. The inventory stayed the same. A measurement could have another valid use among the other sources. This tests reliance on the cited recommendation and does not repeat a search for alternatives.",
-                paired_rows(alt, "Alternative C", "Main C"),
-            ]
-        )
-        lost = set(full["with_linkage"]) - set(alt["with_linkage"])
-        if lost:
-            out.append(
-                f"<details>\n<summary>{len(lost)} measurements that would no longer reach mortality testing</summary>\n\n{measurements(lost)}.\n\n</details>"
-            )
-        for side in SIDES:
-            f0, f1 = (set(r["finalists"][side]) for r in (full, alt))
-            i0, i1 = (set(r[side]["fields"]) for r in (full, alt))
-            t0, t1 = (set(r[side]["ids"]) for r in (full, alt))
-            lines = [f"**{side.title()}**\n"]
-            for label, more, fewer, show in (
-                ("Finalists", f0 - f1, f1 - f0, measurements),
-                ("Terms", t0 - t1, t1 - t0, measurements),
-                ("Inputs", i0 - i1, i1 - i0, labels),
-            ):
-                if not more and not fewer:
-                    lines.append(f"- {label} stayed the same.")
-                if more:
-                    lines.append(f"- {label} only in the main study — {show(more)}.")
-                if fewer:
-                    lines.append(f"- {label} only in the alternative — {show(fewer)}.")
-            if 7414 in t1 - t0 and "dbp" in i1 - i0 and 7 in t0 & t1 and 8 not in f0 | f1:
-                lines.append(
-                    "\nThe alternative uses pulse pressure, the difference between systolic and "
-                    "diastolic pressure. Both equations already use systolic pressure. That makes "
-                    "diastolic pressure one extra reading, even though it failed as a target on its own."
-                )
-            out.append("\n".join(lines))
-    strict = study.robustness["strict_turns"]
-    out.extend(
-        [
-            "## Uncertain tails",
-            "A test can warn us reliably about one extreme even if we have little information about the other. At [Step 13](direction.md), we kept such readings only when the well-supported direction was a concern in its own right, covered at least half the distribution and agreed with the ordering between the endpoints.",
-            "Here we required evidence on **both sides of every fitted turn**. A curve with no turn faced the same rule as before. This check changes the list of finalists only. We didn’t use it to choose or refit the equations.",
-        ]
-    )
-    table = ["| Rule | Men | Women | Either sex | Both |", "|---|---:|---:|---:|---:|"]
-    for title, numbers in (
-        ("Step 13", study.screening["summary"]),
-        ("Both sides required", strict["clinical"]),
-    ):
-        table.append(
-            "| "
-            + title
-            + " | "
-            + " | ".join(str(numbers[j]) for j in (*SIDES, "either", "both"))
-            + " |"
-        )
-    out.append("\n".join(table))
-    for sex, side in enumerate(SIDES, 1):
-        affected = [r for r in strict["tests"] if r["sex"] == sex and r["changed"]]
-        rows = [
-            "| Measurement | Uncertain side | Clear side · pairs | Clear side · C (adjusted interval) | Fitted term |",
-            "|---|---|---:|---:|---|",
-        ]
-        for test in affected:
-            k = test["metric"]
-            origin = study.single[sex, k]
-            if (
-                not origin["pass"]
-                or test["kept"]
-                or sum(bool(a and a["supported"]) for a in origin["arms"]) != 1
-            ):
-                raise ValueError("Review the one-sided sensitivity analysis")
-            j = next(i for i, a in enumerate(origin["arms"]) if a and a["supported"])
-            a = origin["arms"][j]
-            name = link(f"test/{k}/{side}", caption(c["metrics"][k]["name"]))
-            omitted = "High" if j == 0 else "Low"
-            selected = "Yes" if k in full[side]["ids"] else "No"
-            rows.append(f"| {name} | {omitted} | {a['pairs']:,} | {interval(a)} | {selected} |")
-        out.append(
-            f"<details>\n<summary>{side.title()} · {len(affected)} measurements that depended on one side</summary>\n\n"
-            + "\n".join(rows)
-            + "\n\n</details>"
-        )
-    out.append(
-        "High and low refer to the measurement. The intervals allow for checking multiple splits. A fitted term means the index itself entered the published equation. Its raw ingredients may contribute separately."
-    )
-    out.append(
-        "[Study populations](cohorts.md) · [Test results](performance.md) · [Reference years](years.md)"
-    )
-    return "\n\n".join(out)
-
-
-def recent_history(study, version, names, catalogue, link):
-    book = study.editions
-    prev, after = book["previous"], book["current"]
-    tag = prev["edition"]
-    recent = book["from_previous"]
-    rows = [
-        f"| Criterion | {tag} | {version} | Difference across editions |",
+    prior = study.editions["current"]
+    version = "v2026-12-25.5"
+    new = info["version"] if info["version"] != version else "Preview"
+    older = [*prior["counts"], *[r["either"] for r in prior["sex"]]]
+    stages = [
+        f"| End of step | {version} | {new} | Difference across editions |",
         "|---|---:|---:|---:|",
     ]
-    for i, (a, b) in enumerate(zip(aligned(prev["counts"]), after["counts"], strict=True)):
-        title = link("inventory/individual" if not i else f"r{i}/kept", FILTERS[i])
-        if a is None:
-            rows.append(f"| {title} | — | {b:,} | New filter |")
-        else:
-            rows.append(f"| {title} | {a:,} | {b:,} | {b - a:+,} |")
-    for label, left, right in zip(
-        FILTERS[POSITION["data"] :], prev["sex"], after["sex"], strict=True
-    ):
-        a, b = left["either"], right["either"]
-        rows.append(f"| {label} | {a:,} | {b:,} | {b - a:+,} |")
-    lost = set(prev["with_linkage"]) - set(after["with_linkage"])
-    gained = set(after["with_linkage"]) - set(prev["with_linkage"])
-    reasons = {"finalist": "Finalist", "new": "New measurement"}
-    reasons.update({k: FILTERS[i] for k, i in POSITION.items()})
-    previous_exits = {int(k): v for k, v in book["prior_dispositions"].items()}
-    stops = [
-        f"| Outcome in {tag} | Personal history | Progression |",
-        "|---|---:|---:|",
-    ]
-    details = [f"| Measurement | {tag} | {version} |", "|---|---|---|"]
-    for outcome in ["new", *POSITION, "finalist"]:
-        ids = sorted(k for k, v in previous_exits.items() if v == outcome)
-        if not ids:
-            continue
-        by_filter = Counter(catalogue["metrics"][k]["exit"] for k in ids)
-        if not by_filter.keys() <= {POSITION["personal_history"], POSITION["progression"]}:
-            raise ValueError("Unexpected exclusions in the two new steps")
-        stops.append(
-            f"| {reasons[outcome]} | {by_filter[POSITION['personal_history']]} | {by_filter[POSITION['progression']]} |"
-        )
-        details.extend(
-            f"| {names([k])} | {reasons[outcome]} | {FILTERS[catalogue['metrics'][k]['exit']]} |"
-            for k in ids
-        )
-    added = recent[0]["added"]
-    inventory = [
-        "| Added to the inventory | At Step 2 | Biomarker’s first exclusion or outcome |",
-        "|---|---|---|",
-    ]
-    for raw in added:
-        entry = catalogue["raw"][raw]
-        for decision in entry["choices"]:
-            k = decision.get("metric")
-            if k is None:
-                result = "Step 2"
-                action = decision["decision"]
-            else:
-                action = (
-                    "Alias of " if decision["decision"] == "alias" else "Distinct · "
-                ) + names([k])
-                exit_ = catalogue["metrics"][k]["exit"]
-                result = f"Step {exit_ + 1} · {FILTERS[exit_]}" if exit_ else "Finalist"
-            inventory.append(
-                f"| {link('entry/' + str(raw), caption(entry['name']))} | {action} | {result} |"
-            )
-    out = [
-        f"## From {tag} to {version}",
-        "We separated [personal history](personal-history.md) and [progression](progression.md) from tests of present condition. "
-        "There is no prior count for either filter. The rows align by the question asked, since the step numbers differ. "
-        "The first row counts inventory names. The others count distinct measurements, counting a pass in either sex once.",
-        "\n".join(rows),
-        f"Of the {len(added)} additions to the inventory, {len(recent[1]['added'])} introduced distinct measurements.",
-        "\n".join(inventory),
-        "For a merged entry, the outcome belongs to the biomarker. The heart rate variability test used a resting ECG. We had no mortality test of the seven-night average.",
-        "### Where did those exclusions occur before?",
-        f"The rows identify the first failed criterion in {tag}. For sex-specific decisions we follow the last qualifying sex.",
-        "\n".join(stops),
-        f"<details>\n<summary>Trace all {len(previous_exits)} measurements</summary>\n\n"
-        + "\n".join(details)
-        + "\n\n</details>",
-        f"**No longer tested for mortality.** {names(lost)}. **New to mortality testing.** {names(gained)}.",
+    removed = ["| Step | Entered | Removed here | Remain |", "|---|---:|---:|---:|"]
+    for i, (a, b) in enumerate(zip(older, study.survivors, strict=True), 1):
+        name, slug = STEPS[i - 1]
+        label = f"[{i}. {name}]({slug}.md)"
+        stages.append(f"| {label} | {a:,} | {b:,} | {b - a:+,} |")
+        if i > 2:
+            entered = study.survivors[i - 2]
+            removed.append(f"| {label} | {entered:,} | {entered - b:,} | {b:,} |")
+    results = [
+        "# Screening and clock archive",
+        f"[{version} and earlier releases]({BASE}/blob/{version}/docs/screen-history.md) · [Screening evidence for this fit]({study.evidence.url}) · [Source access](../research/sources.md)",
+        "## Between releases",
+        "The first row counts individual names, excluding the family rows. Step 2 counts distinct measurements after splitting and merging. Steps 11–13 count the union of the two sex-specific sets.",
+        "\n".join(stages),
+        f"## Filtering within {new}",
+        "\n".join(removed),
+        "## Inputs and validation",
+        "The two studies used different screening rules and risk comparisons. The older model used completed-year matches. The current model uses continuous age adjustment. Differences between their reported C-indices cannot be attributed to the new equations alone.",
     ]
     for side in SIDES:
-        a, b = set(prev["finalists"][side]), set(after["finalists"][side])
-        before, now = prev[side], after[side]
-        delta = [
-            name
-            for key, name in (("equation", "equation"), ("scale", "conversion to years"))
-            if before[key] != now[key]
-        ]
-        out.append(
-            f"**{side.title()}.** Finalists added — {names(b - a)}. Finalists lost — {names(a - b)}. "
-            f"Changes to the scoring files — {', '.join(delta) or 'none'}. "
-            f"The example gave {before['example']['years']:.2f} years in {tag} and {now['example']['years']:.2f} years in {version}."
-        )
-    out += [
-        "These C-indices compare both equations on exactly the same people and pairs. A dash means that no estimate is available. We have used these samples before.",
-        paired_rows(prev, tag, version),
-        f"[How the 100 sources and volition decisions changed the screening in {tag}]({BASE}/blob/{tag}/docs/screen-history.md) · "
-        f"[{tag} evidence archive]({BASE}/tree/{tag}/evidence)",
-    ]
-    return out
+        old = prior[side]
+        row = study[side]
 
+        def caption(fields):
+            return ", ".join(FIELDS[k][0] for k in sorted(fields)) or "None"
 
-def history(study, c, link, info):
-    obj = study.editions
-    prev = obj["baseline"]
-    older = study.changes["study"]
-    older_access = older["counts"][5]
-    before_access, passed_access = prev["counts"][4:6]
-    v = prev["edition"]
-    # Offline previews may still carry the checked-out release metadata.
-    now = (
-        "Unreleased preview"
-        if info["version"]
-        in (v, obj["guidelines97"]["edition"], obj["previous"]["edition"], "v2026-12-24.3")
-        else info["version"]
-    )
-    screen = study.screen
-
-    def name(k):
-        item = c["metrics"].get(k) or c["retired"].get(k)
-        if item:
-            return link("test/" + str(k), caption(item["name"]))
-        return f"[Original record {k}]({BASE}/blob/{v}/docs/eligibility.md)"
-
-    def names(keys):
-        return ", ".join(name(k) for k in sorted(keys)) or "None"
-
-    out = [
-        "# How the study changed",
-        "[Why two single-sample clocks moved from progression to accessibility after "
-        "v2026-12-24.3](../provenance/README.md#checking-the-progression-filter)",
-        *recent_history(study, now, names, c, link),
-        "## The change from age trends to mortality",
-        f"[{v}]({BASE}/tree/{v}) required an age trend, then judged its direction, then tested mortality. In {now} a flat age profile can still predict an earlier death among peers.",
-        f"The study grew from {prev['linked']:,} to {obj['current']['linked']:,} examinations linked to mortality. The [study list](surveys.md) describes what each source contributed.",
-        "## Comparing editions",
-        "Each column describes a separate analysis. A count can increase between releases even though a filter only removes candidates within one release.",
-    ]
-    t = [f"| Result | {v} | {now} | Difference across editions |", "|---|---:|---:|---:|"]
-    for i, prior in enumerate(aligned(prev["counts"])):
-        if prior is None:
-            continue
-        val = screen["rounds"][i]
-        delta = obj["changes"][i]
-        if val - prior != len(delta["added"]) - len(delta["removed"]):
-            raise ValueError("Inconsistent edition comparison")
-        list_path = "inventory/individual" if i == 0 else f"r{i}/kept"
-        t.append(f"| {link(list_path, FILTERS[i])} | {prior:,} | {val:,} | {val - prior:+,} |")
-    added_entries = obj["changes"][0]["added"]
-    assessed = [c["raw"][k] for k in added_entries if not c["raw"][k].get("backfill")]
-    decisions = Counter(d["decision"] for r in assessed for d in r["choices"])
-    if any(len(r["choices"]) != 1 for r in assessed):
-        raise ValueError("Explain splits in this edition’s additions")
-    retained = {
-        r["choices"][0]["metric"] for r in assessed if r["choices"][0]["decision"] == "retain"
-    }
-    entrants = retained & set(obj["changes"][1]["added"])
-    variants = retained - entrants
-    finalists = set().union(*obj["current"]["finalists"].values())
-    chosen = set().union(*(obj["current"][s]["ids"] for s in SIDES))
-    out.extend(
-        [
-            "\n".join(t),
-            f"Of the {link('inventory/edition', f'{len(added_entries):,} names added since {v}')}, "
-            f"{len(added_entries) - len(assessed):,} refer to existing decisions. We assessed "
-            f"{link('inventory/edition?from=screened', f'{len(assessed):,} candidates')} at Step 2, "
-            f"merged {decisions['alias']} with existing quantities and excluded {decisions['rating']} ratings. "
-            f"Of the remaining entries, {len(entrants)} introduced distinct measurements and {len(variants)} described methods for quantities already in the study. Rechecks of older names also changed the list.",
-            f"**New entries in the final pool.** {names(entrants & finalists)}. "
-            f"**New entries in the equations.** {names(entrants & chosen)}.",
-            f"In {older['edition']}, {older_access:,} measurements passed the access filter. In {v} the figure was {passed_access:,}. "
-            f"That difference of {passed_access - older_access:,} compares editions. Within {v}, the access check removed {before_access - passed_access:,} of {before_access:,} readings.",
-            "[What changed at the access check](access-changes.md) · [What we did with the 67 unresolved names](rechecks.md) · [Which methods now count once](methods.md)",
-            f"## Filtering within {now}",
-            f"The inventory contains {screen['raw']:,} individual entries and {screen['family_rows']} additional families. Step 2 changed what we counted. It produced {study.survivors[1]:,} distinct readings after splits, combinations and exclusions. The next table starts with those readings. From Step 11 onward a reading leaves the combined count only when neither sex qualifies.",
-        ]
-    )
-    rows = ["| Step | Entering | Removed here | Remaining |", "|---|---:|---:|---:|"]
-    for i in range(2, len(FILTERS)):
-        x, y = study.survivors[i - 1 : i + 1]
-        rows.append(
-            f"| {link('r' + str(i), str(i + 1) + '. ' + FILTERS[i])} | {x:,} | {link('r' + str(i) + '/lost', format(x - y, ','))} | {link('r' + str(i) + '/kept', format(y, ','))} |"
-        )
-    out += ["\n".join(rows), "## Which measurements qualified?"]
-    t = ["| Edition and rule | Men | Women | Either | Both |", "|---|---:|---:|---:|---:|"]
-    for edition, stages, labels in [
-        (
-            v,
-            prev["sex"],
-            ["Age and follow-up evidence", "Age trend", "Unfavorable age trend", "Mortality"],
-        ),
-        (
-            now,
-            list(study.sex_counts.values()),
-            ["Linked records", "Mortality", "Medical consistency"],
-        ),
-    ]:
-        for r, label in zip(stages, labels, strict=True):
-            t.append(
-                f"| {edition} · {label} | {r['men']} | {r['women']} | {r['either']} | {r['both']} |"
-            )
-    out.append("\n".join(t))
-    out.append(
-        "For the next lists we followed methods to their new identity first. A retired label alone does not imply loss of a measurement. A change in the protocol used to represent the same quantity can still change its estimate."
-    )
-    for side in SIDES:
-        a = set(prev["finalists"][side])
-        b = set(obj["current"]["finalists"][side])
-        old = current_identities(a, c["retired"])
-        out.extend(
+        previous, current = set(old["fields"]), set(row["formula"]["fields"])
+        results.extend(
             [
-                "### " + side.title(),
-                f"**New to the final pool.** {names(b - old)}.",
-                f"**Left the final pool.** {names(old - b)}.",
-                f"**Previous definitions combined or corrected.** {names(a & c['retired'].keys())}.",
+                f"### {side.title()}",
+                f"{version} used {len(previous)} readings. {new} uses {len(current)}.",
+                "**Added.** " + caption(current - previous),
+                "**No longer required.** " + caption(previous - current),
+                "| Edition | 90% | 95% | 99% | Complete in internal test | C with gaps filled (95% CI) |\n|---|---:|---:|---:|---:|---|\n"
+                + f"| {version} | "
+                + " | ".join(str(old["training"][k]) for k in ("90", "95", "99"))
+                + f" | {old['audit']['measured']['n']:,} | {interval(old['audit']['all']['c'])} |\n"
+                + f"| {new} | "
+                + " | ".join(str(row["path"]["thresholds"][k]) for k in ("90", "95", "99"))
+                + f" | {row['audit']['measured']['n']:,} | {interval(row['audit']['all']['estimates']['small'])} |",
             ]
         )
-    out.extend(
-        [
-            "## The measurements behind each equation",
-            "Each row gives the smallest number of readings we found that retained the stated fraction of the full model’s gain over chance in development. The last column counts the readings in the full panel. We used the 95% choice for publication.",
-        ]
-    )
-    budget = ["| Edition | Sex | 90% | 95% | 99% | Full |", "|---|---|---:|---:|---:|---:|"]
-    coverage = [
-        "| Edition | Sex | Inputs | Internal test | Complete | Complete · deaths | Complete · pairs | C when complete (95% CI) |",
-        "|---|---|---:|---:|---:|---:|---:|---:|",
-    ]
-    by_panel = []
-    for label, edition in ((v, prev), (now, obj["current"])):
-        for side in SIDES:
-            run = edition[side]
-            size = run["training"]
-            budget.append(
-                f"| {label} | {side.title()} | {size['90']} | {size['95']} | {size['99']} | {len(run['whole'])} |"
-            )
-            q = run["audit"]["measured"]
-            total = run["audit"]["all"]["n"]
-            coverage.append(
-                f"| {label} | {side.title()} | {len(run['fields'])} | {total:,} | {q['n']:,} | {q['deaths']:,} | {q['pairs']:,} | {interval(q['c'], n=4)} |"
-            )
-
-    def field_names(fields):
-        return ", ".join(FIELDS[k][0] for k in sorted(fields)) or "none"
-
-    for side in SIDES:
-        a, b = set(prev[side]["fields"]), set(obj["current"][side]["fields"])
-        by_panel.append(
-            f"### {side.title()}’s inputs\n\n- Both equations — {field_names(a & b)}.\n- {v} alone — {field_names(a - b)}.\n- {now} alone — {field_names(b - a)}."
-        )
-    out.extend(
-        [
-            "\n".join(budget),
-            *by_panel,
-            "### How many people had every reading?",
-            "\n".join(coverage),
-            "The group with a complete set of readings changes with the equation. These C-indices describe separate samples. A dash means there were no comparable pairs.",
-        ]
-    )
-    out += [
-        "## The equations on the same people",
-        f"We recalculated the predictions from {v} on its own records. The comparisons below use the overlap with {now}. We kept the same age, sex, follow-up, survey wave and weights. Each equation can estimate missing terms in these research comparisons. The calculator requires all inputs.",
-        paired_rows(obj["baseline"], v, now),
-        "A positive difference favors the current equation. The intervals account for sharing the same people and pairs. They condition on the fitted equations. These samples had already been used to assess earlier designs.",
-        "## What happens if we leave something out?",
-        f"We reran the filters and selection separately by sex. One analysis removed every cohort recruited through the clinical settings marked in [the study list](surveys.md). Another removed all support credited to documents {SOURCE_SPAN}. It retained the two updated editions and the expanded inventory. A test with a second possible source may also disappear in that exercise. This is a stress test of the recorded citations.",
-        "The access revision was an earlier development run with the old statistical design. It includes changes needed to process the revised measurements. It does not isolate the effect of a single decision.",
-    ]
-    t = [
-        "| Analysis | Finalists in either sex | Men · inputs | C | Women · inputs | C |",
-        "|---|---:|---:|---:|---:|---:|",
-    ]
-    labels = {
-        "baseline": v,
-        "guidelines97": obj["guidelines97"]["edition"],
-        "previous": obj["previous"]["edition"],
-        "access": "Access revision · earlier design",
-        "community": "Without clinical cohorts",
-        "documents": f"Without support from documents {SOURCE_SPAN}",
-        "current": now,
-    }
-    for key, caption_ in labels.items():
-        r = obj[key]
-        line = f"| {caption_} | {r['sex'][-1]['either']} |"
-        for side in SIDES:
-            line += f" {len(r[side]['fields'])} | {interval(r[side]['audit']['all']['c'], n=4)} |"
-        t.append(line)
-    out += [
-        "\n".join(t),
-        "Each estimate above uses its own internal test sample, which can change with eligibility. The next comparisons use only matched records.",
-    ]
-    for key in ("community", "documents", "access", "guidelines97"):
-        r = obj[key]
-        out.extend(["### " + labels[key], paired_rows(r, labels[key], now)])
-        for side in SIDES:
-            a, b = r[side], obj["current"][side]
-            extra = set(b["fields"]) - set(a["fields"])
-            absent = set(a["fields"]) - set(b["fields"])
-            previous_pool = current_identities(r["finalists"][side], c["retired"])
-            added = set(obj["current"]["finalists"][side]) - previous_pool
-            lost = previous_pool - set(obj["current"]["finalists"][side])
-
-            def labels_for(s):
-                return ", ".join(FIELDS[k][0] for k in sorted(s)) or "none"
-
-            out.extend(
-                [
-                    f"**{side.title()}** · Inputs exclusive to {now} — {labels_for(extra)}. Inputs exclusive to this alternative — {labels_for(absent)}.",
-                    f"Finalists only in {now} after matching methods — {names(added)}. Finalists only in the alternative — {names(lost)}.",
-                ]
-            )
-    out += [
-        "## The same fictional people in each analysis",
-        "We kept one [set of example measurements](../examples/synthetic.json) per sex, then used the inputs each equation calls for. Each equation has its own reference scale. A change here reflects both the weights and the conversion to years.",
-    ]
-    ages = ["| Equation | Man · years | Woman · years |", "|---|---:|---:|"]
-    for k, label in labels.items():
-        r = obj[k]
-        ages.append(
-            f"| {label} | {r['men']['example']['years']:.2f} | {r['women']['example']['years']:.2f} |"
-        )
-    out += [
-        "\n".join(ages),
-        "[Testing the equations](performance.md) · [Reference years](years.md) · [Reproduce these comparisons](reproduce.md)",
-    ]
-    return "\n\n".join(out)
-
-
-def paired_rows(record, label, version):
-    t = [
-        f"| Group and data | People | Deaths | Pairs | {label} | {version} | Difference (95% CI) |",
-        "|---|---:|---:|---:|---:|---:|---:|",
-    ]
-    for split, group in (("audit", "internal"), ("later", "later US")):
-        for side in SIDES:
-            for key, kind in (("all", "estimates allowed"), ("both_measured", "fully measured")):
-                q = record["paired"][side][split][key]
-                a = q["estimates"]
-                t.append(
-                    f"| {side.title()} · {group}, {kind} | {q['n']:,} | {q['deaths']:,} | {q['pairs']:,} | {interval(a.get('prior'), n=4)} | {interval(a.get('current'), n=4)} | {interval(q['deltas'].get('current-prior'), 'diff', 4)} |"
-                )
-    return "\n".join(t)
+    return "\n\n".join(results) + "\n"
 
 
 def examples(study, info):
-    out = [
+    rows = [
         "# Two fictional people",
-        "We used one man and one woman to compare our main equations with the two [alternative fits](sensitivity.md). Each column shows the readings the corresponding equation used. A dash means the equation did not need that measurement.",
+        "The examples in the paper, calculator and scoring guide use these readings. Each person supplied all the inputs for their equation.",
     ]
-    for s in SIDES:
-        records = [
-            study.editions[k][s]["example"]["readings"]
-            for k in ("current", "community", "documents")
-        ]
-        all_values = {k: y for r in records for k, y in r.items()}
-        if any(x != all_values[k] for row in records for k, x in row.items()):
-            raise ValueError("The synthetic examples differ")
-        labels = ["Main study", "No patient cohorts", f"Without sources {SOURCE_SPAN}"]
-        out.append(f"## {s.title()}")
-        t = [
-            "| Measurement | Unit | " + " | ".join(labels) + " |",
-            "|---|---|" + "---:|" * len(labels),
-        ]
-        for k in sorted(all_values):
-            name, unit, _ = FIELDS[k]
-            t.append(
-                f"| {name} | {unit} | " + " | ".join([str(x.get(k, "—")) for x in records]) + " |"
-            )
-        out.append("\n".join(t))
-        out.append(f"[Calculate the {s}’s score and age]({s}.md)")
-    return "\n\n".join(out)
+    for side in SIDES:
+        inputs = study[side]["example"]
+        table = ["| Measurement | Unit | Value |", "|---|---|---:|"]
+        for key, v in inputs.items():
+            name, unit, _ = FIELDS[key]
+            table.append(f"| {name} | {unit} | {v} |")
+        demo = study[side]["demo"]
+        rows.extend(
+            [
+                f"## {side.title()}",
+                "\n".join(table),
+                f"[Add up the contributions]({side}.md) to get **{demo['score']:+.5f}**, corresponding to **{demo['years']:.1f} years**.",
+            ]
+        )
+    return "\n\n".join(rows) + "\n"
 
 
 def rechecks(c, link, study):
@@ -654,9 +202,8 @@ def rechecks(c, link, study):
     aliases = [x for x in choices if x["decision"] == "alias"]
     if len(retained) + len(aliases) != len(leads):
         raise ValueError("Reconcile candidates from the wider search")
-    full = study.editions["current"]
-    entered = set(full["with_linkage"]) & retained
-    finalists = retained & set().union(*full["finalists"].values())
+    entered = study.evidence.set(11) & retained
+    finalists = study.evidence.set(13) & retained
     out.extend(
         [
             "## Discoveries from the wider source search",

@@ -1,12 +1,10 @@
 # Estimate the risk ranking
 
-> This page describes the [v2026-12-25.5 clock](https://github.com/nopara73/LongevityWorldClock/tree/v2026-12-25.5). For the current screening through Step 13, see the [survival study](../research/README.md).
-
 The public model sums one fitted function per term. It can be evaluated with the selected measurements alone. A separate research procedure uses overlapping tests to estimate what could be missing in the survey. Its performance includes information from those auxiliary measurements.
 
 ## Which measurements count?
 
-[Input definitions](../lwc/inputs.py) map each derived term to all its ingredients. A urine albumin-to-creatinine ratio costs two readings. Grip, weight and grip divided by weight together cost two. The stronger-hand maximum and the combined sum together require two hand maxima. Repeated trials, sites or wearable minutes contribute to one reported quantity. The budget does not count visits, cost or difficulty.
+[Input definitions](../lwc/inputs.py) map each derived term to all its ingredients. A urine albumin-to-creatinine ratio costs two readings. Waist, hip and their ratio together cost two. The stronger-hand maximum and the combined sum together require two hand maxima. Repeated trials, sites or wearable minutes contribute to one reported quantity. The budget does not count visits, cost or difficulty.
 
 The [panel comparison](model.md) counts eligible measurements, terms used in the model and the distinct readings they require. At [Step 2](filters.md) we counted different methods for the same target once. We documented the [protocols](assays.md) used for fitting, including the visit mean for blood pressure. We retained separate sampling contexts such as first morning and random urine. The [decision table](eligibility.md) describes which terms entered the search and how we handled deterministic transformations.
 
@@ -17,7 +15,7 @@ After these substitutions each remaining term enters the joint search. The [sour
 Transform right-skewed positive biomarkers by the natural logarithm as listed in [shapes.py](../lwc/shapes.py). Center and scale using weighted moments after capping only the values used to estimate these moments at the 0.5th and 99.5th percentiles. Preserve uncapped observed values in the mortality curves. For the covariance step use the capped standardized readings.
 
 * The missing-input matrix for the **mortality comparisons** uses residuals from a weighted regression on wave indicators. Age never enters those conditional predictions.
-* The grouping matrix additionally removes a natural cubic age trend with six equally spaced knots from 20 to 79. Only training participants learn these trends. The grouping and penalties are applied to the original standardized inputs. The scorer never subtracts the individual’s expected value at their age.
+* The grouping matrix additionally removes a natural cubic age trend with six equally spaced knots from 20 to 79. Some measurements were available for only five or six people in a training fold. To stop a flexible age curve from fitting each observation exactly, we penalized the squared deviation of each knot height from their mean with the weight of one average observation for that measurement. Study intercepts were unpenalized. The same rule applies to every term and both sexes. Only training participants learn these trends. The grouping and penalties are applied to the original standardized inputs. The scorer never subtracts the individual’s expected value at their age.
 
 After the mortality equations were frozen, we used the second matrix again to build the [reference distributions](years.md). At that step only, we use the survey respondent’s age when estimating a missing measurement. Neither the mortality comparison nor the complete personal score uses this procedure.
 
@@ -39,7 +37,7 @@ We use **all** MFA directions to shape the coefficient penalty. The penalization
 
 ## Estimate a separate mortality curve per term
 
-[Step 12](criteria.md#allowing-for-direction-and-shape) asks whether a measurement ranks peers on its own. Here we fit all contributions together. We estimate how a measurement changes the score given the others. We allow its curve to change direction more than once and re-estimate all coefficients. The single-measurement curves supply no weights to this equation.
+[Step 12](screen.md) asks whether one measurement is associated with survival after accounting for age. Here we fit all contributions together. We estimate how a measurement changes the score given the others. We allow its curve to change direction more than once and re-estimate all coefficients. The single-measurement curves supply no weights to this equation.
 
 Fit a natural cubic spline on standardized transformed values. Default knots are the weighted 5th, 25th, 50th, 75th and 95th percentiles. Expand tight extremes to the 1st and 99th percentiles if needed. Skip interior knots within 0.15 standardized units of the previous or upper knot. Use a midpoint when no interior knot remains. The interior knot closest to zero is the reference, fixed to zero. This only sets the origin.
 
@@ -62,6 +60,12 @@ When no predictor is available use zero and one. Exclude people missing the enti
 
 ## Optimize learning on comparable survival pairs
 
+The individual screen estimates how much time people lived by a common cutoff. The combined equation has a different goal. It ranks the order of deaths over all usable follow-up. Within a sex and study wave, compare a death to everyone still under observation strictly beyond that time and already at risk. Omit tied times. A tied prediction earns half credit.
+
+Use the product of sampling weights normalized within wave. Multiply by $2(1-p_{ij})$, where $p_{ij}$ is the chance that $i$ would die first given their ages and a death in that pair. We estimated it as $\operatorname{logistic}(\eta_i-\eta_j)$ with a wave-stratified proportional hazards model and a flexible curve of examination age. For a reversed order, the multiplier is $2p_{ij}$. Under a calibrated age model the two orders have equal expected weight, $2p_{ij}(1-p_{ij})$. If age alone predicts well after this adjustment, the model has left some age information in the comparison. See the [negative controls](sensitivity.md).
+
+Fit the age model on each training split, then freeze the development estimate before opening either test sample. Never use that model to score a person.
+
 For normalized pair weight $p_{ij}$ with $i$ dying earlier, and expected basis rows $H_i$, solve
 
 ```math
@@ -69,7 +73,7 @@ For normalized pair weight $p_{ij}$ with $i$ dying earlier, and expected basis r
 +\frac{1}{2}\beta^\top\left[\alpha(M+\rho K)+\frac{U}{4}\right]\beta .
 ```
 
-This smooth loss approximates the ordering objective. The actual age-matched C-index chooses tuning settings. [The solver](../lwc/fit.py) uses L-BFGS-B with analytic gradients and the two slope bounds per curve.
+This smooth loss approximates the ordering objective. The age-adjusted C-index chooses tuning settings. [The solver](../lwc/fit.py) uses L-BFGS-B with analytic gradients and the two slope bounds per curve.
 
 * $K$ integrates the squared second derivative over each central interval, normalized by the total central span and $d_g^2$.
 * $M$ shrinks low-variance MFA directions. For each basis vector let $L_j$ be its weighted linear projection onto the standardized capped reading. With $L$ formed by placing each $L_j$ on its own row and columns, the linear term is $L^\top A^{-\top}\operatorname{diag}(1+0.5/(\lambda+0.2))A^{-1}L$. Add the per-term residual basis covariance plus $0.01I$, divided by $d_g^2$.
@@ -79,7 +83,7 @@ This smooth loss approximates the ordering objective. The actual age-matched C-i
 
 Use five deterministic training/validation folds of development participants, conditional on the single-marker screen. Each training fold fits all scales, matrices, groups, knots and coefficients from its own data. Use 35 combinations of amplitude and roughness penalties. Tune by the pair-weighted average of within-fold C. The grid was expanded when initial development fits reached its edge. See the [tuning table](../results/tuning.json).
 
-For each candidate input set, approximate the full fitted score on matched differences through a regularized projection. Start with each term's ingredients and all pairs of singleton ingredients. Keep ten promising sets at each budget, try up to three rounds of swaps and retain the previous best as a competitor. Include every model term the chosen ingredients can support. Refit each chosen subset with the constrained survival loss. This is a heuristic search. No global minimum is established.
+For each candidate input set, approximate the full fitted score on weighted pair differences through a regularized projection. Start with each term's ingredients and all pairs of singleton ingredients. Keep ten promising sets at each budget, try up to three rounds of swaps and retain the previous best as a competitor. Include every model term the chosen ingredients can support. Refit each chosen subset with the constrained survival loss. This is a heuristic search. No global minimum is established.
 
 Choose the first budget at which $(C_k-0.50)/(C_{\rm full}-0.50)$ reaches 0.95 in development. Re-estimate the panel at that budget on all development participants. Fold menus can differ from the final menu. The same development pool provided the discovery screen, tuning and budget choice, so those estimates are optimistic. Both holdout sets stay outside this search. [Study design](analysis-plan.md) · [Every budget](full-results.md)
 
@@ -92,7 +96,7 @@ The panel search uses one curvature penalty per sex. A setting that works well o
 We replace $\rho K$ with a block for each term, $\operatorname{blockdiag}(\rho_j K_j)$. A high $\rho_j$ discourages bending. The [selection procedure](../lwc/curvature.py) uses development participants alone.
 
 1. Keep the chosen inputs fixed. Within each of the five development folds, rebuild the scales, knots, reconstruction, grouping and coefficients from the other four folds. Keep the amplitude $\alpha$ chosen by the [panel search](../results/tuning.json) for that sex.
-2. Try the shared roughness penalty for one term, then divide that penalty by 10, 100, 1,000 and 10,000. Keep the other penalties at their respective shared settings. Jointly refit all the coefficients each time, including the related ratios. Test within the omitted fold, always comparing people of the same age, sex and survey wave.
+2. Try the shared roughness penalty for one term, then divide that penalty by 10, 100, 1,000 and 10,000. Keep the other penalties at their respective shared settings. Jointly refit all the coefficients each time, including the related ratios. Test in the omitted fold within sex and survey wave. Use the continuous age adjustment learned in the training folds.
 3. For the term being tuned require an actual measurement in **both** people. Other gaps still use the training reconstruction. Use the training outer knots to label low, middle and high. Count values at the knots in the outer groups. Calculate C separately for low versus middle, middle versus middle and high versus middle. Pool the weighted credits and denominators within each comparison across folds. Give the three resulting C-indices equal weight. This deliberately gives the tails more influence than their prevalence. Pairs with two outer values do not select the setting. The overall audit still includes them.
 4. Compare each candidate to the one with the highest average. Compute their paired difference $d_{-k}$ leaving out each validation fold in turn, with its predictions already made. Choose the smoothest candidate within one estimated standard error of the best. We use $\sqrt{(K-1)\sum_k(d_{-k}-\bar d)^2/K}$ for $K=5$. If a comparison is represented in fewer than two folds, keep the shared setting. This is a conservative tuning heuristic. Training folds overlap, and the spread is unsuitable as a confidence interval.
 5. Apply all chosen penalties together and refit every coefficient on development participants. This single pass can miss interactions between smoothing choices. It gives each term a chance to bend without imposing a trough or a fixed plateau. The 95% budget and full-panel benchmarks remain unchanged. The refit cannot establish a new optimal budget.

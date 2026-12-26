@@ -4,7 +4,7 @@ These instructions end at Step 13. [Start with the worked example](../docs/scree
 
 ## Verify the published results without individual data
 
-Use the screening tag and full Git history, including the clock tag recorded in [scope.json](scope.json). From the repository root, use Python 3.12 in a fresh environment.
+Use the screening tag and full Git history, including the clock tag recorded in [release.json](release.json). From the repository root, use Python 3.12 in a fresh environment.
 
 ```sh
 python -m pip install --require-hashes -r requirements/test.txt
@@ -16,7 +16,7 @@ The checks reconcile all eligible biomarker and sex combinations, every monthly 
 
 ## Source library
 
-The [source register](sources.md) distinguishes the main work, partial material, excerpts and unavailable works. The [manifest](source-access.json) pins the URL, date, byte length, SHA-256, retrieval route and indexed text hash of every archived file. Permanent IDs come from the [acquisition register](../evidence/documents.jsonl). Only the [active texts](accessible.py) enter the two recommendation checks. An unavailable section contributes no evidence. The date and hash identify the retrieved edition of an undated web page. The [new inventory entries](discoveries.jsonl) and [decisions for Steps 9–11](decisions-9-11.jsonl) are generated from this edition’s register. Earlier clock inputs remain pinned in the original evidence directory. The [permitted copies](open/README.md) carry their own licenses. Keep other full texts outside Git.
+The [source register](sources.md) distinguishes the main work, partial material, excerpts and unavailable works. The [manifest](source-access.json) pins the URL, date, byte length, SHA-256, retrieval route and indexed text hash of every archived file. Permanent IDs come from the [acquisition register](../evidence/documents.jsonl). Only the [active texts](accessible.py) enter the two recommendation checks. An unavailable section contributes no evidence. The date and hash identify the retrieved edition of an undated web page. The [new inventory entries](discoveries.jsonl) and [decisions for Steps 9–11](decisions-9-11.jsonl) are generated from this edition’s register. The full clock uses the retained list from this screening release. The original acquisition records remain available for provenance. The [permitted copies](open/README.md) carry their own licenses. Keep other full texts outside Git.
 
 ```sh
 python -m research.archive --fetch

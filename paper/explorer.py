@@ -12,6 +12,19 @@ from .study import LABELS, SIDES
 
 DIR = Path(__file__).resolve().parent
 OPERATIONS = {
+    36: "ffmi",
+    545: "qtc",
+    6603: "homa",
+    6610: "apri",
+    6640: "vai",
+    7075: "ratio",
+    7077: "fli",
+    7082: "mets",
+    7083: "tyg_bmi",
+    7085: "tyg_whtr",
+    7088: "bai",
+    7152: "pni",
+    7483: "conut",
     27: "bmi",
     7482: "gnri",
     32: "ratio",
@@ -41,19 +54,69 @@ OPERATIONS = {
     7084: "tyg_waist",
 }
 GROUPS = {
-    "Body measurements": "height mass waist thigh arm calf",
+    "Body measurements": "height mass waist hip thigh arm calf triceps suprailiac",
     "Heart and circulation": "sbp dbp pulse",
-    "Strength and mobility": "grip",
-    "Spirometry": "fev1 fvc pef",
-    "Blood count": "hb hct rbc rdw wbc lymphocytes",
-    "Blood chemistry": "glucose hdl creatinine urate albumin alp ggt calcium chloride iron",
-    "Other blood tests": "crp esr",
-    "Spot urine": "urine_albumin urine_creatinine",
+    "Strength and mobility": "grip other_grip",
+    "Spirometry": "fev1 fvc pef fev6 fef",
+    "Sleep": "sri",
+    "Resting ECG": "ecg_rate pr qrs qt axis",
+    "Blood count": "hb hct rbc rdw wbc lymphocytes lymph_pct monocytes mono_pct neutrophils platelets",
+    "Blood chemistry": "glucose hdl tc creatinine urate albumin total_protein alp ggt alt ast bili ldh calcium chloride iron sodium potassium bicarb bun magnesium phosphorus tibc",
+    "Fasting tests": "fpg insulin tg",
+    "Other blood tests": "crp esr ogtt hcy apoa1 b12 c_peptide ferritin folate inr pt pth vitd a1c",
+    "Urine": "urine_albumin urine_creatinine specific_gravity morning_albumin",
 }
 
 
 # Render help from the actual inputs, never from assumptions about a sex-specific panel.
 TIPS = {
+    "a1c": "Use HbA1c as a percentage of total hemoglobin.",
+    "alt": "Use ALT activity from your blood chemistry panel.",
+    "apoa1": "Use apolipoprotein A-I. HDL cholesterol is a different test.",
+    "ast": "Use AST activity from your blood chemistry panel.",
+    "axis": "Use the QRS axis in degrees from the resting ECG. Negative angles are possible.",
+    "b12": "Use the serum vitamin B12 concentration.",
+    "bicarb": "Use total carbon dioxide on a chemistry panel, often labeled bicarbonate.",
+    "bili": "Use total bilirubin, including both direct and indirect bilirubin.",
+    "bun": "Use blood urea nitrogen. A urea report needs conversion.",
+    "c_peptide": "Enter serum C-peptide in nmol/L.",
+    "ecg_rate": "Use the heart rate from the ECG that supplied the QT interval.",
+    "fef": "Use the average flow between 25% and 75% of FVC from baseline spirometry.",
+    "ferritin": "Use serum ferritin. The value in µg/L is the same as in ng/mL.",
+    "fev6": "Enter the volume expired in the first six seconds of baseline spirometry.",
+    "folate": "Use serum folate. Red cell folate is a different test.",
+    "fpg": "Use plasma glucose after an overnight fast.",
+    "hcy": "Use the total homocysteine concentration.",
+    "hip": "Keep the tape level around the widest part of your buttocks.",
+    "inr": "Use the normalized ratio on the coagulation report, without units.",
+    "insulin": "Use insulin measured after an overnight fast.",
+    "ldh": "Use total lactate dehydrogenase activity.",
+    "lymph_pct": "Use the percentage of white cells that are lymphocytes.",
+    "magnesium": "Use serum magnesium.",
+    "mono_pct": "Use the percentage of white cells that are monocytes.",
+    "monocytes": "Use the absolute monocyte count from the differential.",
+    "morning_albumin": "Use the albumin concentration in your first urine sample on waking.",
+    "neutrophils": "Use the absolute neutrophil count from the differential.",
+    "ogtt": "Use the two-hour plasma glucose result from a 75 g oral glucose tolerance test.",
+    "other_grip": "Use the best valid effort from the other hand in the same grip session.",
+    "phosphorus": "Use serum inorganic phosphorus.",
+    "platelets": "Use your platelet count in thousands per microlitre.",
+    "potassium": "Use the potassium concentration from a chemistry panel.",
+    "pr": "Use the PR interval on a resting ECG.",
+    "pt": "Use prothrombin time in seconds. INR is a separate result.",
+    "pth": "Use an intact parathyroid hormone assay.",
+    "qrs": "Use QRS duration in milliseconds from a resting ECG.",
+    "qt": "Use the uncorrected QT in milliseconds on a resting ECG. QTc already includes a correction.",
+    "sodium": "Use the sodium concentration from a chemistry panel.",
+    "specific_gravity": "Enter the unitless urine specific gravity as printed, including the decimal point.",
+    "sri": "Use the Sleep Regularity Index from consecutive days of wrist recordings. A general sleep score cannot substitute.",
+    "suprailiac": "Use a skinfold caliper just above the iliac crest.",
+    "tc": "Use total cholesterol.",
+    "tg": "Use triglycerides after an overnight fast.",
+    "tibc": "Use total iron-binding capacity.",
+    "total_protein": "Use the total protein concentration from your blood chemistry panel.",
+    "triceps": "Use calipers on the back of the right upper arm at the midpoint between shoulder and elbow.",
+    "vitd": "Use total 25-hydroxyvitamin D in nmol/L.",
     "dbp": "Use the lower number, averaged over the same readings as systolic pressure.",
     "pulse": "While seated at rest, count beats at the wrist for 30 seconds and double the count. Use the pulse count here. The ECG and automated cuff readings can differ.",
     "grip": "Use the strongest valid effort from either hand on a handgrip dynamometer. Test both hands and record the maximum in kg of force.",
@@ -70,7 +133,7 @@ TIPS = {
     "hdl": "Use HDL cholesterol. LDL and total cholesterol have their own values.",
     "ggt": "Look for GGT or gamma-GT. Use the enzyme activity in units per litre.",
     "alp": "Use total ALP activity in serum.",
-    "calcium": "Use unadjusted total calcium from the same blood sample as albumin. The calculator adjusts for albumin.",
+    "calcium": "Use unadjusted total calcium from the same blood sample as albumin.",
     "sbp": "Average the upper number across two or three seated readings from one visit.",
     "fev1": "Best one-second volume before bronchodilator. Use the actual volume in litres or millilitres.",
     "crp": "Choose the unit on your CRP report. The calculator converts mg/dL to mg/L.",
@@ -86,7 +149,7 @@ TIPS = {
     "rdw": "Use RDW-CV in percent. RDW-SD in fL measures something different.",
     "albumin": "Enter the concentration from your blood chemistry panel.",
     "urine_albumin": "Enter the concentration. A ratio in mg/g won’t work here.",
-    "urine_creatinine": "Use the same urine sample as for albumin. The calculator computes the ratio.",
+    "urine_creatinine": "Use the creatinine concentration from the same spot sample as urine albumin.",
 }
 
 
@@ -110,6 +173,8 @@ def payload(study):
                     "op": OPERATIONS[k] if k in OPERATIONS or k not in DIRECT else "identity",
                     **({"divisor": 4 if f["sex"] == 1 else 2.5} if k == 7482 else {}),
                     **({"offset": 65 if side == "men" else 58} if k == 7079 else {}),
+                    **({"intercept": 64 if side == "men" else 76} if k == 36 else {}),
+                    **({"male": side == "men"} if k == 6640 else {}),
                     "tail_counts": {edge: checks[edge]["pairs"] for edge in ("low", "high")},
                     "contributors": {
                         edge: checks[edge]["edge_contributors"] for edge in ("low", "high")
@@ -123,18 +188,24 @@ def payload(study):
         if sorted(k for keys in levels.values() for k in keys) != sorted(f["fields"]):
             raise ValueError("Define each displayed field in exactly one group")
         n = rec["audit"]["verified"]["complete"]
-        if n:
-            estimate = rec["audit"]["measured"]["estimates"]["small"]
+        measured = rec["audit"]["measured"]
+        if n and measured.get("estimates", {}).get("small", {}).get("lo") is not None:
+            estimate = measured["estimates"]["small"]
             note = (
                 f"Among {n:,} {side} with every reading, the score ranked "
                 f"{estimate['c']:.1%} of comparable pairs correctly "
                 f"(95% interval {estimate['lo']:.1%}–{estimate['hi']:.1%})."
             )
+        elif n:
+            note = f"Only {n:,} complete profiles were available. We could not estimate accuracy with uncertainty."
         else:
             note = (
                 "No participant in the internal test had all the inputs measured together. "
                 "The accuracy of the full equation is unknown."
             )
+        k, count, _ = study.least_observed(side)
+        if k == 1064:
+            note += f" Only {count} {side} had prothrombin time measured at the training visit."
         if side == "women":
             note += " Do not use this estimate during pregnancy."
         result[side] = dict(
@@ -156,13 +227,19 @@ def supplies(models):
         "spirometer": ("Spirometry", GROUPS["Spirometry"]),
         "blood": (
             "Blood tests",
-            " ".join(GROUPS[k] for k in ("Blood count", "Blood chemistry", "Other blood tests")),
+            " ".join(
+                GROUPS[k]
+                for k in ("Blood count", "Blood chemistry", "Fasting tests", "Other blood tests")
+            ),
         ),
-        "urine": ("Urine tests", GROUPS["Spot urine"]),
+        "urine": ("Urine tests", GROUPS["Urine"]),
         "pressure": ("BP cuff", "sbp dbp"),
         "watch": ("Pulse timer", "pulse"),
-        "grip": ("Grip meter", "grip"),
-        "tape": ("Tape measure", "height waist thigh arm calf"),
+        "grip": ("Grip meter", "grip other_grip"),
+        "tape": ("Tape measure", "height waist hip thigh arm calf"),
+        "caliper": ("Skinfold calipers", "triceps suprailiac"),
+        "ecg": ("Resting ECG", GROUPS["Resting ECG"]),
+        "sleep": ("Sleep tracker", "sri"),
         "scale": ("Body scale", "mass"),
     }
     owners = {"both": [], "men": [], "women": []}

@@ -70,15 +70,8 @@ def worked(doc, s, side):
     y = doc.begin(
         "Step 21   /   Worked examples",
         "From readings to years   /   " + ("Men" if m else "Women"),
-        f"This fictional {profile} supplied {len(data)} readings. The equation turns them into "
-        f"{len(d['formula']['terms'])} terms. The last column adds them up. "
-        + (
-            f"Urine albumin of {data['urine_albumin']} mg/L and creatinine of {data['urine_creatinine']} mg/dL "
-            f"give a ratio of {compute(118, data, 1):.2f} mg/g."
-            if m
-            else f"Dividing a waist of {data['waist']} cm by a height of {data['height']} cm "
-            f"gives a waist-to-height ratio of {compute(31, data, 2):.3f}."
-        ),
+        f"This fictional {profile} supplied {len(data)} readings. The last column adds up the contributions. "
+        "The table shows the quantity used by each curve. The linked example gives the raw readings and any intermediate calculations.",
     )
     y = doc.table_title(y + 4, "The calculator example with every input measured")
     rows = []
@@ -108,8 +101,10 @@ def worked(doc, s, side):
     )
     y = doc.note(
         y + 13,
-        f"The running sum uses full precision. Weight ({data['mass']} kg) and height ({data['height']} cm) "
-        "enter through calculated terms. GNRI is the Geriatric Nutritional Risk Index.",
+        "The sum uses unrounded contributions. Some readings enter several rows. "
+        "The urine albumin concentration contributes directly and through its ratio to urine creatinine."
+        if {118, 1239} <= d["demo"]["contributions"].keys()
+        else "The sum uses unrounded contributions. The linked equation shows how each calculated term uses the original readings.",
     )
     y = doc.heading(y + 11, "Converting the sum to years")
     y = doc.para(
@@ -158,8 +153,8 @@ def reference_years(doc, s):
         y,
         f"We used NHANES III and 1999–2018 to represent US adults aged 18–79. Each person "
         f"contributes {s.reference['draws_per_person']:,} possible profiles. We kept the recorded readings and "
-        "estimated the missing ones from other measurements and age. We had to estimate sedimentation "
-        "rate for every woman. The calculator requires every measurement and never asks for age.",
+        "estimated missing values from other measurements and age. The calculator requires "
+        "every reading and never asks for age.",
     )
     y = doc.heading(y + 9, "After age 79")
     y = doc.para(
@@ -333,8 +328,6 @@ def correction(doc, s):
 def recovery(doc, s):
     panels = [(side, s[side]["reference"]["recovery"][side]) for side in SIDES]
     names = ("original", "basic", "corrected")
-    if panels[0][1]["omitted"] or panels[1][1]["omitted"] != [135]:
-        raise ValueError("Identify which terms could be observed together for the age check")
     y = doc.begin(
         "Appendix   /   Age reference",
         "How well did we recover missing scores?",
@@ -343,9 +336,9 @@ def recovery(doc, s):
     )
     y = doc.para(
         y,
-        "We used the complete men’s equation. For women we left out sedimentation rate to obtain "
-        "a set of readings observed together. We copied patterns of missing tests from development "
-        "participants of the same age and sex. Hiding a reading also hid the ratios containing it.",
+        "Where no complete profile existed, we used a subset of terms measured together. "
+        "We borrowed missing-test patterns within sex, giving more weight to nearby ages. "
+        "Hiding a reading also hid ratios containing it.",
     )
     y = doc.para(
         y + 5,
@@ -353,7 +346,9 @@ def recovery(doc, s):
         f"and age. Each of the {panels[0][1]['masks']} repetitions used "
         f"{panels[0][1]['profiles_per_mask']} profiles per person for each multiple-profile method.",
     )
-    y = doc.table_title(y + 11, "Average absolute error in the years contributed by ages 20–79")
+    y = doc.table_title(
+        y + 11, "Average absolute error in years contributed by the ages represented"
+    )
     rows = []
     for side, d in panels:
         rows.append(
@@ -373,7 +368,8 @@ def recovery(doc, s):
     )
     y = doc.note(
         y + 15,
-        "At 100 percentiles of the development scores we compared the summed fractions below each score "
+        f"The test covered {panels[0][1]['ages']} ages in men and {panels[1][1]['ages']} in women. "
+        "At 100 percentiles we compared the summed fractions below each score "
         "with the answers from measured values. Hidden is the weighted percentage of terms masked.",
     )
     male, female = (d for _, d in panels)
@@ -381,20 +377,20 @@ def recovery(doc, s):
         y + 7,
         f"Using age and tests improved on a single estimate in {male['corrected']['improved_masks']} of "
         f"{male['masks']} repetitions for men and {female['corrected']['improved_masks']} of "
-        f"{female['masks']} for women. Multiple profiles using tests alone had the smallest average "
-        "error across these percentiles.",
+        f"{female['masks']} for women. These errors concern the portion of the score that could be observed together.",
     )
     y = doc.heading(y + 10, "Is the projection accurate at the upper end?")
     y = doc.para(
         y,
-        f"We observed the corresponding panels in {male['older_cdf_error']['n']} men and "
-        f"{female['older_cdf_error']['n']} women aged 80–89. We compared projected and measured fractions "
-        "below each score. Separately, we repeated the masking test at one high score per sex, "
-        "this time refitting the projection.",
+        "We checked measured scores in respondents aged 80–89 where possible and repeated "
+        "the masking calculation at a high score, this time refitting the projection.",
     )
     y = doc.table_title(y + 9, "Average absolute errors with the projection")
     rows = []
     for side, d in panels:
+        if "older_cdf_error" not in d:
+            rows.append([side.title() + " · insufficient ages", "—", "—", "—"])
+            continue
         rows.extend(
             [
                 [
@@ -411,15 +407,16 @@ def recovery(doc, s):
         y - 3, ["Comparison", "Single", "Tests", "With age"], rows, [210, 96, 96, 118], rh=17.5
     )
     y = doc.note(
-        y + 15,
-        "For men we used the score corresponding to 100 years with a single estimate. For women we used "
-        "the 99.5th percentile of the reduced development score. These errors measure sensitivity to "
+        y + 14,
+        "For a complete panel the high score corresponds to 100 years with one estimate. With a subset "
+        "we use its 99.5th development percentile. We omit projection checks without full age coverage. "
+        "These errors measure sensitivity to "
         "missing readings. They cannot establish the accuracy of extrapolation beyond 89.",
     )
     y = doc.para(
         y + 6,
-        "Using age in the reference gave the smallest errors on these high-end checks. The results "
-        "depend on which readings we could hide and test. Reusing these people makes the comparison exploratory.",
+        "Results depend on which readings we could hide and test. Reusing these participants makes "
+        "the comparison exploratory.",
     )
     doc.text(
         L,
@@ -457,7 +454,7 @@ def boundary_checks(doc, s):
         f"{m['missing_term_fraction']:.1%} of men’s terms and "
         f"{w['missing_term_fraction']:.1%} of women’s. These surveys include both test samples.",
     )
-    y = doc.table_title(y + 8, "Same-age mortality ranking outside the original 20–79 fit")
+    y = doc.table_title(y + 8, "Mortality ranking outside the 20–79 training range")
     rows = []
     for label, group in [("18–19", "young"), ("80–89", "older")]:
         for side in SIDES:
@@ -473,7 +470,7 @@ def boundary_checks(doc, s):
                         f"{r['deaths']:,}",
                         f"{r['pairs']:,}",
                         "0%" if direct else f"{g['missing_term_fraction']:.1%}",
-                        interval(r["estimates"]["years"]),
+                        interval(r["estimates"].get("years")),
                     ]
                 )
     y = doc.table(
@@ -486,12 +483,12 @@ def boundary_checks(doc, s):
     y = doc.note(
         y + 15,
         "•  All terms measured and inside the training ranges. Other rows include estimated terms, weighted by "
-        "participant. Pairs share survey, sex and year of age. We used the full follow-up.",
+        "participant. Pairs share study wave and sex. The age adjustment is extrapolated here.",
     )
     y = doc.para(
         y + 6,
         f"At 18–19, {m['checks']['young']['over_80']:.1%} of men and {w['checks']['young']['over_80']:.1%} of women scored above 80 years, "
-        "yet intervals for the ranking included chance. At 80–89 the intervals lay above chance. "
+        "with limited follow-up evidence at those ages. At 80–89 we used individually recorded ages. "
         "We excluded grouped ages. Exact ages extended to 89 in NHANES III and 84 in 1999–2006.",
     )
     y = doc.para(

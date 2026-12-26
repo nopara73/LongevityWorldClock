@@ -64,10 +64,11 @@ def test_identification_is_not_interchangeability():
         for name in ("primary", "common"):
             m = read_json(RESULTS / f"formula-{name}-{side}.json")
             assert m["fields"] == bill(t["metric"] for t in m["terms"])
-            assert not {"ecg_rate", "walk"} & set(m["fields"])
+            assert "walk" not in m["fields"]
+            assert ("ecg_rate" in m["fields"]) == any(t["metric"] == 545 for t in m["terms"])
             if name == "primary":
-                assert m["fields"].count("pulse") == 1
-    tests = read_json(RESULTS / "mortality.json")["tests"]
+                assert m["fields"].count("pulse") == int(any(t["metric"] == 9 for t in m["terms"]))
+    tests = read_json(RESULTS / "eligibility.json")["tests"]
     for s in (1, 2):
         counts = [r["metric"] for r in tests if r["sex"] == s]
         assert counts.count(9) == 1 and not merged.keys() & set(counts)

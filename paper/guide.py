@@ -4,21 +4,23 @@ from collections import Counter
 from textwrap import dedent
 from urllib.parse import quote
 
-from lwc.catalogue import SOURCE_SPAN
-
 from . import behavior, exclusions, interpretation, routes
 from .clocks import CLOCKS
 from .metadata import BASE, RESEARCH, download, reader
-from .research import catalogue
 from .sources import recommendation_list, sources, study_table
 from .steps import FILTERS, STEPS, TITLES
-from .study import LABELS, SIDES, dataset, interval, signed
+from .study import LABELS, SIDES, signed
 
 
 def guide(info, study, *, screening=None):
+    """One source for both the pinned screening and integrated publication."""
+    complete = screening is None
+    if complete:
+        screening = study.evidence
+
     def link(path, title):
         target = reader(info, path)
-        if screening:
+        if not complete:
             slug = target.split("#", 1)[1]
             if slug == "sources":
                 target = "../research/sources.md"
@@ -62,17 +64,12 @@ def guide(info, study, *, screening=None):
             article += "\n\n" + directory
         files[f"docs/{slug}.md"] = article + "\n"
 
-    def age_row(i, title):
-        r = bysex[i]
-        m, w = (link(f"r{i}/kept?sex={s}", r[s]) for s in SIDES)
-        return f"| {link(f'r{i}', title)} | {m} | {w} | {link(f'r{i}/kept', r['either'])} | {link(f'r{i}/lost', bysex[i - 1]['either'] - r['either'])} |"
-
     def sides(key):
         return " · ".join(link(f"{key}/{s}", s.title()) for s in SIDES)
 
     files = {}
-    c = study.catalogue if screening else catalogue()
-    highlights = exclusions.exclusions(c, through=11 if screening else None)
+    c = study.catalogue
+    highlights = exclusions.exclusions(c, through=11)
     cnt = study.screen["rounds"]
     bysex = {9: {"either": cnt[9]}, **{i: study.sex_counts["r" + str(i)] for i in (10, 11, 12)}}
     individuals = [x for x in c["raw"].values() if "family" not in x]
@@ -182,7 +179,7 @@ def guide(info, study, *, screening=None):
 
     Age can even enter before the test begins. UK Biobank uses age to set the {test(654, "maximum workload on its exercise bike")}. Two equally capable riders can finish the prescribed test at different loads. We set that result aside. We also excluded scores whose makers disclosed too little to verify that they work without age.
 
-    We still use age in research, for instance to compare two 55-year-olds. The calculator never asks for it.
+    In the analysis we use age to separate what the biomarker tells us from what age alone predicts. The calculator never asks for age.
     """,
     )
 
@@ -296,7 +293,7 @@ def guide(info, study, *, screening=None):
 
     {screening.qualification if screening else ""}
 
-    [Guidelines by topic](#guidelines-and-recommendations) · {link("sources", "Source texts and gaps" if screening else "Study browser")} · {link("step-9/proxy", "Indirect matches")} · [How we chose the sources](criteria.md#eligibility)
+    [Guidelines by topic](#guidelines-and-recommendations) · {link("step-9/proxy", "Indirect matches")}
     """,
         directory=recommendation_list(c, link),
     )
@@ -315,6 +312,11 @@ def guide(info, study, *, screening=None):
     {link("r9", "Review decisions and citations")}
     """,
     )
+
+    def age_row(i, title):
+        r = bysex[i]
+        m, w = (link(f"r{i}/kept?sex={s}", r[s]) for s in SIDES)
+        return f"| {link(f'r{i}', title)} | {m} | {w} | {link(f'r{i}/kept', r['either'])} | {link(f'r{i}/lost', bysex[i - 1]['either'] - r['either'])} |"
 
     def by_step(i):
         return "\n    ".join(
@@ -356,7 +358,7 @@ def guide(info, study, *, screening=None):
 
     Data availability was particularly limiting for physical and cognitive performance. The [Cooper Center study](https://www.bmj.com/content/337/bmj.a439), for example, reported on 8,762 men. Its published summaries don’t tell us each man’s {test(52, "maximum leg press")} and how long he was followed.
 
-    We checked for linked records separately in men and women [aged 20–79 at baseline](cohorts.md#what-counts-as-the-same-age). We kept a measurement even if only a handful of people had it. The mortality test comes next.
+    We checked for linked records separately in men and women [aged 20–79 at baseline](cohorts.md#age-at-examination). We kept a measurement even if only a handful of people had it. The mortality test comes next.
 
     {by_step(10)}
 
@@ -367,708 +369,16 @@ def guide(info, study, *, screening=None):
         directory=study_table(study),
     )
 
-    if screening:
+    if not complete:
         return files
+    from research import articles
 
-    def pair_example(k, label):
-        def result(j, side):
-            t = study.single[j, k]
-            score = link(f"test/{k}/{side}", f"{t['c']:.1%}")
-            verdict = "Passed" if t["predicts"] else "Excluded"
-            return f"{score} · {verdict}"
+    from .chapters import joint
 
-        return f"| {label} | {result(1, 'men')} | {result(2, 'women')} |"
-
-    kept = bysex[11]
-    grip = study.single[1, 53]
-    sleep = study.single[1, 75]
-    bp = study.single[1, 7]
-    hypotheses = [t for t in study.single.values() if "shared_test" not in t]
-    section(
-        "screen",
-        f"""
-    # {TITLES["screen"]}
-
-    ### Comparing pairs
-
-    We paired people of the same age and sex examined in the same round of the same study.
-
-    We only compare people when we know who died first. We don’t need to know when both died. Knowing that the other person was still alive when the first one died is enough.
-
-    ### How often did we get it right?
-
-    Take two men of the same age. We found that the man with the weaker grip was more likely to die first.
-
-    We used **five-fold cross-validation**. We split the men into five groups and used each group in turn to test the pattern we learned from the other four.
-
-    Across {grip["pairs"]:,} pairs, we got it right **{grip["c"]:.1%}** of the time. A coin toss would average **50%**.
-
-    That percentage is the **C-index**. A correct prediction earns one point, a tie earns half a point and a wrong prediction earns nothing.
-
-    Sometimes the risk is higher at both ends of the scale. To allow for that, we fitted a curve to each biomarker. It could rise, fall, level off or change direction once.
-
-    | Biomarker | Men | Women |
-    |---|---|---|
-    {pair_example(53, "Strongest grip")}
-    {pair_example(75, "Sleep Regularity Index")}
-    {pair_example(7, "Systolic blood pressure")}
-
-    ### Why we kept blood pressure and dropped sleep regularity
-
-    In men, sleep regularity scored **{sleep["c"]:.1%}**. Systolic blood pressure scored just **{bp["c"]:.1%}**.
-
-    We had {bp["pairs"]:,} pairs for blood pressure and only {sleep["pairs"]:,} for sleep regularity. And one person can appear in many pairs. Those {sleep["pairs"]:,} sleep comparisons came down to just {sleep["earlier_deaths"]:,} deaths.
-
-    We required two things.
-
-    1. **How often were we right?** We had to beat 50% on people we hadn’t used to fit the curve.
-    2. **How strong was the evidence?** We checked whether the people who died first had higher risk scores on average. We allowed for the extra chances to get lucky when fitting different curves and testing so many biomarkers.
-
-    Sleep regularity beat chance in both sexes, but the evidence was too weak to pass the second test. Blood pressure passed both.
-
-    Different people took the two tests. To find out which predicts better, we’d have to compare them on the same pairs.
-
-    <details>
-    <summary>How we tested the predictions</summary>
-
-    We matched age in whole years, used all available follow-up and excluded pairs with equal follow-up times. We weighted pairs to account for how the studies sampled people.
-
-    We ran cross-validation separately for men and women wherever we had enough pairs. We reserved two other samples for testing the finished clock.
-
-    The C-index gives a narrow win and a wide win the same credit. The second test also uses the size of the gap between risk scores. We tested the average gap across all comparable development pairs, allowing for repeated appearances by the same people, the survey design and the choice of curve.
-
-    For sleep regularity in men, the 95% confidence interval for the C-index was {sleep["lo"]:.1%} to {sleep["hi"]:.1%}. That interval takes the fitted predictions as given. The evidence for an average gap was weak once we allowed for the choice of curve (p = {sleep["p"]:.3f}).
-
-    We counted {sum(t["sex"] == 1 for t in hypotheses)} distinct tests in men and {sum(t["sex"] == 2 for t in hypotheses)} in women. The tape estimate of body fat and the waist-to-height ratio share a test because one is a change of scale for the other within each sex.
-
-    We applied the Benjamini–Hochberg correction separately in each sex. We required an adjusted p-value of 0.05 or less to limit false discoveries to 5% on average among the findings. For sleep regularity in men, the adjusted p-value was {sleep["q"]:.3f}.
-
-    [Statistical methods and assumptions](criteria.md#allowing-for-direction-and-shape) · [All estimates and confidence intervals](eligibility.md)
-
-    </details>
-
-    ### What survived
-
-    In {sum(t["p"] is None for t in hypotheses)} of {len(hypotheses)} tests we lacked enough data for the second check. We set those results aside as inconclusive.
-
-    Of the {bysex[10]["either"]} biomarkers, **{link("r11/kept", kept["either"])} passed** in at least one sex and {link("r11/lost", bysex[10]["either"] - kept["either"])} fell out. We kept {link("r11/kept?sex=men", kept["men"])} for men and {link("r11/kept?sex=women", kept["women"])} for women.
-
-    {link("r11/all?sex=men", "Men’s curves")} · {link("r11/all?sex=women", "Women’s curves")}
-
-    [Next → {TITLES["direction"]}](direction.md)
-    """,
-    )
-
-    def percent_range(row):
-        return f"{row['c']:.1%} ({row['lo']:.1%}–{row['hi']:.1%})"
-
-    plateau = study.turn_checks["cases"]["plateau"]
-    bm = study.single[1, 27]
-    bw = study.single[2, 27]
-
-    def support(assessment, side):
-        return "Supported" if assessment["arms"][side]["supported"] else "Uncertain"
-
-    section(
-        "direction",
-        f"""
-    # {TITLES["direction"]}
-
-    {test(19, "Body weight")} helped predict who died first. Does that mean the clock should give you a better score for losing weight?
-
-    You could lose fat. You could also lose muscle. The scale can’t tell the difference.
-
-    **We dropped body weight as a target.** We can still use it to calculate other biomarkers.
-
-    For each test we checked what [medical evidence](eligibility.md#medical-evidence) gave us reason to worry about. High readings? Low readings? Both? We only kept a test when the pattern of deaths made sense in light of that evidence.
-
-    ### When both extremes matter
-
-    For {test(27, "body mass index")} (BMI), we expected higher risk at both ends. That’s also what the curves suggested. The curves dipped near {bm["bend"]:.1f} kg/m² in {link("test/27/men", "men")} and {bw["bend"]:.1f} kg/m² in {link("test/27/women", "women")}.
-
-    We checked each half of the curve separately.
-
-    | Among people with… | Who tended to die first? | Men | Women |
-    |---|---|---|---|
-    | Low BMI | The person with the lower BMI | {support(bm, 0)} | {support(bw, 0)} |
-    | High BMI | The person with the higher BMI | {support(bm, 1)} | {support(bw, 1)} |
-
-    **BMI passed in men only.** In women, we couldn’t tell whether the pattern at the low end was real. That doesn’t establish a difference between men and women. Neither curve tells us anyone’s ideal weight.
-
-    ### When one side is enough
-
-    For {link("test/7/women", "systolic blood pressure in women")}, we had clear evidence that higher readings predicted earlier death. We could make sense of that finding on its own. We kept the measurement and marked the low end as uncertain.
-
-    For {test(110, "blood urea nitrogen")}, high readings concerned us because they can signal kidney problems. Only the low end showed a clear pattern in our data. We dropped it.
-
-    <details>
-    <summary>How much evidence did we need on each side?</summary>
-
-    We compared people on the same side of the dip, matching age, sex and study round as before. Here’s how often the ordering in the BMI table was right.
-
-    | BMI | Men · C-index and interval | Women · C-index and interval |
-    |---|---:|---:|
-    | Low | {percent_range(bm["arms"][0])} | {percent_range(bw["arms"][0])} |
-    | High | {percent_range(bm["arms"][1])} | {percent_range(bw["arms"][1])} |
-
-    We allowed for the different places we could split the curve. We required the whole interval to sit above 50%. Only the low end in women missed that mark.
-
-    Why tolerate an uncertain bend? In [a simulation](criteria.md#which-shapes-did-we-recover), we made risk fall and then stay flat. The fitted curve still turned upward in {plateau["shapes"]["tails"]} of {plateau["simulations"]} trials.
-
-    To keep a measurement on the strength of one side alone, that side had to make medical sense by itself, reach at least the median and agree with the direction from one end of the curve to the other.
-
-    [Requiring evidence on both sides of every turn](sensitivity.md#uncertain-tails) would leave {study.robustness["strict_turns"]["clinical"]["either"]} of the {study.survivors[12]} biomarkers.
-
-    [Decision rules](criteria.md#medical-interpretation) · [Medical evidence for each decision](eligibility.md#medical-evidence)
-
-    </details>
-
-    Of the {bysex[11]["either"]} biomarkers that predicted mortality, **{link("r12/kept", bysex[12]["either"])} passed** in at least one sex and {link("r12/lost", bysex[11]["either"] - bysex[12]["either"])} fell out. We kept {link("r12/kept?sex=men", bysex[12]["men"])} for men and {link("r12/kept?sex=women", bysex[12]["women"])} for women.
-
-    [Next → {TITLES["model"]}](model.md)
-    """,
-    )
-
+    files["docs/screen.md"] = articles.screening(screening)
+    files["docs/direction.md"] = articles.direction(screening, integrated=True)
+    files.update(joint(info, study))
     men, women = (study[s] for s in SIDES)
-
-    example = women["example"]
-    waist_cm, height_cm = example["waist"], example["height"]
-    ratio = waist_cm / height_cm
-
-    def model_step(slug, body, view):
-        i = next(n for n, (_, page) in enumerate(STEPS) if slug == page)
-        nxt, url = STEPS[i + 1]
-        section(
-            slug,
-            f"# {TITLES[slug]}\n\n"
-            + dedent(body).strip()
-            + f"\n\nExplore the evidence · {sides(view)}\n\n[Next → {nxt}]({url}.md)",
-        )
-
-    def input_count(side):
-        data = study[side]
-        full = data["path"]["panels"]["full"]
-        return f"| {side.title()} | {study.screening['summary'][side]} | {len(full['ids'])} | {len(full['fields'])} |"
-
-    model_step(
-        "model",
-        f"""
-    The woman in our [calculator example](women.md#worked-example) has a {waist_cm:g} cm waist and is {height_cm:g} cm tall.
-
-    Those two readings give us her {test(20, "waist circumference")} and her {test(31, "waist-to-height ratio")}.
-
-    **{waist_cm:g} ÷ {height_cm:g} ≈ {ratio:.3f}**
-
-    Now add her weight of {example["mass"]:g} kg. We can calculate three more measures of body shape. That’s five biomarkers from three readings.
-
-    The reverse happens too. A single {test(118, "urine albumin-to-creatinine ratio")} takes two lab results.
-
-    **We counted how many numbers you’d have to supply.** Each counts once, however often the equation uses it.
-
-    Each biomarker we use contributes one term to the equation. If two give us exactly the same ranking by construction, we only need one of them.
-
-    | | Biomarkers that passed | Terms in the full equation | Readings you’d need |
-    |---|---:|---:|---:|
-    {input_count("men")}
-    {input_count("women")}
-
-    <details>
-    <summary>Why does each equation have one fewer term than the number of biomarkers that passed?</summary>
-
-    We gave waist-to-height ratio and {test(6636, "relative fat mass")} a single term because knowing one tells us the other exactly within each sex.
-
-    For the woman above, the body fat estimate is 76 − 20 ÷ ({waist_cm:g} ÷ {height_cm:g}) ≈ {76 - 20 / ratio:.1f}%. It puts women in exactly the same order as the ratio. We tested that ranking once and used the ratio in the equation.
-
-    [How we used her waist measurement five times](women.md#how-the-curves-add-up) · [How we counted readings](fitting.md#which-measurements-count)
-
-    </details>
-
-    Nobody in our study had every reading needed for the full equation.
-    """,
-        "joint",
-    )
-
-    def errors(side):
-        h = study[side]["hidden"]
-        a, b = h["random"], h["block"]
-        return f"| {side.title()} | {study[side]['factors']['n_unknown']} | {a['conditional']['mae']:.3f} | {b['conditional']['mae']:.3f} | {b['zero']['mae']:.3f} |"
-
-    # One observed link across two otherwise separate collections.
-    fg = women["factors"]
-    esr, waist_id, alb = (fg["ids"].index(k) for k in (135, 20, 123))
-    overlap = fg["overlap"]
-    if overlap[esr][waist_id] or min(overlap[esr][alb], overlap[waist_id][alb]) < 2:
-        raise ValueError("Review the ESR and waist example")
-    hidden_bp = max(
-        (
-            r
-            for r in men["audit"]["one_test"]
-            if r["performance"]["pairs"] and r["corr"] is not None
-        ),
-        key=lambda r: r["performance"]["pairs"],
-    )
-    pressure_check = hidden_bp["performance"]
-    ranks = pressure_check["estimates"]
-    model_step(
-        "missing",
-        f"""
-    Some studies measured {test(20, "waist circumference")}. Another measured how fast red blood cells settle in a tube, a blood test called the {test(135, "erythrocyte sedimentation rate")} (ESR).
-
-    **No woman in the training data had both.**
-
-    Another blood test, serum albumin, gave us a way to connect the two.
-
-    | Measurements recorded together | Women |
-    |---|---:|
-    | Waist and ESR | 0 |
-    | Waist and albumin | {overlap[waist_id][alb]:,} |
-    | ESR and albumin | {overlap[esr][alb]:,} |
-
-    We used albumin and other shared measurements to estimate how the missing tests might vary together. For each person, we worked out a range of plausible readings and averaged the points they’d add to the score.
-
-    ### How close did we get?
-
-    We tried to predict who died first in pairs drawn from {pressure_check["n"]:,} men. First we used their recorded {test(hidden_bp["metric"], LABELS[hidden_bp["metric"]][1])}. Then we hid those readings, estimated them from other tests and tried again on the same pairs.
-
-    | What we used | Predictions correct |
-    |---|---:|
-    | Actual measurement | {ranks["small"]["c"]:.1%} |
-    | Estimate from other tests | {ranks["hidden"]["c"]:.1%} |
-
-    We can check an estimate against a reading we deliberately hid. We can’t do that for waist and ESR. No one measured them together in these women.
-
-    <details>
-    <summary>How well could we recover relationships between tests?</summary>
-
-    A correlation near +1 means two measurements tend to rise together. Near −1 they move in opposite directions. Zero means there’s no straight-line relationship.
-
-    For waist and ESR we estimated a correlation of {fg["completed"][esr][waist_id]:.2f} on the scale used for fitting. Other values could fit the available data too. The estimate assumes that relationships carry across studies.
-
-    We hid correlations we could measure, first one at a time, then in groups to mimic studies that skipped a whole set of tests. The table shows average absolute errors. Estimating 0.33 for a known correlation of 0.40 gives an error of 0.07.
-
-    | | Unknown correlations | Hide one at a time | Hide a group | Hide a group and assume zero |
-    |---|---:|---:|---:|---:|
-    {errors("men")}
-    {errors("women")}
-
-    In the individual test above, the correlation between the measured and estimated readings was {hidden_bp["corr"]:.2f}. Other tests can supply clues about mortality that the original reading lacks. We report results for [people with every reading measured](performance.md) separately.
-
-    [How we estimated missing relationships](fitting.md#fit-two-correlation-matrices-on-each-training-sample)
-
-    </details>
-
-    We used estimates for research. **The calculator requires every reading.**
-    """,
-        "gaps",
-    )
-
-    def cluster_row(side):
-        f = study[side]["factors"]
-        i, j = (f["ids"].index(k) for k in (20, 31))
-        assert any({20, 31} <= set(g) for g in f["groups"])
-        return f"| {side.title()} | {len(f['ids'])} | {len(f['groups'])} | {f['age_adjusted'][i][j]:.3f} |"
-
-    model_step(
-        "groups",
-        f"""
-    If you entered your waist measurement four times, should it have more say in your score?
-
-    Something similar can happen when we use {test(20, "waist circumference")} alongside {test(31, "waist divided by height")}. People with a larger waist tend to have a larger ratio too.
-
-    We grouped measurements that told us much the same thing. **The more information they shared, the less weight we gave each one during training.**
-
-    | | Terms | Groups | Correlation between waist and waist-to-height ratio |
-    |---|---:|---:|---:|
-    {cluster_row("men")}
-    {cluster_row("women")}
-
-    A correlation of 1 would mean the two moved perfectly in step. Waist and the ratio came close in both sexes, so we grouped them together.
-
-    We kept both. The ratio still tells us something waist alone can’t. A {waist_cm:g} cm waist takes up a larger share of your height if you’re short.
-
-    <details>
-    <summary>How we stop four copies from getting extra weight</summary>
-
-    We discourage the equation from relying too heavily on any one test. To see the problem, imagine charging a penalty equal to the square of each weight.
-
-    - One copy with weight 1 costs 1.
-    - Four copies with weight ¼ each make the same prediction for a total cost of just ¼.
-
-    We used **multiple factor analysis** to scale the readings in each group. With four identical copies, it halves each reading. To make the same prediction, each copy now needs a weight of ½. The total penalty is back to 1.
-
-    Before grouping, we removed typical age patterns and differences between surveys. We estimated the correlations again and required every pair in a group to have a correlation of at least 0.707 in either direction. Age helps us form the groups. The calculator never asks for it.
-
-    [Grouping and weights](fitting.md#use-multiple-factor-analysis-to-control-redundancy)
-
-    </details>
-    """,
-        "groups",
-    )
-
-    points = women["demo"]["contributions"]
-    score = women["reference"]["synthetic"]["score"]
-    terms = len(women["formula"]["terms"])
-    model_step(
-        "ranking",
-        f"""
-    We want the person who dies first to have the higher score.
-
-    Each biomarker contributes points. We learn how many by trying to get the order right for as many [pairs of people the same age](screen.md) as possible.
-
-    ### Where the points come from
-
-    Take systolic blood pressure. Going from 90 to 100 mmHg might mean something quite different from going from 150 to 160. So we let the points follow a curve.
-
-    We fit all the curves together. That lets us ask how much blood pressure adds once we already know the other readings.
-
-    Here’s how the [woman in the calculator](women.md#how-the-curves-add-up) gets her score.
-
-    | Reading | Points |
-    |---|---:|
-    | Systolic blood pressure of {example["sbp"]:g} mmHg | {signed(points[7], 4)} |
-    | Resting pulse of {example["pulse"]:g} beats per minute | {signed(points[9], 4)} |
-    | Waist of {waist_cm:g} cm | {signed(points[20], 4)} |
-    | Other {terms - 3} terms combined | {signed(score - points[7] - points[9] - points[20], 4)} |
-    | **Total** | **{signed(score, 4)}** |
-
-    **These points only tell us the order.** A score below zero puts her at lower predicted risk than a woman who scores zero. We’ll [convert the total to years](years.md) at the end.
-
-    <details>
-    <summary>How we learned the curves</summary>
-
-    Suppose the equation puts two people in the wrong order. A small adjustment brings their scores closer together. The C-index gives us no credit until they tie or switch places.
-
-    To learn from those small improvements, we used a penalty that gets smaller as the score of the person who died first rises relative to the other score.
-
-    | Score of the person who died first | Credit in the C-index | Penalty during fitting |
-    |---|---:|---:|
-    | One point lower | 0 | 1.313 |
-    | Equal | ½ | 0.693 |
-    | One point higher | 1 | 0.313 |
-
-    For a score difference of d, the penalty is ln(1 + exp(−d)). We minimized the weighted average across pairs while discouraging large contributions, sharp bends and reliance on uncertain estimates. We used the C-index to judge the resulting rankings.
-
-    Where possible, we used five points along the range of training values to shape each curve. Beyond the outer points, a more extreme reading can raise the score or leave it flat.
-
-    [How we fitted the curves](fitting.md#estimate-a-separate-mortality-curve-per-term)
-
-    </details>
-    """,
-        "fit",
-    )
-
-    def budget_row(side):
-        path = study[side]["path"]
-        k = path["chosen_budget"]
-        target = 0.5 + 0.95 * (path["full_oof"] - 0.5)
-        return (
-            f"| {link('panel/' + side, side.title())} | {path['full_oof']:.2%} | {target:.2%} | "
-            f"{k - 1} readings · {path['curve'][k - 2]['c']:.2%} | **{k} readings · {path['curve'][k - 1]['c']:.2%}** |"
-        )
-
-    def targets(side):
-        path = study[side]["path"]
-        size = path["thresholds"]
-        return f"| {side.title()} | {size['90']} | {size['95']} | {size['99']} | {len(path['panels']['full']['fields'])} |"
-
-    demo = men["path"]
-    size = demo["chosen_budget"]
-    gain = (demo["full_oof"] - 0.5) * 100
-    model_step(
-        "panel",
-        f"""
-    The full men’s equation needs {len(demo["panels"]["full"]["fields"])} readings. How much would we lose if we asked for just {size}?
-
-    During development, the full equation got **{demo["full_oof"]:.2%}** of the comparisons right. Guessing would get 50%. That gives us **{gain:.2f} percentage points** to work with.
-
-    We decided to keep at least 95% of that gain. For men, that meant getting **{50 + 0.95 * gain:.2f}%** of the comparisons right.
-
-    ### Where we crossed the line
-
-    We tried different combinations at each size. We compared them on the same people, [estimating missing readings](missing.md) where necessary.
-
-    | | Full equation | Target | Just short | First to reach it |
-    |---|---:|---:|---:|---:|
-    {budget_row("men")}
-    {budget_row("women")}
-
-    **We chose {size} readings for men and {women["path"]["chosen_budget"]} for women.** These were the smallest sets we found. We didn’t try every possible combination.
-
-    The choice of 95% matters. Here’s how many readings we’d need to keep more or less of the gain.
-
-    | | 90% | 95% | 99% | Full equation |
-    |---|---:|---:|---:|---:|
-    {targets("men")}
-    {targets("women")}
-
-    These results helped us choose the equations. [Step 20](performance.md) shows how much of the gain we kept when we tested them on other people.
-
-    <details>
-    <summary>How we searched for combinations</summary>
-
-    At each size we kept up to ten promising sets and tried swapping readings in and out. We could drop a reading even if it had been part of the best smaller set.
-
-    We fitted each leading combination on four groups and scored it on the fifth. All five groups took a turn. They also helped us screen the individual biomarkers and decide how strongly to discourage large weights and sharp bends. That can make these results optimistic.
-
-    Once we chose the number of readings, we repeated the search at that size using everyone in the development sample to select the final inputs.
-
-    [Every size and selected combination](full-results.md) · [Search method](fitting.md#find-a-small-set-of-readings)
-
-    </details>
-
-    A test can predict well on its own and add little to a combination. The percentages below come from testing each biomarker alone, on the people who had it measured.
-    """,
-        "panel",
-    )
-
-    def curve_row(side, k):
-        data = study[side]["curves"]
-        j = data["ids"].index(k)
-        turns = data["shapes"][j]["turns"]
-        where = (
-            ", ".join(
-                f"{'Low' if t['kind'] == 'min' else 'High'} point at {t['at']:.1f}%" for t in turns
-            )
-            or "No turn"
-        )
-        hits = sum(bool(r["shapes"][j]["turns"]) for r in data["stability"])
-        return f"| {side.title()} | {where} | {hits} of {len(data['stability'])} |"
-
-    from .curve_checks import waist_effects
-
-    base = waist_effects(women, waist_cm)
-    wider = waist_effects(women, waist_cm + 10)
-    simulated = dataset("known-shapes")
-    plateau = simulated["scenarios"]["j_strong"]["summary"]["women"]["revised"]["plateau_turns"]
-    model_step(
-        "risk-curves",
-        f"""
-    A clock could get almost every prediction wrong at very low blood pressure and still look good overall. Most people have readings closer to the middle.
-
-    We gave the extremes more say. For each biomarker, we gave equal weight to three comparisons.
-
-    - Low readings against middle readings.
-    - Middle readings against each other.
-    - High readings against middle readings.
-
-    ### Did the same bend show up again?
-
-    {test(106, "Red cell distribution width")} tells us how much red blood cells vary in size. In women, the score fell as this reading rose, then started climbing again.
-
-    We left out a fifth of the people at a time and fitted the equation again.
-
-    | | Curve using everyone in training | Refits with a turn |
-    |---|---|---:|
-    {curve_row("men", 106)}
-    {curve_row("women", 106)}
-
-    The turn kept showing up in women. Its location could move, and the five groups we trained on shared many of the same people.
-
-    **Even a flat stretch can look like a turn.** We simulated a test where risk fell and then stayed flat. With the settings we used for women, we found a turn in **{plateau} of {simulated["repeats"]} trials**. We counted even tiny bends. We wouldn’t use the lowest point to set a health target.
-
-    ### One reading can change several curves
-
-    Take the [woman from Step 17](ranking.md). Suppose we change her waist measurement from {waist_cm:g} to {waist_cm + 10:g} cm in the calculator.
-
-    | What we count | Change in score |
-    |---|---:|
-    | Waist circumference alone | {signed(wider[0] - base[0], 4)} |
-    | Waist and all four calculations that use it | **{signed(wider[1] - base[1], 4)}** |
-
-    [Try changing her waist measurement]({reader(info, "bends/women?input=waist")}). This shows how the equation responds when everything else stays the same. It can’t tell us what losing weight would do to her health.
-
-    <details>
-    <summary>How we chose how much each curve could bend</summary>
-
-    In Step 12 we allowed one turn when testing a biomarker on its own. In the combined equation we allowed more than one. We initially discouraged bending equally for all terms.
-
-    Once we had picked the readings, we tried different amounts of smoothing for each curve. Both people in a comparison had to have the reading we were checking. We chose the smoothest curve within one standard error of the best result and fitted all the curves together again.
-
-    We designed this check knowing how the equations had performed in both test samples. We used only the development data to fit the curves. The simulation above used a strong signal and counted any reversal on the plateau.
-
-    [All curves and their limits](curves.md) · [Fitting procedure](fitting.md#let-each-selected-term-choose-how-much-to-bend)
-
-    </details>
-    """,
-        "bends",
-    )
-
-    def check(side, name):
-        row = study[side]["audit"][name]
-        estimate = row["estimates"].get("small")
-        scope = "Every input measured" if name == "measured" else "Estimates allowed"
-        result = percent_range(estimate) if estimate else "Unknown"
-        return f"| {side.title()} | {scope} | {row['n']:,} | {row['deaths']:,} | {row['pairs']:,} | {result} |"
-
-    def validation(side):
-        data = study[side]
-        u = data["audit"]["all"]["retained"]
-        n = data["path"]["chosen_budget"]
-        return f"| {side.title()} | {n} | **{u['fraction']:.1%}** | {u['lo']:.1%}–{u['hi']:.1%} |"
-
-    def later_row(side):
-        row = study[side]["later"]["all"]
-        return f"| {side.title()} | {row['n']:,} | {row['deaths']:,} | {row['pairs']:,} | {percent_range(row['estimates']['small'])} |"
-
-    def partial_row(side):
-        d = study.participation[side]["direct"]
-        r = d["results"]
-        return (
-            f"| {link('direct/' + side, side.title())} | {len(d['ids'])} of {len(study[side]['formula']['terms'])} | "
-            f"{len(d['fields'])} | {r['n']:,} | {r['pairs']:,} | {interval(r['estimates'].get('observed_sum'))} | "
-            f"{interval(r['deltas'].get('reconstructed-observed_sum'), 'diff')} |"
-        )
-
-    def direct_row(side, core=False):
-        d = study[side]
-        if core:
-            r = d["audit"]["common_small"]
-            n = len(d["common"]["panels"]["small"]["fields"])
-            target = "Common readings"
-        else:
-            test = d["audit"]["budgets"][d["path"]["thresholds"]["90"] - 1]
-            r = test["measured"]
-            n = test["n_fields"]
-            target = "90% target"
-        return (
-            f"| {link('direct/' + side, side.title())} | {target} | {n} | {r['n']:,} | "
-            f"{r['deaths']:,} | {r['pairs']:,} | {interval(r['estimates'].get('small'))} |"
-        )
-
-    def sensitivity_row(key, title, part="audit"):
-        def difference(side):
-            estimates = study.editions[key]["paired"][side][part]["all"]
-            effect = estimates["deltas"]["current-prior"]
-            return f"{estimates['n']:,} | {interval(effect, 'diff', 4)}"
-
-        return f"| {title} | {difference('men')} | {difference('women')} |"
-
-    if women["audit"]["measured"]["n"] or not men["audit"]["measured"]["n"]:
-        raise ValueError("Check interpretation of measured coverage")
-    partial = study.participation["women"]["direct"]
-    almost = partial["results"]
-    delta = almost["deltas"]["reconstructed-observed_sum"]
-    if set(women["example"]) - set(partial["fields"]) != {"esr"}:
-        raise ValueError("Review the example with one missing test")
-    section(
-        "performance",
-        f"""
-    # {TITLES["performance"]}
-
-    We set aside about 30% of the people before screening the biomarkers. We wanted to know how often the finished clock could predict who died first in pairs it had never trained on.
-
-    **We could test the calculator exactly as you’d use it in {men["audit"]["measured"]["n"]:,} men and no women.**
-
-    In those men we got the order right **{men["audit"]["measured"]["estimates"]["small"]["c"]:.1%}** of the time.
-
-    ### What we could check in women
-
-    The women’s equation needs both waist circumference and a blood test called erythrocyte sedimentation rate (ESR). As we saw in [Step 15](missing.md), the studies that recorded one didn’t record the other.
-
-    We found {almost["n"]:,} women with everything except ESR. Using just the parts we could measure, we got **{almost["estimates"]["observed_sum"]["c"]:.1%}** right. Adding an estimate for ESR changed that by {signed(delta["diff"] * 100, 1)} percentage points on the same pairs.
-
-    We still don’t know what a measured ESR would have added.
-
-    ### Including people with missing readings
-
-    We estimated missing values from other tests to include more people. The calculator requires you to supply every reading.
-
-    | | Readings | People | Deaths | Pairs | Correct predictions (95% interval) |
-    |---|---|---:|---:|---:|---:|
-    {check("men", "measured")}
-    {check("men", "all")}
-    {check("women", "measured")}
-    {check("women", "all")}
-
-    The two results for men cover different groups. Their scores can’t tell us how much accuracy we lose by estimating readings.
-
-    ### Did the shorter equations keep 95% of the gain?
-
-    We compared the short and full equations on **the same pairs**, allowing estimates for both. We measured the gain over a coin toss, just as we did when [choosing the number of readings](panel.md).
-
-    | | Readings in the short equation | Gain retained | 95% interval |
-    |---|---:|---:|---:|
-    {validation("men")}
-    {validation("women")}
-
-    Both estimates fell just short of 95%. Both intervals include it. The intervals reflect how the results might vary with different test participants. Training the clock again on different people could change the equations too.
-
-    ### A second test in later US surveys
-
-    We also tested the equations on people examined in 2015–18. We estimated missing readings here too. With fewer deaths, the results are less precise.
-
-    | | People | Deaths | Pairs | Correct predictions (95% interval) |
-    |---|---:|---:|---:|---:|
-    {later_row("men")}
-    {later_row("women")}
-
-    **We knew results from both test samples when making some study choices.** Independent confirmation requires new people who took all the tests.
-
-    <details>
-    <summary>How much did we have to estimate?</summary>
-
-    Across the first test sample, we estimated {men["audit"]["coverage"]["small"]["missing_fraction"]:.1%} of the men’s terms and {women["audit"]["coverage"]["small"]["missing_fraction"]:.1%} of the women’s. For {men["audit"]["coverage"]["small"]["unmeasured"]:,} men and {women["audit"]["coverage"]["small"]["unmeasured"]:,} women, we estimated every term from other measurements.
-
-    Here’s the closest we came to testing the complete equations directly. The last column shows the change in C-index when we added estimates for any remaining terms on the same pairs. A partial score can’t be converted to years.
-
-    | | Measured terms | Readings | People | Pairs | C-index with measured terms | Change (95% interval) |
-    |---|---:|---:|---:|---:|---:|---:|
-    {partial_row("men")}
-    {partial_row("women")}
-
-    </details>
-
-    <details>
-    <summary>Could we test shorter equations without estimating anything?</summary>
-
-    Yes. We tried the sets that kept 90% of the gain in development, before tuning individual curves. We also built equations using only readings commonly recorded together. For those we required every reading to be within the training range.
-
-    Each row covers different people. The C-index is the fraction of pairs ranked correctly, with half credit for ties.
-
-    | | Selection | Readings | People | Deaths | Pairs | C-index (95% interval) |
-    |---|---|---:|---:|---:|---:|---:|
-    {direct_row("men")}
-    {direct_row("women")}
-    {direct_row("men", True)}
-    {direct_row("women", True)}
-
-    </details>
-
-    <details>
-    <summary>How much did the choice of studies and recommendations matter?</summary>
-
-    A test that predicts mortality in a heart failure clinic might tell us little about someone in good health. We repeated the analysis without the patient cohorts. In a separate check, we left out recommendations from [sources {SOURCE_SPAN}](recognition.md#guidelines-and-recommendations) while keeping the inventory intact.
-
-    We compared each alternative with the published clock on identical pairs, allowing estimates. A positive difference in C-index favors the published clock.
-
-    | What we left out | Men | Difference (95% interval) | Women | Difference (95% interval) |
-    |---|---:|---:|---:|---:|
-    {sensitivity_row("community", "Patient cohorts · first test")}
-    {sensitivity_row("documents", f"Sources {SOURCE_SPAN} · first test")}
-    {sensitivity_row("community", "Patient cohorts · later US surveys", "later")}
-    {sensitivity_row("documents", f"Sources {SOURCE_SPAN} · later US surveys", "later")}
-
-    [Compare the input lists, deaths and pairs](sensitivity.md)
-
-    </details>
-
-    <details>
-    <summary>Explore the comparisons by sex</summary>
-
-    | Explore the results | Men | Women |
-    |---|---|---|
-    | Short equation, full equation and straight lines | {link("results/men", "Compare")} | {link("results/women", "Compare")} |
-    | Equations with every input measured | {link("direct/men", "Check")} | {link("direct/women", "Check")} |
-    | Remove early deaths or change assumptions | {link("robust/men", "Test")} | {link("robust/women", "Test")} |
-    | Leave out studies or recommendations | {link("changes/men", "Compare")} | {link("changes/women", "Compare")} |
-
-    </details>
-
-    [Results at ages 18–19 and during pregnancy](interpretation.md)
-
-    [Next → {TITLES["years"]}](years.md) · [Technical appendix](reproduce.md)
-    """,
-    )
 
     def display_change(after, before, bounds):
         lo, hi = bounds
@@ -1097,9 +407,12 @@ def guide(info, study, *, screening=None):
     table = ("\n    ").join(scale_rows)
     changes = ("\n    ").join(method_changes)
     q = women["reference"]["synthetic"]
+    recovery = [study[side]["reference"]["recovery"][side] for side in SIDES]
+    trials = " and ".join(
+        f"{r['corrected']['improved_masks']} of {r['masks']} trials for {side}"
+        for side, r in zip(SIDES, recovery, strict=True)
+    )
     fractions = [r["synthetic_fraction"] for r in women["reference"]["annual"]]
-    if max(fractions) >= 0.5:
-        raise ValueError("Choose an example that scores below every annual median")
     rankings = [r for side in SIDES for r in study.reference[side]["all_pairs"].values()]
     if any(r["changed"] for r in rankings):
         raise ValueError("Check precision of the age ranking")
@@ -1116,9 +429,9 @@ def guide(info, study, *, screening=None):
 
     The [woman in our example](women.md#how-the-curves-add-up) has a score of **{signed(q["score"], 4)}**. How old does that make her?
 
-    We can’t just look for the age where her score is typical. She scores below the median at **every age** in our reference population.
+    The same score can occur at many ages. A particularly low score may fall below the median at every age.
 
-    Instead, we count what fraction of women at each age had a lower score than hers. The higher her score, the more years those fractions add.
+    We count what fraction of women at each age had a lower score than hers. The higher her score, the more years those fractions add.
 
     ### How she gets {q["published"]:.1f} years
 
@@ -1145,10 +458,16 @@ def guide(info, study, *, screening=None):
 
     The number tells you where your score falls among people of different ages. It can’t tell you how long you’ll live or how many years a treatment might buy you.
 
+    ### How well could we recover the age scale?
+
+    Nobody had every measurement. We hid some readings in the largest subsets we could check, then tried to recover the distribution of scores at each age. Drawing possible profiles using age and other measurements beat a single estimate in **{trials}**. This checks the distribution for those subsets. It cannot validate anyone’s biological age.
+
+    {link("recovery/men", "Men’s results")} · {link("recovery/women", "Women’s results")}
+
     ### Where the number can mislead
 
-    - **Ages 18–19.** We couldn’t establish that the clock predicted mortality better than chance here. An estimated {men["reference"]["checks"]["young"]["over_80"]:.1%} of men and {women["reference"]["checks"]["young"]["over_80"]:.1%} of women scored above 80. That doesn’t mean they faced the same risk as 80-year-olds.
-    - **Pregnancy.** Among women aged 20–44, the median was {study.limits["pregnancy"]["total"]["positive"]["median"]:.1f} years during pregnancy and {study.limits["pregnancy"]["total"]["negative"]["median"]:.1f} for those known not to be pregnant. Every comparison involved estimated readings. **The clock is unsuitable during pregnancy.** [See which terms made the difference](interpretation.md#pregnancy).
+    - **Ages 18–19.** An estimated {men["reference"]["checks"]["young"]["over_80"]:.1%} of men and {women["reference"]["checks"]["young"]["over_80"]:.1%} of women scored above 80. A reading above 80 does not imply the same mortality risk as an 80-year-old.
+    - **Pregnancy.** Among women aged 20–44, the median was {study.limits["pregnancy"]["total"]["positive"]["median"]:.1f} during pregnancy and {study.limits["pregnancy"]["total"]["negative"]["median"]:.1f} outside pregnancy. This comparison uses estimated measurements. **The clock is unsuitable during pregnancy.** [See which terms made the difference](interpretation.md#pregnancy).
     - **High scores.** From 80 onward, we extend the trend we observed at ages 55–79. There’s no ceiling. At very high scores the result depends heavily on that projection. Try changing it for {link("projection/men", "men")} or {link("projection/women", "women")}.
 
     <details>
@@ -1158,7 +477,7 @@ def guide(info, study, *, screening=None):
 
     Filling in each missing reading with a single estimate would bunch scores toward the middle. Instead, we generated {study.reference["draws_per_person"]:,} possible profiles for each participant using their age and recorded measurements. We kept the measurements we knew. Calculations that shared an ingredient used the same value for it.
 
-    We had to estimate sedimentation rate for every woman in this reference population. Generating more profiles can’t tell us whether the relationships we learned from an earlier survey still held decades later.
+    We estimated {men["reference"]["missing_term_fraction"]:.1%} of the men's contributions and {women["reference"]["missing_term_fraction"]:.1%} of the women's. Drawing more profiles cannot verify the relationships between tests that no survey collected together.
 
     We used age to build the reference groups. Once we fixed the scale, we needed only the person’s sex and complete measurements to calculate their result.
 
@@ -1287,8 +606,7 @@ def guide(info, study, *, screening=None):
     """,
     )
     section("interpretation", interpretation.notes(study, link))
-    section("sensitivity", behavior.sensitivity(study, c, link))
-    section("screen-history", behavior.history(study, c, link, info))
+    section("screen-history", behavior.history(study, info))
     section("examples", behavior.examples(study, info))
     section("rechecks", behavior.rechecks(c, link, study))
     section("routes", routes.report(study, c, link))

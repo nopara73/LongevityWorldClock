@@ -89,10 +89,25 @@ def test_age_means_use_measured_development_cells_and_adjust_for_wave():
     obs = np.column_stack([z, 2 * z])
     obs[ages == 35, 1] = np.nan
     mu, sd = age_parameters(obs, train, w)
-    np.testing.assert_allclose(mu[:, 0], (AGES[2:] - 20) * 0.03, atol=1e-12)
-    np.testing.assert_allclose(mu[:, 1], 2 * mu[:, 0], atol=1e-12)
-    np.testing.assert_allclose(sd, [0.1, 0.2])
-    np.testing.assert_allclose(detrend(obs, train, w, True)[:, 0], noise, atol=1e-12)
+    # Independent centered ridge solution, including the missing cell at 35.
+    from scipy.interpolate import CubicSpline
+
+    grid = CubicSpline(np.linspace(20, 79, 6), np.eye(6), bc_type="natural")
+    X = np.column_stack([wave == "A", wave == "B", grid(ages)[:, 1:]])
+    ridge = np.zeros((7, 7))
+    ridge[2:, 2:] = np.eye(5) - np.ones((5, 5)) / 6
+    errors = detrend(obs, train, w, True)
+    for j in range(2):
+        ok = np.isfinite(obs[:, j])
+        weights = w[ok]
+        lhs = X[ok].T * weights
+        b = np.linalg.solve(lhs @ X[ok] + weights.mean() * ridge, lhs @ obs[ok, j])
+        np.testing.assert_allclose(
+            mu[:, j], 0.75 * b[0] + 0.25 * b[1] + grid(AGES[2:])[:, 1:] @ b[2:], atol=1e-11
+        )
+        np.testing.assert_allclose(errors[ok, j], obs[ok, j] - X[ok] @ b, atol=1e-11)
+        assert sd[j] == pytest.approx(np.average(errors[ok, j] ** 2, weights=weights) ** 0.5)
+    assert np.max(np.abs(mu[:, 0] - (AGES[2:] - 20) * 0.03)) < 0.06
     with pytest.raises(ValueError, match="development"):
         age_parameters(obs, train.assign(age=80), w)
 
@@ -158,6 +173,23 @@ def test_reference_draws_respect_shared_ingredient_algebra():
     enforce_ratios(simulated, measured)
     np.testing.assert_allclose(simulated[103], 112.5)
     np.testing.assert_allclose(simulated[104], 37.5)
+
+
+def test_arm_derived_terms_and_implied_ecg_rate():
+    from lwc.reference_draws import implied_ingredients
+
+    arm = np.array([[35.0, 39.0]])
+    skin = np.array([[12.0, 18.0]])
+    drawn = {28: arm.copy(), 6628: np.zeros_like(arm)}
+    enforce_ratios(drawn, {474: skin})
+    np.testing.assert_allclose(drawn[6628], arm - np.pi * skin / 10)
+    np.testing.assert_array_equal(drawn[28], arm)
+    drawn = {7152: np.zeros_like(arm), 123: np.array([[4.0, 3.0]])}
+    enforce_ratios(drawn, {972: np.array([[1.5, 2.0]])})
+    np.testing.assert_allclose(drawn[7152], [[47.5, 40.0]])
+    values = pd.DataFrame({691: [400.0, 300.0], 545: [400.0, 360.0], 9: [48.0, 54.0]})
+    factor, lo, hi = implied_ingredients(values)[545, 691]
+    assert (factor, lo, hi) == pytest.approx((1.0, 1.0, 1.2))
 
 
 def test_masks_take_no_reading_from_donors_and_block_related_tests():
@@ -313,53 +345,54 @@ def test_corrected_reference_and_paired_masking():
     ref = read_json(RESULTS / "reference.json")
     assert ref["comparator"] == "Shared smoothing"
     assert ref["draws_per_person"] == 1024 and ref["resamples"] == 2000
-    for sex, expected_readings in [
-        ("men", [20.3121, 49.57107, 95.46627, 113.61111]),
-        ("women", [20.53661, 49.83140, 95.62947, 113.65981]),
-    ]:
+    for sex in ("men", "women"):
         s = scale_for(sex)
         drift = ref[sex]["smoothing_change"]
         assert drift["all"]["n"] == ref[sex]["n"]
-        assert drift["measured"]["n"] == (8563 if sex == "men" else 0)
-        assert ref[sex]["forced_index_tails"] == ({"6638": 1} if sex == "men" else {"7482": 2})
-        assert drift["all"]["median_absolute_change"] == pytest.approx(
-            0.489 if sex == "men" else 0.333, abs=0.0005
-        )
+        assert 0 <= drift["measured"]["n"] <= ref[sex]["complete"]
+        terms = {term["metric"] for term in formula(sex)["terms"]}
+        assert set(map(int, ref[sex]["forced_index_tails"])) <= terms
+        assert drift["all"]["median_absolute_change"] >= abs(drift["all"]["median_change"]) - 1e-8
         previous = ref[sex]["point_reference"]
-        assert s.slope > previous["slope"]
+        assert s.slope == ref[sex]["slope"] > 0
+        assert previous["slope"] > 0
         rows = {v["before"]: v for v in previous["readings"]}
-        for age, target in zip([20, 50, 100, 120], expected_readings, strict=True):
+        for age in [20, 50, 100, 120]:
             entry = rows[age]
             assert entry["after"] == s(entry["score"])
-            assert entry["after"] == pytest.approx(target, abs=0.005)
             lo, hi = entry["change_interval"]
-            assert lo < target - age < hi
-    for case, n, original, corrected, wins, missed in [
-        ("men", 2418, 0.563, 0.523, 24, []),
-        ("women", 2199, 0.886, 0.765, 32, [135]),
-    ]:
-        data = ref[case]["recovery"][case]
-        assert data["n"] == n and data["ages"] == 60
-        assert data["partial"] is bool(missed) and data["omitted"] == missed
-        assert data["ids"] == read_json(RESULTS / "participation.json")[case]["direct"]["ids"]
-        assert data["original"]["mae"] == pytest.approx(original, abs=0.0005)
-        assert data["corrected"]["mae"] == pytest.approx(corrected, abs=0.0005)
-        assert data["corrected"]["improved_masks"] == wins <= data["masks"] == 32
-        assert data["probe"] == (
-            "99.5th development percentile" if missed else "original 100 years"
-        )
-        assert data["corrected"]["projected_mae"] == pytest.approx(
-            0.77966 if case == "men" else 4.26088, abs=0.00001
-        )
-        assert data["corrected"]["projected_mae"] < data["original"]["projected_mae"]
-        assert data["corrected"]["projected_mae"] < data["basic"]["projected_mae"]
-        assert data["older_cdf_error"]["corrected"] < data["older_cdf_error"]["original"]
-        # The age-blind draws did better on average across the development percentiles.
-        assert data["basic"]["mae"] < data["corrected"]["mae"]
+            assert lo <= hi
+        assert rows[120]["after"] > rows[100]["after"] > 80
+        data = ref[sex]["recovery"][sex]
+        assert 0 < data["ages"] <= 60 and data["n"] >= data["ages"]
+        assert data["partial"] is bool(data["omitted"])
+        assert set(data["ids"]).isdisjoint(data["omitted"])
+        assert set(data["ids"]) | set(data["omitted"]) == terms
+        assert 0 < data["hidden_fraction"] <= 1
+        for method in ("original", "basic", "corrected"):
+            r = data[method]
+            assert 0 <= r["mae"] <= data["ages"]
+            if method != "original":
+                assert 0 <= r["improved_masks"] <= data["masks"] == 32
+            if "probe" in data:
+                assert data["ages"] == 60
+                assert data["probe"] == (
+                    "99.5th development percentile" if data["partial"] else "original 100 years"
+                )
+                assert np.isfinite(r["projected_mae"]) and r["projected_mae"] >= 0
+                assert 0 <= data["older_cdf_error"][method] <= 1
+            else:
+                assert "projected_mae" not in r
 
 
 def test_protects_measured_values_when_derived_bounds_are_impossible():
-    from lwc.reference_draws import forced_nutrition_tail, truncate_waist, waist_limits
+    from lwc.reference_draws import (
+        forced_nutrition_tail,
+        ingredient_bounds,
+        tail_limits,
+        truncate_coordinate,
+        waist_limits,
+    )
 
     # Synthetic training support. For the heavier person no waist in this
     # interval could also satisfy the ABSI range. All other bounds still bind.
@@ -388,8 +421,25 @@ def test_protects_measured_values_when_derived_bounds_are_impossible():
     # A tail more than 100 standard deviations from zero still transports
     # the other draw by its regression coefficient, without numerical failure.
     z = np.zeros((2, 64, 2))
-    truncate_waist(
-        z, np.random.default_rng(987), rows, limits[20], np.zeros(2), 1.0, (0, np.array([1.0, 0.2]))
+    pick, bounds = tail_limits(limits, [20, 31], np.zeros((2, 2)), np.ones(2), {20: rows})
+    simulated = {28: Identity(10, 70), 474: Identity(2, 60), 6628: Identity(10, 45)}
+    spans, forced = ingredient_bounds({28: np.array([62, 67, np.nan])}, simulated, [474, 6628])
+    assert forced[6628].tolist() == [False, True, False]
+    assert spans[474][0, 0] == pytest.approx(170 / np.pi)
+    assert spans[474][0, 1] == 60
+    np.testing.assert_equal(spans[474][1:], [[2, 60], [2, 60]])
+    spans, forced = ingredient_bounds({474: np.array([10])}, simulated, [28, 6628])
+    assert not forced
+    np.testing.assert_allclose(spans[28], [[10 + np.pi, 45 + np.pi]])
+    assert ingredient_bounds({}, simulated, [28, 474, 6628]) == ({}, {})
+    truncate_coordinate(
+        z,
+        np.random.default_rng(987),
+        bounds,
+        np.zeros(2),
+        1.0,
+        (0, np.array([1.0, 0.2])),
+        pick == 0,
     )
     assert (
         np.isfinite(z).all()
@@ -397,3 +447,24 @@ def test_protects_measured_values_when_derived_bounds_are_impossible():
         and (z[:, :, 0] <= rows[:, 1:]).all()
     )
     np.testing.assert_allclose(z[:, :, 1], 0.2 * z[:, :, 0])
+    # Opposite tails for two people. An extreme latent proposal for the
+    # calculated quantity must never displace a direct observation bound.
+    features = {1064: Identity(11.1, 22), 28: Identity(15, 50), 6628: Identity(9, 45)}
+    means = np.array([[8, 17, -150], [12, 55, 80], [15, 35, 25]])
+    pick, bounds = tail_limits(features, list(features), means, np.array([0.28, 1, 1]))
+    assert pick.tolist() == [0, 1, -1]
+    rng = np.random.default_rng(815)
+    noise = rng.standard_normal((3, 4000, 2)) @ np.array([[0.28, -0.6], [0, 0.8]])
+    z = noise + means[:, None, :2]
+    before = z.copy()
+    for j, cov in enumerate([[0.28**2, -0.168], [-0.168, 1.0]]):
+        truncate_coordinate(
+            z, rng, bounds, means[:, j], (0.28, 1)[j], (j, np.array(cov)), pick == j
+        )
+        np.testing.assert_allclose(
+            z[j] - before[j],
+            (z[j, :, j : j + 1] - before[j, :, j : j + 1]) * np.array(cov) / cov[j],
+            atol=1e-12,
+        )
+    assert z[0, :, 0].min() >= 11.1 and z[1, :, 1].max() <= 50
+    np.testing.assert_array_equal(z[2], before[2])

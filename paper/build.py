@@ -54,18 +54,19 @@ def identify(release=False, preview=False):
 
 
 def pages(info, study):
-    from .curve_checks import comparison_guide
+    from research.notes import overview
+
     from .measurements import measurements
 
     files = {
         "paper/release.json": json.dumps(info, indent=2, ensure_ascii=False) + "\n",
         "CITATION.cff": metadata.citation(info),
         "README.md": text.readme(info, study),
+        "research/README.md": overview(study.evidence, fitted=True),
         "docs/full-results.md": text.performance(study),
         "docs/measurements.md": measurements(study),
         "docs/clocks.md": clocks.comparison_notes(study),
         **guide.guide(info, study),
-        "docs/curves.md": comparison_guide(study),
         "docs/eligibility.md": ledger.appendix(study),
         "docs/data-search.md": ledger.search(study, info),
         "docs/criteria.md": ledger.criteria(study),
@@ -188,11 +189,11 @@ def main():
     args = parser.parse_args()
     lock.verify()
     lock.verify_reference()
-    from lwc.editions import validate
+    from research.verify import full_check
 
     info = identify(args.release, args.preview)
     study = Study()
-    validate(study.editions)
+    full_check()
     files = pages(info, study)
     out = OUT / "preview" if args.preview else OUT
     if not args.preview and not args.release:

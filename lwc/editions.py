@@ -216,7 +216,7 @@ def compare(baseline, access, clinical, documents, guidelines97, previous):
     return table
 
 
-def validate(table):
+def validate(table, *, archived=False):
     """Guard the labels, measurement counts and denominators in release comparisons."""
     from math import isclose
 
@@ -225,7 +225,14 @@ def validate(table):
     from .reproduce import difference
 
     now = table["current"]
-    discrepancy = difference(now, summary(RESULTS))
+    if archived:
+        path = ROOT / "provenance" / "edition-comparison.json"
+        if sha256(path) != "a23c849471761b8b06837e54a0ccd82ca0e9c61884a2f12868e763bef9f97390":
+            raise ValueError("Archived v2026-12-25.5 comparison changed")
+        reference = read_json(path)["current"]
+    else:
+        reference = summary(RESULTS)
+    discrepancy = difference(now, reference)
     if discrepancy:
         raise ValueError(f"Regenerate the comparison for this release: {discrepancy}")
     old = table["baseline"]

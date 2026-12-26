@@ -43,10 +43,14 @@ def hidden_tests(pool, test, x, keys, ids, seed):
         raise ValueError("Invalid donors for a masked reference comparison")
     rng = np.random.default_rng(seed)
     donors = np.empty((len(test), MASKS), int)
-    for age, loc in test.groupby("age").indices.items():
-        where = np.flatnonzero(pool.age.to_numpy() == age)
-        w = pool.w.to_numpy()[where]
-        donors[loc] = rng.choice(where, (len(loc), MASKS), replace=True, p=w / w.sum())
+    # Draw survey masks across waves. Nearby ages receive more weight,
+    # and all development ages in the sex-specific pool remain eligible.
+    source = pool.get("exam_age", pool.age).to_numpy(float)
+    target = test.get("exam_age", test.age).to_numpy(float)
+    for age in np.unique(target):
+        loc = np.flatnonzero(target == age)
+        w = pool.w.to_numpy() * np.exp(-0.5 * ((age - source) / 6) ** 2)
+        donors[loc] = rng.choice(len(pool), (len(loc), MASKS), replace=True, p=w / w.sum())
     data = np.repeat(x.loc[test.index].to_numpy(), MASKS, axis=0)
     data[x.loc[pool.index].isna().to_numpy()[donors.ravel()]] = np.nan
     view = pd.DataFrame(data, columns=x.columns)
@@ -64,6 +68,8 @@ def hidden_tests(pool, test, x, keys, ids, seed):
         {"fev1", "fvc", "fev6", "pef", "fef"},
         {"fpg", "glucose", "ogtt"},
         {"hb", "rbc", "hct"},
+        {"qt", "ecg_rate"},
+        {"arm", "triceps"},
         {"sbp", "dbp"},
         {"wbc", "lymphocytes", "neutrophils", "monocytes"},
         {"urine_albumin", "urine_creatinine", "morning_albumin", "morning_creatinine"},
@@ -124,7 +130,12 @@ def older_check(frame, x, sampler, ids, probes, published, scores):
             profiles = published[:, None]
         elif subset:
             profiles = sampler.draw(
-                values, train.age, n=512, seed=5517, ids=ids, basic=method == "basic"
+                values,
+                train.get("exam_age", train.age),
+                n=512,
+                seed=5517,
+                ids=ids,
+                basic=method == "basic",
             )
         elif method == "corrected":
             profiles = scores[-len(train) :]
@@ -132,7 +143,11 @@ def older_check(frame, x, sampler, ids, probes, published, scores):
             # Reproduce the basic comparator using the same respondent order and seed.
             group = frame[frame.age.lt(PROJECT_FROM)]
             basic = sampler.draw(
-                x.loc[group.index], group.age, n=DRAWS, seed=SEED + sampler.sex, basic=True
+                x.loc[group.index],
+                group.get("exam_age", group.age),
+                n=DRAWS,
+                seed=SEED + sampler.sex,
+                basic=True,
             )
             profiles = basic[-len(train) :]
         ref = Reference.fit(train, profiles, first=FIT_START)
@@ -197,7 +212,7 @@ def check_recovery(frame, x, sampler, scores, old):
     for name in ("basic", "corrected"):
         draws = sampler.draw(
             view,
-            test.age.repeat(MASKS).reset_index(drop=True),
+            test.get("exam_age", test.age).repeat(MASKS).reset_index(drop=True),
             n=MASK_DRAWS,
             seed=97341 + sex,
             ids=ids,

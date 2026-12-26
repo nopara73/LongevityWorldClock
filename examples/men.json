@@ -1,16 +1,24 @@
 {
+  "a1c": 5.3,
   "albumin": 4.2,
   "alp": 74,
   "arm": 32,
-  "fev1": 3.7,
+  "bun": 16,
+  "calcium": 9.4,
+  "creatinine": 1,
+  "crp": 1.2,
+  "ecg_rate": 68,
   "ggt": 21,
   "hct": 45,
-  "height": 177,
-  "mass": 78,
   "pef": 520,
+  "pt": 12,
   "pulse": 68,
+  "qt": 390,
+  "rbc": 5,
   "rdw": 13,
+  "total_protein": 7.2,
+  "triceps": 13,
   "urine_albumin": 9,
   "urine_creatinine": 120,
-  "waist": 90
+  "wbc": 6
 }

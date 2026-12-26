@@ -166,16 +166,19 @@ def test_distributed_source_and_overlap_ledger(sex, side):
         assert r["years_c"] == r["score_c"] == pytest.approx(target["estimates"]["small"]["c"])
         assert 0 <= r["display_changed"] <= r["pairs"]
     markers = trace["candidates"]
-    passed = {q["metric"] for q in result("screening")["tests"] if q["pass"] and q["sex"] == sex}
+    from lwc.eligibility import SCREEN
+
+    active = read_json(SCREEN)["tests"]
+    passed = {q["metric"] for q in active if q["pass13"] and q["sex"] == sex}
     assert trace["separate"] == []
     # Non-US participants and a test unique to an early US survey can
     # contribute even when the cognitive test in a clinical cohort fails.
     assert samples["development"]["Utano-PD"]["n"] > 0
-    assert {"CRELES-2005", "CRELES-2010", "Nomura-2014"} <= set(markers["20"]["sources"])
-    clinical = next(
-        r for r in result("screening")["tests"] if r["metric"] == 884 and r["sex"] == sex
-    )
-    assert "Utano-PD" in clinical["waves"] and not clinical["predicts"]
+    assert ("20" in markers) == (sex == 2)
+    if sex == 2:
+        assert {"CRELES-2005", "CRELES-2010", "Nomura-2014"} <= set(markers["20"]["sources"])
+    clinical = next(r for r in active if r["metric"] == 884 and r["sex"] == sex)
+    assert not clinical["predicts"]
     assert "884" not in markers
     collapsed = {k for k in passed if k in REPLACED and REPLACED[k][0] in passed}
     assert (
@@ -183,7 +186,7 @@ def test_distributed_source_and_overlap_ledger(sex, side):
         == set(path["panels"]["full"]["ids"])
         == passed - collapsed - set(trace["separate"])
     )
-    assert "6645" not in markers and "6603" not in markers
+    assert "6645" not in markers and ("6603" in markers) == (sex == 2)
     assert {int(i) for i in trace["represented"]} == collapsed
     for v in trace["represented"].values():
         assert str(v[0]) in markers and v[1]
@@ -197,12 +200,9 @@ def test_distributed_source_and_overlap_ledger(sex, side):
         }
         for j, n in v["bridges"].items():
             assert markers[j]["bridges"][k] == n <= min(v["n"], markers[j]["n"])
-    if sex == 2:
-        assert set(markers["135"]["sources"]) == {"I-1971"}
-        assert {"7", "123"} <= set(markers["135"]["bridges"])
-        assert "20" not in markers["135"]["bridges"]
-    else:
-        assert "135" not in markers
+    assert set(markers["135"]["sources"]) == {"I-1971"}
+    assert {"7", "123"} <= set(markers["135"]["bridges"])
+    assert "20" not in markers["135"]["bridges"]
     assert not any(trace["direct"]["omitted"].count(k) > 1 for k in trace["direct"]["omitted"])
     if not trace["direct"]["omitted"] and checks["audit"]["measured"]["pairs"]:
         assert trace["direct"]["results"]["estimates"]["observed_sum"]["c"] == pytest.approx(
@@ -356,7 +356,7 @@ def test_new_derivations_keep_participants_and_missingness():
 
 def test_cluster_and_turn_sensitivity_keep_the_same_family():
     baseline = read_json(RESULTS / "screening.json")["tests"]
-    report = read_json(RESULTS / "robustness.json")
+    report = read_json(RESULTS.parent / "provenance/v2026-12-25.5/robustness.json")
     assert "Houston-ADMDC" in report["omitted"] and "A" not in report["omitted"]
     for key in ("community", "strict_turns"):
         other = report[key]["tests"]

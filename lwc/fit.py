@@ -4,10 +4,12 @@ from dataclasses import dataclass
 from itertools import combinations
 
 import numpy as np
-from scipy.linalg import block_diag
-from scipy.optimize import minimize
+from scipy.linalg import block_diag, cho_factor, cho_solve, solve_triangular
+from scipy.optimize import minimize, nnls
+from scipy.sparse import csr_matrix
 from scipy.special import expit, log_expit
 
+from .accelerate import loss, native
 from .inputs import bill, ingredients
 
 # Fixed search grid. The final choice is made on cross-fitted development pairs.
@@ -27,29 +29,90 @@ def bounds(shape, q):
 
 def conditional_loss(beta, X, p, w, penalty):
     score = X @ beta
-    contrast = score[p.earlier] - score[p.later]
-    slope = -w * expit(-contrast)
-    v = np.bincount(p.earlier, slope, minlength=p.n) - np.bincount(p.later, slope, minlength=p.n)
+    if native() and p.earlier.dtype == p.later.dtype == np.int32:
+        cost, v = loss(score, p, w)
+    else:
+        contrast = score[p.earlier] - score[p.later]
+        slope = -w * expit(-contrast)
+        v = np.bincount(p.earlier, slope, minlength=p.n) - np.bincount(
+            p.later, slope, minlength=p.n
+        )
+        cost = -w @ log_expit(contrast)
     penalty_grad = penalty @ beta
-    loss = -w @ log_expit(contrast) + 0.5 * beta @ penalty_grad
-    return loss, X.T @ v + penalty_grad
+    return cost + 0.5 * beta @ penalty_grad, X.T @ v + penalty_grad
 
 
-def solve(X, p, penalty, limit, init=None):
-    # A positive diagonal re-scaling preserves signs and improves numerical conditioning.
+def quadratic(H, rhs, bounds):
+    """Solve the curvature subproblem, eliminating free coordinates first."""
+    if not bounds.any():
+        return cho_solve(cho_factor(H), rhs)
+    free = ~bounds
+    out = np.zeros(len(rhs))
+    schur = H[np.ix_(bounds, bounds)]
+    target = rhs[bounds]
+    if free.any():
+        cross = H[np.ix_(free, bounds)]
+        fit = cho_solve(cho_factor(H[np.ix_(free, free)]), np.column_stack((rhs[free], cross)))
+        target -= cross.T @ fit[:, 0]
+        schur -= cross.T @ fit[:, 1:]
+    R = np.linalg.cholesky(schur)
+    out[bounds] = nnls(R.T, solve_triangular(R, target, lower=True), maxiter=10 * len(rhs))[0]
+    if free.any():
+        out[free] = fit[:, 0] - fit[:, 1:] @ out[bounds]
+    return out
+
+
+def solve(X, p, penalty, limit, init=None, *, gram=None):
+    # Start BFGS at the exact zero-score Hessian. Use every comparison at
+    # every iteration, including in the sparse and per-curve searches.
     w = p.w / p.w.sum()
-    d = 1 / np.sqrt(np.maximum(1.0e-7, np.var(X, axis=0) * 0.25 + np.diag(penalty)))
+    d = 1 / np.sqrt(np.maximum(1e-7, np.var(X, axis=0) * 0.25 + np.diag(penalty)))
     Z = np.ascontiguousarray(X * d)
-    bounds = np.column_stack([np.where(limit, 0.0, -np.inf), np.full(len(d), np.inf)])
+    rescale = np.outer(d, d)
+    reg = penalty * rescale
     v = np.zeros(len(d)) if init is None else init / d
+    if len(p.w) > 10000:
+        if gram is None:
+            gram = contrasts(X, p)
+        H = (0.25 * gram + penalty) * rescale
+        H = (H + H.T) * 0.5 + np.eye(len(d)) * 1e-11
+        base, grad = conditional_loss(v, Z, p, w, reg)
+        for _ in range(60):
+            residual = np.where(limit & (v == 0), np.minimum(grad, 0), grad)
+            if np.linalg.norm(residual, np.inf) < 1e-7:
+                return v * d
+            try:
+                candidate = quadratic(H, H @ v - grad, limit)
+            except (np.linalg.LinAlgError, RuntimeError):
+                break
+            delta = candidate - v
+            slope = grad @ delta
+            if slope >= 0:
+                break
+            for _ in range(10):
+                val, g = conditional_loss(candidate, Z, p, w, reg)
+                if val <= base + 1e-4 * slope:
+                    break
+                candidate = (v + candidate) * 0.5
+                slope *= 0.5
+            else:
+                break
+            change = candidate - v
+            y = g - grad
+            u = H @ change
+            if y @ change > 1e-18 and u @ change > 1e-18:
+                H += np.outer(y, y) / (change @ y) - np.outer(u, u) / (change @ u)
+            v, base, grad = candidate, val, g
+    # Reference path for tiny panels, or a difficult curvature matrix.
+    bounds = np.column_stack([np.where(limit, 0.0, -np.inf), np.full(len(d), np.inf)])
     ans = minimize(
         conditional_loss,
         v,
-        args=(Z, p, w, penalty * np.outer(d, d)),
+        args=(Z, p, w, reg),
         jac=True,
         method="L-BFGS-B",
         bounds=bounds,
-        options={"maxiter": 650, "ftol": 2.0e-11, "gtol": 1.0e-6, "maxcor": 18},
+        options={"maxiter": 650, "ftol": 2.0e-13, "gtol": 1.0e-6, "maxcor": 18},
     )
     if not ans.success or not np.isfinite(ans.x).all():
         raise ArithmeticError(ans.message)
@@ -57,13 +120,12 @@ def solve(X, p, penalty, limit, init=None):
 
 
 def contrasts(z, p):
-    """Second moment of matched differences, evaluated in bounded memory."""
-    gram = np.zeros((z.shape[1], z.shape[1]))
-    for i in range(0, len(p.w), 4096):
-        sl = slice(i, i + 4096)
-        block = z[p.earlier[sl]] - z[p.later[sl]]
-        gram += (block.T * p.w[sl]) @ block
-    return gram / p.w.sum()
+    """All within-wave second moments via one sparse matrix product."""
+    op = csr_matrix((p.w, (p.earlier, p.later)), shape=(p.n, p.n))
+    degree = np.asarray(op.sum(axis=1)).ravel() + np.asarray(op.sum(axis=0)).ravel()
+    cross = z.T @ (op @ z)
+    gram = z.T @ (degree[:, None] * z) - cross - cross.T
+    return (gram + gram.T) / (2 * p.w.sum())
 
 
 @dataclass
@@ -78,6 +140,8 @@ class Learner:
     uncertainty: np.ndarray
     linear_noise: np.ndarray
     plain_noise: np.ndarray
+    linear_gram: np.ndarray
+    plain_gram: np.ndarray
 
     @classmethod
     def build(cls, shape, values, p, guard=True):
@@ -107,6 +171,8 @@ class Learner:
             uncertainty,
             linear_noise,
             plain_noise,
+            contrasts(data.linear, p),
+            contrasts(data.plain, p),
         )
 
     def smooth(self, q, param, init=None):
@@ -123,7 +189,14 @@ class Learner:
             raise ValueError("Expected one smoothing setting per selected term")
         block = np.ix_(idx, idx)
         P = strength * (self.mag[block] + rough * self.curv[block]) + 0.25 * self.uncertainty[block]
-        return solve(self.data.smooth[:, idx], self.pairs, P, bounds(self.shape, q), init)
+        return solve(
+            self.data.smooth[:, idx],
+            self.pairs,
+            P,
+            bounds(self.shape, q),
+            init,
+            gram=self.gram[block] - self.uncertainty[block],
+        )
 
     def linear(self, q, strength, kind="linear"):
         noise = self.plain_noise if kind == "plain" else self.linear_noise
@@ -133,6 +206,7 @@ class Learner:
             self.pairs,
             penalty[np.ix_(q, q)],
             np.zeros(len(q), dtype=bool),
+            gram=(self.linear_gram if kind == "linear" else self.plain_gram)[np.ix_(q, q)],
         )
 
     def search(self, teacher, param, eligible=None, beam=10):

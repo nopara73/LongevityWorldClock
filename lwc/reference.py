@@ -171,7 +171,9 @@ def describe(f, people, seed, sampler, x):
     old = Reference.fit(measured).export()
     probes = scores_at(old, READINGS)
     inputs = x.loc[measured.index]
-    draws = sampler.draw(inputs, measured.age, n=DRAWS, seed=SEED + sampler.sex)
+    draws = sampler.draw(
+        inputs, measured.get("exam_age", measured.age), n=DRAWS, seed=SEED + sampler.sex
+    )
     # Verify the conditional estimator against the locked mortality fit.
     np.testing.assert_allclose(
         sampler.point_scores(inputs, sampler.ids), measured.score, atol=1e-10, rtol=0
@@ -304,7 +306,7 @@ def smoothing_comparison(side, model, participants, x, scale, training_values):
     np.testing.assert_allclose(
         sampler.point_scores(obs, sampler.ids), frame.score, atol=1e-10, rtol=0
     )
-    draws = sampler.draw(obs, frame.age, n=DRAWS, seed=SEED + model.sex)
+    draws = sampler.draw(obs, frame.get("exam_age", frame.age), n=DRAWS, seed=SEED + model.sex)
     shared = Reference.fit(frame, draws).export()
     write_json(RESULTS / f"years-shared-{side}.json", dict(sex=side, **asdict(shared)))
     old = frame.score.map(shared).to_numpy()

@@ -37,7 +37,7 @@ def input_limits(key):
     """
     if key.startswith(("hear", "ac_")) or key in {"axis", "temp"}:
         return None, True, None
-    if key in {"pnn50", "sri"}:
+    if key in {"pnn50", "sri", "mono_pct", "lymph_pct"}:
         return 0, True, 100
     if key == "spo2":
         return 0, False, 100
@@ -117,6 +117,8 @@ def evaluate(model, values):
         raise ValueError("Total protein must exceed albumin")
     if values.get("lymphocytes", 0) > values.get("wbc", math.inf):
         raise ValueError("Lymphocytes exceed total white cell count")
+    if values.get("mono_pct", 0) + values.get("lymph_pct", 0) > 100:
+        raise ValueError("White cell percentages cannot total more than 100%")
     effects = {}
     extrapolated = []
     for term in model["terms"]:

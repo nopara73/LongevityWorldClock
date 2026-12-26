@@ -11,7 +11,7 @@ from lwc.trace import Ledger, public_record
 
 def test_all_inventory_rows_can_be_traced():
     ledger = Ledger()
-    screen = read_json(RESULTS / "screen.json")
+    screen = ledger.screen
     assert len(ledger.raw) == screen["raw"]
     assert len(ledger.families) == screen["family_rows"]
     assert ledger.families[100001]["family"]["stop_step"] == 7
@@ -38,6 +38,8 @@ def test_all_inventory_rows_can_be_traced():
     for k in ledger.raw:
         item = ledger.entry(k)
         assert item.get("exit") == 1 or item.get("linked") or item["outputs"]
+    assert public_record(ledger.entry(10189))["exit"] == 2
+    assert "category" in ledger.entry(10189)["resolution"]["note"]
     assert len(ledger.stages[9]) == screen["rounds"][-1]
     assert {r["raw"] for r in ledger.search("vo2max")} == {
         r["raw"] for r in ledger.search("VO₂max")
@@ -48,8 +50,8 @@ def test_all_inventory_rows_can_be_traced():
     assert ledger.metric(1801)["equivalents"][0]["exit"] == 7
     assert ledger.entry(1221)["outputs"][0]["result"]["metric"] == 7074
     assert ledger.entry(1221)["recheck"]["related"] == [53]
-    assert ledger.metric(53)["men"]["mortality"]["pass"]
-    assert ledger.metric(53)["women"]["exit"] == 11
+    assert ledger.metric(53)["men"]["mortality"]["pass13"]
+    assert ledger.metric(53)["women"]["mortality"]["pass13"]
     assert ledger.metric(7074)["women"]["exit"] == 11
     assert ledger.metric(911)["women"]["exit"] == 11
     assert public_record(ledger.metric(26))["exit"] == 7
@@ -57,7 +59,7 @@ def test_all_inventory_rows_can_be_traced():
     assert public_record(ledger.entry(100001))["shared_exclusion"] == 7
     assert 8 in public_record(ledger.metric(7))["decisions"]
     assert public_record(ledger.metric(884))["women"]["exit"] == 12
-    assert public_record(ledger.metric(135))["women"]["exit"] is None
+    assert public_record(ledger.metric(135))["women"]["mortality"]["pass13"]
     assert public_record(ledger.metric(6645))["exit"] == "merged"
     for sex, side in enumerate(("men", "women"), 1):
         count = Counter(ledger.metric(k)[side]["exit"] for k in ledger.stages[-1])
@@ -68,7 +70,7 @@ def test_all_inventory_rows_can_be_traced():
         tests = [r for (_, s), r in ledger.tests.items() if s == sex]
         assert len(ledger.stages[-1]) - count[10] == available == len(tests)
         assert count[11] == sum(not t["predicts"] for t in tests)
-        assert count[12] == sum(t["predicts"] and not t["pass"] for t in tests)
+        assert count[12] == sum(t["predicts"] and not t["pass13"] for t in tests)
 
 
 def test_all_prior_unmapped_entries_are_accounted_for():
@@ -137,8 +139,8 @@ def test_backfill_covers_later_names_and_never_creates_an_extra_vote():
     }
 
 
-def test_grip_protocols_on_common_support():
-    data = read_json(RESULTS / "grip.json")
+def test_archived_grip_protocols_on_common_support():
+    data = read_json(RESULTS.parent / "provenance/v2026-12-25.5/grip.json")
     for side in ("men", "women"):
         for part in ("development", "audit"):
             test = data[part][side]

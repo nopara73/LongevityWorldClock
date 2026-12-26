@@ -103,16 +103,30 @@ def age_basis(ages):
 
 
 def fit_trends(z, frame, w, age):
-    """Weighted observed-only regressions. Do not estimate unmeasured cells."""
+    """Fit wave intercepts and, if requested, a regularized age trend.
+
+    A six-knot spline can interpolate every observation in a small fold.
+    Center its six knot heights and penalize each with the weight of one
+    observed reading. This treats both ends symmetrically. Wave intercepts
+    are unpenalized and the penalty is invariant to survey weight units.
+    """
     wave = pd.get_dummies(frame.wave, dtype=float).to_numpy()
-    design = np.column_stack((wave, age_basis(frame.age))) if age else wave
+    design = np.column_stack((wave, age_basis(frame.get("exam_age", frame.age)))) if age else wave
+    if age:
+        n = design.shape[1] - wave.shape[1] + 1
+        penalty = np.zeros((n, design.shape[1]))
+        penalty[:, wave.shape[1] :] = (np.eye(n) - 1 / n)[:, 1:]
     x = z.copy()
     coefficients = []
     for j in range(x.shape[1]):
         good = np.isfinite(x[:, j])
         sw = np.sqrt(w[good])
         a = design[good]
-        beta = np.linalg.lstsq(a * sw[:, None], x[good, j] * sw, rcond=1.0e-9)[0]
+        lhs, rhs = a * sw[:, None], x[good, j] * sw
+        if age and good.any():
+            lhs = np.vstack((lhs, np.sqrt(np.mean(w[good])) * penalty))
+            rhs = np.r_[rhs, np.zeros(n)]
+        beta = np.linalg.lstsq(lhs, rhs, rcond=1.0e-9)[0]
         x[good, j] -= a @ beta
         coefficients.append(beta)
     return x, np.column_stack(coefficients)
@@ -182,14 +196,8 @@ def predict(z, r, ridge=0.05):
     return result, sigma
 
 
-def hidden_edges(z, frame, w, keys, seed):
-    """Hold out whole pairs across all waves. No withheld entry feeds its own prediction."""
-    r, n, _ = pairwise(detrend(z, frame, w, False), w)
-    rng = np.random.default_rng(seed)
-    pairs = np.argwhere(np.triu(np.isfinite(r), 1))
-    variants = []
-    for q in np.array_split(rng.permutation(pairs), 5):
-        variants.append(("random", q))
+def masking_domains(keys):
+    """Assign whole measurement families for the hidden-correlation check."""
     blocks = (
         [10, 11, 12, 81, 82, 83, 84, 1594, 6629],
         [
@@ -199,12 +207,14 @@ def hidden_edges(z, frame, w, keys, seed):
             6636,
             6637,
             20,
+            21,
             27,
             28,
             29,
             30,
             31,
             32,
+            36,
             474,
             6628,
             6638,
@@ -213,7 +223,7 @@ def hidden_edges(z, frame, w, keys, seed):
             7052,
             7088,
         ],
-        [13, 545, 682, 690, 6462, 6463, 7, 8, 9, 7414, 692, 6465, 6466, 7113],
+        [13, 545, 682, 690, 691, 6462, 6463, 7, 8, 9, 7414, 692, 6465, 6466, 7113],
         [
             71,
             73,
@@ -247,6 +257,8 @@ def hidden_edges(z, frame, w, keys, seed):
             6645,
             85,
             87,
+            847,
+            951,
             94,
             95,
             1226,
@@ -280,6 +292,10 @@ def hidden_edges(z, frame, w, keys, seed):
             106,
             107,
             108,
+            1022,
+            1040,
+            1064,
+            7234,
             135,
             972,
             7483,
@@ -305,6 +321,7 @@ def hidden_edges(z, frame, w, keys, seed):
             115,
             117,
             118,
+            142,
             1276,
             1239,
             850,
@@ -324,6 +341,7 @@ def hidden_edges(z, frame, w, keys, seed):
             1454,
             119,
             120,
+            7075,
             121,
             123,
             124,
@@ -355,9 +373,20 @@ def hidden_edges(z, frame, w, keys, seed):
         raise ValueError("A biomarker belongs to more than one reconstruction block")
     if ungrouped := set(keys) - membership.keys():
         raise ValueError(f"Assign reconstruction blocks to {sorted(ungrouped)}")
-    domain = np.array([membership[k] for k in keys])
-    for a in range(len(blocks)):
-        for b in range(a + 1, len(blocks)):
+    return np.array([membership[k] for k in keys]), len(blocks)
+
+
+def hidden_edges(z, frame, w, keys, seed):
+    """Hold out whole pairs across all waves. No withheld entry feeds its own prediction."""
+    domain, groups = masking_domains(keys)
+    r, n, _ = pairwise(detrend(z, frame, w, False), w)
+    rng = np.random.default_rng(seed)
+    pairs = np.argwhere(np.triu(np.isfinite(r), 1))
+    variants = []
+    for q in np.array_split(rng.permutation(pairs), 5):
+        variants.append(("random", q))
+    for a in range(groups):
+        for b in range(a + 1, groups):
             q = pairs[
                 ((domain[pairs[:, 0]] == a) & (domain[pairs[:, 1]] == b))
                 | ((domain[pairs[:, 0]] == b) & (domain[pairs[:, 1]] == a))

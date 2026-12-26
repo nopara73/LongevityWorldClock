@@ -63,13 +63,23 @@ def sex_record(k, available, test, rule, panel):
         if test:
             raise ValueError(f"Mortality result without linked data for {k}")
         return {"exit": POSITION["data"], "reason": "No matched data"}
-    if not test or not rule:
+    if not test:
         raise ValueError(f"Missing mortality assessment for {k}")
-    result = {"mortality": test, "evidence": rule}
+    result = {"mortality": test}
     if not test["predicts"]:
-        return dict(**result, exit=POSITION["mortality"], reason=test["reason"])
-    if not test["pass"]:
-        return dict(**result, exit=POSITION["consistency"], reason=test["medical_reason"])
+        from research.records import why_no_estimate
+
+        reason = (
+            why_no_estimate(test)
+            if test["p"] is None
+            else "Did not pass after correcting for the duration search and multiple biomarkers."
+        )
+        return dict(**result, exit=POSITION["mortality"], reason=reason)
+    if not rule:
+        raise ValueError(f"Missing direction review for {k}")
+    result["evidence"] = rule
+    if not test["pass13"]:
+        return dict(**result, exit=POSITION["consistency"], reason=test["decision"])
     if test.get("separate"):
         return dict(
             **result,
@@ -86,7 +96,7 @@ def sex_record(k, available, test, rule, panel):
 
 
 class Ledger:
-    def __init__(self):
+    def __init__(self, *, ancestry=False):
         self.primary, self.stages, _, self.evidence = assessment()
         inventory = indexed(lines("inventory"), "raw")
         self.raw = {k: v for k, v in inventory.items() if "family" not in v}
@@ -163,13 +173,47 @@ class Ledger:
         self.routing = self.rules.routes
         self.prior_routes = self.rules.old_routes
         self.data = indexed(read_json(RESULTS / "availability.json"))
-        self.medical = indexed(lines("medicine"))
-        self.tests = {
-            (r["metric"], r["sex"]): r for r in read_json(RESULTS / "screening.json")["tests"]
-        }
-        self.panels = {
-            s: read_json(RESULTS / f"path-primary-{s}.json")["panels"] for s in ("men", "women")
-        }
+        self.current = None
+        if not ancestry:
+            from research.records import released
+
+            current = released()
+            self.current = current.early.catalogue
+            self.screen = current.early.screen
+            self.data = indexed(current.early.availability)
+            self.tests = current.rows
+            self.panels = {
+                side: read_json(RESULTS / f"path-primary-{side}.json")["panels"]
+                for side in ("men", "women")
+            }
+            self.docs = self.current["docs"]
+            self.routing = self.current["routes"]
+            self.primary = self.current["metrics"]
+            for k, record in self.current["raw"].items():
+                if k in self.raw or k in self.families:
+                    continue
+                self.raw[k] = record
+                self.quant[k] = record["choices"]
+                for q in record["choices"]:
+                    self.proposals[q["entry"]] = q
+                if "backfill" in record:
+                    self.backfilled.add(k)
+            # Rebuild the live walk through the filters, preserving the source
+            # ledger above as the ancestry of the release.
+            self.stages = [set(self.raw), {k for k, m in self.primary.items() if m["exit"] != 1}]
+            self.evidence = {}
+            for step in range(2, POSITION["data"]):
+                votes = {
+                    k: m["decisions"][step]
+                    for k, m in self.primary.items()
+                    if step in m["decisions"]
+                }
+                if votes.keys() != self.stages[-1]:
+                    raise ValueError(f"Missing decision at Step {step + 1}")
+                self.evidence[step] = votes
+                self.stages.append({k for k, v in votes.items() if v["allow"]})
+            if self.stages[-1] != self.data.keys():
+                raise ValueError("Incorrect Step 11 entry list")
 
     def grouped_metric(self, k):
         key = self.grouped.metrics[k]
@@ -202,35 +246,22 @@ class Ledger:
                 "exit": "merged",
                 "equivalents": [self.metric(j) for j in item["metrics"]],
             }
+        if not self.current:
+            raise ValueError("Use the current ledger to trace a measurement")
         info = self.primary[k]
-        out = {"metric": k, "name": info["name"], "unit": info["unit"]}
-        if k in self.methods:
-            out["methods"] = self.methods[k]
-        for r in range(1, len(self.stages)):
-            source = self.evidence[r].get(k)
-            if source:
-                out.setdefault("decisions", {})[r + 1] = source
-            if r == POSITION["recognition"] and source and source["allow"]:
-                out["recognition"] = {**source, "document": self.docs[source["doc"]]}
-            if r == POSITION["access"] and source:
-                out["access"] = self.routing[source["route"]]
-            if r == POSITION["review"] and source:
-                out["review"] = source
-            if k not in self.stages[r]:
-                return dict(
-                    **out,
-                    exit=r,
-                    decision=source,
-                )
-        out["availability"] = self.data[k]
-        for sex, side in enumerate(("men", "women"), 1):
-            out[side] = sex_record(
-                k,
-                next(r for r in self.data[k]["by_sex"] if r["sex"] == sex),
-                self.tests.get((k, sex)),
-                self.medical.get(k),
-                self.panels[side],
-            )
+        out = {**info, "decisions": {j + 1: v for j, v in info["decisions"].items()}}
+        for gate in ("recognition", "access", "review"):
+            rule = info["decisions"].get(POSITION[gate])
+            if rule is None:
+                continue
+            if gate == "access":
+                out[gate] = self.routing[rule["route"]]
+            elif gate == "recognition" and rule.get("doc"):
+                out[gate] = {**rule, "document": self.docs[rule["doc"]]}
+            else:
+                out[gate] = rule
+        if info["exit"] in info["decisions"]:
+            out["decision"] = info["decisions"][info["exit"]]
         return out
 
     def entry(self, k):
@@ -276,6 +307,8 @@ class Ledger:
             )
             if k not in self.quant:
                 return dict(**entry, exit=1)
+        if not self.quant[k] and entry.get("resolution"):
+            return {**entry, "exit": 1}
         data = []
         for q in self.quant[k]:
             detail = self.metric(q["metric"]) if q.get("metric") is not None else {"exit": 1}

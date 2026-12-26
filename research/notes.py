@@ -12,7 +12,12 @@ from .records import SEX, percent
 from .review import DISPLAY_MODEL, EFFORT, MODEL, QUESTION
 
 
-def overview(e):
+def overview(e, *, fitted=False):
+    next_step = (
+        "The [combined equations](../README.md) start with these results. [Follow the candidates into the panels](../docs/model.md)."
+        if fitted
+        else f"This study ends at Step 13. The [clock paper and equations]({e.source}) use the {e.clock} screening."
+    )
     counts = []
     for j, label in [
         (11, "Linked data"),
@@ -44,7 +49,7 @@ A biomarker counts once in “Either” even if it qualified in both sexes. [Eve
 
 We pooled observations across studies. Differences in population and incomplete follow-up can produce misleading associations. A survival difference between people cannot establish what happens when someone changes a measurement.
 
-This study ends at Step 13. The [clock paper and equations]({e.source}) use the {e.clock} screening.
+{next_step}
 
 [Technical appendix](reproduce.md)
 """

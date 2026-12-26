@@ -17,8 +17,8 @@ from lwc.measure import continuous, design_weight
 from lwc.score import formula
 from lwc.trace import Ledger
 from paper.measurements import measurements
-from paper.research import catalogue
 from paper.study import Study
+from research.records import released
 
 
 def test_every_previously_excluded_exposure_is_accounted_for():
@@ -53,7 +53,7 @@ def test_every_previously_excluded_exposure_is_accounted_for():
 
     # Beyond Step 10 the two sexes can leave at different steps. Use the
     # reader's combined result, which follows the last qualifying sex.
-    current = catalogue()["metrics"]
+    current = released().early.catalogue["metrics"]
 
     def exits(keys):
         def stop(k):
@@ -186,7 +186,7 @@ def test_walk_and_performance_protocols():
         assert historical.metric(old)["equivalents"][0]["metric"] == 64
     assert {7197, 40, 43, 44, 46, 49, 524} <= stages[4] - stages[5]
     assert {39, 6860, 911} <= stages[9]
-    measures = catalogue()["metrics"]
+    measures = released().early.catalogue["metrics"]
     assert measures[39]["exit"] == 10
     assert measures[64]["exit"] == 5 and 64 not in lookup("linkage")
     assert (

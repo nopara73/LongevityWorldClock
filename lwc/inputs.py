@@ -9,6 +9,12 @@ import math
 # Key, display name, conventional unit, mathematical symbol. A report can require
 # multiple attempts to achieve a single usable field, for instance grip strength.
 FIELDS = {
+    "specific_gravity": ("Urine concentration (specific gravity)", "ratio", "SG"),
+    "c_peptide": ("Serum C-peptide", "nmol/L", "Cpep"),
+    "lymph_pct": ("Lymphocyte percentage", "%", "LymPct"),
+    "mono_pct": ("Monocyte percentage", "%", "MonPct"),
+    "pt": ("Prothrombin time", "s", "PT"),
+    "inr": ("International normalized ratio", "ratio", "INR"),
     "head_gap": ("Occiput-to-wall distance", "cm", "OWD"),
     "temp": ("Body temperature", "°C", "Temp"),
     "resp": ("Breathing rate", "breaths/min", "RR"),
@@ -142,6 +148,16 @@ FIELDS = {
 }
 
 DIRECT = {
+    19: "mass",
+    21: "hip",
+    142: "specific_gravity",
+    691: "qt",
+    847: "c_peptide",
+    951: "insulin",
+    1022: "lymph_pct",
+    1040: "mono_pct",
+    1064: "pt",
+    7234: "inr",
     7205: "head_gap",
     10: "temp",
     11: "resp",
@@ -274,6 +290,7 @@ FI_BOUNDS = {
     136: (0.5, 5),
 }
 DERIVED = {
+    7075: ("ast alt", "AST / ALT"),
     93: ("tc hdl tg", "TC − HDL − TG / 5"),
     96: ("tc hdl", "TC − HDL"),
     545: ("qt ecg_rate", "QT / √(60 / ECG)"),
@@ -457,7 +474,7 @@ def compute(k, x, sex):
         if args[1] <= args[0]:
             raise ValueError("Total protein must exceed albumin")
         return args[0] / (args[1] - args[0])
-    if k in (31, 32, 83, 1226, 2489, 6629, 6641, 7048, 6669, 6670, 7149):
+    if k in (31, 32, 83, 1226, 2489, 6629, 6641, 7048, 7075, 6669, 6670, 7149):
         return args[0] / args[1]
     if k == 7074:
         return args[0] + args[1]

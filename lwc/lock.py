@@ -16,7 +16,8 @@ def inputs():
         "screen.json",
         "availability.json",
         "ecg.json",
-        "mortality.json",
+        "eligibility.json",
+        "age-adjustment.json",
         "screening.json",
         "selection.json",
         "controls.json",
@@ -31,6 +32,7 @@ def inputs():
             if kind != "sensitivity":
                 output_names.append(f"formula-{kind}-{side}.json")
     files = sorted(EVIDENCE.glob("*.json*")) + [RESULTS / f for f in output_names]
+    files += [ROOT / "research" / "results" / "screening.json"]
     return {f.relative_to(ROOT).as_posix(): sha256(f) for f in files}
 
 

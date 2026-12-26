@@ -26,7 +26,7 @@ const viewNames = {
     results: "Overall",
     direct: "Complete records",
     robust: "Other checks",
-    changes: "Source checks",
+    changes: "Age adjustment",
 };
 const edNames = {
     years: "Worked example",
@@ -178,8 +178,7 @@ for (const r of allRaw) {
 const allReferences = (r) => [...new Set(Object.values(r.backfill || {}).flat())].map(
     (id) => proposalById[id],
 );
-const currentAdditions = new Set(book.editions.changes[0].added);
-const isLater = (view) => view === "backfilled" || view === "edition";
+const isLater = (view) => view === "backfilled";
 const laterGroup = (r) => {
     if (r.origin === "Later candidate") return "screened";
     if (!r.backfill) return null;
@@ -369,19 +368,15 @@ function accessEvidence(key) {
 function useEvidence(d) {
     const doc = book.docs[d.doc];
     const passage = [doc?.source, d.locator].filter(Boolean).join(" · ");
-    return `<p><b>${tex(d.match)}</b> · ${tex(d.target)}</p><p>${tex(d.note || d.reason)}</p>` +
+    return `<p><b>${tex(d.match)}</b> · ${tex(d.target)}</p><p>${tex(d.note || d.reason)} ${tex(d.access || "")}</p>` +
         sourceLink(d.ref || doc?.url, passage) +
         (d.basis ? " · " + sourceLink(d.basis, "Evidence for this protocol") : "") +
         (d.allow && d.doc ? " · " + pathLink("r8/kept?source=" + d.doc, "Other uses from this source") : "");
 }
 const linkedData = (m, s) => m.availability.by_sex.find(v => people[v.sex - 1] === s);
-const trendDescription = {high:"Higher readings", low:"Lower readings", tails:"Both extremes", middle:"Middle readings", flat:"Flat"};
-const expectation = {high:"high readings", low:"low readings", tails:"both extremes", range:"values outside a healthy range", unclear:"no established direction"};
-function shapeName(t, unit="") {
-    if (!t?.direction) return "No estimate";
-    const turn = t.bend == null ? "" : " · turn near " + val(t.bend) + (unit ? " " + tex(unit) : "");
-    return trendDescription[t.direction] + turn;
-}
+const alignment = {aligned:"Supported",silent:"No advice",opposite:"Opposed"};
+const partial = t => t.winning?.partial;
+const strength = t => t.p == null ? "Insufficient" : pct(partial(t), 3);
 function decisionEvidence(d) {
     return (d.uncertain ? mark("Uncertain") + " " : "") + decisionText(d) + " " +
         sourceLink(d.reference || d.source, "Evidence");
@@ -428,13 +423,12 @@ function reasonShort(m, i, sex) {
     }
     const t = f.mortality;
     if (i === gateIx.mortality) {
-        if (t.p == null) return tex(t.reason);
-        return mark(dec(t.c), t.predicts ? "keep" : "cut") +
-            `<span class="sub">${dec(t.lo)} to ${dec(t.hi)} · q ${prob(t.q)}</span>` +
-            `<span class="sub">${shapeName(t)}</span>`;
+        if (t.p == null) return tex(f.reason);
+        return mark(strength(t) + " partial R²", t.predicts ? "keep" : "cut") +
+            `<span class="sub">${fmt(t.winning.month)} months · q ${prob(t.q)}</span>`;
     }
-    return mark(t.pass ? "Keep" : "Out", t.pass ? "keep" : "cut") + " " +
-        shapeName(t) + '<span class="sub">' + tex(t.medical_reason) + "</span>";
+    return mark(alignment[t.judgment], t.pass13 ? "keep" : "cut") +
+        '<span class="sub">' + tex(t.decision) + "</span>";
 }
 function painfulLosses(page, sex) {
     const block = book.exclusions[page];
@@ -462,8 +456,8 @@ function quick(i) {
         [["test/59", "Bar hang to exhaustion"], ["test/6693", "Estimated oxygen uptake"]],
         [["test/39", "Cooper distance"], ["test/6693", "The conversion equation"]],
         [["test/6462", "Resting HRV"], ["test/52", "Leg press 1RM"], ["test/884","Cognition"]],
-        [["test/27/men","A turn in BMI"], ["test/911", "Chair rises"], ["test/6860","A high C with few pairs"]],
-        [["test/36", "Fat-free mass index"], ["test/847", "C-peptide"], ["test/9", "Resting pulse"]],
+        [["test/53/men","Men’s grip"], ["test/93", "Calculated LDL"], ["test/98","ApoB"]],
+        [["test/31", "Waist-to-height ratio"], ["test/109", "Creatinine"], ["test/9", "Resting pulse"]],
     ];
     return '<p class="share">Follow an example · ' + examples[i].map(([path, text]) => pathLink(path, text)).join(" · ") + '</p>';
 }
@@ -481,7 +475,6 @@ function catRows(i, sex, view) {
             .filter((r) => {
                 if (r.family) return i === 0 && ["families", "all"].includes(view);
                 if (view === "families") return false;
-                if (view === "edition") return currentAdditions.has(r.raw);
                 if (view === "backfilled") return !!laterGroup(r);
                 if (i === 1 && r.backfill) return false;
                 if (view === "unmapped") return !r.choices.length;
@@ -546,7 +539,6 @@ function catRows(i, sex, view) {
             if (i === gateIx.behavior && view === "exposure") return book.exposures.includes(m.metric);
             if (i === gateIx.access && view === "unverified") return !!book.routes[m.decisions[gateIx.access].route].unverified;
             if (i === gateIx.recognition && view === "proxy") return m.decisions[gateIx.recognition].match === "Established proxy";
-            if (i === gateIx.recognition && view === "added") return m.decisions[gateIx.recognition].allow && book.aside.sources.includes(m.decisions[gateIx.recognition].doc);
             if (i === gateIx.data && view === "new") return book.newReviews.includes(m.metric);
             if (i === gateIx.mortality && view === "insufficient")
                 return (sex === "either" ? people : [sex]).some((s) => m[s].mortality && m[s].mortality.p == null);
@@ -631,13 +623,13 @@ function roundRows(row, i, sex, view) {
     if (i === gateIx.mortality && sex !== "either") {
         const t = m[sex].mortality;
         return [
-            title + '<span class="sub">' + shapeName(t) + '</span>',
-            t.p == null ? tex(t.reason) : mark(t.predicts ? "Pass" : "Out", t.predicts ? "keep" : "cut"),
-            ci(t),
+            title,
+            t.p == null ? tex(m[sex].reason) : mark(t.predicts ? "Pass" : "Out", t.predicts ? "keep" : "cut"),
+            strength(t),
             t.p == null ? "—" : prob(t.q),
-            fmt(t.n),
-            fmt(t.deaths),
-            fmt(t.pairs),
+            fmt(t.winning?.n ?? t.n),
+            fmt(t.winning?.deaths ?? t.deaths),
+            t.winning ? fmt(t.winning.month) : "—",
         ];
     }
     if (i >= gateIx.data)
@@ -695,7 +687,7 @@ function roundHeads(i, sex, view) {
         ];
     if (i === 1) return ["Measurement", "From", "Decision"];
     if (i === gateIx.mortality && sex !== "either")
-        return ["Measurement", "Result", "C and 95% CI", "Adjusted P", "People", "Deaths", "Pairs"];
+        return ["Measurement", "Result", "Partial R²", "Adjusted P", "People", "Deaths", "Months"];
     if (i >= gateIx.data)
         return ["Measurement", ...(sex === "either" ? ["Men", "Women"] : [sideName(sex)]), "Result"];
     return ["Measurement", "Result", decisionHeadings[i]];
@@ -744,11 +736,11 @@ function browserPage(i, choice, params) {
     if (i >= gateIx.behavior && i <= gateIx.access) views.push(["uncertain", i === gateIx.access ? "Borderline" : "Uncertain"]);
     if (i === gateIx.behavior) views.push(["exposure", "Intake and dose"], ["incidental", "Involuntary exposure"]);
     if (i === gateIx.access) views.push(["unverified", "Access unverified"]);
-    if (i === gateIx.recognition) views.push(["proxy", "Established proxies"],["added","Sources " + book.aside.span]);
+    if (i === gateIx.recognition) views.push(["proxy","Established proxies"]);
     if (i === gateIx.mortality) views.push(["insufficient","Too little information"]);
     if (i === gateIx.consistency) views.push(["selected", "In the clock"]);
     // Keep the archived comparisons addressable without mixing them into the study.
-    const archiveView = (i === 0 && ["edition","rechecked"].includes(choice)) ||
+    const archiveView = (i === 0 && ["rechecked"].includes(choice)) ||
         (i === 1 && choice === "added") || (i === gateIx.data && choice === "new");
     const view = archiveView || views.some((v) => v[0] === choice) ? choice : views[0][0];
     const candidates = catRows(i, sex, view);
@@ -783,7 +775,7 @@ function browserPage(i, choice, params) {
             h += `<p>A shared exclusion gives one reason that covers the stated scope. Individual tests may have stopped sooner. Where the family is mixed, follow its examples for separate decisions.</p>`;
         if (isLater(view)) {
             const added = candidates.filter(({raw}) => !raw.backfill);
-            const since = view === "edition" ? " since " + tex(book.editions.baseline.edition) : " during later steps";
+            const since = " during later steps";
             h += "<p>We added " + fmt(candidates.length) + " names" + since + ". We assessed " +
                 fmt(added.length) + " at Step 2. The other " + fmt(candidates.length - added.length) +
                 " link back to existing decisions.</p>";
@@ -820,7 +812,7 @@ function browserPage(i, choice, params) {
             context += `<p>Of the ${pathLink("inventory/backfilled", fmt(book.counts.backfilled + book.counts.later_candidates) + " entries discovered later")}, ${fmt(book.counts.backfilled)} point to earlier decisions. We assessed ${pathLink("inventory/backfilled?from=screened",fmt(book.counts.later_candidates) + " additional candidates")}. An entry can yield several readings. Across all ${fmt(book.counts.expanded)} proposals, we merged ${fmt(book.counts.decisions.alias)}, removed ${fmt(book.counts.decisions.rating)} ratings and set aside ${fmt(book.counts.corrections.rating)} more that depend on judgment and ${fmt(book.counts.corrections.procedure)} that describe the procedure or data quality.</p>`;
         if (i === 1) context += "<p>" + docLink("methods", "Which methods share a decision?") + "</p>";
         if (i === gateIx.mortality)
-            context += `<p>We compared people of the same recorded sex, examination age in years and survey wave. C is the weighted share of comparable pairs ranked correctly, counting ties as half. We required C above 0.50 and an adjusted P value (q) at most 0.05. ${docLink("screen", "See a pair worked out")}</p>`;
+            context += `<p>Partial R² is the share of variation left after age that the biomarker explains. Each result uses its strongest month. We counted it if q was at most 0.05 after allowing for the months and biomarkers tested. ${docLink("screen", "Work through the grip example")}</p>`;
         context += quick(i);
     }
     if (i === gateIx.data)
@@ -853,7 +845,7 @@ function browserPage(i, choice, params) {
         ["name", "A to Z"],
         ...(!isLater(view) || from === "screened" ? [["later", "Went furthest"]] : []),
     ];
-    if (i === gateIx.mortality && sex !== "either") sorts.unshift(["rank", "Highest C"], ["q", "Smallest adjusted P"]);
+    if (i === gateIx.mortality && sex !== "either") sorts.unshift(["rank", "Highest partial R²"], ["q", "Smallest adjusted P"]);
     if (i === gateIx.mortality && sex !== "either" && !params.get("sort")) sort = "rank";
     h += choose(
         views.map(([key, name]) => [
@@ -915,8 +907,8 @@ function browserPage(i, choice, params) {
         if (i === gateIx.mortality && sex !== "either" && ["rank", "q"].includes(sort))
             rows.sort((a, b) =>
                 sort === "rank"
-                    ? (b.m[sex].mortality.c ?? -1) - (a.m[sex].mortality.c ?? -1)
-                    : a.m[sex].mortality.q - b.m[sex].mortality.q,
+                    ? (partial(b.m[sex].mortality) ?? -1) - (partial(a.m[sex].mortality) ?? -1)
+                    : (a.m[sex].mortality.q ?? Infinity) - (b.m[sex].mortality.q ?? Infinity),
             );
         const n = Math.max(1, Math.ceil(rows.length / size));
         page = Math.min(Math.floor(page), n);
@@ -1153,7 +1145,7 @@ function initial(m) {
     const b = q[gateIx.review];
     h += rowT(gateIx.review, b.allow, tex(b.note) + reviewLink(b, true));
     if (!b.allow) return h;
-    const l = m.link,
+    const l = m.link || m.availability,
         av = m.availability;
     h += `<h2>Which data did we find?</h2><p><b>${tex(av.status)}.</b> ${sourceLink(l.source, l.search || "Search record")} ${tex(l.detail || av.note)} ${sourceLink(l.alternate, "Another source")}</p>`;
     if (av.name !== m.name || av.unit !== m.unit)
@@ -1169,61 +1161,27 @@ function evidenceFor(m, sex) {
     return explain("How closely did two methods agree?",
         `<p>${tex(method.label)}. We found ${fmt(q.paired)} people with both readings in development. Subtracting the first reading from the second gave a median difference of ${val(mid)} ${tex(m.unit)}. The middle 95% ran from ${val(lo)} to ${val(hi)}. ${docLink("methods","All paired comparisons")}</p>`);
 }
-// de Boor evaluation for the cubic screening spline. The clock uses a
-// different set of curves, fitted together and evaluated in compute.js.
-function peerScore(curve, x) {
-    const [lo, hi] = curve.support, v = Math.max(lo, Math.min(hi, x));
-    const a = curve.rfm_offset;
-    const u = (v - lo) / (hi - lo) * (a ? (a - hi) / (a - v) : 1);
-    const t = curve.knots, c = curve.coefficients;
-    let span = 3;
-    while (span + 1 < c.length && t[span + 1] <= u) span++;
-    const d = c.slice(span-3, span+1);
-    for (let r = 1; r <= 3; r++) {
-        for (let j = 3; j >= r; j--) {
-            const k = j + span - 3;
-            const f = (u - t[k])/(t[k+4-r] - t[k]);
-            d[j] = (1-f) * d[j-1] + f * d[j];
-        }
-    }
-    return d[3];
-}
-function peerPoints(t, median) {
-    const [lo, hi] = t.curve.support;
-    const a = t.curve.rfm_offset;
-    const mark = k => lo+(hi-lo)*(a ? k*(a-lo)/(a-hi+k*(hi-lo)) : k);
-    const points = new Set([lo, hi, ...t.plateaus, ...t.curve.knots.map(mark)]);
-    if (t.bend != null) points.add(t.bend);
-    for (let j=1; j<120; j++) points.add(lo+(hi-lo)*j/120);
-    const ref = peerScore(t.curve,median);
-    return [...points].sort((a,b)=>a-b).map(x=>[x,peerScore(t.curve,x)-ref]);
-}
-function shapeTable(t) {
-    if (!t.curve) return "";
-    const v = peerScore(t.curve,t.median);
-    const points = t.bend == null ? [] : [[t.bend, peerScore(t.curve,t.bend)-v, "Fitted turn"]];
-    const units = t.unit ? " (" + t.unit + ")" : "";
-    const description = (t.bend == null ? "No turn." : "The dot marks a fitted turn near " + val(t.bend) + ".") +
-        " Higher scores predict earlier death. Zero is the score at the median reading. The curve alone cannot identify a health target.";
-    const chart = spark([{arr:peerPoints(t,t.median)}],description,
-        {legend:false, points, xlabel:"Reading" + (units.length <= 38 ? units : ""), ylabel:"Single measurement · development fit"});
-    const compared = t.folds.map(f=>({color:"#9baaad",arr:peerPoints(f,t.median)}));
-    const folds = spark([...compared,{color:"var(--accent)",arr:peerPoints(t,t.median)}],
-        "Grey lines show the fits that made the predictions. The colored line uses all development participants. Each line is centered at the same reading.",
-        {legend:false, xlabel:"Reading", ylabel:"How stable was the shape?"});
-    const evidence = t.arms.length ? '<p>To check each side separately we compared people on the same side of the bend, up to the nearest prespecified cut. A dash means there was no usable comparison. An uncertain tail does not establish a plateau.</p>' +
-        table(["Within", "People", "Pairs", "Adverse", "C and adjusted limits", "Support"],
-            t.arms.map((r,j) => r ? [(j ? "≥ " : "≤ ") + val(r.cut), fmt(r.n),fmt(r.pairs),
-                r.adverse==="high"?"Higher":"Lower", ci(r), r.supported ? "Clear" : "Uncertain"]
-                : [j?"High end":"Low end","—","—","—","—","Unresolved"]),[1,2,4]) : "";
-    const shared = t.shared_test === 31 ? '<p>At fixed sex this tape estimate is a change of scale for waist divided by height. We show the same curve in percent body fat. It counts as one test.</p>' : '';
-    return shared + chart + explain("Predictions, refits and uncertainty",
-        '<p>We used a smooth curve that could change direction once. Each group was scored by a fit learned on the other participants, including the choice of how much to smooth. Only pairs within that test group count toward C.</p>' +
-        folds + table(["Group", "Pairs", "C", "Higher risk", "Smoothing"],
-            t.folds.map(f => [f.fold+1,fmt(f.pairs),dec(f.c),shapeName(f),val(f.penalty)]),[0,1,2,4]) +
-        '<p>We refitted the curve on all ' + fmt(t.training_pairs) + ' development pairs. A small smoothing penalty allows sharper changes. The full fit used ' + val(t.curve.penalty) + '.</p>' +
-        '<p>The 95% interval for C treats the predictions as fixed. The P value tests the score gap between peers and allows for choosing the curve. The adjusted P also accounts for all the measurements tested in this sex. ' +
-        docLink("criteria","Method and simulations") + '</p>' + evidence);
+function survival(m, sex, t) {
+    const v = book.survival[sex][m.metric];
+    if (v.missing) return "<p>" + tex(v.missing) + "</p>";
+    const w = v.w;
+    const chart = spark([2,3,1].map(i => ({
+        color: i === 1 ? "var(--accent)" : "#a1b4b7",
+        arr: v.curve.map(a => [a[0], a[i]])
+    })), "Relative months lived and approximate 95% limits", {
+        legend:false, xlabel:"Difference from age average (" + tex(m.metric === 6636 ? "waist / height" : m.availability.unit) + ")",
+        ylabel:"Difference in months lived"
+    });
+    return "<p>" + (m.metric === 6636 ? "Relative fat mass is a reversible transform of waist divided by height. We show the shared test on the ratio scale. " : "") +
+        "Zero represents the expected reading at that age. The fitted line shows the difference in time lived over " + w.month +
+        " months. Grey lines show approximate 95% limits across readings and months.</p>" + chart +
+        table(["People","Deaths","Lost","Partial R²","Duration P","Adjusted P"],
+          [[fmt(w.n), fmt(w.deaths), fmt(w.lost), strength(t), prob(v.p), prob(v.q)]],[0,1,2,3,4,5]) +
+        "<p>We tested " + fmt(v.tested) + " follow-up durations. In " + fmt(v.exceed) + " of " + fmt(v.draws) +
+        " shuffles, chance gave at least as much evidence. Pooling studies can capture differences between populations and incomplete follow-up.</p>" +
+        explain("Every duration tested",table(["Months","People","Deaths","Lost","Partial R²","Test statistic"],
+          v.months.map(a => [a[0],fmt(a[1]),fmt(a[2]),fmt(a[3]),dec(a[4],3)+"%",dec(a[5],2)]),[0,1,2,3,4,5],v.months.findIndex(a=>a[0]===w.month))) +
+        further(book.screening+"#test/"+m.metric+"/"+sex,"Detailed statistical evidence");
 }
 function later(m, sex) {
     const d = m[sex], a = linkedData(m,sex), t = d.mortality;
@@ -1234,41 +1192,19 @@ function later(m, sex) {
         (a.individual_only ? `<p>${fmt(a.individual_only)} readings were usable only in the individual test.</p>` : "") +
         explain("Observations by sample",table(["Sample","People"],Object.entries(a.waves).map(([key,n]) => [period(key),fmt(n)]),[1]))+
         studySources({waves:Object.keys(a.waves)}) + evidenceFor(m,sex));
-    const ranking = t.p == null ? `<p>${tex(t.reason)}. We cannot infer a reliable ordering.</p>` :
-        `<p>The curve assigns higher scores to ${shapeName(t,t.unit).replace(/^./,c=>c.toLowerCase())}. Models trained on other participants ranked ${pct(t.c)} of the weighted pairs correctly, counting ties as half. ${tex(t.reason)}.</p>`;
-    h += rowT(gateIx.mortality, t.predicts, ranking +
-        table(["People","Deaths","Test pairs","C and 95% CI","P for score gap","Adjusted P"],
-        [[fmt(t.n),fmt(t.deaths),fmt(t.pairs),ci(t),prob(t.p),t.p==null?"—":prob(t.q)]],[0,1,2,3,4,5]) +
-        (t.age ? `<p class="sub">Examination ages ${t.age.join("–")} · Median follow-up ${dec(t.median_followup,1)} years · ${fmt(t.contributors)} people in comparisons · ${pct(t.ties)} ties · Unweighted C ${dec(t.unweighted)}.</p>` : "") + shapeTable(t),
+    h += rowT(gateIx.mortality, t.predicts, survival(m, sex, t),
         t.p == null ? "Insufficient evidence" : undefined);
     if (t.predicts) {
-    const medical = d.evidence;
-    h += rowT(gateIx.consistency,t.pass,
-        `<p>We checked for ${medical.expected.map(k=>expectation[k]).join(" or ")}. ${tex(medical.reason)}</p>`+
-        `<p>${tex(t.medical_reason)}</p>`+
-        medical.sources.map((url,n)=>sourceLink(url, "Source "+(n+1))).join(" · "));
+        const v = book.survival[sex][m.metric];
+        const ref = t.recommendation && book.docs[t.recommendation];
+        h += rowT(gateIx.consistency,t.pass13,
+            "<p>" + tex(v.case) + "</p><p><b>" + tex(v.assessment) + "</b> · " + tex(t.decision) + "</p>" +
+            (ref ? "<p>" + sourceLink(ref.url,ref.source) + "</p>" : "") +
+            explain("Independent repeat · " + tex(v.repeat), "<p>" + tex(v.again) + "</p>") +
+            explain("Passages and question", "<p>" + tex(v.message).replaceAll("\n","<br>") + "</p>") +
+            further(book.screening+"#review/"+m.metric+"/"+sex,"Review the numerical comparisons"));
     }
-    const test = book.models[sex].tests[m.metric];
-    if (test?.gain) {
-        h += explain(
-            "How did the curve do in the internal test sample?",
-            `<p>We compared this single-turn fit with a curve that can change direction more than once on the same ${fmt(test.n)} people (${fmt(test.pairs)} pairs). Neither curve used their outcomes for fitting.</p>` +
-                table(
-                    ["Single turn · C", "Flexible · C", "Paired change", "Adjusted P for change"],
-                    [
-                        [
-                            ci(test.directional),
-                            ci(test.nonlinear),
-                            ci(test.gain, "diff"),
-                            prob(test.gain.q),
-                        ],
-                    ],
-                    [1, 2, 3],
-                ) +
-                `<p class="sub">Adjusted P for the curve against chance · ${prob(test.nonlinear.q)}. A curve can rank well even if it never turns. This check did not change selection.</p>`,
-        );
-    }
-    if (t.pass) {
+    if (t.pass13) {
         const reason =
             d.exit === "joint" || d.exit === "separate"
                 ? tex(d.reason) + (d.replace ? " " + metricLink(d.replace, "Retained version") : "")
@@ -1289,7 +1225,7 @@ function later(m, sex) {
                 : "Each other candidate had at least some overlap.";
             h += explain(
                 "Where the joint model got this reading · " + s,
-                `<p>We used ${fmt(training.n)} actual readings in training. In ${fmt(training.pairs)} comparable pairs both people had a reading. Both analyses used all follow-up. The joint model also requires compatible underlying inputs.</p>` +
+                `<p>We used ${fmt(training.n)} actual readings in training. In ${fmt(training.pairs)} comparable pairs both people had a reading. This joint model uses full follow-up and requires compatible inputs. The individual screen used a common cutoff.</p>` +
                     table(["Training sample", "Readings"], supplied.map(([code,n]) => [period(code),fmt(n)]),[1]) +
                     `<p>We could observe both measurements in the same people for ${overlap.length} tests. ${unobserved} ${pathLink("gaps/" + sex, "Check the estimates")}</p>` +
                     table(["Other test", "People with both"], overlap.map(([key,n]) => [pathLink("test/" + key + "/" + sex, tex(measures[key].name)),fmt(n)]), [1]),
@@ -1406,7 +1342,7 @@ function showSurveys() {
         ) +
         `<p class="share">People aged 20–79 before test-specific exclusions. ${docLink("surveys","Which studies qualified")}</p>` +
         "<h2>Which records contributed to the joint model?</h2>" +
-        "<p>Participants needed follow-up and at least one eligible reading. Estimates can fill other measurements. Pairs are formed within the same sample, sex and exam age. Weight represents each sample’s share of the total weight of pairs in its group.</p>" +
+        "<p>Participants needed follow-up and at least one eligible reading. Estimates can fill other measurements. The clock compares people in the same sample and sex. The pair weights account for the ages of both people. Weight represents each sample’s share of the total weight of pairs in its group.</p>" +
         people.map(s=>explain(sideName(s)+" · training and test samples",
          table(["Group","Sample","People","Deaths","Pairs","Weight","All inputs measured","Terms estimated"],Object.entries(book.participation[s].sources).flatMap(([key,waves])=>Object.entries(waves).map(([wave,row])=>[
              ({development:"Training",audit:"Internal test",later:"Later test"})[key],period(wave),fmt(row.n),fmt(row.deaths),fmt(row.pairs),pct(row.share),fmt(row.complete),pct(row.estimated)
@@ -1418,6 +1354,6 @@ function showSurveys() {
                 Object.entries(book.files).map(([f, url]) => [tex(f), sourceLink(url)]),
             ),
         ) +
-        pages(["r10", "Check measurement coverage"], ["r11", "Compare mortality rankings"])
+        pages(["r10", "Check measurement coverage"], ["r11", "Check the survival evidence"])
     );
 }

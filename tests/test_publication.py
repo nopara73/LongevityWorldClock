@@ -16,13 +16,13 @@ import pytest
 from pypdf import PdfReader
 from scipy.interpolate import CubicSpline
 
-from lwc.files import ROOT, lines, sha256
+from lwc.files import ROOT, sha256
 from lwc.inputs import compute, lorentz
 from lwc.score import evaluate
 from paper import build, clocks, manuscript, metadata, text
-from paper.curve_checks import penalty_check
 from paper.steps import GROUPS, STEPS
 from paper.study import LABELS, SIDES, Study, grid, interval
+from paper.turns import illustration
 
 INFO = dict(
     source="a" * 40, authors=["One-user", "Another"], date="2026-12-20", version="v2026-12-20.3"
@@ -243,12 +243,9 @@ Just point your clanker at this repository, tell it what you’d change and let 
         f"[{study.survivors[11]:,} biomarkers]({metadata.reader(INFO, 'step-12/kept')}) remain."
     )
     steps[12], description = steps[12].split("<br>")
-    assert (
-        steps[12]
-        == "13. [Require a medically defensible direction of improvement](docs/direction.md)"
-    )
+    assert steps[12] == "13. [Exclude conflicts with recommendations](docs/direction.md)"
     assert description == (
-        "We exclude relationships that contradict established medical knowledge or where the desirable direction of change is medically controversial. "
+        "We exclude a relationship if any of our 99 sources recommends moving in the opposite direction. "
         f"[{study.survivors[12]:,} biomarkers]({metadata.reader(INFO, 'step-13/kept')}) remain."
     )
     assert all("<br>" not in step for step in steps[13:])
@@ -285,7 +282,7 @@ Just point your clanker at this repository, tell it what you’d change and let 
     assert "inventory" in steps[0] and "years" in steps[-1]
     assert GROUPS[11] == "What makes a longevity biomarker?"
     assert pages["docs/screen.md"].startswith(
-        "# Require predictive value for mortality\n\n### Comparing pairs"
+        "# Require predictive value for mortality\n\nEven if we replaced every biomarker"
     )
     assert (
         f"We selected {study.screen['documents']} guidelines and recommendations covering preventive medicine, clinical practice, sports science and longevity. We excluded measurements for which none of these sources recommended a use."
@@ -313,31 +310,44 @@ Just point your clanker at this repository, tell it what you’d change and let 
         assert f'  - name: "{author}"' in pages["CITATION.cff"]
 
 
-def test_painful_losses_link_the_exact_decisions(pages):
+def test_painful_losses_link_the_exact_decisions(study, pages):
     for step, (_, slug) in enumerate(STEPS, 1):
         page = pages[f"docs/{slug}.md"]
-        if step not in (*range(2, 15), 18):
+        if step not in range(2, 14):
             assert "## Painful losses" not in page
             continue
-        title = {
-            14: "Readings represented by another measurement",
-            18: "Finalists left out of the shorter equations",
-        }.get(step, "Painful losses")
-        block = page.split("## " + title + "\n\n")[1].split("\n\n[Next → ")[0]
-        rows = block.partition("\n\n")[0].splitlines()
-        if step == 14:
-            assert len(rows) == 1 and "#test/6636" in rows[0]
+        block = page.split("## Painful losses\n\n", 1)[1].split("\n\n[Next → ")[0]
+        if step >= 12:
+            assert study.evidence.url in block
+            for metric, side in re.findall(r"#(?:test|review)/(\d+)(?:/(men|women))?", block):
+                sexes = [SIDES.index(side) + 1] if side else (1, 2)
+                assert any(
+                    int(metric) in study.evidence.set(step - 1, sex) - study.evidence.set(step, sex)
+                    for sex in sexes
+                ), metric
         else:
-            assert len(rows) >= 3
-        for row in rows:
-            assert row.startswith("- [") and " — " in row
-            assert metadata.reader(INFO, "") in row
-            if step >= 11:
-                assert any(f"({label})" in row for label in ("both sexes", *SIDES))
+            rows = block.partition("\n\n")[0].splitlines()
+            assert rows[:2] == ["| Measurement | Why it fell out |", "|---|---|"]
+            assert len(rows) > 2
+            for row in rows[2:]:
+                _, link, reason, _ = row.split("|")
+                assert reason.strip() and metadata.reader(INFO, "") in link
+                kind, key, side = re.search(r"#(entry|test)/(\d+)(?:/(men|women))?", link).groups()
+                if kind == "entry":
+                    assert step == 2 and int(key) in study.catalogue["raw"]
+                elif side:
+                    assert step == 11
+                    assert study.catalogue["metrics"][int(key)][side]["exit"] == step - 1
+                else:
+                    assert study.first_exclusion[int(key)] == step
     assert "For families such as circulating proteins" not in pages["docs/modifiability.md"]
-    assert "#test/98) (both sexes)" in pages["docs/screen.md"]
-    assert "#test/884) (both sexes)" in pages["docs/screen.md"]
-    assert "#test/53/men)" in pages["docs/panel.md"]
+    assert "#test/98" in pages["docs/screen.md"]
+    assert "#test/93" in pages["docs/screen.md"]
+    assert "#test/6636/women" in pages["docs/model.md"]
+    for side in SIDES:
+        for r in study[side]["path"]["stability"]:
+            if r["n"] and not r["selected"]:
+                assert f"#test/{r['metric']}/{side}" in pages["docs/panel.md"]
     assert "#entry/8407)" in pages["docs/filters.md"]
 
 
@@ -346,11 +356,16 @@ def test_guidelines_are_grouped_and_link_their_own_step_9_decisions(study, pages
     body, directory = page.split("\n## Guidelines and recommendations\n")
     assert body.index("## Painful losses") < body.index("[Next → ")
     assert "](#guidelines-and-recommendations)" in body
-    docs = {d["doc"]: d for d in lines("documents")}
-    counts = Counter(r["doc"] for r in lines("recognition") if r["allow"])
+    docs = study.catalogue["docs"]
+    assert len(docs) == 99 and 13 not in docs
+    counts = Counter(
+        r["doc"]
+        for m in study.catalogue["metrics"].values()
+        if (r := m["decisions"].get(8)) and r["allow"]
+    )
     assert len(docs) == study.screen["documents"]
     assert counts.total() == study.survivors[8]
-    notes = json.loads((ROOT / "provenance/source-links.json").read_text(encoding="utf-8"))
+    notes = study.catalogue["links"]
     index, *sections = directory.split("\n### ")
     assert len(sections) > 1
     found = []
@@ -390,51 +405,46 @@ def test_recommendation_and_volition_history_stays_separate(study, pages):
     assert len(study.passed_volition) == study.survivors[5]
     text = pages["docs/screen-history.md"]
     from lwc.compare_access import BEFORE_STATE, BEFORE_STATE_LOCK
-    from lwc.editions import aligned
 
     prev = study.editions["previous"]
     assert prev["edition"] == BEFORE_STATE and prev["lock"] == BEFORE_STATE_LOCK
-    section = text.split("## The change from age trends to mortality")[0]
-    assert f"/blob/{BEFORE_STATE}/docs/screen-history.md" in section
-    entries = set(study.editions["from_previous"][0]["added"])
-    assert set(map(int, re.findall(r"#entry/(\d+)\)", section))) == entries
-    assert f"| Criterion | {BEFORE_STATE} | {INFO['version']} |" in section
-    for old, n, d in zip(
-        aligned(prev["counts"]), after["counts"], study.editions["from_previous"], strict=True
-    ):
-        if old is None:
-            assert d is None and f"| — | {n:,} | New filter |" in section
-        else:
-            assert f"| {old:,} | {n:,} | {n - old:+,} |" in section
-            assert old + len(d["added"]) - len(d["removed"]) == n
+    assert "/blob/v2026-12-25.5/docs/screen-history.md" in text
+    assert f"| End of step | v2026-12-25.5 | {INFO['version']} |" in text
+    prior = [*after["counts"], *[r["either"] for r in after["sex"]]]
+    for old, n in zip(prior, study.survivors, strict=True):
+        assert f"| {old:,} | {n:,} | {n - old:+,} |" in text
     for side in SIDES:
-        for split in ("audit", "later"):
-            paired = prev["paired"][side][split]["all"]
-            assert f"| {paired['n']:,} | {paired['deaths']:,} | {paired['pairs']:,} |" in section
-        for k, file in (("equation", "formula-primary"), ("scale", "years")):
-            assert after[side][k] == sha256(ROOT / f"results/{file}-{side}.json")
-    assert "The previous release" not in text
-    assert SOURCE_SPAN in (ROOT / "docs/reproduce.md").read_text(encoding="utf-8")
+        assert f"{INFO['version']} uses {study.n_inputs(side)}." in text
+    assert SOURCE_SPAN in study.editions["documents"]["edition"]
+    assert "../docs/model.md" in pages["research/README.md"]
+    assert "This study ends at Step 13" not in pages["research/README.md"]
+    assert "This page describes the [" not in (ROOT / "docs/assays.md").read_text("utf-8")
+    assert "An unavailable section contributes no evidence." in (
+        ROOT / "research/reproduce.md"
+    ).read_text(encoding="utf-8")
 
 
 def test_each_step_opens_its_own_counts_and_evidence(study, pages):
     history = pages["docs/screen-history.md"]
-    assert INFO["version"] in history and study.editions["baseline"]["edition"] in history
+    assert INFO["version"] in history and "v2026-12-25.5" in history
     assert "Difference across editions" in history and "Removed here" in history
     for step, (title, slug) in enumerate(STEPS[:13], 1):
         body = pages[f"docs/{slug}.md"]
         n = study.survivors[step - 1]
         assert body.startswith("# " + title + "\n")
-        if step <= 10 and step not in (4, 5):
-            from lwc.editions import aligned
-
-            previous = aligned(study.editions["baseline"]["counts"])[step - 1]
-            assert f"| {previous:,} | {n:,} | {n - previous:+,} |" in history
         if step >= 3:
             before = study.survivors[step - 2]
-            row = next(line for line in history.splitlines() if line.startswith(f"| [{step}. "))
-            assert f"| {before:,} | [{before - n:,}]" in row
-            assert f"[{n:,}]({metadata.reader(INFO, f'step-{step}/kept')})" in row
+            assert (
+                f"| [{step}. {title}]({slug}.md) | {before:,} | {before - n:,} | {n:,} |" in history
+            )
+        if step > 11:
+            assert f"[{n} biomarkers]({study.evidence.url}#step-{step}/kept)" in body
+            for sex in SIDES:
+                count = study.evidence.count(step)[sex]
+                assert (
+                    f"[{count} in {sex}]({study.evidence.url}#step-{step}/kept?sex={sex})" in body
+                )
+            continue
         if step == 1:
             assert f"{n:,}" in body and "#inventory" in body
             continue
@@ -462,30 +472,10 @@ def test_equations_name_measurements_without_decomposing_them(study):
         eq = text.equation(side, form)
         names = re.findall(r"[fg]_\{\d+\}\(\\text\{([^{}]+)\}\)", eq)
         assert len(names) == len(form["terms"])
-        assert all(
-            (
-                len(name.split()) > 1
-                or name in {"Hematocrit", "Hemoglobin", "Gamma-glutamyltransferase"}
-            )
-            and "/" not in name
-            for name in names
-        )
-        assert {
-            "Resting pulse",
-            "Weight-adjusted waist index",
-            "Waist-to-height ratio",
-            "Peak expiratory flow",
-            "Geriatric Nutritional Risk Index",
-        } <= set(names)
-        assert not {"Standing height", "Body weight", "Blood cadmium"} & set(names)
-        for name in (
-            "Erythrocyte sedimentation rate",
-            "C-reactive protein",
-            "Mean systolic blood pressure",
-        ):
-            assert (name in names) == (side == "women")
-        for name in ("Forced expiratory volume in one second", "Urine albumin-to-creatinine ratio"):
-            assert (name in names) == (side == "men")
+        assert names == [LABELS[t["metric"]][0] for t in form["terms"]]
+        from lwc.inputs import bill
+
+        assert set(bill([t["metric"] for t in form["terms"]])) == set(form["fields"])
         assert not any("gum" in name.lower() or "attachment" in name.lower() for name in names)
 
 
@@ -591,19 +581,48 @@ def test_live_and_versioned_calculator_links(artifacts, study, pages):
         )
     }
     assert sections == {
-        "both": {"spirometer", "blood", "tape", "scale", "watch"},
-        "men": {"urine"},
+        "both": {"spirometer", "blood", "urine", "tape", "watch", "caliper"},
+        "men": {"ecg"},
         "women": {"pressure"},
     }
     for item in set.union(*sections.values()):
         assert html.count(f'id="icon-{item}"') == 1
     for side in SIDES:
         fields = set(study[side]["formula"]["fields"])
-        shared = {"albumin", "rdw", "arm", "mass", "height", "pef", "waist", "pulse", "ggt"}
+        shared = {
+            "albumin",
+            "alp",
+            "arm",
+            "bun",
+            "crp",
+            "ggt",
+            "hct",
+            "pef",
+            "pulse",
+            "rbc",
+            "rdw",
+            "triceps",
+            "urine_albumin",
+            "urine_creatinine",
+            "wbc",
+        }
         more = (
-            {"esr", "sbp", "glucose", "hb", "hdl", "lymphocytes", "urate", "crp"}
+            {
+                "dbp",
+                "esr",
+                "fev1",
+                "folate",
+                "glucose",
+                "hb",
+                "hdl",
+                "lymphocytes",
+                "magnesium",
+                "sbp",
+                "urate",
+                "vitd",
+            }
             if side == "women"
-            else {"urine_albumin", "urine_creatinine", "fev1", "alp", "hct"}
+            else {"a1c", "calcium", "creatinine", "ecg_rate", "pt", "qt", "total_protein"}
         )
         assert fields == shared | more
         assert "seated" in html and "30 seconds" in html
@@ -680,32 +699,30 @@ def test_public_html_against_python(artifacts, study):
         probes.extend((side, v) for v in (-100, -0.22, 0.85, 1.0, 1.2, 2.5, 10))
         example = d["example"]
         profiles = [example, {}, *[{**example, k: 0} for k in example]]
-        profiles += [
-            example | dict(waist=50),
-            example | dict(waist=35),
-            example | dict(height=66),
-            example | dict(height=400),
-            example | dict(waist=49, height=194, mass=103),
-            example | dict(pef=1e6),
-        ]
-        if side == "women":
-            profiles += [
-                example | dict(esr=0),
-                example | dict(esr=-1),
-                example | dict(esr=1e-100),
-                example | dict(crp=0.001),
-                example | dict(sbp=300),
-                example | dict(sbp=45),
-                example | dict(lymphocytes=10),
-                example | dict(mass=42),
-            ]
-        else:
-            profiles += [
-                example | dict(urine_albumin=0.01, urine_creatinine=200),
-                example | dict(urine_albumin=3500, urine_creatinine=1),
-                example | dict(hct=106),
-                example | dict(fev1=0.1),
-            ]
+        for changes in (
+            dict(waist=50),
+            dict(waist=35),
+            dict(height=66),
+            dict(height=400),
+            dict(waist=49, height=194, mass=103),
+            dict(pef=1e6),
+            dict(esr=0),
+            dict(esr=-1),
+            dict(esr=1e-100),
+            dict(crp=0.001),
+            dict(sbp=300),
+            dict(sbp=45),
+            dict(lymphocytes=10),
+            dict(mass=42),
+            dict(urine_albumin=0.01, urine_creatinine=200),
+            dict(urine_albumin=3500, urine_creatinine=1),
+            dict(hct=106),
+            dict(fev1=0.1),
+        ):
+            if changes.keys() <= example.keys():
+                profiles.append(example | changes)
+        for key, x in example.items():
+            profiles.extend({**example, key: x * factor} for factor in (1e-4, 1e4))
         # Check each required measurement, including the denominator of a ratio.
         for missing in example:
             profiles.append({k: v for k, v in example.items() if k != missing})
@@ -726,6 +743,8 @@ def test_public_html_against_python(artifacts, study):
                     candidate["albumin"] = (x - 41.7 * min(1, candidate["mass"] / ref)) / 14.89
                 elif k == 7235:
                     candidate["calcium"] = x - 0.8 * (4 - example["albumin"])
+                elif k == 7152:
+                    candidate["albumin"] = (x - 5 * example["lymphocytes"]) / 10
                 elif k == 7414:
                     candidate["sbp"] = x + example["dbp"]
                 elif k == 6628:
@@ -746,6 +765,7 @@ def test_public_html_against_python(artifacts, study):
                     continue
                 # Hold the targeted value fixed while keeping its paired reading possible.
                 for low, high, delta in (
+                    ("albumin", "total_protein", 1),
                     ("dbp", "sbp", 30),
                     ("fev1", "fvc", 0),
                     ("lymphocytes", "wbc", 0),
@@ -788,7 +808,7 @@ def test_public_html_against_python(artifacts, study):
             for a, b in zip(x["extrapolated"], y["extrapolated"], strict=True):
                 assert a["value"] == pytest.approx(b["value"], rel=1e-14, abs=1e-14)
                 assert a["support"] == b["support"]
-            if side == "women" and _profile["esr"] == 0:
+            if _profile.get("esr") == 0:
                 assert any(t["metric"] == 135 and t["value"] == 0 for t in x["extrapolated"])
             assert x["score"] == pytest.approx(y["score"], abs=2e-13)
             assert x["years"] == pytest.approx(study[side]["scale"](y["score"]), abs=1e-10)
@@ -827,7 +847,10 @@ def test_reader_matches_the_released_study(artifacts, study, pages):
             study[side]["demo"]["years"], abs=1e-8
         )
     for _, chapter in text.STEPS:
-        assert metadata.reader(INFO, "") in pages[f"docs/{chapter}.md"]
+        link = (
+            study.evidence.url if chapter in {"screen", "direction"} else metadata.reader(INFO, "")
+        )
+        assert link in pages[f"docs/{chapter}.md"]
     anchors = set()
     for body in pages.values():
         anchors.update(re.findall(re.escape(metadata.reader(INFO, "")) + r"([^\s)]+)", body))
@@ -922,9 +945,8 @@ def test_reference_pages(artifacts, study):
         assert f"{ref['annual'][2]['median']:.1f}" in scale
         assert f"{ref['slope']:.5f}" in scale
         assert f"{ref['complete']:,} of {ref['n']:,} {side}" in checks
-        assert (ref["complete"] > 0) == (side == "men")
-        if side == "women":
-            assert ref["checks"]["older"]["complete"] == 0
+        assert ref["complete"] == ref["checks"]["older"]["complete"] == 0
+        assert ref["recovery"] and all(panel["partial"] for panel in ref["recovery"].values())
         for row in ref["point_reference"]["readings"]:
             if row["before"] in (20, 40, 60, 80, 100, 120):
                 assert f"{d['scale'](row['score']):.2f}" in changes
@@ -946,31 +968,19 @@ def test_reference_pages(artifacts, study):
 
 def test_curve_comparison_in_all_outputs(artifacts, study, pages):
     pdf = PdfReader(artifacts / metadata.PDF)
-    article = " ".join(
-        section(pdf, name).extract_text() for name in ("curve_comparison", "shape_controls")
-    )
-    assert "All five terms that use waist" in article
-    assert "The cost of allowing more curvature" in article
+    article = " ".join(section(pdf, "curve_comparison").extract_text().split())
+    assert "Bends, plateaus and uncertainty" in article
     guide = pages["docs/curves.md"]
-    sim = json.loads((ROOT / "results/known-shapes.json").read_bytes())
-    summary = penalty_check(sim)
-    assert summary in " ".join(article.split()) and summary in guide
-    for strength in ("strong", "modest"):
-        scenario = sim["scenarios"]["j_" + strength]
-        for side in SIDES:
-            values = [
-                np.median([row["settings"][side][key]["plateau_drift"] for row in scenario["runs"]])
-                for key in ("shared", "revised", "unsmoothed")
-            ]
-            assert values == pytest.approx(
-                [
-                    scenario["summary"][side][k]["median_plateau_drift"]
-                    for k in ("shared", "revised", "unsmoothed")
-                ]
-            )
-            row = [strength.title(), side.title(), *(f"{x:.3f}" for x in values)]
-            assert "| " + " | ".join(row) + " |" in guide
-    assert "What changed when we allowed more bending?" in guide
+    assert "Choices made in development" in guide
+    from paper.curve_checks import settings_table
+
+    for side in SIDES:
+        d = study[side]
+        j, term, _turns, n, included = illustration(d)
+        assert term == d["formula"]["terms"][j]
+        assert 0 <= n <= 5 and 0 <= included <= 5
+        assert LABELS[term["metric"]][1] in article
+        assert settings_table(d["curves"]) in guide
     html = (artifacts / metadata.TOOL).read_text(encoding="utf-8")
     data = json.loads(
         re.search(r'<script id="data" type="application/json">(.*?)</script>', html, re.S)[1]
@@ -1038,7 +1048,6 @@ def test_paper_and_readme_share_abstract(artifacts, study):
 
 def test_training_weights_distinguish_new_us_and_international_data(artifacts, study, pages):
     mix = study.training_mix
-    pdf = section(PdfReader(artifacts / metadata.PDF), "source_map").extract_text()
     cohorts = pages["docs/cohorts.md"]
     for side in SIDES:
         train = study.participation[side]["sources"]["development"]
@@ -1051,9 +1060,8 @@ def test_training_weights_distinguish_new_us_and_international_data(artifacts, s
         internal = study.participation[side]["balanced"]["audit"]
         assert sum(internal["shares"].values()) == pytest.approx(1.0)
         assert len(internal["countries"]) <= study.country_count
-        countries = section(PdfReader(artifacts / metadata.PDF), "country_results").extract_text()
-        assert f"{internal['shares']['United States']:.1%}" in countries
-        assert "Kitano" in pdf and "Utano" in pdf
+        assert "Kitano" in cohorts and "Utano" in cohorts
+        assert set(internal["shares"]) == set(internal["countries"])
         for country in {r["country"] for r in train.values()} - {"United States"}:
             assert mix[country][side]["share"] == pytest.approx(
                 sum(row["share"] for row in train.values() if row["country"] == country)
@@ -1092,7 +1100,7 @@ def test_readme_path_through_the_paper(artifacts, study):
     assert "Entries left" not in body and "RESULTS AT A GLANCE" not in body
     assert all(f"{v:,}" not in body for v in study.survivors if v > 1000)
     order = [f.__name__ for f in manuscript.pages()]
-    ends = {12: "single", 20: "results", 21: "scorecard_women"}
+    ends = {12: "mortality_results", 20: "results", 21: "scorecard_women"}
     destinations = {
         ref.get_object()["/Contents"]: ref.get_object()["/Dest"][0]
         for ref in index["/Annots"]
@@ -1144,25 +1152,10 @@ def test_inventory_and_holdout_tables_agree_with_freeze(artifacts, study, pages)
     assert "@@" not in appendix
     for i, (_, n) in enumerate(zip(FILTERS, study.survivors, strict=True)):
         start = f"{study.survivors[i - 1]:,}" if i else "—"
-        prev = study.editions["baseline"]
-        if i < 10:
-            from lwc.editions import aligned
-
-            old = aligned(prev["counts"])[i]
-            if old is None:
-                assert i in (3, 4) and f"| — | {n:,} | New filter |" in history
-            else:
-                assert f"| {old:,} | {n:,} | {n - old:+,} |" in history
-        else:
-            sex = study.sex_counts[f"r{i}"]
-            assert " | ".join(str(sex[k]) for k in (*SIDES, "either", "both")) + " |" in history
         if i >= 2:
             lost = study.survivors[i - 1] - n
-            assert (
-                f"| {start} | [{lost:,}]({metadata.reader(INFO, f'r{i}/lost')}) | [{n:,}]({metadata.reader(INFO, f'r{i}/kept')}) |"
-                in history
-            )
-        page = section(pdf, PAPER_CHAPTERS[i + 1] if i != 11 else "single")
+            assert f"| {start} | {lost:,} | {n:,} |" in history
+        page = section(pdf, PAPER_CHAPTERS[i + 1] if i != 11 else "mortality_results")
         body = " ".join(page.extract_text().split())
         if i <= 9:
             assert f"{n:,}" in body
@@ -1171,16 +1164,12 @@ def test_inventory_and_holdout_tables_agree_with_freeze(artifacts, study, pages)
                 assert f"{start} → {n:,} measurements" in body
         else:
             sex = study.sex_counts[f"r{i}"]
-            assert f"Step {i + 1} / {start} considered" in body
-            assert f"{sex['men']} in men {sex['women']} in women {n} in either sex" in body
-    men, women = (
-        sum(t["sex"] == sex and "shared_test" not in t for t in study.single.values())
-        for sex in (1, 2)
-    )
-    assert f"{men} tests in men and {women} in women" in appendix
-    assert f"{men} distinct signals in men and {women} in women" in " ".join(
-        section(pdf, "single").extract_text().split()
-    )
+            assert sex == study.evidence.count(i + 1)
+            if i == 11:
+                assert f"{sex['men']} {sex['women']} {n}" in body
+            else:
+                assert f"Step {i + 1} / {start} considered" in body
+                assert f"{sex['men']} in men {sex['women']} in women {n} in either sex" in body
     results = section(pdf, "results").extract_text()
     direct = section(pdf, "direct").extract_text()
     for side in SIDES:
@@ -1200,27 +1189,19 @@ def test_inventory_and_holdout_tables_agree_with_freeze(artifacts, study, pages)
             f"{side.title()} Selected {study.n_inputs(side)} {observed['n']:,} "
             f"{observed['deaths']:,} {observed['pairs']:,} {printed_interval(observed['estimates'].get('small'))}"
         ) in line
-        partial = study.participation[side]["direct"]
-        if side == "men":
-            assert observed["n"] > 0 and not partial["omitted"]
-            same = a["matched_ninety"]
-            assert same["n"] <= observed["n"] and same["pairs"] > 0
-            assert f"the {same['n']:,} men who had every test for both panels" in line
-            assert printed_interval(same["deltas"]["ninety"], "diff") in line
-        else:
-            assert observed["n"] == 0 and partial["omitted"] == [135]
-            assert f"No woman had all {study.n_inputs(side)} readings" in line
-            group = partial["results"]
-            assert f"{group['n']:,} women we had every reading except sedimentation rate" in line
-            assert f"{group['estimates']['observed_sum']['c']:.3f}" in line
-            assert (
-                printed_interval(group["deltas"]["reconstructed-observed_sum"], "diff", 4) in line
-            )
-            assert f"{group['pairs']:,} pairs" in line
+        coverage = a["coverage"]["small"]
+        assert coverage["complete"] == observed["n"]
+        assert coverage["fields"] == study.n_inputs(side)
+        assert coverage["terms"] == len(study[side]["formula"]["terms"])
+        chapter = pages["docs/performance.md"]
+        assert (
+            f"| {side.title()} | {study.n_inputs(side)} | {observed['n']:,} | {observed['deaths']:,} | {observed['pairs']:,} |"
+            in chapter
+        )
         n = study[side]["path"]["thresholds"]["90"]
         alt = a["budgets"][n - 1]["measured"]
-        assert alt["n"] > 0 and f"{alt['n']:,}" in direct
-        assert f"{alt['estimates']['small']['c']:.3f}" in direct
+        assert f"{alt['n']:,}" in direct
+        assert printed_interval(alt["estimates"].get("small")) in line
 
 
 def test_sample_counts_and_linked_tables(artifacts, study, pages):
@@ -1260,47 +1241,28 @@ def test_sample_counts_and_linked_tables(artifacts, study, pages):
             for key in ("examined", "linked")
         ]
         assert f"| {counts[0]:,} | {counts[1]:,} |" in cohorts
+
+
+def test_age_adjustment_and_support_are_reported(artifacts, study, pages):
+    chapter = pages["docs/sensitivity.md"]
     for side in SIDES:
         for sample in ("audit", "later"):
-            comp = study.editions["baseline"]["paired"][side][sample]["all"]
-            assert (
-                interval(comp["deltas"]["current-prior"], "diff", 4)
-                in pages["docs/screen-history.md"]
-            )
-
-
-def test_curve_uncertainty_and_separate_clinical_checks(artifacts, study, pages):
-    strict = study.robustness["strict_turns"]
-    checks = pages["docs/sensitivity.md"]
-    counts = strict["clinical"]
-    assert "## Uncertain tails" in checks
-    assert (
-        "| Both sides required | "
-        + " | ".join(str(counts[k]) for k in (*SIDES, "either", "both"))
-        + " |"
-        in checks
-    )
+            check = study.age_checks[side][sample]
+            assert check["pairs"] == study[side][sample]["all"]["pairs"]
+            assert check["matched"]["pairs"] <= check["pairs"]
+            for score in ("age", "quadratic", "cyclic", "clock"):
+                assert interval(check["adjusted"][score]) in chapter
+            assert interval(check["matched"]["estimate"]) in chapter
     direction = pages["docs/direction.md"]
-    assert f"would leave {counts['either']} of the {study.survivors[12]} biomarkers" in direction
-    page = " ".join(
-        section(PdfReader(artifacts / metadata.PDF), "direction").extract_text().split()
-    )
-    assert f"{counts['either']} in either sex" in page
-    for r in strict["tests"]:
-        if r["changed"]:
-            assert metadata.reader(INFO, f"test/{r['metric']}/{SIDES[r['sex'] - 1]}") in checks
-    plateau = study.turn_checks["cases"]["plateau"]
-    result = f"{plateau['shapes']['tails']} of {plateau['simulations']}"
-    assert result in direction and result in pages["docs/criteria.md"]
-    rows = study.robustness["transfer"]["Mayo-PBC"]["checks"]
-    assert len([r for r in rows if r["sex"] == 2]) == 2
-    for r in rows:
-        if r["sex"] == 2:
-            assert r["estimates"]["fixed"]["lo"] > 0.5
-        assert (
-            f"| {r['n']:,} | {r['deaths']:,} | {r['pairs']:,} | {interval(r['estimates']['fixed'])} |"
-            in pages["docs/cohorts.md"]
-        )
+    assert "99 sources from Step 9" in direction
+    for vote in ("aligned", "opposite", "silent"):
+        assert f"#step-13/{vote}" in direction
+    e = study.evidence
+    for sex in (1, 2):
+        for k in e.set(12, sex):
+            review = e.reviews[k, sex]
+            assert (k in e.set(13, sex)) == (review["judgment"] != "opposite")
+            assert e.rows[k, sex]["q"] <= 0.05
 
 
 def test_edition_comparisons_dont_report_changed_methods_as_lost_measurements():
@@ -1317,66 +1279,32 @@ def test_refits_comparable_and_reported(artifacts, study, pages):
     from lwc.editions import validate
 
     compare = study.editions
-    validate(compare)
+    validate(compare, archived=True)
     stale = deepcopy(compare)
     stale["community"]["paired"]["women"]["audit"]["all"]["n"] += 1
     with pytest.raises(ValueError, match="overlap"):
-        validate(stale)
+        validate(stale, archived=True)
 
-    pdf = PdfReader(artifacts / metadata.PDF)
-    appendix = " ".join(section(pdf, "refits").extract_text().split())
-    chapter = pages["docs/screen-history.md"]
-    assert compare["baseline"]["edition"] not in appendix
-    previous = compare["baseline"]["edition"]
-    preview = build.pages(dict(INFO, version=previous, date=previous[1:11]), study)[
-        "docs/screen-history.md"
-    ]
-    assert f"| Result | {previous} | Unreleased preview |" in preview
-    assert f"| Result | {previous} | {previous} |" not in preview
-    assert "No patient cohorts" in appendix and "Omit sources 86–100" in appendix
-    from paper.contrasts import conclusion
-
-    assert conclusion(compare) in appendix
-    assert conclusion(compare) in pages["docs/sensitivity.md"]
-    for alt in ("community", "documents"):
-        for sex in SIDES:
-            for sample in ("audit", "later"):
-                row = compare[alt]["paired"][sex][sample]["all"]
-                change = row["deltas"]["current-prior"]
-                if change["lo"] > 0 or change["hi"] < 0:
-                    assert f"{abs(change['diff']):.4f}" in conclusion(compare)
-                    assert f"{row['earlier_deaths']:,} deaths" in conclusion(compare)
-    for label, alt in ((compare["baseline"]["edition"], "baseline"), (INFO["version"], "current")):
-        for side in SIDES:
-            fit = compare[alt][side]
-            q = fit["audit"]["measured"]
-            counts = fit["training"]
-            assert (
-                f"| {label} | {side.title()} | {counts['90']} | {counts['95']} | {counts['99']} | {len(fit['whole'])} |"
-                in chapter
-            )
-            assert (
-                f"| {label} | {side.title()} | {len(fit['fields'])} | {fit['audit']['all']['n']:,} | {q['n']:,} | {q['deaths']:,} | {q['pairs']:,} | {interval(q['c'], n=4)} |"
-                in chapter
-            )
-    for alt in ("baseline", "community", "documents", "current"):
-        record = compare[alt]
-        if alt != "baseline":
-            assert str(record["sex"][-1]["either"]) in appendix
-        for side in SIDES:
-            years = record[side]["example"]["years"]
-            assert f"{years:.2f}" in chapter
-            if alt != "baseline":
-                assert f"{years:.1f} y" in appendix
-            if alt == "current":
+    chapter = pages["docs/sensitivity.md"]
+    for side in SIDES:
+        for sample in ("community", "us"):
+            fit = study.participation[side]["refit_" + sample]
+            if fit["unsupported"]:
+                assert all(study.names[k] in chapter for k in fit["unsupported"])
                 continue
-            for sample in ("audit", "later"):
-                paired = record["paired"][side][sample]["all"]
-                effect = interval(paired["deltas"]["current-prior"], "diff", 4)
-                assert effect in chapter
-                if alt != "baseline":
-                    assert f"{paired['n']:,}" in appendix and f"{paired['pairs']:,}" in appendix
-                    assert " ".join(effect.split()) in appendix
+            comparison = fit["tests"]["pooled"]
+            assert f"{comparison['n']:,}" in chapter
+            for label in ("all", "same", sample):
+                assert interval(comparison["estimates"][label]) in chapter
+            change = comparison["deltas"]["same-" + sample]
+            assert interval(change, "diff", 4) in chapter
+            assert change["diff"] == pytest.approx(
+                comparison["estimates"]["same"]["c"] - comparison["estimates"][sample]["c"]
+            )
+    from paper.behavior import history
+
+    preview = history(study, dict(INFO, version="v2026-12-25.5"))
+    assert "| v2026-12-25.5 | Preview |" in preview
 
 
 def test_reference_requires_the_linked_heading_in_the_generated_edition():
@@ -1413,13 +1341,11 @@ def test_intro_compares_designs_not_cross_cohort_performance(artifacts, study, p
     assert "≈1.2 billion readings*" in rows
     assert "variant IDs and CpG sites in two catalogues" in rows
     assert f"{study.survey_count} · {study.country_count} countries" in rows
-    assert "CRELES" in section(pdf, "source_map").extract_text()
-    assert "US studies" in section(pdf, "country_results").extract_text()
+    assert "CRELES, original cohort · Costa Rica" in pages["docs/cohorts.md"]
     for side in SIDES:
-        delta = study.participation[side]["refit_us"]["tests"]["pooled"]["deltas"]["all-us"]
-        assert " ".join(interval(delta, "diff", 4).split()) in " ".join(
-            section(pdf, "country_results").extract_text().split()
-        )
+        delta = study.participation[side]["refit_us"]["tests"]["pooled"]["deltas"]["same-us"]
+        assert f"| {side.title()} | US only |" in pages["docs/sensitivity.md"]
+        assert interval(delta, "diff", 4) in pages["docs/sensitivity.md"]
     refs = " ".join(section(pdf, "references").extract_text().split())
     assert f"{study.source_count:,} manifest entries include two catalogues of ECG files" in refs
     assert f"{study.screen['raw']:,} individual entries" in " ".join(

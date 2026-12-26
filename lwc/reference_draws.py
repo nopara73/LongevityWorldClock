@@ -9,7 +9,7 @@ import numpy as np
 from scipy.interpolate import PPoly
 from scipy.special import log_ndtr, ndtri_exp
 
-from .inputs import lorentz
+from .inputs import DIRECT, lorentz
 from .rank import weights
 from .reconstruct import age_basis, fit_trends, predict
 from .score import formula
@@ -29,6 +29,8 @@ HB, HCT, RBC, MCV, MCH = 100, 101, 102, 103, 104
 WBC, LYMPHOCYTES = 108, 972
 CALCIUM, ALBUMIN, TOTAL_PROTEIN, ADJUSTED = 115, 123, 124, 7235
 UACR, URINE_ALBUMIN = 118, 1239
+ARM, SKINFOLD, MUSCLE_ARM = 28, 474, 6628
+QT, QTC = 691, 545
 
 
 def age_parameters(z, train, w):
@@ -36,7 +38,7 @@ def age_parameters(z, train, w):
     if not train.age.between(20, 79).all() or train.sex.nunique() != 1:
         raise ValueError("Expected one development stratum aged 20–79")
     residual, coef = fit_trends(z, train, w, age=True)
-    basis = age_basis(train.age)
+    basis = age_basis(train.get("exam_age", train.age))
     grid = age_basis(np.arange(20, 80))
     means, spread = [], []
     for v, e, beta in zip(z.T, residual.T, coef[-grid.shape[1] :].T, strict=True):
@@ -72,6 +74,16 @@ def enforce_ratios(drawn, measured):
         drawn[k] = np.where(np.isfinite(reading), reading, drawn[k])
 
     with np.errstate(divide="ignore", invalid="ignore"):
+        if MUSCLE_ARM in drawn:
+            replace(MUSCLE_ARM, value(ARM) - np.pi * value(SKINFOLD) / 10)
+        if 7152 in drawn:
+            replace(7152, 10 * value(ALBUMIN) + 5 * value(LYMPHOCYTES))
+        if 105 in drawn:
+            replace(105, 100 * value(HB) / value(HCT))
+        if 7075 in drawn:
+            replace(7075, value(120) / value(119))
+        if 32 in drawn:
+            replace(32, value(WAIST) / value(21))
         if WWI in drawn or RELATIVE_GRIP in drawn:
             mass = value(MASS)
             if RELATIVE_GRIP not in drawn:
@@ -180,6 +192,9 @@ def implied_ingredients(values):
     """Some ingredients have no separate term. Bound their implied values in draws."""
     limits = {}
     for k, v, factor in (
+        # A Bazett correction fixes sqrt(ECG rate / 60). Bounding that
+        # ratio is equivalent to bounding the implied ECG rate, not pulse.
+        (QTC, QT, 1),
         (URINE_ALBUMIN, UACR, 100),
         (HCT, MCV, 10),
         (HB, MCH, 10),
@@ -257,12 +272,63 @@ def forced_nutrition_tail(x, features, limits, lost, sex):
     )
 
 
-def truncate_waist(z, rng, limits, waist, center, sd, factor):
-    """Transport one Gaussian coordinate while preserving its conditional law."""
-    bounds = waist.raw(limits)
-    # Use direct conditional draws for people whose allowable waist interval
-    # excludes the mean. Ordinary cases can use the joint rejection sampler.
-    rare = (bounds[:, 0] > center) | (bounds[:, 1] < center)
+def ingredient_bounds(x, features, lost):
+    """Invert each linear two-ingredient index with one recorded ingredient."""
+    limits, forced = {}, {}
+    if WAIST in lost:
+        limits[WAIST], forced = waist_limits(x, features, lost)
+    for index, first, second, a, b, intercept in (
+        (MUSCLE_ARM, ARM, SKINFOLD, 1, -np.pi / 10, 0),
+        (PULSE_PRESSURE, SBP, DBP, 1, -1, 0),
+        (ADJUSTED, CALCIUM, ALBUMIN, 1, -0.8, 3.2),
+        (7152, ALBUMIN, LYMPHOCYTES, 10, 5, 0),
+    ):
+        if index not in lost or (first in lost) == (second in lost):
+            continue
+        if first not in lost:
+            first, second, a, b = second, first, b, a
+        if second not in x:
+            continue
+        fixed = intercept + b * x[second][:, None]
+        lower, upper = np.sort((features[index].limits - fixed) / a, axis=1).T
+        raw = features[first].limits
+        lo, hi = np.fmax(lower, raw[0]), np.fmin(upper, raw[1])
+        outside = lo >= hi
+        limits[first] = np.column_stack((lo, hi))
+        if outside.any():
+            # No interval of positive probability. Preserve the direct reading
+            # and the identity. Only the derived term may use a tapered tail.
+            limits[first][outside] = raw
+            forced[index] = outside
+    return limits, forced
+
+
+def tail_limits(features, lost, mean, sd, restricted=None):
+    """Pick one necessary bound per person, before drawing any random numbers.
+
+    Transporting multiple coordinates in sequence would bias a correlated draw.
+    Pick the interval furthest from the conditional mean in standard deviations.
+    The final rejection step still checks every constraint jointly.
+    """
+    priority = np.zeros(len(mean))
+    pick = np.full(len(mean), -1)
+    limits = np.empty((len(mean), 2))
+    for j, k in enumerate(lost):
+        # Never condition on a proposal subsequently rounded or overwritten
+        # by a derived value. The event must constrain the latent draw itself.
+        if k not in DIRECT or k == 570:
+            continue
+        f = features[k]
+        bounds = restricted.get(k, f.limits) if restricted else f.limits
+        bounds = np.broadcast_to(f.raw(bounds), limits.shape)
+        distance = np.maximum(bounds[:, 0] - mean[:, j], mean[:, j] - bounds[:, 1]) / sd[j]
+        use = distance > priority
+        pick[use], priority[use], limits[use] = j, distance[use], bounds[use]
+    return pick, limits
+
+
+def truncate_coordinate(z, rng, bounds, center, sd, factor, rare):
+    """Transport a Gaussian coordinate, keeping the conditional law of the rest."""
     if not rare.any():
         return
     mu = center[rare, None]
@@ -306,7 +372,7 @@ class SurveySampler:
                 if v.notna().any():
                     self.ingredient_limits[k] = (float(v.min()), float(v.max()))
         _, z = self.standardize(values.loc[train.index])
-        self.means, self.sd = age_parameters(z, train[["sex", "wave", "age"]], weights(train))
+        self.means, self.sd = age_parameters(z, train, weights(train))
 
     def standardize(self, x):
         raw = np.column_stack([f.raw(x[k].to_numpy()) for k, f in self.features.items()])
@@ -384,10 +450,10 @@ class SurveySampler:
     def _fill(self, rng, x, ix, lost, mean, sd, factor, base, out):
         """Bound peak memory and replenish rejected draws for the same person."""
         n = out.shape[1]
-        limits, forced = None, {}
         subset = {k: v[ix] for k, v in x.items()}
-        if WAIST in lost:
-            limits, forced = waist_limits(subset, self.features, lost)
+        limits, forced = ingredient_bounds(subset, self.features, lost)
+        pick, bounds = tail_limits(self.features, lost, mean, sd, limits)
+        transport = {int(j): (factor.T @ factor)[j] for j in np.unique(pick) if j >= 0}
         outside = forced_nutrition_tail(
             subset, self.features, self.ingredient_limits, lost, self.sex
         )
@@ -407,16 +473,15 @@ class SurveySampler:
                 )
                 h = ix[rows]
                 z = rng.standard_normal((len(rows), take, len(lost))) @ factor + mean[rows, None, :]
-                if limits is not None:
-                    j = lost.index(WAIST)
-                    truncate_waist(
+                for j, covariance in transport.items():
+                    truncate_coordinate(
                         z,
                         rng,
-                        limits[rows],
-                        self.features[WAIST],
+                        bounds[rows],
                         mean[rows, j],
                         sd[j],
-                        (j, (factor.T @ factor)[j]),
+                        (j, covariance),
+                        pick[rows] == j,
                     )
                 observed = {k: v[h, None] for k, v in x.items() if k not in lost}
                 flags = {k: v[rows, None] for k, v in forced.items()}
@@ -439,14 +504,17 @@ class SurveySampler:
 
     def draw(self, values, ages, *, n, seed, ids=None, basic=False):
         """Return one row per respondent. The unadjusted option is an audit control."""
-        if not values.index.equals(ages.index) or not ages.between(18, 79).all():
+        if not values.index.equals(ages.index) or not ages.between(18, 80, inclusive="left").all():
             raise ValueError("Expected aligned reference observations aged 18–79")
-        if n < 1 or not ages.eq(ages.astype(int)).all():
-            raise ValueError("Positive draw count and completed years required")
+        if n < 1:
+            raise ValueError("Positive draw count required")
         ids = self.ids if ids is None else ids
         raw, z = self.standardize(values)
         # The mortality model's training range starts at age 20.
-        adj = self.means[np.maximum(ages.to_numpy(int), 20) - 20]
+        coordinate = np.clip(ages.to_numpy(float), 20, 79) - 20
+        base = coordinate.astype(int)
+        mix = (coordinate - base)[:, None]
+        adj = (1 - mix) * self.means[base] + mix * self.means[np.minimum(base + 1, 59)]
         known = np.isfinite(z)
         masks, inverse = np.unique(known, axis=0, return_inverse=True)
         groups = np.split(np.argsort(inverse, kind="stable"), np.cumsum(np.bincount(inverse))[:-1])

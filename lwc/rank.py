@@ -1,4 +1,4 @@
-"""Concordance within exact sex, wave and baseline-age strata.
+"""Age-adjusted concordance within sex and study wave.
 
 A pair contributes only if its shorter observed interval ends in death.
 The denominator and risk ties are identical for each model in a comparison.
@@ -11,6 +11,9 @@ import pandas as pd
 from scipy.special import expit, logit
 from scipy.stats import t
 
+from .balance import AgeBalance
+from .incidence import Followup
+
 
 def weights(frame):
     w = frame.weight.to_numpy(float)
@@ -19,50 +22,39 @@ def weights(frame):
     return w / frame.groupby("wave", sort=False).weight.transform("mean").to_numpy()
 
 
-def risk_sets(frame):
-    if frame.index.has_duplicates or frame.sex.nunique() != 1 or frame.sex.isna().any():
-        raise ValueError("Require one sex and unique participants")
-    age = frame.age.to_numpy()
-    time = frame.months.to_numpy(float)
-    event = frame.dead.to_numpy(float)
-    entry = frame.entry_months.fillna(0).to_numpy(float) if "entry_months" in frame else None
-    if entry is not None and (
-        not np.isfinite(entry).all() or (entry < 0).any() or (entry > time).any()
-    ):
-        raise ValueError("Invalid delayed entry")
-    wave = pd.factorize(frame.wave)[0]
-    if (
-        (age % 1 != 0).any()
-        or (wave < 0).any()
-        or not np.isfinite(time).all()
-        or (time < 0).any()
-        or not np.isin(event, [0, 1]).all()
-    ):
-        raise ValueError("Invalid matching or follow-up data")
-    order = np.lexsort((time, age, wave))
-    cut = np.flatnonzero((np.diff(age[order]) != 0) | (np.diff(wave[order]) != 0)) + 1
-    for group in np.split(order, cut):
-        if len(group) < 2:
-            continue
-        where = np.flatnonzero(event[group])
-        if not len(where):
-            continue
-        times = time[group]
-        after = np.searchsorted(times, times[where], side="right")
-        sizes = len(group) - after
-        npairs = sizes.sum()
-        if not npairs:
-            continue
-        i = np.repeat(group[where], sizes)
-        j = group[np.arange(npairs) + np.repeat(after - np.cumsum(sizes) + sizes, sizes)]
-        # A person sampled after the measurement is only at risk after
-        # entering the substudy. Death on a tied entry day is ambiguous.
-        if entry is not None and entry[group].any():
-            ok = ((entry[j] == 0) | (entry[j] < time[i])) & ((entry[i] == 0) | (entry[i] < time[i]))
-            if not ok.any():
+def risk_sets(rec, *, matched=None):
+    """All orderable deaths with overlapping observation, within waves.
+
+    The historical comparison alone supplies completed years for matching.
+    """
+    time = rec.time
+    for ids in rec.groups():
+        groups = [ids]
+        if matched is not None:
+            groups = [ids[matched[ids] == age] for age in np.unique(matched[ids])]
+        for group in groups:
+            if len(group) < 2:
                 continue
-            i, j = i[ok], j[ok]
-        yield i, j
+            group = group[np.argsort(time[group], kind="stable")]
+            where = np.flatnonzero(rec.dead[group])
+            if not len(where):
+                continue
+            times = time[group]
+            after = np.searchsorted(times, times[where], side="right")
+            sizes = len(group) - after
+            npairs = sizes.sum()
+            if not npairs:
+                continue
+            i = np.repeat(group[where].astype(np.int32), sizes)
+            j = group.astype(np.int32)[
+                np.arange(npairs) + np.repeat(after - np.cumsum(sizes) + sizes, sizes)
+            ]
+            if np.isfinite(rec.start[group]).any():
+                ok = rec.start[j] < time[i]
+                if not ok.any():
+                    continue
+                i, j = i[ok], j[ok]
+            yield i, j
 
 
 @dataclass(frozen=True)
@@ -71,11 +63,25 @@ class Pairs:
     later: np.ndarray
     w: np.ndarray
     n: int
+    adjustment: AgeBalance | None = None
+
+    def __post_init__(self):
+        # Check once, before reusing these indices in native loss calls.
+        if self.w.ndim != 1 or self.n < 0:
+            raise ValueError("Invalid pair dimensions")
+        for index in (self.earlier, self.later):
+            if (
+                index.shape != self.w.shape
+                or index.dtype.kind not in "iu"
+                or (len(index) and (index.min() < 0 or index.max() >= self.n))
+            ):
+                raise ValueError("Invalid participant index")
+            index.flags.writeable = False
 
     def selected(self, mask):
         if not np.any(mask):
             return None
-        return Pairs(self.earlier[mask], self.later[mask], self.w[mask], self.n)
+        return Pairs(self.earlier[mask], self.later[mask], self.w[mask], self.n, self.adjustment)
 
     def credits(self, score):
         score = np.round(np.asarray(score, dtype=float), 12)
@@ -113,19 +119,42 @@ class Pairs:
         )
 
 
-def pairs(frame, weighted=True):
-    blocks = list(risk_sets(frame))
+def pairs(frame, weighted=True, *, adjustment="frozen"):
+    if not len(frame):
+        return None
+    rec = Followup.read(frame)
+    matched = frame.age.to_numpy() if adjustment == "historical" else None
+    blocks = list(risk_sets(rec, matched=matched))
     if not blocks:
         return None
-    i, j = map(np.concatenate, zip(*blocks, strict=True))
+    if adjustment == "train":
+        adjustment = AgeBalance.fit(frame)
+    elif adjustment == "frozen":
+        if np.ptp(rec.age) == 0:
+            adjustment = AgeBalance.flat(frame.sex.iloc[0])
+        else:
+            adjustment = AgeBalance.frozen(frame.sex.iloc[0])
     w = weights(frame) if weighted else np.ones(len(frame))
-    return Pairs(i, j, w[i] * w[j], len(frame))
+    if matched is None:
+        if not isinstance(adjustment, AgeBalance):
+            raise ValueError("A training-only age model is required")
+        eta = adjustment.evaluate(rec, frame.sex.iloc[0])
+    else:
+        adjustment = None
+    parts = []
+    for i, j in blocks:
+        mass = w[i] * w[j]
+        if adjustment is not None:
+            mass *= 2 * expit(eta[j] - eta[i])
+        parts.append(mass)
+    i, j = map(np.concatenate, zip(*blocks, strict=True))
+    return Pairs(i, j, np.concatenate(parts), len(frame), adjustment)
 
 
 class Cluster:
     """Build the PSU index from the source design, including zero-contribution units."""
 
-    def __init__(self, frame, universe, p):
+    def __init__(self, frame, universe, p=None, *, events=None):
         ids = ["wave", "stratum", "psu"]
         units = universe.loc[universe.wave.isin(frame.wave.unique()), ids].drop_duplicates()
         if units.isna().any().any():
@@ -136,7 +165,7 @@ class Cluster:
             raise ValueError("Domain unit is outside sample frame")
         self.strata = units.groupby(["wave", "stratum"], sort=False).ngroup().to_numpy()
         self.count = np.bincount(self.strata)
-        self.event_units = len(np.unique(self.which[p.earlier]))
+        self.event_units = len(np.unique(self.which[p.earlier if events is None else events]))
         self.single = int((self.count == 1).sum())
         self.df = int(min(self.event_units - 1, len(units) - len(self.count) + self.single))
 
@@ -190,8 +219,10 @@ class Cluster:
         return dict(diff=delta, se=se, lo=delta - half, hi=delta + half)
 
 
-def compare(frame, universe, scores, contrasts=(), *, weighted=True, condition=None):
-    p = pairs(frame, weighted) if len(frame) else None
+def compare(
+    frame, universe, scores, contrasts=(), *, weighted=True, condition=None, adjustment="frozen"
+):
+    p = pairs(frame, weighted, adjustment=adjustment) if len(frame) else None
     if p is not None and condition is not None:
         p = p.selected(condition(p))
     if p is None:

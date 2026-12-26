@@ -3,7 +3,6 @@
 from lwc.inputs import FIELDS
 
 from .explorer import TIPS
-from .study import dataset, interval
 
 GUIDE = {
     **TIPS,
@@ -34,37 +33,22 @@ def measurements(study):
                 table.append(f"| {title} | {unit} | {hint} |")
         return "\n".join(table)
 
-    paired = [
-        "| Internal test | People | Deaths | Pairs | Best hand C | Both hands C | Difference (both − best), 95% CI |",
-        "|---|---:|---:|---:|---:|---:|---:|",
-    ]
-    for side, result in dataset("grip")["audit"].items():
-        e = result["estimates"]
-        delta = result["deltas"]["both-best"]
-        paired.append(
-            f"| {side.title()} | {result['n']:,} | {result['deaths']:,} | {result['pairs']:,} | "
-            f"{interval(e['best'])} | {interval(e['both'])} | {delta['diff']:+.3f} ({delta['lo']:+.3f}, {delta['hi']:+.3f}) |"
-        )
     statements = [
         "# What one reading means",
-        f"The [men’s equation](men.md) needs **{len(men)} readings** and the [women’s equation](women.md) needs **{len(women)}**. They share {len(shared)} readings. Both require peak expiratory flow. Men also need the volume exhaled in one second and two concentrations from the same urine sample.",
+        f"The [men’s equation](men.md) needs **{len(men)} readings** and the [women’s equation](women.md) needs **{len(women)}**. They share {len(shared)} readings.",
         "[Open the calculator](https://nopara73.github.io/LongevityWorldClock/) · [Who had every reading?](performance.md)",
         group("Both equations", shared),
         group("Also needed for men", men - shared),
         group("Also needed for women", women - shared),
         f"The calculator requires every reading. We had all of them in {study['men']['audit']['verified']['complete']:,} men and {study['women']['audit']['verified']['complete']:,} women in the internal test. [Direct evidence](performance.md)",
         "## Shared readings and differences between studies",
-        "**Shared inputs.** Both equations use waist on its own, divided by height and in several body shape calculations. Changing waist once recalculates every term that uses it. Height serves only as an ingredient.",
-        "**Nutritional risk.** Both equations use [the Geriatric Nutritional Risk Index](https://ajcn.nutrition.org/article/S0002-9165%2823%2929637-9/fulltext). We used measured standing height in the Lorentz equation. The original hospital study estimated height from knee height and age. That substitution would introduce age and is excluded here. Reference weight must be positive. Above that weight only the albumin term can change the index.",
-        "**Units.** Choose the unit on the report. Changing the unit keeps the typed number and changes its interpretation. The calculator multiplies inches by 2.54 to get centimetres, pounds by 0.45359237 to get kilograms, and divides glucose in mmol/L by 0.05551 to get mg/dL.",
+        "**Shared inputs.** Changing a reading recalculates every term that uses it. See [men](men.md) and [women](women.md) for the arithmetic.",
+        "**Units.** Choose the unit on the report. Changing the unit keeps the typed number and changes its interpretation. The calculator multiplies inches by 2.54 to get centimetres, and divides glucose in mmol/L by 0.05551 to get mg/dL.",
         "**Blood pressure.** In NHANES I and II we averaged the two seated readings and omitted the one taken lying down. We averaged two readings in Costa Rica and two or three in later US surveys. The Nomura file supplied a summary value. We could not check its individual readings.",
         "**Pulmonary function.** Use the [quality flags](https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2011/DataFiles/SPX_G.htm) for baseline tests. Continuous NHANES peak flow requires A or B quality for both FEV1 and FVC. NHANES III uses the reliability flag. The original Costa Rican cohort supplied the best of three peak-flow attempts. The research equipment, supervision and quality checks matter. Passing the access screen does not establish interchangeability with a consumer device.",
         "## Comparing research protocols",
-        "**Resting heart rate.** Both equations use a seated pulse count. [Paired readings](filters.md) show why an ECG value cannot simply replace it.",
-        "**Grip.** This test reached the panel search in men. Neither personal equation needs a grip reading. The [US survey](https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2011/DataFiles/MGX_G.htm) attempted three efforts per hand and identified valid trials. We used the strongest effort or, for combined grip, the sum of both hand maxima. [CRELES](cohorts.md) offered two attempts on the dominant hand. That can inform best grip only. The [paired check](../results/grip.json) compares the two US definitions and the survey's published sum.",
-        "If the strongest trials are 50 and 40 kgf, the best grip is **50**. The two-hand sum would be 90. The table compares the rankings in the same people in the two US survey waves with grip tests.",
-        "\n".join(paired),
-        "The intervals include differences in either direction. That leaves the two protocols distinct.",
+        "**Resting heart rate.** Both equations use a seated pulse count. The men’s equation also uses the ECG rate recorded with the QT interval to correct that interval for heart rate. [Paired readings](filters.md) show why these two inputs can differ.",
+        "**Grip.** The [US survey](https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2011/DataFiles/MGX_G.htm) attempted three efforts per hand. If the strongest valid trials are 50 and 40 kgf, best grip is **50 kgf** and combined grip is **90 kgf**. [CRELES](cohorts.md) offered two attempts on the dominant hand. That can inform best grip only.",
         "[Assays and units](assays.md) · [Sources and measurements](cohorts.md)",
         "These definitions describe study measurements. They do not prescribe medical tests or exertion.",
     ]

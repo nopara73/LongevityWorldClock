@@ -1,71 +1,33 @@
 """Generate the person-free selection supplement from the frozen evidence chain."""
 
-import re
 from html import escape
-from pathlib import Path
 
 from lwc.files import ROOT, lines, read_json
 from lwc.trace import Ledger
 
 from .steps import FILTERS
-from .study import SIDES, fixed, interval, value
+from .study import SIDES
 
 
 def criteria(study):
-    screen = study.screen
-    totals = screen["rounds"]
-    tests = [t for t in study.mortality["tests"] if "shared_test" not in t]
-    values = {
-        **screen,
-        **screen["decisions"],
-        **{f"corrected_{k}": v for k, v in screen["corrections"].items()},
-        **study.mortality["summary"],
-        **{f"n{i}": n for i, n in enumerate(totals)},
-        **{f"drop{i}": totals[i - 1] - totals[i] for i in range(2, len(totals))},
-        **{f"tests_{s}": sum(t["sex"] == i for t in tests) for i, s in enumerate(SIDES, 1)},
-        "sources": len(lines("sources")),
-        "sim_people": study.turn_checks["n"],
-        "sim_units": study.turn_checks["units"],
-        "n10": study.sex_counts["r10"]["either"],
-        "unsupported": sum(t["p"] is None for t in tests),
-    }
-    template = Path(__file__).with_name("criteria.md.in").read_text(encoding="utf8")
-    cases = study.turn_checks["cases"]
-    shapes = [
-        "| Actual effect | Rising | Falling | Dip | Peak | Flat |",
-        "|---|---:|---:|---:|---:|---:|",
-    ]
+    from .steps import STEPS
+
     rows = [
-        "| Simulated effect | Detected / simulated | Fraction (95% interval) | Mean C |",
-        "|---|---:|---:|---:|",
+        "# How the candidate list narrowed",
+        "Each row links to the rule and its evidence. Until Step 2 we count individual names. From Step 11 a reading can survive for just one sex. The last column counts it once if it survived in either.",
+        "| Step | Men | Women | Retained |\n|---|---:|---:|---:|",
     ]
-    for key, name in (
-        ("null", "None · continuous"),
-        ("binary_null", "None · binary"),
-        ("increasing", "Rising"),
-        ("trough", "U shape"),
-        ("peak", "Peak"),
-        ("j", "J shape"),
-        ("plateau", "Decline to a plateau"),
-    ):
-        case = cases[key]
-        n, total = case["detected"], case["simulations"]
-        if sum(case["shapes"].values()) != total or case["answered"] != total:
-            raise ValueError("Incomplete simulation results")
-        shapes.append(
-            f"| {name} | "
-            + " | ".join(str(case["shapes"][k]) for k in ("high", "low", "tails", "middle", "flat"))
-            + " |"
+    for i, (name, slug) in enumerate(STEPS[:13], 1):
+        record = study.evidence.count(i)
+        count = record["either"]
+        assert count == study.survivors[i - 1]
+        rows[-1] += (
+            f"\n| [{i}. {name}]({slug}.md) | {record.get('men', '—')} | {record.get('women', '—')} | {count:,} |"
         )
-        rows.append(
-            f"| {name} | {n} / {total} | {n / total:.1%} ({case['low']:.1%}–{case['high']:.1%}) | {case['mean_c']:.3f} |"
-        )
-    template = template.replace("@@sim_table@@", "\n".join(rows)).replace(
-        "@@sim_shapes@@", "\n".join(shapes)
-    )
-    values["spurious_dip"] = cases["plateau"]["shapes"]["tails"]
-    values["plateau_total"] = cases["plateau"]["simulations"]
-    return re.sub(r"@@(\w+)@@", lambda m: format(values[m[1]], ","), template)
+    rows += [
+        "[Individual decisions](eligibility.md) · [Fitting the score](fitting.md) · [Study design](analysis-plan.md)"
+    ]
+    return "\n\n".join(rows) + "\n"
 
 
 def cell(x):
@@ -74,7 +36,7 @@ def cell(x):
 
 def disposition(item):
     if item["exit"] is None:
-        return f"**Term {item['term']}**"
+        return f"Term {item['term']}"
     if item["exit"] in ("joint", "separate"):
         return item["reason"]
     if item["exit"] == "selection":
@@ -134,104 +96,32 @@ def href(url):
     return url.replace("(", "%28").replace(")", "%29").replace(" ", "%20")
 
 
-def ordering(t):
-    direction = t.get("direction")
-    if direction is None:
-        return "—"
-    ordering = {
-        "high": "Higher",
-        "low": "Lower",
-        "tails": "Both ends",
-        "middle": "Middle",
-        "flat": "Flat",
-    }[direction]
-    if t["bend"] is None:
-        return ordering
-    pivot = f"{value(t['bend'], 4)} {cell(t['unit'])}".strip()
-    return f"{ordering} · turn near {pivot}"
-
-
 def appendix(study):
-    rows = Ledger()
-    content = [
-        "# Mortality rankings and decisions",
-        "The first two tables show all measurements with linked observations, including tests where too few people could be compared. The [medical evidence](#medical-evidence) and the [disposition](#disposition) show how far each measurement went.",
-        "The higher risk column describes the curve fitted to all development observations. A turn marks a fitted peak or trough. Many turns have little evidence on one side. See the medical decisions below for these cases. Do not interpret a bend as a health target.",
-        "People and deaths count eligible development records. Pairs count only comparisons where both people were tested together outside the training folds. C is the survey-weighted fraction correct, with half credit for ties. Its 95% interval conditions on the fitted scores. The adjusted P instead tests the mean score difference, accounting for the freedom to learn a curve and for all tests within the sex. A dash means the data could not support an estimate. [Method and simulations](criteria.md#allowing-for-direction-and-shape) · [Study populations](cohorts.md)",
+    from research.records import probability
+
+    e = study.evidence
+    blocks = [
+        "# From the mortality test to the equations",
+        "Each row follows one linked measurement. The adjusted p-value accounts for trying different durations and testing many biomarkers. A dash means there was too little information for a test. Open a measurement for its survival curve and the evidence for the decision.",
+        "[All candidates reaching the data search](data-search.md) · [Statistical methods](../research/methods.md) · [Recommendation passages](../research/medical.md)",
     ]
     for i, side in enumerate(SIDES, 1):
-        tests = sorted((v for v in study.screening["tests"] if v["sex"] == i), key=keytext)
-        kept = sum(t["pass"] for t in tests)
-        n = sum(t["predicts"] for t in tests)
-        content.extend(
-            [
-                f"## {side.title()}",
-                f"Of {len(tests)} linked measurements, {n} passed the mortality test and {kept} also passed the medical evidence check. The {sum('shared_test' not in t for t in tests)} distinct tests count waist-to-height ratio and relative fat mass together. Within a sex the formulas use exactly the same information.",
-            ]
-        )
-        table = [
-            "| ID | Measurement | People / deaths / pairs | Higher risk | C (95% CI) | Adjusted P | First failure or use |",
-            "|---:|---|---:|---|---|---:|---|",
+        rows = [
+            "| Measurement | Records | Deaths | Adjusted p | Direction check | Result |",
+            "|---|---:|---:|---:|---|---|",
         ]
-        for t in tests:
-            k = t["metric"]
-            counts = " / ".join(f"{t[field]:,}" for field in ("n", "deaths", "pairs"))
-            p = "—" if t["p"] is None else ("&lt;0.0001" if t["q"] < 0.0001 else fixed(t["q"], 4))
-            verdict = disposition(rows.metric(k)[side])
-            table.append(
-                f"| {k} | {cell(t['name'])} | {counts} | {ordering(t)} | {interval(t) if t['c'] is not None else '—'} | {p} | {cell(verdict)} |"
+        for k in sorted(e.set(11, i), key=lambda k: study.names[k].casefold()):
+            t = study.single[i, k]
+            m = study.catalogue["metrics"][k]
+            verdict = disposition(m[side])
+            title = cell(m["name"])
+            p = probability(t["q"]) if t["p"] is not None else "—"
+            link = e.url + f"#metric/{k}"
+            rows.append(
+                f"| [{title}]({link}) | {t['n']:,} | {t['deaths']:,} | {p} | {t.get('judgment') or '—'} | {cell(verdict)} |"
             )
-        content.append("\n".join(table))
-    content.append("## Medical evidence")
-    content.append(
-        "We recorded the adverse direction or range separately, then compared it with the mortality results. A dash indicates that the preceding step gave us no clear signal to check. Most sources concern a disease or function. They cannot establish that changing a reading will change a person’s survival."
-    )
-    table = ["| Measurement | Expected concern and basis | Men | Women |", "|---|---|---|---|"]
-    for k in sorted(study.medical, key=lambda k: rows.data[k]["name"].casefold()):
-        r = study.medical[k]
-        expectation = " or ".join(
-            {
-                "high": "high",
-                "low": "low",
-                "tails": "both extremes",
-                "range": "outside a healthy range",
-                "unclear": "no clear direction",
-            }[u]
-            for u in r["expected"]
-        )
-        refs = " · ".join(f"[Source {j}]({href(url)})" for j, url in enumerate(r["sources"], 1))
-
-        def finding(t):
-            if not t or not t["predicts"]:
-                return "—"
-            return ("Keep" if t["pass"] else "Remove") + " · " + cell(t["medical_reason"])
-
-        verdicts = " | ".join(finding(study.single.get((sex, k))) for sex in (1, 2))
-        table.append(
-            f"| {k} · {cell(rows.data[k]['name'])} | **{expectation.capitalize()}**. {cell(r['reason'])} {refs} | {verdicts} |"
-        )
-    content.append("\n".join(table))
-    content.append("## Disposition")
-    content.append(
-        "Each row gives the first failed check or the role in the score. A term number refers to that sex’s public equation. A missing dataset is a limit of our [search](data-search.md). The reviews in the last column need not address mortality."
-    )
-    table = ["| ID | Measurement | Men | Women | Review |", "|---:|---|---|---|---|"]
-    reviews = {r["metric"]: r for r in lines("reviews")}
-    for item in sorted(rows.data.values(), key=keytext):
-        k = item["metric"]
-        detail = rows.metric(k)
-        sides = " | ".join(cell(disposition(detail[side])) for side in SIDES)
-        ref = reviews[k]["reference"]
-        rec = study.review_titles[ref]
-        label = cell(f"{rec['journal']} · {rec['year']}")
-        table.append(f"| {k} | {cell(item['name'])} | {sides} | [{label}]({href(ref)}) |")
-    content.extend(
-        [
-            "\n".join(table),
-            "[Measurement budgets](performance.md) · [Back to the project](../README.md)",
-        ]
-    )
-    return "\n\n".join(content) + "\n"
+        blocks += [f"## {side.title()}", "\n".join(rows)]
+    return "\n\n".join(blocks) + "\n"
 
 
 def search(study, info):
@@ -239,7 +129,12 @@ def search(study, info):
 
     archive = read_json(ROOT / "provenance" / "search-window.json")
     raw = {r["metric"]: r for r in lines("linkage")}
-    if set(raw) != set(study.screen["ids"]):
+    for row in study.availability:
+        if row["metric"] not in raw:
+            raw[row["metric"]] = dict(
+                search=row["name"], source=row.get("source"), detail=row["note"]
+            )
+    if {r["metric"] for r in study.availability} != set(study.screen["ids"]):
         raise ValueError("Missing linkage decisions")
     external = []
     for row in study.availability:

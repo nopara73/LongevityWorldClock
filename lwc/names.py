@@ -124,6 +124,17 @@ UNITS = {
 
 # Full measurement name for GitHub math, compact chart/table label, and unit.
 LABELS = {
+    21: ("Hip circumference", "Hip", "cm"),
+    36: ("Fat-free mass index (RFM estimate)", "Estimated FFMI", "kg/m²"),
+    142: ("Urine concentration (specific gravity)", "Urine specific gravity", "ratio"),
+    691: ("QT interval", "QT interval", "ms"),
+    847: ("Serum C-peptide", "C-peptide", "nmol/L"),
+    951: ("Fasting insulin", "Fasting insulin", "µIU/mL"),
+    1022: ("Lymphocyte percentage", "Lymphocytes", "%"),
+    1040: ("Monocyte percentage", "Monocytes", "%"),
+    1064: ("Prothrombin time", "Prothrombin time", "s"),
+    7075: ("AST-to-ALT ratio (De Ritis ratio)", "AST / ALT", "ratio"),
+    7234: ("International normalized ratio", "INR", "ratio"),
     7205: ("Occiput-to-wall distance", "Head-to-wall gap", "cm"),
     10: ("Body temperature", "Body temperature", "°C"),
     11: ("Breathing rate", "Breathing rate", "breaths/min"),

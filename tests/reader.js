@@ -85,17 +85,14 @@ for (const [k, r] of Object.entries(book.routes)) {
 for(const id of groupedByFamily.keys()){
     assert.match(showEntry(String(id)),/Search [0-9,]+ grouped labels/);
 }
-const newRows = catRows(0, "either", "edition");
-assert.deepEqual(newRows.map(t=>t.id).sort((a,b)=>a-b),book.editions.changes[0].added);
+const newRows = catRows(0, "either", "new");
+assert.deepEqual(newRows.map(t=>t.id).sort((a,b)=>a-b),
+    Object.values(book.raw).filter(r=>["Catalogue comparison", "Family review"].includes(r.origin) && !r.family)
+        .map(r=>r.raw).sort((a,b)=>a-b));
 for (const row of newRows) {
-    assert.ok(laterGroup(row.raw));
-    const cells=roundRows(row,0,"either","edition");
-    assert.equal(cells.length,roundHeads(0,"either","edition").length);
-    checked(cells.join(" "), "edition additions " + row.id);
-    if (row.raw.choices[0]?.decision==="alias") {
-        assert.match(cells[0],new RegExp("entry/"+row.id));
-        assert.match(cells[1],new RegExp("test/"+row.raw.choices[0].metric));
-    }
+    const cells=roundRows(row,0,"either","new");
+    assert.equal(cells.length,roundHeads(0,"either","new").length);
+    checked(cells.join(" "), "catalogue additions " + row.id);
 }
 const laterRows = catRows(0, "either", "backfilled");
 assert.equal(laterRows.length, book.counts.backfilled + book.counts.later_candidates);
@@ -136,26 +133,27 @@ assert.doesNotMatch(painfulLosses("screen","men"), /#test\/7074\/women/);
 for (const m of Object.values(measures)) {
     for (const side of people) {
         const t=m[side]?.mortality;
-        if (!t?.curve) continue;
-        const view = shapeTable(t);
-        assert.match(view, /Single measurement/);
-        assert.doesNotMatch(view,/NaN|undefined|six possible/);
-        for(const r of [t,...t.folds]){
-            const [lo,hi]=r.curve.support, coef=r.curve.coefficients;
-            assert.equal(peerScore(r.curve, lo-1),coef[0]);
-            assert.equal(peerScore(r.curve, hi+1),coef.at(-1));
-            const p=peerPoints(r,t.median);
-            const signs=p.slice(1).map(([x,y],j)=>y-p[j][1]).filter(a=>Math.abs(a)>1e-9).map(Math.sign);
-            assert.ok(signs.slice(1).filter((a,j)=>a!==signs[j]).length<=1);
+        if (!t) continue;
+        const v=book.survival[side][m.metric];
+        const view=survival(m,side,t);
+        checked(view,side+" "+m.metric);
+        if(t.p==null) {
+            assert.ok(v.missing);
+            continue;
         }
+        assert.match(view,/Partial R²/);
+        assert.equal(v.q,t.q);
+        assert.equal(v.w.month,t.winning.month);
+        assert.equal(v.months.length,v.tested);
+        const p=v.curve;
+        for (const [,y,lo,hi] of p) assert.ok(lo<=y && y<=hi);
+        const signs=p.slice(1).map(([,y],j)=>y-p[j][1]).filter(a=>Math.abs(a)>1e-9).map(Math.sign);
+        assert.ok(signs.slice(1).filter((a,j)=>a!==signs[j]).length<=1);
     }
 }
-for (const [side, offset] of [["men",64],["women",76]]) {
-    const ratio = measures[31][side].mortality, rfm = measures[6636][side].mortality;
-    assert.equal(rfm.shared_test,31);
-    assert.match(shapeTable(rfm),/counts as one test/);
-    for (const x of [0.2,0.32,0.45,0.6,0.85,1.2])
-        assert.ok(Math.abs(peerScore(ratio.curve,x) - peerScore(rfm.curve,offset - 20/x)) < 1e-12);
+for (const side of people) {
+    assert.deepEqual(book.survival[side][31].curve,book.survival[side][6636].curve);
+    assert.match(showMetric(6636, side),/shared test on the ratio scale/);
 }
 for (const [k,old] of Object.entries(book.retired)){
     const html=showMetric(k);
@@ -164,7 +162,7 @@ for (const [k,old] of Object.entries(book.retired)){
 }
 assert.match(showMetric(9),/How closely did two methods agree/);
 assert.match(showMetric(558),/#test\/9/);
-assert.match(showMetric(27, "men"),/Higher risk/);
+assert.match(showMetric(27, "men"),/Review the numerical comparisons/);
 assert.match(showMetric(52),/Cooper Center/);
 assert.match(showMetric(6693),/Established proxy/);
 for(let i=0;i<roundNames.length;++i) checked(quick(i), "step "+(i+1)+" examples");
@@ -273,15 +271,19 @@ for (const side of people) {
             assert.ok(Math.abs((calc.score-full) - (row.sum-initial.sum))<1e-10);
         }
         if (key === "waist") {
-            assert.equal(terms.length,5);
+            assert.ok(terms.length>=2);
             assert.ok(values.some(r => r.sum !== initial.sum));
         }
-        if (key === "albumin") assert.ok(terms.some(t => t.metric === 7482));
+        if (key === "albumin" && profile.terms.some(t=>t.metric===7482)) assert.ok(terms.some(t => t.metric === 7482));
         checked(combinedTable(profile,key),side+" shared "+key);
     }
     for (let i = 1; i <= data.example.terms.length; i++) {
         checked(ageExample(side, data, i), side + " example " + i);
-        checked(bends(side, data, i), side + " curve " + i);
+        const curvePage = bends(side, data, i);
+        checked(curvePage, side + " curve " + i);
+        const setting = data.curves.settings[i - 1];
+        assert.equal(curvePage.includes("Folds with pairs"), !setting.supported);
+        assert.equal(curvePage.includes("SE of gap to best"), setting.supported);
     }
     for (const row of data.path.development_path)
         checked(sizeStory(side, data, row.budget), side + " " + row.budget);

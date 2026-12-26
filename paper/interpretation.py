@@ -42,18 +42,13 @@ def notes(study, link):
     overall = p["total"]
     yes, no = overall["positive"], overall["negative"]
     joint = p["contrast"]
-    by_term = {a["metric"]: a["gap"] for a in joint["contributions"]}
-    if not {123, 7482} <= by_term.keys() or yes["complete"] or no["complete"]:
-        raise ValueError(
-            "Revisit which terms, if any, explain the pregnancy contrast and its measured coverage."
-        )
-    share = (by_term[123] + by_term[7482]) / joint["gap"]
+    largest = max(joint["contributions"], key=lambda r: abs(r["gap"]))
     rows = [
         "# When the clock gives an unexpectedly high reading",
         "",
         "## Pregnancy",
         "",
-        "The women’s equation gives unusually high readings during pregnancy. **We would not use it during pregnancy.**",
+        "**The clock is unsuitable during pregnancy.** These results show how the equation responds to a physiological state outside its intended use.",
         "",
         f"Among {yes['n']:,} pregnant women aged 20–44, the median reading was **{yes['median']:.1f} years**. "
         f"Among {no['n']:,} women who were not pregnant, it was **{no['median']:.1f}**. The difference was large even within narrower age groups.",
@@ -73,10 +68,9 @@ def notes(study, link):
             f"We checked the US National Health and Nutrition Examination Survey (NHANES) from 1999 to 2018. "
             f"Of {p['examined']:,} women aged 20–44 at examination, we set aside {p['unknown']:,} without a definite "
             f"[pregnancy classification]({STATUS}). We used the public codes for pregnancy at examination, restricting this comparison to women also aged 20–44 at interview. "
-            f"No woman had a complete panel. We estimated {yes['missing_term_fraction']:.1%} of the terms for pregnant women and {no['missing_term_fraction']:.1%} for the other women.",
+            f"We had complete panels for {yes['complete']:,} and {no['complete']:,} participants respectively. We estimated {yes['missing_term_fraction']:.1%} of the terms for pregnant women and {no['missing_term_fraction']:.1%} for the other women.",
             "",
-            f"Two terms in the women’s equation use blood albumin. One uses the concentration directly. The [Geriatric Nutritional Risk Index](women.md) also combines it with weight and height. "
-            f"Together those terms accounted for {share:.1%} of the difference in **mean score**. The conversion to years is nonlinear, so that fraction does not apply to the difference in median years.",
+            f"The largest difference in mean score contribution came from {LABELS[largest['metric']][0]} ({largest['gap']:+.4f}). The conversion to years is nonlinear. The contribution cannot be translated into a fixed number of years.",
             "",
             "These were different people, with different ages and circumstances. We did not follow the same women through pregnancy. "
             "This comparison cannot tell us what pregnancy did to mortality risk or how any one person aged.",
@@ -97,22 +91,12 @@ def notes(study, link):
                 "Score decomposition and reference checks cover different participants"
             )
         rows.append(
-            f"| {side.title()} | {r['n']:,} | {r['upper']:,} | {a['over_80']:.1%} | {a['complete']:,} | {a['survival']['deaths']:,} | {interval(a['survival']['estimates']['score'])} |"
+            f"| {side.title()} | {r['n']:,} | {r['upper']:,} | {a['over_80']:.1%} | {a['complete']:,} | {a['survival']['deaths']:,} | {interval(a['survival']['estimates'].get('score'))} |"
         )
-    young = study.reference["men"]["checks"]["young"]
-    verified = young["supported_distribution"]
-    if study.reference["women"]["checks"]["young"]["complete"] or not verified:
-        raise ValueError("Recheck measured coverage at 18–19")
     rows.extend(
         [
             "",
-            f"A high reading was possible even without missing tests. Among the {verified['n']:,} men with every reading measured and within the fitting ranges, "
-            f"{verified['over_80']:.1%} scored above 80. Their mortality C-index was {interval(young['supported_survival']['estimates']['score'])}. "
-            "No woman this age had every reading measured. The populations differ, so we cannot attribute the gap to estimation.",
-            "",
-            "The largest contribution in men came from resting pulse. In women, upper arm circumference and the two terms using albumin stood out. "
-            "We grouped people by the score itself. That can explain the arithmetic of a high reading, but it provides no independent evidence that any term predicted death. "
-            "All three intervals for mortality ranking include chance. We also lack consistent public pregnancy data at 18–19, so the comparison above cannot explain these results.",
+            "We grouped people by the score itself. The arithmetic can show which contributions made a score high. It cannot independently establish that any term predicted death. Public pregnancy data at 18–19 were incomplete.",
             "",
             "## Which measurements made the difference?",
             "",

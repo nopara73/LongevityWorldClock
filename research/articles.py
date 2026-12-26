@@ -423,10 +423,10 @@ def conflicts(e):
     return "\n".join(lines)
 
 
-def direction(e):
+def direction(e, *, integrated=False):
     total = len(e.reviews)
     tallies = Counter(r["judgment"] for r in e.reviews.values())
-    return f"""# {TITLES["direction"]}
+    article = f"""# {TITLES["direction"]}
 
 Just because people with higher readings lived longer doesn’t mean raising yours would help.
 
@@ -443,8 +443,17 @@ Of {total} relationships, we found [opposing advice in {tallies["opposite"]}]({e
 [Compare the two readings](../research/agreement.md) · [See the passages and decisions](../research/medical.md)
 
 {ending(e, 13)}
+"""
+    if integrated:
+        return (
+            article.rstrip() + "\n\n[Next → Count the readings behind each biomarker](model.md)\n"
+        )
+    return (
+        article.rstrip()
+        + f"""
 
 The [published equations]({e.source}) use the [screening that produced them]({e.source.replace("/tree/", "/blob/")}/docs/direction.md).
 
 [Continue with the published clock → {e.clock}, Step 14]({e.source.replace("/tree/", "/blob/")}/docs/model.md)
 """
+    )

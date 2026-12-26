@@ -109,9 +109,14 @@ def training_mix(participation, previous):
 class Study:
     def __init__(self):
         self.sides = SIDES
-        self.screen = dataset("screen")
-        if self.screen.get("sensitivity"):
-            raise ValueError("A sensitivity fit cannot be the release")
+        from lwc.eligibility import verify
+        from research.records import released
+
+        verify()
+        self.evidence = released()
+        self.screen = self.evidence.early.screen
+        self.catalogue = self.evidence.early.catalogue
+        self.screen["ids"] = sorted(r["metric"] for r in self.evidence.early.availability)
         self.catalogue_additions = sum(
             r.get("origin") in ("Catalogue comparison", "Family review") and "family" not in r
             for r in lines("inventory")
@@ -163,27 +168,21 @@ class Study:
         self.country_count = len({row["country"] for row in fit_sources})
         self.linked = sum(t["linked"] for t in self.coverage["waves"])
         self.deaths = sum(t["deaths"] for t in self.coverage["waves"])
-        self.screening = dataset("screening")
-        from lwc.age import counts
-
-        self.availability = dataset("availability")
-        self.mortality = dataset("mortality")
-        self.sex_counts = {
-            "r10": counts(
-                [q for row in self.availability for q in row["by_sex"]], lambda r: r["available"]
-            ),
-            "r11": self.mortality["summary"],
-            "r12": self.screening["summary"],
+        self.availability = self.evidence.early.availability
+        self.screening = self.evidence.study
+        self.sex_counts = self.evidence.early.sex_counts
+        cited = {
+            review["reference"]
+            for m in self.catalogue["metrics"].values()
+            if (review := m["decisions"].get(9)) and review.get("reference")
         }
-        self.medical = {x["metric"]: x for x in lines("medicine")}
+        self.review_titles = {url: self.review_titles[url] for url in sorted(cited)}
         self.methods = dataset("methods")
         self.editions = read_json(ROOT / "provenance" / "edition-comparison.json")
         self.source_check = read_json(ROOT / "provenance" / "source-check.json")
         self.decision_history = read_json(ROOT / "provenance" / "decision-history.json")
         self.ecg = dataset("ecg")
-        self.robustness = dataset("robustness")
-        self.turn_checks = dataset("turn-checks")
-        self.supplement = dataset("supplement")
+        self.age_checks = dataset("age-checks")
         self.tuning = dataset("tuning")
         self.reference = dataset("reference")
         self.limits = dataset("interpretation")
@@ -193,18 +192,18 @@ class Study:
         self.changes = read_json(ROOT / "provenance" / "screening-revision.json")
         self.behavior = self.changes["study"]
         self.revision = read_json(ROOT / "provenance" / "revision-comparison.json")
-        from lwc.catalogue import POSITION, assessment
+        from lwc.catalogue import POSITION
 
-        # Use the judgments on the measurements in this edition. An assay's
-        # persistence or severity does not decide which list it belongs to.
-        _, stages, _, votes = assessment()
         # A quoted example may have left before the step that discusses it.
         self.first_exclusion = {
-            metric: step
-            for step in range(3, len(stages) + 1)
-            for metric in stages[step - 2] - stages[step - 1]
+            k: r["exit"] + 1 for k, r in self.catalogue["metrics"].items() if r["exit"] is not None
         }
-        decisions = votes[POSITION["behavior"]]
+        pos = POSITION["behavior"]
+        decisions = {
+            k: m["decisions"][pos]
+            for k, m in self.catalogue["metrics"].items()
+            if pos in m["decisions"]
+        }
         self.entered_volition = set(decisions)
         self.passed_volition = {k for k, v in decisions.items() if v["allow"]}
         self.incidental = sorted(
@@ -225,7 +224,7 @@ class Study:
             set(self.screen["ids"]) - set(self.editions["baseline"]["reviewed"])
         )
         self.single = {(i["sex"], i["metric"]): i for i in self.screening["tests"]}
-        self.names = {i["metric"]: i["name"] for i in dataset("availability")}
+        self.names = {k: m["name"] for k, m in self.catalogue["metrics"].items()}
         self.data = {}
         for sex, side in enumerate(SIDES, 1):
             path = dataset("path-primary-" + side)
@@ -270,6 +269,61 @@ class Study:
                 > 1e-9
             ):
                 raise ValueError("Holdout estimates disagree")
+
+    @property
+    def highlights(self):
+        """Keep the complete sex-specific losses one click away in the reader."""
+        from research.records import probability, why_no_estimate
+
+        blocks = {}
+        for step, slug in ((12, "screen"), (13, "direction"), (18, "panel")):
+            rows = []
+            for sex, s in enumerate(SIDES, 1):
+                term = {t["metric"] for t in self[s]["formula"]["terms"]}
+                keys = self[s]["path"]["panels"]["full"]["ids"]
+                if step == 18:
+                    drop = set(keys) - term
+                else:
+                    drop = self.evidence.set(step - 1, sex) - self.evidence.set(step, sex)
+                for k in sorted(drop, key=lambda k: self.names[k].casefold()):
+                    t = self.single[sex, k]
+                    if step == 12:
+                        note = (
+                            why_no_estimate(t)
+                            if t["p"] is None
+                            else f"After testing durations and biomarkers, q = {probability(t['q'])}."
+                        )
+                    elif step == 13:
+                        note = t["decision"]
+                    else:
+                        from lwc.inputs import FIELDS, bill
+
+                        extra = [
+                            FIELDS[f][0] for f in bill([k]) if f not in self[s]["formula"]["fields"]
+                        ]
+                        note = (
+                            (
+                                "Outside the selected budget. Additional readings needed include "
+                                + ", ".join(extra)
+                                + "."
+                            )
+                            if extra
+                            else "Available from the selected readings but absent from the panel."
+                        )
+                    rows.append(
+                        dict(name=self.names[k], group=s.title(), reason=note, path=f"test/{k}/{s}")
+                    )
+            blocks[slug] = dict(
+                title="Painful losses" if step != 18 else "Outside the selected panel", rows=rows
+            )
+        return blocks
+
+    def least_observed(self, side):
+        """Fewest direct observations among terms used for personal scoring."""
+        terms = self[side]["formula"]["terms"]
+        source = self.participation[side]["candidates"]
+        k = min((t["metric"] for t in terms), key=lambda k: (source[str(k)]["n"], k))
+        return k, source[str(k)]["n"], self.single[self[side]["sex"], k]
 
     def n_inputs(self, side):
         return len(self[side]["formula"]["fields"])

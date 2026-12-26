@@ -15,7 +15,6 @@ from .lock import verify
 from .measure import load
 from .rank import Cluster, compare, pairs
 from .reference_checks import measured_subset
-from .screen import adjust, test_one
 from .shapes import Training
 from .splits import N_FOLDS, folds, joint_source, mortality_records, partition
 from .train import name, pick, setting
@@ -138,7 +137,7 @@ def refit_without(model, f, x, column):
     """
     keys = [k for k in model.shape.keys if k != column]
     tr, values = pick(model.train, x.loc[model.train.index], keys, False)
-    train_pairs = pairs(tr)
+    train_pairs = pairs(tr, adjustment="train")
     shape = Training.fit(tr, values, keys)
     learner = Learner.build(shape, values, train_pairs)
     hp = setting(model.sex, "primary")["smooth"]["setting"]
@@ -157,37 +156,6 @@ def refit_without(model, f, x, column):
         common=report(np.ones(len(matched), bool)),
         measured=report(check[column].notna().to_numpy()),
     )
-
-
-def sensitivity(sex, f, x, w):
-    """Change one protocol decision at a time. Recompute the whole BH family."""
-    p = partition(f).eq("development")
-    base = read_json(RESULTS / "screening.json")["tests"]
-    tests = [r for r in base if r["sex"] == sex]
-    d = f[p].copy()
-    out = {}
-    for label, k in (("zero_crp", 1125), ("fast_chair", 911), ("us_grip", 53)):
-        info = next((r for r in tests if r["metric"] == k), None)
-        if not info:
-            continue
-        z, weights = x.loc[d.index, [k]].copy(), w.loc[d.index, [k]].copy()
-        if label == "zero_crp":
-            replace = d.crp_zero.eq(1)
-            if z.loc[replace, k].notna().any():
-                raise ValueError("Cannot overwrite a quantified CRP")
-            z.loc[replace, k] = 0.0
-            weights.loc[replace, k] = d.loc[replace, "weight"]
-        elif label == "fast_chair":
-            z.loc[z[k] < 3, k] = np.nan
-        else:
-            z.loc[~d.wave.isin(["G", "H"]), k] = np.nan
-        row = test_one(d, z, weights, info)
-        adjust([row if r["metric"] == k else r.copy() for r in tests])
-        from .medical import expectations, interpretation
-
-        row["pass"], row["medical_reason"] = interpretation(row, expectations()[k])
-        out[label] = row
-    return out
 
 
 def directly_checkable(fitted, f, x):
@@ -279,7 +247,7 @@ def refit_restricted(model, f, x, groups, *, omit_clinical=None):
     omit = [k for k in model.shape.keys if k not in keys]
     train, values = pick(selected, x.loc[selected.index], keys, False)
     shape = Training.fit(train, values, keys)
-    p = pairs(train)
+    p = pairs(train, adjustment="train")
     learner = Learner.build(shape, values, p)
     q = [keys.index(k) for k in ids]
     rho = [v["rho"] for v in final["settings"]]
@@ -334,9 +302,7 @@ def trace(sex, frame, values, w, tests, country, previous):
     side = name(sex)
     audit = read_json(RESULTS / f"audit-{side}.json")
     path = read_json(RESULTS / f"path-primary-{side}.json")
-    out = dict(
-        sources={}, balanced={}, candidates={}, changes={}, protocols=sensitivity(sex, f, x, w)
-    )
+    out = dict(sources={}, balanced={}, candidates={}, changes={})
     out["direct"] = directly_checkable(fitted, f, x)
     out["refit_us"] = refit_restricted(fitted, f, x, country)
     excluded = {
@@ -412,7 +378,7 @@ def run():
     ):
         raise ValueError("Describe each supplied research population once")
     previous = set(notes["previous_fit"])
-    tests = read_json(RESULTS / "screening.json")["tests"]
+    tests = read_json(RESULTS / "eligibility.json")["tests"]
     result = {}
     for sex in [1, 2]:
         t = trace(sex, f, x, w, tests, groups, previous)

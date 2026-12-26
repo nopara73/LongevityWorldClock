@@ -44,6 +44,11 @@
     "journal": "J Nutr Health Aging",
     "year": 2011
   },
+  "https://pmc.ncbi.nlm.nih.gov/articles/PMC13567585/": {
+    "journal": "Nutrients",
+    "title": "Adjunctive Ashwagandha (Withania somnifera) Supplementation and Resistance-Training Adaptations in Healthy Adults: A Systematic Review and Random-Effects Meta-Analysis of Muscular Strength, Chest Circumference, and Body Composition",
+    "year": 2026
+  },
   "https://pmc.ncbi.nlm.nih.gov/articles/PMC3469552/": {
     "title": "Age differences in intra-individual variability in simple and choice reaction time: systematic review and meta-analysis",
     "journal": "PLoS One",
@@ -53,6 +58,16 @@
     "title": "Criterion-Related Validity of Sit-and-Reach Tests for Estimating Hamstring and Lumbar Extensibility: a Meta-Analysis",
     "journal": "J Sports Sci Med",
     "year": 2014
+  },
+  "https://pmc.ncbi.nlm.nih.gov/articles/PMC5784692/": {
+    "journal": "Respir Res",
+    "title": "Long-acting bronchodilators improve exercise capacity in COPD patients: a systematic review and meta-analysis",
+    "year": 2018
+  },
+  "https://pmc.ncbi.nlm.nih.gov/articles/PMC6518001/": {
+    "journal": "Int J Environ Res Public Health",
+    "title": "Relationship Between Secondhand Smoke Exposure and Depressive Symptoms: A Systematic Review and Dose⁻Response Meta-Analysis",
+    "year": 2019
   },
   "https://pubmed.ncbi.nlm.nih.gov/10757449/": {
     "journal": "Scand J Clin Lab Invest",
@@ -89,6 +104,11 @@
     "pmid": "16020501",
     "title": "Use of protein:creatinine ratio measurements on random urine samples for prediction of significant proteinuria: a systematic review.",
     "year": 2005
+  },
+  "https://pubmed.ncbi.nlm.nih.gov/16629854/": {
+    "title": "Associations between apolipoprotein B, apolipoprotein AI, the apolipoprotein B/AI ratio and coronary heart disease: a literature-based meta-analysis of prospective studies",
+    "journal": "J Intern Med",
+    "year": 2006
   },
   "https://pubmed.ncbi.nlm.nih.gov/18061058/": {
     "journal": "Lancet",
@@ -483,6 +503,11 @@
     "title": "Usefulness, assessment and normative data of the Functional Reach Test in older adults: A systematic review and meta-analysis.",
     "year": 2019
   },
+  "https://pubmed.ncbi.nlm.nih.gov/30820653/": {
+    "journal": "Eur J Nutr",
+    "title": "Fluid balance and hydration status in combat sport Olympic athletes: a systematic review with meta-analysis of controlled and uncontrolled studies",
+    "year": 2019
+  },
   "https://pubmed.ncbi.nlm.nih.gov/30909008/": {
     "journal": "Psychoneuroendocrinology",
     "pmid": "30909008",
@@ -635,6 +660,11 @@
     "journal": "J Headache Pain",
     "pmid": "32493204",
     "title": "On the utility of the trail making test in migraine with and without aura: a meta-analysis.",
+    "year": 2020
+  },
+  "https://pubmed.ncbi.nlm.nih.gov/32499153/": {
+    "title": "Menstrual cycle and thermoregulation during exercise in the heat: A systematic review and meta-analysis",
+    "journal": "J Sci Med Sport",
     "year": 2020
   },
   "https://pubmed.ncbi.nlm.nih.gov/32681399/": {
@@ -1249,6 +1279,11 @@
     "journal": "Eur J Prev Cardiol",
     "year": 2026
   },
+  "https://pubmed.ncbi.nlm.nih.gov/41580499/": {
+    "title": "The diagnostic accuracy of wearable digital technology in detecting fertility window and menstrual cycles: a systematic review and Bayesian network meta-analysis",
+    "journal": "NPJ Digit Med",
+    "year": 2026
+  },
   "https://pubmed.ncbi.nlm.nih.gov/41773692/": {
     "journal": "J Diabetes Sci Technol",
     "pmid": "41773692",
@@ -1297,25 +1332,5 @@
     "title": "Etanercept in the treatment of ankylosing spondylitis: A systematic review and meta-analysis",
     "journal": "Exp Ther Med",
     "year": 2014
-  },
-  "https://pmc.ncbi.nlm.nih.gov/articles/PMC13567585/": {
-    "journal": "Nutrients",
-    "title": "Adjunctive Ashwagandha (Withania somnifera) Supplementation and Resistance-Training Adaptations in Healthy Adults: A Systematic Review and Random-Effects Meta-Analysis of Muscular Strength, Chest Circumference, and Body Composition",
-    "year": 2026
-  },
-  "https://pmc.ncbi.nlm.nih.gov/articles/PMC5784692/": {
-    "journal": "Respir Res",
-    "title": "Long-acting bronchodilators improve exercise capacity in COPD patients: a systematic review and meta-analysis",
-    "year": 2018
-  },
-  "https://pmc.ncbi.nlm.nih.gov/articles/PMC6518001/": {
-    "journal": "Int J Environ Res Public Health",
-    "title": "Relationship Between Secondhand Smoke Exposure and Depressive Symptoms: A Systematic Review and Dose⁻Response Meta-Analysis",
-    "year": 2019
-  },
-  "https://pubmed.ncbi.nlm.nih.gov/30820653/": {
-    "journal": "Eur J Nutr",
-    "title": "Fluid balance and hydration status in combat sport Olympic athletes: a systematic review with meta-analysis of controlled and uncontrolled studies",
-    "year": 2019
   }
 }

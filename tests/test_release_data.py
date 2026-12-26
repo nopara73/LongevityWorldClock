@@ -25,6 +25,23 @@ from lwc.turn import PENALTIES, describe, position, reading
 from lwc.turn import score as curve_score
 
 
+def test_active_record_and_masking_families():
+    from lwc import eligibility
+    from lwc.reconstruct import masking_domains
+
+    eligibility.verify()
+    for group in read_json(RESULTS / "eligibility.json")["overlap"]:
+        keys = group["main"]
+        index, n = masking_domains(keys)
+        assert len(index) == len(keys) and all(0 <= j < n for j in index)
+        domain = dict(zip(keys, index, strict=True))
+        for a, b in ((691, 545), (1064, 7234), (119, 7075), (120, 7075), (951, 6603), (1022, 1040)):
+            if a in domain and b in domain:
+                assert domain[a] == domain[b]
+    with pytest.raises(ValueError, match="Assign reconstruction blocks"):
+        masking_domains([-999])
+
+
 def test_release_boundary_and_access():
     verify()
     _, stages, details = replay()
@@ -57,7 +74,7 @@ def test_release_boundary_and_access():
     assert all((6860, i) in linked for i in (1, 2))
     assert linked[1100, 1]["later"] and not linked[1100, 1]["development"]
     assert (52, 1) not in linked and (52, 2) not in linked
-    mortality = read_json(RESULTS / "mortality.json")
+    mortality = read_json(RESULTS.parent / "provenance/v2026-12-25.5/mortality.json")
     screened = read_json(RESULTS / "screening.json")
     rules = expectations()
     assert {k for k, _ in linked} == set(rules)
@@ -106,7 +123,7 @@ def test_release_boundary_and_access():
     assert counts(mortality["tests"], lambda d: d["predicts"]) == mortality["summary"]
 
 
-def test_frozen_scope_and_recommendation_evidence():
+def test_original_frozen_scope_and_recommendation_evidence():
     docs = {r["doc"]: r for r in lines("documents")}
     check_documents(docs)
     assert len(docs) == 100
@@ -160,7 +177,7 @@ def test_frozen_scope_and_recommendation_evidence():
 def test_search_and_evidence(side, sex):
     results = read_json(RESULTS / f"audit-{side}.json")
     path = read_json(RESULTS / f"path-primary-{side}.json")
-    ids = panel_ids(read_json(RESULTS / "screening.json")["tests"], sex)
+    ids = panel_ids(read_json(RESULTS / "eligibility.json")["tests"], sex)
     assert ids == path["panels"]["full"]["ids"]
     chosen = next(i for i in path["curve"] if i["retained"] >= 0.95)["budget"]
     assert path["chosen_budget"] == chosen == path["thresholds"]["95"]
@@ -196,7 +213,10 @@ def test_search_and_evidence(side, sex):
         assert np.allclose(np.diag(r), 1)
     assert (
         max(
-            r["absolute_error"] for r in read_json(RESULTS / "supplement.json")["enumeration"][side]
+            r["absolute_error"]
+            for r in read_json(RESULTS.parent / "provenance/v2026-12-25.5/supplement.json")[
+                "enumeration"
+            ][side]
         )
         < 1e-10
     )

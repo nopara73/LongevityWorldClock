@@ -14,10 +14,10 @@ from lwc.inputs import bill, compute, ingredients
 from lwc.score import biological_age, contribution, evaluate, formula, parse_values, score
 
 CASES = [
-    ("men", "primary", 0.1660712958059822),
-    ("women", "primary", -0.3889569579433717),
-    ("men", "common", 0.5354566605507234),
-    ("women", "common", -0.2451703599874283),
+    ("men", "primary", -0.015609872670854851),
+    ("women", "primary", -0.06527046808469758),
+    ("men", "common", 0.22914043365962172),
+    ("women", "common", -1.5291281851622512e-06),
 ]
 
 
@@ -100,9 +100,26 @@ def test_sedimentation_rate_zero_is_an_extrapolated_observation():
         evaluate(f, dict(values, esr="<1"))
 
 
+def test_arm_and_derived_circumference_extrapolate_independently():
+    from lwc.years import scale_for
+
+    f = formula("men")
+    values = read_json(example("men", "primary"))
+    derived = {**values, "arm": 60, "triceps": 40}
+    result = evaluate(f, derived)
+    assert [x["metric"] for x in result["extrapolated"]] == [6628]
+    assert result["extrapolated"][0]["value"] == pytest.approx(60 - 4 * math.pi)
+    with pytest.warns(UserWarning, match="Extrapolated"):
+        assert biological_age("men", derived) == pytest.approx(scale_for("men")(result["score"]))
+    direct = evaluate(f, {**values, "arm": 16, "triceps": 10})
+    assert [x["metric"] for x in direct["extrapolated"]] == [28]
+    term = next(t for t in f["terms"] if t["metric"] == 6628)
+    assert direct["contributions"][6628] == contribution(term, 16 - math.pi)
+
+
 def test_waist_and_ratio_extrapolate_independently():
-    f = formula("women")
-    values = read_json(example("women", "primary"))
+    old = read_json(ROOT / "provenance/v2026-12-25.5/scoring.json")["women"]
+    f, values = old["formula"], old["example"]
     # A small waist can still be inside the support of all five terms.
     original = evaluate(f, {**values, "waist": 50})
     assert not original["extrapolated"]
@@ -121,8 +138,6 @@ def test_waist_and_ratio_extrapolate_independently():
         ]
     )
     assert result["score"] == pytest.approx(-0.35675670187789177, abs=1e-12)
-    with pytest.warns(UserWarning, match="Extrapolated"):
-        assert biological_age("women", both) == pytest.approx(22.484662006395556, abs=1e-10)
     ratios = evaluate(f, {**values, "waist": 49, "height": 194, "mass": 103})
     assert [x["metric"] for x in ratios["extrapolated"]] == [31, 7052]
     waist = evaluate(f, {**values, "waist": 38, "height": 120, "mass": 40})

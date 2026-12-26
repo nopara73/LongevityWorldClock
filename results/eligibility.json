@@ -1,0 +1,2252 @@
+{
+  "screen": "e6ece7dcb4c8b9b71babffea0014a8e3aad58e8e462a9080bc0818692b64a265",
+  "tests": [
+    {
+      "metric": 7,
+      "sex": 1,
+      "pass": true,
+      "observed": 23936,
+      "separate": false
+    },
+    {
+      "metric": 7,
+      "sex": 2,
+      "pass": true,
+      "observed": 26612,
+      "separate": false
+    },
+    {
+      "metric": 8,
+      "sex": 1,
+      "pass": true,
+      "observed": 23867,
+      "separate": false
+    },
+    {
+      "metric": 8,
+      "sex": 2,
+      "pass": true,
+      "observed": 26508,
+      "separate": false
+    },
+    {
+      "metric": 9,
+      "sex": 1,
+      "pass": true,
+      "observed": 20544,
+      "separate": false
+    },
+    {
+      "metric": 9,
+      "sex": 2,
+      "pass": true,
+      "observed": 22346,
+      "separate": false
+    },
+    {
+      "metric": 10,
+      "sex": 1,
+      "pass": false
+    },
+    {
+      "metric": 10,
+      "sex": 2,
+      "pass": false
+    },
+    {
+      "metric": 12,
+      "sex": 1,
+      "pass": false
+    },
+    {
+      "metric": 12,
+      "sex": 2,
+      "pass": false
+    },
+    {
+      "metric": 13,
+      "sex": 1,
+      "pass": false
+    },
+    {
+      "metric": 13,
+      "sex": 2,
+      "pass": false
+    },
+    {
+      "metric": 19,
+      "sex": 1,
+      "pass": false
+    },
+    {
+      "metric": 19,
+      "sex": 2,
+      "pass": false
+    },
+    {
+      "metric": 20,
+      "sex": 1,
+      "pass": false
+    },
+    {
+      "metric": 20,
+      "sex": 2,
+      "pass": true,
+      "observed": 21220,
+      "separate": false
+    },
+    {
+      "metric": 21,
+      "sex": 1,
+      "pass": true,
+      "observed": 6551,
+      "separate": false
+    },
+    {
+      "metric": 21,
+      "sex": 2,
+      "pass": true,
+      "observed": 7843,
+      "separate": false
+    },
+    {
+      "metric": 27,
+      "sex": 1,
+      "pass": false
+    },
+    {
+      "metric": 27,
+      "sex": 2,
+      "pass": false
+    },
+    {
+      "metric": 28,
+      "sex": 1,
+      "pass": true,
+      "observed": 25665,
+      "separate": false
+    },
+    {
+      "metric": 28,
+      "sex": 2,
+      "pass": true,
+      "observed": 29951,
+      "separate": false
+    },
+    {
+      "metric": 29,
+      "sex": 1,
+      "pass": true,
+      "observed": 10241,
+      "separate": false
+    },
+    {
+      "metric": 29,
+      "sex": 2,
+      "pass": true,
+      "observed": 11520,
+      "separate": false
+    },
+    {
+      "metric": 30,
+      "sex": 1,
+      "pass": true,
+      "observed": 6867,
+      "separate": false
+    },
+    {
+      "metric": 30,
+      "sex": 2,
+      "pass": true,
+      "observed": 8038,
+      "separate": false
+    },
+    {
+      "metric": 31,
+      "sex": 1,
+      "pass": false
+    },
+    {
+      "metric": 31,
+      "sex": 2,
+      "pass": true,
+      "observed": 21173,
+      "separate": false
+    },
+    {
+      "metric": 32,
+      "sex": 1,
+      "pass": true,
+      "observed": 6539,
+      "separate": false
+    },
+    {
+      "metric": 32,
+      "sex": 2,
+      "pass": true,
+      "observed": 7831,
+      "separate": false
+    },
+    {
+      "metric": 36,
+      "sex": 1,
+      "pass": true,
+      "observed": 18867,
+      "separate": false
+    },
+    {
+      "metric": 36,
+      "sex": 2,
+      "pass": true,
+      "observed": 21043,
+      "separate": false
+    },
+    {
+      "metric": 53,
+      "sex": 1,
+      "pass": true,
+      "observed": 4635,
+      "separate": false
+    },
+    {
+      "metric": 53,
+      "sex": 2,
+      "pass": true,
+      "observed": 5193,
+      "separate": false
+    },
+    {
+      "metric": 71,
+      "sex": 1,
+      "pass": false
+    },
+    {
+      "metric": 71,
+      "sex": 2,
+      "pass": false
+    },
+    {
+      "metric": 73,
+      "sex": 1,
+      "pass": false
+    },
+    {
+      "metric": 73,
+      "sex": 2,
+      "pass": false
+    },
+    {
+      "metric": 75,
+      "sex": 1,
+      "pass": true,
+      "observed": 2625,
+      "separate": false
+    },
+    {
+      "metric": 75,
+      "sex": 2,
+      "pass": true,
+      "observed": 2849,
+      "separate": false
+    },
+    {
+      "metric": 81,
+      "sex": 1,
+      "pass": true,
+      "observed": 8898,
+      "separate": false
+    },
+    {
+      "metric": 81,
+      "sex": 2,
+      "pass": true,
+      "observed": 9614,
+      "separate": false
+    },
+    {
+      "metric": 82,
+      "sex": 1,
+      "pass": true,
+      "observed": 8762,
+      "separate": false
+    },
+    {
+      "metric": 82,
+      "sex": 2,
+      "pass": true,
+      "observed": 9501,
+      "separate": false
+    },
+    {
+      "metric": 83,
+      "sex": 1,
+      "pass": true,
+      "observed": 8635,
+      "separate": false
+    },
+    {
+      "metric": 83,
+      "sex": 2,
+      "pass": true,
+      "observed": 9418,
+      "separate": false
+    },
+    {
+      "metric": 84,
+      "sex": 1,
+      "pass": true,
+      "observed": 9159,
+      "separate": false
+    },
+    {
+      "metric": 84,
+      "sex": 2,
+      "pass": true,
+      "observed": 9995,
+      "separate": false
+    },
+    {
+      "metric": 85,
+      "sex": 1,
+      "pass": false
+    },
+    {
+      "metric": 85,
+      "sex": 2,
+      "pass": true,
+      "observed": 9731,
+      "separate": false
+    },
+    {
+      "metric": 87,
+      "sex": 1,
+      "pass": true,
+      "observed": 19255,
+      "separate": false
+    },
+    {
+      "metric": 87,
+      "sex": 2,
+      "pass": true,
+      "observed": 21636,
+      "separate": false
+    },
+    {
+      "metric": 93,
+      "sex": 1,
+      "pass": false
+    },
+    {
+      "metric": 93,
+      "sex": 2,
+      "pass": false
+    },
+    {
+      "metric": 94,
+      "sex": 1,
+      "pass": true,
+      "observed": 22030,
+      "separate": false
+    },
+    {
+      "metric": 94,
+      "sex": 2,
+      "pass": true,
+      "observed": 24357,
+      "separate": false
+    },
+    {
+      "metric": 95,
+      "sex": 1,
+      "pass": false
+    },
+    {
+      "metric": 95,
+      "sex": 2,
+      "pass": false
+    },
+    {
+      "metric": 96,
+      "sex": 1,
+      "pass": false
+    },
+    {
+      "metric": 96,
+      "sex": 2,
+      "pass": false
+    },
+    {
+      "metric": 97,
+      "sex": 1,
+      "pass": false
+    },
+    {
+      "metric": 97,
+      "sex": 2,
+      "pass": false
+    },
+    {
+      "metric": 98,
+      "sex": 1,
+      "pass": false
+    },
+    {
+      "metric": 98,
+      "sex": 2,
+      "pass": false
+    },
+    {
+      "metric": 100,
+      "sex": 1,
+      "pass": true,
+      "observed": 25680,
+      "separate": false
+    },
+    {
+      "metric": 100,
+      "sex": 2,
+      "pass": true,
+      "observed": 28147,
+      "separate": false
+    },
+    {
+      "metric": 101,
+      "sex": 1,
+      "pass": true,
+      "observed": 24119,
+      "separate": false
+    },
+    {
+      "metric": 101,
+      "sex": 2,
+      "pass": true,
+      "observed": 27760,
+      "separate": false
+    },
+    {
+      "metric": 102,
+      "sex": 1,
+      "pass": true,
+      "observed": 23113,
+      "separate": false
+    },
+    {
+      "metric": 102,
+      "sex": 2,
+      "pass": true,
+      "observed": 26403,
+      "separate": false
+    },
+    {
+      "metric": 103,
+      "sex": 1,
+      "pass": true,
+      "observed": 23104,
+      "separate": false
+    },
+    {
+      "metric": 103,
+      "sex": 2,
+      "pass": true,
+      "observed": 26397,
+      "separate": false
+    },
+    {
+      "metric": 104,
+      "sex": 1,
+      "pass": true,
+      "observed": 23036,
+      "separate": false
+    },
+    {
+      "metric": 104,
+      "sex": 2,
+      "pass": true,
+      "observed": 26322,
+      "separate": false
+    },
+    {
+      "metric": 105,
+      "sex": 1,
+      "pass": true,
+      "observed": 23818,
+      "separate": false
+    },
+    {
+      "metric": 105,
+      "sex": 2,
+      "pass": true,
+      "observed": 27462,
+      "separate": false
+    },
+    {
+      "metric": 106,
+      "sex": 1,
+      "pass": true,
+      "observed": 17186,
+      "separate": false
+    },
+    {
+      "metric": 106,
+      "sex": 2,
+      "pass": true,
+      "observed": 18883,
+      "separate": false
+    },
+    {
+      "metric": 107,
+      "sex": 1,
+      "pass": true,
+      "observed": 17234,
+      "separate": false
+    },
+    {
+      "metric": 107,
+      "sex": 2,
+      "pass": true,
+      "observed": 18924,
+      "separate": false
+    },
+    {
+      "metric": 108,
+      "sex": 1,
+      "pass": true,
+      "observed": 23941,
+      "separate": false
+    },
+    {
+      "metric": 108,
+      "sex": 2,
+      "pass": true,
+      "observed": 27498,
+      "separate": false
+    },
+    {
+      "metric": 109,
+      "sex": 1,
+      "pass": true,
+      "observed": 23088,
+      "separate": false
+    },
+    {
+      "metric": 109,
+      "sex": 2,
+      "pass": true,
+      "observed": 25473,
+      "separate": false
+    },
+    {
+      "metric": 110,
+      "sex": 1,
+      "pass": true,
+      "observed": 18217,
+      "separate": false
+    },
+    {
+      "metric": 110,
+      "sex": 2,
+      "pass": true,
+      "observed": 20162,
+      "separate": false
+    },
+    {
+      "metric": 111,
+      "sex": 1,
+      "pass": true,
+      "observed": 18482,
+      "separate": false
+    },
+    {
+      "metric": 111,
+      "sex": 2,
+      "pass": true,
+      "observed": 19949,
+      "separate": false
+    },
+    {
+      "metric": 112,
+      "sex": 1,
+      "pass": true,
+      "observed": 18328,
+      "separate": false
+    },
+    {
+      "metric": 112,
+      "sex": 2,
+      "pass": true,
+      "observed": 19852,
+      "separate": false
+    },
+    {
+      "metric": 113,
+      "sex": 1,
+      "pass": true,
+      "observed": 16986,
+      "separate": false
+    },
+    {
+      "metric": 113,
+      "sex": 2,
+      "pass": true,
+      "observed": 18571,
+      "separate": false
+    },
+    {
+      "metric": 114,
+      "sex": 1,
+      "pass": true,
+      "observed": 16967,
+      "separate": false
+    },
+    {
+      "metric": 114,
+      "sex": 2,
+      "pass": true,
+      "observed": 18549,
+      "separate": false
+    },
+    {
+      "metric": 115,
+      "sex": 1,
+      "pass": true,
+      "observed": 18891,
+      "separate": false
+    },
+    {
+      "metric": 115,
+      "sex": 2,
+      "pass": true,
+      "observed": 20831,
+      "separate": false
+    },
+    {
+      "metric": 118,
+      "sex": 1,
+      "pass": true,
+      "observed": 17644,
+      "separate": false
+    },
+    {
+      "metric": 118,
+      "sex": 2,
+      "pass": true,
+      "observed": 19370,
+      "separate": false
+    },
+    {
+      "metric": 119,
+      "sex": 1,
+      "pass": false
+    },
+    {
+      "metric": 119,
+      "sex": 2,
+      "pass": false
+    },
+    {
+      "metric": 120,
+      "sex": 1,
+      "pass": false
+    },
+    {
+      "metric": 120,
+      "sex": 2,
+      "pass": false
+    },
+    {
+      "metric": 121,
+      "sex": 1,
+      "pass": true,
+      "observed": 16979,
+      "separate": false
+    },
+    {
+      "metric": 121,
+      "sex": 2,
+      "pass": true,
+      "observed": 18565,
+      "separate": false
+    },
+    {
+      "metric": 122,
+      "sex": 1,
+      "pass": true,
+      "observed": 16971,
+      "separate": false
+    },
+    {
+      "metric": 122,
+      "sex": 2,
+      "pass": false
+    },
+    {
+      "metric": 123,
+      "sex": 1,
+      "pass": true,
+      "observed": 23331,
+      "separate": false
+    },
+    {
+      "metric": 123,
+      "sex": 2,
+      "pass": true,
+      "observed": 26410,
+      "separate": false
+    },
+    {
+      "metric": 124,
+      "sex": 1,
+      "pass": true,
+      "observed": 20266,
+      "separate": false
+    },
+    {
+      "metric": 124,
+      "sex": 2,
+      "pass": true,
+      "observed": 23068,
+      "separate": false
+    },
+    {
+      "metric": 125,
+      "sex": 1,
+      "pass": true,
+      "observed": 15008,
+      "separate": false
+    },
+    {
+      "metric": 125,
+      "sex": 2,
+      "pass": true,
+      "observed": 16322,
+      "separate": false
+    },
+    {
+      "metric": 126,
+      "sex": 1,
+      "pass": true,
+      "observed": 8372,
+      "separate": false
+    },
+    {
+      "metric": 126,
+      "sex": 2,
+      "pass": false
+    },
+    {
+      "metric": 127,
+      "sex": 1,
+      "pass": true,
+      "observed": 19928,
+      "separate": false
+    },
+    {
+      "metric": 127,
+      "sex": 2,
+      "pass": true,
+      "observed": 25195,
+      "separate": false
+    },
+    {
+      "metric": 128,
+      "sex": 1,
+      "pass": true,
+      "observed": 12878,
+      "separate": false
+    },
+    {
+      "metric": 128,
+      "sex": 2,
+      "pass": true,
+      "observed": 17790,
+      "separate": false
+    },
+    {
+      "metric": 129,
+      "sex": 1,
+      "pass": true,
+      "observed": 12793,
+      "separate": false
+    },
+    {
+      "metric": 129,
+      "sex": 2,
+      "pass": true,
+      "observed": 17704,
+      "separate": false
+    },
+    {
+      "metric": 130,
+      "sex": 1,
+      "pass": true,
+      "observed": 15616,
+      "separate": false
+    },
+    {
+      "metric": 130,
+      "sex": 2,
+      "pass": true,
+      "observed": 17035,
+      "separate": false
+    },
+    {
+      "metric": 131,
+      "sex": 1,
+      "pass": true,
+      "observed": 9814,
+      "separate": false
+    },
+    {
+      "metric": 131,
+      "sex": 2,
+      "pass": false
+    },
+    {
+      "metric": 132,
+      "sex": 1,
+      "pass": true,
+      "observed": 17607,
+      "separate": false
+    },
+    {
+      "metric": 132,
+      "sex": 2,
+      "pass": true,
+      "observed": 19227,
+      "separate": false
+    },
+    {
+      "metric": 133,
+      "sex": 1,
+      "pass": true,
+      "observed": 2865,
+      "separate": false
+    },
+    {
+      "metric": 133,
+      "sex": 2,
+      "pass": true,
+      "observed": 4373,
+      "separate": false
+    },
+    {
+      "metric": 135,
+      "sex": 1,
+      "pass": true,
+      "observed": 2718,
+      "separate": false
+    },
+    {
+      "metric": 135,
+      "sex": 2,
+      "pass": true,
+      "observed": 4154,
+      "separate": false
+    },
+    {
+      "metric": 136,
+      "sex": 1,
+      "pass": false
+    },
+    {
+      "metric": 136,
+      "sex": 2,
+      "pass": false
+    },
+    {
+      "metric": 137,
+      "sex": 1,
+      "pass": false
+    },
+    {
+      "metric": 137,
+      "sex": 2,
+      "pass": false
+    },
+    {
+      "metric": 138,
+      "sex": 1,
+      "pass": false
+    },
+    {
+      "metric": 138,
+      "sex": 2,
+      "pass": false
+    },
+    {
+      "metric": 139,
+      "sex": 1,
+      "pass": false
+    },
+    {
+      "metric": 139,
+      "sex": 2,
+      "pass": false
+    },
+    {
+      "metric": 142,
+      "sex": 1,
+      "pass": false
+    },
+    {
+      "metric": 142,
+      "sex": 2,
+      "pass": true,
+      "observed": 1528,
+      "separate": false
+    },
+    {
+      "metric": 154,
+      "sex": 1,
+      "pass": false
+    },
+    {
+      "metric": 154,
+      "sex": 2,
+      "pass": false
+    },
+    {
+      "metric": 165,
+      "sex": 1,
+      "pass": false
+    },
+    {
+      "metric": 165,
+      "sex": 2,
+      "pass": false
+    },
+    {
+      "metric": 447,
+      "sex": 1,
+      "pass": true,
+      "observed": 4666,
+      "separate": false
+    },
+    {
+      "metric": 447,
+      "sex": 2,
+      "pass": false
+    },
+    {
+      "metric": 474,
+      "sex": 1,
+      "pass": true,
+      "observed": 21890,
+      "separate": false
+    },
+    {
+      "metric": 474,
+      "sex": 2,
+      "pass": true,
+      "observed": 25024,
+      "separate": false
+    },
+    {
+      "metric": 506,
+      "sex": 1,
+      "pass": false
+    },
+    {
+      "metric": 545,
+      "sex": 1,
+      "pass": true,
+      "observed": 7310,
+      "separate": false
+    },
+    {
+      "metric": 545,
+      "sex": 2,
+      "pass": true,
+      "observed": 7942,
+      "separate": false
+    },
+    {
+      "metric": 682,
+      "sex": 1,
+      "pass": false
+    },
+    {
+      "metric": 682,
+      "sex": 2,
+      "pass": true,
+      "observed": 8073,
+      "separate": false
+    },
+    {
+      "metric": 690,
+      "sex": 1,
+      "pass": true,
+      "observed": 7441,
+      "separate": false
+    },
+    {
+      "metric": 690,
+      "sex": 2,
+      "pass": false
+    },
+    {
+      "metric": 691,
+      "sex": 1,
+      "pass": true,
+      "observed": 7312,
+      "separate": false
+    },
+    {
+      "metric": 691,
+      "sex": 2,
+      "pass": true,
+      "observed": 7943,
+      "separate": false
+    },
+    {
+      "metric": 692,
+      "sex": 1,
+      "pass": true,
+      "observed": 7081,
+      "separate": false
+    },
+    {
+      "metric": 692,
+      "sex": 2,
+      "pass": true,
+      "observed": 7918,
+      "separate": false
+    },
+    {
+      "metric": 792,
+      "sex": 1,
+      "pass": false
+    },
+    {
+      "metric": 792,
+      "sex": 2,
+      "pass": false
+    },
+    {
+      "metric": 847,
+      "sex": 1,
+      "pass": true,
+      "observed": 3940,
+      "separate": false
+    },
+    {
+      "metric": 847,
+      "sex": 2,
+      "pass": true,
+      "observed": 4490,
+      "separate": false
+    },
+    {
+      "metric": 848,
+      "sex": 1,
+      "pass": false
+    },
+    {
+      "metric": 848,
+      "sex": 2,
+      "pass": false
+    },
+    {
+      "metric": 850,
+      "sex": 1,
+      "pass": true,
+      "observed": 18855,
+      "separate": false
+    },
+    {
+      "metric": 850,
+      "sex": 2,
+      "pass": true,
+      "observed": 20781,
+      "separate": false
+    },
+    {
+      "metric": 864,
+      "sex": 1,
+      "pass": true,
+      "observed": 19473,
+      "separate": false
+    },
+    {
+      "metric": 864,
+      "sex": 2,
+      "pass": true,
+      "observed": 21553,
+      "separate": false
+    },
+    {
+      "metric": 866,
+      "sex": 1,
+      "pass": false
+    },
+    {
+      "metric": 866,
+      "sex": 2,
+      "pass": false
+    },
+    {
+      "metric": 867,
+      "sex": 1,
+      "pass": false
+    },
+    {
+      "metric": 867,
+      "sex": 2,
+      "pass": false
+    },
+    {
+      "metric": 868,
+      "sex": 1,
+      "pass": false
+    },
+    {
+      "metric": 868,
+      "sex": 2,
+      "pass": false
+    },
+    {
+      "metric": 884,
+      "sex": 1,
+      "pass": false
+    },
+    {
+      "metric": 884,
+      "sex": 2,
+      "pass": false
+    },
+    {
+      "metric": 911,
+      "sex": 1,
+      "pass": false
+    },
+    {
+      "metric": 911,
+      "sex": 2,
+      "pass": false
+    },
+    {
+      "metric": 951,
+      "sex": 1,
+      "pass": false
+    },
+    {
+      "metric": 951,
+      "sex": 2,
+      "pass": true,
+      "observed": 8390,
+      "separate": false
+    },
+    {
+      "metric": 958,
+      "sex": 1,
+      "pass": true,
+      "observed": 17523,
+      "separate": false
+    },
+    {
+      "metric": 958,
+      "sex": 2,
+      "pass": true,
+      "observed": 19204,
+      "separate": false
+    },
+    {
+      "metric": 960,
+      "sex": 1,
+      "pass": true,
+      "observed": 7493,
+      "separate": false
+    },
+    {
+      "metric": 960,
+      "sex": 2,
+      "pass": true,
+      "observed": 8737,
+      "separate": false
+    },
+    {
+      "metric": 965,
+      "sex": 1,
+      "pass": true,
+      "observed": 16999,
+      "separate": false
+    },
+    {
+      "metric": 965,
+      "sex": 2,
+      "pass": true,
+      "observed": 18578,
+      "separate": false
+    },
+    {
+      "metric": 966,
+      "sex": 1,
+      "pass": false
+    },
+    {
+      "metric": 966,
+      "sex": 2,
+      "pass": true,
+      "observed": 4953,
+      "separate": false
+    },
+    {
+      "metric": 967,
+      "sex": 1,
+      "pass": false
+    },
+    {
+      "metric": 967,
+      "sex": 2,
+      "pass": false
+    },
+    {
+      "metric": 971,
+      "sex": 1,
+      "pass": false
+    },
+    {
+      "metric": 971,
+      "sex": 2,
+      "pass": false
+    },
+    {
+      "metric": 972,
+      "sex": 1,
+      "pass": true,
+      "observed": 17795,
+      "separate": false
+    },
+    {
+      "metric": 972,
+      "sex": 2,
+      "pass": true,
+      "observed": 19429,
+      "separate": false
+    },
+    {
+      "metric": 973,
+      "sex": 1,
+      "pass": true,
+      "observed": 12990,
+      "separate": false
+    },
+    {
+      "metric": 973,
+      "sex": 2,
+      "pass": false
+    },
+    {
+      "metric": 974,
+      "sex": 1,
+      "pass": true,
+      "observed": 13039,
+      "separate": false
+    },
+    {
+      "metric": 974,
+      "sex": 2,
+      "pass": true,
+      "observed": 13990,
+      "separate": false
+    },
+    {
+      "metric": 975,
+      "sex": 1,
+      "pass": false
+    },
+    {
+      "metric": 975,
+      "sex": 2,
+      "pass": false
+    },
+    {
+      "metric": 994,
+      "sex": 1,
+      "pass": false
+    },
+    {
+      "metric": 994,
+      "sex": 2,
+      "pass": false
+    },
+    {
+      "metric": 1022,
+      "sex": 1,
+      "pass": true,
+      "observed": 17753,
+      "separate": false
+    },
+    {
+      "metric": 1022,
+      "sex": 2,
+      "pass": true,
+      "observed": 19394,
+      "separate": false
+    },
+    {
+      "metric": 1040,
+      "sex": 1,
+      "pass": true,
+      "observed": 12997,
+      "separate": false
+    },
+    {
+      "metric": 1040,
+      "sex": 2,
+      "pass": true,
+      "observed": 13955,
+      "separate": false
+    },
+    {
+      "metric": 1064,
+      "sex": 1,
+      "pass": true,
+      "observed": 14,
+      "separate": false
+    },
+    {
+      "metric": 1064,
+      "sex": 2,
+      "pass": true,
+      "observed": 8,
+      "separate": false
+    },
+    {
+      "metric": 1091,
+      "sex": 1,
+      "pass": false
+    },
+    {
+      "metric": 1091,
+      "sex": 2,
+      "pass": false
+    },
+    {
+      "metric": 1096,
+      "sex": 1,
+      "pass": false
+    },
+    {
+      "metric": 1096,
+      "sex": 2,
+      "pass": false
+    },
+    {
+      "metric": 1098,
+      "sex": 1,
+      "pass": false
+    },
+    {
+      "metric": 1098,
+      "sex": 2,
+      "pass": false
+    },
+    {
+      "metric": 1099,
+      "sex": 1,
+      "pass": false
+    },
+    {
+      "metric": 1099,
+      "sex": 2,
+      "pass": true,
+      "observed": 2994,
+      "separate": false
+    },
+    {
+      "metric": 1100,
+      "sex": 1,
+      "pass": false
+    },
+    {
+      "metric": 1100,
+      "sex": 2,
+      "pass": false
+    },
+    {
+      "metric": 1101,
+      "sex": 1,
+      "pass": false
+    },
+    {
+      "metric": 1104,
+      "sex": 1,
+      "pass": false
+    },
+    {
+      "metric": 1104,
+      "sex": 2,
+      "pass": false
+    },
+    {
+      "metric": 1113,
+      "sex": 1,
+      "pass": false
+    },
+    {
+      "metric": 1113,
+      "sex": 2,
+      "pass": false
+    },
+    {
+      "metric": 1125,
+      "sex": 1,
+      "pass": true,
+      "observed": 15234,
+      "separate": false
+    },
+    {
+      "metric": 1125,
+      "sex": 2,
+      "pass": true,
+      "observed": 17113,
+      "separate": false
+    },
+    {
+      "metric": 1208,
+      "sex": 1,
+      "pass": false
+    },
+    {
+      "metric": 1208,
+      "sex": 2,
+      "pass": false
+    },
+    {
+      "metric": 1222,
+      "sex": 1,
+      "pass": false
+    },
+    {
+      "metric": 1222,
+      "sex": 2,
+      "pass": true,
+      "observed": 2419,
+      "separate": false
+    },
+    {
+      "metric": 1226,
+      "sex": 1,
+      "pass": true,
+      "observed": 21564,
+      "separate": false
+    },
+    {
+      "metric": 1226,
+      "sex": 2,
+      "pass": false
+    },
+    {
+      "metric": 1235,
+      "sex": 1,
+      "pass": false
+    },
+    {
+      "metric": 1235,
+      "sex": 2,
+      "pass": false
+    },
+    {
+      "metric": 1239,
+      "sex": 1,
+      "pass": true,
+      "observed": 17645,
+      "separate": false
+    },
+    {
+      "metric": 1239,
+      "sex": 2,
+      "pass": true,
+      "observed": 19370,
+      "separate": false
+    },
+    {
+      "metric": 1254,
+      "sex": 1,
+      "pass": false
+    },
+    {
+      "metric": 1254,
+      "sex": 2,
+      "pass": false
+    },
+    {
+      "metric": 1275,
+      "sex": 1,
+      "pass": true,
+      "observed": 1639,
+      "separate": false
+    },
+    {
+      "metric": 1275,
+      "sex": 2,
+      "pass": false
+    },
+    {
+      "metric": 1276,
+      "sex": 1,
+      "pass": false
+    },
+    {
+      "metric": 1276,
+      "sex": 2,
+      "pass": false
+    },
+    {
+      "metric": 1454,
+      "sex": 1,
+      "pass": false
+    },
+    {
+      "metric": 1454,
+      "sex": 2,
+      "pass": false
+    },
+    {
+      "metric": 1561,
+      "sex": 1,
+      "pass": false
+    },
+    {
+      "metric": 1561,
+      "sex": 2,
+      "pass": false
+    },
+    {
+      "metric": 1594,
+      "sex": 1,
+      "pass": true,
+      "observed": 8635,
+      "separate": false
+    },
+    {
+      "metric": 1594,
+      "sex": 2,
+      "pass": true,
+      "observed": 9418,
+      "separate": false
+    },
+    {
+      "metric": 2719,
+      "sex": 1,
+      "pass": false
+    },
+    {
+      "metric": 2719,
+      "sex": 2,
+      "pass": false
+    },
+    {
+      "metric": 6462,
+      "sex": 1,
+      "pass": false
+    },
+    {
+      "metric": 6462,
+      "sex": 2,
+      "pass": false
+    },
+    {
+      "metric": 6463,
+      "sex": 1,
+      "pass": false
+    },
+    {
+      "metric": 6463,
+      "sex": 2,
+      "pass": false
+    },
+    {
+      "metric": 6465,
+      "sex": 1,
+      "pass": false
+    },
+    {
+      "metric": 6465,
+      "sex": 2,
+      "pass": false
+    },
+    {
+      "metric": 6466,
+      "sex": 1,
+      "pass": false
+    },
+    {
+      "metric": 6466,
+      "sex": 2,
+      "pass": false
+    },
+    {
+      "metric": 6472,
+      "sex": 1,
+      "pass": false
+    },
+    {
+      "metric": 6472,
+      "sex": 2,
+      "pass": false
+    },
+    {
+      "metric": 6480,
+      "sex": 1,
+      "pass": false
+    },
+    {
+      "metric": 6480,
+      "sex": 2,
+      "pass": false
+    },
+    {
+      "metric": 6481,
+      "sex": 1,
+      "pass": false
+    },
+    {
+      "metric": 6481,
+      "sex": 2,
+      "pass": false
+    },
+    {
+      "metric": 6603,
+      "sex": 1,
+      "pass": false
+    },
+    {
+      "metric": 6603,
+      "sex": 2,
+      "pass": true,
+      "observed": 8387,
+      "separate": false
+    },
+    {
+      "metric": 6610,
+      "sex": 1,
+      "pass": true,
+      "observed": 16921,
+      "separate": false
+    },
+    {
+      "metric": 6610,
+      "sex": 2,
+      "pass": false
+    },
+    {
+      "metric": 6626,
+      "sex": 1,
+      "pass": true,
+      "observed": 8618,
+      "separate": false
+    },
+    {
+      "metric": 6626,
+      "sex": 2,
+      "pass": true,
+      "observed": 9612,
+      "separate": false
+    },
+    {
+      "metric": 6628,
+      "sex": 1,
+      "pass": true,
+      "observed": 21870,
+      "separate": false
+    },
+    {
+      "metric": 6628,
+      "sex": 2,
+      "pass": true,
+      "observed": 24998,
+      "separate": false
+    },
+    {
+      "metric": 6629,
+      "sex": 1,
+      "pass": true,
+      "observed": 8635,
+      "separate": false
+    },
+    {
+      "metric": 6629,
+      "sex": 2,
+      "pass": true,
+      "observed": 9411,
+      "separate": false
+    },
+    {
+      "metric": 6636,
+      "sex": 1,
+      "pass": false
+    },
+    {
+      "metric": 6636,
+      "sex": 2,
+      "pass": true,
+      "observed": 21173,
+      "separate": false
+    },
+    {
+      "metric": 6638,
+      "sex": 1,
+      "pass": true,
+      "observed": 18867,
+      "separate": false
+    },
+    {
+      "metric": 6638,
+      "sex": 2,
+      "pass": true,
+      "observed": 21043,
+      "separate": false
+    },
+    {
+      "metric": 6639,
+      "sex": 1,
+      "pass": true,
+      "observed": 18867,
+      "separate": false
+    },
+    {
+      "metric": 6639,
+      "sex": 2,
+      "pass": true,
+      "observed": 21043,
+      "separate": false
+    },
+    {
+      "metric": 6640,
+      "sex": 1,
+      "pass": false
+    },
+    {
+      "metric": 6640,
+      "sex": 2,
+      "pass": true,
+      "observed": 8714,
+      "separate": false
+    },
+    {
+      "metric": 6705,
+      "sex": 1,
+      "pass": false
+    },
+    {
+      "metric": 6705,
+      "sex": 2,
+      "pass": false
+    },
+    {
+      "metric": 6860,
+      "sex": 1,
+      "pass": false
+    },
+    {
+      "metric": 6860,
+      "sex": 2,
+      "pass": false
+    },
+    {
+      "metric": 6888,
+      "sex": 1,
+      "pass": false
+    },
+    {
+      "metric": 6888,
+      "sex": 2,
+      "pass": false
+    },
+    {
+      "metric": 7048,
+      "sex": 1,
+      "pass": true,
+      "observed": 10203,
+      "separate": false
+    },
+    {
+      "metric": 7048,
+      "sex": 2,
+      "pass": true,
+      "observed": 11481,
+      "separate": false
+    },
+    {
+      "metric": 7052,
+      "sex": 1,
+      "pass": true,
+      "observed": 18908,
+      "separate": false
+    },
+    {
+      "metric": 7052,
+      "sex": 2,
+      "pass": true,
+      "observed": 21074,
+      "separate": false
+    },
+    {
+      "metric": 7066,
+      "sex": 1,
+      "pass": false
+    },
+    {
+      "metric": 7066,
+      "sex": 2,
+      "pass": false
+    },
+    {
+      "metric": 7074,
+      "sex": 1,
+      "pass": true,
+      "observed": 3216,
+      "separate": false
+    },
+    {
+      "metric": 7074,
+      "sex": 2,
+      "pass": false
+    },
+    {
+      "metric": 7075,
+      "sex": 1,
+      "pass": true,
+      "observed": 17463,
+      "separate": false
+    },
+    {
+      "metric": 7075,
+      "sex": 2,
+      "pass": true,
+      "observed": 18735,
+      "separate": false
+    },
+    {
+      "metric": 7077,
+      "sex": 1,
+      "pass": true,
+      "observed": 6277,
+      "separate": false
+    },
+    {
+      "metric": 7077,
+      "sex": 2,
+      "pass": true,
+      "observed": 7087,
+      "separate": false
+    },
+    {
+      "metric": 7079,
+      "sex": 1,
+      "pass": false
+    },
+    {
+      "metric": 7079,
+      "sex": 2,
+      "pass": false
+    },
+    {
+      "metric": 7080,
+      "sex": 1,
+      "pass": false
+    },
+    {
+      "metric": 7080,
+      "sex": 2,
+      "pass": false
+    },
+    {
+      "metric": 7082,
+      "sex": 1,
+      "pass": true,
+      "observed": 8300,
+      "separate": false
+    },
+    {
+      "metric": 7082,
+      "sex": 2,
+      "pass": true,
+      "observed": 9260,
+      "separate": false
+    },
+    {
+      "metric": 7083,
+      "sex": 1,
+      "pass": true,
+      "observed": 8473,
+      "separate": false
+    },
+    {
+      "metric": 7083,
+      "sex": 2,
+      "pass": true,
+      "observed": 9450,
+      "separate": false
+    },
+    {
+      "metric": 7084,
+      "sex": 1,
+      "pass": true,
+      "observed": 7370,
+      "separate": false
+    },
+    {
+      "metric": 7084,
+      "sex": 2,
+      "pass": false
+    },
+    {
+      "metric": 7085,
+      "sex": 1,
+      "pass": true,
+      "observed": 7353,
+      "separate": false
+    },
+    {
+      "metric": 7085,
+      "sex": 2,
+      "pass": false
+    },
+    {
+      "metric": 7088,
+      "sex": 1,
+      "pass": true,
+      "observed": 6526,
+      "separate": false
+    },
+    {
+      "metric": 7088,
+      "sex": 2,
+      "pass": true,
+      "observed": 7828,
+      "separate": false
+    },
+    {
+      "metric": 7113,
+      "sex": 1,
+      "pass": false
+    },
+    {
+      "metric": 7113,
+      "sex": 2,
+      "pass": false
+    },
+    {
+      "metric": 7152,
+      "sex": 1,
+      "pass": true,
+      "observed": 17486,
+      "separate": false
+    },
+    {
+      "metric": 7152,
+      "sex": 2,
+      "pass": true,
+      "observed": 19013,
+      "separate": false
+    },
+    {
+      "metric": 7205,
+      "sex": 1,
+      "pass": false
+    },
+    {
+      "metric": 7205,
+      "sex": 2,
+      "pass": false
+    },
+    {
+      "metric": 7234,
+      "sex": 1,
+      "pass": false
+    },
+    {
+      "metric": 7234,
+      "sex": 2,
+      "pass": true,
+      "observed": 8,
+      "separate": false
+    },
+    {
+      "metric": 7235,
+      "sex": 1,
+      "pass": true,
+      "observed": 18022,
+      "separate": false
+    },
+    {
+      "metric": 7235,
+      "sex": 2,
+      "pass": true,
+      "observed": 19729,
+      "separate": false
+    },
+    {
+      "metric": 7414,
+      "sex": 1,
+      "pass": true,
+      "observed": 23860,
+      "separate": false
+    },
+    {
+      "metric": 7414,
+      "sex": 2,
+      "pass": true,
+      "observed": 26502,
+      "separate": false
+    },
+    {
+      "metric": 7479,
+      "sex": 1,
+      "pass": false
+    },
+    {
+      "metric": 7479,
+      "sex": 2,
+      "pass": false
+    },
+    {
+      "metric": 7482,
+      "sex": 1,
+      "pass": true,
+      "observed": 22829,
+      "separate": false
+    },
+    {
+      "metric": 7482,
+      "sex": 2,
+      "pass": true,
+      "observed": 25833,
+      "separate": false
+    },
+    {
+      "metric": 7483,
+      "sex": 1,
+      "pass": true,
+      "observed": 17413,
+      "separate": false
+    },
+    {
+      "metric": 7483,
+      "sex": 2,
+      "pass": true,
+      "observed": 18947,
+      "separate": false
+    },
+    {
+      "metric": 2489,
+      "sex": 1,
+      "pass": false
+    },
+    {
+      "metric": 2489,
+      "sex": 2,
+      "pass": false
+    }
+  ],
+  "overlap": [
+    {
+      "sex": 1,
+      "main": [
+        7,
+        8,
+        9,
+        21,
+        28,
+        29,
+        30,
+        32,
+        36,
+        53,
+        75,
+        81,
+        82,
+        83,
+        84,
+        87,
+        94,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        118,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127,
+        128,
+        129,
+        130,
+        131,
+        132,
+        133,
+        135,
+        447,
+        474,
+        545,
+        690,
+        691,
+        692,
+        847,
+        850,
+        864,
+        958,
+        960,
+        965,
+        972,
+        973,
+        974,
+        1022,
+        1040,
+        1064,
+        1125,
+        1226,
+        1239,
+        1275,
+        1594,
+        6610,
+        6626,
+        6628,
+        6629,
+        6638,
+        6639,
+        7048,
+        7052,
+        7074,
+        7075,
+        7077,
+        7082,
+        7083,
+        7084,
+        7085,
+        7088,
+        7152,
+        7235,
+        7414,
+        7482,
+        7483
+      ],
+      "separate": [],
+      "unpaired": [],
+      "equivalent": []
+    },
+    {
+      "sex": 2,
+      "main": [
+        7,
+        8,
+        9,
+        20,
+        21,
+        28,
+        29,
+        30,
+        31,
+        32,
+        36,
+        53,
+        75,
+        81,
+        82,
+        83,
+        84,
+        85,
+        87,
+        94,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        118,
+        121,
+        123,
+        124,
+        125,
+        127,
+        128,
+        129,
+        130,
+        132,
+        133,
+        135,
+        142,
+        474,
+        545,
+        682,
+        691,
+        692,
+        847,
+        850,
+        864,
+        951,
+        958,
+        960,
+        965,
+        966,
+        972,
+        974,
+        1022,
+        1040,
+        1064,
+        1099,
+        1125,
+        1222,
+        1239,
+        1594,
+        6603,
+        6626,
+        6628,
+        6629,
+        6638,
+        6639,
+        6640,
+        7048,
+        7052,
+        7075,
+        7077,
+        7082,
+        7083,
+        7088,
+        7152,
+        7234,
+        7235,
+        7414,
+        7482,
+        7483
+      ],
+      "separate": [],
+      "unpaired": [],
+      "equivalent": [
+        [
+          6636,
+          31
+        ]
+      ]
+    }
+  ]
+}

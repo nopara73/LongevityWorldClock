@@ -87,14 +87,14 @@ def test_frozen_shared_smoothing_formulas_and_scales(side):
     expected = {
         "men": tuple(
             [
-                "dfedc02c6167aee38f6b626a64e7bb0178cc9a820474e66379ebc1c2d9485cbf",
-                "3aa4efac69344341441d8e1f32b0e63aa9726e9e78a8ddb463c55f4f1947b812",
+                "1099f4a752ed8819617370ac49bd9eb9f8e2d0c6c99d8dbcebcec8f5f7e613bd",
+                "66ee8cafffdc1f9da08c0746ba24379269282f085cd234dc3f888dc80767d9b3",
             ]
         ),
         "women": tuple(
             [
-                "12498328d25d758799b04d919b1ea2861950872c1802267e4688e510e1cfdeb3",
-                "7cfd22e7a1afb54c371b4d25a1224f7071ac5daadda673ac53855e53faa2a7aa",
+                "7da818542a0705ab315cee047fb862ee1cef472e805a12dfbf8954a3deedab2a",
+                "796e0405558804c511db06cbb6e92dee43e7cb972c8767b59f314608b6eb00de",
             ]
         ),
     }
@@ -120,24 +120,34 @@ def test_all_released_curves_and_tail_comparisons(side):
         replay = choose(record["runs"], study["grid"])
         assert replay["rho"] == record["rho"]
         shared_turns = {
-            "men": {20: 1, 27: 1, 28: 1, 31: 1, 101: 1},
+            "men": {28: 1, 101: 1, 109: 1, 115: 1, 474: 1, 6628: 1},
             "women": {
-                7: 3,
-                9: 3,
-                20: 1,
-                28: 3,
+                7: 1,
+                8: 3,
+                28: 1,
+                81: 1,
                 84: 1,
                 94: 1,
                 100: 3,
-                106: 1,
-                125: 1,
+                101: 1,
+                102: 1,
+                103: 1,
+                104: 1,
+                105: 1,
+                108: 1,
+                110: 1,
+                118: 1,
+                121: 1,
+                132: 1,
+                133: 1,
                 135: 1,
-                864: 2,
-                958: 3,
+                474: 1,
+                958: 1,
                 972: 1,
                 1125: 1,
-                6638: 3,
-                7482: 2,
+                6628: 1,
+                7152: 1,
+                7414: 1,
             },
         }
         assert len(describe(old)["turns"]) == shared_turns[side].get(old["metric"], 0)
@@ -190,7 +200,7 @@ def test_offset_u_and_j_are_distinct_controls():
 
 
 def test_known_shape_counts_come_from_all_repeats():
-    controls = read_json(RESULTS / "known-shapes.json")
+    controls = read_json(RESULTS.parent / "provenance/v2026-12-25.5/known-shapes.json")
     assert {(v["variant"], v["label"], v["signal"]) for v in controls["scenarios"].values()} == set(
         SCENARIOS
     )
@@ -202,7 +212,7 @@ def test_known_shape_counts_come_from_all_repeats():
             assert row["seed"] not in used
             used.add(row["seed"])
         for side, (alpha, grid) in controls["parameters"].items():
-            real = read_json(RESULTS / f"curvature-{side}.json")
+            real = read_json(RESULTS.parent / "provenance/v2026-12-25.5/scoring.json")[side]
             assert alpha == real["alpha"] and grid == real["grid"]
             summary = summarize(rows, side, experiment["variant"])
             assert summary == experiment["summary"][side]
@@ -213,8 +223,8 @@ def test_changing_waist_updates_every_ratio_even_when_the_direct_term_disagrees(
     from lwc.inputs import compute, ingredients
     from lwc.score import evaluate
 
-    model = formula("men")
-    base = read_json(ROOT / "examples" / "men.json")
+    fixture = read_json(ROOT / "provenance/v2026-12-25.5/scoring.json")["men"]
+    model, base = fixture["formula"], fixture["example"]
     terms = {t["metric"]: t for t in model["terms"] if "waist" in ingredients(t["metric"])}
     assert set(terms) == {20, 31, 6638, 6639, 7052}
 
@@ -230,17 +240,20 @@ def test_changing_waist_updates_every_ratio_even_when_the_direct_term_disagrees(
 
 
 def test_revised_curves_allow_turns_and_plateaus():
-    terms = {t["metric"]: t for t in formula("women")["terms"]}
-    turns = describe(terms[106])["turns"]
+    terms = {t["metric"]: t for t in formula("men")["terms"]}
+    turns = describe(terms[109])["turns"]
     assert [p["kind"] for p in turns] == ["min"]
-    assert turns[0]["at"] == pytest.approx(11.99348, abs=0.0001)
+    assert turns[0]["at"] == pytest.approx(1.150286, abs=0.0001)
     assert (
-        contribution(terms[106], 10) > contribution(terms[106], 12) < contribution(terms[106], 15)
+        contribution(terms[109], 0.65)
+        > contribution(terms[109], 1.15)
+        < contribution(terms[109], 1.5)
     )
-    study = read_json(RESULTS / "curvature-women.json")
-    i = study["ids"].index(106)
+    study = read_json(RESULTS / "curvature-men.json")
+    i = study["ids"].index(109)
     assert all(q["shapes"][i]["turns"] for q in study["stability"])
-    assert [p["kind"] for p in describe(terms[7])["turns"]] == ["min", "max", "min"]
+    women = {t["metric"]: t for t in formula("women")["terms"]}
+    assert [p["kind"] for p in describe(women[8])["turns"]] == ["min", "max", "min"]
     pulse = next(t for t in formula("men")["terms"] if t["metric"] == 9)
     assert contribution(pulse, 20) == pytest.approx(contribution(pulse, 30), abs=1e-7)
     assert contribution(pulse, 60) < contribution(pulse, 90)

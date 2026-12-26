@@ -4,9 +4,9 @@ The [workflow](../.github/workflows/paper.yml) tests contributions on pull reque
 
 ## Publishing the screening study
 
-With [the screening lock](../research/scope.json) in place, the workflow runs the [checks through Step 13](../research/reproduce.md) and skips the clock jobs. Actions reads contributors from GitHub and issues a separate UTC tag of the form `screening-vYYYY-MM-DD.N`. The supplement, offline reader and checksums ship as a separate prerelease so the clock remains the latest full release. The publication commit records the source and pinned clock in `research/release.json`.
+The [screening release](../research/release.json) identifies the evidence through Step 13. Actions verifies that evidence and its handoff to the two fitted models. The screening supplement has its own UTC tag of the form `screening-vYYYY-MM-DD.N`. A screening-only publication uses a separate prerelease and keeps the last full clock available.
 
-Pages serves the supplement at `screening/<tag>/` and the newest one at `screening/`. It copies the existing calculator and clock study directly from their pinned release. The workflow compares the live files to the downloads. The instructions below apply to a full clock release.
+The deployment preserves each supplement at `screening/<tag>/` and the active one at `screening/`. It checks the published pages against the release files.
 
 ## What a release identifies
 
@@ -33,7 +33,7 @@ If only deployment fails, rerun the failed job. It checks the latest release fir
 Use Python 3.12 in a clean checkout of the release tag. To generate the paper, calculator and study browser from the frozen aggregates, run
 
 ```sh
-python -m pip install --require-hashes -r requirements/paper.txt
+python -m pip install --require-hashes -r requirements/test.txt
 python -m paper.build
 ```
 

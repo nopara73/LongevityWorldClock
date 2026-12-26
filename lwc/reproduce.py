@@ -9,7 +9,6 @@ import sys
 import tempfile
 from pathlib import Path
 
-from .catalogue import SET_ASIDE, SOURCE_SPAN
 from .files import (
     DATA,
     EVIDENCE,
@@ -56,21 +55,12 @@ def comparable(file):
     return data
 
 
-def review(path, *, candidate=False, sensitivity=False):
+def review(path, *, candidate=False):
     replica = path / "results"
     out = {}
     for file in sorted(RESULTS.glob("*.json")):
         target = replica / file.name
         if not target.exists():
-            if sensitivity and file.name in {
-                "known-shapes.json",
-                "turn-checks.json",
-                "interpretation.json",
-            }:
-                continue
-            if candidate and file.name in {"profiles.json", "phases.json"}:
-                out[file.name] = dict(exact=False, issue="Retired age-trajectory analysis")
-                continue
             raise ValueError("Missing " + file.name)
         same = sha256(file) == sha256(target)
         problem = None
@@ -133,16 +123,14 @@ def run(
     workers=2,
     exact=False,
     candidate=False,
-    without_additions=False,
-    without_clinical=False,
 ):
+    from research.verify import full_check
+
     from .lock import verify
 
-    sensitivity = without_additions or without_clinical
-    if without_additions and without_clinical:
-        raise ValueError("Change only one study condition in each sensitivity analysis")
-    if sensitivity and not candidate:
-        raise ValueError("The source sensitivity is an isolated --candidate, never a release fit.")
+    # The screen has a separate participant-level reproduction and two
+    # recorded readings of the evidence. Validate it before reusing the result.
+    full_check()
     if candidate:
         if exact:
             raise ValueError("Run exact verification separately after candidate review.")
@@ -163,12 +151,11 @@ def run(
     )
     shutil.copytree(EVIDENCE, dest / "evidence")
     shutil.copytree(ROOT / "provenance", dest / "provenance")
-    if without_additions:
-        # Set aside one pre-specified group of recorded uses
-        # for this additional fit, clearly marked in both its inputs and its lock.
-        write_json(dest / "evidence" / "sensitivity.json", {"set_aside": list(SET_ASIDE)})
-    if without_clinical:
-        write_json(dest / "evidence" / "sensitivity.json", {"omit_clinical": True})
+    (dest / "research" / "results").mkdir(parents=True)
+    (dest / "results").mkdir()
+    # The acquisition register is a frozen input, not a second eligibility test.
+    for filename in ("results/screening.json", "research/results/screening.json"):
+        shutil.copyfile(ROOT / filename, dest / filename)
     (dest / "examples").mkdir()
     for side in ("men", "women"):
         file = ROOT / "examples" / f"{side}.json"
@@ -194,36 +181,19 @@ def run(
         "waveform",
         "measure",
         "age",
-        "screen",
-        "medical",
+        "eligibility",
         "train",
         "controls",
         "curvature",
         "lock",
         "audit",
         "participation",
-        "robustness",
-        "supplement",
-        "grip",
         "reference",
         "interpretation",
-        "known_shapes",
-        "turn_checks",
+        "age_checks",
     ):
-        # Sensitivities refit both clocks, including validation and the year
-        # conversion. Descriptive and synthetic checks use the primary fit.
-        if sensitivity and step in ("interpretation", "known_shapes", "turn_checks"):
-            continue
         args = [sys.executable, "-u", "-m", "lwc." + step]
-        if step in (
-            "waveform",
-            "screen",
-            "train",
-            "controls",
-            "curvature",
-            "known_shapes",
-            "turn_checks",
-        ):
+        if step in ("waveform", "train", "controls", "curvature"):
             args.extend(("--workers", str(workers)))
         if step == "reference" and candidate:
             candidate_examples(dest)
@@ -231,11 +201,8 @@ def run(
             args.append("--freeze")
         print("Running", step, flush=True)
         subprocess.run(args, env=env, cwd=dest, check=True)
-    out = review(dest, candidate=candidate, sensitivity=sensitivity)
+    out = review(dest, candidate=candidate)
     if candidate:
-        if sensitivity:
-            print("Sensitivity analysis only. Never promote this fit.", dest)
-            return
         print("Candidate only. Check the study changes before promotion:", dest / "comparison.json")
         return
     if any(r["issue"] or (exact and not r["exact"]) for r in out.values()):
@@ -250,16 +217,6 @@ if __name__ == "__main__":
         "--candidate",
         action="store_true",
         help="Refit in isolation after an evidence revision. Review all differences.",
-    )
-    parser.add_argument(
-        "--without-additions",
-        action="store_true",
-        help=f"With --candidate only, remove the recorded uses from documents {SOURCE_SPAN}.",
-    )
-    parser.add_argument(
-        "--without-clinical",
-        action="store_true",
-        help="With --candidate only, rebuild without the patient cohorts from Step 11 onward.",
     )
     parser.add_argument("--exact", action="store_true", help="Require byte identity")
     parser.add_argument("--workers", type=int, choices=range(1, 7), default=2)

@@ -1,8 +1,9 @@
 """The manuscript is typeset directly from the locked study and audit arrays."""
 
+from research import paper as screen
+
 from .charts import budget_plot, curve_tile, dot_axis, paired_plot
 from .clocks import CLINICAL, clock_comparison
-from .contrasts import refits
 from .layout import (
     GOLD,
     INK,
@@ -13,7 +14,6 @@ from .layout import (
     TB,
     TEAL,
     B,
-    Document,
     L,
     R,
     S,
@@ -38,16 +38,15 @@ from .screening import (
     direction,
     discovery,
     header,
+    illustration,
     literature,
-    peers,
+    mortality_results,
     practical,
     progression_and_behavior,
-    single,
 )
-from .sources import country_results, source_map
 from .study import SIDES, dataset, fixed, interval, signed, term_name
 from .text import ABSTRACT
-from .turns import curve_comparison, shape_controls
+from .turns import curve_comparison
 
 
 def percent(x):
@@ -58,7 +57,7 @@ def front(doc, s):
     doc.begin("Original research    /    Preprint", APP, display=False)
     doc.text(L, 89, APP, TB, 41, INK)
     doc.text(
-        L, 121, f"Mortality prediction among peers in {s.country_count} countries", T, 16, SLATE
+        L, 121, f"Survival after adult examinations in {s.country_count} countries", T, 16, SLATE
     )
     info = doc.info
     byline = "   ·   ".join(info["authors"])
@@ -79,8 +78,8 @@ def front(doc, s):
     y = doc.para(
         y + 5,
         "Our design requires two people of the same sex with identical measurements to receive "
-        "the same reading at any adult age. We used chronological age to match people in the "
-        "study and excluded it from the personal equation.",
+        "the same reading at any adult age. We adjusted for age in the statistical analysis. "
+        "The personal equation uses measurements alone.",
     )
     y = doc.para(
         y + 5,
@@ -106,13 +105,7 @@ def front(doc, s):
 
 def ranking(doc, s):
     male, female = (s[side]["path"]["panels"]["full"] for side in SIDES)
-    first, second = (s.single[2, k] for k in (31, 6636))
-    if not (
-        first["pass"]
-        and second["pass"]
-        and second.get("shared_test") == 31
-        and all(first[key] == second[key] for key in ("pairs", "c", "q"))
-    ):
+    if 31 not in female["ids"] or 6636 in female["ids"] or not s.single[2, 6636]["pass13"]:
         raise ValueError("Check the relative fat mass example")
     y = doc.begin(
         header(14),
@@ -126,13 +119,13 @@ def ranking(doc, s):
         y,
         "Consider a woman 160 cm tall with an 80 cm waist. Her waist-to-height ratio is "
         "0.50. Relative fat mass estimates her body fat at 76 − 20 / 0.50 = 36%. One "
-        "number determines the other. We used the same mortality curve for both and gave "
-        "the ratio one place in the model.",
+        "number determines the other. We kept both screening records but gave the "
+        "ratio one place in the combined model.",
     )
     y = doc.para(
         y + 5,
-        f"That reduced {s.screening['summary']['men']} qualifying measurements to {len(male['ids'])} terms "
-        f"in men and {s.screening['summary']['women']} to {len(female['ids'])} in women. The full panels "
+        f"We took {s.screening['consistent']['men']} qualifying measurements into {len(male['ids'])} terms "
+        f"in men and {s.screening['consistent']['women']} into {len(female['ids'])} terms in women. The full panels "
         f"required {len(male['fields'])} distinct inputs in men and {len(female['fields'])} in women.",
     )
     y = doc.heading(y + 16, "Counting the measurements behind a formula")
@@ -204,7 +197,7 @@ def grouping(doc, s):
     rows = []
     for side in SIDES:
         f = s[side]["factors"]
-        i, j = (f["ids"].index(k) for k in (20, 31))
+        i, j = (f["ids"].index(k) for k in (21, 32))
         rows.append(
             [
                 side.title(),
@@ -214,10 +207,10 @@ def grouping(doc, s):
                 f"{f['weights'][i]:.3f}",
             ]
         )
-    y = doc.table_title(y + 12, "Group structure and the contribution of waist size")
+    y = doc.table_title(y + 12, "Hip circumference and waist-to-hip ratio")
     y = doc.table(
         y - 4,
-        ["Sex", "Terms", "Groups", "Waist vs waist/height, r", "Group multiplier"],
+        ["Sex", "Terms", "Groups", "Hip vs ratio, r", "Hip multiplier"],
         rows,
         [75, 74, 73, 181, 117],
         rh=20,
@@ -225,7 +218,7 @@ def grouping(doc, s):
     y = doc.note(
         y + 16,
         "The correlation r describes these two readings after adjustment. The multiplier applies "
-        "to their entire group, which also includes other terms. Estimates use all development records.",
+        "to the group containing hip circumference. Estimates use all development records.",
     )
     y = doc.heading(y + 13, "How the groups affect the equation")
     y = doc.para(
@@ -258,9 +251,9 @@ def fitting(doc, s):
     y = doc.heading(y, "How the survival records determine the coefficients")
     y = doc.para(
         y,
-        "Suppose participant i died while j was still under observation. The C-index gives full "
-        "credit whenever the score for i exceeds the score for j, whether by a hundredth of a point or a full point. "
-        "For fitting we used a smooth loss [11] that falls as this difference increases.",
+        "If i died while j was still under observation in the same study wave, the C-index gives "
+        "full credit when i scores higher, half for a tie. The training loss [11] decreases as "
+        "the difference in scores grows.",
     )
     doc.box(L, y + 5, B, 33, SEA)
     doc.text((L + R) / 2, y + 26, "Pair loss   =   log(1 + exp(Sⱼ − Sᵢ))", SB, 11, TEAL, "center")
@@ -299,9 +292,9 @@ def fitting(doc, s):
     )
     y = doc.para(
         y + 12,
-        "We compared 35 combinations of penalties in five development folds. We first selected "
-        "a common degree of smoothing for the panel search, then allowed individual curves to "
-        "bend more in Step 19.",
+        "We gave more weight to deaths that age alone would predict less often. If age implied "
+        "an 80% chance that i would die first, that order got a factor of 0.4 and the reverse "
+        "1.6. We estimated the age curve and tuned penalties within the training data.",
     )
     bottom(
         doc,
@@ -407,9 +400,9 @@ def missing(doc, s):
     c = q["performance"]["estimates"]
     doc.para(
         y + 6,
-        f"In men, estimated systolic pressure correlated only {q['corr']:.2f} with measured pressure. Yet C rose from {c['small']['c']:.3f} "
-        f"to {c['hidden']['c']:.3f} when we hid it. An estimate can inherit mortality information from "
-        "other tests [13]. It can overstate how well the measurement itself predicts survival.",
+        f"Estimated systolic pressure in men correlated {q['corr']:.2f} with measured pressure. "
+        f"Concordance was {c['small']['c']:.3f} with measurements and {c['hidden']['c']:.3f} with estimates. "
+        "A prediction made from other tests can carry information beyond the reading it replaces [13].",
     )
 
 
@@ -461,14 +454,12 @@ def budget(doc, s):
         rh=18.4,
         fs=9,
     )
-    y = doc.heading(
-        y + 21, f"Selected inputs in men ({s.n_inputs('men')}) and women ({s.n_inputs('women')})"
-    )
+    y = doc.heading(y + 21, "How the readings enter the equations")
     y = doc.para(
         y,
-        "Both equations use resting pulse, peak expiratory flow, waist and arm circumferences, "
-        "height, weight and blood tests. Men also need the volume exhaled in one second and two "
-        "urine measurements. Women need systolic pressure and a sedimentation rate.",
+        f"The men’s equation uses {s.n_inputs('men')} readings in {len(s['men']['formula']['terms'])} terms. "
+        f"The women’s uses {s.n_inputs('women')} in {len(s['women']['formula']['terms'])}. "
+        "For example, the arm measurement enters directly and also helps estimate muscle circumference.",
     )
     y = doc.note(
         y + 5,
@@ -484,17 +475,17 @@ def budget(doc, s):
 
 
 def direct(doc, s):
+    complete = sum(s[side][part]["measured"]["n"] for side in SIDES for part in ("audit", "later"))
     y = doc.begin(
         header(20),
         "Which predictions can we check directly?",
-        f"The internal test included {s['men']['audit']['measured']['n']:,} men who supplied all {s.n_inputs('men')} readings. "
-        f"No woman had all {s.n_inputs('women')} readings. Only NHANES I supplied sedimentation rate, "
-        "and it did not measure waist circumference.",
+        "No one in either test sample had all the measurements needed for the calculator. We could test parts of each equation directly."
+        if not complete
+        else f"Across both test samples {complete:,} participants had all the measurements needed to check their equation directly.",
     )
     y = doc.para(
         y,
-        "We separated the people who could use the calculator from those who would need estimates. "
-        "Anyone in the first group also contributes to the broader test.",
+        "A missing measurement can affect several terms. We counted missing readings and missing terms separately, then checked how much of each equation we could test without filling gaps.",
     )
     y = doc.table_title(y + 11, "Coverage of the selected equations")
     rows = []
@@ -571,24 +562,39 @@ def direct(doc, s):
         "The 90% panels used common smoothing. The common-test models used a smaller pool with complete data. "
         "We required readings within the training ranges for the latter.",
     )
-    fit = s["men"]["audit"]["matched_ninety"]
-    y = doc.heading(y + 10, "Two comparisons on identical pairs")
-    y = doc.para(
-        y,
-        f"In the {fit['n']:,} men who had every test for both panels, the 90% panel gave C = "
-        f"{fit['estimates']['ninety']['c']:.3f}. The selected panel gave {fit['estimates']['small']['c']:.3f}. "
-        f"The difference was {interval(fit['deltas']['ninety'], 'diff')} with a 95% confidence interval.",
+    y = doc.table_title(y + 10, "The largest part measured together in development")
+    rows = []
+    for side in SIDES:
+        part = s.participation[side]["direct"]
+        test = part["results"]
+        rows.append(
+            [
+                side.title(),
+                len(part["fields"]),
+                f"{test['n']:,}",
+                f"{test['deaths']:,}",
+                interval(test["estimates"].get("observed_sum")),
+                interval(test["estimates"].get("reconstructed")),
+            ]
+        )
+    y = doc.table(
+        y - 4,
+        ["Sex", "Inputs", "People", "Deaths", "Measured part C", "With estimates C"],
+        rows,
+        [54, 52, 54, 54, 153, 153],
+        fs=8.9,
+        hs=8.2,
+        rh=18,
     )
-    data = s.participation["women"]["direct"]
-    if data["omitted"] != [135] or s.participation["men"]["direct"]["omitted"]:
-        raise ValueError("Check the example of an incomplete panel")
-    d = data["results"]
-    y = doc.para(
-        y + 5,
-        f"For {d['n']:,} women we had every reading except sedimentation rate. Summing the measured "
-        f"terms gave C = {d['estimates']['observed_sum']['c']:.3f}. Adding the estimated contribution "
-        f"changed C by {interval(d['deltas']['reconstructed-observed_sum'], 'diff', 4)} on the same "
-        f"{d['pairs']:,} pairs. We still don’t know what measuring sedimentation would add.",
+    y = doc.note(
+        y + 14,
+        "On the same internal test pairs, we scored only the measured terms, then added estimates for the rest. Each C is the weighted fraction ranked correctly, with a 95% interval. The partial sum has no scale in years.",
+    )
+    bottom(
+        doc,
+        y,
+        ("Omitted terms and paired comparisons", doc.source("docs/performance.md")),
+        ("Input definitions", doc.source("docs/measurements.md")),
     )
 
 
@@ -649,12 +655,8 @@ def results(doc, s):
         y,
         f"The selected panel retained {percent(s['men']['audit']['all']['retained']['fraction'])} of "
         f"the full panel’s gain in men and {percent(s['women']['audit']['all']['retained']['fraction'])} "
-        "in women. Both intervals extend below and above the 95% target. Neither establishes "
-        "that the shorter panel retained at least 95%.",
-    )
-    doc.para(
-        y + 6,
-        "All four comparisons with straight lines had confidence intervals that included zero.",
+        "in women. The 95% criterion selected a panel in development. Its performance "
+        "in new participants can fall short of that target.",
     )
 
 
@@ -696,7 +698,7 @@ def sensitivity(doc, s):
         y - 5,
         ["Condition", "Pairs", "Men · C (95% CI)", "Pairs", "Women · C (95% CI)"],
         rows,
-        [160, 53, 125, 53, 129],
+        [140, 63, 125, 63, 129],
         fs=8.45,
         hs=7.95,
         rh=18,
@@ -711,11 +713,10 @@ def sensitivity(doc, s):
     y = doc.heading(y + 13, "Weighting and incomplete follow-up")
     y = doc.para(
         y,
-        f"In men, removing survey weights reduced C from {s['men']['audit']['all']['estimates']['small']['c']:.3f} "
-        f"to {s['men']['audit']['unweighted']['estimates']['small']['c']:.3f}. The later-period "
-        f"scores were higher but had only {s['men']['later']['all']['deaths']} male and {s['women']['later']['all']['deaths']} female deaths, a median of three years "
-        "observed and no complete primary panels. They cannot establish improvement over time. The "
-        "two- and five-year analyses condition on continued observation past the stated landmark.",
+        f"In men, removing survey weights changed C from {s['men']['audit']['all']['estimates']['small']['c']:.3f} "
+        f"to {s['men']['audit']['unweighted']['estimates']['small']['c']:.3f}. The later surveys "
+        f"recorded {s['men']['later']['all']['deaths']} male and {s['women']['later']['all']['deaths']} female deaths. "
+        "The two- and five-year analyses condition on continued observation past the stated landmark.",
     )
     y = doc.heading(y + 12, "Uncertainty in the comparisons")
     y = doc.para(
@@ -731,119 +732,6 @@ def sensitivity(doc, s):
         "A tail pair contains an observed term beyond an outer knot for at least one person. "
         "Because there are several terms, many pairs qualify. These data do not test the curve outside "
         "the observed range.",
-    )
-
-
-def supplementary(doc, s):
-    y = doc.begin(
-        "Appendix   /   Individual measurements",
-        "Sensitivity of the mortality screen",
-        "We compared the single-turn curve with an alternative that can turn several times. "
-        "For each measurement we fitted both in development, then ranked the same internal "
-        "test pairs using their measured readings.",
-    )
-    checks = s.supplement["shapes"]
-    usable = [r for r in checks if "gain" in r]
-    candidates = [r for r in usable if not r["survived"]]
-    hits = [r for r in candidates if r["nonlinear"]["q"] <= 0.05 and r["nonlinear"]["c"] > 0.5]
-    better = sum(r["gain"]["q"] <= 0.05 and r["gain"]["diff"] > 0 for r in usable)
-    y = doc.para(
-        y,
-        f"Among {len(candidates)} sex-specific exclusions we could test, {len(hits)} "
-        "beat chance with the alternative. These include readings excluded for medical reasons. "
-        "A successful prediction need not clear the medical check. We kept the test results separate from selection.",
-    )
-    y = doc.table_title(
-        y + 11, "Examples of excluded readings that predicted survival in the internal test"
-    )
-    labels = {
-        27: "Body mass index",
-        53: "Grip strength",
-        110: "Blood urea nitrogen",
-        135: "Sedimentation rate",
-        866: "Animal fluency",
-        867: "Delayed word recall",
-    }
-    rows = []
-    for r in hits:
-        if r["metric"] in labels:
-            rows.append(
-                [
-                    SIDES[r["sex"] - 1].title(),
-                    labels[r["metric"]],
-                    f"{r['deaths']:,}",
-                    f"{r['pairs']:,}",
-                    fixed(r["directional"]["c"]),
-                    interval(r["nonlinear"]),
-                ]
-            )
-    y = doc.table(
-        y - 4,
-        ["Sex", "Measurement", "Deaths", "Pairs", "Step 12 C", "Alternative (95% CI)"],
-        rows,
-        [57, 141, 54, 55, 74, 139],
-        fs=8.72,
-        hs=8.15,
-        rh=18,
-        right=[2, 3, 4, 5],
-    )
-    y = doc.note(
-        y + 13,
-        "The alternative fits each scale separately, including both scales of waist relative to height. "
-        "We adjusted for tests against chance and separately for differences between fits in each sex.",
-    )
-    y = doc.para(
-        y + 9,
-        f"Across all {len(usable)} paired comparisons, {better} showed a clear gain from the alternative "
-        "after adjustment. Changing the curve and testing whether the measure predicts at all are different questions.",
-    )
-    y = doc.heading(y + 13, "Best hand versus the sum of both hands")
-    y = doc.para(
-        y,
-        "The two grip definitions had different coverage in Step 12. To compare them directly, "
-        "we used trials marked maximal for both hands in NHANES 2011–14 and required that each "
-        "person qualify for both calculations.",
-    )
-    data = dataset("grip")
-    y = doc.table_title(y + 12, "The same people and pairs in the internal test, ages 20–79")
-    rows = []
-    for side in SIDES:
-        r = data["audit"][side]
-        rows.append(
-            [
-                side.title(),
-                *[f"{r[k]:,}" for k in ("n", "deaths", "pairs")],
-                *[fixed(r["estimates"][k]["c"]) for k in ("best", "both")],
-                interval(r["deltas"]["both-best"], "diff"),
-            ]
-        )
-    y = doc.table(
-        y - 2,
-        ["Sex", "People", "Deaths", "Pairs", "Best C", "Sum C", "Sum − best (95% CI)"],
-        rows,
-        [64, 61, 58, 55, 57, 57, 168],
-        fs=9,
-        hs=8.1,
-        rh=20,
-    )
-    y = doc.para(
-        y + 19,
-        "Both intervals for the difference include zero. The evidence allows an advantage for "
-        "either definition. Using the official sum, which includes some efforts marked questionable, "
-        "gave the same C-indices to three decimal places.",
-    )
-    y = doc.note(
-        y + 7,
-        "Lower strength indicates greater risk. We had seen earlier results for these participants.",
-    )
-    bottom(
-        doc,
-        y,
-        (
-            "NHANES grip protocol",
-            "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2011/DataFiles/MGX_G.htm",
-        ),
-        ("Grip protocol and results", reader(doc.info, "test/7074")),
     )
 
 
@@ -895,9 +783,9 @@ def discussion(doc, s):
     y = doc.begin(
         "Discussion",
         "Interpretation and limitations",
-        f"With every reading measured, the men’s equation ranked {s['men']['audit']['measured']['estimates']['small']['c']:.1%} "
-        f"of comparable pairs correctly in {s['men']['audit']['measured']['n']:,} men. The women’s equation "
-        "has yet to be tested in anyone with every reading measured.",
+        f"The panels required {s.n_inputs('men')} readings for men and {s.n_inputs('women')} for women. "
+        "The 95% target describes ranking with gaps filled from other tests. "
+        "It gives no guarantee about an individual age estimate.",
     )
     y = doc.heading(y, "What information the comparisons used")
     counts = [s[side]["audit"]["coverage"]["small"]["unmeasured"] for side in SIDES]
@@ -926,11 +814,17 @@ def discussion(doc, s):
         "varies. Home meters and survey spirometers can also differ in technique and precision. "
         "Self-testing may give different results from an examination with trained staff.",
     )
+    k, measured, test = s.least_observed("men")
+    window = test["winning"]
     y = doc.para(
         y + 6,
-        "Clinical cohorts change the mix of illnesses. Even discharge can depend on prognosis. "
-        f"We repeated the analysis without the clinical cohorts (p. {doc.sections['refits']}). "
-        "A small difference can reflect how little weight those patients carried in a much larger sample.",
+        f"Only {measured:,} men had prothrombin time at the joint training visit, all in one hospital cohort. "
+        f"The separate screen included {window['n']:,} men and {window['deaths']:,} "
+        f"{'death' if window['deaths'] == 1 else 'deaths'} by month {window['month']}. "
+        "This term may be particularly unstable outside hospital."
+        if k == 1064
+        else "A clinical diagnosis can affect both survival and which tests a person receives. "
+        "The observed relationships may differ in people without that diagnosis.",
     )
     y = doc.para(
         y + 5,
@@ -941,15 +835,13 @@ def discussion(doc, s):
     y = doc.heading(y + 12, "What a change in clock age means")
     y = doc.para(
         y,
-        "A smaller waist could follow exercise or serious illness. Both can produce the same change "
-        "in the fitted score. The data cannot tell us whether changing a measurement will extend life. "
+        "We compared different people at one examination each. We did not track how their scores changed after an intervention. "
         "A three-year decrease on the clock does not imply three years of life gained.",
     )
     y = doc.heading(y + 12, "Independent validation")
     y = doc.para(
         y,
-        "An independent cohort could measure all the inputs at the same visit, including lung "
-        "function in both sexes and sedimentation rate in women, then test the equations unchanged. "
+        "An independent cohort could measure every input at one visit and then test the equations unchanged. "
         "Repeating the examination would quantify variation between visits [2,16].",
     )
     y = doc.kicker(y + 10, "Transparency")
@@ -1117,25 +1009,12 @@ def references(doc, s):
 def derived_terms(side, ids):
     from lwc.inputs import DERIVED
 
-    definitions = {
-        27: "BMI = M / h².",
-        31: "Waist-to-height ratio = W / (100 h).",
-        118: "Urine ACR = 100 × albumin (mg/L) / creatinine (mg/dL) in the same urine sample.",
-        6638: "A Body Shape Index = (W / 100) / ((M / h²)^(2/3) × √h).",
-        6639: "Conicity = W / (10.9 × √(M / h)).",
-        7052: "Adjusted waist = W / √M.",
-        7482: (
-            "Geriatric Nutritional Risk Index (GNRI) = 14.89 × serum albumin (g/dL) + "
-            "41.7 × min(1, M / R). R = 100 h − 100 − (100 h − 150) / "
-            + ("4" if side == "men" else "2.5")
-            + "."
-        ),
-    }
     derived = [k for k in ids if k in DERIVED]
     if not derived:
         return "Each of these terms takes a single reading."
-    return "Use mass M in kg, height h in metres and waist W in cm. " + " ".join(
-        definitions[k] for k in derived
+    return (
+        "Derived terms on this page use the original readings before centering or taking logarithms. "
+        "The linked equation gives the units, arithmetic and a numerical example for each."
     )
 
 
@@ -1274,8 +1153,11 @@ def pages():
         practical,
         literature,
         cohort,
-        peers,
-        single,
+        illustration(screen.peers),
+        illustration(screen.adjusted),
+        illustration(screen.single),
+        illustration(screen.duration),
+        mortality_results,
         direction,
         ranking,
         missing,
@@ -1289,12 +1171,7 @@ def pages():
         scorecard,
         scorecard_women,
         discussion,
-        source_map,
-        country_results,
-        refits,
         sensitivity,
-        supplementary,
-        shape_controls,
     ]
     for draw, capacity in [(atlas, 8), (parameters, 14)]:
         for side in SIDES:
@@ -1358,7 +1235,7 @@ def render(out, info, study):
     pdf = out / PDF
     authors = credits(info)
     sequence = pages()
-    doc = Document(pdf, info, len(sequence) + len(authors), (f.__name__ for f in sequence))
+    doc = screen.Report(pdf, info, len(sequence) + len(authors), (f.__name__ for f in sequence))
     for page in sequence:
         page(doc, study)
     for i, group in enumerate(authors, 1):

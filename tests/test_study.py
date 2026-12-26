@@ -45,12 +45,12 @@ def test_exact_matching_and_ties():
     d["age"] = [40, 40, 40, 40, 40, 40, 41, 41]
     d["wave"] = ["A"] * 4 + ["B"] * 4
     d["weight"] = 1
-    p = pairs(d)
+    p = pairs(d, adjustment="historical")
     assert set(zip(p.earlier, p.later, strict=True)) == {(0, 2), (0, 3), (2, 3), (4, 5)}
     assert p.c([3, 0, 2, 1, 4, 0, 0, 0]) == 1
     assert p.c(np.ones(len(d))) == 0.5
     assert p.c([2, 0, 2, 1, 0, 1, 0, 0]) == 0.625
-    for col, val in (("age", 42.1), ("sex", 2), ("months", -1), ("dead", 2), ("weight", 0)):
+    for col, val in (("age", np.nan), ("sex", 2), ("months", -1), ("dead", 2), ("weight", 0)):
         b = d.copy()
         b[col] = b[col].astype(float)
         b.loc[b.index[0], col] = val
@@ -65,9 +65,30 @@ def test_design_influence_matches_perturbation():
     f = people()
     p = pairs(f)
     x = np.arange(len(f)) % 7
-    n, c = independently_rank(f, x)
-    assert n == len(p.w)
-    assert abs(c - p.c(x)) < 1e-12
+    historical = pairs(f, adjustment="historical")
+    n, old = independently_rank(f, x)
+    assert n == len(historical.w) and old == pytest.approx(historical.c(x))
+    assert len(p.w) > n
+    c = p.c(x)
+    from lwc.balance import AgeBalance
+    from lwc.incidence import Followup
+
+    frozen = AgeBalance.frozen(1)
+    eta = frozen.evaluate(Followup.read(f), 1)
+    w = (f.weight / f.groupby("wave").weight.transform("mean")).to_numpy()
+    expected = {
+        (i, j): w[i] * w[j] * 2 / (1 + np.exp(eta[i] - eta[j]))
+        for i, r in enumerate(f.itertuples())
+        if r.dead
+        for j, z in enumerate(f.itertuples())
+        if z.wave == r.wave and z.months > r.months
+    }
+    observed = {(i, j): v for i, j, v in zip(p.earlier, p.later, p.w, strict=True)}
+    assert observed == pytest.approx(expected)
+    assert c == pytest.approx(
+        sum(v * ((x[i] > x[j]) + 0.5 * (x[i] == x[j])) for (i, j), v in expected.items())
+        / sum(expected.values())
+    )
     assert p.c(-x) == pytest.approx(1 - c)
     cluster = Cluster(f, f, p)
     _, dz = p.linearize(p.credits(x))
@@ -362,11 +383,33 @@ def test_wrist_and_cuff_quality():
     np.testing.assert_allclose(p, [105, np.nan, 120])
 
 
+def spline_value(curve, x):
+    """Evaluate a frozen cubic by de Boor's algorithm without the training stack."""
+    from bisect import bisect_right
+
+    lo, hi = curve["support"]
+    v = min(hi, max(lo, x))
+    u = (v - lo) / (hi - lo)
+    if "rfm_offset" in curve:
+        a = curve["rfm_offset"]
+        u *= (a - hi) / (a - v)
+    knots, c = curve["knots"], curve["coefficients"]
+    if u == 1.0:
+        return c[-1]
+    k = bisect_right(knots, u) - 1
+    v = c[k - 3 : k + 1]
+    for r in range(1, 4):
+        for j in range(3, r - 1, -1):
+            i = k - 3 + j
+            a = (u - knots[i]) / (knots[i + 4 - r] - knots[i])
+            v[j] = (1 - a) * v[j - 1] + a * v[j]
+    return v[3]
+
+
 @pytest.mark.parametrize("sex", [1, 2])
 def test_reversible_scales_share_one_test_on_the_same_rows(sex):
     from lwc.screen import screen
     from lwc.turn import describe
-    from paper.screening import spline_value
 
     n = 420
     f = people(n)
@@ -407,3 +450,41 @@ def test_martin_ldl_missing_lipids_never_load_a_lookup(monkeypatch):
     assert assays.martin_ldl(non_hdl, tg).isna().all()
     with pytest.raises(ValueError, match="different examinations"):
         assays.martin_ldl(non_hdl, tg.iloc[::-1])
+
+
+def test_age_balancing_with_fractional_ages_delayed_entry_and_new_waves():
+    from lwc.balance import AgeBalance
+    from lwc.incidence import GRID, Followup
+
+    model = AgeBalance(1, np.linspace(-1.1, 2.0, len(GRID)).tolist(), {})
+    d = people(4).assign(
+        wave="new",
+        age=[30, 30, 70, 79],
+        exam_age=[30.0, 30.8, 70.5, 79.4],
+        weight=1,
+        months=[1, 5, 6, 7],
+        entry_months=[0, 0, 1, 2],
+        dead=[1, 1, 0, 0],
+    )
+    ps = pairs(d, adjustment=model)
+    assert set(zip(ps.earlier, ps.later, strict=True)) == {(0, 1), (1, 2), (1, 3)}
+    assert ps.w[0] > 1 and ps.w[1] > ps.w[0]
+    z = model.evaluate(Followup.read(d), 1)
+    # Under the age-only null the mass assigned to either order is equal.
+    i, j = ps.earlier, ps.later
+    prior = 1 / (1 + np.exp(z[j] - z[i]))
+    np.testing.assert_allclose(ps.w * prior, (2 - ps.w) * (1 - prior))
+    with pytest.raises(ValueError, match="Mismatched sex"):
+        pairs(d.assign(sex=2), adjustment=model)
+
+
+def test_small_training_fold_preserves_variation_and_weight_units():
+    from lwc.reconstruct import detrend
+
+    d = people(5).assign(wave="one", age=[25, 37, 51, 63, 74])
+    z = np.array([-0.2, 0.2, 0.5, -0.65, 0.6])[:, None]
+    w = d.weight.to_numpy()
+    residual = detrend(z, d, w, True)
+    assert np.std(residual) > 0.01
+    assert abs(w @ residual[:, 0]) < 1e-12
+    np.testing.assert_allclose(residual, detrend(z, d, 30 * w, True), atol=1e-12)

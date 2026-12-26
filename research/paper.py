@@ -13,7 +13,7 @@ from .review import DISPLAY_MODEL, QUESTION
 
 class Report(Document):
     def text(self, x, y, txt, *args, **kwargs):
-        if y == 770 and x == L + 96:
+        if "contents" not in self.sections and y == 770 and x == L + 96:
             x = L + 143
         super().text(x, y, txt, *args, **kwargs)
 
@@ -32,16 +32,180 @@ class Report(Document):
             self.text(x, y, label, SB, 9, TEAL, url=url)
 
 
+def peers(doc, e, folder):
+    man = e.rows[53, 1]
+    w = man["winning"]
+    t = w["month"]
+    doc.begin("Step 12   /   Follow-up", "Grip strength and survival in men")
+    y = doc.para(
+        110,
+        f"We had grip readings for {man['n']:,} men. The orange dots mark the {man['deaths']:,} deaths. The other dots show how long we knew each man was alive. Some studies followed participants for much longer than others.",
+    )
+    y = doc.art(folder, "records", y, 500)
+    y = doc.note(
+        y,
+        "One dot per man, spread around rounded group centers for privacy. The calculations use individual readings. The US survey recorded both hands. The Costa Rican study tested the dominant hand.",
+    )
+    y = doc.heading(y + 17, "Give everyone the same follow-up")
+    y = doc.para(
+        y,
+        f"We tested each duration the data could support. Take {t} months, the duration that gave the strongest evidence. A man who died in month 24 contributes 24 months. A man who died in month 100 and one seen alive in month 100 each contribute {t}.",
+    )
+    y = doc.table(
+        y + 4,
+        ["From examination to analysis", "Men"],
+        [
+            ["Grip and follow-up recorded", f"{man['n']:,}"],
+            ["Tested before follow-up began", f"−{man['delayed']:,}"],
+            ["Study ended too soon to allow the full window", f"−{man['insufficient']:,}"],
+            ["Last seen alive before the cutoff", f"−{man['lost']:,}"],
+            [f"Included at {t} months", f"{w['n']:,}"],
+        ],
+        [419, 101],
+        rh=19,
+        emphasis=(4,),
+    )
+    y = doc.para(
+        y + 17,
+        f"We excluded {man['earlier_excluded']} known deaths among the men whose studies ended too soon. Keeping them would admit deaths from a group whose survivors had no chance to qualify.",
+    )
+    y = doc.note(
+        y + 5,
+        f"{w['earlier']} deaths shortened the time lived. The {w['deaths'] - w['earlier']} deaths recorded at exactly {t} months counted among the {w['deaths']} deaths by the cutoff but still received all {t} months.",
+    )
+    assert y <= 716, y
+    doc.links(
+        [
+            (L, "Study dates", e.browse + "research/follow-up.md"),
+            (210, "Study register", e.browse + "docs/surveys.md"),
+            (396, "Worked example", e.browse + "docs/screen.md"),
+        ]
+    )
+
+
+def adjusted(doc, e, folder):
+    g = e.grip
+    doc.begin("Step 12   /   Age", "The same grip at 40 and 70")
+    y = doc.para(
+        109,
+        "Grip and survival both change with age. For each man we subtracted the averages at his age, estimated with smooth curves. Here is what that means for two men who both squeeze with 45 kilograms of force (kgf) and live 56 months.",
+    )
+    y = doc.art(folder, "age", y, 463)
+    rows = [
+        [
+            str(v["age"]),
+            f"45 − {v['grip']:.2f} = {signed(45 - v['grip'])}",
+            f"56 − {v['months']:.2f} = {signed(56 - v['months'])}",
+        ]
+        for v in g["examples"]
+    ]
+    y = doc.table(
+        y,
+        ["Age", "Grip minus average (kgf)", "Time minus average (months)"],
+        rows,
+        [88, 194, 238],
+        rh=21,
+    )
+    y = doc.note(
+        y + 15,
+        "The two men are hypothetical. The age averages come from the men included at this cutoff.",
+    )
+    y = doc.heading(y + 11, "What happened across the whole sample?")
+    y = doc.para(
+        y,
+        "We sorted the men by grip relative to their age and divided the list into fifths. The weakest fifth had the largest departure from the average time lived.",
+    )
+    y = doc.art(folder, "fifths", y, 408)
+    y = doc.note(
+        y,
+        f"Each fifth contained {min(v['n'] for v in g['groups'])} or {max(v['n'] for v in g['groups'])} men. The two strongest groups had similar results. We fitted the curve on the next page to individual readings.",
+    )
+    assert y <= 736, y
+
+
+def single(doc, e, folder):
+    g = e.grip
+    man = e.rows[53, 1]
+    w = man["winning"]
+    m = man["model"]
+    doc.begin("Step 12   /   Curve", "Grip strength above and below average")
+    y = doc.para(
+        110,
+        f"A straight line adds {10 * m['straight']:.2f} months for every 10 kgf. A natural cubic spline can flatten or turn once. We included the age terms in both regressions so curvature could not simply pick up the average age trend.",
+    )
+    y = doc.art(folder, "curve", y, 485)
+    y = doc.table(
+        y,
+        ["Grip relative to age average", "Months vs. average grip", "Approx. 95% interval"],
+        [
+            [f"{signed(int(k), 0)} kgf", signed(v["delta"]), interval(v) if int(k) else "Reference"]
+            for k, v in g["thresholds"].items()
+        ],
+        [211, 155, 154],
+        rh=20,
+    )
+    y = doc.para(
+        y + 20,
+        f"From 10 to 20 kgf above average, the estimate changed by {g['tail']['delta']:.2f} months ({interval(g['tail'])}). The data are compatible with an almost flat curve at that end. They do not establish that very strong grip is harmful.",
+    )
+    y = doc.heading(y + 14, "How much variation did grip explain?")
+    y = doc.para(
+        y,
+        f"Age alone explained {percent(w['r2_age'])}. Age and grip explained {percent(w['r2'])} together. Relative to the variation left after age, the curve explained {percent(w['partial'])} and the straight line {percent(w['line'])}.",
+    )
+    y = doc.note(
+        y + 5,
+        "The shaded band approximates uncertainty across positions and durations for this biomarker. These differences between men cannot tell us how training would affect survival.",
+    )
+    assert y <= 724, y
+    doc.links(
+        [
+            (L, "Curve and uncertainty", e.url + "#test/53/men"),
+            (235, "Regression methods", e.browse + "research/methods.md"),
+            (412, "Medical evidence", e.browse + "research/medical.md"),
+        ]
+    )
+
+
+def duration(doc, e, folder):
+    man = e.rows[53, 1]
+    w = man["winning"]
+    t = w["month"]
+    doc.begin("Step 12   /   Statistical evidence", f"Why {t} months stood out")
+    v = {z["month"]: z for z in e.series(53, 1)}
+    y = doc.para(
+        108,
+        f"We tried {man['tested']} durations, fitting the age and grip curves at each one. The test statistic measures how far the grip curve departs from a flat line relative to the uncertainty. It reached {v[t - 1]['stat']:.2f} at {t - 1} months and peaked at {w['stat']:.2f} at {t} months.",
+    )
+    y = doc.art(folder, "months", y, 394)
+    y = doc.para(
+        y,
+        f"The two sharp drops in sample size occur when US survey waves run out of follow-up. After month {t} alone we lose {w['n'] - v[t + 1]['n']:,} men.",
+    )
+    y = doc.para(
+        y + 5,
+        f"Even random readings can look convincing if we try {man['tested']} durations. To see how often, we shuffled the age-adjusted grip readings. Sampling groups of the same size could trade readings across studies. We repeated the whole search each time and kept the largest statistic.",
+    )
+    y = doc.art(folder, "null", y, 399)
+    y = doc.para(
+        y,
+        f"{man['exceed']} of {man['draws']:,} shuffles reached or exceeded the observed statistic. Counting the original search gives p = {probability(man['p'])}. After Benjamini–Hochberg correction for the {e.estimate[1]} tests in men, q = {probability(man['q'])}. Grip passed the 0.05 cutoff.",
+    )
+    assert y <= 713, y
+    doc.links(
+        [
+            (L, "Every month", e.browse + "research/grip.md"),
+            (217, "Simulation checks", e.browse + "research/checks.md"),
+            (397, "Statistical methods", e.browse + "research/methods.md"),
+        ]
+    )
+
+
 def make(e, folder, out):
     doc = Report(out, dict(e.info, version=e.tag), 6)
     doc.c.setTitle("Survival by biomarker · " + e.tag)
     doc.c.setSubject("Pooled mortality associations and guideline conflicts")
     doc.c.setKeywords("mortality, grip strength, common follow-up, biomarker screening")
-    g = e.grip
-    man = e.rows[53, 1]
-    w = man["winning"]
-    t = w["month"]
-    m = man["model"]
     n = e.count(11)
     a = e.count(12)
     b = e.count(13)
@@ -132,155 +296,10 @@ def make(e, folder, out):
         ]
     )
 
-    doc.begin("Step 12   /   Follow-up", "How long did the men live?")
-    y = doc.para(
-        110,
-        f"We had grip readings for {man['n']:,} men. The orange dots mark the {man['deaths']:,} deaths. The other dots show how long we knew each man was alive. Some studies followed participants for much longer than others.",
-    )
-    y = doc.art(folder, "records", y, 500)
-    y = doc.note(
-        y,
-        "One dot per man, spread around rounded group centers for privacy. The calculations use individual readings. The US survey recorded both hands. The Costa Rican study tested the dominant hand.",
-    )
-    y = doc.heading(y + 17, "Give everyone the same follow-up")
-    y = doc.para(
-        y,
-        f"We tested each duration the data could support. Take {t} months, the duration that gave the strongest evidence. A man who died in month 24 contributes 24 months. A man who died in month 100 and one seen alive in month 100 each contribute {t}.",
-    )
-    y = doc.table(
-        y + 4,
-        ["From examination to analysis", "Men"],
-        [
-            ["Grip and follow-up recorded", f"{man['n']:,}"],
-            ["Tested before follow-up began", f"−{man['delayed']:,}"],
-            ["Study ended too soon to allow the full window", f"−{man['insufficient']:,}"],
-            ["Last seen alive before the cutoff", f"−{man['lost']:,}"],
-            [f"Included at {t} months", f"{w['n']:,}"],
-        ],
-        [419, 101],
-        rh=19,
-        emphasis=(4,),
-    )
-    y = doc.para(
-        y + 17,
-        f"We excluded {man['earlier_excluded']} known deaths among the men whose studies ended too soon. Keeping them would admit deaths from a group whose survivors had no chance to qualify.",
-    )
-    y = doc.note(
-        y + 5,
-        f"{w['earlier']} deaths shortened the time lived. The {w['deaths'] - w['earlier']} deaths recorded at exactly {t} months counted among the {w['deaths']} deaths by the cutoff but still received all {t} months.",
-    )
-    assert y <= 716, y
-    doc.links(
-        [
-            (L, "Study dates", path("follow-up")),
-            (210, "Study register", article("surveys")),
-            (396, "Worked example", article("screen")),
-        ]
-    )
-
-    doc.begin("Step 12   /   Age", "The same grip at 40 and 70")
-    y = doc.para(
-        109,
-        "Grip and survival both change with age. For each man we subtracted the averages at his age, estimated with smooth curves. Here is what that means for two men who both squeeze with 45 kilograms of force (kgf) and live 56 months.",
-    )
-    y = doc.art(folder, "age", y, 463)
-    rows = [
-        [
-            str(v["age"]),
-            f"45 − {v['grip']:.2f} = {signed(45 - v['grip'])}",
-            f"56 − {v['months']:.2f} = {signed(56 - v['months'])}",
-        ]
-        for v in g["examples"]
-    ]
-    y = doc.table(
-        y,
-        ["Age", "Grip minus average (kgf)", "Time minus average (months)"],
-        rows,
-        [88, 194, 238],
-        rh=21,
-    )
-    y = doc.note(
-        y + 15,
-        "The two men are hypothetical. The age averages come from the men included at this cutoff.",
-    )
-    y = doc.heading(y + 11, "What happened across the whole sample?")
-    y = doc.para(
-        y,
-        "We sorted the men by grip relative to their age and divided the list into fifths. The weakest fifth had the largest departure from the average time lived.",
-    )
-    y = doc.art(folder, "fifths", y, 408)
-    y = doc.note(
-        y,
-        f"Each fifth contained {min(v['n'] for v in g['groups'])} or {max(v['n'] for v in g['groups'])} men. The two strongest groups had similar results. We fitted the curve on the next page to individual readings.",
-    )
-    assert y <= 736, y
-
-    doc.begin("Step 12   /   Curve", "What another 10 kgf meant")
-    y = doc.para(
-        110,
-        f"A straight line adds {10 * m['straight']:.2f} months for every 10 kgf. A natural cubic spline can flatten or turn once. We included the age terms in both regressions so curvature could not simply pick up the average age trend.",
-    )
-    y = doc.art(folder, "curve", y, 485)
-    y = doc.table(
-        y,
-        ["Grip relative to age average", "Months vs. average grip", "Approx. 95% interval"],
-        [
-            [f"{signed(int(k), 0)} kgf", signed(v["delta"]), interval(v) if int(k) else "Reference"]
-            for k, v in g["thresholds"].items()
-        ],
-        [211, 155, 154],
-        rh=20,
-    )
-    y = doc.para(
-        y + 20,
-        f"From 10 to 20 kgf above average, the estimate changed by {g['tail']['delta']:.2f} months ({interval(g['tail'])}). The data are compatible with an almost flat curve at that end. They do not establish that very strong grip is harmful.",
-    )
-    y = doc.heading(y + 14, "How much variation did grip explain?")
-    y = doc.para(
-        y,
-        f"Age alone explained {percent(w['r2_age'])}. Age and grip explained {percent(w['r2'])} together. Relative to the variation left after age, the curve explained {percent(w['partial'])} and the straight line {percent(w['line'])}.",
-    )
-    y = doc.note(
-        y + 5,
-        "The shaded band approximates uncertainty across positions and durations for this biomarker. These differences between men cannot tell us how training would affect survival.",
-    )
-    assert y <= 724, y
-    doc.links(
-        [
-            (L, "Curve and uncertainty", e.url + "#test/53/men"),
-            (235, "Regression methods", path("methods")),
-            (412, "Medical evidence", path("medical")),
-        ]
-    )
-
-    doc.begin("Step 12   /   Statistical evidence", f"Why {t} months stood out")
-    v = {z["month"]: z for z in e.series(53, 1)}
-    y = doc.para(
-        108,
-        f"We tried {man['tested']} durations, fitting the age and grip curves at each one. The test statistic measures how far the grip curve departs from a flat line relative to the uncertainty. It reached {v[t - 1]['stat']:.2f} at {t - 1} months and peaked at {w['stat']:.2f} at {t} months.",
-    )
-    y = doc.art(folder, "months", y, 394)
-    y = doc.para(
-        y,
-        f"The two sharp drops in sample size occur when US survey waves run out of follow-up. After month {t} alone we lose {w['n'] - v[t + 1]['n']:,} men.",
-    )
-    y = doc.para(
-        y + 5,
-        f"Even random readings can look convincing if we try {man['tested']} durations. To see how often, we shuffled the age-adjusted grip readings. Sampling groups of the same size could trade readings across studies. We repeated the whole search each time and kept the largest statistic.",
-    )
-    y = doc.art(folder, "null", y, 399)
-    y = doc.para(
-        y,
-        f"{man['exceed']} of {man['draws']:,} shuffles reached or exceeded the observed statistic. Counting the original search gives p = {probability(man['p'])}. After Benjamini–Hochberg correction for the {e.estimate[1]} tests in men, q = {probability(man['q'])}. Grip passed the 0.05 cutoff.",
-    )
-    assert y <= 713, y
-    doc.links(
-        [
-            (L, "Every month", path("grip")),
-            (217, "Simulation checks", path("checks")),
-            (397, "Statistical methods", path("methods")),
-        ]
-    )
+    peers(doc, e, folder)
+    adjusted(doc, e, folder)
+    single(doc, e, folder)
+    duration(doc, e, folder)
 
     doc.begin("Step 13   /   Recommendations", "When the evidence points both ways")
     men, women = (e.reviews[31, s] for s in (1, 2))

@@ -113,7 +113,7 @@ def test_no_privacy_bins_or_missing_exam_ages():
 
 
 @pytest.mark.parametrize(
-    "side,n,young,older", [("men", 32905, 2301, 999), ("women", 35593, 2294, 1063)]
+    "side,n,young,older", [("men", 32871, 2298, 998), ("women", 35598, 2296, 1063)]
 )
 def test_frozen_reference_and_audit(side, n, young, older):
     verify_reference()
@@ -122,13 +122,13 @@ def test_frozen_reference_and_audit(side, n, young, older):
     assert r["n"] == n == sum(t["n"] for t in r["annual"])
     assert [z["age"] for z in r["annual"]] == list(range(18, 80))
     assert r["annual"][0]["median"] == pytest.approx(
-        41.22424 if side == "men" else 39.50568, abs=0.00001
+        46.67962 if side == "men" else 48.59989, abs=0.00001
     )
     assert r["annual"][2]["median"] == pytest.approx(
-        36.64521 if side == "men" else 39.56942, abs=0.00001
+        42.73360 if side == "men" else 45.26501, abs=0.00001
     )
     assert r["checks"]["young"]["over_80"] == pytest.approx(
-        0.0143681 if side == "men" else 0.0972236, abs=1e-7
+        0.0607001 if side == "men" else 0.11596956, abs=1e-7
     )
     assert r["annual"][0]["below_20"] > 0
     assert r["max_lookup_error"] < 0.05
@@ -137,7 +137,7 @@ def test_frozen_reference_and_audit(side, n, young, older):
     old = r["checks"]["older"]
     assert old["n"] == older
     assert old["q25"] < 80 < old["q75"]
-    assert old["complete"] == (199 if side == "men" else 0)
+    assert old["complete"] == 0
     for label in ("audit", "later"):
         v = r["checks"][label]
         # The reference is US-only and begins in 1988. The joint survival models
@@ -156,8 +156,8 @@ def test_frozen_reference_and_audit(side, n, young, older):
         assert d["survival"]["deltas"]["years-score"]["diff"] == pytest.approx(0, abs=1e-12)
     assert s(-1) == 18
     expected = {
-        "men": [19.7437161, 66.7446781, 72.455073, 80.0773095, 91.228629],
-        "women": [27.2805273, 90.1443685, 99.5259883, 112.0037749, 130.7170548],
+        "men": [18.9725909, 76.028433, 84.9432604, 96.7252261, 114.5054671],
+        "women": [18.0072475, 71.6405772, 81.8030173, 94.9913658, 114.5644656],
     }
     assert [s(x) for x in (-0.22, 0.85, 1.0, 1.2, 1.5)] == pytest.approx(expected[side], abs=1e-7)
     last = (s.first_tick + len(s.years) - 1) / s.ticks_per_score
@@ -175,23 +175,21 @@ def test_frozen_reference_and_audit(side, n, young, older):
         (
             "men",
             dict(
-                albumin=4.9,
-                alp=55,
-                arm=36,
-                fev1=5.5,
-                ggt=10,
-                hct=44,
-                mass=86,
-                pef=720,
-                pulse=48,
-                rdw=12.3,
-                urine_albumin=2,
+                albumin=5.04,
+                creatinine=1.2,
+                crp=0.94,
+                ecg_rate=53.04,
+                pef=624,
+                rbc=6,
+                rdw=12.1,
+                total_protein=5.62,
+                urine_albumin=7.02,
             ),
-            dict(rdw=17, pef=205, fev1=1.4, albumin=3.5, urine_albumin=50),
+            dict(rdw=17, pef=205, albumin=3.5, urine_albumin=50, creatinine=2.5),
         ),
         (
             "women",
-            dict(albumin=4.8, glucose=82, hb=12.6, pef=478, sbp=112, urate=5.55),
+            dict(alp=57.72, glucose=81.78, rdw=12.1, triceps=20.9, urate=3.59, vitd=86.4),
             dict(rdw=17, pef=205, crp=15, sbp=162, hb=10, esr=46, glucose=164),
         ),
     ],

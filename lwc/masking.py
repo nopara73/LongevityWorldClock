@@ -9,7 +9,6 @@ import numpy as np
 from .inputs import bill
 from .rank import weights
 from .reconstruct import predict
-from .screen import score
 from .uncertainty import summarize
 
 
@@ -83,7 +82,7 @@ def stress(model, frame, universe, data, actual):
     return out
 
 
-def metrics(model, frame, universe, data, rules):
+def metrics(model, frame, universe, data):
     shape = model.shape
     result = []
     for j, k in enumerate(shape.keys):
@@ -102,13 +101,12 @@ def metrics(model, frame, universe, data, rules):
         w /= w.sum()
         uu, vv = truth - w @ truth, v - w @ v
         den = np.sqrt((w @ uu**2) * (w @ vv**2))
-        rule = rules[k]
+        # Compare the observed and reconstructed contribution from the same
+        # joint model. Never read a curve from another screening analysis.
+        beta = np.asarray(model.panels["full"]["beta"])[shape.columns[j]]
 
-        def fixed(z, feature=shape.features[j], rule=rule):
-            values = z * feature.scale + feature.center
-            if feature.log:
-                values = np.exp(values)
-            return score(values, rule)
+        def fixed(z, feature=shape.features[j], beta=beta):
+            return feature.basis.at(z) @ beta
 
         check = summarize(frame[m], universe, dict(small=fixed(truth), hidden=fixed(v)))
         result.append(

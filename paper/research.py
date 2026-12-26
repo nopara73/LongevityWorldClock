@@ -4,9 +4,9 @@ import json
 from collections import Counter
 from pathlib import Path
 
-from lwc.catalogue import POSITION, SET_ASIDE, SOURCE_SPAN, indexed, lookup, replay
+from lwc.catalogue import POSITION, indexed, lookup
 from lwc.files import ROOT, lines, read_json
-from lwc.inputs import DERIVED, FIELDS, REPLACED, bill, ingredients
+from lwc.inputs import DERIVED, FIELDS, bill, ingredients
 from lwc.trace import Ledger
 
 from .exclusions import exclusions
@@ -65,11 +65,11 @@ ROUNDS = [
     ),
     (
         TITLES["screen"],
-        "Among people of the same sex examined at the same age in the same study wave, how often did the measurement rank the person who died first as higher risk? We fitted a curve that can rise, fall, flatten or turn once. We checked its predictions on separate groups in the development sample and allowed for the search across shapes and measurements.",
+        "We compared months lived by people with different readings, accounting for age. We repeated the entire search with shuffled readings to see how often chance could produce as much evidence. We then adjusted for the number of biomarkers tested in each sex.",
     ),
     (
         TITLES["direction"],
-        "A low reading can be a consequence of illness. A ranking that rewards high LDL cholesterol, for example, would conflict with the evidence on vascular disease. We compared each result with medical evidence before admitting it to a panel.",
+        "We checked the supported parts of each survival curve against the same {documents} sources used in Step 9. We excluded a result only if a recommendation went the other way over the same range.",
     ),
 ]
 
@@ -110,7 +110,7 @@ def family_members(ledger, sources):
 
 
 def catalogue():
-    ledger = Ledger()
+    ledger = Ledger(ancestry=True)
     links = ROOT / "provenance" / "source-links.json"
     sources = indexed(lines("sources"), "ref")
     metrics = {}
@@ -151,14 +151,11 @@ def catalogue():
         if step:
             continue
         rec.update(link=matched[k], availability=ledger.data[k])
-        record = ledger.metric(k)
-        for side in SIDES:
-            d = record[side]
-            if d["exit"] == "joint":
-                d["replace"] = REPLACED[k][0]
-            rec[side] = d
-        if all(record[side]["exit"] in range(POSITION["data"], len(FILTERS)) for side in SIDES):
-            rec["exit"] = max(record[side]["exit"] for side in SIDES)
+        # The discovery register feeds the screen. Avoid looking ahead to the
+        # fitted panels when replaying the input list.
+        for side, r in zip(SIDES, ledger.data[k]["by_sex"], strict=True):
+            rec[side] = dict(exit=11 if r["available"] else 10)
+        rec["exit"] = max(rec[side]["exit"] for side in SIDES)
     return dict(
         raw=raw,
         metrics=metrics,
@@ -173,9 +170,16 @@ def catalogue():
 
 def check_counts(browse, study):
     """Reconcile the rendered paths against the independent research outputs."""
-    _, stages, actual = replay()
-    if study.screen != {**actual, "ids": sorted(stages[-1])}:
-        raise ValueError("Reproduce the screen before publishing changed inventory decisions")
+    stages = [set(browse["raw"]), {k for k, m in browse["metrics"].items() if m["exit"] != 1}]
+    for step in range(2, POSITION["data"]):
+        decisions = {
+            k: m["decisions"][step] for k, m in browse["metrics"].items() if step in m["decisions"]
+        }
+        if decisions.keys() != stages[-1]:
+            raise ValueError(f"Missing decisions in Step {step + 1}")
+        stages.append({k for k, v in decisions.items() if v["allow"]})
+    if sorted(stages[-1]) != study.screen["ids"]:
+        raise ValueError("Step 10 and linked data disagree")
     measures = browse["metrics"]
     totals = study.screen["rounds"]
     families = {k: r["family"] for k, r in browse["raw"].items() if "family" in r}
@@ -259,8 +263,10 @@ def check_counts(browse, study):
 
 
 def for_readers(info, study):
+    from research.browser import profile
+
     validate(info)
-    cat = catalogue()
+    cat = study.catalogue
     check_counts(cat, study)
     cited = {
         review["reference"]
@@ -289,7 +295,6 @@ def for_readers(info, study):
             },
             "example": calculators[side],
             "hide": dataset("hidden-" + side),
-            "tests": {r["metric"]: r for r in study.supplement["shapes"] if r["sex"] == rec["sex"]},
             "alternative": rec["common"],
             "sensitivity": dataset("path-sensitivity-" + side),
         }
@@ -299,7 +304,7 @@ def for_readers(info, study):
         **cat,
         models=models,
         chapters=navigation(),
-        exclusions=exclusions(cat),
+        exclusions=exclusions(cat, through=11) | study.highlights,
         filters=FILTERS,
         positions=POSITION,
         rounds=[
@@ -312,10 +317,14 @@ def for_readers(info, study):
         paper=download(info, PDF),
         offline=download(info, RESEARCH),
         counts=study.screen,
-        aside={"sources": list(SET_ASIDE), "span": SOURCE_SPAN},
+        screening=study.evidence.url,
+        survival={
+            s: {k: profile(study.evidence, k, i) for k in sorted(study.evidence.set(11, i))}
+            for i, s in enumerate(SIDES, 1)
+        },
         bySex=study.sex_counts,
         ecg=study.ecg,
-        robustness=study.robustness,
+        ageChecks=study.age_checks,
         coverage=dataset("coverage"),
         pregnancy=study.limits["pregnancy"]["total"],
         participation=study.participation,
@@ -327,18 +336,12 @@ def for_readers(info, study):
             for k in sorted(keys)
         },
         fields=FIELDS,
-        editions=study.editions,
         exposures=study.exposures,
         incidental=study.incidental,
         newReviews=study.new_reviews,
         bibliography=study.review_titles,
         tuning=study.tuning,
         controls=dataset("controls"),
-        experiments={
-            k: dict(label=v["label"], variant=v["variant"], summary=v["summary"])
-            for k, v in dataset("known-shapes")["scenarios"].items()
-        },
-        sedimentation=study.supplement["sedimentation"],
     )
 
 

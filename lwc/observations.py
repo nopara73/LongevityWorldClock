@@ -6,7 +6,26 @@ import pandas as pd
 from .inputs import DIRECT, bill, compute
 from .measure import III_MISSING, survey_height
 from .score import evaluate
-from .source import WAVES, harmonized_raw
+from .source import RAW, WAVES, fixed, harmonized_raw
+
+
+def ecg_heart_rate(wave, frame, qt):
+    """Read the ECG rate from the recording that supplied QT, never the exam pulse."""
+    if wave == "MUSIC-2003":
+        data = pd.read_csv(RAW / "music-subject-info.csv", encoding="latin1", sep=";", decimal=",")
+        data.index = data["Patient ID"].str.slice(1).astype(int)
+        rate = 60_000 / data["Average RR (ms) "]
+        observed = data["QT interval (ms)"]
+    else:
+        name = {"I-1971": "nh1ecg", "II-1976": "nh2ecg"}[wave]
+        data = fixed(name, "ECPRATE ECPQT")
+        rate = data.ECPRATE
+        observed = data.ECPQT
+    keys = wave + "-" + data.index.astype(int).astype(str)
+    expected = qt.loc[frame.index].dropna()
+    if not observed.set_axis(keys).reindex(expected.index).eq(expected).all():
+        raise ValueError("QT and heart rate must come from the same ECG")
+    return rate.set_axis(keys).reindex(frame.index).where(qt.loc[frame.index].notna())
 
 
 def readings(frame, x):
@@ -31,6 +50,8 @@ def readings(frame, x):
     for wave, f in frame.groupby("wave"):
         if wave not in WAVES:
             extra = pd.DataFrame(index=f.index)
+            if wave in ("I-1971", "II-1976", "MUSIC-2003") and 691 in x:
+                extra["ecg_rate"] = ecg_heart_rate(wave, f, x[691])
             if "measured_height_cm" in f:
                 extra["height"] = f.measured_height_cm
             if 7074 in x and 53 in x:
@@ -45,6 +66,7 @@ def readings(frame, x):
         extra = pd.DataFrame(index=d.index)
         extra["height"] = survey_height(d)
         if wave == "III":
+            extra["ecg_rate"] = d.ECPRATE.where(d.ECPRATE.between(20, 250))
             extra["urine_creatinine"] = d.URP.where(d.URP < III_MISSING["URP"])
             extra["fev6"] = (
                 d.SPPFEV6.where(d.SPPRELIA.eq(1) & (d.SPPFEV6 < III_MISSING["SPPFEV6"])) / 1000
@@ -97,7 +119,12 @@ def agreement(model, x, raw, score):
         if data.isna().any().any():
             raise ValueError(f"Derived from missing measurement, {k}")
         values = np.array([compute(k, i, s) for i in data.to_dict(orient="records")])
-        if not np.allclose(values, x.loc[have, k], rtol=1.0e-10, atol=1.0e-10):
+        # MUSIC archived whole-millisecond Bazett QTc. Check the source
+        # rounding separately and still check every complete score below.
+        rounded = (k == 545) & data.index.str.startswith("MUSIC-2003-")
+        if not np.allclose(
+            values, x.loc[have, k], rtol=1.0e-10, atol=np.where(rounded, 0.51, 1.0e-10)
+        ):
             raise ValueError(f"Term mismatch for {k}")
     # Support is a descriptive flag. Every complete participant gets the
     # same calculation in the public implementation and the research audit.

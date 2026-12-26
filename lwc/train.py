@@ -2,10 +2,12 @@
 
 import argparse
 from concurrent.futures import ProcessPoolExecutor
+from dataclasses import asdict
 from functools import lru_cache
 
 import numpy as np
 
+from .balance import AgeBalance
 from .files import RESULTS, read_json, write_json
 from .fit import BUDGET_TARGET, GRID, STRENGTHS, Learner
 from .inputs import bill, panel_ids
@@ -36,7 +38,7 @@ def pick(frame, values, keys, common):
 def prepare(sex, family, part=None):
     if family not in FAMILIES:
         raise ValueError(family)
-    keys = panel_ids(read_json(RESULTS / "screening.json")["tests"], sex)
+    keys = panel_ids(read_json(RESULTS / "eligibility.json")["tests"], sex)
     f, x = development()
     if family == "common":
         keys = [k for k in keys if k in COMMON]
@@ -44,9 +46,9 @@ def prepare(sex, family, part=None):
     mask = folds(f) != part if part is not None else np.ones(len(f), dtype=bool)
     train, val = f[mask], f[~mask]
     shape = Training.fit(train, x[mask], keys)
-    trainpairs = pairs(train)
+    trainpairs = pairs(train, adjustment="train")
     learner = Learner.build(shape, x[mask], trainpairs, guard=family != "sensitivity")
-    testpairs = pairs(val) if len(val) else None
+    testpairs = pairs(val, adjustment=trainpairs.adjustment) if len(val) else None
     test = shape.transform(x[~mask]) if len(val) else None
     return learner, testpairs, test, train
 
@@ -280,11 +282,24 @@ def select(pool):
     write_json(RESULTS / "selection.json", res)
 
 
+def freeze_adjustment():
+    # Research-only weights for comparisons across the same held-out people.
+    # Use one full development fit for every panel on a given test sample.
+    f, x = development()
+    models = {}
+    for sex in (1, 2):
+        keys = panel_ids(read_json(RESULTS / "eligibility.json")["tests"], sex)
+        g, _ = pick(f[f.sex.eq(sex)], x[f.sex.eq(sex)], keys, False)
+        models[str(sex)] = asdict(AgeBalance.fit(g))
+    write_json(RESULTS / "age-adjustment.json", models)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--workers", type=int, default=2)
     parser.add_argument("--stage", choices=("all", "tune", "select"), default="all")
     args = parser.parse_args()
+    freeze_adjustment()
     with ProcessPoolExecutor(max_workers=args.workers) as pool:
         if args.stage != "select":
             tune(pool)
