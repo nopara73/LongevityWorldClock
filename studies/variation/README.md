@@ -1,6 +1,14 @@
 # How much can a measurement change in a few days?
 
-**[Proposed Step 14 · Exclude measurements with poor short-term repeatability](step-14.md)**
+**[Proposed Step 14 · Keep measurements with short-term repeatability above 50%](keep.md)**
+
+We pool everyone and ask whether a measurement clears 50% both for people who came back within 16 days and for those who came back later. We use no age adjustment. Of 105 measurements, **76 qualify**, nine have insufficient support and 18 lack comparable pairs. We recovered both hands at both visits for 53 people. The two grip measures remain open because those visits cover only the earlier period.
+
+[All 105 decisions](pooled-decisions.md) · [How timing changes the list](keep.md#what-changes) · [Grip and calf data](keep.md#grip-strength-remains-open) · [Reproduce the pooled test](keep.md#reproduction)
+
+## Earlier proposal and original six estimates
+
+**[Earlier Step 14 · Exclude measurements with poor short-term repeatability](step-14.md)**
 
 We looked for two readings taken from the same person under the same protocol. This gave us a direct way to compare short-term disagreement with stable differences between people. We could make this comparison for 155 of the 185 sex-specific measurements that passed Step 13. Only men's bicarbonate met the proposed exclusion rule. The [full table](decisions-14.md) distinguishes a completed test from missing evidence.
 
@@ -37,7 +45,7 @@ Each row of the [table](table.md) follows one sex and one measurement through th
 
 A second calculation linearly interpolates between observed midranks within each completed year of age. It holds the outer midranks constant beyond the observed range and omits ages with fewer than two distinct results. Rounded measurements, narrow support and extreme tails can make the two approaches disagree. For men's urine albumin-to-creatinine ratio, the observed change was 5.50 points on residual ranks and 19.19 on ranks within year. The corresponding values in women were 8.73 and 20.81.
 
-The [proposed screening step](step-14.md) has its own reference group. It ranks both visits together among those who returned and then allows for age. This avoids dependence on the survival analysis, the chosen duration and the distribution in other cohorts. A rank movement in that analysis need not equal the repeat column in the six-estimate table.
+The [earlier proposal](step-14.md) has its own reference group. It ranks both visits together among those who returned and then allows for age. This avoids dependence on the survival analysis, the chosen duration and the distribution in other cohorts. A rank movement in that analysis need not equal the repeat column in the six-estimate table.
 
 **Apparent mortality hazard.** The published screen measures months lived. For a comparison on a hazard scale we fit a separate Cox model with the same age and measurement terms, a separate baseline hazard per wave, Breslow ties and censoring at the selected month. For both models hold age fixed and limit the measurement curve to the range of observed deviations. The CSV reports the proportion that required clipping. The procedure reuses the selection sample and follow-up. It cannot measure a causal effect, provide an individual risk forecast or validate an intervention.
 
@@ -72,19 +80,22 @@ We kept two other comparisons separate. [Grip trials](https://wwwn.cdc.gov/Nchs/
 For the reader and tables, no individual records or network access are needed after installing the project's [test requirements](../../requirements/test.txt). Use Python 3.12 in the repository root.
 
 ~~~sh
+python -m studies.variation.keep
 python -m studies.variation.report
-python -m pytest -q tests/test_variation.py tests/test_step14.py
+python -m pytest -q tests/test_variation.py tests/test_step14.py tests/test_pooled.py
 ~~~
 
-Open **output/variation/step-14.html** for the proposed rule or **output/variation/index.html** for the six estimates. Both work offline. Select a row for its evidence, assumptions, comparisons and gaps. The slider changes the common agreement requirement. The sex and search filters affect only which rows appear. Reset the rule to return to the first pass.
+Open **output/variation/keep.html** for the current proposal. The menu compares return periods, adjustments and grip protocols. See the [pooled analysis](keep.md#reproduction) for its tables and source data. All three readers work offline.
+
+The two earlier readers are **output/variation/step-14.html** for the first pass and **output/variation/index.html** for the six estimates. Select a row for its evidence, assumptions, comparisons and gaps. The following files accompany those earlier analyses.
 
 | File under output/variation | Contents |
 |---|---|
-| step-14.csv | Decision, reason, coverage, uncertainty, order changes, selection checks and sensitivity results |
+| step-14.csv | First-pass decisions, coverage, uncertainty, order changes, selection checks and sensitivity results |
 | values.csv | The six estimates, alternatives, same-year ranks, retests and reasons for missing estimates |
 | scenarios.csv | Individual challenge contrasts with source links |
 | sources.csv | Evidence register keyed to the other files |
-| variation.zip | Both readers and the four tables |
+| variation.zip | Both earlier readers and the four tables |
 
 In the Step 14 CSV, agreement, limits, p and q are fractions. The stable and within columns are variances. Movement and rank shift are in percentile points. The order counts are comparisons of two people. “Same” is the percentage with equal readings across visits. The composition gap is the largest absolute difference in any race and ethnicity category's share between returning and eligible participants, in percentage points. In the six-estimate CSV, pp means percentile points. Hazard, clipping and disagreement are percentages. The analytical field covers instrument or technical error.
 

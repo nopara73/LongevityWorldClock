@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>__TITLE__ · Proposed Step 14</title>
+<style>
+:root{font:16px/1.5 system-ui,sans-serif;color:#1f3438;background:#f9f9f5;--green:#176d61;--line:#d5deda;--muted:#52666b;--gold:#9a4c12;--blue:#38548c}
+*{box-sizing:border-box}body{margin:0}main{width:min(1130px,94vw);margin:1.6rem auto 4rem}a{color:var(--green);text-underline-offset:3px}
+h1,h2{font-family:Georgia,serif;font-weight:normal;line-height:1.1;letter-spacing:-.024em;text-wrap:balance}h1{font-size:clamp(2rem,3.8vw,2.9rem);max-width:930px;margin:.45rem 0 .85rem}h2{margin:0;font-size:1.65rem}p{margin:.55rem 0;color:var(--muted);max-width:80ch}.eyebrow{color:var(--green);font-size:.76rem;font-weight:700;letter-spacing:.125em;text-transform:uppercase}
+header{border-top:3px solid var(--green);padding-top:16px}.lead{font-size:1.04rem;max-width:91ch}button,input,select{color:inherit;font:inherit}button,select,summary{cursor:pointer}
+:focus-visible{outline:3px solid #3879bc;outline-offset:3px}
+.top{display:grid;grid-template-columns:.87fr 1.13fr;gap:3rem;margin:1.2rem 0 0;padding:1.1rem 0;border-block:1px solid var(--line)}
+.counts{display:grid;grid-template-columns:1fr 1fr;gap:.2rem .7rem;align-content:center;margin:0}.counts button{border:none;background:none;text-align:left;padding:.1rem .15rem;color:var(--muted);font-size:.88rem}
+.counts button:focus,.counts button:hover,.counts [aria-pressed=true]{background:#e6eeea;border-radius:.2rem}
+.counts b{display:block;font-size:2.05rem;letter-spacing:-.04em;font-weight:550;line-height:1.2;color:var(--green)}
+.counts button:nth-child(2) b{color:var(--gold)}.counts button:nth-child(3) b{color:var(--muted)}.counts button:nth-child(4) b{color:var(--blue)}
+#chart{display:grid;grid-template-columns:repeat(48,1fr);height:72px;align-items:end;gap:2px;margin-top:.65rem;background:linear-gradient(0deg,var(--line) 1px,transparent 1px)}
+#chart i{background:var(--green);display:block}#chart i.late{background:var(--blue)}
+.legend{display:flex;gap:.45rem 1rem;justify-content:space-between;flex-wrap:wrap;margin:.35rem 0 .45rem;font:600 .86rem system-ui;color:var(--green)}.legend span:last-child{color:var(--blue)}.note{font-size:.86rem}
+.options{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-top:1rem}
+input,select,.reset{border:1px solid #a5b5b3;border-radius:.35rem;padding:.52rem .7rem;background:white;min-width:0;font-size:.92rem;min-height:43px}
+input{flex:1 1 200px}.reset{background:none}.options label{display:flex;align-items:center;gap:.55rem;color:var(--muted);font-size:.88rem}.options select{max-width:100%;color:#163a36}.summary{font-size:.89rem;min-height:1.5em;color:var(--green);margin-top:.55rem}
+.rule{margin:1.4rem 0}.guide{display:grid;grid-template-columns:1fr 1fr;column-gap:2rem}.guide:has([open]){display:block}details{border-bottom:1px solid var(--line);padding:.75rem 0;text-wrap:pretty}summary{font-weight:600}details p{font-size:.94rem}details[open]{padding-bottom:.7rem}
+table{border-collapse:separate;border-spacing:0;width:100%;font-variant-numeric:tabular-nums;font-size:.9rem;background:white;border-bottom:1px solid var(--line)}
+th,td{padding:.7rem .6rem;text-align:right;border-top:1px solid var(--line)}th{background:#eef2ec;color:#405357;font-weight:600;white-space:nowrap;font-size:.83rem}
+#grid th{position:sticky;top:0;z-index:2}th:first-child,td:first-child,td:last-child,th:last-child{text-align:left}#grid td:first-child{width:32%}#grid th button{border:0;background:none;padding:0;font-weight:600}
+.data{cursor:pointer}.data:hover,.data[aria-expanded=true]{background:#f2f7f4}.name{display:flex;align-items:baseline;text-align:left;gap:.45rem;color:inherit;background:none;border:none;font-weight:550;padding:0}.name:before{content:'+';font-weight:400;color:var(--green)}[aria-expanded=true] .name:before{content:'−'}
+.num{white-space:nowrap}td small{font-size:.75rem;color:var(--muted)}.details td{background:#f2f7f4;text-align:left;padding:.8rem 1.1rem 1.1rem}
+.details p{max-width:92ch;font-size:.89rem}.details h3{font-size:.93rem;margin:.6rem 0}.details a{color:#1b5262}.stat{font-size:.79rem;font-weight:620;white-space:nowrap}.keep{color:var(--green)}.open{color:var(--blue)}.inconclusive{color:var(--gold)}.missing{color:var(--muted)}
+.track{height:16px;min-width:95px;position:relative;background:linear-gradient(to right,transparent 49.6%,#9aaba9 49.6%,#9aaba9 50.4%,transparent 50.4%)}
+.track:before{content:'';position:absolute;left:0;right:0;top:7px;border-top:1px solid var(--line)}
+.track i{width:9px;height:9px;background:var(--green);border-radius:50%;position:absolute;top:0;transform:translateX(-50%)}.track .two{top:7px;background:var(--blue)}.dot{color:var(--green)}.alt{color:var(--blue)}
+#sw{display:grid;grid-template-columns:repeat(10,1fr);gap:.4rem;max-width:680px;margin:1rem 0}.bar{display:grid;align-content:end;text-align:center;min-height:64px;border-bottom:1px solid var(--line);color:var(--muted);font-size:.74rem}.bar b{font-size:.96rem;background:#e0eae6;color:var(--green);padding:.25rem 0}.bar.current b{background:var(--green);color:white}
+.mini{max-width:810px;font-size:.85rem}.mini td,.mini th{padding:.42rem}.mini :is(td,th):last-child{text-align:right}
+footer{margin-top:2rem;color:var(--muted);font-size:.86rem}
+@media(max-width:780px){.guide{display:block}details{padding:.6rem 0}main{margin-top:1.35rem}.top{grid-template-columns:1fr;gap:1rem;padding:1rem 0;margin:1rem 0 0}.counts{grid-template-columns:repeat(4,1fr)}.counts button{font-size:.76rem}.counts b{font-size:1.7rem}.plot{display:none}th,td{padding:.58rem .35rem}.options select{width:100%}.options label{width:100%;justify-content:space-between}.legend{font-size:.78rem}}
+@media(max-width:570px){#grid{font-size:.79rem}.counts{grid-template-columns:1fr 1fr}.counts button{font-size:.84rem}.counts b{display:inline-block;min-width:2ch;margin-right:.35rem;vertical-align:middle;font-size:1.4rem}#grid td:first-child{width:40%;max-width:40vw;overflow-wrap:anywhere}td small{display:block}#grid th{font-size:.74rem}.stat{font-size:.74rem;white-space:normal}.qcol{display:none}.mini{font-size:.74rem}.mini :is(td,th){padding:.35rem .2rem;white-space:normal}.name{gap:.28rem}.options{gap:.3rem}#sw{gap:3px}.bar b{font-size:.81rem}h2{font-size:1.45rem}.lead{font-size:.95rem}summary{font-size:.92rem}}
+@media print{.options,.summary,footer{display:none}main{width:100%;margin:0}table{font-size:9pt}tr{break-inside:avoid}#grid th{position:static}.track{display:none}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="eyebrow">Longevity World Clock &nbsp; / &nbsp; Proposed Step 14</div>
+<h1>__HEADLINE__</h1>
+<p class="lead">We pool everyone without age adjustment. A measurement qualifies only if the evidence puts agreement above 50% for both earlier and later returns.</p>
+</header>
+<section class="top">
+<div id="counts" class="counts" aria-label="Filter the proposed decisions"></div>
+<div>
+<h2>When people came back</h2>
+<div id="chart" role="img" aria-label="Number of NHANES III return visits by day"></div>
+<div class="legend" id="legend"></div>
+<p class="note">The median wait among 875 NHANES III participants was 16 days.</p>
+</div>
+</section>
+<div class="guide">
+<details><summary>What changes with the return interval?</summary>
+<p id="sweep"></p>
+<div id="sw"></div>
+<p class="note">Each column gives the number of qualifying measurements and the last day in the earlier period. Day 16 is the proposal. Moving to day 17 changes only resting heart rate.</p>
+<p id="fragile"></p>
+<p>Few people returned after six weeks. An estimate for days 17–48 says little about day 48 alone. No one in this sample returned on day 55. Four names lose support when we separate earlier and later returns. The estimated agreement still exceeds 50% for all four in both periods.</p>
+</details>
+<details><summary>What changed when we removed age?</summary>
+<p>Everyone enters one pooled test. The current calculation uses measurements and return intervals alone. This table covers the same 85 NHANES measurements in every row. The mixed comparison in the menu also includes the two early grip results.</p>
+<div id="controls"></div>
+<p>Holding the earlier sex term fixed, removing age brings back potassium, resting heart rate and urine albumin-to-creatinine ratio. When the comparison includes no sex term, removing age leaves the same list under the two-period rule.</p>
+</details>
+<details><summary>What do the grip and calf data show?</summary>
+<p>Best grip is the highest effort across hands. Combined grip adds each hand’s maximum. The two matching short studies contributed 53 people. Neither covers the second period. The exercise controls had an intervention. The 12-week sample falls outside the reference dates.</p>
+<div id="studies"></div>
+<p>The young adults had three trials per hand. The survivor workbook contains three recorded attempts. Its paper also mentions selecting the best three of five. We recovered the maxima for both workbooks. Only the first two rows supply the early estimate.</p>
+<p>We found 97.3% earlier and 96.2% later in the <a href="https://data.mendeley.com/datasets/ntsrj6hf87/1">Kosovo data</a>. Only the dominant hand was recorded. Calf studies <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5652265/">one week apart</a> and <a href="https://doi.org/10.1111/jir.70060">six or twelve weeks apart</a> published summary reliability. The <a href="https://osf.io/dsrfv/">six-week leg study</a> measured at a fixed point during treatment. None supplies paired readings of maximal calf circumference with the required timing.</p>
+</details>
+<details><summary>How does one measurement qualify?</summary>
+<p>We rank both readings together within each study and period, splitting ties equally. Agreement is twice their covariance divided by the sum of their variances and their squared mean difference. This penalizes systematic shifts. At 50%, stable differences and short-term disagreement contribute equally.</p>
+<p>We remove each person and rerank everyone left to estimate uncertainty. We take the larger one-sided p-value from the two periods, then apply Benjamini–Hochberg at 5% to 104 distinct quantities. Missing tests count in the correction and cannot qualify. The intervals are pointwise, two-sided 95% intervals.</p>
+<p>There is no demonstrated fall with time after correction. Requiring both periods to clear 50% splits the sample and increases uncertainty. Earlier and later returnees can differ. These comparisons cannot establish a cause.</p>
+</details>
+</div>
+<section class="rule">
+<h2>Step 13 measurements</h2>
+<div class="options">
+<input id="search" type="search" placeholder="Find a measurement" aria-label="Find a measurement">
+<select id="status" aria-label="Proposed result"></select>
+<select id="mode" aria-label="Compare rules">
+<option value="primary">Require both periods</option>
+<option value="mixed">Mix all supported dates</option>
+<option value="two_weeks">Split after 14 days</option>
+<option value="four_weeks">Split after 14 and stop at 28</option>
+<option value="age_sex">Adjust for age and sex</option>
+<option value="age_only">Adjust for age only</option>
+<option value="sex_only">Adjust for sex only</option>
+<option value="exercise">Allow four-week exercise controls</option>
+<option value="raw">Use the original units</option>
+</select>
+<button id="reset" class="reset">Reset</button>
+</div>
+<p class="summary" id="summary" role="status"></p>
+<table id="grid">
+<thead><tr><th><button data-sort="name">Measurement</button></th><th><button data-sort="a" class="dot">Earlier</button></th><th><button data-sort="b" class="alt">Later</button></th><th class="plot">0 · 50 · 100%</th><th class="qcol"><button data-sort="q">q</button></th><th><button data-sort="result">Decision</button></th></tr></thead>
+<tbody id="list"></tbody>
+</table>
+</section>
+<footer>Working proposal only. The published screening, equations and scores are unchanged. <a href="https://wwwn.cdc.gov/nchs/nhanes/nhanes3/datafiles.aspx">NHANES III Second Exam</a> · <a href="https://github.com/nopara73/LongevityWorldClock/blob/master/studies/variation/keep.md">Method and sources</a></footer>
+</main>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+const $=s=>document.getElementById(s)
+const {reference:ref,rows,sources}=JSON.parse($('data').textContent)
+const fmt=x=>x==null?'—':(x*100).toFixed(1)+'%'
+const prob=x=>x==null?'—':x<0.0001?'&lt;0.0001':x.toPrecision(3)
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+const labels={keep:'Keep',inconclusive:'Insufficient',missing:'Missing',open:'Grip open'}
+const pass=q=>q!=null&&q<=0.05
+const count=key=>rows.filter(r=>pass(r.q[key])).length
+const table=(header,body)=>'<table class="mini"><thead><tr>'+header.map(s=>'<th>'+s+'</th>').join('')+'</tr></thead><tbody>'+body.map(row=>'<tr>'+row.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table>'
+$('chart').innerHTML=ref.counts.slice(1).map((n,i)=>`<i class="${i>=ref.split?'late':''}" title="Day ${i+1} · ${n} people" style="height:${100*n/Math.max(...ref.counts)}%"></i>`).join('')
+$('legend').innerHTML=`<span>Days 1–${ref.split} · ${ref.early} people</span><span>Days ${ref.split+1}–${ref.last} · ${ref.n-ref.early} people</span>`
+const passes=r=>ref.cuts.filter(k=>pass(r.q['day_'+k])).length
+const fragile=rows.filter(r=>passes(r)>0&&passes(r)<ref.cuts.length)
+$('sweep').textContent=`${rows.filter(r=>passes(r)===ref.cuts.length).length} measurements qualify at every split. Another ${fragile.length} depend on the day we choose. No split changes the 50% requirement.`
+$('sw').innerHTML=ref.cuts.map(k=>`<div class="bar ${k===ref.split?'current':''}"><b>${count('day_'+k)}</b>Day ${k}</div>`).join('')
+$('fragile').textContent='Across all ten splits the measurements that change are '+fragile.map(r=>r.name).join(', ')+'.'
+$('controls').innerHTML=table(['Adjustment','Ignore timing','Both periods'],[['age_sex','Age and sex'],['age_only','Age only'],['sex_only','Sex only'],['primary','None']].map(([k,title])=>[title,rows.filter(r=>!r.studies&&pass(r.q[k==='primary'?'mixed_nhanes':'mixed_'+k])).length,count(k)]))
+const best=sources.filter(r=>r.measure==='Best')
+$('studies').innerHTML=table(['Study','n','Best','Combined'],best.map(r=>[`<a href="${r.url}">${esc(r.source)}</a>`,r.n,fmt(r.agreement),fmt(sources.find(s=>s.source===r.source&&s.measure==='Combined').agreement)]))
+const status=$('status'),mode=$('mode'),search=$('search')
+status.innerHTML='<option value="">All decisions</option>'+Object.keys(labels).map(k=>`<option value="${k}">${labels[k]}</option>`).join('')+'<option value="changed">Changed from proposal</option>'
+let opened=null,sort='name',reverse=false
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+function read(r){
+ const key=mode.value
+ const scale=['age_sex','age_only','sex_only','raw'].includes(key)?key:'rank'
+ let periods=key==='mixed'?['all']:key==='two_weeks'?['first14','after14']:key==='four_weeks'?['first14','next14']:['early','late']
+ const samples=periods.map(w=>{
+  if(!r.studies) return r[w]
+  if(key==='exercise'&&w==='late')return r.studies.exercise
+  if((w==='all'||w==='early'||w==='first14')&&scale==='rank')return r.early
+  return null
+ })
+ const points=samples.map(s=>({n:s?.n,first:s?.first_day??s?.minimum_days,last:s?.last_day??s?.maximum_days,...s?.[scale]}))
+ const [a,b]=points.map(x=>x.agreement)
+ const q=r.q[key]
+ const result=pass(q)?'keep':q!=null?'inconclusive':r.studies?'open':'missing'
+ return {r,key,points,a,b,q,result,name:r.name,changed:result!==r.decision}
+}
+function details(item){
+ const {r,key,points,result,q}=item
+ const intervals=points.map((v,i)=>{
+  if(v.agreement==null)return ''
+  const days=v.first!=null?`Days ${v.first}–${v.last}`:i?'Four-week exercise controls':'Short grip studies'
+  return `<p><strong>${days}</strong> · ${v.n} people · ${fmt(v.agreement)} agreement · 95% interval ${fmt(v.lo)}–${fmt(v.hi)} · p ${prob(v.p)}</p>`
+ }).join('')
+ const misses=ref.cuts.filter(k=>!pass(r.q['day_'+k]))
+ const sensitivity=passes(r)&&misses.length?` Did not qualify with splits after day ${misses.join(', ')}.`:''
+ const timing=r.cuts?`<p>Qualified at ${passes(r)} of ${ref.cuts.length} splits.${sensitivity} With all dates together, agreement was ${fmt(r.all.rank.agreement)}. The proposed split gave q ${prob(r.q.primary)}. The test for a difference between periods gave q ${prob(r.q.difference)}.</p>`:''
+ const link=`<a href="https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-26.3/#test/${r.metric}">Step 13 evidence</a>`
+ const current=key==='primary'?'':`<p>Selected comparison · ${labels[result]}. Proposed decision · ${labels[r.decision]}.</p>`
+ const why=key==='primary'||r.decision==='missing'?esc(r.why):''
+ const note=r.studies?'Open the grip section above for the individual studies. ':r.metric===6636||r.metric===31?`Both waist-to-height ratio and relative fat mass use the ratio test. A separate check on the relative fat mass scale gives ${fmt(r.native_rfm.early.agreement)} earlier and ${fmt(r.native_rfm.late.agreement)} later. `:''
+ return `<tr class="details"><td colspan="6">${current}<p><b>${why}</b> ${note}${link}</p>${intervals}${q==null?'':`<p>Adjusted q ${prob(q)}</p>`}${timing}</td></tr>`
+}
+function render(){
+ const data=rows.map(read)
+ $('counts').innerHTML=Object.keys(labels).map(k=>`<button data-show="${k}" aria-pressed="${k===status.value}"><b>${data.filter(r=>r.result===k).length}</b>${labels[k]}</button>`).join('')
+ const term=norm(search.value.trim())
+ const selected=data.filter(r=>(!status.value||(status.value==='changed'?r.changed:status.value===r.result))&&norm(r.name+' '+r.r.metric).includes(term))
+ selected.sort((x,y)=>{
+  let a=x[sort],b=y[sort]
+  if(a==null||b==null)return (a==null)-(b==null)
+  return (typeof a==='number'?a-b:a.localeCompare(b))*(reverse?-1:1)
+ })
+ const mixed=mode.value==='mixed'
+ $('grid').querySelector('[data-sort="a"]').textContent=mixed?'All dates':'Earlier'
+ $('grid').querySelector('[data-sort="b"]').textContent=mixed?'':'Later'
+ $('grid').querySelectorAll('th button').forEach(b=>b.parentElement.setAttribute('aria-sort',b.dataset.sort===sort?(reverse?'descending':'ascending'):'none'))
+ $('summary').textContent=`${selected.length} of ${data.length} shown · `+(mode.value==='primary'?'Agreement and sample size · Select a row for details.':`${data.filter(r=>r.changed).length} decisions differ from the proposal.`)
+ const cell=v=>v?.agreement==null?'—':`${fmt(v.agreement)} <small>${v.n}</small>`
+ $('list').innerHTML=selected.map(x=>{
+  const {r,name,points,result,q}=x, expanded=opened===r.metric
+  const track=points.map((v,i)=>v.agreement==null?'':`<i class="${i?'two':'one'}" style="left:${Math.min(100,Math.max(0,v.agreement*100))}%"></i>`).join('')
+  return `<tr class="data" data-id="${r.metric}" aria-expanded="${expanded}"><td><button id="row-${r.metric}" class="name" aria-expanded="${expanded}">${esc(name)}</button></td><td class="num">${cell(points[0])}</td><td class="num">${mixed?'':cell(points[1])}</td><td class="plot">${track?'<div class="track">'+track+'</div>':''}</td><td class="qcol">${prob(q)}</td><td class="stat ${result}">${x.changed?'◆ ':''}${labels[result]}</td></tr>`+(expanded?details(x):'')
+ }).join('')||'<tr><td colspan="6">No matching measurements. Try another filter.</td></tr>'
+}
+$('counts').onclick=e=>{const k=e.target.closest('button')?.dataset.show;if(k){status.value=status.value===k?'':k;render();$('counts').querySelector('[data-show="'+k+'"]').focus({preventScroll:true})}}
+$('grid').onclick=e=>{
+ const order=e.target.closest('[data-sort]')?.dataset.sort
+ if(order){reverse=sort===order?!reverse:false;sort=order;render();return}
+ const id=Number(e.target.closest('tr[data-id]')?.dataset.id)
+ if(id){opened=opened===id?null:id;render();$('row-'+id).focus({preventScroll:true})}
+}
+status.onchange=mode.onchange=search.oninput=()=>{opened=null;render()}
+$('reset').onclick=()=>{mode.value='primary';search.value=status.value='';opened=null;sort='name';reverse=false;render()}
+render()
+</script>
+</body>
+</html>

@@ -36,13 +36,18 @@ def development():
     return SimpleNamespace(people=people, values=values.loc[people.index])
 
 
-def components(a, b, age):
+def components(a, b, age, sex=None):
     """Paired ranks and raw readings. No outcomes or survival-model inputs."""
     n = len(a)
     if not (n == len(b) == len(age) and np.isfinite([a, b, age]).all()):
         raise ValueError("Invalid exam pairs")
     knots = np.unique(np.quantile(age, AGE_PROBS))
     x = np.column_stack([np.ones(n), spline(age, knots)])
+    if sex is not None:
+        if len(sex) != n or not np.isfinite(sex).all():
+            raise ValueError("Invalid sex covariate")
+        if np.ptp(sex):
+            x = np.column_stack([x, sex])
     ranks = (rankdata(np.column_stack([a, b])).reshape(n, 2) - 0.5) * 50 / n
     first = np.column_stack([ranks[:, 0], a])
     second = np.column_stack([ranks[:, 1], b])
@@ -83,7 +88,7 @@ def ordering(a, b, age):
     )
 
 
-def inference(estimate, replicates):
+def inference(estimate, replicates, *, greater=False):
     x = np.r_[estimate, replicates]
     n = len(replicates)
     if n < 2 or not np.isfinite(x).all() or np.any(abs(x) >= 1):
@@ -94,7 +99,8 @@ def inference(estimate, replicates):
         return None
     df = n - 1
     quantile = t.ppf(0.975, df)
-    p = t.cdf((z[0] - np.arctanh(0.5)) / se, df)
+    statistic = (z[0] - np.arctanh(0.5)) / se
+    p = t.sf(statistic, df) if greater else t.cdf(statistic, df)
     lo, hi = np.tanh(z[0] + np.array([-1, 1]) * se * quantile)
     return dict(p=float(p), lo=float(lo), hi=float(hi), se_z=se)
 
