@@ -107,7 +107,8 @@ def compare_methods(frames):
     """Never pick a method from its survival statistic. Use raw differences.
 
     Supplemental C uses higher = earlier for both methods on identical pairs
-    with the narrower sampling design. There is no new significance screen.
+    with the narrower sampling design. The original protocol comparisons
+    match on completed years of age and precede any fitted age adjustment.
     """
     import pandas as pd
 
@@ -149,6 +150,7 @@ def compare_methods(frames):
                         f,
                         dict(primary=left[both].to_numpy(), other=right[both].to_numpy()),
                         [("other", "primary")],
+                        adjustment="historical",
                     )
                 for k, y in [(a, left), (b, right)]:
                     if k not in (558, 718, 1224, 953, 1229, 1230):
@@ -157,7 +159,9 @@ def compare_methods(frames):
                     if available.any():
                         g = f[available].copy()
                         g["weight"] = w.loc[available, k]
-                        item["other_alone"] = compare(g, f, dict(other=y[available].to_numpy()))
+                        item["other_alone"] = compare(
+                            g, f, dict(other=y[available].to_numpy()), adjustment="historical"
+                        )
             row["sex"].append(item)
         table.append(row)
     write_json(RESULTS / "methods.json", table)

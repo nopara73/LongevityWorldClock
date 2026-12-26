@@ -243,6 +243,21 @@ def validate(table, *, archived=False):
     if table["previous"]["lock"] != BEFORE_STATE_LOCK:
         raise ValueError("Previous edition changed")
     stages = early(ROOT)
+    uses = lookup("recognition")
+    if archived:
+        # The comparison predates the sleep exclusions. Restore those votes
+        # only for the archived lists and their recommendation sensitivity.
+        snapshot = read_json(ROOT / "provenance/sleep-screen.json")
+        original = {r["metric"]: r for r in snapshot["prior_ledger"]}
+        if not original.keys() <= stages[POSITION["progression"]] - stages[POSITION["behavior"]]:
+            raise ValueError("Sleep revision no longer matches the Step 6 ledger")
+        for gate in ("behavior", "change", "access", "recognition"):
+            i = POSITION[gate]
+            stages[i].update(k for k, row in original.items() if CRITERIA[i + 1] in row)
+        stages[-1].update(r["metric"] for r in snapshot["availability"])
+        uses.update((r["metric"], r) for r in snapshot["recognition"])
+        if list(map(len, stages)) != now["counts"] or sorted(stages[-1]) != now["reviewed"]:
+            raise ValueError("Archived screening disagrees with the original sleep records")
     for key, source in [("changes", "baseline"), ("from_previous", "previous")]:
         for step, (d, kept, n) in enumerate(
             zip(table[key], stages, aligned(table[source]["counts"]), strict=True), 1
@@ -276,7 +291,6 @@ def validate(table, *, archived=False):
         != stopped & set().union(*prior["finalists"].values())
     ):
         raise ValueError("Reconcile history and progression against the preceding edition")
-    uses = lookup("recognition")
     rec = POSITION["recognition"]
     set_aside = {k for k in stages[rec] if uses[k]["doc"] in SET_ASIDE}
     if (

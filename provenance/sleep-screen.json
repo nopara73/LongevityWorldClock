@@ -306,5 +306,71 @@
       "source": "https://physionet.org/content/minute-level-step-count-nhanes/1.0.3/",
       "note": "Sample SD in minutes of the midpoint between sleep onset and the end of the main sleep interval. Use noon-to-noon windows so that midnight does not split overnight sleep. At least three qualifying nights."
     }
+  ],
+  "recognition": [
+    {
+      "metric": 71,
+      "allow": true,
+      "match": "Direct recommendation",
+      "doc": 38,
+      "target": "Actigraphic sleep measures",
+      "locator": "Recommendation 1 and supporting evidence, adult insomnia",
+      "note": "AASM supports estimating total sleep time, time to fall asleep, minutes awake after falling asleep and sleep efficiency by actigraphy in adults with insomnia. This use requires an instrument suited to sleep assessment.",
+      "ref": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6040807/"
+    },
+    {
+      "metric": 73,
+      "allow": true,
+      "match": "Direct recommendation",
+      "doc": 38,
+      "target": "Actigraphic sleep measures",
+      "locator": "Recommendation 1 and supporting evidence, adult insomnia",
+      "note": "AASM supports estimating total sleep time, time to fall asleep, minutes awake after falling asleep and sleep efficiency by actigraphy in adults with insomnia. This use requires an instrument suited to sleep assessment.",
+      "ref": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6040807/"
+    },
+    {
+      "metric": 75,
+      "allow": true,
+      "match": "Established proxy",
+      "doc": 38,
+      "target": "Regularity of the sleep–wake pattern",
+      "locator": "Recommendation 3, adult circadian rhythm sleep-wake disorders",
+      "note": "AASM supports using actigraphy to assess when adults with suspected circadian disorders sleep and wake. SRI compares sleep or wake at the same minute a day apart. Naps and awakenings also affect it. The National Sleep Foundation discusses SRI as a research method. The adult clinical use comes from AASM.",
+      "ref": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6040807/",
+      "basis": "https://pubmed.ncbi.nlm.nih.gov/33864369/"
+    },
+    {
+      "metric": 6480,
+      "allow": true,
+      "match": "Established proxy",
+      "doc": 38,
+      "target": "Variability of time asleep",
+      "locator": "Recommendations 1 and 3, adult insomnia and circadian assessment",
+      "note": "AASM supports repeated actigraphic estimates of total sleep time and timing. The standard deviation of nightly sleep duration measures how much sleep length varies. It can miss a shifted bedtime if duration stays constant.",
+      "ref": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6040807/",
+      "basis": "https://pubmed.ncbi.nlm.nih.gov/33864369/"
+    },
+    {
+      "metric": 6481,
+      "allow": true,
+      "match": "Measurement variant",
+      "doc": 38,
+      "target": "Variation in sleep onset time",
+      "locator": "Recommendation 3, circadian rhythm sleep-wake disorders",
+      "note": "AASM supports measuring sleep onset and offset by actigraphy when assessing adult circadian disorders. The spread of nightly onset times summarizes variation in that repeated timing record.",
+      "ref": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6040807/",
+      "basis": "https://pubmed.ncbi.nlm.nih.gov/33864369/"
+    },
+    {
+      "metric": 7066,
+      "allow": true,
+      "match": "Established proxy",
+      "doc": 38,
+      "target": "Variation in sleep timing",
+      "locator": "Recommendation 3, circadian rhythm sleep-wake disorders",
+      "note": "AASM supports assessing sleep onset and offset by actigraphy in adults with circadian disorders. Midpoints of those intervals summarize timing. Their dispersion was evaluated as a regularity measure in older adults.",
+      "ref": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6040807/",
+      "basis": "https://pubmed.ncbi.nlm.nih.gov/32918075/"
+    }
   ]
 }

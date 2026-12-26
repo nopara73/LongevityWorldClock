@@ -220,6 +220,14 @@ for (let i = 1; i < roundNames.length; i++) {
 for (const side of people) {
     const data = book.models[side];
     const participants = book.participation[side];
+    const joint = byModel(side, data);
+    const passed = catRows(gateIx.consistency, side, "kept");
+    assert.ok(joint.includes("<strong>" + passed.length + "</strong><small>Passed individually"));
+    for (const {id} of passed) {
+        if (!data.path.panels.full.ids.includes(id)) {
+            assert.ok(joint.includes(tex(measures[id][side].reason)), side + " set aside " + id);
+        }
+    }
     assert.deepEqual(Object.keys(participants.candidates).map(Number).sort(), [...data.path.panels.full.ids].sort());
     for (const [key, training] of Object.entries(participants.candidates)) {
         const view = showMetric(+key, side);

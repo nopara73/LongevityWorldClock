@@ -1,7 +1,5 @@
 # Study design
 
-> This page describes the [v2026-12-26.2 clock](https://github.com/nopara73/LongevityWorldClock/tree/v2026-12-26.2). For the current screening through Step 13, see the [survival study](../research/README.md).
-
 We tested which readings were associated with survival after accounting for age. We then fitted a score to rank the order of deaths and converted that score to [reference years](years.md).
 
 The analysis is exploratory. We had already examined performance in both US evaluation samples when we made some of these choices. Prior knowledge also influenced our choice of candidate measurements and sources of advice. We fixed the equations before calculating the comparisons reported here. An independent study would need to collect all the required tests and evaluate the frozen equations on new participants.

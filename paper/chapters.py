@@ -68,8 +68,9 @@ def joint(info, study):
                 pools,
             ),
             "Nobody supplied every reading in the full set. If we required complete records, we couldn’t even start comparing panels.",
-            "### Readings represented by another measurement",
-            f"[Relative fat mass in women]({reader(info, 'test/6636/women')}) carries the same information as the waist-to-height ratio. We counted it once.",
+            "### Why two qualifying measurements in women have no term of their own",
+            f"[Relative fat mass]({reader(info, 'test/6636/women')}) gives the same ranking as waist-to-height ratio. We counted the ratio once.",
+            f"[Transferrin]({reader(info, 'test/1454/women')}) passed the individual test in just {study.single[2, 1454]['n']} women. All had blood drawn for this test after the day of hospital admission. We could follow each woman from her blood draw, but we couldn’t combine that later result with her measurements on admission.",
             "[Follow each measurement into the model](eligibility.md) · [Units and protocols](measurements.md)",
         ],
     )
@@ -187,7 +188,9 @@ def joint(info, study):
             "The search tried promising combinations and swaps. A smaller combination may exist. We also used the development records to screen individual biomarkers, so we checked the chosen panels again on people held out from the start.",
             "[Every budget and input list](full-results.md) · [Selected readings](measurements.md)",
             "### Finalists left out of the shorter equations",
-            "These biomarkers made at least one of the five training panels at the chosen budget. The counts show how often. Other combinations took their place when we repeated the search on all development records.",
+            "Triceps skinfold illustrates how a result can depend on the sample. Together with arm circumference, it lets us estimate arm muscle circumference. Four of the five training panels for men used both the skinfold and the muscle estimate. The search on all the training records kept arm circumference alone.",
+            "Hand grip predicted mortality in both sexes. Neither shorter equation needed it to reach the target. The same happened with the triglyceride–glucose index multiplied by waist-to-height ratio. A test can be informative on its own and still miss the cut when it competes with combinations of other tests.",
+            "The following biomarkers made at least one of the five training panels at the chosen budget. The counts show how often.",
             *omitted,
         ],
     )

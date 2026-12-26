@@ -75,6 +75,31 @@ def test_identification_is_not_interchangeability():
         assert len(counts) == len(set(counts))
 
 
+def test_protocol_comparisons_precede_the_age_model(tmp_path, monkeypatch):
+    from lwc import files, splits
+
+    monkeypatch.setattr(files, "RESULTS", tmp_path)
+    monkeypatch.setattr(splits, "partition", lambda f: pd.Series("development", index=f.index))
+    monkeypatch.setattr(methods, "COMPARISONS", {(9, 558): "Pulse and resting ECG"})
+    f = pd.DataFrame(
+        dict(
+            sex=1,
+            wave="A",
+            stratum=1,
+            psu=[1, 2, 3],
+            age=[50, 50, 60],
+            months=[1, 2, 3],
+            dead=[1, 1, 0],
+        )
+    )
+    x = pd.DataFrame({9: [70, 80, 65], 558: [75, 65, 70]})
+    methods.compare_methods([(f, x, x * 0 + 1)])
+    row = read_json(tmp_path / "methods.json")[0]["sex"][0]
+    assert row["comparison"]["pairs"] == row["other_alone"]["pairs"] == 1
+    scores = row["comparison"]["estimates"]
+    assert scores["primary"]["c"] == 0 and scores["other"]["c"] == 1
+
+
 def test_protocol_comparisons_and_no_hidden_copy():
     contrasts = {(r["first"], r["second"]): r for r in read_json(RESULTS / "methods.json")}
     assert contrasts.keys() == methods.COMPARISONS.keys()

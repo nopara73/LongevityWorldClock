@@ -2,6 +2,7 @@
 
 from collections import Counter
 
+from lwc.files import RESULTS, ROOT, read_json, sha256
 from lwc.inputs import FIELDS
 
 from .metadata import BASE
@@ -89,7 +90,7 @@ def current_identities(earlier, retired):
 
 
 def history(study, info):
-    """Compare against the last clock, not an interim screening tag."""
+    """Keep the earlier design comparison distinct from the sleep revision."""
     from .steps import STEPS
 
     prior = study.editions["current"]
@@ -142,7 +143,35 @@ def history(study, info):
                 + f" | {row['audit']['measured']['n']:,} | {interval(row['audit']['all']['estimates']['small'])} |",
             ]
         )
+    change = read_json(ROOT / "provenance/sleep-comparison.json")
+    if change["revised_lock"] == sha256(RESULTS / "lock.json"):
+        results.extend(sleep_revision(change, new, study["men"]["audit"]["measured"]["n"]))
     return "\n\n".join(results) + "\n"
+
+
+def sleep_revision(change, version, complete):
+    prior = change["prior"]
+    rows = [
+        f"| Test | Sex | People | Pairs | {prior} C | {version} C | Difference (95% CI) |",
+        "|---|---|---:|---:|---:|---:|---:|",
+    ]
+    for split, period in (("audit", "Internal"), ("later", "Later")):
+        for side in SIDES:
+            q = change[side][split]["same_people"]
+            rows.append(
+                f"| {period} | {side.title()} | {q['n']:,} | {q['pairs']:,} | {q['prior']:.4f} | "
+                f"{q['revised']:.4f} | {interval(q['difference'], 'diff', 4)} |"
+            )
+    return [
+        f"## The sleep revision from {prior} to {version}",
+        "We moved [seven sleep measurements](behavior-review.md) to Step 6. Six had reached the mortality screen. Only the Sleep Regularity Index had qualified for both full panels. Neither shorter equation had required it.",
+        "Testing fewer measurements changed the correction for multiple comparisons. Two more measurements qualified in women. [Transferrin](model.md) lacked measurements on admission. The triglyceride–glucose index multiplied by waist-to-height ratio entered the full panel.",
+        "We repeated the panel search. Men now supply systolic blood pressure and no longer need serum creatinine, prothrombin time or triceps skinfold. Women no longer need a lymphocyte count.",
+        "For each row we scored both equations on the same people and pairs, using the revised age weights for both. Each model estimated its own missing readings. The difference is the revised C-index minus the earlier one.",
+        "\n".join(rows),
+        f"All four intervals include zero. In the internal test, {complete:,} men had every reading for the revised equation. No one had every reading for both editions, so we could only compare the equations by estimating missing values.",
+        "[Changes to each panel and numbers of complete records](../provenance/sleep-comparison.json) · [How to compare the two fits](reproduce.md#compare-editions)",
+    ]
 
 
 def examples(study, info):

@@ -139,7 +139,7 @@ def methods(study, c, link):
         [
             "The alternative ratio expressions are shown after undoing logarithms and unit changes. The automated pressure rows are the same cuff readings reused in the general mean. The zero difference checks the identity. It tells us nothing about agreement between devices. Mean beat interval in milliseconds becomes 60,000 divided by the interval. Dashes indicate that no estimate is available. Readings made in different people cannot demonstrate agreement.",
             "## Survival rankings in paired records",
-            "For each pair of protocols below, we used the same people and the same survival comparisons within a row. The C-index is the share of weighted comparisons where the person who died first had the higher value, with half credit for ties. We fixed this direction for both methods. We used neither the winning method nor the size of the difference to decide which reading to keep. Intervals cover sampling error only.",
+            "In each row we compared the two protocols on the same pairs of people, matched by sex, study wave and age in completed years. The C-index is the share of weighted comparisons where the person who died first had the higher value, with half credit for ties. We fixed this direction for both methods. We used neither the winning method nor the size of the difference to decide which reading to keep. Intervals cover sampling error only.",
         ]
     )
     t = [

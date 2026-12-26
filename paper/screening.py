@@ -420,9 +420,10 @@ def progression_and_behavior(doc, s):
     )
     y = doc.para(
         y + 23,
-        "The choice need not be immediate. Abstaining before a test can lower blood alcohol "
-        "without improving liver function. We kept readings of involuntary exposure such "
-        "as the concentration of lead in blood.",
+        "We excluded the Sleep Regularity Index. Someone who sleeps two hours longer on "
+        "Saturday and Sunday can improve it by using the weekday alarm, losing four hours "
+        "of sleep a week. Abstaining can lower blood alcohol. We kept measures of "
+        "involuntary exposure such as lead in blood.",
     )
     bottom(
         doc,
@@ -770,6 +771,16 @@ def mortality_results(doc, s):
     y = doc.para(
         y + 20,
         "Calculated LDL narrowly missed the threshold in both sexes. These data concern all-cause survival. They cannot settle the clinical value of a lipid test for predicting cardiovascular disease.",
+    )
+    iron, index = (e.rows[k, 2] for k in (1454, 7085))
+    if not iron["predicts"] or iron["q"] != index["q"]:
+        raise ValueError("Review the two borderline results in women")
+    y = doc.para(
+        y + 7,
+        "In women, transferrin and the triglyceride–glucose index multiplied by waist-to-height "
+        f"ratio barely passed. Both adjusted p-values were {probability(iron['q'])}. The transferrin "
+        f"result rests on {iron['n']} women and {iron['deaths']} deaths. With so few records, "
+        "that result is particularly uncertain.",
     )
     y = doc.note(
         y + 7,

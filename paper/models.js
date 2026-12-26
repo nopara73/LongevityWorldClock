@@ -8,10 +8,8 @@ const markVars = (fields) => fields.map((f) => mark(fieldName(f))).join(" ");
 function byModel(s, d) {
     const panel = d.path.panels.small;
     const full = d.path.panels.full;
-    const prior = Object.values(measures).filter(
-        (m) => m[s] && [null, "joint", "selection"].includes(m[s].exit),
-    );
-    const pick = prior.filter((m) => m[s].exit === "joint");
+    const prior = Object.values(measures).filter((m) => m[s]?.mortality?.pass13);
+    const pick = prior.filter((m) => !full.ids.includes(m.metric));
     const all = [...prior].sort((a,b) => fullname(a.metric).localeCompare(fullname(b.metric)));
     let h = step(
         "Step 14 · Inputs",
@@ -31,7 +29,7 @@ function byModel(s, d) {
         pick.map((m) => [
             metricLink(m.metric),
             tex(m[s].reason),
-            m[s].replace ? metricLink(m[s].replace) : "Separate analysis",
+            m[s].replace ? metricLink(m[s].replace) : "None",
         ]),
     );
     h += "<h2>What would we need to measure?</h2><p>Partial R² is the association from Step 12. Each term had its own participants and follow-up window. It can add little to a panel that already captures the same information.</p>";

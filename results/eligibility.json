@@ -1,5 +1,5 @@
 {
-  "screen": "e6ece7dcb4c8b9b71babffea0014a8e3aad58e8e462a9080bc0818692b64a265",
+  "screen": "72a384377fa8158d6d987e4cbde678f5fc4ff7f17d2245a18371488587528e73",
   "tests": [
     {
       "metric": 7,
@@ -213,40 +213,6 @@
       "sex": 2,
       "pass": true,
       "observed": 5193,
-      "separate": false
-    },
-    {
-      "metric": 71,
-      "sex": 1,
-      "pass": false
-    },
-    {
-      "metric": 71,
-      "sex": 2,
-      "pass": false
-    },
-    {
-      "metric": 73,
-      "sex": 1,
-      "pass": false
-    },
-    {
-      "metric": 73,
-      "sex": 2,
-      "pass": false
-    },
-    {
-      "metric": 75,
-      "sex": 1,
-      "pass": true,
-      "observed": 2625,
-      "separate": false
-    },
-    {
-      "metric": 75,
-      "sex": 2,
-      "pass": true,
-      "observed": 2849,
       "separate": false
     },
     {
@@ -1501,7 +1467,9 @@
     {
       "metric": 1454,
       "sex": 2,
-      "pass": false
+      "pass": true,
+      "observed": 0,
+      "separate": true
     },
     {
       "metric": 1561,
@@ -1584,26 +1552,6 @@
     },
     {
       "metric": 6472,
-      "sex": 2,
-      "pass": false
-    },
-    {
-      "metric": 6480,
-      "sex": 1,
-      "pass": false
-    },
-    {
-      "metric": 6480,
-      "sex": 2,
-      "pass": false
-    },
-    {
-      "metric": 6481,
-      "sex": 1,
-      "pass": false
-    },
-    {
-      "metric": 6481,
       "sex": 2,
       "pass": false
     },
@@ -1784,16 +1732,6 @@
       "separate": false
     },
     {
-      "metric": 7066,
-      "sex": 1,
-      "pass": false
-    },
-    {
-      "metric": 7066,
-      "sex": 2,
-      "pass": false
-    },
-    {
       "metric": 7074,
       "sex": 1,
       "pass": true,
@@ -1903,7 +1841,9 @@
     {
       "metric": 7085,
       "sex": 2,
-      "pass": false
+      "pass": true,
+      "observed": 8154,
+      "separate": false
     },
     {
       "metric": 7088,
@@ -2056,7 +1996,6 @@
         32,
         36,
         53,
-        75,
         81,
         82,
         83,
@@ -2158,7 +2097,6 @@
         32,
         36,
         53,
-        75,
         81,
         82,
         83,
@@ -2231,6 +2169,7 @@
         7077,
         7082,
         7083,
+        7085,
         7088,
         7152,
         7234,
@@ -2240,7 +2179,9 @@
         7483
       ],
       "separate": [],
-      "unpaired": [],
+      "unpaired": [
+        1454
+      ],
       "equivalent": [
         [
           6636,

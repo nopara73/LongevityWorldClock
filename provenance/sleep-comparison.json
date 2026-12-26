@@ -1,0 +1,311 @@
+{
+  "prior": "v2026-12-26.2",
+  "prior_lock": "3b6ba7f26c79cabcb5ff5c65311cba97ecdf175b4096dc5145144dcb95d69a5a",
+  "screening": "screening-v2026-12-26.3",
+  "revised_lock": "e5de960a858205a328df67c488a6e5fb722fbfce0f0ae0c7033e35efa8f4296b",
+  "excluded_at_step_6": [
+    71,
+    73,
+    75,
+    6480,
+    6481,
+    7066,
+    7285
+  ],
+  "men": {
+    "step_13": {
+      "before": 92,
+      "after": 91,
+      "removed": [
+        75
+      ],
+      "added": []
+    },
+    "full_panel": {
+      "before": 92,
+      "after": 91,
+      "removed": [
+        75
+      ],
+      "added": []
+    },
+    "set_aside": {},
+    "primary": {
+      "terms": {
+        "before": 25,
+        "after": 22,
+        "removed": [
+          109,
+          474,
+          1064,
+          6628
+        ],
+        "added": [
+          7
+        ]
+      },
+      "readings": {
+        "before": 22,
+        "after": 20,
+        "removed": [
+          "creatinine",
+          "pt",
+          "triceps"
+        ],
+        "added": [
+          "sbp"
+        ]
+      }
+    },
+    "sensitivity": {
+      "terms": {
+        "before": 21,
+        "after": 19,
+        "removed": [
+          75,
+          81,
+          100,
+          104,
+          108,
+          109,
+          111,
+          115,
+          447,
+          1064,
+          7235
+        ],
+        "added": [
+          84,
+          87,
+          101,
+          103,
+          121,
+          474,
+          847,
+          974,
+          6628
+        ]
+      },
+      "readings": {
+        "before": 19,
+        "after": 17,
+        "removed": [
+          "calcium",
+          "creatinine",
+          "fev1",
+          "hb",
+          "pt",
+          "sodium",
+          "sri",
+          "suprailiac",
+          "wbc"
+        ],
+        "added": [
+          "a1c",
+          "alp",
+          "c_peptide",
+          "hct",
+          "neutrophils",
+          "pef",
+          "triceps"
+        ]
+      }
+    },
+    "common": {
+      "terms": {
+        "before": 3,
+        "after": 3,
+        "removed": [],
+        "added": []
+      },
+      "readings": {
+        "before": 4,
+        "after": 4,
+        "removed": [],
+        "added": []
+      }
+    },
+    "training": {
+      "prior": 31473,
+      "revised": 31472,
+      "both": 31472,
+      "folds_changed": 0
+    },
+    "audit": {
+      "prior_only": 0,
+      "revised_only": 0,
+      "same_people": {
+        "n": 13443,
+        "deaths": 3610,
+        "pairs": 3575298,
+        "prior": 0.6576960011972361,
+        "revised": 0.6553336109741259,
+        "difference": {
+          "diff": -0.0023623902231102063,
+          "lo": -0.009355191528118522,
+          "hi": 0.004630411081898109
+        }
+      },
+      "both_complete": {
+        "n": 0,
+        "deaths": 0,
+        "pairs": 0
+      }
+    },
+    "later": {
+      "prior_only": 0,
+      "revised_only": 0,
+      "same_people": {
+        "n": 4795,
+        "deaths": 162,
+        "pairs": 343474,
+        "prior": 0.6562697758390793,
+        "revised": 0.6583968815401615,
+        "difference": {
+          "diff": 0.0021271057010820485,
+          "lo": -0.028698534126342483,
+          "hi": 0.03295274552850658
+        }
+      },
+      "both_complete": {
+        "n": 0,
+        "deaths": 0,
+        "pairs": 0
+      }
+    }
+  },
+  "women": {
+    "step_13": {
+      "before": 93,
+      "after": 94,
+      "removed": [
+        75
+      ],
+      "added": [
+        1454,
+        7085
+      ]
+    },
+    "full_panel": {
+      "before": 92,
+      "after": 92,
+      "removed": [
+        75
+      ],
+      "added": [
+        7085
+      ]
+    },
+    "set_aside": {
+      "1454": "no concurrent training measurements",
+      "6636": "represented by waist-to-height ratio"
+    },
+    "primary": {
+      "terms": {
+        "before": 33,
+        "after": 31,
+        "removed": [
+          972,
+          7152
+        ],
+        "added": []
+      },
+      "readings": {
+        "before": 27,
+        "after": 26,
+        "removed": [
+          "lymphocytes"
+        ],
+        "added": []
+      }
+    },
+    "sensitivity": {
+      "terms": {
+        "before": 32,
+        "after": 31,
+        "removed": [
+          29,
+          75,
+          7048
+        ],
+        "added": [
+          21,
+          32
+        ]
+      },
+      "readings": {
+        "before": 26,
+        "after": 25,
+        "removed": [
+          "sri",
+          "thigh"
+        ],
+        "added": [
+          "hip"
+        ]
+      }
+    },
+    "common": {
+      "terms": {
+        "before": 6,
+        "after": 6,
+        "removed": [],
+        "added": []
+      },
+      "readings": {
+        "before": 7,
+        "after": 7,
+        "removed": [],
+        "added": []
+      }
+    },
+    "training": {
+      "prior": 35151,
+      "revised": 35150,
+      "both": 35150,
+      "folds_changed": 0
+    },
+    "audit": {
+      "prior_only": 1,
+      "revised_only": 0,
+      "same_people": {
+        "n": 15010,
+        "deaths": 2910,
+        "pairs": 3770959,
+        "prior": 0.638353989695516,
+        "revised": 0.6386974814608222,
+        "difference": {
+          "diff": 0.00034349176530589767,
+          "lo": -0.0020607047172304374,
+          "hi": 0.0027476882478422327
+        }
+      },
+      "both_complete": {
+        "n": 0,
+        "deaths": 0,
+        "pairs": 0
+      }
+    },
+    "later": {
+      "prior_only": 0,
+      "revised_only": 0,
+      "same_people": {
+        "n": 5158,
+        "deaths": 81,
+        "pairs": 188166,
+        "prior": 0.7729744290218462,
+        "revised": 0.7744035228988414,
+        "difference": {
+          "diff": 0.0014290938769953379,
+          "lo": -0.005329076336574164,
+          "hi": 0.00818726409056484
+        }
+      },
+      "both_complete": {
+        "n": 0,
+        "deaths": 0,
+        "pairs": 0
+      }
+    }
+  }
+}

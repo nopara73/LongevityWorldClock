@@ -344,7 +344,15 @@ def test_painful_losses_link_the_exact_decisions(study, pages):
     assert "#test/98" in pages["docs/screen.md"]
     assert "#test/93" in pages["docs/screen.md"]
     assert "#test/6636/women" in pages["docs/model.md"]
+    assert "#test/1454/women" in pages["docs/model.md"]
+    assert study.catalogue["metrics"][1454]["women"]["exit"] == "separate"
+    assert 7085 in study["women"]["path"]["panels"]["full"]["ids"]
     for side in SIDES:
+        frequency = {r["metric"]: r for r in study[side]["path"]["stability"]}
+        assert all(frequency[k]["n"] == 0 and not frequency[k]["selected"] for k in (53, 7085))
+        if side == "men":
+            assert frequency[28]["selected"]
+            assert all(frequency[k]["n"] == 4 and not frequency[k]["selected"] for k in (474, 6628))
         for r in study[side]["path"]["stability"]:
             if r["n"] and not r["selected"]:
                 assert f"#test/{r['metric']}/{side}" in pages["docs/panel.md"]
@@ -581,9 +589,9 @@ def test_live_and_versioned_calculator_links(artifacts, study, pages):
         )
     }
     assert sections == {
-        "both": {"spirometer", "blood", "urine", "tape", "watch", "caliper"},
+        "both": {"spirometer", "blood", "urine", "tape", "watch", "pressure"},
         "men": {"ecg"},
-        "women": {"pressure"},
+        "women": {"caliper"},
     }
     for item in set.union(*sections.values()):
         assert html.count(f'id="icon-{item}"') == 1
@@ -601,7 +609,7 @@ def test_live_and_versioned_calculator_links(artifacts, study, pages):
             "pulse",
             "rbc",
             "rdw",
-            "triceps",
+            "sbp",
             "urine_albumin",
             "urine_creatinine",
             "wbc",
@@ -615,14 +623,13 @@ def test_live_and_versioned_calculator_links(artifacts, study, pages):
                 "glucose",
                 "hb",
                 "hdl",
-                "lymphocytes",
                 "magnesium",
-                "sbp",
+                "triceps",
                 "urate",
                 "vitd",
             }
             if side == "women"
-            else {"a1c", "calcium", "creatinine", "ecg_rate", "pt", "qt", "total_protein"}
+            else {"a1c", "calcium", "ecg_rate", "qt", "total_protein"}
         )
         assert fields == shared | more
         assert "seated" in html and "30 seconds" in html
@@ -945,8 +952,9 @@ def test_reference_pages(artifacts, study):
         assert f"{ref['annual'][2]['median']:.1f}" in scale
         assert f"{ref['slope']:.5f}" in scale
         assert f"{ref['complete']:,} of {ref['n']:,} {side}" in checks
-        assert ref["complete"] == ref["checks"]["older"]["complete"] == 0
-        assert ref["recovery"] and all(panel["partial"] for panel in ref["recovery"].values())
+        assert ref["complete"] == (1463 if side == "men" else 0)
+        assert ref["checks"]["older"]["complete"] == (166 if side == "men" else 0)
+        assert ref["recovery"][side]["partial"] is (side == "women")
         for row in ref["point_reference"]["readings"]:
             if row["before"] in (20, 40, 60, 80, 100, 120):
                 assert f"{d['scale'](row['score']):.2f}" in changes
@@ -1073,7 +1081,7 @@ def test_paper_examples_follow_actual_first_exclusions(artifacts, study):
     for step, readings in {
         4: {7044, 6707, 6835},
         5: {7522, 7523, 7524, 7561},
-        6: {67, 64, 11, 7008, 799, 41},
+        6: {67, 64, 11, 7008, 799, 41, 75},
         7: {99, 6623, 1770},
         8: {7182, 7279, 6476, 117, 1771, 6581, 6582},
         10: {6693},
@@ -1083,6 +1091,8 @@ def test_paper_examples_follow_actual_first_exclusions(artifacts, study):
     assert {6860, 7478, 111, 1512} <= study.passed_volition
     assert all(study.first_exclusion.get(k, 11) > 8 for k in (52, 82, 6693))
     pdf = PdfReader(artifacts / metadata.PDF)
+    step = " ".join(section(pdf, "progression_and_behavior").extract_text().split())
+    assert "We excluded the Sleep Regularity Index" in step
     content = " ".join(section(pdf, "literature").extract_text().split())
     assert "Ground contact time Unexamined Unexamined Excluded in Step 6" in content
     assert "Estimated oxygen uptake Yes None verified Excluded in Step 10" in content

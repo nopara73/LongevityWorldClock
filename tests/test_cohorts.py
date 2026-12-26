@@ -170,7 +170,22 @@ def test_distributed_source_and_overlap_ledger(sex, side):
 
     active = read_json(SCREEN)["tests"]
     passed = {q["metric"] for q in active if q["pass13"] and q["sex"] == sex}
-    assert trace["separate"] == []
+    gate = read_json(RESULTS / "eligibility.json")
+    overlap = next(g for g in gate["overlap"] if g["sex"] == sex)
+    assert trace["separate"] == overlap["unpaired"] == ([1454] if sex == 2 else [])
+    if sex == 2:
+        iron = next(t for t in gate["tests"] if t["metric"] == 1454 and t["sex"] == sex)
+        assert iron["pass"] and iron["separate"] and iron["observed"] == 0
+        individual = next(r for r in active if r["metric"] == 1454 and r["sex"] == sex)
+        assert individual["pass13"] and individual["n"] == 8
+        assert "1454" not in markers
+    assert "7085" in markers
+    for family in ("primary", "common", "sensitivity"):
+        panel = result(f"path-{family}-{side}")["panels"]["full"]
+        assert {71, 73, 75, 6480, 6481, 7066, 7285}.isdisjoint(panel["ids"])
+        assert {"sleep", "waso", "sri", "duration_sd", "onset_sd", "midpoint_sd"}.isdisjoint(
+            panel["fields"]
+        )
     # Non-US participants and a test unique to an early US survey can
     # contribute even when the cognitive test in a clinical cohort fails.
     assert samples["development"]["Utano-PD"]["n"] > 0

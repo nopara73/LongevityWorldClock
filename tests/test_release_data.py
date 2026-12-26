@@ -15,7 +15,7 @@ from lwc.catalogue import (
     lookup,
     replay,
 )
-from lwc.files import EVIDENCE, RESULTS, lines, read_json
+from lwc.files import EVIDENCE, RESULTS, lines, read_json, sha256
 from lwc.inputs import bill, panel_ids
 from lwc.lock import verify
 from lwc.medical import expectations, interpretation
@@ -232,6 +232,43 @@ def test_search_and_evidence(side, sex):
         )
         < 1e-10
     )
+
+
+def test_sleep_revision_accounts_for_every_panel_and_paired_test():
+    revision = read_json(RESULTS.parent / "provenance/sleep-comparison.json")
+    assert revision["revised_lock"] == sha256(RESULTS / "lock.json")
+    assert (
+        revision["prior_lock"] == "3b6ba7f26c79cabcb5ff5c65311cba97ecdf175b4096dc5145144dcb95d69a5a"
+    )
+    for side in ("men", "women"):
+        row = revision[side]
+        assert row["step_13"]["removed"] == row["full_panel"]["removed"] == [75]
+        assert row["step_13"]["added"] == ([1454, 7085] if side == "women" else [])
+        assert row["full_panel"]["added"] == ([7085] if side == "women" else [])
+        for family in ("primary", "sensitivity", "common"):
+            fit = read_json(RESULTS / f"path-{family}-{side}.json")
+            for label, name in (("terms", "ids"), ("readings", "fields")):
+                actual = set(fit["panels"]["small"][name])
+                delta = row[family][label]
+                assert delta["after"] == len(actual)
+                assert actual.issuperset(delta["added"]) and actual.isdisjoint(delta["removed"])
+                assert delta["before"] + len(delta["added"]) - len(delta["removed"]) == len(actual)
+                if family == "common":
+                    assert not delta["added"] and not delta["removed"]
+        for split, audit in read_json(RESULTS / f"audit-{side}.json").items():
+            records = row[split]
+            assert records["revised_only"] == 0
+            assert records["prior_only"] == int(side == "women" and split == "audit")
+            for key in ("same_people", "both_complete"):
+                pair = records[key]
+                if pair["pairs"]:
+                    assert pair["difference"]["diff"] == pytest.approx(
+                        pair["revised"] - pair["prior"]
+                    )
+            q = records["same_people"]
+            assert (q["n"], q["pairs"]) == (audit["all"]["n"], audit["all"]["pairs"])
+            assert q["revised"] == pytest.approx(audit["all"]["estimates"]["small"]["c"])
+            assert records["both_complete"]["n"] <= audit["measured"]["n"]
 
 
 def test_reproduction_detects_changed_decisions_and_coefficients():

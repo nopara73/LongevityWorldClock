@@ -81,10 +81,13 @@ def sex_record(k, available, test, rule, panel):
     if not test["pass13"]:
         return dict(**result, exit=POSITION["consistency"], reason=test["decision"])
     if test.get("separate"):
+        reason = "No observed path connects this test to the joint panel."
+        if available.get("individual_only") == available["total"]:
+            reason = "All readings came from visits outside the joint examination."
         return dict(
             **result,
             exit="separate",
-            reason="Assessed alone. No observed path connects this test to the joint panel.",
+            reason=reason,
         )
     if k in REPLACED and REPLACED[k][0] in panel["full"]["ids"]:
         return dict(**result, exit="joint", reason=REPLACED[k][1])

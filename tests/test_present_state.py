@@ -111,13 +111,22 @@ def test_no_change_to_an_unrelated_screening_decision():
     old_counts = aligned(prior["counts"])
     assert len(stages) == len(CRITERIA) - 3 == len(delta)
     assert delta[3:5] == [None, None]
+    # Restore the historical Step 6 decisions only for this comparison.
+    # The sleep fraction already stopped at access in that edition.
+    archive = read_json(ROOT / "provenance/sleep-screen.json")
+    sleep = {r["metric"] for r in archive["prior_ledger"]}
+    linked = {r["metric"] for r in archive["availability"]}
+    assert sleep - linked == {7285}
+    assert sleep <= stages[4] - stages[5]
     stopped = stages[2] - stages[4]
     for i, verdict in enumerate(delta):
         if verdict is None:
             continue
         a, b = set(verdict["added"]), set(verdict["removed"])
-        assert len(stages[i]) - len(a) + len(b) == old_counts[i]
-        assert a <= stages[i] and not stages[i] & b
+        historical = stages[i] | (linked if i >= 7 else sleep if i >= 5 else set())
+        assert len(historical) == obj["current"]["counts"][i]
+        assert len(historical) - len(a) + len(b) == old_counts[i]
+        assert a <= historical and not historical & b
         if i > 4:
             assert not a and b <= stopped
     assert not delta[0]["removed"]

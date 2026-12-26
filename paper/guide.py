@@ -461,7 +461,7 @@ def guide(info, study, *, screening=None):
 
     ### How well could we recover the age scale?
 
-    Nobody had every measurement. We hid some readings in the largest subsets we could check, then tried to recover the distribution of scores at each age. Drawing possible profiles using age and other measurements beat a single estimate in **{trials}**. This checks the distribution for those subsets. It cannot validate anyone’s biological age.
+    In the US reference sample at ages 18–79, **{men["reference"]["complete"]:,} men** and **{women["reference"]["complete"]:,} women** had every reading for their equation. We took the measurements we could observe together, hid some readings and tried to recover the distribution of scores at each age. Drawing possible profiles using age and other measurements beat a single estimate in **{trials}**. This checks the distribution for the measurements we could test. It cannot validate anyone’s biological age.
 
     {link("recovery/men", "Men’s results")} · {link("recovery/women", "Women’s results")}
 

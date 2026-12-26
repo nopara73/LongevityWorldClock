@@ -107,6 +107,10 @@ def ranking(doc, s):
     male, female = (s[side]["path"]["panels"]["full"] for side in SIDES)
     if 31 not in female["ids"] or 6636 in female["ids"] or not s.single[2, 6636]["pass13"]:
         raise ValueError("Check the relative fat mass example")
+    if s.catalogue["metrics"][1454]["women"]["exit"] != "separate":
+        raise ValueError("Check the transferrin example")
+    if len(male["ids"]) != s.screening["consistent"]["men"]:
+        raise ValueError("Check which qualifying measurements entered the men’s panel")
     y = doc.begin(
         header(14),
         "Counting the required measurements",
@@ -119,14 +123,14 @@ def ranking(doc, s):
         y,
         "Consider a woman 160 cm tall with an 80 cm waist. Her waist-to-height ratio is "
         "0.50. Relative fat mass estimates her body fat at 76 − 20 / 0.50 = 36%. One "
-        "number determines the other. We kept both screening records but gave the "
-        "ratio one place in the combined model.",
+        "number determines the other. We kept the ratio. Transferrin also passed in "
+        "women, but all their samples came after the admission day used for the panel.",
     )
     y = doc.para(
         y + 5,
-        f"We took {s.screening['consistent']['men']} qualifying measurements into {len(male['ids'])} terms "
-        f"in men and {s.screening['consistent']['women']} into {len(female['ids'])} terms in women. The full panels "
-        f"required {len(male['fields'])} distinct inputs in men and {len(female['fields'])} in women.",
+        f"All {len(male['ids'])} qualifying measurements entered the men’s model. "
+        f"In women, {len(female['ids'])} of {s.screening['consistent']['women']} entered. The full panels required "
+        f"{len(male['fields'])} distinct inputs in men and {len(female['fields'])} in women.",
     )
     y = doc.heading(y + 16, "Counting the measurements behind a formula")
     y = doc.para(
@@ -476,12 +480,19 @@ def budget(doc, s):
 
 def direct(doc, s):
     complete = sum(s[side][part]["measured"]["n"] for side in SIDES for part in ("audit", "later"))
+    if not complete:
+        coverage = "No one in either test sample had all the readings needed for the calculator."
+    elif complete == s["men"]["audit"]["measured"]["n"]:
+        coverage = (
+            f"We could check the complete equation directly in {complete:,} men in the internal test. "
+            "No woman in either test sample had all the readings her equation requires."
+        )
+    else:
+        coverage = f"Across both test samples, {complete:,} participants had all the readings needed to check their equation directly."
     y = doc.begin(
         header(20),
         "Which predictions can we check directly?",
-        "No one in either test sample had all the measurements needed for the calculator. We could test parts of each equation directly."
-        if not complete
-        else f"Across both test samples {complete:,} participants had all the measurements needed to check their equation directly.",
+        coverage,
     )
     y = doc.para(
         y,

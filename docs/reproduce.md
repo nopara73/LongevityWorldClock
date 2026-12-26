@@ -1,7 +1,5 @@
 # Reproduce the study
 
-> This page describes the [v2026-12-26.2 clock](https://github.com/nopara73/LongevityWorldClock/tree/v2026-12-26.2). For the current screening through Step 13, see the [survival study](../research/README.md).
-
 [Reproduce the screening](../research/reproduce.md) through Step 13. The clock runner verifies those results, takes the primary decisions for each sex, then fits the two equations and their reference scales in a private directory.
 
 ## Run the equations
@@ -117,3 +115,7 @@ The [numerical checks](../tests/test_reference_correction.py) include a literal 
 ## Compare editions
 
 Use the code and data manifest from each [release tag](https://github.com/nopara73/LongevityWorldClock/releases). The [screening supplement](../research/release.json) fixes the decisions used here. Only compare fitted scores directly on the same people with the same risk sets, weighting and missing-data rules. Historical comparisons have their own procedures in the corresponding tags.
+
+The [sleep revision](../provenance/sleep-comparison.json) compares the clock in [v2026-12-26.2](https://github.com/nopara73/LongevityWorldClock/releases/tag/v2026-12-26.2) with the refit after [screening-v2026-12-26.3](https://github.com/nopara73/LongevityWorldClock/releases/tag/screening-v2026-12-26.3). The file identifies both fits by the SHA-256 digest of their development lock. The [original decisions and enrollment](../provenance/sleep-screen.json) preserve the earlier exclusions and sample counts.
+
+We checked every retained value, sampling weight, follow-up record and fold assignment. The complete-case comparison family kept the same inputs and development fits. We repeated the primary and sensitivity searches, estimated missing values again, refit the curves and rebuilt both age scales. For each sex and test period, first reproduce each model’s published C-index with its own weights. Then intersect the participants, apply the revised development age weights to both sets of scores and compute the paired difference with [the survey design](../lwc/rank.py). Repeat on people with all selected terms observed in both models. A sample with no comparable pair has no estimated difference.

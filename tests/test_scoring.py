@@ -14,8 +14,8 @@ from lwc.inputs import bill, compute, ingredients
 from lwc.score import biological_age, contribution, evaluate, formula, parse_values, score
 
 CASES = [
-    ("men", "primary", -0.015609872670854851),
-    ("women", "primary", -0.06527046808469758),
+    ("men", "primary", 0.016266447313615862),
+    ("women", "primary", -0.032902353475893896),
     ("men", "common", 0.22914043365962172),
     ("women", "common", -1.5291281851622512e-06),
 ]
@@ -103,18 +103,20 @@ def test_sedimentation_rate_zero_is_an_extrapolated_observation():
 def test_arm_and_derived_circumference_extrapolate_independently():
     from lwc.years import scale_for
 
-    f = formula("men")
-    values = read_json(example("men", "primary"))
-    derived = {**values, "arm": 60, "triceps": 40}
+    f = formula("women")
+    values = read_json(example("women", "primary"))
+    derived = {**values, "arm": 60, "triceps": 10}
     result = evaluate(f, derived)
     assert [x["metric"] for x in result["extrapolated"]] == [6628]
-    assert result["extrapolated"][0]["value"] == pytest.approx(60 - 4 * math.pi)
+    assert result["extrapolated"][0]["value"] == pytest.approx(60 - math.pi)
     with pytest.warns(UserWarning, match="Extrapolated"):
-        assert biological_age("men", derived) == pytest.approx(scale_for("men")(result["score"]))
-    direct = evaluate(f, {**values, "arm": 16, "triceps": 10})
+        assert biological_age("women", derived) == pytest.approx(
+            scale_for("women")(result["score"])
+        )
+    direct = evaluate(f, {**values, "arm": 15, "triceps": 10})
     assert [x["metric"] for x in direct["extrapolated"]] == [28]
     term = next(t for t in f["terms"] if t["metric"] == 6628)
-    assert direct["contributions"][6628] == contribution(term, 16 - math.pi)
+    assert direct["contributions"][6628] == contribution(term, 15 - math.pi)
 
 
 def test_waist_and_ratio_extrapolate_independently():
