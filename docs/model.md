@@ -17,10 +17,10 @@ Nobody supplied every reading in the full set. If we required complete records, 
 
 ### Readings represented by another measurement
 
-[Relative fat mass in women](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-26.1#test/6636/women) carries the same information as the waist-to-height ratio. We counted it once.
+[Relative fat mass in women](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-26.2#test/6636/women) carries the same information as the waist-to-height ratio. We counted it once.
 
 [Follow each measurement into the model](eligibility.md) · [Units and protocols](measurements.md)
 
-Explore the evidence · [Men](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-26.1#joint/men) · [Women](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-26.1#joint/women)
+Explore the evidence · [Men](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-26.2#joint/men) · [Women](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-26.2#joint/women)
 
 [Next → Estimate missing measurements and check the estimates](missing.md)

@@ -25,6 +25,6 @@ That is why we report results on complete records separately. **The calculator r
 
 [How we estimate missing values](fitting.md#fit-two-correlation-matrices-on-each-training-sample)
 
-Explore the evidence · [Men](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-26.1#gaps/men) · [Women](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-26.1#gaps/women)
+Explore the evidence · [Men](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-26.2#gaps/men) · [Women](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-26.2#gaps/women)
 
 [Next → Group biomarkers that carry similar information](groups.md)

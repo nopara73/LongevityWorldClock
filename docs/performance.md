@@ -17,10 +17,10 @@ We took the largest part of each equation measured together in development. On h
 
 | Sex | Measured inputs | Terms omitted | People | Deaths | Measured part C (95% interval) | With estimates C (95% interval) |
 |---|---:|---:|---:|---:|---:|---:|
-| Men | 21 | [Prothrombin time](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-26.1#test/1064/men) | 431 | 246 | 0.645  (0.581, 0.705) | 0.648  (0.582, 0.709) |
-| Women | 25 | [Magnesium](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-26.1#test/133/women), [Erythrocyte sedimentation rate](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-26.1#test/135/women) | 2,009 | 385 | 0.697  (0.641, 0.749) | 0.698  (0.639, 0.751) |
+| Men | 21 | [Prothrombin time](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-26.2#test/1064/men) | 431 | 246 | 0.645  (0.581, 0.705) | 0.648  (0.582, 0.709) |
+| Women | 25 | [Magnesium](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-26.2#test/133/women), [Erythrocyte sedimentation rate](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-26.2#test/135/women) | 2,009 | 385 | 0.697  (0.641, 0.749) | 0.698  (0.639, 0.751) |
 
-The partial sums have no conversion to years. Compare the same pairs in [men](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-26.1#direct/men) and [women](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-26.1#direct/women).
+The partial sums have no conversion to years. Compare the same pairs in [men](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-26.2#direct/men) and [women](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-26.2#direct/women).
 
 ### The least observed term in each equation
 
@@ -28,8 +28,8 @@ Step 12 can use a test taken after admission. To learn how the tests fit togethe
 
 | Sex | Biomarker | Measured at joint training visit | Deaths in Step 12 | Months |
 |---|---:|---:|---:|---:|
-| Men | [Prothrombin time](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-26.1#test/1064/men) | 14 | 1 of 25 | 7 |
-| Women | [Erythrocyte sedimentation rate](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-26.1#test/135/women) | 4,154 | 1,032 of 3,927 | 219 |
+| Men | [Prothrombin time](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-26.2#test/1064/men) | 14 | 1 of 25 | 7 |
+| Women | [Erythrocyte sedimentation rate](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-26.2#test/135/women) | 4,154 | 1,032 of 3,927 | 219 |
 
 Prothrombin time came from a single hospital cohort. With so few observations its contribution could be unstable. An estimate from other tests cannot tell us how well the actual measurement works in the general population.
 
@@ -50,6 +50,6 @@ The later US surveys had shorter follow-up. Neither test provides independent co
 
 [Sensitivity to age and study mix](sensitivity.md) · [Performance at every budget](full-results.md) · [Individual curves](curves.md)
 
-Explore the evidence · [Men](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-26.1#results/men) · [Women](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-26.1#results/women)
+Explore the evidence · [Men](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-26.2#results/men) · [Women](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-26.2#results/women)
 
 [Next → Convert the mortality score to years](years.md)

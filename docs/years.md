@@ -15,13 +15,13 @@ Among 20-year-olds, **0.6%** scored lower than she did. That adds **0.006 years*
 | | Years |
 |---|---:|
 | Starting age | 18 |
-| [Add up the fractions for ages 18–79](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-26.1#distribution/women) | +0.346 |
+| [Add up the fractions for ages 18–79](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-26.2#distribution/women) | +0.346 |
 | Add the projected contribution from ages 80 and up | +0.000 |
 | **Clock reading** | **18.3** |
 
 We compare men with other men in the same way. **You never enter your own age.**
 
-[Follow the men’s example](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-26.1#years/men) · [Follow the women’s example](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-26.1#years/women)
+[Follow the men’s example](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-26.2#years/men) · [Follow the women’s example](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-26.2#years/women)
 
 ### Why a typical 20-year-old can score much older
 
@@ -35,13 +35,13 @@ The number tells you where your score falls among people of different ages. It c
 
 Nobody had every measurement. We hid some readings in the largest subsets we could check, then tried to recover the distribution of scores at each age. Drawing possible profiles using age and other measurements beat a single estimate in **32 of 32 trials for men and 0 of 32 trials for women**. This checks the distribution for those subsets. It cannot validate anyone’s biological age.
 
-[Men’s results](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-26.1#recovery/men) · [Women’s results](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-26.1#recovery/women)
+[Men’s results](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-26.2#recovery/men) · [Women’s results](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-26.2#recovery/women)
 
 ### Where the number can mislead
 
 - **Ages 18–19.** An estimated 6.1% of men and 11.6% of women scored above 80. A reading above 80 does not imply the same mortality risk as an 80-year-old.
 - **Pregnancy.** Among women aged 20–44, the median was 75.0 during pregnancy and 43.8 outside pregnancy. This comparison uses estimated measurements. **The clock is unsuitable during pregnancy.** [See which terms made the difference](interpretation.md#pregnancy).
-- **High scores.** From 80 onward, we extend the trend we observed at ages 55–79. There’s no ceiling. At very high scores the result depends heavily on that projection. Try changing it for [men](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-26.1#projection/men) or [women](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-26.1#projection/women).
+- **High scores.** From 80 onward, we extend the trend we observed at ages 55–79. There’s no ceiling. At very high scores the result depends heavily on that projection. Try changing it for [men](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-26.2#projection/men) or [women](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-26.2#projection/women).
 
 <details>
 <summary>Whose scores did we compare her with?</summary>
@@ -56,7 +56,7 @@ We used age to build the reference groups. Once we fixed the scale, we needed on
 
 We checked 7,877,942 pairs across both test samples. Before rounding for display, converting to years preserved the order of every pair.
 
-Check the estimates · [Men](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-26.1#recovery/men) · [Women](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-26.1#recovery/women)
+Check the estimates · [Men](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-26.2#recovery/men) · [Women](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-26.2#recovery/women)
 
 </details>
 

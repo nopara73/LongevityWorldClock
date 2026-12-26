@@ -6,7 +6,7 @@
 
 The first row counts individual names, excluding the family rows. Step 2 counts distinct measurements after splitting and merging. Steps 11–13 count the union of the two sex-specific sets.
 
-| End of step | v2026-12-25.5 | v2026-12-26.1 | Difference across editions |
+| End of step | v2026-12-25.5 | v2026-12-26.2 | Difference across editions |
 |---|---:|---:|---:|
 | [1. Inventory all the ways a human being can be measured](inventory.md) | 4,266 | 4,272 | +6 |
 | [2. Decide what qualifies as a biomarker](filters.md) | 2,351 | 2,356 | +5 |
@@ -22,7 +22,7 @@ The first row counts individual names, excluding the family rows. Step 2 counts 
 | [12. Require predictive value for mortality](screen.md) | 94 | 109 | +15 |
 | [13. Exclude conflicts with recommendations](direction.md) | 58 | 105 | +47 |
 
-## Filtering within v2026-12-26.1
+## Filtering within v2026-12-26.2
 
 | Step | Entered | Removed here | Remain |
 |---|---:|---:|---:|
@@ -44,7 +44,7 @@ The two studies used different screening rules and risk comparisons. The older m
 
 ### Men
 
-v2026-12-25.5 used 14 readings. v2026-12-26.1 uses 22.
+v2026-12-25.5 used 14 readings. v2026-12-26.2 uses 22.
 
 **Added.** Glycated hemoglobin, Blood urea nitrogen, Total calcium, Serum creatinine, C-reactive protein, Heart rate on the same ECG, Prothrombin time, QT interval on a resting ECG, Red cell count, Total protein, Triceps skinfold, White cell count
 
@@ -53,11 +53,11 @@ v2026-12-25.5 used 14 readings. v2026-12-26.1 uses 22.
 | Edition | 90% | 95% | 99% | Complete in internal test | C with gaps filled (95% CI) |
 |---|---:|---:|---:|---:|---|
 | v2026-12-25.5 | 8 | 14 | 26 | 2,418 | 0.644  (0.622, 0.665) |
-| v2026-12-26.1 | 12 | 22 | 38 | 0 | 0.658  (0.635, 0.679) |
+| v2026-12-26.2 | 12 | 22 | 38 | 0 | 0.658  (0.635, 0.679) |
 
 ### Women
 
-v2026-12-25.5 used 17 readings. v2026-12-26.1 uses 27.
+v2026-12-25.5 used 17 readings. v2026-12-26.2 uses 27.
 
 **Added.** Alkaline phosphatase, Blood urea nitrogen, Mean seated diastolic pressure, Forced expiratory volume in 1 second, Serum folate, Hematocrit, Serum magnesium, Red cell count, Triceps skinfold, Spot urine albumin, Spot urine creatinine, Total 25-hydroxyvitamin D, White cell count
 
@@ -66,4 +66,4 @@ v2026-12-25.5 used 17 readings. v2026-12-26.1 uses 27.
 | Edition | 90% | 95% | 99% | Complete in internal test | C with gaps filled (95% CI) |
 |---|---:|---:|---:|---:|---|
 | v2026-12-25.5 | 12 | 17 | 20 | 0 | 0.612  (0.589, 0.635) |
-| v2026-12-26.1 | 19 | 27 | 34 | 0 | 0.638  (0.612, 0.664) |
+| v2026-12-26.2 | 19 | 27 | 34 | 0 | 0.638  (0.612, 0.664) |
