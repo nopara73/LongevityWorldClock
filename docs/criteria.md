@@ -1,6 +1,6 @@
 # How the candidate list narrowed
 
-Each row links to the rule and its evidence. Until Step 2 we count individual names. From Step 11 a reading can survive for just one sex. The last column counts it once if it survived in either.
+Each row links to the rule and its evidence. Until Step 2 we count individual names. Steps 11–13 test each sex separately and count each biomarker once if it qualifies in either. Step 14 pools both sexes.
 
 | Step | Men | Women | Retained |
 |---|---:|---:|---:|
@@ -17,5 +17,8 @@ Each row links to the rule and its evidence. Until Step 2 we count individual na
 | [11. Acquire age and mortality data](surveys.md) | 162 | 160 | 162 |
 | [12. Require predictive value for mortality](screen.md) | 98 | 99 | 109 |
 | [13. Exclude conflicts with recommendations](direction.md) | 91 | 94 | 105 |
+| [14. Require short-term repeatability](repeatability.md) | — | — | 41 |
+
+The published equations use the candidates from Step 13.
 
 [Individual decisions](eligibility.md) · [Fitting the score](fitting.md) · [Study design](analysis-plan.md)
