@@ -58,11 +58,11 @@
 {"metric":68,"age":"reading","personal_history":"pattern_now","progression":"level_now","behavior":"prior_behavior"}
 {"metric":69,"age":"reading","personal_history":"pattern_now","progression":"level_now","behavior":"prior_behavior"}
 {"metric":70,"age":"reading","personal_history":"pattern_now","progression":"level_now","behavior":"prior_behavior"}
-{"metric":71,"age":"reading","personal_history":"observed_now","progression":"level_now","behavior":"rhythm","change":"prior_change","access":"Sleep timing and duration","recognition":"matched","review":"reviewed"}
+{"metric":71,"age":"reading","personal_history":"observed_now","progression":"level_now","behavior":"alarm_duration"}
 {"metric":72,"age":"reading","personal_history":"observed_now","progression":"level_now","behavior":"sleep_window"}
-{"metric":73,"age":"reading","personal_history":"observed_now","progression":"level_now","behavior":"rhythm","change":"prior_change","access":"Sleep timing and duration","recognition":"matched","review":"reviewed"}
+{"metric":73,"age":"reading","personal_history":"observed_now","progression":"level_now","behavior":"final_waking"}
 {"metric":74,"age":"reading","personal_history":"observed_now","progression":"level_now","behavior":"sleep_window"}
-{"metric":75,"age":"reading","personal_history":"pattern_now","progression":"scatter","behavior":"sleep_border","change":"prior_change","access":"Sleep regularity","recognition":"matched","review":"reviewed"}
+{"metric":75,"age":"reading","personal_history":"pattern_now","progression":"scatter","behavior":"alarm_regularity"}
 {"metric":76,"age":"reading","personal_history":"observed_now","progression":"level_now","behavior":"rhythm","change":"prior_change","access":"Estimated sleep stages","recognition":"no_use"}
 {"metric":77,"age":"reading","personal_history":"observed_now","progression":"level_now","behavior":"rhythm","change":"prior_change","access":"Estimated sleep stages","recognition":"no_use"}
 {"metric":78,"age":"reading","personal_history":"repeat_protocol","progression":"personal_delta"}
@@ -1421,8 +1421,8 @@
 {"metric":6477,"age":"reading","personal_history":"observed_now","progression":"level_now","behavior":"capacity","change":"exercise","access":"Peak cycle work rate"}
 {"metric":6478,"age":"reading","personal_history":"observed_now","progression":"level_now","behavior":"capacity","change":"prior_change","access":"Gym lifts","recognition":"matched","review":"reviewed"}
 {"metric":6479,"age":"reading","personal_history":"observed_now","progression":"level_now","behavior":"capacity","change":"prior_change","access":"Force and torque testing"}
-{"metric":6480,"age":"reading","personal_history":"observed_now","progression":"scatter","behavior":"rhythm","change":"prior_change","access":"Sleep timing and duration","recognition":"matched","review":"reviewed"}
-{"metric":6481,"age":"reading","personal_history":"observed_now","progression":"scatter","behavior":"sleep_border","change":"prior_change","access":"Sleep timing and duration","recognition":"matched","review":"reviewed"}
+{"metric":6480,"age":"reading","personal_history":"observed_now","progression":"scatter","behavior":"alarm_spread"}
+{"metric":6481,"age":"reading","personal_history":"observed_now","progression":"scatter","behavior":"chosen_onset"}
 {"metric":6482,"age":"reading","personal_history":"observed_now","progression":"level_now","behavior":"rhythm","change":"sleep","access":"Home respiratory event index"}
 {"metric":6483,"age":"reading","personal_history":"observed_now","progression":"level_now","behavior":"rhythm","change":"prior_change","access":"Scored sleep protocols"}
 {"metric":6484,"age":"reading","personal_history":"observed_now","progression":"level_now","behavior":"rhythm","change":"prior_change","access":"Scored sleep protocols"}
@@ -1884,7 +1884,7 @@
 {"metric":7063,"age":"reading","personal_history":"observed_now","progression":"level_now","behavior":"state","change":"glycans","access":"Glycan fractions"}
 {"metric":7064,"age":"reading","personal_history":"observed_now","progression":"test_response","behavior":"state","change":"vaccine_response","access":"Vaccine response ratio"}
 {"metric":7065,"age":"reading","personal_history":"observed_now","progression":"level_now","behavior":"state","change":"dna_marks","access":"Nucleic acid measurements"}
-{"metric":7066,"age":"reading","personal_history":"observed_now","progression":"scatter","behavior":"sleep_border","change":"sleep","access":"Sleep timing and duration","recognition":"matched","review":"reviewed"}
+{"metric":7066,"age":"reading","personal_history":"observed_now","progression":"scatter","behavior":"alarm_midpoint"}
 {"metric":7067,"age":"reading","personal_history":"observed_now","progression":"scatter","behavior":"rhythm","change":"circulation","access":"Repeated ordinary readings","recognition":"no_use"}
 {"metric":7068,"age":"reading","personal_history":"observed_now","progression":"level_now","behavior":"state","change":"nerve","access":"Standardized smell kits"}
 {"metric":7069,"age":"reading","personal_history":"observed_now","progression":"level_now","behavior":"state","change":"nerve","access":"Standardized smell kits"}
@@ -2082,7 +2082,7 @@
 {"metric":7282,"age":"derived","personal_history":"observed_now","progression":"level_now","behavior":"movement_summary"}
 {"metric":7283,"age":"derived","personal_history":"observed_now","progression":"level_now","behavior":"movement_summary"}
 {"metric":7284,"age":"derived","personal_history":"observed_now","progression":"level_now","behavior":"movement_summary"}
-{"metric":7285,"age":"derived","personal_history":"observed_now","progression":"level_now","behavior":"sleep_fraction","change":"sleep","access":"Sleep classification over valid wear time"}
+{"metric":7285,"age":"derived","personal_history":"observed_now","progression":"level_now","behavior":"sleep_fraction"}
 {"metric":7286,"age":"undisclosed_age"}
 {"metric":7290,"age":"derived","personal_history":"observed_now","progression":"level_now","behavior":"state","change":"impedance","access":"Impedance spectrum fit"}
 {"metric":7291,"age":"derived","personal_history":"observed_now","progression":"level_now","behavior":"state","change":"impedance","access":"Impedance spectrum fit"}

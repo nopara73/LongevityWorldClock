@@ -238,6 +238,8 @@ def guide(info, study, *, screening=None):
 
     A choice can take time to show up. Abstaining before a blood draw can lower {test(799, "blood alcohol")} without improving liver function.
 
+    Suppose you fall asleep at 11 pm every night and wake at 7 am on weekdays and 9 am on weekends. Setting the weekday alarm on weekends too can improve your {test(75, "Sleep Regularity Index")} while costing you four hours of sleep a week. You don’t need complete control over sleep to improve the score.
+
     Some exposures happen without a person’s knowledge. A family may have little control over the fluoride in their water. We kept {test(1530, "fluoride measured in a person’s urine")}. We excluded {test(804, "fluoride measured in the water")} because it describes the water supply.
 
     [How we judged breathing, sleep, medicines and mixed exposures](behavior-review.md)
@@ -283,9 +285,7 @@ def guide(info, study, *, screening=None):
         f"""
     We selected {r["documents"]} guidelines and recommendations covering preventive medicine, clinical practice, sports science and longevity. We excluded measurements for which none of these sources recommended a use.
 
-    A recommendation can be as specific as testing adults with a suspected sleep disorder. The [American Academy of Sleep Medicine](https://pmc.ncbi.nlm.nih.gov/articles/PMC6040807/) supports using wrist activity recordings to assess the timing of sleep in adults with circadian rhythm disorders.
-
-    We accepted an established way of measuring the recommended feature, even if the guideline didn't name the index. The {test(75, "Sleep Regularity Index")} compares whether someone is asleep or awake at the same minute on successive days. It captures naps and awakenings as well as shifts in bedtime. We counted it as an [indirect measure of regularity](https://pubmed.ncbi.nlm.nih.gov/33864369/).
+    A recommendation can cover an established way of measuring the same thing. The [American Heart Association]({c["metrics"][6693]["decisions"][8]["ref"]}) includes field tests among the ways to assess aerobic fitness in adults. We accepted the {test(39, "distance covered in the 12-minute Cooper run")} because researchers have [checked it against measured aerobic fitness]({c["metrics"][39]["decisions"][8]["basis"]}).
 
     The distinction matters for calculated measurements. A recommendation for a blood count gives a reason to measure several types of white blood cells. It doesn't establish a use for the {test(6669, "ratio of neutrophils to lymphocytes")}.
 
@@ -369,6 +369,7 @@ def guide(info, study, *, screening=None):
         directory=study_table(study),
     )
 
+    section("behavior-review", behavior.report(study, c, link, complete=complete))
     if not complete:
         return files
     from research import articles
@@ -611,6 +612,5 @@ def guide(info, study, *, screening=None):
     section("rechecks", behavior.rechecks(c, link, study))
     section("routes", routes.report(study, c, link))
     section("methods", routes.methods(study, c, link))
-    section("behavior-review", behavior.report(study, c, link))
     files["docs/cohorts.md"] = sources(study, link)
     return files

@@ -34,6 +34,25 @@ FIELDS = (
 )
 SHARED = {6636: 31}
 
+# Changes to early eligibility can narrow the original acquisition register
+# before a new clock is fitted. Bind each input to the screening release.
+CATALOGUE = (
+    *(
+        EVIDENCE / f"{key}.jsonl"
+        for key in (
+            "inventory",
+            "decisions",
+            "rationales",
+            "routes",
+            "recognition",
+            "reviews",
+            "linkage",
+        )
+    ),
+    RESULTS / "screen.json",
+    RESULTS / "availability.json",
+)
+
 
 def ident(row):
     return row["metric"], row["sex"]
@@ -136,13 +155,12 @@ def archive(summary, raw):
 
 def seal():
     sources = [
-        RESULTS / "availability.json",
+        *CATALOGUE,
         RESULTS / "screening.json",
         REGISTER,
         REPEAT,
         FREEZE,
         EVIDENCE / "documents.jsonl",
-        EVIDENCE / "recognition.jsonl",
         HERE / "source-access.json",
         HERE / "guidelines.py",
         HERE / "accessible.py",

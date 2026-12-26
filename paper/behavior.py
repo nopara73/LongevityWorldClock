@@ -10,7 +10,7 @@ from .steps import FILTERS
 from .study import SIDES, interval
 
 
-def report(study, c, link):
+def report(study, c, link, *, complete=True):
     data = c["metrics"]
 
     def t(k, label=None):
@@ -41,9 +41,9 @@ def report(study, c, link):
             "A person can slow their breathing during an examination. The overnight reading covers actual sleep.",
         ),
         contrast(
-            74,
             71,
-            "Going to bed an hour later can raise the fraction of time in bed spent asleep, without adding a minute of sleep.",
+            77,
+            "Someone can remove an early alarm to sleep longer. They cannot choose how many of those minutes to spend in deep sleep.",
         ),
         contrast(
             7043,
@@ -67,10 +67,17 @@ def report(study, c, link):
             f"We also kept {t(1512, 'blood lead')}, {t(6901, 'microplastics in blood')}, {t(2474, 'urinary BPA')} and {t(1540, 'a breakdown product of malathion')}. A person can encounter these substances in the environment without knowing it. Applying {t(1545, 'DEET repellent')} directly is a closer call. We excluded this reading because skipping an application can change the result.",
             f"A single specimen can be hard to interpret. Seafood can raise {t(2097, 'total urinary arsenic')}. {t(2125, 'Blood cadmium')} can reflect recent exposure, while {t(2475, 'urinary cadmium')} generally tells us more about long-term accumulation. We kept the separate measurements. Step 7 considers whether a person can change them in practice.",
             f"A wrist monitor measures {t(6956, 'light reaching the sensor')}. It cannot tell us how much the wearer’s skin would redden. We kept the {t(7556, 'instrumental reading of skin redness')} here. It requires specialist testing and fell out at Step 8.",
-            f"{link('step-6/exposure', str(len(study.exposures)) + ' intake and dose readings excluded')} · {link('step-6/incidental', str(len(study.incidental)) + ' involuntary exposure readings kept')} · {link('inventory/grouped', 'Grouped assays')}",
+            f"{link('step-6/exposure', str(len(study.exposures)) + ' intake and dose readings excluded')} · {link('step-6/incidental', str(len(study.incidental)) + ' involuntary exposure readings kept')} · {link('inventory/grouped', 'Grouped assays')}"
+            if complete
+            else link("step-6/lost", "All exclusions at Step 6"),
             "## Speed, timing and technique",
             f"A runner can lengthen their {t(6550, 'stride')} or reduce their {t(42, 'vertical movement')} just by changing technique. We kept {t(6879, 'stride length variability at a constant walking pace')}. Choosing the intended pace does not guarantee that a person can reproduce the same stride each time.",
-            f"We excluded {t(72, 'time to fall asleep')} because someone can delay the attempt until they feel sleepy. The {t(75, 'Sleep Regularity Index')} depends on when sleep actually occurs across days, including naps and awakenings. A regular bedtime alone cannot ensure regular sleep.",
+            "## What an alarm can change",
+            f"Suppose you fall asleep at 11 pm every night and sleep through to 7 am on weekdays and 9 am on weekends. You never nap. The {t(75, 'Sleep Regularity Index')} compares whether you’re asleep or awake at the same minute on successive days. Use the weekday alarm on weekends too and those mornings now match. You’ve lost four hours of sleep a week and earned a perfect score.",
+            f"The same choice eliminates variation in {t(6480, 'sleep duration')} and {t(7066, 'sleep midpoint')}. Eight and ten hours become eight every night. The midpoint moves from 4 am to 3 am on weekends. A different choice affects {t(6481, 'sleep onset variability')}. Someone who falls asleep promptly but sometimes stays up late to watch a film can watch it earlier.",
+            f"An alarm can also cut short {t(71, 'sleep duration')} and reduce the {t(7285, 'fraction of monitored time spent asleep')}. Dropping that alarm can raise both readings. Going to bed later can shorten the {t(72, 'wait to fall asleep')} and raise {t(74, 'sleep efficiency')} even if sleep starts at the same time.",
+            f"Suppose you wake at 6 am, spend 20 minutes awake and sleep again until 7. Those 20 minutes count toward {t(73, 'wake after sleep onset')}. If you decide to get up at 6, they disappear from the score because the count ends at the final awakening.",
+            f"People can’t always sleep when they want to. The question is whether a choice alone can improve the reading. We kept {t(7478, 'breathing rate during sleep')} and {t(77, 'minutes of deep sleep')} at this step because the sleeper cannot choose their breathing rate or sleep stage.",
             f"{link('step-6/uncertain', 'See the close calls and their sources')} · [Return to Step 6](behavior.md)",
         ]
     )

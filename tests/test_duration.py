@@ -299,6 +299,80 @@ def test_shared_scale_maps_back_to_original_readings_by_sex():
             assert raw[2:] == converted[2:]
 
 
+def test_sleep_choices_stop_before_linkage_and_never_enter_the_test_family():
+    from lwc.catalogue import assessment, lookup
+    from lwc.files import ROOT, read_json
+    from research.intake import availability, baseline
+    from research.medical import batches
+    from research.results import DATA, months
+
+    prior = read_json(ROOT / "provenance/sleep-screen.json")
+    changed = {v["metric"] for v in prior["prior_ledger"]}
+    assert changed == {71, 73, 75, 6480, 6481, 7066, 7285}
+    _, stages, _, evidence = assessment()
+    assert changed | {72, 74} <= stages[4] - stages[5]
+    assert {76, 77, 80, 2097, 6483, 6484, 7478} <= stages[5]
+    assert all(evidence[5][k]["reason"] for k in changed)
+    for table in ("recognition", "reviews", "linkage"):
+        assert changed.isdisjoint(lookup(table))
+    assert changed.isdisjoint(v["metric"] for v in availability())
+    reviews = batches()
+    for ledger in (baseline(), months(), *reviews):
+        assert changed.isdisjoint(k for k, _ in ledger)
+    tests = read_json(DATA / "screening.json")["tests"]
+    assert changed.isdisjoint(t["metric"] for t in tests)
+    expected = read_json(ROOT / "provenance/sleep-review-plan.json")
+    for run in reviews:
+        assert plan(run[k, 2]["batch"] for k in (1454, 7085)) == expected
+
+
+def test_screening_pin_rejects_clock_changes_and_altered_enrollment(monkeypatch):
+    from lwc.files import RESULTS, ROOT, read_json
+    from research import publish
+
+    enrollment = read_json(RESULTS / "availability.json")
+    removed = read_json(ROOT / "provenance/sleep-screen.json")["availability"]
+    monkeypatch.setattr(publish, "git", lambda *args: json.dumps(enrollment + removed))
+    catalog = {"results/availability.json", "evidence/decisions.jsonl"}
+    publish.check_catalogue("previous", catalog)
+    for file in ("results/lock.json", "results/formula-primary-men.json", "evidence/files.json"):
+        with pytest.raises(ValueError, match="Clock or unsealed"):
+            publish.check_catalogue("previous", catalog | {file})
+    enrollment[0]["by_sex"][0]["development"] += 1
+    with pytest.raises(ValueError, match="acquisition"):
+        publish.check_catalogue("previous", catalog)
+    monkeypatch.setattr(publish, "sha256", lambda f: "changed")
+    with pytest.raises(ValueError, match="unsealed"):
+        publish.check_catalogue("previous", catalog)
+
+
+def test_sleep_schedule_changes_recorded_sleep_even_with_uninterrupted_nights():
+    from lwc.sleep import summarize
+
+    def week(*, weekend=7, late=False, doze=False):
+        # Codes 1 and 2 represent wake and sleep. Each night crosses midnight.
+        days = {}
+        for i in range(1, 9):
+            day = np.ones(1440, dtype="uint8")
+            day[: (weekend if i > 6 else 7) * 60] = 2
+            if not late or i <= 5:
+                day[23 * 60 :] = 2
+            if doze:
+                day[360:380] = 1
+            days[i] = day
+        return summarize(days)
+
+    regular = week()
+    weekend = week(weekend=9)
+    assert regular[0] == 480 and weekend[0] == pytest.approx(480 + 240 / 7)
+    assert regular[2:5] == [0, 0, 0]
+    assert weekend[2] > 0 and weekend[4] == pytest.approx(weekend[2] / 2)
+    assert regular[-1] == 100 and weekend[-1] < 100
+    assert week(late=True)[3] > 0
+    assert week(doze=True)[1] == 20
+    assert week(weekend=6, doze=True)[1] < 20
+
+
 def test_only_accessible_recommendations_enter_either_filter():
     from lwc.files import lines
     from research.accessible import ACTIVE, EXCLUDED, RECHECK, SCOPED, library, revise

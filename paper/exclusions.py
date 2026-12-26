@@ -266,6 +266,41 @@ EXAMPLES = {
     ],
     "behavior": [
         Example(
+            75,
+            "Sleep Regularity Index",
+            "A weekend alarm can make sleep and wake times match across days by cutting sleep short.",
+        ),
+        Example(
+            71,
+            "Sleep duration",
+            "Someone who cuts an eight-hour night short with an alarm can sleep longer simply by switching it off.",
+        ),
+        Example(
+            6480,
+            "Night-to-night variation in sleep duration",
+            "Shortening the longer nights to match the shorter ones can eliminate the variation.",
+        ),
+        Example(
+            7066,
+            "Sleep midpoint variability",
+            "With a steady sleep onset, a fixed wake-up time can bring the midpoints into line.",
+        ),
+        Example(
+            6481,
+            "Sleep onset variability",
+            "Someone who falls asleep promptly can reduce the variation by giving up voluntary late nights.",
+        ),
+        Example(
+            73,
+            "Wake after sleep onset",
+            "Getting up instead of going back to sleep ends the count at that awakening. The intervening wakeful minutes disappear.",
+        ),
+        Example(
+            7285,
+            "Fraction of monitored time asleep",
+            "Even with the same recording time, dropping an early alarm can increase the minutes spent asleep.",
+        ),
+        Example(
             72,
             "Time to fall asleep",
             "Going to bed later can shorten the wait without changing when sleep begins.",

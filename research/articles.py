@@ -19,18 +19,6 @@ def ending(e, step):
 {suffix}"""
 
 
-def sleep(e):
-    m, w = e.both(75)
-
-    if m["predicts"] and w["predicts"]:
-        return f"[Sleep regularity]({e.url}#test/75) also passed in both sexes (*q* = {probability(m['q'])} in men and {probability(w['q'])} in women)."
-
-    def result(r):
-        return ("passed" if r["predicts"] else "fell short") + f" (q = {probability(r['q'])})"
-
-    return f"[Sleep regularity]({e.url}#test/75) {result(m)} in men and {result(w)} in women."
-
-
 PURPOSE = """Even if we replaced every biomarker with random numbers, some would appear to be excellent predictors of mortality simply because of how many we tested.
 
 Before building a clock out of these apparent relationships, we need to establish which ones we have good reason to believe are real.
@@ -98,6 +86,10 @@ def screening(e):
         else f"Grip tied with {'one other test' if last - first == 1 else str(last - first) + ' other tests'} at {probability(r['p'])}, taking places {first}–{last}."
     )
     cutoff = max(j for j, p in enumerate(order, 1) if p <= 0.05 * j / n)
+    iron, index = (e.rows[k, 2] for k in (1454, 7085))
+    assert iron["q"] == index["q"] and all(
+        v["predicts"] and v["mc"][0] < 0.05 < v["mc"][1] for v in (iron, index)
+    )
     highest = max(by_month.values(), key=lambda a: a["partial"])
     a = r["exchange"]
     assert last <= cutoff and highest["month"] == max(by_month)
@@ -234,7 +226,9 @@ Even if none of the biomarkers mattered, we’d expect a few small p-values by c
 
 We sorted the p-values from smallest to largest. {rank} The last result to qualify was number {cutoff}. Its p-value of {probability(order[cutoff - 1])} was at or below 0.05 × {cutoff} ÷ {n} = {0.05 * cutoff / n:.5f}. Everything up to that point passed. The {cutoff} qualifying tests account for {e.count(12)["men"]} biomarkers because the shared test passed.
 
-**Grip passed in both sexes.** The adjusted p-value (*q*) was {probability(r["q"])} in men and {probability(e.rows[53, 2]["q"])} in women. {sleep(e)}
+**Grip passed in both sexes.** The adjusted p-value (*q*) was {probability(r["q"])} in men and {probability(e.rows[53, 2]["q"])} in women.
+
+Two findings in women barely passed. Both {e.mark(1454, "transferrin", 2)} and the {e.mark(7085, "triglyceride–glucose index multiplied by waist-to-height ratio", 2)} had *q* = {iron["q"]:.5f}. The uncertainty from the shuffles spans 0.05 for both. The transferrin result rests on just {iron["winning"]["n"]} women.
 
 These associations come from the people we used to fit the curves. They can reflect differences between study populations and incomplete follow-up. They tell us neither how well we can predict survival in new people nor how much longer someone would live if they trained their grip.
 
@@ -273,11 +267,6 @@ def exclusions(e, ill):
         (6888, "Calculated free testosterone"),
         (139, "Estradiol"),
         (136, "Thyroid-stimulating hormone"),
-        (71, "Wrist-estimated sleep duration"),
-        (73, "Time awake after falling asleep"),
-        (6480, "Night-to-night variation in sleep duration"),
-        (6481, "Variation in sleep onset"),
-        (7066, "Variation in sleep midpoint"),
         (911, "Five rapid chair rises"),
         (6472, "Six-minute walk distance"),
         (165, "Reaction time"),
@@ -297,7 +286,6 @@ def exclusions(e, ill):
     ]
     split = [
         (7074, "Sum of the best grip in each hand"),
-        (7085, "Triglyceride–glucose index × waist-to-height ratio"),
         (85, "Fasting glucose"),
         (951, "Fasting insulin"),
         (6603, "Insulin resistance (HOMA-IR)"),
@@ -323,8 +311,7 @@ def exclusions(e, ill):
     fast = e.both(6860)
     assert all(r["p"] is None for k in (6860, 1096) for r in e.both(k))
     assert ldl[0]["p"] == ldl[1]["p"]
-    transfer = e.both(1454)
-    assert transfer[0]["p"] is None and not transfer[1]["predicts"]
+    assert e.rows[1454, 1]["p"] is None
     return f"""**{e.mark(93, "Calculated LDL cholesterol")} came close.** After accounting for the search over follow-up times, its p-value was {probability(ldl[0]["p"])} in each sex. After accounting for the other biomarkers too, the values were {pair(ldl, "q")} in men and women, respectively. Both missed 0.05. The [uncertainty from the shuffles]({e.url}#test/93) spans that cutoff in both sexes.
 
 **{e.mark(98, "Apolipoprotein B")} fell well short.** Even before the second correction the p-values were {pair(apob, "p")}. After it they were {pair(apob, "q")}. This test concerns survival from all causes. It cannot settle the value of either blood test for assessing cardiovascular risk.
@@ -343,7 +330,7 @@ For the **six-minute walk**, the best-supported follow-up time left just {m["n"]
 
 {table("Measurement", split, True)}
 
-In women, {e.mark(1454, "transferrin")} and the triglyceride–glucose index multiplied by waist-to-height ratio each had *q* = {transfer[1]["q"]:.5f}. Both narrowly missed the cutoff. In men, only the second test had enough data to run.
+The data for {e.mark(1454, "transferrin", 1)} in men were too sparse to run the test.
 
 **Too little information to run the test.** We had only {ill} people with {e.mark(1096, "cortisol")} measurements. For {e.mark(6860, "fast walking speed")}, follow-up began after the walk for {sum(r["delayed"] for r in fast)} of {sum(r["n"] for r in fast)} people. Including them from the day of the walk would credit them with time they had to survive to enter follow-up.
 

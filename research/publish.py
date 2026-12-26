@@ -15,8 +15,8 @@ from paper.steps import CHAPTERS
 from paper.text import DIRECTION, screening_readme
 
 from . import articles, browser, figures, guidelines, notes, paper
-from .records import HTML, PDF, Evidence, history
-from .results import DATA, HERE
+from .records import HTML, PDF, Evidence
+from .results import CATALOGUE, DATA, HERE
 from .review import QUESTION
 from .verify import full_check
 
@@ -47,6 +47,27 @@ def clock():
     return read_json(ROOT / "paper/release.json")
 
 
+def check_catalogue(freeze, changes):
+    """Allow only a separately sealed, narrower catalogue. Keep all fitted files pinned."""
+    from lwc.catalogue import replay
+
+    sealed = read_json(DATA / "screening.json")["inputs"]
+    inputs = {f.relative_to(ROOT).as_posix(): f for f in CATALOGUE}
+    if changes - inputs.keys() or any(sha256(f) != sealed[name] for name, f in inputs.items()):
+        raise ValueError(f"Clock or unsealed inputs changed: {sorted(changes)}")
+    _, stages, counts = replay()
+    if read_json(ROOT / "results/screen.json") != dict(**counts, ids=sorted(stages[-1])):
+        raise ValueError("Catalogue and decision ledger disagree")
+    original = json.loads(git("show", freeze + ":results/availability.json"))
+    retained = [r for r in original if r["metric"] in stages[-1]]
+    if (
+        len(retained) != len(stages[-1])
+        or len(retained) >= len(original)
+        or retained != read_json(ROOT / "results/availability.json")
+    ):
+        raise ValueError("Recheck acquisition before adding or changing any linked records")
+
+
 def pin():
     tag = clock()["version"]
     freeze = git("rev-list", "-n1", "refs/tags/" + tag).strip()
@@ -63,7 +84,7 @@ def pin():
         "ls-files", "--others", "--exclude-standard", "--", *frozen
     )
     if changes:
-        raise ValueError("Clock inputs or reference results changed. " + changes[:250])
+        check_catalogue(freeze, set(changes.splitlines()))
     assert set(STUDY) == {p.name for p in DATA.iterdir()}
     return dict(
         clock=tag,
@@ -116,30 +137,44 @@ def notice(source, tag):
 
 
 def comparison(e):
-    previous = "screening-v2026-12-26.1"
-    prior = json.loads(git("show", previous + ":research/results/screening.json"))
-    old = [
-        json.loads(t) for t in git("show", previous + ":research/decisions-9-11.jsonl").splitlines()
-    ]
-    affected = {t["metric"] for t in old if t["step9"]["doc"] == 13 and t["step9"]["allow"]}
-    active = {
-        t["metric"]
-        for t in map(json.loads, guidelines.ledger(e).splitlines())
-        if t["step9"]["allow"]
-    }
-    counts = [
-        *e.early.screen["rounds"][:8],
-        sum(t["step9"]["allow"] for t in old),
-        sum(t.get("step10", {}).get("allow", False) for t in old),
+    previous = json.loads(git("show", e.clock + ":research/release.json"))["tag"]
+
+    def snapshot(name):
+        return git("show", previous + ":" + name)
+
+    prior = json.loads(snapshot("research/results/screening.json"))
+    old = [json.loads(t) for t in snapshot("research/decisions-9-11.jsonl").splitlines()]
+    additions = [json.loads(t) for t in snapshot("research/discoveries.jsonl").splitlines()]
+    counts = json.loads(snapshot("results/screen.json"))["rounds"][:8]
+    counts[0] += len(additions)
+    for i in range(1, 8):
+        counts[i] += sum(v["exit"] > i for item in additions for v in item["readings"])
+    counts += [
+        sum(t.get(step, {}).get("allow", False) for t in old) for step in ("step9", "step10")
     ]
 
     def label(k):
         return f"[{e.early.catalogue['metrics'][k]['name']}]({e.url}#metric/{k})"
 
+    before = {r["metric"] for r in prior["tests"]}
+    removed = before - e.set(11)
+    assert removed == {71, 73, 75, 6480, 6481, 7066} and not e.set(11) - before
+    assert all(e.early.catalogue["metrics"][k]["exit"] == 5 for k in removed | {7285})
+    old_tests = {(r["metric"], r["sex"]): r for r in prior["tests"]}
+    for key, current in e.rows.items():
+        assert all(current[field] == old_tests[key][field] for field in ("p", "winning", "seed"))
     rows = [
-        f"## Changes since {previous}",
+        f"# Screening changes from {previous} to {e.tag}",
         "",
-        f"The [two editions]({BASE}/compare/{previous}...{e.tag}) start with the same inventory. The ACSM excerpt did not include its exercise testing chapter. We removed it and used only the saved sections of the other sources. Of {len(affected)} passes that cited the missing chapter, {len(affected & active)} had another qualifying recommendation.",
+        f"[Earlier comparisons]({BASE}/blob/{previous}/research/changes.md) · [Compare the releases]({BASE}/compare/{previous}...{e.tag})",
+        "",
+        "## Sleep and volition",
+        "",
+        "A choice can improve a reading even when part of it is involuntary. We excluded seven measurements at [Step 6](../docs/behavior.md). Six had reached the survival analysis.",
+        "",
+        ", ".join(map(label, sorted(removed))) + ".",
+        "",
+        f"The seventh, {label(7285)}, had already fallen out at Step 8. Its exclusion moved earlier.",
         "",
         f"| Step | {previous} | {e.tag} |",
         "|---|---:|---:|",
@@ -153,30 +188,25 @@ def comparison(e):
         "",
         "These columns compare releases. The inventory counts names. Steps 2–10 count distinct measurements. In Steps 11–13 a measurement can qualify in just one sex.",
         "",
-        "**Other accessible support.** " + ", ".join(map(label, sorted(affected & active))),
+        f"The {len(e.primary)} remaining tests by sex use the same records, monthly fits and permutations. We repeated the multiple-testing correction in each sex. In women, {label(1454)} and {label(7085)} moved from *q* = {old_tests[1454, 2]['q']:.5f} to {e.rows[1454, 2]['q']:.5f}. Both now pass. The simulation intervals span 0.05.",
         "",
-        "**No qualifying use verified.** " + ", ".join(map(label, sorted(affected - active))),
-        "",
-        "We kept the month-by-month fits for unchanged records, recalculated multiple-testing corrections and repeated both recommendation checks with the accessible texts.",
+        "We froze the [two changed requests](../provenance/sleep-review-plan.json) and obtained two independent readings of each. Neither reading found a directional recommendation. We replayed both original answers for every unchanged request. The superseded [first](../provenance/superseded-step-13-sleep-primary.jsonl) and [repeat](../provenance/superseded-step-13-sleep-repeat.jsonl) responses remain available.",
         "",
     ]
-    for s, label in ((1, "Men"), (2, "Women")):
-        before = {r["metric"] for r in prior["tests"] if r["sex"] == s and r["pass13"]}
-        after = e.set(13, s)
-        rows.append(f"### {label} · Step 13")
-        for title, values in [("Added", after - before), ("Removed", before - after)]:
-            rows.extend(
-                [
-                    "",
-                    f"**{title} ({len(values)})**",
-                    ", ".join(
-                        f"[{e.early.catalogue['metrics'][k]['name']}]({e.url}#metric/{k})"
-                        for k in sorted(values)
-                    )
-                    or "None.",
-                ]
-            )
-        rows.append("")
+    for step, flag in ((12, "predicts"), (13, "pass13")):
+        for sex, title in ((1, "Men"), (2, "Women")):
+            old_set = {r["metric"] for r in prior["tests"] if r["sex"] == sex and r[flag]}
+            new_set = e.set(step, sex)
+            rows.append(f"### {title} · Step {step}")
+            for action, values in [("Added", new_set - old_set), ("Removed", old_set - new_set)]:
+                rows.extend(
+                    [
+                        "",
+                        f"**{action} ({len(values)})**",
+                        ", ".join(map(label, sorted(values))) or "None.",
+                    ]
+                )
+            rows.append("")
     return "\n".join(rows)
 
 
@@ -198,7 +228,7 @@ def render(e, original):
         "research/exchanges.md": notes.exchanges(e),
         "research/methods.md": notes.methods(e),
         "research/follow-up.md": notes.followup(e),
-        "research/changes.md": history(e) + "\n" + comparison(e),
+        "research/changes.md": comparison(e),
         **{"research/" + k: v for k, v in e.files().items()},
     }
     for slug in APPENDICES:

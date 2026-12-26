@@ -1,0 +1,18 @@
+{
+  "primary": "Use the first comparison. Exclude only an applicable opposing recommendation.",
+  "repeat": "Fresh independent requests for agreement only. No tie-breaking or replacements.",
+  "passes": [
+    "aligned",
+    "silent"
+  ],
+  "excludes": [
+    "opposite"
+  ],
+  "question": "Does any of our 99 sources recommend moving in the opposite direction?",
+  "model": "gpt-6.3-astra",
+  "effort": "low",
+  "requests": {
+    "1454": "fba2ef0bb671054cee77be07b48fce96687d7b3df189f8e52859c347f6c57e87",
+    "7085": "d160585e4d280d3cd41e2a7b371447e39050b876579868ac55e4b36454b96807"
+  }
+}

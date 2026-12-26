@@ -28,8 +28,10 @@ def availability():
 
 
 def baseline():
+    # The original enrollment file also includes tests eliminated before linkage.
+    active = {r["metric"] for r in availability()}
     tests = read_json(RESULTS / "screening.json")["tests"] + read_json(EXTRA)["development"]
-    return {(r["metric"], r["sex"]): r for r in tests if r["metric"] not in DROPPED}
+    return {(r["metric"], r["sex"]): r for r in tests if r["metric"] in active}
 
 
 def acquire():

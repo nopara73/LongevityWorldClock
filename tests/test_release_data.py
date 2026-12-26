@@ -76,6 +76,18 @@ def test_release_boundary_and_access():
     assert (52, 1) not in linked and (52, 2) not in linked
     mortality = read_json(RESULTS.parent / "provenance/v2026-12-25.5/mortality.json")
     screened = read_json(RESULTS / "screening.json")
+    # Check the entire historical screen against its original enrollment.
+    # The six wrist measurements no longer reach linkage in the active ledger.
+    prior = read_json(RESULTS.parent / "provenance/sleep-screen.json")
+    removed = {m["metric"] for m in prior["availability"]}
+    assert removed == {71, 73, 75, 6480, 6481, 7066}
+    assert removed.isdisjoint(stages[5])
+    linked.update(
+        ((m["metric"], r["sex"]), r)
+        for m in prior["availability"]
+        for r in m["by_sex"]
+        if r["available"]
+    )
     rules = expectations()
     assert {k for k, _ in linked} == set(rules)
     assert len(mortality["tests"]) == len(screened["tests"]) == len(linked)
@@ -160,11 +172,11 @@ def test_original_frozen_scope_and_recommendation_evidence():
     assert stopped.isdisjoint(votes)
     for k, doc, match in (
         (59, 13, "Established proxy"),
-        (75, 38, "Established proxy"),
+        (17, 17, "Established proxy"),
         (7191, 15, "Measurement variant"),
     ):
         assert votes[k]["allow"] and votes[k]["doc"] == doc and votes[k]["match"] == match
-        assert (k in stages[9]) == (k == 75)
+        assert (k in stages[9]) == (k == 17)
     assert votes[7074]["allow"] and votes[951]["allow"]
     for key in ("doc", "locator", "note", "target", "basis"):
         with pytest.raises(ValueError):

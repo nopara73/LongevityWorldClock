@@ -145,7 +145,7 @@ def test_volition_contract_on_released_decisions():
     # A person can choose a new pace, spending less time in bed or changing
     # dose. Measurement of capacity, and physiology differs.
     assert {41, 66, 72, 74, 144, 855, 915, 1587, 2292, 6552, 6865, 7355, 7420} <= before - after
-    assert {71, 75, 143, 1583, 6540, 6878, 6879} <= after
+    assert {76, 77, 143, 1583, 6540, 6878, 6879} <= after
     assert {7041} <= stages[9] and {7042} <= stages[8] - stages[9]
     assert not chosen.intersection(lookup("recognition") | lookup("linkage"))
     assert {11, 144, 72, 74}.isdisjoint(lookup("medicine"))
@@ -176,8 +176,7 @@ def test_walk_and_performance_protocols():
     assert 6510 in stages[5]
     assert {6953, 6883} <= stages[2] - stages[3]
     assert {42, 75, 6481, 6550, 7066} == set(review["borderline"])
-    assert {75, 6481, 7066} <= stages[5]
-    assert {6550, 42} <= stages[4] - stages[5]
+    assert set(review["borderline"]) <= stages[4] - stages[5]
     chosen = {63, 64, 870, 903, 916, 1849, 1850, 6538, 7476, 7477}
     assert chosen <= stages[4] - stages[5]
     assert 6920 in stages[3] - stages[4]

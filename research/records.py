@@ -125,7 +125,6 @@ class Evidence:
         self.reviews, self.repeat = batches()
         self.agreement = self.study["agreement"]
         self.durations = months()
-        self.past = {ident(v): v for v in read_json(RESULTS / "screening.json")["tests"]}
         self.grip = read_json(DATA / "grip.json")
         self.audit = read_json(DATA / "audit.json")
         self.calibration = read_json(DATA / "calibration.json")
@@ -170,15 +169,6 @@ class Evidence:
             for r in (self.primary if rows is None else rows)
             if (sex is None or r["sex"] == sex) and (step == 11 or r[FLAGS[step]])
         }
-
-    def changed(self, step, s):
-        old = {
-            k
-            for (k, sex), z in self.past.items()
-            if sex == s and z["predicts" if step == 12 else "pass"]
-        }
-        new = self.set(step, s)
-        return old, new, new - old, old - new
 
     def table(self, step):
         flag = FLAGS[step]
@@ -244,40 +234,3 @@ class Evidence:
             "decisions.md": self.decisions(),
             **{f"retained-{step}.md": self.table(step) for step in FLAGS},
         }
-
-
-def history(e):
-    text = [
-        f"# Screening changes since {e.clock}",
-        "",
-        f"The {e.clock} equations still use [the screening that produced them]({e.source}). This comparison concerns the development sample only. The new analysis ends after medical review.",
-        "",
-        "The two editions share the source examinations. The [recommendation check](recommendations.md) also admitted the ApoB to ApoA-I ratio for the survival test. The clock study evaluated how often a marker ranked survival correctly in age-matched pairs and tested the fitted margin. The association study measures months lived at a common cutoff and adjusts continuously for age. The test, eligibility at each month and treatment of uncertainty changed together. Step 13 checks for conflicts with recommendations in the 99 Step 9 sources. A separate reading measures reproducibility. The differences at Step 13 therefore reflect both changes.",
-        "",
-        f"| Stage | Sex | [{e.clock}]({e.source}) | {e.tag} | Entered | Left |",
-        "|---|---|---:|---:|---:|---:|",
-    ]
-    notes = []
-    for step in (12, 13):
-        for s, label in SEX.items():
-            old, now, add, drop = e.changed(step, s)
-            text.append(
-                f"| {step} | {label} | {len(old)} | {len(now)} | {len(add)} | {len(drop)} |"
-            )
-            notes += ["", f"### Step {step} · {label}", ""]
-            for name, ks in [("Entered", add), ("Left", drop)]:
-                links = ", ".join(
-                    f"[{e.early.catalogue['metrics'][k]['name']}]({e.url}#metric/{k})"
-                    for k in sorted(ks)
-                )
-                notes += [f"**{name} ({len(ks)})**  ", links or "None.", ""]
-    notes += [
-        "",
-        "### Superseded review format",
-        "",
-        "The first source comparison used the earlier set of qualifiers. We retained its [plan](../provenance/superseded-step-13-initial-sources-plan.json), [primary results](../provenance/superseded-step-13-initial-sources-primary.jsonl) and [repeat](../provenance/superseded-step-13-initial-sources-repeat.jsonl) separately.",
-        "",
-        "We archived the [detailed questions](../provenance/superseded-step-13-detailed.jsonl), [individual short questions](../provenance/superseded-step-13-individual.jsonl) and [paired comparisons](../provenance/superseded-step-13-paired.jsonl) with their completed answers. We also preserved the [physician-surprise protocol](../provenance/superseded-step-13-surprise-plan.json), its [first run](../provenance/superseded-step-13-surprise-primary.jsonl) and its [unfinished repeat](../provenance/superseded-step-13-surprise-repeat.jsonl). We kept the [optimization question](../provenance/superseded-step-13-optimization-plan.json) and [both](../provenance/superseded-step-13-optimization-primary.jsonl) [runs](../provenance/superseded-step-13-optimization-repeat.jsonl) from screening-v2026-12-25.2. None counts here. The [frozen plan](review-plan.json) compares curves with specific recommendations. The first run decides eligibility. The [second run](agreement.md) measures reproducibility.",
-        "",
-    ]
-    return "\n".join([*text, *notes, "[Full decision table](decisions.md)"]) + "\n"
