@@ -84,15 +84,15 @@ The comparison grid includes both ends, the age reference, the seven interior di
 
 For each side of a turn, take the two endpoints and an intermediate reading. To keep the middle example close to observed values even when the data have a long tail, take the median of the interior grid percentiles on that side. Use the midpoint when none falls inside. Round to a convenient value inside the interval. The rounding increment is the smallest 1, 2 or 5 times a power of ten at least one sixth of the span. If rounding leaves the interval, keep the original interior reading. A discrete score needs a whole point between the endpoints. For a one-way curve we use the same rule on the entire range.
 
-The question describes the association once when the trend is the same in both sexes. We give the rounded endpoint of a one-way relationship and the location of a turn when it falls inside the illustrated range. We compare each end with the turn, or one end with the other for a one-way relationship. We call the difference uncertain when its approximate interval includes zero. A well-supported difference between endpoints need not hold at every intermediate reading. No test locates an exact peak. The [reader](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-26.1/#step-13/judgments) shows the separate contrasts and their intervals.
+The question describes the association once when the trend is the same in both sexes. We give the rounded endpoint of a one-way relationship and the location of a turn when it falls inside the illustrated range. We compare each end with the turn, or one end with the other for a one-way relationship. We call the difference uncertain when its approximate interval includes zero. A well-supported difference between endpoints need not hold at every intermediate reading. No test locates an exact peak. The [reader](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-26.2/#step-13/judgments) shows the separate contrasts and their intervals.
 
 ### Medical judgment and reproducibility
 
-We exclude a relationship if any of our 100 sources recommends moving in the opposite direction.
+We exclude a relationship if any of our 99 sources recommends moving in the opposite direction.
 
 We compared each supported arm with recommendations in the [Step 9 collection](sources.md). The search covered what we could obtain, with gaps in access. We used the population, units and measurement procedure in each passage. For example, a goal for one type of cholesterol cannot be transferred to another. An exact change of scale is different. For each sex we can convert waist-to-height ratio to relative fat mass and back.
 
-Does any of our 100 sources recommend moving in the opposite direction?
+Does any of our 99 sources recommend moving in the opposite direction?
 
 We matched the Step 9 measurement advice and relevant additional passages to each biomarker. A recommendation for a specific population counts within its stated scope. We did not assume a diagnosis or medication from a single test. A threshold for diagnosis, a different peak, a warning or a recommendation to measure leaves the direction open. When two arms disagree with each other, one supported conflict is sufficient to exclude the result.
 

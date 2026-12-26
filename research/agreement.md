@@ -1,28 +1,34 @@
 # How often did the two judgments agree?
 
-We sent 111 sets of curves and source extracts to GPT-6.3 Astra twice. Each call started with an empty history. The first run determined eligibility. We kept the second for this comparison alone. Both returned all 201 sex-specific answers. None was missing.
+We sent 109 sets of curves and source extracts to GPT-6.3 Astra twice. Each call started with an empty history. The first run determined eligibility. We kept the second for this comparison alone. Both returned all 197 sex-specific answers. None was missing.
 
 An opposing recommendation excluded an association. A switch between support and silence leaves the decision unchanged.
 
 | Group | Same verdict | Same pass or exclude decision |
 |---|---:|---:|
-| Overall | 201/201 (100.0%) | 201/201 (100.0%) |
-| Men | 101/101 (100.0%) | 101/101 (100.0%) |
-| Women | 100/100 (100.0%) | 100/100 (100.0%) |
+| Overall | 194/197 (98.5%) | 196/197 (99.5%) |
+| Men | 97/99 (98.0%) | 98/99 (99.0%) |
+| Women | 97/98 (99.0%) | 98/98 (100.0%) |
 
 ## How the answers were distributed
 
-The model identified an opposing recommendation in 12/201 (6.0%) cases on the first run and 12/201 (6.0%) on the repeat. A frequent answer can drive up agreement. These percentages tell us how often the model repeated itself. They cannot tell us whether a physician would agree.
+The model identified an opposing recommendation in 12/197 (6.1%) cases on the first run and 13/197 (6.6%) on the repeat. A frequent answer can drive up agreement. These percentages tell us how often the model repeated itself. They cannot tell us whether a physician would agree.
 
 | First answer ↓ / Repeat → | Opposed | Supported in part | No direction found | Total |
 |---|---:|---:|---:|---:|
 | Opposed | 12 | 0 | 0 | 12 |
-| Supported in part | 0 | 8 | 0 | 8 |
-| No direction found | 0 | 0 | 181 | 181 |
-| Total | 12 | 8 | 181 | 201 |
+| Supported in part | 0 | 12 | 2 | 14 |
+| No direction found | 1 | 0 | 170 | 171 |
+| Total | 13 | 12 | 172 | 197 |
 
 ## Every disagreement
 
-Every answer matched.
+The answer changed in 3 cases. In 1 the repeat would have changed eligibility. Open a name to compare the explanations and the curve.
+
+| Biomarker | Sex | First | Repeat | Would selection change? |
+|---|---|---|---|---|
+| [Best handgrip strength](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-26.2/#review/53/men) | Men | Supported in part | No direction found | No |
+| [Best handgrip strength](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-26.2/#review/53/women) | Women | Supported in part | No direction found | No |
+| [Vitamin B12](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-26.2/#review/131/men) | Men | No direction found | Opposed | Yes |
 
 [All answers and explanations](medical.md) · [Step 13](../docs/direction.md) · [Methods](methods.md#medical-judgment-and-reproducibility)
