@@ -10,7 +10,7 @@ import pandas as pd
 import pytest
 from scipy.stats import rankdata, t
 
-from studies.variation import agreement, check_pooled, grip, keep, pooled, step14
+from studies.variation import agreement, check_pooled, first_pass, grip, keep, pooled
 
 
 def concordance(a, b, *, ranks=True):
@@ -38,7 +38,7 @@ def test_paired_rank_deletions_and_absolute_agreement():
     p = t.sf((np.arctanh(c) - np.arctanh(0.5)) / se, len(a) - 1)
     assert fit["rank"]["p"] == pytest.approx(p, rel=1e-9, abs=1e-24)
     assert fit["rank"]["se_z"] == pytest.approx(se)
-    assert p + step14.inference(c, deleted)["p"] == pytest.approx(1)
+    assert p + first_pass.inference(c, deleted)["p"] == pytest.approx(1)
     assert agreement.jackknife(3 * b, 3 * a)[0]["rank"] == pytest.approx(fit["rank"])
     # A perfect ordering with a systematic shift must lose agreement.
     biased = agreement.jackknife(a, a + 9)[0]

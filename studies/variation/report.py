@@ -315,7 +315,7 @@ def render(report, folder, step=None):
     rows = [r.copy() for r in report["rows"]]
     matching = decisions.keys(step["rows"])
     limits = {s: decisions.boundaries(step["rows"], s) for s in decisions.TESTS}
-    write_csv(folder / "step-14.csv", map(decisions.record, step["rows"]))
+    write_csv(folder / "first-pass.csv", map(decisions.record, step["rows"]))
     write_csv(folder / "values.csv", map(values, rows))
     write_csv(folder / "scenarios.csv", scenarios(rows))
     write_csv(
@@ -347,13 +347,13 @@ def render(report, folder, step=None):
     )
     script = (HERE / "reader.js").read_text(encoding="utf8")
     html = html.replace("@@DATA@@", data).replace("@@SCRIPT@@", script)
-    for name, view in [("index.html", "six"), ("step-14.html", "step14")]:
+    for name, view in [("index.html", "six"), ("first-pass.html", "step14")]:
         (folder / name).write_text(html.replace("@@VIEW@@", view), encoding="utf8")
     with ZipFile(folder / "variation.zip", "w", compression=ZIP_DEFLATED) as z:
         for file in (
-            "step-14.html",
+            "first-pass.html",
             "index.html",
-            "step-14.csv",
+            "first-pass.csv",
             "values.csv",
             "scenarios.csv",
             "sources.csv",
@@ -386,8 +386,8 @@ def main():
             read(),
         )
         step = read(decisions.SNAPSHOT)
-        (HERE / "decisions-14.md").write_text(decisions.table(step), encoding="utf8")
-        (HERE / "step-14.md").write_text(decisions.summary(step), encoding="utf8")
+        (HERE / "first-pass-decisions.md").write_text(decisions.table(step), encoding="utf8")
+        (HERE / "first-pass.md").write_text(decisions.summary(step), encoding="utf8")
     print(render(read(), args.output))
 
 

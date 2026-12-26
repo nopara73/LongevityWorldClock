@@ -1,282 +1,357 @@
-"""Proposed Step 14. Exclude measurements with poor short-term repeatability."""
+"""Step 14. Keep biomarkers that more than halve prediction error on a repeat visit."""
 
 import argparse
+import hashlib
 import json
 from pathlib import Path
 from types import SimpleNamespace
 
 import numpy as np
-from scipy.stats import false_discovery_control, rankdata, t
+from scipy.stats import false_discovery_control, t, ttest_rel
 
 from lwc.measure import measure
 from lwc.screen import FDR
-from lwc.source import fixed, linked_wave
+from lwc.source import linked_wave
 from lwc.splits import partition
 from research.context import names
-from research.fit import AGE_PROBS, spline
-from research.results import SHARED
 
-from .curves import SCREEN, survivors
+from . import grip
+from .curves import HERE, SCREEN, survivors
+from .decisions import repeat_gap
 from .files import verify
-from .pairs import linked, repeated
+from .pairs import repeated
 
-TESTS = ("rank", "raw", "centered")
+SNAPSHOT = HERE / "step14.jsonl"
+TARGET = 0.5
+HANDS = (grip.BEST, grip.SUM)
+CHECKS = ("early", "late", "other_reference")
+TITLE = "Keep biomarkers that more than halve prediction error on a repeat visit"
+
+
+def candidates():
+    """Use the Step 13 union. Each biomarker keeps its own scale and test."""
+    info = names()
+    keys = {r["metric"] for r in survivors()}
+    return {k: info[k] for k in sorted(keys, key=lambda k: info[k][0].casefold())}
+
+
+def source():
+    release = json.loads((SCREEN.parents[1] / "release.json").read_text(encoding="utf8"))
+    return dict(
+        screening=release["tag"],
+        screen_sha256=hashlib.sha256(SCREEN.read_text(encoding="utf8").encode()).hexdigest(),
+        grip_sha256={k: grip.FILES[k][-1] for k in grip.SHORT},
+        target=TARGET,
+        fdr=FDR,
+    )
 
 
 def development():
-    """Rebuild just NHANES III. Drop survey design and follow-up before pairing."""
-    keys = {SHARED.get(r["metric"], r["metric"]) for r in survivors()}
-    people, values, _, _ = measure(linked_wave("III", 18, 79), keys)
-    people = people.loc[partition(people).eq("development"), ["wave", "exam_age", "sex"]].copy()
-    groups = fixed("III_lab", "DMARETHN").DMARETHN
-    groups.index = "III-" + groups.index.astype(int).astype(str)
-    people["category"] = groups.loc[people.index]
-    if people.category.isna().any():
-        raise ValueError("Incomplete comparison of returning participants")
-    return SimpleNamespace(people=people, values=values.loc[people.index])
+    """Use every eligible initial NHANES III measurement, including nonreturners."""
+    people, values, _, _ = measure(linked_wave("III", 18, 79), set(candidates()))
+    keep = partition(people).eq("development")
+    # Sex is required to reconstruct some native quantities at the second exam.
+    return SimpleNamespace(people=people.loc[keep, ["wave", "sex"]], values=values.loc[keep])
 
 
-def components(a, b, age, sex=None):
-    """Paired ranks and raw readings. No outcomes or survival-model inputs."""
-    n = len(a)
-    if not (n == len(b) == len(age) and np.isfinite([a, b, age]).all()):
-        raise ValueError("Invalid exam pairs")
-    knots = np.unique(np.quantile(age, AGE_PROBS))
-    x = np.column_stack([np.ones(n), spline(age, knots)])
-    if sex is not None:
-        if len(sex) != n or not np.isfinite(sex).all():
-            raise ValueError("Invalid sex covariate")
-        if np.ptp(sex):
-            x = np.column_stack([x, sex])
-    ranks = (rankdata(np.column_stack([a, b])).reshape(n, 2) - 0.5) * 50 / n
-    first = np.column_stack([ranks[:, 0], a])
-    second = np.column_stack([ranks[:, 1], b])
-    midpoint = (first + second) / 2
-    half = (second - first) / 2
-    beta, _, df, _ = np.linalg.lstsq(x, midpoint, rcond=None)
-    if df >= n:
+def compare(first, second, median):
+    """One person contributes one paired comparison against the fixed median."""
+    x, y = np.asarray(first, float), np.asarray(second, float)
+    if (
+        x.ndim != 1
+        or x.shape != y.shape
+        or not np.isfinite([x, y]).all()
+        or not np.isfinite(median)
+    ):
+        raise ValueError("Expected complete, matched readings and a finite reference median")
+    if not len(x):
         return None
-    m = ((midpoint - x @ beta) ** 2).sum(axis=0) / (n - df)
-    v = half.var(axis=0, ddof=1)
-    bias = half.mean(axis=0)
-    signal = m - v
-    within = 2 * (v + bias**2)
-    stable = signal[[0, 1, 0]]
-    noise = np.r_[within, 2 * v[0]]
-    denom = stable + noise
-    reliability = np.divide(stable, denom, out=np.full(3, np.nan), where=denom > 0)
-    return dict(
-        agreement=reliability,
-        stable=stable,
-        within=noise,
-        shift=2 * bias,
-        df=int(df),
-        change=np.abs(half[:, 0]) * 2,
+    baseline = np.abs(y - median)
+    personal = np.abs(y - x)
+    reference_error = float(baseline.mean())
+    personal_error = float(personal.mean())
+    allowed = (1 - TARGET) * baseline
+    margin = allowed - personal
+    row = dict(
+        n=len(x),
+        population_mae=reference_error,
+        personal_mae=personal_error,
+        reduction=1 - personal_error / reference_error if reference_error else None,
+        mean_margin=float(margin.mean()),
+        sd_margin=None,
+        statistic=None,
+        p=None,
     )
-
-
-def ordering(a, b, age):
-    """Same completed age. Ties at either exam cannot count as reversals."""
-    i, j = np.triu_indices(len(a), k=1)
-    eligible = np.floor(age[i]) == np.floor(age[j])
-    i, j = i[eligible], j[eligible]
-    direction = np.sign(a[i] - a[j]) * np.sign(b[i] - b[j])
-    return dict(
-        reversed=int((direction < 0).sum()),
-        unchanged=int((direction > 0).sum()),
-        tied=int((direction == 0).sum()),
+    if not reference_error or len(x) < 2 or np.ptp(margin) == 0:
+        return row
+    # This is the one-sample t-test of the paired differences, written in paired form.
+    result = ttest_rel(allowed, personal, alternative="greater")
+    if not np.isfinite([result.statistic, result.pvalue]).all():
+        raise ValueError("Invalid paired t-test")
+    row.update(
+        sd_margin=float(margin.std(ddof=1)),
+        statistic=float(result.statistic),
+        p=float(result.pvalue),
     )
+    return row
 
 
-def inference(estimate, replicates, *, greater=False):
-    x = np.r_[estimate, replicates]
-    n = len(replicates)
-    if n < 2 or not np.isfinite(x).all() or np.any(abs(x) >= 1):
-        return None
-    z = np.arctanh(x)
-    se = float(np.sqrt((n - 1) / n * np.sum((z[1:] - z[1:].mean()) ** 2)))
-    if not se > 0:
-        return None
-    df = n - 1
-    quantile = t.ppf(0.975, df)
-    statistic = (z[0] - np.arctanh(0.5)) / se
-    p = t.sf(statistic, df) if greater else t.cdf(statistic, df)
-    lo, hi = np.tanh(z[0] + np.array([-1, 1]) * se * quantile)
-    return dict(p=float(p), lo=float(lo), hi=float(hi), se_z=se)
-
-
-def analysis(a, b, age, days):
-    arrays = (a, b, age)
-    if len(days) != len(a) or not np.isfinite(days).all() or not (days > 0).all():
-        raise ValueError("Missing dates")
-    point = components(*arrays)
-    if point is None:
-        return None
-    estimates = []
-    for i in range(len(a)):
-        alt = components(*(np.delete(v, i) for v in arrays)) if len(a) > 2 else None
-        estimates.append(alt["agreement"] if alt else np.full(3, np.nan))
-    half = float(np.median(days))
-
-    def timing(which):
-        sub = components(*(v[which] for v in arrays)) if which.sum() > 1 else None
-        result = sub["agreement"][0] if sub else None
-        return dict(
-            n=int(which.sum()),
-            agreement=float(result) if result is not None and np.isfinite(result) else None,
-        )
-
-    out = dict(
-        n=len(a),
-        order=ordering(a, b, age),
-        age_terms=point["df"],
-        days=half,
-        first_day=int(days.min()),
-        last_day=int(days.max()),
-        age=float(np.median(age)),
-        same=100 * float(np.mean(a == b)),
-        rank_shift=float(point["shift"][0]),
-        raw_shift=float(point["shift"][1]),
-        movement=float(point["change"].mean()),
-        near=timing(days <= half),
-        later=timing(days > half),
-    )
-    for i, name in enumerate(TESTS):
-        value = point["agreement"][i]
-        test = inference(value, np.asarray(estimates)[:, i])
-        if not np.isfinite(value):
-            out[name] = None
-            continue
-        out[name] = dict(
-            agreement=float(value),
-            stable=float(point["stable"][i]),
-            within=float(point["within"][i]),
-            **(test or dict(p=None)),
-        )
-    return out
-
-
-def select(rows):
-    """Within sex, one hypothesis per distinct quantity. Missing p enters as 1."""
-    for sex in (1, 2):
-        family = [r for r in rows if r["sex"] == sex]
-        if not family:
-            continue
-        unique = {r["key"]: r for r in family}
-        for name in TESTS:
-
-            def value(r, name=name):
-                return (r.get(name) or {}).get("p")
-
-            probabilities = [value(r) if value(r) is not None else 1.0 for r in unique.values()]
-            adjusted = dict(
-                zip(unique, false_discovery_control(probabilities, method="bh"), strict=True)
-            )
-            for r in family:
-                r["family"] = len(unique)
-                if value(r) is not None:
-                    result = r[name]
-                    q = float(adjusted[r["key"]])
-                    result["q"] = q
-                    result["exclude"] = bool(q <= FDR and result["within"] > result["stable"])
-        for r in family:
-            main = r.get("rank") or {}
-            r["decision"] = (
-                "untested" if main.get("p") is None else "exclude" if main["exclude"] else "retain"
-            )
-
-
-def evaluate(study, rep, k, sex):
-    second, days = rep
-    key = linked(study, second, k, sex)
-    if key is None:
+def nhanes(initial, repeat, dates, split):
+    """Join only after obtaining M. Timing and reference checks never remove a pair."""
+    ref = initial.dropna()
+    if not ref.index.is_unique or not repeat.index.is_unique or not dates.index.is_unique:
+        raise ValueError("Expected at most one reading per person and visit")
+    if not len(ref):
         return {}
-    eligible, i = key
-    people = study.people
-    f = people.loc[i]
-    a = study.values.loc[i, k].to_numpy(float)
-    b = second.loc[i, k].to_numpy(float)
-    result = analysis(
-        a,
-        b,
-        f.exam_age.to_numpy(float),
-        days.loc[i].to_numpy(float),
+    median = float(ref.median())
+    row = dict(reference_n=len(ref), median=median)
+    ids = ref.index.intersection(repeat.dropna().index)
+    if not len(ids):
+        return row
+    a, b = ref.loc[ids].to_numpy(float), repeat.loc[ids].to_numpy(float)
+    days = dates.reindex(ids).to_numpy(float)
+    if not np.isfinite(days).all() or np.any(days <= 0) or np.any(days % 1):
+        raise ValueError("Missing or invalid elapsed time")
+    row.update(
+        pooled=compare(a, b, median),
+        minimum_days=int(days.min()),
+        maximum_days=int(days.max()),
+        median_days=float(np.median(days)),
     )
-    if result is None:
-        return {}
-    # Look at who returned. Never extrapolate to the whole survey.
-    pre = study.values.loc[eligible, k]
-    rank = 100 * (pre.rank(method="average") - 0.5) / len(pre)
-    original = people.loc[eligible, "category"].value_counts(normalize=True)
-    current = f.category.value_counts(normalize=True).reindex(original.index, fill_value=0)
-    result.update(
-        first_n=len(pre),
-        first_age=float(people.loc[eligible, "exam_age"].median()),
-        return_rank=float(rank.loc[i].mean()),
-        return_sd=float(rank.loc[i].std()),
-        first_sd=float(rank.std()),
-        composition_gap=100 * float((current - original).abs().max()),
-    )
+    for key, mask in (("early", days <= split), ("late", days > split)):
+        row[key] = compare(a[mask], b[mask], median)
+    other = ref.drop(index=ids)
+    if len(other):
+        row["other_median"] = float(other.median())
+        row["other_reference"] = compare(a, b, row["other_median"])
+    return row
+
+
+def standardize(values):
+    """Center and scale both visits using only the first visit in this study."""
+    x = np.asarray(values, float)
+    if x.ndim != 2 or x.shape[1] != 2 or not len(x) or not np.isfinite(x).all():
+        raise ValueError("Expected a complete two-visit study")
+    lower, median, upper = np.quantile(x[:, 0], [0.25, 0.5, 0.75], method="linear")
+    iqr = float(upper - lower)
+    if iqr <= 0:
+        raise ValueError("First-visit IQR must be positive")
+    stats = dict(median=float(median), iqr=iqr, **compare(*x.T, median))
+    return (x - median) / iqr, stats
+
+
+def bilateral(directory, split):
+    hands = grip.matching_hands(directory)
+    measures = {key: grip.bilateral(x) for key, x in hands.items()}
+    result = {}
+    for k in HANDS:
+        studies, groups = {}, []
+        for study, (lo, hi) in grip.SHORT.items():
+            values, block = standardize(measures[study][k])
+            studies[study] = dict(minimum_days=lo, maximum_days=hi, **block)
+            groups.append(values)
+        pooled = compare(*np.vstack(groups).T, 0.0)
+        row = dict(
+            reference_n=pooled["n"],
+            studies=studies,
+            pooled=pooled,
+            minimum_days=min(v[0] for v in grip.SHORT.values()),
+            maximum_days=max(v[1] for v in grip.SHORT.values()),
+        )
+        # A reported range can support a diagnostic period only if it fits entirely.
+        for key in ("early", "late"):
+            eligible = [
+                v
+                for v, (lo, hi) in zip(groups, grip.SHORT.values(), strict=True)
+                if (hi <= split if key == "early" else lo > split)
+            ]
+            row[key] = compare(*np.vstack(eligible).T, 0.0) if eligible else None
+        result[k] = row
     return result
 
 
-def run(study, rep):
-    info = names()
-    estimates = {}
+def adjusted(rows, period):
+    """Each missing test contributes one to BH and remains untested in the report."""
+    # Only the NHANES reference changes in the nonreturner sensitivity check.
+    # Keep both grip tests in the correction so that its family stays fixed.
+    p = []
+    for r in rows:
+        key = "pooled" if period == "other_reference" and "studies" in r else period
+        p.append((r.get(key) or {}).get("p"))
+    q = false_discovery_control([1.0 if x is None else x for x in p], method="bh")
+    return [None if x is None else float(y) for x, y in zip(p, q, strict=True)]
+
+
+def decision(fit, q):
+    if q is None:
+        return "untested"
+    if fit["reduction"] <= TARGET:
+        return "below"
+    return "retain" if q <= FDR else "insufficient"
+
+
+def classify(rows):
+    """The only inputs to eligibility are the pooled reduction and its adjusted test."""
+    for row, q in zip(rows, adjusted(rows, "pooled"), strict=True):
+        row["q"] = q
+        row["decision"] = decision(row.get("pooled"), q)
+    for period in CHECKS:
+        for row, q in zip(rows, adjusted(rows, period), strict=True):
+            if row.get(period):
+                row[period]["q"] = q
+
+
+def gap(k):
+    if k == 30:
+        return "No paired measurements at the widest point of the calf. Fixed-site measurements and published correlations cannot supply these errors."
+    if k in HANDS:
+        return "No eligible bilateral follow-up."
+    return repeat_gap(k)
+
+
+def build(data, external):
+    verify(data)
+    study = development()
+    second, dates = repeated(data, study)
+    lag = dates.loc[second.index]
+    split = int(lag.median())
+    hands = bilateral(external, split)
     rows = []
-    for item in survivors():
-        k, sex = item["metric"], item["sex"]
-        raw = SHARED.get(k, k)
-        if (raw, sex) not in estimates:
-            estimates[raw, sex] = evaluate(study, rep, raw, sex)
-        rows.append(
-            dict(
-                metric=k,
-                key=raw,
-                sex=sex,
-                name=info[k][0],
-                unit=info[raw][1],
-                **estimates[raw, sex],
-            )
-        )
-        if len(rows) % 40 == 0:
-            print(len(rows), "decisions checked", flush=True)
-    select(rows)
+    for k, (name, unit) in candidates().items():
+        block = {}
+        if k in study.values:
+            values = study.values[k]
+            block = nhanes(values, second[k] if k in second else values.iloc[:0], dates, split)
+        if k in hands:
+            if "pooled" in block:
+                raise ValueError("Reconcile new bilateral evidence")
+            block = hands[k]
+            unit = "first-visit IQR"
+        if block.get("pooled") is None:
+            block["gap"] = gap(k)
+        elif block["pooled"]["p"] is None:
+            block["gap"] = "Insufficient variation or support for a paired test."
+        rows.append(dict(metric=k, name=name, unit=unit, **block))
+    classify(rows)
+    return dict(
+        **source(),
+        development_n=len(study.people),
+        returners=len(lag),
+        split=split,
+        early_n=int((lag <= split).sum()),
+        first_day=int(lag.min()),
+        last_day=int(lag.max()),
+        rows=rows,
+    )
+
+
+def validate_fit(fit):
+    n = fit["n"]
+    base, own = fit["population_mae"], fit["personal_mae"]
+    if n < 1 or not np.isfinite([base, own]).all() or min(base, own) < 0:
+        raise ValueError("Invalid paired errors")
+    np.testing.assert_allclose(
+        fit["mean_margin"], (1 - TARGET) * base - own, rtol=1e-10, atol=1e-13
+    )
+    if base:
+        np.testing.assert_allclose(fit["reduction"], 1 - own / base, rtol=1e-12, atol=1e-14)
+    elif fit["reduction"] is not None:
+        raise ValueError("Zero prediction error cannot give a relative reduction")
+    if fit["p"] is None:
+        return
+    stat = fit["mean_margin"] * np.sqrt(n) / fit["sd_margin"]
+    np.testing.assert_allclose(fit["statistic"], stat, rtol=1e-10, atol=1e-13)
+    np.testing.assert_allclose(fit["p"], t.sf(stat, n - 1), rtol=1e-9, atol=1e-300)
+
+
+def validate(data):
+    rows = data["rows"]
+    if any(data[key] != value for key, value in source().items()):
+        raise ValueError("Reconcile sources and the test rule")
+    expected = candidates()
+    ids = [r["metric"] for r in rows]
+    if sorted(ids) != sorted(expected):
+        raise ValueError("Reconcile the Step 13 candidates")
+    for r in rows:
+        k = r["metric"]
+        name, unit = expected[k]
+        if r["name"] != name or r["unit"] != ("first-visit IQR" if k in HANDS else unit):
+            raise ValueError("Measurement name or unit changed")
+        if r["decision"] == "untested" and not r.get("gap"):
+            raise ValueError("Missing explanation for an untested measurement")
+        if not r.get("pooled"):
+            continue
+        n = r["pooled"]["n"]
+        early, late = ((r.get(key) or {}).get("n", 0) for key in ("early", "late"))
+        if k in HANDS:
+            studies = r["studies"]
+            if set(studies) != set(grip.SHORT) or n != sum(v["n"] for v in studies.values()):
+                raise ValueError("Reconcile the grip sources")
+            # A study spanning the split still contributes to the pooled decision.
+            split = data["split"]
+            if early != sum(
+                v["n"] for v in studies.values() if v["maximum_days"] <= split
+            ) or late != sum(v["n"] for v in studies.values() if v["minimum_days"] > split):
+                raise ValueError("Reconcile the grip visit periods")
+            for key in ("personal_mae", "population_mae"):
+                v = sum(x["n"] * x[key] / x["iqr"] for x in studies.values()) / n
+                np.testing.assert_allclose(r["pooled"][key], v)
+        elif n != early + late:
+            raise ValueError("Reconcile the visit periods")
+        elif r["reference_n"] < n or not np.isfinite(r["median"]):
+            raise ValueError("Invalid first-visit reference")
+        for fit in [r.get(key) for key in ("pooled", *CHECKS)] + list(
+            r.get("studies", {}).values()
+        ):
+            if fit:
+                validate_fit(fit)
+    for period in ("pooled", *CHECKS):
+        for row, q in zip(rows, adjusted(rows, period), strict=True):
+            if period == "other_reference" and "studies" in row:
+                continue
+            fit = row.get(period) or {}
+            actual = row["q"] if period == "pooled" else fit.get("q")
+            if q is None or actual is None:
+                if q != actual:
+                    raise ValueError("Untested measurement assigned a result")
+            else:
+                np.testing.assert_allclose(actual, q, rtol=1e-9, atol=1e-300)
+            if period == "pooled" and row["decision"] != decision(fit, q):
+                raise ValueError("Decision disagrees with pooled test")
     return rows
 
 
+def load(path=SNAPSHOT):
+    meta, *rows = map(json.loads, path.read_text(encoding="utf8").splitlines())
+    data = dict(**meta, rows=rows)
+    validate(data)
+    return data
+
+
+def freeze(data, path=SNAPSHOT):
+    rows = validate(data)
+    meta = {k: v for k, v in data.items() if k != "rows"}
+    text = "".join(
+        json.dumps(r, ensure_ascii=False, allow_nan=False, separators=(",", ":")) + "\n"
+        for r in [meta, *rows]
+    )
+    path.write_text(text, encoding="utf8", newline="\n")
+
+
 def main():
+    from . import prediction_report as report
+
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("data", type=Path)
-    parser.add_argument("out", type=Path)
+    parser.add_argument("--rebuild", nargs=2, type=Path, metavar=("NHANES", "GRIP"))
+    parser.add_argument("--out", type=Path, default=Path("output/variation"))
     args = parser.parse_args()
-    verify(args.data)
-    study = development()
-    rep = repeated(args.data, study)
-    rows = run(study, rep)
-    days = rep[1].loc[rep[0].index]
-    tag = json.loads((SCREEN.parents[1] / "release.json").read_text(encoding="utf8"))["tag"]
-    meta = dict(
-        screening=tag,
-        available=len(days),
-        first_day=int(days.min()),
-        last_day=int(days.max()),
-        median_days=float(days.median()),
-        rows=rows,
-    )
-    args.out.write_text(
-        json.dumps(meta, ensure_ascii=False, allow_nan=False, indent=2) + "\n", encoding="utf8"
-    )
-    for sex in [1, 2]:
-        block = [r for r in rows if r["sex"] == sex]
-        print(sex, len(block), sum(r["decision"] == "untested" for r in block), "untested")
-        print(
-            [
-                (r["metric"], r["name"], round(r["rank"]["agreement"], 3), round(r["rank"]["q"], 5))
-                for r in block
-                if r["decision"] == "exclude"
-            ]
-        )
+    if args.rebuild:
+        freeze(build(*args.rebuild))
+    data = load()
+    if args.rebuild:
+        report.write_tables(data)
+    report.render(data, args.out)
+    print(report.counts(data["rows"]))
 
 
 if __name__ == "__main__":

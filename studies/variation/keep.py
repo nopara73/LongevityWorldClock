@@ -190,7 +190,7 @@ def studies(data):
 def markdown(data, rows):
     lines = [
         f"# {TITLE}\n",
-        "**Proposed Step 14 · Pooled results**\n",
+        "**Earlier Step 14 · Pooled rank agreement**\n",
         "[Findings and method](keep.md) · [Step 13](../../research/retained-13.md)\n",
         f"One decision per measurement. {len(data['evidence'])} quantities underlie {len(rows)} names. Waist-to-height ratio and relative fat mass share a test. The two columns give the estimated repeatability and number of people in each period. The larger one-sided p-value enters the correction across quantities. A blank test cannot qualify.\n",
     ]
@@ -223,8 +223,9 @@ def portable_links(markdown):
     for page in (
         "README.md",
         "pairs.py",
+        "first-pass.md",
         "step-14.md",
-        "step14.py",
+        "first_pass.py",
         "files.py",
         "grip.py",
         "pooled.jsonl",

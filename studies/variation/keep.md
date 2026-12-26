@@ -1,8 +1,10 @@
 # Keep measurements with short-term repeatability above 50%
 
-**Proposed Step 14 · Working rule**
+**Earlier Step 14 · Rank agreement**
 
-[All 105 decisions](pooled-decisions.md) · [Reproduction](#reproduction) · [Earlier proposal](step-14.md)
+[Current Step 14](step-14.md)
+
+[All 105 decisions](pooled-decisions.md) · [Reproduction](#reproduction) · [Earlier proposal](first-pass.md)
 
 If the same people came back on a different day, how much of the difference in their rankings would persist?
 
@@ -156,7 +158,7 @@ For independent datasets in the same period, use $C=\sum_s(n_s/N)C_s$ with $N=\s
 
 **Timing checks.** The eligibility test asks whether agreement clears the threshold in each period. To ask whether the periods differ, compare the two transformed estimates using their independent standard errors and Welch degrees of freedom. As a second diagnostic, regress the centered jackknife contributions $C+(n-1)(\bar C_{-}-C_{-i})$ on exact days, using HC3 standard errors and a two-sided t test with $n-2$ degrees of freedom. This is a linear approximation. It may miss a curved trend and can produce values above one. We use neither this regression nor its projections for selection. People returned on different, nonrandom schedules. A timing association could reflect differences between those people.
 
-**Other checks.** Running the same two-period test in the original units gives 70 qualifying names. Mean corpuscular hemoglobin concentration and spot urine albumin would enter. The AST-to-platelet ratio, C-reactive protein, fasting insulin, gamma-glutamyl transferase, HOMA-IR, urine albumin-to-creatinine ratio, visceral adiposity index and vitamin B12 would leave. Large values have more influence in the original units. The earlier age comparisons use the [previous spline](step14.py) on the same pooled visit ranks, with a single sex term where indicated.
+**Other checks.** Running the same two-period test in the original units gives 70 qualifying names. Mean corpuscular hemoglobin concentration and spot urine albumin would enter. The AST-to-platelet ratio, C-reactive protein, fasting insulin, gamma-glutamyl transferase, HOMA-IR, urine albumin-to-creatinine ratio, visceral adiposity index and vitamin B12 would leave. Large values have more influence in the original units. The earlier age comparisons use the [previous spline](first_pass.py) on the same pooled visit ranks, with a single sex term where indicated.
 
 ## Reproduction
 
@@ -164,7 +166,7 @@ With the project dependencies installed, replay the [aggregate results](pooled.j
 
 ~~~sh
 python -m studies.variation.keep
-python -m pytest -q tests/test_pooled.py tests/test_step14.py tests/test_variation.py
+python -m pytest -q tests/test_pooled.py tests/test_first_pass.py tests/test_variation.py
 ~~~
 
 The reader `output/variation/keep.html` opens offline. It shows the split, each decision, both estimates, the confidence intervals and the alternative analyses. `pooled.csv` contains all 105 rows. Estimates and probabilities are fractions. The NHANES day fields give observed return times. The grip bounds come from reported study ranges. `grip-studies.csv` includes the separate protocol checks. `proposed-14.zip` contains the reader, aggregate tables and notes.

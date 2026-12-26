@@ -1,4 +1,4 @@
-"""Synthetic examples and checks of the aggregate repeatability screen."""
+"""Regression checks for the pooled prediction rule, including its two grip sources."""
 
 import csv
 import json
@@ -6,219 +6,227 @@ from copy import deepcopy
 from zipfile import ZipFile
 
 import numpy as np
+import pandas as pd
 import pytest
-from scipy.stats import false_discovery_control, rankdata, t
+from scipy.stats import t
 
-from studies.variation import decisions, report
-from studies.variation.check_step14 import reference
-from studies.variation.step14 import TESTS, analysis, components, inference, ordering, select
-
-
-def test_intercept_only_recovers_concordance_with_bias_penalty():
-    a = np.array([1, 2, 2, 4, 6, 8, 11, 20, 22, 32.0])
-    b = np.array([1, 2, 3, 4, 8, 9, 21, 40, 21, 65.0])
-    fit = components(a, b, np.ones(len(a)) * 45)
-    u, v = (rankdata(np.r_[a, b]) - 0.5).reshape(2, -1) * 50 / len(a)
-    for i, (x, y) in enumerate([(u, v), (a, b)]):
-        var = np.cov(x, y)
-        cov = var[0, 1]
-        expected = 2 * cov / (np.trace(var) + (x.mean() - y.mean()) ** 2)
-        assert fit["agreement"][i] == pytest.approx(expected)
-        assert fit["stable"][i] == pytest.approx(cov)
-        assert fit["within"][i] == pytest.approx(((y - x).var(ddof=1) + (y - x).mean() ** 2) / 2)
-    assert fit["agreement"][2] == pytest.approx(2 * np.cov(u, v)[0, 1] / np.trace(np.cov(u, v)))
-    assert fit["agreement"][2] > fit["agreement"][0]
-    assert fit["change"][0] == 0
+from studies.variation import check_step14 as audit
+from studies.variation import grip
+from studies.variation import prediction_report as report
+from studies.variation import step14 as step
 
 
-def test_subject_rank_is_independent_of_scale_and_visit_order():
-    rng = np.random.default_rng(44)
-    age = rng.uniform(20, 80, size=200)
-    a, b = rng.lognormal(size=(2, len(age)))
-    a += age
-    b += age
-    x = components(a, b, age)
-    swapped = components(b, a, age)
-    np.testing.assert_allclose(x["agreement"], swapped["agreement"])
-    np.testing.assert_allclose(x["shift"], -swapped["shift"])
-    assert components(np.log(a), np.log(b), age)["agreement"][0] == pytest.approx(x["agreement"][0])
-    assert x["agreement"][0] < 0.3
-    assert components(a, b, age * 0)["agreement"][0] > 0.8
+def test_ratio_of_errors_and_paired_margin():
+    # One perfectly predicted baseline stays in the comparison. The ratio
+    # of errors is defined even though its per-person counterpart is not.
+    a = np.array([9, 12, 10, 15, 18, 25, 29], float)
+    b = np.array([10, 11, 13, 15, 17, 25, 30], float)
+    out = step.compare(a, b, 10)
+    base = np.abs(b - 10)
+    own = np.abs(b - a)
+    assert out["n"] == 7
+    assert out["reduction"] == pytest.approx(1 - own.sum() / base.sum())
+    assert out["population_mae"] == pytest.approx(base.mean())
+    assert out["personal_mae"] == pytest.approx(own.mean())
+    diff = base / 2 - own
+    statistic = diff.mean() * np.sqrt(7) / diff.std(ddof=1)
+    assert out["statistic"] == pytest.approx(statistic)
+    assert out["p"] == pytest.approx(t.sf(statistic, 6))
+    assert 0.05 < out["p"] < 0.5
+    audit.check_fields(audit.reference(list(zip(base, own, strict=True))), out)
+    scaled = step.compare(3 * a + 100, 3 * b + 100, 130)
+    assert scaled["p"] == pytest.approx(out["p"])
+    assert scaled["reduction"] == pytest.approx(out["reduction"])
+    assert scaled["personal_mae"] == pytest.approx(3 * out["personal_mae"])
+    # A nonlinear, order-preserving change of scale can alter this statistic.
+    assert step.compare(a**2, b**2, 100)["reduction"] != pytest.approx(out["reduction"])
 
 
-def test_variance_boundary_has_an_explicit_interpretation():
-    # For these orthogonal, centered vectors the two variance components are equal.
-    m = np.tile([-1.0, 1.0, -1.0, 1.0], 20) * np.sqrt(3)
-    h = np.tile([-1.0, -1.0, 1.0, 1.0], 20)
-    z = components(m - h, m + h, np.zeros(len(h)))
-    assert z["agreement"][1] == pytest.approx(0.5)
-    assert z["stable"][1] == pytest.approx(z["within"][1])
-    assert components(m, m, np.ones(len(h)))["agreement"][0] == pytest.approx(1)
-    assert components(m[:1], m[:1], np.zeros(1)) is None
-    assert inference(1, np.ones(4)) is None
+def test_exact_half_negative_and_undefined_evidence():
+    # Repeated errors of 1, 0, 2 against median errors of 2 each.
+    r = step.compare([1, 2, 4], [2, 2, 2], 0)
+    assert r["reduction"] == 0.5 and r["p"] == pytest.approx(0.5)
+    assert step.decision(r, 0.01) == "below"
+    assert step.decision(dict(reduction=0.500001), 0.05) == "retain"
+    assert step.decision(dict(reduction=0.75), 0.051) == "insufficient"
+    assert step.compare([10, 20, 35], [1, 1, 2], 0)["reduction"] < 0
+    assert step.compare([], [], 0) is None
+    for a, b in [([1], [2]), ([1, 2], [0, 0]), ([1, 1], [1, 1])]:
+        result = step.compare(a, b, 0)
+        assert result["p"] is None
+        assert step.decision(result, None) == "untested"
+    for a, b in [([1], [1, 2]), ([np.nan, 2], [3, 4]), ([1, 2], [3, np.inf])]:
+        with pytest.raises(ValueError):
+            step.compare(a, b, 0)
 
 
-def test_ordering_excludes_unmatched_years_and_preserves_all_ties():
-    age = np.array([21.1, 21.9, 22.3, 22.5, 23.0, 23.1, 24.0, 24.5])
-    a = np.array([1, 2, 1, 2, 1, 1, 1, 2])
-    b = np.array([1, 2, 2, 1, 1, 2, 2, 2])
-    assert ordering(a, b, age) == dict(unchanged=1, reversed=1, tied=2)
-    assert ordering(a, b, age) == ordering(b, a, age)
+def test_median_precedes_matching_and_does_not_change_by_period():
+    initial = pd.Series([2, 7, 18, 26, 80, 90, 100, 120, np.nan])
+    second = pd.Series({4: 77, 2: 19, 1: 6, 3: 25, 0: 0, 8: 15, 100: 300})
+    days = pd.Series({0: 8, 1: 14, 2: 16, 3: 18, 4: 40})
+    r = step.nhanes(initial, second, days, 16)
+    assert r["median"] == 53 and r["reference_n"] == 8 and r["other_median"] == 100
+    assert r["pooled"]["n"] == 5 and r["early"]["n"] == 3 and r["late"]["n"] == 2
+    assert r["pooled"]["personal_mae"] == pytest.approx(8 / 5)
+    assert r["early"]["population_mae"] == pytest.approx((53 + 47 + 34) / 3)
+    assert r["late"]["population_mae"] == 26
+    changed = step.nhanes(initial, second, days, 14)
+    assert r["pooled"] == changed["pooled"]
+    assert r["early"] != changed["early"]
+    with pytest.raises(ValueError, match="one reading"):
+        step.nhanes(pd.concat([initial, initial]), second, days, 16)
+    with pytest.raises(ValueError, match="elapsed"):
+        step.nhanes(initial, second, days.drop(2), 16)
 
 
-def test_recompute_ranks_knots_and_agreement_on_each_replication():
-    rng = np.random.default_rng(12)
-    a, b = rng.integers(1, 10, size=(2, 110))
-    age = rng.integers(18, 90, size=len(a))
-    days = rng.integers(1, 40, size=len(a))
-    result = analysis(a, b, age, days)
-    assert result["near"]["n"] + result["later"]["n"] == len(a)
-    assert result["rank"]["agreement"] == pytest.approx(reference(a, b, age))
-    z = np.arctanh(result["rank"]["agreement"])
-    estimates = []
-    for j in range(len(a)):
-        ix = np.arange(len(a)) != j
-        estimates.append(np.arctanh(reference(a[ix], b[ix], age[ix])))
-    se = np.std(estimates) * np.sqrt(len(a) - 1)
-    assert result["rank"]["se_z"] == pytest.approx(se)
-    assert result["rank"]["p"] == pytest.approx(t.cdf((z - np.arctanh(0.5)) / se, len(a) - 1))
-
-
-def test_family_includes_missing_and_counts_equivalent_quantity_once():
-    rows = [
-        dict(
-            metric=k,
-            key=key,
-            sex=sex,
-            rank=dict(p=p, within=2, stable=1) if p is not None else None,
-        )
-        for k, key, sex, p in [
-            (31, 31, 2, 0.02),
-            (6636, 31, 2, 0.02),
-            (8, 8, 2, None),
-            (8, 8, 1, 0.049),
-        ]
-    ]
-    select(rows)
-    assert [r["decision"] for r in rows] == ["exclude", "exclude", "untested", "exclude"]
-    assert rows[0]["rank"]["q"] == pytest.approx(0.04)
-    assert rows[0]["rank"] == rows[1]["rank"]
-    assert rows[3]["rank"]["q"] == pytest.approx(0.049)
-    assert [r["family"] for r in rows] == [2, 2, 2, 1]
-
-
-def test_full_handoff_and_aggregate_checks():
-    step = report.read(decisions.SNAPSHOT)
-    six = report.read()
-    decisions.validate(step, six)
-    groups = decisions.groups(step["rows"])
-    assert decisions.counts(groups["entered"]) == [91, 94, 80, 105]
-    assert decisions.counts(groups["tested"]) == [77, 78, 70, 85]
-    assert decisions.counts(groups["kept"]) == [90, 94, 79, 105]
-    assert decisions.counts(groups["untested"]) == [14, 16, 10, 20]
-    assert decisions.counts(groups["below"]) == [4, 4, 4, 4]
-    assert list(decisions.keys(groups["exclude"])) == [(114, 1)]
-    assert {(r["metric"], r["sex"]) for r in groups["tested"] if r["raw"]["exclude"]} == {
-        (114, 1),
-        (114, 2),
+def test_no_cross_study_median_or_second_visit_scale(monkeypatch):
+    # Separate offsets and units across the two studies should cancel.
+    rng = np.random.default_rng(934)
+    hands = {
+        s: rng.integers(15, 60, (n, 2, 2)).astype(float)
+        for s, n in zip(grip.SHORT, [17, 27], strict=True)
     }
-    for r in groups["tested"]:
-        assert r["near"]["n"] + r["later"]["n"] == r["n"]
-        assert 0 <= decisions.reversal(r) <= 100
-        assert r["n"] <= r["first_n"]
-        assert 0 <= r["composition_gap"] <= 100
-        for name in TESTS:
-            v = r[name]
-            z = (np.arctanh(v["agreement"]) - np.arctanh(0.5)) / v["se_z"]
-            assert t.cdf(z, r["n"] - 1) == pytest.approx(v["p"], abs=1e-12)
-    assert step["audit"]["tests"] == 155
-    assert step["audit"]["maximum_error"] < 1e-9
-    for key in ("1", "2"):
-        check = step["audit"]["bicarbonate"][key]
-        assert check["median_absolute_change"] == 2
-        assert check["first_exam_scale"] < 0.5
-        assert (
-            check["rank_interval"][0]
-            < check["min_replicate"]
-            < check["max_replicate"]
-            < check["rank_interval"][1]
-        )
-    assert (
-        step["audit"]["bicarbonate"]["difference"]["lo"]
-        < 0
-        < step["audit"]["bicarbonate"]["difference"]["hi"]
+    monkeypatch.setattr(grip, "matching_hands", lambda path: hands)
+    results = step.bilateral(None, 16)
+    for k in step.HANDS:
+        x = []
+        for side, cols in hands.items():
+            y = cols.max(axis=2) if k == grip.BEST else cols.sum(axis=2)
+            first = y[:, 0]
+            low, m, high = np.percentile(first, [25, 50, 75])
+            assert results[k]["studies"][side]["median"] == m
+            assert results[k]["studies"][side]["iqr"] == high - low
+            x.append((y - m) / (high - low))
+        joined = np.vstack(x)
+        assert results[k]["pooled"] == pytest.approx(step.compare(*joined.T, 0))
+        assert results[k]["late"] is None and results[k]["early"] == results[k]["pooled"]
+    for k, r in step.bilateral(None, 12).items():
+        assert r["pooled"] == results[k]["pooled"]
+        assert r["early"]["n"] == len(hands["survivors"])
+        assert r["late"] is None
+    hands["young"] = 100 * hands["young"] + 400
+    for k, r in step.bilateral(None, 16).items():
+        assert r["pooled"] == pytest.approx(results[k]["pooled"])
+    with pytest.raises(ValueError, match="IQR"):
+        step.standardize([[1, 2], [1, 4], [1, 6]])
+
+
+def test_missing_evidence_and_timing_cannot_decide_eligibility():
+    rows = [
+        dict(pooled=dict(p=p, reduction=0.66), early=dict(p=0.99), late=dict(p=0.9))
+        for p in [0.001, 0.03, 0.8]
+    ] + [{}]
+    step.classify(rows)
+    assert [r["decision"] for r in rows] == ["retain", "insufficient", "insufficient", "untested"]
+    assert [r["q"] for r in rows[:3]] == pytest.approx([0.004, 0.06, 1])
+    assert rows[3]["q"] is None
+    assert audit.correct({i: rows[i]["pooled"]["p"] for i in range(3)}, 4) == pytest.approx(
+        {0: 0.004, 1: 0.06, 2: 1}
     )
+    rows[1]["early"] = rows[1]["late"] = dict(p=0.00001)
+    step.classify(rows)
+    assert rows[1]["decision"] == "insufficient"
+    assert rows[1]["early"]["q"] < 0.05
+
+
+def test_each_candidate_is_tested_in_its_own_units():
+    d = step.load()
+    rows = d["rows"]
+    assert report.counts(rows) == dict(
+        total=105, tested=87, above=48, nominal=42, retain=41, insufficient=7, below=39, untested=18
+    )
+    actual = {r["metric"]: r for r in rows}
+    assert set(actual) == set(step.candidates())
+    assert actual[6636]["pooled"]["reduction"] == pytest.approx(0.87933913)
+    assert actual[31]["pooled"]["reduction"] == pytest.approx(0.80714674)
+    assert actual[106]["reference_n"] == 10204
+    assert actual[106]["pooled"]["n"] == 828
+    assert actual[106]["median"] == 12.95
+    assert actual[106]["pooled"]["reduction"] == pytest.approx(0.60698766)
+    assert actual[106]["decision"] == "retain"
+    assert actual[107]["pooled"]["p"] == pytest.approx(0.02688787)
+    assert actual[107]["q"] == pytest.approx(0.0672196844)
+    assert actual[94]["decision"] == "insufficient" and actual[118]["decision"] == "below"
+    assert actual[30]["q"] is None and actual[30]["decision"] == "untested"
+    assert all("gap" in r and "pooled" not in r for r in rows if r["q"] is None)
+    for k, gain, q in [(53, 0.695625385, 0.00208784521), (7074, 0.714948836, 0.00149539273)]:
+        r = actual[k]
+        assert r["decision"] == "retain" and r["pooled"]["n"] == 53
+        assert r["pooled"]["reduction"] == pytest.approx(gain)
+        assert r["q"] == pytest.approx(q) and r["late"] is None
+        assert r["studies"]["young"]["p"] < 0.05 < r["studies"]["survivors"]["p"]
+    q = audit.correct({r["metric"]: r["pooled"]["p"] for r in rows if "pooled" in r}, 105)
+    assert set(report.retained(d)["retained"]) == {k for k, v in q.items() if v <= 0.05}
+    for k, v in q.items():
+        assert actual[k]["q"] == pytest.approx(v, rel=1e-13, abs=0)
+
+
+def test_sensitivity_is_reported_but_cannot_replace_primary_decisions():
+    d = step.load()
+    assert (d["development_n"], d["returners"], d["split"], d["early_n"]) == (10708, 875, 16, 454)
+    selected = set(report.retained(d)["retained"])
+    early, late, other = (
+        {r["metric"] for r in d["rows"] if (r.get(period) or {}).get("q", 1) <= 0.05}
+        for period in step.CHECKS
+    )
+    assert len(selected & early & late) == 38
+    assert selected - late == {132, 53, 7074} and selected <= early
+    assert early - selected == {131} and late - selected == {107}
+    assert other == selected - set(step.HANDS)
+    before = deepcopy(d["rows"])
+    for row in d["rows"]:
+        for period in step.CHECKS:
+            row.pop(period, None)
+    step.classify(d["rows"])
+    for a, b in zip(before, d["rows"], strict=True):
+        assert (a["decision"], a["q"]) == (b["decision"], b["q"])
+
+
+def test_replay_rejects_an_incomplete_family_and_changes_to_inputs():
+    d = step.load()
+    d["rows"].pop()
+    with pytest.raises(ValueError, match="candidates"):
+        step.validate(d)
+    d = step.load()
+    d["screen_sha256"] = "changed"
+    with pytest.raises(ValueError, match="sources"):
+        step.validate(d)
+    d = step.load()
+    d["rows"][0]["decision"] = "untested"
     with pytest.raises(ValueError):
-        decisions.validate(dict(step, rows=step["rows"][1:]), six)
-    changed = deepcopy(step)
-    changed["rows"][0]["rank"]["q"] = 0.001
-    with pytest.raises(ValueError):
-        decisions.validate(changed, six)
+        step.validate(d)
 
 
-@pytest.mark.parametrize("scale", TESTS)
-def test_slider_all_1001_positions_against_direct_full_family_bh(scale):
-    rows = report.read(decisions.SNAPSHOT)["rows"]
-    boundary = decisions.boundaries(rows, scale)
-    grid = np.arange(1, 1000) / 1000
-    for sex in (1, 2):
-        unique = {r["key"]: r for r in rows if r["sex"] == sex}
-        n = len(unique)
-        assert n == (91 if sex == 1 else 93)
-        direct = np.ones((n, len(grid)))
-        expected = np.zeros_like(direct, dtype=bool)
-        for j, (key, r) in enumerate(unique.items()):
-            if "n" not in r:
-                assert (key, sex) not in boundary
-                continue
-            x = r[scale]
-            score = (np.arctanh(x["agreement"]) - np.arctanh(grid)) / x["se_z"]
-            direct[j] = t.cdf(score, r["n"] - 1)
-            expected[j] = grid >= boundary[key, sex]
-            assert 0 < boundary[key, sex] < 1
-        np.testing.assert_array_equal(false_discovery_control(direct, axis=0) <= 0.05, expected)
-        # At 0 none of the measured rows are excluded, at 1 all are.
-        assert sum((key, sex) in boundary for key in unique) == sum(
-            "n" in r for r in unique.values()
-        )
-
-
-def test_offline_reader_exports_and_published_tables(tmp_path):
-    step, six = report.read(decisions.SNAPSHOT), report.read()
-    folder = report.HERE
-    for name, text in [
-        ("decisions-14.md", decisions.table(step)),
-        ("step-14.md", decisions.summary(step)),
-        ("table.md", report.summary_table(six)),
-    ]:
-        assert (folder / name).read_text(encoding="utf8") == text
-    prior = deepcopy(six)
-    summary = report.render(six, tmp_path, step)
-    assert six == prior
-    assert summary["cells"] == 711 and summary["full"] == 46 and summary["paired"] == 155
-    expected = set(decisions.keys(step["rows"]))
-    for filename in ("values.csv", "step-14.csv", "sources.csv", "scenarios.csv"):
-        with (tmp_path / filename).open(encoding="utf-8-sig", newline="") as f:
-            output = list(csv.DictReader(f))
-        assert output and all(None not in r for r in output)
-        if filename in ("values.csv", "step-14.csv"):
-            assert len(output) == 185
-            assert {(int(r["id"]), 1 if r["sex"] == "Men" else 2) for r in output} == expected
-        if filename == "step-14.csv":
-            assert sum(r["decision"] == "exclude" for r in output) == 1
-            assert sum(r["rank_p"] == "" for r in output) == 30
-        if filename == "values.csv":
-            assert next(r["comparison_unit"] for r in output if r["id"] == "6636") == "ratio"
-    with ZipFile(tmp_path / "variation.zip") as bundle:
-        assert len(bundle.namelist()) == 6 and bundle.testzip() is None
-        for name in bundle.namelist():
-            assert bundle.read(name) == (tmp_path / name).read_bytes()
-    for page in ("index.html", "step-14.html"):
-        content = (tmp_path / page).read_text(encoding="utf8")
-        assert "@@" not in content and "script src=" not in content
-        payload = json.loads(content.split('id="data">')[1].split("</script>")[0])
-        assert payload["step"]["summary"]["kept"]["counts"] == [90, 94, 79, 105]
-        assert len(payload["rows"]) == 185
-        assert all(
-            r["step"]["decision"] in ("retain", "exclude", "untested") for r in payload["rows"]
-        )
+def test_tables_and_offline_files_match_the_frozen_calculations(tmp_path):
+    d = step.load()
+    for path, expected in report.tables(d).items():
+        assert (step.HERE / path).read_text(encoding="utf8") == expected
+    summary = report.findings(d)
+    assert "total bilirubin and blood urea nitrogen reached 31.4%, 29.2% and 25.2%" in summary
+    assert "38 of the 39" in summary and "71.5%" in summary
+    report.render(d, tmp_path)
+    with (tmp_path / "step-14.csv").open(encoding="utf-8-sig", newline="") as handle:
+        results = {int(r["metric"]): r for r in csv.DictReader(handle)}
+    assert len(results) == 105 and sum(r["decision"] == "retain" for r in results.values()) == 41
+    assert results[30]["p"] == results[30]["q"] == ""
+    assert results[53]["median"] == results[53]["late_q"] == ""
+    assert float(results[53]["reduction"]) == pytest.approx(0.695625385)
+    with (tmp_path / "step-14-grip.csv").open(encoding="utf-8-sig", newline="") as handle:
+        studies = list(csv.DictReader(handle))
+    assert len(studies) == 4 and all(float(r["iqr"]) > 0 for r in studies)
+    with ZipFile(tmp_path / "step-14.zip") as z:
+        assert not z.testzip()
+        assert set(z.namelist()) == {
+            "step-14.html",
+            "step-14.md",
+            "decisions-14.md",
+            "step-14.csv",
+            "step-14-grip.csv",
+            "retained-14.json",
+        }
+        assert json.loads(z.read("retained-14.json")) == report.retained(d)
+        html = z.read("step-14.html").decode("utf8")
+        assert "@@" not in html and "script src" not in html
+        body = json.loads(html.split('id="data">')[1].split("</script>")[0])
+        assert len(body["rows"]) == 105 and "SEQN" not in html
+        assert b"](../../" not in z.read("decisions-14.md")

@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Step 14 · Prediction error on a repeat visit</title>
+<style>
+:root{--ink:#182e32;--soft:#506166;--green:#096357;--rust:#934315;--blush:#fff1e3;--line:#d9dfda;--accent:#dff0e7;--blue:#355482;--paper:#f9faf6;color:var(--ink);background:var(--paper);font:16px/1.5 system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0}
+main{width:min(1130px,93vw);margin:1.6rem auto 5rem}
+h1,h2,h3{margin:0;line-height:1.1;font-family:Georgia,serif;font-weight:400;text-wrap:balance;letter-spacing:-.024em}
+h1{font-size:clamp(2.05rem,4.05vw,3.2rem);max-width:940px}
+h2{font-size:1.65rem}
+h3{font-size:1.34rem}
+p{color:var(--soft);margin:.6rem 0;max-width:86ch;text-wrap:pretty}
+a{color:var(--green);text-underline-offset:3px}
+button,input,select{font:inherit;color:inherit}
+button,select,summary{cursor:pointer}
+button{border:0;padding:0;background:none}
+:focus-visible{outline:3px solid #296fa2;outline-offset:3px}
+header{border-top:3px solid var(--green)}
+header div{display:flex;justify-content:space-between;align-items:baseline;gap:.9rem;flex-wrap:wrap;margin:.9rem 0}
+header span{font-size:.75rem;letter-spacing:.11em;color:var(--green);text-transform:uppercase;font-weight:750}
+header a,footer a{font-size:.87rem}
+header p{font-size:1.06rem}
+#stages{display:grid;grid-template-columns:repeat(5,1fr);border-block:1px solid var(--line);margin:1.25rem 0 1.6rem;padding:.75rem 0}
+#stages button{color:var(--soft);font-size:.9rem;text-align:left;padding:.4rem 1rem .65rem;border-radius:5px}
+#stages b{display:block;font-size:2rem;font-weight:570;letter-spacing:-.04em;line-height:1.25;color:var(--ink);font-variant-numeric:tabular-nums}
+#stages button:last-child{background:var(--accent);color:var(--green)}
+#stages button:last-child b{color:inherit}
+#stages button:hover,#stages button[aria-pressed=true]{box-shadow:inset 0 -3px var(--green)}
+.head,.tools,.tabs{display:flex;align-items:center;gap:.65rem}
+.head{justify-content:space-between;flex-wrap:wrap}
+.tabs{border-radius:6px;background:#e8ede9;padding:3px;gap:2px;font-size:.9rem;font-weight:570}
+.tabs button{padding:.4rem .85rem;border-radius:4px;color:var(--soft)}
+.tabs button[aria-pressed=true]{background:#fff;color:var(--green);box-shadow:0 1px 3px #0f35272d}
+.tools{margin:.8rem 0;flex-wrap:wrap}
+.tools>*{font-size:.9rem;background:white;border:1px solid #b6c3bf;border-radius:.38rem;padding:.53rem .7rem;min-height:42px;min-width:0}
+input{flex:1 1 180px}
+select{max-width:100%}
+.tools button{background:none;color:var(--green)}
+#range,#status{font-size:.87rem}
+#range{margin:.8rem 0;padding:.45rem .85rem;background:#ecf0f5;border-left:3px solid var(--blue);color:#344966}
+#status{color:var(--green);max-width:none}
+table{width:100%;font-variant-numeric:tabular-nums;border-collapse:separate;border-spacing:0;font-size:.89rem;background:white;border-bottom:1px solid var(--line)}
+th,td{padding:.67rem .65rem;text-align:right;border-top:1px solid var(--line);vertical-align:middle}
+th{background:#eaf0eb;font-weight:600;color:#394f52;font-size:.81rem;white-space:nowrap}
+th button{font-weight:inherit}
+th[aria-sort=descending] button:after{content:' ↓'}
+th[aria-sort=ascending] button:after{content:' ↑'}
+td:first-child,th:first-child{text-align:left}
+#grid>thead th{position:sticky;top:0;z-index:2}
+#grid>thead th:first-child{width:34%}
+#grid>thead th:last-child,.result{text-align:left}
+.item{cursor:pointer}
+.item:hover,.item[aria-expanded=true],tr.expanded>td{background:#f1f7f3}
+.name{display:flex;text-align:left;gap:.55rem;font-weight:550;align-items:baseline}
+.name:before{content:'+';color:var(--green);font-weight:400}
+[aria-expanded=true] .name:before{content:'−'}
+.result{font-size:.82rem;line-height:1.3}
+.retain{color:var(--green);font-weight:650}
+.insufficient,.below{color:var(--rust)}
+.untested{color:var(--soft)}
+.amount{white-space:nowrap}
+.chart{width:21%;min-width:120px}
+.scale{position:relative;display:block;height:1.15rem;font-size:.74rem;text-align:center;font-weight:500}
+.scale i{position:absolute;transform:translateX(-50%);font-style:normal}
+.scale i:last-child{right:0;transform:none}
+.track{height:8px;background:#eaf0ed;border-radius:2px;position:relative}
+.track:before,.track:after{content:'';position:absolute;width:1px;height:17px;top:-4.5px;left:var(--zero);background:#acc1bd;z-index:1}
+.track:after{left:var(--half);background:#3b5357}
+.track i{position:absolute;left:var(--start);width:var(--width);height:100%;background:#207f6e;border-radius:2px}
+.track.insufficient i{background:#cb792d}
+.track.below i{background:#84999c}
+.track i.negative{background:#b45828}
+tr.expanded>td{padding:1.25rem 1.3rem}
+.expanded p{font-size:.88rem;margin:.48rem 0}
+.expanded strong{color:var(--ink)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2rem}
+.split section{min-width:0}
+.details{max-width:800px}
+.pair{display:grid;grid-template-columns:8.3rem 1fr minmax(4.1rem,max-content);gap:.5rem;align-items:center;font-size:.83rem;margin:.45rem 0}
+.pair b{text-align:right}
+.pair i{display:block;height:10px;border-radius:2px}
+.first i{background:var(--green)}
+.base i{background:#7890a4}
+.detailTable{font-size:.81rem;background:none;margin:.75rem 0}
+.detailTable th,.detailTable td{padding:.38rem .4rem}
+.detailTable th{font-size:.77rem;background:#e6eee9}
+.detailTable caption{font-weight:650;text-align:left;margin-bottom:.3rem}
+small{color:var(--soft)}
+.pass{color:var(--green);font-weight:650}
+.pass:before{content:'● ';font-size:.65em;vertical-align:middle}
+footer{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;color:var(--soft);font-size:.83rem;margin-top:1.8rem}
+@media(max-width:870px){
+ .chart{display:none}
+ #stages button{font-size:.8rem;padding:.3rem .55rem}
+ .split{grid-template-columns:1fr;gap:.8rem}
+ th,td{padding:.65rem .5rem}
+}
+@media(max-width:650px){
+ main{margin-top:.95rem;width:94vw}
+ header div{margin:.65rem 0;gap:.3rem}
+ header span{font-size:.65rem;letter-spacing:.075em}
+ header a{font-size:.77rem}
+ header p{font-size:.93rem}
+ #stages{margin:.9rem 0 1.15rem;padding:.45rem 0;gap:.12rem;align-items:stretch}
+ #stages button{padding:.35rem .15rem;font-size:.71rem;line-height:1.25;text-align:center;display:flex;flex-direction:column;align-items:center;gap:.14rem}
+ #stages b{font-size:1.4rem}
+ h2{font-size:1.38rem}
+ .tools{gap:.4rem}
+ .tools input{flex:1 0 100%}
+ .tools select{flex:1}
+ .tabs{width:100%}
+ .tabs button{flex:1}
+ .tools>*,.tabs,#status,#range{font-size:.83rem}
+ #grid>thead th:first-child{width:38%}
+ .q,.n{display:none}
+ th,td{font-size:.78rem;padding:.6rem .27rem}
+ th{font-size:.72rem}
+ .name{gap:.22rem;overflow-wrap:anywhere;max-width:36vw}
+ .result{font-size:.75rem}
+ tr.expanded>td{padding:.9rem .6rem}
+ .expanded p{font-size:.82rem}
+ .detailTable{table-layout:fixed}
+ .detailTable td,.detailTable th{font-size:.72rem;padding:.4rem .15rem;overflow-wrap:anywhere;white-space:normal}
+ .pair{font-size:.76rem;gap:.25rem;grid-template-columns:7.2rem 1fr minmax(3.25rem,max-content)}
+}
+@media(max-width:370px){#stages button{font-size:.65rem}h1{font-size:1.82rem}.tabs button{padding:.4rem .35rem}.name{max-width:32vw}th,td,.result{font-size:.7rem}}
+@media print{.tools,.tabs,footer{display:none}main{width:100%;margin:0}tr{break-inside:avoid}#grid>thead th{position:static}#stages button{font-size:.78rem}#stages b{font-size:1.3rem}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div><span>Longevity World Clock &nbsp; / &nbsp; Step 14</span><a href="https://github.com/nopara73/LongevityWorldClock/blob/master/studies/variation/step-14.md">Method and sources ↗</a></div>
+<h1>@@TITLE@@</h1>
+<p>We predict the next reading using either the population median or the person’s first result. We keep reductions in mean absolute error above 50% that survive correction for multiple tests.</p>
+</header>
+<nav id="stages" aria-label="Filter by screening stage"></nav>
+<div class="head">
+<h2>Biomarker decisions</h2>
+<div class="tabs" role="group" aria-label="Comparison">
+<button id="primary" aria-pressed="true">Pooled results</button>
+<button id="time" aria-pressed="false">Timing check</button>
+</div>
+</div>
+<div id="range" hidden></div>
+<div class="tools">
+<input id="search" type="search" aria-label="Find a biomarker" placeholder="Find a biomarker">
+<select id="filter" aria-label="Filter decisions">
+<option value="all">All candidates</option>
+<option value="tested">Tested</option>
+<option value="above">Reduction above 50%</option>
+<option value="nominal">Significant before correction</option>
+<option value="retain">Retained</option>
+<option value="insufficient">Above 50% without support</option>
+<option value="below">At or below 50%</option>
+<option value="untested">Untested</option>
+<option value="sensitive">Different results by interval</option>
+</select>
+<button id="reset">Reset</button>
+</div>
+<p id="status" role="status"></p>
+<table id="grid" aria-label="Step 14 evidence"><thead id="columns"></thead><tbody id="items"></tbody></table>
+<footer><span>One pooled decision per biomarker · No age or sex adjustment</span>
+<a href="https://wwwn.cdc.gov/nchs/nhanes/nhanes3/datafiles.aspx">NHANES III</a>
+<a href="https://github.com/nopara73/LongevityWorldClock/blob/master/studies/variation/decisions-14.md">Full decision table ↗</a>
+</footer>
+</main>
+<script type="application/json" id="data">@@DATA@@</script>
+<script>
+const data=JSON.parse(document.getElementById('data').textContent)
+const {rows,split,fdr,target}=data
+const $=id=>document.getElementById(id)
+const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const pct=x=>x==null?'—':(100*x).toFixed(2)+'%'
+const val=x=>x==null?'—':Number(x.toPrecision(5)).toString()
+const prob=x=>x==null?'—':x<.0001?'&lt;0.0001':Number(x.toPrecision(4)).toString()
+const norm=x=>String(x).normalize('NFKD').toLowerCase().replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,'')
+const aliases={106:'RDW',107:'platelets',53:'handgrip strength best',87:'HbA1c',125:'GGT',1125:'CRP',118:'UACR ACR',82:'FVC',85:'glucose fasting',9:'RHR',103:'MCV',104:'MCH',105:'MCHC',108:'WBC',102:'RBC',864:'uric acid',7:'SBP',8:'DBP',129:'TSAT',1222:'apo A-I'}
+const result={retain:'Retained',insufficient:'Insufficient',below:'≤ 50%',untested:'Untested'}
+const passed=r=>r?.q!=null&&r.q<=fdr
+const changed=r=>r.early?.q!=null&&r.late?.q!=null&&passed(r.early)!==passed(r.late)
+const stage=[
+ ['all','Candidates',()=>true],
+ ['tested','Tested',r=>r.q!=null],
+ ['above','Above 50%',r=>r.pooled?.reduction>target],
+ ['nominal','Before correction',r=>r.pooled?.p!=null&&r.pooled.p<=fdr],
+ ['retain','Retained',r=>r.decision==='retain']
+]
+const filter=$('filter'),search=$('search')
+$('stages').innerHTML=stage.map(([id,title,test])=>`<button data-stage="${id}"><b>${rows.filter(test).length}</b>${title}</button>`).join('')
+const valid=rows.filter(r=>r.early&&r.late&&r.decision==='retain')
+const both=valid.filter(r=>passed(r.early)&&passed(r.late))
+$('range').textContent=`${both.length} of ${valid.length} retained NHANES biomarkers also pass in both periods. Only the pooled test decides eligibility. Grip pairs cover 3–14 days.`
+const min=Math.floor(10*Math.min(0,...rows.map(r=>r.pooled?.reduction??0)))/10
+const position=x=>100*(x-min)/(1-min)
+$('grid').style.setProperty('--zero',position(0)+'%')
+$('grid').style.setProperty('--half',position(target)+'%')
+let timeView=false, opened=null, sort='reduction', down=true
+const fields={
+ name:r=>r.name,
+ n:r=>r.pooled?.n,
+ reduction:r=>r.pooled?.reduction,
+ early:r=>r.early?.reduction,
+ late:r=>r.late?.reduction,
+ q:r=>r.q,
+ decision:r=>result[r.decision]
+}
+function header(){
+ const col=(key,text,cls='')=>`<th scope="col" class="${cls}" aria-sort="${key===sort?(down?'descending':'ascending'):'none'}"><button data-sort="${key}">${text}</button></th>`
+ const scale=`<th class="chart"><span class="scale"><i style="left:var(--zero)">0</i><i style="left:var(--half)">50</i><i>100%</i></span></th>`
+ const terms=timeView?
+ col('early','1–'+split+' d')+col('late',(split+1)+'–'+data.last_day+' d')+col('reduction','Pooled'):
+ scale+col('reduction','Reduction')+col('q','Adjusted p','q')
+ $('columns').innerHTML=`<tr>${col('name','Biomarker')}${col('n','Pairs','n')}${terms}${col('decision','Decision')}</tr>`
+}
+function track(r){
+ const x=r.pooled?.reduction
+ if(x==null)return ''
+ const start=Math.min(position(0),position(x)), width=Math.abs(position(x)-position(0))
+ return `<span class="track ${r.decision}" style="display:block;--start:${start}%;--width:${width}%" aria-hidden="true"><i class="${x<0?'negative':''}"></i></span>`
+}
+function period(sample){
+ return `<td class="amount ${passed(sample)?'pass':''}">${pct(sample?.reduction)}</td>`
+}
+function row(r){
+ const expanded=opened===r.metric
+ const overall=`<td class="amount">${pct(r.pooled?.reduction)}</td>`
+ const terms=timeView?period(r.early)+period(r.late)+overall:`<td class="chart">${track(r)}</td>${overall}<td class="q">${prob(r.q)}</td>`
+ return `<tr class="item" data-id="${r.metric}" aria-expanded="${expanded}"><td><button class="name" id="row-${r.metric}" aria-expanded="${expanded}">${esc(r.name)}</button></td><td class="n">${r.pooled?.n??'—'}</td>${terms}<td class="result ${r.decision}">${result[r.decision]}</td></tr>`+(expanded?detail(r):'')
+}
+function table(caption,titles,lines){
+ return `<table class="detailTable"><caption>${caption}</caption><thead><tr>${titles.map(x=>'<th>'+x+'</th>').join('')}</tr></thead><tbody>${lines.map(line=>'<tr>'+line.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')}</tbody></table>`
+}
+function detail(r){
+ const s=r.pooled
+ const link=`<a href="https://nopara73.github.io/LongevityWorldClock/screening/${data.screening}/#test/${r.metric}">Step 13 evidence ↗</a>`
+ const verdict=`<p><strong>${esc(r.reason)}</strong> ${link}</p>`
+ if(!s)return `<tr class="expanded"><td colspan="6">${verdict}</td></tr>`
+ const maximum=Math.max(s.personal_mae,s.population_mae)||1
+ const bar=(cls,name,x)=>`<div class="pair ${cls}"><span>${name}</span><i style="width:${100*x/maximum}%"></i><b>${val(x)}</b></div>`
+ const ref=r.studies?
+   `Each study uses its own median and interquartile range from the first visit. Both visits use the same scale.`:
+   `First-visit median <strong>${val(r.median)} ${esc(r.unit)}</strong> across ${r.reference_n.toLocaleString('en-US')} people, including those without a repeat.`
+ const plot=`<h3>Mean absolute error</h3><p>${ref}</p>${bar('base','Population median',s.population_mae)}${bar('first','First reading',s.personal_mae)}<p>${s.n} pairs · Errors in ${esc(r.unit)} · <strong>${pct(s.reduction)} reduction</strong></p>`
+ const test=`<p>The paired test asks whether the first reading saves more than half the error.</p><p>Mean margin ${val(s.mean_margin)} · t = ${val(s.statistic)} · p = ${prob(s.p)} · adjusted p = ${prob(r.q)}</p>`
+ const periodLine=(label,item)=>[label,item?.n??'—',pct(item?.reduction),prob(item?.q)]
+ const intervals=table('Timing check',['Days','Pairs','Reduction','Adj. p'],[
+  periodLine('1–'+split,r.early),periodLine((split+1)+'–'+data.last_day,r.late)])
+ const note=r.studies?
+  'No comparable bilateral retest after day 14. The study protocols report ranges.':
+  `Changing only the NHANES reference to people outside the paired sample gives ${pct(r.other_reference?.reduction)} reduction (adjusted p = ${prob(r.other_reference?.q)}).`
+ const grip=r.studies?table('Study results before pooling',['Study','Pairs','Median','IQR','Reduction','p'],data.grip.filter(g=>g.metric===r.metric).map(g=>[`<a href="${esc(g.source)}">${esc(g.study)}</a><br>${g.minimum_days}–${g.maximum_days} days · ${esc(g.unit)}`,g.n,val(g.median),val(g.iqr),pct(g.reduction),prob(g.p)])):''
+ return `<tr class="expanded"><td colspan="6"><div class="split"><section>${plot}${test}</section><section>${verdict}${intervals}<p>${note}</p></section></div>${grip}</td></tr>`
+}
+function render(){
+ const selectedFilter=filter.value
+ const test=stage.find(x=>x[0]===selectedFilter)?.[2]??(selectedFilter==='sensitive'?changed:r=>r.decision===selectedFilter)
+ const query=norm(search.value)
+ const selected=rows.filter(r=>test(r)&&norm(r.name+' '+(aliases[r.metric]||'')+' '+r.metric).includes(query))
+ selected.sort((a,b)=>{
+   const x=fields[sort](a),y=fields[sort](b)
+   if(x==null||y==null)return Number(x==null)-Number(y==null)
+   return (typeof x==='number'?x-y:x.localeCompare(y))*(down?-1:1)
+ })
+ $('stages').querySelectorAll('button').forEach(btn=>btn.setAttribute('aria-pressed',btn.dataset.stage===selectedFilter))
+ $('primary').setAttribute('aria-pressed',!timeView)
+ $('time').setAttribute('aria-pressed',timeView)
+ $('range').hidden=!timeView
+ header()
+ $('items').innerHTML=selected.map(row).join('')||'<tr><td colspan="6">No matching biomarker. Try another search or reset.</td></tr>'
+ $('status').textContent=`${selected.length} of ${rows.length} shown · `+(timeView?'● passes in that period · A dash means no matching pairs.':'Select a row to compare the two errors.')
+}
+function view(timing){
+ timeView=timing
+ if(!timing&&['early','late'].includes(sort)||timing&&sort==='q'){sort='reduction';down=true}
+ render()
+}
+$('stages').onclick=e=>{
+ const id=e.target.closest('button')?.dataset.stage
+ if(id){filter.value=id;opened=null;render()}
+}
+$('primary').onclick=()=>view(false)
+$('time').onclick=()=>view(true)
+$('grid').onclick=e=>{
+ const by=e.target.closest('[data-sort]')?.dataset.sort
+ if(by){down=sort===by?!down:['reduction','early','late','n'].includes(by);sort=by;render();$('columns').querySelector('[data-sort="'+by+'"]').focus({preventScroll:true});return}
+ const id=Number(e.target.closest('tr[data-id]')?.dataset.id)
+ if(id){opened=opened===id?null:id;render();$('row-'+id).focus({preventScroll:true})}
+}
+filter.onchange=()=>{opened=null;if(filter.value==='sensitive')view(true);else render()}
+search.oninput=()=>{opened=null;render()}
+$('reset').onclick=()=>{opened=null;sort='reduction';down=true;search.value='';filter.value='all';view(false)}
+render()
+</script>
+</body>
+</html>

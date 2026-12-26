@@ -1,6 +1,6 @@
 # Keep measurements with short-term repeatability above 50%
 
-**Proposed Step 14 · Pooled results**
+**Earlier Step 14 · Pooled rank agreement**
 
 [Findings and method](keep.md) · [Step 13](../../research/retained-13.md)
 

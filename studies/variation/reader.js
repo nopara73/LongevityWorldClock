@@ -50,7 +50,7 @@ function updateHeader(){
   $('experiment').hidden=!test;
   $('yearsLabel').hidden=test;
   $('coverage').classList.toggle('stability',test);
-  $('kicker').textContent=test?'Proposed Step 14  /  First pass':'Step 13 survivors  /  Exploratory study';
+  $('kicker').textContent=test?'Earlier Step 14  /  First pass':'Step 13 survivors  /  Exploratory study';
   $('headline').textContent=test?'Short-term repeatability':'Measurement stability';
   $('footnote').textContent=test?'Exploratory analysis of a nonrandom repeat sample. Published screening and clocks unchanged.':footnote;
   if(!test){
@@ -317,7 +317,7 @@ function stepDetail(r){
 }
 function openRow(key){
   const r=lookup.get(key);
-  if(mode==='step14')return present('Proposed Step 14 · '+sex(r)+' · '+r.metric,r.name,stepDetail(r));
+  if(mode==='step14')return present('Earlier Step 14 · '+sex(r)+' · '+r.metric,r.name,stepDetail(r));
   const prefix=`<p>${esc(r.unit)} · ${n(r.n)} participants · ${n(r.deaths)} deaths by month ${r.month}</p>`;
   const warning=!r.coefficients?`<p class="warning">Hazard estimates withheld. ${esc(r.cox)}. Ranks can be coarse or sensitive to individual readings in a small sample.</p>`:'';
   const shared=r.metric===6636?'<p>Relative fat mass and waist-to-height ratio share the Step 13 curve. All changes use that ratio.</p>':'';
@@ -327,7 +327,7 @@ function openRow(key){
       <p class="small">Ranks use the original age adjustment. The second rank column compares readings within a completed year of age (${n(r.by_year_n)} eligible reference readings). Both are in percentile points. Hazard differences are associations.</p>`);
 }
 function methods(){
-  if(mode==='step14')return present('Proposed Step 14','Exclude measurements with poor short-term repeatability',`
+  if(mode==='step14')return present('Earlier Step 14','Exclude measurements with poor short-term repeatability',`
     <section><h3>What makes one reading useful?</h3><p>We compare stable differences between people with how much the same person’s reading varies across two examinations. At 50% agreement, the two sources contribute equally. That boundary is a judgment about one reading. Move the slider to explore a different requirement.</p></section>
     <section><h3>How are the ranks calculated?</h3><p>For each sex, put both visits on a common percentile scale and split ties evenly. Fit a smooth age curve to the average of each person’s two ranks. Subtract the variance of the half-differences from the residual variance of these averages to estimate stable variation.</p>
     <p>Short-term disagreement is twice the sum of the variance and squared mean of the half-differences. Agreement is stable variation divided by the sum of both components. The model assumes independent visit errors around a stable level.</p></section>
@@ -361,7 +361,7 @@ function save(){
       const s=r.step,x=s[basis()];
       return [r.metric,sex(r),r.name,s.decision,s.reason,basis(),cutoff(),status14(s),s.limits[basis()],s.n,s.days,x?.agreement,x?.lo,x?.hi,x?.p,x?.q,s.reversal,s.order?.reversed,s.order?.unchanged,s.order?.tied];
     });
-    return download([heading,...data],'step-14.csv');
+    return download([heading,...data],'first-pass.csv');
   }
   const header=['id','sex','measurement','unit','rank_definition','fit_n','deaths','follow_up_months'];
   const metrics=[...fields,'repeat','choice'];

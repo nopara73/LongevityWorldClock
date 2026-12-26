@@ -1,82 +1,95 @@
-# Exclude measurements with poor short-term repeatability
+# Keep biomarkers that more than halve prediction error on a repeat visit
 
-**Proposed Step 14 · First pass**
+**Step 14 · Short-term repeatability**
 
-If two people take the same test again a few days later, how much of the difference between them will still be there?
+[All 105 decisions](decisions-14.md) · [Retained biomarkers](decisions-14.md#retained-41) · [Reproduce Step 14](README.md#reproduce-step-14)
 
-We found 875 people in the development sample who returned for a [second NHANES III exam](https://wwwn.cdc.gov/nchs/nhanes/nhanes3/datafiles.aspx) after 1 to 48 days. Half came back within 16 days. We compared each person's two readings with the differences between people of the same sex, allowing for age.
+If we know your first result, how much closer can we get to your next one? We make two predictions for each person who returned. One is their own first reading. The other is the median first reading in the population.
 
-We propose excluding a measurement when short-term disagreement accounts for more variation in a single rank than stable differences between people. That makes **50% agreement** the dividing line. We require evidence after adjusting for multiple tests within each sex (q ≤ 0.05). A missing or inconclusive test leaves the measurement eligible.
+**41 of 105 biomarkers qualify.** We chose a 50% reduction as the minimum meaningful advantage. The first reading must cut mean absolute error by more than half, with statistical support after correction for multiple comparisons.
 
-The rule concerns a single reading. The two visits cannot tell us how much of a change came from the person, the instrument, sample handling or preparation. Mortality and clock scores play no part in this decision.
+| Requirement | Biomarkers remaining |
+|---|---:|
+| [13 · Medical direction](../../research/retained-13.md) | 105 |
+| Comparable repeat readings | 87 |
+| Estimated error reduction above 50% | 48 |
+| One-sided p ≤ 0.05 for a reduction above 50% | 42 |
+| [14 · Adjusted p ≤ 0.05](decisions-14.md) | **41** |
 
-| Requirement | Men | Women | Both | Either |
+### A worked example
+
+For **red cell distribution width (RDW)** the median first reading was 12.95% among 10,204 eligible participants. For the 828 people with both visits, using that median missed the repeat by 0.695 percentage points on average. Using their own first reading missed by 0.273 points. The reduction was **60.7%**, with adjusted p = 2.78e-06.
+
+This comparison works even when results occupy a narrow range. A change of measurement units rescales both errors together. The mix of people still matters. Persistent differences between age groups or sexes can make the population median a weaker predictor.
+
+### Grip strength
+
+At each visit we took the best effort across both hands for grip strength. For combined handgrip strength we added each hand’s maximum, following the [NHANES protocol](https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2013/DataFiles/MGX_H.htm). Each person contributes one pair per biomarker.
+
+| Reduction in error | 32 people, 3–7 days | 21 people, 10–14 days | All 53 people | Adjusted p |
 |---|---:|---:|---:|---:|
-| [13 · Medical direction](../../research/retained-13.md) | 91 | 94 | 80 | 105 |
-| With a comparable repeat | 77 | 78 | 70 | 85 |
-| Without a comparable repeat | 14 | 16 | 10 | 20 |
-| Excluded at Step 14 | 1 | 0 | 0 | 1 |
-| [14 · Short-term repeatability](decisions-14.md) | 90 | 94 | 79 | 105 |
+| Grip strength | 60.4% | 84.8% | 69.6% | 0.002088 |
+| Combined handgrip strength | 61.0% | 87.3% | 71.5% | 0.001495 |
 
-“Either” counts each biomarker once. The two middle coverage rows describe the starting list. Untested biomarkers stay on the list provisionally.
+The [Santos workbook](https://doi.org/10.7717/peerj.17576/supp-3) covers women who had breast cancer. We verified all 128 hand maxima against the three stored readings per hand and visit. The [article](https://peerj.com/articles/17576/) also mentions selecting the best three of five efforts. That leaves some uncertainty about how many attempts participants made. The [Kozinc workbook](https://zenodo.org/records/15846498) covers healthy young adults who made three efforts per hand and visit. The datasets are available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
-### Painful losses
+Both grip measures qualify in the pooled test. In the Santos study alone the reductions exceeded half, but neither one-sided test cleared 0.05 (p = 0.119 and 0.128). The combined evidence covers at most two weeks. The [search for later measurements](keep.md#grip-strength-remains-open) found different protocols, including a dominant-hand test that cannot supply the maximum across both hands.
 
-**[Bicarbonate in men](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-26.3/#test/114/men)** was the only exclusion. We found an association with survival and no conflicting recommendation. The problem appeared when the same men returned. The group median was 28 mmol/L at the first exam and 28 mmol/L at the second. Within individuals, the median absolute change was 2 mmol/L.
+## Painful losses
 
-The 371 men with both readings gave us 1,172 comparisons between men of the same completed age. We set aside 179 comparisons with a tie at either visit. In **375 of the remaining 993 comparisons (37.8%)**, the man with the higher first reading had the lower second reading. Each man can appear in several comparisons. The statistical test counts people.
+**7 estimates exceeded half without enough evidence to qualify.** Platelet count was the only loss at the correction stage. Fasting glucose had a larger estimated reduction and greater uncertainty. HDL cholesterol barely crossed the numerical boundary.
 
-The estimated standard deviation from short-term disagreement was 24.0 percentile points, compared with 15.5 for stable differences. Stable differences accounted for 29.2% of the combined variance. Even after removing the average shift between visits, that share was only 29.3%.
-
-### What came close?
-
-Four biomarkers fell below half in both sexes. Each row uses 371 men and 442 women. A lower agreement estimate means less of the variation persisted. The adjusted p-values (q) come from separate tests in men and women.
-
-| Biomarker | Men | q | Women | q | Exclude in |
-|---|---:|---:|---:|---:|---|
-| Bicarbonate (reported as total CO₂) | 0.292 | 0.0006693 | 0.366 | 0.1079 | Men |
-| Sodium | 0.396 | 0.3748 | 0.413 | 0.7574 | Neither |
-| Calcium | 0.434 | 1 | 0.425 | 0.9962 | Neither |
-| Albumin-adjusted serum calcium | 0.444 | 1 | 0.476 | 1 | Neither |
-
-For [women's bicarbonate](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-26.3/#test/114/women), the one-sided p-value was 0.00116 before allowing for 93 tests. The adjusted value was 0.108. This leaves the evidence inconclusive. The exploratory difference in agreement between men and women was -0.073 (95% interval -0.210 to 0.064). The two decisions provide little evidence that repeatability differs by sex.
-
-[Serum iron](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-26.3/#test/127/men) illustrates why the size of the change alone is a poor filter. Men's ranks moved by 21.0 percentile points on average, yet stable differences still accounted for 52.2% of the variation. For [sodium](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-26.3/#test/111/men), that share was 39.6%.
-
-### How often did two people switch places?
-
-We compared bicarbonate and sodium in the same people. We counted a pair only if both tests put the two people in a strict order at both visits. This removes a different number of ties from the single-test comparisons above.
-
-| Sex | Comparable pairs | Bicarbonate reversed | Sodium reversed |
+| Biomarker | Error reduction | p | Adjusted p |
 |---|---:|---:|---:|
-| Men | 958 | 358 (37.4%) | 354 (37.0%) |
-| Women | 1,409 | 487 (34.6%) | 486 (34.5%) |
+| Fasting glucose | 55.90% | 0.08362 | 0.1995 |
+| Platelet count | 54.09% | 0.02689 | 0.06722 |
+| A Body Shape Index (ABSI) | 53.08% | 0.06963 | 0.17 |
+| Spot urine albumin concentration | 52.33% | 0.3937 | 0.8955 |
+| Cholesterol Ratio | 52.02% | 0.2052 | 0.4788 |
+| Triglyceride–glucose index (TyG) | 50.64% | 0.4009 | 0.8955 |
+| HDL cholesterol | 50.02% | 0.4963 | 1 |
 
-The two tests reversed order almost equally often. The proposed rule also cares how far someone moves. In men, the 90th percentile of absolute rank movement was 61.4 points for bicarbonate and 53.6 for sodium. Squaring the changes gives larger movements more influence. If the only concern is how often two people switch places, this comparison gives little reason to treat the two tests differently.
+**39 estimates were at or below half.** Several families lost familiar measurements.
 
-### What would change the result?
+- **Glucose metabolism.** Hemoglobin A1c qualified at 67.7%. Fasting insulin reached 40.4%, HOMA-IR 44.4% and C-peptide 47.9%.
+- **Blood pressure and pulse.** The systolic and diastolic means reached 46.5% and 35.7%. Resting heart rate reached 18.2%.
+- **Kidney and liver measures.** Creatinine qualified at 60.6%. The urine albumin-to-creatinine ratio came close at 49.96%. Albumin, total bilirubin and blood urea nitrogen reached 31.4%, 29.2% and 25.2%.
+- **Blood cells and inflammation.** The absolute lymphocyte count reached 48.6%, white blood cell count 42.6% and C-reactive protein 29.8%.
+- **Nutrition and iron.** Vitamin D reached 47.5%, vitamin B12 43.5% and homocysteine 28.9%. Ferritin qualified at 72.7%, while serum iron reached 8.4% and transferrin saturation 13.6%.
+- **Electrolytes.** For sodium (-5.9%) and bicarbonate (-10.2%), using the person’s first result increased average prediction error.
 
-- **Measurement scale.** In the original units, bicarbonate would fall out in both sexes (men q = 0.0003981, women q = 0.001817). A rare, large difference can have much more influence in mmol/L. Ranks are primary because we want to know how well a single result orders people.
-- **Required agreement.** Varying the same requirement for everyone, the first three exclusions occur at 45.19% for men's bicarbonate, 50.92% for women's bicarbonate and 52.69% for men's sodium. Each calculation uses the full correction for multiple tests.
-- **Time between visits.** Men's bicarbonate agreement was 0.253 up to day 16 and 0.320 after that. The corresponding estimates for women were 0.386 and 0.340. The groups contain different people.
-- **Who defines the percentiles?** Using all eligible first exams as the reference gave bicarbonate agreement of 0.294 in men and 0.368 in women. The original method uses both readings from the people who returned.
+**18 biomarkers could not be tested.** These include the ECG measurements, two-hour glucose, first-morning urine albumin and calf circumference. The [calf data](keep.md#calf-circumference) come from a different anatomical site or supply only summary correlations. We cannot reconstruct the two errors for each participant. The [full list](decisions-14.md#untested-18) explains each gap. Missing evidence cannot qualify a biomarker.
 
-We also resampled people 9,999 times. The resulting 95% intervals for bicarbonate agreement were 0.185 to 0.384 in men and 0.267 to 0.449 in women. The intervals describe individual estimates. The exclusion test also accounts for the number of biomarkers examined.
+## How the test works
 
-### Where evidence is missing
+Use the union of the verified [Step 13 candidates](../../research/retained-13.md). Test each name once across all eligible participants. Preserve the original measurement definitions, including sex where a formula requires it. There is no adjustment for age or sex, no percentile ranking and no mortality or clock input. Relative fat mass and waist-to-height ratio are distinct on their original scales. They reduce error by 87.9% and 80.7%, respectively.
 
-Of 185 sex-specific decisions, 155 had a comparable repeat and 30 did not. The [repeat sample](https://wwwn.cdc.gov/nchs/data/nhanes3/3a/LABSE-acc.pdf#page=11) was nonrandom. For bicarbonate, returning men had a median age of 48.3 years, compared with 43.2 among all eligible men. People examined at the same site may also share sources of variation. These estimates may change in another population or under a different protocol.
+For [NHANES III](https://wwwn.cdc.gov/nchs/nhanes/nhanes3/datafiles.aspx), start with 10,708 development participants. For each biomarker use the median $M$ of all eligible first readings, including people who never returned. The paired comparison uses only people with both readings under the [matching protocol](pairs.py). Give each pair equal weight. For grip, calculate $M$ and the interquartile range separately for each study and biomarker from the first visit. Subtract that median and divide both visits by that same range before pooling people. This expresses the two errors in comparable units.
 
-Repeated grip trials at the same visit cannot measure day-to-day disagreement. A spot urine sample and a first-morning specimen follow different protocols. The second examination files lack the timing field needed to verify the two-hour glucose challenge. These and the remaining gaps are listed below.
+For each pair let $B_i=|X_{2i}-M|$ be the error from using the median and $A_i=|X_{2i}-X_{1i}|$ the error from using the first reading. Report the reduction in mean absolute error
 
-| No comparable repeat | Biomarkers retained provisionally |
-|---|---|
-| Both sexes | Absolute Neutrophil Count · Calf circumference · Corrected QT interval · Erythrocyte sedimentation rate · Frontal QRS axis · Grip strength · Magnesium · Monocyte percentage · Prothrombin time · QT interval |
-| Men only | Absolute Monocyte Count · Combined handgrip strength · First-morning urine albumin · QRS duration |
-| Women only | International normalized ratio · Parathyroid hormone · PQ interval · Transferrin · Two-hour plasma glucose (OGTT) · Urine concentration (specific gravity) |
+$$
+1-\frac{\operatorname{mean}(A)}{\operatorname{mean}(B)}.
+$$
 
-“Men only” and “Women only” refer to the sex-specific candidates that reached this step.
+Average each error across people before taking the ratio. Large errors contribute more to the means. A person whose second reading equals the median contributes a zero to the baseline mean and stays in the analysis.
 
-**105 biomarkers remain** in at least one sex. 90 remain in men, 94 in women and 79 in both. The published [screening and equations](../../README.md) are unchanged by this exploratory result.
+Compute $D_i=0.5 B_i-A_i$. Use a one-sided paired t-test of whether the mean of $D$ exceeds zero. With $n$ pairs the statistic is $\bar D\sqrt{n}/s_D$ with $n-1$ degrees of freedom. Treat the estimated population medians and grip scales as fixed. The test assumes independent participants. Asymmetry and influential readings can matter, especially in small samples.
 
-[Every decision](decisions-14.md) · [Statistical method](protocol.md) · [Six estimates](table.md) · [Evidence and reproduction](README.md)
+Apply Benjamini–Hochberg at 5% across all 105 candidates. For this correction alone enter 1 for a missing test. Report missing results separately with blank probabilities. Require a reduction strictly above 50% and an adjusted p-value at most 0.05.
+
+## Does the interval matter?
+
+The decision pools every eligible short-term pair. The 875 returning NHANES participants came back after 1–48 days. These data cannot tell us how well a first reading predicts a result 55 days later. As a separate check we split participants at their median return time of 16 days. We used the same population medians and repeated the correction in each period.
+
+| Retest period | NHANES participants | NHANES biomarkers passing | Grip measures passing |
+|---|---:|---:|---:|
+| All dates | 875 | 39 | 2 |
+| Days 1–16 | 454 | 40 | 2 |
+| Days 17–48 | 421 | 39 | No comparable pairs |
+
+**38 of the 39 retained NHANES biomarkers qualified in both periods.** Folate went from 62.4% to 54.8% and lacked support in the later period (adjusted p = 0.153). Vitamin B12 passed only in the earlier check and platelet count only in the later one. Neither passed the pooled test. Different people returned at different times, so these comparisons cannot isolate the effect of waiting longer.
+
+We also recomputed each NHANES median using only people outside that biomarker’s paired sample. The grip studies stayed fixed. The same 41 biomarkers qualified.
+
+This step measures the predictive value of a reading under ordinary retest conditions. A predictable measurement can still be easy to manipulate. Repeat readings alone cannot establish that changing a biomarker improves health or survival.

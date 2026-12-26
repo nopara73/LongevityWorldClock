@@ -101,7 +101,8 @@ def bilateral(hands):
     return {BEST: hands.max(axis=2), SUM: hands.sum(axis=2).round(2)}
 
 
-def readings(directory):
+def matching_hands(directory):
+    """The two adult bilateral studies used for Step 14, without the proxy workbooks."""
     data = rows(load(directory, "young"), 4, 21)
     # B:G and L:Q. Right, then left. Skip the foot tests and asymmetry columns.
     young = np.array([r[1:7] + r[11:17] for r in data], float).reshape(-1, 2, 2, 3)
@@ -110,6 +111,11 @@ def readings(directory):
     cancer = np.array([r[8:20] for r in data], float).reshape(-1, 2, 2, 3)[:, :, ::-1]
     reported = np.array([[r[i] for i in [26, 20, 29, 23]] for r in data], float)
     np.testing.assert_array_equal(maxima(cancer).reshape(-1, 4), reported)
+    return dict(young=maxima(young), survivors=maxima(cancer))
+
+
+def readings(directory):
+    primary = matching_hands(directory)
     book = load(directory, "controls")
     before, after = (
         book.get_sheet_by_name(s).to_python(skip_empty_area=False)[1:] for s in ("CGpre", "CGpost")
@@ -130,8 +136,7 @@ def readings(directory):
     if not np.isfinite(dominant).all() or np.any(dominant <= 0):
         raise ValueError("Invalid dominant-hand retests")
     return dict(
-        young=maxima(young),
-        survivors=maxima(cancer),
+        **primary,
         controls=control,
         exercise=exercise.reshape(12, 2, 2),
         judo=maxima(judo.reshape(-1, 2, 2, 3)),
@@ -232,7 +237,7 @@ def analyze(directory, boundary, last):
 
 def export(directory, dest):
     """Local convenience extract of the two directly matching public retests."""
-    hands, _ = readings(directory)
+    hands = matching_hands(directory)
     dest.parent.mkdir(parents=True, exist_ok=True)
     with dest.open("w", newline="", encoding="utf-8") as f:
         writer = csv.writer(f)
@@ -264,9 +269,10 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory", type=Path)
     parser.add_argument("--download", action="store_true")
+    parser.add_argument("--matching", action="store_true", help="Only the two Step 14 studies")
     parser.add_argument("--export", type=Path)
     args = parser.parse_args()
-    for name in FILES:
+    for name in SHORT if args.matching else FILES:
         load(args.directory, name, download=args.download)
     if args.export:
         export(args.directory, args.export)

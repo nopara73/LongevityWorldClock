@@ -1,20 +1,57 @@
-# How much can a measurement change in a few days?
+# How well does your first reading predict your next one?
 
-**[Proposed Step 14 · Keep measurements with short-term repeatability above 50%](keep.md)**
+**[Step 14 · Keep biomarkers that more than halve prediction error on a repeat visit](step-14.md)**
 
-We pool everyone and ask whether a measurement clears 50% both for people who came back within 16 days and for those who came back later. We use no age adjustment. Of 105 measurements, **76 qualify**, nine have insufficient support and 18 lack comparable pairs. We recovered both hands at both visits for 53 people. The two grip measures remain open because those visits cover only the earlier period.
+We compare each person’s first reading with the population median as two predictions for the same repeat visit. We pool the sexes, use the original measurement scales and make one decision per biomarker. **41 of 105 qualify**, including both grip measures and red cell distribution width. Seven other estimates beat the target without enough statistical support. Thirty-nine fall at or below half and 18 lack usable pairs.
 
-[All 105 decisions](pooled-decisions.md) · [How timing changes the list](keep.md#what-changes) · [Grip and calf data](keep.md#grip-strength-remains-open) · [Reproduce the pooled test](keep.md#reproduction)
+[All 105 decisions](decisions-14.md) · [Retained IDs](retained-14.json) · [Grip strength](step-14.md#grip-strength) · [Painful losses](step-14.md#painful-losses) · [Timing check](step-14.md#does-the-interval-matter)
 
-## Earlier proposal and original six estimates
+This is the working screening step after [verified Step 13](../../research/retained-13.md). The published clock still uses its existing handoff and numbering. This study leaves the earlier steps, equations and scores unchanged.
 
-**[Earlier Step 14 · Exclude measurements with poor short-term repeatability](step-14.md)**
+## Reproduce Step 14
 
-We looked for two readings taken from the same person under the same protocol. This gave us a direct way to compare short-term disagreement with stable differences between people. We could make this comparison for 155 of the 185 sex-specific measurements that passed Step 13. Only men's bicarbonate met the proposed exclusion rule. The [full table](decisions-14.md) distinguishes a completed test from missing evidence.
+With Python 3.12 and the [test requirements](../../requirements/test.txt) installed, run these commands from the repository root. The [frozen evidence](step14.jsonl) contains aggregate statistics. Replay needs no participant records or network connection.
+
+~~~sh
+python -m studies.variation.step14
+python -m pytest -q tests/test_step14.py
+~~~
+
+Open `output/variation/step-14.html` offline. Select a biomarker for both errors, its reference population, the paired test and the separate interval checks. The timing view keeps the pooled decision visible.
+
+| File under `output/variation` | Contents |
+|---|---|
+| `step-14.csv` | All 105 results, first-visit medians, errors, test statistics and sensitivity analyses |
+| `step-14-grip.csv` | Study-specific medians, interquartile ranges and errors before pooling |
+| `retained-14.json` | Retained measurement IDs and the Step 13 input digest |
+| `step-14.zip` | Offline reader, tables, method and retained IDs |
+
+The reduction and probabilities are fractions. The mean margin and its sample standard deviation use the error units. The grip reference and scale vary by study, so their raw values appear in the grip table. The interval fields use elapsed days. For grip they are bounds from the study protocols. Missing tests have blank probabilities. The `other_reference` check changes only the NHANES median and leaves the grip tests in the correction.
+
+### Rebuild the prediction test
+
+Use the [source setup](#rebuild-from-the-source-files) for NHANES III. The two workbook downloads use the [same verified register](grip.py) as the original grip search. The rebuild replaces the Step 14 snapshot, methods, decisions and retained IDs only. Run the independent check against the original readings.
+
+~~~sh
+python -m studies.variation.files .artifacts/variation --download
+python -m studies.variation.grip .artifacts/retests --matching --download
+python -m studies.variation.step14 --rebuild .artifacts/variation .artifacts/retests
+python -m studies.variation.check_step14 .artifacts/variation .artifacts/retests
+~~~
+
+The [independent calculation](check_step14.py) reads dates directly from fixed-width records. It uses a separate participant join, an independent extraction of hand maxima, direct error sums, the signed paired differences and a separate implementation of Benjamini–Hochberg. With the full prepared development tables, add `--cache` to cross-check the available first-visit columns. The check shares the survey field definitions with the main calculation.
+
+## Earlier approaches
+
+The archived [pooled rank comparison](keep.md) required both time windows to qualify. The [first pass](first-pass.md) considered exclusion separately by sex. Both remain reproducible below. Neither determines the [current decision](step-14.md).
+
+### First pass and original six estimates
+
+We looked for two readings taken from the same person under the same protocol. This gave us a direct way to compare short-term disagreement with stable differences between people. We could make this comparison for 155 of the 185 sex-specific measurements that passed Step 13. Only men's bicarbonate met the proposed exclusion rule. The [full table](first-pass-decisions.md) distinguishes a completed test from missing evidence.
 
 This study starts with the [verified Step 13 list](https://github.com/nopara73/LongevityWorldClock/blob/screening-v2026-12-26.3/research/retained-13.md). It runs separately from the published screening and equations. In the published method, [Step 14 counts the readings behind each biomarker](../../docs/model.md). We use the number here for a proposed additional filter before that work begins.
 
-[Every Step 14 decision](decisions-14.md) · [Repeatability method](protocol.md) · [All six estimates](table.md) · [How to reproduce the study](#reproduction)
+[First-pass decisions](first-pass-decisions.md) · [Repeatability method](protocol.md) · [All six estimates](table.md) · [How to reproduce the study](#reproduction)
 
 ## Why use repeat examinations?
 
@@ -45,7 +82,7 @@ Each row of the [table](table.md) follows one sex and one measurement through th
 
 A second calculation linearly interpolates between observed midranks within each completed year of age. It holds the outer midranks constant beyond the observed range and omits ages with fewer than two distinct results. Rounded measurements, narrow support and extreme tails can make the two approaches disagree. For men's urine albumin-to-creatinine ratio, the observed change was 5.50 points on residual ranks and 19.19 on ranks within year. The corresponding values in women were 8.73 and 20.81.
 
-The [earlier proposal](step-14.md) has its own reference group. It ranks both visits together among those who returned and then allows for age. This avoids dependence on the survival analysis, the chosen duration and the distribution in other cohorts. A rank movement in that analysis need not equal the repeat column in the six-estimate table.
+The [earlier proposal](first-pass.md) has its own reference group. It ranks both visits together among those who returned and then allows for age. This avoids dependence on the survival analysis, the chosen duration and the distribution in other cohorts. A rank movement in that analysis need not equal the repeat column in the six-estimate table.
 
 **Apparent mortality hazard.** The published screen measures months lived. For a comparison on a hazard scale we fit a separate Cox model with the same age and measurement terms, a separate baseline hazard per wave, Breslow ties and censoring at the selected month. For both models hold age fixed and limit the measurement curve to the range of observed deviations. The CSV reports the proportion that required clipping. The procedure reuses the selection sample and follow-up. It cannot measure a causal effect, provide an individual risk forecast or validate an intervention.
 
@@ -82,31 +119,31 @@ For the reader and tables, no individual records or network access are needed af
 ~~~sh
 python -m studies.variation.keep
 python -m studies.variation.report
-python -m pytest -q tests/test_variation.py tests/test_step14.py tests/test_pooled.py
+python -m pytest -q tests/test_variation.py tests/test_first_pass.py tests/test_pooled.py
 ~~~
 
-Open **output/variation/keep.html** for the current proposal. The menu compares return periods, adjustments and grip protocols. See the [pooled analysis](keep.md#reproduction) for its tables and source data. All three readers work offline.
+Open **output/variation/keep.html** for the earlier rank test. The menu compares return periods, adjustments and grip protocols. See the [pooled analysis](keep.md#reproduction) for its tables and source data. All three readers work offline.
 
-The two earlier readers are **output/variation/step-14.html** for the first pass and **output/variation/index.html** for the six estimates. Select a row for its evidence, assumptions, comparisons and gaps. The following files accompany those earlier analyses.
+The two earlier readers are **output/variation/first-pass.html** for the first pass and **output/variation/index.html** for the six estimates. Select a row for its evidence, assumptions, comparisons and gaps. The following files accompany those earlier analyses.
 
 | File under output/variation | Contents |
 |---|---|
-| step-14.csv | First-pass decisions, coverage, uncertainty, order changes, selection checks and sensitivity results |
+| first-pass.csv | First-pass decisions, coverage, uncertainty, order changes, selection checks and sensitivity results |
 | values.csv | The six estimates, alternatives, same-year ranks, retests and reasons for missing estimates |
 | scenarios.csv | Individual challenge contrasts with source links |
 | sources.csv | Evidence register keyed to the other files |
 | variation.zip | Both earlier readers and the four tables |
 
-In the Step 14 CSV, agreement, limits, p and q are fractions. The stable and within columns are variances. Movement and rank shift are in percentile points. The order counts are comparisons of two people. “Same” is the percentage with equal readings across visits. The composition gap is the largest absolute difference in any race and ethnicity category's share between returning and eligible participants, in percentage points. In the six-estimate CSV, pp means percentile points. Hazard, clipping and disagreement are percentages. The analytical field covers instrument or technical error.
+In the first-pass CSV, agreement, limits, p and q are fractions. The stable and within columns are variances. Movement and rank shift are in percentile points. The order counts are comparisons of two people. “Same” is the percentage with equal readings across visits. The composition gap is the largest absolute difference in any race and ethnicity category's share between returning and eligible participants, in percentage points. In the six-estimate CSV, pp means percentile points. Hazard, clipping and disagreement are percentages. The analytical field covers instrument or technical error.
 
 ### Rebuild from the source files
 
-Use an isolated copy at this study's source revision. Follow the [screening reproduction instructions](../../research/reproduce.md#recreate-the-analysis) through the verified Step 11 tables. Keep individual files outside Git. Use one numerical thread for each BLAS implementation. The [file register](files.py) checks nine public CDC files against their SHA-256 hashes. The Step 14 calculation can run from the original NHANES III files alone once the Step 13 results are available. It drops follow-up and survey design fields before pairing. The independent check uses the separately prepared development tables.
+Use an isolated copy at this study's source revision. Follow the [screening reproduction instructions](../../research/reproduce.md#recreate-the-analysis) through the verified Step 11 tables. Keep individual files outside Git. Use one numerical thread for each BLAS implementation. The [file register](files.py) checks nine public CDC files against their SHA-256 hashes. The first-pass calculation can run from the original NHANES III files alone once the Step 13 results are available. It drops follow-up and survey design fields before pairing. The independent check uses the separately prepared development tables.
 
 ~~~sh
 python -m studies.variation.files .artifacts/variation --download
-python -m studies.variation.step14 .artifacts/variation .artifacts/variation/people.json
-python -m studies.variation.check_step14 .artifacts/variation .artifacts/variation/people.json .artifacts/variation/robustness.json
+python -m studies.variation.first_pass .artifacts/variation .artifacts/variation/people.json
+python -m studies.variation.check_first_pass .artifacts/variation .artifacts/variation/people.json .artifacts/variation/robustness.json
 python -m studies.variation.analyze .artifacts/variation .artifacts/variation/run32.json --nodes 32
 python -m studies.variation.analyze .artifacts/variation .artifacts/variation/run64.json --nodes 64
 python -m studies.variation.report --freeze .artifacts/variation/run64.json --compare .artifacts/variation/run32.json --step .artifacts/variation/people.json --audit .artifacts/variation/robustness.json
@@ -114,10 +151,10 @@ python -m studies.variation.report --freeze .artifacts/variation/run64.json --co
 
 The last command rewrites the aggregate snapshots and tables. Check every difference. The screening tag and input digest identify this edition. The source labels and [recorded numerical inputs](evidence.py) make the modeling choices inspectable. We collected usable examples for an exploratory comparison. The search was not systematic. The [challenge register](challenges.py) contains the additional source links.
 
-The [independent agreement check](check_step14.py) uses a different rank implementation, natural spline basis and projection. It also checks both bicarbonate fields directly against their fixed-width source positions. An optional [independent hazard check](check_cox.py) uses statsmodels PHReg with a different parameterization and optimizer. With statsmodels installed, run it on the unrounded output.
+The [independent agreement check](check_first_pass.py) uses a different rank implementation, natural spline basis and projection. It also checks both bicarbonate fields directly against their fixed-width source positions. An optional [independent hazard check](check_cox.py) uses statsmodels PHReg with a different parameterization and optimizer. With statsmodels installed, run it on the unrounded output.
 
 ~~~sh
 python -m studies.variation.check_cox .artifacts/variation/run64.json
 ~~~
 
-The [six-estimate snapshot](results.jsonl) and [Step 14 snapshot](step14.jsonl) contain aggregate results only. Their first lines identify the input and numerical checks. The proposed decisions never replace the Step 13 handoff to the published clocks.
+The [six-estimate snapshot](results.jsonl) and [first-pass snapshot](first-pass.jsonl) contain aggregate results only. Their first lines identify the input and numerical checks. The proposed decisions never replace the Step 13 handoff to the published clocks.

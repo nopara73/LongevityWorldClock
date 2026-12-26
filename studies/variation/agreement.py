@@ -3,7 +3,7 @@
 import numpy as np
 from scipy.stats import rankdata
 
-from .step14 import inference
+from .first_pass import inference
 
 
 def ranks(a, b, omitted):

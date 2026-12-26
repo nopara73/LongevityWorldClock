@@ -11,9 +11,9 @@ from lwc.screen import FDR
 from research.results import SHARED
 
 from .curves import HERE
-from .step14 import TESTS, select
+from .first_pass import TESTS, select
 
-SNAPSHOT = HERE / "step14.jsonl"
+SNAPSHOT = HERE / "first-pass.jsonl"
 SEX = {1: "Men", 2: "Women"}
 STATUS = {"retain": "Retain", "exclude": "Exclude", "untested": "Untested"}
 TITLE = "Exclude measurements with poor short-term repeatability"
@@ -238,9 +238,9 @@ def probability(x):
 
 def table(study):
     out = [
-        "# Step 14 · All provisional decisions",
+        "# Earlier Step 14 · First-pass decisions",
         "",
-        f"[{TITLE}](step-14.md) · [Statistical method](protocol.md) · [Six estimates](table.md)",
+        f"[{TITLE}](first-pass.md) · [Statistical method](protocol.md) · [Six estimates](table.md)",
         "",
         "Each link opens the archived Step 13 evidence. Agreement is the estimated share of single-reading variation that persists across visits after allowing for age. The 95% intervals apply to individual estimates. Only the adjusted one-sided test (q) selects exclusions.",
         "",
@@ -286,7 +286,7 @@ def summary(study):
     result = [
         f"# {TITLE}",
         "",
-        "**Proposed Step 14 · First pass**",
+        "**Earlier Step 14 · First pass**",
         "",
         "If two people take the same test again a few days later, how much of the difference between them will still be there?",
         "",
@@ -304,7 +304,7 @@ def summary(study):
         ("tested", "With a comparable repeat"),
         ("untested", "Without a comparable repeat"),
         ("exclude", "Excluded at Step 14"),
-        ("kept", "[14 · Short-term repeatability](decisions-14.md)"),
+        ("kept", "[14 · Short-term repeatability](first-pass-decisions.md)"),
     ]:
         result.append("| " + label + " | " + " | ".join(map(str, counts(subsets[key]))) + " |")
     result.extend(
@@ -387,7 +387,7 @@ def summary(study):
             "",
             f"**{full[3]} biomarkers remain** in at least one sex. {full[0]} remain in men, {full[1]} in women and {full[2]} in both. The published [screening and equations](../../README.md) are unchanged by this exploratory result.",
             "",
-            "[Every decision](decisions-14.md) · [Statistical method](protocol.md) · [Six estimates](table.md) · [Evidence and reproduction](README.md)",
+            "[Every decision](first-pass-decisions.md) · [Statistical method](protocol.md) · [Six estimates](table.md) · [Evidence and reproduction](README.md)",
         ]
     )
     return "\n".join(result) + "\n"

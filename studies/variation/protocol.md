@@ -1,4 +1,6 @@
-# Proposed Step 14 · Statistical method
+# Earlier Step 14 · First-pass statistical method
+
+[Current prediction test](step-14.md)
 
 ## Exclude measurements with poor short-term repeatability
 
@@ -66,6 +68,6 @@ $$
 c_{ij}=\tanh\left[z_i-SE_i\,t^{-1}_{n_i-1}(0.05j/m)\right].
 $$
 
-Here the inverse is the Student quantile function. At least $j$ tests must reach this level. Let $b_j$ be the $j$th smallest entry in column $j$. The first requirement that would exclude measurement $i$ is $\min_j \max(c_{ij},b_j)$. Missing tests cannot enter this list, but still count in $m$. Counting equivalent quantities once and recomputing the full correction at every slider position gives the same exclusions. The [checks](../../tests/test_step14.py) compare the two calculations.
+Here the inverse is the Student quantile function. At least $j$ tests must reach this level. Let $b_j$ be the $j$th smallest entry in column $j$. The first requirement that would exclude measurement $i$ is $\min_j \max(c_{ij},b_j)$. Missing tests cannot enter this list, but still count in $m$. Counting equivalent quantities once and recomputing the full correction at every slider position gives the same exclusions. The [checks](../../tests/test_first_pass.py) compare the two calculations.
 
 The displayed “Exclude at” values describe sensitivity to a shared rule. They are neither confidence bounds nor recommended targets.

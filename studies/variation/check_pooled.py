@@ -7,10 +7,10 @@ import numpy as np
 from scipy.stats import t
 
 from . import grip, keep, pooled
-from .check_step14 import fixed
+from .check_first_pass import fixed
 from .files import verify
+from .first_pass import development
 from .pairs import repeated
-from .step14 import development
 
 
 def retest_days(path):
