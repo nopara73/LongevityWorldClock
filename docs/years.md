@@ -15,13 +15,13 @@ Among 20-year-olds, **0.3%** scored lower than she did. That adds **0.003 years*
 | | Years |
 |---|---:|
 | Starting age | 18 |
-| [Add up the fractions for ages 18–79](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-26.3#distribution/women) | +0.291 |
+| [Add up the fractions for ages 18–79](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-26.4#distribution/women) | +0.291 |
 | Add the projected contribution from ages 80 and up | +0.000 |
 | **Clock reading** | **18.3** |
 
 We compare men with other men in the same way. **You never enter your own age.**
 
-[Follow the men’s example](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-26.3#years/men) · [Follow the women’s example](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-26.3#years/women)
+[Follow the men’s example](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-26.4#years/men) · [Follow the women’s example](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-26.4#years/women)
 
 ### Why a typical 20-year-old can score much older
 
@@ -35,13 +35,13 @@ The number tells you where your score falls among people of different ages. It c
 
 In the US reference sample at ages 18–79, **1,463 men** and **0 women** had every reading for their equation. We took the measurements we could observe together, hid some readings and tried to recover the distribution of scores at each age. Drawing possible profiles using age and other measurements beat a single estimate in **32 of 32 trials for men and 1 of 32 trials for women**. This checks the distribution for the measurements we could test. It cannot validate anyone’s biological age.
 
-[Men’s results](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-26.3#recovery/men) · [Women’s results](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-26.3#recovery/women)
+[Men’s results](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-26.4#recovery/men) · [Women’s results](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-26.4#recovery/women)
 
 ### Where the number can mislead
 
 - **Ages 18–19.** An estimated 5.2% of men and 11.7% of women scored above 80. A reading above 80 does not imply the same mortality risk as an 80-year-old.
 - **Pregnancy.** Among women aged 20–44, the median was 73.6 during pregnancy and 43.7 outside pregnancy. This comparison uses estimated measurements. **The clock is unsuitable during pregnancy.** [See which terms made the difference](interpretation.md#pregnancy).
-- **High scores.** From 80 onward, we extend the trend we observed at ages 55–79. There’s no ceiling. At very high scores the result depends heavily on that projection. Try changing it for [men](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-26.3#projection/men) or [women](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-26.3#projection/women).
+- **High scores.** From 80 onward, we extend the trend we observed at ages 55–79. There’s no ceiling. At very high scores the result depends heavily on that projection. Try changing it for [men](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-26.4#projection/men) or [women](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-26.4#projection/women).
 
 <details>
 <summary>Whose scores did we compare her with?</summary>
@@ -56,7 +56,7 @@ We used age to build the reference groups. Once we fixed the scale, we needed on
 
 We checked 7,877,897 pairs across both test samples. Before rounding for display, converting to years preserved the order of every pair.
 
-Check the estimates · [Men](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-26.3#recovery/men) · [Women](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-26.3#recovery/women)
+Check the estimates · [Men](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-26.4#recovery/men) · [Women](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-26.4#recovery/women)
 
 </details>
 

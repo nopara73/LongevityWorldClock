@@ -13,6 +13,6 @@ A turn can shift or disappear if we change the training sample. We repeated each
 
 One measurement may enter several curves. To see the total change in a person’s age, change that reading in the [calculator](https://nopara73.github.io/LongevityWorldClock/) and let it recompute all affected terms. A fitted minimum does not establish a treatment target.
 
-Explore the evidence · [Men](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-26.3#bends/men) · [Women](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-26.3#bends/women)
+Explore the evidence · [Men](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-26.4#bends/men) · [Women](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-26.4#bends/women)
 
 [Next → Test the equations on people held out of training](performance.md)

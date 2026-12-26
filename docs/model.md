@@ -17,12 +17,12 @@ Nobody supplied every reading in the full set. If we required complete records, 
 
 ### Why two qualifying measurements in women have no term of their own
 
-[Relative fat mass](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-26.3#test/6636/women) gives the same ranking as waist-to-height ratio. We counted the ratio once.
+[Relative fat mass](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-26.4#test/6636/women) gives the same ranking as waist-to-height ratio. We counted the ratio once.
 
-[Transferrin](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-26.3#test/1454/women) passed the individual test in just 8 women. All had blood drawn for this test after the day of hospital admission. We could follow each woman from her blood draw, but we couldn’t combine that later result with her measurements on admission.
+[Transferrin](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-26.4#test/1454/women) passed the individual test in just 8 women. All had blood drawn for this test after the day of hospital admission. We could follow each woman from her blood draw, but we couldn’t combine that later result with her measurements on admission.
 
 [Follow each measurement into the model](eligibility.md) · [Units and protocols](measurements.md)
 
-Explore the evidence · [Men](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-26.3#joint/men) · [Women](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-26.3#joint/women)
+Explore the evidence · [Men](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-26.4#joint/men) · [Women](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-26.4#joint/women)
 
 [Next → Estimate missing measurements and check the estimates](missing.md)

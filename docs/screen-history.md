@@ -6,7 +6,7 @@
 
 The first row counts individual names, excluding the family rows. Step 2 counts distinct measurements after splitting and merging. Steps 11–13 count the union of the two sex-specific sets.
 
-| End of step | v2026-12-25.5 | v2026-12-26.3 | Difference across editions |
+| End of step | v2026-12-25.5 | v2026-12-26.4 | Difference across editions |
 |---|---:|---:|---:|
 | [1. Inventory all the ways a human being can be measured](inventory.md) | 4,266 | 4,272 | +6 |
 | [2. Decide what qualifies as a biomarker](filters.md) | 2,351 | 2,356 | +5 |
@@ -22,7 +22,7 @@ The first row counts individual names, excluding the family rows. Step 2 counts 
 | [12. Require predictive value for mortality](screen.md) | 94 | 109 | +15 |
 | [13. Exclude conflicts with recommendations](direction.md) | 58 | 105 | +47 |
 
-## Filtering within v2026-12-26.3
+## Filtering within v2026-12-26.4
 
 | Step | Entered | Removed here | Remain |
 |---|---:|---:|---:|
@@ -44,7 +44,7 @@ The two studies used different screening rules and risk comparisons. The older m
 
 ### Men
 
-v2026-12-25.5 used 14 readings. v2026-12-26.3 uses 20.
+v2026-12-25.5 used 14 readings. v2026-12-26.4 uses 20.
 
 **Added.** Glycated hemoglobin, Blood urea nitrogen, Total calcium, C-reactive protein, Heart rate on the same ECG, QT interval on a resting ECG, Red cell count, Mean seated systolic pressure, Total protein, White cell count
 
@@ -53,11 +53,11 @@ v2026-12-25.5 used 14 readings. v2026-12-26.3 uses 20.
 | Edition | 90% | 95% | 99% | Complete in internal test | C with gaps filled (95% CI) |
 |---|---:|---:|---:|---:|---|
 | v2026-12-25.5 | 8 | 14 | 26 | 2,418 | 0.644  (0.622, 0.665) |
-| v2026-12-26.3 | 11 | 20 | 37 | 434 | 0.655  (0.631, 0.679) |
+| v2026-12-26.4 | 11 | 20 | 37 | 434 | 0.655  (0.631, 0.679) |
 
 ### Women
 
-v2026-12-25.5 used 17 readings. v2026-12-26.3 uses 26.
+v2026-12-25.5 used 17 readings. v2026-12-26.4 uses 26.
 
 **Added.** Alkaline phosphatase, Blood urea nitrogen, Mean seated diastolic pressure, Forced expiratory volume in 1 second, Serum folate, Hematocrit, Serum magnesium, Red cell count, Triceps skinfold, Spot urine albumin, Spot urine creatinine, Total 25-hydroxyvitamin D, White cell count
 
@@ -66,9 +66,9 @@ v2026-12-25.5 used 17 readings. v2026-12-26.3 uses 26.
 | Edition | 90% | 95% | 99% | Complete in internal test | C with gaps filled (95% CI) |
 |---|---:|---:|---:|---:|---|
 | v2026-12-25.5 | 12 | 17 | 20 | 0 | 0.612  (0.589, 0.635) |
-| v2026-12-26.3 | 18 | 26 | 36 | 0 | 0.639  (0.612, 0.664) |
+| v2026-12-26.4 | 18 | 26 | 36 | 0 | 0.639  (0.612, 0.664) |
 
-## The sleep revision from v2026-12-26.2 to v2026-12-26.3
+## The sleep revision from v2026-12-26.2 to v2026-12-26.4
 
 We moved [seven sleep measurements](behavior-review.md) to Step 6. Six had reached the mortality screen. Only the Sleep Regularity Index had qualified for both full panels. Neither shorter equation had required it.
 
@@ -78,7 +78,7 @@ We repeated the panel search. Men now supply systolic blood pressure and no long
 
 For each row we scored both equations on the same people and pairs, using the revised age weights for both. Each model estimated its own missing readings. The difference is the revised C-index minus the earlier one.
 
-| Test | Sex | People | Pairs | v2026-12-26.2 C | v2026-12-26.3 C | Difference (95% CI) |
+| Test | Sex | People | Pairs | v2026-12-26.2 C | v2026-12-26.4 C | Difference (95% CI) |
 |---|---|---:|---:|---:|---:|---:|
 | Internal | Men | 13,443 | 3,575,298 | 0.6577 | 0.6553 | −0.0024  (−0.0094, +0.0046) |
 | Internal | Women | 15,010 | 3,770,959 | 0.6384 | 0.6387 | +0.0003  (−0.0021, +0.0027) |

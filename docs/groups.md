@@ -17,6 +17,6 @@ We used multiple factor analysis to reduce the influence of very similar reading
 
 [How the multipliers work](fitting.md#use-multiple-factor-analysis-to-control-redundancy)
 
-Explore the evidence · [Men](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-26.3#groups/men) · [Women](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-26.3#groups/women)
+Explore the evidence · [Men](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-26.4#groups/men) · [Women](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-26.4#groups/women)
 
 [Next → Fit a score that ranks mortality risk](ranking.md)

@@ -20,6 +20,6 @@ We let each contribution bend as the measurement changes. In training, a wrong p
 
 [Training details](fitting.md) · [Where the comparisons came from](cohorts.md)
 
-Explore the evidence · [Men](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-26.3#fit/men) · [Women](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-26.3#fit/women)
+Explore the evidence · [Men](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-26.4#fit/men) · [Women](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-26.4#fit/women)
 
 [Next → Find how few readings keep 95% of the gain over chance](panel.md)
