@@ -20,6 +20,6 @@ A biomarker counts once in “Either” even if it qualified in both sexes. [Eve
 
 We pooled observations across studies. Differences in population and incomplete follow-up can produce misleading associations. A survival difference between people cannot establish what happens when someone changes a measurement.
 
-This study ends at Step 13. The [clock paper and equations](https://github.com/nopara73/LongevityWorldClock/tree/v2026-12-26.2) use the v2026-12-26.2 screening.
+The [combined equations](../README.md) start with these results. [Follow the candidates into the panels](../docs/model.md).
 
 [Technical appendix](reproduce.md)

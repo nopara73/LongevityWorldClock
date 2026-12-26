@@ -1,7 +1,5 @@
 # Fit a score that ranks mortality risk
 
-> This page describes the [v2026-12-26.2 clock](https://github.com/nopara73/LongevityWorldClock/tree/v2026-12-26.2). For the current screening through Step 13, see the [survival study](../research/README.md).
-
 We need a single score for each person. We add up the contributions from their measurements. A higher score predicts earlier death.
 
 Step 12 tested each reading separately. Here the other measurements matter. For example, once we know someone’s hip circumference, their waist-to-hip ratio can tell us something about their waist.
@@ -22,6 +20,6 @@ We let each contribution bend as the measurement changes. In training, a wrong p
 
 [Training details](fitting.md) · [Where the comparisons came from](cohorts.md)
 
-Explore the evidence · [Men](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-26.2#fit/men) · [Women](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-26.2#fit/women)
+Explore the evidence · [Men](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-26.3#fit/men) · [Women](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-26.3#fit/women)
 
 [Next → Find how few readings keep 95% of the gain over chance](panel.md)

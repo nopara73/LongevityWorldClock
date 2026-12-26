@@ -1,19 +1,17 @@
 # Who contributed to the study?
 
-> This page describes the [v2026-12-26.2 clock](https://github.com/nopara73/LongevityWorldClock/tree/v2026-12-26.2). For the current screening through Step 13, see the [survival study](../research/README.md).
-
 Each study supplied a different set of measurements. We pooled individual readings for the single-biomarker screen. When fitting the combined score we compared survival within each study wave, separately for men and women.
 
 The first two numeric columns count examinations at ages 20–79. A link requires both vital status and a follow-up time. The last four columns cover the joint development sample only. The 2015–18 US surveys supplied a later test. For survival ranking we compare people within the same study and wave.
 
-[Examine enrollment and follow-up](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-26.2#surveys) · [All studies and their roles](surveys.md#databases) · [Selection and uncertainty](criteria.md)
+[Examine enrollment and follow-up](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-26.3#surveys) · [All studies and their roles](surveys.md#databases) · [Selection and uncertainty](criteria.md)
 
 | Study | Examined | Linked | Men | Pairs | Women | Pairs |
 |---|---:|---:|---:|---:|---:|---:|
 | NHANES I and NHEFS · 1971–75 | 14,407 | 13,860 | 3,891 | 4,954,442 | 5,725 | 6,950,049 |
 | NHANES II · 1976–80 | 11,886 | 9,250 | 3,108 | 2,286,480 | 3,411 | 1,794,804 |
 | NHANES III · 1988–94 | 15,342 | 15,332 | 4,975 | 8,068,933 | 5,718 | 8,984,232 |
-| Continuous NHANES · 1999–2014 | 38,738 | 38,677 | 13,064 | 3,066,756 | 14,059 | 2,539,896 |
+| Continuous NHANES · 1999–2014 | 38,738 | 38,677 | 13,063 | 3,066,610 | 14,058 | 2,539,795 |
 | Continuous NHANES · 2015–18 | 10,014 | 9,966 | 0 | 0 | 0 | 0 |
 | CRELES, original cohort · 2004–06 | 1,771 | 1,771 | 585 | 131,460 | 677 | 152,069 |
 | CRELES, retirement cohort · 2010–11 | 2,788 | 2,788 | 768 | 58,485 | 1,197 | 98,293 |
@@ -39,7 +37,7 @@ We scaled the weights within each sample. Large surveys with many comparable pai
 
 | Training sample | Men | Pair weight | Women | Pair weight |
 |---|---:|---:|---:|---:|
-| NHANES III & 1999–2014 | 18,039 | 55.6% | 19,777 | 52.3% |
+| NHANES III & 1999–2014 | 18,038 | 55.6% | 19,776 | 52.3% |
 | Other US studies | 8,959 | 39.7% | 11,376 | 44.9% |
 | Costa Rica | 1,353 | 2.1% | 1,874 | 2.2% |
 | Japan | 2,195 | 2.0% | 1,589 | 0.4% |

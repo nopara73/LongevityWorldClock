@@ -12,24 +12,22 @@ The examples in the paper, calculator and scoring guide use these readings. Each
 | Upper arm circumference | cm | 32 |
 | Blood urea nitrogen | mg/dL | 16 |
 | Total calcium | mg/dL | 9.4 |
-| Serum creatinine | mg/dL | 1 |
 | C-reactive protein | mg/L | 1.2 |
 | Heart rate on the same ECG | beats/min | 68 |
 | Gamma-glutamyltransferase | U/L | 21 |
 | Hematocrit | % | 45 |
 | Peak expiratory flow | L/min | 520 |
-| Prothrombin time | s | 12 |
 | Resting pulse | beats/min | 68 |
 | QT interval on a resting ECG | ms | 390 |
 | Red cell count | million/µL | 5 |
 | Red cell distribution width, CV | % | 13 |
+| Mean seated systolic pressure | mmHg | 122 |
 | Total protein | g/dL | 7.2 |
-| Triceps skinfold | mm | 13 |
 | Spot urine albumin | mg/L | 9 |
 | Spot urine creatinine | mg/dL | 120 |
 | White cell count | 10³/µL | 6 |
 
-[Add up the contributions](men.md) to get **-0.01561**, corresponding to **24.1 years**.
+[Add up the contributions](men.md) to get **+0.01627**, corresponding to **25.8 years**.
 
 ## Women
 
@@ -49,7 +47,6 @@ The examples in the paper, calculator and scoring guide use these readings. Each
 | Hemoglobin | g/dL | 13.3 |
 | Hematocrit | % | 40 |
 | HDL cholesterol | mg/dL | 63 |
-| Absolute lymphocyte count | 10³/µL | 2.1 |
 | Serum magnesium | mg/dL | 2.1 |
 | Peak expiratory flow | L/min | 410 |
 | Resting pulse | beats/min | 68 |
@@ -63,4 +60,4 @@ The examples in the paper, calculator and scoring guide use these readings. Each
 | Total 25-hydroxyvitamin D | nmol/L | 72 |
 | White cell count | 10³/µL | 6 |
 
-[Add up the contributions](women.md) to get **-0.06527**, corresponding to **18.3 years**.
+[Add up the contributions](women.md) to get **-0.03290**, corresponding to **18.3 years**.
