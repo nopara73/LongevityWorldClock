@@ -374,10 +374,11 @@ def guide(info, study, *, screening=None):
         return files
     from research import articles
 
-    from .chapters import joint
+    from .chapters import joint, repeatability
 
     files["docs/screen.md"] = articles.screening(screening)
     files["docs/direction.md"] = articles.direction(screening, integrated=True)
+    files["docs/repeatability.md"] = repeatability(info, study)
     files.update(joint(info, study))
     men, women = (study[s] for s in SIDES)
 

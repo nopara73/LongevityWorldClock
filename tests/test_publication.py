@@ -145,12 +145,15 @@ Just point your clanker at this repository, tell it what you’d change and let 
         path = f"docs/{STEPS[i - 1][1]}.md"
         assert f"]({path})" in blocks[end + 2]
         assert pages[path].startswith("# " + STEPS[i - 1][0])
+    assert tail[-3] == "### How do we build the clock?"
+    assert tail[-2] == "We fitted the published equations using the candidates from Step 13."
+    tail = tail[:-2] + tail[-1:]
     assert tail[::2] == [f"### {label}" for label in GROUPS.values()]
-    assert [int(group.split(".", 1)[0]) for group in tail[1::2]] == [1, 3, 9, 11, 14]
+    assert [int(group.split(".", 1)[0]) for group in tail[1::2]] == [1, 3, 9, 11, 15]
     steps = [line for group in tail[1::2] for line in group.splitlines()]
-    assert len(steps) == len(set(page for title, page in STEPS)) == 21
-    assert len(tail) == 10 and all(("<br>" in row) == (i < 13) for i, row in enumerate(steps))
-    for step, line in enumerate(steps, 1):
+    assert len(steps) == len(set(page for title, page in STEPS)) == 22
+    assert len(tail) == 10 and all(("<br>" in row) == (i < 14) for i, row in enumerate(steps))
+    for step, line in enumerate(steps[:13], 1):
         if "<br>" in line:
             view = "inventory/individual" if step == 1 else f"step-{step}/kept"
             suffix = "" if step == 1 else " biomarkers"
@@ -248,7 +251,21 @@ Just point your clanker at this repository, tell it what you’d change and let 
         "We exclude a relationship if any of our 99 sources recommends moving in the opposite direction. "
         f"[{study.survivors[12]:,} biomarkers]({metadata.reader(INFO, 'step-13/kept')}) remain."
     )
-    assert all("<br>" not in step for step in steps[13:])
+    steps[13], description = steps[13].split("<br>")
+    assert steps[13] == "14. [Require short-term repeatability](docs/repeatability.md)"
+    assert (
+        "population median" in description
+        and "mean absolute error by more than half" in description
+    )
+    assert "correcting for multiple tests" in description
+    kept = json.loads((ROOT / "studies/variation/retained-14.json").read_text(encoding="utf-8"))
+    assert set(kept["retained"]) == {
+        k for k, r in study.retest.items() if r["decision"] == "retain"
+    }
+    assert description.endswith(
+        f"[{len(kept['retained'])} biomarkers]({metadata.reader(INFO, 'step-14/kept')}) remain."
+    )
+    assert all("<br>" not in step for step in steps[14:])
     assert [page for title, page in STEPS] == [
         "inventory",
         "filters",
@@ -263,6 +280,7 @@ Just point your clanker at this repository, tell it what you’d change and let 
         "surveys",
         "screen",
         "direction",
+        "repeatability",
         "model",
         "missing",
         "groups",
@@ -313,6 +331,13 @@ Just point your clanker at this repository, tell it what you’d change and let 
 def test_painful_losses_link_the_exact_decisions(study, pages):
     for step, (_, slug) in enumerate(STEPS, 1):
         page = pages[f"docs/{slug}.md"]
+        if step == 14:
+            block = page.split("## Painful losses\n\n", 1)[1]
+            for outcome in ("below", "insufficient", "untested"):
+                n = sum(r["decision"] == outcome for r in study.retest.values())
+                assert re.search(rf"\[{n} [^\]]+\]\([^)]*#step-14/{outcome}\)", block)
+            assert "#step-14/kept" in page and "Step 13" in page
+            continue
         if step not in range(2, 14):
             assert "## Painful losses" not in page
             continue
@@ -861,7 +886,15 @@ def test_reader_matches_the_released_study(artifacts, study, pages):
     anchors = set()
     for body in pages.values():
         anchors.update(re.findall(re.escape(metadata.reader(INFO, "")) + r"([^\s)]+)", body))
-    assert {"inventory", "step-13", "years/men", "years/women"} <= anchors
+    assert {"inventory", "step-13", "step-14/kept", "years/men", "years/women"} <= anchors
+    assert edition["repeatCounts"] == study.repeat_counts
+    assert set(map(int, edition["repeats"])) == study.evidence.set(13, 1) | study.evidence.set(
+        13, 2
+    )
+    for key, entry in edition["repeats"].items():
+        source = study.retest[int(key)]
+        assert entry["decision"] == source["decision"] and entry["q"] == source["q"]
+        assert entry["reduction"] == source.get("pooled", {}).get("reduction")
     valid_views = (
         {
             "entry",
@@ -1110,7 +1143,7 @@ def test_readme_path_through_the_paper(artifacts, study):
     assert "Entries left" not in body and "RESULTS AT A GLANCE" not in body
     assert all(f"{v:,}" not in body for v in study.survivors if v > 1000)
     order = [f.__name__ for f in manuscript.pages()]
-    ends = {12: "mortality_results", 20: "results", 21: "scorecard_women"}
+    ends = {12: "mortality_results", 21: "results", 22: "scorecard_women"}
     destinations = {
         ref.get_object()["/Contents"]: ref.get_object()["/Dest"][0]
         for ref in index["/Annots"]
@@ -1122,6 +1155,8 @@ def test_readme_path_through_the_paper(artifacts, study):
     for step, (title, slug) in enumerate(STEPS, 1):
         assert title in body
         destination = section(pdf, PAPER_CHAPTERS[step])
+        if step >= 14:
+            assert f"STEP {step} " in " ".join(destination.extract_text().upper().split())
         assert destinations[title] == destination.indirect_reference
         printed = str(order.index(PAPER_CHAPTERS[step]) + 1)
         if step in ends:

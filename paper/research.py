@@ -304,6 +304,21 @@ def for_readers(info, study):
         **cat,
         models=models,
         chapters=navigation(),
+        repeats={
+            k: dict(
+                name=r["name"],
+                unit=r["unit"],
+                decision=r["decision"],
+                gap=r.get("gap"),
+                q=r["q"],
+                **{
+                    field: r.get("pooled", {}).get(field)
+                    for field in ("n", "population_mae", "personal_mae", "reduction", "p")
+                },
+            )
+            for k, r in study.retest.items()
+        },
+        repeatCounts=study.repeat_counts,
         exclusions=exclusions(cat, through=11) | study.highlights,
         filters=FILTERS,
         positions=POSITION,

@@ -8,6 +8,8 @@ const raw = book.raw,
     allRaw = Object.values(raw),
     allMetrics = Object.values(measures);
 const chapters = book.chapters.map((c) => [c.view, c.label]);
+const repeatChapter = book.chapters.find((c) => c.page === "repeatability");
+const chapterLabel = (view, label) => "Step " + (chapters.findIndex(([key]) => key === view) + 1) + " · " + label;
 const roundNames = book.filters, gateIx = book.positions;
 const chapterOf = (i) => book.chapters.findIndex((c) => c.filters.includes(i));
 const stepLabel = (i) => {
@@ -880,7 +882,7 @@ function browserPage(i, choice, params) {
     h += pages(
         !i ? null : i === 1 ? chapters[0] : ["r" + (i - 1), roundNames[i - 1]],
         i === gateIx.consistency
-            ? ["joint", methodNames.joint]
+            ? [repeatChapter.view, repeatChapter.title]
             : ["r" + (i + 1), book.chapters[chapterOf(i + 1)].title],
     );
     $("main").innerHTML = h;
@@ -1234,6 +1236,50 @@ function later(m, sex) {
     }
     return h;
 }
+const repeatGroups = {
+    kept: ["Retained", (r) => r.decision === "retain"],
+    insufficient: ["Inconclusive", (r) => r.decision === "insufficient"],
+    below: ["≤ 50%", (r) => r.decision === "below"],
+    untested: ["Untested", (r) => r.decision === "untested"],
+    tested: ["Tested", (r) => r.q != null],
+    all: ["All", () => true],
+};
+function repeatResult(r) {
+    if (r.decision === "untested") return tex(r.gap);
+    const [label] = repeatGroups[r.decision === "retain" ? "kept" : r.decision];
+    return mark(label, r.decision === "retain" ? "keep" : "");
+}
+function repeatVisits(view) {
+    const {view: route, title} = repeatChapter;
+    const counts = book.repeatCounts;
+    const group = Object.hasOwn(repeatGroups, view) ? view : "kept";
+    const pairs = Object.entries(book.repeats);
+    const rows = pairs.filter(([, r]) => repeatGroups[group][1](r)).sort(([, a], [, b]) =>
+        (b.reduction ?? -Infinity) - (a.reduction ?? -Infinity) || a.name.localeCompare(b.name));
+    let h = step(chapterLabel(route, repeatChapter.label), title,
+        "We predict the next reading using either your first result or the population median. We require a reduction in mean absolute error above 50% with statistical support after correction for multiple tests.");
+    h += bar("Repeat visits", [
+        ["Candidates", counts.total], ["Tested", counts.tested], ["Above 50%", counts.above],
+        ["Before correction", counts.nominal], ["Retained", counts.retain],
+    ]);
+    h += choose(Object.entries(repeatGroups).map(([key, [label, accepts]]) => [
+        route + "/" + key, label + " · " + pairs.filter(([, r]) => accepts(r)).length, key === group,
+    ]), "Repeatability decisions");
+    if (group === "untested") {
+        h += table(["Biomarker", "Missing evidence"], rows.map(([k, r]) => [metricLink(k, r.name), tex(r.gap)]));
+    } else {
+        h += "<p>Both errors are averages for the same people. The grip studies use their own first-visit interquartile range as the unit. We pooled both sexes and all short-term intervals.</p>";
+        h += table(["Biomarker", "Reduction", "Adjusted p", "Pairs", "Error using median", "Error using first reading", "Decision"],
+            rows.map(([k, r]) => [
+                metricLink(k, r.name) + (r.n == null ? "" : ' <span class="sub">' + tex(r.unit) + "</span>"),
+                pct(r.reduction, 2), prob(r.q), fmt(r.n), val(r.population_mae), val(r.personal_mae),
+                r.q == null ? pathLink(route + "/untested", "Untested") : repeatResult(r),
+            ]), [1, 2, 3, 4, 5]);
+    }
+    h += "<p>" + docLink("repeatability", "Method and examples") +
+        " · The published equations use the sex-specific candidates from Step 13.</p>";
+    return h + pages([publicView("r12"), "Medical evidence"], ["joint", methodNames.joint]);
+}
 function showMetric(k, which) {
     const m = measures[k];
     if (book.retired[k]) {
@@ -1244,6 +1290,13 @@ function showMetric(k, which) {
     }
     if (!m) return book.grouped.lookup[k] ? sourceMember(book.grouped.rows[book.grouped.lookup[k]]) : missingPage();
     let h = initial(m);
+    const repeat = book.repeats[k];
+    if (repeat) {
+        const group = repeat.decision === "retain" ? "kept" : repeat.decision;
+        h += "<p>" + pathLink(repeatChapter.view + "/" + group, chapterLabel(repeatChapter.view, repeatChapter.label)) +
+            " · " + repeatResult(repeat) + (repeat.q == null ? "" :
+                " · Error reduction " + pct(repeat.reduction, 2) + " · Adjusted p " + prob(repeat.q)) + "</p>";
+    }
     if (m.men) {
         const group = people.includes(which) ? [which] : people;
         if (m.availability.by_sex.some(q=>q.available)) {

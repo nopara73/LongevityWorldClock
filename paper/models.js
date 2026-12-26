@@ -12,9 +12,9 @@ function byModel(s, d) {
     const pick = prior.filter((m) => !full.ids.includes(m.metric));
     const all = [...prior].sort((a,b) => fullname(a.metric).localeCompare(fullname(b.metric)));
     let h = step(
-        "Step 14 · Inputs",
+        chapterLabel("joint", "Inputs"),
         "How many measurements would the full model take?",
-        "Waist and height give us a third number, their ratio. The measurement budget counts the two readings once each.",
+        "We fitted the published equations using the Step 13 candidates. Waist and height give us a third number, their ratio. We count the two readings once each.",
     );
     h += bar("What entered the model", [
         ["Passed individually", prior.length],
@@ -68,7 +68,7 @@ function byModel(s, d) {
     return (
         h +
         pages(
-            ["r12/all?sex=" + s, "See the individual tests"],
+            [repeatChapter.view, repeatChapter.label],
             ["gaps/" + s, methodNames.gaps],
         )
     );
@@ -77,7 +77,7 @@ function fillStory(s, d) {
     const f = d.factors,
         expl = d.audit.one_test.find((t) => t.metric === 106) || d.audit.one_test[0];
     let h = step(
-        "Step 15 · Missing tests",
+        chapterLabel("gaps", "Missing tests"),
         "How do you compare tests given years apart?",
         "A laboratory may run one test only for people who fasted. Even if others had different tests, a shared measurement can connect the two sets of records.",
     );
@@ -183,7 +183,7 @@ function groups(s, d, which) {
         coeff = f.weights,
         ids = f.ids;
     let h = step(
-        "Step 16 · Shared information",
+        chapterLabel("groups", "Shared information"),
         "How many votes should waist size get?",
         "Several ratios contain the same waist measurement. If we let every version count equally, making more ratios can change the result without measuring anything new.",
     );
@@ -219,7 +219,7 @@ function groups(s, d, which) {
 function fitting(s, d) {
     const t = book.tuning.results.find((r) => r.sex === d.curves.sex && r.family === "primary");
     let h = step(
-        "Step 17 · Fitting the score",
+        chapterLabel("fit", "Fitting the score"),
         "Learning to rank mortality risk",
         "In each pair, one person died while the other was still being followed. The model adds the contributions of the measurements. We want the person who died first to receive the higher score.",
     );
@@ -252,7 +252,7 @@ function sizeStory(s, d, which) {
         u = d.audit.budgets[j],
         a = d.audit.budgets[sel - 1];
     let h = step(
-        "Step 18 · Panel size",
+        chapterLabel("panel", "Panel size"),
         "What would we lose by doing fewer tests?",
         "A coin flip already gets half the pairs right. We asked how many readings preserved 95% of the improvement above that starting point.",
     );
@@ -542,7 +542,7 @@ function bends(s, d, which) {
           );
     const turns = c.shapes.filter((sh) => sh.turns.length).length;
     let h = step(
-        "Step 19 · Risk curves",
+        chapterLabel("bends", "Risk curves"),
         "Can too little and too much both matter?",
         `A straight line can only reward or penalize more. We let each term bend. In ${s}, ${turns} of ${t.length} fitted terms changed direction inside the data.`,
     );
@@ -586,7 +586,7 @@ function results(s, d) {
         p = d.path.panels;
     const ratios = r.retained;
     let h = step(
-        "Step 20 · Testing the clock",
+        chapterLabel("results", "Testing the clock"),
         "Could the shorter list keep 95% of the gain?",
         `On the internal test it kept ${pct(ratios.fraction)} in ${s}. The 95% interval runs from ${pct(ratios.lo)} to ${pct(ratios.hi)}. ${ratios.lo>=.95?"The lower bound reaches the target.":ratios.hi<.95?"The interval falls short of the target.":"The interval includes the target."}`,
     );
@@ -647,7 +647,7 @@ function direct(s, d) {
         n = a.measured.n;
     const path = d.path;
     let h = step(
-        "Step 20 · Testing the clock",
+        chapterLabel("results", "Testing the clock"),
         "Who took every test?",
         n ? `We could apply the calculator to ${fmt(n)} ${s} using their own readings. These records gave ${fmt(a.measured.pairs)} comparable pairs.` :
             `We could not find a single person with all ${path.panels.small.fields.length} readings in the internal test. The result with estimates cannot tell us how well the exact calculator will work in someone who supplies every input.`,
@@ -699,7 +699,7 @@ function robustness(s, d) {
     const a = d.audit,
         b = d.later;
     let h = step(
-        "Step 20 · Testing the clock",
+        chapterLabel("results", "Testing the clock"),
         "What if illness is already changing the readings?",
         "A person near death may have lost weight before the exam. We repeated the test starting with people who were still alive and under observation two or five years later.",
     );
@@ -768,7 +768,7 @@ function robustness(s, d) {
 }
 function revisions(s) {
     const q = book.ageChecks[s];
-    let h = step("Step 20 · Age adjustment","How well does age alone rank deaths?",
+    let h = step(chapterLabel("results", "Age adjustment"),"How well does age alone rank deaths?",
         "If the weights account for age, ranking people by age alone should be close to a coin toss. The unadjusted column keeps the same pairs and removes the age correction.");
     h += table(["Test","Pairs","Age alone, unadjusted","Age alone, adjusted","Clock, adjusted","Clock, same age only"],
       [["Internal",q.audit],["Later",q.later]].map(([label,g]) => [label,fmt(g.pairs),dec(g.age_raw),ci(g.adjusted.age),ci(g.adjusted.clock),ci(g.matched.estimate)]),[1,2,3,4,5]);
@@ -832,7 +832,7 @@ function ageExample(s, d, which) {
         result = evaluate(m, profile),
         S = result.score;
     let h = step(
-        "Step 21 · From a score to years",
+        chapterLabel("years", "From a score to years"),
         "Follow one person through the equation",
         `Our fictional example gives ${dec(result.years, 1)} years. You can check every contribution below, or ${further(book.latest + "#example/" + s, "open this example in the live calculator")} and change a reading.`,
     );
@@ -904,7 +904,7 @@ function distribution(s, d) {
         q = r.synthetic,
         a = r.annual;
     let h = step(
-        "Step 21 · Reference years",
+        chapterLabel("years", "Reference years"),
         "Why doesn’t the typical 20-year-old score 20?",
         `A score can be typical at several ages. Instead of picking one of them, give each adult year equal weight. Start at 18 and add the share at each age with a lower score.`,
     );
@@ -999,7 +999,7 @@ function recovery(s, d) {
     const r = d.reference,
         rows = Object.values(r.recovery);
     let h = step(
-        "Step 21 · Missing readings in the reference",
+        chapterLabel("years", "Missing readings in the reference"),
         "What goes wrong if you guess once?",
         `A good single guess often lands near the middle. Guessing once for everyone can make the reference look too uniform and leave extreme scores looking rarer than they really are.`,
     );
@@ -1051,7 +1051,7 @@ function projection(s, d) {
     const r = d.reference,
         S = r.sensitivity;
     let h = step(
-        "Step 21 · Older ages",
+        chapterLabel("years", "Older ages"),
         "Why the clock can go past 80",
         `If the last reference age were 79, the most we could add to 18 would be 62. Even the highest scores would stop at 80. Continuing beyond that point requires an assumption.`,
     );

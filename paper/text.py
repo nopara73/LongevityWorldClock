@@ -7,7 +7,7 @@ from lwc.score import contribution
 from lwc.years import FLOOR
 
 from .metadata import CALCULATOR, FULL, PDF, TOOL, download, reader
-from .steps import GROUPS, STEPS
+from .steps import GROUPS, NUMBER, STEPS, VIEWS
 from .study import LABELS, SIDES, fixed, interval, signed, value
 
 DIRECTION = "We exclude a relationship if any of our 99 sources recommends moving in the opposite direction."
@@ -136,8 +136,17 @@ def readme(info, study):
         steps[number - 1] += (
             f"<br>{description} [{study.survivors[number - 1]:,} biomarkers]({url}) remain."
         )
+    kept = reader(info, VIEWS["repeatability"] + "/kept")
+    steps[NUMBER["repeatability"] - 1] += (
+        "<br>We predict your next reading using either your first result or the population median. "
+        "Your first result must cut the mean absolute error by more than half, with statistical "
+        "support after correcting for multiple tests. "
+        f"[{study.repeat_counts['retain']:,} biomarkers]({kept}) remain."
+    )
     for first, end in zip(GROUPS, [*list(GROUPS)[1:], len(steps) + 1], strict=True):
         parts.append("### " + GROUPS[first])
+        if first == NUMBER["model"]:
+            parts.append("We fitted the published equations using the candidates from Step 13.")
         parts.append("\n".join(steps[first - 1 : end - 1]))
     parts.append(INDIVIDUALIZATION)
     return "\n\n".join(parts) + "\n"
@@ -152,7 +161,7 @@ def screening_readme(original, clock, screening):
     note = (
         f"[Steps 1–13]({screening.url}#inventory) report the current screening "
         f"([PDF]({screening.url}paper.pdf)). "
-        f"The equations above and Steps 14–21 use the "
+        f"The equations above and Steps 14–22 use the "
         f"[{tag} screening]({screening.source.replace('/tree/', '/blob/')}/docs/screen.md)."
     )
     current = original.replace(heading, heading + "\n\n" + note)

@@ -6,7 +6,7 @@ We compare each person’s first reading with the population median as two predi
 
 [All 105 decisions](decisions-14.md) · [Retained IDs](retained-14.json) · [Grip strength](step-14.md#grip-strength) · [Painful losses](step-14.md#painful-losses) · [Timing check](step-14.md#does-the-interval-matter)
 
-This is the working screening step after [verified Step 13](../../research/retained-13.md). The published clock still uses its existing handoff and numbering. This study leaves the earlier steps, equations and scores unchanged.
+The [main study](../../README.md#what-makes-a-longevity-biomarker) reports this test as Step 14. The [published equations](../../docs/model.md) were fitted using the sex-specific candidates from [Step 13](../../research/retained-13.md).
 
 ## Reproduce Step 14
 

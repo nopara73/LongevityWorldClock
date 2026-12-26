@@ -8,6 +8,8 @@ from lwc.names import LABELS as LABELS
 from lwc.score import contribution, evaluate, formula
 from lwc.years import scale_for
 
+from .steps import NUMBER
+
 SIDES = ("men", "women")
 # Concise labels used only where a second line would make a chart too busy.
 SHORT = {135: "ESR", 118: "Urine ACR", 106: "RDW", 7052: "Weight-adjusted waist", 1125: "CRP"}
@@ -111,9 +113,17 @@ class Study:
         self.sides = SIDES
         from lwc.eligibility import verify
         from research.records import released
+        from studies.variation import prediction_report, step14
 
         verify()
         self.evidence = released()
+        # Keep the pooled repeat-visit decisions separate from the sex-specific
+        # evidence that supplied the fitted equations.
+        self.repeats = step14.load()
+        self.retest = {r["metric"]: r for r in self.repeats["rows"]}
+        if set(self.retest) != self.evidence.set(13, 1) | self.evidence.set(13, 2):
+            raise ValueError("Step 14 must cover the union of both Step 13 lists")
+        self.repeat_counts = prediction_report.counts(self.repeats["rows"])
         self.screen = self.evidence.early.screen
         self.catalogue = self.evidence.early.catalogue
         self.screen["ids"] = sorted(r["metric"] for r in self.evidence.early.availability)
@@ -276,12 +286,13 @@ class Study:
         from research.records import probability, why_no_estimate
 
         blocks = {}
-        for step, slug in ((12, "screen"), (13, "direction"), (18, "panel")):
+        for slug in ("screen", "direction", "panel"):
+            step = NUMBER[slug]
             rows = []
             for sex, s in enumerate(SIDES, 1):
                 term = {t["metric"] for t in self[s]["formula"]["terms"]}
                 keys = self[s]["path"]["panels"]["full"]["ids"]
-                if step == 18:
+                if slug == "panel":
                     drop = set(keys) - term
                 else:
                     drop = self.evidence.set(step - 1, sex) - self.evidence.set(step, sex)
@@ -314,7 +325,8 @@ class Study:
                         dict(name=self.names[k], group=s.title(), reason=note, path=f"test/{k}/{s}")
                     )
             blocks[slug] = dict(
-                title="Painful losses" if step != 18 else "Outside the selected panel", rows=rows
+                title="Outside the selected panel" if slug == "panel" else "Painful losses",
+                rows=rows,
             )
         return blocks
 

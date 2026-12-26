@@ -64,6 +64,9 @@ function renderView() {
         ix = chapterOf(i);
         if (i >= gateIx.data && people.includes(side)) document.body.className = s;
         browserPage(i, next, params);
+    } else if (page === repeatChapter.view) {
+        ix = book.chapters.indexOf(repeatChapter);
+        markup = repeatVisits(next);
     } else if (page === "entry" && /^\d+$/.test(next)) {
         ix = 0;
         markup = showEntry(Number(next));
@@ -136,7 +139,7 @@ function renderView() {
             .map(([key, title], index) =>
                 (book.chapters[index].group ? '<div class="groupTitle">' + tex(book.chapters[index].group) + '</div>' : '') +
                 pathLink(
-                    index >= roundNames.length ? key + "/" + s : key,
+                    Object.hasOwn(topics, key) ? key + "/" + s : key,
                     `<b>${String(index + 1).padStart(2, "0")}</b> ${title}`,
                     ix === index,
                 ),

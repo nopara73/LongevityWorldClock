@@ -14,7 +14,7 @@ def criteria(study):
 
     rows = [
         "# How the candidate list narrowed",
-        "Each row links to the rule and its evidence. Until Step 2 we count individual names. From Step 11 a reading can survive for just one sex. The last column counts it once if it survived in either.",
+        "Each row links to the rule and its evidence. Until Step 2 we count individual names. Steps 11–13 test each sex separately and count each biomarker once if it qualifies in either. Step 14 pools both sexes.",
         "| Step | Men | Women | Retained |\n|---|---:|---:|---:|",
     ]
     for i, (name, slug) in enumerate(STEPS[:13], 1):
@@ -24,8 +24,11 @@ def criteria(study):
         rows[-1] += (
             f"\n| [{i}. {name}]({slug}.md) | {record.get('men', '—')} | {record.get('women', '—')} | {count:,} |"
         )
+    name, slug = STEPS[13]
+    rows[-1] += f"\n| [14. {name}]({slug}.md) | — | — | {study.repeat_counts['retain']:,} |"
     rows += [
-        "[Individual decisions](eligibility.md) · [Fitting the score](fitting.md) · [Study design](analysis-plan.md)"
+        "The published equations use the candidates from Step 13.",
+        "[Individual decisions](eligibility.md) · [Fitting the score](fitting.md) · [Study design](analysis-plan.md)",
     ]
     return "\n\n".join(rows) + "\n"
 

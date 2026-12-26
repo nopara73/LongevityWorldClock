@@ -20,13 +20,13 @@ def refits(doc, s):
     y = doc.para(
         y,
         f"Leaving out the {skip} patient cohorts removed {now['linked'] - runs['community']['linked']:,} examination records. "
-        "We repeated Steps 11–21 and compared predictions on people from the remaining studies.",
+        "We repeated Steps 11–13 and 15–22 and compared predictions in the remaining studies.",
     )
     y = doc.para(
         y + 5,
         "We also checked how the choice of guidelines affected selection. Setting aside "
         f"recommendations from {len(SET_ASIDE)} sources (documents {SOURCE_SPAN}) removed {doc_change} measurements at Step 9. We used all the "
-        "cohorts and repeated the remaining steps without seeking substitute recommendations.",
+        "cohorts and refitted the clock without seeking substitute recommendations.",
     )
     alternatives = [
         ("community", "No patient cohorts"),

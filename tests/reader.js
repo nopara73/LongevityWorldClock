@@ -110,7 +110,7 @@ for (const row of laterRows) {
 }
 assert.match(catalogueGrid([["Vitals", 1]], "inventory/backfilled", "category", "defined"),
     /from=defined&amp;category=Vitals/);
-assert.deepEqual(book.chapters.map(c => c.filters), [...Array.from({length:13}, (_, i) => [i]), ...Array.from({length:8},()=>[])]);
+assert.deepEqual(book.chapters.map(c => c.filters), [...Array.from({length:13}, (_, i) => [i]), ...Array.from({length:9},()=>[])]);
 assert.match(showEntry(9206), /href="#test\/7"/);
 assert.match(showEntry(9206), /href="#test\/8"/);
 assert.match(showEntry(13), /href="#entry\/9038"/);
@@ -121,10 +121,25 @@ assert.match(showEntry(9556), /Related measurement table/);
 assert.match(showEntry(9556), /World Falls Guidelines/);
 assert.match(showEntry(9556), /#test\/6850/);
 assert.match(showEntry(9556), /Out · Step 10 · Reviews/);
-assert.deepEqual(book.chapters.flatMap((c,i)=>c.group?[i+1]:[]),[1,3,9,11,14]);
+assert.deepEqual(book.chapters.flatMap((c,i)=>c.group?[i+1]:[]),[1,3,9,11,15]);
 assert.equal(publicView("r12/kept?sex=women"), "step-13/kept?sex=women");
 assert.equal(catRows(gateIx.data,"either","new").length,book.newReviews.length);
-assert.deepEqual(book.chapters.slice(roundNames.length).map(c=>c.view), ["joint","gaps","groups","fit","panel","bends","results","years"]);
+assert.deepEqual(book.chapters.slice(roundNames.length).map(c=>c.view), ["step-14","joint","gaps","groups","fit","panel","bends","results","years"]);
+for (const [group, count] of Object.entries({kept:41, below:39, insufficient:7, untested:18, tested:87, all:105})) {
+    const html = repeatVisits(group);
+    checked(html, "Step 14 " + group);
+    assert.equal((html.match(/href="#test\//g) || []).length, count);
+    assert.match(html, /Step 14 · Repeatability/);
+    assert.match(html, /href="#joint"/);
+    assert.doesNotMatch(html, /\?sex=|\/men"|\/women"/);
+}
+assert.match(repeatVisits("kept"), /href="#test\/106"/);
+assert.match(repeatVisits("kept"), /href="#test\/7074"/);
+assert.doesNotMatch(repeatVisits("kept"), /href="#test\/107"/);
+assert.match(showMetric(107), /href="#step-14\/insufficient"/);
+assert.match(showMetric(30), /href="#step-14\/untested"/);
+assert.equal(chapterLabel("joint","Inputs"), "Step 15 · Inputs");
+assert.equal(chapterLabel("years","Reference years"), "Step 22 · Reference years");
 for (const {page} of book.chapters.slice(1, roundNames.length)) {
     assert.match(painfulLosses(page, "either"), /<summary>Painful losses<\/summary>/);
 }

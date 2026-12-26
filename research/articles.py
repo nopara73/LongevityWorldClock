@@ -434,15 +434,13 @@ Of {total} relationships, we found [opposing advice in {tallies["opposite"]}]({e
 {ending(e, 13)}
 """
     if integrated:
-        return (
-            article.rstrip() + "\n\n[Next → Count the readings behind each biomarker](model.md)\n"
-        )
+        return article.rstrip() + f"\n\n[Next → {TITLES['repeatability']}](repeatability.md)\n"
     return (
         article.rstrip()
         + f"""
 
 The [published equations]({e.source}) use the [screening that produced them]({e.source.replace("/tree/", "/blob/")}/docs/direction.md).
 
-[Continue with the published clock → {e.clock}, Step 14]({e.source.replace("/tree/", "/blob/")}/docs/model.md)
+[Continue with the published clock → {e.clock}, {TITLES["model"]}]({e.source.replace("/tree/", "/blob/")}/docs/model.md)
 """
     )

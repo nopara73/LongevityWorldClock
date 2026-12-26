@@ -8,7 +8,7 @@ GROUPS = {
     3: "What makes a worthwhile target?",
     9: "What makes a credible target?",
     11: "What makes a longevity biomarker?",
-    14: "How do we build the clock?",
+    15: "How do we build the clock?",
 }
 
 # Title, chapter, short navigation label. Lists in the data use zero-based positions.
@@ -26,6 +26,7 @@ CHAPTERS = [
     ("Acquire age and mortality data", "surveys", "Data"),
     ("Require predictive value for mortality", "screen", "Mortality"),
     ("Exclude conflicts with recommendations", "direction", "Medical evidence"),
+    ("Require short-term repeatability", "repeatability", "Repeatability"),
     ("Count the readings behind each biomarker", "model", "Inputs"),
     ("Estimate missing measurements and check the estimates", "missing", "Missing readings"),
     ("Group biomarkers that carry similar information", "groups", "Shared information"),
@@ -37,24 +38,29 @@ CHAPTERS = [
 ]
 STEPS = [(name, page) for name, page, _ in CHAPTERS]
 TITLES = {page: name for name, page in STEPS}
+NUMBER = {page: i for i, (_, page) in enumerate(STEPS, 1)}
+# The paired test pools sexes after the sex-specific screening. It has its own
+# results and no column in the original catalogue of model candidates.
 STEP_FOR = {i: i + 1 for i in range(len(CRITERIA))}
 FILTERS = tuple(label for _, _, label in CHAPTERS[: len(CRITERIA)])
+VIEWS = {
+    "inventory": "inventory",
+    "repeatability": f"step-{NUMBER['repeatability']}",
+    "model": "joint",
+    "missing": "gaps",
+    "groups": "groups",
+    "ranking": "fit",
+    "panel": "panel",
+    "risk-curves": "bends",
+    "performance": "results",
+    "years": "years",
+}
 
 
 def navigation():
     steps = []
     for i, (name, page, tab) in enumerate(CHAPTERS):
-        view = {
-            "inventory": "inventory",
-            "model": "joint",
-            "missing": "gaps",
-            "groups": "groups",
-            "ranking": "fit",
-            "panel": "panel",
-            "risk-curves": "bends",
-            "performance": "results",
-            "years": "years",
-        }.get(page, f"r{i}")
+        view = VIEWS.get(page, f"r{i}")
         steps.append(
             dict(
                 title=name,

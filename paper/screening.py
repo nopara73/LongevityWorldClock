@@ -24,14 +24,15 @@ PAPER_CHAPTERS = {
     11: "cohort",
     12: "peers",
     13: "direction",
-    14: "ranking",
-    15: "missing",
-    16: "grouping",
-    17: "fitting",
-    18: "budget",
-    19: "curve_comparison",
-    20: "direct",
-    21: "reference_years",
+    14: "repeatability",
+    15: "ranking",
+    16: "missing",
+    17: "grouping",
+    18: "fitting",
+    19: "budget",
+    20: "curve_comparison",
+    21: "direct",
+    22: "reference_years",
 }
 
 
@@ -63,7 +64,7 @@ def contents(doc, s):
 
     y = item(107, "front", "Abstract and introduction")
     y = item(y, "clock_comparison", "Comparison of published clocks")
-    ends = {12: "mortality_results", 20: "results", 21: "scorecard_women"}
+    ends = {12: "mortality_results", 21: "results", 22: "scorecard_women"}
     for i, (title, _, _) in enumerate(CHAPTERS, 1):
         if i in GROUPS:
             y = group(y + 6, GROUPS[i])
@@ -677,7 +678,7 @@ def cohort(doc, s):
 
     y = doc.note(
         y + 12,
-        "Pair counts refer to the joint model in Step 17. Step 12 uses individuals. "
+        "Pair counts refer to the joint model in Step 18. Step 12 uses individuals. "
         "Some US follow-up times were altered for privacy [3–6]. We had seen previous results "
         "in both test samples. These comparisons are exploratory.",
     )
@@ -871,4 +872,82 @@ def direction(doc, s):
         y + 45,
         ("Passages and judgments", doc.source("research/medical.md")),
         ("Both readings", doc.source("research/agreement.md")),
+    )
+
+
+def repeatability(doc, s):
+    counts = s.repeat_counts
+    data = s.repeats
+    rdw = s.retest[106]
+    fit = rdw["pooled"]
+    y = doc.begin(
+        header(14),
+        "Predicting a repeat reading",
+        "How much does knowing your first result help us predict your next one? We compared "
+        "two predictions for each person who returned. One used their first result. The other "
+        "gave everyone the population median.",
+    )
+    y = doc.heading(y, "The same people, two predictions")
+    y = doc.para(
+        y,
+        f"For red cell distribution width, the median of {rdw['reference_n']:,} first readings "
+        f"was {rdw['median']:.2f}%. Among {fit['n']} people with both readings, the median missed "
+        f"the second by {fit['population_mae']:.3f} percentage points on average. Using each "
+        f"person’s first reading reduced that error to {fit['personal_mae']:.3f} points, "
+        f"a reduction of {fit['reduction']:.1%}.",
+    )
+    y = doc.para(
+        y + 6,
+        "We chose a reduction of more than half as a meaningful advantage. For each person "
+        "we subtracted the absolute error of the first reading from half the absolute error "
+        "of the median. We used a one-sided paired t-test to ask whether the average "
+        "difference exceeded zero.",
+    )
+    y = doc.table_title(y + 16, "Short-term repeatability across both sexes")
+    y = doc.table(
+        y - 3,
+        ["Requirement", "Biomarkers"],
+        [
+            ["Passed Step 13 in at least one sex", counts["total"]],
+            ["Comparable readings at two visits", counts["tested"]],
+            ["Mean absolute error reduced by more than half", counts["above"]],
+            ["One-sided test passed before correction", counts["nominal"]],
+            ["Retained after correction for multiple tests", counts["retain"]],
+        ],
+        [405, 115],
+        rh=20,
+        emphasis=[4],
+    )
+    y = doc.note(
+        y + 13,
+        f"We applied Benjamini–Hochberg at {data['fdr']:.0%} across all {counts['total']} "
+        f"candidates. The {counts['untested']} untested biomarkers counted as p = 1 for the correction alone.",
+    )
+    platelets = s.retest[107]
+    y = doc.para(
+        y + 15,
+        f"For platelet count, the estimated reduction was {platelets['pooled']['reduction']:.1%}. "
+        f"The one-sided p-value rose from {platelets['pooled']['p']:.3f} to {platelets['q']:.3f} "
+        "after correction. We lacked sufficient evidence to keep it.",
+    )
+    y = doc.heading(y + 17, "Which visits count?")
+    y = doc.para(
+        y,
+        f"NHANES III participants returned after {data['first_day']}–{data['last_day']} days. "
+        "We took each median from all eligible first visits in the development sample. "
+        "For grip, each study supplied its own median and interquartile range from the first "
+        "visit. We divided both readings by that range before pooling the two studies. "
+        "The grip studies covered at most two weeks.",
+    )
+    y = doc.para(
+        y + 6,
+        "We pooled all intervals without adjusting for age or sex. Stable differences between "
+        "groups can strengthen this result. We evaluated repeatability separately from model "
+        "fitting. The published equations use the sex-specific candidates from Step 13.",
+    )
+    bottom(
+        doc,
+        y + 10,
+        ("Method and sources", evidence(doc, 14)),
+        ("All repeat-visit decisions", reader(doc.info, "step-14/all")),
     )

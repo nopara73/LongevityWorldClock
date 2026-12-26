@@ -43,6 +43,7 @@ from .screening import (
     mortality_results,
     practical,
     progression_and_behavior,
+    repeatability,
 )
 from .study import SIDES, dataset, fixed, interval, signed, term_name
 from .text import ABSTRACT
@@ -112,7 +113,7 @@ def ranking(doc, s):
     if len(male["ids"]) != s.screening["consistent"]["men"]:
         raise ValueError("Check which qualifying measurements entered the men’s panel")
     y = doc.begin(
-        header(14),
+        header(15),
         "Counting the required measurements",
         "We sought the fewest readings that would retain 95% of the full panel’s gain in "
         "concordance over chance. We counted each input once, even when several terms in "
@@ -128,7 +129,7 @@ def ranking(doc, s):
     )
     y = doc.para(
         y + 5,
-        f"All {len(male['ids'])} qualifying measurements entered the men’s model. "
+        f"All {len(male['ids'])} measurements that passed Step 13 in men entered their model. "
         f"In women, {len(female['ids'])} of {s.screening['consistent']['women']} entered. The full panels required "
         f"{len(male['fields'])} distinct inputs in men and {len(female['fields'])} in women.",
     )
@@ -171,7 +172,7 @@ def ranking(doc, s):
 
 def grouping(doc, s):
     y = doc.begin(
-        header(16),
+        header(17),
         "The influence of related measurements",
         "A waist measurement and a waist-to-height ratio often carry similar information. "
         "A scoring method that rewards having many versions of a measurement can give "
@@ -247,7 +248,7 @@ def grouping(doc, s):
 
 def fitting(doc, s):
     y = doc.begin(
-        header(17),
+        header(18),
         "Fitting the mortality score",
         "We add one contribution for each term. The fitting target is the order of deaths "
         "within comparable pairs. The score has no unit. A higher total predicts an earlier death.",
@@ -310,7 +311,7 @@ def fitting(doc, s):
 
 def missing(doc, s):
     y = doc.begin(
-        header(15, "Missing measurements"),
+        header(16, "Missing measurements"),
         "Estimating missing measurements",
         "No survey measured the full panel. To compare panels on the same people we first "
         "estimated correlations between tests, then used each person’s recorded readings to "
@@ -412,7 +413,7 @@ def missing(doc, s):
 
 def budget(doc, s):
     y = doc.begin(
-        header(18, "Choosing the panel size"),
+        header(19, "Choosing the panel size"),
         "Selecting the number of inputs",
         "We allowed a loss of up to 5% of the full panel’s gain over chance in exchange for "
         "fewer tests. For example, a full panel with C = 0.70 sets a target of "
@@ -490,7 +491,7 @@ def direct(doc, s):
     else:
         coverage = f"Across both test samples, {complete:,} participants had all the readings needed to check their equation directly."
     y = doc.begin(
-        header(20),
+        header(21),
         "Which predictions can we check directly?",
         coverage,
     )
@@ -611,7 +612,7 @@ def direct(doc, s):
 
 def results(doc, s):
     y = doc.begin(
-        header(20, "Internal test"),
+        header(21, "Internal test"),
         "Validation with estimated inputs",
         "To compare the selected and full panels on identical pairs, we included everyone in "
         "the internal test and estimated missing terms. This comparison can use information "
@@ -1170,6 +1171,7 @@ def pages():
         illustration(screen.duration),
         mortality_results,
         direction,
+        repeatability,
         ranking,
         missing,
         grouping,

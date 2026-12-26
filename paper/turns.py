@@ -25,7 +25,7 @@ def illustration(item):
 
 def curve_comparison(doc, s):
     y = doc.begin(
-        "Step 19   /   Risk curves",
+        "Step 20   /   Risk curves",
         "Bends, plateaus and uncertainty",
         "A curve can get the order right for most people and still point the wrong way at the extremes. We tested the two ends separately.",
     )

@@ -2,25 +2,59 @@
 
 from .curve_checks import bands_table, performance, settings_table
 from .metadata import reader
-from .steps import STEPS
+from .steps import NUMBER, STEPS, TITLES, VIEWS
 from .study import SIDES, interval
+
+
+def repeatability(info, study):
+    """Explain the pooled filter before returning to the published model."""
+    data, counts, rows = study.repeats, study.repeat_counts, study.retest
+    rdw = rows[106]
+    fit = rdw["pooled"]
+    url = reader(info, VIEWS["repeatability"])
+
+    def gain(k, digits=1):
+        return f"{rows[k]['pooled']['reduction']:.{digits}%}"
+
+    return f"""# {TITLES["repeatability"]}
+
+Suppose your first blood test shows a red cell distribution width of 14.5%. What would we predict for your next test? We could use 14.5% again, or we could give everyone the same prediction.
+
+That common prediction was **{rdw["median"]:.2f}%**, the median of {rdw["reference_n"]:,} first readings in the development sample. If your next test came back at 14.7%, your first reading would have missed by 0.2 percentage points and the median by {abs(14.7 - rdw["median"]):.2f} points.
+
+Among the {fit["n"]:,} people with both readings, the median missed by {fit["population_mae"]:.3f} percentage points on average. Using each person’s own first reading cut the error to {fit["personal_mae"]:.3f} points, a **{gain(106)} reduction**.
+
+## How much better is enough?
+
+We chose a reduction of more than half. We took the absolute value of each error so that high and low guesses could never cancel out. We averaged each set of errors before comparing the two averages.
+
+We pooled the sexes and used the original measurements without adjusting for age or sex. For each person we compared the error from their first reading with half the error from the median. We tested the mean difference with a one-sided paired t-test and applied the Benjamini–Hochberg correction at {data["fdr"]:.0%} across all {counts["total"]} candidates. Missing tests counted as p = 1 for this correction alone.
+
+Of the [{counts["tested"]} biomarkers we could test]({url}/tested), {counts["above"]} cleared the numerical threshold and {counts["nominal"]} passed the test before correction. **[{counts["retain"]} biomarkers]({url}/kept) remain.**
+
+NHANES III participants returned after {data["first_day"]}–{data["last_day"]} days. The two grip studies covered {rows[53]["minimum_days"]}–{rows[53]["maximum_days"]} days. We used each grip study’s own first-visit median and divided both visits by its first-visit interquartile range before pooling. Grip strength reduced error by {gain(53)} and combined grip strength by {gain(7074)}. We used every available interval for selection and [checked the effect of timing separately](../studies/variation/step-14.md#does-the-interval-matter).
+
+## Painful losses
+
+- **[{counts["insufficient"]} estimates exceeded half without enough evidence]({url}/insufficient).** Fasting glucose reached {gain(85)}, platelet count {gain(107)} and HDL cholesterol {gain(94, 2)}. Platelet count passed before correction, but its adjusted p-value was {rows[107]["q"]:.3f}.
+- **[{counts["below"]} estimates fell at or below half]({url}/below).** The urine albumin-to-creatinine ratio came close at {gain(118, 2)}. C-reactive protein reached {gain(1125)} and resting heart rate {gain(9)}.
+- **[{counts["untested"]} lacked comparable readings]({url}/untested).** These included calf circumference, the ECG measurements and two-hour glucose. We could draw no conclusion about their repeatability.
+
+[Every decision]({url}/all) · [Further examples and calculations](../studies/variation/step-14.md#painful-losses) · [Data and reproduction instructions](../studies/variation/README.md#reproduce-step-14)
+
+The published equations use the sex-specific candidates from [Step 13](direction.md). This pooled test tells us how well a reading predicts a repeat visit. It does not establish that changing the reading will improve health.
+
+[Next → {TITLES["model"]}](model.md)
+"""
 
 
 def joint(info, study):
     files = {}
 
-    def chapter(step, blocks):
-        title, slug = STEPS[step - 1]
-        nxt, url = STEPS[step]
-        view = {
-            14: "joint",
-            15: "gaps",
-            16: "groups",
-            17: "fit",
-            18: "panel",
-            19: "bends",
-            20: "results",
-        }[step]
+    def chapter(slug, blocks):
+        title = TITLES[slug]
+        nxt, url = STEPS[NUMBER[slug]]
+        view = VIEWS[slug]
         links = " · ".join(f"[{side.title()}]({reader(info, view + '/' + side)})" for side in SIDES)
         files[f"docs/{slug}.md"] = (
             "\n\n".join(
@@ -57,8 +91,9 @@ def joint(info, study):
             ]
         )
     chapter(
-        14,
+        "model",
         [
+            "We fitted the published equations from the sex-specific lists at [Step 13](direction.md). The [repeatability test](repeatability.md) evaluates those candidates separately.",
             "A woman with an 80 cm waist and a height of 160 cm has a waist-to-height ratio of **0.50**. From the same two numbers we can estimate her relative fat mass at **76 − 20 ÷ 0.50 = 36%**.",
             "Those two indices always put women in the same order. We gave them one place in the model, using waist-to-height ratio. Waist circumference itself can still tell us something different.",
             "The reverse happens too. A single urine albumin-to-creatinine ratio requires two laboratory readings.",
@@ -97,7 +132,7 @@ def joint(info, study):
     bp = next(r for r in men["audit"]["one_test"] if r["metric"] == 7)
     c = bp["performance"]["estimates"]
     chapter(
-        15,
+        "missing",
         [
             "No woman in the training sample had both a waist measurement and a blood test called erythrocyte sedimentation rate (ESR). How could we estimate the relationship between them?",
             f"We had **{fg['overlap'][i][k]:,}** women with both waist and serum albumin, and **{fg['overlap'][j][k]:,}** with both ESR and albumin. Albumin gave us one link between the two groups. Combining all the links suggested a correlation of **{fg['completed'][i][j]:.2f}** between waist and ESR.",
@@ -125,7 +160,7 @@ def joint(info, study):
             ]
         )
     chapter(
-        16,
+        "groups",
         [
             "If we added ten copies of the same blood test, the test shouldn’t become ten times as important.",
             "To spot less obvious copies, we compared readings after allowing for age and differences between studies. Two measurements can look similar simply because both rise with age.",
@@ -137,7 +172,7 @@ def joint(info, study):
         ],
     )
     chapter(
-        17,
+        "ranking",
         [
             "We need a single score for each person. We add up the contributions from their measurements. A higher score predicts earlier death.",
             "Step 12 tested each reading separately. Here the other measurements matter. For example, once we know someone’s hip circumference, their waist-to-hip ratio can tell us something about their waist.",
@@ -178,7 +213,7 @@ def joint(info, study):
             omitted.append(f"**{side.title()}** · " + ", ".join(links))
     target = 0.5 + 0.95 * (path["full_oof"] - 0.5)
     chapter(
-        18,
+        "panel",
         [
             "If a panel ranks 70% of pairs correctly, it improves on chance by 20 percentage points. Keeping 95% of that gain means ranking at least **69%** correctly.",
             "We searched for the smallest panel to clear that bar. We used five-fold cross-validation. Each fifth of the development sample took a turn as the test group while the other four supplied the fitted panels.",
@@ -209,7 +244,7 @@ def joint(info, study):
             ]
         )
     chapter(
-        19,
+        "risk-curves",
         [
             "A reading can be a poor sign at both extremes. It can also stop telling us much beyond a certain point. A straight line can’t express either pattern.",
             "We held the selected measurements fixed. For each curve we tried five degrees of smoothing. A change near the middle of the distribution would affect many more people than a change at either end. To give the ends a fair test, we gave equal importance to comparisons at the low end, in the middle and at the high end where all three were available.",
@@ -285,7 +320,7 @@ def joint(info, study):
             ]
         )
     chapter(
-        20,
+        "performance",
         [
             "We set aside people before fitting the equations. The most direct test uses only those who supplied every reading the calculator asks for.",
             "### With every input measured",
