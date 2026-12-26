@@ -432,6 +432,8 @@ Just because people with higher readings lived longer doesn’t mean raising you
 
 We checked the [{len(e.early.catalogue["docs"])} sources from Step 9](recognition.md#guidelines-and-recommendations) separately for men and women. We excluded a finding only when a source recommended the opposite direction over the same range of values.
 
+We don’t have to decide who’s right. The disagreement itself is enough to exclude the finding.
+
 ### Painful losses
 
 {conflicts(e)}
