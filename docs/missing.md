@@ -1,52 +1,30 @@
 # Estimate missing measurements and check the estimates
 
-Some studies measured [waist circumference](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.5#test/20). Another measured how fast red blood cells settle in a tube, a blood test called the [erythrocyte sedimentation rate](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.5#test/135) (ESR).
+No woman in the training sample had both a waist measurement and a blood test called erythrocyte sedimentation rate (ESR). How could we estimate the relationship between them?
 
-**No woman in the training data had both.**
-
-Another blood test, serum albumin, gave us a way to connect the two.
-
-| Measurements recorded together | Women |
-|---|---:|
-| Waist and ESR | 0 |
-| Waist and albumin | 17,820 |
-| ESR and albumin | 4,007 |
-
-We used albumin and other shared measurements to estimate how the missing tests might vary together. For each person, we worked out a range of plausible readings and averaged the points they’d add to the score.
+We had **17,820** women with both waist and serum albumin, and **4,007** with both ESR and albumin. Albumin gave us one link between the two groups. Combining all the links suggested a correlation of **0.19** between waist and ESR.
 
 ### How close did we get?
 
-We tried to predict who died first in pairs drawn from 12,033 men. First we used their recorded [BMI](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.5#test/27). Then we hid those readings, estimated them from other tests and tried again on the same pairs.
+We hid correlations we could measure, then tried three ways to recover them. We assumed zero, made the smallest adjustments needed to fit the correlations together, or used links through shared tests. The table gives the average absolute error. Smaller is better.
 
-| What we used | Predictions correct |
-|---|---:|
-| Actual measurement | 56.1% |
-| Estimate from other tests | 54.8% |
+| Sex | Hidden | Entries | Assume zero | Adjust together | Shared tests |
+|---|---:|---:|---:|---:|---:|
+| Men | Individual correlations | 3927 | 0.132 | 0.070 | 0.040 |
+| Men | Links between groups | 3357 | 0.112 | 0.099 | 0.053 |
+| Women | Individual correlations | 3860 | 0.155 | 0.078 | 0.044 |
+| Women | Links between groups | 3293 | 0.131 | 0.115 | 0.049 |
 
-We can check an estimate against a reading we deliberately hid. We can’t do that for waist and ESR. No one measured them together in these women.
+For a missing test, we estimated a range of plausible readings from the tests that person did have. We averaged the score contributions across that range. On a U-shaped curve, a single average reading can hide risk at both ends.
 
-<details>
-<summary>How well could we recover relationships between tests?</summary>
+### What an estimate can borrow
 
-A correlation near +1 means two measurements tend to rise together. Near −1 they move in opposite directions. Zero means there’s no straight-line relationship.
+We hid systolic blood pressure in men. The correlation between measured and estimated pressure was **0.40**. Yet pressure ranked **53.5%** of comparable pairs correctly when measured and **57.5%** when estimated. Other readings used to estimate pressure carry survival information of their own.
 
-For waist and ESR we estimated a correlation of 0.18 on the scale used for fitting. Other values could fit the available data too. The estimate assumes that relationships carry across studies.
+That is why we report results on complete records separately. **The calculator requires every input.**
 
-We hid correlations we could measure, first one at a time, then in groups to mimic studies that skipped a whole set of tests. The table shows average absolute errors. Estimating 0.33 for a known correlation of 0.40 gives an error of 0.07.
+[How we estimate missing values](fitting.md#fit-two-correlation-matrices-on-each-training-sample)
 
-| | Unknown correlations | Hide one at a time | Hide a group | Hide a group and assume zero |
-|---|---:|---:|---:|---:|
-| Men | 10 | 0.033 | 0.060 | 0.189 |
-| Women | 38 | 0.035 | 0.062 | 0.201 |
-
-In the individual test above, the correlation between the measured and estimated readings was 0.89. Other tests can supply clues about mortality that the original reading lacks. We report results for [people with every reading measured](performance.md) separately.
-
-[How we estimated missing relationships](fitting.md#fit-two-correlation-matrices-on-each-training-sample)
-
-</details>
-
-We used estimates for research. **The calculator requires every reading.**
-
-Explore the evidence · [Men](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.5#gaps/men) · [Women](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.5#gaps/women)
+Explore the evidence · [Men](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-26.1#gaps/men) · [Women](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-26.1#gaps/women)
 
 [Next → Group biomarkers that carry similar information](groups.md)

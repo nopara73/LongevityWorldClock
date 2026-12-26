@@ -1,56 +1,30 @@
 # Find how few readings keep 95% of the gain over chance
 
-The full men’s equation needs 35 readings. How much would we lose if we asked for just 14?
+If a panel ranks 70% of pairs correctly, it improves on chance by 20 percentage points. Keeping 95% of that gain means ranking at least **69%** correctly.
 
-During development, the full equation got **65.67%** of the comparisons right. Guessing would get 50%. That gives us **15.67 percentage points** to work with.
+We searched for the smallest panel to clear that bar. We used five-fold cross-validation. Each fifth of the development sample took a turn as the test group while the other four supplied the fitted panels.
 
-We decided to keep at least 95% of that gain. For men, that meant getting **64.89%** of the comparisons right.
+At each budget we compared panels on the same participants, estimating missing readings. The 90%, 95% and 99% columns give the first budget that reached each target.
 
-### Where we crossed the line
+| Sex | Full C | 90% | **95%** | 99% | Selected C | Gain kept |
+|---|---:|---:|---:|---:|---:|---:|
+| Men | 0.6724 | 12 | 22 | 38 | 0.6642 | 95.22% |
+| Women | 0.6618 | 19 | 27 | 34 | 0.6544 | 95.37% |
 
-We tried different combinations at each size. We compared them on the same people, [estimating missing readings](missing.md) where necessary.
+For men, the full panel scored 0.6724, so the target was 0.50 + 0.95 × (0.6724 − 0.50) ≈ **0.6638**.
 
-| | Full equation | Target | Just short | First to reach it |
-|---|---:|---:|---:|---:|
-| [Men](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.5#panel/men) | 65.67% | 64.89% | 13 readings · 64.82% | **14 readings · 64.93%** |
-| [Women](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.5#panel/women) | 64.38% | 63.67% | 16 readings · 63.22% | **17 readings · 63.76%** |
+The search tried promising combinations and swaps. A smaller combination may exist. We also used the development records to screen individual biomarkers, so we checked the chosen panels again on people held out from the start.
 
-**We chose 14 readings for men and 17 for women.** These were the smallest sets we found. We didn’t try every possible combination.
+[Every budget and input list](full-results.md) · [Selected readings](measurements.md)
 
-The choice of 95% matters. Here’s how many readings we’d need to keep more or less of the gain.
+### Finalists left out of the shorter equations
 
-| | 90% | 95% | 99% | Full equation |
-|---|---:|---:|---:|---:|
-| Men | 8 | 14 | 26 | 35 |
-| Women | 12 | 17 | 20 | 36 |
+These biomarkers made at least one of the five training panels at the chosen budget. The counts show how often. Other combinations took their place when we repeated the search on all development records.
 
-These results helped us choose the equations. [Step 20](performance.md) shows how much of the gain we kept when we tested them on other people.
+**Men** · [Serum C-peptide](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-26.1#test/847/men) (3/5), [Systolic blood pressure (resting mean)](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-26.1#test/7/men) (3/5), [FEV₁ (best baseline value)](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-26.1#test/81/men) (2/5), [Serum lactate dehydrogenase](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-26.1#test/965/men) (2/5), [Chloride](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-26.1#test/113/men) (1/5), [Serum phosphorus](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-26.1#test/850/men) (1/5)
 
-<details>
-<summary>How we searched for combinations</summary>
+**Women** · [Thigh circumference](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-26.1#test/29/women) (3/5), [Waist circumference](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-26.1#test/20/women) (3/5), [Waist-to-thigh circumference ratio](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-26.1#test/7048/women) (3/5), [Creatinine](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-26.1#test/109/women) (2/5), [Hemoglobin A1c](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-26.1#test/87/women) (2/5), [Serum iron](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-26.1#test/127/women) (2/5), [Absolute Neutrophil Count](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-26.1#test/974/women) (1/5), [Corrected QT interval](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-26.1#test/545/women) (1/5), [Homocysteine](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-26.1#test/960/women) (1/5), [International normalized ratio](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-26.1#test/7234/women) (1/5), [QT interval](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-26.1#test/691/women) (1/5), [Total protein](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-26.1#test/124/women) (1/5)
 
-At each size we kept up to ten promising sets and tried swapping readings in and out. We could drop a reading even if it had been part of the best smaller set.
-
-We fitted each leading combination on four groups and scored it on the fifth. All five groups took a turn. They also helped us screen the individual biomarkers and decide how strongly to discourage large weights and sharp bends. That can make these results optimistic.
-
-Once we chose the number of readings, we repeated the search at that size using everyone in the development sample to select the final inputs.
-
-[Every size and selected combination](full-results.md) · [Search method](fitting.md#find-a-small-set-of-readings)
-
-</details>
-
-A test can predict well on its own and add little to a combination. The percentages below come from testing each biomarker alone, on the people who had it measured.
-
-Explore the evidence · [Men](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.5#panel/men) · [Women](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.5#panel/women)
-
-## Finalists left out of the shorter equations
-
-- [Grip strength](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.5#test/53/men) (men) — Used alone, it got 60.2% right across 3,089 pairs.
-- [Combined handgrip strength](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.5#test/7074/men) (men) — Used alone, it got 66.9% right across 923 pairs.
-- [Systolic blood pressure (resting mean)](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.5#test/7/men) (men) — Used alone, it got 54.1% right across 44,725 pairs.
-- [Hemoglobin A1c](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.5#test/87/men) (men) — Used alone, it got 56.9% right across 29,237 pairs.
-- [C-reactive protein (CRP / hs-CRP)](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.5#test/1125/men) (men) — Used alone, it got 58.1% right across 27,153 pairs.
-- [FEV₁ (best baseline value)](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.5#test/81/women) (women) — Used alone, it got 61.9% right across 18,664 pairs.
-- [Forced vital capacity (best baseline value)](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.5#test/82) (both sexes) — Used alone, it got 58.8% right across 18,838 pairs in men and 60.4% right across 18,575 pairs in women.
+Explore the evidence · [Men](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-26.1#panel/men) · [Women](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-26.1#panel/women)
 
 [Next → Check for U-shaped curves and plateaus](risk-curves.md)

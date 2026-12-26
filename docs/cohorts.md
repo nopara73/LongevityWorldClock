@@ -1,60 +1,58 @@
 # Who contributed to the study?
 
-> This page describes the [v2026-12-25.5 clock](https://github.com/nopara73/LongevityWorldClock/tree/v2026-12-25.5). For the current screening through Step 13, see the [survival study](../research/README.md).
-
-A participant can contribute to a study of one biomarker and have no measurement of another. Even with the right reading and follow-up, some people have no peer of the same age and sex in their study to compare with.
+Each study supplied a different set of measurements. We pooled individual readings for the single-biomarker screen. When fitting the combined score we compared survival within each study wave, separately for men and women.
 
 The first two numeric columns count examinations at ages 20–79. A link requires both vital status and a follow-up time. The last four columns cover the joint development sample only. The 2015–18 US surveys supplied a later test. For survival ranking we compare people within the same study and wave.
 
-[Examine enrollment and follow-up](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.5#surveys) · [All studies and their roles](surveys.md#databases) · [Selection and uncertainty](criteria.md)
+[Examine enrollment and follow-up](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-26.1#surveys) · [All studies and their roles](surveys.md#databases) · [Selection and uncertainty](criteria.md)
 
 | Study | Examined | Linked | Men | Pairs | Women | Pairs |
 |---|---:|---:|---:|---:|---:|---:|
-| NHANES I and NHEFS · 1971–75 | 14,407 | 13,860 | 3,891 | 109,612 | 5,725 | 126,134 |
-| NHANES II · 1976–80 | 11,886 | 9,250 | 3,108 | 59,687 | 3,411 | 46,754 |
-| NHANES III · 1988–94 | 15,342 | 15,332 | 4,978 | 103,551 | 5,718 | 106,722 |
-| Continuous NHANES · 1999–2014 | 38,738 | 38,677 | 13,081 | 42,993 | 14,057 | 32,707 |
+| NHANES I and NHEFS · 1971–75 | 14,407 | 13,860 | 3,891 | 4,954,442 | 5,725 | 6,950,049 |
+| NHANES II · 1976–80 | 11,886 | 9,250 | 3,108 | 2,286,480 | 3,411 | 1,794,804 |
+| NHANES III · 1988–94 | 15,342 | 15,332 | 4,975 | 8,068,933 | 5,718 | 8,984,232 |
+| Continuous NHANES · 1999–2014 | 38,738 | 38,677 | 13,064 | 3,066,756 | 14,059 | 2,539,896 |
 | Continuous NHANES · 2015–18 | 10,014 | 9,966 | 0 | 0 | 0 | 0 |
-| CRELES, original cohort · 2004–06 | 1,771 | 1,771 | 585 | 6,664 | 677 | 7,586 |
-| CRELES, retirement cohort · 2010–11 | 2,788 | 2,788 | 768 | 4,959 | 1,197 | 8,220 |
-| Hidaka · 1993 | 1,088 | 1,088 | 317 | 594 | 435 | 545 |
-| Nomura · 2014 | 1,475 | 1,475 | 465 | 627 | 569 | 726 |
-| Olmsted County free light chain study · 1995–2003 | 7,109 | 7,109 | 1,879 | 6,074 | 0 | 0 |
-| Health ABC energy expenditure substudy · 1997–2000 | 298 | 292 | 64 | 77 | 0 | 0 |
-| Flemish dialysis cohort · 2016–18 | 84 | 84 | 37 | 8 | 0 | 0 |
-| MUSIC · 2003–04 | 919 | 919 | 460 | 1,449 | 155 | 137 |
+| CRELES, original cohort · 2004–06 | 1,771 | 1,771 | 585 | 131,460 | 677 | 152,069 |
+| CRELES, retirement cohort · 2010–11 | 2,788 | 2,788 | 768 | 58,485 | 1,197 | 98,293 |
+| Hidaka · 1993 | 1,088 | 1,088 | 317 | 17,445 | 435 | 18,758 |
+| Nomura · 2014 | 1,475 | 1,475 | 465 | 16,592 | 569 | 15,526 |
+| Olmsted County free light chain study · 1995–2003 | 7,109 | 7,109 | 1,879 | 215,317 | 2,158 | 241,022 |
+| Health ABC energy expenditure substudy · 1997–2000 | 298 | 292 | 64 | 565 | 71 | 432 |
+| Flemish dialysis cohort · 2016–18 | 84 | 84 | 37 | 325 | 20 | 82 |
+| MUSIC · 2003–04 | 919 | 919 | 460 | 48,783 | 155 | 4,486 |
 | Houston Alzheimer’s center · 1989–2008 | 719 | 719 | 0 | 0 | 0 | 0 |
-| Shinshu IMPACT-ABI · 2005–12 | 2,578 | 2,578 | 1,333 | 5,609 | 469 | 463 |
-| Birmingham chronic kidney disease study · 2011–14 | 408 | 407 | 159 | 70 | 94 | 7 |
+| Shinshu IMPACT-ABI · 2005–12 | 2,578 | 2,578 | 1,340 | 164,325 | 469 | 13,691 |
+| Birmingham chronic kidney disease study · 2011–14 | 408 | 407 | 159 | 2,797 | 94 | 453 |
 | Kitano Hospital echocardiography series · 2013 | 3,557 | 3,556 | 0 | 0 | 0 | 0 |
-| MIMIC-IV demonstration cohort · 2008–19 | 84 | 84 | 17 | 1 | 9 | 0 |
-| Goiânia Older Adult Project · 2008 | 371 | 318 | 73 | 73 | 133 | 223 |
-| Utano Parkinson’s cohort · 2004–2007 | 276 | 276 | 73 | 30 | 116 | 47 |
-| Swiss community-acquired pneumonia trial · 2009–2013 | 356 | 356 | 152 | 1 | 0 | 0 |
-| Tongji Hospital COVID-19 cohort · 2020 | 126 | 123 | 49 | 9 | 41 | 0 |
+| MIMIC-IV demonstration cohort · 2008–19 | 84 | 84 | 17 | 31 | 11 | 10 |
+| Goiânia Older Adult Project · 2008 | 371 | 318 | 70 | 1,517 | 133 | 4,815 |
+| Utano Parkinson’s cohort · 2004–2007 | 276 | 276 | 73 | 665 | 116 | 1,329 |
+| Swiss community-acquired pneumonia trial · 2009–2013 | 356 | 356 | 152 | 47 | 92 | 8 |
+| Tongji Hospital COVID-19 cohort · 2020 | 126 | 123 | 49 | 346 | 41 | 48 |
 
 ## Where the comparisons came from
 
-We scaled the weights within each sample. Large surveys with many same-age pairs can dominate the result. Each percentage below is the share of total training pair weight for that sex. Recruitment through clinics can also change what a high reading means.
+We scaled the weights within each sample. Large surveys with many comparable pairs can dominate the result. Each percentage below is the share of total training pair weight for that sex. Recruitment through clinics can also change what a high reading means.
 
 | Training sample | Men | Pair weight | Women | Pair weight |
 |---|---:|---:|---:|---:|
-| NHANES III & 1999–2014 | 18,059 | 49.7% | 19,775 | 47.8% |
-| Other US studies | 8,959 | 41.6% | 9,145 | 45.7% |
-| Costa Rica | 1,353 | 4.9% | 1,874 | 5.6% |
-| Japan | 2,188 | 3.1% | 1,589 | 0.7% |
-| Belgium | 37 | 0.0% | 0 | 0.0% |
+| NHANES III & 1999–2014 | 18,039 | 55.6% | 19,777 | 52.3% |
+| Other US studies | 8,959 | 39.7% | 11,376 | 44.9% |
+| Costa Rica | 1,353 | 2.1% | 1,874 | 2.2% |
+| Japan | 2,195 | 2.0% | 1,589 | 0.4% |
+| Belgium | 37 | 0.0% | 20 | 0.0% |
 | United Kingdom | 159 | 0.0% | 94 | 0.0% |
-| Switzerland | 152 | 0.0% | 0 | 0.0% |
+| Switzerland | 152 | 0.0% | 92 | 0.0% |
 | China | 49 | 0.0% | 41 | 0.0% |
-| Brazil | 73 | 0.0% | 133 | 0.1% |
-| Spain | 460 | 0.6% | 155 | 0.1% |
+| Brazil | 70 | 0.0% | 133 | 0.0% |
+| Spain | 460 | 0.5% | 155 | 0.0% |
 
 NHANES III and eight continuous cycles through 2014 also supplied the reference for years, along with two later cycles. Other US studies include NHANES I and II.
 
 ## Follow-up in clinical cohorts
 
-A sample of patients can tell us which readings distinguish people who already have the same diagnosis. It need not represent people without that diagnosis. We kept the cohorts separate when forming pairs and repeated [the whole analysis without the clinical cohorts](sensitivity.md).
+A sample of patients can tell us which readings distinguish people who already have the same diagnosis. It need not represent people without that diagnosis. Step 12 pools individual records. When fitting the combined score we form pairs within each study wave. We checked [which measurements still have data outside clinical cohorts](sensitivity.md).
 
 Two inpatient studies, in Switzerland and China, recorded death and length of stay. For people who left hospital alive we stopped at discharge. We made no assumption that they survived beyond that date. Discharge can depend on a patient’s condition, so comparisons inside hospital can differ systematically from longer follow-up.
 
@@ -62,9 +60,9 @@ We used the time from measurement to the last known observation or death, respec
 
 ## Linkage and measurement conditions
 
-### What counts as the same age?
+### Age at examination
 
-We matched age in completed years at the baseline visit. In NHANES III and the 1999–2010 surveys, we used examination age in months when available. A birthday between the interview and the exam can change the match. In the later US surveys, the [public adult age](https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/DEMO_J.htm#RIDAGEYR) refers to screening, so we could miss that birthday. Everyone aged 80 or more in those files has the same recorded age. We couldn’t make single-year comparisons there. We used ages 20–79 for fitting and checked [younger and older adults](interpretation.md) separately where we knew their ages.
+We used age at the baseline visit, retaining months where available. In NHANES III and the 1999–2010 surveys the examination could be months after the interview. In later US surveys, the [public adult age](https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/DEMO_J.htm#RIDAGEYR) refers to screening, so we could miss that birthday. Everyone aged 80 or more in those files has the same recorded age. We couldn’t make single-year comparisons there. We used ages 20–79 for fitting and checked [younger and older adults](interpretation.md) separately where we knew their ages.
 
 ### NHANES I and NHEFS · United States · 1971–75
 
@@ -248,18 +246,6 @@ The [INCART recordings](https://physionet.org/content/incartdb/1.0.0/) have refe
 
 ### Mayo liver cohort
 
-The [Mayo Clinic series](https://stat.ethz.ch/R-manual/R-devel/library/survival/html/pbc.html) followed 418 people with primary biliary cholangitis and recorded 161 deaths. We treated liver transplant as the end of observation. We couldn’t rule out overlap with the Olmsted County sample, so these records played no part in selecting or fitting the clock.
-
-We checked how the individual curves that passed Step 12 ranked patients of the same age and sex here. We applied the curves unchanged. The table includes every such curve we could check using albumin, bilirubin, total cholesterol and triglycerides.
-
-| Reading | Sex | People | Deaths | Pairs | C (95% CI) |
-|---|---|---:|---:|---:|---:|
-| [Total cholesterol](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.5#test/95/men) | Men | 35 | 21 | 6 | 0.500  (0.051, 0.949) |
-| [Total bilirubin](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.5#test/122/men) | Men | 44 | 24 | 8 | 0.562  (0.059, 0.964) |
-| [Albumin](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.5#test/123/men) | Men | 44 | 24 | 8 | 0.812  (0.229, 0.984) |
-| [Albumin](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.5#test/123/women) | Women | 374 | 137 | 929 | 0.718  (0.649, 0.778) |
-| [Triglycerides (routine serum panel)](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.5#test/1235/women) | Women | 247 | 92 | 379 | 0.649  (0.549, 0.738) |
-
-Only a few pairs of men could be compared. In women, both intervals were above chance. These intervals treat the curves as fixed, with no correction across these checks. The results concern people with this particular illness and do not validate the complete clock.
+We could not rule out overlap between the [Mayo Clinic series](https://stat.ethz.ch/R-manual/R-devel/library/survival/html/pbc.html) and the Olmsted County sample. We excluded the former from screening, model fitting and validation.
 
 [Return to data availability](surveys.md) · [Check the individual comparisons](eligibility.md) · [Sensitivity to study selection](sensitivity.md)

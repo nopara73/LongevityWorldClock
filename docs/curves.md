@@ -1,333 +1,630 @@
-# What do the curves say?
+# Checking the shape of each contribution
 
-23 of 37 fitted terms change direction within the measured range. A turning point in one term need not be the lowest point in the score. It can also move when we repeat the fit.
-
-## Two ways an isolated curve can mislead
-
-**Waist in the women’s equation.** One tape reading enters the score five times. In the women’s example, changing waist from 78 to 88 cm moves the waist term from −0.0311 to −0.0101. All five waist terms together go from −0.3073 to +0.0164. The total score changes by +0.3237. See the [equation and worked calculations](women.md).
-
-**Red cell distribution width.** The fitted term turned in 1 of five refits in men and 5 of five in women. The refits share most of their participants. Even a recurring bend cannot establish a clinical target.
-
-## What changed when we allowed more bending?
-
-We gave the three comparisons equal weight and took the smoothest setting within one standard error of the best. We changed the penalty on 1 terms in men and 3 in women. Compared with a common penalty, the change in internal test C was −0.0021  (−0.0056, +0.0014) in men and −0.0005  (−0.0022, +0.0012) in women (95% CIs).
+We compared a common smoothing penalty with separate penalties for each curve. In each row the first and second models score the same people. Positive differences favor separate penalties. A dash means there was no comparable pair.
 
 | Sex | Check | People | Deaths | Pairs | Shared C | Separate penalties · C | Paired change (95% CI) |
 |---|---|---:|---:|---:|---:|---:|---:|
-| Men | Internal | 13,449 | 3,612 | 63,619 | 0.6460 | 0.6438 | −0.0021  (−0.0056, +0.0014) |
-| Men | Internal, any outer value | 13,449 | 3,612 | 45,080 | 0.6787 | 0.6763 | −0.0025  (−0.0074, +0.0025) |
-| Men | Internal, all inputs measured | 2,418 | 453 | 3,978 | 0.7082 | 0.7064 | −0.0017  (−0.0125, +0.0090) |
-| Men | Internal, measured with outer value | 2,418 | 453 | 3,727 | 0.7270 | 0.7254 | −0.0016  (−0.0138, +0.0106) |
-| Men | Later | 4,798 | 162 | 5,421 | 0.7082 | 0.7064 | −0.0017  (−0.0082, +0.0047) |
-| Men | Later, any outer value | 4,798 | 162 | 5,171 | 0.7135 | 0.7127 | −0.0008  (−0.0073, +0.0057) |
+| Men | Internal | 13,443 | 3,610 | 3,575,298 | 0.6562 | 0.6577 | +0.0015  (−0.0033, +0.0063) |
+| Men | Internal, any outer value | 13,443 | 3,610 | 3,240,977 | 0.6663 | 0.6680 | +0.0017  (−0.0034, +0.0069) |
+| Men | Internal, all inputs measured | 0 | 0 | 0 | — | — | — |
+| Men | Internal, measured with outer value | 0 | 0 | 0 | — | — | — |
+| Men | Later | 4,795 | 162 | 343,474 | 0.6611 | 0.6563 | −0.0048  (−0.0192, +0.0096) |
+| Men | Later, any outer value | 4,795 | 162 | 333,216 | 0.6555 | 0.6508 | −0.0047  (−0.0193, +0.0098) |
 | Men | Later, all inputs measured | 0 | 0 | 0 | — | — | — |
 | Men | Later, measured with outer value | 0 | 0 | 0 | — | — | — |
-| Women | Internal | 14,013 | 2,701 | 60,264 | 0.6128 | 0.6123 | −0.0005  (−0.0022, +0.0012) |
-| Women | Internal, any outer value | 14,013 | 2,701 | 46,610 | 0.6411 | 0.6408 | −0.0003  (−0.0020, +0.0014) |
+| Women | Internal | 15,011 | 2,910 | 3,771,004 | 0.6401 | 0.6384 | −0.0017  (−0.0033, −0.0001) |
+| Women | Internal, any outer value | 15,011 | 2,910 | 3,531,040 | 0.6443 | 0.6425 | −0.0017  (−0.0033, −0.0002) |
 | Women | Internal, all inputs measured | 0 | 0 | 0 | — | — | — |
 | Women | Internal, measured with outer value | 0 | 0 | 0 | — | — | — |
-| Women | Later | 5,158 | 81 | 2,820 | 0.7451 | 0.7433 | −0.0018  (−0.0097, +0.0061) |
-| Women | Later, any outer value | 5,158 | 81 | 2,619 | 0.7473 | 0.7454 | −0.0019  (−0.0103, +0.0065) |
+| Women | Later | 5,158 | 81 | 188,166 | 0.7740 | 0.7730 | −0.0010  (−0.0046, +0.0026) |
+| Women | Later, any outer value | 5,158 | 81 | 183,806 | 0.7776 | 0.7762 | −0.0014  (−0.0050, +0.0022) |
 | Women | Later, all inputs measured | 0 | 0 | 0 | — | — | — |
 | Women | Later, measured with outer value | 0 | 0 | 0 | — | — | — |
 
-The settings tables count how many of five development refits show any turn. A high count does not establish the location or importance of a minimum. The refits use overlapping data.
+The internal test includes people with estimated measurements except where indicated. The 95% intervals condition on the selected curves. Tail comparisons can be especially imprecise.
 
-## How the choices were made
+## Choices made in development
 
-A smaller penalty allows more bending. We tried the shared penalty and four successive tenfold reductions. Each row compares models where only that term's penalty changes. We averaged concordance over three regions with equal weight, using only development folds and measured values for the term. The last column describes the joint fit. See [the selection rule](risk-curves.md) and [panel sizes](panel.md).
+For every term we split comparisons into three groups. Low and high compare a reading beyond the corresponding outer knot with one in the middle. Middle compares two central readings. We required the term to be observed in both people. When a group had comparisons in fewer than two folds, we retained the shared penalty. Otherwise each group had equal weight.
 
-### Men
+The final column records interior turning points and flat tails. We also counted how many of five refits had a turn. Those refits overlap and a turn can move or change direction.
 
-| Measurement | Penalty | Low pairs | Middle pairs | High pairs | Shared C | Chosen C | Turns in 5 refits | Final shape |
-|---|---:|---:|---:|---:|---:|---:|---:|---|
-| Resting pulse | 10 | 2,589 | 30,088 | 6,039 | 0.6967 | 0.6967 | 1/5 | Flat at low end |
-| Waist | 10 | 2,243 | 23,708 | 2,342 | 0.7122 | 0.7122 | 5/5 | min at 95.07 cm |
-| BMI | 10 | 7,813 | 51,735 | 3,546 | 0.6820 | 0.6820 | 5/5 | min at 27.08 kg/m² |
-| Upper arm circumference | 10 | 10,367 | 48,028 | 2,930 | 0.6877 | 0.6877 | 5/5 | min at 35.08 cm |
-| Waist / height | 10 | 2,014 | 23,245 | 2,774 | 0.7292 | 0.7292 | 5/5 | min at 0.51 ratio |
-| FEV1 | 10 | 3,763 | 14,152 | 481 | 0.6979 | 0.6979 | 0/5 | Flat at high end |
-| Peak flow | 10 | 3,588 | 14,916 | 766 | 0.7257 | 0.7257 | 0/5 | Flat at high end |
-| Hematocrit | 10 | 8,509 | 42,162 | 6,007 | 0.6761 | 0.6761 | 5/5 | min at 43.69 % |
-| RDW | 10 | 815 | 19,589 | 5,766 | 0.6900 | 0.6900 | 1/5 | Flat at low end |
-| Urine ACR | 10 | 3,628 | 17,773 | 5,307 | 0.7111 | 0.7111 | 0/5 | Flat at low end |
-| Alkaline phosphatase | 0.1 | 1,016 | 18,467 | 5,826 | 0.7043 | 0.7067 | 5/5 | min at 55.28 U/L |
-| Serum albumin | 10 | 11,879 | 34,218 | 3,073 | 0.6608 | 0.6608 | 1/5 | Flat at high end |
-| GGT | 10 | 836 | 8,864 | 1,902 | 0.7334 | 0.7334 | 0/5 | Flat at low end |
-| Body shape index | 10 | 1,666 | 20,771 | 4,438 | 0.6873 | 0.6873 | 2/5 | Flat at low end |
-| Conicity index | 10 | 1,669 | 21,718 | 3,636 | 0.6886 | 0.6886 | 2/5 | Flat at low end |
-| Weight-adjusted waist | 10 | 1,494 | 21,250 | 4,411 | 0.6946 | 0.6946 | 0/5 | Flat at low end |
-| GNRI | 10 | 10,057 | 34,639 | 2,701 | 0.6634 | 0.6634 | 0/5 | Flat at high end |
+[Details of the fitting procedure](fitting.md#let-each-selected-term-choose-how-much-to-bend)
 
-[All grid and fold results](../results/curvature-men.json) · [Shared smoothing](../results/formula-shared-men.json) · [Tuned equation](men.md) · [Holdout audit](../results/audit-men.json)
-
-### Women
+## Men
 
 | Measurement | Penalty | Low pairs | Middle pairs | High pairs | Shared C | Chosen C | Turns in 5 refits | Final shape |
 |---|---:|---:|---:|---:|---:|---:|---:|---|
-| Systolic pressure | 0.1 | 1,978 | 29,176 | 8,670 | 0.6690 | 0.6690 | 5/5 | min at 111.99 mmHg, max at 124.24 mmHg, min at 126.79 mmHg |
-| Resting pulse | 0.001 | 2,651 | 27,404 | 4,660 | 0.6828 | 0.6830 | 4/5 | min at 63.05 beats/min, max at 78.87 beats/min, min at 82.95 beats/min |
-| Waist | 0.1 | 1,500 | 23,191 | 2,772 | 0.6857 | 0.6857 | 5/5 | min at 78.35 cm |
-| Upper arm circumference | 0.1 | 6,364 | 50,155 | 5,300 | 0.6676 | 0.6676 | 5/5 | min at 29.39 cm, max at 30.39 cm, min at 34.66 cm |
-| Waist / height | 0.1 | 1,313 | 22,604 | 3,315 | 0.6861 | 0.6861 | 2/5 | Flat at low end |
-| Peak flow | 0.1 | 3,504 | 15,124 | 517 | 0.6813 | 0.6813 | 5/5 | min at 478.28 L/min |
-| HDL cholesterol | 0.1 | 4,520 | 25,599 | 2,703 | 0.6620 | 0.6620 | 5/5 | min at 61.96 mg/dL |
-| Hemoglobin | 0.1 | 6,053 | 41,578 | 6,892 | 0.6710 | 0.6710 | 5/5 | min at 12.57 g/dL, max at 13.58 g/dL, min at 14.32 g/dL |
-| RDW | 0.1 | 665 | 20,902 | 3,410 | 0.6861 | 0.6861 | 5/5 | min at 11.99 % |
-| Serum albumin | 0.1 | 6,140 | 37,420 | 5,242 | 0.6584 | 0.6584 | 4/5 | min at 4.34 g/dL |
-| GGT | 0.1 | 483 | 8,164 | 2,244 | 0.6881 | 0.6881 | 5/5 | min at 15.98 U/L |
-| ESR | 0.1 | 1,219 | 10,783 | 3,054 | 0.6460 | 0.6460 | 5/5 | min at 12.42 mm/h |
-| Uric acid | 0.1 | 2,464 | 20,459 | 4,751 | 0.6663 | 0.6663 | 5/5 | max at 4.60 mg/dL, min at 5.57 mg/dL |
-| Serum glucose | 0.1 | 1,386 | 18,658 | 5,156 | 0.7023 | 0.7023 | 5/5 | min at 81.75 mg/dL, max at 91.36 mg/dL, min at 99.41 mg/dL |
-| Lymphocytes | 0.1 | 2,196 | 19,320 | 3,499 | 0.6786 | 0.6786 | 5/5 | min at 1.88 10³/µL |
-| CRP | 0.1 | 335 | 22,516 | 3,486 | 0.7185 | 0.7185 | 5/5 | min at 2.19 mg/L |
-| Body shape index | 0.1 | 1,707 | 20,360 | 4,095 | 0.6764 | 0.6764 | 5/5 | min at 0.07 m¹¹ᐟ⁶/kg²ᐟ³, max at 0.08 m¹¹ᐟ⁶/kg²ᐟ³, min at 0.08 m¹¹ᐟ⁶/kg²ᐟ³ |
-| Conicity index | 0.1 | 1,336 | 21,447 | 3,574 | 0.6701 | 0.6701 | 1/5 | Flat at both ends |
-| Weight-adjusted waist | 0.01 | 1,158 | 20,966 | 4,199 | 0.6859 | 0.6864 | 3/5 | Flat at both ends |
-| GNRI | 0.0001 | 6,910 | 35,208 | 4,252 | 0.6550 | 0.6557 | 5/5 | min at 100.05 points, max at 104.23 points |
-
-[All grid and fold results](../results/curvature-women.json) · [Shared smoothing](../results/formula-shared-women.json) · [Tuned equation](women.md) · [Holdout audit](../results/audit-women.json)
-
-## Measured outer values against the middle
-
-For each term, compare a person at or beyond the stated knot with someone strictly between that term’s two outer knots. Both must have that term measured. The other tests can include estimates. Each C scores the whole equation. The counts give people and deaths in the outer band, then those with at least one valid comparison. The same participant can enter many pairs. Cutoffs are rounded for display.
-
-The survey-based paired intervals are pointwise. There is no multiplicity correction or adjustment for fit selection. A dash means there were no comparable pairs. We omit intervals when sampling variation cannot be estimated. A difference of zero can occur when no pair changed rank. The audit files also report the fraction of pairs in which the outer participant died first.
+| Resting pulse | 10 | 175,301 | 2,008,986 | 328,878 | 0.6983 | 0.6983 | 0/5 | Flat at low end |
+| Upper arm circumference | 1 | 507,714 | 2,757,203 | 201,359 | 0.6942 | 0.6978 | 5/5 | min at 33.64 cm |
+| Peak flow | 0.1 | 272,222 | 1,123,411 | 60,619 | 0.7137 | 0.7149 | 0/5 | Flat at high end |
+| HbA1c | 10 | 260,819 | 1,472,783 | 299,270 | 0.7145 | 0.7145 | 0/5 | Flat at low end |
+| Hematocrit | 10 | 482,108 | 2,490,824 | 326,601 | 0.6917 | 0.6917 | 5/5 | min at 42.97 % |
+| Red cell count | 10 | 467,310 | 2,213,056 | 262,952 | 0.7013 | 0.7013 | 0/5 | Flat at high end |
+| MCV | 10 | 331,568 | 2,213,430 | 391,451 | 0.6913 | 0.6913 | 0/5 | Flat at low end |
+| RDW | 10 | 73,548 | 1,489,764 | 421,061 | 0.7149 | 0.7149 | 0/5 | Flat at low end |
+| White cell count | 10 | 359,581 | 2,560,319 | 293,352 | 0.6976 | 0.6976 | 0/5 | Flat at low end |
+| Serum creatinine | 0.1 | 261,669 | 1,691,086 | 261,776 | 0.7062 | 0.7098 | 5/5 | min at 1.15 mg/dL |
+| Blood urea nitrogen | 10 | 224,115 | 1,414,781 | 310,292 | 0.7158 | 0.7158 | 0/5 | Flat at high end |
+| Total calcium | 10 | 398,984 | 1,499,517 | 199,328 | 0.7058 | 0.7058 | 4/5 | min at 9.42 mg/dL |
+| Urine ACR | 10 | 302,457 | 1,359,973 | 366,677 | 0.7070 | 0.7070 | 0/5 | Flat at low end |
+| Alkaline phosphatase | 10 | 69,081 | 1,429,012 | 419,174 | 0.6950 | 0.6950 | 0/5 | Flat at low end |
+| Serum albumin | 10 | 723,995 | 1,919,679 | 206,255 | 0.6794 | 0.6794 | 0/5 | Flat at high end |
+| Total protein | 10 | 241,751 | 1,783,104 | 459,684 | 0.6990 | 0.6990 | 0/5 | Flat at low end |
+| GGT | 10 | 69,678 | 651,479 | 126,248 | 0.7034 | 0.7034 | 0/5 | Flat at low end |
+| Triceps skinfold | 10 | 439,980 | 2,637,600 | 239,756 | 0.6778 | 0.6778 | 5/5 | min at 17.46 mm |
+| QTc (Bazett) | 0.1 | 82,418 | 816,931 | 120,372 | 0.6785 | 0.6800 | 0/5 | Flat at low end |
+| QT interval | 10 | 91,504 | 830,904 | 99,912 | 0.6705 | 0.6705 | 1/5 | Flat at high end |
+| Prothrombin time | 10 | 0 | 0 | 1 | — | — | 0/5 | Flat at low end |
+| CRP | 10 | 59,378 | 1,596,248 | 274,091 | 0.7284 | 0.7284 | 0/5 | Flat at low end |
+| Spot urine albumin | 10 | 211,435 | 1,495,661 | 353,355 | 0.7189 | 0.7189 | 0/5 | Flat at low end |
+| Arm muscle estimate | 1 | 356,548 | 2,746,594 | 217,339 | 0.6857 | 0.6879 | 5/5 | min at 28.94 cm |
+| Adjusted calcium | 10 | 236,991 | 1,470,109 | 278,095 | 0.7127 | 0.7127 | 0/5 | Flat at low end |
 
 <details>
-<summary>Men · Internal</summary>
+<summary>Internal test · all curves together</summary>
 
 | Term | Band | Edge people | Edge deaths | Edge contributors | Pairs | Shared C | Separate penalties · C | Change (95% CI) |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
-| Resting pulse | ≤ 54 beats/min | 468 | 110 | 344 | 2,370 | 0.7240 | 0.7234 | −0.0006  (−0.0091, +0.0079) |
-| Resting pulse | ≥ 96 beats/min | 445 | 164 | 352 | 5,263 | 0.6949 | 0.6917 | −0.0032  (−0.0115, +0.0052) |
-| Waist | ≤ 76.7 cm | 442 | 72 | 259 | 2,128 | 0.6262 | 0.6228 | −0.0035  (−0.0125, +0.0056) |
-| Waist | ≥ 125.1 cm | 382 | 100 | 238 | 1,954 | 0.7453 | 0.7458 | +0.0005  (−0.0016, +0.0026) |
-| BMI | ≤ 20.117 kg/m² | 604 | 217 | 450 | 7,010 | 0.6464 | 0.6476 | +0.0012  (−0.0059, +0.0083) |
-| BMI | ≥ 36.448 kg/m² | 609 | 144 | 368 | 3,436 | 0.7034 | 0.7155 | +0.0121  (−0.0061, +0.0302) |
-| Upper arm circumference | ≤ 27.2 cm | 706 | 346 | 588 | 9,789 | 0.6820 | 0.6793 | −0.0026  (−0.0105, +0.0052) |
-| Upper arm circumference | ≥ 40.4 cm | 502 | 89 | 294 | 2,714 | 0.6301 | 0.6421 | +0.0120  (−0.0110, +0.0351) |
-| Waist / height | ≤ 0.4403 ratio | 412 | 61 | 242 | 1,952 | 0.6338 | 0.6369 | +0.0031  (−0.0168, +0.0230) |
-| Waist / height | ≥ 0.70992 ratio | 441 | 127 | 288 | 2,482 | 0.7212 | 0.7242 | +0.0030  (−0.0026, +0.0086) |
-| FEV1 | ≤ 2.234 L | 286 | 179 | 235 | 3,167 | 0.7377 | 0.7392 | +0.0014  (−0.0025, +0.0054) |
-| FEV1 | ≥ 5.103 L | 123 | 5 | 85 | 609 | 0.7011 | 0.7066 | +0.0055  (−0.0424, +0.0533) |
-| Peak flow | ≤ 310 L/min | 247 | 181 | 229 | 3,381 | 0.7290 | 0.7310 | +0.0020  (−0.0021, +0.0061) |
-| Peak flow | ≥ 744.18 L/min | 159 | 13 | 94 | 823 | 0.7625 | 0.7548 | −0.0077  (−0.0421, +0.0267) |
-| Hematocrit | ≤ 39.2 % | 706 | 347 | 566 | 7,792 | 0.7029 | 0.7030 | +0.0001  (−0.0038, +0.0040) |
-| Hematocrit | ≥ 49.95 % | 552 | 193 | 421 | 6,299 | 0.7056 | 0.7054 | −0.0002  (−0.0013, +0.0009) |
-| RDW | ≤ 11.7 % | 360 | 35 | 168 | 850 | 0.7363 | 0.7335 | −0.0028  (−0.0244, +0.0187) |
-| RDW | ≥ 14.3 % | 623 | 299 | 450 | 5,762 | 0.7392 | 0.7391 | 0.0000  (−0.0058, +0.0057) |
-| Urine ACR | ≤ 1.7647 mg/g | 434 | 97 | 376 | 4,052 | 0.6404 | 0.6158 | −0.0246  (−0.0488, −0.0003) |
-| Urine ACR | ≥ 51.601 mg/g | 535 | 293 | 436 | 5,088 | 0.7774 | 0.7760 | −0.0014  (−0.0126, +0.0098) |
-| Alkaline phosphatase | ≤ 43 U/L | 321 | 47 | 175 | 731 | 0.6574 | 0.7000 | +0.0425  (−0.0234, +0.1085) |
-| Alkaline phosphatase | ≥ 113 U/L | 508 | 237 | 445 | 5,845 | 0.6937 | 0.6719 | −0.0218  (−0.0465, +0.0029) |
-| Serum albumin | ≤ 3.9 g/dL | 1,044 | 548 | 855 | 11,712 | 0.7382 | 0.7356 | −0.0026  (−0.0098, +0.0046) |
-| Serum albumin | ≥ 5 g/dL | 508 | 70 | 305 | 2,835 | 0.6522 | 0.6413 | −0.0110  (−0.0441, +0.0222) |
-| GGT | ≤ 11 U/L | 309 | 56 | 167 | 737 | 0.6273 | 0.6292 | +0.0019  (−0.0036, +0.0073) |
-| GGT | ≥ 89 U/L | 398 | 142 | 280 | 1,784 | 0.7629 | 0.7623 | −0.0006  (−0.0076, +0.0063) |
-| Body shape index | ≤ 0.074203 m¹¹ᐟ⁶/kg²ᐟ³ | 450 | 36 | 244 | 1,708 | 0.7328 | 0.7387 | +0.0059  (−0.0055, +0.0173) |
-| Body shape index | ≥ 0.088806 m¹¹ᐟ⁶/kg²ᐟ³ | 517 | 297 | 469 | 4,522 | 0.7275 | 0.7281 | +0.0006  (−0.0036, +0.0049) |
-| Conicity index | ≤ 1.1524 ratio | 439 | 35 | 253 | 1,746 | 0.7182 | 0.7195 | +0.0013  (−0.0068, +0.0094) |
-| Conicity index | ≥ 1.4404 ratio | 443 | 210 | 362 | 3,329 | 0.7019 | 0.7037 | +0.0018  (−0.0034, +0.0071) |
-| Weight-adjusted waist | ≤ 9.4502 cm/√kg | 415 | 35 | 236 | 1,649 | 0.6938 | 0.6954 | +0.0016  (−0.0077, +0.0109) |
-| Weight-adjusted waist | ≥ 11.934 cm/√kg | 528 | 262 | 449 | 4,109 | 0.6888 | 0.6876 | −0.0012  (−0.0048, +0.0024) |
-| GNRI | ≤ 98.282 points | 730 | 404 | 620 | 9,632 | 0.7364 | 0.7344 | −0.0020  (−0.0098, +0.0058) |
-| GNRI | ≥ 116.15 points | 443 | 58 | 271 | 2,471 | 0.6289 | 0.6160 | −0.0128  (−0.0502, +0.0245) |
+| Resting pulse | ≤ 54 beats/min | 468 | 110 | 468 | 163,815 | 0.7357 | 0.7329 | −0.0028  (−0.0108, +0.0051) |
+| Resting pulse | ≥ 96 beats/min | 445 | 164 | 445 | 280,779 | 0.7099 | 0.7110 | +0.0011  (−0.0035, +0.0056) |
+| Upper arm circumference | ≤ 27.2 cm | 706 | 346 | 704 | 489,088 | 0.6749 | 0.6790 | +0.0041  (−0.0075, +0.0158) |
+| Upper arm circumference | ≥ 40.4 cm | 502 | 89 | 502 | 182,792 | 0.6826 | 0.6836 | +0.0009  (−0.0235, +0.0254) |
+| Peak flow | ≤ 310 L/min | 247 | 181 | 247 | 252,412 | 0.7410 | 0.7429 | +0.0018  (−0.0042, +0.0079) |
+| Peak flow | ≥ 744.18 L/min | 159 | 13 | 159 | 63,179 | 0.5894 | 0.5974 | +0.0080  (−0.0177, +0.0336) |
+| HbA1c | ≤ 4.7 % | 440 | 87 | 440 | 223,302 | 0.6695 | 0.6760 | +0.0066  (−0.0031, +0.0163) |
+| HbA1c | ≥ 7.1 % | 520 | 244 | 519 | 281,152 | 0.7476 | 0.7500 | +0.0025  (−0.0019, +0.0068) |
+| Hematocrit | ≤ 39.2 % | 706 | 347 | 685 | 439,651 | 0.7132 | 0.7112 | −0.0020  (−0.0073, +0.0033) |
+| Hematocrit | ≥ 49.95 % | 552 | 193 | 552 | 333,986 | 0.6990 | 0.6967 | −0.0023  (−0.0093, +0.0047) |
+| Red cell count | ≤ 4.26 million/µL | 651 | 369 | 645 | 431,322 | 0.7193 | 0.7163 | −0.0030  (−0.0083, +0.0022) |
+| Red cell count | ≥ 5.63 million/µL | 596 | 143 | 596 | 266,347 | 0.7103 | 0.7104 | 0.0000  (−0.0089, +0.0089) |
+| MCV | ≤ 82.707 fL | 677 | 178 | 677 | 330,786 | 0.6692 | 0.6674 | −0.0018  (−0.0149, +0.0113) |
+| MCV | ≥ 98.265 fL | 552 | 284 | 552 | 346,938 | 0.7129 | 0.7123 | −0.0006  (−0.0050, +0.0039) |
+| RDW | ≤ 11.7 % | 360 | 35 | 360 | 77,830 | 0.6518 | 0.6582 | +0.0064  (−0.0190, +0.0318) |
+| RDW | ≥ 14.3 % | 623 | 299 | 623 | 409,762 | 0.7428 | 0.7426 | −0.0002  (−0.0051, +0.0046) |
+| White cell count | ≤ 4.5 10³/µL | 655 | 151 | 653 | 318,616 | 0.6738 | 0.6745 | +0.0007  (−0.0141, +0.0154) |
+| White cell count | ≥ 11.1 10³/µL | 524 | 163 | 495 | 270,862 | 0.7066 | 0.7098 | +0.0031  (−0.0033, +0.0096) |
+| Serum creatinine | ≤ 0.74 mg/dL | 580 | 161 | 579 | 251,873 | 0.6569 | 0.6745 | +0.0177  (−0.0109, +0.0463) |
+| Serum creatinine | ≥ 1.4 mg/dL | 696 | 336 | 695 | 257,980 | 0.7126 | 0.7001 | −0.0124  (−0.0315, +0.0067) |
+| Blood urea nitrogen | ≤ 8 mg/dL | 671 | 143 | 671 | 210,290 | 0.7469 | 0.7480 | +0.0012  (−0.0055, +0.0078) |
+| Blood urea nitrogen | ≥ 23 mg/dL | 392 | 228 | 392 | 265,060 | 0.7165 | 0.7197 | +0.0032  (−0.0072, +0.0137) |
+| Total calcium | ≤ 8.8 mg/dL | 446 | 191 | 446 | 325,109 | 0.6953 | 0.7040 | +0.0086  (−0.0024, +0.0196) |
+| Total calcium | ≥ 10.1 mg/dL | 535 | 136 | 535 | 199,651 | 0.6953 | 0.6925 | −0.0029  (−0.0157, +0.0100) |
+| Urine ACR | ≤ 1.7647 mg/g | 434 | 97 | 434 | 304,998 | 0.6083 | 0.6156 | +0.0073  (−0.0132, +0.0278) |
+| Urine ACR | ≥ 51.601 mg/g | 535 | 293 | 535 | 342,981 | 0.7776 | 0.7752 | −0.0024  (−0.0058, +0.0010) |
+| Alkaline phosphatase | ≤ 43 U/L | 321 | 47 | 321 | 54,897 | 0.7353 | 0.7320 | −0.0033  (−0.0168, +0.0102) |
+| Alkaline phosphatase | ≥ 113 U/L | 508 | 237 | 508 | 408,684 | 0.6774 | 0.6879 | +0.0104  (+0.0032, +0.0177) |
+| Serum albumin | ≤ 3.9 g/dL | 1,044 | 548 | 1,022 | 708,260 | 0.7254 | 0.7295 | +0.0041  (−0.0016, +0.0097) |
+| Serum albumin | ≥ 5 g/dL | 508 | 70 | 508 | 184,823 | 0.6177 | 0.6162 | −0.0015  (−0.0179, +0.0149) |
+| Total protein | ≤ 6.5 g/dL | 511 | 184 | 511 | 231,031 | 0.6722 | 0.6721 | −0.0002  (−0.0084, +0.0080) |
+| Total protein | ≥ 8 g/dL | 782 | 263 | 782 | 441,342 | 0.6899 | 0.6938 | +0.0039  (−0.0022, +0.0101) |
+| GGT | ≤ 11 U/L | 309 | 56 | 309 | 59,333 | 0.6869 | 0.6885 | +0.0017  (−0.0120, +0.0153) |
+| GGT | ≥ 89 U/L | 398 | 142 | 398 | 114,798 | 0.7490 | 0.7535 | +0.0045  (−0.0018, +0.0108) |
+| Triceps skinfold | ≤ 5.5 mm | 531 | 199 | 530 | 401,052 | 0.6867 | 0.6918 | +0.0051  (−0.0054, +0.0157) |
+| Triceps skinfold | ≥ 26.9 mm | 467 | 150 | 466 | 224,987 | 0.6706 | 0.6684 | −0.0022  (−0.0100, +0.0057) |
+| QTc (Bazett) | ≤ 392.23 ms | 171 | 53 | 171 | 84,391 | 0.6074 | 0.6005 | −0.0069  (−0.0194, +0.0057) |
+| QTc (Bazett) | ≥ 470.65 ms | 173 | 106 | 173 | 99,133 | 0.6815 | 0.6772 | −0.0043  (−0.0102, +0.0017) |
+| QT interval | ≤ 352 ms | 147 | 60 | 147 | 75,851 | 0.6879 | 0.6897 | +0.0018  (−0.0076, +0.0112) |
+| QT interval | ≥ 459 ms | 178 | 93 | 178 | 100,029 | 0.6154 | 0.6166 | +0.0012  (−0.0212, +0.0237) |
+| Prothrombin time | ≤ 11.1 s | 2 | 0 | 2 | 6 | 1.0000 | 1.0000 | 0.0000 (CI unavailable) |
+| Prothrombin time | ≥ 22 s | 1 | 1 | 1 | 10 | 0.2669 | 0.2669 | 0.0000 (CI unavailable) |
+| CRP | ≤ 0.3 mg/L | 398 | 42 | 392 | 55,548 | 0.7264 | 0.7285 | +0.0021  (−0.0099, +0.0142) |
+| CRP | ≥ 11 mg/L | 422 | 204 | 422 | 262,060 | 0.7435 | 0.7464 | +0.0028  (−0.0019, +0.0075) |
+| Spot urine albumin | ≤ 1.1 mg/L | 351 | 65 | 351 | 197,846 | 0.6679 | 0.6694 | +0.0016  (−0.0163, +0.0194) |
+| Spot urine albumin | ≥ 76.6 mg/L | 513 | 265 | 513 | 334,195 | 0.7607 | 0.7576 | −0.0030  (−0.0071, +0.0010) |
+| Arm muscle estimate | ≤ 23.818 cm | 530 | 271 | 528 | 326,482 | 0.6383 | 0.6408 | +0.0025  (−0.0114, +0.0165) |
+| Arm muscle estimate | ≥ 33.69 cm | 408 | 83 | 408 | 198,296 | 0.6898 | 0.6959 | +0.0062  (−0.0387, +0.0510) |
+| Adjusted calcium | ≤ 8.6 mg/dL | 362 | 116 | 362 | 214,137 | 0.6038 | 0.6111 | +0.0073  (−0.0014, +0.0159) |
+| Adjusted calcium | ≥ 9.7 mg/dL | 546 | 238 | 546 | 284,337 | 0.7537 | 0.7546 | +0.0009  (−0.0046, +0.0063) |
 
 </details>
 
 <details>
-<summary>Men · Later</summary>
+<summary>Internal test · changing one contribution at a time</summary>
+
+| Term | Band | Pairs | Ranks changed | Shared C | One curve replaced | Change (95% CI) |
+|---|---|---:|---:|---:|---:|---:|
+| Resting pulse | ≤ 54 beats/min | 163,815 | 354 | 0.7357 | 0.7362 | +0.0005  (−0.0003, +0.0013) |
+| Resting pulse | ≥ 96 beats/min | 280,779 | 1,620 | 0.7099 | 0.7105 | +0.0006  (−0.0005, +0.0017) |
+| Upper arm circumference | ≤ 27.2 cm | 489,088 | 20,206 | 0.6749 | 0.6794 | +0.0045  (−0.0036, +0.0127) |
+| Upper arm circumference | ≥ 40.4 cm | 182,792 | 8,345 | 0.6826 | 0.6866 | +0.0040  (−0.0072, +0.0152) |
+| Peak flow | ≤ 310 L/min | 252,412 | 4,553 | 0.7410 | 0.7429 | +0.0019  (−0.0033, +0.0071) |
+| Peak flow | ≥ 744.18 L/min | 63,179 | 504 | 0.5894 | 0.5890 | −0.0004  (−0.0053, +0.0046) |
+| HbA1c | ≤ 4.7 % | 223,302 | 202 | 0.6695 | 0.6695 | 0.0000  (−0.0007, +0.0008) |
+| HbA1c | ≥ 7.1 % | 281,152 | 1,162 | 0.7476 | 0.7474 | −0.0001  (−0.0018, +0.0016) |
+| Hematocrit | ≤ 39.2 % | 439,651 | 969 | 0.7132 | 0.7132 | 0.0000  (−0.0007, +0.0007) |
+| Hematocrit | ≥ 49.95 % | 333,986 | 291 | 0.6990 | 0.6991 | +0.0001  (−0.0004, +0.0005) |
+| Red cell count | ≤ 4.26 million/µL | 431,322 | 1,772 | 0.7193 | 0.7188 | −0.0005  (−0.0016, +0.0007) |
+| Red cell count | ≥ 5.63 million/µL | 266,347 | 426 | 0.7103 | 0.7106 | +0.0003  (−0.0003, +0.0009) |
+| MCV | ≤ 82.707 fL | 330,786 | 192 | 0.6692 | 0.6693 | +0.0001  (−0.0003, +0.0006) |
+| MCV | ≥ 98.265 fL | 346,938 | 722 | 0.7129 | 0.7130 | +0.0001  (−0.0005, +0.0008) |
+| RDW | ≤ 11.7 % | 77,830 | 207 | 0.6518 | 0.6517 | −0.0001  (−0.0018, +0.0017) |
+| RDW | ≥ 14.3 % | 409,762 | 2,075 | 0.7428 | 0.7430 | +0.0002  (−0.0010, +0.0014) |
+| White cell count | ≤ 4.5 10³/µL | 318,616 | 314 | 0.6738 | 0.6743 | +0.0005  (−0.0003, +0.0013) |
+| White cell count | ≥ 11.1 10³/µL | 270,862 | 730 | 0.7066 | 0.7065 | −0.0001  (−0.0009, +0.0007) |
+| Serum creatinine | ≤ 0.74 mg/dL | 251,873 | 13,428 | 0.6569 | 0.6747 | +0.0178  (−0.0104, +0.0460) |
+| Serum creatinine | ≥ 1.4 mg/dL | 257,980 | 17,693 | 0.7126 | 0.6998 | −0.0127  (−0.0265, +0.0010) |
+| Blood urea nitrogen | ≤ 8 mg/dL | 210,290 | 623 | 0.7469 | 0.7467 | −0.0002  (−0.0012, +0.0008) |
+| Blood urea nitrogen | ≥ 23 mg/dL | 265,060 | 249 | 0.7165 | 0.7168 | +0.0004  (−0.0001, +0.0009) |
+| Total calcium | ≤ 8.8 mg/dL | 325,109 | 856 | 0.6953 | 0.6950 | −0.0004  (−0.0019, +0.0012) |
+| Total calcium | ≥ 10.1 mg/dL | 199,651 | 417 | 0.6953 | 0.6951 | −0.0002  (−0.0011, +0.0007) |
+| Urine ACR | ≤ 1.7647 mg/g | 304,998 | 744 | 0.6083 | 0.6083 | 0.0000  (−0.0007, +0.0008) |
+| Urine ACR | ≥ 51.601 mg/g | 342,981 | 1,771 | 0.7776 | 0.7774 | −0.0002  (−0.0013, +0.0010) |
+| Alkaline phosphatase | ≤ 43 U/L | 54,897 | 48 | 0.7353 | 0.7363 | +0.0010  (−0.0008, +0.0028) |
+| Alkaline phosphatase | ≥ 113 U/L | 408,684 | 735 | 0.6774 | 0.6785 | +0.0011  (+0.0004, +0.0018) |
+| Serum albumin | ≤ 3.9 g/dL | 708,260 | 1,898 | 0.7254 | 0.7254 | 0.0000  (−0.0009, +0.0009) |
+| Serum albumin | ≥ 5 g/dL | 184,823 | 294 | 0.6177 | 0.6172 | −0.0005  (−0.0018, +0.0008) |
+| Total protein | ≤ 6.5 g/dL | 231,031 | 213 | 0.6722 | 0.6724 | +0.0002  (−0.0003, +0.0006) |
+| Total protein | ≥ 8 g/dL | 441,342 | 1,155 | 0.6899 | 0.6903 | +0.0005  (−0.0002, +0.0012) |
+| GGT | ≤ 11 U/L | 59,333 | 8 | 0.6869 | 0.6866 | −0.0002  (−0.0007, +0.0003) |
+| GGT | ≥ 89 U/L | 114,798 | 129 | 0.7490 | 0.7501 | +0.0011  (−0.0007, +0.0028) |
+| Triceps skinfold | ≤ 5.5 mm | 401,052 | 1,771 | 0.6867 | 0.6869 | +0.0003  (−0.0009, +0.0014) |
+| Triceps skinfold | ≥ 26.9 mm | 224,987 | 2,689 | 0.6706 | 0.6702 | −0.0004  (−0.0036, +0.0028) |
+| QTc (Bazett) | ≤ 392.23 ms | 84,391 | 1,134 | 0.6074 | 0.6100 | +0.0026  (−0.0014, +0.0066) |
+| QTc (Bazett) | ≥ 470.65 ms | 99,133 | 2,061 | 0.6815 | 0.6785 | −0.0030  (−0.0089, +0.0030) |
+| QT interval | ≤ 352 ms | 75,851 | 10 | 0.6879 | 0.6879 | 0.0000  (0.0000, +0.0001) |
+| QT interval | ≥ 459 ms | 100,029 | 42 | 0.6154 | 0.6154 | 0.0000  (−0.0003, +0.0004) |
+| Prothrombin time | ≤ 11.1 s | 6 | 0 | 1.0000 | 1.0000 | 0.0000 (CI unavailable) |
+| Prothrombin time | ≥ 22 s | 10 | 0 | 0.2669 | 0.2669 | 0.0000 (CI unavailable) |
+| CRP | ≤ 0.3 mg/L | 55,548 | 69 | 0.7264 | 0.7263 | −0.0001  (−0.0006, +0.0005) |
+| CRP | ≥ 11 mg/L | 262,060 | 663 | 0.7435 | 0.7436 | 0.0000  (−0.0007, +0.0007) |
+| Spot urine albumin | ≤ 1.1 mg/L | 197,846 | 0 | 0.6679 | 0.6679 | 0.0000 (CI unavailable) |
+| Spot urine albumin | ≥ 76.6 mg/L | 334,195 | 19 | 0.7607 | 0.7607 | 0.0000  (−0.0001, +0.0001) |
+| Arm muscle estimate | ≤ 23.818 cm | 326,482 | 9,101 | 0.6383 | 0.6402 | +0.0019  (−0.0053, +0.0091) |
+| Arm muscle estimate | ≥ 33.69 cm | 198,296 | 15,040 | 0.6898 | 0.6931 | +0.0033  (−0.0337, +0.0404) |
+| Adjusted calcium | ≤ 8.6 mg/dL | 214,137 | 102 | 0.6038 | 0.6044 | +0.0006  (−0.0006, +0.0017) |
+| Adjusted calcium | ≥ 9.7 mg/dL | 284,337 | 316 | 0.7537 | 0.7537 | 0.0000  (−0.0007, +0.0006) |
+
+</details>
+
+<details>
+<summary>Later surveys · all curves together</summary>
 
 | Term | Band | Edge people | Edge deaths | Edge contributors | Pairs | Shared C | Separate penalties · C | Change (95% CI) |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
-| Resting pulse | ≤ 54 beats/min | 296 | 12 | 159 | 762 | 0.7080 | 0.7017 | −0.0064  (−0.0232, +0.0105) |
-| Resting pulse | ≥ 96 beats/min | 175 | 10 | 80 | 446 | 0.7721 | 0.7692 | −0.0029  (−0.0145, +0.0087) |
-| Waist | ≤ 76.7 cm | 205 | 4 | 40 | 197 | 0.6465 | 0.6465 | 0.0000 (CI unavailable) |
-| Waist | ≥ 125.1 cm | 404 | 13 | 175 | 780 | 0.6682 | 0.6690 | +0.0008  (−0.0015, +0.0031) |
-| BMI | ≤ 20.117 kg/m² | 177 | 15 | 59 | 584 | 0.7462 | 0.7462 | 0.0000 (CI unavailable) |
-| BMI | ≥ 36.448 kg/m² | 561 | 18 | 196 | 908 | 0.6584 | 0.6621 | +0.0037  (−0.0078, +0.0153) |
-| Upper arm circumference | ≤ 27.2 cm | 222 | 17 | 95 | 705 | 0.7296 | 0.7307 | +0.0011  (−0.0022, +0.0045) |
-| Upper arm circumference | ≥ 40.4 cm | 497 | 7 | 154 | 521 | 0.5884 | 0.5958 | +0.0074  (−0.0113, +0.0261) |
-| Waist / height | ≤ 0.4403 ratio | 202 | 4 | 33 | 198 | 0.6624 | 0.6624 | 0.0000 (CI unavailable) |
-| Waist / height | ≥ 0.70992 ratio | 451 | 17 | 208 | 906 | 0.6608 | 0.6573 | −0.0035  (−0.0144, +0.0073) |
-| FEV1 | ≤ 2.234 L | 0 | 0 | 0 | 0 | — | — | — |
-| FEV1 | ≥ 5.103 L | 0 | 0 | 0 | 0 | — | — | — |
+| Resting pulse | ≤ 54 beats/min | 296 | 12 | 296 | 39,226 | 0.6172 | 0.5978 | −0.0194  (−0.0381, −0.0007) |
+| Resting pulse | ≥ 96 beats/min | 175 | 10 | 175 | 29,020 | 0.6910 | 0.6931 | +0.0021  (−0.0079, +0.0121) |
+| Upper arm circumference | ≤ 27.2 cm | 222 | 17 | 222 | 41,858 | 0.7436 | 0.7334 | −0.0103  (−0.0352, +0.0147) |
+| Upper arm circumference | ≥ 40.4 cm | 497 | 7 | 497 | 38,276 | 0.6016 | 0.5913 | −0.0104  (−0.0660, +0.0453) |
 | Peak flow | ≤ 310 L/min | 0 | 0 | 0 | 0 | — | — | — |
 | Peak flow | ≥ 744.18 L/min | 0 | 0 | 0 | 0 | — | — | — |
-| Hematocrit | ≤ 39.2 % | 362 | 52 | 200 | 1,882 | 0.8080 | 0.8089 | +0.0009  (−0.0012, +0.0030) |
-| Hematocrit | ≥ 49.95 % | 196 | 9 | 63 | 419 | 0.7760 | 0.7699 | −0.0060  (−0.0246, +0.0126) |
-| RDW | ≤ 11.7 % | 2 | 0 | 0 | 0 | — | — | — |
-| RDW | ≥ 14.3 % | 894 | 82 | 363 | 2,474 | 0.8248 | 0.8218 | −0.0031  (−0.0096, +0.0034) |
-| Urine ACR | ≤ 1.7647 mg/g | 28 | 1 | 7 | 58 | 0.6517 | 0.6517 | 0.0000 (CI unavailable) |
-| Urine ACR | ≥ 51.601 mg/g | 403 | 50 | 241 | 1,754 | 0.8406 | 0.8404 | −0.0002  (−0.0010, +0.0007) |
-| Alkaline phosphatase | ≤ 43 U/L | 188 | 3 | 79 | 252 | 0.7379 | 0.7566 | +0.0187  (−0.0370, +0.0745) |
-| Alkaline phosphatase | ≥ 113 U/L | 233 | 17 | 115 | 721 | 0.7728 | 0.7725 | −0.0003  (−0.0013, +0.0006) |
-| Serum albumin | ≤ 3.9 g/dL | 730 | 57 | 230 | 1,901 | 0.7792 | 0.7742 | −0.0050  (−0.0181, +0.0081) |
-| Serum albumin | ≥ 5 g/dL | 93 | 2 | 20 | 65 | 0.7790 | 0.7790 | 0.0000 (CI unavailable) |
-| GGT | ≤ 11 U/L | 211 | 6 | 89 | 347 | 0.7921 | 0.7923 | +0.0002  (−0.0005, +0.0010) |
-| GGT | ≥ 89 U/L | 241 | 17 | 108 | 775 | 0.8176 | 0.8150 | −0.0025  (−0.0110, +0.0059) |
-| Body shape index | ≤ 0.074203 m¹¹ᐟ⁶/kg²ᐟ³ | 246 | 1 | 36 | 83 | 0.9147 | 0.9147 | 0.0000 (CI unavailable) |
-| Body shape index | ≥ 0.088806 m¹¹ᐟ⁶/kg²ᐟ³ | 291 | 30 | 191 | 1,132 | 0.7268 | 0.7269 | +0.0001  (−0.0002, +0.0005) |
-| Conicity index | ≤ 1.1524 ratio | 212 | 1 | 32 | 85 | 0.8880 | 0.8880 | 0.0000 (CI unavailable) |
-| Conicity index | ≥ 1.4404 ratio | 377 | 27 | 214 | 1,231 | 0.7139 | 0.7106 | −0.0033  (−0.0128, +0.0063) |
-| Weight-adjusted waist | ≤ 9.4502 cm/√kg | 197 | 2 | 28 | 102 | 0.6871 | 0.6871 | 0.0000 (CI unavailable) |
-| Weight-adjusted waist | ≥ 11.934 cm/√kg | 430 | 34 | 262 | 1,373 | 0.7179 | 0.7152 | −0.0027  (−0.0103, +0.0048) |
-| GNRI | ≤ 98.282 points | 488 | 42 | 164 | 1,441 | 0.7970 | 0.7896 | −0.0075  (−0.0230, +0.0081) |
-| GNRI | ≥ 116.15 points | 78 | 2 | 16 | 62 | 0.7782 | 0.7782 | 0.0000 (CI unavailable) |
+| HbA1c | ≤ 4.7 % | 137 | 3 | 137 | 13,071 | 0.8475 | 0.8331 | −0.0145  (−0.0269, −0.0020) |
+| HbA1c | ≥ 7.1 % | 453 | 25 | 453 | 68,754 | 0.6107 | 0.6109 | +0.0002  (−0.0186, +0.0190) |
+| Hematocrit | ≤ 39.2 % | 362 | 52 | 362 | 107,098 | 0.7689 | 0.7659 | −0.0031  (−0.0192, +0.0131) |
+| Hematocrit | ≥ 49.95 % | 196 | 9 | 196 | 23,844 | 0.7508 | 0.7560 | +0.0052  (−0.0140, +0.0244) |
+| Red cell count | ≤ 4.26 million/µL | 278 | 43 | 278 | 88,803 | 0.7781 | 0.7701 | −0.0080  (−0.0222, +0.0061) |
+| Red cell count | ≥ 5.63 million/µL | 352 | 8 | 352 | 29,186 | 0.7349 | 0.7395 | +0.0046  (−0.0109, +0.0200) |
+| MCV | ≤ 82.707 fL | 441 | 14 | 441 | 47,623 | 0.6738 | 0.6708 | −0.0030  (−0.0177, +0.0116) |
+| MCV | ≥ 98.265 fL | 165 | 15 | 165 | 34,883 | 0.7630 | 0.7495 | −0.0135  (−0.0292, +0.0021) |
+| RDW | ≤ 11.7 % | 2 | 0 | 2 | 94 | 0.9695 | 0.9695 | 0.0000 (CI unavailable) |
+| RDW | ≥ 14.3 % | 894 | 82 | 894 | 159,702 | 0.7489 | 0.7469 | −0.0019  (−0.0143, +0.0105) |
+| White cell count | ≤ 4.5 10³/µL | 325 | 12 | 325 | 39,294 | 0.7659 | 0.7552 | −0.0107  (−0.0301, +0.0087) |
+| White cell count | ≥ 11.1 10³/µL | 232 | 11 | 232 | 32,797 | 0.7319 | 0.7311 | −0.0008  (−0.0134, +0.0118) |
+| Serum creatinine | ≤ 0.74 mg/dL | 451 | 12 | 451 | 41,653 | 0.6942 | 0.6693 | −0.0249  (−0.0502, +0.0003) |
+| Serum creatinine | ≥ 1.4 mg/dL | 218 | 30 | 218 | 60,335 | 0.7601 | 0.7596 | −0.0005  (−0.0226, +0.0215) |
+| Blood urea nitrogen | ≤ 8 mg/dL | 220 | 11 | 220 | 26,629 | 0.8202 | 0.8152 | −0.0050  (−0.0102, +0.0002) |
+| Blood urea nitrogen | ≥ 23 mg/dL | 336 | 39 | 336 | 80,141 | 0.6370 | 0.6500 | +0.0130  (−0.0028, +0.0289) |
+| Total calcium | ≤ 8.8 mg/dL | 316 | 23 | 316 | 57,125 | 0.6281 | 0.6104 | −0.0177  (−0.0430, +0.0076) |
+| Total calcium | ≥ 10.1 mg/dL | 86 | 5 | 86 | 12,521 | 0.5999 | 0.6321 | +0.0322  (−0.0192, +0.0835) |
+| Urine ACR | ≤ 1.7647 mg/g | 28 | 1 | 28 | 3,301 | 0.2621 | 0.2368 | −0.0253  (−0.0443, −0.0063) |
+| Urine ACR | ≥ 51.601 mg/g | 403 | 50 | 403 | 110,496 | 0.7765 | 0.7823 | +0.0058  (−0.0079, +0.0195) |
+| Alkaline phosphatase | ≤ 43 U/L | 188 | 3 | 188 | 17,131 | 0.7695 | 0.7509 | −0.0186  (−0.0390, +0.0019) |
+| Alkaline phosphatase | ≥ 113 U/L | 233 | 17 | 233 | 41,894 | 0.7299 | 0.7339 | +0.0039  (−0.0035, +0.0114) |
+| Serum albumin | ≤ 3.9 g/dL | 730 | 57 | 730 | 115,671 | 0.6739 | 0.6711 | −0.0028  (−0.0160, +0.0103) |
+| Serum albumin | ≥ 5 g/dL | 93 | 2 | 93 | 7,113 | 0.7659 | 0.7448 | −0.0211  (−0.0363, −0.0060) |
+| Total protein | ≤ 6.5 g/dL | 260 | 17 | 260 | 43,711 | 0.6674 | 0.6761 | +0.0087  (−0.0183, +0.0357) |
+| Total protein | ≥ 8 g/dL | 205 | 16 | 205 | 41,017 | 0.7725 | 0.7619 | −0.0106  (−0.0223, +0.0011) |
+| GGT | ≤ 11 U/L | 211 | 6 | 211 | 23,264 | 0.7187 | 0.7184 | −0.0003  (−0.0160, +0.0155) |
+| GGT | ≥ 89 U/L | 241 | 17 | 241 | 43,012 | 0.7933 | 0.7908 | −0.0025  (−0.0105, +0.0055) |
+| Triceps skinfold | ≤ 5.5 mm | 0 | 0 | 0 | 0 | — | — | — |
+| Triceps skinfold | ≥ 26.9 mm | 0 | 0 | 0 | 0 | — | — | — |
+| QTc (Bazett) | ≤ 392.23 ms | 0 | 0 | 0 | 0 | — | — | — |
+| QTc (Bazett) | ≥ 470.65 ms | 0 | 0 | 0 | 0 | — | — | — |
+| QT interval | ≤ 352 ms | 0 | 0 | 0 | 0 | — | — | — |
+| QT interval | ≥ 459 ms | 0 | 0 | 0 | 0 | — | — | — |
+| Prothrombin time | ≤ 11.1 s | 0 | 0 | 0 | 0 | — | — | — |
+| Prothrombin time | ≥ 22 s | 0 | 0 | 0 | 0 | — | — | — |
+| CRP | ≤ 0.3 mg/L | 320 | 5 | 320 | 28,057 | 0.5604 | 0.5484 | −0.0120  (−0.0271, +0.0031) |
+| CRP | ≥ 11 mg/L | 233 | 28 | 233 | 59,600 | 0.7877 | 0.7891 | +0.0014  (−0.0067, +0.0095) |
+| Spot urine albumin | ≤ 1.1 mg/L | 123 | 0 | 123 | 6,138 | 0.7292 | 0.7213 | −0.0079  (−0.0244, +0.0086) |
+| Spot urine albumin | ≥ 76.6 mg/L | 351 | 46 | 351 | 102,381 | 0.7694 | 0.7742 | +0.0049  (−0.0119, +0.0217) |
+| Arm muscle estimate | ≤ 23.818 cm | 0 | 0 | 0 | 0 | — | — | — |
+| Arm muscle estimate | ≥ 33.69 cm | 0 | 0 | 0 | 0 | — | — | — |
+| Adjusted calcium | ≤ 8.6 mg/dL | 189 | 3 | 189 | 18,560 | 0.5713 | 0.5373 | −0.0340  (−0.0627, −0.0053) |
+| Adjusted calcium | ≥ 9.7 mg/dL | 176 | 19 | 176 | 43,755 | 0.7972 | 0.7947 | −0.0025  (−0.0077, +0.0027) |
 
 </details>
 
 <details>
-<summary>Women · Internal</summary>
+<summary>Later surveys · changing one contribution at a time</summary>
+
+| Term | Band | Pairs | Ranks changed | Shared C | One curve replaced | Change (95% CI) |
+|---|---|---:|---:|---:|---:|---:|
+| Resting pulse | ≤ 54 beats/min | 39,226 | 85 | 0.6172 | 0.6181 | +0.0010  (−0.0011, +0.0030) |
+| Resting pulse | ≥ 96 beats/min | 29,020 | 119 | 0.6910 | 0.6918 | +0.0008  (−0.0015, +0.0031) |
+| Upper arm circumference | ≤ 27.2 cm | 41,858 | 859 | 0.7436 | 0.7339 | −0.0098  (−0.0273, +0.0078) |
+| Upper arm circumference | ≥ 40.4 cm | 38,276 | 1,476 | 0.6016 | 0.5909 | −0.0107  (−0.0461, +0.0247) |
+| Peak flow | ≤ 310 L/min | 0 | — | — | — | — |
+| Peak flow | ≥ 744.18 L/min | 0 | — | — | — | — |
+| HbA1c | ≤ 4.7 % | 13,071 | 4 | 0.8475 | 0.8475 | −0.0001  (−0.0002, +0.0001) |
+| HbA1c | ≥ 7.1 % | 68,754 | 195 | 0.6107 | 0.6140 | +0.0033  (−0.0001, +0.0066) |
+| Hematocrit | ≤ 39.2 % | 107,098 | 136 | 0.7689 | 0.7668 | −0.0021  (−0.0048, +0.0006) |
+| Hematocrit | ≥ 49.95 % | 23,844 | 8 | 0.7508 | 0.7505 | −0.0003  (−0.0011, +0.0006) |
+| Red cell count | ≤ 4.26 million/µL | 88,803 | 156 | 0.7781 | 0.7757 | −0.0025  (−0.0067, +0.0017) |
+| Red cell count | ≥ 5.63 million/µL | 29,186 | 40 | 0.7349 | 0.7350 | +0.0001  (−0.0013, +0.0014) |
+| MCV | ≤ 82.707 fL | 47,623 | 17 | 0.6738 | 0.6735 | −0.0002  (−0.0009, +0.0004) |
+| MCV | ≥ 98.265 fL | 34,883 | 30 | 0.7630 | 0.7608 | −0.0023  (−0.0053, +0.0008) |
+| RDW | ≤ 11.7 % | 94 | 0 | 0.9695 | 0.9695 | 0.0000 (CI unavailable) |
+| RDW | ≥ 14.3 % | 159,702 | 538 | 0.7489 | 0.7489 | 0.0000  (−0.0024, +0.0024) |
+| White cell count | ≤ 4.5 10³/µL | 39,294 | 19 | 0.7659 | 0.7662 | +0.0003  (−0.0003, +0.0008) |
+| White cell count | ≥ 11.1 10³/µL | 32,797 | 52 | 0.7319 | 0.7327 | +0.0008  (−0.0022, +0.0038) |
+| Serum creatinine | ≤ 0.74 mg/dL | 41,653 | 1,502 | 0.6942 | 0.6702 | −0.0240  (−0.0438, −0.0043) |
+| Serum creatinine | ≥ 1.4 mg/dL | 60,335 | 1,758 | 0.7601 | 0.7527 | −0.0074  (−0.0235, +0.0087) |
+| Blood urea nitrogen | ≤ 8 mg/dL | 26,629 | 45 | 0.8202 | 0.8219 | +0.0017  (−0.0004, +0.0038) |
+| Blood urea nitrogen | ≥ 23 mg/dL | 80,141 | 45 | 0.6370 | 0.6370 | 0.0000  (−0.0004, +0.0004) |
+| Total calcium | ≤ 8.8 mg/dL | 57,125 | 69 | 0.6281 | 0.6270 | −0.0011  (−0.0033, +0.0011) |
+| Total calcium | ≥ 10.1 mg/dL | 12,521 | 22 | 0.5999 | 0.6011 | +0.0012  (−0.0016, +0.0040) |
+| Urine ACR | ≤ 1.7647 mg/g | 3,301 | 3 | 0.2621 | 0.2615 | −0.0006  (−0.0019, +0.0007) |
+| Urine ACR | ≥ 51.601 mg/g | 110,496 | 405 | 0.7765 | 0.7767 | +0.0002  (−0.0038, +0.0042) |
+| Alkaline phosphatase | ≤ 43 U/L | 17,131 | 9 | 0.7695 | 0.7693 | −0.0001  (−0.0008, +0.0005) |
+| Alkaline phosphatase | ≥ 113 U/L | 41,894 | 38 | 0.7299 | 0.7308 | +0.0009  (−0.0004, +0.0022) |
+| Serum albumin | ≤ 3.9 g/dL | 115,671 | 143 | 0.6739 | 0.6726 | −0.0013  (−0.0032, +0.0006) |
+| Serum albumin | ≥ 5 g/dL | 7,113 | 9 | 0.7659 | 0.7667 | +0.0008  (−0.0003, +0.0019) |
+| Total protein | ≤ 6.5 g/dL | 43,711 | 15 | 0.6674 | 0.6676 | +0.0002  (−0.0003, +0.0006) |
+| Total protein | ≥ 8 g/dL | 41,017 | 48 | 0.7725 | 0.7730 | +0.0005  (−0.0010, +0.0020) |
+| GGT | ≤ 11 U/L | 23,264 | 3 | 0.7187 | 0.7185 | −0.0002  (−0.0007, +0.0002) |
+| GGT | ≥ 89 U/L | 43,012 | 17 | 0.7933 | 0.7936 | +0.0003  (−0.0003, +0.0009) |
+| Triceps skinfold | ≤ 5.5 mm | 0 | — | — | — | — |
+| Triceps skinfold | ≥ 26.9 mm | 0 | — | — | — | — |
+| QTc (Bazett) | ≤ 392.23 ms | 0 | — | — | — | — |
+| QTc (Bazett) | ≥ 470.65 ms | 0 | — | — | — | — |
+| QT interval | ≤ 352 ms | 0 | — | — | — | — |
+| QT interval | ≥ 459 ms | 0 | — | — | — | — |
+| Prothrombin time | ≤ 11.1 s | 0 | — | — | — | — |
+| Prothrombin time | ≥ 22 s | 0 | — | — | — | — |
+| CRP | ≤ 0.3 mg/L | 28,057 | 22 | 0.5604 | 0.5604 | −0.0001  (−0.0005, +0.0004) |
+| CRP | ≥ 11 mg/L | 59,600 | 91 | 0.7877 | 0.7879 | +0.0002  (−0.0008, +0.0011) |
+| Spot urine albumin | ≤ 1.1 mg/L | 6,138 | 0 | 0.7292 | 0.7292 | 0.0000 (CI unavailable) |
+| Spot urine albumin | ≥ 76.6 mg/L | 102,381 | 4 | 0.7694 | 0.7693 | 0.0000  (0.0000, 0.0000) |
+| Arm muscle estimate | ≤ 23.818 cm | 0 | — | — | — | — |
+| Arm muscle estimate | ≥ 33.69 cm | 0 | — | — | — | — |
+| Adjusted calcium | ≤ 8.6 mg/dL | 18,560 | 6 | 0.5713 | 0.5713 | −0.0001  (−0.0002, +0.0001) |
+| Adjusted calcium | ≥ 9.7 mg/dL | 43,755 | 20 | 0.7972 | 0.7973 | +0.0001  (−0.0001, +0.0002) |
+
+</details>
+
+## Women
+
+| Measurement | Penalty | Low pairs | Middle pairs | High pairs | Shared C | Chosen C | Turns in 5 refits | Final shape |
+|---|---:|---:|---:|---:|---:|---:|---:|---|
+| Systolic pressure | 0.1 | 204,622 | 1,956,396 | 465,572 | 0.6793 | 0.6793 | 5/5 | min at 122.56 mmHg |
+| Diastolic pressure | 0.1 | 287,232 | 2,039,702 | 290,513 | 0.6863 | 0.6863 | 5/5 | min at 66.09 mmHg, max at 72.28 mmHg, min at 80.77 mmHg |
+| Resting pulse | 0.1 | 206,799 | 1,978,791 | 278,535 | 0.6976 | 0.6976 | 2/5 | Flat at low end |
+| Upper arm circumference | 0.1 | 414,886 | 3,048,353 | 349,253 | 0.6843 | 0.6843 | 5/5 | min at 30.61 cm |
+| FEV1 | 0.1 | 343,646 | 1,143,932 | 48,213 | 0.6966 | 0.6966 | 3/5 | min at 2.76 L |
+| Peak flow | 0.1 | 282,031 | 1,219,942 | 50,940 | 0.6868 | 0.6868 | 4/5 | min at 479.23 L/min |
+| HDL cholesterol | 0.01 | 275,034 | 1,802,987 | 195,327 | 0.6878 | 0.6886 | 5/5 | min at 59.61 mg/dL |
+| Hemoglobin | 0.01 | 436,846 | 2,730,655 | 374,837 | 0.6868 | 0.6874 | 5/5 | min at 12.50 g/dL, max at 13.51 g/dL, min at 14.36 g/dL |
+| Hematocrit | 0.1 | 377,343 | 2,803,900 | 424,090 | 0.6899 | 0.6899 | 5/5 | min at 40.60 % |
+| Red cell count | 0.1 | 343,348 | 2,400,160 | 350,231 | 0.6815 | 0.6815 | 5/5 | min at 4.30 million/µL |
+| MCV | 0.1 | 334,270 | 2,437,298 | 324,119 | 0.6752 | 0.6752 | 5/5 | min at 86.41 fL |
+| MCH | 0.1 | 370,652 | 2,470,647 | 247,082 | 0.6740 | 0.6740 | 5/5 | min at 28.88 pg |
+| MCHC | 0.1 | 506,221 | 2,787,985 | 227,027 | 0.6594 | 0.6594 | 5/5 | min at 34.02 g/dL |
+| RDW | 0.1 | 64,087 | 1,725,560 | 271,440 | 0.7078 | 0.7078 | 2/5 | Flat at low end |
+| White cell count | 0.1 | 338,462 | 2,829,052 | 312,785 | 0.6781 | 0.6781 | 4/5 | min at 5.52 10³/µL |
+| Blood urea nitrogen | 0.1 | 131,395 | 1,503,841 | 372,542 | 0.7118 | 0.7118 | 5/5 | min at 15.60 mg/dL |
+| Urine ACR | 0.1 | 327,958 | 1,387,520 | 361,175 | 0.7066 | 0.7066 | 4/5 | min at 3.37 mg/g |
+| Alkaline phosphatase | 0.1 | 57,140 | 1,411,713 | 490,636 | 0.7065 | 0.7065 | 3/5 | min at 53.55 U/L |
+| Serum albumin | 0.1 | 476,401 | 2,348,191 | 300,286 | 0.6730 | 0.6730 | 3/5 | Flat at high end |
+| GGT | 0.1 | 56,360 | 670,666 | 156,767 | 0.7299 | 0.7299 | 0/5 | Flat at low end |
+| Vitamin D | 0.1 | 304,701 | 1,541,091 | 98,467 | 0.7087 | 0.7087 | 0/5 | Flat at high end |
+| Serum folate | 0.01 | 475,559 | 1,441,834 | 96,358 | 0.6962 | 0.6965 | 5/5 | min at 40.44 nmol/L |
+| Magnesium | 0.1 | 105,740 | 659,146 | 99,985 | 0.6395 | 0.6395 | 5/5 | min at 2.08 mg/dL |
+| ESR | 0.01 | 76,177 | 557,097 | 136,481 | 0.6378 | 0.6383 | 5/5 | min at 11.35 mm/h |
+| Triceps skinfold | 0.1 | 399,772 | 2,791,254 | 334,262 | 0.6716 | 0.6716 | 4/5 | min at 31.45 mm |
+| Uric acid | 0.01 | 221,367 | 1,632,154 | 341,678 | 0.7061 | 0.7066 | 4/5 | max at 4.72 mg/dL, min at 5.46 mg/dL |
+| Serum glucose | 0.001 | 134,512 | 1,515,199 | 349,627 | 0.7154 | 0.7169 | 5/5 | min at 82.57 mg/dL, max at 91.61 mg/dL, min at 100.44 mg/dL |
+| Lymphocytes | 0.1 | 165,759 | 1,607,060 | 280,958 | 0.7057 | 0.7057 | 5/5 | min at 1.92 10³/µL |
+| CRP | 0.1 | 33,616 | 1,720,221 | 249,700 | 0.7069 | 0.7069 | 5/5 | min at 1.59 mg/L |
+| Spot urine albumin | 0.1 | 232,359 | 1,541,926 | 338,192 | 0.7095 | 0.7095 | 0/5 | Flat at low end |
+| Arm muscle estimate | 0.1 | 306,054 | 2,857,069 | 359,367 | 0.6688 | 0.6688 | 5/5 | min at 21.74 cm |
+| Nutritional index | 0.1 | 272,424 | 1,472,641 | 190,713 | 0.7006 | 0.7006 | 5/5 | min at 51.85 points |
+| Pulse pressure | 0.1 | 180,327 | 1,877,353 | 540,951 | 0.6799 | 0.6799 | 5/5 | min at 47.58 mmHg |
+
+<details>
+<summary>Internal test · all curves together</summary>
 
 | Term | Band | Edge people | Edge deaths | Edge contributors | Pairs | Shared C | Separate penalties · C | Change (95% CI) |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
-| Systolic pressure | ≤ 97 mmHg | 551 | 53 | 302 | 2,256 | 0.6346 | 0.6328 | −0.0018  (−0.0104, +0.0068) |
-| Systolic pressure | ≥ 164 mmHg | 721 | 309 | 648 | 7,583 | 0.6425 | 0.6417 | −0.0008  (−0.0030, +0.0015) |
-| Resting pulse | ≤ 58 beats/min | 521 | 104 | 349 | 2,469 | 0.6515 | 0.6509 | −0.0005  (−0.0023, +0.0013) |
-| Resting pulse | ≥ 98 beats/min | 509 | 136 | 334 | 4,352 | 0.6667 | 0.6651 | −0.0016  (−0.0092, +0.0060) |
-| Waist | ≤ 70.5 cm | 351 | 36 | 225 | 1,348 | 0.6026 | 0.6043 | +0.0017  (−0.0082, +0.0117) |
-| Waist | ≥ 122.3 cm | 494 | 107 | 288 | 2,784 | 0.6936 | 0.6912 | −0.0024  (−0.0055, +0.0007) |
-| Upper arm circumference | ≤ 24.3 cm | 624 | 140 | 448 | 5,126 | 0.6645 | 0.6641 | −0.0005  (−0.0037, +0.0027) |
-| Upper arm circumference | ≥ 40.7 cm | 759 | 157 | 481 | 4,922 | 0.6726 | 0.6720 | −0.0006  (−0.0027, +0.0015) |
-| Waist / height | ≤ 0.43427 ratio | 310 | 21 | 188 | 1,150 | 0.6322 | 0.6360 | +0.0039  (−0.0062, +0.0140) |
-| Waist / height | ≥ 0.75959 ratio | 543 | 119 | 339 | 3,112 | 0.7264 | 0.7247 | −0.0017  (−0.0048, +0.0015) |
-| Peak flow | ≤ 218.7 L/min | 280 | 188 | 262 | 3,946 | 0.6907 | 0.6874 | −0.0033  (−0.0102, +0.0036) |
-| Peak flow | ≥ 536.4 L/min | 157 | 3 | 75 | 400 | 0.6556 | 0.6620 | +0.0064  (−0.0092, +0.0219) |
-| HDL cholesterol | ≤ 34 mg/dL | 624 | 152 | 435 | 4,188 | 0.6818 | 0.6817 | −0.0001  (−0.0055, +0.0054) |
-| HDL cholesterol | ≥ 85 mg/dL | 565 | 98 | 343 | 2,477 | 0.5814 | 0.5831 | +0.0018  (−0.0019, +0.0055) |
-| Hemoglobin | ≤ 11.5 g/dL | 838 | 175 | 503 | 5,140 | 0.6745 | 0.6739 | −0.0006  (−0.0034, +0.0022) |
-| Hemoglobin | ≥ 15.4 g/dL | 517 | 165 | 403 | 5,770 | 0.6356 | 0.6342 | −0.0014  (−0.0049, +0.0021) |
-| RDW | ≤ 11.6 % | 364 | 25 | 150 | 568 | 0.5971 | 0.5988 | +0.0017  (−0.0106, +0.0139) |
-| RDW | ≥ 15.1 % | 544 | 137 | 314 | 3,249 | 0.7498 | 0.7524 | +0.0026  (−0.0007, +0.0058) |
-| Serum albumin | ≤ 3.6 g/dL | 794 | 180 | 476 | 5,169 | 0.6875 | 0.6870 | −0.0005  (−0.0037, +0.0026) |
-| Serum albumin | ≥ 4.8 g/dL | 748 | 105 | 535 | 5,107 | 0.6005 | 0.6006 | +0.0001  (−0.0033, +0.0035) |
-| GGT | ≤ 8 U/L | 424 | 18 | 136 | 372 | 0.6541 | 0.6623 | +0.0081  (−0.0108, +0.0270) |
-| GGT | ≥ 59 U/L | 383 | 99 | 259 | 1,489 | 0.7158 | 0.7132 | −0.0026  (−0.0081, +0.0030) |
-| ESR | ≤ 4 mm/h | 109 | 23 | 100 | 1,059 | 0.5404 | 0.5399 | −0.0005  (−0.0084, +0.0075) |
-| ESR | ≥ 40 mm/h | 113 | 63 | 103 | 2,418 | 0.6933 | 0.6890 | −0.0043  (−0.0116, +0.0031) |
-| Uric acid | ≤ 3 mg/dL | 577 | 86 | 327 | 2,549 | 0.5896 | 0.5921 | +0.0025  (−0.0027, +0.0077) |
-| Uric acid | ≥ 7 mg/dL | 522 | 234 | 430 | 4,636 | 0.6792 | 0.6799 | +0.0008  (−0.0027, +0.0042) |
-| Serum glucose | ≤ 74 mg/dL | 457 | 50 | 202 | 1,471 | 0.7121 | 0.7136 | +0.0015  (−0.0020, +0.0050) |
-| Serum glucose | ≥ 137 mg/dL | 543 | 216 | 392 | 4,201 | 0.7276 | 0.7279 | +0.0003  (−0.0010, +0.0016) |
-| Lymphocytes | ≤ 1.2 10³/µL | 436 | 122 | 271 | 2,009 | 0.6839 | 0.6829 | −0.0010  (−0.0058, +0.0038) |
-| Lymphocytes | ≥ 3.5 10³/µL | 465 | 96 | 297 | 2,927 | 0.6642 | 0.6651 | +0.0009  (−0.0030, +0.0049) |
-| CRP | ≤ 0.3 mg/L | 352 | 29 | 117 | 381 | 0.6674 | 0.6656 | −0.0018  (−0.0066, +0.0030) |
-| CRP | ≥ 16.66 mg/L | 415 | 129 | 284 | 3,049 | 0.7506 | 0.7473 | −0.0033  (−0.0127, +0.0061) |
-| Body shape index | ≤ 0.071557 m¹¹ᐟ⁶/kg²ᐟ³ | 390 | 32 | 241 | 1,456 | 0.5658 | 0.5632 | −0.0026  (−0.0074, +0.0022) |
-| Body shape index | ≥ 0.089171 m¹¹ᐟ⁶/kg²ᐟ³ | 559 | 216 | 436 | 4,119 | 0.6730 | 0.6736 | +0.0006  (−0.0046, +0.0057) |
-| Conicity index | ≤ 1.1177 ratio | 308 | 23 | 204 | 1,162 | 0.5221 | 0.5203 | −0.0017  (−0.0064, +0.0029) |
-| Conicity index | ≥ 1.4399 ratio | 559 | 185 | 412 | 3,929 | 0.6984 | 0.6976 | −0.0008  (−0.0025, +0.0008) |
-| Weight-adjusted waist | ≤ 9.5282 cm/√kg | 298 | 17 | 197 | 1,052 | 0.5101 | 0.5123 | +0.0022  (−0.0070, +0.0113) |
-| Weight-adjusted waist | ≥ 12.496 cm/√kg | 601 | 197 | 466 | 4,110 | 0.6937 | 0.6929 | −0.0008  (−0.0024, +0.0009) |
-| GNRI | ≤ 95.304 points | 868 | 204 | 545 | 5,989 | 0.7110 | 0.7082 | −0.0028  (−0.0092, +0.0036) |
-| GNRI | ≥ 113.17 points | 579 | 80 | 417 | 4,112 | 0.5940 | 0.5937 | −0.0003  (−0.0048, +0.0042) |
+| Systolic pressure | ≤ 97 mmHg | 551 | 53 | 551 | 206,471 | 0.6106 | 0.6066 | −0.0040  (−0.0099, +0.0019) |
+| Systolic pressure | ≥ 164 mmHg | 721 | 309 | 721 | 389,255 | 0.6584 | 0.6579 | −0.0005  (−0.0018, +0.0008) |
+| Diastolic pressure | ≤ 55.333 mmHg | 767 | 146 | 767 | 279,592 | 0.5727 | 0.5676 | −0.0051  (−0.0108, +0.0006) |
+| Diastolic pressure | ≥ 95 mmHg | 594 | 168 | 594 | 235,827 | 0.6826 | 0.6826 | 0.0000  (−0.0018, +0.0017) |
+| Resting pulse | ≤ 58 beats/min | 521 | 104 | 521 | 175,526 | 0.6929 | 0.6893 | −0.0036  (−0.0080, +0.0007) |
+| Resting pulse | ≥ 98 beats/min | 509 | 136 | 509 | 261,435 | 0.6938 | 0.6940 | +0.0002  (−0.0018, +0.0022) |
+| Upper arm circumference | ≤ 24.3 cm | 624 | 140 | 624 | 350,871 | 0.6744 | 0.6748 | +0.0004  (−0.0025, +0.0032) |
+| Upper arm circumference | ≥ 40.7 cm | 759 | 157 | 758 | 314,945 | 0.6643 | 0.6648 | +0.0005  (−0.0018, +0.0028) |
+| FEV1 | ≤ 1.593 L | 289 | 198 | 289 | 361,387 | 0.7306 | 0.7279 | −0.0027  (−0.0058, +0.0005) |
+| FEV1 | ≥ 3.738 L | 144 | 3 | 144 | 50,739 | 0.6300 | 0.6271 | −0.0029  (−0.0094, +0.0036) |
+| Peak flow | ≤ 218.7 L/min | 280 | 188 | 280 | 304,782 | 0.7076 | 0.7050 | −0.0026  (−0.0056, +0.0005) |
+| Peak flow | ≥ 536.4 L/min | 157 | 3 | 157 | 39,359 | 0.6964 | 0.7040 | +0.0075  (−0.0037, +0.0187) |
+| HDL cholesterol | ≤ 34 mg/dL | 624 | 152 | 621 | 271,286 | 0.6739 | 0.6742 | +0.0003  (−0.0068, +0.0075) |
+| HDL cholesterol | ≥ 85 mg/dL | 565 | 98 | 565 | 176,187 | 0.6635 | 0.6641 | +0.0007  (−0.0028, +0.0041) |
+| Hemoglobin | ≤ 11.5 g/dL | 838 | 175 | 826 | 375,311 | 0.6841 | 0.6836 | −0.0005  (−0.0029, +0.0019) |
+| Hemoglobin | ≥ 15.4 g/dL | 517 | 165 | 515 | 321,093 | 0.6691 | 0.6689 | −0.0002  (−0.0032, +0.0028) |
+| Hematocrit | ≤ 34.7 % | 835 | 150 | 823 | 325,661 | 0.6619 | 0.6609 | −0.0010  (−0.0034, +0.0015) |
+| Hematocrit | ≥ 45.2 % | 505 | 176 | 503 | 347,140 | 0.6834 | 0.6831 | −0.0003  (−0.0032, +0.0027) |
+| Red cell count | ≤ 3.84 million/µL | 701 | 166 | 695 | 310,561 | 0.6552 | 0.6558 | +0.0006  (−0.0023, +0.0034) |
+| Red cell count | ≥ 5.11 million/µL | 550 | 154 | 550 | 287,606 | 0.6766 | 0.6771 | +0.0005  (−0.0023, +0.0034) |
+| MCV | ≤ 80.46 fL | 729 | 105 | 729 | 275,897 | 0.6498 | 0.6484 | −0.0014  (−0.0039, +0.0011) |
+| MCV | ≥ 98.356 fL | 502 | 164 | 502 | 301,186 | 0.6566 | 0.6546 | −0.0020  (−0.0044, +0.0003) |
+| MCH | ≤ 26.59 pg | 735 | 122 | 735 | 310,487 | 0.6765 | 0.6757 | −0.0008  (−0.0032, +0.0015) |
+| MCH | ≥ 33.584 pg | 481 | 131 | 481 | 237,458 | 0.6254 | 0.6241 | −0.0013  (−0.0043, +0.0017) |
+| MCHC | ≤ 31.985 g/dL | 722 | 180 | 722 | 467,868 | 0.6588 | 0.6565 | −0.0023  (−0.0040, −0.0006) |
+| MCHC | ≥ 35.45 g/dL | 520 | 69 | 520 | 187,937 | 0.6121 | 0.6083 | −0.0037  (−0.0082, +0.0007) |
+| RDW | ≤ 11.6 % | 364 | 25 | 364 | 56,516 | 0.6736 | 0.6755 | +0.0018  (−0.0080, +0.0117) |
+| RDW | ≥ 15.1 % | 544 | 137 | 544 | 247,212 | 0.7414 | 0.7414 | 0.0000  (−0.0024, +0.0023) |
+| White cell count | ≤ 4.4 10³/µL | 713 | 145 | 711 | 341,958 | 0.6606 | 0.6584 | −0.0022  (−0.0052, +0.0009) |
+| White cell count | ≥ 11.3 10³/µL | 604 | 111 | 565 | 264,504 | 0.7118 | 0.7102 | −0.0016  (−0.0045, +0.0014) |
+| Blood urea nitrogen | ≤ 6 mg/dL | 629 | 65 | 629 | 145,827 | 0.6873 | 0.6873 | 0.0000  (−0.0032, +0.0032) |
+| Blood urea nitrogen | ≥ 21 mg/dL | 470 | 241 | 469 | 339,207 | 0.6987 | 0.6989 | +0.0002  (−0.0022, +0.0026) |
+| Urine ACR | ≤ 2.3494 mg/g | 429 | 76 | 429 | 283,687 | 0.6505 | 0.6514 | +0.0009  (−0.0032, +0.0050) |
+| Urine ACR | ≥ 55.942 mg/g | 527 | 226 | 527 | 326,926 | 0.7636 | 0.7621 | −0.0015  (−0.0031, 0.0000) |
+| Alkaline phosphatase | ≤ 39 U/L | 304 | 28 | 304 | 51,938 | 0.5215 | 0.5179 | −0.0036  (−0.0093, +0.0021) |
+| Alkaline phosphatase | ≥ 117 U/L | 550 | 212 | 550 | 406,535 | 0.7033 | 0.7031 | −0.0002  (−0.0025, +0.0021) |
+| Serum albumin | ≤ 3.6 g/dL | 794 | 180 | 782 | 406,536 | 0.7058 | 0.7054 | −0.0004  (−0.0031, +0.0024) |
+| Serum albumin | ≥ 4.8 g/dL | 748 | 105 | 748 | 289,214 | 0.6247 | 0.6217 | −0.0030  (−0.0063, +0.0002) |
+| GGT | ≤ 8 U/L | 424 | 18 | 424 | 46,265 | 0.7358 | 0.7335 | −0.0023  (−0.0075, +0.0029) |
+| GGT | ≥ 59 U/L | 383 | 99 | 383 | 104,815 | 0.7401 | 0.7384 | −0.0017  (−0.0046, +0.0013) |
+| Vitamin D | ≤ 27.8 nmol/L | 603 | 139 | 603 | 268,523 | 0.7200 | 0.7200 | 0.0000  (−0.0021, +0.0020) |
+| Vitamin D | ≥ 121 nmol/L | 239 | 34 | 239 | 97,024 | 0.6857 | 0.6847 | −0.0010  (−0.0067, +0.0046) |
+| Serum folate | ≤ 6.9731 nmol/L | 436 | 123 | 436 | 397,588 | 0.6153 | 0.6140 | −0.0013  (−0.0082, +0.0056) |
+| Serum folate | ≥ 87.427 nmol/L | 374 | 80 | 374 | 84,790 | 0.6834 | 0.6813 | −0.0021  (−0.0073, +0.0031) |
+| Magnesium | ≤ 1.7621 mg/dL | 103 | 37 | 103 | 82,391 | 0.6708 | 0.6707 | −0.0001  (−0.0037, +0.0036) |
+| Magnesium | ≥ 2.309 mg/dL | 109 | 42 | 109 | 94,924 | 0.6083 | 0.6109 | +0.0027  (−0.0026, +0.0079) |
+| ESR | ≤ 4 mm/h | 109 | 23 | 109 | 66,022 | 0.6658 | 0.6659 | +0.0001  (−0.0069, +0.0072) |
+| ESR | ≥ 40 mm/h | 113 | 63 | 113 | 107,870 | 0.6896 | 0.6898 | +0.0002  (−0.0043, +0.0046) |
+| Triceps skinfold | ≤ 11.8 mm | 555 | 147 | 555 | 358,780 | 0.6899 | 0.6893 | −0.0006  (−0.0044, +0.0032) |
+| Triceps skinfold | ≥ 38.8 mm | 519 | 111 | 518 | 279,496 | 0.6382 | 0.6390 | +0.0008  (−0.0047, +0.0063) |
+| Uric acid | ≤ 3 mg/dL | 577 | 86 | 577 | 210,651 | 0.6471 | 0.6439 | −0.0033  (−0.0070, +0.0005) |
+| Uric acid | ≥ 7 mg/dL | 522 | 234 | 522 | 322,904 | 0.6990 | 0.6971 | −0.0019  (−0.0048, +0.0011) |
+| Serum glucose | ≤ 74 mg/dL | 457 | 50 | 457 | 127,577 | 0.7069 | 0.7120 | +0.0051  (−0.0023, +0.0125) |
+| Serum glucose | ≥ 137 mg/dL | 543 | 216 | 543 | 291,824 | 0.7067 | 0.7054 | −0.0013  (−0.0035, +0.0010) |
+| Lymphocytes | ≤ 1.2 10³/µL | 436 | 122 | 426 | 154,906 | 0.7150 | 0.7174 | +0.0024  (−0.0023, +0.0070) |
+| Lymphocytes | ≥ 3.5 10³/µL | 465 | 96 | 465 | 223,364 | 0.6533 | 0.6493 | −0.0039  (−0.0091, +0.0012) |
+| CRP | ≤ 0.3 mg/L | 352 | 29 | 349 | 35,841 | 0.7140 | 0.7180 | +0.0040  (0.0000, +0.0080) |
+| CRP | ≥ 16.66 mg/L | 415 | 129 | 415 | 214,202 | 0.7583 | 0.7574 | −0.0009  (−0.0029, +0.0011) |
+| Spot urine albumin | ≤ 1 mg/L | 403 | 69 | 403 | 200,975 | 0.5892 | 0.5867 | −0.0025  (−0.0064, +0.0015) |
+| Spot urine albumin | ≥ 60 mg/L | 532 | 199 | 532 | 317,285 | 0.7593 | 0.7581 | −0.0012  (−0.0033, +0.0009) |
+| Arm muscle estimate | ≤ 18.96 cm | 464 | 98 | 464 | 263,858 | 0.6585 | 0.6557 | −0.0028  (−0.0063, +0.0006) |
+| Arm muscle estimate | ≥ 28.649 cm | 610 | 176 | 609 | 321,712 | 0.6383 | 0.6387 | +0.0004  (−0.0024, +0.0032) |
+| Nutritional index | ≤ 44.75 points | 489 | 125 | 477 | 224,423 | 0.7409 | 0.7431 | +0.0022  (−0.0011, +0.0054) |
+| Nutritional index | ≥ 61 points | 415 | 87 | 415 | 164,934 | 0.6867 | 0.6814 | −0.0054  (−0.0110, +0.0003) |
+| Pulse pressure | ≤ 28.667 mmHg | 453 | 46 | 453 | 168,549 | 0.6115 | 0.6077 | −0.0037  (−0.0098, +0.0024) |
+| Pulse pressure | ≥ 81.5 mmHg | 775 | 361 | 775 | 445,724 | 0.6744 | 0.6731 | −0.0013  (−0.0026, +0.0001) |
 
 </details>
 
 <details>
-<summary>Women · Later</summary>
+<summary>Internal test · changing one contribution at a time</summary>
+
+| Term | Band | Pairs | Ranks changed | Shared C | One curve replaced | Change (95% CI) |
+|---|---|---:|---:|---:|---:|---:|
+| Systolic pressure | ≤ 97 mmHg | 206,471 | 55 | 0.6106 | 0.6105 | 0.0000  (−0.0003, +0.0002) |
+| Systolic pressure | ≥ 164 mmHg | 389,255 | 124 | 0.6584 | 0.6584 | 0.0000  (−0.0002, +0.0002) |
+| Diastolic pressure | ≤ 55.333 mmHg | 279,592 | 41 | 0.5727 | 0.5727 | 0.0000  (−0.0001, +0.0002) |
+| Diastolic pressure | ≥ 95 mmHg | 235,827 | 101 | 0.6826 | 0.6825 | −0.0002  (−0.0005, +0.0001) |
+| Resting pulse | ≤ 58 beats/min | 175,526 | 7 | 0.6929 | 0.6929 | 0.0000  (−0.0001, 0.0000) |
+| Resting pulse | ≥ 98 beats/min | 261,435 | 49 | 0.6938 | 0.6938 | 0.0000  (−0.0001, +0.0001) |
+| Upper arm circumference | ≤ 24.3 cm | 350,871 | 6 | 0.6744 | 0.6744 | 0.0000  (0.0000, 0.0000) |
+| Upper arm circumference | ≥ 40.7 cm | 314,945 | 17 | 0.6643 | 0.6643 | 0.0000  (−0.0001, +0.0001) |
+| FEV1 | ≤ 1.593 L | 361,387 | 9 | 0.7306 | 0.7306 | 0.0000  (0.0000, 0.0000) |
+| FEV1 | ≥ 3.738 L | 50,739 | 4 | 0.6300 | 0.6300 | 0.0000  (−0.0001, +0.0001) |
+| Peak flow | ≤ 218.7 L/min | 304,782 | 23 | 0.7076 | 0.7076 | 0.0000  (0.0000, 0.0000) |
+| Peak flow | ≥ 536.4 L/min | 39,359 | 7 | 0.6964 | 0.6964 | 0.0000  (0.0000, 0.0000) |
+| HDL cholesterol | ≤ 34 mg/dL | 271,286 | 2,072 | 0.6739 | 0.6736 | −0.0003  (−0.0034, +0.0028) |
+| HDL cholesterol | ≥ 85 mg/dL | 176,187 | 710 | 0.6635 | 0.6635 | 0.0000  (−0.0017, +0.0017) |
+| Hemoglobin | ≤ 11.5 g/dL | 375,311 | 3,712 | 0.6841 | 0.6841 | 0.0000  (−0.0032, +0.0031) |
+| Hemoglobin | ≥ 15.4 g/dL | 321,093 | 5,039 | 0.6691 | 0.6692 | +0.0001  (−0.0035, +0.0036) |
+| Hematocrit | ≤ 34.7 % | 325,661 | 216 | 0.6619 | 0.6620 | +0.0002  (−0.0001, +0.0004) |
+| Hematocrit | ≥ 45.2 % | 347,140 | 877 | 0.6834 | 0.6836 | +0.0002  (−0.0006, +0.0010) |
+| Red cell count | ≤ 3.84 million/µL | 310,561 | 109 | 0.6552 | 0.6553 | +0.0001  (0.0000, +0.0003) |
+| Red cell count | ≥ 5.11 million/µL | 287,606 | 645 | 0.6766 | 0.6766 | 0.0000  (−0.0008, +0.0008) |
+| MCV | ≤ 80.46 fL | 275,897 | 38 | 0.6498 | 0.6499 | +0.0001  (−0.0001, +0.0003) |
+| MCV | ≥ 98.356 fL | 301,186 | 231 | 0.6566 | 0.6570 | +0.0004  (−0.0003, +0.0011) |
+| MCH | ≤ 26.59 pg | 310,487 | 48 | 0.6765 | 0.6766 | 0.0000  (−0.0001, +0.0001) |
+| MCH | ≥ 33.584 pg | 237,458 | 187 | 0.6254 | 0.6255 | +0.0001  (−0.0002, +0.0003) |
+| MCHC | ≤ 31.985 g/dL | 467,868 | 137 | 0.6588 | 0.6588 | 0.0000  (−0.0001, +0.0002) |
+| MCHC | ≥ 35.45 g/dL | 187,937 | 271 | 0.6121 | 0.6120 | −0.0001  (−0.0007, +0.0005) |
+| RDW | ≤ 11.6 % | 56,516 | 20 | 0.6736 | 0.6735 | −0.0002  (−0.0007, +0.0003) |
+| RDW | ≥ 15.1 % | 247,212 | 173 | 0.7414 | 0.7414 | 0.0000  (−0.0002, +0.0002) |
+| White cell count | ≤ 4.4 10³/µL | 341,958 | 37 | 0.6606 | 0.6605 | 0.0000  (−0.0002, +0.0001) |
+| White cell count | ≥ 11.3 10³/µL | 264,504 | 30 | 0.7118 | 0.7118 | 0.0000  (−0.0001, +0.0001) |
+| Blood urea nitrogen | ≤ 6 mg/dL | 145,827 | 54 | 0.6873 | 0.6871 | −0.0003  (−0.0008, +0.0003) |
+| Blood urea nitrogen | ≥ 21 mg/dL | 339,207 | 109 | 0.6987 | 0.6989 | +0.0002  (−0.0001, +0.0005) |
+| Urine ACR | ≤ 2.3494 mg/g | 283,687 | 182 | 0.6505 | 0.6507 | +0.0002  (−0.0003, +0.0007) |
+| Urine ACR | ≥ 55.942 mg/g | 326,926 | 72 | 0.7636 | 0.7636 | 0.0000  (−0.0001, +0.0001) |
+| Alkaline phosphatase | ≤ 39 U/L | 51,938 | 7 | 0.5215 | 0.5216 | +0.0001  (−0.0002, +0.0003) |
+| Alkaline phosphatase | ≥ 117 U/L | 406,535 | 41 | 0.7033 | 0.7032 | 0.0000  (−0.0001, +0.0001) |
+| Serum albumin | ≤ 3.6 g/dL | 406,536 | 265 | 0.7058 | 0.7058 | −0.0001  (−0.0005, +0.0004) |
+| Serum albumin | ≥ 4.8 g/dL | 289,214 | 77 | 0.6247 | 0.6248 | +0.0001  (−0.0002, +0.0005) |
+| GGT | ≤ 8 U/L | 46,265 | 1 | 0.7358 | 0.7358 | 0.0000  (0.0000, 0.0000) |
+| GGT | ≥ 59 U/L | 104,815 | 42 | 0.7401 | 0.7402 | +0.0001  (−0.0002, +0.0003) |
+| Vitamin D | ≤ 27.8 nmol/L | 268,523 | 29 | 0.7200 | 0.7200 | 0.0000  (0.0000, +0.0001) |
+| Vitamin D | ≥ 121 nmol/L | 97,024 | 18 | 0.6857 | 0.6858 | +0.0001  (−0.0004, +0.0006) |
+| Serum folate | ≤ 6.9731 nmol/L | 397,588 | 2,042 | 0.6153 | 0.6176 | +0.0023  (+0.0003, +0.0042) |
+| Serum folate | ≥ 87.427 nmol/L | 84,790 | 283 | 0.6834 | 0.6827 | −0.0007  (−0.0028, +0.0014) |
+| Magnesium | ≤ 1.7621 mg/dL | 82,391 | 9 | 0.6708 | 0.6710 | +0.0002  (−0.0003, +0.0007) |
+| Magnesium | ≥ 2.309 mg/dL | 94,924 | 5 | 0.6083 | 0.6085 | +0.0003  (−0.0005, +0.0011) |
+| ESR | ≤ 4 mm/h | 66,022 | 492 | 0.6658 | 0.6661 | +0.0003  (−0.0033, +0.0038) |
+| ESR | ≥ 40 mm/h | 107,870 | 226 | 0.6896 | 0.6899 | +0.0003  (−0.0007, +0.0012) |
+| Triceps skinfold | ≤ 11.8 mm | 358,780 | 83 | 0.6899 | 0.6899 | 0.0000  (−0.0002, +0.0001) |
+| Triceps skinfold | ≥ 38.8 mm | 279,496 | 244 | 0.6382 | 0.6385 | +0.0002  (−0.0001, +0.0006) |
+| Uric acid | ≤ 3 mg/dL | 210,651 | 1,700 | 0.6471 | 0.6469 | −0.0002  (−0.0027, +0.0022) |
+| Uric acid | ≥ 7 mg/dL | 322,904 | 1,941 | 0.6990 | 0.6975 | −0.0015  (−0.0040, +0.0011) |
+| Serum glucose | ≤ 74 mg/dL | 127,577 | 1,233 | 0.7069 | 0.7090 | +0.0021  (−0.0016, +0.0059) |
+| Serum glucose | ≥ 137 mg/dL | 291,824 | 1,118 | 0.7067 | 0.7069 | +0.0002  (−0.0008, +0.0012) |
+| Lymphocytes | ≤ 1.2 10³/µL | 154,906 | 11 | 0.7150 | 0.7150 | 0.0000  (−0.0001, +0.0001) |
+| Lymphocytes | ≥ 3.5 10³/µL | 223,364 | 23 | 0.6533 | 0.6534 | +0.0001  (−0.0001, +0.0002) |
+| CRP | ≤ 0.3 mg/L | 35,841 | 11 | 0.7140 | 0.7140 | 0.0000  (−0.0001, +0.0001) |
+| CRP | ≥ 16.66 mg/L | 214,202 | 41 | 0.7583 | 0.7583 | 0.0000  (−0.0001, +0.0001) |
+| Spot urine albumin | ≤ 1 mg/L | 200,975 | 0 | 0.5892 | 0.5892 | 0.0000 (CI unavailable) |
+| Spot urine albumin | ≥ 60 mg/L | 317,285 | 43 | 0.7593 | 0.7594 | 0.0000  (−0.0001, +0.0001) |
+| Arm muscle estimate | ≤ 18.96 cm | 263,858 | 256 | 0.6585 | 0.6583 | −0.0002  (−0.0007, +0.0003) |
+| Arm muscle estimate | ≥ 28.649 cm | 321,712 | 156 | 0.6383 | 0.6382 | −0.0001  (−0.0005, +0.0003) |
+| Nutritional index | ≤ 44.75 points | 224,423 | 83 | 0.7409 | 0.7409 | 0.0000  (−0.0001, 0.0000) |
+| Nutritional index | ≥ 61 points | 164,934 | 12 | 0.6867 | 0.6867 | 0.0000  (−0.0001, +0.0001) |
+| Pulse pressure | ≤ 28.667 mmHg | 168,549 | 76 | 0.6115 | 0.6114 | 0.0000  (−0.0006, +0.0005) |
+| Pulse pressure | ≥ 81.5 mmHg | 445,724 | 52 | 0.6744 | 0.6745 | +0.0001  (−0.0001, +0.0002) |
+
+</details>
+
+<details>
+<summary>Later surveys · all curves together</summary>
 
 | Term | Band | Edge people | Edge deaths | Edge contributors | Pairs | Shared C | Separate penalties · C | Change (95% CI) |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
-| Systolic pressure | ≤ 97 mmHg | 174 | 2 | 23 | 78 | 0.5962 | 0.5962 | 0.0000 (CI unavailable) |
-| Systolic pressure | ≥ 164 mmHg | 193 | 11 | 96 | 517 | 0.8239 | 0.8239 | 0.0000 (CI unavailable) |
-| Resting pulse | ≤ 58 beats/min | 373 | 8 | 138 | 361 | 0.7658 | 0.7675 | +0.0017  (−0.0030, +0.0063) |
-| Resting pulse | ≥ 98 beats/min | 161 | 4 | 41 | 204 | 0.8509 | 0.8509 | 0.0000 (CI unavailable) |
-| Waist | ≤ 70.5 cm | 117 | 1 | 12 | 40 | 0.9800 | 0.9800 | 0.0000 (CI unavailable) |
-| Waist | ≥ 122.3 cm | 482 | 10 | 137 | 558 | 0.8098 | 0.8133 | +0.0035  (−0.0058, +0.0128) |
-| Upper arm circumference | ≤ 24.3 cm | 189 | 4 | 41 | 200 | 0.7989 | 0.7989 | 0.0000 (CI unavailable) |
-| Upper arm circumference | ≥ 40.7 cm | 462 | 4 | 103 | 293 | 0.6022 | 0.6097 | +0.0075  (−0.0142, +0.0291) |
-| Waist / height | ≤ 0.43427 ratio | 97 | 1 | 10 | 39 | 0.9241 | 0.9698 | +0.0457  (−0.1085, +0.1999) |
-| Waist / height | ≥ 0.75959 ratio | 513 | 8 | 162 | 493 | 0.7621 | 0.7672 | +0.0051  (−0.0088, +0.0190) |
+| Systolic pressure | ≤ 97 mmHg | 174 | 2 | 174 | 9,482 | 0.8083 | 0.8066 | −0.0017  (−0.0141, +0.0106) |
+| Systolic pressure | ≥ 164 mmHg | 193 | 11 | 193 | 25,636 | 0.7968 | 0.7975 | +0.0008  (−0.0011, +0.0027) |
+| Diastolic pressure | ≤ 55.333 mmHg | 380 | 10 | 380 | 30,970 | 0.8354 | 0.8359 | +0.0005  (−0.0018, +0.0027) |
+| Diastolic pressure | ≥ 95 mmHg | 100 | 5 | 100 | 11,400 | 0.8616 | 0.8606 | −0.0010  (−0.0036, +0.0016) |
+| Resting pulse | ≤ 58 beats/min | 373 | 8 | 373 | 25,113 | 0.7944 | 0.7928 | −0.0017  (−0.0066, +0.0033) |
+| Resting pulse | ≥ 98 beats/min | 161 | 4 | 161 | 13,360 | 0.8460 | 0.8459 | −0.0001  (−0.0050, +0.0049) |
+| Upper arm circumference | ≤ 24.3 cm | 189 | 4 | 189 | 13,183 | 0.8309 | 0.8310 | +0.0001  (−0.0024, +0.0026) |
+| Upper arm circumference | ≥ 40.7 cm | 462 | 4 | 462 | 20,052 | 0.6905 | 0.6877 | −0.0029  (−0.0129, +0.0071) |
+| FEV1 | ≤ 1.593 L | 0 | 0 | 0 | 0 | — | — | — |
+| FEV1 | ≥ 3.738 L | 0 | 0 | 0 | 0 | — | — | — |
 | Peak flow | ≤ 218.7 L/min | 0 | 0 | 0 | 0 | — | — | — |
 | Peak flow | ≥ 536.4 L/min | 0 | 0 | 0 | 0 | — | — | — |
-| HDL cholesterol | ≤ 34 mg/dL | 185 | 6 | 58 | 304 | 0.8215 | 0.8223 | +0.0008  (−0.0014, +0.0030) |
-| HDL cholesterol | ≥ 85 mg/dL | 326 | 6 | 132 | 325 | 0.7767 | 0.7805 | +0.0037  (−0.0060, +0.0134) |
-| Hemoglobin | ≤ 11.5 g/dL | 436 | 17 | 99 | 598 | 0.7136 | 0.7167 | +0.0032  (−0.0058, +0.0122) |
-| Hemoglobin | ≥ 15.4 g/dL | 127 | 5 | 45 | 213 | 0.8390 | 0.8390 | 0.0000 (CI unavailable) |
-| RDW | ≤ 11.6 % | 3 | 0 | 0 | 0 | — | — | — |
-| RDW | ≥ 15.1 % | 754 | 28 | 190 | 996 | 0.8119 | 0.8134 | +0.0015  (−0.0023, +0.0052) |
-| Serum albumin | ≤ 3.6 g/dL | 476 | 15 | 87 | 616 | 0.8517 | 0.8549 | +0.0032  (−0.0048, +0.0111) |
-| Serum albumin | ≥ 4.8 g/dL | 118 | 1 | 33 | 87 | 0.9035 | 0.9035 | 0.0000 (CI unavailable) |
-| GGT | ≤ 8 U/L | 251 | 1 | 30 | 74 | 0.5561 | 0.5561 | 0.0000 (CI unavailable) |
-| GGT | ≥ 59 U/L | 282 | 15 | 95 | 587 | 0.9232 | 0.9286 | +0.0054  (−0.0031, +0.0140) |
+| HDL cholesterol | ≤ 34 mg/dL | 185 | 6 | 185 | 17,442 | 0.7833 | 0.7841 | +0.0008  (−0.0056, +0.0073) |
+| HDL cholesterol | ≥ 85 mg/dL | 326 | 6 | 326 | 20,744 | 0.8491 | 0.8464 | −0.0028  (−0.0097, +0.0041) |
+| Hemoglobin | ≤ 11.5 g/dL | 436 | 17 | 436 | 42,276 | 0.7784 | 0.7766 | −0.0018  (−0.0047, +0.0012) |
+| Hemoglobin | ≥ 15.4 g/dL | 127 | 5 | 127 | 11,813 | 0.8094 | 0.8069 | −0.0025  (−0.0115, +0.0064) |
+| Hematocrit | ≤ 34.7 % | 351 | 12 | 351 | 29,853 | 0.8244 | 0.8218 | −0.0026  (−0.0062, +0.0010) |
+| Hematocrit | ≥ 45.2 % | 186 | 8 | 186 | 20,106 | 0.8393 | 0.8388 | −0.0006  (−0.0053, +0.0042) |
+| Red cell count | ≤ 3.84 million/µL | 184 | 10 | 184 | 22,536 | 0.7865 | 0.7873 | +0.0007  (−0.0020, +0.0035) |
+| Red cell count | ≥ 5.11 million/µL | 365 | 9 | 365 | 25,453 | 0.8470 | 0.8465 | −0.0005  (−0.0035, +0.0026) |
+| MCV | ≤ 80.46 fL | 553 | 11 | 553 | 33,374 | 0.7365 | 0.7356 | −0.0009  (−0.0051, +0.0032) |
+| MCV | ≥ 98.356 fL | 91 | 9 | 91 | 19,168 | 0.7887 | 0.7876 | −0.0012  (−0.0038, +0.0014) |
+| MCH | ≤ 26.59 pg | 654 | 11 | 654 | 37,034 | 0.8006 | 0.7990 | −0.0015  (−0.0055, +0.0024) |
+| MCH | ≥ 33.584 pg | 68 | 6 | 68 | 12,148 | 0.7598 | 0.7585 | −0.0012  (−0.0043, +0.0018) |
+| MCHC | ≤ 31.985 g/dL | 499 | 14 | 499 | 41,272 | 0.8548 | 0.8534 | −0.0014  (−0.0047, +0.0018) |
+| MCHC | ≥ 35.45 g/dL | 31 | 0 | 31 | 752 | 0.7225 | 0.7285 | +0.0060  (−0.0255, +0.0375) |
+| RDW | ≤ 11.6 % | 3 | 0 | 3 | 69 | 0.9057 | 0.9393 | +0.0336  (−0.0348, +0.1020) |
+| RDW | ≥ 15.1 % | 754 | 28 | 754 | 68,500 | 0.8526 | 0.8515 | −0.0011  (−0.0037, +0.0016) |
+| White cell count | ≤ 4.4 10³/µL | 279 | 3 | 279 | 13,377 | 0.8337 | 0.8338 | +0.0001  (−0.0070, +0.0072) |
+| White cell count | ≥ 11.3 10³/µL | 307 | 12 | 307 | 32,483 | 0.8817 | 0.8799 | −0.0018  (−0.0045, +0.0009) |
+| Blood urea nitrogen | ≤ 6 mg/dL | 142 | 2 | 142 | 7,490 | 0.8326 | 0.8266 | −0.0061  (−0.0141, +0.0019) |
+| Blood urea nitrogen | ≥ 21 mg/dL | 394 | 20 | 394 | 48,370 | 0.7267 | 0.7259 | −0.0009  (−0.0044, +0.0027) |
+| Urine ACR | ≤ 2.3494 mg/g | 35 | 0 | 35 | 891 | 0.6275 | 0.6255 | −0.0020  (−0.0123, +0.0083) |
+| Urine ACR | ≥ 55.942 mg/g | 345 | 18 | 345 | 45,566 | 0.8780 | 0.8768 | −0.0012  (−0.0034, +0.0011) |
+| Alkaline phosphatase | ≤ 39 U/L | 177 | 2 | 177 | 9,830 | 0.7861 | 0.7862 | +0.0001  (−0.0098, +0.0100) |
+| Alkaline phosphatase | ≥ 117 U/L | 312 | 13 | 312 | 32,062 | 0.8656 | 0.8653 | −0.0003  (−0.0014, +0.0008) |
+| Serum albumin | ≤ 3.6 g/dL | 476 | 15 | 476 | 38,847 | 0.8320 | 0.8307 | −0.0014  (−0.0053, +0.0026) |
+| Serum albumin | ≥ 4.8 g/dL | 118 | 1 | 118 | 6,296 | 0.8884 | 0.8898 | +0.0014  (−0.0032, +0.0059) |
+| GGT | ≤ 8 U/L | 251 | 1 | 251 | 8,249 | 0.5783 | 0.5730 | −0.0053  (−0.0115, +0.0009) |
+| GGT | ≥ 59 U/L | 282 | 15 | 282 | 36,464 | 0.9221 | 0.9214 | −0.0006  (−0.0021, +0.0009) |
+| Vitamin D | ≤ 27.8 nmol/L | 332 | 9 | 332 | 24,085 | 0.8550 | 0.8546 | −0.0004  (−0.0019, +0.0011) |
+| Vitamin D | ≥ 121 nmol/L | 282 | 6 | 282 | 18,071 | 0.8332 | 0.8312 | −0.0020  (−0.0087, +0.0047) |
+| Serum folate | ≤ 6.9731 nmol/L | 8 | 0 | 8 | 150 | 0.3757 | 0.3757 | 0.0000 (CI unavailable) |
+| Serum folate | ≥ 87.427 nmol/L | 234 | 7 | 234 | 19,715 | 0.8627 | 0.8620 | −0.0007  (−0.0035, +0.0021) |
+| Magnesium | ≤ 1.7621 mg/dL | 0 | 0 | 0 | 0 | — | — | — |
+| Magnesium | ≥ 2.309 mg/dL | 0 | 0 | 0 | 0 | — | — | — |
 | ESR | ≤ 4 mm/h | 0 | 0 | 0 | 0 | — | — | — |
 | ESR | ≥ 40 mm/h | 0 | 0 | 0 | 0 | — | — | — |
-| Uric acid | ≤ 3 mg/dL | 248 | 4 | 56 | 203 | 0.4695 | 0.4494 | −0.0201  (−0.0680, +0.0278) |
-| Uric acid | ≥ 7 mg/dL | 293 | 18 | 117 | 555 | 0.8506 | 0.8558 | +0.0052  (−0.0087, +0.0192) |
-| Serum glucose | ≤ 74 mg/dL | 156 | 3 | 38 | 121 | 0.8502 | 0.8502 | 0.0000 (CI unavailable) |
-| Serum glucose | ≥ 137 mg/dL | 376 | 15 | 151 | 601 | 0.8028 | 0.8028 | 0.0000 (CI unavailable) |
-| Lymphocytes | ≤ 1.2 10³/µL | 222 | 9 | 88 | 349 | 0.6492 | 0.6513 | +0.0021  (−0.0138, +0.0181) |
-| Lymphocytes | ≥ 3.5 10³/µL | 356 | 6 | 113 | 331 | 0.7307 | 0.7398 | +0.0091  (−0.0155, +0.0337) |
-| CRP | ≤ 0.3 mg/L | 275 | 5 | 40 | 244 | 0.5446 | 0.5398 | −0.0048  (−0.0171, +0.0075) |
-| CRP | ≥ 16.66 mg/L | 235 | 9 | 63 | 370 | 0.9218 | 0.9218 | 0.0000 (CI unavailable) |
-| Body shape index | ≤ 0.071557 m¹¹ᐟ⁶/kg²ᐟ³ | 104 | 1 | 11 | 17 | 0.8674 | 0.8674 | 0.0000 (CI unavailable) |
-| Body shape index | ≥ 0.089171 m¹¹ᐟ⁶/kg²ᐟ³ | 265 | 13 | 122 | 512 | 0.7271 | 0.7248 | −0.0024  (−0.0091, +0.0044) |
-| Conicity index | ≤ 1.1177 ratio | 69 | 0 | 8 | 9 | 1.0000 | 1.0000 | 0.0000 (CI unavailable) |
-| Conicity index | ≥ 1.4399 ratio | 419 | 12 | 158 | 568 | 0.7934 | 0.7955 | +0.0021  (−0.0078, +0.0121) |
-| Weight-adjusted waist | ≤ 9.5282 cm/√kg | 65 | 0 | 9 | 9 | 0.9774 | 0.9774 | 0.0000 (CI unavailable) |
-| Weight-adjusted waist | ≥ 12.496 cm/√kg | 418 | 14 | 169 | 601 | 0.8140 | 0.8161 | +0.0021  (−0.0079, +0.0121) |
-| GNRI | ≤ 95.304 points | 505 | 15 | 90 | 615 | 0.8461 | 0.8492 | +0.0031  (−0.0048, +0.0111) |
-| GNRI | ≥ 113.17 points | 91 | 1 | 28 | 78 | 0.9145 | 0.9145 | 0.0000 (CI unavailable) |
+| Triceps skinfold | ≤ 11.8 mm | 0 | 0 | 0 | 0 | — | — | — |
+| Triceps skinfold | ≥ 38.8 mm | 0 | 0 | 0 | 0 | — | — | — |
+| Uric acid | ≤ 3 mg/dL | 248 | 4 | 248 | 13,746 | 0.5421 | 0.5287 | −0.0134  (−0.0314, +0.0047) |
+| Uric acid | ≥ 7 mg/dL | 293 | 18 | 293 | 40,202 | 0.8590 | 0.8570 | −0.0019  (−0.0044, +0.0005) |
+| Serum glucose | ≤ 74 mg/dL | 156 | 3 | 156 | 9,573 | 0.8393 | 0.8380 | −0.0013  (−0.0088, +0.0062) |
+| Serum glucose | ≥ 137 mg/dL | 376 | 15 | 376 | 36,845 | 0.8447 | 0.8429 | −0.0018  (−0.0064, +0.0027) |
+| Lymphocytes | ≤ 1.2 10³/µL | 222 | 9 | 222 | 22,962 | 0.7989 | 0.7990 | +0.0001  (−0.0071, +0.0073) |
+| Lymphocytes | ≥ 3.5 10³/µL | 356 | 6 | 356 | 19,921 | 0.7409 | 0.7376 | −0.0033  (−0.0104, +0.0039) |
+| CRP | ≤ 0.3 mg/L | 275 | 5 | 275 | 18,523 | 0.5885 | 0.5764 | −0.0121  (−0.0320, +0.0077) |
+| CRP | ≥ 16.66 mg/L | 235 | 9 | 235 | 24,052 | 0.9117 | 0.9092 | −0.0025  (−0.0058, +0.0007) |
+| Spot urine albumin | ≤ 1 mg/L | 140 | 0 | 140 | 3,937 | 0.8676 | 0.8681 | +0.0005  (−0.0081, +0.0091) |
+| Spot urine albumin | ≥ 60 mg/L | 343 | 15 | 343 | 40,136 | 0.8459 | 0.8446 | −0.0012  (−0.0045, +0.0021) |
+| Arm muscle estimate | ≤ 18.96 cm | 0 | 0 | 0 | 0 | — | — | — |
+| Arm muscle estimate | ≥ 28.649 cm | 0 | 0 | 0 | 0 | — | — | — |
+| Nutritional index | ≤ 44.75 points | 273 | 15 | 273 | 34,536 | 0.8299 | 0.8319 | +0.0020  (−0.0018, +0.0058) |
+| Nutritional index | ≥ 61 points | 271 | 3 | 271 | 13,855 | 0.8177 | 0.8185 | +0.0008  (−0.0035, +0.0050) |
+| Pulse pressure | ≤ 28.667 mmHg | 123 | 1 | 123 | 5,025 | 0.8260 | 0.8283 | +0.0023  (−0.0080, +0.0126) |
+| Pulse pressure | ≥ 81.5 mmHg | 350 | 16 | 350 | 39,436 | 0.8024 | 0.8028 | +0.0003  (−0.0020, +0.0027) |
 
 </details>
 
-## Can this procedure detect a known shape?
+<details>
+<summary>Later surveys · changing one contribution at a time</summary>
 
-These are [separate simulations](../lwc/known_shapes.py). We ran 40 independent repeats for each shape and signal strength, with 8,000 synthetic training records and 4,000 new test records each. We applied the two penalty settings to the same synthetic records. The labels identify settings only. They do not describe sex differences in biology.
+| Term | Band | Pairs | Ranks changed | Shared C | One curve replaced | Change (95% CI) |
+|---|---|---:|---:|---:|---:|---:|
+| Systolic pressure | ≤ 97 mmHg | 9,482 | 1 | 0.8083 | 0.8083 | 0.0000  (0.0000, +0.0001) |
+| Systolic pressure | ≥ 164 mmHg | 25,636 | 8 | 0.7968 | 0.7967 | −0.0001  (−0.0003, +0.0001) |
+| Diastolic pressure | ≤ 55.333 mmHg | 30,970 | 2 | 0.8354 | 0.8355 | 0.0000  (−0.0001, +0.0002) |
+| Diastolic pressure | ≥ 95 mmHg | 11,400 | 1 | 0.8616 | 0.8615 | 0.0000  (−0.0001, +0.0001) |
+| Resting pulse | ≤ 58 beats/min | 25,113 | 0 | 0.7944 | 0.7944 | 0.0000 (CI unavailable) |
+| Resting pulse | ≥ 98 beats/min | 13,360 | 2 | 0.8460 | 0.8463 | +0.0003  (−0.0005, +0.0010) |
+| Upper arm circumference | ≤ 24.3 cm | 13,183 | 0 | 0.8309 | 0.8309 | 0.0000 (CI unavailable) |
+| Upper arm circumference | ≥ 40.7 cm | 20,052 | 2 | 0.6905 | 0.6905 | −0.0001  (−0.0002, +0.0001) |
+| FEV1 | ≤ 1.593 L | 0 | — | — | — | — |
+| FEV1 | ≥ 3.738 L | 0 | — | — | — | — |
+| Peak flow | ≤ 218.7 L/min | 0 | — | — | — | — |
+| Peak flow | ≥ 536.4 L/min | 0 | — | — | — | — |
+| HDL cholesterol | ≤ 34 mg/dL | 17,442 | 89 | 0.7833 | 0.7837 | +0.0004  (−0.0050, +0.0058) |
+| HDL cholesterol | ≥ 85 mg/dL | 20,744 | 59 | 0.8491 | 0.8474 | −0.0017  (−0.0054, +0.0020) |
+| Hemoglobin | ≤ 11.5 g/dL | 42,276 | 210 | 0.7784 | 0.7792 | +0.0008  (−0.0019, +0.0035) |
+| Hemoglobin | ≥ 15.4 g/dL | 11,813 | 93 | 0.8094 | 0.8102 | +0.0008  (−0.0076, +0.0091) |
+| Hematocrit | ≤ 34.7 % | 29,853 | 15 | 0.8244 | 0.8245 | 0.0000  (−0.0006, +0.0007) |
+| Hematocrit | ≥ 45.2 % | 20,106 | 25 | 0.8393 | 0.8389 | −0.0004  (−0.0019, +0.0011) |
+| Red cell count | ≤ 3.84 million/µL | 22,536 | 5 | 0.7865 | 0.7869 | +0.0003  (−0.0007, +0.0014) |
+| Red cell count | ≥ 5.11 million/µL | 25,453 | 31 | 0.8470 | 0.8462 | −0.0008  (−0.0019, +0.0003) |
+| MCV | ≤ 80.46 fL | 33,374 | 0 | 0.7365 | 0.7365 | 0.0000 (CI unavailable) |
+| MCV | ≥ 98.356 fL | 19,168 | 5 | 0.7887 | 0.7886 | −0.0002  (−0.0008, +0.0005) |
+| MCH | ≤ 26.59 pg | 37,034 | 0 | 0.8006 | 0.8006 | 0.0000 (CI unavailable) |
+| MCH | ≥ 33.584 pg | 12,148 | 6 | 0.7598 | 0.7594 | −0.0003  (−0.0012, +0.0006) |
+| MCHC | ≤ 31.985 g/dL | 41,272 | 6 | 0.8548 | 0.8548 | 0.0000  (−0.0001, +0.0001) |
+| MCHC | ≥ 35.45 g/dL | 752 | 0 | 0.7225 | 0.7225 | 0.0000 (CI unavailable) |
+| RDW | ≤ 11.6 % | 69 | 0 | 0.9057 | 0.9057 | 0.0000 (CI unavailable) |
+| RDW | ≥ 15.1 % | 68,500 | 32 | 0.8526 | 0.8525 | −0.0001  (−0.0003, +0.0001) |
+| White cell count | ≤ 4.4 10³/µL | 13,377 | 2 | 0.8337 | 0.8337 | 0.0000  (−0.0001, +0.0001) |
+| White cell count | ≥ 11.3 10³/µL | 32,483 | 5 | 0.8817 | 0.8816 | 0.0000  (−0.0001, +0.0001) |
+| Blood urea nitrogen | ≤ 6 mg/dL | 7,490 | 2 | 0.8326 | 0.8325 | −0.0001  (−0.0005, +0.0003) |
+| Blood urea nitrogen | ≥ 21 mg/dL | 48,370 | 16 | 0.7267 | 0.7266 | −0.0001  (−0.0005, +0.0002) |
+| Urine ACR | ≤ 2.3494 mg/g | 891 | 1 | 0.6275 | 0.6277 | +0.0002  (−0.0003, +0.0006) |
+| Urine ACR | ≥ 55.942 mg/g | 45,566 | 12 | 0.8780 | 0.8781 | +0.0002  (−0.0001, +0.0004) |
+| Alkaline phosphatase | ≤ 39 U/L | 9,830 | 1 | 0.7861 | 0.7860 | −0.0001  (−0.0002, +0.0001) |
+| Alkaline phosphatase | ≥ 117 U/L | 32,062 | 0 | 0.8656 | 0.8656 | 0.0000 (CI unavailable) |
+| Serum albumin | ≤ 3.6 g/dL | 38,847 | 18 | 0.8320 | 0.8320 | −0.0001  (−0.0003, +0.0001) |
+| Serum albumin | ≥ 4.8 g/dL | 6,296 | 0 | 0.8884 | 0.8884 | 0.0000 (CI unavailable) |
+| GGT | ≤ 8 U/L | 8,249 | 0 | 0.5783 | 0.5783 | 0.0000 (CI unavailable) |
+| GGT | ≥ 59 U/L | 36,464 | 2 | 0.9221 | 0.9222 | +0.0001  (−0.0002, +0.0004) |
+| Vitamin D | ≤ 27.8 nmol/L | 24,085 | 0 | 0.8550 | 0.8550 | 0.0000 (CI unavailable) |
+| Vitamin D | ≥ 121 nmol/L | 18,071 | 1 | 0.8332 | 0.8332 | 0.0000  (0.0000, 0.0000) |
+| Serum folate | ≤ 6.9731 nmol/L | 150 | 2 | 0.3757 | 0.3709 | −0.0048  (−0.0131, +0.0035) |
+| Serum folate | ≥ 87.427 nmol/L | 19,715 | 50 | 0.8627 | 0.8628 | +0.0001  (−0.0006, +0.0009) |
+| Magnesium | ≤ 1.7621 mg/dL | 0 | — | — | — | — |
+| Magnesium | ≥ 2.309 mg/dL | 0 | — | — | — | — |
+| ESR | ≤ 4 mm/h | 0 | — | — | — | — |
+| ESR | ≥ 40 mm/h | 0 | — | — | — | — |
+| Triceps skinfold | ≤ 11.8 mm | 0 | — | — | — | — |
+| Triceps skinfold | ≥ 38.8 mm | 0 | — | — | — | — |
+| Uric acid | ≤ 3 mg/dL | 13,746 | 123 | 0.5421 | 0.5330 | −0.0091  (−0.0173, −0.0008) |
+| Uric acid | ≥ 7 mg/dL | 40,202 | 121 | 0.8590 | 0.8572 | −0.0018  (−0.0039, +0.0003) |
+| Serum glucose | ≤ 74 mg/dL | 9,573 | 64 | 0.8393 | 0.8382 | −0.0011  (−0.0061, +0.0039) |
+| Serum glucose | ≥ 137 mg/dL | 36,845 | 52 | 0.8447 | 0.8426 | −0.0021  (−0.0047, +0.0005) |
+| Lymphocytes | ≤ 1.2 10³/µL | 22,962 | 4 | 0.7989 | 0.7988 | 0.0000  (−0.0002, +0.0002) |
+| Lymphocytes | ≥ 3.5 10³/µL | 19,921 | 2 | 0.7409 | 0.7409 | 0.0000  (−0.0001, 0.0000) |
+| CRP | ≤ 0.3 mg/L | 18,523 | 1 | 0.5885 | 0.5885 | 0.0000  (0.0000, 0.0000) |
+| CRP | ≥ 16.66 mg/L | 24,052 | 2 | 0.9117 | 0.9117 | 0.0000  (−0.0001, +0.0001) |
+| Spot urine albumin | ≤ 1 mg/L | 3,937 | 0 | 0.8676 | 0.8676 | 0.0000 (CI unavailable) |
+| Spot urine albumin | ≥ 60 mg/L | 40,136 | 4 | 0.8459 | 0.8460 | +0.0001  (−0.0001, +0.0004) |
+| Arm muscle estimate | ≤ 18.96 cm | 0 | — | — | — | — |
+| Arm muscle estimate | ≥ 28.649 cm | 0 | — | — | — | — |
+| Nutritional index | ≤ 44.75 points | 34,536 | 4 | 0.8299 | 0.8299 | 0.0000  (−0.0002, +0.0002) |
+| Nutritional index | ≥ 61 points | 13,855 | 1 | 0.8177 | 0.8177 | 0.0000  (0.0000, 0.0000) |
+| Pulse pressure | ≤ 28.667 mmHg | 5,025 | 2 | 0.8260 | 0.8267 | +0.0007  (−0.0013, +0.0028) |
+| Pulse pressure | ≥ 81.5 mmHg | 39,436 | 3 | 0.8024 | 0.8026 | +0.0001  (−0.0002, +0.0004) |
 
-We generated independent standard normal inputs x, y and z. The time to an event was exponential with rate exp(h) / 200 and administrative censoring at 50. Ages 20–79 and five waves were drawn uniformly. Inputs were complete. For the strong case h = 0.75x² + q(y) + 1.3 max(0.3 − z, 0) − 2. For the modest case we divided h by four.
+</details>
 
-The first test follows a centered U. The second follows one of the two curves below. Recovery counts runs that ranked the true bottom below both points one population standard deviation away. For the true plateau we count any spurious turn, however small. The final column gives mean C on new synthetic records. Each arrow shows shared penalty → term-specific penalties.
-
-### Asymmetric J
-
-Here q(y) = 0.15(y + 0.7)² below −0.7 and 0.6(y + 0.7)² above it. At equal distances from the minimum the right side rises four times as far as the left.
-
-| Signal | Settings | U recovered | J recovered | False turns on plateau | Test C |
-|---|---|---:|---:|---:|---:|
-| Strong | Men | 40 → 40 | 0 → 26 | 0 → 5 | 0.838 → 0.845 |
-| Strong | Women | 40 → 40 | 40 → 40 | 36 → 36 | 0.846 → 0.846 |
-| Modest | Men | 40 → 40 | 15 → 20 | 5 → 8 | 0.625 → 0.625 |
-| Modest | Women | 40 → 40 | 37 → 36 | 28 → 28 | 0.625 → 0.625 |
-
-### What if we let all the curves bend freely?
-
-We then refitted the same synthetic samples with all curvature penalties set to zero. We kept the penalties on effect size, the spline knots and the endpoint constraints. With the curvature penalty removed, both settings recovered 40 of 40 strong J curves and produced a false turn on 36 of 40 true plateaus.
-
-| Signal | Settings | U recovered | J recovered | False turns on plateau | Test C |
-|---|---|---:|---:|---:|---:|
-| Strong | Men | 40 | 40 | 36 | 0.846 |
-| Strong | Women | 40 | 40 | 36 | 0.846 |
-| Modest | Men | 40 | 36 | 28 | 0.625 |
-| Modest | Women | 40 | 36 | 28 | 0.625 |
-
-### How close was the plateau to flat?
-
-A tiny reversal counts as a turn. A smooth decline can miss the plateau entirely without turning. To check the size of the error, compare the fitted contribution at the start of the true plateau (z = 0.3) and well inside it (z = 2). The true difference is zero. These are median absolute differences in score units in the same J simulations.
-
-| Signal | Settings | Shared | Per term | No curvature penalty |
-|---|---|---:|---:|---:|
-| Strong | Men | 0.243 | 0.270 | 0.074 |
-| Strong | Women | 0.075 | 0.075 | 0.074 |
-| Modest | Men | 0.072 | 0.072 | 0.074 |
-| Modest | Women | 0.073 | 0.073 | 0.074 |
-
-The two endpoints can miss bends in between.
-
-### Offset U
-
-Here q(y) = 0.6(y + 0.7)² on both sides. This was the first experiment. The minimum is off-center, but the rises are symmetric. We added the J experiment after recognizing that difference. Neither experiment affected the fitted equations.
-
-| Signal | Settings | U recovered | Offset U recovered | False turns on plateau | Test C |
-|---|---|---:|---:|---:|---:|
-| Strong | Men | 40 → 40 | 40 → 40 | 0 → 4 | 0.833 → 0.842 |
-| Strong | Women | 40 → 40 | 40 → 40 | 34 → 33 | 0.843 → 0.843 |
-| Modest | Men | 40 → 40 | 37 → 37 | 10 → 17 | 0.629 → 0.629 |
-| Modest | Women | 39 → 39 | 40 → 40 | 33 → 33 | 0.628 → 0.628 |
-
-These [simulations](../results/known-shapes.json) with three independent, fully observed variables cannot establish whether any particular survey curve turns.
-
-[Return to the equations](../README.md)
+[Back to the curves](risk-curves.md) · [Test results](performance.md)

@@ -1,114 +1,55 @@
 # Test the equations on people held out of training
 
-We set aside about 30% of the people before screening the biomarkers. We wanted to know how often the finished clock could predict who died first in pairs it had never trained on.
+We set aside people before fitting the equations. The most direct test uses only those who supplied every reading the calculator asks for.
 
-**We could test the calculator exactly as you’d use it in 2,418 men and no women.**
+### With every input measured
 
-In those men we got the order right **70.6%** of the time.
+| Sex | Inputs | People | Deaths | Pairs | C (95% interval) |
+|---|---:|---:|---:|---:|---:|
+| Men | 22 | 0 | 0 | 0 | — |
+| Women | 27 | 0 | 0 | 0 | — |
 
-### What we could check in women
+A dash means there were no usable comparisons. Where no one had a complete set of readings, performance of the complete equation remains unknown.
 
-The women’s equation needs both waist circumference and a blood test called erythrocyte sedimentation rate (ESR). As we saw in [Step 15](missing.md), the studies that recorded one didn’t record the other.
+### How much can we check directly?
 
-We found 2,199 women with everything except ESR. Using just the parts we could measure, we got **62.1%** right. Adding an estimate for ESR changed that by −0.1 percentage points on the same pairs.
+We took the largest part of each equation measured together in development. On held-out people with those readings, we compared that sum with the result after estimating the missing terms. We kept the fitted coefficients fixed.
 
-We still don’t know what a measured ESR would have added.
-
-### Including people with missing readings
-
-We estimated missing values from other tests to include more people. The calculator requires you to supply every reading.
-
-| | Readings | People | Deaths | Pairs | Correct predictions (95% interval) |
-|---|---|---:|---:|---:|---:|
-| Men | Every input measured | 2,418 | 453 | 3,978 | 70.6% (64.5%–76.1%) |
-| Men | Estimates allowed | 13,449 | 3,612 | 63,619 | 64.4% (62.2%–66.5%) |
-| Women | Every input measured | 0 | 0 | 0 | Unknown |
-| Women | Estimates allowed | 14,013 | 2,701 | 60,264 | 61.2% (58.9%–63.5%) |
-
-The two results for men cover different groups. Their scores can’t tell us how much accuracy we lose by estimating readings.
-
-### Did the shorter equations keep 95% of the gain?
-
-We compared the short and full equations on **the same pairs**, allowing estimates for both. We measured the gain over a coin toss, just as we did when [choosing the number of readings](panel.md).
-
-| | Readings in the short equation | Gain retained | 95% interval |
-|---|---:|---:|---:|
-| Men | 14 | **94.5%** | 88.9%–100.0% |
-| Women | 17 | **94.8%** | 88.7%–100.7% |
-
-Both estimates fell just short of 95%. Both intervals include it. The intervals reflect how the results might vary with different test participants. Training the clock again on different people could change the equations too.
-
-### A second test in later US surveys
-
-We also tested the equations on people examined in 2015–18. We estimated missing readings here too. With fewer deaths, the results are less precise.
-
-| | People | Deaths | Pairs | Correct predictions (95% interval) |
-|---|---:|---:|---:|---:|
-| Men | 4,798 | 162 | 5,421 | 70.6% (59.5%–79.7%) |
-| Women | 5,158 | 81 | 2,820 | 74.3% (60.3%–84.7%) |
-
-**We knew results from both test samples when making some study choices.** Independent confirmation requires new people who took all the tests.
-
-<details>
-<summary>How much did we have to estimate?</summary>
-
-Across the first test sample, we estimated 39.4% of the men’s terms and 37.1% of the women’s. For 1,089 men and 18 women, we estimated every term from other measurements.
-
-Here’s the closest we came to testing the complete equations directly. The last column shows the change in C-index when we added estimates for any remaining terms on the same pairs. A partial score can’t be converted to years.
-
-| | Measured terms | Readings | People | Pairs | C-index with measured terms | Change (95% interval) |
+| Sex | Measured inputs | Terms omitted | People | Deaths | Measured part C (95% interval) | With estimates C (95% interval) |
 |---|---:|---:|---:|---:|---:|---:|
-| [Men](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.5#direct/men) | 17 of 17 | 14 | 2,418 | 3,978 | 0.706  (0.645, 0.761) | 0.000  (0.000, 0.000) |
-| [Women](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.5#direct/women) | 19 of 20 | 16 | 2,199 | 4,030 | 0.621  (0.535, 0.699) | −0.001  (−0.005, +0.003) |
+| Men | 21 | [Prothrombin time](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-26.1#test/1064/men) | 431 | 246 | 0.645  (0.581, 0.705) | 0.648  (0.582, 0.709) |
+| Women | 25 | [Magnesium](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-26.1#test/133/women), [Erythrocyte sedimentation rate](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-26.1#test/135/women) | 2,009 | 385 | 0.697  (0.641, 0.749) | 0.698  (0.639, 0.751) |
 
-</details>
+The partial sums have no conversion to years. Compare the same pairs in [men](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-26.1#direct/men) and [women](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-26.1#direct/women).
 
-<details>
-<summary>Could we test shorter equations without estimating anything?</summary>
+### The least observed term in each equation
 
-Yes. We tried the sets that kept 90% of the gain in development, before tuning individual curves. We also built equations using only readings commonly recorded together. For those we required every reading to be within the training range.
+Step 12 can use a test taken after admission. To learn how the tests fit together we need them at the same visit. The last two columns refer to the follow-up window selected in Step 12.
 
-Each row covers different people. The C-index is the fraction of pairs ranked correctly, with half credit for ties.
-
-| | Selection | Readings | People | Deaths | Pairs | C-index (95% interval) |
-|---|---|---:|---:|---:|---:|---:|
-| [Men](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.5#direct/men) | 90% target | 8 | 3,346 | 851 | 14,442 | 0.680  (0.634, 0.723) |
-| [Women](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.5#direct/women) | 90% target | 12 | 2,224 | 412 | 4,140 | 0.617  (0.528, 0.698) |
-| [Men](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.5#direct/men) | Common readings | 5 | 6,922 | 1,625 | 22,255 | 0.661  (0.614, 0.705) |
-| [Women](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.5#direct/women) | Common readings | 7 | 6,997 | 1,207 | 17,486 | 0.614  (0.580, 0.646) |
-
-</details>
-
-<details>
-<summary>How much did the choice of studies and recommendations matter?</summary>
-
-A test that predicts mortality in a heart failure clinic might tell us little about someone in good health. We repeated the analysis without the patient cohorts. In a separate check, we left out recommendations from [sources 86–100](recognition.md#guidelines-and-recommendations) while keeping the inventory intact.
-
-We compared each alternative with the published clock on identical pairs, allowing estimates. A positive difference in C-index favors the published clock.
-
-| What we left out | Men | Difference (95% interval) | Women | Difference (95% interval) |
+| Sex | Biomarker | Measured at joint training visit | Deaths in Step 12 | Months |
 |---|---:|---:|---:|---:|
-| Patient cohorts · first test | 12,480 | −0.0053  (−0.0123, +0.0016) | 13,580 | −0.0006  (−0.0018, +0.0007) |
-| Sources 86–100 · first test | 13,449 | 0.0000  (0.0000, 0.0000) | 14,013 | +0.0007  (−0.0051, +0.0064) |
-| Patient cohorts · later US surveys | 4,798 | −0.0111  (−0.0367, +0.0145) | 5,158 | +0.0008  (−0.0013, +0.0029) |
-| Sources 86–100 · later US surveys | 4,798 | 0.0000  (0.0000, 0.0000) | 5,158 | −0.0197  (−0.0315, −0.0080) |
+| Men | [Prothrombin time](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-26.1#test/1064/men) | 14 | 1 of 25 | 7 |
+| Women | [Erythrocyte sedimentation rate](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-26.1#test/135/women) | 4,154 | 1,032 of 3,927 | 219 |
 
-[Compare the input lists, deaths and pairs](sensitivity.md)
+Prothrombin time came from a single hospital cohort. With so few observations its contribution could be unstable. An estimate from other tests cannot tell us how well the actual measurement works in the general population.
 
-</details>
+### With missing readings estimated
 
-<details>
-<summary>Explore the comparisons by sex</summary>
+We could compare the selected panel with the full panel on the same people by using their other tests to fill gaps. The percentage estimates how many contributions to the selected equation came from missing readings.
 
-| Explore the results | Men | Women |
-|---|---|---|
-| Short equation, full equation and straight lines | [Compare](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.5#results/men) | [Compare](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.5#results/women) |
-| Equations with every input measured | [Check](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.5#direct/men) | [Check](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.5#direct/women) |
-| Remove early deaths or change assumptions | [Test](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.5#robust/men) | [Test](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.5#robust/women) |
-| Leave out studies or recommendations | [Compare](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.5#changes/men) | [Compare](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.5#changes/women) |
+| Sex | Sample | People | Estimated | Selected C (95% interval) | Full C (95% interval) |
+|---|---:|---:|---:|---:|---:|
+| Men | Internal | 13,443 | 42.8% | 0.658  (0.635, 0.679) | 0.660  (0.635, 0.684) |
+| Men | Later surveys | 4,795 | 27.8% | 0.656  (0.534, 0.761) | 0.689  (0.582, 0.780) |
+| Women | Internal | 15,011 | 40.4% | 0.638  (0.612, 0.664) | 0.646  (0.621, 0.671) |
+| Women | Later surveys | 5,158 | 22.6% | 0.773  (0.611, 0.881) | 0.758  (0.592, 0.871) |
 
-</details>
+In the internal test the selected panel retained **98.7% (94.0% to 104.1%)** of the full panel’s gain over chance in men and **94.6% (88.9% to 99.8%)** in women. These are estimates with 95% confidence intervals. The 95% target was a selection rule in development.
 
-[Results at ages 18–19 and during pregnancy](interpretation.md)
+The later US surveys had shorter follow-up. Neither test provides independent confirmation. Earlier results from both groups informed the design. The intervals account for participants appearing in multiple comparisons and for the sampling design. They leave uncertainty about missing measurements and panel selection unresolved.
 
-[Next → Convert the mortality score to years](years.md) · [Technical appendix](reproduce.md)
+[Sensitivity to age and study mix](sensitivity.md) · [Performance at every budget](full-results.md) · [Individual curves](curves.md)
+
+Explore the evidence · [Men](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-26.1#results/men) · [Women](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-26.1#results/women)
+
+[Next → Convert the mortality score to years](years.md)

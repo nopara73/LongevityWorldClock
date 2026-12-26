@@ -1,41 +1,26 @@
 # Count the readings behind each biomarker
 
-The woman in our [calculator example](women.md#worked-example) has a 78 cm waist and is 163 cm tall.
+A woman with an 80 cm waist and a height of 160 cm has a waist-to-height ratio of **0.50**. From the same two numbers we can estimate her relative fat mass at **76 − 20 ÷ 0.50 = 36%**.
 
-Those two readings give us her [waist circumference](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.5#test/20) and her [waist-to-height ratio](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.5#test/31).
+Those two indices always put women in the same order. We gave them one place in the model, using waist-to-height ratio. Waist circumference itself can still tell us something different.
 
-**78 ÷ 163 ≈ 0.479**
+The reverse happens too. A single urine albumin-to-creatinine ratio requires two laboratory readings.
 
-Now add her weight of 62 kg. We can calculate three more measures of body shape. That’s five biomarkers from three readings.
+**We count the numbers you have to supply.** If several calculations use your height, it counts once.
 
-The reverse happens too. A single [urine albumin-to-creatinine ratio](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.5#test/118) takes two lab results.
+| Sex | Passed Step 13 | Distinct terms | Readings needed | People with all readings in training |
+|---|---:|---:|---:|---:|
+| Men | 92 | 92 | 73 | 0 |
+| Women | 93 | 92 | 72 | 0 |
 
-**We counted how many numbers you’d have to supply.** Each counts once, however often the equation uses it.
+Nobody supplied every reading in the full set. If we required complete records, we couldn’t even start comparing panels.
 
-Each biomarker we use contributes one term to the equation. If two give us exactly the same ranking by construction, we only need one of them.
+### Readings represented by another measurement
 
-| | Biomarkers that passed | Terms in the full equation | Readings you’d need |
-|---|---:|---:|---:|
-| Men | 45 | 44 | 35 |
-| Women | 43 | 42 | 36 |
+[Relative fat mass in women](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-26.1#test/6636/women) carries the same information as the waist-to-height ratio. We counted it once.
 
-<details>
-<summary>Why does each equation have one fewer term than the number of biomarkers that passed?</summary>
+[Follow each measurement into the model](eligibility.md) · [Units and protocols](measurements.md)
 
-We gave waist-to-height ratio and [relative fat mass](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.5#test/6636) a single term because knowing one tells us the other exactly within each sex.
-
-For the woman above, the body fat estimate is 76 − 20 ÷ (78 ÷ 163) ≈ 34.2%. It puts women in exactly the same order as the ratio. We tested that ranking once and used the ratio in the equation.
-
-[How we used her waist measurement five times](women.md#how-the-curves-add-up) · [How we counted readings](fitting.md#which-measurements-count)
-
-</details>
-
-Nobody in our study had every reading needed for the full equation.
-
-Explore the evidence · [Men](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.5#joint/men) · [Women](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.5#joint/women)
-
-## Readings represented by another measurement
-
-- [Relative fat mass](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-25.5#test/6636) (both sexes) — Within each sex this gives the same ranking as waist divided by height.
+Explore the evidence · [Men](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-26.1#joint/men) · [Women](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-26.1#joint/women)
 
 [Next → Estimate missing measurements and check the estimates](missing.md)
