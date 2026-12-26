@@ -254,7 +254,8 @@ def check_scope(e, contents, prior, directory=ROOT):
     direct = contents["docs/direction.md"]
     assert direct.startswith("# " + CHAPTERS[12][0] + "\n")
     assert CHAPTERS[12][0] in chapter and CHAPTERS[12][0] in b[12]
-    assert DIRECTION in b[12] and QUESTION in direct
+    assert DIRECTION in b[12]
+    assert "recognition.md#guidelines-and-recommendations" in direct.split("### Painful losses")[0]
     records = contents["research/medical.md"]
     for s, label in ((1, "Men"), (2, "Women")):
         assert records.count(f"**{label} · ") == len(e.set(12, s))

@@ -6,7 +6,6 @@ from paper.steps import TITLES
 
 from .passages import DOCUMENTS
 from .records import SEX, interval, percent, probability, signed
-from .review import QUESTION
 
 OPENING = f"# {TITLES['screen']}\n\n"
 
@@ -353,6 +352,7 @@ In women, {e.mark(1454, "transferrin")} and the triglyceride–glucose index mul
 
 def conflicts(e):
     def point(k, s):
+        assert e.reviews[k, s]["context"]["age"] == 60
         return e.reviews[k, s]["profile"]["point"]
 
     def pair(k):
@@ -426,27 +426,19 @@ def conflicts(e):
 def direction(e):
     total = len(e.reviews)
     tallies = Counter(r["judgment"] for r in e.reviews.values())
-    men, women = (e.reviews[31, s] for s in (1, 2))
-    assert men["judgment"] == "opposite" and women["judgment"] == "aligned"
-    assert all(e.reviews[109, s]["judgment"] == "silent" for s in (1, 2))
-    assert men["context"]["age"] == women["context"]["age"] == 60
     return f"""# {TITLES["direction"]}
 
-[NICE advises adults to keep their waist below half their height]({men["source"]["url"]}). For men aged 60, our fitted curve predicted longer survival at a waist-to-height ratio of {men["profile"]["point"]} than at 0.50. For a man 180 cm tall, that’s a waist of about {round(float(men["profile"]["point"]) * 180)} cm versus 90 cm.
+Just because people with higher readings lived longer doesn’t mean raising yours would help.
 
-**{QUESTION}**
-
-We dropped the [men’s result]({e.url}#review/31/men). In [women]({e.url}#review/31/women), a smaller waist went with longer survival down to a ratio of {women["profile"]["point"]}. Below that, the evidence was too weak to tell. We kept the women’s result.
-
-A recommendation to measure [creatinine]({e.url}#review/109/men) helped it pass Step 9. We found no advice to change it in the opposite direction, so it also passed here. That doesn’t make lower creatinine a treatment goal.
+We checked the [100 sources from Step 9](recognition.md#guidelines-and-recommendations) separately for men and women. We excluded a finding only when a source recommended the opposite direction over the same range of values.
 
 ### Painful losses
 
 {conflicts(e)}
 
-These comparisons use the fitted curves at age 60. They compare different people. They cannot tell us what would happen if one person changed a measurement.
+The table shows estimates at age 60. We ignored parts of the curves where the direction was uncertain.
 
-We checked {total} relationships separately by sex. We found [opposing advice in {tallies["opposite"]}]({e.url}#step-13/opposite), [support in {tallies["aligned"]}]({e.url}#step-13/aligned) and [no applicable direction in {tallies["silent"]}]({e.url}#step-13/silent). Some [source texts](../research/sources.md) were incomplete. A second reading agreed on {e.agreement["overall"]["same_decision"]} of {total} decisions.
+Of {total} relationships, we found [opposing advice in {tallies["opposite"]}]({e.url}#step-13/opposite), [support in {tallies["aligned"]}]({e.url}#step-13/aligned) and [no applicable direction in {tallies["silent"]}]({e.url}#step-13/silent). Some [source texts](../research/sources.md) were incomplete. A second reading agreed on {e.agreement["overall"]["same_decision"]} of {total} decisions.
 
 [Compare the two readings](../research/agreement.md) · [See the passages and decisions](../research/medical.md)
 
