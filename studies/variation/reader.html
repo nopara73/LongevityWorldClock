@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Measurement stability · Longevity World Clock</title>
+<style>
+:root { --ink:#192d35; --muted:#526a74; --paper:#f7f8f5; --line:#dce3e1; --sea:#006c60; --game:#88582c; --bio:#006d65; --tech:#525b9d; --pair:#2b607e; color-scheme:light }
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--paper);color:var(--ink)}
+header,main{max-width:1280px;margin:auto;padding:0 clamp(16px,4vw,54px)}
+header,.row,nav,.tools,.flex,.stat,.charthead,.legend,.closer{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header,.stat,.charthead,.closer{justify-content:space-between}
+header{padding-top:26px;padding-bottom:20px}
+.brand{font-weight:670;letter-spacing:.035em;font-size:13px;display:flex;align-items:center;gap:11px}
+svg.logo{color:var(--sea)}
+main{padding-bottom:60px}
+.lead{border-top:1px solid #cdd9d5;padding:34px 0 26px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(29px,4.6vw,50px);line-height:1.1;letter-spacing:-.048em;font-weight:620}
+h2{font-size:24px;line-height:1.2;letter-spacing:-.03em}
+h3{font-size:16px;letter-spacing:-.012em}
+p{color:var(--muted);margin-top:8px}
+.small,small{font-size:13px;color:var(--muted)}
+.eyebrow{font-size:11px;letter-spacing:.12em;font-weight:700;text-transform:uppercase;color:var(--sea);margin-bottom:8px}
+button,input,select{font:inherit;font-size:14px;color:inherit}
+button,a,select,summary{cursor:pointer}
+input,select,.action{background:#fff;border:1px solid #cdd8d5;border-radius:7px;padding:8px 12px;min-height:38px}
+button{background:none;border:0;font-weight:600;padding:0}
+button:hover,a:hover,summary:hover{color:var(--sea)}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid #8cb4cd;outline-offset:2px}
+a{color:var(--sea);text-underline-offset:3px}
+.action{font-size:13px;font-weight:610}
+.primary{color:white;background:var(--sea);border-color:var(--sea)}
+.primary:hover{color:white;background:#035448}
+.coverage{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,4vw,56px);margin-bottom:32px}
+.stat{font-size:14px;font-weight:650;gap:4px}
+.track{height:6px;border-radius:3px;background:#e2e8e5;overflow:hidden;margin:9px 0 6px}
+.track i{display:block;height:100%;background:var(--accent)}
+.status{display:inline-block;font-size:12px;background:var(--shade);color:var(--accent);font-weight:650;border-radius:5px;padding:3px 8px;white-space:nowrap}
+.exclude{--accent:#9d3f19;--shade:#f9ece5}
+.retain{--accent:#11675a;--shade:#e6f2ef}
+.untested{--accent:#5c6974;--shade:#eef0f3}
+.interval{display:flex;align-items:center;justify-content:right;gap:10px}
+.interval b{min-width:52px;font-weight:630}
+.interval i{position:relative;width:105px;height:16px;background:linear-gradient(#e0e8e4,#e0e8e4) center / 100% 2px no-repeat}
+.interval i::before{content:'';position:absolute;left:var(--cut);width:1px;top:0;bottom:0;background:#8a999a}
+.interval em{position:absolute;top:6px;height:4px;left:var(--lo);width:var(--span);background:var(--accent);border-radius:3px;opacity:.62}
+.interval i::after{content:'';position:absolute;top:4px;left:calc(var(--point) - 4px);height:8px;width:8px;background:var(--accent);border-radius:50%}
+#experiment{display:flex;align-items:center;gap:20px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:16px 0}
+#experiment label{font-weight:600}
+#experiment input[type=range]{padding:0;flex:1;min-width:100px;min-height:26px;margin:0 4px;cursor:ew-resize}
+#experiment select{font-size:13px;padding:7px 10px}
+#experiment output{color:var(--sea);font-weight:650;font-variant-numeric:tabular-nums;min-width:48px;text-align:right}
+#defaultRule{font-size:13px;color:var(--sea)}
+#experiment .threshold{flex:1;min-width:225px}
+#scope{max-width:310px}
+#step-outcome{font-size:13px;font-weight:640;color:var(--game)}
+#results th.sex{text-align:left}
+#results tr[data-decision=exclude] td:first-child{box-shadow:inset 3px 0 0 #ac4e2b}
+.keyfigure{font-size:clamp(23px,4vw,34px);font-weight:620;letter-spacing:-.035em;line-height:1.15;color:var(--accent)}
+#coverage.stability small{display:block;margin-top:5px}
+#coverage.stability{gap:0}
+#coverage.stability>div{padding-left:24px;border-left:1px solid var(--line)}
+#coverage.stability>div:first-child{padding-left:0;border-left:0}
+.detailTable{overflow:auto}
+.game{--accent:var(--game);--shade:#f6efe7}
+.biological,.choice{--accent:var(--bio);--shade:#e8f3ef}
+.analytical{--accent:var(--tech);--shade:#eeeeF9}
+.repeat{--accent:var(--pair);--shade:#e8f0f6}
+nav{gap:24px;border-bottom:1px solid #cedad7}
+nav button{font-size:15px;color:var(--muted);padding:9px 0 11px;border-bottom:3px solid transparent;margin-bottom:-1px}
+nav [aria-selected=true]{color:var(--sea);border-color:var(--sea)}
+.tools{gap:9px;padding:19px 0 13px}
+input[type=search]{flex:1;min-width:180px}
+label{display:flex;align-items:center;gap:6px;font-size:13px}
+label input{min-height:auto;accent-color:var(--sea)}
+#summary{font-variant-numeric:tabular-nums;font-size:13px;color:var(--muted);margin:0 0 13px}
+.box{border:1px solid var(--line);border-radius:11px;background:white;overflow:hidden}
+.scroll{overflow:auto;max-height:72vh;isolation:isolate}
+table{border-spacing:0;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{text-align:right;vertical-align:middle;border-bottom:1px solid #e6ebe9;padding:11px 14px}
+th{font-size:13px;background:white;white-space:nowrap;font-weight:630}
+thead{position:sticky;top:0;z-index:3}
+th.grp{background:var(--shade);color:var(--accent);text-align:center;font-size:13px}
+th:first-child,td:first-child{text-align:left}
+#results th:first-child:not(.sub),#results td:first-child{position:sticky;left:0;background:white;z-index:1}
+#results th.sub{text-align:right;position:static}
+#results th button{font-size:13px}
+#results td:first-child{width:34%;min-width:210px}
+#results td:nth-child(2){text-align:left;width:9%;font-size:13px;color:var(--muted)}
+#results tr:last-child td{border:0}
+#results tr{cursor:pointer}
+#results tbody tr:hover td,#results tbody tr:focus-within td{background:#f2f8f6}
+.name{font-size:14px;font-weight:580;text-align:left}
+.name span{font-size:12px;margin-right:8px;color:#8a9ca3}
+.meter{position:relative;min-width:61px;display:block;padding:2px 7px;color:var(--accent);font-weight:620}
+.meter:before{content:'';position:absolute;right:0;bottom:0;top:0;width:var(--w);background:var(--accent);opacity:.095;border-radius:3px}
+.meter sup{line-height:0}
+.na{color:#98a9ac;padding-right:7px}
+.note{padding:14px 16px;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
+#empty{padding:40px;text-align:center}
+.charthead{padding:20px}
+#chart{padding:10px 18px}
+#chart svg{display:block;width:100%;height:auto;max-height:520px;overflow:visible}
+#chart circle{cursor:pointer;fill:var(--accent);opacity:.7;stroke:white;stroke-width:1.25}
+#chart circle.female{fill:white;stroke:var(--accent);stroke-width:2.4;opacity:.94}
+#chart circle:hover,#chart circle:focus{fill:#d98340;stroke:#7c4215;opacity:1}
+.legend{padding:0 20px 16px;font-size:13px;color:var(--muted)}
+#tooltip{position:fixed;max-width:300px;pointer-events:none;background:#1c343f;color:white;font-size:13px;padding:9px 13px;border-radius:6px;z-index:7}
+dialog{padding:0;border:none;border-radius:16px;width:min(740px,95vw);max-height:90dvh;color:inherit;box-shadow:0 20px 75px #142e3b33}
+dialog::backdrop{background:#112d395e}
+.closer{position:sticky;top:0;background:white;z-index:5;border-bottom:1px solid var(--line);padding:15px 24px}
+#close{font-size:23px;line-height:1;width:30px;height:30px;border:1px solid var(--line);border-radius:50%}
+#detail{padding:24px}
+section{padding:20px 0;border-bottom:1px solid var(--line)}
+section:last-child{padding-bottom:0;border:none}
+section h3{margin-bottom:8px;color:var(--accent,var(--ink))}
+section table{font-size:13px}
+section td,section th{padding:7px 6px}
+section th{white-space:normal;font-size:12px;color:var(--muted);font-weight:550}
+section tr:last-child td{border:0}
+section a{font-size:13px}
+p.source{font-size:13px;line-height:1.5}
+.warning{color:#89451e}
+details{margin-top:13px}
+summary{font-weight:590;font-size:13px;color:var(--sea)}
+footer{padding-top:20px;font-size:13px;color:var(--muted)}
+[hidden]{display:none!important}
+@media(max-width:820px){
+.coverage{gap:14px}
+#results th,#results td{padding:9px 8px}
+#results td:first-child{min-width:182px}
+#results .name{font-size:13px}
+.meter{min-width:53px}
+}
+@media(max-width:620px){
+header{padding-top:16px;gap:10px}.brand{font-size:11px}.action{font-size:12px;padding:6px 8px;min-height:33px}
+.lead{padding:23px 0 21px}.lead p{font-size:14px}
+.flex{gap:7px}.stat{font-size:13px}.coverage{grid-template-columns:1fr;gap:12px;margin-bottom:20px}.track{margin:5px 0 1px}.coverage small{font-size:12px}
+nav{gap:6px;justify-content:space-between}nav button{font-size:clamp(11px,3.35vw,14px)}
+.interval i{display:none}
+#experiment{gap:8px;justify-content:space-between;padding:12px 0}
+#experiment .threshold{flex-basis:100%}
+#experiment select{min-height:32px}
+#coverage.stability{grid-template-columns:repeat(3,1fr);gap:6px}
+#coverage.stability>div{padding-left:10px}
+#coverage.stability .stat{font-size:12px;margin-top:3px;line-height:1.2}
+#coverage.stability small{line-height:1.3;font-size:11px}
+#coverage.stability .keyfigure{font-size:24px}
+#step-outcome{flex:1 1 100%}
+input[type=search]{width:100%;flex-basis:100%}select{font-size:13px;padding:7px}
+.tools{padding-top:14px}.tools select,#scope{max-width:64%}
+#results td:first-child{min-width:130px;width:130px;max-width:42vw}
+#results td:first-child,#results th:first-child:not(.sub){box-shadow:1px 0 0 #dfe7e5}
+#results td:nth-child(2),#results .sex{display:none}
+#results .mobile{display:block;color:var(--muted);font-size:11px}
+#results th.sub{font-size:12px}
+#results td,#results th{padding:9px 6px}
+#detail,.closer{padding:16px}
+section td,section th{font-size:12px}
+#chart{padding:4px 10px 16px}
+}
+@media(min-width:621px){.mobile{display:none}}
+</style>
+</head>
+<body>
+<header>
+<div class="brand"><svg class="logo" width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="12" stroke="currentColor" stroke-width="2" fill="none"/><path d="M4 15h5l3-6 4 10 3-6h5" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round"/></svg>Longevity World Clock</div>
+<div class="flex"><button class="action" id="methods">Methods</button><button id="export" class="action primary">Export CSV ↓</button></div>
+</header>
+<main>
+<div class="lead">
+<div class="eyebrow" id="kicker">Step 13 survivors &nbsp; / &nbsp; Exploratory study</div>
+<h1 id="headline">Measurement stability</h1>
+<p id="intro"></p>
+</div>
+<div id="coverage" class="coverage"></div>
+<nav aria-label="View" role="tablist">
+<button role="tab" data-view="step14" aria-selected="false">Step 14</button>
+<button role="tab" data-view="six" aria-selected="true">Six estimates</button>
+<button role="tab" data-view="visits" aria-selected="false">Repeat visits</button>
+<button role="tab" data-view="plot" aria-selected="false">Compare</button>
+</nav>
+<div id="experiment" hidden>
+<label class="threshold">Required agreement <input type="range" id="threshold" min="0" max="100" step="0.1" value="50"><output id="cut" for="threshold">50.0%</output></label>
+<select id="basis" aria-label="Agreement scale"><option value="rank">Percentile ranks</option><option value="raw">Original units</option><option value="centered">Ranks without mean shift</option></select>
+<button id="defaultRule" hidden>Reset rule</button>
+<span id="step-outcome"></span>
+</div>
+<div class="tools">
+<input type="search" id="query" aria-label="Find a measurement" placeholder="Search measurements or IDs" autocomplete="off">
+<select id="sex" aria-label="Sex"><option value="">Both sexes</option><option value="1">Men</option><option value="2">Women</option></select>
+<select id="scope" aria-label="Evidence coverage">
+<option value="all">All measurements</option><option value="full">All six available</option><option value="partial">Missing estimates</option>
+<option value="paired">Repeat visits available</option><option value="propagated">Uses component errors</option>
+<option value="sparse">Hazard withheld</option><option value="game">No challenge data</option><option value="biological">No biological estimate</option><option value="analytical">No technical estimate</option>
+</select>
+<label id="yearsLabel"><input type="checkbox" id="years">Rank within age year</label>
+</div>
+<div id="summary" role="status"></div>
+<div class="box">
+<div id="table" class="scroll"><table id="results"><thead id="head"></thead><tbody id="body"></tbody></table></div>
+<div id="plot" hidden>
+<div class="charthead"><h3>Percentile movement and apparent hazard</h3>
+<select id="series" aria-label="Comparison"><option value="repeat">Repeat visits</option><option value="choice">Choice of two visits</option><option value="game">Short-term challenge</option><option value="biological">Biological variation</option><option value="analytical">Technical error</option></select>
+</div><div id="chart"></div>
+<div class="legend">● Men &nbsp; ○ Women <span id="pointCount"></span></div>
+</div>
+<div id="empty" hidden>No matching measurements. <button id="reset">Clear filters</button></div>
+<div class="note" id="note"></div>
+</div>
+<footer><span id="footnote">pp = percentile points. Hazard is a relative difference in fitted mortality hazard. These are associations, with no causal or individual interpretation.</span> <span id="tag"></span></footer>
+</main>
+<div id="tooltip" hidden></div>
+<dialog id="panel" aria-labelledby="title">
+<div class="closer"><strong id="caption"></strong><button id="close" aria-label="Close">×</button></div>
+<div id="detail"></div>
+</dialog>
+<script type="application/json" id="data">@@DATA@@</script>
+<script>
+@@SCRIPT@@
+</script>
+</body></html>
