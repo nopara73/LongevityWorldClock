@@ -2,7 +2,7 @@
 
 We obtained the main text or the scoped recommendations for 95 sources and partial guidance for 4. “Main” refers to the named work. Separate appendices or linked publications may be missing. An index, a synopsis or a set of timestamps alone did not qualify.
 
-The American College of Sports Medicine (ACSM) supplied an excerpt and a guide to changes. Neither contains Chapter 3. The [34 decisions citing that chapter](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-25.3/#step-9/kept?source=13) rely on recorded passage notes. Missing material could change either the use check or the search for conflicting advice.
+The American College of Sports Medicine (ACSM) supplied an excerpt and a guide to changes. Neither contains Chapter 3. The [34 decisions citing that chapter](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-26.1/#step-9/kept?source=13) rely on recorded passage notes. Missing material could change either the use check or the search for conflicting advice.
 
 [All measurement decisions](recommendations.md) · [Direction and passages](medical.md) · [Source files and checksums](source-access.json) · [Retrieval instructions](reproduce.md#source-library)
 
