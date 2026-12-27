@@ -1,6 +1,6 @@
 {
-  "screening": "screening-v2026-12-26.3",
-  "screen_sha256": "72a384377fa8158d6d987e4cbde678f5fc4ff7f17d2245a18371488587528e73",
+  "screening": "screening-v2026-12-27.1",
+  "screen_sha256": "6cd996215570437d86ca07d6bfc734d54fe922cb0790304a212ee44ec0aec26e",
   "step": 14,
   "retained": [
     20,
@@ -30,9 +30,7 @@
     447,
     474,
     864,
-    1594,
     6628,
-    6629,
     6636,
     6639,
     7048,

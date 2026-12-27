@@ -244,9 +244,12 @@ def test_search_and_evidence(side, sex):
     )
 
 
-def test_sleep_revision_accounts_for_every_panel_and_paired_test():
+def test_previous_comparison_matches_the_access_baseline():
     revision = read_json(RESULTS.parent / "provenance/sleep-comparison.json")
-    assert revision["revised_lock"] == sha256(RESULTS / "lock.json")
+    assert (
+        revision["revised_lock"]
+        == read_json(RESULTS.parent / "provenance/readout-comparison.json")["prior_lock"]
+    )
     assert (
         revision["prior_lock"] == "3b6ba7f26c79cabcb5ff5c65311cba97ecdf175b4096dc5145144dcb95d69a5a"
     )
@@ -255,8 +258,36 @@ def test_sleep_revision_accounts_for_every_panel_and_paired_test():
         assert row["step_13"]["removed"] == row["full_panel"]["removed"] == [75]
         assert row["step_13"]["added"] == ([1454, 7085] if side == "women" else [])
         assert row["full_panel"]["added"] == ([7085] if side == "women" else [])
+
+
+def test_access_revision_accounts_for_every_panel_and_paired_test():
+    archive = RESULTS.parent / "provenance"
+    revision = read_json(archive / "readout-comparison.json")
+    assert revision["revised_lock"] == sha256(RESULTS / "lock.json")
+    history = read_json(archive / "access-screen.json")
+    assert revision["prior"] == history["edition"]
+    assert revision["screening"] == read_json(RESULTS.parent / "research/release.json")["tag"]
+    removed = {r["metric"] for r in history["prior_ledger"]}
+    assert sorted(removed) == revision["excluded_at_step_8"]
+    assert revision["step_14"] == dict(before=41, after=39, removed=[1594, 6629], added=[])
+    for side in ("men", "women"):
+        row = revision[side]
+        excluded = [1594, 6629] if side == "men" else [1222, 1594, 6629]
+        assert row["step_13"]["removed"] == row["full_panel"]["removed"] == excluded
+        assert not row["step_13"]["added"] and not row["full_panel"]["added"]
+        cohort = row["training"]
+        assert cohort["folds_changed"] == 0
+        assert cohort["prior"] == cohort["revised"] == cohort["both"]
+        assert row["primary"]["readings"]["added"] == (
+            ["iron", "lymphocytes"] if side == "women" else []
+        )
+        assert row["primary"]["readings"]["removed"] == (
+            ["fev1", "folate", "magnesium"] if side == "women" else []
+        )
         for family in ("primary", "sensitivity", "common"):
             fit = read_json(RESULTS / f"path-{family}-{side}.json")
+            assert removed.isdisjoint(fit["panels"]["full"]["ids"])
+            assert {"fev6", "fef", "apoa1"}.isdisjoint(fit["panels"]["full"]["fields"])
             for label, name in (("terms", "ids"), ("readings", "fields")):
                 actual = set(fit["panels"]["small"][name])
                 delta = row[family][label]
@@ -267,8 +298,7 @@ def test_sleep_revision_accounts_for_every_panel_and_paired_test():
                     assert not delta["added"] and not delta["removed"]
         for split, audit in read_json(RESULTS / f"audit-{side}.json").items():
             records = row[split]
-            assert records["revised_only"] == 0
-            assert records["prior_only"] == int(side == "women" and split == "audit")
+            assert records["revised_only"] == records["prior_only"] == 0
             for key in ("same_people", "both_complete"):
                 pair = records[key]
                 if pair["pairs"]:

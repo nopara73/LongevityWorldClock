@@ -141,7 +141,7 @@ TIPS = {
     "glucose": "Serum glucose from a chemistry panel. Fasting is optional.",
     "waist": "Measure level with the top of the right hip bone after a normal breath out.",
     "thigh": "Measure the right thigh halfway from the groin crease to just above the kneecap, with most weight on the left leg.",
-    "pef": "Best baseline peak flow before bronchodilator. If FEV₁ is required, use the same session. Check whether your report uses L/min or L/s.",
+    "pef": "Use your best peak expiratory flow before bronchodilator, from a peak flow meter or spirometer. Check the units on your report.",
     "calf": "Sit with your feet on the floor. Move the tape up and down the right calf to find the largest circumference. Keep it perpendicular to the lower leg.",
     "arm": "Measure around the middle of the relaxed right upper arm, halfway between shoulder and elbow.",
     "height": "Measure standing height without shoes against a vertical surface. Use the measured height, even for calculations that also use weight.",
@@ -184,7 +184,8 @@ def payload(study):
         for group, keys in GROUPS.items():
             subset = [key for key in keys.split() if key in f["fields"]]
             if subset:
-                levels[group] = subset
+                label = "Peak flow" if subset == ["pef"] else group
+                levels[label] = subset
         if sorted(k for keys in levels.values() for k in keys) != sorted(f["fields"]):
             raise ValueError("Define each displayed field in exactly one group")
         n = rec["audit"]["verified"]["complete"]
@@ -223,8 +224,10 @@ def payload(study):
 
 def supplies(models):
     """Show equipment shared by the two panels separately from any extras."""
+    lung = GROUPS["Spirometry"]
+    used = {k for model in models.values() for k in model["fields"] if k in lung.split()}
     by_kit = {
-        "spirometer": ("Spirometry", GROUPS["Spirometry"]),
+        "spirometer": ("Peak flow meter" if used == {"pef"} else "Spirometry", lung),
         "blood": (
             "Blood tests",
             " ".join(

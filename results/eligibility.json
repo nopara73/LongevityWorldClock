@@ -1,5 +1,5 @@
 {
-  "screen": "72a384377fa8158d6d987e4cbde678f5fc4ff7f17d2245a18371488587528e73",
+  "screen": "6cd996215570437d86ca07d6bfc734d54fe922cb0790304a212ee44ec0aec26e",
   "tests": [
     {
       "metric": 7,
@@ -1279,16 +1279,6 @@
       "separate": false
     },
     {
-      "metric": 1091,
-      "sex": 1,
-      "pass": false
-    },
-    {
-      "metric": 1091,
-      "sex": 2,
-      "pass": false
-    },
-    {
       "metric": 1096,
       "sex": 1,
       "pass": false
@@ -1380,18 +1370,6 @@
       "pass": false
     },
     {
-      "metric": 1222,
-      "sex": 1,
-      "pass": false
-    },
-    {
-      "metric": 1222,
-      "sex": 2,
-      "pass": true,
-      "observed": 2419,
-      "separate": false
-    },
-    {
       "metric": 1226,
       "sex": 1,
       "pass": true,
@@ -1480,20 +1458,6 @@
       "metric": 1561,
       "sex": 2,
       "pass": false
-    },
-    {
-      "metric": 1594,
-      "sex": 1,
-      "pass": true,
-      "observed": 8635,
-      "separate": false
-    },
-    {
-      "metric": 1594,
-      "sex": 2,
-      "pass": true,
-      "observed": 9418,
-      "separate": false
     },
     {
       "metric": 2719,
@@ -1605,20 +1569,6 @@
       "sex": 2,
       "pass": true,
       "observed": 24998,
-      "separate": false
-    },
-    {
-      "metric": 6629,
-      "sex": 1,
-      "pass": true,
-      "observed": 8635,
-      "separate": false
-    },
-    {
-      "metric": 6629,
-      "sex": 2,
-      "pass": true,
-      "observed": 9411,
       "separate": false
     },
     {
@@ -1970,16 +1920,6 @@
       "pass": true,
       "observed": 18947,
       "separate": false
-    },
-    {
-      "metric": 2489,
-      "sex": 1,
-      "pass": false
-    },
-    {
-      "metric": 2489,
-      "sex": 2,
-      "pass": false
     }
   ],
   "overlap": [
@@ -2055,11 +1995,9 @@
         1226,
         1239,
         1275,
-        1594,
         6610,
         6626,
         6628,
-        6629,
         6638,
         6639,
         7048,
@@ -2153,13 +2091,10 @@
         1064,
         1099,
         1125,
-        1222,
         1239,
-        1594,
         6603,
         6626,
         6628,
-        6629,
         6638,
         6639,
         6640,

@@ -1,7 +1,6 @@
 """Freeze the pooled working proposal and publish aggregate-only local tables."""
 
 import argparse
-import hashlib
 import json
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile
@@ -10,7 +9,7 @@ import numpy as np
 from scipy.stats import t
 
 from . import grip, pooled
-from .curves import HERE, SCREEN
+from .curves import HERE
 from .decisions import repeat_gap
 from .report import write_csv
 
@@ -41,11 +40,6 @@ def load(path=SNAPSHOT):
 
 
 def validate(data):
-    if (
-        data["screen_sha256"]
-        != hashlib.sha256(SCREEN.read_text(encoding="utf8").encode()).hexdigest()
-    ):
-        raise ValueError("The Step 13 input changed")
     design = data["reference"]
     dates = np.repeat(np.arange(len(design["counts"])), design["counts"])
     if design != pooled.reference(dates):
@@ -191,7 +185,7 @@ def markdown(data, rows):
     lines = [
         f"# {TITLE}\n",
         "**Earlier Step 14 · Pooled rank agreement**\n",
-        "[Findings and method](keep.md) · [Step 13](../../research/retained-13.md)\n",
+        "[Findings and method](keep.md) · [Step 13](https://github.com/nopara73/LongevityWorldClock/blob/screening-v2026-12-26.3/research/retained-13.md)\n",
         f"One decision per measurement. {len(data['evidence'])} quantities underlie {len(rows)} names. Waist-to-height ratio and relative fat mass share a test. The two columns give the estimated repeatability and number of people in each period. The larger one-sided p-value enters the correction across quantities. A blank test cannot qualify.\n",
     ]
     split, last = (data["reference"][x] for x in ("split", "last"))

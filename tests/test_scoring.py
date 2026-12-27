@@ -14,8 +14,8 @@ from lwc.inputs import bill, compute, ingredients
 from lwc.score import biological_age, contribution, evaluate, formula, parse_values, score
 
 CASES = [
-    ("men", "primary", 0.016266447313615862),
-    ("women", "primary", -0.032902353475893896),
+    ("men", "primary", 0.018095970167161645),
+    ("women", "primary", -0.23526083428963893),
     ("men", "common", 0.22914043365962172),
     ("women", "common", -1.5291281851622512e-06),
 ]

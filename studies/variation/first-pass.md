@@ -12,7 +12,7 @@ The rule concerns a single reading. The two visits cannot tell us how much of a 
 
 | Requirement | Men | Women | Both | Either |
 |---|---:|---:|---:|---:|
-| [13 · Medical direction](../../research/retained-13.md) | 91 | 94 | 80 | 105 |
+| [13 · Medical direction](https://github.com/nopara73/LongevityWorldClock/blob/screening-v2026-12-26.3/research/retained-13.md) | 91 | 94 | 80 | 105 |
 | With a comparable repeat | 77 | 78 | 70 | 85 |
 | Without a comparable repeat | 14 | 16 | 10 | 20 |
 | Excluded at Step 14 | 1 | 0 | 0 | 1 |

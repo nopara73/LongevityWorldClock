@@ -133,10 +133,12 @@ def test_each_candidate_is_tested_in_its_own_units():
     d = step.load()
     rows = d["rows"]
     assert report.counts(rows) == dict(
-        total=105, tested=87, above=48, nominal=42, retain=41, insufficient=7, below=39, untested=18
+        total=102, tested=84, above=46, nominal=40, retain=39, insufficient=7, below=38, untested=18
     )
     actual = {r["metric"]: r for r in rows}
     assert set(actual) == set(step.candidates())
+    assert not ({1222, 1594, 6629} & actual.keys())
+    assert {81, 82, 83, 84} <= set(report.retained(d)["retained"])
     assert actual[6636]["pooled"]["reduction"] == pytest.approx(0.87933913)
     assert actual[31]["pooled"]["reduction"] == pytest.approx(0.80714674)
     assert actual[106]["reference_n"] == 10204
@@ -145,17 +147,20 @@ def test_each_candidate_is_tested_in_its_own_units():
     assert actual[106]["pooled"]["reduction"] == pytest.approx(0.60698766)
     assert actual[106]["decision"] == "retain"
     assert actual[107]["pooled"]["p"] == pytest.approx(0.02688787)
-    assert actual[107]["q"] == pytest.approx(0.0672196844)
+    assert actual[107]["q"] == pytest.approx(0.0685640781257685)
     assert actual[94]["decision"] == "insufficient" and actual[118]["decision"] == "below"
     assert actual[30]["q"] is None and actual[30]["decision"] == "untested"
     assert all("gap" in r and "pooled" not in r for r in rows if r["q"] is None)
-    for k, gain, q in [(53, 0.695625385, 0.00208784521), (7074, 0.714948836, 0.00149539273)]:
+    for k, gain, q in [
+        (53, 0.695625385, 0.0021322023568659493),
+        (7074, 0.714948836, 0.0015291233979665756),
+    ]:
         r = actual[k]
         assert r["decision"] == "retain" and r["pooled"]["n"] == 53
         assert r["pooled"]["reduction"] == pytest.approx(gain)
         assert r["q"] == pytest.approx(q) and r["late"] is None
         assert r["studies"]["young"]["p"] < 0.05 < r["studies"]["survivors"]["p"]
-    q = audit.correct({r["metric"]: r["pooled"]["p"] for r in rows if "pooled" in r}, 105)
+    q = audit.correct({r["metric"]: r["pooled"]["p"] for r in rows if "pooled" in r}, len(rows))
     assert set(report.retained(d)["retained"]) == {k for k, v in q.items() if v <= 0.05}
     for k, v in q.items():
         assert actual[k]["q"] == pytest.approx(v, rel=1e-13, abs=0)
@@ -169,7 +174,7 @@ def test_sensitivity_is_reported_but_cannot_replace_primary_decisions():
         {r["metric"] for r in d["rows"] if (r.get(period) or {}).get("q", 1) <= 0.05}
         for period in step.CHECKS
     )
-    assert len(selected & early & late) == 38
+    assert len(selected & early & late) == 36
     assert selected - late == {132, 53, 7074} and selected <= early
     assert early - selected == {131} and late - selected == {107}
     assert other == selected - set(step.HANDS)
@@ -203,11 +208,13 @@ def test_tables_and_offline_files_match_the_frozen_calculations(tmp_path):
         assert (step.HERE / path).read_text(encoding="utf8") == expected
     summary = report.findings(d)
     assert "total bilirubin and blood urea nitrogen reached 31.4%, 29.2% and 25.2%" in summary
-    assert "38 of the 39" in summary and "71.5%" in summary
+    assert "36 of the 37" in summary and "71.5%" in summary
     report.render(d, tmp_path)
     with (tmp_path / "step-14.csv").open(encoding="utf-8-sig", newline="") as handle:
         results = {int(r["metric"]): r for r in csv.DictReader(handle)}
-    assert len(results) == 105 and sum(r["decision"] == "retain" for r in results.values()) == 41
+    assert len(results) == len(d["rows"]) and sum(
+        r["decision"] == "retain" for r in results.values()
+    ) == len(report.retained(d)["retained"])
     assert results[30]["p"] == results[30]["q"] == ""
     assert results[53]["median"] == results[53]["late_q"] == ""
     assert float(results[53]["reduction"]) == pytest.approx(0.695625385)
@@ -228,5 +235,5 @@ def test_tables_and_offline_files_match_the_frozen_calculations(tmp_path):
         html = z.read("step-14.html").decode("utf8")
         assert "@@" not in html and "script src" not in html
         body = json.loads(html.split('id="data">')[1].split("</script>")[0])
-        assert len(body["rows"]) == 105 and "SEQN" not in html
+        assert len(body["rows"]) == len(d["rows"]) and "SEQN" not in html
         assert b"](../../" not in z.read("decisions-14.md")

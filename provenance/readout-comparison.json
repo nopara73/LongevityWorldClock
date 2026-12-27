@@ -1,0 +1,325 @@
+{
+  "step_14": {
+    "before": 41,
+    "after": 39,
+    "removed": [
+      1594,
+      6629
+    ],
+    "added": []
+  },
+  "prior": "v2026-12-27.5",
+  "prior_lock": "e5de960a858205a328df67c488a6e5fb722fbfce0f0ae0c7033e35efa8f4296b",
+  "screening": "screening-v2026-12-27.1",
+  "revised_lock": "aecb09404c52bf2b5559ce533fd1f398d36447af3fd16e7ffeff1aee15ff0e1f",
+  "excluded_at_step_8": [
+    674,
+    1033,
+    1055,
+    1073,
+    1091,
+    1222,
+    1594,
+    1599,
+    2489,
+    6517,
+    6555,
+    6556,
+    6557,
+    6558,
+    6559,
+    6560,
+    6561,
+    6629,
+    6928,
+    7176,
+    7430
+  ],
+  "men": {
+    "step_13": {
+      "before": 91,
+      "after": 89,
+      "removed": [
+        1594,
+        6629
+      ],
+      "added": []
+    },
+    "full_panel": {
+      "before": 91,
+      "after": 89,
+      "removed": [
+        1594,
+        6629
+      ],
+      "added": []
+    },
+    "set_aside": {},
+    "primary": {
+      "terms": {
+        "before": 22,
+        "after": 22,
+        "removed": [],
+        "added": []
+      },
+      "readings": {
+        "before": 20,
+        "after": 20,
+        "removed": [],
+        "added": []
+      }
+    },
+    "sensitivity": {
+      "terms": {
+        "before": 19,
+        "after": 18,
+        "removed": [
+          474,
+          6628
+        ],
+        "added": [
+          109
+        ]
+      },
+      "readings": {
+        "before": 17,
+        "after": 17,
+        "removed": [
+          "triceps"
+        ],
+        "added": [
+          "creatinine"
+        ]
+      }
+    },
+    "common": {
+      "terms": {
+        "before": 3,
+        "after": 3,
+        "removed": [],
+        "added": []
+      },
+      "readings": {
+        "before": 4,
+        "after": 4,
+        "removed": [],
+        "added": []
+      }
+    },
+    "training": {
+      "prior": 31472,
+      "revised": 31472,
+      "both": 31472,
+      "folds_changed": 0
+    },
+    "audit": {
+      "prior_only": 0,
+      "revised_only": 0,
+      "same_people": {
+        "n": 13443,
+        "deaths": 3610,
+        "pairs": 3575298,
+        "prior": 0.6553336109741259,
+        "revised": 0.6555022756550257,
+        "difference": {
+          "diff": 0.000168664680899984,
+          "lo": -0.0003885130630583702,
+          "hi": 0.0007258424248583382
+        }
+      },
+      "both_complete": {
+        "n": 434,
+        "deaths": 247,
+        "pairs": 75660,
+        "prior": 0.6648974024255072,
+        "revised": 0.6664500920919336,
+        "difference": {
+          "diff": 0.0015526896664263214,
+          "lo": -0.0005413327613998733,
+          "hi": 0.0036467120942525163
+        }
+      }
+    },
+    "later": {
+      "prior_only": 0,
+      "revised_only": 0,
+      "same_people": {
+        "n": 4795,
+        "deaths": 162,
+        "pairs": 343474,
+        "prior": 0.6583968815401615,
+        "revised": 0.6580950020278297,
+        "difference": {
+          "diff": -0.0003018795123319477,
+          "lo": -0.0019305603278079522,
+          "hi": 0.0013268013031440566
+        }
+      },
+      "both_complete": {
+        "n": 0,
+        "deaths": 0,
+        "pairs": 0
+      }
+    }
+  },
+  "women": {
+    "step_13": {
+      "before": 94,
+      "after": 91,
+      "removed": [
+        1222,
+        1594,
+        6629
+      ],
+      "added": []
+    },
+    "full_panel": {
+      "before": 92,
+      "after": 89,
+      "removed": [
+        1222,
+        1594,
+        6629
+      ],
+      "added": []
+    },
+    "set_aside": {
+      "1454": "no concurrent training measurements",
+      "6636": "represented by waist-to-height ratio"
+    },
+    "primary": {
+      "terms": {
+        "before": 31,
+        "after": 31,
+        "removed": [
+          81,
+          132,
+          133
+        ],
+        "added": [
+          127,
+          972,
+          7152
+        ]
+      },
+      "readings": {
+        "before": 26,
+        "after": 25,
+        "removed": [
+          "fev1",
+          "folate",
+          "magnesium"
+        ],
+        "added": [
+          "iron",
+          "lymphocytes"
+        ]
+      }
+    },
+    "sensitivity": {
+      "terms": {
+        "before": 31,
+        "after": 23,
+        "removed": [
+          20,
+          21,
+          32,
+          81,
+          101,
+          103,
+          105,
+          132,
+          133,
+          958,
+          1125
+        ],
+        "added": [
+          84,
+          87,
+          130
+        ]
+      },
+      "readings": {
+        "before": 25,
+        "after": 20,
+        "removed": [
+          "crp",
+          "fev1",
+          "folate",
+          "glucose",
+          "hct",
+          "hip",
+          "magnesium",
+          "waist"
+        ],
+        "added": [
+          "a1c",
+          "pef",
+          "vitd"
+        ]
+      }
+    },
+    "common": {
+      "terms": {
+        "before": 6,
+        "after": 6,
+        "removed": [],
+        "added": []
+      },
+      "readings": {
+        "before": 7,
+        "after": 7,
+        "removed": [],
+        "added": []
+      }
+    },
+    "training": {
+      "prior": 35150,
+      "revised": 35150,
+      "both": 35150,
+      "folds_changed": 0
+    },
+    "audit": {
+      "prior_only": 0,
+      "revised_only": 0,
+      "same_people": {
+        "n": 15010,
+        "deaths": 2910,
+        "pairs": 3770959,
+        "prior": 0.6386974814608222,
+        "revised": 0.635399869906303,
+        "difference": {
+          "diff": -0.003297611554519213,
+          "lo": -0.009003070523756132,
+          "hi": 0.002407847414717707
+        }
+      },
+      "both_complete": {
+        "n": 0,
+        "deaths": 0,
+        "pairs": 0
+      }
+    },
+    "later": {
+      "prior_only": 0,
+      "revised_only": 0,
+      "same_people": {
+        "n": 5158,
+        "deaths": 81,
+        "pairs": 188166,
+        "prior": 0.7744035228988414,
+        "revised": 0.7677958935689148,
+        "difference": {
+          "diff": -0.006607629329926723,
+          "lo": -0.0234186215167723,
+          "hi": 0.01020336285691885
+        }
+      },
+      "both_complete": {
+        "n": 0,
+        "deaths": 0,
+        "pairs": 0
+      }
+    }
+  }
+}

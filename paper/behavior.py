@@ -90,7 +90,7 @@ def current_identities(earlier, retired):
 
 
 def history(study, info):
-    """Keep the earlier design comparison distinct from the sleep revision."""
+    """Separate historical design changes from the paired comparison of access rules."""
     from .steps import STEPS
 
     prior = study.editions["current"]
@@ -143,14 +143,29 @@ def history(study, info):
                 + f" | {row['audit']['measured']['n']:,} | {interval(row['audit']['all']['estimates']['small'])} |",
             ]
         )
-    change = read_json(ROOT / "provenance/sleep-comparison.json")
+    change = read_json(ROOT / "provenance/readout-comparison.json")
     if change["revised_lock"] == sha256(RESULTS / "lock.json"):
-        results.extend(sleep_revision(change, new, study["men"]["audit"]["measured"]["n"]))
+        results.extend(access_revision(change, new))
     return "\n\n".join(results) + "\n"
 
 
-def sleep_revision(change, version, complete):
+def access_revision(change, version):
     prior = change["prior"]
+    if version == prior:
+        version = "Preview"
+    steps = change["step_14"]
+    levels = [
+        f"| Sex | Readings in {prior} | Readings in {version} | Added | Removed |",
+        "|---|---:|---:|---|---|",
+    ]
+    for side in SIDES:
+        fields = change[side]["primary"]["readings"]
+        added, removed = (
+            ", ".join(FIELDS[k][0] for k in fields[op]) or "None" for op in ("added", "removed")
+        )
+        levels.append(
+            f"| {side.title()} | {fields['before']} | {fields['after']} | {added} | {removed} |"
+        )
     rows = [
         f"| Test | Sex | People | Pairs | {prior} C | {version} C | Difference (95% CI) |",
         "|---|---|---:|---:|---:|---:|---:|",
@@ -162,15 +177,27 @@ def sleep_revision(change, version, complete):
                 f"| {period} | {side.title()} | {q['n']:,} | {q['pairs']:,} | {q['prior']:.4f} | "
                 f"{q['revised']:.4f} | {interval(q['difference'], 'diff', 4)} |"
             )
+    changes = [
+        change[side][split]["same_people"]["difference"]
+        for side in SIDES
+        for split in ("audit", "later")
+    ]
+    complete = [change[side]["audit"]["both_complete"]["n"] for side in SIDES]
+    precision = (
+        "All four 95% intervals for the change include zero. "
+        if all(q["lo"] <= 0 <= q["hi"] for q in changes)
+        else ""
+    )
     return [
-        f"## The sleep revision from {prior} to {version}",
-        "We moved [seven sleep measurements](behavior-review.md) to Step 6. Six had reached the mortality screen. Only the Sleep Regularity Index had qualified for both full panels. Neither shorter equation had required it.",
-        "Testing fewer measurements changed the correction for multiple comparisons. Two more measurements qualified in women. [Transferrin](model.md) lacked measurements on admission. The triglyceride–glucose index multiplied by waist-to-height ratio entered the full panel.",
-        "We repeated the panel search. Men now supply systolic blood pressure and no longer need serum creatinine, prothrombin time or triceps skinfold. Women no longer need a lymphocyte count.",
-        "For each row we scored both equations on the same people and pairs, using the revised age weights for both. Each model estimated its own missing readings. The difference is the revised C-index minus the earlier one.",
+        f"## Access to the exact reading in {prior} and {version}",
+        f"At Step 8 we removed [{len(change['excluded_at_step_8'])} measurements](../research/changes.md) for which we could not establish routine access to the required result. Mid-expiratory flow and FEV₁/FEV₆ left the full panels in both sexes. Apolipoprotein A-I left the women’s full panel.",
+        f"The two lung measurements also left the [repeatability list](../studies/variation/decisions-14.md), which went from {steps['before']} to {steps['after']}. Both clocks used Step 13 for candidate selection in both editions.",
+        "We reran the search with the smaller candidate sets. The table counts the readings a person needs to supply.",
+        "\n".join(levels),
+        "We compared both equations on the same people and pairs. Each model estimated its missing readings. Both used the same age weights for this comparison. The difference subtracts the earlier C-index from the revised one. We had already seen these test samples.",
         "\n".join(rows),
-        f"All four intervals include zero. In the internal test, {complete:,} men had every reading for the revised equation. No one had every reading for both editions, so we could only compare the equations by estimating missing values.",
-        "[Changes to each panel and numbers of complete records](../provenance/sleep-comparison.json) · [How to compare the two fits](reproduce.md#compare-editions)",
+        f"{precision}In the internal test, {complete[0]:,} men and {complete[1]:,} women had all the readings their equation required in both editions.",
+        f"[Full paired results and complete records](../provenance/readout-comparison.json) · [Reproduce the comparison](reproduce.md#compare-editions) · [Archive through {prior}]({BASE}/blob/{prior}/docs/screen-history.md)",
     ]
 
 

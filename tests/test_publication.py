@@ -458,6 +458,9 @@ def test_recommendation_and_volition_history_stays_separate(study, pages):
         assert f"| {old:,} | {n:,} | {n - old:+,} |" in text
     for side in SIDES:
         assert f"{INFO['version']} uses {study.n_inputs(side)}." in text
+    assert "provenance/readout-comparison.json" in text
+    assert "research/changes.md" in text
+    assert "v2026-12-27.5" in text
     assert SOURCE_SPAN in study.editions["documents"]["edition"]
     assert "../docs/model.md" in pages["research/README.md"]
     assert "This study ends at Step 13" not in pages["research/README.md"]
@@ -628,6 +631,7 @@ def test_live_and_versioned_calculator_links(artifacts, study, pages):
         "men": {"ecg"},
         "women": {"caliper"},
     }
+    assert "Peak flow meter" in kit and "Spirometry" not in kit
     for item in set.union(*sections.values()):
         assert html.count(f'id="icon-{item}"') == 1
     for side in SIDES:
@@ -653,12 +657,11 @@ def test_live_and_versioned_calculator_links(artifacts, study, pages):
             {
                 "dbp",
                 "esr",
-                "fev1",
-                "folate",
                 "glucose",
                 "hb",
                 "hdl",
-                "magnesium",
+                "iron",
+                "lymphocytes",
                 "triceps",
                 "urate",
                 "vitd",
@@ -1137,7 +1140,10 @@ def test_paper_examples_follow_actual_first_exclusions(artifacts, study):
         assert all(study.first_exclusion[k] == step for k in readings)
     assert {39, 135} <= set(study.screen["ids"])
     assert {6860, 7478, 111, 1512} <= study.passed_volition
-    assert all(study.first_exclusion.get(k, 11) > 8 for k in (52, 82, 6693))
+    assert all(study.first_exclusion.get(k, 11) > 8 for k in (52, 81, 82, 83, 84, 6693))
+    assert all(
+        study.first_exclusion[k] == 8 for k in (1594, 1599, 6629, 1222, 2489, 7430, 1055, 1033)
+    )
     pdf = PdfReader(artifacts / metadata.PDF)
     step = " ".join(section(pdf, "progression_and_behavior").extract_text().split())
     assert "We excluded the Sleep Regularity Index" in step

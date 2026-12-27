@@ -12,7 +12,7 @@ If the same people came back on a different day, how much of the difference in t
 
 | Requirement | Measurements |
 |---|---:|
-| [13 · Medical direction](../../research/retained-13.md) | 105 |
+| [13 · Medical direction](https://github.com/nopara73/LongevityWorldClock/blob/screening-v2026-12-26.3/research/retained-13.md) | 105 |
 | With comparable retests in at least one period | 87 |
 | With comparable retests in both periods | 85 |
 | [14 · Short-term repeatability](pooled-decisions.md) | 76 |

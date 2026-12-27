@@ -1,12 +1,12 @@
 # How well does your first reading predict your next one?
 
-**[Step 14 · Keep biomarkers that more than halve prediction error on a repeat visit](step-14.md)**
+**[Step 14 · Eliminate unreliable measurements](step-14.md)**
 
-We compare each person’s first reading with the population median as two predictions for the same repeat visit. We pool the sexes, use the original measurement scales and make one decision per biomarker. **41 of 105 qualify**, including both grip measures and red cell distribution width. Seven other estimates beat the target without enough statistical support. Thirty-nine fall at or below half and 18 lack usable pairs.
+We compare each person’s first reading and the population median as predictions for the same repeat visit. We pool the sexes and make one decision per biomarker. **39 of 102 qualify.** Another 7 beat the target without enough statistical support. For 38, the first result cut the error by half or less. For 18, we lacked usable pairs.
 
-[All 105 decisions](decisions-14.md) · [Retained IDs](retained-14.json) · [Grip strength](step-14.md#grip-strength) · [Breakdown of exclusions](step-14.md#breakdown-of-exclusions) · [Timing check](step-14.md#does-the-interval-matter)
+[All 102 decisions](decisions-14.md) · [Retained IDs](retained-14.json) · [Grip strength](step-14.md#grip-strength) · [Breakdown of exclusions](step-14.md#breakdown-of-exclusions) · [Timing check](step-14.md#does-the-interval-matter)
 
-The [main study](../../README.md#what-makes-a-longevity-biomarker) reports this test as Step 14. The [published equations](../../docs/model.md) were fitted using the sex-specific candidates from [Step 13](../../research/retained-13.md).
+The [main study](../../README.md#what-makes-a-longevity-biomarker) reports this test separately. The [published equations](../../docs/model.md) use the sex-specific candidates from [Step 13](../../research/retained-13.md).
 
 ## Reproduce Step 14
 
@@ -21,7 +21,7 @@ Open `output/variation/step-14.html` offline. Select a biomarker for both errors
 
 | File under `output/variation` | Contents |
 |---|---|
-| `step-14.csv` | All 105 results, first-visit medians, errors, test statistics and sensitivity analyses |
+| `step-14.csv` | All results, first-visit medians, errors, test statistics and sensitivity analyses |
 | `step-14-grip.csv` | Study-specific medians, interquartile ranges and errors before pooling |
 | `retained-14.json` | Retained measurement IDs and the Step 13 input digest |
 | `step-14.zip` | Offline reader, tables, method and retained IDs |
@@ -43,13 +43,11 @@ The [independent calculation](check_step14.py) reads dates directly from fixed-w
 
 ## Earlier approaches
 
-The archived [pooled rank comparison](keep.md) required both time windows to qualify. The [first pass](first-pass.md) considered exclusion separately by sex. Both remain reproducible below. Neither determines the [current decision](step-14.md).
+The [pooled rank comparison](keep.md) and the [first pass](first-pass.md) used the [Step 13 list from screening-v2026-12-26.3](https://github.com/nopara73/LongevityWorldClock/blob/screening-v2026-12-26.3/research/retained-13.md). The counts below refer to that list. For a rebuild from participant records, use the [matching checkout](https://github.com/nopara73/LongevityWorldClock/tree/v2026-12-27.5/studies/variation).
 
 ### First pass and original six estimates
 
-We looked for two readings taken from the same person under the same protocol. This gave us a direct way to compare short-term disagreement with stable differences between people. We could make this comparison for 155 of the 185 sex-specific measurements that passed Step 13. Only men's bicarbonate met the proposed exclusion rule. The [full table](first-pass-decisions.md) distinguishes a completed test from missing evidence.
-
-This study starts with the [verified Step 13 list](https://github.com/nopara73/LongevityWorldClock/blob/screening-v2026-12-26.3/research/retained-13.md). It runs separately from the published screening and equations. In the published method, [Step 14 counts the readings behind each biomarker](../../docs/model.md). We use the number here for a proposed additional filter before that work begins.
+We compared short-term disagreement with stable differences between people. This was possible for 155 of the 185 sex-specific measurements in that analysis. Only men's bicarbonate met its proposed exclusion rule.
 
 [First-pass decisions](first-pass-decisions.md) · [Repeatability method](protocol.md) · [All six estimates](table.md) · [How to reproduce the study](#reproduction)
 

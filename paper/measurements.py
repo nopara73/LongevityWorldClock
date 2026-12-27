@@ -6,7 +6,7 @@ from .explorer import TIPS
 
 GUIDE = {
     **TIPS,
-    "pef": "Best baseline flow (PEF) on spirometry, before bronchodilator. The calculator also accepts L/s and mL/s.",
+    "pef": "Best peak expiratory flow (PEF) before bronchodilator, from a [peak flow meter](https://www.nhs.uk/tests-and-treatments/peak-flow-test/) or spirometer. The calculator also accepts L/s and mL/s.",
     "urine_creatinine": "Concentration in the same sample as urine albumin. Use 100 × albumin (mg/L) ÷ creatinine (mg/dL) to obtain the ratio in mg/g.",
     "crp": "Serum CRP. Conventional and high-sensitivity assays have different detection limits. The calculator multiplies mg/dL by ten when you select that unit.",
     "sbp": "Average of the first three seated readings at one visit. At least two positive readings are required.",
@@ -45,7 +45,7 @@ def measurements(study):
         "**Shared inputs.** Changing a reading recalculates every term that uses it. See [men](men.md) and [women](women.md) for the arithmetic.",
         "**Units.** Choose the unit on the report. Changing the unit keeps the typed number and changes its interpretation. The calculator multiplies inches by 2.54 to get centimetres, and divides glucose in mmol/L by 0.05551 to get mg/dL.",
         "**Blood pressure.** In NHANES I and II we averaged the two seated readings and omitted the one taken lying down. We averaged two readings in Costa Rica and two or three in later US surveys. The Nomura file supplied a summary value. We could not check its individual readings.",
-        "**Pulmonary function.** Use the [quality flags](https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2011/DataFiles/SPX_G.htm) for baseline tests. Continuous NHANES peak flow requires A or B quality for both FEV1 and FVC. NHANES III uses the reliability flag. The original Costa Rican cohort supplied the best of three peak-flow attempts. The research equipment, supervision and quality checks matter. Passing the access screen does not establish interchangeability with a consumer device.",
+        "**Pulmonary function.** Both equations need peak flow alone. We used the [quality flags](https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2011/DataFiles/SPX_G.htm) for baseline tests. Continuous NHANES peak flow requires A or B quality for both FEV1 and FVC. NHANES III uses the reliability flag. The original Costa Rican cohort supplied the best of three peak-flow attempts. The research equipment, supervision and quality checks matter. Passing the access screen does not establish interchangeability with a consumer device.",
         "## Comparing research protocols",
         "**Resting heart rate.** Both equations use a seated pulse count. The men’s equation also uses the ECG rate recorded with the QT interval to correct that interval for heart rate. [Paired readings](filters.md) show why these two inputs can differ.",
         "**Grip.** The [US survey](https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2011/DataFiles/MGX_G.htm) attempted three efforts per hand. If the strongest valid trials are 50 and 40 kgf, best grip is **50 kgf** and combined grip is **90 kgf**. [CRELES](cohorts.md) offered two attempts on the dominant hand. That can inform best grip only.",

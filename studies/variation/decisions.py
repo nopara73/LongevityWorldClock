@@ -300,7 +300,10 @@ def summary(study):
         "|---|---:|---:|---:|---:|",
     ]
     for key, label in [
-        ("entered", "[13 · Medical direction](../../research/retained-13.md)"),
+        (
+            "entered",
+            "[13 · Medical direction](https://github.com/nopara73/LongevityWorldClock/blob/screening-v2026-12-26.3/research/retained-13.md)",
+        ),
         ("tested", "With a comparable repeat"),
         ("untested", "Without a comparable repeat"),
         ("exclude", "Excluded at Step 14"),

@@ -2,7 +2,7 @@
 
 **Earlier Step 14 · Pooled rank agreement**
 
-[Findings and method](keep.md) · [Step 13](../../research/retained-13.md)
+[Findings and method](keep.md) · [Step 13](https://github.com/nopara73/LongevityWorldClock/blob/screening-v2026-12-26.3/research/retained-13.md)
 
 One decision per measurement. 104 quantities underlie 105 names. Waist-to-height ratio and relative fat mass share a test. The two columns give the estimated repeatability and number of people in each period. The larger one-sided p-value enters the correction across quantities. A blank test cannot qualify.
 

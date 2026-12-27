@@ -1,4 +1,4 @@
-"""Step 14. Keep biomarkers that more than halve prediction error on a repeat visit."""
+"""Step 14. Eliminate unreliable measurements."""
 
 import argparse
 import hashlib
@@ -25,7 +25,7 @@ SNAPSHOT = HERE / "step14.jsonl"
 TARGET = 0.5
 HANDS = (grip.BEST, grip.SUM)
 CHECKS = ("early", "late", "other_reference")
-TITLE = "Keep biomarkers that more than halve prediction error on a repeat visit"
+TITLE = "Eliminate unreliable measurements"
 
 
 def candidates():

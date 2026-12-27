@@ -10,7 +10,7 @@ from lwc.screen import FDR
 from research.context import names
 from research.results import SHARED
 
-from . import grip
+from . import grip, report
 from .agreement import jackknife
 from .curves import SCREEN, survivors
 from .files import verify
@@ -60,14 +60,29 @@ def time_check(c, deleted, days, targets):
     )
 
 
-def inventory():
-    """Step 13 determines eligibility. Count equivalent labels only once in testing."""
-    info = names()
+def inventory(data=None):
+    """Replay archived proposals with the exact population on which they were tested."""
+    if data and data["screening"] == "screening-v2026-12-26.3":
+        archived = report.read()
+        if (archived["screening"], archived["screen_sha256"]) != (
+            data["screening"],
+            data["screen_sha256"],
+        ):
+            raise ValueError("Archived Step 13 input changed")
+        rows = archived["rows"]
+    else:
+        if (
+            data
+            and data["screen_sha256"]
+            != hashlib.sha256(SCREEN.read_text(encoding="utf8").encode()).hexdigest()
+        ):
+            raise ValueError("The Step 13 input changed")
+        info = names()
+        rows = [dict(metric=r["metric"], name=info[r["metric"]][0]) for r in survivors()]
     labels = {}
-    for row in survivors():
+    for row in rows:
         k = row["metric"]
-        key = SHARED.get(k, k)
-        labels[k] = dict(metric=k, key=key, name=info[k][0])
+        labels[k] = dict(metric=k, key=SHARED.get(k, k), name=row["name"])
     return sorted(labels.values(), key=lambda r: r["name"].casefold())
 
 
@@ -265,7 +280,7 @@ def precision(row):
 
 def compare(data):
     evidence = data["evidence"]
-    if set(evidence) != {r["key"] for r in inventory()}:
+    if set(evidence) != {r["key"] for r in inventory(data)}:
         raise ValueError("Reconcile the list with Step 13")
 
     # Recalculate the entire family for each sensitivity analysis, even if the
@@ -311,7 +326,7 @@ def decision(key, row, q):
 
 def decisions(data):
     results = compare(data)
-    for label in inventory():
+    for label in inventory(data):
         k = label["key"]
         row = data["evidence"][k]
         q = {name: values[k] for name, values in results.items()}

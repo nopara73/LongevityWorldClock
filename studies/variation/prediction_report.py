@@ -302,8 +302,28 @@ This step measures the predictive value of a reading under ordinary retest condi
 """
 
 
+def overview(data):
+    c = counts(data["rows"])
+    heading = "## Reproduce Step 14"
+    _, marker, instructions = (HERE / "README.md").read_text(encoding="utf8").partition(heading)
+    if not marker:
+        raise ValueError("Missing Step 14 reproduction instructions")
+    return f"""# How well does your first reading predict your next one?
+
+**[Step 14 · {step14.TITLE}](step-14.md)**
+
+We compare each person’s first reading and the population median as predictions for the same repeat visit. We pool the sexes and make one decision per biomarker. **{c["retain"]} of {c["total"]} qualify.** Another {c["insufficient"]} beat the target without enough statistical support. For {c["below"]}, the first result cut the error by half or less. For {c["untested"]}, we lacked usable pairs.
+
+[All {c["total"]} decisions](decisions-14.md) · [Retained IDs](retained-14.json) · [Grip strength](step-14.md#grip-strength) · [Breakdown of exclusions](step-14.md#breakdown-of-exclusions) · [Timing check](step-14.md#does-the-interval-matter)
+
+The [main study](../../README.md#what-makes-a-longevity-biomarker) reports this test separately. The [published equations](../../docs/model.md) use the sex-specific candidates from [Step 13](../../research/retained-13.md).
+
+{heading}{instructions}"""
+
+
 def tables(data):
     return {
+        "README.md": overview(data),
         "step-14.md": findings(data),
         "decisions-14.md": decisions(data),
         "retained-14.json": json.dumps(retained(data), indent=2) + "\n",

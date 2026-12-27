@@ -210,6 +210,15 @@ def test_all_step_13_names_and_alternatives():
     assert len(set.intersection(*splits)) == 70 and len(set.union(*splits)) == 78
 
 
+def test_archived_ranks_require_their_own_screen():
+    data = keep.load()
+    assert {1222, 1594, 6629} <= {r["metric"] for r in pooled.inventory(data)}
+    assert {1222, 1594, 6629}.isdisjoint(r["metric"] for r in pooled.inventory())
+    data["screen_sha256"] = "different"
+    with pytest.raises(ValueError, match="Archived Step 13"):
+        pooled.inventory(data)
+
+
 def test_offline_aggregate_export(tmp_path):
     data = keep.load()
     rows = keep.validate(data)

@@ -1,26 +1,26 @@
-# Keep biomarkers that more than halve prediction error on a repeat visit
+# Eliminate unreliable measurements
 
 **Step 14 · Short-term repeatability**
 
-[All 105 decisions](decisions-14.md) · [Retained biomarkers](decisions-14.md#retained-41) · [Reproduce Step 14](README.md#reproduce-step-14)
+[All 102 decisions](decisions-14.md) · [Retained biomarkers](decisions-14.md#retained-39) · [Reproduce Step 14](README.md#reproduce-step-14)
 
 If we know your first result, how much closer can we get to your next one? We make two predictions for each person who returned. One is their own first reading. The other is the median first reading in the population.
 
-**41 of 105 biomarkers qualify.** We require the first reading to eliminate more prediction error than it leaves behind. That means a reduction greater than 50%, with statistical support after correction for multiple comparisons.
+**39 of 102 biomarkers qualify.** We require the first reading to eliminate more prediction error than it leaves behind. That means a reduction greater than 50%, with statistical support after correction for multiple comparisons.
 
 | Requirement | Biomarkers remaining |
 |---|---:|
-| [13 · Medical direction](../../research/retained-13.md) | 105 |
-| Comparable repeat readings | 87 |
-| Estimated error reduction above 50% | 48 |
-| One-sided p ≤ 0.05 for a reduction above 50% | 42 |
-| [14 · Adjusted p ≤ 0.05](decisions-14.md) | **41** |
+| [13 · Medical direction](../../research/retained-13.md) | 102 |
+| Comparable repeat readings | 84 |
+| Estimated error reduction above 50% | 46 |
+| One-sided p ≤ 0.05 for a reduction above 50% | 40 |
+| [14 · Adjusted p ≤ 0.05](decisions-14.md) | **39** |
 
 ### A worked example
 
 Of the 10,204 people who had their **red cell distribution width (RDW)** measured, 828 had it measured again. We used all 10,204 first readings to find the median (12.95%). We checked both predictions against the same 828 second readings.
 
-Predicting the median for everyone gave an average absolute error of 0.695 percentage points. Predicting each person’s own first result reduced this to 0.273 points. The reduction was **60.7%**, with adjusted p = 2.78e-06.
+Predicting the median for everyone gave an average absolute error of 0.695 percentage points. Predicting each person’s own first result reduced this to 0.273 points. The reduction was **60.7%**, with adjusted p = 2.859e-06.
 
 The first reading removed 0.695 − 0.273 = **0.422** percentage points of error. That exceeds the **0.273** points left over.
 
@@ -32,8 +32,8 @@ At each visit we took the best effort across both hands for grip strength. For c
 
 | Reduction in error | 32 people, 3–7 days | 21 people, 10–14 days | All 53 people | Adjusted p |
 |---|---:|---:|---:|---:|
-| Grip strength | 60.4% | 84.8% | 69.6% | 0.002088 |
-| Combined handgrip strength | 61.0% | 87.3% | 71.5% | 0.001495 |
+| Grip strength | 60.4% | 84.8% | 69.6% | 0.002132 |
+| Combined handgrip strength | 61.0% | 87.3% | 71.5% | 0.001529 |
 
 The [Santos workbook](https://doi.org/10.7717/peerj.17576/supp-3) covers women who had breast cancer. We verified all 128 hand maxima against the three stored readings per hand and visit. The [article](https://peerj.com/articles/17576/) also mentions selecting the best three of five efforts. That leaves some uncertainty about how many attempts participants made. The [Kozinc workbook](https://zenodo.org/records/15846498) covers healthy young adults who made three efforts per hand and visit. The datasets are available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
@@ -45,15 +45,15 @@ Both grip measures qualify in the pooled test. In the Santos study alone the red
 
 | Biomarker | Error reduction | p | Adjusted p |
 |---|---:|---:|---:|
-| Fasting glucose | 55.90% | 0.08362 | 0.1995 |
-| Platelet count | 54.09% | 0.02689 | 0.06722 |
-| A Body Shape Index (ABSI) | 53.08% | 0.06963 | 0.17 |
-| Spot urine albumin concentration | 52.33% | 0.3937 | 0.8955 |
-| Cholesterol Ratio | 52.02% | 0.2052 | 0.4788 |
-| Triglyceride–glucose index (TyG) | 50.64% | 0.4009 | 0.8955 |
+| Fasting glucose | 55.90% | 0.08362 | 0.2031 |
+| Platelet count | 54.09% | 0.02689 | 0.06856 |
+| A Body Shape Index (ABSI) | 53.08% | 0.06963 | 0.1732 |
+| Spot urine albumin concentration | 52.33% | 0.3937 | 0.9086 |
+| Cholesterol Ratio | 52.02% | 0.2052 | 0.4867 |
+| Triglyceride–glucose index (TyG) | 50.64% | 0.4009 | 0.9086 |
 | HDL cholesterol | 50.02% | 0.4963 | 1 |
 
-**39 estimates were at or below half.** Several families lost familiar measurements.
+**38 estimates were at or below half.** Several families lost familiar measurements.
 
 - **Glucose metabolism.** Hemoglobin A1c qualified at 67.7%. Fasting insulin reached 40.4%, HOMA-IR 44.4% and C-peptide 47.9%.
 - **Blood pressure and pulse.** The systolic and diastolic means reached 46.5% and 35.7%. Resting heart rate reached 18.2%.
@@ -80,7 +80,7 @@ Average each error across people before taking the ratio. Large errors contribut
 
 Compute $D_i=0.5 B_i-A_i$. Use a one-sided paired t-test of whether the mean of $D$ exceeds zero. With $n$ pairs the statistic is $\bar D\sqrt{n}/s_D$ with $n-1$ degrees of freedom. Treat the estimated population medians and grip scales as fixed. The test assumes independent participants. Asymmetry and influential readings can matter, especially in small samples.
 
-Apply Benjamini–Hochberg at 5% across all 105 candidates. For this correction alone enter 1 for a missing test. Report missing results separately with blank probabilities. Require a reduction strictly above 50% and an adjusted p-value at most 0.05.
+Apply Benjamini–Hochberg at 5% across all 102 candidates. For this correction alone enter 1 for a missing test. Report missing results separately with blank probabilities. Require a reduction strictly above 50% and an adjusted p-value at most 0.05.
 
 ## Does the interval matter?
 
@@ -88,12 +88,12 @@ The decision pools every eligible short-term pair. The 875 returning NHANES part
 
 | Retest period | NHANES participants | NHANES biomarkers passing | Grip measures passing |
 |---|---:|---:|---:|
-| All dates | 875 | 39 | 2 |
-| Days 1–16 | 454 | 40 | 2 |
-| Days 17–48 | 421 | 39 | No comparable pairs |
+| All dates | 875 | 37 | 2 |
+| Days 1–16 | 454 | 38 | 2 |
+| Days 17–48 | 421 | 37 | No comparable pairs |
 
-**38 of the 39 retained NHANES biomarkers qualified in both periods.** Folate went from 62.4% to 54.8% and lacked support in the later period (adjusted p = 0.153). Vitamin B12 passed only in the earlier check and platelet count only in the later one. Neither passed the pooled test. Different people returned at different times, so these comparisons cannot isolate the effect of waiting longer.
+**36 of the 37 retained NHANES biomarkers qualified in both periods.** Folate went from 62.4% to 54.8% and lacked support in the later period (adjusted p = 0.157). Vitamin B12 passed only in the earlier check and platelet count only in the later one. Neither passed the pooled test. Different people returned at different times, so these comparisons cannot isolate the effect of waiting longer.
 
-We also recomputed each NHANES median using only people outside that biomarker’s paired sample. The grip studies stayed fixed. The same 41 biomarkers qualified.
+We also recomputed each NHANES median using only people outside that biomarker’s paired sample. The grip studies stayed fixed. The same 39 biomarkers qualified.
 
 This step measures the predictive value of a reading under ordinary retest conditions. A predictable measurement can still be easy to manipulate. Repeat readings alone cannot establish that changing a biomarker improves health or survival.
