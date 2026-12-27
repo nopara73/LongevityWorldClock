@@ -29,4 +29,4 @@ We started with 109 biomarkers with a mortality association. We kept [91 in men]
 
 **[105 biomarkers](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-26.3/#step-13/kept) remain.**
 
-[Next → Require short-term repeatability](repeatability.md)
+[Next → Eliminate unreliable measurements](repeatability.md)
