@@ -138,8 +138,7 @@ def readme(info, study):
         )
     kept = reader(info, VIEWS["repeatability"] + "/kept")
     steps[NUMBER["repeatability"] - 1] += (
-        "<br>If your health hasn’t changed, your biological age shouldn’t depend on whether "
-        "you get tested on Monday or Friday. "
+        "<br>If your health hasn’t changed, your biological age shouldn’t either. "
         f"[{study.repeat_counts['retain']:,} biomarkers]({kept}) remain."
     )
     for first, end in zip(GROUPS, [*list(GROUPS)[1:], len(steps) + 1], strict=True):

@@ -26,7 +26,7 @@ CHAPTERS = [
     ("Acquire age and mortality data", "surveys", "Data"),
     ("Require predictive value for mortality", "screen", "Mortality"),
     ("Exclude conflicts with recommendations", "direction", "Medical evidence"),
-    ("Require short-term repeatability", "repeatability", "Repeatability"),
+    ("Eliminate unreliable measurements", "repeatability", "Repeatability"),
     ("Count the readings behind each biomarker", "model", "Inputs"),
     ("Estimate missing measurements and check the estimates", "missing", "Missing readings"),
     ("Group biomarkers that carry similar information", "groups", "Shared information"),

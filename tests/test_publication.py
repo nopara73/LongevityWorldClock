@@ -252,14 +252,13 @@ Just point your clanker at this repository, tell it what you’d change and let 
         f"[{study.survivors[12]:,} biomarkers]({metadata.reader(INFO, 'step-13/kept')}) remain."
     )
     steps[13], description = steps[13].split("<br>")
-    assert steps[13] == "14. [Require short-term repeatability](docs/repeatability.md)"
+    assert steps[13] == "14. [Eliminate unreliable measurements](docs/repeatability.md)"
     kept = json.loads((ROOT / "studies/variation/retained-14.json").read_text(encoding="utf-8"))
     assert set(kept["retained"]) == {
         k for k, r in study.retest.items() if r["decision"] == "retain"
     }
     assert description == (
-        "If your health hasn’t changed, your biological age shouldn’t depend on whether "
-        "you get tested on Monday or Friday. "
+        "If your health hasn’t changed, your biological age shouldn’t either. "
         f"[{len(kept['retained']):,} biomarkers]({metadata.reader(INFO, 'step-14/kept')}) remain."
     )
     assert all("<br>" not in step for step in steps[14:])
