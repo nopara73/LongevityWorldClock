@@ -7,56 +7,33 @@ The examples in the paper, calculator and scoring guide use these readings. Each
 | Measurement | Unit | Value |
 |---|---|---:|
 | Glycated hemoglobin | % | 5.3 |
-| Serum albumin | g/dL | 4.2 |
 | Alkaline phosphatase | U/L | 74 |
 | Upper arm circumference | cm | 32 |
-| Blood urea nitrogen | mg/dL | 16 |
-| Total calcium | mg/dL | 9.4 |
-| C-reactive protein | mg/L | 1.2 |
-| Heart rate on the same ECG | beats/min | 68 |
+| Serum creatinine | mg/dL | 1 |
 | Gamma-glutamyltransferase | U/L | 21 |
 | Hematocrit | % | 45 |
 | Peak expiratory flow | L/min | 520 |
-| Resting pulse | beats/min | 68 |
-| QT interval on a resting ECG | ms | 390 |
 | Red cell count | million/µL | 5 |
 | Red cell distribution width, CV | % | 13 |
-| Mean seated systolic pressure | mmHg | 122 |
-| Total protein | g/dL | 7.2 |
-| Spot urine albumin | mg/L | 9 |
-| Spot urine creatinine | mg/dL | 120 |
-| White cell count | 10³/µL | 6 |
+| Triceps skinfold | mm | 13 |
 
-[Add up the contributions](men.md) to get **+0.01810**, corresponding to **25.6 years**.
+[Add up the contributions](men.md) to get **+0.09595**, corresponding to **25.3 years**.
 
 ## Women
 
 | Measurement | Unit | Value |
 |---|---|---:|
-| Serum albumin | g/dL | 4.2 |
+| Glycated hemoglobin | % | 5.3 |
 | Alkaline phosphatase | U/L | 74 |
 | Upper arm circumference | cm | 28 |
-| Blood urea nitrogen | mg/dL | 16 |
-| C-reactive protein | mg/L | 1.2 |
-| Mean seated diastolic pressure | mmHg | 74 |
-| Erythrocyte sedimentation rate | mm/h | 12 |
+| Serum creatinine | mg/dL | 0.8 |
 | Gamma-glutamyltransferase | U/L | 21 |
-| Serum glucose | mg/dL | 94 |
-| Hemoglobin | g/dL | 13.3 |
 | Hematocrit | % | 40 |
-| HDL cholesterol | mg/dL | 63 |
-| Serum iron | µg/dL | 98 |
-| Absolute lymphocyte count | 10³/µL | 2.1 |
 | Peak expiratory flow | L/min | 410 |
-| Resting pulse | beats/min | 68 |
 | Red cell count | million/µL | 4.48 |
 | Red cell distribution width, CV | % | 13 |
-| Mean seated systolic pressure | mmHg | 118 |
+| Thigh circumference | cm | 53 |
 | Triceps skinfold | mm | 19 |
-| Serum uric acid | mg/dL | 4.6 |
-| Spot urine albumin | mg/L | 9 |
-| Spot urine creatinine | mg/dL | 120 |
-| Total 25-hydroxyvitamin D | nmol/L | 72 |
-| White cell count | 10³/µL | 6 |
+| Waist circumference | cm | 78 |
 
-[Add up the contributions](women.md) to get **-0.23526**, corresponding to **18.9 years**.
+[Add up the contributions](women.md) to get **-0.08766**, corresponding to **20.9 years**.

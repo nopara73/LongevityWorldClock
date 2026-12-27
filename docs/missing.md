@@ -1,8 +1,8 @@
 # Estimate missing measurements and check the estimates
 
-No woman in the training sample had both a waist measurement and a blood test called erythrocyte sedimentation rate (ESR). How could we estimate the relationship between them?
+We had grip strength for some women and thigh circumference for others. No woman in the training sample had both readings.
 
-We had **17,820** women with both waist and serum albumin, and **4,007** with both ESR and albumin. Albumin gave us one link between the two groups. Combining all the links suggested a correlation of **0.19** between waist and ESR.
+We had **4,997** women with both grip strength and upper arm circumference, and **11,506** with both thigh and upper arm circumference. The arm measurement gave us a link between the groups. Combining all the links, we estimated a correlation of **0.25** between grip strength and thigh circumference.
 
 ### How close did we get?
 
@@ -10,21 +10,21 @@ We hid correlations we could measure, then tried three ways to recover them. We 
 
 | Sex | Hidden | Entries | Assume zero | Adjust together | Shared tests |
 |---|---:|---:|---:|---:|---:|
-| Men | Individual correlations | 3688 | 0.133 | 0.071 | 0.040 |
-| Men | Links between groups | 3129 | 0.113 | 0.100 | 0.054 |
-| Women | Individual correlations | 3635 | 0.163 | 0.082 | 0.046 |
-| Women | Links between groups | 3077 | 0.138 | 0.118 | 0.051 |
+| Men | Individual correlations | 452 | 0.196 | 0.112 | 0.042 |
+| Men | Links between groups | 357 | 0.122 | 0.121 | 0.071 |
+| Women | Individual correlations | 433 | 0.244 | 0.113 | 0.038 |
+| Women | Links between groups | 330 | 0.148 | 0.148 | 0.069 |
 
 For a missing test, we estimated a range of plausible readings from the tests that person did have. We averaged the score contributions across that range. On a U-shaped curve, a single average reading can hide risk at both ends.
 
 ### What an estimate can borrow
 
-We hid systolic blood pressure in men. The correlation between measured and estimated pressure was **0.39**. Yet pressure ranked **53.5%** of comparable pairs correctly when measured and **57.9%** when estimated. Other readings used to estimate pressure carry survival information of their own.
+We hid the men’s grip results. The estimates correlated **0.62** with the measured values. Grip strength ranked **55.8%** of comparable pairs correctly when measured and **52.8%** when estimated. The other readings used to estimate grip can carry survival information of their own.
 
 That is why we report results on complete records separately. **The calculator requires every input.**
 
 [How we estimate missing values](fitting.md#fit-two-correlation-matrices-on-each-training-sample)
 
-Explore the evidence · [Men](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-27.7#gaps/men) · [Women](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-27.7#gaps/women)
+Explore the evidence · [Men](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-27.8#gaps/men) · [Women](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-27.8#gaps/women)
 
 [Next → Group biomarkers that carry similar information](groups.md)

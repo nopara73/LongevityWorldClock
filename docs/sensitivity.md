@@ -1,15 +1,13 @@
 # How much can age alone predict?
 
-> This page describes the [v2026-12-27.7 clock](https://github.com/nopara73/LongevityWorldClock/tree/v2026-12-27.7). For the current screening through Step 13, see the [survival study](../research/README.md).
-
 A useful check on our adjustment is to enter age itself as a prediction. Before adjustment, the older person often dies first. After adjustment, predictions based on age alone should score close to 0.50. We also tried two nonlinear functions of age, squared distance from 45 and the sine of age divided by five.
 
 | Sex | Sample | Age alone, unadjusted | Age, adjusted | Squared distance, adjusted | Sine, adjusted |
 |---|---:|---:|---:|---:|---:|
-| Men | Internal | 0.791 | 0.488  (0.470, 0.507) | 0.484  (0.462, 0.506) | 0.492  (0.469, 0.515) |
-| Men | Later | 0.761 | 0.449  (0.367, 0.534) | 0.531  (0.474, 0.587) | 0.423  (0.355, 0.493) |
-| Women | Internal | 0.808 | 0.485  (0.467, 0.503) | 0.504  (0.476, 0.531) | 0.504  (0.483, 0.526) |
-| Women | Later | 0.799 | 0.494  (0.410, 0.577) | 0.462  (0.354, 0.573) | 0.492  (0.384, 0.601) |
+| Men | Internal | 0.790 | 0.488  (0.469, 0.507) | 0.484  (0.462, 0.506) | 0.492  (0.469, 0.515) |
+| Men | Later | 0.760 | 0.446  (0.365, 0.530) | 0.527  (0.470, 0.584) | 0.420  (0.353, 0.490) |
+| Women | Internal | 0.808 | 0.484  (0.466, 0.502) | 0.503  (0.475, 0.531) | 0.505  (0.483, 0.526) |
+| Women | Later | 0.798 | 0.487  (0.402, 0.573) | 0.456  (0.348, 0.569) | 0.489  (0.378, 0.601) |
 
 Values are weighted C-indices. Parentheses give 95% confidence intervals. A departure from 0.50 signals that some age information may still affect the ranking. A result close to 0.50 overall can hide differences between studies.
 
@@ -19,10 +17,10 @@ We kept each prediction fixed and counted only pairs of people the same age in c
 
 | Sex | Sample | Same-age pairs | Same-age C | All eligible pairs | Continuously adjusted C |
 |---|---:|---:|---:|---:|---:|
-| Men | Internal | 63,601 | 0.659  (0.635, 0.682) | 3,575,298 | 0.656  (0.632, 0.679) |
-| Men | Later | 5,421 | 0.695  (0.570, 0.797) | 343,474 | 0.658  (0.531, 0.766) |
-| Women | Internal | 61,540 | 0.643  (0.619, 0.666) | 3,770,959 | 0.635  (0.608, 0.662) |
-| Women | Later | 2,820 | 0.781  (0.658, 0.869) | 188,166 | 0.768  (0.614, 0.873) |
+| Men | Internal | 63,162 | 0.619  (0.598, 0.640) | 3,549,193 | 0.617  (0.597, 0.638) |
+| Men | Later | 5,264 | 0.673  (0.551, 0.776) | 334,436 | 0.667  (0.545, 0.771) |
+| Women | Internal | 61,099 | 0.606  (0.585, 0.627) | 3,744,899 | 0.600  (0.576, 0.624) |
+| Women | Later | 2,754 | 0.743  (0.672, 0.803) | 183,983 | 0.745  (0.651, 0.820) |
 
 [Age adjustment and training](fitting.md) · [Results for each wave](../results/age-checks.json)
 
@@ -32,10 +30,10 @@ We kept the selected terms and smoothing settings, then refitted coefficients an
 
 | Sex | Restricted training | People | Published C | Same information C | Restricted C | Same information minus restricted (95% CI) |
 |---|---:|---:|---:|---:|---:|---:|
-| Men | US only | 13,443 | 0.656  (0.632, 0.679) | 0.656  (0.632, 0.679) | 0.657  (0.633, 0.680) | −0.0010  (−0.0021, +0.0001) |
-| Men | Without clinical cohorts | 13,443 | 0.656  (0.632, 0.679) | 0.656  (0.632, 0.679) | 0.655  (0.632, 0.679) | 0.0000  (−0.0010, +0.0010) |
-| Women | US only | 15,010 | 0.635  (0.608, 0.662) | 0.635  (0.608, 0.662) | 0.636  (0.608, 0.662) | −0.0003  (−0.0010, +0.0004) |
-| Women | Without clinical cohorts | 15,010 | 0.635  (0.608, 0.662) | 0.635  (0.608, 0.662) | 0.636  (0.608, 0.663) | −0.0005  (−0.0017, +0.0008) |
+| Men | US only | 13,247 | 0.617  (0.597, 0.638) | 0.617  (0.597, 0.638) | 0.617  (0.597, 0.637) | −0.0001  (−0.0009, +0.0008) |
+| Men | Without clinical cohorts | 13,247 | 0.617  (0.597, 0.638) | 0.617  (0.597, 0.638) | 0.617  (0.597, 0.637) | −0.0001  (−0.0008, +0.0007) |
+| Women | US only | 14,804 | 0.600  (0.576, 0.624) | 0.600  (0.576, 0.624) | 0.600  (0.576, 0.624) | −0.0001  (−0.0008, +0.0006) |
+| Women | Without clinical cohorts | 14,804 | 0.600  (0.576, 0.624) | 0.600  (0.576, 0.624) | 0.600  (0.576, 0.624) | 0.0000  (−0.0002, +0.0001) |
 
 These comparisons cannot tell us what a separate search would have selected from each population. Missing readings were estimated. People recruited through hospitals can differ from those recruited through community surveys.
 

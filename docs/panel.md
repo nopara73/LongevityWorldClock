@@ -8,10 +8,10 @@ At each budget we compared panels on the same participants, estimating missing r
 
 | Sex | Full C | 90% | **95%** | 99% | Selected C | Gain kept |
 |---|---:|---:|---:|---:|---:|---:|
-| Men | 0.6721 | 11 | 20 | 37 | 0.6645 | 95.59% |
-| Women | 0.6617 | 21 | 25 | 34 | 0.6545 | 95.58% |
+| Men | 0.6449 | 9 | 10 | 18 | 0.6383 | 95.47% |
+| Women | 0.6303 | 9 | 12 | 16 | 0.6253 | 96.18% |
 
-For men, the full panel scored 0.6721, so the target was 0.50 + 0.95 × (0.6721 − 0.50) ≈ **0.6635**.
+For men, the full panel scored 0.6449, so the target was 0.50 + 0.95 × (0.6449 − 0.50) ≈ **0.6376**.
 
 The search tried promising combinations and swaps. A smaller combination may exist. We also used the development records to screen individual biomarkers, so we checked the chosen panels again on people held out from the start.
 
@@ -19,16 +19,14 @@ The search tried promising combinations and swaps. A smaller combination may exi
 
 ### Finalists left out of the shorter equations
 
-Triceps skinfold illustrates how a result can depend on the sample. Together with arm circumference, it lets us estimate arm muscle circumference. Four of the five training panels for men used both the skinfold and the muscle estimate. The search on all the training records kept arm circumference alone.
+Grip strength passed every filter for both sexes. At the chosen budget, it appeared in 0 of five training panels for men and 0 of five for women. Peak expiratory flow made both final equations.
 
-Hand grip predicted mortality in both sexes. Neither shorter equation needed it to reach the target. The same happened with the triglyceride–glucose index multiplied by waist-to-height ratio. A test can be informative on its own and still miss the cut when it competes with combinations of other tests.
+The following biomarkers appeared in at least one training panel at that budget but missed the final cut. The counts show how often they appeared.
 
-The following biomarkers made at least one of the five training panels at the chosen budget. The counts show how often.
+**Men** · [FEV₁ (best baseline value)](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-27.8#test/81/men) (2/5), [Hemoglobin](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-27.8#test/100/men) (1/5), [Mean corpuscular hemoglobin](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-27.8#test/104/men) (1/5)
 
-**Men** · [Mid-arm muscle circumference (skinfold-corrected)](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-27.7#test/6628/men) (4/5), [Triceps skinfold thickness](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-27.7#test/474/men) (4/5), [Prothrombin time](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-27.7#test/1064/men) (2/5), [Creatinine](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-27.7#test/109/men) (1/5)
+**Women** · [Hemoglobin](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-27.8#test/100/women) (3/5), [Mean corpuscular hemoglobin](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-27.8#test/104/women) (3/5), [Urate](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-27.8#test/864/women) (2/5), [Folate](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-27.8#test/132/women) (1/5)
 
-**Women** · [Creatinine](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-27.7#test/109/women) (3/5), [Magnesium](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-27.7#test/133/women) (3/5), [Waist circumference](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-27.7#test/20/women) (2/5), [A Body Shape Index (ABSI)](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-27.7#test/6638/women) (1/5), [Conicity index](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-27.7#test/6639/women) (1/5), [FEV1 to FVC ratio](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-27.7#test/83/women) (1/5), [FEV₁ (best baseline value)](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-27.7#test/81/women) (1/5), [Fat-free mass index (FFMI)](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-27.7#test/36/women) (1/5), [Folate](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-27.7#test/132/women) (1/5), [Forced vital capacity (best baseline value)](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-27.7#test/82/women) (1/5), [Geriatric Nutritional Risk Index (GNRI)](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-27.7#test/7482/women) (1/5), [Homocysteine](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-27.7#test/960/women) (1/5), [Prothrombin time](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-27.7#test/1064/women) (1/5), [Thigh circumference](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-27.7#test/29/women) (1/5), [Waist-to-height ratio](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-27.7#test/31/women) (1/5), [Waist-to-thigh circumference ratio](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-27.7#test/7048/women) (1/5), [Weight-adjusted waist index (WWI)](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-27.7#test/7052/women) (1/5)
-
-Explore the evidence · [Men](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-27.7#panel/men) · [Women](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-27.7#panel/women)
+Explore the evidence · [Men](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-27.8#panel/men) · [Women](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-27.8#panel/women)
 
 [Next → Check for U-shaped curves and plateaus](risk-curves.md)

@@ -44,7 +44,7 @@ Here’s how some familiar biomarkers performed.
 
 We also required statistical evidence that the reduction exceeded 50%.
 
-Of our 102 remaining biomarkers, we could obtain repeated measurements for [84](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-27.7#step-14/tested). Of these, 46 exceeded 50%, 40 did so with statistical significance and 39 survived correction for multiple testing.
+Of our 102 remaining biomarkers, we could obtain repeated measurements for [85](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-27.8#step-14/tested). Of these, 46 exceeded 50%, 40 did so with statistical significance and 39 survived correction for multiple testing.
 
 ## What if we combine several measurements?
 
@@ -52,34 +52,34 @@ Of our 102 remaining biomarkers, we could obtain repeated measurements for [84](
 
 Take the Fatty Liver Index. Knowing your previous index cut our prediction error by 85.6%. But to calculate it, we need your fasting triglycerides. Knowing your previous triglyceride level cut our error by only 37.9%. So we dropped the index.
 
-We checked [every combination](../studies/variation/decisions-14.md#required-readings), testing [9 additional readings](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-27.7#step-14/readings) that appeared only as inputs. Weight passed, for example, so we could keep the weight-adjusted waist index.
+We checked [every combination](../studies/variation/decisions-14.md#required-readings), testing [9 additional readings](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-27.8#step-14/readings) that appeared only as inputs. Weight passed, for example, so we could keep the weight-adjusted waist index.
 
 Of the 39 biomarkers that passed on their own, 5 fell out here.
 
 [Statistical methods and calculations](../studies/variation/step-14.md#how-the-test-works) · [Does the interval matter?](../studies/variation/step-14.md#does-the-interval-matter)
 
-**[34 biomarkers](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-27.7#step-14/kept) remain.**
+**[34 biomarkers](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-27.8#step-14/kept) remain.**
 
 ## Painful losses
 
 | Measurement | Why it fell out |
 |---|---|
-| [Systolic blood pressure](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-27.7#test/7), [Diastolic blood pressure](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-27.7#test/8) | Even after averaging readings at each visit, we cut the error by only 46.5% for systolic pressure and 35.7% for diastolic pressure. |
-| [Resting heart rate](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-27.7#test/9) | Knowing the previous pulse brought the average error down from 8.9 to 7.3 beats per minute, a reduction of just 18.2%. |
-| [Fasting glucose](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-27.7#test/85) | The error fell by 55.9% in 432 people. We still couldn’t rule out a reduction of 50% or less. Hemoglobin A1c passed at 67.7%. |
-| [Fasting insulin](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-27.7#test/951), [Insulin resistance (HOMA-IR)](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-27.7#test/6603) | Knowing the previous insulin level cut the error by 40.4%. Combining insulin with fasting glucose in HOMA-IR brought that to 44.4%. |
-| [HDL cholesterol](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-27.7#test/94) | At 50.02%, HDL cleared the cutoff by just 0.02 percentage points. We couldn’t distinguish that tiny margin from chance. |
-| [Fatty Liver Index](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-27.7#test/7077) | The index passed at 85.6%. Of its five inputs, only fasting triglycerides failed. |
-| [Metabolic score for insulin resistance (METS-IR)](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-27.7#test/7082) | The score passed at 79.9%. Fasting glucose, fasting triglycerides and HDL cholesterol all fell short. |
-| [TyG × BMI](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-27.7#test/7083), [TyG × waist](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-27.7#test/7084), [TyG × waist-to-height ratio](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-27.7#test/7085) | Each combines the triglyceride–glucose index with a body measurement. All three passed on their own, but neither fasting triglycerides nor fasting glucose passed. |
-| [Urine albumin-to-creatinine ratio](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-27.7#test/118) | The reduction was 49.96%, just 0.04 percentage points short. |
-| [C-reactive protein](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-27.7#test/1125) | CRP predicted survival in both sexes. Knowing someone’s previous CRP level cut the error in predicting their next one by only 29.8%, from 2.60 to 1.83 mg/L. |
-| [Calf circumference](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-27.7#test/30) | Upper arm and thigh circumference passed at 83.6% and 79.1%. For the calf, we couldn’t get paired readings at its widest point. |
+| [Systolic blood pressure](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-27.8#test/7), [Diastolic blood pressure](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-27.8#test/8) | Even after averaging readings at each visit, we cut the error by only 46.5% for systolic pressure and 35.7% for diastolic pressure. |
+| [Resting heart rate](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-27.8#test/9) | Knowing the previous pulse brought the average error down from 8.9 to 7.3 beats per minute, a reduction of just 18.2%. |
+| [Fasting glucose](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-27.8#test/85) | The error fell by 55.9% in 432 people. We still couldn’t rule out a reduction of 50% or less. Hemoglobin A1c passed at 67.7%. |
+| [Fasting insulin](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-27.8#test/951), [Insulin resistance (HOMA-IR)](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-27.8#test/6603) | Knowing the previous insulin level cut the error by 40.4%. Combining insulin with fasting glucose in HOMA-IR brought that to 44.4%. |
+| [HDL cholesterol](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-27.8#test/94) | At 50.02%, HDL cleared the cutoff by just 0.02 percentage points. We couldn’t distinguish that tiny margin from chance. |
+| [Fatty Liver Index](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-27.8#test/7077) | The index passed at 85.6%. Of its five inputs, only fasting triglycerides failed. |
+| [Metabolic score for insulin resistance (METS-IR)](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-27.8#test/7082) | The score passed at 79.9%. Fasting glucose, fasting triglycerides and HDL cholesterol all fell short. |
+| [TyG × BMI](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-27.8#test/7083), [TyG × waist](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-27.8#test/7084), [TyG × waist-to-height ratio](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-27.8#test/7085) | Each combines the triglyceride–glucose index with a body measurement. All three passed on their own, but neither fasting triglycerides nor fasting glucose passed. |
+| [Urine albumin-to-creatinine ratio](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-27.8#test/118) | The reduction was 49.96%, just 0.04 percentage points short. |
+| [C-reactive protein](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-27.8#test/1125) | CRP predicted survival in both sexes. Knowing someone’s previous CRP level cut the error in predicting their next one by only 29.8%, from 2.60 to 1.83 mg/L. |
+| [Calf circumference](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-27.8#test/30) | Upper arm and thigh circumference passed at 83.6% and 79.1%. For the calf, we couldn’t get paired readings at its widest point. |
 
-We couldn’t judge repeatability for the [18 biomarkers without comparable readings](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-27.7#step-14/untested). Among those we could test, [38 cut the error by 50% or less](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-27.7#step-14/below) and [7 exceeded 50% without enough statistical support](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-27.7#step-14/insufficient). We excluded [5 more because of their inputs](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-27.7#step-14/inputs).
+We couldn’t judge repeatability for the [17 biomarkers without comparable readings](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-27.8#step-14/untested). Among those we could test, [39 cut the error by 50% or less](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-27.8#step-14/below) and [7 exceeded 50% without enough statistical support](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-27.8#step-14/insufficient). We excluded [5 more because of their inputs](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-27.8#step-14/inputs).
 
-[All 102 decisions](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-27.7#step-14/all) · [Breakdown of exclusions](../studies/variation/step-14.md#breakdown-of-exclusions) · [Data and reproduction instructions](../studies/variation/README.md#reproduce-step-14)
+[All 102 decisions](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-27.8#step-14/all) · [Breakdown of exclusions](../studies/variation/step-14.md#breakdown-of-exclusions) · [Data and reproduction instructions](../studies/variation/README.md#reproduce-step-14)
 
-The published equations use the sex-specific candidates from [Step 13](direction.md). This pooled test tells us how well a reading predicts a repeat visit. It does not establish that changing the reading will improve health.
+We removed unreliable measurements from each sex’s [Step 13 list](direction.md). That leaves [**31 candidates for men**](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-27.8#step-14/kept?sex=men) and [**31 for women**](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-27.8#step-14/kept?sex=women).
 
 [Next → Count the readings behind each biomarker](model.md)

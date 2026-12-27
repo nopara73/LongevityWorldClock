@@ -1,22 +1,20 @@
 # Who contributed to the study?
 
-> This page describes the [v2026-12-27.7 clock](https://github.com/nopara73/LongevityWorldClock/tree/v2026-12-27.7). For the current screening through Step 13, see the [survival study](../research/README.md).
-
 Each study supplied a different set of measurements. We pooled individual readings for the single-biomarker screen. When fitting the combined score we compared survival within each study wave, separately for men and women.
 
 The first two numeric columns count examinations at ages 20–79. A link requires both vital status and a follow-up time. The last four columns cover the joint development sample only. The 2015–18 US surveys supplied a later test. For survival ranking we compare people within the same study and wave.
 
-[Examine enrollment and follow-up](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-27.7#surveys) · [All studies and their roles](surveys.md#databases) · [Selection and uncertainty](criteria.md)
+[Examine enrollment and follow-up](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-27.8#surveys) · [All studies and their roles](surveys.md#databases) · [Selection and uncertainty](criteria.md)
 
 | Study | Examined | Linked | Men | Pairs | Women | Pairs |
 |---|---:|---:|---:|---:|---:|---:|
 | NHANES I and NHEFS · 1971–75 | 14,407 | 13,860 | 3,891 | 4,954,442 | 5,725 | 6,950,049 |
-| NHANES II · 1976–80 | 11,886 | 9,250 | 3,108 | 2,286,480 | 3,411 | 1,794,804 |
-| NHANES III · 1988–94 | 15,342 | 15,332 | 4,975 | 8,068,933 | 5,718 | 8,984,232 |
-| Continuous NHANES · 1999–2014 | 38,738 | 38,677 | 13,063 | 3,066,610 | 14,058 | 2,539,795 |
+| NHANES II · 1976–80 | 11,886 | 9,250 | 3,106 | 2,280,278 | 3,409 | 1,787,990 |
+| NHANES III · 1988–94 | 15,342 | 15,332 | 4,959 | 8,009,547 | 5,703 | 8,932,137 |
+| Continuous NHANES · 1999–2014 | 38,738 | 38,677 | 12,971 | 3,009,631 | 13,982 | 2,493,161 |
 | Continuous NHANES · 2015–18 | 10,014 | 9,966 | 0 | 0 | 0 | 0 |
-| CRELES, original cohort · 2004–06 | 1,771 | 1,771 | 585 | 131,460 | 677 | 152,069 |
-| CRELES, retirement cohort · 2010–11 | 2,788 | 2,788 | 768 | 58,485 | 1,197 | 98,293 |
+| CRELES, original cohort · 2004–06 | 1,771 | 1,771 | 568 | 123,626 | 657 | 142,911 |
+| CRELES, retirement cohort · 2010–11 | 2,788 | 2,788 | 764 | 58,158 | 1,192 | 97,857 |
 | Hidaka · 1993 | 1,088 | 1,088 | 317 | 17,445 | 435 | 18,758 |
 | Nomura · 2014 | 1,475 | 1,475 | 465 | 16,592 | 569 | 15,526 |
 | Olmsted County free light chain study · 1995–2003 | 7,109 | 7,109 | 1,879 | 215,317 | 2,158 | 241,022 |
@@ -25,11 +23,11 @@ The first two numeric columns count examinations at ages 20–79. A link require
 | MUSIC · 2003–04 | 919 | 919 | 460 | 48,783 | 155 | 4,486 |
 | Houston Alzheimer’s center · 1989–2008 | 719 | 719 | 0 | 0 | 0 | 0 |
 | Shinshu IMPACT-ABI · 2005–12 | 2,578 | 2,578 | 1,340 | 164,325 | 469 | 13,691 |
-| Birmingham chronic kidney disease study · 2011–14 | 408 | 407 | 159 | 2,797 | 94 | 453 |
+| Birmingham chronic kidney disease study · 2011–14 | 408 | 407 | 0 | 0 | 0 | 0 |
 | Kitano Hospital echocardiography series · 2013 | 3,557 | 3,556 | 0 | 0 | 0 | 0 |
 | MIMIC-IV demonstration cohort · 2008–19 | 84 | 84 | 17 | 31 | 11 | 10 |
-| Goiânia Older Adult Project · 2008 | 371 | 318 | 70 | 1,517 | 133 | 4,815 |
-| Utano Parkinson’s cohort · 2004–2007 | 276 | 276 | 73 | 665 | 116 | 1,329 |
+| Goiânia Older Adult Project · 2008 | 371 | 318 | 0 | 0 | 0 | 0 |
+| Utano Parkinson’s cohort · 2004–2007 | 276 | 276 | 0 | 0 | 0 | 0 |
 | Swiss community-acquired pneumonia trial · 2009–2013 | 356 | 356 | 152 | 47 | 92 | 8 |
 | Tongji Hospital COVID-19 cohort · 2020 | 126 | 123 | 49 | 346 | 41 | 48 |
 
@@ -39,15 +37,15 @@ We scaled the weights within each sample. Large surveys with many comparable pai
 
 | Training sample | Men | Pair weight | Women | Pair weight |
 |---|---:|---:|---:|---:|
-| NHANES III & 1999–2014 | 18,038 | 55.6% | 19,776 | 52.3% |
-| Other US studies | 8,959 | 39.7% | 11,376 | 44.9% |
-| Costa Rica | 1,353 | 2.1% | 1,874 | 2.2% |
-| Japan | 2,195 | 2.0% | 1,589 | 0.4% |
+| NHANES III & 1999–2014 | 17,930 | 55.5% | 19,685 | 52.3% |
+| Other US studies | 8,957 | 39.9% | 11,374 | 45.1% |
+| Costa Rica | 1,332 | 2.0% | 1,849 | 2.2% |
+| Japan | 2,122 | 2.0% | 1,473 | 0.4% |
 | Belgium | 37 | 0.0% | 20 | 0.0% |
-| United Kingdom | 159 | 0.0% | 94 | 0.0% |
+| United Kingdom | 0 | 0.0% | 0 | 0.0% |
 | Switzerland | 152 | 0.0% | 92 | 0.0% |
 | China | 49 | 0.0% | 41 | 0.0% |
-| Brazil | 70 | 0.0% | 133 | 0.0% |
+| Brazil | 0 | 0.0% | 0 | 0.0% |
 | Spain | 460 | 0.5% | 155 | 0.0% |
 
 NHANES III and eight continuous cycles through 2014 also supplied the reference for years, along with two later cycles. Other US studies include NHANES I and II.
