@@ -18,9 +18,9 @@ We took the largest part of each equation measured together in development. On h
 | Sex | Measured inputs | Terms omitted | People | Deaths | Measured part C (95% interval) | With estimates C (95% interval) |
 |---|---:|---:|---:|---:|---:|---:|
 | Men | 20 | None | 434 | 247 | 0.666  (0.605, 0.723) | 0.666  (0.605, 0.723) |
-| Women | 24 | [Erythrocyte sedimentation rate](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-27.6#test/135/women) | 2,010 | 385 | 0.687  (0.628, 0.740) | 0.688  (0.628, 0.742) |
+| Women | 24 | [Erythrocyte sedimentation rate](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-27.7#test/135/women) | 2,010 | 385 | 0.687  (0.628, 0.740) | 0.688  (0.628, 0.742) |
 
-The partial sums have no conversion to years. Compare the same pairs in [men](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-27.6#direct/men) and [women](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-27.6#direct/women).
+The partial sums have no conversion to years. Compare the same pairs in [men](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-27.7#direct/men) and [women](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-27.7#direct/women).
 
 ### The least observed term in each equation
 
@@ -28,8 +28,8 @@ Step 12 can use a test taken after admission. To learn how the tests fit togethe
 
 | Sex | Biomarker | Measured at joint training visit | Deaths in Step 12 | Months |
 |---|---:|---:|---:|---:|
-| Men | [Corrected QT interval](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-27.6#test/545/men) | 7,310 | 1,588 of 3,927 | 214 |
-| Women | [Erythrocyte sedimentation rate](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-27.6#test/135/women) | 4,154 | 1,032 of 3,927 | 219 |
+| Men | [Corrected QT interval](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-27.7#test/545/men) | 7,310 | 1,588 of 3,927 | 214 |
+| Women | [Erythrocyte sedimentation rate](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-27.7#test/135/women) | 4,154 | 1,032 of 3,927 | 219 |
 
 
 
@@ -50,6 +50,6 @@ The later US surveys had shorter follow-up. Neither test provides independent co
 
 [Sensitivity to age and study mix](sensitivity.md) · [Performance at every budget](full-results.md) · [Individual curves](curves.md)
 
-Explore the evidence · [Men](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-27.6#results/men) · [Women](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-27.6#results/women)
+Explore the evidence · [Men](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-27.7#results/men) · [Women](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-27.7#results/women)
 
 [Next → Convert the mortality score to years](years.md)

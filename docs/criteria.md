@@ -17,7 +17,7 @@ Each row links to the rule and its evidence. Until Step 2 we count individual na
 | [11. Acquire age and mortality data](surveys.md) | 157 | 155 | 157 |
 | [12. Require predictive value for mortality](screen.md) | 96 | 96 | 106 |
 | [13. Exclude conflicts with recommendations](direction.md) | 89 | 91 | 102 |
-| [14. Eliminate unreliable measurements](repeatability.md) | — | — | 39 |
+| [14. Eliminate unreliable measurements](repeatability.md) | — | — | 34 |
 
 The published equations use the candidates from Step 13.
 

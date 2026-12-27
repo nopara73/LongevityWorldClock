@@ -6,7 +6,7 @@
 
 The first row counts individual names, excluding the family rows. Step 2 counts distinct measurements after splitting and merging. Steps 11–13 count the union of the two sex-specific sets.
 
-| End of step | v2026-12-25.5 | v2026-12-27.6 | Difference across editions |
+| End of step | v2026-12-25.5 | v2026-12-27.7 | Difference across editions |
 |---|---:|---:|---:|
 | [1. Inventory all the ways a human being can be measured](inventory.md) | 4,266 | 4,272 | +6 |
 | [2. Decide what qualifies as a biomarker](filters.md) | 2,351 | 2,356 | +5 |
@@ -22,7 +22,9 @@ The first row counts individual names, excluding the family rows. Step 2 counts 
 | [12. Require predictive value for mortality](screen.md) | 94 | 106 | +12 |
 | [13. Exclude conflicts with recommendations](direction.md) | 58 | 102 | +44 |
 
-## Filtering within v2026-12-27.6
+## Filtering within v2026-12-27.7
+
+Step 14 pools the sexes. The extra input checks can eliminate combinations without adding candidates.
 
 | Step | Entered | Removed here | Remain |
 |---|---:|---:|---:|
@@ -37,6 +39,7 @@ The first row counts individual names, excluding the family rows. Step 2 counts 
 | [11. Acquire age and mortality data](surveys.md) | 234 | 77 | 157 |
 | [12. Require predictive value for mortality](screen.md) | 157 | 51 | 106 |
 | [13. Exclude conflicts with recommendations](direction.md) | 106 | 4 | 102 |
+| [14. Eliminate unreliable measurements](repeatability.md) | 102 | 68 | 34 |
 
 ## Inputs and validation
 
@@ -44,7 +47,7 @@ The two studies used different screening rules and risk comparisons. The older m
 
 ### Men
 
-v2026-12-25.5 used 14 readings. v2026-12-27.6 uses 20.
+v2026-12-25.5 used 14 readings. v2026-12-27.7 uses 20.
 
 **Added.** Glycated hemoglobin, Blood urea nitrogen, Total calcium, C-reactive protein, Heart rate on the same ECG, QT interval on a resting ECG, Red cell count, Mean seated systolic pressure, Total protein, White cell count
 
@@ -53,11 +56,11 @@ v2026-12-25.5 used 14 readings. v2026-12-27.6 uses 20.
 | Edition | 90% | 95% | 99% | Complete in internal test | C with gaps filled (95% CI) |
 |---|---:|---:|---:|---:|---|
 | v2026-12-25.5 | 8 | 14 | 26 | 2,418 | 0.644  (0.622, 0.665) |
-| v2026-12-27.6 | 11 | 20 | 37 | 434 | 0.656  (0.632, 0.679) |
+| v2026-12-27.7 | 11 | 20 | 37 | 434 | 0.656  (0.632, 0.679) |
 
 ### Women
 
-v2026-12-25.5 used 17 readings. v2026-12-27.6 uses 25.
+v2026-12-25.5 used 17 readings. v2026-12-27.7 uses 25.
 
 **Added.** Alkaline phosphatase, Blood urea nitrogen, Mean seated diastolic pressure, Hematocrit, Serum iron, Red cell count, Triceps skinfold, Spot urine albumin, Spot urine creatinine, Total 25-hydroxyvitamin D, White cell count
 
@@ -66,13 +69,13 @@ v2026-12-25.5 used 17 readings. v2026-12-27.6 uses 25.
 | Edition | 90% | 95% | 99% | Complete in internal test | C with gaps filled (95% CI) |
 |---|---:|---:|---:|---:|---|
 | v2026-12-25.5 | 12 | 17 | 20 | 0 | 0.612  (0.589, 0.635) |
-| v2026-12-27.6 | 21 | 25 | 34 | 0 | 0.635  (0.608, 0.662) |
+| v2026-12-27.7 | 21 | 25 | 34 | 0 | 0.635  (0.608, 0.662) |
 
 ## Access to the exact reading in v2026-12-27.5 and v2026-12-27.6
 
 At Step 8 we removed [21 measurements](../research/changes.md) for which we could not establish routine access to the required result. Mid-expiratory flow and FEV₁/FEV₆ left the full panels in both sexes. Apolipoprotein A-I left the women’s full panel.
 
-The two lung measurements also left the [repeatability list](../studies/variation/decisions-14.md), which went from 41 to 39. Both clocks used Step 13 for candidate selection in both editions.
+The two lung measurements also left the [repeatability list](https://github.com/nopara73/LongevityWorldClock/blob/v2026-12-27.6/studies/variation/decisions-14.md), which went from 41 to 39. Both clocks used Step 13 for candidate selection in both editions.
 
 We reran the search with the smaller candidate sets. The table counts the readings a person needs to supply.
 
@@ -93,3 +96,7 @@ We compared both equations on the same people and pairs. Each model estimated it
 All four 95% intervals for the change include zero. In the internal test, 434 men and 0 women had all the readings their equation required in both editions.
 
 [Full paired results and complete records](../provenance/readout-comparison.json) · [Reproduce the comparison](reproduce.md#compare-editions) · [Archive through v2026-12-27.5](https://github.com/nopara73/LongevityWorldClock/blob/v2026-12-27.5/docs/screen-history.md)
+
+## Repeatability in v2026-12-27.7
+
+Of the 39 biomarkers that passed their own test, 5 fell out because an input failed. [34 remain](../studies/variation/decisions-14.md). This check is separate from the published equations.
