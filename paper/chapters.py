@@ -8,7 +8,7 @@ from .study import SIDES, interval
 
 def repeatability(info, study):
     """Explain the pooled filter before returning to the published model."""
-    data, counts, rows = study.repeats, study.repeat_counts, study.retest
+    counts, rows = study.repeat_counts, study.retest
     rdw = rows[106]
     fit = rdw["pooled"]
     url = reader(info, VIEWS["repeatability"])
@@ -18,26 +18,60 @@ def repeatability(info, study):
 
     return f"""# {TITLES["repeatability"]}
 
-Suppose your first blood test shows a red cell distribution width of 14.5%. What would we predict for your next test? We could use 14.5% again, or we could give everyone the same prediction.
+If your health hasn’t changed, your biological age shouldn’t either.
 
-That common prediction was **{rdw["median"]:.2f}%**, the median of {rdw["reference_n"]:,} first readings in the development sample. If your next test came back at 14.7%, your first reading would have missed by 0.2 percentage points and the median by {abs(14.7 - rdw["median"]):.2f} points.
+But some biomarkers fluctuate considerably from one day to the next. How do we decide whether a single measurement is reliable enough?
 
-Among the {fit["n"]:,} people with both readings, the median missed by {fit["population_mae"]:.3f} percentage points on average. Using each person’s own first reading cut the error to {fit["personal_mae"]:.3f} points, a **{gain(106)} reduction**.
+**How much better can we predict your next test result if we know your previous one?**
 
-## How much better is enough?
+Take red cell distribution width (RDW), for example.
 
-We chose a reduction of more than half. We took the absolute value of each error so that high and low guesses could never cancel out. We averaged each set of errors before comparing the two averages.
+In NHANES III, {rdw["reference_n"]:,} people had their RDW measured. The median was {rdw["median"]:.2f}%.
 
-We pooled the sexes and used the original measurements without adjusting for age or sex. For each person we compared the error from their first reading with half the error from the median. We tested the mean difference with a one-sided paired t-test and applied the Benjamini–Hochberg correction at {data["fdr"]:.0%} across all {counts["total"]} candidates. Missing tests counted as p = 1 for this correction alone.
+Of those {rdw["reference_n"]:,} people, **{fit["n"]:,} had their RDW measured again** between {rdw["minimum_days"]} and {rdw["maximum_days"]} days later.
 
-Of the [{counts["tested"]} biomarkers we could test]({url}/tested), {counts["above"]} cleared the numerical threshold and {counts["nominal"]} passed the test before correction. **[{counts["retain"]} biomarkers]({url}/kept) remain.**
+We tried predicting the second result for each of these {fit["n"]:,} people in two ways.
 
-NHANES III participants returned after {data["first_day"]}–{data["last_day"]} days. The two grip studies covered {rows[53]["minimum_days"]}–{rows[53]["maximum_days"]} days. We used each grip study’s own first-visit median and divided both visits by its first-visit interquartile range before pooling. Grip strength reduced error by {gain(53)} and combined grip strength by {gain(7074)}. We used every available interval for selection and [checked the effect of timing separately](../studies/variation/step-14.md#does-the-interval-matter).
+| Prediction | Average error |
+|---|---:|
+| Everyone gets {rdw["median"]:.2f}%, the population median | {fit["population_mae"]:.3f} percentage points |
+| Everyone gets their own previous result | {fit["personal_mae"]:.3f} percentage points |
+
+Knowing someone’s previous result reduced our prediction error by **{gain(106)}**.
+
+## Where do we draw the line?
+
+If knowing your previous result barely improves our prediction, a single measurement tells us very little about you.
+
+We want your previous result to **eliminate more prediction error than it leaves behind**. That means cutting the error by more than half.
+
+For RDW, we eliminated {fit["population_mae"]:.3f} − {fit["personal_mae"]:.3f} = **{fit["population_mae"] - fit["personal_mae"]:.3f}** percentage points of error and had **{fit["personal_mae"]:.3f}** left.
+
+Here’s how some familiar biomarkers performed.
+
+| Biomarker | Reduction in prediction error |
+|---|---:|
+| Combined grip strength | {gain(7074)} |
+| Grip strength | {gain(53)} |
+| Red cell distribution width | {gain(106)} |
+| Fasting glucose | {gain(85)} |
+| HDL cholesterol | {gain(94, 2)} |
+| Urine albumin-to-creatinine ratio | {gain(118, 2)} |
+| C-reactive protein | {gain(1125)} |
+| Resting heart rate | {gain(9)} |
+
+We also required statistical evidence that the reduction exceeded 50%.
+
+Of our {counts["total"]} remaining biomarkers, we could obtain repeated measurements for [{counts["tested"]}]({url}/tested). Of these, {counts["above"]} exceeded 50%, {counts["nominal"]} did so with statistical significance and {counts["retain"]} survived correction for multiple testing.
+
+[Statistical methods and calculations](../studies/variation/step-14.md#how-the-test-works) · [Does the interval matter?](../studies/variation/step-14.md#does-the-interval-matter)
+
+**[{counts["retain"]} biomarkers]({url}/kept) remain.**
 
 ## Painful losses
 
-- **[{counts["insufficient"]} estimates exceeded half without enough evidence]({url}/insufficient).** Fasting glucose reached {gain(85)}, platelet count {gain(107)} and HDL cholesterol {gain(94, 2)}. Platelet count passed before correction, but its adjusted p-value was {rows[107]["q"]:.3f}.
-- **[{counts["below"]} estimates fell at or below half]({url}/below).** The urine albumin-to-creatinine ratio came close at {gain(118, 2)}. C-reactive protein reached {gain(1125)} and resting heart rate {gain(9)}.
+- **[{counts["insufficient"]} cleared 50% without enough statistical evidence]({url}/insufficient).** Platelet count reached {gain(107)}. It was the only biomarker to pass before correction and fall out afterward, with an adjusted p-value of {rows[107]["q"]:.3f}.
+- **[{counts["below"]} fell at or below 50%]({url}/below).** The urine albumin-to-creatinine ratio missed by just {100 * (0.5 - rows[118]["pooled"]["reduction"]):.2f} percentage points.
 - **[{counts["untested"]} lacked comparable readings]({url}/untested).** These included calf circumference, the ECG measurements and two-hour glucose. We could draw no conclusion about their repeatability.
 
 [Every decision]({url}/all) · [Further examples and calculations](../studies/variation/step-14.md#painful-losses) · [Data and reproduction instructions](../studies/variation/README.md#reproduce-step-14)

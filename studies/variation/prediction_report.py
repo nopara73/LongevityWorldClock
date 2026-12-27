@@ -214,7 +214,7 @@ def findings(data):
 
 If we know your first result, how much closer can we get to your next one? We make two predictions for each person who returned. One is their own first reading. The other is the median first reading in the population.
 
-**{n["retain"]} of {n["total"]} biomarkers qualify.** We chose a 50% reduction as the minimum meaningful advantage. The first reading must cut mean absolute error by more than half, with statistical support after correction for multiple comparisons.
+**{n["retain"]} of {n["total"]} biomarkers qualify.** We require the first reading to eliminate more prediction error than it leaves behind. That means a reduction greater than 50%, with statistical support after correction for multiple comparisons.
 
 | Requirement | Biomarkers remaining |
 |---|---:|
@@ -226,7 +226,11 @@ If we know your first result, how much closer can we get to your next one? We ma
 
 ### A worked example
 
-For **red cell distribution width (RDW)** the median first reading was {by_id[106]["median"]:.2f}% among {by_id[106]["reference_n"]:,} eligible participants. For the {value(106, "n")} people with both visits, using that median missed the repeat by {value(106, "population_mae"):.3f} percentage points on average. Using their own first reading missed by {value(106, "personal_mae"):.3f} points. The reduction was **{gain(106)}**, with adjusted p = {adjusted(106)}.
+Of the {by_id[106]["reference_n"]:,} people who had their **red cell distribution width (RDW)** measured, {value(106, "n"):,} had it measured again. We used all {by_id[106]["reference_n"]:,} first readings to find the median ({by_id[106]["median"]:.2f}%). We checked both predictions against the same {value(106, "n"):,} second readings.
+
+Predicting the median for everyone gave an average absolute error of {value(106, "population_mae"):.3f} percentage points. Predicting each person’s own first result reduced this to {value(106, "personal_mae"):.3f} points. The reduction was **{gain(106)}**, with adjusted p = {adjusted(106)}.
+
+The first reading removed {value(106, "population_mae"):.3f} − {value(106, "personal_mae"):.3f} = **{value(106, "population_mae") - value(106, "personal_mae"):.3f}** percentage points of error. That exceeds the **{value(106, "personal_mae"):.3f}** points left over.
 
 This comparison works even when results occupy a narrow range. A change of measurement units rescales both errors together. The mix of people still matters. Persistent differences between age groups or sexes can make the population median a weaker predictor.
 

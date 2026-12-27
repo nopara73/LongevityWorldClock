@@ -1257,7 +1257,7 @@ function repeatVisits(view) {
     const rows = pairs.filter(([, r]) => repeatGroups[group][1](r)).sort(([, a], [, b]) =>
         (b.reduction ?? -Infinity) - (a.reduction ?? -Infinity) || a.name.localeCompare(b.name));
     let h = step(chapterLabel(route, repeatChapter.label), title,
-        "We predict the next reading using either your first result or the population median. We require a reduction in mean absolute error above 50% with statistical support after correction for multiple tests.");
+        "How much better can we predict your next test result if we know your previous one? Compared with guessing the population median, your first reading has to eliminate more error than it leaves behind. We test whether the reduction exceeds 50% after accounting for multiple comparisons.");
     h += bar("Repeat visits", [
         ["Candidates", counts.total], ["Tested", counts.tested], ["Above 50%", counts.above],
         ["Before correction", counts.nominal], ["Retained", counts.retain],

@@ -883,25 +883,37 @@ def repeatability(doc, s):
     y = doc.begin(
         header(14),
         "Predicting a repeat reading",
-        "How much does knowing your first result help us predict your next one? We compared "
-        "two predictions for each person who returned. One used their first result. The other "
-        "gave everyone the population median.",
+        "How much better can we predict your next test result if we know your previous one?",
     )
     y = doc.heading(y, "The same people, two predictions")
     y = doc.para(
         y,
-        f"For red cell distribution width, the median of {rdw['reference_n']:,} first readings "
-        f"was {rdw['median']:.2f}%. Among {fit['n']} people with both readings, the median missed "
-        f"the second by {fit['population_mae']:.3f} percentage points on average. Using each "
-        f"person’s first reading reduced that error to {fit['personal_mae']:.3f} points, "
-        f"a reduction of {fit['reduction']:.1%}.",
+        f"In NHANES III, {rdw['reference_n']:,} people had their red cell distribution width "
+        f"(RDW) measured. The median was {rdw['median']:.2f}%. Of those people, {fit['n']:,} "
+        "had a second test. We made two predictions for each of them.",
+    )
+    y = doc.table(
+        y - 2,
+        ["Prediction for the second test", f"Average error across the {fit['n']:,} people"],
+        [
+            [
+                f"Everyone gets the median of {rdw['median']:.2f}%",
+                f"{fit['population_mae']:.3f} percentage points",
+            ],
+            [
+                "Everyone gets their own first result",
+                f"{fit['personal_mae']:.3f} percentage points",
+            ],
+        ],
+        [295, 225],
+        rh=18,
     )
     y = doc.para(
-        y + 6,
-        "We chose a reduction of more than half as a meaningful advantage. For each person "
-        "we subtracted the absolute error of the first reading from half the absolute error "
-        "of the median. We used a one-sided paired t-test to ask whether the average "
-        "difference exceeded zero.",
+        y + 15,
+        "We required the first result to eliminate more prediction error than it left behind. "
+        f"For RDW, it eliminated {fit['population_mae'] - fit['personal_mae']:.3f} percentage "
+        f"points and left {fit['personal_mae']:.3f}, a reduction of {fit['reduction']:.1%}. "
+        "We used a one-sided paired t-test to assess whether the reduction exceeded 50%.",
     )
     y = doc.table_title(y + 16, "Short-term repeatability across both sexes")
     y = doc.table(

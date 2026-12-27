@@ -6,7 +6,7 @@
 
 If we know your first result, how much closer can we get to your next one? We make two predictions for each person who returned. One is their own first reading. The other is the median first reading in the population.
 
-**41 of 105 biomarkers qualify.** We chose a 50% reduction as the minimum meaningful advantage. The first reading must cut mean absolute error by more than half, with statistical support after correction for multiple comparisons.
+**41 of 105 biomarkers qualify.** We require the first reading to eliminate more prediction error than it leaves behind. That means a reduction greater than 50%, with statistical support after correction for multiple comparisons.
 
 | Requirement | Biomarkers remaining |
 |---|---:|
@@ -18,7 +18,11 @@ If we know your first result, how much closer can we get to your next one? We ma
 
 ### A worked example
 
-For **red cell distribution width (RDW)** the median first reading was 12.95% among 10,204 eligible participants. For the 828 people with both visits, using that median missed the repeat by 0.695 percentage points on average. Using their own first reading missed by 0.273 points. The reduction was **60.7%**, with adjusted p = 2.78e-06.
+Of the 10,204 people who had their **red cell distribution width (RDW)** measured, 828 had it measured again. We used all 10,204 first readings to find the median (12.95%). We checked both predictions against the same 828 second readings.
+
+Predicting the median for everyone gave an average absolute error of 0.695 percentage points. Predicting each person’s own first result reduced this to 0.273 points. The reduction was **60.7%**, with adjusted p = 2.78e-06.
+
+The first reading removed 0.695 − 0.273 = **0.422** percentage points of error. That exceeds the **0.273** points left over.
 
 This comparison works even when results occupy a narrow range. A change of measurement units rescales both errors together. The mix of people still matters. Persistent differences between age groups or sexes can make the population median a weaker predictor.
 
