@@ -253,17 +253,14 @@ Just point your clanker at this repository, tell it what you’d change and let 
     )
     steps[13], description = steps[13].split("<br>")
     assert steps[13] == "14. [Require short-term repeatability](docs/repeatability.md)"
-    assert (
-        "population median" in description
-        and "mean absolute error by more than half" in description
-    )
-    assert "correcting for multiple tests" in description
     kept = json.loads((ROOT / "studies/variation/retained-14.json").read_text(encoding="utf-8"))
     assert set(kept["retained"]) == {
         k for k, r in study.retest.items() if r["decision"] == "retain"
     }
-    assert description.endswith(
-        f"[{len(kept['retained'])} biomarkers]({metadata.reader(INFO, 'step-14/kept')}) remain."
+    assert description == (
+        "If your health hasn’t changed, your biological age shouldn’t depend on whether "
+        "you get tested on Monday or Friday. "
+        f"[{len(kept['retained']):,} biomarkers]({metadata.reader(INFO, 'step-14/kept')}) remain."
     )
     assert all("<br>" not in step for step in steps[14:])
     assert [page for title, page in STEPS] == [
