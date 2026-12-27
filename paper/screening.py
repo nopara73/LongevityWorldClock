@@ -957,8 +957,9 @@ def repeatability(doc, s):
     y = doc.para(
         y + 6,
         "We pooled all intervals without adjusting for age or sex. Stable differences between "
-        "groups can strengthen this result. We evaluated repeatability separately from model "
-        "fitting. The published equations use the sex-specific candidates from Step 13.",
+        "groups can strengthen this result. We removed failed tests and combinations with failed "
+        f"inputs from each list. That left {len(s.eligible['men'])} candidates for men and "
+        f"{len(s.eligible['women'])} for women.",
     )
     bottom(
         doc,

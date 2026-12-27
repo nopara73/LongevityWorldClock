@@ -95,14 +95,15 @@ def history(study, info):
 
     prior = study.editions["current"]
     version = "v2026-12-25.5"
-    new = info["version"] if info["version"] != version else "Preview"
+    review = read_json(ROOT / "provenance/reliability-comparison.json")
+    new = info["version"] if info["version"] not in {version, review["prior"]} else "Preview"
     older = [*prior["counts"], *[r["either"] for r in prior["sex"]]]
     stages = [
         f"| End of step | {version} | {new} | Difference across editions |",
         "|---|---:|---:|---:|",
     ]
     removed = ["| Step | Entered | Removed here | Remain |", "|---|---:|---:|---:|"]
-    for i, (a, b) in enumerate(zip(older, study.survivors, strict=True), 1):
+    for i, (a, b) in enumerate(zip(older, study.survivors[:13], strict=True), 1):
         name, slug = STEPS[i - 1]
         label = f"[{i}. {name}]({slug}.md)"
         stages.append(f"| {label} | {a:,} | {b:,} | {b - a:+,} |")
@@ -147,21 +148,87 @@ def history(study, info):
                 + f" | {row['audit']['measured']['n']:,} | {interval(row['audit']['all']['estimates']['small'])} |",
             ]
         )
+    if review["revised_lock"] != sha256(RESULTS / "lock.json") or review[
+        "revised_reference"
+    ] != sha256(RESULTS / "years-lock.json"):
+        raise ValueError("Comparison and current equations or age conversion differ")
+    results[2:2] = reliability_revision(review, new, study)
     change = read_json(ROOT / "provenance/readout-comparison.json")
-    if change["revised_lock"] == sha256(RESULTS / "lock.json"):
-        results.extend(access_revision(change, "v2026-12-27.6"))
-        if new != "v2026-12-27.6":
-            c = study.repeat_counts
-            results.extend(
-                [
-                    f"## Repeatability in {new}",
-                    f"Of the {c['supported']} biomarkers that passed their own test, "
-                    f"{c['inputs']} fell out because an input failed. "
-                    f"[{c['retain']} remain](../studies/variation/decisions-14.md). "
-                    "This check is separate from the published equations.",
-                ]
-            )
+    if change["revised_lock"] != review["prior_lock"]:
+        raise ValueError("The two archived comparisons must cover consecutive fits")
+    results.extend(access_revision(change, "v2026-12-27.6"))
     return "\n\n".join(results) + "\n"
+
+
+def reliability_revision(change, version, study):
+    prior = change["prior"]
+    counts = [
+        "| Sex | Step 13 | Step 14 | Full panel terms | Equation terms | Inputs | Example age (years) |",
+        "|---|---:|---:|---:|---:|---:|---:|",
+    ]
+    differences = []
+    for side in SIDES:
+        r = change[side]
+        a, b = r["example_years"]
+        pairs = [
+            f"{x['before']} → {x['after']}"
+            for x in (
+                r["step_13"],
+                r["step_14"],
+                r["full_panel"],
+                r["primary"]["terms"],
+                r["primary"]["readings"],
+            )
+        ]
+        counts.append(f"| {side.title()} | " + " | ".join(pairs) + f" | {a:.1f} → {b:.1f} |")
+        old = r["primary"]["terms"]["before"]
+        failed = len(r["prior_terms_failing_step_14"])
+        differences.append(
+            f"**{side.title()}** · In {prior}, {failed} of the {old} terms in the equation failed Step 14."
+        )
+        for key, text in (("added", "Added"), ("removed", "Removed")):
+            names = [FIELDS[k][0] for k in r["primary"]["readings"][key]]
+            differences.append(f"{text} · " + (", ".join(names) or "None"))
+        if (
+            r["step_14"]["after"] != len(study.eligible[side])
+            or abs(study[side]["demo"]["years"] - b) > 1e-8
+        ):
+            raise ValueError("Comparison differs from the release")
+    complete = []
+    for side in SIDES:
+        row = change[side]["audit"]["both_complete"]
+        if not row["pairs"]:
+            complete.append(
+                f"{side.title()} · {row['n']:,} participants with all readings for both equations. No comparable pairs."
+            )
+        else:
+            complete.append(
+                f"{side.title()} · {row['n']:,} participants, C {row['prior']:.4f} → {row['revised']:.4f}. "
+                f"Difference {interval(row['difference'], 'diff', 4)} (95% CI)."
+            )
+    timing = [
+        f"| Sample | Sex | Common participants | Pairs | {prior} C | {version} C | Difference (95% CI) |",
+        "|---|---|---:|---:|---:|---:|---:|",
+    ]
+    for split, name in (("audit", "Internal"), ("later", "Later")):
+        for side in SIDES:
+            row = change[side][split]["same_people"]
+            timing.append(
+                f"| {name} | {side.title()} | {row['n']:,} | {row['pairs']:,} | {row['prior']:.4f} | {row['revised']:.4f} | {interval(row['difference'], 'diff', 4)} |"
+            )
+    return [
+        f"## From {prior} to {version}",
+        f"[{prior}]({BASE}/tree/{prior}) reported the repeatability test but fitted both clocks from Step 13. In {version} every term and every input had to pass Step 14 before fitting. We also screened [distinct estimates](estimates.md) separately. [See how this changed Steps 2–13](../research/changes.md).",
+        "The arrows compare editions. The example ages use the same two [fictional profiles](../examples/synthetic.json) and each edition’s own age conversion.",
+        "\n".join(counts),
+        *differences,
+        "### Comparing the same participants",
+        "We estimated missing readings using the other eligible measurements in each edition. We applied the same age weights to both scores on the same pairs. The intervals describe uncertainty in the difference on these test samples. We had seen results from both samples during development.",
+        "\n".join(timing),
+        "### Internal comparison with every input measured in both editions",
+        "\n".join("- " + row for row in complete),
+        "[Paired results, changes in coverage and complete cases](../provenance/reliability-comparison.json) · [Reproduction](reproduce.md#compare-editions)",
+    ]
 
 
 def access_revision(change, version):
@@ -203,7 +270,7 @@ def access_revision(change, version):
     )
     return [
         f"## Access to the exact reading in {prior} and {version}",
-        f"At Step 8 we removed [{len(change['excluded_at_step_8'])} measurements](../research/changes.md) for which we could not establish routine access to the required result. Mid-expiratory flow and FEV₁/FEV₆ left the full panels in both sexes. Apolipoprotein A-I left the women’s full panel.",
+        f"At Step 8 we removed [{len(change['excluded_at_step_8'])} measurements]({BASE}/blob/{version}/research/changes.md) for which we could not establish routine access to the required result. Mid-expiratory flow and FEV₁/FEV₆ left the full panels in both sexes. Apolipoprotein A-I left the women’s full panel.",
         f"The two lung measurements also left the [repeatability list]({BASE}/blob/{version}/studies/variation/decisions-14.md), which went from {steps['before']} to {steps['after']}. Both clocks used Step 13 for candidate selection in both editions.",
         "We reran the search with the smaller candidate sets. The table counts the readings a person needs to supply.",
         "\n".join(levels),
@@ -279,7 +346,7 @@ def rechecks(c, link, study):
     if len(retained) + len(aliases) != len(leads):
         raise ValueError("Reconcile candidates from the wider search")
     entered = study.evidence.set(11) & retained
-    finalists = study.evidence.set(13) & retained
+    finalists = {k for k in retained if c["metrics"][k]["exit"] is None}
     out.extend(
         [
             "## Discoveries from the wider source search",

@@ -71,6 +71,10 @@ ROUNDS = [
         TITLES["direction"],
         "We checked the supported parts of each survival curve against the same {documents} sources used in Step 9. We excluded a result only if a recommendation went the other way over the same range.",
     ),
+    (
+        TITLES["repeatability"],
+        "A reading must predict the next visit with less than half the error of the population median. We require statistical evidence for the biomarker and each input.",
+    ),
 ]
 
 
@@ -211,6 +215,10 @@ def check_counts(browse, study):
         ):
             raise ValueError("A catalogue cannot substitute for an individual decision")
     entries = [c for r in browse["raw"].values() for c in r["choices"]]
+    named = {r["metric"] for r in entries if r.get("metric") and r["decision"] != "alias"}
+    kept = {r["metric"] for r in entries if r["decision"] == "retain"}
+    if named != measures.keys() or not stages[1] <= kept:
+        raise ValueError("Step 2 decisions do not trace to inventory entries")
     seen = {r["entry"] for r in entries}
     crosslinks = [r for r in browse["raw"].values() if "backfill" in r]
     if len(crosslinks) != study.screen["backfilled"] or any(
@@ -227,8 +235,9 @@ def check_counts(browse, study):
                 record = measures[k]["decisions"].get(step)
                 if not record or record["allow"] is not (k in stages[step]):
                     raise ValueError(f"Missing or inconsistent decision for {k} in Step {step + 1}")
-        if sum((r["exit"] or len(FILTERS)) > step for r in measures.values()) != count:
-            raise ValueError(f"Measurement count changed in Step {step + 1}")
+        visible = {k for k, r in measures.items() if (r["exit"] or len(FILTERS)) > step}
+        if visible != stages[step] or len(visible) != count:
+            raise ValueError(f"Measurement list changed in Step {step + 1}")
     for i in range(POSITION["data"], len(FILTERS)):
         counts = study.sex_counts[f"r{i}"]
         groups = [
@@ -239,11 +248,18 @@ def check_counts(browse, study):
             }
             for side in SIDES
         ]
+        for sex, (side, group) in enumerate(zip(SIDES, groups, strict=True), 1):
+            expected = study.eligible[side] if i == 13 else study.evidence.set(i + 1, sex)
+            if group != expected:
+                raise ValueError(
+                    f"Wrong measurements in Step {i + 1} for {side}: {group ^ expected}"
+                )
         a, b = groups
         if counts != dict(men=len(a), women=len(b), either=len(a | b), both=len(a & b)):
             raise ValueError(f"Sex-specific counts changed in Step {i + 1}")
-        if sum((r["exit"] or len(FILTERS)) > i for r in measures.values()) != counts["either"]:
-            raise ValueError(f"Combined counts changed in Step {i + 1}")
+        visible = {k for k, r in measures.items() if (r["exit"] or len(FILTERS)) > i}
+        if visible != a | b:
+            raise ValueError(f"Combined measurement list changed in Step {i + 1}")
     for side in SIDES:
         fit = study[side]["formula"]
         kept = {
@@ -256,6 +272,7 @@ def check_counts(browse, study):
         ):
             if (
                 row["budget"] != t["budget"]
+                or not set(row["ids"]) <= study.eligible[side]
                 or bill(row["ids"]) != sorted(row["fields"])
                 or len(row["fields"]) != t["n_fields"]
             ):
@@ -327,7 +344,7 @@ def for_readers(info, study):
         | study.highlights
         | {"repeatability": repeatability_losses(study.retest)},
         filters=FILTERS,
-        positions=POSITION,
+        positions={**POSITION, "repeatability": len(FILTERS) - 1},
         rounds=[
             (label, body.format(dna_scale=study.dna_scale, documents=study.screen["documents"]))
             for label, body in ROUNDS

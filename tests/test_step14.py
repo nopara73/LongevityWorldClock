@@ -135,15 +135,15 @@ def test_each_candidate_is_tested_in_its_own_units():
     rows = d["rows"]
     assert report.counts(rows) == dict(
         total=102,
-        tested=84,
+        tested=85,
         above=46,
         nominal=40,
         supported=39,
         inputs=5,
         retain=34,
         insufficient=7,
-        below=38,
-        untested=18,
+        below=39,
+        untested=17,
     )
     actual = {r["metric"]: r for r in rows}
     assert set(actual) == set(step.candidates())
@@ -210,7 +210,9 @@ def test_every_formula_has_verified_inputs_without_expanding_the_candidate_pool(
     assert extra[7191]["pooled"]["n"] == 53
     assert extra[7191]["q"] == pytest.approx(0.04310714162)
     assert {k for k, v in extra.items() if v["decision"] == "retain"} == {19, 26, 95, 7191}
-    assert sum("inputs" in r for r in rows.values()) == 34
+    assert sum("inputs" in r for r in rows.values()) == 35
+    assert rows[7569]["decision"] == "below"
+    assert rows[7569]["inputs"] == rows[7482]["inputs"] == [123, 19, 26]
     assert rows[7074]["inputs"] == [53, 7191]
     assert rows[7052]["inputs"] == [20, 19]
     assert rows[545]["inputs"] == [691, 558]

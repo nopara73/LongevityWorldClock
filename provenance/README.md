@@ -23,6 +23,12 @@ The [v2026-12-24.3 ledger](https://github.com/nopara73/LongevityWorldClock/blob/
 
 We replayed the [catalogue](../lwc/catalogue.py) against the archived primary run, the run omitting clinical cohorts and the run setting aside documents 86–100. Each retained exactly its own prior IDs from Step 8 onward. The definitions and protocols entering linkage matched in full. The only changed entries in each analysis lock were the decisions, rationales and screening counts. The data sources, participant and fold rules, analysis code, settings, equations, estimates and year scales were unchanged. We reused each run’s results and updated the dependent checksums in the [comparison record](edition-comparison.json).
 
+## Estimates and repeatability
+
+The [mapping](estimator-aliases.json) follows all 69 changes to aliases from v2026-12-27.7. Match each entry to the [Step 2 definitions](../evidence/quantification.jsonl) by entry ID. Of these, 61 became separate quantities and eight point to a different estimate. The [screening comparison](../research/changes.md) follows the new quantities through Step 13.
+
+The [paired clock comparison](reliability-comparison.json) records prior terms that failed Step 14, changes to the panels, measurements and example ages, and test results on the same participants. See the [tables](../docs/screen-history.md) and [reproduction instructions](../docs/reproduce.md#compare-editions).
+
 ## Rechecking the candidate pool
 
 The [change table](../docs/screen-history.md) compares the [current analysis](edition-comparison.json) with v2026-12-24.2 and v2026-12-22.12. In the comparison file, `from_previous` and `changes` align the early steps by criterion. A null entry means that the comparison edition had no such filter. The [protocol archive](protocols.jsonl) and [active method mapping](../evidence/methods.jsonl) distinguish combining names from combining observations. The [original rechecks](rechecks.jsonl) link to [individual resolutions](../docs/rechecks.md). The [earlier review](screening-revision.json) compared v2026-12-22.12 with v2026-12-22.11. [Grouped records](../evidence/grouped.jsonl) preserve the bulk catalogue labels under their families. Only names in the active inventory count individually.
@@ -71,4 +77,4 @@ Raw entry 1221 has a numerical definition. The public [2011–12](https://wwwn.c
 
 We required review evidence for each protocol. The [paired analysis](../lwc/grip.py) used the same participants and pairs for best hand, sum of two maxima and the official sum. We reconstructed the published variable separately from the examiner's effort flags. Both hands must have valid trials for a two-hand sum. We used the full study age range, full follow-up, examination weights and survey uncertainty.
 
-[See the measured comparison](../docs/measurements.md#comparing-research-protocols) · [Numerical results](../results/grip.json)
+[See the measured comparison in v2026-12-25.5](https://github.com/nopara73/LongevityWorldClock/blob/v2026-12-25.5/docs/measurements.md#comparing-research-protocols) · [Archived numerical results](v2026-12-25.5/grip.json)

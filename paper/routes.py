@@ -76,13 +76,13 @@ def report(study, c, link):
     return "\n\n".join(out)
 
 
-def estimates(c, link, screening):
+def estimates(c, link, screening, eligible=None):
     groups = lines("estimators")
     total = sum(len(g["estimates"]) for g in groups)
     out = [
         "# Same name, different estimates",
         f"These {total} readings belong to {len(groups)} groups. Each row has its own screening decision. Follow a measurement to see its definition, evidence and reason for stopping.",
-        "The last two columns show where each measurement first failed or whether it passed through Step 13.",
+        f"The last two columns show where each measurement first failed or whether it passed through Step {14 if eligible is not None else 13}.",
         "[How we decided what to count](filters.md) · [Measurements compared in the same people](methods.md)",
     ]
 
@@ -91,7 +91,10 @@ def estimates(c, link, screening):
         for i in range(2, 10):
             if i in item["decisions"] and not item["decisions"][i]["allow"]:
                 return f"Step {i + 1}"
-        return next((f"Step {i}" for i in (11, 12, 13) if k not in screening.set(i, sex)), "Passed")
+        for i in (11, 12, 13):
+            if k not in screening.set(i, sex):
+                return f"Step {i}"
+        return "Step 14" if eligible is not None and k not in eligible[SIDES[sex - 1]] else "Passed"
 
     for group in groups:
         out.append("## " + group["quantity"])
@@ -108,7 +111,7 @@ def methods(study, c, link):
     rows = [
         "# When do two tests measure the same thing?",
         "Two instruments can target one quantity and give different results on the same person. We kept one place in the screen for each quantity. The selected procedure still had to pass every later test on its own terms.",
-        "A participant can have both a pulse count and a resting electrocardiogram. Entering them twice would give resting heart rate two opportunities to pass the mortality test. Treating either as a substitute at the calculator would assume that the readings agree closely enough. Both equations use resting pulse. A person can count it at the wrist without a recording device. We combined seated pulse counts in beats per minute across [different counting intervals](assays.md). A 15-second count changes by four beats per minute for each beat counted. A 30-second count changes by two.",
+        "A participant can have both a pulse count and a resting electrocardiogram. Entering them twice would give resting heart rate two opportunities to pass the mortality test. We checked how closely the readings agreed before deciding whether to combine them. We combined seated pulse counts in beats per minute across [different counting intervals](assays.md). A 15-second count changes by four beats per minute for each beat counted. A 30-second count changes by two.",
         "[Definition rule](filters.md) · [Separate estimates](estimates.md) · "
         + link("r1/merged", "All names and methods combined in Step 2"),
         "## How closely did the readings agree?",

@@ -365,14 +365,26 @@ def check_all_pairs(model, records, values, scale):
         mapped = p.credits(years)
         if ((credit == 1) & (mapped == 0) | (credit == 0) & (mapped == 1)).any():
             raise ArithmeticError("The conversion reversed a survival ranking")
+        # Rank credits round each quantity to 12 decimals. Rescaling can
+        # resolve a numerical tie even when the map is strictly increasing.
+        a, b = p.earlier, p.later
+        if ((scores[a] - scores[b]) * (years[a] - years[b]) < 0).any():
+            raise ArithmeticError("Year map reversed a pair at full precision")
+        resolved = (credit == 0.5) & (mapped != 0.5)
+        displayed = p.credits(years.round(1))
         out[split] = dict(
             n=len(g),
             pairs=len(p.w),
             score_c=p.c(scores),
             years_c=p.c(years),
             changed=int((mapped != credit).sum()),
+            resolved_ties=int(resolved.sum()),
+            max_resolved_gap=float(
+                np.abs(scores[a[resolved]] - scores[b[resolved]]).max(initial=0)
+            ),
             display_c=p.c(years.round(1)),
-            display_changed=int((p.credits(years.round(1)) != credit).sum()),
+            display_changed=int((displayed != credit).sum()),
+            rounded_ties=int(((mapped != 0.5) & (displayed == 0.5)).sum()),
         )
     return out
 

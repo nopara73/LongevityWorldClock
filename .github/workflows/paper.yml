@@ -298,7 +298,7 @@ jobs:
 
           The calculator requires all $men readings for men or $women for women. The internal test had complete panels for $complete_men men and $complete_women women. The scale starts at 18 and projects from 80 onward. Projected readings are especially uncertain. Reference years do not predict lifespan. See [limitations at ages 18–19 and during pregnancy](https://github.com/$GITHUB_REPOSITORY/blob/$version/docs/interpretation.md).
 
-          [Screening decisions](https://github.com/$GITHUB_REPOSITORY/blob/$version/docs/direction.md) · [Validation and missing measurements](https://github.com/$GITHUB_REPOSITORY/blob/$version/docs/performance.md). The test samples have informed research choices. Results are exploratory.
+          [All 14 filters](https://github.com/$GITHUB_REPOSITORY/blob/$version/docs/criteria.md) · [Repeatability of every term and input](https://github.com/$GITHUB_REPOSITORY/blob/$version/docs/repeatability.md) · [Validation and missing measurements](https://github.com/$GITHUB_REPOSITORY/blob/$version/docs/performance.md). The test samples have informed research choices. Results are exploratory.
 
           Source revision $GITHUB_SHA. SHA256SUMS covers all three downloads.
           EOF

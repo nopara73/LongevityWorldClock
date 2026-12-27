@@ -172,10 +172,10 @@ def waist_effects(profile, cm):
     f = profile["formula"]
     values = dict(profile["example"], waist=cm)
     terms = {t["metric"]: t for t in f["terms"] if "waist" in ingredients(t["metric"])}
-    if set(terms) != {20, 31, 6638, 6639, 7052}:
+    if 20 not in terms or len(terms) < 2:
         raise ValueError("Review the shared waist example")
     parts = {k: contribution(t, compute(k, values, f["sex"])) for k, t in terms.items()}
-    return parts[20], sum(parts.values())
+    return parts[20], sum(parts.values()), len(terms)
 
 
 def examples(study):
@@ -196,7 +196,7 @@ def examples(study):
     return (
         f"In the women’s example, changing waist from {start:g} to {start + 10:g} cm "
         f"moves the waist term from {signed(a[0], 4)} to {signed(b[0], 4)}. "
-        f"All five waist terms together go from {signed(a[1], 4)} to {signed(b[1], 4)}. "
+        f"The sum of the {a[2]} waist terms goes from {signed(a[1], 4)} to {signed(b[1], 4)}. "
         f"The total score changes by {signed(b[1] - a[1], 4)}.",
         f"The fitted term turned in {turns('men')} of five refits in men and {turns('women')} of five in women. "
         "The refits share most of their participants.",
@@ -217,7 +217,7 @@ def comparison_guide(study):
         f"{nturns} of {count} fitted terms change direction within the measured range. A turning point "
         "in one term need not be the lowest point in the score. It can also move when we repeat the fit.",
         "## Two ways an isolated curve can mislead",
-        f"**Waist in the women’s equation.** One tape reading enters the score five times. {waist} See the [equation and worked calculations](women.md).",
+        f"**Waist in the women’s equation.** {waist} See the [equation and worked calculations](women.md).",
         f"**Red cell distribution width.** {width} Even a recurring bend cannot establish a clinical target.",
         "## What changed when we allowed more bending?",
         change,

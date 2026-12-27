@@ -4,7 +4,7 @@ The [workflow](../.github/workflows/paper.yml) tests contributions on pull reque
 
 ## Publishing the screening study
 
-The [screening release](../research/release.json) identifies the evidence through Step 13. Actions verifies that evidence and its handoff to the two fitted models. The screening supplement has its own UTC tag of the form `screening-vYYYY-MM-DD.N`. A screening-only publication uses a separate prerelease and keeps the last full clock available.
+The [screening release](../research/release.json) identifies the evidence through Step 13. Actions verifies that evidence, the [Step 14 repeatability decisions](../studies/variation/decisions-14.md) and the exact terms and inputs eligible for each fitted model. The screening supplement has its own UTC tag of the form `screening-vYYYY-MM-DD.N`. A screening-only publication uses a separate prerelease and keeps the last full clock available.
 
 The deployment preserves each supplement at `screening/<tag>/` and the active one at `screening/`. It checks the published pages against the release files.
 

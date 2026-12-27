@@ -32,7 +32,10 @@ def inputs():
             if kind != "sensitivity":
                 output_names.append(f"formula-{kind}-{side}.json")
     files = sorted(EVIDENCE.glob("*.json*")) + [RESULTS / f for f in output_names]
-    files += [ROOT / "research" / "results" / "screening.json"]
+    files += [
+        ROOT / "research" / "results" / "screening.json",
+        ROOT / "studies" / "variation" / "step14.jsonl",
+    ]
     return {f.relative_to(ROOT).as_posix(): sha256(f) for f in files}
 
 
@@ -68,6 +71,9 @@ if __name__ == "__main__":
         "--freeze", action="store_true", help="Explicitly record a new analysis boundary"
     )
     if p.parse_args().freeze:
+        from .eligibility import verify as verify_panels
+
+        verify_panels()
         write_json(RESULTS / "lock.json", inputs())
     verify()
     print("Frozen study inputs and fitted parameters verified.")

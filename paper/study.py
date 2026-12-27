@@ -117,9 +117,7 @@ class Study:
 
         verify()
         self.evidence = released()
-        # Keep the pooled repeat-visit decisions separate from the sex-specific
-        # evidence that supplied the fitted equations.
-        self.repeats = step14.load()
+        self.repeats = self.evidence.repeats
         self.retest = {r["metric"]: r for r in self.repeats["rows"]}
         if set(self.retest) != self.evidence.set(13, 1) | self.evidence.set(13, 2):
             raise ValueError("Step 14 must cover the union of both Step 13 lists")
@@ -180,7 +178,15 @@ class Study:
         self.deaths = sum(t["deaths"] for t in self.coverage["waves"])
         self.availability = self.evidence.early.availability
         self.screening = self.evidence.study
-        self.sex_counts = self.evidence.early.sex_counts
+        kept = step14.selected(self.repeats)
+        self.eligible = {s: self.evidence.set(13, i) & kept for i, s in enumerate(SIDES, 1)}
+        a, b = (self.eligible[s] for s in SIDES)
+        if kept != a | b or len(kept) != self.repeat_counts["retain"]:
+            raise ValueError("Step 14 candidates and reader disagree")
+        self.sex_counts = {
+            **self.evidence.early.sex_counts,
+            "r13": dict(men=len(a), women=len(b), both=len(a & b), either=len(kept)),
+        }
         cited = {
             review["reference"]
             for m in self.catalogue["metrics"].values()

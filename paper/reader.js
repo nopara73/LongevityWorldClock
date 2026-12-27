@@ -59,20 +59,23 @@ function renderView() {
         gateIx.review, gateIx.change, gateIx.data, gateIx.mortality, gateIx.consistency, gateIx.mortality];
     const stepRoute = /^step-([1-9]\d*)$/.exec(page);
     const oldRoute = /^r([1-9]|1[01])$/.exec(page);
-    if (page === "inventory" || (stepRoute && +stepRoute[1] <= roundNames.length) || oldRoute) {
+    if (page === repeatChapter.view || (page === "step-13" && next === "selected")) {
+        if (people.includes(side)) document.body.className = s;
+        ix = book.chapters.indexOf(repeatChapter);
+        markup = repeatVisits(next, side);
+    } else if (page === "inventory" || (stepRoute && +stepRoute[1] <= roundNames.length) || oldRoute) {
         const i = oldRoute ? historic[+oldRoute[1]] : stepRoute ? +stepRoute[1] - 1 : 0;
         ix = chapterOf(i);
         if (i >= gateIx.data && people.includes(side)) document.body.className = s;
         browserPage(i, next, params);
-    } else if (page === repeatChapter.view) {
-        ix = book.chapters.indexOf(repeatChapter);
-        markup = repeatVisits(next);
     } else if (page === "entry" && /^\d+$/.test(next)) {
         ix = 0;
         markup = showEntry(Number(next));
     } else if (page === "test" && /^\d+$/.test(next)) {
         const member = book.grouped.rows[book.grouped.lookup[next]];
-        const n = measures[next]?.exit ?? (member ? member.stop - 1 : book.retired[next] ? 1 : roundNames.length-1);
+        const item = measures[next];
+        const status = people.includes(detail) && item?.[detail] ? item[detail].exit : item?.exit;
+        const n = Number.isInteger(status) ? status : member ? member.stop - 1 : book.retired[next] ? 1 : roundNames.length-1;
         ix = chapterOf(n);
         markup = showMetric(Number(next), people.includes(detail) ? detail : null);
         if (people.includes(detail)) s = detail;

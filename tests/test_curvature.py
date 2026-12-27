@@ -87,14 +87,14 @@ def test_frozen_shared_smoothing_formulas_and_scales(side):
     expected = {
         "men": tuple(
             [
-                "6c911255b9146e86eae55b43b7d3b6b7e4904698e11966dfc9faddb7c33116db",
-                "70abd84bf82c19c5d6bde2e61af4b0768c5e50580b016f156655504ca4551149",
+                "328c9ad82ac7a985b5be9573d56efa7033e071047451e0ed71ac2c2e0fcaf04b",
+                "ecaafd47fe5c28b7cd9d2d3e02ef244287bb9b9fb33650d1b61cb48dba325b03",
             ]
         ),
         "women": tuple(
             [
-                "3b2ff58a1247767a6a72b20471922697c51edcb5113f4f96e0c7307d4153f6f6",
-                "8c936728e5abe3469b58aa555a2c244380f50e7b012566760ea7e8245da8a44d",
+                "df31b8c30daeac9860eaf97dc2ef6614ab0650e891c81f2518fe4f959540805f",
+                "bb19ce558a4850f098893778fc0efbf556b7a6699f667fba2625845febf4e2de",
             ]
         ),
     }
@@ -120,38 +120,39 @@ def test_all_released_curves_and_tail_comparisons(side):
         replay = choose(record["runs"], study["grid"])
         assert replay["rho"] == record["rho"]
         shared_turns = {
-            "men": {7: 1, 28: 1, 87: 1, 101: 1, 102: 1, 103: 1, 110: 1, 115: 1, 124: 1},
-            "women": {
-                7: 1,
-                8: 3,
-                9: 1,
+            "men": {
                 28: 1,
+                84: 0,
+                87: 1,
+                101: 1,
+                102: 1,
+                103: 0,
+                106: 0,
+                109: 1,
+                121: 0,
+                125: 0,
+                474: 1,
+                6628: 1,
+            },
+            "women": {
+                20: 0,
+                28: 1,
+                29: 1,
                 84: 1,
-                94: 1,
-                100: 3,
-                101: 3,
+                87: 0,
+                101: 1,
                 102: 3,
                 103: 1,
-                104: 1,
-                105: 1,
-                108: 1,
-                110: 1,
-                118: 1,
+                106: 0,
+                109: 1,
                 121: 1,
                 125: 1,
-                127: 1,
-                135: 1,
                 474: 3,
-                864: 2,
-                958: 1,
-                972: 1,
-                1125: 1,
                 6628: 1,
-                7152: 1,
-                7414: 1,
+                7048: 0,
             },
         }
-        assert len(describe(old)["turns"]) == shared_turns[side].get(old["metric"], 0)
+        assert len(describe(old)["turns"]) == shared_turns[side][old["metric"]]
         current = describe(new)
         assert current["flat"] == shape["flat"]
         assert len(current["turns"]) == len(shape["turns"])
@@ -244,7 +245,7 @@ def test_revised_curves_allow_turns_and_plateaus():
     terms = {t["metric"]: t for t in formula("men")["terms"]}
     turns = describe(terms[28])["turns"]
     assert [p["kind"] for p in turns] == ["min"]
-    assert turns[0]["at"] == pytest.approx(33.430878, abs=0.0001)
+    assert turns[0]["at"] == pytest.approx(32.988245, abs=0.0001)
     assert (
         contribution(terms[28], 25)
         > contribution(terms[28], turns[0]["at"])
@@ -254,7 +255,9 @@ def test_revised_curves_allow_turns_and_plateaus():
     i = study["ids"].index(28)
     assert all(q["shapes"][i]["turns"] for q in study["stability"])
     women = {t["metric"]: t for t in formula("women")["terms"]}
-    assert [p["kind"] for p in describe(women[8])["turns"]] == ["min", "max", "min"]
-    pulse = next(t for t in formula("men")["terms"] if t["metric"] == 9)
-    assert contribution(pulse, 20) == pytest.approx(contribution(pulse, 30), abs=1e-7)
-    assert contribution(pulse, 60) < contribution(pulse, 90)
+    assert [p["kind"] for p in describe(women[102])["turns"]] == ["min", "max", "min"]
+    flow = terms[84]
+    high = flow["support"][1]
+    assert describe(flow)["flat"] == [False, True]
+    assert contribution(flow, high) == pytest.approx(contribution(flow, high + 100), abs=1e-7)
+    assert contribution(flow, 600) < contribution(flow, 300)

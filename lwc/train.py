@@ -29,6 +29,13 @@ def development():
     return sample("development", joint=True)[:2]
 
 
+@lru_cache(maxsize=1)
+def training_tests():
+    from .eligibility import checked_gate
+
+    return checked_gate()["tests"]
+
+
 def pick(frame, values, keys, common):
     exists = values[keys].notna()
     keep = exists.all(axis=1) if common else exists.any(axis=1)
@@ -38,7 +45,7 @@ def pick(frame, values, keys, common):
 def prepare(sex, family, part=None):
     if family not in FAMILIES:
         raise ValueError(family)
-    keys = panel_ids(read_json(RESULTS / "eligibility.json")["tests"], sex)
+    keys = panel_ids(training_tests(), sex)
     f, x = development()
     if family == "common":
         keys = [k for k in keys if k in COMMON]
@@ -288,7 +295,7 @@ def freeze_adjustment():
     f, x = development()
     models = {}
     for sex in (1, 2):
-        keys = panel_ids(read_json(RESULTS / "eligibility.json")["tests"], sex)
+        keys = panel_ids(training_tests(), sex)
         g, _ = pick(f[f.sex.eq(sex)], x[f.sex.eq(sex)], keys, False)
         models[str(sex)] = asdict(AgeBalance.fit(g))
     write_json(RESULTS / "age-adjustment.json", models)

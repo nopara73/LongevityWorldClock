@@ -57,7 +57,7 @@ def former_targets():
     return targets
 
 
-def sex_record(k, available, test, rule, panel):
+def sex_record(k, available, test, rule, repeat, panel):
     # exit uses zero-based gate positions internally, like the reader arrays.
     if not available["available"]:
         if test:
@@ -80,6 +80,12 @@ def sex_record(k, available, test, rule, panel):
     result["evidence"] = rule
     if not test["pass13"]:
         return dict(**result, exit=POSITION["consistency"], reason=test["decision"])
+    if not repeat or repeat["metric"] != k:
+        raise ValueError(f"Missing repeatability assessment for {k}")
+    if repeat["decision"] != "retain":
+        from studies.variation.prediction_report import reason
+
+        return dict(**result, exit=POSITION["consistency"] + 1, reason=reason(repeat))
     if test.get("separate"):
         reason = "No observed path connects this test to the joint panel."
         if available.get("individual_only") == available["total"]:

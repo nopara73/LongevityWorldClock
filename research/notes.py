@@ -14,7 +14,7 @@ from .review import DISPLAY_MODEL, EFFORT, MODEL, QUESTION
 
 def overview(e, *, fitted=False):
     next_step = (
-        "The [combined equations](../README.md) start with these results. [Follow the candidates into the panels](../docs/model.md)."
+        "[Step 14](../docs/repeatability.md) eliminates unreliable measurements and combinations that depend on them. [Follow the survivors into the panels](../docs/model.md)."
         if fitted
         else f"This study ends at Step 13. The [clock paper and equations]({e.source}) use the {e.clock} screening."
     )

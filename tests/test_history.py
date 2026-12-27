@@ -40,11 +40,22 @@ def test_all_inventory_rows_can_be_traced():
         assert item.get("exit") == 1 or item.get("linked") or item["outputs"]
     assert public_record(ledger.entry(10189))["exit"] == 2
     assert "category" in ledger.entry(10189)["resolution"]["note"]
-    assert len(ledger.stages[9]) == screen["rounds"][-1]
+    # Equal counts can hide a dropped candidate and an unrelated replacement.
+    assert [len(stage) for stage in ledger.stages] == screen["rounds"]
+    assert ledger.stages[1] <= {
+        c["metric"]
+        for entry in ledger.current["raw"].values()
+        if "family" not in entry
+        for c in entry["choices"]
+        if c["decision"] == "retain"
+    }
+    assert ledger.tests.keys() == {
+        (k, r["sex"]) for k, t in ledger.data.items() for r in t["by_sex"] if r["available"]
+    }
     assert {r["raw"] for r in ledger.search("vo2max")} == {
         r["raw"] for r in ledger.search("VO₂max")
     }
-    assert ledger.metric(6692)["equivalents"][0]["metric"] == 6693
+    assert {6692, 6693, 6698} <= ledger.stages[1]
     assert ledger.metric(6693)["exit"] == 9
     assert ledger.metric(117)["exit"] == 7
     assert ledger.metric(1801)["equivalents"][0]["exit"] == 7
@@ -71,6 +82,18 @@ def test_all_inventory_rows_can_be_traced():
         assert len(ledger.stages[-1]) - count[10] == available == len(tests)
         assert count[11] == sum(not t["predicts"] for t in tests)
         assert count[12] == sum(t["predicts"] and not t["pass13"] for t in tests)
+        from studies.variation import step14
+
+        eligible = step14.selected(step14.load())
+        assert {
+            k
+            for k in ledger.stages[-1]
+            if ledger.metric(k)[side]["exit"] in (None, "selection", "joint", "separate")
+        } == {t["metric"] for t in tests if t["pass13"] and t["metric"] in eligible}
+        assert count[13] == sum(t["pass13"] and t["metric"] not in eligible for t in tests)
+        assert public_record(ledger.metric(7))[side]["exit"] == 14
+        assert ledger.metric(7)[side]["mortality"]["pass13"]
+        assert ledger.metric(53)[side]["exit"] in (None, "selection")
 
 
 def test_all_prior_unmapped_entries_are_accounted_for():
@@ -131,9 +154,9 @@ def test_backfill_covers_later_names_and_never_creates_an_extra_vote():
     assert {m: ledger.metric(m)["exit"] for m in range(7190, 7197)} == {
         7190: 7,
         7191: 9,
-        7192: "merged",
-        7193: "merged",
-        7194: "merged",
+        7192: 7,
+        7193: 7,
+        7194: 7,
         7195: "merged",
         7196: 7,
     }

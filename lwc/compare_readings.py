@@ -1,4 +1,4 @@
-"""Compare the exact-output screen with its predecessor on common participants.
+"""Compare the two released fits either side of enforcing repeatability.
 
 Both fits must use the same source records and sampling design. Validate each
 published result with its own training weights before using common weights.
@@ -35,25 +35,28 @@ def panel(folder, side, family="primary"):
     return read_json(folder / f"path-{family}-{side}.json")
 
 
-def changes(old, sex, side):
+def changes(old, sex, side, before, after):
     final = winners(RESULTS, sex)
+    prior = winners(old, sex)
+    reliable = final & set(after["retained"])
     pools = [panel(folder, side)["panels"]["full"]["ids"] for folder in (old, RESULTS)]
-    row = dict(step_13=change(winners(old, sex), final), full_panel=change(*pools))
-    reasons = {
-        1454: "no concurrent training measurements",
-        6636: "represented by waist-to-height ratio",
-    }
-    row["set_aside"] = {k: reasons[k] for k in sorted(final - set(pools[1]))}
+    row = dict(
+        step_13=change(prior, final),
+        step_14=change(prior & set(before["retained"]), reliable),
+        full_panel=change(*pools),
+    )
+    row["failed_repeatability"] = sorted(final - reliable)
+    row["set_aside"] = sorted(reliable - set(pools[1]))
+    if not set(pools[1]) <= reliable:
+        raise ValueError("An unreliable measurement entered training")
     for family in ("primary", "sensitivity", "common"):
         a, b = [panel(folder, side, family)["panels"]["small"] for folder in (old, RESULTS)]
         row[family] = {
             "terms": change(a["ids"], b["ids"]),
             "readings": change(a["fields"], b["fields"]),
         }
-    for key in ("path-common-", "formula-common-"):
-        name = key + side + ".json"
-        if sha256(old / name) != sha256(RESULTS / name):
-            raise ValueError("Comparison with complete inputs changed")
+    old_terms = panel(old, side)["panels"]["small"]["ids"]
+    row["prior_terms_failing_step_14"] = sorted(set(old_terms) - set(before["retained"]))
     return row
 
 
@@ -87,7 +90,7 @@ def predict(folder, sex, side, block, x, model, split):
 
 
 def observations(cache):
-    """Check identical sampling and retained values. Only the old fit sees removed columns."""
+    """Verify common source records, values and weights before comparing scores."""
     frame, x, w = sample("coverage", joint=True)
     ref, raw, weights = [
         pd.read_parquet(cache / (k + ".parquet")) for k in ("people", "values", "weights")
@@ -97,20 +100,44 @@ def observations(cache):
     ref, raw, weights = joint_source(ref, raw, weights)
     pd.testing.assert_frame_equal(ref.loc[frame.index], frame, check_exact=True)
     for a, b in ((raw, x), (weights, w)):
-        pd.testing.assert_frame_equal(a.loc[b.index, b.columns], b, check_exact=True)
+        columns = a.columns.intersection(b.columns)
+        pd.testing.assert_frame_equal(a.loc[b.index, columns], b[columns], check_exact=True)
+        for side in ("men", "women"):
+            if set(panel(RESULTS, side)["panels"]["full"]["ids"]) - set(columns):
+                raise ValueError("A new fitted term requires a different population")
     return frame, raw.loc[frame.index], x
 
 
+def worked_years(root, side):
+    """Score exactly the same fictional profile using each edition's own calibration."""
+    from .score import evaluate
+    from .years import Scale
+
+    model = read_json(root / "results" / f"formula-primary-{side}.json")
+    profile = read_json(ROOT / "examples/synthetic.json")[side]
+    values = {k: profile[k] for k in model["fields"]}
+    if values != read_json(root / "examples" / f"{side}.json"):
+        raise ValueError("The example readings are not the same across editions")
+    ref = read_json(root / "results" / f"years-{side}.json")
+    curve = Scale(ref["first_tick"], ref["ticks_per_score"], ref["slope"], tuple(ref["years"]))
+    score = evaluate(model, values)
+    return curve(score["score"])
+
+
 def run(prior, cache):
+    from .lock import verify_reference
+
     verify()
+    verify_reference()
     verify_gate()
-    history = read_json(ROOT / "provenance/access-screen.json")
+    history = read_json(ROOT / "provenance/readout-comparison.json")
+    edition = "v2026-12-27.7"
     old = prior / "results"
     for folder, manifest in ((prior, "lock.json"), (old, "years-lock.json")):
         for key, digest in read_json(old / manifest).items():
             if sha256(folder / key) != digest:
                 raise ValueError(f"Changed prior file {key}")
-    if read_json(prior / "paper/release.json")["version"] != history["edition"]:
+    if read_json(prior / "paper/release.json")["version"] != edition:
         raise ValueError("Wrong release tag")
     before, after = [read_json(p / "studies/variation/retained-14.json") for p in (prior, ROOT)]
     for p, decision in [(prior, before), (ROOT, after)]:
@@ -118,14 +145,16 @@ def run(prior, cache):
             raise ValueError("Repeatability applied to another screening")
     result = dict(
         step_14=change(before["retained"], after["retained"]),
-        prior=history["edition"],
+        prior=edition,
         prior_lock=sha256(old / "lock.json"),
         screening=read_json(ROOT / "research/release.json")["tag"],
         revised_lock=sha256(RESULTS / "lock.json"),
-        excluded_at_step_8=sorted(r["metric"] for r in history["prior_ledger"]),
+        prior_screening=before["screening"],
+        prior_reference=sha256(old / "years-lock.json"),
+        revised_reference=sha256(RESULTS / "years-lock.json"),
     )
     if (
-        result["prior_lock"] != read_json(ROOT / "provenance/sleep-comparison.json")["revised_lock"]
+        result["prior_lock"] != history["revised_lock"]
         or result["screening"] != after["screening"]
         or history["screening"] != before["screening"]
     ):
@@ -133,7 +162,8 @@ def run(prior, cache):
     f, prior_x, x = observations(cache)
     labels = partition(f)
     for sex, side in enumerate(("men", "women"), 1):
-        row = result[side] = changes(old, sex, side)
+        row = result[side] = changes(old, sex, side, before, after)
+        row["example_years"] = [worked_years(root, side) for root in (prior, ROOT)]
         dev = f.loc[(f.sex == sex) & (labels == "development")]
         previous_fit = previous(old, side, dev, prior_x)
         model = Model.frozen(sex, "primary")

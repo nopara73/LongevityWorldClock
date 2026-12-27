@@ -1,6 +1,6 @@
 """Keep units, acquisition instructions and the active formula in one place."""
 
-from lwc.inputs import FIELDS
+from lwc.inputs import DIRECT, FIELDS
 
 from .explorer import TIPS
 
@@ -33,6 +33,18 @@ def measurements(study):
                 table.append(f"| {title} | {unit} | {hint} |")
         return "\n".join(table)
 
+    if not {"arm", "triceps", "rbc", "hct", "pef"} <= shared or not {"waist", "thigh"} <= women:
+        raise ValueError("Review shared readings and the waist-to-thigh example")
+    for side in study.sides:
+        expected = {103, 6628} | ({7048} if side == "women" else set())
+        derived = {
+            t["metric"] for t in study[side]["formula"]["terms"] if t["metric"] not in DIRECT
+        }
+        direct = {
+            DIRECT[t["metric"]] for t in study[side]["formula"]["terms"] if t["metric"] in DIRECT
+        }
+        if derived != expected or direct != set(study[side]["formula"]["fields"]):
+            raise ValueError("Explain the calculated terms in the measurement guide")
     statements = [
         "# What one reading means",
         f"The [men’s equation](men.md) needs **{len(men)} readings** and the [women’s equation](women.md) needs **{len(women)}**. They share {len(shared)} readings.",
@@ -42,13 +54,13 @@ def measurements(study):
         group("Also needed for women", women - shared),
         f"The calculator requires every reading. We had all of them in {study['men']['audit']['verified']['complete']:,} men and {study['women']['audit']['verified']['complete']:,} women in the internal test. [Direct evidence](performance.md)",
         "## Shared readings and differences between studies",
-        "**Shared inputs.** Changing a reading recalculates every term that uses it. See [men](men.md) and [women](women.md) for the arithmetic.",
-        "**Units.** Choose the unit on the report. Changing the unit keeps the typed number and changes its interpretation. The calculator multiplies inches by 2.54 to get centimetres, and divides glucose in mmol/L by 0.05551 to get mg/dL.",
-        "**Blood pressure.** In NHANES I and II we averaged the two seated readings and omitted the one taken lying down. We averaged two readings in Costa Rica and two or three in later US surveys. The Nomura file supplied a summary value. We could not check its individual readings.",
+        "Each reading contributes on its own. Some also enter a calculation, which is why there are more terms than readings.",
+        "- Mid-arm muscle circumference (cm) = arm circumference (cm) − π × triceps skinfold (mm) ÷ 10.\n"
+        "- Mean red cell volume (fL) = 10 × hematocrit (%) ÷ red cell count (million/µL).\n"
+        "- The women’s equation also divides waist circumference by thigh circumference.",
+        "The calculator does this arithmetic. See the worked examples for [men](men.md) and [women](women.md).",
+        "**Units.** Choose the unit on your report. Switching units keeps the number you entered and changes how the calculator interprets it. For instance, it multiplies inches by 2.54 to get centimetres.",
         "**Pulmonary function.** Both equations need peak flow alone. We used the [quality flags](https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2011/DataFiles/SPX_G.htm) for baseline tests. Continuous NHANES peak flow requires A or B quality for both FEV1 and FVC. NHANES III uses the reliability flag. The original Costa Rican cohort supplied the best of three peak-flow attempts. The research equipment, supervision and quality checks matter. Passing the access screen does not establish interchangeability with a consumer device.",
-        "## Comparing research protocols",
-        "**Resting heart rate.** Both equations use a seated pulse count. The men’s equation also uses the ECG rate recorded with the QT interval to correct that interval for heart rate. [Paired readings](filters.md) show why these two inputs can differ.",
-        "**Grip.** The [US survey](https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2011/DataFiles/MGX_G.htm) attempted three efforts per hand. If the strongest valid trials are 50 and 40 kgf, best grip is **50 kgf** and combined grip is **90 kgf**. [CRELES](cohorts.md) offered two attempts on the dominant hand. That can inform best grip only.",
         "[Assays and units](assays.md) · [Sources and measurements](cohorts.md)",
         "These definitions describe study measurements. They do not prescribe medical tests or exertion.",
     ]

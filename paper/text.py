@@ -7,7 +7,7 @@ from lwc.score import contribution
 from lwc.years import FLOOR
 
 from .metadata import CALCULATOR, FULL, PDF, TOOL, download, reader
-from .steps import GROUPS, NUMBER, STEPS, VIEWS
+from .steps import GROUPS, NUMBER, STEPS
 from .study import LABELS, SIDES, fixed, interval, signed, value
 
 DIRECTION = "We exclude a relationship if any of our 99 sources recommends moving in the opposite direction."
@@ -130,21 +130,17 @@ def readme(info, study):
         11: "We need to know each person’s age and sex at the time of measurement, how long they were followed and whether they died during that period.",
         12: "We can argue endlessly about what constitutes good health. Death leaves considerably less room for interpretation.",
         13: DIRECTION,
+        14: "If your health hasn’t changed, your biological age shouldn’t either.",
     }
     for number, description in descriptions.items():
         url = reader(info, f"step-{number}/kept")
         steps[number - 1] += (
             f"<br>{description} [{study.survivors[number - 1]:,} biomarkers]({url}) remain."
         )
-    kept = reader(info, VIEWS["repeatability"] + "/kept")
-    steps[NUMBER["repeatability"] - 1] += (
-        "<br>If your health hasn’t changed, your biological age shouldn’t either. "
-        f"[{study.repeat_counts['retain']:,} biomarkers]({kept}) remain."
-    )
     for first, end in zip(GROUPS, [*list(GROUPS)[1:], len(steps) + 1], strict=True):
         parts.append("### " + GROUPS[first])
         if first == NUMBER["model"]:
-            parts.append("We fitted the published equations using the candidates from Step 13.")
+            parts.append("Both clocks require every biomarker and every input to pass Step 14.")
         parts.append("\n".join(steps[first - 1 : end - 1]))
     parts.append(INDIVIDUALIZATION)
     return "\n\n".join(parts) + "\n"

@@ -376,7 +376,7 @@ We compare each person’s first reading and the population median as prediction
 
 [All {c["total"]} decisions](decisions-14.md) · [Retained IDs](retained-14.json) · [Grip strength](step-14.md#grip-strength) · [Breakdown of exclusions](step-14.md#breakdown-of-exclusions) · [Timing check](step-14.md#does-the-interval-matter)
 
-The [main study](../../README.md#what-makes-a-longevity-biomarker) reports this test separately. The [published equations](../../docs/model.md) use the sex-specific candidates from [Step 13](../../research/retained-13.md).
+We applied these results to the [Step 13 lists](../../research/decisions.md). Only biomarkers that passed this test along with every input were eligible for [panel selection](../../docs/model.md).
 
 {heading}{instructions}"""
 

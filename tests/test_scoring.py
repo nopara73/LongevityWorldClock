@@ -14,10 +14,10 @@ from lwc.inputs import bill, compute, ingredients
 from lwc.score import biological_age, contribution, evaluate, formula, parse_values, score
 
 CASES = [
-    ("men", "primary", 0.018095970167161645),
-    ("women", "primary", -0.23526083428963893),
-    ("men", "common", 0.22914043365962172),
-    ("women", "common", -1.5291281851622512e-06),
+    ("men", "primary", 0.0959492610443391),
+    ("women", "primary", -0.08765595808421614),
+    ("men", "common", 0.13746203807316928),
+    ("women", "common", -0.0435181751266627),
 ]
 
 
@@ -31,6 +31,8 @@ def test_release_equations(sex, family, target):
     path = example(sex, family)
     values = read_json(path)
     assert bill([t["metric"] for t in f["terms"]]) == sorted(values)
+    profile = read_json(ROOT / "examples/synthetic.json")[sex]
+    assert values == {k: profile[k] for k in f["fields"]}
     assert abs(score(sex, values, family) - target) < 1e-13
     out = subprocess.run(
         [
@@ -55,14 +57,15 @@ def test_release_equations(sex, family, target):
     assert math.fsum(d["contributions"].values()) == d["score"]
     assert d["extrapolated"] == []
     assert not {"age", "dob", "birthday", "year", "sex", "wave"} & values.keys()
+    key = next(iter(values))
     for bad in (
         {**values, "age": 34},
         {},
-        {**values, "albumin": False},
-        {**values, "rdw": float("nan")},
-        {**values, "rdw": 10**500},
-        {**values, "urine_creatinine": 0},
-        {**values, "waist": 1e6},
+        {**values, key: False},
+        {**values, key: float("nan")},
+        {**values, key: 10**500},
+        {**values, key: -1},
+        {**values, "sbp": 120},
     ):
         with pytest.raises(ValueError):
             evaluate(f, bad)
@@ -84,12 +87,13 @@ def test_invalid_input():
         score("men", {**read_json(example("men", "primary")), "a1c": 101})
     for side in ("men", "women"):
         with pytest.raises(ValueError):
-            score(side, {**read_json(example(side, "primary")), "height": 1e-310})
+            score(side, {**read_json(example(side, "primary")), "rbc": 1e-310})
 
 
 def test_sedimentation_rate_zero_is_an_extrapolated_observation():
-    f = formula("women")
-    values = read_json(example("women", "primary"))
+    # Use an actual published ESR term. This input failed the repeatability screen.
+    old = read_json(ROOT / "provenance/v2026-12-25.5/scoring.json")["women"]
+    f, values = old["formula"], old["example"]
     observed = evaluate(f, dict(values, esr=0))
     near = evaluate(f, dict(values, esr=1e-100))
     assert observed["score"] == near["score"]
@@ -117,6 +121,19 @@ def test_arm_and_derived_circumference_extrapolate_independently():
     assert [x["metric"] for x in direct["extrapolated"]] == [28]
     term = next(t for t in f["terms"] if t["metric"] == 6628)
     assert direct["contributions"][6628] == contribution(term, 15 - math.pi)
+
+
+def test_current_tape_readings_recompute_the_actual_ratio():
+    f = formula("women")
+    values = read_json(example("women", "primary"))
+    terms = {t["metric"]: t for t in f["terms"]}
+    # Two readings inside their training ranges can give an unfamiliar ratio.
+    result = evaluate(f, {**values, "waist": 50, "thigh": 90})
+    assert [x["metric"] for x in result["extrapolated"]] == [7048]
+    assert result["contributions"][7048] == contribution(terms[7048], 50 / 90)
+    assert result["contributions"][20] == contribution(terms[20], 50)
+    with pytest.warns(UserWarning, match="7048"):
+        assert math.isfinite(biological_age("women", {**values, "waist": 50, "thigh": 90}))
 
 
 def test_waist_and_ratio_extrapolate_independently():

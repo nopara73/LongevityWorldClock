@@ -1,7 +1,5 @@
 # Study design
 
-> This page describes the [v2026-12-27.7 clock](https://github.com/nopara73/LongevityWorldClock/tree/v2026-12-27.7). For the current screening through Step 13, see the [survival study](../research/README.md).
-
 We tested which readings were associated with survival after accounting for age. We then fitted a score to rank the order of deaths and converted that score to [reference years](years.md).
 
 The analysis is exploratory. We had already examined performance in both US evaluation samples when we made some of these choices. Prior knowledge also influenced our choice of candidate measurements and sources of advice. We fixed the equations before calculating the comparisons reported here. An independent study would need to collect all the required tests and evaluate the frozen equations on new participants.
@@ -20,7 +18,7 @@ The analysis is exploratory. We had already examined performance in both US eval
 Start with the [inventory](inventory.md) and keep the first exclusion and its reason. Add each later discovery to the inventory before applying the same sequence.
 
 1. Inventory candidate names and retain their sources.
-2. Define the objective quantities. Combine methods that measure the same thing, documenting which protocols can be used. Keep distinct capacities and contexts apart.
+2. Define the objective quantities. Combine methods that measure the same thing, documenting which protocols can be used. Keep distinct capacities, contexts and [estimating equations](estimates.md) apart when they would give meaningfully different results.
 3. Remove quantities requiring chronological age.
 4. Exclude [personal history](personal-history.md), including composites that need it. Past events may affect a measurement without entering its definition.
 5. Exclude [progression](progression.md) measured against the same person’s earlier condition. A rate estimated from present measurements can qualify even if the model learned from changes in a study population. Repeated readings can establish a typical level, variability or the response to a defined challenge.
@@ -32,6 +30,7 @@ Start with the [inventory](inventory.md) and keep the first exclusion and its re
 11. Check whether a measurement has usable records with age, sex, time observed and mortality status. Include patient studies. Treat discharge alive as censoring when the study stops there. Record methods, participation and coverage separately by sex. No minimum age span, death count, sample size or curve criterion applies at entry.
 12. Estimate the age-adjusted relationship with survival over all supported monthly durations. [Permutation testing](../research/methods.md) repeats the search. Apply Benjamini–Hochberg at 5% within each sex.
 13. Check the supported directions against [the recommendations from Step 9](../research/medical.md). Exclude a result only for contrary advice in an applicable population over the same range. We repeated the comparison independently and used the first reading for selection.
+14. Require [repeatability](repeatability.md) of every term and every input. Test the union of the two lists on pooled repeat visits and remove failures from each list. An input tested only as an ingredient cannot enter the model on its own.
 
 ## Developing the score
 

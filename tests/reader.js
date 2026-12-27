@@ -15,9 +15,9 @@ for (const k of Object.keys(raw)) checked(showEntry(k), "entry " + k);
 for (const k of Object.keys(measures)) checked(showMetric(k), "measurement " + k);
 for (const k of Object.keys(book.grouped.rows)) checked(showEntry(k), "grouped label " + k);
 for (const k of Object.keys(book.grouped.lookup)) checked(showMetric(k), "grouped measurement " + k);
-assert.equal(roundNames.length,13);
-assert.equal(book.rounds.length,13);
-assert.deepEqual(Object.values(book.positions).sort((a,b)=>a-b),Array.from({length:13},(_,i)=>i));
+assert.equal(roundNames.length,14);
+assert.equal(book.rounds.length,14);
+assert.deepEqual(Object.values(book.positions).sort((a,b)=>a-b),Array.from({length:14},(_,i)=>i));
 assert.match(showMetric(7044),/Step 4 · Personal history/);
 assert.doesNotMatch(showMetric(7044),/Step 5 · Progression/);
 assert.match(showMetric(7524),/Step 5 · Progression/);
@@ -29,7 +29,10 @@ for (const id of [6581,6582]) {
 }
 assert.match(showMetric(6462),/Step 12 · Mortality/);
 assert.match(showEntry(10179), /href="#entry\/13"/);
-assert.match(showEntry(10179), /does not make overnight readings interchangeable/);
+assert.match(showEntry(10179), /A resting daytime recording cannot supply this result/);
+assert.match(showEntry(10179), /href="#test\/7575/);
+assert.match(showMetric(7575), /Step 10 ·/);
+assert.doesNotMatch(showMetric(7575), /Step 11 ·/);
 assert.match(showEntry(10183), /first standardized weigh/);
 const sources = showDocs();
 checked(sources, "sources");
@@ -110,7 +113,7 @@ for (const row of laterRows) {
 }
 assert.match(catalogueGrid([["Vitals", 1]], "inventory/backfilled", "category", "defined"),
     /from=defined&amp;category=Vitals/);
-assert.deepEqual(book.chapters.map(c => c.filters), [...Array.from({length:13}, (_, i) => [i]), ...Array.from({length:9},()=>[])]);
+assert.deepEqual(book.chapters.map(c => c.filters), [...Array.from({length:14}, (_, i) => [i]), ...Array.from({length:8},()=>[])]);
 assert.match(showEntry(9206), /href="#test\/7"/);
 assert.match(showEntry(9206), /href="#test\/8"/);
 assert.match(showEntry(13), /href="#entry\/9038"/);
@@ -124,14 +127,14 @@ assert.match(showEntry(9556), /Out · Step 10 · Reviews/);
 assert.deepEqual(book.chapters.flatMap((c,i)=>c.group?[i+1]:[]),[1,3,9,11,15]);
 assert.equal(publicView("r12/kept?sex=women"), "step-13/kept?sex=women");
 assert.equal(catRows(gateIx.data,"either","new").length,book.newReviews.length);
-assert.deepEqual(book.chapters.slice(roundNames.length).map(c=>c.view), ["step-14","joint","gaps","groups","fit","panel","bends","results","years"]);
+assert.deepEqual(book.chapters.slice(roundNames.length).map(c=>c.view), ["joint","gaps","groups","fit","panel","bends","results","years"]);
 const repeatLosses = painfulLosses("repeatability");
 assert.match(repeatLosses, /<summary>Painful losses<\/summary>/);
 assert.match(repeatLosses, /href="#test\/\d+"/);
 for (const [, key] of repeatLosses.matchAll(/href="#test\/(\d+)"/g)) {
     assert.notEqual(book.repeats[key].decision, "retain");
 }
-for (const group of ["kept", "below", "insufficient", "untested", "inputs", "tested", "all"]) {
+for (const group of ["kept", "lost", "selected", "below", "insufficient", "untested", "inputs", "tested", "all"]) {
     const html = repeatVisits(group);
     checked(html, "Step 14 " + group);
     assert.ok(html.includes(repeatLosses));
@@ -142,6 +145,8 @@ for (const group of ["kept", "below", "insufficient", "untested", "inputs", "tes
     const expected = Object.keys(book.repeats).filter(k => {
         const decision = book.repeats[k].decision;
         if (group === "all") return true;
+        if (group === "lost") return decision !== "retain";
+        if (group === "selected") return people.some(s => book.models[s].example.terms.some(t => t.metric === Number(k)));
         if (group === "tested") return decision !== "untested";
         return decision === (group === "kept" ? "retain" : group);
     });
@@ -152,7 +157,7 @@ for (const group of ["kept", "below", "insufficient", "untested", "inputs", "tes
     }
     assert.match(html, /Step 14 · Repeatability/);
     assert.match(html, /href="#joint"/);
-    assert.doesNotMatch(html, /\?sex=|\/men"|\/women"/);
+    for (const side of people) assert.ok(html.includes('href="#step-14/' + group + '?sex=' + side + '"'));
 }
 const extraTests = repeatVisits("readings");
 checked(extraTests, "Step 14 input tests");
@@ -167,12 +172,12 @@ for (const [key, r] of Object.entries(book.repeats)) {
         assert.equal(item.decision !== "retain", r.blocked_by.includes(i));
     }
 }
-assert.match(showMetric(7077), /href="#step-14\/inputs"/);
+assert.match(showMetric(7077), /href="#step-14\/inputs\?sex=(men|women)"/);
 assert.match(showMetric(7082), /href="#test\/85"/);
 assert.match(showMetric(7082), /href="#test\/94"/);
 assert.match(showMetric(7082), /href="#step-14\/readings"/);
-assert.match(showMetric(107), /href="#step-14\/insufficient"/);
-assert.match(showMetric(30), /href="#step-14\/untested"/);
+assert.match(showMetric(107), /href="#step-14\/insufficient\?sex=(men|women)"/);
+assert.match(showMetric(30), /href="#step-14\/untested\?sex=(men|women)"/);
 assert.equal(chapterLabel("joint","Inputs"), "Step 15 · Inputs");
 assert.equal(chapterLabel("years","Reference years"), "Step 22 · Reference years");
 for (const {page} of book.chapters.slice(1, roundNames.length)) {
@@ -271,8 +276,26 @@ for (const side of people) {
     const data = book.models[side];
     const participants = book.participation[side];
     const joint = byModel(side, data);
-    const passed = catRows(gateIx.consistency, side, "kept");
-    assert.ok(joint.includes("<strong>" + passed.length + "</strong><small>Passed individually"));
+    const passed = catRows(gateIx.repeatability, side, "kept");
+    for (const choice of ["kept", "selected", "lost", "all"]) {
+        const printed = repeatVisits(choice, side).match(/<tbody>(.*?)<\/tbody>/s)[1];
+        const actual = Array.from(printed.matchAll(/<tr><td[^>]*><a href="#test\/(\d+)"/g), m => Number(m[1]));
+        const expected = catRows(gateIx.repeatability, side, choice).map(r => r.id);
+        assert.deepEqual(actual.sort(), expected.sort());
+    }
+    for (const m of allMetrics) {
+        const t = m[side]?.mortality;
+        if (!t) continue;
+        const view = later(m, side);
+        assert.equal(view.includes("Step 14 · Repeatability"), t.pass13 === true);
+        const qualified = !!t.pass13 && book.repeats[m.metric].decision === "retain";
+        assert.equal(view.includes("See this term in the calculation") || view.includes("See the joint selection"), qualified);
+        if (t.pass13 && !qualified) {
+            assert.equal(m[side].exit, gateIx.repeatability);
+            assert.ok(showMetric(m.metric, side).includes('#step-14/lost?sex=' + side));
+        }
+    }
+    assert.ok(joint.includes("<strong>" + passed.length + "</strong><small>Passed Step 14"));
     for (const {id} of passed) {
         if (!data.path.panels.full.ids.includes(id)) {
             assert.ok(joint.includes(tex(measures[id][side].reason)), side + " set aside " + id);
@@ -295,7 +318,7 @@ for (const side of people) {
             assert.ok(robustnessPage.includes(dec(t.estimates.all.c)));
         }
     }
-    const chosen = catRows(gateIx.consistency, side, "selected").map((v) => v.id);
+    const chosen = catRows(gateIx.repeatability, side, "selected").map((v) => v.id);
     assert.deepEqual(chosen.sort(), data.example.terms.map((t) => t.metric).sort());
     for (const view of [
         byModel,

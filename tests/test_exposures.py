@@ -277,8 +277,10 @@ def test_historical_paired_updates_belong_to_their_own_edition():
 
 def test_measurement_guide_tracks_the_actual_arrays():
     body = measurements(Study())
-    common, grouped = body.split("| Also needed for men |")
-    men, women = grouped.split("| Also needed for women |")
+    assert "| Also needed for men |" not in body
+    common, women = body.split("| Also needed for women |")
+    men = ""
+    assert "mid-arm muscle circumference" in body.lower() and "mean red cell volume" in body.lower()
     for side, more in (("men", men), ("women", women.split("## Shared")[0])):
         cells = [
             tuple(c.strip() for c in line.split("|")[1:3])

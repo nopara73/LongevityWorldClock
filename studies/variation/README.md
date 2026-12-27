@@ -2,11 +2,11 @@
 
 **[Step 14 · Eliminate unreliable measurements](step-14.md)**
 
-We compare each person’s first reading and the population median as predictions for the same repeat visit. We pool the sexes and make one decision per biomarker. **34 of 102 qualify.** We excluded 5 combinations that passed their own test because at least one [required reading](decisions-14.md#required-readings) did not pass. Another 7 beat the target without enough statistical support. For 38, the first result cut the error by half or less. For 18, we lacked usable pairs.
+We compare each person’s first reading and the population median as predictions for the same repeat visit. We pool the sexes and make one decision per biomarker. **34 of 102 qualify.** We excluded 5 combinations that passed their own test because at least one [required reading](decisions-14.md#required-readings) did not pass. Another 7 beat the target without enough statistical support. For 39, the first result cut the error by half or less. For 17, we lacked usable pairs.
 
 [All 102 decisions](decisions-14.md) · [Retained IDs](retained-14.json) · [Grip strength](step-14.md#grip-strength) · [Breakdown of exclusions](step-14.md#breakdown-of-exclusions) · [Timing check](step-14.md#does-the-interval-matter)
 
-The [main study](../../README.md#what-makes-a-longevity-biomarker) reports this test separately. The [published equations](../../docs/model.md) use the sex-specific candidates from [Step 13](../../research/retained-13.md).
+We applied these results to the [Step 13 lists](../../research/decisions.md). Only biomarkers that passed this test along with every input were eligible for [panel selection](../../docs/model.md).
 
 ## Reproduce Step 14
 
@@ -156,4 +156,4 @@ The [independent agreement check](check_first_pass.py) uses a different rank imp
 python -m studies.variation.check_cox .artifacts/variation/run64.json
 ~~~
 
-The [six-estimate snapshot](results.jsonl) and [first-pass snapshot](first-pass.jsonl) contain aggregate results only. Their first lines identify the input and numerical checks. The proposed decisions never replace the Step 13 handoff to the published clocks.
+The [six-estimate snapshot](results.jsonl) and [first-pass snapshot](first-pass.jsonl) contain aggregate results only. Their first lines identify the input and numerical checks. These exploratory decisions are archived separately. Fitting uses the [Step 14 decisions](decisions-14.md) for both biomarkers and their inputs.

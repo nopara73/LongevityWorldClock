@@ -75,12 +75,16 @@ def release_tag(info):
 
 def released():
     """Join the screened quantities to the fitted panel, after the source audit."""
+    from lwc.eligibility import checked_gate
     from lwc.inputs import REPLACED
     from lwc.trace import sex_record
+    from studies.variation import step14
 
     info = read_json(DATA.parent / "release.json")
     e = Evidence(info, info["clock"])
-    eligible = read_json(RESULTS / "eligibility.json")
+    eligible = checked_gate()
+    e.repeats = step14.load()
+    repeats = {r["metric"]: r for r in e.repeats["rows"]}
     separate = {(r["metric"], r["sex"]) for r in eligible["tests"] if r.get("separate")}
     panels = {
         side: read_json(RESULTS / f"path-primary-{side}.json")["panels"]
@@ -105,7 +109,7 @@ def released():
                     repeat=b["judgment"],
                     second=b["reason"],
                 )
-            d = sex_record(k, available, t, evidence, panels[side])
+            d = sex_record(k, available, t, evidence, repeats.get(k), panels[side])
             if d["exit"] == "joint":
                 d["replace"] = REPLACED[k][0]
             rec[side] = d

@@ -67,7 +67,7 @@ def pages(info, study):
         "docs/measurements.md": measurements(study),
         "docs/clocks.md": clocks.comparison_notes(study),
         **guide.guide(info, study),
-        "docs/eligibility.md": ledger.appendix(study),
+        "docs/eligibility.md": ledger.appendix(study, info),
         "docs/data-search.md": ledger.search(study, info),
         "docs/criteria.md": ledger.criteria(study),
         "docs/access-changes.md": ledger.access_changes(study),

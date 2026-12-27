@@ -429,6 +429,7 @@ function reasonShort(m, i, sex) {
         return mark(strength(t) + " partial R²", t.predicts ? "keep" : "cut") +
             `<span class="sub">${fmt(t.winning.month)} months · q ${prob(t.q)}</span>`;
     }
+    if (i === gateIx.repeatability) return repeatResult(book.repeats[m.metric]);
     return mark(alignment[t.judgment], t.pass13 ? "keep" : "cut") +
         '<span class="sub">' + tex(t.decision) + "</span>";
 }
@@ -461,6 +462,7 @@ function quick(i) {
         [["test/6462", "Resting HRV"], ["test/52", "Leg press 1RM"], ["test/884","Cognition"]],
         [["test/53/men","Men’s grip"], ["test/93", "Calculated LDL"], ["test/98","ApoB"]],
         [["test/31", "Waist-to-height ratio"], ["test/109", "Creatinine"], ["test/9", "Resting pulse"]],
+        [["test/106", "Red cell distribution width"], ["test/7", "Systolic pressure"], ["test/7077", "Fatty Liver Index"]],
     ];
     return '<p class="share">Follow an example · ' + examples[i].map(([path, text]) => pathLink(path, text)).join(" · ") + '</p>';
 }
@@ -545,7 +547,7 @@ function catRows(i, sex, view) {
             if (i === gateIx.data && view === "new") return book.newReviews.includes(m.metric);
             if (i === gateIx.mortality && view === "insufficient")
                 return (sex === "either" ? people : [sex]).some((s) => m[s].mortality && m[s].mortality.p == null);
-            if (i === gateIx.consistency && view === "selected")
+            if (i === gateIx.repeatability && view === "selected")
                 return (sex === "either" ? people : [sex]).some((s) => m[s].exit === null);
             return true;
         })
@@ -741,7 +743,6 @@ function browserPage(i, choice, params) {
     if (i === gateIx.access) views.push(["unverified", "Access unverified"]);
     if (i === gateIx.recognition) views.push(["proxy","Established proxies"]);
     if (i === gateIx.mortality) views.push(["insufficient","Too little information"]);
-    if (i === gateIx.consistency) views.push(["selected", "In the clock"]);
     // Keep the archived comparisons addressable without mixing them into the study.
     const archiveView = (i === 0 && ["rechecked"].includes(choice)) ||
         (i === 1 && choice === "added") || (i === gateIx.data && choice === "new");
@@ -1208,6 +1209,17 @@ function later(m, sex) {
             further(book.screening+"#review/"+m.metric+"/"+sex,"Review the numerical comparisons"));
     }
     if (t.pass13) {
+        const repeat = book.repeats[m.metric];
+        const passed = repeat.decision === "retain";
+        const group = (passed ? "kept" : repeat.decision) + "?sex=" + sex;
+        let details = repeat.q == null ? tex(repeat.gap) :
+            fmt(repeat.n) + " pairs · Error reduction " + pct(repeat.reduction, 2) +
+            " · Adjusted p " + prob(repeat.q);
+        if (!passed && repeat.q != null) details += "<p>" + tex(d.reason) + "</p>";
+        details += "<p>" + pathLink(repeatChapter.view + "/" + group, "Compare repeat visits") + "</p>";
+        if (repeat.inputs.length) details += repeatInputs(repeat);
+        h += rowT(gateIx.repeatability, passed, details);
+        if (!passed) return h;
         const reason =
             d.exit === "joint" || d.exit === "separate"
                 ? tex(d.reason) + (d.replace ? " " + metricLink(d.replace, "Retained version") : "")
@@ -1239,6 +1251,9 @@ function later(m, sex) {
 }
 const repeatGroups = {
     kept: ["Retained", (r) => r.decision === "retain"],
+    lost: ["Excluded", (r) => r.decision !== "retain"],
+    selected: ["In the clock", (r, k, sex) => r.decision === "retain" &&
+        (sex === "either" ? people : [sex]).some((s) => measures[k][s].exit === null)],
     inputs: ["Excluded by an input", (r) => r.decision === "inputs"],
     insufficient: ["Inconclusive", (r) => r.decision === "insufficient"],
     below: ["≤ 50%", (r) => r.decision === "below"],
@@ -1264,14 +1279,17 @@ function repeatInputs(r) {
             return [inputLink(k), fmt(item.n), pct(item.reduction, 2), prob(item.q), repeatResult(item, true)];
         }), [1, 2, 3]);
 }
-function repeatVisits(view) {
+function repeatVisits(view, side) {
     const {view: route, title} = repeatChapter;
     const counts = book.repeatCounts;
     const extra = view === "readings";
     const group = Object.hasOwn(repeatGroups, view) ? view : "kept";
-    const pairs = Object.entries(book.repeats);
+    const eligibleSex = (k) => people.filter((s) => measures[k][s]?.mortality?.pass13);
+    const sex = !extra && people.includes(side) ? side : "either";
+    const query = sex === "either" ? "" : "?sex=" + sex;
+    const pairs = Object.entries(book.repeats).filter(([k]) => sex === "either" || eligibleSex(k).includes(sex));
     const readings = Object.entries(book.extraReadings);
-    const rows = (extra ? readings : pairs.filter(([, r]) => repeatGroups[group][1](r))).sort(([, a], [, b]) =>
+    const rows = (extra ? readings : pairs.filter(([k, r]) => repeatGroups[group][1](r, k, sex))).sort(([, a], [, b]) =>
         (b.reduction ?? -Infinity) - (a.reduction ?? -Infinity) || a.name.localeCompare(b.name));
     let h = step(chapterLabel(route, repeatChapter.label), title,
         "How much better can we predict your next test result if we know your previous one? Compared with guessing the population median, your first reading has to eliminate more error than it leaves behind. We test whether the reduction exceeds 50% after accounting for multiple comparisons. A combination and every reading it uses must pass.");
@@ -1279,9 +1297,17 @@ function repeatVisits(view) {
         ["Candidates", counts.total], ["Tested", counts.tested], ["Above 50%", counts.above],
         ["Passed own test", counts.supported], ["Retained", counts.retain],
     ]);
-    h += painfulLosses(repeatChapter.page);
+    const countsBySex = book.bySex["r" + gateIx.repeatability];
+    h += "<p>After applying this test to each sex’s list, " + countsBySex.men +
+        " candidates remain for men and " + countsBySex.women + " for women. " +
+        countsBySex.both + " qualify in both groups.</p>";
+    h += quick(gateIx.repeatability) + painfulLosses(repeatChapter.page);
+    if (!extra) h += choose(["either", ...people].map((s) => [
+        route + "/" + group + (s === "either" ? "" : "?sex=" + s),
+        sideName(s) + " · " + countsBySex[s] + " retained", sex === s,
+    ]), "Candidates entering the clock");
     const choices = Object.entries(repeatGroups).map(([key, [label, accepts]]) => [
-        route + "/" + key, label + " · " + pairs.filter(([, r]) => accepts(r)).length, !extra && key === group,
+        route + "/" + key + query, label + " · " + pairs.filter(([k, r]) => accepts(r, k, sex)).length, !extra && key === group,
     ]);
     choices.push([route + "/readings", "Additional readings · " + readings.length, extra]);
     h += choose(choices, "Repeatability decisions");
@@ -1290,19 +1316,22 @@ function repeatVisits(view) {
     } else if (group === "inputs") {
         h += "<p>Each combination passed its own test. The last column shows which readings ruled it out.</p>";
     }
+    if (group === "selected") h += "<p>These terms also survived the panel search. The labels show which equation uses each term.</p>";
     if (group === "untested") {
         h += table(["Biomarker", "Missing evidence"], rows.map(([k, r]) => [metricLink(k, r.name), tex(r.gap)]));
     } else {
         h += "<p>Both errors are averages for the same people. The grip studies use their own first-visit interquartile range as the unit. We pooled both sexes and all short-term intervals.</p>";
         h += table(["Biomarker", "Reduction", "Adjusted p", "Pairs", "Error using median", "Error using first reading", "Decision"],
             rows.map(([k, r]) => [
-                (extra ? tex(r.name) : metricLink(k, r.name)) + (r.n == null ? "" : ' <span class="sub">' + tex(r.unit) + "</span>"),
+                (extra ? tex(r.name) : metricLink(k, r.name) +
+                    (r.decision === "retain" ? ' <span class="sub">' +
+                        eligibleSex(k).filter((s) => (sex === "either" || s === sex) && (group !== "selected" || measures[k][s].exit === null)).map((s) => pathLink("test/" + k + "/" + s, sideName(s))).join(" · ") + "</span>" : "")) + (r.n == null ? "" : ' <span class="sub">' + tex(r.unit) + "</span>"),
                 pct(r.reduction, 2), prob(r.q), fmt(r.n), val(r.population_mae), val(r.personal_mae),
                 r.q == null && !extra ? pathLink(route + "/untested", "Untested") : repeatResult(r, extra),
             ]), [1, 2, 3, 4, 5]);
     }
     h += "<p>" + docLink("repeatability", "Method and examples") +
-        " · The published equations use the sex-specific candidates from Step 13.</p>";
+        " · " + pathLink("joint/men", "Men’s candidates") + " · " + pathLink("joint/women", "Women’s candidates") + "</p>";
     return h + pages([publicView("r12"), "Medical evidence"], ["joint", methodNames.joint]);
 }
 function showMetric(k, which) {
@@ -1315,18 +1344,10 @@ function showMetric(k, which) {
     }
     if (!m) return book.grouped.lookup[k] ? sourceMember(book.grouped.rows[book.grouped.lookup[k]]) : missingPage();
     let h = initial(m);
-    const repeat = book.repeats[k];
     if (book.extraReadings[k]) {
         const item = book.extraReadings[k];
         h += "<p>" + pathLink(repeatChapter.view + "/readings", "Step 14 · Input only") +
             " · " + repeatResult(item, true) + (item.q == null ? "" : " · Error reduction " + pct(item.reduction, 2)) + "</p>";
-    }
-    if (repeat) {
-        const group = repeat.decision === "retain" ? "kept" : repeat.decision;
-        h += "<p>" + pathLink(repeatChapter.view + "/" + group, chapterLabel(repeatChapter.view, repeatChapter.label)) +
-            " · " + repeatResult(repeat) + (repeat.q == null ? "" :
-                " · Error reduction " + pct(repeat.reduction, 2) + " · Adjusted p " + prob(repeat.q)) + "</p>";
-        if (repeat.inputs.length) h += repeatInputs(repeat);
     }
     if (m.men) {
         const group = people.includes(which) ? [which] : people;
@@ -1346,15 +1367,12 @@ function showMetric(k, which) {
                 "We found no usable records connecting this measurement to individual follow-up for either sex. Other datasets may exist.",
             );
     }
-    return (
-        h +
-        pages(
-            chapters[0],
-            m.exit
-                ? ["r" + m.exit, "Other decisions · " + roundNames[m.exit]]
-                : ["joint", "Compare finalists"],
-        )
-    );
+    const exit = people.includes(which) && m[which] ? m[which].exit : m.exit;
+    const query = people.includes(which) && exit >= gateIx.data ? "?sex=" + which : "";
+    return h + pages(chapters[0], Number.isInteger(exit)
+        ? ["r" + exit + "/lost" + query, "Other decisions · " + roundNames[exit]]
+        : ["joint" + (people.includes(which) ? "/" + which : ""), "Compare finalists"]);
+
 }
 function showDocs() {
     const counts = countsBy(

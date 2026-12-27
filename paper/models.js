@@ -8,16 +8,16 @@ const markVars = (fields) => fields.map((f) => mark(fieldName(f))).join(" ");
 function byModel(s, d) {
     const panel = d.path.panels.small;
     const full = d.path.panels.full;
-    const prior = Object.values(measures).filter((m) => m[s]?.mortality?.pass13);
+    const prior = Object.values(measures).filter((m) => m[s]?.mortality?.pass13 && book.repeats[m.metric]?.decision === "retain");
     const pick = prior.filter((m) => !full.ids.includes(m.metric));
     const all = [...prior].sort((a,b) => fullname(a.metric).localeCompare(fullname(b.metric)));
     let h = step(
         chapterLabel("joint", "Inputs"),
         "How many measurements would the full model take?",
-        "We fitted the published equations using the Step 13 candidates. Waist and height give us a third number, their ratio. We count the two readings once each.",
+        "We start with every biomarker that passed through Step 14 for this sex. Waist and height give us a third number, their ratio. We count the two readings once each.",
     );
     h += bar("What entered the model", [
-        ["Passed individually", prior.length],
+        ["Passed Step 14", prior.length],
         ["Joint terms", full.ids.length],
         ["Readings behind them", full.fields.length],
         ["Selected readings", panel.fields.length],

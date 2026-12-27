@@ -97,6 +97,9 @@ def candidate_inputs():
     actual = {k: sha256(ROOT / k) for k in frozen if k.startswith("results/")}
     actual.update({p.relative_to(ROOT).as_posix(): sha256(p) for p in EVIDENCE.glob("*.json*")})
 
+    for relative in ("research/results/screening.json", "studies/variation/step14.jsonl"):
+        actual[relative] = sha256(ROOT / relative)
+
     def prior_result(data):
         return {k: v for k, v in data.items() if k.startswith("results/")}
 
@@ -114,8 +117,11 @@ def candidate_examples(dest):
     """Use the same fictional people across panels. Write only inside the replica."""
     fixed = read_json(ROOT / "examples" / "synthetic.json")
     for side in ("men", "women"):
-        fields = read_json(dest / "results" / f"formula-primary-{side}.json")["fields"]
-        write_json(dest / "examples" / f"{side}.json", {k: fixed[side][k] for k in fields})
+        for family, prefix in (("primary", ""), ("common", "common-")):
+            fields = read_json(dest / "results" / f"formula-{family}-{side}.json")["fields"]
+            write_json(
+                dest / "examples" / f"{prefix}{side}.json", {k: fixed[side][k] for k in fields}
+            )
 
 
 def run(
@@ -153,12 +159,22 @@ def run(
     shutil.copytree(ROOT / "provenance", dest / "provenance")
     (dest / "research" / "results").mkdir(parents=True)
     (dest / "results").mkdir()
-    # The acquisition register is a frozen input, not a second eligibility test.
-    for filename in ("results/screening.json", "research/results/screening.json"):
+    # Revalidate the two linked filters, including the ingredient tests, in
+    # the isolated fit without copying participant data from other projects.
+    for folder in ("research", "studies", "studies/variation"):
+        (dest / folder).mkdir(parents=True, exist_ok=True)
+        for path in (ROOT / folder).glob("*.py"):
+            shutil.copyfile(path, dest / folder / path.name)
+    for filename in (
+        "results/screening.json",
+        "research/results/screening.json",
+        "research/release.json",
+        "studies/variation/step14.jsonl",
+        "studies/variation/retained-14.json",
+    ):
         shutil.copyfile(ROOT / filename, dest / filename)
     (dest / "examples").mkdir()
-    for side in ("men", "women"):
-        file = ROOT / "examples" / f"{side}.json"
+    for file in (ROOT / "examples").glob("*.json"):
         shutil.copyfile(file, dest / "examples" / file.name)
     store = dest / "data"
     raw = store / "raw"

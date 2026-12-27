@@ -128,7 +128,7 @@ TIPS = {
     "lymphocytes": "Use the absolute lymphocyte count from the same blood count. A percentage has different units.",
     "iron": "Use serum iron. Ferritin and transferrin saturation are different tests.",
     "chloride": "Use serum chloride. The number is the same in mEq/L and mmol/L.",
-    "creatinine": "Use serum creatinine. The urine measurement has its own field.",
+    "creatinine": "Use the creatinine concentration in blood serum.",
     "urate": "Look for uric acid or urate on your blood report.",
     "hdl": "Use HDL cholesterol. LDL and total cholesterol have their own values.",
     "ggt": "Look for GGT or gamma-GT. Use the enzyme activity in units per litre.",

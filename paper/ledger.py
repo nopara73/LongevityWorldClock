@@ -14,20 +14,18 @@ def criteria(study):
 
     rows = [
         "# How the candidate list narrowed",
-        "Each row links to the rule and its evidence. Until Step 2 we count individual names. Steps 11–13 test each sex separately and count each biomarker once if it qualifies in either. Step 14 pools both sexes.",
+        "Each row links to the rule and its evidence. Until Step 2 we count individual names. Steps 11–13 test each sex separately and count each biomarker once if it qualifies in either. Step 14 pools repeat visits, then removes unreliable measurements from each list.",
         "| Step | Men | Women | Retained |\n|---|---:|---:|---:|",
     ]
-    for i, (name, slug) in enumerate(STEPS[:13], 1):
-        record = study.evidence.count(i)
+    for i, (name, slug) in enumerate(STEPS[: len(FILTERS)], 1):
+        record = study.sex_counts[f"r{i - 1}"] if i >= 11 else study.evidence.count(i)
         count = record["either"]
         assert count == study.survivors[i - 1]
         rows[-1] += (
             f"\n| [{i}. {name}]({slug}.md) | {record.get('men', '—')} | {record.get('women', '—')} | {count:,} |"
         )
-    name, slug = STEPS[13]
-    rows[-1] += f"\n| [14. {name}]({slug}.md) | — | — | {study.repeat_counts['retain']:,} |"
     rows += [
-        "The published equations use the candidates from Step 13.",
+        "Every candidate for a clock passed all 14 steps for that sex. Each input to a formula also had to pass the repeatability test.",
         "[Individual decisions](eligibility.md) · [Fitting the score](fitting.md) · [Study design](analysis-plan.md)",
     ]
     return "\n\n".join(rows) + "\n"
@@ -99,19 +97,21 @@ def href(url):
     return url.replace("(", "%28").replace(")", "%29").replace(" ", "%20")
 
 
-def appendix(study):
+def appendix(study, info):
     from research.records import probability
+
+    from .metadata import reader
 
     e = study.evidence
     blocks = [
         "# From the mortality test to the equations",
-        "Each row follows one linked measurement. The adjusted p-value accounts for trying different durations and testing many biomarkers. A dash means there was too little information for a test. Open a measurement for its survival curve and the evidence for the decision.",
-        "[All candidates reaching the data search](data-search.md) · [Statistical methods](../research/methods.md) · [Recommendation passages](../research/medical.md)",
+        "Each row follows one linked measurement. The adjusted p-value covers the mortality test. Step 14 shows how much the first result reduced the error in predicting the repeat visit. A dash means the test was unavailable or the measurement had already fallen out. Open a measurement to see all its decisions for that sex.",
+        "[All candidates reaching the data search](data-search.md) · [Statistical methods](../research/methods.md) · [Recommendation passages](../research/medical.md) · [Repeat visits and ingredients](../studies/variation/decisions-14.md)",
     ]
     for i, side in enumerate(SIDES, 1):
         rows = [
-            "| Measurement | Records | Deaths | Adjusted p | Direction check | Result |",
-            "|---|---:|---:|---:|---|---|",
+            "| Measurement | Records | Deaths | Adjusted p | Direction check | Step 14 reduction | Result |",
+            "|---|---:|---:|---:|---|---:|---|",
         ]
         for k in sorted(e.set(11, i), key=lambda k: study.names[k].casefold()):
             t = study.single[i, k]
@@ -119,9 +119,13 @@ def appendix(study):
             verdict = disposition(m[side])
             title = cell(m["name"])
             p = probability(t["q"]) if t["p"] is not None else "—"
-            link = e.url + f"#metric/{k}"
+            link = reader(info, f"test/{k}/{side}")
+            paired = study.retest[k].get("pooled") if t["pass13"] else None
+            reduction = (
+                f"{paired['reduction']:.1%}" if paired and paired["reduction"] is not None else "—"
+            )
             rows.append(
-                f"| [{title}]({link}) | {t['n']:,} | {t['deaths']:,} | {p} | {t.get('judgment') or '—'} | {cell(verdict)} |"
+                f"| [{title}]({link}) | {t['n']:,} | {t['deaths']:,} | {p} | {t.get('judgment') or '—'} | {reduction} | {cell(verdict)} |"
             )
         blocks += [f"## {side.title()}", "\n".join(rows)]
     return "\n\n".join(blocks) + "\n"

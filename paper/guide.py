@@ -375,7 +375,7 @@ def guide(info, study, *, screening=None):
 
     section("behavior-review", behavior.report(study, c, link, complete=complete))
     section("routes", routes.report(study, c, link))
-    section("estimates", routes.estimates(c, link, screening))
+    section("estimates", routes.estimates(c, link, screening, study.eligible if complete else None))
     if not complete:
         return files
     from research import articles
@@ -422,7 +422,9 @@ def guide(info, study, *, screening=None):
     )
     fractions = [r["synthetic_fraction"] for r in women["reference"]["annual"]]
     rankings = [r for side in SIDES for r in study.reference[side]["all_pairs"].values()]
-    if any(r["changed"] for r in rankings):
+    if sum(r["changed"] for r in rankings) != 1 or not all(
+        r["changed"] == r["resolved_ties"] and r["max_resolved_gap"] < 1e-12 for r in rankings
+    ):
         raise ValueError("Check precision of the age ranking")
     forced = [
         f"{LABELS[int(k)][0]} · {s} ({n:,})"
@@ -489,7 +491,7 @@ def guide(info, study, *, screening=None):
 
     We used age to build the reference groups. Once we fixed the scale, we needed only the person’s sex and complete measurements to calculate their result.
 
-    We checked {sum(r["pairs"] for r in rankings):,} pairs across both test samples. Before rounding for display, converting to years preserved the order of every pair.
+    We checked {sum(r["pairs"] for r in rankings):,} pairs across both test samples. Converting to years never reversed their order. One pair tied when we compared scores to 12 decimal places but differed at that precision in years. Rounding the ages to one decimal created {sum(r["rounded_ties"] for r in rankings):,} ties.
 
     Check the estimates · {sides("recovery")}
 
@@ -543,11 +545,12 @@ def guide(info, study, *, screening=None):
     # Count names at Step 1. At Step 2 a second method ceases to be an independent entry.
     family_rows = [x for x in c["raw"].values() if "family" in x]
     added_passes = [additions] + [
-        sum(v["exit"] is None or v["exit"] > i for v in added_tests) for i in range(1, len(FILTERS))
+        sum(v["exit"] is None or v["exit"] > i for v in added_tests)
+        for i in range(1, len(FILTERS) if complete else 13)
     ]
     changes = "".join(
-        f"| {link('r' + str(i), name)} | {added_passes[i - 1] - added_passes[i]} | {added_passes[i]} |\n"
-        for i, name in enumerate(FILTERS[1:], 1)
+        f"| {link('step-' + str(i + 1), name)} | {added_passes[i - 1] - added_passes[i]} | {added_passes[i]} |\n"
+        for i, name in enumerate(FILTERS[1 : len(added_passes)], 1)
     )
 
     def fam_row(x):

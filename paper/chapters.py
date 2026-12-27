@@ -8,7 +8,7 @@ from .study import SIDES, interval
 
 
 def repeatability(info, study):
-    """Explain the pooled filter before returning to the published model."""
+    """Apply the pooled repeat-visit test to both lists before fitting."""
     counts, rows = study.repeat_counts, study.retest
     extra = {r["metric"]: r for r in study.repeats["auxiliary"]}
     rdw = rows[106]
@@ -91,7 +91,7 @@ We couldn’t judge repeatability for the [{counts["untested"]} biomarkers witho
 
 [All {counts["total"]} decisions]({url}/all) · [Breakdown of exclusions](../studies/variation/step-14.md#breakdown-of-exclusions) · [Data and reproduction instructions](../studies/variation/README.md#reproduce-step-14)
 
-The published equations use the sex-specific candidates from [Step 13](direction.md). This pooled test tells us how well a reading predicts a repeat visit. It does not establish that changing the reading will improve health.
+We removed unreliable measurements from each sex’s [Step 13 list](direction.md). That leaves [**{len(study.eligible["men"])} candidates for men**]({url}/kept?sex=men) and [**{len(study.eligible["women"])} for women**]({url}/kept?sex=women).
 
 [Next → {TITLES["model"]}](model.md)
 """
@@ -133,7 +133,7 @@ def joint(info, study):
         pools.append(
             [
                 side.title(),
-                study.screening["consistent"][side],
+                len(study.eligible[side]),
                 len(p["ids"]),
                 len(p["fields"]),
                 p["complete_train"],
@@ -142,25 +142,22 @@ def joint(info, study):
     chapter(
         "model",
         [
-            "We fitted the published equations from the sex-specific lists at [Step 13](direction.md). The [repeatability test](repeatability.md) evaluates those candidates separately.",
+            "How many readings would we need to calculate every biomarker that passed [Step 14](repeatability.md)?",
             "A woman with an 80 cm waist and a height of 160 cm has a waist-to-height ratio of **0.50**. From the same two numbers we can estimate her relative fat mass at **76 − 20 ÷ 0.50 = 36%**.",
-            "Those two indices always put women in the same order. We gave them one place in the model, using waist-to-height ratio. Waist circumference itself can still tell us something different.",
-            "The reverse happens too. A single urine albumin-to-creatinine ratio requires two laboratory readings.",
+            f"Those two indices always put women in the same order. We used the waist-to-height ratio to represent both. That’s why [relative fat mass]({reader(info, 'test/6636/women')}) has no separate term. Waist circumference itself can still tell us something different.",
+            "The reverse happens too. To calculate a waist-to-thigh ratio you need two tape measurements.",
             "**We count the numbers you have to supply.** If several calculations use your height, it counts once.",
             table(
-                "Sex | Passed Step 13 | Distinct terms | Readings needed | People with all readings in training",
+                "Sex | Passed Step 14 | Distinct terms | Readings needed | People with all readings in training",
                 pools,
             ),
             "Nobody supplied every reading in the full set. If we required complete records, we couldn’t even start comparing panels.",
-            "### Why two qualifying measurements in women have no term of their own",
-            f"[Relative fat mass]({reader(info, 'test/6636/women')}) gives the same ranking as waist-to-height ratio. We counted the ratio once.",
-            f"[Transferrin]({reader(info, 'test/1454/women')}) passed the individual test in just {study.single[2, 1454]['n']} women. All had blood drawn for this test after the day of hospital admission. We could follow each woman from her blood draw, but we couldn’t combine that later result with her measurements on admission.",
             "[Follow each measurement into the model](eligibility.md) · [Units and protocols](measurements.md)",
         ],
     )
 
     fg = women["factors"]
-    i, j, k = (fg["ids"].index(x) for x in (20, 135, 123))
+    i, j, k = (fg["ids"].index(x) for x in (53, 29, 28))
     assert not fg["overlap"][i][j]
     hidden = []
     for side in SIDES:
@@ -178,19 +175,19 @@ def joint(info, study):
                     *(f"{r[method]['mae']:.3f}" for method in ("zero", "psd", "conditional")),
                 ]
             )
-    bp = next(r for r in men["audit"]["one_test"] if r["metric"] == 7)
-    c = bp["performance"]["estimates"]
+    grip = next(r for r in men["audit"]["one_test"] if r["metric"] == 53)
+    c = grip["performance"]["estimates"]
     chapter(
         "missing",
         [
-            "No woman in the training sample had both a waist measurement and a blood test called erythrocyte sedimentation rate (ESR). How could we estimate the relationship between them?",
-            f"We had **{fg['overlap'][i][k]:,}** women with both waist and serum albumin, and **{fg['overlap'][j][k]:,}** with both ESR and albumin. Albumin gave us one link between the two groups. Combining all the links suggested a correlation of **{fg['completed'][i][j]:.2f}** between waist and ESR.",
+            "We had grip strength for some women and thigh circumference for others. No woman in the training sample had both readings.",
+            f"We had **{fg['overlap'][i][k]:,}** women with both grip strength and upper arm circumference, and **{fg['overlap'][j][k]:,}** with both thigh and upper arm circumference. The arm measurement gave us a link between the groups. Combining all the links, we estimated a correlation of **{fg['completed'][i][j]:.2f}** between grip strength and thigh circumference.",
             "### How close did we get?",
             "We hid correlations we could measure, then tried three ways to recover them. We assumed zero, made the smallest adjustments needed to fit the correlations together, or used links through shared tests. The table gives the average absolute error. Smaller is better.",
             table("Sex | Hidden | Entries | Assume zero | Adjust together | Shared tests", hidden),
             "For a missing test, we estimated a range of plausible readings from the tests that person did have. We averaged the score contributions across that range. On a U-shaped curve, a single average reading can hide risk at both ends.",
             "### What an estimate can borrow",
-            f"We hid systolic blood pressure in men. The correlation between measured and estimated pressure was **{bp['corr']:.2f}**. Yet pressure ranked **{c['small']['c']:.1%}** of comparable pairs correctly when measured and **{c['hidden']['c']:.1%}** when estimated. Other readings used to estimate pressure carry survival information of their own.",
+            f"We hid the men’s grip results. The estimates correlated **{grip['corr']:.2f}** with the measured values. Grip strength ranked **{c['small']['c']:.1%}** of comparable pairs correctly when measured and **{c['hidden']['c']:.1%}** when estimated. The other readings used to estimate grip can carry survival information of their own.",
             "That is why we report results on complete records separately. **The calculator requires every input.**",
             "[How we estimate missing values](fitting.md#fit-two-correlation-matrices-on-each-training-sample)",
         ],
@@ -260,6 +257,13 @@ def joint(info, study):
         ]
         if links:
             omitted.append(f"**{side.title()}** · " + ", ".join(links))
+    grip_folds = [
+        next(r["n"] for r in study[side]["path"]["stability"] if r["metric"] == 53)
+        for side in SIDES
+    ]
+    selected = [{t["metric"] for t in study[side]["formula"]["terms"]} for side in SIDES]
+    if any(84 not in terms or 53 in terms for terms in selected):
+        raise ValueError("Refresh the examples from the panel search")
     target = 0.5 + 0.95 * (path["full_oof"] - 0.5)
     chapter(
         "panel",
@@ -272,9 +276,8 @@ def joint(info, study):
             "The search tried promising combinations and swaps. A smaller combination may exist. We also used the development records to screen individual biomarkers, so we checked the chosen panels again on people held out from the start.",
             "[Every budget and input list](full-results.md) · [Selected readings](measurements.md)",
             "### Finalists left out of the shorter equations",
-            "Triceps skinfold illustrates how a result can depend on the sample. Together with arm circumference, it lets us estimate arm muscle circumference. Four of the five training panels for men used both the skinfold and the muscle estimate. The search on all the training records kept arm circumference alone.",
-            "Hand grip predicted mortality in both sexes. Neither shorter equation needed it to reach the target. The same happened with the triglyceride–glucose index multiplied by waist-to-height ratio. A test can be informative on its own and still miss the cut when it competes with combinations of other tests.",
-            "The following biomarkers made at least one of the five training panels at the chosen budget. The counts show how often.",
+            f"Grip strength passed every filter for both sexes. At the chosen budget, it appeared in {grip_folds[0]} of five training panels for men and {grip_folds[1]} of five for women. Peak expiratory flow made both final equations.",
+            "The following biomarkers appeared in at least one training panel at that budget but missed the final cut. The counts show how often they appeared.",
             *omitted,
         ],
     )
@@ -309,17 +312,19 @@ def joint(info, study):
     all_tests = []
     for side in SIDES:
         d = study[side]
-        v = d["audit"]["measured"]
-        measured.append(
-            [
-                side.title(),
-                study.n_inputs(side),
-                f"{v['n']:,}",
-                f"{v['deaths']:,}",
-                f"{v['pairs']:,}",
-                interval(v["estimates"].get("small")),
-            ]
-        )
+        for which, label in (("audit", "Internal"), ("later", "Later")):
+            v = d[which]["measured"]
+            measured.append(
+                [
+                    side.title(),
+                    label,
+                    study.n_inputs(side),
+                    f"{v['n']:,}",
+                    f"{v['deaths']:,}",
+                    f"{v['pairs']:,}",
+                    interval(v["estimates"].get("small")),
+                ]
+            )
         for key, label in [("audit", "Internal"), ("later", "Later surveys")]:
             a = d[key]
             v = a["all"]
@@ -346,17 +351,18 @@ def joint(info, study):
         missing = ", ".join(
             f"[{study.names[j]}]({reader(info, f'test/{j}/{side}')})" for j in group["omitted"]
         )
-        partial.append(
-            [
-                side.title(),
-                len(group["fields"]),
-                missing or "None",
-                f"{tested['n']:,}",
-                f"{tested['deaths']:,}",
-                interval(tested["estimates"].get("observed_sum")),
-                interval(tested["estimates"].get("reconstructed")),
-            ]
-        )
+        if group["omitted"]:
+            partial.append(
+                [
+                    side.title(),
+                    len(group["fields"]),
+                    missing or "None",
+                    f"{tested['n']:,}",
+                    f"{tested['deaths']:,}",
+                    interval(tested["estimates"].get("observed_sum")),
+                    interval(tested["estimates"].get("reconstructed")),
+                ]
+            )
         k, observed, t = study.least_observed(side)
         win = t["winning"]
         sparse.append(
@@ -373,24 +379,27 @@ def joint(info, study):
         [
             "We set aside people before fitting the equations. The most direct test uses only those who supplied every reading the calculator asks for.",
             "### With every input measured",
-            table("Sex | Inputs | People | Deaths | Pairs | C (95% interval)", measured),
-            "A dash means there were no usable comparisons. Where no one had a complete set of readings, performance of the complete equation remains unknown.",
-            "### How much can we check directly?",
-            "We took the largest part of each equation measured together in development. On held-out people with those readings, we compared that sum with the result after estimating the missing terms. We kept the fitted coefficients fixed.",
-            table(
-                "Sex | Measured inputs | Terms omitted | People | Deaths | Measured part C (95% interval) | With estimates C (95% interval)",
-                partial,
+            table("Sex | Sample | Inputs | People | Deaths | Pairs | C (95% interval)", measured),
+            f"A dash means there were no usable comparisons. [Inspect the complete records for men]({reader(info, 'direct/men')}) or [women]({reader(info, 'direct/women')}).",
+            *(
+                [
+                    "### How much can we check directly?",
+                    "We took the largest part of each equation measured together in development. On held-out people with those readings, we compared that sum with the result after estimating the missing terms. We kept the fitted coefficients fixed.",
+                    table(
+                        "Sex | Measured inputs | Terms omitted | People | Deaths | Measured part C (95% interval) | With estimates C (95% interval)",
+                        partial,
+                    ),
+                    "The partial sums have no conversion to years.",
+                ]
+                if partial
+                else []
             ),
-            f"The partial sums have no conversion to years. Compare the same pairs in [men]({reader(info, 'direct/men')}) and [women]({reader(info, 'direct/women')}).",
             "### The least observed term in each equation",
-            "Step 12 can use a test taken after admission. To learn how the tests fit together we need them at the same visit. The last two columns refer to the follow-up window selected in Step 12.",
+            "Some terms rely on far fewer readings than others. The middle column counts people with a reading in the joint training sample. The last two refer to the follow-up window selected in Step 12.",
             table(
                 "Sex | Biomarker | Measured at joint training visit | Deaths in Step 12 | Months",
                 sparse,
             ),
-            "Prothrombin time came from a single hospital cohort. With so few observations its contribution could be unstable. An estimate from other tests cannot tell us how well the actual measurement works in the general population."
-            if "pt" in men["formula"]["fields"]
-            else "",
             "### With missing readings estimated",
             "We could compare the selected panel with the full panel on the same people by using their other tests to fill gaps. The percentage estimates how many contributions to the selected equation came from missing readings.",
             table(

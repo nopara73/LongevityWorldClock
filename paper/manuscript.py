@@ -106,12 +106,10 @@ def front(doc, s):
 
 def ranking(doc, s):
     male, female = (s[side]["path"]["panels"]["full"] for side in SIDES)
-    if 31 not in female["ids"] or 6636 in female["ids"] or not s.single[2, 6636]["pass13"]:
+    if 31 not in female["ids"] or 6636 in female["ids"] or 6636 not in s.eligible["women"]:
         raise ValueError("Check the relative fat mass example")
-    if s.catalogue["metrics"][1454]["women"]["exit"] != "separate":
-        raise ValueError("Check the transferrin example")
-    if len(male["ids"]) != s.screening["consistent"]["men"]:
-        raise ValueError("Check which qualifying measurements entered the men’s panel")
+    if set(male["ids"]) != s.eligible["men"] or set(female["ids"]) != s.eligible["women"] - {6636}:
+        raise ValueError("Check which Step 14 candidates entered each full panel")
     y = doc.begin(
         header(15),
         "Counting the required measurements",
@@ -124,13 +122,12 @@ def ranking(doc, s):
         y,
         "Consider a woman 160 cm tall with an 80 cm waist. Her waist-to-height ratio is "
         "0.50. Relative fat mass estimates her body fat at 76 − 20 / 0.50 = 36%. One "
-        "number determines the other. We kept the ratio. Transferrin also passed in "
-        "women, but all their samples came after the admission day used for the panel.",
+        "number determines the other, so they give the same ranking. We kept the ratio.",
     )
     y = doc.para(
         y + 5,
-        f"All {len(male['ids'])} measurements that passed Step 13 in men entered their model. "
-        f"In women, {len(female['ids'])} of {s.screening['consistent']['women']} entered. The full panels required "
+        f"All {len(male['ids'])} biomarkers that passed Step 14 in men entered the full panel. "
+        f"In women, {len(female['ids'])} of {len(s.eligible['women'])} entered. The full panels required "
         f"{len(male['fields'])} distinct inputs in men and {len(female['fields'])} in women.",
     )
     y = doc.heading(y + 16, "Counting the measurements behind a formula")
@@ -150,9 +147,8 @@ def ranking(doc, s):
     )
     y = doc.para(
         y + 24,
-        "The reverse is possible too. A single term for the urine albumin-to-creatinine "
-        "ratio needs two concentrations from the same sample. We counted both. Our measure "
-        "of burden is the number of readings. Several can come from the same blood draw.",
+        "Both equations use hematocrit and red cell count. The average volume of a red cell "
+        "is calculated from those two numbers. That gives us three terms from two readings.",
     )
     y = doc.heading(y + 13, "The obstacle to a direct comparison")
     y = doc.para(
@@ -284,9 +280,9 @@ def fitting(doc, s):
     y = doc.heading(y + 14, "Why we fitted curves")
     y = doc.para(
         y,
-        "A rise from 90 to 100 mmHg can carry a different implication from a rise from 150 to "
-        "160 mmHg. We joined cubic segments at points called knots, allowing contributions "
-        "to turn or flatten. Step 13 checked each measurement by itself. In the combined score "
+        "A change in HbA1c from 5% to 6% can carry a different implication from a change "
+        "from 9% to 10%. We joined cubic segments at points called knots so each contribution "
+        "could turn or flatten. Step 12 tested each biomarker alone. In the combined score "
         "its contribution can look different because other tests carry some of the same information.",
     )
     y = doc.note(
@@ -323,16 +319,16 @@ def missing(doc, s):
         n = len(r["ids"])
         links.append(f"{r['n_unknown']} of {n * (n - 1) // 2:,}")
     data = s["women"]["factors"]
-    i, j, k = (data["ids"].index(x) for x in (20, 135, 123))
+    i, j, k = (data["ids"].index(x) for x in (53, 29, 28))
     if data["overlap"][i][j]:
         raise ValueError("Review the missing correlation example")
     y = doc.para(
         y,
         f"We had no direct estimates for {links[0]} correlations in men and {links[1]} in women. "
-        "No woman had both waist circumference and erythrocyte sedimentation rate (ESR) "
-        f"in training. We did have {data['overlap'][i][k]:,} women with waist and serum albumin "
-        f"and {data['overlap'][j][k]:,} with ESR and albumin. Using these and other overlaps "
-        f"we estimated a correlation of {data['completed'][i][j]:.2f} between waist and ESR. "
+        "No woman in training had both grip strength and thigh circumference recorded. "
+        f"We had upper arm circumference with grip strength for {data['overlap'][i][k]:,} women "
+        f"and with thigh circumference for {data['overlap'][j][k]:,}. These and other links "
+        f"gave an estimated correlation of {data['completed'][i][j]:.2f} between grip and thigh size. "
         "We checked this method by hiding correlations we could measure.",
     )
     y = doc.table_title(y + 11, "Mean absolute error in hidden correlations")
@@ -389,23 +385,23 @@ def missing(doc, s):
     for side, k, label in [
         ("men", 53, "Men · Grip"),
         ("men", 106, "Men · RDW"),
-        ("men", 7, "Men · Systolic BP"),
+        ("men", 84, "Men · Peak flow"),
         ("women", 84, "Women · Peak flow"),
-        ("women", 135, "Women · ESR"),
-        ("women", 7, "Women · Systolic BP"),
+        ("women", 106, "Women · RDW"),
+        ("women", 53, "Women · Grip"),
     ]:
         dot_axis(doc, s, y, k, side, label)
         y += 18
     y = doc.note(
         y + 4,
         "Filled dots show measured C, open dots estimated C. The tick marks chance. "
-        "RDW is red cell distribution width. ESR is erythrocyte sedimentation rate. BP is blood pressure.",
+        "RDW is red cell distribution width.",
     )
-    q = next(r for r in s["men"]["audit"]["one_test"] if r["metric"] == 7)
+    q = next(r for r in s["men"]["audit"]["one_test"] if r["metric"] == 53)
     c = q["performance"]["estimates"]
     doc.para(
         y + 6,
-        f"Estimated systolic pressure in men correlated {q['corr']:.2f} with measured pressure. "
+        f"Estimated grip strength in men correlated {q['corr']:.2f} with measured strength. "
         f"Concordance was {c['small']['c']:.3f} with measurements and {c['hidden']['c']:.3f} with estimates. "
         "A prediction made from other tests can carry information beyond the reading it replaces [13].",
     )
@@ -574,38 +570,39 @@ def direct(doc, s):
         "The 90% panels used common smoothing. The common-test models used a smaller pool with complete data. "
         "We required readings within the training ranges for the latter.",
     )
-    y = doc.table_title(y + 10, "The largest part measured together in development")
+    y = doc.table_title(y + 10, "Do any complete records require extrapolation?")
     rows = []
     for side in SIDES:
-        part = s.participation[side]["direct"]
-        test = part["results"]
+        test = s[side]["audit"]
+        inside = test["in_support"]
         rows.append(
             [
                 side.title(),
-                len(part["fields"]),
-                f"{test['n']:,}",
-                f"{test['deaths']:,}",
-                interval(test["estimates"].get("observed_sum")),
-                interval(test["estimates"].get("reconstructed")),
+                f"{test['measured']['n']:,}",
+                f"{inside['n']:,}",
+                f"{test['measured']['n'] - inside['n']:,}",
+                interval(inside["estimates"].get("small")),
             ]
         )
     y = doc.table(
         y - 4,
-        ["Sex", "Inputs", "People", "Deaths", "Measured part C", "With estimates C"],
+        ["Sex", "Complete", "Within range", "Outside range", "Within range C (95% CI)"],
         rows,
-        [54, 52, 54, 54, 153, 153],
+        [54, 78, 90, 94, 204],
+        right=[1, 2, 3, 4],
         fs=8.9,
         hs=8.2,
         rh=18,
     )
     y = doc.note(
         y + 14,
-        "On the same internal test pairs, we scored only the measured terms, then added estimates for the rest. Each C is the weighted fraction ranked correctly, with a 95% interval. The partial sum has no scale in years.",
+        "The calculator flags values beyond the range observed in training. Here we restrict the "
+        "internal test to people whose readings and calculated terms were all within range.",
     )
     bottom(
         doc,
         y,
-        ("Omitted terms and paired comparisons", doc.source("docs/performance.md")),
+        ("Performance and coverage", doc.source("docs/performance.md")),
         ("Input definitions", doc.source("docs/measurements.md")),
     )
 
@@ -826,16 +823,9 @@ def discussion(doc, s):
         "varies. Home meters and survey spirometers can also differ in technique and precision. "
         "Self-testing may give different results from an examination with trained staff.",
     )
-    k, measured, test = s.least_observed("men")
-    window = test["winning"]
     y = doc.para(
         y + 6,
-        f"Only {measured:,} men had prothrombin time at the joint training visit, all in one hospital cohort. "
-        f"The separate screen included {window['n']:,} men and {window['deaths']:,} "
-        f"{'death' if window['deaths'] == 1 else 'deaths'} by month {window['month']}. "
-        "This term may be particularly unstable outside hospital."
-        if k == 1064
-        else "A clinical diagnosis can affect both survival and which tests a person receives. "
+        "A clinical diagnosis can affect both survival and which tests a person receives. "
         "The observed relationships may differ in people without that diagnosis.",
     )
     y = doc.para(

@@ -146,7 +146,7 @@ Just point your clanker at this repository, tell it what you’d change and let 
         assert f"]({path})" in blocks[end + 2]
         assert pages[path].startswith("# " + STEPS[i - 1][0])
     assert tail[-3] == "### How do we build the clock?"
-    assert tail[-2] == "We fitted the published equations using the candidates from Step 13."
+    assert tail[-2] == "Both clocks require every biomarker and every input to pass Step 14."
     tail = tail[:-2] + tail[-1:]
     assert tail[::2] == [f"### {label}" for label in GROUPS.values()]
     assert [int(group.split(".", 1)[0]) for group in tail[1::2]] == [1, 3, 9, 11, 15]
@@ -382,15 +382,16 @@ def test_painful_losses_link_the_exact_decisions(study, pages):
     assert "#test/98" in pages["docs/screen.md"]
     assert "#test/93" in pages["docs/screen.md"]
     assert "#test/6636/women" in pages["docs/model.md"]
-    assert "#test/1454/women" in pages["docs/model.md"]
-    assert study.catalogue["metrics"][1454]["women"]["exit"] == "separate"
-    assert 7085 in study["women"]["path"]["panels"]["full"]["ids"]
+    assert study.catalogue["metrics"][1454]["women"]["exit"] == 11
+    assert study.catalogue["metrics"][7085]["women"]["exit"] == 11
+    assert "Passed Step 14" in pages["docs/model.md"]
     for side in SIDES:
         frequency = {r["metric"]: r for r in study[side]["path"]["stability"]}
-        assert all(frequency[k]["n"] == 0 and not frequency[k]["selected"] for k in (53, 7085))
-        if side == "men":
-            assert frequency[28]["selected"]
-            assert all(frequency[k]["n"] == 4 and not frequency[k]["selected"] for k in (474, 6628))
+        assert 53 in frequency and {7, 7085, 1454}.isdisjoint(frequency)
+        assert set(frequency) == set(study[side]["path"]["panels"]["full"]["ids"])
+        assert {r["metric"] for r in frequency.values() if r["selected"]} == {
+            t["metric"] for t in study[side]["formula"]["terms"]
+        }
         for r in study[side]["path"]["stability"]:
             if r["n"] and not r["selected"]:
                 assert f"#test/{r['metric']}/{side}" in pages["docs/panel.md"]
@@ -457,11 +458,13 @@ def test_recommendation_and_volition_history_stays_separate(study, pages):
     assert "/blob/v2026-12-25.5/docs/screen-history.md" in text
     assert f"| End of step | v2026-12-25.5 | {INFO['version']} |" in text
     prior = [*after["counts"], *[r["either"] for r in after["sex"]]]
-    for old, n in zip(prior, study.survivors, strict=True):
+    for old, n in zip(prior, study.survivors[:13], strict=True):
         assert f"| {old:,} | {n:,} | {n - old:+,} |" in text
     for side in SIDES:
         assert f"{INFO['version']} uses {study.n_inputs(side)}." in text
     assert "provenance/readout-comparison.json" in text
+    assert "provenance/reliability-comparison.json" in text
+    assert "v2026-12-27.7" in text
     assert "research/changes.md" in text
     assert "v2026-12-27.5" in text
     assert SOURCE_SPAN in study.editions["documents"]["edition"]
@@ -632,51 +635,42 @@ def test_live_and_versioned_calculator_links(artifacts, study, pages):
             r'<section class="(both|men|women)"[^>]+>(.*?)</section>', kit, re.S
         )
     }
-    assert sections == {
-        "both": {"spirometer", "blood", "urine", "tape", "watch", "pressure"},
-        "men": {"ecg"},
-        "women": {"caliper"},
-    }
-    assert "Peak flow meter" in kit and "Spirometry" not in kit
-    for item in set.union(*sections.values()):
-        assert html.count(f'id="icon-{item}"') == 1
-    for side in SIDES:
-        fields = set(study[side]["formula"]["fields"])
-        shared = {
-            "albumin",
-            "alp",
-            "arm",
-            "bun",
-            "crp",
-            "ggt",
+    # Check equipment against the readings actually needed by this release.
+    devices = {
+        "spirometer": {"pef", "fev1", "fvc"},
+        "tape": {"arm", "thigh", "waist", "hip", "height"},
+        "caliper": {"triceps", "suprailiac"},
+        "scale": {"mass"},
+        "grip": {"grip", "other_grip"},
+        "blood": {
+            "hb",
             "hct",
-            "pef",
-            "pulse",
             "rbc",
             "rdw",
-            "sbp",
-            "urine_albumin",
-            "urine_creatinine",
-            "wbc",
-        }
-        more = (
-            {
-                "dbp",
-                "esr",
-                "glucose",
-                "hb",
-                "hdl",
-                "iron",
-                "lymphocytes",
-                "triceps",
-                "urate",
-                "vitd",
-            }
-            if side == "women"
-            else {"a1c", "calcium", "ecg_rate", "qt", "total_protein"}
-        )
-        assert fields == shared | more
-        assert "seated" in html and "30 seconds" in html
+            "a1c",
+            "alp",
+            "ggt",
+            "creatinine",
+            "ferritin",
+            "urate",
+            "folate",
+        },
+    }
+    expected = {}
+    profiles = {side: set(study[side]["formula"]["fields"]) for side in SIDES}
+    for equipment, readings in devices.items():
+        use = [s for s in SIDES if profiles[s] & readings]
+        if use:
+            expected.setdefault("both" if len(use) == 2 else use[0], set()).add(equipment)
+    assert sections == expected
+    fields = set.union(*profiles.values())
+    assert fields <= set.union(*devices.values())
+    assert not fields.intersection({"sbp", "pulse", "albumin", "crp", "hdl", "fpg", "tg", "fev6"})
+    lung = fields & devices["spirometer"]
+    assert ("Peak flow meter" in kit) == (lung == {"pef"})
+    assert ("Spirometry" in kit) == bool(lung - {"pef"})
+    for item in set.union(*sections.values()):
+        assert html.count(f'id="icon-{item}"') == 1
     assert metadata.download(INFO, metadata.PDF) in html
     assert f"{metadata.BASE}/releases/tag/{INFO['version']}" in html
     assert 'content="no-referrer"' in html and "form-action 'none'" in html
@@ -769,6 +763,12 @@ def test_public_html_against_python(artifacts, study):
             dict(urine_albumin=3500, urine_creatinine=1),
             dict(hct=106),
             dict(fev1=0.1),
+            dict(grip=80),
+            dict(grip=30, other_grip=45),
+            dict(grip=45, other_grip=45),
+            dict(waist=50, thigh=90),
+            dict(waist=110, mass=70, height=175),
+            dict(fev1=6.0, fvc=5.0),
         ):
             if changes.keys() <= example.keys():
                 profiles.append(example | changes)
@@ -798,6 +798,13 @@ def test_public_html_against_python(artifacts, study):
                     candidate["albumin"] = (x - 5 * example["lymphocytes"]) / 10
                 elif k == 7414:
                     candidate["sbp"] = x + example["dbp"]
+                elif k == 7088:
+                    candidate["hip"] = (x + 18) * (example["height"] / 100) ** 1.5
+                elif k == 36:
+                    candidate["mass"] *= x / compute(k, example, d["sex"])
+                elif k == 7074:
+                    candidate["grip"] = x * 0.55
+                    candidate["other_grip"] = x * 0.45
                 elif k == 6628:
                     candidate["arm"] = x + math.pi * example["triceps"] / 10
                 elif k == 6626:
@@ -819,6 +826,7 @@ def test_public_html_against_python(artifacts, study):
                     ("albumin", "total_protein", 1),
                     ("dbp", "sbp", 30),
                     ("fev1", "fvc", 0),
+                    ("other_grip", "grip", 0),
                     ("lymphocytes", "wbc", 0),
                 ):
                     if low in candidate and high in candidate and candidate[low] >= candidate[high]:
@@ -1016,9 +1024,9 @@ def test_reference_pages(artifacts, study):
         assert f"{ref['annual'][2]['median']:.1f}" in scale
         assert f"{ref['slope']:.5f}" in scale
         assert f"{ref['complete']:,} of {ref['n']:,} {side}" in checks
-        assert ref["complete"] == (1463 if side == "men" else 0)
-        assert ref["checks"]["older"]["complete"] == (166 if side == "men" else 0)
-        assert ref["recovery"][side]["partial"] is (side == "women")
+        assert ref["complete"] == (6844 if side == "men" else 3833)
+        assert ref["checks"]["older"]["complete"] == (205 if side == "men" else 206)
+        assert ref["recovery"][side]["partial"] is False
         for row in ref["point_reference"]["readings"]:
             if row["before"] in (20, 40, 60, 80, 100, 120):
                 assert f"{d['scale'](row['score']):.2f}" in changes
@@ -1243,6 +1251,11 @@ def test_inventory_and_holdout_tables_agree_with_freeze(artifacts, study, pages)
                 assert f"{start} → {n:,} measurements" in body
         else:
             sex = study.sex_counts[f"r{i}"]
+            if i == 13:
+                assert sex["either"] == n == study.repeat_counts["retain"]
+                assert f"{sex['men']} candidates for men and {sex['women']} for women" in body
+                assert f"| {sex['men']} | {sex['women']} | {n} |" in appendix
+                continue
             assert sex == study.evidence.count(i + 1)
             if i == 11:
                 assert f"{sex['men']} {sex['women']} {n}" in body
@@ -1274,7 +1287,7 @@ def test_inventory_and_holdout_tables_agree_with_freeze(artifacts, study, pages)
         assert coverage["terms"] == len(study[side]["formula"]["terms"])
         chapter = pages["docs/performance.md"]
         assert (
-            f"| {side.title()} | {study.n_inputs(side)} | {observed['n']:,} | {observed['deaths']:,} | {observed['pairs']:,} |"
+            f"| {side.title()} | Internal | {study.n_inputs(side)} | {observed['n']:,} | {observed['deaths']:,} | {observed['pairs']:,} |"
             in chapter
         )
         n = study[side]["path"]["thresholds"]["90"]

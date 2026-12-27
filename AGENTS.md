@@ -12,7 +12,7 @@ Start with the question or requested change. Read only the relevant source and g
 
 In Step 2, separate estimates that use different information or can rank people differently. Keep equivalent expressions together. Apply the [identity rule](docs/research-rules.md#step-2-identities) to every group.
 
-Use the [verified screening](research/release.json) for the clock. Join Step 13 to the candidate panels by measurement and sex. Reconcile every term, exclusion, and equivalent quantity. Keep a searchable copy of each recommendation source with scope, access gaps, passages and checksums. Redistribute only permitted material. Preserve the [screening supplement](research/reproduce.md) and its archived Pages links with the full release.
+Use the [verified screening](research/release.json) for the clock. Before fitting either clock, intersect its sex-specific Step 13 survivors with Step 14. Every term and every underlying input must pass repeatability. Verify the exact sets through training, scoring and publication. Never bypass a filter or substitute counts for identity checks. Reconcile every term, exclusion, and equivalent quantity. Keep a searchable copy of each recommendation source with scope, access gaps, passages and checksums. Redistribute only permitted material. Preserve the [screening supplement](research/reproduce.md) and its archived Pages links with the full release.
 
 ## Painful losses
 

@@ -1,7 +1,5 @@
 """Canonical public chapters shared by the README, the reader and the paper."""
 
-from lwc.catalogue import CRITERIA
-
 # The key is the number of the first step in each group, as in a Markdown list.
 GROUPS = {
     1: "What qualifies as a biomarker?",
@@ -39,10 +37,9 @@ CHAPTERS = [
 STEPS = [(name, page) for name, page, _ in CHAPTERS]
 TITLES = {page: name for name, page in STEPS}
 NUMBER = {page: i for i, (_, page) in enumerate(STEPS, 1)}
-# The paired test pools sexes after the sex-specific screening. It has its own
-# results and no column in the original catalogue of model candidates.
-STEP_FOR = {i: i + 1 for i in range(len(CRITERIA))}
-FILTERS = tuple(label for _, _, label in CHAPTERS[: len(CRITERIA)])
+# Step 14 pools repeat visits, then removes failures from each sex's list.
+FILTERS = tuple(label for _, _, label in CHAPTERS[: NUMBER["repeatability"]])
+STEP_FOR = {i: i + 1 for i in range(len(FILTERS))}
 VIEWS = {
     "inventory": "inventory",
     "repeatability": f"step-{NUMBER['repeatability']}",

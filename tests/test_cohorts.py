@@ -162,33 +162,38 @@ def test_distributed_source_and_overlap_ledger(sex, side):
         r = result("reference")[side]["all_pairs"][label]
         target = checks[label]["all"]
         assert (r["n"], r["pairs"]) == (target["n"], target["pairs"])
-        assert r["changed"] == 0
-        assert r["years_c"] == r["score_c"] == pytest.approx(target["estimates"]["small"]["c"])
+        expected = int(side == "women" and label == "audit")
+        assert r["changed"] == r["resolved_ties"] == expected
+        assert (0 < r["max_resolved_gap"] < 1e-12) == bool(expected)
+        assert r["rounded_ties"] == r["display_changed"] + expected
+        assert r["score_c"] == pytest.approx(target["estimates"]["small"]["c"], abs=1e-12)
+        assert r["years_c"] == pytest.approx(r["score_c"], abs=2e-7 if expected else 1e-12)
         assert 0 <= r["display_changed"] <= r["pairs"]
     markers = trace["candidates"]
     from lwc.eligibility import SCREEN
 
     active = read_json(SCREEN)["tests"]
-    passed = {q["metric"] for q in active if q["pass13"] and q["sex"] == sex}
+    from studies.variation import step14
+
+    eligible = {q["metric"] for q in active if q["pass13"] and q["sex"] == sex}
+    passed = eligible & step14.selected(step14.load())
+    assert 7 in eligible - passed and 53 in passed
     gate = read_json(RESULTS / "eligibility.json")
     overlap = next(g for g in gate["overlap"] if g["sex"] == sex)
-    assert trace["separate"] == overlap["unpaired"] == ([1454] if sex == 2 else [])
-    if sex == 2:
-        iron = next(t for t in gate["tests"] if t["metric"] == 1454 and t["sex"] == sex)
-        assert iron["pass"] and iron["separate"] and iron["observed"] == 0
-        individual = next(r for r in active if r["metric"] == 1454 and r["sex"] == sex)
-        assert individual["pass13"] and individual["n"] == 8
-        assert "1454" not in markers
-    assert "7085" in markers
+    assert trace["separate"] == overlap["unpaired"] == []
+    assert {q["metric"] for q in gate["tests"] if q["sex"] == sex and q["pass"]} == passed
+    assert 7569 in eligible - passed
+    assert "1454" not in markers and "7085" not in markers
     for family in ("primary", "common", "sensitivity"):
         panel = result(f"path-{family}-{side}")["panels"]["full"]
         assert {71, 73, 75, 6480, 6481, 7066, 7285}.isdisjoint(panel["ids"])
         assert {"sleep", "waso", "sri", "duration_sd", "onset_sd", "midpoint_sd"}.isdisjoint(
             panel["fields"]
         )
-    # Non-US participants and a test unique to an early US survey can
-    # contribute even when the cognitive test in a clinical cohort fails.
-    assert samples["development"]["Utano-PD"]["n"] > 0
+    # Utano contributes to screening, but none of its readings cleared all
+    # gates for the joint analysis. The Costa Rican and Japanese surveys did.
+    assert samples["development"]["Utano-PD"]["n"] == 0
+    assert all(samples["development"][wave]["n"] > 0 for wave in ("CRELES-2005", "Nomura-2014"))
     assert ("20" in markers) == (sex == 2)
     if sex == 2:
         assert {"CRELES-2005", "CRELES-2010", "Nomura-2014"} <= set(markers["20"]["sources"])
@@ -201,7 +206,7 @@ def test_distributed_source_and_overlap_ledger(sex, side):
         == set(path["panels"]["full"]["ids"])
         == passed - collapsed - set(trace["separate"])
     )
-    assert "6645" not in markers and ("6603" in markers) == (sex == 2)
+    assert {"6645", "6603"}.isdisjoint(markers)
     assert {int(i) for i in trace["represented"]} == collapsed
     for v in trace["represented"].values():
         assert str(v[0]) in markers and v[1]
@@ -215,9 +220,9 @@ def test_distributed_source_and_overlap_ledger(sex, side):
         }
         for j, n in v["bridges"].items():
             assert markers[j]["bridges"][k] == n <= min(v["n"], markers[j]["n"])
-    assert set(markers["135"]["sources"]) == {"I-1971"}
-    assert {"7", "123"} <= set(markers["135"]["bridges"])
-    assert "20" not in markers["135"]["bridges"]
+    assert {"135", "7", "123"}.isdisjoint(markers)
+    assert "28" in markers["53"]["bridges"] and "28" in markers["29"]["bridges"]
+    assert "29" not in markers["53"]["bridges"]
     assert not any(trace["direct"]["omitted"].count(k) > 1 for k in trace["direct"]["omitted"])
     if not trace["direct"]["omitted"] and checks["audit"]["measured"]["pairs"]:
         assert trace["direct"]["results"]["estimates"]["observed_sum"]["c"] == pytest.approx(

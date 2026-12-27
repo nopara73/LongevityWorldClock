@@ -40,7 +40,7 @@ def test_same_duration_can_give_two_different_quantities():
     ledger = Ledger()
     for raw, target, decision in (
         (10127, 19, "alias"),
-        (10179, 6462, "alias"),
+        (10179, 7575, "retain"),
         (10180, 7561, "retain"),
         (10183, 7522, "alias"),
     ):
@@ -49,7 +49,7 @@ def test_same_duration_can_give_two_different_quantities():
         (row,) = ledger.quant[raw]
         assert (row["metric"], row["decision"]) == (target, decision)
         result = public_record(ledger.metric(target))
-        assert result["decisions"][5]["allow"] == (decision == "alias" and target != 7522)
+        assert result["decisions"][5]["allow"] == (target in (19, 7575))
     assert public_record(ledger.metric(6953))["exit"] == 4
     assert public_record(ledger.metric(64))["exit"] == 6
 
@@ -107,6 +107,11 @@ def test_no_change_to_an_unrelated_screening_decision():
     obj = read_json(ROOT / "provenance/edition-comparison.json")
     prior = obj["previous"]
     _, stages, _, _ = assessment()
+    # Recreate the historical membership before estimate-specific Step 2 identities.
+    aliases = read_json(ROOT / "provenance/estimator-aliases.json")["former_aliases"]
+    restored = {r["metric"] for r in aliases if r["decision"] == "retain"}
+    assert len(restored) == 61 and restored <= stages[1]
+    stages = [stages[0], *(step - restored for step in stages[1:])]
     delta = obj["from_previous"]
     old_counts = aligned(prior["counts"])
     assert len(stages) == len(CRITERIA) - 3 == len(delta)
@@ -140,6 +145,11 @@ def test_no_change_to_an_unrelated_screening_decision():
     assert not delta[0]["removed"]
     additions = set(delta[0]["added"])
     assert additions <= {r["raw"] for r in lines("inventory") if r.get("parent")}
-    actions = Counter(t["decision"] for t in lines("quantification") if t["raw"] in additions)
+    entries = {t["entry"] for t in aliases}
+    actions = Counter(
+        "alias" if t["entry"] in entries else t["decision"]
+        for t in lines("quantification")
+        if t["raw"] in additions
+    )
     assert actions["retain"] == len(delta[1]["added"])
     assert actions.total() == len(additions) == actions["retain"] + actions["alias"]

@@ -11,7 +11,7 @@ If we know your first result, how much closer can we get to your next one? We ma
 | Requirement | Biomarkers remaining |
 |---|---:|
 | [13 · Medical direction](../../research/retained-13.md) | 102 |
-| Comparable repeat readings | 84 |
+| Comparable repeat readings | 85 |
 | Estimated error reduction above 50% | 46 |
 | One-sided p ≤ 0.05 for a reduction above 50% | 40 |
 | Adjusted p ≤ 0.05 for the biomarker itself | 39 |
@@ -31,7 +31,7 @@ This comparison works even when results occupy a narrow range. A change of measu
 
 A formula can give repeatable results even when one of its inputs varies considerably. Knowing the previous Fatty Liver Index cut prediction error by 85.6%. Knowing the previous fasting triglyceride level cut its error by only 37.9%. We excluded the index because it requires that reading.
 
-We checked all [**34 combinations**](decisions-14.md#required-readings) against the readings in their formulas. Of the 39 biomarkers that passed their own test, [**5 lost at least one required reading**](decisions-14.md#excluded-by-an-input-5). We tested [**9 additional readings**](decisions-14.md#additional-input-tests) only as inputs.
+We checked all [**35 combinations**](decisions-14.md#required-readings) against the readings in their formulas. Of the 39 biomarkers that passed their own test, [**5 lost at least one required reading**](decisions-14.md#excluded-by-an-input-5). We tested [**9 additional readings**](decisions-14.md#additional-input-tests) only as inputs.
 
 ### Grip strength
 
@@ -61,7 +61,7 @@ The stronger and weaker hand maxima each passed, as did their sum. In the Santos
 | Triglyceride–glucose index (TyG) | 50.64% | 0.4009 | 0.9086 |
 | HDL cholesterol | 50.02% | 0.4963 | 1 |
 
-**38 estimates were at or below half.** Several families lost familiar measurements.
+**39 estimates were at or below half.** Several families lost familiar measurements.
 
 - **Glucose metabolism.** Hemoglobin A1c qualified at 67.7%. Fasting insulin reached 40.4%, HOMA-IR 44.4% and C-peptide 47.9%.
 - **Blood pressure and pulse.** The systolic and diastolic means reached 46.5% and 35.7%. Resting heart rate reached 18.2%.
@@ -70,7 +70,7 @@ The stronger and weaker hand maxima each passed, as did their sum. In the Santos
 - **Nutrition and iron.** Vitamin D reached 47.5%, vitamin B12 43.5% and homocysteine 28.9%. Ferritin qualified at 72.7%, while serum iron reached 8.4% and transferrin saturation 13.6%.
 - **Electrolytes.** For sodium (-5.9%) and bicarbonate (-10.2%), using the person’s first result increased average prediction error.
 
-**18 biomarkers could not be tested.** These include the ECG measurements, two-hour glucose, first-morning urine albumin and calf circumference. The [calf data](keep.md#calf-circumference) come from a different anatomical site or supply only summary correlations. We cannot reconstruct the two errors for each participant. The [full list](decisions-14.md#untested-18) explains each gap. Missing evidence cannot qualify a biomarker.
+**17 biomarkers could not be tested.** These include the ECG measurements, two-hour glucose, first-morning urine albumin and calf circumference. The [calf data](keep.md#calf-circumference) come from a different anatomical site or supply only summary correlations. We cannot reconstruct the two errors for each participant. The [full list](decisions-14.md#untested-17) explains each gap. Missing evidence cannot qualify a biomarker.
 
 ## How the test works
 

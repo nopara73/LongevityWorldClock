@@ -245,6 +245,13 @@ def validate(table, *, archived=False):
     stages = early(ROOT)
     uses = lookup("recognition")
     if archived:
+        # Replay former aliases without changing the original inventory rows.
+        aliases = read_json(ROOT / "provenance/estimator-aliases.json")["former_aliases"]
+        separated = {r["metric"] for r in aliases if r["decision"] == "retain"}
+        if not separated <= stages[1]:
+            raise ValueError("Unrecognized estimate in the alias history")
+        for step in stages[1:]:
+            step.difference_update(separated)
         # Reverse each narrowing only for the historical comparison.
         access = read_json(ROOT / "provenance/access-screen.json")
         rows = {r["metric"]: r for r in access["prior_ledger"]}

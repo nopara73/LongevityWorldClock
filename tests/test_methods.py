@@ -44,11 +44,12 @@ def test_identification_is_not_interchangeability():
     assert merged[558] == merged[687] == merged[718] == 9
     assert merged[528] == merged[529] == merged[742] == 7
     assert merged[1233] == 99 and ledger.metric(99)["exit"] == 6
-    assert merged[1224] == merged[1229] == merged[1230] == 93
-    assert merged[116] == 6706 and merged[6692] == 6693
+    independent = {93, 1224, 1229, 1230, 116, 6706, 6692, 6693, 6698, 6636}
+    assert independent <= ledger.stages[1]
+    assert independent.isdisjoint(merged)
     assert merged[942] == merged[943] == 64
     assert merged[6645] == 6603 and merged[6637] == 31
-    assert merged[7057] == merged[7195] == 6636
+    assert merged[7057] == 464 and merged[7195] == 234
     assert merged[7053] == 7054 and merged[6604] == 88 and merged[6643] == 87
     assert {53, 7074, 118, 1276, 97, 1235, 64, 6860} <= ledger.stages[1]
     for k, dest in merged.items():

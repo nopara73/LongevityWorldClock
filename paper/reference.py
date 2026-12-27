@@ -101,9 +101,9 @@ def worked(doc, s, side):
     )
     y = doc.note(
         y + 13,
-        "The sum uses unrounded contributions. Some readings enter several rows. "
-        "The urine albumin concentration contributes directly and through its ratio to urine creatinine."
-        if {118, 1239} <= d["demo"]["contributions"].keys()
+        "The sum uses unrounded contributions. Hematocrit and red cell count contribute directly "
+        "and through the mean volume of a red cell."
+        if {101, 102, 103} <= d["demo"]["contributions"].keys()
         else "The sum uses unrounded contributions. The linked equation shows how each calculated term uses the original readings.",
     )
     y = doc.heading(y + 11, "Converting the sum to years")
@@ -336,8 +336,12 @@ def recovery(doc, s):
     )
     y = doc.para(
         y,
-        "Where no complete profile existed, we used a subset of terms measured together. "
-        "We borrowed missing-test patterns within sex, giving more weight to nearby ages. "
+        (
+            "Where no complete profile existed, we used a subset of terms measured together. "
+            if any(panel["partial"] for _, panel in panels)
+            else "We started with complete profiles for both equations. "
+        )
+        + "We borrowed missing-test patterns within sex, giving more weight to nearby ages. "
         "Hiding a reading also hid ratios containing it.",
     )
     y = doc.para(
@@ -408,8 +412,13 @@ def recovery(doc, s):
     )
     y = doc.note(
         y + 14,
-        "For a complete panel the high score corresponds to 100 years with one estimate. With a subset "
-        "we use its 99.5th development percentile. We omit projection checks without full age coverage. "
+        "For a complete panel the high score corresponds to 100 years with one estimate. "
+        + (
+            "For a subset we use its 99.5th development percentile. "
+            if any(panel["partial"] for _, panel in panels)
+            else ""
+        )
+        + "We omit projection checks without full age coverage. "
         "These errors measure sensitivity to "
         "missing readings. They cannot establish the accuracy of extrapolation beyond 89.",
     )
@@ -444,8 +453,7 @@ def boundary_checks(doc, s):
     y = doc.begin(
         "Appendix    /    Reference checks",
         "Evidence at ages 18–19 and 80–89",
-        "We tested the mortality ranking just below and above the age range used to fit it. "
-        "We also checked how much the projected years depend on the assumed rate of change.",
+        "We tested ages outside the training range and varied the trend we project beyond 79.",
     )
     y = doc.para(
         y,
@@ -488,16 +496,14 @@ def boundary_checks(doc, s):
     y = doc.para(
         y + 6,
         f"At 18–19, {m['checks']['young']['over_80']:.1%} of men and {w['checks']['young']['over_80']:.1%} of women scored above 80 years, "
-        "with limited follow-up evidence at those ages. At 80–89 we used individually recorded ages. "
-        "We excluded grouped ages. Exact ages extended to 89 in NHANES III and 84 in 1999–2006.",
+        "with few deaths to test those estimates. We used exact ages up to 89 in NHANES III and 84 in 1999–2006.",
     )
     y = doc.para(
         y + 5,
         f"At 80–84 the median clock reading was {m['checks']['early80s']['median']:.1f} for men and "
         f"{w['checks']['early80s']['median']:.1f} for women. At 85–89 the medians were "
         f"{m['checks']['late80s']['median']:.1f} and {w['checks']['late80s']['median']:.1f} years. "
-        "These checks use a single score per person estimated without age. We have no "
-        "comparable observations after 89.",
+        "Each person contributed one score. We lack observations after 89.",
     )
     y = doc.table_title(y + 8, "Reference age at a fixed score of 2.00 under different projections")
     keys = ("published", "start_at_50", "start_at_65", "half_slope", "one_and_half_slope")
@@ -518,8 +524,7 @@ def boundary_checks(doc, s):
     )
     y = doc.note(
         y + 15,
-        "The first three columns vary the ages used to fit the trend. The last two change the "
-        "slope and rebuild the age-80 distribution. Slope changes leave survival rankings intact.",
+        "The last two columns use the 55–79 fit with a different slope to project the age-80 distribution.",
     )
     y = doc.para(
         y + 7,
@@ -528,21 +533,21 @@ def boundary_checks(doc, s):
     )
     y = doc.para(
         y + 7,
-        "We resampled survey clusters within strata [19] and refitted the scale, fixing the scores "
-        f"and draws. The 95% intervals for b were {m['slope_interval'][0]:.5f}–{m['slope_interval'][1]:.5f} "
-        f"for men and {w['slope_interval'][0]:.5f}–{w['slope_interval'][1]:.5f} for women. These intervals "
-        "omit model selection and uncertainty about the assumed shape after 79.",
+        "We resampled clusters within strata [19], keeping scores and draws fixed. The 95% slope intervals were "
+        f"{m['slope_interval'][0]:.5f}–{m['slope_interval'][1]:.5f} "
+        f"for men and {w['slope_interval'][0]:.5f}–{w['slope_interval'][1]:.5f} for women. They omit "
+        "model selection and uncertainty about the trend beyond 79.",
     )
     rankings = [t for r in (m, w) for t in r["all_pairs"].values()]
     pairs = sum(t["pairs"] for t in rankings)
     changed = sum(t["changed"] for t in rankings)
-    ties = sum(t["display_changed"] for t in rankings)
-    if changed:
+    ties = sum(t["rounded_ties"] for t in rankings)
+    if changed != 1 or sum(t["resolved_ties"] for t in rankings) != changed:
         raise ValueError("Revise the description of the score-to-age ordering")
     y = doc.note(
         y + 4,
-        f"Converting scores to years preserved the order of all {pairs:,} internal and later test pairs. "
-        f"Rounding to one decimal added {ties:,} ties. The projection beyond 79 remains an assumption.",
+        f"Across {pairs:,} pairs, conversion reversed no rankings and separated one tie at 12 decimal places. "
+        f"Rounding to one decimal added {ties:,} ties. Ages above 79 are projections.",
     )
     doc.text(
         L,

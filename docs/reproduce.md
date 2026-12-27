@@ -1,8 +1,6 @@
 # Reproduce the study
 
-> This page describes the [v2026-12-27.7 clock](https://github.com/nopara73/LongevityWorldClock/tree/v2026-12-27.7). For the current screening through Step 13, see the [survival study](../research/README.md).
-
-[Reproduce the screening](../research/reproduce.md) through Step 13. The clock runner verifies those results, takes the primary decisions for each sex, then fits the two equations and their reference scales in a private directory.
+[Reproduce the screening](../research/reproduce.md) through Step 13. Reproduce the [Step 14 tests](../studies/variation/README.md) whenever the eligible measurements, inputs, repeat visits or methods change. The clock runner verifies both decision sets, applies the repeatability results to each sex and fits the equations and reference scales in a private directory.
 
 ## Run the equations
 
@@ -21,7 +19,7 @@ The JSON result includes `extrapolated`. Each entry identifies the term, its act
 
 ## Rerun a changed step
 
-Compare IDs, methods and sources in the [active decision ledger](../research/decisions-9-11.jsonl), the [screen](../research/results/screening.json) and the [panel inputs](../results/eligibility.json). The files `results/screen.json`, `results/availability.json` and `results/screening.json` predate the source audit. They supply the base inventory and enrollment counts. Their exclusions and earlier tests do not select the panels.
+Compare IDs, methods and sources in the [active decision ledger](../research/decisions-9-11.jsonl), the [screen](../research/results/screening.json), the [repeatability decisions](../studies/variation/step14.jsonl) and the [panel inputs](../results/eligibility.json). The files `results/screen.json`, `results/availability.json` and `results/screening.json` predate the source audit. They supply the base inventory and enrollment counts. Their exclusions and earlier tests do not select the panels.
 
 Before reusing any analysis, verify that it receives the same measurements, protocols, source records, assignments to study groups and folds, settings and numerical methods. Check the sensitivity analyses separately. If anything differs or cannot be verified, rerun the affected analysis and follow its outputs forward. Only then update the [study and reference locks](../lwc/lock.py) and dependent checksums. Record the comparison and rebuild the publication even when the fitted equations stay the same.
 
@@ -62,7 +60,7 @@ The runner sets each numerical thread pool to one and executes the following mod
 | `lwc.waveform` | Process MUSIC resting ECGs and check beat detection against INCART annotations |
 | `lwc.measure` | Participant, measurement, protocol agreement and weight tables |
 | `lwc.age` | Availability of each linked measurement in each sex and partition |
-| `lwc.eligibility` | Apply the verified Step 13 decisions to the observed development network and resolve equivalent scales |
+| `lwc.eligibility` | Intersect Step 13 for each sex with the verified Step 14 results for each term and input, check overlap and resolve equivalent scales |
 | `lwc.train` | Correlation model, group penalties, search and fitted equations |
 | `lwc.controls` | Same-panel linear controls |
 | `lwc.curvature` | Five-fold comparison of smoothing settings for each primary term, then a joint refit |
@@ -118,14 +116,22 @@ The [numerical checks](../tests/test_reference_correction.py) include a literal 
 
 Use the code and data manifest from each [release tag](https://github.com/nopara73/LongevityWorldClock/releases). The [screening supplement](../research/release.json) fixes the decisions used here. Only compare fitted scores directly on the same people with the same risk sets, weighting and missing-data rules. Historical comparisons have their own procedures in the corresponding tags.
 
+The [repeatability comparison](../provenance/reliability-comparison.json) uses the last clock before Step 14 became a condition of fitting. Both editions report the repeat-visit results. Only the new one applies them to all training panels. After reproducing both releases, run the following command in the newer checkout using the older checkout and its private intermediate directory.
+
+```sh
+python -m lwc.compare_readings /path/to/v2026-12-27.7 /path/to/previous/data/intermediate output/reliability-comparison.json
+```
+
+The comparison verifies both equation and age locks, recovers each score on its original test population and checks that it reproduces the published concordance. It then restricts both fits to the same test participants and uses the newer development age weights for both. The age examples take their inputs from the same fictional profiles.
+
 The [Step 8 comparison](../provenance/readout-comparison.json) compares [v2026-12-27.6](https://github.com/nopara73/LongevityWorldClock/tree/v2026-12-27.6) with [v2026-12-27.5](https://github.com/nopara73/LongevityWorldClock/releases/tag/v2026-12-27.5). The [decision archive](../provenance/access-screen.json) identifies every removed reading. After reproducing the two editions, run this command in the v2026-12-27.6 checkout. Supply the previous checkout and its private intermediate directory. The command writes only aggregate results.
 
 ```sh
 python -m lwc.compare_readings /path/to/v2026-12-27.5 /path/to/previous/data/intermediate output/readout-comparison.json
 ```
 
-Compare the output with the published file. Both editions tested the combinations themselves. The [current rule](../studies/variation/step-14.md#combined-biomarkers) also tests their inputs. This separate check did not restrict the fitting pool.
+Compare the output with the published file. Both editions tested the combinations themselves. The [current rule](../studies/variation/step-14.md#combined-biomarkers) also tests their inputs. Through v2026-12-27.7 neither check restricted fitting. Both now apply before the first panel search.
 
 The [sleep revision](../provenance/sleep-comparison.json) compares the clock in [v2026-12-26.2](https://github.com/nopara73/LongevityWorldClock/releases/tag/v2026-12-26.2) with the refit after [screening-v2026-12-26.3](https://github.com/nopara73/LongevityWorldClock/releases/tag/screening-v2026-12-26.3). The file identifies both fits by the SHA-256 digest of their development lock. The [original decisions and enrollment](../provenance/sleep-screen.json) preserve the earlier exclusions and sample counts.
 
-We checked every retained value, sampling weight, follow-up record and fold assignment. The complete-case comparison family kept the same inputs and development fits. We repeated the primary and sensitivity searches, estimated missing values again, refit the curves and rebuilt both age scales. For each sex and test period, first reproduce each model’s published C-index with its own weights. Then intersect the participants, apply the revised development age weights to both sets of scores and compute the paired difference with [the survey design](../lwc/rank.py). Repeat on people with all selected terms observed in both models. A sample with no comparable pair has no estimated difference.
+We checked every retained value, sampling weight, follow-up record and fold assignment. In the historical access comparison, the complete-case comparison family kept the same inputs and development fits. We repeated the primary and sensitivity searches, estimated missing values again, refit the curves and rebuilt both age scales. For each sex and test period, first reproduce each model’s published C-index with its own weights. Then intersect the participants, apply the revised development age weights to both sets of scores and compute the paired difference with [the survey design](../lwc/rank.py). Repeat on people with all selected terms observed in both models. A sample with no comparable pair has no estimated difference.
