@@ -78,7 +78,7 @@ Of our {counts["total"]} remaining biomarkers, we could obtain repeated measurem
 
 We couldn’t judge repeatability for the [{counts["untested"]} biomarkers without comparable readings]({url}/untested). Among those we could test, [{counts["below"]} cut the error by 50% or less]({url}/below) and [{counts["insufficient"]} exceeded 50% without enough statistical support]({url}/insufficient).
 
-[Every decision]({url}/all) · [Further examples and calculations](../studies/variation/step-14.md#painful-losses) · [Data and reproduction instructions](../studies/variation/README.md#reproduce-step-14)
+[All {counts["total"]} decisions]({url}/all) · [Breakdown of exclusions](../studies/variation/step-14.md#breakdown-of-exclusions) · [Data and reproduction instructions](../studies/variation/README.md#reproduce-step-14)
 
 The published equations use the sex-specific candidates from [Step 13](direction.md). This pooled test tells us how well a reading predicts a repeat visit. It does not establish that changing the reading will improve health.
 

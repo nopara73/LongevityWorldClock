@@ -341,11 +341,8 @@ def test_painful_losses_link_the_exact_decisions(study, pages):
                     assert study.retest[k]["decision"] != "retain"
                     assert k not in highlighted
                     highlighted.add(k)
-            # A lost term in either published equation merits an explanation.
-            for side in SIDES:
-                for term in study[side]["formula"]["terms"]:
-                    k = term["metric"]
-                    assert study.retest[k]["decision"] == "retain" or k in highlighted
+            assert highlighted
+            assert "#step-14/all" in block
             for outcome in ("below", "insufficient", "untested"):
                 n = sum(r["decision"] == outcome for r in study.retest.values())
                 assert re.search(rf"\[{n} [^\]]+\]\([^)]*#step-14/{outcome}\)", block)

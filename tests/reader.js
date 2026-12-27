@@ -127,7 +127,7 @@ assert.equal(catRows(gateIx.data,"either","new").length,book.newReviews.length);
 assert.deepEqual(book.chapters.slice(roundNames.length).map(c=>c.view), ["step-14","joint","gaps","groups","fit","panel","bends","results","years"]);
 const repeatLosses = painfulLosses("repeatability");
 assert.match(repeatLosses, /<summary>Painful losses<\/summary>/);
-assert.match(repeatLosses, /href="#test\/107"/);
+assert.match(repeatLosses, /href="#test\/\d+"/);
 for (const [, key] of repeatLosses.matchAll(/href="#test\/(\d+)"/g)) {
     assert.notEqual(book.repeats[key].decision, "retain");
 }

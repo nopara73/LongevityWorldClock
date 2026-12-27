@@ -247,7 +247,7 @@ The [Santos workbook](https://doi.org/10.7717/peerj.17576/supp-3) covers women w
 
 Both grip measures qualify in the pooled test. In the Santos study alone the reductions exceeded half, but neither one-sided test cleared 0.05 (p = {study(53, "survivors")["p"]:.3f} and {study(7074, "survivors")["p"]:.3f}). The combined evidence covers at most two weeks. The [search for later measurements](keep.md#grip-strength-remains-open) found different protocols, including a dominant-hand test that cannot supply the maximum across both hands.
 
-## Painful losses
+## Breakdown of exclusions
 
 **{n["insufficient"]} estimates exceeded half without enough evidence to qualify.** Platelet count was the only loss at the correction stage. Fasting glucose had a larger estimated reduction and greater uncertainty. HDL cholesterol barely crossed the numerical boundary.
 

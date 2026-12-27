@@ -4,7 +4,7 @@
 
 We compare each person’s first reading with the population median as two predictions for the same repeat visit. We pool the sexes, use the original measurement scales and make one decision per biomarker. **41 of 105 qualify**, including both grip measures and red cell distribution width. Seven other estimates beat the target without enough statistical support. Thirty-nine fall at or below half and 18 lack usable pairs.
 
-[All 105 decisions](decisions-14.md) · [Retained IDs](retained-14.json) · [Grip strength](step-14.md#grip-strength) · [Painful losses](step-14.md#painful-losses) · [Timing check](step-14.md#does-the-interval-matter)
+[All 105 decisions](decisions-14.md) · [Retained IDs](retained-14.json) · [Grip strength](step-14.md#grip-strength) · [Breakdown of exclusions](step-14.md#breakdown-of-exclusions) · [Timing check](step-14.md#does-the-interval-matter)
 
 The [main study](../../README.md#what-makes-a-longevity-biomarker) reports this test as Step 14. The [published equations](../../docs/model.md) were fitted using the sex-specific candidates from [Step 13](../../research/retained-13.md).
 
