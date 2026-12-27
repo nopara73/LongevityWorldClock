@@ -9,7 +9,7 @@ from lwc.files import ROOT, lines, read_json
 from lwc.inputs import DERIVED, FIELDS, bill, ingredients
 from lwc.trace import Ledger
 
-from .exclusions import exclusions
+from .exclusions import exclusions, repeatability_losses
 from .explorer import payload
 from .metadata import BASE, CALCULATOR, PDF, RESEARCH, download, validate
 from .steps import FILTERS, TITLES, navigation
@@ -319,7 +319,9 @@ def for_readers(info, study):
             for k, r in study.retest.items()
         },
         repeatCounts=study.repeat_counts,
-        exclusions=exclusions(cat, through=11) | study.highlights,
+        exclusions=exclusions(cat, through=11)
+        | study.highlights
+        | {"repeatability": repeatability_losses(study.retest)},
         filters=FILTERS,
         positions=POSITION,
         rounds=[

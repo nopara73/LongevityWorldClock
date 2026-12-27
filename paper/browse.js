@@ -439,9 +439,10 @@ function painfulLosses(page, sex) {
         !people.includes(sex) || !group || group === "Both sexes" || group.toLowerCase() === sex
     );
     if (!rows.length) return "";
-    const items = rows.map(({path, name, reason, group}) => {
+    const items = rows.map(({path, name, related = [], reason, group}) => {
         const label = group && !people.includes(sex) ? ' <small>(' + tex(group.toLowerCase()) + ')</small>' : "";
-        return '<li>' + pathLink(path, tex(name)) + label + ' — ' + tex(reason) + '</li>';
+        const links = [{path, name}, ...related].map(item => pathLink(item.path, tex(item.name)));
+        return '<li>' + links.join(", ") + label + ' — ' + tex(reason) + '</li>';
     });
     return explain(tex(block.title), '<ul class="excluded">' + items.join("") + '</ul>');
 }
@@ -1262,6 +1263,7 @@ function repeatVisits(view) {
         ["Candidates", counts.total], ["Tested", counts.tested], ["Above 50%", counts.above],
         ["Before correction", counts.nominal], ["Retained", counts.retain],
     ]);
+    h += painfulLosses(repeatChapter.page);
     h += choose(Object.entries(repeatGroups).map(([key, [label, accepts]]) => [
         route + "/" + key, label + " · " + pairs.filter(([, r]) => accepts(r)).length, key === group,
     ]), "Repeatability decisions");

@@ -329,6 +329,23 @@ def test_painful_losses_link_the_exact_decisions(study, pages):
         page = pages[f"docs/{slug}.md"]
         if step == 14:
             block = page.split("## Painful losses\n\n", 1)[1]
+            lines = block.partition("\n\n")[0].splitlines()
+            assert lines[:2] == ["| Measurement | Why it fell out |", "|---|---|"]
+            highlighted = set()
+            for line in lines[2:]:
+                _, names, reason, _ = line.split("|")
+                ids = [int(k) for k in re.findall(r"#test/(\d+)\)", names)]
+                assert ids and reason.strip()
+                for k in ids:
+                    assert metadata.reader(INFO, f"test/{k}") in names
+                    assert study.retest[k]["decision"] != "retain"
+                    assert k not in highlighted
+                    highlighted.add(k)
+            # A lost term in either published equation merits an explanation.
+            for side in SIDES:
+                for term in study[side]["formula"]["terms"]:
+                    k = term["metric"]
+                    assert study.retest[k]["decision"] == "retain" or k in highlighted
             for outcome in ("below", "insufficient", "untested"):
                 n = sum(r["decision"] == outcome for r in study.retest.values())
                 assert re.search(rf"\[{n} [^\]]+\]\([^)]*#step-14/{outcome}\)", block)
@@ -884,6 +901,11 @@ def test_reader_matches_the_released_study(artifacts, study, pages):
         anchors.update(re.findall(re.escape(metadata.reader(INFO, "")) + r"([^\s)]+)", body))
     assert {"inventory", "step-13", "step-14/kept", "years/men", "years/women"} <= anchors
     assert edition["repeatCounts"] == study.repeat_counts
+    losses = pages["docs/repeatability.md"].split("## Painful losses\n\n", 1)[1]
+    for row in edition["exclusions"]["repeatability"]["rows"]:
+        assert row["reason"] in losses
+        for item in [row, *row["related"]]:
+            assert f"[{item['name']}]({metadata.reader(INFO, item['path'])})" in losses
     assert set(map(int, edition["repeats"])) == study.evidence.set(13, 1) | study.evidence.set(
         13, 2
     )

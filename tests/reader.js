@@ -125,17 +125,33 @@ assert.deepEqual(book.chapters.flatMap((c,i)=>c.group?[i+1]:[]),[1,3,9,11,15]);
 assert.equal(publicView("r12/kept?sex=women"), "step-13/kept?sex=women");
 assert.equal(catRows(gateIx.data,"either","new").length,book.newReviews.length);
 assert.deepEqual(book.chapters.slice(roundNames.length).map(c=>c.view), ["step-14","joint","gaps","groups","fit","panel","bends","results","years"]);
-for (const [group, count] of Object.entries({kept:41, below:39, insufficient:7, untested:18, tested:87, all:105})) {
+const repeatLosses = painfulLosses("repeatability");
+assert.match(repeatLosses, /<summary>Painful losses<\/summary>/);
+assert.match(repeatLosses, /href="#test\/107"/);
+for (const [, key] of repeatLosses.matchAll(/href="#test\/(\d+)"/g)) {
+    assert.notEqual(book.repeats[key].decision, "retain");
+}
+for (const group of ["kept", "below", "insufficient", "untested", "tested", "all"]) {
     const html = repeatVisits(group);
     checked(html, "Step 14 " + group);
-    assert.equal((html.match(/href="#test\//g) || []).length, count);
+    assert.ok(html.includes(repeatLosses));
+    const results = html.match(/<tbody>(.*?)<\/tbody>/s)[1];
+    const keys = Array.from(results.matchAll(/href="#test\/(\d+)"/g), m => m[1]);
+    const expected = Object.keys(book.repeats).filter(k => {
+        const decision = book.repeats[k].decision;
+        if (group === "all") return true;
+        if (group === "tested") return decision !== "untested";
+        return decision === (group === "kept" ? "retain" : group);
+    });
+    assert.deepEqual(keys.sort(), expected.sort());
+    if (group === "kept") {
+        assert.ok(keys.includes("106") && keys.includes("7074"));
+        assert.ok(!keys.includes("107"));
+    }
     assert.match(html, /Step 14 · Repeatability/);
     assert.match(html, /href="#joint"/);
     assert.doesNotMatch(html, /\?sex=|\/men"|\/women"/);
 }
-assert.match(repeatVisits("kept"), /href="#test\/106"/);
-assert.match(repeatVisits("kept"), /href="#test\/7074"/);
-assert.doesNotMatch(repeatVisits("kept"), /href="#test\/107"/);
 assert.match(showMetric(107), /href="#step-14\/insufficient"/);
 assert.match(showMetric(30), /href="#step-14\/untested"/);
 assert.equal(chapterLabel("joint","Inputs"), "Step 15 · Inputs");

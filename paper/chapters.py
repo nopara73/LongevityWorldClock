@@ -1,5 +1,6 @@
 """The investigation after screening. Every number comes from the fitted panels."""
 
+from . import exclusions
 from .curve_checks import bands_table, performance, settings_table
 from .metadata import reader
 from .steps import NUMBER, STEPS, TITLES, VIEWS
@@ -15,6 +16,11 @@ def repeatability(info, study):
 
     def gain(k, digits=1):
         return f"{rows[k]['pooled']['reduction']:.{digits}%}"
+
+    def link(path, name):
+        return f"[{name}]({reader(info, path)})"
+
+    losses = exclusions.markdown(exclusions.repeatability_losses(rows), link)
 
     return f"""# {TITLES["repeatability"]}
 
@@ -68,11 +74,9 @@ Of our {counts["total"]} remaining biomarkers, we could obtain repeated measurem
 
 **[{counts["retain"]} biomarkers]({url}/kept) remain.**
 
-## Painful losses
+{losses}
 
-- **[{counts["insufficient"]} cleared 50% without enough statistical evidence]({url}/insufficient).** Platelet count reached {gain(107)}. It was the only biomarker to pass before correction and fall out afterward, with an adjusted p-value of {rows[107]["q"]:.3f}.
-- **[{counts["below"]} fell at or below 50%]({url}/below).** The urine albumin-to-creatinine ratio missed by just {100 * (0.5 - rows[118]["pooled"]["reduction"]):.2f} percentage points.
-- **[{counts["untested"]} lacked comparable readings]({url}/untested).** These included calf circumference, the ECG measurements and two-hour glucose. We could draw no conclusion about their repeatability.
+We couldn’t judge repeatability for the [{counts["untested"]} biomarkers without comparable readings]({url}/untested). Among those we could test, [{counts["below"]} cut the error by 50% or less]({url}/below) and [{counts["insufficient"]} exceeded 50% without enough statistical support]({url}/insufficient).
 
 [Every decision]({url}/all) · [Further examples and calculations](../studies/variation/step-14.md#painful-losses) · [Data and reproduction instructions](../studies/variation/README.md#reproduce-step-14)
 

@@ -1039,6 +1039,169 @@ def exclusions(cat, *, through=None):
     return chapters
 
 
+def repeatability_losses(retest):
+    """One pooled decision per biomarker, shared by the chapter and reader."""
+    rows = []
+
+    def add(decision, measurements, reason):
+        links = []
+        for key, name in measurements.items():
+            if retest[key]["decision"] != decision:
+                raise ValueError(f"Recheck Step 14 explanation for {name}")
+            links.append(dict(path=f"test/{key}", name=name))
+        rows.append(dict(**links[0], related=links[1:], group="", reason=reason))
+
+    def gain(key, digits=1):
+        return f"{retest[key]['pooled']['reduction']:.{digits}%}"
+
+    glucose = retest[85]["pooled"]
+    add(
+        "insufficient",
+        {85: "Fasting glucose"},
+        f"The error fell by {gain(85)} in {glucose['n']:,} people. We still couldn’t rule out a "
+        f"reduction of 50% or less. Hemoglobin A1c passed at {gain(87)}.",
+    )
+    platelet = retest[107]
+    add(
+        "insufficient",
+        {107: "Platelet count"},
+        f"The {gain(107)} reduction passed the test on its own. This was the only result "
+        f"we lost when we corrected for multiple testing "
+        f"(p rose from {platelet['pooled']['p']:.3f} to {platelet['q']:.3f}).",
+    )
+    add(
+        "insufficient",
+        {94: "HDL cholesterol", 1226: "Total-to-HDL cholesterol ratio"},
+        f"HDL barely cleared the cutoff at {gain(94, 2)}. The ratio reached {gain(1226)}. "
+        "Neither reduction was statistically distinguishable from 50%.",
+    )
+    add(
+        "insufficient",
+        {6638: "A Body Shape Index (ABSI)"},
+        f"Waist circumference passed at {gain(20)}. Once we adjusted waist size for height "
+        f"and BMI, the reduction fell to {gain(6638)} and no longer passed the statistical test.",
+    )
+    add(
+        "insufficient",
+        {6626: "Triglyceride–glucose index"},
+        f"The index alone failed the statistical test at {gain(6626)}. "
+        f"The version that multiplies it by waist circumference passed at {gain(7084)}.",
+    )
+    add(
+        "insufficient",
+        {1239: "Spot urine albumin"},
+        f"The estimated reduction was {gain(1239)}. Even with {retest[1239]['pooled']['n']:,} "
+        "repeat tests, we couldn’t establish that it exceeded 50%.",
+    )
+    add(
+        "below",
+        {118: "Urine albumin-to-creatinine ratio"},
+        f"Dividing urine albumin by urine creatinine gave an error reduction of {gain(118, 2)}, "
+        f"just {100 * (0.5 - retest[118]['pooled']['reduction']):.2f} percentage points short.",
+    )
+    add(
+        "below",
+        {7: "Systolic pressure", 8: "Diastolic pressure", 7414: "Pulse pressure"},
+        f"Even with readings averaged at each visit, the error fell by only {gain(7)} for systolic "
+        f"pressure and {gain(8)} for diastolic pressure. For pulse pressure the reduction was {gain(7414)}.",
+    )
+    pulse = retest[9]["pooled"]
+    add(
+        "below",
+        {9: "Resting heart rate"},
+        f"Knowing the previous pulse brought the average error down from "
+        f"{pulse['population_mae']:.1f} to {pulse['personal_mae']:.1f} beats per minute, "
+        f"a reduction of just {gain(9)}.",
+    )
+    add(
+        "below",
+        {958: "Serum glucose", 951: "Fasting insulin", 6603: "Insulin resistance (HOMA-IR)"},
+        f"Serum glucose without a fasting requirement reached {gain(958)}. Fasting insulin "
+        f"reached {gain(951)} and combining it with fasting glucose reached {gain(6603)}.",
+    )
+    add(
+        "below",
+        {1125: "C-reactive protein", 108: "White blood cell count", 972: "Lymphocyte count"},
+        f"The error fell by {gain(1125)} for C-reactive protein and {gain(108)} for white cells. "
+        f"Counting lymphocytes alone came closer at {gain(972)}.",
+    )
+    add(
+        "below",
+        {105: "Mean corpuscular hemoglobin concentration"},
+        f"Hemoglobin in whole blood passed at {gain(100)}. Its concentration inside red cells "
+        f"reached only {gain(105)}.",
+    )
+    add(
+        "below",
+        {130: "Vitamin D", 131: "Vitamin B12", 960: "Homocysteine"},
+        f"Vitamin D came closest at {gain(130)}, followed by B12 at {gain(131)} "
+        f"and homocysteine at {gain(960)}.",
+    )
+    add(
+        "below",
+        {127: "Serum iron", 129: "Transferrin saturation"},
+        f"Ferritin passed at {gain(126)}. The previous serum iron reading cut the error by only "
+        f"{gain(127)} and transferrin saturation by {gain(129)}.",
+    )
+    add(
+        "below",
+        {110: "Blood urea nitrogen"},
+        f"Knowing the first result cut the error by {gain(110)}. Another kidney marker, "
+        f"creatinine, passed at {gain(109)}.",
+    )
+    add(
+        "below",
+        {123: "Serum albumin", 124: "Total protein"},
+        f"Albumin cut the error by {gain(123)}. Measuring all serum proteins together "
+        f"did worse at {gain(124)}.",
+    )
+    add(
+        "below",
+        {115: "Calcium", 7235: "Albumin-adjusted calcium"},
+        f"Calcium cut the error by just {gain(115)}. Adjusting for albumin reduced "
+        f"that advantage to {gain(7235)}.",
+    )
+    add(
+        "below",
+        {111: "Sodium", 114: "Bicarbonate"},
+        f"The population median was a better guess. Using the first reading increased the error by "
+        f"{-retest[111]['pooled']['reduction']:.1%} for sodium and "
+        f"{-retest[114]['pooled']['reduction']:.1%} for bicarbonate.",
+    )
+    add(
+        "untested",
+        {30: "Calf circumference"},
+        "We needed two readings at the widest point of the calf. The available studies "
+        "measured elsewhere on the calf or published only summary statistics.",
+    )
+    add(
+        "untested",
+        {966: "Two-hour glucose"},
+        "At the repeat visit we couldn’t verify how long after the glucose drink the blood was drawn.",
+    )
+    add(
+        "untested",
+        {1275: "First-morning urine albumin"},
+        "We had repeat spot samples, but couldn’t confirm two first-morning samples from the same person.",
+    )
+    add(
+        "untested",
+        {691: "QT interval", 545: "Corrected QT interval", 690: "QRS duration"},
+        "The repeat visit files lacked the electrocardiogram readings needed to compare visits.",
+    )
+    add(
+        "untested",
+        {974: "Neutrophil count", 973: "Monocyte count"},
+        "The automated blood count grouped these cells with others. We couldn’t recover separate counts.",
+    )
+    add(
+        "untested",
+        {133: "Magnesium", 135: "Erythrocyte sedimentation rate"},
+        "We had no matching second test for either measurement.",
+    )
+    return dict(title="Painful losses", rows=rows)
+
+
 def markdown(block, link):
     lines = ["## " + block["title"], ""]
     loss = block["title"] == "Painful losses"
@@ -1046,6 +1209,8 @@ def markdown(block, link):
         lines.extend(["| Measurement | Why it fell out |", "|---|---|"])
     for item in block["rows"]:
         name = link(item["path"], item["name"])
+        for other in item.get("related", []):
+            name += ", " + link(other["path"], other["name"])
         group = f" ({item['group'].lower()})" if item["group"] else ""
         if loss:
             group = "" if item["group"] == "Both sexes" else group
