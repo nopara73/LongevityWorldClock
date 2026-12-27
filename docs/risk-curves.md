@@ -6,13 +6,13 @@ We held the selected measurements fixed. For each curve we tried five degrees of
 
 | Sex | Curves | Changed direction | Flat at one or both ends | Less smoothing selected |
 |---|---:|---:|---:|---:|
-| Men | 12 | 7 | 5 | 1 |
-| Women | 15 | 11 | 4 | 1 |
+| Men | 17 | 8 | 9 | 1 |
+| Women | 27 | 22 | 6 | 1 |
 
 A turn can shift or disappear if we change the training sample. We repeated each fit five times, each time leaving out a different fifth of participants. The [curve tables](curves.md) show how often each turn reappeared.
 
 One measurement may enter several curves. To see the total change in a person’s age, change that reading in the [calculator](https://nopara73.github.io/LongevityWorldClock/) and let it recompute all affected terms. A fitted minimum does not establish a treatment target.
 
-Explore the evidence · [Men](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-27.8#bends/men) · [Women](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-27.8#bends/women)
+Explore the evidence · [Men](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-27.9#bends/men) · [Women](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-27.9#bends/women)
 
 [Next → Test the equations on people held out of training](performance.md)

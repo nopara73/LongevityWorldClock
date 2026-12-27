@@ -8,8 +8,8 @@ We grouped tests when every pair in the group had a correlation of at least 0.70
 
 | Sex | Terms | Groups | Hip vs waist-to-hip ratio | Hip multiplier |
 |---|---:|---:|---:|---:|
-| Men | 31 | 21 | 0.344 | 0.528 |
-| Women | 30 | 18 | 0.163 | 0.410 |
+| Men | 74 | 54 | 0.349 | 0.529 |
+| Women | 71 | 47 | 0.173 | 0.479 |
 
 We used multiple factor analysis to reduce the influence of very similar readings. Four identical copies would each get a multiplier of ½. Their squared multipliers would add up to one, just like a single reading.
 
@@ -17,6 +17,6 @@ We used multiple factor analysis to reduce the influence of very similar reading
 
 [How the multipliers work](fitting.md#use-multiple-factor-analysis-to-control-redundancy)
 
-Explore the evidence · [Men](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-27.8#groups/men) · [Women](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-27.8#groups/women)
+Explore the evidence · [Men](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-27.9#groups/men) · [Women](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-27.9#groups/women)
 
 [Next → Fit a score that ranks mortality risk](ranking.md)

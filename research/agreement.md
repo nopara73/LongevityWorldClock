@@ -27,8 +27,8 @@ The answer changed in 3 cases. In 1 the repeat would have changed eligibility. O
 
 | Biomarker | Sex | First | Repeat | Would selection change? |
 |---|---|---|---|---|
-| [Best handgrip strength](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-27.2/#review/53/men) | Men | Supported in part | No direction found | No |
-| [Best handgrip strength](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-27.2/#review/53/women) | Women | Supported in part | No direction found | No |
-| [Vitamin B12](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-27.2/#review/131/men) | Men | No direction found | Opposed | Yes |
+| [Maximum handgrip strength](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-27.2#review/53/men) | Men | Supported in part | No direction found | No |
+| [Maximum handgrip strength](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-27.2#review/53/women) | Women | Supported in part | No direction found | No |
+| [Vitamin B12](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-27.2#review/131/men) | Men | No direction found | Opposed | Yes |
 
 [All answers and explanations](medical.md) · [Step 13](../docs/direction.md) · [Methods](methods.md#medical-judgment-and-reproducibility)

@@ -1,53 +1,53 @@
 # Screening and clock archive
 
-[v2026-12-25.5 and earlier releases](https://github.com/nopara73/LongevityWorldClock/blob/v2026-12-25.5/docs/screen-history.md) · [Screening evidence for this fit](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-27.2/) · [Source access](../research/sources.md)
+[v2026-12-25.5 and earlier releases](https://github.com/nopara73/LongevityWorldClock/blob/v2026-12-25.5/docs/screen-history.md) · [Screening evidence for this fit](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-27.2) · [Source access](../research/sources.md)
 
-## From v2026-12-27.7 to v2026-12-27.8
+## From v2026-12-27.8 to v2026-12-27.9
 
-[v2026-12-27.7](https://github.com/nopara73/LongevityWorldClock/tree/v2026-12-27.7) reported the repeatability test but fitted both clocks from Step 13. In v2026-12-27.8 every term and every input had to pass Step 14 before fitting. We also screened [distinct estimates](estimates.md) separately. [See how this changed Steps 2–13](../research/changes.md).
+[v2026-12-27.8](https://github.com/nopara73/LongevityWorldClock/tree/v2026-12-27.8) required the first reading to cut prediction error by more than half. In v2026-12-27.9 we tested whether it predicted the next reading better than the population median. The paired readings, prediction errors and multiple-testing correction stayed the same. Step 14 retained 81 of 102 biomarkers, up from 34. Both editions required each underlying input to pass.
 
-The arrows compare editions. The example ages use the same two [fictional profiles](../examples/synthetic.json) and each edition’s own age conversion.
+The arrows compare editions. The example ages use the same two [fictional profiles](../examples/synthetic.json) and each edition’s own age conversion. A larger panel can also change the reference population. Participants need at least one measurement from the full panel to enter it.
 
 | Sex | Step 13 | Step 14 | Full panel terms | Equation terms | Inputs | Example age (years) |
 |---|---:|---:|---:|---:|---:|---:|
-| Men | 89 → 90 | 31 → 31 | 89 → 31 | 22 → 12 | 20 → 10 | 25.6 → 25.3 |
-| Women | 91 → 90 | 31 → 31 | 89 → 30 | 31 → 15 | 25 → 12 | 18.9 → 20.9 |
+| Men | 90 → 90 | 31 → 74 | 31 → 74 | 12 → 17 | 10 → 16 | 25.3 → 25.9 |
+| Women | 90 → 90 | 31 → 72 | 30 → 71 | 15 → 27 | 12 → 22 | 20.9 → 20.1 |
 
-**Men** · In v2026-12-27.7, 13 of the 22 terms in the equation failed Step 14.
+**Men**
 
-Added · Serum creatinine, Triceps skinfold
+Added · Serum albumin, Blood urea nitrogen, C-reactive protein, Resting pulse, Mean seated systolic pressure, Spot urine albumin, Spot urine creatinine, White blood cell count
 
-Removed · Serum albumin, Blood urea nitrogen, Total calcium, C-reactive protein, Heart rate on the same ECG, Resting pulse, QT interval on a resting ECG, Mean seated systolic pressure, Total protein, Spot urine albumin, Spot urine creatinine, White cell count
+Removed · Serum creatinine, Triceps skinfold
 
-**Women** · In v2026-12-27.7, 18 of the 31 terms in the equation failed Step 14.
+**Women**
 
-Added · Glycated hemoglobin, Serum creatinine, Thigh circumference, Waist circumference
+Added · Serum albumin, Blood urea nitrogen, C-reactive protein, Mean seated diastolic pressure, Random blood glucose, Hemoglobin, HDL cholesterol, Resting pulse, Mean seated systolic pressure, Serum uric acid, Spot urine albumin, Spot urine creatinine, Total 25-hydroxyvitamin D, White blood cell count
 
-Removed · Serum albumin, Blood urea nitrogen, C-reactive protein, Mean seated diastolic pressure, Erythrocyte sedimentation rate, Serum glucose, Hemoglobin, HDL cholesterol, Serum iron, Absolute lymphocyte count, Resting pulse, Mean seated systolic pressure, Serum uric acid, Spot urine albumin, Spot urine creatinine, Total 25-hydroxyvitamin D, White cell count
+Removed · Glycated hemoglobin, Serum creatinine, Mid-thigh circumference, Waist circumference
 
 ### Comparing the same participants
 
 We estimated missing readings using the other eligible measurements in each edition. We applied the same age weights to both scores on the same pairs. The intervals describe uncertainty in the difference on these test samples. We had seen results from both samples during development.
 
-| Sample | Sex | Common participants | Pairs | v2026-12-27.7 C | v2026-12-27.8 C | Difference (95% CI) |
+| Sample | Sex | Common participants | Pairs | v2026-12-27.8 C | v2026-12-27.9 C | Difference (95% CI) |
 |---|---|---:|---:|---:|---:|---:|
-| Internal | Men | 13,247 | 3,549,193 | 0.6555 | 0.6174 | −0.0381  (−0.0561, −0.0201) |
-| Internal | Women | 14,804 | 3,744,899 | 0.6353 | 0.6004 | −0.0349  (−0.0520, −0.0178) |
-| Later | Men | 4,761 | 334,436 | 0.6605 | 0.6674 | +0.0069  (−0.0285, +0.0423) |
-| Later | Women | 5,109 | 183,983 | 0.7671 | 0.7446 | −0.0225  (−0.1110, +0.0660) |
+| Internal | Men | 13,247 | 3,549,193 | 0.6174 | 0.6544 | +0.0370  (+0.0197, +0.0543) |
+| Internal | Women | 14,804 | 3,744,899 | 0.6005 | 0.6317 | +0.0313  (+0.0151, +0.0474) |
+| Later | Men | 4,761 | 334,436 | 0.6676 | 0.6588 | −0.0087  (−0.0439, +0.0265) |
+| Later | Women | 5,109 | 183,983 | 0.7451 | 0.7644 | +0.0193  (−0.0712, +0.1098) |
 
 ### Internal comparison with every input measured in both editions
 
-- Men · 431 participants, C 0.6669 → 0.6691. Difference +0.0022  (−0.0321, +0.0365) (95% CI).
-- Women · 0 participants with all readings for both equations. No comparable pairs.
+- Men · 1,868 participants, C 0.6613 → 0.6437. Difference −0.0176  (−0.0593, +0.0241) (95% CI).
+- Women · 1,066 participants, C 0.6304 → 0.6851. Difference +0.0547  (+0.0074, +0.1020) (95% CI).
 
-[Paired results, changes in coverage and complete cases](../provenance/reliability-comparison.json) · [Reproduction](reproduce.md#compare-editions)
+[Paired results, changes in coverage and complete cases](../provenance/repeatability-comparison.json) · [Reproduction](reproduce.md#compare-editions)
 
 ## Between releases
 
 The first row counts individual names, excluding the family rows. Step 2 counts distinct measurements after splitting and merging. Steps 11–13 count the union of the two sex-specific sets.
 
-| End of step | v2026-12-25.5 | v2026-12-27.8 | Difference across editions |
+| End of step | v2026-12-25.5 | v2026-12-27.9 | Difference across editions |
 |---|---:|---:|---:|
 | [1. Inventory all the ways a human being can be measured](inventory.md) | 4,266 | 4,272 | +6 |
 | [2. Decide what qualifies as a biomarker](filters.md) | 2,351 | 2,417 | +66 |
@@ -63,7 +63,7 @@ The first row counts individual names, excluding the family rows. Step 2 counts 
 | [12. Require predictive value for mortality](screen.md) | 94 | 106 | +12 |
 | [13. Exclude conflicts with recommendations](direction.md) | 58 | 102 | +44 |
 
-## Filtering within v2026-12-27.8
+## Filtering within v2026-12-27.9
 
 Step 14 pools the sexes. The extra input checks can eliminate combinations without adding candidates.
 
@@ -80,7 +80,7 @@ Step 14 pools the sexes. The extra input checks can eliminate combinations witho
 | [11. Acquire age and mortality data](surveys.md) | 239 | 78 | 161 |
 | [12. Require predictive value for mortality](screen.md) | 161 | 55 | 106 |
 | [13. Exclude conflicts with recommendations](direction.md) | 106 | 4 | 102 |
-| [14. Eliminate unreliable measurements](repeatability.md) | 102 | 68 | 34 |
+| [14. Eliminate unreliable measurements](repeatability.md) | 102 | 21 | 81 |
 
 ## Inputs and validation
 
@@ -88,29 +88,31 @@ The two studies used different screening rules and risk comparisons. The older m
 
 ### Men
 
-v2026-12-25.5 used 14 readings. v2026-12-27.8 uses 10.
+v2026-12-25.5 used 14 readings. v2026-12-27.9 uses 16.
 
-**Added.** Glycated hemoglobin, Serum creatinine, Red cell count, Triceps skinfold
+**Added.** Glycated hemoglobin, Blood urea nitrogen, C-reactive protein, Red cell count, Mean seated systolic pressure, White blood cell count
 
-**No longer required.** Serum albumin, Forced expiratory volume in 1 second, Standing height, Body weight, Resting pulse, Spot urine albumin, Spot urine creatinine, Waist circumference
+**No longer required.** Baseline FEV1, Standing height, Body weight, Waist circumference
 
 | Edition | 90% | 95% | 99% | Complete in internal test | C with gaps filled (95% CI) |
 |---|---:|---:|---:|---:|---|
 | v2026-12-25.5 | 8 | 14 | 26 | 2,418 | 0.644  (0.622, 0.665) |
-| v2026-12-27.8 | 9 | 10 | 18 | 1,914 | 0.617  (0.597, 0.638) |
+| v2026-12-27.9 | 10 | 16 | 31 | 1,903 | 0.654  (0.631, 0.677) |
 
 ### Women
 
-v2026-12-25.5 used 17 readings. v2026-12-27.8 uses 12.
+v2026-12-25.5 used 17 readings. v2026-12-27.9 uses 22.
 
-**Added.** Glycated hemoglobin, Alkaline phosphatase, Serum creatinine, Hematocrit, Red cell count, Thigh circumference, Triceps skinfold
+**Added.** Alkaline phosphatase, Blood urea nitrogen, Mean seated diastolic pressure, Hematocrit, Red cell count, Triceps skinfold, Spot urine albumin, Spot urine creatinine, Total 25-hydroxyvitamin D, White blood cell count
 
-**No longer required.** Serum albumin, C-reactive protein, Erythrocyte sedimentation rate, Serum glucose, Hemoglobin, HDL cholesterol, Standing height, Absolute lymphocyte count, Body weight, Resting pulse, Mean seated systolic pressure, Serum uric acid
+**No longer required.** Erythrocyte sedimentation rate, Standing height, Absolute lymphocyte count, Body weight, Waist circumference
 
 | Edition | 90% | 95% | 99% | Complete in internal test | C with gaps filled (95% CI) |
 |---|---:|---:|---:|---:|---|
 | v2026-12-25.5 | 12 | 17 | 20 | 0 | 0.612  (0.589, 0.635) |
-| v2026-12-27.8 | 9 | 12 | 16 | 1,102 | 0.600  (0.576, 0.624) |
+| v2026-12-27.9 | 15 | 22 | 29 | 2,013 | 0.632  (0.604, 0.658) |
+
+[v2026-12-27.7 to v2026-12-27.8](../provenance/reliability-comparison.json) · [How enforcing Step 14 affected both clocks](https://github.com/nopara73/LongevityWorldClock/blob/v2026-12-27.8/docs/screen-history.md) · [Changes to Steps 2–13](../research/changes.md)
 
 ## Access to the exact reading in v2026-12-27.5 and v2026-12-27.6
 
@@ -123,7 +125,7 @@ We reran the search with the smaller candidate sets. The table counts the readin
 | Sex | Readings in v2026-12-27.5 | Readings in v2026-12-27.6 | Added | Removed |
 |---|---:|---:|---|---|
 | Men | 20 | 20 | None | None |
-| Women | 26 | 25 | Serum iron, Absolute lymphocyte count | Forced expiratory volume in 1 second, Serum folate, Serum magnesium |
+| Women | 26 | 25 | Serum iron, Absolute lymphocyte count | Baseline FEV1, Serum folate, Serum magnesium |
 
 We compared both equations on the same people and pairs. Each model estimated its missing readings. Both used the same age weights for this comparison. The difference subtracts the earlier C-index from the revised one. We had already seen these test samples.
 

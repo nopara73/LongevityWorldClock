@@ -17,7 +17,7 @@ Each row links to the rule and its evidence. Until Step 2 we count individual na
 | [11. Acquire age and mortality data](surveys.md) | 161 | 159 | 161 |
 | [12. Require predictive value for mortality](screen.md) | 97 | 95 | 106 |
 | [13. Exclude conflicts with recommendations](direction.md) | 90 | 90 | 102 |
-| [14. Eliminate unreliable measurements](repeatability.md) | 31 | 31 | 34 |
+| [14. Eliminate unreliable measurements](repeatability.md) | 74 | 72 | 81 |
 
 Every candidate for a clock passed all 14 steps for that sex. Each input to a formula also had to pass the repeatability test.
 

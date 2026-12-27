@@ -6,12 +6,12 @@ We set aside people before fitting the equations. The most direct test uses only
 
 | Sex | Sample | Inputs | People | Deaths | Pairs | C (95% interval) |
 |---|---:|---:|---:|---:|---:|---:|
-| Men | Internal | 10 | 1,914 | 430 | 287,441 | 0.663  (0.605, 0.716) |
-| Men | Later | 10 | 0 | 0 | 0 | — |
-| Women | Internal | 12 | 1,102 | 338 | 310,850 | 0.611  (0.534, 0.682) |
-| Women | Later | 12 | 0 | 0 | 0 | — |
+| Men | Internal | 16 | 1,903 | 424 | 279,605 | 0.645  (0.574, 0.710) |
+| Men | Later | 16 | 0 | 0 | 0 | — |
+| Women | Internal | 22 | 2,013 | 385 | 314,469 | 0.692  (0.634, 0.745) |
+| Women | Later | 22 | 0 | 0 | 0 | — |
 
-A dash means there were no usable comparisons. [Inspect the complete records for men](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-27.8#direct/men) or [women](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-27.8#direct/women).
+A dash means there were no usable comparisons. [Inspect the complete records for men](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-27.9#direct/men) or [women](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-27.9#direct/women).
 
 ### The least observed term in each equation
 
@@ -19,8 +19,8 @@ Some terms rely on far fewer readings than others. The middle column counts peop
 
 | Sex | Biomarker | Measured at joint training visit | Deaths in Step 12 | Months |
 |---|---:|---:|---:|---:|
-| Men | [Peak expiratory flow (best baseline value)](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-27.8#test/84/men) | 9,159 | 1,011 of 6,478 | 130 |
-| Women | [Peak expiratory flow (best baseline value)](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-27.8#test/84/women) | 9,995 | 637 of 8,682 | 105 |
+| Men | [Peak expiratory flow before bronchodilator](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-27.9#test/84/men) | 9,159 | 1,011 of 6,478 | 130 |
+| Women | [Peak expiratory flow before bronchodilator](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-27.9#test/84/women) | 9,995 | 637 of 8,682 | 105 |
 
 ### With missing readings estimated
 
@@ -28,17 +28,17 @@ We could compare the selected panel with the full panel on the same people by us
 
 | Sex | Sample | People | Estimated | Selected C (95% interval) | Full C (95% interval) |
 |---|---:|---:|---:|---:|---:|
-| Men | Internal | 13,247 | 35.3% | 0.617  (0.597, 0.638) | 0.614  (0.591, 0.636) |
-| Men | Later surveys | 4,761 | 28.4% | 0.667  (0.545, 0.771) | 0.668  (0.545, 0.772) |
-| Women | Internal | 14,804 | 39.8% | 0.600  (0.576, 0.624) | 0.607  (0.584, 0.630) |
-| Women | Later surveys | 5,109 | 36.1% | 0.745  (0.651, 0.820) | 0.744  (0.648, 0.821) |
+| Men | Internal | 13,443 | 37.5% | 0.654  (0.631, 0.677) | 0.653  (0.628, 0.678) |
+| Men | Later surveys | 4,795 | 10.3% | 0.656  (0.529, 0.764) | 0.698  (0.586, 0.790) |
+| Women | Internal | 15,010 | 35.1% | 0.632  (0.604, 0.658) | 0.638  (0.612, 0.662) |
+| Women | Later surveys | 5,158 | 15.4% | 0.765  (0.605, 0.874) | 0.759  (0.604, 0.867) |
 
-In the internal test the selected panel retained **103.3% (96.7% to 111.3%)** of the full panel’s gain over chance in men and **93.8% (86.7% to 100.1%)** in women. These are estimates with 95% confidence intervals. The 95% target was a selection rule in development.
+In the internal test the selected panel retained **100.6% (96.3% to 105.5%)** of the full panel’s gain over chance in men and **95.9% (89.4% to 101.9%)** in women. These are estimates with 95% confidence intervals. The 95% target was a selection rule in development.
 
 The later US surveys had shorter follow-up. Neither test provides independent confirmation. Earlier results from both groups informed the design. The intervals account for participants appearing in multiple comparisons and for the sampling design. They leave uncertainty about missing measurements and panel selection unresolved.
 
 [Sensitivity to age and study mix](sensitivity.md) · [Performance at every budget](full-results.md) · [Individual curves](curves.md)
 
-Explore the evidence · [Men](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-27.8#results/men) · [Women](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-27.8#results/women)
+Explore the evidence · [Men](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-27.9#results/men) · [Women](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-27.9#results/women)
 
 [Next → Convert the mortality score to years](years.md)
