@@ -109,6 +109,9 @@ def history(study, info):
         if i > 2:
             entered = study.survivors[i - 2]
             removed.append(f"| {label} | {entered:,} | {entered - b:,} | {b:,} |")
+    title, slug = STEPS[13]
+    total, kept = study.repeat_counts["total"], study.repeat_counts["retain"]
+    removed.append(f"| [14. {title}]({slug}.md) | {total:,} | {total - kept:,} | {kept:,} |")
     results = [
         "# Screening and clock archive",
         f"[{version} and earlier releases]({BASE}/blob/{version}/docs/screen-history.md) · [Screening evidence for this fit]({study.evidence.url}) · [Source access](../research/sources.md)",
@@ -116,6 +119,7 @@ def history(study, info):
         "The first row counts individual names, excluding the family rows. Step 2 counts distinct measurements after splitting and merging. Steps 11–13 count the union of the two sex-specific sets.",
         "\n".join(stages),
         f"## Filtering within {new}",
+        "Step 14 pools the sexes. The extra input checks can eliminate combinations without adding candidates.",
         "\n".join(removed),
         "## Inputs and validation",
         "The two studies used different screening rules and risk comparisons. The older model used completed-year matches. The current model uses continuous age adjustment. Differences between their reported C-indices cannot be attributed to the new equations alone.",
@@ -145,14 +149,23 @@ def history(study, info):
         )
     change = read_json(ROOT / "provenance/readout-comparison.json")
     if change["revised_lock"] == sha256(RESULTS / "lock.json"):
-        results.extend(access_revision(change, new))
+        results.extend(access_revision(change, "v2026-12-27.6"))
+        if new != "v2026-12-27.6":
+            c = study.repeat_counts
+            results.extend(
+                [
+                    f"## Repeatability in {new}",
+                    f"Of the {c['supported']} biomarkers that passed their own test, "
+                    f"{c['inputs']} fell out because an input failed. "
+                    f"[{c['retain']} remain](../studies/variation/decisions-14.md). "
+                    "This check is separate from the published equations.",
+                ]
+            )
     return "\n\n".join(results) + "\n"
 
 
 def access_revision(change, version):
     prior = change["prior"]
-    if version == prior:
-        version = "Preview"
     steps = change["step_14"]
     levels = [
         f"| Sex | Readings in {prior} | Readings in {version} | Added | Removed |",
@@ -191,7 +204,7 @@ def access_revision(change, version):
     return [
         f"## Access to the exact reading in {prior} and {version}",
         f"At Step 8 we removed [{len(change['excluded_at_step_8'])} measurements](../research/changes.md) for which we could not establish routine access to the required result. Mid-expiratory flow and FEV₁/FEV₆ left the full panels in both sexes. Apolipoprotein A-I left the women’s full panel.",
-        f"The two lung measurements also left the [repeatability list](../studies/variation/decisions-14.md), which went from {steps['before']} to {steps['after']}. Both clocks used Step 13 for candidate selection in both editions.",
+        f"The two lung measurements also left the [repeatability list]({BASE}/blob/{version}/studies/variation/decisions-14.md), which went from {steps['before']} to {steps['after']}. Both clocks used Step 13 for candidate selection in both editions.",
         "We reran the search with the smaller candidate sets. The table counts the readings a person needs to supply.",
         "\n".join(levels),
         "We compared both equations on the same people and pairs. Each model estimated its missing readings. Both used the same age weights for this comparison. The difference subtracts the earlier C-index from the revised one. We had already seen these test samples.",

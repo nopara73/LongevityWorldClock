@@ -1239,43 +1239,66 @@ function later(m, sex) {
 }
 const repeatGroups = {
     kept: ["Retained", (r) => r.decision === "retain"],
+    inputs: ["Excluded by an input", (r) => r.decision === "inputs"],
     insufficient: ["Inconclusive", (r) => r.decision === "insufficient"],
     below: ["≤ 50%", (r) => r.decision === "below"],
     untested: ["Untested", (r) => r.decision === "untested"],
     tested: ["Tested", (r) => r.q != null],
     all: ["All", () => true],
 };
-function repeatResult(r) {
+function repeatResult(r, extra = false) {
     if (r.decision === "untested") return tex(r.gap);
-    const [label] = repeatGroups[r.decision === "retain" ? "kept" : r.decision];
-    return mark(label, r.decision === "retain" ? "keep" : "");
+    if (r.decision === "retain") return mark(extra ? "Pass" : "Retained", "keep");
+    const [label] = repeatGroups[r.decision];
+    const failed = r.decision === "inputs" ? r.blocked_by.map(inputLink).join(", ") : "";
+    return mark(label) + (failed ? '<span class="sub">' + failed + "</span>" : "");
+}
+function inputLink(k) {
+    if (book.repeats[k]) return metricLink(k, book.repeats[k].name);
+    return pathLink(repeatChapter.view + "/readings", tex(book.extraReadings[k].name));
+}
+function repeatInputs(r) {
+    return table(["Required reading", "Pairs", "Reduction", "Adjusted p", "Input test"],
+        r.inputs.map((k) => {
+            const item = book.repeats[k] || book.extraReadings[k];
+            return [inputLink(k), fmt(item.n), pct(item.reduction, 2), prob(item.q), repeatResult(item, true)];
+        }), [1, 2, 3]);
 }
 function repeatVisits(view) {
     const {view: route, title} = repeatChapter;
     const counts = book.repeatCounts;
+    const extra = view === "readings";
     const group = Object.hasOwn(repeatGroups, view) ? view : "kept";
     const pairs = Object.entries(book.repeats);
-    const rows = pairs.filter(([, r]) => repeatGroups[group][1](r)).sort(([, a], [, b]) =>
+    const readings = Object.entries(book.extraReadings);
+    const rows = (extra ? readings : pairs.filter(([, r]) => repeatGroups[group][1](r))).sort(([, a], [, b]) =>
         (b.reduction ?? -Infinity) - (a.reduction ?? -Infinity) || a.name.localeCompare(b.name));
     let h = step(chapterLabel(route, repeatChapter.label), title,
-        "How much better can we predict your next test result if we know your previous one? Compared with guessing the population median, your first reading has to eliminate more error than it leaves behind. We test whether the reduction exceeds 50% after accounting for multiple comparisons.");
+        "How much better can we predict your next test result if we know your previous one? Compared with guessing the population median, your first reading has to eliminate more error than it leaves behind. We test whether the reduction exceeds 50% after accounting for multiple comparisons. A combination and every reading it uses must pass.");
     h += bar("Repeat visits", [
         ["Candidates", counts.total], ["Tested", counts.tested], ["Above 50%", counts.above],
-        ["Before correction", counts.nominal], ["Retained", counts.retain],
+        ["Passed own test", counts.supported], ["Retained", counts.retain],
     ]);
     h += painfulLosses(repeatChapter.page);
-    h += choose(Object.entries(repeatGroups).map(([key, [label, accepts]]) => [
-        route + "/" + key, label + " · " + pairs.filter(([, r]) => accepts(r)).length, key === group,
-    ]), "Repeatability decisions");
+    const choices = Object.entries(repeatGroups).map(([key, [label, accepts]]) => [
+        route + "/" + key, label + " · " + pairs.filter(([, r]) => accepts(r)).length, !extra && key === group,
+    ]);
+    choices.push([route + "/readings", "Additional readings · " + readings.length, extra]);
+    h += choose(choices, "Repeatability decisions");
+    if (extra) {
+        h += "<p>These readings only enter as ingredients. We corrected their tests together, separately from the candidate list. A pass here can qualify a combination without adding a new candidate.</p>";
+    } else if (group === "inputs") {
+        h += "<p>Each combination passed its own test. The last column shows which readings ruled it out.</p>";
+    }
     if (group === "untested") {
         h += table(["Biomarker", "Missing evidence"], rows.map(([k, r]) => [metricLink(k, r.name), tex(r.gap)]));
     } else {
         h += "<p>Both errors are averages for the same people. The grip studies use their own first-visit interquartile range as the unit. We pooled both sexes and all short-term intervals.</p>";
         h += table(["Biomarker", "Reduction", "Adjusted p", "Pairs", "Error using median", "Error using first reading", "Decision"],
             rows.map(([k, r]) => [
-                metricLink(k, r.name) + (r.n == null ? "" : ' <span class="sub">' + tex(r.unit) + "</span>"),
+                (extra ? tex(r.name) : metricLink(k, r.name)) + (r.n == null ? "" : ' <span class="sub">' + tex(r.unit) + "</span>"),
                 pct(r.reduction, 2), prob(r.q), fmt(r.n), val(r.population_mae), val(r.personal_mae),
-                r.q == null ? pathLink(route + "/untested", "Untested") : repeatResult(r),
+                r.q == null && !extra ? pathLink(route + "/untested", "Untested") : repeatResult(r, extra),
             ]), [1, 2, 3, 4, 5]);
     }
     h += "<p>" + docLink("repeatability", "Method and examples") +
@@ -1293,11 +1316,17 @@ function showMetric(k, which) {
     if (!m) return book.grouped.lookup[k] ? sourceMember(book.grouped.rows[book.grouped.lookup[k]]) : missingPage();
     let h = initial(m);
     const repeat = book.repeats[k];
+    if (book.extraReadings[k]) {
+        const item = book.extraReadings[k];
+        h += "<p>" + pathLink(repeatChapter.view + "/readings", "Step 14 · Input only") +
+            " · " + repeatResult(item, true) + (item.q == null ? "" : " · Error reduction " + pct(item.reduction, 2)) + "</p>";
+    }
     if (repeat) {
         const group = repeat.decision === "retain" ? "kept" : repeat.decision;
         h += "<p>" + pathLink(repeatChapter.view + "/" + group, chapterLabel(repeatChapter.view, repeatChapter.label)) +
             " · " + repeatResult(repeat) + (repeat.q == null ? "" :
                 " · Error reduction " + pct(repeat.reduction, 2) + " · Adjusted p " + prob(repeat.q)) + "</p>";
+        if (repeat.inputs.length) h += repeatInputs(repeat);
     }
     if (m.men) {
         const group = people.includes(which) ? [which] : people;

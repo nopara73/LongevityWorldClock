@@ -116,13 +116,13 @@ The [numerical checks](../tests/test_reference_correction.py) include a literal 
 
 Use the code and data manifest from each [release tag](https://github.com/nopara73/LongevityWorldClock/releases). The [screening supplement](../research/release.json) fixes the decisions used here. Only compare fitted scores directly on the same people with the same risk sets, weighting and missing-data rules. Historical comparisons have their own procedures in the corresponding tags.
 
-The [Step 8 comparison](../provenance/readout-comparison.json) compares this fit with [v2026-12-27.5](https://github.com/nopara73/LongevityWorldClock/releases/tag/v2026-12-27.5). The [decision archive](../provenance/access-screen.json) identifies every removed reading. After reproducing the two editions, supply the previous checkout and its private intermediate directory. The command writes only aggregate results.
+The [Step 8 comparison](../provenance/readout-comparison.json) compares [v2026-12-27.6](https://github.com/nopara73/LongevityWorldClock/tree/v2026-12-27.6) with [v2026-12-27.5](https://github.com/nopara73/LongevityWorldClock/releases/tag/v2026-12-27.5). The [decision archive](../provenance/access-screen.json) identifies every removed reading. After reproducing the two editions, run this command in the v2026-12-27.6 checkout. Supply the previous checkout and its private intermediate directory. The command writes only aggregate results.
 
 ```sh
 python -m lwc.compare_readings /path/to/v2026-12-27.5 /path/to/previous/data/intermediate output/readout-comparison.json
 ```
 
-Compare the output with the published file. The two [Step 14 lists](../studies/variation/README.md) use the corresponding Step 13 populations. This separate check did not restrict the fitting pool.
+Compare the output with the published file. Both editions tested the combinations themselves. The [current rule](../studies/variation/step-14.md#combined-biomarkers) also tests their inputs. This separate check did not restrict the fitting pool.
 
 The [sleep revision](../provenance/sleep-comparison.json) compares the clock in [v2026-12-26.2](https://github.com/nopara73/LongevityWorldClock/releases/tag/v2026-12-26.2) with the refit after [screening-v2026-12-26.3](https://github.com/nopara73/LongevityWorldClock/releases/tag/screening-v2026-12-26.3). The file identifies both fits by the SHA-256 digest of their development lock. The [original decisions and enrollment](../provenance/sleep-screen.json) preserve the earlier exclusions and sample counts.
 

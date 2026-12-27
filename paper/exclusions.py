@@ -1125,6 +1125,22 @@ def repeatability_losses(retest):
         "We couldn’t distinguish that tiny margin from chance.",
     )
     add(
+        "inputs",
+        {7077: "Fatty Liver Index"},
+        f"The index passed at {gain(7077)}. Of its five inputs, only fasting triglycerides failed.",
+    )
+    add(
+        "inputs",
+        {7082: "Metabolic score for insulin resistance (METS-IR)"},
+        f"The score passed at {gain(7082)}. Fasting glucose, fasting triglycerides and HDL cholesterol all fell short.",
+    )
+    add(
+        "inputs",
+        {7083: "TyG × BMI", 7084: "TyG × waist", 7085: "TyG × waist-to-height ratio"},
+        "Each combines the triglyceride–glucose index with a body measurement. "
+        "All three passed on their own, but neither fasting triglycerides nor fasting glucose passed.",
+    )
+    add(
         "below",
         {118: "Urine albumin-to-creatinine ratio"},
         f"The reduction was {gain(118, 2)}, just "

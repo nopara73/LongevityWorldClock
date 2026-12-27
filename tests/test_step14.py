@@ -91,7 +91,8 @@ def test_no_cross_study_median_or_second_visit_scale(monkeypatch):
     for k in step.HANDS:
         x = []
         for side, cols in hands.items():
-            y = cols.max(axis=2) if k == grip.BEST else cols.sum(axis=2)
+            reducer = {grip.BEST: np.max, step.OTHER_HAND: np.min, grip.SUM: np.sum}[k]
+            y = reducer(cols, axis=2)
             first = y[:, 0]
             low, m, high = np.percentile(first, [25, 50, 75])
             assert results[k]["studies"][side]["median"] == m
@@ -133,7 +134,16 @@ def test_each_candidate_is_tested_in_its_own_units():
     d = step.load()
     rows = d["rows"]
     assert report.counts(rows) == dict(
-        total=102, tested=84, above=46, nominal=40, retain=39, insufficient=7, below=38, untested=18
+        total=102,
+        tested=84,
+        above=46,
+        nominal=40,
+        supported=39,
+        inputs=5,
+        retain=34,
+        insufficient=7,
+        below=38,
+        untested=18,
     )
     actual = {r["metric"]: r for r in rows}
     assert set(actual) == set(step.candidates())
@@ -161,28 +171,83 @@ def test_each_candidate_is_tested_in_its_own_units():
         assert r["q"] == pytest.approx(q) and r["late"] is None
         assert r["studies"]["young"]["p"] < 0.05 < r["studies"]["survivors"]["p"]
     q = audit.correct({r["metric"]: r["pooled"]["p"] for r in rows if "pooled" in r}, len(rows))
-    assert set(report.retained(d)["retained"]) == {k for k, v in q.items() if v <= 0.05}
+    assert {r["metric"] for r in rows if step.outcome(r) == "retain"} == {
+        k for k, v in q.items() if v <= 0.05
+    }
     for k, v in q.items():
         assert actual[k]["q"] == pytest.approx(v, rel=1e-13, abs=0)
+
+
+def test_no_combination_can_rescue_a_failed_or_untested_input():
+    # Two formulas share an input with no matching second visit. A third
+    # needs two reliable inputs but its own repeatability is inadequate.
+    shared = dict(metric=1)
+    good = dict(metric=2, pooled=dict(reduction=0.8, p=0.0001))
+    bad = dict(metric=3, pooled=dict(reduction=0.4, p=0.95))
+    extra = dict(metric=4, pooled=dict(reduction=0.7, p=0.004))
+    a = dict(metric=5, inputs=[1, 2], pooled=dict(reduction=0.7, p=0.005))
+    b = dict(metric=6, inputs=[1, 3, 4], pooled=dict(reduction=0.9, p=0.001))
+    c = dict(metric=7, inputs=[2, 4], pooled=dict(reduction=0.44, p=0.86))
+    rows = [b, good, c, bad, shared, a]
+    step.classify(rows, [extra])
+    assert (a["decision"], a["blocked_by"]) == ("inputs", [1])
+    assert (b["decision"], b["blocked_by"]) == ("inputs", [1, 3])
+    assert (c["decision"], c["blocked_by"]) == ("below", [])
+    assert extra["q"] == 0.004
+    assert step.selected(dict(rows=rows, auxiliary=[extra])) == {2}
+
+
+def test_every_formula_has_verified_inputs_without_expanding_the_candidate_pool():
+    d = step.load()
+    rows = {r["metric"]: r for r in d["rows"]}
+    extra = {r["metric"]: r for r in d["auxiliary"]}
+    assert set(extra) == {19, 26, 95, 97, 119, 120, 558, 1253, 7191}
+    assert extra[558]["decision"] == "untested" and extra[558]["q"] is None
+    assert extra[97]["pooled"]["n"] == 426
+    assert extra[97]["pooled"]["reduction"] == pytest.approx(0.379079276)
+    assert extra[19]["pooled"]["n"] == 813
+    assert extra[26]["pooled"]["n"] == 846
+    assert extra[7191]["pooled"]["n"] == 53
+    assert extra[7191]["q"] == pytest.approx(0.04310714162)
+    assert {k for k, v in extra.items() if v["decision"] == "retain"} == {19, 26, 95, 7191}
+    assert sum("inputs" in r for r in rows.values()) == 34
+    assert rows[7074]["inputs"] == [53, 7191]
+    assert rows[7052]["inputs"] == [20, 19]
+    assert rows[545]["inputs"] == [691, 558]
+    assert rows[545]["decision"] == "untested"
+    assert {k: set(v["blocked_by"]) for k, v in rows.items() if v["decision"] == "inputs"} == {
+        7077: {97},
+        7082: {85, 94, 97},
+        7083: {85, 97},
+        7084: {85, 97},
+        7085: {85, 97},
+    }
+    all_rows = rows | extra
+    passed = {k for k, r in all_rows.items() if r["q"] is not None and r["q"] <= 0.05}
+    selected = set(report.retained(d)["retained"])
+    assert selected == {
+        k for k, row in rows.items() if k in passed and set(row.get("inputs", [])) <= passed
+    }
+    assert {7074, 7052, 31, 36, 83} <= selected
+    assert not selected & set(extra)
+    assert len(selected) == 34
+    assert len({field for k in selected for field in step.ingredients(k)}) == 24
 
 
 def test_sensitivity_is_reported_but_cannot_replace_primary_decisions():
     d = step.load()
     assert (d["development_n"], d["returners"], d["split"], d["early_n"]) == (10708, 875, 16, 454)
     selected = set(report.retained(d)["retained"])
-    early, late, other = (
-        {r["metric"] for r in d["rows"] if (r.get(period) or {}).get("q", 1) <= 0.05}
-        for period in step.CHECKS
-    )
-    assert len(selected & early & late) == 36
+    early, late, other = (step.selected(d, period) for period in step.CHECKS)
+    assert len(selected & early & late) == 31
     assert selected - late == {132, 53, 7074} and selected <= early
     assert early - selected == {131} and late - selected == {107}
-    assert other == selected - set(step.HANDS)
+    assert other == selected
     before = deepcopy(d["rows"])
-    for row in d["rows"]:
+    for row in [*d["rows"], *d["auxiliary"]]:
         for period in step.CHECKS:
             row.pop(period, None)
-    step.classify(d["rows"])
+    step.classify(d["rows"], d["auxiliary"])
     for a, b in zip(before, d["rows"], strict=True):
         assert (a["decision"], a["q"]) == (b["decision"], b["q"])
 
@@ -191,6 +256,20 @@ def test_replay_rejects_an_incomplete_family_and_changes_to_inputs():
     d = step.load()
     d["rows"].pop()
     with pytest.raises(ValueError, match="candidates"):
+        step.validate(d)
+    d = step.load()
+    d["auxiliary"].pop()
+    with pytest.raises(ValueError, match="input tests"):
+        step.validate(d)
+    d = step.load()
+    row = next(r for r in d["rows"] if r["metric"] == 7077)
+    row["inputs"].remove(97)
+    with pytest.raises(ValueError, match="Wrong inputs"):
+        step.validate(d)
+    d = step.load()
+    row = next(r for r in d["rows"] if r["metric"] == 7077)
+    row.update(decision="retain", blocked_by=[])
+    with pytest.raises(ValueError, match="disagrees"):
         step.validate(d)
     d = step.load()
     d["screen_sha256"] = "changed"
@@ -208,19 +287,23 @@ def test_tables_and_offline_files_match_the_frozen_calculations(tmp_path):
         assert (step.HERE / path).read_text(encoding="utf8") == expected
     summary = report.findings(d)
     assert "total bilirubin and blood urea nitrogen reached 31.4%, 29.2% and 25.2%" in summary
-    assert "36 of the 37" in summary and "71.5%" in summary
+    assert "31 of the 32" in summary and "71.5%" in summary
     report.render(d, tmp_path)
     with (tmp_path / "step-14.csv").open(encoding="utf-8-sig", newline="") as handle:
         results = {int(r["metric"]): r for r in csv.DictReader(handle)}
     assert len(results) == len(d["rows"]) and sum(
         r["decision"] == "retain" for r in results.values()
     ) == len(report.retained(d)["retained"])
+    assert results[7077]["blocked_by"] == "97"
+    with (tmp_path / "step-14-inputs.csv").open(encoding="utf-8-sig", newline="") as handle:
+        inputs = {int(r["metric"]): r for r in csv.DictReader(handle)}
+    assert len(inputs) == 9 and inputs[97]["decision"] == "below"
     assert results[30]["p"] == results[30]["q"] == ""
     assert results[53]["median"] == results[53]["late_q"] == ""
     assert float(results[53]["reduction"]) == pytest.approx(0.695625385)
     with (tmp_path / "step-14-grip.csv").open(encoding="utf-8-sig", newline="") as handle:
         studies = list(csv.DictReader(handle))
-    assert len(studies) == 4 and all(float(r["iqr"]) > 0 for r in studies)
+    assert len(studies) == 6 and all(float(r["iqr"]) > 0 for r in studies)
     with ZipFile(tmp_path / "step-14.zip") as z:
         assert not z.testzip()
         assert set(z.namelist()) == {
@@ -229,6 +312,7 @@ def test_tables_and_offline_files_match_the_frozen_calculations(tmp_path):
             "decisions-14.md",
             "step-14.csv",
             "step-14-grip.csv",
+            "step-14-inputs.csv",
             "retained-14.json",
         }
         assert json.loads(z.read("retained-14.json")) == report.retained(d)

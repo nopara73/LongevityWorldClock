@@ -131,12 +131,14 @@ assert.match(repeatLosses, /href="#test\/\d+"/);
 for (const [, key] of repeatLosses.matchAll(/href="#test\/(\d+)"/g)) {
     assert.notEqual(book.repeats[key].decision, "retain");
 }
-for (const group of ["kept", "below", "insufficient", "untested", "tested", "all"]) {
+for (const group of ["kept", "below", "insufficient", "untested", "inputs", "tested", "all"]) {
     const html = repeatVisits(group);
     checked(html, "Step 14 " + group);
     assert.ok(html.includes(repeatLosses));
     const results = html.match(/<tbody>(.*?)<\/tbody>/s)[1];
-    const keys = Array.from(results.matchAll(/href="#test\/(\d+)"/g), m => m[1]);
+    // The decision cell can also link to one or more failed inputs.
+    const keys = Array.from(results.matchAll(/<tr><td[^>]*><a href="#test\/(\d+)"/g), m => m[1]);
+    assert.equal(keys.length, results.match(/<tr>/g).length);
     const expected = Object.keys(book.repeats).filter(k => {
         const decision = book.repeats[k].decision;
         if (group === "all") return true;
@@ -152,6 +154,23 @@ for (const group of ["kept", "below", "insufficient", "untested", "tested", "all
     assert.match(html, /href="#joint"/);
     assert.doesNotMatch(html, /\?sex=|\/men"|\/women"/);
 }
+const extraTests = repeatVisits("readings");
+checked(extraTests, "Step 14 input tests");
+for (const item of Object.values(book.extraReadings)) assert.ok(extraTests.includes(tex(item.name)));
+for (const [key, r] of Object.entries(book.repeats)) {
+    if (!r.inputs.length) continue;
+    const html = showMetric(key);
+    assert.match(html, /Required reading/);
+    for (const i of r.inputs) {
+        const item = book.repeats[i] || book.extraReadings[i];
+        assert.ok(html.includes(inputLink(i)));
+        assert.equal(item.decision !== "retain", r.blocked_by.includes(i));
+    }
+}
+assert.match(showMetric(7077), /href="#step-14\/inputs"/);
+assert.match(showMetric(7082), /href="#test\/85"/);
+assert.match(showMetric(7082), /href="#test\/94"/);
+assert.match(showMetric(7082), /href="#step-14\/readings"/);
 assert.match(showMetric(107), /href="#step-14\/insufficient"/);
 assert.match(showMetric(30), /href="#step-14\/untested"/);
 assert.equal(chapterLabel("joint","Inputs"), "Step 15 · Inputs");

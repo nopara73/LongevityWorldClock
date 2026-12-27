@@ -47,7 +47,7 @@ def check_grip(folder, rows):
         survivors=[(r[26], r[20], r[29], r[23]) for r in cancer],
     )
     result = {}
-    for k, operation in [(53, max), (7074, sum)]:
+    for k, operation in [(53, max), (7191, min), (7074, sum)]:
         errors = []
         for key, records in hands.items():
             x = [round(operation(r[:2]), 2) for r in records]
@@ -82,6 +82,11 @@ def check(path, external, *, cache=False):
     ids = {r["metric"] for r in survivors()}
     if set(rows) != ids:
         raise ValueError("Inconsistent candidate list")
+    inputs = {r["metric"]: r for r in data["auxiliary"]}
+    required = {j for r in rows.values() for j in r.get("inputs", [])}
+    if set(inputs) != required - ids:
+        raise ValueError("Missing or duplicate input test")
+    rows.update(inputs)
     verify(path)
     study = step14.development()
     initial = study.values
@@ -108,7 +113,7 @@ def check(path, external, *, cache=False):
         name: {k: v["p"] for k, v in hand.items()} if name != "late" else {}
         for name in ("pooled", "early", "late", "other_reference")
     }
-    for k in sorted(ids - hand.keys()):
+    for k in sorted(rows.keys() - hand.keys()):
         if k not in initial or k not in second:
             continue
         ref = initial[k].dropna()
@@ -131,7 +136,10 @@ def check(path, external, *, cache=False):
             check_fields(fit, row[name])
             p[name][k] = fit["p"]
     for name, probs in p.items():
-        q = correct(probs, len(ids))
+        q = {}
+        for family in (ids, inputs):
+            q.update(correct({k: probs[k] for k in family if k in probs}, len(family)))
+        passed = {k for k, value in q.items() if value <= 0.05}
         for k, row in rows.items():
             if name == "other_reference" and k in hand:
                 continue
@@ -141,11 +149,20 @@ def check(path, external, *, cache=False):
                     raise ValueError("Unmatched test")
             else:
                 check_fields(dict(q=q[k]), recorded)
-            if name == "pooled":
-                if (q.get(k, 1) <= 0.05) != (row["decision"] == "retain"):
-                    raise ValueError("Disagreement with independent decision")
+            excluded = set(row.get("inputs", [])) - passed
+            eligible = k in passed and not excluded
+            if name == "pooled" and (
+                eligible != (row["decision"] == "retain")
+                or excluded != set(row.get("blocked_by", []))
+            ):
+                raise ValueError("Disagreement with independent decision")
+        if step14.selected(data, name) != {
+            k for k in ids & passed if set(rows[k].get("inputs", [])) <= passed
+        }:
+            raise ValueError(f"Independent input check failed for {name}")
     print(
-        f"Checked {len(p['pooled'])} pooled tests, {len(ids)} decisions and all sensitivity tests."
+        f"Checked {len(p['pooled'])} pooled tests, {len(ids)} decisions, "
+        f"{len(inputs)} extra inputs and all sensitivity tests."
     )
 
 

@@ -1,30 +1,25 @@
-# Step 14 · 39 biomarkers retained
+# Step 14 · 34 biomarkers retained
 
 [Method and findings](step-14.md) · [Step 13 candidates](../../research/retained-13.md) · [Retained IDs](retained-14.json)
 
-Each row links to the preceding evidence. The two error columns give mean absolute errors on the same repeat visits. For grip we express the errors in units of each study’s first-visit interquartile range. The last column gives the one-sided p-value after Benjamini–Hochberg correction across the full list. Decisions use unrounded results.
+Each row links to the preceding evidence. The two error columns give mean absolute errors on the same repeat visits. For grip we express the errors in units of each study’s first-visit interquartile range. Adjusted p refers to the biomarker’s own test, corrected across the candidate list. See the [required readings](#required-readings) for each combination. Decisions use unrounded results.
 
-## Retained (39)
+## Retained (34)
 
 | Biomarker | Pairs | Unit | MAE using median | MAE using first reading | Reduction | p | Adjusted p |
 |---|---:|---|---:|---:|---:|---:|---:|
 | [Relative fat mass (RFM)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-27.1/#test/6636) | 831 | % | 7.4576 | 0.89985 | 87.93% | 2.041e-142 | 2.081e-140 |
 | [Fat-free mass index (RFM estimate)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-27.1/#test/36) | 799 | kg/m² | 2.2729 | 0.29342 | 87.09% | 1.435e-105 | 7.319e-104 |
-| [Fatty Liver Index (FLI)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-27.1/#test/7077) | 211 | points | 29.49 | 4.2386 | 85.63% | 2.53e-34 | 1.358e-33 |
 | [FEV₁ (best baseline value)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-27.1/#test/81) | 795 | L | 0.68746 | 0.10656 | 84.50% | 1.088e-96 | 2.775e-95 |
 | [Body adiposity index (BAI)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-27.1/#test/7088) | 831 | % | 5.4511 | 0.8613 | 84.20% | 3.406e-85 | 4.963e-84 |
 | [Upper arm circumference](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-27.1/#test/28) | 834 | cm | 3.8038 | 0.62218 | 83.64% | 1.129e-92 | 2.304e-91 |
 | [Forced vital capacity (best baseline value)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-27.1/#test/82) | 795 | L | 0.81288 | 0.13743 | 83.09% | 1.691e-87 | 2.874e-86 |
-| [Triglyceride–glucose index × BMI (TyG-BMI)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-27.1/#test/7083) | 401 | index | 48.879 | 8.4331 | 82.75% | 3.367e-43 | 2.453e-42 |
 | [Mean corpuscular volume](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-27.1/#test/103) | 828 | fL | 3.8607 | 0.68099 | 82.36% | 8.115e-68 | 7.525e-67 |
 | [Triceps skinfold thickness](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-27.1/#test/474) | 798 | mm | 7.9841 | 1.4424 | 81.93% | 1.015e-98 | 3.45e-97 |
 | [Hip circumference](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-27.1/#test/21) | 834 | cm | 9.3959 | 1.7511 | 81.36% | 3.777e-73 | 3.852e-72 |
 | [Waist circumference](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-27.1/#test/20) | 834 | cm | 12.333 | 2.3608 | 80.86% | 8.284e-84 | 9.389e-83 |
 | [Waist-to-height ratio](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-27.1/#test/31) | 831 | ratio | 0.075196 | 0.014502 | 80.71% | 2.295e-84 | 2.926e-83 |
-| [Metabolic score for insulin resistance (METS-IR)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-27.1/#test/7082) | 399 | index | 9.3404 | 1.8743 | 79.93% | 1.618e-38 | 1.031e-37 |
 | [Thigh circumference](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-27.1/#test/29) | 832 | cm | 5.1569 | 1.0752 | 79.15% | 6.598e-63 | 5.608e-62 |
-| [Triglyceride–glucose index × waist circumference (TyG-WC)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-27.1/#test/7084) | 413 | index | 139.5 | 33.854 | 75.73% | 1.156e-34 | 6.551e-34 |
-| [Triglyceride–glucose index × waist-to-height ratio (TyG-WHtR)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-27.1/#test/7085) | 412 | index | 0.83879 | 0.20561 | 75.49% | 3.459e-34 | 1.764e-33 |
 | [Mid-arm muscle circumference (skinfold-corrected)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-27.1/#test/6628) | 798 | cm | 3.1299 | 0.78218 | 75.01% | 1.118e-53 | 8.773e-53 |
 | [Ferritin](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-27.1/#test/126) | 836 | ng/mL | 86.823 | 23.74 | 72.66% | 7.107e-30 | 3.295e-29 |
 | [Suprailiac skinfold](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-27.1/#test/447) | 780 | mm | 8.5808 | 2.4092 | 71.92% | 3.242e-41 | 2.205e-40 |
@@ -47,6 +42,16 @@ Each row links to the preceding evidence. The two error columns give mean absolu
 | [Hematocrit](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-27.1/#test/101) | 828 | % | 3.4466 | 1.4075 | 59.16% | 5.075e-08 | 1.618e-07 |
 | [Folate](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-27.1/#test/132) | 836 | nmol/L | 11.635 | 4.7997 | 58.75% | 1.091e-05 | 3.008e-05 |
 | [Urate](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-27.1/#test/864) | 813 | mg/dL | 1.2234 | 0.50947 | 58.36% | 2.783e-06 | 8.111e-06 |
+
+## Excluded by an input (5)
+
+| Biomarker | Pairs | Unit | MAE using median | MAE using first reading | Reduction | p | Adjusted p |
+|---|---:|---|---:|---:|---:|---:|---:|
+| [Fatty Liver Index (FLI)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-27.1/#test/7077) | 211 | points | 29.49 | 4.2386 | 85.63% | 2.53e-34 | 1.358e-33 |
+| [Triglyceride–glucose index × BMI (TyG-BMI)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-27.1/#test/7083) | 401 | index | 48.879 | 8.4331 | 82.75% | 3.367e-43 | 2.453e-42 |
+| [Metabolic score for insulin resistance (METS-IR)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-27.1/#test/7082) | 399 | index | 9.3404 | 1.8743 | 79.93% | 1.618e-38 | 1.031e-37 |
+| [Triglyceride–glucose index × waist circumference (TyG-WC)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-27.1/#test/7084) | 413 | index | 139.5 | 33.854 | 75.73% | 1.156e-34 | 6.551e-34 |
+| [Triglyceride–glucose index × waist-to-height ratio (TyG-WHtR)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-27.1/#test/7085) | 412 | index | 0.83879 | 0.20561 | 75.49% | 3.459e-34 | 1.764e-33 |
 
 ## Above 50% with insufficient support (7)
 
@@ -125,3 +130,60 @@ Each row links to the preceding evidence. The two error columns give mean absolu
 | [Transferrin](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-27.1/#test/1454) | The repeat file reports saturation but lacks a transferrin concentration. |
 | [Two-hour plasma glucose (OGTT)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-27.1/#test/966) | The second file lacks the required glucose-challenge timing field. |
 | [Urine concentration (specific gravity)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-27.1/#test/142) | No matching second-exam measurement in the linked sample. |
+
+## Required readings
+
+A combination must pass its own test and every reading in its formula must pass. Bold readings failed or lacked a comparable retest. We count each exclusion only once, starting with the combination’s own test.
+
+| Combination | Required readings | Decision |
+|---|---|---|
+| A Body Shape Index (ABSI) | Waist circumference, Body weight, Standing height | Above 50% with insufficient support |
+| Albumin-adjusted serum calcium | **Calcium**, **Albumin** | At or below 50% |
+| AST-to-ALT ratio (De Ritis ratio) | **Aspartate aminotransferase**, **Alanine aminotransferase** | At or below 50% |
+| AST-to-platelet ratio index (APRI) | **Aspartate aminotransferase**, **Platelet count** | At or below 50% |
+| Body adiposity index (BAI) | Hip circumference, Standing height | Retained |
+| Cholesterol Ratio | Total cholesterol, **HDL cholesterol** | Above 50% with insufficient support |
+| Combined handgrip strength | Grip strength, Other hand maximum | Retained |
+| Conicity index | Waist circumference, Body weight, Standing height | Retained |
+| Controlling Nutritional Status (CONUT) score | **Albumin**, **Absolute Lymphocyte Count**, Total cholesterol | At or below 50% |
+| Corrected QT interval | **QT interval**, **Heart rate on the same ECG** | Untested |
+| Fat-free mass index (RFM estimate) | Waist circumference, Body weight, Standing height | Retained |
+| Fatty Liver Index (FLI) | Waist circumference, Body weight, Standing height, **Fasting triglycerides**, Gamma-glutamyl transferase | Excluded by an input |
+| FEV1 to FVC ratio | FEV₁ (best baseline value), Forced vital capacity (best baseline value) | Retained |
+| Geriatric Nutritional Risk Index (GNRI) | **Albumin**, Body weight, Standing height | At or below 50% |
+| Homeostatic Model Assessment of Insulin Resistance (HOMA-IR) | **Fasting glucose**, **Fasting insulin** | At or below 50% |
+| Mean corpuscular hemoglobin | Hemoglobin, Red blood cell count | Retained |
+| Mean corpuscular hemoglobin concentration | Hemoglobin, Hematocrit | At or below 50% |
+| Mean corpuscular volume | Hematocrit, Red blood cell count | Retained |
+| Metabolic score for insulin resistance (METS-IR) | Body weight, Standing height, **Fasting glucose**, **Fasting triglycerides**, **HDL cholesterol** | Excluded by an input |
+| Mid-arm muscle circumference (skinfold-corrected) | Upper arm circumference, Triceps skinfold thickness | Retained |
+| Onodera prognostic nutritional index | **Albumin**, **Absolute Lymphocyte Count** | At or below 50% |
+| Relative fat mass (RFM) | Waist circumference, Standing height | Retained |
+| Resting brachial pulse pressure | **Systolic blood pressure (resting mean)**, **Diastolic blood pressure (resting mean)** | At or below 50% |
+| Transferrin saturation | **Serum iron**, **Total iron-binding capacity** | At or below 50% |
+| Triglyceride–glucose index (TyG) | **Fasting triglycerides**, **Fasting glucose** | Above 50% with insufficient support |
+| Triglyceride–glucose index × BMI (TyG-BMI) | Body weight, Standing height, **Fasting triglycerides**, **Fasting glucose** | Excluded by an input |
+| Triglyceride–glucose index × waist circumference (TyG-WC) | Waist circumference, **Fasting triglycerides**, **Fasting glucose** | Excluded by an input |
+| Triglyceride–glucose index × waist-to-height ratio (TyG-WHtR) | Waist circumference, Standing height, **Fasting triglycerides**, **Fasting glucose** | Excluded by an input |
+| Urine albumin-to-creatinine ratio | **Spot urine albumin concentration**, **Spot urine creatinine** | At or below 50% |
+| Visceral adiposity index (VAI) | Waist circumference, Body weight, Standing height, **Fasting triglycerides**, **HDL cholesterol** | At or below 50% |
+| Waist-to-height ratio | Waist circumference, Standing height | Retained |
+| Waist-to-hip ratio | Waist circumference, Hip circumference | Retained |
+| Waist-to-thigh circumference ratio | Waist circumference, Thigh circumference | Retained |
+| Weight-adjusted waist index (WWI) | Waist circumference, Body weight | Retained |
+
+## Additional input tests
+
+These readings enter only as ingredients. We tested each once and corrected for multiple comparisons separately within this group. The other inputs appear above.
+
+| Reading | Pairs | Unit | Error using median | Error using first reading | Reduction | p | Adjusted p | Result |
+|---|---:|---|---:|---:|---:|---:|---:|---|
+| Body weight | 813 | kg | 13.985 | 0.78927 | 94.36% | 6.635e-125 | 2.986e-124 | Pass |
+| Standing height | 846 | cm | 7.7784 | 0.43901 | 94.36% | 2.989e-170 | 2.69e-169 | Pass |
+| Other hand maximum | 53 | first-visit IQR | 0.48986 | 0.17924 | 63.41% | 0.01916 | 0.04311 | Pass |
+| Total cholesterol | 832 | mg/dL | 35.63 | 15.837 | 55.55% | 0.001022 | 0.003066 | Pass |
+| Alanine aminotransferase | 813 | U/L | 8.2817 | 4.8524 | 41.41% | 0.992 | 1 | At or below 50% |
+| Fasting triglycerides | 426 | mg/dL | 62.005 | 38.5 | 37.91% | 0.9993 | 1 | At or below 50% |
+| Aspartate aminotransferase | 813 | U/L | 6.7183 | 4.1747 | 37.86% | 0.9997 | 1 | At or below 50% |
+| Spot urine creatinine | 835 | mg/dL | 66.185 | 60.183 | 9.07% | 1 | 1 | At or below 50% |
+| Heart rate on the same ECG | — | beats/min | — | — | — | — | — | The repeat visit has no heart rate from the same ECG as the QT interval. |

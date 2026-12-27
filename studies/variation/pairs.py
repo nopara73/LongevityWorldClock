@@ -77,6 +77,8 @@ def repeated(path, study):
     if d[["BMRHTFLG", "BMRWTFLG"]].notna().any().any():
         raise ValueError("Revisit the repeat source flags")
     ht, wt = col("BMPHT"), col("BMPWT")
+    put(26, ht)
+    put(1253, col("URP"))
 
     def spiro(key):
         return col(key).where(d.SPRRELIA.eq(1))

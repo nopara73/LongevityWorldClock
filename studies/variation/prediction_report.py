@@ -10,6 +10,7 @@ from .report import write_csv
 
 LABELS = {
     "retain": "Retained",
+    "inputs": "Excluded by an input",
     "insufficient": "Above 50% with insufficient support",
     "below": "At or below 50%",
     "untested": "Untested",
@@ -32,12 +33,14 @@ COLUMNS = (
 
 
 def counts(rows):
+    totals = Counter(r["decision"] for r in rows)
     return dict(
         total=len(rows),
         tested=sum(r["q"] is not None for r in rows),
         above=sum((r.get("pooled", {}).get("reduction") or 0) > step14.TARGET for r in rows),
         nominal=sum(r["q"] is not None and r["pooled"]["p"] <= step14.FDR for r in rows),
-        **Counter(r["decision"] for r in rows),
+        supported=sum(step14.outcome(r) == "retain" for r in rows),
+        **{key: totals[key] for key in LABELS},
     )
 
 
@@ -51,6 +54,8 @@ def retained(data):
 
 
 def reason(r):
+    if r["decision"] == "inputs":
+        return "The combination passed its own test. At least one required reading did not pass."
     if r["decision"] == "untested":
         return r["gap"]
     if r["decision"] == "retain":
@@ -78,6 +83,8 @@ def record(row):
     )
     out = {k: row.get(k) for k in fields}
     out["reason"] = reason(row)
+    for field in ("inputs", "blocked_by"):
+        out[field] = " ".join(map(str, row.get(field, [])))
     for key in COLUMNS:
         out[key] = row["q"] if key == "q" else row.get("pooled", {}).get(key)
     out["other_median"] = row.get("other_median")
@@ -88,7 +95,7 @@ def record(row):
 
 
 def studies(data):
-    for r in data["rows"]:
+    for r in [*data["rows"], *data["auxiliary"]]:
         for name, values in r.get("studies", {}).items():
             label, unit = SOURCES[name]
             yield dict(
@@ -127,7 +134,7 @@ def decisions(data):
         "",
         "[Method and findings](step-14.md) · [Step 13 candidates](../../research/retained-13.md) · [Retained IDs](retained-14.json)",
         "",
-        "Each row links to the preceding evidence. The two error columns give mean absolute errors on the same repeat visits. For grip we express the errors in units of each study’s first-visit interquartile range. The last column gives the one-sided p-value after Benjamini–Hochberg correction across the full list. Decisions use unrounded results.",
+        "Each row links to the preceding evidence. The two error columns give mean absolute errors on the same repeat visits. For grip we express the errors in units of each study’s first-visit interquartile range. Adjusted p refers to the biomarker’s own test, corrected across the candidate list. See the [required readings](#required-readings) for each combination. Decisions use unrounded results.",
     ]
     for key, label in LABELS.items():
         group = ordered([r for r in rows if r["decision"] == key])
@@ -156,13 +163,60 @@ def decisions(data):
                     prob(r["q"]),
                 ]
             lines.append("| " + " | ".join(cells) + " |")
+    by_id = {r["metric"]: r for r in [*rows, *data["auxiliary"]]}
+    lines += [
+        "",
+        "## Required readings",
+        "",
+        "A combination must pass its own test and every reading in its formula must pass. "
+        "Bold readings failed or lacked a comparable retest. We count each exclusion only once, "
+        "starting with the combination’s own test.",
+        "",
+        "| Combination | Required readings | Decision |",
+        "|---|---|---|",
+    ]
+    for r in rows:
+        if "inputs" in r:
+            fields = [
+                f"**{by_id[k]['name']}**" if k in r["blocked_by"] else by_id[k]["name"]
+                for k in r["inputs"]
+            ]
+            lines.append(f"| {r['name']} | {', '.join(fields)} | {LABELS[r['decision']]} |")
+    lines += [
+        "",
+        "## Additional input tests",
+        "",
+        "These readings enter only as ingredients. We tested each once and corrected for "
+        "multiple comparisons separately within this group. The other inputs appear above.",
+        "",
+        "| Reading | Pairs | Unit | Error using median | Error using first reading | Reduction | p | Adjusted p | Result |",
+        "|---|---:|---|---:|---:|---:|---:|---:|---|",
+    ]
+    for r in ordered(data["auxiliary"]):
+        fit = r.get("pooled", {})
+        status = r.get("gap") or ("Pass" if r["decision"] == "retain" else LABELS[r["decision"]])
+        cells = [
+            r["name"],
+            str(fit.get("n", "—")),
+            r["unit"],
+            number(fit.get("population_mae")),
+            number(fit.get("personal_mae")),
+            percent(fit.get("reduction"), 2),
+            prob(fit.get("p")),
+            prob(r["q"]),
+            status,
+        ]
+        lines.append("| " + " | ".join(cells) + " |")
     return "\n".join(lines) + "\n"
 
 
 def findings(data):
     rows = data["rows"]
-    by_id = {r["metric"]: r for r in rows}
+    by_id = {r["metric"]: r for r in [*rows, *data["auxiliary"]]}
     n = counts(rows)
+    extra = len(data["auxiliary"])
+    combined = [r for r in rows if "inputs" in r]
+    blocked = [r for r in rows if r["decision"] == "inputs"]
 
     def value(k, key="reduction", period="pooled"):
         return by_id[k][period][key]
@@ -189,18 +243,14 @@ def findings(data):
         )
 
     split = data["split"]
-    selected = {r["metric"] for r in rows if r["decision"] == "retain"}
+    selected = step14.selected(data)
     survey = selected - set(step14.HANDS)
-    early, late = (
-        {r["metric"] for r in rows if (r.get(w) or {}).get("q", 1) <= data["fdr"]}
-        for w in ("early", "late")
-    )
-    other = {r["metric"] for r in rows if r.get("other_reference", {}).get("q", 1) <= data["fdr"]}
+    early, late, other = (step14.selected(data, w) for w in step14.CHECKS)
     if (survey - (early & late), early - selected, late - selected, other) != (
         {132},
         {131},
         {107},
-        survey,
+        selected,
     ):
         raise ValueError("Update the interpretation of the sensitivity checks")
     misses = [r["metric"] for r in ordered(rows) if r["decision"] == "insufficient"]
@@ -222,7 +272,8 @@ If we know your first result, how much closer can we get to your next one? We ma
 | Comparable repeat readings | {n["tested"]} |
 | Estimated error reduction above 50% | {n["above"]} |
 | One-sided p ≤ 0.05 for a reduction above 50% | {n["nominal"]} |
-| [14 · Adjusted p ≤ 0.05](decisions-14.md) | **{n["retain"]}** |
+| Adjusted p ≤ 0.05 for the biomarker itself | {n["supported"]} |
+| [14 · All required readings also pass](decisions-14.md#required-readings) | **{n["retain"]}** |
 
 ### A worked example
 
@@ -234,6 +285,12 @@ The first reading removed {value(106, "population_mae"):.3f} − {value(106, "pe
 
 This comparison works even when results occupy a narrow range. A change of measurement units rescales both errors together. The mix of people still matters. Persistent differences between age groups or sexes can make the population median a weaker predictor.
 
+### Combined biomarkers
+
+A formula can give repeatable results even when one of its inputs varies considerably. Knowing the previous Fatty Liver Index cut prediction error by {gain(7077)}. Knowing the previous fasting triglyceride level cut its error by only {gain(97)}. We excluded the index because it requires that reading.
+
+We checked all [**{len(combined)} combinations**](decisions-14.md#required-readings) against the readings in their formulas. Of the {n["supported"]} biomarkers that passed their own test, [**{len(blocked)} lost at least one required reading**](decisions-14.md#excluded-by-an-input-{len(blocked)}). We tested [**{extra} additional readings**](decisions-14.md#additional-input-tests) only as inputs.
+
 ### Grip strength
 
 At each visit we took the best effort across both hands for grip strength. For combined handgrip strength we added each hand’s maximum, following the [NHANES protocol](https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2013/DataFiles/MGX_H.htm). Each person contributes one pair per biomarker.
@@ -241,11 +298,12 @@ At each visit we took the best effort across both hands for grip strength. For c
 | Reduction in error | {study(53, "survivors")["n"]} people, 3–7 days | {study(53, "young")["n"]} people, 10–14 days | All {value(53, "n")} people | Adjusted p |
 |---|---:|---:|---:|---:|
 {hands(53)}
+{hands(step14.OTHER_HAND)}
 {hands(7074)}
 
 The [Santos workbook](https://doi.org/10.7717/peerj.17576/supp-3) covers women who had breast cancer. We verified all {4 * study(53, "survivors")["n"]} hand maxima against the three stored readings per hand and visit. The [article](https://peerj.com/articles/17576/) also mentions selecting the best three of five efforts. That leaves some uncertainty about how many attempts participants made. The [Kozinc workbook](https://zenodo.org/records/15846498) covers healthy young adults who made three efforts per hand and visit. The datasets are available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
-Both grip measures qualify in the pooled test. In the Santos study alone the reductions exceeded half, but neither one-sided test cleared 0.05 (p = {study(53, "survivors")["p"]:.3f} and {study(7074, "survivors")["p"]:.3f}). The combined evidence covers at most two weeks. The [search for later measurements](keep.md#grip-strength-remains-open) found different protocols, including a dominant-hand test that cannot supply the maximum across both hands.
+The stronger and weaker hand maxima each passed, as did their sum. In the Santos study alone the reductions for the best hand and the sum exceeded half, but neither one-sided test cleared 0.05 (p = {study(53, "survivors")["p"]:.3f} and {study(7074, "survivors")["p"]:.3f}). The combined evidence covers at most two weeks. The [search for later measurements](keep.md#grip-strength-remains-open) found different protocols, including a dominant-hand test that cannot supply the maximum across both hands.
 
 ## Breakdown of exclusions
 
@@ -282,7 +340,9 @@ Average each error across people before taking the ratio. Large errors contribut
 
 Compute $D_i=0.5 B_i-A_i$. Use a one-sided paired t-test of whether the mean of $D$ exceeds zero. With $n$ pairs the statistic is $\\bar D\\sqrt{{n}}/s_D$ with $n-1$ degrees of freedom. Treat the estimated population medians and grip scales as fixed. The test assumes independent participants. Asymmetry and influential readings can matter, especially in small samples.
 
-Apply Benjamini–Hochberg at 5% across all {n["total"]} candidates. For this correction alone enter 1 for a missing test. Report missing results separately with blank probabilities. Require a reduction strictly above 50% and an adjusted p-value at most 0.05.
+Apply Benjamini–Hochberg at 5% across the {n["total"]} candidates. Reuse each input’s result wherever it appears. Test the {extra} additional inputs together as a separate family using the same correction, so checking them leaves the candidate tests unchanged. In each family enter 1 for a missing test for correction alone. Report missing results separately with blank probabilities.
+
+Require a reduction strictly above 50% and an adjusted p-value at most 0.05 for the biomarker and each base reading. An untested input cannot qualify. Use all eligible pairs for each reading, including people without the other inputs. Repeat the same rule within each timing and reference check.
 
 ## Does the interval matter?
 
@@ -312,7 +372,7 @@ def overview(data):
 
 **[Step 14 · {step14.TITLE}](step-14.md)**
 
-We compare each person’s first reading and the population median as predictions for the same repeat visit. We pool the sexes and make one decision per biomarker. **{c["retain"]} of {c["total"]} qualify.** Another {c["insufficient"]} beat the target without enough statistical support. For {c["below"]}, the first result cut the error by half or less. For {c["untested"]}, we lacked usable pairs.
+We compare each person’s first reading and the population median as predictions for the same repeat visit. We pool the sexes and make one decision per biomarker. **{c["retain"]} of {c["total"]} qualify.** We excluded {c["inputs"]} combinations that passed their own test because at least one [required reading](decisions-14.md#required-readings) did not pass. Another {c["insufficient"]} beat the target without enough statistical support. For {c["below"]}, the first result cut the error by half or less. For {c["untested"]}, we lacked usable pairs.
 
 [All {c["total"]} decisions](decisions-14.md) · [Retained IDs](retained-14.json) · [Grip strength](step-14.md#grip-strength) · [Breakdown of exclusions](step-14.md#breakdown-of-exclusions) · [Timing check](step-14.md#does-the-interval-matter)
 
@@ -347,11 +407,14 @@ def render(data, folder):
     rows = step14.validate(data)
     folder.mkdir(parents=True, exist_ok=True)
     write_csv(folder / "step-14.csv", map(record, rows))
+    write_csv(folder / "step-14-inputs.csv", map(record, data["auxiliary"]))
     write_csv(folder / "step-14-grip.csv", studies(data))
     files = tables(data)
     (folder / "retained-14.json").write_text(files["retained-14.json"], encoding="utf8")
     template = (HERE / "prediction.html").read_text(encoding="utf8")
-    payload = dict(data, rows=[dict(r, reason=reason(r)) for r in rows], grip=list(studies(data)))
+    payload = dict(data, grip=list(studies(data)))
+    for key in ("rows", "auxiliary"):
+        payload[key] = [dict(r, reason=reason(r)) for r in data[key]]
     html = template.replace("@@TITLE@@", step14.TITLE).replace(
         "@@DATA@@",
         json.dumps(payload, ensure_ascii=False, allow_nan=False, separators=(",", ":")).replace(
@@ -360,7 +423,13 @@ def render(data, folder):
     )
     (folder / "step-14.html").write_text(html, encoding="utf8")
     with ZipFile(folder / "step-14.zip", "w", ZIP_DEFLATED) as z:
-        for page in ("step-14.html", "step-14.csv", "step-14-grip.csv", "retained-14.json"):
+        for page in (
+            "step-14.html",
+            "step-14.csv",
+            "step-14-inputs.csv",
+            "step-14-grip.csv",
+            "retained-14.json",
+        ):
             z.write(folder / page, page)
         for page in ("step-14.md", "decisions-14.md"):
             z.writestr(page, portable(files[page]))

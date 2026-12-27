@@ -262,6 +262,22 @@ def check_counts(browse, study):
                 raise ValueError("The panel budget no longer matches the underlying measurements")
 
 
+def repeat_record(row):
+    return dict(
+        name=row["name"],
+        unit=row["unit"],
+        decision=row["decision"],
+        inputs=row.get("inputs", []),
+        blocked_by=row.get("blocked_by", []),
+        gap=row.get("gap"),
+        q=row["q"],
+        **{
+            field: row.get("pooled", {}).get(field)
+            for field in ("n", "population_mae", "personal_mae", "reduction", "p")
+        },
+    )
+
+
 def for_readers(info, study):
     from research.browser import profile
 
@@ -304,20 +320,8 @@ def for_readers(info, study):
         **cat,
         models=models,
         chapters=navigation(),
-        repeats={
-            k: dict(
-                name=r["name"],
-                unit=r["unit"],
-                decision=r["decision"],
-                gap=r.get("gap"),
-                q=r["q"],
-                **{
-                    field: r.get("pooled", {}).get(field)
-                    for field in ("n", "population_mae", "personal_mae", "reduction", "p")
-                },
-            )
-            for k, r in study.retest.items()
-        },
+        repeats={k: repeat_record(r) for k, r in study.retest.items()},
+        extraReadings={r["metric"]: repeat_record(r) for r in study.repeats["auxiliary"]},
         repeatCounts=study.repeat_counts,
         exclusions=exclusions(cat, through=11)
         | study.highlights

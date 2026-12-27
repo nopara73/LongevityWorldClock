@@ -924,23 +924,25 @@ def repeatability(doc, s):
             ["Comparable readings at two visits", counts["tested"]],
             ["Mean absolute error reduced by more than half", counts["above"]],
             ["One-sided test passed before correction", counts["nominal"]],
-            ["Retained after correction for multiple tests", counts["retain"]],
+            ["Passed the test after correction", counts["supported"]],
+            ["Every required reading also passed", counts["retain"]],
         ],
         [405, 115],
-        rh=20,
-        emphasis=[4],
+        rh=18,
+        emphasis=[5],
     )
     y = doc.note(
         y + 13,
-        f"We applied Benjamini–Hochberg at {data['fdr']:.0%} across all {counts['total']} "
-        f"candidates. The {counts['untested']} untested biomarkers counted as p = 1 for the correction alone.",
+        f"We applied Benjamini–Hochberg at {data['fdr']:.0%} to the {counts['total']} candidates "
+        f"and separately to {len(data['auxiliary'])} additional inputs. Missing tests counted as p = 1 for correction only.",
     )
-    platelets = s.retest[107]
+    triglycerides = next(r for r in data["auxiliary"] if r["metric"] == 97)
     y = doc.para(
-        y + 15,
-        f"For platelet count, the estimated reduction was {platelets['pooled']['reduction']:.1%}. "
-        f"The one-sided p-value rose from {platelets['pooled']['p']:.3f} to {platelets['q']:.3f} "
-        "after correction. We lacked sufficient evidence to keep it.",
+        y + 13,
+        "A combined biomarker had to pass along with every reading in its formula. "
+        f"The Fatty Liver Index cut prediction error by {s.retest[7077]['pooled']['reduction']:.1%}, "
+        f"but fasting triglycerides cut it by only {triglycerides['pooled']['reduction']:.1%}. "
+        f"This input ruled out all {counts['inputs']} combinations lost at the final check.",
     )
     y = doc.heading(y + 17, "Which visits count?")
     y = doc.para(

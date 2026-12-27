@@ -10,6 +10,7 @@ from .study import SIDES, interval
 def repeatability(info, study):
     """Explain the pooled filter before returning to the published model."""
     counts, rows = study.repeat_counts, study.retest
+    extra = {r["metric"]: r for r in study.repeats["auxiliary"]}
     rdw = rows[106]
     fit = rdw["pooled"]
     url = reader(info, VIEWS["repeatability"])
@@ -68,7 +69,17 @@ Here’s how some familiar biomarkers performed.
 
 We also required statistical evidence that the reduction exceeded 50%.
 
-Of our {counts["total"]} remaining biomarkers, we could obtain repeated measurements for [{counts["tested"]}]({url}/tested). Of these, {counts["above"]} exceeded 50%, {counts["nominal"]} did so with statistical significance and {counts["retain"]} survived correction for multiple testing.
+Of our {counts["total"]} remaining biomarkers, we could obtain repeated measurements for [{counts["tested"]}]({url}/tested). Of these, {counts["above"]} exceeded 50%, {counts["nominal"]} did so with statistical significance and {counts["supported"]} survived correction for multiple testing.
+
+## What if we combine several measurements?
+
+**The combination and every reading it uses must pass.**
+
+Take the Fatty Liver Index. Knowing your previous index cut our prediction error by {gain(7077)}. But to calculate it, we need your fasting triglycerides. Knowing your previous triglyceride level cut our error by only {extra[97]["pooled"]["reduction"]:.1%}. So we dropped the index.
+
+We checked [every combination](../studies/variation/decisions-14.md#required-readings), testing [{len(extra)} additional readings]({url}/readings) that appeared only as inputs. Weight passed, for example, so we could keep the weight-adjusted waist index.
+
+Of the {counts["supported"]} biomarkers that passed on their own, {counts["inputs"]} fell out here.
 
 [Statistical methods and calculations](../studies/variation/step-14.md#how-the-test-works) · [Does the interval matter?](../studies/variation/step-14.md#does-the-interval-matter)
 
@@ -76,7 +87,7 @@ Of our {counts["total"]} remaining biomarkers, we could obtain repeated measurem
 
 {losses}
 
-We couldn’t judge repeatability for the [{counts["untested"]} biomarkers without comparable readings]({url}/untested). Among those we could test, [{counts["below"]} cut the error by 50% or less]({url}/below) and [{counts["insufficient"]} exceeded 50% without enough statistical support]({url}/insufficient).
+We couldn’t judge repeatability for the [{counts["untested"]} biomarkers without comparable readings]({url}/untested). Among those we could test, [{counts["below"]} cut the error by 50% or less]({url}/below) and [{counts["insufficient"]} exceeded 50% without enough statistical support]({url}/insufficient). We excluded [{counts["inputs"]} more because of their inputs]({url}/inputs).
 
 [All {counts["total"]} decisions]({url}/all) · [Breakdown of exclusions](../studies/variation/step-14.md#breakdown-of-exclusions) · [Data and reproduction instructions](../studies/variation/README.md#reproduce-step-14)
 

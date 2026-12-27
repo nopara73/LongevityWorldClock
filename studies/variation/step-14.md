@@ -2,11 +2,11 @@
 
 **Step 14 · Short-term repeatability**
 
-[All 102 decisions](decisions-14.md) · [Retained biomarkers](decisions-14.md#retained-39) · [Reproduce Step 14](README.md#reproduce-step-14)
+[All 102 decisions](decisions-14.md) · [Retained biomarkers](decisions-14.md#retained-34) · [Reproduce Step 14](README.md#reproduce-step-14)
 
 If we know your first result, how much closer can we get to your next one? We make two predictions for each person who returned. One is their own first reading. The other is the median first reading in the population.
 
-**39 of 102 biomarkers qualify.** We require the first reading to eliminate more prediction error than it leaves behind. That means a reduction greater than 50%, with statistical support after correction for multiple comparisons.
+**34 of 102 biomarkers qualify.** We require the first reading to eliminate more prediction error than it leaves behind. That means a reduction greater than 50%, with statistical support after correction for multiple comparisons.
 
 | Requirement | Biomarkers remaining |
 |---|---:|
@@ -14,7 +14,8 @@ If we know your first result, how much closer can we get to your next one? We ma
 | Comparable repeat readings | 84 |
 | Estimated error reduction above 50% | 46 |
 | One-sided p ≤ 0.05 for a reduction above 50% | 40 |
-| [14 · Adjusted p ≤ 0.05](decisions-14.md) | **39** |
+| Adjusted p ≤ 0.05 for the biomarker itself | 39 |
+| [14 · All required readings also pass](decisions-14.md#required-readings) | **34** |
 
 ### A worked example
 
@@ -26,6 +27,12 @@ The first reading removed 0.695 − 0.273 = **0.422** percentage points of error
 
 This comparison works even when results occupy a narrow range. A change of measurement units rescales both errors together. The mix of people still matters. Persistent differences between age groups or sexes can make the population median a weaker predictor.
 
+### Combined biomarkers
+
+A formula can give repeatable results even when one of its inputs varies considerably. Knowing the previous Fatty Liver Index cut prediction error by 85.6%. Knowing the previous fasting triglyceride level cut its error by only 37.9%. We excluded the index because it requires that reading.
+
+We checked all [**34 combinations**](decisions-14.md#required-readings) against the readings in their formulas. Of the 39 biomarkers that passed their own test, [**5 lost at least one required reading**](decisions-14.md#excluded-by-an-input-5). We tested [**9 additional readings**](decisions-14.md#additional-input-tests) only as inputs.
+
 ### Grip strength
 
 At each visit we took the best effort across both hands for grip strength. For combined handgrip strength we added each hand’s maximum, following the [NHANES protocol](https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2013/DataFiles/MGX_H.htm). Each person contributes one pair per biomarker.
@@ -33,11 +40,12 @@ At each visit we took the best effort across both hands for grip strength. For c
 | Reduction in error | 32 people, 3–7 days | 21 people, 10–14 days | All 53 people | Adjusted p |
 |---|---:|---:|---:|---:|
 | Grip strength | 60.4% | 84.8% | 69.6% | 0.002132 |
+| Other hand maximum | 49.3% | 85.2% | 63.4% | 0.04311 |
 | Combined handgrip strength | 61.0% | 87.3% | 71.5% | 0.001529 |
 
 The [Santos workbook](https://doi.org/10.7717/peerj.17576/supp-3) covers women who had breast cancer. We verified all 128 hand maxima against the three stored readings per hand and visit. The [article](https://peerj.com/articles/17576/) also mentions selecting the best three of five efforts. That leaves some uncertainty about how many attempts participants made. The [Kozinc workbook](https://zenodo.org/records/15846498) covers healthy young adults who made three efforts per hand and visit. The datasets are available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
-Both grip measures qualify in the pooled test. In the Santos study alone the reductions exceeded half, but neither one-sided test cleared 0.05 (p = 0.119 and 0.128). The combined evidence covers at most two weeks. The [search for later measurements](keep.md#grip-strength-remains-open) found different protocols, including a dominant-hand test that cannot supply the maximum across both hands.
+The stronger and weaker hand maxima each passed, as did their sum. In the Santos study alone the reductions for the best hand and the sum exceeded half, but neither one-sided test cleared 0.05 (p = 0.119 and 0.128). The combined evidence covers at most two weeks. The [search for later measurements](keep.md#grip-strength-remains-open) found different protocols, including a dominant-hand test that cannot supply the maximum across both hands.
 
 ## Breakdown of exclusions
 
@@ -80,7 +88,9 @@ Average each error across people before taking the ratio. Large errors contribut
 
 Compute $D_i=0.5 B_i-A_i$. Use a one-sided paired t-test of whether the mean of $D$ exceeds zero. With $n$ pairs the statistic is $\bar D\sqrt{n}/s_D$ with $n-1$ degrees of freedom. Treat the estimated population medians and grip scales as fixed. The test assumes independent participants. Asymmetry and influential readings can matter, especially in small samples.
 
-Apply Benjamini–Hochberg at 5% across all 102 candidates. For this correction alone enter 1 for a missing test. Report missing results separately with blank probabilities. Require a reduction strictly above 50% and an adjusted p-value at most 0.05.
+Apply Benjamini–Hochberg at 5% across the 102 candidates. Reuse each input’s result wherever it appears. Test the 9 additional inputs together as a separate family using the same correction, so checking them leaves the candidate tests unchanged. In each family enter 1 for a missing test for correction alone. Report missing results separately with blank probabilities.
+
+Require a reduction strictly above 50% and an adjusted p-value at most 0.05 for the biomarker and each base reading. An untested input cannot qualify. Use all eligible pairs for each reading, including people without the other inputs. Repeat the same rule within each timing and reference check.
 
 ## Does the interval matter?
 
@@ -88,12 +98,12 @@ The decision pools every eligible short-term pair. The 875 returning NHANES part
 
 | Retest period | NHANES participants | NHANES biomarkers passing | Grip measures passing |
 |---|---:|---:|---:|
-| All dates | 875 | 37 | 2 |
-| Days 1–16 | 454 | 38 | 2 |
-| Days 17–48 | 421 | 37 | No comparable pairs |
+| All dates | 875 | 32 | 2 |
+| Days 1–16 | 454 | 33 | 2 |
+| Days 17–48 | 421 | 32 | No comparable pairs |
 
-**36 of the 37 retained NHANES biomarkers qualified in both periods.** Folate went from 62.4% to 54.8% and lacked support in the later period (adjusted p = 0.157). Vitamin B12 passed only in the earlier check and platelet count only in the later one. Neither passed the pooled test. Different people returned at different times, so these comparisons cannot isolate the effect of waiting longer.
+**31 of the 32 retained NHANES biomarkers qualified in both periods.** Folate went from 62.4% to 54.8% and lacked support in the later period (adjusted p = 0.157). Vitamin B12 passed only in the earlier check and platelet count only in the later one. Neither passed the pooled test. Different people returned at different times, so these comparisons cannot isolate the effect of waiting longer.
 
-We also recomputed each NHANES median using only people outside that biomarker’s paired sample. The grip studies stayed fixed. The same 39 biomarkers qualified.
+We also recomputed each NHANES median using only people outside that biomarker’s paired sample. The grip studies stayed fixed. The same 34 biomarkers qualified.
 
 This step measures the predictive value of a reading under ordinary retest conditions. A predictable measurement can still be easy to manipulate. Repeat readings alone cannot establish that changing a biomarker improves health or survival.

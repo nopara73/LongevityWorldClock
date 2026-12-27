@@ -341,9 +341,12 @@ def test_painful_losses_link_the_exact_decisions(study, pages):
                     assert study.retest[k]["decision"] != "retain"
                     assert k not in highlighted
                     highlighted.add(k)
-            assert highlighted
+            assert {
+                k for k, row in study.retest.items() if row["decision"] == "inputs"
+            } <= highlighted
+            assert "#step-14/readings" in page
             assert "#step-14/all" in block
-            for outcome in ("below", "insufficient", "untested"):
+            for outcome in ("below", "insufficient", "untested", "inputs"):
                 n = sum(r["decision"] == outcome for r in study.retest.values())
                 assert re.search(rf"\[{n} [^\]]+\]\([^)]*#step-14/{outcome}\)", block)
             assert "#step-14/kept" in page and "Step 13" in page
@@ -474,6 +477,9 @@ def test_each_step_opens_its_own_counts_and_evidence(study, pages):
     history = pages["docs/screen-history.md"]
     assert INFO["version"] in history and "v2026-12-25.5" in history
     assert "Difference across editions" in history and "Removed here" in history
+    total, kept = study.repeat_counts["total"], study.repeat_counts["retain"]
+    assert f"](repeatability.md) | {total:,} | {total - kept:,} | {kept:,} |" in history
+    assert "/blob/v2026-12-27.6/studies/variation/decisions-14.md" in history
     for step, (title, slug) in enumerate(STEPS[:13], 1):
         body = pages[f"docs/{slug}.md"]
         n = study.survivors[step - 1]
@@ -909,9 +915,16 @@ def test_reader_matches_the_released_study(artifacts, study, pages):
     assert set(map(int, edition["repeats"])) == study.evidence.set(13, 1) | study.evidence.set(
         13, 2
     )
+    assert set(map(int, edition["extraReadings"])) == {
+        r["metric"] for r in study.repeats["auxiliary"]
+    }
     for key, entry in edition["repeats"].items():
         source = study.retest[int(key)]
         assert entry["decision"] == source["decision"] and entry["q"] == source["q"]
+        assert entry["inputs"] == source.get("inputs", [])
+        assert entry["blocked_by"] == source.get("blocked_by", [])
+        for field in entry["inputs"]:
+            assert str(field) in edition["repeats"] or str(field) in edition["extraReadings"]
         assert entry["reduction"] == source.get("pooled", {}).get("reduction")
     valid_views = (
         {

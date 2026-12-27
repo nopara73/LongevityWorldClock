@@ -9,7 +9,9 @@ from types import SimpleNamespace
 import numpy as np
 from scipy.stats import false_discovery_control, t, ttest_rel
 
-from lwc.measure import measure
+from lwc.backfill import COMPONENTS
+from lwc.inputs import DIRECT, FIELDS, ingredients
+from lwc.measure import III_MISSING, design_weight, measure, survey_height
 from lwc.screen import FDR
 from lwc.source import linked_wave
 from lwc.splits import partition
@@ -23,7 +25,9 @@ from .pairs import repeated
 
 SNAPSHOT = HERE / "step14.jsonl"
 TARGET = 0.5
-HANDS = (grip.BEST, grip.SUM)
+OTHER_HAND = COMPONENTS["other_grip"]
+HANDS = (grip.BEST, grip.SUM, OTHER_HAND)
+INPUT_IDS = {field: k for k, field in DIRECT.items()} | COMPONENTS
 CHECKS = ("early", "late", "other_reference")
 TITLE = "Eliminate unreliable measurements"
 
@@ -33,6 +37,29 @@ def candidates():
     info = names()
     keys = {r["metric"] for r in survivors()}
     return {k: info[k] for k in sorted(keys, key=lambda k: info[k][0].casefold())}
+
+
+def requirements(primary):
+    """Use the base readings in the scoring equations, including protocol-specific fields."""
+    inputs = {}
+    extra = {}
+    fields = {}
+    for k in primary:
+        if k in DIRECT:
+            continue
+        required = []
+        for field in ingredients(k):
+            key = INPUT_IDS[field]
+            if fields.setdefault(key, field) != field or key == k:
+                raise ValueError(f"Resolve distinct protocols for input {field}")
+            if key in primary:
+                if DIRECT.get(key) != field:
+                    raise ValueError(f"Input {field} lacks a matching direct test")
+            else:
+                extra[key] = FIELDS[field][:2]
+            required.append(key)
+        inputs[k] = required
+    return inputs, extra
 
 
 def source():
@@ -48,7 +75,21 @@ def source():
 
 def development():
     """Use every eligible initial NHANES III measurement, including nonreturners."""
-    people, values, _, _ = measure(linked_wave("III", 18, 79), set(candidates()))
+    primary = candidates()
+    _, extra = requirements(primary)
+    raw = linked_wave("III", 18, 79)
+    expected = set(primary) | set(extra)
+    people, values, _, _ = measure(raw, expected)
+    # The survey reader uses these fields inside ratios. Expose the very same
+    # readings for paired tests only, retaining first-visit eligibility and IDs.
+    for key, x in (
+        (INPUT_IDS["height"], survey_height(raw)),
+        (INPUT_IDS["urine_creatinine"], raw.URP.where(raw.URP < III_MISSING["URP"])),
+    ):
+        if key in expected:
+            x = x.where(design_weight(raw, "III", key).gt(0))
+            x.index = "III-" + raw.index.astype(int).astype(str)
+            values[key] = x.reindex(values.index)
     keep = partition(people).eq("development")
     # Sex is required to reconstruct some native quantities at the second exam.
     return SimpleNamespace(people=people.loc[keep, ["wave", "sex"]], values=values.loc[keep])
@@ -142,7 +183,7 @@ def standardize(values):
 
 def bilateral(directory, split):
     hands = grip.matching_hands(directory)
-    measures = {key: grip.bilateral(x) for key, x in hands.items()}
+    measures = {key: {**grip.bilateral(x), OTHER_HAND: x.min(axis=2)} for key, x in hands.items()}
     result = {}
     for k in HANDS:
         studies, groups = {}, []
@@ -173,7 +214,7 @@ def bilateral(directory, split):
 def adjusted(rows, period):
     """Each missing test contributes one to BH and remains untested in the report."""
     # Only the NHANES reference changes in the nonreturner sensitivity check.
-    # Keep both grip tests in the correction so that its family stays fixed.
+    # Keep the grip tests in the correction so that its family stays fixed.
     p = []
     for r in rows:
         key = "pooled" if period == "other_reference" and "studies" in r else period
@@ -190,18 +231,47 @@ def decision(fit, q):
     return "retain" if q <= FDR else "insufficient"
 
 
-def classify(rows):
-    """The only inputs to eligibility are the pooled reduction and its adjusted test."""
-    for row, q in zip(rows, adjusted(rows, "pooled"), strict=True):
-        row["q"] = q
-        row["decision"] = decision(row.get("pooled"), q)
-    for period in CHECKS:
-        for row, q in zip(rows, adjusted(rows, period), strict=True):
-            if row.get(period):
-                row[period]["q"] = q
+def outcome(row, period="pooled"):
+    """A reading's own result, before checking the inputs of a composite."""
+    if period == "pooled" or (period == "other_reference" and "studies" in row):
+        return decision(row.get("pooled"), row["q"])
+    fit = row.get(period) or {}
+    return decision(fit, fit.get("q"))
+
+
+def verdict(row, by_id, period="pooled"):
+    own = outcome(row, period)
+    failed = [k for k in row.get("inputs", []) if outcome(by_id[k], period) != "retain"]
+    # Count a candidate only once. Its own failure takes precedence.
+    return ("inputs" if own == "retain" and failed else own), failed
+
+
+def selected(data, period="pooled"):
+    by_id = {r["metric"]: r for r in [*data["rows"], *data["auxiliary"]]}
+    return {r["metric"] for r in data["rows"] if verdict(r, by_id, period)[0] == "retain"}
+
+
+def classify(rows, auxiliary=()):
+    """Freeze the candidate tests. Correct the additional input-only tests separately."""
+    for family in (rows, auxiliary):
+        if not family:
+            continue
+        for row, q in zip(family, adjusted(family, "pooled"), strict=True):
+            row["q"] = q
+        for period in CHECKS:
+            for row, q in zip(family, adjusted(family, period), strict=True):
+                if row.get(period):
+                    row[period]["q"] = q
+    by_id = {r["metric"]: r for r in [*rows, *auxiliary] if "metric" in r}
+    for row in [*rows, *auxiliary]:
+        row["decision"], failed = verdict(row, by_id)
+        if "inputs" in row:
+            row["blocked_by"] = failed
 
 
 def gap(k):
+    if k == COMPONENTS["ecg_rate"]:
+        return "The repeat visit has no heart rate from the same ECG as the QT interval."
     if k == 30:
         return "No paired measurements at the widest point of the calf. Fixed-site measurements and published correlations cannot supply these errors."
     if k in HANDS:
@@ -216,8 +286,10 @@ def build(data, external):
     lag = dates.loc[second.index]
     split = int(lag.median())
     hands = bilateral(external, split)
-    rows = []
-    for k, (name, unit) in candidates().items():
+    primary = candidates()
+    inputs, extra = requirements(primary)
+    rows, auxiliary = [], []
+    for k, (name, unit) in (primary | extra).items():
         block = {}
         if k in study.values:
             values = study.values[k]
@@ -231,10 +303,14 @@ def build(data, external):
             block["gap"] = gap(k)
         elif block["pooled"]["p"] is None:
             block["gap"] = "Insufficient variation or support for a paired test."
-        rows.append(dict(metric=k, name=name, unit=unit, **block))
-    classify(rows)
+        if k in inputs:
+            block["inputs"] = inputs[k]
+        target = rows if k in primary else auxiliary
+        target.append(dict(metric=k, name=name, unit=unit, **block))
+    classify(rows, auxiliary)
     return dict(
         **source(),
+        auxiliary=auxiliary,
         development_n=len(study.people),
         returners=len(lag),
         split=split,
@@ -272,9 +348,15 @@ def validate(data):
     ids = [r["metric"] for r in rows]
     if sorted(ids) != sorted(expected):
         raise ValueError("Reconcile the Step 13 candidates")
-    for r in rows:
-        k = r["metric"]
-        name, unit = expected[k]
+    inputs, extra = requirements(expected)
+    auxiliary = data["auxiliary"]
+    if sorted(r["metric"] for r in auxiliary) != sorted(extra):
+        raise ValueError("Reconcile all additional input tests")
+    by_id = {r["metric"]: r for r in [*rows, *auxiliary]}
+    for k, r in by_id.items():
+        if r.get("inputs") != inputs.get(k):
+            raise ValueError(f"Wrong inputs for {k}")
+        name, unit = expected[k] if k in expected else extra[k]
         if r["name"] != name or r["unit"] != ("first-visit IQR" if k in HANDS else unit):
             raise ValueError("Measurement name or unit changed")
         if r["decision"] == "untested" and not r.get("gap"):
@@ -305,6 +387,18 @@ def validate(data):
         ):
             if fit:
                 validate_fit(fit)
+    for family in (rows, auxiliary):
+        validate_correction(family)
+    for k, row in by_id.items():
+        label, blocked = verdict(row, by_id)
+        if row["decision"] != label or row.get("blocked_by", []) != blocked:
+            raise ValueError(f"Decision disagrees with pooled test or inputs for {k}")
+    return rows
+
+
+def validate_correction(rows):
+    if not rows:
+        return
     for period in ("pooled", *CHECKS):
         for row, q in zip(rows, adjusted(rows, period), strict=True):
             if period == "other_reference" and "studies" in row:
@@ -316,9 +410,6 @@ def validate(data):
                     raise ValueError("Untested measurement assigned a result")
             else:
                 np.testing.assert_allclose(actual, q, rtol=1e-9, atol=1e-300)
-            if period == "pooled" and row["decision"] != decision(fit, q):
-                raise ValueError("Decision disagrees with pooled test")
-    return rows
 
 
 def load(path=SNAPSHOT):
