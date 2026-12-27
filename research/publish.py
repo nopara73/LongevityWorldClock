@@ -158,23 +158,53 @@ def comparison(e):
 
     before = {r["metric"] for r in prior["tests"]}
     removed = before - e.set(11)
-    assert removed == {71, 73, 75, 6480, 6481, 7066} and not e.set(11) - before
-    assert all(e.early.catalogue["metrics"][k]["exit"] == 5 for k in removed | {7285})
+    access = read_json(ROOT / "provenance/access-screen.json")
+    prior_access = {r["metric"]: r for r in old}
+    current = {k for k, _, _ in guidelines.recommendation_records(e.early.catalogue)}
+    lost = set(prior_access) - current
+    assert previous == access["screening"] and e.clock == access["edition"]
+    assert current < set(prior_access)
+    assert lost == {r["metric"] for r in access["prior_ledger"]}
+    assert removed == set(access["step11"]) and not e.set(11) - before
+    assert all(e.early.catalogue["metrics"][k]["exit"] == 7 for k in lost)
+    for row in guidelines.ledger(e).splitlines():
+        item = json.loads(row)
+        assert item == prior_access[item["metric"]]
     old_tests = {(r["metric"], r["sex"]): r for r in prior["tests"]}
     for key, current in e.rows.items():
-        assert all(current[field] == old_tests[key][field] for field in ("p", "winning", "seed"))
+        assert all(
+            current[field] == old_tests[key][field]
+            for field in ("p", "winning", "seed", "predicts", "pass13")
+        )
     rows = [
         f"# Screening changes from {previous} to {e.tag}",
         "",
         f"[Earlier comparisons]({BASE}/blob/{previous}/research/changes.md) · [Compare the releases]({BASE}/compare/{previous}...{e.tag})",
         "",
-        "## Sleep and volition",
+        "## Access to the exact result",
         "",
-        "A choice can improve a reading even when part of it is involuntary. We excluded seven measurements at [Step 6](../docs/behavior.md). Six had reached the survival analysis.",
+        f"We reviewed all {counts[6]:,} measurements at [Step 8](../docs/access.md). We could not establish routine access to {len(lost)} previously retained readings. Of these, {len(removed)} had linked mortality records. No readings were added.",
         "",
-        ", ".join(map(label, sorted(removed))) + ".",
+        "[All procedures and sources](../docs/routes.md) · [Archived decisions and enrollment](../provenance/access-screen.json)",
         "",
-        f"The seventh, {label(7285)}, had already fallen out at Step 8. Its exclusion moved earlier.",
+        "| Measurement | Last step passed in " + previous + " | Why it failed Step 8 |",
+        "|---|---:|---|",
+    ]
+    for k in sorted(lost, key=lambda k: prior_access[k]["name"].casefold()):
+        rule = e.early.catalogue["metrics"][k]["decisions"][7]
+        route = e.early.catalogue["routes"][rule["route"]]
+        last = max(
+            [8, *(j for j in (9, 10) if prior_access[k].get(f"step{j}", {}).get("allow"))]
+            + [
+                13 if t["pass13"] else 12 if t["predicts"] else 11
+                for t in prior["tests"]
+                if t["metric"] == k
+            ]
+        )
+        rows.append(f"| {label(k)} | {last} | {route['definition']} |")
+    rows += [
+        "",
+        "## Biomarkers retained",
         "",
         f"| Step | {previous} | {e.tag} |",
         "|---|---:|---:|",
@@ -188,9 +218,9 @@ def comparison(e):
         "",
         "These columns compare releases. The inventory counts names. Steps 2–10 count distinct measurements. In Steps 11–13 a measurement can qualify in just one sex.",
         "",
-        f"The {len(e.primary)} remaining tests by sex use the same records, monthly fits and permutations. We repeated the multiple-testing correction in each sex. In women, {label(1454)} and {label(7085)} moved from *q* = {old_tests[1454, 2]['q']:.5f} to {e.rows[1454, 2]['q']:.5f}. Both now pass. The simulation intervals span 0.05.",
+        f"The {len(e.primary)} remaining tests by sex use the same records, monthly fits and permutations. We repeated the multiple-testing correction within each sex. No retained test changed verdict.",
         "",
-        "We froze the [two changed requests](../provenance/sleep-review-plan.json) and obtained two independent readings of each. Neither reading found a directional recommendation. We replayed both original answers for every unchanged request. The superseded [first](../provenance/superseded-step-13-sleep-primary.jsonl) and [repeat](../provenance/superseded-step-13-sleep-repeat.jsonl) responses remain available.",
+        "Each remaining Step 13 prompt was identical. We replayed the two recorded readings. The superseded [first](../provenance/superseded-step-13-output-judgments.jsonl) and [repeat](../provenance/superseded-step-13-output-repeat.jsonl) responses remain available.",
         "",
     ]
     for step, flag in ((12, "predicts"), (13, "pass13")):

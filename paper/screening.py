@@ -484,7 +484,7 @@ def practical(doc, s):
         y,
         "Could someone in most countries obtain the exact result about as easily as routine "
         "bloodwork? We considered equipment people can use at home, a local gym or a clinic. "
-        "A tape measure is enough for even an unusual circumference.",
+        "For a calculation, each required reading must be available.",
     )
     y = doc.table_title(y + 12, "What the available equipment can measure")
     y = doc.table(
@@ -497,11 +497,11 @@ def practical(doc, s):
                 "Speed of the moving load and body mass",
             ],
             [
-                "Forced vital capacity (FVC)",
-                "FVC after medication",
-                "A bronchodilator and supervision",
+                "FEV₁ / FVC",
+                "FEV₁ / FEV₆",
+                "Volume at six seconds, an optional result",
             ],
-            ["Cooper estimate", "Direct oxygen uptake", "Respiratory gas analysis"],
+            ["Platelet count", "Plateletcrit", "Mean platelet volume, sometimes omitted"],
         ],
         [142, 138, 240],
         right=[],

@@ -172,7 +172,6 @@ def decision(k, doc, kind, target, locator, note, ref):
 
 def assessments(c):
     """Match advice to an actual protocol before considering the review evidence."""
-    source = c["docs"][70]["url"]
     changes = {
         149: (
             decision(
@@ -201,20 +200,6 @@ def assessments(c):
             True,
             "41580499",
             "A review of ovulation tracking assessed the timing of estimated ovulation against reference dates.",
-        ),
-        2489: (
-            decision(
-                2489,
-                70,
-                "Direct recommendation",
-                "Ratio of ApoB to ApoA-I",
-                "Ranking 100 Health Biomarkers, 57:36–57:45",
-                "Siim Land includes the ApoB to ApoA ratio in the assessment of metabolic and cardiovascular health. We interpreted ApoA as the conventional ApoA-I denominator and checked the audio because the transcript repeats ApoB.",
-                source,
-            ),
-            True,
-            "16629854",
-            "A meta-analysis pooled the ratio itself in relation to coronary risk.",
         ),
     }
     for k, (rec, passed, pmid, why) in changes.items():
@@ -277,7 +262,7 @@ def assessments(c):
         m = c["metrics"][k]
         m["availability"] = record
         for row, side in zip(record["by_sex"], ("men", "women"), strict=True):
-            if k in (151, 2489):
+            if k == 151:
                 m[side] = {"exit": 11 if row["available"] else 10}
             assert row["available"] == (m[side]["exit"] != 10)
     return linked

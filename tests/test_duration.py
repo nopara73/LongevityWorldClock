@@ -326,6 +326,65 @@ def test_sleep_choices_stop_before_linkage_and_never_enter_the_test_family():
         assert plan(run[k, 2]["batch"] for k in (1454, 7085)) == expected
 
 
+def test_exact_result_access_and_ingredient_closure():
+    from lwc.backfill import COMPONENTS
+    from lwc.catalogue import assessment
+    from lwc.files import ROOT, lines, read_json
+    from lwc.inputs import DERIVED, DIRECT, ingredients
+    from research.records import Evidence
+
+    _, stages, _, _ = assessment()
+    before, kept = stages[6:8]
+    removed = before - kept
+    assert {
+        81,
+        82,
+        83,
+        84,
+        98,
+        7428,
+        107,
+        6462,
+        6932,
+        88,
+        89,
+        7,
+        8,
+        1021,
+        1088,
+        7113,
+        7118,
+        7215,
+        7216,
+    } <= kept
+    assert {1599, 1594, 6629, 1222, 2489, 7430, 1033, 1055, 1091, 1073, 6517, 674} <= removed
+    # A component can be ineligible for an earlier reason, such as height.
+    # A calculation cannot inherit an unavailable result from a device or a lab.
+    field = {v: k for k, v in DIRECT.items()} | COMPONENTS
+    for k in kept.intersection(DERIVED):
+        assert not {field[name] for name in ingredients(k)} & removed, k
+    history = read_json(ROOT / "provenance/access-screen.json")
+    changes = {r["metric"] for r in history["prior_ledger"]}
+    assert changes <= removed
+    info = read_json(ROOT / "research/release.json")
+    screen = Evidence(info, info["clock"])
+    metrics = screen.early.catalogue["metrics"]
+    entered = {k for k, m in metrics.items() if 7 in m["decisions"]}
+    passed = {k for k in entered if metrics[k]["decisions"][7]["allow"]}
+    assert entered == before | {7564, 7565, 7567, 7568}
+    assert passed == kept
+    assert all(metrics[k]["exit"] == 7 for k in changes)
+    for k in changes:
+        route = screen.early.catalogue["routes"][metrics[k]["decisions"][7]["route"]]
+        assert route["unverified"] and route["reference"].startswith("https://")
+    assert all(
+        changes.isdisjoint(r["metric"] for r in lines(label))
+        for label in ("recognition", "reviews", "linkage", "medicine")
+    )
+    assert changes.isdisjoint(screen.register)
+    assert all(k not in changes for k, _ in screen.rows)
+
+
 def test_screening_pin_rejects_clock_changes_and_altered_enrollment(monkeypatch):
     from lwc.files import RESULTS, ROOT, read_json
     from research import publish

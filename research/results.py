@@ -47,6 +47,7 @@ CATALOGUE = (
             "recognition",
             "reviews",
             "linkage",
+            "medicine",
         )
     ),
     RESULTS / "screen.json",
@@ -164,7 +165,6 @@ def seal():
         HERE / "source-access.json",
         HERE / "guidelines.py",
         HERE / "accessible.py",
-        HERE / "linked.json",
         EVIDENCE / "cohort_notes.json",
         EVIDENCE / "files.json",
         RESULTS / "coverage.json",

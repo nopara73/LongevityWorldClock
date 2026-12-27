@@ -49,7 +49,7 @@ ROUNDS = [
     ),
     (
         "Can you get the exact reading?",
-        "Can an ordinary person in most countries get this particular number about as easily as routine bloodwork? A tape is enough for many unusual measurements. Booking a dental visit doesn’t guarantee that you can get an average attachment loss across specific sites on all the teeth.",
+        "Can an ordinary person in most countries get the exact result about as easily as routine bloodwork? A standard report gives FEV₁ and FVC. The volume at six seconds is optional. We require an accessible source for every input to a calculation.",
     ),
     (
         TITLES["recognition"],

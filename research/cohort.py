@@ -20,7 +20,7 @@ from lwc.second import _linkage
 from lwc.source import RAW
 from lwc.splits import mortality_records, sample
 
-from .intake import add_ratio, availability
+from .intake import availability
 
 # Nominal time from the last survey year to December 2019. The public-use
 # file masks dates. Use conservative whole-wave limits from development only.
@@ -141,7 +141,6 @@ class Study:
 
     def __init__(self):
         self.people, self.values, self.weights = sample("development")
-        add_ratio(self.people, self.values, self.weights)
         self.extra = landmarks()
         self.rows = seen_rows(availability())
         self.clinical = {

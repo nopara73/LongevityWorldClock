@@ -1,0 +1,922 @@
+{
+  "edition": "v2026-12-27.5",
+  "screening": "screening-v2026-12-26.3",
+  "prior_ledger": [
+    {
+      "metric": 674,
+      "age": "reading",
+      "personal_history": "observed_now",
+      "progression": "level_now",
+      "behavior": "state",
+      "change": "circulation",
+      "access": "Ambulatory pressure summaries",
+      "recognition": "matched",
+      "review": "reviewed"
+    },
+    {
+      "metric": 1033,
+      "age": "reading",
+      "personal_history": "observed_now",
+      "progression": "level_now",
+      "behavior": "state",
+      "change": "prior_change",
+      "access": "Blood count and differential",
+      "recognition": "no_use"
+    },
+    {
+      "metric": 1055,
+      "age": "reading",
+      "personal_history": "observed_now",
+      "progression": "level_now",
+      "behavior": "state",
+      "change": "prior_change",
+      "access": "Platelet volume fraction",
+      "recognition": "no_use"
+    },
+    {
+      "metric": 1073,
+      "age": "reading",
+      "personal_history": "observed_now",
+      "progression": "level_now",
+      "behavior": "state",
+      "change": "haematology",
+      "access": "Urine cell counts",
+      "recognition": "matched",
+      "review": "reviewed"
+    },
+    {
+      "metric": 1091,
+      "age": "reading",
+      "personal_history": "observed_now",
+      "progression": "level_now",
+      "behavior": "state",
+      "change": "haematology",
+      "access": "Urine cell counts",
+      "recognition": "matched",
+      "review": "reviewed"
+    },
+    {
+      "metric": 1222,
+      "age": "reading",
+      "personal_history": "observed_now",
+      "progression": "level_now",
+      "behavior": "state",
+      "change": "prior_change",
+      "access": "Apolipoproteins",
+      "recognition": "matched",
+      "review": "reviewed"
+    },
+    {
+      "metric": 1594,
+      "age": "reading",
+      "personal_history": "observed_now",
+      "progression": "level_now",
+      "behavior": "state",
+      "change": "prior_change",
+      "access": "Mid-expiratory flow",
+      "recognition": "matched",
+      "review": "reviewed"
+    },
+    {
+      "metric": 1599,
+      "age": "reading",
+      "personal_history": "observed_now",
+      "progression": "level_now",
+      "behavior": "state",
+      "change": "breathing",
+      "access": "Six-second lung monitor",
+      "recognition": "matched",
+      "review": "reviewed"
+    },
+    {
+      "metric": 2489,
+      "age": "reading",
+      "personal_history": "observed_now",
+      "progression": "level_now",
+      "behavior": "state",
+      "change": "metabolic",
+      "access": "Apolipoproteins",
+      "recognition": "no_use"
+    },
+    {
+      "metric": 6517,
+      "age": "reading",
+      "personal_history": "observed_now",
+      "progression": "level_now",
+      "behavior": "state",
+      "change": "prior_change",
+      "access": "Cough flow",
+      "recognition": "no_use"
+    },
+    {
+      "metric": 6555,
+      "age": "reading",
+      "personal_history": "observed_now",
+      "progression": "repeat_level",
+      "behavior": "state",
+      "change": "prior_change",
+      "access": "Ambulatory pressure summaries",
+      "recognition": "matched",
+      "review": "reviewed"
+    },
+    {
+      "metric": 6556,
+      "age": "reading",
+      "personal_history": "observed_now",
+      "progression": "repeat_level",
+      "behavior": "state",
+      "change": "prior_change",
+      "access": "Ambulatory pressure summaries",
+      "recognition": "matched",
+      "review": "reviewed"
+    },
+    {
+      "metric": 6557,
+      "age": "reading",
+      "personal_history": "observed_now",
+      "progression": "repeat_level",
+      "behavior": "state",
+      "change": "prior_change",
+      "access": "Ambulatory pressure summaries",
+      "recognition": "matched",
+      "review": "reviewed"
+    },
+    {
+      "metric": 6558,
+      "age": "reading",
+      "personal_history": "observed_now",
+      "progression": "repeat_level",
+      "behavior": "state",
+      "change": "prior_change",
+      "access": "Ambulatory pressure summaries",
+      "recognition": "matched",
+      "review": "reviewed"
+    },
+    {
+      "metric": 6559,
+      "age": "reading",
+      "personal_history": "observed_now",
+      "progression": "repeat_level",
+      "behavior": "state",
+      "change": "prior_change",
+      "access": "Ambulatory pressure summaries",
+      "recognition": "matched",
+      "review": "reviewed"
+    },
+    {
+      "metric": 6560,
+      "age": "reading",
+      "personal_history": "observed_now",
+      "progression": "repeat_level",
+      "behavior": "state",
+      "change": "prior_change",
+      "access": "Ambulatory pressure summaries",
+      "recognition": "matched",
+      "review": "reviewed"
+    },
+    {
+      "metric": 6561,
+      "age": "reading",
+      "personal_history": "observed_now",
+      "progression": "cycle_contrast",
+      "behavior": "state",
+      "change": "prior_change",
+      "access": "Ambulatory pressure summaries",
+      "recognition": "matched",
+      "review": "reviewed"
+    },
+    {
+      "metric": 6629,
+      "age": "reading",
+      "personal_history": "observed_now",
+      "progression": "level_now",
+      "behavior": "state",
+      "change": "prior_change",
+      "access": "Six-second lung monitor",
+      "recognition": "matched",
+      "review": "reviewed"
+    },
+    {
+      "metric": 6928,
+      "age": "reading",
+      "personal_history": "observed_now",
+      "progression": "cycle_contrast",
+      "behavior": "state",
+      "change": "prior_change",
+      "access": "Ambulatory pressure summaries",
+      "recognition": "matched",
+      "review": "reviewed"
+    },
+    {
+      "metric": 7176,
+      "age": "reading",
+      "personal_history": "observed_now",
+      "progression": "level_now",
+      "behavior": "state",
+      "change": "circulation",
+      "access": "Pulse perfusion",
+      "recognition": "no_use"
+    },
+    {
+      "metric": 7430,
+      "age": "derived",
+      "personal_history": "observed_now",
+      "progression": "level_now",
+      "behavior": "state",
+      "change": "metabolic",
+      "access": "Apolipoproteins",
+      "recognition": "no_use"
+    }
+  ],
+  "recognition": [
+    {
+      "metric": 674,
+      "allow": true,
+      "match": "Measurement variant",
+      "doc": 29,
+      "target": "Nighttime pressure dipping",
+      "locator": "Clinical indications for ambulatory monitoring, nocturnal hypertension",
+      "note": "ESC supports assessing the fall in blood pressure with sleep when adult nocturnal hypertension is suspected. The absolute fall is measured in mmHg. Percentage dipping divides the fall by the corresponding waking average. Only percentages support percentage cutoffs.",
+      "ref": "https://academic.oup.com/eurheartj/article/42/34/3227/6358713"
+    },
+    {
+      "metric": 1033,
+      "allow": false,
+      "match": "No supported use",
+      "doc": 41,
+      "target": "Platelet size or volume fraction",
+      "locator": "Tier 1 cognitive laboratory studies, p. 9",
+      "note": "The requested count gives the number of platelets. The average size and the fraction of blood volume occupied by platelets are different quantities. Reporting these on the same instrument does not establish a recommended use.",
+      "ref": "https://rcastoragev2.blob.core.windows.net/7475fe1cd24842991c8863259d1647aa/ALZ-21-e14333.PMC12173843.pdf#page=9"
+    },
+    {
+      "metric": 1055,
+      "allow": false,
+      "match": "No supported use",
+      "doc": 41,
+      "target": "Platelet size or volume fraction",
+      "locator": "Tier 1 cognitive laboratory studies, p. 9",
+      "note": "The requested count gives the number of platelets. The average size and the fraction of blood volume occupied by platelets are different quantities. Reporting these on the same instrument does not establish a recommended use.",
+      "ref": "https://rcastoragev2.blob.core.windows.net/7475fe1cd24842991c8863259d1647aa/ALZ-21-e14333.PMC12173843.pdf#page=9"
+    },
+    {
+      "metric": 1073,
+      "allow": true,
+      "match": "Direct recommendation",
+      "doc": 80,
+      "target": "Urinary red cells by microscopy",
+      "locator": "Assessment of urinary incontinence, p. 149",
+      "note": "WHO advises confirming hematuria by microscopy where available when evaluating urinary incontinence in older adults.",
+      "ref": "https://iris.who.int/server/api/core/bitstreams/7516b015-e205-43d1-883f-01f2c31af261/content#page=149"
+    },
+    {
+      "metric": 1091,
+      "allow": true,
+      "match": "Established proxy",
+      "doc": 80,
+      "target": "Microscopy for urinary inflammation",
+      "locator": "Assessment of urinary incontinence, p. 149",
+      "note": "WHO advises urinalysis to identify possible infection in older adults with incontinence. Counting urinary white cells by microscopy assesses pyuria. It cannot distinguish infection from other causes by itself.",
+      "ref": "https://iris.who.int/server/api/core/bitstreams/7516b015-e205-43d1-883f-01f2c31af261/content#page=149",
+      "basis": "https://www.ncbi.nlm.nih.gov/books/NBK470195/"
+    },
+    {
+      "metric": 1222,
+      "allow": true,
+      "match": "Direct recommendation",
+      "doc": 78,
+      "target": "Apolipoprotein B and A-I",
+      "locator": "Recommended Lab Tests for Longevity, lipids",
+      "note": "The practitioner recommends both individual apolipoprotein measurements for a longevity assessment. Combining the two as a ratio requires a separate use."
+    },
+    {
+      "metric": 1594,
+      "allow": true,
+      "match": "Established proxy",
+      "doc": 85,
+      "target": "Expiratory airflow during forced exhalation",
+      "locator": "Diagnosis and active case finding, spirometry",
+      "note": "GOLD recommends assessing expiratory obstruction in symptomatic adults. Flow through the middle half of a forced breath measures a part of that function. The BOLD study used it to identify possible small airway obstruction. Results depend on achieved vital capacity. It cannot confirm COPD by itself.",
+      "ref": "https://goldcopd.org/wp-content/uploads/2026/11/GOLD-Report-2027-FINAL-v1.1-20Nov2026_WMV.pdf#page=48",
+      "basis": "https://pubmed.ncbi.nlm.nih.gov/36521955/",
+      "support": [
+        "https://pubmed.ncbi.nlm.nih.gov/24072211/",
+        "https://pubmed.ncbi.nlm.nih.gov/35313875/"
+      ]
+    },
+    {
+      "metric": 1599,
+      "allow": true,
+      "match": "Established proxy",
+      "doc": 85,
+      "target": "Six-second spirometry for detecting obstruction",
+      "locator": "Active case finding, microspirometers, p. 48",
+      "note": "GOLD supports active case finding in symptomatic or at-risk adults and describes six-second devices. FEV₆ and the FEV₁/FEV₆ ratio were evaluated against FVC and FEV₁/FVC for screening. Confirming COPD still requires the specified diagnostic spirometry.",
+      "ref": "https://goldcopd.org/wp-content/uploads/2026/11/GOLD-Report-2027-FINAL-v1.1-20Nov2026_WMV.pdf#page=48",
+      "basis": "https://pubmed.ncbi.nlm.nih.gov/15888828/"
+    },
+    {
+      "metric": 2489,
+      "allow": false,
+      "match": "No supported use",
+      "doc": 30,
+      "target": "ApoB to ApoA-I ratio",
+      "locator": "Ratios of lipids and apolipoproteins, p. 40",
+      "note": "The Japanese guideline discusses associations and confounding for this ratio. Its explicit use in suspected type III hyperlipidemia concerns non-HDL cholesterol divided by ApoB. The numerators and denominators differ.",
+      "ref": "https://www.jstage.jst.go.jp/article/jat/31/6/31_GL2022/_pdf#page=40"
+    },
+    {
+      "metric": 6517,
+      "allow": false,
+      "match": "No supported use",
+      "doc": 95,
+      "target": "Flow during a cough",
+      "locator": "Diagnosis, p. 28",
+      "note": "Peak expiratory flow in the asthma assessment uses a forced expiration. A voluntary cough is a different maneuver, and the guideline does not recommend substituting its peak flow.",
+      "ref": "https://ginasthma.org/wp-content/uploads/2026/05/GINA-2026-Strategy-Report-WMS.pdf#page=28"
+    },
+    {
+      "metric": 6555,
+      "allow": true,
+      "match": "Direct recommendation",
+      "doc": 31,
+      "target": "Mean 24-hour ambulatory pressure",
+      "locator": "Ambulatory monitoring, chart 3.4",
+      "note": "The guideline uses both 24-hour averages to diagnose hypertension in adults outside the office. The trace must span day and night.",
+      "ref": "https://journals.cardiol.br/wp-content/uploads/articles_xml/1678-4170-abc-122-09-e20250624-50624/1678-4170-abc-122-09-e20250624-50624-en.pdf#page=35"
+    },
+    {
+      "metric": 6556,
+      "allow": true,
+      "match": "Direct recommendation",
+      "doc": 31,
+      "target": "Mean 24-hour ambulatory pressure",
+      "locator": "Ambulatory monitoring, chart 3.4",
+      "note": "The guideline uses both 24-hour averages to diagnose hypertension in adults outside the office. The trace must span day and night.",
+      "ref": "https://journals.cardiol.br/wp-content/uploads/articles_xml/1678-4170-abc-122-09-e20250624-50624/1678-4170-abc-122-09-e20250624-50624-en.pdf#page=35"
+    },
+    {
+      "metric": 6557,
+      "allow": true,
+      "match": "Direct recommendation",
+      "doc": 31,
+      "target": "Wake and sleep ambulatory means",
+      "locator": "Ambulatory monitoring, chart 3.4, daytime and sleep rows",
+      "note": "The guideline uses separate pressure averages for daytime and sleep to classify hypertension outside the office in adults. The recording must identify those periods.",
+      "ref": "https://journals.cardiol.br/wp-content/uploads/articles_xml/1678-4170-abc-122-09-e20250624-50624/1678-4170-abc-122-09-e20250624-50624-en.pdf#page=35"
+    },
+    {
+      "metric": 6558,
+      "allow": true,
+      "match": "Direct recommendation",
+      "doc": 31,
+      "target": "Wake and sleep ambulatory means",
+      "locator": "Ambulatory monitoring, chart 3.4, daytime and sleep rows",
+      "note": "The guideline uses separate pressure averages for daytime and sleep to classify hypertension outside the office in adults. The recording must identify those periods.",
+      "ref": "https://journals.cardiol.br/wp-content/uploads/articles_xml/1678-4170-abc-122-09-e20250624-50624/1678-4170-abc-122-09-e20250624-50624-en.pdf#page=35"
+    },
+    {
+      "metric": 6559,
+      "allow": true,
+      "match": "Direct recommendation",
+      "doc": 31,
+      "target": "Wake and sleep ambulatory means",
+      "locator": "Ambulatory monitoring, chart 3.4, daytime and sleep rows",
+      "note": "The guideline uses separate pressure averages for daytime and sleep to classify hypertension outside the office in adults. The recording must identify those periods.",
+      "ref": "https://journals.cardiol.br/wp-content/uploads/articles_xml/1678-4170-abc-122-09-e20250624-50624/1678-4170-abc-122-09-e20250624-50624-en.pdf#page=35"
+    },
+    {
+      "metric": 6560,
+      "allow": true,
+      "match": "Direct recommendation",
+      "doc": 31,
+      "target": "Wake and sleep ambulatory means",
+      "locator": "Ambulatory monitoring, chart 3.4, daytime and sleep rows",
+      "note": "The guideline uses separate pressure averages for daytime and sleep to classify hypertension outside the office in adults. The recording must identify those periods.",
+      "ref": "https://journals.cardiol.br/wp-content/uploads/articles_xml/1678-4170-abc-122-09-e20250624-50624/1678-4170-abc-122-09-e20250624-50624-en.pdf#page=35"
+    },
+    {
+      "metric": 6561,
+      "allow": true,
+      "match": "Measurement variant",
+      "doc": 29,
+      "target": "Nighttime pressure dipping",
+      "locator": "Clinical indications for ambulatory monitoring, nocturnal hypertension",
+      "note": "ESC supports assessing the fall in blood pressure with sleep when adult nocturnal hypertension is suspected. The absolute fall is measured in mmHg. Percentage dipping divides the fall by the corresponding waking average. Only percentages support percentage cutoffs.",
+      "ref": "https://academic.oup.com/eurheartj/article/42/34/3227/6358713"
+    },
+    {
+      "metric": 6629,
+      "allow": true,
+      "match": "Established proxy",
+      "doc": 85,
+      "target": "Six-second spirometry for detecting obstruction",
+      "locator": "Active case finding, microspirometers, p. 48",
+      "note": "GOLD supports active case finding in symptomatic or at-risk adults and describes six-second devices. FEV₆ and the FEV₁/FEV₆ ratio were evaluated against FVC and FEV₁/FVC for screening. Confirming COPD still requires the specified diagnostic spirometry.",
+      "ref": "https://goldcopd.org/wp-content/uploads/2026/11/GOLD-Report-2027-FINAL-v1.1-20Nov2026_WMV.pdf#page=48",
+      "basis": "https://pubmed.ncbi.nlm.nih.gov/15888828/"
+    },
+    {
+      "metric": 6928,
+      "allow": true,
+      "match": "Measurement variant",
+      "doc": 29,
+      "target": "Nighttime pressure dipping",
+      "locator": "Clinical indications for ambulatory monitoring, nocturnal hypertension",
+      "note": "ESC supports assessing the fall in blood pressure with sleep when adult nocturnal hypertension is suspected. The absolute fall is measured in mmHg. Percentage dipping divides the fall by the corresponding waking average. Only percentages support percentage cutoffs.",
+      "ref": "https://academic.oup.com/eurheartj/article/42/34/3227/6358713"
+    },
+    {
+      "metric": 7176,
+      "allow": false,
+      "match": "No supported use",
+      "doc": 85,
+      "target": "Pulse oximeter perfusion index",
+      "locator": "Assessment of oxygenation, p. 60",
+      "note": "GOLD recommends pulse oximetry for oxygen saturation. Finger perfusion is a different signal. The sports examination also looks for peripheral arterial disease, but the validation we found measured the toes. A resting finger reading cannot tell us how well blood reaches the feet.",
+      "ref": "https://goldcopd.org/wp-content/uploads/2026/11/GOLD-Report-2027-FINAL-v1.1-20Nov2026_WMV.pdf#page=60",
+      "basis": "https://pubmed.ncbi.nlm.nih.gov/30284017/",
+      "support": [
+        "https://link.springer.com/content/pdf/10.1007/s40279-025-02230-5.pdf#page=12"
+      ]
+    },
+    {
+      "metric": 7430,
+      "allow": false,
+      "match": "No supported use",
+      "doc": 30,
+      "target": "Other lipid ratios",
+      "locator": "Ratios of lipids and apolipoproteins, p. 40",
+      "note": "The guideline reviews studies of this ratio but finds insufficient evidence to guide lipid control by it. Its supported diagnostic use of non-HDL cholesterol over ApoB does not extend to other ratios.",
+      "ref": "https://www.jstage.jst.go.jp/article/jat/31/6/31_GL2022/_pdf#page=40"
+    }
+  ],
+  "availability": [
+    {
+      "metric": 1091,
+      "name": "White blood cell count (urine microscopy)",
+      "unit": "#/hpf",
+      "status": "Measured",
+      "by_sex": [
+        {
+          "metric": 1091,
+          "sex": 1,
+          "available": true,
+          "total": 28,
+          "individual_only": 19,
+          "development": 15,
+          "audit": 13,
+          "later": 0,
+          "waves": {
+            "Boston-MIMIC": 28
+          }
+        },
+        {
+          "metric": 1091,
+          "sex": 2,
+          "available": true,
+          "total": 24,
+          "individual_only": 23,
+          "development": 17,
+          "audit": 7,
+          "later": 0,
+          "waves": {
+            "Boston-MIMIC": 24
+          }
+        }
+      ],
+      "source": "https://physionet.org/content/mimic-iv-demo/2.2/",
+      "note": "First exact result from admission onward for urinary leukocytes per high-power field. Follow from collection to death or a year after final discharge. Only the admission-day examination can supply simultaneous panel measurements."
+    },
+    {
+      "metric": 1222,
+      "name": "Apolipoprotein A-I",
+      "unit": "mg/dL",
+      "status": "Measured",
+      "by_sex": [
+        {
+          "metric": 1222,
+          "sex": 1,
+          "available": true,
+          "total": 3548,
+          "individual_only": 0,
+          "development": 2456,
+          "audit": 1092,
+          "later": 0,
+          "waves": {
+            "III": 3548
+          }
+        },
+        {
+          "metric": 1222,
+          "sex": 2,
+          "available": true,
+          "total": 3458,
+          "individual_only": 0,
+          "development": 2419,
+          "audit": 1039,
+          "later": 0,
+          "waves": {
+            "III": 3458
+          }
+        }
+      ],
+      "source": "https://wwwn.cdc.gov/nchs/nhanes/nhanes3/datafiles.aspx",
+      "note": "Serum apolipoprotein A-I"
+    },
+    {
+      "metric": 1594,
+      "name": "Baseline mid-expiratory flow (FEF₂₅–₇₅)",
+      "unit": "L/s",
+      "status": "Measured",
+      "by_sex": [
+        {
+          "metric": 1594,
+          "sex": 1,
+          "available": true,
+          "total": 12378,
+          "individual_only": 0,
+          "development": 8635,
+          "audit": 3743,
+          "later": 0,
+          "waves": {
+            "E": 1824,
+            "F": 2024,
+            "G": 1837,
+            "III": 6693
+          }
+        },
+        {
+          "metric": 1594,
+          "sex": 2,
+          "available": true,
+          "total": 13486,
+          "individual_only": 0,
+          "development": 9418,
+          "audit": 4068,
+          "later": 0,
+          "waves": {
+            "E": 1899,
+            "F": 2161,
+            "G": 1874,
+            "III": 7552
+          }
+        }
+      ],
+      "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2011/DataFiles/SPX_G.htm",
+      "note": "Use the baseline test before any bronchodilator. Convert mid-expiratory flow from mL/s to L/s and require the survey quality checks."
+    },
+    {
+      "metric": 6555,
+      "name": "Mean 24-hour ambulatory systolic blood pressure",
+      "unit": "mmHg",
+      "status": "No matched data",
+      "by_sex": [
+        {
+          "metric": 6555,
+          "sex": 1,
+          "available": false,
+          "total": 0,
+          "individual_only": 0,
+          "development": 0,
+          "audit": 0,
+          "later": 0,
+          "waves": {}
+        },
+        {
+          "metric": 6555,
+          "sex": 2,
+          "available": false,
+          "total": 0,
+          "individual_only": 0,
+          "development": 0,
+          "audit": 0,
+          "later": 0,
+          "waves": {}
+        }
+      ],
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8516806/",
+      "note": "Examination pressures cannot reconstruct an ambulatory series or its sleep and waking periods. We did not obtain the participant files for linked ambulatory cohorts."
+    },
+    {
+      "metric": 6556,
+      "name": "Mean 24-hour ambulatory diastolic blood pressure",
+      "unit": "mmHg",
+      "status": "No matched data",
+      "by_sex": [
+        {
+          "metric": 6556,
+          "sex": 1,
+          "available": false,
+          "total": 0,
+          "individual_only": 0,
+          "development": 0,
+          "audit": 0,
+          "later": 0,
+          "waves": {}
+        },
+        {
+          "metric": 6556,
+          "sex": 2,
+          "available": false,
+          "total": 0,
+          "individual_only": 0,
+          "development": 0,
+          "audit": 0,
+          "later": 0,
+          "waves": {}
+        }
+      ],
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8516806/",
+      "note": "Examination pressures cannot reconstruct an ambulatory series or its sleep and waking periods. We did not obtain the participant files for linked ambulatory cohorts."
+    },
+    {
+      "metric": 6557,
+      "name": "Mean awake ambulatory systolic blood pressure",
+      "unit": "mmHg",
+      "status": "No matched data",
+      "by_sex": [
+        {
+          "metric": 6557,
+          "sex": 1,
+          "available": false,
+          "total": 0,
+          "individual_only": 0,
+          "development": 0,
+          "audit": 0,
+          "later": 0,
+          "waves": {}
+        },
+        {
+          "metric": 6557,
+          "sex": 2,
+          "available": false,
+          "total": 0,
+          "individual_only": 0,
+          "development": 0,
+          "audit": 0,
+          "later": 0,
+          "waves": {}
+        }
+      ],
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8516806/",
+      "note": "Examination pressures cannot reconstruct an ambulatory series or its sleep and waking periods. We did not obtain the participant files for linked ambulatory cohorts."
+    },
+    {
+      "metric": 6558,
+      "name": "Mean awake ambulatory diastolic blood pressure",
+      "unit": "mmHg",
+      "status": "No matched data",
+      "by_sex": [
+        {
+          "metric": 6558,
+          "sex": 1,
+          "available": false,
+          "total": 0,
+          "individual_only": 0,
+          "development": 0,
+          "audit": 0,
+          "later": 0,
+          "waves": {}
+        },
+        {
+          "metric": 6558,
+          "sex": 2,
+          "available": false,
+          "total": 0,
+          "individual_only": 0,
+          "development": 0,
+          "audit": 0,
+          "later": 0,
+          "waves": {}
+        }
+      ],
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8516806/",
+      "note": "Examination pressures cannot reconstruct an ambulatory series or its sleep and waking periods. We did not obtain the participant files for linked ambulatory cohorts."
+    },
+    {
+      "metric": 6559,
+      "name": "Mean asleep ambulatory systolic blood pressure",
+      "unit": "mmHg",
+      "status": "No matched data",
+      "by_sex": [
+        {
+          "metric": 6559,
+          "sex": 1,
+          "available": false,
+          "total": 0,
+          "individual_only": 0,
+          "development": 0,
+          "audit": 0,
+          "later": 0,
+          "waves": {}
+        },
+        {
+          "metric": 6559,
+          "sex": 2,
+          "available": false,
+          "total": 0,
+          "individual_only": 0,
+          "development": 0,
+          "audit": 0,
+          "later": 0,
+          "waves": {}
+        }
+      ],
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8516806/",
+      "note": "Examination pressures cannot reconstruct an ambulatory series or its sleep and waking periods. We did not obtain the participant files for linked ambulatory cohorts."
+    },
+    {
+      "metric": 6560,
+      "name": "Mean asleep ambulatory diastolic blood pressure",
+      "unit": "mmHg",
+      "status": "No matched data",
+      "by_sex": [
+        {
+          "metric": 6560,
+          "sex": 1,
+          "available": false,
+          "total": 0,
+          "individual_only": 0,
+          "development": 0,
+          "audit": 0,
+          "later": 0,
+          "waves": {}
+        },
+        {
+          "metric": 6560,
+          "sex": 2,
+          "available": false,
+          "total": 0,
+          "individual_only": 0,
+          "development": 0,
+          "audit": 0,
+          "later": 0,
+          "waves": {}
+        }
+      ],
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8516806/",
+      "note": "Examination pressures cannot reconstruct an ambulatory series or its sleep and waking periods. We did not obtain the participant files for linked ambulatory cohorts."
+    },
+    {
+      "metric": 6561,
+      "name": "Nocturnal systolic blood pressure dip",
+      "unit": "%",
+      "status": "No matched data",
+      "by_sex": [
+        {
+          "metric": 6561,
+          "sex": 1,
+          "available": false,
+          "total": 0,
+          "individual_only": 0,
+          "development": 0,
+          "audit": 0,
+          "later": 0,
+          "waves": {}
+        },
+        {
+          "metric": 6561,
+          "sex": 2,
+          "available": false,
+          "total": 0,
+          "individual_only": 0,
+          "development": 0,
+          "audit": 0,
+          "later": 0,
+          "waves": {}
+        }
+      ],
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8516806/",
+      "note": "Examination pressures cannot reconstruct an ambulatory series or its sleep and waking periods. We did not obtain the participant files for linked ambulatory cohorts."
+    },
+    {
+      "metric": 6629,
+      "name": "FEV₁/FEV₆ ratio",
+      "unit": "ratio",
+      "status": "Measured",
+      "by_sex": [
+        {
+          "metric": 6629,
+          "sex": 1,
+          "available": true,
+          "total": 12378,
+          "individual_only": 0,
+          "development": 8635,
+          "audit": 3743,
+          "later": 0,
+          "waves": {
+            "E": 1824,
+            "F": 2024,
+            "G": 1837,
+            "III": 6693
+          }
+        },
+        {
+          "metric": 6629,
+          "sex": 2,
+          "available": true,
+          "total": 13478,
+          "individual_only": 0,
+          "development": 9411,
+          "audit": 4067,
+          "later": 0,
+          "waves": {
+            "E": 1899,
+            "F": 2160,
+            "G": 1870,
+            "III": 7549
+          }
+        }
+      ],
+      "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2007/DataFiles/SPX_E.htm",
+      "note": "Baseline FEV₁ / FEV₆"
+    },
+    {
+      "metric": 6928,
+      "name": "Nocturnal diastolic blood pressure dip",
+      "unit": "%",
+      "status": "No matched data",
+      "by_sex": [
+        {
+          "metric": 6928,
+          "sex": 1,
+          "available": false,
+          "total": 0,
+          "individual_only": 0,
+          "development": 0,
+          "audit": 0,
+          "later": 0,
+          "waves": {}
+        },
+        {
+          "metric": 6928,
+          "sex": 2,
+          "available": false,
+          "total": 0,
+          "individual_only": 0,
+          "development": 0,
+          "audit": 0,
+          "later": 0,
+          "waves": {}
+        }
+      ],
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8516806/",
+      "note": "Examination pressures cannot reconstruct an ambulatory series or its sleep and waking periods. We did not obtain the participant files for linked ambulatory cohorts."
+    }
+  ],
+  "medicine": [
+    {
+      "metric": 1091,
+      "expected": [
+        "high"
+      ],
+      "reason": "More urinary white cells can indicate urinary tract inflammation. Contamination also matters.",
+      "sources": [
+        "https://medlineplus.gov/ency/article/003584.htm"
+      ]
+    },
+    {
+      "metric": 1222,
+      "expected": [
+        "low",
+        "tails"
+      ],
+      "reason": "Low HDL or apoA-I can signal risk. Very high concentrations need not be protective. Raising a concentration has no guaranteed benefit.",
+      "sources": [
+        "https://pubmed.ncbi.nlm.nih.gov/28419274/",
+        "https://pubmed.ncbi.nlm.nih.gov/36351048/",
+        "https://eas-society.org/wp-content/uploads/2022/05/2019_EAS-ESC_Guidelines_dyslipidaemia_ATH.pdf#page=14"
+      ]
+    },
+    {
+      "metric": 6629,
+      "expected": [
+        "low"
+      ],
+      "reason": "A lower fraction expired in the first second is consistent with airflow obstruction. The six-second denominator approximates vital capacity.",
+      "sources": [
+        "https://pubmed.ncbi.nlm.nih.gov/34949706/",
+        "https://pubmed.ncbi.nlm.nih.gov/23682328/"
+      ]
+    },
+    {
+      "metric": 1594,
+      "expected": [
+        "low"
+      ],
+      "reason": "Reduced airflow during the middle of expiration can reflect small airway obstruction. Lung size and the volume achieved during the test both matter. A single mid-flow reading has limited diagnostic value.",
+      "sources": [
+        "https://pubmed.ncbi.nlm.nih.gov/36521955/",
+        "https://pubmed.ncbi.nlm.nih.gov/24072211/"
+      ]
+    }
+  ],
+  "step11": [
+    1091,
+    1222,
+    1594,
+    2489,
+    6629
+  ]
+}

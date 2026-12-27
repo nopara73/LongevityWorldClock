@@ -100,7 +100,6 @@
 {"metric":506,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/35534215/","note":"Evaluated how accurately low PSA thresholds identify prostate cancer."}
 {"metric":526,"allow":false,"note":"The pooled comparison in atrial fibrillation concerns body surface area. We could not establish that it evaluated this equation. Primary studies and formula comparisons alone do not qualify.","reference":"https://pubmed.ncbi.nlm.nih.gov/40088585/"}
 {"metric":545,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/29380395/","note":"Assessed prolonged heart-rate-corrected QT as a predictor of atrial fibrillation."}
-{"metric":674,"allow":false,"note":"Reviews evaluated the percentage fall, the night-to-day ratio or dipping categories. This entry specifies the absolute fall in mmHg."}
 {"metric":677,"allow":false,"note":"The autonomic review discussed heart rate during tilt testing. It provided no verified pooled result for the change on standing."}
 {"metric":682,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/26879241/","note":"The review pooled clinical outcomes in people with prolonged versus normal PR intervals. PQ denotes the same interval here.","recheck":true}
 {"metric":690,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/27577874/","note":"Combined genetic associations with QRS duration across cohorts."}
@@ -143,8 +142,6 @@
 {"metric":1040,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/35714138/","note":"Compared monocyte percentages in survivors and non-survivors of a viral illness."}
 {"metric":1047,"allow":false,"note":"The acupuncture review reported neutrophil percentage as an additional result. I could not verify it as a main review subject."}
 {"metric":1064,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/22703881/","note":"Investigated genetic associations with prothrombin time as one of two clotting measures."}
-{"metric":1073,"allow":false,"note":"The review pooled outcomes by categories of blood in urine. It did not pool the microscopic cell count itself."}
-{"metric":1091,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/40109816/","note":"Examined the diagnostic accuracy of pyuria in children, including microscopic thresholds for urinary white cells per high-power field."}
 {"metric":1096,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/30909008/","note":"Compared blood cortisol levels in first-episode psychosis and controls."}
 {"metric":1098,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/40748419/","note":"The systematic review estimates trends in circulating luteinizing hormone in healthy men. The assay is examined directly, outside fertility treatment."}
 {"metric":1099,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/41185019/","note":"Pooled the association of serum parathyroid hormone with sarcopenia."}
@@ -154,7 +151,6 @@
 {"metric":1113,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/37762355/","note":"Examined seasonal variation in free T3 concentration."}
 {"metric":1125,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/40713563/","note":"Examined high-sensitivity CRP in relation to diabetic nephropathy."}
 {"metric":1208,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/39491765/","note":"Reviewed reference intervals for total IgE concentration. Allergen-specific assays require their own evidence."}
-{"metric":1222,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/30510601/","note":"Evaluated pretreatment serum ApoA-I as a prognostic marker in cancer."}
 {"metric":1226,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/36737357/","note":"Studied nontraditional lipids as stroke predictors, including the dose–response association for total cholesterol divided by HDL cholesterol."}
 {"metric":1235,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/38937752/","note":"The review compares triglycerides in the fasting and nonfasting states. The routine serum value does not require a documented fast."}
 {"metric":1239,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/24798807/","note":"Compared the accuracy of spot urine albumin concentration and the albumin-to-creatinine ratio."}
@@ -173,7 +169,6 @@
 {"metric":1522,"allow":false,"note":"Urinary creatinine appeared as the denominator of ratios or in clearance tests. I found no review targeting the urine concentration itself."}
 {"metric":1561,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/16020501/","note":"Evaluated the accuracy of the spot urine protein-to-creatinine ratio for detecting significant proteinuria."}
 {"metric":1571,"allow":false,"note":"The reviews measured protein output over time or a protein-to-creatinine ratio. This entry is the concentration in urine."}
-{"metric":1599,"allow":false,"note":"I found an evaluation of the FEV₁/FEV₆ ratio, without a review centered on the six-second volume on its own under this condition."}
 {"metric":2719,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/33362205/","note":"In the VLDL cholesterol meta-analysis the authors estimated the concentration as triglycerides divided by five in mg/dL when the original report omitted it. A measured particle count is different."}
 {"metric":6458,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/32493204/","note":"The review examined Trail Making Test performance in migraine, with a separate analysis of Part B completion time."}
 {"metric":6462,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/33065584/","note":"Compared RMSSD between people with medically unexplained physical symptoms and healthy controls."}
@@ -201,13 +196,6 @@
 {"metric":6540,"allow":false,"note":"Reviews of physical performance tests discussed this distance. I could not verify a separate pooled estimate for the specified walk."}
 {"metric":6553,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/22241136/","note":"Compared home and office systolic pressure as predictors of cardiovascular events."}
 {"metric":6554,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/22241136/","note":"Assessed cardiovascular risk associated with diastolic home blood pressure."}
-{"metric":6555,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/39950476/","note":"Compared mean 24-hour systolic pressure with clinic pressure for predicting cardiovascular events."}
-{"metric":6556,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/39950476/","note":"Compared mean 24-hour diastolic pressure with clinic pressure for predicting cardiovascular events."}
-{"metric":6557,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/39801449/","note":"Evaluated mean daytime systolic pressure as a predictor of heart failure."}
-{"metric":6558,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/39801449/","note":"Evaluated mean daytime diastolic pressure as a predictor of heart failure, including a separate day and night analysis."}
-{"metric":6559,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/39801449/","note":"Examined nighttime systolic pressure as a predictor of heart failure."}
-{"metric":6560,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/39801449/","note":"Examined nighttime diastolic pressure as a predictor of heart failure."}
-{"metric":6561,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/39801449/","note":"Estimated heart failure risk in relation to the percentage fall in systolic pressure at night."}
 {"metric":6603,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/36181637/","note":"Evaluated whether HOMA-IR predicts health outcomes in metabolic risk populations."}
 {"metric":6610,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/39923745/","note":"Examined APRI for detecting unfavorable histology in biliary atresia."}
 {"metric":6617,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/40343388/","note":"Assessed how well Mini-Cog scores predicted postoperative delirium."}
@@ -216,7 +204,6 @@
 {"metric":6620,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/32146910/","note":"Reviewed dementia screening performance of RUDAS across cultural settings."}
 {"metric":6626,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/39151513/","note":"Examined the triglyceride–glucose index as a predictor of mortality."}
 {"metric":6628,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/37209044/","note":"Examined the relationship of mid-arm muscle circumference to all-cause mortality."}
-{"metric":6629,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/19349398/","note":"Assessed FEV₁/FEV₆ for diagnosing airway obstruction."}
 {"metric":6636,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/39861925/","note":"Compared body fat estimates from relative fat mass with reference methods."}
 {"metric":6638,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/39897072/","note":"Evaluated how well ABSI discriminated cardiometabolic risk in youth."}
 {"metric":6639,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/38926783/","note":"Compared the diagnostic performance of the conicity index with other obesity indices."}
@@ -247,7 +234,6 @@
 {"metric":6877,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/30489442/","note":"Reviewed one-minute chair rise protocols, reference values and measurement properties."}
 {"metric":6888,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/39575586/","note":"Used the Vermeulen equation to estimate free testosterone and study its associations with age and BMI."}
 {"metric":6924,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/25069669/","note":"Assessed associations between the standard deviation of systolic pressure over three or more visits and cardiovascular events and mortality."}
-{"metric":6928,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/26882469/","note":"Compared percentage nocturnal diastolic dipping in people with and without HIV."}
 {"metric":7048,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/32967840/","note":"Combined mortality estimates for the waist-to-thigh ratio from two cohorts."}
 {"metric":7052,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/41079192/","note":"Assessed associations of weight-adjusted waist index with cardiovascular outcomes."}
 {"metric":7055,"allow":false,"note":"I found arm area reported in individual studies. I could not verify a review assessing the uncorrected formula including bone."}
@@ -305,7 +291,6 @@
 {"metric":907,"allow":false,"note":"We verified work on first-to-last improvement and syntheses of total words learned. We did not find a dedicated analysis of raw gain. Ratios that divide by the remaining possible gain have a different interpretation."}
 {"metric":919,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/39055396/","note":"This systematic review and meta-analysis specifically evaluates absolute error when adults try to reproduce a target knee angle. Position and movement direction matter."}
 {"metric":936,"allow":true,"reference":"https://link.springer.com/article/10.1007/s40279-024-02121-1","note":"The review of hop performance after ACL reconstruction estimates the deficit on the single forward hop for distance separately from triple and timed hops."}
-{"metric":1594,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/39773483/","note":"The flour mill worker review pools mid-expiratory flow separately from peak flow and volumes. Its mean difference for the middle half of expiration is in L/s. The percent signs refer to the fraction of exhaled volume."}
 {"metric":2655,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/39158352/","note":"A meta-analysis of remnant cholesterol and fatty liver compares calculation methods. Its subtraction method uses total, LDL and HDL cholesterol. We keep the version with an independent LDL measurement. Substituting Friedewald LDL turns this calculation into triglycerides divided by five."}
 {"metric":6460,"allow":false,"reference":"https://pmc.ncbi.nlm.nih.gov/articles/PMC10104355/","note":"The sleep-loss review pooled several speed measures together. We found no dedicated evaluation isolating the median from a ten-minute protocol, rather than the mean, reciprocal response speed or lapse count."}
 {"metric":6466,"allow":true,"reference":"https://pubmed.ncbi.nlm.nih.gov/31239003/","note":"The review of heart rate variability at rest reports separate pooled estimates for low-frequency power, high-frequency power and their ratio. The low band contributes its own effect."}

@@ -495,6 +495,56 @@ EXAMPLES = {
     ],
     "access": [
         Example(
+            1599,
+            "Air exhaled in six seconds (FEV₆)",
+            "Some spirometers stop at reporting the total volume. A person can still be exhaling after six seconds.",
+        ),
+        Example(
+            6629,
+            "FEV₁/FEV₆",
+            "The one-second volume is routinely reported. The six-second denominator is optional.",
+        ),
+        Example(
+            1594,
+            "Mid-expiratory flow (FEF₂₅–₇₅)",
+            "The usual report can omit the flow over the middle half of a breath. Peak flow measures something different.",
+        ),
+        Example(
+            1222,
+            "Apolipoprotein A-I",
+            "Few labs routinely offer this assay. HDL cholesterol can’t supply the protein concentration.",
+        ),
+        Example(
+            2489,
+            "ApoB divided by ApoA-I",
+            "We kept ApoB, but the ratio also needs the less widely available ApoA-I assay.",
+        ),
+        Example(
+            1033,
+            "Mean platelet volume",
+            "Some labs omit this number from the blood count even when their analyzer measures it.",
+        ),
+        Example(
+            6555,
+            "24-hour mean systolic pressure",
+            "The cuff has to inflate automatically day and night. We couldn’t establish routine access to that service.",
+        ),
+        Example(
+            6561,
+            "Overnight drop in systolic pressure",
+            "Bedtime and morning spot checks miss the average pressure during sleep.",
+        ),
+        Example(
+            6517,
+            "Peak cough flow",
+            "The home test needs a suitable meter and a tightly fitting mask. An ordinary peak flow test uses a different maneuver.",
+        ),
+        Example(
+            1091,
+            "Urinary white blood cells",
+            "A range such as 0–5 cells per field can’t tell us the count within that range.",
+        ),
+        Example(
             6476,
             "Directly measured peak oxygen uptake",
             "A treadmill gives the workload. Measuring oxygen uptake requires a calibrated gas analyzer.",
@@ -702,19 +752,9 @@ EXAMPLES = {
             "The reviews combined readings taken at different times after standing.",
         ),
         Example(
-            674,
-            "Nighttime pressure dip in mmHg",
-            "The reviews assessed percentage drops, ratios or categories. An absolute drop depends on starting pressure.",
-        ),
-        Example(
             90,
             "Time below 70 mg/dL on a glucose monitor",
             "The review reported this outcome descriptively. We couldn’t verify a dedicated synthesis.",
-        ),
-        Example(
-            1599,
-            "Air exhaled in six seconds (FEV₆)",
-            "The review evaluated a ratio using this volume. It didn’t assess the volume on its own.",
         ),
         Example(
             6658,
@@ -767,11 +807,6 @@ EXAMPLES = {
             89,
             "Time in the glucose target range",
             "CGMacros has continuous readings without mortality follow-up. A single blood draw can’t supply time in range.",
-        ),
-        Example(
-            6555,
-            "24-hour mean systolic pressure",
-            "We couldn’t obtain a linked ambulatory series. Clinic measurements miss sleep and much of the day.",
         ),
         Example(
             6553,

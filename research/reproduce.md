@@ -28,7 +28,7 @@ Use `--doc` to limit any command to one source. The downloader saves publicly ac
 
 Search returns the file identifier, page or starting second where available, character offset and surrounding text. For PDFs we used pdftotext or pypdf. For the two recordings we decoded mono audio at 16 kHz with ffmpeg and transcribed it locally with faster-whisper base.en, CPU int8, English, beam size one and no previous-text conditioning. Timestamps locate the sound. Check names and ambiguous abbreviations against the recording. Transcripts can introduce errors.
 
-[Step 9 decisions](recommendations.md) include passage locations. The [screening register](guidelines.py) applies the documented assessments to each individual definition and checks continuity into the [linked records](linked.json). The medical comparison uses [directional extracts](passages.py). Check changed sources manually before making a new manifest. Replaying the saved conclusions cannot reveal omissions in a source search.
+[Step 9 decisions](recommendations.md) include passage locations. The [screening register](guidelines.py) applies the documented assessments to each individual definition and checks continuity into the [linked records](../results/availability.json). The medical comparison uses [directional extracts](passages.py). Check changed sources manually before making a new manifest. Replaying the saved conclusions cannot reveal omissions in a source search.
 
 ## Recreate the analysis
 
@@ -40,8 +40,7 @@ If you have no verified Step 11 tables with the examination ages from this sourc
 python -m lwc.waveform
 python -m lwc.measure
 python -m lwc.age
-python -m research.intake
-git diff --exit-code -- evidence results research/linked.json
+git diff --exit-code -- evidence results
 ```
 
 The [measurement loader](../lwc/measure.py) retains age at the examination in months or fractions of a year when available. Completed years still determine eligibility and the existing development split. The [screening loader](cohort.py) uses only development records, including the correct date for each test with a later time origin.

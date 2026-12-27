@@ -118,12 +118,20 @@ def test_no_change_to_an_unrelated_screening_decision():
     linked = {r["metric"] for r in archive["availability"]}
     assert sleep - linked == {7285}
     assert sleep <= stages[4] - stages[5]
+    access = read_json(ROOT / "provenance/access-screen.json")
+    before_access = {
+        7: {r["metric"] for r in access["prior_ledger"]},
+        8: {r["metric"] for r in access["recognition"] if r["allow"]},
+        9: {r["metric"] for r in access["availability"]},
+    }
+    assert before_access[9] < before_access[8] < before_access[7] <= stages[6] - stages[7]
     stopped = stages[2] - stages[4]
     for i, verdict in enumerate(delta):
         if verdict is None:
             continue
         a, b = set(verdict["added"]), set(verdict["removed"])
         historical = stages[i] | (linked if i >= 7 else sleep if i >= 5 else set())
+        historical |= before_access.get(i, set())
         assert len(historical) == obj["current"]["counts"][i]
         assert len(historical) - len(a) + len(b) == old_counts[i]
         assert a <= historical and not historical & b

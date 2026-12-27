@@ -257,7 +257,6 @@ def exclusions(e, ill):
         return " and ".join(probability(r[key]) for r in rows)
 
     examples = [
-        (2489, "ApoB divided by ApoA-I"),
         (97, "Fasting triglycerides"),
         (1235, "Triglycerides without a required fast"),
         (7080, "Triglycerides divided by HDL"),
@@ -292,7 +291,6 @@ def exclusions(e, ill):
         (966, "Two-hour glucose"),
         (7084, "Triglyceride–glucose index"),
         (131, "Vitamin B12"),
-        (1222, "Apolipoprotein A-I"),
         (1226, "Cholesterol ratio"),
     ]
 

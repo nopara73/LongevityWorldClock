@@ -1,0 +1,30 @@
+{
+  "clock": "v2026-12-27.5",
+  "commit": "61fdc79e63ba65ddc0eab2e3f478c9a0e08e1ffd",
+  "active_steps": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+  ],
+  "through": 13,
+  "clock_work": "paused",
+  "clock_lock": "e5de960a858205a328df67c488a6e5fb722fbfce0f0ae0c7033e35efa8f4296b",
+  "clock_screen": "4fd61dac0088a9610ae5abf84734f989436dba8161989d07d3868ef1f3e49cae",
+  "research": {
+    "grip.json": "4c4d39fce0c3370a276770a0dacfe2736ec0f5f9b2e32aea33ab515ec0f9edfc",
+    "months.jsonl": "ea8cc9eff547edab16fe010dac4a5ccf7f7ea41b24fce0b0fb32900768ab1f69",
+    "screening.json": "6cd996215570437d86ca07d6bfc734d54fe922cb0790304a212ee44ec0aec26e",
+    "calibration.json": "90729b88a58feb688dd27f841964fa9400c86943f49ec61e50f03ab7150f332e",
+    "audit.json": "abb1dc1294bdfc44efbcfbd10aa778cfd098a698c0117ddd2175725f255ddb2e"
+  }
+}

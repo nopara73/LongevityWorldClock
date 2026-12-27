@@ -88,7 +88,16 @@ def test_release_boundary_and_access():
         for r in m["by_sex"]
         if r["available"]
     )
+    access = read_json(RESULTS.parent / "provenance/access-screen.json")
+    linked.update(
+        ((m["metric"], r["sex"]), r)
+        for m in access["availability"]
+        for r in m["by_sex"]
+        if r["available"]
+    )
     rules = expectations()
+    assert not set(rules).intersection(r["metric"] for r in access["medicine"])
+    rules.update((r["metric"], r) for r in access["medicine"])
     assert {k for k, _ in linked} == set(rules)
     assert len(mortality["tests"]) == len(screened["tests"]) == len(linked)
     assert {(x["metric"], x["sex"]) for x in screened["tests"]} == set(linked)
@@ -156,7 +165,8 @@ def test_original_frozen_scope_and_recommendation_evidence():
     assert votes.keys() == stages[7]
     assert {k for k, r in votes.items() if r["allow"]} == stages[8]
     assert votes[39]["allow"] and votes[17]["match"] == "Established proxy"
-    assert not any(votes[k]["allow"] for k in (961, 1055))
+    assert not votes[961]["allow"]
+    assert 1055 in stages[6] - stages[7] and 1055 not in votes
     # A site-specific tape reading can implement the adult training advice.
     # Tracking a change in response to a dose or season stopped at progression.
     for k, doc, match in (

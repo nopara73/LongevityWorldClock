@@ -268,13 +268,15 @@ def guide(info, study, *, screening=None):
 
     How accessible is accessible enough? We settled on routine bloodwork as our benchmark. Could an ordinary person in most countries obtain the exact reading about that easily, at home or through a typical local provider?
 
-    A gym can provide the machine for a {test(52, "leg press maximum")}. To measure {test(7182, "power per kilogram")} you also need to know how fast the weight moved. We kept the maximum and dropped the power measurement.
+    A [standard spirometry report](https://www.aarc.org/wp-content/uploads/2026/06/ers-ats-standardization-of-spirometry.pdf#page=13) gives the volume you exhale in the first second ({test(81, "FEV₁")}) and the total volume ({test(82, "FVC")}). You can divide one by the other. But how much had you exhaled after six seconds? Neither number tells you, and the report can leave out {test(1599, "FEV₆")}. We excluded it and {test(6629, "the ratio that needs it")}. A [simple meter](https://www.nhs.uk/tests-and-treatments/peak-flow-test/) supplies {test(84, "peak flow")}.
 
-    You can book a dental appointment. Getting {test(1771, "mean gum attachment loss")} requires a [chart of readings at specified sites around each tooth]({c["routes"][c["metrics"][1771]["decisions"][7]["route"]]["reference"]}). A routine checkup rarely returns that chart.
+    We applied the same rule to lab results and device exports. We kept calculations when people could obtain every input. A {test(107, "platelet count")} alone won’t give you {test(1055, "plateletcrit")}. You also need the {test(1033, "average platelet volume")}, which some labs leave off the report.
 
-    We excluded direct VO₂max testing, which requires analysis of breathing gases during exercise, and {test(37, "DXA scans for bone density")}. The {test(6693, "Cooper estimate of VO₂max")} needs only a measured course and a timer. Its evidence has to stand on its own.
+    Sometimes the number is missing from the display but easy to recover. Some chest straps [export the time between beats](https://support.polar.com/en/rr-data-export). A [browser calculator](https://hrv.expert/tools/hrv-calculator/) can use those intervals to calculate {test(7113, "the ratio of low- to high-frequency power")}. A pulse reading alone can’t.
 
-    We kept {test(82, "forced vital capacity")} because basic spirometers report the volume of a whole forced breath. We excluded {test(117, "cystatin C")}. Some labs offer it, but we couldn’t establish routine local access across countries. This is a judgment about access. We didn’t survey every country.
+    A dental appointment rarely yields the [site-by-site chart]({c["routes"][c["metrics"][1771]["decisions"][7]["route"]]["reference"]}) needed for {test(1771, "mean gum attachment loss")}. The {test(6693, "Cooper estimate of VO₂max")} needs a measured course and a timer. Direct VO₂max testing needs a gas analyzer.
+
+    We kept close calls when we could identify a practical way to get the result. We excluded {test(117, "cystatin C")} because we couldn’t establish routine access across countries. These are judgments about typical access. We didn’t survey every country.
 
     [How to obtain each reading](routes.md) · {link("r7/uncertain", "Close calls and gaps in the evidence")}
     """,
@@ -370,6 +372,7 @@ def guide(info, study, *, screening=None):
     )
 
     section("behavior-review", behavior.report(study, c, link, complete=complete))
+    section("routes", routes.report(study, c, link))
     if not complete:
         return files
     from research import articles
@@ -611,7 +614,6 @@ def guide(info, study, *, screening=None):
     section("screen-history", behavior.history(study, info))
     section("examples", behavior.examples(study, info))
     section("rechecks", behavior.rechecks(c, link, study))
-    section("routes", routes.report(study, c, link))
     section("methods", routes.methods(study, c, link))
     files["docs/cohorts.md"] = sources(study, link)
     return files

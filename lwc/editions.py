@@ -245,8 +245,16 @@ def validate(table, *, archived=False):
     stages = early(ROOT)
     uses = lookup("recognition")
     if archived:
-        # The comparison predates the sleep exclusions. Restore those votes
-        # only for the archived lists and their recommendation sensitivity.
+        # Reverse each narrowing only for the historical comparison.
+        access = read_json(ROOT / "provenance/access-screen.json")
+        rows = {r["metric"]: r for r in access["prior_ledger"]}
+        if not rows.keys() <= stages[POSITION["change"]] - stages[POSITION["access"]]:
+            raise ValueError("Archived output review no longer matches the access ledger")
+        stages[POSITION["access"]].update(rows)
+        stages[POSITION["recognition"]].update(k for k, row in rows.items() if "review" in row)
+        stages[-1].update(r["metric"] for r in access["availability"])
+        uses.update((r["metric"], r) for r in access["recognition"])
+
         snapshot = read_json(ROOT / "provenance/sleep-screen.json")
         original = {r["metric"]: r for r in snapshot["prior_ledger"]}
         if not original.keys() <= stages[POSITION["progression"]] - stages[POSITION["behavior"]]:
