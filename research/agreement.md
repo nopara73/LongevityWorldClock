@@ -7,8 +7,8 @@ An opposing recommendation excluded an association. A switch between support and
 | Group | Same verdict | Same pass or exclude decision |
 |---|---:|---:|
 | Overall | 189/192 (98.4%) | 191/192 (99.5%) |
-| Men | 94/96 (97.9%) | 95/96 (99.0%) |
-| Women | 95/96 (99.0%) | 96/96 (100.0%) |
+| Men | 95/97 (97.9%) | 96/97 (99.0%) |
+| Women | 94/95 (98.9%) | 95/95 (100.0%) |
 
 ## How the answers were distributed
 
@@ -27,8 +27,8 @@ The answer changed in 3 cases. In 1 the repeat would have changed eligibility. O
 
 | Biomarker | Sex | First | Repeat | Would selection change? |
 |---|---|---|---|---|
-| [Best handgrip strength](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-27.1/#review/53/men) | Men | Supported in part | No direction found | No |
-| [Best handgrip strength](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-27.1/#review/53/women) | Women | Supported in part | No direction found | No |
-| [Vitamin B12](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-27.1/#review/131/men) | Men | No direction found | Opposed | Yes |
+| [Best handgrip strength](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-27.2/#review/53/men) | Men | Supported in part | No direction found | No |
+| [Best handgrip strength](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-27.2/#review/53/women) | Women | Supported in part | No direction found | No |
+| [Vitamin B12](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-27.2/#review/131/men) | Men | No direction found | Opposed | Yes |
 
 [All answers and explanations](medical.md) · [Step 13](../docs/direction.md) · [Methods](methods.md#medical-judgment-and-reproducibility)

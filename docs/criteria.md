@@ -1,5 +1,7 @@
 # How the candidate list narrowed
 
+> This page describes the [v2026-12-27.7 clock](https://github.com/nopara73/LongevityWorldClock/tree/v2026-12-27.7). For the current screening through Step 13, see the [survival study](../research/README.md).
+
 Each row links to the rule and its evidence. Until Step 2 we count individual names. Steps 11–13 test each sex separately and count each biomarker once if it qualifies in either. Step 14 pools both sexes.
 
 | Step | Men | Women | Retained |
@@ -15,8 +17,8 @@ Each row links to the rule and its evidence. Until Step 2 we count individual na
 | [9. Require a recommended use](recognition.md) | — | — | 325 |
 | [10. Require a dedicated systematic review or meta-analysis](reviews.md) | — | — | 234 |
 | [11. Acquire age and mortality data](surveys.md) | 157 | 155 | 157 |
-| [12. Require predictive value for mortality](screen.md) | 96 | 96 | 106 |
-| [13. Exclude conflicts with recommendations](direction.md) | 89 | 91 | 102 |
+| [12. Require predictive value for mortality](https://github.com/nopara73/LongevityWorldClock/blob/v2026-12-27.7/docs/screen.md) | 96 | 96 | 106 |
+| [13. Exclude conflicts with recommendations](https://github.com/nopara73/LongevityWorldClock/blob/v2026-12-27.7/docs/direction.md) | 89 | 91 | 102 |
 | [14. Eliminate unreliable measurements](repeatability.md) | — | — | 34 |
 
 The published equations use the candidates from Step 13.
