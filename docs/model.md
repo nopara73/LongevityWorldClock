@@ -12,19 +12,19 @@ The reverse happens too. A single urine albumin-to-creatinine ratio requires two
 
 | Sex | Passed Step 13 | Distinct terms | Readings needed | People with all readings in training |
 |---|---:|---:|---:|---:|
-| Men | 91 | 91 | 72 | 0 |
-| Women | 94 | 92 | 71 | 0 |
+| Men | 89 | 89 | 70 | 0 |
+| Women | 91 | 89 | 68 | 0 |
 
 Nobody supplied every reading in the full set. If we required complete records, we couldn’t even start comparing panels.
 
 ### Why two qualifying measurements in women have no term of their own
 
-[Relative fat mass](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-27.5#test/6636/women) gives the same ranking as waist-to-height ratio. We counted the ratio once.
+[Relative fat mass](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-27.6#test/6636/women) gives the same ranking as waist-to-height ratio. We counted the ratio once.
 
-[Transferrin](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-27.5#test/1454/women) passed the individual test in just 8 women. All had blood drawn for this test after the day of hospital admission. We could follow each woman from her blood draw, but we couldn’t combine that later result with her measurements on admission.
+[Transferrin](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-27.6#test/1454/women) passed the individual test in just 8 women. All had blood drawn for this test after the day of hospital admission. We could follow each woman from her blood draw, but we couldn’t combine that later result with her measurements on admission.
 
 [Follow each measurement into the model](eligibility.md) · [Units and protocols](measurements.md)
 
-Explore the evidence · [Men](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-27.5#joint/men) · [Women](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-27.5#joint/women)
+Explore the evidence · [Men](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-27.6#joint/men) · [Women](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-27.6#joint/women)
 
 [Next → Estimate missing measurements and check the estimates](missing.md)

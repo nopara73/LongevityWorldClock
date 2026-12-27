@@ -1,6 +1,6 @@
 # What one reading means
 
-The [men’s equation](men.md) needs **20 readings** and the [women’s equation](women.md) needs **26**. They share 15 readings.
+The [men’s equation](men.md) needs **20 readings** and the [women’s equation](women.md) needs **25**. They share 15 readings.
 
 [Open the calculator](https://nopara73.github.io/LongevityWorldClock/) · [Who had every reading?](performance.md)
 
@@ -15,7 +15,7 @@ The [men’s equation](men.md) needs **20 readings** and the [women’s equation
 | Alkaline phosphatase | U/L | Use total ALP activity in serum. |
 | Mean seated systolic pressure | mmHg | Average of the first three seated readings at one visit. At least two positive readings are required. |
 | C-reactive protein | mg/L | Serum CRP. Conventional and high-sensitivity assays have different detection limits. The calculator multiplies mg/dL by ten when you select that unit. |
-| Peak expiratory flow | L/min | Best baseline flow (PEF) on spirometry, before bronchodilator. The calculator also accepts L/s and mL/s. |
+| Peak expiratory flow | L/min | Best peak expiratory flow (PEF) before bronchodilator, from a [peak flow meter](https://www.nhs.uk/tests-and-treatments/peak-flow-test/) or spirometer. The calculator also accepts L/s and mL/s. |
 | Upper arm circumference | cm | Measure around the middle of the relaxed right upper arm, halfway between shoulder and elbow. |
 | Red cell distribution width, CV | % | Use RDW-CV in percent. RDW-SD in fL measures something different. |
 | Serum albumin | g/dL | Enter the concentration from your blood chemistry panel. |
@@ -32,15 +32,14 @@ The [men’s equation](men.md) needs **20 readings** and the [women’s equation
 
 | Also needed for women | Unit | What to enter |
 |---|---|---|
-| Serum folate | nmol/L | Use serum folate. Red cell folate is a different test. |
-| Serum magnesium | mg/dL | Use serum magnesium. |
 | Triceps skinfold | mm | Use calipers on the back of the right upper arm at the midpoint between shoulder and elbow. |
 | Total 25-hydroxyvitamin D | nmol/L | Use total 25-hydroxyvitamin D in nmol/L. |
 | Mean seated diastolic pressure | mmHg | Use the lower number, averaged over the same readings as systolic pressure. |
 | Hemoglobin | g/dL | Use the hemoglobin concentration from your complete blood count. |
+| Absolute lymphocyte count | 10³/µL | Use the absolute lymphocyte count from the same blood count. A percentage has different units. |
+| Serum iron | µg/dL | Use serum iron. Ferritin and transferrin saturation are different tests. |
 | Serum uric acid | mg/dL | Look for uric acid or urate on your blood report. |
 | HDL cholesterol | mg/dL | Use HDL cholesterol. LDL and total cholesterol have their own values. |
-| Forced expiratory volume in 1 second | L | Best one-second volume before bronchodilator. Use the actual volume in litres or millilitres. |
 | Erythrocyte sedimentation rate | mm/h | ESR, a one-hour laboratory reading. Development measurements came from [NHANES I](https://wwwn.cdc.gov/Nchs/data/nhanes1/manuals/15a71_73.pdf#page=141). [Reported units](https://pubmed.ncbi.nlm.nih.gov/8426384/). The [training records](https://wwwn.cdc.gov/nchs/data/nhanes1/4800.pdf#page=19) start at 1 mm/h. Some [labs](https://mft.nhs.uk/app/uploads/2024/07/Blood-counts-reference-ranges.pdf#page=1) report zero. At zero the calculator uses the curve’s limit and flags extrapolation. We could not verify agreement with every modern method. |
 | Serum glucose | mg/dL | Serum glucose from a chemistry panel. Fasting is optional. |
 
@@ -54,7 +53,7 @@ The calculator requires every reading. We had all of them in 434 men and 0 women
 
 **Blood pressure.** In NHANES I and II we averaged the two seated readings and omitted the one taken lying down. We averaged two readings in Costa Rica and two or three in later US surveys. The Nomura file supplied a summary value. We could not check its individual readings.
 
-**Pulmonary function.** Use the [quality flags](https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2011/DataFiles/SPX_G.htm) for baseline tests. Continuous NHANES peak flow requires A or B quality for both FEV1 and FVC. NHANES III uses the reliability flag. The original Costa Rican cohort supplied the best of three peak-flow attempts. The research equipment, supervision and quality checks matter. Passing the access screen does not establish interchangeability with a consumer device.
+**Pulmonary function.** Both equations need peak flow alone. We used the [quality flags](https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2011/DataFiles/SPX_G.htm) for baseline tests. Continuous NHANES peak flow requires A or B quality for both FEV1 and FVC. NHANES III uses the reliability flag. The original Costa Rican cohort supplied the best of three peak-flow attempts. The research equipment, supervision and quality checks matter. Passing the access screen does not establish interchangeability with a consumer device.
 
 ## Comparing research protocols
 

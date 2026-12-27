@@ -27,7 +27,7 @@ The examples in the paper, calculator and scoring guide use these readings. Each
 | Spot urine creatinine | mg/dL | 120 |
 | White cell count | 10³/µL | 6 |
 
-[Add up the contributions](men.md) to get **+0.01627**, corresponding to **25.8 years**.
+[Add up the contributions](men.md) to get **+0.01810**, corresponding to **25.6 years**.
 
 ## Women
 
@@ -40,14 +40,13 @@ The examples in the paper, calculator and scoring guide use these readings. Each
 | C-reactive protein | mg/L | 1.2 |
 | Mean seated diastolic pressure | mmHg | 74 |
 | Erythrocyte sedimentation rate | mm/h | 12 |
-| Forced expiratory volume in 1 second | L | 2.8 |
-| Serum folate | nmol/L | 29 |
 | Gamma-glutamyltransferase | U/L | 21 |
 | Serum glucose | mg/dL | 94 |
 | Hemoglobin | g/dL | 13.3 |
 | Hematocrit | % | 40 |
 | HDL cholesterol | mg/dL | 63 |
-| Serum magnesium | mg/dL | 2.1 |
+| Serum iron | µg/dL | 98 |
+| Absolute lymphocyte count | 10³/µL | 2.1 |
 | Peak expiratory flow | L/min | 410 |
 | Resting pulse | beats/min | 68 |
 | Red cell count | million/µL | 4.48 |
@@ -60,4 +59,4 @@ The examples in the paper, calculator and scoring guide use these readings. Each
 | Total 25-hydroxyvitamin D | nmol/L | 72 |
 | White cell count | 10³/µL | 6 |
 
-[Add up the contributions](women.md) to get **-0.03290**, corresponding to **18.3 years**.
+[Add up the contributions](women.md) to get **-0.23526**, corresponding to **18.9 years**.

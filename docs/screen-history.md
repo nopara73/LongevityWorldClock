@@ -1,12 +1,12 @@
 # Screening and clock archive
 
-[v2026-12-25.5 and earlier releases](https://github.com/nopara73/LongevityWorldClock/blob/v2026-12-25.5/docs/screen-history.md) · [Screening evidence for this fit](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-26.3/) · [Source access](../research/sources.md)
+[v2026-12-25.5 and earlier releases](https://github.com/nopara73/LongevityWorldClock/blob/v2026-12-25.5/docs/screen-history.md) · [Screening evidence for this fit](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-27.1/) · [Source access](../research/sources.md)
 
 ## Between releases
 
 The first row counts individual names, excluding the family rows. Step 2 counts distinct measurements after splitting and merging. Steps 11–13 count the union of the two sex-specific sets.
 
-| End of step | v2026-12-25.5 | v2026-12-27.5 | Difference across editions |
+| End of step | v2026-12-25.5 | v2026-12-27.6 | Difference across editions |
 |---|---:|---:|---:|
 | [1. Inventory all the ways a human being can be measured](inventory.md) | 4,266 | 4,272 | +6 |
 | [2. Decide what qualifies as a biomarker](filters.md) | 2,351 | 2,356 | +5 |
@@ -15,14 +15,14 @@ The first row counts individual names, excluding the family rows. Step 2 counts 
 | [5. Eliminate measurements of progression](progression.md) | 2,202 | 2,207 | +5 |
 | [6. Eliminate measurements of volition](behavior.md) | 1,924 | 1,922 | -2 |
 | [7. Eliminate practically immutable measurements](modifiability.md) | 1,614 | 1,611 | -3 |
-| [8. Eliminate inaccessible measurements](access.md) | 459 | 453 | -6 |
-| [9. Require a recommended use](recognition.md) | 358 | 341 | -17 |
-| [10. Require a dedicated systematic review or meta-analysis](reviews.md) | 253 | 247 | -6 |
-| [11. Acquire age and mortality data](surveys.md) | 169 | 162 | -7 |
-| [12. Require predictive value for mortality](screen.md) | 94 | 109 | +15 |
-| [13. Exclude conflicts with recommendations](direction.md) | 58 | 105 | +47 |
+| [8. Eliminate inaccessible measurements](access.md) | 459 | 432 | -27 |
+| [9. Require a recommended use](recognition.md) | 358 | 325 | -33 |
+| [10. Require a dedicated systematic review or meta-analysis](reviews.md) | 253 | 234 | -19 |
+| [11. Acquire age and mortality data](surveys.md) | 169 | 157 | -12 |
+| [12. Require predictive value for mortality](screen.md) | 94 | 106 | +12 |
+| [13. Exclude conflicts with recommendations](direction.md) | 58 | 102 | +44 |
 
-## Filtering within v2026-12-27.5
+## Filtering within v2026-12-27.6
 
 | Step | Entered | Removed here | Remain |
 |---|---:|---:|---:|
@@ -31,12 +31,12 @@ The first row counts individual names, excluding the family rows. Step 2 counts 
 | [5. Eliminate measurements of progression](progression.md) | 2,244 | 37 | 2,207 |
 | [6. Eliminate measurements of volition](behavior.md) | 2,207 | 285 | 1,922 |
 | [7. Eliminate practically immutable measurements](modifiability.md) | 1,922 | 311 | 1,611 |
-| [8. Eliminate inaccessible measurements](access.md) | 1,611 | 1,158 | 453 |
-| [9. Require a recommended use](recognition.md) | 453 | 112 | 341 |
-| [10. Require a dedicated systematic review or meta-analysis](reviews.md) | 341 | 94 | 247 |
-| [11. Acquire age and mortality data](surveys.md) | 247 | 85 | 162 |
-| [12. Require predictive value for mortality](screen.md) | 162 | 53 | 109 |
-| [13. Exclude conflicts with recommendations](direction.md) | 109 | 4 | 105 |
+| [8. Eliminate inaccessible measurements](access.md) | 1,611 | 1,179 | 432 |
+| [9. Require a recommended use](recognition.md) | 432 | 107 | 325 |
+| [10. Require a dedicated systematic review or meta-analysis](reviews.md) | 325 | 91 | 234 |
+| [11. Acquire age and mortality data](surveys.md) | 234 | 77 | 157 |
+| [12. Require predictive value for mortality](screen.md) | 157 | 51 | 106 |
+| [13. Exclude conflicts with recommendations](direction.md) | 106 | 4 | 102 |
 
 ## Inputs and validation
 
@@ -44,7 +44,7 @@ The two studies used different screening rules and risk comparisons. The older m
 
 ### Men
 
-v2026-12-25.5 used 14 readings. v2026-12-27.5 uses 20.
+v2026-12-25.5 used 14 readings. v2026-12-27.6 uses 20.
 
 **Added.** Glycated hemoglobin, Blood urea nitrogen, Total calcium, C-reactive protein, Heart rate on the same ECG, QT interval on a resting ECG, Red cell count, Mean seated systolic pressure, Total protein, White cell count
 
@@ -53,38 +53,43 @@ v2026-12-25.5 used 14 readings. v2026-12-27.5 uses 20.
 | Edition | 90% | 95% | 99% | Complete in internal test | C with gaps filled (95% CI) |
 |---|---:|---:|---:|---:|---|
 | v2026-12-25.5 | 8 | 14 | 26 | 2,418 | 0.644  (0.622, 0.665) |
-| v2026-12-27.5 | 11 | 20 | 37 | 434 | 0.655  (0.631, 0.679) |
+| v2026-12-27.6 | 11 | 20 | 37 | 434 | 0.656  (0.632, 0.679) |
 
 ### Women
 
-v2026-12-25.5 used 17 readings. v2026-12-27.5 uses 26.
+v2026-12-25.5 used 17 readings. v2026-12-27.6 uses 25.
 
-**Added.** Alkaline phosphatase, Blood urea nitrogen, Mean seated diastolic pressure, Forced expiratory volume in 1 second, Serum folate, Hematocrit, Serum magnesium, Red cell count, Triceps skinfold, Spot urine albumin, Spot urine creatinine, Total 25-hydroxyvitamin D, White cell count
+**Added.** Alkaline phosphatase, Blood urea nitrogen, Mean seated diastolic pressure, Hematocrit, Serum iron, Red cell count, Triceps skinfold, Spot urine albumin, Spot urine creatinine, Total 25-hydroxyvitamin D, White cell count
 
-**No longer required.** Standing height, Absolute lymphocyte count, Body weight, Waist circumference
+**No longer required.** Standing height, Body weight, Waist circumference
 
 | Edition | 90% | 95% | 99% | Complete in internal test | C with gaps filled (95% CI) |
 |---|---:|---:|---:|---:|---|
 | v2026-12-25.5 | 12 | 17 | 20 | 0 | 0.612  (0.589, 0.635) |
-| v2026-12-27.5 | 18 | 26 | 36 | 0 | 0.639  (0.612, 0.664) |
+| v2026-12-27.6 | 21 | 25 | 34 | 0 | 0.635  (0.608, 0.662) |
 
-## The sleep revision from v2026-12-26.2 to v2026-12-27.5
+## Access to the exact reading in v2026-12-27.5 and v2026-12-27.6
 
-We moved [seven sleep measurements](behavior-review.md) to Step 6. Six had reached the mortality screen. Only the Sleep Regularity Index had qualified for both full panels. Neither shorter equation had required it.
+At Step 8 we removed [21 measurements](../research/changes.md) for which we could not establish routine access to the required result. Mid-expiratory flow and FEV₁/FEV₆ left the full panels in both sexes. Apolipoprotein A-I left the women’s full panel.
 
-Testing fewer measurements changed the correction for multiple comparisons. Two more measurements qualified in women. [Transferrin](model.md) lacked measurements on admission. The triglyceride–glucose index multiplied by waist-to-height ratio entered the full panel.
+The two lung measurements also left the [repeatability list](../studies/variation/decisions-14.md), which went from 41 to 39. Both clocks used Step 13 for candidate selection in both editions.
 
-We repeated the panel search. Men now supply systolic blood pressure and no longer need serum creatinine, prothrombin time or triceps skinfold. Women no longer need a lymphocyte count.
+We reran the search with the smaller candidate sets. The table counts the readings a person needs to supply.
 
-For each row we scored both equations on the same people and pairs, using the revised age weights for both. Each model estimated its own missing readings. The difference is the revised C-index minus the earlier one.
+| Sex | Readings in v2026-12-27.5 | Readings in v2026-12-27.6 | Added | Removed |
+|---|---:|---:|---|---|
+| Men | 20 | 20 | None | None |
+| Women | 26 | 25 | Serum iron, Absolute lymphocyte count | Forced expiratory volume in 1 second, Serum folate, Serum magnesium |
 
-| Test | Sex | People | Pairs | v2026-12-26.2 C | v2026-12-27.5 C | Difference (95% CI) |
+We compared both equations on the same people and pairs. Each model estimated its missing readings. Both used the same age weights for this comparison. The difference subtracts the earlier C-index from the revised one. We had already seen these test samples.
+
+| Test | Sex | People | Pairs | v2026-12-27.5 C | v2026-12-27.6 C | Difference (95% CI) |
 |---|---|---:|---:|---:|---:|---:|
-| Internal | Men | 13,443 | 3,575,298 | 0.6577 | 0.6553 | −0.0024  (−0.0094, +0.0046) |
-| Internal | Women | 15,010 | 3,770,959 | 0.6384 | 0.6387 | +0.0003  (−0.0021, +0.0027) |
-| Later | Men | 4,795 | 343,474 | 0.6563 | 0.6584 | +0.0021  (−0.0287, +0.0330) |
-| Later | Women | 5,158 | 188,166 | 0.7730 | 0.7744 | +0.0014  (−0.0053, +0.0082) |
+| Internal | Men | 13,443 | 3,575,298 | 0.6553 | 0.6555 | +0.0002  (−0.0004, +0.0007) |
+| Internal | Women | 15,010 | 3,770,959 | 0.6387 | 0.6354 | −0.0033  (−0.0090, +0.0024) |
+| Later | Men | 4,795 | 343,474 | 0.6584 | 0.6581 | −0.0003  (−0.0019, +0.0013) |
+| Later | Women | 5,158 | 188,166 | 0.7744 | 0.7678 | −0.0066  (−0.0234, +0.0102) |
 
-All four intervals include zero. In the internal test, 434 men had every reading for the revised equation. No one had every reading for both editions, so we could only compare the equations by estimating missing values.
+All four 95% intervals for the change include zero. In the internal test, 434 men and 0 women had all the readings their equation required in both editions.
 
-[Changes to each panel and numbers of complete records](../provenance/sleep-comparison.json) · [How to compare the two fits](reproduce.md#compare-editions)
+[Full paired results and complete records](../provenance/readout-comparison.json) · [Reproduce the comparison](reproduce.md#compare-editions) · [Archive through v2026-12-27.5](https://github.com/nopara73/LongevityWorldClock/blob/v2026-12-27.5/docs/screen-history.md)

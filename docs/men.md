@@ -1,8 +1,8 @@
 # Men · 20 inputs, 22 curves
 
-[Follow a complete example](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-27.5#years/men) · [Explore every curve](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-27.5#bends/men) · [Input definitions](measurements.md)
+[Follow a complete example](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-27.6#years/men) · [Explore every curve](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-27.6#bends/men) · [Input definitions](measurements.md)
 
-434 holdout participants had every measurement. On these people the C-index was **0.665  (0.604, 0.721)**. The interval is a 95% confidence interval. Across the whole internal holdout, estimating missing tests from auxiliary data gave a C-index of **0.655  (0.631, 0.679)**.
+434 holdout participants had every measurement. On these people the C-index was **0.666  (0.605, 0.723)**. The interval is a 95% confidence interval. Across the whole internal holdout, estimating missing tests from auxiliary data gave a C-index of **0.656  (0.632, 0.679)**.
 
 The expression in parentheses adds the measured contributions to form a unitless mortality score. A larger sum predicts earlier death in a comparable pair. At each reference age $a$, $\widehat{F}$ estimates the fraction with lower scores. Adding these fractions to 18 gives [biological age in years](years.md). We use each survey respondent’s age to simulate 1,024 profiles when tests are missing. Each age has equal weight, with an upward projection from 80 onward. Your own age never enters the calculation.
 
@@ -26,11 +26,11 @@ The expression in parentheses adds the measured contributions to form a unitless
 \right)\,\mathrm{d}a
 ```
 
-[Open latest calculator](https://nopara73.github.io/LongevityWorldClock/) · [Download this version](https://github.com/nopara73/LongevityWorldClock/releases/download/v2026-12-27.5/Longevity-World-Clock.html) · [Full-precision functions](../results/formula-primary-men.json) · [Years table](../results/years-men.json) · [Measurement protocols](measurements.md) · [Curve checks](curves.md)
+[Open latest calculator](https://nopara73.github.io/LongevityWorldClock/) · [Download this version](https://github.com/nopara73/LongevityWorldClock/releases/download/v2026-12-27.6/Longevity-World-Clock.html) · [Full-precision functions](../results/formula-primary-men.json) · [Years table](../results/years-men.json) · [Measurement protocols](measurements.md) · [Curve checks](curves.md)
 
 ## Worked example
 
-The example in the calculator gives a score of **+0.0162664** and a reading of **25.8 years**. [Follow every step](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-27.5#years/men) from the readings below to the result.
+The example in the calculator gives a score of **+0.0180960** and a reading of **25.6 years**. [Follow every step](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-27.6#years/men) from the readings below to the result.
 
 | Measurement | Unit | Example |
 |---|---|---:|
@@ -68,28 +68,28 @@ Each row below adds one value to the score. The last column counts the developme
 
 | Term | Measurement | Unit | Example | Contribution | Folds |
 |---|---|---|---:|---:|---:|
-| f1 | Systolic pressure | mmHg | 122 | −0.001144 | 3/5 |
-| f2 | Resting pulse | beats/min | 68 | −0.015945 | 5/5 |
-| f3 | Upper arm circumference | cm | 32 | +0.007404 | 5/5 |
-| f4 | Peak flow | L/min | 520 | +0.025391 | 5/5 |
-| f5 | HbA1c | % | 5.3 | −0.004358 | 5/5 |
-| f6 | Hematocrit | % | 45 | +0.000341 | 5/5 |
-| f7 | Red cell count | million/µL | 5 | −0.001836 | 5/5 |
+| f1 | Systolic pressure | mmHg | 122 | −0.001155 | 3/5 |
+| f2 | Resting pulse | beats/min | 68 | −0.015937 | 5/5 |
+| f3 | Upper arm circumference | cm | 32 | +0.009068 | 5/5 |
+| f4 | Peak flow | L/min | 520 | +0.025334 | 5/5 |
+| f5 | HbA1c | % | 5.3 | −0.004351 | 5/5 |
+| f6 | Hematocrit | % | 45 | +0.000342 | 5/5 |
+| f7 | Red cell count | million/µL | 5 | −0.001832 | 5/5 |
 | f8 | MCV | fL | 90 | −0.001100 | 5/5 |
-| f9 | Red cell width, CV | % | 13 | +0.039908 | 5/5 |
-| f10 | White cell count | 10³/µL | 6 | −0.012430 | 5/5 |
-| f11 | Blood urea nitrogen | mg/dL | 16 | −0.022542 | 4/5 |
-| f12 | Total calcium | mg/dL | 9.4 | −0.000430 | 4/5 |
-| f13 | Urine albumin / creatinine | mg/g | 7.5 | +0.028874 | 5/5 |
-| f14 | Alkaline phosphatase | U/L | 74 | +0.008521 | 4/5 |
-| f15 | Serum albumin | g/dL | 4.2 | +0.024432 | 5/5 |
+| f9 | Red cell width, CV | % | 13 | +0.039764 | 5/5 |
+| f10 | White cell count | 10³/µL | 6 | −0.012417 | 5/5 |
+| f11 | Blood urea nitrogen | mg/dL | 16 | −0.022473 | 4/5 |
+| f12 | Total calcium | mg/dL | 9.4 | −0.000445 | 4/5 |
+| f13 | Urine albumin / creatinine | mg/g | 7.5 | +0.028827 | 5/5 |
+| f14 | Alkaline phosphatase | U/L | 74 | +0.008517 | 4/5 |
+| f15 | Serum albumin | g/dL | 4.2 | +0.024345 | 5/5 |
 | f16 | Total protein | g/dL | 7.2 | 0.000000 | 5/5 |
-| f17 | GGT | U/L | 21 | −0.018513 | 5/5 |
-| f18 | QTc (Bazett) | ms | 415.19 | −0.031236 | 4/5 |
+| f17 | GGT | U/L | 21 | −0.018458 | 5/5 |
+| f18 | QTc (Bazett) | ms | 415.19 | −0.030861 | 4/5 |
 | f19 | QT interval | ms | 390 | +0.007908 | 4/5 |
-| f20 | C-reactive protein | mg/L | 1.2 | −0.025855 | 5/5 |
+| f20 | C-reactive protein | mg/L | 1.2 | −0.025837 | 5/5 |
 | f21 | Spot urine albumin | mg/L | 9 | −0.000408 | 5/5 |
-| f22 | Adjusted calcium | mg/dL | 9.24 | +0.009284 | 4/5 |
+| f22 | Adjusted calcium | mg/dL | 9.24 | +0.009266 | 4/5 |
 
 ![All men’s component curves](assets/men.svg)
 
@@ -130,28 +130,28 @@ The same bounded curve continues beyond the training range. Its accuracy there i
 
 | Term | Ordinates in knot order | Outward slopes (low, high) |
 |---|---|---|
-| f1 | -0.000515, -0.003051, 0, 0.012113, 0.066262 | 0.005967, 0.045177 |
-| f2 | -0.032535, -0.026320, 0, 0.046863, 0.180719 | 0.000000, 0.111501 |
-| f3 | 0.104318, 0.025229, 0, 0.012447, 0.102502 | 0.102032, 0.091835 |
-| f4 | 0.185903, 0.049684, 0, -0.026596, -0.034181 | 0.109300, 0.000000 |
-| f5 | -0.012715, -0.010547, 0, 0.016954, 0.134643 | 0.001896, 0.084691 |
-| f6 | 0.051604, 0.003694, 0, 0.014610, 0.059326 | 0.053071, 0.052975 |
-| f7 | 0.141776, 0.031354, 0, -0.006554, 0.017624 | 0.120158, 0.034326 |
-| f8 | -0.012904, -0.011930, 0, 0.027131, 0.101530 | 0.003552, 0.079194 |
-| f9 | -0.032524, -0.025816, 0, 0.051672, 0.224354 | 0.000000, 0.138362 |
-| f10 | -0.016561, -0.013864, 0, 0.029652, 0.094056 | 0.000000, 0.052335 |
-| f11 | 0.128855, 0.054815, 0, -0.029621, -0.031397 | 0.120445, 0.011213 |
-| f12 | 0.032558, 0.004702, 0, 0.007395, 0.044762 | 0.031383, 0.042033 |
-| f13 | -0.027418, -0.019367, 0, 0.045285, 0.225417 | 0.000000, 0.120470 |
-| f14 | -0.022269, -0.018599, 0, 0.037143, 0.131435 | 0.000000, 0.079589 |
-| f15 | 0.088321, 0.024432, 0, -0.012476, -0.013889 | 0.081860, 0.000000 |
-| f16 | -0.003002, -0.008032, 0, 0.025612, 0.105644 | 0.009833, 0.084628 |
-| f17 | -0.020915, -0.020351, -0.016293, 0, 0.132109 | 0.000000, 0.101595 |
-| f18 | -0.045817, -0.035905, 0, 0.054959, 0.173254 | 0.000000, 0.109015 |
-| f19 | 0.056574, 0.017724, 0, -0.013387, -0.018007 | 0.049542, 0.000000 |
-| f20 | -0.040674, -0.030963, 0, 0.028125, 0.149885 | 0.000000, 0.109374 |
+| f1 | -0.000692, -0.003113, 0, 0.012159, 0.066387 | 0.005779, 0.045233 |
+| f2 | -0.032526, -0.026311, 0, 0.046803, 0.180410 | 0.000000, 0.111282 |
+| f3 | 0.121633, 0.031224, 0, 0.018756, 0.118227 | 0.114381, 0.097537 |
+| f4 | 0.185622, 0.049579, 0, -0.026540, -0.034109 | 0.109183, 0.000000 |
+| f5 | -0.012714, -0.010535, 0, 0.016926, 0.134465 | 0.001867, 0.084591 |
+| f6 | 0.051467, 0.003656, 0, 0.014632, 0.059386 | 0.052974, 0.053020 |
+| f7 | 0.141348, 0.031267, 0, -0.006531, 0.017666 | 0.119781, 0.034344 |
+| f8 | -0.012951, -0.011934, 0, 0.027101, 0.101328 | 0.003495, 0.078995 |
+| f9 | -0.032396, -0.025715, 0, 0.051489, 0.223680 | 0.000000, 0.137990 |
+| f10 | -0.016545, -0.013850, 0, 0.029618, 0.093998 | 0.000000, 0.052328 |
+| f11 | 0.128545, 0.054674, 0, -0.029524, -0.031159 | 0.120175, 0.011312 |
+| f12 | 0.032473, 0.004658, 0, 0.007418, 0.044823 | 0.031351, 0.042066 |
+| f13 | -0.027376, -0.019338, 0, 0.045211, 0.225080 | 0.000000, 0.120301 |
+| f14 | -0.022270, -0.018599, 0, 0.037125, 0.131461 | 0.000000, 0.079646 |
+| f15 | 0.088047, 0.024345, 0, -0.012413, -0.013817 | 0.081627, 0.000000 |
+| f16 | -0.003073, -0.008039, 0, 0.025585, 0.105522 | 0.009742, 0.084524 |
+| f17 | -0.020853, -0.020291, -0.016246, 0, 0.131926 | 0.000000, 0.101483 |
+| f18 | -0.045258, -0.035471, 0, 0.054410, 0.171869 | 0.000000, 0.108317 |
+| f19 | 0.056160, 0.017675, 0, -0.013484, -0.018152 | 0.049029, 0.000000 |
+| f20 | -0.040660, -0.030947, 0, 0.028075, 0.149486 | 0.000000, 0.109030 |
 | f21 | -0.000412, 0, 0.002061 | 0.000000, 0.007506 |
-| f22 | -0.021668, -0.016525, 0, 0.026258, 0.087945 | 0.000000, 0.064685 |
+| f22 | -0.021608, -0.016482, 0, 0.026211, 0.087802 | 0.000000, 0.064585 |
 
 ## Alternative with more measured cases
 
