@@ -245,8 +245,9 @@ def definitions(doc, s):
     )
     y = doc.para(
         y + 24,
-        "A has the strongest single effort. B has the larger sum of the best effort from each "
-        "hand. We kept both results. The sum depends on both hands even when the best single effort stays the same.",
+        "A has the strongest grip. B has the greater sum. We kept both measurements. "
+        "The same principle applies to body fat estimates. Two men of equal waist and height "
+        "tie on relative fat mass. The U.S. Navy equation can distinguish them by neck size.",
     )
     y = doc.heading(y + 11, "One quantity, different methods")
     pair = s.methods[0]["total"]
@@ -307,7 +308,7 @@ def definitions(doc, s):
         doc,
         y,
         ("Look up splits, ratings and merges", reader(doc.info, "step-2")),
-        ("Compare methods on the same people", doc.source("docs/methods.md")),
+        ("Compare the separate estimates", doc.source("docs/estimates.md")),
     )
 
 
@@ -743,7 +744,7 @@ def mortality_results(doc, s):
     for k, label in [
         (53, "Best grip"),
         (7074, "Combined grip"),
-        (93, "Calculated LDL"),
+        (93, "Friedewald LDL"),
         (98, "Apolipoprotein B"),
     ]:
         for side, r in zip(SIDES, e.both(k), strict=True):
@@ -774,12 +775,12 @@ def mortality_results(doc, s):
         "Calculated LDL narrowly missed the threshold in both sexes. These data concern all-cause survival. They cannot settle the clinical value of a lipid test for predicting cardiovascular disease.",
     )
     iron, index = (e.rows[k, 2] for k in (1454, 7085))
-    if not iron["predicts"] or iron["q"] != index["q"]:
+    if iron["predicts"] or iron["q"] != index["q"] or iron["q"] < 0.05:
         raise ValueError("Review the two borderline results in women")
     y = doc.para(
         y + 7,
         "In women, transferrin and the triglyceride–glucose index multiplied by waist-to-height "
-        f"ratio barely passed. Both adjusted p-values were {probability(iron['q'])}. The transferrin "
+        f"ratio narrowly missed the cutoff. Both adjusted p-values were {probability(iron['q'])}. The transferrin "
         f"result rests on {iron['n']} women and {iron['deaths']} deaths. With so few records, "
         "that result is particularly uncertain.",
     )

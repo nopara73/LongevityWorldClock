@@ -841,7 +841,7 @@
     "first": 93,
     "second": 1229,
     "label": "Friedewald and Martin–Hopkins LDL",
-    "context": false,
+    "context": true,
     "total": {
       "first": 19222,
       "second": 19222,
@@ -1031,7 +1031,7 @@
     "first": 93,
     "second": 1230,
     "label": "Friedewald and Sampson LDL",
-    "context": false,
+    "context": true,
     "total": {
       "first": 19222,
       "second": 19575,
@@ -1221,7 +1221,7 @@
     "first": 93,
     "second": 1224,
     "label": "Friedewald and direct LDL",
-    "context": false,
+    "context": true,
     "total": {
       "first": 19222,
       "second": 1034,
@@ -1490,7 +1490,7 @@
     "first": 6636,
     "second": 234,
     "label": "Body fat percentage by tape and impedance",
-    "context": false,
+    "context": true,
     "total": {
       "first": 40202,
       "second": 9411,
@@ -1536,7 +1536,7 @@
     "first": 7221,
     "second": 231,
     "label": "Fat-free mass by tape and impedance",
-    "context": false,
+    "context": true,
     "total": {
       "first": 39953,
       "second": 9411,
@@ -1582,7 +1582,7 @@
     "first": 36,
     "second": 7219,
     "label": "Fat-free mass index by tape and impedance",
-    "context": false,
+    "context": true,
     "total": {
       "first": 39953,
       "second": 9411,
@@ -1805,6 +1805,52 @@
         ],
         "median_absolute": 7.771561172376096e-16,
         "correlation": 1.0
+      }
+    ]
+  },
+  {
+    "first": 7482,
+    "second": 7569,
+    "label": "GNRI with Lorentz and BMI 22 reference weights",
+    "context": true,
+    "total": {
+      "first": 50750,
+      "second": 50750,
+      "paired": 50750,
+      "quantiles": [
+        -0.6758570872607166,
+        0.0,
+        0.7901491336274454
+      ],
+      "median_absolute": 0.0,
+      "correlation": 0.9990102746423669
+    },
+    "sex": [
+      {
+        "sex": 1,
+        "first": 23782,
+        "second": 23782,
+        "paired": 23782,
+        "quantiles": [
+          0.0,
+          0.0,
+          0.8532708641853991
+        ],
+        "median_absolute": 0.0,
+        "correlation": 0.99900867650062
+      },
+      {
+        "sex": 2,
+        "first": 26968,
+        "second": 26968,
+        "paired": 26968,
+        "quantiles": [
+          -0.8984233215821785,
+          0.0,
+          0.1303047026371317
+        ],
+        "median_absolute": 0.0,
+        "correlation": 0.9991117913332629
       }
     ]
   },

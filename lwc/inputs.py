@@ -305,6 +305,7 @@ DERIVED = {
     7088: ("hip height", "P / (H / 100)^1.5 − 18"),
     7113: ("lf hf", "LF / HF"),
     7482: ("albumin mass height", "14.89 Alb + 41.7 × min(1, M / reference mass)"),
+    7569: ("albumin mass height", "14.89 Alb + 41.7 × min(1, M / (22 × (H / 100)²))"),
     7483: ("albumin lymphocytes tc", "CONUT point sum"),
     27: ("mass height", "M / (H/100)²"),
     103: ("hct rbc", "10 Hct / RBC"),
@@ -445,8 +446,8 @@ def compute(k, x, sex):
         return args[0] / (args[1] / 100) ** 1.5 - 18
     if k == 7113:
         return args[0] / args[1]
-    if k == 7482:
-        ref = lorentz(args[2], sex)
+    if k in (7482, 7569):
+        ref = lorentz(args[2], sex) if k == 7482 else 22 * (args[2] / 100) ** 2
         if ref <= 0:
             raise ValueError("Nonpositive reference weight")
         return 14.89 * args[0] + 41.7 * min(1.0, args[1] / ref)

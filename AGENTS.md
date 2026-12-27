@@ -10,6 +10,8 @@ Start with the question or requested change. Read only the relevant source and g
 - **Code.** Run focused tests for changed behavior and affected callers. Add regression coverage for bugs. Skip local full builds and suites already covered by Actions unless needed to resolve a specific risk.
 - **Research.** Follow the [research rules](docs/research-rules.md) for inventory, screening, analysis and scoring. [Rerun only affected steps](docs/reproduce.md#rerun-a-changed-step). Trace changed inputs and methods through dependent results and claims. Leave unaffected studies alone.
 
+In Step 2, separate estimates that use different information or can rank people differently. Keep equivalent expressions together. Apply the [identity rule](docs/research-rules.md#step-2-identities) to every group.
+
 Use the [verified screening](research/release.json) for the clock. Join Step 13 to the candidate panels by measurement and sex. Reconcile every term, exclusion, and equivalent quantity. Keep a searchable copy of each recommendation source with scope, access gaps, passages and checksums. Redistribute only permitted material. Preserve the [screening supplement](research/reproduce.md) and its archived Pages links with the full release.
 
 ## Painful losses

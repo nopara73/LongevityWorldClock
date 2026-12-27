@@ -2,6 +2,7 @@
 
 from collections import defaultdict
 
+from lwc.files import lines
 from lwc.score import evaluate
 
 from .study import SIDES, fixed, interval
@@ -75,12 +76,40 @@ def report(study, c, link):
     return "\n\n".join(out)
 
 
+def estimates(c, link, screening):
+    groups = lines("estimators")
+    total = sum(len(g["estimates"]) for g in groups)
+    out = [
+        "# Same name, different estimates",
+        f"These {total} readings belong to {len(groups)} groups. Each row has its own screening decision. Follow a measurement to see its definition, evidence and reason for stopping.",
+        "The last two columns show where each measurement first failed or whether it passed through Step 13.",
+        "[How we decided what to count](filters.md) · [Measurements compared in the same people](methods.md)",
+    ]
+
+    def result(k, sex):
+        item = c["metrics"][k]
+        for i in range(2, 10):
+            if i in item["decisions"] and not item["decisions"][i]["allow"]:
+                return f"Step {i + 1}"
+        return next((f"Step {i}" for i in (11, 12, 13) if k not in screening.set(i, sex)), "Passed")
+
+    for group in groups:
+        out.append("## " + group["quantity"])
+        table = ["| Measurement | What distinguishes it | Men | Women |", "|---|---|---|---|"]
+        for row in group["estimates"]:
+            k = row["metric"]
+            label = link(f"test/{k}", caption(c["metrics"][k]["name"]))
+            table.append(f"| {label} | {caption(row['basis'])} | {result(k, 1)} | {result(k, 2)} |")
+        out.append("\n".join(table))
+    return "\n\n".join(out)
+
+
 def methods(study, c, link):
     rows = [
         "# When do two tests measure the same thing?",
         "Two instruments can target one quantity and give different results on the same person. We kept one place in the screen for each quantity. The selected procedure still had to pass every later test on its own terms.",
         "A participant can have both a pulse count and a resting electrocardiogram. Entering them twice would give resting heart rate two opportunities to pass the mortality test. Treating either as a substitute at the calculator would assume that the readings agree closely enough. Both equations use resting pulse. A person can count it at the wrist without a recording device. We combined seated pulse counts in beats per minute across [different counting intervals](assays.md). A 15-second count changes by four beats per minute for each beat counted. A 30-second count changes by two.",
-        "[Definition rule](filters.md) · "
+        "[Definition rule](filters.md) · [Separate estimates](estimates.md) · "
         + link("r1/merged", "All names and methods combined in Step 2"),
         "## How closely did the readings agree?",
         "We checked overlap in development participants before using survival comparisons. Each row compares the second reading minus the first on the same people, in the first reading’s units. These unweighted differences describe observed variation. The middle 95% describes how much the two readings differed within individuals. A high correlation can coexist with a systematic offset.",
@@ -116,7 +145,7 @@ def methods(study, c, link):
         )
     for context, title in [
         (False, "Methods of measuring a common target"),
-        (True, "Different sampling conditions kept separate"),
+        (True, "Separate estimates and sampling conditions"),
     ]:
         rows.append("### " + title)
         t = [

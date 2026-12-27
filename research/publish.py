@@ -48,7 +48,7 @@ def clock():
 
 
 def check_catalogue(freeze, changes):
-    """Allow only a separately sealed, narrower catalogue. Keep all fitted files pinned."""
+    """Allow audited additions and removals while keeping the last clock pinned."""
     from lwc.catalogue import replay
 
     sealed = read_json(DATA / "screening.json")["inputs"]
@@ -59,13 +59,37 @@ def check_catalogue(freeze, changes):
     if read_json(ROOT / "results/screen.json") != dict(**counts, ids=sorted(stages[-1])):
         raise ValueError("Catalogue and decision ledger disagree")
     original = json.loads(git("show", freeze + ":results/availability.json"))
-    retained = [r for r in original if r["metric"] in stages[-1]]
-    if (
-        len(retained) != len(stages[-1])
-        or len(retained) >= len(original)
-        or retained != read_json(ROOT / "results/availability.json")
-    ):
-        raise ValueError("Recheck acquisition before adding or changing any linked records")
+    current = read_json(ROOT / "results/availability.json")
+    rows = {r["metric"]: r for r in current}
+    if len(rows) != len(current) or rows.keys() != stages[-1]:
+        raise ValueError("Missing or duplicate enrollment decisions")
+    old = {r["metric"]: r for r in original}
+    for k in rows.keys() & old.keys():
+        for side in rows[k]["by_sex"]:
+            # Deaths in development were previously stored only in the screen.
+            # The full check independently compares these with the fitted records.
+            if old[k]["by_sex"] and "development_deaths" not in old[k]["by_sex"][0]:
+                side.pop("development_deaths", None)
+        if rows[k] != old[k]:
+            raise ValueError(f"Recheck acquisition for existing measurement {k}")
+    new = rows.keys() - old.keys()
+    if new:
+        # A new definition must have its own linkage record and an audited
+        # analysis for every available sex. No-data entries stay in the register.
+        from lwc.files import lines
+
+        linkage = {r["metric"]: r for r in lines("linkage")}
+        tests = {(r["metric"], r["sex"]): r for r in read_json(DATA / "screening.json")["tests"]}
+        for k in new:
+            if k not in linkage or {t["sex"] for t in rows[k]["by_sex"]} != {1, 2}:
+                raise ValueError(f"Incomplete acquisition for {k}")
+            for t in rows[k]["by_sex"]:
+                test = tests.get((k, t["sex"]))
+                if t["available"] != bool(test) or (
+                    test
+                    and (t["development"], t["development_deaths"]) != (test["n"], test["deaths"])
+                ):
+                    raise ValueError(f"Unverified development records for {k}")
 
 
 def pin():
@@ -156,52 +180,72 @@ def comparison(e):
     def label(k):
         return f"[{e.early.catalogue['metrics'][k]['name']}]({e.url}#metric/{k})"
 
-    before = {r["metric"] for r in prior["tests"]}
-    removed = before - e.set(11)
-    access = read_json(ROOT / "provenance/access-screen.json")
-    prior_access = {r["metric"]: r for r in old}
-    current = {k for k, _, _ in guidelines.recommendation_records(e.early.catalogue)}
-    lost = set(prior_access) - current
-    assert previous == access["screening"] and e.clock == access["edition"]
-    assert current < set(prior_access)
-    assert lost == {r["metric"] for r in access["prior_ledger"]}
-    assert removed == set(access["step11"]) and not e.set(11) - before
-    assert all(e.early.catalogue["metrics"][k]["exit"] == 7 for k in lost)
-    for row in guidelines.ledger(e).splitlines():
-        item = json.loads(row)
-        assert item == prior_access[item["metric"]]
+    def records_at(name, key):
+        return {r[key]: r for r in map(json.loads, snapshot(name).splitlines())}
+
+    from lwc.files import lines
+
+    prior_entries = records_at("evidence/quantification.jsonl", "entry")
+    entries = {r["entry"]: r for r in lines("quantification")}
+    assert entries.keys() == prior_entries.keys()
+    assert all(a["raw"] == prior_entries[i]["raw"] for i, a in entries.items())
+    separated = [
+        r
+        for i, r in entries.items()
+        if r["decision"] == "retain" and prior_entries[i]["decision"] == "alias"
+    ]
+    moved = [
+        r
+        for i, r in entries.items()
+        if r["decision"] == "alias" and r["metric"] != prior_entries[i]["metric"]
+    ]
+    groups = lines("estimators")
+    assert len(separated) == e.count(2)["either"] - counts[1]
+    assert {r["metric"] for r in separated} <= {v["metric"] for g in groups for v in g["estimates"]}
     old_tests = {(r["metric"], r["sex"]): r for r in prior["tests"]}
-    for key, current in e.rows.items():
+    assert old_tests.keys() <= e.rows.keys()
+    for key, earlier in old_tests.items():
         assert all(
-            current[field] == old_tests[key][field]
-            for field in ("p", "winning", "seed", "predicts", "pass13")
+            e.rows[key].get(field) == earlier.get(field)
+            for field in ("n", "deaths", "p", "winning", "seed", "exceed")
         )
+    prior_plan = json.loads(snapshot("research/review-plan.json"))["requests"]
+    plan = read_json(HERE / "review-plan.json")["requests"]
+    repeated = {k for k in plan if prior_plan.get(k) == plan[k]}
+    for file in ("judgments", "repeat"):
+        a = records_at(f"research/{file}.jsonl", "metric")
+        b = {
+            r["metric"]: r
+            for r in map(json.loads, (HERE / f"{file}.jsonl").read_text("utf8").splitlines())
+        }
+        assert set(b) == set(map(int, plan))
+        assert all(b[int(k)] == a[int(k)] for k in repeated)
+        assert not {v["receipt"] for v in a.values()} & {
+            v["receipt"] for k, v in b.items() if str(k) not in repeated
+        }
     rows = [
         f"# Screening changes from {previous} to {e.tag}",
         "",
         f"[Earlier comparisons]({BASE}/blob/{previous}/research/changes.md) · [Compare the releases]({BASE}/compare/{previous}...{e.tag})",
         "",
-        "## Access to the exact result",
+        "## Which estimates gained their own tests?",
         "",
-        f"We reviewed all {counts[6]:,} measurements at [Step 8](../docs/access.md). We could not establish routine access to {len(lost)} previously retained readings. Of these, {len(removed)} had linked mortality records. No readings were added.",
+        f"All {counts[0]:,} inventory names stayed in place. We separated {len(separated)} estimates across [these {len(groups)} groups](../docs/estimates.md). Another {len(moved)} aliases now point to the appropriate estimate. They add no candidates.",
         "",
-        "[All procedures and sources](../docs/routes.md) · [Archived decisions and enrollment](../provenance/access-screen.json)",
-        "",
-        "| Measurement | Last step passed in " + previous + " | Why it failed Step 8 |",
-        "|---|---:|---|",
+        "| Separate measurement | Previously counted under | First step with neither sex left |",
+        "|---|---|---|",
     ]
-    for k in sorted(lost, key=lambda k: prior_access[k]["name"].casefold()):
-        rule = e.early.catalogue["metrics"][k]["decisions"][7]
-        route = e.early.catalogue["routes"][rule["route"]]
-        last = max(
-            [8, *(j for j in (9, 10) if prior_access[k].get(f"step{j}", {}).get("allow"))]
-            + [
-                13 if t["pass13"] else 12 if t["predicts"] else 11
-                for t in prior["tests"]
-                if t["metric"] == k
-            ]
-        )
-        rows.append(f"| {label(k)} | {last} | {route['definition']} |")
+
+    def outcome(k):
+        m = e.early.catalogue["metrics"][k]
+        for i in range(2, 10):
+            if i in m["decisions"] and not m["decisions"][i]["allow"]:
+                return f"Step {i + 1}"
+        return next((f"Step {i}" for i in (11, 12, 13) if k not in e.set(i)), "Retained")
+
+    for r in sorted(separated, key=lambda v: v["name"].casefold()):
+        k = r["metric"]
+        rows.append(f"| {label(k)} | {label(prior_entries[r['entry']]['metric'])} | {outcome(k)} |")
     rows += [
         "",
         "## Biomarkers retained",
@@ -218,9 +262,9 @@ def comparison(e):
         "",
         "These columns compare releases. The inventory counts names. Steps 2–10 count distinct measurements. In Steps 11–13 a measurement can qualify in just one sex.",
         "",
-        f"The {len(e.primary)} remaining tests by sex use the same records, monthly fits and permutations. We repeated the multiple-testing correction within each sex. No retained test changed verdict.",
+        f"We kept the {len(old_tests)} unchanged sex-specific fits and ran {len(e.rows) - len(old_tests)} additional tests. We corrected for the entire new set in each sex. In women, transferrin and TyG-WHtR crossed the cutoff from {old_tests[1454, 2]['q']:.5f} to {e.rows[1454, 2]['q']:.5f} without a change in their individual associations.",
         "",
-        "Each remaining Step 13 prompt was identical. We replayed the two recorded readings. The superseded [first](../provenance/superseded-step-13-output-judgments.jsonl) and [repeat](../provenance/superseded-step-13-output-repeat.jsonl) responses remain available.",
+        f"We replayed {len(repeated)} identical Step 13 requests and obtained two independent readings for each of the {len(plan) - len(repeated)} new or changed requests. [First readings for superseded requests](../provenance/superseded-step-13-estimates-judgments.jsonl) · [Repeats](../provenance/superseded-step-13-estimates-repeat.jsonl)",
         "",
     ]
     for step, flag in ((12, "predicts"), (13, "pass13")):

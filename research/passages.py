@@ -399,6 +399,7 @@ SCOPES = {
     (
         7152,
         7482,
+        7569,
         7483,
     ): "Screening for malnutrition differs from prescribing changes to this composite score.",
 }

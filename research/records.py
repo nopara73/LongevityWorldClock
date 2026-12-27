@@ -33,7 +33,8 @@ def percent(value, n=2):
 def probability(v):
     if v is None:
         return "—"
-    return f"{v:.5f}" if v < 0.001 else f"{v:.4f}"
+    # Do not print a borderline failure as exactly the passing threshold.
+    return f"{v:.5f}" if v < 0.001 or abs(v - 0.05) < 0.00005 else f"{v:.4f}"
 
 
 def verdict(r, step):

@@ -20,7 +20,7 @@ DRAWS = 1024
 SEED = 116720
 # HEIGHT is an ingredient of ratios, never an additional predictor.
 HEIGHT = -1
-BMI, WAIST_HEIGHT, BODY_SHAPE, CONICITY, GNRI = 27, 31, 6638, 6639, 7482
+BMI, WAIST_HEIGHT, BODY_SHAPE, CONICITY, GNRI, GNRI22 = 27, 31, 6638, 6639, 7482, 7569
 MASS, WAIST, THIGH, GRIP = 19, 20, 29, 53
 FEV1, FVC, FEV1_FVC = 81, 82, 83
 RELATIVE_GRIP, WAIST_THIGH, WWI = 6641, 7048, 7052
@@ -123,7 +123,7 @@ def body_profile(drawn, measured, sex, limits=None):
     and either BMI or waist/sqrt(weight). This supplies ingredients for the
     other terms without adding height or weight to the set of predictors.
     """
-    if drawn.keys().isdisjoint({BMI, WAIST_HEIGHT, BODY_SHAPE, CONICITY, WWI, GNRI}):
+    if drawn.keys().isdisjoint({BMI, WAIST_HEIGHT, BODY_SHAPE, CONICITY, WWI, GNRI, GNRI22}):
         return True
 
     def value(k):
@@ -164,6 +164,8 @@ def body_profile(drawn, measured, sex, limits=None):
         replace(WWI, w / np.sqrt(m))
         replace(BODY_SHAPE, (w / 100) / (bmi ** (2 / 3) * np.sqrt(meters)))
         replace(CONICITY, (w / 100) / (0.109 * np.sqrt(m / meters)))
+        if GNRI22 in drawn:
+            replace(GNRI22, 14.89 * value(ALBUMIN) + 41.7 * np.minimum(1.0, bmi / 22))
         if GNRI in drawn:
             ref = lorentz(h, sex)
             valid = valid & (~np.isfinite(ref) | (ref > 0))
@@ -251,9 +253,9 @@ def waist_limits(x, features, lost):
     return limits, forced
 
 
-def forced_nutrition_tail(x, features, limits, lost, sex):
+def forced_nutrition_tail(x, features, limits, lost, sex, key=GNRI):
     """Does a measured albumin force GNRI outside support for all body sizes?"""
-    if GNRI not in lost or ALBUMIN in lost or ALBUMIN not in x:
+    if key not in lost or ALBUMIN in lost or ALBUMIN not in x:
         return None
     albumin = x[ALBUMIN]
 
@@ -261,11 +263,15 @@ def forced_nutrition_tail(x, features, limits, lost, sex):
         v = x.get(k, np.full(len(albumin), np.nan))
         return [np.where(np.isfinite(v), v, z) for z in limits.get(k, (np.nan, np.nan))]
 
-    low, high = features[GNRI].limits
+    low, high = features[key].limits
     min_mass, max_mass = span(MASS)
     min_height, max_height = span(HEIGHT)
-    low_ratio = np.minimum(1.0, min_mass / lorentz(max_height, sex))
-    high_ratio = np.minimum(1.0, max_mass / lorentz(min_height, sex))
+
+    def reference(h):
+        return lorentz(h, sex) if key == GNRI else 22 * (h / 100) ** 2
+
+    low_ratio = np.minimum(1.0, min_mass / reference(max_height))
+    high_ratio = np.minimum(1.0, max_mass / reference(min_height))
     base = 14.89 * albumin
     return (base + 41.7 * np.nan_to_num(high_ratio, nan=1.0) < low) | (
         base + 41.7 * np.nan_to_num(low_ratio, nan=0.0) > high
@@ -454,11 +460,12 @@ class SurveySampler:
         limits, forced = ingredient_bounds(subset, self.features, lost)
         pick, bounds = tail_limits(self.features, lost, mean, sd, limits)
         transport = {int(j): (factor.T @ factor)[j] for j in np.unique(pick) if j >= 0}
-        outside = forced_nutrition_tail(
-            subset, self.features, self.ingredient_limits, lost, self.sex
-        )
-        if outside is not None and outside.any():
-            forced[GNRI] = outside
+        for key in (GNRI, GNRI22):
+            outside = forced_nutrition_tail(
+                subset, self.features, self.ingredient_limits, lost, self.sex, key
+            )
+            if outside is not None and outside.any():
+                forced[key] = outside
         for k, which in forced.items():
             self.forced[k] = self.forced.get(k, 0) + int(which.sum())
         batch = max(1, 48_000 // n)

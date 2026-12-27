@@ -11,7 +11,14 @@ def availability():
 
 
 def baseline():
-    # The original enrollment file also includes tests eliminated before linkage.
-    active = {r["metric"] for r in availability()}
-    tests = read_json(RESULTS / "screening.json")["tests"]
-    return {(r["metric"], r["sex"]): r for r in tests if r["metric"] in active}
+    """Check the population against Step 11, including newly separated estimates.
+
+    Historical screening decisions cover only their own set of definitions.
+    They cannot determine which new formulas are allowed into this analysis.
+    """
+    return {
+        (r["metric"], row["sex"]): dict(n=row["development"], deaths=row["development_deaths"])
+        for r in availability()
+        for row in r["by_sex"]
+        if row["available"]
+    }

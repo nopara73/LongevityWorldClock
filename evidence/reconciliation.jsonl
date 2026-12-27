@@ -90,7 +90,7 @@
 {"raw":707,"review":"Inventory","resolution":"Procedure","note":"The field records which side was examined."}
 {"raw":714,"review":"Inventory","resolution":"Procedure","note":"The field records which side was examined."}
 {"raw":715,"review":"Inventory","resolution":"Procedure","note":"The field records which side was examined."}
-{"raw":731,"review":"Inventory","resolution":"Category","note":"NHANES assigns a fitness category using age and sex. The numerical treadmill estimate has a separate age-input decision.","metrics":[6693],"reference":"https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/1999/DataFiles/CVX.htm"}
+{"raw":731,"review":"Inventory","resolution":"Category","note":"NHANES assigns a fitness category using age and sex. The numerical treadmill estimate has a separate age-input decision.","metrics":[568],"reference":"https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/1999/DataFiles/CVX.htm"}
 {"raw":758,"review":"Inventory","resolution":"Procedure","note":"The count describes the structure of the recording file or test. It is not an achieved workload or duration."}
 {"raw":765,"review":"Inventory","resolution":"Screened","note":"End-systolic pressure divided by peripheral pulse pressure from the same pulse volume recording.","metrics":[7305],"reference":"https://biobank.ndph.ox.ac.uk/ukb/field.cgi?id=12684"}
 {"raw":775,"review":"Recheck","resolution":"Screened","note":"Left ankle mean systolic pressure divided by the reference arm mean, at rest. The two legs can differ.","metrics":[7262],"reference":"https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/1999/DataFiles/LEXABPI.htm"}

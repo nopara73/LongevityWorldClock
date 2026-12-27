@@ -88,7 +88,7 @@ def screening(e):
     cutoff = max(j for j, p in enumerate(order, 1) if p <= 0.05 * j / n)
     iron, index = (e.rows[k, 2] for k in (1454, 7085))
     assert iron["q"] == index["q"] and all(
-        v["predicts"] and v["mc"][0] < 0.05 < v["mc"][1] for v in (iron, index)
+        not v["predicts"] and v["mc"][0] < 0.05 < v["mc"][1] for v in (iron, index)
     )
     highest = max(by_month.values(), key=lambda a: a["partial"])
     a = r["exchange"]
@@ -228,7 +228,7 @@ We sorted the p-values from smallest to largest. {rank} The last result to quali
 
 **Grip passed in both sexes.** The adjusted p-value (*q*) was {probability(r["q"])} in men and {probability(e.rows[53, 2]["q"])} in women.
 
-Two findings in women barely passed. Both {e.mark(1454, "transferrin", 2)} and the {e.mark(7085, "triglyceride–glucose index multiplied by waist-to-height ratio", 2)} had *q* = {iron["q"]:.5f}. The uncertainty from the shuffles spans 0.05 for both. The transferrin result rests on just {iron["winning"]["n"]} women.
+Two findings in women just missed the cutoff. Both {e.mark(1454, "transferrin", 2)} and the {e.mark(7085, "triglyceride–glucose index multiplied by waist-to-height ratio", 2)} had *q* = {iron["q"]:.5f}. The uncertainty from the shuffles spans 0.05 for both. The transferrin result rests on just {iron["winning"]["n"]} women.
 
 These associations come from the people we used to fit the curves. They can reflect differences between study populations and incomplete follow-up. They tell us neither how well we can predict survival in new people nor how much longer someone would live if they trained their grip.
 
@@ -257,6 +257,10 @@ def exclusions(e, ill):
         return " and ".join(probability(r[key]) for r in rows)
 
     examples = [
+        (93, "LDL · Friedewald"),
+        (1229, "LDL · Martin–Hopkins"),
+        (1230, "LDL · Sampson"),
+        (1224, "LDL · direct assay"),
         (97, "Fasting triglycerides"),
         (1235, "Triglycerides without a required fast"),
         (7080, "Triglycerides divided by HDL"),
@@ -289,7 +293,8 @@ def exclusions(e, ill):
         (951, "Fasting insulin"),
         (6603, "Insulin resistance (HOMA-IR)"),
         (966, "Two-hour glucose"),
-        (7084, "Triglyceride–glucose index"),
+        (7084, "Triglyceride–glucose index × waist"),
+        (7085, "Triglyceride–glucose index × waist-to-height ratio"),
         (131, "Vitamin B12"),
         (1226, "Cholesterol ratio"),
     ]
@@ -310,7 +315,8 @@ def exclusions(e, ill):
     assert all(r["p"] is None for k in (6860, 1096) for r in e.both(k))
     assert ldl[0]["p"] == ldl[1]["p"]
     assert e.rows[1454, 1]["p"] is None
-    return f"""**{e.mark(93, "Calculated LDL cholesterol")} came close.** After accounting for the search over follow-up times, its p-value was {probability(ldl[0]["p"])} in each sex. After accounting for the other biomarkers too, the values were {pair(ldl, "q")} in men and women, respectively. Both missed 0.05. The [uncertainty from the shuffles]({e.url}#test/93) spans that cutoff in both sexes.
+    martin = e.rows[1229, 1]
+    return f"""**LDL cholesterol.** We tested three equations and a direct assay. None passed. The closest was {e.mark(1229, "Martin–Hopkins LDL", 1)} in men. Its p-value rose from {probability(martin["p"])} after the duration search to {probability(martin["q"])} after accounting for the other biomarkers. For {e.mark(93, "Friedewald LDL")}, the corresponding values were {probability(ldl[0]["p"])} in each sex and {pair(ldl, "q")} in men and women, respectively.
 
 **{e.mark(98, "Apolipoprotein B")} fell well short.** Even before the second correction the p-values were {pair(apob, "p")}. After it they were {pair(apob, "q")}. This test concerns survival from all causes. It cannot settle the value of either blood test for assessing cardiovascular risk.
 
@@ -328,7 +334,7 @@ For the **six-minute walk**, the best-supported follow-up time left just {m["n"]
 
 {table("Measurement", split, True)}
 
-The data for {e.mark(1454, "transferrin", 1)} in men were too sparse to run the test.
+For {e.mark(1454, "transferrin", 1)} we had too little information to run the test in men. In women it missed the cutoff by {e.rows[1454, 2]["q"] - 0.05:.5f}.
 
 **Too little information to run the test.** We had only {ill} people with {e.mark(1096, "cortisol")} measurements. For {e.mark(6860, "fast walking speed")}, follow-up began after the walk for {sum(r["delayed"] for r in fast)} of {sum(r["n"] for r in fast)} people. Including them from the day of the walk would credit them with time they had to survive to enter follow-up.
 

@@ -184,6 +184,7 @@ NOUN = {
     7235: "albumin-adjusted serum calcium",
     7414: "pulse pressure",
     7482: "Geriatric Nutritional Risk Index",
+    7569: "Geriatric Nutritional Risk Index (BMI 22 reference)",
     7483: "CONUT score",
 }
 

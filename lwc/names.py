@@ -198,6 +198,7 @@ LABELS = {
     7088: ("Body adiposity index", "Body adiposity index", "% estimate"),
     7113: ("Resting LF/HF heart-rate variability ratio", "LF/HF power", "ratio"),
     7482: ("Geriatric Nutritional Risk Index", "GNRI", "points"),
+    7569: ("Geriatric Nutritional Risk Index with BMI 22 as reference", "GNRI-22", "points"),
     7483: ("Controlling Nutritional Status score", "CONUT", "points"),
     6603: ("Homeostatic model assessment of insulin resistance", "HOMA-IR", "index"),
     8: ("Mean seated diastolic pressure", "Diastolic pressure", "mmHg"),

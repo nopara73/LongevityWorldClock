@@ -24,9 +24,9 @@
 {"entry":30,"raw":31,"name":"Calf circumference","unit":"cm","decision":"retain","metric":30}
 {"entry":31,"raw":32,"name":"Waist-to-height ratio","unit":"ratio","definition":"Waist circumference divided by standing height in the same units.","decision":"retain","metric":31}
 {"entry":32,"raw":33,"name":"Waist-to-hip ratio","unit":"ratio","definition":"Waist circumference divided by hip circumference in the same units.","decision":"retain","metric":32}
-{"entry":33,"raw":34,"name":"Body fat percentage","unit":"%","definition":"Measured or estimated fat mass divided by total mass, multiplied by 100. Record the method.","decision":"alias","metric":6636,"method":33}
+{"entry":33,"raw":34,"name":"Body fat percentage","unit":"%","definition":"Fat fraction estimated by the cited consumer impedance scale using a personal profile. The survey resistance equation has separate inputs.","decision":"retain","metric":33}
 {"entry":34,"raw":35,"name":"Scale-estimated muscle mass","unit":"kg","definition":"Total muscle-mass estimate in kg from the specified bioimpedance scale.","decision":"retain","metric":34}
-{"entry":35,"raw":36,"name":"Total body water percentage","unit":"%","definition":"Estimated total body water divided by body mass, multiplied by 100.","decision":"alias","metric":6701,"method":35}
+{"entry":35,"raw":36,"name":"Total body water percentage","unit":"%","definition":"Water fraction estimated from a scale profile and impedance. This is distinct from the isotope dilution calculation.","decision":"retain","metric":35}
 {"entry":36,"raw":38,"name":"Fat-free mass index (FFMI)","unit":"kg/m²","definition":"Divide estimated fat-free mass in kg by standing height in metres squared. For the study calculation we estimate fat-free mass from relative fat mass and body weight.","decision":"retain","metric":36}
 {"entry":37,"raw":39,"name":"Whole-body bone mineral density (DXA)","unit":"g/cm²","definition":"DXA areal bone mineral density at the stated skeletal site.","decision":"retain","metric":37}
 {"entry":38,"raw":40,"name":"Workouts per week","unit":"sessions/week","definition":"Number of recorded exercise sessions in a seven-day interval.","decision":"retain","metric":38}
@@ -41,7 +41,7 @@
 {"entry":47,"raw":49,"name":"Strokes per lap","unit":"strokes/lap","definition":"Count of strokes, recording stroke type and pool length.","decision":"retain","metric":47}
 {"entry":48,"raw":50,"name":"Fixed-distance rowing time","unit":"s","definition":"Fastest time to cover a stated distance on an indoor rowing ergometer. Keep the distance and machine settings. A casual workout does not qualify.","decision":"retain","metric":48}
 {"entry":49,"raw":51,"name":"Rowing stroke rate","unit":"strokes/min","definition":"Count of rowing strokes per minute.","decision":"retain","metric":49}
-{"entry":50,"raw":52,"name":"Wearable-estimated VO₂max","unit":"mL O₂/kg/min","definition":"Maximal oxygen uptake normalized to body mass. The linked wearable estimates this quantity.","decision":"alias","metric":6693,"method":50}
+{"entry":50,"raw":52,"name":"Wearable-estimated VO₂max","unit":"mL O₂/kg/min","definition":"Maximal oxygen uptake normalized to body mass. The linked wearable estimates this quantity.","decision":"retain","metric":50}
 {"entry":51,"raw":53,"name":"Peak metabolic equivalents on graded exercise test","unit":"MET","decision":"alias","metric":6476,"definition":"Peak oxygen uptake reported in conventional metabolic equivalents. For a gas measurement divide peak mL/kg/min by 3.5. A workload estimate alone does not establish maximal gas exchange."}
 {"entry":52,"raw":54,"name":"Leg press one-repetition maximum","unit":"kg","definition":"Maximum load completed for one full repetition on the stated leg-press machine and movement protocol. Replaces Lifting strength (including leg press load).","decision":"retain","metric":52}
 {"entry":53,"raw":55,"name":"Grip strength","unit":"kg force","definition":"Highest recorded force on a handgrip dynamometer. Record the hand, device and trial protocol.","decision":"retain","metric":53}
@@ -108,7 +108,7 @@
 {"entry":114,"raw":117,"name":"Chloride","unit":"mmol/L","decision":"retain","metric":113}
 {"entry":115,"raw":118,"name":"Bicarbonate (reported as total CO₂)","unit":"mmol/L","decision":"retain","metric":114}
 {"entry":116,"raw":119,"name":"Calcium","unit":"mg/dL","decision":"retain","metric":115}
-{"entry":117,"raw":120,"name":"Estimated glomerular filtration rate","unit":"mL/min/1.73 m²","definition":"Estimated filtration normalized to standard surface area. Record equation and analyte inputs.","decision":"alias","metric":6706,"method":116}
+{"entry":117,"raw":120,"name":"Estimated glomerular filtration rate","unit":"mL/min/1.73 m²","definition":"Use the adult creatinine-only CKD-EPI 2021 equation. The combined and cystatin C equations have separate definitions.","decision":"retain","metric":116}
 {"entry":118,"raw":121,"name":"Cystatin C","unit":"mg/L","decision":"retain","metric":117}
 {"entry":119,"raw":122,"name":"Urine albumin-to-creatinine ratio","unit":"mg/g","decision":"retain","metric":118}
 {"entry":120,"raw":123,"name":"Alanine aminotransferase","unit":"IU/L","decision":"retain","metric":119}
@@ -179,9 +179,9 @@
 {"entry":199,"raw":226,"name":"Left arm bone mineral density (DXA)","unit":"g/cm2","definition":"Areal bone mineral density of the left arm by DXA.","decision":"retain","metric":198}
 {"entry":200,"raw":227,"name":"Left arm bone area (DXA)","unit":"cm2","decision":"retain","metric":199}
 {"entry":201,"raw":228,"name":"Arm bone mass","unit":"g","decision":"alias","metric":197}
-{"entry":202,"raw":230,"name":"Arm fat-free mass","unit":"g","decision":"alias","metric":411,"method":200}
-{"entry":203,"raw":231,"name":"Arm fat mass","unit":"Kg","decision":"alias","metric":409,"method":201}
-{"entry":204,"raw":232,"name":"Arm fat percentage","unit":"percent","decision":"alias","metric":412,"method":202}
+{"entry":202,"raw":230,"name":"Arm fat-free mass","unit":"g","decision":"retain","metric":200,"definition":"UK Biobank Tanita BC-418MA estimate for the right arm using the participant profile and impedance."}
+{"entry":203,"raw":231,"name":"Arm fat mass","unit":"Kg","decision":"retain","metric":201,"definition":"UK Biobank Tanita BC-418MA estimate for the right arm using the participant profile and impedance."}
+{"entry":204,"raw":232,"name":"Arm fat percentage","unit":"percent","decision":"retain","metric":202,"definition":"UK Biobank Tanita BC-418MA estimate for the right arm using the participant profile and impedance."}
 {"entry":205,"raw":233,"name":"Left arm lean tissue mass (DXA)","unit":"g","decision":"retain","metric":203}
 {"entry":206,"raw":234,"name":"Arm predicted mass","unit":"Kg","decision":"retain","metric":204}
 {"entry":207,"raw":235,"name":"Arm tissue fat fraction","unit":"fraction","decision":"retain","metric":205}
@@ -193,7 +193,7 @@
 {"entry":215,"raw":243,"name":"Arms fat mass","unit":"g","decision":"retain","metric":212}
 {"entry":216,"raw":244,"name":"Arms lean mass","unit":"g","decision":"retain","metric":213}
 {"entry":217,"raw":245,"name":"Arms tissue fat fraction","unit":"fraction","decision":"retain","metric":214}
-{"entry":223,"raw":251,"name":"Basal metabolic rate","unit":"KJ","decision":"alias","metric":6702,"method":220}
+{"entry":223,"raw":251,"name":"Basal metabolic rate","unit":"KJ","decision":"retain","metric":220,"definition":"UK Biobank Tanita BC-418MA estimate for the whole body using the participant profile and impedance."}
 {"entry":224,"raw":252,"name":"Bioimpedance phase angle","unit":"degrees","decision":"retain","metric":221}
 {"entry":227,"raw":257,"name":"Body Mass Index (kg/m**2)","unit":"kg/m²","decision":"alias","metric":27}
 {"entry":228,"raw":258,"name":"Buttocks circumference","unit":"cm","decision":"alias","metric":21}
@@ -204,13 +204,13 @@
 {"entry":233,"raw":270,"name":"Cortical bone thickness","unit":"mm","decision":"retain","metric":228}
 {"entry":234,"raw":271,"name":"DISTANCE BETWEEN CHEST CIRCUMFERENCE MEASUREMENT LANDMARKS","unit":"CENTIMETERS","decision":"retain","metric":229}
 {"entry":235,"raw":272,"name":"Estimated extracellular fluid volume","unit":"L","decision":"retain","metric":230}
-{"entry":236,"raw":273,"name":"Estimated fat-free mass","unit":"kg","decision":"alias","metric":7221,"method":231}
-{"entry":237,"raw":274,"name":"Estimated fat mass","unit":"kg","decision":"alias","metric":237,"method":232}
+{"entry":236,"raw":273,"name":"Estimated fat-free mass","unit":"kg","decision":"retain","metric":231,"definition":"Fat-free mass from the NHANES wrist-to-ankle resistance equation using sex, weight and height. Calculate fat mass by subtraction and express it as a percentage of weight for the fraction."}
+{"entry":237,"raw":274,"name":"Estimated fat mass","unit":"kg","decision":"retain","metric":232,"definition":"Fat mass from the NHANES wrist-to-ankle resistance equation using sex, weight and height. Calculate fat mass by subtraction and express it as a percentage of weight for the fraction."}
 {"entry":238,"raw":275,"name":"Estimated intracellular fluid volume","unit":"L","decision":"retain","metric":233}
-{"entry":239,"raw":276,"name":"Estimated percent body fat","unit":"%","definition":"CDC codebook records numeric values (2.1 to 60.2 observed).","decision":"alias","metric":6636,"method":234}
+{"entry":239,"raw":276,"name":"Estimated percent body fat","unit":"%","definition":"Percent body fat from the NHANES wrist-to-ankle resistance equation using sex, weight and height. Calculate fat mass by subtraction and express it as a percentage of weight for the fraction.","decision":"retain","metric":234}
 {"entry":240,"raw":277,"name":"Estimated total water body volume","unit":"L","decision":"retain","metric":235}
 {"entry":241,"raw":278,"name":"Extracellular-to-intracellular water ratio","unit":"ratio","decision":"retain","metric":236}
-{"entry":242,"raw":279,"name":"Whole-body fat mass (DXA)","unit":"kg","decision":"alias","metric":237}
+{"entry":242,"raw":279,"name":"Whole-body fat mass (DXA)","unit":"kg","decision":"retain","metric":7570,"definition":"Fat mass in kilograms from the whole-body DXA compartments. Divide grams by 1,000."}
 {"entry":243,"raw":280,"name":"Femoral neck area","unit":"cm^2","decision":"retain","metric":238}
 {"entry":244,"raw":281,"name":"Femoral neck BMC","unit":"g","definition":"CDC codebook records numeric values (0.14 to 10.77 observed).","decision":"retain","metric":239}
 {"entry":245,"raw":282,"name":"Femoral neck BMD","unit":"g/cm²","definition":"CDC codebook records numeric values (0.144 to 1.703 observed).","decision":"retain","metric":240}
@@ -322,9 +322,9 @@
 {"entry":373,"raw":438,"name":"Left leg bone mineral density (DXA)","unit":"g/cm2","definition":"Areal bone mineral density of the left leg by DXA.","decision":"retain","metric":341}
 {"entry":374,"raw":439,"name":"Leg bone area","unit":"cm2","decision":"alias","metric":329}
 {"entry":375,"raw":440,"name":"Leg bone mass","unit":"g","decision":"alias","metric":330}
-{"entry":376,"raw":441,"name":"Leg fat-free mass","unit":"g","decision":"alias","metric":421,"method":342}
-{"entry":377,"raw":442,"name":"Leg fat mass","unit":"Kg","decision":"alias","metric":419,"method":343}
-{"entry":378,"raw":443,"name":"Leg fat percentage","unit":"percent","decision":"alias","metric":422,"method":344}
+{"entry":376,"raw":441,"name":"Leg fat-free mass","unit":"g","decision":"retain","metric":342,"definition":"UK Biobank Tanita BC-418MA estimate for the right leg using the participant profile and impedance."}
+{"entry":377,"raw":442,"name":"Leg fat mass","unit":"Kg","decision":"retain","metric":343,"definition":"UK Biobank Tanita BC-418MA estimate for the right leg using the participant profile and impedance."}
+{"entry":378,"raw":443,"name":"Leg fat percentage","unit":"percent","decision":"retain","metric":344,"definition":"UK Biobank Tanita BC-418MA estimate for the right leg using the participant profile and impedance."}
 {"entry":379,"raw":444,"name":"Left leg lean tissue mass (DXA)","unit":"g","definition":"Left leg lean soft tissue by DXA, excluding bone mineral content.","decision":"retain","metric":345}
 {"entry":380,"raw":445,"name":"Leg predicted mass","unit":"Kg","decision":"retain","metric":346}
 {"entry":381,"raw":446,"name":"Leg tissue fat fraction","unit":"fraction","decision":"retain","metric":347}
@@ -415,22 +415,22 @@
 {"entry":507,"raw":595,"name":"Total Bone Mineral Content","unit":"g","decision":"alias","metric":458}
 {"entry":508,"raw":596,"name":"Total Bone Mineral Density","unit":"grams/cm^2","decision":"alias","metric":37}
 {"entry":509,"raw":597,"name":"Total Bone Mineral Density (g/cm^2)","unit":"cm²","decision":"alias","metric":37}
-{"entry":510,"raw":598,"name":"Total Fat","unit":"g","decision":"alias","metric":237}
-{"entry":511,"raw":599,"name":"Whole-body fat-free mass (DXA)","unit":"g","decision":"alias","metric":7221,"method":460}
-{"entry":512,"raw":600,"name":"Total fat mass","unit":"g","decision":"alias","metric":237}
+{"entry":510,"raw":598,"name":"Total Fat","unit":"g","decision":"alias","metric":7570}
+{"entry":511,"raw":599,"name":"Whole-body fat-free mass (DXA)","unit":"g","decision":"retain","metric":460}
+{"entry":512,"raw":600,"name":"Total fat mass","unit":"g","decision":"alias","metric":7570}
 {"entry":514,"raw":602,"name":"Total femur BMC","unit":"g","decision":"alias","metric":247}
 {"entry":515,"raw":603,"name":"Total femur BMD","unit":"g/cm²","decision":"alias","metric":248}
 {"entry":516,"raw":605,"name":"Total femur bone mineral density (gm/cm^2)","unit":"cm²","decision":"alias","metric":248}
 {"entry":517,"raw":606,"name":"Total Lean excl BMC","unit":"g","decision":"alias","metric":322}
 {"entry":518,"raw":607,"name":"Total Lean excl Bone Mineral Content","unit":"grams","decision":"alias","metric":322}
 {"entry":519,"raw":608,"name":"Whole-body mass including bone mineral (DXA)","unit":"g","decision":"alias","metric":19,"method":461}
-{"entry":520,"raw":609,"name":"Total Lean incl BMC","unit":"g","decision":"alias","metric":7221,"method":460}
+{"entry":520,"raw":609,"name":"Total Lean incl BMC","unit":"g","decision":"alias","metric":460}
 {"entry":521,"raw":610,"name":"Total Lean incl BMC and Fat","unit":"grams","decision":"alias","metric":19,"method":461}
-{"entry":522,"raw":611,"name":"Total Lean incl Bone Mineral Content","unit":"grams","decision":"alias","metric":7221,"method":460}
+{"entry":522,"raw":611,"name":"Total Lean incl Bone Mineral Content","unit":"grams","decision":"alias","metric":460}
 {"entry":523,"raw":612,"name":"Total lean mass","unit":"g","decision":"alias","metric":322}
 {"entry":524,"raw":613,"name":"Total lean tissue volume","unit":"litres","decision":"retain","metric":463}
 {"entry":525,"raw":614,"name":"Total mass","unit":"kg","decision":"alias","metric":19,"method":461}
-{"entry":526,"raw":615,"name":"Total Percent Fat","unit":"%","definition":"CDC codebook records numeric values (12.1 to 56.1 observed).","decision":"alias","metric":6636,"method":464}
+{"entry":526,"raw":615,"name":"Total Percent Fat","unit":"%","definition":"CDC codebook records numeric values (12.1 to 56.1 observed).","decision":"retain","metric":464}
 {"entry":527,"raw":616,"name":"Total spine area","unit":"cm^2","decision":"alias","metric":305}
 {"entry":528,"raw":617,"name":"Total spine BMC","unit":"g","decision":"alias","metric":308}
 {"entry":529,"raw":618,"name":"Total spine BMD","unit":"g/cm²","decision":"alias","metric":309}
@@ -453,9 +453,9 @@
 {"entry":548,"raw":641,"name":"Trunk bone mass","unit":"g","decision":"alias","metric":475}
 {"entry":549,"raw":642,"name":"Trunk Bone Mineral Content","unit":"grams","decision":"alias","metric":475}
 {"entry":550,"raw":643,"name":"Trunk Fat","unit":"grams","decision":"retain","metric":478}
-{"entry":551,"raw":644,"name":"Trunk fat-free mass","unit":"Kg","decision":"alias","metric":483,"method":479}
-{"entry":552,"raw":645,"name":"Trunk fat mass","unit":"Kg","decision":"alias","metric":478,"method":480}
-{"entry":553,"raw":646,"name":"Trunk fat percentage","unit":"percent","decision":"alias","metric":484,"method":481}
+{"entry":551,"raw":644,"name":"Trunk fat-free mass","unit":"Kg","decision":"retain","metric":479,"definition":"UK Biobank Tanita BC-418MA estimate for the trunk using the participant profile and impedance."}
+{"entry":552,"raw":645,"name":"Trunk fat mass","unit":"Kg","decision":"retain","metric":480,"definition":"UK Biobank Tanita BC-418MA estimate for the trunk using the participant profile and impedance."}
+{"entry":553,"raw":646,"name":"Trunk fat percentage","unit":"percent","decision":"retain","metric":481,"definition":"UK Biobank Tanita BC-418MA estimate for the trunk using the participant profile and impedance."}
 {"entry":554,"raw":647,"name":"Trunk Lean excl Bone Mineral Content","unit":"grams","decision":"retain","metric":482}
 {"entry":555,"raw":648,"name":"Trunk Lean incl Bone Mineral Content","unit":"grams","decision":"retain","metric":483}
 {"entry":556,"raw":649,"name":"Trunk lean mass","unit":"g","decision":"alias","metric":482}
@@ -476,8 +476,8 @@
 {"entry":574,"raw":677,"name":"Weight, manual entry","unit":"kg","decision":"alias","metric":19}
 {"entry":575,"raw":678,"name":"Weight (pre-imaging)","unit":"kg","decision":"alias","metric":19}
 {"entry":576,"raw":679,"name":"Weight-to-muscle ratio","unit":"kg/L","decision":"retain","metric":494}
-{"entry":577,"raw":680,"name":"Whole body fat-free mass","unit":"Kg","decision":"alias","metric":7221,"method":495}
-{"entry":578,"raw":681,"name":"Whole body fat mass","unit":"Kg","decision":"alias","metric":237,"method":496}
+{"entry":577,"raw":680,"name":"Whole body fat-free mass","unit":"Kg","decision":"retain","metric":495,"definition":"UK Biobank Tanita BC-418MA estimate for the whole body using the participant profile and impedance."}
+{"entry":578,"raw":681,"name":"Whole body fat mass","unit":"Kg","decision":"retain","metric":496,"definition":"UK Biobank Tanita BC-418MA estimate for the whole body using the participant profile and impedance."}
 {"entry":579,"raw":682,"name":"Whole body water mass","unit":"Kg","decision":"retain","metric":497}
 {"entry":580,"raw":685,"name":"Alpha-fetoprotein","unit":"ng/mL","decision":"retain","metric":498}
 {"entry":581,"raw":686,"name":"Cancer antigen 125","unit":"U/mL","decision":"retain","metric":499}
@@ -513,9 +513,9 @@
 {"entry":613,"raw":725,"name":"Brachial systolic blood pressure 1 (in millimeters of mercury)","unit":"mmHg","definition":"Supine arm pressure in the ankle–brachial examination, measured with Doppler. Use the first reading (LEXBRP1).","decision":"alias","metric":7201,"method":7199}
 {"entry":614,"raw":726,"name":"Brachial systolic blood pressure 2 (in millimeters of mercury)","unit":"mmHg","definition":"Supine arm pressure in the ankle–brachial examination, measured with Doppler. Use the second reading (LEXBRP2).","decision":"alias","metric":7201,"method":7200}
 {"entry":615,"raw":727,"name":"Cardiac index","unit":"litres/min/m2","decision":"retain","metric":530}
-{"entry":616,"raw":728,"name":"Cardiac index during PWA - PVR","unit":"litres/min/m2","decision":"alias","metric":530,"method":531}
+{"entry":616,"raw":728,"name":"Cardiac index during PWA - PVR","unit":"litres/min/m2","decision":"retain","metric":531,"definition":"Estimate from the peripheral pulse waveform."}
 {"entry":617,"raw":729,"name":"Cardiac output","unit":"litres/min","decision":"retain","metric":532}
-{"entry":618,"raw":730,"name":"Cardiac output during PWA - PVR","unit":"litres/min","decision":"alias","metric":532,"method":533}
+{"entry":618,"raw":730,"name":"Cardiac output during PWA - PVR","unit":"litres/min","decision":"retain","metric":533,"definition":"Estimate from the peripheral pulse waveform."}
 {"entry":619,"raw":732,"name":"Total carotid plaque area","unit":"mm²","definition":"Sum of plaque areas on ultrasound of the specified carotid segments. Replaces Carotid plaque.","decision":"retain","metric":534}
 {"entry":620,"raw":733,"name":"Central augmentation pressure during PWA - PVR","unit":"mmHg","decision":"retain","metric":535}
 {"entry":621,"raw":734,"name":"Central pulse pressure during PWA - PVR","unit":"mmHg","decision":"retain","metric":536}
@@ -541,13 +541,13 @@
 {"entry":650,"raw":764,"name":"End systolic pressure during PWA - PVR","unit":"mmHg","decision":"retain","metric":565}
 {"entry":651,"raw":766,"name":"End systolic torsion","unit":"degrees","decision":"retain","metric":566}
 {"entry":652,"raw":767,"name":"End systolic torsion rate","unit":"degrees/second","decision":"retain","metric":567}
-{"entry":653,"raw":768,"name":"Estimated maximal oxygen uptake (ml/kg/min)","unit":"ml/kg","definition":"CDC codebook records numeric values (20.85 to 125.9 observed).","decision":"alias","metric":6693,"method":568}
+{"entry":653,"raw":768,"name":"Estimated maximal oxygen uptake (ml/kg/min)","unit":"ml/kg","definition":"CDC codebook records numeric values (20.85 to 125.9 observed).","decision":"retain","metric":568}
 {"entry":654,"raw":769,"name":"Heart rate during PWA - PVR","unit":"bpm","decision":"alias","metric":9,"method":569}
 {"entry":655,"raw":770,"name":"High-sensitivity cardiac troponin T (hs-cTnT)","unit":"ng/L","decision":"retain","metric":570}
 {"entry":656,"raw":771,"name":"LA ejection fraction","unit":"%","decision":"retain","metric":571}
-{"entry":657,"raw":772,"name":"LA maximum volume","unit":"mL","decision":"retain","metric":572}
-{"entry":660,"raw":776,"name":"Left atrial biplanar max volume","unit":"mL","decision":"alias","metric":572,"method":575}
-{"entry":662,"raw":778,"name":"Left atrium max volume - 2 chamber","unit":"mL","decision":"alias","metric":572,"method":577}
+{"entry":657,"raw":772,"name":"LA maximum volume","unit":"mL","decision":"retain","metric":572,"definition":"Segmentation of the imaged chamber."}
+{"entry":660,"raw":776,"name":"Left atrial biplanar max volume","unit":"mL","decision":"retain","metric":575,"definition":"Volume reconstructed from two planes."}
+{"entry":662,"raw":778,"name":"Left atrium max volume - 2 chamber","unit":"mL","decision":"retain","metric":577,"definition":"Volume estimated from the two-chamber view alone."}
 {"entry":666,"raw":782,"name":"Left mean posterior tibial systolic blood pressure (in millimeters of mercury)","unit":"mmHg","definition":"CDC codebook records numeric values (52 to 248 observed).","decision":"retain","metric":581}
 {"entry":667,"raw":783,"name":"Left posterior tibial systolic blood pressure 1 (in millimeters of mercury)","unit":"mmHg","definition":"CDC codebook records numeric values (52 to 248 observed).","decision":"alias","metric":581,"method":582}
 {"entry":668,"raw":784,"name":"Left posterior tibial systolic blood pressure 2 (in millimeters of mercury)","unit":"mmHg","definition":"CDC codebook records numeric values (65 to 230 observed).","decision":"alias","metric":581,"method":583}
@@ -598,7 +598,7 @@
 {"entry":772,"raw":893,"name":"PQ interval","unit":"ms","decision":"retain","metric":682,"definition":"On a resting ECG, time from the onset of the P wave to the start of the QRS complex, also called the PR interval."}
 {"entry":773,"raw":894,"name":"Predicted dice similarity coefficient","unit":"arbitrary units","decision":"retain","metric":683}
 {"entry":774,"raw":895,"name":"Predicted maximal heart rate (per minute)","unit":"beats/min","definition":"CDC codebook records numeric values (171 to 208 observed).","decision":"retain","metric":684}
-{"entry":775,"raw":896,"name":"Predicted maximal oxygen uptake (ml/kg/min)","unit":"ml/kg","definition":"CDC codebook records numeric values (3.52 to 65.03 observed).","decision":"alias","metric":6693,"method":685}
+{"entry":775,"raw":896,"name":"Predicted maximal oxygen uptake (ml/kg/min)","unit":"ml/kg","definition":"CDC codebook records numeric values (3.52 to 65.03 observed).","decision":"retain","metric":685}
 {"entry":776,"raw":900,"name":"Pulse rate","unit":"bpm","decision":"alias","metric":9}
 {"entry":777,"raw":901,"name":"Mean pulse rate (automated cuff)","unit":"bpm","decision":"alias","metric":9,"method":687}
 {"entry":778,"raw":905,"name":"Pulse wave peak to peak time","unit":"milliseconds","decision":"retain","metric":688}
@@ -645,7 +645,7 @@
 {"entry":828,"raw":961,"name":"Stage 2 systolic blood pressure","unit":"mm Hg","decision":"retain","metric":732}
 {"entry":829,"raw":962,"name":"Standard deviation of area of pericardial fat","unit":"cm sq","decision":"retain","metric":733}
 {"entry":830,"raw":963,"name":"Stress myocardial blood flow","unit":"mL/min/g","decision":"retain","metric":734}
-{"entry":831,"raw":964,"name":"Stroke volume during PWA - PVR","unit":"mL","decision":"alias","metric":588,"method":735}
+{"entry":831,"raw":964,"name":"Stroke volume during PWA - PVR","unit":"mL","decision":"retain","metric":735,"definition":"Estimate from the peripheral pulse waveform."}
 {"entry":834,"raw":967,"name":"Systole standard deviation of ascending aorta area","unit":"mm^2","decision":"retain","metric":738}
 {"entry":835,"raw":968,"name":"Systole standard deviation of proximal descending aorta area","unit":"mm^2","decision":"retain","metric":739}
 {"entry":836,"raw":969,"name":"Systolic blood pressure average:","unit":"mmHg","decision":"alias","metric":7}
@@ -665,7 +665,7 @@
 {"entry":861,"raw":995,"name":"3-chlorotyrosine (Cl-Tyr)","unit":"ng/mL","decision":"retain","metric":764}
 {"entry":868,"raw":1002,"name":"Acetaminophen","unit":"ug/mL","decision":"retain","metric":771}
 {"entry":869,"raw":1003,"name":"Acrylamide","unit":"pmol/g Hb","decision":"retain","metric":772}
-{"entry":870,"raw":1004,"name":"Adjusted 24-hour urine volume","unit":"mL","decision":"alias","metric":860,"definition":"Total urine volume multiplied by 24 and divided by the collection interval in hours.","method":773}
+{"entry":870,"raw":1004,"name":"Adjusted 24-hour urine volume","unit":"mL","decision":"retain","metric":773,"definition":"Total urine volume multiplied by 24 and divided by the collection interval in hours."}
 {"entry":871,"raw":1005,"name":"Aflatoxin B1-lysine","unit":"ng/mL","decision":"retain","metric":774}
 {"entry":872,"raw":1006,"name":"Alkaline phosphotase","unit":"U/L","decision":"alias","metric":121}
 {"entry":873,"raw":1007,"name":"Alpha-1-Acid Glycoprotein","unit":"g/L","decision":"retain","metric":775}
@@ -769,8 +769,8 @@
 {"entry":987,"raw":1169,"name":"Picture vocabulary — duration of selection in each round","unit":"milliseconds","decision":"retain","metric":870}
 {"entry":989,"raw":1171,"name":"Duration to complete alphanumeric path (trail #2)","unit":"seconds","decision":"alias","metric":6458}
 {"entry":990,"raw":1172,"name":"Duration to complete numeric path (trail #1)","unit":"seconds","decision":"alias","metric":7437,"method":872}
-{"entry":993,"raw":1175,"name":"Duration to first press of snap-button in each round","unit":"milliseconds","decision":"alias","metric":883,"method":875}
-{"entry":994,"raw":1176,"name":"Duration to first press of snap-button in each round (pilot)","unit":"milliseconds","decision":"alias","metric":883,"method":875}
+{"entry":993,"raw":1175,"name":"Duration to first press of snap-button in each round","unit":"milliseconds","decision":"retain","metric":875,"definition":"Elapsed milliseconds to the first button press on each round. A first press need not correctly identify a match."}
+{"entry":994,"raw":1176,"name":"Duration to first press of snap-button in each round (pilot)","unit":"milliseconds","decision":"alias","metric":875}
 {"entry":995,"raw":1177,"name":"Errors before selecting correct item in alphanumeric path (trail #2)","unit":"error-count","decision":"retain","metric":877}
 {"entry":996,"raw":1178,"name":"Errors before selecting correct item in numeric path (trail #1)","unit":"error-count","decision":"retain","metric":878}
 {"entry":997,"raw":1180,"name":"Fluid intelligence score","unit":"correct-answers","decision":"retain","metric":879}
@@ -832,7 +832,7 @@
 {"entry":1061,"raw":1269,"name":"Time to complete 20 ft walk (in seconds):","unit":"s","decision":"alias","metric":64,"method":942}
 {"entry":1062,"raw":1270,"name":"Time to complete 8 ft walk (in seconds):","unit":"s","definition":"Seconds to the eight-foot mark during the same usual-pace test, recorded from 2001. Do not use it for the full 20 feet.","decision":"alias","metric":64,"method":943}
 {"entry":1063,"raw":1271,"name":"Time to peak force in seconds","unit":"s","definition":"CDC codebook records numeric values (0 to 19.78 observed).","decision":"retain","metric":944}
-{"entry":1064,"raw":1272,"name":"VO₂max per kg estimated from the exercise test","unit":"mL O₂/min/kg","decision":"alias","metric":6693,"method":945}
+{"entry":1064,"raw":1272,"name":"VO₂max per kg estimated from the exercise test","unit":"mL O₂/min/kg","decision":"retain","metric":945}
 {"entry":1065,"raw":1273,"name":"Ventilatory efficiency slope","unit":"ratio","decision":"retain","metric":946}
 {"entry":1066,"raw":1274,"name":"Ventilatory threshold","unit":"mL O₂/kg/min","definition":"Oxygen uptake at the first threshold identified by the stated gas-exchange rule.","decision":"retain","metric":947}
 {"entry":1067,"raw":1275,"name":"Vertical jump height","unit":"cm","decision":"retain","metric":948}
@@ -1108,13 +1108,13 @@
 {"entry":1404,"raw":2024,"name":"Varicella IgG Antibody Multiplex Bead Assay Quantitative","unit":"mIU/mL","decision":"retain","metric":1221}
 {"entry":1405,"raw":2029,"name":"Apolipoprotein A-I","unit":"g/l","decision":"retain","metric":1222,"definition":"Absolute apolipoprotein A-I mass per litre. An immunoassay measures this quantity without requiring an NMR subclass report."}
 {"entry":1407,"raw":2031,"name":"Cholesterol, LDL, Calculated","unit":"mg/dL","decision":"alias","metric":93}
-{"entry":1408,"raw":2032,"name":"Cholesterol, LDL, Measured","unit":"mg/dL","decision":"alias","metric":93,"method":1224}
+{"entry":1408,"raw":2032,"name":"Cholesterol, LDL, Measured","unit":"mg/dL","decision":"retain","metric":1224,"definition":"LDL cholesterol by a direct laboratory assay in mg/dL. Require an assayed result rather than a calculated value on a lipid panel."}
 {"entry":1410,"raw":2034,"name":"Cholesterol Ratio","unit":"Ratio","decision":"retain","metric":1226,"definition":"Total cholesterol divided by HDL cholesterol in the same units. The originating label omitted the denominator. This study uses the cardiovascular risk definition."}
 {"entry":1411,"raw":2035,"name":"Cholesterol, refrigerated serum","unit":"mg/dL","decision":"alias","metric":95}
 {"entry":1412,"raw":2036,"name":"HDL particle number","unit":"per mL","decision":"retain","metric":1228}
 {"entry":1413,"raw":2037,"name":"LDL-Cholesterol, Friedewald equation","unit":"mmol/L","decision":"alias","metric":93}
-{"entry":1414,"raw":2038,"name":"LDL-Cholesterol, Martin-Hopkins equation","unit":"mmol/L","decision":"alias","metric":93,"method":1229}
-{"entry":1415,"raw":2039,"name":"LDL-Cholesterol, NIH equation 2","unit":"mmol/L","decision":"alias","metric":93,"method":1230}
+{"entry":1414,"raw":2038,"name":"LDL-Cholesterol, Martin-Hopkins equation","unit":"mmol/L","decision":"retain","metric":1229,"definition":"In fasting samples subtract triglycerides divided by the original Martin–Hopkins factor from non-HDL cholesterol. Use the 360-cell lookup in the study codebook with triglycerides below 400 mg/dL and round to mg/dL."}
+{"entry":1415,"raw":2039,"name":"LDL-Cholesterol, NIH equation 2","unit":"mmol/L","decision":"retain","metric":1230,"definition":"In mg/dL, calculate TC / 0.948 − HDL / 0.971 − (TG / 8.56 + TG × (TC − HDL) / 2140 − TG² / 16100) − 9.44. Use fasting triglycerides below 800 mg/dL."}
 {"entry":1416,"raw":2040,"name":"LDL particle number","unit":"per mL","decision":"retain","metric":1231}
 {"entry":1417,"raw":2041,"name":"LDL particle size","unit":"nm","decision":"retain","metric":1232}
 {"entry":1418,"raw":2042,"name":"Serum apolipoprotein AI","unit":"mg/dL","decision":"alias","metric":1222}
@@ -1339,7 +1339,7 @@
 {"entry":1740,"raw":2401,"name":"24-hour urinary oxalate","unit":"mmol/24 h","decision":"retain","metric":1487}
 {"entry":1741,"raw":2402,"name":"24-hour urinary sodium excretion","unit":"mmol/24 h","decision":"retain","metric":1488}
 {"entry":1742,"raw":2403,"name":"24-hour urinary uric acid","unit":"mmol/24 h","decision":"retain","metric":1489}
-{"entry":1743,"raw":2404,"name":"24-hour urine volume","unit":"mL","decision":"alias","metric":860,"method":773}
+{"entry":1743,"raw":2404,"name":"24-hour urine volume","unit":"mL","decision":"alias","metric":860}
 {"entry":1744,"raw":2405,"name":"24 hr Creatinine","unit":"mg/24hr","decision":"retain","metric":1490}
 {"entry":1748,"raw":2409,"name":"3,7-dimethylxanthine(theobromine)","unit":"umol/L","decision":"retain","metric":1494}
 {"entry":1749,"raw":2410,"name":"3,7-dimethylxanthine(theobromine)umol/L","unit":"umol/L","decision":"alias","metric":1494}
@@ -1526,8 +1526,8 @@
 {"entry":1989,"raw":2840,"name":"Fractal dimension of vein","unit":"AU (dimensionless)","decision":"retain","metric":1696}
 {"entry":1990,"raw":2841,"name":"Fundus: cup disc ratio","unit":"ratio or fraction","decision":"retain","metric":1697}
 {"entry":1991,"raw":2849,"name":"Gingival margin to cementoenamel junction distance","unit":"mm","decision":"retain","metric":1698}
-{"entry":1998,"raw":2899,"name":"Intra-ocular pressure, corneal-compensated","unit":"mmHg","decision":"alias","metric":154,"method":1705}
-{"entry":1999,"raw":2900,"name":"Intra-ocular pressure, Goldmann-correlated","unit":"mmHg","decision":"alias","metric":154,"method":1706}
+{"entry":1998,"raw":2899,"name":"Intra-ocular pressure, corneal-compensated","unit":"mmHg","decision":"retain","metric":1705,"definition":"Corneal-compensated combination of two applanation pressures."}
+{"entry":1999,"raw":2900,"name":"Intra-ocular pressure, Goldmann-correlated","unit":"mmHg","decision":"retain","metric":1706,"definition":"Goldmann-correlated mean of the two pressures."}
 {"entry":2000,"raw":2904,"name":"ISOS-RPE thickness of central subfield","unit":"micrometres","decision":"retain","metric":1707}
 {"entry":2005,"raw":2909,"name":"Keratometric measure. Axis of corneal astigmatism (in degrees) in the least power median of the examinee's left eye","unit":"degrees","definition":"CDC codebook records numeric values (0 to 180 observed).","decision":"retain","metric":1712}
 {"entry":2031,"raw":2935,"name":"Keratometry average radius","unit":"mm","decision":"retain","metric":1730}
@@ -1822,7 +1822,7 @@
 {"entry":2978,"raw":4222,"name":"Cholesterol in IDL","unit":"mmol/l","decision":"retain","metric":2494}
 {"entry":2986,"raw":4230,"name":"Cholesterol in Small LDL","unit":"mmol/l","decision":"retain","metric":2502}
 {"entry":3036,"raw":4280,"name":"Citrate","unit":"mmol/l","decision":"retain","metric":2552}
-{"entry":3037,"raw":4281,"name":"Clinically defined LDL cholesterol (NMR)","unit":"mmol/l","decision":"alias","metric":93,"method":2553}
+{"entry":3037,"raw":4281,"name":"Clinically defined LDL cholesterol (NMR)","unit":"mmol/l","decision":"retain","metric":2553}
 {"entry":3039,"raw":4283,"name":"Concentration of HDL Particles","unit":"mmol/l","decision":"alias","metric":1228}
 {"entry":3040,"raw":4284,"name":"Concentration of IDL Particles","unit":"mmol/l","decision":"retain","metric":2555}
 {"entry":3041,"raw":4285,"name":"Concentration of Large HDL Particles","unit":"mmol/l","decision":"retain","metric":2556}
@@ -1997,7 +1997,7 @@
 {"entry":6961,"raw":8265,"name":"Six-minute walk distance (6MWD)","unit":"m","definition":"Distance covered in six minutes under the stated course and encouragement protocol.","decision":"retain","metric":6472}
 {"entry":6962,"raw":8266,"name":"Two-minute walk distance (2MWD)","unit":"m","definition":"Distance covered in two minutes under the stated course and assistance protocol.","decision":"retain","metric":6473}
 {"entry":6963,"raw":41,"name":"Rockport one-mile walk completion time","unit":"min","definition":"Elapsed minutes to walk one measured mile under the Rockport test protocol.","decision":"retain","metric":6474}
-{"entry":6964,"raw":52,"name":"Rockport estimated VO₂max","unit":"mL O₂/kg/min","definition":"Mass-normalized VO₂max predicted from the published equation using one-mile walk time, post-walk pulse, body mass, age and sex.","decision":"alias","metric":6693,"method":6475}
+{"entry":6964,"raw":52,"name":"Rockport estimated VO₂max","unit":"mL O₂/kg/min","definition":"Mass-normalized VO₂max predicted from the published equation using one-mile walk time, post-walk pulse, body mass, age and sex.","decision":"retain","metric":6475}
 {"entry":6965,"raw":52,"name":"Directly measured peak oxygen uptake (CPET VO₂peak)","unit":"mL O₂/kg/min","definition":"Highest mass-normalized oxygen uptake during graded exercise, using the laboratory's stated averaging window and modality.","decision":"retain","metric":6476}
 {"entry":6966,"raw":53,"name":"Peak cycle ergometer work rate","unit":"W","definition":"Highest mechanical work rate achieved under the stated ramp or step protocol.","decision":"retain","metric":6477}
 {"entry":6967,"raw":54,"name":"Bench press one-repetition maximum","unit":"kg","definition":"Greatest load completed for one valid repetition under the stated range-of-motion and technique rules.","decision":"retain","metric":6478}
@@ -2132,7 +2132,7 @@
 {"entry":7096,"raw":8311,"name":"Glucose management indicator (GMI)","unit":"%","definition":"GMI (%) = 3.31 + 0.02392 × mean sensor glucose (mg/dL) over the reporting window. It cannot tell us the measured laboratory HbA1c.","decision":"alias","metric":88,"method":6604}
 {"entry":7097,"raw":8312,"name":"Kidney Failure Risk Equation (2-year risk)","unit":"%","definition":"Two-year predicted risk of treated kidney failure using the validated KFRE for the stated population.","decision":"retain","metric":6605}
 {"entry":7098,"raw":8313,"name":"Kidney Failure Risk Equation (5-year risk)","unit":"%","definition":"Five-year predicted risk of treated kidney failure using the validated KFRE for the stated population.","decision":"retain","metric":6606}
-{"entry":7099,"raw":8314,"name":"Creatinine–cystatin C combined estimated GFR","unit":"mL/min/1.73 m²","definition":"eGFR from an equation that includes both serum creatinine and cystatin C. Record the equation and version.","decision":"alias","metric":6706,"method":6607}
+{"entry":7099,"raw":8314,"name":"Creatinine–cystatin C combined estimated GFR","unit":"mL/min/1.73 m²","definition":"Use the 2021 CKD-EPI adult equation with serum creatinine, cystatin C, sex and age.","decision":"retain","metric":6607}
 {"entry":7100,"raw":8315,"name":"FIB-4 index","unit":"index","definition":"Age in years times AST, divided by platelet count in 10⁹/L times the square root of ALT, using the published FIB-4 units.","decision":"retain","metric":6608}
 {"entry":7101,"raw":8316,"name":"NAFLD fibrosis score","unit":"score","definition":"Published liver fibrosis score calculated from age, BMI, glycemic status, AST/ALT ratio, platelets and albumin using the NAFLD fibrosis score equation.","decision":"retain","metric":6609}
 {"entry":7102,"raw":8317,"name":"AST-to-platelet ratio index (APRI)","unit":"index","definition":"100 times the ratio of AST to its upper limit of normal divided by platelet count in 10⁹/L.","decision":"retain","metric":6610}
@@ -2175,7 +2175,7 @@
 {"entry":7139,"raw":8354,"name":"Protein intake per kilogram of body weight","unit":"g/kg/day","definition":"Mean total daily protein intake in grams divided by body weight in kilograms.","decision":"retain","metric":6624}
 {"entry":7140,"raw":8355,"name":"Waist-to-calf circumference ratio","unit":"ratio","definition":"Waist circumference divided by calf circumference in the same units. A body-shape indicator studied in relation to sarcopenia in a clinical population.","decision":"retain","metric":6625}
 {"entry":7141,"raw":8356,"name":"Triglyceride–glucose index (TyG)","unit":"index","definition":"ln([fasting triglycerides in mg/dL × fasting glucose in mg/dL] / 2).","decision":"retain","metric":6626}
-{"entry":7142,"raw":8357,"name":"Skinfold-estimated body-fat percentage","unit":"%","definition":"Percentage of total body mass estimated to be fat from a named multi-site skinfold equation and its specified density conversion.","decision":"alias","metric":6636,"method":6627}
+{"entry":7142,"raw":8357,"name":"Skinfold-estimated body-fat percentage","unit":"%","definition":"The age-banded skinfold protocol uses Durnin–Womersley coefficients to estimate body density from four sites, followed by conversion to body fat percentage. The six-site Carter protocol has a separate definition.","decision":"retain","metric":6627}
 {"entry":7143,"raw":8358,"name":"Mid-arm muscle circumference (skinfold-corrected)","unit":"cm","definition":"Mid-upper-arm circumference in cm minus π times triceps skinfold thickness in cm, measured on the same arm.","decision":"retain","metric":6628}
 {"entry":7144,"raw":8359,"name":"FEV₁/FEV₆ ratio","unit":"ratio","definition":"Forced expiratory volume at one second divided by forced expiratory volume at six seconds, expressed in the same units.","decision":"retain","metric":6629}
 {"entry":7145,"raw":8360,"name":"Appendicular lean mass index (height squared)","unit":"kg/m²","definition":"Sum of DXA lean soft tissue in the arms and legs in kg divided by standing height squared in m².","decision":"retain","metric":6630}
@@ -2185,7 +2185,7 @@
 {"entry":7149,"raw":8364,"name":"Load–velocity estimate of back squat one-repetition maximum","unit":"kg","definition":"Back-squat 1RM estimated from the measured movement velocities at prespecified submaximal loads.","decision":"retain","metric":6634}
 {"entry":7150,"raw":8365,"name":"BODE index","unit":"points (0–10)","decision":"rating"}
 {"entry":7151,"raw":8366,"name":"COPD Assessment Test / Chronic Airways Assessment Test score","unit":"points (0–40)","decision":"rating"}
-{"entry":7152,"raw":8367,"name":"Fat mass index (FMI)","unit":"kg/m²","definition":"DXA-measured fat mass in kilograms divided by measured height in metres squared.","decision":"alias","metric":6635}
+{"entry":7152,"raw":8367,"name":"Fat mass index (FMI)","unit":"kg/m²","definition":"Divide whole-body DXA fat mass in kilograms by measured standing height in metres squared.","decision":"retain","metric":7571}
 {"entry":7153,"raw":8368,"name":"Relative fat mass (RFM)","unit":"% body fat","definition":"64 − 20 × height / waist circumference + 12 × sex, using the same length units and the published coding of men = 0 and women = 1.","decision":"retain","metric":6636}
 {"entry":7154,"raw":8369,"name":"Body roundness index (BRI)","unit":"index","definition":"364.2 − 365.5 × √[1 − (waist circumference / (π × height))²], with waist and height in the same units.","decision":"alias","metric":31,"method":6637}
 {"entry":7155,"raw":8370,"name":"A Body Shape Index (ABSI)","unit":"m^(11/6)·kg^(−2/3)","definition":"Waist circumference in meters / [BMI^(2/3) × height in meters^(1/2)].","decision":"retain","metric":6638}
@@ -2199,7 +2199,7 @@
 {"entry":7163,"raw":8378,"name":"QUICKI insulin sensitivity index","unit":"index","definition":"1 / [log₁₀(fasting insulin in µIU/mL) + log₁₀(fasting glucose in mg/dL)].","decision":"alias","metric":6603,"method":6645}
 {"entry":7164,"raw":8379,"name":"Matsuda insulin sensitivity index","unit":"index","definition":"10,000 / √[fasting glucose × fasting insulin × mean glucose × mean insulin], using glucose in mg/dL and insulin in µIU/mL. Record the OGTT sampling schedule.","decision":"retain","metric":6646}
 {"entry":7165,"raw":8380,"name":"CGM Glycemia Risk Index (GRI)","unit":"points (0–100)","definition":"3.0 × % time below 54 + 2.4 × % time 54–69 + 1.6 × % time above 250 + 0.8 × % time 181–250 mg/dL. Values above 100 are capped at 100.","decision":"retain","metric":6647}
-{"entry":7166,"raw":8381,"name":"Cystatin C-only estimated GFR (CKD-EPI eGFRcys)","unit":"mL/min/1.73 m²","definition":"Estimated filtration rate from the published 2012 CKD-EPI cystatin C-only equation using serum cystatin C, age and sex.","decision":"alias","metric":6706,"method":6648}
+{"entry":7166,"raw":8381,"name":"Cystatin C-only estimated GFR (CKD-EPI eGFRcys)","unit":"mL/min/1.73 m²","definition":"Estimated filtration rate from the published 2012 CKD-EPI cystatin C-only equation using serum cystatin C, age and sex.","decision":"retain","metric":6648}
 {"entry":7167,"raw":8382,"name":"FibroScan–AST (FAST) score","unit":"probability (0–1)","definition":"Probability from the FAST logistic equation combining liver stiffness in kPa, controlled attenuation parameter in dB/m and serum AST in U/L.","decision":"retain","metric":6649}
 {"entry":7168,"raw":8383,"name":"Liver MRI proton density fat fraction (MRI-PDFF)","unit":"%","decision":"alias","metric":1266}
 {"entry":7169,"raw":8384,"name":"Coronary artery calcium percentile (MESA)","unit":"percentile","definition":"Percentile of the observed Agatston score within the specified MESA age, sex and race or ethnicity reference distribution.","decision":"retain","metric":6650}
@@ -2258,14 +2258,14 @@
 {"entry":7222,"raw":8437,"name":"Inspiratory capacity","unit":"L","definition":"Volume inhaled from the end of a normal expiration to maximal inspiration. State whether measured at rest or during exercise.","decision":"retain","metric":6690}
 {"entry":7223,"raw":8438,"name":"Modified Medical Research Council dyspnea grade","unit":"grade (0–4)","decision":"rating"}
 {"entry":7224,"raw":8439,"name":"Time in manually specified heart-rate zones","unit":"min per zone","definition":"Sum the minutes spent within each prespecified absolute heart-rate band. Record the numerical boundaries and use manually set zones.","decision":"retain","metric":6691}
-{"entry":7225,"raw":8440,"name":"Directly measured maximal oxygen uptake (CPET VO₂max)","unit":"mL O₂/kg/min","definition":"Maximal oxygen uptake measured by respiratory gas exchange under a maximal exercise protocol with a prespecified physiological criterion for VO₂max, normalized by measured body mass.","decision":"alias","metric":6693,"method":6692}
+{"entry":7225,"raw":8440,"name":"Directly measured maximal oxygen uptake (CPET VO₂max)","unit":"mL O₂/kg/min","definition":"Maximal oxygen uptake measured by respiratory gas exchange under a maximal exercise protocol with a prespecified physiological criterion for VO₂max, normalized by measured body mass.","decision":"retain","metric":6692}
 {"entry":7226,"raw":8441,"name":"Cooper 12-minute run estimated VO₂max","unit":"mL O₂/kg/min","definition":"Cooper estimate = (distance run in 12 minutes, in metres − 504.9) / 44.73. Use the standardized track test and record the prediction equation.","decision":"retain","metric":6693}
 {"entry":7227,"raw":8442,"name":"Heart rate reserve from measured peak","unit":"beats/min","definition":"Measured peak exercise heart rate minus measured resting heart rate. State the peak exercise protocol.","decision":"retain","metric":6694}
 {"entry":7228,"raw":8443,"name":"Exercise intensity as percent of measured heart rate reserve","unit":"%","definition":"100 × (exercise heart rate − measured resting heart rate) / (measured peak heart rate − measured resting heart rate).","decision":"retain","metric":6695}
 {"entry":7229,"raw":8444,"name":"Appendicular skeletal muscle mass by bioimpedance (Sergi equation)","unit":"kg","definition":"Apply the Sergi equation using standing height squared divided by 50 kHz resistance, mass, sex and measured reactance. State the published protocol and reference population.","decision":"retain","metric":6696}
-{"entry":7230,"raw":8445,"name":"Whole-body fat-free mass by bioimpedance (Kyle equation)","unit":"kg","definition":"Apply the Kyle adult equation using height squared divided by 50 kHz resistance, body mass, reactance and sex. Record the electrode setup.","decision":"alias","metric":7221,"method":6697}
-{"entry":7231,"raw":8446,"name":"Adult body-fat percentage by Navy circumference equation","unit":"%","definition":"Use the Hodgdon–Beckett Navy sex-specific adult equations with standing height and neck and abdominal circumferences for men or waist and hip circumferences for women. Apply the fixed equation and specified landmarks.","decision":"alias","metric":6636,"method":6698}
-{"entry":7232,"raw":8447,"name":"Skinfold-estimated body-fat percentage (Carter athlete equation)","unit":"%","definition":"Apply the published Carter sex-specific linear equation to the sum, in mm, of its six prescribed skinfold sites. Keep the athlete-derived protocol when comparing values.","decision":"alias","metric":6636,"method":6699}
+{"entry":7230,"raw":8445,"name":"Whole-body fat-free mass by bioimpedance (Kyle equation)","unit":"kg","definition":"Apply the Kyle adult equation using height squared divided by 50 kHz resistance, body mass, reactance and sex. Record the electrode setup.","decision":"retain","metric":6697}
+{"entry":7231,"raw":8446,"name":"Adult body-fat percentage by Navy circumference equation","unit":"%","definition":"Use the adult Hodgdon–Beckett equation with standing height. In men use the abdominal circumference at the navel minus the neck. In women use the natural waist plus the hip circumference minus the neck. Use the equation and units specified for the sex.","decision":"retain","metric":6698}
+{"entry":7232,"raw":8447,"name":"Skinfold-estimated body-fat percentage (Carter athlete equation)","unit":"%","definition":"Apply the published Carter sex-specific linear equation to the sum, in mm, of its six prescribed skinfold sites. Keep the athlete-derived protocol when comparing values.","decision":"retain","metric":6699}
 {"entry":7233,"raw":8448,"name":"Sum of six standardized skinfolds","unit":"mm","definition":"Add the measured triceps, subscapular, supraspinale, abdominal, front thigh and medial calf skinfold thicknesses in mm, using the linked standardized protocol.","decision":"retain","metric":6700}
 {"entry":7234,"raw":8449,"name":"Total body water percentage by deuterium dilution","unit":"% body mass","definition":"Divide corrected total body water in kg from a specified deuterium dilution measurement by measured body mass and multiply by 100.","decision":"retain","metric":6701}
 {"entry":7235,"raw":8450,"name":"Basal metabolic rate from fat-free mass (Cunningham 1980)","unit":"kcal/day","definition":"500 + 22 × fat-free mass in kg. For this study use the tape-and-scale estimate derived from relative fat mass.","decision":"retain","metric":6702}
@@ -2432,7 +2432,7 @@
 {"entry":7472,"raw":8718,"name":"PROMIS SexFS v2.0 Satisfaction with Sex Life","unit":"T-score","decision":"rating"}
 {"entry":7473,"raw":8719,"name":"PROMIS SexFS v2.0 Vaginal Lubrication","unit":"T-score","decision":"rating"}
 {"entry":7474,"raw":8720,"name":"PROMIS SexFS v2.0 Erectile Function","unit":"T-score","decision":"rating"}
-{"entry":7475,"raw":8721,"name":"Free testosterone by equilibrium dialysis","unit":"pg/mL","definition":"Measure the unbound testosterone concentration after equilibrium dialysis using a validated quantitative assay.","decision":"alias","metric":6888,"method":6887}
+{"entry":7475,"raw":8721,"name":"Free testosterone by equilibrium dialysis","unit":"pg/mL","definition":"Measure the unbound testosterone concentration after equilibrium dialysis using a validated quantitative assay.","decision":"retain","metric":6887}
 {"entry":7476,"raw":8722,"name":"Calculated free testosterone (Vermeulen)","unit":"pmol/L","definition":"Use measured total testosterone, SHBG and albumin in the Vermeulen mass-action equation. Report the equation and units.","decision":"retain","metric":6888}
 {"entry":7477,"raw":8723,"name":"Pregnenolone","unit":"ng/dL","definition":"Serum pregnenolone concentration by a specified mass-spectrometry assay.","decision":"retain","metric":6889}
 {"entry":7478,"raw":8724,"name":"Reverse triiodothyronine (rT3)","unit":"ng/dL","definition":"Serum concentration of reverse T3, a distinct isomer of T3.","decision":"retain","metric":6890}
@@ -2590,7 +2590,7 @@
 {"entry":7646,"raw":8892,"name":"Sitting height-to-standing height ratio","unit":"ratio","definition":"Sitting height with seat height removed divided by standing height, in identical units.","decision":"retain","metric":7054}
 {"entry":7647,"raw":8893,"name":"Uncorrected upper arm muscle area","unit":"cm²","definition":"Square the difference between arm circumference and π times triceps skinfold thickness, both in centimetres, and divide by 4π. The estimate includes bone.","decision":"retain","metric":7055}
 {"entry":7648,"raw":8894,"name":"Upper arm fat area","unit":"cm²","definition":"Arm circumference squared divided by 4π minus uncorrected upper arm muscle area. Use measurements in centimetres.","decision":"retain","metric":7056}
-{"entry":7649,"raw":8895,"name":"Fat mass to fat-free mass ratio","unit":"kg/kg","definition":"Measured fat mass divided by measured fat-free mass from the same age-independent DXA assessment.","decision":"alias","metric":6636,"method":7057}
+{"entry":7649,"raw":8895,"name":"Fat mass to fat-free mass ratio","unit":"kg/kg","definition":"Measured fat mass divided by measured fat-free mass from the same age-independent DXA assessment.","decision":"alias","metric":464,"method":7057}
 {"entry":7650,"raw":8896,"name":"BMI-adjusted calf circumference","unit":"cm","definition":"Apply the sex and BMI adjustment factors of the NHANES calf circumference method to measured maximum calf girth. Use the fixed published correction table.","decision":"retain","metric":7058}
 {"entry":7651,"raw":8897,"name":"Grip strength per height squared","unit":"kg/m²","definition":"Divide maximal dynamometer grip in kg-force by measured standing height in metres squared.","decision":"retain","metric":7059}
 {"entry":7652,"raw":8898,"name":"Grip strength per appendicular lean mass","unit":"kg/kg","definition":"Maximum grip in kg-force divided by DXA appendicular lean mass in kg from the same visit.","decision":"retain","metric":7060}
@@ -2726,10 +2726,10 @@
 {"entry":7782,"raw":9027,"name":"Whole-brain resting cerebral blood flow by arterial spin labelling","unit":"mL/100 g/min","definition":"Mean tissue perfusion at rest in normal breathing conditions using an arterial spin labelling MRI sequence.","decision":"retain","metric":7189,"unmatched":"The sources used for vascular risk and cognitive function do not establish an indication for quantifying whole-brain perfusion at rest. Blood pressure and structural brain volume are different measures."}
 {"entry":7783,"raw":9028,"name":"Whole-body MRI for muscle mass","unit":"kg","definition":"Sum the segmented skeletal muscle volumes across the whole body and convert to mass with the protocol’s density. A thigh scan alone cannot give this result.","decision":"retain","metric":7190}
 {"entry":7784,"raw":9029,"name":"Other hand maximum","unit":"kgf","definition":"Take the best valid grip trial from each hand and keep the smaller of the two maxima. Both hands are required. This is the second ingredient of the two-hand sum. The weaker hand can be the dominant hand.","decision":"retain","metric":7191}
-{"entry":7785,"raw":9030,"name":"FFMI by DXA","unit":"kg/m²","definition":"Divide total fat-free mass from whole-body DXA, including bone mineral, by standing height in metres squared. The original database search recorded this version of FFMI.","decision":"alias","metric":36,"method":7192}
-{"entry":7786,"raw":9031,"name":"Cunningham basal metabolic rate (DXA)","unit":"kcal/day","definition":"500 + 22 times DXA fat-free mass in kg, including bone mineral. The original database search specified DXA.","decision":"alias","metric":6702,"method":7193}
-{"entry":7787,"raw":9032,"name":"Impedance-based fat mass index","unit":"kg/m²","definition":"Subtract fat-free mass estimated from 50 kHz resistance from body weight in kg. Divide the difference by standing height in metres squared.","decision":"alias","metric":6635,"method":7194}
-{"entry":7788,"raw":9033,"name":"Impedance fat to fat-free mass ratio","unit":"kg/kg","definition":"Divide body weight minus estimated fat-free mass by the same fat-free mass, in kg. Use the NHANES III resistance equation for both terms.","decision":"alias","metric":6636,"method":7195}
+{"entry":7785,"raw":9030,"name":"FFMI by DXA","unit":"kg/m²","definition":"Divide total fat-free mass from whole-body DXA, including bone mineral, by standing height in metres squared. The original database search recorded this version of FFMI.","decision":"retain","metric":7192}
+{"entry":7786,"raw":9031,"name":"Cunningham basal metabolic rate (DXA)","unit":"kcal/day","definition":"500 + 22 times DXA fat-free mass in kg, including bone mineral. The original database search specified DXA.","decision":"retain","metric":7193}
+{"entry":7787,"raw":9032,"name":"Impedance-based fat mass index","unit":"kg/m²","definition":"Subtract fat-free mass estimated from 50 kHz resistance from body weight in kg. Divide the difference by standing height in metres squared.","decision":"retain","metric":7194}
+{"entry":7788,"raw":9033,"name":"Impedance fat to fat-free mass ratio","unit":"kg/kg","definition":"Divide body weight minus estimated fat-free mass by the same fat-free mass, in kg. Use the NHANES III resistance equation for both terms.","decision":"alias","metric":234,"method":7195}
 {"entry":7789,"raw":9034,"name":"Whole-body resistance at 50 kHz","unit":"Ω","definition":"Whole-body electrical resistance at 50 kHz before conversion to a reference device or estimation of body composition. NHANES III recorded it as PEP12A1.","decision":"retain","metric":7196}
 {"entry":7790,"raw":9689,"name":"Free-living walking speed","unit":"m/s","definition":"Speed estimated from walking bouts during ordinary daily life. No prescribed course or instruction to walk at a particular pace.","decision":"retain","metric":7197}
 {"entry":7791,"raw":9216,"name":"Self-selected treadmill walking speed","unit":"m/s","definition":"Preferred walking speed chosen during a supervised treadmill trial. Do not assign the belt speed to a timed walk over ground.","decision":"retain","metric":7198}
@@ -2775,8 +2775,8 @@
 {"entry":7831,"raw":9729,"name":"Basal tear secretion with anesthetic","unit":"mm in 5 min","definition":"Length of wetting per eye on a five-minute test strip after topical anesthetic. The unanesthetized Schirmer test includes reflex tearing.","decision":"retain","metric":7217}
 {"entry":7832,"raw":3267,"name":"Basal tear secretion with anesthetic","unit":"mm in 5 min","definition":"Tear production is ambiguous without the protocol. Separate strip wetting with and without anesthesia.","decision":"alias","metric":7217}
 {"entry":7833,"raw":9730,"name":"Fibrinogen antigen concentration","unit":"g/L","definition":"Immunologic estimate of fibrinogen protein in plasma independent of clotting activity.","decision":"retain","metric":7218}
-{"entry":7834,"raw":9228,"name":"Impedance-based FFMI","unit":"kg/m²","definition":"Divide the survey estimate of fat-free kilograms from 50 kHz resistance by height in meters squared.","decision":"alias","metric":36,"method":7219}
-{"entry":7835,"raw":9237,"name":"Cunningham basal metabolic rate (impedance)","unit":"kcal/day","definition":"Add 500 to 22 times fat-free kilograms from the 50 kHz resistance equation.","decision":"alias","metric":6702,"method":7220}
+{"entry":7834,"raw":9228,"name":"Impedance-based FFMI","unit":"kg/m²","definition":"Divide the survey estimate of fat-free kilograms from 50 kHz resistance by height in meters squared.","decision":"retain","metric":7219}
+{"entry":7835,"raw":9237,"name":"Cunningham basal metabolic rate (impedance)","unit":"kcal/day","definition":"Add 500 to 22 times fat-free kilograms from the 50 kHz resistance equation.","decision":"retain","metric":7220}
 {"entry":7836,"raw":9731,"name":"Fat-free mass from relative fat mass","unit":"kg","definition":"Multiply weight in kilograms by one minus the relative fat mass percentage divided by 100. This is an anthropometric estimate without impedance or DXA.","decision":"retain","metric":7221}
 {"entry":7837,"raw":9732,"name":"Lymphocyte-to-monocyte ratio","unit":"ratio","definition":"Absolute lymphocytes divided by positive monocytes in the same differential. Reciprocal of the monocyte-to-lymphocyte ratio where both counts are positive. These are the same two laboratory inputs.","decision":"alias","metric":7149,"method":7222}
 {"entry":7838,"raw":9733,"name":"Proximal hip and thigh girth","unit":"cm","definition":"Horizontal tape around the hip and proximal thighs just below the gluteal fold. ACSM, 12th edition, chapter 3, box 3.3. Different level from the broadest part of the buttocks.","decision":"retain","metric":7225}
@@ -3094,10 +3094,10 @@
 {"entry":8150,"raw":9778,"name":"LDL to HDL cholesterol ratio","unit":"ratio","definition":"Divide LDL cholesterol by HDL cholesterol in the same units. Retain the LDL method.","decision":"retain","metric":7429}
 {"entry":8151,"raw":9779,"name":"HDL cholesterol to ApoA-I ratio","unit":"mg/mg","definition":"Divide HDL cholesterol by apolipoprotein A-I with both expressed as mg/dL.","decision":"retain","metric":7430}
 {"entry":8152,"raw":9780,"name":"Calf circumference to BMI ratio","unit":"cm/(kg/m²)","definition":"Divide maximum calf circumference in centimetres by measured BMI in kg/m². The BMI-adjusted calf method adds or subtracts a correction instead.","decision":"retain","metric":7431}
-{"entry":8153,"raw":4386,"name":"NMR remnant cholesterol","unit":"mmol/L","definition":"Subtract HDL and LDL cholesterol as defined in the Nightingale NMR report from its total. Particle classifications can differ from standard chemistry.","decision":"alias","metric":2655,"method":7432}
-{"entry":8154,"raw":4452,"name":"VLDL cholesterol by NMR","unit":"mmol/L","definition":"Cholesterol in the VLDL particle class from Nightingale spectroscopy. This separates particles rather than dividing triglycerides by a constant.","decision":"alias","metric":2719,"method":7433}
+{"entry":8153,"raw":4386,"name":"NMR remnant cholesterol","unit":"mmol/L","definition":"Subtract HDL and LDL cholesterol as defined in the Nightingale NMR report from its total. Particle classifications can differ from standard chemistry.","decision":"retain","metric":7432}
+{"entry":8154,"raw":4452,"name":"VLDL cholesterol by NMR","unit":"mmol/L","definition":"Cholesterol in the VLDL particle class from Nightingale spectroscopy. This separates particles rather than dividing triglycerides by a constant.","decision":"retain","metric":7433}
 {"entry":8155,"raw":9781,"name":"HOMA2-IR from fasting insulin","unit":"index","definition":"Use the Oxford HOMA2 calculator on paired fasting plasma glucose and insulin with the appropriate assay setting. The nonlinear model differs from the original HOMA1 product.","decision":"retain","metric":7434}
-{"entry":8156,"raw":9782,"name":"HOMA2-IR from fasting C-peptide","unit":"index","definition":"Use the Oxford HOMA2 calculator on paired fasting plasma glucose and C-peptide with the appropriate assay setting. The nonlinear model differs from the original HOMA1 product.","decision":"alias","metric":7434,"method":7435}
+{"entry":8156,"raw":9782,"name":"HOMA2-IR from fasting C-peptide","unit":"index","definition":"Use the Oxford HOMA2 calculator on paired fasting plasma glucose and C-peptide with the appropriate assay setting. The nonlinear model differs from the original HOMA1 product.","decision":"retain","metric":7435}
 {"entry":8157,"raw":9593,"name":"Cumulative adult height loss","unit":"cm","definition":"Difference between documented maximum adult height and current standardized standing height. No annualization.","decision":"retain","metric":7436}
 {"entry":8158,"raw":9783,"name":"Trail Making Test Part A completion time","unit":"s","definition":"Seconds to connect numbers 1 through 25 on the paper form in ascending order. Correct errors while the clock runs.","decision":"retain","metric":7437}
 {"entry":8159,"raw":9784,"name":"Spoken digit span, forward","unit":"digits","definition":"Longest sequence that can be recalled in the presented order. The examiner speaks digits at a fixed pace. Do not replace the length with a scaled score.","decision":"retain","metric":7438}
@@ -3135,7 +3135,7 @@
 {"entry":8191,"raw":9816,"name":"Stroop baseline time, naming colors without competing words","unit":"s","definition":"Time to complete the prescribed list by naming colors without competing words. Record the form, error correction and length. This control condition omits interference.","decision":"retain","metric":7470}
 {"entry":8192,"raw":9817,"name":"Number Span, correct trials forward (UDS 3)","unit":"trials","definition":"Count all correctly repeated sequences forward in the UDS protocol, stopping after two failures at the same length. Keep total correct separate from longest span.","decision":"retain","metric":7471}
 {"entry":8193,"raw":9818,"name":"Number Span, correct trials backward (UDS 3)","unit":"trials","definition":"Count all correctly repeated sequences backward in the UDS protocol, stopping after two failures at the same length. Keep total correct separate from longest span.","decision":"retain","metric":7472}
-{"entry":8194,"raw":9819,"name":"Body surface area (Mosteller)","unit":"m²","definition":"Square root of body mass in kg times height in cm divided by 3,600. This is the approximation used for the former data column.","decision":"alias","metric":526,"method":7473}
+{"entry":8194,"raw":9819,"name":"Body surface area (Mosteller)","unit":"m²","definition":"Square root of the product of body mass in kg and height in cm divided by 3,600.","decision":"retain","metric":7473}
 {"entry":8195,"raw":9820,"name":"Recalled usual bowel movement frequency","unit":"per week","definition":"BHQ.050 asks how often a person usually has bowel movements. Recall of a typical week differs from recording each event in a diary.","decision":"rating"}
 {"entry":8196,"raw":10022,"name":"Modified Mini-Mental State Examination (3MS)","unit":"points (0–100)","definition":"The Health ABC cognitive screen adds four tasks and partial credit to the 30-point MMSE. The 100-point total alone cannot recover the original score.","decision":"retain","metric":7474}
 {"entry":8197,"raw":10023,"name":"Rapid 20-metre walking speed","unit":"m/s","definition":"Walk the marked 20 m as fast as safely possible. Use the rapid trial field for the same clinic visit. Never fill it with the usual speed.","decision":"alias","metric":6860}
@@ -3153,7 +3153,7 @@
 {"entry":8209,"raw":10046,"name":"Malnutrition Universal Screening Tool (MUST)","unit":"points","definition":"An acute illness score depends on whether the person is judged likely to take no nutrition for more than five days. That prediction enters the score.","decision":"rating"}
 {"entry":8210,"raw":10047,"name":"Nutritional Risk Screening 2002 (NRS-2002)","unit":"points","definition":"Scoring combines estimates of reduced intake and clinical judgments about the severity of disease.","decision":"rating"}
 {"entry":8211,"raw":10048,"name":"Mini Nutritional Assessment Short Form (MNA-SF)","unit":"points","definition":"The abbreviated form asks about reduced intake, subjective stress and other judgments. Summing those responses still includes personal assessments.","decision":"rating"}
-{"entry":8212,"raw":10049,"name":"Geriatric Nutritional Risk Index with BMI 22 as reference","unit":"points","definition":"The reference weight is 22 × height in metres squared. It represents the same nutritional screening construct, but it can change the contribution of body weight. We use the original Lorentz equation and do not combine index values across these definitions.","decision":"alias","metric":7482}
+{"entry":8212,"raw":10049,"name":"Geriatric Nutritional Risk Index with BMI 22 as reference","unit":"points","definition":"14.89 × serum albumin (g/dL) + 41.7 × min(1, weight / reference weight). Reference weight in kg equals 22 times the square of height in metres.","decision":"retain","metric":7569}
 {"entry":8213,"raw":10084,"name":"Fasting insulin resistance index (FIRI)","unit":"index","definition":"Fasting insulin (µIU/mL) × fasting plasma glucose (mmol/L) / 25. This is 0.9 times the original HOMA-IR.","decision":"alias","metric":6603}
 {"entry":8214,"raw":10085,"name":"Meal frequency","unit":"meals/day","definition":"Number of meals in a complete day, using one rule for snacks.","decision":"retain","metric":7485}
 {"entry":8215,"raw":10086,"name":"Time between meals","unit":"hours","definition":"Elapsed time from the start of one meal to the next.","decision":"retain","metric":7486}
@@ -3200,9 +3200,9 @@
 {"entry":8256,"raw":10127,"name":"Running average of morning body weight","unit":"kg","definition":"Average standardized morning weights over a stated rolling interval. This estimates the current level more smoothly. It is neither change in kilograms nor variation around a mean.","decision":"alias","metric":19}
 {"entry":8257,"raw":10128,"name":"Unflexed upper arm girth","unit":"cm","definition":"Use the same mid-arm landmark with the arm relaxed. A contracted upper arm has a separate protocol.","decision":"alias","metric":28}
 {"entry":8258,"raw":10129,"name":"Iliac crest skinfold","unit":"mm","definition":"Use the site just above the iliac crest. Some protocols use suprailiac to refer to another landmark. Keep the anterior supraspinale site separate.","decision":"alias","metric":447}
-{"entry":8259,"raw":10130,"name":"Body fat percentage from underwater weighing","unit":"%","definition":"Estimate density from displaced water allowing for residual air, then apply the stated fat conversion. Keep separate from tape readings.","decision":"alias","metric":6636}
-{"entry":8260,"raw":10131,"name":"Body fat percentage by air displacement plethysmography","unit":"%","definition":"Estimate body volume by displaced air in a chamber and derive the fat fraction. Bod Pod is an instrument for this protocol.","decision":"alias","metric":6636}
-{"entry":8261,"raw":10132,"name":"Body fat percentage by foot-to-foot impedance","unit":"%","definition":"The scale estimates fatness from impedance and personal inputs. A proprietary or age-dependent algorithm is not eligible for scoring. Do not substitute a scale reading for a tape estimate.","decision":"alias","metric":6636}
+{"entry":8259,"raw":10130,"name":"Body fat percentage from underwater weighing","unit":"%","definition":"Estimate density from displaced water allowing for residual air, then apply the stated fat conversion. Keep separate from tape readings.","decision":"retain","metric":7572}
+{"entry":8260,"raw":10131,"name":"Body fat percentage by air displacement plethysmography","unit":"%","definition":"Estimate body volume by displaced air in a chamber and derive the fat fraction. Bod Pod is an instrument for this protocol.","decision":"retain","metric":7573}
+{"entry":8261,"raw":10132,"name":"Body fat percentage by foot-to-foot impedance","unit":"%","definition":"The scale estimates fatness from impedance and personal inputs. A proprietary or age-dependent algorithm is not eligible for scoring. Do not substitute a scale reading for a tape estimate.","decision":"alias","metric":33}
 {"entry":8262,"raw":10133,"name":"Fat mass from relative fat mass","unit":"kg","definition":"Multiply measured weight in kilograms by the age-free relative fat mass percentage divided by 100. The percentage uses height, waist circumference and sex. A scan and an estimate remain different methods.","decision":"retain","metric":237}
 {"entry":8263,"raw":10134,"name":"Fat mass index from relative fat mass","unit":"kg/m²","definition":"Divide fat mass estimated from weight and relative fat mass by measured height in metres squared. Do not use a DXA reference range for this estimate.","decision":"retain","metric":6635}
 {"entry":8264,"raw":10135,"name":"Flexed upper arm circumference","unit":"cm","definition":"Maximum circumference of the flexed and contracted upper arm, with a consistent elbow angle. Keep separate from a relaxed mid-arm girth.","decision":"retain","metric":7521}
@@ -3248,7 +3248,7 @@
 {"entry":8304,"raw":10176,"name":"Maximum slope of the UVA1 skin response","unit":"index change per log dose unit","definition":"Steepest part of the fitted erythema index curve against log dose under a common protocol, log scale, site and assessment time. A steep response and a low threshold need not coincide.","decision":"retain","metric":7558}
 {"entry":8305,"raw":10177,"name":"Time since quitting smoking","unit":"years","definition":"Elapsed time since the last cessation of smoking in a former smoker. The adult nicotine score in Life’s Essential 8 groups this duration into bands.","decision":"retain","metric":7559}
 {"entry":8306,"raw":10178,"name":"Years spent exercising","unit":"years","definition":"Study definition based on training history. Sum non-overlapping periods of regular exercise from a dated training history. Exclude inactive gaps.","decision":"retain","metric":7560}
-{"entry":8307,"raw":10179,"name":"Seven-night mean of overnight RMSSD","unit":"ms","definition":"Study protocol. Average seven nightly RMSSD values with the same artifact and recording rules. This specifies a baseline method. It does not make overnight readings interchangeable with a daytime recording.","decision":"alias","metric":6462}
+{"entry":8307,"raw":10179,"name":"Seven-night mean of overnight RMSSD","unit":"ms","definition":"Average the seven nightly root mean square successive differences of normal beat intervals during sleep. A resting daytime recording cannot supply this result.","decision":"retain","metric":7575}
 {"entry":8308,"raw":10180,"name":"Seven-night change in overnight RMSSD","unit":"ms","definition":"Study contrast using the same nightly recordings. Subtract the first night’s RMSSD from the seventh. This difference is our definition, not a manufacturer output.","decision":"retain","metric":7561}
 {"entry":8309,"raw":10181,"name":"Change in mean home systolic blood pressure","unit":"mmHg","definition":"Study contrast. Subtract the earlier home average from the later one, using the same cuff, posture and schedule over both monitoring periods. Record the interval. The source describes the underlying readings.","decision":"retain","metric":7562}
 {"entry":8310,"raw":10182,"name":"Change in mean home diastolic blood pressure","unit":"mmHg","definition":"Study contrast. Subtract the earlier home average from the later one, using the same cuff, posture and schedule over both monitoring periods. Record the interval. The source describes the underlying readings.","decision":"retain","metric":7563}

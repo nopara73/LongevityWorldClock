@@ -60,6 +60,9 @@ def linkage(frame, x, w, primary, metrics, searches, extra=None):
                     total=int(chosen.sum()),
                     individual_only=int((chosen & ~shared).sum()),
                     development=int(size.get("development", 0)),
+                    development_deaths=int(
+                        chosen_frame.loc[chosen & labels.eq("development"), "dead"].sum()
+                    ),
                     audit=int(size.get("audit", 0)),
                     later=int(size.get("later", 0)),
                     waves=waves,

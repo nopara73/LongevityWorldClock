@@ -6,6 +6,10 @@ Add every measurement discovered at any stage to the starting inventory, includi
 
 Generate current numbers from the released evidence and results wherever they appear. Release checks must compare the README, paper, calculator, reader and appendices with those records. Fail the release on disagreement. In archived comparisons, label both releases explicitly. Distinguish changes between editions from exclusions within an edition. Account separately for changes in counting units, grouping, splits and aliases. Verify both accounts against the underlying IDs.
 
+## Step 2 identities
+
+Keep direct readings of the same quantity and exact changes of scale together. Screen an estimate separately when its inputs, assumptions or protocol supply different information or can change the ordering of people. Sharing a name or a unit does not make equations interchangeable. Record the [basis of each estimate](estimates.md) and follow it through every applicable filter on its own evidence. Check shared inputs, equivalence, eligibility and overlap again before counting statistical tests or fitting panels.
+
 ## Screening
 
 Run the filters in the published order. After inventory and definitions, check age dependency, personal history, progression, volition, modifiability, access, recommended use and dedicated reviews in sequence. Require an explicit decision for every measurement that reaches each filter. Step 11 requires usable linked measurements, ages at measurement, sex, mortality status and follow-up time. Never filter on an age trend, peak or reversal. When the order changes, reassess newly reached measurements and retain the old evidence.

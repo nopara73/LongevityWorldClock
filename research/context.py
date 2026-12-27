@@ -197,6 +197,7 @@ PROTOCOL = {
     7235: "Total serum calcium in mg/dL plus 0.8 times (4 minus albumin in g/dL).",
     7414: "Difference between repeated resting systolic and diastolic arm-cuff means.",
     7479: "Within-person SD of visual reaction times in the same examination.",
+    7569: "14.89 times serum albumin in g/dL plus 41.7 times BMI divided by 22 kg/m², with that ratio capped at one.",
     7482: "14.89 times serum albumin in g/dL plus 41.7 times weight divided by Lorentz reference weight, with that ratio capped at one.",
     7483: "Integer sum of points for ranges of albumin, lymphocytes and total cholesterol. Lower concentrations add points.",
 }

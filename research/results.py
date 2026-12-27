@@ -34,13 +34,18 @@ FIELDS = (
 )
 SHARED = {6636: 31}
 
-# Changes to early eligibility can narrow the original acquisition register
-# before a new clock is fitted. Bind each input to the screening release.
+# Bind identities, aliases, independent estimates and their acquisition register
+# to the screening release before updating the joint models.
 CATALOGUE = (
     *(
         EVIDENCE / f"{key}.jsonl"
         for key in (
             "inventory",
+            "quantification",
+            "methods",
+            "estimators",
+            "other_names",
+            "reconciliation",
             "decisions",
             "rationales",
             "routes",
@@ -51,6 +56,7 @@ CATALOGUE = (
         )
     ),
     RESULTS / "screen.json",
+    RESULTS / "methods.json",
     RESULTS / "availability.json",
 )
 
@@ -172,6 +178,12 @@ def seal():
             HERE.parent / "lwc" / (v + ".py")
             for v in (
                 "measure",
+                "catalogue",
+                "methods",
+                "age",
+                "assays",
+                "inputs",
+                "backfill",
                 "clinical",
                 "splits",
                 "cohorts",

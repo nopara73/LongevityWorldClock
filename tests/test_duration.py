@@ -322,8 +322,13 @@ def test_sleep_choices_stop_before_linkage_and_never_enter_the_test_family():
     tests = read_json(DATA / "screening.json")["tests"]
     assert changed.isdisjoint(t["metric"] for t in tests)
     expected = read_json(ROOT / "provenance/sleep-review-plan.json")
-    for run in reviews:
-        assert plan(run[k, 2]["batch"] for k in (1454, 7085)) == expected
+    # The original two approvals belong to the edition where both findings
+    # qualified. They are no longer eligible in women after expanding the tests.
+    for name, run in zip(("judgments", "repeat"), reviews, strict=True):
+        archive = ROOT / "provenance" / f"superseded-step-13-estimates-{name}.jsonl"
+        assert plan(json.loads(line) for line in archive.read_text("utf8").splitlines()) == expected
+        assert set(run).isdisjoint({(1454, 2), (7085, 2)})
+        assert {(7085, 1), (7569, 1), (7569, 2)} <= run.keys()
 
 
 def test_exact_result_access_and_ingredient_closure():
@@ -682,3 +687,33 @@ def test_population_differences_are_eligible_signals():
     out = search(f, draws=99, seed=125)
     assert out["p"] == 0.01 and out["exchange"]["between"] > 0
     assert out["winning"]["partial"] > 0.65
+
+
+def test_estimates_with_new_information_have_independent_decisions():
+    from lwc.catalogue import replay
+    from lwc.files import lines
+    from lwc.methods import identity_map, validate_estimators
+    from research.intake import baseline
+
+    _, stages, _ = replay()
+    groups = lines("estimators")
+    readings = {row["metric"] for g in groups for row in g["estimates"]}
+    assert readings <= stages[1]
+    assert {6636, 6698, 6699, 6706, 116, 7482, 7569, 93, 1224, 1229, 1230} <= readings
+    proposals = lines("quantification")
+    mapping = identity_map(proposals)
+    assert set(mapping).isdisjoint(readings)
+    assert mapping[558] == 9 and mapping[6637] == 31
+    entries = {r["entry"]: r for r in proposals}
+    entry = next(
+        i for i, r in entries.items() if r.get("metric") == 6698 and r["decision"] == "retain"
+    )
+    assert entries[entry]["raw"] == 8446
+    with pytest.raises(ValueError, match="merged estimate"):
+        validate_estimators(
+            {**entries, entry: dict(entries[entry], decision="alias", metric=6636)}, groups
+        )
+    assert 6698 in stages[8] - stages[9] and 6699 in stages[9]
+    linked = baseline()
+    assert all((k, s) in linked for k in (93, 1224, 1229, 1230, 7482, 7569) for s in (1, 2))
+    assert {6698, 6699}.isdisjoint(k for k, _ in linked)

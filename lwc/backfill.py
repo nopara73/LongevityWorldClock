@@ -104,7 +104,9 @@ def reconcile(inventory, proposals):
     # Grouped imports keep their original public IDs. A citation to a grouped
     # row is not a discovery and must not put the row back into the numerator.
     group = lines("grouped")
-    reserved = {r["seed"]["raw"] for r in group}
+    # The source audit adds six public IDs to the base inventory at publication.
+    # Reserve them before allocating new backfilled names in the base ledger.
+    reserved = {r["seed"]["raw"] for r in group} | set(range(10184, 10190))
     archived = {r["current"]["metric"] for r in group if "current" in r}
     original = {spelling(r["name"]) for r in seeds.values()}
     original.update(spelling(row["seed"]["name"]) for row in group)

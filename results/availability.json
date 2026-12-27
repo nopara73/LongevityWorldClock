@@ -12,6 +12,7 @@
         "total": 38757,
         "individual_only": 0,
         "development": 23936,
+        "development_deaths": 6126,
         "audit": 10216,
         "later": 4605,
         "waves": {
@@ -41,6 +42,7 @@
         "total": 42875,
         "individual_only": 0,
         "development": 26612,
+        "development_deaths": 4945,
         "audit": 11358,
         "later": 4905,
         "waves": {
@@ -80,6 +82,7 @@
         "total": 38649,
         "individual_only": 0,
         "development": 23867,
+        "development_deaths": 6098,
         "audit": 10190,
         "later": 4592,
         "waves": {
@@ -109,6 +112,7 @@
         "total": 42713,
         "individual_only": 0,
         "development": 26508,
+        "development_deaths": 4922,
         "audit": 11319,
         "later": 4886,
         "waves": {
@@ -148,6 +152,7 @@
         "total": 33907,
         "individual_only": 0,
         "development": 20544,
+        "development_deaths": 5092,
         "audit": 8713,
         "later": 4650,
         "waves": {
@@ -172,6 +177,7 @@
         "total": 36824,
         "individual_only": 0,
         "development": 22346,
+        "development_deaths": 4085,
         "audit": 9521,
         "later": 4957,
         "waves": {
@@ -206,6 +212,7 @@
         "total": 4204,
         "individual_only": 0,
         "development": 2910,
+        "development_deaths": 1414,
         "audit": 1294,
         "later": 0,
         "waves": {
@@ -219,6 +226,7 @@
         "total": 6385,
         "individual_only": 0,
         "development": 4470,
+        "development_deaths": 1282,
         "audit": 1915,
         "later": 0,
         "waves": {
@@ -242,6 +250,7 @@
         "total": 74,
         "individual_only": 0,
         "development": 52,
+        "development_deaths": 11,
         "audit": 22,
         "later": 0,
         "waves": {
@@ -256,6 +265,7 @@
         "total": 67,
         "individual_only": 0,
         "development": 48,
+        "development_deaths": 3,
         "audit": 19,
         "later": 0,
         "waves": {
@@ -280,6 +290,7 @@
         "total": 246,
         "individual_only": 0,
         "development": 169,
+        "development_deaths": 39,
         "audit": 77,
         "later": 0,
         "waves": {
@@ -293,6 +304,7 @@
         "total": 90,
         "individual_only": 0,
         "development": 56,
+        "development_deaths": 11,
         "audit": 34,
         "later": 0,
         "waves": {
@@ -316,6 +328,7 @@
         "total": 0,
         "individual_only": 0,
         "development": 0,
+        "development_deaths": 0,
         "audit": 0,
         "later": 0,
         "waves": {}
@@ -327,6 +340,7 @@
         "total": 0,
         "individual_only": 0,
         "development": 0,
+        "development_deaths": 0,
         "audit": 0,
         "later": 0,
         "waves": {}
@@ -348,6 +362,7 @@
         "total": 0,
         "individual_only": 0,
         "development": 0,
+        "development_deaths": 0,
         "audit": 0,
         "later": 0,
         "waves": {}
@@ -359,6 +374,7 @@
         "total": 0,
         "individual_only": 0,
         "development": 0,
+        "development_deaths": 0,
         "audit": 0,
         "later": 0,
         "waves": {}
@@ -380,6 +396,7 @@
         "total": 45264,
         "individual_only": 0,
         "development": 28431,
+        "development_deaths": 7566,
         "audit": 12099,
         "later": 4734,
         "waves": {
@@ -414,6 +431,7 @@
         "total": 50427,
         "individual_only": 0,
         "development": 31737,
+        "development_deaths": 6089,
         "audit": 13567,
         "later": 5123,
         "waves": {
@@ -458,6 +476,7 @@
         "total": 31730,
         "individual_only": 0,
         "development": 19036,
+        "development_deaths": 4487,
         "audit": 8122,
         "later": 4572,
         "waves": {
@@ -484,6 +503,7 @@
         "total": 35050,
         "individual_only": 0,
         "development": 21220,
+        "development_deaths": 3742,
         "audit": 8981,
         "later": 4849,
         "waves": {
@@ -520,6 +540,7 @@
         "total": 11603,
         "individual_only": 0,
         "development": 6551,
+        "development_deaths": 2446,
         "audit": 2809,
         "later": 2243,
         "waves": {
@@ -537,6 +558,7 @@
         "total": 13528,
         "individual_only": 0,
         "development": 7843,
+        "development_deaths": 2244,
         "audit": 3318,
         "later": 2367,
         "waves": {
@@ -564,6 +586,7 @@
         "total": 0,
         "individual_only": 0,
         "development": 0,
+        "development_deaths": 0,
         "audit": 0,
         "later": 0,
         "waves": {}
@@ -575,6 +598,7 @@
         "total": 0,
         "individual_only": 0,
         "development": 0,
+        "development_deaths": 0,
         "audit": 0,
         "later": 0,
         "waves": {}
@@ -596,6 +620,7 @@
         "total": 0,
         "individual_only": 0,
         "development": 0,
+        "development_deaths": 0,
         "audit": 0,
         "later": 0,
         "waves": {}
@@ -607,6 +632,7 @@
         "total": 0,
         "individual_only": 0,
         "development": 0,
+        "development_deaths": 0,
         "audit": 0,
         "later": 0,
         "waves": {}
@@ -628,6 +654,7 @@
         "total": 47868,
         "individual_only": 2833,
         "development": 30265,
+        "development_deaths": 7770,
         "audit": 12874,
         "later": 4729,
         "waves": {
@@ -665,6 +692,7 @@
         "total": 52662,
         "individual_only": 2450,
         "development": 33277,
+        "development_deaths": 6187,
         "audit": 14267,
         "later": 5118,
         "waves": {
@@ -712,6 +740,7 @@
         "total": 41225,
         "individual_only": 0,
         "development": 25665,
+        "development_deaths": 7089,
         "audit": 10956,
         "later": 4604,
         "waves": {
@@ -739,6 +768,7 @@
         "total": 47588,
         "individual_only": 0,
         "development": 29951,
+        "development_deaths": 5877,
         "audit": 12718,
         "later": 4919,
         "waves": {
@@ -776,6 +806,7 @@
         "total": 14724,
         "individual_only": 0,
         "development": 10241,
+        "development_deaths": 3297,
         "audit": 4483,
         "later": 0,
         "waves": {
@@ -793,6 +824,7 @@
         "total": 16383,
         "individual_only": 0,
         "development": 11520,
+        "development_deaths": 2808,
         "audit": 4863,
         "later": 0,
         "waves": {
@@ -820,6 +852,7 @@
         "total": 9830,
         "individual_only": 0,
         "development": 6867,
+        "development_deaths": 1725,
         "audit": 2963,
         "later": 0,
         "waves": {
@@ -838,6 +871,7 @@
         "total": 11371,
         "individual_only": 0,
         "development": 8038,
+        "development_deaths": 1410,
         "audit": 3333,
         "later": 0,
         "waves": {
@@ -866,6 +900,7 @@
         "total": 31649,
         "individual_only": 0,
         "development": 18986,
+        "development_deaths": 4462,
         "audit": 8096,
         "later": 4567,
         "waves": {
@@ -892,6 +927,7 @@
         "total": 34980,
         "individual_only": 0,
         "development": 21173,
+        "development_deaths": 3711,
         "audit": 8961,
         "later": 4846,
         "waves": {
@@ -928,6 +964,7 @@
         "total": 11579,
         "individual_only": 0,
         "development": 6539,
+        "development_deaths": 2439,
         "audit": 2804,
         "later": 2236,
         "waves": {
@@ -945,6 +982,7 @@
         "total": 13494,
         "individual_only": 0,
         "development": 7831,
+        "development_deaths": 2237,
         "audit": 3312,
         "later": 2351,
         "waves": {
@@ -972,6 +1010,7 @@
         "total": 31483,
         "individual_only": 0,
         "development": 18867,
+        "development_deaths": 4402,
         "audit": 8054,
         "later": 4562,
         "waves": {
@@ -998,6 +1037,7 @@
         "total": 34810,
         "individual_only": 0,
         "development": 21043,
+        "development_deaths": 3662,
         "audit": 8922,
         "later": 4845,
         "waves": {
@@ -1034,6 +1074,7 @@
         "total": 0,
         "individual_only": 0,
         "development": 0,
+        "development_deaths": 0,
         "audit": 0,
         "later": 0,
         "waves": {}
@@ -1045,6 +1086,7 @@
         "total": 0,
         "individual_only": 0,
         "development": 0,
+        "development_deaths": 0,
         "audit": 0,
         "later": 0,
         "waves": {}
@@ -1066,6 +1108,7 @@
         "total": 0,
         "individual_only": 0,
         "development": 0,
+        "development_deaths": 0,
         "audit": 0,
         "later": 0,
         "waves": {}
@@ -1077,6 +1120,7 @@
         "total": 0,
         "individual_only": 0,
         "development": 0,
+        "development_deaths": 0,
         "audit": 0,
         "later": 0,
         "waves": {}
@@ -1098,6 +1142,7 @@
         "total": 6671,
         "individual_only": 59,
         "development": 4678,
+        "development_deaths": 652,
         "audit": 1993,
         "later": 0,
         "waves": {
@@ -1117,6 +1162,7 @@
         "total": 7444,
         "individual_only": 53,
         "development": 5228,
+        "development_deaths": 558,
         "audit": 2216,
         "later": 0,
         "waves": {
@@ -1146,6 +1192,7 @@
         "total": 0,
         "individual_only": 0,
         "development": 0,
+        "development_deaths": 0,
         "audit": 0,
         "later": 0,
         "waves": {}
@@ -1157,6 +1204,7 @@
         "total": 0,
         "individual_only": 0,
         "development": 0,
+        "development_deaths": 0,
         "audit": 0,
         "later": 0,
         "waves": {}
@@ -1178,6 +1226,7 @@
         "total": 0,
         "individual_only": 0,
         "development": 0,
+        "development_deaths": 0,
         "audit": 0,
         "later": 0,
         "waves": {}
@@ -1189,6 +1238,7 @@
         "total": 0,
         "individual_only": 0,
         "development": 0,
+        "development_deaths": 0,
         "audit": 0,
         "later": 0,
         "waves": {}
@@ -1210,6 +1260,7 @@
         "total": 0,
         "individual_only": 0,
         "development": 0,
+        "development_deaths": 0,
         "audit": 0,
         "later": 0,
         "waves": {}
@@ -1221,6 +1272,7 @@
         "total": 0,
         "individual_only": 0,
         "development": 0,
+        "development_deaths": 0,
         "audit": 0,
         "later": 0,
         "waves": {}
@@ -1242,6 +1294,7 @@
         "total": 0,
         "individual_only": 0,
         "development": 0,
+        "development_deaths": 0,
         "audit": 0,
         "later": 0,
         "waves": {}
@@ -1253,6 +1306,7 @@
         "total": 0,
         "individual_only": 0,
         "development": 0,
+        "development_deaths": 0,
         "audit": 0,
         "later": 0,
         "waves": {}
@@ -1274,6 +1328,7 @@
         "total": 12750,
         "individual_only": 0,
         "development": 8898,
+        "development_deaths": 2328,
         "audit": 3852,
         "later": 0,
         "waves": {
@@ -1290,6 +1345,7 @@
         "total": 13769,
         "individual_only": 0,
         "development": 9614,
+        "development_deaths": 2022,
         "audit": 4155,
         "later": 0,
         "waves": {
@@ -1316,6 +1372,7 @@
         "total": 12566,
         "individual_only": 0,
         "development": 8762,
+        "development_deaths": 2298,
         "audit": 3804,
         "later": 0,
         "waves": {
@@ -1332,6 +1389,7 @@
         "total": 13601,
         "individual_only": 0,
         "development": 9501,
+        "development_deaths": 2005,
         "audit": 4100,
         "later": 0,
         "waves": {
@@ -1358,6 +1416,7 @@
         "total": 12378,
         "individual_only": 0,
         "development": 8635,
+        "development_deaths": 2285,
         "audit": 3743,
         "later": 0,
         "waves": {
@@ -1374,6 +1433,7 @@
         "total": 13486,
         "individual_only": 0,
         "development": 9418,
+        "development_deaths": 2001,
         "audit": 4068,
         "later": 0,
         "waves": {
@@ -1400,6 +1460,7 @@
         "total": 13117,
         "individual_only": 0,
         "development": 9159,
+        "development_deaths": 2569,
         "audit": 3958,
         "later": 0,
         "waves": {
@@ -1417,6 +1478,7 @@
         "total": 14289,
         "individual_only": 0,
         "development": 9995,
+        "development_deaths": 2245,
         "audit": 4294,
         "later": 0,
         "waves": {
@@ -1444,6 +1506,7 @@
         "total": 14473,
         "individual_only": 0,
         "development": 8690,
+        "development_deaths": 2112,
         "audit": 3734,
         "later": 2049,
         "waves": {
@@ -1468,6 +1531,7 @@
         "total": 15973,
         "individual_only": 0,
         "development": 9731,
+        "development_deaths": 1664,
         "audit": 4031,
         "later": 2211,
         "waves": {
@@ -1502,6 +1566,7 @@
         "total": 0,
         "individual_only": 0,
         "development": 0,
+        "development_deaths": 0,
         "audit": 0,
         "later": 0,
         "waves": {}
@@ -1513,6 +1578,7 @@
         "total": 0,
         "individual_only": 0,
         "development": 0,
+        "development_deaths": 0,
         "audit": 0,
         "later": 0,
         "waves": {}
@@ -1534,6 +1600,7 @@
         "total": 32057,
         "individual_only": 13,
         "development": 19262,
+        "development_deaths": 4604,
         "audit": 8230,
         "later": 4565,
         "waves": {
@@ -1562,6 +1629,7 @@
         "total": 35721,
         "individual_only": 10,
         "development": 21644,
+        "development_deaths": 3865,
         "audit": 9150,
         "later": 4927,
         "waves": {
@@ -1600,6 +1668,7 @@
         "total": 0,
         "individual_only": 0,
         "development": 0,
+        "development_deaths": 0,
         "audit": 0,
         "later": 0,
         "waves": {}
@@ -1611,6 +1680,7 @@
         "total": 0,
         "individual_only": 0,
         "development": 0,
+        "development_deaths": 0,
         "audit": 0,
         "later": 0,
         "waves": {}
@@ -1632,6 +1702,7 @@
         "total": 0,
         "individual_only": 0,
         "development": 0,
+        "development_deaths": 0,
         "audit": 0,
         "later": 0,
         "waves": {}
@@ -1643,6 +1714,7 @@
         "total": 0,
         "individual_only": 0,
         "development": 0,
+        "development_deaths": 0,
         "audit": 0,
         "later": 0,
         "waves": {}
@@ -1664,6 +1736,7 @@
         "total": 0,
         "individual_only": 0,
         "development": 0,
+        "development_deaths": 0,
         "audit": 0,
         "later": 0,
         "waves": {}
@@ -1675,6 +1748,7 @@
         "total": 0,
         "individual_only": 0,
         "development": 0,
+        "development_deaths": 0,
         "audit": 0,
         "later": 0,
         "waves": {}
@@ -1696,6 +1770,7 @@
         "total": 14524,
         "individual_only": 0,
         "development": 8763,
+        "development_deaths": 2249,
         "audit": 3771,
         "later": 1990,
         "waves": {
@@ -1721,6 +1796,7 @@
         "total": 16271,
         "individual_only": 0,
         "development": 9978,
+        "development_deaths": 1850,
         "audit": 4119,
         "later": 2174,
         "waves": {
@@ -1756,6 +1832,7 @@
         "total": 35932,
         "individual_only": 10,
         "development": 22036,
+        "development_deaths": 5369,
         "audit": 9382,
         "later": 4514,
         "waves": {
@@ -1786,6 +1863,7 @@
         "total": 39562,
         "individual_only": 6,
         "development": 24362,
+        "development_deaths": 4298,
         "audit": 10336,
         "later": 4864,
         "waves": {
@@ -1826,6 +1904,7 @@
         "total": 41573,
         "individual_only": 10,
         "development": 25951,
+        "development_deaths": 7185,
         "audit": 11108,
         "later": 4514,
         "waves": {
@@ -1856,6 +1935,7 @@
         "total": 47405,
         "individual_only": 6,
         "development": 29889,
+        "development_deaths": 5849,
         "audit": 12652,
         "later": 4864,
         "waves": {
@@ -1896,6 +1976,7 @@
         "total": 35276,
         "individual_only": 0,
         "development": 21564,
+        "development_deaths": 5330,
         "audit": 9198,
         "later": 4514,
         "waves": {
@@ -1925,6 +2006,7 @@
         "total": 38720,
         "individual_only": 0,
         "development": 23786,
+        "development_deaths": 4268,
         "audit": 10070,
         "later": 4864,
         "waves": {
@@ -1963,6 +2045,7 @@
         "total": 15198,
         "individual_only": 0,
         "development": 9226,
+        "development_deaths": 2414,
         "audit": 3949,
         "later": 2023,
         "waves": {
@@ -1988,6 +2071,7 @@
         "total": 16752,
         "individual_only": 0,
         "development": 10316,
+        "development_deaths": 1938,
         "audit": 4247,
         "later": 2189,
         "waves": {
@@ -2023,6 +2107,7 @@
         "total": 9809,
         "individual_only": 0,
         "development": 6126,
+        "development_deaths": 1520,
         "audit": 2652,
         "later": 1031,
         "waves": {
@@ -2042,6 +2127,7 @@
         "total": 10183,
         "individual_only": 0,
         "development": 6403,
+        "development_deaths": 1194,
         "audit": 2688,
         "later": 1092,
         "waves": {
@@ -2071,6 +2157,7 @@
         "total": 41218,
         "individual_only": 20,
         "development": 25690,
+        "development_deaths": 6901,
         "audit": 10964,
         "later": 4564,
         "waves": {
@@ -2100,6 +2187,7 @@
         "total": 45088,
         "individual_only": 20,
         "development": 28164,
+        "development_deaths": 5463,
         "audit": 12000,
         "later": 4924,
         "waves": {
@@ -2139,6 +2227,7 @@
         "total": 39007,
         "individual_only": 18,
         "development": 24129,
+        "development_deaths": 6614,
         "audit": 10314,
         "later": 4564,
         "waves": {
@@ -2166,6 +2255,7 @@
         "total": 44479,
         "individual_only": 19,
         "development": 27776,
+        "development_deaths": 5427,
         "audit": 11779,
         "later": 4924,
         "waves": {
@@ -2203,6 +2293,7 @@
         "total": 37536,
         "individual_only": 20,
         "development": 23123,
+        "development_deaths": 6248,
         "audit": 9849,
         "later": 4564,
         "waves": {
@@ -2229,6 +2320,7 @@
         "total": 42564,
         "individual_only": 19,
         "development": 26419,
+        "development_deaths": 5083,
         "audit": 11221,
         "later": 4924,
         "waves": {
@@ -2265,6 +2357,7 @@
         "total": 37503,
         "individual_only": 0,
         "development": 23104,
+        "development_deaths": 6241,
         "audit": 9835,
         "later": 4564,
         "waves": {
@@ -2291,6 +2384,7 @@
         "total": 42535,
         "individual_only": 0,
         "development": 26397,
+        "development_deaths": 5077,
         "audit": 11214,
         "later": 4924,
         "waves": {
@@ -2327,6 +2421,7 @@
         "total": 37410,
         "individual_only": 0,
         "development": 23036,
+        "development_deaths": 6225,
         "audit": 9810,
         "later": 4564,
         "waves": {
@@ -2353,6 +2448,7 @@
         "total": 42434,
         "individual_only": 0,
         "development": 26322,
+        "development_deaths": 5067,
         "audit": 11188,
         "later": 4924,
         "waves": {
@@ -2389,6 +2485,7 @@
         "total": 38560,
         "individual_only": 0,
         "development": 23818,
+        "development_deaths": 6559,
         "audit": 10178,
         "later": 4564,
         "waves": {
@@ -2415,6 +2512,7 @@
         "total": 44035,
         "individual_only": 0,
         "development": 27462,
+        "development_deaths": 5377,
         "audit": 11649,
         "later": 4924,
         "waves": {
@@ -2451,6 +2549,7 @@
         "total": 29157,
         "individual_only": 20,
         "development": 17196,
+        "development_deaths": 4112,
         "audit": 7397,
         "later": 4564,
         "waves": {
@@ -2475,6 +2574,7 @@
         "total": 31794,
         "individual_only": 19,
         "development": 18899,
+        "development_deaths": 3422,
         "audit": 7971,
         "later": 4924,
         "waves": {
@@ -2509,6 +2609,7 @@
         "total": 29221,
         "individual_only": 20,
         "development": 17244,
+        "development_deaths": 4122,
         "audit": 7413,
         "later": 4564,
         "waves": {
@@ -2534,6 +2635,7 @@
         "total": 31851,
         "individual_only": 19,
         "development": 18940,
+        "development_deaths": 3424,
         "audit": 7987,
         "later": 4924,
         "waves": {
@@ -2569,6 +2671,7 @@
         "total": 38751,
         "individual_only": 20,
         "development": 23951,
+        "development_deaths": 6523,
         "audit": 10236,
         "later": 4564,
         "waves": {
@@ -2597,6 +2700,7 @@
         "total": 44160,
         "individual_only": 19,
         "development": 27514,
+        "development_deaths": 5338,
         "audit": 11722,
         "later": 4924,
         "waves": {
@@ -2635,6 +2739,7 @@
         "total": 37520,
         "individual_only": 16,
         "development": 23096,
+        "development_deaths": 5789,
         "audit": 9925,
         "later": 4499,
         "waves": {
@@ -2674,6 +2779,7 @@
         "total": 41115,
         "individual_only": 19,
         "development": 25489,
+        "development_deaths": 4725,
         "audit": 10776,
         "later": 4850,
         "waves": {
@@ -2723,6 +2829,7 @@
         "total": 30561,
         "individual_only": 16,
         "development": 18225,
+        "development_deaths": 4350,
         "audit": 7837,
         "later": 4499,
         "waves": {
@@ -2750,6 +2857,7 @@
         "total": 33506,
         "individual_only": 19,
         "development": 20178,
+        "development_deaths": 3574,
         "audit": 8480,
         "later": 4848,
         "waves": {
@@ -2787,6 +2895,7 @@
         "total": 30963,
         "individual_only": 15,
         "development": 18490,
+        "development_deaths": 4414,
         "audit": 7974,
         "later": 4499,
         "waves": {
@@ -2814,6 +2923,7 @@
         "total": 33232,
         "individual_only": 19,
         "development": 19965,
+        "development_deaths": 3566,
         "audit": 8414,
         "later": 4853,
         "waves": {
@@ -2851,6 +2961,7 @@
         "total": 30742,
         "individual_only": 15,
         "development": 18336,
+        "development_deaths": 4411,
         "audit": 7909,
         "later": 4497,
         "waves": {
@@ -2877,6 +2988,7 @@
         "total": 33082,
         "individual_only": 19,
         "development": 19868,
+        "development_deaths": 3564,
         "audit": 8362,
         "later": 4852,
         "waves": {
@@ -2913,6 +3025,7 @@
         "total": 28801,
         "individual_only": 15,
         "development": 16994,
+        "development_deaths": 4040,
         "audit": 7308,
         "later": 4499,
         "waves": {
@@ -2937,6 +3050,7 @@
         "total": 31252,
         "individual_only": 19,
         "development": 18587,
+        "development_deaths": 3350,
         "audit": 7812,
         "later": 4853,
         "waves": {
@@ -2971,6 +3085,7 @@
         "total": 28766,
         "individual_only": 16,
         "development": 16975,
+        "development_deaths": 4037,
         "audit": 7292,
         "later": 4499,
         "waves": {
@@ -2995,6 +3110,7 @@
         "total": 31220,
         "individual_only": 20,
         "development": 18565,
+        "development_deaths": 3346,
         "audit": 7805,
         "later": 4850,
         "waves": {
@@ -3029,6 +3145,7 @@
         "total": 31567,
         "individual_only": 24,
         "development": 18903,
+        "development_deaths": 4722,
         "audit": 8165,
         "later": 4499,
         "waves": {
@@ -3054,6 +3171,7 @@
         "total": 34452,
         "individual_only": 19,
         "development": 20846,
+        "development_deaths": 3883,
         "audit": 8756,
         "later": 4850,
         "waves": {
@@ -3089,6 +3207,7 @@
         "total": 29912,
         "individual_only": 0,
         "development": 17644,
+        "development_deaths": 4183,
         "audit": 7576,
         "later": 4692,
         "waves": {
@@ -3112,6 +3231,7 @@
         "total": 32624,
         "individual_only": 0,
         "development": 19370,
+        "development_deaths": 3445,
         "audit": 8190,
         "later": 5064,
         "waves": {
@@ -3145,6 +3265,7 @@
         "total": 29492,
         "individual_only": 23,
         "development": 17479,
+        "development_deaths": 4174,
         "audit": 7515,
         "later": 4498,
         "waves": {
@@ -3171,6 +3292,7 @@
         "total": 31509,
         "individual_only": 18,
         "development": 18748,
+        "development_deaths": 3382,
         "audit": 7909,
         "later": 4852,
         "waves": {
@@ -3207,6 +3329,7 @@
         "total": 29481,
         "individual_only": 23,
         "development": 17477,
+        "development_deaths": 4174,
         "audit": 7514,
         "later": 4490,
         "waves": {
@@ -3233,6 +3356,7 @@
         "total": 31502,
         "individual_only": 18,
         "development": 18747,
+        "development_deaths": 3382,
         "audit": 7908,
         "later": 4847,
         "waves": {
@@ -3269,6 +3393,7 @@
         "total": 28790,
         "individual_only": 23,
         "development": 16993,
+        "development_deaths": 4041,
         "audit": 7300,
         "later": 4497,
         "waves": {
@@ -3293,6 +3418,7 @@
         "total": 31238,
         "individual_only": 16,
         "development": 18575,
+        "development_deaths": 3350,
         "audit": 7811,
         "later": 4852,
         "waves": {
@@ -3327,6 +3453,7 @@
         "total": 28783,
         "individual_only": 23,
         "development": 16985,
+        "development_deaths": 4039,
         "audit": 7299,
         "later": 4499,
         "waves": {
@@ -3351,6 +3478,7 @@
         "total": 31226,
         "individual_only": 16,
         "development": 18569,
+        "development_deaths": 3350,
         "audit": 7807,
         "later": 4850,
         "waves": {
@@ -3385,6 +3513,7 @@
         "total": 37852,
         "individual_only": 27,
         "development": 23347,
+        "development_deaths": 6436,
         "audit": 10006,
         "later": 4499,
         "waves": {
@@ -3414,6 +3543,7 @@
         "total": 42477,
         "individual_only": 21,
         "development": 26423,
+        "development_deaths": 5207,
         "audit": 11202,
         "later": 4852,
         "waves": {
@@ -3453,6 +3583,7 @@
         "total": 33523,
         "individual_only": 12,
         "development": 20275,
+        "development_deaths": 5564,
         "audit": 8752,
         "later": 4496,
         "waves": {
@@ -3479,6 +3610,7 @@
         "total": 37665,
         "individual_only": 7,
         "development": 23072,
+        "development_deaths": 4626,
         "audit": 9744,
         "later": 4849,
         "waves": {
@@ -3515,6 +3647,7 @@
         "total": 25930,
         "individual_only": 3,
         "development": 15010,
+        "development_deaths": 3073,
         "audit": 6422,
         "later": 4498,
         "waves": {
@@ -3540,6 +3673,7 @@
         "total": 28046,
         "individual_only": 0,
         "development": 16322,
+        "development_deaths": 2496,
         "audit": 6872,
         "later": 4852,
         "waves": {
@@ -3574,6 +3708,7 @@
         "total": 14272,
         "individual_only": 10,
         "development": 8378,
+        "development_deaths": 3084,
         "audit": 3683,
         "later": 2211,
         "waves": {
@@ -3592,6 +3727,7 @@
         "total": 22748,
         "individual_only": 11,
         "development": 13376,
+        "development_deaths": 2752,
         "audit": 5613,
         "later": 3759,
         "waves": {
@@ -3625,6 +3761,7 @@
         "total": 32932,
         "individual_only": 9,
         "development": 19933,
+        "development_deaths": 5679,
         "audit": 8496,
         "later": 4503,
         "waves": {
@@ -3649,6 +3786,7 @@
         "total": 40740,
         "individual_only": 10,
         "development": 25203,
+        "development_deaths": 4796,
         "audit": 10679,
         "later": 4858,
         "waves": {
@@ -3685,6 +3823,7 @@
         "total": 20589,
         "individual_only": 8,
         "development": 12882,
+        "development_deaths": 4904,
         "audit": 5536,
         "later": 2171,
         "waves": {
@@ -3704,6 +3843,7 @@
         "total": 27697,
         "individual_only": 10,
         "development": 17798,
+        "development_deaths": 4273,
         "audit": 7546,
         "later": 2353,
         "waves": {
@@ -3735,6 +3875,7 @@
         "total": 20470,
         "individual_only": 0,
         "development": 12793,
+        "development_deaths": 4855,
         "audit": 5506,
         "later": 2171,
         "waves": {
@@ -3754,6 +3895,7 @@
         "total": 27555,
         "individual_only": 0,
         "development": 17704,
+        "development_deaths": 4233,
         "audit": 7498,
         "later": 2353,
         "waves": {
@@ -3784,6 +3926,7 @@
         "total": 26839,
         "individual_only": 0,
         "development": 15616,
+        "development_deaths": 3645,
         "audit": 6675,
         "later": 4548,
         "waves": {
@@ -3806,6 +3949,7 @@
         "total": 29119,
         "individual_only": 0,
         "development": 17035,
+        "development_deaths": 3032,
         "audit": 7187,
         "later": 4897,
         "waves": {
@@ -3838,6 +3982,7 @@
         "total": 14106,
         "individual_only": 0,
         "development": 9814,
+        "development_deaths": 2540,
         "audit": 4292,
         "later": 0,
         "waves": {
@@ -3857,6 +4002,7 @@
         "total": 15850,
         "individual_only": 0,
         "development": 11192,
+        "development_deaths": 2176,
         "audit": 4658,
         "later": 0,
         "waves": {
@@ -3886,6 +4032,7 @@
         "total": 28615,
         "individual_only": 0,
         "development": 17607,
+        "development_deaths": 4264,
         "audit": 7590,
         "later": 3418,
         "waves": {
@@ -3910,6 +4057,7 @@
         "total": 31623,
         "individual_only": 0,
         "development": 19227,
+        "development_deaths": 3500,
         "audit": 8120,
         "later": 4276,
         "waves": {
@@ -3944,6 +4092,7 @@
         "total": 4165,
         "individual_only": 21,
         "development": 2875,
+        "development_deaths": 1401,
         "audit": 1290,
         "later": 0,
         "waves": {
@@ -3958,6 +4107,7 @@
         "total": 6261,
         "individual_only": 18,
         "development": 4388,
+        "development_deaths": 1248,
         "audit": 1873,
         "later": 0,
         "waves": {
@@ -3982,6 +4132,7 @@
         "total": 3919,
         "individual_only": 0,
         "development": 2718,
+        "development_deaths": 1314,
         "audit": 1201,
         "later": 0,
         "waves": {
@@ -3995,6 +4146,7 @@
         "total": 5940,
         "individual_only": 0,
         "development": 4154,
+        "development_deaths": 1169,
         "audit": 1786,
         "later": 0,
         "waves": {
@@ -4018,6 +4170,7 @@
         "total": 12655,
         "individual_only": 12,
         "development": 8915,
+        "development_deaths": 2768,
         "audit": 3740,
         "later": 0,
         "waves": {
@@ -4038,6 +4191,7 @@
         "total": 13409,
         "individual_only": 15,
         "development": 9393,
+        "development_deaths": 2281,
         "audit": 4016,
         "later": 0,
         "waves": {
@@ -4068,6 +4222,7 @@
         "total": 4061,
         "individual_only": 0,
         "development": 2920,
+        "development_deaths": 424,
         "audit": 1141,
         "later": 0,
         "waves": {
@@ -4083,6 +4238,7 @@
         "total": 4153,
         "individual_only": 0,
         "development": 2911,
+        "development_deaths": 256,
         "audit": 1242,
         "later": 0,
         "waves": {
@@ -4108,6 +4264,7 @@
         "total": 6955,
         "individual_only": 0,
         "development": 3242,
+        "development_deaths": 229,
         "audit": 1403,
         "later": 2310,
         "waves": {
@@ -4123,6 +4280,7 @@
         "total": 7379,
         "individual_only": 0,
         "development": 3436,
+        "development_deaths": 173,
         "audit": 1449,
         "later": 2494,
         "waves": {
@@ -4148,6 +4306,7 @@
         "total": 6407,
         "individual_only": 0,
         "development": 1638,
+        "development_deaths": 91,
         "audit": 696,
         "later": 4073,
         "waves": {
@@ -4163,6 +4322,7 @@
         "total": 6883,
         "individual_only": 0,
         "development": 1729,
+        "development_deaths": 84,
         "audit": 748,
         "later": 4406,
         "waves": {
@@ -4188,6 +4348,7 @@
         "total": 2156,
         "individual_only": 0,
         "development": 1567,
+        "development_deaths": 274,
         "audit": 589,
         "later": 0,
         "waves": {
@@ -4201,6 +4362,7 @@
         "total": 2202,
         "individual_only": 0,
         "development": 1528,
+        "development_deaths": 160,
         "audit": 674,
         "later": 0,
         "waves": {
@@ -4224,6 +4386,7 @@
         "total": 0,
         "individual_only": 0,
         "development": 0,
+        "development_deaths": 0,
         "audit": 0,
         "later": 0,
         "waves": {}
@@ -4235,6 +4398,7 @@
         "total": 0,
         "individual_only": 0,
         "development": 0,
+        "development_deaths": 0,
         "audit": 0,
         "later": 0,
         "waves": {}
@@ -4256,6 +4420,7 @@
         "total": 0,
         "individual_only": 0,
         "development": 0,
+        "development_deaths": 0,
         "audit": 0,
         "later": 0,
         "waves": {}
@@ -4267,6 +4432,7 @@
         "total": 0,
         "individual_only": 0,
         "development": 0,
+        "development_deaths": 0,
         "audit": 0,
         "later": 0,
         "waves": {}
@@ -4288,6 +4454,7 @@
         "total": 0,
         "individual_only": 0,
         "development": 0,
+        "development_deaths": 0,
         "audit": 0,
         "later": 0,
         "waves": {}
@@ -4299,6 +4466,7 @@
         "total": 0,
         "individual_only": 0,
         "development": 0,
+        "development_deaths": 0,
         "audit": 0,
         "later": 0,
         "waves": {}
@@ -4320,6 +4488,7 @@
         "total": 1857,
         "individual_only": 0,
         "development": 1310,
+        "development_deaths": 655,
         "audit": 547,
         "later": 0,
         "waves": {
@@ -4333,6 +4502,7 @@
         "total": 2722,
         "individual_only": 0,
         "development": 1914,
+        "development_deaths": 572,
         "audit": 808,
         "later": 0,
         "waves": {
@@ -4356,6 +4526,7 @@
         "total": 2341,
         "individual_only": 0,
         "development": 1600,
+        "development_deaths": 386,
         "audit": 741,
         "later": 0,
         "waves": {
@@ -4369,6 +4540,7 @@
         "total": 2789,
         "individual_only": 0,
         "development": 1950,
+        "development_deaths": 350,
         "audit": 839,
         "later": 0,
         "waves": {
@@ -4392,6 +4564,7 @@
         "total": 29183,
         "individual_only": 0,
         "development": 20464,
+        "development_deaths": 6351,
         "audit": 8719,
         "later": 0,
         "waves": {
@@ -4415,6 +4588,7 @@
         "total": 33719,
         "individual_only": 0,
         "development": 23647,
+        "development_deaths": 5206,
         "audit": 10072,
         "later": 0,
         "waves": {
@@ -4448,6 +4622,7 @@
         "total": 6714,
         "individual_only": 0,
         "development": 4666,
+        "development_deaths": 1960,
         "audit": 2048,
         "later": 0,
         "waves": {
@@ -4461,6 +4636,7 @@
         "total": 7304,
         "individual_only": 0,
         "development": 5116,
+        "development_deaths": 1700,
         "audit": 2188,
         "later": 0,
         "waves": {
@@ -4484,6 +4660,7 @@
         "total": 31226,
         "individual_only": 0,
         "development": 21890,
+        "development_deaths": 6755,
         "audit": 9336,
         "later": 0,
         "waves": {
@@ -4507,6 +4684,7 @@
         "total": 35649,
         "individual_only": 0,
         "development": 25024,
+        "development_deaths": 5457,
         "audit": 10625,
         "later": 0,
         "waves": {
@@ -4540,6 +4718,7 @@
         "total": 6678,
         "individual_only": 0,
         "development": 4704,
+        "development_deaths": 1189,
         "audit": 1974,
         "later": 0,
         "waves": {
@@ -4557,6 +4736,7 @@
         "total": 0,
         "individual_only": 0,
         "development": 0,
+        "development_deaths": 0,
         "audit": 0,
         "later": 0,
         "waves": {}
@@ -4578,6 +4758,7 @@
         "total": 10431,
         "individual_only": 0,
         "development": 7310,
+        "development_deaths": 3018,
         "audit": 3121,
         "later": 0,
         "waves": {
@@ -4594,6 +4775,7 @@
         "total": 11378,
         "individual_only": 0,
         "development": 7942,
+        "development_deaths": 2466,
         "audit": 3436,
         "later": 0,
         "waves": {
@@ -4620,6 +4802,7 @@
         "total": 10562,
         "individual_only": 0,
         "development": 7401,
+        "development_deaths": 3090,
         "audit": 3161,
         "later": 0,
         "waves": {
@@ -4636,6 +4819,7 @@
         "total": 11530,
         "individual_only": 0,
         "development": 8073,
+        "development_deaths": 2539,
         "audit": 3457,
         "later": 0,
         "waves": {
@@ -4662,6 +4846,7 @@
         "total": 10615,
         "individual_only": 0,
         "development": 7441,
+        "development_deaths": 3121,
         "audit": 3174,
         "later": 0,
         "waves": {
@@ -4678,6 +4863,7 @@
         "total": 11579,
         "individual_only": 0,
         "development": 8101,
+        "development_deaths": 2558,
         "audit": 3478,
         "later": 0,
         "waves": {
@@ -4704,6 +4890,7 @@
         "total": 10434,
         "individual_only": 0,
         "development": 7312,
+        "development_deaths": 3020,
         "audit": 3122,
         "later": 0,
         "waves": {
@@ -4720,6 +4907,7 @@
         "total": 11379,
         "individual_only": 0,
         "development": 7943,
+        "development_deaths": 2467,
         "audit": 3436,
         "later": 0,
         "waves": {
@@ -4746,6 +4934,7 @@
         "total": 10086,
         "individual_only": 0,
         "development": 7081,
+        "development_deaths": 3018,
         "audit": 3005,
         "later": 0,
         "waves": {
@@ -4761,6 +4950,7 @@
         "total": 11314,
         "individual_only": 0,
         "development": 7918,
+        "development_deaths": 2512,
         "audit": 3396,
         "later": 0,
         "waves": {
@@ -4786,6 +4976,7 @@
         "total": 9186,
         "individual_only": 21,
         "development": 3269,
+        "development_deaths": 236,
         "audit": 1425,
         "later": 4492,
         "waves": {
@@ -4803,6 +4994,7 @@
         "total": 9787,
         "individual_only": 9,
         "development": 3475,
+        "development_deaths": 182,
         "audit": 1462,
         "later": 4850,
         "waves": {
@@ -4830,6 +5022,7 @@
         "total": 5670,
         "individual_only": 0,
         "development": 3940,
+        "development_deaths": 1382,
         "audit": 1730,
         "later": 0,
         "waves": {
@@ -4846,6 +5039,7 @@
         "total": 6328,
         "individual_only": 0,
         "development": 4490,
+        "development_deaths": 1176,
         "audit": 1838,
         "later": 0,
         "waves": {
@@ -4872,6 +5066,7 @@
         "total": 1757,
         "individual_only": 0,
         "development": 0,
+        "development_deaths": 0,
         "audit": 0,
         "later": 1757,
         "waves": {
@@ -4885,6 +5080,7 @@
         "total": 6853,
         "individual_only": 0,
         "development": 3445,
+        "development_deaths": 750,
         "audit": 1443,
         "later": 1965,
         "waves": {
@@ -4911,6 +5107,7 @@
         "total": 31501,
         "individual_only": 25,
         "development": 18867,
+        "development_deaths": 4725,
         "audit": 8135,
         "later": 4499,
         "waves": {
@@ -4936,6 +5133,7 @@
         "total": 34362,
         "individual_only": 19,
         "development": 20797,
+        "development_deaths": 3885,
         "audit": 8716,
         "later": 4849,
         "waves": {
@@ -4971,6 +5169,7 @@
         "total": 0,
         "individual_only": 0,
         "development": 0,
+        "development_deaths": 0,
         "audit": 0,
         "later": 0,
         "waves": {}
@@ -4982,6 +5181,7 @@
         "total": 0,
         "individual_only": 0,
         "development": 0,
+        "development_deaths": 0,
         "audit": 0,
         "later": 0,
         "waves": {}
@@ -5003,6 +5203,7 @@
         "total": 32353,
         "individual_only": 4,
         "development": 19477,
+        "development_deaths": 4821,
         "audit": 8377,
         "later": 4499,
         "waves": {
@@ -5029,6 +5230,7 @@
         "total": 35473,
         "individual_only": 3,
         "development": 21555,
+        "development_deaths": 3948,
         "audit": 9069,
         "later": 4849,
         "waves": {
@@ -5065,6 +5267,7 @@
         "total": 1245,
         "individual_only": 0,
         "development": 892,
+        "development_deaths": 155,
         "audit": 353,
         "later": 0,
         "waves": {
@@ -5079,6 +5282,7 @@
         "total": 1314,
         "individual_only": 0,
         "development": 916,
+        "development_deaths": 116,
         "audit": 398,
         "later": 0,
         "waves": {
@@ -5103,6 +5307,7 @@
         "total": 1257,
         "individual_only": 0,
         "development": 901,
+        "development_deaths": 157,
         "audit": 356,
         "later": 0,
         "waves": {
@@ -5117,6 +5322,7 @@
         "total": 1315,
         "individual_only": 0,
         "development": 918,
+        "development_deaths": 118,
         "audit": 397,
         "later": 0,
         "waves": {
@@ -5141,6 +5347,7 @@
         "total": 1259,
         "individual_only": 0,
         "development": 903,
+        "development_deaths": 157,
         "audit": 356,
         "later": 0,
         "waves": {
@@ -5155,6 +5362,7 @@
         "total": 1320,
         "individual_only": 0,
         "development": 922,
+        "development_deaths": 119,
         "audit": 398,
         "later": 0,
         "waves": {
@@ -5179,6 +5387,7 @@
         "total": 321,
         "individual_only": 0,
         "development": 228,
+        "development_deaths": 88,
         "audit": 93,
         "later": 0,
         "waves": {
@@ -5193,6 +5402,7 @@
         "total": 632,
         "individual_only": 0,
         "development": 444,
+        "development_deaths": 173,
         "audit": 188,
         "later": 0,
         "waves": {
@@ -5217,6 +5427,7 @@
         "total": 0,
         "individual_only": 0,
         "development": 0,
+        "development_deaths": 0,
         "audit": 0,
         "later": 0,
         "waves": {}
@@ -5228,6 +5439,7 @@
         "total": 0,
         "individual_only": 0,
         "development": 0,
+        "development_deaths": 0,
         "audit": 0,
         "later": 0,
         "waves": {}
@@ -5249,6 +5461,7 @@
         "total": 0,
         "individual_only": 0,
         "development": 0,
+        "development_deaths": 0,
         "audit": 0,
         "later": 0,
         "waves": {}
@@ -5260,6 +5473,7 @@
         "total": 0,
         "individual_only": 0,
         "development": 0,
+        "development_deaths": 0,
         "audit": 0,
         "later": 0,
         "waves": {}
@@ -5281,6 +5495,7 @@
         "total": 0,
         "individual_only": 0,
         "development": 0,
+        "development_deaths": 0,
         "audit": 0,
         "later": 0,
         "waves": {}
@@ -5292,6 +5507,7 @@
         "total": 0,
         "individual_only": 0,
         "development": 0,
+        "development_deaths": 0,
         "audit": 0,
         "later": 0,
         "waves": {}
@@ -5313,6 +5529,7 @@
         "total": 0,
         "individual_only": 0,
         "development": 0,
+        "development_deaths": 0,
         "audit": 0,
         "later": 0,
         "waves": {}
@@ -5324,6 +5541,7 @@
         "total": 0,
         "individual_only": 0,
         "development": 0,
+        "development_deaths": 0,
         "audit": 0,
         "later": 0,
         "waves": {}
@@ -5345,6 +5563,7 @@
         "total": 1717,
         "individual_only": 0,
         "development": 1219,
+        "development_deaths": 353,
         "audit": 498,
         "later": 0,
         "waves": {
@@ -5359,6 +5578,7 @@
         "total": 2317,
         "individual_only": 0,
         "development": 1655,
+        "development_deaths": 313,
         "audit": 662,
         "later": 0,
         "waves": {
@@ -5383,6 +5603,7 @@
         "total": 0,
         "individual_only": 0,
         "development": 0,
+        "development_deaths": 0,
         "audit": 0,
         "later": 0,
         "waves": {}
@@ -5394,6 +5615,7 @@
         "total": 0,
         "individual_only": 0,
         "development": 0,
+        "development_deaths": 0,
         "audit": 0,
         "later": 0,
         "waves": {}
@@ -5415,6 +5637,7 @@
         "total": 0,
         "individual_only": 0,
         "development": 0,
+        "development_deaths": 0,
         "audit": 0,
         "later": 0,
         "waves": {}
@@ -5426,6 +5649,7 @@
         "total": 0,
         "individual_only": 0,
         "development": 0,
+        "development_deaths": 0,
         "audit": 0,
         "later": 0,
         "waves": {}
@@ -5447,6 +5671,7 @@
         "total": 0,
         "individual_only": 0,
         "development": 0,
+        "development_deaths": 0,
         "audit": 0,
         "later": 0,
         "waves": {}
@@ -5458,6 +5683,7 @@
         "total": 0,
         "individual_only": 0,
         "development": 0,
+        "development_deaths": 0,
         "audit": 0,
         "later": 0,
         "waves": {}
@@ -5479,6 +5705,7 @@
         "total": 0,
         "individual_only": 0,
         "development": 0,
+        "development_deaths": 0,
         "audit": 0,
         "later": 0,
         "waves": {}
@@ -5490,6 +5717,7 @@
         "total": 0,
         "individual_only": 0,
         "development": 0,
+        "development_deaths": 0,
         "audit": 0,
         "later": 0,
         "waves": {}
@@ -5511,6 +5739,7 @@
         "total": 0,
         "individual_only": 0,
         "development": 0,
+        "development_deaths": 0,
         "audit": 0,
         "later": 0,
         "waves": {}
@@ -5522,6 +5751,7 @@
         "total": 0,
         "individual_only": 0,
         "development": 0,
+        "development_deaths": 0,
         "audit": 0,
         "later": 0,
         "waves": {}
@@ -5543,6 +5773,7 @@
         "total": 0,
         "individual_only": 0,
         "development": 0,
+        "development_deaths": 0,
         "audit": 0,
         "later": 0,
         "waves": {}
@@ -5554,6 +5785,7 @@
         "total": 0,
         "individual_only": 0,
         "development": 0,
+        "development_deaths": 0,
         "audit": 0,
         "later": 0,
         "waves": {}
@@ -5575,6 +5807,7 @@
         "total": 0,
         "individual_only": 0,
         "development": 0,
+        "development_deaths": 0,
         "audit": 0,
         "later": 0,
         "waves": {}
@@ -5586,6 +5819,7 @@
         "total": 0,
         "individual_only": 0,
         "development": 0,
+        "development_deaths": 0,
         "audit": 0,
         "later": 0,
         "waves": {}
@@ -5607,6 +5841,7 @@
         "total": 0,
         "individual_only": 0,
         "development": 0,
+        "development_deaths": 0,
         "audit": 0,
         "later": 0,
         "waves": {}
@@ -5618,6 +5853,7 @@
         "total": 0,
         "individual_only": 0,
         "development": 0,
+        "development_deaths": 0,
         "audit": 0,
         "later": 0,
         "waves": {}
@@ -5639,6 +5875,7 @@
         "total": 12817,
         "individual_only": 0,
         "development": 7541,
+        "development_deaths": 1775,
         "audit": 3265,
         "later": 2011,
         "waves": {
@@ -5662,6 +5899,7 @@
         "total": 14014,
         "individual_only": 0,
         "development": 8390,
+        "development_deaths": 1472,
         "audit": 3451,
         "later": 2173,
         "waves": {
@@ -5695,6 +5933,7 @@
         "total": 29540,
         "individual_only": 0,
         "development": 17523,
+        "development_deaths": 4342,
         "audit": 7518,
         "later": 4499,
         "waves": {
@@ -5719,6 +5958,7 @@
         "total": 32106,
         "individual_only": 0,
         "development": 19204,
+        "development_deaths": 3635,
         "audit": 8052,
         "later": 4850,
         "waves": {
@@ -5753,6 +5993,7 @@
         "total": 10748,
         "individual_only": 0,
         "development": 7493,
+        "development_deaths": 2117,
         "audit": 3255,
         "later": 0,
         "waves": {
@@ -5770,6 +6011,7 @@
         "total": 12390,
         "individual_only": 0,
         "development": 8737,
+        "development_deaths": 1866,
         "audit": 3653,
         "later": 0,
         "waves": {
@@ -5797,6 +6039,7 @@
         "total": 28727,
         "individual_only": 18,
         "development": 17010,
+        "development_deaths": 4044,
         "audit": 7294,
         "later": 4423,
         "waves": {
@@ -5822,6 +6065,7 @@
         "total": 31228,
         "individual_only": 15,
         "development": 18588,
+        "development_deaths": 3347,
         "audit": 7816,
         "later": 4824,
         "waves": {
@@ -5857,6 +6101,7 @@
         "total": 7406,
         "individual_only": 0,
         "development": 4639,
+        "development_deaths": 1165,
         "audit": 1980,
         "later": 787,
         "waves": {
@@ -5877,6 +6122,7 @@
         "total": 7844,
         "individual_only": 0,
         "development": 4953,
+        "development_deaths": 902,
         "audit": 2086,
         "later": 805,
         "waves": {
@@ -5907,6 +6153,7 @@
         "total": 23113,
         "individual_only": 19,
         "development": 13002,
+        "development_deaths": 2279,
         "audit": 5548,
         "later": 4563,
         "waves": {
@@ -5931,6 +6178,7 @@
         "total": 24761,
         "individual_only": 16,
         "development": 13961,
+        "development_deaths": 1672,
         "audit": 5880,
         "later": 4920,
         "waves": {
@@ -5965,6 +6213,7 @@
         "total": 23113,
         "individual_only": 19,
         "development": 13002,
+        "development_deaths": 2279,
         "audit": 5548,
         "later": 4563,
         "waves": {
@@ -5989,6 +6238,7 @@
         "total": 24761,
         "individual_only": 16,
         "development": 13961,
+        "development_deaths": 1672,
         "audit": 5880,
         "later": 4920,
         "waves": {
@@ -6023,6 +6273,7 @@
         "total": 30027,
         "individual_only": 19,
         "development": 17807,
+        "development_deaths": 4317,
         "audit": 7657,
         "later": 4563,
         "waves": {
@@ -6049,6 +6300,7 @@
         "total": 32574,
         "individual_only": 16,
         "development": 19441,
+        "development_deaths": 3534,
         "audit": 8213,
         "later": 4920,
         "waves": {
@@ -6085,6 +6337,7 @@
         "total": 23113,
         "individual_only": 19,
         "development": 13002,
+        "development_deaths": 2279,
         "audit": 5548,
         "later": 4563,
         "waves": {
@@ -6109,6 +6362,7 @@
         "total": 24761,
         "individual_only": 16,
         "development": 13961,
+        "development_deaths": 1672,
         "audit": 5880,
         "later": 4920,
         "waves": {
@@ -6143,6 +6397,7 @@
         "total": 23178,
         "individual_only": 19,
         "development": 13051,
+        "development_deaths": 2289,
         "audit": 5564,
         "later": 4563,
         "waves": {
@@ -6168,6 +6423,7 @@
         "total": 24819,
         "individual_only": 16,
         "development": 14002,
+        "development_deaths": 1674,
         "audit": 5897,
         "later": 4920,
         "waves": {
@@ -6203,6 +6459,7 @@
         "total": 48,
         "individual_only": 21,
         "development": 24,
+        "development_deaths": 6,
         "audit": 24,
         "later": 0,
         "waves": {
@@ -6216,6 +6473,7 @@
         "total": 34,
         "individual_only": 20,
         "development": 25,
+        "development_deaths": 6,
         "audit": 9,
         "later": 0,
         "waves": {
@@ -6239,6 +6497,7 @@
         "total": 23137,
         "individual_only": 30,
         "development": 13015,
+        "development_deaths": 2283,
         "audit": 5559,
         "later": 4563,
         "waves": {
@@ -6263,6 +6522,7 @@
         "total": 24781,
         "individual_only": 25,
         "development": 13974,
+        "development_deaths": 1675,
         "audit": 5887,
         "later": 4920,
         "waves": {
@@ -6297,6 +6557,7 @@
         "total": 29986,
         "individual_only": 30,
         "development": 17771,
+        "development_deaths": 4311,
         "audit": 7652,
         "later": 4563,
         "waves": {
@@ -6322,6 +6583,7 @@
         "total": 32536,
         "individual_only": 25,
         "development": 19413,
+        "development_deaths": 3535,
         "audit": 8203,
         "later": 4920,
         "waves": {
@@ -6357,6 +6619,7 @@
         "total": 23137,
         "individual_only": 30,
         "development": 13015,
+        "development_deaths": 2283,
         "audit": 5559,
         "later": 4563,
         "waves": {
@@ -6381,6 +6644,7 @@
         "total": 24781,
         "individual_only": 25,
         "development": 13974,
+        "development_deaths": 1675,
         "audit": 5887,
         "later": 4920,
         "waves": {
@@ -6415,6 +6679,7 @@
         "total": 49,
         "individual_only": 22,
         "development": 25,
+        "development_deaths": 7,
         "audit": 24,
         "later": 0,
         "waves": {
@@ -6428,6 +6693,7 @@
         "total": 34,
         "individual_only": 21,
         "development": 25,
+        "development_deaths": 6,
         "audit": 9,
         "later": 0,
         "waves": {
@@ -6451,6 +6717,7 @@
         "total": 5,
         "individual_only": 5,
         "development": 3,
+        "development_deaths": 1,
         "audit": 2,
         "later": 0,
         "waves": {
@@ -6464,6 +6731,7 @@
         "total": 4,
         "individual_only": 4,
         "development": 2,
+        "development_deaths": 1,
         "audit": 2,
         "later": 0,
         "waves": {
@@ -6487,6 +6755,7 @@
         "total": 1771,
         "individual_only": 0,
         "development": 0,
+        "development_deaths": 0,
         "audit": 0,
         "later": 1771,
         "waves": {
@@ -6500,6 +6769,7 @@
         "total": 6854,
         "individual_only": 0,
         "development": 3448,
+        "development_deaths": 750,
         "audit": 1437,
         "later": 1969,
         "waves": {
@@ -6526,6 +6796,7 @@
         "total": 3973,
         "individual_only": 0,
         "development": 2782,
+        "development_deaths": 558,
         "audit": 1191,
         "later": 0,
         "waves": {
@@ -6540,6 +6811,7 @@
         "total": 4240,
         "individual_only": 0,
         "development": 2994,
+        "development_deaths": 406,
         "audit": 1246,
         "later": 0,
         "waves": {
@@ -6564,6 +6836,7 @@
         "total": 1772,
         "individual_only": 0,
         "development": 0,
+        "development_deaths": 0,
         "audit": 0,
         "later": 1772,
         "waves": {
@@ -6577,6 +6850,7 @@
         "total": 1963,
         "individual_only": 0,
         "development": 0,
+        "development_deaths": 0,
         "audit": 0,
         "later": 1963,
         "waves": {
@@ -6600,6 +6874,7 @@
         "total": 1,
         "individual_only": 1,
         "development": 0,
+        "development_deaths": 0,
         "audit": 1,
         "later": 0,
         "waves": {
@@ -6613,6 +6888,7 @@
         "total": 0,
         "individual_only": 0,
         "development": 0,
+        "development_deaths": 0,
         "audit": 0,
         "later": 0,
         "waves": {}
@@ -6634,6 +6910,7 @@
         "total": 6081,
         "individual_only": 0,
         "development": 1451,
+        "development_deaths": 81,
         "audit": 631,
         "later": 3999,
         "waves": {
@@ -6649,6 +6926,7 @@
         "total": 6674,
         "individual_only": 0,
         "development": 1589,
+        "development_deaths": 79,
         "audit": 696,
         "later": 4389,
         "waves": {
@@ -6674,6 +6952,7 @@
         "total": 4056,
         "individual_only": 0,
         "development": 2915,
+        "development_deaths": 423,
         "audit": 1141,
         "later": 0,
         "waves": {
@@ -6689,6 +6968,7 @@
         "total": 4151,
         "individual_only": 0,
         "development": 2909,
+        "development_deaths": 256,
         "audit": 1242,
         "later": 0,
         "waves": {
@@ -6714,6 +6994,7 @@
         "total": 26245,
         "individual_only": 8,
         "development": 15240,
+        "development_deaths": 4253,
         "audit": 6518,
         "later": 4487,
         "waves": {
@@ -6740,6 +7021,7 @@
         "total": 29150,
         "individual_only": 7,
         "development": 17117,
+        "development_deaths": 3579,
         "audit": 7189,
         "later": 4844,
         "waves": {
@@ -6776,6 +7058,7 @@
         "total": 1990,
         "individual_only": 0,
         "development": 1381,
+        "development_deaths": 237,
         "audit": 609,
         "later": 0,
         "waves": {
@@ -6789,6 +7072,7 @@
         "total": 2178,
         "individual_only": 0,
         "development": 1525,
+        "development_deaths": 178,
         "audit": 653,
         "later": 0,
         "waves": {
@@ -6798,6 +7082,44 @@
     ],
     "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2005/DataFiles/AL_IGE_D.htm",
     "note": "LBXIGE gives total serum IgE in kU/L."
+  },
+  {
+    "metric": 1224,
+    "name": "Cholesterol, LDL, Measured",
+    "unit": "mg/dL",
+    "status": "Measured",
+    "by_sex": [
+      {
+        "metric": 1224,
+        "sex": 1,
+        "available": true,
+        "total": 644,
+        "individual_only": 0,
+        "development": 465,
+        "development_deaths": 38,
+        "audit": 179,
+        "later": 0,
+        "waves": {
+          "Nomura-2014": 644
+        }
+      },
+      {
+        "metric": 1224,
+        "sex": 2,
+        "available": true,
+        "total": 831,
+        "individual_only": 0,
+        "development": 569,
+        "development_deaths": 28,
+        "audit": 262,
+        "later": 0,
+        "waves": {
+          "Nomura-2014": 831
+        }
+      }
+    ],
+    "source": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0292287",
+    "note": "Fasting LDL measured on a Hitachi analyzer, with survival time in days. The investigators describe an automated measurement and do not specify the assay reagent for LDL. No calculated LDL enters this column."
   },
   {
     "metric": 1226,
@@ -6812,6 +7134,7 @@
         "total": 35276,
         "individual_only": 0,
         "development": 21564,
+        "development_deaths": 5330,
         "audit": 9198,
         "later": 4514,
         "waves": {
@@ -6841,6 +7164,7 @@
         "total": 38720,
         "individual_only": 0,
         "development": 23786,
+        "development_deaths": 4268,
         "audit": 10070,
         "later": 4864,
         "waves": {
@@ -6867,6 +7191,130 @@
     "note": "Total cholesterol / HDL"
   },
   {
+    "metric": 1229,
+    "name": "LDL-Cholesterol, Martin-Hopkins equation",
+    "unit": "mg/dL",
+    "status": "Measured",
+    "by_sex": [
+      {
+        "metric": 1229,
+        "sex": 1,
+        "available": true,
+        "total": 14524,
+        "individual_only": 0,
+        "development": 8763,
+        "development_deaths": 2249,
+        "audit": 3771,
+        "later": 1990,
+        "waves": {
+          "A": 760,
+          "B": 924,
+          "C": 832,
+          "CRELES-2005": 768,
+          "D": 842,
+          "E": 1043,
+          "F": 1107,
+          "G": 1044,
+          "H": 1026,
+          "I": 1015,
+          "II-1976": 1266,
+          "III": 2922,
+          "J": 975
+        }
+      },
+      {
+        "metric": 1229,
+        "sex": 2,
+        "available": true,
+        "total": 16271,
+        "individual_only": 0,
+        "development": 9978,
+        "development_deaths": 1850,
+        "audit": 4119,
+        "later": 2174,
+        "waves": {
+          "A": 894,
+          "B": 1008,
+          "C": 894,
+          "CRELES-2005": 874,
+          "D": 923,
+          "E": 1105,
+          "F": 1287,
+          "G": 1089,
+          "H": 1156,
+          "I": 1086,
+          "II-1976": 1485,
+          "III": 3382,
+          "J": 1088
+        }
+      }
+    ],
+    "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/P_TRIGLY.htm",
+    "note": "Martin–Hopkins LDL in mg/dL. Use the 360-cell divisor table with fasting triglycerides from 7 to below 400 mg/dL, then round to the nearest mg/dL."
+  },
+  {
+    "metric": 1230,
+    "name": "LDL-Cholesterol, NIH equation 2",
+    "unit": "mg/dL",
+    "status": "Measured",
+    "by_sex": [
+      {
+        "metric": 1230,
+        "sex": 1,
+        "available": true,
+        "total": 14870,
+        "individual_only": 0,
+        "development": 8998,
+        "development_deaths": 2333,
+        "audit": 3859,
+        "later": 2013,
+        "waves": {
+          "A": 786,
+          "B": 958,
+          "C": 866,
+          "CRELES-2005": 783,
+          "D": 871,
+          "E": 1071,
+          "F": 1130,
+          "G": 1073,
+          "H": 1046,
+          "I": 1028,
+          "II-1976": 1276,
+          "III": 2997,
+          "J": 985
+        }
+      },
+      {
+        "metric": 1230,
+        "sex": 2,
+        "available": true,
+        "total": 16449,
+        "individual_only": 0,
+        "development": 10096,
+        "development_deaths": 1888,
+        "audit": 4166,
+        "later": 2187,
+        "waves": {
+          "A": 906,
+          "B": 1025,
+          "C": 904,
+          "CRELES-2005": 888,
+          "D": 937,
+          "E": 1115,
+          "F": 1299,
+          "G": 1099,
+          "H": 1162,
+          "I": 1091,
+          "II-1976": 1500,
+          "III": 3427,
+          "J": 1096
+        }
+      }
+    ],
+    "source": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/P_TRIGLY.htm",
+    "note": "Sampson (NIH equation 2) from measured total and HDL cholesterol and fasting triglycerides below 800 mg/dL. Retain positive unrounded estimates in mg/dL."
+  },
+  {
     "metric": 1235,
     "name": "Triglycerides (routine serum panel)",
     "unit": "mg/dL",
@@ -6879,6 +7327,7 @@
         "total": 27151,
         "individual_only": 15,
         "development": 15888,
+        "development_deaths": 3347,
         "audit": 6765,
         "later": 4498,
         "waves": {
@@ -6906,6 +7355,7 @@
         "total": 30153,
         "individual_only": 8,
         "development": 17813,
+        "development_deaths": 2830,
         "audit": 7491,
         "later": 4849,
         "waves": {
@@ -6943,6 +7393,7 @@
         "total": 29914,
         "individual_only": 0,
         "development": 17645,
+        "development_deaths": 4183,
         "audit": 7577,
         "later": 4692,
         "waves": {
@@ -6966,6 +7417,7 @@
         "total": 32624,
         "individual_only": 0,
         "development": 19370,
+        "development_deaths": 3445,
         "audit": 8190,
         "later": 5064,
         "waves": {
@@ -6999,6 +7451,7 @@
         "total": 10,
         "individual_only": 9,
         "development": 6,
+        "development_deaths": 3,
         "audit": 4,
         "later": 0,
         "waves": {
@@ -7012,6 +7465,7 @@
         "total": 5,
         "individual_only": 4,
         "development": 2,
+        "development_deaths": 1,
         "audit": 3,
         "later": 0,
         "waves": {
@@ -7035,6 +7489,7 @@
         "total": 2349,
         "individual_only": 0,
         "development": 1639,
+        "development_deaths": 183,
         "audit": 710,
         "later": 0,
         "waves": {
@@ -7048,6 +7503,7 @@
         "total": 2564,
         "individual_only": 0,
         "development": 1813,
+        "development_deaths": 123,
         "audit": 751,
         "later": 0,
         "waves": {
@@ -7071,6 +7527,7 @@
         "total": 2349,
         "individual_only": 0,
         "development": 1639,
+        "development_deaths": 183,
         "audit": 710,
         "later": 0,
         "waves": {
@@ -7084,6 +7541,7 @@
         "total": 2564,
         "individual_only": 0,
         "development": 1813,
+        "development_deaths": 123,
         "audit": 751,
         "later": 0,
         "waves": {
@@ -7107,6 +7565,7 @@
         "total": 10,
         "individual_only": 8,
         "development": 5,
+        "development_deaths": 2,
         "audit": 5,
         "later": 0,
         "waves": {
@@ -7120,6 +7579,7 @@
         "total": 10,
         "individual_only": 10,
         "development": 8,
+        "development_deaths": 4,
         "audit": 2,
         "later": 0,
         "waves": {
@@ -7143,6 +7603,7 @@
         "total": 0,
         "individual_only": 0,
         "development": 0,
+        "development_deaths": 0,
         "audit": 0,
         "later": 0,
         "waves": {}
@@ -7154,6 +7615,7 @@
         "total": 0,
         "individual_only": 0,
         "development": 0,
+        "development_deaths": 0,
         "audit": 0,
         "later": 0,
         "waves": {}
@@ -7175,6 +7637,7 @@
         "total": 0,
         "individual_only": 0,
         "development": 0,
+        "development_deaths": 0,
         "audit": 0,
         "later": 0,
         "waves": {}
@@ -7186,6 +7649,7 @@
         "total": 0,
         "individual_only": 0,
         "development": 0,
+        "development_deaths": 0,
         "audit": 0,
         "later": 0,
         "waves": {}
@@ -7207,6 +7671,7 @@
         "total": 4,
         "individual_only": 4,
         "development": 3,
+        "development_deaths": 0,
         "audit": 1,
         "later": 0,
         "waves": {
@@ -7220,6 +7685,7 @@
         "total": 3,
         "individual_only": 3,
         "development": 2,
+        "development_deaths": 1,
         "audit": 1,
         "later": 0,
         "waves": {
@@ -7243,6 +7709,7 @@
         "total": 0,
         "individual_only": 0,
         "development": 0,
+        "development_deaths": 0,
         "audit": 0,
         "later": 0,
         "waves": {}
@@ -7254,6 +7721,7 @@
         "total": 0,
         "individual_only": 0,
         "development": 0,
+        "development_deaths": 0,
         "audit": 0,
         "later": 0,
         "waves": {}
@@ -7275,6 +7743,7 @@
         "total": 14754,
         "individual_only": 0,
         "development": 8925,
+        "development_deaths": 2312,
         "audit": 3839,
         "later": 1990,
         "waves": {
@@ -7300,6 +7769,7 @@
         "total": 16540,
         "individual_only": 0,
         "development": 10173,
+        "development_deaths": 1892,
         "audit": 4193,
         "later": 2174,
         "waves": {
@@ -7335,6 +7805,7 @@
         "total": 0,
         "individual_only": 0,
         "development": 0,
+        "development_deaths": 0,
         "audit": 0,
         "later": 0,
         "waves": {}
@@ -7346,6 +7817,7 @@
         "total": 0,
         "individual_only": 0,
         "development": 0,
+        "development_deaths": 0,
         "audit": 0,
         "later": 0,
         "waves": {}
@@ -7367,6 +7839,7 @@
         "total": 246,
         "individual_only": 0,
         "development": 169,
+        "development_deaths": 39,
         "audit": 77,
         "later": 0,
         "waves": {
@@ -7380,6 +7853,7 @@
         "total": 90,
         "individual_only": 0,
         "development": 56,
+        "development_deaths": 11,
         "audit": 34,
         "later": 0,
         "waves": {
@@ -7403,6 +7877,7 @@
         "total": 246,
         "individual_only": 0,
         "development": 169,
+        "development_deaths": 39,
         "audit": 77,
         "later": 0,
         "waves": {
@@ -7416,6 +7891,7 @@
         "total": 90,
         "individual_only": 0,
         "development": 56,
+        "development_deaths": 11,
         "audit": 34,
         "later": 0,
         "waves": {
@@ -7439,6 +7915,7 @@
         "total": 208,
         "individual_only": 0,
         "development": 141,
+        "development_deaths": 31,
         "audit": 67,
         "later": 0,
         "waves": {
@@ -7452,6 +7929,7 @@
         "total": 68,
         "individual_only": 0,
         "development": 39,
+        "development_deaths": 9,
         "audit": 29,
         "later": 0,
         "waves": {
@@ -7475,6 +7953,7 @@
         "total": 208,
         "individual_only": 0,
         "development": 141,
+        "development_deaths": 31,
         "audit": 67,
         "later": 0,
         "waves": {
@@ -7488,6 +7967,7 @@
         "total": 68,
         "individual_only": 0,
         "development": 39,
+        "development_deaths": 9,
         "audit": 29,
         "later": 0,
         "waves": {
@@ -7511,6 +7991,7 @@
         "total": 41,
         "individual_only": 0,
         "development": 28,
+        "development_deaths": 6,
         "audit": 13,
         "later": 0,
         "waves": {
@@ -7524,6 +8005,7 @@
         "total": 26,
         "individual_only": 0,
         "development": 13,
+        "development_deaths": 1,
         "audit": 13,
         "later": 0,
         "waves": {
@@ -7547,6 +8029,7 @@
         "total": 0,
         "individual_only": 0,
         "development": 0,
+        "development_deaths": 0,
         "audit": 0,
         "later": 0,
         "waves": {}
@@ -7558,6 +8041,7 @@
         "total": 0,
         "individual_only": 0,
         "development": 0,
+        "development_deaths": 0,
         "audit": 0,
         "later": 0,
         "waves": {}
@@ -7579,6 +8063,7 @@
         "total": 0,
         "individual_only": 0,
         "development": 0,
+        "development_deaths": 0,
         "audit": 0,
         "later": 0,
         "waves": {}
@@ -7590,6 +8075,7 @@
         "total": 0,
         "individual_only": 0,
         "development": 0,
+        "development_deaths": 0,
         "audit": 0,
         "later": 0,
         "waves": {}
@@ -7611,6 +8097,7 @@
         "total": 0,
         "individual_only": 0,
         "development": 0,
+        "development_deaths": 0,
         "audit": 0,
         "later": 0,
         "waves": {}
@@ -7622,6 +8109,7 @@
         "total": 0,
         "individual_only": 0,
         "development": 0,
+        "development_deaths": 0,
         "audit": 0,
         "later": 0,
         "waves": {}
@@ -7643,6 +8131,7 @@
         "total": 0,
         "individual_only": 0,
         "development": 0,
+        "development_deaths": 0,
         "audit": 0,
         "later": 0,
         "waves": {}
@@ -7654,6 +8143,7 @@
         "total": 0,
         "individual_only": 0,
         "development": 0,
+        "development_deaths": 0,
         "audit": 0,
         "later": 0,
         "waves": {}
@@ -7675,6 +8165,7 @@
         "total": 0,
         "individual_only": 0,
         "development": 0,
+        "development_deaths": 0,
         "audit": 0,
         "later": 0,
         "waves": {}
@@ -7686,6 +8177,7 @@
         "total": 0,
         "individual_only": 0,
         "development": 0,
+        "development_deaths": 0,
         "audit": 0,
         "later": 0,
         "waves": {}
@@ -7707,6 +8199,7 @@
         "total": 0,
         "individual_only": 0,
         "development": 0,
+        "development_deaths": 0,
         "audit": 0,
         "later": 0,
         "waves": {}
@@ -7718,6 +8211,7 @@
         "total": 0,
         "individual_only": 0,
         "development": 0,
+        "development_deaths": 0,
         "audit": 0,
         "later": 0,
         "waves": {}
@@ -7739,6 +8233,7 @@
         "total": 0,
         "individual_only": 0,
         "development": 0,
+        "development_deaths": 0,
         "audit": 0,
         "later": 0,
         "waves": {}
@@ -7750,6 +8245,7 @@
         "total": 0,
         "individual_only": 0,
         "development": 0,
+        "development_deaths": 0,
         "audit": 0,
         "later": 0,
         "waves": {}
@@ -7771,6 +8267,7 @@
         "total": 0,
         "individual_only": 0,
         "development": 0,
+        "development_deaths": 0,
         "audit": 0,
         "later": 0,
         "waves": {}
@@ -7782,6 +8279,7 @@
         "total": 0,
         "individual_only": 0,
         "development": 0,
+        "development_deaths": 0,
         "audit": 0,
         "later": 0,
         "waves": {}
@@ -7803,6 +8301,7 @@
         "total": 0,
         "individual_only": 0,
         "development": 0,
+        "development_deaths": 0,
         "audit": 0,
         "later": 0,
         "waves": {}
@@ -7814,6 +8313,7 @@
         "total": 0,
         "individual_only": 0,
         "development": 0,
+        "development_deaths": 0,
         "audit": 0,
         "later": 0,
         "waves": {}
@@ -7835,6 +8335,7 @@
         "total": 0,
         "individual_only": 0,
         "development": 0,
+        "development_deaths": 0,
         "audit": 0,
         "later": 0,
         "waves": {}
@@ -7846,6 +8347,7 @@
         "total": 0,
         "individual_only": 0,
         "development": 0,
+        "development_deaths": 0,
         "audit": 0,
         "later": 0,
         "waves": {}
@@ -7867,6 +8369,7 @@
         "total": 0,
         "individual_only": 0,
         "development": 0,
+        "development_deaths": 0,
         "audit": 0,
         "later": 0,
         "waves": {}
@@ -7878,6 +8381,7 @@
         "total": 0,
         "individual_only": 0,
         "development": 0,
+        "development_deaths": 0,
         "audit": 0,
         "later": 0,
         "waves": {}
@@ -7899,6 +8403,7 @@
         "total": 0,
         "individual_only": 0,
         "development": 0,
+        "development_deaths": 0,
         "audit": 0,
         "later": 0,
         "waves": {}
@@ -7910,6 +8415,7 @@
         "total": 0,
         "individual_only": 0,
         "development": 0,
+        "development_deaths": 0,
         "audit": 0,
         "later": 0,
         "waves": {}
@@ -7931,6 +8437,7 @@
         "total": 0,
         "individual_only": 0,
         "development": 0,
+        "development_deaths": 0,
         "audit": 0,
         "later": 0,
         "waves": {}
@@ -7942,6 +8449,7 @@
         "total": 0,
         "individual_only": 0,
         "development": 0,
+        "development_deaths": 0,
         "audit": 0,
         "later": 0,
         "waves": {}
@@ -7963,6 +8471,7 @@
         "total": 0,
         "individual_only": 0,
         "development": 0,
+        "development_deaths": 0,
         "audit": 0,
         "later": 0,
         "waves": {}
@@ -7974,6 +8483,7 @@
         "total": 0,
         "individual_only": 0,
         "development": 0,
+        "development_deaths": 0,
         "audit": 0,
         "later": 0,
         "waves": {}
@@ -7995,6 +8505,7 @@
         "total": 12806,
         "individual_only": 0,
         "development": 7530,
+        "development_deaths": 1771,
         "audit": 3265,
         "later": 2011,
         "waves": {
@@ -8018,6 +8529,7 @@
         "total": 14009,
         "individual_only": 0,
         "development": 8387,
+        "development_deaths": 1471,
         "audit": 3449,
         "later": 2173,
         "waves": {
@@ -8051,6 +8563,7 @@
         "total": 28664,
         "individual_only": 0,
         "development": 16921,
+        "development_deaths": 4009,
         "audit": 7263,
         "later": 4480,
         "waves": {
@@ -8076,6 +8589,7 @@
         "total": 31113,
         "individual_only": 0,
         "development": 18497,
+        "development_deaths": 3316,
         "audit": 7783,
         "later": 4833,
         "waves": {
@@ -8111,6 +8625,7 @@
         "total": 0,
         "individual_only": 0,
         "development": 0,
+        "development_deaths": 0,
         "audit": 0,
         "later": 0,
         "waves": {}
@@ -8122,6 +8637,7 @@
         "total": 0,
         "individual_only": 0,
         "development": 0,
+        "development_deaths": 0,
         "audit": 0,
         "later": 0,
         "waves": {}
@@ -8143,6 +8659,7 @@
         "total": 0,
         "individual_only": 0,
         "development": 0,
+        "development_deaths": 0,
         "audit": 0,
         "later": 0,
         "waves": {}
@@ -8154,6 +8671,7 @@
         "total": 0,
         "individual_only": 0,
         "development": 0,
+        "development_deaths": 0,
         "audit": 0,
         "later": 0,
         "waves": {}
@@ -8175,6 +8693,7 @@
         "total": 0,
         "individual_only": 0,
         "development": 0,
+        "development_deaths": 0,
         "audit": 0,
         "later": 0,
         "waves": {}
@@ -8186,6 +8705,7 @@
         "total": 0,
         "individual_only": 0,
         "development": 0,
+        "development_deaths": 0,
         "audit": 0,
         "later": 0,
         "waves": {}
@@ -8207,6 +8727,7 @@
         "total": 14339,
         "individual_only": 0,
         "development": 8618,
+        "development_deaths": 2082,
         "audit": 3698,
         "later": 2023,
         "waves": {
@@ -8231,6 +8752,7 @@
         "total": 15774,
         "individual_only": 0,
         "development": 9612,
+        "development_deaths": 1632,
         "audit": 3973,
         "later": 2189,
         "waves": {
@@ -8265,6 +8787,7 @@
         "total": 31196,
         "individual_only": 0,
         "development": 21870,
+        "development_deaths": 6746,
         "audit": 9326,
         "later": 0,
         "waves": {
@@ -8288,6 +8811,7 @@
         "total": 35615,
         "individual_only": 0,
         "development": 24998,
+        "development_deaths": 5446,
         "audit": 10617,
         "later": 0,
         "waves": {
@@ -8321,6 +8845,7 @@
         "total": 0,
         "individual_only": 0,
         "development": 0,
+        "development_deaths": 0,
         "audit": 0,
         "later": 0,
         "waves": {}
@@ -8332,6 +8857,7 @@
         "total": 0,
         "individual_only": 0,
         "development": 0,
+        "development_deaths": 0,
         "audit": 0,
         "later": 0,
         "waves": {}
@@ -8353,6 +8879,7 @@
         "total": 31649,
         "individual_only": 0,
         "development": 18986,
+        "development_deaths": 4462,
         "audit": 8096,
         "later": 4567,
         "waves": {
@@ -8379,6 +8906,7 @@
         "total": 34980,
         "individual_only": 0,
         "development": 21173,
+        "development_deaths": 3711,
         "audit": 8961,
         "later": 4846,
         "waves": {
@@ -8415,6 +8943,7 @@
         "total": 31483,
         "individual_only": 0,
         "development": 18867,
+        "development_deaths": 4402,
         "audit": 8054,
         "later": 4562,
         "waves": {
@@ -8441,6 +8970,7 @@
         "total": 34810,
         "individual_only": 0,
         "development": 21043,
+        "development_deaths": 3662,
         "audit": 8922,
         "later": 4845,
         "waves": {
@@ -8477,6 +9007,7 @@
         "total": 31483,
         "individual_only": 0,
         "development": 18867,
+        "development_deaths": 4402,
         "audit": 8054,
         "later": 4562,
         "waves": {
@@ -8503,6 +9034,7 @@
         "total": 34810,
         "individual_only": 0,
         "development": 21043,
+        "development_deaths": 3662,
         "audit": 8922,
         "later": 4845,
         "waves": {
@@ -8539,6 +9071,7 @@
         "total": 13209,
         "individual_only": 0,
         "development": 7853,
+        "development_deaths": 1968,
         "audit": 3395,
         "later": 1961,
         "waves": {
@@ -8563,6 +9096,7 @@
         "total": 14405,
         "individual_only": 0,
         "development": 8714,
+        "development_deaths": 1632,
         "audit": 3600,
         "later": 2091,
         "waves": {
@@ -8597,6 +9131,7 @@
         "total": 6558,
         "individual_only": 0,
         "development": 4598,
+        "development_deaths": 632,
         "audit": 1960,
         "later": 0,
         "waves": {
@@ -8615,6 +9150,7 @@
         "total": 7323,
         "individual_only": 0,
         "development": 5148,
+        "development_deaths": 543,
         "audit": 2175,
         "later": 0,
         "waves": {
@@ -8643,6 +9179,7 @@
         "total": 0,
         "individual_only": 0,
         "development": 0,
+        "development_deaths": 0,
         "audit": 0,
         "later": 0,
         "waves": {}
@@ -8654,6 +9191,7 @@
         "total": 0,
         "individual_only": 0,
         "development": 0,
+        "development_deaths": 0,
         "audit": 0,
         "later": 0,
         "waves": {}
@@ -8675,6 +9213,7 @@
         "total": 0,
         "individual_only": 0,
         "development": 0,
+        "development_deaths": 0,
         "audit": 0,
         "later": 0,
         "waves": {}
@@ -8686,6 +9225,7 @@
         "total": 0,
         "individual_only": 0,
         "development": 0,
+        "development_deaths": 0,
         "audit": 0,
         "later": 0,
         "waves": {}
@@ -8707,6 +9247,7 @@
         "total": 0,
         "individual_only": 0,
         "development": 0,
+        "development_deaths": 0,
         "audit": 0,
         "later": 0,
         "waves": {}
@@ -8718,6 +9259,7 @@
         "total": 0,
         "individual_only": 0,
         "development": 0,
+        "development_deaths": 0,
         "audit": 0,
         "later": 0,
         "waves": {}
@@ -8739,6 +9281,7 @@
         "total": 0,
         "individual_only": 0,
         "development": 0,
+        "development_deaths": 0,
         "audit": 0,
         "later": 0,
         "waves": {}
@@ -8750,6 +9293,7 @@
         "total": 0,
         "individual_only": 0,
         "development": 0,
+        "development_deaths": 0,
         "audit": 0,
         "later": 0,
         "waves": {}
@@ -8771,6 +9315,7 @@
         "total": 0,
         "individual_only": 0,
         "development": 0,
+        "development_deaths": 0,
         "audit": 0,
         "later": 0,
         "waves": {}
@@ -8782,6 +9327,7 @@
         "total": 0,
         "individual_only": 0,
         "development": 0,
+        "development_deaths": 0,
         "audit": 0,
         "later": 0,
         "waves": {}
@@ -8803,6 +9349,7 @@
         "total": 0,
         "individual_only": 0,
         "development": 0,
+        "development_deaths": 0,
         "audit": 0,
         "later": 0,
         "waves": {}
@@ -8814,6 +9361,7 @@
         "total": 0,
         "individual_only": 0,
         "development": 0,
+        "development_deaths": 0,
         "audit": 0,
         "later": 0,
         "waves": {}
@@ -8821,6 +9369,40 @@
     ],
     "source": "https://pubmed.ncbi.nlm.nih.gov/39060209/",
     "note": "The resistance review provides summary results. The Cooper mortality study used a seated leg press. We did not obtain an actual back squat maximum with follow-up."
+  },
+  {
+    "metric": 6699,
+    "name": "Skinfold-estimated body-fat percentage (Carter athlete equation)",
+    "unit": "%",
+    "status": "No matched data",
+    "by_sex": [
+      {
+        "metric": 6699,
+        "sex": 1,
+        "available": false,
+        "total": 0,
+        "individual_only": 0,
+        "development": 0,
+        "development_deaths": 0,
+        "audit": 0,
+        "later": 0,
+        "waves": {}
+      },
+      {
+        "metric": 6699,
+        "sex": 2,
+        "available": false,
+        "total": 0,
+        "individual_only": 0,
+        "development": 0,
+        "development_deaths": 0,
+        "audit": 0,
+        "later": 0,
+        "waves": {}
+      }
+    ],
+    "source": "https://www.mdpi.com/2072-6643/15/5/1160",
+    "note": "The Carter equation needs all six prescribed sites in one examination. We found no linked cohort with the full set. A partial sum or a DXA percentage cannot supply the missing folds."
   },
   {
     "metric": 6700,
@@ -8835,6 +9417,7 @@
         "total": 0,
         "individual_only": 0,
         "development": 0,
+        "development_deaths": 0,
         "audit": 0,
         "later": 0,
         "waves": {}
@@ -8846,6 +9429,7 @@
         "total": 0,
         "individual_only": 0,
         "development": 0,
+        "development_deaths": 0,
         "audit": 0,
         "later": 0,
         "waves": {}
@@ -8867,6 +9451,7 @@
         "total": 10639,
         "individual_only": 0,
         "development": 4675,
+        "development_deaths": 379,
         "audit": 2015,
         "later": 3949,
         "waves": {
@@ -8884,6 +9469,7 @@
         "total": 11509,
         "individual_only": 0,
         "development": 5020,
+        "development_deaths": 266,
         "audit": 2121,
         "later": 4368,
         "waves": {
@@ -8911,6 +9497,7 @@
         "total": 0,
         "individual_only": 0,
         "development": 0,
+        "development_deaths": 0,
         "audit": 0,
         "later": 0,
         "waves": {}
@@ -8922,6 +9509,7 @@
         "total": 0,
         "individual_only": 0,
         "development": 0,
+        "development_deaths": 0,
         "audit": 0,
         "later": 0,
         "waves": {}
@@ -8943,6 +9531,7 @@
         "total": 136,
         "individual_only": 0,
         "development": 98,
+        "development_deaths": 20,
         "audit": 38,
         "later": 0,
         "waves": {
@@ -8957,6 +9546,7 @@
         "total": 133,
         "individual_only": 0,
         "development": 97,
+        "development_deaths": 13,
         "audit": 36,
         "later": 0,
         "waves": {
@@ -8981,6 +9571,7 @@
         "total": 0,
         "individual_only": 0,
         "development": 0,
+        "development_deaths": 0,
         "audit": 0,
         "later": 0,
         "waves": {}
@@ -8992,6 +9583,7 @@
         "total": 0,
         "individual_only": 0,
         "development": 0,
+        "development_deaths": 0,
         "audit": 0,
         "later": 0,
         "waves": {}
@@ -9013,6 +9605,7 @@
         "total": 0,
         "individual_only": 0,
         "development": 0,
+        "development_deaths": 0,
         "audit": 0,
         "later": 0,
         "waves": {}
@@ -9024,6 +9617,7 @@
         "total": 0,
         "individual_only": 0,
         "development": 0,
+        "development_deaths": 0,
         "audit": 0,
         "later": 0,
         "waves": {}
@@ -9045,6 +9639,7 @@
         "total": 4309,
         "individual_only": 0,
         "development": 1451,
+        "development_deaths": 81,
         "audit": 631,
         "later": 2227,
         "waves": {
@@ -9059,6 +9654,7 @@
         "total": 4705,
         "individual_only": 0,
         "development": 1589,
+        "development_deaths": 79,
         "audit": 696,
         "later": 2420,
         "waves": {
@@ -9083,6 +9679,7 @@
         "total": 0,
         "individual_only": 0,
         "development": 0,
+        "development_deaths": 0,
         "audit": 0,
         "later": 0,
         "waves": {}
@@ -9094,6 +9691,7 @@
         "total": 0,
         "individual_only": 0,
         "development": 0,
+        "development_deaths": 0,
         "audit": 0,
         "later": 0,
         "waves": {}
@@ -9115,6 +9713,7 @@
         "total": 0,
         "individual_only": 0,
         "development": 0,
+        "development_deaths": 0,
         "audit": 0,
         "later": 0,
         "waves": {}
@@ -9126,6 +9725,7 @@
         "total": 0,
         "individual_only": 0,
         "development": 0,
+        "development_deaths": 0,
         "audit": 0,
         "later": 0,
         "waves": {}
@@ -9147,6 +9747,7 @@
         "total": 14669,
         "individual_only": 0,
         "development": 10203,
+        "development_deaths": 3279,
         "audit": 4466,
         "later": 0,
         "waves": {
@@ -9164,6 +9765,7 @@
         "total": 16329,
         "individual_only": 0,
         "development": 11481,
+        "development_deaths": 2797,
         "audit": 4848,
         "later": 0,
         "waves": {
@@ -9191,6 +9793,7 @@
         "total": 31546,
         "individual_only": 0,
         "development": 18908,
+        "development_deaths": 4423,
         "audit": 8073,
         "later": 4565,
         "waves": {
@@ -9217,6 +9820,7 @@
         "total": 34856,
         "individual_only": 0,
         "development": 21074,
+        "development_deaths": 3683,
         "audit": 8935,
         "later": 4847,
         "waves": {
@@ -9253,6 +9857,7 @@
         "total": 4613,
         "individual_only": 0,
         "development": 3216,
+        "development_deaths": 227,
         "audit": 1397,
         "later": 0,
         "waves": {
@@ -9268,6 +9873,7 @@
         "total": 4722,
         "individual_only": 0,
         "development": 3295,
+        "development_deaths": 166,
         "audit": 1427,
         "later": 0,
         "waves": {
@@ -9293,6 +9899,7 @@
         "total": 29458,
         "individual_only": 0,
         "development": 17463,
+        "development_deaths": 4172,
         "audit": 7505,
         "later": 4490,
         "waves": {
@@ -9319,6 +9926,7 @@
         "total": 31484,
         "individual_only": 0,
         "development": 18735,
+        "development_deaths": 3376,
         "audit": 7902,
         "later": 4847,
         "waves": {
@@ -9355,6 +9963,7 @@
         "total": 10948,
         "individual_only": 0,
         "development": 6277,
+        "development_deaths": 1206,
         "audit": 2717,
         "later": 1954,
         "waves": {
@@ -9378,6 +9987,7 @@
         "total": 12065,
         "individual_only": 0,
         "development": 7087,
+        "development_deaths": 998,
         "audit": 2892,
         "later": 2086,
         "waves": {
@@ -9411,6 +10021,7 @@
         "total": 13320,
         "individual_only": 0,
         "development": 7927,
+        "development_deaths": 2005,
         "audit": 3426,
         "later": 1967,
         "waves": {
@@ -9435,6 +10046,7 @@
         "total": 14520,
         "individual_only": 0,
         "development": 8802,
+        "development_deaths": 1676,
         "audit": 3626,
         "later": 2092,
         "waves": {
@@ -9469,6 +10081,7 @@
         "total": 14936,
         "individual_only": 0,
         "development": 9039,
+        "development_deaths": 2343,
         "audit": 3874,
         "later": 2023,
         "waves": {
@@ -9494,6 +10107,7 @@
         "total": 16475,
         "individual_only": 0,
         "development": 10114,
+        "development_deaths": 1894,
         "audit": 4172,
         "later": 2189,
         "waves": {
@@ -9529,6 +10143,7 @@
         "total": 13867,
         "individual_only": 0,
         "development": 8300,
+        "development_deaths": 1951,
         "audit": 3566,
         "later": 2001,
         "waves": {
@@ -9553,6 +10168,7 @@
         "total": 15280,
         "individual_only": 0,
         "development": 9260,
+        "development_deaths": 1532,
         "audit": 3853,
         "later": 2167,
         "waves": {
@@ -9587,6 +10203,7 @@
         "total": 14111,
         "individual_only": 0,
         "development": 8473,
+        "development_deaths": 2014,
         "audit": 3637,
         "later": 2001,
         "waves": {
@@ -9611,6 +10228,7 @@
         "total": 15538,
         "individual_only": 0,
         "development": 9450,
+        "development_deaths": 1569,
         "audit": 3921,
         "later": 2167,
         "waves": {
@@ -9645,6 +10263,7 @@
         "total": 12533,
         "individual_only": 0,
         "development": 7370,
+        "development_deaths": 1700,
         "audit": 3196,
         "later": 1967,
         "waves": {
@@ -9668,6 +10287,7 @@
         "total": 13636,
         "individual_only": 0,
         "development": 8166,
+        "development_deaths": 1387,
         "audit": 3378,
         "later": 2092,
         "waves": {
@@ -9701,6 +10321,7 @@
         "total": 12509,
         "individual_only": 0,
         "development": 7353,
+        "development_deaths": 1693,
         "audit": 3192,
         "later": 1964,
         "waves": {
@@ -9724,6 +10345,7 @@
         "total": 13618,
         "individual_only": 0,
         "development": 8154,
+        "development_deaths": 1380,
         "audit": 3373,
         "later": 2091,
         "waves": {
@@ -9757,6 +10379,7 @@
         "total": 11566,
         "individual_only": 0,
         "development": 6526,
+        "development_deaths": 2438,
         "audit": 2800,
         "later": 2240,
         "waves": {
@@ -9774,6 +10397,7 @@
         "total": 13505,
         "individual_only": 0,
         "development": 7828,
+        "development_deaths": 2236,
         "audit": 3311,
         "later": 2366,
         "waves": {
@@ -9801,6 +10425,7 @@
         "total": 0,
         "individual_only": 0,
         "development": 0,
+        "development_deaths": 0,
         "audit": 0,
         "later": 0,
         "waves": {}
@@ -9812,6 +10437,7 @@
         "total": 0,
         "individual_only": 0,
         "development": 0,
+        "development_deaths": 0,
         "audit": 0,
         "later": 0,
         "waves": {}
@@ -9833,6 +10459,7 @@
         "total": 0,
         "individual_only": 0,
         "development": 0,
+        "development_deaths": 0,
         "audit": 0,
         "later": 0,
         "waves": {}
@@ -9844,6 +10471,7 @@
         "total": 0,
         "individual_only": 0,
         "development": 0,
+        "development_deaths": 0,
         "audit": 0,
         "later": 0,
         "waves": {}
@@ -9865,6 +10493,7 @@
         "total": 208,
         "individual_only": 0,
         "development": 141,
+        "development_deaths": 31,
         "audit": 67,
         "later": 0,
         "waves": {
@@ -9878,6 +10507,7 @@
         "total": 68,
         "individual_only": 0,
         "development": 39,
+        "development_deaths": 9,
         "audit": 29,
         "later": 0,
         "waves": {
@@ -9901,6 +10531,7 @@
         "total": 0,
         "individual_only": 0,
         "development": 0,
+        "development_deaths": 0,
         "audit": 0,
         "later": 0,
         "waves": {}
@@ -9912,6 +10543,7 @@
         "total": 0,
         "individual_only": 0,
         "development": 0,
+        "development_deaths": 0,
         "audit": 0,
         "later": 0,
         "waves": {}
@@ -9933,6 +10565,7 @@
         "total": 29494,
         "individual_only": 0,
         "development": 17486,
+        "development_deaths": 4200,
         "audit": 7520,
         "later": 4488,
         "waves": {
@@ -9958,6 +10591,7 @@
         "total": 31856,
         "individual_only": 0,
         "development": 19013,
+        "development_deaths": 3425,
         "audit": 8008,
         "later": 4835,
         "waves": {
@@ -9993,6 +10627,7 @@
         "total": 2386,
         "individual_only": 0,
         "development": 1681,
+        "development_deaths": 125,
         "audit": 705,
         "later": 0,
         "waves": {
@@ -10006,6 +10641,7 @@
         "total": 2542,
         "individual_only": 0,
         "development": 1797,
+        "development_deaths": 76,
         "audit": 745,
         "later": 0,
         "waves": {
@@ -10029,6 +10665,7 @@
         "total": 0,
         "individual_only": 0,
         "development": 0,
+        "development_deaths": 0,
         "audit": 0,
         "later": 0,
         "waves": {}
@@ -10040,6 +10677,7 @@
         "total": 0,
         "individual_only": 0,
         "development": 0,
+        "development_deaths": 0,
         "audit": 0,
         "later": 0,
         "waves": {}
@@ -10061,6 +10699,7 @@
         "total": 0,
         "individual_only": 0,
         "development": 0,
+        "development_deaths": 0,
         "audit": 0,
         "later": 0,
         "waves": {}
@@ -10072,6 +10711,7 @@
         "total": 0,
         "individual_only": 0,
         "development": 0,
+        "development_deaths": 0,
         "audit": 0,
         "later": 0,
         "waves": {}
@@ -10093,6 +10733,7 @@
         "total": 0,
         "individual_only": 0,
         "development": 0,
+        "development_deaths": 0,
         "audit": 0,
         "later": 0,
         "waves": {}
@@ -10104,6 +10745,7 @@
         "total": 0,
         "individual_only": 0,
         "development": 0,
+        "development_deaths": 0,
         "audit": 0,
         "later": 0,
         "waves": {}
@@ -10125,6 +10767,7 @@
         "total": 0,
         "individual_only": 0,
         "development": 0,
+        "development_deaths": 0,
         "audit": 0,
         "later": 0,
         "waves": {}
@@ -10136,6 +10779,7 @@
         "total": 0,
         "individual_only": 0,
         "development": 0,
+        "development_deaths": 0,
         "audit": 0,
         "later": 0,
         "waves": {}
@@ -10157,6 +10801,7 @@
         "total": 49,
         "individual_only": 22,
         "development": 25,
+        "development_deaths": 7,
         "audit": 24,
         "later": 0,
         "waves": {
@@ -10170,6 +10815,7 @@
         "total": 34,
         "individual_only": 21,
         "development": 25,
+        "development_deaths": 6,
         "audit": 9,
         "later": 0,
         "waves": {
@@ -10193,6 +10839,7 @@
         "total": 30278,
         "individual_only": 0,
         "development": 18022,
+        "development_deaths": 4482,
         "audit": 7757,
         "later": 4499,
         "waves": {
@@ -10218,6 +10865,7 @@
         "total": 32860,
         "individual_only": 0,
         "development": 19729,
+        "development_deaths": 3692,
         "audit": 8282,
         "later": 4849,
         "waves": {
@@ -10253,6 +10901,7 @@
         "total": 38640,
         "individual_only": 0,
         "development": 23860,
+        "development_deaths": 6097,
         "audit": 10188,
         "later": 4592,
         "waves": {
@@ -10282,6 +10931,7 @@
         "total": 42704,
         "individual_only": 0,
         "development": 26502,
+        "development_deaths": 4920,
         "audit": 11316,
         "later": 4886,
         "waves": {
@@ -10321,6 +10971,7 @@
         "total": 0,
         "individual_only": 0,
         "development": 0,
+        "development_deaths": 0,
         "audit": 0,
         "later": 0,
         "waves": {}
@@ -10332,6 +10983,7 @@
         "total": 0,
         "individual_only": 0,
         "development": 0,
+        "development_deaths": 0,
         "audit": 0,
         "later": 0,
         "waves": {}
@@ -10353,6 +11005,7 @@
         "total": 0,
         "individual_only": 0,
         "development": 0,
+        "development_deaths": 0,
         "audit": 0,
         "later": 0,
         "waves": {}
@@ -10364,6 +11017,7 @@
         "total": 0,
         "individual_only": 0,
         "development": 0,
+        "development_deaths": 0,
         "audit": 0,
         "later": 0,
         "waves": {}
@@ -10385,6 +11039,7 @@
         "total": 0,
         "individual_only": 0,
         "development": 0,
+        "development_deaths": 0,
         "audit": 0,
         "later": 0,
         "waves": {}
@@ -10396,6 +11051,7 @@
         "total": 0,
         "individual_only": 0,
         "development": 0,
+        "development_deaths": 0,
         "audit": 0,
         "later": 0,
         "waves": {}
@@ -10417,6 +11073,7 @@
         "total": 0,
         "individual_only": 0,
         "development": 0,
+        "development_deaths": 0,
         "audit": 0,
         "later": 0,
         "waves": {}
@@ -10428,6 +11085,7 @@
         "total": 0,
         "individual_only": 0,
         "development": 0,
+        "development_deaths": 0,
         "audit": 0,
         "later": 0,
         "waves": {}
@@ -10449,6 +11107,7 @@
         "total": 2341,
         "individual_only": 0,
         "development": 1600,
+        "development_deaths": 386,
         "audit": 741,
         "later": 0,
         "waves": {
@@ -10462,6 +11121,7 @@
         "total": 2789,
         "individual_only": 0,
         "development": 1950,
+        "development_deaths": 350,
         "audit": 839,
         "later": 0,
         "waves": {
@@ -10485,6 +11145,7 @@
         "total": 37043,
         "individual_only": 0,
         "development": 22829,
+        "development_deaths": 6203,
         "audit": 9776,
         "later": 4438,
         "waves": {
@@ -10511,6 +11172,7 @@
         "total": 41627,
         "individual_only": 0,
         "development": 25833,
+        "development_deaths": 4999,
         "audit": 10979,
         "later": 4815,
         "waves": {
@@ -10547,6 +11209,7 @@
         "total": 29396,
         "individual_only": 0,
         "development": 17413,
+        "development_deaths": 4178,
         "audit": 7497,
         "later": 4486,
         "waves": {
@@ -10571,6 +11234,7 @@
         "total": 31753,
         "individual_only": 0,
         "development": 18947,
+        "development_deaths": 3415,
         "audit": 7975,
         "later": 4831,
         "waves": {
@@ -10605,6 +11269,7 @@
         "total": 0,
         "individual_only": 0,
         "development": 0,
+        "development_deaths": 0,
         "audit": 0,
         "later": 0,
         "waves": {}
@@ -10616,6 +11281,7 @@
         "total": 0,
         "individual_only": 0,
         "development": 0,
+        "development_deaths": 0,
         "audit": 0,
         "later": 0,
         "waves": {}
@@ -10623,5 +11289,69 @@
     ],
     "source": "https://academic.oup.com/annalsats/article/21/5/727/8382020",
     "note": "Investigators obtained individual cycle endurance tests from COPD trials under data-sharing agreements. We found no downloadable set with the required survival times. Peak power and exercise duration during an increasing workload do not measure the same capacity."
+  },
+  {
+    "metric": 7569,
+    "name": "Geriatric Nutritional Risk Index with BMI 22 as reference",
+    "unit": "points",
+    "status": "Measured",
+    "by_sex": [
+      {
+        "metric": 7569,
+        "sex": 1,
+        "available": true,
+        "total": 37043,
+        "individual_only": 0,
+        "development": 22829,
+        "development_deaths": 6203,
+        "audit": 9776,
+        "later": 4438,
+        "waves": {
+          "A": 1773,
+          "B": 1995,
+          "C": 1949,
+          "D": 1955,
+          "E": 2407,
+          "F": 2547,
+          "G": 2259,
+          "H": 2368,
+          "I": 2285,
+          "I-1971": 4107,
+          "II-1976": 4080,
+          "III": 6492,
+          "J": 2153,
+          "MUSIC-2003": 673
+        }
+      },
+      {
+        "metric": 7569,
+        "sex": 2,
+        "available": true,
+        "total": 41627,
+        "individual_only": 0,
+        "development": 25833,
+        "development_deaths": 4999,
+        "audit": 10979,
+        "later": 4815,
+        "waves": {
+          "A": 2036,
+          "B": 2174,
+          "C": 2028,
+          "D": 2142,
+          "E": 2488,
+          "F": 2723,
+          "G": 2279,
+          "H": 2591,
+          "I": 2485,
+          "I-1971": 6158,
+          "II-1976": 4573,
+          "III": 7375,
+          "J": 2330,
+          "MUSIC-2003": 245
+        }
+      }
+    ],
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6437432/",
+    "note": "Use serum albumin in g/dL and weight and height from the same examination. Add 14.89 times albumin to 41.7 times the smaller of one and measured BMI divided by 22. Do not substitute the Lorentz reference."
   }
 ]

@@ -133,11 +133,13 @@ def guide(info, study, *, screening=None):
 
     Someone squeezes a grip gauge three times with each hand. The best attempt on the left measures 40 kilograms of force and the best on the right measures 50. Their {test(53, "strongest grip")} is 50. Their {test(7074, "combined grip")} is 40 + 50 = 90. The same six attempts give two distinct measurements. We kept both.
 
-    We counted a quantity once even when there were several ways to measure it. A more sensitive assay for {test(1125, "C-reactive protein")} can read lower concentrations. It still measures the same protein. We also merged formulas that simply change the scale of a measurement, such as {test(6637, "body roundness index")} and {test(31, "waist-to-height ratio")}.
+    Now consider two men with the same height and waist but different neck sizes. {test(6636, "Relative fat mass")} gives them the same body fat estimate. The {test(6698, "U.S. Navy equation")} also uses neck circumference, so it can tell them apart. In women it uses hip circumference too. We screened the two estimates separately.
+
+    Even formulas with identical inputs can rank people differently. Three equations estimate {test(93, "LDL cholesterol")} from the same blood tests. They disagree about how much cholesterol to assign to other particles. Each had to pass on its own. [Compare the estimates and follow each one through the filters](estimates.md).
+
+    We merged exact changes of scale, such as {test(6637, "body roundness index")} and {test(31, "waist-to-height ratio")}. We also counted ordinary and high-sensitivity assays of {test(1125, "C-reactive protein")} once. They measure the same protein.
 
     Counting once still leaves a choice of method. Among {heart["paired"]:,} people in the training data who had both a {test(9, "resting pulse count and an electrocardiogram (ECG)")}, the median difference was {delta:+.0f} beats per minute (ECG minus pulse). The middle 95% ran from {low:+.0f} to {high:+.0f}. We counted resting heart rate once and used the pulse protocol. [Compare measurements taken on the same people](methods.md).
-
-    Sometimes the instructions change the target itself. A comfortable walking speed and a maximum walking speed can be timed on the very same stretch of floor. We kept them separate.
 
     We needed objective readings. Asking people to rate their health from 1 to 10 still asks for an opinion. We dropped scores that depend on such ratings, even when some ingredients came from a lab.
 
@@ -175,7 +177,7 @@ def guide(info, study, *, screening=None):
 
     {test(6562, "Clinical PhenoAge")} would put them [17.8 years apart](clocks.md). We reviewed {len(mortality_clocks)} clocks trained to predict mortality. Of those, {require_age} use chronological age to calculate a score. We excluded measurements that would bring age into ours.
 
-    A lab can use {test(109, "creatinine")}, {test(117, "cystatin C")} or both to estimate how well the kidneys filter blood ({test(6706, "eGFR")}). We excluded the [standard CKD-EPI estimates](https://www.niddk.nih.gov/research-funding/research-programs/kidney-clinical-research-epidemiology/laboratory/glomerular-filtration-rate-equations/adults) because their formulas also use chronological age. The blood measurements themselves passed this step. So did an adult equation that uses cystatin C alone. All three still faced the later filters.
+    A lab can use {test(109, "creatinine")}, {test(117, "cystatin C")} or both to estimate how well the kidneys filter blood (eGFR). We excluded the [standard CKD-EPI estimates](https://www.niddk.nih.gov/research-funding/research-programs/kidney-clinical-research-epidemiology/laboratory/glomerular-filtration-rate-equations/adults) because their formulas also use chronological age. The blood measurements themselves passed this step. The {test(6706, "Grubb equation for adults")} also passed because it uses cystatin C alone.
 
     Age can even enter before the test begins. UK Biobank uses age to set the {test(654, "maximum workload on its exercise bike")}. Two equally capable riders can finish the prescribed test at different loads. We set that result aside. We also excluded scores whose makers disclosed too little to verify that they work without age.
 
@@ -373,6 +375,7 @@ def guide(info, study, *, screening=None):
 
     section("behavior-review", behavior.report(study, c, link, complete=complete))
     section("routes", routes.report(study, c, link))
+    section("estimates", routes.estimates(c, link, screening))
     if not complete:
         return files
     from research import articles

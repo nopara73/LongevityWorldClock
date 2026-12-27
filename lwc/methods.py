@@ -39,13 +39,35 @@ def identity_map(q):
             row["decision"] != "alias" or redirects.get(row["method"]) != row["metric"]
         ):
             raise ValueError(f"Dangling measurement method for {row['entry']}")
+    validate_estimators(by_entry, lines("estimators"))
     return redirects
 
 
-# Compare only in development. Read the other methods transiently, never
-# deliver them as columns to the screen, reconstruction or prediction steps.
-# The last three contrasts concern DIFFERENT sampling conditions. They are
-# deliberately not merged even where observed values are strongly correlated.
+def validate_estimators(by_entry, groups):
+    """A distinct estimate must have its own primary decision, never an alias."""
+    seen = set()
+    labels = set()
+    for g in groups:
+        quantity = g["quantity"]
+        if not quantity.strip() or quantity in labels or len(g["estimates"]) < 2:
+            raise ValueError(f"Invalid estimate comparison: {quantity}")
+        labels.add(quantity)
+        for item in g["estimates"]:
+            k = item["metric"]
+            row = by_entry.get(item["entry"], {})
+            if (
+                k in seen
+                or row.get("decision") != "retain"
+                or row.get("metric") != k
+                or not item["basis"].strip()
+            ):
+                raise ValueError(f"Missing or merged estimate {k} for {quantity}")
+            seen.add(k)
+
+
+# These overlap checks use development records only. Being in the comparison
+# table never qualifies or excludes a measurement. Only the screening ledger
+# decides which columns go on to the mortality analysis.
 COMPARISONS = {
     (9, 558): "Pulse and resting ECG",
     (9, 687): "Pulse and automated cuff",
@@ -65,11 +87,23 @@ COMPARISONS = {
     (7080, 7081): "Triglycerides/HDL and back-transformed AIP",
     (6603, 6645): "HOMA-IR and back-transformed QUICKI",
     (31, 6637): "Waist/height and back-transformed body roundness",
+    (7482, 7569): "GNRI with Lorentz and BMI 22 reference weights",
     (118, 1276): "Random and first-morning urine ACR",
     (1239, 1275): "Random and first-morning urine albumin",
     (97, 1235): "Fasting and routine triglycerides",
 }
-CONTEXTS = {(118, 1276), (1239, 1275), (97, 1235)}
+CONTEXTS = {
+    (93, 1229),
+    (93, 1230),
+    (93, 1224),
+    (6636, 234),
+    (7221, 231),
+    (36, 7219),
+    (7482, 7569),
+    (118, 1276),
+    (1239, 1275),
+    (97, 1235),
+}
 COLUMNS = {k for pair in COMPARISONS for k in pair}
 
 

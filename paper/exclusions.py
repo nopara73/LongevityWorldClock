@@ -146,6 +146,11 @@ EXAMPLES = {
             "Age helped determine the workload the rider was assigned.",
         ),
         Example(
+            116,
+            "CKD-EPI kidney filtration from creatinine",
+            "The equation needs age even when the laboratory has measured creatinine directly.",
+        ),
+        Example(
             6922,
             "Annual change in CKD-EPI filtration estimate",
             "Both estimates use age. Subtracting them does not remove its effect.",
@@ -747,6 +752,26 @@ EXAMPLES = {
     ],
     "reviews": [
         Example(
+            6698,
+            "U.S. Navy body fat estimate",
+            "We found a direct comparison with DXA but couldn’t verify a systematic review of the Navy circumference equations.",
+        ),
+        Example(
+            7575,
+            "Seven-night average of heart rate variability (RMSSD)",
+            "We couldn’t verify a separate synthesis for averaging seven nights. A brief resting test measures a different interval.",
+        ),
+        Example(
+            7435,
+            "HOMA2 insulin resistance from C-peptide",
+            "We could verify a pooled result for the insulin version only. The C-peptide calculation needs its own evidence.",
+        ),
+        Example(
+            7473,
+            "Mosteller body surface area",
+            "Comparisons of body size and atrial fibrillation did not establish a synthesis of the Mosteller equation.",
+        ),
+        Example(
             18,
             "Systolic pressure change three minutes after standing",
             "The reviews combined readings taken at different times after standing.",
@@ -798,6 +823,11 @@ EXAMPLES = {
         ),
     ],
     "surveys": [
+        Example(
+            6699,
+            "Carter body fat estimate",
+            "We couldn’t find all six skinfolds measured together in a cohort with mortality follow-up.",
+        ),
         Example(
             6478,
             "Bench press maximum",

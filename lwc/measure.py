@@ -136,6 +136,10 @@ def common(d, put, get, ht, wt, fvc1, fvc, fev6, fast_hours, tg, glucose, insuli
     alb, lymph, total = get(123), get(972), get(95)
     ref = lorentz(ht, d.sex)
     put(7482, 14.89 * alb + 41.7 * (wt / ref.where(ref.gt(0))).clip(upper=1))
+    # Both GNRI protocols require actual height and mass at the albumin visit.
+    # A reported BMI alone cannot recover either input.
+    ref22 = 22 * height_m**2
+    put(7569, 14.89 * alb + 41.7 * (wt / ref22.where(ht.gt(0))).clip(upper=1))
     score = conut(alb, lymph, total)
     put(7483, score.where(alb.gt(0) & lymph.ge(0) & total.gt(0)))
     # Use the public formula on the same reported quantities in every era.
@@ -687,7 +691,7 @@ def design_weight(d, wave, k):
             864,
         ):
             return d.SWDP4
-        if k in (10, 123, 124, 127, 128, 129, 133, 135, 7154, 7482):
+        if k in (10, 123, 124, 127, 128, 129, 133, 135, 7154, 7482, 7569):
             return d.SWSP2
         return d.weight
     if wave not in "ABCDEFGHIJ" or len(wave) != 1:
