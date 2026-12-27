@@ -19,7 +19,7 @@ def reference(errors):
     """Compute the signed margin directly, without the paired test implementation."""
     n = len(errors)
     base, own = zip(*errors, strict=True)
-    margin = [a / 2 - b for a, b in errors]
+    margin = [a - b for a, b in errors]
     statistic = fsum(margin) / (sqrt(n) * stdev(margin))
     return dict(
         n=n,

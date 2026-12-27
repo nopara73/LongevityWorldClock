@@ -2,7 +2,9 @@
 
 **[Step 14 · Eliminate unreliable measurements](step-14.md)**
 
-We compare each person’s first reading and the population median as predictions for the same repeat visit. We pool the sexes and make one decision per biomarker. **34 of 102 qualify.** We excluded 5 combinations that passed their own test because at least one [required reading](decisions-14.md#required-readings) did not pass. Another 7 beat the target without enough statistical support. For 39, the first result cut the error by half or less. For 17, we lacked usable pairs.
+We test whether a measurement carries reproducible information about the individual. For each person we predict the same follow-up result twice, once with their first reading and once with the population median. We pool both sexes and test whether the first reading reduces mean absolute error, correcting for multiple tests.
+
+**81 of 102 qualify.** Every [required reading](decisions-14.md#required-readings) must also pass. For 2 biomarkers the improvement was uncertain, for 2 the median did better and for 17 we lacked comparable pairs.
 
 [All 102 decisions](decisions-14.md) · [Retained IDs](retained-14.json) · [Grip strength](step-14.md#grip-strength) · [Breakdown of exclusions](step-14.md#breakdown-of-exclusions) · [Timing check](step-14.md#does-the-interval-matter)
 

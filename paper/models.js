@@ -256,7 +256,7 @@ function sizeStory(s, d, which) {
         "What would we lose by doing fewer tests?",
         "A coin flip already gets half the pairs right. We asked how many readings preserved 95% of the improvement above that starting point.",
     );
-    h += `<div class="calc">Full panel · ${dec(path.full_oof, 4)} &nbsp; → &nbsp; Target · 0.50 + 0.95 × (${dec(path.full_oof, 4)} − 0.50) ≈ <b>${dec(target, 4)}</b></div>`;
+    h += `<div class="calc">Full panel · ${dec(path.full_oof, 5)} &nbsp; → &nbsp; Target · 0.50 + 0.95 × (${dec(path.full_oof, 5)} − 0.50) ≈ <b>${dec(target, 5)}</b></div>`;
     h += spark(
         [
             { arr: path.curve.map((r) => [r.budget, r.c]), name: "Development" },
@@ -291,12 +291,12 @@ function sizeStory(s, d, which) {
         ]),
         String(j + 1),
     )}</select></div>
- <p><b>${row.fields.length} distinct readings</b></p>${markVars(row.fields)}
+ <p><b>${row.fields.length} distinct readings</b> · ${pct(b.retained, 2)} of the gain over chance</p>${markVars(row.fields)}
  <p><b>${row.ids.length} fitted terms</b> · ${termLinks(row.ids)}</p>`;
     h += table(
         ["Evaluation", "C and 95% interval", "People", "Deaths", "Pairs"],
         [
-            ["Development", dec(b.c), fmt(path.train.n), "—", "—"],
+            ["Development", dec(b.c, 5), fmt(path.train.n), "—", "—"],
             ...[
                 [u.all, "Holdout with estimates"],
                 [u.measured, "All chosen readings observed"],
@@ -350,8 +350,8 @@ function sizeStory(s, d, which) {
                 return [
                     pathLink("panel/" + s + "/" + c.budget, c.budget),
                     v.n_fields,
-                    dec(c.c, 4),
-                    pct(c.retained),
+                    dec(c.c, 5),
+                    pct(c.retained, 2),
                     ci(v.all.estimates.small),
                     ci(v.measured.estimates.small),
                     fmt(v.measured.n),
@@ -778,32 +778,9 @@ function revisions(s) {
     return h + pages(["robust/"+s, viewNames.robust],["years/"+s, "Convert to years"]);
 }
 function exampleStep(t, values, r) {
-    const [a, b, c] = t.fields.map((k) => values[k]);
     const label = t.name + " · " + t.unit;
-    const expressions = {
-        absi: `(${a} ÷ 100) ÷ ((${b} ÷ (${c} ÷ 100)²)^(2/3) × √(${c} ÷ 100))`,
-        conicity: `(${a} ÷ 100) ÷ (0.109 × √(100 × ${b} ÷ ${c}))`,
-        gnri: `14.89 × ${a} + 41.7 × min(1, ${b} ÷ (${c} − 100 − (${c} − 150) ÷ ${t.divisor}))`,
-        bmi: `${a} ÷ (${b} ÷ 100)²`,
-        qtc: `${a} ÷ √(60 ÷ ${b})`,
-        homa: `${a} × ${b} ÷ 405`,
-        apri: `100 × (${a} ÷ 40) ÷ ${b}`,
-        bai: `${a} ÷ (${b} ÷ 100)¹·⁵ − 18`,
-        pni: `10 × ${a} + 5 × ${b}`,
-        sum: `${a} + ${b}`,
-        difference: `${a} − ${b}`,
-        ratio10: `10 × ${a} ÷ ${b}`,
-        ratio100: `100 × ${a} ÷ ${b}`,
-        corrected_ca: `${a} + 0.8 × (4 − ${b})`,
-        wwi: `${a} ÷ √${b}`,
-        ratio: `${a} ÷ ${b}`,
-        acr: `100 × ${a} ÷ ${b}`,
-        arm: `${a} − π × ${b} ÷ 10`,
-        tyg: `ln(${a} × ${b} ÷ 2)`,
-        tyg_waist: `${a} × ln(${b} × ${c} ÷ 2)`,
-        lap: `${a > t.offset ? "("+a+" − "+t.offset+")" : "1"} × 0.01129 × ${b}`,
-    };
-    const intro = (expressions[t.op] ? expressions[t.op] + " = " : "") + short(r.value, 10);
+    const arithmetic = t.expression?.replace(/\{(\d+)\}/g, (_, i) => values[t.fields[i]]);
+    const intro = (arithmetic ? tex(arithmetic) + " = " : "") + short(r.value, 10);
     const z = r.z,
         left = t.knots[0],
         last = t.knots.length - 1,
@@ -1000,8 +977,8 @@ function recovery(s, d) {
         rows = Object.values(r.recovery);
     let h = step(
         chapterLabel("years", "Missing readings in the reference"),
-        "What goes wrong if you guess once?",
-        `A good single guess often lands near the middle. Guessing once for everyone can make the reference look too uniform and leave extreme scores looking rarer than they really are.`,
+        "How well did we reconstruct the age scale?",
+        "We hid readings from the internal test, rebuilt the reference scale and compared it with the one we obtained using the actual readings.",
     );
     h += `<p>We borrowed patterns of missing tests from participants of the same sex, giving more weight to those closer in age. ${rows[0].partial ? "We could check only part of the calculation because no one supplied all the readings together." : "We could test the complete panel in people with all the readings measured."}</p>
  <p>First we predicted one score. Then we simulated possible readings using other tests. Finally we used age and the other tests together. We accounted for differences between surveys when learning the age patterns. A real user enters every reading, with no age input.</p>`;
@@ -1016,7 +993,8 @@ function recovery(s, d) {
         ]),
         [1, 2, 3, 4, 5],
     );
-    h += `<p class="share">Average absolute error in the years contributed by the represented age groups. Smaller is better. We repeated the test with 32 missingness patterns, 128 completions per person and 100 score thresholds. The error concerns the reference scale. There is no known true age for an individual to compare against.</p>`;
+    h += `<p class="share">Average absolute error in the years contributed by the represented age groups. Smaller is better. We tested ${rows[0].masks} patterns of missing readings, with ${rows[0].profiles_per_mask} profiles per person and 100 score thresholds.</p>
+ <p>Using age and other readings beat a single estimate in <strong>${rows[0].corrected.improved_masks} of ${rows[0].masks}</strong> trials for ${s}. This checks the reference scale. It cannot establish anyone’s true biological age.</p>`;
     if (rows[0].probe) h += explain(
         "What happens when we include the projection?",
         table(

@@ -116,13 +116,15 @@ The [numerical checks](../tests/test_reference_correction.py) include a literal 
 
 Use the code and data manifest from each [release tag](https://github.com/nopara73/LongevityWorldClock/releases). The [screening supplement](../research/release.json) fixes the decisions used here. Only compare fitted scores directly on the same people with the same risk sets, weighting and missing-data rules. Historical comparisons have their own procedures in the corresponding tags.
 
-The [repeatability comparison](../provenance/reliability-comparison.json) uses the last clock before Step 14 became a condition of fitting. Both editions report the repeat-visit results. Only the new one applies them to all training panels. After reproducing both releases, run the following command in the newer checkout using the older checkout and its private intermediate directory.
+The [Step 14 comparison](../provenance/repeatability-comparison.json) isolates the change from testing for a reduction greater than half to testing for any reduction in mean absolute error. Both fits require every term and input to pass. The comparison checks that the screening, observations, timing, medians, dependencies and prediction errors match. After reproducing both releases, run this in the newer checkout.
 
 ```sh
-python -m lwc.compare_readings /path/to/v2026-12-27.7 /path/to/previous/data/intermediate output/reliability-comparison.json
+python -m lwc.compare_readings /path/to/v2026-12-27.8 /path/to/previous/data/intermediate output/repeatability-comparison.json
 ```
 
 The comparison verifies both equation and age locks, recovers each score on its original test population and checks that it reproduces the published concordance. It then restricts both fits to the same test participants and uses the newer development age weights for both. The age examples take their inputs from the same fictional profiles.
+
+The [earlier comparison](../provenance/reliability-comparison.json) covers the introduction of Step 14 as a condition of fitting. Use its [original instructions and code](https://github.com/nopara73/LongevityWorldClock/blob/v2026-12-27.8/docs/reproduce.md#compare-editions) for that pair of releases.
 
 The [Step 8 comparison](../provenance/readout-comparison.json) compares [v2026-12-27.6](https://github.com/nopara73/LongevityWorldClock/tree/v2026-12-27.6) with [v2026-12-27.5](https://github.com/nopara73/LongevityWorldClock/releases/tag/v2026-12-27.5). The [decision archive](../provenance/access-screen.json) identifies every removed reading. After reproducing the two editions, run this command in the v2026-12-27.6 checkout. Supply the previous checkout and its private intermediate directory. The command writes only aggregate results.
 

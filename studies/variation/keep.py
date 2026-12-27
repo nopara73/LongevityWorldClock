@@ -8,6 +8,8 @@ from zipfile import ZIP_DEFLATED, ZipFile
 import numpy as np
 from scipy.stats import t
 
+from lwc.display import named_rows
+
 from . import grip, pooled
 from .curves import HERE
 from .decisions import repeat_gap
@@ -182,6 +184,7 @@ def studies(data):
 
 
 def markdown(data, rows):
+    rows = named_rows(rows)
     lines = [
         f"# {TITLE}\n",
         "**Earlier Step 14 · Pooled rank agreement**\n",
@@ -229,7 +232,7 @@ def portable_links(markdown):
 
 
 def render(data, folder):
-    rows = validate(data)
+    rows = named_rows(validate(data))
     folder.mkdir(parents=True, exist_ok=True)
     write_csv(folder / "pooled.csv", (record(r) for r in rows))
     write_csv(folder / "grip-studies.csv", studies(data))

@@ -91,9 +91,12 @@ def test_all_inventory_rows_can_be_traced():
             if ledger.metric(k)[side]["exit"] in (None, "selection", "joint", "separate")
         } == {t["metric"] for t in tests if t["pass13"] and t["metric"] in eligible}
         assert count[13] == sum(t["pass13"] and t["metric"] not in eligible for t in tests)
-        assert public_record(ledger.metric(7))[side]["exit"] == 14
+        assert public_record(ledger.metric(7))[side]["exit"] is None
         assert ledger.metric(7)[side]["mortality"]["pass13"]
-        assert ledger.metric(53)[side]["exit"] in (None, "selection")
+        assert ledger.metric(53)[side]["exit"] == "selection"
+        for k in (111, 114, 115, 7235):
+            assert ledger.metric(k)[side]["mortality"]["pass13"]
+            assert public_record(ledger.metric(k))[side]["exit"] == 14
 
 
 def test_all_prior_unmapped_entries_are_accounted_for():

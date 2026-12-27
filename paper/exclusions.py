@@ -1119,76 +1119,53 @@ def repeatability_losses(retest):
     def gain(key, digits=1):
         return f"{retest[key]['pooled']['reduction']:.{digits}%}"
 
-    # Focus on familiar targets and losses that change what a reader can track.
-    # The complete decision list covers every exclusion, including all formula terms.
-    add(
-        "below",
-        {7: "Systolic blood pressure", 8: "Diastolic blood pressure"},
-        f"Even after averaging readings at each visit, we cut the error by only {gain(7)} "
-        f"for systolic pressure and {gain(8)} for diastolic pressure.",
-    )
-    pulse = retest[9]["pooled"]
-    add(
-        "below",
-        {9: "Resting heart rate"},
-        f"Knowing the previous pulse brought the average error down from "
-        f"{pulse['population_mae']:.1f} to {pulse['personal_mae']:.1f} beats per minute, "
-        f"a reduction of just {gain(9)}.",
-    )
     add(
         "insufficient",
-        {85: "Fasting glucose"},
-        f"The error fell by {gain(85)} in {retest[85]['pooled']['n']:,} people. We still couldn’t rule "
-        f"out a reduction of 50% or less. Hemoglobin A1c passed at {gain(87)}.",
+        {115: "Total serum calcium", 7235: "Albumin-adjusted calcium"},
+        f"The first reading cut the error by {gain(115)} for total calcium. Its p-value rose "
+        f"from {retest[115]['pooled']['p']:.4f} to {retest[115]['q']:.4f} after correction. "
+        f"Adjusting calcium for albumin gave an inconclusive {gain(7235)} improvement.",
     )
     add(
         "below",
-        {951: "Fasting insulin", 6603: "Insulin resistance (HOMA-IR)"},
-        f"Knowing the previous insulin level cut the error by {gain(951)}. "
-        f"Combining insulin with fasting glucose in HOMA-IR brought that to {gain(6603)}.",
-    )
-    add(
-        "insufficient",
-        {94: "HDL cholesterol"},
-        f"At {gain(94, 2)}, HDL cleared the cutoff by just "
-        f"{100 * (retest[94]['pooled']['reduction'] - 0.5):.2f} percentage points. "
-        "We couldn’t distinguish that tiny margin from chance.",
-    )
-    add(
-        "inputs",
-        {7077: "Fatty Liver Index"},
-        f"The index passed at {gain(7077)}. Of its five inputs, only fasting triglycerides failed.",
-    )
-    add(
-        "inputs",
-        {7082: "Metabolic score for insulin resistance (METS-IR)"},
-        f"The score passed at {gain(7082)}. Fasting glucose, fasting triglycerides and HDL cholesterol all fell short.",
-    )
-    add(
-        "inputs",
-        {7083: "TyG × BMI", 7084: "TyG × waist", 7085: "TyG × waist-to-height ratio"},
-        "Each combines the triglyceride–glucose index with a body measurement. "
-        "All three passed on their own, but neither fasting triglycerides nor fasting glucose passed.",
-    )
-    add(
-        "below",
-        {118: "Urine albumin-to-creatinine ratio"},
-        f"The reduction was {gain(118, 2)}, just "
-        f"{100 * (0.5 - retest[118]['pooled']['reduction']):.2f} percentage points short.",
-    )
-    crp = retest[1125]["pooled"]
-    add(
-        "below",
-        {1125: "C-reactive protein"},
-        f"CRP predicted survival in both sexes. Knowing someone’s previous CRP level cut the error "
-        f"in predicting their next one by only {gain(1125)}, from {crp['population_mae']:.2f} to "
-        f"{crp['personal_mae']:.2f} mg/L.",
+        {111: "Serum sodium", 114: "Serum total CO₂"},
+        f"Using each person’s own result increased the average error by "
+        f"{-retest[111]['pooled']['reduction']:.1%} for sodium and "
+        f"{-retest[114]['pooled']['reduction']:.1%} for total CO₂.",
     )
     add(
         "untested",
-        {30: "Calf circumference"},
-        f"Upper arm and thigh circumference passed at {gain(28)} and {gain(29)}. "
-        "For the calf, we couldn’t get paired readings at its widest point.",
+        {966: "Two-hour plasma glucose"},
+        "We couldn’t verify the timing of the second glucose challenge. "
+        "Fasting and random blood glucose answer different questions.",
+    )
+    add(
+        "untested",
+        {1275: "First-morning urine albumin"},
+        "We had repeat spot urine samples but couldn’t identify paired first-morning specimens.",
+    )
+    add(
+        "untested",
+        {
+            545: "Corrected QT interval",
+            691: "QT interval",
+            690: "QRS duration",
+            682: "PR interval",
+            692: "QRS axis",
+        },
+        "The repeat examination files lack the ECG readings needed to compare visits.",
+    )
+    add(
+        "untested",
+        {973: "Monocyte count", 974: "Neutrophil count", 1040: "Monocyte percentage"},
+        "The automated blood count didn’t report these cell types separately. "
+        "Only selected samples had a manual count.",
+    )
+    add(
+        "untested",
+        {30: "Maximum calf circumference"},
+        f"Mid-upper arm and mid-thigh circumference passed at {gain(28)} and {gain(29)}. "
+        "We couldn’t find paired calf measurements at the widest point.",
     )
     return dict(title="Painful losses", rows=rows)
 

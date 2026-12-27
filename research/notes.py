@@ -31,7 +31,7 @@ def overview(e, *, fitted=False):
         )
     return f"""# Which measurements are associated with survival?
 
-[Explore all biomarkers]({e.url}) · [Read the paper]({e.url}paper.pdf) · [Download the interactive study]({e.download}Mortality-and-medical-evidence.html)
+[Explore all biomarkers]({e.url}) · [Read the paper]({e.paper}) · [Download the interactive study]({e.download}Mortality-and-medical-evidence.html)
 
 We measured how much of the variation in time lived each biomarker explained after allowing for age. We checked for recommendations pointing against a supported part of each curve. We kept an association unless we found a conflict. The [worked example](../docs/screen.md) follows grip strength from the original observations to the statistical result.
 
@@ -264,7 +264,7 @@ def review_card(e, k, *, question=False, repeat=True):
     group = [e.reviews[k, s] for s in SEX if (k, s) in e.reviews]
     first = group[0]
     ref = e.url + audience(k, first["sex"])
-    lines = [f"**[{first['heading']}]({ref})**", first["description"]]
+    lines = [f"**[{e.name(k)}]({ref})**", first["description"]]
     if question:
         lines.append(QUESTION)
     refs = passages(k)
@@ -349,7 +349,7 @@ def agreement(e):
         )
         for k, s in summary["different"]:
             first, other = e.reviews[k, s], e.repeat[k, s]
-            name = f"[{first['heading']}]({e.url}{audience(k, s)})"
+            name = f"[{e.name(k)}]({e.url}{audience(k, s)})"
             changed = "Yes" if [k, s] in summary["changed"] else "No"
             lines.append(
                 f"| {name} | {SEX[s]} | {VERDICTS[first['judgment']]} | {VERDICTS[other['judgment']]} | {changed} |"
@@ -413,20 +413,15 @@ def medical(e):
                     f"### {group} · {label} ({len(keep)})",
                     "",
                     ", ".join(
-                        e.mark(r["metric"], r["heading"], sex)
-                        for r in sorted(keep, key=lambda x: x["heading"].lower())
+                        e.mark(r["metric"], sex=sex)
+                        for r in sorted(keep, key=lambda x: e.name(x["metric"]).casefold())
                     )
                     or "None.",
                     "",
                 ]
             )
     part.extend(["## Evidence for each measurement", ""])
-    order = sorted(
-        e.set(12),
-        key=lambda k: next(
-            e.reviews[k, s]["heading"].casefold() for s in SEX if (k, s) in e.reviews
-        ),
-    )
+    order = sorted(e.set(12), key=lambda k: e.name(k).casefold())
     part.append("\n\n---\n\n".join(review_card(e, k) for k in order))
     return "\n".join(part) + "\n"
 

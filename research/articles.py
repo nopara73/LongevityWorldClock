@@ -289,14 +289,14 @@ def exclusions(e, ill):
     ]
     split = [
         (7074, "Sum of the best grip in each hand"),
-        (85, "Fasting glucose"),
+        (85, e.name(85)),
         (951, "Fasting insulin"),
         (6603, "Insulin resistance (HOMA-IR)"),
-        (966, "Two-hour glucose"),
+        (966, e.name(966)),
         (7084, "Triglyceride–glucose index × waist"),
         (7085, "Triglyceride–glucose index × waist-to-height ratio"),
         (131, "Vitamin B12"),
-        (1226, "Cholesterol ratio"),
+        (1226, e.name(1226)),
     ]
 
     def table(title, pairs, one=False):

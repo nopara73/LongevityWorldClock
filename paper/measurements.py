@@ -1,8 +1,9 @@
 """Keep units, acquisition instructions and the active formula in one place."""
 
-from lwc.inputs import DIRECT, FIELDS
+from lwc.inputs import DERIVED, bill, ingredients
 
 from .explorer import TIPS
+from .labels import FIELDS, LABELS
 
 GUIDE = {
     **TIPS,
@@ -33,18 +34,42 @@ def measurements(study):
                 table.append(f"| {title} | {unit} | {hint} |")
         return "\n".join(table)
 
-    if not {"arm", "triceps", "rbc", "hct", "pef"} <= shared or not {"waist", "thigh"} <= women:
-        raise ValueError("Review shared readings and the waist-to-thigh example")
+    uses = {}
     for side in study.sides:
-        expected = {103, 6628} | ({7048} if side == "women" else set())
-        derived = {
-            t["metric"] for t in study[side]["formula"]["terms"] if t["metric"] not in DIRECT
-        }
-        direct = {
-            DIRECT[t["metric"]] for t in study[side]["formula"]["terms"] if t["metric"] in DIRECT
-        }
-        if derived != expected or direct != set(study[side]["formula"]["fields"]):
-            raise ValueError("Explain the calculated terms in the measurement guide")
+        formula = study[side]["formula"]
+        ids = [t["metric"] for t in formula["terms"]]
+        if bill(ids) != sorted(formula["fields"]):
+            raise ValueError("The guide needs every measurement used by the equation")
+        for k in ids:
+            if k in DERIVED:
+                uses.setdefault(k, []).append(side)
+    derived = []
+    if uses:
+        derived = [
+            "## What the calculator works out from those readings\n",
+            "Each reading counts once, even when several terms use it. The links show the arithmetic with example values.\n",
+            "| Calculated term | Readings used | Worked example |",
+            "|---|---|---|",
+        ]
+        for k, sides in uses.items():
+            readings = ", ".join(FIELDS[key][0] for key in ingredients(k))
+            examples = " · ".join(f"[{s.title()}]({s}.md#how-the-curves-add-up)" for s in sides)
+            derived.append(f"| {LABELS[k][0]} | {readings} | {examples} |")
+
+    lung = (men | women) & {"pef", "fev1", "fvc"}
+    protocol = ""
+    if lung:
+        protocol = (
+            "**Pulmonary function.** We used the [quality flags](https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2011/DataFiles/SPX_G.htm) "
+            "for baseline spirometry. Continuous NHANES required A or B quality for both FEV1 and FVC. "
+            "NHANES III used its reliability flag. "
+            + (
+                "The original Costa Rican cohort supplied the best of three peak-flow attempts. "
+                if "pef" in lung
+                else ""
+            )
+            + "Results from a home device may differ from those obtained under supervision."
+        )
     statements = [
         "# What one reading means",
         f"The [men’s equation](men.md) needs **{len(men)} readings** and the [women’s equation](women.md) needs **{len(women)}**. They share {len(shared)} readings.",
@@ -53,14 +78,9 @@ def measurements(study):
         group("Also needed for men", men - shared),
         group("Also needed for women", women - shared),
         f"The calculator requires every reading. We had all of them in {study['men']['audit']['verified']['complete']:,} men and {study['women']['audit']['verified']['complete']:,} women in the internal test. [Direct evidence](performance.md)",
-        "## Shared readings and differences between studies",
-        "Each reading contributes on its own. Some also enter a calculation, which is why there are more terms than readings.",
-        "- Mid-arm muscle circumference (cm) = arm circumference (cm) − π × triceps skinfold (mm) ÷ 10.\n"
-        "- Mean red cell volume (fL) = 10 × hematocrit (%) ÷ red cell count (million/µL).\n"
-        "- The women’s equation also divides waist circumference by thigh circumference.",
-        "The calculator does this arithmetic. See the worked examples for [men](men.md) and [women](women.md).",
+        "\n".join(derived),
         "**Units.** Choose the unit on your report. Switching units keeps the number you entered and changes how the calculator interprets it. For instance, it multiplies inches by 2.54 to get centimetres.",
-        "**Pulmonary function.** Both equations need peak flow alone. We used the [quality flags](https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2011/DataFiles/SPX_G.htm) for baseline tests. Continuous NHANES peak flow requires A or B quality for both FEV1 and FVC. NHANES III uses the reliability flag. The original Costa Rican cohort supplied the best of three peak-flow attempts. The research equipment, supervision and quality checks matter. Passing the access screen does not establish interchangeability with a consumer device.",
+        protocol,
         "[Assays and units](assays.md) · [Sources and measurements](cohorts.md)",
         "These definitions describe study measurements. They do not prescribe medical tests or exertion.",
     ]

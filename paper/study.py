@@ -4,10 +4,11 @@ import math
 from statistics import median
 
 from lwc.files import RESULTS, ROOT, lines, read_json, sha256
-from lwc.names import LABELS as LABELS
 from lwc.score import contribution, evaluate, formula
 from lwc.years import scale_for
 
+from .labels import FIELDS
+from .labels import LABELS as LABELS
 from .steps import NUMBER
 
 SIDES = ("men", "women")
@@ -71,6 +72,27 @@ def interval(obj, key="c", n=3):
     if obj["lo"] is None:
         return fmt(obj[key], n)
     return f"{fmt(obj[key], n)}  ({fmt(obj['lo'], n)}, {fmt(obj['hi'], n)})"
+
+
+def ranking_summary(reference):
+    """Explain rounding separately from reversals of the underlying ranking."""
+    checks = [r for side in SIDES for r in reference[side]["all_pairs"].values()]
+    if not all(
+        r["changed"] == r["resolved_ties"] and r["max_resolved_gap"] < 1e-12 for r in checks
+    ):
+        raise ValueError("Check precision of the age ranking")
+    pairs = sum(r["pairs"] for r in checks)
+    resolved = sum(r["resolved_ties"] for r in checks)
+    rounded = sum(r["rounded_ties"] for r in checks)
+    note = ""
+    if resolved:
+        note = f" At 12 decimal places, conversion separated {resolved:,} tied " + (
+            "pair." if resolved == 1 else "pairs."
+        )
+    return (
+        f"Converting scores to years never reversed the order of the {pairs:,} pairs "
+        f"in the two test samples.{note} Rounding ages to one decimal created {rounded:,} ties."
+    )
 
 
 def hidden_summary(side):
@@ -313,7 +335,7 @@ class Study:
                     elif step == 13:
                         note = t["decision"]
                     else:
-                        from lwc.inputs import FIELDS, bill
+                        from lwc.inputs import bill
 
                         extra = [
                             FIELDS[f][0] for f in bill([k]) if f not in self[s]["formula"]["fields"]

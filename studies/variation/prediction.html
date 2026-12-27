@@ -68,8 +68,7 @@ td:first-child,th:first-child{text-align:left}
 .scale i{position:absolute;transform:translateX(-50%);font-style:normal}
 .scale i:last-child{right:0;transform:none}
 .track{height:8px;background:#eaf0ed;border-radius:2px;position:relative}
-.track:before,.track:after{content:'';position:absolute;width:1px;height:17px;top:-4.5px;left:var(--zero);background:#acc1bd;z-index:1}
-.track:after{left:var(--half);background:#3b5357}
+.track:before{content:'';position:absolute;width:1px;height:17px;top:-4.5px;left:var(--zero);background:#3b5357;z-index:1}
 .track i{position:absolute;left:var(--start);width:var(--width);height:100%;background:#207f6e;border-radius:2px}
 .track.insufficient i,.track.inputs i{background:#cb792d}
 .track.below i{background:#84999c}
@@ -138,7 +137,7 @@ footer{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;color:
 <header>
 <div><span>Longevity World Clock &nbsp; / &nbsp; Step 14</span><a href="https://github.com/nopara73/LongevityWorldClock/blob/master/studies/variation/step-14.md">Method and sources ↗</a></div>
 <h1>@@TITLE@@</h1>
-<p>We predict the next reading using either the population median or the person’s first result. We require a reduction in mean absolute error over 50% with statistical support after correction. A combination and every reading in it must pass.</p>
+<p>Does your first result predict your next one better than the population median does? We require a lower mean absolute error with statistical support after correction. A combination and every reading it uses must pass.</p>
 </header>
 <nav id="stages" aria-label="Filter by screening stage"></nav>
 <div class="head">
@@ -154,14 +153,14 @@ footer{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;color:
 <select id="filter" aria-label="Filter decisions">
 <option value="all">All candidates</option>
 <option value="tested">Tested</option>
-<option value="above">Reduction above 50%</option>
+<option value="above">Lower average error</option>
 <option value="nominal">Significant before correction</option>
 <option value="supported">Passed own test</option>
 <option value="retain">Retained</option>
 <option value="inputs">Excluded by an input</option>
 <option value="auxiliary">Additional input tests</option>
-<option value="insufficient">Above 50% without support</option>
-<option value="below">At or below 50%</option>
+<option value="insufficient">Inconclusive improvement</option>
+<option value="below">No improvement</option>
 <option value="untested">Untested</option>
 <option value="sensitive">Different results by interval</option>
 </select>
@@ -187,7 +186,7 @@ const val=x=>x==null?'—':Number(x.toPrecision(5)).toString()
 const prob=x=>x==null?'—':x<.0001?'&lt;0.0001':Number(x.toPrecision(4)).toString()
 const norm=x=>String(x).normalize('NFKD').toLowerCase().replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,'')
 const aliases={106:'RDW',107:'platelets',53:'handgrip strength best',87:'HbA1c',125:'GGT',1125:'CRP',118:'UACR ACR',82:'FVC',85:'glucose fasting',9:'RHR',103:'MCV',104:'MCH',105:'MCHC',108:'WBC',102:'RBC',864:'uric acid',7:'SBP',8:'DBP',129:'TSAT',1222:'apo A-I'}
-const result={retain:'Retained',inputs:'Input failed',insufficient:'Insufficient',below:'≤ 50%',untested:'Untested'}
+const result={retain:'Retained',inputs:'Input failed',insufficient:'Insufficient',below:'No improvement',untested:'Untested'}
 const passed=fit=>fit?.q!=null&&fit.q<=fdr&&fit.reduction>target
 const qualifies=(r,key)=>passed(r[key])&&(r.inputs||[]).every(k=>passed(byId.get(k)[key]))
 const changed=r=>r.early?.q!=null&&r.late?.q!=null&&qualifies(r,'early')!==qualifies(r,'late')
@@ -195,7 +194,7 @@ const label=r=>auxiliary.includes(r)&&r.decision==='retain'?'Pass':result[r.deci
 const stage=[
  ['all','Candidates',()=>true],
  ['tested','Tested',r=>r.q!=null],
- ['above','Above 50%',r=>r.pooled?.reduction>target],
+ ['above','Lower error',r=>r.pooled?.reduction>target],
  ['supported','Own test',r=>r.decision==='retain'||r.decision==='inputs'],
  ['retain','Retained',r=>r.decision==='retain']
 ]
@@ -207,7 +206,6 @@ $('range').textContent=`${both.length} of ${valid.length} retained NHANES biomar
 const min=Math.floor(10*Math.min(0,...all.map(r=>r.pooled?.reduction??0)))/10
 const position=x=>100*(x-min)/(1-min)
 $('grid').style.setProperty('--zero',position(0)+'%')
-$('grid').style.setProperty('--half',position(target)+'%')
 let timeView=false, opened=null, sort='reduction', down=true
 const fields={
  name:r=>r.name,
@@ -220,7 +218,7 @@ const fields={
 }
 function header(){
  const col=(key,text,cls='')=>`<th scope="col" class="${cls}" aria-sort="${key===sort?(down?'descending':'ascending'):'none'}"><button data-sort="${key}">${text}</button></th>`
- const scale=`<th class="chart"><span class="scale"><i style="left:var(--zero)">0</i><i style="left:var(--half)">50</i><i>100%</i></span></th>`
+ const scale=`<th class="chart"><span class="scale"><i style="left:var(--zero)">0</i><i>100%</i></span></th>`
  const terms=timeView?
  col('early','1–'+split+' d')+col('late',(split+1)+'–'+data.last_day+' d')+col('reduction','Pooled'):
  scale+col('reduction','Reduction')+col('q','Adjusted p','q')
@@ -246,7 +244,7 @@ function table(caption,titles,lines){
 }
 function detail(r){
  const s=r.pooled
- const link=auxiliary.includes(r)?'Input only':`<a href="https://nopara73.github.io/LongevityWorldClock/screening/${data.screening}/#test/${r.metric}">Step 13 evidence ↗</a>`
+ const link=auxiliary.includes(r)?'Input only':`<a href="https://nopara73.github.io/LongevityWorldClock/screening/?s=${data.screening}#test/${r.metric}">Step 13 evidence ↗</a>`
  const inputs=r.inputs?table('Required readings',['Reading','Reduction','Adj. p','Result'],r.inputs.map(k=>{
   const a=byId.get(k)
   const status=r.blocked_by.includes(k)?result[a.decision]:'Pass'
@@ -260,7 +258,7 @@ function detail(r){
    `Each study uses its own median and interquartile range from the first visit. Both visits use the same scale.`:
    `First-visit median <strong>${val(r.median)} ${esc(r.unit)}</strong> across ${r.reference_n.toLocaleString('en-US')} people, including those without a repeat.`
  const plot=`<h3>Mean absolute error</h3><p>${ref}</p>${bar('base','Population median',s.population_mae)}${bar('first','First reading',s.personal_mae)}<p>${s.n} pairs · Errors in ${esc(r.unit)} · <strong>${pct(s.reduction)} reduction</strong></p>`
- const test=`<p>The paired test asks whether the first reading saves more than half the error.</p><p>Mean margin ${val(s.mean_margin)} · t = ${val(s.statistic)} · p = ${prob(s.p)} · adjusted p = ${prob(r.q)}</p>`
+ const test=`<p>The paired test asks whether the first reading reduces the average absolute error.</p><p>Mean improvement ${val(s.mean_margin)} · t = ${val(s.statistic)} · p = ${prob(s.p)} · adjusted p = ${prob(r.q)}</p>`
  const periodLine=(label,item)=>[label,item?.n??'—',pct(item?.reduction),prob(item?.q)]
  const intervals=table('Timing check',['Days','Pairs','Reduction','Adj. p'],[
   periodLine('1–'+split,r.early),periodLine((split+1)+'–'+data.last_day,r.late)])

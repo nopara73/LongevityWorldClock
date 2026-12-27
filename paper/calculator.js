@@ -436,6 +436,7 @@ function draw() {
         ratio100: "Multiply the first reading by 100 and divide by the second. ",
         corrected_ca: "Add 0.8 times (4 minus serum albumin in g/dL) to total calcium in mg/dL. ",
         gnri: `Reference weight = height in cm − 100 − (height − 150) ÷ ${t.divisor}. Multiply albumin in g/dL by 14.89 and add 41.7 times the ratio of weight to reference weight, capped at one. `,
+        gnri22: "Use 22 × height in metres squared as the reference weight. Multiply albumin in g/dL by 14.89 and add 41.7 times the ratio of weight to reference weight, capped at one. ",
         bmi: "Divide weight in kilograms by height in metres squared. ",
         acr: "Multiply urine albumin (mg/L) by 100 and divide by urine creatinine (mg/dL). ",
         troponin: "Whole ng/L, with all readings under 6 counted as 6. ",
@@ -477,7 +478,7 @@ function draw() {
             " A low score does not establish safety.";
     }
     detail.textContent =
-        notes[t.op] +
+        (notes[t.op] ?? (t.expression.replace(/\{(\d+)\}/g, (_, i) => model.fields[t.fields[i]][0]) + ". ")) +
         "Observed range " +
         t.support.map((v) => nfmt(v, 5)).join(" to ") +
         unit +

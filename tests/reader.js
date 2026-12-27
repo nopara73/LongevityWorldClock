@@ -18,6 +18,15 @@ for (const k of Object.keys(book.grouped.lookup)) checked(showMetric(k), "groupe
 assert.equal(roundNames.length,14);
 assert.equal(book.rounds.length,14);
 assert.deepEqual(Object.values(book.positions).sort((a,b)=>a-b),Array.from({length:14},(_,i)=>i));
+assert.equal(measures[958].name, "Random blood glucose");
+assert.match(showMetric(958), /fasting plasma glucose/);
+assert.match(showMetric(958), /href="#test\/966"/);
+assert.ok(showEntry(1288).includes("Glucose, refrigerated serum"));
+const glucoseEntry = catRows(0, "either", "individual").find(r=>r.id===1288);
+for (const label of ["Random blood glucose", "Glucose, refrigerated serum"]) {
+    assert.ok(glucoseEntry.search.includes(normalize(label)));
+    assert.ok(normalize(topic(958)).includes(normalize(label)));
+}
 assert.match(showMetric(7044),/Step 4 · Personal history/);
 assert.doesNotMatch(showMetric(7044),/Step 5 · Progression/);
 assert.match(showMetric(7524),/Step 5 · Progression/);
@@ -141,7 +150,7 @@ for (const group of ["kept", "lost", "selected", "below", "insufficient", "untes
     const results = html.match(/<tbody>(.*?)<\/tbody>/s)[1];
     // The decision cell can also link to one or more failed inputs.
     const keys = Array.from(results.matchAll(/<tr><td[^>]*><a href="#test\/(\d+)"/g), m => m[1]);
-    assert.equal(keys.length, results.match(/<tr>/g).length);
+    assert.equal(keys.length, (results.match(/<tr>/g) || []).length);
     const expected = Object.keys(book.repeats).filter(k => {
         const decision = book.repeats[k].decision;
         if (group === "all") return true;
@@ -152,8 +161,8 @@ for (const group of ["kept", "lost", "selected", "below", "insufficient", "untes
     });
     assert.deepEqual(keys.sort(), expected.sort());
     if (group === "kept") {
-        assert.ok(keys.includes("106") && keys.includes("7074"));
-        assert.ok(!keys.includes("107"));
+        for (const k of ["7","9","85","94","106","107","958","7074","7077"]) assert.ok(keys.includes(k));
+        for (const k of ["111","114","115","7235"]) assert.ok(!keys.includes(k));
     }
     assert.match(html, /Step 14 · Repeatability/);
     assert.match(html, /href="#joint"/);
@@ -172,11 +181,11 @@ for (const [key, r] of Object.entries(book.repeats)) {
         assert.equal(item.decision !== "retain", r.blocked_by.includes(i));
     }
 }
-assert.match(showMetric(7077), /href="#step-14\/inputs\?sex=(men|women)"/);
+assert.match(showMetric(7077), /href="#step-14\/kept\?sex=(men|women)"/);
 assert.match(showMetric(7082), /href="#test\/85"/);
 assert.match(showMetric(7082), /href="#test\/94"/);
 assert.match(showMetric(7082), /href="#step-14\/readings"/);
-assert.match(showMetric(107), /href="#step-14\/insufficient\?sex=(men|women)"/);
+assert.match(showMetric(115), /href="#step-14\/insufficient\?sex=(men|women)"/);
 assert.match(showMetric(30), /href="#step-14\/untested\?sex=(men|women)"/);
 assert.equal(chapterLabel("joint","Inputs"), "Step 15 · Inputs");
 assert.equal(chapterLabel("years","Reference years"), "Step 22 · Reference years");

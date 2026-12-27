@@ -7,6 +7,8 @@ import json
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile
 
+from lwc.display import named_rows
+
 from . import challenges, decisions, evidence
 from .curves import HERE, SCREEN, survivors
 from .decisions import SEX, repeat_gap
@@ -275,7 +277,7 @@ def write_csv(path, rows):
 
 
 def summary_table(report):
-    rows = report["rows"]
+    rows = named_rows(report["rows"])
     out = [
         "# Six estimates for every retained measurement",
         "",
@@ -312,7 +314,8 @@ def render(report, folder, step=None):
     step = step or read(decisions.SNAPSHOT)
     decisions.validate(step, report)
     folder.mkdir(exist_ok=True, parents=True)
-    rows = [r.copy() for r in report["rows"]]
+    rows = named_rows(report["rows"])
+    step = dict(step, rows=named_rows(step["rows"]))
     matching = decisions.keys(step["rows"])
     limits = {s: decisions.boundaries(step["rows"], s) for s in decisions.TESTS}
     write_csv(folder / "first-pass.csv", map(decisions.record, step["rows"]))

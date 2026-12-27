@@ -228,12 +228,12 @@ function topic(k) {
     const r = measures[k],
         first = raw[r.raw];
     return [
-        r.name,
+        r.name, r.sourceName,
         r.unit,
-        first.name,
+        first.name, first.sourceName,
         first.domain,
         first.kind,
-        ...owners(k).map((q) => [q.name, raw[q.raw].name]),
+        ...owners(k).map((q) => [q.name, q.sourceName, raw[q.raw].name, raw[q.raw].sourceName]),
         ...owners(k).flatMap((q) => [...(allNames[q.entry] || [])].map((id) => raw[id].name)),
         r.decisions[gateIx.recognition]?.target,
         r.decisions[gateIx.recognition]?.note,
@@ -267,7 +267,7 @@ const shorthand = {
     1125: "hscrp c reactive protein",
     135: "ESR sedimentation rate sed rate",
     911: "chair stands rises 5xsts five fast",
-    958: "blood sugar serum glucose",
+    958: "blood sugar serum glucose glucose refrigerated serum untimed glucose casual plasma glucose",
     1594: "FEF2575 lung spirometry",
     7048: "waist thigh",
     7074: "combined hand grip",
@@ -286,6 +286,7 @@ const inRound = (m, i, sex) =>
         : !!m[sex === "either" ? people[0] : sex] &&
           (!Number.isInteger(actualStage(m, sex)) || actualStage(m, sex) >= i);
 const keptIn = (m, i, sex) => inRound(m, i, sex) && actualStage(m, sex) !== i;
+const original = (r) => r.sourceName ?? r.name;
 const rawAction = (r) => r.backfill ? groupNames[laterGroup(r)] :
     !r.choices.length
         ? r.resolution?.resolution || "No direct output"
@@ -297,7 +298,7 @@ const rawAction = (r) => r.backfill ? groupNames[laterGroup(r)] :
               ? "Merged"
               : measures[r.choices[0].metric].exit === 1
                 ? "Removed"
-                : r.name === r.choices[0].name
+                : original(r) === original(r.choices[0])
                       ? "Kept"
                       : "Defined";
 const namesByMetric = (k) => owners(k).map((q) => raw[q.raw].name);
@@ -490,7 +491,7 @@ function catRows(i, sex, view) {
                 if (view === "different")
                     return (
                         r.choices.length === 1 &&
-                        r.choices[0].name !== r.name &&
+                        original(r.choices[0]) !== original(r) &&
                         r.choices[0].decision === "retain"
                     );
                 return true;
@@ -502,7 +503,7 @@ function catRows(i, sex, view) {
                 domain: r.domain,
                 search: (keysFor["u" + r.raw] ??= normalize(
                     [
-                        r.name,
+                        r.name, r.sourceName,
                         r.domain,
                         r.kind,
                         r.specimen,
@@ -510,7 +511,7 @@ function catRows(i, sex, view) {
                         ...(r.family
                             ? [r.family.samples, r.family.catalogue, r.family.scope, r.family.unit]
                             : []),
-                        ...r.choices.map((c) => c.name + " " + (shorthand[c.metric] || "")),
+                        ...r.choices.map((c) => [c.name, c.sourceName, measures[c.metric]?.name, shorthand[c.metric]].join(" ")),
                         ...allReferences(r).map((c) => [c.name, raw[c.raw].name, shorthand[c.metric] || ""].join(" ")),
                         ...r.urls.map((u) => new URL(u).hostname),
                     ].join(" "),
@@ -526,7 +527,7 @@ function catRows(i, sex, view) {
                     name: q.name,
                     domain: r.domain,
                     mapping: q,
-                    search: normalize([q.name, r.name, q.metric && measures[q.metric].name].join(" ")),
+                    search: normalize([q.name, q.sourceName, r.name, r.sourceName, q.metric && measures[q.metric].name].join(" ")),
                 })),
         );
     return allMetrics
@@ -1067,6 +1068,7 @@ function showEntry(k) {
     const origin = r.origin === "Later candidate" ? "First identified in a later step" :
         isCatalogue(r) ? "Added in the catalogue comparison" : "Original inventory";
     h += `<p>${origin} · ${sourceNames(r)}</p>`;
+    if (r.sourceName) h += `<p class="share">Original label · ${tex(r.sourceName)}</p>`;
     if (r.parent && raw[r.parent] && r.parent !== k)
         h += `<p class="share">Related inventory entry · ${entryLink(r.parent)}</p>`;
     const related = familyList.filter((x) => x.family.examples.includes(k) || x.family.batch?.keep.includes(k));
@@ -1110,7 +1112,8 @@ function initial(m) {
         r = raw[m.raw],
         q = m.decisions;
     let h = step("Measurement · " + r.domain, m.name, tex(m.unit) + " · " + endLabel(m));
-    h += `<p class="share">From ${entryLink(r.raw)} · ${sourceNames(r)}</p>`;
+    h += `<p class="share">${entryLink(r.raw, r.name === m.name ? "Inventory entry" : r.name)} · ${sourceNames(r)}</p>`;
+    if (k === 958) h += "<p>Routine blood chemistry with no fasting requirement. The study also tests " + metricLink(85, "fasting plasma glucose") + " and " + metricLink(966, "two-hour glucose after an oral glucose load") + " separately.</p>";
     if (m.methods) {
         h += `<h2>Which methods count together?</h2><p>${tex(m.methods.policy)}</p>`+
             (m.methods.reference ? sourceLink(m.methods.reference,"Protocol")+" · " : "")+
@@ -1256,7 +1259,7 @@ const repeatGroups = {
         (sex === "either" ? people : [sex]).some((s) => measures[k][s].exit === null)],
     inputs: ["Excluded by an input", (r) => r.decision === "inputs"],
     insufficient: ["Inconclusive", (r) => r.decision === "insufficient"],
-    below: ["≤ 50%", (r) => r.decision === "below"],
+    below: ["No improvement", (r) => r.decision === "below"],
     untested: ["Untested", (r) => r.decision === "untested"],
     tested: ["Tested", (r) => r.q != null],
     all: ["All", () => true],
@@ -1292,9 +1295,9 @@ function repeatVisits(view, side) {
     const rows = (extra ? readings : pairs.filter(([k, r]) => repeatGroups[group][1](r, k, sex))).sort(([, a], [, b]) =>
         (b.reduction ?? -Infinity) - (a.reduction ?? -Infinity) || a.name.localeCompare(b.name));
     let h = step(chapterLabel(route, repeatChapter.label), title,
-        "How much better can we predict your next test result if we know your previous one? Compared with guessing the population median, your first reading has to eliminate more error than it leaves behind. We test whether the reduction exceeds 50% after accounting for multiple comparisons. A combination and every reading it uses must pass.");
+        "Does knowing your first reading help predict your next one? We compare the two predictions on the same people. A biomarker and every reading it uses must beat the population median after correction for multiple tests.");
     h += bar("Repeat visits", [
-        ["Candidates", counts.total], ["Tested", counts.tested], ["Above 50%", counts.above],
+        ["Candidates", counts.total], ["Tested", counts.tested], ["Lower error", counts.above],
         ["Passed own test", counts.supported], ["Retained", counts.retain],
     ]);
     const countsBySex = book.bySex["r" + gateIx.repeatability];
@@ -1314,7 +1317,8 @@ function repeatVisits(view, side) {
     if (extra) {
         h += "<p>These readings only enter as ingredients. We corrected their tests together, separately from the candidate list. A pass here can qualify a combination without adding a new candidate.</p>";
     } else if (group === "inputs") {
-        h += "<p>Each combination passed its own test. The last column shows which readings ruled it out.</p>";
+        h += rows.length ? "<p>Each combination passed its own test. The last column shows which readings ruled it out.</p>" :
+            "<p>Every combination that passed its own test also passed the input check.</p>";
     }
     if (group === "selected") h += "<p>These terms also survived the panel search. The labels show which equation uses each term.</p>";
     if (group === "untested") {

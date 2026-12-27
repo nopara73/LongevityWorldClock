@@ -1,0 +1,84 @@
+"""Check the names and arithmetic readers see, including newly eligible terms."""
+
+import json
+import subprocess
+
+import pytest
+
+from lwc.display import CATALOGUE_UNITS, ENTRY_NAMES, NAMES, name_catalogue
+from lwc.files import ROOT, read_json
+from lwc.inputs import DERIVED, compute, panel_ids
+from lwc.score import input_limits
+from paper.explorer import GROUPS, TIPS, calculation
+from paper.labels import FIELDS, LABELS
+from research.records import Evidence
+from studies.variation import step14
+
+
+def test_catalogue_names_keep_source_identity_and_test_protocol():
+    info = read_json(ROOT / "research/release.json")
+    e = Evidence(info, info["clock"])
+    c = e.early.catalogue
+    entries, metrics = c["raw"], c["metrics"]
+    assert ENTRY_NAMES.keys() <= entries.keys()
+    assert NAMES.keys() <= metrics.keys()
+    for k, name in NAMES.items():
+        assert metrics[k]["name"] == name
+        if k in e.register:
+            assert e.name(k) == name
+    for k, unit in CATALOGUE_UNITS.items():
+        assert metrics[k]["unit"] == unit
+        assert k not in e.register
+    before = {k: m.get("sourceName") for k, m in metrics.items()}
+    name_catalogue(c)
+    assert before == {k: m.get("sourceName") for k, m in metrics.items()}
+    assert e.name(958) == FIELDS["glucose"][0] == LABELS[958][0] == "Random blood glucose"
+    assert e.name(85) == FIELDS["fpg"][0] == "Fasting plasma glucose"
+    assert "75 g" in e.name(966)
+    assert metrics[958]["sourceName"] == "Glucose, refrigerated serum"
+    assert entries[1288]["sourceName"] == metrics[958]["sourceName"]
+    assert entries[1288]["choices"][0]["metric"] == 958
+    assert entries[1282]["choices"][0]["decision"] == "alias"
+    assert "No fast is required" in TIPS["glucose"]
+    assert metrics[93]["name"] != metrics[1224]["name"]
+    assert "Lorentz" in metrics[7482]["name"] and "BMI 22" in metrics[7569]["name"]
+    for column in (0, 1):
+        # A short chart label must still distinguish counts from percentages.
+        for count, share in ((972, 1022), (973, 1040)):
+            assert "count" in LABELS[count][column].lower()
+            assert "percentage" in LABELS[share][column].lower()
+
+
+def test_each_eligible_calculation_matches_the_research():
+    """Check both variants even when only one enters a selected equation."""
+    source = read_json(ROOT / "research/results/screening.json")
+    retained = step14.selected(step14.load())
+    tests = [{**t, "pass": t["pass13"] and t["metric"] in retained} for t in source["tests"]]
+    profiles = read_json(ROOT / "examples/synthetic.json")
+    fields = " ".join(GROUPS.values()).split()
+    cases, answers = [], []
+    for sex, side in enumerate(("men", "women"), 1):
+        for k in panel_ids(tests, sex):
+            spec = calculation(k, sex)
+            for key in spec["fields"]:
+                assert fields.count(key) == 1 and TIPS[key] and FIELDS[key]
+            if k not in DERIVED:
+                continue
+            assert spec["expression"].format(*spec["fields"])
+            for weight in (48, 90):
+                example = dict(profiles[side], mass=weight)
+                inputs = {key: example[key] for key in spec["fields"]}
+                cases.append([spec, inputs, {key: input_limits(key) for key in inputs}])
+                answers.append(compute(k, inputs, sex))
+
+    script = (
+        (ROOT / "paper/compute.js").read_text("utf8")
+        + """
+    const rows = JSON.parse(require("fs").readFileSync(0, "utf8"));
+    const curve = {center:0, scale:1, support:[-1e6,1e6], knots:[-1e6,1e6], pieces:[[0,0,0,0]]};
+    const answers = rows.map(([t,x,limits])=>evaluateTerm({...curve,...t}, x, limits).value);
+    process.stdout.write(JSON.stringify(answers));
+    """
+    )
+    output = subprocess.check_output(["node", "-e", script], input=json.dumps(cases).encode())
+    assert json.loads(output) == pytest.approx(answers, rel=1e-12)

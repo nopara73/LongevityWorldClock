@@ -6,11 +6,12 @@ from pathlib import Path
 
 from lwc.catalogue import POSITION, indexed, lookup
 from lwc.files import ROOT, lines, read_json
-from lwc.inputs import DERIVED, FIELDS, bill, ingredients
+from lwc.inputs import DERIVED, bill, ingredients
 from lwc.trace import Ledger
 
 from .exclusions import exclusions, repeatability_losses
 from .explorer import payload
+from .labels import FIELDS
 from .metadata import BASE, CALCULATOR, PDF, RESEARCH, download, validate
 from .steps import FILTERS, TITLES, navigation
 from .study import SIDES, dataset
@@ -73,7 +74,7 @@ ROUNDS = [
     ),
     (
         TITLES["repeatability"],
-        "A reading must predict the next visit with less than half the error of the population median. We require statistical evidence for the biomarker and each input.",
+        "A reading carries reproducible individual information if it helps predict the next result. We require evidence that the biomarker and each input beat the population median.",
     ),
 ]
 

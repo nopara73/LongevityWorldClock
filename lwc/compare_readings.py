@@ -1,10 +1,11 @@
-"""Compare the two released fits either side of enforcing repeatability.
+"""Compare clocks fitted before and after changing only the repeatability null.
 
 Both fits must use the same source records and sampling design. Validate each
 published result with its own training weights before using common weights.
 """
 
 import argparse
+import json
 from pathlib import Path
 
 import numpy as np
@@ -124,14 +125,33 @@ def worked_years(root, side):
     return curve(score["score"])
 
 
+def repeat_data(root, target):
+    """Compare all measurements, medians, input dependencies and error estimates.
+
+    Ignore display text and quantities that depend on the tested null. Nested
+    grip study estimates and alternate timing/reference analyses count too.
+    """
+    derived = {"name", "mean_margin", "sd_margin", "statistic", "p", "q", "decision", "blocked_by"}
+
+    def unchanged(row):
+        return {k: v for k, v in row.items() if k not in derived}
+
+    snapshot = root / "studies/variation/step14.jsonl"
+    with snapshot.open(encoding="utf-8") as source:
+        meta, *rows = [json.loads(line, object_hook=unchanged) for line in source]
+    if meta.pop("target") != target:
+        raise ValueError("Wrong repeatability null")
+    return meta, rows
+
+
 def run(prior, cache):
     from .lock import verify_reference
 
     verify()
     verify_reference()
     verify_gate()
-    history = read_json(ROOT / "provenance/readout-comparison.json")
-    edition = "v2026-12-27.7"
+    history = read_json(ROOT / "provenance/reliability-comparison.json")
+    edition = "v2026-12-27.8"
     old = prior / "results"
     for folder, manifest in ((prior, "lock.json"), (old, "years-lock.json")):
         for key, digest in read_json(old / manifest).items():
@@ -143,7 +163,10 @@ def run(prior, cache):
     for p, decision in [(prior, before), (ROOT, after)]:
         if sha256(p / "research/results/screening.json") != decision["screen_sha256"]:
             raise ValueError("Repeatability applied to another screening")
+    if repeat_data(prior, 0.5) != repeat_data(ROOT, 0.0):
+        raise ValueError("Step 14 observations, inputs or prediction errors changed")
     result = dict(
+        null_reduction=[0.5, 0.0],
         step_14=change(before["retained"], after["retained"]),
         prior=edition,
         prior_lock=sha256(old / "lock.json"),
@@ -155,6 +178,8 @@ def run(prior, cache):
     )
     if (
         result["prior_lock"] != history["revised_lock"]
+        or result["prior_reference"] != history["revised_reference"]
+        or before["screen_sha256"] != after["screen_sha256"]
         or result["screening"] != after["screening"]
         or history["screening"] != before["screening"]
     ):

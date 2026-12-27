@@ -5,7 +5,7 @@ from lwc.inputs import compute
 from .layout import LIGHT, PALE, SB, SEA, SEX, SLATE, TEAL, WHITE, B, L, R, S
 from .metadata import reader
 from .screening import bottom
-from .study import LABELS, SIDES, interval, signed, value
+from .study import LABELS, SIDES, interval, ranking_summary, signed, value
 
 
 def annual_plot(doc, s, y):
@@ -339,7 +339,7 @@ def recovery(doc, s):
         (
             "Where no complete profile existed, we used a subset of terms measured together. "
             if any(panel["partial"] for _, panel in panels)
-            else "We started with complete profiles for both equations. "
+            else "We started with complete profiles from the internal test at ages 20–79. "
         )
         + "We borrowed missing-test patterns within sex, giving more weight to nearby ages. "
         "Hiding a reading also hid ratios containing it.",
@@ -381,7 +381,7 @@ def recovery(doc, s):
         y + 7,
         f"Using age and tests improved on a single estimate in {male['corrected']['improved_masks']} of "
         f"{male['masks']} repetitions for men and {female['corrected']['improved_masks']} of "
-        f"{female['masks']} for women. These errors concern the portion of the score that could be observed together.",
+        f"{female['masks']} for women. This checks how well we recover the reference scale.",
     )
     y = doc.heading(y + 10, "Is the projection accurate at the upper end?")
     y = doc.para(
@@ -538,17 +538,7 @@ def boundary_checks(doc, s):
         f"for men and {w['slope_interval'][0]:.5f}–{w['slope_interval'][1]:.5f} for women. They omit "
         "model selection and uncertainty about the trend beyond 79.",
     )
-    rankings = [t for r in (m, w) for t in r["all_pairs"].values()]
-    pairs = sum(t["pairs"] for t in rankings)
-    changed = sum(t["changed"] for t in rankings)
-    ties = sum(t["rounded_ties"] for t in rankings)
-    if changed != 1 or sum(t["resolved_ties"] for t in rankings) != changed:
-        raise ValueError("Revise the description of the score-to-age ordering")
-    y = doc.note(
-        y + 4,
-        f"Across {pairs:,} pairs, conversion reversed no rankings and separated one tie at 12 decimal places. "
-        f"Rounding to one decimal added {ties:,} ties. Ages above 79 are projections.",
-    )
+    y = doc.note(y + 4, ranking_summary(s.reference) + " Ages above 79 are projections.")
     doc.text(
         L,
         y + 7,

@@ -199,9 +199,19 @@ class Ledger:
             self.routing = self.current["routes"]
             self.primary = self.current["metrics"]
             for k, record in self.current["raw"].items():
-                if k in self.raw or k in self.families:
+                if k in self.families:
                     continue
-                self.raw[k] = record
+                if k in self.raw:
+                    # Keep the complete source record and distinguish an omitted
+                    # proposal from an entry whose choices happen to be empty.
+                    self.raw[k] = {
+                        **self.raw[k],
+                        **{a: record[a] for a in ("name", "sourceName", "unit") if a in record},
+                    }
+                    if k not in self.quant and not record["choices"]:
+                        continue
+                else:
+                    self.raw[k] = {a: v for a, v in record.items() if a not in ("choices", "urls")}
                 self.quant[k] = record["choices"]
                 for q in record["choices"]:
                     self.proposals[q["entry"]] = q
@@ -346,8 +356,11 @@ class Ledger:
             if any(key in normalized(v["name"]) for v in [r["seed"], *r["definitions"]]):
                 yield self.entry(k)
         for k, r in self.raw.items():
-            if key in normalized(r["name"]) or any(
-                key in normalized(j["name"]) for j in self.quant.get(k, [])
+            labels = [r, *self.quant.get(k, [])]
+            if any(
+                key in normalized(v.get(field, ""))
+                for v in labels
+                for field in ("name", "sourceName")
             ):
                 yield self.entry(k)
 

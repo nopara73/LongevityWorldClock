@@ -9,7 +9,7 @@ from .clocks import CLOCKS
 from .metadata import BASE, RESEARCH, download, reader
 from .sources import recommendation_list, sources, study_table
 from .steps import FILTERS, STEPS, TITLES
-from .study import LABELS, SIDES, signed
+from .study import LABELS, SIDES, ranking_summary, signed
 
 
 def guide(info, study, *, screening=None):
@@ -421,11 +421,6 @@ def guide(info, study, *, screening=None):
         for side, r in zip(SIDES, recovery, strict=True)
     )
     fractions = [r["synthetic_fraction"] for r in women["reference"]["annual"]]
-    rankings = [r for side in SIDES for r in study.reference[side]["all_pairs"].values()]
-    if sum(r["changed"] for r in rankings) != 1 or not all(
-        r["changed"] == r["resolved_ties"] and r["max_resolved_gap"] < 1e-12 for r in rankings
-    ):
-        raise ValueError("Check precision of the age ranking")
     forced = [
         f"{LABELS[int(k)][0]} · {s} ({n:,})"
         for s in SIDES
@@ -470,7 +465,11 @@ def guide(info, study, *, screening=None):
 
     ### How well could we recover the age scale?
 
-    In the US reference sample at ages 18–79, **{men["reference"]["complete"]:,} men** and **{women["reference"]["complete"]:,} women** had every reading for their equation. We took the measurements we could observe together, hid some readings and tried to recover the distribution of scores at each age. Drawing possible profiles using age and other measurements beat a single estimate in **{trials}**. This checks the distribution for the measurements we could test. It cannot validate anyone’s biological age.
+    In the US reference sample at ages 18–79, **{men["reference"]["complete"]:,} men** and **{women["reference"]["complete"]:,} women** had every reading for their equation.
+
+    We tested the reconstruction on the **{recovery[0]["n"]:,} men** and **{recovery[1]["n"]:,} women** in the internal test with complete panels at ages 20–79. We hid some readings, rebuilt the age scale and compared it with the scale from the measured values.
+
+    Using age and the other readings to draw several possible profiles beat a single estimate in **{trials}**. The average error went from {recovery[0]["original"]["mae"]:.2f} to {recovery[0]["corrected"]["mae"]:.2f} years for men and from {recovery[1]["original"]["mae"]:.2f} to {recovery[1]["corrected"]["mae"]:.2f} for women. This checks the reference scale. It cannot validate anyone’s biological age.
 
     {link("recovery/men", "Men’s results")} · {link("recovery/women", "Women’s results")}
 
@@ -483,7 +482,7 @@ def guide(info, study, *, screening=None):
     <details>
     <summary>Whose scores did we compare her with?</summary>
 
-    We used US health surveys from 1988 to 2018 so the mix of countries wouldn’t change with age. We gave each age equal weight. The pregnancy check used the 1999–2018 surveys.
+    We used US health surveys from 1988 to 2018 so the mix of countries wouldn’t change with age. We included {men["reference"]["n"]:,} men and {women["reference"]["n"]:,} women aged 18–79 with at least one measured biomarker in their sex’s full panel. We gave each age equal weight. The pregnancy check used the 1999–2018 surveys.
 
     Filling in each missing reading with a single estimate would bunch scores toward the middle. Instead, we generated {study.reference["draws_per_person"]:,} possible profiles for each participant using their age and recorded measurements. We kept the measurements we knew. Calculations that shared an ingredient used the same value for it.
 
@@ -491,7 +490,7 @@ def guide(info, study, *, screening=None):
 
     We used age to build the reference groups. Once we fixed the scale, we needed only the person’s sex and complete measurements to calculate their result.
 
-    We checked {sum(r["pairs"] for r in rankings):,} pairs across both test samples. Converting to years never reversed their order. One pair tied when we compared scores to 12 decimal places but differed at that precision in years. Rounding the ages to one decimal created {sum(r["rounded_ties"] for r in rankings):,} ties.
+    {ranking_summary(study.reference)}
 
     Check the estimates · {sides("recovery")}
 

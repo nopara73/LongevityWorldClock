@@ -1,12 +1,18 @@
 {
   "a1c": 5.3,
+  "albumin": 4.2,
   "alp": 74,
   "arm": 32,
-  "creatinine": 1,
+  "bun": 16,
+  "crp": 1.2,
   "ggt": 21,
   "hct": 45,
   "pef": 520,
+  "pulse": 68,
   "rbc": 5,
   "rdw": 13,
-  "triceps": 13
+  "sbp": 122,
+  "urine_albumin": 9,
+  "urine_creatinine": 120,
+  "wbc": 6
 }

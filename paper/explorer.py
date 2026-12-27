@@ -4,9 +4,10 @@ import json
 from dataclasses import asdict
 from pathlib import Path
 
-from lwc.inputs import DIRECT, FIELDS, ingredients
+from lwc.inputs import DIRECT, ingredients
 from lwc.score import input_limits
 
+from .labels import FIELDS, expressions
 from .metadata import BASE, TOOL, reader, validate
 from .study import LABELS, SIDES
 
@@ -27,6 +28,7 @@ OPERATIONS = {
     7483: "conut",
     27: "bmi",
     7482: "gnri",
+    7569: "gnri22",
     32: "ratio",
     103: "ratio10",
     104: "ratio10",
@@ -138,7 +140,7 @@ TIPS = {
     "fev1": "Best one-second volume before bronchodilator. Use the actual volume in litres or millilitres.",
     "crp": "Choose the unit on your CRP report. The calculator converts mg/dL to mg/L.",
     "esr": "Use the one-hour sedimentation rate in mm/h. Enter 0 only for a measured zero. Modern assays may differ from the study method.",
-    "glucose": "Serum glucose from a chemistry panel. Fasting is optional.",
+    "glucose": "Use the glucose result from a routine serum chemistry panel. No fast is required.",
     "waist": "Measure level with the top of the right hip bone after a normal breath out.",
     "thigh": "Measure the right thigh halfway from the groin crease to just above the kneecap, with most weight on the left leg.",
     "pef": "Use your best peak expiratory flow before bronchodilator, from a peak flow meter or spirometer. Check the units on your report.",
@@ -151,6 +153,23 @@ TIPS = {
     "urine_albumin": "Enter the concentration. A ratio in mg/g won’t work here.",
     "urine_creatinine": "Use the creatinine concentration from the same spot sample as urine albumin.",
 }
+
+
+def calculation(k, sex):
+    fields = ingredients(k)
+    op = OPERATIONS[k] if k in OPERATIONS or k not in DIRECT else "identity"
+    term = dict(fields=fields, op=op)
+    if k not in DIRECT:
+        term["expression"] = expressions(sex)[k]
+    if k == 7482:
+        term["divisor"] = 4 if sex == 1 else 2.5
+    if k == 7079:
+        term["offset"] = 65 if sex == 1 else 58
+    if k == 36:
+        term["intercept"] = 64 if sex == 1 else 76
+    if k == 6640:
+        term["male"] = sex == 1
+    return term
 
 
 def payload(study):
@@ -169,12 +188,7 @@ def payload(study):
                     **t,
                     "name": name,
                     "unit": unit,
-                    "fields": ingredients(k),
-                    "op": OPERATIONS[k] if k in OPERATIONS or k not in DIRECT else "identity",
-                    **({"divisor": 4 if f["sex"] == 1 else 2.5} if k == 7482 else {}),
-                    **({"offset": 65 if side == "men" else 58} if k == 7079 else {}),
-                    **({"intercept": 64 if side == "men" else 76} if k == 36 else {}),
-                    **({"male": side == "men"} if k == 6640 else {}),
+                    **calculation(k, f["sex"]),
                     "tail_counts": {edge: checks[edge]["pairs"] for edge in ("low", "high")},
                     "contributors": {
                         edge: checks[edge]["edge_contributors"] for edge in ("low", "high")

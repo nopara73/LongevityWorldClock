@@ -1,7 +1,9 @@
 """Shared access to the two screening decisions and their diagnostic comparisons."""
 
 from collections import Counter
+from copy import copy
 
+from lwc.display import NAMES, name_catalogue
 from lwc.files import RESULTS, read_json
 from paper.metadata import BASE, CALCULATOR
 
@@ -82,6 +84,9 @@ def released():
 
     info = read_json(DATA.parent / "release.json")
     e = Evidence(info, info["clock"])
+    # The screen is unchanged. Show it with this clock's measurement labels,
+    # keeping a link back to the exact, permanent screening edition.
+    e.url = f"{CALCULATOR}screening/?s={e.tag}"
     eligible = checked_gate()
     e.repeats = step14.load()
     repeats = {r["metric"]: r for r in e.repeats["rows"]}
@@ -126,7 +131,9 @@ class Evidence:
         self.study = read_json(DATA / "screening.json")
         self.primary = self.study["tests"]
         self.rows = {ident(r): r for r in self.primary}
-        self.register = {r["metric"]: r for r in availability()}
+        self.register = {
+            r["metric"]: {**r, "name": NAMES.get(r["metric"], r["name"])} for r in availability()
+        }
         self.reviews, self.repeat = batches()
         self.agreement = self.study["agreement"]
         self.durations = months()
@@ -135,17 +142,28 @@ class Evidence:
         self.calibration = read_json(DATA / "calibration.json")
         self.order = sorted({k[0] for k in self.rows}, key=lambda k: self.name(k).casefold())
         self.url = f"{CALCULATOR}screening/{self.tag}/"
+        self.paper = self.url + "paper.pdf"
         self.download = f"{BASE}/releases/download/{self.tag}/"
         self.browse = f"{BASE}/blob/{self.tag}/"
         self.source = f"{BASE}/tree/{clock}"
         self.estimate = Counter(r["sex"] for r in self.primary if r["metric"] not in SHARED)
 
         self.early = guidelines.assemble(self)
+        name_catalogue(self.early.catalogue)
         self.qualification = (
             "We used only passages we could read. "
             "[Source texts and scope](../research/sources.md) · "
             "[Every decision](../research/recommendations.md)"
         )
+
+    def for_clock(self, version):
+        """Publish a presentation copy without changing the screening identity."""
+        current = copy(self)
+        current.clock = version
+        current.source = f"{BASE}/tree/{version}"
+        current.browse = f"{BASE}/blob/{version}/"
+        current.download = f"{BASE}/releases/download/{version}/"
+        return current
 
     def name(self, k):
         return self.register[k]["name"].replace("|", "&#124;")

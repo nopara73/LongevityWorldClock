@@ -147,7 +147,7 @@ def ranking(doc, s):
     )
     y = doc.para(
         y + 24,
-        "Both equations use hematocrit and red cell count. The average volume of a red cell "
+        "Both full panels include hematocrit and red cell count. The average volume of a red cell "
         "is calculated from those two numbers. That gives us three terms from two readings.",
     )
     y = doc.heading(y + 13, "The obstacle to a direct comparison")
@@ -441,8 +441,8 @@ def budget(doc, s):
         rows.append(
             [
                 side.title(),
-                *(f"{path[k]:.4f}" for k in ("full_oof", "oof")),
-                percent((path["oof"] - 0.5) / (path["full_oof"] - 0.5)),
+                *(f"{path[k]:.5f}" for k in ("full_oof", "oof")),
+                f"{(path['oof'] - 0.5) / (path['full_oof'] - 0.5):.2%}",
                 *(path["thresholds"][k] for k in ("90", "95", "99")),
             ]
         )
@@ -460,7 +460,11 @@ def budget(doc, s):
         y,
         f"The men’s equation uses {s.n_inputs('men')} readings in {len(s['men']['formula']['terms'])} terms. "
         f"The women’s uses {s.n_inputs('women')} in {len(s['women']['formula']['terms'])}. "
-        "For example, the arm measurement enters directly and also helps estimate muscle circumference.",
+        + (
+            "Both equations use urine albumin on its own and in the urine albumin-to-creatinine ratio."
+            if all({118, 1239} <= s[side]["demo"]["contributions"].keys() for side in SIDES)
+            else "One reading can contribute to several terms. We count it only once."
+        ),
     )
     y = doc.note(
         y + 5,
@@ -479,10 +483,11 @@ def direct(doc, s):
     complete = sum(s[side][part]["measured"]["n"] for side in SIDES for part in ("audit", "later"))
     if not complete:
         coverage = "No one in either test sample had all the readings needed for the calculator."
-    elif complete == s["men"]["audit"]["measured"]["n"]:
+    elif not any(s[side]["later"]["measured"]["n"] for side in SIDES):
         coverage = (
-            f"We could check the complete equation directly in {complete:,} men in the internal test. "
-            "No woman in either test sample had all the readings her equation requires."
+            f"We could check the entire equation on measured readings for "
+            f"{s['men']['audit']['measured']['n']:,} men and {s['women']['audit']['measured']['n']:,} women "
+            "in the internal test. Nobody in the later surveys had every required reading."
         )
     else:
         coverage = f"Across both test samples, {complete:,} participants had all the readings needed to check their equation directly."
@@ -1037,11 +1042,11 @@ def parameters(doc, s, side, start, stop):
     rows = []
     for num, t in enumerate(terms, start + 1):
         label = {
-            28: "Arm circumference",
-            29: "Thigh",
+            28: "Mid-upper arm",
+            29: "Mid-thigh",
             30: "Calf",
-            7052: "Adjusted waist",
-            106: "Red cell width",
+            7052: "Weight-adjusted waist",
+            106: "RDW-CV",
             125: "GGT",
             121: "Alkaline phosphatase",
         }.get(t["metric"], term_name(t["metric"]))

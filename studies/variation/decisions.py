@@ -7,6 +7,7 @@ from math import isclose, sqrt
 import numpy as np
 from scipy.stats import t
 
+from lwc.display import named_rows
 from lwc.screen import FDR
 from research.results import SHARED
 
@@ -249,7 +250,7 @@ def table(study):
         "| Biomarker | Sex | Decision | People | Agreement (95% interval) | p | q | Raw | Shift removed | Reversed |",
         "|---|---|---|---:|---:|---:|---:|---:|---:|---:|",
     ]
-    for r in sorted(study["rows"], key=lambda r: (r["name"].casefold(), r["sex"])):
+    for r in sorted(named_rows(study["rows"]), key=lambda r: (r["name"].casefold(), r["sex"])):
         first = [f"[{r['name']}]({link(r, study)})", SEX[r["sex"]], STATUS[r["decision"]]]
         if r["decision"] == "untested":
             rest = ["—"] * 7
@@ -270,8 +271,9 @@ def table(study):
 
 def summary(study):
     """This account is specific to the exploratory release. Reject a changed outcome."""
-    subsets = groups(study["rows"])
-    lookup = keys(study["rows"])
+    rows = named_rows(study["rows"])
+    subsets = groups(rows)
+    lookup = keys(rows)
     if set(keys(subsets["exclude"])) != {(114, 1)} or set(keys(subsets["below"])) != {
         (k, s) for k in (111, 114, 115, 7235) for s in (1, 2)
     }:

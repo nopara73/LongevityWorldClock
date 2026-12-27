@@ -884,7 +884,8 @@ def repeatability(doc, s):
     y = doc.begin(
         header(14),
         "Predicting a repeat reading",
-        "How much better can we predict your next test result if we know your previous one?",
+        "A previous reading carries reproducible information about you if it predicts your "
+        "next result better than the population median does.",
     )
     y = doc.heading(y, "The same people, two predictions")
     y = doc.para(
@@ -911,10 +912,9 @@ def repeatability(doc, s):
     )
     y = doc.para(
         y + 15,
-        "We required the first result to eliminate more prediction error than it left behind. "
-        f"For RDW, it eliminated {fit['population_mae'] - fit['personal_mae']:.3f} percentage "
-        f"points and left {fit['personal_mae']:.3f}, a reduction of {fit['reduction']:.1%}. "
-        "We used a one-sided paired t-test to assess whether the reduction exceeded 50%.",
+        f"Knowing the first reading reduced the average absolute error by {fit['reduction']:.1%}. "
+        "For each person, we subtracted the error using the first reading from the error using "
+        "the median. A one-sided paired t-test asked whether the mean difference was positive.",
     )
     y = doc.table_title(y + 16, "Short-term repeatability across both sexes")
     y = doc.table(
@@ -923,7 +923,7 @@ def repeatability(doc, s):
         [
             ["Passed Step 13 in at least one sex", counts["total"]],
             ["Comparable readings at two visits", counts["tested"]],
-            ["Mean absolute error reduced by more than half", counts["above"]],
+            ["Smaller mean absolute error using the first reading", counts["above"]],
             ["One-sided test passed before correction", counts["nominal"]],
             ["Passed the test after correction", counts["supported"]],
             ["Every required reading also passed", counts["retain"]],
@@ -940,10 +940,9 @@ def repeatability(doc, s):
     triglycerides = next(r for r in data["auxiliary"] if r["metric"] == 97)
     y = doc.para(
         y + 13,
-        "A combined biomarker had to pass along with every reading in its formula. "
-        f"The Fatty Liver Index cut prediction error by {s.retest[7077]['pooled']['reduction']:.1%}, "
-        f"but fasting triglycerides cut it by only {triglycerides['pooled']['reduction']:.1%}. "
-        f"This input ruled out all {counts['inputs']} combinations lost at the final check.",
+        "A combination and every reading in its formula had to pass. The Fatty Liver Index "
+        f"reduced the error by {s.retest[7077]['pooled']['reduction']:.1%}. All five inputs also "
+        f"passed, including fasting triglycerides at {triglycerides['pooled']['reduction']:.1%}.",
     )
     y = doc.heading(y + 17, "Which visits count?")
     y = doc.para(

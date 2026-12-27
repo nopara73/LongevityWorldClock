@@ -87,14 +87,14 @@ def test_frozen_shared_smoothing_formulas_and_scales(side):
     expected = {
         "men": tuple(
             [
-                "328c9ad82ac7a985b5be9573d56efa7033e071047451e0ed71ac2c2e0fcaf04b",
-                "ecaafd47fe5c28b7cd9d2d3e02ef244287bb9b9fb33650d1b61cb48dba325b03",
+                "1963be7b171e1e20666183b30a117d5b964452d84a2e8e8fa2b1fceb41dc5179",
+                "08ac44101d075eab74971173a903a3b735b1b4f49d92ee038c61d2814441b15e",
             ]
         ),
         "women": tuple(
             [
-                "df31b8c30daeac9860eaf97dc2ef6614ab0650e891c81f2518fe4f959540805f",
-                "bb19ce558a4850f098893778fc0efbf556b7a6699f667fba2625845febf4e2de",
+                "b7a67b09401e9a649569a341ff0181dae11c0dc34c1ac3883e1784a4c55e9c1c",
+                "b94c92e493541583b5e975071a5281112ed29fa6b51f8ae6224fa77bcb5d96bd",
             ]
         ),
     }
@@ -121,35 +121,52 @@ def test_all_released_curves_and_tail_comparisons(side):
         assert replay["rho"] == record["rho"]
         shared_turns = {
             "men": {
+                7: 1,
+                9: 0,
                 28: 1,
                 84: 0,
                 87: 1,
                 101: 1,
                 102: 1,
-                103: 0,
+                103: 1,
                 106: 0,
-                109: 1,
+                108: 0,
+                110: 1,
+                118: 0,
                 121: 0,
+                123: 1,
                 125: 0,
-                474: 1,
-                6628: 1,
+                1125: 0,
+                1239: 0,
             },
             "women": {
-                20: 0,
+                7: 1,
+                8: 3,
+                9: 0,
                 28: 1,
-                29: 1,
                 84: 1,
-                87: 0,
+                94: 1,
+                100: 3,
                 101: 1,
                 102: 3,
                 103: 1,
+                104: 1,
+                105: 1,
                 106: 0,
-                109: 1,
+                108: 1,
+                110: 1,
+                118: 1,
                 121: 1,
+                123: 0,
                 125: 1,
+                130: 0,
                 474: 3,
+                864: 2,
+                958: 1,
+                1125: 1,
+                1239: 0,
                 6628: 1,
-                7048: 0,
+                7414: 1,
             },
         }
         assert len(describe(old)["turns"]) == shared_turns[side][old["metric"]]
@@ -245,7 +262,7 @@ def test_revised_curves_allow_turns_and_plateaus():
     terms = {t["metric"]: t for t in formula("men")["terms"]}
     turns = describe(terms[28])["turns"]
     assert [p["kind"] for p in turns] == ["min"]
-    assert turns[0]["at"] == pytest.approx(32.988245, abs=0.0001)
+    assert turns[0]["at"] == pytest.approx(33.434781, abs=0.0001)
     assert (
         contribution(terms[28], 25)
         > contribution(terms[28], turns[0]["at"])

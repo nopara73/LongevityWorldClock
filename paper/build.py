@@ -14,6 +14,8 @@ from pypdf import PdfReader
 
 from lwc import lock
 from lwc.files import ROOT, read_json, sha256
+from research import browser, guidelines, notes
+from research.records import HTML as SUPPLEMENT
 
 from . import clocks, explorer, guide, ledger, manuscript, metadata, research, text
 from .metadata import BASE, PDF, REPOSITORY, TOOL
@@ -54,15 +56,23 @@ def identify(release=False, preview=False):
 
 
 def pages(info, study):
-    from research.notes import overview
-
     from .measurements import measurements
+
+    evidence = study.evidence.for_clock(info["version"])
 
     files = {
         "paper/release.json": json.dumps(info, indent=2, ensure_ascii=False) + "\n",
         "CITATION.cff": metadata.citation(info),
         "README.md": text.readme(info, study),
-        "research/README.md": overview(study.evidence, fitted=True),
+        "research/README.md": notes.overview(evidence, fitted=True),
+        "research/recommendations.md": guidelines.table(evidence),
+        "research/decisions-9-11.jsonl": guidelines.ledger(evidence),
+        "research/grip.md": notes.monthly(evidence),
+        "research/medical.md": notes.medical(evidence),
+        "research/agreement.md": notes.agreement(evidence),
+        "research/checks.md": notes.checks(evidence),
+        "research/exchanges.md": notes.exchanges(evidence),
+        **{"research/" + name: value for name, value in evidence.files().items()},
         "docs/full-results.md": text.performance(study),
         "docs/measurements.md": measurements(study),
         "docs/clocks.md": clocks.comparison_notes(study),
@@ -174,7 +184,11 @@ def build(out: Path, info, study, generated=None):
     if "@@" in body or info["version"] not in body:
         raise ValueError("Incomplete offline explorer")
     reader = research.render(out, info, study)
-    sums = "".join(f"{sha256(p)}  {p.name}\n" for p in [pdf, html, reader])
+    supplement = out / SUPPLEMENT
+    supplement.write_text(
+        browser.build(study.evidence.for_clock(info["version"])), encoding="utf-8", newline="\n"
+    )
+    sums = "".join(f"{sha256(p)}  {p.name}\n" for p in [pdf, html, reader, supplement])
     (out / CHECKSUMS).write_text(sums, encoding="utf-8", newline="\n")
     return sums
 

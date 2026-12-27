@@ -274,7 +274,9 @@ def test_access_revision_accounts_for_every_panel_and_paired_test():
     archive = RESULTS.parent / "provenance"
     revision = read_json(archive / "readout-comparison.json")
     later = read_json(archive / "reliability-comparison.json")
+    current = read_json(archive / "repeatability-comparison.json")
     assert revision["revised_lock"] == later["prior_lock"]
+    assert later["revised_lock"] == current["prior_lock"]
     history = read_json(archive / "access-screen.json")
     assert revision["prior"] == history["edition"]
     assert revision["screening"] == later["prior_screening"]
@@ -301,12 +303,14 @@ def test_access_revision_accounts_for_every_panel_and_paired_test():
             assert {"fev6", "fef", "apoa1"}.isdisjoint(fit["panels"]["full"]["fields"])
             for label, name in (("terms", "ids"), ("readings", "fields")):
                 actual = set(fit["panels"]["small"][name])
-                transition = later[side][family][label]
-                assert transition["after"] == len(actual)
-                assert set(transition["added"]) <= actual
-                assert actual.isdisjoint(transition["removed"])
-                actual = actual - set(transition["added"]) | set(transition["removed"])
-                assert len(actual) == transition["before"]
+                # Walk the two repeatability revisions back to the access edition.
+                for comparison in (current, later):
+                    transition = comparison[side][family][label]
+                    assert transition["after"] == len(actual)
+                    assert set(transition["added"]) <= actual
+                    assert actual.isdisjoint(transition["removed"])
+                    actual = actual - set(transition["added"]) | set(transition["removed"])
+                    assert len(actual) == transition["before"]
                 delta = row[family][label]
                 assert delta["after"] == len(actual)
                 assert actual.issuperset(delta["added"]) and actual.isdisjoint(delta["removed"])
@@ -328,8 +332,9 @@ def test_consequence_of_enforcing_repeatability():
     archive = RESULTS.parent / "provenance"
     change = read_json(archive / "reliability-comparison.json")
     assert change["prior"] == "v2026-12-27.7"
-    assert change["revised_lock"] == sha256(RESULTS / "lock.json")
-    assert change["revised_reference"] == sha256(RESULTS / "years-lock.json")
+    current = read_json(archive / "repeatability-comparison.json")
+    assert change["revised_lock"] == current["prior_lock"]
+    assert change["revised_reference"] == current["prior_reference"]
     assert change["screening"] == read_json(RESULTS.parent / "research/release.json")["tag"]
     assert change["step_14"] == dict(before=34, after=34, removed=[], added=[])
     for side, failed in (("men", 13), ("women", 18)):
@@ -344,6 +349,32 @@ def test_consequence_of_enforcing_repeatability():
         assert "sbp" in row["primary"]["readings"]["removed"]
         assert row["training"]["folds_changed"] == 0
         assert not row["full_panel"]["added"]
+        assert row["full_panel"]["after"] == current[side]["full_panel"]["before"]
+
+
+def test_repeatability_null_comparison():
+    from studies.variation import step14
+
+    change = read_json(RESULTS.parent / "provenance/repeatability-comparison.json")
+    assert change["prior"] == "v2026-12-27.8"
+    assert change["prior_screening"] == change["screening"] == step14.load()["screening"]
+    assert change["null_reduction"] == [0.5, 0.0]
+    assert change["revised_lock"] == sha256(RESULTS / "lock.json")
+    assert change["revised_reference"] == sha256(RESULTS / "years-lock.json")
+    kept = step14.selected(step14.load())
+    assert change["step_14"]["before"] == 34
+    assert change["step_14"]["after"] == len(kept) == 81
+    assert not change["step_14"]["removed"]
+    assert len(change["step_14"]["added"]) == 47
+    assert {7, 9, 958, 7077} <= set(change["step_14"]["added"]) <= kept
+    for side, n in (("men", 74), ("women", 72)):
+        row = change[side]
+        assert row["step_13"]["added"] == row["step_13"]["removed"] == []
+        assert row["step_14"]["before"] == 31 and row["step_14"]["after"] == n
+        assert row["step_14"]["removed"] == []
+        assert row["set_aside"] == ([] if side == "men" else [6636])
+        assert not row["prior_terms_failing_step_14"]
+        assert row["training"]["folds_changed"] == 0
         assert row["full_panel"]["after"] == len(
             read_json(RESULTS / f"path-primary-{side}.json")["panels"]["full"]["ids"]
         )
@@ -375,7 +406,7 @@ def test_screening_applies_before_training_in_every_fold():
     reliable = {
         k
         for k, r in readings.items()
-        if r["q"] is not None and r["q"] <= 0.05 and r["pooled"]["reduction"] > 0.5
+        if r["q"] is not None and r["q"] <= 0.05 and r["pooled"]["reduction"] > 0
     }
     for sex, side in enumerate(("men", "women"), 1):
         step13 = {
@@ -385,8 +416,8 @@ def test_screening_applies_before_training_in_every_fold():
         }
         expected = {k for k in step13 & reliable if set(readings[k].get("inputs", [])) <= reliable}
         assert expected == {r["metric"] for r in gate["tests"] if r["pass"] and r["sex"] == sex}
-        assert 7 in step13 - expected and 7077 not in expected
-        assert 7077 in reliable and 97 not in reliable
+        assert {7, 9, 958, 7077} <= expected
+        assert 97 in reliable and not {111, 114, 115, 7235} & expected
         assert (31 in expected) == (sex == 2)
         for family in ("primary", "common", "sensitivity"):
             path = read_json(RESULTS / f"path-{family}-{side}.json")
@@ -397,7 +428,7 @@ def test_screening_applies_before_training_in_every_fold():
                 for panel in [row, *curve["folds"]]:
                     assert set(panel["ids"]) <= ids
                     assert panel["fields"] == bill(panel["ids"])
-                    assert "sbp" not in panel["fields"]
+                    assert not {"sodium", "bicarb", "calcium"} & set(panel["fields"])
                     for k in panel["ids"]:
                         assert set(readings[k].get("inputs", [])) <= reliable
             assert path["chosen_budget"] == next(
@@ -417,7 +448,8 @@ def test_retained_list_with_right_count_but_wrong_inputs_cannot_train(monkeypatc
     copy = tmp_path / "step14.jsonl"
     copy.write_bytes(eligibility.REPEATS.read_bytes())
     survivors = read_json(eligibility.REPEATS.with_name("retained-14.json"))
-    survivors["retained"][0] = 7
+    assert 111 not in survivors["retained"]
+    survivors["retained"][0] = 111
     write_json(tmp_path / "retained-14.json", survivors)
     monkeypatch.setattr(eligibility, "REPEATS", copy)
     with pytest.raises(ValueError, match="Published Step 14"):
@@ -429,7 +461,7 @@ def test_rejected_reading_in_an_unselected_fold_blocks_release():
 
     path = read_json(RESULTS / "path-primary-men.json")
     fold = path["curve"][0]["folds"][0]
-    fold.update(ids=[7], fields=["sbp"])
+    fold.update(ids=[111], fields=["sodium"])
     with pytest.raises(ValueError, match="unscreened term"):
         eligibility.verify_search(path, path["panels"]["full"]["ids"])
 
@@ -458,7 +490,7 @@ def test_step_13_only_or_tampered_eligibility_cannot_train(monkeypatch, tmp_path
     )
     with pytest.raises(ValueError, match="Step 14"):
         eligibility.checked_gate()
-    for k in (7, 7077):
+    for k in (111, 7235):
         row = next(r for r in saved["tests"] if r["metric"] == k and r["pass13"])
         assert not row["pass"]
         row["pass"] = True

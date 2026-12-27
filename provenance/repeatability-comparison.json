@@ -1,0 +1,699 @@
+{
+  "null_reduction": [
+    0.5,
+    0.0
+  ],
+  "step_14": {
+    "before": 34,
+    "after": 81,
+    "removed": [],
+    "added": [
+      7,
+      8,
+      9,
+      85,
+      94,
+      105,
+      107,
+      108,
+      110,
+      112,
+      113,
+      118,
+      122,
+      123,
+      124,
+      127,
+      128,
+      129,
+      130,
+      131,
+      847,
+      850,
+      951,
+      958,
+      960,
+      965,
+      972,
+      1022,
+      1125,
+      1226,
+      1239,
+      6603,
+      6610,
+      6626,
+      6638,
+      6640,
+      7075,
+      7077,
+      7082,
+      7083,
+      7084,
+      7085,
+      7152,
+      7414,
+      7482,
+      7483,
+      7569
+    ]
+  },
+  "prior": "v2026-12-27.8",
+  "prior_lock": "98178ca49366b13fb753b4c35782b6ae186f905c045ff1e0b56944c91d701bf7",
+  "screening": "screening-v2026-12-27.2",
+  "revised_lock": "4435e551008e1af43f6aabe5bf50b320a7522e44e89a83e690a0bc7eafe6a2f9",
+  "prior_screening": "screening-v2026-12-27.2",
+  "prior_reference": "37a5bdfbf6141f7ed286d161c8845d04b0e8a3896ee294ee8335e7220a72687c",
+  "revised_reference": "82177f416a966bae01cda2b5242ab91e827a5dc864f999b27ed3affecf5202d4",
+  "men": {
+    "step_13": {
+      "before": 90,
+      "after": 90,
+      "removed": [],
+      "added": []
+    },
+    "step_14": {
+      "before": 31,
+      "after": 74,
+      "removed": [],
+      "added": [
+        7,
+        8,
+        9,
+        94,
+        105,
+        107,
+        108,
+        110,
+        112,
+        113,
+        118,
+        122,
+        123,
+        124,
+        127,
+        128,
+        129,
+        130,
+        131,
+        847,
+        850,
+        958,
+        960,
+        965,
+        972,
+        1022,
+        1125,
+        1226,
+        1239,
+        6610,
+        6626,
+        6638,
+        7075,
+        7077,
+        7082,
+        7083,
+        7084,
+        7085,
+        7152,
+        7414,
+        7482,
+        7483,
+        7569
+      ]
+    },
+    "full_panel": {
+      "before": 31,
+      "after": 74,
+      "removed": [],
+      "added": [
+        7,
+        8,
+        9,
+        94,
+        105,
+        107,
+        108,
+        110,
+        112,
+        113,
+        118,
+        122,
+        123,
+        124,
+        127,
+        128,
+        129,
+        130,
+        131,
+        847,
+        850,
+        958,
+        960,
+        965,
+        972,
+        1022,
+        1125,
+        1226,
+        1239,
+        6610,
+        6626,
+        6638,
+        7075,
+        7077,
+        7082,
+        7083,
+        7084,
+        7085,
+        7152,
+        7414,
+        7482,
+        7483,
+        7569
+      ]
+    },
+    "failed_repeatability": [
+      30,
+      111,
+      114,
+      115,
+      133,
+      135,
+      545,
+      690,
+      691,
+      692,
+      973,
+      974,
+      1040,
+      1064,
+      1275,
+      7235
+    ],
+    "set_aside": [],
+    "primary": {
+      "terms": {
+        "before": 12,
+        "after": 17,
+        "removed": [
+          109,
+          474,
+          6628
+        ],
+        "added": [
+          7,
+          9,
+          108,
+          110,
+          118,
+          123,
+          1125,
+          1239
+        ]
+      },
+      "readings": {
+        "before": 10,
+        "after": 16,
+        "removed": [
+          "creatinine",
+          "triceps"
+        ],
+        "added": [
+          "albumin",
+          "bun",
+          "crp",
+          "pulse",
+          "sbp",
+          "urine_albumin",
+          "urine_creatinine",
+          "wbc"
+        ]
+      }
+    },
+    "sensitivity": {
+      "terms": {
+        "before": 13,
+        "after": 20,
+        "removed": [
+          109,
+          132
+        ],
+        "added": [
+          9,
+          108,
+          110,
+          118,
+          123,
+          124,
+          847,
+          1125,
+          1239
+        ]
+      },
+      "readings": {
+        "before": 11,
+        "after": 18,
+        "removed": [
+          "creatinine",
+          "folate"
+        ],
+        "added": [
+          "albumin",
+          "bun",
+          "c_peptide",
+          "crp",
+          "pulse",
+          "total_protein",
+          "urine_albumin",
+          "urine_creatinine",
+          "wbc"
+        ]
+      }
+    },
+    "common": {
+      "terms": {
+        "before": 3,
+        "after": 3,
+        "removed": [
+          87,
+          7052
+        ],
+        "added": [
+          118,
+          123
+        ]
+      },
+      "readings": {
+        "before": 4,
+        "after": 4,
+        "removed": [
+          "a1c",
+          "mass",
+          "waist"
+        ],
+        "added": [
+          "albumin",
+          "urine_albumin",
+          "urine_creatinine"
+        ]
+      }
+    },
+    "prior_terms_failing_step_14": [],
+    "example_years": [
+      25.32283918909155,
+      25.92308715100146
+    ],
+    "training": {
+      "prior": 31039,
+      "revised": 31471,
+      "both": 31039,
+      "folds_changed": 0
+    },
+    "audit": {
+      "prior_only": 0,
+      "revised_only": 196,
+      "same_people": {
+        "n": 13247,
+        "deaths": 3567,
+        "pairs": 3549193,
+        "prior": 0.6173781150012667,
+        "revised": 0.6543672988747364,
+        "difference": {
+          "diff": 0.036989183873468806,
+          "lo": 0.01967177586926924,
+          "hi": 0.05430659187766837
+        }
+      },
+      "both_complete": {
+        "n": 1868,
+        "deaths": 419,
+        "pairs": 273531,
+        "prior": 0.6613088415098852,
+        "revised": 0.6436649894713662,
+        "difference": {
+          "diff": -0.017643852038519404,
+          "lo": -0.059338706991743956,
+          "hi": 0.024051002914705147
+        }
+      }
+    },
+    "later": {
+      "prior_only": 0,
+      "revised_only": 34,
+      "same_people": {
+        "n": 4761,
+        "deaths": 159,
+        "pairs": 334436,
+        "prior": 0.6675519933655037,
+        "revised": 0.6588460663919735,
+        "difference": {
+          "diff": -0.008705926973530443,
+          "lo": -0.0438920145876595,
+          "hi": 0.026480160640598615
+        }
+      },
+      "both_complete": {
+        "n": 0,
+        "deaths": 0,
+        "pairs": 0
+      }
+    }
+  },
+  "women": {
+    "step_13": {
+      "before": 90,
+      "after": 90,
+      "removed": [],
+      "added": []
+    },
+    "step_14": {
+      "before": 31,
+      "after": 72,
+      "removed": [],
+      "added": [
+        7,
+        8,
+        9,
+        85,
+        94,
+        105,
+        107,
+        108,
+        110,
+        112,
+        113,
+        118,
+        123,
+        124,
+        127,
+        128,
+        129,
+        130,
+        847,
+        850,
+        951,
+        958,
+        960,
+        965,
+        972,
+        1022,
+        1125,
+        1239,
+        6603,
+        6626,
+        6638,
+        6640,
+        7075,
+        7077,
+        7082,
+        7083,
+        7152,
+        7414,
+        7482,
+        7483,
+        7569
+      ]
+    },
+    "full_panel": {
+      "before": 30,
+      "after": 71,
+      "removed": [],
+      "added": [
+        7,
+        8,
+        9,
+        85,
+        94,
+        105,
+        107,
+        108,
+        110,
+        112,
+        113,
+        118,
+        123,
+        124,
+        127,
+        128,
+        129,
+        130,
+        847,
+        850,
+        951,
+        958,
+        960,
+        965,
+        972,
+        1022,
+        1125,
+        1239,
+        6603,
+        6626,
+        6638,
+        6640,
+        7075,
+        7077,
+        7082,
+        7083,
+        7152,
+        7414,
+        7482,
+        7483,
+        7569
+      ]
+    },
+    "failed_repeatability": [
+      30,
+      111,
+      114,
+      115,
+      133,
+      135,
+      142,
+      545,
+      682,
+      691,
+      692,
+      966,
+      974,
+      1040,
+      1064,
+      1099,
+      7234,
+      7235
+    ],
+    "set_aside": [
+      6636
+    ],
+    "primary": {
+      "terms": {
+        "before": 15,
+        "after": 27,
+        "removed": [
+          20,
+          29,
+          87,
+          109,
+          7048
+        ],
+        "added": [
+          7,
+          8,
+          9,
+          94,
+          100,
+          104,
+          105,
+          108,
+          110,
+          118,
+          123,
+          130,
+          864,
+          958,
+          1125,
+          1239,
+          7414
+        ]
+      },
+      "readings": {
+        "before": 12,
+        "after": 22,
+        "removed": [
+          "a1c",
+          "creatinine",
+          "thigh",
+          "waist"
+        ],
+        "added": [
+          "albumin",
+          "bun",
+          "crp",
+          "dbp",
+          "glucose",
+          "hb",
+          "hdl",
+          "pulse",
+          "sbp",
+          "urate",
+          "urine_albumin",
+          "urine_creatinine",
+          "vitd",
+          "wbc"
+        ]
+      }
+    },
+    "sensitivity": {
+      "terms": {
+        "before": 12,
+        "after": 30,
+        "removed": [
+          84,
+          87,
+          106,
+          109
+        ],
+        "added": [
+          7,
+          9,
+          20,
+          29,
+          81,
+          94,
+          101,
+          103,
+          105,
+          108,
+          110,
+          121,
+          123,
+          127,
+          130,
+          958,
+          960,
+          972,
+          1125,
+          1239,
+          7048,
+          7152
+        ]
+      },
+      "readings": {
+        "before": 10,
+        "after": 24,
+        "removed": [
+          "a1c",
+          "creatinine",
+          "pef",
+          "rdw"
+        ],
+        "added": [
+          "albumin",
+          "alp",
+          "bun",
+          "crp",
+          "fev1",
+          "glucose",
+          "hct",
+          "hcy",
+          "hdl",
+          "iron",
+          "lymphocytes",
+          "pulse",
+          "sbp",
+          "thigh",
+          "urine_albumin",
+          "vitd",
+          "waist",
+          "wbc"
+        ]
+      }
+    },
+    "common": {
+      "terms": {
+        "before": 4,
+        "after": 6,
+        "removed": [
+          87
+        ],
+        "added": [
+          118,
+          123,
+          958
+        ]
+      },
+      "readings": {
+        "before": 4,
+        "after": 7,
+        "removed": [
+          "a1c"
+        ],
+        "added": [
+          "albumin",
+          "glucose",
+          "urine_albumin",
+          "urine_creatinine"
+        ]
+      }
+    },
+    "prior_terms_failing_step_14": [],
+    "example_years": [
+      20.921477066955166,
+      20.10587214829431
+    ],
+    "training": {
+      "prior": 34689,
+      "revised": 35148,
+      "both": 34689,
+      "folds_changed": 0
+    },
+    "audit": {
+      "prior_only": 0,
+      "revised_only": 206,
+      "same_people": {
+        "n": 14804,
+        "deaths": 2863,
+        "pairs": 3744899,
+        "prior": 0.6004835046271538,
+        "revised": 0.631741438340557,
+        "difference": {
+          "diff": 0.0312579337134032,
+          "lo": 0.015149877123570483,
+          "hi": 0.04736599030323592
+        }
+      },
+      "both_complete": {
+        "n": 1066,
+        "deaths": 320,
+        "pairs": 285708,
+        "prior": 0.6304069198306357,
+        "revised": 0.6851016178802518,
+        "difference": {
+          "diff": 0.054694698049615555,
+          "lo": 0.007413065717182837,
+          "hi": 0.10197633038204827
+        }
+      }
+    },
+    "later": {
+      "prior_only": 0,
+      "revised_only": 49,
+      "same_people": {
+        "n": 5109,
+        "deaths": 80,
+        "pairs": 183983,
+        "prior": 0.7451305110440027,
+        "revised": 0.7644101269547191,
+        "difference": {
+          "diff": 0.019279615910716526,
+          "lo": -0.0712326457637847,
+          "hi": 0.10979187758521776
+        }
+      },
+      "both_complete": {
+        "n": 0,
+        "deaths": 0,
+        "pairs": 0
+      }
+    }
+  }
+}

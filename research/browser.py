@@ -58,7 +58,7 @@ def profile(e, k, s):
         case=e.reviews[k, s]["description"] if r["predicts"] else None,
         repeat=VERDICTS[e.repeat[k, s]["judgment"]] if r["predicts"] else None,
         again=e.repeat[k, s]["reason"] if r["predicts"] else None,
-        heading=e.reviews[k, s]["heading"] if r["predicts"] else None,
+        heading=e.name(k).replace("&#124;", "|") if r["predicts"] else None,
         icon=ICON.get(r.get("judgment")),
         basis=implications(r, e.reviews[k, s]["context"]) if r["predicts"] else None,
         message=e.reviews[k, s]["input"] if r["predicts"] else None,
@@ -96,6 +96,7 @@ def directory(e):
             dict(
                 k=k,
                 name=record["name"],
+                original=record.get("sourceName"),
                 category=record["domain"],
                 later=record.get("origin") in ("Backfill", "Later candidate"),
                 ids=sorted({r["metric"] for r in choices if "metric" in r}),
@@ -165,6 +166,7 @@ def directory(e):
             dict(
                 k=k,
                 name=m["name"],
+                original=m.get("sourceName"),
                 raw=m["raw"],
                 unit=m.get("unit"),
                 definition=m.get("definition"),
@@ -189,6 +191,7 @@ def build(e):
             dict(
                 k=k,
                 name=e.name(k).replace("&#124;", "|"),
+                original=e.early.catalogue["metrics"][k].get("sourceName"),
                 unit=e.unit(k),
                 sides=[profile(e, k, s) for s in SEX],
             )
@@ -204,7 +207,7 @@ def build(e):
         model=DISPLAY_MODEL,
         effort=EFFORT,
         source=e.browse,
-        url=e.url,
+        paper=e.paper,
     )
     text = json.dumps(data, ensure_ascii=False, allow_nan=False, separators=(",", ":")).replace(
         "<", r"\u003c"

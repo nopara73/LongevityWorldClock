@@ -6,14 +6,14 @@ The [workflow](../.github/workflows/paper.yml) tests contributions on pull reque
 
 The [screening release](../research/release.json) identifies the evidence through Step 13. Actions verifies that evidence, the [Step 14 repeatability decisions](../studies/variation/decisions-14.md) and the exact terms and inputs eligible for each fitted model. The screening supplement has its own UTC tag of the form `screening-vYYYY-MM-DD.N`. A screening-only publication uses a separate prerelease and keeps the last full clock available.
 
-The deployment preserves each supplement at `screening/<tag>/` and the active one at `screening/`. It checks the published pages against the release files.
+The deployment preserves each supplement at `screening/<tag>/`. A full release presents the same evidence at `screening/` with the clock’s current measurement labels. The original supplement, source labels and recorded judgments remain available. A link requesting an older screen opens its archived edition.
 
 ## What a release identifies
 
 * The version is `vYYYY-MM-DD.N` in UTC. The first release on 20 December 2026 reserves 1 and 2 and starts at 3. On every other date numbering starts at 1. The [versioner](../paper/metadata.py) takes the next integer after all matching tags, releases and the previous publication record. It never overwrites a tag.
 * The author list comes from GitHub's default-branch contributors and attributed commit authors through the source revision. The latter covers recent contributions while GitHub's list is cached. It includes unique user logins and skips bots and anonymous commits. GitHub attribution records software contributions. It cannot establish agreement with the conclusions, medical responsibility or authorship under a particular journal policy.
 * The publication commit contains the version, date, source commit and authors in `paper/release.json`. The byline, PDF metadata and `CITATION.cff` use the same list. The paper links to the tagged files and gives the pre-publication source commit. The `README.md` and the numerical supplements in `docs/` come from the fitted parameter files.
-* The [calculator](https://nopara73.github.io/LongevityWorldClock/) and [study browser](https://nopara73.github.io/LongevityWorldClock/research/) follow the latest release. Each release includes a vector PDF, two standalone HTML files and `SHA256SUMS`. Download both HTML files to follow that edition offline. The calculator starts with the choice of a formula. Readers can enter their own measurements or load a fictional example. Calculations run in the browser without sending or storing measurements.
+* The [calculator](https://nopara73.github.io/LongevityWorldClock/) and [study browser](https://nopara73.github.io/LongevityWorldClock/research/) follow the latest release. Each release includes a vector PDF, three standalone HTML files and `SHA256SUMS`. Download the calculator, study and mortality evidence HTML files to follow that edition offline. The calculator starts with the choice of a formula. Readers can enter their own measurements or load a fictional example. Calculations run in the browser without sending or storing measurements.
 * Publication checks the [study lock](../results/lock.json) and the separate [reference lock](../results/years-lock.json). The latter binds both tables in years and the reference analysis to the original equations. Publishing uses frozen results.
 
 ## Checking a change
@@ -24,7 +24,7 @@ For changes to evidence or methods, follow the [research rules](research-rules.m
 
 ## GitHub Pages
 
-Use **GitHub Actions** as the Pages source. The deployment job downloads both published HTML files and checks their SHA-256 digests against the paper job’s record. It publishes the calculator as `index.html` and the study as `research/index.html`, then checks both public pages byte for byte. Both the README and the paper link directly to the live site. The calculator links back to its own version of the paper and formulas.
+Use **GitHub Actions** as the Pages source. The deployment job downloads the three published HTML files and checks their SHA-256 digests against the paper job’s record. It publishes the calculator as `index.html`, the study as `research/index.html` and the evidence as `screening/index.html`, then checks the public pages byte for byte. Both the README and the paper link directly to the live site. The calculator links back to its own version of the paper and formulas.
 
 If only deployment fails, rerun the failed job. It checks the latest release first so retrying an older run cannot replace a newer calculator. The PDF and the downloadable HTML remain available during a Pages outage.
 
@@ -37,7 +37,7 @@ python -m pip install --require-hashes -r requirements/test.txt
 python -m paper.build
 ```
 
-This checks the generated source files for drift, verifies the fitted-parameter lock, embeds fonts from Matplotlib and writes all three artifacts and their checksums to `output/pdf/`. The builder checks headings, source links, author metadata and a rendered image of every page. No survey records, network access or GitHub token are needed after dependency installation. Compare the files in one release to its own checksum list. Platform differences in PDF libraries can affect bytes.
+This checks the generated source files for drift, verifies the fitted-parameter lock, embeds fonts from Matplotlib and writes all four artifacts and their checksums to `output/pdf/`. The builder checks headings, source links, author metadata and a rendered image of every page. No survey records, network access or GitHub token are needed after dependency installation. Compare the files in one release to its own checksum list. Platform differences in PDF libraries can affect bytes.
 
 For an unpublished preview use `python -m paper.build --preview`. It writes only to `output/preview/` and cannot allocate a public version. Before the first release, the preview has an unsigned byline. Later previews use the last publication identity for layout, so use the release assets for citation. The [test suite](../tests/test_publication.py) uses Node.js 22 or later and Python to compare the JavaScript calculator with the independent Python scorer. It also rebuilds both examples from the rounded numbers extracted directly from the PDF.
 

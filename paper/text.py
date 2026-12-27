@@ -2,10 +2,11 @@
 
 import math
 
-from lwc.inputs import DERIVED, FIELDS, compute, ingredients
+from lwc.inputs import DERIVED, compute, ingredients
 from lwc.score import contribution
 from lwc.years import FLOOR
 
+from .labels import FIELDS, expressions
 from .metadata import CALCULATOR, FULL, PDF, TOOL, download, reader
 from .steps import GROUPS, NUMBER, STEPS
 from .study import LABELS, SIDES, fixed, interval, signed, value
@@ -181,53 +182,7 @@ def screening_readme(original, clock, screening):
 
 def calculations(formula, example):
     """Show the actual arithmetic for every derived quantity in the public score."""
-    expressions = {
-        **{k: "{0} ÷ {1}" for k in (32, 1226, 2489, 6629, 7075)},
-        36: "{1} × (1 − ("
-        + ("64" if formula["sex"] == 1 else "76")
-        + " − 20 × {2} ÷ {0}) ÷ 100) ÷ ({2} ÷ 100)²",
-        545: "{0} ÷ √(60 ÷ {1})",
-        105: "100 × {0} ÷ {1}",
-        129: "100 × {0} ÷ {1}",
-        1276: "100 × {0} ÷ {1}",
-        6603: "{0} × {1} ÷ 405",
-        6610: "100 × ({0} ÷ 40) ÷ {1}",
-        6626: "ln({0} × {1} ÷ 2)",
-        6628: "{0} − π × {1} ÷ 10",
-        6640: "{0} ÷ ("
-        + ("39.68 + 1.88" if formula["sex"] == 1 else "36.58 + 1.89")
-        + " × {1} ÷ ({2} ÷ 100)²) × "
-        + ("1.31 ÷ 1.03" if formula["sex"] == 1 else "1.52 ÷ 0.81")
-        + " × (0.01129 × {3}) ÷ (0.02586 × {4})",
-        7074: "{0} + {1}",
-        7077: "100 ÷ (1 + exp(15.745 − 0.953 ln({3}) − 0.139 × {1} ÷ ({2} ÷ 100)² − 0.718 ln({4}) − 0.053 × {0}))",
-        7079: "({0} − "
-        + ("65" if formula["sex"] == 1 else "58")
-        + " if positive, else 1) × 0.01129 × {1}",
-        7082: "{0} ÷ ({1} ÷ 100)² × ln(2 × {2} + {3}) ÷ ln({4})",
-        7083: "ln({2} × {3} ÷ 2) × {0} ÷ ({1} ÷ 100)²",
-        7084: "{0} × ln({1} × {2} ÷ 2)",
-        7085: "ln({2} × {3} ÷ 2) × {0} ÷ {1}",
-        7088: "{0} ÷ ({1} ÷ 100)^1.5 − 18",
-        7152: "10 × {0} + 5 × {1}",
-        7483: "Add 2 points per threshold above {0} (3.5, 3, 2.5), plus 1 each above {1} (1.6, 1.2, 0.8) and above {2} (180, 140, 100).",
-        27: "{0} ÷ ({1} ÷ 100)²",
-        31: "{0} ÷ {1}",
-        6638: "({0} ÷ 100) ÷ (({1} ÷ ({2} ÷ 100)²)^(2/3) × √({2} ÷ 100))",
-        6639: "({0} ÷ 100) ÷ (0.109 × √(100 × {1} ÷ {2}))",
-        7482: "14.89 × {0} + 41.7 × min(1, {1} ÷ ({2} − 100 − ({2} − 150) ÷ "
-        + ("4" if formula["sex"] == 1 else "2.5")
-        + "))",
-        83: "{0} ÷ {1}",
-        103: "10 × {0} ÷ {1}",
-        104: "10 × {0} ÷ {1}",
-        118: "100 × {0} ÷ {1}",
-        6641: "{0} ÷ {1}",
-        7048: "{0} ÷ {1}",
-        7052: "{0} ÷ √{1}",
-        7235: "{0} + 0.8 × (4 − {1})",
-        7414: "{0} − {1}",
-    }
+    arithmetic = expressions(formula["sex"])
     rows = [
         "| Derived measurement | Calculation in the units above | Example | Result |",
         "|---|---|---|---:|",
@@ -236,7 +191,7 @@ def calculations(formula, example):
         k = term["metric"]
         if k in DERIVED:
             names = ingredients(k)
-            expr = expressions[k]
+            expr = arithmetic[k]
             title, unit = LABELS[k][1:]
             symbols = expr.format(*(FIELDS[name][0] for name in names))
             numbers = expr.format(*(example[name] for name in names))
@@ -370,7 +325,7 @@ def performance(study):
         "Each row describes a budget "
         "in distinct readings. Derived terms sharing a measurement pay for it once. A larger "
         "budget may reuse an earlier panel. The first 95% crossing in development is bold.",
-        "The five-fold column selected the budget. The internal holdout column uses the same "
+        "Gain kept is the share of the full panel’s improvement over chance in five-fold testing. We used the unrounded values for selection. The internal holdout column uses the same "
         "people for every budget within sex, estimating absent measurements. The final columns "
         "restrict each panel to people with all its terms measured. Changes in population make "
         "the last column unsuitable for choosing a winner. A dash means no comparable pairs.",
@@ -392,8 +347,8 @@ def performance(study):
             ]
         )
         rows = [
-            "| Budget | Inputs | Five-fold C | Internal C (95% CI) | Est. terms | Measured | Supported | Deaths | Pairs | Measured C (95% CI) |",
-            "|---:|---:|---:|---|---:|---:|---:|---:|---:|---|",
+            "| Budget | Inputs | Five-fold C | Gain kept | Internal C (95% CI) | Est. terms | Measured | Supported | Deaths | Pairs | Measured C (95% CI) |",
+            "|---:|---:|---:|---:|---|---:|---:|---:|---:|---:|---|",
         ]
         menu = ["| Budget | Measurements used by final fit |", "|---:|---|"]
         for row, v, step in zip(p["curve"], a["budgets"], p["development_path"], strict=True):
@@ -404,7 +359,7 @@ def performance(study):
             actual = v["measured"]
             c = interval(actual["estimates"].get("small"))
             rows.append(
-                f"| {label} | {v['n_fields']} | {row['c']:.4f} | {interval(full)} | "
+                f"| {label} | {v['n_fields']} | {row['c']:.5f} | {row['retained']:.2%} | {interval(full)} | "
                 f"{v['fraction_missing']:.1%} | {actual['n']:,} | {v['n_supported']:,} | "
                 f"{actual['deaths']:,} | {actual['pairs']:,} | {c} |"
             )

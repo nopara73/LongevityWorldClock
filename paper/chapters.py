@@ -22,14 +22,19 @@ def repeatability(info, study):
         return f"[{name}]({reader(info, path)})"
 
     losses = exclusions.markdown(exclusions.repeatability_losses(rows), link)
+    input_result = (
+        f"[{counts['inputs']} combinations failed on an input]({url}/inputs)."
+        if counts["inputs"]
+        else "Every combination that passed its own test also passed the input check."
+    )
 
     return f"""# {TITLES["repeatability"]}
 
 If your health hasn’t changed, your biological age shouldn’t either.
 
-But some biomarkers fluctuate considerably from one day to the next. How do we decide whether a single measurement is reliable enough?
+A single measurement mixes two things. People differ from one another, and the same person can get different results on different days. We wanted to know whether a reading tells us something about you that we can still detect on a second visit.
 
-**How much better can we predict your next test result if we know your previous one?**
+**Does your first result predict your next one better than the population median does?**
 
 Take red cell distribution width (RDW), for example.
 
@@ -46,13 +51,11 @@ We tried predicting the second result for each of these {fit["n"]:,} people in t
 
 Knowing someone’s previous result reduced our prediction error by **{gain(106)}**.
 
-## Where do we draw the line?
+## How do we know the improvement is real?
 
-If knowing your previous result barely improves our prediction, a single measurement tells us very little about you.
+For each person, we checked which prediction came closer and by how much. We then tested whether the first reading reduced the average error. We pooled men and women and corrected for the number of biomarkers we tested.
 
-We want your previous result to **eliminate more prediction error than it leaves behind**. That means cutting the error by more than half.
-
-For RDW, we eliminated {fit["population_mae"]:.3f} − {fit["personal_mae"]:.3f} = **{fit["population_mae"] - fit["personal_mae"]:.3f}** percentage points of error and had **{fit["personal_mae"]:.3f}** left.
+A small improvement can still tell us something about you. For resting heart rate, for instance, knowing the previous reading reduced the average error from {rows[9]["pooled"]["population_mae"]:.1f} to {rows[9]["pooled"]["personal_mae"]:.1f} beats per minute. That was enough to distinguish the improvement from chance.
 
 Here’s how some familiar biomarkers performed.
 
@@ -61,25 +64,22 @@ Here’s how some familiar biomarkers performed.
 | Combined grip strength | {gain(7074)} |
 | Grip strength | {gain(53)} |
 | Red cell distribution width | {gain(106)} |
-| Fasting glucose | {gain(85)} |
+| Fasting plasma glucose | {gain(85)} |
+| Random blood glucose | {gain(958)} |
 | HDL cholesterol | {gain(94, 2)} |
 | Urine albumin-to-creatinine ratio | {gain(118, 2)} |
 | C-reactive protein | {gain(1125)} |
 | Resting heart rate | {gain(9)} |
 
-We also required statistical evidence that the reduction exceeded 50%.
-
-Of our {counts["total"]} remaining biomarkers, we could obtain repeated measurements for [{counts["tested"]}]({url}/tested). Of these, {counts["above"]} exceeded 50%, {counts["nominal"]} did so with statistical significance and {counts["supported"]} survived correction for multiple testing.
+We had comparable repeat readings for [{counts["tested"]} of {counts["total"]} biomarkers]({url}/tested). The first reading beat the median for {counts["above"]}. The improvement was statistically significant for {counts["nominal"]} before correction and {counts["supported"]} after it.
 
 ## What if we combine several measurements?
 
 **The combination and every reading it uses must pass.**
 
-Take the Fatty Liver Index. Knowing your previous index cut our prediction error by {gain(7077)}. But to calculate it, we need your fasting triglycerides. Knowing your previous triglyceride level cut our error by only {extra[97]["pooled"]["reduction"]:.1%}. So we dropped the index.
+The Fatty Liver Index uses waist circumference, weight, height, fasting triglycerides and a liver enzyme called GGT. Knowing the previous index reduced the error by {gain(7077)}. Each of the five inputs also beat its own median, including fasting triglycerides at {extra[97]["pooled"]["reduction"]:.1%}. So the index passed.
 
-We checked [every combination](../studies/variation/decisions-14.md#required-readings), testing [{len(extra)} additional readings]({url}/readings) that appeared only as inputs. Weight passed, for example, so we could keep the weight-adjusted waist index.
-
-Of the {counts["supported"]} biomarkers that passed on their own, {counts["inputs"]} fell out here.
+We checked [every combination](../studies/variation/decisions-14.md#required-readings), including [{len(extra)} readings]({url}/readings) that appeared only as inputs. {input_result}
 
 [Statistical methods and calculations](../studies/variation/step-14.md#how-the-test-works) · [Does the interval matter?](../studies/variation/step-14.md#does-the-interval-matter)
 
@@ -87,11 +87,11 @@ Of the {counts["supported"]} biomarkers that passed on their own, {counts["input
 
 {losses}
 
-We couldn’t judge repeatability for the [{counts["untested"]} biomarkers without comparable readings]({url}/untested). Among those we could test, [{counts["below"]} cut the error by 50% or less]({url}/below) and [{counts["insufficient"]} exceeded 50% without enough statistical support]({url}/insufficient). We excluded [{counts["inputs"]} more because of their inputs]({url}/inputs).
+We lacked comparable readings for [{counts["untested"]} biomarkers]({url}/untested). Among the rest, [{counts["below"]} were better predicted by the median]({url}/below) and [{counts["insufficient"]} had inconclusive results]({url}/insufficient).
 
 [All {counts["total"]} decisions]({url}/all) · [Breakdown of exclusions](../studies/variation/step-14.md#breakdown-of-exclusions) · [Data and reproduction instructions](../studies/variation/README.md#reproduce-step-14)
 
-We removed unreliable measurements from each sex’s [Step 13 list](direction.md). That leaves [**{len(study.eligible["men"])} candidates for men**]({url}/kept?sex=men) and [**{len(study.eligible["women"])} for women**]({url}/kept?sex=women).
+We applied the pooled results to each sex’s [Step 13 list](direction.md). That leaves [**{len(study.eligible["men"])} candidates for men**]({url}/kept?sex=men) and [**{len(study.eligible["women"])} for women**]({url}/kept?sex=women).
 
 [Next → {TITLES["model"]}](model.md)
 """
@@ -238,9 +238,9 @@ def joint(info, study):
         rows.append(
             [
                 side.title(),
-                f"{path['full_oof']:.4f}",
+                f"{path['full_oof']:.5f}",
                 *(path["thresholds"][str(k)] for k in (90, 95, 99)),
-                f"{path['oof']:.4f}",
+                f"{path['oof']:.5f}",
                 f"{(path['oof'] - 0.5) / (path['full_oof'] - 0.5):.2%}",
             ]
         )
@@ -257,13 +257,22 @@ def joint(info, study):
         ]
         if links:
             omitted.append(f"**{side.title()}** · " + ", ".join(links))
-    grip_folds = [
-        next(r["n"] for r in study[side]["path"]["stability"] if r["metric"] == 53)
-        for side in SIDES
+
+    grip_rows = [
+        next(r for r in study[side]["path"]["stability"] if r["metric"] == 53) for side in SIDES
     ]
-    selected = [{t["metric"] for t in study[side]["formula"]["terms"]} for side in SIDES]
-    if any(84 not in terms or 53 in terms for terms in selected):
-        raise ValueError("Refresh the examples from the panel search")
+    if all(not row["n"] and not row["selected"] for row in grip_rows):
+        grip_note = (
+            "Grip strength passed every filter. At the chosen budgets, none of the five panels "
+            "fitted for each sex included it. Both final equations also left it out."
+        )
+    else:
+        grip_note = "Grip strength passed every filter. " + " ".join(
+            f"In {side}, {row['n']} of five folds selected it. "
+            + ("It entered the final equation." if row["selected"] else "It missed the final cut.")
+            for side, row in zip(SIDES, grip_rows, strict=True)
+        )
+
     target = 0.5 + 0.95 * (path["full_oof"] - 0.5)
     chapter(
         "panel",
@@ -272,11 +281,11 @@ def joint(info, study):
             "We searched for the smallest panel to clear that bar. We used five-fold cross-validation. Each fifth of the development sample took a turn as the test group while the other four supplied the fitted panels.",
             "At each budget we compared panels on the same participants, estimating missing readings. The 90%, 95% and 99% columns give the first budget that reached each target.",
             table("Sex | Full C | 90% | **95%** | 99% | Selected C | Gain kept", rows),
-            f"For men, the full panel scored {path['full_oof']:.4f}, so the target was 0.50 + 0.95 × ({path['full_oof']:.4f} − 0.50) ≈ **{target:.4f}**.",
+            f"For men, the full panel scored {path['full_oof']:.5f}, so the target was 0.50 + 0.95 × ({path['full_oof']:.5f} − 0.50) ≈ **{target:.5f}**. We chose the first budget to reach the target before rounding.",
             "The search tried promising combinations and swaps. A smaller combination may exist. We also used the development records to screen individual biomarkers, so we checked the chosen panels again on people held out from the start.",
             "[Every budget and input list](full-results.md) · [Selected readings](measurements.md)",
-            "### Finalists left out of the shorter equations",
-            f"Grip strength passed every filter for both sexes. At the chosen budget, it appeared in {grip_folds[0]} of five training panels for men and {grip_folds[1]} of five for women. Peak expiratory flow made both final equations.",
+            "### How stable was the selection?",
+            grip_note,
             "The following biomarkers appeared in at least one training panel at that budget but missed the final cut. The counts show how often they appeared.",
             *omitted,
         ],

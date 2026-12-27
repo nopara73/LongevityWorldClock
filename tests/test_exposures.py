@@ -11,11 +11,13 @@ import pytest
 from lwc import source
 from lwc.catalogue import lookup, replay
 from lwc.compare_access import BEFORE_LOCK, BEHAVIOR, BEHAVIOR_LOCK, LAST, LAST_LOCK, LOCK, PRIOR
+from lwc.display import FIELDS
 from lwc.files import ROOT, read_json
-from lwc.inputs import FIELDS
+from lwc.inputs import DERIVED, ingredients
 from lwc.measure import continuous, design_weight
 from lwc.score import formula
 from lwc.trace import Ledger
+from paper.labels import LABELS
 from paper.measurements import measurements
 from paper.study import Study
 from research.records import released
@@ -277,20 +279,29 @@ def test_historical_paired_updates_belong_to_their_own_edition():
 
 def test_measurement_guide_tracks_the_actual_arrays():
     body = measurements(Study())
-    assert "| Also needed for men |" not in body
-    common, women = body.split("| Also needed for women |")
-    men = ""
-    assert "mid-arm muscle circumference" in body.lower() and "mean red cell volume" in body.lower()
-    for side, more in (("men", men), ("women", women.split("## Shared")[0])):
-        cells = [
-            tuple(c.strip() for c in line.split("|")[1:3])
-            for line in (common + "\n" + more).splitlines()
-            if line.startswith("| ") and "What to enter" not in line
+    tables = {
+        section.split("|")[1].strip(): [
+            tuple(c.strip() for c in line.split("|")[1:3]) for line in section.splitlines()[2:]
         ]
-        fields = formula(side)["fields"]
-        assert sorted(cells) == sorted(FIELDS[k][:2] for k in fields)
-        assert (
-            f"**{len(fields)} readings**" in common
-            if side == "men"
-            else f"**{len(fields)}**" in common
+        for section in body.split("\n\n")
+        if section.startswith("| ")
+    }
+    panels = {side: set(formula(side)["fields"]) for side in ("men", "women")}
+    shared = panels["men"] & panels["women"]
+    assert panels["men"] - shared == {"a1c"}
+    assert "glucose" in panels["women"] - shared
+    assert sorted(tables["Both equations"]) == sorted(FIELDS[k][:2] for k in shared)
+    assert f"They share {len(shared)} readings" in body
+    derived = set()
+    for side, fields in panels.items():
+        extra = fields - shared
+        assert sorted(tables.get(f"Also needed for {side}", [])) == sorted(
+            FIELDS[k][:2] for k in extra
         )
+        count = f"**{len(fields)} readings**" if side == "men" else f"**{len(fields)}**"
+        assert count in body.split("\n\n")[1]
+        derived.update(t["metric"] for t in formula(side)["terms"] if t["metric"] in DERIVED)
+    assert {103, 118, 6628, 7414} <= derived
+    assert sorted(tables["Calculated term"]) == sorted(
+        (LABELS[k][0], ", ".join(FIELDS[key][0] for key in ingredients(k))) for k in derived
+    )

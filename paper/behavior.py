@@ -3,8 +3,8 @@
 from collections import Counter
 
 from lwc.files import RESULTS, ROOT, read_json, sha256
-from lwc.inputs import FIELDS
 
+from .labels import FIELDS
 from .metadata import BASE
 from .routes import caption
 from .steps import FILTERS
@@ -95,7 +95,7 @@ def history(study, info):
 
     prior = study.editions["current"]
     version = "v2026-12-25.5"
-    review = read_json(ROOT / "provenance/reliability-comparison.json")
+    review = read_json(ROOT / "provenance/repeatability-comparison.json")
     new = info["version"] if info["version"] not in {version, review["prior"]} else "Preview"
     older = [*prior["counts"], *[r["either"] for r in prior["sex"]]]
     stages = [
@@ -153,9 +153,19 @@ def history(study, info):
     ] != sha256(RESULTS / "years-lock.json"):
         raise ValueError("Comparison and current equations or age conversion differ")
     results[2:2] = reliability_revision(review, new, study)
+    previous = read_json(ROOT / "provenance/reliability-comparison.json")
     change = read_json(ROOT / "provenance/readout-comparison.json")
-    if change["revised_lock"] != review["prior_lock"]:
-        raise ValueError("The two archived comparisons must cover consecutive fits")
+    if (
+        previous["revised_lock"] != review["prior_lock"]
+        or previous["revised_reference"] != review["prior_reference"]
+        or change["revised_lock"] != previous["prior_lock"]
+    ):
+        raise ValueError("The archived comparisons must cover consecutive fits")
+    results.append(
+        f"[{previous['prior']} to {review['prior']}](../provenance/reliability-comparison.json) · "
+        f"[How enforcing Step 14 affected both clocks]({BASE}/blob/{review['prior']}/docs/screen-history.md) · "
+        "[Changes to Steps 2–13](../research/changes.md)"
+    )
     results.extend(access_revision(change, "v2026-12-27.6"))
     return "\n\n".join(results) + "\n"
 
@@ -181,11 +191,7 @@ def reliability_revision(change, version, study):
             )
         ]
         counts.append(f"| {side.title()} | " + " | ".join(pairs) + f" | {a:.1f} → {b:.1f} |")
-        old = r["primary"]["terms"]["before"]
-        failed = len(r["prior_terms_failing_step_14"])
-        differences.append(
-            f"**{side.title()}** · In {prior}, {failed} of the {old} terms in the equation failed Step 14."
-        )
+        differences.append(f"**{side.title()}**")
         for key, text in (("added", "Added"), ("removed", "Removed")):
             names = [FIELDS[k][0] for k in r["primary"]["readings"][key]]
             differences.append(f"{text} · " + (", ".join(names) or "None"))
@@ -218,8 +224,13 @@ def reliability_revision(change, version, study):
             )
     return [
         f"## From {prior} to {version}",
-        f"[{prior}]({BASE}/tree/{prior}) reported the repeatability test but fitted both clocks from Step 13. In {version} every term and every input had to pass Step 14 before fitting. We also screened [distinct estimates](estimates.md) separately. [See how this changed Steps 2–13](../research/changes.md).",
-        "The arrows compare editions. The example ages use the same two [fictional profiles](../examples/synthetic.json) and each edition’s own age conversion.",
+        f"[{prior}]({BASE}/tree/{prior}) required the first reading to cut prediction error by more than half. "
+        f"In {version} we tested whether it predicted the next reading better than the population median. "
+        "The paired readings, prediction errors and multiple-testing correction stayed the same. "
+        f"Step 14 retained {change['step_14']['after']} of {study.repeat_counts['total']} biomarkers, "
+        f"up from {change['step_14']['before']}. Both editions required each underlying input to pass.",
+        "The arrows compare editions. The example ages use the same two [fictional profiles](../examples/synthetic.json) and each edition’s own age conversion. "
+        "A larger panel can also change the reference population. Participants need at least one measurement from the full panel to enter it.",
         "\n".join(counts),
         *differences,
         "### Comparing the same participants",
@@ -227,7 +238,7 @@ def reliability_revision(change, version, study):
         "\n".join(timing),
         "### Internal comparison with every input measured in both editions",
         "\n".join("- " + row for row in complete),
-        "[Paired results, changes in coverage and complete cases](../provenance/reliability-comparison.json) · [Reproduction](reproduce.md#compare-editions)",
+        "[Paired results, changes in coverage and complete cases](../provenance/repeatability-comparison.json) · [Reproduction](reproduce.md#compare-editions)",
     ]
 
 

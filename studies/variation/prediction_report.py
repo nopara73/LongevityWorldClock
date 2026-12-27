@@ -11,8 +11,8 @@ from .report import write_csv
 LABELS = {
     "retain": "Retained",
     "inputs": "Excluded by an input",
-    "insufficient": "Above 50% with insufficient support",
-    "below": "At or below 50%",
+    "insufficient": "Improvement with insufficient evidence",
+    "below": "No improvement",
     "untested": "Untested",
 }
 SOURCES = {
@@ -59,14 +59,14 @@ def reason(r):
     if r["decision"] == "untested":
         return r["gap"]
     if r["decision"] == "retain":
-        return "Using the first reading more than halved the error with support after correction."
+        return "The first reading reduced the average error, with statistical support after correction."
     if r["decision"] == "below":
         if r["pooled"]["reduction"] < 0:
             return "The first reading gave a larger average error than the population median."
-        return "The estimated reduction did not exceed half."
+        return "The two predictions had the same average error."
     if r["pooled"]["p"] <= step14.FDR:
         return "The test passed before correction and missed after correction."
-    return "The estimated reduction exceeded half. The paired test lacked statistical support."
+    return "The average error fell, but the paired test was inconclusive."
 
 
 def record(row):
@@ -128,7 +128,7 @@ def ordered(rows):
 
 def decisions(data):
     rows = data["rows"]
-    url = f"https://nopara73.github.io/LongevityWorldClock/screening/{data['screening']}/#test/"
+    url = "https://nopara73.github.io/LongevityWorldClock/research/#test/"
     lines = [
         f"# Step 14 · {len(retained(data)['retained'])} biomarkers retained",
         "",
@@ -138,6 +138,8 @@ def decisions(data):
     ]
     for key, label in LABELS.items():
         group = ordered([r for r in rows if r["decision"] == key])
+        if not group:
+            continue
         lines += ["", f"## {label} ({len(group)})", ""]
         if key == "untested":
             lines += ["| Biomarker | Missing evidence |", "|---|---|"]
@@ -246,32 +248,43 @@ def findings(data):
     selected = step14.selected(data)
     survey = selected - set(step14.HANDS)
     early, late, other = (step14.selected(data, w) for w in step14.CHECKS)
-    if (survey - (early & late), early - selected, late - selected, other) != (
-        {132},
-        {131},
-        {107},
-        selected,
-    ):
-        raise ValueError("Update the interpretation of the sensitivity checks")
     misses = [r["metric"] for r in ordered(rows) if r["decision"] == "insufficient"]
-    if [k for k in misses if value(k, "p") <= data["fdr"]] != [107]:
-        raise ValueError("Revisit the effect of multiple comparisons")
+    worse = [r["metric"] for r in ordered(rows) if r["decision"] == "below"]
+    if (
+        misses != [115, 7235]
+        or worse != [111, 114]
+        or [k for k in misses if value(k, "p") <= data["fdr"]] != [115]
+    ):
+        raise ValueError("Revisit the reasons for the repeatability exclusions")
+    if (selected - early, survey - late, early - selected, late - selected, other) != (
+        {118, 127, 129},
+        {113, 127, 129},
+        set(),
+        set(),
+        selected,
+    ) or not all(by_id[129][key]["q"] <= data["fdr"] for key in ("early", "late")):
+        raise ValueError("Update the interpretation of the sensitivity checks")
+    input_check = (
+        f"Of the {n['supported']} biomarkers that passed their own test, {len(blocked)} failed the input check."
+        if blocked
+        else f"All {n['supported']} biomarkers that passed their own test also passed the input check."
+    )
     return f"""# {step14.TITLE}
 
 **Step 14 · Short-term repeatability**
 
 [All {n["total"]} decisions](decisions-14.md) · [Retained biomarkers](decisions-14.md#retained-{n["retain"]}) · [Reproduce Step 14](README.md#reproduce-step-14)
 
-If we know your first result, how much closer can we get to your next one? We make two predictions for each person who returned. One is their own first reading. The other is the median first reading in the population.
+Does a reading tell us something about the person that we can observe again? For everyone who returned we made two predictions of the same second reading. One used the population median. The other used that person’s first reading.
 
-**{n["retain"]} of {n["total"]} biomarkers qualify.** We require the first reading to eliminate more prediction error than it leaves behind. That means a reduction greater than 50%, with statistical support after correction for multiple comparisons.
+**{n["retain"]} of {n["total"]} biomarkers qualify.** We required evidence that knowing the first result reduces the average absolute error. Even a small improvement can show that a measurement carries reproducible information about an individual.
 
 | Requirement | Biomarkers remaining |
 |---|---:|
 | [13 · Medical direction](../../research/retained-13.md) | {n["total"]} |
 | Comparable repeat readings | {n["tested"]} |
-| Estimated error reduction above 50% | {n["above"]} |
-| One-sided p ≤ 0.05 for a reduction above 50% | {n["nominal"]} |
+| Smaller mean absolute error using the first reading | {n["above"]} |
+| One-sided p ≤ 0.05 for an improvement | {n["nominal"]} |
 | Adjusted p ≤ 0.05 for the biomarker itself | {n["supported"]} |
 | [14 · All required readings also pass](decisions-14.md#required-readings) | **{n["retain"]}** |
 
@@ -281,15 +294,15 @@ Of the {by_id[106]["reference_n"]:,} people who had their **red cell distributio
 
 Predicting the median for everyone gave an average absolute error of {value(106, "population_mae"):.3f} percentage points. Predicting each person’s own first result reduced this to {value(106, "personal_mae"):.3f} points. The reduction was **{gain(106)}**, with adjusted p = {adjusted(106)}.
 
-The first reading removed {value(106, "population_mae"):.3f} − {value(106, "personal_mae"):.3f} = **{value(106, "population_mae") - value(106, "personal_mae"):.3f}** percentage points of error. That exceeds the **{value(106, "personal_mae"):.3f}** points left over.
+The average improvement was {value(106, "population_mae"):.3f} − {value(106, "personal_mae"):.3f} = **{value(106, "population_mae") - value(106, "personal_mae"):.3f}** percentage points. For each person, we subtracted the error of their own prediction from the error of the median. We tested whether the average of these differences was above zero.
 
 This comparison works even when results occupy a narrow range. A change of measurement units rescales both errors together. The mix of people still matters. Persistent differences between age groups or sexes can make the population median a weaker predictor.
 
 ### Combined biomarkers
 
-A formula can give repeatable results even when one of its inputs varies considerably. Knowing the previous Fatty Liver Index cut prediction error by {gain(7077)}. Knowing the previous fasting triglyceride level cut its error by only {gain(97)}. We excluded the index because it requires that reading.
+A formula can give repeatable results even when one of its inputs varies considerably. We require both the formula and every measurement it uses to beat the median. For example, a person’s previous Fatty Liver Index reduced error by {gain(7077)}. All five inputs passed too, including fasting triglycerides at {gain(97)}.
 
-We checked all [**{len(combined)} combinations**](decisions-14.md#required-readings) against the readings in their formulas. Of the {n["supported"]} biomarkers that passed their own test, [**{len(blocked)} lost at least one required reading**](decisions-14.md#excluded-by-an-input-{len(blocked)}). We tested [**{extra} additional readings**](decisions-14.md#additional-input-tests) only as inputs.
+We checked [**{len(combined)} combinations**](decisions-14.md#required-readings). {input_check} We tested [**{extra} additional readings**](decisions-14.md#additional-input-tests) only as inputs.
 
 ### Grip strength
 
@@ -303,24 +316,17 @@ At each visit we took the best effort across both hands for grip strength. For c
 
 The [Santos workbook](https://doi.org/10.7717/peerj.17576/supp-3) covers women who had breast cancer. We verified all {4 * study(53, "survivors")["n"]} hand maxima against the three stored readings per hand and visit. The [article](https://peerj.com/articles/17576/) also mentions selecting the best three of five efforts. That leaves some uncertainty about how many attempts participants made. The [Kozinc workbook](https://zenodo.org/records/15846498) covers healthy young adults who made three efforts per hand and visit. The datasets are available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
-The stronger and weaker hand maxima each passed, as did their sum. In the Santos study alone the reductions for the best hand and the sum exceeded half, but neither one-sided test cleared 0.05 (p = {study(53, "survivors")["p"]:.3f} and {study(7074, "survivors")["p"]:.3f}). The combined evidence covers at most two weeks. The [search for later measurements](keep.md#grip-strength-remains-open) found different protocols, including a dominant-hand test that cannot supply the maximum across both hands.
+The stronger and weaker hand maxima each passed, as did their sum. The combined evidence covers at most two weeks. The [search for later measurements](keep.md#grip-strength-remains-open) found different protocols, including a dominant-hand test that cannot supply the maximum across both hands.
 
 ## Breakdown of exclusions
 
-**{n["insufficient"]} estimates exceeded half without enough evidence to qualify.** Platelet count was the only loss at the correction stage. Fasting glucose had a larger estimated reduction and greater uncertainty. HDL cholesterol barely crossed the numerical boundary.
+**{n["insufficient"]} improvements were inconclusive.** Total serum calcium met the statistical criterion on its own but fell short after correction for testing multiple biomarkers. Adjusting calcium for albumin yielded a smaller improvement. That combination also depended on the unqualified calcium reading.
+
+**{n["below"]} readings made predictions worse.** The median beat the previous reading for serum sodium and total CO₂. Negative reductions show how much the error increased.
 
 | Biomarker | Error reduction | p | Adjusted p |
 |---|---:|---:|---:|
-{examples(misses)}
-
-**{n["below"]} estimates were at or below half.** Several families lost familiar measurements.
-
-- **Glucose metabolism.** Hemoglobin A1c qualified at {gain(87)}. Fasting insulin reached {gain(951)}, HOMA-IR {gain(6603)} and C-peptide {gain(847)}.
-- **Blood pressure and pulse.** The systolic and diastolic means reached {gain(7)} and {gain(8)}. Resting heart rate reached {gain(9)}.
-- **Kidney and liver measures.** Creatinine qualified at {gain(109)}. The urine albumin-to-creatinine ratio came close at {gain(118, 2)}. Albumin, total bilirubin and blood urea nitrogen reached {gain(123)}, {gain(122)} and {gain(110)}.
-- **Blood cells and inflammation.** The absolute lymphocyte count reached {gain(972)}, white blood cell count {gain(108)} and C-reactive protein {gain(1125)}.
-- **Nutrition and iron.** Vitamin D reached {gain(130)}, vitamin B12 {gain(131)} and homocysteine {gain(960)}. Ferritin qualified at {gain(126)}, while serum iron reached {gain(127)} and transferrin saturation {gain(129)}.
-- **Electrolytes.** For sodium ({gain(111)}) and bicarbonate ({gain(114)}), using the person’s first result increased average prediction error.
+{examples(misses + worse)}
 
 **{n["untested"]} biomarkers could not be tested.** These include the ECG measurements, two-hour glucose, first-morning urine albumin and calf circumference. The [calf data](keep.md#calf-circumference) come from a different anatomical site or supply only summary correlations. We cannot reconstruct the two errors for each participant. The [full list](decisions-14.md#untested-{n["untested"]}) explains each gap. Missing evidence cannot qualify a biomarker.
 
@@ -338,15 +344,15 @@ $$
 
 Average each error across people before taking the ratio. Large errors contribute more to the means. A person whose second reading equals the median contributes a zero to the baseline mean and stays in the analysis.
 
-Compute $D_i=0.5 B_i-A_i$. Use a one-sided paired t-test of whether the mean of $D$ exceeds zero. With $n$ pairs the statistic is $\\bar D\\sqrt{{n}}/s_D$ with $n-1$ degrees of freedom. Treat the estimated population medians and grip scales as fixed. The test assumes independent participants. Asymmetry and influential readings can matter, especially in small samples.
+Compute $D_i=B_i-A_i$. Under the null hypothesis, the first reading is no better than the population median on average ($\\mathbb{{E}}[D]\\leq 0$). The one-sided paired t-test asks whether $\\mathbb{{E}}[D]>0$. With $n$ pairs the statistic is $\\bar D\\sqrt{{n}}/s_D$ with $n-1$ degrees of freedom. Treat the estimated population medians and grip scales as fixed. The test assumes independent participants. Asymmetry and influential readings can matter, especially in small samples.
 
 Apply Benjamini–Hochberg at 5% across the {n["total"]} candidates. Reuse each input’s result wherever it appears. Test the {extra} additional inputs together as a separate family using the same correction, so checking them leaves the candidate tests unchanged. In each family enter 1 for a missing test for correction alone. Report missing results separately with blank probabilities.
 
-Require a reduction strictly above 50% and an adjusted p-value at most 0.05 for the biomarker and each base reading. An untested input cannot qualify. Use all eligible pairs for each reading, including people without the other inputs. Repeat the same rule within each timing and reference check.
+Require a positive reduction and an adjusted p-value at most 0.05 for the biomarker and each base reading. An untested input cannot qualify. Use all eligible pairs for each reading, including people without the other inputs. Repeat the same rule within each timing and reference check.
 
 ## Does the interval matter?
 
-The decision pools every eligible short-term pair. The {data["returners"]} returning NHANES participants came back after {data["first_day"]}–{data["last_day"]} days. These data cannot tell us how well a first reading predicts a result 55 days later. As a separate check we split participants at their median return time of {split} days. We used the same population medians and repeated the correction in each period.
+The decision pools every eligible short-term pair. The {data["returners"]} returning NHANES participants came back after {data["first_day"]}–{data["last_day"]} days. As a separate check we split participants at their median return time of {split} days. We used the same population medians and repeated the correction in each period.
 
 | Retest period | NHANES participants | NHANES biomarkers passing | Grip measures passing |
 |---|---:|---:|---:|
@@ -354,7 +360,7 @@ The decision pools every eligible short-term pair. The {data["returners"]} retur
 | Days 1–{split} | {data["early_n"]} | {len(early - set(step14.HANDS))} | {len(early & set(step14.HANDS))} |
 | Days {split + 1}–{data["last_day"]} | {data["returners"] - data["early_n"]} | {len(late)} | No comparable pairs |
 
-**{len(survey & early & late)} of the {len(survey)} retained NHANES biomarkers qualified in both periods.** Folate went from {gain(132, 1, "early")} to {gain(132, 1, "late")} and lacked support in the later period (adjusted p = {value(132, "q", "late"):.3f}). Vitamin B12 passed only in the earlier check and platelet count only in the later one. Neither passed the pooled test. Different people returned at different times, so these comparisons cannot isolate the effect of waiting longer.
+**{len(survey & early & late)} of the {len(survey)} retained NHANES biomarkers qualified in both periods.** Serum iron qualified only when we pooled the two periods. Transferrin saturation passed its own test in each period but requires serum iron. The urine albumin-to-creatinine ratio missed in the earlier period and serum chloride in the later one. Different people returned at different times, so these comparisons cannot isolate the effect of waiting longer.
 
 We also recomputed each NHANES median using only people outside that biomarker’s paired sample. The grip studies stayed fixed. The same {n["retain"]} biomarkers qualified.
 
@@ -372,7 +378,9 @@ def overview(data):
 
 **[Step 14 · {step14.TITLE}](step-14.md)**
 
-We compare each person’s first reading and the population median as predictions for the same repeat visit. We pool the sexes and make one decision per biomarker. **{c["retain"]} of {c["total"]} qualify.** We excluded {c["inputs"]} combinations that passed their own test because at least one [required reading](decisions-14.md#required-readings) did not pass. Another {c["insufficient"]} beat the target without enough statistical support. For {c["below"]}, the first result cut the error by half or less. For {c["untested"]}, we lacked usable pairs.
+We test whether a measurement carries reproducible information about the individual. For each person we predict the same follow-up result twice, once with their first reading and once with the population median. We pool both sexes and test whether the first reading reduces mean absolute error, correcting for multiple tests.
+
+**{c["retain"]} of {c["total"]} qualify.** Every [required reading](decisions-14.md#required-readings) must also pass. For {c["insufficient"]} biomarkers the improvement was uncertain, for {c["below"]} the median did better and for {c["untested"]} we lacked comparable pairs.
 
 [All {c["total"]} decisions](decisions-14.md) · [Retained IDs](retained-14.json) · [Grip strength](step-14.md#grip-strength) · [Breakdown of exclusions](step-14.md#breakdown-of-exclusions) · [Timing check](step-14.md#does-the-interval-matter)
 

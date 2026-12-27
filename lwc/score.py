@@ -11,7 +11,8 @@ import sys
 import warnings
 from pathlib import Path
 
-from .inputs import FIELDS, bill, compute
+from .display import FIELDS
+from .inputs import bill, compute
 from .years import scale_for
 
 BASE = Path(__file__).resolve().parent.parent / "results"

@@ -348,7 +348,10 @@ def test_painful_losses_link_the_exact_decisions(study, pages):
             assert "#step-14/all" in block
             for outcome in ("below", "insufficient", "untested", "inputs"):
                 n = sum(r["decision"] == outcome for r in study.retest.values())
-                assert re.search(rf"\[{n} [^\]]+\]\([^)]*#step-14/{outcome}\)", block)
+                if n:
+                    assert re.search(rf"\[{n} [^\]]+\]\([^)]*#step-14/{outcome}\)", page)
+                else:
+                    assert f"#step-14/{outcome}" not in page
             assert "#step-14/kept" in page and "Step 13" in page
             continue
         if step not in range(2, 14):
@@ -387,7 +390,10 @@ def test_painful_losses_link_the_exact_decisions(study, pages):
     assert "Passed Step 14" in pages["docs/model.md"]
     for side in SIDES:
         frequency = {r["metric"]: r for r in study[side]["path"]["stability"]}
-        assert 53 in frequency and {7, 7085, 1454}.isdisjoint(frequency)
+        assert {7, 53, 958} <= set(frequency) and {115, 1454, 7235}.isdisjoint(frequency)
+        assert (7085 in frequency) == (side == "men")
+        assert frequency[7]["selected"] and not frequency[53]["selected"]
+        assert frequency[958]["selected"] == (side == "women")
         assert set(frequency) == set(study[side]["path"]["panels"]["full"]["ids"])
         assert {r["metric"] for r in frequency.values() if r["selected"]} == {
             t["metric"] for t in study[side]["formula"]["terms"]
@@ -465,6 +471,8 @@ def test_recommendation_and_volition_history_stays_separate(study, pages):
     assert "provenance/readout-comparison.json" in text
     assert "provenance/reliability-comparison.json" in text
     assert "v2026-12-27.7" in text
+    assert "provenance/repeatability-comparison.json" in text
+    assert "v2026-12-27.8" in text
     assert "research/changes.md" in text
     assert "v2026-12-27.5" in text
     assert SOURCE_SPAN in study.editions["documents"]["edition"]
@@ -519,6 +527,23 @@ def test_each_step_opens_its_own_counts_and_evidence(study, pages):
             assert f"[{by_sex[sex]}]({url}/kept?sex={sex})" in body
         assert f"[{n}]({url}/kept)" in body
         assert f"[{before - n}]({url}/lost)" in body
+
+
+def test_published_budgets_show_the_first_crossing_without_early_rounding(study, pages):
+    for side in SIDES:
+        path = study[side]["path"]
+        summary = (
+            pages["docs/full-results.md"].split(f"## {side.title()}\n", 1)[1].split("## ", 1)[0]
+        )
+        for row in path["curve"]:
+            gain = (row["c"] - 0.5) / (path["full_oof"] - 0.5)
+            assert f"| {row['c']:.5f} | {gain:.2%} |" in summary
+            if row["budget"] == path["chosen_budget"]:
+                assert gain >= 0.95
+                assert f"| **{row['budget']}** |" in summary
+            elif row["budget"] < path["chosen_budget"]:
+                assert gain < 0.95
+    assert {118, 1239} <= {t["metric"] for t in study["men"]["formula"]["terms"]}
 
 
 def test_equations_name_measurements_without_decomposing_them(study):
@@ -642,19 +667,15 @@ def test_live_and_versioned_calculator_links(artifacts, study, pages):
         "caliper": {"triceps", "suprailiac"},
         "scale": {"mass"},
         "grip": {"grip", "other_grip"},
-        "blood": {
-            "hb",
-            "hct",
-            "rbc",
-            "rdw",
-            "a1c",
-            "alp",
-            "ggt",
-            "creatinine",
-            "ferritin",
-            "urate",
-            "folate",
-        },
+        "pressure": {"sbp", "dbp"},
+        "watch": {"pulse"},
+        "urine": {"urine_albumin", "urine_creatinine"},
+        "blood": set(
+            "hb hct rbc rdw wbc lymphocytes lymph_pct platelets "
+            "glucose hdl tc creatinine urate albumin total_protein alp ggt alt ast bili ldh "
+            "chloride iron potassium bun phosphorus tibc fpg insulin tg "
+            "crp hcy b12 c_peptide ferritin folate vitd a1c".split()
+        ),
     }
     expected = {}
     profiles = {side: set(study[side]["formula"]["fields"]) for side in SIDES}
@@ -665,7 +686,8 @@ def test_live_and_versioned_calculator_links(artifacts, study, pages):
     assert sections == expected
     fields = set.union(*profiles.values())
     assert fields <= set.union(*devices.values())
-    assert not fields.intersection({"sbp", "pulse", "albumin", "crp", "hdl", "fpg", "tg", "fev6"})
+    # These readings fell out of accessibility, lack retests or fail the new null.
+    assert fields.isdisjoint({"fev6", "ecg_rate", "ogtt", "calcium", "sodium", "bicarb"})
     lung = fields & devices["spirometer"]
     assert ("Peak flow meter" in kit) == (lung == {"pef"})
     assert ("Spirometry" in kit) == bool(lung - {"pef"})
@@ -789,8 +811,12 @@ def test_public_html_against_python(artifacts, study):
             lower = left * 0.85 if left > 0 else left - 1
             for x in (left, right, lower, right * 1.15):
                 candidate = example.copy()
-                if k == 7482:
-                    ref = lorentz(candidate["height"], d["sex"])
+                if k in (7482, 7569):
+                    ref = (
+                        lorentz(candidate["height"], d["sex"])
+                        if k == 7482
+                        else 22 * (candidate["height"] / 100) ** 2
+                    )
                     candidate["albumin"] = (x - 41.7 * min(1, candidate["mass"] / ref)) / 14.89
                 elif k == 7235:
                     candidate["calcium"] = x - 0.8 * (4 - example["albumin"])
@@ -985,10 +1011,28 @@ def test_reader_matches_the_released_study(artifacts, study, pages):
     )
 
 
+def test_survival_reader_uses_current_names_and_preserves_source_links(artifacts, study):
+    html = (artifacts / build.SUPPLEMENT).read_text(encoding="utf-8")
+    data, _ = json.JSONDecoder().raw_decode(html.split("const E=", 1)[1])
+    e = study.evidence
+    assert data["version"] == e.tag
+    assert data["clock"] == INFO["version"]
+    assert data["source"] == f"{metadata.BASE}/blob/{INFO['version']}/"
+    assert data["paper"] == f"{metadata.CALCULATOR}screening/{e.tag}/paper.pdf"
+    assert data["counts"] == {str(i): e.count(i) for i in (11, 12, 13)}
+    markers = {r["k"]: r for r in data["markers"]}
+    assert set(markers) == set(e.order)
+    assert markers[958]["name"] == "Random blood glucose"
+    assert markers[958]["original"] == "Glucose, refrigerated serum"
+    assert markers[85]["name"] == "Fasting plasma glucose"
+    assert "75 g" in markers[966]["name"]
+
+
 def test_sums(artifacts):
     rows = (artifacts / build.CHECKSUMS).read_text(encoding="utf-8").splitlines()
     assert rows == [
-        f"{sha256(artifacts / p)}  {p}" for p in (metadata.PDF, metadata.TOOL, metadata.RESEARCH)
+        f"{sha256(artifacts / p)}  {p}"
+        for p in (metadata.PDF, metadata.TOOL, metadata.RESEARCH, build.SUPPLEMENT)
     ]
 
 
@@ -1017,6 +1061,10 @@ def test_reference_pages(artifacts, study):
     assert "From a mortality score to years" in scale
     assert f"{study.reference['draws_per_person']:,} profiles" in changes
     assert "80–89" in checks and "18–19" in checks
+    rankings = [record for side in SIDES for record in study.reference[side]["all_pairs"].values()]
+    assert f"{sum(r['pairs'] for r in rankings):,} pairs" in checks
+    assert f"{sum(r['rounded_ties'] for r in rankings):,} ties" in checks
+    assert ("separated" in checks) == any(r["resolved_ties"] for r in rankings)
     for side in SIDES:
         d = study[side]
         ref = d["reference"]
@@ -1024,8 +1072,8 @@ def test_reference_pages(artifacts, study):
         assert f"{ref['annual'][2]['median']:.1f}" in scale
         assert f"{ref['slope']:.5f}" in scale
         assert f"{ref['complete']:,} of {ref['n']:,} {side}" in checks
-        assert ref["complete"] == (6844 if side == "men" else 3833)
-        assert ref["checks"]["older"]["complete"] == (205 if side == "men" else 206)
+        assert ref["complete"] == (6817 if side == "men" else 6963)
+        assert ref["checks"]["older"]["complete"] == (200 if side == "men" else 189)
         assert ref["recovery"][side]["partial"] is False
         for row in ref["point_reference"]["readings"]:
             if row["before"] in (20, 40, 60, 80, 100, 120):

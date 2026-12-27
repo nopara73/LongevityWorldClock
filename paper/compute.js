@@ -50,8 +50,11 @@ function evaluateTerm(t, readings, limits) {
     }
     case "conicity": v = (x / 100) / (0.109 * Math.sqrt(100 * y / z3)); break;
     case "wwi": v = x / Math.sqrt(y); break;
+    case "gnri22":
     case "gnri": {
-      const reference = z3 - 100 - (z3 - 150) / t.divisor;
+      const reference = t.op === "gnri22"
+        ? 22 * (z3 / 100) ** 2
+        : z3 - 100 - (z3 - 150) / t.divisor;
       if (!(reference > 0)) return {error:"undefined",field:"height"};
       v = 14.89 * x + 41.7 * Math.min(1, y / reference);
       break;

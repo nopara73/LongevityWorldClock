@@ -10,6 +10,7 @@ import numpy as np
 from scipy.stats import false_discovery_control, t, ttest_rel
 
 from lwc.backfill import COMPONENTS
+from lwc.display import NAMES
 from lwc.inputs import DIRECT, FIELDS, ingredients
 from lwc.measure import III_MISSING, design_weight, measure, survey_height
 from lwc.screen import FDR
@@ -24,7 +25,7 @@ from .files import verify
 from .pairs import repeated
 
 SNAPSHOT = HERE / "step14.jsonl"
-TARGET = 0.5
+TARGET = 0.0  # Equal mean absolute errors under the null.
 OTHER_HAND = COMPONENTS["other_grip"]
 HANDS = (grip.BEST, grip.SUM, OTHER_HAND)
 INPUT_IDS = {field: k for k, field in DIRECT.items()} | COMPONENTS
@@ -36,7 +37,10 @@ def candidates():
     """Use the Step 13 union. Each biomarker keeps its own scale and test."""
     info = names()
     keys = {r["metric"] for r in survivors()}
-    return {k: info[k] for k in sorted(keys, key=lambda k: info[k][0].casefold())}
+    return {
+        k: (NAMES.get(k, info[k][0]), info[k][1])
+        for k in sorted(keys, key=lambda k: info[k][0].casefold())
+    }
 
 
 def requirements(primary):
@@ -56,7 +60,7 @@ def requirements(primary):
                 if DIRECT.get(key) != field:
                     raise ValueError(f"Input {field} lacks a matching direct test")
             else:
-                extra[key] = FIELDS[field][:2]
+                extra[key] = (NAMES.get(key, FIELDS[field][0]), FIELDS[field][1])
             required.append(key)
         inputs[k] = required
     return inputs, extra
@@ -111,8 +115,7 @@ def compare(first, second, median):
     personal = np.abs(y - x)
     reference_error = float(baseline.mean())
     personal_error = float(personal.mean())
-    allowed = (1 - TARGET) * baseline
-    margin = allowed - personal
+    margin = baseline - personal
     row = dict(
         n=len(x),
         population_mae=reference_error,
@@ -126,7 +129,7 @@ def compare(first, second, median):
     if not reference_error or len(x) < 2 or np.ptp(margin) == 0:
         return row
     # This is the one-sample t-test of the paired differences, written in paired form.
-    result = ttest_rel(allowed, personal, alternative="greater")
+    result = ttest_rel(baseline, personal, alternative="greater")
     if not np.isfinite([result.statistic, result.pvalue]).all():
         raise ValueError("Invalid paired t-test")
     row.update(
@@ -326,9 +329,7 @@ def validate_fit(fit):
     base, own = fit["population_mae"], fit["personal_mae"]
     if n < 1 or not np.isfinite([base, own]).all() or min(base, own) < 0:
         raise ValueError("Invalid paired errors")
-    np.testing.assert_allclose(
-        fit["mean_margin"], (1 - TARGET) * base - own, rtol=1e-10, atol=1e-13
-    )
+    np.testing.assert_allclose(fit["mean_margin"], base - own, rtol=1e-10, atol=1e-13)
     if base:
         np.testing.assert_allclose(fit["reduction"], 1 - own / base, rtol=1e-12, atol=1e-14)
     elif fit["reduction"] is not None:

@@ -2,6 +2,7 @@
 
 import json
 import math
+import os
 import subprocess
 import sys
 
@@ -9,15 +10,16 @@ import numpy as np
 import pytest
 from scipy.interpolate import CubicSpline
 
+from lwc.display import FIELDS
 from lwc.files import ROOT, read_json
 from lwc.inputs import bill, compute, ingredients
 from lwc.score import biological_age, contribution, evaluate, formula, parse_values, score
 
 CASES = [
-    ("men", "primary", 0.0959492610443391),
-    ("women", "primary", -0.08765595808421614),
-    ("men", "common", 0.13746203807316928),
-    ("women", "common", -0.0435181751266627),
+    ("men", "primary", 0.016813889069366428),
+    ("women", "primary", -0.17173006559886375),
+    ("men", "common", 0.22914043365962172),
+    ("women", "common", -1.5291281851622512e-06),
 ]
 
 
@@ -34,6 +36,13 @@ def test_release_equations(sex, family, target):
     profile = read_json(ROOT / "examples/synthetic.json")[sex]
     assert values == {k: profile[k] for k in f["fields"]}
     assert abs(score(sex, values, family) - target) < 1e-13
+    fields = subprocess.check_output(
+        [sys.executable, "-S", "-m", "lwc.score", "--sex", sex, "--family", family, "--fields"],
+        cwd=ROOT,
+        encoding="utf-8",
+        env={**os.environ, "PYTHONIOENCODING": "utf-8"},
+    )
+    assert fields.splitlines() == [f"{k:20} {FIELDS[k][0]} ({FIELDS[k][1]})" for k in f["fields"]]
     out = subprocess.run(
         [
             sys.executable,
@@ -65,7 +74,7 @@ def test_release_equations(sex, family, target):
         {**values, key: float("nan")},
         {**values, key: 10**500},
         {**values, key: -1},
-        {**values, "sbp": 120},
+        {**values, "sodium": 140},
     ):
         with pytest.raises(ValueError):
             evaluate(f, bad)
@@ -123,17 +132,21 @@ def test_arm_and_derived_circumference_extrapolate_independently():
     assert direct["contributions"][6628] == contribution(term, 15 - math.pi)
 
 
-def test_current_tape_readings_recompute_the_actual_ratio():
-    f = formula("women")
-    values = read_json(example("women", "primary"))
+@pytest.mark.parametrize("sex", ["men", "women"])
+def test_current_urine_readings_recompute_the_actual_ratio(sex):
+    f = formula(sex)
+    values = read_json(example(sex, "primary"))
     terms = {t["metric"]: t for t in f["terms"]}
-    # Two readings inside their training ranges can give an unfamiliar ratio.
-    result = evaluate(f, {**values, "waist": 50, "thigh": 90})
-    assert [x["metric"] for x in result["extrapolated"]] == [7048]
-    assert result["contributions"][7048] == contribution(terms[7048], 50 / 90)
-    assert result["contributions"][20] == contribution(terms[20], 50)
-    with pytest.warns(UserWarning, match="7048"):
-        assert math.isfinite(biological_age("women", {**values, "waist": 50, "thigh": 90}))
+    # A familiar albumin reading can still give an unfamiliar ratio.
+    albumin = values["urine_albumin"]
+    creatinine = 100 * albumin / (1.1 * terms[118]["support"][1])
+    profile = dict(values, urine_creatinine=creatinine)
+    result = evaluate(f, profile)
+    assert [x["metric"] for x in result["extrapolated"]] == [118]
+    assert result["contributions"][118] == contribution(terms[118], 100 * albumin / creatinine)
+    assert result["contributions"][1239] == contribution(terms[1239], albumin)
+    with pytest.warns(UserWarning, match="118"):
+        assert math.isfinite(biological_age(sex, profile))
 
 
 def test_waist_and_ratio_extrapolate_independently():

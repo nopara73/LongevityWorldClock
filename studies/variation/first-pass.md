@@ -34,9 +34,9 @@ Four biomarkers fell below half in both sexes. Each row uses 371 men and 442 wom
 
 | Biomarker | Men | q | Women | q | Exclude in |
 |---|---:|---:|---:|---:|---|
-| Bicarbonate (reported as total CO₂) | 0.292 | 0.0006693 | 0.366 | 0.1079 | Men |
-| Sodium | 0.396 | 0.3748 | 0.413 | 0.7574 | Neither |
-| Calcium | 0.434 | 1 | 0.425 | 0.9962 | Neither |
+| Serum total CO₂ (bicarbonate estimate) | 0.292 | 0.0006693 | 0.366 | 0.1079 | Men |
+| Serum sodium | 0.396 | 0.3748 | 0.413 | 0.7574 | Neither |
+| Total serum calcium | 0.434 | 1 | 0.425 | 0.9962 | Neither |
 | Albumin-adjusted serum calcium | 0.444 | 1 | 0.476 | 1 | Neither |
 
 For [women's bicarbonate](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-26.3/#test/114/women), the one-sided p-value was 0.00116 before allowing for 93 tests. The adjusted value was 0.108. This leaves the evidence inconclusive. The exploratory difference in agreement between men and women was -0.073 (95% interval -0.210 to 0.064). The two decisions provide little evidence that repeatability differs by sex.
@@ -71,9 +71,9 @@ Repeated grip trials at the same visit cannot measure day-to-day disagreement. A
 
 | No comparable repeat | Biomarkers retained provisionally |
 |---|---|
-| Both sexes | Absolute Neutrophil Count · Calf circumference · Corrected QT interval · Erythrocyte sedimentation rate · Frontal QRS axis · Grip strength · Magnesium · Monocyte percentage · Prothrombin time · QT interval |
-| Men only | Absolute Monocyte Count · Combined handgrip strength · First-morning urine albumin · QRS duration |
-| Women only | International normalized ratio · Parathyroid hormone · PQ interval · Transferrin · Two-hour plasma glucose (OGTT) · Urine concentration (specific gravity) |
+| Both sexes | Absolute neutrophil count · Erythrocyte sedimentation rate · Frontal QRS axis on ECG · Heart rate–corrected QT interval (Bazett) · Maximum calf circumference · Maximum handgrip strength · Monocyte percentage · Prothrombin time · Serum magnesium · Uncorrected QT interval on resting ECG |
+| Men only | Absolute monocyte count · Combined handgrip strength (sum of both hand maxima) · First-morning urine albumin · QRS duration on resting ECG |
+| Women only | ECG PR interval (PQ interval) · Intact parathyroid hormone (PTH) · International normalized ratio · Transferrin · Two-hour plasma glucose after a 75 g glucose load · Urine specific gravity |
 
 “Men only” and “Women only” refer to the sex-specific candidates that reached this step.
 

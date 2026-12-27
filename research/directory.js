@@ -15,7 +15,7 @@ function showDirectory(a,q){
   const item=(page==="entry"?D.raw:D.rows).find(x=>x.k===+filter);
   if(!item){root.innerHTML=head+link(D.original+(page==="entry"?"entry/":"test/")+Number(filter),"See this definition in the measurement catalogue ↗");return true}
   if(page==="entry"){
-   root.innerHTML=head+'<h1>'+title(item)+'</h1><p>'+esc(item.category)+'</p><section>'+
+   root.innerHTML=head+'<h1>'+title(item)+'</h1><p>'+esc(item.category)+(item.original?' · Original label: '+esc(item.original):'')+'</p><section>'+
     item.ids.map(k=>link("#metric/"+k,D.rows.find(x=>x.k===k)?.name||"See measurement")).join(" · ")+
     (item.discovery?"<p>"+esc(item.discovery)+"</p>":"")+(item.reason?"<p>"+esc(item.reason)+"</p>":"")+
     (item.rating?"A subjective assessment fell out at Step 2.":"")+
@@ -49,7 +49,7 @@ function showDirectory(a,q){
  $("move").onchange=()=>location.hash=$("move").value;
  function search(){
   const term=normalize($("query").value);
-  const out=candidates.filter(m=>normalize([m.name,aliases[m.k]||"",m.k,m.category||"",m.definition||""].join(" ")).includes(term));
+  const out=candidates.filter(m=>normalize([m.name,m.original,aliases[m.k]||"",m.k,m.category||"",m.definition||""].join(" ")).includes(term));
   const context=[category,doc?"Source "+doc:"",sexIndex>=0?names[sexIndex]:"",!inv&&filter?(filter==="lost"?"excluded":filter):""].filter(Boolean).join(" · ");
   $("found").textContent=fmt(out.length)+(inv?" entries":" measurements")+(context?" · "+context:"");
   $("collection").innerHTML="";
