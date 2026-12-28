@@ -85,40 +85,41 @@ def peers(doc, e, folder):
 
 def adjusted(doc, e, folder):
     g = e.grip
-    doc.begin("Step 12   /   Age", "The same grip at 40 and 70")
+    doc.begin("Step 12   /   Age", "Comparing grips at 40 and 70")
     y = doc.para(
         109,
-        "Grip and survival both change with age. For each man we subtracted the averages at his age, estimated with smooth curves. Here is what that means for two men who both squeeze with 45 kilograms of force (kgf) and live 56 months.",
+        "Older men tend to have weaker grips. We fitted age and grip together to estimate how much grip tells us beyond age. Compare two grips, 30 and 45 kilograms of force (kgf).",
     )
     y = doc.art(folder, "age", y, 463)
     rows = [
         [
             str(v["age"]),
-            f"45 − {v['grip']:.2f} = {signed(45 - v['grip'])}",
-            f"56 − {v['months']:.2f} = {signed(56 - v['months'])}",
+            f"{v['weaker']:.1f} months",
+            f"{v['stronger']:.1f} months",
+            f"+{v['stronger'] - v['weaker']:.1f} months",
         ]
         for v in g["examples"]
     ]
     y = doc.table(
         y,
-        ["Age", "Grip minus average (kgf)", "Time minus average (months)"],
+        ["Age", "Lived at 30 kgf", "Lived at 45 kgf", "Difference"],
         rows,
-        [88, 194, 238],
+        [72, 150, 150, 148],
         rh=21,
     )
     y = doc.note(
         y + 15,
-        "The two men are hypothetical. The age averages come from the men included at this cutoff.",
+        "We assume the same grip difference predicts the same time difference at every age.",
     )
     y = doc.heading(y + 11, "What happened across the whole sample?")
     y = doc.para(
         y,
-        "We sorted the men by grip relative to their age and divided the list into fifths. The weakest fifth had the largest departure from the average time lived.",
+        "We sorted the men by grip and divided them into fifths. We removed the estimated age effect from each man’s time lived before comparing the averages.",
     )
     y = doc.art(folder, "fifths", y, 408)
     y = doc.note(
         y,
-        f"Each fifth contained {min(v['n'] for v in g['groups'])} or {max(v['n'] for v in g['groups'])} men. The two strongest groups had similar results. We fitted the curve on the next page to individual readings.",
+        f"Each fifth contained {min(v['n'] for v in g['groups'])} or {max(v['n'] for v in g['groups'])} men. The top three groups had similar results. We fitted the curve on the next page to individual readings.",
     )
     assert y <= 736, y
 
@@ -128,17 +129,21 @@ def single(doc, e, folder):
     man = e.rows[53, 1]
     w = man["winning"]
     m = man["model"]
-    doc.begin("Step 12   /   Curve", "Grip strength above and below average")
+    doc.begin("Step 12   /   Curve", "Where the grip curve levels off")
     y = doc.para(
         110,
-        f"A straight line adds {10 * m['straight']:.2f} months for every extra 10 kgf. We let the curve bend at each of {m['smooth']['knots']:,} distinct age-adjusted readings. It can level off or peak once. We chose how much to smooth it by predicting months lived in groups held aside.",
+        f"A straight line adds {10 * m['straight']:.2f} months for every extra 10 kgf. We let the curve bend at each of {m['smooth']['knots']:,} distinct readings. It can level off or peak once. We used five-fold cross-validation to choose how much to smooth it.",
     )
     y = doc.art(folder, "curve", y, 485)
     y = doc.table(
         y,
-        ["Grip relative to age average", "Months vs. average grip", "Approx. 95% interval"],
+        ["Grip strength", f"Months vs. {g['reference']:g} kgf", "Approx. 95% interval"],
         [
-            [f"{signed(int(k), 0)} kgf", signed(v["delta"]), interval(v) if int(k) else "Reference"]
+            [
+                f"{k} kgf",
+                signed(v["delta"]),
+                interval(v) if int(k) != g["reference"] else "Reference",
+            ]
             for k, v in g["thresholds"].items()
         ],
         [211, 155, 154],
@@ -146,7 +151,7 @@ def single(doc, e, folder):
     )
     y = doc.para(
         y + 20,
-        f"From 10 to 20 kgf above average, the estimate changed by {g['tail']['delta']:.2f} months ({interval(g['tail'])}). The data are compatible with an almost flat curve at that end. They do not establish that very strong grip is harmful.",
+        f"Comparing a grip of 65 kgf with 55 kgf, the estimated difference was {g['tail']['delta']:.2f} months ({interval(g['tail'])}). The data are compatible with an almost flat curve at that end. They do not establish that very strong grip is harmful.",
     )
     y = doc.heading(y + 14, "How much variation did grip explain?")
     y = doc.para(
@@ -184,7 +189,7 @@ def duration(doc, e, folder):
     )
     y = doc.para(
         y + 5,
-        "How high could the statistic get by chance? We swapped age-adjusted grip readings between sampling groups of the same size, even across studies. Each time, we repeated the search and kept the largest statistic.",
+        "How high could the statistic get by chance? We shuffled readings among equal-sized sampling groups, preserving the age trend. We repeated the full search each time and kept the largest statistic.",
     )
     y = doc.art(folder, "null", y, 399)
     y = doc.para(
@@ -209,16 +214,15 @@ def scoring(doc, e, folder):
     t = m["rms"]["month"]
     c, _ = worked(e)
     best = c.minimum()[0]
-    loss = float(mean_se(m, 60, age=40)[0])
-    doc.begin("Step 12   /   Uncertainty", "When a prediction exceeds the limit")
+    doc.begin("Step 12   /   Uncertainty", "How uncertainty affects the score")
     y = doc.para(
         110,
-        f"For a 40-year-old man with a grip of 60 kgf, the fitted curve predicts {t - loss:.2f} months lived in {t} months. No one can live longer than the entire observation period. The closer we get to that limit, the more a small fitting error can matter.",
+        f"We estimate months lost out of {t}. For each grip strength, we predict time lived at the ages of all {e.rows[53, 1]['winning']['n']:,} men and average the results. That gives 45 kgf the same score at 40 and 70.",
     )
     y = doc.art(folder, "score", y + 4, 498)
     y = doc.note(
         y,
-        "Left, the fitted average time lost with one standard error on either side. The portion below zero is impossible. Right, the score after accounting for that limit and uncertainty.",
+        "Left, average loss with one standard error on either side. Right, the score after accounting for that uncertainty. Lower scores indicate less estimated loss.",
     )
     y = doc.heading(y + 11, "A score for the possible losses")
     y = doc.para(
@@ -231,7 +235,7 @@ def scoring(doc, e, folder):
     )
     rows = []
     for x in (45, best, 60):
-        mu, se = mean_se(m, x, age=40)
+        mu, se = mean_se(m, x)
         rows.append(
             [
                 f"{x:.1f} kgf",
@@ -242,14 +246,14 @@ def scoring(doc, e, folder):
         )
     y = doc.table(
         y + 9,
-        ["Grip at age 40", "Fitted loss (mo)", "Standard error (mo)", "Loss score (mo)"],
+        ["Grip strength", "Fitted loss (mo)", "Standard error (mo)", "Loss score (mo)"],
         rows,
         [114, 130, 149, 127],
         rh=20,
     )
     y = doc.para(
         y + 16,
-        f"The score is lowest near {best:.1f} kgf. The survival data do not establish that this grip is healthier than 60 kgf. We use the survival comparisons themselves to test the association and check it against recommendations.",
+        f"The score is lowest near {best:.1f} kgf. That does not establish an ideal grip. Beyond the last quantified reading we add uncertainty about how the curve might bend. We leave extrapolations out of the reported minimum.",
     )
     assert y <= 714, y
     doc.links(
@@ -259,6 +263,33 @@ def scoring(doc, e, folder):
             (418, "Calculation", e.browse + "research/methods.md#scoring-uncertain-estimates"),
         ]
     )
+
+
+def waist_example(e):
+    """Check the guideline boundary directly, using the joint fit for each sex."""
+    from .implications import contrast
+
+    portions = []
+    for sex in (1, 2):
+        r = e.rows[31, sex]
+        peak = r["model"]["smooth"]["turn"]
+        if peak is None or not 0.5 < peak < r["model"]["knots"][-1]:
+            raise ValueError("Revisit the waist comparison against the NICE threshold")
+        gap = contrast(r["model"], r["critical"], peak, 0.5)
+        review = e.reviews[31, sex]
+        if sex == 1:
+            assert gap["lo"] > 0 and review["judgment"] == "opposite"
+            assert review["source"]["doc"] == 32
+            explanation = "We excluded this association because it conflicted with the advice."
+        else:
+            assert gap["lo"] < 0 < gap["hi"] and review["judgment"] != "opposite"
+            explanation = "The interval includes zero. We found no supported conflict and kept the association."
+        portions.append(
+            f"In {('men' if sex == 1 else 'women')}, predicted survival peaked near {peak:.2f}. "
+            f"Compared with 0.50, the estimated difference over {r['winning']['month']} months "
+            f"was {signed(gap['delta'])} months (95% interval {interval(gap)}). {explanation}"
+        )
+    return portions
 
 
 def make(e, folder, out):
@@ -363,20 +394,13 @@ def make(e, folder, out):
     scoring(doc, e, folder)
 
     doc.begin("Step 13   /   Recommendations", "When the evidence points both ways")
-    men, women = (e.reviews[31, s] for s in (1, 2))
     y = doc.para(109, QUESTION, font=SB, size=11.5, color=TEAL)
     y = doc.para(
         y + 3,
-        "NICE advises keeping waist circumference below half of height. At 180 cm tall, that means a waist below 90 cm. We compared that advice with the relationship between waist-to-height ratio and survival at age 60.",
+        "NICE advises keeping waist circumference below half of height. At 180 cm tall, that means a waist below 90 cm. We compared that advice with the relationship between waist-to-height ratio and survival after adjusting for age.",
     )
-    y = doc.para(
-        y + 6,
-        f"Men with a ratio near {men['profile']['point']} had the longest predicted survival. The curve rose as waist size increased from 90 to about {round(180 * float(men['profile']['point']))} cm for that height. We excluded this relationship in men.",
-    )
-    y = doc.para(
-        y + 6,
-        f"In women, smaller waists went with longer survival down to a ratio of {women['profile']['point']}. Below that point the apparent reversal was uncertain. We kept the result in women.",
-    )
+    for text in waist_example(e):
+        y = doc.para(y + 6, text)
     y = doc.heading(y + 14, "How we read the recommendations")
     y = doc.para(
         y,

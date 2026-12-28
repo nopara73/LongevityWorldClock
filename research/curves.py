@@ -17,7 +17,7 @@ SEED = 28122026
 
 
 def pilot_influence(problem, points):
-    """Jacobian of a pilot contrast to zero, including the joint age fit.
+    """Jacobian of a pilot contrast to the common center, including the joint age fit.
 
     S = B K^-1 B' denotes smoothing without age terms. The age coefficient
     is (I-Q'SQ)^-1 Q'(I-S)y. Apply its correction to each evaluation row.
@@ -25,12 +25,16 @@ def pilot_influence(problem, points):
     """
     f = problem
     f.solve()
+    # Problem rounds the normalized basis knots to 11 decimal places.
+    # A percentile equal to an observed endpoint can land just outside it.
+    aligned = np.clip(points, f.ux[0], f.ux[-1])
+    np.testing.assert_allclose(aligned, points, atol=5.1e-12, rtol=2e-15)
     reference = BSpline.design_matrix([0.0], f.t, 3).toarray()
     q = f.q
     a = f.B @ f.apply(f.rhs[:, 1:])[f.u] if q.shape[1] else q
     adjustment = np.eye(q.shape[1]) - q.T @ a
     out = []
-    for grid in np.array_split(points, max(1, (len(points) + 7) // 8)):
+    for grid in np.array_split(aligned, max(1, (len(points) + 7) // 8)):
         rhs = np.zeros((f.mat.shape[1], len(grid)), order="F")
         rhs[f.u] = (BSpline.design_matrix(grid, f.t, 3).toarray() - reference).T
         v = f.B @ f.apply(rhs)[f.u]
@@ -116,28 +120,24 @@ def mesh(curve, scale, duration, nodes):
     raise ValueError("Insufficient precision for public curve")
 
 
-def summary(f, r):
+def summary(f, r, *, solution=None):
     t = r["winning"]["month"]
     ix = np.flatnonzero(limits(f)[1] >= t)
     m = r["model"]
     # Fit in days per follow-up year for consistent numerical tolerances.
     months = t / 365.25
     y = np.minimum(f.time[ix] - t, 0) / months
-    curve, problem, folds, scores = solve(f.age[ix], f.value[ix], y, f.unit[ix])
-    lo, _, hi = m["knots"]
-    lo, hi = min(lo, 0.0), max(hi, 0.0)
+    curve, problem, folds, scores = solution or solve(f.age[ix], f.value[ix], y, f.unit[ix])
+    center = problem.center
+    xx = f.value[ix]
+    np.testing.assert_allclose(np.quantile(xx, [0.005, 0.5, 0.995]), m["knots"], atol=1e-8)
+    assert center == m["knots"][1]
+    residual = xx - center
+    lo, _, hi = np.asarray(m["knots"]) - center
     peak = None if curve.turn is None else float(curve.turn * problem.norm)
     inside = peak is not None and lo < peak < hi
-    # Equally spaced nodes cover the tails. More are needed where the
-    # measurements concentrate, especially for right-skewed tests.
-    xx = f.value[ix]
-    from .fit import spline
-
-    expected = (
-        np.column_stack((np.ones(len(ix)), spline(f.age[ix], m["age_knots"]))) @ m["age_marker"]
-    )
-    residual = xx - expected
-    assert np.allclose(np.quantile(residual, [0.005, 0.5, 0.995]), m["knots"], atol=1e-8)
+    # Use the central 99% for simultaneous contrasts, with extra coverage
+    # where readings concentrate. Keep a full-range mesh for the loss score.
     grid = np.unique(
         np.r_[
             np.linspace(lo, hi, 33),
@@ -150,8 +150,12 @@ def summary(f, r):
     important = np.unique([lo, hi, 0.0] + ([peak] if inside else []))
     grid = grid[(np.min(abs(grid[:, None] - important), axis=1) > 1.0e-10 * (hi - lo))]
     grid = np.unique(np.r_[important, grid[np.diff(grid, prepend=-np.inf) > 1e-10 * (hi - lo)]])
-    release = mesh(curve, problem.norm, months, grid)
+    full = np.unique(np.r_[residual.min(), grid, peak if peak is not None else 0.0, residual.max()])
+    release = mesh(curve, problem.norm, months, full)
     errors = band(f, problem, ix, grid, months, SEED + r["seed"])
+    # Consumers use absolute readings. Never shift the scale by personal age.
+    release["x"] = (np.asarray(release["x"]) + center).tolist()
+    errors["nodes"] = (grid + center).tolist()
     sse = curve.sse * months**2
     return dict(
         distinct=len(problem.ux),
@@ -162,7 +166,8 @@ def summary(f, r):
         scale=float(problem.norm),
         split=int(curve.split),
         feasibility=curve.feasible_error,
-        turn=peak if inside else None,
+        reference=center,
+        turn=peak + center if inside else None,
         partial=float(1 - sse / m["sse0"]),
         r2=float(1 - sse / m["sst"]),
         sse=float(sse),
@@ -171,13 +176,22 @@ def summary(f, r):
     )
 
 
-def predictions(fit, points, reference=0.0, multiplier=None):
+def predictions(fit, points, reference=None, multiplier=None):
     """Estimate and approximate limits for time lived relative to a fixed reading."""
     v = np.asarray(points, dtype=float)
-    x = np.asarray(fit["x"])
-    if np.any(v < x[0] - 1e-8) or np.any(v > x[-1] + 1e-8) or not x[0] <= reference <= x[-1]:
+    if reference is None:
+        reference = fit.get("reference", 0.0)
+    x = np.asarray(fit["nodes"])
+    # Removing and restoring the median can move a boundary by a few ulps.
+    # Treat the reading and its reference symmetrically and never extrapolate.
+    tol = 32 * np.finfo(float).eps * max(abs(x[0]), abs(x[-1]), 1)
+    if not np.all((x[0] - tol <= v) & (v <= x[-1] + tol)) or not (
+        x[0] - tol <= reference <= x[-1] + tol
+    ):
         raise ValueError("Outside the published range")
-    g = CubicHermiteSpline(x, fit["y"], fit["slope"])
+    v = np.clip(v, x[0], x[-1])
+    reference = np.clip(reference, x[0], x[-1])
+    g = CubicHermiteSpline(fit["x"], fit["y"], fit["slope"])
     m = g(v) - g(reference)
     z = fit["nodes"]
 

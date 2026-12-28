@@ -7,7 +7,8 @@ from scipy.optimize import isotonic_regression
 from scipy.stats import truncnorm
 
 from research.bounded import bounded_rms, interpolate, one_valley
-from research.rms import age_row, curve, illustration, mean_se
+from research.extrapolation import diffusion, profile
+from research.rms import curve, illustration, mean_se
 
 
 def test_full_second_moment_and_extreme_tails():
@@ -58,33 +59,106 @@ def test_minimum_over_all_splits_and_between_nodes():
         interpolate([1, 2, 3], [0, 1, 0])
 
 
-def test_uncentered_age_fit_and_quantifiable_support():
+def test_one_score_per_reading_with_separate_extrapolation():
     m = dict(
-        age_knots=[20, 40, 60],
-        age_marker=[5, 0, 0],
-        smooth=dict(x=[-2, 0, 2], y=[-1, 0, 1], slope=[0.5, 0.5, 0.5]),
+        smooth=dict(x=[3, 5, 7], y=[-1, 0, 1], slope=[0.5, 0.5, 0.5]),
         rms=dict(
             month=12,
-            origin=[6, 0, 0],
-            bounds=[3.5, 9],
-            local=[4, 8],
-            grid=[-2, 0, 2],
-            rotation=[[0.6, 0, 0]],
-            influence=[[0.8, 0]] * 3,
-            illustration=dict(age=40, bounds=[3, 8]),
+            origin=6,
+            bounds=[3, 7],
+            grid=[3, 5, 7],
+            se=[1, 1, 1],
+            slopes=[-0.5, -0.5],
+            covariance=[[[1, 0.1], [0.1, 0.04]]] * 2,
+            diffusion=dict(tau2=0.75),
+            illustration=dict(bounds=[4, 8]),
         ),
     )
-    assert len(age_row(m, 40)) == 3
     assert illustration(m) == (4, 7)
-    loss, se = mean_se(m, [4, 5, 7], age=40)
+    loss, se = mean_se(m, [4, 5, 7])
     np.testing.assert_allclose(loss, [6.5, 6, 5])
     np.testing.assert_allclose(se, [1, 1, 1])
-    c = curve(m, age=40)
+    c = curve(m)
     assert c.minimum() == [7, 7]
     assert c.at(5) == pytest.approx(float(bounded_rms(6, 1, 12)))
     with pytest.raises(ValueError):
-        c.at(3.4)
+        c.at(2)
     with pytest.raises(ValueError):
-        mean_se(m, 7.1, age=40)
-    with pytest.raises(ValueError):
-        curve(m, age=18)
+        mean_se(m, 7.1)
+    with pytest.raises(TypeError):
+        curve(m, age=40)
+    loss, se = mean_se(m, [1, 4, 7, 9], extrapolate=True)
+    np.testing.assert_allclose(loss, [8, 6.5, 5, 4])
+    np.testing.assert_allclose(se**2, [1 - 0.4 + 0.16 + 2, 1, 1, 1 + 0.4 + 0.16 + 2])
+    extended = curve(m, extend=(1, 18))
+    probes = np.linspace(3, 7, 1037)
+    np.testing.assert_allclose(extended.at(probes), c.at(probes), atol=1e-11)
+    assert extended.minimum()[0] > 7
+    assert np.all(np.diff(extended.y[: extended.split + 1]) <= 0)
+    assert np.all(np.diff(extended.y[extended.split :]) >= 0)
+
+
+def test_innovations_reml_matches_dense_integrated_wiener_covariance():
+    rng = np.random.default_rng(477)
+    x = np.repeat(np.linspace(2, 9, 24), [3, 1, 2] * 8)
+    ages = np.column_stack([np.ones(len(x)), rng.normal(size=(len(x), 2))])
+    lost = (x - 6) ** 2 + ages[:, 1] + rng.normal(size=len(x))
+    cost, df, span = profile(x, ages, lost)
+    z = (x - min(x)) / span
+    a, b = np.minimum.outer(z, z), np.maximum.outer(z, z)
+    kernel = a**2 * (3 * b - a) / 6
+    q = np.linalg.qr(np.column_stack([ages, z]), mode="complete")[0][:, -df:]
+    assert df == len(x) - 4
+    for ratio in (0, 0.1, 1e2, 1e6):
+        cov = np.eye(df) + ratio * (q.T @ kernel @ q)
+        y = q.T @ lost
+        noise = y @ np.linalg.solve(cov, y) / df
+        truth = np.linalg.slogdet(cov)[1] + df * np.log(noise)
+        np.testing.assert_allclose(cost(ratio), (truth, noise), atol=1e-8)
+    # d³ and the fitted slope diffusion must respond inversely to a unit change.
+    t = diffusion(x, ages, lost)
+    converted = diffusion(10 * x + 17, ages, lost)
+    assert t["tau2"] > 0 and t["gain"] > 0
+    assert converted["tau2"] * 1000 == pytest.approx(t["tau2"], rel=2e-5)
+
+
+@pytest.mark.parametrize("duplicate", [False, True])
+def test_zero_noise_limit_agrees_with_restricted_covariance(duplicate):
+    x = np.linspace(0, 1, 15)
+    if duplicate:
+        x = np.r_[x, x[3]]
+    y = (x - 0.4) ** 2
+    cost, df, _ = profile(x, np.ones((len(x), 1)), y)
+    a, b = np.minimum.outer(x, x), np.maximum.outer(x, x)
+    kernel = a**2 * (3 * b - a) / 6
+    q = np.linalg.qr(np.column_stack([np.ones(len(x)), x]), mode="complete")[0][:, -df:]
+    cov = q.T @ kernel @ q
+    tau2 = (q.T @ y) @ np.linalg.pinv(cov, rcond=1e-12) @ (q.T @ y) / df
+    value, scale = cost(np.inf)
+    assert scale == pytest.approx(tau2, rel=1e-8)
+    if duplicate:
+        assert value == -np.inf
+        d = diffusion(x, np.ones((len(x), 1)), y)
+        assert d["boundary"] == "unbounded likelihood"
+        assert d["noise"] == 0 and d["gain"] is None
+        assert d["tau2"] == pytest.approx(tau2)
+        y[-1] += 0.1
+        assert profile(x, np.ones((len(x), 1)), y)[0](np.inf)[0] == np.inf
+    else:
+        reference = np.linalg.slogdet(cov)[1] + df * np.log(tau2)
+        assert value == pytest.approx(reference, abs=1e-8)
+
+
+def test_nearly_singular_curvature_profile_keeps_duplicate_contrasts():
+    rng = np.random.default_rng(108)
+    x = rng.integers(0, 40, 3000)
+    age = rng.normal(size=(len(x), 3))
+    lost = 3 * x + age[:, 0] + rng.normal(size=len(x))
+    objective, df, _ = profile(x, age, lost)
+    # In the limit, one free level per reading leaves only within-reading
+    # variation and the age terms. Two levels already belong to the fixed fit.
+    design = np.column_stack((np.eye(40)[x], age))
+    e = lost - design @ np.linalg.lstsq(design, lost, rcond=None)[0]
+    a, b = (objective(np.exp(v)) for v in (36, 40))
+    assert b[0] - a[0] == pytest.approx((40 - 2) * 4, rel=1e-6)
+    assert a[1] == pytest.approx(e @ e / df, rel=1e-8)

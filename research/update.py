@@ -33,6 +33,7 @@ from .implications import local_context
 from .resolution import resolution
 from .results import SHARED, fetch
 from .search import DRAWS, SEED
+from .smoothing import solve
 
 
 @lru_cache(maxsize=1)
@@ -52,7 +53,7 @@ def algorithms():
     absolute = method(
         "research/fit:Design limits spline AGE_PROBS bend",
         "research/smoothing",
-        "research/curves:pilot_influence",
+        "research/extrapolation",
         "research/rms_fit:GRID refit influence grid build",
     )
     return tuple([runtime(), key] for key in (search, smoothing, absolute))
@@ -80,7 +81,7 @@ def smooth_key(frame, case, record):
         case["definition"],
         month,
         record["seed"],
-        {key: m[key] for key in ("age_knots", "age_marker", "knots", "sse0", "sst")},
+        {key: m[key] for key in ("age_knots", "knots", "sse0", "sst")},
         array(frame.age[ix]),
         array(frame.value[ix]),
         array(np.minimum(frame.time[ix], month)),
@@ -101,8 +102,6 @@ def absolute_key(key, curve, context, quantified, frame, month):
         array(frame.died[use] & (frame.time[use] <= month + 1.0e-10))
         if key[1] in (106, 1125)
         else None,
-        context["age"],
-        context["radius"],
     ]
 
 
@@ -202,10 +201,14 @@ def refresh_fit(cache, study, frame, case, row, name):
     month = row["winning"]["month"]
     key = smooth_key(frame, case, row)
     path = root / "estimates" / name
+    solution = None
     if cache.carry(path, key):
         c = read_json(path)["curve"]
     else:
-        c = estimate.summary(frame, row)
+        use = limits(frame)[1] >= month
+        lost = np.minimum(frame.time[use] - month, 0) / (month / 365.25)
+        solution = solve(frame.age[use], frame.value[use], lost, frame.unit[use])
+        c = estimate.summary(frame, row, solution=solution)
     write_atomic(
         path,
         dict(
@@ -220,7 +223,7 @@ def refresh_fit(cache, study, frame, case, row, name):
     estimate.result(root, k, s, row)
     cache.retain(path, key)
 
-    # Refresh the age illustration and the assay citation even if only
+    # Refresh the comparison range and the assay citation even if only
     # their wording changed. Refit only if they change actual numerical inputs.
     context = local_context(row, frame)
     write_atomic(root / "illustrations" / name, context)
@@ -231,7 +234,7 @@ def refresh_fit(cache, study, frame, case, row, name):
         data = read_json(path)["data"]
         data.update(assay=assay, illustration=context)
     else:
-        data = rms_fit.build(study, frame, row, c, context)
+        data = rms_fit.build(study, frame, row, c, context, solution=solution)
     write_atomic(path, dict(binding=rms_fit.binding(root, k, s), code=rms_fit.source(), data=data))
     rms_fit.load(root, k, s)
     cache.retain(path, rms_key)

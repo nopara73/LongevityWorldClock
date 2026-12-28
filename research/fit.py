@@ -37,8 +37,8 @@ def spline(v, knots):
 
 
 def marker(v, knots):
-    """Center the two columns at the age-expected biomarker value."""
-    return spline(v, knots) - spline([0.0], knots)
+    """A common raw scale. Centering at one median changes only the intercept."""
+    return spline(v, knots) - spline([knots[1]], knots)
 
 
 @dataclass
@@ -151,8 +151,9 @@ class Set:
         self.age_design = a
         self.age_knots = ak
         self.q = q
-        expected = q @ (q.T @ x)
-        m = x - expected
+        # Expand the raw reading first. Projecting the two resulting columns
+        # off age fits age and the marker jointly, with one curve at every age.
+        m = x
         self.m = m
         cuts = np.quantile(m, MARK_PROBS)
         knots = cuts[::4]
@@ -173,7 +174,6 @@ class Set:
         self.inv = np.linalg.inv(g)
         self.residual_df = len(ix) - q.shape[1] - 2
         self.x2 = g[0, 0]
-        self.expected = expected
 
     def at(self, f, t, design, *, details=False):
         ix = self.ix
@@ -230,7 +230,6 @@ class Set:
                 sse0=sse0,
                 sse=norm2(noise),
                 age_knots=self.age_knots.tolist(),
-                age_marker=np.linalg.lstsq(self.age_design, f.value[ix], rcond=None)[0].tolist(),
                 age_time=np.linalg.lstsq(self.age_design, y + t, rcond=None)[0].tolist(),
                 cross=h.tolist(),
                 variance=cov.tolist(),

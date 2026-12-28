@@ -42,7 +42,7 @@ def direct(f, t):
     grip = f.value[people]
     y = np.where(f.died[people], np.minimum(t, f.time[people]), t)
     a = basis(age, np.unique(np.percentile(age, [0, 25, 50, 75, 100])))
-    x = residual(a, grip)
+    x = grip
     knots = np.percentile(x, [0.5, 50, 99.5])
     b = basis(x, knots)[:, 1:]
     z = np.column_stack((a, b))
@@ -100,14 +100,7 @@ def compare(truth, ref, errors):
 def check_reference(f, t, context):
     """Recover the published example range from the actual eligible development records."""
     keep = mask(f, t)
-    years = f.age[keep]
-    near = min(20, len(years))
-    age = 60
-    if not min(years) <= age <= max(years) or sum(abs(years - age) <= 5) < near:
-        age = max(min(years), min(max(years), round(float(np.quantile(years, 0.5)))))
-    radius = max(5, int(np.ceil(np.sort(abs(years - age))[near - 1])))
-    readings = f.value[keep][abs(years - age) <= radius]
-    assert abs(context["age"] - age) < 1.0e-6 and context["radius"] == radius
+    readings = f.value[keep]
     assert context["n"] == len(readings)
     np.testing.assert_allclose(context["bounds"], np.percentile(readings, [0.5, 99.5]), rtol=1e-9)
 

@@ -101,45 +101,58 @@ The [constrained solver](smoothing.py) keeps curvature and slope as separate var
 
 ### Read the fitted association
 
-For a fitted example, subtract the expected reading at the reference age using `research.implications.expected`. Work in the units of the measurement. Use `research.curves.predictions` on `model.smooth` to obtain the difference in months lived and its approximate interval. The default reference is zero deviation. For a comparison of two readings, supply the second deviation as the reference. Differences between age-relative readings apply at the same age. Limit absolute examples to the [illustrated range](methods.md#translating-the-curve-into-readings).
+Use the actual readings in the units of the measurement. The median is the default reference. Supply another reading as the reference to compare two fitted values within the [comparison range](methods.md#translating-the-curve-into-readings).
 
-For example, compare grips of 50 and 40 kgf in men aged 60 using the published aggregates.
+For example, compare grips of 45 and 30 kgf in men using the published aggregates.
 
 ```python
 from lwc.files import read_json
 from research.curves import predictions
-from research.implications import expected
 from research.results import DATA
 
 tests = read_json(DATA / "screening.json")["tests"]
 r = next(v for v in tests if (v["metric"], v["sex"]) == (53, 1))
 model = r["model"]
-average = expected(model, 60)
-gap, low, high = predictions(model["smooth"], 50 - average, reference=40 - average)
+gap, low, high = predictions(model["smooth"], 45, reference=30)
 print(r["winning"]["month"], gap, low, high)
 ```
 
-The first number is the follow-up duration. A positive gap means more time lived at 50 kgf. Compare the two readings directly because both use the same fitted curve. Subtracting the limits of two separate bands would discard their covariance. The best fitted value can occur at an endpoint without evidence that it outperforms adjacent readings.
+The first number is the follow-up duration. A positive gap means more time lived at 45 kgf. Compare the two readings directly because both use the same fitted curve. Subtracting the limits of two separate bands would discard their covariance. The best fitted value can occur at an endpoint without evidence that it outperforms adjacent readings.
 
-The vectors `x`, `y` and `slope` encode a cubic Hermite approximation in the original measurement units and months. The grid contains aggregate positions, including zero and any interior peak. The individual knots remain private. The columns of `factor` encode the covariance of pilot estimates on `nodes`. Subtract the interpolated rows before taking their Euclidean norm to obtain the standard error of a difference. The [methods](methods.md#reading-the-two-sides) describe the limits of these comparisons.
+The vectors `x`, `y` and `slope` encode a cubic Hermite approximation in the original measurement units and months. The grid contains aggregate positions, including the median and any interior peak. The contrast and uncertainty nodes cover the central 99% of readings. The finer grid for the mean extends to the ends of the fitted data. The individual knots remain private. The columns of `factor` encode the covariance of pilot estimates on `nodes`. Subtract the interpolated rows before taking their Euclidean norm to obtain the standard error of a difference. The [methods](methods.md#reading-the-two-sides) describe the limits of these comparisons.
 
 Investigate any differences. Compiler, BLAS and platform changes can affect final digits. Compare participant counts, supported months, winning month, statistics, exceedance counts and both decisions before attributing a difference to rounding. A changed verdict needs investigation even when the final counts agree.
 
 ### Recreate the loss score
 
-For each fitted association, `research.rms` saves the local reference interval. Then `research.rms_fit` recovers the joint age coefficients and the sampling error of the full mean from the private records. The release contains only aggregate quantities. To inspect grip at age 40 using the example above, run
+The age distribution at the winning duration is held fixed across readings. Only aggregate calculations are released. To inspect grip using the example above, run
 
 ```python
 from research.rms import curve, mean_se
 
-c = curve(model, age=40)
+c = curve(model)
 print(c.x[0], c.x[-1], c.minimum())
-print(mean_se(model, 45, age=40), c.at(45))
+print(mean_se(model, 45), c.at(45))
+# Optional illustration beyond the last measured grip. Keep the observed minimum separate.
+extended = curve(model, extend=(c.x[0], max(c.x[-1], 100)))
+print(mean_se(model, 100, extrapolate=True), extended.at(100))
 ```
 
-Use the original measurement units. Relative fat mass shares the waist-to-height fit and uses its ratio scale. A reference age is for research illustrations only. Evaluating outside the returned range raises an error. A graph zoom must crop the existing curve without refitting it.
+Use the original measurement units. Relative fat mass shares the waist-to-height fit and uses its ratio scale. Outside the quantified range, evaluating the score requires an explicit extension. The measured portion stays fixed. A graph zoom must crop the existing curve without refitting it.
 
-The [full-mean influence](rms_fit.py) includes all age terms. Write $Q$ for the orthonormal age design, $A$ for its smoothed columns, $h$ for the transformed age row and $v$ for the smoother weights at a deviation from the age trend. The joint weights are $J=v+(Q-A)(I-Q^T A)^{-1}(h^T-Q^T v)$. We check the fitted pilot mean against $J^T y$. We multiply weights by the unrestricted residuals in months and use the stratum-centered sampling-unit totals. A QR decomposition stores coordinates in the span of the age influences and the norm of the perpendicular part. This preserves the full norm at any age without disclosing participant or cluster contributions.
+The [full-mean influence](rms_fit.py) includes all age terms. Write $Q$ for the orthonormal age design, $A$ for its smoothed columns, $h$ for the average transformed age row and $v$ for the smoother weights at the reading. The joint weights are $J=v+(Q-A)(I-Q^T A)^{-1}(h^T-Q^T v)$. We check the fitted pilot mean against $J^T y$. We multiply weights by the unrestricted residuals in months and use the stratum-centered sampling-unit totals. We release the standard errors and, at each boundary, the sampling covariance of the level and the slope. At signed distance $z$ beyond the boundary this covariance contributes $V_{00}+2zV_{01}+z^2V_{11}$ to the variance.
+
+The [continuation](extrapolation.py) adds $\tau^2 |z|^3/3$ before taking the square root. The separate working model regresses months lost on the fixed age basis and a line in the reading with integrated Wiener deviations and independent Gaussian noise. Scale the readings to the unit interval and let $K(s,t)=\min(s,t)^2[3\max(s,t)-\min(s,t)]/6$. With $V=I+qK$, minimize the profiled restricted negative log likelihood, up to a constant and scale factor,
+
+$$
+(n-p)\log(\operatorname{RSS}_V/(n-p))+\log|V|+\log|X^T V^{-1}X|.
+$$
+
+Here $X$ is an orthonormal basis of rank $p$ for the fixed effects. The residual sum of squares uses generalized least squares. We search over nonnegative variance ratios including zero. A recursion for level and slope whitens the data, retaining within-reading contrasts when several people have the same measurement. We use QR factorization of the whitened design to avoid losing precision at high variance ratios. We multiply the fitted ratio by the residual variance and divide by the cube of the original span to obtain $\tau^2$ in the measurement’s own units. The sampling variance still uses the actual survey design. This separate variance calculation never chooses the curve, follow-up or p-value.
+
+If the profile keeps improving as the noise approaches zero, we evaluate that limit analytically. We separate the exact contrasts within repeated readings and the process origin, then whiten the other observations with unit slope diffusion. The variance ratio can diverge while the product of ratio and noise stays finite. We report that limiting diffusion and flag the boundary. When the likelihood itself is unbounded we leave the likelihood gain undefined. A boundary estimate in a sparse sample is particularly fragile.
+
+Extensions start at the quantified bounds, even where there are reporting codes beyond them. We project each requested tail on its own grid and preserve the measured interpolation. A tail can continue falling only at an endpoint with the lowest measured score. See [examples](rms.md#what-happens-beyond-the-last-measurement).
 
 We use 257 evenly spaced locations plus the uncertainty nodes of the survival fit, merging numerical duplicates. We interpolate the standard errors with a shape-preserving cubic. The [bounded calculation](bounded.py) integrates relative to the largest density on the feasible interval. It works even when the probability of landing inside it is too small to compute directly. The 2,049-point grid for the [final score](rms.py) includes both ends. We minimize the sum of squared differences with unit weight per point, break ties at the earliest split, and check the interpolated derivative at both ends and any interior extremum of every piece. The [tests](../tests/test_rms.py) compare the result with direct fits at every split.
 
@@ -147,7 +160,7 @@ We use 257 evenly spaced locations plus the uncertainty nodes of the survival fi
 
 The [source register and search limits](sources.md) and [passage extracts](passages.py) supply the comparison. The passages are curated. Replaying both sets of answers reproduces the comparison of those extracts, without repeating the document search. Review the actual ranges, population, protocol and directional recommendations before freezing new inputs. Every conflict must identify a supporting passage in the register.
 
-The [frozen plan](review-plan.json) identifies the prompt, settings and fingerprint of every request before judging. The [primary](judgments.jsonl) and [repeat](repeat.jsonl) registers each contain one record per qualifying biomarker. Each includes the eligible sexes, exact joint input and separate answers and explanations. Only **opposite** in the primary register excludes an association. **Aligned** and **silent** remain distinct. The repeat measures agreement only. The age references, fit identifiers and aggregate bounds stay separate from the request. The [request specification](review.py) restricts the response to eligible sexes, disables tools and sends no conversation history. The model was GPT-6.3 Astra with low reasoning. The API returned the same identifier without a dated snapshot. A model name alone cannot guarantee identical future answers.
+The [frozen plan](review-plan.json) identifies the prompt, settings and fingerprint of every request before judging. The [primary](judgments.jsonl) and [repeat](repeat.jsonl) registers each contain one record per qualifying biomarker. Each includes the eligible sexes, exact joint input and separate answers and explanations. Only **opposite** in the primary register excludes an association. **Aligned** and **silent** remain distinct. The repeat measures agreement only. Fit identifiers and the age distribution stay separate from the request. The [request specification](review.py) restricts the response to eligible sexes, disables tools and sends no conversation history. The model was GPT-6.3 Astra with low reasoning. The API returned the same identifier without a dated snapshot. A model name alone cannot guarantee identical future answers.
 
 The normal commands above reconstruct each prompt and replay the recorded answers. They require no API credentials. The [medical checks](medical.py) detect changed curves, altered prompts, duplicate response receipts, missing judgments and extra cases. Each receipt is a hash of a response identifier. It checks distinctness within the register and does not authenticate the service.
 

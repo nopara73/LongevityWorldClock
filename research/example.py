@@ -11,6 +11,7 @@ from .cohort import Study
 from .estimate import extend
 from .fit import limits, spline
 from .implications import contrast
+from .rms import attach, mean_se
 from .run import output_path
 from .search import winner
 
@@ -40,9 +41,11 @@ def cells(value, time, died):
     return out
 
 
-def age_trends(model, x):
+def age_trends(model, g, x):
+    """The age term varies, the grip contrast is the same at every age."""
     grid = np.column_stack((np.ones(len(x)), spline(x, model["age_knots"])))
-    return grid @ model["age_marker"], grid @ model["age_time"]
+    correction = grid @ g["age_term"]
+    return tuple(correction + g["standardized"][key] for key in ("weaker", "stronger"))
 
 
 def groups(measured, outcome):
@@ -57,19 +60,32 @@ def demonstrate(data, path):
     f = data.frame(53, 1)
     fitted = read_json(output_path(path, "primary", 53, 1))
     extend(path, 53, 1, fitted)
+    attach(path, 53, 1, fitted)
     t = fitted["winning"]["month"]
     subset, fit = winner(f, t)
     assert np.isclose(fit.row["stat"], fitted["winning"]["stat"])
     cap, known = limits(f)
     use = known >= t
     assert np.array_equal(np.flatnonzero(use), subset.ix)
-    grip, expected = age_trends(fitted["model"], f.age[use])
-    x = f.value[use] - grip
-    y = np.minimum(f.time[use], t) - expected
+    m = fitted["model"]
+    x = f.value[use]
     assert np.allclose(x, subset.m)
-    assert np.allclose(y.sum(), 0.0, atol=1e-5)
+    lived = np.minimum(f.time[use], t)
+    # Recover the fitted age contribution from the published aggregate mesh.
+    # It has zero mean over this population by construction.
+    avg = t - mean_se(m, x)[0]
+    term = np.linalg.lstsq(subset.age_design, lived - avg, rcond=None)[0]
+    age_effect = subset.age_design @ term
+    assert abs(age_effect.mean()) < 5e-5
+    y = lived - age_effect
+    y -= y.mean()
     example = [40, 70]
-    a, b = age_trends(fitted["model"], example)
+    low, high = t - mean_se(m, [30, 45])[0]
+    profile = dict(
+        standardized=dict(weaker=float(low), stronger=float(high)),
+        age_term=term.tolist(),
+    )
+    a, b = age_trends(m, profile, example)
     wave = []
     for name in sorted(set(f.wave)):
         i = f.wave == name
@@ -95,18 +111,20 @@ def demonstrate(data, path):
     return dict(
         figure=cells(f.value, f.time, f.died),
         source=wave,
+        **profile,
         examples=[
-            dict(age=i, grip=float(g), months=float(m))
-            for i, g, m in zip(example, a, b, strict=True)
+            dict(age=i, weaker=float(u), stronger=float(v))
+            for i, u, v in zip(example, a, b, strict=True)
         ],
         groups=groups(x, y),
         counts=counts,
         limits=[float(n) for n in np.quantile(x, [0.005, 0.995])],
+        reference=m["smooth"]["reference"],
         thresholds={
-            str(n): contrast(fitted["model"], fitted["critical"], n, 0.0)
-            for n in (-20, -10, 0, 10, 20)
+            str(n): contrast(m, fitted["critical"], n, m["smooth"]["reference"])
+            for n in (20, 30, 43, 55, 65)
         },
-        tail=contrast(fitted["model"], fitted["critical"], 20.0, 10.0),
+        tail=contrast(m, fitted["critical"], 65.0, 55.0),
     )
 
 

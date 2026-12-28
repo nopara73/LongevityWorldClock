@@ -212,6 +212,7 @@ def seal():
                     "curves",
                     "smoothing",
                     "resolution",
+                    "extrapolation",
                     "rms_fit",
                     "rms",
                     "bounded",

@@ -1,6 +1,6 @@
 """Age-adjusted cubic smoothing splines for the duration selected by Step 12.
 
-Use every distinct reading after age adjustment as a knot. The final derivative
+Use every distinct reading in the original units as a knot. The final derivative
 is a quadratic B-spline. Its coefficients switch sign at most once, from positive
 to negative, so fitted survival cannot have an interior minimum. Derivative
 magnitudes can still vary. Fit the age terms jointly with the smooth.
@@ -147,17 +147,20 @@ class Problem:
 
 def subset(age, x, y, train):
     a = age_mat(age, np.unique(np.quantile(age[train], AGE_PROBS)))
-    beta = np.linalg.lstsq(a[train], x[train], rcond=None)[0]
-    xx = x - a @ beta
+    # One origin for the whole sample, independent of each participant's age.
+    # The second, age-only smooth enters the joint fit through Problem.q.
+    center = float(np.median(x[train]))
+    xx = x - center
     norm = np.ptp(np.quantile(xx[train], [0.25, 0.75]))
     if norm < 1.0e-10 * np.ptp(xx[train]):
         norm = np.std(xx[train])
     if norm <= 0:
-        raise ValueError("No biomarker variation after age adjustment")
+        raise ValueError("No biomarker variation in the training data")
     xx /= norm
     fit = Problem(xx[train], y[train], a[train])
     fit.anc = np.linalg.lstsq(a[train], fit.q, rcond=None)[0]
     fit.norm = norm
+    fit.center = center
     return fit, xx, a
 
 

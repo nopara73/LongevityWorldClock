@@ -1,4 +1,4 @@
-"""13a. Translate a fitted association into same-age comparisons, without a medical verdict."""
+"""13a. Translate the joint fit into comparisons on the original measurement scale."""
 
 import math
 from functools import cache
@@ -54,27 +54,14 @@ def shape(model):
 
 
 def local_context(result, frame):
-    """Summarize the observed scale near a reference age. No participant records leave here."""
+    """Use the pooled age distribution at the selected month for every example."""
     w = result["winning"]
     used = limits(frame)[1] >= w["month"]
     assert used.sum() == w["n"]
-    years = frame.age[used]
-    target = 60.0
-    size = min(20, len(years))
-    if not years.min() <= target <= years.max() or (abs(years - target) <= 5).sum() < size:
-        target = float(np.clip(round(float(np.median(years))), years.min(), years.max()))
-    dist = abs(years - target)
-    radius = max(5, math.ceil(float(np.partition(dist, size - 1)[size - 1])))
-    local = dist <= radius
-    values = frame.value[used][local]
-    # The shared curve is on the ratio scale even for relative fat mass.
-    # The original RFM scale is restored in the examples, after age adjustment.
-    lower, upper = np.quantile(values, [0.005, 0.995])
+    lower, upper = np.quantile(frame.value[used], [0.005, 0.995])
     return dict(
-        age=float(f"{target:.6f}"),
-        radius=radius,
-        n=int(local.sum()),
-        bounds=[float(f"{x:.10g}") for x in (lower, upper)],
+        n=int(used.sum()),
+        bounds=[float(lower), float(upper)],
         settings=setting(frame.wave[used], frame.clinical[used]),
     )
 
@@ -133,12 +120,13 @@ def implications(r, bounds):
     k, sex, m, critical = r["metric"], r["sex"], r["model"], r["critical"]
     w = r["winning"]
     label, unit = names()[k]
-    age = bounds["age"]
-    anchor = expected(m, age)
+    # Only historical examples used a scale relative to a reference age.
+    legacy = "age_marker" in m
+    anchor = expected(m, bounds["age"]) if legacy else 0.0
     low, high = bounds["bounds"]
     if "rms" in m:
         # The penalty describes uncertainty in a *decision score*. Compare only
-        # the observed survival fit, within the quantifiable range at this age.
+        # the observed survival fit, within the quantifiable range.
         from .rms import illustration
 
         if bounds != m["rms"]["illustration"]:
@@ -161,7 +149,13 @@ def implications(r, bounds):
     # Measurements span the empirical distribution and any change of direction.
     # Include both the average and a regular grid so large gaps between
     # quantiles do not hide how much the model changes in the tails.
-    grid = [lo, hi, 0.0, *m["cuts"][1:-1], *np.linspace(lo, hi, 5)[1:-1]]
+    grid = [
+        lo,
+        hi,
+        0.0 if legacy else m["knots"][1],
+        *m["cuts"][1:-1],
+        *np.linspace(lo, hi, 5)[1:-1],
+    ]
     if interior:
         grid.append(turn)
     points = [float(x) for x in grid if lo <= x <= hi]
@@ -195,7 +189,7 @@ def implications(r, bounds):
     else:
         direction = f"Fitted time {verb(lo, hi)} across the illustrated range."
         if turn is not None:
-            direction += " The fitted turn lies outside this age example."
+            direction += " The fitted turn lies outside this comparison."
     # Small changes and their uncertainty are shown without a made-up
     # cutoff for a plateau.
     if "smooth" not in m and geom["direction"] != "flat":
@@ -239,11 +233,14 @@ def implications(r, bounds):
         "unit": unit,
         "measurement": PROTOCOL[k],
         "setting": bounds["settings"],
-        "reference_age_years": age,
+        **(
+            dict(reference_age_years=bounds["age"], age_reference_reading=raw(0.0))
+            if legacy
+            else dict(reference_reading=raw(m["knots"][1]))
+        ),
         "follow_up_months": w["month"],
-        "age_reference_reading": raw(0.0),
         "relationship": direction,
-        "meaning": "Fitted examples at the reference age within the data range. An interval spanning zero leaves that comparison uncertain.",
+        "meaning": "Comparisons use the same age distribution at each reading. An interval spanning zero leaves that comparison uncertain.",
         "columns": [
             "from",
             "to",

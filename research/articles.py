@@ -49,7 +49,6 @@ PLAN = f"""### How we test each biomarker
 
 def screening(e):
     from .results import SHARED
-    from .rms import mean_se
     from .rms_report import worked
 
     score, (loss, se) = worked(e)
@@ -60,13 +59,14 @@ def screening(e):
     top = g["counts"][str(t)]
     younger, older = g["examples"]
     by_month = {v["month"]: v for v in e.series(53, 1)}
-    assert t == 58 and older["months"] < 56 < younger["months"]
+    assert t == 58 and older["weaker"] < younger["weaker"]
+    delta = younger["stronger"] - younger["weaker"]
     assert r["predicts"] and e.rows[53, 2]["predicts"]
     sums = g["groups"]
     m = r["model"]
     x = g["thresholds"]
     cells = "\n".join(
-        f"| {signed(int(k), 0)} | {signed(y['delta'])} | {interval(y) if int(k) else 'Reference'} |"
+        f"| {k} | {signed(y['delta'])} | {interval(y) if int(k) != g['reference'] else 'Reference'} |"
         for k, y in x.items()
     )
     search = "\n".join(
@@ -124,44 +124,44 @@ We left out {r["delayed"]} men whose grip tests preceded entry into follow-up, {
 
 ### {HEADINGS[1]}
 
-A grip of 45 kgf is below average at 40 and above average at 70. The number of months a man can expect to live out of the next {t} also depends on his age.
+Older men tend to have weaker grips. If we ignored age, grip could appear to predict survival simply because it tells us something about a man’s age.
 
-We estimated both averages by fitting a smooth curve through the individual observations.
+We fitted two curves together. One describes how survival varies with age. The other describes how it varies with grip, measured in kgf. Every man’s reading goes on the same grip curve.
 
-![Average grip and months lived by age, with ages 40 and 70 marked](../research/figures/grip-age.png)
+![Predicted months lived at grips of 30 and 45 kgf across ages](../research/figures/grip-age.png)
 
-Imagine two men who both squeezed 45 kgf and lived 56 months. Subtract the average for each man’s age.
+What does a difference of 15 kgf mean over those {t} months? The model predicts fewer months lived at age 70 than at age 40. The gap between the two grips stays the same.
 
-| Age | Grip compared with average | Months compared with average |
-|---:|---:|---:|
-| 40 | 45 − {younger["grip"]:.2f} = **{signed(45 - younger["grip"])} kgf** | 56 − {younger["months"]:.2f} = **{signed(56 - younger["months"])}** |
-| 70 | 45 − {older["grip"]:.2f} = **{signed(45 - older["grip"])} kgf** | 56 − {older["months"]:.2f} = **{signed(56 - older["months"])}** |
+| Age | Months lived at 30 kgf | Months lived at 45 kgf | Difference |
+|---:|---:|---:|---:|
+| 40 | {younger["weaker"]:.1f} | {younger["stronger"]:.1f} | +{delta:.1f} |
+| 70 | {older["weaker"]:.1f} | {older["stronger"]:.1f} | +{delta:.1f} |
 
-The 40-year-old was weaker than average and lived fewer months than average. The 70-year-old was stronger than average and lived more months than average.
+That common difference is an assumption of the model. We haven’t established that grip matters equally at every age.
 
-We did this for all {w["n"]:,} men. To see the pattern, sort them by how strong they were for their age and split the list into fifths.
+To see the pattern in the data, we sorted the men by grip strength and split them into five equal groups. We removed the fitted age effect from each man’s time lived before comparing the averages.
 
-![Average extra months lived in five groups ordered by relative grip strength](../research/figures/grip-fifths.png)
+![Age-adjusted months lived relative to the overall mean, by fifth of grip strength](../research/figures/grip-fifths.png)
 
-The weakest fifth lived **{abs(sums[0]["months"]):.2f} months less** than expected. The strongest fifth lived **{sums[-1]["months"]:.2f} months more**. The last two groups look almost identical.
+The weakest fifth lived **{abs(sums[0]["months"]):.2f} months less** than the overall average after adjustment. The strongest fifth lived **{sums[-1]["months"]:.2f} months more**. The top three groups look similar.
 
 ### {HEADINGS[2]}
 
 A straight line adds {m["straight"] * 10:.2f} months for every extra 10 kgf. That seems like a poor description of what happens at the strong end.
 
-A spline joins short stretches of a curve smoothly. We gave it room to bend at each of the {m["smooth"]["knots"]:,} distinct age-adjusted grip readings. To decide how much to smooth it, we checked which setting best predicted months lived in groups we had set aside.
+A spline joins short stretches of a curve smoothly. We gave it room to bend at each of the {m["smooth"]["knots"]:,} distinct grip readings. We chose how much to smooth it by five-fold cross-validation. We divided the sampling groups into five sets, fitted the curve on four and tested it on the fifth, taking turns until each set had been left out once.
 
 We allowed survival to rise, fall, level off or reach one peak. We ruled out a dip followed by a recovery. That restriction keeps a chance wiggle from turning into a second apparent advantage. It could also hide a real pattern. We used all {w["n"]:,} observations for the final fit.
 
-![Months relative to average grip, fitted line and smooth curve with an uncertainty band](../research/figures/grip-curve.png)
+![Months relative to the median grip of {g["reference"]:g} kgf, with a straight line and a fitted curve](../research/figures/grip-curve.png)
 
-| Grip relative to average (kgf) | Difference in months lived | Approximate 95% interval |
+| Grip (kgf) | Difference in months lived | Approximate 95% interval |
 |---:|---:|---:|
 {cells}
 
-Each row compares a grip with the average for that age. The shaded band shows uncertainty along the curve at the chosen follow-up and smoothing setting. It cannot pinpoint an ideal grip strength.
+Each row compares a grip with the median of {g["reference"]:g} kgf. The shaded band shows uncertainty along the curve at the chosen follow-up and smoothing setting. It cannot pinpoint an ideal grip strength.
 
-Going from 10 kgf below average to average was associated with **{abs(x["-10"]["delta"]):.2f} more months**. From 10 to 20 kgf above average, the difference was {signed(g["tail"]["delta"])} months ({interval(g["tail"])}). That small downturn gives us little reason to believe stronger grip is harmful.
+Men with a grip of {g["reference"]:g} kgf lived an estimated **{abs(x["30"]["delta"]):.2f} months longer** than men with a grip of 30 kgf. Comparing 65 with 55 kgf, the difference was {signed(g["tail"]["delta"])} months ({interval(g["tail"])}). That small downturn gives us little reason to believe stronger grip is harmful.
 
 **How much did grip explain?** Age alone explained {percent(w["r2_age"])} of the variation in months lived. Age and grip together explained {percent(w["r2"])}. We call that fraction *R²*.
 
@@ -196,7 +196,7 @@ We started again at each month with the men still eligible. We adjusted for age 
 |---:|---:|---:|---:|---:|
 {search}
 
-Month {t} won by a narrow margin over month {t - 1}. One US survey wave dropped out after month {t}, taking {w["n"] - by_month[t + 1]["n"]:,} men with it. Another dropped out after month 81. The jumps reflect who we could still include.
+Months {t} and 81 gave nearly the same evidence. Month {t} had the larger statistic. One US survey wave dropped out after month {t}, taking {w["n"] - by_month[t + 1]["n"]:,} men with it. Another dropped out after month 81. The jumps reflect who we could still include.
 
 [See all {r["tested"]} months](../research/grip.md)
 
@@ -204,7 +204,7 @@ Month {t} won by a narrow margin over month {t - 1}. One US survey wave dropped 
 
 We gave chance the same {r["tested"]} opportunities to find a convincing curve.
 
-Each man kept his age and survival record. We shuffled how strong he was **relative to other men his age**. This kept the usual relationship between age and grip.
+Each man kept his age and survival record. For the shuffle only, we calculated how far each grip was from the average for that age and scaled it by the spread at that age. We exchanged these differences in groups, then converted them back to kgf using each recipient’s age.
 
 Surveys often recruit whole groups of people from the same neighborhood. We kept their readings together. A group of five could trade with any other group of five, even in a different study. A group without a partner stayed put.
 
@@ -236,15 +236,17 @@ These associations come from the people we used to fit the curves. They can refl
 
 #### Scoring uncertain estimates
 
-We calculated a separate score for every biomarker with enough data for a fit, whether or not it passed. The fitted curve can predict more than {t} months of life in {t} months. At age 40, for example, it predicts {t - float(mean_se(e.rows[53, 1]["model"], 60, age=40)[0]):.2f} months for a man with a grip of 60 kgf.
+The survival curve gives us an estimate and a measure of its uncertainty. Two grip readings could have the same estimated loss of time, but one might be based on much less information.
 
-We instead score **months lost**. The possible values run from zero to {t}. We allow for uncertainty in the fitted average and give more weight to large losses by squaring them before averaging. Taking the square root puts the score back in months.
+We score **months lost** out of {t}. We average the predictions for each grip across the ages of the same {w["n"]:,} men. We then allow for uncertainty in that average, keeping possible losses between zero and {t}. We square the losses to give more weight to large ones, take the average and then the square root.
 
-For a grip of 45 kgf at age 40, the estimated loss was {float(loss):.2f} months with a standard error of {float(se):.2f}. The score was **{float(score.at(45)):.2f}**. Lower scores are better. We allow the score to fall and rise once, so a small change in precision can’t create a second dip.
+For a grip of 45 kgf, the estimated loss was {float(loss):.2f} months with a standard error of {float(se):.2f}. The score was **{float(score.at(45)):.2f}**. Lower scores are better. We allow the score to fall and rise once, so a small change in precision can’t create a second dip.
 
 ![Fitted loss with one standard error on either side, and the bounded single-minimum score](../research/figures/grip-score.png)
 
-The lowest score was near {score.minimum()[0]:.1f} kgf. The data leave considerable uncertainty about differences between strong men. We use the survival comparisons themselves for the statistical test and the check against medical recommendations.
+The lowest score was near {score.minimum()[0]:.1f} kgf. The data leave considerable uncertainty about differences between strong men. Only the association with survival enters the test and the comparison with recommendations.
+
+Beyond the measured range, even the shape of the curve is uncertain. We allow more room for it to bend as we move farther from the last quantified reading. The [RDW and CRP examples](../research/rms.md#what-happens-beyond-the-last-measurement) show why a low score outside that range can be misleading. We report minima within the measured range.
 
 [See the scores, limits of the assays and examples for both sexes](../research/rms.md) · [How we calculate the score](../research/methods.md#scoring-uncertain-estimates)
 
@@ -326,6 +328,8 @@ def lipid_results_and_losses(e, ill):
         (6888, "Calculated free testosterone"),
         (139, "Estradiol"),
         (136, "Thyroid-stimulating hormone"),
+        (1104, "Sex hormone-binding globulin"),
+        (506, "Prostate-specific antigen"),
         (1454, "Transferrin"),
         (911, "Five rapid chair rises"),
         (6472, "Six-minute walk distance"),
@@ -352,6 +356,14 @@ def lipid_results_and_losses(e, ill):
 
     fast = e.both(6860)
     assert all(r["p"] is None for k in (6860, 1096) for r in e.both(k))
+    magnesium = e.rows[133, 1]
+    last = e.series(133, 1)[-1]
+    assert not magnesium["predicts"] and e.rows[133, 2]["predicts"]
+    assert all(
+        r["tested"] == 0 and set(r["unavailable"]) == {"No distinct measurement knots"}
+        for k in (967, 7205, 7483)
+        for r in e.both(k)
+    )
     covered = {k for k, _ in lipids + hrv + examples}
     split = [
         (k, e.name(k))
@@ -362,7 +374,7 @@ def lipid_results_and_losses(e, ill):
     ]
     return f"""### Calculated LDL cholesterol
 
-All three estimates passed in both sexes. The direction was surprising. People with higher calculated LDL tended to live longer. [Step 13](direction.md) checks findings like this against medical recommendations.
+All three estimates passed in both sexes. In men, all three curves associated higher calculated LDL with longer survival. In women, only the Martin–Hopkins estimate showed that direction with statistical support. [Step 13](direction.md) checks these findings against recommendations.
 
 {table("LDL estimate · adjusted p-value", estimates, include=calculated)}
 
@@ -387,6 +399,10 @@ The tables show *q*. Each result above 0.05 fell short after both corrections. �
 **Evidence in one sex only.** A difference in how much evidence we have for men and women doesn’t establish a difference in the underlying biology.
 
 {table("Other results that differed by sex", split)}
+
+**{e.mark(133, "Magnesium in men", 1)}** looked persuasive at {magnesium["winning"]["month"]} months, with {magnesium["winning"]["n"]:,} men. We also tested later months, when a handful of people could produce a strong pattern by chance. At month {last["month"]}, we knew the outcomes of only {last["n"]} men. Across all months, {magnesium["exceed"]:,} of {magnesium["draws"]:,} shuffles matched or beat the strongest result in the real data.
+
+**Too many identical readings.** We had {sum(r["n"] for r in e.both(967)):,} people with an {e.mark(967, "absolute basophil count")}. Yet the three percentiles needed to fit the curve never gave us three distinct values in either sex. The same problem prevented us from testing {e.mark(7483, "the CONUT nutrition score")} and {e.mark(7205, "the distance from the back of the head to a wall")}.
 
 **Too little information to run the test.** We had only {ill} people with {e.mark(1096, "cortisol")} measurements. For {e.mark(6860, "fast walking speed")}, follow-up began after the walk for {sum(r["delayed"] for r in fast)} of {sum(r["n"] for r in fast)} people. Including them from the day of the walk would credit them with time they had to survive to enter follow-up.
 
@@ -423,6 +439,13 @@ def conflicts(e):
 def direction(e, *, integrated=False):
     total = len(e.reviews)
     tallies = Counter(r["judgment"] for r in e.reviews.values())
+    assert all(e.reviews[k, 1]["judgment"] == "opposite" for k in (93, 1229, 1230))
+    assert e.reviews[1229, 2]["judgment"] == "opposite"
+    assert all(
+        e.reviews[k, 2]["judgment"] == "silent"
+        and not any(arm["resolved"] for arm in e.reviews[k, 2]["changes"])
+        for k in (93, 1230)
+    )
     article = f"""# {TITLES["direction"]}
 
 Just because people with higher readings lived longer doesn’t mean raising yours would help.
@@ -435,7 +458,7 @@ We don’t have to decide who’s right. The disagreement itself is enough to ex
 
 {conflicts(e)}
 
-We ignored parts of the curves where the direction was uncertain.
+In women, the [Friedewald]({e.url}#review/93/women) and [Sampson]({e.url}#review/1230/women) estimates of LDL passed the mortality test, but neither curve established which direction was better. We kept both. That decision gives no reason to raise LDL.
 
 Of {total} relationships, we found [opposing advice in {tallies["opposite"]}]({e.url}#step-13/opposite), [support in {tallies["aligned"]}]({e.url}#step-13/aligned) and [no applicable direction in {tallies["silent"]}]({e.url}#step-13/silent). A second reading agreed on {e.agreement["overall"]["same_decision"]} of {total} decisions.
 

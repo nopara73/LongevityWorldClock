@@ -106,55 +106,41 @@ def raw(directory, r, g):
 
 
 def age(directory, r, g):
-    fig, axes = picture(3.55, cols=2)
-    fig.subplots_adjust(left=0.057, right=0.978, top=0.816, bottom=0.21, wspace=0.25)
+    fig, ax = picture(3.55)
+    fig.subplots_adjust(left=0.069, right=0.968, top=0.81, bottom=0.205)
     ages = np.linspace(*r["age_span"], 400)
-    curves = age_trends(r["model"], ages)
-    for ax, curve, key, name, ticks, ylim in zip(
-        axes,
-        curves,
-        ("grip", "months"),
-        ("Average grip (kgf)", "Average months lived out of " + str(r["winning"]["month"])),
-        (np.arange(30, 56, 5), np.arange(52, 59, 2)),
-        ((28, 54), (51.5, 58.6)),
-        strict=True,
+    curves = age_trends(r["model"], g, ages)
+    title(ax, f"Estimated months lived out of {r['winning']['month']}")
+    for row in g["examples"]:
+        ax.vlines(row["age"], row["weaker"], row["stronger"], color=MUTED, lw=1, ls=(0, (3, 2)))
+    for i, (key, label, color) in enumerate(
+        (("weaker", "30 kgf", PURPLE), ("stronger", "45 kgf", TEAL))
     ):
-        title(ax, name)
-        color = TEAL if key == "grip" else PURPLE
-        ax.plot(ages, curve, lw=2.6, color=color)
-        for v in g["examples"]:
-            a = v["age"]
-            y = v[key]
-            ax.vlines(a, ylim[0], y, color=MUTED, lw=0.9, ls=(0, (2, 3)))
+        ax.plot(ages, curves[i], lw=2.4, color=color, label=label)
+        for row in g["examples"]:
+            a, y = row["age"], row[key]
             ax.plot(a, y, "o", mec="white", ms=9, mew=1.3, color=color)
-            note(
-                ax,
-                a,
-                y,
-                f"{y:.2f}",
-                color,
-                dy=-9 if a == 40 else 9,
-                dx=-6 if a == 40 else 4,
-                align="right" if a == 40 else "left",
-            )
-        ax.set(xlim=(20, 80), ylim=ylim, xticks=np.arange(20, 81, 10), yticks=ticks)
-        ax.set_xlabel("Age at the test (years)", labelpad=9, fontsize=11)
+            note(ax, a, y, f"{y:.1f}", color, dy=9 if i else -9)
+    ax.legend(loc="lower right", bbox_to_anchor=(1.01, 1.02), ncols=2, frameon=False)
+    ax.set(xlim=(20, 80), xticks=np.arange(20, 81, 10))
+    ax.margins(y=0.21)
+    ax.set_xlabel("Age at the test (years)", labelpad=9, fontsize=11)
     save(fig, directory / "grip-age.png")
 
 
 def fifths(directory, r, g):
     fig, ax = picture(3.46)
     fig.subplots_adjust(left=0.067, right=0.98, top=0.827, bottom=0.212)
-    title(ax, "Months lived above or below the average for age")
+    title(ax, "Age-adjusted difference from the overall mean (months)")
     months = np.asarray([row["months"] for row in g["groups"]])
     shade = [GOLD if n < 0 else TEAL for n in months]
     ax.bar(range(5), months, width=0.68, color=shade, zorder=2)
     line_zero(ax)
     for i, y in enumerate(months):
         note(ax, i, y, signed(y, 2), shade[i], dy=5 if y >= 0 else -4)
-    ax.set(xlim=(-0.6, 4.6), ylim=(-2.03, 1.18), xticks=range(5), yticks=np.arange(-2, 2))
+    ax.set(xlim=(-0.6, 4.6), ylim=(-2.48, 1.25), xticks=range(5), yticks=np.arange(-2, 2))
     ax.set_xticklabels(["Weakest", "2", "3", "4", "Strongest"])
-    ax.set_xlabel("Grip relative to men of the same age, in fifths", labelpad=9, fontsize=11)
+    ax.set_xlabel("Grip strength, in fifths", labelpad=9, fontsize=11)
     save(fig, directory / "grip-fifths.png")
 
 
@@ -175,12 +161,17 @@ def curve(directory, r, g):
     fig, ax = picture(4.05)
     fig.subplots_adjust(left=0.078, right=0.97, top=0.82, bottom=0.176)
     title(ax, "Difference in months lived")
-    x = np.sort(np.r_[np.linspace(*g["limits"], 220), 0])
+    x = np.sort(np.r_[np.linspace(*g["limits"], 220), g["reference"]])
     mu, lo, hi = fitted(r, x)
     shade = ax.fill_between(x, lo, hi, color=BAND, alpha=0.94, label="Approx. 95% band")
     line_zero(ax)
     (y,) = ax.plot(
-        x, x * r["model"]["straight"], lw=1.7, color=PURPLE, ls=(0, (5, 3)), label="Straight line"
+        x,
+        (x - g["reference"]) * r["model"]["straight"],
+        lw=1.7,
+        color=PURPLE,
+        ls=(0, (5, 3)),
+        label="Straight line",
     )
     (main,) = ax.plot(x, mu, lw=2.5, color=TEAL, label="Curve")
     ax.legend(
@@ -197,13 +188,11 @@ def curve(directory, r, g):
     for a, v in g["thresholds"].items():
         ax.plot(int(a), v["delta"], "o", ms=7.5, mec="white", mew=1, color=TEAL)
     ax.set(
-        xticks=range(-20, 21, 5),
-        xlim=(-24, 24),
-        yticks=range(-8, 5, 2),
+        xticks=range(20, 71, 5),
+        xlim=g["limits"],
         ylim=(min(lo.min() - 0.3, -8.2), max(hi.max() + 0.3, 3.3)),
     )
-    ax.xaxis.set_major_formatter(FuncFormatter(lambda v, _p: signed(v, 0)))
-    ax.set_xlabel("Grip above or below the age average (kgf)", labelpad=9, fontsize=11)
+    ax.set_xlabel("Grip strength (kgf)", labelpad=9, fontsize=11)
     save(fig, directory / "grip-curve.png")
 
 
@@ -281,7 +270,7 @@ def grip_scores(directory, e):
     from .rms import curve as score_at
 
     m = e.rows[53, 1]["model"]
-    c = score_at(m, age=40)
+    c = score_at(m)
     fig, axes = picture(2.75, 1, 2)
     fig.subplots_adjust(left=0.07, right=0.974, top=0.785, bottom=0.225, wspace=0.26)
     ax, bx = axes
@@ -297,7 +286,7 @@ def grip_scores(directory, e):
     bx.annotate(
         f"{point:.1f} kgf",
         xy=(point, c.at(point)),
-        xytext=(54, 0.27),
+        xytext=(54, 0.22),
         size=10,
         color=PURPLE,
         arrowprops=dict(color=PURPLE, arrowstyle="-", lw=0.9),
@@ -308,18 +297,19 @@ def grip_scores(directory, e):
     for axis in (ax, bx):
         axis.set_xlim(40, 70)
         axis.set_xticks(np.arange(40, 71, 5))
-        axis.set_xlabel("Grip at age 40 (kgf)", fontsize=10)
+        axis.set_xlabel("Grip strength (kgf)", fontsize=10)
     save(fig, directory / "grip-score.png")
 
 
 def rms_examples(directory, e):
-    """Close-ups at the same reference age, always marking the supported range."""
+    """Close-ups of the standardized loss, always marking the supported range."""
     from .records import SEX
     from .rms import curve as score_at
 
     grip_scores(directory, e)
+    extensions(directory, e)
     markers = [
-        (106, "Red cell distribution width", "%", 10.9, 13.4),
+        (106, "Red cell distribution width", "%", 10.3, 13.4),
         (1125, "C-reactive protein", "mg/L", 0, 5),
         (87, "HbA1c", "%", 3.6, 6.2),
         (109, "Serum creatinine", "mg/dL", 0.3, 1.5),
@@ -327,7 +317,7 @@ def rms_examples(directory, e):
     ]
     fig, axes = picture(13.6, 5, 2)
     fig.subplots_adjust(left=0.09, right=0.96, top=0.87, bottom=0.058, hspace=0.74, wspace=0.32)
-    fig.text(0.043, 0.97, "Loss scores at age 40", fontsize=18, weight="bold", color=INK)
+    fig.text(0.043, 0.97, "Age-standardized loss scores", fontsize=18, weight="bold", color=INK)
     fig.text(
         0.043,
         0.945,
@@ -341,10 +331,10 @@ def rms_examples(directory, e):
         for i, (k, label, unit, lo, hi) in enumerate(markers):
             ax = axes[i, col]
             m = e.rows[k, s]["model"]
-            c = score_at(m, age=40)
+            c = score_at(m)
             a, b = c.minimum()
             left, right = c.x[[0, -1]]
-            assert max(lo, left) <= a <= min(hi, right)
+            lo, hi = min(lo, a - 0.06 * (hi - lo)), max(hi, b + 0.06 * (hi - lo))
             x = np.unique(np.r_[np.linspace(max(lo, left), min(hi, right), 360), a, b])
             z = c.at(x)
             outer = a == left or b == right
@@ -381,7 +371,7 @@ def rms_examples(directory, e):
             ax.text(
                 0,
                 1.012,
-                ("Lower edge" if outer else "Minimum")
+                ("Lower edge" if a == left else "Upper edge" if b == right else "Minimum")
                 + f"  {a:.2f}"
                 + ("" if unit == "%" else " ")
                 + unit,
@@ -395,8 +385,78 @@ def rms_examples(directory, e):
     fig.text(
         0.045,
         0.013,
-        "Vertical axes show scores in months. Gray areas lie outside the fitted or quantified range.",
+        "Vertical axes show scores in months. Gray areas lie outside the quantified range.",
         fontsize=10,
         color=SLATE,
     )
     save(fig, directory / "rms.png")
+
+
+def extensions(directory, e):
+    """Separate extrapolations visually and compare with tangent variance alone."""
+    from .rms import curve as score_at
+
+    fig, axes = picture(6.85, 2, 2)
+    fig.subplots_adjust(left=0.073, right=0.97, top=0.775, bottom=0.13, hspace=0.65, wspace=0.24)
+    fig.text(
+        0.05, 0.95, "What the data can tell us at the edges", fontsize=16, weight="bold", color=INK
+    )
+    fig.text(
+        0.05,
+        0.906,
+        "Men   /   Loss scores in months. Each panel has its own scale.",
+        fontsize=10.5,
+        color=SLATE,
+    )
+    examples = {}
+    for ax, (k, title_, lo, hi) in zip(
+        axes.flat,
+        [
+            (106, "RDW (%)", 1, 14),
+            (106, "RDW (%)   /   detail", 9, 12.5),
+            (1125, "C-reactive protein (mg/L)", 0.001, 0.5),
+            (53, "Grip strength (kgf)", 30, 100),
+        ],
+        strict=True,
+    ):
+        m = e.rows[k, 1]["model"]
+        r = m["rms"]
+        a, b = r["bounds"]
+        if k not in examples:
+            model = dict(m, rms=dict(r, diffusion=dict(r["diffusion"], tau2=0.0)))
+            full = (min(a, lo), max(b, hi))
+            examples[k] = score_at(m, extend=full), score_at(model, extend=full)
+        c, tangent = examples[k]
+        edge = a if lo < a else b
+        inside = np.linspace(max(lo, a), min(hi, b), 350)
+        outside = np.linspace(lo, a, 400) if lo < a else np.linspace(b, hi, 400)
+        ax.axvspan(outside[0], outside[-1], color="#f5f0e7", lw=0, zorder=-2)
+        ax.axvline(edge, color=MUTED, lw=0.9, ls=(0, (3, 3)))
+        (old,) = ax.plot(outside, tangent.at(outside), color=AMBER, lw=2.1, ls=(0, (4, 2)))
+        (ext,) = ax.plot(outside, c.at(outside), color=PURPLE, lw=2.0)
+        (obs,) = ax.plot(inside, c.at(inside), color=TEAL, lw=2.4)
+        ax.plot(edge, c.at(edge), "o", color=TEAL, ms=6, mec="white", zorder=5)
+        ax.set_xlim(lo, hi)
+        ax.margins(y=0.1)
+        ax.locator_params(axis="x", nbins=5)
+        ax.locator_params(axis="y", nbins=5)
+        title(ax, title_)
+    fig.legend(
+        [obs, ext, old],
+        ["Measured range", "Extrapolation", "Without extra uncertainty"],
+        loc="upper left",
+        bbox_to_anchor=(0.037, 0.897),
+        ncols=3,
+        frameon=False,
+        labelcolor=SLATE,
+        fontsize=10,
+        handlelength=2.4,
+    )
+    fig.text(
+        0.05,
+        0.038,
+        "The dot marks the last quantified reading. For CRP the two extrapolations overlap.",
+        fontsize=10,
+        color=SLATE,
+    )
+    save(fig, directory / "extensions.png")

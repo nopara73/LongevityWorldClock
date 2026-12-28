@@ -16,7 +16,7 @@ from paper.text import DIRECTION, screening_readme
 
 from . import articles, browser, figures, guidelines, notes, paper
 from .records import HTML, PDF, Evidence, probability, verdict
-from .results import CATALOGUE, DATA, HERE
+from .results import CATALOGUE, DATA, HERE, SHARED
 from .review import QUESTION
 from .verify import full_check
 
@@ -182,28 +182,21 @@ def comparison(e):
 
     old_tests = {(r["metric"], r["sex"]): r for r in prior["tests"]}
     assert old_tests.keys() == e.rows.keys()
-    # The post-search transformation cannot alter any monthly statistic or screen.
-    assert (
-        snapshot("research/results/months.jsonl").splitlines()
-        == (DATA / "months.jsonl").read_text("utf8").splitlines()
-    )
+    changes = {"shifted": 0, "lost": 0, "added": 0, "total": 0}
     for key, earlier in old_tests.items():
         now = e.rows[key]
-        assert all(
-            now.get(field) == earlier.get(field)
-            for field in ("n", "deaths", "seed", "tested", "exchange", "delayed", "unavailable")
-        )
-        assert bool(now.get("winning")) == bool(earlier.get("winning"))
-        assert all(
-            now.get(f) == earlier.get(f) for f in ("p", "q", "exceed", "draws", "predicts", "mc")
-        )
-        if now.get("winning"):
-            assert all(
-                now["winning"][f] == earlier["winning"][f] for f in ("month", "stat", "n", "deaths")
-            )
+        assert all(now.get(f) == earlier.get(f) for f in ("n", "deaths", "seed", "delayed"))
+        if key[0] in SHARED:
+            continue
+        changes["total"] += 1
+        if now.get("winning") and earlier.get("winning"):
+            changes["shifted"] += now["winning"]["month"] != earlier["winning"]["month"]
+        elif now.get("winning"):
+            changes["added"] += 1
+        elif earlier.get("winning"):
+            changes["lost"] += 1
         if now.get("model"):
-            assert now["model"]["smooth"] == earlier["model"]["smooth"]
-            assert "rms" in now["model"]
+            assert "age_marker" not in now["model"] and "diffusion" in now["model"]["rms"]
     prior_receipts = {
         r["receipt"]
         for file in ("judgments", "repeat")
@@ -226,7 +219,6 @@ def comparison(e):
             else:
                 revised.add(k)
                 assert record["receipt"] not in prior_receipts
-    changed_names = ", ".join(e.mark(k) for k in sorted(revised)) or "None"
     assert counts == [e.count(i)["either"] for i in range(1, 11)]
     rows = [
         f"# Screening changes from {previous} to {e.tag}",
@@ -248,11 +240,13 @@ def comparison(e):
             "",
             f"These columns compare editions. Step 11 supplied the same {len(old_tests)} sex-specific records with the same participants. Each sex counts the waist-to-height ratio and relative fat mass as a single test.",
             "",
-            "Both editions apply the same shape restriction to every month and every shuffle. We verified identical monthly results, original splines, permutation counts, p-values and q-values.",
+            "Both editions allow at most one survival peak. We fitted the actual reading alongside age at every month and in every shuffle. The earlier fit used the distance from the expected reading at each age. This changes the test itself.",
             "",
-            "After selecting the duration we calculated bounded root mean square loss and removed extra turns. Step 13 uses survival comparisons within quantifiable limits. [Scores and assay limits](rms.md) · [Calculation](methods.md#scoring-uncertain-estimates)",
+            f"Across {changes['total']} separate tests, {changes['shifted']} moved to a different duration, {changes['lost']} lost all estimable months and {changes['added']} gained an estimable month. A change of duration can change which participants contribute to the fitted curve.",
             "",
-            f"Of {len(plan)} [recommendation comparisons](medical.md), {len(plan) - len(revised)} had identical inputs and retained both independent readings. We requested two new readings for {changed_names}. [Agreement](agreement.md) · [Prior primary readings]({BASE}/blob/{previous}/research/judgments.jsonl) · [Prior repeats]({BASE}/blob/{previous}/research/repeat.jsonl)",
+            "We averaged the fitted loss over the same ages for every reading and allowed for uncertainty in the slope beyond the quantified range. [Scores and assay limits](rms.md) · [Calculation](methods.md#scoring-uncertain-estimates)",
+            "",
+            f"Of {len(plan)} [recommendation comparisons](medical.md), {len(plan) - len(revised)} had identical inputs and retained both independent readings. We requested two new readings for the other {len(revised)}. [Agreement](agreement.md) · [Prior primary readings]({BASE}/blob/{previous}/research/judgments.jsonl) · [Prior repeats]({BASE}/blob/{previous}/research/repeat.jsonl)",
             "",
         ]
     )
@@ -262,7 +256,7 @@ def comparison(e):
             "",
             "The arrows run from the first edition in the table to the second. The p-value accounts for searching months. The q-value also accounts for testing other biomarkers. A dash at Step 13 means the test stopped at Step 12.",
             "",
-            "The survival evidence changed only where laboratory reporting limited a numerical comparison. The loss score does not supply medical evidence.",
+            "Step 13 compares the supported survival relationship within the quantified range with recommendations. An extrapolation or change in the loss score alone cannot cause a conflict.",
             "",
         ]
     )
@@ -300,7 +294,7 @@ def comparison(e):
                 curve,
                 pair(lambda r: (r["winning"] or {}).get("month", "—")),
                 pair(lambda r: probability(r["p"])),
-                pair(lambda r: probability(r["q"])),
+                pair(lambda r: probability(r["q"]) if r["p"] is not None else "—"),
                 pair(lambda r: verdict(r, 12)),
                 status,
             ]
@@ -403,6 +397,7 @@ def check_scope(e, contents, prior, directory=ROOT):
     assert "### Scoring uncertain estimates" in contents["research/methods.md"]
     assert "## Assay resolution" in contents["research/rms.md"]
     assert (directory / "research/figures/rms.png").is_file()
+    assert (directory / "research/figures/extensions.png").is_file()
     for key in ["screen", "direction"]:
         assert "### Painful losses" in contents[f"docs/{key}.md"]
     direct = contents["docs/direction.md"]
@@ -493,6 +488,7 @@ def publish(out, meta, write=False):
             *pages,
             "research/release.json",
             "research/figures/rms.png",
+            "research/figures/extensions.png",
             *(f"research/figures/grip-{v}.png" for v in ASSETS),
         ]
     )

@@ -4,7 +4,6 @@ import numpy as np
 
 from .context import COUNTS, names
 from .curves import predictions
-from .implications import expected
 from .records import SEX
 from .results import SHARED
 from .rms import curve, domain, illustration, mean_se
@@ -25,19 +24,21 @@ def zoom(x, best):
     return max(lo - margin, a), min(hi + margin, b)
 
 
-def view(m, age, limits):
-    score = curve(m, age=age)
+def view(m, limits):
+    score = curve(m)
     best = score.minimum(limits)
     lo, hi = limits
+    spread = m["cuts"][6] - m["cuts"][2]
     low, high = zoom(limits, best)
+    if spread > 0:
+        low, high = max(low, best[0] - spread), min(high, best[1] + spread)
     x = np.unique(np.r_[np.linspace(lo, hi, 181), np.linspace(low, high, 101), best])
-    loss, se = mean_se(m, x, age=age)
+    loss, se = mean_se(m, x)
     raw = np.interp(x, score.x, score.raw)
     table = np.column_stack([x, score.at(x), raw, loss, se])
     if not np.isfinite(table).all():
         raise ValueError("Missing score")
     return dict(
-        age=age,
         bounds=limits,
         best=best,
         focus=[low, high],
@@ -50,88 +51,69 @@ def plots(m):
     r = m["rms"]
     bounds = illustration(m)
     if not bounds:
-        return {"unavailable": r["summary"]["unavailable"]}
-    age = r["illustration"]["age"]
-    a = expected(m, age)
+        return {"unavailable": "No comparison within the quantified central range."}
+    a = m["smooth"]["reference"]
     lo, hi = bounds
     ref = float(np.clip(a, lo, hi))
     c = m["smooth"]
-    xx = np.unique(
-        np.r_[np.linspace(lo, hi, 181), ref, a + np.asarray(m["cuts"]), a + np.asarray(c["x"])]
-    )
+    xx = np.unique(np.r_[np.linspace(lo, hi, 181), ref, np.asarray(m["cuts"]), np.asarray(c["x"])])
     xx = xx[(xx >= lo) & (xx <= hi)]
-    base = np.clip(ref - a, c["x"][0], c["x"][-1])
-    mu, lower, upper = predictions(c, xx - a, base)
+    mu, lower, upper = predictions(c, xx, ref)
     table = np.column_stack([xx, mu, lower, upper])
     if not np.isfinite(table).all():
         raise ValueError("Missing contrast")
-    scores = [view(m, age, bounds)]
-    if age != 40 and m["age_knots"][0] <= 40 <= m["age_knots"][-1]:
-        aa, bb = domain(m, 40)
-        if aa < bb:
-            scores.append(view(m, 40, (aa, bb)))
     return dict(
-        age=age,
         reference=ref,
         typical=a == ref,
         flags=r["assay"]["flagged"],
         minimum=r["assay"]["minimum"],
         curve=table.round(10).tolist(),
-        scores=scores,
+        score=view(m, domain(m)),
     )
 
 
 def worked(e):
     """Evaluate a fixed, reproducible example independent of which markers pass."""
     m = e.rows[53, 1]["model"]
-    c = curve(m, age=40)
-    return c, mean_se(m, 45, age=40)
+    c = curve(m)
+    return c, mean_se(m, 45)
 
 
 def low_examples(e):
-    """Show how the bounded mean and uncertainty affect the low ends in the figure."""
-    age = 40
-    rdw = e.rows[106, 1]["model"]
-    crp = e.rows[1125, 1]["model"]
-    r = curve(rdw, age=age)
-    c = curve(crp, age=age)
-    first, last = r.minimum()
-    floor = float(c.x[0])
-    at = round(first, 2)
-    t = rdw["rms"]["month"]
-    y = t - float(mean_se(rdw, 11.2, age=age)[0])
-    if not (11.2 < at < 12 and first == last and y > t and c.minimum() == [floor, floor]):
-        raise ValueError("Review the low-end examples against the new fitted curves")
+    """Illustrate uncertainty beyond the observed range without assigning targets."""
     lines = [
         "",
-        "### Why the lowest score can move",
+        "### What happens beyond the last measurement?",
         "",
-        f"At an RDW of 11.2%, the survival curve for men aged {age} predicts **{y:.1f} months lived out of {t}**. "
-        "That is impossible. The regression can overshoot because it has no upper bound on time lived.",
+        "Extending the last slope assumes the curve never bends again. We estimate how much the slope varies in the data. We use that estimate to add uncertainty with distance outside the measured range.",
         "",
-        "For scoring, we keep only plausible losses, from zero to the length of follow-up. "
-        "The standard error shows how uncertain the fitted mean is. A larger error can leave more room for loss even at a favorable reading.",
+        "These examples use men’s data. For each biomarker the first row is the lowest quantified value. The next rows are extrapolations. The final column includes the extra uncertainty and the restriction to one minimum.",
         "",
-        "| Reading | Follow-up, months | Fitted months lived | Standard error, months | Bounded score |",
-        "|---|---:|---:|---:|---:|",
+        "| Reading | Evidence | Months lost on the fitted line | Sampling error | Extra uncertainty | Score |",
+        "|---|---|---:|---:|---:|---:|",
     ]
-    for m, fitted, label, unit, points in (
-        (rdw, r, "RDW", "%", [11.2, at, 12]),
-        (crp, c, "CRP", " mg/L", [floor, round(floor + 0.1, 2)]),
+    for k, label, unit, values in (
+        (106, "RDW", "%", [10.0, 8.0, 1.0]),
+        (1125, "CRP", " mg/L", [0.1, 0.001]),
     ):
-        duration = m["rms"]["month"]
-        loss, se = mean_se(m, points, age=age)
-        for x, value, error in zip(points, duration - loss, se, strict=True):
+        m = e.rows[k, 1]["model"]
+        a, b = domain(m)
+        x = np.array([a] + [v for v in values if v < a])
+        c = curve(m, extend=(x.min(), b))
+        loss, total = mean_se(m, x, extrapolate=True)
+        extra = np.sqrt(m["rms"]["diffusion"]["tau2"] * (a - x) ** 3 / 3)
+        sampling = np.sqrt(np.maximum(0, total**2 - extra**2))
+        for i, v in enumerate(x):
             lines.append(
-                f"| {label} {x:.2f}{unit} | {duration} | {value:.2f} | {error:.2f} | {float(fitted.at(x)):.3f} |"
+                f"| {label} {v:g}{unit} | {'Measured edge' if not i else 'Extrapolation'} | "
+                f"{loss[i]:.3f} | {sampling[i]:.3f} | {extra[i]:.5g} | {c.at(v):.3f} |"
             )
-    lines.extend(
-        [
-            "",
-            f"The lowest RDW score occurs near **{at:.2f}%**. The CRP score reaches its minimum at **{floor:g} mg/L**, "
-            "the lowest quantified reading. Neither comparison establishes that the minimum is healthier than nearby readings.",
-        ]
-    )
+    lines += [
+        "",
+        "The two errors are in months. We add their variances before scoring. A small extrapolation can still score well. The fitted line and its uncertainty both depend on assumptions outside the data. We exclude these extensions from the minima below and from the check against recommendations.",
+        "",
+        "![Measured and extrapolated loss scores for RDW, CRP and grip](figures/extensions.png)",
+    ]
     return lines
 
 
@@ -152,9 +134,9 @@ def table(e):
         "",
         f"Open a measurement to explore the two curves separately. The tables cover {len(cases)} sex-specific results, including {shared} relative fat mass entries that share a fit with waist-to-height ratio. For the other {missing}, we had [no estimable duration](decisions.md). Passing the mortality test was never a condition for drawing a curve.",
         "",
-        f"After accounting for uncertainty, we removed extra turns in {moved} of the {len(cases)} scores at the reference ages below (largest adjustment above one billionth of a month). The score can decline and rise once. Either side can be flat or absent.",
+        f"After accounting for uncertainty, we removed extra turns in {moved} of the {len(cases)} scores (largest adjustment above one billionth of a month). The score can decline and rise once. Either side can be flat or absent.",
         "",
-        "The minimum is the lowest score in the displayed range. An **edge** means the data stop there. Close scores need not represent distinguishable survival times. The units are months on a scoring scale, so scores for different follow-up durations cannot be compared directly.",
+        "The minimum is the lowest score between the smallest and largest quantified readings. An **edge** marks one of those limits. Close scores need not represent distinguishable survival times. The units are months on a scoring scale, so scores for different follow-up durations cannot be compared directly.",
         "",
         "[Calculation](methods.md#scoring-uncertain-estimates) · [Men](#men) · [Women](#women) · [Assay resolution](#assay-resolution) · [Step 12](../docs/screen.md)",
         "",
@@ -175,16 +157,30 @@ def table(e):
     lines.extend(
         [
             "",
-            "## Five examples at age 40",
+            "## Five examples",
             "",
-            "These curves use the fitted range of deviations from the age average, bounded by quantified readings across the sample. The figures below the graph use a narrower, local range around the age shown in each row. The reference age matters because the same reading can be unusual at one age and typical at another.",
+            "Each panel shows a close-up. We average over the same people’s ages at every reading. The score of a given reading is the same at every age within each sex.",
             "",
-            "![Scores for five biomarkers in men and women at age 40](figures/rms.png)",
+            "![Scores for five biomarkers in men and women](figures/rms.png)",
             "",
             "A minimum can fall between two attainable readings. An asterisk marks a test scored in whole numbers. Relative fat mass is shown on the waist-to-height ratio scale used for fitting.",
             *low_examples(e),
         ]
     )
+    boundary = [
+        f"{e.mark(k, sex=s)} ({SEX[s].lower()})"
+        for k, s, m in cases
+        if m["rms"]["diffusion"].get("boundary")
+    ]
+    if boundary:
+        lines.extend(
+            [
+                "",
+                "The extrapolation model reached its [zero-noise limit](reproduce.md#recreate-the-loss-score) for "
+                + ", ".join(boundary)
+                + ". These extensions are especially uncertain. The limit says nothing about the accuracy of the laboratory test.",
+            ]
+        )
     flags = [
         "",
         "## Assay resolution",
@@ -201,7 +197,7 @@ def table(e):
             "",
             f"## {sex}",
             "",
-            "| Measurement | Age | Range shown | Unit | Minimum at | Score |",
+            "| Measurement | Months | Quantified range | Unit | Minimum at | Score |",
             "|---|---:|---|---|---|---:|",
         ]
         for k, s, m in cases:
@@ -212,10 +208,10 @@ def table(e):
             if k in COUNTS:
                 title += "\\*"
             unit = e.unit(k)
-            age = r["illustration"]["age"]
+            months = r["month"]
             q = r["summary"]
             if "unavailable" in q:
-                lines.append(f"| {title} | {age:g} | No quantified interval | {unit} | — | — |")
+                lines.append(f"| {title} | {months} | No quantified interval | {unit} | — | — |")
             else:
                 label = {
                     "low": " (lower edge)",
@@ -224,7 +220,7 @@ def table(e):
                     "flat": " (flat)",
                 }[q["kind"]]
                 lines.append(
-                    f"| {title} | {age:g} | {span(*q['bounds'])} | {unit} | {span(*q['best'])}{label} | {number(q['score'])} |"
+                    f"| {title} | {months} | {span(*q['bounds'])} | {unit} | {span(*q['best'])}{label} | {number(q['score'])} |"
                 )
             for entry in r["assay"]["groups"]:
                 ingredient = entry["input"]

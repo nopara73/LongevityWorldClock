@@ -89,8 +89,10 @@ def source_text(claim, cases, sources):
         ]
         ctx = c["context"]
         units = c.get("comparison_unit", "the units above")
+        # Reconstruct earlier frozen prompts byte for byte during verified replay.
+        reference = f"age {ctx['age']:g} illustration, " if "age" in ctx else ""
         lines.append(
-            f"{LABELS[c['sex']]}, age {ctx['age']:g} illustration, {', '.join(ctx['settings'])}. Supported comparisons toward longer survival in {units}: "
+            f"{LABELS[c['sex']]}, {reference}{', '.join(ctx['settings'])}. Supported comparisons toward longer survival in {units}: "
             + (" / ".join(arms) or "none")
             + "."
         )

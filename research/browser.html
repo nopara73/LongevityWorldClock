@@ -88,7 +88,6 @@ dd{font-size:clamp(20px,2.4vw,29px);font-variant-numeric:tabular-nums;line-heigh
 .curveTools b,.minimum{color:var(--accent)}
 .curveTools button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:white}
 .curveTools button#zoom{margin-inline-start:auto}
-.curveTools .ageToggle{display:flex;gap:5px}
 #scoreValue{font-size:14px}
 .scoreLine{display:inline-block;vertical-align:middle;width:22px;margin-right:4px;border-top:2px dashed #ae5915}
 .fig{margin:12px 0 7px;display:block;width:100%;height:auto;overflow:visible;touch-action:pan-y}
@@ -340,28 +339,27 @@ function illustrations(m,v){
  const g=v.graph,unit=esc(m.unit);
  if(g.unavailable)return `<p class="explain">${esc(g.unavailable)}</p>`;
  const flags=g.flags?`<p class="explain">${g.minimum!=null?"The lowest quantifiable reading was "+reading(g.minimum,unit)+". ":""}${fmt(g.flags)} records had confirmed or possible reporting codes. They counted in the analysis but cannot establish where a numerical minimum lies. ${link(E.source+"research/rms.md#assay-resolution","Assay limits ↗")}</p>`:"";
- const ages=g.scores.length===1?"":`<span class="ageToggle">${g.scores.map((q,i)=>`<button type="button" data-ref="${i}" aria-pressed="${i===0}">Age ${q.age}</button>`).join("")}</span>`;
  return `<div class="section"><h3>Difference in months lived</h3><span class="small"><span class="mark"></span>Approx. 95% band</span></div>
- <p class="subtle">A comparison over ${v.w.month} months at age ${g.age}. Zero marks the estimated survival of people with ${g.typical?"the age average of ":""}${reading(g.reference,unit)}.</p>
+ <p class="subtle">Over ${v.w.month} months we compare every reading with ${g.typical?"the median of ":""}${reading(g.reference,unit)}.</p>
  ${graph("curve","Difference in months lived at each reading")}
  <p class="caption">Move over a curve or use the arrow keys to compare readings. The band describes uncertainty in the difference at the selected follow-up.</p>
  <p>After allowing for age, the survival curve explained <b>${pc(v.w.partial,3)}</b> of the remaining variation in months lived. A straight line explained ${pc(v.w.line,3)}.</p>
- <p class="subtle">Total R² was ${pc(v.w.r2_age)} with age alone and ${pc(v.w.r2)} after adding the curve. We allowed a bend at each of ${fmt(v.knots)} distinct adjusted readings. Survival could rise, fall, flatten or peak once.</p>
+ <p class="subtle">Total R² was ${pc(v.w.r2_age)} with age alone and ${pc(v.w.r2)} after adding the curve. We allowed a bend at each of ${fmt(v.knots)} distinct readings. Survival could rise, fall, flatten or peak once.</p>
  ${flags}
  <div class="chapter"><h3>Loss score after accounting for uncertainty</h3>
- <p class="subtle">A lower score means less estimated time lost after allowing for uncertainty. We score possible losses from 0 to ${v.w.month} months. A negative fitted loss means the curve predicts more time than the study allowed. The score stays within the limits.</p>
- <div class="curveTools">${ages}<button type="button" id="zoom" aria-pressed="false" aria-controls="score">Zoom to minimum</button></div>
+ <p class="subtle">We use the same mix of ages at every reading. Lower scores mean less estimated time lost after allowing for uncertainty. Possible losses run from 0 to ${v.w.month} months.</p>
+ <div class="curveTools"><button type="button" id="zoom" aria-pressed="false" aria-controls="score">Zoom to minimum</button></div>
  <p class="minimum" id="minimum"></p>
  ${graph("score","Bounded loss score at each reading")}
  <p class="small" id="correction"></p>
- <p class="caption">The minimum depends on the age and range shown. It cannot establish a health target. ${link(E.source+"research/rms.md","Calculation and all minima ↗")}</p></div>`;
+ <p class="caption">We mark the lowest score within the quantified range. A minimum at the edge cannot tell us what happens beyond it. ${link(E.source+"research/rms.md","Calculation and all minima ↗")}</p></div>`;
 }
 function drawScores(m,g){
- const q=g.scores[+($("details").querySelector("button[data-ref][aria-pressed=true]")?.dataset.ref||0)];
+ const q=g.score;
  const focus=$("zoom").getAttribute("aria-pressed")==="true";
  const [a,b]=q.best, [lo,hi]=q.bounds, edge=a===lo&&b===hi?"flat throughout":a===lo?"lower edge":b===hi?"upper edge":"within range";
- $("minimum").textContent="Age "+q.age+" · Minimum "+(a===b?"":pretty(a)+" to ")+reading(b,m.unit)+" ("+edge+")";
- $("correction").innerHTML=(q.moved>1e-9?'<span class="scoreLine"></span>Before removing extra turns. The two lines overlap where the score stayed the same. ':"")+(q.age===g.age?"Shown within the local range around this age.":"Shown over the fitted range, bounded by quantified readings across all ages.");
+ $("minimum").textContent="Minimum "+(a===b?"":pretty(a)+" to ")+reading(b,m.unit)+" ("+edge+")";
+ $("correction").innerHTML=(q.moved>1e-9?'<span class="scoreLine"></span>Before removing extra turns. The two lines overlap where the score stayed the same. ':"")+"Scores use the original units at all ages. The lowest score is not a clinical target.";
  const points=focus?q.rows.filter(r=>r[0]>=q.focus[0]-1e-9&&r[0]<=q.focus[1]+1e-9):q.rows;
  chart("score",points,false,"Reading ("+m.unit+")",r=>`${reading(r[0],m.unit)} · Score ${pretty(r[1])} · Mean loss ${pretty(r[3])} mo · Standard error ${pretty(r[4])} mo`,q)
 }
@@ -394,7 +392,7 @@ function details(m){
  <p class="caption">The monthly R² values describe the two-term regression used in the search. We fit the flexible curve above only at the selected duration.</p>
  <div class="scroller"><table><thead><tr><th>Month</th><th>People</th><th>Deaths</th><th>Lost</th><th>Partial R²</th><th>Statistic</th></tr></thead><tbody>${v.months.map(a=>`<tr class="${a[0]===w.month?'best':''}"><td>${a[0]}</td><td>${fmt(a[1])}</td><td>${fmt(a[2])}</td><td>${fmt(a[3])}</td><td>${num(a[4],3)}%</td><td>${num(a[5])}</td></tr>`).join("")}</tbody></table></div>
  </details>
- <p>We shuffled age-adjusted readings in groups, then refitted every month. <b>${fmt(v.exceed)} of ${fmt(v.draws)}</b> shuffled searches equaled or exceeded the observed statistic. Counting the observed result gives p = ${prob(v.p)}.</p>
+ <p>We shuffled groups of readings while preserving the age trend, then refitted every month. <b>${fmt(v.exceed)} of ${fmt(v.draws)}</b> shuffled searches equaled or exceeded the observed statistic. Counting the observed result gives p = ${prob(v.p)}.</p>
  <p>After correcting for the other biomarkers, <b>q = ${prob(v.q)}</b>. We required q ≤ 0.05.</p>
  ${v.exchange.exact?"<p class='caption'>We used every possible assignment.</p>":`<p class="caption">Simulation uncertainty for q · ${prob(v.mc[0])} to ${prob(v.mc[1])}. ${v.mc[0]<=.05&&v.mc[1]>=.05?"A different set of shuffles could change the decision.":""}</p>`}
  ${v.exchange.studies>1&&!v.exchange.between?"<p class='explain'>No groups of the same size could trade readings between study programs. The curve uses everyone, but this shuffle cannot test differences between programs.</p>":""}
@@ -427,7 +425,7 @@ function details(m){
  <div class="verdictGrid">${verdicts}</div>
  <p class="caption">The repeat agreed on ${scope.same_verdict} of ${scope.total} verdicts and ${scope.same_decision} of ${scope.total} decisions. ${link(E.source+"research/agreement.md","Compare both runs ↗")}</p>
  <details><summary>${names[side]} · Readings and uncertainty</summary>
- <p>${esc(q.measurement)} The example uses age ${q.reference_age_years}. The age reference is ${q.age_reference_reading} ${esc(q.unit)}. ${esc(q.relationship)}</p>
+ <p>${esc(q.measurement)} Both readings use the same distribution of ages. ${esc(q.relationship)}</p>
  <p class="subtle">Positive months favor the second reading. When the interval spans zero, the direction is uncertain.</p>
  <div class="scroller"><table aria-label="Fitted differences"><thead><tr><th>Readings (${esc(q.unit)})</th><th>Months</th><th>Approx. 95% interval</th></tr></thead><tbody>${rows.map(r).join("")}</tbody></table></div>
  <p class="caption">Each difference compares two fitted values over ${q.follow_up_months} months. ${link(E.source+"research/methods.md#translating-the-curve-into-readings","How we chose these readings ↗")}</p>
@@ -454,11 +452,6 @@ function details(m){
   zoomButton.textContent=on?"Show full range":"Zoom to minimum";
   redraw()
  }
- const ageButtons=$("details").querySelectorAll("button[data-ref]");
- ageButtons.forEach(btn=>btn.onclick=()=>{
-  ageButtons.forEach(b=>b.setAttribute("aria-pressed",String(b===btn)));
-  drawScores(m,v.graph)
- });
  const jump=$("details").querySelector(".jump");
  if(jump)jump.onclick=()=>{location.hash="#review/"+active+"/"+names[side].toLowerCase();$("details").scrollIntoView({block:"start"})};
  $("details").querySelectorAll("button[data-sex]").forEach(b=>b.onclick=()=>{side=+b.dataset.sex;details(m);sync();$("details").querySelector('[aria-pressed=true]').focus({preventScroll:true})});

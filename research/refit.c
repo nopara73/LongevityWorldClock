@@ -157,7 +157,6 @@ API int scan(int rows, int width, int n, int rank, int periods, int strata,
         const double *values=X+(size_t)r*width;
         double max=1e-10;
         for (int i=0;i<n;i++) { x[i]=values[ix[i]]; max=fmax(max,fabs(x[i])); }
-        adjust(x,n,qt,rank);
         double lo=x[0], hi=lo;
         for(int i=0;i<n;i++){ v[i]=x[i]; lo=fmin(lo,x[i]); hi=fmax(hi,x[i]); }
         if (hi-lo<=max*1e-10) continue;
@@ -165,15 +164,16 @@ API int scan(int rows, int width, int n, int rank, int periods, int strata,
         double l=quantile(v,0,mid,(n-1)*.005,z);
         double h=quantile(v,mid,n-1,(n-1)*.995,z);
         if (m-l<=1e-10*(hi-lo) || h-m<=1e-10*(hi-lo)) continue;
-        double s=1/(h-l),k=(m-l)*s, zero=bend(-l*s,k);
+        double s=1/(h-l),k=(m-l)*s, zero=bend(k,k);
         const double left=1/(3*k),right=1/(3*(1-k)),shift=(1+k)/3;
         for(int i=0;i<n;i++){
             double u=(x[i]-l)*s;
             double a=(u>0)?u:0,b=(u<1)?1-u:0;
             z[i]=((u<=k) ? a*a*a*left : (u-shift)+b*b*b*right)-zero;
-            x[i]*=s;
+            x[i]=u-k;
         }
-        /* The linear term is already orthogonal to the age basis. */
+        /* Fit the raw measurement spline jointly with the age terms. */
+        adjust(x,n,qt,rank);
         adjust(z,n,qt,rank);
         double xx=0, xz=0, zz=0;
         for(int i=0;i<n;i++){ xx+=x[i]*x[i]; xz+=x[i]*z[i]; zz+=z[i]*z[i]; }

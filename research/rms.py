@@ -6,59 +6,56 @@ from pathlib import Path
 
 import numpy as np
 from scipy.interpolate import CubicHermiteSpline, PchipInterpolator
+from scipy.optimize import isotonic_regression
 
 from lwc.files import read_json, write_json
 
 from .bounded import bounded_rms, interpolate, one_valley
-from .smoothing import age_mat
 
 POINTS = 2049
 
 
-def age_row(m, age):
-    if not m["age_knots"][0] - 1e-6 <= age <= m["age_knots"][-1] + 1e-6:
-        raise ValueError("Reference age outside the fitted range")
-    return age_mat([age], m["age_knots"])[0]
-
-
-def domain(m, age):
-    """Fitted deviation support intersected with quantifiable observed values."""
-    row = age_row(m, age)
-    mu = float(row @ m["age_marker"])
-    r = m["rms"]
-    a, b = r["bounds"]
-    return max(a, r["grid"][0] + mu), min(b, r["grid"][-1] + mu)
+def domain(m):
+    """Range of quantified readings at the selected follow-up."""
+    return tuple(m["rms"]["bounds"])
 
 
 def illustration(m):
-    """Support near the reference age. Use only a subset when drawing the graph."""
-    r = m["rms"]
-    ctx = r["illustration"]
-    lo, hi = domain(m, ctx["age"])
-    if r["local"] is None:
-        return None
-    a, b = ctx["bounds"]
-    low = max(a, lo, r["local"][0])
-    high = min(b, hi, r["local"][1])
+    """Only the data-supported central range enters medical comparisons."""
+    lo, hi = domain(m)
+    a, b = m["rms"]["illustration"]["bounds"]
+    low, high = max(a, lo), min(b, hi)
     return (low, high) if low < high else None
 
 
-def mean_se(m, readings, *, age):
-    """Estimated months lost and the sampling error of this *full mean*."""
-    row = age_row(m, age)
+def mean_se(m, readings, *, extrapolate=False):
+    """Standardized months lost and uncertainty. Outside support requires opt-in.
+
+    Continue the fitted mean along the tangent at the last quantified
+    reading. The variance of that line includes the covariance of its level
+    and slope. The additional uncertainty from unknown curvature grows with
+    the cube of the distance from the boundary, in original units.
+    """
     x = np.asarray(readings, float)
-    lo, hi = domain(m, age)
+    lo, hi = domain(m)
     tol = 1e-12 * max(abs(lo), abs(hi), 1)
-    if not np.isfinite(x).all() or (x < lo - tol).any() or (x > hi + tol).any():
-        raise ValueError("Reading outside quantifiable or fitted support")
-    r = m["rms"]
-    c = m["smooth"]
-    z = np.clip(x - row @ m["age_marker"], r["grid"][0], r["grid"][-1])
-    mu = row @ r["origin"] - CubicHermiteSpline(c["x"], c["y"], c["slope"])(z)
-    design = np.array(r["influence"])
-    design[:, 1:] += np.asarray(r["rotation"]) @ row
-    se = np.linalg.norm(design, axis=1)
-    return mu, PchipInterpolator(r["grid"], se, extrapolate=False)(z)
+    if not np.isfinite(x).all():
+        raise ValueError("Expected finite readings")
+    if not extrapolate and ((x < lo - tol).any() or (x > hi + tol).any()):
+        raise ValueError("Reading outside quantified support")
+    r, c = m["rms"], m["smooth"]
+    z = np.clip(x, lo, hi)
+    mu = r["origin"] - CubicHermiteSpline(c["x"], c["y"], c["slope"])(z)
+    se = PchipInterpolator(r["grid"], r["se"], extrapolate=False)(z)
+    if extrapolate:
+        for j, boundary in enumerate((lo, hi)):
+            d = np.where(x < lo if j == 0 else x > hi, x - boundary, 0.0)
+            cov = np.asarray(r["covariance"][j])
+            tangent = cov[0, 0] + d * (2 * cov[0, 1] + cov[1, 1] * d)
+            extra = r["diffusion"]["tau2"] * abs(d) ** 3 / 3
+            mu = mu + d * r["slopes"][j]
+            se = np.where(d != 0, np.sqrt(np.maximum(0.0, tangent) + extra), se)
+    return mu, se
 
 
 @dataclass
@@ -83,24 +80,58 @@ class Score:
         return [float(np.clip(v, lo, hi)) for v in (a, b)]
 
 
-def curve(m, *, age, points=POINTS):
-    """Project before zooming. Never choose a split using the displayed window."""
-    a, b = domain(m, age)
+def tail(raw, anchor, can_fall):
+    """Project outward from an immovable measured endpoint."""
+    if can_fall:
+        y, _ = one_valley(raw)
+        mid = int(np.argmin(y))
+        if y[mid] < anchor:
+            y[: mid + 1] = np.minimum(y[: mid + 1], anchor)
+            return y
+    return np.maximum(anchor, isotonic_regression(raw).x)
+
+
+def curve(m, *, points=POINTS, extend=None):
+    """One score per reading. A plot extension cannot alter any measured score.
+
+    Always project the measured grid first. Extrapolations are optional.
+    A further decline can only continue a decline to a boundary. When the
+    measured optimum is interior, both outward continuations must rise or
+    stay flat. Interpolate each part separately to preserve the measured fit.
+    """
+    a, b = domain(m)
     if a >= b or points < 2:
-        raise ValueError("No estimable score interval at this age")
+        raise ValueError("No estimable score interval")
     x = np.linspace(a, b, points)
-    loss, se = mean_se(m, x, age=age)
+    loss, se = mean_se(m, x)
     raw = bounded_rms(loss, se, m["rms"]["month"])
     y, split = one_valley(raw)
-    return Score(x, loss, se, raw, y, split, interpolate(x, y))
+    spline = interpolate(x, y)
+    if extend is not None:
+        low, high = extend
+        if not np.isfinite([low, high]).all() or low > a or high < b:
+            raise ValueError("Extension must include the quantified interval")
+        left = np.linspace(low, a, points)[:-1] if low < a else np.array([])
+        right = np.linspace(b, high, points)[1:] if high > b else np.array([])
+        enlarged = np.r_[left, x, right]
+        loss, se = mean_se(m, enlarged, extrapolate=True)
+        raw = bounded_rms(loss, se, m["rms"]["month"])
+        j = len(left)
+        if len(left):
+            v = tail(raw[:j][::-1], y[0], y[0] < y[-1] and y[0] == y.min())
+            y = np.r_[v[::-1], y]
+        if len(right):
+            v = tail(raw[j + points :], y[-1], y[-1] < y[j] and y[-1] == y.min())
+            y = np.r_[y, v]
+        out = interpolate(enlarged, y)
+        out.c[:, j : j + points - 1] = spline.c
+        x, spline, split = enlarged, out, int(np.argmin(y))
+    return Score(x, loss, se, raw, y, split, spline)
 
 
 def summary(m):
-    r = m["rms"]
-    span = illustration(m)
-    if span is None:
-        return dict(unavailable="No interval with quantifiable readings near this age.")
-    score = curve(m, age=r["illustration"]["age"])
+    span = domain(m)
+    score = curve(m)
     best = score.minimum(span)
     kind = (
         "flat"

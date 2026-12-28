@@ -55,7 +55,9 @@ def check_smooth(m, w):
     c = m["smooth"]
     x, y, slope = (np.asarray(c[key]) for key in ("x", "y", "slope"))
     assert x.shape == y.shape == slope.shape and np.all(np.isfinite(x + y + slope))
-    assert np.all(np.diff(x) > 0) and x[0] <= 0 <= x[-1] and abs(y[x == 0][0]) < 1e-8
+    assert "age_marker" not in m and c["reference"] == m["knots"][1]
+    assert np.all(np.diff(x) > 0) and abs(y[x == c["reference"]][0]) < 1e-8
+    np.testing.assert_allclose(np.array(c["nodes"])[[0, -1]], m["knots"][::2])
     assert c["max_error"] <= 5.0e-5 and c["feasibility"] <= 1.0e-4
     # For monotone cubic Hermite interpolation, both endpoint slopes
     # must stay in the same 0-to-three-times-secant box used on export.
@@ -76,9 +78,10 @@ def check_smooth(m, w):
         and 0 < c["multiplier_mc"][0] <= c["multiplier"] <= c["multiplier_mc"][1]
     )
     assert len(c["nodes"]) == len(c["pilot"]) == len(c["factor"])
-    mu, lo, hi = predictions(c, x)
+    central = (x >= c["nodes"][0]) & (x <= c["nodes"][-1])
+    mu, lo, hi = predictions(c, x[central])
     assert np.all(np.isfinite(lo + hi)) and np.all((lo <= mu) & (mu <= hi))
-    np.testing.assert_allclose(y, mu, atol=1e-8)
+    np.testing.assert_allclose(y[central], mu, atol=1e-8)
     for field in ("partial", "r2"):
         close(c[field], w[field])
     close(c["sse"], m["sse"])
@@ -86,7 +89,7 @@ def check_smooth(m, w):
 
 def check_score(m, w):
     """Replay the entire absolute-score calculation from the released aggregates."""
-    from .rms import POINTS, curve, illustration, summary
+    from .rms import POINTS, curve, domain
 
     r = m["rms"]
     grid = r["grid"]
@@ -94,18 +97,25 @@ def check_score(m, w):
     assert r["quantified"] + r["assay"]["flagged"] == w["n"]
     assert r["check_mean"] < 1e-5 and r["check_se"] < 1e-8
     assert np.all(np.diff(grid) > 0)
-    assert len(r["influence"]) == len(grid)
-    assert grid[0] == m["smooth"]["x"][0] and grid[-1] == m["smooth"]["x"][-1]
+    assert len(r["se"]) == len(grid) and min(r["se"]) >= 0
+    assert [grid[0], grid[-1]] == r["bounds"]
+    assert grid[0] >= m["smooth"]["x"][0] - 1e-9 and grid[-1] <= m["smooth"]["x"][-1] + 1e-9
+    d = r["diffusion"]
+    assert np.isfinite(d["tau2"]) and d["tau2"] >= 0 and d["df"] > 0
+    assert np.isfinite(d["noise"]) and d["noise"] >= 0
+    assert (d["noise"] == 0) == ("boundary" in d)
+    assert (d["gain"] is None) == (d.get("boundary") == "unbounded likelihood")
+    assert r["illustration"]["n"] == w["n"]
+    assert r["age_basis_mean"][0] == 1 and "age" not in r["illustration"]
+    for j in (0, -1):
+        close(r["covariance"][j][0][0], r["se"][j] ** 2)
+        assert np.linalg.eigvalsh(r["covariance"][j])[0] >= -1e-8
     saved = r["summary"]
-    if illustration(m) is None:
-        assert saved == summary(m) and "unavailable" in saved
-        return
-    c = curve(m, age=r["illustration"]["age"])
+    c = curve(m)
     assert np.isfinite(c.y).all() and c.y.min() >= 0 and c.y.max() <= w["month"] + 1e-10
     assert (c.se >= 0).all()
     assert saved["grid"] == POINTS
-    # The age fit uses a dot product. BLAS can differ by a few ulps at an endpoint.
-    bounds = illustration(m)
+    bounds = domain(m)
     np.testing.assert_allclose(saved["bounds"], bounds, atol=2e-12, rtol=2e-13)
     replay = {
         "best": c.minimum(bounds),
@@ -195,18 +205,20 @@ def worked_grip(r, g):
     assert sum(z["n"] for z in g["groups"]) == w["n"]
     assert sum(z["n"] for z in g["source"]) == w["n"]
     assert len(g["groups"]) == 5 and len(g["examples"]) == 2
-    for field in ("mean", "months"):
-        close(sum(z["n"] * z[field] for z in g["groups"]) / w["n"], 0.0, eps=1.0e-7)
+    close(sum(z["n"] * z["months"] for z in g["groups"]) / w["n"], 0.0, eps=1.0e-7)
+    assert np.all(np.diff([v["mean"] for v in g["groups"]]) > 0)
+    close(g["reference"], r["model"]["smooth"]["reference"])
     counts = g["counts"][str(t)]
     assert counts["early"] == r["earlier_excluded"]
     assert counts["equal"] == w["deaths"] - w["earlier"]
     assert counts["later"] + counts["alive"] + w["deaths"] == w["n"]
     for z in g["examples"]:
-        x, y = age_trends(r["model"], [z["age"]])
-        close(x[0], z["grip"])
-        close(y[0], z["months"])
+        x, y = age_trends(r["model"], g, [z["age"]])
+        close(x[0], z["weaker"])
+        close(y[0], z["stronger"])
+        close(y[0] - x[0], contrast(r["model"], r["critical"], 45, 30)["delta"])
     for x, q in list(g["thresholds"].items()) + [("tail", g["tail"])]:
-        u, v = (20.0, 10.0) if x == "tail" else (float(x), 0.0)
+        u, v = (65.0, 55.0) if x == "tail" else (float(x), g["reference"])
         for k, a in contrast(r["model"], r["critical"], u, v).items():
             close(q[k], a)
 

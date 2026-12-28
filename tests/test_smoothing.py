@@ -6,10 +6,10 @@ from scipy.interpolate import CubicHermiteSpline, make_smoothing_spline
 
 from research.calibrate import artificial
 from research.curves import mesh, pilot_influence, predictions, summary
-from research.fit import shape_score
+from research.fit import Set, marker, shape_score
 from research.implications import contrast, shape
 from research.search import collect, winner
-from research.smoothing import PENALTIES, Problem, constrained, solve
+from research.smoothing import PENALTIES, Problem, constrained, solve, subset
 
 
 def test_restricted_score_agrees_with_search_over_admissible_slopes():
@@ -44,6 +44,16 @@ def test_pilot_matches_independent_cubic_smoothing_spline():
         model.system(lam)
         model.solve()
         np.testing.assert_allclose(model.fit(probe), ref(probe), atol=1e-7)
+
+
+def test_confidence_grid_tolerates_only_basis_rounding():
+    x = np.arange(-4, 5) / 3
+    m = Problem(x, 2 * x + 1, np.ones((len(x), 1)))
+    m.system(0.01)
+    ends = x[[0, -1]]
+    np.testing.assert_allclose(pilot_influence(m, ends).T @ m.y, 2 * ends, atol=1e-9)
+    with pytest.raises(AssertionError):
+        pilot_influence(m, ends + 0.01)
 
 
 def test_tight_knots_and_strong_smoothing_keep_linear_trends_exact():
@@ -125,6 +135,20 @@ def test_only_monotonic_or_one_interior_survival_peak(mode):
     assert np.all(np.diff(np.sign(z[abs(z) > 1.0e-8])) <= 0)
 
 
+def test_nonlinear_terms_are_built_on_readings_before_joint_age_adjustment():
+    f = artificial(238)
+    f.value[:] = np.round(f.age * 0.4 + f.value, 1)
+    ids = np.arange(len(f))
+    fitted = Set(f, ids)
+    raw = marker(f.value, np.quantile(f.value, [0.005, 0.5, 0.995]))
+    np.testing.assert_allclose(fitted.x, raw - fitted.q @ (fitted.q.T @ raw))
+    train = ids % 5 != 0
+    p, z, _ = subset(f.age, f.value, f.time, train)
+    assert p.center == np.median(f.value[train])
+    np.testing.assert_allclose(z * p.norm + p.center, f.value)
+    assert len(p.ux) == len(np.unique(f.value[train]))
+
+
 def test_aggregate_readings_permit_paired_contrasts():
     f = artificial(225)
     w = max(collect(f)[0], key=lambda row: row["stat"])
@@ -156,6 +180,10 @@ def test_flat_shape_does_not_collapse_pilot_uncertainty():
     delta, lo, hi = predictions(flat, -1.0, 1.0)
     assert delta == 0 and lo < 0 < hi
     assert (lo, hi) == pytest.approx((-0.9, 1.5))
+    left, right = np.nextafter([-1.0, 1.0], [-np.inf, np.inf])
+    assert predictions(flat, left, right) == pytest.approx((delta, lo, hi))
+    with pytest.raises(ValueError, match="range"):
+        predictions(flat, 0, 1.0001)
 
 
 def test_every_measurement_has_a_protocol_and_a_review_label():
