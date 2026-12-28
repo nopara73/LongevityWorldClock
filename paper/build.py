@@ -12,7 +12,7 @@ from xml.etree import ElementTree
 import pypdfium2
 from pypdf import PdfReader
 
-from lwc import lock
+from lwc import update
 from lwc.files import ROOT, read_json, sha256
 from research import browser, guidelines, notes
 from research.records import HTML as SUPPLEMENT
@@ -94,7 +94,9 @@ def save_text(target, files):
     for path, source in files.items():
         dest = target / path
         dest.parent.mkdir(exist_ok=True, parents=True)
-        dest.write_text(source, encoding="utf-8", newline="\n")
+        body = source.encode("utf-8")
+        if not dest.is_file() or dest.read_bytes() != body:
+            dest.write_bytes(body)
 
 
 def verify_source_link(url, info, generated):
@@ -201,8 +203,7 @@ def main():
         "--release", action="store_true", help="Issue a new identity from GitHub Actions"
     )
     args = parser.parse_args()
-    lock.verify()
-    lock.verify_reference()
+    update.verify()
     from research.verify import full_check
 
     info = identify(args.release, args.preview)

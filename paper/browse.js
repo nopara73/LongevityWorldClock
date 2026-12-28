@@ -1168,20 +1168,46 @@ function evidenceFor(m, sex) {
     return explain("How closely did two methods agree?",
         `<p>${tex(method.label)}. We found ${fmt(q.paired)} people with both readings in development. Subtracting the first reading from the second gave a median difference of ${val(mid)} ${tex(m.unit)}. The middle 95% ran from ${val(lo)} to ${val(hi)}. ${docLink("methods","All paired comparisons")}</p>`);
 }
+function survivalGraphs(m, sex, v) {
+    const g = v.graph;
+    if (g.unavailable) return "<p>" + tex(g.unavailable) + "</p>";
+    const unit = m.metric === 6636 ? "waist / height" : v.unit;
+    const reading = x => val(x) + (unit === "%" ? "" : " ") + tex(unit);
+    const ref = g.typical ? "the age average of " : "";
+    const xlabel = "Reading (" + unit + ")";
+    const contrast = spark([2, 3, 1].map(i => ({
+        color: i === 1 ? "var(--accent)" : "#8fa8aa",
+        arr: g.curve.map(a => [a[0], a[i]]),
+    })), "Difference in months lived and approximate 95% limits", {
+        legend: false, xlabel, ylabel: "Difference in months lived",
+    });
+    const score = g.scores[0];
+    const loss = spark([{arr: score.rows.map(r => [r[0], r[1]])}], "Loss score after accounting for uncertainty", {
+        legend: false, xlabel, ylabel: "Loss score (months)",
+    });
+    const note = m.metric === 6636
+        ? "Relative fat mass is a reversible transformation of waist divided by height. The shared test uses that ratio. "
+        : m.metric === 864 ? "The inventory lists uric acid in µmol/L. The study and calculator use mg/dL. " : "";
+    const assay = g.flags
+        ? "<p>" + fmt(g.flags) + " readings had confirmed or possible reporting codes. "
+          + (g.minimum != null ? "The lowest quantifiable reading was " + reading(g.minimum) + ". " : "")
+          + "Values below the detection limit cannot locate a minimum.</p>"
+        : "";
+    return "<p>" + note + "At age " + g.age + ", zero on the vertical axis is the estimated time lived at "
+        + ref + reading(g.reference) + ". We compare each reading with that reference over "
+        + v.w.month + " months. The grey lines show approximate 95% limits.</p>" + contrast + assay
+        + explain("Loss score after accounting for uncertainty",
+            "<p>The score combines estimated months lost with uncertainty in that estimate at age "
+            + score.age + ". A lower score can reflect a smaller loss or a more precise estimate. "
+            + "A minimum here does not establish a health target.</p>" + loss
+            + further(book.screening + "#test/" + m.metric + "/" + sex,
+                "Explore the curves and assay limits"));
+}
 function survival(m, sex, t) {
     const v = book.survival[sex][m.metric];
     if (v.missing) return "<p>" + tex(v.missing) + "</p>";
     const w = v.w;
-    const chart = spark([2,3,1].map(i => ({
-        color: i === 1 ? "var(--accent)" : "#a1b4b7",
-        arr: v.curve.map(a => [a[0], a[i]])
-    })), "Relative months lived and approximate 95% limits", {
-        legend:false, xlabel:"Difference from age average (" + tex(m.metric === 6636 ? "waist / height" : m.availability.unit) + ")",
-        ylabel:"Difference in months lived"
-    });
-    return "<p>" + (m.metric === 6636 ? "Relative fat mass is a reversible transform of waist divided by height. We show the shared test on the ratio scale. " : "") +
-        "Zero represents the expected reading at that age. The fitted line shows the difference in time lived over " + w.month +
-        " months. Grey lines show approximate 95% limits across readings and months.</p>" + chart +
+    return survivalGraphs(m, sex, v) +
         table(["People","Deaths","Lost","Partial R²","Duration P","Adjusted P"],
           [[fmt(w.n), fmt(w.deaths), fmt(w.lost), strength(t), prob(v.p), prob(v.q)]],[0,1,2,3,4,5]) +
         "<p>We tested " + fmt(v.tested) + " follow-up durations. In " + fmt(v.exceed) + " of " + fmt(v.draws) +

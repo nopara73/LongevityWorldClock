@@ -82,8 +82,13 @@ def tune_one(job):
     )
 
 
-def tune(pool):
-    jobs = [(s, f, j) for s in (1, 2) for f in FAMILIES for j in range(N_FOLDS)]
+def tasks(keep, parts):
+    return [(s, f, j) for s in (1, 2) for f in FAMILIES if (s, f) not in keep for j in parts]
+
+
+def tune(pool, keep=None):
+    keep = keep or {}
+    jobs = tasks(keep, range(N_FOLDS))
     records = []
     for r in pool.map(tune_one, jobs):
         records.append(r)
@@ -91,6 +96,9 @@ def tune(pool):
     report = []
     for sex in [1, 2]:
         for family in FAMILIES:
+            if (sex, family) in keep:
+                report.append(keep[sex, family])
+                continue
             runs = [r for r in records if r["sex"] == sex and r["family"] == family]
             res = dict(sex=sex, family=family, runs=runs)
             for kind, settings in [("smooth", GRID), ("linear", STRENGTHS), ("plain", STRENGTHS)]:
@@ -110,8 +118,30 @@ def setting(sex, family):
     return next(r for r in records if r["sex"] == sex and r["family"] == family)
 
 
+def diagnostics(sex, train, shape, data):
+    keys = shape.keys
+    write_json(RESULTS / f"factors-{name(sex)}.json", shape.geometry.summary(keys))
+    edges = hidden_edges(
+        data.mean.copy() if data.observed.all() else np.where(data.observed, data.mean, np.nan),
+        train,
+        weights(train),
+        keys,
+        679 + sex,
+    )
+    write_json(RESULTS / f"hidden-{name(sex)}.json", edges)
+
+
+def recover_diagnostics(sex):
+    f, x = development()
+    keys = panel_ids(training_tests(), sex)
+    f, x = pick(f[f.sex.eq(sex)], x[f.sex.eq(sex)], keys, False)
+    shape = Training.fit(f, x, keys)
+    diagnostics(sex, f, shape, shape.transform(x))
+
+
 def develop_one(job):
-    sex, family, part = job
+    sex, family, part, *options = job
+    omit_diagnostics = bool(options and options[0])
     tune = setting(sex, family)
     learner, p, test, train = prepare(sex, family, part)
     shape = learner.shape
@@ -149,18 +179,8 @@ def develop_one(job):
     if part is not None:
         res.update(weight=float(p.w.sum()), pairs=len(p.w), n=p.n)
     else:
-        if family == "primary":
-            write_json(RESULTS / f"factors-{name(sex)}.json", shape.geometry.summary(keys))
-            edges = hidden_edges(
-                learner.data.mean.copy()
-                if learner.data.observed.all()
-                else np.where(learner.data.observed, learner.data.mean, np.nan),
-                train,
-                weights(train),
-                keys,
-                679 + sex,
-            )
-            write_json(RESULTS / f"hidden-{name(sex)}.json", edges)
+        if family == "primary" and not omit_diagnostics:
+            diagnostics(sex, train, shape, learner.data)
         res.update(train=learner.pairs.stats(train))
     return res
 
@@ -271,8 +291,26 @@ def finalize(job):
     )
 
 
-def select(pool):
-    jobs = [(s, f, j) for s in (1, 2) for f in FAMILIES for j in [*range(N_FOLDS), None]]
+def replay_path(sex, family):
+    """The full search stores each fold at every budget, even the rejected budgets."""
+    report = read_json(RESULTS / f"path-{family}-{name(sex)}.json")
+    runs = setting(sex, family)["runs"]
+    if [r["fold"] for r in runs] != list(range(N_FOLDS)):
+        raise ValueError("Incomplete fold path")
+    fits = [
+        dict(weight=r["weight"], rows=[point["folds"][r["fold"]] for point in report["curve"]])
+        for r in runs
+    ]
+    final = dict(
+        visited=report["n_candidates"], train=report["train"], rows=report["development_path"]
+    )
+    return sex, family, fits, final
+
+
+def select(pool, keep=None, paths=(), geometry=()):
+    keep = keep or {}
+    ready = {*keep, *paths}
+    jobs = [(s, f, j, s in geometry) for s, f, j in tasks(ready, [*range(N_FOLDS), None])]
     done = []
     for r in pool.map(develop_one, jobs):
         done.append(r)
@@ -280,21 +318,28 @@ def select(pool):
     finish = []
     for s in [1, 2]:
         for family in FAMILIES:
+            if (s, family) in keep:
+                continue
+            if (s, family) in paths:
+                finish.append(replay_path(s, family))
+                continue
             inputs = [v for v in done if v["sex"] == s and v["family"] == family]
             finish.append((s, family, inputs[:-1], inputs[-1]))
-    res = []
+    results = dict(keep)
     for v in pool.map(finalize, finish):
         print("Selected", v, flush=True)
-        res.append(v)
-    write_json(RESULTS / "selection.json", res)
+        results[v["sex"], v["family"]] = v
+    write_json(RESULTS / "selection.json", [results[s, f] for s in (1, 2) for f in FAMILIES])
 
 
-def freeze_adjustment():
+def freeze_adjustment(keep=None):
     # Research-only weights for comparisons across the same held-out people.
     # Use one full development fit for every panel on a given test sample.
     f, x = development()
-    models = {}
+    models = dict(keep or {})
     for sex in (1, 2):
+        if str(sex) in models:
+            continue
         keys = panel_ids(training_tests(), sex)
         g, _ = pick(f[f.sex.eq(sex)], x[f.sex.eq(sex)], keys, False)
         models[str(sex)] = asdict(AgeBalance.fit(g))

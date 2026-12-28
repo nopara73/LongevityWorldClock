@@ -95,7 +95,8 @@ def history(study, info):
 
     prior = study.editions["current"]
     version = "v2026-12-25.5"
-    review = read_json(ROOT / "provenance/shape-comparison.json")
+    review = read_json(ROOT / "provenance/rms-comparison.json")
+    shape = read_json(ROOT / "provenance/shape-comparison.json")
     new = info["version"] if info["version"] not in {version, review["prior"]} else "Preview"
     older = [*prior["counts"], *[r["either"] for r in prior["sex"]]]
     stages = [
@@ -152,13 +153,16 @@ def history(study, info):
         "revised_reference"
     ] != sha256(RESULTS / "years-lock.json"):
         raise ValueError("Comparison and current equations or age conversion differ")
-    results[2:2] = shape_revision(review, new, study)
+    results[2:2] = rms_revision(review, new, study)
     repeat = read_json(ROOT / "provenance/repeatability-comparison.json")
     previous = read_json(ROOT / "provenance/reliability-comparison.json")
     change = read_json(ROOT / "provenance/readout-comparison.json")
     if (
-        repeat["revised_lock"] != review["prior_lock"]
-        or repeat["revised_reference"] != review["prior_reference"]
+        shape["revised_lock"] != review["prior_lock"]
+        or shape["revised_reference"] != review["prior_reference"]
+        or shape["screening"] != review["prior_screening"]
+        or repeat["revised_lock"] != shape["prior_lock"]
+        or repeat["revised_reference"] != shape["prior_reference"]
         or previous["revised_lock"] != repeat["prior_lock"]
         or previous["revised_reference"] != repeat["prior_reference"]
         or change["revised_lock"] != previous["prior_lock"]
@@ -166,21 +170,25 @@ def history(study, info):
         raise ValueError("The archived comparisons must cover consecutive fits")
     results.append(
         f"[{previous['prior']} to {repeat['prior']}](../provenance/reliability-comparison.json) · "
-        f"[{repeat['prior']} to {review['prior']}](../provenance/repeatability-comparison.json) · "
-        f"[How repeatability affected both clocks]({BASE}/blob/{review['prior']}/docs/screen-history.md) · "
+        f"[{repeat['prior']} to {shape['prior']}](../provenance/repeatability-comparison.json) · "
+        f"[{shape['prior']} to {review['prior']}](../provenance/shape-comparison.json) · "
+        f"[How the shape restriction affected both clocks]({BASE}/blob/{review['prior']}/docs/screen-history.md) · "
         "[Changes to Steps 2–13](../research/changes.md)"
     )
     results.extend(access_revision(change, "v2026-12-27.6"))
     return "\n\n".join(results) + "\n"
 
 
-def shape_revision(change, version, study):
+def rms_revision(change, version, study):
     prior = change["prior"]
     counts = [
         "| Sex | Step 12 | Step 13 | Step 14 | Full panel terms | Equation terms | Inputs | Example age (years) |",
         "|---|---:|---:|---:|---:|---:|---:|---:|",
     ]
-    differences = []
+    differences = [
+        "| Sex | Where the list changed | Added | Removed |",
+        "|---|---|---|---|",
+    ]
     for side in SIDES:
         r = change[side]
         a, b = r["example_years"]
@@ -196,23 +204,23 @@ def shape_revision(change, version, study):
             )
         ]
         counts.append(f"| {side.title()} | " + " | ".join(pairs) + f" | {a:.1f} → {b:.1f} |")
-        differences.append(f"**{side.title()}**")
         sex = SIDES.index(side) + 1
         for label, batch, marker in [
             ("Step 12", r["step_12"], True),
             ("Step 13", r["step_13"], True),
             ("Step 14", r["step_14"], True),
-            ("Equation inputs", r["primary"]["readings"], False),
+            ("Required readings", r["primary"]["readings"], False),
+            ("Equation terms", r["primary"]["terms"], True),
         ]:
+            if not (batch["added"] or batch["removed"]):
+                continue
+            cells = []
             for key in ("added", "removed"):
-                if batch[key]:
-                    names = [
-                        study.evidence.mark(k, sex=sex) if marker else FIELDS[k][0]
-                        for k in batch[key]
-                    ]
-                    differences.append(f"{label} · {key} " + ", ".join(names))
-            if not batch["added"] and not batch["removed"]:
-                differences.append(f"{label} · unchanged")
+                names = [
+                    study.evidence.mark(k, sex=sex) if marker else FIELDS[k][0] for k in batch[key]
+                ]
+                cells.append(", ".join(names) or "—")
+            differences.append(f"| {side.title()} | {label} | " + " | ".join(cells) + " |")
         if (
             r["step_14"]["after"] != len(study.eligible[side])
             or abs(study[side]["demo"]["years"] - b) > 1e-8
@@ -230,37 +238,48 @@ def shape_revision(change, version, study):
                 f"{side.title()} · {row['n']:,} participants, C {row['prior']:.4f} → {row['revised']:.4f}. "
                 f"Difference {interval(row['difference'], 'diff', 4)} (95% CI)."
             )
-    timing = [
-        f"| Sample | Sex | Common participants | Pairs | {prior} C | {version} C | Difference (95% CI) |",
-        "|---|---|---:|---:|---:|---:|---:|",
-    ]
-    for split, name in (("audit", "Internal"), ("later", "Later")):
-        for side in SIDES:
-            row = change[side][split]["same_people"]
-            timing.append(
-                f"| {name} | {side.title()} | {row['n']:,} | {row['pairs']:,} | {row['prior']:.4f} | {row['revised']:.4f} | {interval(row['difference'], 'diff', 4)} |"
-            )
+
+    def paired_table(baseline):
+        timing = [
+            f"| Sample | Sex | Common participants | Pairs | {baseline['prior']} C | {version} C | Difference (95% CI) |",
+            "|---|---|---:|---:|---:|---:|---:|",
+        ]
+        for split, name in (("audit", "Internal"), ("later", "Later")):
+            for side in SIDES:
+                row = baseline[side][split]["same_people"]
+                timing.append(
+                    f"| {name} | {side.title()} | {row['n']:,} | {row['pairs']:,} | {row['prior']:.4f} | {row['revised']:.4f} | {interval(row['difference'], 'diff', 4)} |"
+                )
+        return "\n".join(timing)
+
+    overall = change["overall"]
     return [
         f"## From {prior} to {version}",
-        f"[{prior}]({BASE}/tree/{prior}) allowed a survival curve with a dip in the middle. "
-        "We now test for a trend in one direction or a single survival peak. We apply the same restriction "
-        "to the shuffled data, so the p-value can change even if the observed score stays the same. "
-        "At the selected duration we fit a smoothing spline and check the supported directions "
-        "against recommendations. [See the changes for each biomarker](../research/changes.md).",
+        f"The [Step 12 test]({BASE}/blob/{prior}/docs/screen.md) and its shuffles stayed the same. "
+        "We now show how uncertainty affects the score for each biomarker. "
+        "We also distinguished measurements below the detection limit from measured concentrations. "
+        "The same biomarkers passed Steps 12 and 13 in each sex. "
+        "We refitted both clocks with a new restriction. Each term can fall and then rise once, "
+        "stay flat or run in one direction. [See the changes for each biomarker](../research/changes.md).",
         f"Step 14 retained {change['step_14']['after']} of {study.repeat_counts['total']} biomarkers. "
         f"Of the {change['repeatability']['shared_tests']} candidates and ingredients checked in both editions, "
         f"{change['repeatability']['shared_with_pairs']} had repeat measurements. Their prediction errors "
-        "were identical. The multiple-testing correction depends on which candidates reach this step.",
+        "and repeatability decisions were identical.",
         "The arrows compare editions. The example ages use the same two [fictional profiles](../examples/synthetic.json) and each edition’s own age conversion. "
-        "A larger panel can also change the reference population. Participants need at least one measurement from the full panel to enter it.",
+        "A single reading can appear in several terms. For instance, the lymphocyte count also entered the nutritional index.",
         "\n".join(counts),
-        *differences,
+        "\n".join(differences) if len(differences) > 2 else "The lists were unchanged.",
         "### Comparing the same participants",
         "We estimated missing readings using the other eligible measurements in each edition. We applied the same age weights to both scores on the same pairs. The intervals describe uncertainty in the difference on these test samples. We had seen results from both samples during development.",
-        "\n".join(timing),
+        paired_table(change),
         "### Internal comparison with every input measured in both editions",
         "\n".join("- " + row for row in complete),
-        "[Paired results, changes in coverage and complete cases](../provenance/shape-comparison.json) · [Reproduction](reproduce.md#compare-editions)",
+        f"### Both curve changes together, starting from {overall['prior']}",
+        "The first comparison starts after we changed the individual biomarker tests. "
+        "Here we go back to the equations in use before either change. We compare the predictions directly on the same people. "
+        "The small gain in women on the internal sample was less certain in the later sample.",
+        paired_table(overall),
+        "[Paired results, changes in coverage and complete cases](../provenance/rms-comparison.json) · [Reproduction](reproduce.md#compare-editions)",
     ]
 
 

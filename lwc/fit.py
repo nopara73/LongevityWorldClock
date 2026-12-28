@@ -189,14 +189,33 @@ class Learner:
             raise ValueError("Expected one smoothing setting per selected term")
         block = np.ix_(idx, idx)
         P = strength * (self.mag[block] + rough * self.curv[block]) + 0.25 * self.uncertainty[block]
-        return solve(
-            self.data.smooth[:, idx],
-            self.pairs,
-            P,
-            bounds(self.shape, q),
-            init,
-            gram=self.gram[block] - self.uncertainty[block],
-        )
+        X = self.data.smooth[:, idx]
+        gram = self.gram[block] - self.uncertainty[block]
+        pilot = solve(X, self.pairs, P, bounds(self.shape, q), init, gram=gram)
+        # Choose the derivative sign split for each term on this training
+        # sample alone. If needed, jointly refit the same loss in coordinates
+        # that enforce every split. Keep all cross-term penalties.
+        bases = [self.shape.features[j].basis for j in q]
+        cuts = np.cumsum([b.size for b in bases])[:-1]
+        pieces = np.split(pilot, cuts)
+        cones = [b.cone(v) for b, v in zip(bases, pieces, strict=True)]
+        d = np.concatenate([v for _, v in cones])
+        if (d < 0).any():
+            R = block_diag(*(t for t, _ in cones))
+            fitted = solve(
+                X @ R,
+                self.pairs,
+                R.T @ P @ R,
+                np.ones(len(d), dtype=bool),
+                np.maximum(d, 0),
+                gram=R.T @ gram @ R,
+            )
+            beta = R @ fitted
+        else:
+            beta = pilot
+        for b, v in zip(bases, np.split(beta, cuts), strict=True):
+            b.certify(v)
+        return beta
 
     def linear(self, q, strength, kind="linear"):
         noise = self.plain_noise if kind == "plain" else self.linear_noise

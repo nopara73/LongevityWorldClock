@@ -478,6 +478,8 @@ def test_recommendation_and_volition_history_stays_separate(study, pages):
     assert "provenance/readout-comparison.json" in text
     assert "provenance/reliability-comparison.json" in text
     assert "v2026-12-27.7" in text
+    assert "provenance/rms-comparison.json" in text
+    assert "v2026-12-28.1" in text
     assert "provenance/shape-comparison.json" in text
     assert "v2026-12-27.9" in text
     assert "provenance/repeatability-comparison.json" in text
@@ -571,7 +573,8 @@ def test_equations_name_measurements_without_decomposing_them(study):
 @pytest.mark.parametrize("side", SIDES)
 def test_publication_requires_current_years_table(tmp_path, monkeypatch, side):
     # Exercise the same check as the publisher, without modifying a study file.
-    lock = build.lock
+    from lwc import lock
+
     for name in [*lock.reference_hashes(), "years-lock.json"]:
         shutil.copyfile(lock.RESULTS / name, tmp_path / name)
     monkeypatch.setattr(lock, "RESULTS", tmp_path)
@@ -586,6 +589,16 @@ def test_publication_requires_current_years_table(tmp_path, monkeypatch, side):
     target.write_text(json.dumps(content), encoding="utf8")
     with pytest.raises(ValueError, match="Reference or equation changed"):
         lock.verify_reference()
+
+
+def test_unchanged_chapters_are_left_in_place(tmp_path):
+    pages = {"chapter.md": "kept\n", "appendix.md": "old\n"}
+    build.save_text(tmp_path, pages)
+    prior = (tmp_path / "chapter.md").stat().st_mtime_ns
+    pages["appendix.md"] = "updated\n"
+    build.save_text(tmp_path, pages)
+    assert (tmp_path / "chapter.md").stat().st_mtime_ns == prior
+    assert (tmp_path / "appendix.md").read_bytes() == b"updated\n"
 
 
 def test_local_links(pages):
@@ -1081,7 +1094,7 @@ def test_reference_pages(artifacts, study):
         assert f"{ref['annual'][2]['median']:.1f}" in scale
         assert f"{ref['slope']:.5f}" in scale
         assert f"{ref['complete']:,} of {ref['n']:,} {side}" in checks
-        assert ref["complete"] == (6805 if side == "men" else 6955)
+        assert ref["complete"] == (6805 if side == "men" else 6963)
         assert ref["checks"]["older"]["complete"] == (200 if side == "men" else 189)
         assert ref["recovery"][side]["partial"] is False
         for row in ref["point_reference"]["readings"]:

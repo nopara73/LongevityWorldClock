@@ -88,6 +88,53 @@ def worked(e):
     return c, mean_se(m, 45, age=40)
 
 
+def low_examples(e):
+    """Show how the bounded mean and uncertainty affect the low ends in the figure."""
+    age = 40
+    rdw = e.rows[106, 1]["model"]
+    crp = e.rows[1125, 1]["model"]
+    r = curve(rdw, age=age)
+    c = curve(crp, age=age)
+    first, last = r.minimum()
+    floor = float(c.x[0])
+    at = round(first, 2)
+    t = rdw["rms"]["month"]
+    y = t - float(mean_se(rdw, 11.2, age=age)[0])
+    if not (11.2 < at < 12 and first == last and y > t and c.minimum() == [floor, floor]):
+        raise ValueError("Review the low-end examples against the new fitted curves")
+    lines = [
+        "",
+        "### Why the lowest score can move",
+        "",
+        f"At an RDW of 11.2%, the survival curve for men aged {age} predicts **{y:.1f} months lived out of {t}**. "
+        "That is impossible. The regression can overshoot because it has no upper bound on time lived.",
+        "",
+        "For scoring, we keep only plausible losses, from zero to the length of follow-up. "
+        "The standard error shows how uncertain the fitted mean is. A larger error can leave more room for loss even at a favorable reading.",
+        "",
+        "| Reading | Follow-up, months | Fitted months lived | Standard error, months | Bounded score |",
+        "|---|---:|---:|---:|---:|",
+    ]
+    for m, fitted, label, unit, points in (
+        (rdw, r, "RDW", "%", [11.2, at, 12]),
+        (crp, c, "CRP", " mg/L", [floor, round(floor + 0.1, 2)]),
+    ):
+        duration = m["rms"]["month"]
+        loss, se = mean_se(m, points, age=age)
+        for x, value, error in zip(points, duration - loss, se, strict=True):
+            lines.append(
+                f"| {label} {x:.2f}{unit} | {duration} | {value:.2f} | {error:.2f} | {float(fitted.at(x)):.3f} |"
+            )
+    lines.extend(
+        [
+            "",
+            f"The lowest RDW score occurs near **{at:.2f}%**. The CRP score reaches its minimum at **{floor:g} mg/L**, "
+            "the lowest quantified reading. Neither comparison establishes that the minimum is healthier than nearby readings.",
+        ]
+    )
+    return lines
+
+
 def table(e):
     cases = [
         (k, s, e.rows[k, s]["model"])
@@ -135,6 +182,7 @@ def table(e):
             "![Scores for five biomarkers in men and women at age 40](figures/rms.png)",
             "",
             "A minimum can fall between two attainable readings. An asterisk marks a test scored in whole numbers. Relative fat mass is shown on the waist-to-height ratio scale used for fitting.",
+            *low_examples(e),
         ]
     )
     flags = [

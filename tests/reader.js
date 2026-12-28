@@ -15,6 +15,24 @@ for (const k of Object.keys(raw)) checked(showEntry(k), "entry " + k);
 for (const k of Object.keys(measures)) checked(showMetric(k), "measurement " + k);
 for (const k of Object.keys(book.grouped.rows)) checked(showEntry(k), "grouped label " + k);
 for (const k of Object.keys(book.grouped.lookup)) checked(showMetric(k), "grouped measurement " + k);
+for (const [side, profiles] of Object.entries(book.survival)) {
+    for (const [key, v] of Object.entries(profiles)) {
+        if (v.missing) continue;
+        const html = survivalGraphs(measures[key], side, v);
+        checked(html, "screen " + side + " " + key);
+        if (v.graph.unavailable) {
+            assert.ok(html.includes(tex(v.graph.unavailable)));
+            continue;
+        }
+        assert.equal(v.graph.scores[0].age, v.graph.age);
+        assert.ok(html.includes("At age " + v.graph.age + ","));
+        assert.equal((html.match(/<svg\b/g) || []).length, 2);
+        assert.ok(html.includes("Loss score after accounting for uncertainty"));
+        assert.ok(html.includes("Reading (" + tex(key === "6636" ? "waist / height" : v.unit) + ")"));
+        if (key === "864") assert.equal(v.unit, "mg/dL");
+        if (v.graph.flags) assert.match(html, /detection limit/);
+    }
+}
 assert.equal(roundNames.length,14);
 assert.equal(book.rounds.length,14);
 assert.deepEqual(Object.values(book.positions).sort((a,b)=>a-b),Array.from({length:14},(_,i)=>i));
@@ -209,15 +227,19 @@ for (const m of Object.values(measures)) {
         assert.equal(v.q,t.q);
         assert.equal(v.w.month,t.winning.month);
         assert.equal(v.months.length,v.tested);
-        const p=v.curve;
-        for (const [,y,lo,hi] of p) assert.ok(lo<=y && y<=hi);
-        const signs=p.slice(1).map(([,y],j)=>y-p[j][1]).filter(a=>Math.abs(a)>1e-9).map(Math.sign);
-        assert.ok(signs.slice(1).filter((a,j)=>a!==signs[j]).length<=1);
+        if (v.graph.unavailable) continue;
+        for (const [,y,lo,hi] of v.graph.curve) assert.ok(lo<=y && y<=hi);
+        // Survival can have one peak. Each bounded loss score can have one valley.
+        for (const [p, sense] of [[v.graph.curve,1], ...v.graph.scores.map(s=>[s.rows,-1])]) {
+            assert.ok(p.length>1);
+            const slopes=p.slice(1).map(([,y],j)=>sense*(y-p[j][1])).filter(a=>Math.abs(a)>1e-9);
+            assert.ok(slopes.slice(1).every((a,j)=>slopes[j]>0 || a<0), side+" "+m.metric);
+        }
     }
 }
 for (const side of people) {
-    assert.deepEqual(book.survival[side][31].curve,book.survival[side][6636].curve);
-    assert.match(showMetric(6636, side),/shared test on the ratio scale/);
+    assert.deepEqual(book.survival[side][31].graph,book.survival[side][6636].graph);
+    assert.match(showMetric(6636, side),/waist divided by height\. The shared test uses that ratio/);
 }
 for (const [k,old] of Object.entries(book.retired)){
     const html=showMetric(k);

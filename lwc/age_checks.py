@@ -121,10 +121,12 @@ def evaluation(model, split, adjustment):
     )
 
 
-def run():
+def run(keep=None):
     verify()
-    results = {}
+    results = dict(keep or {})
     for sex in [1, 2]:
+        if name(sex) in results:
+            continue
         f, _, _ = sample("development", sex, joint=True)
         model = Model.frozen(sex, "primary")
         check, adj = cv_indices(model)

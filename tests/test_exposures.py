@@ -286,15 +286,14 @@ def test_measurement_guide_tracks_the_actual_arrays():
     }
     panels = {side: set(formula(side)["fields"]) for side in ("men", "women")}
     shared = panels["men"] & panels["women"]
-    assert panels["men"] - shared == {"a1c", "bun", "total_protein"}
+    assert panels["men"] - shared == {"a1c", "total_protein"}
     assert panels["women"] - shared == {
-        "creatinine",
         "dbp",
         "glucose",
         "hb",
         "hdl",
-        "lymphocytes",
         "triceps",
+        "urate",
         "vitd",
     }
     assert sorted(tables["Both equations"]) == sorted(FIELDS[k][:2] for k in shared)
@@ -308,7 +307,8 @@ def test_measurement_guide_tracks_the_actual_arrays():
         count = f"**{len(fields)} readings**" if side == "men" else f"**{len(fields)}**"
         assert count in body.split("\n\n")[1]
         derived.update(t["metric"] for t in formula(side)["terms"] if t["metric"] in DERIVED)
-    assert {103, 118, 6628, 7152, 7414} <= derived
+    assert {103, 118, 6628, 7414} <= derived
+    assert 7152 not in derived  # The nutrition index would require a lymphocyte count.
     assert sorted(tables["Calculated term"]) == sorted(
         (LABELS[k][0], ", ".join(FIELDS[key][0] for key in ingredients(k))) for k in derived
     )

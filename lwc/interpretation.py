@@ -132,7 +132,7 @@ def pregnancy(model, frame, x):
     return report
 
 
-def run():
+def run(keep=None):
     verify()
     verify_reference()
     models = {s: Model.frozen(s, "primary") for s in (1, 2)}
@@ -142,8 +142,10 @@ def run():
     extra, edges, _ = extra_ages(keys)
     people = pd.concat([linked.loc[main], extra], verify_integrity=True)
     x = pd.concat([values.loc[main, keys], edges], verify_integrity=True)
-    report = dict(years_lock=sha256(RESULTS / "years-lock.json"))
+    report = dict(keep or {}, years_lock=sha256(RESULTS / "years-lock.json"))
     for sex, side in enumerate(("men", "women"), 1):
+        if side in report:
+            continue
         model = models[sex]
         f = scored_frame(sex, model, people, x)
         f["years"] = f.score.map(scale_for(side))

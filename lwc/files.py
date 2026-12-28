@@ -217,11 +217,11 @@ def fetch_one(dest, name, spec, *, offline=False, entry=None):
                 tmp.unlink(missing_ok=True)
 
 
-def fetch(*, offline=False, workers=3, dest=None, creles_guestbook=False):
+def fetch(*, offline=False, workers=3, dest=None, creles_guestbook=False, waveforms=True):
     entries = read_json(EVIDENCE / "files.json")
     dest = dest or DATA / "raw"
     dest.mkdir(parents=True, exist_ok=True)
-    if MUSIC in entries:
+    if waveforms and MUSIC in entries:
         for meta in (MUSIC, "incart-SHA256SUMS.txt"):
             fetch_one(dest, meta, entries[meta], offline=offline)
         entries.update(waveform_specs(dest))

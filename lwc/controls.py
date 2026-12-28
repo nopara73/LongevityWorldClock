@@ -26,11 +26,23 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--workers", type=int, default=2)
     args = parser.parse_args()
+    run(args.workers)
+
+
+def run(workers, keep=None):
+    keep = keep or {}
     comb = [(s, f) for s in (1, 2) for f in ("primary", "common")]
-    with ProcessPoolExecutor(max_workers=args.workers) as pool:
-        records = list(pool.map(controls, [(s, f, j) for s, f in comb for j in range(N_FOLDS)]))
+    with ProcessPoolExecutor(max_workers=workers) as pool:
+        records = list(
+            pool.map(
+                controls, [(s, f, j) for s, f in comb if (s, f) not in keep for j in range(N_FOLDS)]
+            )
+        )
     results = []
     for s, f in comb:
+        if (s, f) in keep:
+            results.append(keep[s, f])
+            continue
         rows = [v for v in records if v["sex"] == s and v["family"] == f]
         summary = dict(sex=s, family=f, ids=rows[0]["ids"])
         learner, _, _, _ = prepare(s, f, None)

@@ -17,7 +17,7 @@ from lwc.score import biological_age, contribution, evaluate, formula, parse_val
 
 CASES = [
     ("men", "primary", 0.017659901750410743),
-    ("women", "primary", -0.13256513222577207),
+    ("women", "primary", -0.11855178634559385),
     ("men", "common", 0.22914043365962172),
     ("women", "common", -1.5291281851622512e-06),
 ]
@@ -86,14 +86,28 @@ def test_total_protein_and_white_cell_components():
     with pytest.raises(ValueError, match="Total protein must exceed albumin"):
         score("men", men | {"total_protein": men["albumin"]})
     women = read_json(example("women", "primary"))
+    # The count and derived index can still be evaluated outside the new panel.
+    fields = ["lymphocytes", "wbc", "albumin"]
     with pytest.raises(ValueError, match="Lymphocytes exceed"):
-        score("women", women | {"lymphocytes": women["wbc"] + 0.1})
-    f = formula("women")
-    terms = {t["metric"]: t for t in f["terms"]}
+        evaluate(
+            {"fields": fields, "terms": []},
+            {"wbc": 6.0, "lymphocytes": 6.1, "albumin": 4.0},
+        )
     for count in (1.5, 3.0):
-        v = evaluate(f, women | {"lymphocytes": count})["contributions"]
-        assert v[972] == contribution(terms[972], count)
-        assert v[7152] == contribution(terms[7152], 10 * women["albumin"] + 5 * count)
+        reading = women | {"lymphocytes": count}
+        assert compute(972, reading, 2) == count
+        assert compute(7152, reading, 2) == 10 * women["albumin"] + 5 * count
+
+
+def test_womens_primary_inputs():
+    model = formula("women")
+    terms = {t["metric"]: t for t in model["terms"]}
+    assert not {109, 972, 7152} & terms.keys()
+    profile = read_json(example("women", "primary"))
+    for bun, urate in ((12, 4.3), (24, 6.1)):
+        v = evaluate(model, profile | {"bun": bun, "urate": urate})["contributions"]
+        assert v[110] == contribution(terms[110], bun)
+        assert v[864] == contribution(terms[864], urate)
 
 
 def test_invalid_input():

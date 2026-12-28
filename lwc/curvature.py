@@ -198,14 +198,14 @@ def refit(job):
     )
 
 
-def run(workers):
+def run(workers, sexes=(1, 2)):
     with ProcessPoolExecutor(max_workers=workers) as pool:
         record = {1: [], 2: []}
-        jobs = [(s, part) for part in range(N_FOLDS) for s in (1, 2)]
+        jobs = [(s, part) for part in range(N_FOLDS) for s in sexes]
         for sex, part, rows in pool.map(tune_fold, jobs):
             print("Curve validation", name(sex), part, flush=True)
             record[sex].append(rows)
-        for sex in (1, 2):
+        for sex in sexes:
             side = name(sex)
             ids, alpha, grid = menu(sex)
             settings = []

@@ -14,6 +14,7 @@ from .files import (
     EVIDENCE,
     RESULTS,
     ROOT,
+    check,
     fetch,
     read_json,
     sha256,
@@ -85,7 +86,7 @@ def review(path, *, candidate=False):
     return out
 
 
-def candidate_inputs():
+def candidate_inputs(prepared=None):
     """Allow a new ledger, never silent edits to the previous published fit."""
     from .catalogue import replay
     from .lock import verify_reference
@@ -103,7 +104,11 @@ def candidate_inputs():
     def prior_result(data):
         return {k: v for k, v in data.items() if k.startswith("results/")}
 
-    if prior_result(actual) != prior_result(frozen):
+    previous = prior_result(frozen)
+    if prepared:
+        for k, v in prepared["outputs"].items():
+            previous["results/" + k] = v
+    if prior_result(actual) != previous:
         raise ValueError("Results changed before development. Restore the last frozen fit.")
     replay()
     return {
@@ -129,27 +134,49 @@ def run(
     workers=2,
     exact=False,
     candidate=False,
+    fresh=False,
+    prepare=False,
+    prepared=None,
 ):
     from research.verify import full_check
+    from studies.variation import refresh
 
+    from . import preparation, update
     from .lock import verify
 
     # The screen has a separate participant-level reproduction and two
     # recorded readings of the evidence. Validate it before reusing the result.
-    full_check()
-    if candidate:
-        if exact:
-            raise ValueError("Run exact verification separately after candidate review.")
-        delta = candidate_inputs()
-    else:
-        verify()
-    fetch(offline=offline, workers=workers)
+    if (
+        prepare
+        and (candidate or exact or prepared)
+        or (prepared or fresh)
+        and not (candidate or prepare)
+    ):
+        raise ValueError("Use --prepare separately, then --candidate with optional --prepared.")
+    if exact and candidate:
+        raise ValueError("Run exact verification separately after candidate review.")
+    prior = update.previous() if (candidate or prepare) and not fresh else {}
+    pre = preparation.load_prepared(prepared) if prepared else None
+    if pre and not fresh:
+        prior.update({k: pre[k] for k in ("preparation", "private", "availability")})
+        prior.setdefault("outputs", {}).update(pre["outputs"])
+    if not prepare:
+        full_check()
+        refresh.verify()
+        if candidate:
+            delta = candidate_inputs(pre)
+        else:
+            verify()
+    measures, waves = preparation.cached(prior) if prior else (False, False)
+    fetch(offline=offline, workers=workers, waveforms=not waves)
     work = Path(os.environ.get("LWC_RUNS", DATA.resolve() / "runs")).resolve()
     work.mkdir(exist_ok=True, parents=True)
     dest = Path(tempfile.mkdtemp(dir=work, prefix="study-"))
     if candidate:
         write_json(dest / "changed-inputs.json", delta)
         print("Revision for review in", dest, flush=True)
+    elif prepare:
+        print("Through data availability only in", dest, flush=True)
     else:
         print("Independent reproduction in", dest, flush=True)
     shutil.copytree(
@@ -171,6 +198,7 @@ def run(
         "research/release.json",
         "studies/variation/step14.jsonl",
         "studies/variation/retained-14.json",
+        "studies/variation/repeat-inputs.json",
     ):
         shutil.copyfile(ROOT / filename, dest / filename)
     (dest / "examples").mkdir()
@@ -179,9 +207,22 @@ def run(
     store = dest / "data"
     raw = store / "raw"
     raw.mkdir(parents=True)
-    # Make private copies to avoid modifying existing local data or reusing caches.
-    for file in [*read_json(EVIDENCE / "files.json"), *waveform_specs(DATA / "raw")]:
+    # Never write through to a previous run or train in the publication directory.
+    manifest = read_json(EVIDENCE / "files.json")
+    if not waves:
+        manifest.update(waveform_specs(DATA / "raw"))
+    for file, spec in manifest.items():
         shutil.copyfile(DATA / "raw" / file, raw / file)
+        check(raw / file, spec)
+    if candidate or prepare:
+        expected = {k: sha256(RESULTS / k) for k in preparation.SUMMARIES} if candidate else {}
+        write_json(dest / "reused.json", dict(prior, measures=measures, expected=expected))
+        preparation.copy_cache(dest, prior, measures, waves)
+        for path in RESULTS.glob("*.json"):
+            if prepare and path.name not in preparation.SUMMARIES:
+                continue
+            if path.name in prior.get("outputs", {}):
+                shutil.copyfile(path, dest / "results" / path.name)
     env = dict(
         os.environ,
         PYTHONPATH=str(dest),
@@ -192,11 +233,13 @@ def run(
         OMP_NUM_THREADS="1",
         NUMEXPR_NUM_THREADS="1",
     )
-    for step in (
-        "catalogue",
-        "waveform",
-        "measure",
-        "age",
+    early = ["catalogue"]
+    if not waves:
+        early.append("waveform")
+    if not measures:
+        early.append("measure")
+    early.append("preparation" if candidate or prepare else "age")
+    downstream = (
         "eligibility",
         "train",
         "controls",
@@ -207,20 +250,31 @@ def run(
         "reference",
         "interpretation",
         "age_checks",
-    ):
+    )
+    if candidate:
+        downstream = ("update",)
+    if prepare:
+        downstream = ()
+    for step in [*early, *downstream]:
         args = [sys.executable, "-u", "-m", "lwc." + step]
         if step in ("waveform", "train", "controls", "curvature"):
             args.extend(("--workers", str(workers)))
-        if step == "reference" and candidate:
-            candidate_examples(dest)
+        if step == "measure" and waves:
+            args = [sys.executable, "-u", "-c", "from lwc.measure import prepare; prepare()"]
+        if step == "update":
+            args.extend(("--replica", str(workers)))
         if step == "lock":
             args.append("--freeze")
-        print("Running", step, flush=True)
+        label = "base catalogue before the source audit" if step == "catalogue" else step
+        print("Running", label, flush=True)
         subprocess.run(args, env=env, cwd=dest, check=True)
+    if prepare:
+        print("Review the enrollment outputs in", dest / "prepared.json")
+        return dest
     out = review(dest, candidate=candidate)
     if candidate:
         print("Candidate only. Check the study changes before promotion:", dest / "comparison.json")
-        return
+        return dest
     if any(r["issue"] or (exact and not r["exact"]) for r in out.values()):
         raise SystemExit("Review the differences in " + str(dest / "comparison.json"))
     print("All checks passed. Comparison:", dest / "comparison.json")
@@ -232,7 +286,20 @@ if __name__ == "__main__":
     parser.add_argument(
         "--candidate",
         action="store_true",
-        help="Refit in isolation after an evidence revision. Review all differences.",
+        help="Recompute affected calculations in isolation and compare with the prior release.",
+    )
+    parser.add_argument(
+        "--prepare",
+        action="store_true",
+        help="Stop at data availability before updating the screen.",
+    )
+    parser.add_argument(
+        "--prepared",
+        type=Path,
+        help="Reviewed --prepare replica. Set LWC_DATA to its data directory.",
+    )
+    parser.add_argument(
+        "--fresh", action="store_true", help="Ignore prior receipts for an independent rerun."
     )
     parser.add_argument("--exact", action="store_true", help="Require byte identity")
     parser.add_argument("--workers", type=int, choices=range(1, 7), default=2)

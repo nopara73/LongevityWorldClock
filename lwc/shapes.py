@@ -1,11 +1,12 @@
 """Natural cubic biomarker effects with diminishing, nonrewarding tails.
 
 A function is fixed to zero at the middle knot. Two coefficients are the
-outward endpoint slopes. The others are interior heights. Nonnegative bounds
-on the outward slopes do not force a turn or any particular interior shape.
+outward endpoint slopes. The others are interior heights. Derivative control
+values must be nonpositive then nonnegative, allowing zero or one minimum.
 """
 
 from dataclasses import dataclass
+from functools import cached_property
 
 import numpy as np
 from numpy.polynomial.hermite import hermgauss
@@ -101,6 +102,49 @@ class Basis:
     @property
     def size(self):
         return self.matrix.shape[1]
+
+    @cached_property
+    def rates(self):
+        """Middle Bernstein coefficient of the quadratic derivative on each span.
+
+        The first and last rates are the endpoint derivatives by naturality.
+        At a join the derivative is a convex combination of the adjacent rates
+        by C2 continuity. Thus one sign switch in the rates, from minus to
+        plus, permits at most one switch in the whole derivative (including
+        the tapered tails). The controls have the same dimension as beta.
+        """
+        x = self.knots[:-1]
+        rate = self.spline(x, 1) + 0.5 * np.diff(self.knots)[:, None] * self.spline(x, 2)
+        rate[[0, -1]] = 0
+        rate[0, 0], rate[-1, -1] = -1, 1
+        inv = np.linalg.inv(rate)
+        inv[[0, -1]] = rate[[0, -1]]
+        return rate, inv
+
+    def cone(self, pilot):
+        """Locate the sign split with least squared violation over knot widths."""
+        rate, inv = self.rates
+        d = rate @ pilot
+        if pilot[0] < 0 or pilot[-1] < 0 or not np.isfinite(d).all():
+            raise ValueError("Invalid outward-constrained pilot")
+        weights = np.diff(self.knots) * d**2
+        left = np.cumsum(np.where(d > 0, weights, 0))
+        right = np.cumsum(np.where(d < 0, weights, 0)[::-1])[::-1]
+        j = 1 + int(np.argmin(left[:-1] + right[1:]))
+        d[:j] *= -1
+        transform = inv.copy()
+        transform[:, :j] *= -1
+        return transform, d
+
+    def certify(self, beta):
+        """Validate the entire derivative, including the unbounded tails."""
+        rates = self.rates[0] @ beta
+        if beta[0] < 0 or beta[-1] < 0 or not np.isfinite(rates).all():
+            raise ArithmeticError("Invalid tail slopes")
+        tol = 1e-11 * max(1.0, np.max(np.abs(rates)))
+        signs = np.sign(rates[np.abs(rates) > tol])
+        if (np.diff(signs) < 0).any():
+            raise ArithmeticError("Clock term reverses away from a single minimum")
 
     def at(self, z):
         a, b = self.knots[[0, -1]]

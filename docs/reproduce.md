@@ -1,7 +1,5 @@
 # Reproduce the study
 
-> This page describes the [v2026-12-28.1 clock](https://github.com/nopara73/LongevityWorldClock/tree/v2026-12-28.1). For the current screening through Step 13, see the [survival study](../research/README.md).
-
 [Reproduce the screening](../research/reproduce.md) through Step 13. Reproduce the [Step 14 tests](../studies/variation/README.md) whenever the eligible measurements, inputs, repeat visits or methods change. The clock runner verifies both decision sets, applies the repeatability results to each sex and fits the equations and reference scales in a private directory.
 
 ## Run the equations
@@ -23,7 +21,22 @@ The JSON result includes `extrapolated`. Each entry identifies the term, its act
 
 Compare IDs, methods and sources in the [active decision ledger](../research/decisions-9-11.jsonl), the [screen](../research/results/screening.json), the [repeatability decisions](../studies/variation/step14.jsonl) and the [panel inputs](../results/eligibility.json). The files `results/screen.json`, `results/availability.json` and `results/screening.json` predate the source audit. They supply the base inventory and enrollment counts. Their exclusions and earlier tests do not select the panels.
 
-Before reusing any analysis, verify that it receives the same measurements, protocols, source records, assignments to study groups and folds, settings and numerical methods. Check the sensitivity analyses separately. If anything differs or cannot be verified, rerun the affected analysis and follow its outputs forward. Only then update the [study and reference locks](../lwc/lock.py) and dependent checksums. Record the comparison and rebuild the publication even when the fitted equations stay the same.
+For a wording, figure or release change, rebuild the affected presentation from verified results. When research inputs change, start at the first calculation that reads the change. A new release identifier, timestamp or upstream file checksum alone never schedules a refit.
+
+| Change | What to check or run |
+|---|---|
+| Inventory, protocols or data | Replay the decisions. Use `python -m lwc.reproduce --offline --prepare` to verify the raw sources and isolate the Step 11 summaries. Compare the five files listed in `prepared.json` with the published ones before adopting changes. |
+| People, measurements, methods or follow-up | [Update Step 12](../research/reproduce.md#recreate-the-analysis) from the private checkpoints. Reapply both multiplicity corrections and check the frozen medical comparisons. |
+| New screening release | [Update Step 14](../studies/variation/README.md#update-a-screening-release). Reuse the paired tests when the effective readings and protocols match. Even when the pooled set stays the same, check each sex separately before fitting. |
+| Clock data, formula or analytical method | Run `python -m lwc.reproduce --candidate --offline` with the same numerical environment. This also refreshes the locks after upstream metadata changes. |
+
+The [stage records](../provenance/analysis-inputs.json) pair the calculation inputs with checksums of verified outputs. To continue from a reviewed preparation, point `LWC_DATA` at its private `data` directory and append `--prepared PATH` to the candidate command, where PATH is the directory containing `prepared.json`. Carry forward only reviewed summaries. A missing or unverifiable cache requires the corresponding originals.
+
+The candidate folder contains `changed-inputs.json` for provenance, `calculations.json` for reuse and `comparison.json` for output differences. Inspect them before promoting results, examples and stage records together. Check both locks and any paired release comparison. If the comparison inputs have changed, run the [paired comparison](#compare-editions) with `provenance/rms-comparison.json` as its destination in the candidate copy. This binds the new comparison to both locks. `python -m lwc.update` verifies the complete release without opening participant records.
+
+The runner checks identities, ingredients, measurements, training membership, folds and numerical settings separately for each sex and panel. A changed budget rule can use stored fold predictions. A change confined to held-out observations leaves development untouched. The reference scale and the checks of survival rankings have separate inputs. Reuse is conservative within a calculation. A change to a shared numerical helper can invalidate multiple fits.
+
+Run `python -m lwc.update` to verify the public records without fitting. The preview and release repeat those checks and verify the screening results. Publication regenerates the versioned pages, paper and calculator, then checks the deployed files. For an independent reproduction use the commands below. To ignore caches while building a changed candidate, add `--fresh`.
 
 ## Rebuild from the public sources
 
@@ -44,7 +57,7 @@ python -m lwc.reproduce --offline
 
 [Harvard Dataverse](https://doi.org/10.7910/DVN/7AUOAO) requires a guestbook response for CRELES. The first command after installation prompts for your own details, asks before sending them and saves only study files. Alternatively download the three original ZIP archives from Dataverse and place them in `data/raw/` as `CRELES-11002816.zip`, `CRELES-11002819.zip` and `CRELES-11002822.zip`. Run `python -m lwc.files` to fetch remaining files. The guestbook is skipped for archives already in place. Follow [NCHS terms](https://www.cdc.gov/nchs/data_access/restrictions.htm) and each study's conditions. Never try to identify participants.
 
-The [runner](../lwc/reproduce.py) checks the source hashes, starts a new study directory in `data/runs/` (override with `LWC_RUNS`) and rebuilds the analysis without the published matrices, fitted curves or intermediate caches. Set `LWC_DATA` to a private absolute path before **both** commands to store data separately. The example requires byte identity in the original environment. Drop `--exact` to inspect numerical tolerance on another platform. No participant records are distributed here.
+The [runner](../lwc/reproduce.py) checks the source hashes, starts a new study directory in `data/runs/` (override with `LWC_RUNS`) and rebuilds the analysis without the published matrices, fitted curves or intermediate caches. Set `LWC_DATA` to a private absolute path before **both** commands to store data separately. Add `--exact` to require byte identity in the original environment. The default comparison also reports numerical differences on other platforms. No participant records are distributed here.
 
 We used the accelerated paired loss with one numerical thread per process. To compile it in PowerShell with Zig, run the following commands before the clock runner. Keep the resulting library outside the release. On Linux, set `LWC_RISK_LIBRARY` to an absolute .so path and compile with `cc -O3 -ffp-contract=off -fPIC -shared lwc/risk_loss.c -lm -o "$LWC_RISK_LIBRARY"`. With no library configured the code evaluates the same loss with NumPy. Floating point differences can affect near ties.
 
@@ -118,13 +131,15 @@ The [numerical checks](../tests/test_reference_correction.py) include a literal 
 
 Use the code and data manifest from each [release tag](https://github.com/nopara73/LongevityWorldClock/releases). The [screening supplement](../research/release.json) fixes the decisions used here. Only compare fitted scores directly on the same people with the same risk sets, weighting and missing-data rules. Historical comparisons have their own procedures in the corresponding tags.
 
-The [shape comparison](../provenance/shape-comparison.json) starts from [v2026-12-27.9](https://github.com/nopara73/LongevityWorldClock/tree/v2026-12-27.9). It traces the change to the mortality curves through screening, the recommendation check, repeatability, selection and calibration. Where a repeatability test appears in both editions we require identical readings, medians, prediction errors and unadjusted tests. The family of tests can change. Run the command in the newer checkout after reproducing both releases.
+The [single-turn clock comparison](../provenance/rms-comparison.json) starts from [v2026-12-28.1](https://github.com/nopara73/LongevityWorldClock/tree/v2026-12-28.1). The Step 12 tests stayed fixed. We replayed Step 13 on the quantifiable range and verified that the same biomarkers and ingredients passed repeatability. The uncertainty score applies to the separate biomarker curves. The two clocks were trained from scratch with one minimum allowed per term. Where a repeatability test appears in both editions we require identical readings, medians, prediction errors and unadjusted tests. The family of tests can change. The `overall` comparison also goes back to the equations before either curve change. Both comparisons use the same verified measurement tables. Run the command in the current checkout with the two tagged releases available.
 
 ```sh
-python -m lwc.compare_readings /path/to/v2026-12-27.9 /path/to/previous/data/intermediate output/shape-comparison.json
+python -m lwc.compare_readings /path/to/v2026-12-28.1 /path/to/previous/data/intermediate output/rms-comparison.json --original /path/to/v2026-12-27.9
 ```
 
 The comparison verifies both equation and age locks, recovers each score on its original test population and checks that it reproduces the published concordance. It then restricts both fits to the same test participants and uses the newer development age weights for both. The age examples take their inputs from the same fictional profiles.
+
+The [shape comparison](../provenance/shape-comparison.json) traces the change in the Step 12 test from [v2026-12-27.9](https://github.com/nopara73/LongevityWorldClock/tree/v2026-12-27.9). See the [instructions for that comparison](https://github.com/nopara73/LongevityWorldClock/blob/v2026-12-28.1/docs/reproduce.md#compare-editions).
 
 The [Step 14 comparison](../provenance/repeatability-comparison.json) isolates the change from requiring a reduction greater than half to requiring any reduction in mean absolute error. See the [instructions for that edition](https://github.com/nopara73/LongevityWorldClock/blob/v2026-12-27.9/docs/reproduce.md#compare-editions).
 

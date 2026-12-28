@@ -133,6 +133,49 @@ def verify_search(path, expected):
         raise ValueError("Published terms differ from the selected budget")
 
 
+def check_term(term):
+    """Check the released coefficients independently of the training basis."""
+    import math
+
+    left, right = term["outward"]
+    values = [left, right, term["taper"], term["scale"], *term["knots"], *term["heights"]]
+    if (
+        not all(map(math.isfinite, values))
+        or len(term["knots"]) != len(term["heights"])
+        or len(term["pieces"]) + 1 != len(term["knots"])
+    ):
+        raise ValueError("Incomplete term")
+    if min(left, right) < 0 or term["taper"] <= 0 or term["scale"] <= 0:
+        raise ValueError("Invalid tail or measurement scale")
+    knots = term["knots"]
+    slopes = [-left]
+    for j, (a, b, c, d) in enumerate(term["pieces"]):
+        width = knots[j + 1] - knots[j]
+        last = ((a * width + b) * width + c) * width + d
+        if (
+            not all(map(math.isfinite, (a, b, c, d)))
+            or width <= 0
+            or abs(d - term["heights"][j]) > 1e-9
+            or abs(last - term["heights"][j + 1]) > 1e-9
+        ):
+            raise ValueError("Discontinuous clock term")
+        if abs(c - slopes[-1]) > 1e-9:
+            raise ValueError("Discontinuous derivative")
+        # A derivative is quadratic on each interval. Between its two
+        # endpoints and any interior vertex it cannot change sign twice.
+        if a and 0 < (z := -b / (3 * a)) < width:
+            slopes.append((3 * a * z + 2 * b) * z + c)
+        slopes.append((3 * a * width + 2 * b) * width + c)
+    if abs(slopes[-1] - right) > 1e-9 or not all(map(math.isfinite, slopes)):
+        raise ValueError("Invalid boundary derivative")
+    rising = False
+    for value in slopes:
+        if value > 1e-10:
+            rising = True
+        elif value < -1e-10 and rising:
+            raise ValueError(f"Term {term['metric']} turns back down")
+
+
 def verify():
     gate = checked_gate()
     for part in gate["overlap"]:
@@ -152,6 +195,8 @@ def verify():
                 labels = ("primary", "shared") if family == "primary" else ("common",)
                 for label in labels:
                     model = read_json(RESULTS / f"formula-{label}-{name}.json")
+                    for term in model["terms"]:
+                        check_term(term)
                     if [t["metric"] for t in model["terms"]] != panels["small"]["ids"] or model[
                         "fields"
                     ] != panels["small"]["fields"]:

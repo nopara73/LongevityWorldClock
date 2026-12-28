@@ -1,0 +1,797 @@
+{
+  "repeatability": {
+    "null_reduction": 0.0,
+    "shared_tests": 119,
+    "shared_with_pairs": 97,
+    "all_tests_including_inputs": {
+      "before": 119,
+      "after": 119,
+      "removed": [],
+      "added": []
+    }
+  },
+  "step_14": {
+    "before": 85,
+    "after": 85,
+    "removed": [],
+    "added": []
+  },
+  "prior": "v2026-12-28.1",
+  "prior_lock": "44f0e9a813dd68fd6df95468e75947a67e700639096a06c8602c6d855392cc90",
+  "screening": "screening-v2026-12-28.2",
+  "revised_lock": "a64505ab1d2cbcd90f0a874a96456b82f93137b306d331acf97a646d73292829",
+  "prior_screening": "screening-v2026-12-28.1",
+  "prior_reference": "531695159d8d30d83ff3b20cb60825199637ae4cdd0757ae3a782e8e7d477638",
+  "revised_reference": "f60de78912f1b6251e5f24d65f7c33cccb17b6e1740f5f33a7df7d23fc318007",
+  "men": {
+    "step_12": {
+      "before": 106,
+      "after": 106,
+      "removed": [],
+      "added": []
+    },
+    "step_13": {
+      "before": 96,
+      "after": 96,
+      "removed": [],
+      "added": []
+    },
+    "step_14": {
+      "before": 75,
+      "after": 75,
+      "removed": [],
+      "added": []
+    },
+    "full_panel": {
+      "before": 75,
+      "after": 75,
+      "removed": [],
+      "added": []
+    },
+    "failed_repeatability": [
+      13,
+      30,
+      111,
+      114,
+      115,
+      133,
+      135,
+      545,
+      682,
+      690,
+      691,
+      692,
+      966,
+      967,
+      973,
+      974,
+      1040,
+      1064,
+      1275,
+      6462,
+      7235
+    ],
+    "set_aside": [],
+    "primary": {
+      "terms": {
+        "before": 18,
+        "after": 18,
+        "removed": [],
+        "added": []
+      },
+      "readings": {
+        "before": 17,
+        "after": 17,
+        "removed": [],
+        "added": []
+      }
+    },
+    "sensitivity": {
+      "terms": {
+        "before": 20,
+        "after": 20,
+        "removed": [],
+        "added": []
+      },
+      "readings": {
+        "before": 18,
+        "after": 18,
+        "removed": [],
+        "added": []
+      }
+    },
+    "common": {
+      "terms": {
+        "before": 3,
+        "after": 3,
+        "removed": [],
+        "added": []
+      },
+      "readings": {
+        "before": 4,
+        "after": 4,
+        "removed": [],
+        "added": []
+      }
+    },
+    "prior_terms_failing_step_14": [],
+    "example_years": [
+      25.007137885465134,
+      25.007137885465134
+    ],
+    "training": {
+      "prior": 31471,
+      "revised": 31471,
+      "both": 31471,
+      "folds_changed": 0
+    },
+    "audit": {
+      "prior_only": 0,
+      "revised_only": 0,
+      "same_people": {
+        "n": 13443,
+        "deaths": 3610,
+        "pairs": 3575298,
+        "prior": 0.6538402709678304,
+        "revised": 0.6538402709678304,
+        "difference": {
+          "diff": 0.0,
+          "lo": 0.0,
+          "hi": 0.0
+        }
+      },
+      "both_complete": {
+        "n": 1901,
+        "deaths": 424,
+        "pairs": 279513,
+        "prior": 0.6398010222188989,
+        "revised": 0.6398010222188989,
+        "difference": {
+          "diff": 0.0,
+          "lo": 0.0,
+          "hi": 0.0
+        }
+      }
+    },
+    "later": {
+      "prior_only": 0,
+      "revised_only": 0,
+      "same_people": {
+        "n": 4795,
+        "deaths": 162,
+        "pairs": 343474,
+        "prior": 0.6578812655317845,
+        "revised": 0.6578812655317845,
+        "difference": {
+          "diff": 0.0,
+          "lo": 0.0,
+          "hi": 0.0
+        }
+      },
+      "both_complete": {
+        "n": 0,
+        "deaths": 0,
+        "pairs": 0
+      }
+    }
+  },
+  "women": {
+    "step_12": {
+      "before": 106,
+      "after": 106,
+      "removed": [],
+      "added": []
+    },
+    "step_13": {
+      "before": 98,
+      "after": 98,
+      "removed": [],
+      "added": []
+    },
+    "step_14": {
+      "before": 79,
+      "after": 79,
+      "removed": [],
+      "added": []
+    },
+    "full_panel": {
+      "before": 78,
+      "after": 78,
+      "removed": [],
+      "added": []
+    },
+    "failed_repeatability": [
+      30,
+      111,
+      114,
+      115,
+      133,
+      135,
+      545,
+      682,
+      691,
+      692,
+      911,
+      966,
+      973,
+      974,
+      1040,
+      1099,
+      1454,
+      6466,
+      7235
+    ],
+    "set_aside": [
+      6636
+    ],
+    "primary": {
+      "terms": {
+        "before": 28,
+        "after": 27,
+        "removed": [
+          109,
+          972,
+          7152
+        ],
+        "added": [
+          110,
+          864
+        ]
+      },
+      "readings": {
+        "before": 22,
+        "after": 22,
+        "removed": [
+          "creatinine",
+          "lymphocytes"
+        ],
+        "added": [
+          "bun",
+          "urate"
+        ]
+      }
+    },
+    "sensitivity": {
+      "terms": {
+        "before": 28,
+        "after": 29,
+        "removed": [
+          8,
+          84,
+          106,
+          130,
+          1022,
+          7414
+        ],
+        "added": [
+          20,
+          29,
+          81,
+          108,
+          121,
+          132,
+          7048
+        ]
+      },
+      "readings": {
+        "before": 22,
+        "after": 23,
+        "removed": [
+          "dbp",
+          "lymph_pct",
+          "pef",
+          "rdw",
+          "vitd"
+        ],
+        "added": [
+          "alp",
+          "fev1",
+          "folate",
+          "thigh",
+          "waist",
+          "wbc"
+        ]
+      }
+    },
+    "common": {
+      "terms": {
+        "before": 6,
+        "after": 6,
+        "removed": [],
+        "added": []
+      },
+      "readings": {
+        "before": 7,
+        "after": 7,
+        "removed": [],
+        "added": []
+      }
+    },
+    "prior_terms_failing_step_14": [],
+    "example_years": [
+      19.5631013767194,
+      19.476640817817582
+    ],
+    "training": {
+      "prior": 35148,
+      "revised": 35148,
+      "both": 35148,
+      "folds_changed": 0
+    },
+    "audit": {
+      "prior_only": 0,
+      "revised_only": 0,
+      "same_people": {
+        "n": 15010,
+        "deaths": 2910,
+        "pairs": 3770959,
+        "prior": 0.6336798303623679,
+        "revised": 0.6344270920171656,
+        "difference": {
+          "diff": 0.0007472616547982812,
+          "lo": -0.00405842958877017,
+          "hi": 0.005552952898366733
+        }
+      },
+      "both_complete": {
+        "n": 2011,
+        "deaths": 385,
+        "pairs": 314419,
+        "prior": 0.6903027263310331,
+        "revised": 0.6989635094010294,
+        "difference": {
+          "diff": 0.008660783069996044,
+          "lo": -0.00745023802642983,
+          "hi": 0.02477180416642192
+        }
+      }
+    },
+    "later": {
+      "prior_only": 0,
+      "revised_only": 0,
+      "same_people": {
+        "n": 5158,
+        "deaths": 81,
+        "pairs": 188166,
+        "prior": 0.7762625717303829,
+        "revised": 0.7709519933839741,
+        "difference": {
+          "diff": -0.005310578346408842,
+          "lo": -0.023318828973383596,
+          "hi": 0.012697672280565911
+        }
+      },
+      "both_complete": {
+        "n": 0,
+        "deaths": 0,
+        "pairs": 0
+      }
+    }
+  },
+  "overall": {
+    "repeatability": {
+      "null_reduction": 0.0,
+      "shared_tests": 109,
+      "shared_with_pairs": 93,
+      "all_tests_including_inputs": {
+        "before": 111,
+        "after": 119,
+        "removed": [
+          142,
+          7234
+        ],
+        "added": [
+          13,
+          136,
+          165,
+          911,
+          967,
+          1235,
+          1454,
+          2719,
+          6462,
+          6466
+        ]
+      }
+    },
+    "step_14": {
+      "before": 81,
+      "after": 85,
+      "removed": [],
+      "added": [
+        136,
+        165,
+        1235,
+        2719
+      ]
+    },
+    "prior": "v2026-12-27.9",
+    "prior_lock": "4435e551008e1af43f6aabe5bf50b320a7522e44e89a83e690a0bc7eafe6a2f9",
+    "prior_screening": "screening-v2026-12-27.2",
+    "prior_reference": "82177f416a966bae01cda2b5242ab91e827a5dc864f999b27ed3affecf5202d4",
+    "men": {
+      "step_12": {
+        "before": 97,
+        "after": 106,
+        "removed": [],
+        "added": [
+          13,
+          93,
+          165,
+          682,
+          966,
+          967,
+          1229,
+          1230,
+          6462
+        ]
+      },
+      "step_13": {
+        "before": 90,
+        "after": 96,
+        "removed": [],
+        "added": [
+          13,
+          165,
+          682,
+          966,
+          967,
+          6462
+        ]
+      },
+      "step_14": {
+        "before": 74,
+        "after": 75,
+        "removed": [],
+        "added": [
+          165
+        ]
+      },
+      "full_panel": {
+        "before": 74,
+        "after": 75,
+        "removed": [],
+        "added": [
+          165
+        ]
+      },
+      "failed_repeatability": [
+        13,
+        30,
+        111,
+        114,
+        115,
+        133,
+        135,
+        545,
+        682,
+        690,
+        691,
+        692,
+        966,
+        967,
+        973,
+        974,
+        1040,
+        1064,
+        1275,
+        6462,
+        7235
+      ],
+      "set_aside": [],
+      "primary": {
+        "terms": {
+          "before": 17,
+          "after": 18,
+          "removed": [],
+          "added": [
+            124
+          ]
+        },
+        "readings": {
+          "before": 16,
+          "after": 17,
+          "removed": [],
+          "added": [
+            "total_protein"
+          ]
+        }
+      },
+      "sensitivity": {
+        "terms": {
+          "before": 20,
+          "after": 20,
+          "removed": [],
+          "added": []
+        },
+        "readings": {
+          "before": 18,
+          "after": 18,
+          "removed": [],
+          "added": []
+        }
+      },
+      "common": {
+        "terms": {
+          "before": 3,
+          "after": 3,
+          "removed": [],
+          "added": []
+        },
+        "readings": {
+          "before": 4,
+          "after": 4,
+          "removed": [],
+          "added": []
+        }
+      },
+      "prior_terms_failing_step_14": [],
+      "example_years": [
+        25.92308715100146,
+        25.007137885465134
+      ],
+      "training": {
+        "prior": 31471,
+        "revised": 31471,
+        "both": 31471,
+        "folds_changed": 0
+      },
+      "audit": {
+        "prior_only": 0,
+        "revised_only": 0,
+        "same_people": {
+          "n": 13443,
+          "deaths": 3610,
+          "pairs": 3575298,
+          "prior": 0.6543850566540131,
+          "revised": 0.6538402709678304,
+          "difference": {
+            "diff": -0.0005447856861825779,
+            "lo": -0.0030923245503340453,
+            "hi": 0.002002753177968889
+          }
+        },
+        "both_complete": {
+          "n": 1901,
+          "deaths": 424,
+          "pairs": 279513,
+          "prior": 0.6446134998160232,
+          "revised": 0.6398010222188989,
+          "difference": {
+            "diff": -0.00481247759712441,
+            "lo": -0.010643871853284354,
+            "hi": 0.0010189166590355344
+          }
+        }
+      },
+      "later": {
+        "prior_only": 0,
+        "revised_only": 0,
+        "same_people": {
+          "n": 4795,
+          "deaths": 162,
+          "pairs": 343474,
+          "prior": 0.6562159369835792,
+          "revised": 0.6578812655317845,
+          "difference": {
+            "diff": 0.0016653285482054537,
+            "lo": -0.0022375698574079615,
+            "hi": 0.005568226953818868
+          }
+        },
+        "both_complete": {
+          "n": 0,
+          "deaths": 0,
+          "pairs": 0
+        }
+      }
+    },
+    "women": {
+      "step_12": {
+        "before": 95,
+        "after": 106,
+        "removed": [
+          142,
+          1064,
+          7234
+        ],
+        "added": [
+          93,
+          122,
+          136,
+          911,
+          973,
+          1226,
+          1229,
+          1230,
+          1235,
+          1454,
+          2719,
+          6466,
+          7084,
+          7085
+        ]
+      },
+      "step_13": {
+        "before": 90,
+        "after": 98,
+        "removed": [
+          142,
+          1064,
+          7234
+        ],
+        "added": [
+          122,
+          136,
+          911,
+          973,
+          1226,
+          1235,
+          1454,
+          2719,
+          6466,
+          7084,
+          7085
+        ]
+      },
+      "step_14": {
+        "before": 72,
+        "after": 79,
+        "removed": [],
+        "added": [
+          122,
+          136,
+          1226,
+          1235,
+          2719,
+          7084,
+          7085
+        ]
+      },
+      "full_panel": {
+        "before": 71,
+        "after": 78,
+        "removed": [],
+        "added": [
+          122,
+          136,
+          1226,
+          1235,
+          2719,
+          7084,
+          7085
+        ]
+      },
+      "failed_repeatability": [
+        30,
+        111,
+        114,
+        115,
+        133,
+        135,
+        545,
+        682,
+        691,
+        692,
+        911,
+        966,
+        973,
+        974,
+        1040,
+        1099,
+        1454,
+        6466,
+        7235
+      ],
+      "set_aside": [
+        6636
+      ],
+      "primary": {
+        "terms": {
+          "before": 27,
+          "after": 27,
+          "removed": [],
+          "added": []
+        },
+        "readings": {
+          "before": 22,
+          "after": 22,
+          "removed": [],
+          "added": []
+        }
+      },
+      "sensitivity": {
+        "terms": {
+          "before": 30,
+          "after": 29,
+          "removed": [
+            130
+          ],
+          "added": []
+        },
+        "readings": {
+          "before": 24,
+          "after": 23,
+          "removed": [
+            "vitd"
+          ],
+          "added": []
+        }
+      },
+      "common": {
+        "terms": {
+          "before": 6,
+          "after": 6,
+          "removed": [],
+          "added": []
+        },
+        "readings": {
+          "before": 7,
+          "after": 7,
+          "removed": [],
+          "added": []
+        }
+      },
+      "prior_terms_failing_step_14": [],
+      "example_years": [
+        20.10587214829431,
+        19.476640817817582
+      ],
+      "training": {
+        "prior": 35148,
+        "revised": 35148,
+        "both": 35148,
+        "folds_changed": 0
+      },
+      "audit": {
+        "prior_only": 0,
+        "revised_only": 0,
+        "same_people": {
+          "n": 15010,
+          "deaths": 2910,
+          "pairs": 3770959,
+          "prior": 0.6318525415506536,
+          "revised": 0.6344270920171656,
+          "difference": {
+            "diff": 0.0025745504665121346,
+            "lo": 0.0007502995061995522,
+            "hi": 0.004398801426824717
+          }
+        },
+        "both_complete": {
+          "n": 2013,
+          "deaths": 385,
+          "pairs": 314469,
+          "prior": 0.6920767171544726,
+          "revised": 0.6989536957446245,
+          "difference": {
+            "diff": 0.006876978590151996,
+            "lo": 0.0016736980182408016,
+            "hi": 0.012080259162063189
+          }
+        }
+      },
+      "later": {
+        "prior_only": 0,
+        "revised_only": 0,
+        "same_people": {
+          "n": 5158,
+          "deaths": 81,
+          "pairs": 188166,
+          "prior": 0.7648546474458428,
+          "revised": 0.7709519933839741,
+          "difference": {
+            "diff": 0.006097345938131368,
+            "lo": -0.004716529746976637,
+            "hi": 0.016911221623239374
+          }
+        },
+        "both_complete": {
+          "n": 0,
+          "deaths": 0,
+          "pairs": 0
+        }
+      }
+    }
+  }
+}

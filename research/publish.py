@@ -485,7 +485,9 @@ def publish(out, meta, write=False):
     for name, value in pages.items():
         p = dest / name
         p.parent.mkdir(parents=True, exist_ok=True)
-        p.write_bytes(value.encode("utf8"))
+        raw = value.encode("utf8")
+        if not p.is_file() or p.read_bytes() != raw:
+            p.write_bytes(raw)
     fields = sorted(
         [
             *pages,

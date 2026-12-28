@@ -276,6 +276,8 @@ def test_access_revision_accounts_for_every_panel_and_paired_test():
     later = read_json(archive / "reliability-comparison.json")
     current = read_json(archive / "repeatability-comparison.json")
     latest = read_json(archive / "shape-comparison.json")
+    rms = read_json(archive / "rms-comparison.json")
+    assert rms["prior_lock"] == latest["revised_lock"]
     assert current["revised_lock"] == latest["prior_lock"]
     assert revision["revised_lock"] == later["prior_lock"]
     assert later["revised_lock"] == current["prior_lock"]
@@ -306,7 +308,7 @@ def test_access_revision_accounts_for_every_panel_and_paired_test():
             for label, name in (("terms", "ids"), ("readings", "fields")):
                 actual = set(fit["panels"]["small"][name])
                 # Walk all later revisions back to the access edition.
-                for comparison in (latest, current, later):
+                for comparison in (rms, latest, current, later):
                     transition = comparison[side][family][label]
                     assert transition["after"] == len(actual)
                     assert set(transition["added"]) <= actual
@@ -364,8 +366,10 @@ def test_repeatability_null_comparison():
     assert change["null_reduction"] == [0.5, 0.0]
     assert change["revised_lock"] == latest["prior_lock"]
     assert change["revised_reference"] == latest["prior_reference"]
-    delta = latest["step_14"]
-    kept = (step14.selected(step14.load()) - set(delta["added"])) | set(delta["removed"])
+    kept = step14.selected(step14.load())
+    rms = read_json(RESULTS.parent / "provenance/rms-comparison.json")
+    for delta in (rms["step_14"], latest["step_14"]):
+        kept = (kept - set(delta["added"])) | set(delta["removed"])
     assert change["step_14"]["before"] == 34
     assert change["step_14"]["after"] == len(kept) == 81
     assert not change["step_14"]["removed"]
@@ -396,9 +400,17 @@ def test_shape_revision_and_paired_comparisons():
         return before
 
     study = RESULTS.parent
-    change = read_json(study / "provenance/shape-comparison.json")
+    change = read_json(study / "provenance/rms-comparison.json")
+    shape = read_json(study / "provenance/shape-comparison.json")
     repeat = step14.load()
-    assert change["prior"] == "v2026-12-27.9"
+    assert shape["prior"] == "v2026-12-27.9"
+    assert change["prior"] == "v2026-12-28.1"
+    overall = change["overall"]
+    for key in ("prior", "prior_lock", "prior_reference", "prior_screening"):
+        assert overall[key] == shape[key]
+    for item in ("lock", "reference"):
+        assert change["prior_" + item] == shape["revised_" + item]
+    assert change["prior_screening"] == shape["screening"]
     assert (
         change["screening"]
         == read_json(study / "research/release.json")["tag"]
@@ -418,36 +430,70 @@ def test_shape_revision_and_paired_comparisons():
     )
     kept = step14.selected(repeat)
     prior = reverse(kept, change["step_14"])
-    assert len(prior) == 81
-    assert kept - prior == {136, 165, 1235, 2719} and prior <= kept
+    before_shape = reverse(prior, shape["step_14"])
+    assert len(before_shape) == 81 and len(prior) == 85
+    assert prior - before_shape == {136, 165, 1235, 2719} and before_shape <= prior
     for sex, side, n12, n13, n14 in ((1, "men", 97, 90, 74), (2, "women", 95, 90, 72)):
         row = change[side]
         s12 = {r["metric"] for r in records if r["sex"] == sex and r["predicts"]}
         s13 = {r["metric"] for r in records if r["sex"] == sex and r["pass13"]}
         assert s13 <= s12
-        assert (len(s12), len(s13), len(s13 & kept)) == (
+        at_shape = shape[side]
+        same12 = reverse(s12, row["step_12"])
+        shape13 = reverse(s13, row["step_13"])
+        shape14 = reverse(s13 & kept, row["step_14"])
+        assert same12 == s12 and shape13 == s13 and shape14 == s13 & kept
+        assert (len(same12), len(shape13), len(shape14)) == (
             (106, 96, 75) if sex == 1 else (106, 98, 79)
         )
-        prev12 = reverse(s12, row["step_12"])
-        prev13 = reverse(s13, row["step_13"])
-        prev14 = reverse(s13 & kept, row["step_14"])
+        assert shape13 <= same12 and shape14 == shape13 & prior
+        prev12 = reverse(same12, at_shape["step_12"])
+        prev13 = reverse(shape13, at_shape["step_13"])
+        prev14 = reverse(shape14, at_shape["step_14"])
         assert (len(prev12), len(prev13), len(prev14)) == (n12, n13, n14)
-        assert prev13 <= prev12 and prev14 == prev13 & prior
-        selected = row["primary"]
+        assert prev13 <= prev12 and prev14 == prev13 & before_shape
+        selected = at_shape["primary"]
         assert selected["readings"]["added"] == (
             ["total_protein"] if sex == 1 else ["creatinine", "lymphocytes"]
         )
         assert selected["readings"]["removed"] == ([] if sex == 1 else ["bun", "urate"])
         assert selected["terms"]["added"] == ([124] if sex == 1 else [109, 972, 7152])
         assert selected["terms"]["removed"] == ([] if sex == 1 else [110, 864])
+        revised = row["primary"]
+        assert revised["readings"]["added"] == ([] if sex == 1 else ["bun", "urate"])
+        assert revised["readings"]["removed"] == ([] if sex == 1 else ["creatinine", "lymphocytes"])
+        assert revised["terms"]["added"] == ([] if sex == 1 else [110, 864])
+        assert revised["terms"]["removed"] == ([] if sex == 1 else [109, 972, 7152])
+        model = read_json(RESULTS / f"formula-primary-{side}.json")
+        for key, current in (
+            ("readings", set(model["fields"])),
+            ("terms", {r["metric"] for r in model["terms"]}),
+        ):
+            earlier = reverse(current, revised[key])
+            original = reverse(earlier, selected[key])
+            if sex == 2:
+                assert original == current
+            else:
+                assert earlier == current and original == current - (
+                    {"total_protein"} if key == "readings" else {124}
+                )
+            assert reverse(current, overall[side]["primary"][key]) == original
         assert row["training"]["folds_changed"] == 0
+        assert not at_shape["prior_terms_failing_step_14"]
         assert not row["prior_terms_failing_step_14"]
         panel = read_json(RESULTS / f"path-primary-{side}.json")["panels"]["full"]
         assert set(panel["ids"]) == (s13 & kept) - set(row["set_aside"])
-        assert reverse(set(panel["ids"]), row["full_panel"]) <= prev14
+        shape_panel = reverse(set(panel["ids"]), row["full_panel"])
+        assert shape_panel == shape14 - set(at_shape["set_aside"])
+        assert reverse(shape_panel, at_shape["full_panel"]) <= prev14
         for split, audit in read_json(RESULTS / f"audit-{side}.json").items():
             compared = row[split]
             q = compared["same_people"]
+            through = overall[side][split]["same_people"]
+            assert through["n"] == q["n"] and through["pairs"] == q["pairs"]
+            assert through["prior"] == pytest.approx(at_shape[split]["same_people"]["prior"])
+            assert through["revised"] == pytest.approx(q["revised"])
+            assert through["difference"]["diff"] == pytest.approx(q["revised"] - through["prior"])
             assert q["n"] + compared["revised_only"] == audit["all"]["n"]
             assert q["pairs"] <= audit["all"]["pairs"]
             if compared["revised_only"] == 0:

@@ -1,7 +1,5 @@
 # Study design
 
-> This page describes the [v2026-12-28.1 clock](https://github.com/nopara73/LongevityWorldClock/tree/v2026-12-28.1). For the current screening through Step 13, see the [survival study](../research/README.md).
-
 We tested which readings were associated with survival after accounting for age. We then fitted a score to rank the order of deaths and converted that score to [reference years](years.md).
 
 The analysis is exploratory. We had already examined performance in both US evaluation samples when we made some of these choices. Prior knowledge also influenced our choice of candidate measurements and sources of advice. We fixed the equations before calculating the comparisons reported here. An independent study would need to collect all the required tests and evaluate the frozen equations on new participants.
@@ -30,7 +28,7 @@ Start with the [inventory](inventory.md) and keep the first exclusion and its re
 9. Require affirmative adult use in the [specified sources](recognition.md). An established proxy may qualify when it measures the recommended capacity or state in the relevant context. A recommendation for separate ingredients does not by itself qualify a ratio.
 10. Require a [dedicated systematic review or meta-analysis](reviews.md) of the quantity.
 11. Check whether a measurement has usable records with age, sex, time observed and mortality status. Include patient studies. Treat discharge alive as censoring when the study stops there. Record methods, participation and coverage separately by sex. No minimum age span, death count, sample size or curve criterion applies at entry.
-12. Test for an age-adjusted trend or a single peak in survival at every supported month. Repeat the full search in each [permutation](../research/methods.md). Apply Benjamini–Hochberg at 5% within each sex. At the selected month, fit a smoothing spline with the same shape restriction.
+12. Test for an age-adjusted trend or a single peak in survival at every supported month. Repeat the full search in each [permutation](../research/methods.md). Apply Benjamini–Hochberg at 5% within each sex. At the selected month, fit a smoothing spline with the same shape restriction. Display a separate [score that accounts for uncertainty](../research/rms.md) and has at most one minimum. Base medical review on the supported survival contrasts.
 13. Check the supported directions against [the recommendations from Step 9](../research/medical.md). Exclude a result only for contrary advice in an applicable population over the same range. We repeated the comparison independently and used the first reading for selection.
 14. Require [repeatability](repeatability.md) of every term and every input. Test the union of the two lists on pooled repeat visits and remove failures from each list. An input tested only as an ingredient cannot enter the model on its own.
 
@@ -40,7 +38,7 @@ Use the same adult study population at every measurement budget within sex. Coll
 
 Fit the correlation model, scaling, knots, groups, estimates of missing measurements, component weights, sparse selection and survival coefficients in training participants. When estimating missing tests for mortality comparisons, use neither age nor outcomes as predictors. We use age when learning the correlation structure for factor analysis and when constructing the population reference for conversion to years. Scores must be computable from the specified measurements and sex alone.
 
-Fit smooth, regularized additive mortality functions. Allow diminishing returns and sign changes in the measured range. Test a linear comparator using the same inputs. Check the tails and the effect of estimating missing measurements. The calculator flags readings outside the training range. The [fitted curve](fitting.md#estimate-a-separate-mortality-curve-per-term) has a bounded extension there. Its behavior in a thinly observed tail remains uncertain.
+Fit smooth, regularized additive mortality functions. Allow flat stretches, a trend in one direction or a single minimum per term. Enforce this during training and verify it in the exported equations. Test a linear comparator using the same inputs. Check the tails and the effect of estimating missing measurements. The calculator flags readings outside the training range. The [fitted curve](fitting.md#estimate-a-separate-mortality-curve-per-term) has a bounded extension there. Its behavior in a thinly observed tail remains uncertain.
 
 Use cross-validation inside the development partition to guide model choice, conditional on the discovery screen. Choose a small panel targeting at least 95% of the estimated improvement in concordance from 0.50 to the full model. Report the complete search path and distinguish heuristic search from a proven minimum. The target is a design choice. The tuning estimates are optimistic because the discovery screen uses the development partition.
 

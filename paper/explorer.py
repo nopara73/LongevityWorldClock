@@ -138,12 +138,12 @@ TIPS = {
     "creatinine": "Use the creatinine concentration in blood serum.",
     "urate": "Look for uric acid or urate on your blood report.",
     "hdl": "Use HDL cholesterol. LDL and total cholesterol have their own values.",
-    "ggt": "Look for GGT or gamma-GT. Use the enzyme activity in units per litre.",
+    "ggt": "Look for GGT or gamma-GT in units per litre. If the report gives only a limit, leave this blank.",
     "alp": "Use total ALP activity in serum.",
     "calcium": "Use unadjusted total calcium from the same blood sample as albumin.",
     "sbp": "Average the upper number across two or three seated readings from one visit.",
     "fev1": "Best one-second volume before bronchodilator. Use the actual volume in litres or millilitres.",
-    "crp": "Choose the unit on your CRP report. The calculator converts mg/dL to mg/L.",
+    "crp": "Choose the unit on your CRP report. A result like “below 3” gives a limit. You need a measured concentration.",
     "esr": "Use the one-hour sedimentation rate in mm/h. Enter 0 only for a measured zero. Modern assays may differ from the study method.",
     "glucose": "Use the glucose result from a routine serum chemistry panel. No fast is required.",
     "waist": "Measure level with the top of the right hip bone after a normal breath out.",
@@ -155,8 +155,8 @@ TIPS = {
     "mass": "Weigh yourself in light clothing on a firm surface.",
     "rdw": "Use RDW-CV in percent. RDW-SD in fL measures something different.",
     "albumin": "Enter the concentration from your blood chemistry panel.",
-    "urine_albumin": "Enter the concentration. A ratio in mg/g won’t work here.",
-    "urine_creatinine": "Use the creatinine concentration from the same spot sample as urine albumin.",
+    "urine_albumin": "Use a measured concentration. A ratio in mg/g or a detection limit won’t work here.",
+    "urine_creatinine": "Use the measured creatinine concentration from the same spot sample as urine albumin. Leave this blank if you only know a limit.",
 }
 
 

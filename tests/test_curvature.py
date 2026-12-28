@@ -5,11 +5,11 @@ import pytest
 
 from lwc.curvature import BANDS, choose, comparisons, describe, validate, zones
 from lwc.files import RESULTS, read_json, sha256
-from lwc.fit import Learner, bounds, solve
+from lwc.fit import Learner, bounds, conditional_loss, solve
 from lwc.known_shapes import IDS, SCENARIOS, second_effect, simulate, summarize
 from lwc.rank import Pairs, pairs
 from lwc.score import contribution, formula
-from lwc.shapes import Training
+from lwc.shapes import Basis, Training
 from lwc.train import serialize
 
 
@@ -30,11 +30,68 @@ def test_per_curve_penalties_align_with_selected_blocks():
     beta = solve(
         learn.data.smooth[:, cols], learn.pairs, full[np.ix_(cols, cols)], bounds(shape, q)
     )
-    np.testing.assert_allclose(beta, learn.smooth(q, (0.25, rho)), atol=1e-9)
+    # Independent optimization in the original coordinates with explicit
+    # linear inequalities. The unconstrained pilot here has an extra turn.
+    from scipy.linalg import block_diag
+    from scipy.optimize import LinearConstraint, minimize
+
+    blocks = []
+    for j, v in zip(q, np.split(beta, [shape.features[q[0]].basis.size]), strict=True):
+        b = shape.features[j].basis
+        rate = b.rates[0]
+        all_splits = [np.vstack((-rate[:i], rate[i:])) for i in range(1, len(rate))]
+        blocks.append(min(all_splits, key=lambda d: np.diff(b.knots) @ np.minimum(d @ v, 0) ** 2))
+    C = block_diag(*blocks)
+    assert (C @ beta < 0).any()
+    fit = minimize(
+        conditional_loss,
+        np.zeros_like(beta),
+        args=(
+            learn.data.smooth[:, cols],
+            learn.pairs,
+            learn.pairs.w / learn.pairs.w.sum(),
+            full[np.ix_(cols, cols)],
+        ),
+        method="SLSQP",
+        jac=True,
+        constraints=LinearConstraint(C, 0, np.inf),
+        options={"ftol": 1e-13, "maxiter": 500},
+    )
+    assert fit.success
+    actual = learn.smooth(q, (0.25, rho))
+    np.testing.assert_allclose(fit.x, actual, atol=3e-5)
+    assert np.min(C @ actual) >= -1e-10
     assert not np.allclose(beta, common)
     for invalid in ([1], [1, 2, 3], [1, -1], [np.nan, 1], np.inf):
         with pytest.raises(ValueError):
             learn.smooth(q, (0.25, invalid))
+
+
+def test_single_minimum_is_enforced_between_knots_and_in_both_tails():
+    rng = np.random.default_rng(111)
+    for n in (3, 4, 5):
+        for _ in range(10):
+            knots = np.cumsum(rng.uniform(0.18, 2, n)) - 2
+            b = Basis.build(knots)
+            for j in range(1, n - 1):
+                rates = rng.uniform(0.01, 1, n - 1)
+                rates[:j] *= -1
+                pilot = b.rates[1] @ rates
+                R, d = b.cone(pilot)
+                np.testing.assert_allclose(R @ d, pilot, atol=1e-10)
+                for i in range(n):
+                    weights = d.copy()
+                    if i < n - 1:
+                        weights[i] = 0
+                    beta = R @ weights
+                    b.certify(beta)
+                    values = b.at(np.linspace(-12, 12, 3001)) @ beta
+                    slope = np.diff(values)
+                    signs = np.sign(slope[abs(slope) > 1e-10])
+                    assert (np.diff(signs) >= 0).all()
+    bad = b.rates[1] @ [-1, 1, -1, 1]
+    with pytest.raises(ArithmeticError):
+        b.certify(bad)
 
 
 def test_only_measured_current_target_enters_validation():
@@ -93,8 +150,8 @@ def test_frozen_shared_smoothing_formulas_and_scales(side):
         ),
         "women": tuple(
             [
-                "ff4f23104576b6ee287d1e6a486e16fb07b1c8bc2a8681553ec17e1e2f8a46e0",
-                "874c2a4e168c2315346caf12dcee972c67ddc262a1417620aee348cb79ca2a75",
+                "72bc8c3f7ed78b77e18b1c85e2127095732bbab600a9d59b5089fea8dc33aa39",
+                "6c2b51bd65e466d97f1e3929bb383ebc4436a43b98c9727fc7f9412d4266ece0",
             ]
         ),
     }
@@ -119,59 +176,12 @@ def test_all_released_curves_and_tail_comparisons(side):
         assert record["metric"] == new["metric"]
         replay = choose(record["runs"], study["grid"])
         assert replay["rho"] == record["rho"]
-        shared_turns = {
-            "men": {
-                7: 1,
-                9: 0,
-                28: 1,
-                84: 0,
-                87: 1,
-                101: 1,
-                102: 1,
-                103: 1,
-                106: 0,
-                108: 0,
-                110: 1,
-                118: 0,
-                121: 0,
-                123: 1,
-                124: 1,
-                125: 0,
-                1125: 0,
-                1239: 0,
-            },
-            "women": {
-                7: 1,
-                8: 3,
-                9: 0,
-                28: 1,
-                84: 1,
-                94: 1,
-                100: 3,
-                101: 1,
-                102: 3,
-                103: 1,
-                104: 1,
-                105: 1,
-                106: 0,
-                108: 1,
-                109: 1,
-                118: 1,
-                121: 1,
-                123: 0,
-                125: 1,
-                130: 0,
-                474: 3,
-                958: 1,
-                972: 1,
-                1125: 1,
-                1239: 0,
-                6628: 1,
-                7152: 1,
-                7414: 1,
-            },
+        monotone = {
+            "men": {9, 84, 106, 108, 118, 121, 125, 1125, 1239},
+            "women": {9, 106, 123, 130, 864, 1239},
         }
-        assert len(describe(old)["turns"]) == shared_turns[side][old["metric"]]
+        expected = [] if old["metric"] in monotone[side] else ["min"]
+        assert [p["kind"] for p in describe(old)["turns"]] == expected
         current = describe(new)
         assert current["flat"] == shape["flat"]
         assert len(current["turns"]) == len(shape["turns"])
@@ -260,6 +270,20 @@ def test_changing_waist_updates_every_ratio_even_when_the_direct_term_disagrees(
     assert b[2] - a[2] == pytest.approx(b[1] - a[1])
 
 
+def test_clock_terms_never_rise_and_turn_back_down():
+    from lwc.eligibility import check_term
+
+    for sex in ("men", "women"):
+        for variant in ("primary", "shared", "common"):
+            model = read_json(RESULTS / f"formula-{variant}-{sex}.json")
+            for term in model["terms"]:
+                check_term(term)
+                assert [t["kind"] for t in describe(term)["turns"]] in ([], ["min"])
+        for fold in read_json(RESULTS / f"curvature-{sex}.json")["stability"]:
+            for shape in fold["shapes"]:
+                assert [t["kind"] for t in shape["turns"]] in ([], ["min"])
+
+
 def test_revised_curves_allow_turns_and_plateaus():
     terms = {t["metric"]: t for t in formula("men")["terms"]}
     turns = describe(terms[28])["turns"]
@@ -274,7 +298,14 @@ def test_revised_curves_allow_turns_and_plateaus():
     i = study["ids"].index(28)
     assert all(q["shapes"][i]["turns"] for q in study["stability"])
     women = {t["metric"]: t for t in formula("women")["terms"]}
-    assert [p["kind"] for p in describe(women[102])["turns"]] == ["min", "max", "min"]
+    # These five terms each had two minima separated by an interior maximum.
+    for metric in (8, 100, 102, 474, 958):
+        assert [p["kind"] for p in describe(women[metric])["turns"]] == ["min"]
+    red_cells = women[102]
+    minimum = describe(red_cells)["turns"][0]["at"]
+    assert 4.2 < minimum < 4.3
+    assert contribution(red_cells, minimum) < contribution(red_cells, 4.5)
+    assert contribution(red_cells, 4.5) <= contribution(red_cells, 4.8) + 1e-12
     flow = terms[84]
     high = flow["support"][1]
     assert describe(flow)["flat"] == [False, True]

@@ -21,8 +21,6 @@ from research.context import names
 from . import grip
 from .curves import HERE, SCREEN, survivors
 from .decisions import repeat_gap
-from .files import verify
-from .pairs import repeated
 
 SNAPSHOT = HERE / "step14.jsonl"
 TARGET = 0.0  # Equal mean absolute errors under the null.
@@ -289,45 +287,10 @@ def gap(k):
 
 
 def build(data, external):
-    verify(data)
-    study = development()
-    second, dates = repeated(data, study)
-    lag = dates.loc[second.index]
-    split = int(lag.median())
-    hands = bilateral(external, split)
-    primary = candidates()
-    inputs, extra = requirements(primary)
-    rows, auxiliary = [], []
-    for k, (name, unit) in (primary | extra).items():
-        block = {}
-        if k in study.values:
-            values = study.values[k]
-            block = nhanes(values, second[k] if k in second else values.iloc[:0], dates, split)
-        if k in hands:
-            if "pooled" in block:
-                raise ValueError("Reconcile new bilateral evidence")
-            block = hands[k]
-            unit = "first-visit IQR"
-        if block.get("pooled") is None:
-            block["gap"] = gap(k)
-        elif block["pooled"]["p"] is None:
-            block["gap"] = "Insufficient variation or support for a paired test."
-        if k in inputs:
-            block["inputs"] = inputs[k]
-        target = rows if k in primary else auxiliary
-        target.append(dict(metric=k, name=name, unit=unit, **block))
-    classify(rows, auxiliary)
-    return dict(
-        **source(),
-        auxiliary=auxiliary,
-        development_n=len(study.people),
-        returners=len(lag),
-        split=split,
-        early_n=int((lag <= split).sum()),
-        first_day=int(lag.min()),
-        last_day=int(lag.max()),
-        rows=rows,
-    )
+    """Independent rebuild with no stored estimates."""
+    from .refresh import compute
+
+    return compute((data, external), {}, {})[0]
 
 
 def validate_fit(fit):
@@ -440,13 +403,32 @@ def main():
     from . import prediction_report as report
 
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--rebuild", nargs=2, type=Path, metavar=("NHANES", "GRIP"))
+    action = parser.add_mutually_exclusive_group()
+    action.add_argument(
+        "--update",
+        nargs="*",
+        type=Path,
+        metavar="FOLDER",
+        help="Reuse verified tests. Optionally supply NHANES and GRIP folders.",
+    )
+    action.add_argument(
+        "--rebuild",
+        nargs=2,
+        type=Path,
+        metavar=("NHANES", "GRIP"),
+        help="Independent reproduction without reusing any previous measurements.",
+    )
     parser.add_argument("--out", type=Path, default=Path("output/variation"))
     args = parser.parse_args()
-    if args.rebuild:
-        freeze(build(*args.rebuild))
+    updating = args.rebuild or args.update is not None
+    if updating:
+        from .refresh import update
+
+        if args.update and len(args.update) != 2:
+            parser.error("--update expects no arguments or the NHANES and GRIP directories")
+        update(args.rebuild or args.update, fresh=bool(args.rebuild))
     data = load()
-    if args.rebuild:
+    if updating:
         report.write_tables(data)
     report.render(data, args.out)
     print(report.counts(data["rows"]))

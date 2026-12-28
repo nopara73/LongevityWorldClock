@@ -280,6 +280,8 @@ function sizeStory(s, d, which) {
         },
     );
     h += `<p>We split development participants into five groups. Each time we set one aside, chose and fitted panels using the other four, then tested on the group left out. We selected ${sel} readings, then repeated the search on the whole development sample. The tests selected across the five groups can differ.</p>`;
+    const late = path.stability.filter(r => r.selected && !r.n).map(r => r.metric);
+    if (late.length) h += `<p>${termLinks(late)} entered the final equation. None of the five training panels at ${sel} readings included ${late.length === 1 ? "it" : "these terms"}.</p>`;
     h += bar(
         "First budget to reach each target",
         Object.entries(path.thresholds).map(([p, n]) => [p + "% of the gain", n ?? "—"]),

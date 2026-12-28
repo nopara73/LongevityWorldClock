@@ -31,7 +31,21 @@ Open `output/variation/step-14.html` offline. Select a biomarker for both errors
 
 The reduction and probabilities are fractions. The mean margin and its sample standard deviation use the error units. The grip reference and scale vary by study, so their raw values appear in the grip table. The interval fields use elapsed days. For grip they are bounds from the study protocols. Missing tests have blank probabilities. The `other_reference` check changes only the NHANES median and leaves the grip tests in the correction.
 
+### Update a screening release
+
+Use `python -m studies.variation.step14 --update` when a new screening release leaves the repeat measurements unchanged. This refreshes the source link, checksums and reports. The [test records](repeat-inputs.json) identify the readings, ingredients, protocols and calculations that produced the snapshot.
+
+If a reading or its source changed, provide the original files.
+
+~~~sh
+python -m studies.variation.step14 --update .artifacts/variation .artifacts/retests
+~~~
+
+The updater compares the paired observations and retests affected measurements. It corrects the complete candidate and input families again when their membership or tests change. A biomarker moving between the men's and women's lists can leave the pooled test unchanged. The [clock update](../../docs/reproduce.md#rerun-a-changed-step) checks those lists separately.
+
 ### Rebuild the prediction test
+
+Reserve `--rebuild` for an independent reproduction from the originals.
 
 Use the [source setup](#rebuild-from-the-source-files) for NHANES III. The two workbook downloads use the [same verified register](grip.py) as the original grip search. The rebuild replaces the Step 14 snapshot, methods, decisions and retained IDs only. Run the independent check against the original readings.
 

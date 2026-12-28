@@ -27,7 +27,7 @@ def curve_comparison(doc, s):
     y = doc.begin(
         "Step 20   /   Risk curves",
         "Bends, plateaus and uncertainty",
-        "Step 12 allowed at most one survival peak for each biomarker on its own. In the joint model we let a term’s contribution to risk change direction more than once.",
+        "We refit each curve with the other biomarkers in the equation. Each contribution can decrease, flatten out or increase. Once it increases, it cannot turn back down.",
     )
     y = doc.para(
         y,

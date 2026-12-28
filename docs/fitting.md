@@ -1,7 +1,5 @@
 # Estimate the risk ranking
 
-> This page describes the [v2026-12-28.1 clock](https://github.com/nopara73/LongevityWorldClock/tree/v2026-12-28.1). For the current screening through Step 13, see the [survival study](../research/README.md).
-
 The public model sums one fitted function per term. It can be evaluated with the selected measurements alone. A separate research procedure uses overlapping tests to estimate what could be missing in the survey. Its performance includes information from those auxiliary measurements.
 
 ## Which measurements count?
@@ -39,11 +37,21 @@ We use **all** MFA directions to shape the coefficient penalty. The penalization
 
 ## Estimate a separate mortality curve per term
 
-[Step 12](https://github.com/nopara73/LongevityWorldClock/blob/v2026-12-28.1/docs/screen.md) asks whether one measurement is associated with survival after accounting for age. Here we fit all contributions together. We estimate how a measurement changes the score given the others. We allow its curve to change direction more than once and re-estimate all coefficients. The single-measurement curves supply no weights to this equation.
+[Step 12](screen.md) asks whether one measurement is associated with survival after accounting for age. Here we fit all contributions together. We estimate how a measurement changes the score given the others. We re-estimate every coefficient. The [uncertainty score](../research/rms.md) describes one biomarker at a time. It supplies neither weights nor age inputs to the clock.
 
 Fit a natural cubic spline on standardized transformed values. Default knots are the weighted 5th, 25th, 50th, 75th and 95th percentiles. Expand tight extremes to the 1st and 99th percentiles if needed. Skip interior knots within 0.15 standardized units of the previous or upper knot. Use a midpoint when no interior knot remains. The interior knot closest to zero is the reference, fixed to zero. This only sets the origin.
 
-The outer derivative in the direction away from the data must be nonnegative. Continue from boundary $b$ with its height plus $a_b\tanh|z-b|$, where $a_b\geq0$. This preserves slope and second derivative at the join. It permits a plateau or increasing contribution in either tail. It prevents a lower score for ever more extreme tail values. Inside the central range reversals are possible.
+The outer derivative in the direction away from the data must be nonnegative. Continue from boundary $b$ with its height plus $a_b\tanh|z-b|$, where $a_b\geq0$. This preserves slope and second derivative at the join. It permits a plateau or increasing contribution in either tail. It prevents a lower score for ever more extreme tail values. Inside the central range a contribution can fall and then rise, but once it rises it cannot fall again.
+
+On each interval the slope of the cubic $f$ is a quadratic. We express this derivative in the Bernstein basis. Its middle coefficient for left knot $k_j$ and interval width $w_j$ is
+
+```math
+d_j=f'(k_j)+\tfrac12 w_j f''(k_j).
+```
+
+The first and last $d_j$ equal the boundary slopes because the spline has zero curvature at both ends. The slope at each internal knot is a weighted average of the two neighboring coefficients. If the $d_j$ are nonpositive up to a split and nonnegative afterwards, the derivative can cross zero only from below. This also allows one-way curves and flat segments.
+
+Within each training split we first fit all terms with just the endpoint constraints. For each term, pick the split that minimizes the sum of $w_j d_j^2$ over coefficients on the wrong side of zero. Then solve the same joint optimization with the chosen signs enforced. This is a heuristic for locating the split. We do not compare every combination of splits across terms. We [verify](../lwc/eligibility.py) the released coefficients at the knots, at each interior extremum of the derivative and in the tails. A reading that enters several terms can still have a more complicated total effect.
 
 The minimum and maximum in the training sample describe where observations exist. For a valid measurement or derived ratio outside that interval, the public scorer uses the same bounded continuation as the research code and flags the extrapolation. It neither changes the supplied measurements nor fills an absent test. The term can add at most $a_b$ beyond the boundary height. A calculation beyond the observed range comes with no evidence of accuracy at that value.
 

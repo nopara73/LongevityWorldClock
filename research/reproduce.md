@@ -65,7 +65,17 @@ $env:LWC_REFIT="$PWD/.artifacts/refit.dll"
 zig cc -std=c11 -O3 -ffp-contract=off -shared research/refit.c -o "$env:LWC_REFIT"
 ```
 
-The following commands work on both platforms. Use a new checkpoint directory if any inputs or analytical code have changed. The runner can resume a partially completed set, or use `--sex 1` and `--sex 2` separately. Each biomarker and sex has its own fixed random stream. The search refits the age and biomarker curves for each assignment, reusing age-only projections only for identical participant sets.
+For an update, point `LWC_DATA` at the verified preparation and use a new private directory. Omit `--previous` on the first run. Keep the directory and its `dependencies.json` together.
+
+```sh
+python -m research.update .artifacts/pooled --previous .artifacts/previous
+```
+
+The [update runner](update.py) checks each biomarker and sex against the people, observations, design, protocol, method and settings used in that calculation. It verifies output checksums before copying anything. A different follow-up record can change the duration search while leaving the readings at the winning month unchanged. In that case the smooth can carry over. The uncertainty calculation has a separate check for assay limits.
+
+Complete the [Step 13 comparison](#reproduce-the-step-13-judgments) before assembling changed results. Run the commands below from `research.results` onward. The assembly corrects for the full family of tests in each sex, even if a single p-value changed. The calibration checks already ran, so omit the two commands with `--case`.
+
+For a full independent reproduction, use a new directory and start from the top of this block. Resume the individual low-level commands in place only when nothing affecting their inputs has changed. Each biomarker and sex has its own fixed random stream.
 
 ```sh
 python -m pytest -q tests/test_duration.py
@@ -83,7 +93,7 @@ python -m research.verify
 git diff --stat -- research/results
 ```
 
-The duration search and the smoothing step have separate checkpoints. The optional `--early` flag on `research.estimate` lets the observed fits run while the shuffles finish. Each fit is checked against the complete search before use. It cannot change the month or the p-value. Run the two [Step 13 readings](#reproduce-the-step-13-judgments) before assembling results for changed curves. An unchanged reproduction replays the published readings.
+The optional `--early` flag on `research.estimate` lets the observed fits run while the shuffles finish. Each fit is checked against the complete search before use. It cannot change the month or the p-value. An unchanged reproduction replays the published Step 13 readings.
 
 The [constrained solver](smoothing.py) keeps curvature and slope as separate variables to handle closely spaced knots. If the predictor–corrector steps do not converge in 70 iterations it takes shorter, centered Newton steps on the same problem with the same tolerance. A fit that still fails stops the run. We do not discard extreme readings or replace a failed fit with a straight line.
 

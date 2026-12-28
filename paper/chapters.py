@@ -97,6 +97,24 @@ We applied the pooled results to each sex’s [Step 13 list](direction.md). That
 """
 
 
+def panel_variation(study):
+    notes = []
+    for side in SIDES:
+        terms = [
+            study.names[r["metric"]]
+            for r in study[side]["path"]["stability"]
+            if r["selected"] and not r["n"]
+        ]
+        if terms:
+            listed = ", ".join(terms)
+            notes.append(
+                f"{listed} entered the final {side}’s equation. "
+                f"None of the five training panels at the same budget included "
+                f"{'it' if len(terms) == 1 else 'these terms'}."
+            )
+    return notes
+
+
 def joint(info, study):
     files = {}
 
@@ -228,7 +246,7 @@ def joint(info, study):
             "Suppose age alone gives one person an 80% chance of dying first. If they did, we multiply that comparison’s weight by 0.4. If the other died first, we multiply by 1.6. The expected weights then balance, since **0.80 × 0.4 = 0.20 × 1.6**.",
             "That reasoning depends on how well the age model works. We estimated it in training and [tested what age alone could still predict](sensitivity.md). You never enter your age into the calculator.",
             "### How we fit the curves",
-            "We let each contribution bend as the measurement changes. In training, a wrong prediction costs more the further apart the scores are. We also penalize sharp bends, large coefficients and reliance on imprecise estimates. We chose the penalties by testing on different fifths of the training sample.",
+            "Each contribution can fall and then rise. Once it rises, it cannot turn back down. In training, a wrong prediction costs more the further apart the scores are. We also penalize sharp bends, large coefficients and reliance on imprecise estimates. We chose the penalties by testing on different fifths of the training sample.",
             "[Training details](fitting.md) · [Where the comparisons came from](cohorts.md)",
         ],
     )
@@ -286,6 +304,7 @@ def joint(info, study):
             "[Every budget and input list](full-results.md) · [Selected readings](measurements.md)",
             "### How stable was the selection?",
             grip_note,
+            *panel_variation(study),
             "The following biomarkers appeared in at least one training panel at that budget but missed the final cut. The counts show how often they appeared.",
             *omitted,
         ],
@@ -307,7 +326,7 @@ def joint(info, study):
     chapter(
         "risk-curves",
         [
-            "In [Step 12](screen.md) we studied each biomarker on its own and allowed at most one peak in survival. Here we fit all the measurements together. We let each contribution to the risk score change direction more than once.",
+            "In [Step 12](screen.md) we studied each biomarker on its own. Here we fit the measurements together. A curve can change when we take the other readings into account. We fit each term again, allowing its contribution to fall and then rise, to go in just one direction or to flatten out. Once it rises, it cannot turn back down.",
             "We held the selected measurements fixed. For each curve we tried five degrees of smoothing. A change near the middle of the distribution would affect many more people than a change at either end. To give the ends a fair test, we gave equal importance to comparisons at the low end, in the middle and at the high end where all three were available.",
             table(
                 "Sex | Curves | Changed direction | Flat at one or both ends | Less smoothing selected",

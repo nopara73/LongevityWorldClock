@@ -358,7 +358,10 @@ def for_readers(info, study):
         counts=study.screen,
         screening=study.evidence.url,
         survival={
-            s: {k: profile(study.evidence, k, i) for k in sorted(study.evidence.set(11, i))}
+            s: {
+                k: dict(profile(study.evidence, k, i), unit=study.evidence.unit(k))
+                for k in sorted(study.evidence.set(11, i))
+            }
             for i, s in enumerate(SIDES, 1)
         },
         bySex=study.sex_counts,

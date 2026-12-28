@@ -165,6 +165,44 @@ def compare_scales(f, old, scale, probes, intervals):
     )
 
 
+def worked_profile(side, ref, scale):
+    # Show every annual contribution for the same fictional person as the calculator.
+    # The examples do not enter any fit, distribution or interpolation table.
+    example = score(side, read_json(ROOT / "examples" / f"{side}.json"))
+    fractions = {age: float(room.below(example)) for age, room in ref.rooms.items()}
+    synthetic = {
+        "score": example,
+        "observed_years": sum(fractions.values()),
+        "projected_years": float(ref.project(np.asarray(example))),
+        "total": float(ref.evaluate(example)),
+        "published": scale(example),
+    }
+    return fractions, synthetic
+
+
+def survival_checks(f, people):
+    # The age projection cannot use 80+ people to learn how to extrapolate.
+    checks = {}
+    for label, low, high in [
+        ("young", 18, 19),
+        ("older", 80, 89),
+        ("early80s", 80, 84),
+        ("late80s", 85, 89),
+    ]:
+        g = f[f.age.between(low, high)]
+        supported = g[g.complete & g.supported]
+        checks[label] = dict(
+            **distribution(g),
+            survival=check_survival(g, people),
+            supported_survival=check_survival(supported, people),
+            supported_distribution=distribution(supported) if len(supported) else None,
+        )
+    original = f[f.age.between(20, 79)]
+    for label, g in original.groupby(partition(original)):
+        checks[label] = check_survival(g, people)
+    return checks
+
+
 def describe(f, people, seed, sampler, x):
     """Build the reference from draws, then map the age-free study scores."""
     measured = f[f.age.lt(PROJECT_FROM)]
@@ -194,18 +232,7 @@ def describe(f, people, seed, sampler, x):
     # Vary only the projected trend, keeping the same annual mixtures throughout.
     points = np.array([-0.22, 0.0, 0.85, 1.0, 1.2, 1.5, 2.0])
     medians = ref.medians()
-    # Show every annual contribution for the same fictional person as the calculator.
-    # The examples do not enter any fit, distribution or interpolation table.
-    side = "men" if sampler.sex == 1 else "women"
-    example = score(side, read_json(ROOT / "examples" / f"{side}.json"))
-    fractions = {age: float(room.below(example)) for age, room in ref.rooms.items()}
-    synthetic = {
-        "score": example,
-        "observed_years": sum(fractions.values()),
-        "projected_years": float(ref.project(np.asarray(example))),
-        "total": float(ref.evaluate(example)),
-        "published": scale(example),
-    }
+    fractions, synthetic = worked_profile("men" if sampler.sex == 1 else "women", ref, scale)
     example_scores = np.array([0.0, 0.5, 1.0])
     worked = [
         dict(
@@ -247,25 +274,7 @@ def describe(f, people, seed, sampler, x):
             f[f.age.lt(PROJECT_FROM)].groupby("age"), ci, medians, strict=True
         )
     ]
-    # The age projection cannot use 80+ people to learn how to extrapolate.
-    checks = {}
-    for label, low, high in [
-        ("young", 18, 19),
-        ("older", 80, 89),
-        ("early80s", 80, 84),
-        ("late80s", 85, 89),
-    ]:
-        g = f[f.age.between(low, high)]
-        supported = g[g.complete & g.supported]
-        checks[label] = dict(
-            **distribution(g),
-            survival=check_survival(g, people),
-            supported_survival=check_survival(supported, people),
-            supported_distribution=distribution(supported) if len(supported) else None,
-        )
-    original = f[f.age.between(20, 79)]
-    for label, g in original.groupby(partition(original)):
-        checks[label] = check_survival(g, people)
+    checks = survival_checks(f, people)
 
     print("Checking the scale with hidden observations", flush=True)
     report = dict(
@@ -389,8 +398,7 @@ def check_all_pairs(model, records, values, scale):
     return out
 
 
-def build():
-    verify()
+def study():
     models = {sex: Model.frozen(sex, "primary") for sex in (1, 2)}
     keys = sorted({MASS, THIGH} | set(models[1].shape.keys) | set(models[2].shape.keys))
     linked, observations, _ = sample("coverage", joint=True)
@@ -408,6 +416,44 @@ def build():
     if 31 in x:
         rows = x[31].notna()
         np.testing.assert_allclose(x.loc[rows, 20] / x.loc[rows, HEIGHT], x.loc[rows, 31])
+    return models, linked, observations, training_values, people, x
+
+
+def refresh(side, model, linked, observations, training, people, x, report, *, example, survival):
+    """Recheck survival or one worked profile without re-estimating the age conversion."""
+    from .years import Scale
+
+    stored = read_json(RESULTS / f"years-{side}.json")
+    if stored.pop("sex") != side:
+        raise ValueError("Wrong reference")
+    stored["years"] = tuple(stored["years"])
+    scale = Scale(**stored)
+    frame = scored_frame(model.sex, model, people, x)
+    if survival:
+        frame["years"] = frame.score.map(scale)
+        report["checks"] = survival_checks(frame, people)
+        report["all_pairs"] = check_all_pairs(model, linked, observations, scale)
+    if example:
+        sampler = SurveySampler(model, training)
+        measured = frame[frame.age.lt(PROJECT_FROM)]
+        draws = sampler.draw(
+            x.loc[measured.index],
+            measured.get("exam_age", measured.age),
+            n=DRAWS,
+            seed=SEED + model.sex,
+        )
+        # Annual mixtures contain private scores and are deliberately not cached.
+        ref = Reference.fit(measured, draws)
+        if ref.export() != scale:
+            raise ValueError("Example does not reproduce the frozen reference")
+        fractions, report["synthetic"] = worked_profile(side, ref, scale)
+        for row in report["annual"]:
+            row["synthetic_fraction"] = fractions[row["age"]]
+
+
+def build(keep=None, *, examples=(), checks=()):
+    verify()
+    models, linked, observations, training_values, people, x = study()
     reports = {
         "comparator": BASELINE,
         "draws_per_person": DRAWS,
@@ -417,6 +463,22 @@ def build():
         "resamples": RESAMPLES,
     }
     for sex, side, seed in ((1, "men", 447891), (2, "women", 104913)):
+        if keep and side in keep:
+            reports[side] = keep[side]
+            if sex in examples or sex in checks:
+                refresh(
+                    side,
+                    models[sex],
+                    linked,
+                    observations,
+                    training_values,
+                    people,
+                    x,
+                    reports[side],
+                    example=sex in examples,
+                    survival=sex in checks,
+                )
+            continue
         frame = scored_frame(sex, models[sex], people, x)
         xx = x.loc[frame.index]
         sampler = SurveySampler(models[sex], training_values)

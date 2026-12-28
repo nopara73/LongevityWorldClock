@@ -368,7 +368,7 @@ def trace(sex, frame, values, w, tests, country, previous):
     return out
 
 
-def run():
+def run(keep=None):
     verify()
     f, x, w = joint_source(*load())
     notes = read_json(EVIDENCE / "cohort_notes.json")
@@ -379,8 +379,10 @@ def run():
         raise ValueError("Describe each supplied research population once")
     previous = set(notes["previous_fit"])
     tests = read_json(RESULTS / "eligibility.json")["tests"]
-    result = {}
+    result = dict(keep or {})
     for sex in [1, 2]:
+        if name(sex) in result:
+            continue
         t = trace(sex, f, x, w, tests, groups, previous)
         print(
             name(sex),

@@ -2,6 +2,7 @@
 
 from research import paper as screen
 
+from .chapters import panel_variation
 from .charts import budget_plot, curve_tile, dot_axis, paired_plot
 from .clocks import CLINICAL, clock_comparison
 from .layout import (
@@ -282,8 +283,8 @@ def fitting(doc, s):
         y,
         "A change in HbA1c from 5% to 6% can carry a different implication from a change "
         "from 9% to 10%. We joined cubic segments at points called knots so each contribution "
-        "could turn or flatten. Step 12 tested each biomarker alone. In the combined score "
-        "its contribution can look different because other tests carry some of the same information.",
+        "could turn or flatten. We fit the terms together. Each term can have one minimum. "
+        "Once its contribution to risk rises, it cannot turn back down.",
     )
     y = doc.note(
         y + 4,
@@ -466,6 +467,8 @@ def budget(doc, s):
             else "One reading can contribute to several terms. We count it only once."
         ),
     )
+    for note in panel_variation(s):
+        y = doc.para(y + 5, note)
     y = doc.note(
         y + 5,
         "Screening on the full development sample may inflate these estimates. We searched a "
@@ -1164,6 +1167,7 @@ def pages():
         illustration(screen.adjusted),
         illustration(screen.single),
         illustration(screen.duration),
+        illustration(screen.scoring),
         mortality_results,
         direction,
         repeatability,
