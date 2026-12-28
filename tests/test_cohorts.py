@@ -182,7 +182,11 @@ def test_distributed_source_and_overlap_ledger(sex, side):
     assert trace["separate"] == overlap["unpaired"] == []
     assert {q["metric"] for q in gate["tests"] if q["sex"] == sex and q["pass"]} == passed
     assert 7569 in passed
-    assert "1454" not in markers and ("7085" in markers) == (sex == 1)
+    assert "1454" not in markers
+    assert {"7084", "7085"} <= markers.keys()
+    assert ("165" in markers) == (sex == 1)
+    for k in ("136", "1235", "2719"):
+        assert (k in markers) == (sex == 2)
     for family in ("primary", "common", "sensitivity"):
         panel = result(f"path-{family}-{side}")["panels"]["full"]
         assert {71, 73, 75, 6480, 6481, 7066, 7285}.isdisjoint(panel["ids"])
