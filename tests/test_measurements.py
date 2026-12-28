@@ -84,6 +84,21 @@ def test_each_eligible_calculation_matches_the_research():
     assert json.loads(output) == pytest.approx(answers, rel=1e-12)
 
 
+def test_calculated_ldl_equations_have_distinct_fasting_domains():
+    x = {"tc": 200, "hdl": 50, "tg": 125, "serum_tg": 500}
+    for k, limit in [(93, 400), (1230, 800)]:
+        assert tuple(calculation(k, 2)["fields"]) == ("tc", "hdl", "tg")
+        with pytest.raises(ValueError, match="below"):
+            compute(k, dict(x, tg=limit), 2)
+        with pytest.raises(ValueError, match="positive"):
+            compute(k, dict(x, tc=40), 2)
+    assert compute(93, x, 2) == pytest.approx(125)
+    assert compute(1230, x, 2) == pytest.approx(
+        200 / 0.948 - 50 / 0.971 - 125 / 8.56 - 18750 / 2140 + 15625 / 16100 - 9.44
+    )
+    assert compute(1230, dict(x, tg=400), 2) > 0
+
+
 def test_vldl_requires_the_fasting_assay_and_respects_its_upper_limit():
     assert tuple(calculation(1235, 2)["fields"]) == ("serum_tg",)
     term = calculation(2719, 2)

@@ -174,6 +174,7 @@ LABELS = {
         "mg/dL",
     ),
     93: ("Calculated LDL cholesterol", "Friedewald LDL", "mg/dL"),
+    1230: ("LDL-Cholesterol, NIH equation 2", "Sampson LDL", "mg/dL"),
     96: ("Non-HDL cholesterol", "Non-HDL", "mg/dL"),
     545: ("Rate-corrected QT interval", "QTc (Bazett)", "ms"),
     1561: ("Spot urine protein-to-creatinine ratio", "Urine protein / creatinine", "mg/mg"),

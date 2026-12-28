@@ -292,6 +292,10 @@ FI_BOUNDS = {
 DERIVED = {
     7075: ("ast alt", "AST / ALT"),
     93: ("tc hdl tg", "TC − HDL − TG / 5"),
+    1230: (
+        "tc hdl tg",
+        "TC / 0.948 − HDL / 0.971 − (TG / 8.56 + TG × (TC − HDL) / 2140 − TG² / 16100) − 9.44",
+    ),
     96: ("tc hdl", "TC − HDL"),
     545: ("qt ecg_rate", "QT / √(60 / ECG)"),
     1561: ("urine_protein urine_creatinine", "UPr / UC"),
@@ -423,7 +427,19 @@ def compute(k, x, sex):
                 "Friedewald calculation requires fasting triglycerides below 400 mg/dL"
             )
         v = args[-1] / 5
-        return args[0] - args[1] - v if k == 93 else v
+        if k == 2719:
+            return v
+        if args[0] - args[1] <= v:
+            raise ValueError("Friedewald LDL must be positive")
+        return args[0] - args[1] - v
+    if k == 1230:
+        tc, hdl, tg = args
+        if tg >= 800:
+            raise ValueError("Sampson LDL requires fasting triglycerides below 800 mg/dL")
+        ldl = tc / 0.948 - hdl / 0.971 - (tg / 8.56 + tg * (tc - hdl) / 2140 - tg**2 / 16100) - 9.44
+        if ldl <= 0:
+            raise ValueError("Sampson LDL must be positive")
+        return ldl
     if k == 96:
         return args[0] - args[1]
     if k == 545:
