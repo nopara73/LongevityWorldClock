@@ -122,13 +122,13 @@ def test_frozen_reference_and_audit(side, n, young, older):
     assert r["n"] == n == sum(t["n"] for t in r["annual"])
     assert [z["age"] for z in r["annual"]] == list(range(18, 80))
     assert r["annual"][0]["median"] == pytest.approx(
-        45.686238 if side == "men" else 49.296835, abs=0.00001
+        46.234352 if side == "men" else 46.223764, abs=0.00001
     )
     assert r["annual"][2]["median"] == pytest.approx(
-        42.448338 if side == "men" else 44.991482, abs=0.00001
+        42.647684 if side == "men" else 43.978495, abs=0.00001
     )
     assert r["checks"]["young"]["over_80"] == pytest.approx(
-        0.04522937 if side == "men" else 0.12891194, abs=1e-7
+        0.05454921 if side == "men" else 0.12505300, abs=1e-7
     )
     assert r["annual"][0]["below_20"] > 0
     assert r["max_lookup_error"] < 0.05
@@ -156,8 +156,8 @@ def test_frozen_reference_and_audit(side, n, young, older):
         assert d["survival"]["deltas"]["years-score"]["diff"] == pytest.approx(0, abs=1e-12)
     assert s(-1) == 18
     expected = {
-        "men": [18.0941852, 89.246767, 99.8954159, 114.2860349, 136.2353345],
-        "women": [19.3607386, 73.5661646, 82.1382851, 93.2212224, 109.6042405],
+        "men": [18.0669561, 88.4207264, 99.2285949, 113.7772178, 135.9684722],
+        "women": [18.5958379, 68.8509054, 77.6384071, 89.0389891, 105.7432149],
     }
     assert [s(x) for x in (-0.22, 0.85, 1.0, 1.2, 1.5)] == pytest.approx(expected[side], abs=1e-7)
     last = (s.first_tick + len(s.years) - 1) / s.ticks_per_score
@@ -179,7 +179,7 @@ def test_frozen_reference_and_audit(side, n, young, older):
         ),
         (
             "women",
-            dict(pef=505, rdw=11.5, alp=50, urate=4, vitd=90, rbc=4.62),
+            dict(pef=505, rdw=11.5, alp=50, glucose=82, urine_albumin=4, vitd=90, rbc=4.62),
             dict(rdw=17, pef=205, ggt=150, crp=9, urine_albumin=65),
         ),
     ],

@@ -27,7 +27,7 @@ def curve_comparison(doc, s):
     y = doc.begin(
         "Step 20   /   Risk curves",
         "Bends, plateaus and uncertainty",
-        "A curve can get the order right for most people and still point the wrong way at the extremes. We tested the two ends separately.",
+        "Step 12 allowed at most one survival peak for each biomarker on its own. In the joint model we let a term’s contribution to risk change direction more than once.",
     )
     y = doc.para(
         y,

@@ -4,9 +4,9 @@
 
 We test whether a measurement carries reproducible information about the individual. For each person we predict the same follow-up result twice, once with their first reading and once with the population median. We pool both sexes and test whether the first reading reduces mean absolute error, correcting for multiple tests.
 
-**81 of 102 qualify.** Every [required reading](decisions-14.md#required-readings) must also pass. For 2 biomarkers the improvement was uncertain, for 2 the median did better and for 17 we lacked comparable pairs.
+**85 of 110 qualify.** Every [required reading](decisions-14.md#required-readings) must also pass. For 2 biomarkers the improvement was uncertain, for 2 the median did better and for 21 we lacked comparable pairs.
 
-[All 102 decisions](decisions-14.md) · [Retained IDs](retained-14.json) · [Grip strength](step-14.md#grip-strength) · [Breakdown of exclusions](step-14.md#breakdown-of-exclusions) · [Timing check](step-14.md#does-the-interval-matter)
+[All 110 decisions](decisions-14.md) · [Retained IDs](retained-14.json) · [Grip strength](step-14.md#grip-strength) · [Breakdown of exclusions](step-14.md#breakdown-of-exclusions) · [Timing check](step-14.md#does-the-interval-matter)
 
 We applied these results to the [Step 13 lists](../../research/decisions.md). Only biomarkers that passed this test along with every input were eligible for [panel selection](../../docs/model.md).
 

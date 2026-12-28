@@ -258,7 +258,7 @@ def findings(data):
         raise ValueError("Revisit the reasons for the repeatability exclusions")
     if (selected - early, survey - late, early - selected, late - selected, other) != (
         {118, 127, 129},
-        {113, 127, 129},
+        {113, 127, 129, 165},
         set(),
         set(),
         selected,
@@ -269,6 +269,35 @@ def findings(data):
         if blocked
         else f"All {n['supported']} biomarkers that passed their own test also passed the input check."
     )
+    protocol = []
+    if 165 in by_id:
+        rt = by_id[165]
+        protocol.append(
+            f"For simple visual reaction time, {rt['pooled']['n']:,} of {rt['reference_n']:,} "
+            "people had a matching second test. At the "
+            "[first](https://wwwn.cdc.gov/nchs/data/nhanes3/1a/exam-acc.pdf#page=804) and "
+            "[second](https://wwwn.cdc.gov/nchs/data/nhanes3/3a/EXAMSE-acc.pdf#page=806) "
+            "visits, we discarded the first ten trials and kept responses strictly between 50 and 750 ms. "
+            "We required at least 20 valid trials out of the remaining 40. We checked each reported "
+            f"average against the trial times. The previous test reduced error by {gain(165)}."
+        )
+    if 1235 in by_id:
+        protocol.append(
+            "We kept two triglyceride tests separate. For the routine chemistry panel, "
+            f"{by_id[1235]['pooled']['n']:,} people had the same assay at both visits "
+            "(TRP and TRR), regardless of fasting. For fasting triglycerides and the derived "
+            "VLDL estimate we required a verified fast and the reference assay (TGP and TGR). "
+            "The [laboratory manual](https://wwwn.cdc.gov/nchs/data/nhanes3/3a/LABSE-acc.pdf#page=80) "
+            "generally recommends the reference assay. Substituting it at the second visit "
+            "would change the test we are evaluating."
+        )
+    if 911 in by_id:
+        protocol.append(
+            "The [chair test instructions](https://wwwn.cdc.gov/nchs/data/nhanes3/manuals/physical.pdf#page=20) "
+            "asked people to stand up five times at their usual pace. This cannot tell us how "
+            "repeatable their fastest time would be."
+        )
+    extra_protocols = "".join(p + "\n\n" for p in protocol)
     return f"""# {step14.TITLE}
 
 **Step 14 · Short-term repeatability**
@@ -336,7 +365,7 @@ Use the union of the verified [Step 13 candidates](../../research/retained-13.md
 
 For [NHANES III](https://wwwn.cdc.gov/nchs/nhanes/nhanes3/datafiles.aspx), start with {data["development_n"]:,} development participants. For each biomarker use the median $M$ of all eligible first readings, including people who never returned. The paired comparison uses only people with both readings under the [matching protocol](pairs.py). Give each pair equal weight. For grip, calculate $M$ and the interquartile range separately for each study and biomarker from the first visit. Subtract that median and divide both visits by that same range before pooling people. This expresses the two errors in comparable units.
 
-For each pair let $B_i=|X_{{2i}}-M|$ be the error from using the median and $A_i=|X_{{2i}}-X_{{1i}}|$ the error from using the first reading. Report the reduction in mean absolute error
+{extra_protocols}For each pair let $B_i=|X_{{2i}}-M|$ be the error from using the median and $A_i=|X_{{2i}}-X_{{1i}}|$ the error from using the first reading. Report the reduction in mean absolute error
 
 $$
 1-\\frac{{\\operatorname{{mean}}(A)}}{{\\operatorname{{mean}}(B)}}.
@@ -360,7 +389,7 @@ The decision pools every eligible short-term pair. The {data["returners"]} retur
 | Days 1–{split} | {data["early_n"]} | {len(early - set(step14.HANDS))} | {len(early & set(step14.HANDS))} |
 | Days {split + 1}–{data["last_day"]} | {data["returners"] - data["early_n"]} | {len(late)} | No comparable pairs |
 
-**{len(survey & early & late)} of the {len(survey)} retained NHANES biomarkers qualified in both periods.** Serum iron qualified only when we pooled the two periods. Transferrin saturation passed its own test in each period but requires serum iron. The urine albumin-to-creatinine ratio missed in the earlier period and serum chloride in the later one. Different people returned at different times, so these comparisons cannot isolate the effect of waiting longer.
+**{len(survey & early & late)} of the {len(survey)} retained NHANES biomarkers qualified in both periods.** Serum iron qualified only when we pooled the two periods. Transferrin saturation passed its own test in each period but requires serum iron. The urine albumin-to-creatinine ratio missed in the earlier period. Serum chloride and reaction time missed in the later one. For reaction time we had {by_id[165]["early"]["n"]} pairs in the first period and {by_id[165]["late"]["n"]} in the second. Different people returned at different times, so these comparisons cannot isolate the effect of waiting longer.
 
 We also recomputed each NHANES median using only people outside that biomarker’s paired sample. The grip studies stayed fixed. The same {n["retain"]} biomarkers qualified.
 

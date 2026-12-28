@@ -1,4 +1,4 @@
-"""Compare clocks fitted before and after changing only the repeatability null.
+"""Compare clocks fitted before and after changing the mortality curves in Step 12.
 
 Both fits must use the same source records and sampling design. Validate each
 published result with its own training weights before using common weights.
@@ -22,9 +22,9 @@ from .splits import folds, joint_source, partition, sample
 from .train import pick
 
 
-def winners(folder, sex):
+def winners(folder, sex, decision="pass13"):
     screen = read_json(folder.parent / "research/results/screening.json")
-    return {t["metric"] for t in screen["tests"] if t["sex"] == sex and t["pass13"]}
+    return {t["metric"] for t in screen["tests"] if t["sex"] == sex and t[decision]}
 
 
 def change(before, after):
@@ -42,6 +42,7 @@ def changes(old, sex, side, before, after):
     reliable = final & set(after["retained"])
     pools = [panel(folder, side)["panels"]["full"]["ids"] for folder in (old, RESULTS)]
     row = dict(
+        step_12=change(winners(old, sex, "predicts"), winners(RESULTS, sex, "predicts")),
         step_13=change(prior, final),
         step_14=change(prior & set(before["retained"]), reliable),
         full_panel=change(*pools),
@@ -125,13 +126,9 @@ def worked_years(root, side):
     return curve(score["score"])
 
 
-def repeat_data(root, target):
-    """Compare all measurements, medians, input dependencies and error estimates.
-
-    Ignore display text and quantities that depend on the tested null. Nested
-    grip study estimates and alternate timing/reference analyses count too.
-    """
-    derived = {"name", "mean_margin", "sd_margin", "statistic", "p", "q", "decision", "blocked_by"}
+def repeat_data(root):
+    """Reconcile identical raw tests even if the multiple-testing families changed."""
+    derived = {"name", "q", "decision", "blocked_by"}
 
     def unchanged(row):
         return {k: v for k, v in row.items() if k not in derived}
@@ -139,9 +136,14 @@ def repeat_data(root, target):
     snapshot = root / "studies/variation/step14.jsonl"
     with snapshot.open(encoding="utf-8") as source:
         meta, *rows = [json.loads(line, object_hook=unchanged) for line in source]
-    if meta.pop("target") != target:
+    if meta["target"] != 0.0:
         raise ValueError("Wrong repeatability null")
-    return meta, rows
+    del meta["screening"], meta["screen_sha256"]
+    all_tests = rows + meta.pop("auxiliary")
+    by_id = {r["metric"]: r for r in all_tests}
+    if len(all_tests) != len(by_id):
+        raise ValueError("Duplicate repeatability test")
+    return meta, by_id
 
 
 def run(prior, cache):
@@ -150,8 +152,8 @@ def run(prior, cache):
     verify()
     verify_reference()
     verify_gate()
-    history = read_json(ROOT / "provenance/reliability-comparison.json")
-    edition = "v2026-12-27.8"
+    history = read_json(ROOT / "provenance/repeatability-comparison.json")
+    edition = "v2026-12-27.9"
     old = prior / "results"
     for folder, manifest in ((prior, "lock.json"), (old, "years-lock.json")):
         for key, digest in read_json(old / manifest).items():
@@ -163,10 +165,18 @@ def run(prior, cache):
     for p, decision in [(prior, before), (ROOT, after)]:
         if sha256(p / "research/results/screening.json") != decision["screen_sha256"]:
             raise ValueError("Repeatability applied to another screening")
-    if repeat_data(prior, 0.5) != repeat_data(ROOT, 0.0):
+    meta, a = repeat_data(prior)
+    revised_meta, b = repeat_data(ROOT)
+    shared = a.keys() & b.keys()
+    if meta != revised_meta or not shared or any(a[k] != b[k] for k in shared):
         raise ValueError("Step 14 observations, inputs or prediction errors changed")
     result = dict(
-        null_reduction=[0.5, 0.0],
+        repeatability=dict(
+            null_reduction=meta["target"],
+            shared_tests=len(shared),
+            shared_with_pairs=sum("pooled" in a[k] for k in shared),
+            all_tests_including_inputs=change(a, b),
+        ),
         step_14=change(before["retained"], after["retained"]),
         prior=edition,
         prior_lock=sha256(old / "lock.json"),
@@ -179,7 +189,7 @@ def run(prior, cache):
     if (
         result["prior_lock"] != history["revised_lock"]
         or result["prior_reference"] != history["revised_reference"]
-        or before["screen_sha256"] != after["screen_sha256"]
+        or before["screen_sha256"] == after["screen_sha256"]
         or result["screening"] != after["screening"]
         or history["screening"] != before["screening"]
     ):

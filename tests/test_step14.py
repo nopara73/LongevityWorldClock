@@ -16,6 +16,24 @@ from studies.variation import prediction_report as report
 from studies.variation import step14 as step
 
 
+def test_second_visit_uses_the_same_forty_reaction_trials_as_the_first():
+    from lwc.measure import reaction_time
+    from studies.variation.pairs import SRTT
+
+    # At the two cutoffs the trial is invalid. The second person is one
+    # valid response short. The practice trials cannot affect either.
+    trials = pd.DataFrame(
+        {f"CNRRT{i:02d}": [200 if i <= 30 else 50, 200 if i < 30 else 750] for i in range(1, 51)}
+    )
+    trials["CNRMENRT"] = 200.0
+    trials["CNRSDRT"] = 0.0
+    assert set(SRTT) == {"CNRMENRT", "CNRSDRT"} | {f"CNRRT{i}" for i in range(11, 51)}
+    mean, spread = reaction_time(trials[list(SRTT)].rename(columns=SRTT))
+    assert mean[0] == 200 and spread[0] == 0
+    assert pd.isna(mean[1]) and pd.isna(spread[1])
+    assert "usual pace" in step.gap(911) and "five-minute" in step.gap(13)
+
+
 def test_ratio_of_errors_and_paired_margin():
     # One perfectly predicted baseline stays in the comparison. The ratio
     # of errors is defined even though its per-person counterpart is not.
@@ -140,16 +158,16 @@ def test_each_candidate_is_tested_in_its_own_units():
     d = step.load()
     rows = d["rows"]
     assert report.counts(rows) == dict(
-        total=102,
-        tested=85,
-        above=83,
-        nominal=82,
-        supported=81,
+        total=110,
+        tested=89,
+        above=87,
+        nominal=86,
+        supported=85,
         inputs=0,
-        retain=81,
+        retain=85,
         insufficient=2,
         below=2,
-        untested=17,
+        untested=21,
     )
     actual = {r["metric"]: r for r in rows}
     assert set(actual) == set(step.candidates())
@@ -162,8 +180,21 @@ def test_each_candidate_is_tested_in_its_own_units():
     assert actual[106]["median"] == 12.95
     assert actual[106]["pooled"]["reduction"] == pytest.approx(0.60698766)
     assert actual[106]["decision"] == "retain"
+    # The routine assay, fasting reference assay and the restricted VLDL transform have
+    # different eligible samples. Each must carry its own repeatability evidence.
+    for k, n, reduction in (
+        (165, 236, 0.2547070403),
+        (136, 782, 0.4245173925),
+        (1235, 429, 0.4617265437),
+        (2719, 416, 0.4129598409),
+    ):
+        assert actual[k]["decision"] == "retain"
+        assert actual[k]["pooled"]["n"] == n
+        assert actual[k]["pooled"]["reduction"] == pytest.approx(reduction)
+    assert actual[2719]["inputs"] == [97] and "inputs" not in actual[1235]
+    assert all(actual[k]["decision"] == "untested" for k in (13, 911, 967, 6462, 6466))
     assert actual[115]["pooled"]["p"] == pytest.approx(0.04564763076587868)
-    assert actual[115]["q"] == pytest.approx(0.056781199245361284)
+    assert actual[115]["q"] == pytest.approx(0.058386504467984365)
     assert {k for k, r in actual.items() if r["decision"] == "insufficient"} == {115, 7235}
     assert {k for k, r in actual.items() if r["decision"] == "below"} == {111, 114}
     assert actual[958]["name"] == "Random blood glucose"
@@ -172,8 +203,8 @@ def test_each_candidate_is_tested_in_its_own_units():
     assert actual[30]["q"] is None and actual[30]["decision"] == "untested"
     assert all("gap" in r and "pooled" not in r for r in rows if r["q"] is None)
     for k, gain, q in [
-        (53, 0.695625385, 1.62999204402879e-09),
-        (7074, 0.714948836, 1.9157011361142273e-09),
+        (53, 0.695625385, 1.7068828309878067e-09),
+        (7074, 0.714948836, 2.007756368835541e-09),
     ]:
         r = actual[k]
         assert r["decision"] == "retain" and r["pooled"]["n"] == 53
@@ -220,7 +251,7 @@ def test_every_formula_has_verified_inputs_without_expanding_the_candidate_pool(
     assert extra[7191]["pooled"]["n"] == 53
     assert extra[7191]["q"] == pytest.approx(3.977626046714451e-09, rel=1e-12, abs=0)
     assert {k for k, v in extra.items() if v["decision"] == "retain"} == set(extra) - {558}
-    assert sum("inputs" in r for r in rows.values()) == 35
+    assert sum("inputs" in r for r in rows.values()) == 36
     assert rows[7569]["decision"] == "retain"
     assert rows[7569]["inputs"] == rows[7482]["inputs"] == [123, 19, 26]
     assert rows[7074]["inputs"] == [53, 7191]
@@ -240,8 +271,8 @@ def test_every_formula_has_verified_inputs_without_expanding_the_candidate_pool(
     }
     assert {7074, 7052, 31, 36, 83, 7077, 7082, 7083, 7084, 7085} <= selected
     assert not selected & set(extra)
-    assert len(selected) == 81
-    assert len({field for k in selected for field in step.ingredients(k)}) == 56
+    assert len(selected) == 85
+    assert len({field for k in selected for field in step.ingredients(k)}) == 59
 
 
 def test_sensitivity_is_reported_but_cannot_replace_primary_decisions():
@@ -249,8 +280,8 @@ def test_sensitivity_is_reported_but_cannot_replace_primary_decisions():
     assert (d["development_n"], d["returners"], d["split"], d["early_n"]) == (10708, 875, 16, 454)
     selected = set(report.retained(d)["retained"])
     early, late, other = (step.selected(d, period) for period in step.CHECKS)
-    assert len(selected & early & late) == 75
-    assert selected - late == {53, 7074, 113, 127, 129}
+    assert len(selected & early & late) == 78
+    assert selected - late == {53, 7074, 113, 127, 129, 165}
     assert selected - early == {118, 127, 129}
     assert early <= selected and late <= selected
     assert other == selected
@@ -302,7 +333,7 @@ def test_tables_and_offline_files_match_the_frozen_calculations(tmp_path):
         assert (step.HERE / path).read_text(encoding="utf8") == expected
     summary = report.findings(d)
     assert "D_i=B_i-A_i" in summary and "D_i=0.5" not in summary
-    assert "75 of the 79" in summary and "71.5%" in summary
+    assert "78 of the 83" in summary and "71.5%" in summary
     report.render(d, tmp_path)
     with (tmp_path / "step-14.csv").open(encoding="utf-8-sig", newline="") as handle:
         results = {int(r["metric"]): r for r in csv.DictReader(handle)}

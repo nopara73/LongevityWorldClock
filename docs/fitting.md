@@ -1,7 +1,5 @@
 # Estimate the risk ranking
 
-> This page describes the [v2026-12-27.9 clock](https://github.com/nopara73/LongevityWorldClock/tree/v2026-12-27.9). For the current screening through Step 13, see the [survival study](../research/README.md).
-
 The public model sums one fitted function per term. It can be evaluated with the selected measurements alone. A separate research procedure uses overlapping tests to estimate what could be missing in the survey. Its performance includes information from those auxiliary measurements.
 
 ## Which measurements count?
@@ -10,7 +8,7 @@ The public model sums one fitted function per term. It can be evaluated with the
 
 The [panel comparison](model.md) counts eligible measurements, terms used in the model and the distinct readings they require. At [Step 2](filters.md) we counted different methods for the same target once. We documented the [protocols](assays.md) used for fitting, including the visit mean for blood pressure. We retained separate sampling contexts such as first morning and random urine. The [decision table](eligibility.md) describes which terms entered the search and how we handled deterministic transformations.
 
-After these substitutions each remaining term enters the joint search. The [source audit](cohorts.md) checks the full list against the observed training data and the measurements used within each training split. No US survey membership is required. Every predictor must connect to the other measurements through people with observed readings. For example, the only study with erythrocyte sedimentation rate was NHANES I. Comparisons linking it to tests performed only in other studies depend on how well the measurements in common explain those associations. [Reconstruction checks](missing.md) quantify the errors when we hide known correlations.
+After these substitutions each remaining term enters the joint search. The [source audit](cohorts.md) checks the full list against the observed training data and the measurements used within each training split. No US survey membership is required. Every predictor must connect to the other measurements through people with observed readings. For example, we used upper arm circumference to help estimate the correlation between grip strength and thigh circumference in women. No woman in training had both measured. [Reconstruction checks](missing.md) quantify the errors when we hide known correlations.
 
 ## Fit two correlation matrices on each training sample
 
@@ -39,7 +37,7 @@ We use **all** MFA directions to shape the coefficient penalty. The penalization
 
 ## Estimate a separate mortality curve per term
 
-[Step 12](https://github.com/nopara73/LongevityWorldClock/blob/v2026-12-27.9/docs/screen.md) asks whether one measurement is associated with survival after accounting for age. Here we fit all contributions together. We estimate how a measurement changes the score given the others. We allow its curve to change direction more than once and re-estimate all coefficients. The single-measurement curves supply no weights to this equation.
+[Step 12](screen.md) asks whether one measurement is associated with survival after accounting for age. Here we fit all contributions together. We estimate how a measurement changes the score given the others. We allow its curve to change direction more than once and re-estimate all coefficients. The single-measurement curves supply no weights to this equation.
 
 Fit a natural cubic spline on standardized transformed values. Default knots are the weighted 5th, 25th, 50th, 75th and 95th percentiles. Expand tight extremes to the 1st and 99th percentiles if needed. Skip interior knots within 0.15 standardized units of the previous or upper knot. Use a midpoint when no interior knot remains. The interior knot closest to zero is the reference, fixed to zero. This only sets the origin.
 

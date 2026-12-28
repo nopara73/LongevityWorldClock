@@ -13,6 +13,7 @@ from .study import LABELS, SIDES
 
 DIR = Path(__file__).resolve().parent
 OPERATIONS = {
+    2719: "vldl",
     36: "ffmi",
     545: "qtc",
     6603: "homa",
@@ -61,11 +62,12 @@ GROUPS = {
     "Strength and mobility": "grip other_grip",
     "Spirometry": "fev1 fvc pef fev6 fef",
     "Sleep": "sri",
+    "Reaction time": "response",
     "Resting ECG": "ecg_rate pr qrs qt axis",
     "Blood count": "hb hct rbc rdw wbc lymphocytes lymph_pct monocytes mono_pct neutrophils platelets",
-    "Blood chemistry": "glucose hdl tc creatinine urate albumin total_protein alp ggt alt ast bili ldh calcium chloride iron sodium potassium bicarb bun magnesium phosphorus tibc",
+    "Blood chemistry": "glucose serum_tg hdl tc creatinine urate albumin total_protein alp ggt alt ast bili ldh calcium chloride iron sodium potassium bicarb bun magnesium phosphorus tibc",
     "Fasting tests": "fpg insulin tg",
-    "Other blood tests": "crp esr ogtt hcy apoa1 b12 c_peptide ferritin folate inr pt pth vitd a1c",
+    "Other blood tests": "tsh crp esr ogtt hcy apoa1 b12 c_peptide ferritin folate inr pt pth vitd a1c",
     "Urine": "urine_albumin urine_creatinine specific_gravity morning_albumin",
 }
 
@@ -115,6 +117,9 @@ TIPS = {
     "suprailiac": "Use a skinfold caliper just above the iliac crest.",
     "tc": "Use total cholesterol.",
     "tg": "Use triglycerides after an overnight fast.",
+    "serum_tg": "Use the triglyceride result on a routine chemistry panel. No verified fast is required for this reading.",
+    "response": "Use the mean time to press a key after a visual cue. Skip 10 practice trials. Of the next 40, average at least 20 responses strictly between 50 and 750 ms.",
+    "tsh": "Use serum thyroid-stimulating hormone (TSH). One µIU/mL equals one mIU/L.",
     "tibc": "Use total iron-binding capacity.",
     "total_protein": "Use the total protein concentration from your blood chemistry panel.",
     "triceps": "Use calipers on the back of the right upper arm at the midpoint between shoulder and elbow.",
@@ -256,6 +261,7 @@ def supplies(models):
         "tape": ("Tape measure", "height waist hip thigh arm calf"),
         "caliper": ("Skinfold calipers", "triceps suprailiac"),
         "ecg": ("Resting ECG", GROUPS["Resting ECG"]),
+        "reaction": ("Visual reaction test", "response"),
         "sleep": ("Sleep tracker", "sri"),
         "scale": ("Body scale", "mass"),
     }

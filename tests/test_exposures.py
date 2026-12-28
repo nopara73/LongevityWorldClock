@@ -190,10 +190,8 @@ def test_walk_and_performance_protocols():
     measures = released().early.catalogue["metrics"]
     assert measures[39]["exit"] == 10
     assert measures[64]["exit"] == 5 and 64 not in lookup("linkage")
-    assert (
-        measures[911]["women"]["mortality"]["n"]
-        and not measures[911]["women"]["mortality"]["predicts"]
-    )
+    rapid = measures[911]["women"]["mortality"]
+    assert rapid["n"] and rapid["predicts"] and rapid["pass13"]
     assert "rapid" in lookup("linkage")[6860]["detail"].lower()
     # These synthetic times make the short split appear much faster than the full walk.
     for wave, column in (("A", "MSXWTIME"), ("B", "MSXW20TM")):
@@ -288,8 +286,17 @@ def test_measurement_guide_tracks_the_actual_arrays():
     }
     panels = {side: set(formula(side)["fields"]) for side in ("men", "women")}
     shared = panels["men"] & panels["women"]
-    assert panels["men"] - shared == {"a1c"}
-    assert "glucose" in panels["women"] - shared
+    assert panels["men"] - shared == {"a1c", "bun", "total_protein"}
+    assert panels["women"] - shared == {
+        "creatinine",
+        "dbp",
+        "glucose",
+        "hb",
+        "hdl",
+        "lymphocytes",
+        "triceps",
+        "vitd",
+    }
     assert sorted(tables["Both equations"]) == sorted(FIELDS[k][:2] for k in shared)
     assert f"They share {len(shared)} readings" in body
     derived = set()
@@ -301,7 +308,7 @@ def test_measurement_guide_tracks_the_actual_arrays():
         count = f"**{len(fields)} readings**" if side == "men" else f"**{len(fields)}**"
         assert count in body.split("\n\n")[1]
         derived.update(t["metric"] for t in formula(side)["terms"] if t["metric"] in DERIVED)
-    assert {103, 118, 6628, 7414} <= derived
+    assert {103, 118, 6628, 7152, 7414} <= derived
     assert sorted(tables["Calculated term"]) == sorted(
         (LABELS[k][0], ", ".join(FIELDS[key][0] for key in ingredients(k))) for k in derived
     )

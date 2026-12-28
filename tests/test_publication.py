@@ -385,13 +385,20 @@ def test_painful_losses_link_the_exact_decisions(study, pages):
     assert "#test/98" in pages["docs/screen.md"]
     assert "#test/93" in pages["docs/screen.md"]
     assert "#test/6636/women" in pages["docs/model.md"]
-    assert study.catalogue["metrics"][1454]["women"]["exit"] == 11
-    assert study.catalogue["metrics"][7085]["women"]["exit"] == 11
+    for k in (1454, 911):
+        result = study.catalogue["metrics"][k]["women"]
+        assert result["mortality"]["pass13"] and result["exit"] == 13
+        assert f"#test/{k}" in pages["docs/repeatability.md"]
+    assert study.catalogue["metrics"][7085]["women"]["exit"] in ("selection", None)
     assert "Passed Step 14" in pages["docs/model.md"]
     for side in SIDES:
         frequency = {r["metric"]: r for r in study[side]["path"]["stability"]}
         assert {7, 53, 958} <= set(frequency) and {115, 1454, 7235}.isdisjoint(frequency)
-        assert (7085 in frequency) == (side == "men")
+        assert 7085 in frequency
+        assert (165 in frequency) == (side == "men")
+        assert {136, 1235, 2719}.intersection(frequency) == (
+            {136, 1235, 2719} if side == "women" else set()
+        )
         assert frequency[7]["selected"] and not frequency[53]["selected"]
         assert frequency[958]["selected"] == (side == "women")
         assert set(frequency) == set(study[side]["path"]["panels"]["full"]["ids"])
@@ -471,6 +478,8 @@ def test_recommendation_and_volition_history_stays_separate(study, pages):
     assert "provenance/readout-comparison.json" in text
     assert "provenance/reliability-comparison.json" in text
     assert "v2026-12-27.7" in text
+    assert "provenance/shape-comparison.json" in text
+    assert "v2026-12-27.9" in text
     assert "provenance/repeatability-comparison.json" in text
     assert "v2026-12-27.8" in text
     assert "research/changes.md" in text
@@ -1072,7 +1081,7 @@ def test_reference_pages(artifacts, study):
         assert f"{ref['annual'][2]['median']:.1f}" in scale
         assert f"{ref['slope']:.5f}" in scale
         assert f"{ref['complete']:,} of {ref['n']:,} {side}" in checks
-        assert ref["complete"] == (6817 if side == "men" else 6963)
+        assert ref["complete"] == (6805 if side == "men" else 6955)
         assert ref["checks"]["older"]["complete"] == (200 if side == "men" else 189)
         assert ref["recovery"][side]["partial"] is False
         for row in ref["point_reference"]["readings"]:

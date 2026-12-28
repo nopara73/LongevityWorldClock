@@ -1157,10 +1157,29 @@ def repeatability_losses(retest):
     )
     add(
         "untested",
-        {973: "Monocyte count", 974: "Neutrophil count", 1040: "Monocyte percentage"},
+        {
+            967: "Basophil count",
+            973: "Monocyte count",
+            974: "Neutrophil count",
+            1040: "Monocyte percentage",
+        },
         "The automated blood count didn’t report these cell types separately. "
         "Only selected samples had a manual count.",
     )
+    hrv = {
+        13: "Resting heart rate variability (SDNN)",
+        6462: "RMSSD",
+        6463: "pNN50",
+        6465: "High-frequency power",
+        6466: "Low-frequency power",
+        7113: "Ratio of low to high frequency power",
+    }
+    if missing_hrv := {k: label for k, label in hrv.items() if k in retest}:
+        add("untested", missing_hrv, retest[next(iter(missing_hrv))]["gap"])
+    if 1454 in retest:
+        add("untested", {1454: "Transferrin concentration"}, retest[1454]["gap"])
+    if 911 in retest:
+        add("untested", {911: "Time for five rapid chair rises"}, retest[911]["gap"])
     add(
         "untested",
         {30: "Maximum calf circumference"},

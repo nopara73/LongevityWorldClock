@@ -307,7 +307,7 @@ def joint(info, study):
     chapter(
         "risk-curves",
         [
-            "A reading can be a poor sign at both extremes. It can also stop telling us much beyond a certain point. A straight line can’t express either pattern.",
+            "In [Step 12](screen.md) we studied each biomarker on its own and allowed at most one peak in survival. Here we fit all the measurements together. We let each contribution to the risk score change direction more than once.",
             "We held the selected measurements fixed. For each curve we tried five degrees of smoothing. A change near the middle of the distribution would affect many more people than a change at either end. To give the ends a fair test, we gave equal importance to comparisons at the low end, in the middle and at the high end where all three were available.",
             table(
                 "Sex | Curves | Changed direction | Flat at one or both ends | Less smoothing selected",

@@ -64,7 +64,7 @@ def test_all_inventory_rows_can_be_traced():
     assert ledger.metric(53)["men"]["mortality"]["pass13"]
     assert ledger.metric(53)["women"]["mortality"]["pass13"]
     assert ledger.metric(7074)["women"]["exit"] == 11
-    assert ledger.metric(911)["women"]["exit"] == 11
+    assert ledger.metric(911)["women"]["exit"] == 13
     assert public_record(ledger.metric(26))["exit"] == 7
     assert public_record(ledger.metric(742))["exit"] == "merged"
     assert public_record(ledger.entry(100001))["shared_exclusion"] == 7

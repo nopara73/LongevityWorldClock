@@ -82,3 +82,23 @@ def test_each_eligible_calculation_matches_the_research():
     )
     output = subprocess.check_output(["node", "-e", script], input=json.dumps(cases).encode())
     assert json.loads(output) == pytest.approx(answers, rel=1e-12)
+
+
+def test_vldl_requires_the_fasting_assay_and_respects_its_upper_limit():
+    assert tuple(calculation(1235, 2)["fields"]) == ("serum_tg",)
+    term = calculation(2719, 2)
+    assert tuple(term["fields"]) == ("tg",)
+    assert compute(2719, {"tg": 399, "serum_tg": 90}, 2) == pytest.approx(79.8)
+    with pytest.raises(ValueError, match="below 400"):
+        compute(2719, {"tg": 400, "serum_tg": 90}, 2)
+    run = (
+        (ROOT / "paper/compute.js").read_text("utf8")
+        + """
+    const term = JSON.parse(process.argv[1]);
+    const result = evaluateTerm(term, {tg:400,serum_tg:90}, {tg:[0,false,null]});
+    process.stdout.write(JSON.stringify(result));
+    """
+    )
+    result = json.loads(subprocess.check_output(["node", "-e", run, json.dumps(term)]))
+    assert result["field"] == "tg" and result["error"] == "undefined"
+    assert "below 400 mg/dL" in result["reason"]

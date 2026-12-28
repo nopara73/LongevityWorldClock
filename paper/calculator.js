@@ -56,6 +56,7 @@ const units = {
     calf: { in: 2.54 },
     triceps: { cm: 10 },
     tg: { "mmol/L": 1 / 0.01129 },
+    serum_tg: { "mmol/L": 1 / 0.01129 },
     thigh: { in: 2.54 },
     fev1: { mL: 0.001 },
     fvc: { mL: 0.001 },
@@ -276,7 +277,7 @@ function refresh() {
     Object.assign(errors, conflicts(v));
     current.terms.forEach((r, i) => {
         if (r.error === "undefined") errors[r.field || model.terms[i].fields[0]] =
-            r.field === "height" ? "Check height and units. This gives a nonpositive reference weight." : "Check the numbers and units";
+            r.reason || (r.field === "height" ? "Check height and units. This gives a nonpositive reference weight." : "Check the numbers and units");
     });
     for (const [k, input] of Object.entries(refs)) {
         const msg = el("check-" + k);

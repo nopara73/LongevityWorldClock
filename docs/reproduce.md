@@ -1,7 +1,5 @@
 # Reproduce the study
 
-> This page describes the [v2026-12-27.9 clock](https://github.com/nopara73/LongevityWorldClock/tree/v2026-12-27.9). For the current screening through Step 13, see the [survival study](../research/README.md).
-
 [Reproduce the screening](../research/reproduce.md) through Step 13. Reproduce the [Step 14 tests](../studies/variation/README.md) whenever the eligible measurements, inputs, repeat visits or methods change. The clock runner verifies both decision sets, applies the repeatability results to each sex and fits the equations and reference scales in a private directory.
 
 ## Run the equations
@@ -118,13 +116,15 @@ The [numerical checks](../tests/test_reference_correction.py) include a literal 
 
 Use the code and data manifest from each [release tag](https://github.com/nopara73/LongevityWorldClock/releases). The [screening supplement](../research/release.json) fixes the decisions used here. Only compare fitted scores directly on the same people with the same risk sets, weighting and missing-data rules. Historical comparisons have their own procedures in the corresponding tags.
 
-The [Step 14 comparison](../provenance/repeatability-comparison.json) isolates the change from testing for a reduction greater than half to testing for any reduction in mean absolute error. Both fits require every term and input to pass. The comparison checks that the screening, observations, timing, medians, dependencies and prediction errors match. After reproducing both releases, run this in the newer checkout.
+The [shape comparison](../provenance/shape-comparison.json) starts from [v2026-12-27.9](https://github.com/nopara73/LongevityWorldClock/tree/v2026-12-27.9). It traces the change to the mortality curves through screening, the recommendation check, repeatability, selection and calibration. Where a repeatability test appears in both editions we require identical readings, medians, prediction errors and unadjusted tests. The family of tests can change. Run the command in the newer checkout after reproducing both releases.
 
 ```sh
-python -m lwc.compare_readings /path/to/v2026-12-27.8 /path/to/previous/data/intermediate output/repeatability-comparison.json
+python -m lwc.compare_readings /path/to/v2026-12-27.9 /path/to/previous/data/intermediate output/shape-comparison.json
 ```
 
 The comparison verifies both equation and age locks, recovers each score on its original test population and checks that it reproduces the published concordance. It then restricts both fits to the same test participants and uses the newer development age weights for both. The age examples take their inputs from the same fictional profiles.
+
+The [Step 14 comparison](../provenance/repeatability-comparison.json) isolates the change from requiring a reduction greater than half to requiring any reduction in mean absolute error. See the [instructions for that edition](https://github.com/nopara73/LongevityWorldClock/blob/v2026-12-27.9/docs/reproduce.md#compare-editions).
 
 The [earlier comparison](../provenance/reliability-comparison.json) covers the introduction of Step 14 as a condition of fitting. Use its [original instructions and code](https://github.com/nopara73/LongevityWorldClock/blob/v2026-12-27.8/docs/reproduce.md#compare-editions) for that pair of releases.
 

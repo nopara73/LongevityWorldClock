@@ -6,7 +6,7 @@ import numpy as np
 import pandas as pd
 
 from lwc.assays import harmonize_folate
-from lwc.measure import III_FIELDS, III_MISSING, common, seated
+from lwc.measure import III_FIELDS, III_MISSING, common, reaction_time, seated
 from lwc.source import indexed, xpt
 from research.results import SHARED
 
@@ -29,10 +29,18 @@ def read(path, name, keys):
     return indexed(pd.DataFrame({k: values(*pos[k]) for k in ["SEQN", *sorted(keys & set(pos))]}))
 
 
+# NHANES III, EXAMSE, CNRMENRT and CNRSDRT. Match the first visit's
+# computer test, including the discarded practice block, valid range, and
+# minimum number of usable trials. The first ten trials never enter either summary.
+SRTT = {f"CNRRT{i}": f"CNPRT{i}" for i in range(11, 51)}
+SRTT.update(CNRMENRT="CNPMENRT", CNRSDRT="CNPSDRT")
+
+
 def repeated(path, study):
     # First-exam eligibility and positive subsample weights remain encoded in the first
     # values. Do not use survey weights to analyze the nonrandom repeat sample.
     fields = {n[:2] + "R" + n[3:]: n for n in III_MISSING}
+    fields.update(SRTT)
     keys = set(fields) | {"MXRRDAYS", "MXPRDAYS", "BMRHTFLG", "BMRWTFLG", "SPRRELIA"}
     lab = read(path, "labse", keys)
     exam = read(path, "examse", keys - {"MXPRDAYS"})
@@ -66,11 +74,14 @@ def repeated(path, study):
         if field in d:
             put(k, col(field))
     seated(put, [col("PEP6" + x + "1") for x in "GHI"], [col("PEP6" + x + "3") for x in "GHI"])
+    mean_rt, sd_rt = reaction_time(d)
+    put(165, mean_rt)
+    put(7479, sd_rt)
     put(847, col("C1PSI").where(col("PHPFAST").between(8, 24, inclusive="left")))
     put(132, harmonize_folate(col("FOPSI"), col("RBPSI"), col("HTP"))[0])
     put(1125, col("CRP") * 10)
     put(109, -0.184 + 0.96 * col("CEP"))
-    for k, field in [(1222, "AAP"), (125, "GGPSI"), (960, "HOPSI")]:
+    for k, field in [(1222, "AAP"), (125, "GGPSI"), (960, "HOPSI"), (1235, "TRP")]:
         put(k, col(field))
     # EXAMSE reports both source flags as blank on every row (positions 274
     # and 293). Only the measured MEC fields are used, never self-reports.

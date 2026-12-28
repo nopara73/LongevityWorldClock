@@ -95,7 +95,7 @@ def history(study, info):
 
     prior = study.editions["current"]
     version = "v2026-12-25.5"
-    review = read_json(ROOT / "provenance/repeatability-comparison.json")
+    review = read_json(ROOT / "provenance/shape-comparison.json")
     new = info["version"] if info["version"] not in {version, review["prior"]} else "Preview"
     older = [*prior["counts"], *[r["either"] for r in prior["sex"]]]
     stages = [
@@ -152,29 +152,33 @@ def history(study, info):
         "revised_reference"
     ] != sha256(RESULTS / "years-lock.json"):
         raise ValueError("Comparison and current equations or age conversion differ")
-    results[2:2] = reliability_revision(review, new, study)
+    results[2:2] = shape_revision(review, new, study)
+    repeat = read_json(ROOT / "provenance/repeatability-comparison.json")
     previous = read_json(ROOT / "provenance/reliability-comparison.json")
     change = read_json(ROOT / "provenance/readout-comparison.json")
     if (
-        previous["revised_lock"] != review["prior_lock"]
-        or previous["revised_reference"] != review["prior_reference"]
+        repeat["revised_lock"] != review["prior_lock"]
+        or repeat["revised_reference"] != review["prior_reference"]
+        or previous["revised_lock"] != repeat["prior_lock"]
+        or previous["revised_reference"] != repeat["prior_reference"]
         or change["revised_lock"] != previous["prior_lock"]
     ):
         raise ValueError("The archived comparisons must cover consecutive fits")
     results.append(
-        f"[{previous['prior']} to {review['prior']}](../provenance/reliability-comparison.json) · "
-        f"[How enforcing Step 14 affected both clocks]({BASE}/blob/{review['prior']}/docs/screen-history.md) · "
+        f"[{previous['prior']} to {repeat['prior']}](../provenance/reliability-comparison.json) · "
+        f"[{repeat['prior']} to {review['prior']}](../provenance/repeatability-comparison.json) · "
+        f"[How repeatability affected both clocks]({BASE}/blob/{review['prior']}/docs/screen-history.md) · "
         "[Changes to Steps 2–13](../research/changes.md)"
     )
     results.extend(access_revision(change, "v2026-12-27.6"))
     return "\n\n".join(results) + "\n"
 
 
-def reliability_revision(change, version, study):
+def shape_revision(change, version, study):
     prior = change["prior"]
     counts = [
-        "| Sex | Step 13 | Step 14 | Full panel terms | Equation terms | Inputs | Example age (years) |",
-        "|---|---:|---:|---:|---:|---:|---:|",
+        "| Sex | Step 12 | Step 13 | Step 14 | Full panel terms | Equation terms | Inputs | Example age (years) |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|",
     ]
     differences = []
     for side in SIDES:
@@ -183,6 +187,7 @@ def reliability_revision(change, version, study):
         pairs = [
             f"{x['before']} → {x['after']}"
             for x in (
+                r["step_12"],
                 r["step_13"],
                 r["step_14"],
                 r["full_panel"],
@@ -192,9 +197,22 @@ def reliability_revision(change, version, study):
         ]
         counts.append(f"| {side.title()} | " + " | ".join(pairs) + f" | {a:.1f} → {b:.1f} |")
         differences.append(f"**{side.title()}**")
-        for key, text in (("added", "Added"), ("removed", "Removed")):
-            names = [FIELDS[k][0] for k in r["primary"]["readings"][key]]
-            differences.append(f"{text} · " + (", ".join(names) or "None"))
+        sex = SIDES.index(side) + 1
+        for label, batch, marker in [
+            ("Step 12", r["step_12"], True),
+            ("Step 13", r["step_13"], True),
+            ("Step 14", r["step_14"], True),
+            ("Equation inputs", r["primary"]["readings"], False),
+        ]:
+            for key in ("added", "removed"):
+                if batch[key]:
+                    names = [
+                        study.evidence.mark(k, sex=sex) if marker else FIELDS[k][0]
+                        for k in batch[key]
+                    ]
+                    differences.append(f"{label} · {key} " + ", ".join(names))
+            if not batch["added"] and not batch["removed"]:
+                differences.append(f"{label} · unchanged")
         if (
             r["step_14"]["after"] != len(study.eligible[side])
             or abs(study[side]["demo"]["years"] - b) > 1e-8
@@ -224,11 +242,15 @@ def reliability_revision(change, version, study):
             )
     return [
         f"## From {prior} to {version}",
-        f"[{prior}]({BASE}/tree/{prior}) required the first reading to cut prediction error by more than half. "
-        f"In {version} we tested whether it predicted the next reading better than the population median. "
-        "The paired readings, prediction errors and multiple-testing correction stayed the same. "
-        f"Step 14 retained {change['step_14']['after']} of {study.repeat_counts['total']} biomarkers, "
-        f"up from {change['step_14']['before']}. Both editions required each underlying input to pass.",
+        f"[{prior}]({BASE}/tree/{prior}) allowed a survival curve with a dip in the middle. "
+        "We now test for a trend in one direction or a single survival peak. We apply the same restriction "
+        "to the shuffled data, so the p-value can change even if the observed score stays the same. "
+        "At the selected duration we fit a smoothing spline and check the supported directions "
+        "against recommendations. [See the changes for each biomarker](../research/changes.md).",
+        f"Step 14 retained {change['step_14']['after']} of {study.repeat_counts['total']} biomarkers. "
+        f"Of the {change['repeatability']['shared_tests']} candidates and ingredients checked in both editions, "
+        f"{change['repeatability']['shared_with_pairs']} had repeat measurements. Their prediction errors "
+        "were identical. The multiple-testing correction depends on which candidates reach this step.",
         "The arrows compare editions. The example ages use the same two [fictional profiles](../examples/synthetic.json) and each edition’s own age conversion. "
         "A larger panel can also change the reference population. Participants need at least one measurement from the full panel to enter it.",
         "\n".join(counts),
@@ -238,7 +260,7 @@ def reliability_revision(change, version, study):
         "\n".join(timing),
         "### Internal comparison with every input measured in both editions",
         "\n".join("- " + row for row in complete),
-        "[Paired results, changes in coverage and complete cases](../provenance/repeatability-comparison.json) · [Reproduction](reproduce.md#compare-editions)",
+        "[Paired results, changes in coverage and complete cases](../provenance/shape-comparison.json) · [Reproduction](reproduce.md#compare-editions)",
     ]
 
 

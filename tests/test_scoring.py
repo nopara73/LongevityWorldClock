@@ -16,8 +16,8 @@ from lwc.inputs import bill, compute, ingredients
 from lwc.score import biological_age, contribution, evaluate, formula, parse_values, score
 
 CASES = [
-    ("men", "primary", 0.016813889069366428),
-    ("women", "primary", -0.17173006559886375),
+    ("men", "primary", 0.017659901750410743),
+    ("women", "primary", -0.13256513222577207),
     ("men", "common", 0.22914043365962172),
     ("women", "common", -1.5291281851622512e-06),
 ]
@@ -79,6 +79,21 @@ def test_release_equations(sex, family, target):
         with pytest.raises(ValueError):
             evaluate(f, bad)
     assert all(ingredients(t["metric"]) != ("height",) for t in f["terms"])
+
+
+def test_total_protein_and_white_cell_components():
+    men = read_json(example("men", "primary"))
+    with pytest.raises(ValueError, match="Total protein must exceed albumin"):
+        score("men", men | {"total_protein": men["albumin"]})
+    women = read_json(example("women", "primary"))
+    with pytest.raises(ValueError, match="Lymphocytes exceed"):
+        score("women", women | {"lymphocytes": women["wbc"] + 0.1})
+    f = formula("women")
+    terms = {t["metric"]: t for t in f["terms"]}
+    for count in (1.5, 3.0):
+        v = evaluate(f, women | {"lymphocytes": count})["contributions"]
+        assert v[972] == contribution(terms[972], count)
+        assert v[7152] == contribution(terms[7152], 10 * women["albumin"] + 5 * count)
 
 
 def test_invalid_input():

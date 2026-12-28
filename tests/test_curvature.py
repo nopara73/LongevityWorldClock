@@ -87,14 +87,14 @@ def test_frozen_shared_smoothing_formulas_and_scales(side):
     expected = {
         "men": tuple(
             [
-                "1963be7b171e1e20666183b30a117d5b964452d84a2e8e8fa2b1fceb41dc5179",
-                "08ac44101d075eab74971173a903a3b735b1b4f49d92ee038c61d2814441b15e",
+                "01bb82d282bb33571841bed3bf7d470071fea6cd248d0a9926f1ce2823f6431a",
+                "54ac700f0d3895e901e21dd3c70e91163b949d7bb945486ee548b16217853456",
             ]
         ),
         "women": tuple(
             [
-                "b7a67b09401e9a649569a341ff0181dae11c0dc34c1ac3883e1784a4c55e9c1c",
-                "b94c92e493541583b5e975071a5281112ed29fa6b51f8ae6224fa77bcb5d96bd",
+                "ff4f23104576b6ee287d1e6a486e16fb07b1c8bc2a8681553ec17e1e2f8a46e0",
+                "874c2a4e168c2315346caf12dcee972c67ddc262a1417620aee348cb79ca2a75",
             ]
         ),
     }
@@ -135,6 +135,7 @@ def test_all_released_curves_and_tail_comparisons(side):
                 118: 0,
                 121: 0,
                 123: 1,
+                124: 1,
                 125: 0,
                 1125: 0,
                 1239: 0,
@@ -154,18 +155,19 @@ def test_all_released_curves_and_tail_comparisons(side):
                 105: 1,
                 106: 0,
                 108: 1,
-                110: 1,
+                109: 1,
                 118: 1,
                 121: 1,
                 123: 0,
                 125: 1,
                 130: 0,
                 474: 3,
-                864: 2,
                 958: 1,
+                972: 1,
                 1125: 1,
                 1239: 0,
                 6628: 1,
+                7152: 1,
                 7414: 1,
             },
         }
@@ -262,7 +264,7 @@ def test_revised_curves_allow_turns_and_plateaus():
     terms = {t["metric"]: t for t in formula("men")["terms"]}
     turns = describe(terms[28])["turns"]
     assert [p["kind"] for p in turns] == ["min"]
-    assert turns[0]["at"] == pytest.approx(33.434781, abs=0.0001)
+    assert turns[0]["at"] == pytest.approx(33.435515, abs=0.0001)
     assert (
         contribution(terms[28], 25)
         > contribution(terms[28], turns[0]["at"])

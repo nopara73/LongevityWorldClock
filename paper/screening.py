@@ -770,19 +770,25 @@ def mortality_results(doc, s):
         fs=9.1,
         hs=8.6,
     )
+    ldl_m, ldl_w = e.both(93)
+    passed = tuple(r["predicts"] for r in (ldl_m, ldl_w))
+    result = {
+        (True, False): "only in men",
+        (False, True): "only in women",
+        (False, False): "in neither sex",
+        (True, True): "in both sexes",
+    }[passed]
     y = doc.para(
         y + 20,
-        "Calculated LDL narrowly missed the threshold in both sexes. These data concern all-cause survival. They cannot settle the clinical value of a lipid test for predicting cardiovascular disease.",
+        f"Friedewald LDL met the statistical criterion {result}. "
+        "The outcome was survival from all causes. This test cannot settle the clinical value of a lipid measurement for predicting cardiovascular disease.",
     )
-    iron, index = (e.rows[k, 2] for k in (1454, 7085))
-    if iron["predicts"] or iron["q"] != index["q"] or iron["q"] < 0.05:
-        raise ValueError("Review the two borderline results in women")
+    hrv = e.rows[13, 1]
     y = doc.para(
         y + 7,
-        "In women, transferrin and the triglyceride–glucose index multiplied by waist-to-height "
-        f"ratio narrowly missed the cutoff. Both adjusted p-values were {probability(iron['q'])}. The transferrin "
-        f"result rests on {iron['n']} women and {iron['deaths']} deaths. With so few records, "
-        "that result is particularly uncertain.",
+        f"Five-minute heart rate variability (SDNN) in men illustrates a limit of this screen. "
+        f"At {hrv['winning']['month']} months the adjusted p-value was {probability(hrv['q'])}. All {hrv['winning']['n']:,} men in this comparison had chronic heart failure "
+        f"and {hrv['winning']['deaths']:,} died by then. The same relationship may be absent in healthier men.",
     )
     y = doc.note(
         y + 7,

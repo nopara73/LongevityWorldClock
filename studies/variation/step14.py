@@ -275,6 +275,12 @@ def classify(rows, auxiliary=()):
 def gap(k):
     if k == COMPONENTS["ecg_rate"]:
         return "The repeat visit has no heart rate from the same ECG as the QT interval."
+    if k == 967:
+        return "The second exam has basophil percentages from selected manual smears. We need an automated absolute count."
+    if k in {13, 6462, 6463, 6465, 6466, 7113}:
+        return "No paired five-minute ECG recordings for the beat-to-beat intervals at rest."
+    if k == 911:
+        return "The NHANES examiner asked for five stands at the usual pace. The rapid test requires the fastest possible time."
     if k == 30:
         return "No paired measurements at the widest point of the calf. Fixed-site measurements and published correlations cannot supply these errors."
     if k in HANDS:

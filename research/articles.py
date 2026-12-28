@@ -231,9 +231,7 @@ These associations come from the people we used to fit the curves. They can refl
 
 [Results for every biomarker](../research/decisions.md) · [Study dates and follow-up](../research/follow-up.md)
 
-### Painful losses
-
-{exclusions(e, ill)}
+{lipid_results_and_losses(e, ill)}
 
 We could estimate a test for {maybe["men"]} of {e.count(11)["men"]} biomarkers in men and {maybe["women"]} of {e.count(11)["women"]} in women. The rest had insufficient data for this test.
 
@@ -265,7 +263,7 @@ def near_cutoff(e):
     )
 
 
-def exclusions(e, ill):
+def lipid_results_and_losses(e, ill):
     def table(title, pairs, *, include=()):
         lines = [f"| {title} | Men | Women |", "|---|---:|---:|"]
         for k, label in pairs:
@@ -283,11 +281,13 @@ def exclusions(e, ill):
             lines.append(f"| {e.mark(k, label)} | {cells[0]} | {cells[1]} |")
         return "\n".join(lines) if len(lines) > 2 else ""
 
-    calculated = (93, 1229, 1230)
-    lipids = [
+    estimates = [
         (93, "LDL · Friedewald"),
         (1229, "LDL · Martin–Hopkins"),
         (1230, "LDL · Sampson"),
+    ]
+    calculated = {k for k, _ in estimates}
+    lipids = [
         (1224, "LDL · direct assay"),
         (98, "Apolipoprotein B"),
         (97, "Fasting triglycerides"),
@@ -343,13 +343,21 @@ def exclusions(e, ill):
         and all(r and r["p"] is not None for r in e.both(k))
         and sum(r["predicts"] for r in e.both(k)) == 1
     ]
-    return f"""**LDL cholesterol and ApoB.** Directly measured LDL and {e.mark(98, "ApoB")} fell out in both sexes. For ApoB the adjusted p-values were {spread} in men and women respectively. All three estimates of LDL passed, but people with higher calculated LDL tended to live longer. [Step 13](direction.md) checks findings like this against medical recommendations.
+    return f"""### Calculated LDL cholesterol
+
+All three estimates passed in both sexes. The direction was surprising. People with higher calculated LDL tended to live longer. [Step 13](direction.md) checks findings like this against medical recommendations.
+
+{table("LDL estimate · adjusted p-value", estimates, include=calculated)}
+
+### Painful losses
+
+**Directly measured LDL and {e.mark(98, "ApoB")}** fell out in both sexes. For ApoB the adjusted p-values were {spread} in men and women respectively.
 
 We had direct LDL readings for {sum(r["n"] for r in e.both(1224)):,} people and enough information to calculate Friedewald LDL for {sum(r["n"] for r in e.both(93)):,}. This difference in coverage matters. Passing a test of association with all-cause mortality doesn’t establish which assay is better for assessing cardiovascular risk.
 
 The tables show *q*. Each result above 0.05 fell short after both corrections. “Insufficient” means we couldn’t run the test.
 
-{table("Blood lipids", lipids, include=calculated)}
+{table("Blood lipids", lipids)}
 
 **Heart rate variability.** We had five-minute ECG recordings from people with chronic heart failure. The six measures describe different aspects of the time between heartbeats.
 

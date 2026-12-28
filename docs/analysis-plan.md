@@ -1,7 +1,5 @@
 # Study design
 
-> This page describes the [v2026-12-27.9 clock](https://github.com/nopara73/LongevityWorldClock/tree/v2026-12-27.9). For the current screening through Step 13, see the [survival study](../research/README.md).
-
 We tested which readings were associated with survival after accounting for age. We then fitted a score to rank the order of deaths and converted that score to [reference years](years.md).
 
 The analysis is exploratory. We had already examined performance in both US evaluation samples when we made some of these choices. Prior knowledge also influenced our choice of candidate measurements and sources of advice. We fixed the equations before calculating the comparisons reported here. An independent study would need to collect all the required tests and evaluate the frozen equations on new participants.
@@ -30,7 +28,7 @@ Start with the [inventory](inventory.md) and keep the first exclusion and its re
 9. Require affirmative adult use in the [specified sources](recognition.md). An established proxy may qualify when it measures the recommended capacity or state in the relevant context. A recommendation for separate ingredients does not by itself qualify a ratio.
 10. Require a [dedicated systematic review or meta-analysis](reviews.md) of the quantity.
 11. Check whether a measurement has usable records with age, sex, time observed and mortality status. Include patient studies. Treat discharge alive as censoring when the study stops there. Record methods, participation and coverage separately by sex. No minimum age span, death count, sample size or curve criterion applies at entry.
-12. Estimate the age-adjusted relationship with survival over all supported monthly durations. [Permutation testing](../research/methods.md) repeats the search. Apply Benjamini–Hochberg at 5% within each sex.
+12. Test for an age-adjusted trend or a single peak in survival at every supported month. Repeat the full search in each [permutation](../research/methods.md). Apply Benjamini–Hochberg at 5% within each sex. At the selected month, fit a smoothing spline with the same shape restriction.
 13. Check the supported directions against [the recommendations from Step 9](../research/medical.md). Exclude a result only for contrary advice in an applicable population over the same range. We repeated the comparison independently and used the first reading for selection.
 14. Require [repeatability](repeatability.md) of every term and every input. Test the union of the two lists on pooled repeat visits and remove failures from each list. An input tested only as an ingredient cannot enter the model on its own.
 

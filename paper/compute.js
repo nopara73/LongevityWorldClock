@@ -84,6 +84,9 @@ function evaluateTerm(t, readings, limits) {
       if (a5 <= 1) return {error:"METS-IR requires HDL above 1 mg/dL"};
       v = (x / (y / 100) ** 2) * Math.log(2 * z3 + a4) / Math.log(a5); break;
     }
+    case "vldl":
+      if (x >= 400) return {error:"undefined", field:"tg", reason:"This VLDL estimate requires fasting triglycerides below 400 mg/dL."};
+      v = x / 5; break;
     case "tyg_bmi": v = Math.log(z3 * a4 / 2) * x / (y / 100) ** 2; break;
     case "tyg_whtr": v = Math.log(z3 * a4 / 2) * x / y; break;
     case "bai": v = x / (y / 100) ** 1.5 - 18; break;
