@@ -70,6 +70,7 @@ The following commands work on both platforms. Use a new checkpoint directory if
 ```sh
 python -m pytest -q tests/test_duration.py
 python -m research.run .artifacts/pooled
+python -m research.estimate .artifacts/pooled
 python -m research.results .artifacts/pooled --out research/results
 python -m research.example .artifacts/pooled research/results/grip.json
 python -m research.audit .artifacts/pooled --out research/results/audit.json
@@ -80,7 +81,35 @@ python -m research.verify
 git diff --stat -- research/results
 ```
 
-[Monthly results](results/months.jsonl) are parallel arrays for each biomarker and sex. [Decisions](results/screening.json) include the selected regression, permutation counts, sampling diagnostics, multiplicity correction and judgments. The [grip illustration](results/grip.json) stores only grouped summaries. The [arithmetic check](results/audit.json) uses a separate interpolation basis. The [null checks](results/calibration.json) use synthetic measurements.
+The duration search and the smoothing step have separate checkpoints. The optional `--early` flag on `research.estimate` lets the observed fits run while the shuffles finish. Each fit is checked against the complete search before use. It cannot change the month or the p-value. Run the two [Step 13 readings](#reproduce-the-step-13-judgments) before assembling results for changed curves. An unchanged reproduction replays the published readings.
+
+The [constrained solver](smoothing.py) keeps curvature and slope as separate variables to handle closely spaced knots. If the predictor–corrector steps do not converge in 70 iterations it takes shorter, centered Newton steps on the same problem with the same tolerance. A fit that still fails stops the run. We do not discard extreme readings or replace a failed fit with a straight line.
+
+[Monthly results](results/months.jsonl) retain the two-term regression diagnostics for the search. In the [decisions](results/screening.json), `model.screen` holds the same diagnostics at the selected duration. The reported `winning.partial` and `winning.r2` use the constrained smoothing spline. The [grip illustration](results/grip.json) stores only grouped summaries. The [arithmetic check](results/audit.json) uses a separate interpolation basis. The [null checks](results/calibration.json) use synthetic measurements.
+
+### Read the fitted association
+
+For a fitted example, subtract the expected reading at the reference age using `research.implications.expected`. Work in the units of the measurement. Use `research.curves.predictions` on `model.smooth` to obtain the difference in months lived and its approximate interval. The default reference is zero deviation. For a comparison of two readings, supply the second deviation as the reference. Differences between age-relative readings apply at the same age. Limit absolute examples to the [illustrated range](methods.md#translating-the-curve-into-readings).
+
+For example, compare grips of 50 and 40 kgf in men aged 60 using the published aggregates.
+
+```python
+from lwc.files import read_json
+from research.curves import predictions
+from research.implications import expected
+from research.results import DATA
+
+tests = read_json(DATA / "screening.json")["tests"]
+r = next(v for v in tests if (v["metric"], v["sex"]) == (53, 1))
+model = r["model"]
+average = expected(model, 60)
+gap, low, high = predictions(model["smooth"], 50 - average, reference=40 - average)
+print(r["winning"]["month"], gap, low, high)
+```
+
+The first number is the follow-up duration. A positive gap means more time lived at 50 kgf. Compare the two readings directly because both use the same fitted curve. Subtracting the limits of two separate bands would discard their covariance. The best fitted value can occur at an endpoint without evidence that it outperforms adjacent readings.
+
+The vectors `x`, `y` and `slope` encode a cubic Hermite approximation in the original measurement units and months. The grid contains aggregate positions, including zero and any interior peak. The individual knots remain private. The columns of `factor` encode the covariance of pilot estimates on `nodes`. Subtract the interpolated rows before taking their Euclidean norm to obtain the standard error of a difference. The [methods](methods.md#reading-the-two-sides) describe the limits of these comparisons.
 
 Investigate any differences. Compiler, BLAS and platform changes can affect final digits. Compare participant counts, supported months, winning month, statistics, exceedance counts and both decisions before attributing a difference to rounding. A changed verdict needs investigation even when the final counts agree.
 

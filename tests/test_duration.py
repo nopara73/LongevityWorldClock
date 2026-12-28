@@ -322,13 +322,17 @@ def test_sleep_choices_stop_before_linkage_and_never_enter_the_test_family():
     tests = read_json(DATA / "screening.json")["tests"]
     assert changed.isdisjoint(t["metric"] for t in tests)
     expected = read_json(ROOT / "provenance/sleep-review-plan.json")
-    # The original two approvals belong to the edition where both findings
-    # qualified. They are no longer eligible in women after expanding the tests.
+    # Preserve the two original approvals. Eligibility for a new review is
+    # determined by this edition's full, sex-specific mortality screen.
+    eligible = {(t["metric"], t["sex"]) for t in tests if t["predicts"]}
     for name, run in zip(("judgments", "repeat"), reviews, strict=True):
         archive = ROOT / "provenance" / f"superseded-step-13-estimates-{name}.jsonl"
-        assert plan(json.loads(line) for line in archive.read_text("utf8").splitlines()) == expected
-        assert set(run).isdisjoint({(1454, 2), (7085, 2)})
-        assert {(7085, 1), (7569, 1), (7569, 2)} <= run.keys()
+        earlier = [json.loads(line) for line in archive.read_text("utf8").splitlines()]
+        assert plan(earlier) == expected
+        assert {(1454, 2), (7085, 2)} <= {
+            (v["metric"], case["sex"]) for v in earlier for case in v["cases"]
+        }
+        assert set(run) == eligible
 
 
 def test_exact_result_access_and_ingredient_closure():

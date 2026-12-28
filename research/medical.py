@@ -111,11 +111,25 @@ def signature(result):
         w["deaths"],
         result["critical"],
         *m["cuts"],
-        *m["coef"],
-        *np.ravel(m["covariance"]),
+        *m.get("coef", []),
+        *np.ravel(m.get("covariance", [])),
         *m.get("age_knots", []),
         *m.get("age_marker", []),
     ]
+    if "smooth" in m:
+        fit = m["smooth"]
+        args.extend(
+            [
+                fit["multiplier"],
+                fit["penalty"],
+                *fit["x"],
+                *fit["y"],
+                *fit["slope"],
+                *fit["nodes"],
+                *fit["pilot"],
+                *np.ravel(fit["factor"]),
+            ]
+        )
     return hashlib.sha256(" ".join(format(v, ".8g") for v in args).encode()).hexdigest()
 
 
@@ -144,10 +158,13 @@ def evaluate(result, review):
     if expand(review["batch"]).get(key[1]) != review:
         raise ValueError(f"Changed response for {key}")
     # Recheck what the uncertainty bounds resolve, never alter the judgment.
-    flags = [
-        support(implications(dict(result, critical=c), review["context"]))
-        for c in result.get("critical_mc", [])
-    ]
+    if "smooth" in model:
+        variants = [
+            dict(result, model=dict(model, sensitivity=c)) for c in model["smooth"]["multiplier_mc"]
+        ]
+    else:
+        variants = [dict(result, critical=c) for c in result.get("critical_mc", [])]
+    flags = [support(implications(variant, review["context"])) for variant in variants]
     return dict(
         **info,
         pass13=review["judgment"] in PASS,

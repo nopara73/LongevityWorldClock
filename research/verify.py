@@ -9,7 +9,9 @@ from lwc.files import read_json
 from lwc.screen import FDR, seen_rows
 
 from .calibrate import CASES, N_DRAW, N_SIM, SEED
+from .curves import SIMULATIONS, predictions
 from .example import age_trends
+from .fit import shape_score
 from .implications import contrast, shape
 from .intake import availability, baseline
 from .medical import agreement, batches, evaluate
@@ -17,6 +19,7 @@ from .results import DATA, SHARED, ident, months, seal, summarize
 from .review import PASS
 from .search import DRAWS
 from .search import SEED as SEARCH_SEED
+from .smoothing import PENALTIES
 
 
 def close(a, b, eps=1e-8):
@@ -48,6 +51,39 @@ def multiplicity(rows, sex):
             assert not r["predicts"] and r["unsupported"]
 
 
+def check_smooth(m, w):
+    c = m["smooth"]
+    x, y, slope = (np.asarray(c[key]) for key in ("x", "y", "slope"))
+    assert x.shape == y.shape == slope.shape and np.all(np.isfinite(x + y + slope))
+    assert np.all(np.diff(x) > 0) and x[0] <= 0 <= x[-1] and abs(y[x == 0][0]) < 1e-8
+    assert c["max_error"] <= 5.0e-5 and c["feasibility"] <= 1.0e-4
+    # For monotone cubic Hermite interpolation, both endpoint slopes
+    # must stay in the same 0-to-three-times-secant box used on export.
+    sec = np.diff(y) / np.diff(x)
+    for d in (slope[1:], slope[:-1]):
+        assert np.all(sec * d >= -1.0e-11) and np.all(abs(d) <= 3 * abs(sec) + 1.0e-10)
+    direction = np.sign(np.diff(y)[abs(np.diff(y)) > 1.0e-9])
+    assert np.all(np.diff(direction) <= 0)
+    if c["turn"] is not None:
+        assert c["turn"] in x
+        close(float(y.max()), float(y[x == c["turn"]][0]))
+    assert 2 <= c["fold_count"] <= 5
+    assert 2 <= c["knots"] == c["distinct"] <= w["n"]
+    assert len(c["mse"]) == len(PENALTIES) and np.all(np.isfinite(c["mse"]))
+    close(c["penalty"], PENALTIES[np.argmin(c["mse"])])
+    assert (
+        c["simulations"] == SIMULATIONS
+        and 0 < c["multiplier_mc"][0] <= c["multiplier"] <= c["multiplier_mc"][1]
+    )
+    assert len(c["nodes"]) == len(c["pilot"]) == len(c["factor"])
+    mu, lo, hi = predictions(c, x)
+    assert np.all(np.isfinite(lo + hi)) and np.all((lo <= mu) & (mu <= hi))
+    np.testing.assert_allclose(y, mu, atol=1e-8)
+    for field in ("partial", "r2"):
+        close(c[field], w[field])
+    close(c["sse"], m["sse"])
+
+
 def track(a, series, review):
     for key, value in evaluate(a, review).items():
         assert value == a[key], (ident(a), key)
@@ -71,7 +107,8 @@ def track(a, series, review):
     win = next(x for x in series if x["month"] == w["month"])
     close(max(x["stat"] for x in series), win["stat"])
     for key, value in win.items():
-        close(value, w[key])
+        close(value, a["model"]["screen"][key] if key in ("partial", "r2") else w[key])
+    check_smooth(a["model"], w)
     assert a["n"] == w["n"] + a["insufficient"] + a["lost"] + a["delayed"]
     assert w["lost"] == a["lost"] and a["clinical"] <= w["n"]
     ex = a["exchange"]
@@ -102,9 +139,9 @@ def track(a, series, review):
     close(w["r2"], 1 - m["sse"] / m["sst"])
     close(w["partial"], 1 - m["sse"] / m["sse0"])
     v = np.asarray(m["cross"])
-    close(w["stat"], float(v @ np.linalg.solve(m["variance"], v)), eps=2e-6)
+    close(w["stat"], shape_score(v, np.asarray(m["variance"])), eps=2e-6)
     assert m["knots"] == m["cuts"][::4]
-    assert min(np.linalg.eigvalsh(m["covariance"])) > 0
+    assert min(np.linalg.eigvalsh(m["screen"]["covariance"])) > 0
     context = shape(m)
     if context["bend"] is not None:
         assert m["knots"][0] < context["bend"] < m["knots"][-1]

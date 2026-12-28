@@ -133,6 +133,14 @@ static inline double score(int n, const double *restrict x, const double *restri
     double d=a*c-b*b;
     if (i!=n || !(a>0 && c>0 && d>1e-12*a*c)) return -1;
     if (zz*h*h-2*xz*h*k+xx*k*k > (1-1e-12)*yy*det) return -1;
+    /* Survival may rise then fall, but may not fall then rise.
+     * See shape_score in fit.py. The sign of each slope is unchanged
+     * by the common, positive determinant. */
+    double left=c*h-b*k, right=left+a*k-b*h;
+    if (left<0 && right>0) {
+        double at_left=k*k/c, at_right=(k-h)*(k-h)/(a+c-2*b);
+        return at_left>at_right ? at_left : at_right;
+    }
     return (c*h*h-2*b*h*k+a*k*k)/d;
 }
 

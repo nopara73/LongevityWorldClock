@@ -1,4 +1,4 @@
-"""Use the largest unmodified two-term score across common follow-up times."""
+"""Use the largest shape-restricted score across common follow-up times."""
 
 from collections import Counter
 

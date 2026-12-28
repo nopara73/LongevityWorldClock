@@ -15,7 +15,7 @@ from paper.steps import CHAPTERS
 from paper.text import DIRECTION, screening_readme
 
 from . import articles, browser, figures, guidelines, notes, paper
-from .records import HTML, PDF, Evidence
+from .records import HTML, PDF, Evidence, probability, verdict
 from .results import CATALOGUE, DATA, HERE
 from .review import QUESTION
 from .verify import full_check
@@ -177,76 +177,38 @@ def comparison(e):
         sum(t.get(step, {}).get("allow", False) for t in old) for step in ("step9", "step10")
     ]
 
-    def label(k):
-        return f"[{e.early.catalogue['metrics'][k]['name']}]({e.url}#metric/{k})"
-
     def records_at(name, key):
         return {r[key]: r for r in map(json.loads, snapshot(name).splitlines())}
 
-    from lwc.files import lines
-
-    prior_entries = records_at("evidence/quantification.jsonl", "entry")
-    entries = {r["entry"]: r for r in lines("quantification")}
-    assert entries.keys() == prior_entries.keys()
-    assert all(a["raw"] == prior_entries[i]["raw"] for i, a in entries.items())
-    separated = [
-        r
-        for i, r in entries.items()
-        if r["decision"] == "retain" and prior_entries[i]["decision"] == "alias"
-    ]
-    moved = [
-        r
-        for i, r in entries.items()
-        if r["decision"] == "alias" and r["metric"] != prior_entries[i]["metric"]
-    ]
-    groups = lines("estimators")
-    assert len(separated) == e.count(2)["either"] - counts[1]
-    assert {r["metric"] for r in separated} <= {v["metric"] for g in groups for v in g["estimates"]}
     old_tests = {(r["metric"], r["sex"]): r for r in prior["tests"]}
-    assert old_tests.keys() <= e.rows.keys()
+    assert old_tests.keys() == e.rows.keys()
+    # Same people, eligibility and assignments. Refit the restricted search
+    # and re-read the comparisons even if a prompt's wording happens to match.
+    changes_month = 0
     for key, earlier in old_tests.items():
+        now = e.rows[key]
         assert all(
-            e.rows[key].get(field) == earlier.get(field)
-            for field in ("n", "deaths", "p", "winning", "seed", "exceed")
+            now.get(field) == earlier.get(field)
+            for field in ("n", "deaths", "seed", "tested", "exchange", "delayed", "unavailable")
         )
-    prior_plan = json.loads(snapshot("research/review-plan.json"))["requests"]
+        assert bool(now.get("winning")) == bool(earlier.get("winning"))
+        if now.get("winning") and "shared" not in now:
+            changes_month += now["winning"]["month"] != earlier["winning"]["month"]
+    prior_receipts = {
+        r["receipt"]
+        for file in ("judgments", "repeat")
+        for r in records_at(f"research/{file}.jsonl", "metric").values()
+    }
     plan = read_json(HERE / "review-plan.json")["requests"]
-    repeated = {k for k in plan if prior_plan.get(k) == plan[k]}
     for file in ("judgments", "repeat"):
-        a = records_at(f"research/{file}.jsonl", "metric")
-        b = {
-            r["metric"]: r
-            for r in map(json.loads, (HERE / f"{file}.jsonl").read_text("utf8").splitlines())
-        }
-        assert set(b) == set(map(int, plan))
-        assert all(b[int(k)] == a[int(k)] for k in repeated)
-        assert not {v["receipt"] for v in a.values()} & {
-            v["receipt"] for k, v in b.items() if str(k) not in repeated
-        }
+        rows = [json.loads(t) for t in (HERE / f"{file}.jsonl").read_text("utf8").splitlines()]
+        assert {r["metric"] for r in rows} == set(map(int, plan))
+        assert not prior_receipts & {r["receipt"] for r in rows}
+    assert counts == [e.count(i)["either"] for i in range(1, 11)]
     rows = [
         f"# Screening changes from {previous} to {e.tag}",
         "",
         f"[Earlier comparisons]({BASE}/blob/{previous}/research/changes.md) · [Compare the releases]({BASE}/compare/{previous}...{e.tag})",
-        "",
-        "## Which estimates gained their own tests?",
-        "",
-        f"All {counts[0]:,} inventory names stayed in place. We separated {len(separated)} estimates across [these {len(groups)} groups](../docs/estimates.md). Another {len(moved)} aliases now point to the appropriate estimate. They add no candidates.",
-        "",
-        "| Separate measurement | Previously counted under | First step with neither sex left |",
-        "|---|---|---|",
-    ]
-
-    def outcome(k):
-        m = e.early.catalogue["metrics"][k]
-        for i in range(2, 10):
-            if i in m["decisions"] and not m["decisions"][i]["allow"]:
-                return f"Step {i + 1}"
-        return next((f"Step {i}" for i in (11, 12, 13) if k not in e.set(i)), "Retained")
-
-    for r in sorted(separated, key=lambda v: v["name"].casefold()):
-        k = r["metric"]
-        rows.append(f"| {label(k)} | {label(prior_entries[r['entry']]['metric'])} | {outcome(k)} |")
-    rows += [
         "",
         "## Biomarkers retained",
         "",
@@ -258,29 +220,69 @@ def comparison(e):
     for i, key in [(11, "available"), (12, "predictive"), (13, "consistent")]:
         for field, sex in [("men", "Men"), ("women", "Women"), ("either", "Either sex")]:
             rows.append(f"| {i} · {sex} | {prior[key][field]} | {e.count(i)[field]} |")
-    rows += [
-        "",
-        "These columns compare releases. The inventory counts names. Steps 2–10 count distinct measurements. In Steps 11–13 a measurement can qualify in just one sex.",
-        "",
-        f"We kept the {len(old_tests)} unchanged sex-specific fits and ran {len(e.rows) - len(old_tests)} additional tests. We corrected for the entire new set in each sex. In women, transferrin and TyG-WHtR crossed the cutoff from {old_tests[1454, 2]['q']:.5f} to {e.rows[1454, 2]['q']:.5f} without a change in their individual associations.",
-        "",
-        f"We replayed {len(repeated)} identical Step 13 requests and obtained two independent readings for each of the {len(plan) - len(repeated)} new or changed requests. [First readings for superseded requests](../provenance/superseded-step-13-estimates-judgments.jsonl) · [Repeats](../provenance/superseded-step-13-estimates-repeat.jsonl)",
-        "",
-    ]
-    for step, flag in ((12, "predicts"), (13, "pass13")):
-        for sex, title in ((1, "Men"), (2, "Women")):
-            old_set = {r["metric"] for r in prior["tests"] if r["sex"] == sex and r[flag]}
-            new_set = e.set(step, sex)
-            rows.append(f"### {title} · Step {step}")
-            for action, values in [("Added", new_set - old_set), ("Removed", old_set - new_set)]:
-                rows.extend(
-                    [
-                        "",
-                        f"**{action} ({len(values)})**",
-                        ", ".join(map(label, sorted(values))) or "None.",
-                    ]
-                )
-            rows.append("")
+    rows.extend(
+        [
+            "",
+            f"These columns compare editions. Step 11 supplied the same {len(old_tests)} sex-specific records with the same participants. Each sex counts the waist-to-height ratio and relative fat mass as a single test.",
+            "",
+            "The monthly test now allows a single peak in survival or a one-way relationship. It rules out a survival trough. We applied that restriction to the observed data and every shuffled search.",
+            "",
+            f"The winning month changed in {changes_month} distinct searches. We estimated a smoothing spline with the same shape restriction for each estimable result. [Method and uncertainty](methods.md#estimating-the-shape)",
+            "",
+            f"We obtained two new independent readings of each of the {len(plan)} [recommendation comparisons](medical.md). [Agreement](agreement.md) · [Prior primary readings]({BASE}/blob/{previous}/research/judgments.jsonl) · [Prior repeats]({BASE}/blob/{previous}/research/repeat.jsonl)",
+            "",
+        ]
+    )
+    rows.extend(
+        [
+            "## Changes in eligibility",
+            "",
+            "The arrows run from the first edition in the table to the second. The p-value accounts for searching months. The q-value also accounts for testing other biomarkers. A dash at Step 13 means the test stopped at Step 12.",
+            "",
+            "Even if the strongest observed statistic stays the same, fewer shuffled searches can exceed it when the allowed shapes change. Results close to the cutoff are sensitive to simulation error. Each curve links to the calculation.",
+            "",
+        ]
+    )
+    for sex, title in ((1, "Men"), (2, "Women")):
+        changed = [
+            k
+            for k in e.order
+            if (k, sex) in e.rows
+            and any(
+                e.rows[k, sex][flag] != old_tests[k, sex][flag] for flag in ("predicts", "pass13")
+            )
+        ]
+        rows.extend([f"### {title}", ""])
+        if not changed:
+            rows.extend(["The same biomarkers passed both steps.", ""])
+            continue
+        rows.extend(
+            [
+                "| Biomarker | Months | Duration p | Adjusted q | Step 12 | Step 13 |",
+                "|---|---:|---:|---:|---|---|",
+            ]
+        )
+        for k in changed:
+            before, after = old_tests[k, sex], e.rows[k, sex]
+
+            def pair(display, records=(before, after)):
+                a, b = (str(display(r)) for r in records)
+                return a if a == b else f"{a} → {b}"
+
+            curve = e.mark(k, sex=sex)
+            status = pair(lambda r: verdict(r, 13))
+            if after["predicts"]:
+                status = f"[{status}]({e.url}#review/{k}/{title.lower()})"
+            cells = [
+                curve,
+                pair(lambda r: (r["winning"] or {}).get("month", "—")),
+                pair(lambda r: probability(r["p"])),
+                pair(lambda r: probability(r["q"])),
+                pair(lambda r: verdict(r, 12)),
+                status,
+            ]
+            rows.append("| " + " | ".join(cells) + " |")
+        rows.append("")
     return "\n".join(rows)
 
 
@@ -371,9 +373,8 @@ def check_scope(e, contents, prior, directory=ROOT):
         and (directory / "research/figures" / f"grip-{key}.png").is_file()
         for key in ASSETS
     )
-    assert not any(
-        t in chapter for t in ("C-index", "cross-validation", "paired margin", "sign flip")
-    )
+    assert not any(t in chapter for t in ("C-index", "paired margin", "sign flip"))
+    assert "smoothing" in chapter and "the same restricted test" in chapter
     for key in ["screen", "direction"]:
         assert "### Painful losses" in contents[f"docs/{key}.md"]
     direct = contents["docs/direction.md"]

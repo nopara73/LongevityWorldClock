@@ -76,7 +76,16 @@ def direct(f, t):
             block = group[selection[f.stratum]]
             q = totals[selection]
             V += (block.T @ block - q.T @ q) / (size - 1)
-    out["stat"] = float(h @ np.linalg.solve(V, h))
+    direction = np.linalg.solve(V, h)
+    endpoints = CubicSpline(knots, np.eye(3)[:, 1:], bc_type="natural")(knots[::2], 1)
+    left, right = endpoints @ direction
+    if left < 0 < right:
+        # Solve in knot-height coordinates, independent of the slopes
+        # parameterization used in the search and compiled refits.
+        edges = endpoints[:, ::-1] * [-1, 1]
+        out["stat"] = max(float((h @ v) ** 2 / (v @ V @ v)) for v in edges)
+    else:
+        out["stat"] = float(h @ direction)
     return out
 
 

@@ -9,6 +9,7 @@ from lwc.age import counts
 from lwc.files import EVIDENCE, RESULTS, read_json, sha256, write_json
 from lwc.screen import FDR, seen_rows
 
+from .estimate import extend
 from .intake import availability, baseline
 from .medical import REGISTER, REPEAT, agreement, batches, evaluate
 from .review import FREEZE
@@ -124,6 +125,7 @@ def fetch(path, mode, k, s):
 def record(path, mode, k, s):
     r = fetch(path, mode, SHARED.get(k, k), s)
     study = {i: v for i, v in r.items() if i not in ("search", "mode", "raw_p")}
+    extend(path, SHARED.get(k, k), s, study)
     if study.get("maxima"):
         # Store the exact order statistics needed to audit ties and the
         # precision of the reference band. Retain all maxima for the example.
@@ -203,6 +205,9 @@ def seal():
                 HERE / f"{k}.py"
                 for k in (
                     "results",
+                    "estimate",
+                    "curves",
+                    "smoothing",
                     "medical",
                     "implications",
                     "context",

@@ -222,7 +222,7 @@ class Evidence:
             "",
             "A row represents one biomarker in one sex. Open its name to see the fitted curve, all follow-up windows, the uncertainty and its Step 13 judgment, if eligible. At Step 13 only **Opposed** was excluded. A matching direction on part of a curve and no applicable direction both passed. The [independent repeat](agreement.md) had no vote.",
             "",
-            "The selected month gave the strongest statistical evidence. Partial R² measures how much variation in months lived the biomarker explained after age. The p-value accounts for trying all months. The q-value also accounts for the other biomarkers in that sex.",
+            "The selected month gave the strongest statistical evidence. Partial R² measures the fraction of variation left after age that the smoothed curve explained. The monthly test used a simpler curve to select the follow-up duration. The p-value accounts for trying all months. The q-value also accounts for the other biomarkers in that sex.",
             "",
             "A dash at Step 13 means the measurement stopped at Step 12. **Insufficient** means there was no usable monthly test or no compatible shuffle. Relative fat mass shares a test with waist-to-height ratio. Their values can be calculated from one another within each sex.",
             "",

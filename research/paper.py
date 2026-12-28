@@ -131,7 +131,7 @@ def single(doc, e, folder):
     doc.begin("Step 12   /   Curve", "Grip strength above and below average")
     y = doc.para(
         110,
-        f"A straight line adds {10 * m['straight']:.2f} months for every 10 kgf. A natural cubic spline can flatten or turn once. We included the age terms in both regressions so curvature could not simply pick up the average age trend.",
+        f"A straight line adds {10 * m['straight']:.2f} months for every extra 10 kgf. We let the curve bend at each of {m['smooth']['knots']:,} distinct age-adjusted readings. It can level off or peak once. We chose how much to smooth it by predicting months lived in groups held aside.",
     )
     y = doc.art(folder, "curve", y, 485)
     y = doc.table(
@@ -155,7 +155,7 @@ def single(doc, e, folder):
     )
     y = doc.note(
         y + 5,
-        "The shaded band approximates uncertainty across positions and durations for this biomarker. These differences between men cannot tell us how training would affect survival.",
+        "The band shows uncertainty along the curve for the chosen follow-up and smoothing setting. These differences between men cannot tell us how training would affect survival.",
     )
     assert y <= 724, y
     doc.links(
@@ -175,7 +175,7 @@ def duration(doc, e, folder):
     v = {z["month"]: z for z in e.series(53, 1)}
     y = doc.para(
         108,
-        f"We tried {man['tested']} durations, fitting the age and grip curves at each one. The test statistic measures how far the grip curve departs from a flat line relative to the uncertainty. It reached {v[t - 1]['stat']:.2f} at {t - 1} months and peaked at {w['stat']:.2f} at {t} months.",
+        f"We tested for a trend or a single survival peak at {man['tested']} durations. The statistic rose from {v[t - 1]['stat']:.2f} at {t - 1} months to {w['stat']:.2f} at {t} months. We fitted the detailed curve only at the winning month.",
     )
     y = doc.art(folder, "months", y, 394)
     y = doc.para(
@@ -184,7 +184,7 @@ def duration(doc, e, folder):
     )
     y = doc.para(
         y + 5,
-        f"Even random readings can look convincing if we try {man['tested']} durations. To see how often, we shuffled the age-adjusted grip readings. Sampling groups of the same size could trade readings across studies. We repeated the whole search each time and kept the largest statistic.",
+        "How high could the statistic get by chance? We swapped age-adjusted grip readings between sampling groups of the same size, even across studies. Each time, we repeated the search and kept the largest statistic.",
     )
     y = doc.art(folder, "null", y, 399)
     y = doc.para(

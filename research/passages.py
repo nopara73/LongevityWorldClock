@@ -106,6 +106,23 @@ bvit = context(
     "NICE uses serum folate or B12 with a blood count to assess deficiency during nutrition support.",
 )
 lipid = "Comprehensive risk management, step 4C, dyslipidemia"
+ldl = [
+    extract(
+        30,
+        lipid,
+        "For primary prevention, the Japan Atherosclerosis Society sets LDL cholesterol goals below 160, 140 and 120 mg/dL at low, moderate and high risk respectively.",
+    ),
+    extract(
+        69,
+        "Cholesterol blood panel and achieving targeted LDL-C and ApoB levels",
+        "Stanfield favors lowering LDL cholesterol and gives a goal below 55 mg/dL. The goal concerns the concentration, regardless of how it was estimated.",
+    ),
+]
+triglycerides = extract(
+    30,
+    "Chapter 3, section 1.5, lipid management targets for prevention",
+    "The Japan Atherosclerosis Society gives treatment goals below 150 mg/dL fasting and below 175 mg/dL nonfasting. A sample without a verified fast cannot be assigned the fasting threshold.",
+)
 urine = extract(
     33,
     "Kidney disease, section 11, reducing albuminuria",
@@ -138,6 +155,11 @@ example_tests = context(
     "34:03–34:12, discussing PhenoAge",
     "Land illustrates following up a high creatinine or alkaline phosphatase result. The example supplies no range or general instruction for normal readings.",
 )
+hrv_monitoring = context(
+    68,
+    "Wearables, sentence beginning “Given the variety of devices available”",
+    "The authors prioritize recording heart rate variability in longevity trials. They give no goal for changing a five-minute resting measurement in people with heart failure.",
+)
 evidence = {
     7: [blood_pressure, home_pressure, risk_points],
     8: [blood_pressure, home_pressure, risk_points],
@@ -148,6 +170,7 @@ evidence = {
             "Advice about heart rate at bedtime does not specify a daytime resting pulse goal.",
         )
     ],
+    **dict.fromkeys((13, 6462, 6463, 6465, 6466, 7113), [hrv_monitoring]),
     19: [adult_weight],
     20: [adult_weight, waist],
     27: [adult_weight, risk_points],
@@ -185,6 +208,19 @@ evidence = {
             "Glycemic goals, recommendation 6.3a",
             "The ADA recommends HbA1c below 7% for many nonpregnant adults with diabetes, taking hypoglycemia risk into account.",
             ADA,
+        )
+    ],
+    93: ldl,
+    1224: ldl,
+    1229: ldl,
+    1230: ldl,
+    97: [triglycerides],
+    1235: [triglycerides],
+    98: [
+        extract(
+            69,
+            "Cholesterol blood panel and achieving targeted LDL-C and ApoB levels",
+            "Stanfield recommends lowering ApoB and describes a level below 50 mg/dL as ideal.",
         )
     ],
     94: [

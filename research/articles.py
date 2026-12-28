@@ -4,7 +4,6 @@ from collections import Counter
 
 from paper.steps import TITLES
 
-from .passages import DOCUMENTS
 from .records import SEX, interval, percent, probability, signed
 
 OPENING = f"# {TITLES['screen']}\n\n"
@@ -40,9 +39,9 @@ PLAN = f"""### How we test each biomarker
 
 1. **{HEADINGS[0]}** from all studies.
 2. **{HEADINGS[1]}** continuously.
-3. **{HEADINGS[2]}** to discover the relationship between the biomarker and survival time, allowing U-shaped and J-shaped relationships.
+3. **{HEADINGS[2]}** to estimate how survival time varies with the reading. Mortality risk can rise at either end or both, as in a J-shaped or U-shaped curve.
 4. **{HEADINGS[3]}**
-5. **{HEADINGS[4]}** Shuffle the biomarker readings, repeat the entire analysis thousands of times and see how often randomness produces an equally convincing relationship.
+5. **{HEADINGS[4]}** Shuffle the biomarker readings, repeat the entire search thousands of times and see how often randomness produces an equally convincing relationship.
 6. **{HEADINGS[5]}**
 
 """
@@ -86,10 +85,6 @@ def screening(e):
         else f"Grip tied with {'one other test' if last - first == 1 else str(last - first) + ' other tests'} at {probability(r['p'])}, taking places {first}–{last}."
     )
     cutoff = max(j for j, p in enumerate(order, 1) if p <= 0.05 * j / n)
-    iron, index = (e.rows[k, 2] for k in (1454, 7085))
-    assert iron["q"] == index["q"] and all(
-        not v["predicts"] and v["mc"][0] < 0.05 < v["mc"][1] for v in (iron, index)
-    )
     highest = max(by_month.values(), key=lambda a: a["partial"])
     a = r["exchange"]
     assert last <= cutoff and highest["month"] == max(by_month)
@@ -151,7 +146,9 @@ The weakest fifth lived **{abs(sums[0]["months"]):.2f} months less** than expect
 
 A straight line adds {m["straight"] * 10:.2f} months for every extra 10 kgf. That seems like a poor description of what happens at the strong end.
 
-A spline is a smooth curve. We allowed it to flatten or change direction once. We used all {w["n"]:,} individual readings, keeping age in the calculation. The five groups above only help us see the pattern.
+A spline joins short stretches of a curve smoothly. We gave it room to bend at each of the {m["smooth"]["knots"]:,} distinct age-adjusted grip readings. To decide how much to smooth it, we checked which setting best predicted months lived in groups we had set aside.
+
+We allowed survival to rise, fall, level off or reach one peak. We ruled out a dip followed by a recovery. That restriction keeps a chance wiggle from turning into a second apparent advantage. It could also hide a real pattern. We used all {w["n"]:,} observations for the final fit.
 
 ![Months relative to average grip, fitted line and smooth curve with an uncertainty band](../research/figures/grip-curve.png)
 
@@ -159,7 +156,7 @@ A spline is a smooth curve. We allowed it to flatten or change direction once. W
 |---:|---:|---:|
 {cells}
 
-We compared each grip strength with the average grip for that age. The shaded band allows for looking along the curve and trying different follow-up durations.
+Each row compares a grip with the average for that age. The shaded band shows uncertainty along the curve at the chosen follow-up and smoothing setting. It cannot pinpoint an ideal grip strength.
 
 Going from 10 kgf below average to average was associated with **{abs(x["-10"]["delta"]):.2f} more months**. From 10 to 20 kgf above average, the difference was {signed(g["tail"]["delta"])} months ({interval(g["tail"])}). That small downturn gives us little reason to believe stronger grip is harmful.
 
@@ -184,15 +181,15 @@ The grip curve removed {m["sse0"] - m["sse"]:,.2f} of the {m["sse0"]:,.2f} left 
 
 ### {HEADINGS[3]}
 
-At {highest["month"]} months, grip explained {percent(highest["partial"], 1)} of the variation left after age. Only **{highest["n"]} men** were still eligible. A curve can fit a handful of observations remarkably well by chance.
+At {highest["month"]} months only **{highest["n"]} men** were still eligible. A curve can fit a handful of observations remarkably well by chance.
 
 We chose the duration with the strongest evidence of an association. Our [test statistic](../research/methods.md#testing-the-curve) measures how far the curve departs from a flat line relative to the uncertainty. It accounts for people sampled together.
 
-At each month we started again with the eligible men, fitted both age curves and fitted the grip curve.
+We started again at each month with the men still eligible. We adjusted for age and tested for a broad trend or a single peak in survival. The [test](../research/methods.md#testing-the-curve) uses a straight line and one bend. We fitted the more flexible curve above only after choosing the month. It has no say in which month wins.
 
 ![Test statistic and number of men at every follow-up duration](../research/figures/grip-months.png)
 
-| Month | Men | Deaths by then | Partial R² | Test statistic |
+| Month | Men | Deaths by then | Partial R² of the two-term fit | Test statistic |
 |---:|---:|---:|---:|---:|
 {search}
 
@@ -210,7 +207,7 @@ Surveys often recruit whole groups of people from the same neighborhood. We kept
 
 Of the {a["n"]:,} men eligible for at least one month, {a["movable"]:,} had readings we could move. On average {percent(a["cross"] / (a["n"] * r["draws"]), 1)} of all readings crossed survey waves or studies per shuffle. Just {percent(a["between"] / (a["n"] * r["draws"]), 2)} moved between [different study programs](../research/exchanges.md). That limits how well this test can assess differences between populations.
 
-We repeated the entire search for each shuffle. We used the same shuffled readings at every month, refitted every curve and kept the largest test statistic.
+We used the same shuffled readings at every month. We repeated the age adjustment and the same restricted test at each duration, then kept the largest statistic.
 
 ![Strongest result in each shuffled dataset compared with the observed result](../research/figures/grip-null.png)
 
@@ -228,7 +225,7 @@ We sorted the p-values from smallest to largest. {rank} The last result to quali
 
 **Grip passed in both sexes.** The adjusted p-value (*q*) was {probability(r["q"])} in men and {probability(e.rows[53, 2]["q"])} in women.
 
-Two findings in women just missed the cutoff. Both {e.mark(1454, "transferrin", 2)} and the {e.mark(7085, "triglyceride–glucose index multiplied by waist-to-height ratio", 2)} had *q* = {iron["q"]:.5f}. The uncertainty from the shuffles spans 0.05 for both. The transferrin result rests on just {iron["winning"]["n"]} women.
+{near_cutoff(e)}
 
 These associations come from the people we used to fit the curves. They can reflect differences between study populations and incomplete follow-up. They tell us neither how well we can predict survival in new people nor how much longer someone would live if they trained their grip.
 
@@ -247,37 +244,55 @@ We could estimate a test for {maybe["men"]} of {e.count(11)["men"]} biomarkers i
     )
 
 
+def near_cutoff(e):
+    # Pick the closest affected decision from the actual screen. Only report
+    # simulation sensitivity when the interval really crosses the boundary.
+    misses = [v for v in e.primary if v["p"] is not None and not v["predicts"]]
+    if not misses:
+        return ""
+    row = min(misses, key=lambda r: (r["q"], r["metric"], r["sex"]))
+    marker = e.mark(row["metric"], sex=row["sex"])
+    detail = (
+        " The uncertainty from the finite number of shuffles spans 0.05."
+        if row["mc"][0] < 0.05 < row["mc"][1]
+        else ""
+    )
+    return (
+        f"One of the closest misses was {marker} in {SEX[row['sex']].lower()}. "
+        f"After searching the follow-up durations, *p* was {probability(row['p'])}. "
+        f"After accounting for the other biomarkers, *q* was {probability(row['q'])}."
+        f"{detail}"
+    )
+
+
 def exclusions(e, ill):
-    ldl = e.both(93)
-    apob = e.both(98)
-    assert all(r["p"] is not None and not r["predicts"] for r in ldl + apob)
-    assert all(r["mc"][0] < 0.05 < r["mc"][1] for r in ldl)
+    def table(title, pairs, *, include=()):
+        lines = [f"| {title} | Men | Women |", "|---|---:|---:|"]
+        for k, label in pairs:
+            rows = e.both(k)
+            if k not in include and not any(r and not r["predicts"] for r in rows):
+                continue
+            cells = [
+                "No data"
+                if r is None
+                else "Insufficient"
+                if r["p"] is None
+                else ("Pass · " if r["predicts"] else "") + probability(r["q"])
+                for r in rows
+            ]
+            lines.append(f"| {e.mark(k, label)} | {cells[0]} | {cells[1]} |")
+        return "\n".join(lines) if len(lines) > 2 else ""
 
-    def pair(rows, key):
-        return " and ".join(probability(r[key]) for r in rows)
-
-    examples = [
+    calculated = (93, 1229, 1230)
+    lipids = [
         (93, "LDL · Friedewald"),
         (1229, "LDL · Martin–Hopkins"),
         (1230, "LDL · Sampson"),
         (1224, "LDL · direct assay"),
+        (98, "Apolipoprotein B"),
         (97, "Fasting triglycerides"),
         (1235, "Triglycerides without a required fast"),
         (7080, "Triglycerides divided by HDL"),
-        (119, "ALT"),
-        (120, "AST"),
-        (138, "Total testosterone"),
-        (6888, "Calculated free testosterone"),
-        (139, "Estradiol"),
-        (136, "Thyroid-stimulating hormone"),
-        (911, "Five rapid chair rises"),
-        (6472, "Six-minute walk distance"),
-        (165, "Reaction time"),
-        (7479, "Variation in reaction time"),
-        (884, "Mini-Mental State Examination"),
-        (866, "Animal naming"),
-        (867, "Delayed word recall"),
-        (868, "Immediate word recall"),
     ]
     hrv = [
         (13, "SDNN"),
@@ -287,54 +302,66 @@ def exclusions(e, ill):
         (6466, "Low-frequency power"),
         (7113, "Low-to-high frequency ratio"),
     ]
-    split = [
-        (7074, "Sum of the best grip in each hand"),
-        (85, e.name(85)),
-        (951, "Fasting insulin"),
-        (6603, "Insulin resistance (HOMA-IR)"),
-        (966, e.name(966)),
-        (7084, "Triglyceride–glucose index × waist"),
-        (7085, "Triglyceride–glucose index × waist-to-height ratio"),
-        (131, "Vitamin B12"),
-        (1226, e.name(1226)),
+    examples = [
+        (119, "ALT"),
+        (120, "AST"),
+        (138, "Total testosterone"),
+        (6888, "Calculated free testosterone"),
+        (139, "Estradiol"),
+        (136, "Thyroid-stimulating hormone"),
+        (1454, "Transferrin"),
+        (911, "Five rapid chair rises"),
+        (6472, "Six-minute walk distance"),
+        (165, "Reaction time"),
+        (7479, "Variation in reaction time"),
+        (884, "Mini-Mental State Examination"),
+        (866, "Animal naming"),
+        (867, "Delayed word recall"),
+        (868, "Immediate word recall"),
     ]
 
-    def table(title, pairs, one=False):
-        lines = [f"| {title} | Men | Women |", "|---|---:|---:|"]
-        for k, label in pairs:
-            rows = e.both(k)
-            assert all(r and r["p"] is not None for r in rows) and sum(
-                r["predicts"] for r in rows
-            ) == int(one), k
-            cells = [("Pass · " if r["predicts"] else "") + probability(r["q"]) for r in rows]
-            lines.append(f"| {e.mark(k, label)} | {cells[0]} | {cells[1]} |")
-        return "\n".join(lines)
-
+    if not all(r["predicts"] for k in calculated for r in e.both(k)) or any(
+        r["predicts"] for k in (1224, 98) for r in e.both(k)
+    ):
+        raise ValueError("Recheck the contrast between measured and calculated LDL and ApoB")
+    apob = e.both(98)
+    assert all(r["p"] is not None for r in apob)
+    spread = " and ".join(probability(r["q"]) for r in apob)
     m, w = [r["winning"] for r in e.both(6472)]
+
+    def deaths(row):
+        n = row["deaths"]
+        return f"{n:,} {'death' if n == 1 else 'deaths'}"
+
     fast = e.both(6860)
     assert all(r["p"] is None for k in (6860, 1096) for r in e.both(k))
-    assert ldl[0]["p"] == ldl[1]["p"]
-    assert e.rows[1454, 1]["p"] is None
-    martin = e.rows[1229, 1]
-    return f"""**LDL cholesterol.** We tested three equations and a direct assay. None passed. The closest was {e.mark(1229, "Martin–Hopkins LDL", 1)} in men. Its p-value rose from {probability(martin["p"])} after the duration search to {probability(martin["q"])} after accounting for the other biomarkers. For {e.mark(93, "Friedewald LDL")}, the corresponding values were {probability(ldl[0]["p"])} in each sex and {pair(ldl, "q")} in men and women, respectively.
+    covered = {k for k, _ in lipids + hrv + examples}
+    split = [
+        (k, e.name(k))
+        for k in e.order
+        if k not in covered
+        and all(r and r["p"] is not None for r in e.both(k))
+        and sum(r["predicts"] for r in e.both(k)) == 1
+    ]
+    return f"""**LDL cholesterol and ApoB.** Directly measured LDL and {e.mark(98, "ApoB")} fell out in both sexes. For ApoB the adjusted p-values were {spread} in men and women respectively. All three estimates of LDL passed, but people with higher calculated LDL tended to live longer. [Step 13](direction.md) checks findings like this against medical recommendations.
 
-**{e.mark(98, "Apolipoprotein B")} fell well short.** Even before the second correction the p-values were {pair(apob, "p")}. After it they were {pair(apob, "q")}. This test concerns survival from all causes. It cannot settle the value of either blood test for assessing cardiovascular risk.
+We had direct LDL readings for {sum(r["n"] for r in e.both(1224)):,} people and enough information to calculate Friedewald LDL for {sum(r["n"] for r in e.both(93)):,}. This difference in coverage matters. Passing a test of association with all-cause mortality doesn’t establish which assay is better for assessing cardiovascular risk.
 
-The tables show the adjusted p-values (*q*). Smaller values mean stronger evidence. None of these measurements reached 0.05 in either sex.
+The tables show *q*. Each result above 0.05 fell short after both corrections. “Insufficient” means we couldn’t run the test.
 
-{table("Measurement", examples)}
+{table("Blood lipids", lipids, include=calculated)}
 
-For the **six-minute walk**, the best-supported follow-up time left just {m["n"]} men with {m["deaths"]} deaths and {w["n"]} women with {w["deaths"]} death. That gives us very little information about how walking distance relates to survival.
-
-**Heart rate variability.** We tested six ways of measuring the variation between heartbeats. None passed. RMSSD came closest in men and low-frequency power in women.
+**Heart rate variability.** We had five-minute ECG recordings from people with chronic heart failure. The six measures describe different aspects of the time between heartbeats.
 
 {table("Measure of heart rate variability", hrv)}
 
-**One sex only.** Maximum grip passed in both sexes, but adding the best readings from the two hands passed only in men. The reverse happened with several measures of glucose metabolism. A difference in the strength of evidence does not establish a difference between the sexes.
+**The six-minute walk** illustrates how little follow-up we had for some physical and cognitive tests. The selected durations left {m["n"]:,} men with {deaths(m)} and {w["n"]:,} women with {deaths(w)}.
 
-{table("Measurement", split, True)}
+{table("Other measurements", examples)}
 
-For {e.mark(1454, "transferrin", 1)} we had too little information to run the test in men. In women it missed the cutoff by {e.rows[1454, 2]["q"] - 0.05:.5f}.
+**Evidence in one sex only.** A difference in how much evidence we have for men and women doesn’t establish a difference in the underlying biology.
+
+{table("Other results that differed by sex", split)}
 
 **Too little information to run the test.** We had only {ill} people with {e.mark(1096, "cortisol")} measurements. For {e.mark(6860, "fast walking speed")}, follow-up began after the walk for {sum(r["delayed"] for r in fast)} of {sum(r["n"] for r in fast)} people. Including them from the day of the walk would credit them with time they had to survive to enter follow-up.
 
@@ -342,75 +369,29 @@ For {e.mark(1454, "transferrin", 1)} we had too little information to run the te
 
 
 def conflicts(e):
-    def point(k, s):
-        assert e.reviews[k, s]["context"]["age"] == 60
-        return e.reviews[k, s]["profile"]["point"]
-
-    def pair(k):
-        return f"{point(k, 1)} in men and {point(k, 2)} in women"
-
-    def cite(k, s, doc, label):
-        source = e.reviews[k, s]["source"]
-        assert source["doc"] == doc
-        return f"[{label}]({source['url']})"
-
     rows = [
-        (
-            19,
-            "Body weight",
-            "Both",
-            f"Survival rose with weight up to {pair(19)}. This includes gains from a healthy weight that {cite(19, 1, 58, 'WCRF advises avoiding')}.",
-        ),
-        (
-            27,
-            "Body mass index",
-            "Both",
-            f"Survival rose across the healthy BMI range toward {pair(27)}. {cite(27, 1, 58, 'WCRF')} advises staying near the lower end of 18.5–24.9.",
-        ),
-        (
-            95,
-            "Total cholesterol",
-            "Both",
-            f"Survival rose above 200 mg/dL, up to {pair(95)}. The {cite(95, 1, 41, 'Alzheimer’s Association')} promotes untreated levels below 200 in prevention counseling.",
-        ),
-        (
-            96,
-            "Non-HDL cholesterol",
-            "Both",
-            f"Survival rose toward {pair(96)}. {cite(96, 1, 30, 'Japanese prevention guidance, Step 4C')} aims below 170 at moderate risk and below 150 at high risk.",
-        ),
-        (
-            20,
-            "Waist circumference",
-            "Men",
-            f"Survival rose as waist size increased past the {cite(20, 1, 31, 'Brazilian guideline’s')} 102 cm limit toward {point(20, 1)}.",
-        ),
-        (
-            31,
-            "Waist-to-height ratio",
-            "Men",
-            f"The rise continued past {cite(31, 1, 32, 'half one’s height')} to {point(31, 1)}.",
-        ),
-        (
-            6636,
-            "Relative fat mass",
-            "Men",
-            f"Another way to express waist relative to height. In men, {cite(6636, 1, 32, 'a ratio of 0.50')} converts to 24%. Survival rose beyond it to {point(6636, 1)}.",
-        ),
-        (
-            126,
-            "Ferritin",
-            "Women",
-            f"Survival rose as ferritin fell to {point(126, 2)}, well into the [iron deficiency range]({DOCUMENTS[7]['url']}). {cite(126, 2, 8, 'ESPEN')} advises correcting deficiency in older adults. In men the evidence stopped at {point(126, 1)}.",
-        ),
+        (k, s, e.reviews[k, s])
+        for k in e.order
+        for s in SEX
+        if (k, s) in e.reviews and e.reviews[k, s]["judgment"] == "opposite"
     ]
-    actual = {(k, s) for (k, s), r in e.reviews.items() if r["judgment"] == "opposite"}
-    covered = {(k, s) for k, _, group, _ in rows for s in (1, 2) if group in ("Both", SEX[s])}
-    assert actual == covered, actual ^ covered
+    if not rows:
+        return "We found no opposing recommendation for a supported comparison."
     lines = ["| Biomarker | Excluded in | Where the directions disagree |", "|---|---|---|"]
-    for k, label, group, reason in rows:
-        side = "women" if group == "Women" else "men"
-        lines.append(f"| [{label}]({e.url}#review/{k}/{side}) | {group} | {reason} |")
+    for k, s, row in rows:
+        src = row["source"]
+        name = e.name(k)
+        reason = row["reason"].replace("|", "&#124;")
+        if k == 6636 and src["doc"] == 32:
+            equiv = 24 if s == 1 else 36
+            reason = (
+                "NICE recommends a waist-to-height ratio below 0.5. "
+                f"That translates to {equiv}% in this formula. The fit favors going higher."
+            )
+        source = f"[Source {src['doc']}]({src['url']})"
+        lines.append(
+            f"| [{name}]({e.url}#review/{k}/{SEX[s].lower()}) | {SEX[s]} | {reason} {source} |"
+        )
     return "\n".join(lines)
 
 
@@ -429,7 +410,7 @@ We don’t have to decide who’s right. The disagreement itself is enough to ex
 
 {conflicts(e)}
 
-The table shows estimates at age 60. We ignored parts of the curves where the direction was uncertain.
+We ignored parts of the curves where the direction was uncertain.
 
 Of {total} relationships, we found [opposing advice in {tallies["opposite"]}]({e.url}#step-13/opposite), [support in {tallies["aligned"]}]({e.url}#step-13/aligned) and [no applicable direction in {tallies["silent"]}]({e.url}#step-13/silent). A second reading agreed on {e.agreement["overall"]["same_decision"]} of {total} decisions.
 
@@ -445,6 +426,6 @@ Of {total} relationships, we found [opposing advice in {tallies["opposite"]}]({e
 
 The [published equations]({e.source}) use the [screening that produced them]({e.source.replace("/tree/", "/blob/")}/docs/direction.md).
 
-[Continue with the published clock → {e.clock}, {TITLES["model"]}]({e.source.replace("/tree/", "/blob/")}/docs/model.md)
+[Continue with the published clock → {e.clock}, {TITLES["repeatability"]}]({e.source.replace("/tree/", "/blob/")}/docs/repeatability.md)
 """
     )

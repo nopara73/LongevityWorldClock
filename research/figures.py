@@ -159,7 +159,11 @@ def fifths(directory, r, g):
 
 
 def fitted(r, x):
+    from .curves import predictions
+
     model = r["model"]
+    if "smooth" in model:
+        return predictions(model["smooth"], x)
     z = marker(x, model["knots"])
     mu = z @ model["coef"]
     var = np.einsum("ij,ij->i", z @ model["covariance"], z)

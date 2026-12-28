@@ -8,6 +8,7 @@ import numpy as np
 from lwc.files import read_json, write_json
 
 from .cohort import Study
+from .estimate import extend
 from .fit import limits, spline
 from .implications import contrast
 from .run import output_path
@@ -55,6 +56,7 @@ def groups(measured, outcome):
 def demonstrate(data, path):
     f = data.frame(53, 1)
     fitted = read_json(output_path(path, "primary", 53, 1))
+    extend(path, 53, 1, fitted)
     t = fitted["winning"]["month"]
     subset, fit = winner(f, t)
     assert np.isclose(fit.row["stat"], fitted["winning"]["stat"])

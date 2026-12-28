@@ -36,10 +36,12 @@ def profile(e, k, s):
     m = r["model"]
     # All released values are aggregate statistics. The curve is centered
     # at the expected reading for age and spans the two outer knots.
-    points = np.unique(np.r_[np.linspace(*m["knots"][::2], 129), 0.0, m["knots"]])
+    points = np.unique(np.r_[np.linspace(*m["knots"][::2], 129), 0.0, m["smooth"]["x"]])
     curve = np.column_stack((points, *fitted(r, points)))
     z.update(
         w=w,
+        knots=m["smooth"]["knots"],
+        penalty=m["smooth"]["penalty"],
         q=r["q"],
         p=r["p"],
         mc=r["mc"],

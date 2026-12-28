@@ -96,6 +96,22 @@ def norm2(x):
     return float(x @ x)
 
 
+def shape_score(h, cov):
+    """Maximize a one-sided score over survival directions with no interior trough.
+
+    For w=(a,b) the two endpoint slopes are a and a+b. The admissible
+    directions are the union of the half planes a >= 0 and a+b <= 0.
+    If the unconstrained maximum is outside both, at least one slope
+    must be zero at the maximum. Both signs on each boundary are valid.
+    """
+    z = np.linalg.solve(cov, h)
+    if z[0] >= 0 or z.sum() <= 0:
+        return float(h @ z)
+    return float(
+        max(h[1] ** 2 / cov[1, 1], (h[1] - h[0]) ** 2 / (cov[0, 0] + cov[1, 1] - 2 * cov[0, 1]))
+    )
+
+
 def white(mat):
     """Return standardized unit contributions and original covariance."""
     cov = mat.T @ mat
@@ -181,8 +197,8 @@ class Set:
         if partial > 1 - 1.0e-12:
             raise Unsupported("Degenerate residual variation")
         u = design.sum(ix, self.x * y0[:, None])
-        rot, cov = white(u)
-        score = norm2(h @ rot)
+        _, cov = white(u)
+        score = shape_score(h, cov)
         if details:
             z = design.sum(ix, self.x * noise[:, None])
             coeff_cov = self.inv @ (z.T @ z) @ self.inv

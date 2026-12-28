@@ -68,6 +68,9 @@ NOUN = {
     7: "resting systolic blood pressure",
     8: "resting diastolic blood pressure",
     9: "resting heart rate",
+    10: "oral temperature",
+    12: "oxygen saturation at admission",
+    13: "resting heart rate variability (SDNN over five minutes)",
     19: "body weight",
     20: "waist circumference",
     21: "hip circumference",
@@ -86,10 +89,11 @@ NOUN = {
     84: "peak expiratory flow",
     85: "fasting glucose",
     87: "HbA1c",
-    93: "LDL cholesterol",
+    93: "LDL cholesterol estimated by the Friedewald equation",
     94: "HDL cholesterol",
     95: "total cholesterol",
     96: "non-HDL cholesterol",
+    97: "fasting triglyceride concentration",
     98: "apolipoprotein B",
     100: "hemoglobin",
     101: "hematocrit",
@@ -129,36 +133,70 @@ NOUN = {
     138: "testosterone",
     139: "estradiol",
     142: "urine specific gravity",
+    154: "intraocular pressure",
+    165: "visual reaction time",
     438: "subscapular skinfold thickness",
     447: "suprailiac skinfold thickness",
     474: "triceps skinfold thickness",
+    506: "total prostate-specific antigen",
     545: "Bazett-corrected QT interval",
     682: "PR interval",
     690: "QRS duration",
     691: "uncorrected QT interval",
     692: "frontal QRS axis",
+    792: "serum creatine kinase activity",
     847: "serum C-peptide",
+    848: "serum follicle-stimulating hormone",
     850: "serum phosphorus",
     864: "serum urate",
+    866: "animal fluency score",
+    867: "delayed word recall score",
+    868: "immediate word recall score",
+    884: "Mini-Mental State Examination score",
+    911: "time to stand from a chair five times",
     951: "fasting insulin",
     958: "serum glucose without a fasting requirement",
     960: "homocysteine",
     965: "lactate dehydrogenase",
     966: "two-hour glucose after an oral glucose load",
+    967: "absolute basophil count",
+    971: "absolute eosinophil count",
     972: "lymphocyte count",
     973: "monocyte count",
     974: "neutrophil count",
+    975: "activated partial thromboplastin time at admission",
+    994: "eosinophil percentage",
     1022: "lymphocyte percentage",
     1040: "monocyte percentage",
     1064: "prothrombin time",
+    1096: "serum cortisol at admission",
+    1098: "luteinizing hormone",
     1099: "parathyroid hormone",
+    1100: "serum progesterone",
+    1101: "serum prolactin at admission",
+    1104: "sex hormone-binding globulin",
+    1113: "free triiodothyronine (T3)",
     1125: "C-reactive protein",
+    1208: "total serum IgE",
     1222: "apolipoprotein A-I",
+    1224: "directly measured LDL cholesterol",
     1226: "total-to-HDL cholesterol ratio",
+    1229: "LDL cholesterol estimated by the Martin–Hopkins equation",
+    1230: "LDL cholesterol estimated by the Sampson equation",
+    1235: "triglyceride concentration measured without a fasting requirement",
     1239: "spot urine albumin concentration",
+    1254: "direct bilirubin at admission",
     1275: "first-morning urine albumin concentration",
+    1276: "first-morning urine albumin-to-creatinine ratio",
     1454: "transferrin",
+    1561: "spot urine protein-to-creatinine ratio",
     1594: "mid-expiratory flow (FEF₂₅–₇₅)",
+    2719: "VLDL cholesterol estimated from fasting triglycerides",
+    6462: "resting heart rate variability (RMSSD over five minutes)",
+    6463: "resting heart rate variability (pNN50 over five minutes)",
+    6465: "high-frequency power of resting heart rate variability",
+    6466: "low-frequency power of resting heart rate variability",
+    6472: "six-minute walk distance",
     6603: "HOMA-IR",
     6610: "AST-to-platelet ratio index (APRI)",
     6626: "triglyceride–glucose index",
@@ -169,23 +207,31 @@ NOUN = {
     6639: "conicity index",
     6640: "visceral adiposity index",
     6641: "grip strength relative to body weight",
+    6705: "timed urine creatinine clearance",
+    6860: "fast walking speed over 20 metres",
+    6888: "calculated free testosterone",
     7048: "waist-to-thigh ratio",
     7052: "weight-adjusted waist index",
     7074: "combined grip strength (sum of each hand’s best effort)",
     7075: "AST-to-ALT ratio",
     7077: "Fatty Liver Index",
+    7079: "lipid accumulation product",
+    7080: "fasting triglyceride-to-HDL cholesterol ratio",
     7082: "metabolic score for insulin resistance (METS-IR)",
     7083: "TyG-BMI",
     7084: "TyG-WC",
     7085: "TyG-WHtR",
     7088: "body adiposity index",
+    7113: "resting low-to-high frequency power ratio",
     7152: "Onodera nutritional index",
+    7205: "occiput-to-wall distance",
     7234: "INR (anticoagulation status unknown)",
     7235: "albumin-adjusted serum calcium",
     7414: "pulse pressure",
+    7479: "variability in visual reaction time",
     7482: "Geriatric Nutritional Risk Index",
-    7569: "Geriatric Nutritional Risk Index (BMI 22 reference)",
     7483: "CONUT score",
+    7569: "Geriatric Nutritional Risk Index (BMI 22 reference)",
 }
 
 
@@ -254,7 +300,35 @@ def statement(k, parts):
             return population
         if setting == ["hospital admission"]:
             return "hospitalized " + population
+        if setting == ["dialysis"]:
+            return population + " on dialysis"
         return population + " with " + " and ".join(setting)
+
+    def stops_short(arm):
+        return bool(arm.get("supported")) and not any(
+            b == arm["readings"][-1] for _, b in arm["supported"]
+        )
+
+    # An intermediate contrast can be resolved even when the endpoint is
+    # not. In that case give the actual comparisons rather than a peak.
+    if any(stops_short(arm) for part in parts for arm in part["changes"]):
+        if len(parts) > 1:
+            return " ".join(statement(k, [part]) for part in parts)
+        case = parts[0]
+
+        def reading(x):
+            return measurement(k, case["comparison_unit"], x)
+
+        comparisons = []
+        for arm in case["changes"]:
+            if arm["supported"]:
+                a, b = arm["supported"][0]
+                comparisons.append(f"longer survival at {reading(b)} than at {reading(a)}")
+        return (
+            f"For {name} in {group(case)}, we found "
+            + " and ".join(comparisons)
+            + ". The evidence was uncertain beyond that range."
+        )
 
     values = " and ".join(a["profile"]["point"] + " in " + group(a) for a in parts)
     who = " and ".join(group(a) for a in parts)
@@ -276,7 +350,7 @@ def statement(k, parts):
     adj = "Higher" if higher else "Lower"
     if k in {20, 21, 28, 29, 30, 6628}:
         adj = "Larger" if higher else "Smaller"
-    if k in {545, 682, 690, 691, 1064}:
+    if k in {165, 545, 682, 690, 691, 911, 975, 1064, 6472, 7205}:
         adj = "Longer" if higher else "Shorter"
     effect = "shorter" if kind == "trough" else "longer"
     extent = "up to" if higher else "down to"

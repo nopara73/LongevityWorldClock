@@ -68,6 +68,9 @@ def on_curve(r, context):
     g = implications(r, context)
     return dict(
         sex=r["sex"],
+        # Comparisons use the study units. The prose may convert, for
+        # example, a white cell count from thousands/µL to cells/µL.
+        **({"comparison_unit": g["unit"]} if "smooth" in r["model"] else {}),
         fit=signature(r),
         context=context,
         profile=profile(r["metric"], g),
@@ -79,13 +82,15 @@ def source_text(claim, cases, sources):
     lines = [QUESTION, RULE, claim]
     for c in cases:
         arms = [
-            " → ".join(f"{v:g}" for v in a["readings"])
+            " → ".join(f"{v:g}" for v in readings)
             for a in c["changes"]
             if a["resolved"] and not a["flat"]
+            for readings in a.get("supported", [a["readings"]])
         ]
         ctx = c["context"]
+        units = c.get("comparison_unit", "the units above")
         lines.append(
-            f"{LABELS[c['sex']]}, age {ctx['age']:g} illustration, {', '.join(ctx['settings'])}. Supported comparisons toward longer survival in the units above: "
+            f"{LABELS[c['sex']]}, age {ctx['age']:g} illustration, {', '.join(ctx['settings'])}. Supported comparisons toward longer survival in {units}: "
             + (" / ".join(arms) or "none")
             + "."
         )

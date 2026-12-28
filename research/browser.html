@@ -342,16 +342,17 @@ function details(m){
  <div class="section"><h3>Difference in months lived</h3><span class="small"><span class="mark"></span>Approx. 95% band</span></div>
  <p class="subtle">Zero on the horizontal axis is the expected reading at that age. The vertical axis compares months lived out of ${w.month} with that reference.</p>
  ${graph("curve","Position along the fitted curve")}
- <p class="caption">Move over a curve or use the arrow keys to read values. The band is an approximation for one biomarker across months and positions on the curve.</p>
+ <p class="caption">Move over the curve or use the arrow keys to read values. The band estimates uncertainty at the chosen follow-up and smoothing setting. The highest point alone does not identify a health target.</p>
  <p>After allowing for age, the curve explained <b>${pc(w.partial,3)}</b> of the remaining variation in months lived. A straight line explained ${pc(w.line,3)}.</p>
- <p class="subtle">Total R² was ${pc(w.r2_age)} with age alone and ${pc(w.r2)} with both terms added.</p>
+ <p class="subtle">Total R² was ${pc(w.r2_age)} with age alone and ${pc(w.r2)} after adding the curve. We allowed a bend at each of ${fmt(v.knots)} distinct adjusted readings. Survival could rise, fall, flatten or peak once.</p>
  <div class="chapter"><h3>Which month gave the strongest evidence?</h3>
- <p class="subtle">We compared ${fmt(v.tested)} follow-up durations and selected the largest test statistic. Each point uses the people eligible for that duration.</p>
+ <p class="subtle">We tested a one-way trend or a single survival peak over ${fmt(v.tested)} durations. The largest statistic determined the follow-up for the curve above. Each month uses the people eligible then.</p>
  ${graph("searchPlot","Evidence by follow-up month")}
  ${inputs}
  <p>At ${w.month} months we left out ${fmt(v.delayed)} people tested before follow-up began, ${fmt(v.short)} without a long enough study window and ${fmt(v.lost)} with unknown outcomes.</p>
  <p>${fmt(w.earlier)} died before the cutoff and ${fmt(w.deaths-w.earlier)} at it. Everyone else in the calculation was known to be alive through month ${w.month}.</p>
  <details><summary>All monthly results</summary>
+ <p class="caption">The monthly R² values describe the two-term regression used in the search. We fit the flexible curve above only at the selected duration.</p>
  <div class="scroller"><table><thead><tr><th>Month</th><th>People</th><th>Deaths</th><th>Lost</th><th>Partial R²</th><th>Statistic</th></tr></thead><tbody>${v.months.map(a=>`<tr class="${a[0]===w.month?'best':''}"><td>${a[0]}</td><td>${fmt(a[1])}</td><td>${fmt(a[2])}</td><td>${fmt(a[3])}</td><td>${num(a[4],3)}%</td><td>${num(a[5])}</td></tr>`).join("")}</tbody></table></div>
  </details>
  <p>We shuffled age-adjusted readings in groups, then refitted every month. <b>${fmt(v.exceed)} of ${fmt(v.draws)}</b> shuffled searches equaled or exceeded the observed statistic. Counting the observed result gives p = ${prob(v.p)}.</p>
@@ -381,6 +382,7 @@ function details(m){
  const card=`<div class="chapter" id="judgment">
  <p class="kicker">Step 13 · Recommendations</p>
  <${tag}>${esc(v.heading)}</${tag}>${claims}
+ ${m.k===6636?'<p class="caption">NICE gives a waist-to-height ratio. A ratio of 0.5 corresponds to 24% in men and 36% in women under this equation. Those percentages are our conversion.</p>':""}
  <p class="caption">Only an opposing recommendation excludes a result. Silence gives no endorsement.</p>
  <div class="verdictGrid">${verdicts}</div>
  <p class="caption">The repeat agreed on ${scope.same_verdict} of ${scope.total} verdicts and ${scope.same_decision} of ${scope.total} decisions. ${link(E.source+"research/agreement.md","Compare both runs ↗")}</p>
@@ -389,7 +391,7 @@ function details(m){
  <p class="subtle">Positive months favor the second reading. When the interval spans zero, the direction is uncertain.</p>
  <div class="scroller"><table aria-label="Fitted differences"><thead><tr><th>Readings (${esc(q.unit)})</th><th>Months</th><th>Approx. 95% interval</th></tr></thead><tbody>${rows.map(r).join("")}</tbody></table></div>
  <p class="caption">Each difference compares two fitted values over ${q.follow_up_months} months. ${link(E.source+"research/methods.md#translating-the-curve-into-readings","How we chose these readings ↗")}</p>
- ${v.borderline?`<p class="caption">Another set of shuffles could move an interval across zero. ${link(E.source+"research/checks.md#precision-of-the-simulation","Simulation precision ↗")}</p>`:""}</details>
+ ${v.borderline?`<p class="caption">Simulation uncertainty in the band could change which differences exclude zero. ${link(E.source+"research/checks.md#precision-of-the-simulation","Simulation precision ↗")}</p>`:""}</details>
  <details><summary>Sources and passages</summary>
  ${[v.sources.assessment,...v.sources.additional].map(t=>`<p class="evidence">${link(t.url,"Source "+t.doc+" ↗")} · ${esc(t.locator)}<br>${esc(t.text)}</p>`).join("")}
  <p class="caption">${link(E.source+"research/sources.md","Source coverage and gaps ↗")}</p></details>

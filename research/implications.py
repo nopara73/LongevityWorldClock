@@ -1,16 +1,22 @@
 """13a. Translate a fitted association into same-age comparisons, without a medical verdict."""
 
 import math
+from functools import cache
 from itertools import pairwise
 
 import numpy as np
 
 from .context import COUNTS, PROTOCOL, names, setting
+from .curves import predictions
 from .fit import limits, marker, spline
 
 
 def contrast(model, critical, a, b):
     """Expected extra months at a relative to b, with simultaneous limits."""
+    if "smooth" in model:
+        mu, low, high = predictions(model["smooth"], a, b, model.get("sensitivity"))
+        return dict(delta=float(mu), lo=float(low), hi=float(high))
+    # Historical three-knot examples.
     ax = marker([a, b], model["knots"])
     q = ax[0] - ax[1]
     value = float(q @ model["coef"])
@@ -19,7 +25,14 @@ def contrast(model, critical, a, b):
 
 
 def shape(model):
-    """Derivative of the curve is b0 + b1 times a monotone weight in [0,1]."""
+    """Describe the fitted survival curve over the published range."""
+    if "smooth" in model:
+        s = model["smooth"]
+        if s["turn"] is not None:
+            return dict(direction="tails", bend=s["turn"])
+        d = s["y"][-1] - s["y"][0]
+        return dict(direction="low" if d > 0 else "high" if d < 0 else "flat", bend=None)
+    # Historical three-knot derivative is b0 + b1 times a weight in [0,1].
     left, middle, right = model["knots"]
     b, c = model["coef"]
     tol = max(abs(b), abs(c)) * np.finfo(float).eps * 64
@@ -154,14 +167,14 @@ def implications(r, bounds):
     a, b = x[0], x[-1]
     pivot = min(x, key=lambda q: abs(q - turn)) if interior else None
 
+    @cache
     def difference(u, v):
         d = contrast(m, critical, v, u)
         return [raw(u), raw(v), *(tidy(d[p]) for p in ("delta", "lo", "hi"))]
 
-    # Describe slopes on the displayed interval. Cubic terms cannot have
-    # an exactly flat subinterval inside these two outer knots unless constant.
+    # Describe net change. The constrained fit can contain plateaus.
     def verb(u, v):
-        d = contrast(m, critical, v, u)["delta"]
+        d = difference(u, v)[2]
         return "rises" if d > 0 else "falls" if d < 0 else "stays flat"
 
     if interior:
@@ -174,7 +187,7 @@ def implications(r, bounds):
             direction += " The fitted turn lies outside this age example."
     # Small changes and their uncertainty are shown without a made-up
     # cutoff for a plateau.
-    if geom["direction"] != "flat":
+    if "smooth" not in m and geom["direction"] != "flat":
         direction += " No exactly flat interval."
     pairs = [(a, b)]
     segments = [(a, b)]
@@ -195,13 +208,18 @@ def implications(r, bounds):
         pairs.extend(pieces)
         if whole[2] < 0:
             points.reverse()
-        changes.append(
-            dict(
-                readings=[raw(v) for v in points],
-                resolved=bool(whole[3] > 0 or whole[4] < 0),
-                flat=whole[2] == 0,
-            )
+        arm = dict(
+            readings=[raw(v) for v in points],
+            resolved=bool(whole[3] > 0 or whole[4] < 0),
+            flat=whole[2] == 0,
         )
+        if "smooth" in m:
+            # An endpoint comparison does not establish a benefit on every
+            # shorter interval. Pass only individually supported comparisons.
+            intervals = dict.fromkeys([(points[0], points[-1]), *pairwise(points)])
+            arm["supported"] = [[raw(u), raw(v)] for u, v in intervals if difference(u, v)[3] > 0]
+            arm["resolved"] = bool(arm["supported"])
+        changes.append(arm)
     if len(x) > 2:
         pairs.extend(pairwise(x))
     return {
