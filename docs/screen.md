@@ -10,14 +10,14 @@ This step therefore favors strong evidence over strong predictions. A weak predi
 
 1. **Pool the data** from all studies.
 2. **Adjust for chronological age** continuously.
-3. **Fit a spline** to discover the relationship between the biomarker and survival time, allowing U-shaped and J-shaped relationships.
+3. **Fit a spline** to estimate how survival time varies with the reading. Mortality risk can rise at either end or both, as in a J-shaped or U-shaped curve.
 4. **Find the most informative follow-up duration.**
-5. **Test whether the relationship could have arisen by chance.** Shuffle the biomarker readings, repeat the entire analysis thousands of times and see how often randomness produces an equally convincing relationship.
+5. **Test whether the relationship could have arisen by chance.** Shuffle the biomarker readings, repeat the entire search thousands of times and see how often randomness produces an equally convincing relationship.
 6. **Correct for testing multiple biomarkers.**
 
 ### Pool the data
 
-Take [grip strength](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-27.2#test/53/men). We combined readings from 4,678 men in the United States, Costa Rica and Belgium. We’ll follow those men through the calculation. We did the same analysis separately for women.
+Take [grip strength](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.1/#test/53/men). We combined readings from 4,678 men in the United States, Costa Rica and Belgium. We’ll follow those men through the calculation. We did the same analysis separately for women.
 
 Each dot represents one man. The orange dots show when 652 men died. The others show when we last knew each man was alive.
 
@@ -68,25 +68,27 @@ The weakest fifth lived **1.54 months less** than expected. The strongest fifth 
 
 A straight line adds 0.89 months for every extra 10 kgf. That seems like a poor description of what happens at the strong end.
 
-A spline is a smooth curve. We allowed it to flatten or change direction once. We used all 4,484 individual readings, keeping age in the calculation. The five groups above only help us see the pattern.
+A spline joins short stretches of a curve smoothly. We gave it room to bend at each of the 4,120 distinct age-adjusted grip readings. To decide how much to smooth it, we checked which setting best predicted months lived in groups we had set aside.
+
+We allowed survival to rise, fall, level off or reach one peak. We ruled out a dip followed by a recovery. That restriction keeps a chance wiggle from turning into a second apparent advantage. It could also hide a real pattern. We used all 4,484 observations for the final fit.
 
 ![Months relative to average grip, fitted line and smooth curve with an uncertainty band](../research/figures/grip-curve.png)
 
 | Grip relative to average (kgf) | Difference in months lived | Approximate 95% interval |
 |---:|---:|---:|
-| −20 | −3.33 | −6.83 to +0.16 |
-| −10 | −1.37 | −2.68 to −0.06 |
+| −20 | −3.39 | −6.38 to −0.53 |
+| −10 | −1.66 | −2.66 to −0.70 |
 | 0 | 0 | Reference |
-| +10 | +0.46 | −0.15 to +1.07 |
-| +20 | +0.31 | −1.52 to +2.14 |
+| +10 | +0.42 | −0.26 to +1.09 |
+| +20 | +0.12 | −0.90 to +1.15 |
 
-We compared each grip strength with the average grip for that age. The shaded band allows for looking along the curve and trying different follow-up durations.
+Each row compares a grip with the average for that age. The shaded band shows uncertainty along the curve at the chosen follow-up and smoothing setting. It cannot pinpoint an ideal grip strength.
 
-Going from 10 kgf below average to average was associated with **1.37 more months**. From 10 to 20 kgf above average, the difference was −0.15 months (−1.48 to +1.18). That small downturn gives us little reason to believe stronger grip is harmful.
+Going from 10 kgf below average to average was associated with **1.66 more months**. From 10 to 20 kgf above average, the difference was −0.29 months (−1.38 to +0.79). That small downturn gives us little reason to believe stronger grip is harmful.
 
-**How much did grip explain?** Age alone explained 3.48% of the variation in months lived. Age and grip together explained 4.97%. We call that fraction *R²*.
+**How much did grip explain?** Age alone explained 3.48% of the variation in months lived. Age and grip together explained 5.17%. We call that fraction *R²*.
 
-Of the variation left after accounting for age, the grip curve explained **1.54%**. That’s the *partial R²*. The straight line explained 1.19%.
+Of the variation left after accounting for age, the grip curve explained **1.75%**. That’s the *partial R²*. The straight line explained 1.19%.
 
 <details>
 <summary>Check the arithmetic</summary>
@@ -97,23 +99,23 @@ Subtract the fitted months from each man’s actual months. Square each differen
 |---|---:|
 | Same average for everyone | 221,242.69 |
 | Age alone | 213,545.41 |
-| Age and grip | 210,252.29 |
+| Age and grip | 209,805.58 |
 
-The grip curve removed 3,293.12 of the 213,545.41 left after accounting for age. Dividing those numbers gives 1.542%.
+The grip curve removed 3,739.83 of the 213,545.41 left after accounting for age. Dividing those numbers gives 1.751%.
 
 </details>
 
 ### Find the most informative follow-up duration.
 
-At 186 months, grip explained 27.2% of the variation left after age. Only **26 men** were still eligible. A curve can fit a handful of observations remarkably well by chance.
+At 186 months only **26 men** were still eligible. A curve can fit a handful of observations remarkably well by chance.
 
 We chose the duration with the strongest evidence of an association. Our [test statistic](../research/methods.md#testing-the-curve) measures how far the curve departs from a flat line relative to the uncertainty. It accounts for people sampled together.
 
-At each month we started again with the eligible men, fitted both age curves and fitted the grip curve.
+We started again at each month with the men still eligible. We adjusted for age and tested for a broad trend or a single peak in survival. The [test](../research/methods.md#testing-the-curve) uses a straight line and one bend. We fitted the more flexible curve above only after choosing the month. It has no say in which month wins.
 
 ![Test statistic and number of men at every follow-up duration](../research/figures/grip-months.png)
 
-| Month | Men | Deaths by then | Partial R² | Test statistic |
+| Month | Men | Deaths by then | Partial R² of the two-term fit | Test statistic |
 |---:|---:|---:|---:|---:|
 | 56 | 4,484 | 230 | 1.51% | 42.56 |
 | 57 | 4,484 | 239 | 1.53% | 42.85 |
@@ -137,11 +139,11 @@ Surveys often recruit whole groups of people from the same neighborhood. We kept
 
 Of the 4,572 men eligible for at least one month, 3,458 had readings we could move. On average 28.9% of all readings crossed survey waves or studies per shuffle. Just 0.83% moved between [different study programs](../research/exchanges.md). That limits how well this test can assess differences between populations.
 
-We repeated the entire search for each shuffle. We used the same shuffled readings at every month, refitted every curve and kept the largest test statistic.
+We used the same shuffled readings at every month. We repeated the age adjustment and the same restricted test at each duration, then kept the largest statistic.
 
 ![Strongest result in each shuffled dataset compared with the observed result](../research/figures/grip-null.png)
 
-**2 of 2,499 shuffles** reached or exceeded 43.26. Counting the observed result as well gives a p-value of (2 + 1) ÷ 2,500 = **0.0012**.
+**1 of 2,499 shuffles** reached or exceeded 43.26. Counting the observed result as well gives a p-value of (1 + 1) ÷ 2,500 = **0.00080**.
 
 [How the shuffle works](../research/methods.md#shuffling-the-readings) · [How often the test found a signal in simulated data](../research/checks.md)
 
@@ -151,11 +153,11 @@ We had 161 biomarkers in men but only 160 tests. Within each sex, you can calcul
 
 Even if none of the biomarkers mattered, we’d expect a few small p-values by chance. We used the Benjamini–Hochberg correction separately in men and women. We aimed to keep false positives to 5% of the discoveries on average.
 
-We sorted the p-values from smallest to largest. Grip tied with one other test at 0.0012, taking places 77–78. The last result to qualify was number 96. Its p-value of 0.0272 was at or below 0.05 × 96 ÷ 160 = 0.03000. Everything up to that point passed. The 96 qualifying tests account for 97 biomarkers because the shared test passed.
+We sorted the p-values from smallest to largest. Grip tied with 3 other tests at 0.00080, taking places 75–78. The last result to qualify was number 105. Its p-value of 0.0276 was at or below 0.05 × 105 ÷ 160 = 0.03281. Everything up to that point passed. The 105 qualifying tests account for 106 biomarkers because the shared test passed.
 
-**Grip passed in both sexes.** The adjusted p-value (*q*) was 0.0025 in men and 0.0087 in women.
+**Grip passed in both sexes.** The adjusted p-value (*q*) was 0.0016 in men and 0.0072 in women.
 
-Two findings in women just missed the cutoff. Both [transferrin](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-27.2#test/1454/women) and the [triglyceride–glucose index multiplied by waist-to-height ratio](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-27.2#test/7085/women) had *q* = 0.05003. The uncertainty from the shuffles spans 0.05 for both. The transferrin result rests on just 8 women.
+One of the closest misses was [QRS duration on resting ECG](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.1/#test/690/women) in women. After searching the follow-up durations, *p* was 0.0344. After accounting for the other biomarkers, *q* was 0.0513. The uncertainty from the finite number of shuffles spans 0.05.
 
 These associations come from the people we used to fit the curves. They can reflect differences between study populations and incomplete follow-up. They tell us neither how well we can predict survival in new people nor how much longer someone would live if they trained their grip.
 
@@ -163,73 +165,81 @@ These associations come from the people we used to fit the curves. They can refl
 
 ### Painful losses
 
-**LDL cholesterol.** We tested three equations and a direct assay. None passed. The closest was [Martin–Hopkins LDL](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-27.2#test/1229/men) in men. Its p-value rose from 0.0320 after the duration search to 0.0522 after accounting for the other biomarkers. For [Friedewald LDL](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-27.2#test/93), the corresponding values were 0.0384 in each sex and 0.0614 and 0.0607 in men and women, respectively.
+**LDL cholesterol and ApoB.** Directly measured LDL and [ApoB](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.1/#test/98) fell out in both sexes. For ApoB the adjusted p-values were 0.3345 and 0.6814 in men and women respectively. All three estimates of LDL passed, but people with higher calculated LDL tended to live longer. [Step 13](direction.md) checks findings like this against medical recommendations.
 
-**[Apolipoprotein B](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-27.2#test/98) fell well short.** Even before the second correction the p-values were 0.4148 and 0.7928. After it they were 0.4916 and 0.8639. This test concerns survival from all causes. It cannot settle the value of either blood test for assessing cardiovascular risk.
+We had direct LDL readings for 1,034 people and enough information to calculate Friedewald LDL for 18,741. This difference in coverage matters. Passing a test of association with all-cause mortality doesn’t establish which assay is better for assessing cardiovascular risk.
 
-The tables show the adjusted p-values (*q*). Smaller values mean stronger evidence. None of these measurements reached 0.05 in either sex.
+The tables show *q*. Each result above 0.05 fell short after both corrections. “Insufficient” means we couldn’t run the test.
 
-| Measurement | Men | Women |
+| Blood lipids | Men | Women |
 |---|---:|---:|
-| [LDL · Friedewald](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-27.2#test/93) | 0.0614 | 0.0607 |
-| [LDL · Martin–Hopkins](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-27.2#test/1229) | 0.0522 | 0.0762 |
-| [LDL · Sampson](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-27.2#test/1230) | 0.0796 | 0.1390 |
-| [LDL · direct assay](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-27.2#test/1224) | 0.5125 | 0.3912 |
-| [Fasting triglycerides](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-27.2#test/97) | 0.4123 | 0.1634 |
-| [Triglycerides without a required fast](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-27.2#test/1235) | 0.1841 | 0.0847 |
-| [Triglycerides divided by HDL](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-27.2#test/7080) | 0.6745 | 0.1386 |
-| [ALT](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-27.2#test/119) | 0.4611 | 0.1386 |
-| [AST](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-27.2#test/120) | 0.1633 | 0.7129 |
-| [Total testosterone](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-27.2#test/138) | 0.6468 | 0.8512 |
-| [Calculated free testosterone](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-27.2#test/6888) | 0.2867 | 0.9570 |
-| [Estradiol](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-27.2#test/139) | 0.6745 | 0.8632 |
-| [Thyroid-stimulating hormone](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-27.2#test/136) | 0.3402 | 0.0560 |
-| [Five rapid chair rises](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-27.2#test/911) | 0.2128 | 0.0613 |
-| [Six-minute walk distance](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-27.2#test/6472) | 0.2072 | 0.8153 |
-| [Reaction time](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-27.2#test/165) | 0.0521 | 0.4720 |
-| [Variation in reaction time](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-27.2#test/7479) | 0.0773 | 0.0620 |
-| [Mini-Mental State Examination](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-27.2#test/884) | 0.8908 | 0.2231 |
-| [Animal naming](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-27.2#test/866) | 0.1196 | 0.0745 |
-| [Delayed word recall](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-27.2#test/867) | 0.4872 | 0.3312 |
-| [Immediate word recall](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-27.2#test/868) | 0.5677 | 0.2350 |
+| [LDL · Friedewald](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.1/#test/93) | Pass · 0.0375 | Pass · 0.0213 |
+| [LDL · Martin–Hopkins](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.1/#test/1229) | Pass · 0.0233 | Pass · 0.0239 |
+| [LDL · Sampson](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.1/#test/1230) | Pass · 0.0421 | Pass · 0.0451 |
+| [LDL · direct assay](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.1/#test/1224) | 0.2960 | 0.4772 |
+| [Apolipoprotein B](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.1/#test/98) | 0.3345 | 0.6814 |
+| [Fasting triglycerides](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.1/#test/97) | 0.6316 | 0.0942 |
+| [Triglycerides without a required fast](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.1/#test/1235) | 0.3161 | Pass · 0.0094 |
+| [Triglycerides divided by HDL](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.1/#test/7080) | 0.8476 | 0.0626 |
 
-For the **six-minute walk**, the best-supported follow-up time left just 24 men with 5 deaths and 10 women with 1 death. That gives us very little information about how walking distance relates to survival.
-
-**Heart rate variability.** We tested six ways of measuring the variation between heartbeats. None passed. RMSSD came closest in men and low-frequency power in women.
+**Heart rate variability.** We had five-minute ECG recordings from people with chronic heart failure. The six measures describe different aspects of the time between heartbeats.
 
 | Measure of heart rate variability | Men | Women |
 |---|---:|---:|
-| [SDNN](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-27.2#test/13) | 0.0714 | 0.7129 |
-| [RMSSD](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-27.2#test/6462) | 0.0614 | 1.0000 |
-| [pNN50](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-27.2#test/6463) | 0.1116 | 0.4091 |
-| [High-frequency power](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-27.2#test/6465) | 0.1723 | 0.2231 |
-| [Low-frequency power](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-27.2#test/6466) | 0.1528 | 0.0568 |
-| [Low-to-high frequency ratio](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-27.2#test/7113) | 1.0000 | 0.5046 |
+| [SDNN](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.1/#test/13) | Pass · 0.0291 | 0.5659 |
+| [RMSSD](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.1/#test/6462) | Pass · 0.0291 | 1.0000 |
+| [pNN50](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.1/#test/6463) | 0.0834 | 0.6617 |
+| [High-frequency power](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.1/#test/6465) | 0.1211 | 0.1762 |
+| [Low-frequency power](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.1/#test/6466) | 0.1163 | Pass · 0.0366 |
+| [Low-to-high frequency ratio](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.1/#test/7113) | 0.9059 | 0.3863 |
 
-**One sex only.** Maximum grip passed in both sexes, but adding the best readings from the two hands passed only in men. The reverse happened with several measures of glucose metabolism. A difference in the strength of evidence does not establish a difference between the sexes.
+**The six-minute walk** illustrates how little follow-up we had for some physical and cognitive tests. The selected durations left 24 men with 5 deaths and 11 women with 1 death.
 
-| Measurement | Men | Women |
+| Other measurements | Men | Women |
 |---|---:|---:|
-| [Sum of the best grip in each hand](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-27.2#test/7074) | Pass · 0.0242 | 0.2554 |
-| [Fasting plasma glucose](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-27.2#test/85) | 0.3620 | Pass · 0.0010 |
-| [Fasting insulin](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-27.2#test/951) | 0.6450 | Pass · 0.0168 |
-| [Insulin resistance (HOMA-IR)](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-27.2#test/6603) | 0.1592 | Pass · 0.0168 |
-| [Two-hour plasma glucose after a 75 g glucose load](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-27.2#test/966) | 0.1121 | Pass · 0.0108 |
-| [Triglyceride–glucose index × waist](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-27.2#test/7084) | Pass · 0.00097 | 0.0613 |
-| [Triglyceride–glucose index × waist-to-height ratio](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-27.2#test/7085) | Pass · 0.0017 | 0.05003 |
-| [Vitamin B12](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-27.2#test/131) | Pass · 0.0381 | 0.8637 |
-| [Total-to-HDL cholesterol ratio](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-27.2#test/1226) | Pass · 0.00097 | 0.0620 |
+| [ALT](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.1/#test/119) | 0.2987 | 0.0661 |
+| [AST](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.1/#test/120) | 0.1083 | 0.6112 |
+| [Total testosterone](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.1/#test/138) | 0.5958 | 0.6888 |
+| [Calculated free testosterone](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.1/#test/6888) | 0.2581 | 0.8844 |
+| [Estradiol](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.1/#test/139) | 0.5389 | 0.8172 |
+| [Thyroid-stimulating hormone](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.1/#test/136) | 0.3092 | Pass · 0.0183 |
+| [Transferrin](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.1/#test/1454) | Insufficient | Pass · 0.0399 |
+| [Five rapid chair rises](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.1/#test/911) | 0.1048 | Pass · 0.0335 |
+| [Six-minute walk distance](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.1/#test/6472) | 0.1390 | 0.7834 |
+| [Reaction time](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.1/#test/165) | Pass · 0.0038 | 0.3858 |
+| [Variation in reaction time](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.1/#test/7479) | 0.0682 | 0.0550 |
+| [Mini-Mental State Examination](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.1/#test/884) | 0.8246 | 0.1875 |
+| [Animal naming](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.1/#test/866) | 0.1002 | 0.0532 |
+| [Delayed word recall](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.1/#test/867) | 0.1163 | 0.2714 |
+| [Immediate word recall](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.1/#test/868) | 0.2570 | 0.1452 |
 
-For [transferrin](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-27.2#test/1454/men) we had too little information to run the test in men. In women it missed the cutoff by 0.00003.
+**Evidence in one sex only.** A difference in how much evidence we have for men and women doesn’t establish a difference in the underlying biology.
 
-**Too little information to run the test.** We had only 5 people with [cortisol](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-27.2#test/1096) measurements. For [fast walking speed](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-27.2#test/6860), follow-up began after the walk for 194 of 195 people. Including them from the day of the walk would credit them with time they had to survive to enter follow-up.
+| Other results that differed by sex | Men | Women |
+|---|---:|---:|
+| [Absolute basophil count](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.1/#test/967) | Pass · 0.0072 | 0.6888 |
+| [AST-to-platelet ratio index (APRI)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.1/#test/6610) | Pass · 0.0179 | 0.4324 |
+| [Combined handgrip strength (sum of both hand maxima)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.1/#test/7074) | Pass · 0.0229 | 0.2407 |
+| [Fasting insulin](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.1/#test/951) | 0.4864 | Pass · 0.0068 |
+| [Fasting plasma glucose](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.1/#test/85) | 0.2132 | Pass · 0.00099 |
+| [First-morning urine albumin](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.1/#test/1275) | Pass · 0.0023 | 1.0000 |
+| [Insulin resistance from fasting glucose and insulin (HOMA-IR)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.1/#test/6603) | 0.1123 | Pass · 0.0160 |
+| [Intact parathyroid hormone (PTH)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.1/#test/1099) | 0.0938 | Pass · 0.0180 |
+| [Prothrombin time](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.1/#test/1064) | Pass · 0.0307 | 0.7482 |
+| [QRS duration on resting ECG](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.1/#test/690) | Pass · 0.00086 | 0.0513 |
+| [Suprailiac skinfold](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.1/#test/447) | Pass · 0.00086 | 0.5707 |
+| [Visceral adiposity index (VAI)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.1/#test/6640) | 0.9293 | Pass · 0.0072 |
+| [Vitamin B12](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.1/#test/131) | Pass · 0.0330 | 0.7250 |
+| [VLDL cholesterol estimated from fasting triglycerides](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.1/#test/2719) | 0.6316 | Pass · 0.0366 |
+
+**Too little information to run the test.** We had only 5 people with [cortisol](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.1/#test/1096) measurements. For [fast walking speed](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.1/#test/6860), follow-up began after the walk for 194 of 195 people. Including them from the day of the walk would credit them with time they had to survive to enter follow-up.
 
 [All results, including tests we couldn’t estimate](../research/decisions.md)
 
 We could estimate a test for 151 of 161 biomarkers in men and 153 of 159 in women. The rest had insufficient data for this test.
 
-We started with 161 biomarkers with linked readings. We kept [97 in men](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-27.2#step-12/kept?sex=men) and [95 in women](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-27.2#step-12/kept?sex=women). 86 passed in both.
+We started with 161 biomarkers with linked readings. We kept [106 in men](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.1/#step-12/kept?sex=men) and [106 in women](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.1/#step-12/kept?sex=women). 95 passed in both.
 
-**[106 biomarkers](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-27.2#step-12/kept) remain.**
+**[117 biomarkers](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.1/#step-12/kept) remain.**
 
 [Next → Exclude conflicts with recommendations](direction.md)

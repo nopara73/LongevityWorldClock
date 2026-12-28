@@ -2,15 +2,17 @@
 
 Outcomes were known for 4,484 men at month 58. The table counts deaths at the boundary separately from deaths that shortened the observed time. The highest statistic among 186 estimable months determined the cutoff. Records with unknown outcomes are shown under “Lost”.
 
+Partial R² here describes the two-term regression at each month. The [detailed curve](../docs/screen.md#fit-a-spline) uses a smoothing spline at the selected month.
+
 ![Grip evidence and study size across months](figures/grip-months.png)
 
-[Open the interactive curve](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-27.2#test/53/men) · [How to read the scores](methods.md#testing-the-curve)
+[Open the interactive curve](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.1/#test/53/men) · [How to read the scores](methods.md#testing-the-curve)
 
 | Month | Eligible | Lost | Included | Deaths by cutoff | Deaths before cutoff | Partial R² | Test statistic Q |
 |---:|---:|---:|---:|---:|---:|---:|---:|
 | 1 | 4,572 | 0 | 4,572 | 5 | 2 | 0.019% | 1.995 |
-| 2 | 4,572 | 5 | 4,567 | 11 | 5 | 0.059% | 4.287 |
-| 3 | 4,572 | 5 | 4,567 | 15 | 11 | 0.133% | 5.054 |
+| 2 | 4,572 | 5 | 4,567 | 11 | 5 | 0.059% | 4.245 |
+| 3 | 4,572 | 5 | 4,567 | 15 | 11 | 0.133% | 4.944 |
 | 4 | 4,572 | 5 | 4,567 | 17 | 15 | 0.185% | 4.276 |
 | 5 | 4,572 | 6 | 4,566 | 18 | 17 | 0.259% | 4.723 |
 | 6 | 4,572 | 6 | 4,566 | 20 | 19 | 0.291% | 4.850 |
