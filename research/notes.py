@@ -44,6 +44,7 @@ A biomarker counts once in “Either” even if it qualified in both sexes. [Eve
 - [Source access and individual files](sources.md) · [All Step 9 decisions](recommendations.md)
 - [Study dates and who counts at each month](follow-up.md)
 - [The complete monthly search for grip strength](grip.md)
+- [Uncertainty scores and assay limits](rms.md)
 - [Statistical methods](methods.md) and [checks of the calculations](checks.md)
 - [Step 13](../docs/direction.md), [each verdict](medical.md) and [agreement between runs](agreement.md)
 
@@ -137,6 +138,18 @@ We then refit at that penalty using all eligible readings. First approximate the
 
 Only the two-term score determines the month and p-value. The flexible curve and its smoothing choice never enter that search. The [monthly tables](grip.md) report the auxiliary two-term regression for comparison across durations. The worked example and Step 13 use the smooth.
 
+### Scoring uncertain estimates
+
+Suppose two readings predict the same small average loss of time. We know one average precisely. The other could include a much larger loss. The score gives extra weight to that possibility.
+
+At a specified research age, subtract the fitted mean time lived from the selected duration $T$. Call the result $L$. We include the joint age fit because a difference from the average reading cannot give the absolute time lost. We estimate the sampling error $s$ of the entire fitted mean. We use the unrestricted smooth at the same penalty, propagate the joint age fit, sum the influences within sampling units and center within survey strata. This quantifies uncertainty about the average, not differences between individuals.
+
+For scoring, suppose a normal distribution with mean $L$ and standard deviation $s$. Keep only losses between 0 and $T$ and renormalize the probabilities. If the resulting mean and variance are $\mu$ and $V$, the root mean square loss is $\sqrt{{\mu^2+V}}$. When $s=0$ we use the limit as the uncertainty approaches zero. A larger uncertainty can raise the score even where the estimated loss falls. Close to the upper bound, truncation can also lower it.
+
+We evaluate this rule at 2,049 equally spaced readings within the fitted range for that age, bounded by quantified measurements. We try every split of this grid. We fit a nonincreasing sequence on the left and a nondecreasing sequence on the right by least squares, keeping the split with the smallest total error. Either side can be empty. Shape-preserving cubic interpolation connects the resulting scores. We check the derivative on every interval.
+
+The [scores and assay limits](rms.md) are descriptive. The normal distribution is a scoring assumption. Neither the score nor its minimum enters the monthly tests, the comparison with recommendations or the calculation of anyone’s biological age. The joint clock fits its terms separately. The score cannot establish a treatment target.
+
 ### How much variation did the curve explain?
 
 Let $E_0$ be the sum of squared errors for age alone and $E_1$ for age plus the curve. Total R² uses the variation around the overall mean as the denominator, giving $1-E_1/\sum_i(Y_i-\bar Y)^2$. Partial R² is $1-E_1/E_0$. For grip in men this is $1-{m["sse"]:.2f}/{m["sse0"]:.2f}$, or {percent(w["partial"], 3)}. These describe the people used to fit the curve. Searching for a strong result can exaggerate the apparent fit.
@@ -156,6 +169,8 @@ These approximate 95% intervals are conditional on the chosen duration, age adju
 We use age 60 when it falls within the observed ages and there are at least 20 readings within five years of it, or everyone if the sample is smaller. Otherwise we use the rounded median age within the observed range. We expand the five-year radius to include the nearest 20 observations when needed, using the whole sample if smaller. These choices concern the illustration alone. All eligible ages enter the fitted curve.
 
 We limit examples to the overlap of two ranges. The first runs from the 0.5th to 99.5th percentile of observed readings near the reference age. The second uses those same percentiles of age-adjusted readings across all ages, shifted by the expected measurement at the reference age. Each example is a fitted value. Nobody needs to have had exactly that reading.
+
+For numerical examples we intersect the range with the lowest and highest quantified readings near that age. Records with known or possible laboratory reporting codes still inform the fit, but cannot independently support a numerical endpoint. We report the [codes and affected surveys](rms.md#assay-resolution).
 
 The comparison grid includes both ends, the age reference, the seven interior divisions of the fitted percentile range, quarter intervals on the illustrated scale and any fitted turn inside the range. We omit points outside the overlap and collapse duplicate display values. For integer scores we use attainable whole points. We show the overall difference, differences on each side of a turn, and differences between neighbors. Small increments show where a curve flattens.
 
@@ -499,6 +514,8 @@ A different random seed can move a result near the cutoff. For each sex we took 
 ## Independent arithmetic
 
 We rebuilt the monthly test with cubic interpolation through the knots and a single least-squares regression. This checks the projection calculation with a different basis. We also recalculated the sampling covariance directly from uncompressed sampling groups and checked the slope constraint in the new coordinates.
+
+We checked the joint influence calculation against the full prediction and an explicit sampling-unit calculation. We checked the [bounded second moment and the final shape](../tests/test_rms.py) against separate numerical integration and direct fits at every split on small examples.
 
 For the displayed curve we [tested the smoothing solver](../tests/test_smoothing.py) against an independent implementation and perturbed the outcomes to check the uncertainty calculation. We checked the sign of the slope on every exported cubic segment. During fitting we compared the exported curve with the full fit at the original knot positions and at quarter intervals between them. The permitted discrepancy was 0.00005 months.
 

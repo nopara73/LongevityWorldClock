@@ -84,6 +84,38 @@ def check_smooth(m, w):
     close(c["sse"], m["sse"])
 
 
+def check_score(m, w):
+    """Replay the entire absolute-score calculation from the released aggregates."""
+    from .rms import POINTS, curve, illustration, summary
+
+    r = m["rms"]
+    grid = r["grid"]
+    assert r["month"] == w["month"] and r["quantified"] > 0
+    assert r["quantified"] + r["assay"]["flagged"] == w["n"]
+    assert r["check_mean"] < 1e-5 and r["check_se"] < 1e-8
+    assert np.all(np.diff(grid) > 0)
+    assert len(r["influence"]) == len(grid)
+    assert grid[0] == m["smooth"]["x"][0] and grid[-1] == m["smooth"]["x"][-1]
+    saved = r["summary"]
+    if illustration(m) is None:
+        assert saved == summary(m) and "unavailable" in saved
+        return
+    c = curve(m, age=r["illustration"]["age"])
+    assert np.isfinite(c.y).all() and c.y.min() >= 0 and c.y.max() <= w["month"] + 1e-10
+    assert (c.se >= 0).all()
+    assert saved["grid"] == POINTS
+    assert saved["bounds"] == list(illustration(m))
+    replay = {
+        "best": c.minimum(saved["bounds"]),
+        "score": float(c.at(saved["best"][0])),
+        "movement": max(abs(c.raw - c.y)),
+        "error": (c.raw - c.y) @ (c.raw - c.y),
+    }
+    for key, value in replay.items():
+        np.testing.assert_allclose(saved[key], value, atol=1e-8, rtol=1e-8)
+    assert np.allclose(c.at(c.x), c.y, rtol=1e-12, atol=1e-12)
+
+
 def track(a, series, review):
     for key, value in evaluate(a, review).items():
         assert value == a[key], (ident(a), key)
@@ -109,6 +141,7 @@ def track(a, series, review):
     for key, value in win.items():
         close(value, a["model"]["screen"][key] if key in ("partial", "r2") else w[key])
     check_smooth(a["model"], w)
+    check_score(a["model"], w)
     assert a["n"] == w["n"] + a["insufficient"] + a["lost"] + a["delayed"]
     assert w["lost"] == a["lost"] and a["clinical"] <= w["n"]
     ex = a["exchange"]

@@ -83,6 +83,14 @@ article.women{--accent:var(--purple);--fill:#e9dff4}
 dt{font-size:11px;letter-spacing:.7px}
 dd{font-size:clamp(20px,2.4vw,29px);font-variant-numeric:tabular-nums;line-height:1.3;margin:3px 0 0;letter-spacing:-.7px}
 .subtle,.small,footer{font-size:14px;color:var(--muted)}
+.curveTools{display:flex;align-items:center;flex-wrap:wrap;gap:5px 16px;font-size:14px;margin:10px 0 0;color:var(--muted)}
+.curveTools button{font-size:13px;color:var(--accent);padding:5px 10px;border:1px solid currentColor}
+.curveTools b,.minimum{color:var(--accent)}
+.curveTools button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:white}
+.curveTools button#zoom{margin-inline-start:auto}
+.curveTools .ageToggle{display:flex;gap:5px}
+#scoreValue{font-size:14px}
+.scoreLine{display:inline-block;vertical-align:middle;width:22px;margin-right:4px;border-top:2px dashed #ae5915}
 .fig{margin:12px 0 7px;display:block;width:100%;height:auto;overflow:visible;touch-action:pan-y}
 pre{background:#f4f7f6;padding:14px;white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.65 ui-monospace,monospace}.explain.declined{border-color:var(--amber);background:var(--soft)}.explain{padding:13px 16px;border-left:3px solid var(--accent);background:#f5f8f8;font-size:15px;margin-top:16px}
 #details p{margin-top:9px}
@@ -174,6 +182,7 @@ if (location.protocol === "https:" && requested && requested !== E.version &&
 const $=id=>document.getElementById(id), esc=x=>String(x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])),
  fmt=n=>Number(n).toLocaleString("en-US"), pc=(x,d=2)=>(100*x).toFixed(d)+"%", prob=x=>x<.001?x.toFixed(5):x.toFixed(4),
  num=(n,d=2)=>(Math.abs(n)>0&&Math.abs(n)<.5*10**-d?n.toPrecision(2):n.toFixed(d)).replace("-","−"), sign=(n,d=2)=>(n>0?"+":"")+num(n,d),
+ pretty=x=>Number(x.toPrecision(4)).toLocaleString('en-US',{maximumSignificantDigits:4}),
  names=["Men","Women"], label=["Linked data","Mortality","Medical direction"],
  link=(a,t)=>`<a href="${esc(a)}">${esc(t)}</a>`,
  stages=[11,12,13], small=()=>matchMedia("(max-width:785px)").matches;
@@ -272,10 +281,11 @@ $("tabs").onclick=evt=>{
  $("search").value="";deselect();if(location.hash===a.getAttribute("href"))route()
 };
 function nice(x){let s=10**Math.floor(Math.log10(Math.max(x,1e-10)));return [1,2,2.5,5,10].find(n=>n*s>=x-1e-14)*s}
-function chart(id,data,band,legend,read){
- const el=$(id),W=Math.max(264,Math.round(el.clientWidth)),H=band?Math.round(Math.max(224,Math.min(320,W*.48))):Math.max(173,Math.min(233,W*.36)),top=13,base=H-48,left=52,right=W-13;
- const lo=data[0][0],hi=data.at(-1)[0],vals=data.flatMap(d=>band?[d[2],d[3]]:[d[1]]).filter(Number.isFinite);
- let mn=Math.min(...vals,0),mx=Math.max(...vals,0);if(mx===mn)mx=mn+1;
+function chart(id,data,band,legend,read,series=null){
+ const score=id==="score",numeric=band||score;
+ const el=$(id),W=Math.max(264,Math.round(el.clientWidth)),H=numeric?Math.round(Math.max(224,Math.min(320,W*.48))):Math.max(173,Math.min(233,W*.36)),top=13,base=H-48,left=52,right=W-21;
+ const lo=data[0][0],hi=data.at(-1)[0],vals=data.flatMap(d=>band?[d[2],d[3]]:score?[d[1],d[2]]:[d[1]]).filter(Number.isFinite);
+ let mn=score?Math.min(...vals):Math.min(...vals,0),mx=Math.max(...vals,0);if(mx===mn)mx=mn+1;
  const inc=nice((mx-mn)/5);mn=Math.floor(mn/inc)*inc;mx=Math.ceil(mx/inc)*inc;
  const x=a=>left+(right-left)*(a-lo)/(hi-lo||1),y=b=>base-(base-top)*(b-mn)/(mx-mn||1),
  text=(u,v,label,anchor="middle")=>`<text x="${u}" y="${v}" text-anchor="${anchor}" fill="#46636b" font-size="12">${esc(label)}</text>`,
@@ -287,17 +297,21 @@ function chart(id,data,band,legend,read){
   if(Math.abs(a)<inc/1000)a=0;
   content+=`<path d="M${left},${y(a)}H${right}" stroke="${a===0?'#88a5a6':'#dbe7e5'}"/>`+text(left-7,y(a)+4,digits(a),"end")
  }
- let dx=nice((hi-lo)/(W<500?4:7));if(!band)dx=Math.max(1,Math.ceil(dx));
+ let dx=nice((hi-lo)/(W<500?4:7));if(!numeric)dx=Math.max(1,Math.ceil(dx));
  if(hi>lo){
   for(let j=Math.ceil(lo/dx);j<=Math.floor(hi/dx);j++)content+=text(x(dx*j),base+20,digits(dx*j));
  }else content+=text(x(lo),base+20,digits(lo));
  content+=text((left+right)/2,H-6,legend);
- if(band)content+=`<polygon points="${path(data,2)} ${path(data.slice().reverse(),3)}" fill="var(--fill)" opacity=".93"/><path d="M${x(0)} ${top}V${base}" stroke="#5b7774" stroke-dasharray="3 3"/>`;
+ if(band){
+  content+=`<polygon points="${path(data,2)} ${path(data.slice().reverse(),3)}" fill="var(--fill)" opacity=".93"/>`;
+  if(series.reference>=lo && series.reference<=hi)content+=`<path d="M${x(series.reference)} ${top}V${base}" stroke="#5b7774" stroke-dasharray="3 3"/>`;
+ }
+ if(score && series.moved>1e-9)content+=`<polyline points="${path(data,2)}" fill="none" stroke="#ae5915" stroke-width="2.5" stroke-dasharray="5 4"/>`;
  const drawable=data.filter(d=>Number.isFinite(d[1]));
  let d="",prev;
- for(let a of drawable){d+=(prev&&(band||prev[0]+1===a[0])?"L":"M")+x(a[0])+","+y(a[1]);prev=a}
+ for(let a of drawable){d+=(prev&&(numeric||prev[0]+1===a[0])?"L":"M")+x(a[0])+","+y(a[1]);prev=a}
  content+=`<path d="${d}" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linejoin="round"/>`;
- let ix=band?drawable.findIndex(a=>a[0]===0):drawable.findIndex(a=>a[2]);
+ let ix=numeric?drawable.findIndex(a=>a[0]>=(score?series.best[0]:series.reference)-1e-9):drawable.findIndex(a=>a[2]);
  if(ix<0)ix=0;
  let p=drawable[ix];
  content+=`<line class="tip" stroke="#67898b" stroke-dasharray="4 3" y1="${top}" y2="${base}"/><circle class="point" fill="var(--accent)" r="5.5" stroke="#fff" stroke-width="1.6"/>`;
@@ -321,6 +335,36 @@ function chart(id,data,band,legend,read){
  };
  update(ix)
 }
+function reading(value,unit){return pretty(value)+(unit==="%"?"":" ")+unit}
+function illustrations(m,v){
+ const g=v.graph,unit=esc(m.unit);
+ if(g.unavailable)return `<p class="explain">${esc(g.unavailable)}</p>`;
+ const flags=g.flags?`<p class="explain">${g.minimum!=null?"The lowest quantifiable reading was "+reading(g.minimum,unit)+". ":""}${fmt(g.flags)} records had confirmed or possible reporting codes. They counted in the analysis but cannot establish where a numerical minimum lies. ${link(E.source+"research/rms.md#assay-resolution","Assay limits ↗")}</p>`:"";
+ const ages=g.scores.length===1?"":`<span class="ageToggle">${g.scores.map((q,i)=>`<button type="button" data-ref="${i}" aria-pressed="${i===0}">Age ${q.age}</button>`).join("")}</span>`;
+ return `<div class="section"><h3>Difference in months lived</h3><span class="small"><span class="mark"></span>Approx. 95% band</span></div>
+ <p class="subtle">A comparison over ${v.w.month} months at age ${g.age}. Zero marks the estimated survival of people with ${g.typical?"the age average of ":""}${reading(g.reference,unit)}.</p>
+ ${graph("curve","Difference in months lived at each reading")}
+ <p class="caption">Move over a curve or use the arrow keys to compare readings. The band describes uncertainty in the difference at the selected follow-up.</p>
+ <p>After allowing for age, the survival curve explained <b>${pc(v.w.partial,3)}</b> of the remaining variation in months lived. A straight line explained ${pc(v.w.line,3)}.</p>
+ <p class="subtle">Total R² was ${pc(v.w.r2_age)} with age alone and ${pc(v.w.r2)} after adding the curve. We allowed a bend at each of ${fmt(v.knots)} distinct adjusted readings. Survival could rise, fall, flatten or peak once.</p>
+ ${flags}
+ <div class="chapter"><h3>Loss score after accounting for uncertainty</h3>
+ <p class="subtle">A lower score means less estimated time lost after allowing for uncertainty. We score possible losses from 0 to ${v.w.month} months. A negative fitted loss means the curve predicts more time than the study allowed. The score stays within the limits.</p>
+ <div class="curveTools">${ages}<button type="button" id="zoom" aria-pressed="false" aria-controls="score">Zoom to minimum</button></div>
+ <p class="minimum" id="minimum"></p>
+ ${graph("score","Bounded loss score at each reading")}
+ <p class="small" id="correction"></p>
+ <p class="caption">The minimum depends on the age and range shown. It cannot establish a health target. ${link(E.source+"research/rms.md","Calculation and all minima ↗")}</p></div>`;
+}
+function drawScores(m,g){
+ const q=g.scores[+($("details").querySelector("button[data-ref][aria-pressed=true]")?.dataset.ref||0)];
+ const focus=$("zoom").getAttribute("aria-pressed")==="true";
+ const [a,b]=q.best, [lo,hi]=q.bounds, edge=a===lo&&b===hi?"flat throughout":a===lo?"lower edge":b===hi?"upper edge":"within range";
+ $("minimum").textContent="Age "+q.age+" · Minimum "+(a===b?"":pretty(a)+" to ")+reading(b,m.unit)+" ("+edge+")";
+ $("correction").innerHTML=(q.moved>1e-9?'<span class="scoreLine"></span>Before removing extra turns. The two lines overlap where the score stayed the same. ':"")+(q.age===g.age?"Shown within the local range around this age.":"Shown over the fitted range, bounded by quantified readings across all ages.");
+ const points=focus?q.rows.filter(r=>r[0]>=q.focus[0]-1e-9&&r[0]<=q.focus[1]+1e-9):q.rows;
+ chart("score",points,false,"Reading ("+m.unit+")",r=>`${reading(r[0],m.unit)} · Score ${pretty(r[1])} · Mean loss ${pretty(r[3])} mo · Standard error ${pretty(r[4])} mo`,q)
+}
 function graph(id,title){return `<svg id="${id}" class="fig" tabindex="0" role="slider" aria-label="${title}" aria-valuemin="0"></svg><div class="readout" id="${id}Value"></div>`}
 let redraw=()=>{};
 function details(m){
@@ -339,12 +383,7 @@ function details(m){
  const stat=(t,a)=>`<div><dt>${t}</dt><dd>${a}</dd></div>`;
  msg+=`<div class="outcome"><span>12 · Mortality &nbsp;<b class="${v.ok?'yes':'no'}">${v.ok?'Passed':'Fell short'}</b></span><span>13 · Medical direction &nbsp;${v.ok?`<button class="jump ${v.passed?'yes':'no'}">${v.passed?"Passed":"Excluded"} ↓</button>`:"Not tested"}</span></div>
  <dl class="checks">${stat("Follow-up",w.month+" mo") + stat("People",fmt(w.n)) + stat("Deaths",fmt(w.deaths))+stat("Adjusted <span>p (q)</span>",prob(v.q))}</dl>
- <div class="section"><h3>Difference in months lived</h3><span class="small"><span class="mark"></span>Approx. 95% band</span></div>
- <p class="subtle">Zero on the horizontal axis is the expected reading at that age. The vertical axis compares months lived out of ${w.month} with that reference.</p>
- ${graph("curve","Position along the fitted curve")}
- <p class="caption">Move over the curve or use the arrow keys to read values. The band estimates uncertainty at the chosen follow-up and smoothing setting. The highest point alone does not identify a health target.</p>
- <p>After allowing for age, the curve explained <b>${pc(w.partial,3)}</b> of the remaining variation in months lived. A straight line explained ${pc(w.line,3)}.</p>
- <p class="subtle">Total R² was ${pc(w.r2_age)} with age alone and ${pc(w.r2)} after adding the curve. We allowed a bend at each of ${fmt(v.knots)} distinct adjusted readings. Survival could rise, fall, flatten or peak once.</p>
+ ${illustrations(m,v)}
  <div class="chapter"><h3>Which month gave the strongest evidence?</h3>
  <p class="subtle">We tested a one-way trend or a single survival peak over ${fmt(v.tested)} durations. The largest statistic determined the follow-up for the curve above. Each month uses the people eligible then.</p>
  ${graph("searchPlot","Evidence by follow-up month")}
@@ -363,9 +402,10 @@ function details(m){
  <p>We could move ${fmt(v.exchange.movable)} of ${fmt(v.exchange.n)} readings in groups of matching size. On average ${pc(v.exchange.moved/(v.draws*v.exchange.n))} moved per shuffle.${v.exchange.waves>1?" "+pc(v.exchange.cross/(v.draws*v.exchange.n))+" crossed waves.":""}${v.exchange.studies>1?" "+pc(v.exchange.between/(v.draws*v.exchange.n))+" crossed study programs.":""}</p>
  <p class="caption">${link(E.source+"research/exchanges.md","Compare all measurements ↗")}</p></details></div>`;
  redraw=()=>{
-  const span=Math.max(Math.abs(v.curve.at(-1)[0]),Math.abs(v.curve[0][0]));
-  const digits=Math.max(1,Math.min(6,2-Math.floor(Math.log10(span))));
-  chart("curve",v.curve,true,"Deviation from age average ("+m.unit+")",a=>`${a[0]===0?"At the age average":sign(a[0],digits)+" "+m.unit}   ·   ${sign(a[1])} months   ·   ${sign(a[2])} to ${sign(a[3])}`);
+  if(!v.graph.unavailable){
+   chart("curve",v.graph.curve,true,"Reading ("+m.unit+")",a=>`${reading(a[0],m.unit)}   ·   ${sign(a[1])} months   ·   ${sign(a[2])} to ${sign(a[3])}`,v.graph);
+   drawScores(m,v.graph)
+  }
   chart("searchPlot",v.months.map(a=>[a[0],a[5],a[0]===w.month,a]),false,"Common follow-up (months)",a=>`Month ${a[0]}   ·   Statistic ${num(a[1])}   ·   ${fmt(a[3][1])} people   ·   ${fmt(a[3][2])} deaths`)
  }
  }
@@ -407,6 +447,18 @@ function details(m){
  msg+=`<p class="caption">These pooled associations can reflect differences between study populations and incomplete follow-up. They cannot tell you what changing a reading would do to your lifespan.</p>
  <div class="method">${link(E.source+"docs/screen.md","Step 12")} ${link(E.source+"docs/direction.md","Step 13")} ${link(E.source+"research/follow-up.md","Follow-up rules")} ${link(E.source+"research/methods.md","Methods")}</div>`;
  $("details").innerHTML=msg;
+ const zoomButton=$("zoom");
+ if(zoomButton)zoomButton.onclick=()=>{
+  const on=zoomButton.getAttribute("aria-pressed")!=="true";
+  zoomButton.setAttribute("aria-pressed",String(on));
+  zoomButton.textContent=on?"Show full range":"Zoom to minimum";
+  redraw()
+ }
+ const ageButtons=$("details").querySelectorAll("button[data-ref]");
+ ageButtons.forEach(btn=>btn.onclick=()=>{
+  ageButtons.forEach(b=>b.setAttribute("aria-pressed",String(b===btn)));
+  drawScores(m,v.graph)
+ });
  const jump=$("details").querySelector(".jump");
  if(jump)jump.onclick=()=>{location.hash="#review/"+active+"/"+names[side].toLowerCase();$("details").scrollIntoView({block:"start"})};
  $("details").querySelectorAll("button[data-sex]").forEach(b=>b.onclick=()=>{side=+b.dataset.sex;details(m);sync();$("details").querySelector('[aria-pressed=true]').focus({preventScroll:true})});

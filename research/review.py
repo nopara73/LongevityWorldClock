@@ -356,6 +356,38 @@ def freeze(cases, path):
     print("Frozen", len(data["requests"]), "requests before the primary and repeat judgments.")
 
 
+def replay_unchanged(cases, dest, path):
+    """Reuse both independent readings only if the complete case is identical."""
+    from .medical import batches
+
+    locked = json.loads(path.read_text("utf8"))
+    if directory_plan(cases) != locked:
+        raise ValueError("Request set no longer matches frozen plan")
+    if dest.exists():
+        raise ValueError("Replay requires a fresh answer directory")
+    prior = [{k: r["batch"] for (k, _), r in run.items()} for run in batches()]
+    for key in ("primary", "repeat"):
+        (dest / key).mkdir(parents=True)
+    changed = []
+    for f in sorted(cases.glob("*.json")):
+        entry = json.loads(f.read_text("utf8"))
+        k = entry["metric"]
+        pair = [answers.get(k) for answers in prior]
+        if any(
+            record is None
+            or record["request_sha256"] != locked["requests"][str(k)]
+            or any(record.get(key) != val for key, val in entry.items())
+            for record in pair
+        ):
+            changed.append(k)
+            continue
+        for key, record in zip(("primary", "repeat"), pair, strict=True):
+            with (dest / key / f.name).open("x", encoding="utf8", newline="\n") as fd:
+                fd.write(compact(record) + "\n")
+    print("Identical cases replayed in both runs:", len(locked["requests"]) - len(changed))
+    print("New primary and repeat readings needed:", sorted(changed))
+
+
 def request_once(f, dest, locked):
     entry = json.loads(f.read_text("utf8"))
     if locked["requests"][str(entry["metric"])] != digest(payload(entry)):
@@ -448,6 +480,10 @@ if __name__ == "__main__":
     p = sub.add_parser("freeze")
     p.add_argument("cases", type=Path)
     p.add_argument("--plan", type=Path, default=FREEZE)
+    p = sub.add_parser("replay", help="Carry over both readings of strictly identical cases")
+    p.add_argument("cases", type=Path)
+    p.add_argument("dest", type=Path)
+    p.add_argument("--plan", type=Path, required=True)
     p = sub.add_parser("ask", help="Use the configured account for paid API requests")
     p.add_argument("cases", type=Path)
     p.add_argument("dest", type=Path)
@@ -462,6 +498,8 @@ if __name__ == "__main__":
         prepare(args.work, args.cases, complete=not args.settled_only)
     elif args.task == "freeze":
         freeze(args.cases, args.plan)
+    elif args.task == "replay":
+        replay_unchanged(args.cases, args.dest, args.plan)
     elif args.task == "ask":
         run_requests(args.cases, args.dest, args.run, args.plan)
     else:

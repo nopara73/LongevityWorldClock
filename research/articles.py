@@ -49,7 +49,10 @@ PLAN = f"""### How we test each biomarker
 
 def screening(e):
     from .results import SHARED
+    from .rms import mean_se
+    from .rms_report import worked
 
+    score, (loss, se) = worked(e)
     r = e.rows[53, 1]
     w = r["winning"]
     t = w["month"]
@@ -230,6 +233,20 @@ We sorted the p-values from smallest to largest. {rank} The last result to quali
 These associations come from the people we used to fit the curves. They can reflect differences between study populations and incomplete follow-up. They tell us neither how well we can predict survival in new people nor how much longer someone would live if they trained their grip.
 
 [Results for every biomarker](../research/decisions.md) · [Study dates and follow-up](../research/follow-up.md)
+
+#### Scoring uncertain estimates
+
+We calculated a separate score for every biomarker with enough data for a fit, whether or not it passed. The fitted curve can predict more than {t} months of life in {t} months. At age 40, for example, it predicts {t - float(mean_se(e.rows[53, 1]["model"], 60, age=40)[0]):.2f} months for a man with a grip of 60 kgf.
+
+We instead score **months lost**. The possible values run from zero to {t}. We allow for uncertainty in the fitted average and give more weight to large losses by squaring them before averaging. Taking the square root puts the score back in months.
+
+For a grip of 45 kgf at age 40, the estimated loss was {float(loss):.2f} months with a standard error of {float(se):.2f}. The score was **{float(score.at(45)):.2f}**. Lower scores are better. We allow the score to fall and rise once, so a small change in precision can’t create a second dip.
+
+![Fitted loss with one standard error on either side, and the bounded single-minimum score](../research/figures/grip-score.png)
+
+The lowest score was near {score.minimum()[0]:.1f} kgf. The data leave considerable uncertainty about differences between strong men. We use the survival comparisons themselves for the statistical test and the check against medical recommendations.
+
+[See the scores, limits of the assays and examples for both sexes](../research/rms.md) · [How we calculate the score](../research/methods.md#scoring-uncertain-estimates)
 
 {lipid_results_and_losses(e, ill)}
 

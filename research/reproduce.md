@@ -71,6 +71,8 @@ The following commands work on both platforms. Use a new checkpoint directory if
 python -m pytest -q tests/test_duration.py
 python -m research.run .artifacts/pooled
 python -m research.estimate .artifacts/pooled
+python -m research.rms .artifacts/pooled
+python -m research.rms_fit .artifacts/pooled
 python -m research.results .artifacts/pooled --out research/results
 python -m research.example .artifacts/pooled research/results/grip.json
 python -m research.audit .artifacts/pooled --out research/results/audit.json
@@ -113,6 +115,24 @@ The vectors `x`, `y` and `slope` encode a cubic Hermite approximation in the ori
 
 Investigate any differences. Compiler, BLAS and platform changes can affect final digits. Compare participant counts, supported months, winning month, statistics, exceedance counts and both decisions before attributing a difference to rounding. A changed verdict needs investigation even when the final counts agree.
 
+### Recreate the loss score
+
+For each fitted association, `research.rms` saves the local reference interval. Then `research.rms_fit` recovers the joint age coefficients and the sampling error of the full mean from the private records. The release contains only aggregate quantities. To inspect grip at age 40 using the example above, run
+
+```python
+from research.rms import curve, mean_se
+
+c = curve(model, age=40)
+print(c.x[0], c.x[-1], c.minimum())
+print(mean_se(model, 45, age=40), c.at(45))
+```
+
+Use the original measurement units. Relative fat mass shares the waist-to-height fit and uses its ratio scale. A reference age is for research illustrations only. Evaluating outside the returned range raises an error. A graph zoom must crop the existing curve without refitting it.
+
+The [full-mean influence](rms_fit.py) includes all age terms. Write $Q$ for the orthonormal age design, $A$ for its smoothed columns, $h$ for the transformed age row and $v$ for the smoother weights at a deviation from the age trend. The joint weights are $J=v+(Q-A)(I-Q^T A)^{-1}(h^T-Q^T v)$. We check the fitted pilot mean against $J^T y$. We multiply weights by the unrestricted residuals in months and use the stratum-centered sampling-unit totals. A QR decomposition stores coordinates in the span of the age influences and the norm of the perpendicular part. This preserves the full norm at any age without disclosing participant or cluster contributions.
+
+We use 257 evenly spaced locations plus the uncertainty nodes of the survival fit, merging numerical duplicates. We interpolate the standard errors with a shape-preserving cubic. The [bounded calculation](bounded.py) integrates relative to the largest density on the feasible interval. It works even when the probability of landing inside it is too small to compute directly. The 2,049-point grid for the [final score](rms.py) includes both ends. We minimize the sum of squared differences with unit weight per point, break ties at the earliest split, and check the interpolated derivative at both ends and any interior extremum of every piece. The [tests](../tests/test_rms.py) compare the result with direct fits at every split.
+
 ## Reproduce the Step 13 judgments
 
 The [source register and search limits](sources.md) and [passage extracts](passages.py) supply the comparison. The passages are curated. Replaying both sets of answers reproduces the comparison of those extracts, without repeating the document search. Review the actual ranges, population, protocol and directional recommendations before freezing new inputs. Every conflict must identify a supporting passage in the register.
@@ -131,6 +151,8 @@ python -m research.review ask .artifacts/new-review/cases .artifacts/new-review/
 python -m research.review collect .artifacts/pooled .artifacts/new-review/answers/primary .artifacts/new-review/judgments.jsonl
 python -m research.review collect .artifacts/pooled .artifacts/new-review/answers/repeat .artifacts/new-review/repeat.jsonl
 ```
+
+For an update that leaves some comparisons intact, run `python -m research.review replay .artifacts/new-review/cases .artifacts/new-review/answers --plan .artifacts/new-review/plan.json` after freezing and before either call to `ask`. The current registers must still hold the previous released readings. This copies both readings together only when the fitted association, numerical comparisons, passages and request are identical. A changed comparison receives two new readings. The [edition comparison](changes.md) identifies them.
 
 Each biomarker uses a stateless request per pass. The repeat reads only the frozen cases and checks that the primary files exist. It cannot see their contents. Resuming a pass skips its completed entries. A pending record signals an interrupted call. Investigate before resuming. Never request another verdict to resolve disagreement. The checks require complete, identical inputs and distinct response receipts across both runs.
 

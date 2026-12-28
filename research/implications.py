@@ -136,6 +136,17 @@ def implications(r, bounds):
     age = bounds["age"]
     anchor = expected(m, age)
     low, high = bounds["bounds"]
+    if "rms" in m:
+        # The penalty describes uncertainty in a *decision score*. Compare only
+        # the observed survival fit, within the quantifiable range at this age.
+        from .rms import illustration
+
+        if bounds != m["rms"]["illustration"]:
+            raise ValueError(f"Reference interval mismatch for {k}/{sex}")
+        interval = illustration(m)
+        if interval is None:
+            raise ValueError(f"No quantifiable comparison for {k}/{sex}")
+        low, high = interval
     left, _, right = m["knots"]
     lo, hi = max(left, low - anchor), min(right, high - anchor)
     if lo >= hi or not 0 < bounds["n"] <= w["n"]:

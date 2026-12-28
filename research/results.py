@@ -126,6 +126,9 @@ def record(path, mode, k, s):
     r = fetch(path, mode, SHARED.get(k, k), s)
     study = {i: v for i, v in r.items() if i not in ("search", "mode", "raw_p")}
     extend(path, SHARED.get(k, k), s, study)
+    from .rms import attach
+
+    attach(path, SHARED.get(k, k), s, study)
     if study.get("maxima"):
         # Store the exact order statistics needed to audit ties and the
         # precision of the reference band. Retain all maxima for the example.
@@ -208,6 +211,10 @@ def seal():
                     "estimate",
                     "curves",
                     "smoothing",
+                    "resolution",
+                    "rms_fit",
+                    "rms",
+                    "bounded",
                     "medical",
                     "implications",
                     "context",

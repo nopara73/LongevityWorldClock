@@ -201,8 +201,68 @@ def duration(doc, e, folder):
     )
 
 
+def scoring(doc, e, folder):
+    from .rms import mean_se
+    from .rms_report import worked
+
+    m = e.rows[53, 1]["model"]
+    t = m["rms"]["month"]
+    c, _ = worked(e)
+    best = c.minimum()[0]
+    loss = float(mean_se(m, 60, age=40)[0])
+    doc.begin("Step 12   /   Uncertainty", "When a prediction exceeds the limit")
+    y = doc.para(
+        110,
+        f"For a 40-year-old man with a grip of 60 kgf, the fitted curve predicts {t - loss:.2f} months lived in {t} months. No one can live longer than the entire observation period. The closer we get to that limit, the more a small fitting error can matter.",
+    )
+    y = doc.art(folder, "score", y + 4, 498)
+    y = doc.note(
+        y,
+        "Left, the fitted average time lost with one standard error on either side. The portion below zero is impossible. Right, the score after accounting for that limit and uncertainty.",
+    )
+    y = doc.heading(y + 11, "A score for the possible losses")
+    y = doc.para(
+        y,
+        f"We start with a bell curve centered at the estimated loss. Its width reflects how precisely we know that average. We keep only losses between 0 and {t} months and rescale their probabilities to sum to one.",
+    )
+    y = doc.para(
+        y + 4,
+        "We square each possible loss, average the squares using these probabilities and take the square root. This gives larger losses more weight. We fit the closest score curve that can fall and rise only once.",
+    )
+    rows = []
+    for x in (45, best, 60):
+        mu, se = mean_se(m, x, age=40)
+        rows.append(
+            [
+                f"{x:.1f} kgf",
+                f"{float(mu):.3f}".replace("-", "−"),
+                f"{float(se):.3f}",
+                f"{float(c.at(x)):.3f}",
+            ]
+        )
+    y = doc.table(
+        y + 9,
+        ["Grip at age 40", "Fitted loss (mo)", "Standard error (mo)", "Loss score (mo)"],
+        rows,
+        [114, 130, 149, 127],
+        rh=20,
+    )
+    y = doc.para(
+        y + 16,
+        f"The score is lowest near {best:.1f} kgf. The survival data do not establish that this grip is healthier than 60 kgf. We use the survival comparisons themselves to test the association and check it against recommendations.",
+    )
+    assert y <= 714, y
+    doc.links(
+        [
+            (L, "All scores and assay limits", e.browse + "research/rms.md"),
+            (251, "Explore the curves", e.url + "#test/53/men"),
+            (418, "Calculation", e.browse + "research/methods.md#scoring-uncertain-estimates"),
+        ]
+    )
+
+
 def make(e, folder, out):
-    doc = Report(out, dict(e.info, version=e.tag), 6)
+    doc = Report(out, dict(e.info, version=e.tag), 7)
     doc.c.setTitle("Survival by biomarker · " + e.tag)
     doc.c.setSubject("Pooled mortality associations and guideline conflicts")
     doc.c.setKeywords("mortality, grip strength, common follow-up, biomarker screening")
@@ -300,6 +360,7 @@ def make(e, folder, out):
     adjusted(doc, e, folder)
     single(doc, e, folder)
     duration(doc, e, folder)
+    scoring(doc, e, folder)
 
     doc.begin("Step 13   /   Recommendations", "When the evidence points both ways")
     men, women = (e.reviews[31, s] for s in (1, 2))
@@ -368,10 +429,10 @@ def make(e, folder, out):
     )
     doc.end()
     pdf = PdfReader(out)
-    assert len(pdf.pages) == len(pdf.outline) == 6
+    assert len(pdf.pages) == len(pdf.outline) == 7
     assert pdf.metadata.author == ", ".join(e.info["authors"])
     assert max(doc.extents) < 742
     assert sum(len(p.get("/Annots", [])) for p in pdf.pages) >= 18
     for i, page in enumerate(pdf.pages):
         text = page.extract_text()
-        assert e.tag in text and "�" not in text and f"{i + 1:02}   /   06" in text
+        assert e.tag in text and "�" not in text and f"{i + 1:02}   /   07" in text

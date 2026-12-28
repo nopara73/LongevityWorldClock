@@ -2,14 +2,12 @@
 
 import json
 
-import numpy as np
-
-from .figures import fitted
 from .implications import implications
 from .medical import ICON, VERDICTS
 from .records import FLAGS, SEX, verdict, why_no_estimate
 from .results import HERE
 from .review import DISPLAY_MODEL, EFFORT, QUESTION
+from .rms_report import plots
 
 
 def profile(e, k, s):
@@ -34,10 +32,7 @@ def profile(e, k, s):
         z["missing"] = why_no_estimate(r)
         return z
     m = r["model"]
-    # All released values are aggregate statistics. The curve is centered
-    # at the expected reading for age and spans the two outer knots.
-    points = np.unique(np.r_[np.linspace(*m["knots"][::2], 129), 0.0, m["smooth"]["x"]])
-    curve = np.column_stack((points, *fitted(r, points)))
+    # Report actual readings at a named age on the range supported locally.
     z.update(
         w=w,
         knots=m["smooth"]["knots"],
@@ -64,7 +59,7 @@ def profile(e, k, s):
         icon=ICON.get(r.get("judgment")),
         basis=implications(r, e.reviews[k, s]["context"]) if r["predicts"] else None,
         message=e.reviews[k, s]["input"] if r["predicts"] else None,
-        curve=np.round(curve, 8).tolist(),
+        graph=plots(m),
         months=[
             [
                 x["month"],

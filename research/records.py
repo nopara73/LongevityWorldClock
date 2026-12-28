@@ -253,7 +253,10 @@ class Evidence:
         return "\n".join(head) + "\n"
 
     def files(self):
+        from .rms_report import table
+
         return {
+            "rms.md": table(self),
             "decisions.md": self.decisions(),
             **{f"retained-{step}.md": self.table(step) for step in FLAGS},
         }

@@ -22,7 +22,7 @@ from .verify import full_check
 
 SCOPE = HERE / "scope.json"
 STUDY = ("grip.json", "months.jsonl", "screening.json", "calibration.json", "audit.json")
-ASSETS = ("records", "age", "fifths", "curve", "months", "null")
+ASSETS = ("records", "age", "fifths", "curve", "score", "months", "null")
 APPENDICES = (
     "analysis-plan",
     "criteria",
@@ -182,9 +182,11 @@ def comparison(e):
 
     old_tests = {(r["metric"], r["sex"]): r for r in prior["tests"]}
     assert old_tests.keys() == e.rows.keys()
-    # Same people, eligibility and assignments. Refit the restricted search
-    # and re-read the comparisons even if a prompt's wording happens to match.
-    changes_month = 0
+    # The post-search transformation cannot alter any monthly statistic or screen.
+    assert (
+        snapshot("research/results/months.jsonl").splitlines()
+        == (DATA / "months.jsonl").read_text("utf8").splitlines()
+    )
     for key, earlier in old_tests.items():
         now = e.rows[key]
         assert all(
@@ -192,18 +194,39 @@ def comparison(e):
             for field in ("n", "deaths", "seed", "tested", "exchange", "delayed", "unavailable")
         )
         assert bool(now.get("winning")) == bool(earlier.get("winning"))
-        if now.get("winning") and "shared" not in now:
-            changes_month += now["winning"]["month"] != earlier["winning"]["month"]
+        assert all(
+            now.get(f) == earlier.get(f) for f in ("p", "q", "exceed", "draws", "predicts", "mc")
+        )
+        if now.get("winning"):
+            assert all(
+                now["winning"][f] == earlier["winning"][f] for f in ("month", "stat", "n", "deaths")
+            )
+        if now.get("model"):
+            assert now["model"]["smooth"] == earlier["model"]["smooth"]
+            assert "rms" in now["model"]
     prior_receipts = {
         r["receipt"]
         for file in ("judgments", "repeat")
         for r in records_at(f"research/{file}.jsonl", "metric").values()
     }
     plan = read_json(HERE / "review-plan.json")["requests"]
+    revised = set()
     for file in ("judgments", "repeat"):
+        earlier_reviews = records_at(f"research/{file}.jsonl", "metric")
         rows = [json.loads(t) for t in (HERE / f"{file}.jsonl").read_text("utf8").splitlines()]
         assert {r["metric"] for r in rows} == set(map(int, plan))
-        assert not prior_receipts & {r["receipt"] for r in rows}
+        for record in rows:
+            k = record["metric"]
+            old_record = earlier_reviews.get(k)
+            if old_record and all(
+                old_record[key] == record[key]
+                for key in ("request_sha256", "input", "cases", "sources")
+            ):
+                assert old_record == record
+            else:
+                revised.add(k)
+                assert record["receipt"] not in prior_receipts
+    changed_names = ", ".join(e.mark(k) for k in sorted(revised)) or "None"
     assert counts == [e.count(i)["either"] for i in range(1, 11)]
     rows = [
         f"# Screening changes from {previous} to {e.tag}",
@@ -225,11 +248,11 @@ def comparison(e):
             "",
             f"These columns compare editions. Step 11 supplied the same {len(old_tests)} sex-specific records with the same participants. Each sex counts the waist-to-height ratio and relative fat mass as a single test.",
             "",
-            "The monthly test now allows a single peak in survival or a one-way relationship. It rules out a survival trough. We applied that restriction to the observed data and every shuffled search.",
+            "Both editions apply the same shape restriction to every month and every shuffle. We verified identical monthly results, original splines, permutation counts, p-values and q-values.",
             "",
-            f"The winning month changed in {changes_month} distinct searches. We estimated a smoothing spline with the same shape restriction for each estimable result. [Method and uncertainty](methods.md#estimating-the-shape)",
+            "After selecting the duration we calculated bounded root mean square loss and removed extra turns. Step 13 uses survival comparisons within quantifiable limits. [Scores and assay limits](rms.md) · [Calculation](methods.md#scoring-uncertain-estimates)",
             "",
-            f"We obtained two new independent readings of each of the {len(plan)} [recommendation comparisons](medical.md). [Agreement](agreement.md) · [Prior primary readings]({BASE}/blob/{previous}/research/judgments.jsonl) · [Prior repeats]({BASE}/blob/{previous}/research/repeat.jsonl)",
+            f"Of {len(plan)} [recommendation comparisons](medical.md), {len(plan) - len(revised)} had identical inputs and retained both independent readings. We requested two new readings for {changed_names}. [Agreement](agreement.md) · [Prior primary readings]({BASE}/blob/{previous}/research/judgments.jsonl) · [Prior repeats]({BASE}/blob/{previous}/research/repeat.jsonl)",
             "",
         ]
     )
@@ -239,7 +262,7 @@ def comparison(e):
             "",
             "The arrows run from the first edition in the table to the second. The p-value accounts for searching months. The q-value also accounts for testing other biomarkers. A dash at Step 13 means the test stopped at Step 12.",
             "",
-            "Even if the strongest observed statistic stays the same, fewer shuffled searches can exceed it when the allowed shapes change. Results close to the cutoff are sensitive to simulation error. Each curve links to the calculation.",
+            "The survival evidence changed only where laboratory reporting limited a numerical comparison. The loss score does not supply medical evidence.",
             "",
         ]
     )
@@ -366,6 +389,7 @@ def check_scope(e, contents, prior, directory=ROOT):
     assert re.findall(r"^### (.*)$", chapter, flags=re.M) == [
         "How we test each biomarker",
         *articles.HEADINGS,
+        "Calculated LDL cholesterol",
         "Painful losses",
     ]
     assert all(
@@ -374,7 +398,11 @@ def check_scope(e, contents, prior, directory=ROOT):
         for key in ASSETS
     )
     assert not any(t in chapter for t in ("C-index", "paired margin", "sign flip"))
-    assert "smoothing" in chapter and "the same restricted test" in chapter
+    assert "smooth" in chapter and "the same restricted test" in chapter
+    assert chapter.count("#### Scoring uncertain estimates\n") == 1
+    assert "### Scoring uncertain estimates" in contents["research/methods.md"]
+    assert "## Assay resolution" in contents["research/rms.md"]
+    assert (directory / "research/figures/rms.png").is_file()
     for key in ["screen", "direction"]:
         assert "### Painful losses" in contents[f"docs/{key}.md"]
     direct = contents["docs/direction.md"]
@@ -453,12 +481,18 @@ def publish(out, meta, write=False):
     dest = ROOT if write else out / "preview"
     charts = dest / "research/figures"
     figures.render(charts, e.rows[53, 1], e.series(53, 1))
+    figures.rms_examples(charts, e)
     for name, value in pages.items():
         p = dest / name
         p.parent.mkdir(parents=True, exist_ok=True)
         p.write_bytes(value.encode("utf8"))
     fields = sorted(
-        [*pages, "research/release.json", *(f"research/figures/grip-{v}.png" for v in ASSETS)]
+        [
+            *pages,
+            "research/release.json",
+            "research/figures/rms.png",
+            *(f"research/figures/grip-{v}.png" for v in ASSETS),
+        ]
     )
     write_json(
         dest / "research/release.json", {**meta, "tag": e.tag, "clock": e.clock, "through": 13}

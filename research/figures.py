@@ -275,3 +275,128 @@ def render(directory, r, series):
     for func in [raw, age, fifths, curve, chance]:
         func(folder, r, example)
     search(folder, r, series)
+
+
+def grip_scores(directory, e):
+    from .rms import curve as score_at
+
+    m = e.rows[53, 1]["model"]
+    c = score_at(m, age=40)
+    fig, axes = picture(2.75, 1, 2)
+    fig.subplots_adjust(left=0.07, right=0.974, top=0.785, bottom=0.225, wspace=0.26)
+    ax, bx = axes
+    x = c.x
+    ax.axhline(0, lw=1, color=SLATE)
+    ax.fill_between(x, c.loss - c.se, c.loss + c.se, color=BAND)
+    ax.plot(x, c.loss, color=TEAL, lw=2.2)
+    title(ax, "Fitted loss (months)")
+    title(bx, "Loss score (months)")
+    bx.plot(x, c.y, color=PURPLE, lw=2.2)
+    point = c.minimum()[0]
+    bx.scatter([point], [c.at(point)], s=36, color=PURPLE, zorder=5, edgecolor="white")
+    bx.annotate(
+        f"{point:.1f} kgf",
+        xy=(point, c.at(point)),
+        xytext=(54, 0.27),
+        size=10,
+        color=PURPLE,
+        arrowprops=dict(color=PURPLE, arrowstyle="-", lw=0.9),
+    )
+    region = (x >= 39.9) & (x <= 70.1)
+    ax.set_ylim(min((c.loss - c.se)[region]) - 0.1, max((c.loss + c.se)[region]) + 0.12)
+    bx.set_ylim(0, max(c.y[region]) * 1.08)
+    for axis in (ax, bx):
+        axis.set_xlim(40, 70)
+        axis.set_xticks(np.arange(40, 71, 5))
+        axis.set_xlabel("Grip at age 40 (kgf)", fontsize=10)
+    save(fig, directory / "grip-score.png")
+
+
+def rms_examples(directory, e):
+    """Close-ups at the same reference age, always marking the supported range."""
+    from .records import SEX
+    from .rms import curve as score_at
+
+    grip_scores(directory, e)
+    markers = [
+        (106, "Red cell distribution width", "%", 10.9, 13.4),
+        (1125, "C-reactive protein", "mg/L", 0, 5),
+        (87, "HbA1c", "%", 3.6, 6.2),
+        (109, "Serum creatinine", "mg/dL", 0.3, 1.5),
+        (53, "Maximum grip", "kgf", 10, 75),
+    ]
+    fig, axes = picture(13.6, 5, 2)
+    fig.subplots_adjust(left=0.09, right=0.96, top=0.87, bottom=0.058, hspace=0.74, wspace=0.32)
+    fig.text(0.043, 0.97, "Loss scores at age 40", fontsize=18, weight="bold", color=INK)
+    fig.text(
+        0.043,
+        0.945,
+        "Lower scores indicate less time lost after allowing for uncertainty.",
+        fontsize=11,
+        color=SLATE,
+    )
+    for col, (s, sex) in enumerate(SEX.items()):
+        color = TEAL if s == 1 else PURPLE
+        fig.text([0.09, 0.585][col], 0.906, sex.upper(), color=color, fontsize=11, weight="bold")
+        for i, (k, label, unit, lo, hi) in enumerate(markers):
+            ax = axes[i, col]
+            m = e.rows[k, s]["model"]
+            c = score_at(m, age=40)
+            a, b = c.minimum()
+            left, right = c.x[[0, -1]]
+            assert max(lo, left) <= a <= min(hi, right)
+            x = np.unique(np.r_[np.linspace(max(lo, left), min(hi, right), 360), a, b])
+            z = c.at(x)
+            outer = a == left or b == right
+            ax.set_xlim(lo, hi)
+            ax.margins(y=0.13)
+            if np.min(z) < 0.12 * (np.max(z) - np.min(z)):
+                ax.set_ylim(bottom=-0.045 * np.max(z), top=1.10 * np.max(z))
+            if left > lo:
+                ax.axvspan(lo, left, color="#eff2f4", zorder=-1)
+            if right < hi:
+                ax.axvspan(right, hi, color="#eff2f4", zorder=-1)
+            ax.plot(x, z, lw=2.2, color=color)
+            val = float(c.at(a))
+            ax.scatter(
+                [a],
+                [val],
+                s=48,
+                color=color,
+                marker="D" if outer else "o",
+                zorder=5,
+                edgecolors="white",
+                linewidths=1,
+            )
+            ax.tick_params(axis="both", labelsize=9)
+            ax.text(
+                0,
+                1.115,
+                label + " (" + unit + ")",
+                color=INK,
+                fontsize=10.6,
+                weight="bold",
+                transform=ax.transAxes,
+            )
+            ax.text(
+                0,
+                1.012,
+                ("Lower edge" if outer else "Minimum")
+                + f"  {a:.2f}"
+                + ("" if unit == "%" else " ")
+                + unit,
+                color=color,
+                fontsize=9.5,
+                transform=ax.transAxes,
+            )
+            ax.locator_params(axis="y", nbins=4)
+            ax.locator_params(axis="x", nbins=5)
+            assert ax.get_ylim()[0] <= min(z) and ax.get_ylim()[1] >= max(z)
+    fig.text(
+        0.045,
+        0.013,
+        "Vertical axes show scores in months. Gray areas lie outside the fitted or quantified range.",
+        fontsize=10,
+        color=SLATE,
+    )
+    save(fig, directory / "rms.png")
