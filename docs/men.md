@@ -1,8 +1,8 @@
-# Men · 16 inputs, 17 curves
+# Men · 17 inputs, 18 curves
 
-[Follow a complete example](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-27.9#years/men) · [Explore every curve](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-27.9#bends/men) · [Input definitions](measurements.md)
+[Follow a complete example](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-28.1#years/men) · [Explore every curve](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-28.1#bends/men) · [Input definitions](measurements.md)
 
-1,903 holdout participants had every measurement. On these people the C-index was **0.645  (0.574, 0.710)**. The interval is a 95% confidence interval. Across the whole internal holdout, estimating missing tests from auxiliary data gave a C-index of **0.654  (0.631, 0.677)**.
+1,901 holdout participants had every measurement. On these people the C-index was **0.640  (0.567, 0.706)**. The interval is a 95% confidence interval. Across the whole internal holdout, estimating missing tests from auxiliary data gave a C-index of **0.654  (0.630, 0.677)**.
 
 The expression in parentheses adds the measured contributions to form a unitless mortality score. A larger sum predicts earlier death in a comparable pair. At each reference age $a$, $\widehat{F}$ estimates the fraction with lower scores. Adding these fractions to 18 gives [biological age in years](years.md). We use each survey respondent’s age to simulate 1,024 profiles when tests are missing. Each age has equal weight, with an upward projection from 80 onward. Your own age never enters the calculation.
 
@@ -19,17 +19,17 @@ The expression in parentheses adds the measured contributions to form a unitless
 &{}+ f_{10}(\text{White blood cell count}) + f_{11}(\text{Blood urea nitrogen}) \\
 &{}+ f_{12}(\text{Spot urine albumin-to-creatinine ratio}) \\
 &{}+ f_{13}(\text{Alkaline phosphatase}) + f_{14}(\text{Serum albumin}) \\
-&{}+ f_{15}(\text{Gamma-glutamyltransferase}) + f_{16}(\text{C-reactive protein}) \\
-&{}+ f_{17}(\text{Spot urine albumin})
+&{}+ f_{15}(\text{Total serum protein}) + f_{16}(\text{Gamma-glutamyltransferase}) \\
+&{}+ f_{17}(\text{C-reactive protein}) + f_{18}(\text{Spot urine albumin})
 \end{aligned}
 \right)\,\mathrm{d}a
 ```
 
-[Open latest calculator](https://nopara73.github.io/LongevityWorldClock/) · [Download this version](https://github.com/nopara73/LongevityWorldClock/releases/download/v2026-12-27.9/Longevity-World-Clock.html) · [Full-precision functions](../results/formula-primary-men.json) · [Years table](../results/years-men.json) · [Measurement protocols](measurements.md) · [Curve checks](curves.md)
+[Open latest calculator](https://nopara73.github.io/LongevityWorldClock/) · [Download this version](https://github.com/nopara73/LongevityWorldClock/releases/download/v2026-12-28.1/Longevity-World-Clock.html) · [Full-precision functions](../results/formula-primary-men.json) · [Years table](../results/years-men.json) · [Measurement protocols](measurements.md) · [Curve checks](curves.md)
 
 ## Worked example
 
-The example in the calculator gives a score of **+0.0168139** and a reading of **25.9 years**. [Follow every step](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-27.9#years/men) from the readings below to the result.
+The example in the calculator gives a score of **+0.0176599** and a reading of **25.0 years**. [Follow every step](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-28.1#years/men) from the readings below to the result.
 
 | Measurement | Unit | Example |
 |---|---|---:|
@@ -46,6 +46,7 @@ The example in the calculator gives a score of **+0.0168139** and a reading of *
 | Red cell count | million/µL | 5 |
 | Red cell distribution width (RDW-CV) | % | 13 |
 | Mean seated systolic pressure | mmHg | 122 |
+| Total serum protein | g/dL | 7.2 |
 | Spot urine albumin | mg/L | 9 |
 | Spot urine creatinine | mg/dL | 120 |
 | White blood cell count | 10³/µL | 6 |
@@ -61,23 +62,24 @@ Each row below adds one value to the score. The last column counts the developme
 
 | Term | Measurement | Unit | Example | Contribution | Folds |
 |---|---|---|---:|---:|---:|
-| f1 | Systolic pressure | mmHg | 122 | −0.001423 | 3/5 |
-| f2 | Resting pulse | beats/min | 68 | −0.017044 | 5/5 |
-| f3 | Mid-upper arm circumference | cm | 32 | +0.010779 | 5/5 |
-| f4 | Baseline peak flow | L/min | 520 | +0.026092 | 5/5 |
-| f5 | HbA1c | % | 5.3 | −0.003912 | 5/5 |
-| f6 | Hematocrit | % | 45 | +0.000384 | 5/5 |
-| f7 | Red cell count | million/µL | 5 | −0.001735 | 5/5 |
-| f8 | MCV | fL | 90 | −0.001113 | 5/5 |
-| f9 | RDW-CV | % | 13 | +0.042688 | 5/5 |
-| f10 | White cell count | 10³/µL | 6 | −0.025402 | 5/5 |
-| f11 | Blood urea nitrogen | mg/dL | 16 | −0.020797 | 4/5 |
-| f12 | Spot urine ACR | mg/g | 7.5 | +0.030146 | 5/5 |
-| f13 | Alkaline phosphatase | U/L | 74 | +0.009155 | 4/5 |
-| f14 | Serum albumin | g/dL | 4.2 | +0.016236 | 5/5 |
-| f15 | GGT | U/L | 21 | −0.019733 | 5/5 |
-| f16 | C-reactive protein | mg/L | 1.2 | −0.026716 | 5/5 |
-| f17 | Spot urine albumin | mg/L | 9 | −0.000790 | 5/5 |
+| f1 | Systolic pressure | mmHg | 122 | −0.001384 | 3/5 |
+| f2 | Resting pulse | beats/min | 68 | −0.016544 | 5/5 |
+| f3 | Mid-upper arm circumference | cm | 32 | +0.010688 | 5/5 |
+| f4 | Baseline peak flow | L/min | 520 | +0.026189 | 5/5 |
+| f5 | HbA1c | % | 5.3 | −0.004045 | 5/5 |
+| f6 | Hematocrit | % | 45 | +0.000360 | 5/5 |
+| f7 | Red cell count | million/µL | 5 | −0.001836 | 5/5 |
+| f8 | MCV | fL | 90 | −0.001121 | 5/5 |
+| f9 | RDW-CV | % | 13 | +0.042656 | 5/5 |
+| f10 | White cell count | 10³/µL | 6 | −0.025768 | 5/5 |
+| f11 | Blood urea nitrogen | mg/dL | 16 | −0.020166 | 4/5 |
+| f12 | Spot urine ACR | mg/g | 7.5 | +0.029533 | 5/5 |
+| f13 | Alkaline phosphatase | U/L | 74 | +0.009003 | 4/5 |
+| f14 | Serum albumin | g/dL | 4.2 | +0.016959 | 5/5 |
+| f15 | Total serum protein | g/dL | 7.2 | 0.000000 | 4/5 |
+| f16 | GGT | U/L | 21 | −0.018940 | 5/5 |
+| f17 | C-reactive protein | mg/L | 1.2 | −0.027153 | 5/5 |
+| f18 | Spot urine albumin | mg/L | 9 | −0.000771 | 5/5 |
 
 ![All men’s component curves](assets/men.svg)
 
@@ -107,29 +109,31 @@ The same bounded curve continues beyond the training range. Its accuracy there i
 | f12 | ln | 1.846191 | 1.096966 | 0.0985222 to 9.25000e+04 | 1.7647, 3.5294, 5.1402, 9.0369, 51.601 |
 | f13 | identity | 72.95393 | 22.11623 | 14 to 1378 | 43, 57, 70, 85, 113 |
 | f14 | identity | 4.427311 | 0.3459845 | 0.9 to 6.1 | 3.9, 4.2, 4.4, 4.7, 5 |
-| f15 | identity | 34.02325 | 33.89898 | 4 to 2274 | 11, 17, 24, 37, 89 |
-| f16 | ln | 0.6428482 | 1.054056 | 0.04 to 200 | 0.3, 1, 2.1, 3.1, 11 |
-| f17 | identity | 27.56707 | 114.5912 | 0.2 to 1.69200e+04 | 1.1, 38.85, 76.6 |
+| f15 | identity | 7.241777 | 0.4694603 | 4.6 to 11 | 6.5, 6.9, 7.2, 7.5, 8 |
+| f16 | identity | 34.02325 | 33.89898 | 4 to 2274 | 11, 17, 24, 37, 89 |
+| f17 | ln | 0.6428482 | 1.054056 | 0.04 to 200 | 0.3, 1, 2.1, 3.1, 11 |
+| f18 | identity | 27.56707 | 114.5912 | 0.2 to 1.69200e+04 | 1.1, 38.85, 76.6 |
 
 | Term | Ordinates in knot order | Outward slopes (low, high) |
 |---|---|---|
-| f1 | -0.002421, -0.004171, 0, 0.014186, 0.076129 | 0.004977, 0.051568 |
-| f2 | -0.034900, -0.028204, 0, 0.049925, 0.195189 | 0.000000, 0.121575 |
-| f3 | 0.145063, 0.037123, 0, 0.022241, 0.141895 | 0.136694, 0.117605 |
-| f4 | 0.193002, 0.051198, 0, -0.027083, -0.034776 | 0.114015, 0.000000 |
-| f5 | -0.007717, -0.008944, 0, 0.016049, 0.134564 | 0.008074, 0.086242 |
-| f6 | 0.053979, 0.003430, 0, 0.015826, 0.063322 | 0.056232, 0.056140 |
-| f7 | 0.147332, 0.031458, 0, -0.005125, 0.023545 | 0.126778, 0.039641 |
-| f8 | -0.011142, -0.011765, 0, 0.027817, 0.104984 | 0.005632, 0.082282 |
-| f9 | -0.034896, -0.027694, 0, 0.055246, 0.239014 | 0.000000, 0.147101 |
-| f10 | -0.034001, -0.028385, 0, 0.058435, 0.183666 | 0.000000, 0.101561 |
-| f11 | 0.124133, 0.052348, 0, -0.026985, -0.023297 | 0.117023, 0.015480 |
-| f12 | -0.028461, -0.020111, 0, 0.047414, 0.241588 | 0.000000, 0.130952 |
-| f13 | -0.023845, -0.019920, 0, 0.040175, 0.144718 | 0.000000, 0.088754 |
-| f14 | 0.061948, 0.016236, 0, -0.005266, -0.002246 | 0.059112, 0.004627 |
-| f15 | -0.022276, -0.021679, -0.017380, 0, 0.143558 | 0.000000, 0.110776 |
-| f16 | -0.041976, -0.031978, 0, 0.029183, 0.155911 | 0.000000, 0.113919 |
-| f17 | -0.000798, 0, 0.003988 | 0.000000, 0.014526 |
+| f1 | -0.001953, -0.003967, 0, 0.013972, 0.074822 | 0.005377, 0.050613 |
+| f2 | -0.033871, -0.027373, 0, 0.048511, 0.190131 | 0.000000, 0.118614 |
+| f3 | 0.143380, 0.036766, 0, 0.022071, 0.141233 | 0.134946, 0.117195 |
+| f4 | 0.193146, 0.051372, 0, -0.027141, -0.034844 | 0.113879, 0.000000 |
+| f5 | -0.009133, -0.009413, 0, 0.016352, 0.135653 | 0.006365, 0.086646 |
+| f6 | 0.054073, 0.003749, 0, 0.015217, 0.061185 | 0.055833, 0.054353 |
+| f7 | 0.148162, 0.032175, 0, -0.006180, 0.019863 | 0.126592, 0.036605 |
+| f8 | -0.011915, -0.011955, 0, 0.027861, 0.104700 | 0.004925, 0.081854 |
+| f9 | -0.035029, -0.027791, 0, 0.055174, 0.237817 | 0.000000, 0.146060 |
+| f10 | -0.034525, -0.028806, 0, 0.058716, 0.183100 | 0.000000, 0.100569 |
+| f11 | 0.122249, 0.051379, 0, -0.026077, -0.021371 | 0.115628, 0.016063 |
+| f12 | -0.027896, -0.019711, 0, 0.046438, 0.236074 | 0.000000, 0.127789 |
+| f13 | -0.023499, -0.019628, 0, 0.039423, 0.141365 | 0.000000, 0.086425 |
+| f14 | 0.063245, 0.016959, 0, -0.006839, -0.005772 | 0.059620, 0.002292 |
+| f15 | 0.000256, -0.007634, 0, 0.027659, 0.115802 | 0.013779, 0.093412 |
+| f16 | -0.021380, -0.020808, -0.016681, 0, 0.137800 | 0.000000, 0.106336 |
+| f17 | -0.042773, -0.032537, 0, 0.029422, 0.156757 | 0.000000, 0.114387 |
+| f18 | -0.000778, 0, 0.003892 | 0.000000, 0.014178 |
 
 ## Alternative with more measured cases
 

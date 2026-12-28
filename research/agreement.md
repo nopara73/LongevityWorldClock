@@ -27,7 +27,7 @@ The answer changed in 2 cases. In 0 the repeat would have changed eligibility. O
 
 | Biomarker | Sex | First | Repeat | Would selection change? |
 |---|---|---|---|---|
-| [Serum folate](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.1/#review/132/men) | Men | Supported in part | No direction found | No |
-| [Serum folate](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.1/#review/132/women) | Women | Supported in part | No direction found | No |
+| [Serum folate](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.1#review/132/men) | Men | Supported in part | No direction found | No |
+| [Serum folate](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.1#review/132/women) | Women | Supported in part | No direction found | No |
 
 [All answers and explanations](medical.md) · [Step 13](../docs/direction.md) · [Methods](methods.md#medical-judgment-and-reproducibility)

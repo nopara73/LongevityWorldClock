@@ -6,7 +6,7 @@ Partial R² here describes the two-term regression at each month. The [detailed 
 
 ![Grip evidence and study size across months](figures/grip-months.png)
 
-[Open the interactive curve](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.1/#test/53/men) · [How to read the scores](methods.md#testing-the-curve)
+[Open the interactive curve](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.1#test/53/men) · [How to read the scores](methods.md#testing-the-curve)
 
 | Month | Eligible | Lost | Included | Deaths by cutoff | Deaths before cutoff | Partial R² | Test statistic Q |
 |---:|---:|---:|---:|---:|---:|---:|---:|
