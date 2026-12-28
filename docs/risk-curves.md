@@ -1,6 +1,8 @@
 # Check for U-shaped curves and plateaus
 
-In [Step 12](screen.md) we studied each biomarker on its own and allowed at most one peak in survival. Here we fit all the measurements together. We let each contribution to the risk score change direction more than once.
+> This page describes the [v2026-12-28.1 clock](https://github.com/nopara73/LongevityWorldClock/tree/v2026-12-28.1). For the current screening through Step 13, see the [survival study](../research/README.md).
+
+In [Step 12](https://github.com/nopara73/LongevityWorldClock/blob/v2026-12-28.1/docs/screen.md) we studied each biomarker on its own and allowed at most one peak in survival. Here we fit all the measurements together. We let each contribution to the risk score change direction more than once.
 
 We held the selected measurements fixed. For each curve we tried five degrees of smoothing. A change near the middle of the distribution would affect many more people than a change at either end. To give the ends a fair test, we gave equal importance to comparisons at the low end, in the middle and at the high end where all three were available.
 

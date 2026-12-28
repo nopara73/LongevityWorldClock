@@ -1,5 +1,7 @@
 # Reproduce the study
 
+> This page describes the [v2026-12-28.1 clock](https://github.com/nopara73/LongevityWorldClock/tree/v2026-12-28.1). For the current screening through Step 13, see the [survival study](../research/README.md).
+
 [Reproduce the screening](../research/reproduce.md) through Step 13. Reproduce the [Step 14 tests](../studies/variation/README.md) whenever the eligible measurements, inputs, repeat visits or methods change. The clock runner verifies both decision sets, applies the repeatability results to each sex and fits the equations and reference scales in a private directory.
 
 ## Run the equations

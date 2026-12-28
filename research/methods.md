@@ -76,6 +76,18 @@ We then refit at that penalty using all eligible readings. First approximate the
 
 Only the two-term score determines the month and p-value. The flexible curve and its smoothing choice never enter that search. The [monthly tables](grip.md) report the auxiliary two-term regression for comparison across durations. The worked example and Step 13 use the smooth.
 
+### Scoring uncertain estimates
+
+Suppose two readings predict the same small average loss of time. We know one average precisely. The other could include a much larger loss. The score gives extra weight to that possibility.
+
+At a specified research age, subtract the fitted mean time lived from the selected duration $T$. Call the result $L$. We include the joint age fit because a difference from the average reading cannot give the absolute time lost. We estimate the sampling error $s$ of the entire fitted mean. We use the unrestricted smooth at the same penalty, propagate the joint age fit, sum the influences within sampling units and center within survey strata. This quantifies uncertainty about the average, not differences between individuals.
+
+For scoring, suppose a normal distribution with mean $L$ and standard deviation $s$. Keep only losses between 0 and $T$ and renormalize the probabilities. If the resulting mean and variance are $\mu$ and $V$, the root mean square loss is $\sqrt{\mu^2+V}$. When $s=0$ we use the limit as the uncertainty approaches zero. A larger uncertainty can raise the score even where the estimated loss falls. Close to the upper bound, truncation can also lower it.
+
+We evaluate this rule at 2,049 equally spaced readings within the fitted range for that age, bounded by quantified measurements. We try every split of this grid. We fit a nonincreasing sequence on the left and a nondecreasing sequence on the right by least squares, keeping the split with the smallest total error. Either side can be empty. Shape-preserving cubic interpolation connects the resulting scores. We check the derivative on every interval.
+
+The [scores and assay limits](rms.md) are descriptive. The normal distribution is a scoring assumption. Neither the score nor its minimum enters the monthly tests, the comparison with recommendations or the calculation of anyone’s biological age. The joint clock fits its terms separately. The score cannot establish a treatment target.
+
 ### How much variation did the curve explain?
 
 Let $E_0$ be the sum of squared errors for age alone and $E_1$ for age plus the curve. Total R² uses the variation around the overall mean as the denominator, giving $1-E_1/\sum_i(Y_i-\bar Y)^2$. Partial R² is $1-E_1/E_0$. For grip in men this is $1-209805.58/213545.41$, or 1.751%. These describe the people used to fit the curve. Searching for a strong result can exaggerate the apparent fit.
@@ -96,11 +108,13 @@ We use age 60 when it falls within the observed ages and there are at least 20 r
 
 We limit examples to the overlap of two ranges. The first runs from the 0.5th to 99.5th percentile of observed readings near the reference age. The second uses those same percentiles of age-adjusted readings across all ages, shifted by the expected measurement at the reference age. Each example is a fitted value. Nobody needs to have had exactly that reading.
 
+For numerical examples we intersect the range with the lowest and highest quantified readings near that age. Records with known or possible laboratory reporting codes still inform the fit, but cannot independently support a numerical endpoint. We report the [codes and affected surveys](rms.md#assay-resolution).
+
 The comparison grid includes both ends, the age reference, the seven interior divisions of the fitted percentile range, quarter intervals on the illustrated scale and any fitted turn inside the range. We omit points outside the overlap and collapse duplicate display values. For integer scores we use attainable whole points. We show the overall difference, differences on each side of a turn, and differences between neighbors. Small increments show where a curve flattens.
 
 For each side of a turn, take the two endpoints and an intermediate reading. To keep the middle example close to observed values even when the data have a long tail, take the median of the interior grid percentiles on that side. Use the midpoint when none falls inside. Round to a convenient value inside the interval. The rounding increment is the smallest 1, 2 or 5 times a power of ten at least one sixth of the span. If rounding leaves the interval, keep the original interior reading. A discrete score needs a whole point between the endpoints. For a one-way curve we use the same rule on the entire range.
 
-The review describes an association once when the trend is the same in both sexes. We give the rounded endpoint of a one-way relationship or the location of a turn inside the illustrated range. We compare each end with the turn, or one end with the other for a one-way relationship. We also test each part on either side of the intermediate reading. Only comparisons whose approximate intervals exclude zero appear in the list of supported directions. A difference between endpoints need not hold at every intermediate reading. No test locates an exact peak. The [reader](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.1/#step-13/judgments) shows the separate contrasts and their intervals.
+The review describes an association once when the trend is the same in both sexes. We give the rounded endpoint of a one-way relationship or the location of a turn inside the illustrated range. We compare each end with the turn, or one end with the other for a one-way relationship. We also test each part on either side of the intermediate reading. Only comparisons whose approximate intervals exclude zero appear in the list of supported directions. A difference between endpoints need not hold at every intermediate reading. No test locates an exact peak. The [reader](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#step-13/judgments) shows the separate contrasts and their intervals.
 
 ### Medical judgment and reproducibility
 
