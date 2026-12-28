@@ -1,6 +1,8 @@
 # Check for U-shaped curves and plateaus
 
-In [Step 12](screen.md) we studied each biomarker on its own. Here we fit the measurements together. A curve can change when we take the other readings into account. We fit each term again, allowing its contribution to fall and then rise, to go in just one direction or to flatten out. Once it rises, it cannot turn back down.
+> This page describes the [v2026-12-28.2 clock](https://github.com/nopara73/LongevityWorldClock/tree/v2026-12-28.2). For the current screening through Step 13, see the [survival study](../research/README.md).
+
+In [Step 12](https://github.com/nopara73/LongevityWorldClock/blob/v2026-12-28.2/docs/screen.md) we studied each biomarker on its own. Here we fit the measurements together. A curve can change when we take the other readings into account. We fit each term again, allowing its contribution to fall and then rise, to go in just one direction or to flatten out. Once it rises, it cannot turn back down.
 
 We held the selected measurements fixed. For each curve we tried five degrees of smoothing. A change near the middle of the distribution would affect many more people than a change at either end. To give the ends a fair test, we gave equal importance to comparisons at the low end, in the middle and at the high end where all three were available.
 

@@ -1,5 +1,7 @@
 # From the mortality test to the equations
 
+> This page describes the [v2026-12-28.2 clock](https://github.com/nopara73/LongevityWorldClock/tree/v2026-12-28.2). For the current screening through Step 13, see the [survival study](../research/README.md).
+
 Each row follows one linked measurement. The adjusted p-value covers the mortality test. Step 14 shows how much the first result reduced the error in predicting the repeat visit. A dash means the test was unavailable or the measurement had already fallen out. Open a measurement to see all its decisions for that sex.
 
 [All candidates reaching the data search](data-search.md) · [Statistical methods](../research/methods.md) · [Recommendation passages](../research/medical.md) · [Repeat visits and ingredients](../studies/variation/decisions-14.md)
