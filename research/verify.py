@@ -104,10 +104,12 @@ def check_score(m, w):
     assert np.isfinite(c.y).all() and c.y.min() >= 0 and c.y.max() <= w["month"] + 1e-10
     assert (c.se >= 0).all()
     assert saved["grid"] == POINTS
-    assert saved["bounds"] == list(illustration(m))
+    # The age fit uses a dot product. BLAS can differ by a few ulps at an endpoint.
+    bounds = illustration(m)
+    np.testing.assert_allclose(saved["bounds"], bounds, atol=2e-12, rtol=2e-13)
     replay = {
-        "best": c.minimum(saved["bounds"]),
-        "score": float(c.at(saved["best"][0])),
+        "best": c.minimum(bounds),
+        "score": float(c.at(np.clip(saved["best"][0], *bounds))),
         "movement": max(abs(c.raw - c.y)),
         "error": (c.raw - c.y) @ (c.raw - c.y),
     }
