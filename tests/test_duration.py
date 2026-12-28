@@ -464,10 +464,16 @@ def test_only_accessible_recommendations_enter_either_filter():
             for clause in [src["assessment"], *src["additional"]]:
                 assert clause["doc"] in ACTIVE
                 if clause["doc"] in SCOPED:
-                    assert (
-                        clause["doc"] == 25
-                        and clause["locator"] == "Life’s Essential 8, scoring table"
-                    )
+                    if clause["doc"] == 83:
+                        # The published consensus table is available, but its supplement is not.
+                        assert clause == src["assessment"]
+                        assert clause["locator"] == "VasCog-NP, table 3, language"
+                        assert not clause["compare"]
+                    else:
+                        assert (
+                            clause["doc"] == 25
+                            and clause["locator"] == "Life’s Essential 8, scoring table"
+                        )
 
 
 def test_paired_survival_prompt_is_the_entire_input():
