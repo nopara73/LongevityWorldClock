@@ -1,7 +1,5 @@
 # How much can age alone predict?
 
-> This page describes the [v2026-12-28.1 clock](https://github.com/nopara73/LongevityWorldClock/tree/v2026-12-28.1). For the current screening through Step 13, see the [survival study](../research/README.md).
-
 A useful check on our adjustment is to enter age itself as a prediction. Before adjustment, the older person often dies first. After adjustment, predictions based on age alone should score close to 0.50. We also tried two nonlinear functions of age, squared distance from 45 and the sine of age divided by five.
 
 | Sex | Sample | Age alone, unadjusted | Age, adjusted | Squared distance, adjusted | Sine, adjusted |
@@ -21,8 +19,8 @@ We kept each prediction fixed and counted only pairs of people the same age in c
 |---|---:|---:|---:|---:|---:|
 | Men | Internal | 63,601 | 0.657  (0.633, 0.680) | 3,575,298 | 0.654  (0.630, 0.677) |
 | Men | Later | 5,421 | 0.698  (0.567, 0.803) | 343,474 | 0.658  (0.529, 0.767) |
-| Women | Internal | 61,540 | 0.637  (0.613, 0.660) | 3,770,959 | 0.634  (0.607, 0.660) |
-| Women | Later | 2,820 | 0.793  (0.679, 0.874) | 188,166 | 0.776  (0.633, 0.875) |
+| Women | Internal | 61,540 | 0.636  (0.611, 0.660) | 3,770,959 | 0.634  (0.607, 0.661) |
+| Women | Later | 2,820 | 0.789  (0.674, 0.872) | 188,166 | 0.771  (0.622, 0.873) |
 
 [Age adjustment and training](fitting.md) · [Results for each wave](../results/age-checks.json)
 
@@ -34,8 +32,8 @@ We kept the selected terms and smoothing settings, then refitted coefficients an
 |---|---:|---:|---:|---:|---:|---:|
 | Men | US only | 13,443 | 0.654  (0.630, 0.677) | 0.654  (0.630, 0.677) | 0.654  (0.631, 0.678) | −0.0006  (−0.0016, +0.0004) |
 | Men | Without clinical cohorts | 13,443 | 0.654  (0.630, 0.677) | 0.654  (0.630, 0.677) | 0.654  (0.631, 0.678) | −0.0006  (−0.0014, +0.0002) |
-| Women | US only | 15,010 | 0.634  (0.607, 0.660) | 0.634  (0.607, 0.660) | 0.634  (0.607, 0.660) | −0.0001  (−0.0008, +0.0005) |
-| Women | Without clinical cohorts | 15,010 | 0.634  (0.607, 0.660) | 0.634  (0.607, 0.660) | 0.634  (0.606, 0.660) | +0.0001  (−0.0001, +0.0003) |
+| Women | US only | 15,010 | 0.634  (0.607, 0.661) | 0.634  (0.607, 0.661) | 0.635  (0.607, 0.661) | −0.0002  (−0.0009, +0.0004) |
+| Women | Without clinical cohorts | 15,010 | 0.634  (0.607, 0.661) | 0.634  (0.607, 0.661) | 0.634  (0.607, 0.661) | 0.0000  (−0.0002, +0.0002) |
 
 These comparisons cannot tell us what a separate search would have selected from each population. Missing readings were estimated. People recruited through hospitals can differ from those recruited through community surveys.
 

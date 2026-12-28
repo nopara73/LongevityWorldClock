@@ -6,7 +6,7 @@ Does any of our 99 sources recommend moving in the opposite direction?
 
 The links lead to the original sources. We summarize their advice. The reasons beneath each sex are the model’s own words, including the independent repeat. [Source coverage](sources.md) was incomplete.
 
-[Find a biomarker](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#step-13/judgments) · [Compare both readings](agreement.md#every-disagreement) · [Step 13](../docs/direction.md) · [How to read the values](methods.md#translating-the-curve-into-readings)
+[Find a biomarker](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#step-13/judgments) · [Compare both readings](agreement.md#every-disagreement) · [Step 13](../docs/direction.md) · [How to read the values](methods.md#translating-the-curve-into-readings)
 
 | Recommendation | Men | Women | Men, repeat | Women, repeat |
 |---|---:|---:|---:|---:|
@@ -18,27 +18,27 @@ Open a name to see the curve and its uncertainty. A pass may mean we found no ad
 
 ## Passed without an affirmative recommendation
 
-[Filter these cases in the reader](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#step-13/silent) · [Cases with some support](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#step-13/aligned)
+[Filter these cases in the reader](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#step-13/silent) · [Cases with some support](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#step-13/aligned)
 
 ### Men · No applicable direction found (92)
 
-[A Body Shape Index (ABSI)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/6638/men), [Absolute basophil count](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/967/men), [Absolute lymphocyte count](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/972/men), [Absolute monocyte count](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/973/men), [Absolute neutrophil count](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/974/men), [Albumin-adjusted serum calcium](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/7235/men), [Alkaline phosphatase](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/121/men), [AST-to-ALT ratio (De Ritis ratio)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/7075/men), [AST-to-platelet ratio index (APRI)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/6610/men), [Blood urea nitrogen](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/110/men), [Body adiposity index (BAI)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/7088/men), [C-reactive protein](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/1125/men), [Combined handgrip strength (sum of both hand maxima)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/7074/men), [Conicity index](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/6639/men), [Controlling Nutritional Status (CONUT) score](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/7483/men), [Diastolic blood pressure (resting mean)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/8/men), [ECG PR interval (PQ interval)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/682/men), [Erythrocyte sedimentation rate](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/135/men), [Fat-free mass index from relative fat mass (RFM)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/36/men), [Fatty Liver Index (FLI)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/7077/men), [Ferritin](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/126/men), [FEV₁/FVC ratio at baseline](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/83/men), [First-morning urine albumin](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/1275/men), [Forced expiratory volume in one second (FEV₁, best baseline value)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/81/men), [Forced vital capacity (best baseline value)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/82/men), [Frontal QRS axis on ECG](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/692/men), [Gamma-glutamyl transferase](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/125/men), [Geriatric Nutritional Risk Index (Lorentz reference weight)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/7482/men), [Geriatric Nutritional Risk Index with BMI 22 as reference](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/7569/men), [Heart rate–corrected QT interval (Bazett)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/545/men), [Hematocrit](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/101/men), [Hemoglobin](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/100/men), [Hemoglobin A1c](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/87/men), [Hip circumference](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/21/men), [Lymphocyte percentage](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/1022/men), [Maximum calf circumference](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/30/men), [Maximum handgrip strength](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/53/men), [Mean corpuscular hemoglobin](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/104/men), [Mean corpuscular hemoglobin concentration](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/105/men), [Mean corpuscular volume](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/103/men), [Metabolic score for insulin resistance (METS-IR)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/7082/men), [Mid-arm muscle circumference (skinfold-corrected)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/6628/men), [Mid-thigh circumference](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/29/men), [Mid-upper arm circumference](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/28/men), [Monocyte percentage](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/1040/men), [Onodera prognostic nutritional index](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/7152/men), [Peak expiratory flow before bronchodilator](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/84/men), [Platelet count](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/107/men), [Prothrombin time](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/1064/men), [QRS duration on resting ECG](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/690/men), [Random blood glucose](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/958/men), [Red blood cell count](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/102/men), [Red cell distribution width (RDW-CV)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/106/men), [Resting brachial pulse pressure](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/7414/men), [Resting heart rate](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/9/men), [Resting heart rate variability over five minutes (RMSSD)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/6462/men), [Resting heart rate variability over five minutes (SDNN)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/13/men), [Serum albumin](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/123/men), [Serum C-peptide](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/847/men), [Serum chloride](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/113/men), [Serum creatinine](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/109/men), [Serum iron](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/127/men), [Serum lactate dehydrogenase](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/965/men), [Serum magnesium](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/133/men), [Serum phosphorus](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/850/men), [Serum potassium](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/112/men), [Serum sodium](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/111/men), [Serum total CO₂ (bicarbonate estimate)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/114/men), [Serum uric acid](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/864/men), [Simple visual reaction time](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/165/men), [Spot urine albumin concentration](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/1239/men), [Spot urine albumin-to-creatinine ratio](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/118/men), [Suprailiac skinfold](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/447/men), [Systolic blood pressure (resting mean)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/7/men), [Total bilirubin](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/122/men), [Total blood homocysteine](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/960/men), [Total iron-binding capacity](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/128/men), [Total serum calcium](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/115/men), [Total serum protein](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/124/men), [Total-to-HDL cholesterol ratio](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/1226/men), [Transferrin saturation](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/129/men), [Triceps skinfold thickness](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/474/men), [Triglyceride–glucose index (TyG)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/6626/men), [Triglyceride–glucose index × BMI (TyG-BMI)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/7083/men), [Triglyceride–glucose index × waist circumference (TyG-WC)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/7084/men), [Triglyceride–glucose index × waist-to-height ratio (TyG-WHtR)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/7085/men), [Two-hour plasma glucose after a 75 g glucose load](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/966/men), [Uncorrected QT interval on resting ECG](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/691/men), [Vitamin B12](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/131/men), [Waist-to-thigh circumference ratio](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/7048/men), [Weight-adjusted waist index (WWI)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/7052/men), [White blood cell count](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/108/men)
+[A Body Shape Index (ABSI)](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/6638/men), [Absolute basophil count](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/967/men), [Absolute lymphocyte count](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/972/men), [Absolute monocyte count](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/973/men), [Absolute neutrophil count](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/974/men), [Albumin-adjusted serum calcium](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/7235/men), [Alkaline phosphatase](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/121/men), [AST-to-ALT ratio (De Ritis ratio)](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/7075/men), [AST-to-platelet ratio index (APRI)](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/6610/men), [Blood urea nitrogen](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/110/men), [Body adiposity index (BAI)](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/7088/men), [C-reactive protein](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/1125/men), [Combined handgrip strength (sum of both hand maxima)](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/7074/men), [Conicity index](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/6639/men), [Controlling Nutritional Status (CONUT) score](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/7483/men), [Diastolic blood pressure (resting mean)](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/8/men), [ECG PR interval (PQ interval)](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/682/men), [Erythrocyte sedimentation rate](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/135/men), [Fat-free mass index from relative fat mass (RFM)](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/36/men), [Fatty Liver Index (FLI)](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/7077/men), [Ferritin](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/126/men), [FEV₁/FVC ratio at baseline](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/83/men), [First-morning urine albumin](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/1275/men), [Forced expiratory volume in one second (FEV₁, best baseline value)](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/81/men), [Forced vital capacity (best baseline value)](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/82/men), [Frontal QRS axis on ECG](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/692/men), [Gamma-glutamyl transferase](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/125/men), [Geriatric Nutritional Risk Index (Lorentz reference weight)](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/7482/men), [Geriatric Nutritional Risk Index with BMI 22 as reference](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/7569/men), [Heart rate–corrected QT interval (Bazett)](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/545/men), [Hematocrit](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/101/men), [Hemoglobin](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/100/men), [Hemoglobin A1c](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/87/men), [Hip circumference](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/21/men), [Lymphocyte percentage](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/1022/men), [Maximum calf circumference](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/30/men), [Maximum handgrip strength](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/53/men), [Mean corpuscular hemoglobin](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/104/men), [Mean corpuscular hemoglobin concentration](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/105/men), [Mean corpuscular volume](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/103/men), [Metabolic score for insulin resistance (METS-IR)](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/7082/men), [Mid-arm muscle circumference (skinfold-corrected)](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/6628/men), [Mid-thigh circumference](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/29/men), [Mid-upper arm circumference](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/28/men), [Monocyte percentage](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/1040/men), [Onodera prognostic nutritional index](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/7152/men), [Peak expiratory flow before bronchodilator](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/84/men), [Platelet count](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/107/men), [Prothrombin time](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/1064/men), [QRS duration on resting ECG](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/690/men), [Random blood glucose](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/958/men), [Red blood cell count](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/102/men), [Red cell distribution width (RDW-CV)](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/106/men), [Resting brachial pulse pressure](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/7414/men), [Resting heart rate](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/9/men), [Resting heart rate variability over five minutes (RMSSD)](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/6462/men), [Resting heart rate variability over five minutes (SDNN)](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/13/men), [Serum albumin](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/123/men), [Serum C-peptide](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/847/men), [Serum chloride](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/113/men), [Serum creatinine](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/109/men), [Serum iron](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/127/men), [Serum lactate dehydrogenase](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/965/men), [Serum magnesium](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/133/men), [Serum phosphorus](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/850/men), [Serum potassium](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/112/men), [Serum sodium](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/111/men), [Serum total CO₂ (bicarbonate estimate)](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/114/men), [Serum uric acid](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/864/men), [Simple visual reaction time](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/165/men), [Spot urine albumin concentration](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/1239/men), [Spot urine albumin-to-creatinine ratio](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/118/men), [Suprailiac skinfold](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/447/men), [Systolic blood pressure (resting mean)](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/7/men), [Total bilirubin](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/122/men), [Total blood homocysteine](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/960/men), [Total iron-binding capacity](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/128/men), [Total serum calcium](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/115/men), [Total serum protein](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/124/men), [Total-to-HDL cholesterol ratio](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/1226/men), [Transferrin saturation](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/129/men), [Triceps skinfold thickness](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/474/men), [Triglyceride–glucose index (TyG)](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/6626/men), [Triglyceride–glucose index × BMI (TyG-BMI)](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/7083/men), [Triglyceride–glucose index × waist circumference (TyG-WC)](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/7084/men), [Triglyceride–glucose index × waist-to-height ratio (TyG-WHtR)](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/7085/men), [Two-hour plasma glucose after a 75 g glucose load](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/966/men), [Uncorrected QT interval on resting ECG](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/691/men), [Vitamin B12](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/131/men), [Waist-to-thigh circumference ratio](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/7048/men), [Weight-adjusted waist index (WWI)](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/7052/men), [White blood cell count](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/108/men)
 
 ### Women · No applicable direction found (89)
 
-[A Body Shape Index (ABSI)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/6638/women), [Absolute lymphocyte count](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/972/women), [Absolute monocyte count](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/973/women), [Absolute neutrophil count](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/974/women), [Albumin-adjusted serum calcium](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/7235/women), [Alkaline phosphatase](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/121/women), [AST-to-ALT ratio (De Ritis ratio)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/7075/women), [Blood urea nitrogen](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/110/women), [Body adiposity index (BAI)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/7088/women), [C-reactive protein](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/1125/women), [Conicity index](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/6639/women), [Controlling Nutritional Status (CONUT) score](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/7483/women), [Diastolic blood pressure (resting mean)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/8/women), [ECG PR interval (PQ interval)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/682/women), [Erythrocyte sedimentation rate](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/135/women), [Fasting insulin](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/951/women), [Fat-free mass index from relative fat mass (RFM)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/36/women), [Fatty Liver Index (FLI)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/7077/women), [FEV₁/FVC ratio at baseline](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/83/women), [Forced expiratory volume in one second (FEV₁, best baseline value)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/81/women), [Forced vital capacity (best baseline value)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/82/women), [Frontal QRS axis on ECG](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/692/women), [Gamma-glutamyl transferase](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/125/women), [Geriatric Nutritional Risk Index (Lorentz reference weight)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/7482/women), [Geriatric Nutritional Risk Index with BMI 22 as reference](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/7569/women), [Heart rate variability (low-frequency power)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/6466/women), [Heart rate–corrected QT interval (Bazett)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/545/women), [Hematocrit](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/101/women), [Hemoglobin](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/100/women), [Hemoglobin A1c](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/87/women), [Hip circumference](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/21/women), [Insulin resistance from fasting glucose and insulin (HOMA-IR)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/6603/women), [Intact parathyroid hormone (PTH)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/1099/women), [Lymphocyte percentage](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/1022/women), [Maximum calf circumference](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/30/women), [Maximum handgrip strength](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/53/women), [Mean corpuscular hemoglobin](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/104/women), [Mean corpuscular hemoglobin concentration](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/105/women), [Mean corpuscular volume](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/103/women), [Metabolic score for insulin resistance (METS-IR)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/7082/women), [Mid-arm muscle circumference (skinfold-corrected)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/6628/women), [Mid-thigh circumference](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/29/women), [Mid-upper arm circumference](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/28/women), [Monocyte percentage](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/1040/women), [Onodera prognostic nutritional index](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/7152/women), [Peak expiratory flow before bronchodilator](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/84/women), [Platelet count](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/107/women), [Random blood glucose](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/958/women), [Red blood cell count](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/102/women), [Red cell distribution width (RDW-CV)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/106/women), [Resting brachial pulse pressure](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/7414/women), [Resting heart rate](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/9/women), [Serum albumin](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/123/women), [Serum C-peptide](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/847/women), [Serum chloride](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/113/women), [Serum creatinine](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/109/women), [Serum iron](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/127/women), [Serum lactate dehydrogenase](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/965/women), [Serum magnesium](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/133/women), [Serum phosphorus](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/850/women), [Serum potassium](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/112/women), [Serum sodium](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/111/women), [Serum total CO₂ (bicarbonate estimate)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/114/women), [Serum uric acid](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/864/women), [Spot urine albumin concentration](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/1239/women), [Spot urine albumin-to-creatinine ratio](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/118/women), [Systolic blood pressure (resting mean)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/7/women), [Thyroid-stimulating hormone](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/136/women), [Time for five rapid chair rises (5×STS)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/911/women), [Total bilirubin](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/122/women), [Total blood homocysteine](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/960/women), [Total iron-binding capacity](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/128/women), [Total serum calcium](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/115/women), [Total serum protein](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/124/women), [Total-to-HDL cholesterol ratio](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/1226/women), [Transferrin](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/1454/women), [Transferrin saturation](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/129/women), [Triceps skinfold thickness](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/474/women), [Triglyceride–glucose index (TyG)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/6626/women), [Triglyceride–glucose index × BMI (TyG-BMI)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/7083/women), [Triglyceride–glucose index × waist circumference (TyG-WC)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/7084/women), [Triglyceride–glucose index × waist-to-height ratio (TyG-WHtR)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/7085/women), [Two-hour plasma glucose after a 75 g glucose load](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/966/women), [Uncorrected QT interval on resting ECG](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/691/women), [Visceral adiposity index (VAI)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/6640/women), [VLDL cholesterol estimated from fasting triglycerides](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/2719/women), [Waist-to-thigh circumference ratio](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/7048/women), [Weight-adjusted waist index (WWI)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/7052/women), [White blood cell count](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/108/women)
+[A Body Shape Index (ABSI)](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/6638/women), [Absolute lymphocyte count](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/972/women), [Absolute monocyte count](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/973/women), [Absolute neutrophil count](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/974/women), [Albumin-adjusted serum calcium](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/7235/women), [Alkaline phosphatase](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/121/women), [AST-to-ALT ratio (De Ritis ratio)](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/7075/women), [Blood urea nitrogen](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/110/women), [Body adiposity index (BAI)](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/7088/women), [C-reactive protein](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/1125/women), [Conicity index](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/6639/women), [Controlling Nutritional Status (CONUT) score](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/7483/women), [Diastolic blood pressure (resting mean)](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/8/women), [ECG PR interval (PQ interval)](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/682/women), [Erythrocyte sedimentation rate](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/135/women), [Fasting insulin](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/951/women), [Fat-free mass index from relative fat mass (RFM)](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/36/women), [Fatty Liver Index (FLI)](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/7077/women), [FEV₁/FVC ratio at baseline](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/83/women), [Forced expiratory volume in one second (FEV₁, best baseline value)](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/81/women), [Forced vital capacity (best baseline value)](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/82/women), [Frontal QRS axis on ECG](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/692/women), [Gamma-glutamyl transferase](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/125/women), [Geriatric Nutritional Risk Index (Lorentz reference weight)](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/7482/women), [Geriatric Nutritional Risk Index with BMI 22 as reference](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/7569/women), [Heart rate variability (low-frequency power)](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/6466/women), [Heart rate–corrected QT interval (Bazett)](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/545/women), [Hematocrit](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/101/women), [Hemoglobin](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/100/women), [Hemoglobin A1c](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/87/women), [Hip circumference](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/21/women), [Insulin resistance from fasting glucose and insulin (HOMA-IR)](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/6603/women), [Intact parathyroid hormone (PTH)](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/1099/women), [Lymphocyte percentage](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/1022/women), [Maximum calf circumference](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/30/women), [Maximum handgrip strength](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/53/women), [Mean corpuscular hemoglobin](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/104/women), [Mean corpuscular hemoglobin concentration](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/105/women), [Mean corpuscular volume](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/103/women), [Metabolic score for insulin resistance (METS-IR)](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/7082/women), [Mid-arm muscle circumference (skinfold-corrected)](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/6628/women), [Mid-thigh circumference](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/29/women), [Mid-upper arm circumference](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/28/women), [Monocyte percentage](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/1040/women), [Onodera prognostic nutritional index](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/7152/women), [Peak expiratory flow before bronchodilator](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/84/women), [Platelet count](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/107/women), [Random blood glucose](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/958/women), [Red blood cell count](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/102/women), [Red cell distribution width (RDW-CV)](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/106/women), [Resting brachial pulse pressure](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/7414/women), [Resting heart rate](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/9/women), [Serum albumin](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/123/women), [Serum C-peptide](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/847/women), [Serum chloride](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/113/women), [Serum creatinine](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/109/women), [Serum iron](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/127/women), [Serum lactate dehydrogenase](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/965/women), [Serum magnesium](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/133/women), [Serum phosphorus](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/850/women), [Serum potassium](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/112/women), [Serum sodium](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/111/women), [Serum total CO₂ (bicarbonate estimate)](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/114/women), [Serum uric acid](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/864/women), [Spot urine albumin concentration](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/1239/women), [Spot urine albumin-to-creatinine ratio](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/118/women), [Systolic blood pressure (resting mean)](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/7/women), [Thyroid-stimulating hormone](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/136/women), [Time for five rapid chair rises (5×STS)](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/911/women), [Total bilirubin](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/122/women), [Total blood homocysteine](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/960/women), [Total iron-binding capacity](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/128/women), [Total serum calcium](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/115/women), [Total serum protein](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/124/women), [Total-to-HDL cholesterol ratio](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/1226/women), [Transferrin](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/1454/women), [Transferrin saturation](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/129/women), [Triceps skinfold thickness](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/474/women), [Triglyceride–glucose index (TyG)](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/6626/women), [Triglyceride–glucose index × BMI (TyG-BMI)](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/7083/women), [Triglyceride–glucose index × waist circumference (TyG-WC)](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/7084/women), [Triglyceride–glucose index × waist-to-height ratio (TyG-WHtR)](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/7085/women), [Two-hour plasma glucose after a 75 g glucose load](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/966/women), [Uncorrected QT interval on resting ECG](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/691/women), [Visceral adiposity index (VAI)](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/6640/women), [VLDL cholesterol estimated from fasting triglycerides](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/2719/women), [Waist-to-thigh circumference ratio](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/7048/women), [Weight-adjusted waist index (WWI)](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/7052/women), [White blood cell count](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/108/women)
 
 ### Men · Supported over part of the range (4)
 
-[HDL cholesterol](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/94/men), [Serum folate](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/132/men), [Total 25-hydroxyvitamin D](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/130/men), [Waist-to-hip ratio](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/32/men)
+[HDL cholesterol](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/94/men), [Serum folate](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/132/men), [Total 25-hydroxyvitamin D](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/130/men), [Waist-to-hip ratio](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/32/men)
 
 ### Women · Supported over part of the range (9)
 
-[Fasting plasma glucose](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/85/women), [HDL cholesterol](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/94/women), [Relative fat mass from waist and height (RFM)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/6636/women), [Serum folate](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/132/women), [Serum triglycerides without a fasting requirement](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/1235/women), [Total 25-hydroxyvitamin D](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/130/women), [Waist circumference](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/20/women), [Waist-to-height ratio](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/31/women), [Waist-to-hip ratio](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#test/32/women)
+[Fasting plasma glucose](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/85/women), [HDL cholesterol](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/94/women), [Relative fat mass from waist and height (RFM)](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/6636/women), [Serum folate](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/132/women), [Serum triglycerides without a fasting requirement](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/1235/women), [Total 25-hydroxyvitamin D](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/130/women), [Waist circumference](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/20/women), [Waist-to-height ratio](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/31/women), [Waist-to-hip ratio](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/32/women)
 
 ## Evidence for each measurement
 
-**[A Body Shape Index (ABSI)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#review/6638/men)**
+**[A Body Shape Index (ABSI)](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#review/6638/men)**
 
 Lower ABSI (A Body Shape Index) was associated with longer survival, down to 0.074 m¹¹⁄⁶/kg²⁄³ in men and 0.069 m¹¹⁄⁶/kg²⁄³ in women.
 
@@ -58,7 +58,7 @@ No listed recommendation directs an increase or decrease in ABSI for community-d
 
 ---
 
-**[Absolute basophil count](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#review/967/men)**
+**[Absolute basophil count](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#review/967/men)**
 
 For absolute basophil count, survival appeared longest near 67.3 cells/µL in men. The differences on both sides were uncertain.
 
@@ -72,7 +72,7 @@ No direction of change is listed for absolute basophil count, and neither side o
 
 ---
 
-**[Absolute lymphocyte count](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#review/972/men)**
+**[Absolute lymphocyte count](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#review/972/men)**
 
 Higher lymphocyte count was associated with longer survival, up to 4,620 cells/µL in men. Higher lymphocyte count appeared to be associated with longer survival, up to 4,900 cells/µL in women. The difference between the extremes was uncertain.
 
@@ -92,7 +92,7 @@ No supported comparison or directional recommendation is supplied.
 
 ---
 
-**[Absolute monocyte count](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#review/973/men)**
+**[Absolute monocyte count](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#review/973/men)**
 
 For monocyte count, survival was longest near 520 cells/µL in men. Both lower and higher readings were associated with shorter survival. Lower monocyte count was associated with longer survival, down to 138 cells/µL in women.
 
@@ -112,7 +112,7 @@ Source #78 recommends measuring absolute monocyte count but lists no direction o
 
 ---
 
-**[Absolute neutrophil count](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#review/974/men)**
+**[Absolute neutrophil count](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#review/974/men)**
 
 Lower neutrophil count was associated with longer survival, down to 3,090 cells/µL in men and 3,020 cells/µL in women. The apparent decrease in survival below those values was uncertain.
 
@@ -132,7 +132,7 @@ Source #78 lists absolute neutrophil count for measurement but recommends no dir
 
 ---
 
-**[Albumin-adjusted serum calcium](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#review/7235/men)**
+**[Albumin-adjusted serum calcium](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#review/7235/men)**
 
 Lower albumin-adjusted serum calcium was associated with longer survival, down to 8.3 mg/dL in men and 8.7 mg/dL in women. The apparent decrease in survival below those values was uncertain.
 
@@ -152,7 +152,7 @@ No listed recommendation directs a change in albumin-adjusted serum calcium in c
 
 ---
 
-**[Alkaline phosphatase](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#review/121/men)**
+**[Alkaline phosphatase](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#review/121/men)**
 
 Lower alkaline phosphatase was associated with longer survival, down to 34.8 U/L in men and 39.1 U/L in women.
 
@@ -174,7 +174,7 @@ Neither extract recommends increasing or decreasing alkaline phosphatase over th
 
 ---
 
-**[AST-to-ALT ratio (De Ritis ratio)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#review/7075/men)**
+**[AST-to-ALT ratio (De Ritis ratio)](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#review/7075/men)**
 
 Lower AST-to-ALT ratio was associated with longer survival, down to 0.47 in men and 0.58 in women.
 
@@ -194,7 +194,7 @@ The extract provides diagnostic thresholds for AST/ALT but no recommendation to 
 
 ---
 
-**[AST-to-platelet ratio index (APRI)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#review/6610/men)**
+**[AST-to-platelet ratio index (APRI)](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#review/6610/men)**
 
 For AST-to-platelet ratio index (APRI), survival was longest near 0.33 in men. Both lower and higher readings were associated with shorter survival.
 
@@ -208,7 +208,7 @@ The extract provides diagnostic thresholds for fibrosis assessment but lists no 
 
 ---
 
-**[Blood urea nitrogen](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#review/110/men)**
+**[Blood urea nitrogen](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#review/110/men)**
 
 For blood urea nitrogen, survival was longest near 13.8 mg/dL in men. Both lower and higher readings were associated with shorter survival. Lower blood urea nitrogen was associated with longer survival, down to 14.7 mg/dL in women. The apparent decrease in survival below that value was uncertain.
 
@@ -228,7 +228,7 @@ No direction of change is listed for blood urea nitrogen itself; a filtration go
 
 ---
 
-**[Body adiposity index (BAI)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#review/7088/men)**
+**[Body adiposity index (BAI)](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#review/7088/men)**
 
 For body adiposity index, survival was longest near 26.4% in men and 35.3% in women. Both lower and higher readings were associated with shorter survival.
 
@@ -248,7 +248,7 @@ No listed direction recommends increasing or decreasing body adiposity index in 
 
 ---
 
-**[Body mass index](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#review/27/men)**
+**[Body mass index](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#review/27/men)**
 
 Higher body mass index was associated with longer survival, up to 29.6 kg/m² in men and 24.5 kg/m² in women. The apparent decrease in survival above those values was uncertain.
 
@@ -272,7 +272,7 @@ WCRF recommends staying toward the lower end of 18.5–24.9 kg/m², opposing the
 
 ---
 
-**[Body weight](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#review/19/men)**
+**[Body weight](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#review/19/men)**
 
 For body weight, survival was longest near 92.8 kg in men. Both lower and higher readings were associated with shorter survival. Higher body weight was associated with longer survival, up to 62.5 kg in women. The apparent decrease in survival above that value was uncertain.
 
@@ -294,7 +294,7 @@ The supported rising arm up to 62.453 kg includes weight gain in adults already 
 
 ---
 
-**[C-reactive protein](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#review/1125/men)**
+**[C-reactive protein](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#review/1125/men)**
 
 Lower C-reactive protein was associated with longer survival, down to 0.2 mg/L in men and 3 mg/L in women.
 
@@ -314,7 +314,7 @@ The extract recommends measuring CRP but lists no direction of change for CRP le
 
 ---
 
-**[Calculated LDL cholesterol (Friedewald)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#review/93/men)**
+**[Calculated LDL cholesterol (Friedewald)](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#review/93/men)**
 
 Higher LDL cholesterol estimated by the Friedewald equation was associated with longer survival, up to 238 mg/dL in men and 234 mg/dL in women. The apparent decrease in survival above 234 mg/dL in women was uncertain.
 
@@ -338,7 +338,7 @@ The primary prevention LDL goals below 160, 140 and 120 mg/dL favor lowering LDL
 
 ---
 
-**[Calculated LDL cholesterol (Martin–Hopkins)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#review/1229/men)**
+**[Calculated LDL cholesterol (Martin–Hopkins)](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#review/1229/men)**
 
 Higher LDL cholesterol estimated by the Martin–Hopkins equation was associated with longer survival, up to 231 mg/dL in men and 262 mg/dL in women. The apparent decrease in survival above 231 mg/dL in men was uncertain.
 
@@ -362,7 +362,7 @@ Primary prevention goals below 160, 140 or 120 mg/dL recommend lowering LDL with
 
 ---
 
-**[Calculated LDL cholesterol (Sampson, NIH equation 2)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#review/1230/men)**
+**[Calculated LDL cholesterol (Sampson, NIH equation 2)](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#review/1230/men)**
 
 Higher LDL cholesterol estimated by the Sampson equation was associated with longer survival, up to 231 mg/dL in men and 236 mg/dL in women. The apparent decrease in survival above those values was uncertain.
 
@@ -386,7 +386,7 @@ The primary prevention LDL-C goals below 160, 140 and 120 mg/dL recommend loweri
 
 ---
 
-**[Combined handgrip strength (sum of both hand maxima)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#review/7074/men)**
+**[Combined handgrip strength (sum of both hand maxima)](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#review/7074/men)**
 
 For combined grip strength (sum of each hand’s best effort), survival appeared longest near 97.4 kgf in men. The differences on both sides were uncertain.
 
@@ -402,7 +402,7 @@ Neither side of the men's curve has a supported comparison, so no recommendation
 
 ---
 
-**[Conicity index](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#review/6639/men)**
+**[Conicity index](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#review/6639/men)**
 
 Lower conicity index was associated with longer survival, down to 1.4 in men. The apparent decrease in survival below that value was uncertain. Lower conicity index appeared to be associated with longer survival, down to 1.1 in women. The difference between the extremes was uncertain.
 
@@ -422,7 +422,7 @@ There are no supported survival comparisons and no listed direction of change.
 
 ---
 
-**[Controlling Nutritional Status (CONUT) score](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#review/7483/men)**
+**[Controlling Nutritional Status (CONUT) score](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#review/7483/men)**
 
 Lower CONUT score was associated with longer survival, down to 0 points in men. Lower CONUT score appeared to be associated with longer survival, down to 0 points in women. The difference between the extremes was uncertain.
 
@@ -442,7 +442,7 @@ No supported comparison or recommendation to change the CONUT score is listed.
 
 ---
 
-**[Diastolic blood pressure (resting mean)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#review/8/men)**
+**[Diastolic blood pressure (resting mean)](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#review/8/men)**
 
 Lower resting diastolic blood pressure was associated with longer survival, down to 79 mmHg in men. The apparent decrease in survival below that value was uncertain. For resting diastolic blood pressure, survival was longest near 80 mmHg in women. Both lower and higher readings were associated with shorter survival.
 
@@ -468,7 +468,7 @@ The only listed direction, #31, requires diagnosed hypertension, which is not es
 
 ---
 
-**[ECG PR interval (PQ interval)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#review/682/men)**
+**[ECG PR interval (PQ interval)](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#review/682/men)**
 
 For PR interval, survival was longest near 170 ms in men. Both lower and higher readings were associated with shorter survival. Longer PR interval was associated with longer survival, up to 157 ms in women. The apparent decrease in survival above that value was uncertain.
 
@@ -488,7 +488,7 @@ The athlete screening extract gives no recommendation to lengthen or shorten the
 
 ---
 
-**[Erythrocyte sedimentation rate](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#review/135/men)**
+**[Erythrocyte sedimentation rate](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#review/135/men)**
 
 Lower erythrocyte sedimentation rate was associated with longer survival, down to 1 mm/h in men and 10.5 mm/h in women. The apparent decrease in survival below 10.5 mm/h in women was uncertain.
 
@@ -508,7 +508,7 @@ No listed recommendation specifies a direction of change in ESR for women.
 
 ---
 
-**[Fasting insulin](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#review/951/women)**
+**[Fasting insulin](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#review/951/women)**
 
 Lower fasting insulin was associated with longer survival, down to 3.8 µIU/mL in women.
 
@@ -522,7 +522,7 @@ No listed recommendation specifies a direction of change for fasting insulin.
 
 ---
 
-**[Fasting plasma glucose](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#review/85/women)**
+**[Fasting plasma glucose](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#review/85/women)**
 
 Lower fasting glucose was associated with longer survival, down to 75.6 mg/dL in women.
 
@@ -538,7 +538,7 @@ Promoting fasting glucose below 100 mg/dL in older adults agrees with the suppor
 
 ---
 
-**[Fat-free mass index from relative fat mass (RFM)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#review/36/men)**
+**[Fat-free mass index from relative fat mass (RFM)](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#review/36/men)**
 
 Higher estimated fat-free mass index was associated with longer survival, up to 19.4 kg/m² in men and 16.9 kg/m² in women. The apparent decrease in survival above those values was uncertain.
 
@@ -558,7 +558,7 @@ No listed direction recommends increasing or decreasing estimated FFMI in women.
 
 ---
 
-**[Fatty Liver Index (FLI)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#review/7077/men)**
+**[Fatty Liver Index (FLI)](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#review/7077/men)**
 
 For Fatty Liver Index, survival was longest near 63 points in men. Both lower and higher readings were associated with shorter survival. Lower Fatty Liver Index was associated with longer survival, down to 34.8 points in women. The apparent decrease in survival below that value was uncertain.
 
@@ -580,7 +580,7 @@ Recommendation #36 requires diagnosed MASLD, which the Fatty Liver Index alone c
 
 ---
 
-**[Ferritin](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#review/126/men)**
+**[Ferritin](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#review/126/men)**
 
 Lower ferritin was associated with longer survival, down to 245 ng/mL in men and 5.1 ng/mL in women. The apparent decrease in survival below 245 ng/mL in men was uncertain.
 
@@ -604,7 +604,7 @@ Correcting iron deficiency raises ferritin below 15 ng/mL, opposing the supporte
 
 ---
 
-**[FEV₁/FVC ratio at baseline](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#review/83/men)**
+**[FEV₁/FVC ratio at baseline](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#review/83/men)**
 
 Higher pre-bronchodilator FEV₁/FVC was associated with longer survival, up to 0.8 in men. The apparent decrease in survival above that value was uncertain. For pre-bronchodilator FEV₁/FVC, survival appeared longest near 0.83 in women. The differences on both sides were uncertain.
 
@@ -624,7 +624,7 @@ Neither side of the survival curve is supported, and no direction of change is l
 
 ---
 
-**[First-morning urine albumin](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#review/1275/men)**
+**[First-morning urine albumin](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#review/1275/men)**
 
 Lower first-morning urine albumin concentration was associated with longer survival, down to 0.8 mg/L in men.
 
@@ -640,7 +640,7 @@ No direction of change is listed for first-morning urine albumin concentration a
 
 ---
 
-**[Forced expiratory volume in one second (FEV₁, best baseline value)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#review/81/men)**
+**[Forced expiratory volume in one second (FEV₁, best baseline value)](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#review/81/men)**
 
 Higher baseline FEV₁ was associated with longer survival, up to 4.4 L in men and 2.9 L in women. The apparent decrease in survival above those values was uncertain.
 
@@ -662,7 +662,7 @@ The only direction concerns recovery of lung function in asthma, which is not es
 
 ---
 
-**[Forced vital capacity (best baseline value)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#review/82/men)**
+**[Forced vital capacity (best baseline value)](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#review/82/men)**
 
 Higher baseline forced vital capacity was associated with longer survival, up to 6.1 L in men and 4.2 L in women.
 
@@ -682,7 +682,7 @@ No listed recommendation directs an increase or decrease in baseline forced vita
 
 ---
 
-**[Frontal QRS axis on ECG](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#review/692/men)**
+**[Frontal QRS axis on ECG](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#review/692/men)**
 
 Higher frontal QRS axis was associated with longer survival, up to 38° in men. The apparent decrease in survival above that value was uncertain. For frontal QRS axis, survival was longest near 44° in women. Both lower and higher readings were associated with shorter survival.
 
@@ -702,7 +702,7 @@ The athlete screening extract gives no recommendation to increase or decrease fr
 
 ---
 
-**[Gamma-glutamyl transferase](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#review/125/men)**
+**[Gamma-glutamyl transferase](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#review/125/men)**
 
 Lower gamma-glutamyl transferase (GGT) was associated with longer survival, down to 9.9 U/L in men and 7.7 U/L in women.
 
@@ -722,7 +722,7 @@ Source #78 lists GGT for monitoring but recommends neither increasing nor decrea
 
 ---
 
-**[Geriatric Nutritional Risk Index (Lorentz reference weight)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#review/7482/men)**
+**[Geriatric Nutritional Risk Index (Lorentz reference weight)](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#review/7482/men)**
 
 Higher Geriatric Nutritional Risk Index was associated with longer survival, up to 119 points in men and 111 points in women. The apparent decrease in survival above 111 points in women was uncertain.
 
@@ -742,7 +742,7 @@ No direction of change is listed for GNRI; routine malnutrition screening does n
 
 ---
 
-**[Geriatric Nutritional Risk Index with BMI 22 as reference](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#review/7569/men)**
+**[Geriatric Nutritional Risk Index with BMI 22 as reference](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#review/7569/men)**
 
 Higher Geriatric Nutritional Risk Index (BMI 22 reference) was associated with longer survival, up to 119 points in men and 111 points in women. The apparent decrease in survival above 111 points in women was uncertain.
 
@@ -762,7 +762,7 @@ Source 8 recommends screening for malnutrition, not increasing or decreasing GNR
 
 ---
 
-**[HDL cholesterol](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#review/94/men)**
+**[HDL cholesterol](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#review/94/men)**
 
 For HDL cholesterol, survival was longest near 46 mg/dL in men and 65 mg/dL in women. Both lower and higher readings were associated with shorter survival.
 
@@ -784,7 +784,7 @@ The goal of HDL at least 40 mg/dL aligns with the supported increase from 25.504
 
 ---
 
-**[Heart rate variability (low-frequency power)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#review/6466/women)**
+**[Heart rate variability (low-frequency power)](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#review/6466/women)**
 
 For low-frequency power of resting heart rate variability, survival appeared longest near 227 ms² in women with chronic heart failure. The differences on both sides were uncertain.
 
@@ -800,7 +800,7 @@ Neither extract recommends a direction of change in resting low-frequency power,
 
 ---
 
-**[Heart rate–corrected QT interval (Bazett)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#review/545/men)**
+**[Heart rate–corrected QT interval (Bazett)](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#review/545/men)**
 
 Shorter Bazett-corrected QT interval was associated with longer survival, down to 375 ms in men and 391 ms in women.
 
@@ -820,7 +820,7 @@ The athlete screening extract gives no recommendation to shorten or lengthen QTc
 
 ---
 
-**[Hematocrit](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#review/101/men)**
+**[Hematocrit](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#review/101/men)**
 
 For hematocrit, survival was longest near 44.7% in men and 40.1% in women. Both lower and higher readings were associated with shorter survival.
 
@@ -840,7 +840,7 @@ No direction of hematocrit change is listed; the complete blood count recommenda
 
 ---
 
-**[Hemoglobin](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#review/100/men)**
+**[Hemoglobin](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#review/100/men)**
 
 For hemoglobin, survival was longest near 15.8 g/dL in men and 14 g/dL in women. Both lower and higher readings were associated with shorter survival.
 
@@ -860,7 +860,7 @@ The extract recommends measuring hemoglobin but lists no direction of change for
 
 ---
 
-**[Hemoglobin A1c](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#review/87/men)**
+**[Hemoglobin A1c](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#review/87/men)**
 
 Lower HbA1c was associated with longer survival, down to 5.4% in men and 4.7% in women. The apparent decrease in survival below those values was uncertain.
 
@@ -882,7 +882,7 @@ The HbA1c goal below 7% applies to nonpregnant adults with diabetes, a diagnosis
 
 ---
 
-**[Hip circumference](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#review/21/men)**
+**[Hip circumference](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#review/21/men)**
 
 For hip circumference, survival was longest near 101 cm in men. Both lower and higher readings were associated with shorter survival. Larger hip circumference was associated with longer survival, up to 106 cm in women. The apparent decrease in survival above that value was uncertain.
 
@@ -902,7 +902,7 @@ No listed recommendation directs an increase or decrease in hip circumference; s
 
 ---
 
-**[Insulin resistance from fasting glucose and insulin (HOMA-IR)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#review/6603/women)**
+**[Insulin resistance from fasting glucose and insulin (HOMA-IR)](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#review/6603/women)**
 
 Lower HOMA-IR was associated with longer survival, down to 0.81 in women.
 
@@ -916,7 +916,7 @@ The extract supports HOMA-IR assessment but lists no direction of change for the
 
 ---
 
-**[Intact parathyroid hormone (PTH)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#review/1099/women)**
+**[Intact parathyroid hormone (PTH)](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#review/1099/women)**
 
 Lower parathyroid hormone was associated with longer survival, down to 16.3 pg/mL in women.
 
@@ -930,7 +930,7 @@ Source #31 lists parathyroid hormone testing but recommends no direction of chan
 
 ---
 
-**[Lymphocyte percentage](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#review/1022/men)**
+**[Lymphocyte percentage](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#review/1022/men)**
 
 Higher lymphocyte percentage was associated with longer survival, up to 35.6% in men and 34.6% in women. The apparent decrease in survival above those values was uncertain.
 
@@ -950,7 +950,7 @@ No direction of change is listed for lymphocyte percentage; document 41 recommen
 
 ---
 
-**[Maximum calf circumference](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#review/30/men)**
+**[Maximum calf circumference](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#review/30/men)**
 
 For calf circumference, survival was longest near 41.1 cm in men. Both lower and higher readings were associated with shorter survival. Larger calf circumference was associated with longer survival, up to 48 cm in women. The apparent decrease in survival above that value was uncertain.
 
@@ -970,7 +970,7 @@ The extract permits calf circumference as a proxy for muscle mass but lists no d
 
 ---
 
-**[Maximum handgrip strength](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#review/53/men)**
+**[Maximum handgrip strength](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#review/53/men)**
 
 Higher grip strength was associated with longer survival, up to 50.7 kgf in men and 40.4 kgf in women. The apparent decrease in survival above 50.7 kgf in men was uncertain.
 
@@ -992,7 +992,7 @@ Recommendation #17 targets older adults at risk of falls, a condition not establ
 
 ---
 
-**[Mean corpuscular hemoglobin](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#review/104/men)**
+**[Mean corpuscular hemoglobin](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#review/104/men)**
 
 For mean cell hemoglobin, survival was longest near 31.1 pg in men and 28.9 pg in women. Both lower and higher readings were associated with shorter survival.
 
@@ -1012,7 +1012,7 @@ Source 78 lists MCH for measurement but gives no direction to increase or decrea
 
 ---
 
-**[Mean corpuscular hemoglobin concentration](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#review/105/men)**
+**[Mean corpuscular hemoglobin concentration](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#review/105/men)**
 
 Higher mean cell hemoglobin concentration was associated with longer survival, up to 34.9 g/dL in men and 34.8 g/dL in women. The apparent decrease in survival above those values was uncertain.
 
@@ -1032,7 +1032,7 @@ No listed recommendation directs an increase or decrease in mean cell hemoglobin
 
 ---
 
-**[Mean corpuscular volume](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#review/103/men)**
+**[Mean corpuscular volume](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#review/103/men)**
 
 For mean cell volume, survival was longest near 90.4 fL in men and 88.4 fL in women. Both lower and higher readings were associated with shorter survival.
 
@@ -1052,7 +1052,7 @@ Source 78 recommends measuring MCV but lists no direction of change.
 
 ---
 
-**[Metabolic score for insulin resistance (METS-IR)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#review/7082/men)**
+**[Metabolic score for insulin resistance (METS-IR)](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#review/7082/men)**
 
 For metabolic score for insulin resistance (METS-IR), survival was longest near 45.1 in men. Both lower and higher readings were associated with shorter survival. Higher metabolic score for insulin resistance (METS-IR) was associated with longer survival, up to 41.7 in women. The apparent decrease in survival above that value was uncertain.
 
@@ -1072,7 +1072,7 @@ No listed recommendation specifies a direction of change for METS-IR.
 
 ---
 
-**[Mid-arm muscle circumference (skinfold-corrected)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#review/6628/men)**
+**[Mid-arm muscle circumference (skinfold-corrected)](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#review/6628/men)**
 
 Larger skinfold-corrected mid-arm muscle circumference was associated with longer survival, up to 32.3 cm in men. The apparent decrease in survival above that value was uncertain. For skinfold-corrected mid-arm muscle circumference, survival was longest near 23.4 cm in women. Both lower and higher readings were associated with shorter survival.
 
@@ -1092,7 +1092,7 @@ Source 79 discusses assessing muscle quantity but lists no direction of change f
 
 ---
 
-**[Mid-thigh circumference](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#review/29/men)**
+**[Mid-thigh circumference](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#review/29/men)**
 
 For thigh circumference, survival was longest near 54 cm in men. Both lower and higher readings were associated with shorter survival. Larger thigh circumference was associated with longer survival, up to 51.4 cm in women. The apparent decrease in survival above that value was uncertain.
 
@@ -1112,7 +1112,7 @@ Source #99 suggests tracking thigh girth in women but does not recommend increas
 
 ---
 
-**[Mid-upper arm circumference](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#review/28/men)**
+**[Mid-upper arm circumference](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#review/28/men)**
 
 For upper arm circumference, survival was longest near 35 cm in men and 33.2 cm in women. Both lower and higher readings were associated with shorter survival.
 
@@ -1132,7 +1132,7 @@ No listed direction recommends increasing or decreasing upper arm circumference;
 
 ---
 
-**[Monocyte percentage](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#review/1040/men)**
+**[Monocyte percentage](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#review/1040/men)**
 
 For monocyte percentage, survival was longest near 8% in men and 7.8% in women. Both lower and higher readings were associated with shorter survival.
 
@@ -1152,7 +1152,7 @@ Source 41 recommends measuring a blood count with differential but lists no dire
 
 ---
 
-**[Non-HDL cholesterol](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#review/96/men)**
+**[Non-HDL cholesterol](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#review/96/men)**
 
 Higher non-HDL cholesterol was associated with longer survival, up to 162 mg/dL in men and 195 mg/dL in women. The apparent decrease in survival above those values was uncertain.
 
@@ -1176,7 +1176,7 @@ The primary prevention goals below 190, 170 and 150 mg/dL favor lowering non-HDL
 
 ---
 
-**[Onodera prognostic nutritional index](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#review/7152/men)**
+**[Onodera prognostic nutritional index](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#review/7152/men)**
 
 Higher Onodera nutritional index was associated with longer survival, up to 56.4 points in men and 53.3 points in women. The apparent decrease in survival above those values was uncertain.
 
@@ -1196,7 +1196,7 @@ The extract recommends malnutrition screening but lists no direction of change f
 
 ---
 
-**[Peak expiratory flow before bronchodilator](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#review/84/men)**
+**[Peak expiratory flow before bronchodilator](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#review/84/men)**
 
 Higher peak expiratory flow was associated with longer survival, up to 762 L/min in men and 546 L/min in women.
 
@@ -1218,7 +1218,7 @@ The asthma-specific recovery goal requires asthma and reduced lung function, nei
 
 ---
 
-**[Platelet count](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#review/107/men)**
+**[Platelet count](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#review/107/men)**
 
 For platelet count, survival was longest near 265,000 cells/µL in men. Both lower and higher readings were associated with shorter survival. Higher platelet count was associated with longer survival, up to 246,000 cells/µL in women. The apparent decrease in survival above that value was uncertain.
 
@@ -1238,7 +1238,7 @@ No direction of change for platelet count is listed; the cognitive evaluation re
 
 ---
 
-**[Prothrombin time](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#review/1064/men)**
+**[Prothrombin time](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#review/1064/men)**
 
 Shorter prothrombin time appeared to be associated with longer survival, down to 9.7 s in hospitalized men. The difference between the extremes was uncertain.
 
@@ -1252,7 +1252,7 @@ No supported interval or applicable direction of change is supplied; context #24
 
 ---
 
-**[QRS duration on resting ECG](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#review/690/men)**
+**[QRS duration on resting ECG](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#review/690/men)**
 
 For QRS duration, survival appeared longest near 86 ms in men. The differences on both sides were uncertain.
 
@@ -1266,7 +1266,7 @@ Neither side of the survival curve is supported, and the athlete screening extra
 
 ---
 
-**[Random blood glucose](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#review/958/men)**
+**[Random blood glucose](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#review/958/men)**
 
 For serum glucose without a fasting requirement, survival was longest near 102 mg/dL in men. Both lower and higher readings were associated with shorter survival. Lower serum glucose without a fasting requirement was associated with longer survival, down to 75 mg/dL in women.
 
@@ -1290,7 +1290,7 @@ No applicable direction is listed for untimed serum glucose, and hypoglycemia tr
 
 ---
 
-**[Red blood cell count](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#review/102/men)**
+**[Red blood cell count](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#review/102/men)**
 
 For red cell count, survival was longest near 5.1 million cells/µL in men. Both lower and higher readings were associated with shorter survival. Higher red cell count was associated with longer survival, up to 4.4 million cells/µL in women. The apparent decrease in survival above that value was uncertain.
 
@@ -1310,7 +1310,7 @@ The extract recommends measuring red cell count but lists no direction of change
 
 ---
 
-**[Red cell distribution width (RDW-CV)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#review/106/men)**
+**[Red cell distribution width (RDW-CV)](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#review/106/men)**
 
 Lower red cell distribution width was associated with longer survival, down to 11.5% in men and 11.4% in women.
 
@@ -1330,7 +1330,7 @@ The extract lists RDW as a required measurement but gives no direction of change
 
 ---
 
-**[Relative fat mass from waist and height (RFM)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#review/6636/men)**
+**[Relative fat mass from waist and height (RFM)](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#review/6636/men)**
 
 For relative fat mass estimated from waist and height, survival was longest near 30.2% in men. Both lower and higher readings were associated with shorter survival. Lower relative fat mass estimated from waist and height was associated with longer survival, down to 40.9% in women. The apparent decrease in survival below that value was uncertain.
 
@@ -1354,7 +1354,7 @@ NICE recommends reducing relative fat mass below 36%, agreeing with the supporte
 
 ---
 
-**[Resting brachial pulse pressure](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#review/7414/men)**
+**[Resting brachial pulse pressure](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#review/7414/men)**
 
 For pulse pressure, survival appeared longest near 46.4 mmHg in men. The differences on both sides were uncertain. Lower pulse pressure was associated with longer survival, down to 44.9 mmHg in women. The apparent decrease in survival below that value was uncertain.
 
@@ -1376,7 +1376,7 @@ The extracts give no independent direction of change for pulse pressure; treatme
 
 ---
 
-**[Resting heart rate](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#review/9/men)**
+**[Resting heart rate](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#review/9/men)**
 
 Lower resting heart rate was associated with longer survival, down to 48 bpm in men and 51 bpm in women.
 
@@ -1398,7 +1398,7 @@ No listed direction recommends changing resting heart rate in community women.
 
 ---
 
-**[Resting heart rate variability over five minutes (RMSSD)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#review/6462/men)**
+**[Resting heart rate variability over five minutes (RMSSD)](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#review/6462/men)**
 
 Higher resting heart rate variability (RMSSD over five minutes) was associated with longer survival, up to 65.8 ms in men with chronic heart failure.
 
@@ -1414,7 +1414,7 @@ Neither extract recommends increasing or decreasing five-minute resting RMSSD in
 
 ---
 
-**[Resting heart rate variability over five minutes (SDNN)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#review/13/men)**
+**[Resting heart rate variability over five minutes (SDNN)](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#review/13/men)**
 
 Higher resting heart rate variability (SDNN over five minutes) was associated with longer survival, up to 75.9 ms in men with chronic heart failure.
 
@@ -1430,7 +1430,7 @@ Neither extract lists a direction of change for five-minute resting SDNN in men 
 
 ---
 
-**[Serum albumin](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#review/123/men)**
+**[Serum albumin](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#review/123/men)**
 
 Higher serum albumin was associated with longer survival, up to 4.5 g/dL in men and 5.2 g/dL in women. The apparent decrease in survival above 4.5 g/dL in men was uncertain.
 
@@ -1450,7 +1450,7 @@ Source #78 lists albumin for monitoring but recommends no direction of change.
 
 ---
 
-**[Serum C-peptide](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#review/847/men)**
+**[Serum C-peptide](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#review/847/men)**
 
 Higher serum C-peptide was associated with longer survival, up to 0.9 nmol/L in men. The apparent decrease in survival above that value was uncertain. Lower serum C-peptide was associated with longer survival, down to 0.18 nmol/L in women.
 
@@ -1470,7 +1470,7 @@ No listed recommendation specifies a direction of change for serum C-peptide.
 
 ---
 
-**[Serum chloride](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#review/113/men)**
+**[Serum chloride](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#review/113/men)**
 
 Higher serum chloride was associated with longer survival, up to 104 mmol/L in men. The apparent decrease in survival above that value was uncertain. For serum chloride, survival was longest near 105 mmol/L in women. Both lower and higher readings were associated with shorter survival.
 
@@ -1490,7 +1490,7 @@ No listed recommendation directs a change in serum chloride in community-dwellin
 
 ---
 
-**[Serum creatinine](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#review/109/men)**
+**[Serum creatinine](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#review/109/men)**
 
 Lower serum creatinine was associated with longer survival, down to 1 mg/dL in men and 0.7 mg/dL in women. The apparent decrease in survival below those values was uncertain.
 
@@ -1512,7 +1512,7 @@ Neither extract lists a direction of change for serum creatinine concentration i
 
 ---
 
-**[Serum folate](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#review/132/men)**
+**[Serum folate](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#review/132/men)**
 
 Higher serum folate was associated with longer survival, up to 61.1 nmol/L in men and 83.9 nmol/L in women. The apparent decrease in survival above those values was uncertain.
 
@@ -1536,7 +1536,7 @@ Correcting folate deficiency in older people supports raising low serum folate w
 
 ---
 
-**[Serum iron](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#review/127/men)**
+**[Serum iron](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#review/127/men)**
 
 For serum iron, survival was longest near 128 µg/dL in men and 107 µg/dL in women. Both lower and higher readings were associated with shorter survival.
 
@@ -1556,7 +1556,7 @@ The extract recommends measuring serum iron but lists no direction of change for
 
 ---
 
-**[Serum lactate dehydrogenase](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#review/965/men)**
+**[Serum lactate dehydrogenase](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#review/965/men)**
 
 Lower lactate dehydrogenase was associated with longer survival, down to 78.5 U/L in men and 86.9 U/L in women.
 
@@ -1576,7 +1576,7 @@ No listed recommendation specifies raising or lowering LDH in women.
 
 ---
 
-**[Serum magnesium](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#review/133/men)**
+**[Serum magnesium](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#review/133/men)**
 
 Higher magnesium was associated with longer survival, up to 2.4 mg/dL in men and 2.2 mg/dL in women. The apparent decrease in survival above 2.2 mg/dL in women was uncertain.
 
@@ -1596,7 +1596,7 @@ No listed recommendation directs a change in serum magnesium for community-dwell
 
 ---
 
-**[Serum phosphorus](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#review/850/men)**
+**[Serum phosphorus](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#review/850/men)**
 
 Lower serum phosphorus was associated with longer survival, down to 3.4 mg/dL in men and 3.6 mg/dL in women. The apparent decrease in survival below those values was uncertain.
 
@@ -1616,7 +1616,7 @@ No applicable recommendation specifies a direction of change in serum phosphorus
 
 ---
 
-**[Serum potassium](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#review/112/men)**
+**[Serum potassium](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#review/112/men)**
 
 For serum potassium, survival was longest near 4 mmol/L in men. Both lower and higher readings were associated with shorter survival. Lower serum potassium was associated with longer survival, down to 3.9 mmol/L in women. The apparent decrease in survival below that value was uncertain.
 
@@ -1638,7 +1638,7 @@ The KDIGO recommendation requires chronic kidney disease and potassium above 5.5
 
 ---
 
-**[Serum sodium](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#review/111/men)**
+**[Serum sodium](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#review/111/men)**
 
 Higher serum sodium was associated with longer survival, up to 140 mmol/L in men and 142 mmol/L in women. The apparent decrease in survival above those values was uncertain.
 
@@ -1658,7 +1658,7 @@ No listed recommendation directs a change in serum sodium concentration in commu
 
 ---
 
-**[Serum total CO₂ (bicarbonate estimate)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#review/114/men)**
+**[Serum total CO₂ (bicarbonate estimate)](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#review/114/men)**
 
 For bicarbonate, survival appeared longest near 23.9 mmol/L in men. The differences on both sides were uncertain. Higher bicarbonate was associated with longer survival, up to 34.9 mmol/L in women. The apparent decrease in survival above that value was uncertain.
 
@@ -1680,7 +1680,7 @@ The CKD acidosis threshold is below the supported interval, and neither the requ
 
 ---
 
-**[Serum triglycerides without a fasting requirement](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#review/1235/women)**
+**[Serum triglycerides without a fasting requirement](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#review/1235/women)**
 
 Lower triglyceride concentration measured without a fasting requirement was associated with longer survival, down to 52.4 mg/dL in women.
 
@@ -1696,7 +1696,7 @@ The nonfasting prevention goal below 175 mg/dL supports lowering triglycerides f
 
 ---
 
-**[Serum uric acid](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#review/864/men)**
+**[Serum uric acid](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#review/864/men)**
 
 For serum urate, survival was longest near 6 mg/dL in men. Both lower and higher readings were associated with shorter survival. Lower serum urate was associated with longer survival, down to 2.3 mg/dL in women.
 
@@ -1718,7 +1718,7 @@ Recommendation #34 requires chronic kidney disease with symptomatic hyperuricemi
 
 ---
 
-**[Simple visual reaction time](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#review/165/men)**
+**[Simple visual reaction time](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#review/165/men)**
 
 Shorter visual reaction time was associated with longer survival, down to 175 ms in men.
 
@@ -1732,7 +1732,7 @@ Source 91 describes response-speed testing and protocol differences but lists no
 
 ---
 
-**[Spot urine albumin concentration](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#review/1239/men)**
+**[Spot urine albumin concentration](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#review/1239/men)**
 
 Lower spot urine albumin concentration was associated with longer survival, down to 0.4 mg/L in men and women.
 
@@ -1754,7 +1754,7 @@ No direction of change is listed for spot urine albumin concentration alone; the
 
 ---
 
-**[Spot urine albumin-to-creatinine ratio](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#review/118/men)**
+**[Spot urine albumin-to-creatinine ratio](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#review/118/men)**
 
 Lower spot urine albumin-to-creatinine ratio was associated with longer survival, down to 0.61 mg/g in men and 0.45 mg/g in women.
 
@@ -1776,7 +1776,7 @@ The supported range overlaps 300 mg/g and above, but the reduction recommendatio
 
 ---
 
-**[Suprailiac skinfold](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#review/447/men)**
+**[Suprailiac skinfold](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#review/447/men)**
 
 Higher suprailiac skinfold thickness was associated with longer survival, up to 31.4 mm in men. The apparent decrease in survival above that value was uncertain.
 
@@ -1790,7 +1790,7 @@ The caliper extract describes monitoring body fat but lists no recommended direc
 
 ---
 
-**[Systolic blood pressure (resting mean)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#review/7/men)**
+**[Systolic blood pressure (resting mean)](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#review/7/men)**
 
 For resting systolic blood pressure, survival was longest near 120 mmHg in men. Both lower and higher readings were associated with shorter survival. Lower resting systolic blood pressure was associated with longer survival, down to 135 mmHg in women. The apparent decrease in survival below that value was uncertain.
 
@@ -1816,7 +1816,7 @@ For resting systolic blood pressure, survival was longest near 120 mmHg in men. 
 
 ---
 
-**[Thyroid-stimulating hormone](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#review/136/women)**
+**[Thyroid-stimulating hormone](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#review/136/women)**
 
 Lower TSH was associated with longer survival, down to 0.011 mIU/L in women.
 
@@ -1830,7 +1830,7 @@ The supplied extract lists TSH for testing but gives no recommendation to raise 
 
 ---
 
-**[Time for five rapid chair rises (5×STS)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#review/911/women)**
+**[Time for five rapid chair rises (5×STS)](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#review/911/women)**
 
 Shorter time to stand from a chair five times was associated with longer survival, down to 5.3 s in women.
 
@@ -1844,7 +1844,7 @@ The extract describes a five-rise test but lists no recommendation to increase o
 
 ---
 
-**[Total 25-hydroxyvitamin D](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#review/130/men)**
+**[Total 25-hydroxyvitamin D](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#review/130/men)**
 
 Higher 25-hydroxyvitamin D was associated with longer survival, up to 62.4 nmol/L in men and 95.6 nmol/L in women. The apparent decrease in survival above those values was uncertain.
 
@@ -1868,7 +1868,7 @@ Land recommends raising low vitamin D levels, consistent with the supported incr
 
 ---
 
-**[Total bilirubin](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#review/122/men)**
+**[Total bilirubin](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#review/122/men)**
 
 Higher bilirubin was associated with longer survival, up to 0.82 mg/dL in men. The apparent decrease in survival above that value was uncertain. For bilirubin, survival was longest near 0.75 mg/dL in women. Both lower and higher readings were associated with shorter survival.
 
@@ -1888,7 +1888,7 @@ The extract lists bilirubin testing but recommends neither increasing nor decrea
 
 ---
 
-**[Total blood homocysteine](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#review/960/men)**
+**[Total blood homocysteine](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#review/960/men)**
 
 Lower homocysteine was associated with longer survival, down to 5.1 µmol/L in men and 4.4 µmol/L in women.
 
@@ -1908,7 +1908,7 @@ No listed recommendation specifies raising or lowering homocysteine.
 
 ---
 
-**[Total cholesterol](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#review/95/men)**
+**[Total cholesterol](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#review/95/men)**
 
 Higher total cholesterol was associated with longer survival, up to 201 mg/dL in men and 254 mg/dL in women. The apparent decrease in survival above those values was uncertain.
 
@@ -1932,7 +1932,7 @@ The prevention goal of untreated total cholesterol below 200 mg/dL opposes the s
 
 ---
 
-**[Total iron-binding capacity](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#review/128/men)**
+**[Total iron-binding capacity](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#review/128/men)**
 
 Higher total iron-binding capacity was associated with longer survival, up to 357 µg/dL in men. The apparent decrease in survival above that value was uncertain. For total iron-binding capacity, survival appeared longest near 382 µg/dL in women. The differences on both sides were uncertain.
 
@@ -1952,7 +1952,7 @@ No direction of change is listed, and neither side of the survival curve is supp
 
 ---
 
-**[Total serum calcium](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#review/115/men)**
+**[Total serum calcium](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#review/115/men)**
 
 Higher serum calcium was associated with longer survival, up to 9.3 mg/dL in men. The apparent decrease in survival above that value was uncertain. For serum calcium, survival was longest near 9.5 mg/dL in women. Both lower and higher readings were associated with shorter survival.
 
@@ -1972,7 +1972,7 @@ No listed recommendation directs a change in serum calcium for community-dwellin
 
 ---
 
-**[Total serum protein](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#review/124/men)**
+**[Total serum protein](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#review/124/men)**
 
 For total protein, survival was longest near 7.2 g/dL in men and 7 g/dL in women. Both lower and higher readings were associated with shorter survival.
 
@@ -1992,7 +1992,7 @@ The extract lists no recommendation to raise or lower total protein.
 
 ---
 
-**[Total-to-HDL cholesterol ratio](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#review/1226/men)**
+**[Total-to-HDL cholesterol ratio](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#review/1226/men)**
 
 Higher total-to-HDL cholesterol ratio was associated with longer survival, up to 4.5 in men and 3.4 in women. The apparent decrease in survival above those values was uncertain.
 
@@ -2012,7 +2012,7 @@ The extract specifies the total-to-HDL cholesterol ratio for risk assessment but
 
 ---
 
-**[Transferrin](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#review/1454/women)**
+**[Transferrin](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#review/1454/women)**
 
 Higher transferrin was associated with longer survival, up to 310 mg/dL in hospitalized women. The apparent decrease in survival above that value was uncertain.
 
@@ -2026,7 +2026,7 @@ Source 78 recommends measuring transferrin but lists no direction of change over
 
 ---
 
-**[Transferrin saturation](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#review/129/men)**
+**[Transferrin saturation](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#review/129/men)**
 
 For transferrin saturation, survival was longest near 33.3% in men and 31.6% in women. Both lower and higher readings were associated with shorter survival.
 
@@ -2046,7 +2046,7 @@ Source #78 recommends measuring transferrin saturation but lists no direction of
 
 ---
 
-**[Triceps skinfold thickness](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#review/474/men)**
+**[Triceps skinfold thickness](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#review/474/men)**
 
 Higher triceps skinfold thickness was associated with longer survival, up to 14.8 mm in men and 27 mm in women. The apparent decrease in survival above those values was uncertain.
 
@@ -2066,7 +2066,7 @@ Source 96 specifies monitoring frequency but gives no direction for changing tri
 
 ---
 
-**[Triglyceride–glucose index (TyG)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#review/6626/men)**
+**[Triglyceride–glucose index (TyG)](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#review/6626/men)**
 
 Lower triglyceride–glucose index was associated with longer survival, down to 8.6 in men and 7.6 in women. The apparent decrease in survival below 8.6 in men was uncertain.
 
@@ -2086,7 +2086,7 @@ No listed recommendation specifies a direction of change for the triglyceride–
 
 ---
 
-**[Triglyceride–glucose index × BMI (TyG-BMI)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#review/7083/men)**
+**[Triglyceride–glucose index × BMI (TyG-BMI)](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#review/7083/men)**
 
 For TyG-BMI, survival was longest near 251 in men. Both lower and higher readings were associated with shorter survival. Higher TyG-BMI was associated with longer survival, up to 228 in women. The apparent decrease in survival above that value was uncertain.
 
@@ -2106,7 +2106,7 @@ No listed recommendation specifies a direction of change for TyG-BMI or the insu
 
 ---
 
-**[Triglyceride–glucose index × waist circumference (TyG-WC)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#review/7084/men)**
+**[Triglyceride–glucose index × waist circumference (TyG-WC)](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#review/7084/men)**
 
 For TyG-WC, survival was longest near 897 in men. Both lower and higher readings were associated with shorter survival. Lower TyG-WC was associated with longer survival, down to 563 in women.
 
@@ -2126,7 +2126,7 @@ No listed recommendation specifies a direction of change for TyG-WC or insulin r
 
 ---
 
-**[Triglyceride–glucose index × waist-to-height ratio (TyG-WHtR)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#review/7085/men)**
+**[Triglyceride–glucose index × waist-to-height ratio (TyG-WHtR)](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#review/7085/men)**
 
 For TyG-WHtR, survival was longest near 5.1 in men. Both lower and higher readings were associated with shorter survival. Lower TyG-WHtR was associated with longer survival, down to 3.6 in women.
 
@@ -2146,7 +2146,7 @@ No listed recommendation specifies a direction of change for TyG-WHtR or the ins
 
 ---
 
-**[Two-hour plasma glucose after a 75 g glucose load](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#review/966/men)**
+**[Two-hour plasma glucose after a 75 g glucose load](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#review/966/men)**
 
 Lower two-hour glucose after an oral glucose load was associated with longer survival, down to 45 mg/dL in men and 128 mg/dL in women. The apparent decrease in survival below 128 mg/dL in women was uncertain.
 
@@ -2168,7 +2168,7 @@ No listed direction applies to two-hour glucose after an oral load within the su
 
 ---
 
-**[Uncorrected QT interval on resting ECG](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#review/691/men)**
+**[Uncorrected QT interval on resting ECG](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#review/691/men)**
 
 For uncorrected QT interval, survival was longest near 421 ms in men. Both lower and higher readings were associated with shorter survival. Longer uncorrected QT interval was associated with longer survival, up to 427 ms in women. The apparent decrease in survival above that value was uncertain.
 
@@ -2188,7 +2188,7 @@ The athlete screening extract gives no recommendation to increase or decrease un
 
 ---
 
-**[Visceral adiposity index (VAI)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#review/6640/women)**
+**[Visceral adiposity index (VAI)](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#review/6640/women)**
 
 Lower visceral adiposity index was associated with longer survival, down to 0.43 in women.
 
@@ -2202,7 +2202,7 @@ No direction of change is listed for the visceral adiposity index; assessment gu
 
 ---
 
-**[Vitamin B12](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#review/131/men)**
+**[Vitamin B12](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#review/131/men)**
 
 Lower vitamin B12 was associated with longer survival, down to 151 pg/mL in men.
 
@@ -2220,7 +2220,7 @@ Lower vitamin B12 was associated with longer survival, down to 151 pg/mL in men.
 
 ---
 
-**[VLDL cholesterol estimated from fasting triglycerides](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#review/2719/women)**
+**[VLDL cholesterol estimated from fasting triglycerides](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#review/2719/women)**
 
 Lower VLDL cholesterol estimated from fasting triglycerides was associated with longer survival, down to 9.3 mg/dL in women.
 
@@ -2234,7 +2234,7 @@ The supplied extract specifies a fasting VLDL estimation method but lists no rec
 
 ---
 
-**[Waist circumference](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#review/20/men)**
+**[Waist circumference](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#review/20/men)**
 
 For waist circumference, survival was longest near 106 cm in men. Both lower and higher readings were associated with shorter survival. Smaller waist circumference was associated with longer survival, down to 84.7 cm in women. The apparent decrease in survival below that value was uncertain.
 
@@ -2258,7 +2258,7 @@ The goal of a waist below 88 cm agrees with the supported decrease from 141.28 t
 
 ---
 
-**[Waist-to-height ratio](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#review/31/men)**
+**[Waist-to-height ratio](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#review/31/men)**
 
 For waist-to-height ratio, survival was longest near 0.59 in men. Both lower and higher readings were associated with shorter survival. Lower waist-to-height ratio was associated with longer survival, down to 0.57 in women. The apparent decrease in survival below that value was uncertain.
 
@@ -2280,7 +2280,7 @@ NICE recommends reducing ratios toward below 0.5, agreeing with the supported de
 
 ---
 
-**[Waist-to-hip ratio](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#review/32/men)**
+**[Waist-to-hip ratio](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#review/32/men)**
 
 Lower waist-to-hip ratio was associated with longer survival, down to 1 in men and 0.76 in women. The apparent decrease in survival below those values was uncertain.
 
@@ -2302,7 +2302,7 @@ Land favors lowering waist-to-hip ratio, agreeing with both supported decreases 
 
 ---
 
-**[Waist-to-thigh circumference ratio](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#review/7048/men)**
+**[Waist-to-thigh circumference ratio](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#review/7048/men)**
 
 Lower waist-to-thigh ratio was associated with longer survival, down to 1.9 in men and 1.4 in women. The apparent decrease in survival below 1.9 in men was uncertain.
 
@@ -2322,7 +2322,7 @@ No direction of change is listed for waist-to-thigh ratio or the regional fat st
 
 ---
 
-**[Weight-adjusted waist index (WWI)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#review/7052/men)**
+**[Weight-adjusted waist index (WWI)](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#review/7052/men)**
 
 Lower weight-adjusted waist index was associated with longer survival, down to 11.1 cm/√kg in men and 9.4 cm/√kg in women. The apparent decrease in survival below 11.1 cm/√kg in men was uncertain.
 
@@ -2342,7 +2342,7 @@ Context #36 describes body composition associations but lists no direction of ch
 
 ---
 
-**[White blood cell count](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.2/#review/108/men)**
+**[White blood cell count](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#review/108/men)**
 
 Lower white blood cell count was associated with longer survival, down to 5,870 cells/µL in men and 5,260 cells/µL in women. The apparent decrease in survival below those values was uncertain.
 

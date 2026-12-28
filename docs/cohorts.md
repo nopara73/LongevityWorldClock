@@ -1,12 +1,10 @@
 # Who contributed to the study?
 
-> This page describes the [v2026-12-28.1 clock](https://github.com/nopara73/LongevityWorldClock/tree/v2026-12-28.1). For the current screening through Step 13, see the [survival study](../research/README.md).
-
 Each study supplied a different set of measurements. We pooled individual readings for the single-biomarker screen. When fitting the combined score we compared survival within each study wave, separately for men and women.
 
 The first two numeric columns count examinations at ages 20–79. A link requires both vital status and a follow-up time. The last four columns cover the joint development sample only. The 2015–18 US surveys supplied a later test. For survival ranking we compare people within the same study and wave.
 
-[Examine enrollment and follow-up](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-28.1#surveys) · [All studies and their roles](surveys.md#databases) · [Selection and uncertainty](criteria.md)
+[Examine enrollment and follow-up](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-28.2#surveys) · [All studies and their roles](surveys.md#databases) · [Selection and uncertainty](criteria.md)
 
 | Study | Examined | Linked | Men | Pairs | Women | Pairs |
 |---|---:|---:|---:|---:|---:|---:|
