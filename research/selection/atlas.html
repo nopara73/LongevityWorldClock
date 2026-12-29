@@ -73,22 +73,36 @@ footer{padding:16px 0 50px;color:var(--sub);font-size:14px}
 @media(max-width:980px){.line{align-items:flex-start;flex-direction:column;gap:0}.tools{gap:8px}.stat b{font-size:22px}.tools>*{flex-grow:1}.tabs{justify-content:space-between}.tabs button{flex:1;white-space:nowrap}.controls{position:static}input{min-width:150px;width:auto}article{scroll-margin-top:10px}.panel{padding:13px}.caption{font-size:12px}}
 @media(max-width:735px){main,.frame{padding:0 13px}header{padding:18px 0 14px}.top{font-size:10px;letter-spacing:.07em}.top a{font-size:12px}.pair{display:block}.panel{width:100%;padding:14px}.panel+ .panel{border-left:0;border-top:1px solid var(--rule)}.legend{gap:5px 12px;font-size:12px}.legend i{width:17px}.tabs{width:100%}button{padding:8px;font-size:13px}select{padding:7px 5px}input{max-width:52%;min-width:0}#count{margin-left:0}.title{padding:15px 14px;gap:8px}.unit{font-size:12px;white-space:normal}header p{font-size:13px}.stat{font-size:13px;gap:12px}article{margin:10px 0}.stat b{margin-right:1px}}
 @media print{.tools,footer{display:none}.controls{position:static}article{break-inside:avoid}header{background:white;color:#142c39}header *{color:#142c39!important}.pair{display:flex}.panel{width:50%}details:not([open]){display:none}}
+.citations{display:grid;gap:4px;margin-top:7px;overflow-wrap:anywhere}.top a{white-space:nowrap}
+#pool{font-weight:600;color:var(--accent);background-color:var(--pale)}
+.source{margin-top:12px;border-left:2px solid var(--rule);padding-left:12px;overflow-wrap:anywhere}
+.source p{margin:3px 0}
+.source small{font-size:12px;color:var(--ink);font-weight:600}
+.more{padding-bottom:8px}
+@media(max-width:760px){.top{font-size:10px;letter-spacing:.06em}.top a{font-size:12px}#subset,#pool{width:100%}.tools{gap:7px}.legend{gap:5px 12px}}
 </style>
 </head>
 <body>
 <header><div class="frame">
-<div class="top">Longevity World Clock &nbsp; / &nbsp; Step 14 <a href="https://github.com/nopara73/LongevityWorldClock/tree/master/research/selection">Methods &amp; evidence ↗</a></div>
+<div class="top">Longevity World Clock &nbsp; / &nbsp; 13–14 <a href="https://github.com/nopara73/LongevityWorldClock/tree/master/research/selection">Methods ↗</a></div>
 <div class="line"><h1>Biomarker curves</h1><div id="stats" class="stat"></div></div>
 <p>Lower scores are better. The curves show months above each fitted minimum. Shading marks extrapolation. The minima are estimates, not health targets.</p>
 </div></header>
 <div class="controls"><div class="frame">
 <div class="tools">
-<div class="tabs" id="subset" aria-label="Filter measurements"><button value="in">Finalists</button><button value="out">Excluded</button><button value="change">Changes</button><button value="all">All</button></div>
+<div id="subset"><select id="pool" aria-label="Choose a screening result">
+<option value="in">Step 14 · Finalists</option>
+<option value="kept">Step 13 · Kept</option>
+<option value="conflicts">Step 13 · Conflicts</option>
+<option value="out">All exclusions</option>
+<option value="change">Changes since release</option>
+<option value="all">All biomarkers</option>
+</select></div>
 <input type="search" id="search" placeholder="Find a biomarker" aria-label="Search biomarkers">
 <select id="group" aria-label="Sex"><option value="0">Both sexes</option><option value="1">Men</option><option value="2">Women</option></select>
 <div class="tabs" id="scale" aria-label="Horizontal scale"><button value="wide">Wide</button><button value="measured">Measured</button><button value="detail">Detail</button></div>
 </div>
-<div class="legend"><span><i class="old"></i>Before</span><span><i></i><i style="border-color:var(--alt);margin-left:-4px"></i>After</span><span><i class="tail"></i>Extrapolated</span><span><i class="dot"></i>Measured minimum</span><span id="count" aria-live="polite"></span></div>
+<div class="legend"><span><i class="old"></i>Published</span><span><i></i><i style="border-color:var(--alt);margin-left:-4px"></i>Proposed</span><span><i class="tail"></i>Extrapolated</span><span><i class="dot"></i>Measured minimum</span><span id="count" aria-live="polite"></span></div>
 </div></div>
 <main><div id="charts"></div><p id="empty" hidden>No matching biomarkers. <button id="reset">Clear filters</button></p>
 <footer>Scores are shown in months relative to each curve’s measured minimum. Follow-up varies by biomarker and sex. This review ends before clock fitting. The <a href="https://nopara73.github.io/LongevityWorldClock/">published calculator</a> uses the previous results.</footer>

@@ -4,7 +4,7 @@
   "retired": [
     13
   ],
-  "scope": "The original 99 accessible sources. Extend 78 to the interpreters in profiles.jsonl, plus 101, the BHF page only.",
+  "scope": "99 active base documents including the extended scope of 78, plus 101 (BHF cholesterol guide) and 102 (Beachbody Personal Body Fat Tester instructions and both charts).",
   "files": [
     {
       "doc": 78,
@@ -205,6 +205,18 @@
         "https://www.bhf.org.uk/informationsupport/risk-factors/high-cholesterol/understanding-your-cholesterol-levels"
       ],
       "format": "HTML"
+    },
+    {
+      "doc": 102,
+      "name": "beachbody.pdf",
+      "sha256": "5a43ec3d127afea48559a58f203f2626fd9de4820d2bbff62fe38cf82e230533",
+      "urls": [
+        "https://img1.beachbodyimages.com/teambeachbody/image/upload/Teambeachbody/shared_assets/Shop/Gear/Body-Fat-Tester/Safety-Insert/Body-Fat-Tester-Saftey-Insert-us-en-122916.pdf"
+      ],
+      "format": "PDF",
+      "edition": "ACCINS1152 Rev. 11/30/15",
+      "search": "beachbody.search",
+      "search_sha256": "7cf4eafd9449266e6af3ea11dfe33520a825cf42eb22aef7d86a84c60f45debb"
     }
   ],
   "target_register": "9fc3a4cd9d07e68fd7def5c06966eea82e4ff06512050a0aa0c7775d72f1560a"

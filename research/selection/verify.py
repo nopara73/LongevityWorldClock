@@ -8,7 +8,8 @@ from research.review import compact
 
 from . import atlas, gp, report
 from .collect import relative_fat, tests
-from .corpus import HERE
+from .conflicts import decide, overlap, shared
+from .corpus import ACTIVE, BEACHBODY, HERE
 from .intake import intake
 from .protocol import HIGH, LOW, STATE, direction
 from .results import build
@@ -34,6 +35,54 @@ def regressions():
     assert intervals(
         dict(x=[1, 2, 3, 4, 5, 6, 7], score=[8, 4, 3, 3, 4, 6, 12], measured=[1, 6])
     ) == [[2, 3], [6, 4]]
+    # Test the interval logic with synthetic scores, independently of the source readings.
+    pref = dict(kind="preference", mode="toward", lo=2, hi=6, accepted=[True, True])
+    risk = dict(kind="risk", mode="cross", lo=None, hi=7, accepted=[True, False])
+    arms = [[3, 8]]
+
+    def verdict(*rules):
+        return decide(arms, rules, 0)["verdict"]
+
+    assert verdict(pref, pref) == "unconfirmed"
+    assert verdict(risk) == "silent"
+    assert verdict(pref, dict(risk, kind="points")) == "unconfirmed"
+    assert verdict(dict(pref, kind="clinical")) == "opposite"
+    assert verdict(pref, risk) == "opposite"
+    assert decide(arms, [pref, risk], 1)["verdict"] == "unconfirmed"
+    assert verdict(pref, dict(risk, hi=8)) == "unconfirmed"
+    assert verdict(pref, dict(risk, hi=3)) == "unconfirmed"
+    assert verdict(pref, dict(risk, mode="less", lo=3, hi=6, kind="trial")) == "unconfirmed"
+    assert not list(shared([[2, 6]], [[6, 9], [5, 1]]))
+    assert list(shared([[7, 1]], [[5, 2]])) == [[5, 2]]
+    assert overlap(dict(risk, lo=5, hi=None), [[7, 2]]) == [[5, 2]]
+    groups = dict(risk, bins=[[3, 4], [7, 8]])
+    assert overlap(groups, arms) == [[7, 8]]
+    assert not overlap(groups, [[4, 8], [3, 7], [3, 3]])
+    assert decide([], [], 0)["verdict"] == "silent"
+    assert decide([], [], 0, True)["verdict"] == "unavailable"
+
+
+def selection_checks(early, r):
+    assert set(early["active_sources"]) == ACTIVE and len(ACTIVE) == 101
+    assert {x["metric"] for x in early["assessments"] if BEACHBODY in x["matched_pages"]} == {447}
+    (estimate,) = [x for x in early["new"] if x["raw"]["urls"] == [BEACHBODY]]
+    assert estimate["raw"]["parents"] == [447] and estimate["result"]["exit"] == 2
+    pairs = {int(k): set(map(tuple, x["pairs"])) for k, x in r["steps"].items()}
+    assert pairs[14] <= pairs[13] <= pairs[12] <= pairs[11]
+    cases = {(d["metric"], d["sex"]): d for d in r["comparisons"]}
+    assert cases.keys() == pairs[12]
+    assert pairs[12] - pairs[13] == {
+        p for p, d in cases.items() if d["first"]["verdict"] in ("opposite", "unavailable")
+    }
+    for which in ("first", "repeat"):
+        assert cases[447, 1][which]["verdict"] == "opposite"
+        assert cases[1064, 1][which]["verdict"] == "unavailable"
+    assert (447, 2) not in cases
+    assert (9, 2) not in pairs[13] and cases[9, 2]["repeat"]["verdict"] != "opposite"
+    assert {(2719, 2), (1235, 2), (85, 2), (87, 1), (1125, 1)} <= pairs[14]
+    assert not {93, 1229, 1230} & {k for k, _ in pairs[13]}
+    assert r["steps"]["13"]["count"] == [82, 90, 100]
+    assert r["steps"]["14"]["count"] == [64, 70, 76]
 
 
 def geometry(ts, cc):
@@ -93,9 +142,11 @@ def verify():
     ts = tests()
     cc = atlas.curves()
     geometry(ts, cc)
-    assert compact(intake(ts)) == compact(read("entry.json"))
+    early = intake(ts)
+    assert compact(early) == compact(read("entry.json"))
     r = build(ts, cc)
     assert compact(r) == compact(read("results.json"))
+    selection_checks(early, r)
     hold = read("hold.json")
     assert hold["through"] == r["through"] == 14 and r["edition"] == hold["clock"]
     data = atlas.dataset()
@@ -103,6 +154,11 @@ def verify():
         (d["k"], s) for d in data["items"] for s, a in enumerate(d["sexes"], 1) if a["stage"] == 15
     }
     assert shown == set(map(tuple, r["steps"]["14"]["pairs"]))
+    assert {
+        (d["k"], s) for d in data["items"] for s, a in enumerate(d["sexes"], 1) if a["stage"] >= 14
+    } == set(map(tuple, r["steps"]["13"]["pairs"]))
+    fold = next(r for r in data["items"] if r["k"] == 447)["sexes"][0]
+    assert {e["source"] for e in fold["evidence"] if e["focus"]} == {70, 102}
     for d in data["items"]:
         for a in d["sexes"]:
             if "x" in a:

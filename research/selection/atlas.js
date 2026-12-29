@@ -25,7 +25,7 @@ const stage = (a) =>
     a.stage === 15
         ? "Retained"
         : a.stage === 13
-          ? "13 · Conflict"
+          ? a.review === "unavailable" ? "13 · Unstable fit" : "13 · Conflict"
           : a.stage === 14
             ? "14 · " +
               {
@@ -57,33 +57,48 @@ const aliases = {
 };
 const glossary = {
     aligned: "Agreement",
-    silent: "No contrary advice found",
+    silent: "No applicable advice",
+    unconfirmed: "Preference alone",
     opposite: "Conflict",
+    unavailable: "No stable curve",
 };
+function sources(items) {
+    const printed = new Set();
+    return items.map(row => {
+        const fact = printed.has(row.fact) ? "" : row.fact;
+        printed.add(row.fact);
+        const [first, again] = row.accepted;
+        const repeat = first === again ? "" : " · Repeat differed";
+        const status = row.used ? " · Used" : first ? "" : " · Not applied";
+        const where = row.locator.replace(/ · excerpt \d+$/, "");
+        return '<div class="source"><small>' + esc(study.kinds[row.kind].split(" including ")[0]) +
+            status + repeat + '</small><p>' + esc(fact) +
+            (row.scope ? ' ' + esc(row.scope) : '') +
+            '</p><a target="_blank" rel="noreferrer" href="' + esc(row.url) + '">Source ' +
+            row.source + ' · ' + esc(where) + ' ↗</a></div>';
+    }).join("");
+}
 function explain(a) {
     if (a.stage === 11) return "";
-    let s =
-        a.stage === 12
-            ? esc(a.reason)
-            : esc(a.reason) +
-              (a.doc
-                  ? " " +
-                    a.urls
-                        .map(
-                            (u, i) =>
-                                `<a href="${esc(u)}" target="_blank" rel="noreferrer">Source ${a.doc}${i ? " · " + (i + 1) : ""} ↗</a>`,
-                        )
-                        .join(" ")
-                  : "");
-    if (a.memo) s += esc(a.memo);
-    if (a.repeat)
-        s += `<p>Independent repeat · ${glossary[a.repeat.verdict]}. ${esc(a.repeat.reason)}</p>`;
+    const evidence = a.evidence || [];
+    const cited = evidence.filter(row => row.focus);
+    let s = '<p>' + esc(a.reason) + '</p>';
+    if (a.repeat) s += '<p><b>Independent repeat · ' + glossary[a.repeat] + '</b></p>';
+    if (cited.length) s += '<div class="citations">' + cited.map(row => '<a target="_blank" rel="noreferrer" href="' + esc(row.url) +
+        '">Source ' + row.source + ' · ' + esc(row.locator.replace(/ · excerpt \d+$/, "")) + ' ↗</a>').join("") + '</div>';
+    if (evidence.length) s += '<details class="more"><summary>All source comparisons (' +
+        evidence.length + ')</summary>' + sources(evidence) + '</details>';
     if (a.q != null)
-        s += `<p>Step 12 · adjusted p = ${fmt(a.q)}${a.flagged ? " · " + a.flagged.toLocaleString("en-US") + " assay codes omitted from the fit" : ""}</p>`;
+        s += '<p>Step 12 · adjusted p = ' + fmt(a.q) + (a.flagged ? ' · ' +
+            a.flagged.toLocaleString("en-US") + ' assay codes omitted from the fit' : '') + '</p>';
     if (a.decision)
-        s += `<p>Step 14 · ${a.repeatQ != null ? fmt(a.pairs) + " pairs · adjusted p = " + fmt(a.repeatQ) : "No comparable retest"}${a.parts.length ? "<br>Inputs · " + esc(a.parts.join(", ")) : ""}${a.blocked.length ? "<br>Failed inputs · " + esc(a.blocked.join(", ")) : ""}</p>`;
-    return `<details><summary>${a.stage === 12 ? "Why it fell out" : glossary[a.review] + (a.repeat ? " · readings differed" : "") + " · Evidence"}</summary><p>${s}</p></details>`;
+        s += '<p>Step 14 · ' + (a.repeatQ != null ? fmt(a.pairs) + ' pairs · adjusted p = ' + fmt(a.repeatQ) : 'No comparable retest') +
+        (a.parts.length ? '<br>Inputs · ' + esc(a.parts.join(', ')) : '') +
+        (a.blocked.length ? '<br>Failed inputs · ' + esc(a.blocked.join(', ')) : '') + '</p>';
+    const heading = a.stage === 12 ? "Why it fell out" : glossary[a.review] + (a.repeat ? " · readings differed" : "") + " · Evidence";
+    return '<details><summary>' + heading + '</summary>' + s + '</details>';
 }
+
 function panel(a, sex) {
     const info =
         a.capacity && a.best && a.best[1] > a.best[0] ? "Plateau" : "Minimum";
@@ -275,9 +290,13 @@ function display() {
                 a.prior ||
                 study.newly.some(([k, s]) => k === r.k && r.sexes[s - 1] === a),
         );
+        const recommended = subset.some(a => a.stage >= 14);
+        const conflict = subset.some(a => a.review === "opposite");
         const eligible =
             mode.subset === "all" ||
             (mode.subset === "in" && yes) ||
+            (mode.subset === "kept" && recommended) ||
+            (mode.subset === "conflicts" && conflict) ||
             (mode.subset === "out" && !yes) ||
             (mode.subset === "change" && change);
         return (
@@ -290,6 +309,7 @@ function display() {
     for (const k in mode)
         for (const b of el(k).querySelectorAll("button"))
             b.setAttribute("aria-pressed", String(mode[k] === b.value));
+    el("pool").value = mode.subset;
     el("count").textContent =
         items.length + " biomarker" + (items.length === 1 ? "" : "s");
     el("empty").hidden = items.length !== 0;
@@ -308,6 +328,14 @@ function display() {
     for (const a of document.querySelectorAll("article")) observer.observe(a);
 }
 function focusCard() {
+    const route = {"#step-13/kept":"kept","#step-13/conflicts":"conflicts","#step-14/kept":"in"}[location.hash];
+    if(route) {
+        mode.subset = route;
+        el("search").value="";
+        el("group").value=0;
+        display();
+        return;
+    }
     if (!/^#m\d+$/.test(location.hash)) return;
     const id = location.hash.slice(1);
     if (!el(id)) {
@@ -318,6 +346,7 @@ function focusCard() {
     }
     if (el(id)) {
         draw(el(id));
+        for(const d of el(id).querySelectorAll(".panel > details")) d.open=true;
         el(id).scrollIntoView();
     }
 }
@@ -341,6 +370,7 @@ for (const id in mode)
             refresh();
         }
     };
+el("pool").onchange = () => {mode.subset = el("pool").value;refresh()};
 el("search").oninput = el("group").onchange = refresh;
 el("reset").onclick = () => {
     mode.subset = "in";

@@ -2,7 +2,7 @@
 
 from collections import Counter
 
-from .corpus import BHF, HERE, profiles, rows
+from .corpus import BEACHBODY, BHF, HERE, profiles, rows
 from .reviewer import read
 
 SITE = "https://nopara73.github.io/LongevityWorldClock/curves/"
@@ -28,7 +28,6 @@ def report(data):
     def retained(i):
         return set(tuple(t) for t in res["steps"][str(i)]["pairs"])
 
-    pre = retained(13)
     keep = retained(14)
     bykey = {x["metric"]: x for x in res["tests"]["rows"] + res["tests"]["auxiliary"]}
     names = ["Men", "Women", "Either sex"]
@@ -37,51 +36,59 @@ def report(data):
     counts = early["counts"]
     curves = [s for r in idx.values() for s in r["sexes"] if s.get("x")]
     decisions = Counter(x["decision"] for x in res["tests"]["rows"])
+    previous = read("prior.json")
+    comparison = (
+        "https://github.com/nopara73/LongevityWorldClock/tree/"
+        + previous["commit"]
+        + "/research/selection"
+    )
+    roster = len(early["active_sources"])
+    groups = {key: set(map(tuple, pairs)) for key, pairs in previous["steps"].items()}
+
+    def difference(step, direction):
+        base = groups[str(step)]
+        selected = retained(step)
+        return sorted((selected - base) if direction == "added" else (base - selected))
+
+    def total(pairs):
+        return [sum(s == j for _, s in pairs) for j in (1, 2)] + [len({k for k, _ in pairs})]
+
+    def value(k, s):
+        return idx[k]["sexes"][s - 1]["best"][0]
+
+    counts13 = gs["all"]
+    assert all(
+        idx[k]["sexes"][s - 1]["review"] == "opposite"
+        for k in (93, 1229, 1230, 1226)
+        for s in (1, 2)
+    )
+    assert idx[447]["sexes"][0]["review"] == "opposite" and idx[447]["sexes"][1]["stage"] == 12
+    assert all(x in keep for x in [(85, 2), (1125, 1), (87, 1), (2719, 2), (1235, 2)])
     lines = [
         "# Biomarker curves before clock fitting",
         "",
-        f"**[Explore all {t['14']['count'][2]} finalists →]({SITE})** · [All decisions](decisions.md) · [Methods](methods.md) · [Source ranges](sources.md)",
+        f"**[Explore all {t['14']['count'][2]} finalists →]({SITE}#step-14/kept)** · [Every decision](decisions.md) · [Methods](methods.md) · [Sources](sources.md)",
         "",
-        f"The proposed pool contains {t['14']['count'][0]} biomarkers for men and {t['14']['count'][1]} for women. The [published clocks](../../README.md) still use {res['edition']}. This analysis ends at Step 14.",
+        f"{t['14']['count'][0]} biomarkers qualify for men and {t['14']['count'][1]} for women. This investigation stops before fitting either clock. The [published equations and calculator](../../README.md) still use {res['edition']}.",
         "",
-        f"On the [grip curves]({SITE}#m53), a stronger effort stops changing the score at about {idx[53]['sexes'][0]['best'][0]:.1f} kgf for men and {idx[53]['sexes'][1]['best'][0]:.1f} kgf for women. The plateau continues beyond the strongest measured grip. The same principle applies to every capacity test, including timed tasks where faster is better.",
+        "## Which results can we use?",
         "",
-        f"On the [LDL curves]({SITE}#m93), the score improves as LDL rises through part of the range where the recommendations call for a reduction. All three LDL calculations fail for both sexes. The [cholesterol ratio]({SITE}#m1226) also fails in both sexes.",
+        "A score can improve when a measurement moves in a direction we would hesitate to recommend. For instance, the men’s [waist-to-height ratio]("
+        + SITE
+        + f"#m31) scores better as it rises from 0.50 to {value(31, 1):.2f}. [NICE](https://www.nice.org.uk/guidance/ng246/chapter/Identifying-and-assessing-overweight-obesity-and-central-adiposity) advises keeping waist circumference below half of height.",
         "",
-        "## What changed",
+        f"**Step 13 · [Exclude conflicts with recommendations]({SITE}#step-13/conflicts).** Under rule G, direct advice against the change is enough to exclude the curve. A personal preference or a proposed healthy range needs a second finding on the same change. That can be a risk or classification boundary, a threshold for action, a laboratory limit or evidence from an intervention. One source can supply both findings.",
         "",
-        f"Each arrow runs from {res['edition']} to this review. Either sex counts a biomarker once when it passes in one or both groups.",
+        f"- **Excluded.** The men’s [suprailiac skinfold]({SITE}#m447) score improves from 18–19 to 30–31 mm and reaches its minimum at {value(447, 1):.1f} mm. [Siim Land](https://podcasts.apple.com/in/podcast/471-ranking-100-health-biomarkers-most-to-least-important/id1294115422?i=1000727632959) prefers less subcutaneous fat in men. [Beachbody’s caliper chart]({BEACHBODY}) places the higher reading in its “overfat” band at every male age. This is a consumer classification, and the survey used a slightly different measurement protocol. Women’s skinfold fell out at Step 12.",
+        f"- **Kept.** Women’s [fasting glucose]({SITE}#m85) reaches its minimum at {value(85, 2):.2f} mmol/L. [Longevity Tools](https://www.longevity-tools.com/biomarker/S-glucose) proposes an upper limit of 4.88. We found no corroborating evidence against that increase.",
         "",
-    ]
-    lines += table(
-        ["Step", *names],
-        [
-            [
-                title,
-                *[
-                    f"{a} → {b}"
-                    for a, b in zip(res["changes"][str(k)]["was"], t[str(k)]["count"], strict=True)
-                ],
-            ]
-            for k, title in ((13, "13 · Recommendations"), (14, "14 · Repeatability"))
-        ],
-    )
-    lines += [
-        "Women's ferritin entered the pool. Three examples show why the size of a conflict matters when interpreting these results.",
+        f"We checked {counts13['examined']} sex-specific curves. {counts13['opposite']} conflicted with the sources. Among those retained, {counts13['aligned']} showed agreement, {counts13['unconfirmed']} went against a preference without corroboration and {counts13['silent']} had no applicable direction. The remaining Step 12 result, men’s [prothrombin time]({SITE}#m1064), had no stable curve to check. **[{t['13']['count'][2]} distinct biomarkers remain]({SITE}#step-13/kept).**",
         "",
-        f"- [Fasting glucose]({SITE}#m85) in women reaches its lowest score at {idx[85]['sexes'][1]['best'][0]:.2f} mmol/L. The proposed range ends at 4.88 mmol/L. Men's fasting glucose fell out at Step 12.",
-        f"- [CRP]({SITE}#m1125) in men reaches its lowest score near {idx[1125]['sexes'][0]['best'][0]:.2f} mg/L. The source proposes below 0.6 mg/L. Women's CRP stays.",
-        f"- [HbA1c]({SITE}#m87) in men reaches its lowest score at {idx[87]['sexes'][0]['best'][0]:.2f}%. The source's upper boundary is 5.3%. Women's HbA1c stays.",
-        "",
-        "The rule counts any opposing interval. Small disagreements can therefore eliminate a biomarker. A narrow gap here does not show that a change of that size matters medically.",
-        "",
-        "## Sources",
-        "",
-        f"We kept the [registered sources and access limits](../sources.md), expanded source 78 to [all {len(profiles())} individual profiles](sources.md) and added the [British Heart Foundation’s cholesterol guide]({BHF}) as source 101. Source 13 remains retired, giving {len(set(range(1, 102)) - {13})} active sources. We chose these additions after inspecting curves. Longevity Tools gives its own proposed ranges. They carry the same veto as a clinical guideline in this experiment.",
-        "",
-        f"All {len(early['assessments'])} existing Step 9 decisions stand. We added [every distinct calculation](sources.md#new-measurements) to the inventory and screened it from the beginning. None passed Step 10. The same {counts[-1]} measurements reached the data search.",
+        f"**Step 14 · [Eliminate unreliable measurements](decisions.md#step-14-input-checks).** A previous measurement must predict a repeat better than the population median does. A calculation must pass along with every input. We tested {len(bykey) - len(res['tests']['auxiliary'])} candidates and separately checked {len(res['tests']['auxiliary'])} additional inputs. **[{t['14']['count'][2]} distinct biomarkers remain]({SITE}#step-14/kept).**",
         "",
         "## From data to the pool",
+        "",
+        "A biomarker counts once in the last column if it qualifies in either sex. The same biomarker can fail at different steps in men and women.",
         "",
     ]
     lines += table(
@@ -91,27 +98,30 @@ def report(data):
             for k, desc in (
                 (11, "11 · Linked data"),
                 (12, "12 · Mortality association"),
-                (13, "13 · No opposing recommendation"),
+                (13, "13 · No conflict under G"),
                 (14, "14 · Repeatable, including inputs"),
             )
         ],
     )
     lines += [
-        f"Of {len(retained(11))} sex-specific entries, {len(curves)} have fitted scores. The [decision table](decisions.md) distinguishes missing follow-up or an unstable fit from a failed association test. Dashed sections extend beyond observed readings. Neither extrapolations nor score minima set treatment targets.",
+        f"Of {len(retained(11))} sex-specific entries, {len(curves)} have fitted scores. Only improvements within measured values count. A capacity such as [grip strength]({SITE}#m53) stops earning credit at the plateau ({value(53, 1):.1f} kgf in men and {value(53, 2):.1f} kgf in women). The plateau continues beyond the strongest grip. A fitted minimum is not a treatment target.",
         "",
         "### Painful losses",
         "",
-        f"Across {len(pre)} sex-specific passes of Step 13, {gs['all']['aligned']} have a recommendation in agreement and {gs['all']['silent']} have no applicable direction. The [full list](decisions.md) links each loss to its curve, reason and source. A measurement can still supply a repeatable ingredient to a distinct calculation. For example, fasting glucose contributes to HOMA-IR even though its own curve is out.",
+        f"- **Blood lipids.** All three [LDL calculations]({SITE}#m93) and the [total cholesterol to HDL ratio]({SITE}#m1226) would give better scores for increases that run against direct advice. They fail for both sexes.",
+        f"- **Women’s resting heart rate.** The score improves from 50 to {value(9, 2):.1f} bpm. The first reading accepted a healthy example below 50 bpm alongside a risk association. The [repeat]({SITE}#m9) questioned whether that example applied without knowing heart rate variability.",
+        f"- **Men’s white blood cell count.** Two proposed ranges end at 6 thousand cells/µL. The source also reports higher mortality in a band starting at 6. The score improves up to [{value(108, 1):.2f}]({SITE}#m108). Even this small overlap counts.",
+        f"- **Repeatability.** {decisions['untested']} biomarkers lacked comparable retests, including [heart rate variability]({SITE}#m13), [magnesium]({SITE}#m133) and the [timed chair test]({SITE}#m911). For [sodium]({SITE}#m111) and [bicarbonate]({SITE}#m114) the median did better. [Total calcium]({SITE}#m115) reduced error by {bykey[115]['pooled']['reduction']:.1%}, short of statistical significance after correction (q = {bykey[115]['q']:.3f}). [Albumin-adjusted calcium]({SITE}#m7235) failed its own test and the calcium input check.",
         "",
-        f"At Step 14, {decisions['untested']} lacked comparable repeats, including [heart rate variability]({SITE}#m13), [magnesium]({SITE}#m133) and the [timed chair test]({SITE}#m911). A previous [sodium]({SITE}#m111) or [bicarbonate]({SITE}#m114) reading predicted the next one worse than the population median. [Total calcium]({SITE}#m115) improved prediction by {bykey[115]['pooled']['reduction']:.1%}, but fell short after correction (q = {bykey[115]['q']:.3f}). [Albumin-adjusted calcium]({SITE}#m7235) failed both its own test and the calcium input check.",
+        "[All Step 13 conflicts with the evidence for each](decisions.md#step-13-conflicts) · [Every retest](decisions.md#step-14-input-checks)",
         "",
         "## Independent repeat",
         "",
-        "Two fresh readings used identical questions, settings and passages. The first determined selection. The repeat measures consistency.",
+        "Two independent readings checked what each passage said. We applied the same rule to each set of answers. The first determined selection. The repeat measures consistency among the curves we could check.",
         "",
     ]
     lines += table(
-        ["Group", "Matching verdict", "Matching pass or exclude"],
+        ["Group", "Same interpretation", "Same keep or exclude decision"],
         [
             [
                 label,
@@ -126,13 +136,38 @@ def report(data):
         ],
     )
     lines += [
-        f"The two disagreements were [Body Adiposity Index]({SITE}#m7088) in men and women. The first reading applied body-fat percentage targets to the estimate and excluded it. The second questioned whether the proxy was accurate enough to apply those limits. No readings were missing.",
+        "Only women’s resting heart rate changed selection. The interpretations also differed for men’s resting heart rate and a measure of heart rate variability in men. [See both readings](decisions.md#independent-readings).",
+        "",
+        "## Sources",
+        "",
+        f"Steps 9 and 13 use the same [{roster} sources](sources.md). We chose additional sources after seeing the curves. In particular, we sought guidance on suprailiac skinfold after seeing the high minimum in men. These checks are exploratory. Agreement between readings cannot establish that a classification is medically correct.",
+        "",
+        f"We checked the new instructions against the {counts[7]} accessible measurements. The raw skinfold already qualified. Beachbody’s separate body-fat estimate uses age and leaves at Step 3. [The full inventory counts](sources.md#screening-counts) include it. The same {counts[9]} candidates reached the data search.",
+        "",
+        "## Screening history",
+        "",
+        f"Each arrow compares the [preceding screening]({comparison}) with rule G. It shows changes between analyses, separately from the losses between steps above.",
         "",
     ]
+    lines += table(
+        ["Step", *names],
+        [
+            [
+                k,
+                *[
+                    f"{b} → {v}"
+                    for b, v in zip(total(groups[str(k)]), t[str(k)]["count"], strict=True)
+                ],
+            ]
+            for k in (13, 14)
+        ],
+    )
+    lines += ["[Which measurements changed](decisions.md#screening-changes)", ""]
+
     details = [
         "# Decisions by biomarker",
         "",
-        "Each link opens the fitted curves and both decisions. A dash means this sex did not enter the association test. Step 13 passes on either agreement or silence. Step 14 checks both the measurement and any ingredients.",
+        "Each link opens the fitted curves and both decisions. A dash means this sex did not enter the association test. Step 13 also retains preferences without corroboration. Step 14 checks both the measurement and any ingredients.",
         "",
     ]
 
@@ -140,7 +175,7 @@ def report(data):
         if a["stage"] == 11:
             return "—"
         if "gap" in a and a["gap"].startswith("The fit"):
-            return "14 · No stable fit or retest" if a["stage"] == 14 else "12 · No stable fit"
+            return "13 · No stable fit" if a["stage"] == 13 else "12 · No stable fit"
         if a["stage"] == 12:
             return (
                 "12 · Unavailable"
@@ -148,7 +183,7 @@ def report(data):
                 else "12 · Insufficient evidence"
             )
         if a["stage"] == 13:
-            return f"13 · Conflict with #{a['doc']}"
+            return "13 · Conflict " + ", ".join("#" + str(n) for n in a["docs"])
         if a["stage"] == 14:
             return (
                 "14 · "
@@ -159,7 +194,12 @@ def report(data):
                     inputs="Input failed",
                 )[a["decision"]]
             )
-        return "Kept · " + ("agreement" if a["review"] == "aligned" else "silence")
+        return (
+            "Kept · "
+            + {"silent": "no direction", "unconfirmed": "preference alone", "aligned": "agreement"}[
+                a["review"]
+            ]
+        )
 
     keys = sorted(idx, key=lambda k: idx[k]["name"].casefold())
     for ok, title in ((True, "Finalists"), (False, "Excluded in both groups")):
@@ -172,6 +212,98 @@ def report(data):
                 if any((k, s) in keep for s in (1, 2)) == ok
             ],
         )
+    details += [
+        "## Step 13 conflicts",
+        "",
+        "The score improves in the direction shown. Follow a biomarker link for its curve and all the passages we checked. Each row gives one sufficient reason for exclusion. A proposed optimum alone never suffices.",
+        "",
+    ]
+    conflicts = []
+    readings = []
+    unresolved = []
+    labels = {
+        "opposite": "Exclude",
+        "unconfirmed": "Preference alone",
+        "silent": "No direction",
+        "aligned": "Agreement",
+        "unavailable": "No stable fit",
+    }
+    for k in keys:
+        for i, a in enumerate(idx[k]["sexes"]):
+            if "review" not in a:
+                continue
+            decision = a["review"]
+            if decision == "opposite":
+                cited = [e for e in a["evidence"] if e["focus"]]
+                sources = " ".join(dict.fromkeys(f"[#{e['source']}]({e['url']})" for e in cited))
+                reason = a["example"]
+                if k != 447:
+                    reason += " " + " ".join(dict.fromkeys(e["fact"] for e in cited))
+                conflicts.append([link(k), names[i], reason.replace("|", "&#124;"), sources])
+            if decision == "unconfirmed":
+                unresolved.append(
+                    [
+                        link(k),
+                        names[i],
+                        ", ".join(
+                            f"[#{n}]({next(e['url'] for e in a['evidence'] if e['source'] == n and e['used'])})"
+                            for n in a["docs"]
+                        ),
+                    ]
+                )
+            for e in a["evidence"]:
+                if e["accepted"][0] != e["accepted"][1]:
+                    verdicts = [labels[decision], labels[a["repeat"] or decision]]
+                    readings.append(
+                        [
+                            link(k),
+                            names[i],
+                            f"[#{e['source']}]({e['url']}) " + e["fact"].replace("|", "&#124;"),
+                            *[
+                                ("Accepted" if v else "Declined") + " · " + name
+                                for v, name in zip(e["accepted"], verdicts, strict=True)
+                            ],
+                        ]
+                    )
+    assert len(conflicts) == counts13["opposite"]
+    details += table(["Measurement", "Sex", "Conflict", "Sources"], conflicts)
+    details += [
+        "## Uncorroborated preferences",
+        "",
+        "The curve goes against a preference or suggested range, but no second qualifying finding opposes the same movement. These pass Step 13. Their retest outcomes appear above.",
+        "",
+    ]
+    assert len(unresolved) == counts13["unconfirmed"]
+    details += table(["Measurement", "Sex", "Sources"], unresolved)
+    details += [
+        "## Independent readings",
+        "",
+        f"The readings differed on {len(readings)} of {sum(len(a.get('evidence', ())) for item in idx.values() for a in item['sexes'])} proposed interpretations counted separately by sex. Accepted means the passage supports the proposed interpretation. The text after it gives the outcome for the whole curve. Only the first reading determined selection.",
+        "",
+    ]
+    details += table(["Biomarker", "Sex", "Passage in question", "First", "Repeat"], readings)
+    details += [
+        "## Screening changes",
+        "",
+        f"The comparison is with the [previous screening]({comparison}). The adjusted curves are identical. The changes reflect rule G, the expanded passage review, Beachbody and the separate handling of unstable curves.",
+        "",
+    ]
+    details += table(
+        ["Step", "Group", "Added", "Removed"],
+        [
+            [
+                j,
+                names[i - 1],
+                *[
+                    ", ".join(link(k) for k, s in difference(j, side) if s == i) or "None"
+                    for side in ("added", "lost")
+                ],
+            ]
+            for j in (13, 14)
+            for i in (1, 2)
+        ],
+    )
+
     details += [
         "## Step 14 input checks",
         "",
@@ -211,14 +343,23 @@ def report(data):
     source = [
         "# Recommendation sources",
         "",
-        f"[Original register](../sources.md) · [British Heart Foundation, source 101]({BHF}) · [Archive record](archive.json)",
+        f"[Original register](../sources.md) · [British Heart Foundation, source 101]({BHF}) · [Beachbody, source 102]({BEACHBODY}) · [Archive record](archive.json)",
+        "",
+        f"Steps 9 and 13 use {roster} documents. The original register excludes retired source 13. Source 78 includes the individual profiles below. We also used the British Heart Foundation cholesterol page and the Beachbody Personal Body Fat Tester instructions (revision of 30 November 2015).",
+        "",
+        "## Reading the skinfold chart",
+        "",
+        f"[Beachbody]({BEACHBODY}) tells users to average three readings about one inch above the right hip bone. The [NHANES III protocol](https://wwwn.cdc.gov/Nchs/data/nhanes3/manuals/anthro.pdf#page=35) specifies a diagonal fold at the right iliac crest. The locations are comparable but the instructions differ. We used the chart only for that site.",
+        "",
+        "For a man aged 41–45, the chart places 18–19 mm in its ideal band and 30–31 mm in its “overfat” band. The higher bin lies in that band in every male age group. We compared the two bins directly. The chart classifies estimated body fat and establishes no universal clinical threshold at 30 mm. We applied none of its percentages to other formulas.",
         "",
         "## New measurements",
         "",
-        "Each name links to the definition at source 78. The step is the first exclusion. All preceding filters passed. The second TyG-BMI formula can rank people differently even though either TyG formula alone gives the same ordering.",
+        "Each name links to its source. The step is the first exclusion. All preceding filters passed. The second TyG-BMI formula can rank people differently even though either TyG formula alone gives the same ordering.",
         "",
     ]
     pages = {d["metric"]: d for d in profiles()}
+    pages[7592] = dict(url=BEACHBODY)
     source += table(
         ["Inventory ID", "Biomarker", "Step", "Reason"],
         [

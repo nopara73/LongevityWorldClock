@@ -22,7 +22,7 @@ Review the entire list of eliminated biomarkers and highlight those whose exclus
 
 ## Step 13 reviewer
 
-Use the same [100 accessible sources](research/selection/README.md#sources) in Steps 9 and 13. Omit unavailable sections. Review the actual uncertainty-adjusted scores over measured values, after applying the plateau on the better side of every capacity test. Exclude a sex-specific result only when a cited recommendation points against a direction the score rewards. Flat segments are neutral. Distinguish support from silence. A model's opinion cannot supply a contradiction.
+Use the same [101 accessible sources](research/selection/README.md#sources) in Steps 9 and 13. Omit unavailable sections. Review the actual uncertainty-adjusted scores over measured values, after applying the plateau on the better side of every capacity test. Apply [rule G](docs/research-rules.md#screening) separately by sex. Direct opposing advice suffices. A preference needs corroboration on the same movement. Treat flat segments as neutral and record unstable fits separately. Distinguish support, an uncorroborated preference and silence. A model's opinion cannot supply a contradiction.
 
 Freeze the comparisons, passages, model and settings before two independent, tool-free readings. Use the lightest general-purpose model in the newest available generation that can perform the task at its lowest reasoning setting. Use the first reading for selection and report all differences on repeat. Replay the recorded evidence and responses. Never silently switch models.
 

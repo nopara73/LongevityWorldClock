@@ -1,10 +1,18 @@
 # Recommendation sources
 
-[Original register](../sources.md) · [British Heart Foundation, source 101](https://www.bhf.org.uk/informationsupport/risk-factors/high-cholesterol/understanding-your-cholesterol-levels) · [Archive record](archive.json)
+[Original register](../sources.md) · [British Heart Foundation, source 101](https://www.bhf.org.uk/informationsupport/risk-factors/high-cholesterol/understanding-your-cholesterol-levels) · [Beachbody, source 102](https://img1.beachbodyimages.com/teambeachbody/image/upload/Teambeachbody/shared_assets/Shop/Gear/Body-Fat-Tester/Safety-Insert/Body-Fat-Tester-Saftey-Insert-us-en-122916.pdf) · [Archive record](archive.json)
+
+Steps 9 and 13 use 101 documents. The original register excludes retired source 13. Source 78 includes the individual profiles below. We also used the British Heart Foundation cholesterol page and the Beachbody Personal Body Fat Tester instructions (revision of 30 November 2015).
+
+## Reading the skinfold chart
+
+[Beachbody](https://img1.beachbodyimages.com/teambeachbody/image/upload/Teambeachbody/shared_assets/Shop/Gear/Body-Fat-Tester/Safety-Insert/Body-Fat-Tester-Saftey-Insert-us-en-122916.pdf) tells users to average three readings about one inch above the right hip bone. The [NHANES III protocol](https://wwwn.cdc.gov/Nchs/data/nhanes3/manuals/anthro.pdf#page=35) specifies a diagonal fold at the right iliac crest. The locations are comparable but the instructions differ. We used the chart only for that site.
+
+For a man aged 41–45, the chart places 18–19 mm in its ideal band and 30–31 mm in its “overfat” band. The higher bin lies in that band in every male age group. We compared the two bins directly. The chart classifies estimated body fat and establishes no universal clinical threshold at 30 mm. We applied none of its percentages to other formulas.
 
 ## New measurements
 
-Each name links to the definition at source 78. The step is the first exclusion. All preceding filters passed. The second TyG-BMI formula can rank people differently even though either TyG formula alone gives the same ordering.
+Each name links to its source. The step is the first exclusion. All preceding filters passed. The second TyG-BMI formula can rank people differently even though either TyG formula alone gives the same ordering.
 
 | Inventory ID | Biomarker | Step | Reason |
 |---|---|---|---|
@@ -24,6 +32,7 @@ Each name links to the definition at source 78. The step is the first exclusion.
 | 12013 | [SPINA-GT](https://www.longevity-tools.com/calculation/SPINA-GT) | 10 | No dedicated systematic synthesis of the secretion estimate was identified. A study of thyroid allostasis is insufficient. [Evidence](https://www.sciencedirect.com/science/article/abs/pii/S0306453024000064) |
 | 12014 | [Jostel’s thyroid-stimulating hormone index](https://www.longevity-tools.com/calculation/TSHI) | 10 | We found individual studies and narrative coverage of feedback indices, without a dedicated systematic synthesis of TSHI. [Evidence](https://www.frontiersin.org/journals/endocrinology/articles/10.3389/fendo.2026.2034583/full) |
 | 12015 | [Total testosterone to estradiol ratio](https://www.longevity-tools.com/calculation/TT-E2-ratio) | 10 | The dedicated review of this ratio does not report a systematic search and selection method. [Evidence](https://pmc.ncbi.nlm.nih.gov/articles/PMC12257316/) |
+| 12016 | [Beachbody single-site body-fat estimate](https://img1.beachbodyimages.com/teambeachbody/image/upload/Teambeachbody/shared_assets/Shop/Gear/Body-Fat-Tester/Safety-Insert/Body-Fat-Tester-Saftey-Insert-us-en-122916.pdf) | 3 | The chart uses chronological age. The same skinfold gives different estimates in different age groups. |
 
 ## Screening counts
 
@@ -31,8 +40,8 @@ Inventory entries become distinct quantities at Step 2. Counts here include the 
 
 | Step | Remaining |
 |---|---|
-| 1 | 4288 |
-| 2 | 2433 |
+| 1 | 4289 |
+| 2 | 2434 |
 | 3 | 2331 |
 | 4 | 2296 |
 | 5 | 2259 |

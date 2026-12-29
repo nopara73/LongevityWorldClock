@@ -3,20 +3,13 @@
 import argparse
 import hashlib
 import json
-import time
-from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import numpy as np
 
-from research.review import LABELS, MODEL, OPTIONS, VERDICT, compact, digest, submitted
+from research.review import LABELS, OPTIONS, compact, digest, submitted
 
-from .corpus import HERE, extra, rows
-
-RULE = """Does any of our 100 sources recommend moving in the opposite direction?
-Use only the listed directional passages. Judge each sex separately. The arrows are ALL strict improvements of the proposed uncertainty-adjusted score within measured values. Each interval improves continuously in the indicated direction. Outside the intervals there is no scored direction to judge. Consider the full interval, including near the best score. Do not discount the score based on unadjusted statistical significance.
-Opposite: any applicable advice favors moving the other way on an overlapping interval. This overrides agreement elsewhere. Aligned: at least one applicable direction agrees and none opposes. Silent: no applicable direction, including when the score is flat or unavailable. For silent cite 0. Otherwise cite the applicable document number.
-A stated desirable range points inward from outside its boundaries and is neutral inside. A one-sided target gives no direction once met. An explicit "as low as possible" applies throughout. A distinct optimum alone, diagnostic threshold, association, or advice merely to measure cannot contradict. Match units and protocol. Adult prevention goals apply to the adults they cover. Do not assume a diagnosis or treatment not established in the record. Use a proxy only for the state it measures. Do not use outside knowledge."""
+from .corpus import ACTIVE, HERE, rows
 
 
 def key(d):
@@ -43,58 +36,21 @@ def intervals(d):
 def cases(curves):
     for base in rows(HERE.parent / "judgments.jsonl"):
         k = base["metric"]
-        sources = base["sources"]
-        # Keep registered primary passages, leaving the earlier judgments out.
-        items = [sources["assessment"], *sources["additional"], *extra(k)]
-        text = [RULE, base["heading"]]
-        cs = []
+        cases = []
         for entry in base["cases"]:
             s = entry["sex"]
             d = curves[k, s]
-            changes = intervals(d)
-            units = entry["comparison_unit"]
-            setting = ", ".join(entry["context"]["settings"])
-            cs.append(dict(sex=s, unit=units, setting=setting, changes=changes, fit=digest(d)))
-            arms = " / ".join(f"{a:.7g} → {b:.7g}" for a, b in changes)
-            text.append(
-                f"{LABELS[s]}, {setting}, in {units}. Improving score: " + (arms or "none") + "."
+            case = dict(
+                sex=s,
+                unit=entry["comparison_unit"],
+                setting=", ".join(entry["context"]["settings"]),
+                changes=intervals(d),
+                fit=digest(d),
             )
-        for item in items:
-            role = "Direction" if item["compare"] else "Context only"
-            text.append(f"{role} #{item['doc']} ({item['locator']}). {item['text']}")
-        if sources["scope"]:
-            text.append(sources["scope"])
-        yield dict(
-            metric=k, heading=base["heading"], cases=cs, sources=items, input="\n\n".join(text)
-        )
-
-
-def payload(f):
-    keys = [LABELS[c["sex"]].lower() for c in f["cases"]]
-    schema = dict(
-        type="object",
-        properties={k: VERDICT for k in keys},
-        required=keys,
-        additionalProperties=False,
-    )
-    return dict(
-        **OPTIONS,
-        input=f["input"],
-        text=dict(format=dict(type="json_schema", name="answer", strict=True, schema=schema)),
-    )
-
-
-def prepare(curves):
-    facts = list(cases(curves))
-    return dict(
-        primary=1,
-        repeat=2,
-        passes=["aligned", "silent"],
-        model=OPTIONS,
-        question=RULE,
-        requests={str(f["metric"]): digest(payload(f)) for f in facts},
-        cases=digest(facts),
-    ), facts
+            if "unavailable" in d:
+                case["unavailable"] = True
+            cases.append(case)
+        yield dict(metric=k, heading=base["heading"], cases=cases)
 
 
 def read(name):
@@ -105,87 +61,156 @@ def write(name, data):
     (HERE / name).write_text(compact(data) + "\n", "utf8", newline="\n")
 
 
+def packet(record, case):
+    """Deduplicate identical passages and questions across sexes, without pooling scores."""
+    kinds = read("kinds.json")
+    paragraphs = {}
+    proposals = {}
+    mapping = {}
+    groups = record["groups"]
+    units = {r["unit"] for r in case["cases"]}
+    assert len(units) == 1
+    for s, d in groups.items():
+        keys = []
+        for f in d["facts"]:
+            assert f["source"] in ACTIVE and f["url"].startswith(("http://", "https://"))
+            paragraph = str(f["source"]) + " " + f["fact"]
+            keys.append(paragraphs.setdefault(paragraph, str(len(paragraphs) + 1)))
+        for j, r in enumerate(d["rules"]):
+            assert 0 <= r["ref"] < len(keys)
+            prop = dict(
+                source_text=keys[r["ref"]],
+                kind=kinds[r["kind"]],
+                mode=r["mode"],
+                bounds=[r["lo"], r["hi"]],
+                scope=r["scope"],
+            )
+            code = next((key for key, v in proposals.items() if v["rule"] == prop), None)
+            if code is None:
+                code = f"r{len(proposals) + 1}"
+                proposals[code] = dict(sex=[], rule=prop)
+            proposals[code]["sex"].append(LABELS[int(s)].lower())
+            mapping[int(s), j] = code
+    body = dict(
+        measurement=case["heading"],
+        units=next(iter(units)),
+        groups=[LABELS[int(s)].lower() for s in groups],
+        passages={v: k for k, v in paragraphs.items()},
+        proposals=proposals,
+    )
+    fields = {key: dict(type="string", enum=["yes", "no"]) for key in proposals}
+    fields.update(reasons_for_no=dict(type="string"), missed=dict(type="string"))
+    schema = dict(
+        type="object", properties=fields, required=list(fields), additionalProperties=False
+    )
+    task = (HERE / "instructions.txt").read_text("utf8").rstrip() + "\n\n" + compact(body)
+    return dict(
+        **OPTIONS,
+        input=task,
+        text=dict(format=dict(type="json_schema", name="check", strict=True, schema=schema)),
+    ), mapping
+
+
+def ident(r):
+    return f"{r['batch']}/{r['metric']}"
+
+
+def requests(facts):
+    idx = {c["metric"]: c for c in facts}
+    records = rows(HERE / "passages.jsonl")
+    assert len({ident(r) for r in records}) == len(records)
+    for r in records:
+        case = idx[r["metric"]]
+        sexes = {str(c["sex"]) for c in case["cases"]}
+        assert set(r["groups"]) <= sexes
+        if r["batch"] == "base":
+            assert set(r["groups"]) == sexes
+        yield r, *packet(r, case)
+
+
+def prepare(curves):
+    facts = list(cases(curves))
+    hashes = {ident(r): digest(req) for r, req, _ in requests(facts)}
+    assert {f"base/{f['metric']}" for f in facts} == {i for i in hashes if i.startswith("base/")}
+    plan = dict(
+        rule="G",
+        primary=1,
+        repeat=2,
+        model=OPTIONS,
+        register=digest(read("archive.json")),
+        passages=digest(rows(HERE / "passages.jsonl")),
+        requests=hashes,
+        cases=digest(facts),
+    )
+    return plan, facts
+
+
 def freeze(curves):
     plan, facts = prepare(curves)
     for name, record in (("frozen.json", plan), ("cases.json", facts)):
         if (HERE / name).exists() and read(name) != record:
-            raise ValueError(
-                "Inputs are frozen. Archive the earlier readings before changing them."
-            )
+            raise ValueError("Archive the earlier selection before changing a frozen request.")
         write(name, record)
-    print("Frozen", len(facts), sum(len(f["cases"]) for f in facts), digest(plan), flush=True)
 
 
-def check(f, rec, number):
-    assert rec["metric"] == f["metric"] and rec["pass"] == number and rec["model"] == MODEL
-    assert rec["request"] == digest(payload(f)) and len(rec["receipt"]) == 64
-    assert set(rec["answers"]) == set(payload(f)["text"]["format"]["schema"]["required"])
-    for ans in rec["answers"].values():
-        assert set(ans) == {"verdict", "reason", "doc"} and ans["reason"].strip()
-        assert ans["verdict"] in ("aligned", "opposite", "silent")
-        if ans["verdict"] == "silent":
-            assert ans["doc"] == 0
-        else:
-            assert any(d["compare"] and d["doc"] == ans["doc"] for d in f["sources"])
+def check(r, request, rec, number):
+    assert ident(rec) == ident(r) and rec["n"] == number and rec["model"] == OPTIONS["model"]
+    assert rec["hash"] == digest(request) and len(rec["receipt"]) == 64
+    assert request["tools"] == [] and request["tool_choice"] == "none"
+    answer = rec["answer"]
+    kinds = request["text"]["format"]["schema"]["properties"]
+    assert answer.keys() == kinds.keys()
+    for code, rule in kinds.items():
+        assert isinstance(answer[code], str)
+        if "enum" in rule:
+            assert answer[code] in rule["enum"]
 
 
-def live(directory, workers):
+def live(directory):
+    """An exact cached request and receipt may be reused. Never accept a changed prompt."""
     directory.mkdir(exist_ok=True, parents=True)
     plan = read("frozen.json")
     facts = read("cases.json")
-    assert plan["cases"] == digest(facts) and plan["requests"] == {
-        str(f["metric"]): digest(payload(f)) for f in facts
-    }
-
-    def send(task):
-        number, f = task
-        request = payload(f)
-        path = directory / f"{number}-{f['metric']}.json"
-        if not path.exists():
-            for j in range(4):
-                try:
-                    response = submitted(request)
-                    break
-                except (OSError, RuntimeError) as err:
-                    if j >= 3 or ("HTTP 4" in str(err) and "429" not in str(err)):
-                        raise
-                    time.sleep(3 * (j + 1))
-            assert (
-                response["status"] == "completed"
-                and not response.get("previous_response_id")
-                and not response.get("tools")
-            )
-            outputs = [o for o in response["output"] if o["type"] != "reasoning"]
-            assert len(outputs) == 1 and outputs[0]["type"] == "message"
-            (msg,) = outputs[0]["content"]
-            assert msg["type"] == "output_text"
-            rec = {
-                "pass": number,
-                "metric": f["metric"],
-                "model": response["model"],
-                "request": digest(request),
-                "receipt": hashlib.sha256(response["id"].encode("utf8")).hexdigest(),
-                "answers": json.loads(msg["text"]),
-            }
-            with path.open("x", encoding="utf8") as file:
-                file.write(compact(rec))
-        rec = json.loads(path.read_text("utf8"))
-        check(f, rec, number)
-        return rec
-
-    with ThreadPoolExecutor(max_workers=workers) as pool:
-        for n in (1, 2):
-            responses = []
-            for rec in pool.map(send, [(n, f) for f in facts]):
-                responses.append(rec)
-                if len(responses) % 10 == 0:
-                    print(n, len(responses), flush=True)
-            write(f"readings-{n}.json", responses)
+    jobs = list(requests(facts))
+    assert plan["cases"] == digest(facts)
+    assert plan["passages"] == digest(rows(HERE / "passages.jsonl"))
+    assert plan["requests"] == {ident(r): digest(q) for r, q, _ in jobs}
+    receipts = set()
+    for n in (1, 2):
+        batch = []
+        for r, q, _ in jobs:
+            file = directory / f"{n}-{digest(q)}.json"
+            if not file.exists():
+                result = submitted(q)
+                assert (
+                    result["status"] == "completed"
+                    and not result.get("previous_response_id")
+                    and not result.get("tools")
+                )
+                (msg,) = [x for x in result["output"] if x["type"] != "reasoning"]
+                (content,) = msg["content"]
+                assert msg["type"] == "message" and content["type"] == "output_text"
+                rec = dict(
+                    batch=r["batch"],
+                    metric=r["metric"],
+                    n=n,
+                    hash=digest(q),
+                    model=result["model"],
+                    receipt=hashlib.sha256(result["id"].encode()).hexdigest(),
+                    answer=json.loads(content["text"]),
+                )
+                check(r, q, rec, n)
+                with file.open("x", encoding="utf8") as out:
+                    out.write(compact(rec))
+            rec = json.loads(file.read_text("utf8"))
+            check(r, q, rec, n)
+            assert rec["receipt"] not in receipts
+            receipts.add(rec["receipt"])
+            batch.append(rec)
+        write(f"readings-{n}.json", batch)
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser()
-    parser.add_argument("cache", type=Path)
-    parser.add_argument("--workers", default=5, type=int)
-    args = parser.parse_args()
-    live(args.cache, args.workers)
+    ap = argparse.ArgumentParser()
+    ap.add_argument("cache", type=Path)
+    live(ap.parse_args().cache)

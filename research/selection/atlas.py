@@ -6,10 +6,11 @@ from pathlib import Path
 import numpy as np
 
 from lwc.display import NAMES
-from research.review import LABELS, compact
+from research.review import compact
 from research.rms import curve, domain
 
 from .collect import tests, transform
+from .conflicts import review
 from .corpus import HERE, rows
 from .reviewer import key, read
 
@@ -122,15 +123,81 @@ def reduce(x, y):
     return ix
 
 
+def evidence(item, k, s, unit):
+    first = item["first"]
+    verdict = first["verdict"]
+    rules = item["rules"]
+    spans = first["spans"]
+    explanation = {
+        "silent": "We found no applicable recommendation to change this reading.",
+        "unconfirmed": "The score goes against a proposed range or preference. No qualifying second finding backs it over the same change.",
+        "aligned": "The score agrees with at least one recommendation and we found no qualifying conflict.",
+        "unavailable": "The fitted curve was unstable. There is no direction to check.",
+    }
+    result = None
+    if spans:
+        a, b = spans[0]["interval"]
+        if k in GLUCOSE:
+            a /= 18.01559
+            b /= 18.01559
+        # Show a concrete counterexample within the population addressed by
+        # weight-maintenance advice. The whole arm still determines the verdict.
+        if k in {19, 20, 27}:
+            low, high = {19: (58, 64), 20: (75, 80), 27: (20, 24)}[k]
+            if a <= low and high <= b:
+                a, b = low, high
+        suffix = {
+            "ratio": "",
+            "%": "%",
+            "1000 cells/µl": " thousand cells/µL",
+            "10³/µl": " × 10³/µL",
+        }.get(unit.lower(), " " + unit)
+        result = f"The score improves from {a:.4g} to {b:.4g}{suffix}."
+        if k == 19:
+            result += " At 1.70 m, both weights are in the healthy BMI range."
+
+        if len(spans[0]["uses"]) == 1:
+            reason = result + " The recommendation points the other way."
+        else:
+            reason = result + " A preference and a second finding both oppose that change."
+    else:
+        reason = explanation[verdict]
+    cited = list(dict.fromkeys(rules[i]["source"] for i in first["used"]))
+    if (k, s) == (447, 1) and verdict == "opposite":
+        result = "The score improves from 18–19 to 30–31 mm. Beachbody puts the higher reading in its “overfat” band for every male age group. Siim Land prefers less subcutaneous fat in men. The measurement sites are similar but may differ slightly."
+        reason = result
+    if (k, s) == (9, 2) and verdict == "opposite":
+        reason += " The first reading accepted Land’s example of a low resting pulse with high heart rate variability. The repeat required evidence of high variability before applying that example."
+    if (k, s) == (108, 1) and verdict == "opposite":
+        reason += " Two proposed ranges on the page end at 6. It also reports higher mortality in the band starting at 6. This small overlap was enough under the rule."
+    focus = spans[0]["uses"] if spans else first["used"][:1]
+    links = []
+    for i in dict.fromkeys([*focus, *first["used"], *range(len(rules))]):
+        r = rules[i]
+        links.append(
+            {
+                field: r[field]
+                for field in ("kind", "source", "url", "locator", "fact", "scope", "accepted")
+            }
+            | dict(used=i in first["used"], focus=i in focus)
+        )
+    return dict(
+        reason=reason,
+        example=result,
+        review=verdict,
+        docs=cited,
+        evidence=links,
+        repeat=item["repeat"]["verdict"] if item["repeat"]["verdict"] != verdict else None,
+    )
+
+
 def dataset():
     ts = tests()
     cc = curves()
     result = read("results.json")
     info = {r["metric"]: r for r in rows(HERE.parent / "decisions-9-11.jsonl")}
     facts = {f["metric"]: f for f in read("cases.json")}
-    primary, recheck = [
-        {r["metric"]: r["answers"] for r in read(f"readings-{n}.json")} for n in (1, 2)
-    ]
+    audit = review(list(facts.values()))
     idx = {r["metric"]: r for r in result["tests"]["rows"] + result["tests"]["auxiliary"]}
     old = set(map(tuple, result["changes"]["14"]["lost"]))
     allrows = []
@@ -159,23 +226,8 @@ def dataset():
                 else "The association did not pass the multiple-testing correction.",
             )
             if t["predicts"]:
-                label = LABELS[s].lower()
-                answer = primary[k][label]
-                a.update(
-                    stage=13, reason=answer["reason"], review=answer["verdict"], doc=answer["doc"]
-                )
-                if answer["doc"]:
-                    a["urls"] = list(
-                        dict.fromkeys(
-                            z["url"]
-                            for z in facts[k]["sources"]
-                            if z["compare"] and z["doc"] == answer["doc"]
-                        )
-                    )
-                again = recheck[k][label]
-                if again["verdict"] != answer["verdict"]:
-                    a["repeat"] = again
-                if answer["verdict"] != "opposite":
+                a.update(stage=13, **evidence(audit[pair], k, s, unit))
+                if [k, s] in result["steps"]["13"]["pairs"]:
                     item = idx[k]
                     kept = [k, s] in result["steps"]["14"]["pairs"]
                     a.update(
@@ -202,6 +254,7 @@ def dataset():
         allrows.append(row)
     return dict(
         items=allrows,
+        kinds=read("kinds.json"),
         newly=result["changes"]["14"]["added"],
         counts=[v["count"] for v in result["steps"].values()],
         base=result["edition"],

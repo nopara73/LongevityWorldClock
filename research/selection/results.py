@@ -7,38 +7,37 @@ from research.review import LABELS, digest
 from studies.variation import step14 as st
 
 from .collect import tests
+from .conflicts import review
 from .intake import intake
-from .reviewer import check, prepare, read, write
+from .reviewer import prepare, read, write
 
 
 def verdicts(facts):
-    chosen = {}
+    cases = review(facts)
     counts = {}
-    differences = []
-    ids = set()
+    changes = []
+    readings = []
+    for (k, s), case in cases.items():
+        a, b = case["first"], case["repeat"]
+        first, again = a["verdict"], b["verdict"]
+        for group in (LABELS[s].lower(), "all"):
+            z = counts.setdefault(group, Counter())
+            z["entered"] += 1
+            z[first] += 1
+            if first == "unavailable":
+                assert first == again
+                continue
+            z["examined"] += 1
+            z["exact"] += int(first == again)
+            z["same_selection"] += int((first == "opposite") == (again == "opposite"))
+        if first != again:
+            changes.append(dict(metric=k, sex=s, first=first, repeat=again))
+        readings.append(dict(metric=k, sex=s, first=a, repeat=b))
     runs = [read(f"readings-{i}.json") for i in (1, 2)]
-    for f, first, repeat in zip(facts, *runs, strict=True):
-        k = f["metric"]
-        for i, r in enumerate((first, repeat), 1):
-            check(f, r, i)
-            assert r["receipt"] not in ids
-            ids.add(r["receipt"])
-        for c in f["cases"]:
-            s = c["sex"]
-            label = LABELS[s].lower()
-            v, w = [r["answers"][label] for r in (first, repeat)]
-            assert (k, s) not in chosen
-            chosen[k, s] = v
-            a, b = v["verdict"], w["verdict"]
-            for group in (label, "all"):
-                z = counts.setdefault(group, Counter())
-                z["examined"] += 1
-                z["exact"] += int(a == b)
-                z["same_selection"] += int((a == "opposite") == (b == "opposite"))
-                z[a] += 1
-            if a != b:
-                differences.append(dict(metric=k, sex=s, first=a, repeat=b))
-    return chosen, dict(agreement=counts, disagreements=differences, records=digest(runs))
+    checks = dict(
+        agreement=counts, disagreements=changes, records=digest(runs), comparisons=readings
+    )
+    return {key: x["first"] for key, x in cases.items()}, checks
 
 
 def repeat(primary, old):
@@ -81,7 +80,7 @@ def build(ts, curves):
     chosen, checks = verdicts(facts)
     passed = {k for k, t in ts.items() if t["predicts"]}
     assert set(chosen) == passed
-    keep = {k for k, v in chosen.items() if v["verdict"] != "opposite"}
+    keep = {k for k, v in chosen.items() if v["verdict"] in {"aligned", "unconfirmed", "silent"}}
     old = st.load()
     data, accepted = repeat({k for k, s in keep}, old)
     retained = {(k, s) for k, s in keep if k in accepted}
@@ -112,25 +111,15 @@ def build(ts, curves):
 
 
 def main():
-    import sys
-    from pathlib import Path
-
-    from .collect import load
+    from .atlas import curves
 
     ts = tests()
     early = intake(ts)
+    d = build(ts, curves())
     write("entry.json", early)
-    d = build(ts, load(Path(sys.argv[1]), False))
-    print(early["counts"], d["agreement"], d["changes"], flush=True)
-    print(
-        "Added inputs", [(r["metric"], r["decision"]) for r in d["tests"]["auxiliary"]], flush=True
-    )
-    print(
-        "Survivors",
-        [(r["metric"], r["name"]) for r in d["tests"]["rows"] if r["decision"] == "retain"],
-        flush=True,
-    )
     write("results.json", d)
+    print(early["counts"], d["agreement"], d["disagreements"])
+    print({k: v["count"] for k, v in d["steps"].items()})
 
 
 if __name__ == "__main__":

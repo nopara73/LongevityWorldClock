@@ -6,7 +6,7 @@ The vertical axis is a score expressed in months. It combines predicted months l
 
 ## Which changes affect the study population?
 
-The [source list](sources.md) covers the same 99 accessible works and sections as the published study, with the measurement profiles of Longevity Tools added to its scope and one British Heart Foundation article added. We treat each site's own proposed ranges as a single source. Papers quoted within a profile do not receive separate votes. Some authors present tentative ranges. Our choice to treat them as directional advice can have a large effect.
+The [101 sources](sources.md) include the 99 accessible documents and sections used for the published clock. We extended Longevity Tools to its individual profiles and added the British Heart Foundation cholesterol guide and Beachbody’s caliper instructions. A profile and the papers it quotes count as one source. We chose the extra material after examining the curves.
 
 At Step 9 we matched each added use against the actual protocol. The fasting insulin profile cannot qualify an arbitrary insulin draw. Free thyroid hormones differ from total hormone levels. Advice about the total cholesterol to HDL ratio does not establish advice about the LDL to HDL ratio. A proposed range for a specific measurement supports its assessment, whereas a description of how a diagnostic index works alone is insufficient.
 
@@ -36,15 +36,26 @@ The reference for the variance is the fitted sample mean. A common vertical shif
 
 For a [capacity test](protocol.py), the instructions define which end represents better performance. The plateau begins at the first best reading in performance order under the bounded root-mean-square pilot score. We hold the mean and the uncertainty constant beyond it, recompute the population contrast using the capped readings and enforce monotonicity toward that plateau. Maximum grip, forced volume and peak flow use the high end. Reaction time and the time for five chair rises use the low end. A ratio such as FEV₁/FVC can rise because the denominator fell, so it remains a state measurement.
 
-Two men's clotting fits each had 25 observations. The variance estimate reached a numerical boundary. We show no fitted direction for them. Prothrombin time met the association criterion, had no direction to veto and lacked a repeatability test. Neither case enters the pool.
+Two men's clotting fits each had 25 observations. The variance estimate reached a numerical boundary. We show no fitted direction for them. Prothrombin time met the association criterion but stopped at Step 13 because no stable score could be assessed. The international normalized ratio failed Step 12. Neither case enters the pool.
 
 ## Comparing scores with recommendations
 
-Step 13 uses the entire list of improving intervals on measured readings after adjustment. It ignores ties, extrapolation and the significance of individual slopes in the old fit. Outside a desired range the recommendation points toward it. Inside it the source supplies no direction. One opposing interval excludes the sex-specific curve. Silence and agreement both pass. We imposed no tolerance for small conflicts.
+We ask whether a person could improve the score by doing something the sources advise against. Rule G has two ways to exclude a curve.
 
-Recommendations apply to the matching quantity and setting only. Estimated VLDL in this protocol is fasting triglycerides divided by five, so the same interval scales by five. We convert the units for urea nitrogen, vitamin D, creatinine, cholesterol, folate and C-peptide before comparison. The atlas plots glucose in mmol/L. The recorded comparison uses mg/dL, with 18.01559 mg/dL per mmol/L.
+1. **Direct advice.** The score improves against a clinical goal, a prevention recommendation, an explicit warning or general advice about which way to move.
+2. **A preference with corroboration.** A practitioner’s preference, a proposed range or a level described as healthy points against a change. On the same stretch of the curve, that change must also cross a risk, classification, clinical action or laboratory boundary in the adverse direction, or run against a benefit observed in an intervention study.
 
-We froze the [requests](cases.json) and [settings](frozen.json) before two independent readings by GPT-6.3 Astra at low effort, without tools. Each request contained one biomarker and separate output fields for its eligible sexes. The model compared the supplied passages. It could neither consult other sources nor see the earlier decisions. [First judgments](readings-1.json) determine eligibility. [Repeat judgments](readings-2.json) quantify disagreement. Repeating a comparison cannot detect an omitted passage or establish the medical validity of a target.
+Two preferences do not qualify. A category in a points system carries no veto. One source can supply both a preference and a classification, so these signals need not be independent. Support for measuring something is enough at Step 9 but gives no direction here.
+
+For example, [men’s white blood cell count](https://nopara73.github.io/LongevityWorldClock/curves/#m108) scores better going from 5.9 to 6.08 thousand cells/µL. Two preferences on the cited page end at 6. The deciding fact is the separate comparison with higher mortality in a band beginning at 6. The overlap is small. The rule screens for a conflict of direction and does not tell us whether a difference of this size matters in practice.
+
+We compare men and women separately. Every strictly improving interval within the measured range counts. We leave plateaus and extrapolated values out. An interval with a desired range points inward only outside that range. A classification boundary must be crossed, not just approached. If a chart gives categories with sloping edges, we require the score to improve across both complete example bins. [The skinfold comparison](sources.md#reading-the-skinfold-chart) uses the two bins directly.
+
+The recommendation must apply to the quantity and population described. In the specified fasting formula, estimated VLDL equals triglycerides divided by five. For glucose the source comparisons use mg/dL. The atlas shows mmol/L using 18.01559 mg/dL per mmol/L. We keep the original units of the passage when quoting its evidence.
+
+Two independent readings by GPT-6.3 Astra at low effort, without tools, checked whether [the supplied passages](passages.jsonl) justified the proposed interpretations. Each request covered one measurement. The model saw the extracts and questions, with no fitted curve or previous answers. Code compared the accepted interpretations with the measured score intervals. We reused exact, verified pairs of readings from the source review and collected a new pair for Beachbody. The [first readings](readings-1.json) determine selection. The [repeat](readings-2.json) tests reproducibility of interpretation. It cannot detect a missing passage or validate the medicine.
+
+We report an uncorroborated preference separately from agreement and silence. Where one preference conflicts and another agrees, we report the uncorroborated conflict. Silence means we found no applicable direction for this comparison in the available material. All three pass. A missing stable curve is recorded separately and cannot proceed.
 
 ## Repeatability
 

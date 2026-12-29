@@ -11,13 +11,18 @@ from paper.research import catalogue
 from research import guidelines
 from research.review import digest
 
-from .corpus import ALSO, BHF, HERE, profiles, rows
+from .corpus import ACTIVE, ALSO, BEACHBODY, BHF, HERE, profiles, rows
 from .reviewer import read
 
 
 def additions(c):
     records = rows(HERE / "discoveries.jsonl")
     pages = {d["metric"]: d for d in profiles()}
+    pages[7592] = dict(
+        profile="Beachbody body-fat percentage from a single suprailiac skinfold",
+        url=BEACHBODY,
+        doc=102,
+    )
     assert pages.keys() - c["metrics"].keys() == {d["metric"] for d in records}
     for r in records:
         k = r["metric"]
@@ -29,7 +34,7 @@ def additions(c):
         c["raw"][raw] = dict(
             raw=raw,
             name=page["profile"],
-            origin="Source 78",
+            origin=f"Source {page.get('doc', 78)}",
             urls=[page["url"]],
             choices=[item],
             parents=r["inputs"],
@@ -77,8 +82,11 @@ def intake(tests):
         == hashlib.sha256((HERE / "profiles.jsonl").read_text("utf8").encode()).hexdigest()
     )
     assert [u for f in registry["files"] for u in f["urls"]] == [x["url"] for x in profiles()] + [
-        BHF
+        BHF,
+        BEACHBODY,
     ]
+    assert registry["retired"] == [13]
+    assert registry["files"][-1]["doc"] == 102
     c["docs"][78]["profiles"] = [p["url"] for p in profiles()]
     c["docs"][101] = dict(
         doc=101,
@@ -86,6 +94,13 @@ def intake(tests):
         area="Cardiovascular",
         url=BHF,
     )
+    c["docs"][102] = dict(
+        doc=102,
+        source="Beachbody · Personal Body Fat Tester, ACCINS1152 Rev. 11/30/15",
+        area="Body composition",
+        url=BEACHBODY,
+    )
+    assert c["docs"].keys() == ACTIVE
     discovered = additions(c)
     current = {k for k, m in c["metrics"].items() if m["exit"] != 1}
     counts = [sum("family" not in r for r in c["raw"].values()), len(current)]
@@ -105,6 +120,10 @@ def intake(tests):
                 matches = [x["url"] for x in profiles() if x["metric"] == page]
                 if page in {93, 94, 95, 96, 97, 1226}:
                     matches.append(BHF)
+                # The instructions ask for the single suprailiac fold. Their age-specific
+                # conversion does not validate another site or a different estimator.
+                if k == 447:
+                    matches.append(BEACHBODY)
                 # The added recommendations all refer to already admitted
                 # quantities or new calculations. Never promote a component.
                 prior = d["step9"]["allow"]
@@ -127,6 +146,7 @@ def intake(tests):
     return dict(
         counts=counts,
         documents=digest(c["docs"]),
+        active_sources=sorted(c["docs"]),
         basis=digest(decisions),
         assessments=states,
         new=register,
@@ -136,3 +156,8 @@ def intake(tests):
 def check_archive(folder):
     for f in read("archive.json")["files"]:
         assert hashlib.sha256((Path(folder) / f["name"]).read_bytes()).hexdigest() == f["sha256"]
+        if "search" in f:
+            assert (
+                hashlib.sha256((Path(folder) / f["search"]).read_bytes()).hexdigest()
+                == f["search_sha256"]
+            )
