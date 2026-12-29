@@ -1,7 +1,5 @@
 # How the candidate list narrowed
 
-> This page describes the [v2026-12-28.2 clock](https://github.com/nopara73/LongevityWorldClock/tree/v2026-12-28.2). For the current screening through Step 13, see the [survival study](../research/README.md).
-
 Each row links to the rule and its evidence. Until Step 2 we count individual names. Steps 11–13 test each sex separately and count each biomarker once if it qualifies in either. Step 14 pools repeat visits, then removes unreliable measurements from each list.
 
 | Step | Men | Women | Retained |
@@ -17,9 +15,9 @@ Each row links to the rule and its evidence. Until Step 2 we count individual na
 | [9. Require a recommended use](recognition.md) | — | — | 335 |
 | [10. Require a dedicated systematic review or meta-analysis](reviews.md) | — | — | 239 |
 | [11. Acquire age and mortality data](surveys.md) | 161 | 159 | 161 |
-| [12. Require predictive value for mortality](https://github.com/nopara73/LongevityWorldClock/blob/v2026-12-28.2/docs/screen.md) | 106 | 106 | 117 |
-| [13. Exclude conflicts with recommendations](https://github.com/nopara73/LongevityWorldClock/blob/v2026-12-28.2/docs/direction.md) | 96 | 98 | 110 |
-| [14. Eliminate unreliable measurements](repeatability.md) | 75 | 79 | 85 |
+| [12. Require predictive value for mortality](screen.md) | 101 | 106 | 116 |
+| [13. Exclude conflicts with recommendations](direction.md) | 91 | 100 | 111 |
+| [14. Eliminate unreliable measurements](repeatability.md) | 72 | 79 | 86 |
 
 Every candidate for a clock passed all 14 steps for that sex. Each input to a formula also had to pass the repeatability test.
 

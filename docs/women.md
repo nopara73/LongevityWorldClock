@@ -1,8 +1,8 @@
-# Women · 22 inputs, 27 curves
+# Women · 21 inputs, 26 curves
 
-[Follow a complete example](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-28.2#years/women) · [Explore every curve](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-28.2#bends/women) · [Input definitions](measurements.md)
+[Follow a complete example](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#years/women) · [Explore every curve](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#bends/women) · [Input definitions](measurements.md)
 
-2,013 holdout participants had every measurement. On these people the C-index was **0.699  (0.641, 0.751)**. The interval is a 95% confidence interval. **[Unsuitable during pregnancy](interpretation.md#pregnancy).** Across the whole internal holdout, estimating missing tests from auxiliary data gave a C-index of **0.634  (0.607, 0.661)**.
+2,013 holdout participants had every measurement. On these people the C-index was **0.698  (0.641, 0.749)**. The interval is a 95% confidence interval. **[Unsuitable during pregnancy](interpretation.md#pregnancy).** Across the whole internal holdout, estimating missing tests from auxiliary data gave a C-index of **0.635  (0.608, 0.662)**.
 
 The expression in parentheses adds the measured contributions to form a unitless mortality score. A larger sum predicts earlier death in a comparable pair. At each reference age $a$, $\widehat{F}$ estimates the fraction with lower scores. Adding these fractions to 18 gives [biological age in years](years.md). We use each survey respondent’s age to simulate 1,024 profiles when tests are missing. Each age has equal weight, with an upward projection from 80 onward. Your own age never enters the calculation.
 
@@ -24,18 +24,18 @@ The expression in parentheses adds the measured contributions to form a unitless
 &{}+ g_{17}(\text{Alkaline phosphatase}) + g_{18}(\text{Serum albumin}) \\
 &{}+ g_{19}(\text{Gamma-glutamyltransferase}) \\
 &{}+ g_{20}(\text{Total 25-hydroxyvitamin D}) + g_{21}(\text{Triceps skinfold}) \\
-&{}+ g_{22}(\text{Serum uric acid}) + g_{23}(\text{Random blood glucose}) \\
-&{}+ g_{24}(\text{C-reactive protein}) + g_{25}(\text{Spot urine albumin}) \\
-&{}+ g_{26}(\text{Mid-arm muscle circumference}) + g_{27}(\text{Pulse pressure})
+&{}+ g_{22}(\text{Random blood glucose}) + g_{23}(\text{C-reactive protein}) \\
+&{}+ g_{24}(\text{Spot urine albumin}) + g_{25}(\text{Mid-arm muscle circumference}) \\
+&{}+ g_{26}(\text{Pulse pressure})
 \end{aligned}
 \right)\,\mathrm{d}a
 ```
 
-[Open latest calculator](https://nopara73.github.io/LongevityWorldClock/) · [Download this version](https://github.com/nopara73/LongevityWorldClock/releases/download/v2026-12-28.2/Longevity-World-Clock.html) · [Full-precision functions](../results/formula-primary-women.json) · [Years table](../results/years-women.json) · [Measurement protocols](measurements.md) · [Curve checks](curves.md)
+[Open latest calculator](https://nopara73.github.io/LongevityWorldClock/) · [Download this version](https://github.com/nopara73/LongevityWorldClock/releases/download/v2026-12-29.1/Longevity-World-Clock.html) · [Full-precision functions](../results/formula-primary-women.json) · [Years table](../results/years-women.json) · [Measurement protocols](measurements.md) · [Curve checks](curves.md)
 
 ## Worked example
 
-The example in the calculator gives a score of **−0.1185518** and a reading of **19.5 years**. [Follow every step](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-28.2#years/women) from the readings below to the result.
+The example in the calculator gives a score of **−0.1248974** and a reading of **19.2 years**. [Follow every step](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#years/women) from the readings below to the result.
 
 | Measurement | Unit | Example |
 |---|---|---:|
@@ -56,7 +56,6 @@ The example in the calculator gives a score of **−0.1185518** and a reading of
 | Red cell distribution width (RDW-CV) | % | 13 |
 | Mean seated systolic pressure | mmHg | 118 |
 | Triceps skinfold | mm | 19 |
-| Serum uric acid | mg/dL | 4.6 |
 | Spot urine albumin | mg/L | 9 |
 | Spot urine creatinine | mg/dL | 120 |
 | Total 25-hydroxyvitamin D | nmol/L | 72 |
@@ -77,33 +76,32 @@ Each row below adds one value to the score. The last column counts the developme
 
 | Term | Measurement | Unit | Example | Contribution | Folds |
 |---|---|---|---:|---:|---:|
-| g1 | Systolic pressure | mmHg | 118 | +0.000215 | 5/5 |
-| g2 | Diastolic pressure | mmHg | 74 | −0.003204 | 5/5 |
-| g3 | Resting pulse | beats/min | 68 | −0.077915 | 5/5 |
-| g4 | Mid-upper arm circumference | cm | 28 | +0.000275 | 5/5 |
-| g5 | Baseline peak flow | L/min | 410 | −0.008936 | 4/5 |
-| g6 | HDL cholesterol | mg/dL | 63 | −0.014312 | 4/5 |
-| g7 | Hemoglobin | g/dL | 13.3 | +0.007085 | 5/5 |
+| g1 | Systolic pressure | mmHg | 118 | −0.000166 | 5/5 |
+| g2 | Diastolic pressure | mmHg | 74 | −0.003746 | 4/5 |
+| g3 | Resting pulse | beats/min | 68 | −0.077832 | 4/5 |
+| g4 | Mid-upper arm circumference | cm | 28 | −0.001501 | 4/5 |
+| g5 | Baseline peak flow | L/min | 410 | −0.009118 | 4/5 |
+| g6 | HDL cholesterol | mg/dL | 63 | −0.017387 | 5/5 |
+| g7 | Hemoglobin | g/dL | 13.3 | +0.006539 | 5/5 |
 | g8 | Hematocrit | % | 40 | 0.000000 | 5/5 |
-| g9 | Red cell count | million/µL | 4.48 | +0.004802 | 5/5 |
-| g10 | MCV | fL | 89.286 | −0.013081 | 5/5 |
-| g11 | MCH | pg | 29.687 | −0.040722 | 5/5 |
-| g12 | MCHC | g/dL | 33.25 | +0.048848 | 5/5 |
-| g13 | RDW-CV | % | 13 | +0.040451 | 5/5 |
-| g14 | White cell count | 10³/µL | 6 | −0.036669 | 5/5 |
-| g15 | Blood urea nitrogen | mg/dL | 16 | −0.061395 | 4/5 |
-| g16 | Spot urine ACR | mg/g | 7.5 | +0.003901 | 5/5 |
-| g17 | Alkaline phosphatase | U/L | 74 | +0.015685 | 5/5 |
-| g18 | Serum albumin | g/dL | 4.2 | +0.010936 | 4/5 |
-| g19 | GGT | U/L | 21 | −0.011278 | 5/5 |
-| g20 | Vitamin D | nmol/L | 72 | −0.029750 | 2/5 |
-| g21 | Triceps skinfold | mm | 19 | +0.038639 | 5/5 |
-| g22 | Uric acid | mg/dL | 4.6 | 0.000000 | 0/5 |
-| g23 | Random blood glucose | mg/dL | 94 | +0.010786 | 3/5 |
-| g24 | C-reactive protein | mg/L | 1.2 | +0.011730 | 4/5 |
-| g25 | Spot urine albumin | mg/L | 9 | −0.001146 | 5/5 |
-| g26 | Arm muscle estimate | cm | 22.031 | −0.020165 | 5/5 |
-| g27 | Pulse pressure | mmHg | 44 | +0.006666 | 5/5 |
+| g9 | Red cell count | million/µL | 4.48 | +0.003666 | 5/5 |
+| g10 | MCV | fL | 89.286 | −0.011767 | 5/5 |
+| g11 | MCH | pg | 29.687 | −0.056059 | 5/5 |
+| g12 | MCHC | g/dL | 33.25 | +0.059401 | 5/5 |
+| g13 | RDW-CV | % | 13 | +0.041810 | 5/5 |
+| g14 | White cell count | 10³/µL | 6 | −0.037566 | 5/5 |
+| g15 | Blood urea nitrogen | mg/dL | 16 | −0.055883 | 4/5 |
+| g16 | Spot urine ACR | mg/g | 7.5 | +0.004713 | 5/5 |
+| g17 | Alkaline phosphatase | U/L | 74 | +0.016829 | 4/5 |
+| g18 | Serum albumin | g/dL | 4.2 | +0.010662 | 4/5 |
+| g19 | GGT | U/L | 21 | −0.012193 | 5/5 |
+| g20 | Vitamin D | nmol/L | 72 | −0.030125 | 2/5 |
+| g21 | Triceps skinfold | mm | 19 | +0.037804 | 5/5 |
+| g22 | Random blood glucose | mg/dL | 94 | +0.012149 | 3/5 |
+| g23 | C-reactive protein | mg/L | 1.2 | +0.010917 | 4/5 |
+| g24 | Spot urine albumin | mg/L | 9 | −0.001214 | 5/5 |
+| g25 | Arm muscle estimate | cm | 22.031 | −0.021782 | 4/5 |
+| g26 | Pulse pressure | mmHg | 44 | +0.006953 | 4/5 |
 
 ![All women’s component curves](assets/women.svg)
 
@@ -140,42 +138,40 @@ The same bounded curve continues beyond the training range. Its accuracy there i
 | g19 | identity | 23.25809 | 24.11189 | 3 to 1154 | 8, 12, 16, 24, 59 |
 | g20 | identity | 67.88545 | 28.25189 | 5.49 to 400.1 | 27.8, 47.1, 64.9, 83.8, 121 |
 | g21 | identity | 24.50485 | 8.302528 | 3 to 65 | 11.8, 18.4, 24, 30, 38.8 |
-| g22 | identity | 4.716477 | 1.218534 | 0.2 to 13.1 | 3, 3.9, 4.6, 5.4, 7 |
-| g23 | ln | 4.532065 | 0.2190297 | 18 to 617 | 74, 83, 89, 98, 137 |
-| g24 | ln | 0.948552 | 1.149573 | 0.04 to 296 | 0.3, 1.7, 2.1, 5.4, 16.66 |
-| g25 | identity | 18.48195 | 55.6829 | 0.2 to 2.44400e+04 | 1, 13.6, 60 |
-| g26 | identity | 23.04183 | 3.008349 | 5.11947 to 54.0053 | 18.96, 20.961, 22.592, 24.623, 28.649 |
-| g27 | identity | 49.34715 | 16.18903 | 6 to 175 | 28.667, 38, 46, 57, 81.5 |
+| g22 | ln | 4.532065 | 0.2190297 | 18 to 617 | 74, 83, 89, 98, 137 |
+| g23 | ln | 0.948552 | 1.149573 | 0.04 to 296 | 0.3, 1.7, 2.1, 5.4, 16.66 |
+| g24 | identity | 18.48195 | 55.6829 | 0.2 to 2.44400e+04 | 1, 13.6, 60 |
+| g25 | identity | 23.04183 | 3.008349 | 5.11947 to 54.0053 | 18.96, 20.961, 22.592, 24.623, 28.649 |
+| g26 | identity | 49.34715 | 16.18903 | 6 to 175 | 28.667, 38, 46, 57, 81.5 |
 
 | Term | Ordinates in knot order | Outward slopes (low, high) |
 |---|---|---|
-| g1 | 0.051424, 0.011630, 0, 0.010379, 0.091749 | 0.086976, 0.070785 |
-| g2 | 0.035698, 0.013431, 0, -0.036356, 0.095896 | 0.031114, 0.173793 |
-| g3 | -0.102199, -0.077915, 0, 0.028066, 0.130867 | 0.003188, 0.112885 |
-| g4 | 0.084912, 0.003106, 0, 0.007823, 0.057624 | 0.154881, 0.049323 |
-| g5 | 0.211599, 0.045826, 0, -0.041403, -0.027263 | 0.167369, 0.044487 |
-| g6 | 0.169167, 0.047020, 0, -0.013123, 0.069840 | 0.198198, 0.089622 |
-| g7 | 0.010069, 0.010069, 0, -0.026359, 0.093751 | 0.000000, 0.183285 |
-| g8 | 0.034032, 0.007105, 0, -0.005979, 0.115281 | 0.033508, 0.166512 |
-| g9 | 0.148855, -0.037938, 0, 0.015180, 0.016242 | 0.281082, 0.001251 |
-| g10 | 0.009855, -0.042098, 0, 0.060293, 0.129695 | 0.083559, 0.065054 |
-| g11 | -0.023602, -0.055370, 0, 0.036092, 0.101317 | 0.072547, 0.086618 |
-| g12 | 0.101332, 0.054928, 0, 0.020540, 0.126236 | 0.017015, 0.134516 |
-| g13 | -0.072362, -0.057053, 0, 0.089732, 0.207084 | 0.000000, 0.061670 |
-| g14 | -0.021635, -0.039370, 0, 0.096818, 0.275505 | 0.050147, 0.131140 |
-| g15 | 0.147579, 0.057165, 0, -0.057707, 0.032011 | 0.154252, 0.124986 |
-| g16 | -0.012747, -0.023983, 0, 0.026876, 0.234057 | 0.043056, 0.173176 |
-| g17 | -0.014237, -0.015632, 0, 0.042256, 0.183387 | 0.009317, 0.111932 |
-| g18 | 0.149570, 0.042631, 0, -0.014935, -0.019659 | 0.110902, 0.000000 |
-| g19 | -0.014908, -0.020505, -0.022342, 0, 0.167237 | 0.036329, 0.124702 |
-| g20 | 0.093476, 0.053303, 0, -0.077606, -0.119343 | 0.054864, 0.000000 |
-| g21 | 0.265806, 0.048573, 0, -0.064309, -0.082990 | 0.333391, 0.010280 |
-| g22 | -0.062299, -0.046317, 0, 0.022022, 0.141754 | 0.000000, 0.117238 |
-| g23 | 0.035361, -0.023242, 0, 0.014695, 0.142554 | 0.174919, 0.112795 |
-| g24 | 0.024078, 0.003579, 0, 0.105364, 0.235989 | 0.004325, 0.116558 |
-| g25 | -0.001541, 0, 0.058808 | 0.000000, 0.095647 |
-| g26 | 0.070548, -0.034835, 0, 0.075806, 0.215641 | 0.219850, 0.101990 |
-| g27 | 0.154816, 0.051811, 0, 0.036585, 0.161959 | 0.189963, 0.077738 |
+| g1 | 0.045835, 0.008354, 0, 0.013276, 0.090948 | 0.083123, 0.066213 |
+| g2 | 0.032760, 0.014767, 0, -0.043093, 0.104354 | 0.025143, 0.195374 |
+| g3 | -0.101620, -0.077832, 0, 0.028115, 0.131505 | 0.003918, 0.113532 |
+| g4 | 0.082798, 0.001170, 0, 0.008807, 0.061725 | 0.155708, 0.052409 |
+| g5 | 0.216461, 0.048420, 0, -0.041755, -0.029068 | 0.168386, 0.042147 |
+| g6 | 0.176565, 0.051190, 0, -0.016558, 0.068254 | 0.201952, 0.092949 |
+| g7 | 0.009771, 0.009329, 0, -0.023107, 0.098268 | 0.000506, 0.183161 |
+| g8 | 0.036723, 0.006645, 0, -0.002675, 0.120854 | 0.037429, 0.167495 |
+| g9 | 0.142806, -0.025868, 0, 0.012082, 0.018017 | 0.249076, 0.006986 |
+| g10 | 0.006316, -0.037027, 0, 0.057076, 0.128246 | 0.070049, 0.069007 |
+| g11 | -0.032323, -0.078832, 0, 0.024762, 0.093025 | 0.109964, 0.103982 |
+| g12 | 0.107528, 0.066761, 0, 0.031333, 0.139879 | 0.000579, 0.129780 |
+| g13 | -0.073654, -0.058142, 0, 0.092915, 0.210128 | 0.000000, 0.059482 |
+| g14 | -0.021872, -0.040323, 0, 0.098711, 0.277803 | 0.051936, 0.130594 |
+| g15 | 0.142138, 0.053375, 0, -0.054550, 0.058908 | 0.152821, 0.148027 |
+| g16 | -0.018282, -0.034526, 0, 0.023238, 0.236051 | 0.063802, 0.185248 |
+| g17 | -0.016025, -0.016465, 0, 0.045265, 0.191392 | 0.007547, 0.114856 |
+| g18 | 0.148099, 0.042087, 0, -0.014059, -0.018429 | 0.109876, 0.000000 |
+| g19 | -0.018211, -0.023318, -0.024514, 0, 0.179698 | 0.033511, 0.133786 |
+| g20 | 0.095174, 0.054086, 0, -0.078567, -0.120813 | 0.056257, 0.000000 |
+| g21 | 0.264766, 0.047728, 0, -0.059365, -0.066090 | 0.333090, 0.022497 |
+| g22 | 0.030964, -0.027206, 0, 0.016135, 0.142164 | 0.178470, 0.111180 |
+| g23 | 0.024064, 0.003079, 0, 0.113694, 0.245979 | 0.005590, 0.114824 |
+| g24 | -0.001632, 0, 0.062287 | 0.000000, 0.101306 |
+| g25 | 0.062217, -0.039506, 0, 0.080614, 0.232725 | 0.215378, 0.112105 |
+| g26 | 0.155883, 0.053141, 0, 0.037211, 0.166072 | 0.188405, 0.080065 |
 
 ## Alternative with more measured cases
 

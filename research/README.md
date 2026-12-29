@@ -1,6 +1,6 @@
 # Which measurements are associated with survival?
 
-[Explore all biomarkers](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.3/) · [Read the paper](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.3/paper.pdf) · [Download the interactive study](https://github.com/nopara73/LongevityWorldClock/releases/download/screening-v2026-12-28.3/Mortality-and-medical-evidence.html)
+[Explore all biomarkers](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.3) · [Read the paper](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.3/paper.pdf) · [Download the interactive study](https://github.com/nopara73/LongevityWorldClock/releases/download/v2026-12-29.1/Mortality-and-medical-evidence.html)
 
 We measured how much of the variation in time lived each biomarker explained after allowing for age. We checked for recommendations pointing against a supported part of each curve. We kept an association unless we found a conflict. The [worked example](../docs/screen.md) follows grip strength from the original observations to the statistical result.
 
@@ -21,6 +21,6 @@ A biomarker counts once in “Either” even if it qualified in both sexes. [Eve
 
 We pooled observations across studies. Differences in population and incomplete follow-up can produce misleading associations. A survival difference between people cannot establish what happens when someone changes a measurement.
 
-This study ends at Step 13. The [clock paper and equations](https://github.com/nopara73/LongevityWorldClock/tree/v2026-12-28.2) use the v2026-12-28.2 screening.
+[Step 14](../docs/repeatability.md) eliminates unreliable measurements and combinations that depend on them. [Follow the survivors into the panels](../docs/model.md).
 
 [Technical appendix](reproduce.md)

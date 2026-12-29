@@ -27,6 +27,6 @@ The answer changed in 1 cases. In 0 the repeat would have changed eligibility. O
 
 | Biomarker | Sex | First | Repeat | Would selection change? |
 |---|---|---|---|---|
-| [Combined handgrip strength (sum of both hand maxima)](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.3/#review/7074/men) | Men | No direction found | Supported in part | No |
+| [Combined handgrip strength (sum of both hand maxima)](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.3#review/7074/men) | Men | No direction found | Supported in part | No |
 
 [All answers and explanations](medical.md) · [Step 13](../docs/direction.md) · [Methods](methods.md#medical-judgment-and-reproducibility)

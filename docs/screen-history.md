@@ -1,59 +1,54 @@
 # Screening and clock archive
 
-[v2026-12-25.5 and earlier releases](https://github.com/nopara73/LongevityWorldClock/blob/v2026-12-25.5/docs/screen-history.md) · [Screening evidence for this fit](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2) · [Source access](../research/sources.md)
+[v2026-12-25.5 and earlier releases](https://github.com/nopara73/LongevityWorldClock/blob/v2026-12-25.5/docs/screen-history.md) · [Screening evidence for this fit](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.3) · [Source access](../research/sources.md)
 
-## From v2026-12-28.1 to v2026-12-28.2
+## From v2026-12-28.2 to v2026-12-29.1
 
-The [Step 12 test](https://github.com/nopara73/LongevityWorldClock/blob/v2026-12-28.1/docs/screen.md) and its shuffles stayed the same. We now show how uncertainty affects the score for each biomarker. We also distinguished measurements below the detection limit from measured concentrations. The same biomarkers passed Steps 12 and 13 in each sex. We refitted both clocks with a new restriction. Each term can fall and then rise once, stay flat or run in one direction. [See the changes for each biomarker](../research/changes.md).
+The [previous screen](https://github.com/nopara73/LongevityWorldClock/blob/v2026-12-28.2/docs/screen.md) compared each measurement with the average for a person’s age. We now estimate the association with the reading itself, adjusting for age separately in each month and shuffle. We also let uncertainty grow when we extend an individual curve beyond measured values. That penalty affects illustrations. The equations use the measurements that pass screening and fit their contributions together. [See the changes for each biomarker](../research/changes.md).
 
-Step 14 retained 85 of 110 biomarkers. Of the 119 candidates and ingredients checked in both editions, 97 had repeat measurements. Their prediction errors and repeatability decisions were identical.
+Step 14 retained 86 of 111 biomarkers. Of the 116 candidates and ingredients checked in both editions, 96 had repeat measurements. Their prediction errors were identical. We corrected for multiple testing across the current set.
 
-The arrows compare editions. The example ages use the same two [fictional profiles](../examples/synthetic.json) and each edition’s own age conversion. A single reading can appear in several terms. For instance, the lymphocyte count also entered the nutritional index.
+The arrows compare editions. The example ages use the same two [fictional profiles](../examples/synthetic.json) and each edition’s own age conversion. A single reading can appear in several terms.
 
 | Sex | Step 12 | Step 13 | Step 14 | Full panel terms | Equation terms | Inputs | Example age (years) |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Men | 106 → 106 | 96 → 96 | 75 → 75 | 75 → 75 | 18 → 18 | 17 → 17 | 25.0 → 25.0 |
-| Women | 106 → 106 | 98 → 98 | 79 → 79 | 78 → 78 | 28 → 27 | 22 → 22 | 19.6 → 19.5 |
+| Men | 106 → 101 | 96 → 91 | 75 → 72 | 75 → 72 | 18 → 18 | 17 → 17 | 25.0 → 25.3 |
+| Women | 106 → 106 | 98 → 100 | 79 → 79 | 78 → 78 | 27 → 26 | 22 → 21 | 19.5 → 19.2 |
 
 | Sex | Where the list changed | Added | Removed |
 |---|---|---|---|
-| Women | Required readings | Blood urea nitrogen, Serum uric acid | Serum creatinine, Absolute lymphocyte count |
-| Women | Equation terms | [Blood urea nitrogen](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/110/women), [Serum uric acid](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/864/women) | [Serum creatinine](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/109/women), [Absolute lymphocyte count](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/972/women), [Onodera prognostic nutritional index](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.2#test/7152/women) |
+| Men | Step 12 | — | [Waist-to-hip ratio](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.3#test/32/men), [Serum magnesium](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.3#test/133/men), [Absolute basophil count](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.3#test/967/men), [Conicity index](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.3#test/6639/men), [Controlling Nutritional Status (CONUT) score](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.3#test/7483/men) |
+| Men | Step 13 | — | [Waist-to-hip ratio](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.3#test/32/men), [Serum magnesium](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.3#test/133/men), [Absolute basophil count](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.3#test/967/men), [Conicity index](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.3#test/6639/men), [Controlling Nutritional Status (CONUT) score](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.3#test/7483/men) |
+| Men | Step 14 | — | [Waist-to-hip ratio](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.3#test/32/men), [Conicity index](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.3#test/6639/men), [Controlling Nutritional Status (CONUT) score](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.3#test/7483/men) |
+| Women | Step 12 | [QRS duration on resting ECG](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.3#test/690/women), [Animals named in one minute](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.3#test/866/women), [Timed urine creatinine clearance](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.3#test/6705/women) | [Transferrin](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.3#test/1454/women), [Fatty Liver Index (FLI)](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.3#test/7077/women), [Controlling Nutritional Status (CONUT) score](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.3#test/7483/women) |
+| Women | Step 13 | [Calculated LDL cholesterol (Friedewald)](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.3#test/93/women), [QRS duration on resting ECG](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.3#test/690/women), [Animals named in one minute](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.3#test/866/women), [Calculated LDL cholesterol (Sampson, NIH equation 2)](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.3#test/1230/women), [Timed urine creatinine clearance](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.3#test/6705/women) | [Transferrin](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.3#test/1454/women), [Fatty Liver Index (FLI)](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.3#test/7077/women), [Controlling Nutritional Status (CONUT) score](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.3#test/7483/women) |
+| Women | Step 14 | [Calculated LDL cholesterol (Friedewald)](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.3#test/93/women), [Calculated LDL cholesterol (Sampson, NIH equation 2)](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.3#test/1230/women) | [Fatty Liver Index (FLI)](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.3#test/7077/women), [Controlling Nutritional Status (CONUT) score](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.3#test/7483/women) |
+| Women | Required readings | — | Serum uric acid |
+| Women | Equation terms | — | [Serum uric acid](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.3#test/864/women) |
 
 ### Comparing the same participants
 
 We estimated missing readings using the other eligible measurements in each edition. We applied the same age weights to both scores on the same pairs. The intervals describe uncertainty in the difference on these test samples. We had seen results from both samples during development.
 
-| Sample | Sex | Common participants | Pairs | v2026-12-28.1 C | v2026-12-28.2 C | Difference (95% CI) |
+| Sample | Sex | Common participants | Pairs | v2026-12-28.2 C | v2026-12-29.1 C | Difference (95% CI) |
 |---|---|---:|---:|---:|---:|---:|
-| Internal | Men | 13,443 | 3,575,298 | 0.6538 | 0.6538 | 0.0000  (0.0000, 0.0000) |
-| Internal | Women | 15,010 | 3,770,959 | 0.6337 | 0.6344 | +0.0007  (−0.0041, +0.0056) |
-| Later | Men | 4,795 | 343,474 | 0.6579 | 0.6579 | 0.0000  (0.0000, 0.0000) |
-| Later | Women | 5,158 | 188,166 | 0.7763 | 0.7710 | −0.0053  (−0.0233, +0.0127) |
+| Internal | Men | 13,443 | 3,575,298 | 0.6538 | 0.6535 | −0.0004  (−0.0010, +0.0003) |
+| Internal | Women | 15,010 | 3,770,959 | 0.6344 | 0.6354 | +0.0009  (−0.0013, +0.0032) |
+| Later | Men | 4,795 | 343,474 | 0.6579 | 0.6581 | +0.0002  (−0.0036, +0.0040) |
+| Later | Women | 5,158 | 188,166 | 0.7710 | 0.7820 | +0.0110  (−0.0033, +0.0254) |
 
 ### Internal comparison with every input measured in both editions
 
-- Men · 1,901 participants, C 0.6398 → 0.6398. Difference 0.0000  (0.0000, 0.0000) (95% CI).
-- Women · 2,011 participants, C 0.6903 → 0.6990. Difference +0.0087  (−0.0075, +0.0248) (95% CI).
+- Men · 1,901 participants, C 0.6398 → 0.6387. Difference −0.0011  (−0.0029, +0.0007) (95% CI).
+- Women · 2,013 participants, C 0.6990 → 0.6980. Difference −0.0009  (−0.0074, +0.0055) (95% CI).
 
-### Both curve changes together, starting from v2026-12-27.9
-
-The first comparison starts after we changed the individual biomarker tests. Here we go back to the equations in use before either change. We compare the predictions directly on the same people. The small gain in women on the internal sample was less certain in the later sample.
-
-| Sample | Sex | Common participants | Pairs | v2026-12-27.9 C | v2026-12-28.2 C | Difference (95% CI) |
-|---|---|---:|---:|---:|---:|---:|
-| Internal | Men | 13,443 | 3,575,298 | 0.6544 | 0.6538 | −0.0005  (−0.0031, +0.0020) |
-| Internal | Women | 15,010 | 3,770,959 | 0.6319 | 0.6344 | +0.0026  (+0.0008, +0.0044) |
-| Later | Men | 4,795 | 343,474 | 0.6562 | 0.6579 | +0.0017  (−0.0022, +0.0056) |
-| Later | Women | 5,158 | 188,166 | 0.7649 | 0.7710 | +0.0061  (−0.0047, +0.0169) |
-
-[Paired results, changes in coverage and complete cases](../provenance/rms-comparison.json) · [Reproduction](reproduce.md#compare-editions)
+[Paired results, changes in coverage and complete cases](../provenance/scale-comparison.json) · [Reproduction](reproduce.md#compare-editions)
 
 ## Between releases
 
 The first row counts individual names, excluding the family rows. Step 2 counts distinct measurements after splitting and merging. Steps 11–13 count the union of the two sex-specific sets.
 
-| End of step | v2026-12-25.5 | v2026-12-28.2 | Difference across editions |
+| End of step | v2026-12-25.5 | v2026-12-29.1 | Difference across editions |
 |---|---:|---:|---:|
 | [1. Inventory all the ways a human being can be measured](inventory.md) | 4,266 | 4,272 | +6 |
 | [2. Decide what qualifies as a biomarker](filters.md) | 2,351 | 2,417 | +66 |
@@ -66,10 +61,10 @@ The first row counts individual names, excluding the family rows. Step 2 counts 
 | [9. Require a recommended use](recognition.md) | 358 | 335 | -23 |
 | [10. Require a dedicated systematic review or meta-analysis](reviews.md) | 253 | 239 | -14 |
 | [11. Acquire age and mortality data](surveys.md) | 169 | 161 | -8 |
-| [12. Require predictive value for mortality](screen.md) | 94 | 117 | +23 |
-| [13. Exclude conflicts with recommendations](direction.md) | 58 | 110 | +52 |
+| [12. Require predictive value for mortality](screen.md) | 94 | 116 | +22 |
+| [13. Exclude conflicts with recommendations](direction.md) | 58 | 111 | +53 |
 
-## Filtering within v2026-12-28.2
+## Filtering within v2026-12-29.1
 
 Step 14 pools the sexes. The extra input checks can eliminate combinations without adding candidates.
 
@@ -84,9 +79,9 @@ Step 14 pools the sexes. The extra input checks can eliminate combinations witho
 | [9. Require a recommended use](recognition.md) | 442 | 107 | 335 |
 | [10. Require a dedicated systematic review or meta-analysis](reviews.md) | 335 | 96 | 239 |
 | [11. Acquire age and mortality data](surveys.md) | 239 | 78 | 161 |
-| [12. Require predictive value for mortality](screen.md) | 161 | 44 | 117 |
-| [13. Exclude conflicts with recommendations](direction.md) | 117 | 7 | 110 |
-| [14. Eliminate unreliable measurements](repeatability.md) | 110 | 25 | 85 |
+| [12. Require predictive value for mortality](screen.md) | 161 | 45 | 116 |
+| [13. Exclude conflicts with recommendations](direction.md) | 116 | 5 | 111 |
+| [14. Eliminate unreliable measurements](repeatability.md) | 111 | 25 | 86 |
 
 ## Inputs and validation
 
@@ -94,7 +89,7 @@ The two studies used different screening rules and risk comparisons. The older m
 
 ### Men
 
-v2026-12-25.5 used 14 readings. v2026-12-28.2 uses 17.
+v2026-12-25.5 used 14 readings. v2026-12-29.1 uses 17.
 
 **Added.** Glycated hemoglobin, Blood urea nitrogen, C-reactive protein, Red cell count, Mean seated systolic pressure, Total serum protein, White blood cell count
 
@@ -103,22 +98,22 @@ v2026-12-25.5 used 14 readings. v2026-12-28.2 uses 17.
 | Edition | 90% | 95% | 99% | Complete in internal test | C with gaps filled (95% CI) |
 |---|---:|---:|---:|---:|---|
 | v2026-12-25.5 | 8 | 14 | 26 | 2,418 | 0.644  (0.622, 0.665) |
-| v2026-12-28.2 | 10 | 17 | 31 | 1,901 | 0.654  (0.630, 0.677) |
+| v2026-12-29.1 | 10 | 17 | 30 | 1,901 | 0.653  (0.630, 0.677) |
 
 ### Women
 
-v2026-12-25.5 used 17 readings. v2026-12-28.2 uses 22.
+v2026-12-25.5 used 17 readings. v2026-12-29.1 uses 21.
 
 **Added.** Alkaline phosphatase, Blood urea nitrogen, Mean seated diastolic pressure, Hematocrit, Red cell count, Triceps skinfold, Spot urine albumin, Spot urine creatinine, Total 25-hydroxyvitamin D, White blood cell count
 
-**No longer required.** Erythrocyte sedimentation rate, Standing height, Absolute lymphocyte count, Body weight, Waist circumference
+**No longer required.** Erythrocyte sedimentation rate, Standing height, Absolute lymphocyte count, Body weight, Serum uric acid, Waist circumference
 
 | Edition | 90% | 95% | 99% | Complete in internal test | C with gaps filled (95% CI) |
 |---|---:|---:|---:|---:|---|
 | v2026-12-25.5 | 12 | 17 | 20 | 0 | 0.612  (0.589, 0.635) |
-| v2026-12-28.2 | 16 | 22 | 28 | 2,013 | 0.634  (0.607, 0.661) |
+| v2026-12-29.1 | 16 | 21 | 28 | 2,013 | 0.635  (0.608, 0.662) |
 
-[v2026-12-27.7 to v2026-12-27.8](../provenance/reliability-comparison.json) · [v2026-12-27.8 to v2026-12-27.9](../provenance/repeatability-comparison.json) · [v2026-12-27.9 to v2026-12-28.1](../provenance/shape-comparison.json) · [How the shape restriction affected both clocks](https://github.com/nopara73/LongevityWorldClock/blob/v2026-12-28.1/docs/screen-history.md) · [Changes to Steps 2–13](../research/changes.md)
+[v2026-12-27.7 to v2026-12-27.8](../provenance/reliability-comparison.json) · [v2026-12-27.8 to v2026-12-27.9](../provenance/repeatability-comparison.json) · [v2026-12-27.9 to v2026-12-28.1](../provenance/shape-comparison.json) · [v2026-12-28.1 to v2026-12-28.2](../provenance/rms-comparison.json) · [How the single-turn restriction affected both clocks](https://github.com/nopara73/LongevityWorldClock/blob/v2026-12-28.2/docs/screen-history.md) · [Changes to Steps 2–13](../research/changes.md)
 
 ## Access to the exact reading in v2026-12-27.5 and v2026-12-27.6
 

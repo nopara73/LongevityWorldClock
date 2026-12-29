@@ -1,6 +1,6 @@
 # What one reading means
 
-The [men’s equation](men.md) needs **17 readings** and the [women’s equation](women.md) needs **22**. They share 15 readings.
+The [men’s equation](men.md) needs **17 readings** and the [women’s equation](women.md) needs **21**. They share 15 readings.
 
 [Open the calculator](https://nopara73.github.io/LongevityWorldClock/) · [Who had every reading?](performance.md)
 
@@ -33,7 +33,6 @@ The [men’s equation](men.md) needs **17 readings** and the [women’s equation
 | Total 25-hydroxyvitamin D | nmol/L | Use total 25-hydroxyvitamin D in nmol/L. |
 | Mean seated diastolic pressure | mmHg | Use the lower number, averaged over the same readings as systolic pressure. |
 | Hemoglobin | g/dL | Use the hemoglobin concentration from your complete blood count. |
-| Serum uric acid | mg/dL | Look for uric acid or urate on your blood report. |
 | HDL cholesterol | mg/dL | Use HDL cholesterol. LDL and total cholesterol have their own values. |
 | Random blood glucose | mg/dL | Use the glucose result from a routine serum chemistry panel. No fast is required. |
 

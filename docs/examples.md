@@ -24,7 +24,7 @@ The examples in the paper, calculator and scoring guide use these readings. Each
 | Spot urine creatinine | mg/dL | 120 |
 | White blood cell count | 10³/µL | 6 |
 
-[Add up the contributions](men.md) to get **+0.01766**, corresponding to **25.0 years**.
+[Add up the contributions](men.md) to get **+0.01633**, corresponding to **25.3 years**.
 
 ## Women
 
@@ -47,10 +47,9 @@ The examples in the paper, calculator and scoring guide use these readings. Each
 | Red cell distribution width (RDW-CV) | % | 13 |
 | Mean seated systolic pressure | mmHg | 118 |
 | Triceps skinfold | mm | 19 |
-| Serum uric acid | mg/dL | 4.6 |
 | Spot urine albumin | mg/L | 9 |
 | Spot urine creatinine | mg/dL | 120 |
 | Total 25-hydroxyvitamin D | nmol/L | 72 |
 | White blood cell count | 10³/µL | 6 |
 
-[Add up the contributions](women.md) to get **-0.11855**, corresponding to **19.5 years**.
+[Add up the contributions](women.md) to get **-0.12490**, corresponding to **19.2 years**.
