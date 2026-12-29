@@ -1,0 +1,224 @@
+"""One self-contained, aggregate-only review of every candidate by sex."""
+
+import argparse
+from pathlib import Path
+
+import numpy as np
+
+from lwc.display import NAMES
+from research.review import LABELS, compact
+from research.rms import curve, domain
+
+from .collect import tests, transform
+from .corpus import HERE, rows
+from .reviewer import key, read
+
+BASE = HERE.parents[1] / "output" / "selection"
+GLUCOSE = {85, 958, 966}
+DETAIL = {
+    85: [2.2, 10],
+    958: [2, 12],
+    966: [2, 18],
+    1125: [0.001, 8],
+    106: [9, 19],
+    53: [5, 75],
+    7074: [10, 155],
+    87: [3, 9],
+}
+WIDE = {
+    85: [0, 45],
+    958: [0, 55],
+    966: [0, 55],
+    1125: [0.001, 600],
+    106: [0, 40],
+    53: [0, 110],
+    7074: [0, 220],
+    87: [0, 22],
+}
+LABELS2 = {
+    85: "Fasting glucose",
+    958: "Random blood glucose",
+    1125: "C-reactive protein (CRP)",
+    53: "Maximum handgrip strength",
+    106: "Red cell distribution width (RDW-CV)",
+    93: "Calculated LDL cholesterol (Friedewald)",
+    1226: "Total cholesterol / HDL cholesterol",
+}
+
+
+def curves():
+    return {key(r): r for r in rows(HERE / "curves.jsonl")}
+
+
+def coords(d, t):
+    k, s = key(d)
+    if "unavailable" in d:
+        return {"gap": d["unavailable"]}
+    x = np.asarray(d["x"])
+    old_model = t["model"]
+    a, b = domain(old_model)
+    # Sample the released cubic and the new polyline in the same units.
+    if k == 6636:
+        source = 20 / (64 + 12 * (s - 1) - x)
+    else:
+        source = x
+    np.testing.assert_allclose(
+        [a, b], source[np.array(d["measured"]) - [0, 1]], rtol=1e-5, atol=1e-8
+    )
+    prev = curve(old_model, extend=(min(a, source[0]), max(b, source[-1])))
+    z = np.unique(np.r_[source, np.linspace(source[0], source[-1], 241), np.linspace(a, b, 601)])
+    axis = transform(z, s) if k == 6636 else z
+    if k == 1125:
+        axis = z = np.unique(np.r_[z, np.geomspace(0.001, z[-1], 351)])
+    old = prev.spline(z)
+    best = prev.y[(prev.x >= a) & (prev.x <= b)].min()
+    y = np.interp(axis, x, d["score"])
+    adj = y - np.min(d["score"][d["measured"][0] : d["measured"][1]])
+    baseline = old - best
+    scale = 18.01559 if k in GLUCOSE else 1
+
+    def packed(arr):
+        return (np.array(arr) / scale).round(8).tolist()
+
+    # Remove collinear vertices for display only. Preserve all original
+    # fits in curves.jsonl. Never simplify the Step 13 inputs.
+    x = axis / scale
+    m = np.log10(np.maximum(0.0001, x)) if k == 1125 else x
+    take = reduce(m, baseline) | reduce(m, adj)
+    ind = sorted(take)
+    limited = d["limits"]
+    return dict(
+        n=d["n"],
+        flagged=d["excluded"],
+        month=d["month"],
+        capacity=d["capacity"],
+        limit=packed(limited),
+        best=packed(d["minimum"]),
+        x=x[ind].round(9).tolist(),
+        before=baseline[ind].round(7).tolist(),
+        after=adj[ind].round(7).tolist(),
+    )
+
+
+def reduce(x, y):
+    if np.ptp(y) < 1e-10:
+        return {0, len(y) - 1}
+    # Absolute error budget in months, well below the plot's resolution.
+    ix = {0, len(y) - 1}
+    todo = [(0, len(y) - 1)]
+    while todo:
+        i, j = todo.pop()
+        if j - i <= 1:
+            continue
+        d = x[j] - x[i]
+        if d == 0:
+            continue
+        gap = abs(y[i + 1 : j] - y[i] - (y[j] - y[i]) * (x[i + 1 : j] - x[i]) / d)
+        n = int(np.argmax(gap))
+        if gap[n] > 0.0005:
+            v = i + n + 1
+            ix.add(v)
+            todo.extend(((i, v), (v, j)))
+    return ix
+
+
+def dataset():
+    ts = tests()
+    cc = curves()
+    result = read("results.json")
+    info = {r["metric"]: r for r in rows(HERE.parent / "decisions-9-11.jsonl")}
+    facts = {f["metric"]: f for f in read("cases.json")}
+    primary, recheck = [
+        {r["metric"]: r["answers"] for r in read(f"readings-{n}.json")} for n in (1, 2)
+    ]
+    idx = {r["metric"]: r for r in result["tests"]["rows"] + result["tests"]["auxiliary"]}
+    old = set(map(tuple, result["changes"]["14"]["lost"]))
+    allrows = []
+    for k in sorted({k for k, s in ts}):
+        unit = info[k]["unit"]
+        name = LABELS2.get(k, NAMES.get(k, idx[k]["name"] if k in idx else info[k]["name"]))
+        if k in facts:
+            unit = facts[k]["cases"][0]["unit"]
+        if k in GLUCOSE:
+            unit = "mmol/L"
+        unit = unit.replace("uL", "µL").replace("beats/min", "bpm")
+        row = dict(k=k, name=name, unit=unit, sexes=[], detail=DETAIL.get(k), wide=WIDE.get(k))
+        for s in (1, 2):
+            pair = k, s
+            if pair not in ts:
+                row["sexes"].append(dict(stage=11, gap="No linked data in this group."))
+                continue
+            t = ts[pair]
+            a = coords(cc[pair], t) if pair in cc else dict(gap="No estimable follow-up window.")
+            a.update(
+                stage=12,
+                prior=pair in old,
+                q=t["q"],
+                reason="Insufficient evidence to test."
+                if t.get("p") is None
+                else "The association did not pass the multiple-testing correction.",
+            )
+            if t["predicts"]:
+                label = LABELS[s].lower()
+                answer = primary[k][label]
+                a.update(
+                    stage=13, reason=answer["reason"], review=answer["verdict"], doc=answer["doc"]
+                )
+                if answer["doc"]:
+                    a["urls"] = list(
+                        dict.fromkeys(
+                            z["url"]
+                            for z in facts[k]["sources"]
+                            if z["compare"] and z["doc"] == answer["doc"]
+                        )
+                    )
+                again = recheck[k][label]
+                if again["verdict"] != answer["verdict"]:
+                    a["repeat"] = again
+                if answer["verdict"] != "opposite":
+                    item = idx[k]
+                    kept = [k, s] in result["steps"]["14"]["pairs"]
+                    a.update(
+                        stage=15 if kept else 14,
+                        decision=item["decision"],
+                        blocked=[idx[u]["name"] for u in item.get("blocked_by", [])],
+                        parts=[idx[u]["name"] for u in item.get("inputs", [])],
+                        repeatQ=item["q"],
+                        pairs=(item.get("pooled") or {}).get("n"),
+                    )
+            row["sexes"].append(a)
+        if any("x" in a for a in row["sexes"]):
+            blocks = [a for a in row["sexes"] if "x" in a]
+            low = min(a["limit"][0] for a in blocks)
+            h = max(a["limit"][1] for a in blocks)
+            row["measured"] = [low, h]
+            if row["wide"] is None:
+                row["wide"] = [
+                    min(a["x"][0] for a in blocks),
+                    min(max(a["x"][-1] for a in blocks), max(h * 1.4, h)),
+                ]
+            if k == 1125:
+                row["wide"][1] = max(row["wide"][1], h * 1.25)
+        allrows.append(row)
+    return dict(
+        items=allrows,
+        newly=result["changes"]["14"]["added"],
+        counts=[v["count"] for v in result["steps"].values()],
+        base=result["edition"],
+    )
+
+
+def render(folder=BASE, data=None):
+    folder.mkdir(parents=True, exist_ok=True)
+    template = (HERE / "atlas.html").read_text("utf8")
+    js = (HERE / "atlas.js").read_text("utf8")
+    data = compact(data if data is not None else dataset()).replace("<", r"\u003c")
+    (folder / "index.html").write_text(
+        template.replace("/* PLOTS */", js).replace("/* PAYLOAD */", data), "utf8", newline="\n"
+    )
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--folder", type=Path, default=BASE)
+    render(parser.parse_args().folder)

@@ -1,0 +1,211 @@
+{
+  "retrieved": "2026-12-29",
+  "base": "v2026-12-29.1",
+  "retired": [
+    13
+  ],
+  "scope": "The original 99 accessible sources. Extend 78 to the interpreters in profiles.jsonl, plus 101, the BHF page only.",
+  "files": [
+    {
+      "doc": 78,
+      "name": "0.txt",
+      "sha256": "bbeec72d38b614c292836ea115c4312758ba5bbed4b84882cb4112a2587a44ab",
+      "urls": [
+        "https://www.longevity-tools.com/biomarker/TSAT",
+        "https://www.longevity-tools.com/biomarker/S-ferritin",
+        "https://www.longevity-tools.com/biomarker/S-B12",
+        "https://www.longevity-tools.com/biomarker/S-holoTC",
+        "https://www.longevity-tools.com/biomarker/S-folate",
+        "https://www.longevity-tools.com/biomarker/P-homocysteine",
+        "https://www.longevity-tools.com/biomarker/S-ApoB"
+      ],
+      "format": "Rendered text. The female selector readings in the range register were checked separately."
+    },
+    {
+      "doc": 78,
+      "name": "7.txt",
+      "sha256": "1cc5ff9296085d72a4f4d0830d301e5aa94287d68ff64350a5b1bda0a09a9b1c",
+      "urls": [
+        "https://www.longevity-tools.com/biomarker/S-ApoA1",
+        "https://www.longevity-tools.com/biomarker/S-cholesterol",
+        "https://www.longevity-tools.com/biomarker/S-TAG",
+        "https://www.longevity-tools.com/biomarker/S-LDL",
+        "https://www.longevity-tools.com/biomarker/S-HDL",
+        "https://www.longevity-tools.com/biomarker/S-Lp-a",
+        "https://www.longevity-tools.com/biomarker/S-glucose"
+      ],
+      "format": "Rendered text. The female selector readings in the range register were checked separately."
+    },
+    {
+      "doc": 78,
+      "name": "14.txt",
+      "sha256": "9a7fab40bd195efa804891c4c3418d4de29bf3bf3a213f3f17f8ec295582c9e4",
+      "urls": [
+        "https://www.longevity-tools.com/biomarker/S-insulin",
+        "https://www.longevity-tools.com/biomarker/B-HbA1c",
+        "https://www.longevity-tools.com/biomarker/S-C-peptide",
+        "https://www.longevity-tools.com/biomarker/S-LDH",
+        "https://www.longevity-tools.com/biomarker/S-ALP",
+        "https://www.longevity-tools.com/biomarker/S-ALT",
+        "https://www.longevity-tools.com/biomarker/S-AST"
+      ],
+      "format": "Rendered text. The female selector readings in the range register were checked separately."
+    },
+    {
+      "doc": 78,
+      "name": "21.txt",
+      "sha256": "ec51a38f63fa90696f599c9504e085b10b5bd6b8fa321f27dfedd57d127e8a68",
+      "urls": [
+        "https://www.longevity-tools.com/biomarker/S-GGT",
+        "https://www.longevity-tools.com/biomarker/S-tBIL",
+        "https://www.longevity-tools.com/biomarker/S-dBIL",
+        "https://www.longevity-tools.com/biomarker/S-albumin",
+        "https://www.longevity-tools.com/biomarker/S-creatinine",
+        "https://www.longevity-tools.com/biomarker/S-cystatin-C",
+        "https://www.longevity-tools.com/biomarker/S-urea"
+      ],
+      "format": "Rendered text. The female selector readings in the range register were checked separately."
+    },
+    {
+      "doc": 78,
+      "name": "28.txt",
+      "sha256": "ede1c5f65199b90c99259e85334bf09500e7554c384610f6b7f5832ad6e852dd",
+      "urls": [
+        "https://www.longevity-tools.com/biomarker/S-uric-acid",
+        "https://www.longevity-tools.com/biomarker/S-TSH",
+        "https://www.longevity-tools.com/biomarker/S-fT4",
+        "https://www.longevity-tools.com/biomarker/S-fT3",
+        "https://www.longevity-tools.com/biomarker/S-rT3",
+        "https://www.longevity-tools.com/biomarker/S-TPOAb",
+        "https://www.longevity-tools.com/biomarker/S-TRAb"
+      ],
+      "format": "Rendered text. The female selector readings in the range register were checked separately."
+    },
+    {
+      "doc": 78,
+      "name": "35.txt",
+      "sha256": "5f4f49f2a0f9217a25cad48f5e12e8e5ea2e7891397bd1d6115f3779784900bb",
+      "urls": [
+        "https://www.longevity-tools.com/biomarker/S-TST",
+        "https://www.longevity-tools.com/biomarker/S-estradiol",
+        "https://www.longevity-tools.com/biomarker/S-LH",
+        "https://www.longevity-tools.com/biomarker/S-FSH",
+        "https://www.longevity-tools.com/biomarker/S-prolactin",
+        "https://www.longevity-tools.com/biomarker/S-DHEAS",
+        "https://www.longevity-tools.com/biomarker/S-SHBG"
+      ],
+      "format": "Rendered text. The female selector readings in the range register were checked separately."
+    },
+    {
+      "doc": 78,
+      "name": "42.txt",
+      "sha256": "d072db68f71206200537e0b1b3d53ac167bf4841152d09db0de5f796207d3ac8",
+      "urls": [
+        "https://www.longevity-tools.com/biomarker/S-25-OH-D",
+        "https://www.longevity-tools.com/biomarker/S-hsCRP",
+        "https://www.longevity-tools.com/biomarker/S-tPSA",
+        "https://www.longevity-tools.com/calculation/C-peptide-insulin-ratio",
+        "https://www.longevity-tools.com/calculation/HOMA-IR",
+        "https://www.longevity-tools.com/calculation/QUICKI",
+        "https://www.longevity-tools.com/calculation/TAG-HDL-ratio"
+      ],
+      "format": "Rendered text. The female selector readings in the range register were checked separately."
+    },
+    {
+      "doc": 78,
+      "name": "49.txt",
+      "sha256": "6addbdcf0906e46fb1eff953e12c68da966aae39840cecc78e7cd63daa43833c",
+      "urls": [
+        "https://www.longevity-tools.com/calculation/TyG",
+        "https://www.longevity-tools.com/calculation/ANI",
+        "https://www.longevity-tools.com/calculation/DT-Bili",
+        "https://www.longevity-tools.com/calculation/FIB-3",
+        "https://www.longevity-tools.com/calculation/FLI",
+        "https://www.longevity-tools.com/calculation/LSS",
+        "https://www.longevity-tools.com/calculation/R-Factor"
+      ],
+      "format": "Rendered text. The female selector readings in the range register were checked separately."
+    },
+    {
+      "doc": 78,
+      "name": "56.txt",
+      "sha256": "6e259c1d99bf29e782c7ffd8e2937685413073b661f160f29c6c63f6a3f84f26",
+      "urls": [
+        "https://www.longevity-tools.com/calculation/TyG-BMI",
+        "https://www.longevity-tools.com/calculation/eGFRcr",
+        "https://www.longevity-tools.com/calculation/eGFRcr-cys",
+        "https://www.longevity-tools.com/calculation/eGFRcys",
+        "https://www.longevity-tools.com/calculation/eGFRdiff",
+        "https://www.longevity-tools.com/calculation/uACR",
+        "https://www.longevity-tools.com/calculation/uPCR"
+      ],
+      "format": "Rendered text. The female selector readings in the range register were checked separately."
+    },
+    {
+      "doc": 78,
+      "name": "63.txt",
+      "sha256": "239b0c684d7bb05d73f10885a92063d60fbb4fba213d09e297d4cca1278373aa",
+      "urls": [
+        "https://www.longevity-tools.com/calculation/FT3-FT4-ratio",
+        "https://www.longevity-tools.com/calculation/fT3-rT3-ratio",
+        "https://www.longevity-tools.com/calculation/PTFQI",
+        "https://www.longevity-tools.com/calculation/PTFQI-FT3",
+        "https://www.longevity-tools.com/calculation/SPINA-GD",
+        "https://www.longevity-tools.com/calculation/SPINA-GT",
+        "https://www.longevity-tools.com/calculation/TSHI"
+      ],
+      "format": "Rendered text. The female selector readings in the range register were checked separately."
+    },
+    {
+      "doc": 78,
+      "name": "70.txt",
+      "sha256": "5ae30eb5c9242330612c5e12ad3ffbe5d5a5801f9ece82df6142825fb2afd68f",
+      "urls": [
+        "https://www.longevity-tools.com/calculation/TT-E2-ratio",
+        "https://www.longevity-tools.com/biomarker/fTST",
+        "https://www.longevity-tools.com/biomarker/HCT",
+        "https://www.longevity-tools.com/biomarker/HGB",
+        "https://www.longevity-tools.com/biomarker/MCH",
+        "https://www.longevity-tools.com/biomarker/MCV",
+        "https://www.longevity-tools.com/biomarker/P-MMA"
+      ],
+      "format": "Rendered text. The female selector readings in the range register were checked separately."
+    },
+    {
+      "doc": 78,
+      "name": "77.txt",
+      "sha256": "a276e2efea8a156acf1844ddfd367711d858e295c4e74e5ff1c543474bf67321",
+      "urls": [
+        "https://www.longevity-tools.com/biomarker/PLT",
+        "https://www.longevity-tools.com/biomarker/RBC",
+        "https://www.longevity-tools.com/biomarker/RDW",
+        "https://www.longevity-tools.com/biomarker/fatPercentage",
+        "https://www.longevity-tools.com/biomarker/BP-sys",
+        "https://www.longevity-tools.com/biomarker/LYM",
+        "https://www.longevity-tools.com/biomarker/LYMabs"
+      ],
+      "format": "Rendered text. The female selector readings in the range register were checked separately."
+    },
+    {
+      "doc": 78,
+      "name": "84.txt",
+      "sha256": "6d6e9218717c2a75ccc8ed8741db1825ede7fada98b223b6663f6639892f97cc",
+      "urls": [
+        "https://www.longevity-tools.com/biomarker/MONOabs",
+        "https://www.longevity-tools.com/biomarker/NEUabs",
+        "https://www.longevity-tools.com/biomarker/WBC"
+      ],
+      "format": "Rendered text. The female selector readings in the range register were checked separately."
+    },
+    {
+      "doc": 101,
+      "name": "bhf.html",
+      "sha256": "41da2d5ac1b3580e00521f8668abce33bf051f97e1f1978e60fc3b8f821a7514",
+      "urls": [
+        "https://www.bhf.org.uk/informationsupport/risk-factors/high-cholesterol/understanding-your-cholesterol-levels"
+      ],
+      "format": "HTML"
+    }
+  ],
+  "target_register": "9fc3a4cd9d07e68fd7def5c06966eea82e4ff06512050a0aa0c7775d72f1560a"
+}

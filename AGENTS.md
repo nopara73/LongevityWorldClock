@@ -14,7 +14,7 @@ Across the pipeline, reuse verified calculations when the data, identities, meth
 
 In Step 2, separate estimates that use different information or can rank people differently. Keep equivalent expressions together. Apply the [identity rule](docs/research-rules.md#step-2-identities) to every group.
 
-Use the [verified screening](research/release.json) for the clock. Before fitting either clock, intersect its sex-specific Step 13 survivors with Step 14. Every term and every underlying input must pass repeatability. Verify the exact sets through training, scoring and publication. Never bypass a filter or substitute counts for identity checks. Reconcile every term, exclusion, and equivalent quantity. Keep a searchable copy of each recommendation source with scope, access gaps, passages and checksums. Redistribute only permitted material. Preserve the [screening supplement](research/reproduce.md) and its archived Pages links with the full release.
+The [current investigation](research/selection/) stops at Step 14 while [hold.json](research/selection/hold.json) exists. Keep the published clocks, paper and calculator pinned. Resume fitting only on explicit request. At that point promote the verified selection and its score functions together. Intersect each sex’s Step 13 survivors with Step 14. Every term and every underlying input must pass repeatability. Verify the exact sets through training, scoring and publication. Never bypass a filter or substitute counts for identity checks. Reconcile every term, exclusion and equivalent quantity. Keep a searchable copy of each recommendation source with scope, access gaps, passages and checksums. Redistribute only permitted material. Preserve the [screening supplement](research/reproduce.md) and its archived Pages links with the full release.
 
 ## Painful losses
 
@@ -22,7 +22,7 @@ Review the entire list of eliminated biomarkers and highlight those whose exclus
 
 ## Step 13 reviewer
 
-Use only the 99 active Step 9 sources and their [accessible sections](research/sources.md). Neither an unavailable chapter nor a note about its contents can qualify a measurement or exclude a finding. Exclude a sex-specific association only when an applicable passage recommends the opposite of a statistically supported direction. Cite it. Distinguish support from silence and disclose gaps in access. A model's opinion cannot supply a contradiction.
+Use the same [100 accessible sources](research/selection/README.md#sources) in Steps 9 and 13. Omit unavailable sections. Review the actual uncertainty-adjusted scores over measured values, after applying the plateau on the better side of every capacity test. Exclude a sex-specific result only when a cited recommendation points against a direction the score rewards. Flat segments are neutral. Distinguish support from silence. A model's opinion cannot supply a contradiction.
 
 Freeze the comparisons, passages, model and settings before two independent, tool-free readings. Use the lightest general-purpose model in the newest available generation that can perform the task at its lowest reasoning setting. Use the first reading for selection and report all differences on repeat. Replay the recorded evidence and responses. Never silently switch models.
 

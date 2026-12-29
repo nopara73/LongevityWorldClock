@@ -29,11 +29,52 @@ jobs:
           sparse-checkout: research
       - id: mode
         run: |
-          if test -f research/scope.json; then
+          if test -f research/selection/hold.json; then
+            echo 'screening=selection' >> "$GITHUB_OUTPUT"
+          elif test -f research/scope.json; then
             echo 'screening=true' >> "$GITHUB_OUTPUT"
           else
             echo 'screening=false' >> "$GITHUB_OUTPUT"
           fi
+
+  selection:
+    name: Replay selection through Step 14
+    needs: scope
+    if: needs.scope.outputs.screening == 'selection'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    outputs:
+      clock: ${{ steps.review.outputs.clock }}
+      calculator: ${{ steps.review.outputs.calculator }}
+      study: ${{ steps.review.outputs.study }}
+      supplement: ${{ steps.review.outputs.supplement }}
+      atlas: ${{ steps.review.outputs.atlas }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - run: python -m pip install --require-hashes -r requirements/test.txt
+      - name: Verify source scope, curve geometry, both readings and input eligibility
+        id: review
+        run: |
+          set -euo pipefail
+          ruff check research/selection
+          ruff format --check research/selection
+          node --check research/selection/atlas.js
+          export LWC_GP="$RUNNER_TEMP/gp.so"
+          cc -std=c11 -O3 -ffp-contract=off -shared -fPIC -o "$LWC_GP" research/selection/gp.c -lm
+          python -m research.selection.verify
+          git diff --exit-code
+          jq -er 'to_entries[] | select(.key!="through") | "\(.key)=\(.value)"' research/selection/hold.json >> "$GITHUB_OUTPUT"
+          echo "atlas=$(sha256sum output/selection/index.html | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: selection-${{ github.run_attempt }}
+          path: output/selection/index.html
+          if-no-files-found: error
 
   screening-check:
     name: Verify mortality and medical evidence
@@ -323,8 +364,12 @@ jobs:
 
   calculator:
     name: Deploy and verify the calculator and study
-    needs: publish
-    if: needs.publish.outputs.version != ''
+    needs: [publish, selection]
+    if: >-
+      !cancelled() && github.repository == 'nopara73/LongevityWorldClock' &&
+      github.ref == 'refs/heads/master' &&
+      ((needs.publish.result == 'success' && needs.publish.outputs.version != '') ||
+      (needs.selection.result == 'success' && needs.selection.outputs.clock != ''))
     permissions:
       contents: read
       pages: write
@@ -338,17 +383,27 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
-      VERSION: ${{ needs.publish.outputs.version }}
-      SHA256: ${{ needs.publish.outputs.calculator_sha256 }}
-      STUDY_SHA256: ${{ needs.publish.outputs.study_sha256 }}
-      SUPPLEMENT_SHA256: ${{ needs.publish.outputs.supplement_sha256 }}
+      VERSION: ${{ needs.publish.outputs.version || needs.selection.outputs.clock }}
+      SHA256: ${{ needs.publish.outputs.calculator_sha256 || needs.selection.outputs.calculator }}
+      STUDY_SHA256: ${{ needs.publish.outputs.study_sha256 || needs.selection.outputs.study }}
+      SUPPLEMENT_SHA256: ${{ needs.publish.outputs.supplement_sha256 || needs.selection.outputs.supplement }}
+      ATLAS: ${{ needs.selection.outputs.atlas }}
     steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        if: env.ATLAS != ''
+        with:
+          name: selection-${{ github.run_attempt }}
+          path: site/curves
       - name: Fetch the verified release pages
         id: site
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
+          if [[ -n "$ATLAS" ]]; then
+            test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/master" --jq .object.sha)" = "$GITHUB_SHA"
+            echo "$ATLAS  site/curves/index.html" | sha256sum -c -
+          fi
           latest=$(gh api "repos/$GITHUB_REPOSITORY/releases/latest" --jq .tag_name)
           if [[ "$latest" != "$VERSION" ]]; then
             echo "Skipping $VERSION because the latest release is $latest." >> "$GITHUB_STEP_SUMMARY"
@@ -401,7 +456,12 @@ jobs:
               curl -fsSL --compressed --max-time 45 --proto '=https' "${URL%/}/screening/${{ steps.site.outputs.supplement }}/?v=$VERSION&attempt=$attempt" -o evidence.html &&
               cmp -s "site/screening/${{ steps.site.outputs.supplement }}/index.html" evidence.html &&
               curl -fsSL --compressed --max-time 45 --proto '=https' "${URL%/}/screening/?s=${{ steps.site.outputs.supplement }}&v=$VERSION&attempt=$attempt" -o current.html &&
-              cmp -s site/screening/index.html current.html; then
+              cmp -s site/screening/index.html current.html &&
+              { [[ -z "$ATLAS" ]] || { curl -fsSL --compressed --max-time 45 --proto '=https' "${URL%/}/curves/?v=$GITHUB_SHA&attempt=$attempt" -o curves.html &&
+                cmp -s site/curves/index.html curves.html; }; }; then
+              if [[ -n "$ATLAS" ]]; then
+                echo "Verified [Step 14 curves](${URL%/}/curves/) against $GITHUB_SHA." >> "$GITHUB_STEP_SUMMARY"
+              fi
               echo "Verified [calculator]($URL) and [study](${URL%/}/research/?v=$VERSION) against $VERSION." >> "$GITHUB_STEP_SUMMARY"
               exit 0
             fi

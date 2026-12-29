@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Biomarker curves · Longevity World Clock</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#142c39;--sub:#4b6470;--accent:#006956;--pale:#dbf3e9;--rule:#d9e4e3;--paper:#fff;--alt:#675498;--old:#ae6c37;--bg:#f1f5f4}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,sans-serif}
+main,.frame{max-width:1260px;margin:0 auto;padding:0 28px}
+header{padding:29px 0 18px;background:#102f36;color:#fff}
+.top,.line,.tools,.tabs,.caption,.legend,.pair,.title{display:flex;align-items:center;gap:12px}
+.top,.line,.caption,.title{justify-content:space-between}
+.top{font-size:12px;color:#b5ddd2;letter-spacing:.12em;font-weight:650;text-transform:uppercase}
+a{color:var(--accent);text-underline-offset:3px}
+.top a{color:#ecfff7;text-transform:none;letter-spacing:0;font-weight:500;font-size:14px}
+h1,h2,p{margin:0}
+h1,h2{font-family:Georgia,serif;font-weight:500;line-height:1.13}
+h1{font-size:clamp(31px,4vw,48px);letter-spacing:-.04em;margin:18px 0 10px}
+header p{color:#d3e5e4;font-size:15px}
+.stat{display:flex;gap:15px;flex-wrap:wrap;font-size:15px;font-variant-numeric:tabular-nums;color:#c6e4dc}
+.stat b{font-size:28px;font-weight:550;color:white;margin-right:4px}
+.tools{flex-wrap:wrap;justify-content:space-between;padding:14px 0 10px}
+.controls{position:sticky;top:0;background:var(--bg);z-index:2;border-bottom:1px solid var(--rule)}
+.tabs{gap:3px;padding:3px;background:#e0e9e8;border-radius:10px}
+button,input,select{font:inherit;font-size:14px;padding:9px 13px;color:var(--sub);background:#fff;border:1px solid #cbdad7;border-radius:8px}
+button,select,summary{cursor:pointer}
+button{font-weight:550;border:0;background:none}
+button:hover{background:#ffffff96}
+button[aria-pressed=true]{color:#fff;background:var(--accent)}
+input{width:210px;padding-left:34px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' stroke='%2359737a' stroke-width='1.8' fill='none'%3E%3Ccircle cx='7.5' cy='7.5' r='5.5'/%3E%3Cpath d='M12 12l4 4'/%3E%3C/svg%3E") no-repeat 10px center}
+button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #4f8ad0;outline-offset:2px}
+.legend{flex-wrap:wrap;gap:15px;font-size:13px;color:var(--sub);padding:0 0 12px}
+.legend span{display:flex;align-items:center;gap:6px}
+.legend i{display:inline-block;width:25px;border-top:3px solid var(--accent)}
+.legend i.old{border-color:var(--old);border-width:2px}
+.legend i.tail{border-top:2px dashed #657987}
+.legend i.dot{height:9px;width:9px;background:var(--accent);border:0;border-radius:50%}
+#count{margin-left:auto;font-weight:600}
+#charts{padding-top:4px}
+article{margin:16px 0;border:1px solid var(--rule);background:#fff;border-radius:15px;overflow:hidden;scroll-margin-top:126px;box-shadow:0 3px 7px #112b3604}
+.title{padding:18px 23px 15px;border-bottom:1px solid var(--rule)}
+h2{font-size:clamp(23px,2.4vw,30px);letter-spacing:-.025em}
+h2 a{color:var(--ink);text-decoration:none}
+h2 a:hover{text-decoration:underline}
+.unit{font-size:14px;white-space:nowrap;color:var(--sub);font-weight:550}
+.pair{gap:0;align-items:stretch}
+.panel{position:relative;flex:1;min-width:0;width:50%;padding:17px 21px 13px}
+.panel+ .panel{border-left:1px solid var(--rule)}
+.panel h3{margin:0;font-weight:600;font-size:16px}
+.women{--accent:var(--alt);--pale:#efeafa}
+.sex{color:var(--accent)}
+.tag{font:600 12px/1.4 system-ui;display:inline-block;background:var(--pale);border-radius:6px;color:var(--accent);padding:4px 8px}
+.tag.out{background:#fff0de;color:#85431f}
+.tag.mid{color:#5a6872;background:#edf1f2}
+.graph{position:relative;min-height:235px}
+.panel:only-child .graph{max-width:900px;margin:auto}
+svg{display:block;width:100%;height:auto;touch-action:pan-y;font:12px system-ui;overflow:visible;font-variant-numeric:tabular-nums}
+.caption,.panel p,details{font-size:13px;color:var(--sub);font-variant-numeric:tabular-nums}
+.caption{flex-wrap:wrap;gap:4px 14px}
+.caption b{color:var(--accent);font-weight:650}
+details{margin-top:10px;line-height:1.55}
+details p{margin-top:7px}
+summary{color:var(--sub);width:fit-content}
+summary:hover{color:var(--ink)}
+.gap{padding:60px 18px;background:var(--bg);border-radius:9px;margin:16px 0}
+.tooltip{position:absolute;top:13px;font-size:12px;color:white;pointer-events:none;background:#163543ed;padding:8px 11px;border-radius:6px;box-shadow:0 2px 6px #15313a17}
+.quiet{color:var(--sub)}
+#empty{padding:44px 0}
+footer{padding:16px 0 50px;color:var(--sub);font-size:14px}
+@media(max-width:980px){.line{align-items:flex-start;flex-direction:column;gap:0}.tools{gap:8px}.stat b{font-size:22px}.tools>*{flex-grow:1}.tabs{justify-content:space-between}.tabs button{flex:1;white-space:nowrap}.controls{position:static}input{min-width:150px;width:auto}article{scroll-margin-top:10px}.panel{padding:13px}.caption{font-size:12px}}
+@media(max-width:735px){main,.frame{padding:0 13px}header{padding:18px 0 14px}.top{font-size:10px;letter-spacing:.07em}.top a{font-size:12px}.pair{display:block}.panel{width:100%;padding:14px}.panel+ .panel{border-left:0;border-top:1px solid var(--rule)}.legend{gap:5px 12px;font-size:12px}.legend i{width:17px}.tabs{width:100%}button{padding:8px;font-size:13px}select{padding:7px 5px}input{max-width:52%;min-width:0}#count{margin-left:0}.title{padding:15px 14px;gap:8px}.unit{font-size:12px;white-space:normal}header p{font-size:13px}.stat{font-size:13px;gap:12px}article{margin:10px 0}.stat b{margin-right:1px}}
+@media print{.tools,footer{display:none}.controls{position:static}article{break-inside:avoid}header{background:white;color:#142c39}header *{color:#142c39!important}.pair{display:flex}.panel{width:50%}details:not([open]){display:none}}
+</style>
+</head>
+<body>
+<header><div class="frame">
+<div class="top">Longevity World Clock &nbsp; / &nbsp; Step 14 <a href="https://github.com/nopara73/LongevityWorldClock/tree/master/research/selection">Methods &amp; evidence ↗</a></div>
+<div class="line"><h1>Biomarker curves</h1><div id="stats" class="stat"></div></div>
+<p>Lower scores are better. The curves show months above each fitted minimum. Shading marks extrapolation. The minima are estimates, not health targets.</p>
+</div></header>
+<div class="controls"><div class="frame">
+<div class="tools">
+<div class="tabs" id="subset" aria-label="Filter measurements"><button value="in">Finalists</button><button value="out">Excluded</button><button value="change">Changes</button><button value="all">All</button></div>
+<input type="search" id="search" placeholder="Find a biomarker" aria-label="Search biomarkers">
+<select id="group" aria-label="Sex"><option value="0">Both sexes</option><option value="1">Men</option><option value="2">Women</option></select>
+<div class="tabs" id="scale" aria-label="Horizontal scale"><button value="wide">Wide</button><button value="measured">Measured</button><button value="detail">Detail</button></div>
+</div>
+<div class="legend"><span><i class="old"></i>Before</span><span><i></i><i style="border-color:var(--alt);margin-left:-4px"></i>After</span><span><i class="tail"></i>Extrapolated</span><span><i class="dot"></i>Measured minimum</span><span id="count" aria-live="polite"></span></div>
+</div></div>
+<main><div id="charts"></div><p id="empty" hidden>No matching biomarkers. <button id="reset">Clear filters</button></p>
+<footer>Scores are shown in months relative to each curve’s measured minimum. Follow-up varies by biomarker and sex. This review ends before clock fitting. The <a href="https://nopara73.github.io/LongevityWorldClock/">published calculator</a> uses the previous results.</footer>
+</main>
+<script type="application/json" id="data">/* PAYLOAD */</script>
+<script>/* PLOTS */</script></body></html>

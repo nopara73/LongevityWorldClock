@@ -1,0 +1,138 @@
+"""Replay the inventory and the full scope of the additional Step 9 advice.
+
+An overlay keeps the released edition reproducible. Its IDs share the master
+catalogue namespace. No record can skip a filter by entering via a profile.
+"""
+
+import hashlib
+from pathlib import Path
+
+from paper.research import catalogue
+from research import guidelines
+from research.review import digest
+
+from .corpus import ALSO, BHF, HERE, profiles, rows
+from .reviewer import read
+
+
+def additions(c):
+    records = rows(HERE / "discoveries.jsonl")
+    pages = {d["metric"]: d for d in profiles()}
+    assert pages.keys() - c["metrics"].keys() == {d["metric"] for d in records}
+    for r in records:
+        k = r["metric"]
+        raw = r["raw"]
+        assert k not in c["metrics"] and raw not in c["raw"]
+        page = pages[k]
+        assert r["loss"] in (3, 4, 8, 9, 10)
+        item = dict(metric=k, raw=raw, name=r["name"], definition=r["purpose"], decision="retain")
+        c["raw"][raw] = dict(
+            raw=raw,
+            name=page["profile"],
+            origin="Source 78",
+            urls=[page["url"]],
+            choices=[item],
+            parents=r["inputs"],
+        )
+        gates = {}
+        for step in range(3, r["loss"] + 1):
+            allow = step < r["loss"]
+            if step == 8:
+                inaccessible = [
+                    j
+                    for j in r["inputs"]
+                    if j != 26 and not c["metrics"][j]["decisions"][7]["allow"]
+                ]
+                assert allow == (not inaccessible)
+            if step == 9:
+                assert allow != page.get("diagnosis", False)
+            reason = (
+                r["reason"]
+                if not allow
+                else {
+                    3: "No age input.",
+                    4: "Current measurements only.",
+                    5: "One examination suffices.",
+                    6: "A calculated physiological state. Choosing a different effort or dose cannot set it.",
+                    7: "One or more variable physiological inputs change the result.",
+                    8: "Calculated from accessible measurements. Height, where required, is a tape reading.",
+                    9: r["purpose"] + " The profile specifies a desired range.",
+                }[step]
+            )
+            gates[step - 1] = dict(
+                allow=allow, reason=reason, source=r.get("review") if step == 10 else page["url"]
+            )
+        c["metrics"][k] = dict(**item, exit=r["loss"] - 1, decisions=gates)
+    return records
+
+
+def intake(tests):
+    c = catalogue()
+    guidelines.discoveries(c)
+    guidelines.assessments(c)
+    registry = read("archive.json")
+    assert set(c["docs"]) == set(range(1, 101)) - {13}
+    assert (
+        registry["target_register"]
+        == hashlib.sha256((HERE / "profiles.jsonl").read_text("utf8").encode()).hexdigest()
+    )
+    assert [u for f in registry["files"] for u in f["urls"]] == [x["url"] for x in profiles()] + [
+        BHF
+    ]
+    c["docs"][78]["profiles"] = [p["url"] for p in profiles()]
+    c["docs"][101] = dict(
+        doc=101,
+        source="British Heart Foundation · Understanding your cholesterol levels",
+        area="Cardiovascular",
+        url=BHF,
+    )
+    discovered = additions(c)
+    current = {k for k, m in c["metrics"].items() if m["exit"] != 1}
+    counts = [sum("family" not in r for r in c["raw"].values()), len(current)]
+    states = []
+    decisions = rows(HERE.parent / "decisions-9-11.jsonl")
+    names = {d["metric"]: d for d in decisions}
+    for j in range(2, 10):
+        reached = {k for k, m in c["metrics"].items() if j in m["decisions"]}
+        assert reached == current
+        if j == 8:
+            old = set(names)
+            assert old == current - {r["metric"] for r in discovered}
+            pages = {p["metric"] for p in profiles()}
+            for k in sorted(old):
+                d = names[k]
+                page = ALSO.get(k, k)
+                matches = [x["url"] for x in profiles() if x["metric"] == page]
+                if page in {93, 94, 95, 96, 97, 1226}:
+                    matches.append(BHF)
+                # The added recommendations all refer to already admitted
+                # quantities or new calculations. Never promote a component.
+                prior = d["step9"]["allow"]
+                assert prior == c["metrics"][k]["decisions"][8]["allow"]
+                assert not matches or prior
+                assert not (k in pages and not matches)
+                states.append(dict(metric=k, allow=prior, matched_pages=matches))
+        current = {k for k in current if c["metrics"][k]["decisions"][j]["allow"]}
+        counts.append(len(current))
+    assert current == {r["metric"] for r in decisions if r.get("step10", {}).get("allow")}
+    linked = {
+        (r["metric"], v["sex"])
+        for r in decisions
+        if r["metric"] in current
+        for v in r["step11"]["by_sex"]
+        if v["available"]
+    }
+    assert linked == set(tests)
+    register = [dict(raw=c["raw"][d["raw"]], result=c["metrics"][d["metric"]]) for d in discovered]
+    return dict(
+        counts=counts,
+        documents=digest(c["docs"]),
+        basis=digest(decisions),
+        assessments=states,
+        new=register,
+    )
+
+
+def check_archive(folder):
+    for f in read("archive.json")["files"]:
+        assert hashlib.sha256((Path(folder) / f["name"]).read_bytes()).hexdigest() == f["sha256"]
