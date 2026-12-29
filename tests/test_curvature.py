@@ -144,14 +144,14 @@ def test_frozen_shared_smoothing_formulas_and_scales(side):
     expected = {
         "men": tuple(
             [
-                "01bb82d282bb33571841bed3bf7d470071fea6cd248d0a9926f1ce2823f6431a",
-                "54ac700f0d3895e901e21dd3c70e91163b949d7bb945486ee548b16217853456",
+                "ad24162a730fd5718edfbde55567d089f9065598196261d9c5bcb5677a7c8f52",
+                "6bdc192186c2be79269d9fa923248be8033039c14f92e1184b461f7af12ad3ac",
             ]
         ),
         "women": tuple(
             [
-                "72bc8c3f7ed78b77e18b1c85e2127095732bbab600a9d59b5089fea8dc33aa39",
-                "6c2b51bd65e466d97f1e3929bb383ebc4436a43b98c9727fc7f9412d4266ece0",
+                "6585eb4b5a38af52ab78796419726dc115afe8f8f36d133fdd1f721036ebd838",
+                "7152cc3a400f6711ef16217567d96f802019c788c63b954c64cd7065847583c3",
             ]
         ),
     }
@@ -178,7 +178,7 @@ def test_all_released_curves_and_tail_comparisons(side):
         assert replay["rho"] == record["rho"]
         monotone = {
             "men": {9, 84, 106, 108, 118, 121, 125, 1125, 1239},
-            "women": {9, 106, 123, 130, 864, 1239},
+            "women": {9, 106, 123, 130, 1239},
         }
         expected = [] if old["metric"] in monotone[side] else ["min"]
         assert [p["kind"] for p in describe(old)["turns"]] == expected
@@ -288,7 +288,7 @@ def test_revised_curves_allow_turns_and_plateaus():
     terms = {t["metric"]: t for t in formula("men")["terms"]}
     turns = describe(terms[28])["turns"]
     assert [p["kind"] for p in turns] == ["min"]
-    assert turns[0]["at"] == pytest.approx(33.435515, abs=0.0001)
+    assert turns[0]["at"] == pytest.approx(33.570949, abs=0.0001)
     assert (
         contribution(terms[28], 25)
         > contribution(terms[28], turns[0]["at"])

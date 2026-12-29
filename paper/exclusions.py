@@ -1158,7 +1158,6 @@ def repeatability_losses(retest):
     add(
         "untested",
         {
-            967: "Basophil count",
             973: "Monocyte count",
             974: "Neutrophil count",
             1040: "Monocyte percentage",
@@ -1176,8 +1175,17 @@ def repeatability_losses(retest):
     }
     if missing_hrv := {k: label for k, label in hrv.items() if k in retest}:
         add("untested", missing_hrv, retest[next(iter(missing_hrv))]["gap"])
-    if 1454 in retest:
-        add("untested", {1454: "Transferrin concentration"}, retest[1454]["gap"])
+    add(
+        "untested",
+        {6705: "Measured creatinine clearance"},
+        "A spot urine test can’t replace a timed collection. The second visit lacked the "
+        "urine volume, collection time and creatinine concentration for the same interval.",
+    )
+    add(
+        "untested",
+        {866: "Animal naming"},
+        "We had one count of animals named in a minute, with no second test to compare it with.",
+    )
     if 911 in retest:
         add("untested", {911: "Time for five rapid chair rises"}, retest[911]["gap"])
     add(

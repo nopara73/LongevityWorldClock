@@ -1,7 +1,5 @@
 # Reproduce the study
 
-> This page describes the [v2026-12-28.2 clock](https://github.com/nopara73/LongevityWorldClock/tree/v2026-12-28.2). For the current screening through Step 13, see the [survival study](../research/README.md).
-
 [Reproduce the screening](../research/reproduce.md) through Step 13. Reproduce the [Step 14 tests](../studies/variation/README.md) whenever the eligible measurements, inputs, repeat visits or methods change. The clock runner verifies both decision sets, applies the repeatability results to each sex and fits the equations and reference scales in a private directory.
 
 ## Run the equations
@@ -34,7 +32,7 @@ For a wording, figure or release change, rebuild the affected presentation from 
 
 The [stage records](../provenance/analysis-inputs.json) pair the calculation inputs with checksums of verified outputs. To continue from a reviewed preparation, point `LWC_DATA` at its private `data` directory and append `--prepared PATH` to the candidate command, where PATH is the directory containing `prepared.json`. Carry forward only reviewed summaries. A missing or unverifiable cache requires the corresponding originals.
 
-The candidate folder contains `changed-inputs.json` for provenance, `calculations.json` for reuse and `comparison.json` for output differences. Inspect them before promoting results, examples and stage records together. Check both locks and any paired release comparison. If the comparison inputs have changed, run the [paired comparison](#compare-editions) with `provenance/rms-comparison.json` as its destination in the candidate copy. This binds the new comparison to both locks. `python -m lwc.update` verifies the complete release without opening participant records.
+The candidate folder contains `changed-inputs.json` for provenance, `calculations.json` for reuse and `comparison.json` for output differences. Inspect them before promoting results, examples and stage records together. Check both locks and any paired release comparison. If the comparison inputs have changed, run the [paired comparison](#compare-editions) with `provenance/scale-comparison.json` as its destination in the candidate copy. This binds the new comparison to both locks. `python -m lwc.update` verifies the complete release without opening participant records.
 
 The runner checks identities, ingredients, measurements, training membership, folds and numerical settings separately for each sex and panel. A changed budget rule can use stored fold predictions. A change confined to held-out observations leaves development untouched. The reference scale and the checks of survival rankings have separate inputs. Reuse is conservative within a calculation. A change to a shared numerical helper can invalidate multiple fits.
 
@@ -133,10 +131,10 @@ The [numerical checks](../tests/test_reference_correction.py) include a literal 
 
 Use the code and data manifest from each [release tag](https://github.com/nopara73/LongevityWorldClock/releases). The [screening supplement](../research/release.json) fixes the decisions used here. Only compare fitted scores directly on the same people with the same risk sets, weighting and missing-data rules. Historical comparisons have their own procedures in the corresponding tags.
 
-The [single-turn clock comparison](../provenance/rms-comparison.json) starts from [v2026-12-28.1](https://github.com/nopara73/LongevityWorldClock/tree/v2026-12-28.1). The Step 12 tests stayed fixed. We replayed Step 13 on the quantifiable range and verified that the same biomarkers and ingredients passed repeatability. The uncertainty score applies to the separate biomarker curves. The two clocks were trained from scratch with one minimum allowed per term. Where a repeatability test appears in both editions we require identical readings, medians, prediction errors and unadjusted tests. The family of tests can change. The `overall` comparison also goes back to the equations before either curve change. Both comparisons use the same verified measurement tables. Run the command in the current checkout with the two tagged releases available.
+The [measurement scale comparison](../provenance/scale-comparison.json) starts from [v2026-12-28.2](https://github.com/nopara73/LongevityWorldClock/tree/v2026-12-28.2). The earlier [single-turn comparison](../provenance/rms-comparison.json) has its own [instructions](https://github.com/nopara73/LongevityWorldClock/blob/v2026-12-28.2/docs/reproduce.md#compare-editions). For the current comparison we require identical readings, medians, prediction errors and unadjusted tests for every repeatability test in common. The family of tests can change. Run the command in the current checkout with the previous tagged release and its verified measurement tables.
 
 ```sh
-python -m lwc.compare_readings /path/to/v2026-12-28.1 /path/to/previous/data/intermediate output/rms-comparison.json --original /path/to/v2026-12-27.9
+python -m lwc.compare_readings /path/to/v2026-12-28.2 /path/to/previous/data/intermediate output/scale-comparison.json
 ```
 
 The comparison verifies both equation and age locks, recovers each score on its original test population and checks that it reproduces the published concordance. It then restricts both fits to the same test participants and uses the newer development age weights for both. The age examples take their inputs from the same fictional profiles.

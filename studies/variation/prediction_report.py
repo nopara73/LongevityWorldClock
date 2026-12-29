@@ -188,7 +188,7 @@ def decisions(data):
         "",
         "## Additional input tests",
         "",
-        "These readings enter only as ingredients. We tested each once and corrected for "
+        "These readings enter only as ingredients. We evaluated each once and corrected for "
         "multiple comparisons separately within this group. The other inputs appear above.",
         "",
         "| Reading | Pairs | Unit | Error using median | Error using first reading | Reduction | p | Adjusted p | Result |",
@@ -291,6 +291,19 @@ def findings(data):
             "generally recommends the reference assay. Substituting it at the second visit "
             "would change the test we are evaluating."
         )
+    if 93 in by_id and 1230 in by_id:
+        protocol.append(
+            "The Friedewald and Sampson equations use the same total cholesterol, HDL and fasting "
+            "triglyceride measurements. We calculated each estimate separately at both exams. "
+            "Fasting triglycerides had to be below 400 mg/dL for Friedewald and below 800 mg/dL "
+            "for Sampson. Both equations required positive LDL estimates."
+        )
+    if 6705 in by_id:
+        protocol.append(
+            "Timed creatinine clearance needs a complete timed collection, its volume and duration, "
+            "and a corresponding blood measurement. The repeat visit supplied only spot urine. "
+            "Those pairs can test spot urine creatinine but cannot establish repeatability for timed clearance."
+        )
     if 911 in by_id:
         protocol.append(
             "The [chair test instructions](https://wwwn.cdc.gov/nchs/data/nhanes3/manuals/physical.pdf#page=20) "
@@ -331,7 +344,7 @@ This comparison works even when results occupy a narrow range. A change of measu
 
 A formula can give repeatable results even when one of its inputs varies considerably. We require both the formula and every measurement it uses to beat the median. For example, a person’s previous Fatty Liver Index reduced error by {gain(7077)}. All five inputs passed too, including fasting triglycerides at {gain(97)}.
 
-We checked [**{len(combined)} combinations**](decisions-14.md#required-readings). {input_check} We tested [**{extra} additional readings**](decisions-14.md#additional-input-tests) only as inputs.
+We checked [**{len(combined)} combinations**](decisions-14.md#required-readings). {input_check} We checked [**{extra} additional readings**](decisions-14.md#additional-input-tests) only as inputs.
 
 ### Grip strength
 

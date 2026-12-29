@@ -30,6 +30,8 @@ def test_active_record_and_masking_families():
     from lwc.reconstruct import masking_domains
 
     eligibility.verify()
+    families, _ = masking_domains([93, 1230, 95, 94, 97])
+    assert len(set(families)) == 1
     for group in read_json(RESULTS / "eligibility.json")["overlap"]:
         keys = group["main"]
         index, n = masking_domains(keys)
@@ -277,6 +279,8 @@ def test_access_revision_accounts_for_every_panel_and_paired_test():
     current = read_json(archive / "repeatability-comparison.json")
     latest = read_json(archive / "shape-comparison.json")
     rms = read_json(archive / "rms-comparison.json")
+    scale = read_json(archive / "scale-comparison.json")
+    assert scale["prior_lock"] == rms["revised_lock"]
     assert rms["prior_lock"] == latest["revised_lock"]
     assert current["revised_lock"] == latest["prior_lock"]
     assert revision["revised_lock"] == later["prior_lock"]
@@ -308,7 +312,7 @@ def test_access_revision_accounts_for_every_panel_and_paired_test():
             for label, name in (("terms", "ids"), ("readings", "fields")):
                 actual = set(fit["panels"]["small"][name])
                 # Walk all later revisions back to the access edition.
-                for comparison in (rms, latest, current, later):
+                for comparison in (scale, rms, latest, current, later):
                     transition = comparison[side][family][label]
                     assert transition["after"] == len(actual)
                     assert set(transition["added"]) <= actual
@@ -368,7 +372,8 @@ def test_repeatability_null_comparison():
     assert change["revised_reference"] == latest["prior_reference"]
     kept = step14.selected(step14.load())
     rms = read_json(RESULTS.parent / "provenance/rms-comparison.json")
-    for delta in (rms["step_14"], latest["step_14"]):
+    scale = read_json(RESULTS.parent / "provenance/scale-comparison.json")
+    for delta in (scale["step_14"], rms["step_14"], latest["step_14"]):
         kept = (kept - set(delta["added"])) | set(delta["removed"])
     assert change["step_14"]["before"] == 34
     assert change["step_14"]["after"] == len(kept) == 81
@@ -400,17 +405,21 @@ def test_shape_revision_and_paired_comparisons():
         return before
 
     study = RESULTS.parent
-    change = read_json(study / "provenance/rms-comparison.json")
+    change = read_json(study / "provenance/scale-comparison.json")
+    rms = read_json(study / "provenance/rms-comparison.json")
     shape = read_json(study / "provenance/shape-comparison.json")
     repeat = step14.load()
     assert shape["prior"] == "v2026-12-27.9"
-    assert change["prior"] == "v2026-12-28.1"
-    overall = change["overall"]
+    assert change["prior"] == "v2026-12-28.2"
+    assert rms["prior"] == "v2026-12-28.1"
+    overall = rms["overall"]
     for key in ("prior", "prior_lock", "prior_reference", "prior_screening"):
         assert overall[key] == shape[key]
     for item in ("lock", "reference"):
-        assert change["prior_" + item] == shape["revised_" + item]
-    assert change["prior_screening"] == shape["screening"]
+        assert change["prior_" + item] == rms["revised_" + item]
+        assert rms["prior_" + item] == shape["revised_" + item]
+    assert rms["prior_screening"] == shape["screening"]
+    assert change["prior_screening"] == rms["screening"]
     assert (
         change["screening"]
         == read_json(study / "research/release.json")["tag"]
@@ -430,6 +439,7 @@ def test_shape_revision_and_paired_comparisons():
     )
     kept = step14.selected(repeat)
     prior = reverse(kept, change["step_14"])
+    assert reverse(prior, rms["step_14"]) == prior
     before_shape = reverse(prior, shape["step_14"])
     assert len(before_shape) == 81 and len(prior) == 85
     assert prior - before_shape == {136, 165, 1235, 2719} and before_shape <= prior
@@ -438,11 +448,23 @@ def test_shape_revision_and_paired_comparisons():
         s12 = {r["metric"] for r in records if r["sex"] == sex and r["predicts"]}
         s13 = {r["metric"] for r in records if r["sex"] == sex and r["pass13"]}
         assert s13 <= s12
+        assert row["step_12"]["removed"] == (
+            [32, 133, 967, 6639, 7483] if sex == 1 else [1454, 7077, 7483]
+        )
+        assert row["step_12"]["added"] == ([] if sex == 1 else [690, 866, 6705])
+        assert row["step_14"]["removed"] == ([32, 6639, 7483] if sex == 1 else [7077, 7483])
+        assert row["step_14"]["added"] == ([] if sex == 1 else [93, 1230])
+        assert row["primary"]["readings"]["removed"] == ([] if sex == 1 else ["urate"])
+        assert row["primary"]["terms"]["removed"] == ([] if sex == 1 else [864])
+        assert not row["primary"]["terms"]["added"] and not row["primary"]["readings"]["added"]
         at_shape = shape[side]
         same12 = reverse(s12, row["step_12"])
         shape13 = reverse(s13, row["step_13"])
         shape14 = reverse(s13 & kept, row["step_14"])
-        assert same12 == s12 and shape13 == s13 and shape14 == s13 & kept
+        rms_row = rms[side]
+        assert reverse(same12, rms_row["step_12"]) == same12
+        assert reverse(shape13, rms_row["step_13"]) == shape13
+        assert reverse(shape14, rms_row["step_14"]) == shape14
         assert (len(same12), len(shape13), len(shape14)) == (
             (106, 96, 75) if sex == 1 else (106, 98, 79)
         )
@@ -459,16 +481,17 @@ def test_shape_revision_and_paired_comparisons():
         assert selected["readings"]["removed"] == ([] if sex == 1 else ["bun", "urate"])
         assert selected["terms"]["added"] == ([124] if sex == 1 else [109, 972, 7152])
         assert selected["terms"]["removed"] == ([] if sex == 1 else [110, 864])
-        revised = row["primary"]
+        revised = rms_row["primary"]
         assert revised["readings"]["added"] == ([] if sex == 1 else ["bun", "urate"])
         assert revised["readings"]["removed"] == ([] if sex == 1 else ["creatinine", "lymphocytes"])
         assert revised["terms"]["added"] == ([] if sex == 1 else [110, 864])
         assert revised["terms"]["removed"] == ([] if sex == 1 else [109, 972, 7152])
         model = read_json(RESULTS / f"formula-primary-{side}.json")
-        for key, current in (
+        for key, now in (
             ("readings", set(model["fields"])),
             ("terms", {r["metric"] for r in model["terms"]}),
         ):
+            current = reverse(now, row["primary"][key])
             earlier = reverse(current, revised[key])
             original = reverse(earlier, selected[key])
             if sex == 2:
@@ -483,17 +506,20 @@ def test_shape_revision_and_paired_comparisons():
         assert not row["prior_terms_failing_step_14"]
         panel = read_json(RESULTS / f"path-primary-{side}.json")["panels"]["full"]
         assert set(panel["ids"]) == (s13 & kept) - set(row["set_aside"])
-        shape_panel = reverse(set(panel["ids"]), row["full_panel"])
+        rms_panel = reverse(set(panel["ids"]), row["full_panel"])
+        assert rms_panel == shape14 - set(rms_row["set_aside"])
+        shape_panel = reverse(rms_panel, rms_row["full_panel"])
         assert shape_panel == shape14 - set(at_shape["set_aside"])
         assert reverse(shape_panel, at_shape["full_panel"]) <= prev14
         for split, audit in read_json(RESULTS / f"audit-{side}.json").items():
             compared = row[split]
             q = compared["same_people"]
             through = overall[side][split]["same_people"]
-            assert through["n"] == q["n"] and through["pairs"] == q["pairs"]
+            old = rms_row[split]["same_people"]
+            assert through["n"] == old["n"] and through["pairs"] == old["pairs"]
             assert through["prior"] == pytest.approx(at_shape[split]["same_people"]["prior"])
-            assert through["revised"] == pytest.approx(q["revised"])
-            assert through["difference"]["diff"] == pytest.approx(q["revised"] - through["prior"])
+            assert through["revised"] == pytest.approx(old["revised"])
+            assert through["difference"]["diff"] == pytest.approx(old["revised"] - through["prior"])
             assert q["n"] + compared["revised_only"] == audit["all"]["n"]
             assert q["pairs"] <= audit["all"]["pairs"]
             if compared["revised_only"] == 0:
@@ -529,9 +555,11 @@ def test_screening_applies_before_training_in_every_fold():
         }
         expected = {k for k in step13 & reliable if set(readings[k].get("inputs", [])) <= reliable}
         assert expected == {r["metric"] for r in gate["tests"] if r["pass"] and r["sex"] == sex}
-        assert {7, 9, 958, 7077} <= expected
-        assert 97 in reliable and not {111, 114, 115, 7235} & expected
-        assert (31 in expected) == (sex == 2)
+        assert {7, 9, 958} <= expected
+        assert (7077 in expected) == (sex == 1)
+        women_only = {31, 32, 93, 1230, 6639}
+        assert expected & women_only == (women_only if sex == 2 else set())
+        assert 97 in reliable and not {111, 114, 115, 7235, 7483} & expected
         for family in ("primary", "common", "sensitivity"):
             path = read_json(RESULTS / f"path-{family}-{side}.json")
             ids = set(path["panels"]["full"]["ids"])

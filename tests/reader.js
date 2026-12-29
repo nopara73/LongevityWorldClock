@@ -24,8 +24,18 @@ for (const [side, profiles] of Object.entries(book.survival)) {
             assert.ok(html.includes(tex(v.graph.unavailable)));
             continue;
         }
-        assert.equal(v.graph.scores[0].age, v.graph.age);
-        assert.ok(html.includes("At age " + v.graph.age + ","));
+        assert.ok(!("age" in v.graph) && !("age" in v.graph.score));
+        assert.ok(html.includes("same distribution of ages"));
+        assert.ok(html.includes("/research/rms.md#what-happens-beyond-the-last-measurement"));
+        if (key === "106" || key === "1125") assert.ok(html.includes("edge of the data"));
+        const {rows, best} = v.graph.score;
+        assert.ok(rows.length > 1 && best[0] <= best[1]);
+        for (let i = 1; i < rows.length; i++) {
+            assert.ok(rows[i][0] >= rows[i-1][0]);
+            const dx = rows[i][0], dy = rows[i][1] - rows[i-1][1];
+            if (dx <= best[0]) assert.ok(dy <= 1e-9);
+            if (rows[i-1][0] >= best[1]) assert.ok(dy >= -1e-9);
+        }
         assert.equal((html.match(/<svg\b/g) || []).length, 2);
         assert.ok(html.includes("Loss score after accounting for uncertainty"));
         assert.ok(html.includes("Reading (" + tex(key === "6636" ? "waist / height" : v.unit) + ")"));
@@ -230,7 +240,7 @@ for (const m of Object.values(measures)) {
         if (v.graph.unavailable) continue;
         for (const [,y,lo,hi] of v.graph.curve) assert.ok(lo<=y && y<=hi);
         // Survival can have one peak. Each bounded loss score can have one valley.
-        for (const [p, sense] of [[v.graph.curve,1], ...v.graph.scores.map(s=>[s.rows,-1])]) {
+        for (const [p, sense] of [[v.graph.curve,1], [v.graph.score.rows,-1]]) {
             assert.ok(p.length>1);
             const slopes=p.slice(1).map(([,y],j)=>sense*(y-p[j][1])).filter(a=>Math.abs(a)>1e-9);
             assert.ok(slopes.slice(1).every((a,j)=>slopes[j]>0 || a<0), side+" "+m.metric);

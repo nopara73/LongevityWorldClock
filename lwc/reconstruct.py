@@ -251,6 +251,7 @@ def masking_domains(keys):
         ],
         [
             93,
+            1230,  # Sampson and Friedewald LDL use the same three readings.
             96,
             1235,
             2719,

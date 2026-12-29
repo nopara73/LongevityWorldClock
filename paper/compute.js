@@ -84,6 +84,16 @@ function evaluateTerm(t, readings, limits) {
       if (a5 <= 1) return {error:"METS-IR requires HDL above 1 mg/dL"};
       v = (x / (y / 100) ** 2) * Math.log(2 * z3 + a4) / Math.log(a5); break;
     }
+    case "friedewald":
+    case "sampson": {
+      const friedewald = t.op === "friedewald";
+      const limit = friedewald ? 400 : 800;
+      if (z3 >= limit) return {error:"undefined",field:"tg",reason:`This LDL estimate requires fasting triglycerides below ${limit} mg/dL.`};
+      v = friedewald ? x - y - z3 / 5 :
+        x / 0.948 - y / 0.971 - (z3 / 8.56 + z3 * (x - y) / 2140 - z3 ** 2 / 16100) - 9.44;
+      if (v <= 0) return {error:"undefined", reason:"These readings give a nonpositive LDL estimate. Check the three lipid results."};
+      break;
+    }
     case "vldl":
       if (x >= 400) return {error:"undefined", field:"tg", reason:"This VLDL estimate requires fasting triglycerides below 400 mg/dL."};
       v = x / 5; break;

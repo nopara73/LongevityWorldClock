@@ -13,6 +13,8 @@ from .study import LABELS, SIDES
 
 DIR = Path(__file__).resolve().parent
 OPERATIONS = {
+    93: "friedewald",
+    1230: "sampson",
     2719: "vldl",
     36: "ffmi",
     545: "qtc",

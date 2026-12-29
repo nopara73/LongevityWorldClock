@@ -293,7 +293,6 @@ def test_measurement_guide_tracks_the_actual_arrays():
         "hb",
         "hdl",
         "triceps",
-        "urate",
         "vitd",
     }
     assert sorted(tables["Both equations"]) == sorted(FIELDS[k][:2] for k in shared)

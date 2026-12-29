@@ -75,7 +75,7 @@ def verify(*, publication=True):
     if result("interpretation")["years_lock"] != sha256(RESULTS / "years-lock.json"):
         raise ValueError("Illustrations and years are from different releases.")
     if publication:
-        comparison = ROOT / "provenance" / "rms-comparison.json"
+        comparison = ROOT / "provenance" / "scale-comparison.json"
         if (
             record.get("comparison_inputs") != comparison_key(record["stages"])
             or not comparison.is_file()
@@ -143,7 +143,7 @@ def comparison_key(stages):
 
 def refresh_comparison(prior, current):
     """Do not relabel old numerical comparisons as new evidence."""
-    path = ROOT / "provenance" / "rms-comparison.json"
+    path = ROOT / "provenance" / "scale-comparison.json"
     if (
         not path.exists()
         or not prior.get("comparison")
@@ -170,7 +170,7 @@ def refresh_comparison(prior, current):
 
 def record_comparison(path):
     """Bind a fresh comparison only after compare_readings has verified both releases."""
-    if path.resolve() != ROOT / "provenance" / "rms-comparison.json" or not RECEIPT.exists():
+    if path.resolve() != ROOT / "provenance" / "scale-comparison.json" or not RECEIPT.exists():
         return
     verify(publication=False)
     comparison = read_json(path)

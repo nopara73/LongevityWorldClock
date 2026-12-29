@@ -16,9 +16,9 @@ from lwc.inputs import bill, compute, ingredients
 from lwc.score import biological_age, contribution, evaluate, formula, parse_values, score
 
 CASES = [
-    ("men", "primary", 0.017659901750410743),
-    ("women", "primary", -0.11855178634559385),
-    ("men", "common", 0.22914043365962172),
+    ("men", "primary", 0.016326929374366136),
+    ("women", "primary", -0.12489738234962228),
+    ("men", "common", 0.2291441025098699),
     ("women", "common", -1.5291281851622512e-06),
 ]
 
@@ -102,12 +102,13 @@ def test_total_protein_and_white_cell_components():
 def test_womens_primary_inputs():
     model = formula("women")
     terms = {t["metric"]: t for t in model["terms"]}
-    assert not {109, 972, 7152} & terms.keys()
+    assert not {109, 864, 972, 7152} & terms.keys()
     profile = read_json(example("women", "primary"))
-    for bun, urate in ((12, 4.3), (24, 6.1)):
-        v = evaluate(model, profile | {"bun": bun, "urate": urate})["contributions"]
+    assert "urate" not in model["fields"] and "urate" not in profile
+    for bun in (12, 24):
+        v = evaluate(model, profile | {"bun": bun})["contributions"]
         assert v[110] == contribution(terms[110], bun)
-        assert v[864] == contribution(terms[864], urate)
+        assert 864 not in v
 
 
 def test_invalid_input():

@@ -1,6 +1,6 @@
 {
-  "screen": "9977325db2f2d880ed8f38961c782a8edb0343ab09fabcdb9b96b4949c3eb272",
-  "repeatability": "b7df076b4553e651af60ffc95e16496dbf8902aaa731a13e60f3c3a73f357a3b",
+  "screen": "059b5c484909f8d7eb09cfb85eb0c8fd71b1f5907448c9bf207e66e0b0a78981",
+  "repeatability": "23a90ca83c5cb5cf0c0eeff8035deedbbd965a01cb48dbe5542fa1ade064c91d",
   "tests": [
     {
       "metric": 7,
@@ -201,10 +201,8 @@
     {
       "metric": 32,
       "sex": 1,
-      "pass13": true,
-      "pass": true,
-      "observed": 6539,
-      "separate": false
+      "pass13": false,
+      "pass": false
     },
     {
       "metric": 32,
@@ -349,8 +347,10 @@
     {
       "metric": 93,
       "sex": 2,
-      "pass13": false,
-      "pass": false
+      "pass13": true,
+      "pass": true,
+      "observed": 9978,
+      "separate": false
     },
     {
       "metric": 94,
@@ -891,7 +891,7 @@
     {
       "metric": 133,
       "sex": 1,
-      "pass13": true,
+      "pass13": false,
       "pass": false
     },
     {
@@ -1069,7 +1069,7 @@
     {
       "metric": 690,
       "sex": 2,
-      "pass13": false,
+      "pass13": true,
       "pass": false
     },
     {
@@ -1177,7 +1177,7 @@
     {
       "metric": 866,
       "sex": 2,
-      "pass13": false,
+      "pass13": true,
       "pass": false
     },
     {
@@ -1305,7 +1305,7 @@
     {
       "metric": 967,
       "sex": 1,
-      "pass13": true,
+      "pass13": false,
       "pass": false
     },
     {
@@ -1585,8 +1585,10 @@
     {
       "metric": 1230,
       "sex": 2,
-      "pass13": false,
-      "pass": false
+      "pass13": true,
+      "pass": true,
+      "observed": 10096,
+      "separate": false
     },
     {
       "metric": 1235,
@@ -1663,7 +1665,7 @@
     {
       "metric": 1454,
       "sex": 2,
-      "pass13": true,
+      "pass13": false,
       "pass": false
     },
     {
@@ -1845,10 +1847,8 @@
     {
       "metric": 6639,
       "sex": 1,
-      "pass13": true,
-      "pass": true,
-      "observed": 18867,
-      "separate": false
+      "pass13": false,
+      "pass": false
     },
     {
       "metric": 6639,
@@ -1881,7 +1881,7 @@
     {
       "metric": 6705,
       "sex": 2,
-      "pass13": false,
+      "pass13": true,
       "pass": false
     },
     {
@@ -1981,10 +1981,8 @@
     {
       "metric": 7077,
       "sex": 2,
-      "pass13": true,
-      "pass": true,
-      "observed": 7087,
-      "separate": false
+      "pass13": false,
+      "pass": false
     },
     {
       "metric": 7079,
@@ -2201,18 +2199,14 @@
     {
       "metric": 7483,
       "sex": 1,
-      "pass13": true,
-      "pass": true,
-      "observed": 17413,
-      "separate": false
+      "pass13": false,
+      "pass": false
     },
     {
       "metric": 7483,
       "sex": 2,
-      "pass13": true,
-      "pass": true,
-      "observed": 18947,
-      "separate": false
+      "pass13": false,
+      "pass": false
     },
     {
       "metric": 7569,
@@ -2241,7 +2235,6 @@
         21,
         28,
         29,
-        32,
         36,
         53,
         81,
@@ -2294,7 +2287,6 @@
         6626,
         6628,
         6638,
-        6639,
         7048,
         7052,
         7074,
@@ -2308,7 +2300,6 @@
         7152,
         7414,
         7482,
-        7483,
         7569
       ],
       "separate": [],
@@ -2335,6 +2326,7 @@
         84,
         85,
         87,
+        93,
         94,
         100,
         101,
@@ -2373,6 +2365,7 @@
         1022,
         1125,
         1226,
+        1230,
         1235,
         1239,
         2719,
@@ -2385,7 +2378,6 @@
         7048,
         7052,
         7075,
-        7077,
         7082,
         7083,
         7084,
@@ -2394,7 +2386,6 @@
         7152,
         7414,
         7482,
-        7483,
         7569
       ],
       "separate": [],

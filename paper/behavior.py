@@ -95,7 +95,8 @@ def history(study, info):
 
     prior = study.editions["current"]
     version = "v2026-12-25.5"
-    review = read_json(ROOT / "provenance/rms-comparison.json")
+    review = read_json(ROOT / "provenance/scale-comparison.json")
+    first_rms = read_json(ROOT / "provenance/rms-comparison.json")
     shape = read_json(ROOT / "provenance/shape-comparison.json")
     new = info["version"] if info["version"] not in {version, review["prior"]} else "Preview"
     older = [*prior["counts"], *[r["either"] for r in prior["sex"]]]
@@ -153,14 +154,17 @@ def history(study, info):
         "revised_reference"
     ] != sha256(RESULTS / "years-lock.json"):
         raise ValueError("Comparison and current equations or age conversion differ")
-    results[2:2] = rms_revision(review, new, study)
+    results[2:2] = scale_revision(review, new, study)
     repeat = read_json(ROOT / "provenance/repeatability-comparison.json")
     previous = read_json(ROOT / "provenance/reliability-comparison.json")
     change = read_json(ROOT / "provenance/readout-comparison.json")
     if (
-        shape["revised_lock"] != review["prior_lock"]
-        or shape["revised_reference"] != review["prior_reference"]
-        or shape["screening"] != review["prior_screening"]
+        first_rms["revised_lock"] != review["prior_lock"]
+        or first_rms["revised_reference"] != review["prior_reference"]
+        or first_rms["screening"] != review["prior_screening"]
+        or shape["revised_lock"] != first_rms["prior_lock"]
+        or shape["revised_reference"] != first_rms["prior_reference"]
+        or shape["screening"] != first_rms["prior_screening"]
         or repeat["revised_lock"] != shape["prior_lock"]
         or repeat["revised_reference"] != shape["prior_reference"]
         or previous["revised_lock"] != repeat["prior_lock"]
@@ -171,15 +175,16 @@ def history(study, info):
     results.append(
         f"[{previous['prior']} to {repeat['prior']}](../provenance/reliability-comparison.json) · "
         f"[{repeat['prior']} to {shape['prior']}](../provenance/repeatability-comparison.json) · "
-        f"[{shape['prior']} to {review['prior']}](../provenance/shape-comparison.json) · "
-        f"[How the shape restriction affected both clocks]({BASE}/blob/{review['prior']}/docs/screen-history.md) · "
+        f"[{shape['prior']} to {first_rms['prior']}](../provenance/shape-comparison.json) · "
+        f"[{first_rms['prior']} to {review['prior']}](../provenance/rms-comparison.json) · "
+        f"[How the single-turn restriction affected both clocks]({BASE}/blob/{review['prior']}/docs/screen-history.md) · "
         "[Changes to Steps 2–13](../research/changes.md)"
     )
     results.extend(access_revision(change, "v2026-12-27.6"))
     return "\n\n".join(results) + "\n"
 
 
-def rms_revision(change, version, study):
+def scale_revision(change, version, study):
     prior = change["prior"]
     counts = [
         "| Sex | Step 12 | Step 13 | Step 14 | Full panel terms | Equation terms | Inputs | Example age (years) |",
@@ -252,21 +257,19 @@ def rms_revision(change, version, study):
                 )
         return "\n".join(timing)
 
-    overall = change["overall"]
     return [
         f"## From {prior} to {version}",
-        f"The [Step 12 test]({BASE}/blob/{prior}/docs/screen.md) and its shuffles stayed the same. "
-        "We now show how uncertainty affects the score for each biomarker. "
-        "We also distinguished measurements below the detection limit from measured concentrations. "
-        "The same biomarkers passed Steps 12 and 13 in each sex. "
-        "We refitted both clocks with a new restriction. Each term can fall and then rise once, "
-        "stay flat or run in one direction. [See the changes for each biomarker](../research/changes.md).",
+        f"The [previous screen]({BASE}/blob/{prior}/docs/screen.md) compared each measurement with the average for a person’s age. "
+        "We now estimate the association with the reading itself, adjusting for age separately in each month and shuffle. "
+        "We also let uncertainty grow when we extend an individual curve beyond measured values. "
+        "That penalty affects illustrations. The equations use the measurements that pass screening and fit their contributions together. "
+        "[See the changes for each biomarker](../research/changes.md).",
         f"Step 14 retained {change['step_14']['after']} of {study.repeat_counts['total']} biomarkers. "
         f"Of the {change['repeatability']['shared_tests']} candidates and ingredients checked in both editions, "
         f"{change['repeatability']['shared_with_pairs']} had repeat measurements. Their prediction errors "
-        "and repeatability decisions were identical.",
+        "were identical. We corrected for multiple testing across the current set.",
         "The arrows compare editions. The example ages use the same two [fictional profiles](../examples/synthetic.json) and each edition’s own age conversion. "
-        "A single reading can appear in several terms. For instance, the lymphocyte count also entered the nutritional index.",
+        "A single reading can appear in several terms.",
         "\n".join(counts),
         "\n".join(differences) if len(differences) > 2 else "The lists were unchanged.",
         "### Comparing the same participants",
@@ -274,12 +277,7 @@ def rms_revision(change, version, study):
         paired_table(change),
         "### Internal comparison with every input measured in both editions",
         "\n".join("- " + row for row in complete),
-        f"### Both curve changes together, starting from {overall['prior']}",
-        "The first comparison starts after we changed the individual biomarker tests. "
-        "Here we go back to the equations in use before either change. We compare the predictions directly on the same people. "
-        "The small gain in women on the internal sample was less certain in the later sample.",
-        paired_table(overall),
-        "[Paired results, changes in coverage and complete cases](../provenance/rms-comparison.json) · [Reproduction](reproduce.md#compare-editions)",
+        "[Paired results, changes in coverage and complete cases](../provenance/scale-comparison.json) · [Reproduction](reproduce.md#compare-editions)",
     ]
 
 

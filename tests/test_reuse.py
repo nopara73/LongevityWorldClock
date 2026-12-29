@@ -241,7 +241,7 @@ def test_reselect_budget_from_released_folds():
 def test_comparison_relabels_only_an_identical_verified_analysis(tmp_path, monkeypatch):
     monkeypatch.setattr(update, "ROOT", tmp_path)
     monkeypatch.setattr(update, "RESULTS", tmp_path / "results")
-    f = tmp_path / "provenance" / "rms-comparison.json"
+    f = tmp_path / "provenance" / "scale-comparison.json"
     for key in ("lock", "years-lock"):
         dep.write_atomic(update.RESULTS / (key + ".json"), {"new": key})
     dep.write_atomic(tmp_path / "research" / "release.json", {"tag": "new"})

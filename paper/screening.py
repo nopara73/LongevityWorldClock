@@ -803,6 +803,7 @@ def mortality_results(doc, s):
 
 
 def direction(doc, s):
+    from research.paper import waist_example
     from research.review import DISPLAY_MODEL
 
     e = s.evidence
@@ -841,11 +842,10 @@ def direction(doc, s):
         "Support can apply to part of the range. We retained associations when we found no relevant advice. Silence is weaker evidence than agreement.",
     )
     y = doc.heading(y + 20, "How we handled uncertain parts of a curve")
-    man, woman = (e.reviews[31, sex] for sex in (1, 2))
-    assert man["judgment"] == "opposite" and woman["judgment"] != "opposite"
     y = doc.para(
         y,
-        f"NICE recommends a waist smaller than half a person’s height. The men’s curve rose from 0.50 towards a waist-to-height ratio of {man['profile']['point']} at age 60. This conflicted with the recommendation. In women the apparent reversal below {woman['profile']['point']} was uncertain. Only the men’s association failed.",
+        "NICE advises keeping waist circumference below half of height. "
+        + " ".join(waist_example(e)),
     )
     y = doc.heading(y + 19, "How often the decision depended on the reading")
     y = doc.para(

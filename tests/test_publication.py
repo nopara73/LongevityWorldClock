@@ -385,7 +385,7 @@ def test_painful_losses_link_the_exact_decisions(study, pages):
     assert "#test/98" in pages["docs/screen.md"]
     assert "#test/93" in pages["docs/screen.md"]
     assert "#test/6636/women" in pages["docs/model.md"]
-    for k in (1454, 911):
+    for k in (866, 911, 6705):
         result = study.catalogue["metrics"][k]["women"]
         assert result["mortality"]["pass13"] and result["exit"] == 13
         assert f"#test/{k}" in pages["docs/repeatability.md"]
@@ -393,7 +393,7 @@ def test_painful_losses_link_the_exact_decisions(study, pages):
     assert "Passed Step 14" in pages["docs/model.md"]
     for side in SIDES:
         frequency = {r["metric"]: r for r in study[side]["path"]["stability"]}
-        assert {7, 53, 958} <= set(frequency) and {115, 1454, 7235}.isdisjoint(frequency)
+        assert {7, 53, 958} <= set(frequency) and {115, 866, 1454, 6705, 7235}.isdisjoint(frequency)
         assert 7085 in frequency
         assert (165 in frequency) == (side == "men")
         assert {136, 1235, 2719}.intersection(frequency) == (
@@ -478,6 +478,8 @@ def test_recommendation_and_volition_history_stays_separate(study, pages):
     assert "provenance/readout-comparison.json" in text
     assert "provenance/reliability-comparison.json" in text
     assert "v2026-12-27.7" in text
+    assert "provenance/scale-comparison.json" in text
+    assert "v2026-12-28.2" in text
     assert "provenance/rms-comparison.json" in text
     assert "v2026-12-28.1" in text
     assert "provenance/shape-comparison.json" in text

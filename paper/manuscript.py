@@ -171,9 +171,9 @@ def grouping(doc, s):
     y = doc.begin(
         header(17),
         "The influence of related measurements",
-        "A waist measurement and a waist-to-height ratio often carry similar information. "
-        "A scoring method that rewards having many versions of a measurement can give "
-        "waist size disproportionate influence.",
+        "A blood pressure of 120/80 mmHg gives a systolic pressure of 120 and a pulse "
+        "pressure of 120 − 80 = 40 mmHg. Both use the same systolic reading. How much "
+        "influence should that reading have?",
     )
     y = doc.heading(y, "Why copies can matter")
     y = doc.para(
@@ -199,7 +199,7 @@ def grouping(doc, s):
     rows = []
     for side in SIDES:
         f = s[side]["factors"]
-        i, j = (f["ids"].index(k) for k in (21, 32))
+        i, j = (f["ids"].index(k) for k in (7, 7414))
         rows.append(
             [
                 side.title(),
@@ -209,18 +209,18 @@ def grouping(doc, s):
                 f"{f['weights'][i]:.3f}",
             ]
         )
-    y = doc.table_title(y + 12, "Hip circumference and waist-to-hip ratio")
+    y = doc.table_title(y + 12, "Systolic pressure and pulse pressure")
     y = doc.table(
         y - 4,
-        ["Sex", "Terms", "Groups", "Hip vs ratio, r", "Hip multiplier"],
+        ["Sex", "Terms", "Groups", "Correlation, r", "Group multiplier"],
         rows,
         [75, 74, 73, 181, 117],
         rh=20,
     )
     y = doc.note(
         y + 16,
-        "The correlation r describes these two readings after adjustment. The multiplier applies "
-        "to the group containing hip circumference. Estimates use all development records.",
+        "The correlation r describes the two readings after adjustment. Both belonged to the "
+        "same group in each sex and received the same multiplier. Estimates use development records.",
     )
     y = doc.heading(y + 13, "How the groups affect the equation")
     y = doc.para(

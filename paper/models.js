@@ -184,8 +184,8 @@ function groups(s, d, which) {
         ids = f.ids;
     let h = step(
         chapterLabel("groups", "Shared information"),
-        "How many votes should waist size get?",
-        "Several ratios contain the same waist measurement. If we let every version count equally, making more ratios can change the result without measuring anything new.",
+        "When two biomarkers share a reading",
+        "At 120/80 mmHg, systolic pressure is 120 and pulse pressure is 120 − 80 = 40 mmHg. Both use the same systolic reading. We grouped them to limit the influence of that shared information.",
     );
     h += `<p>We removed the usual age trend in the development data, then grouped tests whose correlations have magnitude at least 0.707 within each group. An inverse relationship can be just as redundant as a positive one. The model scales each group so its strongest shared pattern counts as much as one standardized test.</p>`;
     h += table(

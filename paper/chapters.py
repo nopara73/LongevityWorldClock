@@ -22,6 +22,18 @@ def repeatability(info, study):
         return f"[{name}]({reader(info, path)})"
 
     losses = exclusions.markdown(exclusions.repeatability_losses(rows), link)
+    index_sexes = [side for side in SIDES if 7077 in study.eligible[side]]
+    if not index_sexes:
+        raise ValueError("Replace the repeatability example with an eligible combination")
+    index_scope = ""
+    if len(index_sexes) == 1:
+        other = next(s for s in SIDES if s not in index_sexes)
+        earlier = study.evidence.rows[7077, SIDES.index(other) + 1]
+        failed = "Step 13" if earlier["predicts"] else "Step 12"
+        index_scope = (
+            f" It remained eligible only for {index_sexes[0]} because it had already fallen out "
+            f"for {other} at [{failed}]({reader(info, 'test/7077/' + other)})."
+        )
     input_result = (
         f"[{counts['inputs']} combinations failed on an input]({url}/inputs)."
         if counts["inputs"]
@@ -77,7 +89,7 @@ We had comparable repeat readings for [{counts["tested"]} of {counts["total"]} b
 
 **The combination and every reading it uses must pass.**
 
-The Fatty Liver Index uses waist circumference, weight, height, fasting triglycerides and a liver enzyme called GGT. Knowing the previous index reduced the error by {gain(7077)}. Each of the five inputs also beat its own median, including fasting triglycerides at {extra[97]["pooled"]["reduction"]:.1%}. So the index passed.
+The Fatty Liver Index uses waist circumference, weight, height, fasting triglycerides and a liver enzyme called GGT. Knowing the previous index reduced the error by {gain(7077)}. Each of the five inputs also beat its own median, including fasting triglycerides at {extra[97]["pooled"]["reduction"]:.1%}. The index passed the repeatability test.{index_scope}
 
 We checked [every combination](../studies/variation/decisions-14.md#required-readings), including [{len(extra)} readings]({url}/readings) that appeared only as inputs. {input_result}
 
@@ -213,7 +225,9 @@ def joint(info, study):
     groups = []
     for side in SIDES:
         f = study[side]["factors"]
-        h, r = (f["ids"].index(k) for k in (21, 32))
+        h, r = (f["ids"].index(k) for k in (7, 7414))
+        if not any({7, 7414} <= set(group) for group in f["groups"]):
+            raise ValueError("Review the blood pressure example against the fitted groups")
         groups.append(
             [
                 side.title(),
@@ -228,8 +242,9 @@ def joint(info, study):
         [
             "If we added ten copies of the same blood test, the test shouldn’t become ten times as important.",
             "To spot less obvious copies, we compared readings after allowing for age and differences between studies. Two measurements can look similar simply because both rise with age.",
-            "We grouped tests when every pair in the group had a correlation of at least 0.707 in either direction. That amounts to sharing about half their variation or more. Here’s how closely hip circumference tracked a ratio that uses it.",
-            table("Sex | Terms | Groups | Hip vs waist-to-hip ratio | Hip multiplier", groups),
+            "We grouped tests when every pair in the group had a correlation of at least 0.707 in either direction. That amounts to sharing about half their variation or more.",
+            "For example, a blood pressure of 120/80 mmHg gives us a systolic pressure of 120 and a pulse pressure of 120 − 80 = 40 mmHg. Both numbers use that same 120. Here’s how closely they tracked one another.",
+            table("Sex | Terms | Groups | Systolic vs pulse pressure | Group multiplier", groups),
             "We used multiple factor analysis to reduce the influence of very similar readings. Four identical copies would each get a multiplier of ½. Their squared multipliers would add up to one, just like a single reading.",
             "**We kept all the terms.** The grouping changes how much the model relies on each one. It doesn’t yet save you any measurements.",
             "[How the multipliers work](fitting.md#use-multiple-factor-analysis-to-control-redundancy)",
@@ -239,7 +254,7 @@ def joint(info, study):
         "ranking",
         [
             "We need a single score for each person. We add up the contributions from their measurements. A higher score predicts earlier death.",
-            "Step 12 tested each reading separately. Here the other measurements matter. For example, once we know someone’s hip circumference, their waist-to-hip ratio can tell us something about their waist.",
+            "Step 12 tested each biomarker separately. Now we want to know what each one adds to the others. At 120/80 and 120/70, systolic pressure is identical. Pulse pressure distinguishes the two readings, 40 and 50 mmHg.",
             "### What counts as a correct prediction?",
             "Within each study wave we compared people of the same sex. If one died while the other was still under observation, we knew the order. We gave one point for the correct order, half for a tie and zero for the reverse. The weighted fraction of points earned is the **C-index**. Guessing scores 0.50.",
             "### How we account for chronological age",

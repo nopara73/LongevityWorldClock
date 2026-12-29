@@ -1173,7 +1173,7 @@ function survivalGraphs(m, sex, v) {
     if (g.unavailable) return "<p>" + tex(g.unavailable) + "</p>";
     const unit = m.metric === 6636 ? "waist / height" : v.unit;
     const reading = x => val(x) + (unit === "%" ? "" : " ") + tex(unit);
-    const ref = g.typical ? "the age average of " : "";
+    const ref = g.typical ? "the median reading of " : "";
     const xlabel = "Reading (" + unit + ")";
     const contrast = spark([2, 3, 1].map(i => ({
         color: i === 1 ? "var(--accent)" : "#8fa8aa",
@@ -1181,27 +1181,35 @@ function survivalGraphs(m, sex, v) {
     })), "Difference in months lived and approximate 95% limits", {
         legend: false, xlabel, ylabel: "Difference in months lived",
     });
-    const score = g.scores[0];
+    const score = g.score;
+    const [first, last] = score.best, [lo, hi] = score.bounds;
+    const interval = first === last ? reading(first) : val(first) + " to " + reading(last);
+    const location = first === lo && last === hi ? "The score is flat across the measured range."
+        : "Lowest score at " + interval + ". " + (first === lo || last === hi
+            ? "The minimum reaches the edge of the data. We can’t locate a best value beyond it."
+            : "This estimate is not a health target.");
     const loss = spark([{arr: score.rows.map(r => [r[0], r[1]])}], "Loss score after accounting for uncertainty", {
         legend: false, xlabel, ylabel: "Loss score (months)",
     });
     const note = m.metric === 6636
         ? "Relative fat mass is a reversible transformation of waist divided by height. The shared test uses that ratio. "
-        : m.metric === 864 ? "The inventory lists uric acid in µmol/L. The study and calculator use mg/dL. " : "";
+        : m.metric === 864 ? "The inventory lists uric acid in µmol/L. The survival analysis uses mg/dL. " : "";
     const assay = g.flags
         ? "<p>" + fmt(g.flags) + " readings had confirmed or possible reporting codes. "
           + (g.minimum != null ? "The lowest quantifiable reading was " + reading(g.minimum) + ". " : "")
           + "Values below the detection limit cannot locate a minimum.</p>"
         : "";
-    return "<p>" + note + "At age " + g.age + ", zero on the vertical axis is the estimated time lived at "
+    return "<p>" + note + "Zero on the vertical axis is the estimated time lived at "
         + ref + reading(g.reference) + ". We compare each reading with that reference over "
         + v.w.month + " months. The grey lines show approximate 95% limits.</p>" + contrast + assay
         + explain("Loss score after accounting for uncertainty",
-            "<p>The score combines estimated months lost with uncertainty in that estimate at age "
-            + score.age + ". A lower score can reflect a smaller loss or a more precise estimate. "
-            + "A minimum here does not establish a health target.</p>" + loss
+            "<p>We use the same distribution of ages at every reading. A lower score can reflect "
+            + "a smaller estimated loss or a more precise estimate.</p>" + loss
+            + "<p>" + location + "</p>"
             + further(book.screening + "#test/" + m.metric + "/" + sex,
-                "Explore the curves and assay limits"));
+                "Explore the curves and assay limits") + " · "
+            + further(book.repo + "/blob/" + book.version + "/research/rms.md#what-happens-beyond-the-last-measurement",
+                "How uncertainty grows beyond the data"));
 }
 function survival(m, sex, t) {
     const v = book.survival[sex][m.metric];

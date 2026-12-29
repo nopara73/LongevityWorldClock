@@ -4,9 +4,9 @@
 
 We test whether a measurement carries reproducible information about the individual. For each person we predict the same follow-up result twice, once with their first reading and once with the population median. We pool both sexes and test whether the first reading reduces mean absolute error, correcting for multiple tests.
 
-**85 of 110 qualify.** Every [required reading](decisions-14.md#required-readings) must also pass. For 2 biomarkers the improvement was uncertain, for 2 the median did better and for 21 we lacked comparable pairs.
+**86 of 111 qualify.** Every [required reading](decisions-14.md#required-readings) must also pass. For 2 biomarkers the improvement was uncertain, for 2 the median did better and for 21 we lacked comparable pairs.
 
-[All 110 decisions](decisions-14.md) · [Retained IDs](retained-14.json) · [Grip strength](step-14.md#grip-strength) · [Breakdown of exclusions](step-14.md#breakdown-of-exclusions) · [Timing check](step-14.md#does-the-interval-matter)
+[All 111 decisions](decisions-14.md) · [Retained IDs](retained-14.json) · [Grip strength](step-14.md#grip-strength) · [Breakdown of exclusions](step-14.md#breakdown-of-exclusions) · [Timing check](step-14.md#does-the-interval-matter)
 
 We applied these results to the [Step 13 lists](../../research/decisions.md). Only biomarkers that passed this test along with every input were eligible for [panel selection](../../docs/model.md).
 
@@ -30,6 +30,8 @@ Open `output/variation/step-14.html` offline. Select a biomarker for both errors
 | `step-14.zip` | Offline reader, tables, method and retained IDs |
 
 The reduction and probabilities are fractions. The mean margin and its sample standard deviation use the error units. The grip reference and scale vary by study, so their raw values appear in the grip table. The interval fields use elapsed days. For grip they are bounds from the study protocols. Missing tests have blank probabilities. The `other_reference` check changes only the NHANES median and leaves the grip tests in the correction.
+
+Negative input IDs refer to [raw inventory entries](../../docs/inventory.md) whose specific protocol has no separate biomarker ID. For timed clearance, −10069 is the creatinine concentration in the complete timed specimen and −10071 is the collection duration. The former cannot borrow the spot urine result. The latter is a recorded interval used in the formula, never a separate mortality predictor.
 
 ### Update a screening release
 

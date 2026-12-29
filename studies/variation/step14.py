@@ -26,7 +26,11 @@ SNAPSHOT = HERE / "step14.jsonl"
 TARGET = 0.0  # Equal mean absolute errors under the null.
 OTHER_HAND = COMPONENTS["other_grip"]
 HANDS = (grip.BEST, grip.SUM, OTHER_HAND)
-INPUT_IDS = {field: k for k, field in DIRECT.items()} | COMPONENTS
+# A backfill link may identify the related analyte or the parent formula.
+# In the retest register reserve negative raw IDs for inputs with no separate
+# matching metric. A spot sample cannot stand in for a timed collection.
+PROTOCOL_INPUTS = {"timed_uc": -10069, "timed_min": -10071}
+INPUT_IDS = {field: k for k, field in DIRECT.items()} | COMPONENTS | PROTOCOL_INPUTS
 CHECKS = ("early", "late", "other_reference")
 TITLE = "Eliminate unreliable measurements"
 
@@ -271,6 +275,16 @@ def classify(rows, auxiliary=()):
 
 
 def gap(k):
+    if k == 6705:
+        return "The repeat visit lacks a timed urine collection paired with serum creatinine."
+    if k == INPUT_IDS["timed_uc"]:
+        return "A spot urine concentration cannot establish repeatability in a timed collection."
+    if k == INPUT_IDS["timed_ml"]:
+        return "No repeat volume from a complete timed urine collection."
+    if k == INPUT_IDS["timed_min"]:
+        return "No repeat record of elapsed minutes for the timed collection."
+    if k == 866:
+        return "No repeat of the one-minute animal naming task in the linked sample."
     if k == COMPONENTS["ecg_rate"]:
         return "The repeat visit has no heart rate from the same ECG as the QT interval."
     if k == 967:
