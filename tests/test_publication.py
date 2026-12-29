@@ -1102,8 +1102,12 @@ def test_reference_pages(artifacts, study):
         for row in ref["point_reference"]["readings"]:
             if row["before"] in (20, 40, 60, 80, 100, 120):
                 assert f"{d['scale'](row['score']):.2f}" in changes
-                for bound in row["change_interval"]:
-                    assert f"{bound:+.2f}".replace("-", "−") in changes
+                # Endpoint signs disappear only when the printed value rounds to zero.
+                lo, hi = [
+                    "0.00" if round(v, 2) == 0 else f"{v:+.2f}".replace("-", "−")
+                    for v in row["change_interval"]
+                ]
+                assert f"({lo}, {hi})" in changes
         for panel in ref["recovery"].values():
             assert f"{panel['n']:,}" in masked
             for key in ["original", "basic", "corrected"]:

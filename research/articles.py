@@ -454,11 +454,11 @@ We checked the [{len(e.early.catalogue["docs"])} sources from Step 9](recognitio
 
 We don’t have to decide who’s right. The disagreement itself is enough to exclude the finding.
 
+In women, the [Friedewald]({e.url}#review/93/women) and [Sampson]({e.url}#review/1230/women) estimates of LDL passed the mortality test, but neither curve established which direction was better. We kept both. That decision gives no reason to raise LDL.
+
 ### Painful losses
 
 {conflicts(e)}
-
-In women, the [Friedewald]({e.url}#review/93/women) and [Sampson]({e.url}#review/1230/women) estimates of LDL passed the mortality test, but neither curve established which direction was better. We kept both. That decision gives no reason to raise LDL.
 
 Of {total} relationships, we found [opposing advice in {tallies["opposite"]}]({e.url}#step-13/opposite), [support in {tallies["aligned"]}]({e.url}#step-13/aligned) and [no applicable direction in {tallies["silent"]}]({e.url}#step-13/silent). A second reading agreed on {e.agreement["overall"]["same_decision"]} of {total} decisions.
 
