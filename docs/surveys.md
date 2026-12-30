@@ -1,6 +1,6 @@
 # Acquire age and mortality data
 
-Of the 239 biomarkers remaining, which ones actually predict mortality?
+Of the 242 biomarkers remaining, which ones actually predict mortality?
 
 To answer this question, we need individual records containing five things.
 
@@ -18,7 +18,7 @@ We checked for linked records separately in men and women [aged 20–79 at basel
 
 | At this step | Men | Women | Either sex | Dropped from either-sex total |
 |---|---:|---:|---:|---:|
-| [Data](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#step-11) | [161](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#step-11/kept?sex=men) | [159](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#step-11/kept?sex=women) | [161](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#step-11/kept) | [78](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#step-11/lost) |
+| [Data](https://nopara73.github.io/LongevityWorldClock/curves/#step-11) | [161](https://nopara73.github.io/LongevityWorldClock/curves/#step-11/kept?sex=men) | [159](https://nopara73.github.io/LongevityWorldClock/curves/#step-11/kept?sex=women) | [161](https://nopara73.github.io/LongevityWorldClock/curves/#step-11/kept) | [81](https://nopara73.github.io/LongevityWorldClock/curves/#step-11/lost) |
 
 [Enrollment, follow-up and clinical cohorts](cohorts.md) · [Participants by study](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#surveys) · [Other datasets we checked](data-search.md)
 
@@ -43,8 +43,11 @@ We checked for linked records separately in men and women [aged 20–79 at basel
 | [Trail Making Test B](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#test/6458) | The records we found for alternating numbers and letters lacked matching survival times. |
 | [One-minute heart rate recovery](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#test/17) | The US treadmill test measured the drop about 50 seconds after a submaximal stage. That cannot supply a drop from peak at 60 seconds. |
 | [Chest circumference](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#test/23) | The Union Army examinations recorded chest girth at rest. We couldn’t obtain the individual records with follow-up. |
+| [InBody 770 body fat percentage](https://nopara73.github.io/LongevityWorldClock/curves/#m7593) | UCLA followed cardiac rehabilitation patients after measuring body fat with the 770 from 2016 to 2021. The authors offer data on request. We have only group results. We need each person’s reading, age, sex, follow-up time and vital status. |
+| [InBody 570 body fat percentage](https://nopara73.github.io/LongevityWorldClock/curves/#m7594) | The Shenzhen cohort measured body fat with the 570 and planned to check mortality records. The baseline report gives no individual readings paired with survival times. We found no usable linked file. |
+| [InBody 720 body fat percentage](https://nopara73.github.io/LongevityWorldClock/curves/#m7595) | Researchers measured body fat with the 720 after dialysis and tracked deaths for up to ten years. We found group results but no individual readings paired with follow-up times and vital status. |
 
-**[161 biomarkers](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#step-11/kept) remain.**
+**[161 biomarkers](https://nopara73.github.io/LongevityWorldClock/curves/#step-11/kept) remain.**
 
 [Next → Require predictive value for mortality](screen.md)
 

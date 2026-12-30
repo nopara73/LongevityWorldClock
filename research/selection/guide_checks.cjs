@@ -32,6 +32,12 @@ for (const [term, key] of Object.entries({
     triglycerides: 97,
     "Peak expiratory flow": 84,
     "InBody phase angle": 221,
+    "InBody 770 body fat": 7593,
+    "InBody570 PBF": 7594,
+    "in-body 720": 7595,
+    "InBody 770S": 7600,
+    "InBody H20N bodyfat": 7601,
+    "InBody muscle mass": 7604,
     bodyfatpercentage: 33,
     "change in body mass index": 7524,
     "Garmin Body Battery": 6665,
@@ -55,7 +61,15 @@ for (const term of ["inbody", "InBody", "In Body", "in-body", "InBody scan"]) {
     assert.ok(related.every((r) => r.category.startsWith("Related")));
     assert.ok(hits.every((r) => !r.similar));
 }
-assert.ok(scope.rank("InBody body fat").some((r) => r.id === "m234" && r.category.includes("NHANES")));
+const estimates = scope.rank("InBody body fat");
+assert.equal(estimates.at(-1).id, "m234");
+assert.match(estimates.at(-1).category, /NHANES/);
+assert.ok(estimates.slice(0, -1).every((r) => r.name.startsWith("InBody ")));
+for (const [k, step] of [[7593, 11], [7594, 11], [7595, 11], [7596, 8], [7601, 10], [7604, 10]]) {
+    assert.ok(guide.records[100033][1].includes(k));
+    assert.equal(scope.resultLabel("m" + k), "Out at Step " + step);
+    assert.ok(!scope.index.has(k));
+}
 assert.ok(scope.rank("InBody muscle mass").some((r) => r.id === "m6696" && r.category.includes("Sergi")));
 // Suffixes of one word must not join the next word, even without a competing alias.
 const unrelated = scope.rank("body").filter((r) => ["m6665", "m857", "m7524"].includes(r.id));

@@ -12,6 +12,8 @@ At Step 9 we matched each added use against the actual protocol. The fasting ins
 
 The [new entries](sources.md#new-measurements) join the inventory before the first filter. They have independent identities and ordered decisions. For example, halving the logarithm of a glucose–triglyceride product instead of halving the product inside the logarithm preserves ranking. Multiplying each version by a varying BMI can reverse that ranking. These two BMI indices therefore need separate evidence. We found a [meta-analysis](https://pmc.ncbi.nlm.nih.gov/articles/PMC13287027/) for the version already screened. A failed search for a dedicated review is limited by the terminology and material available to us.
 
+For [InBody](sources.md#inbody), we recorded the [model, measurement frequencies and report field](inbody.json) separately from the raw signals. Someone reading a displayed percentage needs access to that result. Someone calculating a different estimate from impedance needs the actual readings in ohms. We checked each model against the reviews and cohorts that named it. The [decision record](entry.json) includes the first exclusion and, for the estimates that reached Step 11, the availability of linked records for each sex.
+
 ## What changes at Step 12?
 
 The linked people and [monthly association tests](../methods.md) stay the same. The score never determined the selected month or the permutation test. We verified the exact input identities, original both-sex test families, duration-adjusted p-values and within-sex Benjamini–Hochberg decisions. We fit the new score at each estimable winning month, including tests that failed. The old and proposed curves are descriptive fits to development records. The new analysis has no fresh holdout.

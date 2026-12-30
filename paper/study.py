@@ -130,6 +130,17 @@ def training_mix(participation, previous):
     return groups
 
 
+def label_cohorts(cohorts, participation):
+    """Distinguish screening cohorts from waves used to fit the published clocks."""
+    development = [participation[side]["sources"]["development"] for side in SIDES]
+    screened = {wave for groups in development for wave in groups}
+    contributing = {w for groups in development for w, group in groups.items() if group["n"]}
+    for row in cohorts:
+        if screened.intersection(row["waves"]) and not contributing.intersection(row["waves"]):
+            row["role"] = "Individual screening only"
+    return contributing
+
+
 class Study:
     def __init__(self):
         self.sides = SIDES
@@ -173,20 +184,8 @@ class Study:
         self.training_mix = training_mix(self.participation, notes["previous_fit"])
         # A study can contribute several matching strata. Only independent survey
         # cycles get their own count. Determine actual roles from participation.
-        contributing = {
-            wave
-            for side in SIDES
-            for wave, group in self.participation[side]["sources"]["development"].items()
-            if group["n"]
-        }
+        contributing = label_cohorts(self.cohorts, self.participation)
         fit_sources = [row for row in self.cohorts if contributing.intersection(row["waves"])]
-        for row in self.cohorts:
-            if not contributing.intersection(row["waves"]) and any(
-                w in self.participation[side]["sources"]["development"]
-                for w in row["waves"]
-                for side in SIDES
-            ):
-                row["role"] = "Individual screening only"
         self.fitting_waves = len(contributing)
         self.fitting_studies = len(fit_sources)
         self.survey_count = sum(

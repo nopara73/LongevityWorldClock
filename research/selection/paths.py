@@ -61,6 +61,13 @@ def paths(c):
         assert len(steps) == stop - 1
         metrics[k] = [m["name"], m["raw"], steps, m.get("unit", "")]
 
+    reports = {}
+    for r in c["raw"].values():
+        if protocol := r.get("device_protocol"):
+            family = protocol["signal_family"]
+            assert "family" in c["raw"][family]
+            reports.setdefault(family, []).extend(v["metric"] for v in r["choices"])
+
     for i, r in c["raw"].items():
         f = r.get("family", {})
         res = r.get("resolution", {})
@@ -69,7 +76,11 @@ def paths(c):
         related = [
             k
             for k in dict.fromkeys(
-                [*res.get("metrics", []), *(v.get("metric") for v in references)]
+                [
+                    *res.get("metrics", []),
+                    *reports.get(i, []),
+                    *(v.get("metric") for v in references),
+                ]
             )
             if k in metrics
         ]

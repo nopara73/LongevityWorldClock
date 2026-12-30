@@ -136,7 +136,7 @@ def appendix(study, info):
     return "\n\n".join(blocks) + "\n"
 
 
-def search(study, info):
+def search(study, info, *, selection_link=None):
     from .metadata import reader
 
     archive = read_json(ROOT / "provenance" / "search-window.json")
@@ -144,7 +144,7 @@ def search(study, info):
     for row in study.availability:
         if row["metric"] not in raw:
             raw[row["metric"]] = dict(
-                search=row["name"], source=row.get("source"), detail=row["note"]
+                search=row.get("search", row["name"]), source=row.get("source"), detail=row["note"]
             )
     if {r["metric"] for r in study.availability} != set(study.screen["ids"]):
         raise ValueError("Missing linkage decisions")
@@ -155,11 +155,12 @@ def search(study, info):
             external.append(row)
 
     def test(k, name):
-        return f"[{cell(name)}]({reader(info, 'test/' + str(k))})"
+        target = reader(info, "test/" + str(k))
+        return f"[{cell(name)}]({selection_link(target) if selection_link else target})"
 
     content = [
         "# Where we looked for linked measurements",
-        f"Finding a distribution by age is much easier than finding the same people again years later. We found at least one linked reading for {study.survivors[10]} of {len(raw)} candidates. For {len(external)} of these we had to go outside the US National Health and Nutrition Examination Surveys. [See the populations and their roles](cohorts.md).",
+        f"Finding a distribution by age is much easier than finding the same people again years later. We found at least one linked reading for {study.survivors[10]} of {len(study.availability)} candidates. For {len(external)} of these we had to go outside the US National Health and Nutrition Examination Surveys. [See the populations and their roles](cohorts.md).",
         "## What qualifies as a linked reading?",
         "An older cohort can tell us who died first among peers even if it includes no younger adults. The result must match the protocol and have individual follow-up.",
         f"- Health ABC recorded a {test(6860, 'rapid walk')} separately from a usual walk. We matched the rapid test to the correct examination and checked the times and speeds. A freely chosen usual pace had already failed Step 6.",

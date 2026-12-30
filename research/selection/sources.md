@@ -34,22 +34,53 @@ Each name links to its source. The step is the first exclusion. All preceding fi
 | 12015 | [Total testosterone to estradiol ratio](https://www.longevity-tools.com/calculation/TT-E2-ratio) | 10 | The dedicated review of this ratio does not report a systematic search and selection method. [Evidence](https://pmc.ncbi.nlm.nih.gov/articles/PMC12257316/) |
 | 12016 | [Beachbody single-site body-fat estimate](https://img1.beachbodyimages.com/teambeachbody/image/upload/Teambeachbody/shared_assets/Shop/Gear/Body-Fat-Tester/Safety-Insert/Body-Fat-Tester-Saftey-Insert-us-en-122916.pdf) | 3 | The chart uses chronological age. The same skinfold gives different estimates in different age groups. |
 
+## InBody
+
+A triceps skinfold measures thickness at one site in millimetres. InBody estimates the fraction of body weight that is fat from a [segmental impedance scan](https://inbodyusa.com/general/technology/). We screened the percentage printed on each model’s [report](https://inbodyusa.com/general/result-sheet/). Entering age for a comparison chart need not change that percentage.
+
+A reader suggested InBody. Our [consumer scale entry](https://nopara73.github.io/LongevityWorldClock/curves/#m33) covered a foot-to-foot device with a user profile. The [NHANES equation](https://nopara73.github.io/LongevityWorldClock/curves/#m234) uses wrist-to-ankle resistance. Neither represents an InBody scan.
+
+We checked the 570 and 770 already cited for impedance, the H20N named in source 73 and the variants we encountered in the device specifications, review and cohorts. The frequencies below are in kHz. Even models with matching frequencies can use different equations. We found no exact conversion between their estimates.
+
+We kept borderline access cases where we found a way to obtain the reading at home, a gym or a clinic. The links document examples. They do not establish that every model is as easy to find as routine bloodwork in most countries.
+
+We checked the same 101 sources. [Source 73](https://web.archive.org/web/20260716133014/https://www.diamandis.com/longevity-full-book) describes using the H20N to monitor muscle and body fat. [Source 24](https://www.doh.gov.ae/-/media/Feature/Resources/Standards/11102024--Healthy-Longevity-Medicine-Clinic-Standardfor-Publication.ashx#page=20) calls for bioimpedance in a body composition assessment and [source 78](https://www.longevity-tools.com/biomarker/fatPercentage) gives a target for total body fat percentage. These uses do not establish that the estimates agree.
+
+We searched for systematic reviews of body fat percentage by model, including comparisons with DXA and four-compartment models. [Table 2 of the systematic review](https://www.mdpi.com/2411-5142/11/1/65) reports the percentage separately for the 320, 570, 720 and 770. Only measurements that passed the earlier steps could qualify. We also checked the H20N muscle estimate separately.
+
+For Step 11 we checked our [study files](../../docs/surveys.md#databases), the cohort reports below and public repositories including Dryad, Figshare, Zenodo and PhysioNet. A published association cannot supply the individual values and follow-up needed for our own tests. We did not request restricted records.
+
+| Inventory ID | Reading | Frequencies | Access | Step | Reason |
+|---|---|---|---|---|---|
+| 12017 | [InBody 770 body fat percentage](https://nopara73.github.io/LongevityWorldClock/curves/#m7593) | [1, 5, 50, 250, 500, 1000](https://au.inbody.com/products/inbody-770/) | [Example](https://www.towerhillclinic.com/body-composition-analysis) | 11 | UCLA followed cardiac rehabilitation patients after measuring body fat with the 770 from 2016 to 2021. The authors offer data on request. We have only group results. We need each person’s reading, age, sex, follow-up time and vital status. [Evidence](https://www.ahajournals.org/doi/10.1161/JAHA.124.035006) |
+| 12018 | [InBody 570 body fat percentage](https://nopara73.github.io/LongevityWorldClock/curves/#m7594) | [5, 50, 500](https://www.inbody.com/en/inbody/contents/view_570) | [Example](https://www.district52.co.nz/body-scans) | 11 | The Shenzhen cohort measured body fat with the 570 and planned to check mortality records. The baseline report gives no individual readings paired with survival times. We found no usable linked file. [Evidence](https://bmjopen.bmj.com/content/10/6/e034317) |
+| 12019 | [InBody 720 body fat percentage](https://nopara73.github.io/LongevityWorldClock/curves/#m7595) | [1, 5, 50, 250, 500, 1000](https://www.somatco.com/InBody720.pdf) | [Example](https://phlabs.org/wellness-pathways) | 11 | Researchers measured body fat with the 720 after dialysis and tracked deaths for up to ten years. We found group results but no individual readings paired with follow-up times and vital status. [Evidence](https://pmc.ncbi.nlm.nih.gov/articles/PMC5409738/) |
+| 12020 | [InBody 320 body fat percentage](https://nopara73.github.io/LongevityWorldClock/curves/#m7596) | [5, 50, 250](https://www.cambridge.org/core/journals/british-journal-of-nutrition/article/validity-and-reliability-of-body-composition-analysers-in-children-and-adults/0A5CA74EA7F02908F2EB2C9CE53F7484) | Unverified | 8 | We found the 320 in a university equipment catalogue. We could not verify routine public access to that model. A scan on a different InBody device can give a different percentage. [Evidence](https://web.csulb.edu/colleges/cnsm/research/instruments/?i=148) |
+| 12021 | [InBody 230 body fat percentage](https://nopara73.github.io/LongevityWorldClock/curves/#m7597) | [20, 100](https://uk.inbody.com/wp-content/uploads/2019/01/InBody230_CDmanual_Eng_L.pdf#page=85) | [Example](https://prolifestylenutrition.com/body-composition-testing-body-scan/) | 10 | One study compared the 230, 720 and 770 with DXA. The systematic review reports the 720 and 770 separately. We found no qualifying review of the 230 percentage. [Evidence](https://pubmed.ncbi.nlm.nih.gov/30472111/) |
+| 12022 | [InBody 270 body fat percentage](https://nopara73.github.io/LongevityWorldClock/curves/#m7598) | [20, 100](https://au.inbody.com/products/inbody-270/) | [Example](https://inbodyusa.com/support/nearest-testing-location/) | 10 | We found no dedicated systematic review of body fat percentage from the 270. The four-compartment review reports four other InBody models. [Evidence](https://www.mdpi.com/2411-5142/11/1/65) |
+| 12023 | [InBody 270S body fat percentage](https://nopara73.github.io/LongevityWorldClock/curves/#m7599) | [20, 50, 100](https://www.inbody.com/en/inbody/contents/view_270) | [Example](https://www.ymcahonolulu.org/programs/health-fitness/inbody) | 10 | The 270S adds a 50 kHz reading to the two frequencies of the 270. We found no dedicated systematic review of the 270S percentage. [Evidence](https://www.mdpi.com/2411-5142/11/1/65) |
+| 12024 | [InBody 770S body fat percentage](https://nopara73.github.io/LongevityWorldClock/curves/#m7600) | [5, 50, 250, 500, 1000](https://www.inbody.com/en/inbody/contents/view_770) | [Example](https://voltestudios.com/studios/fulham/) | 10 | The review covered the six-frequency 770. The 770S uses five frequencies. We found no dedicated systematic review of its body fat percentage. [Evidence](https://www.mdpi.com/2411-5142/11/1/65) |
+| 12025 | [InBody Dial H20N body fat percentage](https://nopara73.github.io/LongevityWorldClock/curves/#m7601) | [20, 100](https://www.inbody.com/en/homeuse/contents/view_dial) | [Example](https://shop.inbody.in/products/inbody-dial-h20n) | 10 | The H20N was one of fifteen devices in a validation study. That was a single experiment. We found no systematic review evaluating its body fat percentage. [Evidence](https://pubmed.ncbi.nlm.nih.gov/36404739/) |
+| 12028 | [InBody Dial H20N skeletal muscle mass](https://nopara73.github.io/LongevityWorldClock/curves/#m7604) | [20, 100](https://www.inbody.com/en/homeuse/contents/view_dial) | [Example](https://shop.inbody.in/products/inbody-dial-h20n) | 10 | We found no dedicated systematic review of the H20N skeletal muscle estimate. The comparison of fifteen devices evaluated body fat percentage. [Evidence](https://pubmed.ncbi.nlm.nih.gov/36404739/) |
+| 12026 | [InBody Dial H30 body fat percentage](https://nopara73.github.io/LongevityWorldClock/curves/#m7602) | [5, 50, 200](https://shop.inbodyusa.com/products/dialh30) | [Example](https://shop.inbody.in/pages/journal/inbody-dial-h20-vs-h30-vs-h40) | 10 | We found no dedicated systematic review of the H30 percentage. The home scale uses different frequencies from the professional models in the review. [Evidence](https://www.mdpi.com/2411-5142/11/1/65) |
+| 12027 | [InBody Dial H40 body fat percentage](https://nopara73.github.io/LongevityWorldClock/curves/#m7603) | [5, 50, 200](https://shop.inbody.in/products/inbody-dial-h40) | [Example](https://shop.inbody.in/pages/journal/inbody-dial-h20-vs-h30-vs-h40) | 10 | We found no dedicated systematic review of the H40 percentage. Its age-group comparison is a separate display and was excluded from this definition. [Evidence](https://www.mdpi.com/2411-5142/11/1/65) |
+
 ## Screening counts
 
 Inventory entries become distinct quantities at Step 2. Counts here include the additions.
 
 | Step | Remaining |
 |---|---|
-| 1 | 4289 |
-| 2 | 2434 |
-| 3 | 2331 |
-| 4 | 2296 |
-| 5 | 2259 |
-| 6 | 1974 |
-| 7 | 1663 |
-| 8 | 455 |
-| 9 | 345 |
-| 10 | 239 |
+| 1 | 4301 |
+| 2 | 2446 |
+| 3 | 2343 |
+| 4 | 2308 |
+| 5 | 2271 |
+| 6 | 1986 |
+| 7 | 1675 |
+| 8 | 466 |
+| 9 | 356 |
+| 10 | 242 |
 
 ## Longevity Tools profiles
 

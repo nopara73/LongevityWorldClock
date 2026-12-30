@@ -2,6 +2,8 @@
 
 from collections import Counter
 
+from research.guidelines import BOOK
+
 from . import guide
 from .corpus import BEACHBODY, BHF, HERE, profiles, rows
 from .reviewer import read
@@ -35,6 +37,8 @@ def report(data):
     gs = res["agreement"]
     t = res["steps"]
     counts = early["counts"]
+    reports = [d for d in early["new"] if "device_protocol" in d["raw"]]
+    leads = [d for d in reports if "availability" in d["result"]]
     curves = [s for r in idx.values() for s in r["sexes"] if s.get("x")]
     hazards = [s["hr"] for r in idx.values() for s in r["sexes"] if "hr" in s]
     estimated = [h for h in hazards if "beta" in h]
@@ -194,7 +198,9 @@ def report(data):
         "",
         f"Steps 9 and 13 use the same [{roster} sources](sources.md). We chose additional sources after seeing the curves. In particular, we sought guidance on suprailiac skinfold after seeing the high minimum in men. These checks are exploratory. Agreement between readings cannot establish that a classification is medically correct.",
         "",
-        f"We checked the new instructions against the {counts[7]} accessible measurements. The raw skinfold already qualified. Beachbody’s separate body-fat estimate uses age and leaves at Step 3. [The full inventory counts](sources.md#screening-counts) include it. The same {counts[9]} candidates reached the data search.",
+        f"We checked the recommendations against the {counts[7]} accessible measurements. The raw skinfold already qualified. Beachbody’s separate body-fat estimate uses age and leaves at Step 3. [The full inventory counts](sources.md#screening-counts) include it.",
+        "",
+        f"We added [the InBody estimates](sources.md#inbody) to the inventory. The data search now covers {counts[9]} measurements, including {len(leads)} InBody estimates of body fat. We could not pair those readings with individual follow-up. The {t['11']['count'][2]} biomarkers entering the mortality tests are unchanged.",
         "",
         "## Screening history",
         "",
@@ -452,6 +458,52 @@ def report(data):
             for d in rows(HERE / "discoveries.jsonl")
         ],
     )
+    devices = read("inbody.json")
+    clinic = guide.current().catalogue["docs"][24]["url"]
+    source += [
+        "## InBody",
+        "",
+        f"A triceps skinfold measures thickness at one site in millimetres. InBody estimates the fraction of body weight that is fat from a [segmental impedance scan]({devices['technology']}). We screened the percentage printed on each model’s [report]({devices['report']}). Entering age for a comparison chart need not change that percentage.",
+        "",
+        f"A reader suggested InBody. Our [consumer scale entry]({SITE}#m33) covered a foot-to-foot device with a user profile. The [NHANES equation]({SITE}#m234) uses wrist-to-ankle resistance. Neither represents an InBody scan.",
+        "",
+        "We checked the 570 and 770 already cited for impedance, the H20N named in source 73 and the variants we encountered in the device specifications, review and cohorts. The frequencies below are in kHz. Even models with matching frequencies can use different equations. We found no exact conversion between their estimates.",
+        "",
+        "We kept borderline access cases where we found a way to obtain the reading at home, a gym or a clinic. The links document examples. They do not establish that every model is as easy to find as routine bloodwork in most countries.",
+        "",
+        f"We checked the same {roster} sources. [Source 73]({BOOK}) describes using the H20N to monitor muscle and body fat. [Source 24]({clinic}) calls for bioimpedance in a body composition assessment and [source 78]({pages[33]['url']}) gives a target for total body fat percentage. These uses do not establish that the estimates agree.",
+        "",
+        f"We searched for systematic reviews of body fat percentage by model, including comparisons with DXA and four-compartment models. [Table 2 of the systematic review]({devices['review']}) reports the percentage separately for the 320, 570, 720 and 770. Only measurements that passed the earlier steps could qualify. We also checked the H20N muscle estimate separately.",
+        "",
+        "For Step 11 we checked our [study files](../../docs/surveys.md#databases), the cohort reports below and public repositories including Dryad, Figshare, Zenodo and PhysioNet. A published association cannot supply the individual values and follow-up needed for our own tests. We did not request restricted records.",
+        "",
+    ]
+    device_rows = []
+    for d in reports:
+        item = d["result"]
+        protocol = d["raw"]["device_protocol"]
+        access = item["decisions"]["7"]
+        if not access["allow"]:
+            reason, url = access["reason"], access["source"]
+        elif "availability" in item:
+            a = item["availability"]
+            reason, url = a["note"], a["source"]
+        else:
+            gate = item["decisions"][str(item["exit"])]
+            reason, url = gate["reason"], gate.get("reference") or gate["source"]
+        device_rows.append(
+            [
+                d["raw"]["raw"],
+                f"[{item['name']}]({SITE}#m{item['metric']})",
+                "[" + ", ".join(map(str, protocol["khz"])) + "](" + d["raw"]["urls"][0] + ")",
+                f"[Example]({access['source']})" if access["allow"] else "Unverified",
+                item["exit"] + 1,
+                f"{reason} [Evidence]({url})",
+            ]
+        )
+    source += table(
+        ["Inventory ID", "Reading", "Frequencies", "Access", "Step", "Reason"], device_rows
+    )
     source += [
         "## Screening counts",
         "",
@@ -522,6 +574,8 @@ def report(data):
                     f"]({link_root}docs/{slug}.md)",
                     f"](https://github.com/nopara73/LongevityWorldClock/blob/{res['edition']}/docs/{slug}.md)",
                 )
+            if page == "docs/estimates.md":
+                note += " [InBody estimates by model](../research/selection/sources.md#inbody)"
             if page == "docs/model.md":
                 body = body.replace(
                     "](repeatability.md)",

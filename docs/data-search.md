@@ -1,6 +1,6 @@
 # Where we looked for linked measurements
 
-Finding a distribution by age is much easier than finding the same people again years later. We found at least one linked reading for 161 of 241 candidates. For 20 of these we had to go outside the US National Health and Nutrition Examination Surveys. [See the populations and their roles](cohorts.md).
+Finding a distribution by age is much easier than finding the same people again years later. We found at least one linked reading for 161 of 242 candidates. For 20 of these we had to go outside the US National Health and Nutrition Examination Surveys. [See the populations and their roles](cohorts.md).
 
 ## What qualifies as a linked reading?
 
@@ -188,7 +188,7 @@ The table covers every measurement referred for data. The linked source can be a
 | [Weight-adjusted waist index (WWI)](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#test/7052) | 31,546 | 34,856 | [NHANES](https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/1999/DataFiles/BMX.htm) | Waist (cm) / √weight (kg) |
 | [White blood cell count](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#test/108) | 38,751 | 44,160 | [NHANES](https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2005/DataFiles/CBC_D.htm) | LBXWBCSI · White blood cell count (1000 cells/uL) |
 
-## No usable linkage acquired · 78
+## No usable linkage acquired · 81
 
 | Measurement | Men | Women | Search and source | What we could use |
 |---|---:|---:|---|---|
@@ -225,6 +225,9 @@ The table covers every measurement referred for data. The linked source can be a
 | [Four Square Step Test time](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#test/918) | 0 | 0 | [Function tests](https://pmc.ncbi.nlm.nih.gov/articles/PMC10736589/) | The available performance data do not link the exact test to subsequent time alive or death. A related chair-rise, gait or balance test cannot supply this result. |
 | [Functional Reach Test distance](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#test/6856) | 0 | 0 | [Iran · mobility](https://pmc.ncbi.nlm.nih.gov/articles/PMC9422043/) | The mobility study gives the test protocol and performance results without a linked survival interval per participant. |
 | [HOMA2-IR from fasting insulin](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#test/7434) | 0 | 0 | [Oxford HOMA2 software](https://www.rdm.ox.ac.uk/about/our-facilities-and-units/DTU/software/homa/license) | Fasting glucose and insulin are available. The nonlinear HOMA2 algorithm requires a software licence. We did not obtain licensed values tied to survival. HOMA1 is separate. |
+| [InBody 570 body fat percentage](https://nopara73.github.io/LongevityWorldClock/curves/#m7594) | 0 | 0 | [Shenzhen ageing-related disorder cohort](https://bmjopen.bmj.com/content/10/6/e034317) | The Shenzhen cohort measured body fat with the 570 and planned to check mortality records. The baseline report gives no individual readings paired with survival times. We found no usable linked file. |
+| [InBody 720 body fat percentage](https://nopara73.github.io/LongevityWorldClock/curves/#m7595) | 0 | 0 | [Asan Medical Center](https://pmc.ncbi.nlm.nih.gov/articles/PMC5409738/) | Researchers measured body fat with the 720 after dialysis and tracked deaths for up to ten years. We found group results but no individual readings paired with follow-up times and vital status. |
+| [InBody 770 body fat percentage](https://nopara73.github.io/LongevityWorldClock/curves/#m7593) | 0 | 0 | [UCLA cardiac rehabilitation](https://www.ahajournals.org/doi/10.1161/JAHA.124.035006) | UCLA followed cardiac rehabilitation patients after measuring body fat with the 770 from 2016 to 2021. The authors offer data on request. We have only group results. We need each person’s reading, age, sex, follow-up time and vital status. |
 | [Joint range of motion](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#test/920) | 0 | 0 | [Maastricht · gait](https://osf.io/t72cw/) | We found the examination data but no matching release of person-level vital status and follow-up for those measurements. |
 | [Joint-position reproduction error](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#test/919) | 0 | 0 | [Knee repositioning studies](https://pubmed.ncbi.nlm.nih.gov/39055396/) | The available studies report angle error under different testing conditions. We did not obtain individual reproduction errors with mortality follow-up. |
 | [Leg press one-repetition maximum](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#test/52) | 0 | 0 | [Cooper Center and SOMMA](https://www.bmj.com/content/337/bmj.a439) | The Cooper Center studied seated leg press 1RM and followed 8,762 men, but individual records need scientific approval. SOMMA requires an institutional agreement. The public material does not link individual loads to survival. Watts and load inferred from repetitions measure different quantities. |

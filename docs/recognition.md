@@ -12,7 +12,7 @@ We used only passages we could read. [Source texts and scope](../research/select
 
 [Guidelines by topic](#guidelines-and-recommendations) · [Indirect matches](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#step-9/proxy)
 
-Of 455 measurements, **[345 passed](https://nopara73.github.io/LongevityWorldClock/curves/#step-9/kept)** and [110 fell out](https://nopara73.github.io/LongevityWorldClock/curves/#step-9/lost).
+Of 466 measurements, **[356 passed](https://nopara73.github.io/LongevityWorldClock/curves/#step-9/kept)** and [110 fell out](https://nopara73.github.io/LongevityWorldClock/curves/#step-9/lost).
 
 ## Painful losses
 
@@ -43,7 +43,7 @@ Of 455 measurements, **[345 passed](https://nopara73.github.io/LongevityWorldClo
 
 ## Guidelines and recommendations
 
-We selected 101 sources and cited 36 of them to support the 345 measurements that passed. Each measurement counts once. Select a number in the Measurements column to see the list. A zero means no measurement relied on that source to pass.
+We selected 101 sources and cited 37 of them to support the 356 measurements that passed. Each measurement counts once. Select a number in the Measurements column to see the list. A zero means no measurement relied on that source to pass.
 
 [Body composition](#body-composition) · [Cancer prevention and screening](#cancer-prevention-and-screening) · [Cardiovascular](#cardiovascular) · [Cardiovascular health](#cardiovascular-health) · [Cognition, mental health, and substance use](#cognition-mental-health-and-substance-use) · [Exercise and fitness](#exercise-and-fitness) · [Geroscience](#geroscience) · [Healthy aging, muscle, bone, and falls](#healthy-aging-muscle-bone-and-falls) · [Immunization and lead exposure](#immunization-and-lead-exposure) · [Longevity Zeitgeist](#longevity-zeitgeist) · [Lung function and sleep](#lung-function-and-sleep) · [Metabolism, kidneys, liver and hormones](#metabolism-kidneys-liver-and-hormones) · [Nutrition, iron and gut health](#nutrition-iron-and-gut-health) · [Preventive care](#preventive-care) · [Vision, hearing and oral health](#vision-hearing-and-oral-health)
 
@@ -152,7 +152,7 @@ We selected 101 sources and cited 36 of them to support the 345 measurements tha
 | 78 | [Longevity Tools’ recommended blood tests](https://www.longevity-tools.com/recommended-blood-tests-for-longevity) · The site may require a browser check. | [39](https://nopara73.github.io/LongevityWorldClock/curves/#step-9/kept?source=78) |
 | 77 | [Norge’s A Longevity Week for Over-50s](https://thenorge.com/blogs/the-research/a-longevity-week-for-over-50s) | 0 |
 | 72 | [Peter Attia’s Longevity 101](https://podcasts.apple.com/us/podcast/longevity-101-a-foundational-guide-to-peters/id1400828889?i=1000663656611) | 0 |
-| 73 | [Peter Diamandis’s Longevity Practices](https://web.archive.org/web/20260716133014/https://www.diamandis.com/longevity-full-book) · Archived author’s text | 0 |
+| 73 | [Peter Diamandis’s Longevity Practices](https://web.archive.org/web/20260716133014/https://www.diamandis.com/longevity-full-book) · Archived author’s text | [2](https://nopara73.github.io/LongevityWorldClock/curves/#step-9/kept?source=73) |
 | 70 | [Siim Land’s Ranking 100 Health Biomarkers](https://podcasts.apple.com/in/podcast/471-ranking-100-health-biomarkers-most-to-least-important/id1294115422?i=1000727632959) | [2](https://nopara73.github.io/LongevityWorldClock/curves/#step-9/kept?source=70) |
 | 74 | [The NOVOS Regimen](https://novoslabs.com/novos-regimen/) | 0 |
 
@@ -202,7 +202,7 @@ We selected 101 sources and cited 36 of them to support the 345 measurements tha
 
 | No. | Source | Measurements |
 |---:|---|---:|
-| 24 | [Abu Dhabi Department of Health — Healthy Longevity Medicine Clinic Standard (2024), Appendix 1](https://www.doh.gov.ae/-/media/Feature/Resources/Standards/11102024--Healthy-Longevity-Medicine-Clinic-Standardfor-Publication.ashx#page=20) | [7](https://nopara73.github.io/LongevityWorldClock/curves/#step-9/kept?source=24) |
+| 24 | [Abu Dhabi Department of Health — Healthy Longevity Medicine Clinic Standard (2024), Appendix 1](https://www.doh.gov.ae/-/media/Feature/Resources/Standards/11102024--Healthy-Longevity-Medicine-Clinic-Standardfor-Publication.ashx#page=20) | [16](https://nopara73.github.io/LongevityWorldClock/curves/#step-9/kept?source=24) |
 | 87 | [England — NHS Health Check best practice guidance (October 2019)](https://www.healthcheck.nhs.uk/seecmsfile/?id=2515) | [4](https://nopara73.github.io/LongevityWorldClock/curves/#step-9/kept?source=87) |
 | 89 | [France — Mon bilan prévention, livret pour les professionnels de santé (2026 update)](https://sante.gouv.fr/prevention-en-sante/preserver-sa-sante/mon-bilan-prevention-les-rendez-vous-sante-aux-ages-cles-de-la-vie/espace-professionnels/article/mon-bilan-prevention-pour-les-professionnels-de-sante) | [1](https://nopara73.github.io/LongevityWorldClock/curves/#step-9/kept?source=89) |
 | 88 | [Japan — MHLW, 標準的な健診・保健指導プログラム (令和６年度版) · 2024](https://kennet.mhlw.go.jp/information/information/policy/metabolic.html) | 0 |

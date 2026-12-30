@@ -1050,10 +1050,12 @@ HEADINGS = {
 }
 
 
-def exclusions(cat, *, through=None):
+def exclusions(cat, *, through=None, extra=None):
     """Reject stale examples at build time, including a change in just one sex."""
     chapters = {}
     examples = dict(EXAMPLES)
+    for slug, rows in (extra or {}).items():
+        examples[slug] = [*examples[slug], *rows]
     if through is None:
         examples["panel"] = panel_examples(cat)
     for step, (_, slug) in enumerate(STEPS, 1):

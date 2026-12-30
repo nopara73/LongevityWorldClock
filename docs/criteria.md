@@ -4,16 +4,16 @@ Each row links to the rule and its evidence. Until Step 2 we count individual na
 
 | Step | Men | Women | Retained |
 |---|---:|---:|---:|
-| [1. Inventory all the ways a human being can be measured](inventory.md) | — | — | 4,289 |
-| [2. Decide what qualifies as a biomarker](filters.md) | — | — | 2,434 |
-| [3. Eliminate measurements that require chronological age](age-dependency.md) | — | — | 2,331 |
-| [4. Eliminate measurements of personal history](personal-history.md) | — | — | 2,296 |
-| [5. Eliminate measurements of progression](progression.md) | — | — | 2,259 |
-| [6. Eliminate measurements of volition](behavior.md) | — | — | 1,974 |
-| [7. Eliminate practically immutable measurements](modifiability.md) | — | — | 1,663 |
-| [8. Eliminate inaccessible measurements](access.md) | — | — | 455 |
-| [9. Require a recommended use](recognition.md) | — | — | 345 |
-| [10. Require a dedicated systematic review or meta-analysis](reviews.md) | — | — | 239 |
+| [1. Inventory all the ways a human being can be measured](inventory.md) | — | — | 4,301 |
+| [2. Decide what qualifies as a biomarker](filters.md) | — | — | 2,446 |
+| [3. Eliminate measurements that require chronological age](age-dependency.md) | — | — | 2,343 |
+| [4. Eliminate measurements of personal history](personal-history.md) | — | — | 2,308 |
+| [5. Eliminate measurements of progression](progression.md) | — | — | 2,271 |
+| [6. Eliminate measurements of volition](behavior.md) | — | — | 1,986 |
+| [7. Eliminate practically immutable measurements](modifiability.md) | — | — | 1,675 |
+| [8. Eliminate inaccessible measurements](access.md) | — | — | 466 |
+| [9. Require a recommended use](recognition.md) | — | — | 356 |
+| [10. Require a dedicated systematic review or meta-analysis](reviews.md) | — | — | 242 |
 | [11. Acquire age and mortality data](surveys.md) | 161 | 159 | 161 |
 | [12. Require predictive value for mortality](screen.md) | 101 | 106 | 116 |
 | [13. Exclude conflicts with recommendations](direction.md) | 62 | 66 | 75 |

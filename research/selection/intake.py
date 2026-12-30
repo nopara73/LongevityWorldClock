@@ -12,6 +12,7 @@ from research import guidelines
 from research.review import digest
 
 from .corpus import ACTIVE, ALSO, BEACHBODY, BHF, HERE, profiles, rows
+from .inbody import estimates
 from .reviewer import read
 
 
@@ -67,8 +68,10 @@ def additions(c):
             gates[step - 1] = dict(
                 allow=allow, reason=reason, source=r.get("review") if step == 10 else page["url"]
             )
+            if step == 9 and allow:
+                gates[8]["doc"] = page.get("doc", 78)
         c["metrics"][k] = dict(**item, exit=r["loss"] - 1, decisions=gates)
-    return records
+    return records + list(estimates(c))
 
 
 def intake(tests):
@@ -108,14 +111,24 @@ def intake(tests):
                 states.append(dict(metric=k, allow=prior, matched_pages=matches))
         current = {k for k in current if c["metrics"][k]["decisions"][j]["allow"]}
         counts.append(len(current))
-    assert current == {r["metric"] for r in decisions if r.get("step10", {}).get("allow")}
-    linked = {
-        (r["metric"], v["sex"])
-        for r in decisions
-        if r["metric"] in current
-        for v in r["step11"]["by_sex"]
-        if v["available"]
-    }
+    # A new protocol can reach the data search without joining the mortality tests.
+    # Reconcile the entire Step 11 ledger, including both negative sex decisions.
+    availability = {d["metric"]: d["step11"] for d in decisions if d.get("step10", {}).get("allow")}
+    for d in discovered:
+        k = d["metric"]
+        m = c["metrics"][k]
+        if 8 in m["decisions"]:
+            rec = m["decisions"][8]
+            assert not rec["allow"] or rec["doc"] in ACTIVE
+        if "availability" in m:
+            assert k not in availability
+            availability[k] = m["availability"]
+    assert current == availability.keys()
+    for k, a in availability.items():
+        assert a["metric"] == k and [v["sex"] for v in a["by_sex"]] == [1, 2]
+        for v in a["by_sex"]:
+            assert v["metric"] == k and v["available"] == (v["total"] > 0)
+    linked = {(k, v["sex"]) for k, a in availability.items() for v in a["by_sex"] if v["available"]}
     assert linked == set(tests)
     entries = [dict(raw=c["raw"][d["raw"]], result=c["metrics"][d["metric"]]) for d in discovered]
     return dict(

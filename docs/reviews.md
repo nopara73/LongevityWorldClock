@@ -10,7 +10,7 @@ A review could answer a different question from ours. [Erythrocyte sedimentation
 
 [Review decisions and citations](https://nopara73.github.io/LongevityWorldClock/curves/#step-10)
 
-Of 345 measurements, **[239 passed](https://nopara73.github.io/LongevityWorldClock/curves/#step-10/kept)** and [106 fell out](https://nopara73.github.io/LongevityWorldClock/curves/#step-10/lost).
+Of 356 measurements, **[242 passed](https://nopara73.github.io/LongevityWorldClock/curves/#step-10/kept)** and [114 fell out](https://nopara73.github.io/LongevityWorldClock/curves/#step-10/lost).
 
 ## Painful losses
 
@@ -30,5 +30,8 @@ Of 345 measurements, **[239 passed](https://nopara73.github.io/LongevityWorldClo
 | [Pull-up count](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#test/58) | A climbing review listed studies of pull-ups without a dedicated synthesis. |
 | [VO₂max calculated from the Cooper run](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#test/6693) | We found reviews of running distance but couldn’t verify one dedicated to the conversion. |
 | [Three-word delayed recall](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#test/6687) | Reviews of dementia screens assessed the combined score. We found no dedicated analysis of this item. |
+| [InBody Dial H20N body fat percentage](https://nopara73.github.io/LongevityWorldClock/curves/#m7601) | The H20N was one of fifteen devices in a validation study. That was a single experiment. We found no systematic review evaluating its body fat percentage. |
+| [InBody Dial H20N skeletal muscle mass](https://nopara73.github.io/LongevityWorldClock/curves/#m7604) | We found no dedicated systematic review of the H20N skeletal muscle estimate. The comparison of fifteen devices evaluated body fat percentage. |
+| [InBody 770S body fat percentage](https://nopara73.github.io/LongevityWorldClock/curves/#m7600) | The review covered the six-frequency 770. The 770S uses five frequencies. We found no dedicated systematic review of its body fat percentage. |
 
 [Next → Acquire age and mortality data](surveys.md)

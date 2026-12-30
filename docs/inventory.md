@@ -6,17 +6,17 @@ Starting with a single database leaves that choice to the people who designed it
 
 We searched population surveys, clinical recommendations, laboratory catalogues, fitness tests, consumer devices and research studies. Just two families, [genetic variants](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#entry/100001) and [DNA methylation](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#entry/100005), account for [roughly 1.2 billion possible readings](coverage.md#how-big-are-the-groups-we-considered-together).
 
-**[Explore the complete inventory →](https://nopara73.github.io/LongevityWorldClock/curves/#inventory)** · [1,179 entries found in later steps](https://nopara73.github.io/LongevityWorldClock/curves/#inventory/backfilled) · [Suggest a missing metric](https://github.com/nopara73/LongevityWorldClock/issues/new)
+**[Explore the complete inventory →](https://nopara73.github.io/LongevityWorldClock/curves/#inventory)** · [1,191 entries found in later steps](https://nopara73.github.io/LongevityWorldClock/curves/#inventory/backfilled) · [Suggest a missing metric](https://github.com/nopara73/LongevityWorldClock/issues/new)
 
 | Largest categories | Individual entries |
 |---|---:|
-| [Body composition](https://nopara73.github.io/LongevityWorldClock/curves/#inventory/individual?category=Body%20composition) | 482 |
+| [Body composition](https://nopara73.github.io/LongevityWorldClock/curves/#inventory/individual?category=Body%20composition) | 494 |
 | [Sensory and oral](https://nopara73.github.io/LongevityWorldClock/curves/#inventory/individual?category=Sensory%20and%20oral) | 267 |
 | [Cardiovascular](https://nopara73.github.io/LongevityWorldClock/curves/#inventory/individual?category=Cardiovascular) | 257 |
 | [Environmental and exposure](https://nopara73.github.io/LongevityWorldClock/curves/#inventory/individual?category=Environmental%20and%20exposure) | 226 |
 | [Immune and inflammation](https://nopara73.github.io/LongevityWorldClock/curves/#inventory/individual?category=Immune%20and%20inflammation) | 186 |
 | [Clinical chemistry](https://nopara73.github.io/LongevityWorldClock/curves/#inventory/individual?category=Clinical%20chemistry) | 170 |
-| [All 91 categories](https://nopara73.github.io/LongevityWorldClock/curves/#inventory/individual) | **4,289** |
+| [All 91 categories](https://nopara73.github.io/LongevityWorldClock/curves/#inventory/individual) | **4,301** |
 
 The table counts individual entries. Another [97 rows](https://nopara73.github.io/LongevityWorldClock/curves/#inventory/families) cover whole families. For instance, the same rule excludes every inherited variant because your genotype stays fixed. For [blood chemistry](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#entry/100042), each test needs its own decision.
 

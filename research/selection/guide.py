@@ -3,7 +3,10 @@
 from functools import lru_cache
 from types import SimpleNamespace
 
+from lwc.display import named_rows
 from paper import guide, ledger
+from paper import study as published
+from paper.exclusions import Example
 from paper.metadata import CALCULATOR
 from paper.steps import GROUPS, STEPS
 from research import guidelines
@@ -29,25 +32,30 @@ def current():
 
     evidence = SimpleNamespace(rows=set(map(tuple, results["steps"]["11"]["pairs"])), count=count)
     study = guidelines.assemble(evidence)
+    published.label_cohorts(study.cohorts, published.dataset("participation"))
+    study.availability = named_rows(study.availability)
     c = study.catalogue
     register(c)
     assert digest(c["docs"]) == early["documents"]
     extra = additions(c)
     keys = {v["metric"] for v in extra}
-    assert keys == {v["result"]["metric"] for v in early["new"]}
+    study.extra = {v["result"]["metric"]: v["result"] for v in early["new"]}
+    assert keys == study.extra.keys()
     for v in extra:
         k = v["metric"]
         r = c["raw"][v["raw"]]
-        r["domain"] = c["raw"][c["metrics"][r["parents"][0]]["raw"]]["domain"]
-        rec = c["metrics"][k]["decisions"].get(8)
-        if rec and rec["allow"]:
-            assert r["origin"] == "Source 78"
-            rec["doc"] = 78
+        if "domain" not in r:
+            r["domain"] = c["raw"][c["metrics"][r["parents"][0]]["raw"]]["domain"]
+        m = c["metrics"][k]
+        if "availability" in m:
+            study.availability.append(m["availability"])
     sc = study.screen
     for name in ("later_candidates", "raw", "inventory_rows", "expanded", "represented_seeds"):
         sc[name] += len(extra)
     sc["decisions"]["retain"] += len(extra)
     sc["rounds"] = counts
+    sc["ids"] = sorted(k for k, m in c["metrics"].items() if m["exit"] >= 10)
+    assert len(sc["ids"]) == len(study.availability) == counts[9]
     sc["documents"] = len(c["docs"])
     study.survivors = [count(i)["either"] for i in range(1, 15)]
     study.sex_counts["r13"] = count(14)
@@ -63,6 +71,10 @@ def current():
 def link(target):
     route = target.split("#", 1)[1]
     key = route.partition("?")[0]
+    if key.startswith("test/"):
+        k = int(key.split("/")[1])
+        if k in current().extra:
+            return SITE + f"#m{k}"
     if key in (
         "inventory",
         "inventory/individual",
@@ -70,7 +82,8 @@ def link(target):
         "inventory/families",
         "step-2/kept",
         "step-10",
-    ) or key in {f"step-{i}/{action}" for i in range(3, 11) for action in ("lost", "kept")}:
+        "step-11",
+    ) or key in {f"step-{i}/{action}" for i in range(3, 12) for action in ("lost", "kept")}:
         return SITE + "#" + route
     return target
 
@@ -78,8 +91,25 @@ def link(target):
 def chapters():
     study = current()
     info = dict(version=read("hold.json")["clock"])
-    pages = guide.guide(info, study, selection_link=link)
+    losses = {
+        "access": [7596],
+        "reviews": [7601, 7604, 7600],
+        "surveys": [7593, 7594, 7595],
+    }
+    highlights = {}
+    for slug, ids in losses.items():
+        highlights[slug] = []
+        for k in ids:
+            item = study.extra[k]
+            reason = (
+                item["availability"]["note"]
+                if "availability" in item
+                else item["decisions"][str(item["exit"])]["reason"]
+            )
+            highlights[slug].append(Example(k, item["name"], reason))
+    pages = guide.guide(info, study, selection_link=link, extra_losses=highlights)
     pages["docs/criteria.md"] = ledger.criteria(study, selection=True)
+    pages["docs/data-search.md"] = ledger.search(study, info, selection_link=link)
     return pages
 
 
@@ -87,7 +117,7 @@ def dataset():
     study = current()
     c = study.catalogue
     raw, measurements = [], []
-    new = {v["result"]["metric"]: v["result"] for v in read("entry.json")["new"]}
+    new = study.extra
     for i, r in sorted(c["raw"].items()):
         later = bool(
             r.get("backfill")
@@ -108,11 +138,11 @@ def dataset():
         if m["exit"] == 1:
             continue
         measurements.append(
-            [k, m["name"], min(m["exit"] + 1, 11), m["decisions"].get(8, {}).get("doc"), m["raw"]]
+            [k, m["name"], min(m["exit"] + 1, 12), m["decisions"].get(8, {}).get("doc"), m["raw"]]
         )
     assert sum(not r[3] for r in raw) == study.survivors[0]
     assert sum(r[4] for r in raw) == study.screen["backfilled"] + study.screen["later_candidates"]
-    for i in range(2, 11):
+    for i in range(2, 12):
         assert sum(m[2] > i for m in measurements) == study.survivors[i - 1]
     return dict(
         steps=[
@@ -121,6 +151,6 @@ def dataset():
         ],
         raw=raw,
         measurements=measurements,
-        extra=new,
+        extra=sorted(new),
         **paths(c),
     )

@@ -12,7 +12,7 @@ from .steps import FILTERS, STEPS, TITLES
 from .study import LABELS, SIDES, ranking_summary, signed
 
 
-def guide(info, study, *, screening=None, selection_link=None):
+def guide(info, study, *, screening=None, selection_link=None, extra_losses=None):
     """One source for both the pinned screening and integrated publication."""
     complete = screening is None
     if complete:
@@ -71,7 +71,7 @@ def guide(info, study, *, screening=None, selection_link=None):
 
     files = {}
     c = study.catalogue
-    highlights = exclusions.exclusions(c, through=11)
+    highlights = exclusions.exclusions(c, through=11, extra=extra_losses)
     cnt = study.screen["rounds"]
     bysex = {9: {"either": cnt[9]}, **{i: study.sex_counts["r" + str(i)] for i in (10, 11, 12)}}
     individuals = [x for x in c["raw"].values() if "family" not in x]
@@ -319,9 +319,6 @@ def guide(info, study, *, screening=None, selection_link=None):
     """,
     )
 
-    if selection_link:
-        return files
-
     def age_row(i, title):
         r = bysex[i]
         m, w = (link(f"r{i}/kept?sex={s}", r[s]) for s in SIDES)
@@ -377,6 +374,9 @@ def guide(info, study, *, screening=None, selection_link=None):
     """,
         directory=study_table(study),
     )
+
+    if selection_link:
+        return files
 
     section("behavior-review", behavior.report(study, c, link, complete=complete))
     section("routes", routes.report(study, c, link))

@@ -16,7 +16,7 @@ We kept close calls when we could identify a practical way to get the result. We
 
 [How to obtain each reading](routes.md) · [Close calls and gaps in the evidence](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#step-8/uncertain)
 
-Of 1,663 measurements, **[455 passed](https://nopara73.github.io/LongevityWorldClock/curves/#step-8/kept)** and [1,208 fell out](https://nopara73.github.io/LongevityWorldClock/curves/#step-8/lost).
+Of 1,675 measurements, **[466 passed](https://nopara73.github.io/LongevityWorldClock/curves/#step-8/kept)** and [1,209 fell out](https://nopara73.github.io/LongevityWorldClock/curves/#step-8/lost).
 
 ## Painful losses
 
@@ -54,5 +54,6 @@ Of 1,663 measurements, **[455 passed](https://nopara73.github.io/LongevityWorldC
 | [Mean gum attachment loss](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#test/1771) | A routine dental visit rarely yields measurements at all the specified sites. |
 | [White blood cell telomere length](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#test/1285) | The exact assay requires specialized DNA testing. |
 | [Leg press power per kilogram](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#test/7182) | A standard gym can provide the weight lifted but usually cannot measure the velocity of the lift. |
+| [InBody 320 body fat percentage](https://nopara73.github.io/LongevityWorldClock/curves/#m7596) | We found the 320 in a university equipment catalogue. We could not verify routine public access to that model. A scan on a different InBody device can give a different percentage. |
 
 [Next → Require a recommended use](recognition.md)

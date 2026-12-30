@@ -8,7 +8,7 @@ That distinction can be surprisingly narrow. A dentist can count [teeth that hav
 
 History can enter a score through a single ingredient. The American Heart Association’s [Life’s Essential 8](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#test/6707) gives former smokers different scores depending on [how long ago they quit](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#test/7559). We excluded the total and assessed readings such as blood pressure separately.
 
-Of 2,331 measurements, **[2,296 passed](https://nopara73.github.io/LongevityWorldClock/curves/#step-4/kept)** and [35 fell out](https://nopara73.github.io/LongevityWorldClock/curves/#step-4/lost).
+Of 2,343 measurements, **[2,308 passed](https://nopara73.github.io/LongevityWorldClock/curves/#step-4/kept)** and [35 fell out](https://nopara73.github.io/LongevityWorldClock/curves/#step-4/lost).
 
 ## Painful losses
 

@@ -558,28 +558,12 @@ function listPage(step, view, query) {
             .map((r) => {
                 const [id, name] = r;
                 const metric = raw ? r[5][0] : id;
-                const extra = guide.extra[metric];
+                const extra = guide.extra.includes(metric);
                 const via = raw ? "entry/" : "test/";
-                const disposition = raw ? "" : r[2] <= 10 ? " · Out at Step " + r[2] : " · Reached Step 11";
-                const detail = extra
-                    ? "<details><summary>Decisions</summary>" +
-                      Object.entries(extra.decisions)
-                          .map(
-                              ([j, d]) =>
-                                  '<p><a href="' +
-                                  esc(d.source || extra.decisions[2].source) +
-                                  '">Step ' +
-                                  (Number(j) + 1) +
-                                  " ↗</a> · " +
-                                  esc(d.reason) +
-                                  "</p>",
-                          )
-                          .join("") +
-                      "</details>"
-                    : "";
-                const labels = raw ? "" : r[3] && step >= 9 ? " · Source " + r[3] : "";
+                const disposition = raw ? "" : r[2] <= 11 ? " · Out at Step " + r[2] : " · Linked data";
+                const labels = step === 9 && r[3] ? " · Source " + r[3] : "";
                 const more = extra
-                    ? '<a href="' + esc(extra.decisions[2].source) + '">Source ↗</a>'
+                    ? '<a href="#' + (raw ? "raw" : "m") + id + '">Decisions →</a>'
                     : '<a href="' + reader + "#" + via + id + '">Evidence ↗</a>';
                 const inspect = index.has(metric) ? '<a href="#m' + metric + '">Curve →</a>' : "";
                 return (
@@ -592,9 +576,7 @@ function listPage(step, view, query) {
                     '</small></div><div class="trail">' +
                     more +
                     inspect +
-                    "</div>" +
-                    detail +
-                    "</div>"
+                    "</div></div>"
                 );
             })
             .join("");
@@ -607,7 +589,7 @@ function navigate() {
     const [address, params] = location.hash.slice(1).split("?");
     const path = address.replace(/\/hr$/, "");
     const list = path.match(
-        /^(inventory|step-(?:[2-9]|10))(?:\/(kept|lost|all|individual|backfilled|families))?$/,
+        /^(inventory|step-(?:[2-9]|10)|step-11(?!\/kept))(?:\/(kept|lost|all|individual|backfilled|families))?$/,
     );
     const id = path.match(/^m(\d+)$/)?.[1],
         entry = path.match(/^(raw|group)(\d+)$/);
@@ -667,7 +649,8 @@ function navigate() {
     mode.view = address.endsWith("/hr") || path === "hazards" ? "hr" : "score";
     mode.period = "whole";
     el("search").value = "";
-    el("group").value = "0";
+    const sex = new URLSearchParams(params).get("sex");
+    el("group").value = sex === "men" ? "1" : sex === "women" ? "2" : "0";
     changeView();
 }
 buildIndex();

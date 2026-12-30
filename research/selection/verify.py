@@ -128,6 +128,20 @@ def selection_checks(early, r):
     (estimate,) = [x for x in early["new"] if x["raw"]["urls"] == [BEACHBODY]]
     assert estimate["raw"]["parents"] == [447] and estimate["result"]["exit"] == 2
     pairs = {int(k): set(map(tuple, x["pairs"])) for k, x in r["steps"].items()}
+    devices = {
+        row["result"]["metric"]: row["result"]
+        for row in early["new"]
+        if "device_protocol" in row["raw"]
+    }
+    assert {k for k, m in devices.items() if m["exit"] == 7} == {7596}
+    assert {k for k, m in devices.items() if "availability" in m} == {7593, 7594, 7595}
+    assert not devices.keys() & {k for k, _ in pairs[11]}
+    for k, m in devices.items():
+        assert m["decisions"][2]["allow"]
+        if k != 7596:
+            assert m["decisions"][8]["doc"] == (73 if k in {7601, 7604} else 24)
+        for v in m.get("availability", {}).get("by_sex", []):
+            assert not v["available"] and v["total"] == 0 and not v["waves"]
     assert pairs[14] <= pairs[13] <= pairs[12] <= pairs[11]
     cases = {(d["metric"], d["sex"]): d for d in r["comparisons"]}
     assert cases.keys() == pairs[12]
@@ -255,6 +269,8 @@ def verify():
         assert (name, raw_id) == (m["name"], m["raw"])
         assert len(trail) == min(10, m["exit"])
         assert all(g["notes"][i][0] for i in trail)
+        if k in g["extra"]:
+            assert all(url.count("#") <= 1 for i in trail for url in g["notes"][i][1:])
     assert {k for k, m in catalogue["metrics"].items() if m["exit"] == 11} == {
         item["k"] for item in data["items"]
     }
