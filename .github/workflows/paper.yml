@@ -63,10 +63,10 @@ jobs:
           set -euo pipefail
           ruff check research/selection
           ruff format --check research/selection
-          node --check research/selection/atlas.js
           export LWC_GP="$RUNNER_TEMP/gp.so"
           cc -std=c11 -O3 -ffp-contract=off -shared -fPIC -o "$LWC_GP" research/selection/gp.c -lm
           python -m research.selection.verify
+          node research/selection/guide_checks.cjs
           git diff --exit-code
           jq -er 'to_entries[] | select(.key!="through") | "\(.key)=\(.value)"' research/selection/hold.json >> "$GITHUB_OUTPUT"
           echo "atlas=$(sha256sum output/selection/index.html | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"

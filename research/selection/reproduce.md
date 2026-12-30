@@ -16,6 +16,16 @@ python -m research.selection.verify
 
 Open `output/selection/index.html` in a browser. The file works offline. Checks include the fast solver against dense covariance calculations, the constrained fit against enumerating every split on small examples, the source register and screening identities, the Step 12 multiplicity calculations, the geometry of every stored score, each frozen request against both responses and both Step 14 correction families. The input tests use the per-protocol statistics in [the released paired observations summary](../../studies/variation/step14.jsonl). The public replay requires neither model access nor participant data.
 
+## Reconstruct the hazard ratios
+
+With the same development files and `LWC_DATA` as below, write a fresh aggregate file to an unused path.
+
+```sh
+python -m research.selection.hazards output/hazards.jsonl
+```
+
+Compare with [hazards.jsonl](hazards.jsonl) by metric and sex. Compare floating-point values with numerical tolerance across platforms. Each row records the window, counts, reference, spline coefficients and covariance of the two measurement coefficients, a shared fit identifier or the reason estimation failed. The early and late fits share the full-period spline basis. The public replay checks identities, windows, intervals, timing tests and their correction. It also checks the likelihood and uncertainty against explicit risk sets and independent perturbations of sampling-unit weights. No clock training is involved.
+
 ## Reconstruct the curves
 
 Follow [the data procedure](../reproduce.md) to obtain the same development files. Set `LWC_DATA` to the data root. Reuse the accepted monthly association statistics in [screening.json](../results/screening.json). Obtain scores in a fresh directory.

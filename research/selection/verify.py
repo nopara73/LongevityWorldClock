@@ -7,7 +7,7 @@ import numpy as np
 
 from research.review import compact
 
-from . import atlas, gp, guide, report
+from . import atlas, gp, guide, hazard_checks, report
 from .collect import relative_fat, tests
 from .conflicts import decide, overlap, shared
 from .corpus import ACTIVE, BEACHBODY, HERE
@@ -242,10 +242,26 @@ def verify():
     hold = read("hold.json")
     assert hold["through"] == r["through"] == 14 and r["edition"] == hold["clock"]
     data = atlas.dataset()
+    hazard_checks.verify(ts, cc, data)
     counts = early["counts"] + [r["steps"][str(i)]["count"][2] for i in range(11, 15)]
     assert [row[2] for row in data["guide"]["steps"]] == counts
     raw_ids = {row[0] for row in data["guide"]["raw"]}
     assert all(m[4] in raw_ids for m in data["guide"]["measurements"])
+    g = data["guide"]
+    assert g["records"].keys() == raw_ids
+    catalogue = guide.current().catalogue
+    for k, m in catalogue["metrics"].items():
+        name, raw_id, trail, _ = g["paths"][k]
+        assert (name, raw_id) == (m["name"], m["raw"])
+        assert len(trail) == min(10, m["exit"])
+        assert all(g["notes"][i][0] for i in trail)
+    assert {k for k, m in catalogue["metrics"].items() if m["exit"] == 11} == {
+        item["k"] for item in data["items"]
+    }
+    assert all(group in raw_ids for _, group, _, _ in g["grouped"].values())
+    assert all(set(r[1]) <= g["paths"].keys() for r in g["records"].values())
+    assert 84 in g["records"][9051][1] and 97 in g["records"][9057][1]
+    assert 87 in g["records"][9297][1]
     repo = HERE.parents[1]
     readme = (repo / "README.md").read_text("utf8")
     assert f"[Interactive Guide]({guide.SITE}#guide)" in readme.splitlines()[2]

@@ -36,6 +36,10 @@ def report(data):
     t = res["steps"]
     counts = early["counts"]
     curves = [s for r in idx.values() for s in r["sexes"] if s.get("x")]
+    hazards = [s["hr"] for r in idx.values() for s in r["sexes"] if "hr" in s]
+    estimated = [h for h in hazards if "beta" in h]
+    examined = sum("q" in h for h in estimated)
+    changed = sum(h.get("q", 1) < 0.05 for h in estimated)
     decisions = Counter(x["decision"] for x in res["tests"]["rows"])
     previous = read("prior.json")
     comparison = (
@@ -82,7 +86,7 @@ def report(data):
     lines = [
         "# Biomarker curves before clock fitting",
         "",
-        f"**[Explore all {t['14']['count'][2]} finalists →]({SITE}#step-14/kept)** · [Every decision](decisions.md) · [Methods](methods.md) · [Sources](sources.md)",
+        f"**[Find a biomarker]({SITE}#guide)** · [All {t['14']['count'][2]} finalists]({SITE}#step-14/kept) · [Every decision](decisions.md) · [Methods](methods.md) · [Sources](sources.md)",
         "",
         f"{t['14']['count'][0]} biomarkers qualify for men and {t['14']['count'][1]} for women. This investigation stops before fitting either clock. The [published equations and calculator](../../README.md) still use {res['edition']}.",
         "",
@@ -148,6 +152,8 @@ def report(data):
     )
     lines += [
         f"Of {len(retained(11))} sex-specific entries, {len(curves)} have fitted scores. Only improvements within measured values count. A capacity such as [grip strength]({SITE}#m53) stops earning credit at the plateau ({value(53, 1):.1f} kgf in men and {value(53, 2):.1f} kgf in women). The plateau continues beyond the strongest grip. A fitted minimum is not a treatment target.",
+        "",
+        f"**[Supplementary hazard ratios and 95% confidence intervals]({SITE}#hazards).** We attempted all {len(idx)} biomarkers entering Step 12. We could estimate {len(estimated)} of {len(hazards)} sex-specific curves. The guide gives the reason for each missing estimate. Of the {examined} curves we could compare across halves of follow-up, {changed} differed after multiple testing. These [comparisons](methods.md#hazard-ratios) play no part in selection.",
         "",
         "### Painful losses",
         "",

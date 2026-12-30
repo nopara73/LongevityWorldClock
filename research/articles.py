@@ -234,6 +234,10 @@ These associations come from the people we used to fit the curves. They can refl
 
 [Results for every biomarker](../research/decisions.md) · [Study dates and follow-up](../research/follow-up.md)
 
+#### Hazard ratios
+
+For another way to read the [grip results](https://nopara73.github.io/LongevityWorldClock/curves/#m53/hr), compare each reading with the median for that sex. The [interactive guide](https://nopara73.github.io/LongevityWorldClock/curves/#hazards) shows age-adjusted hazard ratios and 95% confidence intervals wherever we could estimate them. We fit these [separately](../research/selection/methods.md#hazard-ratios). They play no part in deciding which biomarkers pass.
+
 #### Scoring uncertain estimates
 
 The survival curve gives us an estimate and a measure of its uncertainty. Two grip readings could have the same estimated loss of time, but one might be based on much less information.

@@ -1,6 +1,6 @@
 # Biomarker curves before clock fitting
 
-**[Explore all 53 finalists →](https://nopara73.github.io/LongevityWorldClock/curves/#step-14/kept)** · [Every decision](decisions.md) · [Methods](methods.md) · [Sources](sources.md)
+**[Find a biomarker](https://nopara73.github.io/LongevityWorldClock/curves/#guide)** · [All 53 finalists](https://nopara73.github.io/LongevityWorldClock/curves/#step-14/kept) · [Every decision](decisions.md) · [Methods](methods.md) · [Sources](sources.md)
 
 45 biomarkers qualify for men and 48 for women. This investigation stops before fitting either clock. The [published equations and calculator](../../README.md) still use v2026-12-29.1.
 
@@ -45,6 +45,8 @@ A biomarker counts once in the last column if it qualifies in either sex. The sa
 | 14 · Repeatable, including inputs | 45 | 48 | 53 |
 
 Of 320 sex-specific entries, 296 have fitted scores. Only improvements within measured values count. A capacity such as [grip strength](https://nopara73.github.io/LongevityWorldClock/curves/#m53) stops earning credit at the plateau (45.2 kgf in men and 34.4 kgf in women). The plateau continues beyond the strongest grip. A fitted minimum is not a treatment target.
+
+**[Supplementary hazard ratios and 95% confidence intervals](https://nopara73.github.io/LongevityWorldClock/curves/#hazards).** We attempted all 161 biomarkers entering Step 12. We could estimate 285 of 320 sex-specific curves. The guide gives the reason for each missing estimate. Of the 269 curves we could compare across halves of follow-up, 26 differed after multiple testing. These [comparisons](methods.md#hazard-ratios) play no part in selection.
 
 ### Painful losses
 

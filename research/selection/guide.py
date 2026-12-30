@@ -10,6 +10,7 @@ from research import guidelines
 from research.review import digest
 
 from .intake import additions, register
+from .paths import paths
 from .reviewer import read
 
 SITE = CALCULATOR + "curves/"
@@ -121,4 +122,5 @@ def dataset():
         raw=raw,
         measurements=measurements,
         extra=new,
+        **paths(c),
     )

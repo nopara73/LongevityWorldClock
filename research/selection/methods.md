@@ -1,6 +1,6 @@
 # How to read the curves
 
-The [atlas](https://nopara73.github.io/LongevityWorldClock/curves/) compares the score in [v2026-12-29.1](https://github.com/nopara73/LongevityWorldClock/releases/tag/v2026-12-29.1) with the proposed score. Each line starts from its own best measured score as zero. Hover or touch to compare the lines at the same reading. A dashed line is an extrapolation. Changing the view cannot affect selection.
+[Find a biomarker](https://nopara73.github.io/LongevityWorldClock/curves/#guide) by name or abbreviation. Select a numbered step to see the decision. For biomarkers that reached Step 12, switch between **Score** and **Hazard ratio**. To compare the score with [the published version](https://github.com/nopara73/LongevityWorldClock/releases/tag/v2026-12-29.1), select **Compare published score**. Each score starts at zero at its own best measured value. Dashed lines show extrapolation.
 
 The vertical axis is a score expressed in months. It combines predicted months lost within a fixed follow-up window with uncertainty. A difference of one point does **not** mean that an intervention adds a month of life. Windows and scales differ by biomarker and sex.
 
@@ -37,6 +37,20 @@ The reference for the variance is the fitted sample mean. A common vertical shif
 For a [capacity test](protocol.py), the instructions define which end represents better performance. The plateau begins at the first best reading in performance order under the bounded root-mean-square pilot score. We hold the mean and the uncertainty constant beyond it, recompute the population contrast using the capped readings and enforce monotonicity toward that plateau. Maximum grip, forced volume and peak flow use the high end. Reaction time and the time for five chair rises use the low end. A ratio such as FEV₁/FVC can rise because the denominator fell, so it remains a state measurement.
 
 Two men's clotting fits each had 25 observations. The variance estimate reached a numerical boundary. We show no fitted direction for them. Prothrombin time met the association criterion but stopped at Step 13 because no stable score could be assessed. The international normalized ratio failed Step 12. Neither case enters the pool.
+
+## Hazard ratios
+
+In the [men’s grip data](https://nopara73.github.io/LongevityWorldClock/curves/#m53/hr), compare 30 kgf with the median of 43 kgf. The estimated hazard ratio is **2.09** (95% CI 1.74–2.51). Over 58 months, among men of the same age still alive at a given time, the fitted rate of death at 30 kgf was about twice that at 43 kgf. This says nothing about how much longer a person would live if they improved their grip.
+
+Enter a reading or move along the curve. The hollow point marks the median, where the ratio equals 1 by definition. The shaded band gives a pointwise 95% confidence interval. The vertical axis uses a log scale. The plot starts with the central 99% of readings. Select **Full measured range** to include the tails. Where the band goes off the chart, the readout still reports both limits.
+
+We fit [Cox regression with natural cubic splines](https://hbiostat.org/papers/aus24gra.pdf) directly to time to death. The score in months cannot be converted to a hazard ratio. We pooled the same development records separately by sex, using the Step 12 age spline, follow-up window and quantifiable measurements. We excluded delayed entry and unknown outcomes before the window ended. People known to survive the window contribute time up to its end. Where Step 12 found no estimable duration, we tried the longest whole month common to everyone with at least a month of potential follow-up. The guide labels these cases.
+
+The measurement spline has knots at the 0.5th, 50th and 99.5th percentiles, with straight tails. If knots coincide, we use the extremes and the median of the interior readings. The hazard fit can bend in either direction and has no scoring constraints. Relative fat mass reuses the waist-to-height fit on the equivalent scale. We use Breslow’s method for tied deaths and unweighted fits. To calculate the interval, we combine the influences of people sampled together, account for sampling strata and exponentiate the log hazard contrast plus or minus 1.96 standard errors.
+
+**Does the association change over time?** We also fit each half of the window separately. The second half starts with those still alive after the midpoint. Both halves use the full window’s knots and reference. A joint two-coefficient Wald test compares the curves, accounting for people and sampling units in both fits. We apply the Benjamini–Hochberg correction separately by sex, counting an unavailable comparison as p = 1 for correction only and counting equivalent scales once. A difference at 5% flags a potentially misleading full-period summary. Failure to detect one cannot establish proportional hazards.
+
+These are exploratory associations. The intervals condition on the selected window, knots and reference. They do not account for searching durations or cover the entire curve simultaneously. Few deaths, study differences and incomplete follow-up can distort estimates. Neither the hazard ratios nor the time comparisons affect any screening decision.
 
 ## Comparing scores with recommendations
 

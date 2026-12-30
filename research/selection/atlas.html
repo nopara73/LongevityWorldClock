@@ -114,17 +114,119 @@ footer{padding:16px 0 50px;color:var(--sub);font-size:14px}
 .gline details p{margin-bottom:8px}
 .gline .trail a+a{margin-left:8px}
 @media(max-width:640px){.gline{padding:12px;font-size:14px;gap:8px}.gline .label{gap:8px}.gline .total span{padding-left:3px}#guide .tools input{width:100%;max-width:100%}#guide .tools{gap:8px}.gline .trail{font-size:13px}}
+header{background:var(--bg);padding:0;color:var(--ink)}
+.top{border-bottom:1px solid var(--rule);padding:22px 0;letter-spacing:0;text-transform:none}
+.top .brand{color:var(--ink);display:flex;align-items:center;gap:10px;font-family:Georgia,serif;font-size:21px;text-decoration:none;letter-spacing:-.035em}
+.brand svg{width:30px;color:var(--accent)}
+.top nav{display:flex;gap:26px}
+nav a,.top a{color:var(--sub);text-decoration:none}
+nav a[aria-current],nav a:hover{color:var(--accent);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:7px}
+#heading{padding:8px 0 12px}
+#heading p,.stat{color:var(--sub)}
+.stat b{color:var(--ink)}
+#finder{max-width:824px;text-align:center;padding-bottom:45px}
+.hero{padding:clamp(48px,14vh,175px) 0 30px}
+.hero h1{font-size:clamp(39px,6vw,66px);letter-spacing:-.05em;margin:0 0 10px}
+.hero p{font-size:clamp(16px,2vw,19px);color:var(--sub)}
+.searchbox{padding:9px 10px 9px 24px;background:white;border:1px solid #c7d9d5;box-shadow:0 6px 24px #2247380c,0 2px 6px #22473808;border-radius:42px;display:flex;align-items:center;gap:15px}
+.searchbox:focus-within{border-color:#388477;box-shadow:0 0 0 3px #1783671c,0 6px 24px #2247380f}
+.searchbox input{background:none;outline:none;border:none;border-radius:0;flex:1;min-width:0;max-width:none;padding:0;font-size:20px;color:var(--ink)}
+.searchbox svg{width:24px;stroke:currentColor;stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round;color:var(--sub)}
+.searchbox button{background:var(--accent);border-radius:50%;padding:13px}
+.searchbox button:hover{background:#034b40}
+.searchbox button svg{color:white;width:21px}
+.examples,.browse{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:23px 0}
+.examples a,.browse a{text-decoration:none;font-size:14px}
+.examples a{border-radius:24px;color:var(--ink);padding:7px 14px;border:1px solid #d2dfdc;background:#fff9}
+.examples a:hover{border-color:var(--accent);color:var(--accent)}
+.browse{margin:68px auto 0;padding:19px 0;border-top:1px solid var(--rule);gap:10px 26px}
+.browse a:hover{text-decoration:underline}
+#suggest{text-align:left;margin-top:14px}
+#feedback{font-size:13px;color:var(--sub);margin:17px 14px 10px}
+#more{display:block;margin:10px auto;color:var(--accent)}
+#hits{background:white;border:1px solid var(--rule);border-radius:15px;overflow:hidden}
+#hits:empty{display:none}
+.hit{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:14px 18px;text-align:left;background:white;color:var(--ink);text-decoration:none;overflow-wrap:anywhere}
+.hit+.hit{border-top:1px solid var(--rule)}
+.hit:hover,.hit.selected,.hit:focus{background:#e7f5f0;outline-offset:-3px}
+.hit small{display:block;color:var(--sub);margin-top:2px}
+.hit b,.path b{font-weight:620}
+.end{font-size:13px;color:var(--sub);text-align:right;max-width:50%;white-space:pre-wrap;flex-shrink:0}
+.good{color:var(--accent)!important}
+.path,.record{padding:18px 22px;border-radius:15px;background:white;border:1px solid var(--rule);margin:6px 0 14px;overflow-wrap:anywhere}
+.pathHead,.rail,.toolbar,.toolbar label,.readout{display:flex;align-items:center;gap:10px}
+.pathHead{justify-content:space-between;margin-bottom:11px}
+.pathHead span,.record small{font-size:13px;color:var(--sub)}
+.rail{gap:4px;margin:5px 0}
+.rail span{width:65px;font-size:14px;font-weight:550}
+.rail button{min-width:0;flex:1;line-height:1;font-variant-numeric:tabular-nums;font-size:13px;padding:10px 0;border-radius:4px;color:#63797e;background:#f1f4f3;font-weight:500}
+.rail button:disabled{color:#798989;cursor:default}
+.rail button.ok{color:#095b4b;background:#d6f1e6}
+.rail button.stop{background:#964119;color:white;font-weight:700}
+.rail button[aria-pressed=true],.rail button:not(:disabled):hover{box-shadow:inset 0 0 0 2px var(--accent)}
+.rail button.stop[aria-pressed=true],.rail button.stop:hover{box-shadow:inset 0 0 0 2px #49220e}
+.findings{display:flex;margin-top:15px;gap:15px 36px}
+.finding{flex:1;font-size:14px}
+.finding b{color:#964119;display:block;margin-bottom:3px}
+#stepNote{font-size:14px;margin-top:16px;padding-top:14px;border-top:1px solid var(--rule)}
+#stepNote>a{display:block;font-weight:600;margin-bottom:6px}
+.cite{font-size:13px;margin:0 3px;white-space:nowrap}
+#guide .record h2{margin:8px 0}
+.record p{margin-top:6px}
+.toolbar{flex-wrap:wrap;padding:8px 0 12px}
+.toolbar label,.toolbar #count{font-size:13px;color:var(--sub);gap:6px}
+.toolbar input{min-width:0;width:auto;margin:0;accent-color:var(--accent)}
+#prior,#full{height:15px;width:15px}
+.legend i.band{border:0;background:#bbd6d1;height:10px}
+.legend a{margin-left:auto}
+.readout{border-block:1px solid var(--rule);padding:10px 0;margin:0 0 10px;justify-content:space-between;font-size:13px;color:var(--sub);font-variant-numeric:tabular-nums;flex-wrap:wrap}
+.readout input{min-width:0;max-width:none;width:92px;background:#f8fbfb;padding:5px 7px;color:var(--ink)}
+.readout b{font-size:16px;color:var(--accent);margin-right:5px}
+.timing{margin-top:9px}
+.timing strong,.clipping{color:#934517}
+.controls.single{position:static}
+
+#charts .title.compact{padding:12px 21px;font-size:14px;color:var(--sub)}
+@media(max-width:760px){
+.top{padding:17px 0;gap:8px}.top .brand{font-size:17px;gap:6px}.top nav{gap:12px}.brand svg{width:21px}
+.searchbox{padding:7px 8px 7px 16px;gap:10px}.searchbox input{font-size:17px}.searchbox button{padding:9px}
+.examples a,.browse a{font-size:13px}.examples a{padding:6px 10px}.browse{gap:10px 16px;margin-top:42px}
+.hero{padding:10vh 0 24px}.hit{padding:12px;font-size:14px}.end{max-width:40%;font-size:12px}
+.rail{display:grid;gap:2px;grid-template-columns:repeat(14,minmax(0,1fr))}
+.rail span{grid-column:1/-1;font-size:12px;margin-bottom:2px}
+.rail button{font-size:11px;padding:9px 0}.path,.record{padding:13px}
+.pathHead{margin-bottom:6px}.pathHead span{font-size:12px;text-align:right}
+.findings{flex-direction:column;gap:9px;margin-top:11px}.finding{font-size:13px}
+.toolbar{gap:6px}.toolbar button{font-size:13px}.toolbar label{margin:5px 0}.legend a{margin-left:0}
+.toolbar .tabs{width:100%}#guide h2{font-size:20px}#stats{display:none}
+}
+@media(max-width:420px){.top nav{gap:10px}.brand svg{display:none}.top .brand{font-size:16px}.top nav a{font-size:12px}}
+@media(max-width:355px){.top{flex-wrap:wrap}.top nav{gap:22px}}
+@media print{.top,.toolbar{display:none!important}#heading h1,#heading p{color:var(--ink)!important}}
 </style>
 </head>
 <body>
 <header><div class="frame">
-<div class="top">Longevity World Clock <a id="back" href="#guide">Interactive guide</a></div>
-<div class="line"><h1 id="page-title">Biomarker curves</h1><div id="stats" class="stat"></div></div>
-<p id="describe">Lower scores are better. The curves show months above each fitted minimum. Shading marks extrapolation. The minima are estimates, not health targets.</p>
+<div class="top"><a class="brand" href="#guide"><svg width="32" height="28" viewBox="0 0 32 28" aria-hidden="true"><path d="M1 14h7l4-10 6 20 5-14 2 4h6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/></svg>Longevity World Clock</a>
+<nav><a href="#guide" id="back">Search</a><a href="#steps">All steps</a><a href="#step-14/kept">Finalists</a></nav></div>
+<div id="heading"><div class="line"><h1 id="page-title">Biomarker curves</h1><div id="stats" class="stat"></div></div><p id="describe"></p></div>
 </div></header>
+<main id="finder" hidden>
+<div class="hero"><h1>Find a biomarker</h1>
+<p>See how far it got and why.</p></div>
+<div class="searchbox" role="search">
+<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+<input id="lookup" type="search" aria-label="Search the biomarker inventory" aria-controls="hits" placeholder="Name or abbreviation" autocomplete="off" spellcheck="false" maxlength="120" enterkeyhint="search">
+<button id="go" aria-label="Open first match"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+</div>
+<div id="suggest" hidden><div id="feedback" role="status"></div><div id="hits"></div><button id="more">Show more results ↓</button></div>
+<div id="ideas"><div class="examples"><a href="#m98">ApoB</a><a href="#m7">Blood pressure</a><a href="#m53">Grip strength</a><a href="#m85">Fasting glucose</a><a href="#m1125">CRP</a></div></div>
+<div class="browse"><a href="#inventory/individual">Inventory</a><a href="#step-11/kept">Score curves</a><a href="#hazards">Hazard ratios &amp; 95% CIs</a><a href="https://github.com/nopara73/LongevityWorldClock/blob/master/research/selection/methods.md">Methods ↗</a></div>
+</main>
 <main id="guide" hidden></main>
-<div id="filters" class="controls"><div class="frame">
-<div class="tools">
+<main id="journey" hidden></main>
+<div id="filters" class="controls" hidden><div class="frame">
+<div class="tools" id="many">
 <div id="subset"><select id="pool" aria-label="Choose a screening result">
 <option value="in">Step 14 · Finalists</option>
 <option value="kept">Step 13 · Kept</option>
@@ -133,18 +235,26 @@ footer{padding:16px 0 50px;color:var(--sub);font-size:14px}
 <option value="conflicts">Step 13 · Conflicts</option>
 <option value="combined">Step 13 · All combinations</option>
 <option value="inputs">Step 13 · Lost on inputs</option>
-<option value="out">All exclusions</option>
+<option value="out">Excluded by Step 14</option>
 <option value="change">Changes since release</option>
-<option value="all">All biomarkers</option>
+<option value="all">All Step 12 entrants</option>
 </select></div>
-<input type="search" id="search" placeholder="Find a biomarker" aria-label="Search biomarkers">
+<input type="search" id="search" placeholder="Filter these results" aria-label="Search biomarkers">
 <select id="group" aria-label="Sex"><option value="0">Both sexes</option><option value="1">Men</option><option value="2">Women</option></select>
-<div class="tabs" id="scale" aria-label="Horizontal scale"><button value="wide">Wide</button><button value="measured">Measured</button><button value="detail">Detail</button></div>
 </div>
-<div class="legend"><span><i class="old"></i>Published</span><span><i></i><i style="border-color:var(--alt);margin-left:-4px"></i>Proposed</span><span><i class="tail"></i>Extrapolated</span><span><i class="dot"></i>Measured minimum</span><span id="count" aria-live="polite"></span></div>
+<div class="toolbar">
+<div class="tabs" id="view" aria-label="Curve type"><button value="score">Score</button><button value="hr">Hazard ratio · 95% CI</button></div>
+<div class="tabs" id="scale" aria-label="Horizontal scale"><button value="wide">Wide</button><button value="measured">Measured</button><button value="detail">Detail</button></div>
+<label id="comparison"><input type="checkbox" id="prior"> Compare published score</label>
+<div class="tabs" id="period" aria-label="Follow-up period"><button value="whole">Full follow-up</button><button value="early">First half</button><button value="late">Second half</button></div>
+<label id="extent"><input type="checkbox" id="full"> Full measured range</label>
+<span id="count" aria-live="polite"></span>
+</div>
+<div class="legend" id="scores"><span><i></i><i style="border-color:var(--alt);margin-left:-4px"></i>Months above minimum · lower is better</span><span><i class="tail"></i>Extrapolated</span><span id="old" hidden><i class="old"></i>Published</span></div>
+<div class="legend" id="hazardLegend" hidden><span>1 = hazard at the median · above 1 means higher hazard of death</span><span><i class="band"></i>95% CI · log scale</span><a href="https://github.com/nopara73/LongevityWorldClock/blob/master/research/selection/methods.md#hazard-ratios">Methods ↗</a></div>
 </div></div>
-<main id="atlas"><div id="charts"></div><p id="empty" hidden>No matching biomarkers. <button id="reset">Clear filters</button></p>
-<footer>Scores are shown in months relative to each curve’s measured minimum. Follow-up varies by biomarker and sex. This review ends before clock fitting. The <a href="https://nopara73.github.io/LongevityWorldClock/">published calculator</a> uses the previous results.</footer>
+<main id="atlas" hidden><div id="charts"></div><p id="empty" hidden>No matching biomarkers. <button id="reset">Clear filters</button></p>
+<footer><span id="disclaimer"></span> Screening ends at Step 14. The <a href="https://nopara73.github.io/LongevityWorldClock/">published calculator</a> uses a separate set of results.</footer>
 </main>
 <script type="application/json" id="data">/* PAYLOAD */</script>
 <script>/* PLOTS */</script></body></html>

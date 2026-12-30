@@ -312,7 +312,11 @@ def evidence(item, k, s, unit, c, example):
 
 
 def dataset():
+    from .hazards import stored
+
     ts = tests()
+    hr = stored()
+    assert hr.keys() == ts.keys()
     cc = curves()
     result = read("results.json")
     info = {r["metric"]: r for r in rows(HERE.parent / "decisions-9-11.jsonl")}
@@ -339,9 +343,10 @@ def dataset():
             t = ts[pair]
             a = coords(cc[pair], t) if pair in cc else dict(gap="No estimable follow-up window.")
             a.update(
+                hr=hr[t.get("shared", k), s],
                 stage=12,
                 prior=pair in old,
-                q=t["q"],
+                q=t["q"] if t.get("p") is not None else None,
                 reason="Insufficient evidence to test."
                 if t.get("p") is None
                 else "The association did not pass the multiple-testing correction.",
@@ -361,6 +366,7 @@ def dataset():
                         parts=[idx[u]["name"] for u in item.get("inputs", [])],
                         repeatQ=item["q"],
                         pairs=(item.get("pooled") or {}).get("n"),
+                        reduction=(item.get("pooled") or {}).get("reduction"),
                     )
             row["sexes"].append(a)
         if any("x" in a for a in row["sexes"]):
@@ -390,7 +396,9 @@ def dataset():
 def render(folder=BASE, data=None):
     folder.mkdir(parents=True, exist_ok=True)
     template = (HERE / "atlas.html").read_text("utf8")
-    js = (HERE / "atlas.js").read_text("utf8")
+    js = '"use strict";\n' + "\n".join(
+        (HERE / file).read_text("utf8") for file in ("hazard.js", "lookup.js", "atlas.js")
+    )
     data = compact(data if data is not None else dataset()).replace("<", r"\u003c")
     (folder / "index.html").write_text(
         template.replace("/* PLOTS */", js).replace("/* PAYLOAD */", data), "utf8", newline="\n"
