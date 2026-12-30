@@ -1,6 +1,9 @@
-"""Evaluate the primary clock or a comparison score using only the standard library.
+"""Score a full or partial profile with the fixed mortality curves.
 
 Run python -m lwc.score --sex men --fields to see the exact input units.
+For Python use lwc.combined.score(lwc.combined.instrument(sex), readings).
+The functions below preserve the complete-panel interface for the archived
+primary and common comparisons, selected explicitly with --family on the CLI.
 """
 
 import argparse

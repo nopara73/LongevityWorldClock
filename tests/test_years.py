@@ -198,7 +198,18 @@ def test_complete_synthetic_profiles(side, floor, high):
         with pytest.raises(ValueError):
             biological_age(side, example | {key: 80})
     proc = subprocess.run(
-        [sys.executable, "-S", "-m", "lwc.score", "--sex", side, "--input", str(path)],
+        [
+            sys.executable,
+            "-S",
+            "-m",
+            "lwc.score",
+            "--family",
+            "primary",
+            "--sex",
+            side,
+            "--input",
+            str(path),
+        ],
         cwd=ROOT,
         capture_output=True,
         text=True,

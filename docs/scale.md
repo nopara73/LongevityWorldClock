@@ -54,7 +54,11 @@ Someone with an age-80 reference score $x$ contributes until the projected score
 
 ## Sensitivity to the projection
 
-[Compare three choices of starting age](sensitivity.md) for estimating the trend. The [masking study](risk-curves.md) separately tests how well the uncertainty estimates capture missing contributions in the personal score.
+[Compare three choices of starting age](sensitivity.md) for estimating the trend.
+
+## Recovery when observations are hidden
+
+The [masking study](risk-curves.md) tests how well we recover missing contributions from the available measurements. It holds the reference scale fixed. No participant supplied every reading, so it cannot establish the accuracy of a reconstructed age for a fully measured profile. The [comparison model’s recovery analysis](https://github.com/nopara73/LongevityWorldClock/blob/v2026-12-29.1/docs/scale.md#recovery-when-observations-are-hidden) used its own measurement set.
 
 ## Reproduce the conversion
 

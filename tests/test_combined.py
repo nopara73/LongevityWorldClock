@@ -1,5 +1,9 @@
 """The public calculator uses exactly the panel and scores we evaluated."""
 
+import json
+import subprocess
+import sys
+
 import numpy as np
 import pytest
 
@@ -60,3 +64,17 @@ def test_reader_follows_the_same_comparison_as_the_equations():
     for name, *values in s.methods():
         assert name in pages["docs/model.md"]
         assert " | ".join(values) in pages["docs/model.md"]
+
+
+def test_default_command_scores_a_partial_record(tmp_path):
+    path = tmp_path / "profile.json"
+    profile = {"grip": 50, "other_grip": 40}
+    path.write_text(json.dumps(profile), encoding="utf8")
+    output = subprocess.check_output(
+        [sys.executable, "-m", "lwc.score", "--sex", "men", "--input", str(path)], text=True
+    )
+    result = json.loads(output)
+    assert result["known"] == 2
+    expected = score(instrument("men"), profile)
+    assert result["score"] == pytest.approx(expected["score"])
+    assert result["years"] == pytest.approx(expected["years"])
