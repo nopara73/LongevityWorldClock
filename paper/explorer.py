@@ -265,13 +265,13 @@ EQUIPMENT = {
     "sleep": ("Sleep tracker", "💤", "sri"),
     "scale": ("Body scale", "⚖️", "mass"),
 }
-FIELD_EMOJI = {k: emoji for _, emoji, keys in EQUIPMENT.values() for k in keys.split()}
+FIELD_EQUIPMENT = {k: kit for kit, (_, _, keys) in EQUIPMENT.items() for k in keys.split()}
 
 
 def supplies(models):
     """Show equipment shared by the two panels separately from any extras."""
     fields = {k for model in models.values() for k in model["fields"]}
-    if fields - FIELD_EMOJI.keys():
+    if fields - FIELD_EQUIPMENT.keys():
         raise ValueError("Missing equipment on the calculator welcome screen")
     owners = {"both": [], "men": [], "women": []}
     for icon, (title, _, inputs) in EQUIPMENT.items():

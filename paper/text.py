@@ -6,7 +6,7 @@ from lwc.inputs import DERIVED, compute, ingredients
 from lwc.score import contribution
 from lwc.years import FLOOR
 
-from .explorer import FIELD_EMOJI
+from .explorer import EQUIPMENT, FIELD_EQUIPMENT
 from .labels import FIELDS, expressions
 from .metadata import CALCULATOR, FULL, PDF, TOOL, download, reader
 from .steps import GROUPS, NUMBER, STEPS
@@ -41,19 +41,44 @@ def letter(side):
     return "f" if side == "men" else "g"
 
 
+EQUATION_ORDER = (
+    "pressure",
+    "watch",
+    "ecg",
+    "tape",
+    "caliper",
+    "scale",
+    "grip",
+    "spirometer",
+    "reaction",
+    "sleep",
+    "blood",
+    "urine",
+)
+
+
 def equipment_icons(metric):
     """Show each tool once, in the order its readings enter the calculation."""
-    return tuple(dict.fromkeys(FIELD_EMOJI[k] for k in ingredients(metric)))
+    tools = dict.fromkeys(FIELD_EQUIPMENT[k] for k in ingredients(metric))
+    return tuple(EQUIPMENT[tool][1] for tool in tools)
+
+
+def equation_order(numbered_term):
+    """Place a calculation with the last tool needed for its inputs."""
+    _, term = numbered_term
+    return max(EQUATION_ORDER.index(FIELD_EQUIPMENT[k]) for k in ingredients(term["metric"]))
 
 
 def equation(side, form):
     """Display the complete mapping from measured inputs to biological age."""
     rows = []
-    for i, term in enumerate(form["terms"], 1):
+    # The subscripts identify curves in the numerical tables and plots.
+    numbered = enumerate(form["terms"], 1)
+    for i, term in sorted(numbered, key=equation_order):
         metric = term["metric"]
         icons = "".join(rf"\text{{{icon}}}\enspace" for icon in equipment_icons(metric))
         name = LABELS[metric][0]
-        sign = "{}+{}" if i > 1 else ""
+        sign = "{}+{}" if rows else ""
         rows.append(rf"{sign}&{letter(side)}_{{{i}}}({icons}\text{{{name}}})")
     sex = rf"\mathrm{{{side}}}"
     return "\n".join(

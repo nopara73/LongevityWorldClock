@@ -28,12 +28,12 @@ Whereas most biological aging clocks start with the biomarkers available in a pa
 {}+{}&f_{9}(\text{🩸}\enspace\text{Red cell distribution width (CV)}) \\
 {}+{}&f_{10}(\text{🩸}\enspace\text{White blood cell count}) \\
 {}+{}&f_{11}(\text{🩸}\enspace\text{Blood urea nitrogen}) \\
-{}+{}&f_{12}(\text{🧪}\enspace\text{Spot urine albumin-to-creatinine ratio}) \\
 {}+{}&f_{13}(\text{🩸}\enspace\text{Alkaline phosphatase}) \\
 {}+{}&f_{14}(\text{🩸}\enspace\text{Serum albumin}) \\
 {}+{}&f_{15}(\text{🩸}\enspace\text{Total serum protein}) \\
 {}+{}&f_{16}(\text{🩸}\enspace\text{Gamma-glutamyltransferase}) \\
 {}+{}&f_{17}(\text{🩸}\enspace\text{C-reactive protein}) \\
+{}+{}&f_{12}(\text{🧪}\enspace\text{Spot urine albumin-to-creatinine ratio}) \\
 {}+{}&f_{18}(\text{🧪}\enspace\text{Spot urine albumin})
 \end{aligned}
 \right)\,\mathrm{d}a
@@ -47,8 +47,11 @@ Whereas most biological aging clocks start with the biomarkers available in a pa
 \begin{aligned}
 &g_{1}(\text{🩺}\enspace\text{Mean systolic blood pressure}) \\
 {}+{}&g_{2}(\text{🩺}\enspace\text{Mean seated diastolic pressure}) \\
+{}+{}&g_{26}(\text{🩺}\enspace\text{Pulse pressure}) \\
 {}+{}&g_{3}(\text{⌚}\enspace\text{Resting pulse}) \\
 {}+{}&g_{4}(\text{📏}\enspace\text{Mid-upper arm circumference}) \\
+{}+{}&g_{21}(\text{🗜️}\enspace\text{Triceps skinfold}) \\
+{}+{}&g_{25}(\text{📏}\enspace\text{🗜️}\enspace\text{Mid-arm muscle circumference}) \\
 {}+{}&g_{5}(\text{💨}\enspace\text{Baseline peak expiratory flow}) \\
 {}+{}&g_{6}(\text{🩸}\enspace\text{HDL cholesterol}) \\
 {}+{}&g_{7}(\text{🩸}\enspace\text{Hemoglobin}) \\
@@ -60,17 +63,14 @@ Whereas most biological aging clocks start with the biomarkers available in a pa
 {}+{}&g_{13}(\text{🩸}\enspace\text{Red cell distribution width (CV)}) \\
 {}+{}&g_{14}(\text{🩸}\enspace\text{White blood cell count}) \\
 {}+{}&g_{15}(\text{🩸}\enspace\text{Blood urea nitrogen}) \\
-{}+{}&g_{16}(\text{🧪}\enspace\text{Spot urine albumin-to-creatinine ratio}) \\
 {}+{}&g_{17}(\text{🩸}\enspace\text{Alkaline phosphatase}) \\
 {}+{}&g_{18}(\text{🩸}\enspace\text{Serum albumin}) \\
 {}+{}&g_{19}(\text{🩸}\enspace\text{Gamma-glutamyltransferase}) \\
 {}+{}&g_{20}(\text{🩸}\enspace\text{Total 25-hydroxyvitamin D}) \\
-{}+{}&g_{21}(\text{🗜️}\enspace\text{Triceps skinfold}) \\
 {}+{}&g_{22}(\text{🩸}\enspace\text{Random blood glucose}) \\
 {}+{}&g_{23}(\text{🩸}\enspace\text{C-reactive protein}) \\
-{}+{}&g_{24}(\text{🧪}\enspace\text{Spot urine albumin}) \\
-{}+{}&g_{25}(\text{📏}\enspace\text{🗜️}\enspace\text{Mid-arm muscle circumference}) \\
-{}+{}&g_{26}(\text{🩺}\enspace\text{Pulse pressure})
+{}+{}&g_{16}(\text{🧪}\enspace\text{Spot urine albumin-to-creatinine ratio}) \\
+{}+{}&g_{24}(\text{🧪}\enspace\text{Spot urine albumin})
 \end{aligned}
 \right)\,\mathrm{d}a
 ```

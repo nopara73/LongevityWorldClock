@@ -119,12 +119,17 @@ def test_readme_contract(study, pages):
         assert body.startswith(r"\begin{aligned}") and body.endswith(r"\end{aligned}")
         terms = body.removeprefix(r"\begin{aligned}").removesuffix(r"\end{aligned}")
         prefix = "f" if side == "men" else "g"
-        rows = terms.split(r"\\")
-        for j, (row, term) in enumerate(zip(rows, f["terms"], strict=True), 1):
+        order = ("🩺", "⌚", "📏", "🗜️", "💨", "🩸", "🧪")
+        expected = []
+        for j, term in enumerate(f["terms"], 1):
             metric = term["metric"]
-            sign = "{}+{}" if j > 1 else ""
-            icons = "".join(rf"\text{{{icon}}}\enspace" for icon in text.equipment_icons(metric))
-            assert row.strip() == rf"{sign}&{prefix}_{{{j}}}({icons}\text{{{LABELS[metric][0]}}})"
+            tools = text.equipment_icons(metric)
+            icons = "".join(rf"\text{{{icon}}}\enspace" for icon in tools)
+            row = rf"&{prefix}_{{{j}}}({icons}\text{{{LABELS[metric][0]}}})"
+            expected.append((max(map(order.index, tools)), j, row))
+        assert [row.strip() for row in terms.split(r"\\")] == [
+            ("{}+{}" if pos else "") + row for pos, (_, _, row) in enumerate(sorted(expected))
+        ]
         assert not {"age", "birth", "dob"} & set(f["fields"])
     end = blocks.index("## Opportunities for individualization")
     tail = blocks[split_at + 1 : end]
@@ -569,7 +574,7 @@ def test_equations_name_measurements_without_decomposing_them(study):
         eq = text.equation(side, form)
         names = re.findall(r"\\text\{([^{}]+)\}\)", eq)
         assert len(names) == len(form["terms"])
-        assert names == [LABELS[t["metric"]][0] for t in form["terms"]]
+        assert Counter(names) == Counter(LABELS[t["metric"]][0] for t in form["terms"])
         from lwc.inputs import bill
 
         assert set(bill([t["metric"] for t in form["terms"]])) == set(form["fields"])
