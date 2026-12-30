@@ -119,7 +119,7 @@ We checked [{len(more)} additional inputs]({decisions}#step-14-input-checks) sep
 - **[Serum sodium]({site}#m111) and [bicarbonate]({site}#m114)** were better predicted by the median.
 - **[Total calcium]({site}#m115)** reduced the error by {rows[115]["pooled"]["reduction"]:.1%}. The evidence fell short after correction (adjusted p = {rows[115]["q"]:.3f}).
 
-[The current screening](../research/selection/README.md) ends here. [Step 15](model.md) describes the published {result["edition"]} clocks, which use the [screening from that release](https://github.com/nopara73/LongevityWorldClock/blob/{result["edition"]}/docs/repeatability.md).
+[Next → Compare ways to combine the mortality curves](model.md)
 """
     return {"docs/direction.md": direction, "docs/repeatability.md": retest}
 

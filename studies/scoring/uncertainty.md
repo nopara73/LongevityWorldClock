@@ -8,7 +8,7 @@ The model underestimated how often people would fall outside its ranges. When we
 
 ### What we could check
 
-Nobody had all 45 readings for men or all 48 for women. We compared the predicted contribution of the hidden readings with their actual contribution. Visible readings add the same amount to both. We left already missing readings out of the comparison.
+Nobody had all 45 biomarker terms measured for men or all 48 for women. We compared the predicted contribution of the hidden readings with their actual contribution. Visible readings add the same amount to both. We left already missing readings out of the comparison.
 
 We used the [fixed coefficients](weights.json) and estimated the relationships between measurements on development participants alone. The internal holdout contributed 11,829 men and 13,656 women. Later waves contributed 4,791 men and 5,136 women. These samples informed other comparisons, and real gaps in testing may differ from the ones we simulated.
 

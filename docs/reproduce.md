@@ -1,42 +1,27 @@
 # Reproduce the study
 
-[Reproduce the screening](../research/reproduce.md) through Step 13. Reproduce the [Step 14 tests](../studies/variation/README.md) whenever the eligible measurements, inputs, repeat visits or methods change. The clock runner verifies both decision sets, applies the repeatability results to each sex and fits the equations and reference scales in a private directory.
-
 ## Run the equations
 
-Use Python 3.12 from the repository root. These two synthetic examples use the standard library only. The primary equations return both a unitless mortality score and [experimental reference years](years.md). They require every listed measurement and reject extra inputs, including age.
+Use Python 3.12 with the [analysis dependencies](#rebuild-from-the-public-sources). These examples reproduce the profiles in the calculator and the paper.
 
 ```sh
-python -m lwc.score --sex men --input examples/men.json
-python -m lwc.score --sex women --input examples/women.json
+python -m lwc.score --sex men --input studies/scoring/example-men.json
+python -m lwc.score --sex women --input studies/scoring/example-women.json
 ```
 
-Inspect the [men’s](men.md) or [women’s](women.md) curves, [protocols](measurements.md) and [results at each measurement budget](panel.md). The optional `--family common` accepts `examples/common-men.json` or `examples/common-women.json` and returns a rank only. Formula versions are pinned by the release tag.
-
-For a measured sedimentation rate of zero, the logarithm is undefined. We use the curve’s limit as the reading approaches zero from above and flag it as an extrapolation. A lab report with only an upper bound gives no exact reading to score.
-
-The JSON result includes `extrapolated`. Each entry identifies the term, its actual value and the two training endpoints. An empty array means every term was inside its individual training range. It cannot establish that anyone had that combination of values. The scalar Python functions `score` and `biological_age` issue a warning when the array would be nonempty.
+Omit any readings you don’t have. At least one biomarker must be calculable. Enter the units from the [measurement list](measurements.md). Age is never an input. The result includes the score, its uncertainty due to missing readings, the number of observed terms, the [conversion to years](years.md) and each contribution in [men’s](men.md) or [women’s](women.md) equation order.
 
 ## Rerun a changed step
 
-Compare IDs, methods and sources in the [active decision ledger](../research/decisions-9-11.jsonl), the [screen](../research/results/screening.json), the [repeatability decisions](../studies/variation/step14.jsonl) and the [panel inputs](../results/eligibility.json). The files `results/screen.json`, `results/availability.json` and `results/screening.json` predate the source audit. They supply the base inventory and enrollment counts. Their exclusions and earlier tests do not select the panels.
+For wording and display changes, regenerate the affected material with the verified results. For a research change, start at the first calculation that reads the changed input. Stop when downstream inputs, methods and settings match again.
 
-For a wording, figure or release change, rebuild the affected presentation from verified results. When research inputs change, start at the first calculation that reads the change. A new release identifier, timestamp or upstream file checksum alone never schedules a refit.
+1. [Recreate the screening](../research/selection/reproduce.md) through Step 14. Check each sex separately and include every ingredient. The [decision record](../research/selection/results.json) defines which curves enter each equation.
+2. Follow the [scoring instructions](../studies/scoring/reproduce.md) to reproduce calibration, the overlap discount, missing contributions, the reading order, reference distributions and both evaluations. Check the saved comparison whenever a curve, coefficient or evaluation sample changes.
+3. Run `python -m paper.combined_lock` to check the panel identities, curve inputs, numerical methods and published results. The [release workflow](publication.md) also checks the underlying study records and exercises the calculator against Python.
 
-| Change | What to check or run |
-|---|---|
-| Inventory, protocols or data | Replay the decisions. Use `python -m lwc.reproduce --offline --prepare` to verify the raw sources and isolate the Step 11 summaries. Compare the five files listed in `prepared.json` with the published ones before adopting changes. |
-| People, measurements, methods or follow-up | [Update Step 12](../research/reproduce.md#recreate-the-analysis) from the private checkpoints. Reapply both multiplicity corrections and check the frozen medical comparisons. |
-| New screening release | [Update Step 14](../studies/variation/README.md#update-a-screening-release). Reuse the paired tests when the effective readings and protocols match. Even when the pooled set stays the same, check each sex separately before fitting. |
-| Clock data, formula or analytical method | Run `python -m lwc.reproduce --candidate --offline` with the same numerical environment. This also refreshes the locks after upstream metadata changes. |
+## Underlying data and comparison model
 
-The [stage records](../provenance/analysis-inputs.json) pair the calculation inputs with checksums of verified outputs. To continue from a reviewed preparation, point `LWC_DATA` at its private `data` directory and append `--prepared PATH` to the candidate command, where PATH is the directory containing `prepared.json`. Carry forward only reviewed summaries. A missing or unverifiable cache requires the corresponding originals.
-
-The candidate folder contains `changed-inputs.json` for provenance, `calculations.json` for reuse and `comparison.json` for output differences. Inspect them before promoting results, examples and stage records together. Check both locks and any paired release comparison. If the comparison inputs have changed, run the [paired comparison](#compare-editions) with `provenance/scale-comparison.json` as its destination in the candidate copy. This binds the new comparison to both locks. `python -m lwc.update` verifies the complete release without opening participant records.
-
-The runner checks identities, ingredients, measurements, training membership, folds and numerical settings separately for each sex and panel. A changed budget rule can use stored fold predictions. A change confined to held-out observations leaves development untouched. The reference scale and the checks of survival rankings have separate inputs. Reuse is conservative within a calculation. A change to a shared numerical helper can invalidate multiple fits.
-
-Run `python -m lwc.update` to verify the public records without fitting. The preview and release repeat those checks and verify the screening results. Publication regenerates the versioned pages, paper and calculator, then checks the deployed files. For an independent reproduction use the commands below. To ignore caches while building a changed candidate, add `--fresh`.
+The following commands reproduce the data preparation and the prior clock used in the [comparison](model.md). The current equations use the [combined score](../studies/scoring/reproduce.md#refit-from-the-study-records) after data preparation. To evaluate the earlier equations use `--family primary` with `examples/men.json` or `examples/women.json`.
 
 ## Rebuild from the public sources
 

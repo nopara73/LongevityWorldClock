@@ -1,12 +1,12 @@
 # How to read the curves
 
-[Find a biomarker](https://nopara73.github.io/LongevityWorldClock/curves/#guide) by name or abbreviation. Select a numbered step to see the decision. For biomarkers that reached Step 12, switch between **Score** and **Hazard ratio**. To compare the score with [the published version](https://github.com/nopara73/LongevityWorldClock/releases/tag/v2026-12-29.1), select **Compare published score**. Each score starts at zero at its own best measured value. Dashed lines show extrapolation.
+[Find a biomarker](https://nopara73.github.io/LongevityWorldClock/curves/#guide) by name or abbreviation. Select a numbered step to see the decision. For biomarkers that reached Step 12, switch between **Score** and **Hazard ratio**. To compare the score with [v2026-12-29.1](https://github.com/nopara73/LongevityWorldClock/releases/tag/v2026-12-29.1), select **Compare with v2026-12-29.1**. Each score starts at zero at its own best measured value. Dashed lines show extrapolation.
 
 The vertical axis is a score expressed in months. It combines predicted months lost within a fixed follow-up window with uncertainty. A difference of one point does **not** mean that an intervention adds a month of life. Windows and scales differ by biomarker and sex.
 
 ## Which changes affect the study population?
 
-The [101 sources](sources.md) include the 99 accessible documents and sections used for the published clock. We extended Longevity Tools to its individual profiles and added the British Heart Foundation cholesterol guide and Beachbody’s caliper instructions. A profile and the papers it quotes count as one source. We chose the extra material after examining the curves.
+The [101 sources](sources.md) include the 99 accessible documents and sections used in v2026-12-29.1. We extended Longevity Tools to its individual profiles and added the British Heart Foundation cholesterol guide and Beachbody’s caliper instructions. A profile and the papers it quotes count as one source. We chose the extra material after examining the curves.
 
 At Step 9 we matched each added use against the actual protocol. The fasting insulin profile cannot qualify an arbitrary insulin draw. Free thyroid hormones differ from total hormone levels. Advice about the total cholesterol to HDL ratio does not establish advice about the LDL to HDL ratio. A proposed range for a specific measurement supports its assessment, whereas a description of how a diagnostic index works alone is insufficient.
 

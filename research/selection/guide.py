@@ -1,4 +1,4 @@
-"""Publish the active screening without substituting its results into the fitted clocks."""
+"""Publish the active screening together with the fitted clocks."""
 
 from functools import lru_cache
 from types import SimpleNamespace
@@ -73,8 +73,11 @@ def link(target):
     key = route.partition("?")[0]
     if key.startswith("test/"):
         k = int(key.split("/")[1])
-        if k in current().extra:
+        if k in current().catalogue["metrics"]:
             return SITE + f"#m{k}"
+        for i, r in current().catalogue["raw"].items():
+            if any(v.get("method") == k for v in r["choices"]):
+                return SITE + f"#raw{i}"
     if key in (
         "inventory",
         "inventory/individual",
@@ -85,12 +88,59 @@ def link(target):
         "step-11",
     ) or key in {f"step-{i}/{action}" for i in range(3, 12) for action in ("lost", "kept")}:
         return SITE + "#" + route
-    return target
+    if key == "surveys":
+        return "cohorts.md#where-the-comparisons-came-from"
+    if key.startswith("entry/"):
+        return SITE + "#raw" + key.split("/")[1]
+    return SITE + "#" + route
 
 
-def chapters():
+def views(c):
+    """Keep detail links from the first eleven chapters on the same study."""
+    choices = {
+        "step-2/unmapped": ("No numerical result", "raw", []),
+        "step-2/split": ("Splits", "raw", []),
+        "step-2/different": ("Replacements", "raw", []),
+        "step-2/merged": ("Merges", "raw", []),
+        "step-2/ratings": ("Ratings", "raw", []),
+        "step-2/lost": ("Scores and procedures", "m", []),
+        "step-7/uncertain": ("Uncertain modifiability", "m", []),
+        "step-8/uncertain": ("Borderline access", "m", []),
+        "step-9/proxy": ("Indirect matches", "m", []),
+        "inventory/grouped": ("Grouped entries", "group", sorted(c["grouped"]["rows"])),
+    }
+    for k, r in c["raw"].items():
+        if r.get("family") or r.get("backfill"):
+            continue
+        rows = r["choices"]
+        if not rows:
+            choices["step-2/unmapped"][2].append(k)
+        elif len(rows) > 1:
+            choices["step-2/split"][2].append(k)
+        elif rows[0]["decision"] == "retain" and rows[0].get(
+            "sourceName", rows[0]["name"]
+        ) != r.get("sourceName", r["name"]):
+            choices["step-2/different"][2].append(k)
+        for v in rows:
+            if v["decision"] in ("alias", "rating"):
+                category = "merged" if v["decision"] == "alias" else "ratings"
+                choices["step-2/" + category][2].append((k, v["name"]))
+    for k, m in c["metrics"].items():
+        d = m["decisions"]
+        if m["exit"] == 1:
+            choices["step-2/lost"][2].append(k)
+        if d.get(6, {}).get("uncertain"):
+            choices["step-7/uncertain"][2].append(k)
+        if c["routes"].get(d.get(7, {}).get("route"), {}).get("borderline"):
+            choices["step-8/uncertain"][2].append(k)
+        if d.get(8, {}).get("match") == "Established proxy":
+            choices["step-9/proxy"][2].append(k)
+    return choices
+
+
+def chapters(version=None):
     study = current()
-    info = dict(version=read("hold.json")["clock"])
+    info = dict(version=version or read("results.json")["edition"])
     losses = {
         "access": [7596],
         "reviews": [7601, 7604, 7600],
@@ -151,6 +201,7 @@ def dataset():
         ],
         raw=raw,
         measurements=measurements,
+        views=views(c),
         extra=sorted(new),
         **paths(c),
     )

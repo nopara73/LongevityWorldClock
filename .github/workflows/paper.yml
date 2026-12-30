@@ -262,12 +262,16 @@ jobs:
         with:
           python-version: "3.12"
       - run: python -m pip install --require-hashes -r requirements/test.txt
-      - run: ruff check lwc paper tests && ruff format --check lwc paper tests
+      - run: ruff check lwc paper tests research/selection && ruff format --check lwc paper tests research/selection
       - run: node --version && python -m pytest -q
       # The preview and release both verify the screen, dependency receipts and
       # numerical locks before rendering. Neither runs the participant-level fits.
       - name: Verify dependencies and screening and preview the publication
-        run: python -m paper.build --preview
+        run: |
+          export LWC_GP="$RUNNER_TEMP/gp.so"
+          cc -std=c11 -O3 -ffp-contract=off -shared -fPIC -o "$LWC_GP" research/selection/gp.c -lm
+          python -m paper.build --preview
+          node research/selection/guide_checks.cjs
 
   publish:
     name: Publish the versioned paper
@@ -311,7 +315,10 @@ jobs:
         if: steps.source.outputs.publish == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python -m paper.build --release
+        run: |
+          export LWC_GP="$RUNNER_TEMP/gp.so"
+          cc -std=c11 -O3 -ffp-contract=off -shared -fPIC -o "$LWC_GP" research/selection/gp.c -lm
+          python -m paper.build --release
       - name: Publish and verify assets before updating master
         id: release
         if: steps.source.outputs.publish == 'true'
@@ -331,16 +338,16 @@ jobs:
           git commit -m "Publish $version"
           test "$(git ls-remote --exit-code origin refs/heads/master | cut -f1)" = "$GITHUB_SHA"
           git push origin "HEAD:refs/tags/$version"
-          men=$(jq '.fields | length' results/formula-primary-men.json)
-          women=$(jq '.fields | length' results/formula-primary-women.json)
-          complete_men=$(jq -e '.audit.measured.n' results/audit-men.json)
-          complete_women=$(jq -e '.audit.measured.n' results/audit-women.json)
+          men=$(jq '.fields | length' studies/scoring/men.json)
+          women=$(jq '.fields | length' studies/scoring/women.json)
+          complete_men=$(jq -e '.audit.complete' studies/scoring/performance-men.json)
+          complete_women=$(jq -e '.audit.complete' studies/scoring/performance-women.json)
           cat > "$RUNNER_TEMP/notes.md" <<EOF
           [Open latest calculator]($calculator) · [Explore the study](${calculator}research/?v=$version) · [Download the paper](https://github.com/$GITHUB_REPOSITORY/releases/download/$version/Longevity-World-Clock.pdf) · [Offline calculator for $version](https://github.com/$GITHUB_REPOSITORY/releases/download/$version/Longevity-World-Clock.html) · [Offline study for $version](https://github.com/$GITHUB_REPOSITORY/releases/download/$version/Longevity-World-Clock-Study.html) · [Offline mortality evidence](https://github.com/$GITHUB_REPOSITORY/releases/download/$version/Mortality-and-medical-evidence.html) · [Equations and materials](https://github.com/$GITHUB_REPOSITORY/tree/$version)
 
           The calculator runs in your browser. Your measurements stay on your device. To reproduce a result later, download Longevity-World-Clock.html. The study browser and the mortality supplement use the same measurement labels as this edition. See [the curve checks](https://github.com/$GITHUB_REPOSITORY/blob/$version/docs/curves.md) and [the conversion to years](https://github.com/$GITHUB_REPOSITORY/blob/$version/docs/years.md).
 
-          The calculator requires all $men readings for men or $women for women. The internal test had complete panels for $complete_men men and $complete_women women. The scale starts at 18 and projects from 80 onward. Projected readings are especially uncertain. Reference years do not predict lifespan. See [limitations at ages 18–19 and during pregnancy](https://github.com/$GITHUB_REPOSITORY/blob/$version/docs/interpretation.md).
+          The full panel uses $men readings for men or $women for women. Partial records include estimated contributions and their uncertainty. The internal test had complete panels for $complete_men men and $complete_women women. The scale starts at 18 and projects from 80 onward. Reference years do not predict lifespan. [Compare scoring methods](https://github.com/$GITHUB_REPOSITORY/blob/$version/docs/model.md) · [Limitations](https://github.com/$GITHUB_REPOSITORY/blob/$version/docs/interpretation.md).
 
           [All 14 filters](https://github.com/$GITHUB_REPOSITORY/blob/$version/docs/criteria.md) · [Repeatability of every term and input](https://github.com/$GITHUB_REPOSITORY/blob/$version/docs/repeatability.md) · [Validation and missing measurements](https://github.com/$GITHUB_REPOSITORY/blob/$version/docs/performance.md). The test samples have informed research choices. Results are exploratory.
 
@@ -416,6 +423,10 @@ jobs:
           gh release download "$VERSION" --repo "$GITHUB_REPOSITORY" \
             --pattern Longevity-World-Clock-Study.html --output site/research/index.html
           echo "$STUDY_SHA256  site/research/index.html" | sha256sum -c -
+          if [[ -z "$ATLAS" ]]; then
+            mkdir -p site/curves
+            cp site/research/index.html site/curves/index.html
+          fi
           gh api --paginate "repos/$GITHUB_REPOSITORY/releases?per_page=100" \
             --jq '.[] | select(.draft==false) | .tag_name' > tags.txt
           while read -r tag; do
@@ -457,8 +468,8 @@ jobs:
               cmp -s "site/screening/${{ steps.site.outputs.supplement }}/index.html" evidence.html &&
               curl -fsSL --compressed --max-time 45 --proto '=https' "${URL%/}/screening/?s=${{ steps.site.outputs.supplement }}&v=$VERSION&attempt=$attempt" -o current.html &&
               cmp -s site/screening/index.html current.html &&
-              { [[ -z "$ATLAS" ]] || { curl -fsSL --compressed --max-time 45 --proto '=https' "${URL%/}/curves/?v=$GITHUB_SHA&attempt=$attempt" -o curves.html &&
-                cmp -s site/curves/index.html curves.html; }; }; then
+              curl -fsSL --compressed --max-time 45 --proto '=https' "${URL%/}/curves/?v=$GITHUB_SHA&attempt=$attempt" -o curves.html &&
+              cmp -s site/curves/index.html curves.html; then
               if [[ -n "$ATLAS" ]]; then
                 echo "Verified [Step 14 curves](${URL%/}/curves/) against $GITHUB_SHA." >> "$GITHUB_STEP_SUMMARY"
               fi

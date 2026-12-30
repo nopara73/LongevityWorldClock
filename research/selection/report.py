@@ -92,7 +92,7 @@ def report(data):
         "",
         f"**[Find a biomarker]({SITE}#guide)** · [All {t['14']['count'][2]} finalists]({SITE}#step-14/kept) · [Every decision](decisions.md) · [Methods](methods.md) · [Sources](sources.md)",
         "",
-        f"{t['14']['count'][0]} biomarkers qualify for men and {t['14']['count'][1]} for women. This investigation stops before fitting either clock. The [published equations and calculator](../../README.md) still use {res['edition']}.",
+        f"{t['14']['count'][0]} biomarkers qualify for men and {t['14']['count'][1]} for women. [How we combine their curves](../../docs/model.md) · [Equations and calculator](../../README.md)",
         "",
         "## Which results can we use?",
         "",

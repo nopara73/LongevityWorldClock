@@ -243,16 +243,16 @@ nav a[aria-current],nav a:hover{color:var(--accent);text-decoration:underline;te
 <div class="toolbar">
 <div class="tabs" id="view" aria-label="Curve type"><button value="score">Score</button><button value="hr">Hazard ratio · 95% CI</button></div>
 <div class="tabs" id="scale" aria-label="Horizontal scale"><button value="wide">Wide</button><button value="measured">Measured</button><button value="detail">Detail</button></div>
-<label id="comparison"><input type="checkbox" id="prior"> Compare published score</label>
+<label id="comparison"><input type="checkbox" id="prior"> Compare with v2026-12-29.1</label>
 <div class="tabs" id="period" aria-label="Follow-up period"><button value="whole">Full follow-up</button><button value="early">First half</button><button value="late">Second half</button></div>
 <label id="extent"><input type="checkbox" id="full"> Full measured range</label>
 <span id="count" aria-live="polite"></span>
 </div>
-<div class="legend" id="scores"><span><i></i><i style="border-color:var(--alt);margin-left:-4px"></i>Months above minimum · lower is better</span><span><i class="tail"></i>Extrapolated</span><span id="old" hidden><i class="old"></i>Published</span></div>
+<div class="legend" id="scores"><span><i></i><i style="border-color:var(--alt);margin-left:-4px"></i>Months above minimum · lower is better</span><span><i class="tail"></i>Extrapolated</span><span id="old" hidden><i class="old"></i>v2026-12-29.1</span></div>
 <div class="legend" id="hazardLegend" hidden><span>1 = hazard at the median · above 1 means higher hazard of death</span><span><i class="band"></i>95% CI · log scale</span><a href="https://github.com/nopara73/LongevityWorldClock/blob/master/research/selection/methods.md#hazard-ratios">Methods ↗</a></div>
 </div></div>
 <main id="atlas" hidden><div id="charts"></div><p id="empty" hidden>No matching biomarkers. <button id="reset">Clear filters</button></p>
-<footer><span id="disclaimer"></span> Screening ends at Step 14. The <a href="https://nopara73.github.io/LongevityWorldClock/">published calculator</a> uses a separate set of results.</footer>
+<footer><span id="disclaimer"></span> <a href="https://nopara73.github.io/LongevityWorldClock/">Open calculator ↗</a></footer>
 </main>
 <script type="application/json" id="data">/* PAYLOAD */</script>
 <script>/* PLOTS */</script></body></html>

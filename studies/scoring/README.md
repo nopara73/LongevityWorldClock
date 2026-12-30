@@ -1,6 +1,6 @@
 # Combining the mortality curves
 
-The next clock will use **independent calibration followed by a redundancy discount**. The [published clock](https://github.com/nopara73/LongevityWorldClock/releases/tag/v2026-12-29.1) remains unchanged.
+Both equations use **independent calibration followed by a redundancy discount**. [Compare the 16 approaches](../../docs/model.md) · [Reproduce the scores](reproduce.md)
 
 ### Put the curves on a common scale
 

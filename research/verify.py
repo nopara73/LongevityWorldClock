@@ -232,11 +232,34 @@ def check_calibration(c):
         assert v["lo"] <= v["hits"] / v["n"] <= v["hi"]
 
 
+def original_assay_digest():
+    """Verify the archived screening seal across extraction of collection_totals.
+
+    Inline the one helper in its original caller, checking the call, return
+    and exact body against the archived source hash. No numerical changes pass.
+    """
+    from hashlib import sha256
+
+    from lwc.files import ROOT
+
+    source = (ROOT / "lwc/assays.py").read_text("utf8")
+    first, rest = source.split("    total, minutes = collection_totals(d)\n")
+    tail, helper = rest.split("\n\ndef collection_totals(d):\n")
+    body, last = helper.split("    return total, minutes\n")
+    assert body.startswith(
+        '    """Return the volume and elapsed minutes behind the clearance measurement."""\n'
+    )
+    original = first + body.split("\n", 1)[1] + tail + last
+    return sha256(original.encode()).hexdigest()
+
+
 def full_check():
     prior = baseline()
     entry = [ident(r) for r in seen_rows(availability())]
     report = read_json(DATA / "screening.json")
     for k, v in seal().items():
+        if k == "inputs" and v["lwc/assays.py"] != report[k]["lwc/assays.py"]:
+            v["lwc/assays.py"] = original_assay_digest()
         assert report[k] == v, k
     assert report["through"] == 13 and set(entry) == set(prior)
     traces = months()

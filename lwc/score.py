@@ -164,12 +164,17 @@ def parse_values(pairs):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--sex", choices=("men", "women"), required=True)
-    parser.add_argument("--family", choices=("primary", "common"), default="primary")
+    parser.add_argument("--family", choices=("combined", "primary", "common"), default="combined")
     group = parser.add_mutually_exclusive_group(required=True)
     group.add_argument("--fields", action="store_true")
     group.add_argument("--input", type=Path, help="Path to a JSON object of measurements")
     args = parser.parse_args()
-    model = formula(args.sex, args.family)
+    if args.family == "combined":
+        from . import combined
+
+        model = combined.instrument(args.sex)
+    else:
+        model = formula(args.sex, args.family)
     if args.fields:
         for key in model["fields"]:
             label, unit, _ = FIELDS[key]
@@ -177,7 +182,7 @@ def main():
         return
     try:
         raw = json.loads(args.input.read_text(encoding="utf-8-sig"), object_pairs_hook=parse_values)
-        result = evaluate(model, raw)
+        result = combined.score(model, raw) if args.family == "combined" else evaluate(model, raw)
         if args.family == "primary":
             result["biological_age_years"] = scale_for(args.sex)(result["score"])
     except (OSError, ValueError, OverflowError, ZeroDivisionError) as error:

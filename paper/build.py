@@ -114,14 +114,14 @@ def verify_source_link(url, info, generated):
             raise ValueError(f"Missing source heading {url}")
 
 
-def verify_pdf(path, info, generated=()):
+def verify_pdf(path, info, generated=(), *, expected_pages=None):
     reader = PdfReader(path, strict=True)
     auth = ", ".join(info["authors"])
     if reader.metadata.author != auth or info["version"] not in reader.metadata.title:
         raise ValueError("Inconsistent PDF metadata")
-    if len(reader.pages) != len(manuscript.pages()) + len(manuscript.credits(info)) or len(
-        reader.outline
-    ) != len(reader.pages):
+    if len(reader.pages) != (
+        expected_pages or len(manuscript.pages()) + len(manuscript.credits(info))
+    ) or len(reader.outline) != len(reader.pages):
         raise ValueError("Page count or outline changed")
     links = set()
     for i, page in enumerate(reader.pages, 1):
@@ -203,6 +203,13 @@ def main():
         "--release", action="store_true", help="Issue a new identity from GitHub Actions"
     )
     args = parser.parse_args()
+    from .integrated import publish
+
+    return publish(args)
+
+
+def archived(args):
+    """Rebuild the comparison release with its own selection and equations."""
     update.verify()
     from research.verify import full_check
 

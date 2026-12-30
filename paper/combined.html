@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Longevity World Clock · @@VERSION@@</title>
+<style>
+*{box-sizing:border-box}body{--accent:#096c61;--dark:#094d48;--ink:#122e3b;--hint:#516476;--line:#d5e1df;--pale:#e8f4f0;margin:0;background:#f6f8f6;color:var(--ink);font:15px/1.48 system-ui,sans-serif;font-variant-numeric:tabular-nums}body.women{--accent:#664283;--dark:#52346b;--pale:#f2edf7}a{color:var(--accent);text-underline-offset:4px}header,main,footer{width:min(1160px,94%);margin:auto}header,footer,nav,.row,.actions,.row2{display:flex;align-items:center;gap:14px}header,footer,.row,.row2{justify-content:space-between}header{padding:22px 0;border-bottom:1px solid var(--line)}.brand,.label,h3{font:bold 12px system-ui;letter-spacing:.08em;text-transform:uppercase}.brand:before{content:"";display:inline-block;border-left:21px solid #107165;border-right:6px solid #b05b1f;height:5px;margin-right:10px;vertical-align:middle}header a,footer a{text-decoration:none}nav,footer,.quiet{font-size:13px;color:var(--hint)}
+h1,h2{font:normal 32px/1.16 Georgia,serif;letter-spacing:-.025em;margin:0}h1{font-size:clamp(29px,4vw,44px)}h2{font-size:26px}button,select,input{color:inherit;font:inherit;border:1px solid #bdcecb;border-radius:7px;background:white;min-height:38px}button,select{cursor:pointer;font-weight:550;padding:7px 12px}button:hover{background:var(--pale)}button:focus-visible,input:focus,select:focus{outline:2px solid var(--accent);outline-offset:2px}button:disabled{opacity:.5;cursor:auto}button[aria-pressed=true]{background:var(--dark);border-color:var(--dark);color:white}
+#top{padding:32px 0 26px}#top button{font-size:17px;padding:11px 29px}#top .actions{gap:6px}#start{width:min(630px,98%);margin:clamp(64px,13vh,156px) auto 100px;text-align:center}#start p{color:var(--hint);font-size:17px;max-width:390px;margin:20px auto}#start .actions{justify-content:center;margin:26px 0 32px;gap:14px}#start button{flex:1;display:flex;align-items:center;justify-content:space-between;text-align:left;font:normal 28px Georgia;padding:24px;background:white;border-radius:13px}#start button:hover{box-shadow:0 5px 21px #18393a12;transform:translateY(-1px)}#start [data-sex=men]{color:#096c61;border:1.5px solid}#start [data-sex=women]{color:#644083;border:1.5px solid}#start button:hover{background:#fbfefc}.layout{display:grid;grid-template-columns:1fr 1.08fr;gap:22px;align-items:start}section,.box{border:1px solid var(--line);background:#fff;border-radius:15px;overflow:hidden}.sheet,.inner{padding:22px}.sheet .actions{gap:7px;margin-top:17px}.sheet .actions button{font-size:13px}input[type=search]{padding:8px 11px;min-width:0;flex:1;width:100%}.progress{background:var(--pale);height:4px;overflow:hidden;margin:13px 0;border-radius:8px}.progress div{height:100%;background:var(--accent)}
+h3{margin:25px 0 6px;color:var(--accent);padding-bottom:8px;border-bottom:1px solid var(--line)}label.field{display:grid;align-items:center;grid-template-columns:1fr 89px 82px;gap:9px;font-size:14px;padding:6px;border-radius:6px;margin:0 -6px}.field:focus-within{background:var(--pale)}.field input{width:100%;text-align:right;padding:6px;font-weight:580;appearance:textfield}.field input::-webkit-inner-spin-button{appearance:none}.field small{color:var(--hint)}[aria-invalid=true]{border-color:#ac432a;color:#93331c;background:#fff4ec}aside{position:sticky;top:12px;min-width:0}.score{background:var(--dark);color:white;padding:23px 25px}.score a{color:white}#age{font:normal 65px Georgia}.score .facts{border-top:1px solid #ffffff57;padding-top:15px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;font-size:13px}.facts b{display:block;font-size:20px;margin-top:2px;font-weight:500}.score .row2{margin:10px 0 18px;gap:8px;align-items:baseline}.score .row2 div{white-space:nowrap}.score small{font-size:13px}
+#msg,#warning{padding:10px 22px;background:#fdf0e2;color:#843917;font-size:14px}#status{margin:0 0 12px}.inner select{margin:10px 0 6px;width:100%;text-overflow:ellipsis;font-size:16px}#plot{display:block;width:100%;color:var(--accent);margin:7px 0}details{margin:15px 0 0}summary{cursor:pointer;color:var(--accent);font-weight:560;font-size:14px}.inner p{margin:9px 0;font-size:14px}.inner p:last-child{margin-bottom:0}#summary{background:var(--pale);line-height:1.5;padding:10px 13px;border-radius:6px;font-size:14px}footer{padding:26px 0 35px;flex-wrap:wrap}footer span{margin-left:auto}#mobile{display:none}#intro{max-width:445px;margin:0 auto;color:var(--hint);font-size:14px}#badge{padding:3px 8px;border-radius:4px;background:#ffffff25;font-size:12px}#breakdown{max-height:285px;overflow:auto}#breakdown button{display:flex;gap:6px;justify-content:space-between;background:transparent;font-size:13px;font-weight:400;text-align:left;width:100%;padding:8px 4px;border:0;border-bottom:1px solid var(--line);border-radius:0}#breakdown button:hover{background:var(--pale)}.italic{font-style:italic;color:var(--hint)}#empty{padding:20px 0}.score .label{color:white}#detail{color:var(--accent)}[hidden]{display:none!important}
+@media(max-width:860px){.layout{grid-template-columns:1fr}aside{position:static;grid-row:1}main,header,footer{width:min(600px,94%)}#top{padding:17px 0}#top button{font-size:15px;padding:8px 16px}#top h1{font-size:24px}.sheet,.inner{padding:16px}#age{font-size:50px}.score{padding:18px 17px}.score .facts{font-size:11px}.facts b{font-size:17px}#mobile{display:flex;position:sticky;top:0;z-index:2;padding:10px 15px;background:var(--dark);color:#fff;margin:0 -16px 14px}#mobile a{color:white}.sheet{overflow:visible}label.field{grid-template-columns:1fr 75px 65px;gap:6px;font-size:13px}.field input{font-size:16px}.inner{font-size:14px}.brand{font-size:11px;letter-spacing:.02em}header nav{font-size:12px;gap:9px}#start button{font-size:22px;padding:19px 13px}#start .actions{gap:8px}#start p{font-size:16px}#start{margin:65px auto}#plot{max-height:137px}#summary{font-size:13px}}@media(max-width:470px){.brand:before{display:none}#top h1{font-size:21px}.score .row2 small{max-width:135px;text-align:right}.sheet .actions{flex-wrap:wrap}input[type=search]{flex-basis:100%}.sheet .actions button{flex:1}footer{gap:10px}footer span{margin:0}}
+</style></head>
+<body>
+<header><div class="brand">Longevity World Clock</div><nav><a href="@@GUIDE@@#guide">Guide ↗</a><a href="@@DOC@@model.md">Research ↗</a></nav></header>
+<main><div id="start">
+<h1>Choose your equation</h1>
+<p>Use the measurements you have to estimate your biological age.</p>
+<div class="actions"><button data-sex="men">Men <span>→</span></button><button data-sex="women">Women <span>→</span></button></div>
+<div id="intro">No date of birth needed. Your readings stay on this device.</div></div>
+<div id="app" hidden>
+<div id="top" class="row"><h1>Biological age</h1><div class="actions"><button data-sex="men">Men</button><button data-sex="women">Women</button></div></div>
+<div class="layout">
+<section class="sheet">
+<div id="mobile" class="row"><span id="mobileResult">Add a reading</span><a href="#result">Result ↑</a></div>
+<div class="row"><h2>Measurements</h2><span id="count" class="quiet"></span></div>
+<div class="progress"><div id="progress"></div></div>
+<div class="actions"><input type="search" id="find" aria-label="Find a measurement" placeholder="Find a measurement"><button id="load">Load example</button><button id="clear">Clear all</button></div>
+<div id="inputs"></div><p id="empty" hidden>No matching measurement.</p></section>
+<aside id="result"><div class="box">
+<div class="score"><div class="row"><span class="label">Reference years</span><span id="badge"></span></div>
+<div class="row2"><div><span id="age">—</span> years</div><small id="hint">Add a measurement</small></div>
+<div class="facts" aria-live="polite"><div>Mortality score<b id="score">—</b></div><div>Missing-data SD<b id="sd">—</b></div><div>Known terms<b id="known">—</b></div></div>
+</div>
+<div id="msg" hidden role="alert"></div><div id="warning" hidden></div>
+<div class="inner"><div id="summary"></div>
+<details id="explore"><summary>Explore a curve</summary>
+<select id="curve" aria-label="Choose a biomarker"></select><div class="row quiet"><span id="detail"></span><a id="guide">Evidence ↗</a></div>
+<svg id="plot" viewBox="0 0 484 155" role="img" aria-label="Contribution to the mortality score"></svg>
+<p class="quiet" id="value"></p>
+</details>
+<details><summary>All contributions</summary><div id="breakdown"></div></details>
+<details><summary>How to read your result</summary><p>Higher scores predict earlier death. The age compares the score with US reference groups. It doesn’t predict lifespan. The scale starts at 18 and projects beyond 79.</p>
+<p>The missing-data SD shows how much the score varies across plausible completions. It can underestimate error. Even zero leaves uncertainty about survival.</p>
+<p id="study"></p>
+<a href="@@DOC@@interpretation.md">Limits of interpretation ↗</a> · <a href="@@DOC@@years.md">Conversion to years ↗</a></details>
+</div></div></aside></div></div></main>
+<footer><a href="@@DOC@@measurements.md">Input definitions</a><a href="@@DOC@@full-results.md">Test results</a><span>Research preprint · @@VERSION@@</span></footer>
+<script type="application/json" id="payload">@@JSON@@</script><script>
+@@ENGINE@@
+const el=id=>document.getElementById(id),data=JSON.parse(el('payload').textContent),records={men:{},women:{}},demo={men:false,women:false};
+let side,model,profile,last,timer;
+const show=(id,str)=>{el(id).hidden=!str;el(id).textContent=str||'';};
+function choose(next){
+ if(side===next)return;
+ side=next;model=data[side];profile=records[side];el('app').hidden=false;el('start').hidden=true;
+ document.body.className=side;document.querySelectorAll('[data-sex]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sex===side));
+ el('inputs').replaceChildren();el('find').value='';el('empty').hidden=true;
+ for(const [category,keys] of data.groups){
+   const active=keys.filter(k=>model.fields.includes(k));if(!active.length)continue;
+   const group=document.createElement('div'),head=document.createElement('h3');head.textContent=category;group.append(head);
+   for(const k of active){
+     const f=data.fields[k],lab=document.createElement('label'),name=document.createElement('span'),unit=document.createElement('small'),box=document.createElement('input');
+     lab.className='field';lab.dataset.search=(f.name+' '+f.code+' '+k+' '+category+' '+f.unit).toLowerCase();
+     name.textContent=f.name;unit.textContent=f.unit;box.id='field-'+k;box.type='number';box.step='any';box.inputMode='decimal';box.autocomplete='off';box.value=profile[k]??'';
+     box.onfocus=()=>{el('curve').selectedIndex=model.terms.findIndex(t=>t.inputs.includes(k));plot();};
+     box.oninput=()=>{if(box.value==='')delete profile[k];else profile[k]=box.valueAsNumber;demo[side]=false;update();};
+     lab.append(name,box,unit);group.append(lab);
+   }
+   el('inputs').append(group);
+ }
+ el('curve').replaceChildren(...model.terms.map(t=>new Option(t.name,t.metric)));
+ el('curve').value=53;el('explore').open=innerWidth>860;
+ const c=model.c;el('study').textContent='Internal test C-index '+c.c.toFixed(3)+' (95% interval '+c.lo.toFixed(3)+'–'+c.hi.toFixed(3)+'). No complete panels were available.';
+ update();
+}
+function plot(){
+ const j=el('curve').selectedIndex,t=model.terms[j];if(!t)return;
+ const v=last?.values[j],known=Number.isFinite(v),val=last?.parts[j];
+ let [lo,hi]=t.bounds;
+ if(known){lo=Math.min(lo,Math.max(t.x[0],v));hi=Math.max(hi,Math.min(t.x.at(-1),v));}
+ let pts=t.x.map((x,i)=>[x,t.y[i]]).filter(p=>p[0]>=lo&&p[0]<=hi);
+ const high=Math.max(1e-12,...pts.map(p=>p[1]),known?val:0);
+ const x=q=>54+412*Math.min(1,Math.max(0,(q-lo)/(hi-lo))), y=q=>119-99*q/high;
+ const path=pts.map(p=>x(p[0]).toFixed(2)+','+y(p[1]).toFixed(2)).join(' ');
+ const tag=(u,z,label,align)=>'<text x="'+u+'" y="'+z+'" text-anchor="'+align+'" fill="#4b6070" font-size="13">'+label+'</text>';
+ const num=x=>+x.toPrecision(4);
+ el('plot').innerHTML='<path d="M54 20H466 M54 119H466" stroke="#c8d6d5"/><polyline stroke="currentColor" stroke-linejoin="round" stroke-width="3" points="'+path+'" fill="none"/>'+tag(49,24,num(high),'end')+tag(49,123,0,'end')+tag(54,142,num(lo),'start')+tag(466,142,num(hi),'end')+tag(260,142,t.unit,'middle')+(known?'<circle cx="'+x(v)+'" cy="'+y(val)+'" r="6" fill="#134db0" stroke="white" stroke-width="2"/>':'');
+ el('detail').textContent='Contribution · lower is better';
+ el('guide').href='@@GUIDE@@#m'+t.metric;
+ el('value').textContent=known?num(v)+' '+t.unit+' → '+val.toFixed(6)+(v<t.bounds[0]||v>t.bounds[1]?' · outside measured range':''):last?'Estimated contribution '+val.toFixed(6):'Uses '+t.inputs.map(k=>data.fields[k].name).join(' and ');
+}
+function update(){
+ clearTimeout(timer);last=null;let error;
+ document.querySelectorAll('.field input').forEach(n=>n.removeAttribute('aria-invalid'));
+ try{
+ const bad=model.fields.find(k=>el('field-'+k).validity.badInput);
+ if(bad)throw Object.assign(new Error('Check '+data.fields[bad].name+'.'),{keys:[bad]});
+ last=estimate(data,side,profile,0);
+ }catch(e){error=e.message;for(const k of (e.keys||[]))el('field-'+k).setAttribute('aria-invalid','true');}
+ const n=Object.keys(profile).length,K=last?.known||0,N=model.terms.length;
+ el('count').textContent=n+' / '+model.fields.length+' entered';el('progress').style.width=(100*n/model.fields.length)+'%';
+ el('badge').textContent=demo[side]?'Fictional example':!last?'Your profile':K<N?'Partial estimate':'Full profile';
+ el('age').textContent=last?last.years.toFixed(1):'—';el('score').textContent=last?last.score.toFixed(5):'—';el('known').textContent=K+' / '+N;
+ el('mobileResult').textContent=last?last.years.toFixed(1)+' years · '+(N-K)+' estimated':error||'Add a reading';
+ el('hint').textContent=last?K<N?(N-K)+' estimated contributions':'All terms known':error?'Check readings':'Add a measurement';
+ el('summary').textContent=last?(K<N?'Missing contributions are estimated. The result can change as you add readings. ':'')+'At ages 18–19 the median result was close to 50. Treat this as a reference score in years.':n&&!error?'Add the other input for this calculation.':'Start with any available test. Leave the others blank.';
+ show('msg',error);
+ const outside=model.terms.filter((t,i)=>last&&last.values[i]!==null&&(last.values[i]<t.bounds[0]||last.values[i]>t.bounds[1]));
+ show('warning',last&&[last.years>=80?'Projected beyond the reference ages.':'',outside.length?'Outside measured ranges · '+outside.map(t=>t.name).join(', '):''].filter(Boolean).join(' '));
+ el('sd').textContent=last?K<N?'…':'0.00000':'—';
+ if(last&&K<N)timer=setTimeout(()=>{el('sd').textContent=estimate(data,side,profile).sd.toFixed(5);},155);
+ el('breakdown').replaceChildren();
+ if(last)model.terms.forEach((t,i)=>{
+   const b=document.createElement('button'),v=document.createElement('span');
+   b.textContent=t.name;v.textContent=last.parts[i].toFixed(6);b.append(v);
+   if(last.values[i]===null){b.className='italic';v.textContent='Est. '+v.textContent;}
+   b.onclick=()=>{el('curve').selectedIndex=i;el('explore').open=true;plot();el('explore').scrollIntoView({block:'nearest'});};
+   el('breakdown').append(b);
+ });else el('breakdown').textContent='No score yet.';
+ plot();
+}
+el('find').oninput=()=>{
+ const words=el('find').value.toLowerCase().trim().split(/\s+/);
+ for(const lab of document.querySelectorAll('.field'))lab.hidden=!words.every(w=>lab.dataset.search.includes(w));
+ for(const group of el('inputs').children)group.hidden=!group.querySelector('label:not([hidden])');
+ el('empty').hidden=!!document.querySelector('.field:not([hidden])');
+};
+function fill(example){
+ records[side]=profile=example?{...model.example}:{};demo[side]=example;
+ el('find').value='';el('find').oninput();
+ for(const k of model.fields)el('field-'+k).value=profile[k]??'';
+ update();
+}
+el('curve').onchange=plot;el('clear').onclick=()=>fill(false);el('load').onclick=()=>fill(true);
+document.querySelectorAll('[data-sex]').forEach(b=>b.onclick=()=>choose(b.dataset.sex));
+const requested=new URLSearchParams(location.search).get('sex');if(['men','women'].includes(requested))choose(requested);
+</script></body></html>

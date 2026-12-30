@@ -1,6 +1,6 @@
 # How often did the two judgments agree?
 
-> **Published clock · v2026-12-29.1**. This page documents the fitted clocks. The [current screening](../research/selection/README.md) retains [75 biomarkers at Step 13](https://nopara73.github.io/LongevityWorldClock/curves/#step-13/kept) and [53 at Step 14](https://nopara73.github.io/LongevityWorldClock/curves/#step-14/kept).
+> **Archived evidence · v2026-12-29.1**. [Current selection](selection/README.md) · [Current scoring results](../docs/model.md)
 
 We sent 116 sets of curves and source extracts to GPT-6.3 Astra twice. Each call started with an empty history. The first run determined eligibility. We kept the second for this comparison alone. Both returned all 207 sex-specific answers. None was missing.
 

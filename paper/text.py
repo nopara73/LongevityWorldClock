@@ -150,10 +150,13 @@ def step_copy():
     }
 
 
-def readme(info, study):
+def readme(info, study, *, guide_site=None, steps_list=STEPS):
+    def route(path):
+        return guide_site + "#" + path if guide_site else reader(info, path)
+
     parts = [
         "# " + FULL,
-        status(info, reader(info)),
+        status(info, guide_site + "#guide" if guide_site else reader(info)),
         "## Abstract",
         *ABSTRACT,
     ]
@@ -162,14 +165,18 @@ def readme(info, study):
         label = f"{side.title()} · {len(form['fields'])} inputs"
         parts.extend([f"## [{label}](docs/{side}.md)", equation(side, form)])
     parts.append("## Steps to reproduce")
-    steps = [f"{i}. [{title}](docs/{slug}.md)" for i, (title, slug) in enumerate(STEPS, 1)]
+    steps = [f"{i}. [{title}](docs/{slug}.md)" for i, (title, slug) in enumerate(steps_list, 1)]
     steps[0] += (
         f"<br>We consider ~{study.dna_scale} possible ways a human being can be described. "
-        f"Of these, we identify [{study.screen['raw']:,}]({reader(info, 'inventory/individual')}) as relevant."
+        f"Of these, we identify [{study.screen['raw']:,}]({route('inventory/individual')}) as relevant."
     )
     descriptions = step_copy()
+    if guide_site:
+        descriptions[13] = (
+            "A better score shouldn’t come from going against a recommendation or losing physical capacity. We check each biomarker and every input in its formula."
+        )
     for number, description in descriptions.items():
-        url = reader(info, f"step-{number}/kept")
+        url = route(f"step-{number}/kept")
         steps[number - 1] += (
             f"<br>{description} [{study.survivors[number - 1]:,} biomarkers]({url}) remain."
         )

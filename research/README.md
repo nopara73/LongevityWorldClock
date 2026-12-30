@@ -1,6 +1,6 @@
 # Which measurements are associated with survival?
 
-> **Published clock · v2026-12-29.1**. This page documents the fitted clocks. The [current screening](../research/selection/README.md) retains [75 biomarkers at Step 13](https://nopara73.github.io/LongevityWorldClock/curves/#step-13/kept) and [53 at Step 14](https://nopara73.github.io/LongevityWorldClock/curves/#step-14/kept).
+> **Archived evidence · v2026-12-29.1**. [Current selection](selection/README.md) · [Current scoring results](../docs/model.md)
 
 [Explore all biomarkers](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.3) · [Read the paper](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.3/paper.pdf) · [Download the interactive study](https://github.com/nopara73/LongevityWorldClock/releases/download/v2026-12-29.1/Mortality-and-medical-evidence.html)
 

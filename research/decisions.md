@@ -1,6 +1,6 @@
 # Survival and medical evidence
 
-> **Published clock · v2026-12-29.1**. This page documents the fitted clocks. The [current screening](../research/selection/README.md) retains [75 biomarkers at Step 13](https://nopara73.github.io/LongevityWorldClock/curves/#step-13/kept) and [53 at Step 14](https://nopara73.github.io/LongevityWorldClock/curves/#step-14/kept).
+> **Archived evidence · v2026-12-29.1**. [Current selection](selection/README.md) · [Current scoring results](../docs/model.md)
 
 A row represents one biomarker in one sex. Open its name to see the fitted curve, all follow-up windows, the uncertainty and its Step 13 judgment, if eligible. At Step 13 only **Opposed** was excluded. A matching direction on part of a curve and no applicable direction both passed. The [independent repeat](agreement.md) had no vote.
 

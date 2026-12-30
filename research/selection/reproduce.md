@@ -1,6 +1,6 @@
-# Replaying the pre-clock review
+# Replaying the screening
 
-The study and both published clocks are pinned in [hold.json](hold.json). While it exists, pushes to master verify the proposed pool and publish its atlas with those exact release assets. No clock training, score-to-years conversion or retrospective changes to the paper run in this mode.
+The [comparison release](baseline.json) identifies the historical scores. The [current panel](../../studies/scoring/README.md) uses the Step 14 sets and score functions together.
 
 ## Public replay
 

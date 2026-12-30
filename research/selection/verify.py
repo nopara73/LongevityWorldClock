@@ -233,7 +233,7 @@ def geometry(ts, cc):
     )
 
 
-def verify():
+def verify(generated=None):
     regressions()
     input_regressions()
     ts = tests()
@@ -253,7 +253,7 @@ def verify():
     r = build(ts, cc)
     assert compact(r) == compact(read("results.json"))
     selection_checks(early, r)
-    hold = read("hold.json")
+    hold = read("hold.json" if (HERE / "hold.json").is_file() else "baseline.json")
     assert hold["through"] == r["through"] == 14 and r["edition"] == hold["clock"]
     data = atlas.dataset()
     hazard_checks.verify(ts, cc, data)
@@ -279,13 +279,19 @@ def verify():
     assert 84 in g["records"][9051][1] and 97 in g["records"][9057][1]
     assert 87 in g["records"][9297][1]
     repo = HERE.parents[1]
-    readme = (repo / "README.md").read_text("utf8")
+
+    def content(path):
+        if generated is None:
+            return (repo / path).read_text("utf8")
+        return generated[path]
+
+    readme = content("README.md")
     assert f"[Interactive Guide]({guide.SITE}#guide)" in readme.splitlines()[2]
     for i, n in enumerate(counts, 1):
         label = f"{n:,}" if i == 1 else f"{n:,} biomarkers"
         path = "inventory/individual" if i == 1 else f"step-{i}/kept"
         assert readme.count(f"[{label}]({guide.SITE}#{path})") == 1, i
-    sources = (repo / "docs/recognition.md").read_text("utf8")
+    sources = content("docs/recognition.md")
     groups = Counter(m[3] for m in data["guide"]["measurements"] if m[2] > 9)
     assert groups.keys() <= ACTIVE
     for source, n in groups.items():
@@ -308,7 +314,7 @@ def verify():
                 )
                 assert d["wide"][0] <= a["limit"][0] and d["wide"][1] >= a["limit"][1]
     for name, text in report.report(data).items():
-        assert (HERE / name).read_text("utf8") == text, name
+        assert content((HERE / name).resolve().relative_to(repo).as_posix()) == text, name
     atlas.render(data=data)
     assert Path(atlas.BASE / "index.html").stat().st_size > 0
     print("Verified all gates and curves.", r["steps"]["14"]["count"])

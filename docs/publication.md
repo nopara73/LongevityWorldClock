@@ -4,9 +4,9 @@ The [workflow](../.github/workflows/paper.yml) tests contributions on pull reque
 
 ## Publishing the screening study
 
-The [screening release](../research/release.json) identifies the evidence through Step 13. Actions verifies that evidence, the [Step 14 repeatability decisions](../studies/variation/decisions-14.md) and the exact terms and inputs eligible for each fitted model. The screening supplement has its own UTC tag of the form `screening-vYYYY-MM-DD.N`. A screening-only publication uses a separate prerelease and keeps the last full clock available.
+The [screening decisions](../research/selection/README.md) cover Steps 1–14. Actions verifies the [individual results](../research/selection/results.json) and checks every term and ingredient in the two clocks. The interactive guide at `research/` and `curves/` includes the biomarker paths and links to Steps 15–22.
 
-The deployment preserves each supplement at `screening/<tag>/`. A full release presents the same evidence at `screening/` with the clock’s current measurement labels. The original supplement, source labels and recorded judgments remain available. A link requesting an older screen opens its archived edition.
+The [mortality supplement](../research/release.json) preserves the earlier association analyses. The deployment retains each archived supplement at `screening/<tag>/`. Use the interactive guide for current selection decisions.
 
 ## What a release identifies
 
@@ -14,7 +14,7 @@ The deployment preserves each supplement at `screening/<tag>/`. A full release p
 * The author list comes from GitHub's default-branch contributors and attributed commit authors through the source revision. The latter covers recent contributions while GitHub's list is cached. It includes unique user logins and skips bots and anonymous commits. GitHub attribution records software contributions. It cannot establish agreement with the conclusions, medical responsibility or authorship under a particular journal policy.
 * The publication commit contains the version, date, source commit and authors in `paper/release.json`. The byline, PDF metadata and `CITATION.cff` use the same list. The paper links to the tagged files and gives the pre-publication source commit. The `README.md` and the numerical supplements in `docs/` come from the fitted parameter files.
 * The [calculator](https://nopara73.github.io/LongevityWorldClock/) and [study browser](https://nopara73.github.io/LongevityWorldClock/research/) follow the latest release. Each release includes a vector PDF, three standalone HTML files and `SHA256SUMS`. Download the calculator, study and mortality evidence HTML files to follow that edition offline. The calculator starts with the choice of a formula. Readers can enter their own measurements or load a fictional example. Calculations run in the browser without sending or storing measurements.
-* Publication checks the [study lock](../results/lock.json) and the separate [reference lock](../results/years-lock.json). The latter binds both tables in years and the reference analysis to the original equations. The [calculation records](../provenance/analysis-inputs.json) verify the methods, candidate identities and output checksums. The release job uses the frozen results, refreshes the versioned links and writes only changed chapters. It never estimates a new clock.
+* Publication checks the [fixed curves, panel, coefficients, reference distributions and comparison](../studies/scoring/lock.json). The comparison model retains the [study lock](../results/lock.json) and the separate [reference lock](../results/years-lock.json). The latter binds both tables in years and the reference analysis to the original equations. The [calculation records](../provenance/analysis-inputs.json) verify the methods, candidate identities and output checksums. The release job uses the frozen results, refreshes the versioned links and writes only changed chapters. It never estimates a new clock.
 
 ## Checking a change
 

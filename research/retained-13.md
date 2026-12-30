@@ -1,6 +1,6 @@
 # Step 13 · 111 biomarkers retained
 
-> **Published clock · v2026-12-29.1**. This page documents the fitted clocks. The [current screening](../research/selection/README.md) retains [75 biomarkers at Step 13](https://nopara73.github.io/LongevityWorldClock/curves/#step-13/kept) and [53 at Step 14](https://nopara73.github.io/LongevityWorldClock/curves/#step-14/kept).
+> **Archived evidence · v2026-12-29.1**. [Current selection](selection/README.md) · [Current scoring results](../docs/model.md)
 
 91 in men and 100 in women. 80 met the requirement in both groups. Each row links to the fitted curve, the follow-up search and any Step 13 decision.
 

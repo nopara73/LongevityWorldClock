@@ -301,7 +301,7 @@ function plot(g, r, a) {
         bar.setAttribute("x1", pos);
         bar.setAttribute("x2", pos);
         bar.setAttribute("visibility", "visible");
-        tip.innerHTML = `<b>${fmt(v)} ${esc(r.unit)}</b>${v < l || v > h ? "<br>Extrapolated" : ""}<br>Score · ${fmt(c)} mo${mode.compare ? "<br>Published · " + fmt(b) + " mo" : ""}`;
+        tip.innerHTML = `<b>${fmt(v)} ${esc(r.unit)}</b>${v < l || v > h ? "<br>Extrapolated" : ""}<br>Score · ${fmt(c)} mo${mode.compare ? "<br>v2026-12-29.1 · " + fmt(b) + " mo" : ""}`;
         tip.hidden = false;
         tip.style.left =
             Math.max(
@@ -441,7 +441,6 @@ window.onresize = () => {
 };
 window.onbeforeprint = () => document.querySelectorAll("article").forEach(draw);
 const repo = "https://github.com/nopara73/LongevityWorldClock/blob/master/";
-const reader = "https://nopara73.github.io/LongevityWorldClock/research/?v=" + study.base;
 const sectionTitle = el("page-title").textContent;
 const guide = study.guide;
 const sourceFor = new Map(guide.raw.map(([id, , domain]) => [id, domain]));
@@ -470,13 +469,10 @@ function contents() {
     el("guide").innerHTML =
         html +
         "</div><h2>How do we build the clock?</h2>" +
-        '<div class="panelbox"><div class="gline"><div class="gtext">The current screening ends at Step 14.' +
-        "<small>Steps 15–22 and the calculator use the " +
-        esc(study.base) +
-        " screening.</small></div>" +
-        '<a class="total" href="' +
-        reader +
-        '#joint">Published study ↗</a></div></div>';
+        '<div class="panelbox">' + (study.chapters || []).map(([title,slug],i) =>
+        '<a class="gline" href="' + repo + 'docs/' + slug + '.md"><div class="gtext">' +
+        (i+15) + '. ' + esc(title) + '</div><span>↗</span></a>').join('') +
+        '<a class="gline" href="https://nopara73.github.io/LongevityWorldClock/">Open calculator ↗</a></div>';
 }
 
 function listPage(step, view, query) {
@@ -558,13 +554,9 @@ function listPage(step, view, query) {
             .map((r) => {
                 const [id, name] = r;
                 const metric = raw ? r[5][0] : id;
-                const extra = guide.extra.includes(metric);
-                const via = raw ? "entry/" : "test/";
                 const disposition = raw ? "" : r[2] <= 11 ? " · Out at Step " + r[2] : " · Linked data";
                 const labels = step === 9 && r[3] ? " · Source " + r[3] : "";
-                const more = extra
-                    ? '<a href="#' + (raw ? "raw" : "m") + id + '">Decisions →</a>'
-                    : '<a href="' + reader + "#" + via + id + '">Evidence ↗</a>';
+                const more = '<a href="#' + (raw ? "raw" : "m") + id + '">Decisions →</a>';
                 const inspect = index.has(metric) ? '<a href="#m' + metric + '">Curve →</a>' : "";
                 return (
                     '<div class="gline"><div class="gtext">' +
@@ -585,9 +577,36 @@ function listPage(step, view, query) {
     render();
 }
 
+function detailList([title, prefix, ids], params) {
+    const filter = new URLSearchParams(params).get("group");
+    const entries = ids.map(item => {
+        const [id, label] = Array.isArray(item) ? item : [item];
+        const row = prefix === "raw" ? rawIndex.get(id) : prefix === "group" ? guide.grouped[id] : guide.paths[id];
+        const name = label || row[prefix === "raw" ? 1 : 0];
+        return {id, name, group: row[1]};
+    }).filter(r => !filter || String(r.group) === filter).sort((a,b) => a.name.localeCompare(b.name));
+    el("guide").innerHTML = '<div class="tools"><a href="#steps">All steps</a>' +
+        '<input type="search" id="term" placeholder="Find a measurement" aria-label="Find a measurement">' +
+        '<output id="found" aria-live="polite"></output><button id="prev">←</button><button id="next">→</button></div>' +
+        '<div class="panelbox" id="results"></div>';
+    function render(start = 0) {
+        const q = words(el("term").value);
+        const rows = entries.filter(r => !q || words(r.name).includes(q));
+        const end = Math.min(start + 50, rows.length);
+        el("found").textContent = end ? num(start+1) + "–" + num(end) + " of " + num(rows.length) : "No matches";
+        el("prev").disabled = !start;
+        el("next").disabled = end === rows.length;
+        el("prev").onclick = () => render(start-50);
+        el("next").onclick = () => render(end);
+        el("results").innerHTML = rows.slice(start,end).map(({id,name}) =>
+            '<div class="gline"><a href="#'+prefix+id+'">'+esc(name)+'</a></div>').join("");
+    }
+    el("term").oninput = () => render();
+    render();
+}
 function navigate() {
     const [address, params] = location.hash.slice(1).split("?");
-    const path = address.replace(/\/hr$/, "");
+    const path = address.replace(/\/hr$/, "").replace(/^test\//,"m").replace(/^entry\//,"raw");
     const list = path.match(
         /^(inventory|step-(?:[2-9]|10)|step-11(?!\/kept))(?:\/(kept|lost|all|individual|backfilled|families))?$/,
     );
@@ -596,7 +615,8 @@ function navigate() {
     const raw = entry && (entry[1] === "raw" ? rawIndex.get(+entry[2]) : guide.grouped[entry[2]]);
     const k = id && guide.paths[id] ? +id : 0;
     const curves = Boolean(index.has(k) || Object.hasOwn(routes, path) || path.startsWith("list/"));
-    const home = !(list || raw || k || curves || path === "steps");
+    const extra = guide.views && Object.hasOwn(guide.views,path) && guide.views[path];
+    const home = !(extra || list || raw || k || curves || path === "steps");
     const i = list && (list[1] === "inventory" ? 1 : Number(list[1].slice(5)));
     const heading = k
         ? metricName(k)
@@ -605,15 +625,16 @@ function navigate() {
           : list
             ? guide.steps[i - 1][0]
             : path === "steps"
-              ? "All 14 steps"
+              ? "All steps"
               : home
                 ? "Find a biomarker"
                 : sectionTitle;
-    document.title = heading + " · Longevity World Clock";
-    el("page-title").textContent = heading;
+    const title = extra ? extra[0] : heading;
+    document.title = title + " · Longevity World Clock";
+    el("page-title").textContent = title;
     el("heading").hidden = home;
     el("finder").hidden = !home;
-    el("guide").hidden = !(list || raw || path === "steps");
+    el("guide").hidden = !(extra || list || raw || path === "steps");
     el("journey").hidden = !k;
     el("filters").hidden = el("atlas").hidden = !curves;
     el("stats").hidden = !(path === "steps" || path === "step-14/kept");
@@ -634,6 +655,7 @@ function navigate() {
         if (matchMedia("(pointer: fine)").matches) el("lookup").focus({ preventScroll: true });
         return;
     }
+    if (extra) return detailList(extra, params);
     if (path === "steps") return contents();
     if (list)
         return listPage(
