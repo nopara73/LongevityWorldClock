@@ -119,10 +119,12 @@ def test_readme_contract(study, pages):
         assert body.startswith(r"\begin{aligned}") and body.endswith(r"\end{aligned}")
         terms = body.removeprefix(r"\begin{aligned}").removesuffix(r"\end{aligned}")
         prefix = "f" if side == "men" else "g"
-        assert [row.strip() for row in terms.split(r"\\")] == [
-            ("{}+{}" if j > 1 else "") + rf"&{prefix}_{{{j}}}(\text{{{LABELS[t['metric']][0]}}})"
-            for j, t in enumerate(f["terms"], 1)
-        ]
+        rows = terms.split(r"\\")
+        for j, (row, term) in enumerate(zip(rows, f["terms"], strict=True), 1):
+            metric = term["metric"]
+            sign = "{}+{}" if j > 1 else ""
+            icons = "".join(rf"\text{{{icon}}}\enspace" for icon in text.equipment_icons(metric))
+            assert row.strip() == rf"{sign}&{prefix}_{{{j}}}({icons}\text{{{LABELS[metric][0]}}})"
         assert not {"age", "birth", "dob"} & set(f["fields"])
     end = blocks.index("## Opportunities for individualization")
     tail = blocks[split_at + 1 : end]
@@ -558,10 +560,14 @@ def test_published_budgets_show_the_first_crossing_without_early_rounding(study,
 
 
 def test_equations_name_measurements_without_decomposing_them(study):
+    assert text.equipment_icons(7414) == ("🩺",)  # Two pressures from the same cuff.
+    assert text.equipment_icons(6628) == ("📏", "🗜️")  # Arm circumference and skinfold.
+    assert text.equipment_icons(103) == ("🩸",)
+    assert text.equipment_icons(118) == ("🧪",)
     for side in SIDES:
         form = study[side]["formula"]
         eq = text.equation(side, form)
-        names = re.findall(r"[fg]_\{\d+\}\(\\text\{([^{}]+)\}\)", eq)
+        names = re.findall(r"\\text\{([^{}]+)\}\)", eq)
         assert len(names) == len(form["terms"])
         assert names == [LABELS[t["metric"]][0] for t in form["terms"]]
         from lwc.inputs import bill

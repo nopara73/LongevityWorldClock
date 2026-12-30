@@ -10,24 +10,24 @@ The expression in parentheses adds the measured contributions to form a unitless
 \underbrace{\mathrm{LWC}_{\mathrm{men}}}_{\substack{\text{Biological age}\\\text{in years}}}
 = 18 + \int_{18}^{\infty} \widehat{F}_{\mathrm{men},a}\!\left(
 \begin{aligned}
-&f_{1}(\text{Mean systolic blood pressure}) \\
-{}+{}&f_{2}(\text{Resting pulse}) \\
-{}+{}&f_{3}(\text{Mid-upper arm circumference}) \\
-{}+{}&f_{4}(\text{Baseline peak expiratory flow}) \\
-{}+{}&f_{5}(\text{Glycated hemoglobin}) \\
-{}+{}&f_{6}(\text{Hematocrit}) \\
-{}+{}&f_{7}(\text{Red cell count}) \\
-{}+{}&f_{8}(\text{Mean corpuscular volume}) \\
-{}+{}&f_{9}(\text{Red cell distribution width (CV)}) \\
-{}+{}&f_{10}(\text{White blood cell count}) \\
-{}+{}&f_{11}(\text{Blood urea nitrogen}) \\
-{}+{}&f_{12}(\text{Spot urine albumin-to-creatinine ratio}) \\
-{}+{}&f_{13}(\text{Alkaline phosphatase}) \\
-{}+{}&f_{14}(\text{Serum albumin}) \\
-{}+{}&f_{15}(\text{Total serum protein}) \\
-{}+{}&f_{16}(\text{Gamma-glutamyltransferase}) \\
-{}+{}&f_{17}(\text{C-reactive protein}) \\
-{}+{}&f_{18}(\text{Spot urine albumin})
+&f_{1}(\text{🩺}\enspace\text{Mean systolic blood pressure}) \\
+{}+{}&f_{2}(\text{⌚}\enspace\text{Resting pulse}) \\
+{}+{}&f_{3}(\text{📏}\enspace\text{Mid-upper arm circumference}) \\
+{}+{}&f_{4}(\text{💨}\enspace\text{Baseline peak expiratory flow}) \\
+{}+{}&f_{5}(\text{🩸}\enspace\text{Glycated hemoglobin}) \\
+{}+{}&f_{6}(\text{🩸}\enspace\text{Hematocrit}) \\
+{}+{}&f_{7}(\text{🩸}\enspace\text{Red cell count}) \\
+{}+{}&f_{8}(\text{🩸}\enspace\text{Mean corpuscular volume}) \\
+{}+{}&f_{9}(\text{🩸}\enspace\text{Red cell distribution width (CV)}) \\
+{}+{}&f_{10}(\text{🩸}\enspace\text{White blood cell count}) \\
+{}+{}&f_{11}(\text{🩸}\enspace\text{Blood urea nitrogen}) \\
+{}+{}&f_{12}(\text{🧪}\enspace\text{Spot urine albumin-to-creatinine ratio}) \\
+{}+{}&f_{13}(\text{🩸}\enspace\text{Alkaline phosphatase}) \\
+{}+{}&f_{14}(\text{🩸}\enspace\text{Serum albumin}) \\
+{}+{}&f_{15}(\text{🩸}\enspace\text{Total serum protein}) \\
+{}+{}&f_{16}(\text{🩸}\enspace\text{Gamma-glutamyltransferase}) \\
+{}+{}&f_{17}(\text{🩸}\enspace\text{C-reactive protein}) \\
+{}+{}&f_{18}(\text{🧪}\enspace\text{Spot urine albumin})
 \end{aligned}
 \right)\,\mathrm{d}a
 ```

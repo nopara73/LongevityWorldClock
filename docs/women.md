@@ -10,32 +10,32 @@ The expression in parentheses adds the measured contributions to form a unitless
 \underbrace{\mathrm{LWC}_{\mathrm{women}}}_{\substack{\text{Biological age}\\\text{in years}}}
 = 18 + \int_{18}^{\infty} \widehat{F}_{\mathrm{women},a}\!\left(
 \begin{aligned}
-&g_{1}(\text{Mean systolic blood pressure}) \\
-{}+{}&g_{2}(\text{Mean seated diastolic pressure}) \\
-{}+{}&g_{3}(\text{Resting pulse}) \\
-{}+{}&g_{4}(\text{Mid-upper arm circumference}) \\
-{}+{}&g_{5}(\text{Baseline peak expiratory flow}) \\
-{}+{}&g_{6}(\text{HDL cholesterol}) \\
-{}+{}&g_{7}(\text{Hemoglobin}) \\
-{}+{}&g_{8}(\text{Hematocrit}) \\
-{}+{}&g_{9}(\text{Red cell count}) \\
-{}+{}&g_{10}(\text{Mean corpuscular volume}) \\
-{}+{}&g_{11}(\text{Mean corpuscular hemoglobin}) \\
-{}+{}&g_{12}(\text{Mean corpuscular hemoglobin concentration}) \\
-{}+{}&g_{13}(\text{Red cell distribution width (CV)}) \\
-{}+{}&g_{14}(\text{White blood cell count}) \\
-{}+{}&g_{15}(\text{Blood urea nitrogen}) \\
-{}+{}&g_{16}(\text{Spot urine albumin-to-creatinine ratio}) \\
-{}+{}&g_{17}(\text{Alkaline phosphatase}) \\
-{}+{}&g_{18}(\text{Serum albumin}) \\
-{}+{}&g_{19}(\text{Gamma-glutamyltransferase}) \\
-{}+{}&g_{20}(\text{Total 25-hydroxyvitamin D}) \\
-{}+{}&g_{21}(\text{Triceps skinfold}) \\
-{}+{}&g_{22}(\text{Random blood glucose}) \\
-{}+{}&g_{23}(\text{C-reactive protein}) \\
-{}+{}&g_{24}(\text{Spot urine albumin}) \\
-{}+{}&g_{25}(\text{Mid-arm muscle circumference}) \\
-{}+{}&g_{26}(\text{Pulse pressure})
+&g_{1}(\text{🩺}\enspace\text{Mean systolic blood pressure}) \\
+{}+{}&g_{2}(\text{🩺}\enspace\text{Mean seated diastolic pressure}) \\
+{}+{}&g_{3}(\text{⌚}\enspace\text{Resting pulse}) \\
+{}+{}&g_{4}(\text{📏}\enspace\text{Mid-upper arm circumference}) \\
+{}+{}&g_{5}(\text{💨}\enspace\text{Baseline peak expiratory flow}) \\
+{}+{}&g_{6}(\text{🩸}\enspace\text{HDL cholesterol}) \\
+{}+{}&g_{7}(\text{🩸}\enspace\text{Hemoglobin}) \\
+{}+{}&g_{8}(\text{🩸}\enspace\text{Hematocrit}) \\
+{}+{}&g_{9}(\text{🩸}\enspace\text{Red cell count}) \\
+{}+{}&g_{10}(\text{🩸}\enspace\text{Mean corpuscular volume}) \\
+{}+{}&g_{11}(\text{🩸}\enspace\text{Mean corpuscular hemoglobin}) \\
+{}+{}&g_{12}(\text{🩸}\enspace\text{Mean corpuscular hemoglobin concentration}) \\
+{}+{}&g_{13}(\text{🩸}\enspace\text{Red cell distribution width (CV)}) \\
+{}+{}&g_{14}(\text{🩸}\enspace\text{White blood cell count}) \\
+{}+{}&g_{15}(\text{🩸}\enspace\text{Blood urea nitrogen}) \\
+{}+{}&g_{16}(\text{🧪}\enspace\text{Spot urine albumin-to-creatinine ratio}) \\
+{}+{}&g_{17}(\text{🩸}\enspace\text{Alkaline phosphatase}) \\
+{}+{}&g_{18}(\text{🩸}\enspace\text{Serum albumin}) \\
+{}+{}&g_{19}(\text{🩸}\enspace\text{Gamma-glutamyltransferase}) \\
+{}+{}&g_{20}(\text{🩸}\enspace\text{Total 25-hydroxyvitamin D}) \\
+{}+{}&g_{21}(\text{🗜️}\enspace\text{Triceps skinfold}) \\
+{}+{}&g_{22}(\text{🩸}\enspace\text{Random blood glucose}) \\
+{}+{}&g_{23}(\text{🩸}\enspace\text{C-reactive protein}) \\
+{}+{}&g_{24}(\text{🧪}\enspace\text{Spot urine albumin}) \\
+{}+{}&g_{25}(\text{📏}\enspace\text{🗜️}\enspace\text{Mid-arm muscle circumference}) \\
+{}+{}&g_{26}(\text{🩺}\enspace\text{Pulse pressure})
 \end{aligned}
 \right)\,\mathrm{d}a
 ```

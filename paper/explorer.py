@@ -243,32 +243,40 @@ def payload(study):
     return result
 
 
+# The calculator and the equations group readings by the same equipment.
+EQUIPMENT = {
+    "spirometer": ("Spirometry", "💨", GROUPS["Spirometry"]),
+    "blood": (
+        "Blood tests",
+        "🩸",
+        " ".join(
+            GROUPS[k]
+            for k in ("Blood count", "Blood chemistry", "Fasting tests", "Other blood tests")
+        ),
+    ),
+    "urine": ("Urine tests", "🧪", GROUPS["Urine"]),
+    "pressure": ("BP cuff", "🩺", "sbp dbp"),
+    "watch": ("Pulse timer", "⌚", "pulse"),
+    "grip": ("Grip meter", "✊", "grip other_grip"),
+    "tape": ("Tape measure", "📏", "height waist hip thigh arm calf"),
+    "caliper": ("Skinfold calipers", "🗜️", "triceps suprailiac"),
+    "ecg": ("Resting ECG", "📈", GROUPS["Resting ECG"]),
+    "reaction": ("Visual reaction test", "👁️", "response"),
+    "sleep": ("Sleep tracker", "💤", "sri"),
+    "scale": ("Body scale", "⚖️", "mass"),
+}
+FIELD_EMOJI = {k: emoji for _, emoji, keys in EQUIPMENT.values() for k in keys.split()}
+
+
 def supplies(models):
     """Show equipment shared by the two panels separately from any extras."""
-    lung = GROUPS["Spirometry"]
-    used = {k for model in models.values() for k in model["fields"] if k in lung.split()}
-    by_kit = {
-        "spirometer": ("Peak flow meter" if used == {"pef"} else "Spirometry", lung),
-        "blood": (
-            "Blood tests",
-            " ".join(
-                GROUPS[k]
-                for k in ("Blood count", "Blood chemistry", "Fasting tests", "Other blood tests")
-            ),
-        ),
-        "urine": ("Urine tests", GROUPS["Urine"]),
-        "pressure": ("BP cuff", "sbp dbp"),
-        "watch": ("Pulse timer", "pulse"),
-        "grip": ("Grip meter", "grip other_grip"),
-        "tape": ("Tape measure", "height waist hip thigh arm calf"),
-        "caliper": ("Skinfold calipers", "triceps suprailiac"),
-        "ecg": ("Resting ECG", GROUPS["Resting ECG"]),
-        "reaction": ("Visual reaction test", "response"),
-        "sleep": ("Sleep tracker", "sri"),
-        "scale": ("Body scale", "mass"),
-    }
+    fields = {k for model in models.values() for k in model["fields"]}
+    if fields - FIELD_EMOJI.keys():
+        raise ValueError("Missing equipment on the calculator welcome screen")
     owners = {"both": [], "men": [], "women": []}
-    for icon, (title, inputs) in by_kit.items():
+    for icon, (title, _, inputs) in EQUIPMENT.items():
+        if icon == "spirometer" and fields.intersection(inputs.split()) == {"pef"}:
+            title = "Peak flow meter"
         using = [side for side in SIDES if set(inputs.split()).intersection(models[side]["fields"])]
         if not using:
             continue
@@ -276,9 +284,6 @@ def supplies(models):
         owners[key].append(
             f'<li><svg aria-hidden="true"><use href="#icon-{icon}"/></svg><span>{title}</span></li>'
         )
-    for model in models.values():
-        if set(model["fields"]) - {k for _, group in by_kit.values() for k in group.split()}:
-            raise ValueError("Missing equipment on the calculator welcome screen")
     groups = []
     for key, items in owners.items():
         if items:

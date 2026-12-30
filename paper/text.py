@@ -6,6 +6,7 @@ from lwc.inputs import DERIVED, compute, ingredients
 from lwc.score import contribution
 from lwc.years import FLOOR
 
+from .explorer import FIELD_EMOJI
 from .labels import FIELDS, expressions
 from .metadata import CALCULATOR, FULL, PDF, TOOL, download, reader
 from .steps import GROUPS, NUMBER, STEPS
@@ -40,13 +41,20 @@ def letter(side):
     return "f" if side == "men" else "g"
 
 
+def equipment_icons(metric):
+    """Show each tool once, in the order its readings enter the calculation."""
+    return tuple(dict.fromkeys(FIELD_EMOJI[k] for k in ingredients(metric)))
+
+
 def equation(side, form):
     """Display the complete mapping from measured inputs to biological age."""
     rows = []
     for i, term in enumerate(form["terms"], 1):
-        name = LABELS[term["metric"]][0]
+        metric = term["metric"]
+        icons = "".join(rf"\text{{{icon}}}\enspace" for icon in equipment_icons(metric))
+        name = LABELS[metric][0]
         sign = "{}+{}" if i > 1 else ""
-        rows.append(rf"{sign}&{letter(side)}_{{{i}}}(\text{{{name}}})")
+        rows.append(rf"{sign}&{letter(side)}_{{{i}}}({icons}\text{{{name}}})")
     sex = rf"\mathrm{{{side}}}"
     return "\n".join(
         [
