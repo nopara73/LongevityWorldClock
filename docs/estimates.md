@@ -1,6 +1,6 @@
 # Same name, different estimates
 
-These 94 readings belong to 33 groups. Each row has its own screening decision. Follow a measurement to see its definition, evidence and reason for stopping.
+These 106 readings belong to 35 groups. Each row has its own screening decision. Follow a measurement to see its definition, evidence and reason for stopping.
 
 The last two columns show where each measurement first failed or whether it passed through Step 14.
 
@@ -265,4 +265,26 @@ The last two columns show where each measurement first failed or whether it pass
 | [24-hour urine volume](https://nopara73.github.io/LongevityWorldClock/curves/#m860) | Total in a complete 24-hour collection | Step 11 | Step 11 |
 | [Adjusted 24-hour urine volume](https://nopara73.github.io/LongevityWorldClock/curves/#m773) | Volume scaled by the actual collection interval to an estimated 24-hour rate | Step 10 | Step 10 |
 
-[InBody estimates by model](../research/selection/sources.md#inbody)
+## Risk-weighted ApoB
+
+| Measurement | What distinguishes it | Men | Women |
+|---|---|---|---|
+| [Risk-weighted ApoB (2026)](https://nopara73.github.io/LongevityWorldClock/curves/#m7605) | Three inputs, no fasting requirement | Step 11 | Step 11 |
+| [Risk-weighted ApoB (2024)](https://nopara73.github.io/LongevityWorldClock/curves/#m7606) | Two inputs, sevenfold weight on Lp(a) particles | Step 9 | Step 9 |
+| [Risk-weighted ApoB (2026, fasting)](https://nopara73.github.io/LongevityWorldClock/curves/#m7607) | Fasting triglycerides and measured Lp(a) in nmol/L | Step 10 | Step 10 |
+| [Risk-weighted ApoB (2026, fasting, Lp(a) mass × 2.2)](https://nopara73.github.io/LongevityWorldClock/curves/#m7608) | 2026 weights, fasting triglycerides, Lp(a) in mg/dL multiplied by 2.2 to estimate nmol/L | Step 9 | Step 9 |
+| [Risk-weighted ApoB (2026, fasting, Lp(a) mass × 2.0)](https://nopara73.github.io/LongevityWorldClock/curves/#m7609) | 2026 weights, fasting triglycerides, Lp(a) in mg/dL multiplied by 2.0 to estimate nmol/L | Step 9 | Step 9 |
+| [Risk-weighted ApoB (2026, fasting, Lp(a) mass × 2.5)](https://nopara73.github.io/LongevityWorldClock/curves/#m7610) | 2026 weights, fasting triglycerides, Lp(a) in mg/dL multiplied by 2.5 to estimate nmol/L | Step 9 | Step 9 |
+| [Risk-weighted ApoB (2024, Lp(a) mass × 2.5)](https://nopara73.github.io/LongevityWorldClock/curves/#m7611) | 2024 weights, Lp(a) in mg/dL multiplied by 2.5 to estimate nmol/L | Step 9 | Step 9 |
+| [Risk-weighted ApoB (2024, Lp(a) mass × 2.0)](https://nopara73.github.io/LongevityWorldClock/curves/#m7612) | 2024 weights, Lp(a) in mg/dL multiplied by 2.0 to estimate nmol/L | Step 9 | Step 9 |
+| [Risk-weighted ApoB (2024, Lp(a) mass × 2.2)](https://nopara73.github.io/LongevityWorldClock/curves/#m7613) | 2024 weights, Lp(a) in mg/dL multiplied by 2.2 to estimate nmol/L | Step 9 | Step 9 |
+
+## LDL-apoB by subtraction
+
+| Measurement | What distinguishes it | Men | Women |
+|---|---|---|---|
+| [LDL-apoB by subtraction (routine panel)](https://nopara73.github.io/LongevityWorldClock/curves/#m7616) | ApoB / 0.053 − 85 × TG − Lp(a). Use TG in mmol/L, Lp(a) in nmol/L, ApoB in mg/dL. TG means triglycerides without a fasting requirement. Report in nmol/L. | Step 9 | Step 9 |
+| [LDL-apoB by subtraction (fasting panel)](https://nopara73.github.io/LongevityWorldClock/curves/#m7617) | ApoB / 0.053 − 85 × TG − Lp(a). Use TG in mmol/L, Lp(a) in nmol/L, ApoB in mg/dL. TG means fasting triglycerides. Report in nmol/L. | Step 9 | Step 9 |
+| [LDL-apoB by subtraction (fasting, Lp(a) mass × 2.2)](https://nopara73.github.io/LongevityWorldClock/curves/#m7618) | ApoB / 0.053 − 85 × TG − (2.2 × Lp(a) mass). Use TG in mmol/L, Lp(a) mass in mg/dL, ApoB in mg/dL. TG means fasting triglycerides. The factor 2.2 approximates nmol/L. This can change the ordering compared with a particle assay. Report in nmol/L. | Step 9 | Step 9 |
+
+[Risk-weighted ApoB evidence](../research/selection/sources.md#risk-weighted-apob) · [InBody estimates by model](../research/selection/sources.md#inbody)

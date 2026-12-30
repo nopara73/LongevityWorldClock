@@ -76,9 +76,9 @@ Only women’s resting heart rate changed selection. The interpretations also di
 
 Steps 9 and 13 use the same [101 sources](sources.md). We chose additional sources after seeing the curves. In particular, we sought guidance on suprailiac skinfold after seeing the high minimum in men. These checks are exploratory. Agreement between readings cannot establish that a classification is medically correct.
 
-We checked the recommendations against the 466 accessible measurements. The raw skinfold already qualified. Beachbody’s separate body-fat estimate uses age and leaves at Step 3. [The full inventory counts](sources.md#screening-counts) include it.
+We checked the recommendations against the 481 accessible measurements. The raw skinfold already qualified. Beachbody’s separate body-fat estimate uses age and leaves at Step 3. [The full inventory counts](sources.md#screening-counts) include it.
 
-We added [the InBody estimates](sources.md#inbody) to the inventory. The data search now covers 242 measurements, including 3 InBody estimates of body fat. We could not pair those readings with individual follow-up. The 161 biomarkers entering the mortality tests are unchanged.
+Of 243 measurements that reached the data search, 161 had usable individual follow-up. We could not obtain that link for [risk-weighted ApoB](sources.md#risk-weighted-apob) or for 3 [InBody estimates of body fat](sources.md#inbody).
 
 ## Screening history
 

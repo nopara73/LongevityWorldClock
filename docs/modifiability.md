@@ -10,7 +10,7 @@ We dropped [adult height](https://nopara73.github.io/LongevityWorldClock/curves/
 
 We counted changes in the measurement itself, even when their effect on survival is unknown. We marked uncertain decisions in the [evidence for this step](https://nopara73.github.io/LongevityWorldClock/curves/#step-7/uncertain).
 
-Of 1,986 measurements, **[1,675 passed](https://nopara73.github.io/LongevityWorldClock/curves/#step-7/kept)** and [311 fell out](https://nopara73.github.io/LongevityWorldClock/curves/#step-7/lost).
+Of 2,001 measurements, **[1,690 passed](https://nopara73.github.io/LongevityWorldClock/curves/#step-7/kept)** and [311 fell out](https://nopara73.github.io/LongevityWorldClock/curves/#step-7/lost).
 
 ## Painful losses
 

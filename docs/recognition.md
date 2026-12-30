@@ -12,7 +12,7 @@ We used only passages we could read. [Source texts and scope](../research/select
 
 [Guidelines by topic](#guidelines-and-recommendations) · [Indirect matches](https://nopara73.github.io/LongevityWorldClock/curves/#step-9/proxy)
 
-Of 466 measurements, **[356 passed](https://nopara73.github.io/LongevityWorldClock/curves/#step-9/kept)** and [110 fell out](https://nopara73.github.io/LongevityWorldClock/curves/#step-9/lost).
+Of 481 measurements, **[358 passed](https://nopara73.github.io/LongevityWorldClock/curves/#step-9/kept)** and [123 fell out](https://nopara73.github.io/LongevityWorldClock/curves/#step-9/lost).
 
 ## Painful losses
 
@@ -38,12 +38,14 @@ Of 466 measurements, **[356 passed](https://nopara73.github.io/LongevityWorldClo
 | [Chest expansion](https://nopara73.github.io/LongevityWorldClock/curves/#m7202) | Advice to track muscle size with a tape doesn’t cover the change in chest girth between inhaling and exhaling. |
 | [Insulin without a verified fast](https://nopara73.github.io/LongevityWorldClock/curves/#m961) | An arbitrary draw can’t substitute for a fasting sample or a specified challenge. |
 | [Rheumatoid factor](https://nopara73.github.io/LongevityWorldClock/curves/#m843) | An assay interference note gave no reason to measure rheumatoid factor itself. |
+| [Risk-weighted ApoB (2024)](https://nopara73.github.io/LongevityWorldClock/curves/#m7606) | The calculator linked by Longevity Tools uses triglycerides. We found no recommendation for the earlier two-input equation in the accessible sources. |
+| [Risk-weighted ApoB (2026, fasting, Lp(a) mass × 2.2)](https://nopara73.github.io/LongevityWorldClock/curves/#m7608) | We found no recommendation to estimate the particle input from Lp(a) mass using a factor of 2.2. Individual particle sizes vary. |
 
 [Next → Require a dedicated systematic review or meta-analysis](reviews.md)
 
 ## Guidelines and recommendations
 
-We selected 101 sources and cited 37 of them to support the 356 measurements that passed. Each measurement counts once. Select a number in the Measurements column to see the list. A zero means no measurement relied on that source to pass.
+We selected 101 sources and cited 37 of them to support the 358 measurements that passed. Each measurement counts once. Select a number in the Measurements column to see the list. A zero means no measurement relied on that source to pass.
 
 [Body composition](#body-composition) · [Cancer prevention and screening](#cancer-prevention-and-screening) · [Cardiovascular](#cardiovascular) · [Cardiovascular health](#cardiovascular-health) · [Cognition, mental health, and substance use](#cognition-mental-health-and-substance-use) · [Exercise and fitness](#exercise-and-fitness) · [Geroscience](#geroscience) · [Healthy aging, muscle, bone, and falls](#healthy-aging-muscle-bone-and-falls) · [Immunization and lead exposure](#immunization-and-lead-exposure) · [Longevity Zeitgeist](#longevity-zeitgeist) · [Lung function and sleep](#lung-function-and-sleep) · [Metabolism, kidneys, liver and hormones](#metabolism-kidneys-liver-and-hormones) · [Nutrition, iron and gut health](#nutrition-iron-and-gut-health) · [Preventive care](#preventive-care) · [Vision, hearing and oral health](#vision-hearing-and-oral-health)
 
@@ -149,7 +151,7 @@ We selected 101 sources and cited 37 of them to support the 356 measurements tha
 | 69 | [Brad Stanfield’s Health Roadmap](https://drstanfield.com/pages/roadmap) | [1](https://nopara73.github.io/LongevityWorldClock/curves/#step-9/kept?source=69) |
 | 71 | [Bryan Johnson’s Don’t Die Protocol](https://protocol.bryanjohnson.com/) | [2](https://nopara73.github.io/LongevityWorldClock/curves/#step-9/kept?source=71) |
 | 75 | [Huberman Lab’s Longevity and Healthspan Protocols](https://www.hubermanlab.com/subtopics/protocols-for-longevity-and-healthspan) | 0 |
-| 78 | [Longevity Tools’ recommended blood tests](https://www.longevity-tools.com/recommended-blood-tests-for-longevity) · The site may require a browser check. | [39](https://nopara73.github.io/LongevityWorldClock/curves/#step-9/kept?source=78) |
+| 78 | [Longevity Tools’ recommended blood tests](https://www.longevity-tools.com/recommended-blood-tests-for-longevity) · The site may require a browser check. | [41](https://nopara73.github.io/LongevityWorldClock/curves/#step-9/kept?source=78) |
 | 77 | [Norge’s A Longevity Week for Over-50s](https://thenorge.com/blogs/the-research/a-longevity-week-for-over-50s) | 0 |
 | 72 | [Peter Attia’s Longevity 101](https://podcasts.apple.com/us/podcast/longevity-101-a-foundational-guide-to-peters/id1400828889?i=1000663656611) | 0 |
 | 73 | [Peter Diamandis’s Longevity Practices](https://web.archive.org/web/20260716133014/https://www.diamandis.com/longevity-full-book) · Archived author’s text | [2](https://nopara73.github.io/LongevityWorldClock/curves/#step-9/kept?source=73) |

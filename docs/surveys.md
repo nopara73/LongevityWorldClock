@@ -1,6 +1,6 @@
 # Acquire age and mortality data
 
-Of the 242 biomarkers remaining, which ones actually predict mortality?
+Of the 243 biomarkers remaining, which ones actually predict mortality?
 
 To answer this question, we need individual records containing five things.
 
@@ -18,7 +18,7 @@ We checked for linked records separately in men and women [aged 20–79 at basel
 
 | At this step | Men | Women | Either sex | Dropped from either-sex total |
 |---|---:|---:|---:|---:|
-| [Data](https://nopara73.github.io/LongevityWorldClock/curves/#step-11) | [161](https://nopara73.github.io/LongevityWorldClock/curves/#step-11/kept?sex=men) | [159](https://nopara73.github.io/LongevityWorldClock/curves/#step-11/kept?sex=women) | [161](https://nopara73.github.io/LongevityWorldClock/curves/#step-11/kept) | [81](https://nopara73.github.io/LongevityWorldClock/curves/#step-11/lost) |
+| [Data](https://nopara73.github.io/LongevityWorldClock/curves/#step-11) | [161](https://nopara73.github.io/LongevityWorldClock/curves/#step-11/kept?sex=men) | [159](https://nopara73.github.io/LongevityWorldClock/curves/#step-11/kept?sex=women) | [161](https://nopara73.github.io/LongevityWorldClock/curves/#step-11/kept) | [82](https://nopara73.github.io/LongevityWorldClock/curves/#step-11/lost) |
 
 [Enrollment, follow-up and clinical cohorts](cohorts.md) · [Participants by study](cohorts.md#where-the-comparisons-came-from) · [Other datasets we checked](data-search.md)
 
@@ -46,6 +46,7 @@ We checked for linked records separately in men and women [aged 20–79 at basel
 | [InBody 770 body fat percentage](https://nopara73.github.io/LongevityWorldClock/curves/#m7593) | UCLA followed cardiac rehabilitation patients after measuring body fat with the 770 from 2016 to 2021. The authors offer data on request. We have only group results. We need each person’s reading, age, sex, follow-up time and vital status. |
 | [InBody 570 body fat percentage](https://nopara73.github.io/LongevityWorldClock/curves/#m7594) | The Shenzhen cohort measured body fat with the 570 and planned to check mortality records. The baseline report gives no individual readings paired with survival times. We found no usable linked file. |
 | [InBody 720 body fat percentage](https://nopara73.github.io/LongevityWorldClock/curves/#m7595) | Researchers measured body fat with the 720 after dialysis and tracked deaths for up to ten years. We found group results but no individual readings paired with follow-up times and vital status. |
+| [Risk-weighted ApoB (2026)](https://nopara73.github.io/LongevityWorldClock/curves/#m7605) | NHANES III measured ApoB and Lp(a) in different people. Other studies measured all three inputs together. We could not obtain individual readings with age, sex, vital status and time to death or last follow-up for either sex. |
 
 **[161 biomarkers](https://nopara73.github.io/LongevityWorldClock/curves/#step-11/kept) remain.**
 

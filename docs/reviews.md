@@ -10,7 +10,7 @@ A review could answer a different question from ours. [Erythrocyte sedimentation
 
 [Review decisions and citations](https://nopara73.github.io/LongevityWorldClock/curves/#step-10)
 
-Of 356 measurements, **[242 passed](https://nopara73.github.io/LongevityWorldClock/curves/#step-10/kept)** and [114 fell out](https://nopara73.github.io/LongevityWorldClock/curves/#step-10/lost).
+Of 358 measurements, **[243 passed](https://nopara73.github.io/LongevityWorldClock/curves/#step-10/kept)** and [115 fell out](https://nopara73.github.io/LongevityWorldClock/curves/#step-10/lost).
 
 ## Painful losses
 
@@ -33,5 +33,6 @@ Of 356 measurements, **[242 passed](https://nopara73.github.io/LongevityWorldClo
 | [InBody Dial H20N body fat percentage](https://nopara73.github.io/LongevityWorldClock/curves/#m7601) | The H20N was one of fifteen devices in a validation study. That was a single experiment. We found no systematic review evaluating its body fat percentage. |
 | [InBody Dial H20N skeletal muscle mass](https://nopara73.github.io/LongevityWorldClock/curves/#m7604) | We found no dedicated systematic review of the H20N skeletal muscle estimate. The comparison of fifteen devices evaluated body fat percentage. |
 | [InBody 770S body fat percentage](https://nopara73.github.io/LongevityWorldClock/curves/#m7600) | The review covered the six-frequency 770. The 770S uses five frequencies. We found no dedicated systematic review of its body fat percentage. |
+| [Risk-weighted ApoB (2026, fasting)](https://nopara73.github.io/LongevityWorldClock/curves/#m7607) | MESA used fasting samples. We could not verify a separate systematic review or pooled estimate restricted to the fasting protocol. |
 
 [Next → Acquire age and mortality data](surveys.md)

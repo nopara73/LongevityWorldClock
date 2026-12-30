@@ -22,7 +22,7 @@ Some exposures happen without a person’s knowledge. A family may have little c
 
 [How we judged breathing, sleep, medicines and mixed exposures](behavior-review.md)
 
-Of 2,271 measurements, **[1,986 passed](https://nopara73.github.io/LongevityWorldClock/curves/#step-6/kept)** and [285 fell out](https://nopara73.github.io/LongevityWorldClock/curves/#step-6/lost).
+Of 2,286 measurements, **[2,001 passed](https://nopara73.github.io/LongevityWorldClock/curves/#step-6/kept)** and [285 fell out](https://nopara73.github.io/LongevityWorldClock/curves/#step-6/lost).
 
 ## Painful losses
 

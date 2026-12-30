@@ -1,6 +1,6 @@
 # Where we looked for linked measurements
 
-Finding a distribution by age is much easier than finding the same people again years later. We found at least one linked reading for 161 of 242 candidates. For 20 of these we had to go outside the US National Health and Nutrition Examination Surveys. [See the populations and their roles](cohorts.md).
+Finding a distribution by age is much easier than finding the same people again years later. We found at least one linked reading for 161 of 243 candidates. For 20 of these we had to go outside the US National Health and Nutrition Examination Surveys. [See the populations and their roles](cohorts.md).
 
 ## What qualifies as a linked reading?
 
@@ -188,7 +188,7 @@ The table covers every measurement referred for data. The linked source can be a
 | [Weight-adjusted waist index (WWI)](https://nopara73.github.io/LongevityWorldClock/curves/#m7052) | 31,546 | 34,856 | [NHANES](https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/1999/DataFiles/BMX.htm) | Waist (cm) / √weight (kg) |
 | [White blood cell count](https://nopara73.github.io/LongevityWorldClock/curves/#m108) | 38,751 | 44,160 | [NHANES](https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2005/DataFiles/CBC_D.htm) | LBXWBCSI · White blood cell count (1000 cells/uL) |
 
-## No usable linkage acquired · 81
+## No usable linkage acquired · 82
 
 | Measurement | Men | Women | Search and source | What we could use |
 |---|---:|---:|---|---|
@@ -246,6 +246,7 @@ The table covers every measurement referred for data. The linked source can be a
 | [Psychomotor vigilance lapses](https://nopara73.github.io/LongevityWorldClock/curves/#m895) | 0 | 0 | [PVT in liver disease and APPLES](https://pubmed.ncbi.nlm.nih.gov/30633946/) | The cirrhosis study reports follow-up for hospitalization or death. We found no reusable participant-level file separating death from admission, with dates and lapse counts. The APPLES variable catalogue lists lapses but we could not link the test to survival. |
 | [Reactive strength index from a drop jump](https://nopara73.github.io/LongevityWorldClock/curves/#m7100) | 0 | 0 | [Reactive strength studies](https://pubmed.ncbi.nlm.nih.gov/43083392/) | Training studies supply measures of rebound performance. We found no participant-level follow-up for death linked to the height-to-contact-time index. Jump height alone does not give contact time. |
 | [Remnant cholesterol calculated using directly measured LDL](https://nopara73.github.io/LongevityWorldClock/curves/#m2655) | 0 | 0 | [NHANES, UK Biobank and studies of remnant cholesterol](https://biobank.ndph.ox.ac.uk/ukb/field.cgi?id=30780) · [More](https://www.ukbiobank.ac.uk/about-our-data/types-of-data/healthcare-records/) | UK Biobank records LDL by direct assay and links to deaths. Access requires an approved application. The linked survey data we acquired provide calculated LDL or lack another required measurement. Using the triglyceride term would duplicate a different candidate. |
+| [Risk-weighted ApoB (2026)](https://nopara73.github.io/LongevityWorldClock/curves/#m7605) | 0 | 0 | [NHANES III and cohorts reporting risk-weighted ApoB](https://doi.org/10.1093/eurheartj/ehaf1124) | NHANES III measured ApoB and Lp(a) in different people. Other studies measured all three inputs together. We could not obtain individual readings with age, sex, vital status and time to death or last follow-up for either sex. |
 | [Rowland Universal Dementia Assessment Scale total](https://nopara73.github.io/LongevityWorldClock/curves/#m6620) | 0 | 0 | [NHANES · cognition](https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2011/DataFiles/CFQ_G.htm) | The linked cognitive examinations do not give a score on this instrument. Neither a domain score nor a different cognitive battery can replace it. |
 | [Saint Louis University Mental Status (SLUMS) total](https://nopara73.github.io/LongevityWorldClock/curves/#m6619) | 0 | 0 | [NHANES · cognition](https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2011/DataFiles/CFQ_G.htm) | The linked cognitive examinations do not give a score on this instrument. Neither a domain score nor a different cognitive battery can replace it. |
 | [Second-hand smoke exposure at home](https://nopara73.github.io/LongevityWorldClock/curves/#m7041) | 0 | 0 | [UK Biobank and US household smoking questions](https://biobank.ndph.ox.ac.uk/ukb/field.cgi?id=1269) · [More](https://phenxtoolkit.org/protocols/view/60702) | UK Biobank records hours per week at home. Linked records require approved access. The US household questions we checked count cigarettes or smokers. The time question concerns exposure at work. None supplies the required home hours with individual follow-up in our data. |

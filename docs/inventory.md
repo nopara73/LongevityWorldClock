@@ -6,7 +6,7 @@ Starting with a single database leaves that choice to the people who designed it
 
 We searched population surveys, clinical recommendations, laboratory catalogues, fitness tests, consumer devices and research studies. Just two families, [genetic variants](https://nopara73.github.io/LongevityWorldClock/curves/#raw100001) and [DNA methylation](https://nopara73.github.io/LongevityWorldClock/curves/#raw100005), account for [roughly 1.2 billion possible readings](coverage.md#how-big-are-the-groups-we-considered-together).
 
-**[Explore the complete inventory →](https://nopara73.github.io/LongevityWorldClock/curves/#inventory)** · [1,191 entries found in later steps](https://nopara73.github.io/LongevityWorldClock/curves/#inventory/backfilled) · [Suggest a missing metric](https://github.com/nopara73/LongevityWorldClock/issues/new)
+**[Explore the complete inventory →](https://nopara73.github.io/LongevityWorldClock/curves/#inventory)** · [1,210 entries found in later steps](https://nopara73.github.io/LongevityWorldClock/curves/#inventory/backfilled) · [Suggest a missing metric](https://github.com/nopara73/LongevityWorldClock/issues/new)
 
 | Largest categories | Individual entries |
 |---|---:|
@@ -16,7 +16,7 @@ We searched population surveys, clinical recommendations, laboratory catalogues,
 | [Environmental and exposure](https://nopara73.github.io/LongevityWorldClock/curves/#inventory/individual?category=Environmental%20and%20exposure) | 226 |
 | [Immune and inflammation](https://nopara73.github.io/LongevityWorldClock/curves/#inventory/individual?category=Immune%20and%20inflammation) | 186 |
 | [Clinical chemistry](https://nopara73.github.io/LongevityWorldClock/curves/#inventory/individual?category=Clinical%20chemistry) | 170 |
-| [All 91 categories](https://nopara73.github.io/LongevityWorldClock/curves/#inventory/individual) | **4,301** |
+| [All 91 categories](https://nopara73.github.io/LongevityWorldClock/curves/#inventory/individual) | **4,320** |
 
 The table counts individual entries. Another [97 rows](https://nopara73.github.io/LongevityWorldClock/curves/#inventory/families) cover whole families. For instance, the same rule excludes every inherited variant because your genotype stays fixed. For [blood chemistry](https://nopara73.github.io/LongevityWorldClock/curves/#raw100042), each test needs its own decision.
 
@@ -24,4 +24,4 @@ A single plasma panel contributed thousands of protein names. We kept 44 separat
 
 Whenever we found a new measurement, we added it here and kept the original label. Take [blood pressure](https://nopara73.github.io/LongevityWorldClock/curves/#raw9206). We listed both numbers from a cuff, [systolic pressure](https://nopara73.github.io/LongevityWorldClock/curves/#raw7) and [diastolic pressure](https://nopara73.github.io/LongevityWorldClock/curves/#raw8), as well as the original label. That gives us three entries for two readings.
 
-[Next → Decide what qualifies as a biomarker](filters.md) · [Save the interactive study](https://github.com/nopara73/LongevityWorldClock/releases/download/v2026-12-30.2/Longevity-World-Clock-Study.html)
+[Next → Decide what qualifies as a biomarker](filters.md) · [Save the interactive study](https://github.com/nopara73/LongevityWorldClock/releases/download/v2026-12-30.3/Longevity-World-Clock-Study.html)

@@ -34,6 +34,53 @@ Each name links to its source. The step is the first exclusion. All preceding fi
 | 12015 | [Total testosterone to estradiol ratio](https://www.longevity-tools.com/calculation/TT-E2-ratio) | 10 | The dedicated review of this ratio does not report a systematic search and selection method. [Evidence](https://pmc.ncbi.nlm.nih.gov/articles/PMC12257316/) |
 | 12016 | [Beachbody single-site body-fat estimate](https://img1.beachbodyimages.com/teambeachbody/image/upload/Teambeachbody/shared_assets/Shop/Gear/Body-Fat-Tester/Safety-Insert/Body-Fat-Tester-Saftey-Insert-us-en-122916.pdf) | 3 | The chart uses chronological age. The same skinfold gives different estimates in different age groups. |
 
+## Risk-weighted ApoB
+
+Could we test whether [Risk-weighted ApoB (2026)](https://nopara73.github.io/LongevityWorldClock/curves/#m7605) predicts how long people live? The published studies report coronary events. For our own test we needed each person’s blood results, age, sex, vital status and follow-up time. We could not obtain that combination for either sex.
+
+**Two equations.** Use measured [ApoB](https://nopara73.github.io/LongevityWorldClock/curves/#m98) in mg/dL, [lipoprotein(a), or Lp(a)](https://nopara73.github.io/LongevityWorldClock/curves/#m99) in nmol/L and [triglycerides (TG)](https://nopara73.github.io/LongevityWorldClock/curves/#m1235) in mmol/L from the same draw. Both scores have nominal units of mg/dL.
+
+- [Rehman et al. (2026)](https://doi.org/10.1093/eurheartj/ehaf1124) calculate **11.65 × TG + 0.215 × Lp(a) + 0.736 × ApoB**. They developed the equation on nonfasting samples and also applied it to fasting samples.
+- [Rehman and Tudrej (2024)](https://pmc.ncbi.nlm.nih.gov/articles/PMC11437815/) calculate **(20 × ApoB + 6 × Lp(a)) / 20**. Their conversion assumes 20 nmol/L of ApoB per mg/dL. The two inputs cannot identify a difference in triglycerides.
+
+For example, take two people with Lp(a) of 50 nmol/L. The first has ApoB of 80 mg/dL and triglycerides of 2 mmol/L. The second has ApoB of 85 mg/dL and triglycerides of 1 mmol/L. The earlier equation gives 95 and 100. The later one reverses their order, giving 92.93 and 84.96.
+
+**What we could measure.** With Lp(a) fixed, [changes in ApoB and triglycerides](https://pmc.ncbi.nlm.nih.gov/articles/PMC5729494/) can still change the score. A [sample report](https://www.questdiagnostics.com/content/dam/corporate/unrestricted/documents/other/cardiovascular/advanced_cardiovascular_testing_brochure/Advanced_Cardiovascular_Testing_Brochure.pdf#page=6) shows all three to the nearest whole unit. [Multiply triglycerides in mg/dL by 0.01129](https://wwwn.cdc.gov/nchs/data/nhanes/public/2017/datafiles/p_trigly.htm) to get mmol/L. ApoB and Lp(a) may need separate orders. Local access to an Lp(a) particle assay varies.
+
+An [Lp(a) mass result](https://cdn1.lalpathlabs.com/live/reports/Z060.pdf#page=1) in mg/dL has [no universal conversion](https://doi.org/10.1177/00045632251315303) to nmol/L. The 2026 paper used a factor of 2.2 in Framingham and SCAPIS. The [China Health and Nutrition Survey analysis](https://doi.org/10.1186/s12944-026-03156-1) tried 2.0, 2.2 and 2.5 in both equations. These assumptions change the relative weight of Lp(a). We screened each variant separately.
+
+**Step 9.** Of the 101 accessible sources, only [Longevity Tools](https://www.longevity-tools.com/biomarker/S-ApoB) advised calculating risk-weighted ApoB (source 78, S-ApoB, line 62). We used the [linked calculator](https://www.longevity-tools.com/calculation/RW-ApoB) to identify the three inputs. It specifies Lp(a) in nmol/L and leaves fasting status open. We found no advice to use the two-input equation, a fixed multiplier for Lp(a) mass or the separate component calculations and ratios below.
+
+**Step 10.** [Rehman and Björnson](https://doi.org/10.1093/eurjpc/zwag547) pooled associations with coronary events across five cohorts using random effects (40,132 participants, 4,509 events). The [abstract](https://pubmed.ncbi.nlm.nih.gov/42888173/) and supplementary Tables S1 and S5 identify the three-input score and the pooling method. The full article required access. We could not recheck the numerical coefficients there or verify a pooled result specific to a fasting-only protocol.
+
+**Step 11.** In [NHANES III](https://wwwn.cdc.gov/nchs/data/nhanes3/1a/lab-acc.pdf#page=83), 11,483 people had ApoB (ABP, phase 1) and 12,018 had Lp(a) mass (LPP, phase 2). No one had both, even before age and follow-up restrictions. We found no matching combination in the other [study files](../../docs/surveys.md#databases) or the [continuous NHANES laboratory catalogue](https://wwwn.cdc.gov/Nchs/Nhanes/Search/DataPage.aspx?Component=Laboratory).
+
+Other cohorts did measure all three together. The original study and the meta-analysis overlap in MESA and Framingham. Individual access requires a request or approval. We did not request restricted data.
+
+[UK Biobank](https://www.ukbiobank.ac.uk/use-our-data/apply-for-access/) · [MESA](https://biolincc.nhlbi.nih.gov/studies/mesa/) · [Framingham Offspring](https://biolincc.nhlbi.nih.gov/studies/framoffspring/) · [SCAPIS](https://www.scapis.org/how-to-apply/requirements/) · [ARIC](https://biolincc.nhlbi.nih.gov/studies/aric/) · [CARDIA](https://biolincc.nhlbi.nih.gov/studies/cardia/) · [China Kadoorie Biobank](https://www.ckbiobank.org/data-access/data-access-procedures)
+
+The [Singapore hospital cohort](https://doi.org/10.3389/fendo.2025.1541712) recorded deaths but published group results and a recruitment diagram. The [GAELp(a) registry report](https://pubmed.ncbi.nlm.nih.gov/42641217/) compared rankings. Neither supplied linked individual follow-up. Searches of Dryad, Figshare, PhysioNet and Zenodo also yielded no usable file. This leaves the all-cause mortality question open.
+
+| Inventory ID | Calculation | First exclusion |
+|---|---|---|
+| [12029](https://nopara73.github.io/LongevityWorldClock/curves/#raw12029) | [Risk-weighted ApoB (2026)](https://nopara73.github.io/LongevityWorldClock/curves/#m7605) | 11 |
+| [12030](https://nopara73.github.io/LongevityWorldClock/curves/#raw12030) | [Risk-weighted ApoB (2024)](https://nopara73.github.io/LongevityWorldClock/curves/#m7606) | 9 |
+| [12031](https://nopara73.github.io/LongevityWorldClock/curves/#raw12031) | [Risk-weighted ApoB (2026, fasting)](https://nopara73.github.io/LongevityWorldClock/curves/#m7607) | 10 |
+| [12032](https://nopara73.github.io/LongevityWorldClock/curves/#raw12032) | [Risk-weighted ApoB (2026, fasting, Lp(a) mass × 2.2)](https://nopara73.github.io/LongevityWorldClock/curves/#m7608) | 9 |
+| [12033](https://nopara73.github.io/LongevityWorldClock/curves/#raw12033) | [Risk-weighted ApoB (2026, fasting, Lp(a) mass × 2.0)](https://nopara73.github.io/LongevityWorldClock/curves/#m7609) | 9 |
+| [12034](https://nopara73.github.io/LongevityWorldClock/curves/#raw12034) | [Risk-weighted ApoB (2026, fasting, Lp(a) mass × 2.5)](https://nopara73.github.io/LongevityWorldClock/curves/#m7610) | 9 |
+| [12035](https://nopara73.github.io/LongevityWorldClock/curves/#raw12035) | [Risk-weighted ApoB (2024, Lp(a) mass × 2.5)](https://nopara73.github.io/LongevityWorldClock/curves/#m7611) | 9 |
+| [12036](https://nopara73.github.io/LongevityWorldClock/curves/#raw12036) | [Risk-weighted ApoB (2024, Lp(a) mass × 2.0)](https://nopara73.github.io/LongevityWorldClock/curves/#m7612) | 9 |
+| [12037](https://nopara73.github.io/LongevityWorldClock/curves/#raw12037) | [Risk-weighted ApoB (2024, Lp(a) mass × 2.2)](https://nopara73.github.io/LongevityWorldClock/curves/#m7613) | 9 |
+| [12038](https://nopara73.github.io/LongevityWorldClock/curves/#raw12038) | [ApoB outside Lp(a)](https://nopara73.github.io/LongevityWorldClock/curves/#m7614) | 9 |
+| [12039](https://nopara73.github.io/LongevityWorldClock/curves/#raw12039) | [Proportion of risk captured by ApoB (2024)](https://nopara73.github.io/LongevityWorldClock/curves/#m7615) | 9 |
+| [12040](https://nopara73.github.io/LongevityWorldClock/curves/#raw12040) | [LDL-apoB by subtraction (routine panel)](https://nopara73.github.io/LongevityWorldClock/curves/#m7616) | 9 |
+| [12041](https://nopara73.github.io/LongevityWorldClock/curves/#raw12041) | [LDL-apoB by subtraction (fasting panel)](https://nopara73.github.io/LongevityWorldClock/curves/#m7617) | 9 |
+| [12042](https://nopara73.github.io/LongevityWorldClock/curves/#raw12042) | [LDL-apoB by subtraction (fasting, Lp(a) mass × 2.2)](https://nopara73.github.io/LongevityWorldClock/curves/#m7618) | 9 |
+| [12043](https://nopara73.github.io/LongevityWorldClock/curves/#raw12043) | [Fasting RW-apoB to measured ApoB ratio](https://nopara73.github.io/LongevityWorldClock/curves/#m7619) | 9 |
+
+We linked fixed multiples of [routine](https://nopara73.github.io/LongevityWorldClock/curves/#raw12044) and [fasting](https://nopara73.github.io/LongevityWorldClock/curves/#raw12045) triglycerides to their respective inputs. [Lp(a)-ApoB](https://nopara73.github.io/LongevityWorldClock/curves/#raw12046) counts one ApoB per particle. The two [2024 risk shares](https://nopara73.github.io/LongevityWorldClock/curves/#raw12047) determine each other exactly. Each pair counts once. [Source and search record](rwapob.json) · [Reproduce the checks](reproduce.md#risk-weighted-apob)
+
 ## InBody
 
 A triceps skinfold measures thickness at one site in millimetres. InBody estimates the fraction of body weight that is fat from a [segmental impedance scan](https://inbodyusa.com/general/technology/). We screened the percentage printed on each model’s [report](https://inbodyusa.com/general/result-sheet/). Entering age for a comparison chart need not change that percentage.
@@ -73,16 +120,16 @@ Inventory entries become distinct quantities at Step 2. Counts here include the 
 
 | Step | Remaining |
 |---|---|
-| 1 | 4301 |
-| 2 | 2446 |
-| 3 | 2343 |
-| 4 | 2308 |
-| 5 | 2271 |
-| 6 | 1986 |
-| 7 | 1675 |
-| 8 | 466 |
-| 9 | 356 |
-| 10 | 242 |
+| 1 | 4320 |
+| 2 | 2461 |
+| 3 | 2358 |
+| 4 | 2323 |
+| 5 | 2286 |
+| 6 | 2001 |
+| 7 | 1690 |
+| 8 | 481 |
+| 9 | 358 |
+| 10 | 243 |
 
 ## Longevity Tools profiles
 

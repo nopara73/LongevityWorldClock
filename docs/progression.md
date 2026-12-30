@@ -18,7 +18,7 @@ A speedometer tells you how fast you’re going now. In the same way, a rate can
 
 Researchers used [12 years of follow-up](https://elifesciences.org/articles/54870) to develop [DunedinPoAm](https://nopara73.github.io/LongevityWorldClock/curves/#m6581) and [20 years](https://elifesciences.org/articles/73420) to develop [DunedinPACE](https://nopara73.github.io/LongevityWorldClock/curves/#m6582). To estimate your pace of aging, either clock needs just one blood sample. Both passed this step. The specialized DNA methylation test put them out of reach at [Step 8](access.md).
 
-Of 2,308 measurements, **[2,271 passed](https://nopara73.github.io/LongevityWorldClock/curves/#step-5/kept)** and [37 fell out](https://nopara73.github.io/LongevityWorldClock/curves/#step-5/lost).
+Of 2,323 measurements, **[2,286 passed](https://nopara73.github.io/LongevityWorldClock/curves/#step-5/kept)** and [37 fell out](https://nopara73.github.io/LongevityWorldClock/curves/#step-5/lost).
 
 ## Painful losses
 
