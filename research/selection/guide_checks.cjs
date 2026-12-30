@@ -37,6 +37,8 @@ for (const [term, key] of Object.entries({
     "in-body 720": 7595,
     "InBody 770S": 7600,
     "InBody H20N bodyfat": 7601,
+    "InBodyDial H30": 7602,
+    "InBody Dial (Home) H40": 7603,
     "InBody muscle mass": 7604,
     bodyfatpercentage: 33,
     "change in body mass index": 7524,
@@ -60,6 +62,14 @@ for (const term of ["inbody", "InBody", "In Body", "in-body", "InBody scan"]) {
     assert.deepEqual(new Set(related.map((r) => r.id)), new Set(["m234", "m6696"]));
     assert.ok(related.every((r) => r.category.startsWith("Related")));
     assert.ok(hits.every((r) => !r.similar));
+}
+for (const term of ["InBody Dial (Home)", "InBody home scale", "InBodyDial", "Dial (Home)"]) {
+    const matches = scope.rank(term);
+    assert.deepEqual(new Set(matches.map((r) => r.id)), new Set(["m7601", "m7602", "m7603", "m7604"]), term);
+    assert.ok(matches.every((r) => !r.similar && scope.resultLabel(r.id) === "Out at Step 10"));
+}
+for (const term of ["InBody Dial (Home) body fat %", "InBody home scale body fat percentage"]) {
+    assert.deepEqual(new Set(scope.rank(term).map((r) => r.id)), new Set(["m7601", "m7602", "m7603"]), term);
 }
 const estimates = scope.rank("InBody body fat");
 assert.equal(estimates.at(-1).id, "m234");

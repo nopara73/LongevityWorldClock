@@ -107,8 +107,9 @@ const words = (s) =>
 // Normalize a leading brand name without changing phrases like "change in body weight".
 const queryWords = (s) =>
     words(s)
-        .replace(/^in ?body(?=\d|h\d)/, "inbody ")
+        .replace(/^in ?body(?=\d|h\d|dial\b)/, "inbody ")
         .replace(/^in ?body(?: (?:scan|test))?\b/, "inbody")
+        .replace(/^inbody (?:dial )?home(?: scales?)?\b/, "inbody dial")
         .replace(/\bbodyfat\b/g, "body fat");
 const fromRaw = (id) => {
     const raw = rawIndex.get(id);

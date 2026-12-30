@@ -469,6 +469,8 @@ def report(data):
         "",
         "We checked the 570 and 770 already cited for impedance, the H20N named in source 73 and the variants we encountered in the device specifications, review and cohorts. The frequencies below are in kHz. Even models with matching frequencies can use different equations. We found no exact conversion between their estimates.",
         "",
+        f"**InBody Dial (Home)** refers to [a range of home scales]({devices['dial']}). We screened the [H20N]({SITE}#m7601) (sold as H20), [H30]({SITE}#m7602) and [H40]({SITE}#m7603) separately. All three passed the access check. We found [a validation study](https://pubmed.ncbi.nlm.nih.gov/36404739/) for the H20N, but no qualifying systematic review of the body fat percentage from any of the three. They left at Step 10.",
+        "",
         "We kept borderline access cases where we found a way to obtain the reading at home, a gym or a clinic. The links document examples. They do not establish that every model is as easy to find as routine bloodwork in most countries.",
         "",
         f"We checked the same {roster} sources. [Source 73]({BOOK}) describes using the H20N to monitor muscle and body fat. [Source 24]({clinic}) calls for bioimpedance in a body composition assessment and [source 78]({pages[33]['url']}) gives a target for total body fat percentage. These uses do not establish that the estimates agree.",

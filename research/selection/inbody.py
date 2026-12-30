@@ -45,9 +45,12 @@ def record(c, register, fat, row, *, muscle=False):
     item = dict(metric=k, raw=raw, name=name, unit=unit, definition=definition, decision="retain")
     home = model.startswith("Dial ")
     book = model == "Dial H20N"
+    # Preserve the reader's family name in the inventory. Search maps each raw
+    # name to its specific estimate, without counting a generic Dial a second time.
+    device = f"InBody Dial (Home) · {model.removeprefix('Dial ')}" if home else f"InBody {model}"
     c["raw"][raw] = dict(
         raw=raw,
-        name=f"InBody {model} · {field}",
+        name=f"{device} · {field}",
         domain="Body composition",
         origin="Source 73" if book else "Device report",
         urls=[spec, BOOK if book else register["technology"]],
