@@ -1,0 +1,663 @@
+{
+  "method": "Independent calibration with a redundancy discount",
+  "curve_score_unit": "Days per year above the measured minimum",
+  "sha256": {
+    "curves.jsonl": "bd4073c2d8e40cbf4da6ed612d01afd984c806d612b7710da4b337eac3b636ea",
+    "results.json": "4e79a6094613e672d6d1c3302fe313f3750f0c98b38b39a9af3243642299c321"
+  },
+  "men": [
+    {
+      "metric": 7,
+      "name": "Systolic blood pressure (resting mean)",
+      "multiplier": 0.0212970629400503,
+      "discount": 0.6980168409426886,
+      "final_coefficient": 0.0005619888165776641
+    },
+    {
+      "metric": 8,
+      "name": "Diastolic blood pressure (resting mean)",
+      "multiplier": 0.01747879137273019,
+      "discount": 0.7515099711209124,
+      "final_coefficient": 0.0004965788334346688
+    },
+    {
+      "metric": 9,
+      "name": "Resting heart rate",
+      "multiplier": 0.034845477095563626,
+      "discount": 0.7448150364873853,
+      "final_coefficient": 0.00098115339031522
+    },
+    {
+      "metric": 21,
+      "name": "Hip circumference",
+      "multiplier": 0.032183830846706896,
+      "discount": 0.3566015611751871,
+      "final_coefficient": 0.00043387341002410607
+    },
+    {
+      "metric": 28,
+      "name": "Mid-upper arm circumference",
+      "multiplier": 0.020037480534735235,
+      "discount": 0.30903104803728554,
+      "final_coefficient": 0.00023409238492900827
+    },
+    {
+      "metric": 29,
+      "name": "Mid-thigh circumference",
+      "multiplier": 0.029766273993264897,
+      "discount": 0.31344785399441544,
+      "final_coefficient": 0.00035272141972058133
+    },
+    {
+      "metric": 53,
+      "name": "Maximum handgrip strength",
+      "multiplier": 0.06977309146781731,
+      "discount": 0.27660333680900967,
+      "final_coefficient": 0.0007296043906335335
+    },
+    {
+      "metric": 81,
+      "name": "Forced expiratory volume in one second (FEV₁, best baseline value)",
+      "multiplier": 0.017020507921311375,
+      "discount": 0.2576979767041171,
+      "final_coefficient": 0.0001658156748564732
+    },
+    {
+      "metric": 82,
+      "name": "Forced vital capacity (best baseline value)",
+      "multiplier": 0.020334501215833623,
+      "discount": 0.2748430502695532,
+      "final_coefficient": 0.0002112809504581305
+    },
+    {
+      "metric": 84,
+      "name": "Peak expiratory flow before bronchodilator",
+      "multiplier": 0.0313453759687518,
+      "discount": 0.3396437511686534,
+      "final_coefficient": 0.0004024752419188745
+    },
+    {
+      "metric": 87,
+      "name": "Hemoglobin A1c",
+      "multiplier": 0.03388070529073624,
+      "discount": 0.4961883399849032,
+      "final_coefficient": 0.0006355373151260656
+    },
+    {
+      "metric": 94,
+      "name": "HDL cholesterol",
+      "multiplier": 0.018131773958074852,
+      "discount": 0.9160769088200538,
+      "final_coefficient": 0.000627934421518848
+    },
+    {
+      "metric": 100,
+      "name": "Hemoglobin",
+      "multiplier": 0.01870802776925608,
+      "discount": 0.34809673403835073,
+      "final_coefficient": 0.00024618977562194244
+    },
+    {
+      "metric": 101,
+      "name": "Hematocrit",
+      "multiplier": 0.019580386469141398,
+      "discount": 0.3472332313636179,
+      "final_coefficient": 0.00025703046350841676
+    },
+    {
+      "metric": 102,
+      "name": "Red blood cell count",
+      "multiplier": 0.020835993418548766,
+      "discount": 0.40866787623600626,
+      "final_coefficient": 0.000321904294409373
+    },
+    {
+      "metric": 106,
+      "name": "Red cell distribution width (RDW-CV)",
+      "multiplier": 0.026656071639720898,
+      "discount": 0.4734526700527674,
+      "final_coefficient": 0.0004771058866896263
+    },
+    {
+      "metric": 107,
+      "name": "Platelet count",
+      "multiplier": 0.01729716115713362,
+      "discount": 0.8385139520203944,
+      "final_coefficient": 0.0005483112832820653
+    },
+    {
+      "metric": 109,
+      "name": "Serum creatinine",
+      "multiplier": 0.0207044631808691,
+      "discount": 0.5552999213985029,
+      "final_coefficient": 0.00043464395589016793
+    },
+    {
+      "metric": 110,
+      "name": "Blood urea nitrogen",
+      "multiplier": 0.021730209230304522,
+      "discount": 0.607292103396156,
+      "final_coefficient": 0.0004988886229190605
+    },
+    {
+      "metric": 112,
+      "name": "Serum potassium",
+      "multiplier": 0.02518667445141631,
+      "discount": 0.8576784762354209,
+      "final_coefficient": 0.0008166526924053587
+    },
+    {
+      "metric": 113,
+      "name": "Serum chloride",
+      "multiplier": 0.022151115184378112,
+      "discount": 0.7776188597270414,
+      "final_coefficient": 0.0006511850756297798
+    },
+    {
+      "metric": 118,
+      "name": "Spot urine albumin-to-creatinine ratio",
+      "multiplier": 0.03195571316436989,
+      "discount": 0.5234885089857366,
+      "final_coefficient": 0.0006324085389748474
+    },
+    {
+      "metric": 121,
+      "name": "Alkaline phosphatase",
+      "multiplier": 0.031615915311067236,
+      "discount": 0.7125752726344319,
+      "final_coefficient": 0.0008516841504441225
+    },
+    {
+      "metric": 122,
+      "name": "Total bilirubin",
+      "multiplier": 0.035407658750323874,
+      "discount": 0.8526917133518985,
+      "final_coefficient": 0.0011413827678330832
+    },
+    {
+      "metric": 123,
+      "name": "Serum albumin",
+      "multiplier": 0.025864028846741768,
+      "discount": 0.5191183820659214,
+      "final_coefficient": 0.0005075801638519018
+    },
+    {
+      "metric": 124,
+      "name": "Total serum protein",
+      "multiplier": 0.03477919544112776,
+      "discount": 0.8292449298861677,
+      "final_coefficient": 0.0010902959879853917
+    },
+    {
+      "metric": 126,
+      "name": "Ferritin",
+      "multiplier": 0.023706168251285117,
+      "discount": 0.9142610576785463,
+      "final_coefficient": 0.0008193578938364156
+    },
+    {
+      "metric": 127,
+      "name": "Serum iron",
+      "multiplier": 0.02534374920884824,
+      "discount": 0.4315491471709178,
+      "final_coefficient": 0.000413469218345454
+    },
+    {
+      "metric": 128,
+      "name": "Total iron-binding capacity",
+      "multiplier": 0.020821995804897256,
+      "discount": 0.8624927322926809,
+      "final_coefficient": 0.0006789219608796154
+    },
+    {
+      "metric": 129,
+      "name": "Transferrin saturation",
+      "multiplier": 0.03048760321837471,
+      "discount": 0.4643484170772693,
+      "final_coefficient": 0.0005351916279517714
+    },
+    {
+      "metric": 131,
+      "name": "Vitamin B12",
+      "multiplier": 0.01972584283557014,
+      "discount": 0.9252353822451155,
+      "final_coefficient": 0.0006899694456614866
+    },
+    {
+      "metric": 132,
+      "name": "Serum folate",
+      "multiplier": 0.034313844101791,
+      "discount": 0.920345315843077,
+      "final_coefficient": 0.0011938842917771034
+    },
+    {
+      "metric": 165,
+      "name": "Simple visual reaction time",
+      "multiplier": 0.0746011339843017,
+      "discount": 0.6404541783371979,
+      "final_coefficient": 0.0018062403940593966
+    },
+    {
+      "metric": 474,
+      "name": "Triceps skinfold thickness",
+      "multiplier": 0.03302534676463781,
+      "discount": 0.5310692903971954,
+      "final_coefficient": 0.000663041379620688
+    },
+    {
+      "metric": 847,
+      "name": "Serum C-peptide",
+      "multiplier": 0.04794074233285399,
+      "discount": 0.5198882678158643,
+      "final_coefficient": 0.0009422297867566575
+    },
+    {
+      "metric": 850,
+      "name": "Serum phosphorus",
+      "multiplier": 0.040690848137666887,
+      "discount": 0.9343396027458686,
+      "final_coefficient": 0.0014372871980813263
+    },
+    {
+      "metric": 864,
+      "name": "Serum uric acid",
+      "multiplier": 0.01889252087922551,
+      "discount": 0.7899025002455811,
+      "final_coefficient": 0.0005641641136994053
+    },
+    {
+      "metric": 958,
+      "name": "Random blood glucose",
+      "multiplier": 0.03252973362196906,
+      "discount": 0.5439765522854119,
+      "final_coefficient": 0.0006689639970932968
+    },
+    {
+      "metric": 960,
+      "name": "Total blood homocysteine",
+      "multiplier": 0.02325990917996991,
+      "discount": 0.6257881859120444,
+      "final_coefficient": 0.0005502720226563443
+    },
+    {
+      "metric": 972,
+      "name": "Absolute lymphocyte count",
+      "multiplier": 0.025259815914552494,
+      "discount": 0.7078680828544512,
+      "final_coefficient": 0.0006759655609147131
+    },
+    {
+      "metric": 1022,
+      "name": "Lymphocyte percentage",
+      "multiplier": 0.025031889953589858,
+      "discount": 0.650084452179528,
+      "final_coefficient": 0.0006151846326303117
+    },
+    {
+      "metric": 1125,
+      "name": "C-reactive protein (CRP)",
+      "multiplier": 0.02982294339125948,
+      "discount": 0.48637991857750373,
+      "final_coefficient": 0.0005483630683865892
+    },
+    {
+      "metric": 1239,
+      "name": "Spot urine albumin concentration",
+      "multiplier": 0.028789222889182536,
+      "discount": 0.44896894770417733,
+      "final_coefficient": 0.0004886392004915359
+    },
+    {
+      "metric": 6628,
+      "name": "Mid-arm muscle circumference (skinfold-corrected)",
+      "multiplier": 0.01769714520452915,
+      "discount": 0.38163858237896725,
+      "final_coefficient": 0.00025532747256805724
+    },
+    {
+      "metric": 7074,
+      "name": "Combined handgrip strength (sum of both hand maxima)",
+      "multiplier": 0.1202347730505526,
+      "discount": 0.2879262364151604,
+      "final_coefficient": 0.0013087400306601702
+    }
+  ],
+  "women": [
+    {
+      "metric": 8,
+      "name": "Diastolic blood pressure (resting mean)",
+      "multiplier": 0.028415598430493277,
+      "discount": 0.9192253859996175,
+      "final_coefficient": 0.0010242650806900461
+    },
+    {
+      "metric": 21,
+      "name": "Hip circumference",
+      "multiplier": 0.03940158609496067,
+      "discount": 0.3489713727685925,
+      "final_coefficient": 0.0005391840754558852
+    },
+    {
+      "metric": 28,
+      "name": "Mid-upper arm circumference",
+      "multiplier": 0.03220628590989715,
+      "discount": 0.3724285597560104,
+      "final_coefficient": 0.00047034569378860534
+    },
+    {
+      "metric": 29,
+      "name": "Mid-thigh circumference",
+      "multiplier": 0.026765045751785288,
+      "discount": 0.41385150087892353,
+      "final_coefficient": 0.0004343562502940034
+    },
+    {
+      "metric": 53,
+      "name": "Maximum handgrip strength",
+      "multiplier": 0.06529602566203953,
+      "discount": 0.46428346527261116,
+      "final_coefficient": 0.001188785545888606
+    },
+    {
+      "metric": 81,
+      "name": "Forced expiratory volume in one second (FEV₁, best baseline value)",
+      "multiplier": 0.02710337921646905,
+      "discount": 0.2753959174590057,
+      "final_coefficient": 0.0002926944517209609
+    },
+    {
+      "metric": 82,
+      "name": "Forced vital capacity (best baseline value)",
+      "multiplier": 0.023556975494183254,
+      "discount": 0.26888257266058835,
+      "final_coefficient": 0.00024837949262472564
+    },
+    {
+      "metric": 84,
+      "name": "Peak expiratory flow before bronchodilator",
+      "multiplier": 0.035247904489394424,
+      "discount": 0.37911887073496753,
+      "final_coefficient": 0.000524013234563513
+    },
+    {
+      "metric": 85,
+      "name": "Fasting glucose",
+      "multiplier": 0.02991432635841601,
+      "discount": 0.2566100092238133,
+      "final_coefficient": 0.00030101377505644474
+    },
+    {
+      "metric": 87,
+      "name": "Hemoglobin A1c",
+      "multiplier": 0.023739282330255827,
+      "discount": 0.29518774706443485,
+      "final_coefficient": 0.00027478907527354906
+    },
+    {
+      "metric": 94,
+      "name": "HDL cholesterol",
+      "multiplier": 0.0546773493208223,
+      "discount": 0.5919112481830179,
+      "final_coefficient": 0.001269105119691232
+    },
+    {
+      "metric": 100,
+      "name": "Hemoglobin",
+      "multiplier": 0.036219817384352274,
+      "discount": 0.4245395344275503,
+      "final_coefficient": 0.0006029731118935591
+    },
+    {
+      "metric": 101,
+      "name": "Hematocrit",
+      "multiplier": 0.03371977231411248,
+      "discount": 0.43953243726097974,
+      "final_coefficient": 0.0005811779321950108
+    },
+    {
+      "metric": 102,
+      "name": "Red blood cell count",
+      "multiplier": 0.03647282104512415,
+      "discount": 0.6039451994724625,
+      "final_coefficient": 0.0008637746216435163
+    },
+    {
+      "metric": 106,
+      "name": "Red cell distribution width (RDW-CV)",
+      "multiplier": 0.04151126641373093,
+      "discount": 0.483327786168777,
+      "final_coefficient": 0.000786758233774821
+    },
+    {
+      "metric": 107,
+      "name": "Platelet count",
+      "multiplier": 0.028696183621900986,
+      "discount": 0.9091515686761259,
+      "final_coefficient": 0.0010230432298599845
+    },
+    {
+      "metric": 108,
+      "name": "White blood cell count",
+      "multiplier": 0.04869241683631022,
+      "discount": 0.6411223898826623,
+      "final_coefficient": 0.0012241533511933697
+    },
+    {
+      "metric": 109,
+      "name": "Serum creatinine",
+      "multiplier": 0.022317505097066336,
+      "discount": 0.4991290879652507,
+      "final_coefficient": 0.00043680949834403154
+    },
+    {
+      "metric": 110,
+      "name": "Blood urea nitrogen",
+      "multiplier": 0.017429361387584264,
+      "discount": 0.5070956247042655,
+      "final_coefficient": 0.00034658111046512684
+    },
+    {
+      "metric": 112,
+      "name": "Serum potassium",
+      "multiplier": 0.023200516147355014,
+      "discount": 0.8557872317345067,
+      "final_coefficient": 0.0007785688072465866
+    },
+    {
+      "metric": 113,
+      "name": "Serum chloride",
+      "multiplier": 0.01684078314905848,
+      "discount": 0.7835877075522363,
+      "final_coefficient": 0.0005174679408832275
+    },
+    {
+      "metric": 118,
+      "name": "Spot urine albumin-to-creatinine ratio",
+      "multiplier": 0.03594262449498006,
+      "discount": 0.41898121438873126,
+      "final_coefficient": 0.0005905244550800998
+    },
+    {
+      "metric": 121,
+      "name": "Alkaline phosphatase",
+      "multiplier": 0.044375602255782125,
+      "discount": 0.5049341262324627,
+      "final_coefficient": 0.0008786431642181148
+    },
+    {
+      "metric": 122,
+      "name": "Total bilirubin",
+      "multiplier": 0.03742847132210338,
+      "discount": 0.861776654996909,
+      "final_coefficient": 0.0012648247799263283
+    },
+    {
+      "metric": 123,
+      "name": "Serum albumin",
+      "multiplier": 0.047800315469599355,
+      "discount": 0.6021495564581172,
+      "final_coefficient": 0.0011286744248728796
+    },
+    {
+      "metric": 124,
+      "name": "Total serum protein",
+      "multiplier": 0.04032722319328241,
+      "discount": 0.8673321915182312,
+      "final_coefficient": 0.0013715679723335671
+    },
+    {
+      "metric": 125,
+      "name": "Gamma-glutamyl transferase",
+      "multiplier": 0.05891095083084254,
+      "discount": 0.5484169081488803,
+      "final_coefficient": 0.0012668944074107852
+    },
+    {
+      "metric": 126,
+      "name": "Ferritin",
+      "multiplier": 0.02699060891295557,
+      "discount": 0.6587710748012667,
+      "final_coefficient": 0.0006972375289734293
+    },
+    {
+      "metric": 127,
+      "name": "Serum iron",
+      "multiplier": 0.06224641010525007,
+      "discount": 0.4231236091735728,
+      "final_coefficient": 0.0010327973593384709
+    },
+    {
+      "metric": 128,
+      "name": "Total iron-binding capacity",
+      "multiplier": 0.004674008989554412,
+      "discount": 0.9312508949869693,
+      "final_coefficient": 0.0001706828150950255
+    },
+    {
+      "metric": 129,
+      "name": "Transferrin saturation",
+      "multiplier": 0.080888587112101,
+      "discount": 0.4240738847202816,
+      "final_coefficient": 0.0013451240227088535
+    },
+    {
+      "metric": 130,
+      "name": "Total 25-hydroxyvitamin D",
+      "multiplier": 0.059615159524620334,
+      "discount": 0.6163477046292888,
+      "final_coefficient": 0.0014408409532707025
+    },
+    {
+      "metric": 132,
+      "name": "Serum folate",
+      "multiplier": 0.05994056544141879,
+      "discount": 0.8234351957802747,
+      "final_coefficient": 0.001935458270237278
+    },
+    {
+      "metric": 474,
+      "name": "Triceps skinfold thickness",
+      "multiplier": 0.03052146380437298,
+      "discount": 0.4366223353688859,
+      "final_coefficient": 0.0005225704614166528
+    },
+    {
+      "metric": 847,
+      "name": "Serum C-peptide",
+      "multiplier": 0.06631306256452986,
+      "discount": 0.25278108662819654,
+      "final_coefficient": 0.0006573205540530765
+    },
+    {
+      "metric": 850,
+      "name": "Serum phosphorus",
+      "multiplier": 0.01773469163399375,
+      "discount": 0.8802253468149009,
+      "final_coefficient": 0.0006121404273701957
+    },
+    {
+      "metric": 864,
+      "name": "Serum uric acid",
+      "multiplier": 0.02141807322215283,
+      "discount": 0.4612697073236164,
+      "final_coefficient": 0.000387408267003198
+    },
+    {
+      "metric": 951,
+      "name": "Fasting insulin",
+      "multiplier": 0.051897697302811845,
+      "discount": 0.28890737248370163,
+      "final_coefficient": 0.0005879498228341191
+    },
+    {
+      "metric": 958,
+      "name": "Random blood glucose",
+      "multiplier": 0.020291341591555025,
+      "discount": 0.2884286906911123,
+      "final_coefficient": 0.00022950004294843612
+    },
+    {
+      "metric": 960,
+      "name": "Total blood homocysteine",
+      "multiplier": 0.024948236305700484,
+      "discount": 0.548997082678695,
+      "final_coefficient": 0.0005370855106685148
+    },
+    {
+      "metric": 972,
+      "name": "Absolute lymphocyte count",
+      "multiplier": 0.03856954775032141,
+      "discount": 0.7984385287924359,
+      "final_coefficient": 0.0012075902083904088
+    },
+    {
+      "metric": 1022,
+      "name": "Lymphocyte percentage",
+      "multiplier": 0.049420345540294806,
+      "discount": 0.6748529542641144,
+      "final_coefficient": 0.001307821527011095
+    },
+    {
+      "metric": 1125,
+      "name": "C-reactive protein (CRP)",
+      "multiplier": 0.050918284298592305,
+      "discount": 0.4000364383074687,
+      "final_coefficient": 0.0007987426303782624
+    },
+    {
+      "metric": 1235,
+      "name": "Serum triglycerides without a fasting requirement",
+      "multiplier": 0.0414572040014245,
+      "discount": 0.31570746504988745,
+      "final_coefficient": 0.0005132375348982126
+    },
+    {
+      "metric": 1239,
+      "name": "Spot urine albumin concentration",
+      "multiplier": 0.03745111901237348,
+      "discount": 0.41500653514300123,
+      "final_coefficient": 0.0006094713356567607
+    },
+    {
+      "metric": 2719,
+      "name": "VLDL cholesterol estimated from fasting triglycerides",
+      "multiplier": 0.04039751725276934,
+      "discount": 0.3203951709722063,
+      "final_coefficient": 0.0005075445719500122
+    },
+    {
+      "metric": 6628,
+      "name": "Mid-arm muscle circumference (skinfold-corrected)",
+      "multiplier": 0.02897928195708687,
+      "discount": 0.5242355598958439,
+      "final_coefficient": 0.0005957274989032774
+    },
+    {
+      "metric": 7088,
+      "name": "Body adiposity index (BAI)",
+      "multiplier": 0.02965400814715042,
+      "discount": 0.481959942305247,
+      "final_coefficient": 0.0005604384159710062
+    }
+  ]
+}
