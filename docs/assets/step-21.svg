@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 306" width="800" height="306" font-family="Arial,sans-serif">
+<rect width="800" height="306" fill="#f8faf9"/>
+<rect x="174.75" y="156.16" width="68" height="90.84" fill="#107165"/>
+<rect x="247.75" y="162.95" width="68" height="84.05" fill="#69498a"/>
+<rect x="517.25" y="120.31" width="68" height="126.69" fill="#107165"/>
+<rect x="590.25" y="108.00" width="68" height="139.00" fill="#69498a"/>
+<polyline points="29.00,58.00 50.00,58.00" stroke="#107165" stroke-width="4" fill="none" stroke-linejoin="round"/>
+<polyline points="274.00,58.00 295.00,58.00" stroke="#69498a" stroke-width="4" fill="none" stroke-linejoin="round"/>
+<polyline points="74.00,247.00 759.00,247.00" stroke="#92acb6" stroke-width="1" fill="none" stroke-linejoin="round"/>
+<text x="28.00" y="31.00" text-anchor="start" fill="#103547" font-weight="700" font-size="19">C-index on the two test samples</text>
+<text x="59.00" y="63.00" text-anchor="start" fill="#107165" font-weight="400" font-size="15">Men</text>
+<text x="304.00" y="63.00" text-anchor="start" fill="#69498a" font-weight="400" font-size="15">Women</text>
+<text x="245.25" y="278.00" text-anchor="middle" fill="#324d61" font-weight="400" font-size="15">Internal test</text>
+<text x="208.75" y="147.16" text-anchor="middle" fill="#107165" font-weight="700" font-size="15">0.639</text>
+<text x="281.75" y="153.95" text-anchor="middle" fill="#69498a" font-weight="700" font-size="15">0.629</text>
+<text x="587.75" y="278.00" text-anchor="middle" fill="#324d61" font-weight="400" font-size="15">Later US surveys</text>
+<text x="551.25" y="111.31" text-anchor="middle" fill="#107165" font-weight="700" font-size="15">0.694</text>
+<text x="624.25" y="99.00" text-anchor="middle" fill="#69498a" font-weight="700" font-size="15">0.713</text>
+<text x="68.00" y="252.00" text-anchor="end" fill="#324d61" font-weight="400" font-size="15">0.5</text>
+</svg>

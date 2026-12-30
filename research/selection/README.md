@@ -2,7 +2,7 @@
 
 **[Find a biomarker](https://nopara73.github.io/LongevityWorldClock/curves/#guide)** · [All 53 finalists](https://nopara73.github.io/LongevityWorldClock/curves/#step-14/kept) · [Every decision](decisions.md) · [Methods](methods.md) · [Sources](sources.md)
 
-45 biomarkers qualify for men and 48 for women. This investigation stops before fitting either clock. The [published equations and calculator](../../README.md) still use v2026-12-29.1.
+45 biomarkers qualify for men and 48 for women. [How we combine their curves](../../docs/model.md) · [Equations and calculator](../../README.md)
 
 ## Which results can we use?
 

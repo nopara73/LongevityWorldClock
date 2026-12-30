@@ -1,18 +1,29 @@
-# Check for U-shaped curves and plateaus
+# Estimate uncertainty from missing readings
 
-In [Step 12](screen.md) we studied each biomarker on its own. Here we fit the measurements together. A curve can change when we take the other readings into account. We fit each term again, allowing its contribution to fall and then rise, to go in just one direction or to flatten out. Once it rises, it cannot turn back down.
+Two people can both skip ten tests. If one skips ten tests that closely track their other results, we should know more about that person’s score.
 
-We held the selected measurements fixed. For each curve we tried five degrees of smoothing. A change near the middle of the distribution would affect many more people than a change at either end. To give the ends a fair test, we gave equal importance to comparisons at the low end, in the middle and at the high end where all three were available.
+### Fill the gaps many ways
 
-| Sex | Curves | Changed direction | Flat at one or both ends | Less smoothing selected |
-|---|---:|---:|---:|---:|
-| Men | 18 | 9 | 9 | 1 |
-| Women | 26 | 22 | 4 | 6 |
+For each partial profile we draw 10,000 possible sets of missing readings. We draw related measurements together. We score each set using the same curves, including their U-shaped portions and plateaus.
 
-A turn can shift or disappear if we change the training sample. We repeated each fit five times, each time leaving out a different fifth of participants. The [curve tables](curves.md) show how often each turn reappeared.
+The standard deviation of those totals is our estimate of uncertainty from missing readings. The more the totals spread out, the less sure we are of the full score.
 
-One measurement may enter several curves. To see the total change in a person’s age, change that reading in the [calculator](https://nopara73.github.io/LongevityWorldClock/) and let it recompute all affected terms. A fitted minimum does not establish a treatment target.
+| Fictional man | Estimated score | Missing-data SD |
+| --- | ---: | ---: |
+| Maximum grip alone | 0.13787 | 0.03955 |
+| First 28 readings | 0.07382 | 0.01287 |
+| Complete profile | 0.06733 | 0.00000 |
 
-Explore the evidence · [Men](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#bends/men) · [Women](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#bends/women)
+The last zero means that we know the score exactly. We still don’t know when this person will die.
+
+### Hide readings we actually have
+
+We hid half the available groups of measurements at random. We then compared the estimated contributions of just the hidden readings with the contributions we could calculate from the actual results. Nobody had every reading, so the test can’t tell us how well we recover the entire score.
+
+![How often did the model’s 95% range include the hidden contribution?](assets/step-20.svg)
+
+The nominal 95% range covered **89.1% of 16,620 men and 92.0% of 18,792 women**. Higher uncertainty consistently went with larger errors, but the ranges missed too often. We show the model’s spread directly and make no promise of 95% coverage.
+
+[All masking experiments](../studies/scoring/uncertainty.md) · [How we kept the curves intact](curves.md)
 
 [Next → Test the equations on people held out of training](performance.md)

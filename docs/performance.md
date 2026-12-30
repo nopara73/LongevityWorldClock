@@ -1,44 +1,30 @@
 # Test the equations on people held out of training
 
-We set aside people before fitting the equations. The most direct test uses only those who supplied every reading the calculator asks for.
+The score is meant to rank people by mortality risk. For each pair we need to know who died first. If we lose contact with one person while both are alive, the pair can’t settle the question.
 
-### With every input measured
+### Count the comparisons we can settle
 
-| Sex | Sample | Inputs | People | Deaths | Pairs | C (95% interval) |
-|---|---:|---:|---:|---:|---:|---:|
-| Men | Internal | 17 | 1,901 | 424 | 279,513 | 0.639  (0.566, 0.706) |
-| Men | Later | 17 | 0 | 0 | 0 | — |
-| Women | Internal | 21 | 2,013 | 385 | 314,469 | 0.698  (0.641, 0.749) |
-| Women | Later | 21 | 0 | 0 | 0 | — |
+A higher score for the person who died first earns one point. Equal scores earn half a point. We compare within sex and study wave, use the sampling weights and give less credit to comparisons where age already makes the order easy to predict.
 
-A dash means there were no usable comparisons. [Inspect the complete records for men](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#direct/men) or [women](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#direct/women).
+We kept 3,575,298 comparable pairs of men and 3,768,843 pairs of women in the internal test. People appear in many pairs. Our intervals account for that dependence and for the sampling design.
 
-### The least observed term in each equation
+### Try the score on two groups
 
-Some terms rely on far fewer readings than others. The middle column counts people with a reading in the joint training sample. The last two refer to the follow-up window selected in Step 12.
+We reserved people within the contributing studies and set aside the 2015–18 US surveys as a later test. Neither group trained the score. We have seen both sets of results while developing the method, so both comparisons are exploratory.
 
-| Sex | Biomarker | Measured at joint training visit | Deaths in Step 12 | Months |
-|---|---:|---:|---:|---:|
-| Men | [Peak expiratory flow before bronchodilator](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#test/84/men) | 9,159 | 1,011 of 6,478 | 130 |
-| Women | [Peak expiratory flow before bronchodilator](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#test/84/women) | 9,995 | 637 of 8,682 | 105 |
+| Panel | Test | People | Deaths | Terms observed | C-index (95% CI) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Men | Internal | 13,443 | 3,610 | 51.4% | 0.6391 (0.6158–0.6618) |
+| Women | Internal | 15,006 | 2,907 | 51.1% | 0.6287 (0.6045–0.6523) |
+| Men | Later | 4,795 | 162 | 64.7% | 0.6940 (0.5983–0.7755) |
+| Women | Later | 5,158 | 81 | 69.0% | 0.7129 (0.5516–0.8336) |
 
-### With missing readings estimated
+![C-index on the two test samples](assets/step-21.svg)
 
-We could compare the selected panel with the full panel on the same people by using their other tests to fill gaps. The percentage estimates how many contributions to the selected equation came from missing readings.
+The later surveys have shorter follow-up and fewer deaths. Their higher C-indices don’t establish that the score has improved. The two groups faced different comparisons.
 
-| Sex | Sample | People | Estimated | Selected C (95% interval) | Full C (95% interval) |
-|---|---:|---:|---:|---:|---:|
-| Men | Internal | 13,443 | 37.3% | 0.653  (0.630, 0.677) | 0.654  (0.629, 0.678) |
-| Men | Later surveys | 4,795 | 10.1% | 0.658  (0.529, 0.768) | 0.695  (0.590, 0.783) |
-| Women | Internal | 15,010 | 34.9% | 0.635  (0.608, 0.662) | 0.639  (0.614, 0.664) |
-| Women | Later surveys | 5,158 | 15.8% | 0.782  (0.638, 0.880) | 0.761  (0.612, 0.866) |
+**No one in either test supplied every reading.** These results apply to records with estimated contributions. Performance with every test measured is unknown.
 
-In the internal test the selected panel retained **99.6% (95.3% to 104.2%)** of the full panel’s gain over chance in men and **97.0% (90.3% to 103.5%)** in women. These are estimates with 95% confidence intervals. The 95% target was a selection rule in development.
-
-The later US surveys had shorter follow-up. Neither test provides independent confirmation. Earlier results from both groups informed the design. The intervals account for participants appearing in multiple comparisons and for the sampling design. They leave uncertainty about missing measurements and panel selection unresolved.
-
-[Sensitivity to age and study mix](sensitivity.md) · [Performance at every budget](full-results.md) · [Individual curves](curves.md)
-
-Explore the evidence · [Men](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#results/men) · [Women](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#results/women)
+[Paired differences, shorter records and age checks](full-results.md)
 
 [Next → Convert the mortality score to years](years.md)

@@ -1,26 +1,59 @@
-# Count the readings behind each biomarker
+# Compare ways to combine the mortality curves
 
-> **Published clock · v2026-12-29.1**. This page documents the fitted clocks. The [current screening](../research/selection/README.md) retains [75 biomarkers at Step 13](https://nopara73.github.io/LongevityWorldClock/curves/#step-13/kept) and [53 at Step 14](https://nopara73.github.io/LongevityWorldClock/curves/#step-14/kept).
+We have a curve for every biomarker that survived [Step 14](repeatability.md). Each tells us which readings went with shorter survival. How much work is left for the clock to do?
 
-How many readings would we need to calculate every biomarker that passed [Step 14](https://github.com/nopara73/LongevityWorldClock/blob/v2026-12-29.1/docs/repeatability.md)?
+### Try the simplest possible clock
 
-A woman with an 80 cm waist and a height of 160 cm has a waist-to-height ratio of **0.50**. From the same two numbers we can estimate her relative fat mass at **76 − 20 ÷ 0.50 = 36%**.
+Look up each reading on its curve. Divide the score by the months of follow-up and multiply by 365.25 to express it in days per year. Then take the average. Every biomarker gets one vote.
 
-Those two indices always put women in the same order. We used the waist-to-height ratio to represent both. That’s why [relative fat mass](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#test/6636/women) has no separate term. Waist circumference itself can still tell us something different.
+That last operation is simple. The numbers we average already account for how the relationship bends, how uncertain it is and where a capacity test stops giving extra credit. A straight average of the original measurements would mix litres, kilograms and blood concentrations.
 
-The reverse happens too. To calculate a waist-to-thigh ratio you need two tape measurements.
+### Let a more flexible model start again
 
-**We count the numbers you have to supply.** If several calculations use your height, it counts once.
+Give a second model exactly the same biomarkers. Let it fit all the curves together, changing their shapes to make better predictions. Test both approaches on the same people and the same pairs.
 
-| Sex | Passed Step 14 | Distinct terms | Readings needed | People with all readings in training |
-|---|---:|---:|---:|---:|
-| Men | 72 | 72 | 56 | 0 |
-| Women | 79 | 78 | 54 | 0 |
+The **C-index** is the fraction of comparable pairs ranked correctly, with half credit for ties. Chance scores 0.50. The simple average reached **0.6385 in men and 0.6232 in women**.
 
-Nobody supplied every reading in the full set. If we required complete records, we couldn’t even start comparing panels.
+![How often did the score rank the pair correctly?](assets/step-15.svg)
 
-[Follow each measurement into the model](eligibility.md) · [Units and protocols](measurements.md)
+Refitting every curve together gained **1.11 percentage points in men and 1.56 in women**. The paired 95% intervals were 0.20 to 2.01 and 0.60 to 2.52 points respectively.
 
-Explore the evidence · [Men](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#joint/men) · [Women](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#joint/women)
+We decided to keep the curves. Much of the predictive information survives even the simplest combination, and changing a curve could reverse the very relationship we checked against recommendations in Step 13. We can still change how much influence each curve gets.
 
-[Next → Estimate missing measurements and check the estimates](missing.md)
+### How the alternatives compared
+
+The first two columns use the internal test. The last two use later US surveys. Within each column every approach faced the same comparisons. The prior clock used a different panel. The joint refit just above it is the direct test of changing the shapes.
+
+| Approach | Men | Women | Men, later | Women, later |
+| --- | ---: | ---: | ---: | ---: |
+| Simple average | 0.6385 | 0.6232 | 0.6856 | 0.6917 |
+| Average of observed scores only | 0.6330 | 0.6172 | 0.6910 | 0.6958 |
+| Root mean square | 0.6271 | 0.6159 | 0.6807 | 0.6731 |
+| Average rarity of adverse scores | 0.6393 | 0.6263 | 0.6853 | 0.6942 |
+| Overlap discount alone | 0.6370 | 0.6257 | 0.6923 | 0.7072 |
+| Calibration alone | 0.6400 | 0.6256 | 0.6859 | 0.6986 |
+| **Calibration and overlap discount** | 0.6391 | 0.6287 | 0.6940 | 0.7129 |
+| Cox regression | 0.6357 | 0.6268 | 0.6816 | 0.7130 |
+| Principal components + Cox | 0.6340 | 0.6268 | 0.6779 | 0.7130 |
+| Multiple factor analysis + Cox | 0.6353 | 0.6268 | 0.6746 | 0.7130 |
+| Elastic net Cox | 0.6357 | 0.6268 | 0.6815 | 0.7139 |
+| Ridge Cox | 0.6341 | 0.6290 | 0.6720 | 0.7165 |
+| Lasso Cox | 0.6357 | 0.6267 | 0.6816 | 0.7137 |
+| Joint pairwise weights | 0.6359 | 0.6331 | 0.6939 | 0.7234 |
+| Jointly refitted curves, same panel | 0.6495 | 0.6388 | 0.6818 | 0.7261 |
+| Prior clock, different panel | 0.6535 | 0.6353 | 0.6581 | 0.7820 |
+
+The simple average includes estimated contributions. Dropping missing readings instead gives the second row. We’ve seen these test results while deciding how to combine the curves. The comparison is exploratory and cannot isolate how much any single upstream decision contributed. [Methods and paired comparisons](full-results.md) · [Who was tested](performance.md)
+
+### How many measurements does that take?
+
+A man’s best grip is 50 kgf in one hand and 40 kgf in the other. Two tests give us a maximum of **50 kgf** and a combined grip of **90 kgf**. The maximum also enters the sum. A third test would add nothing to that calculation.
+
+| Panel | Biomarker curves | Distinct readings | Complete development records |
+| --- | ---: | ---: | ---: |
+| Men | 45 | 43 | 0 |
+| Women | 48 | 46 | 0 |
+
+[See every reading](measurements.md). Nobody in development had a complete record. Even a simple average needs a way to handle the blanks.
+
+[Next → Estimate the contributions of missing readings](missing.md)

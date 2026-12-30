@@ -59,4 +59,4 @@ We checked [5 additional inputs](../research/selection/decisions.md#step-14-inpu
 - **[Serum sodium](https://nopara73.github.io/LongevityWorldClock/curves/#m111) and [bicarbonate](https://nopara73.github.io/LongevityWorldClock/curves/#m114)** were better predicted by the median.
 - **[Total calcium](https://nopara73.github.io/LongevityWorldClock/curves/#m115)** reduced the error by 5.4%. The evidence fell short after correction (adjusted p = 0.063).
 
-[The current screening](../research/selection/README.md) ends here. [Step 15](model.md) describes the published v2026-12-29.1 clocks, which use the [screening from that release](https://github.com/nopara73/LongevityWorldClock/blob/v2026-12-29.1/docs/repeatability.md).
+[Next → Compare ways to combine the mortality curves](model.md)

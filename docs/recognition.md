@@ -2,15 +2,15 @@
 
 We selected 101 guidelines and recommendations covering preventive medicine, clinical practice, sports science and longevity. We excluded measurements for which none of these sources recommended a use.
 
-A recommendation can cover an established way of measuring the same thing. The [American Heart Association](https://www.ahajournals.org/doi/pdf/10.1161/CIR.0000000000000461#page=14) includes field tests among the ways to assess aerobic fitness in adults. We accepted the [distance covered in the 12-minute Cooper run](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#test/39) because researchers have [checked it against measured aerobic fitness](https://pubmed.ncbi.nlm.nih.gov/34442050/).
+A recommendation can cover an established way of measuring the same thing. The [American Heart Association](https://www.ahajournals.org/doi/pdf/10.1161/CIR.0000000000000461#page=14) includes field tests among the ways to assess aerobic fitness in adults. We accepted the [distance covered in the 12-minute Cooper run](https://nopara73.github.io/LongevityWorldClock/curves/#m39) because researchers have [checked it against measured aerobic fitness](https://pubmed.ncbi.nlm.nih.gov/34442050/).
 
-The distinction matters for calculated measurements. A recommendation for a blood count gives a reason to measure several types of white blood cells. It doesn't establish a use for the [ratio of neutrophils to lymphocytes](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#test/6669).
+The distinction matters for calculated measurements. A recommendation for a blood count gives a reason to measure several types of white blood cells. It doesn't establish a use for the [ratio of neutrophils to lymphocytes](https://nopara73.github.io/LongevityWorldClock/curves/#m6669).
 
 A mention, a recommendation for children alone or a proposal in a research paper was insufficient. We counted optional uses, even when another source discouraged the test in a different setting.
 
 We used only passages we could read. [Source texts and scope](../research/selection/sources.md) · [Every decision](https://nopara73.github.io/LongevityWorldClock/curves/#step-9/all)
 
-[Guidelines by topic](#guidelines-and-recommendations) · [Indirect matches](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#step-9/proxy)
+[Guidelines by topic](#guidelines-and-recommendations) · [Indirect matches](https://nopara73.github.io/LongevityWorldClock/curves/#step-9/proxy)
 
 Of 466 measurements, **[356 passed](https://nopara73.github.io/LongevityWorldClock/curves/#step-9/kept)** and [110 fell out](https://nopara73.github.io/LongevityWorldClock/curves/#step-9/lost).
 
@@ -18,26 +18,26 @@ Of 466 measurements, **[356 passed](https://nopara73.github.io/LongevityWorldClo
 
 | Measurement | Why it fell out |
 |---|---|
-| [Grip strength per kilogram](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#test/6641) | Grip tests measure strength. The ratio can rise when a person loses weight without getting stronger. We found no recommendation for this adjustment. |
-| [Leg press per kilogram](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#test/7061) | The maximum load qualified. Dividing by body weight changes what the test measures. |
-| [Plank hold time](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#test/57) | The guidance supports testing strength. A timed hold tests endurance. |
-| [Dead hang time](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#test/59) | Hanging from a bar measures how long you can sustain a load. The grip recommendation concerns maximum force. |
-| [Subscapular skinfold](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#test/438) | We found advice for other sites and evidence for sums that include this fold. Neither establishes a use for this site on its own. |
-| [REM sleep duration](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#test/76) | Advice to measure sleep and wake times doesn’t establish a use for minutes in REM sleep. |
-| [Deep sleep duration](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#test/77) | We found no recommendation to track the number of minutes an adult spends in stage N3. |
-| [Overnight respiratory rate](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#test/7478) | Counting breaths during an acute asthma assessment is a different protocol from averaging them overnight. |
-| [Systemic immune-inflammation index](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#test/6671) | The blood count supplies all three ingredients. We found no recommendation to use this particular combination. |
-| [Fibrinogen](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#test/999) | The sources discuss cardiovascular risk without recommending this plasma test for that purpose. |
-| [Fixed-distance rowing time](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#test/48) | The entry allowed any distance. Evidence for a 2,000 m endurance test doesn’t extend to a sprint. |
-| [Maximum breath hold after inhalation](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#test/6512) | Holding the breath doesn’t measure how fast air leaves the lungs during a forced expiration. |
-| [Visit-to-visit HbA1c variability](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#test/6929) | Variation over months is different from the glucose fluctuations recorded by a continuous monitor. |
-| [HOMA estimate of beta-cell function](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#test/6644) | Recommendations to estimate insulin resistance don’t establish a use for the separate estimate of insulin secretion. |
-| [Neutrophil-to-lymphocyte ratio](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#test/6669) | Recommendations for a blood count don’t establish a use for the ratio. |
-| [CRP-to-albumin ratio](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#test/7153) | We could verify uses of both ingredients separately. We found no qualifying use for the ratio. |
-| [Grip strength asymmetry](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#test/7089) | Guidance on low strength doesn’t establish how to use the gap between hands. |
-| [Chest expansion](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#test/7202) | Advice to track muscle size with a tape doesn’t cover the change in chest girth between inhaling and exhaling. |
-| [Insulin without a verified fast](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#test/961) | An arbitrary draw can’t substitute for a fasting sample or a specified challenge. |
-| [Rheumatoid factor](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#test/843) | An assay interference note gave no reason to measure rheumatoid factor itself. |
+| [Grip strength per kilogram](https://nopara73.github.io/LongevityWorldClock/curves/#m6641) | Grip tests measure strength. The ratio can rise when a person loses weight without getting stronger. We found no recommendation for this adjustment. |
+| [Leg press per kilogram](https://nopara73.github.io/LongevityWorldClock/curves/#m7061) | The maximum load qualified. Dividing by body weight changes what the test measures. |
+| [Plank hold time](https://nopara73.github.io/LongevityWorldClock/curves/#m57) | The guidance supports testing strength. A timed hold tests endurance. |
+| [Dead hang time](https://nopara73.github.io/LongevityWorldClock/curves/#m59) | Hanging from a bar measures how long you can sustain a load. The grip recommendation concerns maximum force. |
+| [Subscapular skinfold](https://nopara73.github.io/LongevityWorldClock/curves/#m438) | We found advice for other sites and evidence for sums that include this fold. Neither establishes a use for this site on its own. |
+| [REM sleep duration](https://nopara73.github.io/LongevityWorldClock/curves/#m76) | Advice to measure sleep and wake times doesn’t establish a use for minutes in REM sleep. |
+| [Deep sleep duration](https://nopara73.github.io/LongevityWorldClock/curves/#m77) | We found no recommendation to track the number of minutes an adult spends in stage N3. |
+| [Overnight respiratory rate](https://nopara73.github.io/LongevityWorldClock/curves/#m7478) | Counting breaths during an acute asthma assessment is a different protocol from averaging them overnight. |
+| [Systemic immune-inflammation index](https://nopara73.github.io/LongevityWorldClock/curves/#m6671) | The blood count supplies all three ingredients. We found no recommendation to use this particular combination. |
+| [Fibrinogen](https://nopara73.github.io/LongevityWorldClock/curves/#m999) | The sources discuss cardiovascular risk without recommending this plasma test for that purpose. |
+| [Fixed-distance rowing time](https://nopara73.github.io/LongevityWorldClock/curves/#m48) | The entry allowed any distance. Evidence for a 2,000 m endurance test doesn’t extend to a sprint. |
+| [Maximum breath hold after inhalation](https://nopara73.github.io/LongevityWorldClock/curves/#m6512) | Holding the breath doesn’t measure how fast air leaves the lungs during a forced expiration. |
+| [Visit-to-visit HbA1c variability](https://nopara73.github.io/LongevityWorldClock/curves/#m6929) | Variation over months is different from the glucose fluctuations recorded by a continuous monitor. |
+| [HOMA estimate of beta-cell function](https://nopara73.github.io/LongevityWorldClock/curves/#m6644) | Recommendations to estimate insulin resistance don’t establish a use for the separate estimate of insulin secretion. |
+| [Neutrophil-to-lymphocyte ratio](https://nopara73.github.io/LongevityWorldClock/curves/#m6669) | Recommendations for a blood count don’t establish a use for the ratio. |
+| [CRP-to-albumin ratio](https://nopara73.github.io/LongevityWorldClock/curves/#m7153) | We could verify uses of both ingredients separately. We found no qualifying use for the ratio. |
+| [Grip strength asymmetry](https://nopara73.github.io/LongevityWorldClock/curves/#m7089) | Guidance on low strength doesn’t establish how to use the gap between hands. |
+| [Chest expansion](https://nopara73.github.io/LongevityWorldClock/curves/#m7202) | Advice to track muscle size with a tape doesn’t cover the change in chest girth between inhaling and exhaling. |
+| [Insulin without a verified fast](https://nopara73.github.io/LongevityWorldClock/curves/#m961) | An arbitrary draw can’t substitute for a fasting sample or a specified challenge. |
+| [Rheumatoid factor](https://nopara73.github.io/LongevityWorldClock/curves/#m843) | An assay interference note gave no reason to measure rheumatoid factor itself. |
 
 [Next → Require a dedicated systematic review or meta-analysis](reviews.md)
 

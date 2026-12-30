@@ -1,259 +1,190 @@
-# Performance at every measurement budget
+# Comparing the mortality scores
 
-This table reports the budget search with one smoothing setting per sex. For the subsequent per-term smoothing check, see the [paired comparisons](curves.md). Each row describes a budget in distinct readings. Derived terms sharing a measurement pay for it once. A larger budget may reuse an earlier panel. The first 95% crossing in development is bold.
+[Why we kept the individual curves](model.md) · [Tests and limitations](performance.md)
 
-Gain kept is the share of the full panel’s improvement over chance in five-fold testing. We used the unrounded values for selection. The internal holdout column uses the same people for every budget within sex, estimating absent measurements. The final columns restrict each panel to people with all its terms measured. Changes in population make the last column unsuitable for choosing a winner. A dash means no comparable pairs.
+Each difference is relative to the simple average, in percentage points with a paired 95% interval. Intervals account for shared participants, sampling clusters and strata. They describe uncertainty conditional on the fitted equations. They omit selection and imputation uncertainty and have no correction for comparing methods. Both test groups informed research decisions.
 
-Both the research code and the calculator use the same bounded curves beyond the training range. The calculator flags extrapolations. The supported column counts measured cases inside all training ranges.
+### Internal test
 
-## Men
+| Method | Men · C (95% CI) | Δ points | Women · C (95% CI) | Δ points |
+| --- | ---: | ---: | ---: | ---: |
+| Simple average | 0.6385 (0.6153–0.6611) | — | 0.6232 (0.5984–0.6473) | — |
+| Average of observed scores only | 0.6330 (0.6088–0.6566) | -0.55 (-1.21 to +0.11) | 0.6172 (0.5921–0.6417) | -0.60 (-1.59 to +0.39) |
+| Root mean square | 0.6271 (0.6056–0.6481) | -1.14 (-1.79 to -0.48) | 0.6159 (0.5891–0.6421) | -0.73 (-1.33 to -0.12) |
+| Average rarity of adverse scores | 0.6393 (0.6132–0.6646) | +0.08 (-0.68 to +0.85) | 0.6263 (0.6037–0.6483) | +0.31 (-0.59 to +1.21) |
+| Overlap discount alone | 0.6370 (0.6136–0.6598) | -0.15 (-0.62 to +0.32) | 0.6257 (0.6016–0.6492) | +0.26 (-0.09 to +0.60) |
+| Calibration alone | 0.6400 (0.6169–0.6625) | +0.15 (-0.22 to +0.52) | 0.6256 (0.6007–0.6499) | +0.25 (-0.13 to +0.62) |
+| Calibration and overlap discount | 0.6391 (0.6158–0.6618) | +0.06 (-0.50 to +0.63) | 0.6287 (0.6045–0.6523) | +0.56 (+0.09 to +1.02) |
+| Cox regression | 0.6357 (0.6130–0.6578) | -0.28 (-0.88 to +0.32) | 0.6268 (0.6017–0.6513) | +0.37 (-0.38 to +1.12) |
+| Principal components + Cox | 0.6340 (0.6115–0.6559) | -0.45 (-1.06 to +0.16) | 0.6268 (0.6017–0.6513) | +0.37 (-0.38 to +1.12) |
+| Multiple factor analysis + Cox | 0.6353 (0.6122–0.6578) | -0.32 (-0.86 to +0.23) | 0.6268 (0.6017–0.6513) | +0.37 (-0.38 to +1.12) |
+| Elastic net Cox | 0.6357 (0.6130–0.6578) | -0.28 (-0.88 to +0.32) | 0.6268 (0.6011–0.6517) | +0.36 (-0.37 to +1.09) |
+| Ridge Cox | 0.6341 (0.6110–0.6566) | -0.44 (-0.93 to +0.05) | 0.6290 (0.6039–0.6534) | +0.58 (-0.00 to +1.17) |
+| Lasso Cox | 0.6357 (0.6130–0.6578) | -0.28 (-0.88 to +0.32) | 0.6267 (0.6012–0.6515) | +0.35 (-0.39 to +1.09) |
+| Joint pairwise weights | 0.6359 (0.6129–0.6584) | -0.26 (-1.06 to +0.55) | 0.6331 (0.6091–0.6564) | +0.99 (+0.21 to +1.77) |
+| Jointly refitted curves, same panel | 0.6495 (0.6252–0.6732) | +1.11 (+0.20 to +2.01) | 0.6388 (0.6141–0.6628) | +1.56 (+0.60 to +2.52) |
+| Prior clock, different panel | 0.6535 (0.6295–0.6767) | +1.50 (+0.23 to +2.77) | 0.6353 (0.6081–0.6617) | +1.21 (-0.38 to +2.81) |
 
-13,443 participants · 3,610 deaths · 3,575,298 comparable pairs. [Panel definitions and weights](../results/path-primary-men.json) · [Matched estimates and paired differences](../results/audit-men.json)
+### Later surveys
 
-| Budget | Inputs | Five-fold C | Gain kept | Internal C (95% CI) | Est. terms | Measured | Supported | Deaths | Pairs | Measured C (95% CI) |
-|---:|---:|---:|---:|---|---:|---:|---:|---:|---:|---|
-| 1 | 1 | 0.58241 | 48.87% | 0.597  (0.575, 0.619) | 71.3% | 3,852 | 3,851 | 1,002 | 1,409,397 | 0.597  (0.554, 0.638) |
-| 2 | 2 | 0.59689 | 57.46% | 0.606  (0.583, 0.627) | 44.9% | 3,757 | 3,756 | 971 | 1,329,040 | 0.622  (0.580, 0.663) |
-| 3 | 3 | 0.60483 | 62.17% | 0.624  (0.602, 0.645) | 50.3% | 3,489 | 3,489 | 903 | 1,197,194 | 0.629  (0.584, 0.671) |
-| 4 | 4 | 0.61462 | 67.98% | 0.622  (0.601, 0.643) | 42.5% | 3,531 | 3,530 | 903 | 1,160,694 | 0.632  (0.588, 0.673) |
-| 5 | 5 | 0.62715 | 75.41% | 0.634  (0.612, 0.655) | 42.2% | 2,587 | 2,586 | 496 | 327,171 | 0.622  (0.558, 0.682) |
-| 6 | 6 | 0.62830 | 76.09% | 0.635  (0.614, 0.657) | 39.6% | 2,587 | 2,586 | 496 | 327,171 | 0.624  (0.558, 0.686) |
-| 7 | 7 | 0.64322 | 84.94% | 0.635  (0.613, 0.656) | 39.0% | 2,551 | 2,550 | 487 | 316,829 | 0.612  (0.549, 0.672) |
-| 8 | 8 | 0.64627 | 86.75% | 0.641  (0.618, 0.663) | 37.2% | 2,455 | 2,455 | 463 | 302,021 | 0.623  (0.553, 0.689) |
-| 9 | 9 | 0.64572 | 86.42% | 0.646  (0.622, 0.668) | 39.9% | 2,441 | 2,441 | 460 | 297,473 | 0.627  (0.558, 0.691) |
-| 10 | 10 | 0.65518 | 92.03% | 0.647  (0.623, 0.670) | 38.5% | 2,441 | 2,441 | 460 | 297,473 | 0.628  (0.554, 0.696) |
-| 11 | 11 | 0.65544 | 92.19% | 0.646  (0.621, 0.669) | 36.3% | 2,441 | 2,441 | 460 | 297,473 | 0.628  (0.552, 0.698) |
-| 12 | 12 | 0.65583 | 92.41% | 0.647  (0.624, 0.669) | 37.0% | 2,441 | 2,441 | 460 | 297,473 | 0.641  (0.575, 0.702) |
-| 13 | 13 | 0.65617 | 92.62% | 0.648  (0.626, 0.670) | 38.0% | 1,918 | 1,918 | 424 | 280,554 | 0.642  (0.577, 0.702) |
-| 14 | 14 | 0.65727 | 93.27% | 0.652  (0.628, 0.676) | 37.8% | 1,915 | 1,915 | 424 | 280,151 | 0.635  (0.554, 0.709) |
-| 15 | 15 | 0.65747 | 93.39% | 0.653  (0.629, 0.675) | 38.3% | 1,915 | 1,915 | 424 | 280,151 | 0.643  (0.571, 0.710) |
-| 16 | 16 | 0.65995 | 94.86% | 0.652  (0.629, 0.675) | 37.5% | 1,903 | 1,903 | 424 | 279,605 | 0.642  (0.569, 0.709) |
-| **17** | 17 | 0.66048 | 95.17% | 0.651  (0.627, 0.675) | 37.3% | 1,901 | 1,901 | 424 | 279,513 | 0.634  (0.558, 0.704) |
-| 18 | 18 | 0.66252 | 96.39% | 0.652  (0.628, 0.675) | 36.7% | 1,866 | 1,866 | 419 | 273,441 | 0.636  (0.564, 0.703) |
-| 19 | 19 | 0.66286 | 96.59% | 0.652  (0.628, 0.675) | 39.1% | 412 | 411 | 147 | 48,844 | 0.627  (0.507, 0.734) |
-| 20 | 20 | 0.66278 | 96.53% | 0.652  (0.628, 0.675) | 40.5% | 412 | 410 | 147 | 48,844 | 0.629  (0.505, 0.738) |
-| 21 | 21 | 0.66529 | 98.03% | 0.654  (0.631, 0.677) | 39.9% | 412 | 410 | 147 | 48,844 | 0.637  (0.515, 0.744) |
-| 22 | 22 | 0.66572 | 98.28% | 0.654  (0.630, 0.677) | 42.5% | 412 | 410 | 147 | 48,844 | 0.633  (0.506, 0.743) |
-| 23 | 23 | 0.66596 | 98.42% | 0.654  (0.631, 0.677) | 42.6% | 412 | 410 | 147 | 48,844 | 0.639  (0.518, 0.744) |
-| 24 | 24 | 0.66626 | 98.60% | 0.655  (0.631, 0.677) | 42.5% | 412 | 410 | 147 | 48,844 | 0.646  (0.523, 0.752) |
-| 25 | 25 | 0.66611 | 98.51% | 0.655  (0.632, 0.678) | 42.5% | 411 | 409 | 147 | 48,698 | 0.644  (0.510, 0.758) |
-| 26 | 26 | 0.66657 | 98.78% | 0.653  (0.629, 0.676) | 40.7% | 411 | 409 | 147 | 48,698 | 0.641  (0.509, 0.755) |
-| 27 | 27 | 0.66505 | 97.88% | 0.654  (0.630, 0.677) | 43.9% | 404 | 402 | 144 | 46,914 | 0.637  (0.503, 0.753) |
-| 28 | 28 | 0.66623 | 98.58% | 0.654  (0.630, 0.677) | 41.4% | 403 | 401 | 145 | 47,034 | 0.630  (0.500, 0.743) |
-| 29 | 29 | 0.66685 | 98.95% | 0.652  (0.628, 0.676) | 39.9% | 403 | 401 | 145 | 47,034 | 0.629  (0.497, 0.743) |
-| 30 | 30 | 0.66720 | 99.16% | 0.651  (0.627, 0.675) | 41.9% | 400 | 398 | 143 | 46,095 | 0.631  (0.488, 0.753) |
-| 31 | 31 | 0.66704 | 99.06% | 0.651  (0.626, 0.675) | 42.0% | 400 | 398 | 143 | 46,095 | 0.630  (0.485, 0.754) |
-| 32 | 32 | 0.66696 | 99.02% | 0.651  (0.626, 0.675) | 42.0% | 400 | 398 | 143 | 46,095 | 0.629  (0.486, 0.753) |
-| 33 | 33 | 0.66672 | 98.87% | 0.652  (0.627, 0.676) | 42.2% | 399 | 397 | 142 | 45,696 | 0.638  (0.491, 0.763) |
-| 34 | 34 | 0.66696 | 99.01% | 0.652  (0.627, 0.676) | 44.9% | 398 | 397 | 142 | 45,556 | 0.648  (0.495, 0.775) |
-| 35 | 35 | 0.66656 | 98.78% | 0.652  (0.626, 0.676) | 44.9% | 398 | 397 | 142 | 45,556 | 0.642  (0.489, 0.770) |
-| 36 | 36 | 0.66740 | 99.28% | 0.652  (0.627, 0.676) | 45.8% | 397 | 395 | 142 | 45,415 | 0.648  (0.495, 0.775) |
-| 37 | 37 | 0.66745 | 99.31% | 0.652  (0.627, 0.677) | 44.9% | 397 | 395 | 142 | 45,415 | 0.646  (0.493, 0.774) |
-| 38 | 38 | 0.66780 | 99.51% | 0.653  (0.628, 0.677) | 45.2% | 397 | 395 | 142 | 45,415 | 0.648  (0.496, 0.774) |
-| 39 | 39 | 0.66765 | 99.43% | 0.653  (0.628, 0.678) | 45.2% | 397 | 395 | 142 | 45,415 | 0.650  (0.497, 0.777) |
-| 40 | 40 | 0.66761 | 99.40% | 0.653  (0.628, 0.677) | 45.8% | 342 | 340 | 118 | 32,716 | 0.637  (0.489, 0.762) |
-| 41 | 41 | 0.66814 | 99.71% | 0.653  (0.628, 0.677) | 46.5% | 330 | 328 | 112 | 30,026 | 0.637  (0.486, 0.765) |
-| 42 | 42 | 0.66781 | 99.52% | 0.654  (0.630, 0.678) | 45.8% | 342 | 340 | 118 | 32,716 | 0.640  (0.494, 0.763) |
-| 43 | 43 | 0.66849 | 99.93% | 0.654  (0.629, 0.678) | 46.5% | 330 | 328 | 112 | 30,026 | 0.641  (0.494, 0.766) |
-| 44 | 44 | 0.66879 | 100.10% | 0.654  (0.629, 0.678) | 46.3% | 330 | 328 | 112 | 30,026 | 0.634  (0.487, 0.760) |
-| 45 | 45 | 0.66913 | 100.30% | 0.654  (0.629, 0.678) | 47.0% | 0 | 0 | 0 | 0 | — |
-| 46 | 46 | 0.66892 | 100.18% | 0.654  (0.629, 0.678) | 46.9% | 0 | 0 | 0 | 0 | — |
-| 47 | 47 | 0.66860 | 99.99% | 0.654  (0.629, 0.678) | 47.6% | 0 | 0 | 0 | 0 | — |
-| 48 | 48 | 0.66876 | 100.08% | 0.653  (0.628, 0.677) | 47.5% | 0 | 0 | 0 | 0 | — |
-| 49 | 49 | 0.66873 | 100.06% | 0.653  (0.628, 0.677) | 48.2% | 0 | 0 | 0 | 0 | — |
-| 50 | 50 | 0.66869 | 100.04% | 0.654  (0.629, 0.678) | 48.9% | 0 | 0 | 0 | 0 | — |
-| 51 | 51 | 0.66885 | 100.14% | 0.654  (0.629, 0.678) | 48.8% | 0 | 0 | 0 | 0 | — |
-| 52 | 52 | 0.66852 | 99.94% | 0.654  (0.629, 0.678) | 48.9% | 0 | 0 | 0 | 0 | — |
-| 53 | 53 | 0.66844 | 99.89% | 0.654  (0.629, 0.678) | 49.2% | 0 | 0 | 0 | 0 | — |
-| 54 | 54 | 0.66864 | 100.01% | 0.654  (0.629, 0.678) | 49.5% | 0 | 0 | 0 | 0 | — |
-| 55 | 55 | 0.66870 | 100.05% | 0.654  (0.629, 0.678) | 49.3% | 0 | 0 | 0 | 0 | — |
-| 56 | 56 | 0.66862 | 100.00% | 0.654  (0.629, 0.678) | 49.2% | 0 | 0 | 0 | 0 | — |
+| Method | Men · C (95% CI) | Δ points | Women · C (95% CI) | Δ points |
+| --- | ---: | ---: | ---: | ---: |
+| Simple average | 0.6856 (0.5766–0.7773) | — | 0.6917 (0.5305–0.8167) | — |
+| Average of observed scores only | 0.6910 (0.5828–0.7817) | +0.54 (-0.97 to +2.05) | 0.6958 (0.5437–0.8145) | +0.42 (-2.45 to +3.28) |
+| Root mean square | 0.6807 (0.5740–0.7713) | -0.49 (-2.21 to +1.23) | 0.6731 (0.5091–0.8035) | -1.85 (-4.36 to +0.65) |
+| Average rarity of adverse scores | 0.6853 (0.5783–0.7757) | -0.02 (-2.08 to +2.03) | 0.6942 (0.5310–0.8198) | +0.25 (-3.34 to +3.85) |
+| Overlap discount alone | 0.6923 (0.5899–0.7787) | +0.67 (-0.50 to +1.85) | 0.7072 (0.5507–0.8264) | +1.56 (-0.43 to +3.54) |
+| Calibration alone | 0.6859 (0.5838–0.7728) | +0.04 (-0.95 to +1.03) | 0.6986 (0.5370–0.8225) | +0.70 (-0.60 to +1.99) |
+| Calibration and overlap discount | 0.6940 (0.5983–0.7755) | +0.85 (-0.75 to +2.44) | 0.7129 (0.5516–0.8336) | +2.12 (-0.02 to +4.26) |
+| Cox regression | 0.6816 (0.5753–0.7719) | -0.39 (-1.65 to +0.87) | 0.7130 (0.5359–0.8424) | +2.13 (-3.01 to +7.28) |
+| Principal components + Cox | 0.6779 (0.5723–0.7681) | -0.76 (-2.44 to +0.91) | 0.7130 (0.5359–0.8424) | +2.13 (-3.01 to +7.28) |
+| Multiple factor analysis + Cox | 0.6746 (0.5691–0.7650) | -1.09 (-2.64 to +0.45) | 0.7130 (0.5359–0.8424) | +2.13 (-3.01 to +7.28) |
+| Elastic net Cox | 0.6815 (0.5751–0.7719) | -0.40 (-1.67 to +0.86) | 0.7139 (0.5356–0.8437) | +2.22 (-2.81 to +7.25) |
+| Ridge Cox | 0.6720 (0.5564–0.7699) | -1.36 (-3.12 to +0.40) | 0.7165 (0.5428–0.8432) | +2.48 (-1.01 to +5.97) |
+| Lasso Cox | 0.6816 (0.5752–0.7720) | -0.40 (-1.67 to +0.87) | 0.7137 (0.5356–0.8434) | +2.20 (-2.93 to +7.33) |
+| Joint pairwise weights | 0.6939 (0.5892–0.7819) | +0.84 (-0.64 to +2.31) | 0.7234 (0.5545–0.8460) | +3.17 (-0.32 to +6.66) |
+| Jointly refitted curves, same panel | 0.6818 (0.5807–0.7682) | -0.38 (-4.51 to +3.75) | 0.7261 (0.5624–0.8455) | +3.45 (+0.01 to +6.88) |
+| Prior clock, different panel | 0.6581 (0.5286–0.7676) | -2.75 (-8.10 to +2.60) | 0.7820 (0.6379–0.8795) | +9.03 (+4.47 to +13.60) |
 
-<details>
-<summary>Inputs at each budget</summary>
+### What differed
 
-| Budget | Measurements used by final fit |
-|---:|---|
-| 1 | fev1 |
-| 2 | arm, fev1 |
-| 3 | pef, pulse, rdw |
-| 4 | arm, fev1, pulse, rdw |
-| 5 | arm, fev1, ggt, rdw, wbc |
-| 6 | arm, fev1, ggt, rbc, rdw, wbc |
-| 7 | arm, fev1, ggt, pulse, rbc, rdw, wbc |
-| 8 | albumin, arm, ggt, pef, pulse, rbc, rdw, wbc |
-| 9 | arm, ggt, pef, pulse, rbc, rdw, urine_albumin, urine_creatinine, wbc |
-| 10 | albumin, arm, ggt, pef, pulse, rbc, rdw, urine_albumin, urine_creatinine, wbc |
-| 11 | albumin, arm, ggt, hct, pef, pulse, rbc, rdw, urine_albumin, urine_creatinine, wbc |
-| 12 | albumin, alp, arm, ggt, hct, pef, pulse, rbc, rdw, urine_albumin, urine_creatinine, wbc |
-| 13 | albumin, alp, arm, crp, ggt, hct, pef, pulse, rbc, rdw, urine_albumin, urine_creatinine, wbc |
-| 14 | a1c, albumin, arm, bun, crp, ggt, hct, pef, pulse, rbc, rdw, urine_albumin, urine_creatinine, wbc |
-| 15 | a1c, albumin, alp, arm, bun, crp, ggt, hct, pef, pulse, rbc, rdw, urine_albumin, urine_creatinine, wbc |
-| 16 | a1c, albumin, alp, arm, bun, crp, ggt, hct, pef, pulse, rbc, rdw, sbp, urine_albumin, urine_creatinine, wbc |
-| **17** | a1c, albumin, alp, arm, bun, crp, ggt, hct, pef, pulse, rbc, rdw, sbp, total_protein, urine_albumin, urine_creatinine, wbc |
-| 18 | a1c, albumin, alp, arm, bun, crp, ggt, hct, pef, pulse, rbc, rdw, sbp, total_protein, triceps, urine_albumin, urine_creatinine, wbc |
-| 19 | a1c, albumin, alp, arm, bun, c_peptide, crp, ggt, hct, pef, pulse, rbc, rdw, sbp, total_protein, triceps, urine_albumin, urine_creatinine, wbc |
-| 20 | a1c, albumin, alp, arm, bun, c_peptide, crp, fev1, ggt, hct, pef, pulse, rbc, rdw, sbp, total_protein, triceps, urine_albumin, urine_creatinine, wbc |
-| 21 | a1c, albumin, alp, arm, bun, c_peptide, creatinine, crp, fev1, ggt, hct, pef, pulse, rbc, rdw, sbp, total_protein, triceps, urine_albumin, urine_creatinine, wbc |
-| 22 | a1c, albumin, alp, arm, bun, c_peptide, creatinine, crp, dbp, fev1, fvc, ggt, hct, pef, pulse, rbc, rdw, total_protein, triceps, urine_albumin, urine_creatinine, wbc |
-| 23 | a1c, albumin, alp, arm, bun, c_peptide, creatinine, crp, dbp, fev1, fvc, ggt, hct, ldh, pef, pulse, rbc, rdw, total_protein, triceps, urine_albumin, urine_creatinine, wbc |
-| 24 | a1c, albumin, alp, arm, bun, c_peptide, creatinine, crp, dbp, fev1, fvc, ggt, hct, ldh, pef, phosphorus, pulse, rbc, rdw, total_protein, triceps, urine_albumin, urine_creatinine, wbc |
-| 25 | a1c, albumin, alp, arm, bun, c_peptide, creatinine, crp, fev1, folate, fvc, ggt, hct, ldh, pef, phosphorus, pulse, rbc, rdw, sbp, total_protein, triceps, urine_albumin, urine_creatinine, wbc |
-| 26 | a1c, albumin, alp, arm, bun, c_peptide, creatinine, crp, fev1, folate, fvc, ggt, hb, hct, ldh, pef, phosphorus, pulse, rbc, rdw, sbp, total_protein, triceps, urine_albumin, urine_creatinine, wbc |
-| 27 | a1c, albumin, alp, arm, bun, c_peptide, creatinine, crp, fev1, fvc, ggt, hct, height, hip, ldh, mass, pef, phosphorus, pulse, rbc, rdw, sbp, total_protein, triceps, urine_albumin, urine_creatinine, wbc |
-| 28 | a1c, albumin, alp, arm, bun, c_peptide, creatinine, crp, fev1, folate, fvc, ggt, hct, height, ldh, mass, pef, phosphorus, pulse, rbc, rdw, sbp, total_protein, triceps, urine_albumin, urine_creatinine, waist, wbc |
-| 29 | a1c, albumin, alp, arm, bun, c_peptide, creatinine, crp, fev1, folate, fvc, ggt, hb, hct, height, ldh, mass, pef, phosphorus, pulse, rbc, rdw, sbp, total_protein, triceps, urine_albumin, urine_creatinine, waist, wbc |
-| 30 | a1c, albumin, alp, arm, bun, c_peptide, creatinine, crp, fev1, folate, fvc, ggt, hb, hct, height, hip, ldh, mass, pef, phosphorus, pulse, rbc, rdw, sbp, total_protein, triceps, urine_albumin, urine_creatinine, waist, wbc |
-| 31 | a1c, albumin, alp, arm, bun, c_peptide, chloride, creatinine, crp, fev1, folate, fvc, ggt, hb, hct, height, hip, ldh, mass, pef, phosphorus, pulse, rbc, rdw, sbp, total_protein, triceps, urine_albumin, urine_creatinine, waist, wbc |
-| 32 | a1c, albumin, alp, arm, bun, c_peptide, chloride, creatinine, crp, fev1, folate, fvc, ggt, hb, hct, height, hip, ldh, mass, pef, phosphorus, potassium, pulse, rbc, rdw, sbp, total_protein, triceps, urine_albumin, urine_creatinine, waist, wbc |
-| 33 | a1c, albumin, alp, arm, bun, c_peptide, chloride, creatinine, crp, fev1, folate, fvc, ggt, hb, hct, height, hip, ldh, mass, pef, phosphorus, potassium, pulse, rbc, rdw, sbp, total_protein, triceps, urine_albumin, urine_creatinine, vitd, waist, wbc |
-| 34 | a1c, albumin, alp, arm, bun, chloride, creatinine, crp, fev1, folate, fpg, fvc, ggt, hb, hct, height, hip, ldh, mass, pef, phosphorus, potassium, pulse, rbc, rdw, sbp, tg, total_protein, triceps, urine_albumin, urine_creatinine, vitd, waist, wbc |
-| 35 | a1c, albumin, alp, arm, bun, chloride, creatinine, crp, fev1, folate, fpg, fvc, ggt, hb, hct, height, hip, ldh, lymph_pct, mass, pef, phosphorus, potassium, pulse, rbc, rdw, sbp, tg, total_protein, triceps, urine_albumin, urine_creatinine, vitd, waist, wbc |
-| 36 | a1c, albumin, alp, arm, bun, c_peptide, chloride, creatinine, crp, fev1, folate, fpg, fvc, ggt, hb, hct, height, hip, ldh, lymph_pct, mass, pef, phosphorus, potassium, pulse, rbc, rdw, sbp, tg, total_protein, triceps, urine_albumin, urine_creatinine, vitd, waist, wbc |
-| 37 | a1c, albumin, alp, arm, bun, c_peptide, chloride, creatinine, crp, dbp, fev1, folate, fpg, fvc, ggt, hb, hct, height, hip, ldh, lymph_pct, mass, pef, phosphorus, potassium, pulse, rbc, rdw, sbp, tg, total_protein, triceps, urine_albumin, urine_creatinine, vitd, waist, wbc |
-| 38 | a1c, albumin, alp, arm, bun, c_peptide, chloride, creatinine, crp, dbp, fev1, folate, fpg, fvc, ggt, hb, hct, height, hip, ldh, lymph_pct, mass, pef, phosphorus, potassium, pulse, rbc, rdw, sbp, tg, tibc, total_protein, triceps, urine_albumin, urine_creatinine, vitd, waist, wbc |
-| 39 | a1c, albumin, alp, arm, bili, bun, c_peptide, chloride, creatinine, crp, dbp, fev1, folate, fpg, fvc, ggt, hb, hct, height, hip, ldh, lymph_pct, mass, pef, phosphorus, potassium, pulse, rbc, rdw, sbp, tg, tibc, total_protein, triceps, urine_albumin, urine_creatinine, vitd, waist, wbc |
-| 40 | a1c, albumin, alp, arm, bili, bun, c_peptide, chloride, creatinine, crp, dbp, fev1, folate, fpg, fvc, ggt, hb, hct, hcy, height, hip, ldh, lymph_pct, mass, pef, phosphorus, potassium, pulse, rbc, rdw, sbp, tg, tibc, total_protein, triceps, urine_albumin, urine_creatinine, vitd, waist, wbc |
-| 41 | a1c, albumin, alp, arm, bili, bun, c_peptide, chloride, creatinine, crp, dbp, fev1, folate, fpg, fvc, ggt, hb, hct, hcy, height, hip, ldh, lymph_pct, mass, pef, phosphorus, potassium, pulse, rbc, rdw, sbp, suprailiac, tg, tibc, total_protein, triceps, urine_albumin, urine_creatinine, vitd, waist, wbc |
-| 42 | a1c, albumin, alp, arm, ast, bili, bun, c_peptide, chloride, creatinine, crp, dbp, fev1, folate, fpg, fvc, ggt, hb, hct, hcy, height, hip, ldh, lymph_pct, mass, pef, phosphorus, platelets, potassium, pulse, rbc, rdw, sbp, tg, tibc, total_protein, triceps, urine_albumin, urine_creatinine, vitd, waist, wbc |
-| 43 | a1c, albumin, alp, arm, ast, bili, bun, c_peptide, chloride, creatinine, crp, dbp, fev1, folate, fpg, fvc, ggt, hb, hct, hcy, height, hip, ldh, lymph_pct, mass, pef, phosphorus, platelets, potassium, pulse, rbc, rdw, sbp, suprailiac, tg, tibc, total_protein, triceps, urine_albumin, urine_creatinine, vitd, waist, wbc |
-| 44 | a1c, albumin, alp, arm, ast, bili, bun, c_peptide, chloride, creatinine, crp, dbp, fev1, folate, fpg, fvc, ggt, hb, hct, hcy, height, hip, ldh, lymph_pct, mass, pef, phosphorus, platelets, potassium, pulse, rbc, rdw, sbp, suprailiac, tg, tibc, total_protein, triceps, urate, urine_albumin, urine_creatinine, vitd, waist, wbc |
-| 45 | a1c, albumin, alp, arm, ast, bili, bun, c_peptide, chloride, creatinine, crp, dbp, fev1, folate, fpg, fvc, ggt, grip, hb, hct, hcy, height, hip, ldh, lymph_pct, mass, pef, phosphorus, platelets, potassium, pulse, rbc, rdw, sbp, suprailiac, tg, tibc, total_protein, triceps, urate, urine_albumin, urine_creatinine, vitd, waist, wbc |
-| 46 | a1c, albumin, alp, arm, ast, bili, bun, c_peptide, chloride, creatinine, crp, dbp, fev1, folate, fpg, fvc, ggt, grip, hb, hct, hcy, height, hip, ldh, lymph_pct, lymphocytes, mass, pef, phosphorus, platelets, potassium, pulse, rbc, rdw, sbp, suprailiac, tg, tibc, total_protein, triceps, urate, urine_albumin, urine_creatinine, vitd, waist, wbc |
-| 47 | a1c, albumin, alp, arm, ast, bili, bun, c_peptide, chloride, creatinine, crp, dbp, fev1, folate, fpg, fvc, ggt, grip, hb, hct, hcy, height, hip, ldh, lymph_pct, lymphocytes, mass, other_grip, pef, phosphorus, platelets, potassium, pulse, rbc, rdw, sbp, suprailiac, tg, tibc, total_protein, triceps, urate, urine_albumin, urine_creatinine, vitd, waist, wbc |
-| 48 | a1c, albumin, alp, arm, ast, bili, bun, c_peptide, chloride, creatinine, crp, dbp, fev1, folate, fpg, fvc, ggt, glucose, grip, hb, hct, hcy, height, hip, ldh, lymph_pct, lymphocytes, mass, other_grip, pef, phosphorus, platelets, potassium, pulse, rbc, rdw, sbp, suprailiac, tg, tibc, total_protein, triceps, urate, urine_albumin, urine_creatinine, vitd, waist, wbc |
-| 49 | a1c, albumin, alp, arm, ast, bili, bun, c_peptide, chloride, creatinine, crp, dbp, fev1, folate, fpg, fvc, ggt, glucose, grip, hb, hct, hcy, height, hip, ldh, lymph_pct, lymphocytes, mass, other_grip, pef, phosphorus, platelets, potassium, pulse, rbc, rdw, sbp, suprailiac, tg, thigh, tibc, total_protein, triceps, urate, urine_albumin, urine_creatinine, vitd, waist, wbc |
-| 50 | a1c, albumin, alp, arm, ast, bili, bun, c_peptide, chloride, creatinine, crp, dbp, fev1, folate, fpg, fvc, ggt, glucose, grip, hb, hct, hcy, height, hip, ldh, lymph_pct, lymphocytes, mass, other_grip, pef, phosphorus, platelets, potassium, pulse, rbc, rdw, response, sbp, suprailiac, tg, thigh, tibc, total_protein, triceps, urate, urine_albumin, urine_creatinine, vitd, waist, wbc |
-| 51 | a1c, albumin, alp, alt, arm, ast, bili, bun, c_peptide, chloride, creatinine, crp, dbp, fev1, folate, fpg, fvc, ggt, glucose, grip, hb, hct, hcy, height, hip, ldh, lymph_pct, lymphocytes, mass, other_grip, pef, phosphorus, platelets, potassium, pulse, rbc, rdw, response, sbp, suprailiac, tg, thigh, tibc, total_protein, triceps, urate, urine_albumin, urine_creatinine, vitd, waist, wbc |
-| 52 | a1c, albumin, alp, alt, arm, ast, bili, bun, c_peptide, chloride, creatinine, crp, dbp, fev1, folate, fpg, fvc, ggt, glucose, grip, hb, hct, hcy, hdl, height, hip, ldh, lymph_pct, lymphocytes, mass, other_grip, pef, phosphorus, platelets, potassium, pulse, rbc, rdw, response, sbp, suprailiac, tg, thigh, tibc, total_protein, triceps, urate, urine_albumin, urine_creatinine, vitd, waist, wbc |
-| 53 | a1c, albumin, alp, alt, arm, ast, b12, bili, bun, c_peptide, chloride, creatinine, crp, dbp, fev1, folate, fpg, fvc, ggt, glucose, grip, hb, hct, hcy, hdl, height, hip, ldh, lymph_pct, lymphocytes, mass, other_grip, pef, phosphorus, platelets, potassium, pulse, rbc, rdw, response, sbp, suprailiac, tg, thigh, tibc, total_protein, triceps, urate, urine_albumin, urine_creatinine, vitd, waist, wbc |
-| 54 | a1c, albumin, alp, alt, arm, ast, b12, bili, bun, c_peptide, chloride, creatinine, crp, dbp, ferritin, fev1, folate, fpg, fvc, ggt, glucose, grip, hb, hct, hcy, hdl, height, hip, ldh, lymph_pct, lymphocytes, mass, other_grip, pef, phosphorus, platelets, potassium, pulse, rbc, rdw, response, sbp, suprailiac, tg, thigh, tibc, total_protein, triceps, urate, urine_albumin, urine_creatinine, vitd, waist, wbc |
-| 55 | a1c, albumin, alp, alt, arm, ast, b12, bili, bun, c_peptide, chloride, creatinine, crp, dbp, ferritin, fev1, folate, fpg, fvc, ggt, glucose, grip, hb, hct, hcy, hdl, height, hip, ldh, lymph_pct, lymphocytes, mass, other_grip, pef, phosphorus, platelets, potassium, pulse, rbc, rdw, response, sbp, suprailiac, tc, tg, thigh, tibc, total_protein, triceps, urate, urine_albumin, urine_creatinine, vitd, waist, wbc |
-| 56 | a1c, albumin, alp, alt, arm, ast, b12, bili, bun, c_peptide, chloride, creatinine, crp, dbp, ferritin, fev1, folate, fpg, fvc, ggt, glucose, grip, hb, hct, hcy, hdl, height, hip, iron, ldh, lymph_pct, lymphocytes, mass, other_grip, pef, phosphorus, platelets, potassium, pulse, rbc, rdw, response, sbp, suprailiac, tc, tg, thigh, tibc, total_protein, triceps, urate, urine_albumin, urine_creatinine, vitd, waist, wbc |
+- We averaged the annualized scores, averaged only observed scores, took the square root of their mean square, and averaged the negative log fraction of measured development scores at least as adverse (with one added to numerator and denominator).
+- We also tried discounting overlap alone, calibrating curves separately, and doing both. Our equation does both.
+- Cox regression weights were nonnegative. We allowed different baseline hazards by wave and accounted for entry, tied deaths, sampling weights and age. We tried the individual scores, principal components, multiple factor analysis, elastic net, ridge and lasso. Five development folds selected tuning settings with the individual curves held fixed.
+- Joint pairwise weights let the curves compete for weight. The joint spline refit also let their shapes change. It used the full eligible panel with shared smoothing. The [prior equation](https://github.com/nopara73/LongevityWorldClock/tree/v2026-12-29.1) started from a different pool and used its own reconstruction.
+- The [complete numerical comparison](../studies/scoring/comparison.json) uses the same age adjustment and pairs for every method. Later surveys had few deaths and different follow-up.
 
-</details>
+### What the two adjustments bought us
 
-## Women
+Our score minus the comparison score, in C-index percentage points. “Short” allows only the readings up to the first 95% crossing. “Calibrated” omits the overlap discount.
 
-15,010 participants · 2,910 deaths · 3,770,959 comparable pairs. [Panel definitions and weights](../results/path-primary-women.json) · [Matched estimates and paired differences](../results/audit-women.json)
+| Panel | Sample | Comparison | Difference (95% CI) |
+| --- | ---: | ---: | ---: |
+| Men | Internal | mean | +0.06 (-0.50 to +0.63) |
+| Men | Internal | short | +0.19 (-0.39 to +0.76) |
+| Men | Internal | calibrated | -0.09 (-0.56 to +0.38) |
+| Men | Later | mean | +0.85 (-0.75 to +2.44) |
+| Men | Later | short | -0.39 (-2.26 to +1.48) |
+| Men | Later | calibrated | +0.81 (-0.44 to +2.06) |
+| Women | Internal | mean | +0.56 (+0.09 to +1.02) |
+| Women | Internal | short | +0.57 (-0.21 to +1.36) |
+| Women | Internal | calibrated | +0.31 (-0.03 to +0.65) |
+| Women | Later | mean | +2.12 (-0.02 to +4.26) |
+| Women | Later | short | -2.42 (-6.41 to +1.58) |
+| Women | Later | calibrated | +1.43 (-0.01 to +2.86) |
 
-| Budget | Inputs | Five-fold C | Gain kept | Internal C (95% CI) | Est. terms | Measured | Supported | Deaths | Pairs | Measured C (95% CI) |
-|---:|---:|---:|---:|---|---:|---:|---:|---:|---:|---|
-| 1 | 1 | 0.56103 | 38.48% | 0.550  (0.527, 0.574) | 87.8% | 1,838 | 1,838 | 488 | 333,721 | 0.553  (0.495, 0.610) |
-| 2 | 2 | 0.60045 | 63.33% | 0.582  (0.560, 0.605) | 58.5% | 4,848 | 4,847 | 1,196 | 1,696,372 | 0.571  (0.536, 0.605) |
-| 3 | 3 | 0.60062 | 63.44% | 0.605  (0.584, 0.627) | 49.3% | 4,647 | 4,646 | 1,140 | 1,547,849 | 0.605  (0.568, 0.641) |
-| 4 | 4 | 0.61203 | 70.63% | 0.618  (0.596, 0.640) | 40.9% | 2,917 | 2,917 | 458 | 400,152 | 0.654  (0.603, 0.701) |
-| 5 | 5 | 0.61737 | 74.00% | 0.624  (0.601, 0.646) | 36.8% | 2,917 | 2,917 | 458 | 400,152 | 0.657  (0.601, 0.708) |
-| 6 | 6 | 0.61889 | 74.96% | 0.625  (0.602, 0.648) | 38.4% | 2,915 | 2,915 | 456 | 398,030 | 0.655  (0.599, 0.707) |
-| 7 | 7 | 0.62429 | 78.36% | 0.623  (0.600, 0.645) | 35.1% | 2,915 | 2,914 | 456 | 398,030 | 0.649  (0.590, 0.705) |
-| 8 | 8 | 0.62729 | 80.25% | 0.626  (0.603, 0.650) | 36.4% | 2,915 | 2,914 | 456 | 398,030 | 0.649  (0.587, 0.707) |
-| 9 | 9 | 0.62952 | 81.65% | 0.629  (0.604, 0.653) | 35.1% | 2,907 | 2,905 | 453 | 393,858 | 0.659  (0.603, 0.711) |
-| 10 | 10 | 0.63479 | 84.98% | 0.631  (0.606, 0.655) | 36.2% | 2,907 | 2,905 | 453 | 393,858 | 0.663  (0.608, 0.713) |
-| 11 | 11 | 0.63437 | 84.71% | 0.632  (0.606, 0.658) | 35.2% | 2,209 | 2,206 | 409 | 346,159 | 0.672  (0.609, 0.729) |
-| 12 | 12 | 0.63519 | 85.23% | 0.634  (0.607, 0.660) | 36.0% | 2,209 | 2,206 | 409 | 346,159 | 0.674  (0.611, 0.731) |
-| 13 | 13 | 0.63838 | 87.24% | 0.635  (0.608, 0.661) | 35.7% | 2,198 | 2,194 | 404 | 338,681 | 0.673  (0.612, 0.729) |
-| 14 | 14 | 0.64098 | 88.88% | 0.636  (0.610, 0.662) | 34.3% | 2,138 | 2,134 | 396 | 327,940 | 0.679  (0.623, 0.730) |
-| 15 | 15 | 0.64252 | 89.85% | 0.637  (0.610, 0.663) | 35.1% | 2,138 | 2,134 | 396 | 327,940 | 0.687  (0.631, 0.738) |
-| 16 | 16 | 0.64352 | 90.48% | 0.635  (0.609, 0.660) | 36.3% | 2,074 | 2,070 | 393 | 323,084 | 0.675  (0.617, 0.728) |
-| 17 | 17 | 0.64623 | 92.19% | 0.633  (0.606, 0.659) | 34.4% | 2,074 | 2,070 | 393 | 323,084 | 0.677  (0.618, 0.730) |
-| 18 | 18 | 0.64627 | 92.22% | 0.635  (0.608, 0.661) | 34.8% | 2,074 | 2,070 | 393 | 323,084 | 0.686  (0.628, 0.738) |
-| 19 | 19 | 0.64772 | 93.13% | 0.634  (0.606, 0.660) | 34.7% | 2,023 | 2,018 | 390 | 320,077 | 0.687  (0.630, 0.739) |
-| 20 | 20 | 0.64947 | 94.23% | 0.633  (0.606, 0.659) | 33.8% | 2,015 | 2,010 | 387 | 316,431 | 0.691  (0.632, 0.744) |
-| **21** | 21 | 0.65120 | 95.32% | 0.635  (0.608, 0.661) | 34.9% | 2,013 | 2,009 | 385 | 314,469 | 0.697  (0.642, 0.748) |
-| 22 | 22 | 0.65216 | 95.93% | 0.634  (0.606, 0.660) | 35.1% | 2,013 | 2,009 | 385 | 314,469 | 0.698  (0.641, 0.750) |
-| 23 | 23 | 0.65386 | 97.00% | 0.635  (0.608, 0.662) | 34.9% | 2,012 | 2,008 | 385 | 314,436 | 0.696  (0.637, 0.749) |
-| 24 | 24 | 0.65501 | 97.73% | 0.635  (0.608, 0.662) | 35.6% | 2,010 | 2,006 | 385 | 314,386 | 0.694  (0.638, 0.746) |
-| 25 | 25 | 0.65577 | 98.20% | 0.637  (0.610, 0.663) | 35.4% | 2,010 | 2,006 | 385 | 314,386 | 0.697  (0.640, 0.750) |
-| 26 | 26 | 0.65653 | 98.68% | 0.638  (0.612, 0.664) | 35.7% | 2,008 | 2,004 | 385 | 314,326 | 0.701  (0.643, 0.752) |
-| 27 | 27 | 0.65693 | 98.93% | 0.637  (0.611, 0.662) | 35.6% | 1,996 | 1,992 | 382 | 308,851 | 0.681  (0.617, 0.739) |
-| 28 | 28 | 0.65804 | 99.63% | 0.638  (0.613, 0.663) | 35.9% | 1,994 | 1,990 | 382 | 308,792 | 0.686  (0.624, 0.742) |
-| 29 | 29 | 0.65885 | 100.15% | 0.637  (0.611, 0.663) | 36.0% | 1,994 | 1,990 | 382 | 308,792 | 0.687  (0.625, 0.744) |
-| 30 | 30 | 0.65909 | 100.30% | 0.637  (0.612, 0.662) | 35.9% | 1,994 | 1,990 | 382 | 308,792 | 0.688  (0.626, 0.744) |
-| 31 | 31 | 0.65891 | 100.18% | 0.638  (0.612, 0.663) | 36.8% | 1,994 | 1,990 | 382 | 308,792 | 0.690  (0.628, 0.746) |
-| 32 | 32 | 0.65928 | 100.42% | 0.638  (0.612, 0.663) | 38.4% | 1,994 | 1,985 | 382 | 308,792 | 0.690  (0.626, 0.747) |
-| 33 | 33 | 0.66014 | 100.96% | 0.638  (0.611, 0.663) | 38.7% | 1,994 | 1,985 | 382 | 308,792 | 0.690  (0.627, 0.747) |
-| 34 | 34 | 0.65903 | 100.26% | 0.637  (0.611, 0.663) | 38.8% | 1,994 | 1,985 | 382 | 308,792 | 0.689  (0.625, 0.746) |
-| 35 | 35 | 0.65944 | 100.52% | 0.638  (0.612, 0.664) | 39.6% | 947 | 940 | 279 | 222,915 | 0.686  (0.610, 0.753) |
-| 36 | 36 | 0.65858 | 99.97% | 0.639  (0.613, 0.664) | 40.0% | 947 | 940 | 279 | 222,915 | 0.690  (0.617, 0.754) |
-| 37 | 37 | 0.65871 | 100.06% | 0.639  (0.613, 0.664) | 41.1% | 944 | 937 | 279 | 222,090 | 0.686  (0.613, 0.751) |
-| 38 | 38 | 0.65844 | 99.89% | 0.638  (0.612, 0.663) | 44.9% | 405 | 401 | 124 | 41,907 | 0.742  (0.661, 0.810) |
-| 39 | 39 | 0.65818 | 99.72% | 0.638  (0.613, 0.663) | 45.7% | 403 | 399 | 124 | 41,664 | 0.740  (0.659, 0.808) |
-| 40 | 40 | 0.65845 | 99.89% | 0.638  (0.613, 0.663) | 46.1% | 401 | 397 | 124 | 41,420 | 0.743  (0.662, 0.810) |
-| 41 | 41 | 0.65816 | 99.71% | 0.639  (0.613, 0.664) | 47.6% | 401 | 397 | 124 | 41,420 | 0.741  (0.663, 0.807) |
-| 42 | 42 | 0.65855 | 99.96% | 0.640  (0.614, 0.664) | 46.1% | 401 | 396 | 124 | 41,420 | 0.745  (0.663, 0.813) |
-| 43 | 43 | 0.65854 | 99.95% | 0.640  (0.615, 0.664) | 47.6% | 401 | 396 | 124 | 41,420 | 0.745  (0.664, 0.811) |
-| 44 | 44 | 0.65857 | 99.97% | 0.640  (0.615, 0.664) | 47.5% | 401 | 396 | 124 | 41,420 | 0.746  (0.666, 0.813) |
-| 45 | 45 | 0.65888 | 100.17% | 0.640  (0.615, 0.664) | 47.4% | 401 | 396 | 124 | 41,420 | 0.744  (0.661, 0.812) |
-| 46 | 46 | 0.65892 | 100.19% | 0.639  (0.614, 0.664) | 47.9% | 401 | 396 | 124 | 41,420 | 0.743  (0.659, 0.812) |
-| 47 | 47 | 0.65904 | 100.26% | 0.640  (0.614, 0.664) | 47.9% | 401 | 396 | 124 | 41,420 | 0.741  (0.657, 0.811) |
-| 48 | 48 | 0.65904 | 100.27% | 0.639  (0.614, 0.664) | 48.4% | 401 | 396 | 124 | 41,420 | 0.743  (0.659, 0.813) |
-| 49 | 49 | 0.65906 | 100.28% | 0.640  (0.614, 0.664) | 48.4% | 401 | 396 | 124 | 41,420 | 0.743  (0.659, 0.812) |
-| 50 | 50 | 0.65894 | 100.21% | 0.639  (0.614, 0.664) | 48.4% | 401 | 396 | 124 | 41,420 | 0.744  (0.659, 0.813) |
-| 51 | 51 | 0.65887 | 100.16% | 0.640  (0.614, 0.664) | 48.4% | 401 | 396 | 124 | 41,420 | 0.743  (0.659, 0.813) |
-| 52 | 52 | 0.65877 | 100.10% | 0.639  (0.614, 0.664) | 49.2% | 400 | 395 | 124 | 41,297 | 0.744  (0.659, 0.814) |
-| 53 | 53 | 0.65865 | 100.02% | 0.639  (0.614, 0.664) | 49.2% | 400 | 395 | 124 | 41,297 | 0.744  (0.659, 0.813) |
-| 54 | 54 | 0.65862 | 100.00% | 0.639  (0.614, 0.664) | 49.6% | 0 | 0 | 0 | 0 | — |
+### Checks on age and coverage
 
-<details>
-<summary>Inputs at each budget</summary>
+Follow-up is the median in years. The age column uses age alone as a predictor after adjustment. Empty counts people with none of the shorter list available. We assigned them the unconditional estimate for this comparison. The last column repeats evaluation of the full score with the age adjustment re-estimated from this panel’s development records.
 
-| Budget | Measurements used by final fit |
-|---:|---|
-| 1 | c_peptide |
-| 2 | thigh, waist |
-| 3 | thigh, waist, wbc |
-| 4 | arm, fev1, ggt, wbc |
-| 5 | arm, fev1, ggt, hb, wbc |
-| 6 | arm, fev1, ggt, glucose, hb, wbc |
-| 7 | arm, fev1, ggt, glucose, hb, rbc, wbc |
-| 8 | arm, fev1, ggt, glucose, hb, rbc, rdw, wbc |
-| 9 | albumin, arm, fev1, ggt, hb, rbc, urine_albumin, urine_creatinine, wbc |
-| 10 | albumin, arm, fev1, ggt, hb, rbc, rdw, urine_albumin, urine_creatinine, wbc |
-| 11 | albumin, alp, arm, fev1, ggt, hb, rbc, triceps, urine_albumin, urine_creatinine, wbc |
-| 12 | albumin, alp, arm, fev1, ggt, hb, rbc, rdw, triceps, urine_albumin, urine_creatinine, wbc |
-| 13 | albumin, alp, arm, fev1, ggt, hb, hdl, rbc, rdw, triceps, urine_albumin, urine_creatinine, wbc |
-| 14 | albumin, arm, fev1, ggt, hb, hdl, pulse, rbc, rdw, sbp, triceps, urine_albumin, urine_creatinine, wbc |
-| 15 | albumin, alp, arm, fev1, ggt, hb, hdl, pulse, rbc, rdw, sbp, triceps, urine_albumin, urine_creatinine, wbc |
-| 16 | albumin, arm, crp, fev1, ggt, hb, hdl, pulse, rbc, rdw, sbp, triceps, urine_albumin, urine_creatinine, vitd, wbc |
-| 17 | albumin, arm, crp, fev1, ggt, hb, hct, hdl, pulse, rbc, rdw, sbp, triceps, urine_albumin, urine_creatinine, vitd, wbc |
-| 18 | albumin, arm, bun, crp, fev1, ggt, hb, hct, hdl, pulse, rbc, rdw, sbp, triceps, urine_albumin, urine_creatinine, vitd, wbc |
-| 19 | albumin, alp, arm, creatinine, crp, ggt, hb, hct, hdl, pef, pulse, rbc, rdw, sbp, triceps, urine_albumin, urine_creatinine, vitd, wbc |
-| 20 | albumin, alp, arm, creatinine, crp, dbp, ggt, hb, hct, hdl, pef, pulse, rbc, rdw, sbp, triceps, urine_albumin, urine_creatinine, vitd, wbc |
-| **21** | albumin, alp, arm, bun, crp, dbp, ggt, glucose, hb, hct, hdl, pef, pulse, rbc, rdw, sbp, triceps, urine_albumin, urine_creatinine, vitd, wbc |
-| 22 | albumin, alp, arm, bun, crp, dbp, ggt, glucose, hb, hct, hdl, pef, pulse, rbc, rdw, sbp, triceps, urate, urine_albumin, urine_creatinine, vitd, wbc |
-| 23 | albumin, alp, arm, bun, crp, dbp, ggt, glucose, hb, hct, hdl, iron, pef, pulse, rbc, rdw, sbp, triceps, urate, urine_albumin, urine_creatinine, vitd, wbc |
-| 24 | albumin, alp, arm, bun, crp, dbp, ggt, glucose, hb, hct, hdl, iron, lymphocytes, pef, pulse, rbc, rdw, sbp, triceps, urate, urine_albumin, urine_creatinine, vitd, wbc |
-| 25 | albumin, alp, arm, bun, creatinine, crp, dbp, ggt, glucose, hb, hct, hdl, iron, lymphocytes, pef, pulse, rbc, rdw, sbp, triceps, urate, urine_albumin, urine_creatinine, vitd, wbc |
-| 26 | albumin, alp, arm, bun, creatinine, crp, dbp, folate, ggt, glucose, hb, hct, hdl, iron, lymphocytes, pef, pulse, rbc, rdw, sbp, triceps, urate, urine_albumin, urine_creatinine, vitd, wbc |
-| 27 | albumin, alp, arm, bun, creatinine, crp, dbp, ggt, glucose, hb, hct, hdl, height, iron, lymphocytes, mass, pef, pulse, rbc, rdw, sbp, triceps, urine_albumin, urine_creatinine, vitd, waist, wbc |
-| 28 | albumin, alp, arm, bun, creatinine, crp, dbp, folate, ggt, glucose, hb, hct, hdl, height, iron, lymphocytes, mass, pef, pulse, rbc, rdw, sbp, triceps, urine_albumin, urine_creatinine, vitd, waist, wbc |
-| 29 | albumin, alp, arm, bun, creatinine, crp, dbp, folate, ggt, glucose, hb, hct, hdl, height, iron, lymphocytes, mass, pef, pulse, rbc, rdw, sbp, triceps, urate, urine_albumin, urine_creatinine, vitd, waist, wbc |
-| 30 | albumin, alp, arm, bun, creatinine, crp, dbp, folate, ggt, glucose, hb, hct, hdl, height, iron, lymphocytes, mass, pef, pulse, rbc, rdw, sbp, total_protein, triceps, urate, urine_albumin, urine_creatinine, vitd, waist, wbc |
-| 31 | albumin, alp, arm, bun, creatinine, crp, dbp, fev1, folate, ggt, glucose, hb, hct, hdl, height, iron, lymphocytes, mass, pef, pulse, rbc, rdw, sbp, total_protein, triceps, urate, urine_albumin, urine_creatinine, vitd, waist, wbc |
-| 32 | albumin, alp, arm, bun, creatinine, crp, dbp, fev1, folate, fvc, ggt, glucose, hb, hct, hdl, height, iron, lymphocytes, mass, pef, pulse, rbc, rdw, sbp, total_protein, triceps, urate, urine_albumin, urine_creatinine, vitd, waist, wbc |
-| 33 | albumin, alp, arm, bun, creatinine, crp, dbp, fev1, folate, fvc, ggt, glucose, hb, hct, hdl, height, iron, ldh, lymphocytes, mass, pef, pulse, rbc, rdw, sbp, total_protein, triceps, urate, urine_albumin, urine_creatinine, vitd, waist, wbc |
-| 34 | albumin, alp, arm, bun, creatinine, crp, dbp, fev1, folate, fvc, ggt, glucose, hb, hct, hdl, height, iron, ldh, lymph_pct, lymphocytes, mass, pef, pulse, rbc, rdw, sbp, total_protein, triceps, urate, urine_albumin, urine_creatinine, vitd, waist, wbc |
-| 35 | albumin, alp, arm, bun, creatinine, crp, dbp, fev1, folate, fvc, ggt, glucose, hb, hct, hcy, hdl, height, iron, ldh, lymph_pct, lymphocytes, mass, pef, pulse, rbc, rdw, sbp, total_protein, triceps, urate, urine_albumin, urine_creatinine, vitd, waist, wbc |
-| 36 | albumin, alp, arm, bun, creatinine, crp, dbp, fev1, folate, fvc, ggt, glucose, hb, hct, hcy, hdl, height, iron, ldh, lymph_pct, lymphocytes, mass, pef, pulse, rbc, rdw, sbp, tibc, total_protein, triceps, urate, urine_albumin, urine_creatinine, vitd, waist, wbc |
-| 37 | albumin, alp, arm, bun, creatinine, crp, dbp, fev1, folate, fvc, ggt, glucose, hb, hct, hcy, hdl, height, iron, ldh, lymph_pct, lymphocytes, mass, pef, pulse, rbc, rdw, sbp, thigh, tibc, total_protein, triceps, urate, urine_albumin, urine_creatinine, vitd, waist, wbc |
-| 38 | albumin, alp, arm, bun, creatinine, crp, dbp, fev1, folate, fpg, fvc, ggt, glucose, hb, hct, hcy, hdl, height, iron, ldh, lymph_pct, lymphocytes, mass, pef, pulse, rbc, rdw, sbp, tg, tibc, total_protein, triceps, urate, urine_albumin, urine_creatinine, vitd, waist, wbc |
-| 39 | albumin, alp, arm, bun, creatinine, crp, dbp, fev1, folate, fpg, fvc, ggt, glucose, hb, hct, hcy, hdl, height, iron, ldh, lymph_pct, lymphocytes, mass, pef, pulse, rbc, rdw, sbp, tg, thigh, tibc, total_protein, triceps, urate, urine_albumin, urine_creatinine, vitd, waist, wbc |
-| 40 | albumin, alp, arm, bun, creatinine, crp, dbp, fev1, folate, fpg, fvc, ggt, glucose, hb, hct, hcy, hdl, height, iron, ldh, lymph_pct, lymphocytes, mass, pef, pulse, rbc, rdw, sbp, tg, thigh, tibc, total_protein, triceps, tsh, urate, urine_albumin, urine_creatinine, vitd, waist, wbc |
-| 41 | albumin, alp, arm, bun, creatinine, crp, dbp, fev1, folate, fpg, fvc, ggt, glucose, hb, hct, hcy, hdl, height, hip, iron, ldh, lymph_pct, lymphocytes, mass, pef, pulse, rbc, rdw, sbp, tg, thigh, tibc, total_protein, triceps, tsh, urate, urine_albumin, urine_creatinine, vitd, waist, wbc |
-| 42 | albumin, alp, alt, arm, ast, bun, creatinine, crp, dbp, fev1, folate, fpg, fvc, ggt, glucose, hb, hct, hcy, hdl, height, iron, ldh, lymph_pct, lymphocytes, mass, pef, pulse, rbc, rdw, sbp, tg, thigh, tibc, total_protein, triceps, tsh, urate, urine_albumin, urine_creatinine, vitd, waist, wbc |
-| 43 | albumin, alp, alt, arm, ast, bun, creatinine, crp, dbp, fev1, folate, fpg, fvc, ggt, glucose, hb, hct, hcy, hdl, height, hip, iron, ldh, lymph_pct, lymphocytes, mass, pef, pulse, rbc, rdw, sbp, tg, thigh, tibc, total_protein, triceps, tsh, urate, urine_albumin, urine_creatinine, vitd, waist, wbc |
-| 44 | a1c, albumin, alp, alt, arm, ast, bun, creatinine, crp, dbp, fev1, folate, fpg, fvc, ggt, glucose, hb, hct, hcy, hdl, height, hip, iron, ldh, lymph_pct, lymphocytes, mass, pef, pulse, rbc, rdw, sbp, tg, thigh, tibc, total_protein, triceps, tsh, urate, urine_albumin, urine_creatinine, vitd, waist, wbc |
-| 45 | a1c, albumin, alp, alt, arm, ast, bun, creatinine, crp, dbp, fev1, folate, fpg, fvc, ggt, glucose, hb, hct, hcy, hdl, height, hip, iron, ldh, lymph_pct, lymphocytes, mass, pef, phosphorus, pulse, rbc, rdw, sbp, tg, thigh, tibc, total_protein, triceps, tsh, urate, urine_albumin, urine_creatinine, vitd, waist, wbc |
-| 46 | a1c, albumin, alp, alt, arm, ast, bun, creatinine, crp, dbp, fev1, folate, fpg, fvc, ggt, glucose, hb, hct, hcy, hdl, height, hip, iron, ldh, lymph_pct, lymphocytes, mass, pef, phosphorus, pulse, rbc, rdw, sbp, tc, tg, thigh, tibc, total_protein, triceps, tsh, urate, urine_albumin, urine_creatinine, vitd, waist, wbc |
-| 47 | a1c, albumin, alp, alt, arm, ast, bun, creatinine, crp, dbp, fev1, folate, fpg, fvc, ggt, glucose, hb, hct, hcy, hdl, height, hip, iron, ldh, lymph_pct, lymphocytes, mass, pef, phosphorus, potassium, pulse, rbc, rdw, sbp, tc, tg, thigh, tibc, total_protein, triceps, tsh, urate, urine_albumin, urine_creatinine, vitd, waist, wbc |
-| 48 | a1c, albumin, alp, alt, arm, ast, bun, c_peptide, creatinine, crp, dbp, fev1, folate, fpg, fvc, ggt, glucose, hb, hct, hcy, hdl, height, hip, iron, ldh, lymph_pct, lymphocytes, mass, pef, phosphorus, potassium, pulse, rbc, rdw, sbp, tc, tg, thigh, tibc, total_protein, triceps, tsh, urate, urine_albumin, urine_creatinine, vitd, waist, wbc |
-| 49 | a1c, albumin, alp, alt, arm, ast, bun, c_peptide, chloride, creatinine, crp, dbp, fev1, folate, fpg, fvc, ggt, glucose, hb, hct, hcy, hdl, height, hip, iron, ldh, lymph_pct, lymphocytes, mass, pef, phosphorus, potassium, pulse, rbc, rdw, sbp, tc, tg, thigh, tibc, total_protein, triceps, tsh, urate, urine_albumin, urine_creatinine, vitd, waist, wbc |
-| 50 | a1c, albumin, alp, alt, arm, ast, bili, bun, c_peptide, chloride, creatinine, crp, dbp, fev1, folate, fpg, fvc, ggt, glucose, hb, hct, hcy, hdl, height, hip, iron, ldh, lymph_pct, lymphocytes, mass, pef, phosphorus, potassium, pulse, rbc, rdw, sbp, tc, tg, thigh, tibc, total_protein, triceps, tsh, urate, urine_albumin, urine_creatinine, vitd, waist, wbc |
-| 51 | a1c, albumin, alp, alt, arm, ast, bili, bun, c_peptide, chloride, creatinine, crp, dbp, fev1, folate, fpg, fvc, ggt, glucose, hb, hct, hcy, hdl, height, hip, iron, ldh, lymph_pct, lymphocytes, mass, pef, phosphorus, platelets, potassium, pulse, rbc, rdw, sbp, tc, tg, thigh, tibc, total_protein, triceps, tsh, urate, urine_albumin, urine_creatinine, vitd, waist, wbc |
-| 52 | a1c, albumin, alp, alt, arm, ast, bili, bun, c_peptide, chloride, creatinine, crp, dbp, fev1, folate, fpg, fvc, ggt, glucose, hb, hct, hcy, hdl, height, hip, insulin, iron, ldh, lymph_pct, lymphocytes, mass, pef, phosphorus, platelets, potassium, pulse, rbc, rdw, sbp, tc, tg, thigh, tibc, total_protein, triceps, tsh, urate, urine_albumin, urine_creatinine, vitd, waist, wbc |
-| 53 | a1c, albumin, alp, alt, arm, ast, bili, bun, c_peptide, chloride, creatinine, crp, dbp, fev1, folate, fpg, fvc, ggt, glucose, hb, hct, hcy, hdl, height, hip, insulin, iron, ldh, lymph_pct, lymphocytes, mass, pef, phosphorus, platelets, potassium, pulse, rbc, rdw, sbp, serum_tg, tc, tg, thigh, tibc, total_protein, triceps, tsh, urate, urine_albumin, urine_creatinine, vitd, waist, wbc |
-| 54 | a1c, albumin, alp, alt, arm, ast, bili, bun, c_peptide, chloride, creatinine, crp, dbp, fev1, folate, fpg, fvc, ggt, glucose, grip, hb, hct, hcy, hdl, height, hip, insulin, iron, ldh, lymph_pct, lymphocytes, mass, pef, phosphorus, platelets, potassium, pulse, rbc, rdw, sbp, serum_tg, tc, tg, thigh, tibc, total_protein, triceps, tsh, urate, urine_albumin, urine_creatinine, vitd, waist, wbc |
+| Panel | Sample | People | Follow-up | Age | Short list C (95% CI) | Empty | Refitted adjustment |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Men | Internal | 13,443 | 12.4 | 0.4884 | 0.6372 (0.6133–0.6605) | 905 | 0.6391 |
+| Men | Later | 4,795 | 3.0 | 0.4487 | 0.6979 (0.6070–0.7756) | 0 | 0.6940 |
+| Women | Internal | 15,006 | 13.6 | 0.4851 | 0.6230 (0.5987–0.6467) | 947 | 0.6286 |
+| Women | Later | 5,158 | 3.0 | 0.4936 | 0.7370 (0.5798–0.8506) | 0 | 0.7128 |
 
-</details>
+An age-only C-index of 0.50 would indicate perfect balance on that check. The later male sample shows the largest departure. Age adjustment cannot make populations interchangeable.
 
-[Model details](model.md) · [Reproduce the study](reproduce.md)
+## Reading order
+
+The list is the order chosen on all development records. C-indices use separate orders learned in the training portion of each fold. Gain is (C − 0.5) divided by the corresponding full-list difference. These averages need not improve at every single addition.
+
+### Men
+
+| Readings | Added | C-index | Gain kept |
+| --- | ---: | ---: | ---: |
+| 1 | Baseline FEV1 | 0.5368 | 24.1% |
+| 2 | Spot urine albumin | 0.5602 | 39.4% |
+| 3 | C-reactive protein | 0.5730 | 47.8% |
+| 4 | Red cell count | 0.5908 | 59.4% |
+| 5 | Mid-upper arm circumference | 0.6047 | 68.6% |
+| 6 | Blood urea nitrogen | 0.6051 | 68.8% |
+| 7 | Serum albumin | 0.6081 | 70.8% |
+| 8 | Resting pulse | 0.6119 | 73.3% |
+| 9 | Red cell distribution width (RDW-CV) | 0.6165 | 76.3% |
+| 10 | Random blood glucose | 0.6206 | 79.0% |
+| 11 | Spot urine creatinine | 0.6243 | 81.4% |
+| 12 | Alkaline phosphatase | 0.6258 | 82.4% |
+| 13 | Platelet count | 0.6270 | 83.2% |
+| 14 | Phosphorus | 0.6262 | 82.6% |
+| 15 | Serum uric acid | 0.6272 | 83.3% |
+| 16 | Total bilirubin | 0.6276 | 83.6% |
+| 17 | Lymphocyte percentage | 0.6283 | 84.1% |
+| 18 | Total serum protein | 0.6337 | 87.5% |
+| 19 | Serum C-peptide | 0.6364 | 89.3% |
+| 20 | Maximum handgrip strength | 0.6383 | 90.6% |
+| 21 | Mean seated systolic pressure | 0.6403 | 91.9% |
+| 22 | Total blood homocysteine | 0.6398 | 91.6% |
+| 23 | Hemoglobin | 0.6422 | 93.1% |
+| 24 | Serum chloride | 0.6421 | 93.1% |
+| 25 | Hip circumference | 0.6426 | 93.4% |
+| 26 | Serum iron | 0.6427 | 93.4% |
+| 27 | Serum potassium | 0.6446 | 94.7% |
+| 28 | Serum folate | 0.6461 | 95.7% |
+| 29 | Simple visual reaction time | 0.6462 | 95.8% |
+| 30 | Total iron-binding capacity | 0.6471 | 96.3% |
+| 31 | Serum creatinine | 0.6483 | 97.1% |
+| 32 | Mean seated diastolic pressure | 0.6494 | 97.9% |
+| 33 | HDL cholesterol | 0.6496 | 98.0% |
+| 34 | Glycated hemoglobin | 0.6506 | 98.6% |
+| 35 | Triceps skinfold | 0.6513 | 99.1% |
+| 36 | Vitamin B12 | 0.6519 | 99.5% |
+| 37 | Absolute lymphocyte count | 0.6529 | 100.1% |
+| 38 | Ferritin | 0.6526 | 99.9% |
+| 39 | Baseline peak expiratory flow | 0.6529 | 100.1% |
+| 40 | Maximum grip strength of the weaker hand | 0.6532 | 100.3% |
+| 41 | Mid-thigh circumference | 0.6533 | 100.4% |
+| 42 | Hematocrit | 0.6533 | 100.4% |
+| 43 | Baseline forced vital capacity | 0.6527 | 100.0% |
+
+### Women
+
+| Readings | Added | C-index | Gain kept |
+| --- | ---: | ---: | ---: |
+| 1 | Serum C-peptide | 0.5167 | 11.1% |
+| 2 | Spot urine albumin | 0.5447 | 29.7% |
+| 3 | Baseline forced vital capacity | 0.5528 | 35.0% |
+| 4 | Hemoglobin | 0.5623 | 41.4% |
+| 5 | C-reactive protein | 0.5677 | 45.0% |
+| 6 | Mid-upper arm circumference | 0.5762 | 50.6% |
+| 7 | Total blood homocysteine | 0.5847 | 56.2% |
+| 8 | Lymphocyte percentage | 0.5934 | 62.0% |
+| 9 | Gamma-glutamyltransferase | 0.5986 | 65.5% |
+| 10 | Serum iron | 0.6019 | 67.7% |
+| 11 | HDL cholesterol | 0.6076 | 71.5% |
+| 12 | Total serum protein | 0.6119 | 74.3% |
+| 13 | Serum albumin | 0.6162 | 77.1% |
+| 14 | Glycated hemoglobin | 0.6179 | 78.3% |
+| 15 | Blood urea nitrogen | 0.6215 | 80.7% |
+| 16 | Serum folate | 0.6265 | 84.0% |
+| 17 | White blood cell count | 0.6292 | 85.8% |
+| 18 | Mean seated diastolic pressure | 0.6339 | 88.9% |
+| 19 | Red cell count | 0.6370 | 91.0% |
+| 20 | Red cell distribution width (RDW-CV) | 0.6392 | 92.4% |
+| 21 | Fasting triglycerides | 0.6427 | 94.7% |
+| 22 | Triceps skinfold | 0.6451 | 96.3% |
+| 23 | Alkaline phosphatase | 0.6457 | 96.7% |
+| 24 | Total 25-hydroxyvitamin D | 0.6453 | 96.5% |
+| 25 | Platelet count | 0.6472 | 97.7% |
+| 26 | Serum creatinine | 0.6467 | 97.4% |
+| 27 | Spot urine creatinine | 0.6466 | 97.3% |
+| 28 | Hip circumference | 0.6469 | 97.6% |
+| 29 | Serum potassium | 0.6464 | 97.2% |
+| 30 | Random blood glucose | 0.6464 | 97.2% |
+| 31 | Total bilirubin | 0.6462 | 97.1% |
+| 32 | Absolute lymphocyte count | 0.6469 | 97.6% |
+| 33 | Serum chloride | 0.6470 | 97.6% |
+| 34 | Serum uric acid | 0.6478 | 98.2% |
+| 35 | Baseline peak expiratory flow | 0.6472 | 97.8% |
+| 36 | Ferritin | 0.6472 | 97.7% |
+| 37 | Phosphorus | 0.6476 | 98.0% |
+| 38 | Mid-thigh circumference | 0.6481 | 98.3% |
+| 39 | Hematocrit | 0.6486 | 98.7% |
+| 40 | Maximum handgrip strength | 0.6483 | 98.5% |
+| 41 | Fasting insulin | 0.6489 | 98.9% |
+| 42 | Standing height | 0.6501 | 99.7% |
+| 43 | Total iron-binding capacity | 0.6502 | 99.7% |
+| 44 | Baseline FEV1 | 0.6509 | 100.2% |
+| 45 | Fasting plasma glucose | 0.6512 | 100.4% |
+| 46 | Serum triglycerides without a fasting requirement | 0.6506 | 100.0% |

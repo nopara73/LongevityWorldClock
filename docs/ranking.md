@@ -1,25 +1,29 @@
-# Fit a score that ranks mortality risk
+# Discount information the curves share
 
-We need a single score for each person. We add up the contributions from their measurements. A higher score predicts earlier death.
+Imagine copying the grip result into a second column. A simple average would give grip twice the influence. We learned nothing from the copy.
 
-Step 12 tested each biomarker separately. Now we want to know what each one adds to the others. At 120/80 and 120/70, systolic pressure is identical. Pulse pressure distinguishes the two readings, 40 and 50 mmHg.
+### Give identical information one vote
 
-### What counts as a correct prediction?
+Start each curve with one vote. Two identical curves that share no information with the rest should get half a vote each. Three copies should get a third each.
 
-Within each study wave we compared people of the same sex. If one died while the other was still under observation, we knew the order. We gave one point for the correct order, half for a tie and zero for the reverse. The weighted fraction of points earned is the **C-index**. Guessing scores 0.50.
+Real curves overlap by degrees. For men, the correlation between the scores for maximum grip and combined grip was **0.938** after accounting for age and study wave. Squaring it gives **0.879**. Either sign of correlation can indicate shared information.
 
-### How we account for chronological age
+### Count the overlap with every curve
 
-Suppose age alone gives one person an 80% chance of dying first. If they did, we multiply that comparison’s weight by 0.4. If the other died first, we multiply by 1.6. The expected weights then balance, since **0.80 × 0.4 = 0.20 × 1.6**.
+For each curve we add up its squared correlations with all the curves, including itself. Its correlation with itself is one. Divide one by that sum to get the share it keeps.
 
-That reasoning depends on how well the age model works. We estimated it in training and [tested what age alone could still predict](sensitivity.md). You never enter your age into the calculator.
+![How much influence does each grip curve keep?](assets/step-18.svg)
 
-### How we fit the curves
+Maximum grip keeps **0.277** of a vote and combined grip keeps **0.288**. The discount includes their overlap with all the other scores. The discount limits double counting. Some dependence can remain.
 
-Each contribution can fall and then rise. Once it rises, it cannot turn back down. In training, a wrong prediction costs more the further apart the scores are. We also penalize sharp bends, large coefficients and reliance on imprecise estimates. We chose the penalties by testing on different fifths of the training sample.
+### Take the weighted average
 
-[Training details](fitting.md) · [Where the comparisons came from](cohorts.md)
+The men’s shares add up to 26.452. For the 30 kgf result alone the contribution is
 
-Explore the evidence · [Men](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#fit/men) · [Women](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#fit/women)
+**15.1877 × 0.069773 × 0.2766 ÷ 26.4520 = 0.011081.**
+
+Add the contributions. Higher totals predict earlier death. We keep the same shares when readings are missing.
+
+The discount changed the internal C-index by -0.09 percentage points in men and +0.31 in women. Both [intervals](full-results.md) include zero. Our reason for using it is the overlap.
 
 [Next → Find how few readings keep 95% of the gain over chance](panel.md)

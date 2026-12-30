@@ -1,40 +1,16 @@
-# How much can age alone predict?
+# How much does the projection affect reference years?
 
-A useful check on our adjustment is to enter age itself as a prediction. Before adjustment, the older person often dies first. After adjustment, predictions based on age alone should score close to 0.50. We also tried two nonlinear functions of age, squared distance from 45 and the sine of age divided by five.
+Above age 79, we have to project the reference distributions. We estimated the slope of the median score using ages 55–79. Starting five years earlier or ten years later changes the projection. The following scores are the 10th, 50th and 90th percentiles in each reference sample.
 
-| Sex | Sample | Age alone, unadjusted | Age, adjusted | Squared distance, adjusted | Sine, adjusted |
-|---|---:|---:|---:|---:|---:|
-| Men | Internal | 0.791 | 0.488  (0.470, 0.507) | 0.484  (0.462, 0.506) | 0.492  (0.469, 0.515) |
-| Men | Later | 0.761 | 0.449  (0.367, 0.534) | 0.531  (0.474, 0.587) | 0.423  (0.355, 0.493) |
-| Women | Internal | 0.808 | 0.485  (0.467, 0.503) | 0.504  (0.476, 0.531) | 0.504  (0.483, 0.526) |
-| Women | Later | 0.799 | 0.494  (0.410, 0.577) | 0.462  (0.354, 0.573) | 0.492  (0.384, 0.602) |
+| Panel | Score | From 50 | From 55 | From 65 |
+| --- | ---: | ---: | ---: | ---: |
+| Men | 0.08873 | 27.99 | 27.99 | 27.98 |
+| Men | 0.13414 | 52.43 | 52.30 | 52.01 |
+| Men | 0.23918 | 90.01 | 88.36 | 84.71 |
+| Women | 0.07126 | 27.12 | 27.11 | 27.10 |
+| Women | 0.12136 | 55.04 | 54.47 | 53.68 |
+| Women | 0.21912 | 103.50 | 98.73 | 91.74 |
 
-Values are weighted C-indices. Parentheses give 95% confidence intervals. A departure from 0.50 signals that some age information may still affect the ranking. A result close to 0.50 overall can hide differences between studies.
+Each of the last three columns gives the same score in years. The projection matters most at high scores. A choice about the reference scale cannot affect how the mortality score ranks two people.
 
-## Comparing people of exactly the same recorded age
-
-We kept each prediction fixed and counted only pairs of people the same age in completed years. That changes who can be compared. The intervals reflect shared participants and sampling units. A larger pair count alone does not establish a gain in precision.
-
-| Sex | Sample | Same-age pairs | Same-age C | All eligible pairs | Continuously adjusted C |
-|---|---:|---:|---:|---:|---:|
-| Men | Internal | 63,601 | 0.655  (0.632, 0.678) | 3,575,298 | 0.653  (0.630, 0.677) |
-| Men | Later | 5,421 | 0.696  (0.565, 0.802) | 343,474 | 0.658  (0.529, 0.768) |
-| Women | Internal | 61,540 | 0.637  (0.613, 0.661) | 3,770,959 | 0.635  (0.608, 0.662) |
-| Women | Later | 2,820 | 0.804  (0.691, 0.882) | 188,166 | 0.782  (0.638, 0.880) |
-
-[Age adjustment and training](fitting.md) · [Results for each wave](../results/age-checks.json)
-
-## How much the training population matters
-
-We kept the selected terms and smoothing settings, then refitted coefficients and estimated correlations using only US records or leaving out clinical cohorts. The internal test compares the same people within a row. We also hid auxiliary measurements that were unavailable to the restricted fit.
-
-| Sex | Restricted training | People | Published C | Same information C | Restricted C | Same information minus restricted (95% CI) |
-|---|---:|---:|---:|---:|---:|---:|
-| Men | US only | 13,443 | 0.653  (0.630, 0.677) | 0.653  (0.630, 0.677) | 0.654  (0.630, 0.677) | −0.0007  (−0.0016, +0.0003) |
-| Men | Without clinical cohorts | 13,443 | 0.653  (0.630, 0.677) | 0.653  (0.630, 0.677) | 0.654  (0.630, 0.677) | −0.0006  (−0.0014, +0.0002) |
-| Women | US only | 15,010 | 0.635  (0.608, 0.662) | 0.635  (0.608, 0.662) | 0.636  (0.609, 0.662) | −0.0004  (−0.0012, +0.0004) |
-| Women | Without clinical cohorts | 15,010 | 0.635  (0.608, 0.662) | 0.635  (0.608, 0.662) | 0.635  (0.608, 0.662) | 0.0000  (−0.0002, +0.0002) |
-
-These comparisons cannot tell us what a separate search would have selected from each population. Missing readings were estimated. People recruited through hospitals can differ from those recruited through community surveys.
-
-[Study populations and follow-up](cohorts.md) · [Return to validation](performance.md)
+[Annual distributions](reference.md) · [Age adjustment in the mortality tests](full-results.md#checks-on-age-and-coverage) · [Conversion method](fitting.md#conversion-to-years)

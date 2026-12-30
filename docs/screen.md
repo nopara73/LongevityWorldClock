@@ -167,21 +167,17 @@ These associations come from the people we used to fit the curves. They can refl
 
 For another way to read the [grip results](https://nopara73.github.io/LongevityWorldClock/curves/#m53/hr), compare each reading with the median for that sex. The [interactive guide](https://nopara73.github.io/LongevityWorldClock/curves/#hazards) shows age-adjusted hazard ratios and 95% confidence intervals wherever we could estimate them. We fit these [separately](../research/selection/methods.md#hazard-ratios). They play no part in deciding which biomarkers pass.
 
-#### Scoring uncertain estimates
+#### Turning the association into a score
 
-The survival curve gives us an estimate and a measure of its uncertainty. Two grip readings could have the same estimated loss of time, but one might be based on much less information.
+A single observation at the end of a long gap can make an extreme reading look attractive. That matters if we plan to use this curve to score a person.
 
-We score **months lost** out of 58. We average the predictions for each grip across the ages of the same 4,484 men. We then allow for uncertainty in that average, keeping possible losses between zero and 58. We square the losses to give more weight to large ones, take the average and then the square root.
+We let the slope vary smoothly between readings. We measure each loss relative to the smallest fitted loss within the measured range. Then we combine that difference with uncertainty about the fitted loss relative to the average. A poorly supported advantage gets less credit.
 
-For a grip of 45 kgf, the estimated loss was 0.76 months with a standard error of 0.12. The score was **0.77**. Lower scores are better. We allow the score to fall and rise once, so a small change in precision can’t create a second dip.
+A grip test measures capacity. Once the best score is reached, we stop penalizing stronger performances. For men, the [grip curve](https://nopara73.github.io/LongevityWorldClock/curves/#m53) levels off at 45.2 kgf. A man who manages 60 kgf receives the same score as one who manages 50 kgf. This plateau is a scoring decision. It doesn’t tell us that strength above that point has no value.
 
-![Fitted loss with one standard error on either side, and the bounded single-minimum score](../research/figures/grip-score.png)
+We apply the same rule to the better end of each capacity test. For the other biomarkers, the relationship can turn once. We allow extrapolation beyond the readings we measured, but an extrapolated point cannot set the minimum.
 
-The lowest score was near 55.3 kgf. The data leave considerable uncertainty about differences between strong men. Only the association with survival enters the test and the comparison with recommendations.
-
-Beyond the measured range, even the shape of the curve is uncertain. We allow more room for it to bend as we move farther from the last quantified reading. The [RDW and CRP examples](../research/rms.md#what-happens-beyond-the-last-measurement) show why a low score outside that range can be misleading. We report minima within the measured range.
-
-[See the scores, limits of the assays and examples for both sexes](../research/rms.md) · [How we calculate the score](../research/methods.md#scoring-uncertain-estimates)
+[How we calculate uncertainty](../research/selection/methods.md#why-a-curve-bends-or-flattens) · [All fitted curves](https://nopara73.github.io/LongevityWorldClock/curves/#step-12/kept)
 
 ### Calculated LDL cholesterol
 

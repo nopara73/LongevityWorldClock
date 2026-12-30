@@ -10,9 +10,9 @@ To answer this question, we need individual records containing five things.
 - Duration of follow-up.
 - Whether the person died during follow-up.
 
-Our [databases](#databases) contained **111,028 examinations linked to mortality follow-up**. For 20 biomarkers, including [five rapid chair rises](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#test/911) and [short-term heart rate variability](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#test/6462), every linked record came from outside the US National Health and Nutrition Examination Survey (NHANES).
+Our [databases](#databases) contained **111,028 examinations linked to mortality follow-up**. For 20 biomarkers, including [five rapid chair rises](https://nopara73.github.io/LongevityWorldClock/curves/#m911) and [short-term heart rate variability](https://nopara73.github.io/LongevityWorldClock/curves/#m6462), every linked record came from outside the US National Health and Nutrition Examination Survey (NHANES).
 
-Data availability was particularly limiting for physical and cognitive performance. The [Cooper Center study](https://www.bmj.com/content/337/bmj.a439), for example, reported on 8,762 men. Its published summaries don’t tell us each man’s [maximum leg press](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#test/52) and how long he was followed.
+Data availability was particularly limiting for physical and cognitive performance. The [Cooper Center study](https://www.bmj.com/content/337/bmj.a439), for example, reported on 8,762 men. Its published summaries don’t tell us each man’s [maximum leg press](https://nopara73.github.io/LongevityWorldClock/curves/#m52) and how long he was followed.
 
 We checked for linked records separately in men and women [aged 20–79 at baseline](cohorts.md#age-at-examination). We kept a measurement even if only a handful of people had it. The mortality test comes next.
 
@@ -20,29 +20,29 @@ We checked for linked records separately in men and women [aged 20–79 at basel
 |---|---:|---:|---:|---:|
 | [Data](https://nopara73.github.io/LongevityWorldClock/curves/#step-11) | [161](https://nopara73.github.io/LongevityWorldClock/curves/#step-11/kept?sex=men) | [159](https://nopara73.github.io/LongevityWorldClock/curves/#step-11/kept?sex=women) | [161](https://nopara73.github.io/LongevityWorldClock/curves/#step-11/kept) | [81](https://nopara73.github.io/LongevityWorldClock/curves/#step-11/lost) |
 
-[Enrollment, follow-up and clinical cohorts](cohorts.md) · [Participants by study](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#surveys) · [Other datasets we checked](data-search.md)
+[Enrollment, follow-up and clinical cohorts](cohorts.md) · [Participants by study](cohorts.md#where-the-comparisons-came-from) · [Other datasets we checked](data-search.md)
 
 ## Painful losses
 
 | Measurement | Why it fell out |
 |---|---|
-| [Carter body fat estimate](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#test/6699) | We couldn’t find all six skinfolds measured together in a cohort with mortality follow-up. |
-| [Bench press maximum](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#test/6478) | The Aerobics Center study reported grouped results. Individual loads and follow-up require research approval. |
-| [Time in the glucose target range](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#test/89) | CGMacros has continuous readings without mortality follow-up. A single blood draw can’t supply time in range. |
-| [Home systolic pressure](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#test/6553) | The available measurements came from examination rooms. We needed a series taken at home. |
-| [Calculated remnant cholesterol](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#test/2655) | We needed directly measured LDL. Substituting the available calculated LDL would have reproduced a triglyceride-based estimate. |
-| [Montreal Cognitive Assessment](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#test/885) | The records with this score lacked survival times. The linked Houston study used a different cognitive test. |
-| [Chair stands in 30 seconds](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#test/6676) | We had follow-up for the time to complete five stands. That doesn’t tell us how many a person completed in 30 seconds. |
-| [Neck circumference](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#test/22) | The US Army survey measured neck size but supplied no linked survival times. |
-| [Prolactin](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#test/1101/women) (women) | Only men had a linked result. Their readings still had to qualify for the survival analysis. |
-| [Cooper 12-minute run distance](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#test/39) | We couldn’t obtain individual follow-up linked to the distances. |
-| [Single-leg balance time](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#test/934) | A ten-second pass or fail cannot distinguish a 15-second stand from a 50-second one. |
-| [Leg press maximum](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#test/52) | The Cooper Center records require research approval. We couldn’t get individual loads together with follow-up. |
-| [Back squat maximum](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#test/6688) | We found lifting results and a mortality study using a different leg exercise. Neither supplied the required link. |
-| [Vertical jump height](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#test/948) | The Norwegian performance study reported jump heights without usable individual mortality follow-up. |
-| [Trail Making Test B](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#test/6458) | The records we found for alternating numbers and letters lacked matching survival times. |
-| [One-minute heart rate recovery](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#test/17) | The US treadmill test measured the drop about 50 seconds after a submaximal stage. That cannot supply a drop from peak at 60 seconds. |
-| [Chest circumference](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#test/23) | The Union Army examinations recorded chest girth at rest. We couldn’t obtain the individual records with follow-up. |
+| [Carter body fat estimate](https://nopara73.github.io/LongevityWorldClock/curves/#m6699) | We couldn’t find all six skinfolds measured together in a cohort with mortality follow-up. |
+| [Bench press maximum](https://nopara73.github.io/LongevityWorldClock/curves/#m6478) | The Aerobics Center study reported grouped results. Individual loads and follow-up require research approval. |
+| [Time in the glucose target range](https://nopara73.github.io/LongevityWorldClock/curves/#m89) | CGMacros has continuous readings without mortality follow-up. A single blood draw can’t supply time in range. |
+| [Home systolic pressure](https://nopara73.github.io/LongevityWorldClock/curves/#m6553) | The available measurements came from examination rooms. We needed a series taken at home. |
+| [Calculated remnant cholesterol](https://nopara73.github.io/LongevityWorldClock/curves/#m2655) | We needed directly measured LDL. Substituting the available calculated LDL would have reproduced a triglyceride-based estimate. |
+| [Montreal Cognitive Assessment](https://nopara73.github.io/LongevityWorldClock/curves/#m885) | The records with this score lacked survival times. The linked Houston study used a different cognitive test. |
+| [Chair stands in 30 seconds](https://nopara73.github.io/LongevityWorldClock/curves/#m6676) | We had follow-up for the time to complete five stands. That doesn’t tell us how many a person completed in 30 seconds. |
+| [Neck circumference](https://nopara73.github.io/LongevityWorldClock/curves/#m22) | The US Army survey measured neck size but supplied no linked survival times. |
+| [Prolactin](https://nopara73.github.io/LongevityWorldClock/curves/#m1101) (women) | Only men had a linked result. Their readings still had to qualify for the survival analysis. |
+| [Cooper 12-minute run distance](https://nopara73.github.io/LongevityWorldClock/curves/#m39) | We couldn’t obtain individual follow-up linked to the distances. |
+| [Single-leg balance time](https://nopara73.github.io/LongevityWorldClock/curves/#m934) | A ten-second pass or fail cannot distinguish a 15-second stand from a 50-second one. |
+| [Leg press maximum](https://nopara73.github.io/LongevityWorldClock/curves/#m52) | The Cooper Center records require research approval. We couldn’t get individual loads together with follow-up. |
+| [Back squat maximum](https://nopara73.github.io/LongevityWorldClock/curves/#m6688) | We found lifting results and a mortality study using a different leg exercise. Neither supplied the required link. |
+| [Vertical jump height](https://nopara73.github.io/LongevityWorldClock/curves/#m948) | The Norwegian performance study reported jump heights without usable individual mortality follow-up. |
+| [Trail Making Test B](https://nopara73.github.io/LongevityWorldClock/curves/#m6458) | The records we found for alternating numbers and letters lacked matching survival times. |
+| [One-minute heart rate recovery](https://nopara73.github.io/LongevityWorldClock/curves/#m17) | The US treadmill test measured the drop about 50 seconds after a submaximal stage. That cannot supply a drop from peak at 60 seconds. |
+| [Chest circumference](https://nopara73.github.io/LongevityWorldClock/curves/#m23) | The Union Army examinations recorded chest girth at rest. We couldn’t obtain the individual records with follow-up. |
 | [InBody 770 body fat percentage](https://nopara73.github.io/LongevityWorldClock/curves/#m7593) | UCLA followed cardiac rehabilitation patients after measuring body fat with the 770 from 2016 to 2021. The authors offer data on request. We have only group results. We need each person’s reading, age, sex, follow-up time and vital status. |
 | [InBody 570 body fat percentage](https://nopara73.github.io/LongevityWorldClock/curves/#m7594) | The Shenzhen cohort measured body fat with the 570 and planned to check mortality records. The baseline report gives no individual readings paired with survival times. We found no usable linked file. |
 | [InBody 720 body fat percentage](https://nopara73.github.io/LongevityWorldClock/curves/#m7595) | Researchers measured body fat with the 720 after dialysis and tracked deaths for up to ten years. We found group results but no individual readings paired with follow-up times and vital status. |

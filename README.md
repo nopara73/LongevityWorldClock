@@ -1,6 +1,6 @@
 # Longevity World Clock (LWC)
 
-Status: Seeking Feedback · [Download Paper (PDF, v2026-12-29.1)](https://github.com/nopara73/LongevityWorldClock/releases/download/v2026-12-29.1/Longevity-World-Clock.pdf) · [Open Calculator](https://nopara73.github.io/LongevityWorldClock/) · [Interactive Guide](https://nopara73.github.io/LongevityWorldClock/curves/#guide)
+Status: Seeking Feedback · [Download Paper (PDF, v2026-12-30.1)](https://github.com/nopara73/LongevityWorldClock/releases/download/v2026-12-30.1/Longevity-World-Clock.pdf) · [Open Calculator](https://nopara73.github.io/LongevityWorldClock/) · [Interactive Guide](https://nopara73.github.io/LongevityWorldClock/curves/#guide)
 
 ## Abstract
 
@@ -11,66 +11,115 @@ What are they all trying to measure? Health. And what are biological aging clock
 Whereas most biological aging clocks start with the biomarkers available in a particular dataset, we approach biological age estimation as a biomarker discovery problem. We set out to inventory *all the ways a human being can be measured.* We systematically evaluate their individual and combined predictive value for all-cause mortality.\
 **Our ultimate ambition is to develop a biological aging clock worth optimizing for.**
 
-## [Men · 17 inputs](docs/men.md)
+## [Men · 43 inputs](docs/men.md)
 
 ```math
 \underbrace{\mathrm{LWC}_{\mathrm{men}}}_{\substack{\text{Biological age}\\\text{in years}}}
 = 18 + \int_{18}^{\infty} \widehat{F}_{\mathrm{men},a}\!\left(
 \begin{aligned}
 &f_{1}(\text{🩺}\enspace\text{Mean systolic blood pressure}) \\
-{}+{}&f_{2}(\text{⌚}\enspace\text{Resting pulse}) \\
-{}+{}&f_{3}(\text{📏}\enspace\text{Mid-upper arm circumference}) \\
-{}+{}&f_{4}(\text{💨}\enspace\text{Baseline peak expiratory flow}) \\
-{}+{}&f_{5}(\text{🩸}\enspace\text{Glycated hemoglobin}) \\
-{}+{}&f_{6}(\text{🩸}\enspace\text{Hematocrit}) \\
-{}+{}&f_{7}(\text{🩸}\enspace\text{Red cell count}) \\
-{}+{}&f_{8}(\text{🩸}\enspace\text{Mean corpuscular volume}) \\
-{}+{}&f_{9}(\text{🩸}\enspace\text{Red cell distribution width (CV)}) \\
-{}+{}&f_{10}(\text{🩸}\enspace\text{White blood cell count}) \\
-{}+{}&f_{11}(\text{🩸}\enspace\text{Blood urea nitrogen}) \\
-{}+{}&f_{13}(\text{🩸}\enspace\text{Alkaline phosphatase}) \\
-{}+{}&f_{14}(\text{🩸}\enspace\text{Serum albumin}) \\
-{}+{}&f_{15}(\text{🩸}\enspace\text{Total serum protein}) \\
-{}+{}&f_{16}(\text{🩸}\enspace\text{Gamma-glutamyltransferase}) \\
-{}+{}&f_{17}(\text{🩸}\enspace\text{C-reactive protein}) \\
-{}+{}&f_{12}(\text{🧪}\enspace\text{Spot urine albumin-to-creatinine ratio}) \\
-{}+{}&f_{18}(\text{🧪}\enspace\text{Spot urine albumin})
+{}+{}&f_{2}(\text{🩺}\enspace\text{Mean seated diastolic pressure}) \\
+{}+{}&f_{3}(\text{⌚}\enspace\text{Resting pulse}) \\
+{}+{}&f_{4}(\text{📏}\enspace\text{Hip circumference}) \\
+{}+{}&f_{5}(\text{📏}\enspace\text{Mid-upper arm circumference}) \\
+{}+{}&f_{6}(\text{📏}\enspace\text{Mid-thigh circumference}) \\
+{}+{}&f_{34}(\text{🗜️}\enspace\text{Triceps skinfold}) \\
+{}+{}&f_{44}(\text{📏}\enspace\text{🗜️}\enspace\text{Mid-arm muscle circumference}) \\
+{}+{}&f_{7}(\text{✊}\enspace\text{Maximum handgrip strength}) \\
+{}+{}&f_{45}(\text{✊}\enspace\text{Combined handgrip strength}) \\
+{}+{}&f_{8}(\text{💨}\enspace\text{Forced expiratory volume in one second}) \\
+{}+{}&f_{9}(\text{💨}\enspace\text{Forced vital capacity}) \\
+{}+{}&f_{10}(\text{💨}\enspace\text{Baseline peak expiratory flow}) \\
+{}+{}&f_{33}(\text{👁️}\enspace\text{Simple visual reaction time}) \\
+{}+{}&f_{11}(\text{🩸}\enspace\text{Glycated hemoglobin}) \\
+{}+{}&f_{12}(\text{🩸}\enspace\text{HDL cholesterol}) \\
+{}+{}&f_{13}(\text{🩸}\enspace\text{Hemoglobin}) \\
+{}+{}&f_{14}(\text{🩸}\enspace\text{Hematocrit}) \\
+{}+{}&f_{15}(\text{🩸}\enspace\text{Red cell count}) \\
+{}+{}&f_{16}(\text{🩸}\enspace\text{Red cell distribution width (CV)}) \\
+{}+{}&f_{17}(\text{🩸}\enspace\text{Platelet count}) \\
+{}+{}&f_{18}(\text{🩸}\enspace\text{Serum creatinine}) \\
+{}+{}&f_{19}(\text{🩸}\enspace\text{Blood urea nitrogen}) \\
+{}+{}&f_{20}(\text{🩸}\enspace\text{Serum potassium}) \\
+{}+{}&f_{21}(\text{🩸}\enspace\text{Serum chloride}) \\
+{}+{}&f_{23}(\text{🩸}\enspace\text{Alkaline phosphatase}) \\
+{}+{}&f_{24}(\text{🩸}\enspace\text{Total bilirubin}) \\
+{}+{}&f_{25}(\text{🩸}\enspace\text{Serum albumin}) \\
+{}+{}&f_{26}(\text{🩸}\enspace\text{Total serum protein}) \\
+{}+{}&f_{27}(\text{🩸}\enspace\text{Ferritin}) \\
+{}+{}&f_{28}(\text{🩸}\enspace\text{Serum iron}) \\
+{}+{}&f_{29}(\text{🩸}\enspace\text{Total iron-binding capacity}) \\
+{}+{}&f_{30}(\text{🩸}\enspace\text{Transferrin saturation}) \\
+{}+{}&f_{31}(\text{🩸}\enspace\text{Vitamin B12}) \\
+{}+{}&f_{32}(\text{🩸}\enspace\text{Serum folate}) \\
+{}+{}&f_{35}(\text{🩸}\enspace\text{Serum C-peptide}) \\
+{}+{}&f_{36}(\text{🩸}\enspace\text{Phosphorus}) \\
+{}+{}&f_{37}(\text{🩸}\enspace\text{Serum uric acid}) \\
+{}+{}&f_{38}(\text{🩸}\enspace\text{Random blood glucose}) \\
+{}+{}&f_{39}(\text{🩸}\enspace\text{Total blood homocysteine}) \\
+{}+{}&f_{40}(\text{🩸}\enspace\text{Absolute lymphocyte count}) \\
+{}+{}&f_{41}(\text{🩸}\enspace\text{Lymphocyte percentage}) \\
+{}+{}&f_{42}(\text{🩸}\enspace\text{C-reactive protein}) \\
+{}+{}&f_{22}(\text{🧪}\enspace\text{Spot urine albumin-to-creatinine ratio}) \\
+{}+{}&f_{43}(\text{🧪}\enspace\text{Spot urine albumin})
 \end{aligned}
 \right)\,\mathrm{d}a
 ```
 
-## [Women · 21 inputs](docs/women.md)
+## [Women · 46 inputs](docs/women.md)
 
 ```math
 \underbrace{\mathrm{LWC}_{\mathrm{women}}}_{\substack{\text{Biological age}\\\text{in years}}}
 = 18 + \int_{18}^{\infty} \widehat{F}_{\mathrm{women},a}\!\left(
 \begin{aligned}
-&g_{1}(\text{🩺}\enspace\text{Mean systolic blood pressure}) \\
-{}+{}&g_{2}(\text{🩺}\enspace\text{Mean seated diastolic pressure}) \\
-{}+{}&g_{26}(\text{🩺}\enspace\text{Pulse pressure}) \\
-{}+{}&g_{3}(\text{⌚}\enspace\text{Resting pulse}) \\
-{}+{}&g_{4}(\text{📏}\enspace\text{Mid-upper arm circumference}) \\
-{}+{}&g_{21}(\text{🗜️}\enspace\text{Triceps skinfold}) \\
-{}+{}&g_{25}(\text{📏}\enspace\text{🗜️}\enspace\text{Mid-arm muscle circumference}) \\
-{}+{}&g_{5}(\text{💨}\enspace\text{Baseline peak expiratory flow}) \\
-{}+{}&g_{6}(\text{🩸}\enspace\text{HDL cholesterol}) \\
-{}+{}&g_{7}(\text{🩸}\enspace\text{Hemoglobin}) \\
-{}+{}&g_{8}(\text{🩸}\enspace\text{Hematocrit}) \\
-{}+{}&g_{9}(\text{🩸}\enspace\text{Red cell count}) \\
-{}+{}&g_{10}(\text{🩸}\enspace\text{Mean corpuscular volume}) \\
-{}+{}&g_{11}(\text{🩸}\enspace\text{Mean corpuscular hemoglobin}) \\
-{}+{}&g_{12}(\text{🩸}\enspace\text{Mean corpuscular hemoglobin concentration}) \\
-{}+{}&g_{13}(\text{🩸}\enspace\text{Red cell distribution width (CV)}) \\
-{}+{}&g_{14}(\text{🩸}\enspace\text{White blood cell count}) \\
-{}+{}&g_{15}(\text{🩸}\enspace\text{Blood urea nitrogen}) \\
-{}+{}&g_{17}(\text{🩸}\enspace\text{Alkaline phosphatase}) \\
-{}+{}&g_{18}(\text{🩸}\enspace\text{Serum albumin}) \\
-{}+{}&g_{19}(\text{🩸}\enspace\text{Gamma-glutamyltransferase}) \\
-{}+{}&g_{20}(\text{🩸}\enspace\text{Total 25-hydroxyvitamin D}) \\
-{}+{}&g_{22}(\text{🩸}\enspace\text{Random blood glucose}) \\
-{}+{}&g_{23}(\text{🩸}\enspace\text{C-reactive protein}) \\
-{}+{}&g_{16}(\text{🧪}\enspace\text{Spot urine albumin-to-creatinine ratio}) \\
-{}+{}&g_{24}(\text{🧪}\enspace\text{Spot urine albumin})
+&g_{1}(\text{🩺}\enspace\text{Mean seated diastolic pressure}) \\
+{}+{}&g_{2}(\text{📏}\enspace\text{Hip circumference}) \\
+{}+{}&g_{3}(\text{📏}\enspace\text{Mid-upper arm circumference}) \\
+{}+{}&g_{4}(\text{📏}\enspace\text{Mid-thigh circumference}) \\
+{}+{}&g_{48}(\text{📏}\enspace\text{Body adiposity index}) \\
+{}+{}&g_{34}(\text{🗜️}\enspace\text{Triceps skinfold}) \\
+{}+{}&g_{47}(\text{📏}\enspace\text{🗜️}\enspace\text{Mid-arm muscle circumference}) \\
+{}+{}&g_{5}(\text{✊}\enspace\text{Maximum handgrip strength}) \\
+{}+{}&g_{6}(\text{💨}\enspace\text{Forced expiratory volume in one second}) \\
+{}+{}&g_{7}(\text{💨}\enspace\text{Forced vital capacity}) \\
+{}+{}&g_{8}(\text{💨}\enspace\text{Baseline peak expiratory flow}) \\
+{}+{}&g_{9}(\text{🩸}\enspace\text{Fasting plasma glucose}) \\
+{}+{}&g_{10}(\text{🩸}\enspace\text{Glycated hemoglobin}) \\
+{}+{}&g_{11}(\text{🩸}\enspace\text{HDL cholesterol}) \\
+{}+{}&g_{12}(\text{🩸}\enspace\text{Hemoglobin}) \\
+{}+{}&g_{13}(\text{🩸}\enspace\text{Hematocrit}) \\
+{}+{}&g_{14}(\text{🩸}\enspace\text{Red cell count}) \\
+{}+{}&g_{15}(\text{🩸}\enspace\text{Red cell distribution width (CV)}) \\
+{}+{}&g_{16}(\text{🩸}\enspace\text{Platelet count}) \\
+{}+{}&g_{17}(\text{🩸}\enspace\text{White blood cell count}) \\
+{}+{}&g_{18}(\text{🩸}\enspace\text{Serum creatinine}) \\
+{}+{}&g_{19}(\text{🩸}\enspace\text{Blood urea nitrogen}) \\
+{}+{}&g_{20}(\text{🩸}\enspace\text{Serum potassium}) \\
+{}+{}&g_{21}(\text{🩸}\enspace\text{Serum chloride}) \\
+{}+{}&g_{23}(\text{🩸}\enspace\text{Alkaline phosphatase}) \\
+{}+{}&g_{24}(\text{🩸}\enspace\text{Total bilirubin}) \\
+{}+{}&g_{25}(\text{🩸}\enspace\text{Serum albumin}) \\
+{}+{}&g_{26}(\text{🩸}\enspace\text{Total serum protein}) \\
+{}+{}&g_{27}(\text{🩸}\enspace\text{Gamma-glutamyltransferase}) \\
+{}+{}&g_{28}(\text{🩸}\enspace\text{Ferritin}) \\
+{}+{}&g_{29}(\text{🩸}\enspace\text{Serum iron}) \\
+{}+{}&g_{30}(\text{🩸}\enspace\text{Total iron-binding capacity}) \\
+{}+{}&g_{31}(\text{🩸}\enspace\text{Transferrin saturation}) \\
+{}+{}&g_{32}(\text{🩸}\enspace\text{Total 25-hydroxyvitamin D}) \\
+{}+{}&g_{33}(\text{🩸}\enspace\text{Serum folate}) \\
+{}+{}&g_{35}(\text{🩸}\enspace\text{Serum C-peptide}) \\
+{}+{}&g_{36}(\text{🩸}\enspace\text{Phosphorus}) \\
+{}+{}&g_{37}(\text{🩸}\enspace\text{Serum uric acid}) \\
+{}+{}&g_{38}(\text{🩸}\enspace\text{Fasting insulin}) \\
+{}+{}&g_{39}(\text{🩸}\enspace\text{Random blood glucose}) \\
+{}+{}&g_{40}(\text{🩸}\enspace\text{Total blood homocysteine}) \\
+{}+{}&g_{41}(\text{🩸}\enspace\text{Absolute lymphocyte count}) \\
+{}+{}&g_{42}(\text{🩸}\enspace\text{Lymphocyte percentage}) \\
+{}+{}&g_{43}(\text{🩸}\enspace\text{C-reactive protein}) \\
+{}+{}&g_{44}(\text{🩸}\enspace\text{Random serum triglycerides}) \\
+{}+{}&g_{46}(\text{🩸}\enspace\text{VLDL cholesterol estimated from fasting triglycerides}) \\
+{}+{}&g_{22}(\text{🧪}\enspace\text{Spot urine albumin-to-creatinine ratio}) \\
+{}+{}&g_{45}(\text{🧪}\enspace\text{Spot urine albumin})
 \end{aligned}
 \right)\,\mathrm{d}a
 ```
@@ -105,14 +154,14 @@ Whereas most biological aging clocks start with the biomarkers available in a pa
 
 ### How do we build the clock?
 
-Both clocks require every biomarker and every input to pass Step 14. The equations above and Steps 15–22 use the [v2026-12-29.1 results](https://github.com/nopara73/LongevityWorldClock/tree/v2026-12-29.1). The [updated screening](research/selection/README.md) stops at Step 14.
+Both clocks require every biomarker and every input to pass Step 14.
 
-15. [Count the readings behind each biomarker](docs/model.md)
-16. [Estimate missing measurements and check the estimates](docs/missing.md)
-17. [Group biomarkers that carry similar information](docs/groups.md)
-18. [Fit a score that ranks mortality risk](docs/ranking.md)
+15. [Compare ways to combine the mortality curves](docs/model.md)
+16. [Estimate the contributions of missing readings](docs/missing.md)
+17. [Put the mortality curves on a common scale](docs/groups.md)
+18. [Discount information the curves share](docs/ranking.md)
 19. [Find how few readings keep 95% of the gain over chance](docs/panel.md)
-20. [Check for U-shaped curves and plateaus](docs/risk-curves.md)
+20. [Estimate uncertainty from missing readings](docs/risk-curves.md)
 21. [Test the equations on people held out of training](docs/performance.md)
 22. [Convert the mortality score to years](docs/years.md)
 

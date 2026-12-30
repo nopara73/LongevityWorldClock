@@ -1,24 +1,23 @@
-# Group biomarkers that carry similar information
+# Put the mortality curves on a common scale
 
-If we added ten copies of the same blood test, the test shouldn’t become ten times as important.
+The men’s grip curve covers 58 months. The men’s red cell distribution width curve covers 130 months. Expressing both as days per year gives them the same units. It doesn’t tell us whether a difference of one unit on each curve is equally informative.
 
-To spot less obvious copies, we compared readings after allowing for age and differences between studies. Two measurements can look similar simply because both rise with age.
+### Start with a pair of readings
 
-We grouped tests when every pair in the group had a correlation of at least 0.707 in either direction. That amounts to sharing about half their variation or more.
+![Men’s grip strength · score before calibration](assets/step-17.svg)
 
-For example, a blood pressure of 120/80 mmHg gives us a systolic pressure of 120 and a pulse pressure of 120 − 80 = 40 mmHg. Both numbers use that same 120. Here’s how closely they tracked one another.
+At 30 kgf the grip curve gives 15.188. At 50 kgf it gives 0.000. The gap is **15.188**. If the man with weaker grip dies first, the curve ranks this pair correctly. If he outlives the stronger man, it gets the pair wrong.
 
-| Sex | Terms | Groups | Systolic vs pulse pressure | Group multiplier |
-|---|---:|---:|---:|---:|
-| Men | 72 | 53 | 0.728 | 0.761 |
-| Women | 78 | 49 | 0.780 | 0.749 |
+### Learn how much to trust the gap
 
-We used multiple factor analysis to reduce the influence of very similar readings. Four identical copies would each get a multiplier of ½. Their squared multipliers would add up to one, just like a single reading.
+A very small multiplier makes every comparison close to a coin toss. A large multiplier makes a confident prediction, which costs us more when it’s wrong. We choose the multiplier that best balances those bets across development pairs.
 
-**We kept all the terms.** The grouping changes how much the model relies on each one. It doesn’t yet save you any measurements.
+For grip the fitted multiplier is **0.069773**. Our gap becomes 15.188 × 0.069773 = **1.0597**. In the model used for calibration, this corresponds to 74.3% for the predicted order of this pair. It says nothing about either man’s absolute probability of dying.
 
-[How the multipliers work](fitting.md#use-multiple-factor-analysis-to-control-redundancy)
+### Repeat for each curve
 
-Explore the evidence · [Men](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#groups/men) · [Women](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#groups/women)
+We fit one multiplier per biomarker, separately for men and women. Multiplying by a positive number changes the size of the gap while preserving every bend and plateau. If we’d expressed the original curve in hours instead of days, the multiplier would be 24 times smaller and the result would be the same.
 
-[Next → Fit a score that ranks mortality risk](ranking.md)
+[The fitting calculation](fitting.md#calibration) · [Every multiplier for men](men.md#how-the-curves-add-up) · [Every multiplier for women](women.md#how-the-curves-add-up)
+
+[Next → Discount information the curves share](ranking.md)

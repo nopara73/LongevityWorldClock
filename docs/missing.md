@@ -1,30 +1,31 @@
-# Estimate missing measurements and check the estimates
+# Estimate the contributions of missing readings
 
-We had grip strength for some women and thigh circumference for others. No woman in the training sample had both readings.
+Suppose we know the man’s stronger hand managed 50 kgf. We’re missing the second hand. His maximum is known, but we can’t add the two results.
 
-We had **4,997** women with both grip strength and upper arm circumference, and **11,506** with both thigh and upper arm circumference. The arm measurement gave us a link between the groups. Combining all the links, we estimated a correlation of **0.26** between grip strength and thigh circumference.
+We could drop the combined grip curve. Then two men with identical readings on every other test could get different weights for all those readings simply because one man skipped a test.
 
-### How close did we get?
+### Keep the same equation
 
-We hid correlations we could measure, then tried three ways to recover them. We assumed zero, made the smallest adjustments needed to fit the correlations together, or used links through shared tests. The table gives the average absolute error. Smaller is better.
+We learned how readings vary together in the development sample. When we know only the maximum grip, some values of combined grip become more likely than others.
 
-| Sex | Hidden | Entries | Assume zero | Adjust together | Shared tests |
-|---|---:|---:|---:|---:|---:|
-| Men | Individual correlations | 2533 | 0.138 | 0.073 | 0.027 |
-| Men | Links between groups | 2157 | 0.117 | 0.105 | 0.046 |
-| Women | Individual correlations | 2997 | 0.175 | 0.073 | 0.025 |
-| Women | Links between groups | 2501 | 0.146 | 0.127 | 0.047 |
+![What the second hand adds to the score](assets/step-16.svg)
 
-For a missing test, we estimated a range of plausible readings from the tests that person did have. We averaged the score contributions across that range. On a U-shaped curve, a single average reading can hide risk at both ends.
+Here are three possible results for the other hand. The curve gives each sum a contribution to the same final score.
 
-### What an estimate can borrow
+| Other hand | Two hands | Combined grip contribution |
+| --- | ---: | ---: |
+| 20 kgf | 70 kgf | 0.006197 |
+| 30 kgf | 80 kgf | 0.001295 |
+| 40 kgf | 90 kgf | 0.000009 |
 
-We hid the men’s grip results. The estimates correlated **0.68** with the measured values. Grip strength ranked **56.3%** of comparable pairs correctly when measured and **55.8%** when estimated. The other readings used to estimate grip can carry survival information of their own.
+### Average the contributions
 
-That is why we report results on complete records separately. **The calculator requires every input.**
+We give likely readings more weight. A curve can bend, so looking up one average reading can give a different answer from averaging the scores of the possible readings.
 
-[How we estimate missing values](fitting.md#fit-two-correlation-matrices-on-each-training-sample)
+For this man the estimated contribution of combined grip is **0.000001**. With the second hand actually measured at 40 kgf, we’d use **0.000009** instead.
 
-Explore the evidence · [Men](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#gaps/men) · [Women](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#gaps/women)
+We repeat that calculation for each missing biomarker. We use the readings available to us, without asking for the person’s age or how long they lived. The statistical model estimates missing terms together but cannot guarantee every reconstructed combination is physically exact.
 
-[Next → Group biomarkers that carry similar information](groups.md)
+[How we calculate the average](fitting.md#partial-records) · [What happened when we hid real readings](risk-curves.md)
+
+[Next → Put the mortality curves on a common scale](groups.md)

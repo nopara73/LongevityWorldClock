@@ -1,32 +1,30 @@
 # Find how few readings keep 95% of the gain over chance
 
-If a panel ranks 70% of pairs correctly, it improves on chance by 20 percentage points. Keeping 95% of that gain means ranking at least **69%** correctly.
+A shorter list of tests is useful if it tells us nearly as much. We can try shorter lists without removing a single curve from the equation.
 
-We searched for the smallest panel to clear that bar. We used five-fold cross-validation. Each fifth of the development sample took a turn as the test group while the other four supplied the fitted panels.
+### Decide which reading to ask for next
 
-At each budget we compared panels on the same participants, estimating missing readings. The 90%, 95% and 99% columns give the first budget that reached each target.
+We start with no results. At each turn we add the reading that lets us recover the most variation in the full score by a linear estimate. A new reading can also unlock a calculation that requires two ingredients. We repeat until every reading is available.
 
-| Sex | Full C | 90% | **95%** | 99% | Selected C | Gain kept |
-|---|---:|---:|---:|---:|---:|---:|
-| Men | 0.66862 | 10 | 17 | 30 | 0.66048 | 95.17% |
-| Women | 0.65862 | 16 | 21 | 28 | 0.65120 | 95.32% |
+### Test each length
 
-For men, the full panel scored 0.66862, so the target was 0.50 + 0.95 × (0.66862 − 0.50) ≈ **0.66019**. We chose the first budget to reach the target before rounding.
+We used five-fold cross-validation. Four groups taught us which readings to request and how to combine them. We tested each length on the remaining group and rotated that role through all five.
 
-The search tried promising combinations and swaps. A smaller combination may exist. We also used the development records to screen individual biomarkers, so we checked the chosen panels again on people held out from the start.
+The individual mortality curves had already been learned from the development sample. This tests the choice of readings given those curves. The separate test samples are in [Step 21](performance.md).
 
-[Every budget and input list](full-results.md) · [Selected readings](measurements.md)
+![C-index by number of readings supplied](assets/step-19.svg)
 
-### How stable was the selection?
+### Measure the gain over chance
 
-Grip strength passed every filter. At the chosen budgets, none of the five panels fitted for each sex included it. Both final equations also left it out.
+For men the full score reached 0.6527. Random guessing gives 0.5000. Keeping 95% of the gain means reaching **0.50 + 0.95 × (0.6527 − 0.50) = 0.6451**.
 
-The following biomarkers appeared in at least one training panel at that budget but missed the final cut. The counts show how often they appeared.
+| Panel | Full C-index | Goal | First length | C-index there |
+| --- | ---: | ---: | ---: | ---: |
+| Men | 0.6527 | 0.6451 | 28 | 0.6461 |
+| Women | 0.6506 | 0.6431 | 22 | 0.6451 |
 
-**Men** · [Forced expiratory volume in one second (FEV₁, best baseline value)](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#test/81/men) (2/5), [Mid-arm muscle circumference (skinfold-corrected)](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#test/6628/men) (1/5), [Serum C-peptide](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#test/847/men) (1/5), [Serum creatinine](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#test/109/men) (1/5), [Triceps skinfold thickness](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#test/474/men) (1/5)
+This is the first crossing along the tested order. A different combination could do better. We kept the same people in every comparison, including people missing all the requested tests. They receive a common estimate in this exercise. The calculator requires at least one usable result.
 
-**Women** · [Absolute lymphocyte count](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#test/972/women) (2/5), [Onodera prognostic nutritional index](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#test/7152/women) (2/5), [Serum iron](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#test/127/women) (2/5), [Waist circumference](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#test/20/women) (2/5), [A Body Shape Index (ABSI)](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#test/6638/women) (1/5), [Conicity index](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#test/6639/women) (1/5), [FEV₁/FVC ratio at baseline](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#test/83/women) (1/5), [Fat-free mass index from relative fat mass (RFM)](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#test/36/women) (1/5), [Forced expiratory volume in one second (FEV₁, best baseline value)](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#test/81/women) (1/5), [Forced vital capacity (best baseline value)](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#test/82/women) (1/5), [Geriatric Nutritional Risk Index (Lorentz reference weight)](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#test/7482/women) (1/5), [Geriatric Nutritional Risk Index with BMI 22 as reference](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#test/7569/women) (1/5), [Mid-thigh circumference](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#test/29/women) (1/5), [Serum creatinine](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#test/109/women) (1/5), [Total blood homocysteine](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#test/960/women) (1/5), [Waist-to-height ratio](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#test/31/women) (1/5), [Waist-to-thigh circumference ratio](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#test/7048/women) (1/5), [Weight-adjusted waist index (WWI)](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#test/7052/women) (1/5)
+[Which readings entered at each length](full-results.md#reading-order). The full equation stays in place at every length. An individual’s uncertainty depends on which readings are missing.
 
-Explore the evidence · [Men](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#panel/men) · [Women](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#panel/women)
-
-[Next → Check for U-shaped curves and plateaus](risk-curves.md)
+[Next → Estimate uncertainty from missing readings](risk-curves.md)
