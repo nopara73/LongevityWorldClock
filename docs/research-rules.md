@@ -38,7 +38,9 @@ Reproduce the [screening analysis](../research/reproduce.md) separately. Use the
 
 ## Mortality score after Step 14
 
-Use [independent calibration with a redundancy discount](../studies/scoring/README.md) for each clock. Preserve each eligible curve’s shape, minimum, uncertainty adjustment and capacity plateau. Fit one nonnegative multiplier per curve, then weight each calibrated score by the reciprocal of the sum of its squared correlations with all scores, including itself. Normalize the weights to sum to one. Learn both parts separately by sex on development data only. If the panel changes, recompute the affected correlations and shares.
+Use [independent calibration with a redundancy discount](../studies/scoring/README.md) for each clock. Preserve each eligible curve’s shape, minimum, uncertainty adjustment and capacity plateau. Fit each nonnegative multiplier using only comparable pairs with that biomarker measured in both people. An exact calculation from measured ingredients counts. An estimate of a missing term never counts. Apply this rule within each training fold and record the pair counts.
+
+Compute overlap from the completed scores, including estimated contributions. Weight each calibrated score by the reciprocal of the sum of its squared correlations with all scores, including itself. Normalize the weights to sum to one. Learn both parts separately by sex on development data only. If the panel changes, recompute the affected correlations and shares.
 
 For a [partial record](../studies/scoring/README.md#score-a-partial-record), estimate the expected full-panel score given the available measurements. Keep every coefficient and the full-panel denominator fixed. Average each missing contribution over its plausible values using relationships learned in development. A missing reading does not change the panel.
 

@@ -1,5 +1,5 @@
 {
-  "method": "9b6c3c3392e5a1e5b213c49ef60084150f9ab98d3781a10722f807ace180dd40",
+  "method": "8d2438b2580e23e1266228edc1241290a4ba4aa53d906e69edc82694e0354edf",
   "sexes": {
     "men": {
       "ids": [
@@ -197,15 +197,15 @@
     }
   },
   "aggregates": {
-    "studies/scoring/comparison.json": "6207d38affc813ca820d578985737fcf3b775025422df0eb3afcf4707327a862",
-    "studies/scoring/weights.json": "3298ce388a460dbe51617faf60c51507ef2e761a14a08681dcbf83eeeb3deee8",
-    "studies/scoring/masking.json": "d60801228aeb79eb94a2358bbc4bdb7b35d5bcd039efbfd36b73426d173aa358",
-    "studies/scoring/budget-men.json": "c32352e10f199a8c1f2aa28c4c269efb2540b754e8a5f070205725cce9ea65a1",
-    "studies/scoring/budget-women.json": "3ee6cf288306751a44a143fe2d8b7689e1ae805a1cc5647dbc3bd910b443be47",
-    "studies/scoring/performance-men.json": "0e575831184c9827dfd4e08ea53c54507d48aab1dcfaffd8b74ffac2768a175d",
-    "studies/scoring/performance-women.json": "122f1a8d31ed01eb49ec95cafd1546b540d8e40063dc6a733a7835e67bd710bc",
-    "studies/scoring/men.json": "822528bc8b4a6242fffa99d602ed1565352412159fd972fcbc527f03f348d5e2",
-    "studies/scoring/women.json": "f2510e87fb62d92fd3463c62d92274417ae6cf62c166c3642f3a62392483065c",
+    "studies/scoring/comparison.json": "30507a4f50e7b0f0c147fd8cd42c08dc68e7872f84a9e271d21f60848a20c763",
+    "studies/scoring/weights.json": "e4b32dddbae85e7e94519a1c2cdb096ada22cad2e473e93487c5df9ea1e6f718",
+    "studies/scoring/masking.json": "5d03855b5213e9766143843998efa0596b43ec22597f082bacc26843b80e7824",
+    "studies/scoring/budget-men.json": "29a289d185e7b5495d136d53d3d9276efd683b8f87f8db49158dfa4faf994466",
+    "studies/scoring/budget-women.json": "f0755f7a6f26f3216fede66b83d2a74110aa52670325b3d0b78295ae833dd3b9",
+    "studies/scoring/performance-men.json": "99dd2eb9d3f7e6a5258b867d26fe81079725a524892dea180bec95f75e96ab12",
+    "studies/scoring/performance-women.json": "331c129b4ba9a14a3c39593879c3a31bd6b19e1d5320567f4a0acb8a79694381",
+    "studies/scoring/men.json": "b69741d66b1a5e764e044c1e08d6da2ececcda3a6c3d352d5f5861d50f45565d",
+    "studies/scoring/women.json": "2bd63b509154eea5bc8acc32db8b3aab4343a33a833a7279929524491e4df6ef",
     "research/selection/curves.jsonl": "bd4073c2d8e40cbf4da6ed612d01afd984c806d612b7710da4b337eac3b636ea",
     "research/selection/results.json": "4e79a6094613e672d6d1c3302fe313f3750f0c98b38b39a9af3243642299c321",
     "lwc/calibrate.c": "486ad358e4899ff9e6093c6b34283dff61080883fe05ad8adab8403701811aad"

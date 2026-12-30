@@ -1,8 +1,8 @@
 # How well did we estimate uncertainty?
 
-We sorted people by the [predicted uncertainty in their score](README.md#uncertainty-from-missing-measurements) and divided them into five equal groups within each sex. Average absolute error rose with each successive group. In the highest fifth it was 3.9 times that of the lowest fifth for men and 3.5 times for women.
+We sorted people by the [predicted uncertainty in their score](README.md#uncertainty-from-missing-measurements) and divided them into five equal groups within each sex. Average absolute error rose with each successive group. In the highest fifth it was 3.7 times that of the lowest fifth for men and 3.3 times for women.
 
-The model underestimated how often people would fall outside its ranges. When we hid half the available measurement groups at random, the central 95% range missed 1,805 of 16,620 men and 1,508 of 18,792 women.
+The model underestimated how often people would fall outside its ranges. When we hid half the available measurement groups at random, the central 95% range missed 1,777 of 16,620 men and 1,489 of 18,792 women.
 
 ![Coverage when hiding half the available groups or one whole category. Hiding all bloodwork produced the lowest coverage in both sexes.](coverage.png)
 

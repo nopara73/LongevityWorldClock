@@ -16,7 +16,7 @@ In Step 2, separate estimates that use different information or can rank people 
 
 Use the [verified selection](research/selection/README.md) and its score functions together. Intersect each sex’s Step 13 survivors with Step 14. Every term and every underlying input must pass repeatability. Verify the exact sets through training, scoring and publication. Never bypass a filter or substitute counts for identity checks. Reconcile every term, exclusion and equivalent quantity. Keep a searchable copy of each recommendation source with scope, access gaps, passages and checksums. Redistribute only permitted material. Preserve the [screening supplement](research/reproduce.md) and its archived Pages links with the full release.
 
-Use every eligible curve unchanged. [Calibrate each curve and discount overlap](studies/scoring/README.md) once per sex in development. For partial records keep the same weights and average the missing contributions over plausible readings. Report their joint spread without empirical rescaling. Shorter panels are a diagnostic. Compare alternatives on identical people and pairs and disclose any differences in eligible inputs.
+Use every eligible curve unchanged. [Calibrate each curve and discount overlap](studies/scoring/README.md) once per sex in development. Fit each multiplier only on pairs where both people have that measurement or all its ingredients, including inside training folds. For partial records keep the same weights and average the missing contributions over plausible readings. Report their joint spread without empirical rescaling. Shorter panels are a diagnostic. Compare alternatives on identical people and pairs and disclose any differences in eligible inputs.
 
 ## Painful losses
 

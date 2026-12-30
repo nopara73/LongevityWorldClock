@@ -30,15 +30,27 @@ def gradient_function():
     return fn
 
 
-def calibrate(p, values, fn=None):
-    """Solve a nonnegative, no-intercept pairwise logistic regression."""
+def measured_calibration(p, values, observed, fn=None):
+    """Fit a nonnegative slope on pairs with this test measured in both people."""
+    seen = np.asarray(observed, dtype=bool)
+    if seen.shape != (p.n,) or np.shape(values) != seen.shape:
+        raise ValueError("Expected one reading and observation flag per person")
+    measured = p.selected(seen[p.earlier] & seen[p.later])
+    if measured is None:
+        raise ValueError("No comparable pair with two measured readings")
     x = np.ascontiguousarray(values, dtype=float)
-    if not np.isfinite(x).all():
-        raise ValueError("Invalid curve")
-    if np.ptp(x) == 0:
+    span = np.ptp(x[seen])
+    if not np.isfinite(span):
+        raise ValueError("Invalid measured score")
+    return _slope(measured, x, span, fn), len(measured.w)
+
+
+def _slope(p, x, span, fn):
+    """Solve a nonnegative, no-intercept pairwise logistic regression."""
+    if span == 0:
         return 0.0
     n = 262144
-    step = n / np.ptp(x)
+    step = n / span
     hist = np.zeros(n + 1)
     sums = np.zeros(3)
 
@@ -105,7 +117,10 @@ def measure(f, x, sex, tr, va, fn, lock=None):
     shape = Training.fit(f[tr], x[tr], list(x))
     q = fixed(shape, x[tr], sex)
     p = pairs(f[tr], adjustment="train")
-    beta = np.array([calibrate(p, v, fn) for v in q.T])
+    observed = x[tr].notna().to_numpy()
+    fits = [measured_calibration(p, v, mask, fn) for v, mask in zip(q.T, observed.T, strict=True)]
+    beta = np.array([b for b, _ in fits])
+    counts = [n for _, n in fits]
     adj = p.adjustment
     del p
     r = correlations(f[tr], q)
@@ -114,6 +129,7 @@ def measure(f, x, sex, tr, va, fn, lock=None):
     path = order(list(x), q * coeff, f[tr])
     if lock:
         locked = eligible(SIDES[sex - 1])
+        assert counts == [t["calibration_pairs"] for t in locked]
         np.testing.assert_allclose(beta, [v["multiplier"] for v in locked], atol=2e-8, rtol=2e-6)
         np.testing.assert_allclose(
             coeff, [v["final_coefficient"] for v in locked], atol=2e-9, rtol=2e-6
@@ -121,6 +137,7 @@ def measure(f, x, sex, tr, va, fn, lock=None):
         return dict(
             order=path,
             training=int(tr.sum()),
+            calibration_pairs=counts,
             max_multiplier_diff=float(
                 max(abs(b - t["multiplier"]) for b, t in zip(beta, locked, strict=True))
             ),
@@ -135,7 +152,14 @@ def measure(f, x, sex, tr, va, fn, lock=None):
                 partial[k] = np.nan
         pred = fixed(shape, partial, sex) @ coeff
         result.append(p.c(pred))
-    return dict(order=path, people=int(va.sum()), mass=float(p.w.sum()), pairs=len(p.w), c=result)
+    return dict(
+        order=path,
+        calibration_pairs=counts,
+        people=int(va.sum()),
+        mass=float(p.w.sum()),
+        pairs=len(p.w),
+        c=result,
+    )
 
 
 def analyze(sex):

@@ -6,7 +6,9 @@ Both equations use **independent calibration followed by a redundancy discount**
 
 The [curves](../../research/selection/methods.md) cover different lengths of follow-up. We keep each curve intact and learn one multiplier from how well its score differences predict who dies first.
 
-For each sex, start with the Step 14 finalists. Let $f_i$ be the score above the curve’s minimum over measured values, multiplied by 365.25 and divided by its follow-up in months. For each [comparable pair](../../docs/ranking.md), subtract the other person’s score from the score of the person who died first. Call this difference $D_i$.
+For each sex, start with the Step 14 finalists. Let $f_i$ be the score above the curve’s minimum over measured values, multiplied by 365.25 and divided by its follow-up in months. For each [comparable pair](../../docs/fitting.md#calibration), subtract the other person’s score from the score of the person who died first. Call this difference $D_i$.
+
+For each curve, both people must have a measured result or an exact calculation from measured inputs. They can be missing any other tests. For example, knowing only the maximum grip across both hands qualifies someone for the maximum grip comparison. Combined grip requires the best effort from each hand.
 
 Fit $w_i \ge 0$ separately for each biomarker by minimizing the weighted mean of $\log(1+\exp(-w_i D_i))$ with no intercept. Use all usable follow-up and the study’s sampling and age-adjustment weights. Changing the units of a curve changes its multiplier inversely. The original follow-up period still influences the shape.
 
@@ -25,10 +27,10 @@ Calculate $r_{ij}$ from the curve scores, including $r_{ii}=1$. Use sampling-wei
 
 | Internal holdout | People | Calibrated alone | With discount | Change in percentage points (95% CI) |
 |---|---:|---:|---:|---:|
-| Men | 13,443 | 64.00% | 63.91% | −0.09 (−0.56 to +0.38) |
-| Women | 15,006 | 62.56% | 62.87% | +0.31 (−0.03 to +0.65) |
+| Men | 13,443 | 63.83% | 63.70% | −0.13 (−0.60 to +0.34) |
+| Women | 15,006 | 62.67% | 62.87% | +0.20 (−0.17 to +0.56) |
 
-We chose the discount to limit double counting. The paired C-index comparisons leave room for a small gain or loss in either sex. These holdouts informed earlier decisions. We estimated about half the finalist scores from other measurements. Those estimates enter both the calibration and the correlations.
+We chose the discount to limit double counting. These holdouts informed earlier decisions. We estimated about half the finalist scores from other measurements. Those estimates enter the correlations and can make tests appear more alike. Only measured scores enter the calibration of each curve.
 
 The [recorded weights](weights.json) belong to this panel. Multiply each annualized score by its final coefficient and sum once. Each coefficient already includes the calibration multiplier and the normalized discount.
 
@@ -58,4 +60,4 @@ Draw the missing readings together. For example, a man with a strong grip on one
 
 We use this standard deviation directly, without an empirical correction. It reaches zero when every input is known. Uncertainty about how long someone will live remains.
 
-We [hid roughly half the available measurement groups](uncertainty.md) in 16,620 men and 18,792 women. Larger estimates of uncertainty consistently flagged larger errors. The model’s central 95% range contained the hidden contribution **89.1% of the time in men and 92.0% in women**. Nobody had the entire panel measured, so we could check only the contributions we hid.
+We [hid roughly half the available measurement groups](uncertainty.md) in 16,620 men and 18,792 women. Larger estimates of uncertainty consistently flagged larger errors. The model’s central 95% range contained the hidden contribution **89.3% of the time in men and 92.1% in women**. Nobody had the entire panel measured, so we could check only the contributions we hid.

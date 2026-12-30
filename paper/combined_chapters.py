@@ -184,6 +184,7 @@ def receipts(c):
             number(x),
             LABELS[k][2],
             f"{c.raw(k, x):.5f}",
+            f"{t['calibration_pairs']:,}",
             f"{t['multiplier']:.7g}",
             f"{t['discount']:.5f}",
             f"{a:.7f}",
@@ -214,9 +215,9 @@ The [calculator]({CALCULATOR}?sex={c.side}) uses this fictional profile for **Lo
 
 ## How the curves add up
 
-Each link opens the curve. Multiply its annualized score by its multiplier and its discount, then divide by the sum of all discounts ({sum(t["discount"] for t in c.terms):.6f}). Add the final column before rounding.
+Each link opens the curve. “Pairs” counts the training comparisons in which both people had the measurement. We used those pairs to learn the multiplier. Multiply the annualized score by the multiplier and discount, then divide by the sum of all discounts ({sum(t["discount"] for t in c.terms):.6f}). Add the final column before rounding.
 
-{table(["Biomarker", "Reading", "Unit", "Annualized", "Multiplier", "Discount", "Contribution"], receipts(c))}
+{table(["Biomarker", "Reading", "Unit", "Annualized", "Pairs", "Multiplier", "Discount", "Contribution"], receipts(c))}
 
 The contributions sum to **{c.full["score"]:.6f}**. See [how we handle missing readings](missing.md).
 
@@ -305,13 +306,13 @@ We learned how readings vary together in the development sample. When we know on
 
 Here are three possible results for the other hand. The curve gives each sum a contribution to the same final score.
 
-{table(["Other hand", "Two hands", "Combined grip contribution"], [[f"{x} kgf", f"{50 + x} kgf", f"{m.effect(7074, x + 50):.6f}"] for x in (20, 30, 40)])}
+{table(["Other hand", "Two hands", "Combined grip contribution"], [[f"{x} kgf", f"{50 + x} kgf", f"{m.effect(7074, x + 50):.7f}"] for x in (30, 40, 50)])}
 
 ### Average the contributions
 
-We give likely readings more weight. A curve can bend, so looking up one average reading can give a different answer from averaging the scores of the possible readings.
+We average the contributions across the whole range of possible readings, giving more weight to likely results. The order matters. On a U-shaped curve, two readings can both score poorly even if their average sits at the best point.
 
-For this man the estimated contribution of combined grip is **{m.contribution(7074, m.hand):.6f}**. With the second hand actually measured at 40 kgf, we’d use **{m.effect(7074, 90):.6f}** instead.
+For this man the estimated contribution of combined grip is **{m.contribution(7074, m.hand):.7f}**. With the second hand actually measured at 40 kgf, we’d use **{m.effect(7074, 90):.7f}** instead.
 
 We repeat that calculation for each missing biomarker. We use the readings available to us, without asking for the person’s age or how long they lived. The statistical model estimates missing terms together but cannot guarantee every reconstructed combination is physically exact.
 
@@ -335,13 +336,15 @@ At 30 kgf the grip curve gives {m.raw(53, a):.3f}. At 50 kgf it gives {m.raw(53,
 
 ### Learn how much to trust the gap
 
-A very small multiplier makes every comparison close to a coin toss. A large multiplier makes a confident prediction, which costs us more when it’s wrong. We choose the multiplier that best balances those bets across development pairs.
+If we estimate grip from lung function, a good prediction could just tell us that lung function matters. To learn how much to trust grip itself, we used only the **{g["calibration_pairs"]:,} comparisons** where both men took the grip test.
+
+A small multiplier makes the prediction close to a coin toss. A large one makes it more confident and costs us more when we’re wrong. We chose the multiplier that best balanced those bets.
 
 For grip the fitted multiplier is **{mult:.6f}**. Our gap becomes {gap:.3f} × {mult:.6f} = **{gap * mult:.4f}**. In the model used for calibration, this corresponds to {1 / (1 + np.exp(-gap * mult)):.1%} for the predicted order of this pair. It says nothing about either man’s absolute probability of dying.
 
 ### Repeat for each curve
 
-We fit one multiplier per biomarker, separately for men and women. Multiplying by a positive number changes the size of the gap while preserving every bend and plateau. If we’d expressed the original curve in hours instead of days, the multiplier would be 24 times smaller and the result would be the same.
+We fit each multiplier separately for men and women using pairs with that measurement. The multiplier changes the size of the gap while preserving every bend and plateau. Expressing the curve in hours instead of days would make the multiplier 24 times smaller and leave the result unchanged.
 
 [The fitting calculation](fitting.md#calibration) · [Every multiplier for men](men.md#how-the-curves-add-up) · [Every multiplier for women](women.md#how-the-curves-add-up)
 """,
@@ -359,7 +362,9 @@ Imagine copying the grip result into a second column. A simple average would giv
 
 Start each curve with one vote. Two identical curves that share no information with the rest should get half a vote each. Three copies should get a third each.
 
-Real curves overlap by degrees. For men, the correlation between the scores for maximum grip and combined grip was **{r:.3f}** after accounting for age and study wave. Squaring it gives **{r * r:.3f}**. Either sign of correlation can indicate shared information.
+For men, the correlation between the scores for maximum grip and combined grip was **{r:.3f}** after accounting for age and study wave. Squaring it gives **{r * r:.3f}**. Either sign of correlation can indicate shared information.
+
+We include estimated scores when calculating overlap. That can make two tests look more alike if one helped us estimate the other.
 
 ### Count the overlap with every curve
 
@@ -377,7 +382,7 @@ The men’s shares add up to {d:.3f}. For the 30 kgf result alone the contributi
 
 Add the contributions. Higher totals predict earlier death. We keep the same shares when readings are missing.
 
-The discount changed the internal C-index by {m.perf["audit"]["deltas"]["score-calibrated"]["diff"] * 100:+.2f} percentage points in men and {w.perf["audit"]["deltas"]["score-calibrated"]["diff"] * 100:+.2f} in women. Both [intervals](full-results.md) include zero. Our reason for using it is the overlap.
+The discount changed the internal C-index by {m.perf["audit"]["deltas"]["score-calibrated"]["diff"] * 100:+.2f} percentage points in men and {w.perf["audit"]["deltas"]["score-calibrated"]["diff"] * 100:+.2f} in women. Both [95% intervals](full-results.md) include zero.
 """,
     )
 
@@ -588,7 +593,7 @@ Each difference is relative to the simple average, in percentage points with a p
 ### What differed
 
 - We averaged the annualized scores, averaged only observed scores, took the square root of their mean square, and averaged the negative log fraction of measured development scores at least as adverse (with one added to numerator and denominator).
-- We also tried discounting overlap alone, calibrating curves separately, and doing both. Our equation does both.
+- We also tried discounting overlap alone, calibrating curves separately, and doing both. Both calibrated models learn each multiplier from measured pairs only. The overlap calculation and personal scoring include estimated contributions.
 - Cox regression weights were nonnegative. We allowed different baseline hazards by wave and accounted for entry, tied deaths, sampling weights and age. We tried the individual scores, principal components, multiple factor analysis, elastic net, ridge and lasso. Five development folds selected tuning settings with the individual curves held fixed.
 - Joint pairwise weights let the curves compete for weight. The joint spline refit also let their shapes change. It used the full eligible panel with shared smoothing. The [prior equation]({BASE}/tree/v2026-12-29.1) started from a different pool and used its own reconstruction.
 - The [complete numerical comparison](../studies/scoring/comparison.json) uses the same age adjustment and pairs for every method. Later surveys had few deaths and different follow-up.
@@ -667,7 +672,7 @@ Use the best valid effort across hands for maximum grip and the best effort of t
 
 For a measured reading x, interpolate the [Step 13 score grid](../research/selection/curves.jsonl) linearly. Keep the endpoint value beyond its outermost grid point. Subtract the lowest fitted score within measured support and multiply by 365.25 divided by the selected follow-up in months. We keep the uncertainty penalty and every capacity plateau. Call the resulting number f.
 
-For each comparable pair in the development sample, set D equal to f for the earlier death minus f for the other person. We require overlapping follow-up. The shorter interval must end in death before the other interval ends. We fit each nonnegative multiplier w separately by minimizing the weighted average of log(1 + exp(−wD)). There is no intercept.
+For each biomarker, use only development pairs where both people have a measured result or a value calculated from measured ingredients. Apply the same rule inside every training fold. People with other missing tests still qualify. We require overlapping follow-up. The shorter interval must end in death before the other interval ends. Set D equal to f for the earlier death minus f for the other person. We fit each nonnegative multiplier w separately by minimizing the weighted average of log(1 + exp(−wD)). There is no intercept.
 
 Within a study wave, each examination weight is divided by the wave average. Multiply both weights and then multiply by twice the modeled probability of the reverse order given age alone. The age model uses a continuous age spline estimated from development records. We use all usable follow-up here. The earlier duration search determined the shape, not which deaths could teach us its multiplier.
 

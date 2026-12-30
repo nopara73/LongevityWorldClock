@@ -8,9 +8,51 @@ import numpy as np
 import pytest
 
 from lwc.combined import SEL, SIDES, instrument, score
+from lwc.combined_panel import measured_calibration
 from lwc.files import read_json
+from lwc.rank import Pairs
 from paper.combined_lock import projection
 from paper.composition import METHODS, STAGES, example
+
+
+def test_calibration_needs_two_real_readings():
+    # For the observed unit gap, the weighted odds are 3:1. No choice of
+    # imputation for the third person may influence that slope.
+    p = Pairs(np.array([0, 1, 0, 2]), np.array([1, 0, 2, 1]), np.array([3, 1, 90, 90]), 3)
+    for hidden in (1.0e12, -1.0e12, np.nan):
+        slope, count = measured_calibration(p, [1, 0, hidden], [True, True, False])
+        assert count == 2
+        assert slope == pytest.approx(np.log(3))
+    with pytest.raises(ValueError, match="No comparable pair"):
+        measured_calibration(p, [1, 0, 3], [True, False, False])
+
+
+@pytest.mark.parametrize("side", SIDES)
+def test_partial_score_averages_possible_contributions(side):
+    model = instrument(side)
+    t = model["terms"]
+    # A single real test supplies one term. Compute all the others independently
+    # of the calculator's conditional solver and its uncertainty simulations.
+    grip = next(i for i, term in enumerate(t) if term["metric"] == 53)
+    value = example(model)["grip"]
+    result = score(model, {"grip": value}, draws=0)
+    observed = t[grip]
+    assert not observed["log"]
+    z = np.clip((value - observed["center"]) / observed["scale"], *observed["robust"])
+    nodes, mass = np.polynomial.hermite.hermgauss(13)
+    expected = []
+    for i, term in enumerate(t):
+        if i == grip:
+            expected.append(np.interp(value, term["x"], term["y"]))
+            continue
+        r = model["correlation"][grip][i]
+        possible = z * r / 1.05 + nodes * np.sqrt(2 * (1 - r**2 / 1.05))
+        raw = term["center"] + term["scale"] * possible
+        raw = np.clip(np.exp(raw) if term["log"] else raw, *term["support"])
+        expected.append(np.interp(raw, term["x"], term["y"]) @ mass / np.sqrt(np.pi))
+    np.testing.assert_allclose(result["contributions"], expected, atol=1e-12)
+    assert result["score"] == pytest.approx(sum(expected))
+    assert result["score"] == score(model, {"grip": value}, draws=100)["score"]
 
 
 @pytest.mark.parametrize("sex,side", list(enumerate(SIDES, 1)))
@@ -64,6 +106,10 @@ def test_reader_follows_the_same_comparison_as_the_equations():
     for name, *values in s.methods():
         assert name in pages["docs/model.md"]
         assert " | ".join(values) in pages["docs/model.md"]
+    for clock in s.clocks:
+        equation = pages[f"docs/{clock.side}.md"]
+        for term in clock.terms:
+            assert f"| {term['calibration_pairs']:,} | {term['multiplier']:.7g} |" in equation
 
 
 def test_default_command_scores_a_partial_record(tmp_path):

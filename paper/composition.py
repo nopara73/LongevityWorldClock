@@ -136,13 +136,23 @@ def validate(model, perf, budget, comparison):
 
     scale(model)
     terms = model["terms"]
-    ids = [t["metric"] for t in eligible(side)]
-    assert [t["metric"] for t in terms] == ids
+    calibrated = eligible(side)
+    ids = [t["metric"] for t in calibrated]
+    for term, recorded in zip(terms, calibrated, strict=True):
+        assert all(term[k] == v for k, v in recorded.items())
     assert list(model["fields"]) == list(bill(ids))
     assert sorted(budget["order"]) == sorted(model["fields"])
     assert model["training"] == budget["training"] == sum(perf["waves"].values())
     assert sum(f["people"] for f in budget["folds"]) == model["training"]
     assert all(sorted(f["order"]) == sorted(model["fields"]) for f in budget["folds"])
+    counts = [t["calibration_pairs"] for t in terms]
+    assert counts == budget["calibration_pairs"]
+    for n, pairs in zip(model["measured"], counts, strict=True):
+        assert 0 < pairs <= n * (n - 1) // 2
+    for fold in budget["folds"]:
+        assert all(
+            0 < used <= total for used, total in zip(fold["calibration_pairs"], counts, strict=True)
+        )
     avg = np.average(
         [f["c"] for f in budget["folds"]], axis=0, weights=[f["mass"] for f in budget["folds"]]
     )
@@ -180,6 +190,8 @@ def validate(model, perf, budget, comparison):
                 atol=1e-10,
             )
         assert set(b["models"]) == {str(i) for i, _ in METHODS}
+        delta = a["deltas"]["score-calibrated"]
+        np.testing.assert_allclose(b["vs_calibrated"], [delta[k] for k in ("diff", "lo", "hi")])
     for p in model["reference"]["worked"]:
         assert abs(18 + sum(p["fractions"]) + p["tail"] - p["years"]) < 0.05
     assert model["reference"]["max_error"] < 0.05
