@@ -17,6 +17,12 @@ vm.runInContext(script.slice(0, script.indexOf("const el =")), scope);
 scope.buildIndex();
 for (const [term, key] of Object.entries({
     ApoB: 98,
+    "RW-apoB": 7605,
+    "risk weighted apo B": 7605,
+    "risk-weighted apolipoprotein B": 7605,
+    "risk-weighted apolipoprotein B 2026": 7605,
+    "RW-apoB 2024": 7606,
+    "fasting RW-apoB": 7607,
     hba1c: 87,
     "hs-CRP": 1125,
     FEV1: 81,
@@ -45,6 +51,11 @@ for (const [term, key] of Object.entries({
     "Garmin Body Battery": 6665,
 })) {
     assert.equal(scope.rank(term)[0]?.id, "m" + key, term);
+}
+for (const [id, raw, step] of [[7605, 12029, 11], [7606, 12030, 9], [7607, 12031, 10]]) {
+    assert.equal(guide.paths[id][1], raw);
+    assert.equal(scope.resultLabel("raw" + raw), "Out at Step " + step);
+    assert.ok(!scope.index.has(id));
 }
 // InBody is a device search. Include the family, its cited outputs and the two related equations.
 const citesInBody = (i) => guide.notes[i].slice(1).some((url) => url.includes(".inbody."));

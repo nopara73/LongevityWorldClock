@@ -59,6 +59,9 @@ const synonyms = {
     6692: ["VO2max"],
     6698: ["Navy method", "US Navy", "Navy body fat"],
     7074: ["combined grip strength"],
+    7605: ["RW-apoB", "risk-weighted ApoB", "risk-weighted apolipoprotein B", "Rehman 2026"],
+    7606: ["Rehman and Tudrej 2024"],
+    7607: ["RW-apoB fasting", "fasting risk-weighted apolipoprotein B"],
 };
 // Device names help find measurements without making different protocols synonyms.
 const deviceTerms = {
@@ -153,6 +156,9 @@ function buildIndex() {
         const k = Number(key);
         candidate("m" + key, metricName(k), sourceFor.get(id), [
             name,
+            ...(name.startsWith("Risk-weighted ApoB (")
+                ? [name.replace("Risk-weighted ApoB", "RW-apoB"), name.replace("ApoB", "apolipoprotein B")]
+                : []),
             ...(synonyms[k] || []),
             ...(alternative.get(k) || []),
         ]);

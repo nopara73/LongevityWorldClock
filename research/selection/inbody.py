@@ -2,7 +2,7 @@
 
 from research.guidelines import BOOK
 
-from .corpus import profiles
+from .corpus import profiles, unlinked
 from .reviewer import read
 
 
@@ -135,31 +135,3 @@ def record(c, register, fat, row, *, muscle=False):
     m["exit"] = 10 if "availability" in m else max(gates)
     assert ("availability" in m) == gates[max(gates)]["allow"]
     return dict(metric=k, raw=raw, name=name, loss=m["exit"] + 1)
-
-
-def unlinked(item, output):
-    """Keep study leads without turning published sample sizes into linked records."""
-    return dict(
-        metric=item["metric"],
-        name=item["name"],
-        unit=item["unit"],
-        status="No matched data",
-        source=output["source"],
-        search=output["cohort"],
-        note=output["reason"],
-        by_sex=[
-            dict(
-                metric=item["metric"],
-                sex=s,
-                available=False,
-                total=0,
-                individual_only=0,
-                development=0,
-                development_deaths=0,
-                audit=0,
-                later=0,
-                waves={},
-            )
-            for s in (1, 2)
-        ],
-    )

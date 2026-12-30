@@ -37,7 +37,8 @@ def current():
     c = study.catalogue
     register(c)
     assert digest(c["docs"]) == early["documents"]
-    extra = additions(c)
+    extra, aliases = additions(c)
+    assert aliases == early["aliases"]
     keys = {v["metric"] for v in extra}
     study.extra = {v["result"]["metric"]: v["result"] for v in early["new"]}
     assert keys == study.extra.keys()
@@ -51,8 +52,9 @@ def current():
             study.availability.append(m["availability"])
     sc = study.screen
     for name in ("later_candidates", "raw", "inventory_rows", "expanded", "represented_seeds"):
-        sc[name] += len(extra)
+        sc[name] += len(extra) + len(aliases)
     sc["decisions"]["retain"] += len(extra)
+    sc["decisions"]["alias"] += len(aliases)
     sc["rounds"] = counts
     sc["ids"] = sorted(k for k, m in c["metrics"].items() if m["exit"] >= 10)
     assert len(sc["ids"]) == len(study.availability) == counts[9]
@@ -131,7 +133,8 @@ def views(c):
             choices["step-2/lost"][2].append(k)
         if d.get(6, {}).get("uncertain"):
             choices["step-7/uncertain"][2].append(k)
-        if c["routes"].get(d.get(7, {}).get("route"), {}).get("borderline"):
+        access = d.get(7, {})
+        if access.get("uncertain") or c["routes"].get(access.get("route"), {}).get("borderline"):
             choices["step-8/uncertain"][2].append(k)
         if d.get(8, {}).get("match") == "Established proxy":
             choices["step-9/proxy"][2].append(k)
@@ -143,8 +146,9 @@ def chapters(version=None):
     info = dict(version=version or read("results.json")["edition"])
     losses = {
         "access": [7596],
-        "reviews": [7601, 7604, 7600],
-        "surveys": [7593, 7594, 7595],
+        "recognition": [7606, 7608],
+        "reviews": [7601, 7604, 7600, 7607],
+        "surveys": [7593, 7594, 7595, 7605],
     }
     highlights = {}
     for slug, ids in losses.items():

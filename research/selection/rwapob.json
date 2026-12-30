@@ -1,0 +1,87 @@
+{
+  "checked": "2026-12-30",
+  "sources": {
+    "2026": "https://doi.org/10.1093/eurheartj/ehaf1124",
+    "2024": "https://doi.org/10.1186/s12944-024-02307-6",
+    "2026_abstract": "https://pubmed.ncbi.nlm.nih.gov/41568673/",
+    "2024_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11437815/",
+    "change": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5729494/",
+    "panel": "https://www.questdiagnostics.com/content/dam/corporate/unrestricted/documents/other/cardiovascular/advanced_cardiovascular_testing_brochure/Advanced_Cardiovascular_Testing_Brochure.pdf#page=6",
+    "mass_panel": "https://cdn1.lalpathlabs.com/live/reports/Z060.pdf#page=1",
+    "tg_units": "https://wwwn.cdc.gov/nchs/data/nhanes/public/2017/datafiles/p_trigly.htm",
+    "lp_units": "https://doi.org/10.1177/00045632251315303",
+    "profile": "https://www.longevity-tools.com/biomarker/S-ApoB",
+    "calculator": "https://www.longevity-tools.com/calculation/RW-ApoB",
+    "meta": "https://doi.org/10.1093/eurjpc/zwag547",
+    "meta_abstract": "https://pubmed.ncbi.nlm.nih.gov/42888173/",
+    "chns": "https://doi.org/10.1186/s12944-026-03156-1",
+    "registry": "https://pubmed.ncbi.nlm.nih.gov/42641217/",
+    "nhanes": "https://wwwn.cdc.gov/nchs/data/nhanes3/1a/lab-acc.pdf#page=83",
+    "continuous": "https://wwwn.cdc.gov/Nchs/Nhanes/Search/DataPage.aspx?Component=Laboratory",
+    "UK Biobank": "https://www.ukbiobank.ac.uk/use-our-data/apply-for-access/",
+    "MESA": "https://biolincc.nhlbi.nih.gov/studies/mesa/",
+    "Framingham Offspring": "https://biolincc.nhlbi.nih.gov/studies/framoffspring/",
+    "SCAPIS": "https://www.scapis.org/how-to-apply/requirements/",
+    "ARIC": "https://biolincc.nhlbi.nih.gov/studies/aric/",
+    "CARDIA": "https://biolincc.nhlbi.nih.gov/studies/cardia/",
+    "China Kadoorie Biobank": "https://www.ckbiobank.org/data-access/data-access-procedures",
+    "Singapore": "https://doi.org/10.3389/fendo.2025.1541712"
+  },
+  "recommendation": {
+    "doc": 78,
+    "file": "0.txt",
+    "line": 1036,
+    "locator": "S-ApoB, L62",
+    "passage": "For a more personalized assessment, calculate your Risk-Weighted ApoB (RW-ApoB)",
+    "protocol_copy": "RW-ApoB.txt",
+    "sha256": "0e2ecfc45f88f6168461f3b4f71f29a8182928c992ea1411945fefeb3f92f471",
+    "scope": "The recommendation is in the registered profile. Its link identifies the calculation. We saved the rendered destination with lines 0–200 to verify the three fields, units and attribution only. We did not use its targets or test its arithmetic.",
+    "search": "Search the accessible 101 sources for RW-apoB, risk-weighted ApoB, weighted apolipoprotein B, both paper identifiers, Rehman, LDL-apoB, non-Lp(a) apoB, and nearby mentions of ApoB and Lp(a). Check the passages for instructions to calculate each result."
+  },
+  "review": {
+    "scope": "Rehman and Björnson, abstract and supplementary Tables S1, S3, S5 and Figure 1. The full main text required access. The abstract identifies the prespecified TG and Lp(a) weighting of ApoB. The supplement confirms all three inputs and random-effects pooling. Neither repeats the coefficients.",
+    "supplement": "zwag547_supplementary_data.docx",
+    "sha256": "20c56b6ed427760c63380e3e5aaa1ca9b8a67c42ef3bd71ccf626ca1f7aae59f",
+    "participants": {"ARIC": 13240, "CARDIA": 3610, "China Kadoorie Biobank": 16455, "Framingham Offspring": 2393, "MESA": 4434},
+    "coronary_events": 4509
+  },
+  "linkage": {
+    "cohort": "NHANES III and cohorts reporting risk-weighted ApoB",
+    "field_leads": ["III_lab.sas", "TRIGLY_D.xpt", "APOB_E.xpt", "APOB_F.xpt", "APOB_G.xpt", "APOB_H.xpt", "APOB_I.xpt"],
+    "note": "NHANES III measured ApoB and Lp(a) in different people. Other studies measured all three inputs together. We could not obtain individual readings with age, sex, vital status and time to death or last follow-up for either sex.",
+    "nhanes_iii": {
+      "fields": ["ABP", "LPP", "TGP"],
+      "missing": [888, 888, 8888],
+      "by_phase": [[11483, 0, 11491], [0, 12018, 12024]],
+      "both_apob_and_lpa": 0,
+      "linked_20_to_79": {"men": [3554, 3252, 0], "women": [3462, 4227, 0]},
+      "columns": "By phase, separate valid counts for each field at all ages. By sex, counts of ApoB, Lp(a) and both together at ages 20–79 with known mortality status and follow-up. LPP and LPPSI report mass."
+    },
+    "search": "Checked the study file dictionaries and headers, CDC laboratory catalogue, the original cohorts and five-cohort synthesis, GAELp(a), CHNS and Changi General Hospital. Searched Dryad, Figshare, PhysioNet and Zenodo for RW-apoB or concurrent ApoB, triglycerides and lipoprotein(a) with individual follow-up. No restricted records requested."
+  },
+  "estimates": [
+    {"raw": 12029, "metric": 7605, "year": 2026, "wording": "Risk-Weighted ApoB (RW-ApoB)", "basis": "Three inputs, no fasting requirement", "tg": 1235, "loss": 11},
+    {"raw": 12030, "metric": 7606, "year": 2024, "wording": "Risk-weighted apolipoprotein B (Rehman and Tudrej, 2024)", "basis": "Two inputs, sevenfold weight on Lp(a) particles", "loss": 9},
+    {"raw": 12031, "metric": 7607, "year": 2026, "basis": "Fasting triglycerides and measured Lp(a) in nmol/L", "tg": 97, "loss": 10},
+    {"raw": 12032, "metric": 7608, "year": 2026, "tg": 97, "mass_factor": 2.2, "loss": 9},
+    {"raw": 12033, "metric": 7609, "year": 2026, "tg": 97, "mass_factor": 2.0, "loss": 9},
+    {"raw": 12034, "metric": 7610, "year": 2026, "tg": 97, "mass_factor": 2.5, "loss": 9},
+    {"raw": 12035, "metric": 7611, "year": 2024, "mass_factor": 2.5, "loss": 9},
+    {"raw": 12036, "metric": 7612, "year": 2024, "mass_factor": 2.0, "loss": 9},
+    {"raw": 12037, "metric": 7613, "year": 2024, "mass_factor": 2.2, "loss": 9}
+  ],
+  "related": [
+    {"raw": 12038, "metric": 7614, "year": 2024, "name": "ApoB outside Lp(a)", "unit": "nmol/L", "formula": "20 × ApoB − Lp(a)", "loss": 9},
+    {"raw": 12039, "metric": 7615, "year": 2024, "name": "Proportion of risk captured by ApoB (2024)", "unit": "fraction", "formula": "20 × ApoB / (20 × ApoB + 6 × Lp(a))", "loss": 9},
+    {"raw": 12040, "metric": 7616, "year": 2026, "name": "LDL-apoB by subtraction (routine panel)", "unit": "nmol/L", "tg": 1235, "formula": "ApoB / 0.053 − 85 × TG − Lp(a)", "loss": 9},
+    {"raw": 12041, "metric": 7617, "year": 2026, "name": "LDL-apoB by subtraction (fasting panel)", "unit": "nmol/L", "tg": 97, "formula": "ApoB / 0.053 − 85 × TG − Lp(a)", "loss": 9},
+    {"raw": 12042, "metric": 7618, "year": 2026, "name": "LDL-apoB by subtraction (fasting, Lp(a) mass × 2.2)", "unit": "nmol/L", "tg": 97, "mass_factor": 2.2, "formula": "ApoB / 0.053 − 85 × TG − Lp(a)", "loss": 9},
+    {"raw": 12043, "metric": 7619, "year": 2026, "name": "Fasting RW-apoB to measured ApoB ratio", "unit": "ratio", "tg": 97, "formula": "(11.65 × TG + 0.215 × Lp(a) + 0.736 × ApoB) / ApoB", "source": "registry", "loss": 9}
+  ],
+  "equivalents": [
+    {"raw": 12044, "metric": 1235, "name": "TRL-apoB estimated from routine triglycerides", "year": 2026, "note": "The paper assigns 85 nmol/L of TRL-apoB per mmol/L of triglycerides. This fixed multiple preserves the routine triglyceride ordering."},
+    {"raw": 12045, "metric": 97, "name": "TRL-apoB estimated from fasting triglycerides", "year": 2026, "note": "The same factor of 85 applies to the fasting protocol. This estimate carries exactly the fasting triglyceride information."},
+    {"raw": 12046, "metric": 99, "name": "Lp(a)-apoB particle concentration", "year": 2026, "note": "One ApoB per Lp(a) particle gives the same numerical concentration in nmol/L."},
+    {"raw": 12047, "metric": 7615, "name": "Proportion of risk carried by Lp(a) (2024)", "year": 2024, "note": "If p is the share captured by ApoB, the Lp(a) share is 7 × (1 − p) / 6. This is an exact change of scale with the direction reversed."}
+  ]
+}

@@ -7,6 +7,7 @@ from types import SimpleNamespace
 import numpy as np
 
 from research.selection.guide import SITE
+from research.selection.rwapob import estimate_groups
 
 from . import routes
 from .combined_chapters import inputs, table
@@ -62,8 +63,9 @@ def appendices(s, data):
         return f"[{label}]({SITE}#m{route.split('/')[1]})"
 
     out["docs/estimates.md"] = (
-        routes.estimates(cat, link, SimpleNamespace(set=qualified), panel)
-        + "\n\n[InBody estimates by model](../research/selection/sources.md#inbody)\n"
+        routes.estimates(cat, link, SimpleNamespace(set=qualified), panel, extra=estimate_groups())
+        + "\n\n[Risk-weighted ApoB evidence](../research/selection/sources.md#risk-weighted-apob) · "
+        "[InBody estimates by model](../research/selection/sources.md#inbody)\n"
     )
     evidence = []
     for i in sorted(data["items"], key=lambda i: cat["metrics"][i["k"]]["name"].casefold()):

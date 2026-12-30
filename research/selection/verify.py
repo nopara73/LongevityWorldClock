@@ -122,12 +122,59 @@ def input_regressions():
     np.testing.assert_allclose(urine_clearance(d, pd.Series([1.0, 1.0])), [90, np.nan])
 
 
+def lipid_checks(early, linked):
+    """The adult-use match identifies the formula. It cannot promote a related estimate."""
+    rows = {d["result"]["metric"]: d for d in early["new"] if "rwapob" in d["raw"]}
+    data = read("rwapob.json")
+    assert rows.keys() == {d["metric"] for d in data["estimates"] + data["related"]}
+    assert not rows.keys() & {k for k, _ in linked}
+    assert {k for k, d in rows.items() if d["result"]["decisions"][8]["allow"]} == {7605, 7607}
+    assert {k for k, d in rows.items() if "availability" in d["result"]} == {7605}
+    for entry in rows.values():
+        raw, result = entry["raw"], entry["result"]
+        assert raw["parents"] == [v["metric"] for v in raw["inputs"]]
+        lp = next(v for v in raw["inputs"] if v["metric"] == 99)
+        assert (lp["raw"], lp["unit"]) == (
+            (2047, "mg/dL") if "mass_factor" in raw["rwapob"] else (102, "nmol/L")
+        )
+        assert all(result["decisions"][i]["allow"] for i in range(2, 8))
+        if result["decisions"][8]["allow"]:
+            assert result["decisions"][8]["doc"] == 78
+    for k, parents, raw in [
+        (7605, [1235, 99, 98], 12029),
+        (7606, [99, 98], 12030),
+        (7607, [97, 99, 98], 12031),
+    ]:
+        assert rows[k]["raw"]["raw"] == raw and rows[k]["raw"]["parents"] == parents
+        assert [v["unit"] for v in rows[k]["raw"]["inputs"]] == (
+            ["mmol/L"] if len(parents) == 3 else []
+        ) + ["nmol/L", "mg/dL"]
+    assert len({(d["year"], d.get("tg"), d.get("mass_factor")) for d in data["estimates"]}) == len(
+        data["estimates"]
+    )
+    current = rows[7605]["result"]
+    assert current["definition"].startswith("11.65 × TG + 0.215 × Lp(a) + 0.736 × ApoB.")
+    assert rows[7606]["result"]["definition"].startswith("(20 × ApoB + 6 × Lp(a)) / 20.")
+    assert current["decisions"][9]["source"] == "https://doi.org/10.1093/eurjpc/zwag547"
+    availability = current["availability"]
+    assert all(not r["available"] and r["total"] == 0 for r in availability["by_sex"])
+    phase1, phase2 = availability["nhanes_iii"]["by_phase"]
+    assert phase1[0] > 0 == phase2[0] and phase1[1] == 0 < phase2[1]
+    assert {r["raw"]: r["choices"][0]["metric"] for r in early["aliases"]} == {
+        12044: 1235,
+        12045: 97,
+        12046: 99,
+        12047: 7615,
+    }
+
+
 def selection_checks(early, r):
     assert set(early["active_sources"]) == ACTIVE and len(ACTIVE) == 101
     assert {x["metric"] for x in early["assessments"] if BEACHBODY in x["matched_pages"]} == {447}
     (estimate,) = [x for x in early["new"] if x["raw"]["urls"] == [BEACHBODY]]
     assert estimate["raw"]["parents"] == [447] and estimate["result"]["exit"] == 2
     pairs = {int(k): set(map(tuple, x["pairs"])) for k, x in r["steps"].items()}
+    lipid_checks(early, pairs[11])
     devices = {
         row["result"]["metric"]: row["result"]
         for row in early["new"]

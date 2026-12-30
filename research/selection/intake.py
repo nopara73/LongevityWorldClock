@@ -11,6 +11,7 @@ from paper.research import catalogue
 from research import guidelines
 from research.review import digest
 
+from . import rwapob
 from .corpus import ACTIVE, ALSO, BEACHBODY, BHF, HERE, profiles, rows
 from .inbody import estimates
 from .reviewer import read
@@ -71,7 +72,9 @@ def additions(c):
             if step == 9 and allow:
                 gates[8]["doc"] = page.get("doc", 78)
         c["metrics"][k] = dict(**item, exit=r["loss"] - 1, decisions=gates)
-    return records + list(estimates(c))
+    records.extend(estimates(c))
+    lipids, aliases = rwapob.additions(c)
+    return records + lipids, aliases
 
 
 def intake(tests):
@@ -79,7 +82,7 @@ def intake(tests):
     guidelines.discoveries(c)
     guidelines.assessments(c)
     register(c)
-    discovered = additions(c)
+    discovered, aliases = additions(c)
     current = {k for k, m in c["metrics"].items() if m["exit"] != 1}
     counts = [sum("family" not in r for r in c["raw"].values()), len(current)]
     states = []
@@ -138,6 +141,7 @@ def intake(tests):
         basis=digest(decisions),
         assessments=states,
         new=entries,
+        aliases=aliases,
     )
 
 

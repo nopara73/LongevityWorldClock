@@ -48,7 +48,9 @@ def paths(c):
         if stop == 11:
             a = m["availability"]
             if m["exit"] == 10:
-                steps.append(note(a["note"], a.get("source")))
+                steps.append(
+                    note(a["note"], a.get("evidence"), a.get("source"), a.get("reference"))
+                )
             else:
                 steps.append(
                     note(
@@ -78,6 +80,7 @@ def paths(c):
             for k in dict.fromkeys(
                 [
                     *res.get("metrics", []),
+                    *(r["parents"] if "inputs" in r else ()),
                     *reports.get(i, []),
                     *(v.get("metric") for v in references),
                 ]

@@ -4,7 +4,7 @@ from collections import Counter
 
 from research.guidelines import BOOK
 
-from . import guide
+from . import guide, rwapob
 from .corpus import BEACHBODY, BHF, HERE, profiles, rows
 from .reviewer import read
 
@@ -16,6 +16,65 @@ def table(header, records):
         "| " + " | ".join(header) + " |",
         "|" + "---|" * len(header),
         *["| " + " | ".join(str(v) for v in row) + " |" for row in records],
+        "",
+    ]
+
+
+def lipid_evidence(early):
+    data = read("rwapob.json")
+    urls = data["sources"]
+    results = {d["result"]["metric"]: d["result"] for d in early["new"]}
+
+    def link(k):
+        return f"[{results[k]['name']}]({SITE}#m{k})"
+
+    review = data["review"]
+    participants = sum(review["participants"].values())
+    phases = data["linkage"]["nhanes_iii"]["by_phase"]
+    cohorts = [
+        "UK Biobank",
+        "MESA",
+        "Framingham Offspring",
+        "SCAPIS",
+        "ARIC",
+        "CARDIA",
+        "China Kadoorie Biobank",
+    ]
+    access = " · ".join(f"[{study}]({urls[study]})" for study in cohorts)
+    rows = []
+    for row in data["estimates"] + data["related"]:
+        k = row["metric"]
+        rows.append([f"[{row['raw']}]({SITE}#raw{row['raw']})", link(k), results[k]["exit"] + 1])
+    return [
+        "## Risk-weighted ApoB",
+        "",
+        f"Could we test whether {link(7605)} predicts how long people live? The published studies report coronary events. For our own test we needed each person’s blood results, age, sex, vital status and follow-up time. We could not obtain that combination for either sex.",
+        "",
+        f"**Two equations.** Use measured [ApoB]({SITE}#m98) in mg/dL, [lipoprotein(a), or Lp(a)]({SITE}#m99) in nmol/L and [triglycerides (TG)]({SITE}#m1235) in mmol/L from the same draw. Both scores have nominal units of mg/dL.",
+        "",
+        f"- [Rehman et al. (2026)]({urls['2026']}) calculate **{rwapob.FORMULA[2026]}**. They developed the equation on nonfasting samples and also applied it to fasting samples.",
+        f"- [Rehman and Tudrej (2024)]({urls['2024_text']}) calculate **{rwapob.FORMULA[2024]}**. Their conversion assumes 20 nmol/L of ApoB per mg/dL. The two inputs cannot identify a difference in triglycerides.",
+        "",
+        "For example, take two people with Lp(a) of 50 nmol/L. The first has ApoB of 80 mg/dL and triglycerides of 2 mmol/L. The second has ApoB of 85 mg/dL and triglycerides of 1 mmol/L. The earlier equation gives 95 and 100. The later one reverses their order, giving 92.93 and 84.96.",
+        "",
+        f"**What we could measure.** With Lp(a) fixed, [changes in ApoB and triglycerides]({urls['change']}) can still change the score. A [sample report]({urls['panel']}) shows all three to the nearest whole unit. [Multiply triglycerides in mg/dL by 0.01129]({urls['tg_units']}) to get mmol/L. ApoB and Lp(a) may need separate orders. Local access to an Lp(a) particle assay varies.",
+        "",
+        f"An [Lp(a) mass result]({urls['mass_panel']}) in mg/dL has [no universal conversion]({urls['lp_units']}) to nmol/L. The 2026 paper used a factor of 2.2 in Framingham and SCAPIS. The [China Health and Nutrition Survey analysis]({urls['chns']}) tried 2.0, 2.2 and 2.5 in both equations. These assumptions change the relative weight of Lp(a). We screened each variant separately.",
+        "",
+        f"**Step 9.** Of the {len(early['active_sources'])} accessible sources, only [Longevity Tools]({urls['profile']}) advised calculating risk-weighted ApoB (source 78, S-ApoB, line 62). We used the [linked calculator]({urls['calculator']}) to identify the three inputs. It specifies Lp(a) in nmol/L and leaves fasting status open. We found no advice to use the two-input equation, a fixed multiplier for Lp(a) mass or the separate component calculations and ratios below.",
+        "",
+        f"**Step 10.** [Rehman and Björnson]({urls['meta']}) pooled associations with coronary events across five cohorts using random effects ({participants:,} participants, {review['coronary_events']:,} events). The [abstract]({urls['meta_abstract']}) and supplementary Tables S1 and S5 identify the three-input score and the pooling method. The full article required access. We could not recheck the numerical coefficients there or verify a pooled result specific to a fasting-only protocol.",
+        "",
+        f"**Step 11.** In [NHANES III]({urls['nhanes']}), {phases[0][0]:,} people had ApoB (ABP, phase 1) and {phases[1][1]:,} had Lp(a) mass (LPP, phase 2). No one had both, even before age and follow-up restrictions. We found no matching combination in the other [study files](../../docs/surveys.md#databases) or the [continuous NHANES laboratory catalogue]({urls['continuous']}).",
+        "",
+        "Other cohorts did measure all three together. The original study and the meta-analysis overlap in MESA and Framingham. Individual access requires a request or approval. We did not request restricted data.",
+        "",
+        access,
+        "",
+        f"The [Singapore hospital cohort]({urls['Singapore']}) recorded deaths but published group results and a recruitment diagram. The [GAELp(a) registry report]({urls['registry']}) compared rankings. Neither supplied linked individual follow-up. Searches of Dryad, Figshare, PhysioNet and Zenodo also yielded no usable file. This leaves the all-cause mortality question open.",
+        "",
+        *table(["Inventory ID", "Calculation", "First exclusion"], rows),
+        f"We linked fixed multiples of [routine]({SITE}#raw12044) and [fasting]({SITE}#raw12045) triglycerides to their respective inputs. [Lp(a)-ApoB]({SITE}#raw12046) counts one ApoB per particle. The two [2024 risk shares]({SITE}#raw12047) determine each other exactly. Each pair counts once. [Source and search record](rwapob.json) · [Reproduce the checks](reproduce.md#risk-weighted-apob)",
         "",
     ]
 
@@ -200,7 +259,7 @@ def report(data):
         "",
         f"We checked the recommendations against the {counts[7]} accessible measurements. The raw skinfold already qualified. Beachbody’s separate body-fat estimate uses age and leaves at Step 3. [The full inventory counts](sources.md#screening-counts) include it.",
         "",
-        f"We added [the InBody estimates](sources.md#inbody) to the inventory. The data search now covers {counts[9]} measurements, including {len(leads)} InBody estimates of body fat. We could not pair those readings with individual follow-up. The {t['11']['count'][2]} biomarkers entering the mortality tests are unchanged.",
+        f"Of {counts[9]} measurements that reached the data search, {t['11']['count'][2]} had usable individual follow-up. We could not obtain that link for [risk-weighted ApoB](sources.md#risk-weighted-apob) or for {len(leads)} [InBody estimates of body fat](sources.md#inbody).",
         "",
         "## Screening history",
         "",
@@ -458,6 +517,7 @@ def report(data):
             for d in rows(HERE / "discoveries.jsonl")
         ],
     )
+    source += lipid_evidence(early)
     devices = read("inbody.json")
     clinic = guide.current().catalogue["docs"][24]["url"]
     source += [

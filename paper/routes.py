@@ -76,8 +76,8 @@ def report(study, c, link):
     return "\n\n".join(out)
 
 
-def estimates(c, link, screening, eligible=None):
-    groups = lines("estimators")
+def estimates(c, link, screening, eligible=None, *, extra=()):
+    groups = [*lines("estimators"), *extra]
     total = sum(len(g["estimates"]) for g in groups)
     out = [
         "# Same name, different estimates",

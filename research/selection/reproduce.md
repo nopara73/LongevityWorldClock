@@ -16,6 +16,14 @@ python -m research.selection.verify
 
 Open `output/selection/index.html` in a browser. The file works offline. Checks include the fast solver against dense covariance calculations, the constrained fit against enumerating every split on small examples, the source register and screening identities, the Step 12 multiplicity calculations, the geometry of every stored score, each frozen request against both responses and both Step 14 correction families. The input tests use the per-protocol statistics in [the released paired observations summary](../../studies/variation/step14.jsonl). The public replay requires neither model access nor participant data.
 
+## Risk-weighted ApoB
+
+The [source record](rwapob.json) lists the two published equations’ protocols, the alternative assumptions about Lp(a) mass, the related readings and the aliases. [Replay the early decisions](rwapob.py) with the same selection commands as for the other discoveries. The [inventory and decisions](entry.json) include the raw and measurement IDs, units, inputs, sources and both sex-specific availability checks. The public replay uses aggregate counts.
+
+To repeat the private search, first verify the [original library](../reproduce.md) and [extensions](#evidence-files). The S-ApoB profile in source 78 contains the recommendation. Use its link only to identify the calculation. The separate private copy in `local/guidelines/extended-78/RW-ApoB.txt` starts with the calculator URL followed by numbered rendered lines 0–200, with LF endings. Save the [meta-analysis supplement](https://doi.org/10.1093/eurjpc/zwag547) unchanged as `local/zwag547_supplementary_data.docx`. The source record gives the checksums and access limits.
+
+With the [study files](../../docs/reproduce.md#rebuild-from-the-public-sources) in place, run `python -m research.selection.rwapob_audit` from the repository root. Inspect the matched passages and laboratory fields. This search covers dictionaries and headings, including the first ten rows of each workbook sheet, so cryptic or unlabelled fields can escape it. For NHANES III the replay checks the full laboratory file by person and phase, removes missing codes and repeats the overlap check by sex after linking age at examination and mortality follow-up. Public repositories and access terms can change. See [the cohort search](sources.md#risk-weighted-apob) for the limits of this result.
+
 ## Reconstruct the hazard ratios
 
 With the same development files and `LWC_DATA` as below, write a fresh aggregate file to an unused path.
