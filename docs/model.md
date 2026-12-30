@@ -31,8 +31,8 @@ The first two columns use the internal test. The last two use later US surveys. 
 | Root mean square | 0.6271 | 0.6159 | 0.6807 | 0.6731 |
 | Average rarity of adverse scores | 0.6393 | 0.6263 | 0.6853 | 0.6942 |
 | Overlap discount alone | 0.6370 | 0.6257 | 0.6923 | 0.7072 |
-| Calibration alone | 0.6400 | 0.6256 | 0.6859 | 0.6986 |
-| **Calibration and overlap discount** | 0.6391 | 0.6287 | 0.6940 | 0.7129 |
+| Calibration alone | 0.6383 | 0.6267 | 0.6881 | 0.7066 |
+| **Calibration and overlap discount** | 0.6370 | 0.6287 | 0.6985 | 0.7167 |
 | Cox regression | 0.6357 | 0.6268 | 0.6816 | 0.7130 |
 | Principal components + Cox | 0.6340 | 0.6268 | 0.6779 | 0.7130 |
 | Multiple factor analysis + Cox | 0.6353 | 0.6268 | 0.6746 | 0.7130 |

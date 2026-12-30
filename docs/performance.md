@@ -14,10 +14,10 @@ We reserved people within the contributing studies and set aside the 2015–18 U
 
 | Panel | Test | People | Deaths | Terms observed | C-index (95% CI) |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Men | Internal | 13,443 | 3,610 | 51.4% | 0.6391 (0.6158–0.6618) |
-| Women | Internal | 15,006 | 2,907 | 51.1% | 0.6287 (0.6045–0.6523) |
-| Men | Later | 4,795 | 162 | 64.7% | 0.6940 (0.5983–0.7755) |
-| Women | Later | 5,158 | 81 | 69.0% | 0.7129 (0.5516–0.8336) |
+| Men | Internal | 13,443 | 3,610 | 51.4% | 0.6370 (0.6127–0.6606) |
+| Women | Internal | 15,006 | 2,907 | 51.1% | 0.6287 (0.6048–0.6520) |
+| Men | Later | 4,795 | 162 | 64.7% | 0.6985 (0.6037–0.7790) |
+| Women | Later | 5,158 | 81 | 69.0% | 0.7167 (0.5552–0.8368) |
 
 ![C-index on the two test samples](assets/step-21.svg)
 

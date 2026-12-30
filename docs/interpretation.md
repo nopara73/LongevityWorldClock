@@ -2,7 +2,7 @@
 
 The score ranks mortality risk in comparisons adjusted for age. The number in years describes where that score sits in the reference population. Neither tells you how long you will live or how much longer you would live after changing a result.
 
-**Young adults.** For 18–19-year-olds the median reading was 49.9 years in men and 48.1 in women. A large gap between the displayed number and your calendar age need not mean unusually poor health. The [annual results](reference.md) show substantial compression even beyond age 20.
+**Young adults.** For 18–19-year-olds the median reading was 51.1 years in men and 49.1 in women. A large gap between the displayed number and your calendar age need not mean unusually poor health. The [annual results](reference.md) show substantial compression even beyond age 20.
 
 **Older adults.** The conversion projects beyond age 79. It assumes the median score continues rising at the same rate. Extreme readings can move a result far beyond observed ages.
 

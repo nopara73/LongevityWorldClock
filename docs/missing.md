@@ -14,15 +14,15 @@ Here are three possible results for the other hand. The curve gives each sum a c
 
 | Other hand | Two hands | Combined grip contribution |
 | --- | ---: | ---: |
-| 20 kgf | 70 kgf | 0.006197 |
-| 30 kgf | 80 kgf | 0.001295 |
-| 40 kgf | 90 kgf | 0.000009 |
+| 30 kgf | 80 kgf | 0.0006523 |
+| 40 kgf | 90 kgf | 0.0000044 |
+| 50 kgf | 100 kgf | 0.0000000 |
 
 ### Average the contributions
 
-We give likely readings more weight. A curve can bend, so looking up one average reading can give a different answer from averaging the scores of the possible readings.
+We average the contributions across the whole range of possible readings, giving more weight to likely results. The order matters. On a U-shaped curve, two readings can both score poorly even if their average sits at the best point.
 
-For this man the estimated contribution of combined grip is **0.000001**. With the second hand actually measured at 40 kgf, we’d use **0.000009** instead.
+For this man the estimated contribution of combined grip is **0.0000007**. With the second hand actually measured at 40 kgf, we’d use **0.0000044** instead.
 
 We repeat that calculation for each missing biomarker. We use the readings available to us, without asking for the person’s age or how long they lived. The statistical model estimates missing terms together but cannot guarantee every reconstructed combination is physically exact.
 

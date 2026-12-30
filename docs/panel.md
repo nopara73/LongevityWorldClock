@@ -16,12 +16,12 @@ The individual mortality curves had already been learned from the development sa
 
 ### Measure the gain over chance
 
-For men the full score reached 0.6527. Random guessing gives 0.5000. Keeping 95% of the gain means reaching **0.50 + 0.95 × (0.6527 − 0.50) = 0.6451**.
+For men the full score reached 0.6532. Random guessing gives 0.5000. Keeping 95% of the gain means reaching **0.50 + 0.95 × (0.6532 − 0.50) = 0.6455**.
 
 | Panel | Full C-index | Goal | First length | C-index there |
 | --- | ---: | ---: | ---: | ---: |
-| Men | 0.6527 | 0.6451 | 28 | 0.6461 |
-| Women | 0.6506 | 0.6431 | 22 | 0.6451 |
+| Men | 0.6532 | 0.6455 | 26 | 0.6459 |
+| Women | 0.6514 | 0.6438 | 19 | 0.6447 |
 
 This is the first crossing along the tested order. A different combination could do better. We kept the same people in every comparison, including people missing all the requested tests. They receive a common estimate in this exercise. The calculator requires at least one usable result.
 

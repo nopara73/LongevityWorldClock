@@ -1,6 +1,6 @@
 # Men · 43 readings and 45 curves
 
-The [calculator](https://nopara73.github.io/LongevityWorldClock/?sex=men) uses this fictional profile for **Load example**. Its score is **0.067333**, equivalent to **20.2 reference years**.
+The [calculator](https://nopara73.github.io/LongevityWorldClock/?sex=men) uses this fictional profile for **Load example**. Its score is **0.057236**, equivalent to **19.6 reference years**.
 
 ## Input readings
 
@@ -61,61 +61,61 @@ The [calculator](https://nopara73.github.io/LongevityWorldClock/?sex=men) uses t
 
 ## How the curves add up
 
-Each link opens the curve. Multiply its annualized score by its multiplier and its discount, then divide by the sum of all discounts (26.451965). Add the final column before rounding.
+Each link opens the curve. “Pairs” counts the training comparisons in which both people had the measurement. We used those pairs to learn the multiplier. Multiply the annualized score by the multiplier and discount, then divide by the sum of all discounts (26.451965). Add the final column before rounding.
 
-| Biomarker | Reading | Unit | Annualized | Multiplier | Discount | Contribution |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| [Systolic blood pressure (resting mean)](https://nopara73.github.io/LongevityWorldClock/curves/#m7) | 122 | mmHg | 0.04854 | 0.02129706 | 0.69802 | 0.0000273 |
-| [Diastolic blood pressure (resting mean)](https://nopara73.github.io/LongevityWorldClock/curves/#m8) | 76 | mmHg | 0.01891 | 0.01747879 | 0.75151 | 0.0000094 |
-| [Resting heart rate](https://nopara73.github.io/LongevityWorldClock/curves/#m9) | 67 | beats/min | 7.39566 | 0.03484548 | 0.74482 | 0.0072563 |
-| [Hip circumference](https://nopara73.github.io/LongevityWorldClock/curves/#m21) | 99 | cm | 1.47208 | 0.03218383 | 0.35660 | 0.0006387 |
-| [Mid-upper arm circumference](https://nopara73.github.io/LongevityWorldClock/curves/#m28) | 32 | cm | 1.35883 | 0.02003748 | 0.30903 | 0.0003181 |
-| [Mid-thigh circumference](https://nopara73.github.io/LongevityWorldClock/curves/#m29) | 54 | cm | 0.19819 | 0.02976627 | 0.31345 | 0.0000699 |
-| [Maximum handgrip strength](https://nopara73.github.io/LongevityWorldClock/curves/#m53) | 50 | kgf | 0.00000 | 0.06977309 | 0.27660 | 0.0000000 |
-| [Forced expiratory volume in one second (FEV₁, best baseline value)](https://nopara73.github.io/LongevityWorldClock/curves/#m81) | 3.5 | L | 11.38291 | 0.01702051 | 0.25770 | 0.0018875 |
-| [Forced vital capacity (best baseline value)](https://nopara73.github.io/LongevityWorldClock/curves/#m82) | 4.5 | L | 8.99216 | 0.0203345 | 0.27484 | 0.0018999 |
-| [Peak expiratory flow before bronchodilator](https://nopara73.github.io/LongevityWorldClock/curves/#m84) | 505 | L/min | 3.46688 | 0.03134538 | 0.33964 | 0.0013953 |
-| [Hemoglobin A1c](https://nopara73.github.io/LongevityWorldClock/curves/#m87) | 5.4 | % | 0.00003 | 0.03388071 | 0.49619 | 0.0000000 |
-| [HDL cholesterol](https://nopara73.github.io/LongevityWorldClock/curves/#m94) | 53 | mg/dL | 0.45477 | 0.01813177 | 0.91608 | 0.0002856 |
-| [Hemoglobin](https://nopara73.github.io/LongevityWorldClock/curves/#m100) | 14.8 | g/dL | 0.01709 | 0.01870803 | 0.34810 | 0.0000042 |
-| [Hematocrit](https://nopara73.github.io/LongevityWorldClock/curves/#m101) | 44 | % | 0.12418 | 0.01958039 | 0.34723 | 0.0000319 |
-| [Red blood cell count](https://nopara73.github.io/LongevityWorldClock/curves/#m102) | 4.9 | million/µL | 0.43365 | 0.02083599 | 0.40867 | 0.0001396 |
-| [Red cell distribution width (RDW-CV)](https://nopara73.github.io/LongevityWorldClock/curves/#m106) | 13.3 | % | 11.41262 | 0.02665607 | 0.47345 | 0.0054450 |
-| [Platelet count](https://nopara73.github.io/LongevityWorldClock/curves/#m107) | 248 | 10³/µL | 0.40451 | 0.01729716 | 0.83851 | 0.0002218 |
-| [Serum creatinine](https://nopara73.github.io/LongevityWorldClock/curves/#m109) | 0.92 | mg/dL | 0.40746 | 0.02070446 | 0.55530 | 0.0001771 |
-| [Blood urea nitrogen](https://nopara73.github.io/LongevityWorldClock/curves/#m110) | 16 | mg/dL | 0.09296 | 0.02173021 | 0.60729 | 0.0000464 |
-| [Serum potassium](https://nopara73.github.io/LongevityWorldClock/curves/#m112) | 4.2 | mmol/L | 2.37602 | 0.02518667 | 0.85768 | 0.0019404 |
-| [Serum chloride](https://nopara73.github.io/LongevityWorldClock/curves/#m113) | 103 | mmol/L | 0.16730 | 0.02215112 | 0.77762 | 0.0001089 |
-| [Spot urine albumin-to-creatinine ratio](https://nopara73.github.io/LongevityWorldClock/curves/#m118) | 4.8 | mg/g | 0.74814 | 0.03195571 | 0.52349 | 0.0004731 |
-| [Alkaline phosphatase](https://nopara73.github.io/LongevityWorldClock/curves/#m121) | 76 | U/L | 3.98593 | 0.03161592 | 0.71258 | 0.0033948 |
-| [Total bilirubin](https://nopara73.github.io/LongevityWorldClock/curves/#m122) | 0.6 | mg/dL | 0.68176 | 0.03540766 | 0.85269 | 0.0007782 |
-| [Serum albumin](https://nopara73.github.io/LongevityWorldClock/curves/#m123) | 4.3 | g/dL | 0.42526 | 0.02586403 | 0.51912 | 0.0002159 |
-| [Total serum protein](https://nopara73.github.io/LongevityWorldClock/curves/#m124) | 7 | g/dL | 0.05395 | 0.0347792 | 0.82924 | 0.0000588 |
-| [Ferritin](https://nopara73.github.io/LongevityWorldClock/curves/#m126) | 91 | ng/mL | 1.52320 | 0.02370617 | 0.91426 | 0.0012480 |
-| [Serum iron](https://nopara73.github.io/LongevityWorldClock/curves/#m127) | 90 | µg/dL | 1.45240 | 0.02534375 | 0.43155 | 0.0006005 |
-| [Total iron-binding capacity](https://nopara73.github.io/LongevityWorldClock/curves/#m128) | 300 | µg/dL | 1.85281 | 0.020822 | 0.86249 | 0.0012579 |
-| [Transferrin saturation](https://nopara73.github.io/LongevityWorldClock/curves/#m129) | 30 | % | 0.00278 | 0.0304876 | 0.46435 | 0.0000015 |
-| [Vitamin B12](https://nopara73.github.io/LongevityWorldClock/curves/#m131) | 410 | pg/mL | 0.04602 | 0.01972584 | 0.92524 | 0.0000318 |
-| [Serum folate](https://nopara73.github.io/LongevityWorldClock/curves/#m132) | 26 | nmol/L | 7.95462 | 0.03431384 | 0.92035 | 0.0094969 |
-| [Simple visual reaction time](https://nopara73.github.io/LongevityWorldClock/curves/#m165) | 250 | ms | 9.95753 | 0.07460113 | 0.64045 | 0.0179857 |
-| [Triceps skinfold thickness](https://nopara73.github.io/LongevityWorldClock/curves/#m474) | 14 | mm | 0.01199 | 0.03302535 | 0.53107 | 0.0000079 |
-| [Serum C-peptide](https://nopara73.github.io/LongevityWorldClock/curves/#m847) | 0.7 | nmol/L | 0.01610 | 0.04794074 | 0.51989 | 0.0000152 |
-| [Serum phosphorus](https://nopara73.github.io/LongevityWorldClock/curves/#m850) | 3.5 | mg/dL | 1.44099 | 0.04069085 | 0.93434 | 0.0020711 |
-| [Serum uric acid](https://nopara73.github.io/LongevityWorldClock/curves/#m864) | 5.8 | mg/dL | 0.04557 | 0.01889252 | 0.78990 | 0.0000257 |
-| [Random blood glucose](https://nopara73.github.io/LongevityWorldClock/curves/#m958) | 104 | mg/dL | 3.22237 | 0.03252973 | 0.54398 | 0.0021556 |
-| [Total blood homocysteine](https://nopara73.github.io/LongevityWorldClock/curves/#m960) | 10 | µmol/L | 2.81504 | 0.02325991 | 0.62579 | 0.0015490 |
-| [Absolute lymphocyte count](https://nopara73.github.io/LongevityWorldClock/curves/#m972) | 1.8 | 10³/µL | 0.00490 | 0.02525982 | 0.70787 | 0.0000033 |
-| [Lymphocyte percentage](https://nopara73.github.io/LongevityWorldClock/curves/#m1022) | 30 | % | 0.67016 | 0.02503189 | 0.65008 | 0.0004123 |
-| [C-reactive protein (CRP)](https://nopara73.github.io/LongevityWorldClock/curves/#m1125) | 1.2 | mg/L | 2.09645 | 0.02982294 | 0.48638 | 0.0011496 |
-| [Spot urine albumin concentration](https://nopara73.github.io/LongevityWorldClock/curves/#m1239) | 6 | mg/L | 2.35163 | 0.02878922 | 0.44897 | 0.0011491 |
-| [Mid-arm muscle circumference (skinfold-corrected)](https://nopara73.github.io/LongevityWorldClock/curves/#m6628) | 27.602 | cm | 5.24303 | 0.01769715 | 0.38164 | 0.0013387 |
-| [Combined handgrip strength (sum of both hand maxima)](https://nopara73.github.io/LongevityWorldClock/curves/#m7074) | 90 | kgf | 0.00662 | 0.1202348 | 0.28793 | 0.0000087 |
+| Biomarker | Reading | Unit | Annualized | Pairs | Multiplier | Discount | Contribution |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| [Systolic blood pressure (resting mean)](https://nopara73.github.io/LongevityWorldClock/curves/#m7) | 122 | mmHg | 0.04854 | 13,713,531 | 0.0193655 | 0.69802 | 0.0000248 |
+| [Diastolic blood pressure (resting mean)](https://nopara73.github.io/LongevityWorldClock/curves/#m8) | 76 | mmHg | 0.01891 | 13,652,439 | 0.01672 | 0.75151 | 0.0000090 |
+| [Resting heart rate](https://nopara73.github.io/LongevityWorldClock/curves/#m9) | 67 | beats/min | 7.39566 | 12,731,009 | 0.03265825 | 0.74482 | 0.0068008 |
+| [Hip circumference](https://nopara73.github.io/LongevityWorldClock/curves/#m21) | 99 | cm | 1.47208 | 7,551,751 | 0.0297404 | 0.35660 | 0.0005902 |
+| [Mid-upper arm circumference](https://nopara73.github.io/LongevityWorldClock/curves/#m28) | 32 | cm | 1.35883 | 17,553,692 | 0.02015707 | 0.30903 | 0.0003200 |
+| [Mid-thigh circumference](https://nopara73.github.io/LongevityWorldClock/curves/#m29) | 54 | cm | 0.19819 | 8,814,827 | 0.02718592 | 0.31345 | 0.0000638 |
+| [Maximum handgrip strength](https://nopara73.github.io/LongevityWorldClock/curves/#m53) | 50 | kgf | 0.00000 | 503,443 | 0.03281738 | 0.27660 | 0.0000000 |
+| [Forced expiratory volume in one second (FEV₁, best baseline value)](https://nopara73.github.io/LongevityWorldClock/curves/#m81) | 3.5 | L | 11.38291 | 7,382,695 | 0.01290005 | 0.25770 | 0.0014305 |
+| [Forced vital capacity (best baseline value)](https://nopara73.github.io/LongevityWorldClock/curves/#m82) | 4.5 | L | 8.99216 | 7,326,346 | 0.01434705 | 0.27484 | 0.0013405 |
+| [Peak expiratory flow before bronchodilator](https://nopara73.github.io/LongevityWorldClock/curves/#m84) | 505 | L/min | 3.46688 | 7,401,918 | 0.02234949 | 0.33964 | 0.0009949 |
+| [Hemoglobin A1c](https://nopara73.github.io/LongevityWorldClock/curves/#m87) | 5.4 | % | 0.00003 | 10,422,053 | 0.03126123 | 0.49619 | 0.0000000 |
+| [HDL cholesterol](https://nopara73.github.io/LongevityWorldClock/curves/#m94) | 53 | mg/dL | 0.45477 | 11,599,360 | 0.01610987 | 0.91608 | 0.0002537 |
+| [Hemoglobin](https://nopara73.github.io/LongevityWorldClock/curves/#m100) | 14.8 | g/dL | 0.01709 | 16,771,774 | 0.01849849 | 0.34810 | 0.0000042 |
+| [Hematocrit](https://nopara73.github.io/LongevityWorldClock/curves/#m101) | 44 | % | 0.12418 | 16,806,994 | 0.01890536 | 0.34723 | 0.0000308 |
+| [Red blood cell count](https://nopara73.github.io/LongevityWorldClock/curves/#m102) | 4.9 | million/µL | 0.43365 | 14,997,234 | 0.02039242 | 0.40867 | 0.0001366 |
+| [Red cell distribution width (RDW-CV)](https://nopara73.github.io/LongevityWorldClock/curves/#m106) | 13.3 | % | 11.41262 | 10,103,930 | 0.02464088 | 0.47345 | 0.0050334 |
+| [Platelet count](https://nopara73.github.io/LongevityWorldClock/curves/#m107) | 248 | 10³/µL | 0.40451 | 10,102,271 | 0.01794943 | 0.83851 | 0.0002302 |
+| [Serum creatinine](https://nopara73.github.io/LongevityWorldClock/curves/#m109) | 0.92 | mg/dL | 0.40746 | 11,272,795 | 0.02274375 | 0.55530 | 0.0001945 |
+| [Blood urea nitrogen](https://nopara73.github.io/LongevityWorldClock/curves/#m110) | 16 | mg/dL | 0.09296 | 9,977,364 | 0.02094887 | 0.60729 | 0.0000447 |
+| [Serum potassium](https://nopara73.github.io/LongevityWorldClock/curves/#m112) | 4.2 | mmol/L | 2.37602 | 10,015,092 | 0.02571257 | 0.85768 | 0.0019809 |
+| [Serum chloride](https://nopara73.github.io/LongevityWorldClock/curves/#m113) | 103 | mmol/L | 0.16730 | 9,788,429 | 0.02041145 | 0.77762 | 0.0001004 |
+| [Spot urine albumin-to-creatinine ratio](https://nopara73.github.io/LongevityWorldClock/curves/#m118) | 4.8 | mg/g | 0.74814 | 10,229,130 | 0.02878479 | 0.52349 | 0.0004262 |
+| [Alkaline phosphatase](https://nopara73.github.io/LongevityWorldClock/curves/#m121) | 76 | U/L | 3.98593 | 9,791,117 | 0.02820583 | 0.71258 | 0.0030286 |
+| [Total bilirubin](https://nopara73.github.io/LongevityWorldClock/curves/#m122) | 0.6 | mg/dL | 0.68176 | 9,787,072 | 0.03159522 | 0.85269 | 0.0006944 |
+| [Serum albumin](https://nopara73.github.io/LongevityWorldClock/curves/#m123) | 4.3 | g/dL | 0.42526 | 14,789,788 | 0.02467445 | 0.51912 | 0.0002059 |
+| [Total serum protein](https://nopara73.github.io/LongevityWorldClock/curves/#m124) | 7 | g/dL | 0.05395 | 12,762,738 | 0.03653243 | 0.82924 | 0.0000618 |
+| [Ferritin](https://nopara73.github.io/LongevityWorldClock/curves/#m126) | 91 | ng/mL | 1.52320 | 8,455,851 | 0.02246634 | 0.91426 | 0.0011828 |
+| [Serum iron](https://nopara73.github.io/LongevityWorldClock/curves/#m127) | 90 | µg/dL | 1.45240 | 14,006,624 | 0.02262664 | 0.43155 | 0.0005361 |
+| [Total iron-binding capacity](https://nopara73.github.io/LongevityWorldClock/curves/#m128) | 300 | µg/dL | 1.85281 | 12,620,265 | 0.01968533 | 0.86249 | 0.0011892 |
+| [Transferrin saturation](https://nopara73.github.io/LongevityWorldClock/curves/#m129) | 30 | % | 0.00278 | 12,442,863 | 0.02657521 | 0.46435 | 0.0000013 |
+| [Vitamin B12](https://nopara73.github.io/LongevityWorldClock/curves/#m131) | 410 | pg/mL | 0.04602 | 3,403,804 | 0.01690477 | 0.92524 | 0.0000272 |
+| [Serum folate](https://nopara73.github.io/LongevityWorldClock/curves/#m132) | 26 | nmol/L | 7.95462 | 10,141,756 | 0.03855568 | 0.92035 | 0.0106709 |
+| [Simple visual reaction time](https://nopara73.github.io/LongevityWorldClock/curves/#m165) | 250 | ms | 9.95753 | 511,265 | 0.04433013 | 0.64045 | 0.0106876 |
+| [Triceps skinfold thickness](https://nopara73.github.io/LongevityWorldClock/curves/#m474) | 14 | mm | 0.01199 | 16,806,368 | 0.03181964 | 0.53107 | 0.0000077 |
+| [Serum C-peptide](https://nopara73.github.io/LongevityWorldClock/curves/#m847) | 0.7 | nmol/L | 0.01610 | 1,696,969 | 0.03137127 | 0.51989 | 0.0000099 |
+| [Serum phosphorus](https://nopara73.github.io/LongevityWorldClock/curves/#m850) | 3.5 | mg/dL | 1.44099 | 10,775,863 | 0.04311019 | 0.93434 | 0.0021943 |
+| [Serum uric acid](https://nopara73.github.io/LongevityWorldClock/curves/#m864) | 5.8 | mg/dL | 0.04557 | 10,976,948 | 0.0182125 | 0.78990 | 0.0000248 |
+| [Random blood glucose](https://nopara73.github.io/LongevityWorldClock/curves/#m958) | 104 | mg/dL | 3.22237 | 9,907,822 | 0.03057984 | 0.54398 | 0.0020264 |
+| [Total blood homocysteine](https://nopara73.github.io/LongevityWorldClock/curves/#m960) | 10 | µmol/L | 2.81504 | 2,804,584 | 0.01515979 | 0.62579 | 0.0010096 |
+| [Absolute lymphocyte count](https://nopara73.github.io/LongevityWorldClock/curves/#m972) | 1.8 | 10³/µL | 0.00490 | 10,187,228 | 0.0278419 | 0.70787 | 0.0000036 |
+| [Lymphocyte percentage](https://nopara73.github.io/LongevityWorldClock/curves/#m1022) | 30 | % | 0.67016 | 10,187,507 | 0.02413628 | 0.65008 | 0.0003975 |
+| [C-reactive protein (CRP)](https://nopara73.github.io/LongevityWorldClock/curves/#m1125) | 1.2 | mg/L | 2.09645 | 3,088,818 | 0.02213242 | 0.48638 | 0.0008532 |
+| [Spot urine albumin concentration](https://nopara73.github.io/LongevityWorldClock/curves/#m1239) | 6 | mg/L | 2.35163 | 10,252,030 | 0.02728131 | 0.44897 | 0.0010889 |
+| [Mid-arm muscle circumference (skinfold-corrected)](https://nopara73.github.io/LongevityWorldClock/curves/#m6628) | 27.602 | cm | 5.24303 | 16,763,453 | 0.01744394 | 0.38164 | 0.0013195 |
+| [Combined handgrip strength (sum of both hand maxima)](https://nopara73.github.io/LongevityWorldClock/curves/#m7074) | 90 | kgf | 0.00662 | 308,857 | 0.06055991 | 0.28793 | 0.0000044 |
 
-The contributions sum to **0.067333**. See [how we handle missing readings](missing.md).
+The contributions sum to **0.057236**. See [how we handle missing readings](missing.md).
 
 ## From the score to years
 
-The [reference table](../studies/scoring/men.json) gives 20.1377 years at a score of 0.0670 and 20.2478 years at 0.0675. Our example lies 66.5% of the way between them. Interpolating gives **20.2 reference years**. [How we built the table](years.md)
+The [reference table](../studies/scoring/men.json) gives 19.5631 years at a score of 0.0570 and 19.6655 years at 0.0575. Our example lies 47.2% of the way between them. Interpolating gives **19.6 reference years**. [How we built the table](years.md)
 
 ```math
 \underbrace{\mathrm{LWC}_{\mathrm{men}}}_{\substack{\text{Biological age}\\\text{in years}}}

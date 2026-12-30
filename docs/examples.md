@@ -50,7 +50,7 @@ These are the calculator’s example profiles. Delete readings to try partial sc
 | Spot urine albumin | 6 | mg/L |
 | Spot urine creatinine | 125 | mg/dL |
 
-[0.067333 score · 20.2 reference years](men.md)
+[0.057236 score · 19.6 reference years](men.md)
 
 ## Women
 
@@ -103,4 +103,4 @@ These are the calculator’s example profiles. Delete readings to try partial sc
 | Total 25-hydroxyvitamin D | 72 | nmol/L |
 | White blood cell count | 6 | 10³/µL |
 
-[0.050856 score · 19.9 reference years](women.md)
+[0.043998 score · 19.6 reference years](women.md)

@@ -6,7 +6,9 @@ Imagine copying the grip result into a second column. A simple average would giv
 
 Start each curve with one vote. Two identical curves that share no information with the rest should get half a vote each. Three copies should get a third each.
 
-Real curves overlap by degrees. For men, the correlation between the scores for maximum grip and combined grip was **0.938** after accounting for age and study wave. Squaring it gives **0.879**. Either sign of correlation can indicate shared information.
+For men, the correlation between the scores for maximum grip and combined grip was **0.938** after accounting for age and study wave. Squaring it gives **0.879**. Either sign of correlation can indicate shared information.
+
+We include estimated scores when calculating overlap. That can make two tests look more alike if one helped us estimate the other.
 
 ### Count the overlap with every curve
 
@@ -20,10 +22,10 @@ Maximum grip keeps **0.277** of a vote and combined grip keeps **0.288**. The di
 
 The men’s shares add up to 26.452. For the 30 kgf result alone the contribution is
 
-**15.1877 × 0.069773 × 0.2766 ÷ 26.4520 = 0.011081.**
+**15.1877 × 0.032817 × 0.2766 ÷ 26.4520 = 0.005212.**
 
 Add the contributions. Higher totals predict earlier death. We keep the same shares when readings are missing.
 
-The discount changed the internal C-index by -0.09 percentage points in men and +0.31 in women. Both [intervals](full-results.md) include zero. Our reason for using it is the overlap.
+The discount changed the internal C-index by -0.13 percentage points in men and +0.20 in women. Both [95% intervals](full-results.md) include zero.
 
 [Next → Find how few readings keep 95% of the gain over chance](panel.md)

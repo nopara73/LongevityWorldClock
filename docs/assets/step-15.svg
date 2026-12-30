@@ -2,8 +2,8 @@
 <rect width="800" height="306" fill="#f8faf9"/>
 <rect x="117.67" y="118.28" width="68" height="128.72" fill="#107165"/>
 <rect x="190.67" y="132.50" width="68" height="114.50" fill="#69498a"/>
-<rect x="346.00" y="117.68" width="68" height="129.32" fill="#107165"/>
-<rect x="419.00" y="127.34" width="68" height="119.66" fill="#69498a"/>
+<rect x="346.00" y="119.66" width="68" height="127.34" fill="#107165"/>
+<rect x="419.00" y="127.36" width="68" height="119.64" fill="#69498a"/>
 <rect x="574.33" y="108.00" width="68" height="139.00" fill="#107165"/>
 <rect x="647.33" y="117.96" width="68" height="129.04" fill="#69498a"/>
 <polyline points="29.00,58.00 50.00,58.00" stroke="#107165" stroke-width="4" fill="none" stroke-linejoin="round"/>
@@ -16,8 +16,8 @@
 <text x="151.67" y="109.28" text-anchor="middle" fill="#107165" font-weight="700" font-size="15">63.85%</text>
 <text x="224.67" y="123.50" text-anchor="middle" fill="#69498a" font-weight="700" font-size="15">62.32%</text>
 <text x="416.50" y="278.00" text-anchor="middle" fill="#324d61" font-weight="400" font-size="15">Our formula</text>
-<text x="380.00" y="108.68" text-anchor="middle" fill="#107165" font-weight="700" font-size="15">63.91%</text>
-<text x="453.00" y="118.34" text-anchor="middle" fill="#69498a" font-weight="700" font-size="15">62.87%</text>
+<text x="380.00" y="110.66" text-anchor="middle" fill="#107165" font-weight="700" font-size="15">63.70%</text>
+<text x="453.00" y="118.36" text-anchor="middle" fill="#69498a" font-weight="700" font-size="15">62.87%</text>
 <text x="644.83" y="278.00" text-anchor="middle" fill="#324d61" font-weight="400" font-size="15">Joint refit</text>
 <text x="608.33" y="99.00" text-anchor="middle" fill="#107165" font-weight="700" font-size="15">64.95%</text>
 <text x="681.33" y="108.96" text-anchor="middle" fill="#69498a" font-weight="700" font-size="15">63.88%</text>

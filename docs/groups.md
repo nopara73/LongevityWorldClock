@@ -10,13 +10,15 @@ At 30 kgf the grip curve gives 15.188. At 50 kgf it gives 0.000. The gap is **15
 
 ### Learn how much to trust the gap
 
-A very small multiplier makes every comparison close to a coin toss. A large multiplier makes a confident prediction, which costs us more when it’s wrong. We choose the multiplier that best balances those bets across development pairs.
+If we estimate grip from lung function, a good prediction could just tell us that lung function matters. To learn how much to trust grip itself, we used only the **503,443 comparisons** where both men took the grip test.
 
-For grip the fitted multiplier is **0.069773**. Our gap becomes 15.188 × 0.069773 = **1.0597**. In the model used for calibration, this corresponds to 74.3% for the predicted order of this pair. It says nothing about either man’s absolute probability of dying.
+A small multiplier makes the prediction close to a coin toss. A large one makes it more confident and costs us more when we’re wrong. We chose the multiplier that best balanced those bets.
+
+For grip the fitted multiplier is **0.032817**. Our gap becomes 15.188 × 0.032817 = **0.4984**. In the model used for calibration, this corresponds to 62.2% for the predicted order of this pair. It says nothing about either man’s absolute probability of dying.
 
 ### Repeat for each curve
 
-We fit one multiplier per biomarker, separately for men and women. Multiplying by a positive number changes the size of the gap while preserving every bend and plateau. If we’d expressed the original curve in hours instead of days, the multiplier would be 24 times smaller and the result would be the same.
+We fit each multiplier separately for men and women using pairs with that measurement. The multiplier changes the size of the gap while preserving every bend and plateau. Expressing the curve in hours instead of days would make the multiplier 24 times smaller and leave the result unchanged.
 
 [The fitting calculation](fitting.md#calibration) · [Every multiplier for men](men.md#how-the-curves-add-up) · [Every multiplier for women](women.md#how-the-curves-add-up)
 

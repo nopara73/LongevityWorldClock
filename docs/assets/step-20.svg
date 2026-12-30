@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 306" width="800" height="306" font-family="Arial,sans-serif">
 <rect width="800" height="306" fill="#f8faf9"/>
 <rect x="174.75" y="108.00" width="68" height="139.00" fill="#107165"/>
-<rect x="247.75" y="148.73" width="68" height="98.27" fill="#69498a"/>
+<rect x="247.75" y="147.56" width="68" height="99.44" fill="#69498a"/>
 <rect x="517.25" y="108.00" width="68" height="139.00" fill="#107165"/>
-<rect x="590.25" y="129.02" width="68" height="117.98" fill="#69498a"/>
+<rect x="590.25" y="128.32" width="68" height="118.68" fill="#69498a"/>
 <polyline points="29.00,58.00 50.00,58.00" stroke="#107165" stroke-width="4" fill="none" stroke-linejoin="round"/>
 <polyline points="274.00,58.00 295.00,58.00" stroke="#69498a" stroke-width="4" fill="none" stroke-linejoin="round"/>
 <polyline points="74.00,247.00 759.00,247.00" stroke="#92acb6" stroke-width="1" fill="none" stroke-linejoin="round"/>
@@ -12,9 +12,9 @@
 <text x="304.00" y="63.00" text-anchor="start" fill="#69498a" font-weight="400" font-size="15">Observed</text>
 <text x="245.25" y="278.00" text-anchor="middle" fill="#324d61" font-weight="400" font-size="15">Men</text>
 <text x="208.75" y="99.00" text-anchor="middle" fill="#107165" font-weight="700" font-size="15">95.00%</text>
-<text x="281.75" y="139.73" text-anchor="middle" fill="#69498a" font-weight="700" font-size="15">89.14%</text>
+<text x="281.75" y="138.56" text-anchor="middle" fill="#69498a" font-weight="700" font-size="15">89.31%</text>
 <text x="587.75" y="278.00" text-anchor="middle" fill="#324d61" font-weight="400" font-size="15">Women</text>
 <text x="551.25" y="99.00" text-anchor="middle" fill="#107165" font-weight="700" font-size="15">95.00%</text>
-<text x="624.25" y="120.02" text-anchor="middle" fill="#69498a" font-weight="700" font-size="15">91.98%</text>
+<text x="624.25" y="119.32" text-anchor="middle" fill="#69498a" font-weight="700" font-size="15">92.08%</text>
 <text x="68.00" y="252.00" text-anchor="end" fill="#324d61" font-weight="400" font-size="15">75%</text>
 </svg>
