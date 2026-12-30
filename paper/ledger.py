@@ -9,7 +9,7 @@ from .steps import FILTERS
 from .study import SIDES
 
 
-def criteria(study):
+def criteria(study, *, selection=False):
     from .steps import STEPS
 
     rows = [
@@ -24,6 +24,11 @@ def criteria(study):
         rows[-1] += (
             f"\n| [{i}. {name}]({slug}.md) | {record.get('men', '—')} | {record.get('women', '—')} | {count:,} |"
         )
+    if selection:
+        rows.append(
+            "[Explore the measurements at each step](https://nopara73.github.io/LongevityWorldClock/curves/#guide) · [Individual decisions](../research/selection/decisions.md)"
+        )
+        return "\n\n".join(rows) + "\n"
     rows += [
         "Every candidate for a clock passed all 14 steps for that sex. Each input to a formula also had to pass the repeatability test.",
         "[Individual decisions](eligibility.md) · [Fitting the score](fitting.md) · [Study design](analysis-plan.md)",

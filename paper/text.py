@@ -83,25 +83,15 @@ Three steps in particular lend themselves to personalization.
 Just point your clanker at this repository, tell it what you’d change and let it get to work."""
 
 
-def readme(info, study):
-    parts = [
-        "# " + FULL,
+def status(info, guide):
+    return (
         f"Status: Seeking Feedback · [Download Paper (PDF, {info['version']})]({download(info, PDF)})"
-        f" · [Open Calculator]({CALCULATOR})",
-        "## Abstract",
-        *ABSTRACT,
-    ]
-    for side in SIDES:
-        form = study[side]["formula"]
-        label = f"{side.title()} · {len(form['fields'])} inputs"
-        parts.extend([f"## [{label}](docs/{side}.md)", equation(side, form)])
-    parts.append("## Steps to reproduce")
-    steps = [f"{i}. [{title}](docs/{slug}.md)" for i, (title, slug) in enumerate(STEPS, 1)]
-    steps[0] += (
-        f"<br>We consider ~{study.dna_scale} possible ways a human being can be described. "
-        f"Of these, we identify [{study.screen['raw']:,}]({reader(info, 'inventory/individual')}) as relevant."
+        f" · [Open Calculator]({CALCULATOR}) · [Interactive Guide]({guide})"
     )
-    descriptions = {
+
+
+def step_copy():
+    return {
         2: (
             "We eliminate duplicates, remove subjective assessments and replace qualitative "
             "concepts with measurable quantities wherever possible."
@@ -133,6 +123,26 @@ def readme(info, study):
         13: DIRECTION,
         14: "If your health hasn’t changed, your biological age shouldn’t either.",
     }
+
+
+def readme(info, study):
+    parts = [
+        "# " + FULL,
+        status(info, reader(info)),
+        "## Abstract",
+        *ABSTRACT,
+    ]
+    for side in SIDES:
+        form = study[side]["formula"]
+        label = f"{side.title()} · {len(form['fields'])} inputs"
+        parts.extend([f"## [{label}](docs/{side}.md)", equation(side, form)])
+    parts.append("## Steps to reproduce")
+    steps = [f"{i}. [{title}](docs/{slug}.md)" for i, (title, slug) in enumerate(STEPS, 1)]
+    steps[0] += (
+        f"<br>We consider ~{study.dna_scale} possible ways a human being can be described. "
+        f"Of these, we identify [{study.screen['raw']:,}]({reader(info, 'inventory/individual')}) as relevant."
+    )
+    descriptions = step_copy()
     for number, description in descriptions.items():
         url = reader(info, f"step-{number}/kept")
         steps[number - 1] += (
@@ -147,26 +157,30 @@ def readme(info, study):
     return "\n\n".join(parts) + "\n"
 
 
-def selection_readme(original, result, site):
-    """Refresh only the two active gates, preserving the published clock above them."""
+def selection_readme(original, result, site, study):
+    """Publish current filter counts while the equations retain their release identity."""
     tag = result["edition"]
     if f"PDF, {tag}" not in original:
         raise ValueError("Expected the pinned clock README")
     lines = original.splitlines()
-    for step, description in (
-        (
-            13,
-            "A better score shouldn’t come from going against a recommendation or losing physical capacity. We check each biomarker and every input in its formula.",
-        ),
-        (14, "If your health hasn’t changed, your biological age shouldn’t either."),
-    ):
+    lines[2] = status({"version": tag}, site + "#guide")
+    descriptions = step_copy()
+    descriptions[13] = (
+        "A better score shouldn’t come from going against a recommendation or losing physical capacity. We check each biomarker and every input in its formula."
+    )
+    for step, count in enumerate(study.survivors, 1):
         title, slug = STEPS[step - 1]
         (i,) = [pos for pos, line in enumerate(lines) if line.startswith(f"{step}. [")]
-        count = result["steps"][str(step)]["count"][2]
-        lines[i] = (
-            f"{step}. [{title}](docs/{slug}.md)<br>{description} "
-            f"[{count:,} biomarkers]({site}#step-{step}/kept) remain."
-        )
+        if step == 1:
+            description = (
+                f"We consider ~{study.dna_scale} possible ways a human being can be described. "
+                f"Of these, we identify [{count:,}]({site}#inventory/individual) as relevant."
+            )
+        else:
+            description = (
+                f"{descriptions[step]} [{count:,} biomarkers]({site}#step-{step}/kept) remain."
+            )
+        lines[i] = f"{step}. [{title}](docs/{slug}.md)<br>{description}"
     pos = lines.index("### " + GROUPS[NUMBER["model"]]) + 2
     if not lines[pos].startswith("Both clocks require"):
         raise ValueError("Check the boundary between screening and clock fitting")

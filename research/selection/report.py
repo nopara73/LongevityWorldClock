@@ -2,6 +2,7 @@
 
 from collections import Counter
 
+from . import guide
 from .corpus import BEACHBODY, BHF, HERE, profiles, rows
 from .reviewer import read
 
@@ -480,8 +481,9 @@ def report(data):
         from paper.text import selection_readme
 
         pages["../../README.md"] = selection_readme(
-            (HERE.parents[1] / "README.md").read_text("utf8"), res, SITE
+            (HERE.parents[1] / "README.md").read_text("utf8"), res, SITE, guide.current()
         )
+        pages.update({"../../" + k: v for k, v in guide.chapters().items()})
         pages.update({"../../" + k: v for k, v in selection_chapters(res, SITE, roster).items()})
         # Preserve the underlying tables used to build the published clocks.
         # Readers reaching a release table directly need the active totals too.
@@ -495,6 +497,8 @@ def report(data):
             "studies/variation/step-14.md",
             "studies/variation/decisions-14.md",
             "docs/model.md",
+            "docs/eligibility.md",
+            "docs/estimates.md",
         ):
             original = (HERE.parents[1] / page).read_text("utf8")
             title, body = original.split("\n\n", 1)

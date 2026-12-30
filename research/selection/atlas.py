@@ -10,6 +10,7 @@ from lwc.inputs import FIELDS, compute
 from research.review import compact
 from research.rms import curve, domain
 
+from . import guide
 from .collect import tests, transform
 from .conflicts import decide, review
 from .corpus import HERE, rows
@@ -378,6 +379,7 @@ def dataset():
     assert not examples
     return dict(
         items=allrows,
+        guide=guide.dataset(),
         kinds=read("kinds.json"),
         newly=result["changes"]["14"]["added"],
         counts=[v["count"] for v in result["steps"].values()],

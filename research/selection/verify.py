@@ -1,12 +1,13 @@
 """Offline replay. No API calls, person records or clock fitting."""
 
+from collections import Counter
 from pathlib import Path
 
 import numpy as np
 
 from research.review import compact
 
-from . import atlas, gp, report
+from . import atlas, gp, guide, report
 from .collect import relative_fat, tests
 from .conflicts import decide, overlap, shared
 from .corpus import ACTIVE, BEACHBODY, HERE
@@ -241,13 +242,29 @@ def verify():
     hold = read("hold.json")
     assert hold["through"] == r["through"] == 14 and r["edition"] == hold["clock"]
     data = atlas.dataset()
-    shown = {
-        (d["k"], s) for d in data["items"] for s, a in enumerate(d["sexes"], 1) if a["stage"] == 15
-    }
-    assert shown == set(map(tuple, r["steps"]["14"]["pairs"]))
-    assert {
-        (d["k"], s) for d in data["items"] for s, a in enumerate(d["sexes"], 1) if a["stage"] >= 14
-    } == set(map(tuple, r["steps"]["13"]["pairs"]))
+    counts = early["counts"] + [r["steps"][str(i)]["count"][2] for i in range(11, 15)]
+    assert [row[2] for row in data["guide"]["steps"]] == counts
+    raw_ids = {row[0] for row in data["guide"]["raw"]}
+    assert all(m[4] in raw_ids for m in data["guide"]["measurements"])
+    repo = HERE.parents[1]
+    readme = (repo / "README.md").read_text("utf8")
+    assert f"[Interactive Guide]({guide.SITE}#guide)" in readme.splitlines()[2]
+    for i, n in enumerate(counts, 1):
+        label = f"{n:,}" if i == 1 else f"{n:,} biomarkers"
+        path = "inventory/individual" if i == 1 else f"step-{i}/kept"
+        assert readme.count(f"[{label}]({guide.SITE}#{path})") == 1, i
+    sources = (repo / "docs/recognition.md").read_text("utf8")
+    groups = Counter(m[3] for m in data["guide"]["measurements"] if m[2] > 9)
+    assert groups.keys() <= ACTIVE
+    for source, n in groups.items():
+        assert f"[{n}]({guide.SITE}#step-9/kept?source={source})" in sources, source
+    for i in range(11, 15):
+        assert {
+            (d["k"], s)
+            for d in data["items"]
+            for s, a in enumerate(d["sexes"], 1)
+            if a["stage"] > i
+        } == set(map(tuple, r["steps"][str(i)]["pairs"])), i
     fold = next(r for r in data["items"] if r["k"] == 447)["sexes"][0]
     assert {e["source"] for e in fold["evidence"] if e["focus"]} == {70, 102}
     for d in data["items"]:

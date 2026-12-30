@@ -8,9 +8,9 @@ Suppose you run 2,400 metres in twelve minutes. The Cooper equation estimates ma
 
 A review could answer a different question from ours. [Erythrocyte sedimentation rate](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#test/135) measures how far red blood cells settle in an hour. A [review of that rate in malaria](https://pubmed.ncbi.nlm.nih.gov/41087969/) met this rule. Whether it predicts survival after accounting for age is a [separate test](screen.md).
 
-[Review decisions and citations](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#step-10)
+[Review decisions and citations](https://nopara73.github.io/LongevityWorldClock/curves/#step-10)
 
-Of 335 measurements, **[239 passed](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#step-10/kept)** and [96 fell out](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#step-10/lost).
+Of 345 measurements, **[239 passed](https://nopara73.github.io/LongevityWorldClock/curves/#step-10/kept)** and [106 fell out](https://nopara73.github.io/LongevityWorldClock/curves/#step-10/lost).
 
 ## Painful losses
 

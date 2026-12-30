@@ -12,7 +12,7 @@ from .steps import FILTERS, STEPS, TITLES
 from .study import LABELS, SIDES, ranking_summary, signed
 
 
-def guide(info, study, *, screening=None):
+def guide(info, study, *, screening=None, selection_link=None):
     """One source for both the pinned screening and integrated publication."""
     complete = screening is None
     if complete:
@@ -20,7 +20,9 @@ def guide(info, study, *, screening=None):
 
     def link(path, title):
         target = reader(info, path)
-        if not complete:
+        if selection_link:
+            target = selection_link(target)
+        elif not complete:
             slug = target.split("#", 1)[1]
             if slug == "sources":
                 target = "../research/sources.md"
@@ -316,6 +318,9 @@ def guide(info, study, *, screening=None):
     {link("r9", "Review decisions and citations")}
     """,
     )
+
+    if selection_link:
+        return files
 
     def age_row(i, title):
         r = bysex[i]

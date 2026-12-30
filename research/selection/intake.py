@@ -75,32 +75,7 @@ def intake(tests):
     c = catalogue()
     guidelines.discoveries(c)
     guidelines.assessments(c)
-    registry = read("archive.json")
-    assert set(c["docs"]) == set(range(1, 101)) - {13}
-    assert (
-        registry["target_register"]
-        == hashlib.sha256((HERE / "profiles.jsonl").read_text("utf8").encode()).hexdigest()
-    )
-    assert [u for f in registry["files"] for u in f["urls"]] == [x["url"] for x in profiles()] + [
-        BHF,
-        BEACHBODY,
-    ]
-    assert registry["retired"] == [13]
-    assert registry["files"][-1]["doc"] == 102
-    c["docs"][78]["profiles"] = [p["url"] for p in profiles()]
-    c["docs"][101] = dict(
-        doc=101,
-        source="British Heart Foundation · Understanding your cholesterol levels",
-        area="Cardiovascular",
-        url=BHF,
-    )
-    c["docs"][102] = dict(
-        doc=102,
-        source="Beachbody · Personal Body Fat Tester, ACCINS1152 Rev. 11/30/15",
-        area="Body composition",
-        url=BEACHBODY,
-    )
-    assert c["docs"].keys() == ACTIVE
+    register(c)
     discovered = additions(c)
     current = {k for k, m in c["metrics"].items() if m["exit"] != 1}
     counts = [sum("family" not in r for r in c["raw"].values()), len(current)]
@@ -142,14 +117,14 @@ def intake(tests):
         if v["available"]
     }
     assert linked == set(tests)
-    register = [dict(raw=c["raw"][d["raw"]], result=c["metrics"][d["metric"]]) for d in discovered]
+    entries = [dict(raw=c["raw"][d["raw"]], result=c["metrics"][d["metric"]]) for d in discovered]
     return dict(
         counts=counts,
         documents=digest(c["docs"]),
         active_sources=sorted(c["docs"]),
         basis=digest(decisions),
         assessments=states,
-        new=register,
+        new=entries,
     )
 
 
@@ -161,3 +136,33 @@ def check_archive(folder):
                 hashlib.sha256((Path(folder) / f["search"]).read_bytes()).hexdigest()
                 == f["search_sha256"]
             )
+
+
+def register(c):
+    """Attach the same active source register for screening and the guide."""
+    registry = read("archive.json")
+    assert set(c["docs"]) == set(range(1, 101)) - {13}
+    assert (
+        registry["target_register"]
+        == hashlib.sha256((HERE / "profiles.jsonl").read_text("utf8").encode()).hexdigest()
+    )
+    assert [u for f in registry["files"] for u in f["urls"]] == [x["url"] for x in profiles()] + [
+        BHF,
+        BEACHBODY,
+    ]
+    assert registry["retired"] == [13]
+    assert registry["files"][-1]["doc"] == 102
+    c["docs"][78]["profiles"] = [p["url"] for p in profiles()]
+    c["docs"][101] = dict(
+        doc=101,
+        source="British Heart Foundation · Understanding your cholesterol levels",
+        area="Cardiovascular",
+        url=BHF,
+    )
+    c["docs"][102] = dict(
+        doc=102,
+        source="Beachbody · Personal Body Fat Tester, ACCINS1152 Rev. 11/30/15",
+        area="Body composition",
+        url=BEACHBODY,
+    )
+    assert c["docs"].keys() == ACTIVE

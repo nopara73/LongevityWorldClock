@@ -86,19 +86,50 @@ footer{padding:16px 0 50px;color:var(--sub);font-size:14px}
 .check .warn{color:#9e401d}
 .check>div:first-child{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 8px}
 .checks small{display:block;color:var(--sub);margin:5px 0 10px}
+[hidden]{display:none!important}
+#guide{max-width:940px;padding-bottom:42px}
+#guide h2{margin:1.4em 0 .55em;font-size:22px}
+#guide .panelbox{border:1px solid var(--rule);background:white;border-radius:12px;overflow:hidden}
+.gline{display:grid;align-items:center;grid-template-columns:1fr auto;gap:14px;padding:13px 18px}
+.gline+.gline{border-top:1px solid var(--rule)}
+.gline:hover{background:#f5fbf9}
+.gline a{text-decoration:none}
+.gline a:hover{text-decoration:underline}
+.gline .label{display:flex;gap:13px;color:var(--ink);align-items:baseline}
+.gline .label small{color:var(--sub);font-variant-numeric:tabular-nums}
+.gline .total{font-weight:650;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.gline .total span{padding-left:8px;font-weight:400}
+#guide .gintro{margin:24px 0 14px;color:var(--sub);font-size:14px}
+#guide .gintro a,#guide .tools a{font-weight:600}
+#guide .gtext{min-width:0;overflow-wrap:anywhere}
+#guide .gtext small{display:block;color:var(--sub);margin-top:3px}
+#guide .tools{justify-content:flex-start;gap:12px}
+#guide .tools input{flex:1;min-width:145px}
+#guide .tools select{max-width:100%}
+#guide .tools output{margin-left:auto;color:var(--sub);font-variant-numeric:tabular-nums}
+#guide .tools .nav{border:1px solid var(--rule);background:white;border-radius:8px}
+#guide .tools button:disabled{opacity:.45;cursor:default}
+.gline .trail{font-size:14px}
+.gline details{grid-column:1/-1;margin-top:0}
+.gline details p{margin-bottom:8px}
+.gline .trail a+a{margin-left:8px}
+@media(max-width:640px){.gline{padding:12px;font-size:14px;gap:8px}.gline .label{gap:8px}.gline .total span{padding-left:3px}#guide .tools input{width:100%;max-width:100%}#guide .tools{gap:8px}.gline .trail{font-size:13px}}
 </style>
 </head>
 <body>
 <header><div class="frame">
-<div class="top">Longevity World Clock &nbsp; / &nbsp; 13–14 <a href="https://github.com/nopara73/LongevityWorldClock/tree/master/research/selection">Methods ↗</a></div>
-<div class="line"><h1>Biomarker curves</h1><div id="stats" class="stat"></div></div>
-<p>Lower scores are better. The curves show months above each fitted minimum. Shading marks extrapolation. The minima are estimates, not health targets.</p>
+<div class="top">Longevity World Clock <a id="back" href="#guide">Interactive guide</a></div>
+<div class="line"><h1 id="page-title">Biomarker curves</h1><div id="stats" class="stat"></div></div>
+<p id="describe">Lower scores are better. The curves show months above each fitted minimum. Shading marks extrapolation. The minima are estimates, not health targets.</p>
 </div></header>
-<div class="controls"><div class="frame">
+<main id="guide" hidden></main>
+<div id="filters" class="controls"><div class="frame">
 <div class="tools">
 <div id="subset"><select id="pool" aria-label="Choose a screening result">
 <option value="in">Step 14 · Finalists</option>
 <option value="kept">Step 13 · Kept</option>
+<option value="association">Step 12 · Kept</option>
+<option value="linked">Step 11 · Linked records</option>
 <option value="conflicts">Step 13 · Conflicts</option>
 <option value="combined">Step 13 · All combinations</option>
 <option value="inputs">Step 13 · Lost on inputs</option>
@@ -112,7 +143,7 @@ footer{padding:16px 0 50px;color:var(--sub);font-size:14px}
 </div>
 <div class="legend"><span><i class="old"></i>Published</span><span><i></i><i style="border-color:var(--alt);margin-left:-4px"></i>Proposed</span><span><i class="tail"></i>Extrapolated</span><span><i class="dot"></i>Measured minimum</span><span id="count" aria-live="polite"></span></div>
 </div></div>
-<main><div id="charts"></div><p id="empty" hidden>No matching biomarkers. <button id="reset">Clear filters</button></p>
+<main id="atlas"><div id="charts"></div><p id="empty" hidden>No matching biomarkers. <button id="reset">Clear filters</button></p>
 <footer>Scores are shown in months relative to each curve’s measured minimum. Follow-up varies by biomarker and sex. This review ends before clock fitting. The <a href="https://nopara73.github.io/LongevityWorldClock/">published calculator</a> uses the previous results.</footer>
 </main>
 <script type="application/json" id="data">/* PAYLOAD */</script>

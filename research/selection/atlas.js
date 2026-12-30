@@ -307,8 +307,10 @@ function display() {
         const conflict = subset.some(a => a.review === "opposite");
         const eligible =
             mode.subset === "all" ||
+            (mode.subset === "linked" && subset.some(a => a.stage >= 12)) ||
             (mode.subset === "in" && yes) ||
             (mode.subset === "kept" && recommended) ||
+            (mode.subset === "association" && subset.some(a=>a.stage>=13)) ||
             (mode.subset === "conflicts" && conflict) ||
             (mode.subset === "combined" && subset.some(a => a.checks)) ||
             (mode.subset === "inputs" && subset.some(a => a.checks && a.whole !== "opposite" && a.review === "opposite")) ||
@@ -343,7 +345,7 @@ function display() {
     for (const a of document.querySelectorAll("article")) observer.observe(a);
 }
 function focusCard() {
-    const route = {"#step-13/kept":"kept","#step-13/conflicts":"conflicts","#step-13/combined":"combined","#step-13/inputs":"inputs","#step-14/kept":"in"}[location.hash];
+    const route = {"#step-11/kept":"linked","#step-12/kept":"association","#step-13/kept":"kept","#step-13/conflicts":"conflicts","#step-13/combined":"combined","#step-13/inputs":"inputs","#step-14/kept":"in"}[location.hash];
     if(route) {
         mode.subset = route;
         el("search").value="";
@@ -353,7 +355,7 @@ function focusCard() {
     }
     if (!/^#m\d+$/.test(location.hash)) return;
     const id = location.hash.slice(1);
-    if (!el(id)) {
+    if (!el(id) || Number(el("group").value)) {
         mode.subset = "all";
         el("search").value = "";
         el("group").value = "0";
@@ -402,6 +404,104 @@ window.onresize = () => {
     }, 100);
 };
 window.onbeforeprint = () => document.querySelectorAll("article").forEach(draw);
-window.onhashchange = focusCard;
-display();
-focusCard();
+const repo = "https://github.com/nopara73/LongevityWorldClock/blob/master/";
+const reader = "https://nopara73.github.io/LongevityWorldClock/research/?v=" + study.base;
+const sectionTitle = el("page-title").textContent, curveIntro = el("describe").textContent;
+const guide = study.guide;
+const sourceFor = new Map(guide.raw.map(([id,,domain]) => [id, domain]));
+const stepLink = i => i === 1 ? "#inventory/individual" : "#step-" + i + "/kept";
+const chapter = i => repo + "docs/" + guide.steps[i - 1][1] + ".md";
+const num = n => n.toLocaleString("en-US");
+
+function contents() {
+    let html = '<div class="gintro">Select a title to read the chapter or a count to explore the measurements that remain.</div>';
+    guide.steps.forEach(([title,,count,group],j) => {
+        if (group) html += (j ? '</div>' : '') + '<h2>' + esc(group) + '</h2><div class="panelbox">';
+        html += '<div class="gline"><a class="label" href="' + chapter(j+1) + '"><small>' +
+            String(j+1).padStart(2,'0') + '</small>' + esc(title) + '</a><a class="total" href="' +
+            stepLink(j+1) + '">' + num(count) + '<span>→</span></a></div>';
+    });
+    el("guide").innerHTML = html + '</div><h2>How do we build the clock?</h2>' +
+        '<div class="panelbox"><div class="gline"><div class="gtext">The current screening ends at Step 14.' +
+        '<small>Steps 15–22 and the calculator use the ' + esc(study.base) + ' screening.</small></div>' +
+        '<a class="total" href="' + reader + '#joint">Published study ↗</a></div></div>';
+}
+
+function listPage(step, view, query) {
+    const raw = step === 1, isAll = view === "all";
+    const doc = query.get("source");
+    const prev = step > 1 ? '<a href="' + stepLink(step-1) + '">← Previous</a>' : '';
+    const opts = raw ? [["individual","Individual names"],["families","Families"],["backfilled","Found later"]] :
+        step === 2 ? [["kept","Retained"]] : [["kept","Retained"],["lost","Excluded"],["all","All considered"]];
+    const prefix = raw ? "#inventory/" : "#step-" + step + "/";
+    const data = raw ? guide.raw.filter(r => view === "families" ? r[3] : view === "backfilled" ? r[4] : !r[3]) :
+        guide.measurements.filter(r => (isAll ? r[2]>=step : view === "lost" ? r[2]===step : r[2]>step) &&
+            (!doc || r[3]===Number(doc)));
+    const domain = r => raw ? r[2] : sourceFor.get(r[4]);
+    const categories = Array.from(new Set(data.map(domain))).sort();
+    data.sort((a,b)=>a[1].localeCompare(b[1]));
+    el("guide").innerHTML = '<div class="tools">' + prev + '<a href="' + chapter(step) +
+        '">Read chapter ↗</a><a href="' + stepLink(step+1) + '">Next →</a>' +
+        (doc ? '<a href="' + stepLink(step) + '">Source ' + esc(doc) + ' ×</a>' : '') +
+        '</div><div class="tools"><input type="search" id="term" placeholder="Find a measurement" aria-label="Find a measurement">' +
+        '<select id="choose" aria-label="Show">' + opts.map(([v,l]) => '<option value="'+v+'">'+l+'</option>').join('') +
+        '</select><select id="category" aria-label="Category"><option value="">All categories</option>' +
+        categories.map(d=>'<option>'+esc(d)+'</option>').join('') + '</select></div>' +
+        '<div class="tools"><output id="found" aria-live="polite"></output><div class="nav"><button id="prev" aria-label="Previous page">←</button>' +
+        '<button id="next" aria-label="Next page">→</button></div></div><div class="panelbox" id="results"></div>';
+    el("choose").value=view;
+    el("category").value=query.get("category")||"";
+    el("choose").onchange=()=>{location.hash=prefix+el("choose").value;};
+    const size=50;
+    function render(page=0) {
+        const term=normalize(el("term").value), category=el("category").value;
+        const rows=data.filter(r=>(!category || domain(r)===category) && normalize(r[1]+' '+r[0]+' '+domain(r)).includes(term));
+        const start=page*size;
+        el("found").textContent=rows.length ? num(start+1)+'–'+num(Math.min(rows.length,start+size))+' of '+num(rows.length) : "No matches";
+        el("prev").disabled=!page;
+        el("next").disabled=start+size>=rows.length;
+        el("prev").onclick=()=>render(page-1);
+        el("next").onclick=()=>render(page+1);
+        el("results").innerHTML=rows.slice(start,start+size).map(r => {
+            const [id,name]=r;
+            const metric=raw ? r[5][0] : id;
+            const extra=guide.extra[metric];
+            const via=raw ? 'entry/' : 'test/';
+            const disposition=raw ? '' : (r[2]<=10 ? ' · Out at Step '+r[2] : ' · Reached Step 11');
+            const detail=extra ? '<details><summary>Decisions</summary>'+ Object.entries(extra.decisions).map(([j,d]) =>
+                '<p><a href="'+esc(d.source || extra.decisions[2].source)+'">Step '+(Number(j)+1)+' ↗</a> · '+esc(d.reason)+'</p>').join('')+'</details>' : '';
+            const labels=raw ? '' : (r[3] && step>=9 ? ' · Source '+r[3] : '');
+            const more=extra ? '<a href="'+esc(extra.decisions[2].source)+'">Source ↗</a>' :
+                '<a href="'+reader+'#'+via+id+'">Evidence ↗</a>';
+            const inspect=index.has(metric) ? '<a href="#m'+metric+'">Curve →</a>' : '';
+            return '<div class="gline"><div class="gtext">'+esc(name)+'<small>'+esc(domain(r))+labels+disposition+
+                '</small></div><div class="trail">'+more+inspect+'</div>'+ detail+'</div>';
+        }).join('');
+    }
+    el("term").oninput=el("category").onchange=()=>render();
+    render();
+}
+
+function navigate() {
+    const [path,params]=location.hash.slice(1).split('?');
+    const list=path.match(/^(inventory|step-(?:[2-9]|10))(?:\/(kept|lost|all|individual|backfilled|families))?$/);
+    const home=path==="guide", front=home||!!list;
+    el("guide").hidden=!front;
+    el("filters").hidden=el("atlas").hidden=front;
+    el("stats").hidden=!!list;
+    el("back").href=home ? repo+"research/selection/README.md" : "#guide";
+    el("back").textContent=home ? "Methods ↗" : "Interactive guide";
+    const i=list && (list[1]==="inventory" ? 1 : Number(list[1].slice(5)));
+    const heading=home ? "Interactive guide" : list ? guide.steps[i-1][0] : sectionTitle;
+    document.title=heading+" · Longevity World Clock";
+    el("page-title").textContent=heading;
+    el("describe").textContent=home ? "Follow the current screening from the inventory to the final list." :
+        list ? "Step "+i+" of 14" : curveIntro;
+    window.scrollTo(0,0);
+    if(home) return contents();
+    if(list) return listPage(i,list[2]||(i===1?"individual":"all"),new URLSearchParams(params));
+    if(!el("charts").children.length && !path.startsWith("step-")) display();
+    focusCard();
+}
+window.onhashchange=navigate;
+navigate();

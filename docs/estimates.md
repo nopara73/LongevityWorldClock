@@ -1,5 +1,7 @@
 # Same name, different estimates
 
+> **Published clock · v2026-12-29.1**. This page documents the fitted clocks. The [current screening](../research/selection/README.md) retains [75 biomarkers at Step 13](https://nopara73.github.io/LongevityWorldClock/curves/#step-13/kept) and [53 at Step 14](https://nopara73.github.io/LongevityWorldClock/curves/#step-14/kept).
+
 These 94 readings belong to 33 groups. Each row has its own screening decision. Follow a measurement to see its definition, evidence and reason for stopping.
 
 The last two columns show where each measurement first failed or whether it passed through Step 14.

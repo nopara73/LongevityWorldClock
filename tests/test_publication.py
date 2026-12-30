@@ -89,7 +89,8 @@ def test_readme_contract(study, pages):
         "# Longevity World Clock (LWC)",
         "Status: Seeking Feedback · [Download Paper (PDF, v2026-12-20.3)]("
         "https://github.com/nopara73/LongevityWorldClock/releases/download/v2026-12-20.3/Longevity-World-Clock.pdf)"
-        " · [Open Calculator](https://nopara73.github.io/LongevityWorldClock/)",
+        " · [Open Calculator](https://nopara73.github.io/LongevityWorldClock/)"
+        f" · [Interactive Guide]({metadata.reader(INFO)})",
         "## Abstract",
     ]
     split_at = blocks.index("## Steps to reproduce")

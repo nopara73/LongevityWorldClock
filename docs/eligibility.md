@@ -1,5 +1,7 @@
 # From the mortality test to the equations
 
+> **Published clock · v2026-12-29.1**. This page documents the fitted clocks. The [current screening](../research/selection/README.md) retains [75 biomarkers at Step 13](https://nopara73.github.io/LongevityWorldClock/curves/#step-13/kept) and [53 at Step 14](https://nopara73.github.io/LongevityWorldClock/curves/#step-14/kept).
+
 Each row follows one linked measurement. The adjusted p-value covers the mortality test. Step 14 shows how much the first result reduced the error in predicting the repeat visit. A dash means the test was unavailable or the measurement had already fallen out. Open a measurement to see all its decisions for that sex.
 
 [All candidates reaching the data search](data-search.md) · [Statistical methods](../research/methods.md) · [Recommendation passages](../research/medical.md) · [Repeat visits and ingredients](../studies/variation/decisions-14.md)

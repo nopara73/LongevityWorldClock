@@ -10,7 +10,7 @@ Age can even enter before the test begins. UK Biobank uses age to set the [maxim
 
 In the analysis we use age to separate what the biomarker tells us from what age alone predicts. The calculator never asks for age.
 
-Of 2,417 measurements, **[2,316 passed](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#step-3/kept)** and [101 fell out](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#step-3/lost).
+Of 2,434 measurements, **[2,331 passed](https://nopara73.github.io/LongevityWorldClock/curves/#step-3/kept)** and [103 fell out](https://nopara73.github.io/LongevityWorldClock/curves/#step-3/lost).
 
 ## Painful losses
 
