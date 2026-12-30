@@ -57,6 +57,20 @@ def report(data):
         return idx[k]["sexes"][s - 1]["best"][0]
 
     counts13 = gs["all"]
+    combinations = [
+        (k, i + 1, a)
+        for k, item in idx.items()
+        for i, a in enumerate(item["sexes"])
+        if a.get("checks")
+    ]
+    newly_out = {
+        (k, s) for k, s, a in combinations if a["whole"] != "opposite" and a["review"] == "opposite"
+    }
+    ncomb = len({k for k, s, a in combinations})
+    ninputs = sum(len(a["checks"]) for _, _, a in combinations)
+    assert newly_out == set(difference(13, "lost"))
+    assert retained(14) == groups["14"] - newly_out
+    assert all(a["checks"] for _, _, a in combinations)
     assert all(
         idx[k]["sexes"][s - 1]["review"] == "opposite"
         for k in (93, 1229, 1230, 1226)
@@ -79,12 +93,40 @@ def report(data):
         "",
         f"**Step 13 · [Exclude conflicts with recommendations]({SITE}#step-13/conflicts).** Under rule G, direct advice against the change is enough to exclude the curve. A personal preference or a proposed healthy range needs a second finding on the same change. That can be a risk or classification boundary, a threshold for action, a laboratory limit or evidence from an intervention. One source can supply both findings.",
         "",
+        f"**[Each input must also pass]({SITE}#step-13/combined).** Hold FEV₁ at 3 L and let forced vital capacity fall from 4.5 to 4 L. The ratio rises from 67% to 75% and scores better in both sexes. Losing lung capacity should never improve the score, so we excluded [FEV₁/FVC]({SITE}#m83).",
+        "",
+        f"We ran {ninputs} input checks across {len(combinations)} sex-specific curves for {ncomb} combined biomarkers. For each participant, we varied one input across its measured range and held the others fixed. One conflict anywhere on the measured curve is enough. This eliminated [another {len(newly_out)} curves]({SITE}#step-13/inputs). [Explore the checks](decisions.md#one-input-at-a-time).",
+        "",
         f"- **Excluded.** The men’s [suprailiac skinfold]({SITE}#m447) score improves from 18–19 to 30–31 mm and reaches its minimum at {value(447, 1):.1f} mm. [Siim Land](https://podcasts.apple.com/in/podcast/471-ranking-100-health-biomarkers-most-to-least-important/id1294115422?i=1000727632959) prefers less subcutaneous fat in men. [Beachbody’s caliper chart]({BEACHBODY}) places the higher reading in its “overfat” band at every male age. This is a consumer classification, and the survey used a slightly different measurement protocol. Women’s skinfold fell out at Step 12.",
         f"- **Kept.** Women’s [fasting glucose]({SITE}#m85) reaches its minimum at {value(85, 2):.2f} mmol/L. [Longevity Tools](https://www.longevity-tools.com/biomarker/S-glucose) proposes an upper limit of 4.88. We found no corroborating evidence against that increase.",
         "",
-        f"We checked {counts13['examined']} sex-specific curves. {counts13['opposite']} conflicted with the sources. Among those retained, {counts13['aligned']} showed agreement, {counts13['unconfirmed']} went against a preference without corroboration and {counts13['silent']} had no applicable direction. The remaining Step 12 result, men’s [prothrombin time]({SITE}#m1064), had no stable curve to check. **[{t['13']['count'][2]} distinct biomarkers remain]({SITE}#step-13/kept).**",
+        f"We checked {counts13['examined']} sex-specific curves. {counts13['opposite']} failed the direction check. Among those retained, {counts13['aligned']} showed agreement, {counts13['unconfirmed']} went against a preference without corroboration and {counts13['silent']} had no applicable direction. The remaining Step 12 result, men’s [prothrombin time]({SITE}#m1064), had no stable curve to check. **[{t['13']['count'][2]} distinct biomarkers remain]({SITE}#step-13/kept).**",
         "",
-        f"**Step 14 · [Eliminate unreliable measurements](decisions.md#step-14-input-checks).** A previous measurement must predict a repeat better than the population median does. A calculation must pass along with every input. We tested {len(bykey) - len(res['tests']['auxiliary'])} candidates and separately checked {len(res['tests']['auxiliary'])} additional inputs. **[{t['14']['count'][2]} distinct biomarkers remain]({SITE}#step-14/kept).**",
+        f"**Step 14 · [Eliminate unreliable measurements](decisions.md#step-14-input-checks).** A previous measurement must predict a repeat better than the population median does. A calculation must pass along with every input. We assessed {len(res['tests']['rows'])} candidates and separately checked {len(res['tests']['auxiliary'])} additional inputs. **[{t['14']['count'][2]} distinct biomarkers remain]({SITE}#step-14/kept).**",
+        "",
+        "### Which combinations remain?",
+        "",
+    ]
+    combined_ids = sorted(
+        {k for k, s, a in combinations if (k, s) in keep}, key=lambda k: idx[k]["name"].casefold()
+    )
+    lines += table(
+        ["Combination", "Men", "Women"],
+        [
+            [
+                link(k),
+                *[
+                    "Kept"
+                    if (k, i) in keep
+                    else "Out at Step " + str(idx[k]["sexes"][i - 1]["stage"])
+                    for i in (1, 2)
+                ],
+            ]
+            for k in combined_ids
+        ],
+    )
+    lines += [
+        f"[VLDL]({SITE}#m2719) uses just one reading, fasting triglycerides divided by five. It passed in women. It does not count as a combination.",
         "",
         "## From data to the pool",
         "",
@@ -108,10 +150,13 @@ def report(data):
         "",
         "### Painful losses",
         "",
+        f"- **[Pulse pressure]({SITE}#m7414).** With systolic pressure fixed at 135 mmHg, raising diastolic pressure from 80 to 85 narrows the gap. Both scores improve.",
+        f"- **[Albumin-adjusted calcium]({SITE}#m7235).** At the same total calcium, both scores can improve as albumin rises past the upper reference limit.",
+        f"- **[Waist-to-hip ratio]({SITE}#m32).** At a 100 cm hip circumference, the women’s score improves when waist circumference rises from 70 to 75 cm. The men’s result fell out at Step 12.",
         f"- **Blood lipids.** All three [LDL calculations]({SITE}#m93) and the [total cholesterol to HDL ratio]({SITE}#m1226) would give better scores for increases that run against direct advice. They fail for both sexes.",
         f"- **Women’s resting heart rate.** The score improves from 50 to {value(9, 2):.1f} bpm. The first reading accepted a healthy example below 50 bpm alongside a risk association. The [repeat]({SITE}#m9) questioned whether that example applied without knowing heart rate variability.",
         f"- **Men’s white blood cell count.** Two proposed ranges end at 6 thousand cells/µL. The source also reports higher mortality in a band starting at 6. The score improves up to [{value(108, 1):.2f}]({SITE}#m108). Even this small overlap counts.",
-        f"- **Repeatability.** {decisions['untested']} biomarkers lacked comparable retests, including [heart rate variability]({SITE}#m13), [magnesium]({SITE}#m133) and the [timed chair test]({SITE}#m911). For [sodium]({SITE}#m111) and [bicarbonate]({SITE}#m114) the median did better. [Total calcium]({SITE}#m115) reduced error by {bykey[115]['pooled']['reduction']:.1%}, short of statistical significance after correction (q = {bykey[115]['q']:.3f}). [Albumin-adjusted calcium]({SITE}#m7235) failed its own test and the calcium input check.",
+        f"- **Repeatability.** {decisions['untested']} biomarkers lacked comparable retests, including [heart rate variability]({SITE}#m13), [magnesium]({SITE}#m133) and the [timed chair test]({SITE}#m911). For [sodium]({SITE}#m111) and [bicarbonate]({SITE}#m114) the median did better. [Total calcium]({SITE}#m115) reduced error by {bykey[115]['pooled']['reduction']:.1%}, short of statistical significance after correction (q = {bykey[115]['q']:.3f}).",
         "",
         "[All Step 13 conflicts with the evidence for each](decisions.md#step-13-conflicts) · [Every retest](decisions.md#step-14-input-checks)",
         "",
@@ -146,7 +191,7 @@ def report(data):
         "",
         "## Screening history",
         "",
-        f"Each arrow compares the [preceding screening]({comparison}) with rule G. It shows changes between analyses, separately from the losses between steps above.",
+        f"Each arrow compares the [preceding screening]({comparison}) with the ingredient checks included. It shows changes between analyses, separately from the losses between steps above.",
         "",
     ]
     lines += table(
@@ -183,7 +228,10 @@ def report(data):
                 else "12 · Insufficient evidence"
             )
         if a["stage"] == 13:
-            return "13 · Conflict " + ", ".join("#" + str(n) for n in a["docs"])
+            tag = "Input conflict" if a.get("whole", "opposite") != "opposite" else "Conflict"
+            return f"13 · {tag} " + (
+                ", ".join("#" + str(n) for n in a["docs"]) or "· lost capacity"
+            )
         if a["stage"] == 14:
             return (
                 "14 · "
@@ -215,7 +263,7 @@ def report(data):
     details += [
         "## Step 13 conflicts",
         "",
-        "The score improves in the direction shown. Follow a biomarker link for its curve and all the passages we checked. Each row gives one sufficient reason for exclusion. A proposed optimum alone never suffices.",
+        "The score improves in the direction shown. Follow a biomarker link for its curve and all the passages we checked. Each row gives one sufficient reason for exclusion. The examples that hold inputs fixed use invented readings within the measured ranges. A proposed optimum alone never suffices.",
         "",
     ]
     conflicts = []
@@ -235,9 +283,12 @@ def report(data):
             decision = a["review"]
             if decision == "opposite":
                 cited = [e for e in a["evidence"] if e["focus"]]
-                sources = " ".join(dict.fromkeys(f"[#{e['source']}]({e['url']})" for e in cited))
+                sources = (
+                    " ".join(dict.fromkeys(f"[#{e['source']}]({e['url']})" for e in cited))
+                    or "Capacity"
+                )
                 reason = a["example"]
-                if k != 447:
+                if k != 447 and cited:
                     reason += " " + " ".join(dict.fromkeys(e["fact"] for e in cited))
                 conflicts.append([link(k), names[i], reason.replace("|", "&#124;"), sources])
             if decision == "unconfirmed":
@@ -252,6 +303,8 @@ def report(data):
                     ]
                 )
             for e in a["evidence"]:
+                if e.get("ingredient"):
+                    continue
                 if e["accepted"][0] != e["accepted"][1]:
                     verdicts = [labels[decision], labels[a["repeat"] or decision]]
                     readings.append(
@@ -268,6 +321,26 @@ def report(data):
     assert len(conflicts) == counts13["opposite"]
     details += table(["Measurement", "Sex", "Conflict", "Sources"], conflicts)
     details += [
+        "## One input at a time",
+        "",
+        "Each row asks whether the score could improve as that input moves against a recommendation or physical capacity falls. The count shows how many of the available profiles permit such a change somewhere in the measured range. It does not count observed changes or imply everyone could make that change. The numbers after # identify sources. Open a curve’s evidence for the passages.",
+        "",
+    ]
+    details += table(
+        [
+            "Combination",
+            "Sex",
+            "Input",
+            "Profiles with a conflict",
+            "Direction of improvement that fails",
+        ],
+        [
+            [link(k), names[s - 1], p["name"], f"{p['conflicts']:,} / {p['n']:,}", p["summary"]]
+            for k, s, a in sorted(combinations, key=lambda r: (idx[r[0]]["name"].casefold(), r[1]))
+            for p in a["checks"]
+        ],
+    )
+    details += [
         "## Uncorroborated preferences",
         "",
         "The curve goes against a preference or suggested range, but no second qualifying finding opposes the same movement. These pass Step 13. Their retest outcomes appear above.",
@@ -278,14 +351,14 @@ def report(data):
     details += [
         "## Independent readings",
         "",
-        f"The readings differed on {len(readings)} of {sum(len(a.get('evidence', ())) for item in idx.values() for a in item['sexes'])} proposed interpretations counted separately by sex. Accepted means the passage supports the proposed interpretation. The text after it gives the outcome for the whole curve. Only the first reading determined selection.",
+        f"The readings differed on {len(readings)} of {sum(not e.get('ingredient') for item in idx.values() for a in item['sexes'] for e in a.get('evidence', ()))} proposed interpretations of whole measurements counted separately by sex. Both readings agreed on every interpretation used to check ingredients. Accepted means the passage supports the proposed interpretation. The text after it gives the outcome for the whole curve. Only the first reading determined selection.",
         "",
     ]
     details += table(["Biomarker", "Sex", "Passage in question", "First", "Repeat"], readings)
     details += [
         "## Screening changes",
         "",
-        f"The comparison is with the [previous screening]({comparison}). The adjusted curves are identical. The changes reflect rule G, the expanded passage review, Beachbody and the separate handling of unstable curves.",
+        f"The comparison is with the [previous screening]({comparison}). The adjusted curves are identical. The new losses come from checking the inputs. Recalculating the Step 14 corrections did not change any other eligibility decisions.",
         "",
     ]
     details += table(
@@ -397,10 +470,55 @@ def report(data):
             for d in profiles()
         ],
     )
-    return {
+    pages = {
         file: "\n".join(text).rstrip() + "\n"
         for file, text in (("README.md", lines), ("decisions.md", details), ("sources.md", source))
     }
+
+    if (HERE / "hold.json").exists():
+        from paper.chapters import selection_chapters
+        from paper.text import selection_readme
+
+        pages["../../README.md"] = selection_readme(
+            (HERE.parents[1] / "README.md").read_text("utf8"), res, SITE
+        )
+        pages.update({"../../" + k: v for k, v in selection_chapters(res, SITE, roster).items()})
+        # Preserve the underlying tables used to build the published clocks.
+        # Readers reaching a release table directly need the active totals too.
+        for page in (
+            "research/README.md",
+            "research/retained-13.md",
+            "research/medical.md",
+            "research/decisions.md",
+            "research/agreement.md",
+            "studies/variation/README.md",
+            "studies/variation/step-14.md",
+            "studies/variation/decisions-14.md",
+            "docs/model.md",
+        ):
+            original = (HERE.parents[1] / page).read_text("utf8")
+            title, body = original.split("\n\n", 1)
+            if body.startswith("> **Published clock · "):
+                body = body.split("\n\n", 1)[1]
+            link_root = "../" * page.count("/")
+            note = (
+                f"> **Published clock · {res['edition']}**. This page documents the fitted clocks. "
+                f"The [current screening]({link_root}research/selection/README.md) retains "
+                f"[{t['13']['count'][2]} biomarkers at Step 13]({SITE}#step-13/kept) and "
+                f"[{t['14']['count'][2]} at Step 14]({SITE}#step-14/kept)."
+            )
+            for slug in ("direction", "repeatability"):
+                body = body.replace(
+                    f"]({link_root}docs/{slug}.md)",
+                    f"](https://github.com/nopara73/LongevityWorldClock/blob/{res['edition']}/docs/{slug}.md)",
+                )
+            if page == "docs/model.md":
+                body = body.replace(
+                    "](repeatability.md)",
+                    f"](https://github.com/nopara73/LongevityWorldClock/blob/{res['edition']}/docs/repeatability.md)",
+                )
+            pages["../../" + page] = f"{title}\n\n{note}\n\n{body}"
+    return pages
 
 
 def save(data):

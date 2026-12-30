@@ -53,6 +53,13 @@ def urine_clearance(d, serum):
     contributes time. Reject unknown time or volume inside the collection,
     even if the survey has a later valid interval.
     """
+    total, minutes = collection_totals(d)
+    rate = total / minutes.where(minutes.gt(0))
+    return (rate * d.URXUCR / serum).where((serum > 0) & (d.URXUCR > 0) & (total > 0))
+
+
+def collection_totals(d):
+    """Return the volume and elapsed minutes behind the clearance measurement."""
     total = pd.Series(0.0, index=d.index)
     minutes = total.copy()
     include = pd.Series(False, index=d.index)
@@ -62,8 +69,7 @@ def urine_clearance(d, serum):
         include |= v.gt(0)
         total += v.where(v.ge(0)).where(include, 0)
         minutes += t.where(t.gt(0)).where(include, 0)
-    rate = total / minutes.where(minutes.gt(0))
-    return (rate * d.URXUCR / serum).where((serum > 0) & (d.URXUCR > 0) & (total > 0))
+    return total, minutes
 
 
 @lru_cache

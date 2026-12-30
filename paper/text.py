@@ -147,6 +147,38 @@ def readme(info, study):
     return "\n\n".join(parts) + "\n"
 
 
+def selection_readme(original, result, site):
+    """Refresh only the two active gates, preserving the published clock above them."""
+    tag = result["edition"]
+    if f"PDF, {tag}" not in original:
+        raise ValueError("Expected the pinned clock README")
+    lines = original.splitlines()
+    for step, description in (
+        (
+            13,
+            "A better score shouldn’t come from going against a recommendation or losing physical capacity. We check each biomarker and every input in its formula.",
+        ),
+        (14, "If your health hasn’t changed, your biological age shouldn’t either."),
+    ):
+        title, slug = STEPS[step - 1]
+        (i,) = [pos for pos, line in enumerate(lines) if line.startswith(f"{step}. [")]
+        count = result["steps"][str(step)]["count"][2]
+        lines[i] = (
+            f"{step}. [{title}](docs/{slug}.md)<br>{description} "
+            f"[{count:,} biomarkers]({site}#step-{step}/kept) remain."
+        )
+    pos = lines.index("### " + GROUPS[NUMBER["model"]]) + 2
+    if not lines[pos].startswith("Both clocks require"):
+        raise ValueError("Check the boundary between screening and clock fitting")
+    lines[pos] = (
+        "Both clocks require every biomarker and every input to pass Step 14. "
+        f"The equations above and Steps 15–22 use the [{tag} results]"
+        f"(https://github.com/nopara73/LongevityWorldClock/tree/{tag}). "
+        "The [updated screening](research/selection/README.md) stops at Step 14."
+    )
+    return "\n".join(lines) + "\n"
+
+
 def screening_readme(original, clock, screening):
     """Publish the active results alongside the release that supplied the equations."""
     tag = clock["version"]

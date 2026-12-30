@@ -1,5 +1,7 @@
 # How well does your first reading predict your next one?
 
+> **Published clock · v2026-12-29.1**. This page documents the fitted clocks. The [current screening](../../research/selection/README.md) retains [75 biomarkers at Step 13](https://nopara73.github.io/LongevityWorldClock/curves/#step-13/kept) and [53 at Step 14](https://nopara73.github.io/LongevityWorldClock/curves/#step-14/kept).
+
 **[Step 14 · Eliminate unreliable measurements](step-14.md)**
 
 We test whether a measurement carries reproducible information about the individual. For each person we predict the same follow-up result twice, once with their first reading and once with the population median. We pool both sexes and test whether the first reading reduces mean absolute error, correcting for multiple tests.

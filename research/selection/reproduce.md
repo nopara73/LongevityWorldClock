@@ -28,6 +28,14 @@ The command builds the measured and extrapolated grid for each estimable associa
 
 Use `python -m research.selection.collect .artifacts/new-scores --all` in a disposable copy to reassemble the archive. This checks the frozen review inputs, which include exact hashes of the original aggregates. Numerical differences across optimizers, compilers and linear algebra libraries can change these hashes. Compare the full-precision grids, improvements and stability of the cut points before preparing any new review. Never carry a verdict to a changed prompt silently.
 
+## Reconstruct the ingredient checks
+
+Use the same development files, sex, chosen duration, assay rules and measured score grid as the corresponding curve. Run `python -m research.selection.sweep` with `LWC_DATA` set. The program checks sample sizes, bounds and each reconstructed combination against the original values. The table-based LDL estimate retains its original rounding. No individual records are written.
+
+[The input lock](input-lock.json) binds the formula inputs and capacities to the original review and [additional passages](input-passages.json). The command `python -m research.selection.input_review` verifies the lock. Only a new, authorized interpretation needs `--live <empty-directory>`. Both replies are saved independently. The public replay checks each request against its receipts.
+
+[Aggregate comparisons](sweeps.json) store the frequency of each pattern of improving intervals per input. Each interval records the direction in input units, the first and last open bands between sorted source limits and whether weight-maintenance guidance applies. Endpoints touching a boundary do not cross it. The same interval must support both parts of a corroborated conflict. [Replay](parts.py) preserves the order of the limits and never joins intervals from different profiles. The [synthetic examples](illustrations.json) are verified after selection and cannot change it.
+
 ## Evidence files
 
 - [Archive](archive.json) records the scope, date, public links and SHA-256 digests of the additional source material. For source 78 each local text bundle has the listed article URLs followed by the numbered rendered lines. On sex-specific pages check the female selector separately. The [profile register](profiles.jsonl) covers 78. [Passages](passages.jsonl) include the illustrated classification for 102. For 101 save the linked HTML. For 102 save the one-page ACCINS1152 PDF as `beachbody.pdf`. The local `beachbody.search` includes both charts transcribed from the image layer as well as the searchable text. Compare the illustrated bins with the PDF itself. The source copies stay in the private archive. The public pages can change, so fetching them today may not reproduce the original bytes. Verify an existing archive with `research.selection.intake.check_archive(folder)`.

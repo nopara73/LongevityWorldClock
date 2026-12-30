@@ -3,6 +3,7 @@
 import numpy as np
 import pandas as pd
 
+from .assays import collection_totals
 from .inputs import DIRECT, bill, compute
 from .measure import III_MISSING, survey_height
 from .score import evaluate
@@ -73,6 +74,9 @@ def readings(frame, x):
             )
         else:
             extra["urine_creatinine"] = d.URXUCR
+            if 6705 in x and "URDTIME1" in d:
+                extra["timed_ml"], extra["timed_min"] = collection_totals(d)
+                extra["timed_uc"] = d.URXUCR
             if "URXUMA2" in d:
                 if "morning_albumin" not in fields:
                     extra["morning_albumin"] = d.URXUMA2

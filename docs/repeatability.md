@@ -41,40 +41,22 @@ Here’s how some familiar biomarkers performed.
 | C-reactive protein | 29.8% |
 | Resting heart rate | 18.2% |
 
-We had comparable repeat readings for [90 of 111 biomarkers](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#step-14/tested). The first reading beat the median for 88. The improvement was statistically significant for 87 before correction and 86 after it.
+We had comparable retests for **56 of 75 biomarkers**. The first result beat the median for 54. The improvement was statistically significant for 54 before correcting for multiple tests and 53 after correction.
 
 ## What if we combine several measurements?
 
 **The combination and every reading it uses must pass.**
 
-The Fatty Liver Index uses waist circumference, weight, height, fasting triglycerides and a liver enzyme called GGT. Knowing the previous index reduced the error by 85.6%. Each of the five inputs also beat its own median, including fasting triglycerides at 37.9%. The index passed the repeatability test. It remained eligible only for men because it had already fallen out for women at [Step 12](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#test/7077/women).
+[Combined grip strength](https://nopara73.github.io/LongevityWorldClock/curves/#m7074) adds the strongest effort of each hand. The sum reduced prediction error by 71.5%. The stronger hand reduced it by 69.6% and the weaker hand by 63.4%. All three passed. Only the men’s sum had reached this step.
 
-We checked [every combination](../studies/variation/decisions-14.md#required-readings), including [12 readings](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#step-14/readings) that appeared only as inputs. Every combination that passed its own test also passed the input check.
+We checked [5 additional inputs](../research/selection/decisions.md#step-14-input-checks) separately. Every combination that passed its own test also passed the input check.
 
-[Statistical methods and calculations](../studies/variation/step-14.md#how-the-test-works) · [Does the interval matter?](../studies/variation/step-14.md#does-the-interval-matter)
-
-**[86 biomarkers](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#step-14/kept) remain.**
+**[53 biomarkers](https://nopara73.github.io/LongevityWorldClock/curves/#step-14/kept) remain**, 45 for men and 48 for women. [All results and adjusted probabilities](../research/selection/decisions.md#step-14-input-checks) · [Methods](../research/selection/methods.md#repeatability)
 
 ## Painful losses
 
-| Measurement | Why it fell out |
-|---|---|
-| [Total serum calcium](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#test/115), [Albumin-adjusted calcium](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#test/7235) | The first reading cut the error by 5.4% for total calcium. Its p-value rose from 0.0456 to 0.0582 after correction. Adjusting calcium for albumin gave an inconclusive 1.8% improvement. |
-| [Serum sodium](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#test/111), [Serum total CO₂](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#test/114) | Using each person’s own result increased the average error by 5.9% for sodium and 10.2% for total CO₂. |
-| [Two-hour plasma glucose](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#test/966) | We couldn’t verify the timing of the second glucose challenge. Fasting and random blood glucose answer different questions. |
-| [First-morning urine albumin](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#test/1275) | We had repeat spot urine samples but couldn’t identify paired first-morning specimens. |
-| [Corrected QT interval](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#test/545), [QT interval](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#test/691), [QRS duration](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#test/690), [PR interval](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#test/682), [QRS axis](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#test/692) | The repeat examination files lack the ECG readings needed to compare visits. |
-| [Monocyte count](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#test/973), [Neutrophil count](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#test/974), [Monocyte percentage](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#test/1040) | The automated blood count didn’t report these cell types separately. Only selected samples had a manual count. |
-| [Resting heart rate variability (SDNN)](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#test/13), [RMSSD](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#test/6462), [Low-frequency power](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#test/6466) | No paired five-minute ECG recordings for the beat-to-beat intervals at rest. |
-| [Measured creatinine clearance](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#test/6705) | A spot urine test can’t replace a timed collection. The second visit lacked the urine volume, collection time and creatinine concentration for the same interval. |
-| [Animal naming](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#test/866) | We had one count of animals named in a minute, with no second test to compare it with. |
-| [Time for five rapid chair rises](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#test/911) | The NHANES examiner asked for five stands at the usual pace. The rapid test requires the fastest possible time. |
-| [Maximum calf circumference](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#test/30) | Mid-upper arm and mid-thigh circumference passed at 83.6% and 79.1%. We couldn’t find paired calf measurements at the widest point. |
+- **[Heart rate variability](https://nopara73.github.io/LongevityWorldClock/curves/#m13), [magnesium](https://nopara73.github.io/LongevityWorldClock/curves/#m133), [neutrophil count](https://nopara73.github.io/LongevityWorldClock/curves/#m974) and [timed chair rises](https://nopara73.github.io/LongevityWorldClock/curves/#m911)** were among the 19 biomarkers without comparable retests. We couldn’t judge their repeatability.
+- **[Serum sodium](https://nopara73.github.io/LongevityWorldClock/curves/#m111) and [bicarbonate](https://nopara73.github.io/LongevityWorldClock/curves/#m114)** were better predicted by the median.
+- **[Total calcium](https://nopara73.github.io/LongevityWorldClock/curves/#m115)** reduced the error by 5.4%. The evidence fell short after correction (adjusted p = 0.063).
 
-We lacked comparable readings for [21 biomarkers](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#step-14/untested). Among the rest, [2 were better predicted by the median](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#step-14/below) and [2 had inconclusive results](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#step-14/insufficient).
-
-[All 111 decisions](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#step-14/all) · [Breakdown of exclusions](../studies/variation/step-14.md#breakdown-of-exclusions) · [Data and reproduction instructions](../studies/variation/README.md#reproduce-step-14)
-
-We applied the pooled results to each sex’s [Step 13 list](direction.md). That leaves [**72 candidates for men**](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#step-14/kept?sex=men) and [**79 for women**](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#step-14/kept?sex=women).
-
-[Next → Count the readings behind each biomarker](model.md)
+[The current screening](../research/selection/README.md) ends here. [Step 15](model.md) describes the published v2026-12-29.1 clocks, which use the [screening from that release](https://github.com/nopara73/LongevityWorldClock/blob/v2026-12-29.1/docs/repeatability.md).

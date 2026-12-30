@@ -86,8 +86,21 @@ function explain(a) {
     if (a.repeat) s += '<p><b>Independent repeat · ' + glossary[a.repeat] + '</b></p>';
     if (cited.length) s += '<div class="citations">' + cited.map(row => '<a target="_blank" rel="noreferrer" href="' + esc(row.url) +
         '">Source ' + row.source + ' · ' + esc(row.locator.replace(/ · excerpt \d+$/, "")) + ' ↗</a>').join("") + '</div>';
-    if (evidence.length) s += '<details class="more"><summary>All source comparisons (' +
-        evidence.length + ')</summary>' + sources(evidence) + '</details>';
+    if (a.checks) {
+        s += '<div class="checks"><b>One input at a time</b><small>Profiles where some change in the indicated direction could improve the score despite a conflict. These are possible changes, not recorded events.</small>';
+        for (const p of a.checks) {
+            s += '<div class="check"><div><b>' + esc(p.name) + '</b><span class="amount">' +
+                p.conflicts.toLocaleString("en-US") + ' / ' + p.n.toLocaleString("en-US") + '</span></div>' +
+                '<div class="' + (p.conflicts ? 'warn' : '') + '">' + esc(p.summary) + '</div>';
+            if (p.evidence.length) s += '<details class="more"><summary>Sources for this input</summary>' +
+                sources(p.evidence) + '</details>';
+            s += '</div>';
+        }
+        s += '<p>Combination alone · ' + glossary[a.whole] + '</p></div>';
+    }
+    const direct = evidence.filter(row => !row.ingredient);
+    if (direct.length) s += '<details class="more"><summary>Sources for the ' +
+        (a.checks ? 'combination' : 'measurement') + ' (' + direct.length + ')</summary>' + sources(direct) + '</details>';
     if (a.q != null)
         s += '<p>Step 12 · adjusted p = ' + fmt(a.q) + (a.flagged ? ' · ' +
             a.flagged.toLocaleString("en-US") + ' assay codes omitted from the fit' : '') + '</p>';
@@ -297,6 +310,8 @@ function display() {
             (mode.subset === "in" && yes) ||
             (mode.subset === "kept" && recommended) ||
             (mode.subset === "conflicts" && conflict) ||
+            (mode.subset === "combined" && subset.some(a => a.checks)) ||
+            (mode.subset === "inputs" && subset.some(a => a.checks && a.whole !== "opposite" && a.review === "opposite")) ||
             (mode.subset === "out" && !yes) ||
             (mode.subset === "change" && change);
         return (
@@ -328,7 +343,7 @@ function display() {
     for (const a of document.querySelectorAll("article")) observer.observe(a);
 }
 function focusCard() {
-    const route = {"#step-13/kept":"kept","#step-13/conflicts":"conflicts","#step-14/kept":"in"}[location.hash];
+    const route = {"#step-13/kept":"kept","#step-13/conflicts":"conflicts","#step-13/combined":"combined","#step-13/inputs":"inputs","#step-14/kept":"in"}[location.hash];
     if(route) {
         mode.subset = route;
         el("search").value="";

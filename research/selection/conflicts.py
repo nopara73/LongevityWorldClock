@@ -90,9 +90,8 @@ def decide(arms, rules, run, unavailable=False):
     return dict(verdict="aligned" if agreement else "silent", used=agreement, spans=[])
 
 
-def review(facts):
-    jobs = list(requests(facts))
-    readings = [read(f"readings-{n}.json") for n in (1, 2)]
+def checked_rules(jobs, prefix=""):
+    readings = [read(f"{prefix}readings-{n}.json") for n in (1, 2)]
     receipts = set()
     rules = defaultdict(list)
     for (row, request, mapping), a, b in zip(jobs, *readings, strict=True):
@@ -114,6 +113,11 @@ def review(facts):
                         accepted=[rec["answer"][code] == "yes" for rec in (a, b)],
                     )
                 )
+    return rules
+
+
+def review(facts):
+    rules = checked_rules(list(requests(facts)))
     output = {}
     for f in facts:
         for c in f["cases"]:

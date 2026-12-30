@@ -6,13 +6,16 @@ from pathlib import Path
 import numpy as np
 
 from lwc.display import NAMES
+from lwc.inputs import FIELDS, compute
 from research.review import compact
 from research.rms import curve, domain
 
 from .collect import tests, transform
-from .conflicts import review
+from .conflicts import decide, review
 from .corpus import HERE, rows
-from .reviewer import key, read
+from .input_review import NO_DIRECTION, capacity
+from .parts import apply, weight_advice
+from .reviewer import intervals, key, read
 
 BASE = HERE.parents[1] / "output" / "selection"
 GLUCOSE = {85, 958, 966}
@@ -123,7 +126,7 @@ def reduce(x, y):
     return ix
 
 
-def evidence(item, k, s, unit):
+def whole_evidence(item, k, s, unit):
     first = item["first"]
     verdict = first["verdict"]
     rules = item["rules"]
@@ -191,15 +194,132 @@ def evidence(item, k, s, unit):
     )
 
 
+def labels(v):
+    return {
+        "fvc": "FVC",
+        "fev1": "FEV₁",
+        "ast": "AST",
+        "alt": "ALT",
+        "ggt": "GGT",
+        "sbp": "systolic pressure",
+        "dbp": "diastolic pressure",
+    }.get(v, FIELDS[v][0])
+
+
+def input_checks(item):
+    checks = []
+    for p in item["first"].get("parts", []):
+        v = p["input"]
+        proposals = item["part_rules"][v]
+        phrases = []
+        for r in p["reasons"]:
+            reason = "Higher" if r["sign"] == 1 else "Lower"
+            why = " + ".join(dict.fromkeys("#" + str(proposals[i]["source"]) for i in r["uses"]))
+            phrases.append(f"{reason} · {why or 'loss of capacity'}")
+        used = {i for r in p["reasons"] for i in r["uses"]}
+        evidence = [
+            {
+                name: r[name]
+                for name in ("kind", "source", "url", "locator", "fact", "scope", "accepted")
+            }
+            | dict(used=i in used, focus=False)
+            for i, r in enumerate(proposals)
+        ]
+        checks.append(
+            dict(
+                field=v,
+                name=labels(v),
+                n=p["n"],
+                conflicts=p["conflicts"],
+                summary=" / ".join(dict.fromkeys(phrases))
+                or NO_DIRECTION.get(v, "No conflict found"),
+                evidence=evidence,
+            )
+        )
+    return checks
+
+
+def illustration(k, s, c, changes, item, unit):
+    """Synthetic examples only. Never supply them to the selection process."""
+    v = changes["v"]
+    a, b = changes["a"], changes["b"]
+    fixed = changes["st"]
+    start, end = [compute(k, {**fixed, v: t}, s) for t in (a, b)]
+    assert any(i <= start < end <= j or i >= start > end >= j for i, j in intervals(c))
+    rules = item["part_rules"][v]
+    hits = decide([[a, b]], rules, 0)["spans"]
+    sources = [r["uses"] for r in hits]
+    if capacity(v) * (b - a) < 0:
+        sources.insert(0, [])
+    actual = next(p for p in item["first"]["parts"] if p["input"] == v)
+    uses = next(
+        u
+        for u in sources
+        if any((b - a) * r["sign"] > 0 and u == r["uses"] for r in actual["reasons"])
+    )
+    cited = [rules[i] for i in uses]
+    context = ", ".join(f"{labels(name)} {t:g} {FIELDS[name][1]}" for name, t in fixed.items())
+    if any(weight_advice(r) for r in cited):
+        if v == "mass":
+            assert all(18.5 <= t / (fixed["height"] / 100) ** 2 <= 24.9 for t in (a, b))
+        elif v == "waist" and "mass" not in fixed:
+            context += ", BMI 22"
+    movement = "falls" if a > b else "rises"
+    label = labels(v)
+    label = label[0].upper() + label[1:]
+    suffix = "" if unit in ("ratio", "index") else f" {unit}"
+    text = f"{label} {movement} from {a:g} to {b:g} {FIELDS[v][1]}. The calculated value goes from {start:.4g} to {end:.4g}{suffix} and the score improves."
+    if not uses:
+        text = f"At a fixed FEV₁ of {fixed['fev1']:g} L, lowering FVC from {a:g} to {b:g} L raises the ratio from {start:.1%} to {end:.1%}. The score improves despite the loss of lung capacity."
+        return text, cited
+    return f"{text} Held fixed · {context}.", cited
+
+
+def evidence(item, k, s, unit, c, example):
+    first = item["first"]
+    direct = first.get("whole", first)
+    out = whole_evidence({**item, "first": direct}, k, s, unit)
+    if "whole" not in first:
+        return out
+    out["checks"] = input_checks(item)
+    out["whole"] = direct["verdict"]
+    if first["verdict"] != direct["verdict"]:
+        assert direct["verdict"] != "opposite" and first["verdict"] == "opposite"
+        msg, cited = illustration(k, s, c, example, item, unit)
+        for e in out["evidence"]:
+            e["focus"] = False
+        out["evidence"] = [
+            {
+                name: r[name]
+                for name in ("kind", "source", "url", "locator", "fact", "scope", "accepted")
+            }
+            | dict(used=True, focus=True, ingredient=True)
+            for r in cited
+        ] + out["evidence"]
+        out.update(
+            reason=msg,
+            example=msg,
+            docs=list(dict.fromkeys(r["source"] for r in cited)),
+            review=first["verdict"],
+        )
+    else:
+        assert example is None
+    out["repeat"] = (
+        item["repeat"]["verdict"] if item["repeat"]["verdict"] != first["verdict"] else None
+    )
+    return out
+
+
 def dataset():
     ts = tests()
     cc = curves()
     result = read("results.json")
     info = {r["metric"]: r for r in rows(HERE.parent / "decisions-9-11.jsonl")}
     facts = {f["metric"]: f for f in read("cases.json")}
-    audit = review(list(facts.values()))
+    audit = apply(review(list(facts.values())))
     idx = {r["metric"]: r for r in result["tests"]["rows"] + result["tests"]["auxiliary"]}
     old = set(map(tuple, result["changes"]["14"]["lost"]))
+    examples = read("illustrations.json")
     allrows = []
     for k in sorted({k for k, s in ts}):
         unit = info[k]["unit"]
@@ -226,7 +346,10 @@ def dataset():
                 else "The association did not pass the multiple-testing correction.",
             )
             if t["predicts"]:
-                a.update(stage=13, **evidence(audit[pair], k, s, unit))
+                a.update(
+                    stage=13,
+                    **evidence(audit[pair], k, s, unit, cc[pair], examples.pop(f"{k}-{s}", None)),
+                )
                 if [k, s] in result["steps"]["13"]["pairs"]:
                     item = idx[k]
                     kept = [k, s] in result["steps"]["14"]["pairs"]
@@ -252,6 +375,7 @@ def dataset():
             if k == 1125:
                 row["wide"][1] = max(row["wide"][1], h * 1.25)
         allrows.append(row)
+    assert not examples
     return dict(
         items=allrows,
         kinds=read("kinds.json"),

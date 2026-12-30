@@ -1,5 +1,7 @@
 # Which measurements are associated with survival?
 
+> **Published clock · v2026-12-29.1**. This page documents the fitted clocks. The [current screening](../research/selection/README.md) retains [75 biomarkers at Step 13](https://nopara73.github.io/LongevityWorldClock/curves/#step-13/kept) and [53 at Step 14](https://nopara73.github.io/LongevityWorldClock/curves/#step-14/kept).
+
 [Explore all biomarkers](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.3) · [Read the paper](https://nopara73.github.io/LongevityWorldClock/screening/screening-v2026-12-28.3/paper.pdf) · [Download the interactive study](https://github.com/nopara73/LongevityWorldClock/releases/download/v2026-12-29.1/Mortality-and-medical-evidence.html)
 
 We measured how much of the variation in time lived each biomarker explained after allowing for age. We checked for recommendations pointing against a supported part of each curve. We kept an association unless we found a conflict. The [worked example](../docs/screen.md) follows grip strength from the original observations to the statistical result.
@@ -17,10 +19,10 @@ A biomarker counts once in “Either” even if it qualified in both sexes. [Eve
 - [The complete monthly search for grip strength](grip.md)
 - [Uncertainty scores and assay limits](rms.md)
 - [Statistical methods](methods.md) and [checks of the calculations](checks.md)
-- [Step 13](../docs/direction.md), [each verdict](medical.md) and [agreement between runs](agreement.md)
+- [Step 13](https://github.com/nopara73/LongevityWorldClock/blob/v2026-12-29.1/docs/direction.md), [each verdict](medical.md) and [agreement between runs](agreement.md)
 
 We pooled observations across studies. Differences in population and incomplete follow-up can produce misleading associations. A survival difference between people cannot establish what happens when someone changes a measurement.
 
-[Step 14](../docs/repeatability.md) eliminates unreliable measurements and combinations that depend on them. [Follow the survivors into the panels](../docs/model.md).
+[Step 14](https://github.com/nopara73/LongevityWorldClock/blob/v2026-12-29.1/docs/repeatability.md) eliminates unreliable measurements and combinations that depend on them. [Follow the survivors into the panels](../docs/model.md).
 
 [Technical appendix](reproduce.md)

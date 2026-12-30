@@ -1,6 +1,8 @@
 # Count the readings behind each biomarker
 
-How many readings would we need to calculate every biomarker that passed [Step 14](repeatability.md)?
+> **Published clock · v2026-12-29.1**. This page documents the fitted clocks. The [current screening](../research/selection/README.md) retains [75 biomarkers at Step 13](https://nopara73.github.io/LongevityWorldClock/curves/#step-13/kept) and [53 at Step 14](https://nopara73.github.io/LongevityWorldClock/curves/#step-14/kept).
+
+How many readings would we need to calculate every biomarker that passed [Step 14](https://github.com/nopara73/LongevityWorldClock/blob/v2026-12-29.1/docs/repeatability.md)?
 
 A woman with an 80 cm waist and a height of 160 cm has a waist-to-height ratio of **0.50**. From the same two numbers we can estimate her relative fat mass at **76 − 20 ÷ 0.50 = 36%**.
 

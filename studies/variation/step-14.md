@@ -1,5 +1,7 @@
 # Eliminate unreliable measurements
 
+> **Published clock · v2026-12-29.1**. This page documents the fitted clocks. The [current screening](../../research/selection/README.md) retains [75 biomarkers at Step 13](https://nopara73.github.io/LongevityWorldClock/curves/#step-13/kept) and [53 at Step 14](https://nopara73.github.io/LongevityWorldClock/curves/#step-14/kept).
+
 **Step 14 · Short-term repeatability**
 
 [All 111 decisions](decisions-14.md) · [Retained biomarkers](decisions-14.md#retained-86) · [Reproduce Step 14](README.md#reproduce-step-14)

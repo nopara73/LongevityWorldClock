@@ -84,12 +84,12 @@ Whereas most biological aging clocks start with the biomarkers available in a pa
 
 11. [Acquire age and mortality data](docs/surveys.md)<br>We need to know each person’s age and sex at the time of measurement, how long they were followed and whether they died during that period. [161 biomarkers](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#step-11/kept) remain.
 12. [Require predictive value for mortality](docs/screen.md)<br>We can argue endlessly about what constitutes good health. Death leaves considerably less room for interpretation. [116 biomarkers](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#step-12/kept) remain.
-13. [Exclude conflicts with recommendations](docs/direction.md)<br>We exclude a relationship if any of our 99 sources recommends moving in the opposite direction. [111 biomarkers](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#step-13/kept) remain.
-14. [Eliminate unreliable measurements](docs/repeatability.md)<br>If your health hasn’t changed, your biological age shouldn’t either. [86 biomarkers](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#step-14/kept) remain.
+13. [Exclude conflicts with recommendations](docs/direction.md)<br>A better score shouldn’t come from going against a recommendation or losing physical capacity. We check each biomarker and every input in its formula. [75 biomarkers](https://nopara73.github.io/LongevityWorldClock/curves/#step-13/kept) remain.
+14. [Eliminate unreliable measurements](docs/repeatability.md)<br>If your health hasn’t changed, your biological age shouldn’t either. [53 biomarkers](https://nopara73.github.io/LongevityWorldClock/curves/#step-14/kept) remain.
 
 ### How do we build the clock?
 
-Both clocks require every biomarker and every input to pass Step 14.
+Both clocks require every biomarker and every input to pass Step 14. The equations above and Steps 15–22 use the [v2026-12-29.1 results](https://github.com/nopara73/LongevityWorldClock/tree/v2026-12-29.1). The [updated screening](research/selection/README.md) stops at Step 14.
 
 15. [Count the readings behind each biomarker](docs/model.md)
 16. [Estimate missing measurements and check the estimates](docs/missing.md)

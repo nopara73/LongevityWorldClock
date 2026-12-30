@@ -10,11 +10,14 @@ from . import atlas, gp, report
 from .collect import relative_fat, tests
 from .conflicts import decide, overlap, shared
 from .corpus import ACTIVE, BEACHBODY, HERE
+from .input_review import combined
 from .intake import intake
+from .parts import outcome
 from .protocol import HIGH, LOW, STATE, direction
 from .results import build
 from .reviewer import intervals, read
 from .score import project, unique_mesh
+from .sweep import sweep
 from .valley import search, simplex
 
 
@@ -62,6 +65,62 @@ def regressions():
     assert decide([], [], 0, True)["verdict"] == "unavailable"
 
 
+def input_regressions():
+    import pandas as pd
+
+    from lwc.assays import collection_totals, urine_clearance
+
+    # Contact with the limit on two distinct curves cannot create a crossing.
+    pref = dict(kind="preference", source=1, mode="toward", lo=None, hi=5, accepted=[True, True])
+    risk = dict(pref, mode="cross", kind="reference", accepted=[True, False])
+    row = dict(
+        input="albumin",
+        n=2,
+        limits=[5],
+        capacity=0,
+        patterns=[[1, [[1, 0, 0, 0]]], [1, [[1, 1, 1, 0]]]],
+    )
+    assert outcome(row, [pref, risk], 0)["conflicts"] == 0
+    row["patterns"][0][1][0][2] = 1
+    assert outcome(row, [pref, risk], 0)["conflicts"] == 1
+    assert outcome(row, [pref, risk], 1)["conflicts"] == 0
+    # Strict loss of either capacity is a veto even without source limits.
+    # Keep the observed numerator. Do not allow FVC below FEV1 or use a flat tail.
+    x = dict(fev1=np.array([3.0, 4.0]), fvc=np.array([4.0, 5.0]))
+    curve = dict(x=[0, 0.5, 1.0, 1.1], score=[2.0, 1.0, 0.0, -1.0], measured=[1, 3])
+
+    def lungs(c):
+        tab = sweep(83, 1, x, [22, 22], c, "fvc", [])
+        return outcome(tab, [], 0)["conflicts"]
+
+    assert lungs(curve) == 2
+    assert lungs(dict(curve, score=[2.0, 1.0, 1.0, -1.0])) == 0
+    assert lungs(dict(curve, measured=[2, 4])) == 0
+    # Fixed and rounded parts must not be mistaken for a slope.
+    cap = dict(
+        albumin=np.array([4.0, 4.0]), height=np.array([160.0, 160.0]), mass=np.array([65.0, 75.0])
+    )
+    score = dict(x=[80.0, 120.0], score=[2.0, 1.0], measured=[0, 2])
+    r = dict(pref, source=58, kind="avoid", mode="less", hi=None)
+    chk = sweep(7569, 2, cap, [22, 22], score, "mass", [r])
+    assert outcome(chk, [r], 0)["signs"] == []
+    # A zero-volume interval within a completed collection still contributes time.
+    d = pd.DataFrame(
+        dict(
+            URXVOL1=[20.0, 20.0],
+            URXVOL2=[0.0, 0.0],
+            URXVOL3=[30.0, 30.0],
+            URDTIME1=[20.0, 20.0],
+            URDTIME2=[10.0, np.nan],
+            URDTIME3=[20.0, 20.0],
+            URXUCR=[90.0, 90.0],
+        )
+    )
+    vol, minutes = collection_totals(d)
+    assert vol.tolist() == [50, 50] and minutes.iloc[0] == 50 and np.isnan(minutes.iloc[1])
+    np.testing.assert_allclose(urine_clearance(d, pd.Series([1.0, 1.0])), [90, np.nan])
+
+
 def selection_checks(early, r):
     assert set(early["active_sources"]) == ACTIVE and len(ACTIVE) == 101
     assert {x["metric"] for x in early["assessments"] if BEACHBODY in x["matched_pages"]} == {447}
@@ -81,8 +140,30 @@ def selection_checks(early, r):
     assert (9, 2) not in pairs[13] and cases[9, 2]["repeat"]["verdict"] != "opposite"
     assert {(2719, 2), (1235, 2), (85, 2), (87, 1), (1125, 1)} <= pairs[14]
     assert not {93, 1229, 1230} & {k for k, _ in pairs[13]}
-    assert r["steps"]["13"]["count"] == [82, 90, 100]
-    assert r["steps"]["14"]["count"] == [64, 70, 76]
+    assert r["steps"]["13"]["count"] == [62, 66, 75]
+    assert r["steps"]["14"]["count"] == [45, 48, 53]
+    checks = combined()
+    assert (len({k for k, _ in checks}), len(checks), sum(map(len, checks.values()))) == (
+        40,
+        72,
+        183,
+    )
+    assert set(checks) == {p for p, d in cases.items() if "parts" in d["first"]}
+    assert set(checks) & pairs[14] == {(k, s) for k in (118, 129, 6628) for s in (1, 2)} | {
+        (7074, 1),
+        (7088, 2),
+    }
+    assert {(81, 1), (81, 2), (82, 1), (82, 2)} <= pairs[14]
+    assert not {(83, 1), (83, 2), (7235, 1), (7235, 2), (6705, 2)} & pairs[13]
+    for pair, vs in checks.items():
+        for run in ("first", "repeat"):
+            case = cases[pair][run]
+            assert tuple(v["input"] for v in case["parts"]) == vs
+            veto = any(v["conflicts"] for v in case["parts"])
+            assert case["verdict"] == ("opposite" if veto else case["whole"]["verdict"])
+        assert cases[pair]["first"]["parts"] == cases[pair]["repeat"]["parts"]
+    assert {r["metric"] for r in r["tests"]["rows"]} == {k for k, s in pairs[13]}
+    assert {r["metric"] for r in r["tests"]["auxiliary"]} == {26, 97, 558, 1253, 7191}
 
 
 def geometry(ts, cc):
@@ -139,9 +220,19 @@ def geometry(ts, cc):
 
 def verify():
     regressions()
+    input_regressions()
     ts = tests()
     cc = atlas.curves()
     geometry(ts, cc)
+    bounds = {(r["metric"], r["sex"], r["input"]): r["range"] for r in read("sweeps.json")["rows"]}
+    for tag, example in read("illustrations.json").items():
+        k, s = map(int, tag.split("-"))
+        for u in ("a", "b"):
+            for v, x in {**example["st"], example["v"]: example[u]}.items():
+                lo, hi = bounds[k, s, v]
+                assert lo <= x <= hi
+    for row in read("sweeps.json")["rows"]:
+        assert row["n"] == cc[row["metric"], row["sex"]]["n"] and row["range"][0] <= row["range"][1]
     early = intake(ts)
     assert compact(early) == compact(read("entry.json"))
     r = build(ts, cc)

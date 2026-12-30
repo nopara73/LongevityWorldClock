@@ -1,5 +1,7 @@
 # How often did the two judgments agree?
 
+> **Published clock · v2026-12-29.1**. This page documents the fitted clocks. The [current screening](../research/selection/README.md) retains [75 biomarkers at Step 13](https://nopara73.github.io/LongevityWorldClock/curves/#step-13/kept) and [53 at Step 14](https://nopara73.github.io/LongevityWorldClock/curves/#step-14/kept).
+
 We sent 116 sets of curves and source extracts to GPT-6.3 Astra twice. Each call started with an empty history. The first run determined eligibility. We kept the second for this comparison alone. Both returned all 207 sex-specific answers. None was missing.
 
 An opposing recommendation excluded an association. A switch between support and silence leaves the decision unchanged.
@@ -29,4 +31,4 @@ The answer changed in 1 cases. In 0 the repeat would have changed eligibility. O
 |---|---|---|---|---|
 | [Combined handgrip strength (sum of both hand maxima)](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.3#review/7074/men) | Men | No direction found | Supported in part | No |
 
-[All answers and explanations](medical.md) · [Step 13](../docs/direction.md) · [Methods](methods.md#medical-judgment-and-reproducibility)
+[All answers and explanations](medical.md) · [Step 13](https://github.com/nopara73/LongevityWorldClock/blob/v2026-12-29.1/docs/direction.md) · [Methods](methods.md#medical-judgment-and-reproducibility)

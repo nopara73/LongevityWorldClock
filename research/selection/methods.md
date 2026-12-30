@@ -57,6 +57,20 @@ Two independent readings by GPT-6.3 Astra at low effort, without tools, checked 
 
 We report an uncorroborated preference separately from agreement and silence. Where one preference conflicts and another agrees, we report the uncorroborated conflict. Silence means we found no applicable direction for this comparison in the available material. All three pass. A missing stable curve is recorded separately and cannot proceed.
 
+## One input at a time
+
+[Pulse pressure](https://nopara73.github.io/LongevityWorldClock/curves/#m7414) is the difference between two readings. At 135/80 it is 55 mmHg. At 135/85 it is 50. Both scores improve when the lower reading rises in this example. Looking only for advice about the difference would miss that incentive.
+
+For every participant used to fit the curve, we kept all but one reading fixed. We varied that input from the smallest to the largest value in the same sample. We checked the direction of each strictly improving stretch of the score inside the measured range of the combination. We applied the same source rule to that ingredient. Any conflict, or any improvement from losing capacity, rules out the curve for that sex. A single such profile suffices.
+
+We respected limits such as FEV₁ ≤ FVC, the order of the stronger and weaker hands, and the cap on weight in the nutritional indices. For the rounded Martin–Hopkins calculation we compared consecutive reported input levels using the published lookup table. We left plateaus and invalid results out. The VLDL estimate divides one triglyceride reading by five, so its check already covers that reading.
+
+We applied the [WCRF guidance](sources.md) against weight gain to changes within BMI 18.5–24.9 and against waist gain at that BMI. We used no invented height or weight when the context was missing. These are general comparisons, with no way to identify everyone recovering from illness. Collection time and volume in a timed urine test have no daily intake target.
+
+We reused both readings of a passage when the quantity, sex and protocol matched. For the remaining proposals, including the two liver enzymes, we froze [the input evidence](input-passages.json) and obtained [two](input-readings-1.json) [independent readings](input-readings-2.json) in the same way. Both led to the same ingredient decisions.
+
+The [counts](decisions.md#one-input-at-a-time) describe profiles that allow a conflict somewhere along the input range. They do not measure how often people actually change in this way. Fixing the other inputs at observed values avoids inventing an entire profile, but some combinations may still be physiologically unlikely. The worked examples use synthetic values.
+
 ## Repeatability
 
 Step 14 compares a person's prior reading with the population median as predictors of the next reading. It uses the [same paired observations and one-sided test against zero improvement](../../studies/variation/step-14.md). We recomputed both multiple-testing corrections for the changed membership, once across the union of candidate biomarkers and again across ingredient-only tests. A combination needs its own passing test and a pass for every input. Sex-specific eligibility from Step 13 is preserved. [Every retest and its result](decisions.md#step-14-input-checks) is available.

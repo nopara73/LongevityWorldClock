@@ -7,38 +7,12 @@ from .steps import NUMBER, STEPS, TITLES, VIEWS
 from .study import SIDES, interval
 
 
-def repeatability(info, study):
-    """Apply the pooled repeat-visit test to both lists before fitting."""
-    counts, rows = study.repeat_counts, study.retest
-    extra = {r["metric"]: r for r in study.repeats["auxiliary"]}
+def repeat_example(rows):
     rdw = rows[106]
     fit = rdw["pooled"]
-    url = reader(info, VIEWS["repeatability"])
 
     def gain(k, digits=1):
         return f"{rows[k]['pooled']['reduction']:.{digits}%}"
-
-    def link(path, name):
-        return f"[{name}]({reader(info, path)})"
-
-    losses = exclusions.markdown(exclusions.repeatability_losses(rows), link)
-    index_sexes = [side for side in SIDES if 7077 in study.eligible[side]]
-    if not index_sexes:
-        raise ValueError("Replace the repeatability example with an eligible combination")
-    index_scope = ""
-    if len(index_sexes) == 1:
-        other = next(s for s in SIDES if s not in index_sexes)
-        earlier = study.evidence.rows[7077, SIDES.index(other) + 1]
-        failed = "Step 13" if earlier["predicts"] else "Step 12"
-        index_scope = (
-            f" It remained eligible only for {index_sexes[0]} because it had already fallen out "
-            f"for {other} at [{failed}]({reader(info, 'test/7077/' + other)})."
-        )
-    input_result = (
-        f"[{counts['inputs']} combinations failed on an input]({url}/inputs)."
-        if counts["inputs"]
-        else "Every combination that passed its own test also passed the input check."
-    )
 
     return f"""# {TITLES["repeatability"]}
 
@@ -81,7 +55,107 @@ Here’s how some familiar biomarkers performed.
 | HDL cholesterol | {gain(94, 2)} |
 | Urine albumin-to-creatinine ratio | {gain(118, 2)} |
 | C-reactive protein | {gain(1125)} |
-| Resting heart rate | {gain(9)} |
+| Resting heart rate | {gain(9)} |"""
+
+
+def selection_chapters(result, site, source_count):
+    """Only Steps 13–14 are published separately during the pre-clock review."""
+    m, w, n = result["steps"]["13"]["count"]
+    a, b, total = result["steps"]["14"]["count"]
+    decisions = "../research/selection/decisions.md"
+    cases = [r["first"] for r in result["comparisons"]]
+    combined = [r for r in cases if "parts" in r]
+    extra = sum(r["verdict"] != r["whole"]["verdict"] for r in combined)
+    direction = f"""# {TITLES["direction"]}
+
+If your lungs lose capacity, your score shouldn’t improve.
+
+Take [FEV₁/FVC]({site}#m83). It measures how much of a full forced breath you can blow out in the first second. Suppose you still blow out 3 litres in that second, but the total falls from 4.5 to 4 litres. The ratio rises from 67% to 75%. Both the men’s and women’s curves give you a better score.
+
+That’s why **we check the combination and each of its inputs**.
+
+We compare every improvement on the curve with the [{source_count} sources](../research/selection/sources.md). Direct advice against the change rules it out. A proposed healthy range or a personal preference needs a second finding against the same change, such as crossing a risk boundary. A flat score gives no incentive either way.
+
+For each participant, we hold the other inputs fixed and vary one across its measured range. If the score can improve anywhere by going against those recommendations or losing capacity, we exclude the combination for that sex. We only count improvements inside the measured range of the combination.
+
+We checked [all {len(combined)} sex-specific combinations]({site}#step-13/combined). The input check alone ruled out [another {extra} curves]({site}#step-13/inputs). These are possible changes. We didn’t observe people making them.
+
+**[{n} biomarkers]({site}#step-13/kept) remain**, {m} for men and {w} for women.
+
+[Each input and its result]({decisions}#one-input-at-a-time) · [All conflicts]({decisions}#step-13-conflicts) · [How we interpret recommendations](../research/selection/methods.md)
+
+## Painful losses
+
+- **[Pulse pressure]({site}#m7414)** fell out for both sexes. At a systolic pressure of 135 mmHg, raising diastolic pressure from 80 to 85 mmHg narrowed the gap and improved the score.
+- **[Waist-to-hip ratio]({site}#m32)** fell out for women. With hips at 100 cm, increasing the waist from 70 to 75 cm improved the score. The men’s result fell out at Step 12.
+- **[Calculated LDL cholesterol]({site}#m93)** fell out for both sexes. All three formulas could give a better score for raising LDL against direct advice.
+- **[Resting heart rate]({site}#m9)** fell out for women. The two readings disagreed about applying a low-pulse example without knowing heart rate variability. We used the first reading as planned.
+- **[Albumin-adjusted calcium]({site}#m7235)** fell out for both sexes. With calcium held fixed, raising albumin beyond the upper reference limit could improve the score.
+
+[Next → {TITLES["repeatability"]}](repeatability.md)
+"""
+    rows = {r["metric"]: r for r in result["tests"]["rows"]}
+    more = {r["metric"]: r for r in result["tests"]["auxiliary"]}
+    fits = [r["pooled"] for r in rows.values() if r.get("pooled")]
+    above = sum(f["reduction"] > 0 for f in fits)
+    nominal = sum(f["p"] < result["tests"]["fdr"] for f in fits)
+    retest = f"""{repeat_example(rows)}
+
+We had comparable retests for **{len(fits)} of {n} biomarkers**. The first result beat the median for {above}. The improvement was statistically significant for {nominal} before correcting for multiple tests and {total} after correction.
+
+## What if we combine several measurements?
+
+**The combination and every reading it uses must pass.**
+
+[Combined grip strength]({site}#m7074) adds the strongest effort of each hand. The sum reduced prediction error by {rows[7074]["pooled"]["reduction"]:.1%}. The stronger hand reduced it by {rows[53]["pooled"]["reduction"]:.1%} and the weaker hand by {more[7191]["pooled"]["reduction"]:.1%}. All three passed. Only the men’s sum had reached this step.
+
+We checked [{len(more)} additional inputs]({decisions}#step-14-input-checks) separately. Every combination that passed its own test also passed the input check.
+
+**[{total} biomarkers]({site}#step-14/kept) remain**, {a} for men and {b} for women. [All results and adjusted probabilities]({decisions}#step-14-input-checks) · [Methods](../research/selection/methods.md#repeatability)
+
+## Painful losses
+
+- **[Heart rate variability]({site}#m13), [magnesium]({site}#m133), [neutrophil count]({site}#m974) and [timed chair rises]({site}#m911)** were among the {n - len(fits)} biomarkers without comparable retests. We couldn’t judge their repeatability.
+- **[Serum sodium]({site}#m111) and [bicarbonate]({site}#m114)** were better predicted by the median.
+- **[Total calcium]({site}#m115)** reduced the error by {rows[115]["pooled"]["reduction"]:.1%}. The evidence fell short after correction (adjusted p = {rows[115]["q"]:.3f}).
+
+[The current screening](../research/selection/README.md) ends here. [Step 15](model.md) describes the published {result["edition"]} clocks, which use the [screening from that release](https://github.com/nopara73/LongevityWorldClock/blob/{result["edition"]}/docs/repeatability.md).
+"""
+    return {"docs/direction.md": direction, "docs/repeatability.md": retest}
+
+
+def repeatability(info, study):
+    """Apply the pooled repeat-visit test to both lists before fitting."""
+    counts, rows = study.repeat_counts, study.retest
+    extra = {r["metric"]: r for r in study.repeats["auxiliary"]}
+    url = reader(info, VIEWS["repeatability"])
+
+    def gain(k, digits=1):
+        return f"{rows[k]['pooled']['reduction']:.{digits}%}"
+
+    def link(path, name):
+        return f"[{name}]({reader(info, path)})"
+
+    losses = exclusions.markdown(exclusions.repeatability_losses(rows), link)
+    index_sexes = [side for side in SIDES if 7077 in study.eligible[side]]
+    if not index_sexes:
+        raise ValueError("Replace the repeatability example with an eligible combination")
+    index_scope = ""
+    if len(index_sexes) == 1:
+        other = next(s for s in SIDES if s not in index_sexes)
+        earlier = study.evidence.rows[7077, SIDES.index(other) + 1]
+        failed = "Step 13" if earlier["predicts"] else "Step 12"
+        index_scope = (
+            f" It remained eligible only for {index_sexes[0]} because it had already fallen out "
+            f"for {other} at [{failed}]({reader(info, 'test/7077/' + other)})."
+        )
+    input_result = (
+        f"[{counts['inputs']} combinations failed on an input]({url}/inputs)."
+        if counts["inputs"]
+        else "Every combination that passed its own test also passed the input check."
+    )
+
+    return f"""{repeat_example(rows)}
 
 We had comparable repeat readings for [{counts["tested"]} of {counts["total"]} biomarkers]({url}/tested). The first reading beat the median for {counts["above"]}. The improvement was statistically significant for {counts["nominal"]} before correction and {counts["supported"]} after it.
 

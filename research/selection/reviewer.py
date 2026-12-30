@@ -175,6 +175,12 @@ def live(directory):
     assert plan["cases"] == digest(facts)
     assert plan["passages"] == digest(rows(HERE / "passages.jsonl"))
     assert plan["requests"] == {ident(r): digest(q) for r, q, _ in jobs}
+    run_jobs(directory, jobs)
+
+
+def run_jobs(directory, jobs, prefix=""):
+    """Separate the input-only packets from the original curve review."""
+    directory.mkdir(exist_ok=True, parents=True)
     receipts = set()
     for n in (1, 2):
         batch = []
@@ -207,7 +213,7 @@ def live(directory):
             assert rec["receipt"] not in receipts
             receipts.add(rec["receipt"])
             batch.append(rec)
-        write(f"readings-{n}.json", batch)
+        write(f"{prefix}readings-{n}.json", batch)
 
 
 if __name__ == "__main__":

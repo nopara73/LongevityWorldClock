@@ -9,11 +9,12 @@ from studies.variation import step14 as st
 from .collect import tests
 from .conflicts import review
 from .intake import intake
+from .parts import apply
 from .reviewer import prepare, read, write
 
 
 def verdicts(facts):
-    cases = review(facts)
+    cases = apply(review(facts))
     counts = {}
     changes = []
     readings = []
@@ -33,7 +34,7 @@ def verdicts(facts):
         if first != again:
             changes.append(dict(metric=k, sex=s, first=first, repeat=again))
         readings.append(dict(metric=k, sex=s, first=a, repeat=b))
-    runs = [read(f"readings-{i}.json") for i in (1, 2)]
+    runs = [read(f"{prefix}readings-{i}.json") for prefix in ("", "input-") for i in (1, 2)]
     checks = dict(
         agreement=counts, disagreements=changes, records=digest(runs), comparisons=readings
     )

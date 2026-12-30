@@ -1,12 +1,14 @@
 # Survival curves and the recommendations we checked
 
+> **Published clock · v2026-12-29.1**. This page documents the fitted clocks. The [current screening](../research/selection/README.md) retains [75 biomarkers at Step 13](https://nopara73.github.io/LongevityWorldClock/curves/#step-13/kept) and [53 at Step 14](https://nopara73.github.io/LongevityWorldClock/curves/#step-14/kept).
+
 We asked GPT-6.3 Astra to compare each curve with the listed passages. Only an opposing recommendation excluded a result. A missing sex means it did not reach this step.
 
 Does any of our 99 sources recommend moving in the opposite direction?
 
 The links lead to the original sources. We summarize their advice. The reasons beneath each sex are the model’s own words, including the independent repeat. [Source coverage](sources.md) was incomplete.
 
-[Find a biomarker](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.3#step-13/judgments) · [Compare both readings](agreement.md#every-disagreement) · [Step 13](../docs/direction.md) · [How to read the values](methods.md#translating-the-curve-into-readings)
+[Find a biomarker](https://nopara73.github.io/LongevityWorldClock/screening/?s=screening-v2026-12-28.3#step-13/judgments) · [Compare both readings](agreement.md#every-disagreement) · [Step 13](https://github.com/nopara73/LongevityWorldClock/blob/v2026-12-29.1/docs/direction.md) · [How to read the values](methods.md#translating-the-curve-into-readings)
 
 | Recommendation | Men | Women | Men, repeat | Women, repeat |
 |---|---:|---:|---:|---:|
