@@ -31,3 +31,17 @@ Calculate $r_{ij}$ from the curve scores, including $r_{ii}=1$. Use sampling-wei
 We chose the discount to limit double counting. The paired C-index comparisons leave room for a small gain or loss in either sex. These holdouts informed earlier decisions. We estimated about half the finalist scores from other measurements. Those estimates enter both the calibration and the correlations.
 
 The [recorded weights](weights.json) belong to this panel. Multiply each annualized score by its final coefficient and sum once. Each coefficient already includes the calibration multiplier and the normalized discount.
+
+### Score a partial record
+
+If you skip a grip test, we still want to estimate the score you would have received had you taken it. We keep the same curves, calibration multipliers and redundancy discounts for everyone using that panel.
+
+Let $O$ be the available measurements and $a_i$ the recorded final coefficient. Our estimate is the average full score across plausible completions of your record.
+
+$$
+\widehat S(O) = \mathbb E[S \mid O] = \sum_i a_i\,\mathbb E[f_i \mid O].
+$$
+
+Use the actual score wherever the reading is known or can be calculated exactly. For each missing term, use the other measurements to estimate a distribution of possible readings and average their scores. On a U-shaped curve, averaging the readings first could put you near the minimum even when the plausible readings on either side score poorly.
+
+Learn these relationships separately by sex in the development sample. Keep chronological age and survival outcomes out of the estimate. With every input present, the calculation gives the ordinary full score.
