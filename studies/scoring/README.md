@@ -45,3 +45,17 @@ $$
 Use the actual score wherever the reading is known or can be calculated exactly. For each missing term, use the other measurements to estimate a distribution of possible readings and average their scores. On a U-shaped curve, averaging the readings first could put you near the minimum even when the plausible readings on either side score poorly.
 
 Learn these relationships separately by sex in the development sample. Keep chronological age and survival outcomes out of the estimate. With every input present, the calculation gives the ordinary full score.
+
+### Uncertainty from missing measurements
+
+How much could your score change if you took the missing tests? We use the spread of the same full scores we averaged above.
+
+$$
+u(O) = \sqrt{\operatorname{Var}(S \mid O)}.
+$$
+
+Draw the missing readings together. For example, a man with a strong grip on one side is also likely to have a high combined grip score. Varying those scores independently would miss part of the uncertainty in their sum.
+
+We use this standard deviation directly, without an empirical correction. It reaches zero when every input is known. Uncertainty about how long someone will live remains.
+
+We [hid roughly half the available measurement groups](uncertainty.md) in 16,620 men and 18,792 women. Larger estimates of uncertainty consistently flagged larger errors. The model’s central 95% range contained the hidden contribution **89.1% of the time in men and 92.0% in women**. Nobody had the entire panel measured, so we could check only the contributions we hid.
