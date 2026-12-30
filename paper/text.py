@@ -42,19 +42,11 @@ def letter(side):
 
 def equation(side, form):
     """Display the complete mapping from measured inputs to biological age."""
-    # With the outer integral, two names of up to 49 characters combined
-    # fit the current equations in an 808 px GitHub README.
     rows = []
-    pending_length = None
     for i, term in enumerate(form["terms"], 1):
         name = LABELS[term["metric"]][0]
-        item = rf"{letter(side)}_{{{i}}}(\text{{{name}}})"
-        if pending_length is not None and pending_length + len(name) <= 49:
-            rows[-1] += " + " + item
-            pending_length = None
-        else:
-            rows.append((r"&{}+ " if rows else "&") + item)
-            pending_length = len(name)
+        sign = "{}+{}" if i > 1 else ""
+        rows.append(rf"{sign}&{letter(side)}_{{{i}}}(\text{{{name}}})")
     sex = rf"\mathrm{{{side}}}"
     return "\n".join(
         [

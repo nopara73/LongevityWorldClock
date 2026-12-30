@@ -117,15 +117,12 @@ def test_readme_contract(study, pages):
         assert rhs.startswith(start) and rhs.endswith(end)
         body = rhs[len(start) : -len(end)].strip()
         assert body.startswith(r"\begin{aligned}") and body.endswith(r"\end{aligned}")
-        terms = body.splitlines()[1:-1]
-        actual = " ".join(
-            row.removesuffix(r"\\").strip().removeprefix("&").removeprefix("{}") for row in terms
-        )
+        terms = body.removeprefix(r"\begin{aligned}").removesuffix(r"\end{aligned}")
         prefix = "f" if side == "men" else "g"
-        assert actual == " + ".join(
-            rf"{prefix}_{{{j}}}(\text{{{LABELS[t['metric']][0]}}})"
+        assert [row.strip() for row in terms.split(r"\\")] == [
+            ("{}+{}" if j > 1 else "") + rf"&{prefix}_{{{j}}}(\text{{{LABELS[t['metric']][0]}}})"
             for j, t in enumerate(f["terms"], 1)
-        )
+        ]
         assert not {"age", "birth", "dob"} & set(f["fields"])
     end = blocks.index("## Opportunities for individualization")
     tail = blocks[split_at + 1 : end]
