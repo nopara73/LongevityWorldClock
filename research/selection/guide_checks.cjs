@@ -31,9 +31,43 @@ for (const [term, key] of Object.entries({
     "navy method": 6698,
     triglycerides: 97,
     "Peak expiratory flow": 84,
+    "InBody phase angle": 221,
+    bodyfatpercentage: 33,
+    "change in body mass index": 7524,
+    "Garmin Body Battery": 6665,
 })) {
     assert.equal(scope.rank(term)[0]?.id, "m" + key, term);
 }
+// InBody is a device search. Include the family, its cited outputs and the two related equations.
+const citesInBody = (i) => guide.notes[i].slice(1).some((url) => url.includes(".inbody."));
+const cited = Object.entries(guide.paths)
+    .filter(([, [, , path]]) => path.some(citesInBody))
+    .map(([k]) => "m" + k);
+assert.ok(cited.includes("m221"));
+for (const term of ["inbody", "InBody", "In Body", "in-body", "InBody scan"]) {
+    const hits = scope.rank(term);
+    const direct = hits.slice(0, -2);
+    const expected = new Set(["raw100033", ...cited]);
+    for (const id of expected) assert.ok(direct.some((r) => r.id === id), id);
+    assert.ok(direct.every((r) => expected.has(r.id) || /\binbody\b/i.test(r.name)), term);
+    const related = hits.slice(-2);
+    assert.deepEqual(new Set(related.map((r) => r.id)), new Set(["m234", "m6696"]));
+    assert.ok(related.every((r) => r.category.startsWith("Related")));
+    assert.ok(hits.every((r) => !r.similar));
+}
+assert.ok(scope.rank("InBody body fat").some((r) => r.id === "m234" && r.category.includes("NHANES")));
+assert.ok(scope.rank("InBody muscle mass").some((r) => r.id === "m6696" && r.category.includes("Sergi")));
+// Suffixes of one word must not join the next word, even without a competing alias.
+const unrelated = scope.rank("body").filter((r) => ["m6665", "m857", "m7524"].includes(r.id));
+assert.equal(unrelated.length, 3);
+assert.equal(scope.rank("inbody", unrelated).length, 0);
+for (const term of ["teinbody", "ingblood", "ssindex"]) {
+    assert.equal(scope.rank(term).length, 0, term);
+}
+assert.ok(scope.rank("cholestrol")[0].similar);
+const globin = scope.rank("globin");
+assert.ok(globin.some((r) => r.id === "m100"));
+assert.ok(globin.every((r) => !r.similar));
 assert.equal(
     scope
         .rank("blood pressure")

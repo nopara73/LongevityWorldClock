@@ -532,18 +532,18 @@ function listPage(step, view, query) {
     };
     const size = 50;
     function render(page = 0) {
-        const term = words(el("term").value).replaceAll(" ", ""),
+        const term = queryWords(el("term").value),
             category = el("category").value;
-        const ids = term ? new Set(rank(el("term").value).map((r) => r.id)) : null;
+        const ids = term ? new Set(rank(term).map((r) => r.id)) : null;
         const rows = data.filter(
             (r) =>
                 (!category || domain(r) === category) &&
                 (!ids ||
                     ids.has((raw ? "raw" : "m") + r[0]) ||
                     (raw && r[5].some((k) => ids.has("m" + k))) ||
-                    words(r[1] + " " + r[0] + " " + domain(r))
-                        .replaceAll(" ", "")
-                        .includes(term)),
+                    words(r[1]).includes(term) ||
+                    String(r[0]).includes(term) ||
+                    words(domain(r)).includes(term)),
         );
         const start = page * size;
         el("found").textContent = rows.length

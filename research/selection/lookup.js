@@ -60,6 +60,21 @@ const synonyms = {
     6698: ["Navy method", "US Navy", "Navy body fat"],
     7074: ["combined grip strength"],
 };
+// Device names help find measurements without making different protocols synonyms.
+const deviceTerms = {
+    raw100033: ["InBody", "InBody body composition"],
+    m221: ["InBody phase angle"],
+    m230: ["InBody extracellular water", "InBody ECW"],
+    m233: ["InBody intracellular water", "InBody ICW"],
+    m236: ["InBody extracellular to intracellular water ratio", "InBody ECW ICW"],
+    m293: ["InBody arm impedance"],
+    m294: ["InBody leg impedance"],
+    m295: ["InBody whole body impedance"],
+};
+const relatedMethods = {
+    m234: ["InBody body fat percentage", "NHANES wrist-to-ankle equation"],
+    m6696: ["InBody skeletal muscle mass", "Sergi equation"],
+};
 const rawIndex = new Map();
 const shortSteps = [
     "",
@@ -89,6 +104,8 @@ const words = (s) =>
         .replace(/γ/g, " gamma ")
         .replace(/[^a-z0-9]+/g, " ")
         .trim();
+// Normalize a leading brand name without changing phrases like "change in body weight".
+const queryWords = (s) => words(s).replace(/^in ?body(?: (?:scan|test))?\b/, "inbody");
 const fromRaw = (id) => {
     const raw = rawIndex.get(id);
     if (raw[5].length) return raw[5];
@@ -96,10 +113,24 @@ const fromRaw = (id) => {
 };
 const metricName = (k) => index.get(k)?.name || guide.paths[k][0];
 const searchRows = new Map();
-function candidate(id, name, category, names = []) {
-    const versions = [...new Set([name, ...names].map(words).filter(Boolean))];
+function searchPriority(id) {
+    if (id.startsWith("group")) return 1.5;
+    if (id.startsWith("raw")) return 0.45;
+    return index.has(+id.slice(1)) ? -0.2 : 0;
+}
+function searchTerms(names) {
+    const versions = [...new Set(names.map(words).filter(Boolean))];
     const keys = versions.map((n) => n.replaceAll(" ", ""));
-    searchRows.set(id, { id, name, category, keys, tokens: versions.map((s) => s.split(" ")) });
+    return { versions, keys, tokens: versions.map((s) => s.split(" ")) };
+}
+function candidate(id, name, category, names = []) {
+    const terms = searchTerms([name, ...names, ...(deviceTerms[id] || [])]);
+    const row = { id, name, category, priority: searchPriority(id), ...terms };
+    if (relatedMethods[id]) {
+        const [alias, method] = relatedMethods[id];
+        row.related = { id, name, category: "Related · " + method, ...searchTerms([alias]) };
+    }
+    searchRows.set(id, row);
 }
 function buildIndex() {
     for (const row of guide.raw) rawIndex.set(row[0], row);
@@ -136,53 +167,52 @@ function near(a, b) {
               (a[i] === b[i + 1] && a[i + 1] === b[i] && a.slice(i + 2) === b.slice(i + 2));
 }
 function rank(query, entries = searchRows.values()) {
-    const phrase = words(query),
+    const phrase = queryWords(query),
         compact = phrase.replaceAll(" ", "");
     if (!compact) return [];
-    const parts = phrase.split(" "),
-        matches = [],
-        rest = [];
-    const numeric = /^\d+$/.test(phrase);
-    for (const r of entries) {
-        let score = 10;
-        if (r.id === "m" + phrase || r.keys.includes(compact)) score = 0;
-        else if (
+    const parts = phrase.split(" ");
+    function score(r) {
+        if (r.id === "m" + phrase || r.keys.includes(compact)) return 0;
+        if (
             parts.length > 1 &&
             r.tokens.some(
                 (tokens) => tokens.length === parts.length && parts.every((x) => tokens.includes(x)),
             )
         )
-            score = 0.5;
-        else if (r.tokens[0].includes(phrase)) score = 1;
-        else if (r.keys[0].startsWith(compact)) score = 2;
-        else if (r.keys.some((k) => k.startsWith(compact))) score = 3;
-        else if (r.tokens.some((tokens) => parts.every((x) => tokens.some((t) => t.startsWith(x)))))
-            score = 4;
-        else if (r.keys.some((k) => k.includes(compact))) score = 5;
-        else {
-            if (!numeric && compact.length >= 4) rest.push(r);
-            continue;
-        }
-        const priority = r.id.startsWith("group")
-            ? 1.5
-            : r.id.startsWith("raw")
-              ? 0.45
-              : index.has(+r.id.slice(1))
-                ? -0.2
-                : 0;
-        matches.push([score + priority, r]);
+            return 0.5;
+        if (r.tokens[0].includes(phrase)) return 1;
+        if (r.keys[0].startsWith(compact)) return 2;
+        if (r.keys.some((k) => k.startsWith(compact))) return 3;
+        if (r.tokens.some((tokens) => parts.every((x) => tokens.some((t) => t.startsWith(x))))) return 4;
+        // Keep compact prefixes such as "FEV1FVC", but preserve word boundaries inside names.
+        if (r.versions.some((s) => s.includes(phrase))) return 5;
     }
-    if (!matches.length && compact.length < 75) {
-        for (const r of rest) {
-            if (r.keys.some((k) => near(compact, k))) matches.push([6, r]);
-            else if (
-                r.tokens.some((tokens) =>
-                    parts.every((x) => tokens.some((t) => t.startsWith(x) || near(x, t))),
-                )
+    function spelling(r) {
+        if (r.keys.some((k) => near(compact, k))) return 0;
+        if (
+            r.tokens.some((tokens) =>
+                parts.every((x) => tokens.some((t) => t.startsWith(x) || near(x, t))),
             )
-                matches.push([7, r]);
+        )
+            return 1;
+    }
+    const rows = Array.from(entries);
+    const matches = [];
+    function collect(match) {
+        for (const r of rows) {
+            const value = match(r);
+            if (value !== undefined) {
+                matches.push([value + (match === score ? r.priority : 0), r]);
+            } else if (r.related) {
+                // List related methods after all direct hits, at most once per measurement.
+                const related = match(r.related);
+                if (related !== undefined) matches.push([related + 7, r.related]);
+            }
         }
     }
+    collect(score);
+    const similar = !matches.length && compact.length >= 4 && compact.length < 75 && !/^\d+$/.test(phrase);
+    if (similar) collect(spelling);
     return matches
         .sort(
             ([a, p], [b, q]) =>
@@ -191,7 +221,7 @@ function rank(query, entries = searchRows.values()) {
                 p.name.length - q.name.length ||
                 p.name.localeCompare(q.name),
         )
-        .map(([s, r]) => ({ ...r, similar: s >= 6 }));
+        .map(([, r]) => ({ ...r, similar }));
 }
 function stops(id) {
     if (id.startsWith("m")) {
