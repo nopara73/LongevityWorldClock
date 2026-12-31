@@ -24,4 +24,4 @@ A single plasma panel contributed thousands of protein names. We kept 44 separat
 
 Whenever we found a new measurement, we added it here and kept the original label. Take [blood pressure](https://nopara73.github.io/LongevityWorldClock/curves/#raw9206). We listed both numbers from a cuff, [systolic pressure](https://nopara73.github.io/LongevityWorldClock/curves/#raw7) and [diastolic pressure](https://nopara73.github.io/LongevityWorldClock/curves/#raw8), as well as the original label. That gives us three entries for two readings.
 
-[Next → Decide what qualifies as a biomarker](filters.md) · [Save the interactive study](https://github.com/nopara73/LongevityWorldClock/releases/download/v2026-12-31.12/Longevity-World-Clock-Study.html)
+[Next → Decide what qualifies as a biomarker](filters.md) · [Save the interactive study](https://github.com/nopara73/LongevityWorldClock/releases/download/v2026-12-31.13/Longevity-World-Clock-Study.html)
