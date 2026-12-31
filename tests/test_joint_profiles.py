@@ -10,6 +10,7 @@ from studies.reconstruction.checks import PANELS, predict, train
 from studies.reconstruction.external import groups
 from studies.reconstruction.inputs import bases, calculate, label
 from studies.reconstruction.joint import JointModel, Profiles, _age_mass, population_moments
+from studies.reconstruction.overlap import fill_gaps, overlap
 
 
 def frame():
@@ -30,6 +31,31 @@ def frame():
     )
     tr = partition(p).eq("development")
     return p[tr], x[tr]
+
+
+def test_overlap_uses_only_observations_and_preserves_every_measured_pair():
+    p, x = frame()
+    x = x.iloc[:, :3].copy()
+    x.columns = [7, 9, 1239]
+    measured = x.notna()
+    measured.iloc[::2, 0] = False
+    measured.iloc[1::2, 2] = False
+    r, n = overlap(p, x, measured)
+    other, _ = overlap(p.drop(columns="weight"), x.where(measured, 1e6), measured)
+    pd.testing.assert_frame_equal(r, other)
+    assert n.loc[7, 1239] == 0 and np.isfinite(r.loc[7, 1239])
+    np.testing.assert_array_equal(n, measured.astype(int).T @ measured.astype(int))
+    # Inconsistent pairwise evidence can make a joint covariance fit shift
+    # observed entries. The discount must keep them exactly as measured.
+    observed = np.array([[1, 0.98, np.nan], [0.98, 1, -0.98], [np.nan, -0.98, 1]])
+    filled = fill_gaps(observed, n.to_numpy())
+    known = np.isfinite(observed)
+    np.testing.assert_array_equal(filled[known], observed[known])
+    assert filled[0, 2] < 0
+    with pytest.raises(ValueError, match="Undefined"):
+        fill_gaps(observed, n.to_numpy() + 1)
+    with pytest.raises(ValueError, match="No shared"):
+        fill_gaps(np.where(np.eye(3), 1.0, np.nan), np.eye(3))
 
 
 def test_age_integration_and_single_covariance():

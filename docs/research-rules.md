@@ -44,7 +44,7 @@ The selected model is [JointModel](../studies/reconstruction/joint.py) with empi
 
 The target population is the enrolled participants. Give each one equal total mass across their possible profiles throughout reconstruction, calibration, redundancy estimation, evaluation and the age reference. Never multiply by survey sampling weights. Keep survey fields for provenance and use actual dependence groups for uncertainty. Preserve probability masses within a person, continuous age adjustment and fitted biomarker coefficients.
 
-For a research examination condition on age and measurements. For a person submitting measurements, integrate the same model over the conditional age distribution given only the submitted readings. Average complete scores and calculate their joint spread. No actual or estimated single age enters scoring. Evaluate the personal procedure as used. For overlap, include covariance within each person’s possible profiles and covariance between people. For age references, retain the entire conditional distribution at recorded age. Separate experimental wave transfers from the protected temporal tests.
+For a research examination condition on age and measurements. For a person submitting measurements, integrate the same model over the conditional age distribution given only the submitted readings. Average complete scores and calculate their joint spread. No actual or estimated single age enters scoring. Evaluate the personal procedure as used. For age references, retain the entire conditional distribution at recorded age. Separate experimental wave transfers from the protected temporal tests.
 
 These decisions apply when modeling resumes. Keep the published clocks, their pinned evidence and their reproduction path unchanged in the meantime.
 
@@ -52,7 +52,9 @@ These decisions apply when modeling resumes. Keep the published clocks, their pi
 
 Use [independent calibration with a redundancy discount](../studies/scoring/README.md) for each clock. Preserve each eligible curve’s shape, minimum, uncertainty adjustment and capacity plateau. Fit each nonnegative multiplier using only comparable pairs with that biomarker measured in both people. An exact calculation from measured ingredients counts. An estimate of a missing term never counts. Apply this rule within each training fold and record the pair counts.
 
-Compute overlap from the completed scores, including estimated contributions. Weight each calibrated score by the reciprocal of the sum of its squared correlations with all scores, including itself. Normalize the weights to sum to one. Learn both parts separately by sex on development data only. If the panel changes, recompute the affected correlations and shares.
+For [Step 18](../studies/reconstruction/overlap.md), adjust each measured curve score for continuous age and study wave. Calculate each Pearson correlation on participants with both measurements, giving each participant equal weight. Exact calculations from measured inputs qualify. Exclude reconstructed readings. Preserve each measured correlation and estimate only pairs with zero joint observations through shared predictors. Flag unsupported estimates and undefined correlations. Record the identities and counts for each training split.
+
+Weight each calibrated score by the reciprocal of the sum of its squared correlations with all scores, including itself. Normalize the weights to sum to one. Learn both parts separately by sex on development data only. If the panel changes, recompute the affected correlations and shares.
 
 For a [partial record](../studies/scoring/README.md#score-a-partial-record), estimate the expected full-panel score given the available measurements. Keep every coefficient and the full-panel denominator fixed. Average each missing contribution over its plausible values using relationships learned in development. A missing reading does not change the panel.
 
