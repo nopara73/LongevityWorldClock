@@ -46,7 +46,7 @@ The target population is the enrolled participants. Give each one equal total ma
 
 For a research examination condition on age and measurements. For a person submitting measurements, integrate the same model over the conditional age distribution given only the submitted readings. Average complete scores and calculate their joint spread. No actual or estimated single age enters scoring. Evaluate the personal procedure as used. For age references, retain the entire conditional distribution at recorded age. Separate experimental wave transfers from the protected temporal tests.
 
-These decisions apply when modeling resumes. Keep the published clocks, their pinned evidence and their reproduction path unchanged in the meantime.
+Keep the [Step 20 mortality comparison](../studies/reconstruction/validation.md) separate from the released clocks. Preserve the published equations, their pinned evidence and their reproduction path.
 
 ## Mortality score after Step 14
 
@@ -61,3 +61,5 @@ For a [partial record](../studies/scoring/README.md#score-a-partial-record), est
 For [Step 19](../studies/reconstruction/uncertainty.md), use the same possible profiles (“ghosts”) for the personal score and its uncertainty. Keep submitted readings fixed. Reconstruct missing inputs jointly and calculate every derived biomarker within each profile. Score each complete profile with the same full equation. Report the probability-weighted mean score and its weighted standard deviation across profiles. With every input known, this uncertainty is zero. Apply no empirical correction.
 
 For a central 95% range, use the weighted 2.5th and 97.5th percentiles of those scores. Check coverage separately by sex by hiding groups of related measurements together. Compare the range for the hidden contribution with its measured value. Report observed coverage alongside nominal coverage and distinguish this check from validation of a complete score.
+
+When Step 21 resumes, match the reference to the submitted set of underlying readings. Use each reference participant’s age to construct plausible profiles and group them by age. In each profile reveal only the submitted inputs, then apply the same age-free personal scorer, including derivations and missing contributions. Compare with the resulting score distribution. Check the conversion by hiding measurements and testing for drift toward the middle.

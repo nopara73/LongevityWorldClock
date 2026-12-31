@@ -8,6 +8,8 @@ For [Step 18](overlap.md), 2,104 of the 2,118 pairs of curve scores have direct 
 
 For [Step 19](uncertainty.md), we score each possible complete profile (“ghost”). Their probabilities tell us how much each one counts. The average gives the person’s score and the standard deviation tells us how uncertain it is because of missing measurements.
 
+For [Step 20](validation.md), we compared mortality rankings on the same people, first with all their usable readings and then with progressively more readings hidden. This comparison stops at mortality scores. The calculator still uses the published equations.
+
 Suppose someone has a urine albumin result and no urine creatinine result. Each possible creatinine reading gives a different albumin-to-creatinine ratio. Every profile must use that person's actual albumin in both places.
 
 We keep one record of what was measured. The model supplies possible completions on demand. Their probabilities add up to one for each person. The same fitted model can represent a research participant whose age we know or someone who submits readings alone. The released clocks still use their published methods.
