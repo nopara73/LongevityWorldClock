@@ -1,4 +1,4 @@
-"""Recheck the locked mortality score and reading budgets on the same people."""
+"""Recheck the locked mortality score on the same people."""
 
 import argparse
 import json
@@ -7,8 +7,7 @@ import numpy as np
 
 from .balance import AgeBalance
 from .combined import HERE, SIDES, read_json
-from .combined_study import fit, fixed, save
-from .inputs import ingredients
+from .combined_study import fit, save
 from .measure import load
 from .rank import compare, pairs
 
@@ -31,15 +30,13 @@ def comparison_rows(report):
 
 
 def validate(sex, refresh=False):
-    f, x, part, shape, q, coef, model = fit(sex)
+    f, x, part, _, q, coef, model = fit(sex)
     side = SIDES[sex - 1]
     tr = part == "development"
     adjustment = AgeBalance.fit(f[tr])
-    budget = read_json(HERE / f"budget-{side}.json")
     path = HERE / "comparison.json"
     comparison = read_json(path)
     reference = comparison[side]
-    fields = set(budget["order"][: budget["targets"]["95"]])
     result = dict(
         waves={str(w): int(n) for w, n in f[tr].wave.value_counts().items()},
         complete=int(x[tr].notna().all(axis=1).sum()),
@@ -47,18 +44,13 @@ def validate(sex, refresh=False):
     for name in ("audit", "later"):
         a = part == name
         g = f[a]
-        reduced = x[a].copy()
-        for k in x:
-            if not set(ingredients(k)) <= fields:
-                reduced[k] = np.nan
         scores = dict(
             score=q[a] @ coef,
             mean=q[a].mean(1),
-            short=fixed(shape, reduced, sex) @ coef,
             calibrated=q[a] @ np.array([v["multiplier"] for v in model["terms"]]),
             age=g.exam_age.to_numpy(),
         )
-        contrasts = [("score", b) for b in ("mean", "short", "calibrated")]
+        contrasts = [("score", b) for b in ("mean", "calibrated")]
         report = compare(g, load()[0], scores, [*contrasts, ("calibrated", "mean")])
         report["refitted_age_adjustment"] = pairs(g, adjustment=adjustment).c(scores["score"])
         ref = reference[name]
@@ -79,7 +71,6 @@ def validate(sex, refresh=False):
         report.update(
             complete=int(x[a].notna().all(axis=1).sum()),
             observed=float(x[a].notna().mean().mean()),
-            empty_short=int(reduced.isna().all(axis=1).sum()),
         )
         print(
             side,

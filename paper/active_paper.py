@@ -296,19 +296,17 @@ def chapter(doc, files, spec, i):
         16: "When a reading is missing",
         17: "One scale for different curves",
         18: "How much does each curve add?",
-        19: "How many readings are enough?",
-        20: "How uncertain is a partial score?",
-        21: "Tests on held-out participants",
-        22: "From a mortality score to years",
+        19: "How uncertain is a partial score?",
+        20: "Tests on held-out participants",
+        21: "From a mortality score to years",
     }
     y = doc.begin(f"Step {i}   /   Building the clock", short[i])
     body = files[f"docs/{slug}.md"].split("\n\n")[1:-1]
     widths = {
         16: [145, 138, 237],
-        19: [92, 100, 95, 101, 132],
-        20: [217, 148, 155],
-        21: [64, 64, 62, 58, 84, 188],
-        22: [160, 165, 195],
+        19: [217, 148, 155],
+        20: [64, 64, 62, 58, 84, 188],
+        21: [160, 165, 195],
     }
     for item in body:
         if item.startswith("!["):
@@ -321,7 +319,7 @@ def chapter(doc, files, spec, i):
                     cells[0],
                     cells[2:],
                     widths[i],
-                    rh=16 if i == 22 else 18.5,
+                    rh=16 if slug == "years" else 18.5,
                     fs=8.2,
                     hs=7.7,
                 )
@@ -331,8 +329,11 @@ def chapter(doc, files, spec, i):
             y = doc.heading(y + 2, item[4:])
         elif not item.startswith("["):
             y = doc.para(
-                y, clean(item), size=10.55 if i == 22 else 11.0, lead=12.6 if i == 22 else 13.75
-            ) + (3 if i == 22 else 5.5)
+                y,
+                clean(item),
+                size=10.55 if slug == "years" else 11.0,
+                lead=12.6 if slug == "years" else 13.75,
+            ) + (3 if slug == "years" else 5.5)
     screening.bottom(
         doc,
         y - 3,
@@ -490,7 +491,6 @@ KEYS = [
     "missing",
     "calibrate",
     "discount",
-    "budget",
     "spread",
     "tests",
     "reference_years",
@@ -532,7 +532,7 @@ def render(folder, info, s, old, files):
             ("comparison", lambda d: race(d, s)),
         ]
     )
-    for i in range(16, 23):
+    for i in range(16, len(STAGES) + 1):
         pages.append((KEYS[i - 1], lambda d, i=i: chapter(d, files, plots[i], i)))
     pages.append(("discussion", lambda d: discussion(d, s)))
     for c in s.clocks:

@@ -13,7 +13,6 @@ STAGES = STEPS[:14] + [
     ("Estimate the contributions of missing readings", "missing"),
     ("Put the mortality curves on a common scale", "groups"),
     ("Discount information the curves share", "ranking"),
-    ("Find how few readings keep 95% of the gain over chance", "panel"),
     ("Estimate uncertainty from missing readings", "risk-curves"),
     ("Test the equations on people held out of training", "performance"),
     ("Convert the mortality score to years", "years"),
@@ -128,7 +127,7 @@ def number(x):
     return f"{float(x):.5g}"
 
 
-def validate(model, perf, budget, comparison):
+def validate(model, perf, calibration, comparison):
     side = model["side"]
     sex = SIDES.index(side) + 1
     from lwc.combined import scale
@@ -141,25 +140,17 @@ def validate(model, perf, budget, comparison):
     for term, recorded in zip(terms, calibrated, strict=True):
         assert all(term[k] == v for k, v in recorded.items())
     assert list(model["fields"]) == list(bill(ids))
-    assert sorted(budget["order"]) == sorted(model["fields"])
-    assert model["training"] == budget["training"] == sum(perf["waves"].values())
-    assert sum(f["people"] for f in budget["folds"]) == model["training"]
-    assert all(sorted(f["order"]) == sorted(model["fields"]) for f in budget["folds"])
+    assert model["training"] == calibration["training"] == sum(perf["waves"].values())
+    assert sum(f["people"] for f in calibration["folds"]) == model["training"]
     counts = [t["calibration_pairs"] for t in terms]
-    assert counts == budget["calibration_pairs"]
+    assert counts == calibration["calibration_pairs"]
     for n, pairs in zip(model["measured"], counts, strict=True):
         assert 0 < pairs <= n * (n - 1) // 2
-    for fold in budget["folds"]:
+    for fold in calibration["folds"]:
         assert all(
             0 < used <= total for used, total in zip(fold["calibration_pairs"], counts, strict=True)
         )
-    avg = np.average(
-        [f["c"] for f in budget["folds"]], axis=0, weights=[f["mass"] for f in budget["folds"]]
-    )
-    np.testing.assert_allclose(avg, budget["c"])
-    for k, v in budget["targets"].items():
-        assert int(np.flatnonzero(avg >= 0.5 + (avg[-1] - 0.5) * int(k) / 100)[0]) + 1 == v
-    assert budget["max_multiplier_diff"] < 2e-6
+    assert calibration["max_multiplier_diff"] < 2e-6
     for key in ("correlation", "overlap"):
         r = np.array(model[key])
         assert r.shape == (len(ids), len(ids)) and np.isfinite(r).all()
@@ -205,18 +196,14 @@ class Clock:
         self.terms = self.model["terms"]
         self.fields = self.model["fields"]
         self.perf = read_json(HERE / f"performance-{side}.json")
-        self.budget = read_json(HERE / f"budget-{side}.json")
+        calibration = read_json(HERE / f"calibration-{side}.json")
         self.comparison = comparison
-        validate(self.model, self.perf, self.budget, comparison)
+        validate(self.model, self.perf, calibration, comparison)
         self.terms_by_id = {t["metric"]: t for t in self.terms}
         self.values = example(self.model)
         self.x = observations(self.model, self.values)
         self.full = score(self.model, self.values)
         self.hand = score(self.model, {"grip": self.values["grip"]})
-        self.short = score(
-            self.model,
-            {k: self.values[k] for k in self.budget["order"][: self.budget["targets"]["95"]]},
-        )
         assert self.full["sd"] == 0 and self.full["known"] == len(self.terms)
         self.ref = self.model["reference"]
 

@@ -1,4 +1,4 @@
-"""Canonical public chapters shared by the README, the reader and the paper."""
+"""Shared screening chapters and the archived clock chapters. See composition.STAGES for the current clock."""
 
 # The key is the number of the first step in each group, as in a Markdown list.
 GROUPS = {

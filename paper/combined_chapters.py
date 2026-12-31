@@ -62,19 +62,13 @@ def charts(s):
             bars=True,
         ),
         19: chart(
-            "C-index by number of readings supplied",
-            [(c.sexes, list(enumerate(c.budget["c"], 1))) for c in s.clocks],
-            "Number of readings allowed",
-            base=0.5,
-        ),
-        20: chart(
             "How often did the model’s 95% range include the hidden contribution?",
             [("Expected", [95, 95]), ("Observed", [t["coverage_95_pct"] for t in masks])],
             ["Men", "Women"],
             bars=True,
             base=75,
         ),
-        21: chart(
+        20: chart(
             "C-index on the two test samples",
             [
                 (c.sexes, [c.perf[k]["estimates"]["score"]["c"] for k in ("audit", "later")])
@@ -84,7 +78,7 @@ def charts(s):
             bars=True,
             base=0.5,
         ),
-        22: chart(
+        21: chart(
             "What fraction at each age scored below the example?",
             [("Men", list(enumerate(m.ref["worked"][1]["fractions"], 18)))],
             "Age in the reference population",
@@ -169,12 +163,6 @@ def svg(plot):
             f'<text x="{x:.2f}" y="{y:.2f}" text-anchor="{a}" fill="{c}" font-weight="{700 if b else 400}" font-size="{19 if y == 31 else 15}">{escape(v)}</text>'
         )
     return "\n".join(s + ["</svg>", ""])
-
-
-def budget_rows(c):
-    top = c.budget["c"][-1]
-    for i, (key, v) in enumerate(zip(c.budget["order"], c.budget["c"], strict=True), 1):
-        yield [i, FIELDS[key][0], f"{v:.4f}", f"{(v - 0.5) / (top - 0.5):.1%}"]
 
 
 def receipts(c):
@@ -393,42 +381,8 @@ The discount changed the internal C-index by {m.perf["audit"]["deltas"]["score-c
 """,
     )
 
-    def crossing(c):
-        v = c.budget["c"]
-        goal = 0.5 + 0.95 * (v[-1] - 0.5)
-        k = c.budget["targets"]["95"]
-        return [c.sexes, f"{v[-1]:.4f}", f"{goal:.4f}", k, f"{v[k - 1]:.4f}"]
-
     add(
         19,
-        f"""
-A shorter list of tests is useful if it tells us nearly as much. We can try shorter lists without removing a single curve from the equation.
-
-### Decide which reading to ask for next
-
-We start with no results. At each turn we add the reading that lets us recover the most variation in the full score by a linear estimate. A new reading can also unlock a calculation that requires two ingredients. We repeat until every reading is available.
-
-### Test each length
-
-We used five-fold cross-validation. Four groups taught us which readings to request and how to combine them. We tested each length on the remaining group and rotated that role through all five.
-
-The individual mortality curves had already been learned from the development sample. This tests the choice of readings given those curves. The separate test samples are in [Step 21](performance.md).
-
-{{{{plot}}}}
-
-### Measure the gain over chance
-
-For men the full score reached {m.budget["c"][-1]:.4f}. Random guessing gives 0.5000. Keeping 95% of the gain means reaching **0.50 + 0.95 × ({m.budget["c"][-1]:.4f} − 0.50) = {crossing(m)[2]}**.
-
-{table(["Panel", "Full C-index", "Goal", "First length", "C-index there"], [crossing(c) for c in s.clocks])}
-
-This is the first crossing along the tested order. A different combination could do better. We kept the same people in every comparison, including people missing all the requested tests. They receive a common estimate in this exercise. The calculator requires at least one usable result.
-
-[Which readings entered at each length](full-results.md#reading-order). The full equation stays in place at every length. An individual’s uncertainty depends on which readings are missing.
-""",
-    )
-    add(
-        20,
         f"""
 Two people can both skip ten tests. If one skips ten tests that closely track their other results, we should know more about that person’s score.
 
@@ -438,7 +392,7 @@ For each partial profile we draw 10,000 possible sets of missing readings. We dr
 
 The standard deviation of those totals is our estimate of uncertainty from missing readings. The more the totals spread out, the less sure we are of the full score.
 
-{table(["Fictional man", "Estimated score", "Missing-data SD"], [[label, f"{p['score']:.5f}", f"{p['sd']:.5f}"] for label, p in [("Maximum grip alone", m.hand), (f"First {m.budget['targets']['95']} readings", m.short), ("Complete profile", m.full)]])}
+{table(["Fictional man", "Estimated score", "Missing-data SD"], [[label, f"{p['score']:.5f}", f"{p['sd']:.5f}"] for label, p in [("Maximum grip alone", m.hand), ("Complete profile", m.full)]])}
 
 The last zero means that we know the score exactly. We still don’t know when this person will die.
 
@@ -466,7 +420,7 @@ The nominal 95% range covered **{masks_text(s)}**. Higher uncertainty consistent
         ]
 
     add(
-        21,
+        20,
         f"""
 The score is meant to rank people by mortality risk. For each pair we need to know who died first. If we lose contact with one person while both are alive, the pair can’t settle the question.
 
@@ -488,13 +442,13 @@ The later surveys have shorter follow-up and fewer deaths. Their higher C-indice
 
 **No one in either test supplied every reading.** These results apply to records with estimated contributions. Performance with every test measured is unknown.
 
-[Paired differences, shorter records and age checks](full-results.md)
+[Paired differences and age checks](full-results.md)
 """,
     )
     p = m.ref["worked"][1]
     total = sum(p["fractions"])
     add(
-        22,
+        21,
         f"""
 Take a score near the middle of the men’s reference sample, **{p["score"]:.6f}**. How many years does it represent?
 
@@ -582,8 +536,6 @@ def supplement(s):
             f"{v['n']:,}",
             f"{v['median_followup']:.1f}",
             f"{v['estimates']['age']['c']:.4f}",
-            band(v["estimates"]["short"]),
-            v["empty_short"],
             f"{v['refitted_age_adjustment']:.4f}",
         ]
 
@@ -607,29 +559,17 @@ Each difference is relative to the simple average, in percentage points with a p
 
 ### What the two adjustments bought us
 
-Our score minus the comparison score, in C-index percentage points. “Short” allows only the readings up to the first 95% crossing. “Calibrated” omits the overlap discount.
+Our score minus the comparison score, in C-index percentage points. “Calibrated” omits the overlap discount.
 
 {table(["Panel", "Sample", "Comparison", "Difference (95% CI)"], [r for c in s.clocks for r in deltas(c)])}
 
 ### Checks on age and coverage
 
-Follow-up is the median in years. The age column uses age alone as a predictor after adjustment. Empty counts people with none of the shorter list available. We assigned them the unconditional estimate for this comparison. The last column repeats evaluation of the full score with the age adjustment re-estimated from this panel’s development records.
+Follow-up is the median in years. The age column uses age alone as a predictor after adjustment. The last column repeats evaluation of the full score with the age adjustment re-estimated from this panel’s development records.
 
-{table(["Panel", "Sample", "People", "Follow-up", "Age", "Short list C (95% CI)", "Empty", "Refitted adjustment"], [control(c, k) for c in s.clocks for k in ("audit", "later")])}
+{table(["Panel", "Sample", "People", "Follow-up", "Age", "Refitted adjustment"], [control(c, k) for c in s.clocks for k in ("audit", "later")])}
 
 An age-only C-index of 0.50 would indicate perfect balance on that check. The later male sample shows the largest departure. Age adjustment cannot make populations interchangeable.
-
-## Reading order
-
-The list is the order chosen on all development records. C-indices use separate orders learned in the training portion of each fold. Gain is (C − 0.5) divided by the corresponding full-list difference. These averages need not improve at every single addition.
-
-### Men
-
-{table(["Readings", "Added", "C-index", "Gain kept"], budget_rows(m))}
-
-### Women
-
-{table(["Readings", "Added", "C-index", "Gain kept"], budget_rows(w))}
 """
     years = """# Annual reference distributions
 
@@ -697,10 +637,6 @@ B=(R_{OO}+0.05 I)^{-1}R_{OM},\\qquad \\mu=zB,\\qquad V=R_{MM}-R_{MO}B.
 $$
 
 The diagonal addition stabilizes the solve for related measurements. Average each missing contribution using 13 normal quadrature points, transforming back and limiting estimated readings to development support. For the spread, jointly draw 10,000 vectors with that mean and covariance. This models relationships between terms, including derived ones. A lone ingredient that completes no term supplies no conditioning information. A simulated pair of terms need not agree exactly on a shared ingredient. See [what we could check](../studies/scoring/uncertainty.md).
-
-## Number of readings
-
-Given the covariance matrix of weighted contributions and their covariances with the total, take the subset unlocked by a proposed collection of readings. Regress the full score on this subset. At each step add the field that maximizes explained variance, breaking ties by field key. Relearn the order, estimation, multipliers, age adjustment and discounts in each development fold. Pool C-indices by comparable-pair weight. The original eligibility decisions and curve shapes stay fixed.
 
 ## Conversion to years
 

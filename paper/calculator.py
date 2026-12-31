@@ -48,7 +48,7 @@ def check(s, data, js):
         for x in (
             c.values,
             {"grip": c.values["grip"]},
-            {k: c.values[k] for k in c.budget["order"][: c.budget["targets"]["95"]]},
+            {k: c.values[k] for k in ("grip", "hct", "crp", "urine_albumin", "urine_creatinine")},
             {"fev1": 2.8, "albumin": 4.0, "arm": 34, "triceps": 18},
             {"crp": 0.001, "hip": 110, "hct": 40},
         ):

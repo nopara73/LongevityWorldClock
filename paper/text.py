@@ -1,6 +1,7 @@
 """Render compact GitHub math and the linked numerical specifications."""
 
 import math
+import re
 
 from lwc.inputs import DERIVED, bill, compute, ingredients
 from lwc.score import contribution
@@ -163,6 +164,11 @@ def readme(info, study, *, guide_site=None, steps_list=STEPS):
     return "\n\n".join(parts) + "\n"
 
 
+def _last_step(original):
+    """Use the step numbering of the pinned clock edition."""
+    return max(map(int, re.findall(r"^(\d+)\. \[.*?\]\(docs/", original, re.MULTILINE)))
+
+
 def selection_readme(original, result, site, study):
     """Publish current filter counts while the equations retain their release identity."""
     tag = result["edition"]
@@ -188,12 +194,12 @@ def selection_readme(original, result, site, study):
             )
         lines[i] = f"{step}. [{title}](docs/{slug}.md)<br>{description}"
     pos = lines.index("### " + GROUPS[NUMBER["model"]]) + 2
-    if lines[pos].startswith(("Both clocks require", "The equations above and Steps 15–22")):
+    if lines[pos].startswith(("Both clocks require", "The equations above and Steps 15–")):
         del lines[pos : pos + 2]
     if not lines[pos].startswith("15. ["):
         raise ValueError("Check the boundary between screening and clock fitting")
     lines[pos:pos] = [
-        f"The equations above and Steps 15–22 use the [{tag} results]"
+        f"The equations above and Steps 15–{_last_step(original)} use the [{tag} results]"
         f"(https://github.com/nopara73/LongevityWorldClock/tree/{tag}). "
         "The [updated screening](research/selection/README.md) stops at Step 14.",
         "",
@@ -210,7 +216,7 @@ def screening_readme(original, clock, screening):
     note = (
         f"[Steps 1–13]({screening.url}#inventory) report the current screening "
         f"([PDF]({screening.url}paper.pdf)). "
-        f"The equations above and Steps 14–22 use the "
+        f"The equations above and Steps 14–{_last_step(original)} use the "
         f"[{tag} screening]({screening.source.replace('/tree/', '/blob/')}/docs/screen.md)."
     )
     current = original.replace(heading, heading + "\n\n" + note)

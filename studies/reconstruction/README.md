@@ -1,6 +1,6 @@
 # Reconstructing participant profiles
 
-[Results of the hidden measurement tests](results.md) · [Errors by biomarker](by-biomarker.md)
+[Results of the hidden measurement tests](results.md) · [Errors by biomarker](by-biomarker.md) · [Uncertainty from missing readings](uncertainty.md)
 
 **Selected method for the next clock build.** Use one joint model per sex with empirical measurement distributions. Estimate missing correlations through measurements the studies share. This gave lower error than [factor analysis](factors.md) in both sexes.
 

@@ -1,4 +1,4 @@
-"""Step 19. Reduce the number of supplied readings, never the scope of the score."""
+"""Check full-score calibration on measured pairs in development and its training folds."""
 
 import ctypes as ct
 import os
@@ -10,8 +10,7 @@ from scipy.special import expit
 
 from .combined import HERE, SIDES
 from .combined_study import correlations, fixed, sample, save
-from .inputs import bill, ingredients
-from .rank import pairs, weights
+from .rank import pairs
 from .shapes import Training
 from .splits import folds
 
@@ -89,28 +88,6 @@ def _slope(p, x, span, fn):
     raise ArithmeticError("Calibration did not converge")
 
 
-def order(keys, shares, frame):
-    """Choose one additional field by variance of the score recoverable linearly."""
-    required = [set(ingredients(k)) for k in keys]
-    w = weights(frame)
-    cov = np.cov(shares, rowvar=False, aweights=w)
-    cross = cov.sum(axis=0)
-
-    def information(fields):
-        use = [i for i, a in enumerate(required) if a <= fields]
-        if not use:
-            return 0
-        return cross[use] @ np.linalg.lstsq(cov[np.ix_(use, use)], cross[use], rcond=1e-12)[0]
-
-    path = []
-    rest = set(bill(keys))
-    while rest:
-        field = max(sorted(rest), key=lambda x: information(set(path) | {x}))
-        path.append(field)
-        rest.remove(field)
-    return path
-
-
 def measure(f, x, sex, tr, va, fn, lock=None):
     from .combined import eligible
 
@@ -121,13 +98,10 @@ def measure(f, x, sex, tr, va, fn, lock=None):
     fits = [measured_calibration(p, v, mask, fn) for v, mask in zip(q.T, observed.T, strict=True)]
     beta = np.array([b for b, _ in fits])
     counts = [n for _, n in fits]
-    adj = p.adjustment
-    del p
-    r = correlations(f[tr], q)
-    d = 1 / (r * r).sum(1)
-    coeff = beta * d / d.sum()
-    path = order(list(x), q * coeff, f[tr])
     if lock:
+        r = correlations(f[tr], q)
+        d = 1 / (r * r).sum(1)
+        coeff = beta * d / d.sum()
         locked = eligible(SIDES[sex - 1])
         assert counts == [t["calibration_pairs"] for t in locked]
         np.testing.assert_allclose(beta, [v["multiplier"] for v in locked], atol=2e-8, rtol=2e-6)
@@ -135,31 +109,13 @@ def measure(f, x, sex, tr, va, fn, lock=None):
             coeff, [v["final_coefficient"] for v in locked], atol=2e-9, rtol=2e-6
         )
         return dict(
-            order=path,
             training=int(tr.sum()),
             calibration_pairs=counts,
             max_multiplier_diff=float(
                 max(abs(b - t["multiplier"]) for b, t in zip(beta, locked, strict=True))
             ),
         )
-    p = pairs(f[va], adjustment=adj)
-    result = []
-    for i in range(1, len(path) + 1):
-        keep = set(path[:i])
-        partial = x[va].copy()
-        for k in x:
-            if not set(ingredients(k)) <= keep:
-                partial[k] = np.nan
-        pred = fixed(shape, partial, sex) @ coeff
-        result.append(p.c(pred))
-    return dict(
-        order=path,
-        calibration_pairs=counts,
-        people=int(va.sum()),
-        mass=float(p.w.sum()),
-        pairs=len(p.w),
-        c=result,
-    )
+    return dict(calibration_pairs=counts, people=int(va.sum()))
 
 
 def analyze(sex):
@@ -176,15 +132,7 @@ def analyze(sex):
     # The same upstream curves are under study in every fold.
     final = cycle(5)
     splits = [cycle(i) for i in range(5)]
-    c = np.average([g["c"] for g in splits], axis=0, weights=[g["mass"] for g in splits])
-    targets = {
-        str(j): int(np.flatnonzero(c >= 0.5 + (c[-1] - 0.5) * j / 100)[0]) + 1 for j in (90, 95, 99)
-    }
-    print(sex, targets, c[-1], flush=True)
-    save(
-        HERE / f"budget-{SIDES[sex - 1]}.json",
-        dict(**final, folds=splits, c=c.tolist(), targets=targets),
-    )
+    save(HERE / f"calibration-{SIDES[sex - 1]}.json", dict(**final, folds=splits))
 
 
 if __name__ == "__main__":

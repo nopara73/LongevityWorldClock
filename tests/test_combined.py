@@ -9,7 +9,7 @@ import numpy as np
 import pytest
 
 from lwc.combined import SEL, SIDES, instrument, score
-from lwc.combined_panel import measured_calibration
+from lwc.combined_calibration import measured_calibration
 from lwc.files import read_json
 from lwc.rank import Pairs
 from paper.combined_lock import projection
@@ -101,6 +101,16 @@ def test_reader_follows_the_same_comparison_as_the_equations():
     calculator = payload(s)
     pages = chapters(s)
     doc = readme({"version": "v2026-12-31.1"}, s, guide_site=SITE, steps_list=STAGES)
+    assert len(STAGES) == 21
+    assert [slug for _, slug in STAGES[18:]] == ["risk-curves", "performance", "years"]
+    assert "docs/panel.md" not in pages and "docs/assets/step-22.svg" not in pages
+    assert "panel.md" not in doc and all("panel.md" not in page for page in pages.values())
+    assert "(risk-curves.md)" in pages["docs/ranking.md"]
+    assert "Reading order" not in pages["docs/full-results.md"]
+    for c in s.clocks:
+        for key in ("audit", "later"):
+            assert "short" not in c.perf[key]["estimates"]
+            assert "score-short" not in c.perf[key]["deltas"]
     for i, (title, slug) in enumerate(STAGES[14:], 15):
         body = pages[f"docs/{slug}.md"]
         assert body.startswith("# " + title + "\n")

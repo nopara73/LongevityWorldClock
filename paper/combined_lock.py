@@ -10,7 +10,7 @@ LOCK = HERE / "lock.json"
 NUMERICAL = (
     "lwc/combined",
     "lwc/combined_study",
-    "lwc/combined_panel",
+    "lwc/combined_calibration",
     "lwc/combined_validation",
     "lwc/inputs",
     "lwc/reconstruct",
@@ -49,7 +49,7 @@ def manifest():
     needed = [HERE / p for p in ("comparison.json", "weights.json", "masking.json")]
     needed += [
         HERE / f"{prefix}{side}.json"
-        for prefix in ("budget-", "performance-", "")
+        for prefix in ("calibration-", "performance-", "")
         for side in SIDES
     ]
     needed += [SEL / name for name in ("curves.jsonl", "results.json")] + [ROOT / "lwc/calibrate.c"]
