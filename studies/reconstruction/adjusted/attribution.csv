@@ -1,0 +1,191 @@
+sex,group,panel,metric,name,count,slope
+men,all,pressure,7,Systolic blood pressure (resting mean),2207,0.00562189246
+men,all,pressure,8,Diastolic blood pressure (resting mean),2199,0.0025993155
+men,all,pressure,9,Resting heart rate,2228,0.00698794386
+men,all,body,21,Hip circumference,1042,0.0032434508
+men,all,body,28,Mid-upper arm circumference,2204,0.00176209934
+men,all,body,29,Mid-thigh circumference,0,0
+men,all,grip,53,Maximum handgrip strength,0,0
+men,all,spirometry,81,"Forced expiratory volume in one second (FEV₁, best baseline value)",0,0
+men,all,spirometry,82,Forced vital capacity (best baseline value),0,0
+men,all,spirometry,84,Peak expiratory flow before bronchodilator,0,0
+men,all,glucose,87,Hemoglobin A1c,2174,0.00319066007
+men,all,lipids,94,HDL cholesterol,2198,0.00162969742
+men,all,blood_count,100,Hemoglobin,2239,0.00893987347
+men,all,blood_count,101,Hematocrit,2239,0.0104747942
+men,all,blood_count,102,Red blood cell count,2239,0.0119729829
+men,all,blood_count,106,Red cell distribution width (RDW-CV),2239,0.00905709376
+men,all,blood_count,107,Platelet count,2239,0.0082975826
+men,all,chemistry,109,Serum creatinine,2136,0.00791168337
+men,all,chemistry,110,Blood urea nitrogen,2136,0.0113964608
+men,all,chemistry,112,Serum potassium,2135,0.00388102917
+men,all,chemistry,113,Serum chloride,2136,0.0077865585
+men,all,urine,118,Spot urine albumin-to-creatinine ratio,2310,0.0197462614
+men,all,chemistry,121,Alkaline phosphatase,2136,0.0051279562
+men,all,chemistry,122,Total bilirubin,2130,-0.00160043246
+men,all,chemistry,123,Serum albumin,2136,0.00648323705
+men,all,chemistry,124,Total serum protein,2135,0.00401150272
+men,all,iron,126,Ferritin,1066,0.00526613755
+men,all,iron,127,Serum iron,2169,0.00238742851
+men,all,iron,128,Total iron-binding capacity,1050,0.00559616304
+men,all,iron,129,Transferrin saturation,1050,0.00108246175
+men,all,vitamins,131,Vitamin B12,0,0
+men,all,vitamins,132,Serum folate,1669,0.00285177706
+men,all,reaction,165,Simple visual reaction time,0,0
+men,all,body,474,Triceps skinfold thickness,0,0
+men,all,glucose,847,Serum C-peptide,0,0
+men,all,chemistry,850,Serum phosphorus,2136,0.00320703908
+men,all,chemistry,864,Serum uric acid,2136,0.00239315028
+men,all,glucose,958,Random blood glucose,2146,0.00723178657
+men,all,vitamins,960,Total blood homocysteine,0,0
+men,all,blood_count,972,Absolute lymphocyte count,2239,0.00261008808
+men,all,blood_count,1022,Lymphocyte percentage,2239,0.00432357231
+men,all,inflammation,1125,C-reactive protein (CRP),2089,-0.00204249532
+men,all,urine,1239,Spot urine albumin concentration,2310,0.0131065859
+men,all,body,6628,Mid-arm muscle circumference (skinfold-corrected),0,0
+men,all,grip,7074,Combined handgrip strength (sum of both hand maxima),0,0
+men,all,remaining estimates,,,4796,0.0183860659
+men,below 80,pressure,7,Systolic blood pressure (resting mean),1872,0.00340612914
+men,below 80,pressure,8,Diastolic blood pressure (resting mean),1867,0.00239320223
+men,below 80,pressure,9,Resting heart rate,1887,0.00543705164
+men,below 80,body,21,Hip circumference,891,0.0062059251
+men,below 80,body,28,Mid-upper arm circumference,1904,0.000483837647
+men,below 80,body,29,Mid-thigh circumference,0,0
+men,below 80,grip,53,Maximum handgrip strength,0,0
+men,below 80,spirometry,81,"Forced expiratory volume in one second (FEV₁, best baseline value)",0,0
+men,below 80,spirometry,82,Forced vital capacity (best baseline value),0,0
+men,below 80,spirometry,84,Peak expiratory flow before bronchodilator,0,0
+men,below 80,glucose,87,Hemoglobin A1c,1867,0.0012587802
+men,below 80,lipids,94,HDL cholesterol,1872,0.00438716137
+men,below 80,blood_count,100,Hemoglobin,1950,0.00311500367
+men,below 80,blood_count,101,Hematocrit,1950,0.00431577453
+men,below 80,blood_count,102,Red blood cell count,1950,0.000898437999
+men,below 80,blood_count,106,Red cell distribution width (RDW-CV),1950,0.0166469325
+men,below 80,blood_count,107,Platelet count,1950,0.0065925407
+men,below 80,chemistry,109,Serum creatinine,1891,0.00798209096
+men,below 80,chemistry,110,Blood urea nitrogen,1891,0.0100911775
+men,below 80,chemistry,112,Serum potassium,1890,0.00443316234
+men,below 80,chemistry,113,Serum chloride,1891,0.0110023613
+men,below 80,urine,118,Spot urine albumin-to-creatinine ratio,1981,-0.000383403474
+men,below 80,chemistry,121,Alkaline phosphatase,1891,0.00134810813
+men,below 80,chemistry,122,Total bilirubin,1885,0.00308795741
+men,below 80,chemistry,123,Serum albumin,1891,0.00353579779
+men,below 80,chemistry,124,Total serum protein,1890,0.00621587378
+men,below 80,iron,126,Ferritin,918,0.000102563885
+men,below 80,iron,127,Serum iron,1862,0.0032217946
+men,below 80,iron,128,Total iron-binding capacity,903,0.00225925066
+men,below 80,iron,129,Transferrin saturation,903,0.000819735855
+men,below 80,vitamins,131,Vitamin B12,0,0
+men,below 80,vitamins,132,Serum folate,1444,0.00118249587
+men,below 80,reaction,165,Simple visual reaction time,0,0
+men,below 80,body,474,Triceps skinfold thickness,0,0
+men,below 80,glucose,847,Serum C-peptide,0,0
+men,below 80,chemistry,850,Serum phosphorus,1891,0.00052284114
+men,below 80,chemistry,864,Serum uric acid,1891,0.00364984967
+men,below 80,glucose,958,Random blood glucose,1845,0.0053978309
+men,below 80,vitamins,960,Total blood homocysteine,0,0
+men,below 80,blood_count,972,Absolute lymphocyte count,1950,0.000854205974
+men,below 80,blood_count,1022,Lymphocyte percentage,1950,0.00303977789
+men,below 80,inflammation,1125,C-reactive protein (CRP),1762,0.0029759329
+men,below 80,urine,1239,Spot urine albumin concentration,1981,-0.000957115066
+men,below 80,body,6628,Mid-arm muscle circumference (skinfold-corrected),0,0
+men,below 80,grip,7074,Combined handgrip strength (sum of both hand maxima),0,0
+men,below 80,remaining estimates,,,4128,0.0096199223
+women,all,pressure,8,Diastolic blood pressure (resting mean),2351,0.00286145948
+women,all,body,21,Hip circumference,1158,0.00112050678
+women,all,body,28,Mid-upper arm circumference,2416,-8.7163622e-05
+women,all,body,29,Mid-thigh circumference,0,0
+women,all,grip,53,Maximum handgrip strength,0,0
+women,all,spirometry,81,"Forced expiratory volume in one second (FEV₁, best baseline value)",0,0
+women,all,spirometry,82,Forced vital capacity (best baseline value),0,0
+women,all,spirometry,84,Peak expiratory flow before bronchodilator,0,0
+women,all,glucose,85,Fasting glucose,1092,0.00112287048
+women,all,glucose,87,Hemoglobin A1c,2462,0.0013114208
+women,all,lipids,94,HDL cholesterol,2396,0.00211798579
+women,all,blood_count,100,Hemoglobin,2459,0.00522944912
+women,all,blood_count,101,Hematocrit,2459,0.00476617629
+women,all,blood_count,102,Red blood cell count,2459,0.00764094236
+women,all,blood_count,106,Red cell distribution width (RDW-CV),2459,0.00674174591
+women,all,blood_count,107,Platelet count,2459,0.00279048299
+women,all,blood_count,108,White blood cell count,2459,0.0042479396
+women,all,chemistry,109,Serum creatinine,2421,0.00955087471
+women,all,chemistry,110,Blood urea nitrogen,2419,0.00686035485
+women,all,chemistry,112,Serum potassium,2421,0.00231555783
+women,all,chemistry,113,Serum chloride,2422,0.00310023311
+women,all,urine,118,Spot urine albumin-to-creatinine ratio,2484,0.0124195351
+women,all,chemistry,121,Alkaline phosphatase,2422,0.0010828293
+women,all,chemistry,122,Total bilirubin,2404,0.000323350596
+women,all,chemistry,123,Serum albumin,2421,0.00612805323
+women,all,chemistry,124,Total serum protein,2419,0.00172190786
+women,all,chemistry,125,Gamma-glutamyl transferase,2422,0.00305059744
+women,all,iron,126,Ferritin,1861,0.00146786185
+women,all,iron,127,Serum iron,2424,0.00138261294
+women,all,iron,128,Total iron-binding capacity,1165,0.000342228256
+women,all,iron,129,Transferrin saturation,1165,0.000144518663
+women,all,vitamins,130,Total 25-hydroxyvitamin D,2334,-0.00111617907
+women,all,vitamins,132,Serum folate,2038,0.00628192055
+women,all,body,474,Triceps skinfold thickness,0,0
+women,all,glucose,847,Serum C-peptide,0,0
+women,all,chemistry,850,Serum phosphorus,2419,0.00197405329
+women,all,chemistry,864,Serum uric acid,2420,0.00157973949
+women,all,glucose,951,Fasting insulin,1074,0.00103858152
+women,all,glucose,958,Random blood glucose,2425,0.00287113675
+women,all,vitamins,960,Total blood homocysteine,0,0
+women,all,blood_count,972,Absolute lymphocyte count,2456,0.00337914122
+women,all,blood_count,1022,Lymphocyte percentage,2456,0.0042558353
+women,all,inflammation,1125,C-reactive protein (CRP),2281,-0.00319029366
+women,all,lipids,1235,Serum triglycerides without a fasting requirement,2390,-4.9456155e-05
+women,all,urine,1239,Spot urine albumin concentration,2484,0.0107978741
+women,all,lipids,2719,VLDL cholesterol estimated from fasting triglycerides,1086,-0.000319731954
+women,all,body,6628,Mid-arm muscle circumference (skinfold-corrected),0,0
+women,all,body,7088,Body adiposity index (BAI),1158,0.000830002409
+women,all,remaining estimates,,,5146,0.00916669043
+women,below 80,pressure,8,Diastolic blood pressure (resting mean),1910,0.00513373774
+women,below 80,body,21,Hip circumference,945,0.00333316647
+women,below 80,body,28,Mid-upper arm circumference,1954,0.0011241537
+women,below 80,body,29,Mid-thigh circumference,0,0
+women,below 80,grip,53,Maximum handgrip strength,0,0
+women,below 80,spirometry,81,"Forced expiratory volume in one second (FEV₁, best baseline value)",0,0
+women,below 80,spirometry,82,Forced vital capacity (best baseline value),0,0
+women,below 80,spirometry,84,Peak expiratory flow before bronchodilator,0,0
+women,below 80,glucose,85,Fasting glucose,907,-0.000113505739
+women,below 80,glucose,87,Hemoglobin A1c,2011,0.000957900653
+women,below 80,lipids,94,HDL cholesterol,1913,0.00245190571
+women,below 80,blood_count,100,Hemoglobin,2046,0.00697680477
+women,below 80,blood_count,101,Hematocrit,2046,0.00614816936
+women,below 80,blood_count,102,Red blood cell count,2046,0.00196221389
+women,below 80,blood_count,106,Red cell distribution width (RDW-CV),2046,0.00935991557
+women,below 80,blood_count,107,Platelet count,2046,0.000711413217
+women,below 80,blood_count,108,White blood cell count,2046,0.0064253236
+women,below 80,chemistry,109,Serum creatinine,1979,0.000873391578
+women,below 80,chemistry,110,Blood urea nitrogen,1977,0.000969131992
+women,below 80,chemistry,112,Serum potassium,1979,0.00187070675
+women,below 80,chemistry,113,Serum chloride,1980,0.0043399113
+women,below 80,urine,118,Spot urine albumin-to-creatinine ratio,2011,-0.0025105355
+women,below 80,chemistry,121,Alkaline phosphatase,1980,0.00240460699
+women,below 80,chemistry,122,Total bilirubin,1968,0.00614949126
+women,below 80,chemistry,123,Serum albumin,1979,0.00394411029
+women,below 80,chemistry,124,Total serum protein,1977,0.00275583489
+women,below 80,chemistry,125,Gamma-glutamyl transferase,1980,0.00232702719
+women,below 80,iron,126,Ferritin,1546,0.000422090305
+women,below 80,iron,127,Serum iron,1976,0.00190687976
+women,below 80,iron,128,Total iron-binding capacity,959,-0.000414253814
+women,below 80,iron,129,Transferrin saturation,959,0.00203024652
+women,below 80,vitamins,130,Total 25-hydroxyvitamin D,1844,-0.0034403744
+women,below 80,vitamins,132,Serum folate,1632,0.00704848567
+women,below 80,body,474,Triceps skinfold thickness,0,0
+women,below 80,glucose,847,Serum C-peptide,0,0
+women,below 80,chemistry,850,Serum phosphorus,1977,0.00193933821
+women,below 80,chemistry,864,Serum uric acid,1978,-0.000819722996
+women,below 80,glucose,951,Fasting insulin,889,0.00225826335
+women,below 80,glucose,958,Random blood glucose,1977,0.000337773293
+women,below 80,vitamins,960,Total blood homocysteine,0,0
+women,below 80,blood_count,972,Absolute lymphocyte count,2043,-0.000449524653
+women,below 80,blood_count,1022,Lymphocyte percentage,2043,-0.000651020696
+women,below 80,inflammation,1125,C-reactive protein (CRP),1847,-0.00248592808
+women,below 80,lipids,1235,Serum triglycerides without a fasting requirement,1908,0.00242384224
+women,below 80,urine,1239,Spot urine albumin concentration,2011,0.000125719492
+women,below 80,lipids,2719,VLDL cholesterol estimated from fasting triglycerides,863,0.000496257741
+women,below 80,body,6628,Mid-arm muscle circumference (skinfold-corrected),0,0
+women,below 80,body,7088,Body adiposity index (BAI),945,0.00264250876
+women,below 80,remaining estimates,,,4178,0.00874216328

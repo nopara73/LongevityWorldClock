@@ -142,6 +142,10 @@ For each submission we recomputed the distribution of possible ages from the sub
 
 The [results](consistency.csv) give the standard error from simulation separately. To check for individual shifts that cancel out across people, we multiplied each person's shifts from different repeats and averaged those products. This estimates the mean squared shift without counting simulation noise as a systematic change. Its square root was 0.29 years for men and 0.45 for women in the main group. We left it blank for groups where simulation noise made the estimate negative. The [code](../consistency.py) uses the same age reference throughout.
 
+### Why do real readings move the estimate farther?
+
+The visible tests tell us more about the hidden tests than the reconstruction picks up. Among people with the lowest partial age estimates, most hidden readings scored better than predicted. Among those with the highest estimates, almost all scored worse. [See which measurements explain the gap](gaps.md).
+
 ## Reproduce
 
 Use the [private study inputs](../README.md#reproduce-the-checks) with one BLAS thread. Keep all participant files private. Use separate directories for the [original build](../transfer/README.md#reproduce-the-database-and-checks), the adjusted database and the diagnostic. The database stores the pairing decision, number of missing inputs and usable donor count per participant in `pairing.parquet`.
@@ -153,6 +157,7 @@ python -m studies.reconstruction.pairing_audit $original $out $report
 python -m studies.reconstruction.age_bias $out $original $private $report
 python -m studies.reconstruction.reveal $out $private $report
 python -m studies.reconstruction.consistency $out $private $report
+python -m studies.reconstruction.gaps $out $private $report
 ```
 
 The [panel checks](../transfer_check.py) use the [same error measures](../transfer/README.md#reading-the-results) as the original experiment. The [age diagnostic](../age_bias.py) reads the frozen equations. It never fits a clock or reads individual mortality outcomes.
