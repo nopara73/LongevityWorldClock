@@ -2,11 +2,11 @@
 
 import math
 
-from lwc.inputs import DERIVED, compute, ingredients
+from lwc.inputs import DERIVED, bill, compute, ingredients
 from lwc.score import contribution
 from lwc.years import FLOOR
 
-from .explorer import EQUIPMENT, FIELD_EQUIPMENT
+from .explorer import EQUIPMENT, input_groups
 from .labels import FIELDS, expressions
 from .metadata import CALCULATOR, FULL, PDF, TOOL, download, reader
 from .steps import GROUPS, NUMBER, STEPS
@@ -41,56 +41,32 @@ def letter(side):
     return "f" if side == "men" else "g"
 
 
-EQUATION_ORDER = (
-    "pressure",
-    "watch",
-    "ecg",
-    "tape",
-    "caliper",
-    "scale",
-    "grip",
-    "spirometer",
-    "reaction",
-    "sleep",
-    "blood",
-    "urine",
-)
-
-
-def equipment_icons(metric):
-    """Show each tool once, in the order its readings enter the calculation."""
-    tools = dict.fromkeys(FIELD_EQUIPMENT[k] for k in ingredients(metric))
-    return tuple(EQUIPMENT[tool][1] for tool in tools)
-
-
-def equation_order(numbered_term):
-    """Place a calculation with the last tool needed for its inputs."""
-    _, term = numbered_term
-    return max(EQUATION_ORDER.index(FIELD_EQUIPMENT[k]) for k in ingredients(term["metric"]))
-
-
 def equation(side, form):
-    """Display the complete mapping from measured inputs to biological age."""
-    rows = []
-    # The subscripts identify curves in the numerical tables and plots.
-    numbered = enumerate(form["terms"], 1)
-    for i, term in sorted(numbered, key=equation_order):
-        metric = term["metric"]
-        icons = "".join(rf"\text{{{icon}}}\enspace" for icon in equipment_icons(metric))
-        name = LABELS[metric][0]
-        sign = "{}+{}" if rows else ""
-        rows.append(rf"{sign}&{letter(side)}_{{{i}}}({icons}\text{{{name}}})")
+    """Sum all fitted contributions over one vector of distinct readings."""
+    terms = form["terms"]
+    if sorted(form["fields"]) != bill(t["metric"] for t in terms):
+        raise ValueError("Equation inputs must match the ingredients of every curve")
+    groups = []
+    for tool, keys in input_groups(form["fields"]).items():
+        icon = EQUIPMENT[tool][1]
+        rows = [rf"\text{{{icon}}}&\enspace\text{{{FIELDS[k][0]}}}" for k in keys]
+        groups.append((" " + r"\\" + "\n").join(rows))
     sex = rf"\mathrm{{{side}}}"
     return "\n".join(
         [
             "```math",
-            rf"\underbrace{{\mathrm{{LWC}}_{{{sex}}}}}"
+            r"\begin{gathered}",
+            rf"\underbrace{{\mathrm{{LWC}}_{{{sex}}}(\mathbf{{x}})}}"
             r"_{\substack{\text{Biological age}\\\text{in years}}}",
             rf"= {FLOOR} + \int_{{{FLOOR}}}^{{\infty}} \widehat{{F}}_{{{sex},a}}\!\left(",
+            rf"\sum_{{i=1}}^{{{len(terms)}}} {letter(side)}_i(\mathbf{{x}})",
+            r"\right)\,\mathrm{d}a \\[10pt]",
+            r"\mathbf{x} = \left[",
             r"\begin{aligned}",
-            (" " + r"\\" + "\n").join(rows),
+            (" " + r"\\[5pt]" + "\n").join(groups),
             r"\end{aligned}",
-            r"\right)\,\mathrm{d}a",
+            r"\right]",
+            r"\end{gathered}",
             "```",
         ]
     )
@@ -298,7 +274,8 @@ def spec(info, study, side):
         f"[Explore every curve]({reader(info, 'bends/' + side)}) · [Input definitions](measurements.md)",
         f"{intro} Across the whole internal holdout, estimating missing tests from auxiliary data "
         f"gave a C-index of **{interval(test['all']['estimates']['small'])}**.",
-        "The expression in parentheses adds the measured contributions to form a unitless "
+        rf"Each ${letter(side)}_i$ uses the readings it needs from $\mathbf{{x}}$. "
+        "The sum of these contributions gives a unitless "
         "mortality score. A larger sum predicts earlier death in a comparable pair. "
         r"At each reference age $a$, $\widehat{F}$ estimates the fraction with lower scores. "
         "Adding these fractions to 18 gives [biological age in years](years.md). "

@@ -1,6 +1,7 @@
 """The public calculator uses exactly the panel and scores we evaluated."""
 
 import json
+import re
 import subprocess
 import sys
 
@@ -89,12 +90,15 @@ def test_single_formula_for_partial_and_full_records(sex, side):
 
 
 def test_reader_follows_the_same_comparison_as_the_equations():
+    from paper.calculator import payload
     from paper.combined_chapters import chapters
     from paper.composition import Study
+    from paper.labels import FIELDS
     from paper.text import readme
     from research.selection.guide import SITE
 
     s = Study()
+    calculator = payload(s)
     pages = chapters(s)
     doc = readme({"version": "v2026-12-31.1"}, s, guide_site=SITE, steps_list=STAGES)
     for i, (title, slug) in enumerate(STAGES[14:], 15):
@@ -108,6 +112,29 @@ def test_reader_follows_the_same_comparison_as_the_equations():
         assert " | ".join(values) in pages["docs/model.md"]
     for clock in s.clocks:
         equation = pages[f"docs/{clock.side}.md"]
+        display = equation.split("```math\n")[1].split("\n```")[0]
+        assert (
+            f"## [{clock.sexes} · {len(clock.fields)} inputs](docs/{clock.side}.md)\n\n```math\n{display}\n```"
+            in doc
+        )
+        assert rf"\sum_{{i=1}}^{{{len(clock.terms)}}}" in display
+        rows = re.findall(r"\\text\{([^{}]+)\}&\\enspace\\text\{([^{}]+)\}", display)
+        keys = [k for _, group in calculator["groups"] for k in group if k in clock.fields]
+        assert sorted(keys) == sorted({k for t in clock.terms for k in t["inputs"]})
+        names = [FIELDS[k][0] for k in keys]
+        assert [name for _, name in rows] == names
+        assert (
+            re.findall(r"^\| ([^|]+) \|", equation.split("## Calculated values")[0], re.M)[2:]
+            == names
+        )
+        order = ("🩺", "⌚", "📈", "📏", "🗜️", "⚖️", "✊", "💨", "👁️", "💤", "🩸", "🧪")
+        tools = [icon for icon, _ in rows]
+        assert tools == sorted(tools, key=order.index)
+        icons = dict(zip(keys, tools, strict=True))
+        assert icons["arm"] == "📏" and icons["triceps"] == "🗜️"
+        assert icons["urine_albumin"] == icons["urine_creatinine"] == "🧪"
+        assert "Mid-arm muscle circumference" not in display
+        assert "Mid-arm muscle circumference" in equation
         for term in clock.terms:
             assert f"| {term['calibration_pairs']:,} | {term['multiplier']:.7g} |" in equation
 

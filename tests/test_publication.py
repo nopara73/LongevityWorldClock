@@ -17,9 +17,10 @@ from pypdf import PdfReader
 from scipy.interpolate import CubicSpline
 
 from lwc.files import ROOT, sha256
-from lwc.inputs import compute, lorentz
+from lwc.inputs import bill, compute, lorentz
 from lwc.score import evaluate
 from paper import build, clocks, manuscript, metadata, text
+from paper.labels import FIELDS
 from paper.steps import GROUPS, STEPS
 from paper.study import LABELS, SIDES, Study, grid, interval
 from paper.turns import illustration
@@ -105,31 +106,19 @@ def test_readme_contract(study, pages):
         assert eq.startswith("```math\n") and eq.endswith("\n```")
         # A score and an unrelated age equation could satisfy two substring
         # checks. Require the complete sum to be the argument of the year map.
-        lhs, rhs = eq.split("=")
-        assert rf"\mathrm{{LWC}}_{{\mathrm{{{side}}}}}" in lhs
+        lhs, rhs = eq.split("= ", 1)
+        assert rf"\mathrm{{LWC}}_{{\mathrm{{{side}}}}}(\mathbf{{x}})" in lhs
         assert r"\substack{\text{Biological age}\\\text{in years}}" in lhs
-        start = (
+        prefix = "f" if side == "men" else "g"
+        assert rhs.startswith(
             r"18 + \int_{18}^{\infty} "
             rf"\widehat{{F}}_{{\mathrm{{{side}}},a}}\!\left("
+            "\n"
+            rf"\sum_{{i=1}}^{{{len(f['terms'])}}} {prefix}_i(\mathbf{{x}})"
+            "\n"
+            r"\right)\,\mathrm{d}a"
         )
-        end = r"\right)\,\mathrm{d}a"
-        rhs = rhs.removesuffix("\n```").strip()
-        assert rhs.startswith(start) and rhs.endswith(end)
-        body = rhs[len(start) : -len(end)].strip()
-        assert body.startswith(r"\begin{aligned}") and body.endswith(r"\end{aligned}")
-        terms = body.removeprefix(r"\begin{aligned}").removesuffix(r"\end{aligned}")
-        prefix = "f" if side == "men" else "g"
-        order = ("🩺", "⌚", "📏", "🗜️", "💨", "🩸", "🧪")
-        expected = []
-        for j, term in enumerate(f["terms"], 1):
-            metric = term["metric"]
-            tools = text.equipment_icons(metric)
-            icons = "".join(rf"\text{{{icon}}}\enspace" for icon in tools)
-            row = rf"&{prefix}_{{{j}}}({icons}\text{{{LABELS[metric][0]}}})"
-            expected.append((max(map(order.index, tools)), j, row))
-        assert [row.strip() for row in terms.split(r"\\")] == [
-            ("{}+{}" if pos else "") + row for pos, (_, _, row) in enumerate(sorted(expected))
-        ]
+        assert r"\mathbf{x} = \left[" in rhs
         assert not {"age", "birth", "dob"} & set(f["fields"])
     end = blocks.index("## Opportunities for individualization")
     tail = blocks[split_at + 1 : end]
@@ -564,20 +553,15 @@ def test_published_budgets_show_the_first_crossing_without_early_rounding(study,
     assert {118, 1239} <= {t["metric"] for t in study["men"]["formula"]["terms"]}
 
 
-def test_equations_name_measurements_without_decomposing_them(study):
-    assert text.equipment_icons(7414) == ("🩺",)  # Two pressures from the same cuff.
-    assert text.equipment_icons(6628) == ("📏", "🗜️")  # Arm circumference and skinfold.
-    assert text.equipment_icons(103) == ("🩸",)
-    assert text.equipment_icons(118) == ("🧪",)
+def test_equations_list_each_underlying_reading_once(study):
     for side in SIDES:
         form = study[side]["formula"]
         eq = text.equation(side, form)
-        names = re.findall(r"\\text\{([^{}]+)\}\)", eq)
-        assert len(names) == len(form["terms"])
-        assert Counter(names) == Counter(LABELS[t["metric"]][0] for t in form["terms"])
-        from lwc.inputs import bill
-
-        assert set(bill([t["metric"] for t in form["terms"]])) == set(form["fields"])
+        names = re.findall(r"\\enspace\\text\{([^{}]+)\}", eq)
+        fields = bill(t["metric"] for t in form["terms"])
+        assert Counter(names) == Counter(FIELDS[k][0] for k in fields)
+        with pytest.raises(ValueError, match="Equation inputs"):
+            text.equation(side, dict(form, fields=fields[:-1]))
         assert not any("gum" in name.lower() or "attachment" in name.lower() for name in names)
 
 

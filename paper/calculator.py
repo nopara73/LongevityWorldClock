@@ -10,22 +10,19 @@ from lwc.combined import score
 from lwc.score import input_limits
 from lwc.shapes import GRID, QUAD
 
-from .explorer import EQUIPMENT
+from .explorer import EQUIPMENT, input_groups
 from .labels import FIELDS
 from .metadata import BASE, CALCULATOR, TOOL
 from .study import LABELS
-from .text import EQUATION_ORDER
 
 HERE = Path(__file__).parent
 
 
 def payload(s):
     data = {"nodes": GRID.tolist(), "weights": QUAD.tolist(), "fields": {}, "groups": []}
-    for group in EQUATION_ORDER:
-        title, _, members = EQUIPMENT[group]
-        keys = [k for k in members.split() if any(k in c.fields for c in s.clocks)]
-        if keys:
-            data["groups"].append([title, keys])
+    fields = {k for c in s.clocks for k in c.fields}
+    for group, keys in input_groups(fields).items():
+        data["groups"].append([EQUIPMENT[group][0], keys])
         for k in keys:
             name, unit, code = FIELDS[k]
             data["fields"][k] = dict(name=name, unit=unit, code=code, range=input_limits(k))

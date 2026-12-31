@@ -67,9 +67,9 @@ GROUPS = {
     "Reaction time": "response",
     "Resting ECG": "ecg_rate pr qrs qt axis",
     "Blood count": "hb hct rbc rdw wbc lymphocytes lymph_pct monocytes mono_pct neutrophils platelets",
-    "Blood chemistry": "glucose serum_tg hdl tc creatinine urate albumin total_protein alp ggt alt ast bili ldh calcium chloride iron sodium potassium bicarb bun magnesium phosphorus tibc",
+    "Blood chemistry": "glucose serum_tg hdl tc creatinine bun urate albumin total_protein alp ggt alt ast bili ldh calcium chloride sodium potassium bicarb magnesium phosphorus iron tibc",
     "Fasting tests": "fpg insulin tg",
-    "Other blood tests": "tsh crp esr ogtt hcy apoa1 b12 c_peptide ferritin folate inr pt pth vitd a1c",
+    "Other blood tests": "ferritin folate b12 vitd hcy crp esr inr pt pth tsh apoa1 ogtt a1c c_peptide",
     "Urine": "urine_albumin urine_creatinine specific_gravity morning_albumin",
 }
 
@@ -243,43 +243,51 @@ def payload(study):
     return result
 
 
-# The calculator and the equations group readings by the same equipment.
+# Display order for the equations, worked examples and calculator.
 EQUIPMENT = {
+    "pressure": ("BP cuff", "🩺", "sbp dbp"),
+    "watch": ("Pulse timer", "⌚", "pulse"),
+    "ecg": ("Resting ECG", "📈", GROUPS["Resting ECG"]),
+    "tape": ("Tape measure", "📏", "height waist hip thigh arm calf"),
+    "caliper": ("Skinfold calipers", "🗜️", "triceps suprailiac"),
+    "scale": ("Body scale", "⚖️", "mass"),
+    "grip": ("Grip meter", "✊", "grip other_grip"),
     "spirometer": ("Spirometry", "💨", GROUPS["Spirometry"]),
+    "reaction": ("Visual reaction test", "👁️", "response"),
+    "sleep": ("Sleep tracker", "💤", "sri"),
     "blood": (
         "Blood tests",
         "🩸",
         " ".join(
             GROUPS[k]
-            for k in ("Blood count", "Blood chemistry", "Fasting tests", "Other blood tests")
+            for k in ("Blood count", "Blood chemistry", "Other blood tests", "Fasting tests")
         ),
     ),
     "urine": ("Urine tests", "🧪", GROUPS["Urine"]),
-    "pressure": ("BP cuff", "🩺", "sbp dbp"),
-    "watch": ("Pulse timer", "⌚", "pulse"),
-    "grip": ("Grip meter", "✊", "grip other_grip"),
-    "tape": ("Tape measure", "📏", "height waist hip thigh arm calf"),
-    "caliper": ("Skinfold calipers", "🗜️", "triceps suprailiac"),
-    "ecg": ("Resting ECG", "📈", GROUPS["Resting ECG"]),
-    "reaction": ("Visual reaction test", "👁️", "response"),
-    "sleep": ("Sleep tracker", "💤", "sri"),
-    "scale": ("Body scale", "⚖️", "mass"),
 }
-FIELD_EQUIPMENT = {k: kit for kit, (_, _, keys) in EQUIPMENT.items() for k in keys.split()}
+
+
+def input_groups(fields):
+    """Place every required reading in exactly one equipment group."""
+    groups = {}
+    for tool, (_, _, members) in EQUIPMENT.items():
+        keys = [k for k in members.split() if k in fields]
+        if keys:
+            groups[tool] = keys
+    if sorted(k for keys in groups.values() for k in keys) != sorted(fields):
+        raise ValueError("Each input must belong to exactly one equipment group")
+    return groups
 
 
 def supplies(models):
     """Show equipment shared by the two panels separately from any extras."""
     fields = {k for model in models.values() for k in model["fields"]}
-    if fields - FIELD_EQUIPMENT.keys():
-        raise ValueError("Missing equipment on the calculator welcome screen")
     owners = {"both": [], "men": [], "women": []}
-    for icon, (title, _, inputs) in EQUIPMENT.items():
-        if icon == "spirometer" and fields.intersection(inputs.split()) == {"pef"}:
+    for icon, keys in input_groups(fields).items():
+        title = EQUIPMENT[icon][0]
+        if keys == ["pef"]:
             title = "Peak flow meter"
-        using = [side for side in SIDES if set(inputs.split()).intersection(models[side]["fields"])]
-        if not using:
-            continue
+        using = [side for side in SIDES if set(keys).intersection(models[side]["fields"])]
         key = "both" if len(using) == 2 else using[0]
         owners[key].append(
             f'<li><svg aria-hidden="true"><use href="#icon-{icon}"/></svg><span>{title}</span></li>'

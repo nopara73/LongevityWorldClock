@@ -7,9 +7,10 @@ import numpy as np
 from research.selection.guide import SITE
 
 from .composition import DERIVATIONS, STAGES, band, number
+from .explorer import input_groups
 from .labels import FIELDS, LABELS
 from .metadata import BASE, CALCULATOR
-from .text import equation
+from .text import equation, letter
 
 
 def table(head, rows):
@@ -192,7 +193,11 @@ def receipts(c):
 
 
 def inputs(c):
-    return [[FIELDS[k][0], number(c.values[k]), FIELDS[k][1]] for k in c.fields]
+    return [
+        [FIELDS[k][0], number(c.values[k]), FIELDS[k][1]]
+        for keys in input_groups(c.fields).values()
+        for k in keys
+    ]
 
 
 def specification(c):
@@ -224,6 +229,8 @@ The contributions sum to **{c.full["score"]:.6f}**. See [how we handle missing r
 ## From the score to years
 
 The [reference table](../studies/scoring/{c.side}.json) gives {lo:.4f} years at a score of {a / ticks:.4f} and {hi:.4f} years at {(a + 1) / ticks:.4f}. Our example lies {c.full["score"] * ticks - a:.1%} of the way between them. Interpolating gives **{c.full["years"]:.1f} reference years**. [How we built the table](years.md)
+
+The list $\\mathbf{{x}}$ contains each reading once. Function ${letter(c.side)}_i$ uses the readings it needs to [calculate](#calculated-values) the contribution in row $i$ of the [curve table](#how-the-curves-add-up).
 
 {equation(c.side, c.model)}
 
@@ -655,7 +662,8 @@ The score column is the weighted median after drawing 1,024 possible profiles pe
             )
             + "\n"
         )
-    fields = sorted(set(m.fields) | set(w.fields), key=lambda k: FIELDS[k][0])
+    groups = input_groups(set(m.fields) | set(w.fields))
+    fields = [k for keys in groups.values() for k in keys]
     measurements = f"""# Measurements behind the equations
 
 The full panels need **{len(m.fields)} readings for men and {len(w.fields)} for women**. A reading may enter more than one calculation. Only enter tests you have, in the stated units.
