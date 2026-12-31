@@ -8,7 +8,7 @@ We hid those panels together, then repeated the experiment with other combinatio
 
 Among 11,637 women in Continuous NHANES, the measured correlation between fasting glucose and fasting triglycerides was **0.230**. The original profiles gave 0.062. Direct pairing overshot at 0.372. Adjusted pairing gave **0.234**.
 
-Across 168 tests, adjusted pairing had the lowest average correlation error in both sexes. Lower values in the table mean the reconstructed correlations were closer to the measured ones.
+We selected **adjusted empirical pairing** for the [next reconstruction](../../../docs/research-rules.md#unified-database). Across 168 tests it had the lowest average correlation error in both sexes. Lower values in the table mean the reconstructed correlations were closer to the measured ones.
 
 | Measurements compared | Sex | Original | Direct pairing | Adjusted pairing |
 | --- | --- | ---: | ---: | ---: |
@@ -39,7 +39,7 @@ The [single-panel experiment](../pairing/README.md) put a person's possible valu
 
 - **Original** keeps the existing reconstruction.
 - **Paired** copies the relative ordering from same-sex development participants with all the required inputs measured together. We use each measurement procedure's own ranks.
-- **Adjusted** copies the ordering left after accounting for the donor's age and readings outside the hidden panels. The tables call this `residual`.
+- **Adjusted** copies the ordering left after accounting for the donor's age and readings outside the hidden panels. We [subtract the predicted value and divide by the conditional standard deviation](../paired.py) on each procedure's normal rank scale. This is the selected method, called `residual` in the tables.
 
 If no usable joint pattern existed we kept the original profiles. The tables identify these cases as `fallback`. We checked that every underlying list stayed identical after sorting. We then recalculated each formula inside each profile. The uncertainty of a ratio can change even if the uncertainty of each input stays the same.
 

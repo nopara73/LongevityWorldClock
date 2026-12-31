@@ -1,12 +1,14 @@
 # Reconstructing participant profiles
 
+**We selected [adjusted empirical pairing](simultaneous/README.md) for the next reconstruction.** Suppose both fasting glucose and triglycerides are missing. We keep the same possible values for each. To decide which values go together, we look at how the two readings varied together in people who had both measured, after accounting for age and their other readings.
+
+We apply one pattern across all missing panels. When we lack suitable joint observations, we keep the original profiles and flag the fallback. The [same rule](../../docs/research-rules.md#unified-database) applies to research and personal estimates. The saved database and published clocks are unchanged.
+
 [**Full database and whole-study tests**](transfer/README.md) · [Coverage by source and measurement](transfer/grid.csv) · [Errors by study and panel](transfer/panels.csv)
 
 [What happens if we pair missing readings the way they occur in real people?](pairing/README.md)
 
-[Can we recover relationships across several missing panels?](simultaneous/README.md)
-
-The new experiment estimates missing quantities even when the participant’s study never offered that test. It preserves the original readings and records which procedure each estimate represents. The tests below document the earlier approach that required procedure-level overlap.
+The whole-study tests estimate missing quantities even when the participant’s study never offered that test. They preserve the original readings and record which procedure each estimate represents. The tests below document the earlier approach that required procedure-level overlap.
 
 [Results of the hidden measurement tests](results.md) · [Errors by biomarker](by-biomarker.md) · [Uncertainty from missing readings](uncertainty.md)
 
@@ -24,7 +26,7 @@ We keep one record of what was measured. The model supplies possible completions
 
 ## Use the database
 
-Start with the [verified measurement store](../../lwc/profiles/README.md) and the four [additional grip datasets](results.md#grip-data). Keep study, protocol, participant and partition keys with the original readings. Use one development fit per sex.
+This example reproduces the connected-protocol model before adjusted pairing. Start with the [verified measurement store](../../lwc/profiles/README.md) and the four [additional grip datasets](results.md#grip-data). Keep study, protocol, participant and partition keys with the original readings. Use one development fit per sex.
 
 ```python
 import numpy as np
