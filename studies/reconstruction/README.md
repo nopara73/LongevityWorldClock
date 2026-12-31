@@ -2,6 +2,8 @@
 
 [**Full database and whole-study tests**](transfer/README.md) · [Coverage by source and measurement](transfer/grid.csv) · [Errors by study and panel](transfer/panels.csv)
 
+[What happens if we pair missing readings the way they occur in real people?](pairing/README.md)
+
 The new experiment estimates missing quantities even when the participant’s study never offered that test. It preserves the original readings and records which procedure each estimate represents. The tests below document the earlier approach that required procedure-level overlap.
 
 [Results of the hidden measurement tests](results.md) · [Errors by biomarker](by-biomarker.md) · [Uncertainty from missing readings](uncertainty.md)

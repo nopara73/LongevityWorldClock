@@ -1,0 +1,34 @@
+sex,metric,method,individual,mae,coverage_pct,width,ks_points,name,unit
+men,118,original,32945,46.910866,90.238276,82.302462,14.682164,Spot urine albumin-to-creatinine ratio,mg/g
+men,118,paired,32945,46.907596,90.147215,106.71555,12.574153,Spot urine albumin-to-creatinine ratio,mg/g
+men,118,residual,32945,46.899438,89.619062,92.905171,12.624592,Spot urine albumin-to-creatinine ratio,mg/g
+men,129,original,23488,7.8097475,85.375511,29.63473,5.6549155,Transferrin saturation,%
+men,129,paired,23488,7.8110894,84.089748,28.488367,6.0764739,Transferrin saturation,%
+men,129,residual,23488,7.8128856,85.494721,29.435538,5.8120104,Transferrin saturation,%
+men,972,original,30843,0.53246136,90.328438,2.0864225,9.2394091,Absolute lymphocyte count,10³/µL
+men,972,paired,30843,0.53420473,87.452582,1.9739634,9.4417443,Absolute lymphocyte count,10³/µL
+men,972,residual,30843,0.53319068,87.630905,1.985876,9.4539026,Absolute lymphocyte count,10³/µL
+men,6628,original,35204,2.2938679,86.791274,9.113595,15.654626,Mid-arm muscle circumference (skinfold-corrected),cm
+men,6628,paired,35204,2.3209072,84.373935,8.6849978,16.482857,Mid-arm muscle circumference (skinfold-corrected),cm
+men,6628,residual,35204,2.3222209,85.549938,8.9466851,16.219592,Mid-arm muscle circumference (skinfold-corrected),cm
+men,7074,original,5434,13.735094,81.634155,45.088028,18.094262,Combined handgrip strength (sum of both hand maxima),kgf
+men,7074,paired,5434,13.863903,79.775488,43.879574,18.143288,Combined handgrip strength (sum of both hand maxima),kgf
+men,7074,residual,5434,13.711953,80.143541,44.15837,18.068239,Combined handgrip strength (sum of both hand maxima),kgf
+women,118,original,35636,38.469985,89.527444,78.603918,20.283868,Spot urine albumin-to-creatinine ratio,mg/g
+women,118,paired,35636,38.416221,88.994275,94.621343,18.204423,Spot urine albumin-to-creatinine ratio,mg/g
+women,118,residual,35636,38.409224,88.904479,87.662723,18.53625,Spot urine albumin-to-creatinine ratio,mg/g
+women,129,original,31392,8.1067409,78.615571,29.419666,13.684966,Transferrin saturation,%
+women,129,paired,31392,8.1777969,80.106397,28.877956,14.12753,Transferrin saturation,%
+women,129,residual,31392,8.1181457,78.532747,28.659965,13.947622,Transferrin saturation,%
+women,972,original,33452,0.57609406,89.208418,2.2467364,12.480756,Absolute lymphocyte count,10³/µL
+women,972,paired,33452,0.58065635,86.228028,2.1395905,12.739732,Absolute lymphocyte count,10³/µL
+women,972,residual,33452,0.58057825,86.879708,2.1743942,12.656591,Absolute lymphocyte count,10³/µL
+women,2719,original,18285,8.504908,83.839212,31.098115,5.9302839,VLDL cholesterol estimated from fasting triglycerides,mg/dL
+women,2719,paired,18285,8.504908,83.839212,31.098115,5.9302839,VLDL cholesterol estimated from fasting triglycerides,mg/dL
+women,2719,residual,18285,8.504908,83.839212,31.098115,5.9302839,VLDL cholesterol estimated from fasting triglycerides,mg/dL
+women,6628,original,39802,2.5357515,82.538566,9.4000566,22.575577,Mid-arm muscle circumference (skinfold-corrected),cm
+women,6628,paired,39802,2.5840158,76.616753,8.3746776,23.590032,Mid-arm muscle circumference (skinfold-corrected),cm
+women,6628,residual,39802,2.5861749,79.568866,8.885585,22.813218,Mid-arm muscle circumference (skinfold-corrected),cm
+women,7088,original,14515,5.4343693,78.112298,17.883231,22.881179,Body adiposity index (BAI),% estimate
+women,7088,paired,14515,5.4419425,78.422322,18.03993,22.9786,Body adiposity index (BAI),% estimate
+women,7088,residual,14515,5.4248854,78.31898,18.003341,22.756685,Body adiposity index (BAI),% estimate

@@ -1,0 +1,822 @@
+sex,study,panel,a,b,name_a,name_b,donors,observed,individual,both_terms,underlying,actual_r,original,paired,residual
+men,Continuous NHANES,pressure,7,8,Systolic blood pressure (resting mean),Diastolic blood pressure (resting mean),8749,23919,23903,True,True,0.43342454,0.56929782,0.56338069,0.56611854
+men,Continuous NHANES,pressure,7,9,Systolic blood pressure (resting mean),Resting heart rate,8749,24038,24022,True,True,0.018766888,0.14153199,0.20952911,0.14618433
+men,Continuous NHANES,pressure,8,9,Diastolic blood pressure (resting mean),Resting heart rate,8749,23919,23903,True,True,0.16104196,0.21037511,0.26134388,0.20764712
+men,Continuous NHANES,body,21,28,Hip circumference,Mid-upper arm circumference,4687,2376,2374,True,True,0.83966214,0.78101836,0.81774572,0.77315986
+men,Continuous NHANES,body,28,29,Mid-upper arm circumference,Mid-thigh circumference,4687,9318,9313,True,True,0.84844348,0.80223669,0.8044644,0.77871635
+men,Continuous NHANES,body,28,474,Mid-upper arm circumference,Triceps skinfold thickness,4687,14380,14369,True,True,0.66196099,0.59034107,0.67259523,0.63689923
+men,Continuous NHANES,body,28,6628,Mid-upper arm circumference,Mid-arm muscle circumference (skinfold-corrected),4687,14380,14369,True,False,0.86122216,0.85600071,0.86126337,0.85837351
+men,Continuous NHANES,body,29,474,Mid-thigh circumference,Triceps skinfold thickness,4687,8971,8967,True,True,0.594019,0.54262486,0.55706641,0.55902022
+men,Continuous NHANES,body,29,6628,Mid-thigh circumference,Mid-arm muscle circumference (skinfold-corrected),4687,8969,8965,True,False,0.68060953,0.64171583,0.68311556,0.62760927
+men,Continuous NHANES,body,474,6628,Triceps skinfold thickness,Mid-arm muscle circumference (skinfold-corrected),4687,14380,14369,True,False,0.18915861,0.088054277,0.20323872,0.15118212
+men,Continuous NHANES,grip,53,7074,Maximum handgrip strength,Combined handgrip strength (sum of both hand maxima),453,4841,4840,True,False,0.98364302,0.97904033,0.97677469,0.9748467
+men,Continuous NHANES,grip,53,7191,Maximum handgrip strength,Other hand maximum,453,4841,4840,False,True,0.93402553,0.90398698,0.89372723,0.88501473
+men,Continuous NHANES,grip,7074,7191,Combined handgrip strength (sum of both hand maxima),Other hand maximum,453,4841,4840,False,False,0.98309085,0.97211934,0.96909352,0.96651672
+men,Continuous NHANES,spirometry,81,82,"Forced expiratory volume in one second (FEV₁, best baseline value)",Forced vital capacity (best baseline value),4650,6061,6061,True,True,0.89631997,0.89835012,0.9203465,0.88593353
+men,Continuous NHANES,spirometry,81,84,"Forced expiratory volume in one second (FEV₁, best baseline value)",Peak expiratory flow before bronchodilator,4650,6061,6061,True,True,0.7513284,0.76855183,0.82899007,0.76769956
+men,Continuous NHANES,spirometry,82,84,Forced vital capacity (best baseline value),Peak expiratory flow before bronchodilator,4650,6061,6061,True,True,0.6195317,0.64047148,0.74218698,0.62165428
+men,Continuous NHANES,blood_count,100,101,Hemoglobin,Hematocrit,4762,19511,19511,True,True,0.94657922,0.86410149,0.90527463,0.89367
+men,Continuous NHANES,blood_count,100,102,Hemoglobin,Red blood cell count,4762,22069,22069,True,True,0.68726109,0.59820445,0.63721296,0.61929209
+men,Continuous NHANES,blood_count,100,106,Hemoglobin,Red cell distribution width (RDW-CV),4762,22069,22069,True,True,-0.39514084,-0.21397231,-0.40517094,-0.30600135
+men,Continuous NHANES,blood_count,100,107,Hemoglobin,Platelet count,4762,22069,22069,True,True,0.016796757,-0.044328665,-0.046071286,-0.031781173
+men,Continuous NHANES,blood_count,100,972,Hemoglobin,Absolute lymphocyte count,4762,22029,22029,True,False,0.069851805,0.15111948,0.10652417,0.09091883
+men,Continuous NHANES,blood_count,100,1022,Hemoglobin,Lymphocyte percentage,4762,22029,22029,True,True,-0.0064749459,-0.054341026,-0.04761491,-0.080003136
+men,Continuous NHANES,blood_count,100,108,Hemoglobin,White cell count,4762,22069,22069,False,True,0.11414807,0.2041426,0.15030332,0.16789462
+men,Continuous NHANES,blood_count,101,102,Hematocrit,Red blood cell count,4762,19511,19511,True,True,0.77626838,0.69696603,0.73230821,0.72191075
+men,Continuous NHANES,blood_count,101,106,Hematocrit,Red cell distribution width (RDW-CV),4762,19511,19511,True,True,-0.29985239,-0.17110483,-0.29992504,-0.20416864
+men,Continuous NHANES,blood_count,101,107,Hematocrit,Platelet count,4762,19511,19511,True,True,0.023719015,-0.025225687,-0.019071661,-0.020937501
+men,Continuous NHANES,blood_count,101,972,Hematocrit,Absolute lymphocyte count,4762,19477,19477,True,False,0.060382699,0.16040513,0.12921273,0.11236173
+men,Continuous NHANES,blood_count,101,1022,Hematocrit,Lymphocyte percentage,4762,19477,19477,True,True,0.00094133135,-0.041848357,-0.034858378,-0.050507236
+men,Continuous NHANES,blood_count,101,108,Hematocrit,White cell count,4762,19511,19511,False,True,0.097181841,0.19738664,0.16594779,0.16646815
+men,Continuous NHANES,blood_count,102,106,Red blood cell count,Red cell distribution width (RDW-CV),4762,22069,22069,True,True,-0.068758263,-0.059749278,-0.15117323,-0.078313409
+men,Continuous NHANES,blood_count,102,107,Red blood cell count,Platelet count,4762,22069,22069,True,True,0.071761693,0.011719788,0.024971334,0.0083921053
+men,Continuous NHANES,blood_count,102,972,Red blood cell count,Absolute lymphocyte count,4762,22029,22029,True,False,0.073035802,0.12612684,0.13947466,0.10526622
+men,Continuous NHANES,blood_count,102,1022,Red blood cell count,Lymphocyte percentage,4762,22029,22029,True,True,0.041472686,0.0029474407,0.0093281299,-0.026089926
+men,Continuous NHANES,blood_count,102,108,Red blood cell count,White cell count,4762,22069,22069,False,True,0.084297018,0.11974872,0.14500992,0.13708564
+men,Continuous NHANES,blood_count,106,107,Red cell distribution width (RDW-CV),Platelet count,4762,22069,22069,True,True,-0.05602806,-0.0070755976,0.040344836,0.0053958118
+men,Continuous NHANES,blood_count,106,972,Red cell distribution width (RDW-CV),Absolute lymphocyte count,4762,22029,22029,True,False,-0.016413201,-0.0063037592,0.025042574,0.012947948
+men,Continuous NHANES,blood_count,106,1022,Red cell distribution width (RDW-CV),Lymphocyte percentage,4762,22029,22029,True,True,-0.070936432,-0.0045302531,-0.050672705,-0.047913941
+men,Continuous NHANES,blood_count,106,108,Red cell distribution width (RDW-CV),White cell count,4762,22069,22069,False,True,0.041844297,0.0027657817,0.081158189,0.061847039
+men,Continuous NHANES,blood_count,107,972,Platelet count,Absolute lymphocyte count,4762,22029,22029,True,False,0.11547034,0.28769552,0.24903084,0.21985045
+men,Continuous NHANES,blood_count,107,1022,Platelet count,Lymphocyte percentage,4762,22029,22029,True,True,-0.049069523,0.03363758,-0.0088091898,-0.013176544
+men,Continuous NHANES,blood_count,107,108,Platelet count,White cell count,4762,22069,22069,False,True,0.27292624,0.29048947,0.29623265,0.26174639
+men,Continuous NHANES,blood_count,972,1022,Absolute lymphocyte count,Lymphocyte percentage,4762,22029,22029,True,False,0.44641152,0.49830986,0.49146888,0.501165
+men,Continuous NHANES,blood_count,972,108,Absolute lymphocyte count,White cell count,4762,22029,22029,False,False,0.59186426,0.61304395,0.58678258,0.58195984
+men,Continuous NHANES,blood_count,1022,108,Lymphocyte percentage,White cell count,4762,22029,22029,False,True,-0.26910021,-0.34141997,-0.36504892,-0.3611764
+men,Continuous NHANES,glucose,87,847,Hemoglobin A1c,Serum C-peptide,2043,3094,3094,True,True,0.26195369,0.20521351,0.35188137,0.26374757
+men,Continuous NHANES,glucose,87,958,Hemoglobin A1c,Random blood glucose,2043,24242,24242,True,True,0.78909801,0.37223002,0.63704011,0.46907401
+men,Continuous NHANES,glucose,847,958,Serum C-peptide,Random blood glucose,2043,3092,3092,True,True,0.28259059,0.27818625,0.34284459,0.27782519
+men,Continuous NHANES,chemistry,109,110,Serum creatinine,Blood urea nitrogen,4680,24275,24275,True,True,0.49245566,0.2947941,0.46978329,0.40365945
+men,Continuous NHANES,chemistry,109,112,Serum creatinine,Serum potassium,4680,24271,24271,True,True,0.12343157,0.12805532,0.15390408,0.13196625
+men,Continuous NHANES,chemistry,109,113,Serum creatinine,Serum chloride,4680,24271,24271,True,True,-0.037730835,-0.051044501,0.010746902,-0.0040207152
+men,Continuous NHANES,chemistry,109,121,Serum creatinine,Alkaline phosphatase,4680,24272,24272,True,True,0.041414438,-0.084626239,-0.050736233,-0.05082823
+men,Continuous NHANES,chemistry,109,122,Serum creatinine,Total bilirubin,4680,24248,24248,True,True,-0.0077600471,-0.058957825,-0.059488324,-0.031170282
+men,Continuous NHANES,chemistry,109,123,Serum creatinine,Serum albumin,4680,24276,24276,True,True,-0.13663488,-0.080010318,-0.1998256,-0.12321616
+men,Continuous NHANES,chemistry,109,124,Serum creatinine,Total serum protein,4680,24226,24226,True,True,-0.010525844,0.076435164,-0.021601176,0.0099428514
+men,Continuous NHANES,chemistry,109,850,Serum creatinine,Serum phosphorus,4680,24271,24271,True,True,0.14171292,-0.0061405305,-0.02338726,-3.9120432e-05
+men,Continuous NHANES,chemistry,109,864,Serum creatinine,Serum uric acid,4680,24272,24272,True,True,0.11748242,0.27470878,0.30749707,0.28367636
+men,Continuous NHANES,chemistry,110,112,Blood urea nitrogen,Serum potassium,4680,24271,24271,True,True,0.20370542,0.14486714,0.19726272,0.1688157
+men,Continuous NHANES,chemistry,110,113,Blood urea nitrogen,Serum chloride,4680,24271,24271,True,True,-0.0032048307,0.072736818,0.07256737,0.061755091
+men,Continuous NHANES,chemistry,110,121,Blood urea nitrogen,Alkaline phosphatase,4680,24272,24272,True,True,0.009419152,-0.07706359,-0.01958976,-0.042170015
+men,Continuous NHANES,chemistry,110,122,Blood urea nitrogen,Total bilirubin,4680,24248,24248,True,True,-0.059677165,-0.0022994133,-0.017072961,-0.0053029257
+men,Continuous NHANES,chemistry,110,123,Blood urea nitrogen,Serum albumin,4680,24275,24275,True,True,-0.12775091,-0.086791185,-0.2056898,-0.10704204
+men,Continuous NHANES,chemistry,110,124,Blood urea nitrogen,Total serum protein,4680,24225,24225,True,True,-0.084415196,-0.034136333,-0.1697561,-0.096588657
+men,Continuous NHANES,chemistry,110,850,Blood urea nitrogen,Serum phosphorus,4680,24270,24270,True,True,0.059881627,-0.048818199,-0.02014448,0.016074393
+men,Continuous NHANES,chemistry,110,864,Blood urea nitrogen,Serum uric acid,4680,24272,24272,True,True,0.15894241,0.092569725,0.15310926,0.13691228
+men,Continuous NHANES,chemistry,112,113,Serum potassium,Serum chloride,4680,24268,24268,True,True,0.053230482,0.14031388,0.13026955,0.14722121
+men,Continuous NHANES,chemistry,112,121,Serum potassium,Alkaline phosphatase,4680,24270,24270,True,True,0.03420331,-0.0090417987,-0.0075445445,-0.0012940323
+men,Continuous NHANES,chemistry,112,122,Serum potassium,Total bilirubin,4680,24246,24246,True,True,-0.089161693,-0.09862575,-0.090664285,-0.091406203
+men,Continuous NHANES,chemistry,112,123,Serum potassium,Serum albumin,4680,24271,24271,True,True,-0.064121665,-0.043673377,-0.12881544,-0.089197997
+men,Continuous NHANES,chemistry,112,124,Serum potassium,Total serum protein,4680,24221,24221,True,True,-0.029667411,-0.015397821,-0.075766543,-0.030311552
+men,Continuous NHANES,chemistry,112,850,Serum potassium,Serum phosphorus,4680,24267,24267,True,True,0.038105873,-0.0026071341,-0.012754646,0.01073722
+men,Continuous NHANES,chemistry,112,864,Serum potassium,Serum uric acid,4680,24270,24270,True,True,0.001903114,-0.0091805931,-0.010276848,0.0095296757
+men,Continuous NHANES,chemistry,113,121,Serum chloride,Alkaline phosphatase,4680,24269,24269,True,True,-0.055837833,-0.058274129,-0.055775896,-0.044170503
+men,Continuous NHANES,chemistry,113,122,Serum chloride,Total bilirubin,4680,24245,24245,True,True,0.023209977,-0.096702907,-0.065461978,-0.071399753
+men,Continuous NHANES,chemistry,113,123,Serum chloride,Serum albumin,4680,24271,24271,True,True,-0.14550812,-0.13568527,-0.11152875,-0.082320034
+men,Continuous NHANES,chemistry,113,124,Serum chloride,Total serum protein,4680,24221,24221,True,True,-0.26072721,-0.22544986,-0.21597053,-0.16921897
+men,Continuous NHANES,chemistry,113,850,Serum chloride,Serum phosphorus,4680,24266,24266,True,True,-0.060841565,-0.028935583,-0.006335452,0.0030181497
+men,Continuous NHANES,chemistry,113,864,Serum chloride,Serum uric acid,4680,24269,24269,True,True,0.044467959,0.016332546,0.037183978,0.030368481
+men,Continuous NHANES,chemistry,121,122,Alkaline phosphatase,Total bilirubin,4680,24246,24246,True,True,0.036747488,-0.016042199,-0.035602924,-0.027627671
+men,Continuous NHANES,chemistry,121,123,Alkaline phosphatase,Serum albumin,4680,24272,24272,True,True,-0.10834993,-0.01950756,-0.12250355,-0.10302628
+men,Continuous NHANES,chemistry,121,124,Alkaline phosphatase,Total serum protein,4680,24222,24222,True,True,0.12607175,0.20327435,0.083603328,0.080908095
+men,Continuous NHANES,chemistry,121,850,Alkaline phosphatase,Serum phosphorus,4680,24267,24267,True,True,-0.0095282201,0.024143301,0.024979871,0.019081898
+men,Continuous NHANES,chemistry,121,864,Alkaline phosphatase,Serum uric acid,4680,24270,24270,True,True,-0.01589375,-0.0085376206,0.037781562,0.015060457
+men,Continuous NHANES,chemistry,122,123,Total bilirubin,Serum albumin,4680,24248,24248,True,True,0.11383919,0.16580684,0.19790721,0.12853188
+men,Continuous NHANES,chemistry,122,124,Total bilirubin,Total serum protein,4680,24198,24198,True,True,0.066501819,0.046172191,0.038148183,0.040442432
+men,Continuous NHANES,chemistry,122,850,Total bilirubin,Serum phosphorus,4680,24244,24244,True,True,-0.0058385731,-0.047156189,-0.085607027,-0.043890616
+men,Continuous NHANES,chemistry,122,864,Total bilirubin,Serum uric acid,4680,24248,24248,True,True,0.071241008,0.038869886,0.022471732,0.0072659383
+men,Continuous NHANES,chemistry,123,124,Serum albumin,Total serum protein,4680,24226,24226,True,True,0.41918156,0.41919279,0.39034271,0.3586056
+men,Continuous NHANES,chemistry,123,850,Serum albumin,Serum phosphorus,4680,24271,24271,True,True,0.095233418,0.16253804,0.15266847,0.13042439
+men,Continuous NHANES,chemistry,123,864,Serum albumin,Serum uric acid,4680,24272,24272,True,True,-0.025233584,-0.0078420228,-0.017410995,-0.021020693
+men,Continuous NHANES,chemistry,124,850,Total serum protein,Serum phosphorus,4680,24225,24225,True,True,0.044096765,0.12342153,0.13987241,0.0970076
+men,Continuous NHANES,chemistry,124,864,Total serum protein,Serum uric acid,4680,24222,24222,True,True,0.10881104,0.14479869,0.12990705,0.10627068
+men,Continuous NHANES,chemistry,850,864,Serum phosphorus,Serum uric acid,4680,24268,24268,True,True,0.018851782,0.018565484,0.037879704,0.03730076
+men,Continuous NHANES,iron,126,127,Ferritin,Serum iron,5861,6895,6895,True,True,0.10807906,0.025228334,0.053220059,0.040249358
+men,Continuous NHANES,iron,126,128,Ferritin,Total iron-binding capacity,5861,6854,6854,True,True,-0.23309132,-0.21608415,-0.17686437,-0.22416763
+men,Continuous NHANES,iron,126,129,Ferritin,Transferrin saturation,5861,6852,6852,True,False,0.19178486,0.10563245,0.12174025,0.12807284
+men,Continuous NHANES,iron,127,128,Serum iron,Total iron-binding capacity,5861,6875,6875,True,True,0.092308869,0.12884876,0.15791459,0.12841223
+men,Continuous NHANES,iron,127,129,Serum iron,Transferrin saturation,5861,6875,6875,True,False,0.90551219,0.91348253,0.91562614,0.91600717
+men,Continuous NHANES,iron,128,129,Total iron-binding capacity,Transferrin saturation,5861,6875,6875,True,False,-0.2974297,-0.25826801,-0.21924689,-0.24763109
+men,Continuous NHANES,vitamins,131,132,Vitamin B12,Serum folate,2003,13852,13852,True,True,0.22918564,0.064928634,0.13291949,0.16588972
+men,Continuous NHANES,vitamins,131,960,Vitamin B12,Total blood homocysteine,2003,8889,8889,True,True,-0.17788698,-0.1772873,-0.17702959,-0.17878045
+men,Continuous NHANES,vitamins,132,960,Serum folate,Total blood homocysteine,2003,8996,8996,True,True,-0.059616544,-0.21193901,-0.14309312,-0.21218511
+men,Continuous NHANES,urine,118,1239,Spot urine albumin-to-creatinine ratio,Spot urine albumin concentration,4755,25269,25261,True,False,0.66398427,0.86170266,0.77020912,0.75336624
+men,Continuous NHANES,urine,118,1253,Spot urine albumin-to-creatinine ratio,Urine creatinine concentration,4755,25269,25261,False,False,-0.037022625,-0.037735411,-0.069488472,-0.050399924
+men,Continuous NHANES,urine,1239,1253,Spot urine albumin concentration,Urine creatinine concentration,4755,25269,25261,False,True,0.012016057,0.062790381,0.018011729,0.052285727
+men,III,pressure,7,8,Systolic blood pressure (resting mean),Diastolic blood pressure (resting mean),15985,7742,7734,True,True,0.46360715,0.49136288,0.47055211,0.48886072
+men,III,pressure,7,9,Systolic blood pressure (resting mean),Resting heart rate,15985,7765,7757,True,True,0.10594323,0.037543459,0.073668949,0.043095237
+men,III,pressure,8,9,Diastolic blood pressure (resting mean),Resting heart rate,15985,7731,7723,True,True,0.21724094,0.17443422,0.20346409,0.16468131
+men,III,body,21,28,Hip circumference,Mid-upper arm circumference,0,7684,7683,True,True,0.81207095,0.69006315,0.69006315,0.69006315
+men,III,body,21,29,Hip circumference,Mid-thigh circumference,0,7645,7644,True,True,0.78847841,0.67398182,0.67398182,0.67398182
+men,III,body,21,474,Hip circumference,Triceps skinfold thickness,0,7600,7599,True,True,0.72099263,0.49558462,0.49558462,0.49558462
+men,III,body,21,6628,Hip circumference,Mid-arm muscle circumference (skinfold-corrected),0,7592,7591,True,False,0.56187411,0.56042104,0.56042104,0.56042104
+men,III,body,28,29,Mid-upper arm circumference,Mid-thigh circumference,0,7647,7646,True,True,0.82834783,0.83302606,0.83302606,0.83302606
+men,III,body,28,474,Mid-upper arm circumference,Triceps skinfold thickness,0,7648,7647,True,True,0.65103464,0.59917354,0.59917354,0.59917354
+men,III,body,28,6628,Mid-upper arm circumference,Mid-arm muscle circumference (skinfold-corrected),0,7648,7647,True,False,0.86438688,0.88262964,0.88262964,0.88262964
+men,III,body,29,474,Mid-thigh circumference,Triceps skinfold thickness,0,7565,7564,True,True,0.57881728,0.5452661,0.5452661,0.5452661
+men,III,body,29,6628,Mid-thigh circumference,Mid-arm muscle circumference (skinfold-corrected),0,7558,7557,True,False,0.68137574,0.70759092,0.70759092,0.70759092
+men,III,body,474,6628,Triceps skinfold thickness,Mid-arm muscle circumference (skinfold-corrected),0,7648,7647,True,False,0.18107572,0.15250202,0.15250202,0.15250202
+men,III,spirometry,81,82,"Forced expiratory volume in one second (FEV₁, best baseline value)",Forced vital capacity (best baseline value),3995,7460,7458,True,True,0.90033515,0.90882046,0.92973179,0.90466188
+men,III,spirometry,81,84,"Forced expiratory volume in one second (FEV₁, best baseline value)",Peak expiratory flow before bronchodilator,3995,7460,7458,True,True,0.82141531,0.75259507,0.79494997,0.74944835
+men,III,spirometry,82,84,Forced vital capacity (best baseline value),Peak expiratory flow before bronchodilator,3995,7460,7458,True,True,0.68922322,0.64146923,0.72618605,0.63352179
+men,III,blood_count,100,101,Hemoglobin,Hematocrit,9095,7687,7687,True,True,0.95331033,0.90860282,0.94041206,0.93109794
+men,III,blood_count,100,102,Hemoglobin,Red blood cell count,9095,7687,7687,True,True,0.70419596,0.66368217,0.70464929,0.68142393
+men,III,blood_count,100,106,Hemoglobin,Red cell distribution width (RDW-CV),9095,7687,7687,True,True,-0.36488203,-0.24193894,-0.41663628,-0.30385667
+men,III,blood_count,100,107,Hemoglobin,Platelet count,9095,7685,7685,True,True,-0.046196616,-0.013893712,0.024637705,0.013622883
+men,III,blood_count,100,972,Hemoglobin,Absolute lymphocyte count,9095,7686,7686,True,False,0.065813001,0.16133304,0.11871372,0.1003169
+men,III,blood_count,100,1022,Hemoglobin,Lymphocyte percentage,9095,7686,7686,True,True,-0.067441035,-0.0030962448,-0.0044433942,-0.057943801
+men,III,blood_count,100,108,Hemoglobin,White cell count,9095,7687,7687,False,True,0.14417351,0.17029654,0.13748505,0.16583971
+men,III,blood_count,101,102,Hematocrit,Red blood cell count,9095,7687,7687,True,True,0.77340766,0.73229871,0.78232256,0.76814758
+men,III,blood_count,101,106,Hematocrit,Red cell distribution width (RDW-CV),9095,7687,7687,True,True,-0.28785294,-0.19230396,-0.32911673,-0.21686296
+men,III,blood_count,101,107,Hematocrit,Platelet count,9095,7685,7685,True,True,-0.029539623,-0.0065053051,0.031453531,0.014708951
+men,III,blood_count,101,972,Hematocrit,Absolute lymphocyte count,9095,7686,7686,True,False,0.081599092,0.16570089,0.11771052,0.098356604
+men,III,blood_count,101,1022,Hematocrit,Lymphocyte percentage,9095,7686,7686,True,True,-0.0295001,0.0020734464,0.02174772,-0.03663821
+men,III,blood_count,101,108,Hematocrit,White cell count,9095,7687,7687,False,True,0.13649586,0.16649159,0.1158647,0.14698539
+men,III,blood_count,102,106,Red blood cell count,Red cell distribution width (RDW-CV),9095,7687,7687,True,True,-0.11952362,-0.063012304,-0.17041946,-0.069391189
+men,III,blood_count,102,107,Red blood cell count,Platelet count,9095,7685,7685,True,True,-0.0012227448,0.063908978,0.11847862,0.078015711
+men,III,blood_count,102,972,Red blood cell count,Absolute lymphocyte count,9095,7686,7686,True,False,0.072911055,0.16525027,0.17411571,0.12596534
+men,III,blood_count,102,1022,Red blood cell count,Lymphocyte percentage,9095,7686,7686,True,True,0.0068333564,0.08518889,0.096144465,0.031258066
+men,III,blood_count,102,108,Red blood cell count,White cell count,9095,7687,7687,False,True,0.10164794,0.087678341,0.11265248,0.11313212
+men,III,blood_count,106,107,Red cell distribution width (RDW-CV),Platelet count,9095,7685,7685,True,True,0.037396128,-0.030132648,-0.0063416973,-0.018763642
+men,III,blood_count,106,972,Red cell distribution width (RDW-CV),Absolute lymphocyte count,9095,7686,7686,True,False,0.019735405,-0.067831584,-0.057402108,-0.045828917
+men,III,blood_count,106,1022,Red cell distribution width (RDW-CV),Lymphocyte percentage,9095,7686,7686,True,True,-0.040147743,-0.056117583,-0.13544424,-0.090479836
+men,III,blood_count,106,108,Red cell distribution width (RDW-CV),White cell count,9095,7687,7687,False,True,0.069541372,-0.017548679,0.071070844,0.039244558
+men,III,blood_count,107,972,Platelet count,Absolute lymphocyte count,9095,7684,7684,True,False,0.12878444,0.26601402,0.22956059,0.18063807
+men,III,blood_count,107,1022,Platelet count,Lymphocyte percentage,9095,7684,7684,True,True,-0.043319275,0.014714415,-0.020835517,-0.034527591
+men,III,blood_count,107,108,Platelet count,White cell count,9095,7685,7685,False,True,0.24201512,0.28607154,0.29666532,0.24702895
+men,III,blood_count,972,1022,Absolute lymphocyte count,Lymphocyte percentage,9095,7687,7687,True,False,0.4638031,0.55826132,0.54268928,0.55358407
+men,III,blood_count,972,108,Absolute lymphocyte count,White cell count,9095,7687,7687,False,False,0.60395466,0.57200125,0.56871887,0.55794203
+men,III,blood_count,1022,108,Lymphocyte percentage,White cell count,9095,7687,7687,False,True,-0.31433041,-0.30349283,-0.30719058,-0.30601149
+men,III,glucose,87,847,Hemoglobin A1c,Serum C-peptide,1820,3243,3243,True,True,0.18349031,0.28294511,0.43383872,0.32009081
+men,III,glucose,87,958,Hemoglobin A1c,Random blood glucose,1820,7517,7517,True,True,0.78586035,0.46813821,0.71500473,0.55934906
+men,III,glucose,847,958,Serum C-peptide,Random blood glucose,1820,3169,3169,True,True,0.24276953,0.35638378,0.42241485,0.33954955
+men,III,chemistry,109,110,Serum creatinine,Blood urea nitrogen,12274,7553,7553,True,True,0.5073044,0.22731696,0.45066018,0.36590707
+men,III,chemistry,109,112,Serum creatinine,Serum potassium,12274,7553,7553,True,True,0.13627576,0.090541671,0.10806802,0.08678124
+men,III,chemistry,109,113,Serum creatinine,Serum chloride,12274,7553,7553,True,True,-0.019374975,-0.028946426,0.048843833,0.029474083
+men,III,chemistry,109,121,Serum creatinine,Alkaline phosphatase,12274,7552,7552,True,True,0.0087198065,-0.064336568,-0.051773225,-0.055211136
+men,III,chemistry,109,122,Serum creatinine,Total bilirubin,12274,7553,7553,True,True,-0.04190295,-0.011942949,0.0040541818,0.019327642
+men,III,chemistry,109,123,Serum creatinine,Serum albumin,12274,7553,7553,True,True,-0.14897768,-0.066343216,-0.17571303,-0.12387189
+men,III,chemistry,109,124,Serum creatinine,Total serum protein,12274,7553,7553,True,True,0.0041677266,-0.010214988,-0.081408434,-0.071282499
+men,III,chemistry,109,850,Serum creatinine,Serum phosphorus,12274,7553,7553,True,True,0.057688389,0.010656633,0.0025256776,0.015036796
+men,III,chemistry,109,864,Serum creatinine,Serum uric acid,12274,7553,7553,True,True,0.20574811,0.13463647,0.1103379,0.093030398
+men,III,chemistry,110,112,Blood urea nitrogen,Serum potassium,12274,7554,7554,True,True,0.19009522,0.12391283,0.20024588,0.14314552
+men,III,chemistry,110,113,Blood urea nitrogen,Serum chloride,12274,7554,7554,True,True,0.056002351,0.074100118,0.079618189,0.070736014
+men,III,chemistry,110,121,Blood urea nitrogen,Alkaline phosphatase,12274,7553,7553,True,True,0.027169833,-0.078227396,-0.034206962,-0.044237573
+men,III,chemistry,110,122,Blood urea nitrogen,Total bilirubin,12274,7554,7554,True,True,-0.025656953,-0.023242276,-0.026084187,-0.013024982
+men,III,chemistry,110,123,Blood urea nitrogen,Serum albumin,12274,7554,7554,True,True,-0.11458785,-0.087090255,-0.21294188,-0.11834257
+men,III,chemistry,110,124,Blood urea nitrogen,Total serum protein,12274,7554,7554,True,True,-0.091465385,-0.056689391,-0.17721684,-0.13371731
+men,III,chemistry,110,850,Blood urea nitrogen,Serum phosphorus,12274,7554,7554,True,True,0.042537176,-0.034284416,0.0014858384,0.033830492
+men,III,chemistry,110,864,Blood urea nitrogen,Serum uric acid,12274,7554,7554,True,True,0.16730785,0.034315761,0.078625108,0.064921961
+men,III,chemistry,112,113,Serum potassium,Serum chloride,12274,7554,7554,True,True,0.12079238,0.09556535,0.075127851,0.094431433
+men,III,chemistry,112,121,Serum potassium,Alkaline phosphatase,12274,7553,7553,True,True,0.028883968,-0.018023877,0.0044389248,0.00061608832
+men,III,chemistry,112,122,Serum potassium,Total bilirubin,12274,7554,7554,True,True,-0.094028626,-0.070092892,-0.043396428,-0.059246591
+men,III,chemistry,112,123,Serum potassium,Serum albumin,12274,7554,7554,True,True,-0.10285908,-0.049437864,-0.1118811,-0.0715535
+men,III,chemistry,112,124,Serum potassium,Total serum protein,12274,7554,7554,True,True,-0.01619655,-0.051183669,-0.07263044,-0.050755061
+men,III,chemistry,112,850,Serum potassium,Serum phosphorus,12274,7554,7554,True,True,0.033882628,0.039901426,0.023151775,0.054604366
+men,III,chemistry,112,864,Serum potassium,Serum uric acid,12274,7554,7554,True,True,0.015423472,-0.033403325,-0.027639288,-0.022258656
+men,III,chemistry,113,121,Serum chloride,Alkaline phosphatase,12274,7553,7553,True,True,-0.06365682,-0.059330157,-0.080900565,-0.042859286
+men,III,chemistry,113,122,Serum chloride,Total bilirubin,12274,7554,7554,True,True,-0.073280887,-0.097469776,-0.064620142,-0.08307552
+men,III,chemistry,113,123,Serum chloride,Serum albumin,12274,7554,7554,True,True,-0.048661594,-0.14083236,-0.13806364,-0.13285223
+men,III,chemistry,113,124,Serum chloride,Total serum protein,12274,7554,7554,True,True,-0.1831043,-0.2764248,-0.29227776,-0.26115941
+men,III,chemistry,113,850,Serum chloride,Serum phosphorus,12274,7554,7554,True,True,-0.011644676,-0.11895114,-0.090799209,-0.093688651
+men,III,chemistry,113,864,Serum chloride,Serum uric acid,12274,7554,7554,True,True,0.012846772,0.047729273,0.063330087,0.046959779
+men,III,chemistry,121,122,Alkaline phosphatase,Total bilirubin,12274,7553,7553,True,True,0.031618025,-0.044885002,-0.09092034,-0.063051929
+men,III,chemistry,121,123,Alkaline phosphatase,Serum albumin,12274,7553,7553,True,True,-0.18231404,-0.07253815,-0.13605705,-0.095703432
+men,III,chemistry,121,124,Alkaline phosphatase,Total serum protein,12274,7553,7553,True,True,0.048926298,0.19974068,0.13863689,0.11904806
+men,III,chemistry,121,850,Alkaline phosphatase,Serum phosphorus,12274,7553,7553,True,True,0.01029933,-0.026320078,-0.014520316,-0.011197199
+men,III,chemistry,121,864,Alkaline phosphatase,Serum uric acid,12274,7553,7553,True,True,0.028032673,-0.024858981,0.021957992,-0.0013371799
+men,III,chemistry,122,123,Total bilirubin,Serum albumin,12274,7554,7554,True,True,0.11104473,0.18000888,0.22605682,0.14880044
+men,III,chemistry,122,124,Total bilirubin,Total serum protein,12274,7554,7554,True,True,0.024056782,0.086643705,0.079679796,0.079743077
+men,III,chemistry,122,850,Total bilirubin,Serum phosphorus,12274,7554,7554,True,True,-0.062712756,-0.050127995,-0.11954556,-0.087225739
+men,III,chemistry,122,864,Total bilirubin,Serum uric acid,12274,7554,7554,True,True,0.031112944,0.10191975,0.065276471,0.0855361
+men,III,chemistry,123,124,Serum albumin,Total serum protein,12274,7554,7554,True,True,0.3499291,0.40638128,0.41942264,0.4121181
+men,III,chemistry,123,850,Serum albumin,Serum phosphorus,12274,7554,7554,True,True,0.11208651,0.16846086,0.19942657,0.16051593
+men,III,chemistry,123,864,Serum albumin,Serum uric acid,12274,7554,7554,True,True,-0.017388174,0.082683559,0.065126962,0.10609225
+men,III,chemistry,124,850,Total serum protein,Serum phosphorus,12274,7554,7554,True,True,0.1184125,0.095154445,0.11950961,0.085984761
+men,III,chemistry,124,864,Total serum protein,Serum uric acid,12274,7554,7554,True,True,0.13598361,0.17045902,0.16142478,0.1693908
+men,III,chemistry,850,864,Serum phosphorus,Serum uric acid,12274,7554,7554,True,True,0.033584715,0.030536859,0.046949947,0.052873012
+men,III,iron,126,127,Ferritin,Serum iron,3793,7684,7684,True,True,0.085591478,0.084627004,0.1140629,0.12252788
+men,III,iron,126,128,Ferritin,Total iron-binding capacity,3793,7674,7674,True,True,-0.20973884,-0.17877013,-0.12263548,-0.1606612
+men,III,iron,126,129,Ferritin,Transferrin saturation,3793,7669,7669,True,False,0.16426069,0.14733953,0.15819744,0.1803017
+men,III,iron,127,128,Serum iron,Total iron-binding capacity,3793,7687,7687,True,True,0.10660501,0.10376786,0.10855323,0.071228081
+men,III,iron,127,129,Serum iron,Transferrin saturation,3793,7687,7687,True,False,0.91809374,0.91271921,0.91338383,0.9136562
+men,III,iron,128,129,Total iron-binding capacity,Transferrin saturation,3793,7687,7687,True,False,-0.25501913,-0.28420237,-0.27048653,-0.3053229
+men,III,vitamins,131,132,Vitamin B12,Serum folate,5374,3648,3648,True,True,0.007506968,0.16239471,0.2318609,0.23578186
+men,III,vitamins,131,960,Vitamin B12,Total blood homocysteine,5374,3197,3197,True,True,-0.044122462,-0.19112684,-0.14723829,-0.18398688
+men,III,vitamins,132,960,Serum folate,Total blood homocysteine,5374,3205,3205,True,True,-0.13156416,-0.064083968,0.023472191,-0.067920418
+men,III,urine,118,1239,Spot urine albumin-to-creatinine ratio,Spot urine albumin concentration,12789,7688,7684,True,False,0.84771919,0.90962987,0.75884882,0.74260972
+men,III,urine,118,1253,Spot urine albumin-to-creatinine ratio,Urine creatinine concentration,12789,7688,7684,False,False,-0.06239808,0.030302519,-0.051094848,-0.029440042
+men,III,urine,1239,1253,Spot urine albumin concentration,Urine creatinine concentration,12789,7688,7684,False,True,0.010666014,0.13549124,0.0457609,0.094145666
+men,I-1971,pressure,7,8,Systolic blood pressure (resting mean),Diastolic blood pressure (resting mean),20794,3126,3126,True,True,0.69224897,0.48286955,0.47321406,0.49183522
+men,I-1971,body,28,474,Mid-upper arm circumference,Triceps skinfold thickness,4687,5746,5726,True,True,0.60034519,0.60633853,0.64917722,0.60593001
+men,I-1971,body,28,6628,Mid-upper arm circumference,Mid-arm muscle circumference (skinfold-corrected),4687,5746,5726,True,False,0.84748131,0.87165786,0.87449857,0.87163637
+men,I-1971,body,474,6628,Triceps skinfold thickness,Mid-arm muscle circumference (skinfold-corrected),4687,5746,5726,True,False,0.084258621,0.13877716,0.19877415,0.13822506
+men,I-1971,blood_count,100,101,Hemoglobin,Hematocrit,13853,5377,5377,True,True,0.86725829,0.92694464,0.94374069,0.92923354
+men,I-1971,blood_count,100,102,Hemoglobin,Red blood cell count,13853,4205,4205,True,True,0.64413144,0.65016934,0.69768723,0.66935002
+men,I-1971,blood_count,100,108,Hemoglobin,White cell count,13853,4889,4889,False,True,0.20507221,0.1977964,0.15381269,0.18801423
+men,I-1971,blood_count,101,102,Hematocrit,Red blood cell count,13853,4207,4207,True,True,0.68721803,0.72567141,0.7680911,0.75218637
+men,I-1971,blood_count,101,108,Hematocrit,White cell count,13853,4987,4987,False,True,0.20627126,0.1919141,0.14032197,0.16926854
+men,I-1971,blood_count,102,108,Red blood cell count,White cell count,13853,4171,4171,False,True,0.15202288,0.11877682,0.14086201,0.13016934
+men,I-1971,chemistry,109,110,Serum creatinine,Blood urea nitrogen,16954,1106,1106,True,True,0.29179522,0.22091281,0.47580504,0.37941709
+men,I-1971,chemistry,109,112,Serum creatinine,Serum potassium,16954,1121,1121,True,True,0.042696438,0.096160892,0.13529956,0.10652488
+men,I-1971,chemistry,109,850,Serum creatinine,Serum phosphorus,16954,1068,1068,True,True,-0.01810357,0.042672346,0.020545022,0.041121142
+men,I-1971,chemistry,109,864,Serum creatinine,Serum uric acid,16954,1094,1094,True,True,0.18584459,0.2380019,0.23399316,0.2149003
+men,I-1971,chemistry,110,112,Blood urea nitrogen,Serum potassium,16954,1267,1267,True,True,0.079630608,0.11233891,0.19350936,0.13734281
+men,I-1971,chemistry,110,850,Blood urea nitrogen,Serum phosphorus,16954,1216,1216,True,True,0.015872391,-0.0099607514,0.026624904,0.065018965
+men,I-1971,chemistry,110,864,Blood urea nitrogen,Serum uric acid,16954,1242,1242,True,True,0.0887113,0.080620404,0.14910431,0.12546177
+men,I-1971,chemistry,112,850,Serum potassium,Serum phosphorus,16954,1247,1247,True,True,0.093499029,0.043135702,0.031763997,0.060910319
+men,I-1971,chemistry,112,864,Serum potassium,Serum uric acid,16954,1273,1273,True,True,-0.0635683,-0.013372556,-0.0052424245,0.0052286713
+men,I-1971,chemistry,123,124,Serum albumin,Total serum protein,16954,4248,4248,True,True,0.44294462,0.35632854,0.39309828,0.37797728
+men,I-1971,chemistry,123,850,Serum albumin,Serum phosphorus,16954,1473,1473,True,True,0.14107977,0.12989708,0.13689551,0.089210364
+men,I-1971,chemistry,123,864,Serum albumin,Serum uric acid,16954,1699,1699,True,True,0.093904573,0.0042516373,-0.018047712,0.018940963
+men,I-1971,chemistry,124,850,Total serum protein,Serum phosphorus,16954,1473,1473,True,True,0.045685284,0.082689091,0.09110732,0.05140037
+men,I-1971,chemistry,124,864,Total serum protein,Serum uric acid,16954,1699,1699,True,True,0.15402229,0.15071605,0.11885764,0.12406084
+men,I-1971,chemistry,850,864,Serum phosphorus,Serum uric acid,16954,2744,2744,True,True,-0.014920364,0.0090276426,0.014418561,0.016076544
+men,I-1971,iron,127,128,Serum iron,Total iron-binding capacity,8536,3881,3881,True,True,0.065758949,0.11547519,0.11718073,0.079420803
+men,I-1971,iron,127,129,Serum iron,Transferrin saturation,8536,3881,3881,True,False,0.91007822,0.91036826,0.91200715,0.91330882
+men,I-1971,iron,128,129,Total iron-binding capacity,Transferrin saturation,8536,3881,3881,True,False,-0.31713601,-0.27845247,-0.264806,-0.29743382
+men,II-1976,pressure,7,8,Systolic blood pressure (resting mean),Diastolic blood pressure (resting mean),16854,5553,5551,True,True,0.67246107,0.48714497,0.44323914,0.46979547
+men,II-1976,pressure,7,9,Systolic blood pressure (resting mean),Resting heart rate,16854,5558,5556,True,True,0.14886678,0.075550287,0.08254352,0.035635087
+men,II-1976,pressure,8,9,Diastolic blood pressure (resting mean),Resting heart rate,16854,5544,5542,True,True,0.20052461,0.18762092,0.2038524,0.15773467
+men,II-1976,body,28,474,Mid-upper arm circumference,Triceps skinfold thickness,4687,5561,5561,True,True,0.6253484,0.60970707,0.65530403,0.61507856
+men,II-1976,body,28,6628,Mid-upper arm circumference,Mid-arm muscle circumference (skinfold-corrected),4687,5561,5561,True,False,0.7888211,0.87374447,0.87693749,0.8740509
+men,II-1976,body,474,6628,Triceps skinfold thickness,Mid-arm muscle circumference (skinfold-corrected),4687,5561,5561,True,False,0.013669715,0.1472062,0.21162878,0.15454618
+men,II-1976,blood_count,100,101,Hemoglobin,Hematocrit,13853,5416,5416,True,True,0.89392525,0.92218307,0.94476659,0.93167848
+men,II-1976,blood_count,100,102,Hemoglobin,Red blood cell count,13853,5398,5398,True,True,0.70754652,0.6450383,0.70548419,0.67912668
+men,II-1976,blood_count,100,972,Hemoglobin,Absolute lymphocyte count,13853,1038,1038,True,False,0.25772485,0.16005328,0.15818538,0.14218671
+men,II-1976,blood_count,100,1022,Hemoglobin,Lymphocyte percentage,13853,1041,1041,True,True,0.10053664,-0.028716689,0.02154852,-0.024158621
+men,II-1976,blood_count,100,108,Hemoglobin,White cell count,13853,5407,5407,False,True,0.19000988,0.19836472,0.16440999,0.19272885
+men,II-1976,blood_count,101,102,Hematocrit,Red blood cell count,13853,5520,5520,True,True,0.7121712,0.72995561,0.77231177,0.75855049
+men,II-1976,blood_count,101,972,Hematocrit,Absolute lymphocyte count,13853,1055,1055,True,False,0.25774355,0.16285905,0.1541067,0.13622298
+men,II-1976,blood_count,101,1022,Hematocrit,Lymphocyte percentage,13853,1059,1059,True,True,0.087741258,-0.021949525,0.035097392,-0.0095840073
+men,II-1976,blood_count,101,108,Hematocrit,White cell count,13853,5529,5529,False,True,0.20532211,0.19151778,0.14902293,0.17299622
+men,II-1976,blood_count,102,972,Red blood cell count,Absolute lymphocyte count,13853,1058,1058,True,False,0.19955931,0.16126011,0.17517674,0.1246871
+men,II-1976,blood_count,102,1022,Red blood cell count,Lymphocyte percentage,13853,1058,1058,True,True,0.10407657,0.039426282,0.058761236,0.0026416608
+men,II-1976,blood_count,102,108,Red blood cell count,White cell count,13853,5531,5531,False,True,0.13132683,0.12201954,0.1483081,0.13985929
+men,II-1976,blood_count,972,1022,Absolute lymphocyte count,Lymphocyte percentage,13853,1058,1058,True,False,0.54196584,0.54059054,0.53141389,0.54591658
+men,II-1976,blood_count,972,108,Absolute lymphocyte count,White cell count,13853,1058,1058,False,False,0.62668785,0.58371418,0.57247714,0.55832064
+men,II-1976,blood_count,1022,108,Lymphocyte percentage,White cell count,13853,1058,1058,False,True,-0.24369099,-0.32095702,-0.3262985,-0.32546707
+men,II-1976,chemistry,109,123,Serum creatinine,Serum albumin,16954,3739,3739,True,True,-0.079217977,-0.045651157,-0.18485211,-0.10997996
+men,II-1976,iron,126,127,Ferritin,Serum iron,7481,1672,1672,True,True,0.17466179,0.057803544,0.10173802,0.09456231
+men,II-1976,iron,126,128,Ferritin,Total iron-binding capacity,7481,1505,1505,True,True,-0.13019791,-0.16529435,-0.14845328,-0.1909118
+men,II-1976,iron,126,129,Ferritin,Transferrin saturation,7481,1503,1503,True,False,0.11769546,0.11604693,0.15715498,0.16890776
+men,II-1976,iron,127,128,Serum iron,Total iron-binding capacity,7481,4951,4951,True,True,0.08434075,0.10278338,0.11702451,0.091087507
+men,II-1976,iron,127,129,Serum iron,Transferrin saturation,7481,4951,4951,True,False,0.90500912,0.89838551,0.89931648,0.89929633
+men,II-1976,iron,128,129,Total iron-binding capacity,Transferrin saturation,7481,4951,4951,True,False,-0.313829,-0.31456531,-0.29408538,-0.31883049
+men,II-1976,vitamins,131,132,Vitamin B12,Serum folate,7377,883,883,True,True,0.025019378,0.18184276,0.22635396,0.2468111
+men,CRELES,pressure,7,8,Systolic blood pressure (resting mean),Diastolic blood pressure (resting mean),20794,1875,1849,True,True,0.74682566,0.47163007,0.45436406,0.47577066
+men,CRELES,body,21,28,Hip circumference,Mid-upper arm circumference,4687,1846,1846,True,True,0.71249376,0.81657204,0.81677667,0.76496116
+men,CRELES,body,21,474,Hip circumference,Triceps skinfold thickness,4687,1845,1845,True,True,0.55795151,0.67485394,0.71368347,0.66441278
+men,CRELES,body,21,6628,Hip circumference,Mid-arm muscle circumference (skinfold-corrected),4687,1843,1843,True,False,0.41553413,0.61246165,0.60772589,0.55639406
+men,CRELES,body,28,474,Mid-upper arm circumference,Triceps skinfold thickness,4687,1859,1859,True,True,0.59578046,0.61379889,0.6533012,0.6187463
+men,CRELES,body,28,6628,Mid-upper arm circumference,Mid-arm muscle circumference (skinfold-corrected),4687,1859,1859,True,False,0.74158583,0.87853432,0.88136935,0.87883529
+men,CRELES,body,474,6628,Triceps skinfold thickness,Mid-arm muscle circumference (skinfold-corrected),4687,1859,1859,True,False,-0.096975466,0.16213359,0.21812543,0.16895083
+men,CRELES,glucose,87,958,Hemoglobin A1c,Random blood glucose,3863,761,761,True,True,0.63848866,0.39174982,0.77069812,0.49315571
+men,MUSIC-2003,chemistry,109,112,Serum creatinine,Serum potassium,16954,672,672,True,True,0.2674827,0.10762324,0.14784677,0.11881416
+men,MUSIC-2003,chemistry,109,123,Serum creatinine,Serum albumin,16954,673,673,True,True,-0.13499371,0.0028482421,-0.1755732,-0.081054374
+men,MUSIC-2003,chemistry,109,124,Serum creatinine,Total serum protein,16954,673,673,True,True,0.098299375,0.072215568,-0.045328035,-0.017423591
+men,MUSIC-2003,chemistry,112,123,Serum potassium,Serum albumin,16954,672,672,True,True,0.031488109,0.0018133277,-0.077824598,-0.032192095
+men,MUSIC-2003,chemistry,112,124,Serum potassium,Total serum protein,16954,672,672,True,True,0.10586014,-0.030455838,-0.054147305,-0.021556758
+men,MUSIC-2003,chemistry,123,124,Serum albumin,Total serum protein,16954,673,673,True,True,0.552816,0.35363106,0.36959302,0.35797336
+men,Nomura-2014,pressure,7,8,Systolic blood pressure (resting mean),Diastolic blood pressure (resting mean),20794,644,644,True,True,0.72672929,0.45744212,0.43308512,0.4534805
+men,Hidaka-1993,chemistry,109,110,Serum creatinine,Blood urea nitrogen,16954,453,453,True,True,0.33144696,0.1849967,0.55215756,0.42995589
+men,EDOC,grip,53,7074,Maximum handgrip strength,Combined handgrip strength (sum of both hand maxima),3309,390,390,True,False,0.98445696,0.98787816,0.98785691,0.98112548
+men,EDOC,grip,53,7191,Maximum handgrip strength,Other hand maximum,3309,390,390,False,True,0.93571498,0.94965902,0.94957129,0.92188142
+men,EDOC,grip,7074,7191,Combined handgrip strength (sum of both hand maxima),Other hand maximum,3309,390,390,False,False,0.98312442,0.98677909,0.9867559,0.97940768
+men,Swiss-CAP,blood_count,101,108,Hematocrit,White cell count,13853,214,0,False,True,,,,
+men,Health ABC,grip,53,7074,Maximum handgrip strength,Combined handgrip strength (sum of both hand maxima),3572,72,72,True,False,0.97471492,0.98497794,0.98452207,0.97594485
+men,Health ABC,grip,53,7191,Maximum handgrip strength,Other hand maximum,3572,72,72,False,True,0.9025662,0.93890992,0.9370705,0.90262006
+men,Health ABC,grip,7074,7191,Combined handgrip strength (sum of both hand maxima),Other hand maximum,3572,72,72,False,False,0.97595227,0.9842357,0.98375712,0.97475047
+men,Goiania-2008,pressure,7,8,Systolic blood pressure (resting mean),Diastolic blood pressure (resting mean),20794,122,122,True,True,0.67660816,0.50545904,0.47447053,0.49336659
+men,KOMPAS,iron,126,127,Ferritin,Serum iron,8473,92,92,True,True,0.27987062,0.054837275,0.091751319,0.070068637
+men,KOMPAS,iron,126,128,Ferritin,Total iron-binding capacity,8473,92,92,True,True,-0.05403192,-0.1786491,-0.18831404,-0.24124975
+men,KOMPAS,iron,126,129,Ferritin,Transferrin saturation,8473,92,92,True,False,0.22836759,0.11477503,0.16133513,0.15893873
+men,KOMPAS,iron,127,128,Serum iron,Total iron-binding capacity,8473,92,92,True,True,-0.16686635,0.09683621,0.094577574,0.061116096
+men,KOMPAS,iron,127,129,Serum iron,Transferrin saturation,8473,92,92,True,False,0.95660759,0.91778792,0.91800394,0.91908774
+men,KOMPAS,iron,128,129,Total iron-binding capacity,Transferrin saturation,8473,92,92,True,False,-0.37940102,-0.28033058,-0.27462535,-0.30481474
+men,Rink,body,29,474,Mid-thigh circumference,Triceps skinfold thickness,4687,90,90,True,True,0.56126328,0.57060547,0.54226319,0.54731229
+men,Rink,grip,53,7074,Maximum handgrip strength,Combined handgrip strength (sum of both hand maxima),3559,90,90,True,False,0.96336211,0.98553005,0.98462569,0.97690354
+men,Rink,grip,53,7191,Maximum handgrip strength,Other hand maximum,3559,90,90,False,True,0.84932433,0.9382552,0.93442592,0.90187074
+men,Rink,grip,7074,7191,Combined handgrip strength (sum of both hand maxima),Other hand maximum,3559,90,90,False,False,0.95978415,0.98331646,0.9822725,0.97335209
+men,Wuhan,blood_count,100,107,Hemoglobin,Platelet count,13853,68,68,True,True,0.098820428,-0.026463053,0.010474624,-0.014574049
+men,Wuhan,blood_count,100,972,Hemoglobin,Absolute lymphocyte count,13853,68,68,True,False,0.27800463,0.15746267,0.14118771,0.11431834
+men,Wuhan,blood_count,100,108,Hemoglobin,White cell count,13853,68,68,False,True,0.25433356,0.19003071,0.16271079,0.186903
+men,Wuhan,blood_count,107,972,Platelet count,Absolute lymphocyte count,13853,68,68,True,False,0.52470133,0.2744928,0.22195704,0.16552519
+men,Wuhan,blood_count,107,108,Platelet count,White cell count,13853,68,68,False,True,0.15828421,0.30933052,0.28603222,0.21897985
+men,Wuhan,blood_count,972,108,Absolute lymphocyte count,White cell count,13853,68,68,False,False,0.087040026,0.56933804,0.55579769,0.55352469
+men,Wuhan,chemistry,109,110,Serum creatinine,Blood urea nitrogen,16954,68,68,True,True,0.46600818,0.22070523,0.52673903,0.40676658
+men,Wuhan,chemistry,109,123,Serum creatinine,Serum albumin,16954,68,68,True,True,-0.082892992,-0.0051945941,-0.15397139,-0.073994238
+men,Wuhan,chemistry,110,123,Blood urea nitrogen,Serum albumin,16954,68,68,True,True,-0.27116164,0.0021522239,-0.16183175,-0.045197246
+men,Boston-MIMIC,blood_count,100,101,Hemoglobin,Hematocrit,13849,29,29,True,True,0.95495995,0.91592401,0.94034157,0.92668796
+men,Boston-MIMIC,blood_count,100,102,Hemoglobin,Red blood cell count,13849,29,29,True,True,0.91672358,0.64202648,0.68693313,0.68673444
+men,Boston-MIMIC,blood_count,100,106,Hemoglobin,Red cell distribution width (RDW-CV),13849,29,29,True,True,-0.1501799,-0.20447136,-0.41791259,-0.25899008
+men,Boston-MIMIC,blood_count,100,107,Hemoglobin,Platelet count,13849,29,29,True,True,-0.28805536,-0.024247936,0.023502125,0.017610558
+men,Boston-MIMIC,blood_count,100,972,Hemoglobin,Absolute lymphocyte count,13849,1,1,True,False,,,,
+men,Boston-MIMIC,blood_count,100,1022,Hemoglobin,Lymphocyte percentage,13849,10,10,True,True,-0.15425056,-0.030060523,-0.010777713,-0.096034804
+men,Boston-MIMIC,blood_count,100,108,Hemoglobin,White cell count,13849,29,29,False,True,-0.24512044,0.17594561,0.13766299,0.16612616
+men,Boston-MIMIC,blood_count,101,102,Hematocrit,Red blood cell count,13849,29,29,True,True,0.93894076,0.71888225,0.76279816,0.76780701
+men,Boston-MIMIC,blood_count,101,106,Hematocrit,Red cell distribution width (RDW-CV),13849,29,29,True,True,0.010313229,-0.16139424,-0.34135112,-0.19267953
+men,Boston-MIMIC,blood_count,101,107,Hematocrit,Platelet count,13849,29,29,True,True,-0.29617206,-0.011229748,0.034437791,0.023062404
+men,Boston-MIMIC,blood_count,101,972,Hematocrit,Absolute lymphocyte count,13849,1,1,True,False,,,,
+men,Boston-MIMIC,blood_count,101,1022,Hematocrit,Lymphocyte percentage,13849,10,10,True,True,-0.30995663,-0.024521539,-0.0042995312,-0.075772138
+men,Boston-MIMIC,blood_count,101,108,Hematocrit,White cell count,13849,29,29,False,True,-0.22659713,0.17393713,0.12963225,0.14983063
+men,Boston-MIMIC,blood_count,102,106,Red blood cell count,Red cell distribution width (RDW-CV),13849,29,29,True,True,-0.057474337,-0.017473627,-0.1451,-0.033786576
+men,Boston-MIMIC,blood_count,102,107,Red blood cell count,Platelet count,13849,29,29,True,True,-0.21771225,0.046252093,0.092370386,0.043793209
+men,Boston-MIMIC,blood_count,102,972,Red blood cell count,Absolute lymphocyte count,13849,1,1,True,False,,,,
+men,Boston-MIMIC,blood_count,102,1022,Red blood cell count,Lymphocyte percentage,13849,10,10,True,True,-0.42503853,0.024118937,0.022495762,-0.053824349
+men,Boston-MIMIC,blood_count,102,108,Red blood cell count,White cell count,13849,29,29,False,True,-0.10361602,0.098502873,0.1265891,0.10260702
+men,Boston-MIMIC,blood_count,106,107,Red cell distribution width (RDW-CV),Platelet count,13849,29,29,True,True,-0.44555817,-0.0088299241,-0.030111263,-0.049333426
+men,Boston-MIMIC,blood_count,106,972,Red cell distribution width (RDW-CV),Absolute lymphocyte count,13849,1,1,True,False,,,,
+men,Boston-MIMIC,blood_count,106,1022,Red cell distribution width (RDW-CV),Lymphocyte percentage,13849,10,10,True,True,0.36765373,-0.0050397039,-0.062371259,-0.036930273
+men,Boston-MIMIC,blood_count,106,108,Red cell distribution width (RDW-CV),White cell count,13849,29,29,False,True,-0.13601002,-0.023899826,0.041515887,0.030578373
+men,Boston-MIMIC,blood_count,107,972,Platelet count,Absolute lymphocyte count,13849,1,1,True,False,,,,
+men,Boston-MIMIC,blood_count,107,1022,Platelet count,Lymphocyte percentage,13849,10,10,True,True,-0.29361266,-0.0099064076,0.01754991,0.013304219
+men,Boston-MIMIC,blood_count,107,108,Platelet count,White cell count,13849,29,29,False,True,0.2814414,0.29962022,0.28726491,0.23067059
+men,Boston-MIMIC,blood_count,972,1022,Absolute lymphocyte count,Lymphocyte percentage,13849,1,1,True,False,,,,
+men,Boston-MIMIC,blood_count,972,108,Absolute lymphocyte count,White cell count,13849,1,1,False,False,,,,
+men,Boston-MIMIC,blood_count,1022,108,Lymphocyte percentage,White cell count,13849,10,10,False,True,-0.26370222,-0.35851645,-0.30139834,-0.31995771
+men,Boston-MIMIC,chemistry,109,110,Serum creatinine,Blood urea nitrogen,16954,33,30,True,True,0.86701092,0.20883687,0.49094059,0.39740734
+men,Boston-MIMIC,chemistry,109,112,Serum creatinine,Serum potassium,16954,33,30,True,True,0.35678039,0.1201094,0.10256982,0.10550164
+men,Boston-MIMIC,chemistry,109,113,Serum creatinine,Serum chloride,16954,33,30,True,True,-0.41591894,-0.087018799,0.0061966075,0.0058934741
+men,Boston-MIMIC,chemistry,109,121,Serum creatinine,Alkaline phosphatase,16954,15,14,True,True,-0.25681081,-0.057009933,-0.059221492,-0.012632651
+men,Boston-MIMIC,chemistry,109,122,Serum creatinine,Total bilirubin,16954,15,14,True,True,-0.27877096,-0.02485593,0.030851602,0.011081454
+men,Boston-MIMIC,chemistry,109,123,Serum creatinine,Serum albumin,16954,12,11,True,True,0.33918321,0.027408926,-0.13399321,-0.050443674
+men,Boston-MIMIC,chemistry,109,124,Serum creatinine,Total serum protein,16954,1,1,True,True,,,,
+men,Boston-MIMIC,chemistry,109,850,Serum creatinine,Serum phosphorus,16954,23,20,True,True,0.76976126,0.028291012,-0.011786114,0.053415323
+men,Boston-MIMIC,chemistry,109,864,Serum creatinine,Serum uric acid,16954,1,1,True,True,,,,
+men,Boston-MIMIC,chemistry,110,112,Blood urea nitrogen,Serum potassium,16954,33,30,True,True,0.29826644,0.11273856,0.1745692,0.13113307
+men,Boston-MIMIC,chemistry,110,113,Blood urea nitrogen,Serum chloride,16954,33,30,True,True,-0.47421481,0.070541099,0.046204698,0.050177283
+men,Boston-MIMIC,chemistry,110,121,Blood urea nitrogen,Alkaline phosphatase,16954,15,14,True,True,-0.038111725,-0.091477338,-0.02039324,0.0025086107
+men,Boston-MIMIC,chemistry,110,122,Blood urea nitrogen,Total bilirubin,16954,15,14,True,True,-0.18135956,0.0065751915,0.025879103,-0.0055996196
+men,Boston-MIMIC,chemistry,110,123,Blood urea nitrogen,Serum albumin,16954,12,11,True,True,0.14484018,0.042932948,-0.11657507,0.016390745
+men,Boston-MIMIC,chemistry,110,124,Blood urea nitrogen,Total serum protein,16954,1,1,True,True,,,,
+men,Boston-MIMIC,chemistry,110,850,Blood urea nitrogen,Serum phosphorus,16954,23,20,True,True,0.72253006,-0.017406126,-7.7223615e-05,0.049087066
+men,Boston-MIMIC,chemistry,110,864,Blood urea nitrogen,Serum uric acid,16954,1,1,True,True,,,,
+men,Boston-MIMIC,chemistry,112,113,Serum potassium,Serum chloride,16954,34,31,True,True,-0.38852096,0.11203739,0.10401171,0.12623666
+men,Boston-MIMIC,chemistry,112,121,Serum potassium,Alkaline phosphatase,16954,15,14,True,True,-0.35293471,-0.017126262,0.01863854,0.031206986
+men,Boston-MIMIC,chemistry,112,122,Serum potassium,Total bilirubin,16954,15,14,True,True,0.066169655,-0.060146357,-0.084868469,-0.055849285
+men,Boston-MIMIC,chemistry,112,123,Serum potassium,Serum albumin,16954,12,11,True,True,0.22160847,0.012223094,-0.092218086,-0.050590816
+men,Boston-MIMIC,chemistry,112,124,Serum potassium,Total serum protein,16954,1,1,True,True,,,,
+men,Boston-MIMIC,chemistry,112,850,Serum potassium,Serum phosphorus,16954,23,20,True,True,0.32285399,0.031426664,0.04764626,0.054444772
+men,Boston-MIMIC,chemistry,112,864,Serum potassium,Serum uric acid,16954,1,1,True,True,,,,
+men,Boston-MIMIC,chemistry,113,121,Serum chloride,Alkaline phosphatase,16954,15,14,True,True,0.1682459,-0.048933126,-0.024784174,-0.024559533
+men,Boston-MIMIC,chemistry,113,122,Serum chloride,Total bilirubin,16954,15,14,True,True,-0.24476494,-0.097655688,-0.058334716,-0.083388787
+men,Boston-MIMIC,chemistry,113,123,Serum chloride,Serum albumin,16954,12,11,True,True,-0.48081623,-0.14485868,-0.12953846,-0.10160708
+men,Boston-MIMIC,chemistry,113,124,Serum chloride,Total serum protein,16954,1,1,True,True,,,,
+men,Boston-MIMIC,chemistry,113,850,Serum chloride,Serum phosphorus,16954,23,20,True,True,-0.22356037,-0.10592605,-0.08100362,-0.076640941
+men,Boston-MIMIC,chemistry,113,864,Serum chloride,Serum uric acid,16954,1,1,True,True,,,,
+men,Boston-MIMIC,chemistry,121,122,Alkaline phosphatase,Total bilirubin,16954,15,14,True,True,-0.31561345,-0.032370793,-0.03103529,0.018789941
+men,Boston-MIMIC,chemistry,121,123,Alkaline phosphatase,Serum albumin,16954,11,11,True,True,-0.13170284,-0.070103296,-0.11266285,-0.1136753
+men,Boston-MIMIC,chemistry,121,124,Alkaline phosphatase,Total serum protein,16954,1,1,True,True,,,,
+men,Boston-MIMIC,chemistry,121,850,Alkaline phosphatase,Serum phosphorus,16954,12,11,True,True,-0.49699505,-0.020074809,-0.061942806,0.0054066279
+men,Boston-MIMIC,chemistry,121,864,Alkaline phosphatase,Serum uric acid,16954,1,1,True,True,,,,
+men,Boston-MIMIC,chemistry,122,123,Total bilirubin,Serum albumin,16954,11,11,True,True,-0.1431593,0.15124515,0.16021438,0.09799536
+men,Boston-MIMIC,chemistry,122,124,Total bilirubin,Total serum protein,16954,1,1,True,True,,,,
+men,Boston-MIMIC,chemistry,122,850,Total bilirubin,Serum phosphorus,16954,12,11,True,True,-0.38336901,-0.076562238,-0.1170816,-0.088936948
+men,Boston-MIMIC,chemistry,122,864,Total bilirubin,Serum uric acid,16954,1,1,True,True,,,,
+men,Boston-MIMIC,chemistry,123,124,Serum albumin,Total serum protein,16954,1,1,True,True,,,,
+men,Boston-MIMIC,chemistry,123,850,Serum albumin,Serum phosphorus,16954,9,8,True,True,,,,
+men,Boston-MIMIC,chemistry,850,864,Serum phosphorus,Serum uric acid,16954,1,1,True,True,,,,
+men,Boston-MIMIC,iron,126,127,Ferritin,Serum iron,8536,2,2,True,True,,,,
+men,Boston-MIMIC,iron,126,128,Ferritin,Total iron-binding capacity,8536,2,2,True,True,,,,
+men,Boston-MIMIC,iron,126,129,Ferritin,Transferrin saturation,8536,2,2,True,False,,,,
+men,Boston-MIMIC,iron,127,128,Serum iron,Total iron-binding capacity,8536,2,2,True,True,,,,
+men,Boston-MIMIC,iron,127,129,Serum iron,Transferrin saturation,8536,2,2,True,False,,,,
+men,Boston-MIMIC,iron,128,129,Total iron-binding capacity,Transferrin saturation,8536,2,2,True,False,,,,
+men,Surgery,body,28,474,Mid-upper arm circumference,Triceps skinfold thickness,4687,42,42,True,True,0.56731866,0.5980434,0.54310843,0.50916711
+men,Surgery,body,28,6628,Mid-upper arm circumference,Mid-arm muscle circumference (skinfold-corrected),4687,42,42,True,False,0.9123541,0.89871608,0.89633188,0.89546369
+men,Surgery,body,474,6628,Triceps skinfold thickness,Mid-arm muscle circumference (skinfold-corrected),4687,42,42,True,False,0.18045364,0.18600456,0.11451265,0.072827724
+men,Surgery,grip,53,7074,Maximum handgrip strength,Combined handgrip strength (sum of both hand maxima),3599,42,42,True,False,0.98349246,0.98444949,0.98426265,0.97916727
+men,Surgery,grip,53,7191,Maximum handgrip strength,Other hand maximum,3599,42,42,False,True,0.93598459,0.93649799,0.93574104,0.91515378
+men,Surgery,grip,7074,7191,Combined handgrip strength (sum of both hand maxima),Other hand maximum,3599,42,42,False,False,0.98423529,0.98353694,0.98333903,0.97794121
+women,Continuous NHANES,body,21,28,Hip circumference,Mid-upper arm circumference,5222,2503,2500,True,True,0.86857063,0.80561994,0.86115939,0.80705589
+women,Continuous NHANES,body,21,7088,Hip circumference,Body adiposity index (BAI),5222,2505,2502,True,False,0.90187357,0.88197078,0.88770443,0.88956689
+women,Continuous NHANES,body,21,26,Hip circumference,Height,5222,2505,2502,False,True,0.18852166,0.18684567,0.11560379,0.088246234
+women,Continuous NHANES,body,28,29,Mid-upper arm circumference,Mid-thigh circumference,5222,10092,10081,True,True,0.8231781,0.74601439,0.7299268,0.69343886
+women,Continuous NHANES,body,28,474,Mid-upper arm circumference,Triceps skinfold thickness,5222,14265,14242,True,True,0.74651967,0.81308073,0.8743548,0.8471431
+women,Continuous NHANES,body,28,6628,Mid-upper arm circumference,Mid-arm muscle circumference (skinfold-corrected),5222,14265,14242,True,False,0.884391,0.83249869,0.8587959,0.84530783
+women,Continuous NHANES,body,28,7088,Mid-upper arm circumference,Body adiposity index (BAI),5222,2502,2499,True,False,0.79819842,0.76689255,0.80402851,0.76416199
+women,Continuous NHANES,body,28,26,Mid-upper arm circumference,Height,5222,26430,26402,False,True,0.094014151,-0.015050261,-0.034906961,-0.070162565
+women,Continuous NHANES,body,29,474,Mid-thigh circumference,Triceps skinfold thickness,5222,8927,8917,True,True,0.65321327,0.68423861,0.70807065,0.65571217
+women,Continuous NHANES,body,29,6628,Mid-thigh circumference,Mid-arm muscle circumference (skinfold-corrected),5222,8922,8912,True,False,0.63764926,0.53210399,0.53602374,0.50007984
+women,Continuous NHANES,body,29,26,Mid-thigh circumference,Height,5222,10071,10060,False,True,0.21947216,0.20958823,0.20548581,0.15128139
+women,Continuous NHANES,body,474,6628,Triceps skinfold thickness,Mid-arm muscle circumference (skinfold-corrected),5222,14265,14242,True,False,0.34965908,0.35436129,0.50227102,0.43219932
+women,Continuous NHANES,body,474,26,Triceps skinfold thickness,Height,5222,14221,14202,False,True,0.032043383,-0.047878368,-0.062926478,-0.081887819
+women,Continuous NHANES,body,6628,26,Mid-arm muscle circumference (skinfold-corrected),Height,5222,14214,14195,False,False,0.069366861,0.00033290769,-0.033984964,-0.073509882
+women,Continuous NHANES,body,7088,26,Body adiposity index (BAI),Height,5222,2505,2502,False,False,-0.24958919,-0.29371007,-0.34995998,-0.37169032
+women,Continuous NHANES,spirometry,81,82,"Forced expiratory volume in one second (FEV₁, best baseline value)",Forced vital capacity (best baseline value),5292,6240,6240,True,True,0.9296632,0.91610623,0.93870655,0.90080842
+women,Continuous NHANES,spirometry,81,84,"Forced expiratory volume in one second (FEV₁, best baseline value)",Peak expiratory flow before bronchodilator,5292,6240,6240,True,True,0.74457108,0.75500442,0.82647849,0.75534628
+women,Continuous NHANES,spirometry,82,84,Forced vital capacity (best baseline value),Peak expiratory flow before bronchodilator,5292,6240,6240,True,True,0.65121019,0.63927608,0.74911585,0.61689144
+women,Continuous NHANES,blood_count,100,101,Hemoglobin,Hematocrit,5445,20931,20931,True,True,0.95417371,0.8682823,0.90408957,0.87556393
+women,Continuous NHANES,blood_count,100,102,Hemoglobin,Red blood cell count,5445,23744,23744,True,True,0.5721651,0.57272015,0.55137982,0.56157077
+women,Continuous NHANES,blood_count,100,106,Hemoglobin,Red cell distribution width (RDW-CV),5445,23744,23744,True,True,-0.46701724,-0.27865465,-0.43565687,-0.33435216
+women,Continuous NHANES,blood_count,100,107,Hemoglobin,Platelet count,5445,23744,23744,True,True,-0.085225473,-0.098160152,-0.12997906,-0.081797263
+women,Continuous NHANES,blood_count,100,108,Hemoglobin,White blood cell count,5445,23743,23743,True,True,0.023200555,0.18076384,0.18109818,0.18332317
+women,Continuous NHANES,blood_count,100,972,Hemoglobin,Absolute lymphocyte count,5445,23636,23636,True,False,0.0024879894,0.15157422,0.13592029,0.12157321
+women,Continuous NHANES,blood_count,100,1022,Hemoglobin,Lymphocyte percentage,5445,23637,23637,True,True,-0.0029023384,-0.053614366,-0.073257365,-0.077473632
+women,Continuous NHANES,blood_count,101,102,Hematocrit,Red blood cell count,5445,20931,20931,True,True,0.69844675,0.66142961,0.65747784,0.66032075
+women,Continuous NHANES,blood_count,101,106,Hematocrit,Red cell distribution width (RDW-CV),5445,20931,20931,True,True,-0.33686797,-0.20548016,-0.28966451,-0.20346749
+women,Continuous NHANES,blood_count,101,107,Hematocrit,Platelet count,5445,20931,20931,True,True,-0.060243991,-0.099284528,-0.11584434,-0.093314782
+women,Continuous NHANES,blood_count,101,108,Hematocrit,White blood cell count,5445,20930,20930,True,True,0.01810177,0.12835878,0.12458435,0.10688714
+women,Continuous NHANES,blood_count,101,972,Hematocrit,Absolute lymphocyte count,5445,20833,20833,True,False,0.010812375,0.11835901,0.10509704,0.064604432
+women,Continuous NHANES,blood_count,101,1022,Hematocrit,Lymphocyte percentage,5445,20834,20834,True,True,0.027338704,-0.034557192,-0.042143153,-0.056008942
+women,Continuous NHANES,blood_count,102,106,Red blood cell count,Red cell distribution width (RDW-CV),5445,23744,23744,True,True,0.082648748,0.043392416,0.050160637,0.044215002
+women,Continuous NHANES,blood_count,102,107,Red blood cell count,Platelet count,5445,23744,23744,True,True,0.078667547,0.049127642,0.085660819,0.056052921
+women,Continuous NHANES,blood_count,102,108,Red blood cell count,White blood cell count,5445,23743,23743,True,True,0.0453461,0.10813389,0.15924318,0.12874246
+women,Continuous NHANES,blood_count,102,972,Red blood cell count,Absolute lymphocyte count,5445,23636,23636,True,False,0.026954697,0.13333779,0.16722549,0.12076169
+women,Continuous NHANES,blood_count,102,1022,Red blood cell count,Lymphocyte percentage,5445,23637,23637,True,True,0.040059727,0.012269696,-0.0023302536,-0.0056241512
+women,Continuous NHANES,blood_count,106,107,Red cell distribution width (RDW-CV),Platelet count,5445,23744,23744,True,True,0.10785025,0.10073459,0.18987919,0.10306976
+women,Continuous NHANES,blood_count,106,108,Red cell distribution width (RDW-CV),White blood cell count,5445,23743,23743,True,True,0.033178641,-0.060786763,-0.011055914,-0.024591302
+women,Continuous NHANES,blood_count,106,972,Red cell distribution width (RDW-CV),Absolute lymphocyte count,5445,23636,23636,True,False,0.018401005,-0.035956012,-0.004029638,-0.023125354
+women,Continuous NHANES,blood_count,106,1022,Red cell distribution width (RDW-CV),Lymphocyte percentage,5445,23637,23637,True,True,-0.0089309555,0.038259383,0.018594299,0.011049071
+women,Continuous NHANES,blood_count,107,108,Platelet count,White blood cell count,5445,23743,23743,True,True,0.17477749,0.29294054,0.30985655,0.27602319
+women,Continuous NHANES,blood_count,107,972,Platelet count,Absolute lymphocyte count,5445,23636,23636,True,False,0.063133362,0.2951821,0.28507267,0.24366555
+women,Continuous NHANES,blood_count,107,1022,Platelet count,Lymphocyte percentage,5445,23637,23637,True,True,-0.034512285,0.010664296,-0.025533406,-0.030347945
+women,Continuous NHANES,blood_count,108,972,White blood cell count,Absolute lymphocyte count,5445,23636,23636,True,False,0.82664445,0.67094237,0.64640685,0.65763148
+women,Continuous NHANES,blood_count,108,1022,White blood cell count,Lymphocyte percentage,5445,23636,23636,True,True,-0.20776052,-0.33896153,-0.36235925,-0.33667229
+women,Continuous NHANES,blood_count,972,1022,Absolute lymphocyte count,Lymphocyte percentage,5445,23636,23636,True,False,0.21176396,0.42137135,0.41770121,0.43331788
+women,Continuous NHANES,glucose,85,87,Fasting glucose,Hemoglobin A1c,2376,11761,11761,True,True,0.84792955,0.35911627,0.64379159,0.44579038
+women,Continuous NHANES,glucose,85,847,Fasting glucose,Serum C-peptide,2376,3336,3336,True,True,0.25607864,0.19455959,0.2092838,0.056211083
+women,Continuous NHANES,glucose,85,951,Fasting glucose,Fasting insulin,2376,11490,11490,True,True,0.2094437,0.2088278,0.25583189,0.10115583
+women,Continuous NHANES,glucose,85,958,Fasting glucose,Random blood glucose,2376,11610,11610,True,True,0.98346758,0.69624087,0.78272008,0.65401972
+women,Continuous NHANES,glucose,87,847,Hemoglobin A1c,Serum C-peptide,2376,3337,3337,True,True,0.24986014,0.24480606,0.37348395,0.2694441
+women,Continuous NHANES,glucose,87,951,Hemoglobin A1c,Fasting insulin,2376,11471,11471,True,True,0.2396329,0.19199997,0.34478304,0.23002849
+women,Continuous NHANES,glucose,87,958,Hemoglobin A1c,Random blood glucose,2376,25760,25760,True,True,0.79030436,0.32762065,0.76523451,0.50980874
+women,Continuous NHANES,glucose,847,951,Serum C-peptide,Fasting insulin,2376,3328,3328,True,True,0.77922182,0.79368143,0.84118929,0.81165989
+women,Continuous NHANES,glucose,847,958,Serum C-peptide,Random blood glucose,2376,3337,3337,True,True,0.266105,0.30583996,0.31546499,0.18971702
+women,Continuous NHANES,glucose,951,958,Fasting insulin,Random blood glucose,2376,11474,11474,True,True,0.21880477,0.26539869,0.31974485,0.18354155
+women,Continuous NHANES,lipids,94,1235,HDL cholesterol,Serum triglycerides without a fasting requirement,1977,25771,25771,True,True,-0.32569058,-0.28619719,-0.24489268,-0.24002912
+women,Continuous NHANES,lipids,94,2719,HDL cholesterol,VLDL cholesterol estimated from fasting triglycerides,1977,11508,11508,True,False,-0.32213331,-0.30747599,-0.31734902,-0.29182412
+women,Continuous NHANES,lipids,94,97,HDL cholesterol,Fasting triglycerides,1977,11639,11639,False,True,-0.29229155,-0.32531846,-0.3063181,-0.28224066
+women,Continuous NHANES,lipids,1235,2719,Serum triglycerides without a fasting requirement,VLDL cholesterol estimated from fasting triglycerides,1977,11467,11467,True,False,0.9776312,0.96402917,0.94389146,0.91666446
+women,Continuous NHANES,lipids,1235,97,Serum triglycerides without a fasting requirement,Fasting triglycerides,1977,11598,11598,False,True,0.97718462,0.89512014,0.87790706,0.85811903
+women,Continuous NHANES,lipids,2719,97,VLDL cholesterol estimated from fasting triglycerides,Fasting triglycerides,1977,11508,11508,False,False,1,1,1,1
+women,Continuous NHANES,chemistry,109,110,Serum creatinine,Blood urea nitrogen,2975,25795,25795,True,True,0.50005757,0.31041993,0.48983505,0.39465295
+women,Continuous NHANES,chemistry,109,112,Serum creatinine,Serum potassium,2975,25794,25794,True,True,0.15294077,0.11994128,0.1639077,0.14902402
+women,Continuous NHANES,chemistry,109,113,Serum creatinine,Serum chloride,2975,25796,25796,True,True,-0.067091373,-0.06410354,-0.070462627,-0.01253263
+women,Continuous NHANES,chemistry,109,121,Serum creatinine,Alkaline phosphatase,2975,25796,25796,True,True,0.045045701,-0.0016546096,0.063602495,0.0084666546
+women,Continuous NHANES,chemistry,109,122,Serum creatinine,Total bilirubin,2975,25750,25750,True,True,0.038207188,0.058360219,0.095663132,0.096486776
+women,Continuous NHANES,chemistry,109,123,Serum creatinine,Serum albumin,2975,25798,25798,True,True,-0.019815216,0.0053758027,-0.054157099,-0.088056163
+women,Continuous NHANES,chemistry,109,124,Serum creatinine,Total serum protein,2975,25790,25790,True,True,0.023374317,0.12080355,0.067779553,0.077226761
+women,Continuous NHANES,chemistry,109,125,Serum creatinine,Gamma-glutamyl transferase,2975,25780,25780,True,True,0.029000987,-0.015025632,0.040598027,0.016699304
+women,Continuous NHANES,chemistry,109,850,Serum creatinine,Serum phosphorus,2975,25794,25794,True,True,0.12792179,0.055796244,0.065215596,0.069878555
+women,Continuous NHANES,chemistry,109,864,Serum creatinine,Serum uric acid,2975,25791,25791,True,True,0.26942388,0.24788647,0.32368603,0.24530395
+women,Continuous NHANES,chemistry,110,112,Blood urea nitrogen,Serum potassium,2975,25793,25793,True,True,0.23646776,0.15957865,0.21704414,0.2033158
+women,Continuous NHANES,chemistry,110,113,Blood urea nitrogen,Serum chloride,2975,25795,25795,True,True,-0.11347843,-0.028666448,-0.07442694,0.010286413
+women,Continuous NHANES,chemistry,110,121,Blood urea nitrogen,Alkaline phosphatase,2975,25795,25795,True,True,0.071778298,0.057133095,0.15469826,0.073616487
+women,Continuous NHANES,chemistry,110,122,Blood urea nitrogen,Total bilirubin,2975,25749,25749,True,True,-0.018521775,0.057764439,0.082213359,0.095648895
+women,Continuous NHANES,chemistry,110,123,Blood urea nitrogen,Serum albumin,2975,25796,25796,True,True,0.088460502,-0.0181665,-0.080426432,-0.092647531
+women,Continuous NHANES,chemistry,110,124,Blood urea nitrogen,Total serum protein,2975,25789,25789,True,True,0.055274585,0.062301798,-0.024357703,0.028958879
+women,Continuous NHANES,chemistry,110,125,Blood urea nitrogen,Gamma-glutamyl transferase,2975,25779,25779,True,True,0.037633467,-0.044136364,0.03869632,0.032363295
+women,Continuous NHANES,chemistry,110,850,Blood urea nitrogen,Serum phosphorus,2975,25794,25794,True,True,0.1117359,0.10884884,0.14674526,0.16515086
+women,Continuous NHANES,chemistry,110,864,Blood urea nitrogen,Serum uric acid,2975,25792,25792,True,True,0.35430498,0.21646707,0.28130823,0.18892078
+women,Continuous NHANES,chemistry,112,113,Serum potassium,Serum chloride,2975,25797,25797,True,True,0.044851515,0.13758603,0.09051703,0.1315186
+women,Continuous NHANES,chemistry,112,121,Serum potassium,Alkaline phosphatase,2975,25796,25796,True,True,0.053795571,0.018539912,0.04771004,0.032896572
+women,Continuous NHANES,chemistry,112,122,Serum potassium,Total bilirubin,2975,25750,25750,True,True,-0.048228367,-0.03581508,0.012067071,0.01973747
+women,Continuous NHANES,chemistry,112,123,Serum potassium,Serum albumin,2975,25797,25797,True,True,0.0096115368,-0.023167039,-0.067780366,-0.097737056
+women,Continuous NHANES,chemistry,112,124,Serum potassium,Total serum protein,2975,25787,25787,True,True,-0.0080569551,-0.024393753,-0.048527103,-0.017795253
+women,Continuous NHANES,chemistry,112,125,Serum potassium,Gamma-glutamyl transferase,2975,25780,25780,True,True,0.026162644,0.0095073941,0.00068998059,0.013700743
+women,Continuous NHANES,chemistry,112,850,Serum potassium,Serum phosphorus,2975,25792,25792,True,True,0.1222896,0.16389346,0.17758538,0.18709152
+women,Continuous NHANES,chemistry,112,864,Serum potassium,Serum uric acid,2975,25791,25791,True,True,0.07437108,0.078087565,0.043783002,0.0062041777
+women,Continuous NHANES,chemistry,113,121,Serum chloride,Alkaline phosphatase,2975,25798,25798,True,True,-0.066927357,-0.088616794,-0.12644165,-0.066959287
+women,Continuous NHANES,chemistry,113,122,Serum chloride,Total bilirubin,2975,25751,25751,True,True,0.027719865,-0.03471371,-0.0009585951,-0.0073401001
+women,Continuous NHANES,chemistry,113,123,Serum chloride,Serum albumin,2975,25799,25799,True,True,-0.14016256,-0.11320718,-0.12320566,-0.14005623
+women,Continuous NHANES,chemistry,113,124,Serum chloride,Total serum protein,2975,25789,25789,True,True,-0.2189207,-0.18253609,-0.18134232,-0.13811751
+women,Continuous NHANES,chemistry,113,125,Serum chloride,Gamma-glutamyl transferase,2975,25782,25782,True,True,-0.097270402,-0.13381855,-0.10477607,-0.073848952
+women,Continuous NHANES,chemistry,113,850,Serum chloride,Serum phosphorus,2975,25794,25794,True,True,-0.03734438,0.01711642,0.019563741,0.070626364
+women,Continuous NHANES,chemistry,113,864,Serum chloride,Serum uric acid,2975,25793,25793,True,True,-0.082717663,-0.088293818,-0.1624421,-0.09372671
+women,Continuous NHANES,chemistry,121,122,Alkaline phosphatase,Total bilirubin,2975,25752,25752,True,True,-0.068326183,-0.04069142,-0.099698702,-0.067571381
+women,Continuous NHANES,chemistry,121,123,Alkaline phosphatase,Serum albumin,2975,25798,25798,True,True,-0.17804042,-0.07206869,-0.17896045,-0.11473187
+women,Continuous NHANES,chemistry,121,124,Alkaline phosphatase,Total serum protein,2975,25789,25789,True,True,0.073701158,0.18902221,0.09910435,0.079545178
+women,Continuous NHANES,chemistry,121,125,Alkaline phosphatase,Gamma-glutamyl transferase,2975,25783,25783,True,True,0.35133232,0.22119493,0.30027514,0.25296866
+women,Continuous NHANES,chemistry,121,850,Alkaline phosphatase,Serum phosphorus,2975,25794,25794,True,True,0.007920893,0.015248531,0.019330805,0.0088974194
+women,Continuous NHANES,chemistry,121,864,Alkaline phosphatase,Serum uric acid,2975,25794,25794,True,True,0.13361388,0.21073703,0.29898975,0.18003008
+women,Continuous NHANES,chemistry,122,123,Total bilirubin,Serum albumin,2975,25752,25752,True,True,0.17086427,0.12715098,0.12708204,0.017760734
+women,Continuous NHANES,chemistry,122,124,Total bilirubin,Total serum protein,2975,25743,25743,True,True,0.076354307,0.056128583,0.033079889,0.045215042
+women,Continuous NHANES,chemistry,122,125,Total bilirubin,Gamma-glutamyl transferase,2975,25739,25739,True,True,0.049442961,0.017477778,0.0248617,0.023166362
+women,Continuous NHANES,chemistry,122,850,Total bilirubin,Serum phosphorus,2975,25748,25748,True,True,0.046665688,0.016519054,9.591477e-05,0.053216931
+women,Continuous NHANES,chemistry,122,864,Total bilirubin,Serum uric acid,2975,25748,25748,True,True,0.056958026,0.034664796,-0.025136044,-0.032873178
+women,Continuous NHANES,chemistry,123,124,Serum albumin,Total serum protein,2975,25791,25791,True,True,0.48875797,0.39080436,0.32710159,0.31492311
+women,Continuous NHANES,chemistry,123,125,Serum albumin,Gamma-glutamyl transferase,2975,25782,25782,True,True,-0.016494218,0.034168527,-0.041201022,-0.047016528
+women,Continuous NHANES,chemistry,123,850,Serum albumin,Serum phosphorus,2975,25796,25796,True,True,0.031340291,0.0028819983,-0.071924364,-0.13334319
+women,Continuous NHANES,chemistry,123,864,Serum albumin,Serum uric acid,2975,25793,25793,True,True,-0.012170667,0.010823261,-0.06008458,0.00039883333
+women,Continuous NHANES,chemistry,124,125,Total serum protein,Gamma-glutamyl transferase,2975,25773,25773,True,True,0.10756435,0.12998155,0.14779919,0.1043701
+women,Continuous NHANES,chemistry,124,850,Total serum protein,Serum phosphorus,2975,25790,25790,True,True,-0.028730416,0.057427566,0.080531069,0.075322201
+women,Continuous NHANES,chemistry,124,864,Total serum protein,Serum uric acid,2975,25787,25787,True,True,0.12090515,0.19275709,0.1106243,0.097081027
+women,Continuous NHANES,chemistry,125,850,Gamma-glutamyl transferase,Serum phosphorus,2975,25778,25778,True,True,0.00050387613,-0.0094401695,0.002647533,0.0011326255
+women,Continuous NHANES,chemistry,125,864,Gamma-glutamyl transferase,Serum uric acid,2975,25779,25779,True,True,0.15542987,0.073079257,0.21880327,0.14029556
+women,Continuous NHANES,chemistry,850,864,Serum phosphorus,Serum uric acid,2975,25792,25792,True,True,0.009779758,0.062779366,0.0089162088,-0.0073623286
+women,Continuous NHANES,iron,126,127,Ferritin,Serum iron,6683,14948,14948,True,True,0.11255563,0.012841208,0.0037320416,-0.041131638
+women,Continuous NHANES,iron,126,128,Ferritin,Total iron-binding capacity,6683,10324,10324,True,True,-0.32628264,-0.34563403,-0.35580091,-0.37165445
+women,Continuous NHANES,iron,126,129,Ferritin,Transferrin saturation,6683,10323,10323,True,False,0.22001606,0.1396292,0.13482746,0.10380242
+women,Continuous NHANES,iron,127,128,Serum iron,Total iron-binding capacity,6683,11168,11168,True,True,-0.054849674,0.061811187,0.036008572,0.091307132
+women,Continuous NHANES,iron,127,129,Serum iron,Transferrin saturation,6683,11168,11168,True,False,0.91196414,0.90899117,0.90808604,0.90429859
+women,Continuous NHANES,iron,128,129,Total iron-binding capacity,Transferrin saturation,6683,11168,11168,True,False,-0.39745031,-0.3192495,-0.33854781,-0.29828596
+women,Continuous NHANES,vitamins,130,132,Total 25-hydroxyvitamin D,Serum folate,2620,22502,22502,True,True,0.30679776,0.25967543,0.35271596,0.2557504
+women,Continuous NHANES,vitamins,130,960,Total 25-hydroxyvitamin D,Total blood homocysteine,2620,7325,7325,True,True,-0.1162136,0.00051351796,0.011522191,0.046599755
+women,Continuous NHANES,vitamins,132,960,Serum folate,Total blood homocysteine,2620,9758,9758,True,True,-0.048875647,-0.23206384,-0.1672363,-0.25482642
+women,Continuous NHANES,urine,118,1239,Spot urine albumin-to-creatinine ratio,Spot urine albumin concentration,5457,27016,26994,True,False,0.80867978,0.59603508,0.58351769,0.59790967
+women,Continuous NHANES,urine,118,1253,Spot urine albumin-to-creatinine ratio,Urine creatinine concentration,5457,27016,26994,False,False,-0.029992118,-0.017022532,-0.028322085,-0.033667153
+women,Continuous NHANES,urine,1239,1253,Spot urine albumin concentration,Urine creatinine concentration,5457,27016,26994,False,True,0.042920793,0.099539342,0.076621153,0.085539199
+women,III,body,21,28,Hip circumference,Mid-upper arm circumference,0,8637,8637,True,True,0.85581048,0.70900248,0.70900248,0.70900248
+women,III,body,21,29,Hip circumference,Mid-thigh circumference,0,8596,8596,True,True,0.86011309,0.72193942,0.72193942,0.72193942
+women,III,body,21,474,Hip circumference,Triceps skinfold thickness,0,8343,8343,True,True,0.75203286,0.58243868,0.58243868,0.58243868
+women,III,body,21,6628,Hip circumference,Mid-arm muscle circumference (skinfold-corrected),0,8333,8333,True,False,0.67477505,0.62502206,0.62502206,0.62502206
+women,III,body,21,7088,Hip circumference,Body adiposity index (BAI),0,8647,8647,True,False,0.86630109,0.83535984,0.83535984,0.83535984
+women,III,body,21,26,Hip circumference,Height,0,8647,8647,False,True,0.1647827,0.20310585,0.20310585,0.20310585
+women,III,body,28,29,Mid-upper arm circumference,Mid-thigh circumference,0,8590,8590,True,True,0.80366364,0.8024587,0.8024587,0.8024587
+women,III,body,28,474,Mid-upper arm circumference,Triceps skinfold thickness,0,8378,8378,True,True,0.84114151,0.77381152,0.77381152,0.77381152
+women,III,body,28,6628,Mid-upper arm circumference,Mid-arm muscle circumference (skinfold-corrected),0,8378,8378,True,False,0.86482681,0.91677743,0.91677743,0.91677743
+women,III,body,28,7088,Mid-upper arm circumference,Body adiposity index (BAI),0,8632,8632,True,False,0.77650053,0.62338205,0.62338205,0.62338205
+women,III,body,28,26,Mid-upper arm circumference,Height,0,8665,8665,False,True,0.06664504,0.089443564,0.089443564,0.089443564
+women,III,body,29,474,Mid-thigh circumference,Triceps skinfold thickness,0,8313,8313,True,True,0.73288618,0.64739431,0.64739431,0.64739431
+women,III,body,29,6628,Mid-thigh circumference,Mid-arm muscle circumference (skinfold-corrected),0,8301,8301,True,False,0.59825734,0.71446075,0.71446075,0.71446075
+women,III,body,29,7088,Mid-thigh circumference,Body adiposity index (BAI),0,8591,8591,True,False,0.69550243,0.54247741,0.54247741,0.54247741
+women,III,body,29,26,Mid-thigh circumference,Height,0,8599,8599,False,True,0.22768691,0.25638436,0.25638436,0.25638436
+women,III,body,474,6628,Triceps skinfold thickness,Mid-arm muscle circumference (skinfold-corrected),0,8378,8378,True,False,0.45591454,0.45642759,0.45642759,0.45642759
+women,III,body,474,7088,Triceps skinfold thickness,Body adiposity index (BAI),0,8338,8338,True,False,0.67650887,0.53336465,0.53336465,0.53336465
+women,III,body,474,26,Triceps skinfold thickness,Height,0,8373,8373,False,True,0.041576015,0.036627604,0.036627604,0.036627604
+women,III,body,6628,7088,Mid-arm muscle circumference (skinfold-corrected),Body adiposity index (BAI),0,8328,8328,True,False,0.60271941,0.53261459,0.53261459,0.53261459
+women,III,body,6628,26,Mid-arm muscle circumference (skinfold-corrected),Height,0,8357,8357,False,False,0.049141604,0.10340713,0.10340713,0.10340713
+women,III,body,7088,26,Body adiposity index (BAI),Height,0,8647,8647,False,False,-0.34541511,-0.36093934,-0.36093934,-0.36093934
+women,III,spirometry,81,82,"Forced expiratory volume in one second (FEV₁, best baseline value)",Forced vital capacity (best baseline value),4134,8374,8372,True,True,0.92987675,0.94449705,0.96445958,0.94749553
+women,III,spirometry,81,84,"Forced expiratory volume in one second (FEV₁, best baseline value)",Peak expiratory flow before bronchodilator,4134,8374,8372,True,True,0.79783455,0.79171818,0.84988683,0.80376435
+women,III,spirometry,82,84,Forced vital capacity (best baseline value),Peak expiratory flow before bronchodilator,4134,8374,8372,True,True,0.69805749,0.7217041,0.81416021,0.74163989
+women,III,blood_count,100,101,Hemoglobin,Hematocrit,9836,8661,8661,True,True,0.95924275,0.90646987,0.94241354,0.93515399
+women,III,blood_count,100,102,Hemoglobin,Red blood cell count,9836,8661,8661,True,True,0.61548987,0.60415037,0.60741954,0.61937779
+women,III,blood_count,100,106,Hemoglobin,Red cell distribution width (RDW-CV),9836,8663,8663,True,True,-0.40890294,-0.33801673,-0.47615129,-0.37702816
+women,III,blood_count,100,107,Hemoglobin,Platelet count,9836,8661,8661,True,True,-0.12559296,-0.042438776,-0.059362211,-0.025590489
+women,III,blood_count,100,108,Hemoglobin,White blood cell count,9836,8662,8662,True,True,0.15348634,0.18167404,0.13007627,0.17675637
+women,III,blood_count,100,972,Hemoglobin,Absolute lymphocyte count,9836,8661,8661,True,False,0.072892671,0.16688643,0.14689361,0.11784305
+women,III,blood_count,100,1022,Hemoglobin,Lymphocyte percentage,9836,8661,8661,True,True,-0.091564281,-0.0054529532,0.01159589,-0.05021233
+women,III,blood_count,101,102,Hematocrit,Red blood cell count,9836,8661,8661,True,True,0.70156177,0.70051285,0.71328995,0.71853512
+women,III,blood_count,101,106,Hematocrit,Red cell distribution width (RDW-CV),9836,8661,8661,True,True,-0.33028416,-0.27248644,-0.3620427,-0.27992579
+women,III,blood_count,101,107,Hematocrit,Platelet count,9836,8659,8659,True,True,-0.10113205,-0.0038475812,-0.0097037042,5.7762352e-05
+women,III,blood_count,101,108,Hematocrit,White blood cell count,9836,8661,8661,True,True,0.13936582,0.16569466,0.095123768,0.15073415
+women,III,blood_count,101,972,Hematocrit,Absolute lymphocyte count,9836,8660,8660,True,False,0.084099471,0.18370481,0.15488194,0.11835211
+women,III,blood_count,101,1022,Hematocrit,Lymphocyte percentage,9836,8660,8660,True,True,-0.054231819,0.025251021,0.053537821,-0.022018548
+women,III,blood_count,102,106,Red blood cell count,Red cell distribution width (RDW-CV),9836,8661,8661,True,True,0.017549279,-0.0012128846,-0.019305608,-0.010328539
+women,III,blood_count,102,107,Red blood cell count,Platelet count,9836,8659,8659,True,True,0.031477174,0.11568721,0.17067476,0.12032417
+women,III,blood_count,102,108,Red blood cell count,White blood cell count,9836,8661,8661,True,True,0.13165865,0.12687187,0.11853961,0.13804773
+women,III,blood_count,102,972,Red blood cell count,Absolute lymphocyte count,9836,8660,8660,True,False,0.10193981,0.19105424,0.23190757,0.15908138
+women,III,blood_count,102,1022,Red blood cell count,Lymphocyte percentage,9836,8660,8660,True,True,-0.011113374,0.071186973,0.1178437,0.038766861
+women,III,blood_count,106,107,Red cell distribution width (RDW-CV),Platelet count,9836,8661,8661,True,True,0.15174279,0.063773215,0.14253788,0.076140713
+women,III,blood_count,106,108,Red cell distribution width (RDW-CV),White blood cell count,9836,8662,8662,True,True,0.028641018,-0.047061806,-0.0017963356,-0.023276132
+women,III,blood_count,106,972,Red cell distribution width (RDW-CV),Absolute lymphocyte count,9836,8661,8661,True,False,0.023394255,-0.049517997,-0.055107472,-0.073590967
+women,III,blood_count,106,1022,Red cell distribution width (RDW-CV),Lymphocyte percentage,9836,8661,8661,True,True,0.015519813,-0.0029935435,-0.05093259,-0.05128292
+women,III,blood_count,107,108,Platelet count,White blood cell count,9836,8660,8660,True,True,0.26023536,0.26589439,0.26837613,0.22839796
+women,III,blood_count,107,972,Platelet count,Absolute lymphocyte count,9836,8659,8659,True,False,0.15704323,0.28311678,0.28476102,0.22624287
+women,III,blood_count,107,1022,Platelet count,Lymphocyte percentage,9836,8659,8659,True,True,-0.037579926,0.056146831,0.040463616,0.025345391
+women,III,blood_count,108,972,White blood cell count,Absolute lymphocyte count,9836,8661,8661,True,False,0.63576574,0.54626486,0.51372419,0.53402802
+women,III,blood_count,108,1022,White blood cell count,Lymphocyte percentage,9836,8661,8661,True,True,-0.33144007,-0.35741626,-0.38853568,-0.36335422
+women,III,blood_count,972,1022,Absolute lymphocyte count,Lymphocyte percentage,9836,8661,8661,True,False,0.41409076,0.54251622,0.53747184,0.54206826
+women,III,glucose,85,87,Fasting glucose,Hemoglobin A1c,2039,3721,3721,True,True,0.85306773,0.46165696,0.77184258,0.60969964
+women,III,glucose,85,847,Fasting glucose,Serum C-peptide,2039,3712,3712,True,True,0.30255548,0.40811132,0.49200336,0.38386043
+women,III,glucose,85,951,Fasting glucose,Fasting insulin,2039,3702,3702,True,True,0.29171226,0.33360839,0.41142075,0.34769196
+women,III,glucose,85,958,Fasting glucose,Random blood glucose,2039,3642,3642,True,True,0.97871892,0.89814775,0.92236485,0.86913665
+women,III,glucose,87,847,Hemoglobin A1c,Serum C-peptide,2039,3711,3711,True,True,0.25943576,0.31999879,0.44517516,0.32200869
+women,III,glucose,87,951,Hemoglobin A1c,Fasting insulin,2039,3696,3696,True,True,0.26129604,0.21992415,0.37162772,0.2757587
+women,III,glucose,87,958,Hemoglobin A1c,Random blood glucose,2039,8484,8484,True,True,0.8029082,0.39296486,0.78580875,0.61255068
+women,III,glucose,847,951,Serum C-peptide,Fasting insulin,2039,3701,3701,True,True,0.76420717,0.75986794,0.79744858,0.76175066
+women,III,glucose,847,958,Serum C-peptide,Random blood glucose,2039,3643,3643,True,True,0.29564877,0.43701174,0.46628717,0.354185
+women,III,glucose,951,958,Fasting insulin,Random blood glucose,2039,3628,3628,True,True,0.30287746,0.35574903,0.387304,0.31850454
+women,III,lipids,94,1235,HDL cholesterol,Serum triglycerides without a fasting requirement,6643,4616,4616,True,True,-0.3195968,-0.3628684,-0.33816911,-0.32438246
+women,III,lipids,94,2719,HDL cholesterol,VLDL cholesterol estimated from fasting triglycerides,6643,3744,3744,True,False,-0.27837205,-0.33113091,-0.35486728,-0.32556446
+women,III,lipids,94,97,HDL cholesterol,Fasting triglycerides,6643,3796,3796,False,True,-0.2834654,-0.30890252,-0.30283535,-0.27991463
+women,III,lipids,1235,2719,Serum triglycerides without a fasting requirement,VLDL cholesterol estimated from fasting triglycerides,6643,2014,2014,True,False,0.97452729,0.94721732,0.93428465,0.90818684
+women,III,lipids,1235,97,Serum triglycerides without a fasting requirement,Fasting triglycerides,6643,2046,2046,False,True,0.98650304,0.93081348,0.90906606,0.88543197
+women,III,lipids,2719,97,VLDL cholesterol estimated from fasting triglycerides,Fasting triglycerides,6643,3754,3754,False,False,1,1,1,1
+women,III,chemistry,109,110,Serum creatinine,Blood urea nitrogen,13192,8524,8524,True,True,0.54556471,0.29844816,0.52831496,0.40734087
+women,III,chemistry,109,112,Serum creatinine,Serum potassium,13192,8524,8524,True,True,0.14021324,0.12716445,0.16525209,0.12464305
+women,III,chemistry,109,113,Serum creatinine,Serum chloride,13192,8524,8524,True,True,-0.084242438,-0.095105644,-0.07527514,-0.047099061
+women,III,chemistry,109,121,Serum creatinine,Alkaline phosphatase,13192,8523,8523,True,True,0.065424158,-0.020462573,0.028276976,-0.013450773
+women,III,chemistry,109,122,Serum creatinine,Total bilirubin,13192,8524,8524,True,True,0.0099557891,0.056836072,0.12500478,0.10135171
+women,III,chemistry,109,123,Serum creatinine,Serum albumin,13192,8524,8524,True,True,-0.04383551,0.083153505,0.062735408,0.070054871
+women,III,chemistry,109,124,Serum creatinine,Total serum protein,13192,8524,8524,True,True,0.032837339,0.081839164,0.046132386,0.039774665
+women,III,chemistry,109,125,Serum creatinine,Gamma-glutamyl transferase,13192,4659,4659,True,True,0.013456831,0.0031109911,0.057784526,0.037476183
+women,III,chemistry,109,850,Serum creatinine,Serum phosphorus,13192,8524,8524,True,True,0.10771294,0.03301143,0.025658507,0.021693238
+women,III,chemistry,109,864,Serum creatinine,Serum uric acid,13192,8524,8524,True,True,0.26320012,0.31247132,0.4268834,0.35390661
+women,III,chemistry,110,112,Blood urea nitrogen,Serum potassium,13192,8524,8524,True,True,0.17965177,0.17017153,0.24266587,0.19238046
+women,III,chemistry,110,113,Blood urea nitrogen,Serum chloride,13192,8524,8524,True,True,-0.046572167,-0.077232594,-0.14622877,-0.079548076
+women,III,chemistry,110,121,Blood urea nitrogen,Alkaline phosphatase,13192,8523,8523,True,True,0.12524136,0.036282685,0.12252447,0.055642086
+women,III,chemistry,110,122,Blood urea nitrogen,Total bilirubin,13192,8524,8524,True,True,0.022308526,0.071980849,0.11990532,0.091506814
+women,III,chemistry,110,123,Blood urea nitrogen,Serum albumin,13192,8524,8524,True,True,-0.0055070499,0.091575503,0.065132963,0.072422985
+women,III,chemistry,110,124,Blood urea nitrogen,Total serum protein,13192,8524,8524,True,True,-0.023789576,0.11426935,0.046368259,0.059208309
+women,III,chemistry,110,125,Blood urea nitrogen,Gamma-glutamyl transferase,13192,4659,4659,True,True,-0.0089610103,-0.020216691,0.064566273,0.036726444
+women,III,chemistry,110,850,Blood urea nitrogen,Serum phosphorus,13192,8524,8524,True,True,0.11278351,0.11595314,0.13973849,0.16514273
+women,III,chemistry,110,864,Blood urea nitrogen,Serum uric acid,13192,8524,8524,True,True,0.34281276,0.2750069,0.39400696,0.28702009
+women,III,chemistry,112,113,Serum potassium,Serum chloride,13192,8524,8524,True,True,0.10608042,0.083644158,0.03108014,0.079586905
+women,III,chemistry,112,121,Serum potassium,Alkaline phosphatase,13192,8523,8523,True,True,0.041672954,0.027220006,0.063449353,0.039525693
+women,III,chemistry,112,122,Serum potassium,Total bilirubin,13192,8524,8524,True,True,-0.026606762,-0.028755644,0.00062251681,-0.025277373
+women,III,chemistry,112,123,Serum potassium,Serum albumin,13192,8524,8524,True,True,-0.044371678,0.020993254,0.013183246,0.011581526
+women,III,chemistry,112,124,Serum potassium,Total serum protein,13192,8524,8524,True,True,-0.016218495,-0.022325723,-0.024773708,-0.023567025
+women,III,chemistry,112,125,Serum potassium,Gamma-glutamyl transferase,13192,4659,4659,True,True,0.0087503548,0.021270639,0.031232488,0.018590865
+women,III,chemistry,112,850,Serum potassium,Serum phosphorus,13192,8524,8524,True,True,0.14434275,0.13620538,0.13497954,0.15098097
+women,III,chemistry,112,864,Serum potassium,Serum uric acid,13192,8524,8524,True,True,0.034610992,0.10868064,0.12833802,0.065595202
+women,III,chemistry,113,121,Serum chloride,Alkaline phosphatase,13192,8523,8523,True,True,-0.11204804,-0.056133913,-0.088809641,-0.034950019
+women,III,chemistry,113,122,Serum chloride,Total bilirubin,13192,8524,8524,True,True,-0.02124433,-0.11385662,-0.10407507,-0.10268159
+women,III,chemistry,113,123,Serum chloride,Serum albumin,13192,8524,8524,True,True,-0.028504684,-0.16418814,-0.1789246,-0.18186475
+women,III,chemistry,113,124,Serum chloride,Total serum protein,13192,8524,8524,True,True,-0.17592797,-0.23590553,-0.23195213,-0.22914913
+women,III,chemistry,113,125,Serum chloride,Gamma-glutamyl transferase,13192,4659,4659,True,True,-0.10379454,-0.12011732,-0.12192748,-0.093406218
+women,III,chemistry,113,850,Serum chloride,Serum phosphorus,13192,8524,8524,True,True,-0.0089990759,-0.090471361,-0.10519525,-0.073305523
+women,III,chemistry,113,864,Serum chloride,Serum uric acid,13192,8524,8524,True,True,-0.10907395,-0.10320967,-0.15741689,-0.12410607
+women,III,chemistry,121,122,Alkaline phosphatase,Total bilirubin,13192,8523,8523,True,True,0.0039952035,-0.049348629,-0.12230965,-0.07130883
+women,III,chemistry,121,123,Alkaline phosphatase,Serum albumin,13192,8523,8523,True,True,-0.157912,-0.1255576,-0.22909037,-0.17897905
+women,III,chemistry,121,124,Alkaline phosphatase,Total serum protein,13192,8523,8523,True,True,0.08750592,0.13758877,0.074770476,0.054513697
+women,III,chemistry,121,125,Alkaline phosphatase,Gamma-glutamyl transferase,13192,4659,4659,True,True,0.29377964,0.16568275,0.22963121,0.17977798
+women,III,chemistry,121,850,Alkaline phosphatase,Serum phosphorus,13192,8523,8523,True,True,0.029627046,0.024418157,0.045727598,0.04643163
+women,III,chemistry,121,864,Alkaline phosphatase,Serum uric acid,13192,8523,8523,True,True,0.16875917,0.15099147,0.23869657,0.12550686
+women,III,chemistry,122,123,Total bilirubin,Serum albumin,13192,8524,8524,True,True,0.13608234,0.23252652,0.28898707,0.19967209
+women,III,chemistry,122,124,Total bilirubin,Total serum protein,13192,8524,8524,True,True,0.019848273,0.1112832,0.10731432,0.095550894
+women,III,chemistry,122,125,Total bilirubin,Gamma-glutamyl transferase,13192,4659,4659,True,True,0.029262543,0.039206808,0.046224496,0.047751143
+women,III,chemistry,122,850,Total bilirubin,Serum phosphorus,13192,8524,8524,True,True,-0.041417074,-0.017285293,-0.055033119,-0.034171362
+women,III,chemistry,122,864,Total bilirubin,Serum uric acid,13192,8524,8524,True,True,0.02666796,0.12376312,0.080125546,0.10042619
+women,III,chemistry,123,124,Serum albumin,Total serum protein,13192,8524,8524,True,True,0.37314949,0.44655756,0.45567004,0.45526101
+women,III,chemistry,123,125,Serum albumin,Gamma-glutamyl transferase,13192,4659,4659,True,True,-0.039152899,0.080251551,0.021054229,0.046492571
+women,III,chemistry,123,850,Serum albumin,Serum phosphorus,13192,8524,8524,True,True,0.098375868,0.071934088,0.069400886,0.052979967
+women,III,chemistry,123,864,Serum albumin,Serum uric acid,13192,8524,8524,True,True,-0.057219346,0.09593583,0.036506849,0.11232883
+women,III,chemistry,124,125,Total serum protein,Gamma-glutamyl transferase,13192,4659,4659,True,True,0.14131232,0.12326392,0.12688595,0.11128552
+women,III,chemistry,124,850,Total serum protein,Serum phosphorus,13192,8524,8524,True,True,0.067937012,0.01653896,-0.0014471158,0.0083363892
+women,III,chemistry,124,864,Total serum protein,Serum uric acid,13192,8524,8524,True,True,0.11345577,0.2456394,0.17873579,0.17538763
+women,III,chemistry,125,850,Gamma-glutamyl transferase,Serum phosphorus,13192,4659,4659,True,True,-0.0028052544,-0.034535054,-0.0081144309,-0.0078657357
+women,III,chemistry,125,864,Gamma-glutamyl transferase,Serum uric acid,13192,4659,4659,True,True,0.17237561,0.057065364,0.19646851,0.15987102
+women,III,chemistry,850,864,Serum phosphorus,Serum uric acid,13192,8524,8524,True,True,0.020454874,0.068210333,-0.0020040044,0.014025446
+women,III,iron,126,127,Ferritin,Serum iron,5994,8639,8639,True,True,0.08623721,0.14674513,0.15205574,0.16624178
+women,III,iron,126,128,Ferritin,Total iron-binding capacity,5994,8624,8624,True,True,-0.3092473,-0.36105523,-0.38729238,-0.37768021
+women,III,iron,126,129,Ferritin,Transferrin saturation,5994,8617,8617,True,False,0.19433042,0.29683919,0.3113881,0.32951392
+women,III,iron,127,128,Serum iron,Total iron-binding capacity,5994,8646,8646,True,True,-0.026769234,0.033556831,-0.021198742,-0.008117877
+women,III,iron,127,129,Serum iron,Transferrin saturation,5994,8646,8646,True,False,0.92113188,0.89768955,0.90032266,0.89855586
+women,III,iron,128,129,Total iron-binding capacity,Transferrin saturation,5994,8646,8646,True,False,-0.35799608,-0.37132087,-0.40930725,-0.40176278
+women,III,vitamins,130,132,Total 25-hydroxyvitamin D,Serum folate,4576,8574,8574,True,True,0.28945213,0.34381855,0.38993345,0.36356452
+women,III,vitamins,130,960,Total 25-hydroxyvitamin D,Total blood homocysteine,4576,4091,4091,True,True,-0.070635113,-0.010020319,-0.021007435,0.0090930738
+women,III,vitamins,132,960,Serum folate,Total blood homocysteine,4576,4098,4098,True,True,-0.16208108,-0.040780384,0.054550731,-0.001267599
+women,III,urine,118,1239,Spot urine albumin-to-creatinine ratio,Spot urine albumin concentration,13790,8645,8642,True,False,0.83101792,0.88813581,0.81580156,0.75286071
+women,III,urine,118,1253,Spot urine albumin-to-creatinine ratio,Urine creatinine concentration,13790,8645,8642,False,False,-0.044546584,0.035468392,-0.0068504676,0.00031824198
+women,III,urine,1239,1253,Spot urine albumin concentration,Urine creatinine concentration,13790,8645,8642,False,True,0.026597517,0.11780891,0.082471787,0.10425592
+women,I-1971,body,28,474,Mid-upper arm circumference,Triceps skinfold thickness,5222,8435,8395,True,True,0.77798131,0.77487916,0.83749056,0.77832838
+women,I-1971,body,28,6628,Mid-upper arm circumference,Mid-arm muscle circumference (skinfold-corrected),5222,8435,8395,True,False,0.8309117,0.92570674,0.93843241,0.92630288
+women,I-1971,body,28,26,Mid-upper arm circumference,Height,5222,8495,8455,False,True,0.014037138,0.04443942,-0.00027154923,0.020228579
+women,I-1971,body,474,6628,Triceps skinfold thickness,Mid-arm muscle circumference (skinfold-corrected),5222,8435,8395,True,False,0.29685195,0.47822052,0.59714946,0.48440387
+women,I-1971,body,474,26,Triceps skinfold thickness,Height,5222,8433,8393,False,True,-0.0068612759,-0.0050127118,-0.0061945609,0.022872313
+women,I-1971,body,6628,26,Mid-arm muscle circumference (skinfold-corrected),Height,5222,8423,8383,False,False,0.026945951,0.064589207,0.003433815,0.014341985
+women,I-1971,blood_count,100,101,Hemoglobin,Hematocrit,15278,7884,7884,True,True,0.88445979,0.93477782,0.94843319,0.93569074
+women,I-1971,blood_count,100,102,Hemoglobin,Red blood cell count,15278,6249,6249,True,True,0.57456767,0.61139915,0.59556157,0.61480206
+women,I-1971,blood_count,100,108,Hemoglobin,White blood cell count,15278,7248,7248,True,True,0.11316647,0.16381809,0.068984435,0.11471012
+women,I-1971,blood_count,101,102,Hematocrit,Red blood cell count,15278,6248,6248,True,True,0.65069489,0.71614644,0.70161603,0.7164716
+women,I-1971,blood_count,101,108,Hematocrit,White blood cell count,15278,7402,7402,True,True,0.11660954,0.14981569,0.056252788,0.10709263
+women,I-1971,blood_count,102,108,Red blood cell count,White blood cell count,15278,6201,6201,True,True,0.10266598,0.11153708,0.10347503,0.10707043
+women,I-1971,chemistry,109,110,Serum creatinine,Blood urea nitrogen,16167,1429,1429,True,True,0.22870327,0.31297259,0.55296084,0.39650757
+women,I-1971,chemistry,109,112,Serum creatinine,Serum potassium,16167,1433,1433,True,True,0.03137813,0.14191005,0.17906276,0.13217119
+women,I-1971,chemistry,109,850,Serum creatinine,Serum phosphorus,16167,1372,1372,True,True,0.052356615,0.039984231,0.019825391,0.019271444
+women,I-1971,chemistry,109,864,Serum creatinine,Serum uric acid,16167,1419,1419,True,True,0.17640773,0.34328284,0.44214432,0.33367489
+women,I-1971,chemistry,110,112,Blood urea nitrogen,Serum potassium,16167,1627,1627,True,True,0.10128468,0.15112808,0.2197071,0.1753646
+women,I-1971,chemistry,110,850,Blood urea nitrogen,Serum phosphorus,16167,1565,1565,True,True,0.17400194,0.085327701,0.11664337,0.16696604
+women,I-1971,chemistry,110,864,Blood urea nitrogen,Serum uric acid,16167,1613,1613,True,True,0.2836032,0.2738057,0.39802475,0.25422722
+women,I-1971,chemistry,112,850,Serum potassium,Serum phosphorus,16167,1587,1587,True,True,0.15433238,0.13607106,0.13765978,0.15467522
+women,I-1971,chemistry,112,864,Serum potassium,Serum uric acid,16167,1635,1635,True,True,-0.013366546,0.10803334,0.088211822,0.022062909
+women,I-1971,chemistry,123,124,Serum albumin,Total serum protein,16167,6484,6484,True,True,0.45817408,0.42652413,0.43405239,0.42653944
+women,I-1971,chemistry,123,850,Serum albumin,Serum phosphorus,16167,1589,1589,True,True,0.091865977,0.070539682,0.057524837,0.022043518
+women,I-1971,chemistry,123,864,Serum albumin,Serum uric acid,16167,1859,1859,True,True,0.0046085272,0.027624525,-0.087695421,-0.0028345053
+women,I-1971,chemistry,124,850,Total serum protein,Serum phosphorus,16167,1589,1589,True,True,0.021589999,0.019423953,-0.0031883425,-0.0011845385
+women,I-1971,chemistry,124,864,Total serum protein,Serum uric acid,16167,1859,1859,True,True,0.18201066,0.26620407,0.13947773,0.14590896
+women,I-1971,chemistry,850,864,Serum phosphorus,Serum uric acid,16167,3212,3212,True,True,0.021640331,0.06773936,-0.012343277,-0.017341316
+women,I-1971,iron,127,128,Serum iron,Total iron-binding capacity,11414,5989,5989,True,True,0.019518073,-0.0018315499,-0.066058777,-0.034933906
+women,I-1971,iron,127,129,Serum iron,Transferrin saturation,11414,5989,5989,True,False,0.90242195,0.91567255,0.91735334,0.91443386
+women,I-1971,iron,128,129,Total iron-binding capacity,Transferrin saturation,11414,5989,5989,True,False,-0.36885624,-0.37166606,-0.41555458,-0.39715472
+women,II-1976,body,28,474,Mid-upper arm circumference,Triceps skinfold thickness,5222,6187,6184,True,True,0.83351089,0.7673696,0.84040259,0.78568212
+women,II-1976,body,28,6628,Mid-upper arm circumference,Mid-arm muscle circumference (skinfold-corrected),5222,6187,6184,True,False,0.78006351,0.92341156,0.93823632,0.92660258
+women,II-1976,body,28,26,Mid-upper arm circumference,Height,5222,6248,6246,False,True,-0.036553826,0.024678004,-0.013641561,0.0046095827
+women,II-1976,body,474,6628,Triceps skinfold thickness,Mid-arm muscle circumference (skinfold-corrected),5222,6187,6184,True,False,0.30449009,0.46249624,0.60097982,0.49538401
+women,II-1976,body,474,26,Triceps skinfold thickness,Height,5222,6185,6183,False,True,-0.062201641,-0.01809645,-0.025735891,0.0043272015
+women,II-1976,body,6628,26,Mid-arm muscle circumference (skinfold-corrected),Height,5222,6182,6180,False,False,0.006736988,0.043870208,-0.0044594294,0.0028843826
+women,II-1976,blood_count,100,101,Hemoglobin,Hematocrit,15278,6019,6019,True,True,0.89989097,0.91841458,0.94210786,0.93140198
+women,II-1976,blood_count,100,102,Hemoglobin,Red blood cell count,15278,5990,5990,True,True,0.69311972,0.58336974,0.60558097,0.6220876
+women,II-1976,blood_count,100,108,Hemoglobin,White blood cell count,15278,5994,5994,True,True,0.18585423,0.15308368,0.086307802,0.12820804
+women,II-1976,blood_count,100,972,Hemoglobin,Absolute lymphocyte count,15278,1072,1072,True,False,0.10085029,0.12368952,0.13155673,0.10894602
+women,II-1976,blood_count,100,1022,Hemoglobin,Lymphocyte percentage,15278,1078,1078,True,True,0.068284851,-0.0085371321,0.061485744,0.013991328
+women,II-1976,blood_count,101,102,Hematocrit,Red blood cell count,15278,6129,6129,True,True,0.71292886,0.69971272,0.70380307,0.71384547
+women,II-1976,blood_count,101,108,Hematocrit,White blood cell count,15278,6133,6133,True,True,0.18594422,0.13705186,0.069131145,0.11656176
+women,II-1976,blood_count,101,972,Hematocrit,Absolute lymphocyte count,15278,1095,1095,True,False,0.088560754,0.13889319,0.14283335,0.1185203
+women,II-1976,blood_count,101,1022,Hematocrit,Lymphocyte percentage,15278,1102,1102,True,True,0.064661101,0.022907354,0.092097257,0.040517993
+women,II-1976,blood_count,102,108,Red blood cell count,White blood cell count,15278,6133,6133,True,True,0.13246328,0.10629307,0.10815378,0.11529398
+women,II-1976,blood_count,102,972,Red blood cell count,Absolute lymphocyte count,15278,1096,1096,True,False,0.070549586,0.15191246,0.18087956,0.11456216
+women,II-1976,blood_count,102,1022,Red blood cell count,Lymphocyte percentage,15278,1096,1096,True,True,0.076681273,0.057184011,0.092837899,0.031569796
+women,II-1976,blood_count,108,972,White blood cell count,Absolute lymphocyte count,15278,1097,1097,True,False,0.77262344,0.53936745,0.51123195,0.52586588
+women,II-1976,blood_count,108,1022,White blood cell count,Lymphocyte percentage,15278,1097,1097,True,True,-0.058417091,-0.38127312,-0.39499673,-0.37690049
+women,II-1976,blood_count,972,1022,Absolute lymphocyte count,Lymphocyte percentage,15278,1097,1097,True,False,0.40904764,0.5323925,0.53812515,0.54083451
+women,II-1976,lipids,94,2719,HDL cholesterol,VLDL cholesterol estimated from fasting triglycerides,7980,1731,1731,True,False,-0.35214971,-0.32307507,-0.31749508,-0.28557483
+women,II-1976,lipids,94,97,HDL cholesterol,Fasting triglycerides,7980,1745,1745,False,True,-0.34829037,-0.31075956,-0.25116793,-0.22679581
+women,II-1976,lipids,2719,97,VLDL cholesterol estimated from fasting triglycerides,Fasting triglycerides,7980,2147,2147,False,False,1,1,1,1
+women,II-1976,chemistry,109,123,Serum creatinine,Serum albumin,16167,4545,4545,True,True,0.0092642194,0.071556735,0.015371212,0.0061854515
+women,II-1976,iron,126,127,Ferritin,Serum iron,10216,1862,1862,True,True,0.093095662,0.16352143,0.15886654,0.16900657
+women,II-1976,iron,126,128,Ferritin,Total iron-binding capacity,10216,1692,1692,True,True,-0.26569172,-0.32751203,-0.34219631,-0.34398355
+women,II-1976,iron,126,129,Ferritin,Transferrin saturation,10216,1687,1687,True,False,0.19655659,0.28368956,0.28840856,0.31174732
+women,II-1976,iron,127,128,Serum iron,Total iron-binding capacity,10216,5494,5494,True,True,0.086943444,0.0010883785,-0.033049686,-0.0031626006
+women,II-1976,iron,127,129,Serum iron,Transferrin saturation,10216,5494,5494,True,False,0.89680363,0.90526042,0.90504709,0.90201232
+women,II-1976,iron,128,129,Total iron-binding capacity,Transferrin saturation,10216,5494,5494,True,False,-0.32527992,-0.38799009,-0.40985122,-0.39238827
+women,CRELES,body,21,28,Hip circumference,Mid-upper arm circumference,5222,2552,2552,True,True,0.72849492,0.83616549,0.82871035,0.75239814
+women,CRELES,body,21,474,Hip circumference,Triceps skinfold thickness,5222,2543,2543,True,True,0.58155988,0.70953771,0.72803909,0.64582006
+women,CRELES,body,21,6628,Hip circumference,Mid-arm muscle circumference (skinfold-corrected),5222,2543,2543,True,False,0.51081783,0.73189616,0.75505029,0.66668271
+women,CRELES,body,21,7088,Hip circumference,Body adiposity index (BAI),5222,2535,2535,True,False,0.83973421,0.86578666,0.87098335,0.86939397
+women,CRELES,body,21,26,Hip circumference,Height,5222,2535,2535,False,True,0.18806741,0.17749671,0.15409903,0.16990063
+women,CRELES,body,28,474,Mid-upper arm circumference,Triceps skinfold thickness,5222,2569,2569,True,True,0.730247,0.76405677,0.8344546,0.78691046
+women,CRELES,body,28,6628,Mid-upper arm circumference,Mid-arm muscle circumference (skinfold-corrected),5222,2569,2569,True,False,0.77450062,0.92495039,0.93862735,0.92884553
+women,CRELES,body,28,7088,Mid-upper arm circumference,Body adiposity index (BAI),5222,2535,2535,True,False,0.58959992,0.76655136,0.7284378,0.65422471
+women,CRELES,body,28,26,Mid-upper arm circumference,Height,5222,2544,2544,False,True,0.17609022,0.070479957,0.10993485,0.12445784
+women,CRELES,body,474,6628,Triceps skinfold thickness,Mid-arm muscle circumference (skinfold-corrected),5222,2569,2569,True,False,0.1334134,0.4615013,0.59315744,0.50231507
+women,CRELES,body,474,7088,Triceps skinfold thickness,Body adiposity index (BAI),5222,2526,2526,True,False,0.48852991,0.66217664,0.59832495,0.51684193
+women,CRELES,body,474,26,Triceps skinfold thickness,Height,5222,2534,2534,False,True,0.10670413,0.044908654,0.18149455,0.19971821
+women,CRELES,body,6628,7088,Mid-arm muscle circumference (skinfold-corrected),Body adiposity index (BAI),5222,2526,2526,True,False,0.39421972,0.66427618,0.68995422,0.60672348
+women,CRELES,body,6628,26,Mid-arm muscle circumference (skinfold-corrected),Height,5222,2534,2534,False,False,0.15678611,0.07019564,0.046849039,0.054399337
+women,CRELES,body,7088,26,Body adiposity index (BAI),Height,5222,2535,2535,False,False,-0.36390845,-0.33402778,-0.34673942,-0.33487032
+women,CRELES,glucose,87,958,Hemoglobin A1c,Random blood glucose,4415,880,880,True,True,0.63144475,0.32999823,0.80016318,0.55176956
+women,CRELES,lipids,94,1235,HDL cholesterol,Serum triglycerides without a fasting requirement,7340,890,890,True,True,-0.27874341,-0.33982709,-0.31241436,-0.29802267
+women,CRELES,lipids,94,2719,HDL cholesterol,VLDL cholesterol estimated from fasting triglycerides,7340,874,874,True,False,-0.3013192,-0.35653864,-0.37920045,-0.35092296
+women,CRELES,lipids,94,97,HDL cholesterol,Fasting triglycerides,7340,890,890,False,True,-0.27874341,-0.29943251,-0.26692283,-0.25120627
+women,CRELES,lipids,1235,2719,Serum triglycerides without a fasting requirement,VLDL cholesterol estimated from fasting triglycerides,7340,876,876,True,False,1,0.96139351,0.9517127,0.90441673
+women,CRELES,lipids,1235,97,Serum triglycerides without a fasting requirement,Fasting triglycerides,7340,892,892,False,True,1,0.93353227,0.90883804,0.85821452
+women,CRELES,lipids,2719,97,VLDL cholesterol estimated from fasting triglycerides,Fasting triglycerides,7340,876,876,False,False,1,1,1,1
+women,Nomura-2014,body,21,7088,Hip circumference,Body adiposity index (BAI),5222,831,831,True,False,0.65319195,0.85762771,0.86350534,0.86232194
+women,Nomura-2014,body,21,26,Hip circumference,Height,5222,831,831,False,True,0.19112468,0.18570083,0.13942455,0.15232381
+women,Nomura-2014,body,7088,26,Body adiposity index (BAI),Height,5222,831,831,False,False,-0.6157129,-0.34173461,-0.37462032,-0.3648983
+women,Nomura-2014,lipids,94,1235,HDL cholesterol,Serum triglycerides without a fasting requirement,7980,831,831,True,True,-0.45214161,-0.38782245,-0.362685,-0.34085782
+women,Hidaka-1993,lipids,94,1235,HDL cholesterol,Serum triglycerides without a fasting requirement,7980,635,635,True,True,-0.47551507,-0.38393728,-0.3402728,-0.31542935
+women,Hidaka-1993,chemistry,109,110,Serum creatinine,Blood urea nitrogen,16167,635,635,True,True,0.38438495,0.21539586,0.58062516,0.37137725
+women,MUSIC-2003,chemistry,109,112,Serum creatinine,Serum potassium,16167,246,246,True,True,0.10627134,0.1471263,0.1698183,0.12756325
+women,MUSIC-2003,chemistry,109,123,Serum creatinine,Serum albumin,16167,245,245,True,True,-0.095846004,0.08068886,-0.015654841,-0.0021417198
+women,MUSIC-2003,chemistry,109,124,Serum creatinine,Total serum protein,16167,245,245,True,True,0.093811816,0.10876531,0.015930579,0.019437963
+women,MUSIC-2003,chemistry,109,125,Serum creatinine,Gamma-glutamyl transferase,16167,246,246,True,True,0.029858662,-0.01973813,0.031371305,-0.0037780596
+women,MUSIC-2003,chemistry,112,123,Serum potassium,Serum albumin,16167,245,245,True,True,-0.032178889,0.014458824,-0.013987108,-0.021368666
+women,MUSIC-2003,chemistry,112,124,Serum potassium,Total serum protein,16167,245,245,True,True,0.081267036,-0.019400313,-0.038610289,-0.036063224
+women,MUSIC-2003,chemistry,112,125,Serum potassium,Gamma-glutamyl transferase,16167,246,246,True,True,-0.035985025,0.014425866,0.018064277,0.016224216
+women,MUSIC-2003,chemistry,123,124,Serum albumin,Total serum protein,16167,245,245,True,True,0.42809725,0.43706747,0.42600938,0.41977515
+women,MUSIC-2003,chemistry,123,125,Serum albumin,Gamma-glutamyl transferase,16167,245,245,True,True,-0.15901751,0.066350201,-0.01976375,0.00016827972
+women,MUSIC-2003,chemistry,124,125,Total serum protein,Gamma-glutamyl transferase,16167,245,245,True,True,0.050744027,0.12547598,0.097716297,0.072004017
+women,Swiss-CAP,blood_count,101,108,Hematocrit,White blood cell count,15278,142,0,True,True,,,,
+women,KOMPAS,iron,126,127,Ferritin,Serum iron,11349,95,95,True,True,0.10537642,0.17476959,0.087222005,0.099013521
+women,KOMPAS,iron,126,128,Ferritin,Total iron-binding capacity,11349,95,95,True,True,-0.34433584,-0.31147325,-0.33874612,-0.35242344
+women,KOMPAS,iron,126,129,Ferritin,Transferrin saturation,11349,95,95,True,False,0.21465284,0.27903361,0.21578664,0.24889007
+women,KOMPAS,iron,127,128,Serum iron,Total iron-binding capacity,11349,95,95,True,True,-0.078910855,-0.0046920965,0.0064227224,0.039787689
+women,KOMPAS,iron,127,129,Serum iron,Transferrin saturation,11349,95,95,True,False,0.94724028,0.91568377,0.90942848,0.90573825
+women,KOMPAS,iron,128,129,Total iron-binding capacity,Transferrin saturation,11349,95,95,True,False,-0.36187851,-0.37093527,-0.36478355,-0.34516945
+women,Wuhan,blood_count,100,107,Hemoglobin,Platelet count,15278,58,58,True,True,0.019065969,-0.066830751,-0.089079276,-0.0097428219
+women,Wuhan,blood_count,100,108,Hemoglobin,White blood cell count,15278,58,58,True,True,0.14744667,0.15961783,0.089247992,0.15149754
+women,Wuhan,blood_count,100,972,Hemoglobin,Absolute lymphocyte count,15278,58,58,True,False,0.06921465,0.13794747,0.10591239,0.082036257
+women,Wuhan,blood_count,107,108,Platelet count,White blood cell count,15278,58,58,True,True,0.36527564,0.2732485,0.26122643,0.20953162
+women,Wuhan,blood_count,107,972,Platelet count,Absolute lymphocyte count,15278,58,58,True,False,0.23914363,0.278255,0.24137004,0.16925914
+women,Wuhan,blood_count,108,972,White blood cell count,Absolute lymphocyte count,15278,58,58,True,False,0.066430786,0.54404624,0.50590667,0.51259474
+women,Wuhan,chemistry,109,110,Serum creatinine,Blood urea nitrogen,16167,58,58,True,True,0.91895724,0.2523572,0.57443214,0.41227477
+women,Wuhan,chemistry,109,123,Serum creatinine,Serum albumin,16167,58,58,True,True,-0.0072142637,0.089507105,0.020649831,0.018125429
+women,Wuhan,chemistry,110,123,Blood urea nitrogen,Serum albumin,16167,58,58,True,True,-0.079372386,0.086508641,0.020544714,0.016814873
+women,Boston-MIMIC,blood_count,100,101,Hemoglobin,Hematocrit,15275,15,14,True,True,0.9767895,0.9067145,0.92992832,0.91930481
+women,Boston-MIMIC,blood_count,100,102,Hemoglobin,Red blood cell count,15275,15,14,True,True,0.94582542,0.56845598,0.59596144,0.59526078
+women,Boston-MIMIC,blood_count,100,106,Hemoglobin,Red cell distribution width (RDW-CV),15275,15,14,True,True,-0.50496583,-0.32931431,-0.40714489,-0.3079489
+women,Boston-MIMIC,blood_count,100,107,Hemoglobin,Platelet count,15275,15,14,True,True,0.68294856,-0.08072987,-0.12323247,-0.070879665
+women,Boston-MIMIC,blood_count,100,108,Hemoglobin,White blood cell count,15275,15,14,True,True,0.41149625,0.13002551,0.04811568,0.090176485
+women,Boston-MIMIC,blood_count,100,1022,Hemoglobin,Lymphocyte percentage,15275,5,5,True,True,,,,
+women,Boston-MIMIC,blood_count,101,102,Hematocrit,Red blood cell count,15275,15,14,True,True,0.94387488,0.68362038,0.70310128,0.6997204
+women,Boston-MIMIC,blood_count,101,106,Hematocrit,Red cell distribution width (RDW-CV),15275,15,14,True,True,-0.44256114,-0.26382172,-0.28063989,-0.1945895
+women,Boston-MIMIC,blood_count,101,107,Hematocrit,Platelet count,15275,15,14,True,True,0.74572751,-0.041404261,-0.075845134,-0.025893844
+women,Boston-MIMIC,blood_count,101,108,Hematocrit,White blood cell count,15275,15,14,True,True,0.38527381,0.12199654,0.040216358,0.089666587
+women,Boston-MIMIC,blood_count,101,1022,Hematocrit,Lymphocyte percentage,15275,5,5,True,True,,,,
+women,Boston-MIMIC,blood_count,102,106,Red blood cell count,Red cell distribution width (RDW-CV),15275,15,14,True,True,-0.52050562,0.032658066,0.026745838,0.029491221
+women,Boston-MIMIC,blood_count,102,107,Red blood cell count,Platelet count,15275,15,14,True,True,0.72568163,0.082798656,0.081350193,0.030296795
+women,Boston-MIMIC,blood_count,102,108,Red blood cell count,White blood cell count,15275,15,14,True,True,0.36891079,0.098542518,0.081825825,0.072191765
+women,Boston-MIMIC,blood_count,102,1022,Red blood cell count,Lymphocyte percentage,15275,5,5,True,True,,,,
+women,Boston-MIMIC,blood_count,106,107,Red cell distribution width (RDW-CV),Platelet count,15275,15,14,True,True,-0.40143989,0.11214771,0.1968507,0.080359317
+women,Boston-MIMIC,blood_count,106,108,Red cell distribution width (RDW-CV),White blood cell count,15275,15,14,True,True,-0.85497223,0.0027047934,0.11240643,0.053971659
+women,Boston-MIMIC,blood_count,106,1022,Red cell distribution width (RDW-CV),Lymphocyte percentage,15275,5,5,True,True,,,,
+women,Boston-MIMIC,blood_count,107,108,Platelet count,White blood cell count,15275,15,14,True,True,0.33005474,0.27050624,0.28048137,0.22616188
+women,Boston-MIMIC,blood_count,107,1022,Platelet count,Lymphocyte percentage,15275,5,5,True,True,,,,
+women,Boston-MIMIC,blood_count,108,1022,White blood cell count,Lymphocyte percentage,15275,5,5,True,True,,,,
+women,Boston-MIMIC,chemistry,109,110,Serum creatinine,Blood urea nitrogen,16167,16,15,True,True,0.64334097,0.27636534,0.57014592,0.3663555
+women,Boston-MIMIC,chemistry,109,112,Serum creatinine,Serum potassium,16167,16,15,True,True,0.86152417,0.17001036,0.13628044,0.14334104
+women,Boston-MIMIC,chemistry,109,113,Serum creatinine,Serum chloride,16167,16,15,True,True,0.27148984,-0.10116657,-0.12202326,0.018394798
+women,Boston-MIMIC,chemistry,109,121,Serum creatinine,Alkaline phosphatase,16167,8,8,True,True,,,,
+women,Boston-MIMIC,chemistry,109,122,Serum creatinine,Total bilirubin,16167,8,8,True,True,,,,
+women,Boston-MIMIC,chemistry,109,123,Serum creatinine,Serum albumin,16167,4,4,True,True,,,,
+women,Boston-MIMIC,chemistry,109,850,Serum creatinine,Serum phosphorus,16167,15,14,True,True,0.47353393,0.028289564,-0.020682961,-0.0011360546
+women,Boston-MIMIC,chemistry,110,112,Blood urea nitrogen,Serum potassium,16167,16,15,True,True,0.57363429,0.17192996,0.27047305,0.18772158
+women,Boston-MIMIC,chemistry,110,113,Blood urea nitrogen,Serum chloride,16167,16,15,True,True,0.023918867,-0.0034174653,-0.11288135,0.057106037
+women,Boston-MIMIC,chemistry,110,121,Blood urea nitrogen,Alkaline phosphatase,16167,8,8,True,True,,,,
+women,Boston-MIMIC,chemistry,110,122,Blood urea nitrogen,Total bilirubin,16167,8,8,True,True,,,,
+women,Boston-MIMIC,chemistry,110,123,Blood urea nitrogen,Serum albumin,16167,4,4,True,True,,,,
+women,Boston-MIMIC,chemistry,110,850,Blood urea nitrogen,Serum phosphorus,16167,15,14,True,True,-0.08556701,0.061979873,0.081292647,0.14654501
+women,Boston-MIMIC,chemistry,112,113,Serum potassium,Serum chloride,16167,16,15,True,True,0.12109397,0.10879876,0.068540782,0.11336827
+women,Boston-MIMIC,chemistry,112,121,Serum potassium,Alkaline phosphatase,16167,8,8,True,True,,,,
+women,Boston-MIMIC,chemistry,112,122,Serum potassium,Total bilirubin,16167,8,8,True,True,,,,
+women,Boston-MIMIC,chemistry,112,123,Serum potassium,Serum albumin,16167,4,4,True,True,,,,
+women,Boston-MIMIC,chemistry,112,850,Serum potassium,Serum phosphorus,16167,15,14,True,True,0.47043535,0.12036988,0.12778275,0.11499869
+women,Boston-MIMIC,chemistry,113,121,Serum chloride,Alkaline phosphatase,16167,8,8,True,True,,,,
+women,Boston-MIMIC,chemistry,113,122,Serum chloride,Total bilirubin,16167,8,8,True,True,,,,
+women,Boston-MIMIC,chemistry,113,123,Serum chloride,Serum albumin,16167,4,4,True,True,,,,
+women,Boston-MIMIC,chemistry,113,850,Serum chloride,Serum phosphorus,16167,15,14,True,True,0.23514582,-0.066135723,-0.061825221,-0.0053727668
+women,Boston-MIMIC,chemistry,121,122,Alkaline phosphatase,Total bilirubin,16167,8,8,True,True,,,,
+women,Boston-MIMIC,chemistry,121,123,Alkaline phosphatase,Serum albumin,16167,4,4,True,True,,,,
+women,Boston-MIMIC,chemistry,121,850,Alkaline phosphatase,Serum phosphorus,16167,8,8,True,True,,,,
+women,Boston-MIMIC,chemistry,122,123,Total bilirubin,Serum albumin,16167,4,4,True,True,,,,
+women,Boston-MIMIC,chemistry,122,850,Total bilirubin,Serum phosphorus,16167,8,8,True,True,,,,
+women,Boston-MIMIC,chemistry,123,850,Serum albumin,Serum phosphorus,16167,4,4,True,True,,,,
+women,Surgery,body,28,474,Mid-upper arm circumference,Triceps skinfold thickness,5222,34,34,True,True,0.82897086,0.77290307,0.82726284,0.76188765
+women,Surgery,body,28,6628,Mid-upper arm circumference,Mid-arm muscle circumference (skinfold-corrected),5222,34,34,True,False,0.79796642,0.92818845,0.93859709,0.92641754
+women,Surgery,body,474,6628,Triceps skinfold thickness,Mid-arm muscle circumference (skinfold-corrected),5222,34,34,True,False,0.32440467,0.48128664,0.58263173,0.46196505
