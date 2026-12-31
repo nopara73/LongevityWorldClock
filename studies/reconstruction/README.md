@@ -1,29 +1,63 @@
 # Reconstructing participant profiles
 
-The reference here is the set of people enrolled in the contributing studies. Each development participant counts once, regardless of how many people a survey weight says they represent.
+[Results of the hidden measurement tests](results.md) · [Errors by biomarker](by-biomarker.md)
 
-Use [Reconstruction.fit](profiles.py) for the unified database experiment. Fit separately by sex. Keep the original record, study, partition, measurement flags and survey weights with the results. An observed value stays fixed in every possible profile. If a person has 500 feasible profiles, each carries 1/500 of their mass. If another has 2,000, each carries 1/2,000.
+Suppose someone has a urine albumin result and no urine creatinine result. Each possible creatinine reading gives a different albumin-to-creatinine ratio. Every profile must use that person's actual albumin in both places.
 
-```python
-from lwc.combined_study import sample
-from studies.reconstruction.profiles import Reconstruction
+We keep one record of what was measured. The model supplies possible completions on demand. Their probabilities add up to one for each person. The same fitted model can represent a research participant whose age we know or someone who submits readings alone. The released clocks still use their published methods.
 
-frame, measurements, partition = sample(sex=1)
-train = partition == "development"
-model = Reconstruction.fit(frame[train], measurements[train])
-```
+## Use the database
 
-Pass a row of measurements in the same column order, with missing entries marked by NaN. Use the age at examination and the measured height in centimetres when available. For a masking test, hide every quantity sharing an input with the hidden measurement.
+Start with the [verified measurement store](../../lwc/profiles/README.md) and the four [additional grip datasets](results.md#grip-data). Keep study, protocol, participant and partition keys with the original readings. Use one development fit per sex.
 
 ```python
-profiles, mass = model.profiles(row, age_at_exam, height_cm=measured_height)
+import numpy as np
+import pandas as pd
+
+from studies.reconstruction.cohort import files, fit
+from studies.reconstruction.inputs import label
+
+people, readings, panels = files(store, additions=grip_sources)
+model = fit(people, readings, panels[0], sex=1)
+
+# Synthetic example with a collection method used in NHANES wave A.
+row = pd.Series({label("A", "A", k): v for k, v in [(1239, 12.0), (1253, np.nan), (118, np.nan)]})
+research = model.research(row, 52, wave="A")
+personal = model.personal(row, wave="A")
+mean, variance = personal.moments(lambda x: x[:, 2])
 ```
 
-The empirical distribution counts each available reading once. Ties share the same rank. The age fits, estimated spread and correlations use unit weights throughout. Each pair uses the people with both readings. The model predicts missing ranks and couples the residuals using a correlation matrix calibrated to the original units. A deterministic grid starts with 2,048 proposals. The physical constraints and the nested grid check determine how many profiles remain.
+The wave identifies the procedures. Each returned object has the requested columns, an observed flag for each column, a matrix of possible readings and a probability for each row. To summarize a nonlinear function, apply it to the complete rows before taking its mean and variance. For a population, [population_moments](joint.py) includes variation between people and uncertainty within each person's possible profiles.
 
-This experiment uses age to reconstruct research records. It leaves personal scoring, mortality analyses, the population reference for age conversion and their weighting rules unchanged.
+### How the model works
 
-## Masked comparison
+1. [Resolve the ingredients](inputs.py) of each quantity recursively. Use separate columns for incompatible protocols. Fit only to underlying measurements, including ingredients with no standalone term. Give every development participant equal weight.
+2. [Learn the joint distribution](joint.py) from empirical measurement ranks, age trends and the correlations of readings measured together. Calibrate the correlations on the original measurement scales. Estimate gaps using shared measurements. Separate disconnected groups. A request that would rely on an unsupported link fails explicitly.
+3. For research, condition on examination age. For personal use, start from the observed distribution of development ages and weight each age by the likelihood of the submitted readings at that age. Integrate over those ages. The likelihood uses a Gaussian model for the ranks, an approximation for tied or rounded values.
+4. With one missing input, sum over its distinct possible readings. For several, integrate on a deterministic grid with 2,048 subdivisions and additional boundaries for age probabilities. Keep measurements fixed and calculate related results on the same row. A reported combination may determine a missing input exactly or constrain the possible rows. If none satisfy the available information, report the gap.
+
+[Study rules](../../docs/research-rules.md#unified-database) describe which evidence each subsequent use requires.
+
+## Reproduce the checks
+
+Use the study environment with `python-calamine` and `pyreadstat`. Set `$store` to the private verified store with its original masking audit, `$extras` to the four pinned source files and `$out` to a new private directory. Keep the original study available via `LWC_DATA` for replay of the participant masks. Use one BLAS thread. The checks read frozen curve values and never fit or evaluate a clock.
+
+```powershell
+python -m studies.reconstruction.verify $store $extras $out
+python -m studies.reconstruction.checks $store $out
+python -m studies.reconstruction.checks $store $out --later
+python -m studies.reconstruction.stress $store $out pairs
+python -m studies.reconstruction.stress $store $out isolated
+python -m studies.reconstruction.stress $extras $out extra
+python -m studies.reconstruction.stress $store $out waves
+python -m studies.reconstruction.summary $out
+```
+
+Keep per-source files private. The public table in `by-biomarker.md` aggregates over sources. Review the counts before publishing any new table.
+
+## Historical comparison of survey and equal weights
+
+The [original estimator](profiles.py) remains available to reproduce this comparison.
 
 The comparison used the measurement files and partitions at `c9cbba9`. There were 31,471 men and 35,138 women in development. We hid each shared-input group once per eligible test participant, in two complementary halves. The same 16,620 men and 18,792 women supplied 985,944 hidden readings for the two methods. No laboratory conversions changed in this comparison.
 

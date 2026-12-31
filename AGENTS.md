@@ -20,6 +20,8 @@ Use the [verified selection](research/selection/README.md) and its score functio
 
 Use every eligible curve unchanged. [Calibrate each curve and discount overlap](studies/scoring/README.md) once per sex in development. Fit each multiplier only on pairs where both people have that measurement or all its ingredients, including inside training folds. For partial records keep the same weights and average the missing contributions over plausible readings. Report their joint spread without empirical rescaling. Shorter panels are a diagnostic. Compare alternatives on identical people and pairs and disclose any differences in eligible inputs.
 
+For new work use [one reconstruction model per sex](studies/reconstruction/README.md) for the unified database, overlap, partial scores, missing-score uncertainty and age references. Draw each underlying measurement once per possible profile and calculate all combinations from those same inputs. Condition on recorded age for research. For personal scoring integrate over age given the readings, without asking for age or substituting a point estimate. Give each participant one vote across all profiles, including in training, evaluation and reference populations. Retain clusters and strata for uncertainty. Keep incompatible protocols separate and check hidden inputs, pairs and whole studies. The [transition rules](docs/research-rules.md#unified-database) apply when clock work resumes. Preserve the released methods for replay.
+
 ## Painful losses
 
 Review the entire list of eliminated biomarkers and highlight those whose exclusion a knowledgeable reader would find most surprising, disappointing or consequential. Explain why each failed. Do not impose an arbitrary limit on the number of examples.

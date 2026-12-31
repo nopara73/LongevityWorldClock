@@ -36,6 +36,16 @@ Require each biomarker and every base reading in its formula to pass. Reuse a re
 
 Reproduce the [screening analysis](../research/reproduce.md) separately. Use the resulting sex-specific Step 14 survivors for all panel searches and benchmarks. Compare eligible pairs within sex and study wave using continuous age adjustment learned in training. Check the adjusted rankings of age alone. Keep all ages and outcomes out of personal scoring. For a clock release, [rerun the affected steps](reproduce.md#rerun-a-changed-step). Follow dependencies until the inputs and methods match the verified analysis, including sensitivity analyses. Equal counts alone are insufficient. Record the comparison, refresh affected locks and regenerate the publication through Actions.
 
+## Unified database
+
+Use the [protocol-qualified records](../lwc/profiles/README.md) and the [shared reconstruction](../studies/reconstruction/README.md) for the next analysis. Keep each participant’s identifiers, source, original readings, measurement flags, design information and partition. Fit only in development, repeating estimation inside each training split. Draw underlying measurements jointly, then evaluate formulas on the same draw. Keep unsupported protocols and disconnected sources explicit. A calculated quantity counts as measured only if every required input was measured under the right protocol.
+
+The target population is the enrolled participants. Give each one equal total mass across their possible profiles throughout reconstruction, calibration, redundancy estimation, evaluation and the age reference. Never multiply by survey sampling weights. Keep survey fields for provenance and use actual dependence groups for uncertainty. Preserve probability masses within a person, continuous age adjustment and fitted biomarker coefficients.
+
+For a research examination condition on age and measurements. For a person submitting measurements, integrate the same model over the conditional age distribution given only the submitted readings. Average complete scores and calculate their joint spread. No actual or estimated single age enters scoring. Evaluate the personal procedure as used. For overlap, include covariance within each person’s possible profiles and covariance between people. For age references, retain the entire conditional distribution at recorded age. Separate experimental wave transfers from the protected temporal tests.
+
+These decisions apply when modeling resumes. Keep the published clocks, their pinned evidence and their reproduction path unchanged in the meantime.
+
 ## Mortality score after Step 14
 
 Use [independent calibration with a redundancy discount](../studies/scoring/README.md) for each clock. Preserve each eligible curve’s shape, minimum, uncertainty adjustment and capacity plateau. Fit each nonnegative multiplier using only comparable pairs with that biomarker measured in both people. An exact calculation from measured ingredients counts. An estimate of a missing term never counts. Apply this rule within each training fold and record the pair counts.
