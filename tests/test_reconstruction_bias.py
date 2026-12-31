@@ -17,8 +17,31 @@ from studies.reconstruction.age_bias import (
     years,
 )
 from studies.reconstruction.profiles import Marginal
+from studies.reconstruction.reveal import margin, summaries
 from studies.reconstruction.unified import Transfer
 from studies.reconstruction.validation import published
+
+
+def test_reveal_selects_by_partial_result_and_keeps_extreme_reveals():
+    partial = np.array([39.5, 40.5, 44.9, 45, 80])
+    restored = np.array([50, 32, 85, 40, 39])
+    rows = {r["group"]: r for r in summaries(partial, restored)}
+    assert rows["rounds to 40"]["change"] == 10.5
+    assert rows["35 to under 45"]["people"] == 3
+    assert rows["35 to under 45"]["restored"] == pytest.approx((50 + 32 + 85) / 3)
+    assert rows["below 80"]["slope"] == pytest.approx(np.polyfit(partial[:4], restored[:4], 1)[0])
+
+
+def test_reveal_uncertainty_keeps_both_psus_even_when_one_has_no_member_in_band():
+    design = pd.DataFrame(dict(wave=["I", "I", "J", "J"], stratum=[1] * 4, psu=[1, 2, 1, 2]))
+    x = np.array([39.0, 60.0, 41.0, 70.0])
+    estimates = {r["group"]: r for r in summaries(x, x + [2, 0, -2, 0], design)}
+    row = estimates["35 to under 45"]
+    # One selected person per wave, opposite changes. Two independent contrasts.
+    assert row["change"] == 0
+    assert row["change_high"] == pytest.approx(4.30265273 * np.sqrt(2))
+    with pytest.raises(ValueError, match="paired sampling units"):
+        margin(design.iloc[:3], np.zeros(3))
 
 
 @pytest.mark.parametrize("side", SIDES)

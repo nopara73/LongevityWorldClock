@@ -94,6 +94,30 @@ The [table](years.csv) also shows what happens if we convert the average score o
 
 [Changes by age and scenario](years.csv) · [Participants, range widths and coverage](samples.csv) · [Reference changes at fixed scores](reference.csv)
 
+## What happens when we reveal more measurements?
+
+If the clock says 40 with half the panels hidden, will the same people still average 40 when we reveal the rest? We grouped the same 9,942 people by their **estimate with fewer readings**. We kept the age reference fixed.
+
+For 79 men and 79 women the partial estimate rounded to 40. Restoring the readings brought the averages to 39.1 and 37.8. Both groups were small enough that the 95% intervals for the mean change included zero. Wider bands show the pattern more precisely.
+
+| Partial estimate in years | Men | Mean change in years (95% CI) | Women | Mean change in years (95% CI) |
+| --- | ---: | ---: | ---: | ---: |
+| Under 35 | 234 | −1.0 (−2.5 to +0.5) | 398 | −2.8 (−3.7 to −1.8) |
+| 35 to under 45 | 857 | −2.6 (−3.5 to −1.8) | 892 | −2.9 (−4.1 to −1.7) |
+| 45 to under 55 | 1,198 | −1.4 (−2.3 to −0.6) | 1,020 | −2.1 (−3.3 to −0.9) |
+| 55 to under 65 | 975 | +0.2 (−0.7 to +1.0) | 933 | −1.0 (−2.2 to +0.1) |
+| 65 to under 75 | 627 | +2.0 (+1.0 to +3.0) | 689 | +0.1 (−1.2 to +1.3) |
+| 75 to under 85 | 413 | +3.9 (+2.2 to +5.6) | 459 | +0.7 (−0.8 to +2.3) |
+| 85 or more | 492 | +10.7 (+8.3 to +13.1) | 755 | +6.8 (+4.8 to +8.7) |
+
+**The partial estimates were too close to the middle on average.** Among the lowest tenth by partial estimate, revealing more readings lowered the average by 2.0 years for men and 3.0 for women. The 12.6 years above measures what happens when we select the lowest tenth *after* seeing the extra readings. These are different groups.
+
+The clock projects ages from 80 onward. A few large changes can move the average substantially. For women starting at 85 or above, the median change was just +0.7 years. The pattern persisted when we considered only partial estimates below 80. Across that range, a ten-year difference in partial estimates corresponded on average to 11.2 years for men and 10.9 for women after revealing the readings.
+
+In the separate audit group with adjusted pairing, the 35 to under 45 band shifted by −3.1 years in men and −1.9 in women. No participant had every input measured, so the size of the gap to a fully measured result remains unknown.
+
+The [results](reveal.csv) include the slope from regressing the more complete estimate on the partial estimate. A slope of one would preserve differences on average. The [calculation](../reveal.py) gives each person equal weight. Pointwise 95% intervals use paired changes and account for the two sampling units in each of 30 NHANES strata across both waves. They hold the reconstruction, masks and equations fixed. The audit group and sample tenths are descriptive only.
+
 ## Reproduce
 
 Use the [private study inputs](../README.md#reproduce-the-checks) with one BLAS thread. Keep all participant files private. Use separate directories for the [original build](../transfer/README.md#reproduce-the-database-and-checks), the adjusted database and the diagnostic. The database stores the pairing decision, number of missing inputs and usable donor count per participant in `pairing.parquet`.
@@ -103,6 +127,7 @@ python -m studies.reconstruction.database $store $extras $out
 python -m studies.reconstruction.transfer_report $out $report
 python -m studies.reconstruction.pairing_audit $original $out $report
 python -m studies.reconstruction.age_bias $out $original $private $report
+python -m studies.reconstruction.reveal $out $private $report
 ```
 
 The [panel checks](../transfer_check.py) use the [same error measures](../transfer/README.md#reading-the-results) as the original experiment. The [age diagnostic](../age_bias.py) reads the frozen equations. It never fits a clock or reads individual mortality outcomes.

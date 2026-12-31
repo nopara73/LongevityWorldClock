@@ -280,7 +280,8 @@ def evaluate(folder, side, original):
     return pd.DataFrame(primary + paired), pd.DataFrame([summary]), changes
 
 
-def compare(folder, side, locked, shift, tag, pairing_change=None):
+def load_comparison(folder, side, tag):
+    """Use the same people in both directions of the masking experiment."""
     sex = SIDES.index(side) + 1
     first, last = [
         dict(np.load(folder / f"{tag}-{stage}-{sex}.npz")) for stage in ("before", "after")
@@ -293,6 +294,11 @@ def compare(folder, side, locked, shift, tag, pairing_change=None):
             for part in (first, last)
         ]
     )
+    return first, last, usable
+
+
+def compare(folder, side, locked, shift, tag, pairing_change=None):
+    first, last, usable = load_comparison(folder, side, tag)
     summary = dict(
         total=int(first["total"]),
         eligible=len(usable),
