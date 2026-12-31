@@ -14,7 +14,7 @@ We used 32,868 men and 35,580 women examined in US health surveys. For each age 
 | 70 | 37.2% | 0.372 |
 | 79 | 15.2% | 0.152 |
 
-![What fraction at each age scored below the example?](assets/step-22.svg)
+![What fraction at each age scored below the example?](assets/step-21.svg)
 
 If his score is higher than everyone’s at one age, that age contributes a full year. If it is lower than everyone’s, it contributes nothing. Adding all 62 fractions gives **33.592 years**.
 

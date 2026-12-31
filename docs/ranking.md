@@ -28,4 +28,4 @@ Add the contributions. Higher totals predict earlier death. We keep the same sha
 
 The discount changed the internal C-index by -0.13 percentage points in men and +0.20 in women. Both [95% intervals](full-results.md) include zero.
 
-[Next → Find how few readings keep 95% of the gain over chance](panel.md)
+[Next → Estimate uncertainty from missing readings](risk-curves.md)

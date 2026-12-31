@@ -56,135 +56,28 @@ Each difference is relative to the simple average, in percentage points with a p
 
 ### What the two adjustments bought us
 
-Our score minus the comparison score, in C-index percentage points. “Short” allows only the readings up to the first 95% crossing. “Calibrated” omits the overlap discount.
+Our score minus the comparison score, in C-index percentage points. “Calibrated” omits the overlap discount.
 
 | Panel | Sample | Comparison | Difference (95% CI) |
 | --- | ---: | ---: | ---: |
 | Men | Internal | mean | -0.15 (-0.81 to +0.51) |
-| Men | Internal | short | +0.75 (+0.07 to +1.42) |
 | Men | Internal | calibrated | -0.13 (-0.60 to +0.34) |
 | Men | Later | mean | +1.29 (-0.50 to +3.09) |
-| Men | Later | short | -0.03 (-1.66 to +1.59) |
 | Men | Later | calibrated | +1.05 (-0.44 to +2.53) |
 | Women | Internal | mean | +0.55 (-0.03 to +1.14) |
-| Women | Internal | short | +0.72 (-0.00 to +1.44) |
 | Women | Internal | calibrated | +0.20 (-0.17 to +0.56) |
 | Women | Later | mean | +2.51 (+0.25 to +4.76) |
-| Women | Later | short | -2.87 (-5.74 to +0.01) |
 | Women | Later | calibrated | +1.02 (-0.57 to +2.60) |
 
 ### Checks on age and coverage
 
-Follow-up is the median in years. The age column uses age alone as a predictor after adjustment. Empty counts people with none of the shorter list available. We assigned them the unconditional estimate for this comparison. The last column repeats evaluation of the full score with the age adjustment re-estimated from this panel’s development records.
+Follow-up is the median in years. The age column uses age alone as a predictor after adjustment. The last column repeats evaluation of the full score with the age adjustment re-estimated from this panel’s development records.
 
-| Panel | Sample | People | Follow-up | Age | Short list C (95% CI) | Empty | Refitted adjustment |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Men | Internal | 13,443 | 12.4 | 0.4884 | 0.6295 (0.6042–0.6542) | 576 | 0.6370 |
-| Men | Later | 4,795 | 3.0 | 0.4487 | 0.6989 (0.6103–0.7747) | 0 | 0.6985 |
-| Women | Internal | 15,006 | 13.6 | 0.4851 | 0.6215 (0.5980–0.6444) | 81 | 0.6286 |
-| Women | Later | 5,158 | 3.0 | 0.4936 | 0.7454 (0.5930–0.8547) | 0 | 0.7167 |
+| Panel | Sample | People | Follow-up | Age | Refitted adjustment |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Men | Internal | 13,443 | 12.4 | 0.4884 | 0.6370 |
+| Men | Later | 4,795 | 3.0 | 0.4487 | 0.6985 |
+| Women | Internal | 15,006 | 13.6 | 0.4851 | 0.6286 |
+| Women | Later | 5,158 | 3.0 | 0.4936 | 0.7167 |
 
 An age-only C-index of 0.50 would indicate perfect balance on that check. The later male sample shows the largest departure. Age adjustment cannot make populations interchangeable.
-
-## Reading order
-
-The list is the order chosen on all development records. C-indices use separate orders learned in the training portion of each fold. Gain is (C − 0.5) divided by the corresponding full-list difference. These averages need not improve at every single addition.
-
-### Men
-
-| Readings | Added | C-index | Gain kept |
-| --- | ---: | ---: | ---: |
-| 1 | Baseline FEV1 | 0.5369 | 24.1% |
-| 2 | Spot urine albumin | 0.5624 | 40.7% |
-| 3 | Hematocrit | 0.5664 | 43.3% |
-| 4 | C-reactive protein | 0.5782 | 51.1% |
-| 5 | Mid-upper arm circumference | 0.6021 | 66.6% |
-| 6 | Blood urea nitrogen | 0.6035 | 67.6% |
-| 7 | Platelet count | 0.6056 | 69.0% |
-| 8 | Random blood glucose | 0.6102 | 72.0% |
-| 9 | Red cell distribution width (RDW-CV) | 0.6161 | 75.8% |
-| 10 | Resting pulse | 0.6201 | 78.4% |
-| 11 | Spot urine creatinine | 0.6246 | 81.4% |
-| 12 | Total serum protein | 0.6276 | 83.3% |
-| 13 | Alkaline phosphatase | 0.6278 | 83.4% |
-| 14 | Phosphorus | 0.6288 | 84.1% |
-| 15 | Total bilirubin | 0.6312 | 85.6% |
-| 16 | Absolute lymphocyte count | 0.6307 | 85.3% |
-| 17 | Serum uric acid | 0.6310 | 85.5% |
-| 18 | Serum folate | 0.6333 | 87.0% |
-| 19 | Mean seated systolic pressure | 0.6381 | 90.2% |
-| 20 | Serum creatinine | 0.6398 | 91.2% |
-| 21 | Serum albumin | 0.6426 | 93.1% |
-| 22 | Serum chloride | 0.6434 | 93.6% |
-| 23 | Hip circumference | 0.6436 | 93.7% |
-| 24 | Serum iron | 0.6429 | 93.3% |
-| 25 | Serum potassium | 0.6442 | 94.1% |
-| 26 | HDL cholesterol | 0.6459 | 95.2% |
-| 27 | Total iron-binding capacity | 0.6455 | 95.0% |
-| 28 | Lymphocyte percentage | 0.6465 | 95.6% |
-| 29 | Mean seated diastolic pressure | 0.6466 | 95.7% |
-| 30 | Triceps skinfold | 0.6478 | 96.5% |
-| 31 | Glycated hemoglobin | 0.6494 | 97.5% |
-| 32 | Maximum handgrip strength | 0.6501 | 98.0% |
-| 33 | Ferritin | 0.6510 | 98.5% |
-| 34 | Red cell count | 0.6504 | 98.2% |
-| 35 | Total blood homocysteine | 0.6511 | 98.6% |
-| 36 | Simple visual reaction time | 0.6506 | 98.3% |
-| 37 | Vitamin B12 | 0.6509 | 98.5% |
-| 38 | Serum C-peptide | 0.6510 | 98.5% |
-| 39 | Mid-thigh circumference | 0.6515 | 98.9% |
-| 40 | Hemoglobin | 0.6529 | 99.8% |
-| 41 | Baseline peak expiratory flow | 0.6535 | 100.2% |
-| 42 | Baseline forced vital capacity | 0.6531 | 100.0% |
-| 43 | Maximum grip strength of the weaker hand | 0.6532 | 100.0% |
-
-### Women
-
-| Readings | Added | C-index | Gain kept |
-| --- | ---: | ---: | ---: |
-| 1 | Serum C-peptide | 0.5167 | 11.0% |
-| 2 | Spot urine albumin | 0.5445 | 29.4% |
-| 3 | Red cell distribution width (RDW-CV) | 0.5564 | 37.2% |
-| 4 | Baseline FEV1 | 0.5636 | 42.0% |
-| 5 | Lymphocyte percentage | 0.5682 | 45.1% |
-| 6 | Red cell count | 0.5816 | 53.9% |
-| 7 | Alkaline phosphatase | 0.5938 | 61.9% |
-| 8 | Mid-upper arm circumference | 0.6021 | 67.4% |
-| 9 | Serum folate | 0.6052 | 69.5% |
-| 10 | Total serum protein | 0.6079 | 71.3% |
-| 11 | Serum creatinine | 0.6130 | 74.7% |
-| 12 | Serum iron | 0.6188 | 78.5% |
-| 13 | Fasting plasma glucose | 0.6235 | 81.6% |
-| 14 | White blood cell count | 0.6265 | 83.6% |
-| 15 | Gamma-glutamyltransferase | 0.6308 | 86.4% |
-| 16 | HDL cholesterol | 0.6332 | 88.0% |
-| 17 | Serum albumin | 0.6366 | 90.3% |
-| 18 | Mean seated diastolic pressure | 0.6423 | 94.0% |
-| 19 | Hemoglobin | 0.6447 | 95.6% |
-| 20 | Serum potassium | 0.6446 | 95.5% |
-| 21 | Absolute lymphocyte count | 0.6457 | 96.3% |
-| 22 | Serum uric acid | 0.6461 | 96.5% |
-| 23 | Triceps skinfold | 0.6453 | 96.0% |
-| 24 | Total 25-hydroxyvitamin D | 0.6451 | 95.8% |
-| 25 | Spot urine creatinine | 0.6467 | 96.9% |
-| 26 | Serum triglycerides without a fasting requirement | 0.6482 | 97.9% |
-| 27 | Platelet count | 0.6477 | 97.6% |
-| 28 | Phosphorus | 0.6479 | 97.7% |
-| 29 | C-reactive protein | 0.6473 | 97.3% |
-| 30 | Blood urea nitrogen | 0.6471 | 97.2% |
-| 31 | Total blood homocysteine | 0.6470 | 97.1% |
-| 32 | Hip circumference | 0.6474 | 97.4% |
-| 33 | Serum chloride | 0.6474 | 97.4% |
-| 34 | Total bilirubin | 0.6480 | 97.8% |
-| 35 | Maximum handgrip strength | 0.6477 | 97.6% |
-| 36 | Hematocrit | 0.6479 | 97.7% |
-| 37 | Mid-thigh circumference | 0.6498 | 98.9% |
-| 38 | Ferritin | 0.6499 | 99.0% |
-| 39 | Total iron-binding capacity | 0.6497 | 98.9% |
-| 40 | Glycated hemoglobin | 0.6507 | 99.6% |
-| 41 | Baseline peak expiratory flow | 0.6507 | 99.5% |
-| 42 | Fasting insulin | 0.6509 | 99.7% |
-| 43 | Random blood glucose | 0.6513 | 100.0% |
-| 44 | Baseline forced vital capacity | 0.6513 | 99.9% |
-| 45 | Standing height | 0.6509 | 99.7% |
-| 46 | Fasting triglycerides | 0.6514 | 100.0% |

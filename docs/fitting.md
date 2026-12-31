@@ -22,10 +22,6 @@ $$
 
 The diagonal addition stabilizes the solve for related measurements. Average each missing contribution using 13 normal quadrature points, transforming back and limiting estimated readings to development support. For the spread, jointly draw 10,000 vectors with that mean and covariance. This models relationships between terms, including derived ones. A lone ingredient that completes no term supplies no conditioning information. A simulated pair of terms need not agree exactly on a shared ingredient. See [what we could check](../studies/scoring/uncertainty.md).
 
-## Number of readings
-
-Given the covariance matrix of weighted contributions and their covariances with the total, take the subset unlocked by a proposed collection of readings. Regress the full score on this subset. At each step add the field that maximizes explained variance, breaking ties by field key. Relearn the order, estimation, multipliers, age adjustment and discounts in each development fold. Pool C-indices by comparable-pair weight. The original eligibility decisions and curve shapes stay fixed.
-
 ## Conversion to years
 
 We place the score in the survey-weighted distribution for each completed age. Include ages 18–79 from NHANES III and continuous waves through 2018. Fit age trends in development and use them in the reference only. Draw related missing terms together, keeping measurements fixed, enforcing shared formulas where ingredients are available and rejecting incompatible draws. This step uses respondent ages. Individual scoring never does.

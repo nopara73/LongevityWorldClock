@@ -1,6 +1,6 @@
 # Longevity World Clock (LWC)
 
-Status: Seeking Feedback · [Download Paper (PDF, v2026-12-31.9)](https://github.com/nopara73/LongevityWorldClock/releases/download/v2026-12-31.9/Longevity-World-Clock.pdf) · [Open Calculator](https://nopara73.github.io/LongevityWorldClock/) · [Interactive Guide](https://nopara73.github.io/LongevityWorldClock/curves/#guide)
+Status: Seeking Feedback · [Download Paper (PDF, v2026-12-31.10)](https://github.com/nopara73/LongevityWorldClock/releases/download/v2026-12-31.10/Longevity-World-Clock.pdf) · [Open Calculator](https://nopara73.github.io/LongevityWorldClock/) · [Interactive Guide](https://nopara73.github.io/LongevityWorldClock/curves/#guide)
 
 ## Abstract
 
@@ -164,10 +164,9 @@ Whereas most biological aging clocks start with the biomarkers available in a pa
 16. [Estimate the contributions of missing readings](docs/missing.md)
 17. [Put the mortality curves on a common scale](docs/groups.md)
 18. [Discount information the curves share](docs/ranking.md)
-19. [Find how few readings keep 95% of the gain over chance](docs/panel.md)
-20. [Estimate uncertainty from missing readings](docs/risk-curves.md)
-21. [Test the equations on people held out of training](docs/performance.md)
-22. [Convert the mortality score to years](docs/years.md)
+19. [Estimate uncertainty from missing readings](docs/risk-curves.md)
+20. [Test the equations on people held out of training](docs/performance.md)
+21. [Convert the mortality score to years](docs/years.md)
 
 ## Opportunities for individualization
 
