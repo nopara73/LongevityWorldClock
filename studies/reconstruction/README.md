@@ -1,8 +1,12 @@
 # Reconstructing participant profiles
 
+[**Full database and whole-study tests**](transfer/README.md) · [Coverage by source and measurement](transfer/grid.csv) · [Errors by study and panel](transfer/panels.csv)
+
+The new experiment estimates missing quantities even when the participant’s study never offered that test. It preserves the original readings and records which procedure each estimate represents. The tests below document the earlier approach that required procedure-level overlap.
+
 [Results of the hidden measurement tests](results.md) · [Errors by biomarker](by-biomarker.md) · [Uncertainty from missing readings](uncertainty.md)
 
-**Selected method for the next clock build.** Use one joint model per sex with empirical measurement distributions. Estimate missing correlations through measurements the studies share. This gave lower error than [factor analysis](factors.md) in both sexes.
+**Reconstruction within connected protocols.** We used one joint model per sex with empirical measurement distributions. We estimated missing correlations through measurements the studies share. This gave lower error than [factor analysis](factors.md) in both sexes.
 
 For [Step 18](overlap.md), 2,104 of the 2,118 pairs of curve scores have direct measurements. We use those pairs as measured and estimate only the 14 missing correlations.
 
