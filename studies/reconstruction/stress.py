@@ -9,7 +9,19 @@ import pandas as pd
 
 from lwc.profiles.protocols import CONTINUOUS
 
-from .checks import NODES, PANELS, blocks, features, files, local, predict, report, study, supported
+from .checks import (
+    NODES,
+    PANELS,
+    blocks,
+    features,
+    files,
+    frozen,
+    local,
+    predict,
+    report,
+    study,
+    supported,
+)
 from .inputs import bases, label
 from .joint import JointModel
 
@@ -40,7 +52,51 @@ def study_gaps(p, x, keys):
                 )
 
 
-def paired(p, x, keys, sex, out, *, isolate=None):
+def pair_results(model, sex, w, source, ages, values, keys, relevant):
+    """Only age is visible. Integrate once per distinct age and reuse its moments."""
+    age, idx = np.unique(ages, return_inverse=True)
+    sample = predict(model, w, source, {}, age, [], keys).transpose(0, 2, 1)
+    truth = values[keys].to_numpy(copy=True)
+    pos = {k: i for i, k in enumerate(keys)}
+    for scale in ("raw", "curve"):
+        if scale == "curve":
+            for i, k in enumerate(keys):
+                truth[:, i] = np.interp(truth[:, i], *frozen(k, sex))
+                sample[:, i] = np.interp(sample[:, i], *frozen(k, sex))
+        valid = np.isfinite(truth) & np.isfinite(sample[idx, :, 0])
+        first = sample.mean(axis=2)
+        second = np.einsum("ijk,ijk->ij", sample, sample) / NODES
+        for a, b in relevant:
+            i, j = pos[a], pos[b]
+            keep = valid[:, i] & valid[:, j]
+            n = int(keep.sum())
+            if n < 2:
+                continue
+            pair = truth[keep][:, [i, j]]
+            residual = pair - pair.mean(axis=0)
+            actual = residual.T @ residual
+            freq = np.bincount(idx[keep], minlength=len(age))
+            take = freq > 0
+            count = freq[take]
+            sums = count @ first[take][:, [i, j]]
+            ss = count @ second[take][:, [i, j]] - sums**2 / n
+            if min(*ss, *actual.diagonal()) <= 1e-10:
+                continue
+            cross = np.einsum("ij,ij->i", sample[take, i], sample[take, j]) / NODES
+            cov = count @ cross - sums.prod() / n
+            yield dict(
+                sex=sex,
+                source=source,
+                scale=scale,
+                a=a,
+                b=b,
+                n=n,
+                actual=actual[0, 1] / np.sqrt(actual.diagonal().prod()),
+                reconstructed=cov / np.sqrt(ss.prod()),
+            )
+
+
+def paired(p, x, keys, sex, out, *, isolate=None, variants=None):
     """Each ternary contrast separates two sets of inputs in development.
 
     The third set stays visible on both sides. An audit participant is never
@@ -105,7 +161,8 @@ def paired(p, x, keys, sex, out, *, isolate=None):
                 data2.loc[mask, data.columns.get_level_values(0).isin(which)] = np.nan
             if data2.nunique().max() < 2:
                 continue
-            model = JointModel.fit(tr, data2)
+            models = variants(tr, data2) if variants else {"": JointModel.fit(tr, data2)}
+            model = next(iter(models.values()))
             for source, records in groups.items():
                 t = test[test.source.eq(source)]
                 w, s, _, v = qualified(x, t, keys)
@@ -124,21 +181,12 @@ def paired(p, x, keys, sex, out, *, isolate=None):
                                     model.locations[label(w, s, u)], model.locations[label(w, s, q)]
                                 ]:
                                     raise ValueError("Direct observations leaked")
-                    # Integrate the pair distribution over the held-out ages.
-                    # No measured test value enters this prediction.
-                    drawn = []
-                    for start in range(0, len(t), 256):
-                        ages = t.exam_age.to_numpy()[start : start + 256]
-                        drawn.append(predict(model, w, s, {}, ages, [], sub))
-                    sample = np.concatenate(drawn).transpose(0, 2, 1)
-                    rows = []
-                    report(dict(sex=sex, source=source), sub, v[sub].to_numpy(), sample, [], rows)
-                    for r in rows:
-                        pair = r["a"], r["b"]
-                        if pair not in relevant:
-                            continue
-                        relevant[pair]["status"] = "tested"
-                        results.append(r)
+                    for method, candidate in models.items():
+                        for r in pair_results(candidate, sex, w, s, t.exam_age, v, sub, relevant):
+                            if method:
+                                r["method"] = method
+                            relevant[r["a"], r["b"]]["status"] = "tested"
+                            results.append(r)
         print("pair tests", sex, name, len(jobs), len(results), flush=True)
     pd.DataFrame(results).to_csv(out / f"inferred-{sex}.csv", index=False)
     pd.DataFrame(inventory).to_csv(out / f"pair-support-{sex}.csv", index=False)

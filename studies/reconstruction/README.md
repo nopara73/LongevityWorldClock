@@ -2,6 +2,8 @@
 
 [Results of the hidden measurement tests](results.md) · [Errors by biomarker](by-biomarker.md)
 
+[Factor analysis experiment](factors.md) compares two alternatives for recovering missing correlations. The reconstruction below keeps the original method.
+
 Suppose someone has a urine albumin result and no urine creatinine result. Each possible creatinine reading gives a different albumin-to-creatinine ratio. Every profile must use that person's actual albumin in both places.
 
 We keep one record of what was measured. The model supplies possible completions on demand. Their probabilities add up to one for each person. The same fitted model can represent a research participant whose age we know or someone who submits readings alone. The released clocks still use their published methods.

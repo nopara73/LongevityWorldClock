@@ -47,7 +47,7 @@ class Marginal:
         ]
 
 
-def calibrate(marginals, target, support):
+def calibrate(marginals, target, support, *, completion=complete):
     """Invert correlations after transforming paired normal ranks to empirical readings."""
     coefficients = []
     for marginal in marginals:
@@ -72,7 +72,7 @@ def calibrate(marginals, target, support):
         right = np.where(value >= target, latent, right)
     result = np.where(np.isfinite(target), latent, np.nan)
     np.fill_diagonal(result, 1)
-    return complete(result, support)
+    return completion(result, support)
 
 
 @lru_cache(maxsize=4)

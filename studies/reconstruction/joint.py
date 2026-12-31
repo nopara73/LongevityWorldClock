@@ -9,7 +9,7 @@ from scipy.linalg import solve_triangular
 from scipy.sparse.csgraph import connected_components
 from scipy.special import ndtr, softmax
 
-from lwc.reconstruct import detrend, pairwise
+from lwc.reconstruct import complete, detrend, pairwise
 from lwc.reference_draws import age_parameters
 
 from .profiles import Marginal, calibrate, grid
@@ -109,7 +109,7 @@ class JointModel:
     shared: np.ndarray
 
     @classmethod
-    def fit(cls, frame, values):
+    def fit(cls, frame, values, *, completion=complete):
         """Fit once, retaining distinct protocol columns and their actual overlaps."""
         from .inputs import parents
 
@@ -120,7 +120,7 @@ class JointModel:
             candidates = [i for i, (k, _) in enumerate(values) if parents(wave, k)]
             if candidates and values.iloc[rows, candidates].notna().to_numpy().any():
                 raise ValueError("Fit underlying measurements instead of calculated quantities")
-        return cls._estimate(frame, values)
+        return cls._estimate(frame, values, completion=completion)
 
     @staticmethod
     def _development(frame, values):
@@ -132,7 +132,7 @@ class JointModel:
             raise ValueError("Reference and test participants cannot train the model")
 
     @classmethod
-    def _estimate(cls, frame, values):
+    def _estimate(cls, frame, values, *, completion=complete):
         """Internal estimator also used in isolated reconstruction experiments."""
         if frame.index.has_duplicates or not frame.index.equals(values.index):
             raise ValueError("Duplicate or misaligned training records")
@@ -168,7 +168,9 @@ class JointModel:
         for label in range(components):
             ids = np.flatnonzero(labels == label)
             block = np.ix_(ids, ids)
-            r = calibrate([marginals[i] for i in ids], target[block], support[block])
+            r = calibrate(
+                [marginals[i] for i in ids], target[block], support[block], completion=completion
+            )
             covariance[block] = r * np.outer(sd[ids], sd[ids])
         return cls(
             int(frame.sex.iloc[0]),

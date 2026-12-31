@@ -224,3 +224,47 @@ def test_hiding_a_study_removes_its_other_waves():
     rows = list(study_gaps(p, x, [7]))
     assert len(rows) == 3
     assert all(r["other_studies"] == 0 for r in rows)
+
+
+def test_factors_infer_missing_link_in_a_one_factor_population():
+    from studies.reconstruction.factors import choose, loadings
+
+    amounts = np.array([0.8, 0.7, -0.65, 0.58, 0.53, -0.75, 0.45, 0.71])
+    corr = np.outer(amounts, amounts)
+    np.fill_diagonal(corr, 1.0)
+    corr[0, 1] = corr[1, 0] = np.nan
+    support = np.isfinite(corr).astype(float) * 100
+    rank = choose(corr, support)
+    assert rank == 1
+    z = loadings(corr, support, rank)
+    assert z[0] @ z[1] == pytest.approx(0.56, abs=1e-4)
+    assert np.all(np.sum(z**2, axis=1) <= 1 + 1e-12)
+
+
+def test_age_moments_reproduce_expanded_pair_audit():
+    from studies.reconstruction.checks import report
+    from studies.reconstruction.factors import Trial
+    from studies.reconstruction.stress import pair_results
+
+    p, x = frame()
+    masked = x.copy()
+    masked.iloc[::2, 0] = np.nan
+    masked.iloc[1::2, 1] = np.nan
+    models = Trial()(p, masked)
+    np.testing.assert_allclose(models["reference"].covariance, JointModel.fit(p, masked).covariance)
+    actual = x.iloc[:12, :2].copy()
+    actual.columns = [7, 9]
+    actual.iloc[0, 0] = np.nan
+    ages = np.tile([30, 30, 65.4, 70], 3)
+    for model in models.values():
+        assert model.shared[0, 1] == 0
+        np.linalg.cholesky(model.covariance)
+        draws = predict(model, "A", "A", {}, ages, [], [7, 9])
+        rows = []
+        report(dict(sex=1), [7, 9], actual.to_numpy(), draws.transpose(0, 2, 1), [], rows)
+        fast = list(pair_results(model, 1, "A", "A", ages, actual, [7, 9], [(7, 9)]))
+        assert len(fast) == len(rows) == 2
+        for row, previous in zip(fast, rows, strict=True):
+            assert row["n"] == previous["n"] == 11
+            for key in ("actual", "reconstructed"):
+                assert row[key] == pytest.approx(previous[key], abs=1e-10)
