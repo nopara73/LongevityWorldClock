@@ -2,7 +2,7 @@
 
 [Results of the hidden measurement tests](results.md) · [Errors by biomarker](by-biomarker.md)
 
-[Factor analysis experiment](factors.md) compares two alternatives for recovering missing correlations. The reconstruction below keeps the original method.
+**Selected method for the next clock build.** Use one joint model per sex with empirical measurement distributions. Estimate missing correlations through measurements the studies share. This gave lower error than [factor analysis](factors.md) in both sexes.
 
 Suppose someone has a urine albumin result and no urine creatinine result. Each possible creatinine reading gives a different albumin-to-creatinine ratio. Every profile must use that person's actual albumin in both places.
 

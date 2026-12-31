@@ -12,6 +12,19 @@ We used the [hidden-pair test](results.md#hiding-the-relationship-itself) with t
 
 The error is the absolute difference between measured and estimated correlation, averaged across comparisons in proportion to the number of paired measurements. We also count each distinct biomarker pair once as a separate check. We repeat both calculations after applying the existing biomarker curves to the readings.
 
+## Decision
+
+We kept the reference method. It gave the lowest mean absolute error across 966 distinct pairs in men and 1,110 in women. Giving each pair equal weight led to the same choice.
+
+| Correlations tested | Sex | Reference | Factor analysis | Factors for gaps |
+| --- | --- | ---: | ---: | ---: |
+| Readings | Men | 0.0825 | 0.1115 | 0.1111 |
+| Readings | Women | 0.0846 | 0.1046 | 0.1013 |
+| Curve contributions | Men | 0.1089 | 0.1118 | 0.1114 |
+| Curve contributions | Women | 0.0951 | 0.1019 | 0.1002 |
+
+These tests deliberately removed joint measurements. They quantify how well the methods recover missing relationships. Their effect on individual mortality scores remains untested.
+
 ## Isolating one missing pair
 
 We also removed one specific pairing at a time while leaving the other measurements available. These examples were selected for their large errors in the original experiment. They show where the models differ. Only the full test can tell us how often that happens.
