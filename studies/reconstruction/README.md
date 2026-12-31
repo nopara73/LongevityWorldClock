@@ -4,6 +4,8 @@
 
 [What happens if we pair missing readings the way they occur in real people?](pairing/README.md)
 
+[Can we recover relationships across several missing panels?](simultaneous/README.md)
+
 The new experiment estimates missing quantities even when the participant’s study never offered that test. It preserves the original readings and records which procedure each estimate represents. The tests below document the earlier approach that required procedure-level overlap.
 
 [Results of the hidden measurement tests](results.md) · [Errors by biomarker](by-biomarker.md) · [Uncertainty from missing readings](uncertainty.md)

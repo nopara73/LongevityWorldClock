@@ -1,0 +1,169 @@
+sex,study,mask,donors,participants,with_predictor
+men,Continuous NHANES,body|blood_count|chemistry|urine,4224,25475,25444
+men,Continuous NHANES,pressure|blood_count|glucose|lipids,1942,24594,24592
+men,Continuous NHANES,spirometry|blood_count|vitamins|inflammation,536,24026,24026
+men,Continuous NHANES,grip|blood_count|iron,0,19484,19484
+men,Continuous NHANES,pressure|body|grip|spirometry,0,24660,24523
+men,Continuous NHANES,body|lipids|vitamins,1891,24439,24439
+men,Continuous NHANES,body|glucose|iron|inflammation,490,24567,24567
+men,Continuous NHANES,pressure|urine|inflammation,1183,25228,25210
+men,Continuous NHANES,spirometry|lipids|iron|urine,4242,24622,24622
+men,Continuous NHANES,grip|glucose|vitamins|urine,0,24745,24745
+men,Continuous NHANES,pressure|chemistry|iron|vitamins,1949,24481,24481
+men,Continuous NHANES,grip|lipids|chemistry|inflammation,0,24326,24326
+men,Continuous NHANES,spirometry|glucose|chemistry,1939,24344,24344
+men,III,body|blood_count|chemistry|urine,0,7985,7984
+men,III,pressure|blood_count|glucose|lipids,1647,7792,7791
+men,III,spirometry|blood_count|vitamins|inflammation,0,7759,7759
+men,III,blood_count|iron|reaction,0,7669,7669
+men,III,pressure|body|spirometry,0,7873,7850
+men,III,body|lipids|vitamins|reaction,0,7775,7775
+men,III,body|glucose|iron|inflammation,0,7779,7779
+men,III,pressure|urine|inflammation|reaction,0,7807,7798
+men,III,spirometry|lipids|iron|urine,0,7967,7965
+men,III,glucose|vitamins|urine,1782,7777,7777
+men,III,pressure|chemistry|iron|vitamins,2418,7725,7725
+men,III,lipids|chemistry|inflammation,8768,7508,7508
+men,III,spirometry|glucose|chemistry|reaction,0,7811,7811
+men,I-1971,body|blood_count|chemistry,4377,5740,5471
+men,I-1971,pressure|blood_count,12896,3090,3090
+men,I-1971,blood_count|iron,7349,3926,3926
+men,I-1971,pressure|body,4566,3122,3104
+men,I-1971,body|iron,4490,3966,3965
+men,I-1971,pressure|chemistry|iron,6953,5388,5388
+men,II-1976,body|blood_count|chemistry,4377,5567,5567
+men,II-1976,pressure|blood_count|lipids,12724,5567,5567
+men,II-1976,blood_count|vitamins,7352,1023,1023
+men,II-1976,blood_count|iron,7349,5466,5466
+men,II-1976,pressure|body,4566,5596,5553
+men,II-1976,body|lipids|vitamins,1891,4501,4501
+men,II-1976,body|iron,4490,5454,5454
+men,II-1976,lipids|iron,7347,4246,4246
+men,II-1976,pressure|chemistry|iron|vitamins,4367,5493,5493
+men,II-1976,lipids|chemistry,16906,4212,4212
+men,CRELES,body|chemistry,4434,779,779
+men,CRELES,pressure|glucose|lipids,3622,1814,1814
+men,CRELES,spirometry|inflammation,3733,560,560
+men,CRELES,pressure|body|grip|spirometry,0,1866,1800
+men,CRELES,body|lipids,4466,1795,1795
+men,CRELES,body|glucose|inflammation,493,1816,1816
+men,CRELES,pressure|inflammation,9302,1548,1548
+men,CRELES,spirometry|lipids,8245,722,722
+men,CRELES,grip|glucose,0,1770,1770
+men,CRELES,pressure|chemistry,15890,774,774
+men,CRELES,grip|lipids|chemistry|inflammation,0,1813,1813
+men,CRELES,spirometry|glucose|chemistry,1939,787,787
+men,MUSIC-2003,blood_count|chemistry,13598,670,670
+men,MUSIC-2003,blood_count|lipids,13663,655,655
+men,MUSIC-2003,lipids|chemistry,16906,658,658
+men,Nomura-2014,body|chemistry,4434,644,644
+men,Nomura-2014,pressure|glucose|lipids,3622,644,644
+men,Nomura-2014,pressure|body,4566,644,644
+men,Nomura-2014,body|lipids,4466,644,644
+men,Nomura-2014,body|glucose,1950,644,644
+men,Nomura-2014,pressure|chemistry,15890,644,644
+men,Nomura-2014,lipids|chemistry,16906,644,644
+men,Nomura-2014,glucose|chemistry,3861,644,644
+men,Hidaka-1993,glucose|lipids,3851,453,453
+men,Hidaka-1993,lipids|chemistry,16906,453,453
+men,Hidaka-1993,glucose|chemistry,3861,453,453
+men,EDOC,body|grip,0,390,0
+men,Utano-PD,chemistry|inflammation,10045,99,0
+men,KOMPAS,grip|iron,0,92,82
+men,KOMPAS,grip|vitamins,0,82,82
+men,KOMPAS,iron|vitamins,4639,82,82
+men,Rink,body|grip,0,90,0
+men,Wuhan,blood_count|chemistry,13598,68,0
+men,Boston-MIMIC,blood_count|chemistry,13598,30,6
+men,Boston-MIMIC,blood_count|glucose|lipids,3818,7,7
+men,Boston-MIMIC,blood_count|inflammation,10068,1,1
+men,Boston-MIMIC,blood_count|iron,7349,2,2
+men,Boston-MIMIC,glucose|iron|inflammation,1693,2,2
+men,Boston-MIMIC,chemistry|iron,7314,2,2
+men,Boston-MIMIC,lipids|chemistry|inflammation,10028,2,2
+men,Boston-MIMIC,glucose|chemistry,3861,7,7
+men,Surgery,body|grip,0,42,0
+women,Continuous NHANES,body|blood_count|chemistry|urine,2597,27322,27182
+women,Continuous NHANES,pressure|blood_count|glucose|lipids,1298,26301,26299
+women,Continuous NHANES,spirometry|blood_count|vitamins|inflammation,1107,25684,25684
+women,Continuous NHANES,grip|blood_count|iron,0,24319,24319
+women,Continuous NHANES,pressure|body|grip|spirometry,0,25439,25256
+women,Continuous NHANES,body|lipids|vitamins,1078,26150,26150
+women,Continuous NHANES,body|glucose|iron|inflammation,831,26281,26281
+women,Continuous NHANES,pressure|urine|inflammation,2042,26652,26636
+women,Continuous NHANES,spirometry|lipids|iron|urine,1226,26232,26232
+women,Continuous NHANES,grip|glucose|vitamins|urine,0,26447,26447
+women,Continuous NHANES,pressure|chemistry|iron|vitamins,2537,26124,26124
+women,Continuous NHANES,grip|lipids|chemistry|inflammation,0,25872,25872
+women,Continuous NHANES,spirometry|glucose|chemistry,1268,25912,25912
+women,III,body|blood_count|chemistry|urine,0,9056,9050
+women,III,pressure|blood_count|glucose|lipids,1795,8773,8773
+women,III,spirometry|blood_count|vitamins|inflammation,0,8766,8766
+women,III,blood_count|iron,4684,8587,8587
+women,III,pressure|body|spirometry,0,8965,8924
+women,III,body|lipids|vitamins,0,8739,8739
+women,III,body|glucose|iron|inflammation,0,8764,8764
+women,III,pressure|urine|inflammation,8451,8660,8656
+women,III,spirometry|lipids|iron|urine,0,9005,9005
+women,III,glucose|vitamins|urine,1370,8777,8777
+women,III,pressure|chemistry|iron|vitamins,2900,8746,8746
+women,III,lipids|chemistry|inflammation,4306,8523,8523
+women,III,spirometry|glucose|chemistry,0,8726,8726
+women,I-1971,body|blood_count|chemistry,2714,8474,8013
+women,I-1971,pressure|blood_count,13985,3632,3632
+women,I-1971,blood_count|iron,10034,6039,6039
+women,I-1971,pressure|body,5048,3674,3651
+women,I-1971,body|iron,4976,6108,6107
+women,I-1971,pressure|chemistry|iron,7069,7851,7851
+women,II-1976,body|blood_count|chemistry,2714,6191,6191
+women,II-1976,pressure|blood_count|glucose|lipids,3093,6187,6187
+women,II-1976,blood_count|vitamins,7153,995,995
+women,II-1976,blood_count|iron,10034,6066,6066
+women,II-1976,pressure|body,5048,6193,6123
+women,II-1976,body|lipids|vitamins,1078,5505,5505
+women,II-1976,body|glucose|iron,2190,6074,6074
+women,II-1976,lipids|iron,3432,5310,5310
+women,II-1976,glucose|vitamins,2551,337,337
+women,II-1976,pressure|chemistry|iron|vitamins,5437,6105,6105
+women,II-1976,lipids|chemistry,7333,5270,5270
+women,II-1976,glucose|chemistry,3375,2042,2042
+women,CRELES,body|chemistry,2718,882,882
+women,CRELES,pressure|glucose|lipids,3104,2480,2479
+women,CRELES,spirometry|inflammation,4680,661,661
+women,CRELES,pressure|body|grip|spirometry,0,2582,2459
+women,CRELES,body|lipids,1232,2462,2462
+women,CRELES,body|glucose|inflammation,836,2474,2474
+women,CRELES,pressure|inflammation,10669,2251,2251
+women,CRELES,spirometry|lipids,3073,786,786
+women,CRELES,grip|glucose,0,2396,2396
+women,CRELES,pressure|chemistry,14834,877,877
+women,CRELES,grip|lipids|chemistry|inflammation,0,2479,2479
+women,CRELES,spirometry|glucose|chemistry,1268,893,893
+women,Nomura-2014,body|chemistry,2718,831,831
+women,Nomura-2014,pressure|glucose|lipids,3104,831,831
+women,Nomura-2014,pressure|body,5048,831,831
+women,Nomura-2014,body|lipids,1232,831,831
+women,Nomura-2014,body|glucose,2203,831,831
+women,Nomura-2014,pressure|chemistry,14834,831,831
+women,Nomura-2014,lipids|chemistry,7333,831,831
+women,Nomura-2014,glucose|chemistry,3375,831,831
+women,Shinshu-IMPACT,body|blood_count,4995,696,0
+women,EDOC,body|grip,0,653,0
+women,Hidaka-1993,glucose|lipids,3366,635,635
+women,Hidaka-1993,lipids|chemistry,7333,635,635
+women,Hidaka-1993,glucose|chemistry,3375,635,635
+women,MUSIC-2003,body|blood_count|chemistry,2714,246,236
+women,MUSIC-2003,blood_count|lipids,5714,236,236
+women,MUSIC-2003,body|lipids,1232,236,236
+women,MUSIC-2003,lipids|chemistry,7333,236,236
+women,Goiania-2008,pressure|body,5048,237,0
+women,Utano-PD,chemistry|inflammation,10840,147,0
+women,KOMPAS,grip|iron,0,94,80
+women,KOMPAS,grip|vitamins,0,80,80
+women,KOMPAS,iron|vitamins,5909,81,80
+women,Wuhan,blood_count|chemistry,12623,58,0
+women,Boston-MIMIC,blood_count|chemistry,12623,15,0
+women,Boston-MIMIC,blood_count|glucose,4370,2,2
+women,Boston-MIMIC,glucose|chemistry,3375,2,2
+women,Surgery,body|grip,0,34,0
+women,Flanders-HD,body|grip,0,33,0
