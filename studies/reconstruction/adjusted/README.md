@@ -146,6 +146,10 @@ The [results](consistency.csv) give the standard error from simulation separatel
 
 The visible tests tell us more about the hidden tests than the reconstruction picks up. Among people with the lowest partial age estimates, most hidden readings scored better than predicted. Among those with the highest estimates, almost all scored worse. [See which measurements explain the gap](gaps.md).
 
+### Can we predict the missing readings more accurately?
+
+We compared [four ways to reconstruct the same records](four-way.md). We chose the most promising alternative using the later survey waves and checked it in a separate group of 4,195 people.
+
 ## Reproduce
 
 Use the [private study inputs](../README.md#reproduce-the-checks) with one BLAS thread. Keep all participant files private. Use separate directories for the [original build](../transfer/README.md#reproduce-the-database-and-checks), the adjusted database and the diagnostic. The database stores the pairing decision, number of missing inputs and usable donor count per participant in `pairing.parquet`.
