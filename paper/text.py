@@ -158,8 +158,6 @@ def readme(info, study, *, guide_site=None, steps_list=STEPS):
         )
     for first, end in zip(GROUPS, [*list(GROUPS)[1:], len(steps) + 1], strict=True):
         parts.append("### " + GROUPS[first])
-        if first == NUMBER["model"]:
-            parts.append("Both clocks require every biomarker and every input to pass Step 14.")
         parts.append("\n".join(steps[first - 1 : end - 1]))
     parts.append(INDIVIDUALIZATION)
     return "\n\n".join(parts) + "\n"
@@ -190,14 +188,16 @@ def selection_readme(original, result, site, study):
             )
         lines[i] = f"{step}. [{title}](docs/{slug}.md)<br>{description}"
     pos = lines.index("### " + GROUPS[NUMBER["model"]]) + 2
-    if not lines[pos].startswith("Both clocks require"):
+    if lines[pos].startswith(("Both clocks require", "The equations above and Steps 15–22")):
+        del lines[pos : pos + 2]
+    if not lines[pos].startswith("15. ["):
         raise ValueError("Check the boundary between screening and clock fitting")
-    lines[pos] = (
-        "Both clocks require every biomarker and every input to pass Step 14. "
+    lines[pos:pos] = [
         f"The equations above and Steps 15–22 use the [{tag} results]"
         f"(https://github.com/nopara73/LongevityWorldClock/tree/{tag}). "
-        "The [updated screening](research/selection/README.md) stops at Step 14."
-    )
+        "The [updated screening](research/selection/README.md) stops at Step 14.",
+        "",
+    ]
     return "\n".join(lines) + "\n"
 
 

@@ -139,9 +139,7 @@ Just point your clanker at this repository, tell it what you’d change and let 
         path = f"docs/{STEPS[i - 1][1]}.md"
         assert f"]({path})" in blocks[end + 2]
         assert pages[path].startswith("# " + STEPS[i - 1][0])
-    assert tail[-3] == "### How do we build the clock?"
-    assert tail[-2] == "Both clocks require every biomarker and every input to pass Step 14."
-    tail = tail[:-2] + tail[-1:]
+    assert tail[-2] == "### How do we build the clock?"
     assert tail[::2] == [f"### {label}" for label in GROUPS.values()]
     assert [int(group.split(".", 1)[0]) for group in tail[1::2]] == [1, 3, 9, 11, 15]
     steps = [line for group in tail[1::2] for line in group.splitlines()]
