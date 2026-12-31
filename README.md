@@ -1,6 +1,6 @@
 # Longevity World Clock (LWC)
 
-Status: Seeking Feedback · [Download Paper (PDF, v2026-12-31.3)](https://github.com/nopara73/LongevityWorldClock/releases/download/v2026-12-31.3/Longevity-World-Clock.pdf) · [Open Calculator](https://nopara73.github.io/LongevityWorldClock/) · [Interactive Guide](https://nopara73.github.io/LongevityWorldClock/curves/#guide)
+Status: Seeking Feedback · [Download Paper (PDF, v2026-12-31.4)](https://github.com/nopara73/LongevityWorldClock/releases/download/v2026-12-31.4/Longevity-World-Clock.pdf) · [Open Calculator](https://nopara73.github.io/LongevityWorldClock/) · [Interactive Guide](https://nopara73.github.io/LongevityWorldClock/curves/#guide)
 
 ## Abstract
 
@@ -159,8 +159,6 @@ Whereas most biological aging clocks start with the biomarkers available in a pa
 14. [Eliminate unreliable measurements](docs/repeatability.md)<br>If your health hasn’t changed, your biological age shouldn’t either. [53 biomarkers](https://nopara73.github.io/LongevityWorldClock/curves/#step-14/kept) remain.
 
 ### How do we build the clock?
-
-Both clocks require every biomarker and every input to pass Step 14.
 
 15. [Compare ways to combine the mortality curves](docs/model.md)
 16. [Estimate the contributions of missing readings](docs/missing.md)
