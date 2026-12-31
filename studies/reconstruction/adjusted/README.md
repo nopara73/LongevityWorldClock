@@ -118,6 +118,30 @@ In the separate audit group with adjusted pairing, the 35 to under 45 band shift
 
 The [results](reveal.csv) include the slope from regressing the more complete estimate on the partial estimate. A slope of one would preserve differences on average. The [calculation](../reveal.py) gives each person equal weight. Pointwise 95% intervals use paired changes and account for the two sampling units in each of 30 NHANES strata across both waves. They hold the reconstruction, masks and equations fixed. The audit group and sample tenths are descriptive only.
 
+## What if the model supplies the missing readings?
+
+Suppose a partial record gives you an estimated age of 40. We can fill in the missing panels with one set of readings the model considers plausible and ask for your age again. Some sets will make you younger and others older. If the model is internally consistent, the answers should average back to 40.
+
+We tried this on the same 9,942 people. We revealed exactly the readings we had hidden, first using simulated values and then using the real results. We left all other gaps in place. Each time we estimated the remaining measurements again, without supplying the person's age.
+
+![Mean changes after simulated and real readings by partial age estimate for men and women](consistency.png)
+
+The bars show pointwise 95% intervals for each mean change. Groups include their lower boundary and exclude their upper boundary.
+
+**Simulated readings barely moved the group averages.** For partial estimates from 35 to under 45, the model predicted a change of +0.10 years in men and +0.03 in women. The real changes were −2.64 and −2.92 years. The difference between real and simulated changes was −2.75 years in men (95% CI −3.57 to −1.92) and −2.95 in women (−4.14 to −1.76).
+
+Across all partial estimates below 80, a ten-year gap stayed about ten years with simulated readings. Real readings widened it to 11.2 years for men and 10.9 for women. The reconstruction is close to internally consistent on this check. It still misses how actual readings vary with the partial estimate. This comparison cannot tell us which measurements explain the difference.
+
+The main group used the original joint estimates throughout. We repeated the experiment on 4,195 people who qualified for adjusted pairing with their more complete records. In the 35 to under 45 group, simulated readings changed the mean by +0.04 years in men and −0.08 in women. Real readings changed it by −3.07 and −1.95 years.
+
+### How we checked the averages
+
+We replayed the original profiles and verified their scores. For each person we sampled four independent sets of 16 profiles across the applicable possibilities. Readings from a single profile stayed together. Each simulated submission carried equal weight. The sampling was for this experiment alone.
+
+For each submission we recomputed the distribution of possible ages from the submitted readings. We sampled one of its 16 equally likely age groups and averaged the ages of its usable profiles. If a random profile among the group's 128 possibilities was unusable, we evaluated all 2,048 possibilities instead. This gives groups with fewer usable profiles proportionally less influence when sampling. The expected answer equals the full calculation.
+
+The [results](consistency.csv) give the standard error from simulation separately. To check for individual shifts that cancel out across people, we multiplied each person's shifts from different repeats and averaged those products. This estimates the mean squared shift without counting simulation noise as a systematic change. Its square root was 0.29 years for men and 0.45 for women in the main group. We left it blank for groups where simulation noise made the estimate negative. The [code](../consistency.py) uses the same age reference throughout.
+
 ## Reproduce
 
 Use the [private study inputs](../README.md#reproduce-the-checks) with one BLAS thread. Keep all participant files private. Use separate directories for the [original build](../transfer/README.md#reproduce-the-database-and-checks), the adjusted database and the diagnostic. The database stores the pairing decision, number of missing inputs and usable donor count per participant in `pairing.parquet`.
@@ -128,6 +152,7 @@ python -m studies.reconstruction.transfer_report $out $report
 python -m studies.reconstruction.pairing_audit $original $out $report
 python -m studies.reconstruction.age_bias $out $original $private $report
 python -m studies.reconstruction.reveal $out $private $report
+python -m studies.reconstruction.consistency $out $private $report
 ```
 
 The [panel checks](../transfer_check.py) use the [same error measures](../transfer/README.md#reading-the-results) as the original experiment. The [age diagnostic](../age_bias.py) reads the frozen equations. It never fits a clock or reads individual mortality outcomes.

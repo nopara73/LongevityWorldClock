@@ -8,6 +8,7 @@ import pytest
 
 from lwc.combined import SIDES, instrument, scale, score
 from lwc.reference_map import AGES
+from studies.reconstruction import consistency
 from studies.reconstruction.age_bias import (
     conceal,
     fixed_scores,
@@ -16,10 +17,82 @@ from studies.reconstruction.age_bias import (
     ticks,
     years,
 )
+from studies.reconstruction.consistency import DRAWS, STEPS, estimates, outer_indices, reveal_frames
 from studies.reconstruction.profiles import Marginal
 from studies.reconstruction.reveal import margin, summaries
 from studies.reconstruction.unified import Transfer
 from studies.reconstruction.validation import published
+
+
+def test_simulated_reveal_preserves_real_values_and_natural_gaps():
+    x = pd.DataFrame({9: [50, 70], 108: np.nan, 1022: np.nan, 53: np.nan})
+    reveal = x.isna()
+    reveal[53] = False
+    v = np.full((2, 2, 4), np.nan)
+    v[:, :, 1:3] = [[[5, 40], [8, 30]], [[4, 20], [7, 50]]]
+    result = reveal_frames(x, reveal, v)
+    assert result[9].tolist() == [50, 50, 70, 70]
+    assert result[53].isna().all()
+    np.testing.assert_array_equal(result[[108, 1022]], v[:, :, 1:3].reshape(-1, 2))
+    v[0, 0, -1] = 40
+    with pytest.raises(ValueError, match="disclosure"):
+        reveal_frames(x, reveal, v)
+
+
+def test_draws_preserve_joint_rows_and_ignore_inapplicable_profiles():
+    valid = np.zeros((2, STEPS * 2), bool)
+    valid[0, ::2] = True
+    valid[1, 3] = True
+    idx = outer_indices(valid, np.random.default_rng(3))
+    np.testing.assert_array_equal(idx[0], np.tile(np.arange(0, STEPS * 2, 2), DRAWS // STEPS))
+    assert (idx[1] == 3).all()
+    with pytest.raises(ValueError, match="comparable"):
+        outer_indices(~np.ones_like(valid), np.random.default_rng(4))
+
+
+def test_opposite_individual_shifts_do_not_cancel_in_consistency_check():
+    partial = np.array([39.0, 41.0])
+    real = partial - 1
+    ghosts = partial[:, None] + np.array([[2.0, 2.0], [-2.0, -2.0]])
+    row = next(estimates(partial, real, ghosts))
+    assert row["simulated_change"] == 0
+    assert row["individual_rms"] == 2
+    assert row["real_minus_simulated"] == -1
+    ghosts[0] = [38.0, 40.0]
+    # The two independent shifts multiply to -1 for one person, 4 for the other.
+    assert next(estimates(partial, real, ghosts))["individual_mean_square"] == 1.5
+
+
+def test_partial_age_blocks_integrate_to_the_full_grid(monkeypatch):
+    # Exhaustively enumerate the probes on a small grid. The high-score
+    # block has just one usable profile, the other three have four each.
+    n = 4
+    monkeypatch.setattr(consistency, "STEPS", n)
+    monkeypatch.setattr(consistency, "NODES", n)
+    clock = instrument("women")
+    locked = scale(clock)
+    grid = np.repeat(np.linspace(*ticks(locked)[[0, -1]], n)[:, None], n, axis=1)
+    grid[-1, 1:] = np.nan
+    probes = iter([np.repeat(np.arange(n), n), np.tile(np.arange(n), n)])
+
+    class Enumerate:
+        def integers(self, high, size):
+            assert high == n and size == n**2
+            return next(probes)
+
+    def block(*args, positions):
+        return grid[positions], None
+
+    def full(model, train, donors, proc, raw, clock):
+        return np.tile(grid.ravel(), (len(proc), 1)), None
+
+    monkeypatch.setattr(consistency, "reconstruct", block)
+    monkeypatch.setattr(consistency, "personal", full)
+    monkeypatch.setattr(consistency, "possible_ages", lambda *args: np.zeros((n * n, n)))
+    proc = pd.DataFrame(dict(exam_age=np.zeros(n * n)))
+    scores, exact = consistency.predict(None, proc, None, proc, proc, clock, Enumerate())
+    assert exact == n - 1
+    assert np.mean(scores) == pytest.approx(np.nanmean(years(locked, grid)))
 
 
 def test_reveal_selects_by_partial_result_and_keeps_extreme_reveals():
@@ -122,6 +195,16 @@ def test_public_diagnostics_reconcile_to_the_database():
     evidence = pd.read_csv(folder / "support.csv")
     routes = pd.read_csv(folder / "routes.csv")
     samples = pd.read_csv(folder / "samples.csv").set_index("sex")
+    labels = ["sex", "sample", "group"]
+    real = pd.read_csv(folder / "reveal.csv").set_index(labels)
+    simulated = pd.read_csv(folder / "consistency.csv").set_index(labels)
+    pd.testing.assert_index_equal(real.index, simulated.index)
+    assert simulated.people.equals(real.people)
+    assert simulated.simulations.eq(DRAWS * real.people).all()
+    np.testing.assert_allclose(simulated.real_change, real.change)
+    np.testing.assert_allclose(
+        simulated.real_minus_simulated, real.change - simulated.simulated_change, atol=1e-6
+    )
     years = pd.read_csv(folder / "years.csv")
     results = pd.read_csv(folder / "summary.csv").query("study=='All' and panel=='All'")
     assert people.people.eq(people.adjusted + people.unnecessary + people.fallback).all()

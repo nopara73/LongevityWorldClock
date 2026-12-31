@@ -39,10 +39,10 @@ def margin(design, influence):
     return t.ppf(0.975, len(differences)) * np.linalg.norm(differences)
 
 
-def summaries(partial, restored, design=None):
+def bands(partial):
     """The grouping variable must never depend on the revealed measurements."""
     low, high = np.quantile(partial, [0.1, 0.9])
-    groups = {
+    return {
         "all": np.ones(len(partial), bool),
         "rounds to 40": (partial >= 39.5) & (partial < 40.5),
         "lowest tenth": partial <= low,
@@ -54,7 +54,10 @@ def summaries(partial, restored, design=None):
         },
         "85 or more": partial >= 85,
     }
-    for name, take in groups.items():
+
+
+def summaries(partial, restored, design=None):
+    for name, take in bands(partial).items():
         x, y = partial[take], restored[take]
         if not len(x):
             continue
