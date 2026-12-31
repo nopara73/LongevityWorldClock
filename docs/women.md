@@ -6,52 +6,52 @@ The [calculator](https://nopara73.github.io/LongevityWorldClock/?sex=women) uses
 
 | Measurement | Example | Unit |
 | --- | ---: | ---: |
-| Glycated hemoglobin | 5.4 | % |
-| Serum albumin | 4.3 | g/dL |
-| Alkaline phosphatase | 76 | U/L |
-| Mid-upper arm circumference | 28 | cm |
-| Total bilirubin | 0.6 | mg/dL |
-| Blood urea nitrogen | 16 | mg/dL |
-| Serum C-peptide | 0.7 | nmol/L |
-| Serum chloride | 103 | mmol/L |
-| Serum creatinine | 0.74 | mg/dL |
-| C-reactive protein | 1.2 | mg/L |
 | Mean seated diastolic pressure | 76 | mmHg |
-| Ferritin | 52 | ng/mL |
-| Baseline FEV1 | 2.65 | L |
-| Serum folate | 26 | nmol/L |
-| Fasting plasma glucose | 92 | mg/dL |
-| Baseline forced vital capacity | 3.3 | L |
-| Gamma-glutamyltransferase | 24 | U/L |
-| Random blood glucose | 104 | mg/dL |
-| Maximum handgrip strength | 31 | kgf |
-| Hemoglobin | 13.4 | g/dL |
-| Hematocrit | 40 | % |
-| Total blood homocysteine | 10 | µmol/L |
-| HDL cholesterol | 53 | mg/dL |
 | Standing height | 165 | cm |
 | Hip circumference | 98 | cm |
-| Fasting insulin | 9 | µIU/mL |
-| Serum iron | 90 | µg/dL |
-| Lymphocyte percentage | 30 | % |
-| Absolute lymphocyte count | 1.8 | 10³/µL |
+| Mid-thigh circumference | 51 | cm |
+| Mid-upper arm circumference | 28 | cm |
+| Triceps skinfold | 20 | mm |
+| Maximum handgrip strength | 31 | kgf |
+| Baseline FEV1 | 2.65 | L |
+| Baseline forced vital capacity | 3.3 | L |
 | Baseline peak expiratory flow | 385 | L/min |
-| Phosphorus | 3.5 | mg/dL |
-| Platelet count | 248 | 10³/µL |
-| Serum potassium | 4.2 | mmol/L |
+| Hemoglobin | 13.4 | g/dL |
+| Hematocrit | 40 | % |
 | Red cell count | 4.46 | million/µL |
 | Red cell distribution width (RDW-CV) | 13.3 | % |
+| White blood cell count | 6 | 10³/µL |
+| Absolute lymphocyte count | 1.8 | 10³/µL |
+| Lymphocyte percentage | 30 | % |
+| Platelet count | 248 | 10³/µL |
+| Random blood glucose | 104 | mg/dL |
 | Serum triglycerides without a fasting requirement | 133 | mg/dL |
-| Fasting triglycerides | 115 | mg/dL |
-| Mid-thigh circumference | 51 | cm |
-| Total iron-binding capacity | 300 | µg/dL |
-| Total serum protein | 7 | g/dL |
-| Triceps skinfold | 20 | mm |
+| HDL cholesterol | 53 | mg/dL |
+| Serum creatinine | 0.74 | mg/dL |
+| Blood urea nitrogen | 16 | mg/dL |
 | Serum uric acid | 5.8 | mg/dL |
+| Serum albumin | 4.3 | g/dL |
+| Total serum protein | 7 | g/dL |
+| Alkaline phosphatase | 76 | U/L |
+| Gamma-glutamyltransferase | 24 | U/L |
+| Total bilirubin | 0.6 | mg/dL |
+| Serum chloride | 103 | mmol/L |
+| Serum potassium | 4.2 | mmol/L |
+| Phosphorus | 3.5 | mg/dL |
+| Serum iron | 90 | µg/dL |
+| Total iron-binding capacity | 300 | µg/dL |
+| Ferritin | 52 | ng/mL |
+| Serum folate | 26 | nmol/L |
+| Total 25-hydroxyvitamin D | 72 | nmol/L |
+| Total blood homocysteine | 10 | µmol/L |
+| C-reactive protein | 1.2 | mg/L |
+| Glycated hemoglobin | 5.4 | % |
+| Serum C-peptide | 0.7 | nmol/L |
+| Fasting plasma glucose | 92 | mg/dL |
+| Fasting insulin | 9 | µIU/mL |
+| Fasting triglycerides | 115 | mg/dL |
 | Spot urine albumin | 6 | mg/L |
 | Spot urine creatinine | 125 | mg/dL |
-| Total 25-hydroxyvitamin D | 72 | nmol/L |
-| White blood cell count | 6 | 10³/µL |
 
 ## Calculated values
 
@@ -124,60 +124,65 @@ The contributions sum to **0.043998**. See [how we handle missing readings](miss
 
 The [reference table](../studies/scoring/women.json) gives 19.5325 years at a score of 0.0435 and 19.6463 years at 0.0440. Our example lies 99.5% of the way between them. Interpolating gives **19.6 reference years**. [How we built the table](years.md)
 
+The list $\mathbf{x}$ contains each reading once. Function $g_i$ uses the readings it needs to [calculate](#calculated-values) the contribution in row $i$ of the [curve table](#how-the-curves-add-up).
+
 ```math
-\underbrace{\mathrm{LWC}_{\mathrm{women}}}_{\substack{\text{Biological age}\\\text{in years}}}
+\begin{gathered}
+\underbrace{\mathrm{LWC}_{\mathrm{women}}(\mathbf{x})}_{\substack{\text{Biological age}\\\text{in years}}}
 = 18 + \int_{18}^{\infty} \widehat{F}_{\mathrm{women},a}\!\left(
+\sum_{i=1}^{48} g_i(\mathbf{x})
+\right)\,\mathrm{d}a \\[10pt]
+\mathbf{x} = \left[
 \begin{aligned}
-&g_{1}(\text{🩺}\enspace\text{Mean seated diastolic pressure}) \\
-{}+{}&g_{2}(\text{📏}\enspace\text{Hip circumference}) \\
-{}+{}&g_{3}(\text{📏}\enspace\text{Mid-upper arm circumference}) \\
-{}+{}&g_{4}(\text{📏}\enspace\text{Mid-thigh circumference}) \\
-{}+{}&g_{48}(\text{📏}\enspace\text{Body adiposity index}) \\
-{}+{}&g_{34}(\text{🗜️}\enspace\text{Triceps skinfold}) \\
-{}+{}&g_{47}(\text{📏}\enspace\text{🗜️}\enspace\text{Mid-arm muscle circumference}) \\
-{}+{}&g_{5}(\text{✊}\enspace\text{Maximum handgrip strength}) \\
-{}+{}&g_{6}(\text{💨}\enspace\text{Forced expiratory volume in one second}) \\
-{}+{}&g_{7}(\text{💨}\enspace\text{Forced vital capacity}) \\
-{}+{}&g_{8}(\text{💨}\enspace\text{Baseline peak expiratory flow}) \\
-{}+{}&g_{9}(\text{🩸}\enspace\text{Fasting plasma glucose}) \\
-{}+{}&g_{10}(\text{🩸}\enspace\text{Glycated hemoglobin}) \\
-{}+{}&g_{11}(\text{🩸}\enspace\text{HDL cholesterol}) \\
-{}+{}&g_{12}(\text{🩸}\enspace\text{Hemoglobin}) \\
-{}+{}&g_{13}(\text{🩸}\enspace\text{Hematocrit}) \\
-{}+{}&g_{14}(\text{🩸}\enspace\text{Red cell count}) \\
-{}+{}&g_{15}(\text{🩸}\enspace\text{Red cell distribution width (CV)}) \\
-{}+{}&g_{16}(\text{🩸}\enspace\text{Platelet count}) \\
-{}+{}&g_{17}(\text{🩸}\enspace\text{White blood cell count}) \\
-{}+{}&g_{18}(\text{🩸}\enspace\text{Serum creatinine}) \\
-{}+{}&g_{19}(\text{🩸}\enspace\text{Blood urea nitrogen}) \\
-{}+{}&g_{20}(\text{🩸}\enspace\text{Serum potassium}) \\
-{}+{}&g_{21}(\text{🩸}\enspace\text{Serum chloride}) \\
-{}+{}&g_{23}(\text{🩸}\enspace\text{Alkaline phosphatase}) \\
-{}+{}&g_{24}(\text{🩸}\enspace\text{Total bilirubin}) \\
-{}+{}&g_{25}(\text{🩸}\enspace\text{Serum albumin}) \\
-{}+{}&g_{26}(\text{🩸}\enspace\text{Total serum protein}) \\
-{}+{}&g_{27}(\text{🩸}\enspace\text{Gamma-glutamyltransferase}) \\
-{}+{}&g_{28}(\text{🩸}\enspace\text{Ferritin}) \\
-{}+{}&g_{29}(\text{🩸}\enspace\text{Serum iron}) \\
-{}+{}&g_{30}(\text{🩸}\enspace\text{Total iron-binding capacity}) \\
-{}+{}&g_{31}(\text{🩸}\enspace\text{Transferrin saturation}) \\
-{}+{}&g_{32}(\text{🩸}\enspace\text{Total 25-hydroxyvitamin D}) \\
-{}+{}&g_{33}(\text{🩸}\enspace\text{Serum folate}) \\
-{}+{}&g_{35}(\text{🩸}\enspace\text{Serum C-peptide}) \\
-{}+{}&g_{36}(\text{🩸}\enspace\text{Phosphorus}) \\
-{}+{}&g_{37}(\text{🩸}\enspace\text{Serum uric acid}) \\
-{}+{}&g_{38}(\text{🩸}\enspace\text{Fasting insulin}) \\
-{}+{}&g_{39}(\text{🩸}\enspace\text{Random blood glucose}) \\
-{}+{}&g_{40}(\text{🩸}\enspace\text{Total blood homocysteine}) \\
-{}+{}&g_{41}(\text{🩸}\enspace\text{Absolute lymphocyte count}) \\
-{}+{}&g_{42}(\text{🩸}\enspace\text{Lymphocyte percentage}) \\
-{}+{}&g_{43}(\text{🩸}\enspace\text{C-reactive protein}) \\
-{}+{}&g_{44}(\text{🩸}\enspace\text{Random serum triglycerides}) \\
-{}+{}&g_{46}(\text{🩸}\enspace\text{VLDL cholesterol estimated from fasting triglycerides}) \\
-{}+{}&g_{22}(\text{🧪}\enspace\text{Spot urine albumin-to-creatinine ratio}) \\
-{}+{}&g_{45}(\text{🧪}\enspace\text{Spot urine albumin})
+\text{🩺}&\enspace\text{Mean seated diastolic pressure} \\[5pt]
+\text{📏}&\enspace\text{Standing height} \\
+\text{📏}&\enspace\text{Hip circumference} \\
+\text{📏}&\enspace\text{Mid-thigh circumference} \\
+\text{📏}&\enspace\text{Mid-upper arm circumference} \\[5pt]
+\text{🗜️}&\enspace\text{Triceps skinfold} \\[5pt]
+\text{✊}&\enspace\text{Maximum handgrip strength} \\[5pt]
+\text{💨}&\enspace\text{Baseline FEV1} \\
+\text{💨}&\enspace\text{Baseline forced vital capacity} \\
+\text{💨}&\enspace\text{Baseline peak expiratory flow} \\[5pt]
+\text{🩸}&\enspace\text{Hemoglobin} \\
+\text{🩸}&\enspace\text{Hematocrit} \\
+\text{🩸}&\enspace\text{Red cell count} \\
+\text{🩸}&\enspace\text{Red cell distribution width (RDW-CV)} \\
+\text{🩸}&\enspace\text{White blood cell count} \\
+\text{🩸}&\enspace\text{Absolute lymphocyte count} \\
+\text{🩸}&\enspace\text{Lymphocyte percentage} \\
+\text{🩸}&\enspace\text{Platelet count} \\
+\text{🩸}&\enspace\text{Random blood glucose} \\
+\text{🩸}&\enspace\text{Serum triglycerides without a fasting requirement} \\
+\text{🩸}&\enspace\text{HDL cholesterol} \\
+\text{🩸}&\enspace\text{Serum creatinine} \\
+\text{🩸}&\enspace\text{Blood urea nitrogen} \\
+\text{🩸}&\enspace\text{Serum uric acid} \\
+\text{🩸}&\enspace\text{Serum albumin} \\
+\text{🩸}&\enspace\text{Total serum protein} \\
+\text{🩸}&\enspace\text{Alkaline phosphatase} \\
+\text{🩸}&\enspace\text{Gamma-glutamyltransferase} \\
+\text{🩸}&\enspace\text{Total bilirubin} \\
+\text{🩸}&\enspace\text{Serum chloride} \\
+\text{🩸}&\enspace\text{Serum potassium} \\
+\text{🩸}&\enspace\text{Phosphorus} \\
+\text{🩸}&\enspace\text{Serum iron} \\
+\text{🩸}&\enspace\text{Total iron-binding capacity} \\
+\text{🩸}&\enspace\text{Ferritin} \\
+\text{🩸}&\enspace\text{Serum folate} \\
+\text{🩸}&\enspace\text{Total 25-hydroxyvitamin D} \\
+\text{🩸}&\enspace\text{Total blood homocysteine} \\
+\text{🩸}&\enspace\text{C-reactive protein} \\
+\text{🩸}&\enspace\text{Glycated hemoglobin} \\
+\text{🩸}&\enspace\text{Serum C-peptide} \\
+\text{🩸}&\enspace\text{Fasting plasma glucose} \\
+\text{🩸}&\enspace\text{Fasting insulin} \\
+\text{🩸}&\enspace\text{Fasting triglycerides} \\[5pt]
+\text{🧪}&\enspace\text{Spot urine albumin} \\
+\text{🧪}&\enspace\text{Spot urine creatinine}
 \end{aligned}
-\right)\,\mathrm{d}a
+\right]
+\end{gathered}
 ```
 
 Each dot shows the example profile. Each horizontal axis spans the measured range. The vertical axis runs from zero to the largest contribution in that range, separately for each curve.

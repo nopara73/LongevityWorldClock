@@ -6,47 +6,47 @@ The [calculator](https://nopara73.github.io/LongevityWorldClock/?sex=men) uses t
 
 | Measurement | Example | Unit |
 | --- | ---: | ---: |
-| Glycated hemoglobin | 5.4 | % |
-| Serum albumin | 4.3 | g/dL |
-| Alkaline phosphatase | 76 | U/L |
-| Mid-upper arm circumference | 32 | cm |
-| Vitamin B12 | 410 | pg/mL |
-| Total bilirubin | 0.6 | mg/dL |
-| Blood urea nitrogen | 16 | mg/dL |
-| Serum C-peptide | 0.7 | nmol/L |
-| Serum chloride | 103 | mmol/L |
-| Serum creatinine | 0.92 | mg/dL |
-| C-reactive protein | 1.2 | mg/L |
+| Mean seated systolic pressure | 122 | mmHg |
 | Mean seated diastolic pressure | 76 | mmHg |
-| Ferritin | 91 | ng/mL |
-| Baseline FEV1 | 3.5 | L |
-| Serum folate | 26 | nmol/L |
-| Baseline forced vital capacity | 4.5 | L |
-| Random blood glucose | 104 | mg/dL |
+| Resting pulse | 67 | beats/min |
+| Hip circumference | 99 | cm |
+| Mid-thigh circumference | 54 | cm |
+| Mid-upper arm circumference | 32 | cm |
+| Triceps skinfold | 14 | mm |
 | Maximum handgrip strength | 50 | kgf |
+| Maximum grip strength of the weaker hand | 40 | kgf |
+| Baseline FEV1 | 3.5 | L |
+| Baseline forced vital capacity | 4.5 | L |
+| Baseline peak expiratory flow | 505 | L/min |
+| Simple visual reaction time | 250 | ms |
 | Hemoglobin | 14.8 | g/dL |
 | Hematocrit | 44 | % |
-| Total blood homocysteine | 10 | µmol/L |
-| HDL cholesterol | 53 | mg/dL |
-| Hip circumference | 99 | cm |
-| Serum iron | 90 | µg/dL |
-| Lymphocyte percentage | 30 | % |
-| Absolute lymphocyte count | 1.8 | 10³/µL |
-| Maximum grip strength of the weaker hand | 40 | kgf |
-| Baseline peak expiratory flow | 505 | L/min |
-| Phosphorus | 3.5 | mg/dL |
-| Platelet count | 248 | 10³/µL |
-| Serum potassium | 4.2 | mmol/L |
-| Resting pulse | 67 | beats/min |
 | Red cell count | 4.9 | million/µL |
 | Red cell distribution width (RDW-CV) | 13.3 | % |
-| Simple visual reaction time | 250 | ms |
-| Mean seated systolic pressure | 122 | mmHg |
-| Mid-thigh circumference | 54 | cm |
-| Total iron-binding capacity | 300 | µg/dL |
-| Total serum protein | 7 | g/dL |
-| Triceps skinfold | 14 | mm |
+| Absolute lymphocyte count | 1.8 | 10³/µL |
+| Lymphocyte percentage | 30 | % |
+| Platelet count | 248 | 10³/µL |
+| Random blood glucose | 104 | mg/dL |
+| HDL cholesterol | 53 | mg/dL |
+| Serum creatinine | 0.92 | mg/dL |
+| Blood urea nitrogen | 16 | mg/dL |
 | Serum uric acid | 5.8 | mg/dL |
+| Serum albumin | 4.3 | g/dL |
+| Total serum protein | 7 | g/dL |
+| Alkaline phosphatase | 76 | U/L |
+| Total bilirubin | 0.6 | mg/dL |
+| Serum chloride | 103 | mmol/L |
+| Serum potassium | 4.2 | mmol/L |
+| Phosphorus | 3.5 | mg/dL |
+| Serum iron | 90 | µg/dL |
+| Total iron-binding capacity | 300 | µg/dL |
+| Ferritin | 91 | ng/mL |
+| Serum folate | 26 | nmol/L |
+| Vitamin B12 | 410 | pg/mL |
+| Total blood homocysteine | 10 | µmol/L |
+| C-reactive protein | 1.2 | mg/L |
+| Glycated hemoglobin | 5.4 | % |
+| Serum C-peptide | 0.7 | nmol/L |
 | Spot urine albumin | 6 | mg/L |
 | Spot urine creatinine | 125 | mg/dL |
 
@@ -117,57 +117,62 @@ The contributions sum to **0.057236**. See [how we handle missing readings](miss
 
 The [reference table](../studies/scoring/men.json) gives 19.5631 years at a score of 0.0570 and 19.6655 years at 0.0575. Our example lies 47.2% of the way between them. Interpolating gives **19.6 reference years**. [How we built the table](years.md)
 
+The list $\mathbf{x}$ contains each reading once. Function $f_i$ uses the readings it needs to [calculate](#calculated-values) the contribution in row $i$ of the [curve table](#how-the-curves-add-up).
+
 ```math
-\underbrace{\mathrm{LWC}_{\mathrm{men}}}_{\substack{\text{Biological age}\\\text{in years}}}
+\begin{gathered}
+\underbrace{\mathrm{LWC}_{\mathrm{men}}(\mathbf{x})}_{\substack{\text{Biological age}\\\text{in years}}}
 = 18 + \int_{18}^{\infty} \widehat{F}_{\mathrm{men},a}\!\left(
+\sum_{i=1}^{45} f_i(\mathbf{x})
+\right)\,\mathrm{d}a \\[10pt]
+\mathbf{x} = \left[
 \begin{aligned}
-&f_{1}(\text{🩺}\enspace\text{Mean systolic blood pressure}) \\
-{}+{}&f_{2}(\text{🩺}\enspace\text{Mean seated diastolic pressure}) \\
-{}+{}&f_{3}(\text{⌚}\enspace\text{Resting pulse}) \\
-{}+{}&f_{4}(\text{📏}\enspace\text{Hip circumference}) \\
-{}+{}&f_{5}(\text{📏}\enspace\text{Mid-upper arm circumference}) \\
-{}+{}&f_{6}(\text{📏}\enspace\text{Mid-thigh circumference}) \\
-{}+{}&f_{34}(\text{🗜️}\enspace\text{Triceps skinfold}) \\
-{}+{}&f_{44}(\text{📏}\enspace\text{🗜️}\enspace\text{Mid-arm muscle circumference}) \\
-{}+{}&f_{7}(\text{✊}\enspace\text{Maximum handgrip strength}) \\
-{}+{}&f_{45}(\text{✊}\enspace\text{Combined handgrip strength}) \\
-{}+{}&f_{8}(\text{💨}\enspace\text{Forced expiratory volume in one second}) \\
-{}+{}&f_{9}(\text{💨}\enspace\text{Forced vital capacity}) \\
-{}+{}&f_{10}(\text{💨}\enspace\text{Baseline peak expiratory flow}) \\
-{}+{}&f_{33}(\text{👁️}\enspace\text{Simple visual reaction time}) \\
-{}+{}&f_{11}(\text{🩸}\enspace\text{Glycated hemoglobin}) \\
-{}+{}&f_{12}(\text{🩸}\enspace\text{HDL cholesterol}) \\
-{}+{}&f_{13}(\text{🩸}\enspace\text{Hemoglobin}) \\
-{}+{}&f_{14}(\text{🩸}\enspace\text{Hematocrit}) \\
-{}+{}&f_{15}(\text{🩸}\enspace\text{Red cell count}) \\
-{}+{}&f_{16}(\text{🩸}\enspace\text{Red cell distribution width (CV)}) \\
-{}+{}&f_{17}(\text{🩸}\enspace\text{Platelet count}) \\
-{}+{}&f_{18}(\text{🩸}\enspace\text{Serum creatinine}) \\
-{}+{}&f_{19}(\text{🩸}\enspace\text{Blood urea nitrogen}) \\
-{}+{}&f_{20}(\text{🩸}\enspace\text{Serum potassium}) \\
-{}+{}&f_{21}(\text{🩸}\enspace\text{Serum chloride}) \\
-{}+{}&f_{23}(\text{🩸}\enspace\text{Alkaline phosphatase}) \\
-{}+{}&f_{24}(\text{🩸}\enspace\text{Total bilirubin}) \\
-{}+{}&f_{25}(\text{🩸}\enspace\text{Serum albumin}) \\
-{}+{}&f_{26}(\text{🩸}\enspace\text{Total serum protein}) \\
-{}+{}&f_{27}(\text{🩸}\enspace\text{Ferritin}) \\
-{}+{}&f_{28}(\text{🩸}\enspace\text{Serum iron}) \\
-{}+{}&f_{29}(\text{🩸}\enspace\text{Total iron-binding capacity}) \\
-{}+{}&f_{30}(\text{🩸}\enspace\text{Transferrin saturation}) \\
-{}+{}&f_{31}(\text{🩸}\enspace\text{Vitamin B12}) \\
-{}+{}&f_{32}(\text{🩸}\enspace\text{Serum folate}) \\
-{}+{}&f_{35}(\text{🩸}\enspace\text{Serum C-peptide}) \\
-{}+{}&f_{36}(\text{🩸}\enspace\text{Phosphorus}) \\
-{}+{}&f_{37}(\text{🩸}\enspace\text{Serum uric acid}) \\
-{}+{}&f_{38}(\text{🩸}\enspace\text{Random blood glucose}) \\
-{}+{}&f_{39}(\text{🩸}\enspace\text{Total blood homocysteine}) \\
-{}+{}&f_{40}(\text{🩸}\enspace\text{Absolute lymphocyte count}) \\
-{}+{}&f_{41}(\text{🩸}\enspace\text{Lymphocyte percentage}) \\
-{}+{}&f_{42}(\text{🩸}\enspace\text{C-reactive protein}) \\
-{}+{}&f_{22}(\text{🧪}\enspace\text{Spot urine albumin-to-creatinine ratio}) \\
-{}+{}&f_{43}(\text{🧪}\enspace\text{Spot urine albumin})
+\text{🩺}&\enspace\text{Mean seated systolic pressure} \\
+\text{🩺}&\enspace\text{Mean seated diastolic pressure} \\[5pt]
+\text{⌚}&\enspace\text{Resting pulse} \\[5pt]
+\text{📏}&\enspace\text{Hip circumference} \\
+\text{📏}&\enspace\text{Mid-thigh circumference} \\
+\text{📏}&\enspace\text{Mid-upper arm circumference} \\[5pt]
+\text{🗜️}&\enspace\text{Triceps skinfold} \\[5pt]
+\text{✊}&\enspace\text{Maximum handgrip strength} \\
+\text{✊}&\enspace\text{Maximum grip strength of the weaker hand} \\[5pt]
+\text{💨}&\enspace\text{Baseline FEV1} \\
+\text{💨}&\enspace\text{Baseline forced vital capacity} \\
+\text{💨}&\enspace\text{Baseline peak expiratory flow} \\[5pt]
+\text{👁️}&\enspace\text{Simple visual reaction time} \\[5pt]
+\text{🩸}&\enspace\text{Hemoglobin} \\
+\text{🩸}&\enspace\text{Hematocrit} \\
+\text{🩸}&\enspace\text{Red cell count} \\
+\text{🩸}&\enspace\text{Red cell distribution width (RDW-CV)} \\
+\text{🩸}&\enspace\text{Absolute lymphocyte count} \\
+\text{🩸}&\enspace\text{Lymphocyte percentage} \\
+\text{🩸}&\enspace\text{Platelet count} \\
+\text{🩸}&\enspace\text{Random blood glucose} \\
+\text{🩸}&\enspace\text{HDL cholesterol} \\
+\text{🩸}&\enspace\text{Serum creatinine} \\
+\text{🩸}&\enspace\text{Blood urea nitrogen} \\
+\text{🩸}&\enspace\text{Serum uric acid} \\
+\text{🩸}&\enspace\text{Serum albumin} \\
+\text{🩸}&\enspace\text{Total serum protein} \\
+\text{🩸}&\enspace\text{Alkaline phosphatase} \\
+\text{🩸}&\enspace\text{Total bilirubin} \\
+\text{🩸}&\enspace\text{Serum chloride} \\
+\text{🩸}&\enspace\text{Serum potassium} \\
+\text{🩸}&\enspace\text{Phosphorus} \\
+\text{🩸}&\enspace\text{Serum iron} \\
+\text{🩸}&\enspace\text{Total iron-binding capacity} \\
+\text{🩸}&\enspace\text{Ferritin} \\
+\text{🩸}&\enspace\text{Serum folate} \\
+\text{🩸}&\enspace\text{Vitamin B12} \\
+\text{🩸}&\enspace\text{Total blood homocysteine} \\
+\text{🩸}&\enspace\text{C-reactive protein} \\
+\text{🩸}&\enspace\text{Glycated hemoglobin} \\
+\text{🩸}&\enspace\text{Serum C-peptide} \\[5pt]
+\text{🧪}&\enspace\text{Spot urine albumin} \\
+\text{🧪}&\enspace\text{Spot urine creatinine}
 \end{aligned}
-\right)\,\mathrm{d}a
+\right]
+\end{gathered}
 ```
 
 Each dot shows the example profile. Each horizontal axis spans the measured range. The vertical axis runs from zero to the largest contribution in that range, separately for each curve.
