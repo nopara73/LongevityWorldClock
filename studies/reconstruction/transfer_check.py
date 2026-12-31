@@ -69,8 +69,9 @@ def comparison(actual, draws, baseline):
     )
 
 
-def study_test(p, v, keys, study):
+def study_test(p, v, keys, study, *, pairing_log=None):
     from .external import group_frame
+    from .paired import AdjustedPairing
 
     take = p.study.eq(study)
     test = p.loc[take]
@@ -92,7 +93,10 @@ def study_test(p, v, keys, study):
         samples = {k: np.full((len(test), NODES), np.nan) for k in targets}
         personal = {k: np.zeros(len(test), bool) for k in targets}
         seen = np.zeros(len(test), bool)
-        for ix, ghosts, linked in batches(model, test, visible, keys, hidden=hide):
+        pairing = (
+            AdjustedPairing(model, train, donors, test, hide) if pairing_log is not None else None
+        )
+        for ix, ghosts, linked in batches(model, test, visible, keys, hidden=hide, pairing=pairing):
             if seen[ix].any():
                 raise ValueError("Repeated audit participant")
             seen[ix] = True
@@ -102,6 +106,21 @@ def study_test(p, v, keys, study):
         if not seen.all():
             raise ValueError("Unaccounted audit rows")
         tag = dict(sex=int(test.sex.iloc[0]), study=study, panel=name)
+        if pairing is not None:
+            methods = pairing.audit(test)
+            counts = cases[targets].notna().sum(axis=1)
+            scored = cases[[k for k in targets if k in keys]].notna().sum(axis=1)
+            for method, group in methods.loc[counts.gt(0)].groupby("method"):
+                pairing_log.append(
+                    dict(
+                        **tag,
+                        method=method,
+                        people=len(group),
+                        fields=counts[group.index].sum(),
+                        markers=scored[group.index].sum(),
+                    )
+                )
+            print(tag["sex"], study, name, methods.method.value_counts().to_dict(), flush=True)
         ok = {}
         for k in targets:
             actual = cases[k].to_numpy()
@@ -152,15 +171,18 @@ def study_test(p, v, keys, study):
     return measurements, correlations
 
 
-def audit(p, v, keys, out):
+def audit(p, v, keys, out, *, adjusted=False):
     rows, pairs = [], []
+    log = [] if adjusted else None
     sex = int(p.sex.iloc[0])
     for name in p.study.value_counts().index:
-        group, links = study_test(p, v, keys, name)
+        group, links = study_test(p, v, keys, name, pairing_log=log)
         rows.extend(group)
         pairs.extend(links)
         print(sex, name, len(rows), len(pairs), flush=True)
         pd.DataFrame(rows).to_csv(out / f"held-{sex}.csv", index=False)
         pd.DataFrame(pairs).to_csv(out / f"links-{sex}.csv", index=False)
+        if adjusted:
+            pd.DataFrame(log).to_csv(out / f"routes-{sex}.csv", index=False)
     if sum(row["actual"] for row in rows) != v[scope(keys)].count().sum():
         raise ValueError("Incomplete whole-study masking")

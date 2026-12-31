@@ -1,0 +1,3 @@
+sex,reference,matched_reference,masked_reference,total,eligible,compared,adjusted_before,adjusted_after,width,inside,half_grid_gap_before,half_grid_gap_after,paired_total,paired_eligible,paired_compared,paired_adjusted_before,paired_adjusted_after,paired_width,paired_inside
+men,17233,17232,14673,4817,4796,4796,0,0,48.487222,4537,0.60641847,1.0981251,1557,1535,1535,1535,741,49.685071,1467
+women,18934,18869,16520,5197,5161,5146,0,0,50.471452,4714,0.5238857,1.0402376,2706,2672,2660,2660,1207,58.701531,2533

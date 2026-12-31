@@ -1,14 +1,14 @@
 # Reconstructing participant profiles
 
-**We selected [adjusted empirical pairing](simultaneous/README.md) for the next reconstruction.** Suppose both fasting glucose and triglycerides are missing. We keep the same possible values for each. To decide which values go together, we look at how the two readings varied together in people who had both measured, after accounting for age and their other readings.
+**[We reconstructed profiles for 122,460 participants](adjusted/README.md).** Suppose both fasting glucose and triglycerides are missing. We keep the same possible values for each. To decide which values go together, we look at how the two readings varied together in people who had both measured, after accounting for age and their other readings.
 
-We apply one pattern across all missing panels. When we lack suitable joint observations, we keep the original profiles and flag the fallback. The [same rule](../../docs/research-rules.md#unified-database) applies to research and personal estimates. The saved database and published clocks are unchanged.
+We apply [adjusted empirical pairing](simultaneous/README.md) across all missing panels together. We found joint observations for 15,118 people. For 106,752 we kept the original joint estimates. The other 590 had only one missing input. The [same rule](../../docs/research-rules.md#unified-database) applies to research and personal estimates. The published clocks are unchanged.
 
-[**Full database and whole-study tests**](transfer/README.md) · [Coverage by source and measurement](transfer/grid.csv) · [Errors by study and panel](transfer/panels.csv)
+[Whole-study tests](adjusted/README.md#hidden-panels) · [Coverage by source and measurement](transfer/grid.csv) · [Errors by study and panel](adjusted/panels.csv) · [Bias in years](adjusted/README.md#bias-in-years)
 
 [What happens if we pair missing readings the way they occur in real people?](pairing/README.md)
 
-The whole-study tests estimate missing quantities even when the participant’s study never offered that test. They preserve the original readings and record which procedure each estimate represents. The tests below document the earlier approach that required procedure-level overlap.
+The [original reconstruction](transfer/README.md) estimates missing quantities even when the participant’s study never offered that test. It preserves the original readings and records which procedure each estimate represents. The tests below document the earlier approach that required procedure-level overlap.
 
 [Results of the hidden measurement tests](results.md) · [Errors by biomarker](by-biomarker.md) · [Uncertainty from missing readings](uncertainty.md)
 

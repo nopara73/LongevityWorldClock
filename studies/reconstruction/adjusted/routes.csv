@@ -1,0 +1,214 @@
+sex,study,panel,method,people,fields,markers
+men,Continuous NHANES,pressure,adjusted,4733,14120,14120
+men,Continuous NHANES,pressure,no_joint_sample,20254,58824,58824
+men,Continuous NHANES,body,adjusted,4745,4745,4745
+men,Continuous NHANES,body,no_joint_sample,20178,60634,60634
+men,Continuous NHANES,grip,no_joint_sample,4941,14623,9782
+men,Continuous NHANES,spirometry,adjusted,1980,5618,5618
+men,Continuous NHANES,spirometry,no_joint_sample,4680,13164,13164
+men,Continuous NHANES,blood_count,adjusted,2391,16725,14334
+men,Continuous NHANES,blood_count,no_joint_sample,19678,157189,137511
+men,Continuous NHANES,glucose,adjusted,4633,9187,9187
+men,Continuous NHANES,glucose,no_joint_sample,19947,42732,42732
+men,Continuous NHANES,lipids,adjusted,4572,4572,4572
+men,Continuous NHANES,lipids,no_joint_sample,19755,19755,19755
+men,Continuous NHANES,chemistry,adjusted,4557,45550,45550
+men,Continuous NHANES,chemistry,no_joint_sample,19719,197108,197108
+men,Continuous NHANES,iron,adjusted,4544,4544,4544
+men,Continuous NHANES,iron,no_joint_sample,15116,35763,35763
+men,Continuous NHANES,vitamins,adjusted,4583,8894,8894
+men,Continuous NHANES,vitamins,no_joint_sample,18696,37237,37237
+men,Continuous NHANES,urine,adjusted,4779,14329,9550
+men,Continuous NHANES,urine,no_joint_sample,20511,61499,40991
+men,Continuous NHANES,inflammation,no_joint_sample,18586,18586,18586
+men,III,pressure,adjusted,100,300,300
+men,III,pressure,no_joint_sample,2200,6576,6576
+men,III,pressure,unsupported,5519,16450,16450
+men,III,body,no_joint_sample,2308,11431,11431
+men,III,body,unsupported,5452,26974,26974
+men,III,spirometry,adjusted,102,306,306
+men,III,spirometry,no_joint_sample,2182,6546,6546
+men,III,spirometry,unsupported,5176,15528,15528
+men,III,blood_count,no_joint_sample,2259,18072,15813
+men,III,blood_count,unsupported,5429,43423,37994
+men,III,glucose,no_joint_sample,2278,5484,5484
+men,III,glucose,unsupported,5505,13068,13068
+men,III,lipids,adjusted,101,101,101
+men,III,lipids,no_joint_sample,2123,2123,2123
+men,III,lipids,unsupported,5385,5385,5385
+men,III,chemistry,adjusted,102,1020,1020
+men,III,chemistry,no_joint_sample,2115,21150,21150
+men,III,chemistry,unsupported,5337,53368,53368
+men,III,iron,no_joint_sample,2262,9024,9024
+men,III,iron,unsupported,5455,21756,21756
+men,III,vitamins,no_joint_sample,2256,4305,4305
+men,III,vitamins,unsupported,5439,10245,10245
+men,III,urine,adjusted,102,302,200
+men,III,urine,no_joint_sample,2207,6515,4310
+men,III,urine,unsupported,5543,16411,10873
+men,III,inflammation,no_joint_sample,516,516,516
+men,III,inflammation,unsupported,1576,1576,1576
+men,III,reaction,unsupported,2342,2342,2342
+men,I-1971,pressure,no_joint_sample,3128,6254,6254
+men,I-1971,body,no_joint_sample,5767,17259,17259
+men,I-1971,blood_count,no_joint_sample,5688,20260,15089
+men,I-1971,chemistry,no_joint_sample,5624,18034,18034
+men,I-1971,iron,no_joint_sample,3977,11739,11739
+men,II-1976,pressure,no_joint_sample,5612,16732,16732
+men,II-1976,body,no_joint_sample,5599,16721,16721
+men,II-1976,blood_count,no_joint_sample,5567,24178,18636
+men,II-1976,lipids,no_joint_sample,4278,4278,4278
+men,II-1976,chemistry,no_joint_sample,5371,9110,9110
+men,II-1976,iron,no_joint_sample,5466,17042,17042
+men,II-1976,vitamins,no_joint_sample,1023,1906,1906
+men,Olmsted,chemistry,no_joint_sample,2720,2720,2720
+men,CRELES,pressure,no_joint_sample,1876,3751,3751
+men,CRELES,body,no_joint_sample,1866,7432,7432
+men,CRELES,grip,no_joint_sample,1837,1837,1837
+men,CRELES,spirometry,no_joint_sample,739,739,739
+men,CRELES,glucose,no_joint_sample,1813,2574,2574
+men,CRELES,lipids,no_joint_sample,1811,1811,1811
+men,CRELES,chemistry,no_joint_sample,785,785,785
+men,CRELES,inflammation,no_joint_sample,1576,1576,1576
+men,Shinshu-IMPACT,blood_count,no_joint_sample,1877,1877,1877
+men,MUSIC-2003,blood_count,no_joint_sample,670,670,670
+men,MUSIC-2003,lipids,no_joint_sample,658,658,658
+men,MUSIC-2003,chemistry,no_joint_sample,673,2691,2691
+men,Nomura-2014,pressure,no_joint_sample,644,1288,1288
+men,Nomura-2014,body,no_joint_sample,644,644,644
+men,Nomura-2014,glucose,no_joint_sample,644,644,644
+men,Nomura-2014,lipids,no_joint_sample,644,644,644
+men,Nomura-2014,chemistry,no_joint_sample,644,644,644
+men,Hidaka-1993,glucose,no_joint_sample,453,453,453
+men,Hidaka-1993,lipids,no_joint_sample,453,453,453
+men,Hidaka-1993,chemistry,no_joint_sample,453,906,906
+men,EDOC,body,adjusted,390,390,390
+men,EDOC,grip,no_joint_sample,390,1170,780
+men,Birmingham-CKD,inflammation,no_joint_sample,229,229,229
+men,Swiss-CAP,blood_count,no_joint_sample,214,428,214
+men,Health ABC,grip,no_joint_sample,88,232,160
+men,Goiania-2008,pressure,no_joint_sample,122,244,244
+men,Utano-PD,chemistry,no_joint_sample,99,99,99
+men,Utano-PD,inflammation,no_joint_sample,116,116,116
+men,KOMPAS,grip,no_joint_sample,92,92,92
+men,KOMPAS,iron,no_joint_sample,92,368,368
+men,KOMPAS,vitamins,no_joint_sample,82,82,82
+men,Rink,body,adjusted,90,180,180
+men,Rink,grip,no_joint_sample,90,270,180
+men,Wuhan,blood_count,no_joint_sample,68,272,204
+men,Wuhan,chemistry,no_joint_sample,68,204,204
+men,Flanders-HD,grip,no_joint_sample,51,51,51
+men,Boston-MIMIC,blood_count,no_joint_sample,31,187,158
+men,Boston-MIMIC,glucose,no_joint_sample,7,7,7
+men,Boston-MIMIC,lipids,no_joint_sample,2,2,2
+men,Boston-MIMIC,chemistry,no_joint_sample,34,201,201
+men,Boston-MIMIC,iron,no_joint_sample,2,8,8
+men,Boston-MIMIC,inflammation,no_joint_sample,1,1,1
+men,Surgery,body,adjusted,42,126,126
+men,Surgery,grip,no_joint_sample,42,126,84
+women,Continuous NHANES,pressure,adjusted,4844,4844,4844
+women,Continuous NHANES,pressure,no_joint_sample,20185,20185,20185
+women,Continuous NHANES,body,adjusted,5023,9899,4885
+women,Continuous NHANES,body,no_joint_sample,22347,87552,65277
+women,Continuous NHANES,grip,no_joint_sample,5060,5060,5060
+women,Continuous NHANES,spirometry,adjusted,1930,5564,5564
+women,Continuous NHANES,spirometry,no_joint_sample,4744,13590,13590
+women,Continuous NHANES,blood_count,adjusted,2625,18355,18355
+women,Continuous NHANES,blood_count,no_joint_sample,21119,168568,168568
+women,Continuous NHANES,glucose,adjusted,4867,13934,13934
+women,Continuous NHANES,glucose,no_joint_sample,21418,64723,64723
+women,Continuous NHANES,lipids,adjusted,4786,13878,11702
+women,Continuous NHANES,lipids,no_joint_sample,21101,60927,51464
+women,Continuous NHANES,chemistry,adjusted,4763,52372,52372
+women,Continuous NHANES,chemistry,no_joint_sample,21039,231336,231336
+women,Continuous NHANES,iron,adjusted,4752,4752,4752
+women,Continuous NHANES,iron,no_joint_sample,19834,57119,57119
+women,Continuous NHANES,vitamins,adjusted,4825,9585,9585
+women,Continuous NHANES,vitamins,no_joint_sample,21325,48851,48851
+women,Continuous NHANES,urine,adjusted,4987,14955,9968
+women,Continuous NHANES,urine,no_joint_sample,22053,66117,44064
+women,Continuous NHANES,inflammation,no_joint_sample,19960,19960,19960
+women,III,pressure,adjusted,1571,1571,1571
+women,III,pressure,no_joint_sample,7133,7133,7133
+women,III,body,no_joint_sample,8966,60306,51363
+women,III,spirometry,adjusted,622,1866,1866
+women,III,spirometry,no_joint_sample,7752,23256,23256
+women,III,blood_count,no_joint_sample,8663,69293,69293
+women,III,glucose,no_joint_sample,8760,28404,28404
+women,III,lipids,adjusted,1603,6376,4776
+women,III,lipids,no_joint_sample,7015,14416,12206
+women,III,chemistry,adjusted,648,7128,7128
+women,III,chemistry,no_joint_sample,7876,82770,82770
+women,III,iron,adjusted,668,2672,2672
+women,III,iron,no_joint_sample,8017,31951,31951
+women,III,vitamins,no_joint_sample,8735,21409,21409
+women,III,urine,adjusted,646,1912,1268
+women,III,urine,no_joint_sample,8186,24210,16067
+women,III,inflammation,adjusted,658,658,658
+women,III,inflammation,no_joint_sample,2707,2707,2707
+women,I-1971,pressure,no_joint_sample,3676,3676,3676
+women,I-1971,body,no_joint_sample,8522,33897,25388
+women,I-1971,blood_count,no_joint_sample,8391,29927,29927
+women,I-1971,chemistry,no_joint_sample,8226,24547,24547
+women,I-1971,iron,no_joint_sample,6119,18097,18097
+women,II-1976,pressure,no_joint_sample,6194,6194,6194
+women,II-1976,body,no_joint_sample,6267,24892,18630
+women,II-1976,blood_count,no_joint_sample,6190,26696,26696
+women,II-1976,glucose,no_joint_sample,2081,2081,2081
+women,II-1976,lipids,no_joint_sample,5370,9262,7094
+women,II-1976,chemistry,no_joint_sample,5995,10540,10540
+women,II-1976,iron,no_joint_sample,6067,18922,18922
+women,II-1976,vitamins,no_joint_sample,995,995,995
+women,Olmsted,chemistry,no_joint_sample,3073,3073,3073
+women,CRELES,pressure,adjusted,2477,2477,2477
+women,CRELES,pressure,no_joint_sample,104,104,104
+women,CRELES,body,adjusted,2519,15032,12532
+women,CRELES,body,no_joint_sample,67,323,274
+women,CRELES,grip,no_joint_sample,2520,2520,2520
+women,CRELES,spirometry,adjusted,775,775,775
+women,CRELES,spirometry,no_joint_sample,28,28,28
+women,CRELES,glucose,adjusted,2396,3223,3223
+women,CRELES,glucose,no_joint_sample,79,132,132
+women,CRELES,lipids,adjusted,2401,4901,4062
+women,CRELES,lipids,no_joint_sample,78,236,183
+women,CRELES,chemistry,adjusted,839,839,839
+women,CRELES,chemistry,no_joint_sample,53,53,53
+women,CRELES,inflammation,adjusted,2224,2224,2224
+women,CRELES,inflammation,no_joint_sample,69,69,69
+women,Nomura-2014,pressure,no_joint_sample,831,831,831
+women,Nomura-2014,body,no_joint_sample,831,2493,1662
+women,Nomura-2014,glucose,no_joint_sample,831,831,831
+women,Nomura-2014,lipids,no_joint_sample,831,1662,1662
+women,Nomura-2014,chemistry,no_joint_sample,831,831,831
+women,Shinshu-IMPACT,body,no_joint_sample,697,697,0
+women,Shinshu-IMPACT,blood_count,no_joint_sample,698,698,698
+women,EDOC,body,adjusted,653,653,653
+women,EDOC,grip,no_joint_sample,653,653,653
+women,Hidaka-1993,glucose,no_joint_sample,635,635,635
+women,Hidaka-1993,lipids,no_joint_sample,635,1270,1270
+women,Hidaka-1993,chemistry,no_joint_sample,635,1270,1270
+women,MUSIC-2003,body,no_joint_sample,246,246,0
+women,MUSIC-2003,blood_count,no_joint_sample,246,246,246
+women,MUSIC-2003,lipids,no_joint_sample,236,236,236
+women,MUSIC-2003,chemistry,no_joint_sample,246,1228,1228
+women,Goiania-2008,pressure,no_joint_sample,237,237,237
+women,Goiania-2008,body,no_joint_sample,244,244,0
+women,Birmingham-CKD,inflammation,no_joint_sample,140,140,140
+women,Utano-PD,chemistry,no_joint_sample,147,147,147
+women,Utano-PD,inflammation,no_joint_sample,160,160,160
+women,Health ABC,grip,no_joint_sample,92,92,92
+women,Swiss-CAP,blood_count,no_joint_sample,142,284,284
+women,KOMPAS,grip,no_joint_sample,94,94,94
+women,KOMPAS,iron,adjusted,94,376,376
+women,KOMPAS,iron,no_joint_sample,1,4,4
+women,KOMPAS,vitamins,adjusted,80,80,80
+women,KOMPAS,vitamins,no_joint_sample,1,1,1
+women,Wuhan,blood_count,no_joint_sample,58,232,232
+women,Wuhan,chemistry,no_joint_sample,58,174,174
+women,Boston-MIMIC,blood_count,no_joint_sample,16,96,96
+women,Boston-MIMIC,glucose,no_joint_sample,2,2,2
+women,Boston-MIMIC,chemistry,no_joint_sample,16,99,99
+women,Surgery,body,adjusted,34,102,102
+women,Surgery,grip,no_joint_sample,34,34,34
+women,Flanders-HD,body,adjusted,33,33,0
+women,Flanders-HD,grip,no_joint_sample,33,33,33

@@ -15,7 +15,8 @@ def test_joint_rank_pairing_changes_dependence_only():
     a = np.tile(np.arange(1.0, 129), (3, 1))
     b = a[:, ::-1].copy() + 1
     template = pd.DataFrame({1239: a[0], 1253: a[0]})
-    out = reorder(template, np.arange(3), {1239: a, 1253: b}, "III", [118, 1239])
+    before = {1239: a, 1253: b, 118: 100 * a / b}
+    out = reorder(template, np.arange(3), before, "III", [118, 1239])
     np.testing.assert_array_equal(out[1239], a)
     np.testing.assert_array_equal(out[1253], a + 1)
     np.testing.assert_allclose(out[118], 100 * a / (a + 1))

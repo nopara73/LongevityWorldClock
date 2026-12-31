@@ -1,5 +1,7 @@
 # Can we reconstruct an entire missing panel?
 
+This is the original reconstruction before [adjusted empirical pairing](../adjusted/README.md).
+
 We saved 128 possible profiles for each of 122,460 participants. **120,676 people had at least one complete profile informed by their own measurements.** For 105,223 people, all 128 profiles met that standard.
 
 When we hid entire panels from entire studies, individual estimates beat a simple median by a small margin overall. Some panels transferred poorly. For example, in 11,761 women from Continuous NHANES the correlation between fasting glucose and HbA1c was **0.85**. When we hid all their glucose tests, we recovered **0.36**. A complete row can give a misleading picture of how measurements vary together.
@@ -73,7 +75,7 @@ We grouped all ten Continuous NHANES waves together. NHANES I, II and III were s
 Use the [verified study files and additional grip sources](../README.md#reproduce-the-checks) and a new private output folder.
 
 ```powershell
-python -m studies.reconstruction.database $store $extras $out
+python -m studies.reconstruction.database $store $extras $out --original
 python -m studies.reconstruction.transfer_report $out studies/reconstruction/transfer
 ```
 

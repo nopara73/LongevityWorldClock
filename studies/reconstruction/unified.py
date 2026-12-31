@@ -357,7 +357,7 @@ def derive(w, values, keys):
     return out
 
 
-def batches(model, p, v, keys, *, hidden=None, nodes=NODES):
+def batches(model, p, v, keys, *, hidden=None, nodes=NODES, pairing=None):
     """Yield joint profiles. In an audit, the hidden fields never reach a transform."""
     if not p.index.equals(v.index) or p.index.has_duplicates:
         raise ValueError("Unaligned profiles")
@@ -383,7 +383,10 @@ def batches(model, p, v, keys, *, hidden=None, nodes=NODES):
     a = available.to_numpy()
     ages = p.exam_age.to_numpy()
     observed = v.drop(columns=list(masks), errors="ignore").reindex(columns=fields).to_numpy()
-    requested = [b for b in bases0 if hidden is None or b in masks]
+    # The selected method must reproduce the real missing pattern even during
+    # masking. Keep the restricted masks only for the historical experiments.
+    full = hidden is None or pairing is not None
+    requested = [b for b in bases0 if full or b in masks]
     # A fixed test group can have no matching target in any donor. Leave it blank.
     for (w, s), pos in sources.items():
         patterns = np.isfinite(np.column_stack((zz[pos], a[pos])))
@@ -414,13 +417,21 @@ def batches(model, p, v, keys, *, hidden=None, nodes=NODES):
                 for k in requested:
                     if k not in data:
                         data[k] = np.full((len(rows), nodes), np.nan)
-                active = [k for k in keys if hidden is None or k in masks]
-                if w == "Wuhan" and hidden is None:
+                active = [k for k in keys if full or k in masks]
+                fixed_pct = w == "Wuhan" and full and 972 in keys and 972 not in masks
+                if fixed_pct:
                     # A directly measured lymphocyte count and total imply the percentage.
                     count = observed[rows, fields.index(972)]
                     data[1022] = np.where(
                         np.isfinite(count[:, None]), 100 * count[:, None] / data[108], data[1022]
                     )
+                if pairing is not None:
+                    targets = set(requested).difference(base)
+                    if fixed_pct and np.isfinite(count).any():
+                        if not np.isfinite(count).all() or 108 not in base:
+                            raise ValueError("Ambiguous calculated lymphocyte percentage")
+                        targets.discard(1022)
+                    data = pairing.apply(rows, data, targets)
                 profiles = derive(w, data, active)
                 for k in list(profiles):
                     if k not in fields:
@@ -431,6 +442,6 @@ def batches(model, p, v, keys, *, hidden=None, nodes=NODES):
                             np.isfinite(orig[:, None]), orig[:, None], profiles[k]
                         )
                 informed = {k for k in fields if link.intersection(bases("A", k))}
-                if w == "Wuhan" and hidden is None:
+                if fixed_pct:
                     informed.add(1022)
                 yield rows, profiles, informed

@@ -8,7 +8,7 @@ We hid those panels together, then repeated the experiment with other combinatio
 
 Among 11,637 women in Continuous NHANES, the measured correlation between fasting glucose and fasting triglycerides was **0.230**. The original profiles gave 0.062. Direct pairing overshot at 0.372. Adjusted pairing gave **0.234**.
 
-We selected **adjusted empirical pairing** for the [next reconstruction](../../../docs/research-rules.md#unified-database). Across 168 tests it had the lowest average correlation error in both sexes. Lower values in the table mean the reconstructed correlations were closer to the measured ones.
+We selected **adjusted empirical pairing** for the [full reconstruction](../adjusted/README.md). Across 168 tests it had the lowest average correlation error in both sexes. Lower values in the table mean the reconstructed correlations were closer to the measured ones.
 
 | Measurements compared | Sex | Original | Direct pairing | Adjusted pairing |
 | --- | --- | ---: | ---: | ---: |
@@ -49,7 +49,7 @@ We compare correlations on the same people with both results measured and an ind
 
 `across` covers measurements from different panels. `within` covers two from one panel while at least one other panel was also hidden. Within-panel results can recur under different masks. `both_terms` includes pairs of eligible biomarkers and `underlying` includes pairs of their underlying measurements. These groups overlap. The summary above uses eligible biomarkers. Counts of matched pairs across tests can include one person many times.
 
-The detailed results count unavailable predictions and estimates informed only by age and sex separately. A correlation also requires variation in both measurements. We suppress study-specific correlations with fewer than ten matched people. Totals retain them where estimable. The tests reuse previously studied data. We have kept the database and personal scoring unchanged. They cannot tell us about measurement pairs that were never observed together.
+The detailed results count unavailable predictions and estimates informed only by age and sex separately. A correlation also requires variation in both measurements. We suppress study-specific correlations with fewer than ten matched people. Totals retain them where estimable. The tests reuse previously studied data. They cannot tell us about measurement pairs that were never observed together.
 
 ## Reproduce
 

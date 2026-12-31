@@ -1,7 +1,7 @@
 """Reorder possible readings within each person using jointly observed panel ranks.
 
-This is a one-hidden-panel experiment. Indices inside the resulting panel are
-local to that panel and must never be zipped across independently ordered panels.
+Use a single template for the entire missing set. Indices from independent
+templates must never be zipped across panels.
 """
 
 import numpy as np
@@ -101,20 +101,104 @@ def reorder(ranks, rows, original, wave, keys):
     """Every underlying list is a permutation. Calculations follow their ingredients."""
     if set(ranks.columns) != set(ingredients(keys)):
         raise ValueError("A template must supply every input of one hidden panel")
+    inputs = permute_inputs(ranks, rows, {k: original[k] for k in ranks})
+    return derive(wave, inputs, keys)
+
+
+def permute_inputs(ranks, rows, original):
+    """Only move missing values. Observed bounds still apply to every profile."""
     nodes = original[ranks.columns[0]].shape[1]
     if not all(np.isfinite(original[k]).all() for k in ranks):
         raise ValueError("Cannot reorder an unsupported input")
-    inputs = {}
+    inputs = dict(original)
     for k, order in template_orders(ranks, rows, nodes):
         inputs[k] = np.take_along_axis(np.sort(original[k], axis=1), order, axis=1)
     for (lo, hi), strict in ORDER.items():
-        if lo in inputs and hi in inputs:
+        if lo in ranks and hi in ranks:
             enforce(inputs[lo], inputs[hi], strict)
-    if 28 in inputs and 474 in inputs:
+    if 28 in ranks and 474 in ranks:
         enforce(inputs[474], inputs[28] * 10 / np.pi, True)
-    if any(x.any() for x in _screen(inputs, set(inputs)).values()):
+    if any(x.any() for x in _screen(inputs, set(ranks)).values()):
         raise ValueError("Incompatible readings in a profile")
-    for k, values in inputs.items():
-        if not np.array_equal(np.sort(values, axis=1), np.sort(original[k], axis=1)):
+    for k in ranks:
+        if not np.array_equal(np.sort(inputs[k], axis=1), np.sort(original[k], axis=1)):
             raise ValueError("An underlying distribution changed")
-    return derive(wave, inputs, keys)
+    return inputs
+
+
+class AdjustedPairing:
+    """One training split, one pattern per joint gap, one audit row per person."""
+
+    def __init__(self, model, train, donors, people, hidden=()):
+        if (
+            not train.index.equals(donors.index)
+            or not train.partition.eq("development").all()
+            or train.sex.nunique() != 1
+            or not people.sex.eq(train.sex.iloc[0]).all()
+        ):
+            raise ValueError("Expected aligned development donors of the same sex")
+        self.model, self.train, self.donors = model, train, donors
+        self.hidden = set(hidden)
+        self.inputs = ingredients(model.keys)
+        # Index donor coverage once, including rare patterns. Only actual joint
+        # observations qualify, never an estimate made by the reconstruction.
+        self.observed = {k: donors[k].notna().to_numpy() for k in self.inputs}
+        self.templates = {}
+        self.positions = people.index.argsort().argsort()
+        self.reason = np.full(len(people), "", dtype=object)
+        self.count = np.zeros(len(people), dtype=int)
+        self.size = np.zeros(len(people), dtype=int)
+
+    def template(self, targets):
+        if targets in self.templates:
+            return self.templates[targets]
+        eligible = np.logical_and.reduce([self.observed[k] for k in targets])
+        if not set(targets) <= set(self.model.columns):
+            result = ("unsupported", None)
+        elif eligible.sum() < 2:
+            result = ("no_joint_sample", None)
+        else:
+            ix = np.flatnonzero(eligible)
+            ranks = donor_ranks(
+                self.model, self.train.iloc[ix], self.donors.iloc[ix], self.hidden.union(targets)
+            ).get("residual")
+            result = ("adjusted", ranks) if ranks is not None else ("no_usable_ranks", None)
+        self.templates[targets] = result
+        return result
+
+    def apply(self, rows, data, missing):
+        """All rows here share the same missing inputs, including natural gaps."""
+        if (self.reason[rows] != "").any():
+            raise ValueError("Participant already paired")
+        targets = tuple(k for k in self.inputs if k in missing)
+        self.size[rows] = len(targets)
+        if len(targets) < 2:
+            self.reason[rows] = "unnecessary"
+            return data
+        reason, ranks = self.template(targets)
+        self.reason[rows] = reason
+        if ranks is None:
+            return data
+        ok = np.logical_and.reduce([np.isfinite(data[k]).all(axis=1) for k in targets])
+        self.reason[rows[~ok]] = "incomplete_input"
+        if not ok.any():
+            return data
+        self.count[rows[ok]] = len(ranks)
+        if ok.all():
+            return permute_inputs(ranks, self.positions[rows], data)
+        paired = permute_inputs(
+            ranks, self.positions[rows[ok]], {k: v[ok] for k, v in data.items()}
+        )
+        result = dict(data)
+        for k in targets:
+            result[k] = data[k].copy()
+            result[k][ok] = paired[k]
+        return result
+
+    def audit(self, people):
+        if (self.reason == "").any():
+            raise ValueError("Unaccounted pairing decision")
+        return pd.DataFrame(
+            dict(method=self.reason, missing_inputs=self.size, joint_donors=self.count),
+            index=people.index,
+        )

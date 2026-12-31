@@ -50,6 +50,7 @@ def results(out, report):
     pairs = []
     coverage = []
     people = []
+    routes = []
     for sex, side in enumerate(SIDES, 1):
         keys = [term["metric"] for term in eligible(side)]
         terms = {term["metric"]: term["name"] for term in eligible(side)}
@@ -72,6 +73,22 @@ def results(out, report):
             raise ValueError("Incomplete grid")
         seen = f[f.role.eq("marker")]
         links = r[r.both_terms]
+        if "adjusted" in b:
+            if not b[["adjusted", "unnecessary", "fallback"]].sum(axis=1).eq(b.people).all():
+                raise ValueError("Pairing did not account for everyone")
+            log = pd.read_csv(out / f"routes-{sex}.csv")
+            for col in ("people", "fields", "markers"):
+                if not log[col].eq(log[col].astype(int)).all():
+                    raise ValueError("Fractional panel test count")
+                log[col] = log[col].astype(int)
+            by = ["study", "panel"]
+            for sample, count in ((f, "fields"), (seen, "markers")):
+                expected = sample.groupby(by).actual.sum()
+                actual = log.groupby(by)[count].sum()
+                if not expected.equals(actual[actual > 0]):
+                    raise ValueError("Missing held-out pairing counts")
+            log["sex"] = side
+            routes.append(log)
         for grouping in ([], ["panel"], ["study"], ["study", "panel"]):
             blocks = seen.groupby(grouping) if grouping else [((), seen)]
             for fields, g in blocks:
@@ -115,6 +132,12 @@ def results(out, report):
         c.insert(5, "name", c.metric.map(names))
         coverage.append(c)
         people.append(b)
+    if routes:
+        if len(routes) != len(SIDES):
+            raise ValueError("Different panel test methods by sex")
+        pd.concat(routes, ignore_index=True).to_csv(
+            report / "routes.csv", index=False, lineterminator="\n"
+        )
     for name, frames in [
         ("measurements", items),
         ("correlations", pairs),

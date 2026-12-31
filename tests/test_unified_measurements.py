@@ -8,7 +8,9 @@ import pytest
 
 from lwc.combined import SIDES, eligible
 from lwc.splits import partition
-from studies.reconstruction.database import materialize, read_blocks
+from studies.reconstruction.age_bias import personal
+from studies.reconstruction.database import check_pairing, materialize, read_blocks
+from studies.reconstruction.paired import AdjustedPairing
 from studies.reconstruction.profiles import Marginal
 from studies.reconstruction.transfer_check import joint_r, ks_points, study_test
 from studies.reconstruction.unified import (
@@ -62,6 +64,14 @@ def test_all_native_values_and_sources_survive_but_an_entire_missing_panel_is_pr
     counts, coverage = materialize(p, v, keys, target)
     assert counts.people.sum() == counts.complete.sum() == len(p)
     assert counts.individualized.sum() == len(p) - 1
+    # The last person's prediction uses age alone. Joint donors still exist.
+    assert counts.adjusted.sum() == 220
+    assert counts.unnecessary.sum() == 220
+    assert counts.fallback.sum() == 0
+    original = tmp_path / "original"
+    materialize(p, v, keys, original, adjusted=False)
+    difference = check_pairing(original, target)
+    assert difference["reordered"] == difference["changed_composites"] == 220
     assert coverage.query('wave=="III" and metric==118').individual.item() == 219
     assert pd.read_parquet(target / "people.parquet").equals(p)
     all_indices = []
@@ -79,7 +89,11 @@ def test_leave_study_out_does_not_fit_hidden_assay_or_infer_unseen_protocol_cali
     p, v, keys = cohort()
 
     def check(x):
-        ans, _ = study_test(p, x, keys, "III")
+        log = []
+        ans, _ = study_test(p, x, keys, "III", pairing_log=log)
+        assert (
+            sum(row["fields"] for row in log) == x.loc[p.wave.eq("III"), scope(keys)].count().sum()
+        )
         return next(r for r in ans if r["metric"] == 1239)
 
     original = check(v)
@@ -96,6 +110,42 @@ def test_leave_study_out_does_not_fit_hidden_assay_or_infer_unseen_protocol_cali
     v.loc[p.wave.eq("A"), [118, 1239, 1253]] = np.nan
     missing = check(v)
     assert missing["unsupported"] == 220 and missing["individual"] == 0
+
+
+def test_another_natural_gap_can_prevent_pairing_of_a_hidden_panel():
+    p, v, keys = cohort()
+    train = p.loc[p.partition.eq("development") & p.wave.eq("A")]
+    test = p.loc[p.wave.eq("III")]
+    donors = v.loc[train.index].copy()
+    donors.loc[train.index[::2], 9] = np.nan
+    donors.loc[train.index[1::2], [118, 1253]] = np.nan
+    model = Transfer.fit(train, donors, keys)
+    hidden = panels(keys)["urine"]
+    visible = v.loc[test.index].drop(columns=list(hidden))
+    visible.loc[test.index[:10], 9] = np.nan
+    pairing = AdjustedPairing(model, train, donors, test, hidden)
+    for _ix, g, _ in batches(model, test, visible, keys, hidden=hidden, pairing=pairing):
+        np.testing.assert_allclose(g[118], 100 * g[1239] / g[1253])
+    log = pairing.audit(test)
+    assert log.method.iloc[:10].eq("no_joint_sample").all()
+    assert log.method.iloc[10:].eq("adjusted").all()
+    assert log.missing_inputs.iloc[:10].eq(3).all()
+
+
+def test_same_submission_same_profile_distribution_even_if_batch_position_changes():
+    p, v, keys = cohort()
+    train = p.loc[p.partition.eq("development")]
+    donors = v.loc[train.index]
+    model = Transfer.fit(train, donors, keys)
+    procedures = p.iloc[:3][["wave", "source", "sex"]]
+    submitted = v.iloc[:3].copy()
+    submitted[[118, 1239, 1253]] = np.nan
+    submitted[9] = [63, 72, 63]
+    dummy = {"terms": [{"metric": 118, "x": [0, 200], "y": [0, 1]}]}
+    result, mode = personal(model, train, donors, procedures, submitted, dummy, steps=4)
+    assert (mode == "adjusted").all()
+    assert np.isfinite(result).all() and not np.array_equal(result[0], result[1])
+    np.testing.assert_equal(result[0], result[2])
 
 
 def test_no_test_participants_fit_the_model_or_influence_the_rank_scales():

@@ -10,6 +10,7 @@ import pyarrow as pa
 import pyarrow.parquet as pq
 
 from .inputs import bases, label
+from .paired import AdjustedPairing
 from .unified import (
     COMPOSITES,
     NODES,
@@ -63,10 +64,11 @@ def save_block(writer, buf, fields):
     writer.write_table(table)
 
 
-def materialize(p, v, keys, out):
+def materialize(p, v, keys, out, *, adjusted=True):
     """Preserve original IDs, native readings and actual protocol metadata."""
     tr = p.partition.eq("development")
     model = Transfer.fit(p.loc[tr], v.loc[tr], keys)
+    pairing = AdjustedPairing(model, p.loc[tr], v.loc[tr], p) if adjusted else None
     fields = scope(keys)
     matrix = v[fields].to_numpy()
     out.mkdir(exist_ok=False, parents=True)
@@ -77,6 +79,7 @@ def materialize(p, v, keys, out):
         fields=fields,
         states=STATES,
         nodes=NODES,
+        pairing="adjusted_empirical" if adjusted else "original",
         methods=methods(p, keys, model),
         alternate_inputs={"KOMPAS": ["transferrin"], "J": ["uibc"]},
     )
@@ -91,7 +94,7 @@ def materialize(p, v, keys, out):
     ) as writer:
         buf = []
         done = 0
-        for ix, draws, linked in batches(model, p, v, keys):
+        for ix, draws, linked in batches(model, p, v, keys, pairing=pairing):
             block = np.stack([draws[k] for k in fields], axis=1)
             state = np.where(
                 np.isfinite(block).any(axis=2),
@@ -120,6 +123,8 @@ def materialize(p, v, keys, out):
     pd.DataFrame(status, columns=list(map(str, fields)), index=p.index).to_parquet(
         out / "status.parquet"
     )
+    if adjusted:
+        pairing.audit(p).to_parquet(out / "pairing.parquet")
     return verify(out)
 
 
@@ -146,6 +151,16 @@ def verify(out):
         raise ValueError("Missing database linkage")
     raw = v[list(map(str, fields))].to_numpy()
     flags = state.to_numpy()
+    if layout.get("pairing") == "adjusted_empirical":
+        log = pd.read_parquet(out / "pairing.parquet")
+        missing = ~state[list(map(str, ingredients(keys)))].isin([1, 4])
+        if (
+            not p.index.equals(log.index)
+            or not log.missing_inputs.eq(missing.sum(axis=1)).all()
+            or not log.method.eq("unnecessary").equals(log.missing_inputs.lt(2))
+            or not log.method.eq("adjusted").equals(log.joint_donors.ge(2))
+        ):
+            raise ValueError("Inconsistent pairing record")
     if not set(np.unique(flags)).issubset(range(len(STATES))):
         raise ValueError("Unknown state")
     if "128" in v:
@@ -196,6 +211,14 @@ def verify(out):
     coverage = []
     for (study, w, s), ix in p.groupby(["study", "wave", "source"]).indices.items():
         a = flags[ix]
+        routes = {}
+        if layout.get("pairing") == "adjusted_empirical":
+            method = log.method.iloc[ix]
+            routes = dict(
+                adjusted=int(method.eq("adjusted").sum()),
+                unnecessary=int(method.eq("unnecessary").sum()),
+                fallback=int((~method.isin(["adjusted", "unnecessary"])).sum()),
+            )
         summary.append(
             dict(
                 study=study,
@@ -209,6 +232,7 @@ def verify(out):
                 all_individual=int(((valid_rows[ix] == NODES) & (a != 3).all(axis=1)).sum()),
                 markers_complete=int((a[:, : len(keys)] > 0).all(axis=1).sum()),
                 age_only_people=int((a == 3).any(axis=1).sum()),
+                **routes,
             )
         )
         for j, k in enumerate(fields):
@@ -236,6 +260,45 @@ def verify(out):
     return pd.DataFrame(summary), grid
 
 
+def check_pairing(original, adjusted):
+    """Read back the two builds of the same records, including every fallback."""
+    for file in ("people.parquet", "recorded.parquet", "status.parquet"):
+        if not pd.read_parquet(original / file).equals(pd.read_parquet(adjusted / file)):
+            raise ValueError(f"Changed original data or coverage flags in {file}")
+    before, after = [
+        json.loads((path / "layout.json").read_text(encoding="utf8"))
+        for path in (original, adjusted)
+    ]
+    if any(before[k] != after[k] for k in ("keys", "fields", "nodes", "methods")):
+        raise ValueError("Incompatible database layouts")
+    paired = pd.read_parquet(adjusted / "pairing.parquet").method.eq("adjusted").to_numpy()
+    changed = np.zeros(len(paired), bool)
+    combined = np.zeros(len(paired), bool)
+    checks = np.zeros(len(paired), int)
+    for (ix, a), (iy, b) in zip(read_blocks(original), read_blocks(adjusted), strict=True):
+        if not np.array_equal(ix, iy):
+            raise ValueError("Unaligned database blocks")
+        np.add.at(checks, ix, 1)
+        for k in a:
+            same = (a[k] == b[k]) | (np.isnan(a[k]) & np.isnan(b[k]))
+            changed[ix] |= ~same.all(axis=1)
+            if same.all():
+                continue
+            x, y = np.sort(a[k], axis=1), np.sort(b[k], axis=1)
+            if k in COMPOSITES:
+                combined[ix] |= ~((x == y) | (np.isnan(x) & np.isnan(y))).all(axis=1)
+            elif not np.array_equal(x, y, equal_nan=True):
+                raise ValueError(f"Changed distribution of input {k}")
+    if (checks != 1).any() or (changed & ~paired).any():
+        raise ValueError("Missing participant or changed fallback")
+    return dict(
+        people=len(paired),
+        adjusted=paired.sum(),
+        reordered=changed.sum(),
+        changed_composites=combined.sum(),
+    )
+
+
 def write_audit(out, sex, tables):
     out.mkdir(exist_ok=True, parents=True)
     for name, x in zip(["people", "coverage"], tables, strict=True):
@@ -247,11 +310,14 @@ if __name__ == "__main__":
     parser.add_argument("store", type=Path)
     parser.add_argument("extras", type=Path)
     parser.add_argument("output", type=Path)
+    parser.add_argument(
+        "--original", action="store_true", help="Replay the original transfer study"
+    )
     args = parser.parse_args()
     from .transfer_check import audit
 
     for sex, (p, v, keys) in enumerate(load_records(args.store, args.extras), 1):
         private = args.output / f"private-{sex}"
-        tables = materialize(p, v, keys, private)
+        tables = materialize(p, v, keys, private, adjusted=not args.original)
         write_audit(args.output, sex, tables)
-        audit(p, v, keys, args.output)
+        audit(p, v, keys, args.output, adjusted=not args.original)

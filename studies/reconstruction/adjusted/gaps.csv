@@ -1,0 +1,14 @@
+sex,a,b,name_a,name_b,measured_together,missing_together
+men,53,101,Handgrip strength,Hematocrit,0,12118
+men,53,165,Handgrip strength,Reaction time,0,48263
+men,53,847,Handgrip strength,Serum C-peptide,0,44256
+men,101,7191,Hematocrit,Other hand maximum,0,14214
+men,126,7191,Ferritin,Other hand maximum,0,36300
+men,128,7191,Total iron-binding capacity,Other hand maximum,0,29098
+men,165,7191,Reaction time,Other hand maximum,0,50359
+men,847,7191,Serum C-peptide,Other hand maximum,0,46352
+men,960,7191,Total homocysteine,Other hand maximum,0,40344
+men,1125,7191,C-reactive protein,Other hand maximum,0,30101
+women,29,53,Thigh circumference,Handgrip strength,0,37131
+women,53,101,Handgrip strength,Hematocrit,0,11848
+women,53,847,Handgrip strength,Serum C-peptide,0,48777
