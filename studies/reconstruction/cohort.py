@@ -1,20 +1,20 @@
 """Read compatible examination results, retaining the original study and partitions."""
 
+from lwc.combined import SIDES, eligible
 from lwc.profiles.database import COVERAGE, load
 
-from .domains import panel_ids
 from .external import append
 from .inputs import bases, label
 from .joint import JointModel
 
 
-def files(folder, additions=None, *, released=False):
-    keys = panel_ids(released=released)
+def files(folder, additions=None):
+    keys = [[t["metric"] for t in eligible(s)] for s in SIDES]
     all_keys = set(sum(keys, []))
 
-    # Preserve even readings whose only derived term left the panel.
-    inputs = panel_ids(released=True)
-    extra = {b for w in COVERAGE for k in sum(inputs, []) if k in COVERAGE[w] for b in bases(w, k)}
+    extra = {
+        b for w in COVERAGE for k in keys[0] + keys[1] if k in COVERAGE[w] for b in bases(w, k)
+    }
     p, x, _ = load(folder, all_keys | extra)
     # Neither the reconstruction nor the comparisons see a sampling weight or event.
     p = p[

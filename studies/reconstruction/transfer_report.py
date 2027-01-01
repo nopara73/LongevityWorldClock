@@ -9,7 +9,6 @@ import pandas as pd
 from lwc.combined import SIDES, eligible
 from lwc.profiles.register import labels
 
-from .domains import panel_ids
 from .unified import scope
 
 
@@ -43,7 +42,7 @@ def summarize(f, r):
     )
 
 
-def results(out, report, *, released=False):
+def results(out, report):
     report.mkdir(exist_ok=True, parents=True)
     overall = []
     panels = []
@@ -52,9 +51,8 @@ def results(out, report, *, released=False):
     coverage = []
     people = []
     routes = []
-    panels_by_sex = panel_ids(released=released)
     for sex, side in enumerate(SIDES, 1):
-        keys = panels_by_sex[sex - 1]
+        keys = [term["metric"] for term in eligible(side)]
         terms = {term["metric"]: term["name"] for term in eligible(side)}
         names = {k: terms.get(k, labels()[k][0]) for k in scope(keys)}
         c = pd.read_csv(out / f"coverage-{sex}.csv")
@@ -161,6 +159,5 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("out", type=Path)
     parser.add_argument("report", type=Path)
-    parser.add_argument("--released", action="store_true", help="Replay the pre-screen panels")
     args = parser.parse_args()
-    results(args.out, args.report, released=args.released)
+    results(args.out, args.report)

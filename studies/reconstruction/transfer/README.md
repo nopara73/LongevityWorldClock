@@ -76,7 +76,7 @@ Use the [verified study files and additional grip sources](../README.md#reproduc
 
 ```powershell
 python -m studies.reconstruction.database $store $extras $out --original
-python -m studies.reconstruction.transfer_report $out studies/reconstruction/transfer --released
+python -m studies.reconstruction.transfer_report $out studies/reconstruction/transfer
 ```
 
 The [database writer](../database.py) reads the saved profiles back and verifies participant coverage, recorded values and calculated results. Each sex has a private directory with participant and partition keys in `people.parquet`, original readings in `recorded.parquet`, field flags in `status.parquet` and the 128 possibilities in `profiles.parquet`. Use `layout.json` for the flags and protocols. In `read_blocks`, the row number indexes the participant table from zero. The same position across measurement arrays identifies one joint profile.

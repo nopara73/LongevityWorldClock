@@ -324,6 +324,6 @@ if __name__ == "__main__":
     cli.add_argument("--later", action="store_true")
     args = cli.parse_args()
     args.output.mkdir(exist_ok=True, parents=True)
-    people, values, panels = files(args.folder, released=True)
+    people, values, panels = files(args.folder)
     for s, ks in enumerate(panels, 1):
         compare(args.folder, people, values, ks, s, args.output, later=args.later)

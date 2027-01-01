@@ -14,7 +14,7 @@ from .stress import qualified, study_gaps
 
 
 def run(folder, extras, output):
-    p, x, panels = files(folder, extras, released=True)
+    p, x, panels = files(folder, extras)
     added = p.wave.isin(EXTERNAL)
     if not groups(p.loc[added]).equals(p.partition.loc[added]) or not p.index.equals(x.index):
         raise ValueError("Bad external keys or partitions")

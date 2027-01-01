@@ -394,7 +394,7 @@ def run(store, extras, sex):
     from .cohort import files, fit
     from .overlap import from_records
 
-    people, readings, panels = files(store, extras, released=True)
+    people, readings, panels = files(store, extras)
     keys = panels[sex - 1]
     model = fit(people, readings, keys, sex)
     eligible = people.loc[people.sex.eq(sex) & people.partition.ne("reference")]

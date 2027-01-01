@@ -13,7 +13,6 @@ from lwc.reference_draws import age_parameters
 
 from .checks import PANELS, local, study
 from .cohort import files
-from .domains import panel_ids
 from .inputs import FORMULAS, bases, calculate, label
 from .profiles import Marginal, grid
 
@@ -26,8 +25,8 @@ def study_ids(p):
     return p.wave.map(study)
 
 
-def load_records(store, extras, *, released=False):
-    p, x, panels = files(store, extras, released=released)
+def load_records(store, extras):
+    p, x, panels = files(store, extras)
     p["study"] = study_ids(p)
     # These auxiliary measurements never become clock terms. BMI is withheld
     # with all body measurements. The cognitive score has no panel ingredients.
@@ -39,13 +38,10 @@ def load_records(store, extras, *, released=False):
             f = read_table(store, w, "qualified")
             for k in requested:
                 p.loc[f.index, str(k)] = f[k]
-    recorded = panel_ids(released=True)
     for sex, keys in enumerate(panels, 1):
         g = p.loc[p.sex.eq(sex)].copy()
         columns = list(keys) + sorted(
-            {b for w in g.wave.unique() for k in recorded[sex - 1] for b in bases(w, k)}
-            - set(keys),
-            key=str,
+            {b for w in g.wave.unique() for k in keys for b in bases(w, k)} - set(keys), key=str
         )
         values = pd.DataFrame(np.nan, index=g.index, columns=columns)
         for (w, s), ix in g.groupby(["wave", "source"]).groups.items():
@@ -351,10 +347,6 @@ def _propose(fit, w, s, known, targets, z, age, original, nodes):
 
 def derive(w, values, keys):
     out = dict(values)
-    if 972 in keys and 1022 not in keys and 108 in values and 1022 in values:
-        # The latent differential is unnecessary for an empty count. Recorded
-        # results, including those rounded by a laboratory, are restored below.
-        out[1022] = np.where(values[108] == 0, np.nan, values[1022])
     for k in keys:
         if k not in COMPOSITES:
             continue
@@ -363,15 +355,6 @@ def derive(w, values, keys):
             result = np.where(values[97] < 400, result, np.nan)
         out[k] = result
     return out
-
-
-def differential(count, total, fallback):
-    """A measured count constrains the differential only for a positive total."""
-    observed = np.isfinite(count)
-    pct = np.divide(
-        100 * count, total, out=np.full_like(total, np.nan, dtype=float), where=total > 0
-    )
-    return np.where(observed, pct, fallback)
 
 
 def batches(model, p, v, keys, *, hidden=None, nodes=NODES, pairing=None):
@@ -404,24 +387,15 @@ def batches(model, p, v, keys, *, hidden=None, nodes=NODES, pairing=None):
     # masking. Keep the restricted masks only for the historical experiments.
     full = hidden is None or pairing is not None
     requested = [b for b in bases0 if full or b in masks]
-    # Do not request a differential for someone with zero known white cells.
-    # When the total is masked its value cannot select a missingness pattern.
-    empty = np.zeros(len(p), bool)
-    if 972 in keys and 1022 not in keys and 108 in available:
-        empty = available[108].eq(0).to_numpy()
     # A fixed test group can have no matching target in any donor. Leave it blank.
     for (w, s), pos in sources.items():
         patterns = np.isfinite(np.column_stack((zz[pos], a[pos])))
-        if empty[pos].any():
-            patterns = np.column_stack((patterns, empty[pos]))
         _, inv = np.unique(np.packbits(patterns, axis=1), axis=0, return_inverse=True)
         for number in np.unique(inv):
             group = pos[inv.ravel() == number]
             known = [k for j, k in enumerate(ids) if np.isfinite(zz[group[0], j])]
             base = [k for j, k in enumerate(available) if np.isfinite(a[group[0], j])]
             missing = [k for k in requested if k not in base and k in model.columns]
-            if empty[group[0]] and 1022 in missing:
-                missing.remove(1022)
             for start in range(0, len(group), 96):
                 rows = group[start : start + 96]
                 raw = {k: a[rows, available.columns.get_loc(k)] for k in base}
@@ -448,11 +422,11 @@ def batches(model, p, v, keys, *, hidden=None, nodes=NODES, pairing=None):
                 if fixed_pct:
                     # A directly measured lymphocyte count and total imply the percentage.
                     count = observed[rows, fields.index(972)]
-                    data[1022] = differential(count[:, None], data[108], data[1022])
+                    data[1022] = np.where(
+                        np.isfinite(count[:, None]), 100 * count[:, None] / data[108], data[1022]
+                    )
                 if pairing is not None:
                     targets = set(requested).difference(base)
-                    if empty[group[0]]:
-                        targets.discard(1022)
                     if fixed_pct and np.isfinite(count).any():
                         if not np.isfinite(count).all() or 108 not in base:
                             raise ValueError("Ambiguous calculated lymphocyte percentage")
