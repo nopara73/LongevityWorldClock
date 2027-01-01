@@ -1,6 +1,10 @@
 # Reconstructing participant profiles
 
-**[We reconstructed profiles for 122,460 participants](adjusted/README.md).** Suppose both fasting glucose and triglycerides are missing. We keep the same possible values for each. To decide which values go together, we look at how the two readings varied together in people who had both measured, after accounting for age and their other readings.
+**We selected [method 2](adjusted/four-way.md) for the next reconstruction.** It combines local measurement distributions with a two-component mixture of profiles and keeps adjusted empirical pairing. It reduced the average shift when we revealed hidden readings in both samples. The comparison used other people's visible readings from the same survey or source. How well it works for a person from an unfamiliar lab remains open.
+
+## Existing database
+
+[We reconstructed profiles for 122,460 participants](adjusted/README.md) before adding the mixture. Suppose both fasting glucose and triglycerides are missing. We keep the same possible values for each. To decide which values go together, we look at how the two readings varied together in people who had both measured, after accounting for age and their other readings.
 
 We apply [adjusted empirical pairing](simultaneous/README.md) across all missing panels together. We found joint observations for 15,118 people. For 106,752 we kept the original joint estimates. The other 590 had only one missing input. The [same rule](../../docs/research-rules.md#unified-database) applies to research and personal estimates. The published clocks are unchanged.
 

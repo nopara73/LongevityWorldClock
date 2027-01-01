@@ -1,6 +1,6 @@
 # Does the estimate still drift when we reveal real readings?
 
-**Local lab distributions plus a two-component mixture reduced the average drift in every group shown below, in both samples and both sexes.** It helped least in the highest-scoring women in the audit. Their estimates still rose by 3.19 years on average. The published clocks are unchanged.
+**We selected method 2, local measurement distributions plus a two-component mixture, for the [next reconstruction](../../../docs/research-rules.md#unified-database).** It reduced the average drift in every group shown below, in both samples and both sexes. It helped least in the highest-scoring women in the audit. Their estimates still rose by 3.19 years on average. “Current” in the tables identifies the reconstruction used as the baseline for this experiment. The published clocks are unchanged.
 
 We hid half the available measurement panels, estimated each person's biological age, then restored the readings. Positive numbers mean the estimate went up. A well-calibrated method would average close to zero in each group and have a slope near 1. We also checked how much of the association between visible and hidden contributions the method recovered before conversion to years. The target for that column is 100%.
 
