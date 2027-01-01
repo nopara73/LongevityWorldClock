@@ -9,7 +9,7 @@ from research import paper as rp
 
 from . import manuscript as ms
 from . import screening
-from .combined_chapters import charts, draw
+from .combined_chapters import YOUNG_ADULT_LIMIT, charts, draw
 from .composition import STAGES
 from .layout import INK, SB, SEX, SLATE, TB, TEAL, B, L, R, S
 from .metadata import PDF, TOOL, download
@@ -356,8 +356,8 @@ def discussion(doc, s):
     y = doc.heading(y + 9, "Young adults and extrapolation")
     y = doc.para(
         y,
-        "At ages 18–19 the median reading was "
-        + f"{s.m.ref['checks']['young']['median']:.1f} years for men and {s.w.ref['checks']['young']['median']:.1f} for women. The scale compresses ages substantially. A gap from someone’s calendar age cannot be read as years of accelerated aging. Beyond 79 we rely on a projection.",
+        f"{YOUNG_ADULT_LIMIT} At ages 18–19 the median reading was "
+        f"{s.m.ref['checks']['young']['median']:.1f} years for men and {s.w.ref['checks']['young']['median']:.1f} for women. A gap from someone’s calendar age cannot be read as years of accelerated aging. Beyond 79 we rely on a projection.",
     )
     y = doc.heading(y + 9, "What the comparison leaves open")
     y = doc.para(
