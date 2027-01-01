@@ -146,7 +146,8 @@ def test_existing_profiles_keep_every_person_input_and_node(tmp_path, monkeypatc
 
 def test_all_profile_counts_match_the_original_adjusted_grid():
     totals = json.loads((BASE / "domain-coverage.json").read_text("utf8"))
-    grid = pd.read_csv(BASE / "adjusted/grid.csv")
+    # Pairing preserves the coverage grid. Its single published copy is in transfer.
+    grid = pd.read_csv(BASE / "transfer/grid.csv")
     people = pd.read_csv(BASE / "adjusted/people.csv")
     for side, keys in zip(SIDES, domains.panel_ids(), strict=True):
         record = totals[side]
