@@ -195,8 +195,8 @@
     }
   },
   "aggregates": {
-    "studies/scoring/comparison.json": "e83f3ea9e6f940c7a333d7b18bc0a60cda8c6ad808cee81b4a2f61618b12930a",
-    "studies/scoring/weights.json": "4cee81e55e148085fdb70ba518e4fd7037b922327b5ac24d490dfb75b7dfd9f1",
+    "studies/scoring/comparison.json": "19d6b3693c8746208921c7f59b19bf83207a21b28215ff4b5c4503ef4b1797eb",
+    "studies/scoring/weights.json": "6ac27b7f07d864d816adc77e052892eafbce992c06ee23dbf0da0799426092c0",
     "studies/scoring/masking.json": "2afbb76daeecaa9a1483e7505f50e707ff3e873087381a58f2a37033e70fd95a",
     "studies/scoring/calibration-men.json": "8744758ec206540eb2f22f9c80e9896e0cc926c58038d6404653979e227b1442",
     "studies/scoring/calibration-women.json": "2dbcd01b1dfcd7683909ef1b5bbc135dbd552674d7db962f79dedc4e2b5b2ee1",
@@ -205,7 +205,7 @@
     "studies/scoring/men.json": "0476baf60f639544ae3326fab0486a78698f3e2fc1b47e8edfcb5b44513d478c",
     "studies/scoring/women.json": "95b2b3e6e787c8233e795b86dbd72d780734bf79cd2090066130bfafea3cc16b",
     "research/selection/curves.jsonl": "bd4073c2d8e40cbf4da6ed612d01afd984c806d612b7710da4b337eac3b636ea",
-    "research/selection/results.json": "18147e5da3ea501b06cfa94749561de62cd0559425f222359f2694924611925b",
+    "research/selection/results.json": "8589e2df5eb8f93b3dadd322c04b4297168c28fe2c7f15a06fcb377c95d561b1",
     "lwc/calibrate.c": "486ad358e4899ff9e6093c6b34283dff61080883fe05ad8adab8403701811aad",
     "studies/scoring/people-men.csv": "a4b8dd723e23f5d2ecd54e81f1965b092f7dcfbd3641318e23549a2c00c62ac1",
     "studies/scoring/people-women.csv": "2502b91385896d7eb45e2412023e1e1acddf67fc517bc1d7fa46088f9ded34ac",

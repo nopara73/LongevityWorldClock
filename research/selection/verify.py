@@ -16,7 +16,7 @@ from .input_review import combined
 from .intake import intake
 from .parts import outcome
 from .protocol import HIGH, LOW, STATE, direction
-from .results import build
+from .results import build, register_digest
 from .reviewer import intervals, read
 from .score import project, unique_mesh
 from .sweep import sweep
@@ -24,6 +24,12 @@ from .valley import search, simplex
 
 
 def regressions():
+    row = dict(mc=[0.0, 0.3], q=0.05, predicts=True)
+    fingerprint = register_digest([row])
+    assert fingerprint == register_digest([dict(row, mc=[0.0, 0.1 + 0.2])])
+    assert fingerprint != register_digest([dict(row, mc=[0.0, 0.30000001])])
+    assert fingerprint != register_digest([dict(row, q=0.05000000000000001)])
+    assert fingerprint != register_digest([dict(row, predicts=False)])
     gp.verify()
     rng = np.random.default_rng(566)
     # Check branch-and-bound against every possible split, including both monotone fits.

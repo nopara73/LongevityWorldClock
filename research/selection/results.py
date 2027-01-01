@@ -74,6 +74,11 @@ def count(pairs):
     return [sum(s == i for _, s in pairs) for i in (1, 2)] + [len({k for k, s in pairs})]
 
 
+def register_digest(rows):
+    """Canonicalize only the platform-dependent binomial endpoints for hashing."""
+    return digest([dict(r, mc=[round(v, 10) for v in r["mc"]]) for r in rows])
+
+
 def build(ts, curves):
     from research.verify import multiplicity
 
@@ -109,7 +114,7 @@ def build(ts, curves):
     return dict(
         edition="v2026-12-29.1",
         through=14,
-        register=digest(list(ts.values())),
+        register=register_digest(ts.values()),
         curves=digest([curves[p] for p in sorted(passed)]),
         **checks,
         changes=changes,

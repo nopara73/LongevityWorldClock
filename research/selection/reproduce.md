@@ -16,6 +16,8 @@ python -m research.selection.verify
 
 Open `output/selection/index.html` in a browser. The file works offline. Checks include the fast solver against dense covariance calculations, the constrained fit against enumerating every split on small examples, the source register and screening identities, the Step 12 multiplicity calculations, the geometry of every stored score, each frozen request against both responses and both Step 14 correction families. The input tests use the per-protocol statistics in [the released paired observations summary](../../studies/variation/step14.jsonl). The public replay requires neither model access nor participant data.
 
+The Step 12 register checksum rounds only the endpoints of the simulation error intervals to ten decimal places. The binomial solver can differ in its last digits across platforms. All calculations retain full precision, including the adjusted p-values and selection decisions.
+
 ## Step 2 identities
 
 The [grouping decisions](identities.py) link each original name, proposal and measurement ID to the reading we screened. The [entry ledger](entry.json) records these links under `merges`. Follow the original names in the guide to see each formula. A restriction on a calculated value does not restrict the underlying measurement.
