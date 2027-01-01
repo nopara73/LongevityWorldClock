@@ -66,6 +66,10 @@ For the original highest-scoring 266 women in the audit, method 3 raised the par
 
 Even with the richer target fixed, method 2 reduced the gap in the highest tenth in both samples and both sexes. The local estimates require visible readings from other people at the same lab or in the same survey wave.
 
+## Would more mixture components help?
+
+We [tested three components in men and five in women](components.md) in the same audit. Both improved the average shift in the lowest tenth. When each version picked its own highest tenth, the shift grew slightly for both sexes.
+
 ## How much did individual estimates move?
 
 The first column of errors compares partial estimates to the same richer target. The second averages absolute changes when each method scores both records. The next two show how often the partial estimate’s central 90% range contained the fixed target and its average width in years. The last column compares predicted and measured contributions from the hidden readings alone, in mortality score units.

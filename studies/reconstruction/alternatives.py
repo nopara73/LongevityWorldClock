@@ -21,7 +21,7 @@ class Mixture:
     covariance: np.ndarray
 
 
-def em(residual, covariance, iterations=70):
+def em(residual, covariance, iterations=70, *, components=2):
     """Full Gaussian EM with analytic first and second moments of missing entries."""
     observed = np.isfinite(residual)
     use = observed.any(axis=1)
@@ -33,15 +33,20 @@ def em(residual, covariance, iterations=70):
     ]
     blocks = [(rows, have, missing, z[np.ix_(rows, have)]) for rows, have, missing in groups]
     n, d = z.shape
+    if components < 1:
+        raise ValueError("Need at least one component")
+    scales = np.linspace(0.65, 1.35, components) if components > 1 else np.ones(1)
     fit = Mixture(
-        np.array([0.5, 0.5]), np.zeros((2, d)), np.array([0.65, 1.35])[:, None, None] * covariance
+        np.full(components, 1.0 / components),
+        np.zeros((components, d)),
+        scales[:, None, None] * covariance,
     )
     history = []
     for step in range(iterations):
-        log_p = np.empty((n, 2))
-        means = np.empty((2, n, d))
-        conditional = [[], []]
-        for j in range(2):
+        log_p = np.empty((n, components))
+        means = np.empty((components, n, d))
+        conditional = [[] for _ in range(components)]
+        for j in range(components):
             mu = fit.center[j]
             sigma = fit.covariance[j]
             for rows, have, miss, x in blocks:
@@ -62,7 +67,7 @@ def em(residual, covariance, iterations=70):
         history.append(ll.sum())
         resp = np.exp(log_p - ll[:, None])
         mass = resp.sum(axis=0)
-        for j in range(2):
+        for j in range(components):
             weights = resp[:, j] / mass[j]
             fit.probability[j] = mass[j] / n
             fit.center[j] = weights @ means[j]
@@ -79,10 +84,10 @@ def em(residual, covariance, iterations=70):
     return fit, np.asarray(history)
 
 
-def fit_mixture(model, train, donors):
+def fit_mixture(model, train, donors, *, components=2):
     z = _ranks(train, donors, model.columns)[0].to_numpy()
     trend, _ = model.latent([], model.columns, None, train.exam_age.to_numpy())
-    return em(z - trend, model.covariance)
+    return em(z - trend, model.covariance, components=components)
 
 
 def prepare(database, private, sex):

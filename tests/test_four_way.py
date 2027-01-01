@@ -133,3 +133,55 @@ def test_audit_includes_the_selected_challenger_and_extra_curve_check():
     by_method = means.groupby("method").mae.mean()
     assert set(by_method.index) == {1, 2, 3, 4}
     assert set(checks.query('sample=="paired"').method) == {1, by_method.drop(1).idxmin(), 3}
+
+
+@pytest.mark.parametrize("k", [1, 2, 3, 5])
+def test_em_full_data_first_step_and_initialization(k):
+    # Use an independent likelihood calculation, with the original two-component scales.
+    from scipy.stats import multivariate_normal
+
+    z = np.random.default_rng(12).normal(size=(180, 3))
+    scales = {1: [1.0], 2: [0.65, 1.35], 3: [0.65, 1.0, 1.35], 5: [0.65, 0.825, 1.0, 1.175, 1.35]}[
+        k
+    ]
+    expected = np.column_stack([multivariate_normal.pdf(z, cov=s * np.eye(3)) for s in scales])
+    expected /= expected.sum(axis=1, keepdims=True)
+    fit, _ = em(z, np.eye(3), 1, components=k)
+    np.testing.assert_allclose(fit.probability, expected.mean(axis=0))
+    np.testing.assert_allclose(fit.center, (expected / expected.sum(axis=0)).T @ z, atol=1.0e-13)
+    if k == 2:
+        original, _ = em(z, np.eye(3), 1)
+        np.testing.assert_array_equal(fit.covariance, original.covariance)
+
+
+def test_component_check_reuses_same_groups_and_richer_baseline():
+    from pathlib import Path
+
+    folder = Path(__file__).resolve().parents[1] / "studies/reconstruction/adjusted"
+    master = pd.read_csv(folder / "four-way.csv").query("sample=='paired' and method==2")
+    groups = pd.read_csv(folder / "components.csv")
+    coverage = pd.read_csv(folder / "component-coverage.csv")
+    assert set(zip(coverage.sex, coverage.components, strict=True)) == {
+        ("men", 2),
+        ("men", 3),
+        ("women", 2),
+        ("women", 5),
+    }
+    for sex, part in coverage.groupby("sex"):
+        assert part.common.nunique() == 1
+        assert part.common.max() <= part.eligible.min() - part.unscorable.max()
+        np.testing.assert_allclose(part.estimated / part.actual, part.recovery)
+        if part.common.min() == part.eligible.min():
+            base = groups[
+                (groups.sex == sex) & (groups.components == 2) & (groups.groups != "two")
+            ].copy()
+            base["groups"] = base.groups.replace({"original": "fixed"})
+            index = ["groups", "group", "target"]
+            prior = master.loc[master.sex.eq(sex)].set_index(index).sort_index()
+            now = base.set_index(index).sort_index()
+            assert now.index.equals(prior.index)
+            for name in ["shift", "mae", "inside", "width", "slope"]:
+                np.testing.assert_allclose(now[name], prior[name])
+    same = groups.query("groups!='regrouped' and target=='fixed'")
+    for _, rows in same.groupby(["sex", "groups", "group"]):
+        assert rows.people.nunique() == rows.richer.nunique() == 1
