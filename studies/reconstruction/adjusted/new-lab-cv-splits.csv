@@ -1,0 +1,9 @@
+sample,sex,block,development,participants,unscorable,no_partial_predictors,no_richer_predictors,cv_unscorable
+personal,men,personal,35086,4796,0,2,0,0
+personal,women,personal,39127,5146,0,0,0,4
+paired,men,continuous,31598,1379,0,1,0,0
+paired,men,other,34684,120,0,120,120,0
+paired,men,third,30103,36,20,36,36,20
+paired,women,continuous,35428,1434,2,1,0,0
+paired,women,other,36660,916,0,916,916,0
+paired,women,third,33402,310,0,310,310,0

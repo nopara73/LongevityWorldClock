@@ -6,7 +6,7 @@ import pandas as pd
 import pytest
 
 from studies.reconstruction.alternatives import Mixture, simulate
-from studies.reconstruction.new_lab import outside, select_blocks
+from studies.reconstruction.new_lab import outside, record_path, select_blocks
 from studies.reconstruction.profiles import Marginal
 from studies.reconstruction.unified import Transfer
 
@@ -20,6 +20,15 @@ def test_hold_out_wave_and_source_even_when_labels_differ():
     assert select_blocks(train).tolist() == ["other", "other", "continuous", "continuous"]
     with pytest.raises(ValueError):
         outside(train, people.reset_index(drop=True))
+
+
+def test_candidate_fits_keep_the_development_choices_and_separate_files(tmp_path):
+    for sex, k in ((1, 3), (2, 5)):
+        base = record_path(tmp_path, "third", sex, 2)
+        candidate = record_path(tmp_path, "third", sex, k)
+        assert candidate != base
+        with pytest.raises(ValueError):
+            record_path(tmp_path, "third", sex, 8 - k)
 
 
 def test_no_local_readings_keeps_mixture_and_individual_scores_independent():
@@ -92,3 +101,34 @@ def test_new_lab_results_account_for_everyone_and_keep_common_groups():
         ["sample", "sex", "groups", "group"]
     ):
         assert part.people.nunique() == part.richer.nunique() == 1
+
+
+def test_new_lab_component_comparison_preserves_cases_and_targets():
+    folder = Path(__file__).resolve().parents[1] / "studies/reconstruction/adjusted"
+    joined = pd.read_csv(folder / "new-lab-cv.csv")
+    counts = pd.read_csv(folder / "new-lab-cv-coverage.csv")
+    splits = pd.read_csv(folder / "new-lab-cv-splits.csv")
+    original = pd.read_csv(folder / "new-lab-splits.csv")
+    pd.testing.assert_frame_equal(splits[original.columns], original)
+    for (sample, sex), block in counts.groupby(["sample", "sex"]):
+        methods = block.set_index("method")
+        assert methods.loc["outside", "components"] == 2
+        assert methods.loc["outside_cv", "components"] == (3 if sex == "men" else 5)
+        parts = splits[(splits["sample"] == sample) & (splits.sex == sex)]
+        assert block.eligible.eq(parts.participants.sum()).all()
+        assert methods.loc["outside_cv", "unscorable"] == parts.cv_unscorable.sum()
+        assert methods.loc["outside", "unscorable"] == parts.unscorable.sum()
+        assert block.no_predictors.eq(parts.no_partial_predictors.sum()).all()
+        assert block.common.nunique() == block.measured.nunique() == 1
+        assert (block.common <= block.eligible - block.unscorable).all()
+        np.testing.assert_allclose(block.predicted / block.measured, block.recovery)
+        rows = joined[(joined["sample"] == sample) & (joined.sex == sex)]
+        all_people = rows.query("groups == 'original_all' and group == 'all' and target == 'fixed'")
+        assert set(all_people.method) == set(block.method)
+        assert all_people.people.eq(block.common.iloc[0]).all()
+        assert all_people.no_predictors.eq(block.common_no_predictors.iloc[0]).all()
+        for _, same in rows.query("groups != 'regrouped' and target == 'fixed'").groupby(
+            ["groups", "group"]
+        ):
+            assert same.people.nunique() == same.richer.nunique() == 1
+            assert same.loc[same.method == "outside", "mae_difference"].item() == 0

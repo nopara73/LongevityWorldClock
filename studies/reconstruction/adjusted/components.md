@@ -4,6 +4,8 @@
 
 We tested those choices on the same 1,535 men and 2,660 women in the [separate audit](four-way.md). Both versions scored everyone. The published clocks are unchanged.
 
+This comparison uses other people's visible readings from the same setting. We also tested [both versions without those readings](new-lab-cv.md).
+
 ## What happened to the same people?
 
 We kept the original groups from the four-way comparison. Each version estimated age with the available panels, then again after we revealed the hidden ones. Positive numbers mean that restoring real readings made people score older on average. Ideally the change would be zero and the slope below 80 would be 1.

@@ -2,6 +2,8 @@
 
 **In the highest-scoring tenth, about half the improvement survived without local comparison readings.** The result depended on whether we had compatible measurements from elsewhere.
 
+We also tested [whether more components help without local data](new-lab-cv.md).
+
 We hid half the available measurement panels, estimated each person's biological age and then revealed the hidden readings. We compared the original reconstruction with [method 2](four-way.md) twice. Once we let it use other people's visible readings from the same survey wave or source to learn how measurements were distributed there. Then we took those local readings away. We still knew which procedures were compatible. Survey waves and sources stand in for labs because we lack consistent lab identifiers.
 
 ## What changed for the same people?

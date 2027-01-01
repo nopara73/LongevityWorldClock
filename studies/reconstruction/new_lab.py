@@ -9,6 +9,7 @@ import pandas as pd
 from lwc.combined import SIDES, scale
 
 from .alternatives import Mixture, fit_mixture, normal_values, simulate
+from .components import COMPONENTS
 from .consistency import inputs
 from .unified import AUX, Transfer
 
@@ -26,13 +27,22 @@ def select_blocks(p):
     return np.select([p.wave.isin(["G", "H"]), p.wave.eq("III")], ["continuous", "third"], "other")
 
 
-def estimate(database, private, sex, tag, clock, model, train, donors, p, masked):
+def record_path(private, tag, sex, k):
+    if k not in (2, COMPONENTS[sex]):
+        raise ValueError("Unexpected component count for this sex")
+    prefix = "outside" if k == 2 else f"outside-k{k}"
+    return private / f"{prefix}-{tag}-{sex}.npz"
+
+
+def estimate(database, private, sex, tag, clock, model, train, donors, p, masked, k=2):
+    path = record_path(private, tag, sex, k)
     subset = outside(train, p)
     print(tag, sex, "outside target waves", len(subset), "of", len(train), flush=True)
     if tag == "personal":
         if len(subset) != len(train):
             raise ValueError("Later waves in training")
-        with np.load(private / f"em-{sex}.npz") as fit:
+        filename = f"em-{sex}.npz" if k == 2 else f"mixture-k{k}-{sex}.npz"
+        with np.load(private / filename) as fit:
             mix = Mixture(fit["probability"], fit["center"], fit["covariance"])
     else:
         train = subset
@@ -40,8 +50,9 @@ def estimate(database, private, sex, tag, clock, model, train, donors, p, masked
         reduced = Transfer.fit(train, donors, model.keys)
         print("lost inputs", set(model.columns) - set(reduced.columns), flush=True)
         model = reduced
-        mix, _ = fit_mixture(model, train, donors)
-    assert len(mix.probability) == 2
+        mix, _ = fit_mixture(model, train, donors, components=k)
+    if len(mix.probability) != k:
+        raise ValueError("Mismatched mixture")
     rich = pd.read_parquet(database / f"private-{sex}" / "recorded.parquet").loc[p.index].copy()
     rich.columns = [int(c) if c.isnumeric() else c for c in rich]
     rich[list(AUX)] = np.nan
@@ -71,7 +82,7 @@ def estimate(database, private, sex, tag, clock, model, train, donors, p, masked
     partial, expected, count, known = run(masked)
     restored, _, later, known_later = run(rich)
     np.savez(
-        private / f"outside-{tag}-{sex}.npz",
+        path,
         partial=partial,
         restored=restored,
         expected=expected,
@@ -85,27 +96,28 @@ def estimate(database, private, sex, tag, clock, model, train, donors, p, masked
     print("finished", tag, sex, len(p), flush=True)
 
 
-def run_checks(database, private, sex):
+def run_checks(database, private, sex, k=2):
     clock, model, train, donors, p, masked, _, _ = inputs(database, private, sex, "personal")
-    estimate(database, private, sex, "personal", clock, model, train, donors, p, masked)
+    estimate(database, private, sex, "personal", clock, model, train, donors, p, masked, k)
 
 
-def strict(database, private, sex):
+def strict(database, private, sex, k=2):
     clock, model, train, donors, p, masked, _, _ = inputs(database, private, sex, "paired")
     blocks = select_blocks(p)
     for name in np.unique(blocks):
         use = blocks == name
-        estimate(database, private, sex, name, clock, model, train, donors, p[use], masked[use])
+        estimate(database, private, sex, name, clock, model, train, donors, p[use], masked[use], k)
 
 
-def assemble(private, tag, sex, p, model, masked, rich):
+def assemble(private, tag, sex, p, model, masked, rich, k=2):
     blocks = select_blocks(p) if tag == "paired" else np.full(len(p), "personal")
     combined = {}
     training = []
     for name in np.unique(blocks):
         use = blocks == name
-        with np.load(private / f"outside-{name}-{sex}.npz") as source:
-            assert len(source["probability"]) == 2
+        with np.load(record_path(private, name, sex, k)) as source:
+            if len(source["probability"]) != k:
+                raise ValueError("Mismatched saved component count")
             for key in (
                 "partial",
                 "restored",
@@ -142,7 +154,7 @@ def assemble(private, tag, sex, p, model, masked, rich):
     return combined, training
 
 
-def evaluate(database, private, sex, tag):
+def evaluate(database, private, sex, tag, *, compare=False):
     from .four_way import GROUPS, errors, load
     from .gaps import contributions, observations, products
     from .reveal import bands
@@ -154,14 +166,48 @@ def evaluate(database, private, sex, tag):
     old, valid = load(private, tag, sex, [1, 2])
     current, training = assemble(private, tag, sex, p, model, masked, rich)
     methods = {"original": old[1], "local": old[2], "outside": current}
+    if compare:
+        challenger, splits = assemble(private, tag, sex, p, model, masked, rich, COMPONENTS[sex])
+        for key in ("known", "known_later"):
+            np.testing.assert_array_equal(challenger[key], current[key])
+        for base, alternative in zip(training, splits, strict=True):
+            for key in ("block", "development", "participants"):
+                if base[key] != alternative[key]:
+                    raise ValueError("Different training or evaluation block")
+            base["cv_unscorable"] = alternative["unscorable"]
+        methods["outside_cv"] = challenger
+        if tag == "paired":
+            with np.load(private / f"components-paired-{sex}.npz") as result:
+                if int(result["components"]) != COMPONENTS[sex]:
+                    raise ValueError("Unexpected local comparison")
+                methods["local_cv"] = dict(result)
+    if not p.index.is_unique or len(p) != len(valid):
+        raise ValueError("Participant mismatch")
+    partial_valid = np.isfinite(old[1]["restored"][:, 0])
     for v in methods.values():
         for state, count in (("partial", "count"), ("restored", "later")):
             ok = np.isfinite(v[state][:, 0])
             np.testing.assert_array_equal(ok, v[count] > 0)
             valid &= ok
+            if state == "partial":
+                partial_valid &= ok
     original = old[1]["partial"][valid, 0]
     common = old[1]["restored"][valid, 0]
     local = old[2]["partial"][valid, 0]
+    two = current["partial"][valid, 0]
+    design = (
+        p.loc[valid, ["wave", "stratum", "psu"]].reset_index(drop=True)
+        if compare and tag == "personal"
+        else None
+    )
+    fixed_groups = {"original": bands(original), "local": bands(local)}
+    if compare:
+        # Freeze original membership even when a version loses a richer estimate.
+        fixed_groups["original_all"] = {
+            name: take[valid] for name, take in bands(old[1]["partial"][:, 0]).items()
+        }
+        fixed_groups["two"] = bands(two)
+    baseline = two if compare else local
     actual = contributions(clock, observations(database / f"private-{sex}", p, model.keys))[valid]
     hidden = restore[model.keys].to_numpy()[valid]
     visible = np.isfinite(actual) & ~hidden
@@ -175,23 +221,35 @@ def evaluate(database, private, sex, tag):
         gap = np.where(hidden, prediction - actual, 0.0).sum(axis=1)
         lost = (v["count"] == 0) | (v["later"] == 0)
         lab = dict(sample=tag, sex=SIDES[sex - 1], method=method)
+        if compare:
+            lab["components"] = COMPONENTS[sex] if method.endswith("_cv") else 2
+            if method == "original":
+                lab["components"] = 0
         # Define both groups once using the outside model. The main sample has
         # only two such records, so restrict the breakdown to the pooled audit.
         if tag == "paired":
             known = current["known"][valid] > 0
             for supported in (False, True):
                 take = known == supported
-                support.append(
-                    dict(
-                        **lab,
-                        outside_predictors=supported,
-                        people=take.sum(),
-                        fixed_mae=np.abs(x - common)[take].mean(),
-                        absolute_change=np.abs(y - x)[take].mean(),
-                        hidden_score_mae=np.abs(gap)[take].mean(),
-                        width=(hi - lo)[take].mean(),
+                groups = {"all": take}
+                if compare:
+                    groups["highest tenth"] = take & fixed_groups["original_all"]["highest tenth"]
+                for name, subset in groups.items():
+                    details = {}
+                    if compare:
+                        details = dict(group=name, shift=(y - x)[subset].mean())
+                    support.append(
+                        dict(
+                            **lab,
+                            outside_predictors=supported,
+                            people=subset.sum(),
+                            fixed_mae=np.abs(x - common)[subset].mean(),
+                            absolute_change=np.abs(y - x)[subset].mean(),
+                            hidden_score_mae=np.abs(gap)[subset].mean(),
+                            width=(hi - lo)[subset].mean(),
+                            **details,
+                        )
                     )
-                )
         checks.append(
             dict(
                 **lab,
@@ -207,7 +265,16 @@ def evaluate(database, private, sex, tag):
                 hidden_score_rmse=np.sqrt(np.mean(gap**2)),
             )
         )
-        memberships = {"original": bands(original), "local": bands(local), "regrouped": bands(x)}
+        memberships = {**fixed_groups, "regrouped": bands(x)}
+        if compare:
+            # A failed reveal need not discard a valid prediction against the fixed target.
+            partial_error = v["partial"][partial_valid, 0] - old[1]["restored"][partial_valid, 0]
+            checks[-1].update(
+                no_predictors=(current["known"] == 0).sum(),
+                common_no_predictors=(current["known"][valid] == 0).sum(),
+                common_partial=partial_valid.sum(),
+                partial_fixed_mae=np.abs(partial_error).mean(),
+            )
         for rule, subsets in memberships.items():
             for name in GROUPS:
                 use = subsets[name]
@@ -215,10 +282,14 @@ def evaluate(database, private, sex, tag):
                     stats = errors(
                         x[use],
                         ref[use],
-                        local[use] if target == "fixed" else None,
+                        baseline[use] if target == "fixed" else None,
                         lo[use],
                         hi[use],
+                        design if name == "all" and target == "fixed" else None,
                     )
+                    if compare:
+                        stats["shared_two"] = (use & memberships["two"][name]).sum()
+                        stats["no_predictors"] = (use & (current["known"][valid] == 0)).sum()
                     rows.append(
                         dict(
                             **lab,
@@ -234,13 +305,14 @@ def evaluate(database, private, sex, tag):
     return rows, checks, training, support
 
 
-def report(database, private, output):
+def report(database, private, output, *, compare=False):
     output.mkdir(parents=True, exist_ok=True)
-    tables = {"new-lab": [], "new-lab-coverage": [], "new-lab-splits": [], "new-lab-support": []}
+    prefix = "new-lab-cv" if compare else "new-lab"
+    tables = {prefix + suffix: [] for suffix in ("", "-coverage", "-splits", "-support")}
     for tag in ["personal", "paired"]:
         for sex in [1, 2]:
             for table, rows in zip(
-                tables.values(), evaluate(database, private, sex, tag), strict=True
+                tables.values(), evaluate(database, private, sex, tag, compare=compare), strict=True
             ):
                 table.extend(rows)
     for name, table in tables.items():
@@ -252,11 +324,15 @@ def main():
     parser.add_argument("database", type=Path)
     parser.add_argument("private", type=Path)
     parser.add_argument("output", type=Path)
+    parser.add_argument(
+        "--compare", action="store_true", help="Use frozen CV counts and saved two-component runs"
+    )
     args = parser.parse_args()
     for sex in [1, 2]:
-        run_checks(args.database, args.private, sex)
-        strict(args.database, args.private, sex)
-    report(args.database, args.private, args.output)
+        k = COMPONENTS[sex] if args.compare else 2
+        run_checks(args.database, args.private, sex, k)
+        strict(args.database, args.private, sex, k)
+    report(args.database, args.private, args.output, compare=args.compare)
 
 
 if __name__ == "__main__":
