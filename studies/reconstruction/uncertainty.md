@@ -1,5 +1,7 @@
 # How well do possible profiles predict the uncertainty of a partial score?
 
+This experiment used frozen equations. See the [current mortality tests](../../docs/performance.md) and [missing-panel results](../scoring/uncertainty.md).
+
 We hid about half of each person’s available measurement groups. We then asked how often the middle 95% of possible scores included the contribution we could calculate from the hidden readings. Nobody had the entire panel measured, so we could only check the part we hid.
 
 | Sample | People | Published method | Joint profiles | Change in average range width | Change in mean absolute error |

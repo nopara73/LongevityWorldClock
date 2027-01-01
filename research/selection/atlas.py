@@ -14,6 +14,7 @@ from . import guide
 from .collect import tests, transform
 from .conflicts import decide, review
 from .corpus import HERE, rows
+from .identities import active
 from .input_review import NO_DIRECTION, capacity
 from .parts import apply, weight_advice
 from .reviewer import intervals, key, read
@@ -52,7 +53,7 @@ LABELS2 = {
 
 
 def curves():
-    return {key(r): r for r in rows(HERE / "curves.jsonl")}
+    return {key(r): r for r in active(rows(HERE / "curves.jsonl"))}
 
 
 def coords(d, t):

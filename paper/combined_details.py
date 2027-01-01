@@ -60,7 +60,9 @@ def appendices(s, data):
     panel = {c.side: list(c.terms_by_id) for c in s.clocks}
 
     def link(route, label):
-        return f"[{label}]({SITE}#m{route.split('/')[1]})"
+        kind, number = route.split("/")
+        prefix = {"test": "m", "entry": "raw"}[kind]
+        return f"[{label}]({SITE}#{prefix}{number})"
 
     out["docs/estimates.md"] = (
         routes.estimates(cat, link, SimpleNamespace(set=qualified), panel, extra=estimate_groups())

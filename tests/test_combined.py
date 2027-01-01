@@ -28,32 +28,55 @@ def test_calibration_needs_two_real_readings():
         measured_calibration(p, [1, 0, 3], [True, False, False])
 
 
+def test_partial_reference_preserves_participant_mass_and_exact_half():
+    from lwc.profile_reference import ParticipantDistribution, ResampledAge
+
+    scores = np.array([[1.0, np.nan, np.nan], [2.0, 3.0, 4.0]])
+    weights = np.ones(2)
+    ref = ParticipantDistribution.fit(scores, weights, True)
+    assert ref.median() == 1.5
+    assert ref.below(2.0) == pytest.approx(0.5)
+    boot = ResampledAge(scores, np.arange(2), weights, np.ones((1, 2)), block=1)
+    assert boot.medians()[0] == ref.median()
+    for n in (6, 10, 132, 616):
+        assert (
+            ParticipantDistribution.fit(np.arange(n)[:, None], np.ones(n), False).median()
+            == (n - 1) / 2
+        )
+    with pytest.raises(ValueError, match="Missing"):
+        ParticipantDistribution.fit(np.array([[np.nan]]), np.ones(1), False)
+
+
 @pytest.mark.parametrize("side", SIDES)
 def test_partial_score_averages_possible_contributions(side):
     model = instrument(side)
-    t = model["terms"]
     # A single real test supplies one term. Compute all the others independently
     # of the calculator's conditional solver and its uncertainty simulations.
-    grip = next(i for i, term in enumerate(t) if term["metric"] == 53)
     value = example(model)["grip"]
-    result = score(model, {"grip": value}, draws=0)
-    observed = t[grip]
-    assert not observed["log"]
-    z = np.clip((value - observed["center"]) / observed["scale"], *observed["robust"])
-    nodes, mass = np.polynomial.hermite.hermgauss(13)
-    expected = []
-    for i, term in enumerate(t):
-        if i == grip:
-            expected.append(np.interp(value, term["x"], term["y"]))
-            continue
-        r = model["correlation"][grip][i]
-        possible = z * r / 1.05 + nodes * np.sqrt(2 * (1 - r**2 / 1.05))
-        raw = term["center"] + term["scale"] * possible
-        raw = np.clip(np.exp(raw) if term["log"] else raw, *term["support"])
-        expected.append(np.interp(raw, term["x"], term["y"]) @ mass / np.sqrt(np.pi))
-    np.testing.assert_allclose(result["contributions"], expected, atol=1e-12)
-    assert result["score"] == pytest.approx(sum(expected))
-    assert result["score"] == score(model, {"grip": value}, draws=100)["score"]
+    result = score(model, {"grip": value})
+    assert result["profiles"] > 0 and result["known"] == 1
+    assert result["year_range"][0] < result["years"] < result["year_range"][1]
+    assert result["score_range"][0] < result["score"] < result["score_range"][1]
+    assert result == score(model, {"grip": value}, draws=100)
+    assert len(model["reconstruction"]["probability"]) == (3 if side == "men" else 5)
+    from lwc.combined import scale
+    from lwc.personal import reconstruct
+    from studies.reconstruction.age_bias import years
+
+    keys = [t["metric"] for t in model["terms"]]
+    profiles, _ = reconstruct(model["reconstruction"], keys, {"grip": value})
+    np.testing.assert_allclose(profiles[53], value)
+    np.testing.assert_allclose(profiles[118], 100 * profiles[1239] / profiles[1253])
+    if side == "men":
+        assert np.all(profiles[7191] <= value)
+        np.testing.assert_allclose(profiles[7074], value + profiles[7191])
+    totals = sum(np.interp(profiles[t["metric"]], t["x"], t["y"]) for t in model["terms"])
+    actual = years(scale(model), totals[np.isfinite(totals)])
+    assert result["years"] == pytest.approx(actual.mean())
+    np.testing.assert_allclose(
+        result["year_range"], np.quantile(actual, [0.05, 0.95], method="hazen")
+    )
+    assert abs(result["years"] - scale(model)(result["score"])) > 1e-6
 
 
 @pytest.mark.parametrize("sex,side", list(enumerate(SIDES, 1)))
@@ -89,6 +112,35 @@ def test_single_formula_for_partial_and_full_records(sex, side):
         projection(approved, sex)
 
 
+@pytest.mark.parametrize("side", SIDES)
+def test_coverage_accounts_for_every_person_and_input(side):
+    import pandas as pd
+
+    from lwc.combined import HERE
+    from studies.reconstruction.database import STATES
+    from studies.reconstruction.unified import ingredients as scope_from_inputs
+    from studies.reconstruction.unified import scope
+
+    clock = instrument(side)
+    terms = [t["metric"] for t in clock["terms"]]
+    public = clock["reconstruction"]
+    assert public["columns"] == scope_from_inputs(terms)
+    people = pd.read_csv(HERE / f"people-{side}.csv", keep_default_na=False)
+    grid = pd.read_csv(HERE / f"grid-{side}.csv", keep_default_na=False)
+    unit = ["study", "wave", "source"]
+    expected = people.set_index(unit)["people"]
+    assert expected.index.is_unique
+    assert not grid.duplicated(unit + ["metric"]).any()
+    counts = grid.assign(total=grid[list(STATES)].sum(axis=1)).pivot(
+        index=unit, columns="metric", values="total"
+    )
+    assert set(counts) == set(scope(terms))
+    assert set(grid.loc[grid.role == "marker", "metric"]) == set(terms)
+    assert counts.eq(expected, axis=0).all().all()
+    assert (people.complete <= people.people).all()
+    assert (people.adjusted + people.fallback + people.unnecessary == people.people).all()
+
+
 def test_reader_follows_the_same_comparison_as_the_equations():
     from paper.calculator import payload
     from paper.combined_chapters import chapters
@@ -101,6 +153,9 @@ def test_reader_follows_the_same_comparison_as_the_equations():
     calculator = payload(s)
     pages = chapters(s)
     doc = readme({"version": "v2026-12-31.1"}, s, guide_site=SITE, steps_list=STAGES)
+    assert all(2719 not in c.terms_by_id and "tg" not in c.fields for c in s.clocks)
+    assert "serum_tg" in s.w.fields
+    assert sum(np.sum(np.triu(c.overlap_counts == 0, 1)) for c in s.clocks) == 14
     assert len(STAGES) == 21
     assert [slug for _, slug in STAGES[18:]] == ["risk-curves", "performance", "years"]
     assert "docs/panel.md" not in pages and "docs/assets/step-22.svg" not in pages
@@ -116,7 +171,7 @@ def test_reader_follows_the_same_comparison_as_the_equations():
         assert body.startswith("# " + title + "\n")
         assert f"assets/step-{i}.svg" in body
         assert f"{i}. [{title}](docs/{slug}.md)\n" in doc
-    assert len(set(i for i, _ in METHODS)) == 16
+    assert {i for i, _ in METHODS} == {1, 3, 4, 12, 15, 16}
     for name, *values in s.methods():
         assert name in pages["docs/model.md"]
         assert " | ".join(values) in pages["docs/model.md"]

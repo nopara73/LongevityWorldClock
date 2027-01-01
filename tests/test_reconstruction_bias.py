@@ -6,7 +6,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from lwc.combined import SIDES, instrument, scale, score
+from lwc.combined import SIDES, scale, score
 from lwc.reference_map import AGES
 from studies.reconstruction import consistency
 from studies.reconstruction.age_bias import (
@@ -18,6 +18,7 @@ from studies.reconstruction.age_bias import (
     years,
 )
 from studies.reconstruction.consistency import DRAWS, STEPS, estimates, outer_indices, reveal_frames
+from studies.reconstruction.frozen import instrument
 from studies.reconstruction.profiles import Marginal
 from studies.reconstruction.reveal import margin, summaries
 from studies.reconstruction.unified import Transfer

@@ -1,12 +1,12 @@
 # Which measurements tell us the same thing?
 
-For the next build, Step 18 uses people who had both tests to calculate how closely the two mortality curve scores track each other. We have paired readings for **2,104 of 2,118** comparisons. All 14 gaps involve grip strength.
+Step 18 uses people who had both tests to calculate how closely the two mortality curve scores track each other. We have paired readings for **2,057 of 2,071** comparisons across the two clocks. All 14 gaps involve grip strength.
 
 ## How well did the correlations hold up?
 
-We compared each estimate with the correlation among participants set aside for checks who had both readings. The table shows the average absolute difference, giving each pair equal weight. Smaller is better.
+In a separate [method comparison](baseline/), we tested 2,104 pairs, including 47 involving estimated VLDL in women. We compared each estimate with the correlation among participants set aside for checks who had both readings. The table shows the average absolute difference, giving each pair equal weight. Smaller is better.
 
-| Audit group | Pairs checked | Published method | Full reconstructed profiles | Measured pairs first |
+| Audit group | Pairs checked | Frozen comparator | Full reconstructed profiles | Measured pairs first |
 | --- | ---: | ---: | ---: | ---: |
 | Men | 979 | 0.0387 | 0.0275 | **0.0243** |
 | Women | 1,125 | 0.0363 | 0.0235 | **0.0196** |
@@ -19,10 +19,10 @@ Each number below is an estimated correlation between two curve scores after adj
 
 | Grip test | Other measurement | Men | Women |
 | --- | --- | ---: | ---: |
-| Maximum | Hematocrit | 0.139 | 0.055 |
-| Maximum | Serum C-peptide | 0.073 | 0.003 |
+| Maximum | Hematocrit | 0.139 | 0.056 |
+| Maximum | Serum C-peptide | 0.073 | 0.007 |
 | Maximum | Simple visual reaction time | 0.048 | Measured |
-| Maximum | Mid-thigh circumference | Measured | 0.125 |
+| Maximum | Mid-thigh circumference | Measured | 0.126 |
 | Combined | Hematocrit | 0.151 | — |
 | Combined | Ferritin | −0.030 | — |
 | Combined | Total iron-binding capacity | −0.124 | — |

@@ -606,7 +606,7 @@ function detailList([title, prefix, ids], params) {
 }
 function navigate() {
     const [address, params] = location.hash.slice(1).split("?");
-    const path = address.replace(/\/hr$/, "").replace(/^test\//,"m").replace(/^entry\//,"raw");
+    const [path, requestedSex] = guideRoute(address);
     const list = path.match(
         /^(inventory|step-(?:[2-9]|10)|step-11(?!\/kept))(?:\/(kept|lost|all|individual|backfilled|families))?$/,
     );
@@ -671,7 +671,7 @@ function navigate() {
     mode.view = address.endsWith("/hr") || path === "hazards" ? "hr" : "score";
     mode.period = "whole";
     el("search").value = "";
-    const sex = new URLSearchParams(params).get("sex");
+    const sex = new URLSearchParams(params).get("sex") || requestedSex;
     el("group").value = sex === "men" ? "1" : sex === "women" ? "2" : "0";
     changeView();
 }

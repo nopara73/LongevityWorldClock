@@ -8,8 +8,9 @@ import numpy as np
 import pandas as pd
 from scipy.special import softmax
 
-from lwc.combined import SIDES, instrument, scale
+from lwc.combined import SIDES, scale
 from lwc.reference_map import AGES, ANCHOR_START, Distribution, Reference, scores_at
+from studies.reconstruction.frozen import instrument
 
 from .database import read_blocks
 from .inputs import label

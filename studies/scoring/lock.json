@@ -1,5 +1,5 @@
 {
-  "method": "f7f12d8221d85e217558892f1dc99e2856f74913ffa076d1045334e0813a3572",
+  "method": "13bea326ccdb0c93a8f407ecbad43c627a77a6ec060d4dfb7a83a07e9bf3332a",
   "sexes": {
     "men": {
       "ids": [
@@ -142,7 +142,6 @@
         1125,
         1235,
         1239,
-        2719,
         6628,
         7088
       ],
@@ -183,7 +182,6 @@
         "rbc",
         "rdw",
         "serum_tg",
-        "tg",
         "thigh",
         "tibc",
         "total_protein",
@@ -197,17 +195,23 @@
     }
   },
   "aggregates": {
-    "studies/scoring/comparison.json": "30507a4f50e7b0f0c147fd8cd42c08dc68e7872f84a9e271d21f60848a20c763",
-    "studies/scoring/weights.json": "e4b32dddbae85e7e94519a1c2cdb096ada22cad2e473e93487c5df9ea1e6f718",
-    "studies/scoring/masking.json": "5d03855b5213e9766143843998efa0596b43ec22597f082bacc26843b80e7824",
-    "studies/scoring/calibration-men.json": "6a2f9d58353dcb53b0850d8294fc4a3b731581b45c509facc3e0c9deebf3b9e7",
-    "studies/scoring/calibration-women.json": "c69e5041fa598edfe55d5ab393f10272e8c8490a7de6e546103d7f21da58d030",
-    "studies/scoring/performance-men.json": "61dab14312e9e3024950241434531b88fd228c01db20c500e535e92ac5eb7260",
-    "studies/scoring/performance-women.json": "b088b654ea13fcc09eefe7b68032d656abb88512acb23eaf9081acc6a7124137",
-    "studies/scoring/men.json": "b69741d66b1a5e764e044c1e08d6da2ececcda3a6c3d352d5f5861d50f45565d",
-    "studies/scoring/women.json": "2bd63b509154eea5bc8acc32db8b3aab4343a33a833a7279929524491e4df6ef",
+    "studies/scoring/comparison.json": "e83f3ea9e6f940c7a333d7b18bc0a60cda8c6ad808cee81b4a2f61618b12930a",
+    "studies/scoring/weights.json": "4cee81e55e148085fdb70ba518e4fd7037b922327b5ac24d490dfb75b7dfd9f1",
+    "studies/scoring/masking.json": "2afbb76daeecaa9a1483e7505f50e707ff3e873087381a58f2a37033e70fd95a",
+    "studies/scoring/calibration-men.json": "8744758ec206540eb2f22f9c80e9896e0cc926c58038d6404653979e227b1442",
+    "studies/scoring/calibration-women.json": "2dbcd01b1dfcd7683909ef1b5bbc135dbd552674d7db962f79dedc4e2b5b2ee1",
+    "studies/scoring/performance-men.json": "419d6dc06cb4780452dd98e5764504f38237a316af4e896dffcaa4a5ac735a7f",
+    "studies/scoring/performance-women.json": "2983cfb1eaa28982c55e4496b5621277147fc3f066e2901ecb3c7d082881ab42",
+    "studies/scoring/men.json": "0476baf60f639544ae3326fab0486a78698f3e2fc1b47e8edfcb5b44513d478c",
+    "studies/scoring/women.json": "95b2b3e6e787c8233e795b86dbd72d780734bf79cd2090066130bfafea3cc16b",
     "research/selection/curves.jsonl": "bd4073c2d8e40cbf4da6ed612d01afd984c806d612b7710da4b337eac3b636ea",
-    "research/selection/results.json": "4e79a6094613e672d6d1c3302fe313f3750f0c98b38b39a9af3243642299c321",
-    "lwc/calibrate.c": "486ad358e4899ff9e6093c6b34283dff61080883fe05ad8adab8403701811aad"
+    "research/selection/results.json": "18147e5da3ea501b06cfa94749561de62cd0559425f222359f2694924611925b",
+    "lwc/calibrate.c": "486ad358e4899ff9e6093c6b34283dff61080883fe05ad8adab8403701811aad",
+    "studies/scoring/people-men.csv": "a4b8dd723e23f5d2ecd54e81f1965b092f7dcfbd3641318e23549a2c00c62ac1",
+    "studies/scoring/people-women.csv": "2502b91385896d7eb45e2412023e1e1acddf67fc517bc1d7fa46088f9ded34ac",
+    "studies/scoring/grid-men.csv": "6469e407a7cacaa03ba1a1ce09f76f86f4fa4f0ce3f77e9687087c2cc1d5b56a",
+    "studies/scoring/grid-women.csv": "f6507dfe8bc6e9ffdac3e08590d174e725f0884a17d46bb8dc46b5ec2254fe4b",
+    "studies/reconstruction/baseline/men.json": "b69741d66b1a5e764e044c1e08d6da2ececcda3a6c3d352d5f5861d50f45565d",
+    "studies/reconstruction/baseline/women.json": "2bd63b509154eea5bc8acc32db8b3aab4343a33a833a7279929524491e4df6ef"
   }
 }

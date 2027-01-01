@@ -1,14 +1,20 @@
 # Reconstructing participant profiles
 
-**We selected [method 2](adjusted/four-way.md) for the next reconstruction.** It combines local measurement distributions with a two-component mixture of profiles and keeps adjusted empirical pairing. We are also considering [more components](adjusted/components.md).
+The [equations](../scoring/README.md) use Method 2 with [three components for men and five for women](adjusted/components.md). The [database](clock.py), [personal estimates](../../lwc/personal.py), uncertainty checks and [age reference](../../lwc/profile_reference.py) share the same development fit. We use partially pooled local distributions where available, with development reference distributions as the fallback. The database preserves the original measured readings.
+
+[Current coverage and limits](../scoring/README.md#coverage) · [Restoring hidden measurements](../scoring/uncertainty.md) · [Reproduction](../scoring/reproduce.md)
+
+## Reconstruction experiments
+
+These comparisons use [frozen equations](baseline/). The diagnostic results below describe the experiments that informed the choice of method.
 
 [What if we have just one person's lab results?](adjusted/new-lab.md) In the highest-scoring tenth of the main sample, about half the improvement survived without local comparison readings. The separate audit exposed gaps where we lacked compatible measurements from other sources.
 
-## Existing database
+## Tests of adjusted pairing
 
 [We reconstructed profiles for 122,460 participants](adjusted/README.md) before adding the mixture. Suppose both fasting glucose and triglycerides are missing. We keep the same possible values for each. To decide which values go together, we look at how the two readings varied together in people who had both measured, after accounting for age and their other readings.
 
-We apply [adjusted empirical pairing](simultaneous/README.md) across all missing panels together. We found joint observations for 15,118 people. For 106,752 we kept the original joint estimates. The other 590 had only one missing input. The [same rule](../../docs/research-rules.md#unified-database) applies to research and personal estimates. The published clocks are unchanged.
+We apply [adjusted empirical pairing](simultaneous/README.md) across all missing panels together. We found joint observations for 15,118 people. For 106,752 we kept the original joint estimates. The other 590 had only one missing input. The [same rule](../../docs/research-rules.md#unified-database) applies to research and personal estimates.
 
 [Whole-study tests](adjusted/README.md#hidden-panels) · [Coverage by source and measurement](transfer/grid.csv) · [Errors by study and panel](adjusted/panels.csv) · [Bias in years](adjusted/README.md#bias-in-years)
 
@@ -20,11 +26,11 @@ The [original reconstruction](transfer/README.md) estimates missing quantities e
 
 **Reconstruction within connected protocols.** We used one joint model per sex with empirical measurement distributions. We estimated missing correlations through measurements the studies share. This gave lower error than [factor analysis](factors.md) in both sexes.
 
-For [Step 18](overlap.md), 2,104 of the 2,118 pairs of curve scores have direct measurements. We use those pairs as measured and estimate only the 14 missing correlations.
+For [Step 18](overlap.md), 2,057 of the 2,071 pairs of curve scores have direct measurements. We use those pairs as measured and estimate only the 14 missing correlations.
 
-For [Step 19](uncertainty.md), we score each possible complete profile (“ghost”). Their probabilities tell us how much each one counts. The average gives the person’s score and the standard deviation tells us how uncertain it is because of missing measurements.
+For [Step 19](../scoring/uncertainty.md), we score each possible complete profile (“ghost”). Their probabilities tell us how much each one counts. The average gives the person’s score and the standard deviation tells us how uncertain it is because of missing measurements.
 
-For [Step 20](validation.md), we compared mortality rankings on the same people, first with all their usable readings and then with progressively more readings hidden. This comparison stops at mortality scores. The calculator still uses the published equations.
+The [masked comparison](validation.md) tested mortality rankings on the same people, first with all their usable readings and then with progressively more readings hidden. The [Step 20 results](../../docs/performance.md) use the same fitted reconstruction as the calculator.
 
 Suppose someone has a urine albumin result and no urine creatinine result. Each possible creatinine reading gives a different albumin-to-creatinine ratio. Every profile must use that person's actual albumin in both places.
 

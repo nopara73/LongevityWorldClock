@@ -12,6 +12,8 @@ from paper.steps import GROUPS, STEPS
 from research import guidelines
 from research.review import digest
 
+from . import identities
+from .collect import original
 from .intake import additions, register
 from .paths import paths
 from .reviewer import read
@@ -30,11 +32,19 @@ def current():
             return dict(either=counts[i - 1])
         return dict(zip(("men", "women", "either"), results["steps"][str(i)]["count"], strict=True))
 
-    evidence = SimpleNamespace(rows=set(map(tuple, results["steps"]["11"]["pairs"])), count=count)
-    study = guidelines.assemble(evidence)
+    # Assemble the sealed supplement against its own IDs before applying Step 2.
+    archived = {(r["metric"], r["sex"]) for r in original()}
+    study = guidelines.assemble(SimpleNamespace(rows=archived, count=count))
+    linked = set(map(tuple, results["steps"]["11"]["pairs"]))
+    evidence = SimpleNamespace(rows=linked, count=count)
     published.label_cohorts(study.cohorts, published.dataset("participation"))
-    study.availability = named_rows(study.availability)
+    study.availability = named_rows(identities.active(study.availability))
+    assert linked == {
+        (r["metric"], v["sex"]) for r in study.availability for v in r["by_sex"] if v["available"]
+    }
     c = study.catalogue
+    identities.group(c)
+    assert c["aliases"] == {r["previous"]: r["metric"] for r in early["merges"]}
     register(c)
     assert digest(c["docs"]) == early["documents"]
     extra, aliases = additions(c)
@@ -53,8 +63,8 @@ def current():
     sc = study.screen
     for name in ("later_candidates", "raw", "inventory_rows", "expanded", "represented_seeds"):
         sc[name] += len(extra) + len(aliases)
-    sc["decisions"]["retain"] += len(extra)
-    sc["decisions"]["alias"] += len(aliases)
+    sc["decisions"]["retain"] += len(extra) - len(c["aliases"])
+    sc["decisions"]["alias"] += len(aliases) + len(c["aliases"])
     sc["rounds"] = counts
     sc["ids"] = sorted(k for k, m in c["metrics"].items() if m["exit"] >= 10)
     assert len(sc["ids"]) == len(study.availability) == counts[9]
@@ -206,6 +216,7 @@ def dataset():
         raw=raw,
         measurements=measurements,
         views=views(c),
+        redirects={k: v[0] for k, v in identities.MERGES.items()},
         extra=sorted(new),
         **paths(c),
     )

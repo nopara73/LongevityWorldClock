@@ -83,8 +83,13 @@ def report(data):
     res = read("results.json")
     early = read("entry.json")
     idx = {r["k"]: r for r in data["items"]}
+    merged = {d["previous"]: d for d in early["merges"]}
 
     def link(k):
+        if k in merged:
+            raw = merged[k]["raw"]
+            name = next(row[1] for row in data["guide"]["raw"] if row[0] == raw)
+            return f"[{name}]({SITE}#raw{raw})"
         return f"[{idx[k]['name']}]({SITE}#m{k})"
 
     def retained(i):
@@ -136,8 +141,10 @@ def report(data):
     }
     ncomb = len({k for k, s, a in combinations})
     ninputs = sum(len(a["checks"]) for _, _, a in combinations)
-    assert newly_out == set(difference(13, "lost"))
-    assert retained(14) == groups["14"] - newly_out
+    regrouped = {(k, s) for k, s in groups["13"] if k in merged}
+    assert regrouped == {(2719, 2)}
+    assert newly_out | regrouped == set(difference(13, "lost"))
+    assert retained(14) == groups["14"] - newly_out - regrouped
     assert all(a["checks"] for _, _, a in combinations)
     assert all(
         idx[k]["sexes"][s - 1]["review"] == "opposite"
@@ -145,7 +152,7 @@ def report(data):
         for s in (1, 2)
     )
     assert idx[447]["sexes"][0]["review"] == "opposite" and idx[447]["sexes"][1]["stage"] == 12
-    assert all(x in keep for x in [(85, 2), (1125, 1), (87, 1), (2719, 2), (1235, 2)])
+    assert all(x in keep for x in [(85, 2), (1125, 1), (87, 1), (1235, 2)])
     lines = [
         "# Biomarker curves before clock fitting",
         "",
@@ -194,7 +201,11 @@ def report(data):
         ],
     )
     lines += [
-        f"[VLDL]({SITE}#m2719) uses just one reading, fasting triglycerides divided by five. It passed in women. It does not count as a combination.",
+        "## Which formulas count once?",
+        "",
+        f"[Estimated VLDL cholesterol]({SITE}#raw9134) divides [fasting triglycerides]({SITE}#m97) by five below 400 mg/dL. The cutoff changes who enters the comparison. Dividing by five preserves everyone’s order. We tested the full fasting range once. It fell out at Step 12 in both sexes. [Routine serum triglycerides]({SITE}#m1235) use a different collection protocol and passed in women.",
+        "",
+        f"[FEV₁ quotient]({SITE}#raw8928) rescales [FEV₁]({SITE}#m81) by a constant within each sex. [Uncorrected arm muscle area]({SITE}#raw8893) squares [mid-arm muscle circumference]({SITE}#m6628) and divides by 4π. Both formulas preserve the order of the original readings. We grouped each with its source at Step 2.",
         "",
         "## From data to the pool",
         "",
@@ -263,7 +274,7 @@ def report(data):
         "",
         "## Screening history",
         "",
-        f"Each arrow compares the [preceding screening]({comparison}) with the ingredient checks included. It shows changes between analyses, separately from the losses between steps above.",
+        f"Each arrow compares the [earlier screening]({comparison}) with the results after grouping equivalent formulas and checking each ingredient.",
         "",
     ]
     lines += table(
@@ -430,7 +441,7 @@ def report(data):
     details += [
         "## Screening changes",
         "",
-        f"The comparison is with the [previous screening]({comparison}). The adjusted curves are identical. The new losses come from checking the inputs. Recalculating the Step 14 corrections did not change any other eligibility decisions.",
+        f"Compared with the [earlier screening]({comparison}), the shared curves are unchanged. We grouped estimated VLDL with fasting triglycerides at Step 2 and checked each input of the combined biomarkers at Step 13. Recalculating the Step 12 and Step 14 corrections changed no other eligibility decisions.",
         "",
     ]
     details += table(

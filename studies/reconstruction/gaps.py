@@ -7,7 +7,8 @@ import numpy as np
 import pandas as pd
 from scipy.stats import t as student
 
-from lwc.combined import SIDES, instrument, scale
+from lwc.combined import SIDES, scale
+from studies.reconstruction.frozen import instrument
 
 from .age_bias import fixed_scores, load_comparison, possible_ages, years
 from .consistency import STEPS, inputs

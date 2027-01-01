@@ -1,0 +1,199 @@
+"""Publish only the fit parameters, nonidentifying lookup tables and aggregate checks."""
+
+import argparse
+import json
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+from studies.reconstruction.frozen import HERE as BASELINE
+
+from .combined import HERE, SEL, SIDES, curves
+from .combined_study import save
+from .files import read_json, sha256
+from .inputs import bill, ingredients
+
+ESTIMATORS = {
+    "1": "mean",
+    "12": "observed",
+    "4": "rms",
+    "3": "discount",
+    "15": "calibrated",
+    "16": "score",
+}
+
+
+def equation(out, sex, weights):
+    side = SIDES[sex - 1]
+    fit = read_json(out / f"calibration-{sex}.json")
+    keys = fit["metrics"]
+    approved = [k for k, s in read_json(SEL / "results.json")["steps"]["14"]["pairs"] if s == sex]
+    terms_by_id = {t["metric"]: t for t in weights[side]}
+    if approved != keys:
+        raise ValueError("Panel differs from selection")
+    weights[side] = [terms_by_id[k] for k in keys]
+    discount = 1 / (np.asarray(fit["overlap"]) ** 2).sum(1)
+    terms = []
+    for i, k in enumerate(keys):
+        t = weights[side][i]
+        t.update(
+            multiplier=fit["multipliers"][i],
+            calibration_pairs=fit["calibration_pairs"][i],
+            discount=float(discount[i]),
+            final_coefficient=fit["coefficients"][i],
+        )
+        c = curves()[k, sex]
+        terms.append(
+            dict(
+                **t,
+                inputs=ingredients(k),
+                month=c["month"],
+                bounds=c["limits"],
+                minimum=c["minimum"],
+                capacity=c["capacity"],
+            )
+        )
+    result = dict(
+        side=side,
+        terms=terms,
+        fields=bill(keys),
+        training=fit["training"],
+        measured=fit["measured"],
+        overlap=fit["overlap"],
+        reconstruction=read_json(out / f"portable-{sex}.json"),
+        **read_json(out / f"reference-{sex}.json"),
+    )
+    save(HERE / f"{side}.json", result)
+    save(HERE / f"calibration-{side}.json", fit)
+    for filename in ("people", "grid"):
+        data = pd.read_csv(out / f"{filename}-{sex}.csv")
+        data.to_csv(HERE / f"{filename}-{side}.csv", index=False, lineterminator="\n")
+
+
+def compare(report):
+    result = {}
+    for stage in ("audit", "later"):
+        row = report[stage]
+
+        def delta(key, row=row):
+            return [row["deltas"][key][k] for k in ("diff", "lo", "hi")]
+
+        models = {}
+        for i, label in ESTIMATORS.items():
+            estimate = row["estimates"][label]
+            change = [0.0, 0.0, 0.0] if i == "1" else delta(label + "-mean")
+            models[i] = [estimate[k] for k in ("c", "lo", "hi")] + change
+        result[stage] = dict(
+            n=row["n"],
+            deaths=row["deaths"],
+            pairs=row["pairs"],
+            contributors=row["contributors"],
+            models=models,
+            vs_calibrated=delta("score-calibrated"),
+        )
+    return result
+
+
+def uncertainty(masks):
+    lines = [
+        "# What changed when we restored hidden measurements?",
+        "",
+        "We hid half the available groups of readings in each eligible 2015–18 US survey record. We kept shared ingredients together. Each comparison uses the same people before and after restoring the readings. Nobody had a complete panel, even after the reveal.",
+        "",
+        "The local version borrows from other sampling units’ visible readings. The second version uses the development reference procedures without a local comparison sample. The calculator has to work under that second condition. Neither check establishes performance for a new assay.",
+        "",
+        "## Hidden contributions to the mortality score",
+        "",
+        "We can calculate the contribution of each hidden result directly. Coverage counts how often the middle 95% of the model’s possible contributions contained that value. The error is the mean absolute difference in mortality score units for the sum of the hidden terms.",
+        "",
+        "| Available data | Panel | Usable / attempted | Hidden terms | Error | Coverage |",
+        "|---|---|---:|---:|---:|---:|",
+    ]
+
+    def label(m):
+        return (
+            ("Local sample" if m["sample"] == "combined" else "No local sample")
+            + " | "
+            + m["sex"].title()
+        )
+
+    for m in masks:
+        lines.append(
+            f"| {label(m)} | {m['n']:,} / {m['attempted']:,} | {m['hidden']:,} | {m['mae']:.5f} | {m['coverage']:.1%} |"
+        )
+    lines.extend(
+        [
+            "",
+            "## Reference years",
+            "",
+            "The clock converts each possible score to years and averages those ages. We also tried converting the mean score just once. Both columns measure absolute error against the richer record’s mean age. The last columns give the coverage and average width of the clock’s central 90% range. A wide range can cover most results while leaving a large error for one person.",
+            "",
+            "| Available data | Panel | Average ages | Convert once | Coverage | Width in years |",
+            "|---|---|---:|---:|---:|---:|",
+        ]
+    )
+    for m in masks:
+        a = m["years"]["all"]
+        lines.append(
+            f"| {label(m)} | {a['mae']:.2f} | {a['other_mae']:.2f} | {a['coverage']:.1%} | {a['width']:.1f} |"
+        )
+    lines.extend(
+        [
+            "",
+            "## Where bias remains",
+            "",
+            "A positive change means the estimate rose after we restored readings. Groups are defined by each version’s initial estimate. Their membership can differ. A small overall shift can hide substantial errors at the extremes. Results over 79 rely on extrapolation.",
+            "",
+            "| Available data | Panel | All | Lowest tenth | 35 to under 45 | Highest tenth |",
+            "|---|---|---:|---:|---:|---:|",
+        ]
+    )
+    for m in masks:
+        row = " | ".join(
+            f"{m['years'][k]['shift']:+.2f}" for k in ("all", "lowest", "middle", "highest")
+        )
+        lines.append(f"| {label(m)} | {row} |")
+    lines.extend(
+        [
+            "",
+            "A profile needs a valid value for every term. If no compatible profile exists before or after the reveal, we count the attempt and omit the comparison. [All results](masking.json) · [Methods](README.md#score-a-partial-record) · [Mortality validation](../../docs/performance.md)",
+            "",
+        ]
+    )
+    return "\n".join(lines)
+
+
+def publish(out, *, equations_only=False):
+    weights = read_json(BASELINE / "weights.json")
+    weights["sha256"] = {name: sha256(SEL / name) for name in weights["sha256"]}
+    for sex in (1, 2):
+        equation(out, sex, weights)
+    (HERE / "weights.json").write_text(
+        json.dumps(weights, ensure_ascii=False, indent=2, allow_nan=False) + "\n",
+        encoding="utf8",
+        newline="\n",
+    )
+    if equations_only:
+        return
+    comparison = dict(source=read_json(BASELINE / "comparison.json")["source"])
+    comparison["source"].update(weights["sha256"])
+    masks = []
+    for sex, side in enumerate(SIDES, 1):
+        report = read_json(out / f"performance-{sex}.json")
+        save(HERE / f"performance-{side}.json", report)
+        comparison[side] = compare(report)
+        for mode, label in (("masked", "combined"), ("offline", "offline")):
+            data = read_json(out / f"{mode}-{sex}.json")
+            masks.append(data | dict(sample=label, sex=side, people=data["n"]))
+    save(HERE / "masking.json", dict(coverage=masks))
+    (HERE / "uncertainty.md").write_text(uncertainty(masks), encoding="utf8", newline="\n")
+    save(HERE / "comparison.json", comparison)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("out", type=Path)
+    parser.add_argument("--equations-only", action="store_true")
+    a = parser.parse_args()
+    publish(a.out, equations_only=a.equations_only)

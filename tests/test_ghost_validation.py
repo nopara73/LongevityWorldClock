@@ -4,8 +4,9 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from lwc.combined import SIDES, instrument, observations, score
+from lwc.combined import SIDES, observations, score
 from paper.composition import example
+from studies.reconstruction.frozen import instrument
 from studies.reconstruction.joint import Profiles
 from studies.reconstruction.validation import expected, published, visibility
 
@@ -70,7 +71,7 @@ def test_validation_comparisons_use_the_whole_panel_and_identical_samples():
     for result, side in zip(results, SIDES, strict=True):
         assert result["sex"] == side
         for name, digest in result["hashes"].items():
-            base = SEL if name in ("curves.jsonl", "results.json") else HERE
+            base = SEL if name == "curves.jsonl" else HERE.parent / "reconstruction/baseline"
             assert digest == sha256(base / name)
         keys = [r["metric"] for r in result["terms"]]
         assert keys == [r["metric"] for r in instrument(side)["terms"]]

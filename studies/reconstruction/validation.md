@@ -1,5 +1,7 @@
 # Step 20 · How well do the scores predict mortality?
 
+This experiment used frozen equations. See the [current mortality tests](../../docs/performance.md) and [missing-panel results](../scoring/uncertainty.md).
+
 **Neither method won consistently.** Among 38,332 test participants the largest difference was 0.64 percentage points. All four paired intervals included zero. These comparisons leave room for small advantages in either direction.
 
 We compared both scores on the same people with the same available readings. For each comparable pair, a higher score for the person who died first earns one point. A tied score earns half a point. The C-index averages those points after adjusting for age. A C-index of 0.64 means about 64% correct. Chance gives 0.50.

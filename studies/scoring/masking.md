@@ -1,4 +1,6 @@
-# Hidden measurement results
+# Archived hidden measurement results
+
+This comparison uses the [frozen equations](../reconstruction/baseline/). See the [current panel check](uncertainty.md).
 
 We checked how often each central range contained the actual contribution of the hidden measurements. Each person counts once per scenario. The last column of each coverage table repeats the 95% check using survey weights.
 

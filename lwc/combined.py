@@ -78,8 +78,8 @@ def export(side, shape, corr):
     )
 
 
-def instrument(side):
-    obj = read_json(HERE / f"{side}.json")
+def instrument(side, folder=HERE):
+    obj = read_json(folder / f"{side}.json")
     for t in obj["terms"]:
         x, y = grid(t["metric"], SIDES.index(side) + 1)
         t.update(x=x.tolist(), y=(y * t["final_coefficient"]).tolist())
@@ -148,6 +148,10 @@ def score(model, readings, *, draws=10000):
     seen = np.isfinite(values)
     if not seen.any():
         raise ValueError("No complete measurement")
+    if "reconstruction" in model:
+        from .personal import personal
+
+        return personal(model, readings, values)
     terms = model["terms"]
     z = np.array([standard(t, v) for t, v in zip(terms, values, strict=True) if np.isfinite(v)])
     lost = np.flatnonzero(~seen)

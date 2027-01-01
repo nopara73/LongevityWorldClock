@@ -8,9 +8,10 @@ import numpy as np
 from research.review import compact
 
 from . import atlas, gp, guide, hazard_checks, report
-from .collect import relative_fat, tests
+from .collect import archived_curves, original, relative_fat, tests
 from .conflicts import decide, overlap, shared
 from .corpus import ACTIVE, BEACHBODY, HERE
+from .identities import MERGES
 from .input_review import combined
 from .intake import intake
 from .parts import outcome
@@ -200,10 +201,12 @@ def selection_checks(early, r):
         assert cases[1064, 1][which]["verdict"] == "unavailable"
     assert (447, 2) not in cases
     assert (9, 2) not in pairs[13] and cases[9, 2]["repeat"]["verdict"] != "opposite"
-    assert {(2719, 2), (1235, 2), (85, 2), (87, 1), (1125, 1)} <= pairs[14]
+    assert {(1235, 2), (85, 2), (87, 1), (1125, 1)} <= pairs[14]
+    assert {(97, 1), (97, 2)} <= pairs[11] - pairs[12]
+    assert not set(MERGES) & {k for k, _ in pairs[11]}
     assert not {93, 1229, 1230} & {k for k, _ in pairs[13]}
-    assert r["steps"]["13"]["count"] == [62, 66, 75]
-    assert r["steps"]["14"]["count"] == [45, 48, 53]
+    assert r["steps"]["13"]["count"] == [62, 65, 74]
+    assert r["steps"]["14"]["count"] == [45, 47, 52]
     checks = combined()
     assert (len({k for k, _ in checks}), len(checks), sum(map(len, checks.values()))) == (
         40,
@@ -225,7 +228,7 @@ def selection_checks(early, r):
             assert case["verdict"] == ("opposite" if veto else case["whole"]["verdict"])
         assert cases[pair]["first"]["parts"] == cases[pair]["repeat"]["parts"]
     assert {r["metric"] for r in r["tests"]["rows"]} == {k for k, s in pairs[13]}
-    assert {r["metric"] for r in r["tests"]["auxiliary"]} == {26, 97, 558, 1253, 7191}
+    assert {r["metric"] for r in r["tests"]["auxiliary"]} == {26, 558, 1253, 7191}
 
 
 def geometry(ts, cc):
@@ -285,7 +288,10 @@ def verify(generated=None):
     input_regressions()
     ts = tests()
     cc = atlas.curves()
-    geometry(ts, cc)
+    # Check the immutable review archive too, including retired comparisons.
+    old = {(r["metric"], r["sex"]): r for r in original()}
+    geometry(old, {**cc, **archived_curves()})
+    assert set(cc) == {p for p, t in ts.items() if t["winning"]}
     bounds = {(r["metric"], r["sex"], r["input"]): r["range"] for r in read("sweeps.json")["rows"]}
     for tag, example in read("illustrations.json").items():
         k, s = map(int, tag.split("-"))
@@ -311,6 +317,14 @@ def verify(generated=None):
     g = data["guide"]
     assert g["records"].keys() == raw_ids
     catalogue = guide.current().catalogue
+    assert catalogue["aliases"] == {2719: 97, 7090: 81, 7055: 6628}
+    assert not catalogue["aliases"].keys() & g["paths"].keys()
+    for k, target in catalogue["aliases"].items():
+        raw = g["redirects"][k]
+        assert g["records"][raw][1] == [target]
+        assert g["notes"][g["records"][raw][0]][0] == MERGES[k][3]
+        assert target in g["paths"]
+    assert g["records"][10077][1] == [97]  # Later rediscovery of the VLDL formula.
     for k, m in catalogue["metrics"].items():
         name, raw_id, trail, _ = g["paths"][k]
         assert (name, raw_id) == (m["name"], m["raw"])

@@ -1,6 +1,6 @@
 # Combining the mortality curves
 
-Both equations use **independent calibration followed by a redundancy discount**. [Compare the 16 approaches](../../docs/model.md) · [Reproduce the scores](reproduce.md)
+Both equations use **independent calibration followed by a redundancy discount**. [Compare the scores](../../docs/model.md) · [Reproduce the scores](reproduce.md)
 
 ### Put the curves on a common scale
 
@@ -10,7 +10,7 @@ For each sex, start with the Step 14 finalists. Let $f_i$ be the score above the
 
 For each curve, both people must have a measured result or an exact calculation from measured inputs. They can be missing any other tests. For example, knowing only the maximum grip across both hands qualifies someone for the maximum grip comparison. Combined grip requires the best effort from each hand.
 
-Fit $w_i \ge 0$ separately for each biomarker by minimizing the weighted mean of $\log(1+\exp(-w_i D_i))$ with no intercept. Use all usable follow-up and the study’s sampling and age-adjustment weights. Changing the units of a curve changes its multiplier inversely. The original follow-up period still influences the shape.
+Fit $w_i \ge 0$ separately for each biomarker by minimizing the weighted mean of $\log(1+\exp(-w_i D_i))$ with no intercept. Use all follow-up and give each participant equal starting weight. Adjust the comparison for age. Changing the units of a curve changes its multiplier inversely. The original follow-up period still influences the shape.
 
 ### Give overlapping scores less influence
 
@@ -21,43 +21,37 @@ d_i = \frac{1}{\sum_j r_{ij}^2}, \qquad
 S = \frac{\sum_i d_i w_i f_i}{\sum_i d_i}.
 $$
 
-Calculate $r_{ij}$ from the curve scores, including $r_{ii}=1$. Use sampling-weighted Pearson correlations after removing age and study-wave trends in development. Apply the resulting weights to the original scores. A person’s age never enters $S$. Higher scores predict earlier death.
+Calculate $r_{ij}$ from the curve scores, including $r_{ii}=1$. Calculate the Pearson correlation on people with both measurements after removing age and wave trends in development. For the [14 pairs](../reconstruction/overlap.md) without joint observations, estimate the correlation through shared measurements. Apply the resulting weights to the original scores. A person’s age never enters $S$. Higher scores predict earlier death.
 
-### What the discount changed
-
-| Internal holdout | People | Calibrated alone | With discount | Change in percentage points (95% CI) |
-|---|---:|---:|---:|---:|
-| Men | 13,443 | 63.83% | 63.70% | −0.13 (−0.60 to +0.34) |
-| Women | 15,006 | 62.67% | 62.87% | +0.20 (−0.17 to +0.56) |
-
-We chose the discount to limit double counting. These holdouts informed earlier decisions. We estimated about half the finalist scores from other measurements. Those estimates enter the correlations and can make tests appear more alike. Only measured scores enter the calibration of each curve.
-
-The [recorded weights](weights.json) belong to this panel. Multiply each annualized score by its final coefficient and sum once. Each coefficient already includes the calibration multiplier and the normalized discount.
+The [recorded weights](weights.json) include calibration and the normalized discount. See [paired differences and confidence intervals](../../docs/full-results.md) and the full training and fold counts for [men](calibration-men.json) and [women](calibration-women.json).
 
 ### Score a partial record
 
-If you skip a grip test, we still want to estimate the score you would have received had you taken it. We keep the same curves, calibration multipliers and redundancy discounts for everyone using that panel.
+If a man reports his strongest grip but omits the other hand, the missing result cannot exceed the one he gave. In each possible profile, calculate combined grip from those same two hands. Apply this principle to every shared reading. Use the full set of coefficients even when only one result is available.
 
-Let $O$ be the available measurements and $a_i$ the recorded final coefficient. Our estimate is the average full score across plausible completions of your record.
+We fit [one joint model per sex](../reconstruction/README.md) on underlying measurements. We rank each measurement within its procedure. The model accounts for age and represents the remaining variation with a mixture of three groups for men and five for women. [Development cross-validation](../reconstruction/adjusted/components.md) chose these counts without using mortality outcomes.
 
-$$
-\widehat S(O) = \mathbb E[S \mid O] = \sum_i a_i\,\mathbb E[f_i \mid O].
-$$
+For an examination in the research database we know age. For personal scoring, start with development age frequencies. Use the submitted readings to update the probabilities of age and group together. Integrate over them. A visitor never supplies an age.
 
-Use the actual score wherever the reading is known or can be calculated exactly. For each missing term, use the other measurements to estimate a distribution of possible readings and average their scores. On a U-shaped curve, averaging the readings first could put you near the minimum even when the plausible readings on either side score poorly.
+The local model compares each reading with measurements from other sampling units or families, borrowing information from compatible development measurements. The offline calculator lacks local data. It uses development reference procedures selected by measurement coverage, jointly for related inputs where possible. See the methods arrays in the [men’s](men.json) and [women’s](women.json) files in column order. Differences between labs or populations can bias a result.
 
-Learn these relationships separately by sex in the development sample. Keep chronological age and survival outcomes out of the estimate. With every input present, the calculation gives the ordinary full score.
+For each of 16 equally probable slices, generate 128 joint profiles. Enforce order constraints, keep reported readings fixed and derive all combinations within each profile. Pair missing readings by adjusted empirical rank when the missing set has a usable joint pattern. The standalone model stores anonymous rank permutations for represented gaps and panel groups. If the gap lacks a template, keep the mixture’s joint order. A new combination of missing fields may use this fallback even when an analyst with access to the private files could construct a pattern.
 
 ### Uncertainty from missing measurements
 
-How much could your score change if you took the missing tests? We use the spread of the same full scores we averaged above.
+Give each compatible profile equal probability. Report the average score, its standard deviation and its central 95% range. Convert each possible score separately to reference years, then give the mean and the middle 90% in years. A complete submission leaves zero spread from missing data. [What we could verify](uncertainty.md)
 
-$$
-u(O) = \sqrt{\operatorname{Var}(S \mid O)}.
-$$
+### Coverage
 
-Draw the missing readings together. For example, a man with a strong grip on one side is also likely to have a high combined grip score. Varying those scores independently would miss part of the uncertainty in their sum.
+We could construct a complete profile for **122,454 of 122,460 people**. Six men had a maximum grip lower than every compatible reading for the weaker hand. We left those profiles incomplete.
 
-We use this standard deviation directly, without an empirical correction. It reaches zero when every input is known. Uncertainty about how long someone will live remains.
+| Research profiles | Men | Women |
+| --- | ---: | ---: |
+| Participants | 58,136 | 64,324 |
+| At least one complete profile | 58,130 | 64,324 |
+| Readings informed every estimate | 57,461 | 63,462 |
+| Only age and sex informed some estimates | 669 | 862 |
 
-We [hid roughly half the available measurement groups](uncertainty.md) in 16,620 men and 18,792 women. Larger estimates of uncertainty consistently flagged larger errors. The model’s central 95% range contained the hidden contribution **89.3% of the time in men and 92.1% in women**. Nobody had the entire panel measured, so we could check only the contributions we hid.
+We give each person with usable profiles equal total weight. A complete profile contains possible values for missing tests. We cannot know what those tests would actually have shown.
+
+[Men by source](people-men.csv) · [Women by source](people-women.csv) · [Men by measurement](grid-men.csv) · [Women by measurement](grid-women.csv) · [Mortality tests](../../docs/performance.md)

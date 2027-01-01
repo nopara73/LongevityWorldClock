@@ -81,7 +81,7 @@ def estimates(c, link, screening, eligible=None, *, extra=()):
     total = sum(len(g["estimates"]) for g in groups)
     out = [
         "# Same name, different estimates",
-        f"These {total} readings belong to {len(groups)} groups. Each row has its own screening decision. Follow a measurement to see its definition, evidence and reason for stopping.",
+        f"These {total} readings belong to {len(groups)} groups. Equivalent readings share a screening decision. Follow a measurement to see its definition, evidence and reason for stopping.",
         f"The last two columns show where each measurement first failed or whether it passed through Step {14 if eligible is not None else 13}.",
         "[How we decided what to count](filters.md) · [Measurements compared in the same people](methods.md)",
     ]
@@ -101,6 +101,19 @@ def estimates(c, link, screening, eligible=None, *, extra=()):
         table = ["| Measurement | What distinguishes it | Men | Women |", "|---|---|---|---|"]
         for row in group["estimates"]:
             k = row["metric"]
+            if k in c.get("aliases", {}):
+                canonical = c["aliases"][k]
+                raw_id = next(
+                    i
+                    for i, r in c["raw"].items()
+                    if any(v.get("previous") == k for v in r["choices"])
+                )
+                label = link(f"entry/{raw_id}", caption(c["raw"][raw_id]["name"]))
+                target = link(f"test/{canonical}", caption(c["metrics"][canonical]["name"]))
+                table.append(
+                    f"| {label} | {caption(row['basis'])}. Counted with {target} at Step 2. | Grouped | Grouped |"
+                )
+                continue
             label = link(f"test/{k}", caption(c["metrics"][k]["name"]))
             table.append(f"| {label} | {caption(row['basis'])} | {result(k, 1)} | {result(k, 2)} |")
         out.append("\n".join(table))

@@ -6,8 +6,9 @@ from copy import deepcopy
 from research.review import LABELS, digest
 from studies.variation import step14 as st
 
-from .collect import tests
+from .collect import archived_curves, original, tests
 from .conflicts import review
+from .identities import MERGES
 from .intake import intake
 from .parts import apply
 from .reviewer import prepare, read, write
@@ -19,6 +20,8 @@ def verdicts(facts):
     changes = []
     readings = []
     for (k, s), case in cases.items():
+        if k in MERGES:
+            continue
         a, b = case["first"], case["repeat"]
         first, again = a["verdict"], b["verdict"]
         for group in (LABELS[s].lower(), "all"):
@@ -38,7 +41,7 @@ def verdicts(facts):
     checks = dict(
         agreement=counts, disagreements=changes, records=digest(runs), comparisons=readings
     )
-    return {key: x["first"] for key, x in cases.items()}, checks
+    return {(r["metric"], r["sex"]): r["first"] for r in readings}, checks
 
 
 def repeat(primary, old):
@@ -76,7 +79,11 @@ def build(ts, curves):
 
     for s in (1, 2):
         multiplicity(list(ts.values()), s)
-    plan, facts = prepare(curves)
+    # Replay all original requests byte for byte, including the retired cases.
+    # Their verdicts cannot enter the current Step 13 or its agreement counts.
+    archived = archived_curves()
+    assert not archived.keys() & curves.keys()
+    plan, facts = prepare({**curves, **archived})
     assert plan == read("frozen.json") and facts == read("cases.json")
     chosen, checks = verdicts(facts)
     passed = {k for k, t in ts.items() if t["predicts"]}
@@ -85,7 +92,7 @@ def build(ts, curves):
     old = st.load()
     data, accepted = repeat({k for k, s in keep}, old)
     retained = {(k, s) for k, s in keep if k in accepted}
-    before = {p for p, r in ts.items() if r["pass13"]}
+    before = {(r["metric"], r["sex"]) for r in original() if r["pass13"]}
     past = {(k, s) for k, s in before if k in st.selected(old)}
     assert all("score" in curves[p] for p in retained)
     assert {k for k, _ in retained} == accepted

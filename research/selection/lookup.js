@@ -120,6 +120,13 @@ const fromRaw = (id) => {
     return guide.records[id][1];
 };
 const metricName = (k) => index.get(k)?.name || guide.paths[k][0];
+function guideRoute(address) {
+    const path = address.replace(/\/hr$/, "").replace(/^entry\//, "raw");
+    const match = path.match(/^(?:test\/|m)(\d+)(?:\/(men|women))?$/);
+    if (!match) return [path];
+    const [, k, sex] = match;
+    return [guide.redirects[k] ? "raw" + guide.redirects[k] : "m" + k, sex];
+}
 const searchRows = new Map();
 function searchPriority(id) {
     if (id.startsWith("group")) return 1.5;

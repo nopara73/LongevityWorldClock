@@ -1,8 +1,8 @@
 # Would more groups of profiles reduce the bias?
 
-**The improvement held at the younger end. At the older end it depended on who we compared.** We kept method 2 and varied the number of components in its mixture. Two components per sex remain the working choice. The cross-validated alternative of three for men and five for women remains under consideration.
+**The improvement held at the younger end. At the older end it depended on who we compared.** We kept method 2 and varied the number of components in its mixture. Development cross-validation selected three components for men and five for women. The [equations](../../scoring/README.md) use those counts.
 
-We tested those choices on the same 1,535 men and 2,660 women in the [separate audit](four-way.md). Both versions scored everyone. The published clocks are unchanged.
+We tested those choices on the same 1,535 men and 2,660 women in the [separate audit](four-way.md). Both versions scored everyone. The comparison held the equations fixed.
 
 This comparison uses other people's visible readings from the same setting. We also tested [both versions without those readings](new-lab-cv.md).
 

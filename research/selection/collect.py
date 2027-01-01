@@ -6,17 +6,32 @@ from pathlib import Path
 
 import numpy as np
 
+from research.results import bh
 from research.review import compact
 
-from .corpus import HERE
+from .corpus import HERE, rows
+from .identities import MERGES, active
 from .reviewer import freeze, key
 
 
+def original():
+    """The released fits and frozen requests include the pre-merge comparisons."""
+    return json.loads((HERE.parent / "results/screening.json").read_text("utf8"))["tests"]
+
+
 def tests():
-    return {
-        key(r): r
-        for r in json.loads((HERE.parent / "results/screening.json").read_text("utf8"))["tests"]
-    }
+    records = active(original())
+    # Keep each canonical test's original observations, search and null shuffles.
+    # Only the membership of the two multiple-testing families changed.
+    bh(records)
+    by_pair = {key(r): r for r in records}
+    assert len(by_pair) == len(records)
+    return by_pair
+
+
+def archived_curves():
+    """Only used to verify the full pre-merge review."""
+    return {key(r): r for r in rows(HERE / "curves.jsonl") if r["metric"] in MERGES}
 
 
 def transform(x, s):
@@ -44,7 +59,7 @@ def relative_fat(parent):
 
 def load(path, all_tests):
     curves = {}
-    for pair, t in sorted(tests().items()):
+    for pair, t in sorted((key(r), r) for r in original()):
         k, s = pair
         if not t["winning"] or (not all_tests and not t["predicts"]):
             continue

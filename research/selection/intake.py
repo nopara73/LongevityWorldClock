@@ -11,7 +11,7 @@ from paper.research import catalogue
 from research import guidelines
 from research.review import digest
 
-from . import rwapob
+from . import identities, rwapob
 from .corpus import ACTIVE, ALSO, BEACHBODY, BHF, HERE, profiles, rows
 from .inbody import estimates
 from .reviewer import read
@@ -81,13 +81,14 @@ def intake(tests):
     c = catalogue()
     guidelines.discoveries(c)
     guidelines.assessments(c)
+    identities.group(c)
     register(c)
     discovered, aliases = additions(c)
     current = {k for k, m in c["metrics"].items() if m["exit"] != 1}
     counts = [sum("family" not in r for r in c["raw"].values()), len(current)]
     states = []
     decisions = rows(HERE.parent / "decisions-9-11.jsonl")
-    names = {d["metric"]: d for d in decisions}
+    names = {d["metric"]: d for d in identities.active(decisions)}
     for j in range(2, 10):
         reached = {k for k, m in c["metrics"].items() if j in m["decisions"]}
         assert reached == current
@@ -116,7 +117,7 @@ def intake(tests):
         counts.append(len(current))
     # A new protocol can reach the data search without joining the mortality tests.
     # Reconcile the entire Step 11 ledger, including both negative sex decisions.
-    availability = {d["metric"]: d["step11"] for d in decisions if d.get("step10", {}).get("allow")}
+    availability = {k: d["step11"] for k, d in names.items() if d.get("step10", {}).get("allow")}
     for d in discovered:
         k = d["metric"]
         m = c["metrics"][k]
@@ -139,6 +140,10 @@ def intake(tests):
         documents=digest(c["docs"]),
         active_sources=sorted(c["docs"]),
         basis=digest(decisions),
+        merges=[
+            dict(previous=k, raw=raw, entry=entry, metric=target, reason=reason)
+            for k, (raw, entry, target, reason) in identities.MERGES.items()
+        ],
         assessments=states,
         new=entries,
         aliases=aliases,

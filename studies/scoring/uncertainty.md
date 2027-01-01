@@ -1,29 +1,40 @@
-# How well did we estimate uncertainty?
+# What changed when we restored hidden measurements?
 
-We sorted people by the [predicted uncertainty in their score](README.md#uncertainty-from-missing-measurements) and divided them into five equal groups within each sex. Average absolute error rose with each successive group. In the highest fifth it was 3.7 times that of the lowest fifth for men and 3.3 times for women.
+We hid half the available groups of readings in each eligible 2015–18 US survey record. We kept shared ingredients together. Each comparison uses the same people before and after restoring the readings. Nobody had a complete panel, even after the reveal.
 
-The model underestimated how often people would fall outside its ranges. When we hid half the available measurement groups at random, the central 95% range missed 1,777 of 16,620 men and 1,489 of 18,792 women.
+The local version borrows from other sampling units’ visible readings. The second version uses the development reference procedures without a local comparison sample. The calculator has to work under that second condition. Neither check establishes performance for a new assay.
 
-![Coverage when hiding half the available groups or one whole category. Hiding all bloodwork produced the lowest coverage in both sexes.](coverage.png)
+## Hidden contributions to the mortality score
 
-### What we could check
+We can calculate the contribution of each hidden result directly. Coverage counts how often the middle 95% of the model’s possible contributions contained that value. The error is the mean absolute difference in mortality score units for the sum of the hidden terms.
 
-Nobody had all 45 biomarker terms measured for men or all 48 for women. We compared the predicted contribution of the hidden readings with their actual contribution. Visible readings add the same amount to both. We left already missing readings out of the comparison.
+| Available data | Panel | Usable / attempted | Hidden terms | Error | Coverage |
+|---|---|---:|---:|---:|---:|
+| Local sample | Men | 4,796 / 4,796 | 67,136 | 0.01463 | 94.5% |
+| No local sample | Men | 4,796 / 4,796 | 67,136 | 0.01465 | 95.4% |
+| Local sample | Women | 5,161 / 5,161 | 83,698 | 0.01502 | 94.1% |
+| No local sample | Women | 5,161 / 5,161 | 83,698 | 0.01517 | 94.9% |
 
-We used the [fixed coefficients](weights.json) and estimated the relationships between measurements on development participants alone. The internal holdout contributed 11,829 men and 13,656 women. Later waves contributed 4,791 men and 5,136 women. These samples informed other comparisons, and real gaps in testing may differ from the ones we simulated.
+## Reference years
 
-### How we hid readings
+The clock converts each possible score to years and averages those ages. We also tried converting the mean score just once. Both columns measure absolute error against the richer record’s mean age. The last columns give the coverage and average width of the clock’s central 90% range. A wide range can cover most results while leaving a large error for one person.
 
-We randomly hid half of each person’s available groups, rounding up. At least one group had to remain visible and one had to be hidden. A single group could include several related readings, so a calculation using a hidden test could not reveal its value.
+| Available data | Panel | Average ages | Convert once | Coverage | Width in years |
+|---|---|---:|---:|---:|---:|
+| Local sample | Men | 9.63 | 9.78 | 96.6% | 48.3 |
+| No local sample | Men | 10.01 | 10.11 | 96.5% | 51.2 |
+| Local sample | Women | 11.49 | 11.47 | 93.5% | 53.0 |
+| No local sample | Women | 11.69 | 11.67 | 94.2% | 55.4 |
 
-We grouped the two blood pressures, grip scores, lung tests, hip circumference with body adiposity index, arm and triceps measurements with their derived circumference, fasting and random glucose, white cell and lymphocyte measurements, urine albumin and its ratio, iron and saturation measures, and triglycerides with estimated VLDL. Other readings each formed their own group.
+## Where bias remains
 
-In separate checks we hid all available readings of one type. Each check required at least one reading of that type and one outside it. People could qualify for several checks.
+A positive change means the estimate rose after we restored readings. Groups are defined by each version’s initial estimate. Their membership can differ. A small overall shift can hide substantial errors at the extremes. Results over 79 rely on extrapolation.
 
-### How we calculated the ranges
+| Available data | Panel | All | Lowest tenth | 35 to under 45 | Highest tenth |
+|---|---|---:|---:|---:|---:|
+| Local sample | Men | -0.27 | -0.15 | -0.94 | +4.40 |
+| No local sample | Men | +1.54 | +1.51 | +0.67 | +6.22 |
+| Local sample | Women | -0.63 | -0.71 | -0.67 | +3.27 |
+| No local sample | Women | +0.15 | -0.24 | -0.19 | +4.72 |
 
-We extended the [existing estimator](../../lwc/reconstruct.py) to draw missing readings jointly. For standardized visible readings $z_O$, hidden readings $H$ and development correlation matrix $R$, define $A=(R_{OO}+0.05I)^{-1}R_{OH}$. We drew from a multivariate normal distribution with mean $A^\top z_O$ and covariance $R_{HH}-R_{HO}A$. The model approximates dependence between derived readings and their ingredients. Individual draws can violate exact relationships.
-
-We converted the draws back to measurement units, limited them to the development range and applied the fixed curves and coefficients. We used 10,000 draws per person for random masking and 2,000 for each category check. The central 95% range runs from the 2.5th to the 97.5th percentile, including both endpoints. Flat curves can produce ties.
-
-The [results tables](masking.md) show coverage by sex and sample, a survey-weighted check and errors by predicted uncertainty.
+A profile needs a valid value for every term. If no compatible profile exists before or after the reveal, we count the attempt and omit the comparison. [All results](masking.json) · [Methods](README.md#score-a-partial-record) · [Mortality validation](../../docs/performance.md)

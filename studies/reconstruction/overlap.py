@@ -1,4 +1,4 @@
-"""Step 18 for the next build. The released clocks retain their original estimators."""
+"""Step 18. Use measured pairs first and fill only gaps in the correlation table."""
 
 import numpy as np
 import pandas as pd

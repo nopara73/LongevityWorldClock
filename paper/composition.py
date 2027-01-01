@@ -21,19 +21,9 @@ METHODS = [
     (1, "Simple average"),
     (12, "Average of observed scores only"),
     (4, "Root mean square"),
-    (10, "Average rarity of adverse scores"),
     (3, "Overlap discount alone"),
     (15, "Calibration alone"),
     (16, "Calibration and overlap discount"),
-    (2, "Cox regression"),
-    (6, "Principal components + Cox"),
-    (7, "Multiple factor analysis + Cox"),
-    (8, "Elastic net Cox"),
-    (9, "Ridge Cox"),
-    (11, "Lasso Cox"),
-    (14, "Joint pairwise weights"),
-    (13, "Jointly refitted curves, same panel"),
-    (5, "Prior clock, different panel"),
 ]
 EXAMPLE = dict(
     sbp=122,
@@ -79,7 +69,7 @@ EXAMPLE = dict(
     rbc=4.9,
     rdw=13.3,
     serum_tg=133,
-    tg=115,
+    tg=115,  # Used only when replaying the archived women’s comparator.
     tibc=300,
     total_protein=7,
     urate=5.8,
@@ -110,7 +100,6 @@ DERIVATIONS = {
     6628: "Arm circumference − π × triceps skinfold / 10",
     7074: "Best effort of each hand, added together",
     7088: "Hip in cm / (height in metres)¹·⁵ − 18",
-    2719: "Fasting triglycerides / 5, below 400 mg/dL only",
 }
 
 
@@ -150,13 +139,26 @@ def validate(model, perf, calibration, comparison):
         assert all(
             0 < used <= total for used, total in zip(fold["calibration_pairs"], counts, strict=True)
         )
-    assert calibration["max_multiplier_diff"] < 2e-6
-    for key in ("correlation", "overlap"):
+    for row in [calibration, *calibration["folds"]]:
+        mat = np.asarray(row["overlap"])
+        n = np.asarray(row["overlap_counts"])
+        assert np.array_equal(n, n.T) and n.min() >= 0
+        assert mat.shape == n.shape == (len(ids), len(ids))
+        shares = 1 / (mat * mat).sum(1)
+        np.testing.assert_allclose(
+            row["coefficients"], shares * np.asarray(row["multipliers"]) / shares.sum()
+        )
+    np.testing.assert_allclose(model["overlap"], calibration["overlap"])
+    fit = model["reconstruction"]
+    assert len(fit["probability"]) == (3 if sex == 1 else 5)
+    np.testing.assert_allclose(sum(fit["probability"]), 1)
+    np.linalg.cholesky(np.array(fit["covariance"]))
+    assert fit["steps"] == 16 and fit["nodes"] == 128
+    for key in ("overlap",):
         r = np.array(model[key])
         assert r.shape == (len(ids), len(ids)) and np.isfinite(r).all()
         np.testing.assert_allclose(r, r.T, atol=1e-9)
         np.testing.assert_allclose(np.diag(r), 1)
-    np.linalg.cholesky(np.array(model["correlation"]))
     d = 1 / (r * r).sum(1)
     for i, (t, w) in enumerate(zip(terms, eligible(side), strict=True)):
         assert all(t[k] == v for k, v in w.items()) and t["multiplier"] > 0
@@ -198,6 +200,7 @@ class Clock:
         self.perf = read_json(HERE / f"performance-{side}.json")
         calibration = read_json(HERE / f"calibration-{side}.json")
         self.comparison = comparison
+        self.overlap_counts = np.asarray(calibration["overlap_counts"])
         validate(self.model, self.perf, calibration, comparison)
         self.terms_by_id = {t["metric"]: t for t in self.terms}
         self.values = example(self.model)
@@ -229,6 +232,9 @@ class Study:
         for name in ("results.json", "curves.jsonl"):
             assert sha256(SEL / name) == comparison["source"][name]
         self.m, self.w = self.clocks = [Clock(s, comparison[s]) for s in SIDES]
+        self.offline = [
+            x for x in read_json(HERE / "masking.json")["coverage"] if x["sample"] == "offline"
+        ]
         self.masks = [
             x for x in read_json(HERE / "masking.json")["coverage"] if x["sample"] == "combined"
         ]

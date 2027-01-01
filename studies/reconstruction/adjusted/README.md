@@ -1,4 +1,6 @@
-# How much of the database could we reconstruct?
+# How much could adjusted pairing reconstruct?
+
+This experiment used the [frozen panels](../baseline/) including estimated VLDL. See [current coverage](../../scoring/README.md#coverage) for the profiles used to construct the clocks.
 
 Of **122,460 people**, 120,676 had at least one complete profile informed by their readings. For 1,531 people we could use only age and sex for some estimates. For 253 people we couldn't fill every field.
 

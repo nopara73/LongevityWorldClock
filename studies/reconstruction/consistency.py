@@ -6,7 +6,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from lwc.combined import SIDES, instrument, scale
+from lwc.combined import SIDES, scale
+from studies.reconstruction.frozen import instrument
 
 from .age_bias import (
     conceal,

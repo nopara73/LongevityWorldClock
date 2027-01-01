@@ -40,7 +40,7 @@ h3{margin:25px 0 6px;color:var(--accent);padding-bottom:8px;border-bottom:1px so
 </details>
 <details><summary>All contributions</summary><div id="breakdown"></div></details>
 <details><summary>How to read your result</summary><p>Higher scores predict earlier death. The age compares the score with US reference groups. It doesn’t predict lifespan. The scale starts at 18 and projects beyond 79.</p>
-<p>The missing-data SD shows how much the score varies across plausible completions. It can underestimate error. Even zero leaves uncertainty about survival.</p>
+<p>The range covers the middle 90% of plausible ages given missing measurements. The SD measures the spread in mortality scores. Neither captures uncertainty about survival. With no local lab sample we use development distributions. Extreme results can shift substantially when you add readings.</p>
 <p id="study"></p>
 <a href="@@DOC@@interpretation.md">Limits of interpretation ↗</a> · <a href="@@DOC@@years.md">Conversion to years ↗</a></details>
 </div></div></aside></div></div></main>
@@ -95,20 +95,19 @@ function update(){
  try{
  const bad=model.fields.find(k=>el('field-'+k).validity.badInput);
  if(bad)throw Object.assign(new Error('Check '+data.fields[bad].name+'.'),{keys:[bad]});
- last=estimate(data,side,profile,0);
+ last=estimate(data,side,profile);
  }catch(e){error=e.message;for(const k of (e.keys||[]))el('field-'+k).setAttribute('aria-invalid','true');}
  const n=Object.keys(profile).length,K=last?.known||0,N=model.terms.length;
  el('count').textContent=n+' / '+model.fields.length+' entered';el('progress').style.width=(100*n/model.fields.length)+'%';
  el('badge').textContent=demo[side]?'Fictional example':!last?'Your profile':K<N?'Partial estimate':'Full profile';
  el('age').textContent=last?last.years.toFixed(1):'—';el('score').textContent=last?last.score.toFixed(5):'—';el('known').textContent=K+' / '+N;
  el('mobileResult').textContent=last?last.years.toFixed(1)+' years · '+(N-K)+' estimated':error||'Add a reading';
- el('hint').textContent=last?K<N?(N-K)+' estimated contributions':'All terms known':error?'Check readings':'Add a measurement';
- el('summary').textContent=last?(K<N?'Missing contributions are estimated. The result can change as you add readings. ':'')+'At ages 18–19 the median result was close to 50. Treat this as a reference score in years.':n&&!error?'Add the other input for this calculation.':'Start with any available test. Leave the others blank.';
+ el('hint').textContent=last?K<N?'90% range · '+last.year_range.map(x=>x.toFixed(1)).join('–'):'All terms known':error?'Check readings':'Add a measurement';
+ el('summary').textContent=last?(K<N?'Adding measurements can change your result considerably. ':'')+'Reference years compare you with survey participants. They do not predict lifespan.':n&&!error?'Add the other input for this calculation.':'Start with any available test. Leave the others blank.';
  show('msg',error);
  const outside=model.terms.filter((t,i)=>last&&last.values[i]!==null&&(last.values[i]<t.bounds[0]||last.values[i]>t.bounds[1]));
  show('warning',last&&[last.years>=80?'Projected beyond the reference ages.':'',outside.length?'Outside measured ranges · '+outside.map(t=>t.name).join(', '):''].filter(Boolean).join(' '));
- el('sd').textContent=last?K<N?'…':'0.00000':'—';
- if(last&&K<N)timer=setTimeout(()=>{el('sd').textContent=estimate(data,side,profile).sd.toFixed(5);},155);
+ el('sd').textContent=last?last.sd.toFixed(5):'—';
  el('breakdown').replaceChildren();
  if(last)model.terms.forEach((t,i)=>{
    const b=document.createElement('button'),v=document.createElement('span');

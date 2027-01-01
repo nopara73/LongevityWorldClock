@@ -1,5 +1,6 @@
 """Build the local-only calculator and cross-check it against the research code."""
 
+import base64
 import json
 import subprocess
 from pathlib import Path
@@ -8,7 +9,7 @@ import numpy as np
 
 from lwc.combined import score
 from lwc.score import input_limits
-from lwc.shapes import GRID, QUAD
+from studies.reconstruction.profiles import grid
 
 from .explorer import EQUIPMENT, input_groups
 from .labels import FIELDS
@@ -19,7 +20,14 @@ HERE = Path(__file__).parent
 
 
 def payload(s):
-    data = {"nodes": GRID.tolist(), "weights": QUAD.tolist(), "fields": {}, "groups": []}
+    dimension = max(len(c.model["reconstruction"]["columns"]) for c in s.clocks)
+    normals = grid(dimension, 4096)[1].astype("<f8")
+    data = dict(
+        integration=base64.b64encode(normals.tobytes()).decode("ascii"),
+        dimension=dimension,
+        fields={},
+        groups=[],
+    )
     fields = {k for c in s.clocks for k in c.fields}
     for group, keys in input_groups(fields).items():
         data["groups"].append([EQUIPMENT[group][0], keys])
@@ -32,7 +40,7 @@ def payload(s):
         data[c.side] = dict(
             fields=c.fields,
             terms=terms,
-            correlation=c.model["correlation"],
+            reconstruction=c.model["reconstruction"],
             scale=c.model["scale"],
             example=c.values,
             observed=c.perf["audit"]["observed"],
@@ -48,6 +56,9 @@ def check(s, data, js):
         for x in (
             c.values,
             {"grip": c.values["grip"]},
+            {"lymphocytes": 1.8},
+            {k: v for k, v in c.values.items() if k not in ("iron", "tibc")},
+            {k: v for k, v in c.values.items() if k not in ("lymphocytes", "lymph_pct", "wbc")},
             {k: c.values[k] for k in ("grip", "hct", "crp", "urine_albumin", "urine_creatinine")},
             {"fev1": 2.8, "albumin": 4.0, "arm": 34, "triceps": 18},
             {"crp": 0.001, "hip": 110, "hct": 40},
@@ -81,7 +92,9 @@ console.log(JSON.stringify(records.map(([s,x])=>estimate(data,s,x))));
         np.testing.assert_allclose(
             [row["score"], row["years"]], [truth["score"], truth["years"]], atol=1e-9, rtol=0
         )
-        np.testing.assert_allclose(row["sd"], truth["sd"], rtol=0.06)
+        assert row["profiles"] == truth["profiles"] and row["pairing"] == truth["pairing"]
+        for key in ["sd", "year_range", "score_range"]:
+            np.testing.assert_allclose(row[key], truth[key], atol=1e-9, rtol=0)
 
 
 def render(folder, info, s):

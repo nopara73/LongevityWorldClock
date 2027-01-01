@@ -16,6 +16,14 @@ python -m research.selection.verify
 
 Open `output/selection/index.html` in a browser. The file works offline. Checks include the fast solver against dense covariance calculations, the constrained fit against enumerating every split on small examples, the source register and screening identities, the Step 12 multiplicity calculations, the geometry of every stored score, each frozen request against both responses and both Step 14 correction families. The input tests use the per-protocol statistics in [the released paired observations summary](../../studies/variation/step14.jsonl). The public replay requires neither model access nor participant data.
 
+## Step 2 identities
+
+The [grouping decisions](identities.py) link each original name, proposal and measurement ID to the reading we screened. The [entry ledger](entry.json) records these links under `merges`. Follow the original names in the guide to see each formula. A restriction on a calculated value does not restrict the underlying measurement.
+
+The [earlier release](https://github.com/nopara73/LongevityWorldClock/tree/v2027-01-01.5/research/selection) counted the FEV₁ quotient and uncorrected arm muscle area separately through Step 10. Neither entered the mortality tests. It also tested estimated VLDL cholesterol separately from fasting triglycerides. The estimate used only fasting readings below 400 mg/dL and qualified in women.
+
+For the current screen, [reassemble the tests](collect.py) from the original searches. Keep the full fasting protocol. Recalculate the multiple-testing corrections by sex, including the simulation intervals. Recalculate the timing corrections for the [hazard ratios](hazards.py) on those same families. The complete curve archive and both sets of frozen readings remain available to reproduce the earlier decisions. Only active tests enter the current results, agreement counts and guide. Run `python -m research.selection.results` to rebuild the ledger and both Step 14 correction families from the original paired statistics.
+
 ## Risk-weighted ApoB
 
 The [source record](rwapob.json) lists the two published equations’ protocols, the alternative assumptions about Lp(a) mass, the related readings and the aliases. [Replay the early decisions](rwapob.py) with the same selection commands as for the other discoveries. The [inventory and decisions](entry.json) include the raw and measurement IDs, units, inputs, sources and both sex-specific availability checks. The public replay uses aggregate counts.

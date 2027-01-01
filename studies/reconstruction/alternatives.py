@@ -91,7 +91,8 @@ def fit_mixture(model, train, donors, *, components=2):
 
 
 def prepare(database, private, sex):
-    from lwc.combined import SIDES, instrument
+    from lwc.combined import SIDES
+    from studies.reconstruction.frozen import instrument
 
     from .unified import Transfer
 
@@ -318,6 +319,28 @@ def summaries(ages, weights, costs):
     return stats, expected
 
 
+def individual(part, w, source, row, z, age, pair):
+    """Fast path for an entire sampling unit consisting of one person.
+
+    The 16 posterior slices have the same observed fields, procedure and ranks.
+    Route exceptional protocols and disconnected inputs through batches instead.
+    """
+    from .unified import NODES, _propose, derive
+
+    known = [k for k, v in zip(part.columns, z, strict=True) if np.isfinite(v)]
+    lost = [k for k in pair.inputs if not np.isfinite(row[k])]
+    raw = {k: np.full(len(age), row[k]) for k in pair.inputs if k not in lost}
+    data = {k: np.broadcast_to(x[:, None], (len(age), NODES)) for k, x in raw.items()}
+    if lost:
+        observed = np.broadcast_to(z[np.isfinite(z)], (len(age), len(known)))
+        data.update(_propose(part, w, source, known, lost, observed, age, raw, NODES))
+    result = derive(w, pair.apply(np.arange(len(age)), data, set(lost)), part.keys)
+    for k in part.keys:
+        if np.isfinite(row[k]):
+            result[k] = np.full((len(age), NODES), row[k])
+    yield np.arange(len(age)), result, None
+
+
 def simulate(
     model,
     train,
@@ -334,6 +357,7 @@ def simulate(
     tilt=True,
     *,
     use_local=True,
+    capture=None,
 ):
     from dataclasses import replace
 
@@ -359,7 +383,11 @@ def simulate(
         ages = possible_ages(model, train.exam_age, proc, raw, STEPS)
         idx = np.zeros_like(ages, int)
         components = [model]
-    templates = {}
+    from copy import copy
+
+    # Development coverage and the template cache are shared across all
+    # sampling units. The assignment and the audit arrays are local to a block.
+    training_pair = AdjustedPairing(model, train, donors, proc)
     result = np.full((2, n, 4), np.nan)
     expected = np.full((2, n, len(model.keys)), np.nan)
     counts = np.zeros(n, int)
@@ -378,13 +406,34 @@ def simulate(
                 if not len(pos):
                     continue
                 part = replace(component, laws=law.laws)
-                frame = proc.iloc[repeat[pos]].reset_index(drop=True)
-                frame["exam_age"] = ages[rows].ravel()[pos]
-                visible = raw.iloc[repeat[pos]].reset_index(drop=True)
-                pair = AdjustedPairing(model, train, donors, frame)
+                pair = copy(training_pair)
+                pair.reason = np.full(len(pos), "", dtype=object)
+                pair.count = np.zeros(len(pos), dtype=int)
+                pair.size = np.zeros(len(pos), dtype=int)
                 pair.positions = pos % STEPS
-                pair.templates = templates
-                for active, profiles, _ in batches(part, frame, visible, model.keys, pairing=pair):
+                if (
+                    len(rows) == 1
+                    and capture is not None
+                    and proc.wave.iat[rows[0]] != "Wuhan"
+                    and len(set(part.labels)) == 1
+                    and set(pair.inputs) <= set(part.columns)
+                ):
+                    i = rows[0]
+                    stream = individual(
+                        part,
+                        proc.wave.iat[i],
+                        proc.source.iat[i],
+                        raw.iloc[i].to_dict(),
+                        z[i],
+                        ages[i, pos],
+                        pair,
+                    )
+                else:
+                    frame = proc.iloc[repeat[pos]].reset_index(drop=True)
+                    frame["exam_age"] = ages[rows].ravel()[pos]
+                    visible = raw.iloc[repeat[pos]].reset_index(drop=True)
+                    stream = batches(part, frame, visible, model.keys, pairing=pair)
+                for active, profiles, _ in stream:
                     ix = pos[active]
                     seen[ix] += 1
                     total = np.zeros((len(ix), NODES))
@@ -399,9 +448,12 @@ def simulate(
         counts[rows] = np.isfinite(score).sum(axis=1)
         if not has_mixture:
             np.testing.assert_allclose(score, saved[rows], rtol=1e-12, atol=1e-12)
-        age = years(table, score)
         if costs is not None:
             costs = costs.reshape((len(rows), -1, len(model.keys)))
+        if capture is not None:
+            capture(rows, score, costs)
+            continue
+        age = years(table, score)
         for arm, mass in enumerate(probability(score, update[rows])):
             if arm and not tilt:
                 break

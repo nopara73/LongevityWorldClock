@@ -36,6 +36,9 @@ for (const [term, key] of Object.entries({
     "Cystatin C": 117,
     "navy method": 6698,
     triglycerides: 97,
+    "estimated VLDL": 97,
+    "uncorrected upper arm muscle area": 6628,
+    "FEV1 quotient": 81,
     "Peak expiratory flow": 84,
     "InBody phase angle": 221,
     "InBody 770 body fat": 7593,
@@ -52,6 +55,16 @@ for (const [term, key] of Object.entries({
 })) {
     assert.equal(scope.rank(term)[0]?.id, "m" + key, term);
 }
+for (const [old, raw, target] of [[2719, 9134, 97], [7055, 8893, 6628], [7090, 8928, 81]]) {
+    assert.equal(guide.redirects[old], raw);
+    assert.deepEqual(guide.raw.find(([id]) => id === raw)[5], [target]);
+    assert.equal(scope.guideRoute("m" + old)[0], "raw" + raw);
+    assert.equal(scope.guideRoute("test/" + old + "/women")[0], "raw" + raw);
+    assert.ok(!guide.paths[old] && !scope.index.has(old));
+    assert.ok(guide.notes[guide.records[raw][0]][0]);
+}
+assert.deepEqual(Array.from(scope.guideRoute("test/53/men")), ["m53", "men"]);
+assert.equal(scope.guideRoute("m53/hr")[0], "m53");
 for (const [id, raw, step] of [[7605, 12029, 11], [7606, 12030, 9], [7607, 12031, 10]]) {
     assert.equal(guide.paths[id][1], raw);
     assert.equal(scope.resultLabel("raw" + raw), "Out at Step " + step);

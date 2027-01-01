@@ -6,10 +6,11 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from lwc.combined import SIDES, eligible
+from lwc.combined import SIDES
 from lwc.splits import partition
 from studies.reconstruction.age_bias import personal
 from studies.reconstruction.database import check_pairing, materialize, read_blocks
+from studies.reconstruction.frozen import instrument
 from studies.reconstruction.paired import AdjustedPairing
 from studies.reconstruction.profiles import Marginal
 from studies.reconstruction.transfer_check import joint_r, ks_points, study_test
@@ -219,7 +220,7 @@ def test_whole_study_audit_counts_every_measurement_once():
     assert (people.individualized <= people.complete).all()
     assert (people.individualized + people.age_only_people <= people.people).all()
     for sex in SIDES:
-        keys = [item["metric"] for item in eligible(sex)]
+        keys = [item["metric"] for item in instrument(sex)["terms"]]
         rows = cells[cells.sex == sex]
         assert set(rows.metric) == set(scope(keys))
         assert set(rows[rows.role == "marker"].metric) == set(keys)

@@ -6,13 +6,14 @@ import numpy as np
 import pandas as pd
 
 from lwc.balance import AgeBalance
-from lwc.combined import SIDES, grid, instrument, missing, standard
+from lwc.combined import SIDES, grid, missing, standard
 from lwc.combined_calibration import gradient_function, measured_calibration
 from lwc.profiles.masked import GROUPS
 from lwc.rank import compare, pairs
 from lwc.reference_draws import conditional
 from lwc.shapes import GRID, QUAD
 from studies.reconstruction.checks import local, supported
+from studies.reconstruction.frozen import instrument
 from studies.reconstruction.inputs import bases, calculate, label, parents
 from studies.reconstruction.stress import qualified
 
@@ -211,7 +212,7 @@ def sample_stats(frame, group, values, raw, before, current, age):
     """Replay the old score, then compare both scores under the new evaluation rules."""
     import json
 
-    from lwc.combined import HERE
+    from .frozen import HERE
 
     side = SIDES[int(frame.sex.iloc[0]) - 1]
     use = frame.partition.eq(group).to_numpy()
@@ -352,8 +353,10 @@ def summarize(frame, values, mean, weights, age, universe, raw_estimates, opts):
 def receipts(sex, train_n, weights, r, counts, errors, tests):
     import json
 
-    from lwc.combined import HERE, SEL
+    from lwc.combined import SEL
     from lwc.files import sha256
+
+    from .frozen import HERE
 
     assert (weights.slope >= 0).all() and (weights.pairs > 0).all()
     assert np.allclose(weights.discount, 1 / r.pow(2).sum(1))
@@ -364,7 +367,7 @@ def receipts(sex, train_n, weights, r, counts, errors, tests):
             p.name: sha256(p)
             for p in [
                 SEL / "curves.jsonl",
-                SEL / "results.json",
+                HERE / "results.json",
                 HERE / "weights.json",
                 HERE / f"{SIDES[sex - 1]}.json",
             ]

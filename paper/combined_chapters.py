@@ -9,7 +9,7 @@ from research.selection.guide import SITE
 from .composition import DERIVATIONS, STAGES, band, number
 from .explorer import input_groups
 from .labels import FIELDS, LABELS
-from .metadata import BASE, CALCULATOR
+from .metadata import CALCULATOR
 from .text import equation, letter
 
 
@@ -24,6 +24,19 @@ def chart(title, items, labels=None, *, bars=False, base=0):
     return dict(title=title, items=items, labels=labels, bars=bars, base=base)
 
 
+def difference(value):
+    points = 100 * value
+    return f"{points:+.2f}" if round(points, 2) else "0.00"
+
+
+def overlap_effect(clock):
+    change = clock.perf["audit"]["deltas"]["score-calibrated"]
+    value = difference(change["diff"])
+    if value == "0.00":
+        return "less than 0.01"
+    return value
+
+
 def charts(s):
     m, w = s.clocks
     hand = m.terms_by_id[53]
@@ -35,10 +48,10 @@ def charts(s):
         15: chart(
             "How often did the score rank the pair correctly?",
             [
-                ("Men", [m.comparison["audit"]["models"][i][0] * 100 for i in ("1", "16", "13")]),
-                ("Women", [w.comparison["audit"]["models"][i][0] * 100 for i in ("1", "16", "13")]),
+                ("Men", [m.comparison["audit"]["models"][i][0] * 100 for i in ("1", "15", "16")]),
+                ("Women", [w.comparison["audit"]["models"][i][0] * 100 for i in ("1", "15", "16")]),
             ],
-            ["Simple average", "Our formula", "Joint refit"],
+            ["Simple average", "Calibrated", "With discount"],
             bars=True,
             base=50,
         ),
@@ -257,21 +270,19 @@ Look up each reading on its curve. Divide the score by the months of follow-up a
 
 That last operation is simple. The numbers we average already account for how the relationship bends, how uncertain it is and where a capacity test stops giving extra credit. A straight average of the original measurements would mix litres, kilograms and blood concentrations.
 
-### Let a more flexible model start again
+### Does learning the weights help?
 
-Give a second model exactly the same biomarkers. Let it fit all the curves together, changing their shapes to make better predictions. Test both approaches on the same people and the same pairs.
+A blood test and a grip test can give the same score difference and still have very different predictive value. We tried learning how much each difference matters, then reducing the influence of measurements that tell us similar things.
 
-The **C-index** is the fraction of comparable pairs ranked correctly, with half credit for ties. Chance scores 0.50. The simple average reached **{m.comparison["audit"]["models"]["1"][0]:.4f} in men and {w.comparison["audit"]["models"]["1"][0]:.4f} in women**.
+The **C-index** is the fraction of comparable pairs ranked correctly, giving ties half credit. Chance scores 0.50. The simple average reached **{m.comparison["audit"]["models"]["1"][0]:.4f} in men and {w.comparison["audit"]["models"]["1"][0]:.4f} in women**.
 
 {{{{plot}}}}
 
-Refitting every curve together gained **{m.comparison["audit"]["models"]["13"][3] * 100:.2f} percentage points in men and {w.comparison["audit"]["models"]["13"][3] * 100:.2f} in women**. The paired 95% intervals were {m.comparison["audit"]["models"]["13"][4] * 100:.2f} to {m.comparison["audit"]["models"]["13"][5] * 100:.2f} and {w.comparison["audit"]["models"]["13"][4] * 100:.2f} to {w.comparison["audit"]["models"]["13"][5] * 100:.2f} points respectively.
-
-We decided to keep the curves. Much of the predictive information survives even the simplest combination, and changing a curve could reverse the very relationship we checked against recommendations in Step 13. We can still change how much influence each curve gets.
+Learning the weights and discounting overlap changed that by **{m.perf["audit"]["deltas"]["score-mean"]["diff"] * 100:+.2f} percentage points in men and {w.perf["audit"]["deltas"]["score-mean"]["diff"] * 100:+.2f} in women**. We keep all the bends and plateaus we checked against recommendations in Step 13.
 
 ### How the alternatives compared
 
-The first two columns use the internal test. The last two use later US surveys. Within each column every approach faced the same comparisons. The prior clock used a different panel. The joint refit just above it is the direct test of changing the shapes.
+The first two columns use the internal test. The last two use later US surveys. Within each column every approach faced the same comparisons. Each approach used the same eligible curves.
 
 {table(header, [["**" + row[0] + "**", *row[1:]] if row[0] == "Calibration and overlap discount" else row for row in s.methods()])}
 
@@ -309,7 +320,9 @@ We average the contributions across the whole range of possible readings, giving
 
 For this man the estimated contribution of combined grip is **{m.contribution(7074, m.hand):.7f}**. With the second hand actually measured at 40 kgf, we’d use **{m.effect(7074, 90):.7f}** instead.
 
-We repeat that calculation for each missing biomarker. We use the readings available to us, without asking for the person’s age or how long they lived. The statistical model estimates missing terms together but cannot guarantee every reconstructed combination is physically exact.
+Each possible profile uses the same two hands in both calculations. We also use one set of blood and urine readings to calculate every ratio. This preserves the links between measurements that share an ingredient.
+
+The research database uses age at examination. For a visitor we average over the possible ages given the submitted readings. The calculator never asks for age.
 
 [How we calculate the average](fitting.md#partial-records) · [What happened when we hid real readings](risk-curves.md)
 """,
@@ -344,6 +357,8 @@ We fit each multiplier separately for men and women using pairs with that measur
 [The fitting calculation](fitting.md#calibration) · [Every multiplier for men](men.md#how-the-curves-add-up) · [Every multiplier for women](women.md#how-the-curves-add-up)
 """,
     )
+    both = np.concatenate([c.overlap_counts[np.triu_indices(len(c.terms), 1)] for c in s.clocks])
+    missing_pairs = int(np.sum(both == 0))
     t = m.terms_by_id[7074]
     idx = list(m.terms_by_id)
     r = m.model["overlap"][idx.index(53)][idx.index(7074)]
@@ -359,7 +374,7 @@ Start each curve with one vote. Two identical curves that share no information w
 
 For men, the correlation between the scores for maximum grip and combined grip was **{r:.3f}** after accounting for age and study wave. Squaring it gives **{r * r:.3f}**. Either sign of correlation can indicate shared information.
 
-We include estimated scores when calculating overlap. That can make two tests look more alike if one helped us estimate the other.
+We used people who had both tests for {len(both) - missing_pairs:,} of {len(both):,} comparisons across the two panels. For the remaining {missing_pairs}, all involving grip, we estimated the overlap through [other measurements](../studies/reconstruction/overlap.md).
 
 ### Count the overlap with every curve
 
@@ -377,7 +392,7 @@ The men’s shares add up to {d:.3f}. For the 30 kgf result alone the contributi
 
 Add the contributions. Higher totals predict earlier death. We keep the same shares when readings are missing.
 
-The discount changed the internal C-index by {m.perf["audit"]["deltas"]["score-calibrated"]["diff"] * 100:+.2f} percentage points in men and {w.perf["audit"]["deltas"]["score-calibrated"]["diff"] * 100:+.2f} in women. Both [95% intervals](full-results.md) include zero.
+The discount changed the internal C-index by {overlap_effect(m)} percentage points in men and {overlap_effect(w)} in women. [Paired 95% intervals](full-results.md)
 """,
     )
 
@@ -388,7 +403,7 @@ Two people can both skip ten tests. If one skips ten tests that closely track th
 
 ### Fill the gaps many ways
 
-For each partial profile we draw 10,000 possible sets of missing readings. We draw related measurements together. We score each set using the same curves, including their U-shaped portions and plateaus.
+We complete the same record up to 2,048 ways. Each possible version keeps the reported measurements and fills the blanks together. We score every complete version using the same curves.
 
 The standard deviation of those totals is our estimate of uncertainty from missing readings. The more the totals spread out, the less sure we are of the full score.
 
@@ -402,7 +417,7 @@ We hid half the available groups of measurements at random. We then compared the
 
 {{{{plot}}}}
 
-The nominal 95% range covered **{masks_text(s)}**. Higher uncertainty consistently went with larger errors, but the ranges missed too often. We show the model’s spread directly and make no promise of 95% coverage.
+The nominal 95% range covered **{masks_text(s)}**. These percentages describe the hidden contributions in the later US surveys. An individual result can move considerably when more tests arrive.
 
 [All masking experiments](../studies/scoring/uncertainty.md) · [How we kept the curves intact](curves.md)
 """,
@@ -419,6 +434,12 @@ The nominal 95% range covered **{masks_text(s)}**. Higher uncertainty consistent
             band(p["estimates"]["score"]),
         ]
 
+    unscored = sum(c.perf[k]["unscored"] for c in s.clocks for k in ("audit", "later"))
+    gap = (
+        "One eligible record lacked a compatible complete profile."
+        if unscored == 1
+        else f"Eligible records without a compatible complete profile numbered {unscored:,}."
+    )
     add(
         20,
         f"""
@@ -426,19 +447,19 @@ The score is meant to rank people by mortality risk. For each pair we need to kn
 
 ### Count the comparisons we can settle
 
-A higher score for the person who died first earns one point. Equal scores earn half a point. We compare within sex and study wave, use the sampling weights and give less credit to comparisons where age already makes the order easy to predict.
+A higher score for the person who died first earns one point. Equal scores earn half a point. We compare within sex and study wave, give each participant equal weight and give less credit to comparisons where age already makes the order easy to predict.
 
 We kept {m.perf["audit"]["pairs"]:,} comparable pairs of men and {w.perf["audit"]["pairs"]:,} pairs of women in the internal test. People appear in many pairs. Our intervals account for that dependence and for the sampling design.
 
 ### Try the score on two groups
 
-We reserved people within the contributing studies and set aside the 2015–18 US surveys as a later test. Neither group trained the score. We have seen both sets of results while developing the method, so both comparisons are exploratory.
+We reserved people within the contributing studies and set aside the 2015–18 US surveys as a later test. We fit the weights in development. To interpret local lab results we used other sampling units’ visible readings. We saw both sets of results during development, so both comparisons are exploratory.
 
 {table(["Panel", "Test", "People", "Deaths", "Terms observed", "C-index (95% CI)"], [testrow(c, k) for k in ("audit", "later") for c in s.clocks])}
 
 {{{{plot}}}}
 
-The later surveys have shorter follow-up and fewer deaths. Their higher C-indices don’t establish that the score has improved. The two groups faced different comparisons.
+{gap} The later surveys have shorter follow-up and fewer deaths. Their C-indices describe a different group and time period.
 
 **No one in either test supplied every reading.** These results apply to records with estimated contributions. Performance with every test measured is unknown.
 
@@ -454,7 +475,7 @@ Take a score near the middle of the men’s reference sample, **{p["score"]:.6f}
 
 ### Compare him with men at each age
 
-We used {m.ref["n"]:,} men and {w.ref["n"]:,} women examined in US health surveys. For each age from 18 through 79, we count the fraction of the reference group with a lower score.
+We used {m.ref["n"]:,} men and {w.ref["n"]:,} women examined in US health surveys. We use their ages to complete their profiles. A personal score never takes age as an input. For each age from 18 through 79, we count the fraction of the reference group with a lower score.
 
 {table(["Reference age", "Fraction below his score", "Years contributed"], [[a, f"{p['fractions'][a - 18]:.1%}", f"{p['fractions'][a - 18]:.3f}"] for a in (25, 40, 55, 70, 79)])}
 
@@ -468,9 +489,9 @@ The public data group many older ages together. Starting at 80, we project the d
 
 **18 + {total:.3f} + {p["tail"]:.3f} = {18 + total + p["tail"]:.1f} years.**
 
-### Whose age enters the calculation?
+### What happens with a partial record?
 
-Age helps us estimate missing readings for the reference population. Each survey participant represents 1,024 possible profiles. A visitor’s own score uses measurements alone. Two people of the same sex with the same readings receive the same result at any adult age.
+We convert each possible score to years first. We report the average and the middle 90% of those ages. [Restoring hidden panels](../studies/scoring/uncertainty.md) changed estimates by {s.masks[0]["years"]["all"]["mae"]:.1f} years in men and {s.masks[1]["years"]["all"]["mae"]:.1f} in women on average, ignoring the sign.
 
 These are reference years. They do not estimate years left to live. The reference includes test participants and the conversion has no independent validation. [All annual estimates](reference.md) · [Limits of interpretation](interpretation.md)
 """,
@@ -495,11 +516,13 @@ def supplement(s):
     def deltas(c):
         for label, key in [("Internal", "audit"), ("Later", "later")]:
             for test, b in c.perf[key]["deltas"].items():
+                if test not in ("score-mean", "score-calibrated"):
+                    continue
                 yield [
                     c.sexes,
                     label,
                     test.split("-")[1],
-                    f"{100 * b['diff']:+.2f} ({100 * b['lo']:+.2f} to {100 * b['hi']:+.2f})",
+                    f"{difference(b['diff'])} ({difference(b['lo'])} to {difference(b['hi'])})",
                 ]
 
     detail = []
@@ -515,7 +538,7 @@ def supplement(s):
                 row.extend(
                     [
                         f"{a:.4f} ({b:.4f}–{d:.4f})",
-                        f"{100 * e:+.2f} ({100 * f:+.2f} to {100 * g:+.2f})" if j != 1 else "—",
+                        f"{difference(e)} ({difference(f)} to {difference(g)})" if j != 1 else "—",
                     ]
                 )
             rows.append(row)
@@ -536,7 +559,7 @@ def supplement(s):
             f"{v['n']:,}",
             f"{v['median_followup']:.1f}",
             f"{v['estimates']['age']['c']:.4f}",
-            f"{v['refitted_age_adjustment']:.4f}",
+            f"{v['estimates']['score']['c']:.4f}",
         ]
 
     full = f"""# Comparing the mortality scores
@@ -551,11 +574,7 @@ Each difference is relative to the simple average, in percentage points with a p
 
 ### What differed
 
-- We averaged the annualized scores, averaged only observed scores, took the square root of their mean square, and averaged the negative log fraction of measured development scores at least as adverse (with one added to numerator and denominator).
-- We also tried discounting overlap alone, calibrating curves separately, and doing both. Both calibrated models learn each multiplier from measured pairs only. The overlap calculation and personal scoring include estimated contributions.
-- Cox regression weights were nonnegative. We allowed different baseline hazards by wave and accounted for entry, tied deaths, sampling weights and age. We tried the individual scores, principal components, multiple factor analysis, elastic net, ridge and lasso. Five development folds selected tuning settings with the individual curves held fixed.
-- Joint pairwise weights let the curves compete for weight. The joint spline refit also let their shapes change. It used the full eligible panel with shared smoothing. The [prior equation]({BASE}/tree/v2026-12-29.1) started from a different pool and used its own reconstruction.
-- The [complete numerical comparison](../studies/scoring/comparison.json) uses the same age adjustment and pairs for every method. Later surveys had few deaths and different follow-up.
+We compared a simple average with averaging only measured terms, taking the root mean square of expected curve scores, discounting overlap alone, calibrating alone and combining both adjustments. The first and last rows use identical estimated readings. Their weights differ. The [numerical results](../studies/scoring/comparison.json) include the paired intervals.
 
 ### What the two adjustments bought us
 
@@ -565,15 +584,15 @@ Our score minus the comparison score, in C-index percentage points. “Calibrate
 
 ### Checks on age and coverage
 
-Follow-up is the median in years. The age column uses age alone as a predictor after adjustment. The last column repeats evaluation of the full score with the age adjustment re-estimated from this panel’s development records.
+Follow-up is the median in years. The age column uses age alone as a predictor after adjustment. The last column uses the biomarker score. Both columns use the same continuous age adjustment learned in development.
 
-{table(["Panel", "Sample", "People", "Follow-up", "Age", "Refitted adjustment"], [control(c, k) for c in s.clocks for k in ("audit", "later")])}
+{table(["Panel", "Sample", "People", "Follow-up", "Age", "Biomarkers"], [control(c, k) for c in s.clocks for k in ("audit", "later")])}
 
-An age-only C-index of 0.50 would indicate perfect balance on that check. The later male sample shows the largest departure. Age adjustment cannot make populations interchangeable.
+An age-only C-index of 0.50 would indicate perfect balance on that check. Age adjustment cannot make populations interchangeable.
 """
     years = """# Annual reference distributions
 
-The score column is the weighted median after drawing 1,024 possible profiles per respondent with age known. The years column instead converts the weighted median of personal scores calculated without age. Intervals resample survey units 2,000 times and hold the fitted score fixed. A reading in years need not equal chronological age even at the median.
+Each respondent contributes equal total weight at their examination age, spread over up to 128 complete profiles. We report the median profile score. For the years column we first average each person’s scores, then convert the median of those averages. This checks the population scale. A partial personal submission uses a different calculation. We convert each possible score to years before averaging. Intervals resample survey units 2,000 times with the fit held fixed.
 
 """
     for c in s.clocks:
@@ -622,25 +641,25 @@ For a measured reading x, interpolate the [Step 13 score grid](../research/selec
 
 For each biomarker, use only development pairs where both people have a measured result or a value calculated from measured ingredients. Apply the same rule inside every training fold. People with other missing tests still qualify. We require overlapping follow-up. The shorter interval must end in death before the other interval ends. Set D equal to f for the earlier death minus f for the other person. We fit each nonnegative multiplier w separately by minimizing the weighted average of log(1 + exp(−wD)). There is no intercept.
 
-Within a study wave, each examination weight is divided by the wave average. Multiply both weights and then multiply by twice the modeled probability of the reverse order given age alone. The age model uses a continuous age spline estimated from development records. We use all usable follow-up here. The earlier duration search determined the shape, not which deaths could teach us its multiplier.
+Each participant starts with equal weight. Within a study wave the pair weight is twice the modeled probability of the reverse order given age alone. The age model uses a continuous age spline estimated from development records. We use all usable follow-up here. The earlier duration search determined the shape, not which deaths could teach us its multiplier.
 
 ## Shared information
 
-On the training sample, remove age and wave trends from the completed scores. Compute weighted correlations r. Each curve’s discount d is one divided by the sum of its squared correlations, including its correlation with itself. Its final coefficient is w × d divided by the sum of the discounts. Multiply that coefficient by the original annualized score. The analysis adjusts for age while learning these constants. Personal scoring uses the constants alone.
+In development, remove age and wave trends from the available scores. Compute each correlation r on people with both readings. Estimate only those with zero joint observations from the other correlations. Each curve’s discount d is one divided by the sum of its squared correlations, including its correlation with itself. Its final coefficient is w × d divided by the sum of the discounts. Multiply that coefficient by the original annualized score. The analysis adjusts for age while learning these constants. Personal scoring uses the constants alone.
 
 ## Partial records
 
-Transform each known biomarker to the development scale, using its logarithm where specified, and limit its influence on estimation to the fitted robust range. Direct contributions still use the original reading. Let O and M denote the known and missing positions in the correlation matrix R. With standardized known readings z, the missing part has mean and covariance
+The [shared model](../studies/reconstruction/clock.py) ranks each underlying measurement within its procedure, accounts for age and fits a Gaussian mixture. Development cross-validation selected three components for men and five for women. We use the same fit for all stages. No survival outcomes determine which profiles to generate.
 
-$$
-B=(R_{OO}+0.05 I)^{-1}R_{OM},\\qquad \\mu=zB,\\qquad V=R_{MM}-R_{MO}B.
-$$
+Where local readings exist, we combine their distribution with compatible development data. Study waves serve as lab proxies. A participant’s own sampling unit or family cannot supply their local comparison. The standalone calculator has no local sample. It uses the [development reference procedures](../studies/scoring/README.md#score-a-partial-record). Differences between labs can bias the estimates.
 
-The diagonal addition stabilizes the solve for related measurements. Average each missing contribution using 13 normal quadrature points, transforming back and limiting estimated readings to development support. For the spread, jointly draw 10,000 vectors with that mean and covariance. This models relationships between terms, including derived ones. A lone ingredient that completes no term supplies no conditioning information. A simulated pair of terms need not agree exactly on a shared ingredient. See [what we could check](../studies/scoring/uncertainty.md).
+For personal estimates take 16 equally spaced probability midpoints in the conditional distribution over component and age given the submitted readings. At each midpoint generate 128 joint profiles. Where a joint development sample supplies a usable pattern, reorder missing inputs together by adjusted empirical ranks. With no available pattern retain the mixture ordering. Recalculate combinations in each profile. The calculator stores anonymous rank permutations for supported panel gaps and falls back to the mixture for other combinations.
+
+Keep only complete, compatible profiles. For example, the weaker hand’s best grip cannot exceed the stronger hand’s. Give each remaining profile equal mass. If none qualify, report no score. Average the scores and calculate their standard deviation. Report the 2.5th and 97.5th percentiles for mortality scores. [Hidden-panel results](../studies/scoring/uncertainty.md)
 
 ## Conversion to years
 
-We place the score in the survey-weighted distribution for each completed age. Include ages 18–79 from NHANES III and continuous waves through 2018. Fit age trends in development and use them in the reference only. Draw related missing terms together, keeping measurements fixed, enforcing shared formulas where ingredients are available and rejecting incompatible draws. This step uses respondent ages. Individual scoring never does.
+Use NHANES III and continuous waves through 2018 at ages 18–79. Condition on each participant’s examination age and readings. Divide each participant’s weight equally across their valid profiles. The same reference applies to all submissions of that sex. Convert each personal profile separately and report the mean age and the 5th and 95th percentiles.
 
 Sum the 62 fractions strictly below the score and add 18. From age 80, advance each distribution from ages 70–79 at the fitted median-score slope from ages 55–79. Integrate the projected fraction below the score and average the ten projections. The calculator interpolates the resulting scale at 0.0005 score intervals. Its upper continuation is linear.
 

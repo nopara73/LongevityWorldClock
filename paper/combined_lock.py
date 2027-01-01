@@ -9,6 +9,25 @@ from studies.variation.step14 import INPUT_IDS
 LOCK = HERE / "lock.json"
 NUMERICAL = (
     "lwc/combined",
+    "lwc/production",
+    "lwc/profile_reference",
+    "lwc/clock_results",
+    "lwc/clock_export",
+    "lwc/personal",
+    "studies/reconstruction/alternatives",
+    "studies/reconstruction/components",
+    "studies/reconstruction/clock",
+    "studies/reconstruction/checks",
+    "studies/reconstruction/inputs",
+    "studies/reconstruction/unified",
+    "studies/reconstruction/profiles",
+    "studies/reconstruction/paired",
+    "studies/reconstruction/database",
+    "studies/reconstruction/export",
+    "studies/reconstruction/scoring",
+    "studies/reconstruction/overlap",
+    "studies/reconstruction/validation",
+    "studies/reconstruction/age_bias:conceal years ticks",
     "lwc/combined_study",
     "lwc/combined_calibration",
     "lwc/combined_validation",
@@ -53,6 +72,8 @@ def manifest():
         for side in SIDES
     ]
     needed += [SEL / name for name in ("curves.jsonl", "results.json")] + [ROOT / "lwc/calibrate.c"]
+    needed += [HERE / f"{name}-{side}.csv" for name in ("people", "grid") for side in SIDES]
+    needed += [HERE.parent / "reconstruction/baseline" / f"{side}.json" for side in SIDES]
     source = read_json(HERE / "comparison.json")["source"]
     for name in ("age-adjustment.json", "formula-primary-men.json", "formula-primary-women.json"):
         assert source[name] == sha256(RESULTS / name)

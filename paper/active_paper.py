@@ -223,21 +223,21 @@ def comparison(doc, s, spec):
     )
     y = doc.para(
         y + 7,
-        "Then we let a model fit all the curves together from the same list of biomarkers. It could change the shape of any curve to improve the ranking. We compared both approaches on exactly the same people and pairs.",
+        "Then we used the survival records to estimate how much weight to give each curve. We reduced that weight when several curves carried the same information. All three approaches faced exactly the same people and pairs.",
     )
     y = doc.para(
         y + 7,
         "The C-index counts the fraction of comparable pairs ranked correctly, giving ties half credit. A coin toss scores 0.50. Each bar starts at that point, shown as 50%.",
     )
     y = plot(doc, y + 3, spec)
-    m, w = [c.comparison["audit"]["models"]["13"] for c in s.clocks]
+    m, w = [c.comparison["audit"]["models"]["16"] for c in s.clocks]
     y = doc.para(
         y,
-        f"The joint refit gained {100 * m[3]:.2f} percentage points in men (95% interval {100 * m[4]:.2f} to {100 * m[5]:.2f}) and {100 * w[3]:.2f} in women ({100 * w[4]:.2f} to {100 * w[5]:.2f}). Much of the predictive information survived even the simplest combination.",
+        f"The two adjustments changed the C-index by {100 * m[3]:.2f} percentage points in men (95% interval {100 * m[4]:.2f} to {100 * m[5]:.2f}) and {100 * w[3]:.2f} in women ({100 * w[4]:.2f} to {100 * w[5]:.2f}). Much of the predictive information survived even the simplest combination.",
     )
     y = doc.para(
         y + 7,
-        "We kept the original curves. A joint refit could reverse the relationship we checked against recommendations. We accepted a modest loss of predictive accuracy so that a change on an individual curve would retain its meaning in the equation.",
+        "Each curve keeps the shape we checked against recommendations. A larger coefficient increases its influence without changing which readings get the best scores.",
     )
     screening.bottom(
         doc,
@@ -250,7 +250,7 @@ def comparison(doc, s, spec):
 def race(doc, s):
     y = doc.begin(
         "Step 15   /   Comparison",
-        "Sixteen ways to rank the same people",
+        "Six ways to rank the same people",
         "The first two columns use the internal test. The last two use later US surveys. Compare methods within a column. The populations and follow-up differ across samples.",
     )
     y = doc.table(
@@ -260,11 +260,11 @@ def race(doc, s):
         [216, 66, 68, 79, 91],
         fs=8.5,
         rh=19,
-        emphasis=[0, 6, 14],
+        emphasis=[0, 5],
     )
     y = doc.note(
         y + 16,
-        "C-indices adjusted for age. The prior clock used a different panel. The joint refit used the same candidates. We saw the test comparisons while choosing the approach. They are exploratory.",
+        "C-indices adjusted for age. All six approaches use the same panel. We saw the test comparisons while choosing the approach. They are exploratory.",
     )
     y = doc.heading(y + 14, "From biomarkers to readings")
     y = doc.para(
@@ -331,8 +331,8 @@ def chapter(doc, files, spec, i):
             y = doc.para(
                 y,
                 clean(item),
-                size=10.55 if slug == "years" else 11.0,
-                lead=12.6 if slug == "years" else 13.75,
+                size=10.4 if i in (16, 19, 20, 21) else 11.0,
+                lead=12.35 if i in (16, 19, 20, 21) else 13.75,
             ) + (3 if slug == "years" else 5.5)
     screening.bottom(
         doc,
@@ -351,7 +351,7 @@ def discussion(doc, s):
     y = doc.heading(y, "Incomplete panels")
     y = doc.para(
         y,
-        "The equation uses the same curves for a full examination and for a single test. A partial score relies on assumptions about the missing measurements. Its estimated spread omits both uncertainty about the curves and uncertainty about survival. Adding a test can change a score even if health is unchanged.",
+        "The equation uses the same curves for a full examination and for a single test. A partial score relies on assumptions about the missing measurements. The reported range covers missing data alone. A clinic without local measurements for comparison may see systematic errors. Restoring measurements can change a score even if health is unchanged.",
     )
     y = doc.heading(y + 9, "Young adults and extrapolation")
     y = doc.para(
@@ -362,12 +362,12 @@ def discussion(doc, s):
     y = doc.heading(y + 9, "What the comparison leaves open")
     y = doc.para(
         y,
-        "The simple average came close to a joint refit. That shows how much of the ranking is available in the individual scores. It cannot isolate the contributions of screening, fitting the shapes and estimating missing values. The holdouts have influenced development. A new population with the full panel would supply a stronger test.",
+        "The comparison isolates the effect of combining scores in different ways. It cannot isolate the contributions of screening, fitting the shapes and estimating missing values. The holdouts have influenced development. A new population with the full panel would supply a stronger test.",
     )
     y = doc.heading(y + 9, "Checking the annual scale")
     y = doc.para(
         y,
-        "Survey respondents contributed 1,024 possible profiles each. We resampled survey units 2,000 times. The intervals describe sampling variation conditional on the score and the reconstruction model.",
+        "Each respondent contributed equal total weight across up to 128 possible profiles. We resampled survey units 2,000 times. The intervals describe sampling variation conditional on the score and the reconstruction model.",
     )
     y = doc.table(
         y + 4,

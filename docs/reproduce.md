@@ -21,7 +21,7 @@ For wording and display changes, regenerate the affected material with the verif
 
 ## Underlying data and comparison model
 
-The following commands reproduce the data preparation and the prior clock used in the [comparison](model.md). The current equations use the [combined score](../studies/scoring/reproduce.md#refit-from-the-study-records) after data preparation. To evaluate the earlier equations use `--family primary` with `examples/men.json` or `examples/women.json`.
+The following commands reproduce the data preparation and the historical model used in the [16-way comparison](../studies/reconstruction/baseline/comparison.json). The current equations use the [combined score](../studies/scoring/reproduce.md#refit-from-the-study-records) after data preparation. To evaluate the earlier equations use `--family primary` with `examples/men.json` or `examples/women.json`.
 
 ## Rebuild from the public sources
 

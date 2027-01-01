@@ -64,10 +64,12 @@ def save_block(writer, buf, fields):
     writer.write_table(table)
 
 
-def materialize(p, v, keys, out, *, adjusted=True):
+def materialize(p, v, keys, out, *, adjusted=True, reconstruction=None):
     """Preserve original IDs, native readings and actual protocol metadata."""
     tr = p.partition.eq("development")
-    model = Transfer.fit(p.loc[tr], v.loc[tr], keys)
+    model = (
+        Transfer.fit(p.loc[tr], v.loc[tr], keys) if reconstruction is None else reconstruction.model
+    )
     pairing = AdjustedPairing(model, p.loc[tr], v.loc[tr], p) if adjusted else None
     fields = scope(keys)
     matrix = v[fields].to_numpy()
@@ -83,6 +85,8 @@ def materialize(p, v, keys, out, *, adjusted=True):
         methods=methods(p, keys, model),
         alternate_inputs={"KOMPAS": ["transferrin"], "J": ["uibc"]},
     )
+    if reconstruction is not None:
+        meta["mixture"] = reconstruction.mixture.probability.tolist()
     (out / "layout.json").write_text(json.dumps(meta, indent=2), encoding="utf8")
     status = np.zeros(matrix.shape, dtype=np.uint8)
     waves = p.wave.to_numpy()
@@ -94,7 +98,12 @@ def materialize(p, v, keys, out, *, adjusted=True):
     ) as writer:
         buf = []
         done = 0
-        for ix, draws, linked in batches(model, p, v, keys, pairing=pairing):
+        stream = (
+            batches(model, p, v, keys, pairing=pairing)
+            if reconstruction is None
+            else reconstruction.research(p, v, pairing)
+        )
+        for ix, draws, linked in stream:
             block = np.stack([draws[k] for k in fields], axis=1)
             state = np.where(
                 np.isfinite(block).any(axis=2),

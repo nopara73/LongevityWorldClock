@@ -56,7 +56,9 @@ def load_records(store, extras):
 
 def panel_members(keys):
     assignment = {}
-    for name, group in PANELS.items():
+    # The frozen reconstruction checks still use estimated VLDL.
+    groups = PANELS if 2719 not in keys else PANELS | {"lipids": (*PANELS["lipids"], 2719)}
+    for name, group in groups.items():
         for k in group:
             if k in keys:
                 assignment[k] = name
@@ -357,7 +359,7 @@ def derive(w, values, keys):
     return out
 
 
-def batches(model, p, v, keys, *, hidden=None, nodes=NODES, pairing=None):
+def batches(model, p, v, keys, *, hidden=None, nodes=NODES, pairing=None, propose=None):
     """Yield joint profiles. In an audit, the hidden fields never reach a transform."""
     if not p.index.equals(v.index) or p.index.has_duplicates:
         raise ValueError("Unaligned profiles")
@@ -409,8 +411,9 @@ def batches(model, p, v, keys, *, hidden=None, nodes=NODES, pairing=None):
                         continue
                     predictors = [k for k in known if model.labels[model.columns.index(k)] == block]
                     z = zz[np.ix_(rows, [ids.index(k) for k in predictors])]
+                    generate = _propose if propose is None else propose
                     data.update(
-                        _propose(model, w, s, predictors, subset, z, ages[rows], raw, nodes)
+                        generate(model, w, s, predictors, subset, z, ages[rows], raw, nodes)
                     )
                     if predictors:
                         link.update(subset)

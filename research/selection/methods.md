@@ -67,7 +67,7 @@ For example, [men’s white blood cell count](https://nopara73.github.io/Longevi
 
 We compare men and women separately. Every strictly improving interval within the measured range counts. We leave plateaus and extrapolated values out. An interval with a desired range points inward only outside that range. A classification boundary must be crossed, not just approached. If a chart gives categories with sloping edges, we require the score to improve across both complete example bins. [The skinfold comparison](sources.md#reading-the-skinfold-chart) uses the two bins directly.
 
-The recommendation must apply to the quantity and population described. In the specified fasting formula, estimated VLDL equals triglycerides divided by five. For glucose the source comparisons use mg/dL. The atlas shows mmol/L using 18.01559 mg/dL per mmol/L. We keep the original units of the passage when quoting its evidence.
+The recommendation must apply to the quantity and population described. For glucose the source comparisons use mg/dL. The atlas shows mmol/L using 18.01559 mg/dL per mmol/L. We keep the original units of the passage when quoting its evidence.
 
 Two independent readings by GPT-6.3 Astra at low effort, without tools, checked whether [the supplied passages](passages.jsonl) justified the proposed interpretations. Each request covered one measurement. The model saw the extracts and questions, with no fitted curve or previous answers. Code compared the accepted interpretations with the measured score intervals. We reused exact, verified pairs of readings from the source review and collected a new pair for Beachbody. The [first readings](readings-1.json) determine selection. The [repeat](readings-2.json) tests reproducibility of interpretation. It cannot detect a missing passage or validate the medicine.
 
@@ -79,7 +79,7 @@ We report an uncorroborated preference separately from agreement and silence. Wh
 
 For every participant used to fit the curve, we kept all but one reading fixed. We varied that input from the smallest to the largest value in the same sample. We checked the direction of each strictly improving stretch of the score inside the measured range of the combination. We applied the same source rule to that ingredient. Any conflict, or any improvement from losing capacity, rules out the curve for that sex. A single such profile suffices.
 
-We respected limits such as FEV₁ ≤ FVC, the order of the stronger and weaker hands, and the cap on weight in the nutritional indices. For the rounded Martin–Hopkins calculation we compared consecutive reported input levels using the published lookup table. We left plateaus and invalid results out. The VLDL estimate divides one triglyceride reading by five, so its check already covers that reading.
+We respected limits such as FEV₁ ≤ FVC, the order of the stronger and weaker hands, and the cap on weight in the nutritional indices. For the rounded Martin–Hopkins calculation we compared consecutive reported input levels using the published lookup table. We left plateaus and invalid results out.
 
 We applied the [WCRF guidance](sources.md) against weight gain to changes within BMI 18.5–24.9 and against waist gain at that BMI. We used no invented height or weight when the context was missing. These are general comparisons, with no way to identify everyone recovering from illness. Collection time and volume in a timed urine test have no daily intake target.
 

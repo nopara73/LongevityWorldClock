@@ -3,6 +3,8 @@
 import json
 import os
 import re
+from collections import Counter
+from copy import copy
 from datetime import UTC, datetime
 from xml.etree import ElementTree
 
@@ -10,7 +12,8 @@ from lwc import update
 from lwc.files import ROOT, sha256
 from research import articles, browser
 from research.records import HTML as SUPPLEMENT
-from research.selection import atlas, guide, report
+from research.results import SHARED, summarize
+from research.selection import atlas, collect, guide, report
 from research.selection.corpus import ACTIVE
 
 from . import build, chapters, clocks, metadata, text
@@ -20,8 +23,29 @@ from .composition import STAGES, Study
 from .metadata import BASE, RESEARCH, TOOL
 
 
+def step12_evidence(archive, selection):
+    """Use the corrected families for both the grip example and every table.
+
+    The original supplement keeps its own observations, counts and corrections.
+    """
+    e = copy(archive)
+    e.rows = collect.tests()
+    e.primary = list(e.rows.values())
+    e.study = summarize(e.primary)
+    linked = e.set(11)
+    e.order = [k for k in archive.order if k in linked]
+    e.estimate = Counter(r["sex"] for r in e.primary if r["metric"] not in SHARED)
+    e.url = guide.SITE
+    for step in (11, 12):
+        pairs = {(k, sex) for sex in (1, 2) for k in e.set(step, sex)}
+        if pairs != set(map(tuple, selection["steps"][str(step)]["pairs"])):
+            raise ValueError(f"Step {step} differs between the paper and selection")
+    return e
+
+
 def current_screen(evidence, s):
-    body = articles.screening(evidence)
+    body = articles.screening(step12_evidence(evidence, s.selection))
+    body = body.replace("../research/decisions.md", "../research/selection/decisions.md")
     start = body.index("#### Scoring uncertain estimates")
     end = body.index("### Calculated LDL cholesterol", start)
     grip = s.m.terms_by_id[53]
@@ -89,7 +113,9 @@ def render(folder, info, s, old, files, data):
         os.environ["SOURCE_DATE_EPOCH"] = str(
             int(datetime.fromisoformat(info["date"]).replace(tzinfo=UTC).timestamp())
         )
-        pdf, n = active_paper.render(folder, info, s, old, files)
+        paper_inputs = copy(old)
+        paper_inputs.evidence = step12_evidence(old.evidence, s.selection)
+        pdf, n = active_paper.render(folder, info, s, paper_inputs, files)
     finally:
         if prev is None:
             os.environ.pop("SOURCE_DATE_EPOCH")
