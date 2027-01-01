@@ -10,10 +10,12 @@ import pytest
 
 from lwc.combined import SIDES
 from lwc.inputs import compute
+from lwc.splits import partition
 from research.selection.domain_review import REGISTER, register
 from studies.reconstruction import domain_audit, domains
+from studies.reconstruction.database import materialize, read_blocks
 from studies.reconstruction.inputs import calculate
-from studies.reconstruction.unified import COMPOSITES, derive, differential, scope
+from studies.reconstruction.unified import COMPOSITES, derive, differential, scope, study_ids
 
 BASE = Path(domain_audit.__file__).parent
 
@@ -67,6 +69,35 @@ def test_zero_white_cell_count_does_not_require_or_invent_a_percentage():
         np.testing.assert_array_equal(
             derive("A", {108: total, 1022: pct}, [972])[972], [[0, 0], [1, 1], [1, 1]]
         )
+
+
+def test_store_keeps_zero_counts_without_scoring_or_imputing_a_fraction(tmp_path):
+    rng = np.random.default_rng(35)
+    n = 150
+    people = pd.DataFrame(
+        dict(wave="A", sex=2, age=20 + np.arange(n) % 60),
+        index=[f"sample-{i}" for i in range(n)],
+    )
+    people.loc["sample-0", "wave"] = "Wuhan"
+    people["study"] = study_ids(people)
+    people["source"] = people.wave
+    people["exam_age"] = people.age
+    people["partition"] = partition(people)
+    v = pd.DataFrame(
+        {108: rng.uniform(3, 8, n), 1022: rng.uniform(15, 40, n), 27: np.nan, 884: np.nan},
+        index=people.index,
+    )
+    v[972] = calculate("A", 972, v)
+    v.iloc[:2, v.columns.get_loc(108)] = 0
+    v.iloc[:2, v.columns.get_loc(1022)] = np.nan
+    v.iloc[:2, v.columns.get_loc(972)] = [0, np.nan]
+    root = tmp_path / "private"
+    counts, _ = materialize(people, v, [108, 972], root)
+    assert counts.all_nodes.sum() == n
+    for ix, data in read_blocks(root):
+        assert np.isnan(data[1022][ix < 2]).all()
+        assert (data[972][ix < 2] == 0).all()
+    assert pd.read_parquet(root / "pairing.parquet").missing_inputs.iloc[:2].eq(0).all()
 
 
 def test_new_protocol_or_equal_sized_substitution_needs_review(monkeypatch):

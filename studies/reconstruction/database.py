@@ -105,11 +105,13 @@ def materialize(p, v, keys, out, *, adjusted=True):
             for j, k in enumerate(fields):
                 if k in COMPOSITES:
                     observed = raw[:, [fields.index(b) for b in bases("A", k)]].all(axis=1)
+                    if k == 972 and 1022 not in keys:
+                        observed |= matrix[ix, fields.index(108)] == 0
                     state[observed & (state[:, j] > 0), j] = 4
                 if k == 1022 and 972 in fields:
-                    # In Wuhan both counts are known, so percent is implied.
-                    calc = waves[ix] == "Wuhan"
-                    state[calc & raw[:, fields.index(972)] & raw[:, fields.index(108)], j] = 4
+                    # Wuhan's two counts imply a percentage only for positive totals.
+                    calc = (waves[ix] == "Wuhan") & (matrix[ix, fields.index(108)] > 0)
+                    state[calc & raw[:, fields.index(972)], j] = 4
             state[raw] = 1
             status[ix] = state
             buf.append((ix, block))
@@ -141,6 +143,14 @@ def read_blocks(out):
         )
 
 
+def available_nodes(keys, data, k):
+    """A fraction without a denominator is unnecessary for an absolute zero."""
+    available = np.isfinite(data[k])
+    if k == 1022 and 972 in keys and k not in keys:
+        available |= data[108] == 0
+    return available
+
+
 def verify(out):
     layout = json.loads((out / "layout.json").read_text(encoding="utf8"))
     keys, fields = layout["keys"], layout["fields"]
@@ -154,6 +164,8 @@ def verify(out):
     if layout.get("pairing") == "adjusted_empirical":
         log = pd.read_parquet(out / "pairing.parquet")
         missing = ~state[list(map(str, ingredients(keys)))].isin([1, 4])
+        if 972 in keys and 1022 not in keys:
+            missing.loc[v["108"].eq(0), "1022"] = False
         if (
             not p.index.equals(log.index)
             or not log.missing_inputs.eq(missing.sum(axis=1)).all()
@@ -192,7 +204,7 @@ def verify(out):
         for j, k in enumerate(fields):
             values = data[k]
             cells = np.isfinite(values)
-            complete &= cells
+            complete &= available_nodes(keys, data, k)
             valid = cells.any(axis=1)
             partial[ix, j] = valid & ~cells.all(axis=1)
             measured = flags[ix, j] == 1

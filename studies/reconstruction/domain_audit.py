@@ -9,7 +9,7 @@ import pandas as pd
 
 from lwc.combined import SIDES
 
-from .database import NODES, read_blocks, verify
+from .database import NODES, available_nodes, read_blocks, verify
 from .domains import EXCLUSIONS, panel_ids
 from .unified import load_records, scope
 
@@ -61,7 +61,7 @@ def audit(folder, sex, people, readings, keys):
             fixed = observed[ix, j]
             if not (x[fixed] == raw[ix[fixed], j, None]).all():
                 raise ValueError(f"Changed reading for {k}")
-            valid &= np.isfinite(x)
+            valid &= available_nodes(keys, data, k)
         complete[ix] = valid.sum(axis=1)
         if 97 in data:
             high[ix] = (data[97] >= 400).sum(axis=1)
