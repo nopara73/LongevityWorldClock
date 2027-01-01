@@ -313,10 +313,14 @@ if __name__ == "__main__":
     parser.add_argument(
         "--original", action="store_true", help="Replay the original transfer study"
     )
+    parser.add_argument(
+        "--released", action="store_true", help="Replay the pre-screen adjusted database"
+    )
     args = parser.parse_args()
     from .transfer_check import audit
 
-    for sex, (p, v, keys) in enumerate(load_records(args.store, args.extras), 1):
+    records = load_records(args.store, args.extras, released=args.released or args.original)
+    for sex, (p, v, keys) in enumerate(records, 1):
         private = args.output / f"private-{sex}"
         tables = materialize(p, v, keys, private, adjusted=not args.original)
         write_audit(args.output, sex, tables)

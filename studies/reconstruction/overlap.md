@@ -47,7 +47,7 @@ import numpy as np
 from studies.reconstruction.cohort import files
 from studies.reconstruction.overlap import from_records
 
-people, readings, panels = files(store, additions=grip_sources)
+people, readings, panels = files(store, additions=grip_sources, released=True)
 for sex, keys in enumerate(panels, 1):
     development = people[people.sex.eq(sex) & people.partition.eq("development")]
     r, counts = from_records(development, readings, keys)

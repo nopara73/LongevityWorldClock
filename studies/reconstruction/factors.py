@@ -202,7 +202,7 @@ def run(store, extras, out, sex, limited=False):
     if limited:
         out = out / "limited"
     out.mkdir(parents=True, exist_ok=True)
-    p, x, panels = files(store, extras)
+    p, x, panels = files(store, extras, released=True)
     if sex == 0:
         for s in (1, 2):
             grip(p, x, panels, out, s, limited=limited)

@@ -193,7 +193,7 @@ def paired(p, x, keys, sex, out, *, isolate=None, variants=None):
 
 
 def run(folder, out, mode):
-    p, x, panels = files(folder)
+    p, x, panels = files(folder, released=True)
     out.mkdir(exist_ok=True, parents=True)
     for sex, keys in enumerate(panels, 1):
         g = p[p.sex.eq(sex) & p.partition.ne("reference")]

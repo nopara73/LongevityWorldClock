@@ -260,5 +260,5 @@ if __name__ == "__main__":
     for arg in ("store", "extras", "output"):
         parser.add_argument(arg, type=Path)
     args = parser.parse_args()
-    for p, v, keys in load_records(args.store, args.extras):
+    for p, v, keys in load_records(args.store, args.extras, released=True):
         audit(p, v, keys, args.output)

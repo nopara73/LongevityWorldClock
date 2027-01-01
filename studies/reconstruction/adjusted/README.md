@@ -1,5 +1,7 @@
 # How much of the database could we reconstruct?
 
+This experiment used the original Step 14 panels. [See what changes when every formula must work for everyone.](../domains.md)
+
 Of **122,460 people**, 120,676 had at least one complete profile informed by their readings. For 1,531 people we could use only age and sex for some estimates. For 253 people we couldn't fill every field.
 
 | Database check | Men | Women |
@@ -155,8 +157,8 @@ We compared [four ways to reconstruct the same records](four-way.md). We chose t
 Use the [private study inputs](../README.md#reproduce-the-checks) with one BLAS thread. Keep all participant files private. Use separate directories for the [original build](../transfer/README.md#reproduce-the-database-and-checks), the adjusted database and the diagnostic. The database stores the pairing decision, number of missing inputs and usable donor count per participant in `pairing.parquet`.
 
 ```powershell
-python -m studies.reconstruction.database $store $extras $out
-python -m studies.reconstruction.transfer_report $out $report
+python -m studies.reconstruction.database $store $extras $out --released
+python -m studies.reconstruction.transfer_report $out $report --released
 python -m studies.reconstruction.pairing_audit $original $out $report
 python -m studies.reconstruction.age_bias $out $original $private $report
 python -m studies.reconstruction.reveal $out $private $report

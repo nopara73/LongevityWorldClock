@@ -1,5 +1,7 @@
 # Reconstructing participant profiles
 
+**[Which biomarkers can we calculate for everyone?](domains.md)** We kept all 122,460 participants. The next reconstruction uses 44 biomarkers for men and 45 for women. The published equations and the comparisons below use their original panels.
+
 **We selected [method 2](adjusted/four-way.md) for the next reconstruction.** It combines local measurement distributions with a two-component mixture of profiles and keeps adjusted empirical pairing. We are also considering [more components](adjusted/components.md).
 
 [What if we have just one person's lab results?](adjusted/new-lab.md) In the highest-scoring tenth of the main sample, about half the improvement survived without local comparison readings. The separate audit exposed gaps where we lacked compatible measurements from other sources.
@@ -41,7 +43,7 @@ import pandas as pd
 from studies.reconstruction.cohort import files, fit
 from studies.reconstruction.inputs import label
 
-people, readings, panels = files(store, additions=grip_sources)
+people, readings, panels = files(store, additions=grip_sources, released=True)
 model = fit(people, readings, panels[0], sex=1)
 
 # Synthetic example with a collection method used in NHANES wave A.

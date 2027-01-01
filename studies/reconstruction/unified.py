@@ -13,6 +13,7 @@ from lwc.reference_draws import age_parameters
 
 from .checks import PANELS, local, study
 from .cohort import files
+from .domains import panel_ids
 from .inputs import FORMULAS, bases, calculate, label
 from .profiles import Marginal, grid
 
@@ -25,8 +26,8 @@ def study_ids(p):
     return p.wave.map(study)
 
 
-def load_records(store, extras):
-    p, x, panels = files(store, extras)
+def load_records(store, extras, *, released=False):
+    p, x, panels = files(store, extras, released=released)
     p["study"] = study_ids(p)
     # These auxiliary measurements never become clock terms. BMI is withheld
     # with all body measurements. The cognitive score has no panel ingredients.
@@ -38,10 +39,13 @@ def load_records(store, extras):
             f = read_table(store, w, "qualified")
             for k in requested:
                 p.loc[f.index, str(k)] = f[k]
+    recorded = panel_ids(released=True)
     for sex, keys in enumerate(panels, 1):
         g = p.loc[p.sex.eq(sex)].copy()
         columns = list(keys) + sorted(
-            {b for w in g.wave.unique() for k in keys for b in bases(w, k)} - set(keys), key=str
+            {b for w in g.wave.unique() for k in recorded[sex - 1] for b in bases(w, k)}
+            - set(keys),
+            key=str,
         )
         values = pd.DataFrame(np.nan, index=g.index, columns=columns)
         for (w, s), ix in g.groupby(["wave", "source"]).groups.items():
@@ -357,6 +361,15 @@ def derive(w, values, keys):
     return out
 
 
+def differential(count, total, fallback):
+    """A measured count constrains the differential only for a positive total."""
+    observed = np.isfinite(count)
+    pct = np.divide(
+        100 * count, total, out=np.full_like(total, np.nan, dtype=float), where=total > 0
+    )
+    return np.where(observed, pct, fallback)
+
+
 def batches(model, p, v, keys, *, hidden=None, nodes=NODES, pairing=None):
     """Yield joint profiles. In an audit, the hidden fields never reach a transform."""
     if not p.index.equals(v.index) or p.index.has_duplicates:
@@ -422,9 +435,7 @@ def batches(model, p, v, keys, *, hidden=None, nodes=NODES, pairing=None):
                 if fixed_pct:
                     # A directly measured lymphocyte count and total imply the percentage.
                     count = observed[rows, fields.index(972)]
-                    data[1022] = np.where(
-                        np.isfinite(count[:, None]), 100 * count[:, None] / data[108], data[1022]
-                    )
+                    data[1022] = differential(count[:, None], data[108], data[1022])
                 if pairing is not None:
                     targets = set(requested).difference(base)
                     if fixed_pct and np.isfinite(count).any():

@@ -17,7 +17,8 @@ FORMULAS = {
     118: lambda albumin, creatinine: 100 * albumin / creatinine,
     128: lambda iron, unbound: iron + unbound,
     129: lambda iron, capacity: 100 * iron / capacity,
-    972: lambda white, pct: white * pct / 100,
+    # An empty count has no differential. Its absolute lymphocyte count is zero.
+    972: lambda white, pct: np.where(white == 0, 0.0, white * pct / 100),
     2719: lambda fasting_tg: fasting_tg / 5,
     6628: lambda arm, skin: arm - np.pi * skin / 10,
     7074: lambda best, other: best + other,
