@@ -1,6 +1,6 @@
 # Longevity World Clock (LWC)
 
-Status: Seeking Feedback · [Download Paper (PDF, v2026-12-31.21)](https://github.com/nopara73/LongevityWorldClock/releases/download/v2026-12-31.21/Longevity-World-Clock.pdf) · [Open Calculator](https://nopara73.github.io/LongevityWorldClock/) · [Interactive Guide](https://nopara73.github.io/LongevityWorldClock/curves/#guide)
+Status: Seeking Feedback · [Download Paper (PDF, v2027-01-01.1)](https://github.com/nopara73/LongevityWorldClock/releases/download/v2027-01-01.1/Longevity-World-Clock.pdf) · [Open Calculator](https://nopara73.github.io/LongevityWorldClock/) · [Interactive Guide](https://nopara73.github.io/LongevityWorldClock/curves/#guide)
 
 ## Abstract
 
