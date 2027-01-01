@@ -16,7 +16,7 @@ We needed objective readings. Asking people to rate their health from 1 to 10 st
 
 Of the [4,320 names](https://nopara73.github.io/LongevityWorldClock/curves/#inventory/individual), 904 pointed to existing decisions and [219 had no numerical result of their own](https://nopara73.github.io/LongevityWorldClock/curves/#step-2/unmapped). Splitting broad concepts such as blood pressure turned the remaining 3,197 entries into 3,308 proposed readings.
 
-We merged 699 duplicates, including 161 alternative methods for 121 quantities. We removed 135 ratings or scores that rely on judgment and 13 entries about the procedure itself, such as [the time spent measuring blood pressure](https://nopara73.github.io/LongevityWorldClock/curves/#m525). **[2,461 distinct objective measurements](https://nopara73.github.io/LongevityWorldClock/curves/#step-2/kept) remain.**
+We merged 702 duplicates, including 161 alternative methods for 121 quantities. We removed 135 ratings or scores that rely on judgment and 13 entries about the procedure itself, such as [the time spent measuring blood pressure](https://nopara73.github.io/LongevityWorldClock/curves/#m525). **[2,458 distinct objective measurements](https://nopara73.github.io/LongevityWorldClock/curves/#step-2/kept) remain.**
 
 [Splits](https://nopara73.github.io/LongevityWorldClock/curves/#step-2/split) · [Replacements](https://nopara73.github.io/LongevityWorldClock/curves/#step-2/different) · [Merges](https://nopara73.github.io/LongevityWorldClock/curves/#step-2/merged) · [Ratings](https://nopara73.github.io/LongevityWorldClock/curves/#step-2/ratings) · [Scores and procedural exclusions](https://nopara73.github.io/LongevityWorldClock/curves/#step-2/lost)
 

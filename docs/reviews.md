@@ -10,7 +10,7 @@ A review could answer a different question from ours. [Erythrocyte sedimentation
 
 [Review decisions and citations](https://nopara73.github.io/LongevityWorldClock/curves/#step-10)
 
-Of 358 measurements, **[243 passed](https://nopara73.github.io/LongevityWorldClock/curves/#step-10/kept)** and [115 fell out](https://nopara73.github.io/LongevityWorldClock/curves/#step-10/lost).
+Of 355 measurements, **[242 passed](https://nopara73.github.io/LongevityWorldClock/curves/#step-10/kept)** and [113 fell out](https://nopara73.github.io/LongevityWorldClock/curves/#step-10/lost).
 
 ## Painful losses
 

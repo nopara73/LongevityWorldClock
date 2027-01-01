@@ -41,7 +41,7 @@ Here’s how some familiar biomarkers performed.
 | C-reactive protein | 29.8% |
 | Resting heart rate | 18.2% |
 
-We had comparable retests for **56 of 75 biomarkers**. The first result beat the median for 54. The improvement was statistically significant for 54 before correcting for multiple tests and 53 after correction.
+We had comparable retests for **55 of 74 biomarkers**. The first result beat the median for 53. The improvement was statistically significant for 53 before correcting for multiple tests and 52 after correction.
 
 ## What if we combine several measurements?
 
@@ -49,14 +49,14 @@ We had comparable retests for **56 of 75 biomarkers**. The first result beat the
 
 [Combined grip strength](https://nopara73.github.io/LongevityWorldClock/curves/#m7074) adds the strongest effort of each hand. The sum reduced prediction error by 71.5%. The stronger hand reduced it by 69.6% and the weaker hand by 63.4%. All three passed. Only the men’s sum had reached this step.
 
-We checked [5 additional inputs](../research/selection/decisions.md#step-14-input-checks) separately. Every combination that passed its own test also passed the input check.
+We checked [4 additional inputs](../research/selection/decisions.md#step-14-input-checks) separately. Every combination that passed its own test also passed the input check.
 
-**[53 biomarkers](https://nopara73.github.io/LongevityWorldClock/curves/#step-14/kept) remain**, 45 for men and 48 for women. [All results and adjusted probabilities](../research/selection/decisions.md#step-14-input-checks) · [Methods](../research/selection/methods.md#repeatability)
+**[52 biomarkers](https://nopara73.github.io/LongevityWorldClock/curves/#step-14/kept) remain**, 45 for men and 47 for women. [All results and adjusted probabilities](../research/selection/decisions.md#step-14-input-checks) · [Methods](../research/selection/methods.md#repeatability)
 
 ## Painful losses
 
 - **[Heart rate variability](https://nopara73.github.io/LongevityWorldClock/curves/#m13), [magnesium](https://nopara73.github.io/LongevityWorldClock/curves/#m133), [neutrophil count](https://nopara73.github.io/LongevityWorldClock/curves/#m974) and [timed chair rises](https://nopara73.github.io/LongevityWorldClock/curves/#m911)** were among the 19 biomarkers without comparable retests. We couldn’t judge their repeatability.
 - **[Serum sodium](https://nopara73.github.io/LongevityWorldClock/curves/#m111) and [bicarbonate](https://nopara73.github.io/LongevityWorldClock/curves/#m114)** were better predicted by the median.
-- **[Total calcium](https://nopara73.github.io/LongevityWorldClock/curves/#m115)** reduced the error by 5.4%. The evidence fell short after correction (adjusted p = 0.063).
+- **[Total calcium](https://nopara73.github.io/LongevityWorldClock/curves/#m115)** reduced the error by 5.4%. The evidence fell short after correction (adjusted p = 0.064).
 
 [Next → Compare ways to combine the mortality curves](model.md)

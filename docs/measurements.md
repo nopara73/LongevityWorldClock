@@ -1,6 +1,6 @@
 # Measurements behind the equations
 
-The full panels need **43 readings for men and 46 for women**. A reading may enter more than one calculation. Only enter tests you have, in the stated units.
+The full panels need **43 readings for men and 45 for women**. A reading may enter more than one calculation. Only enter tests you have, in the stated units.
 
 | Reading | Unit | Men | Women |
 | --- | ---: | ---: | ---: |
@@ -52,7 +52,6 @@ The full panels need **43 readings for men and 46 for women**. A reading may ent
 | Serum C-peptide | nmol/L | ✓ | ✓ |
 | Fasting plasma glucose | mg/dL | — | ✓ |
 | Fasting insulin | µIU/mL | — | ✓ |
-| Fasting triglycerides | mg/dL | — | ✓ |
 | Spot urine albumin | mg/L | ✓ | ✓ |
 | Spot urine creatinine | mg/dL | ✓ | ✓ |
 

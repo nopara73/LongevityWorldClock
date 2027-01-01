@@ -50,7 +50,7 @@ These are the calculator’s example profiles. Delete readings to try partial sc
 | Spot urine albumin | 6 | mg/L |
 | Spot urine creatinine | 125 | mg/dL |
 
-[0.057236 score · 19.6 reference years](men.md)
+[0.052649 score · 19.9 reference years](men.md)
 
 ## Women
 
@@ -99,8 +99,7 @@ These are the calculator’s example profiles. Delete readings to try partial sc
 | Serum C-peptide | 0.7 | nmol/L |
 | Fasting plasma glucose | 92 | mg/dL |
 | Fasting insulin | 9 | µIU/mL |
-| Fasting triglycerides | 115 | mg/dL |
 | Spot urine albumin | 6 | mg/L |
 | Spot urine creatinine | 125 | mg/dL |
 
-[0.043998 score · 19.6 reference years](women.md)
+[0.040175 score · 19.2 reference years](women.md)

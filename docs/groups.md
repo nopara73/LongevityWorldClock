@@ -14,7 +14,7 @@ If we estimate grip from lung function, a good prediction could just tell us tha
 
 A small multiplier makes the prediction close to a coin toss. A large one makes it more confident and costs us more when we’re wrong. We chose the multiplier that best balanced those bets.
 
-For grip the fitted multiplier is **0.032817**. Our gap becomes 15.188 × 0.032817 = **0.4984**. In the model used for calibration, this corresponds to 62.2% for the predicted order of this pair. It says nothing about either man’s absolute probability of dying.
+For grip the fitted multiplier is **0.032789**. Our gap becomes 15.188 × 0.032789 = **0.4980**. In the model used for calibration, this corresponds to 62.2% for the predicted order of this pair. It says nothing about either man’s absolute probability of dying.
 
 ### Repeat for each curve
 

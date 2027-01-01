@@ -16,7 +16,7 @@ We kept close calls when we could identify a practical way to get the result. We
 
 [How to obtain each reading](routes.md) · [Close calls and gaps in the evidence](https://nopara73.github.io/LongevityWorldClock/curves/#step-8/uncertain)
 
-Of 1,690 measurements, **[481 passed](https://nopara73.github.io/LongevityWorldClock/curves/#step-8/kept)** and [1,209 fell out](https://nopara73.github.io/LongevityWorldClock/curves/#step-8/lost).
+Of 1,687 measurements, **[478 passed](https://nopara73.github.io/LongevityWorldClock/curves/#step-8/kept)** and [1,209 fell out](https://nopara73.github.io/LongevityWorldClock/curves/#step-8/lost).
 
 ## Painful losses
 

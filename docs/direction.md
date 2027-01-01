@@ -12,7 +12,7 @@ For each participant, we hold the other inputs fixed and vary one across its mea
 
 We checked [all 72 sex-specific combinations](https://nopara73.github.io/LongevityWorldClock/curves/#step-13/combined). The input check alone ruled out [another 44 curves](https://nopara73.github.io/LongevityWorldClock/curves/#step-13/inputs). These are possible changes. We didn’t observe people making them.
 
-**[75 biomarkers](https://nopara73.github.io/LongevityWorldClock/curves/#step-13/kept) remain**, 62 for men and 66 for women.
+**[74 biomarkers](https://nopara73.github.io/LongevityWorldClock/curves/#step-13/kept) remain**, 62 for men and 65 for women.
 
 [Each input and its result](../research/selection/decisions.md#one-input-at-a-time) · [All conflicts](../research/selection/decisions.md#step-13-conflicts) · [How we interpret recommendations](../research/selection/methods.md)
 

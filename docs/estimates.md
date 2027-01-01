@@ -1,6 +1,6 @@
 # Same name, different estimates
 
-These 106 readings belong to 35 groups. Each row has its own screening decision. Follow a measurement to see its definition, evidence and reason for stopping.
+These 106 readings belong to 35 groups. Equivalent readings share a screening decision. Follow a measurement to see its definition, evidence and reason for stopping.
 
 The last two columns show where each measurement first failed or whether it passed through Step 14.
 
@@ -155,7 +155,7 @@ The last two columns show where each measurement first failed or whether it pass
 
 | Measurement | What distinguishes it | Men | Women |
 |---|---|---|---|
-| [VLDL cholesterol (estimated from triglycerides)](https://nopara73.github.io/LongevityWorldClock/curves/#m2719) | One fifth of fasting triglycerides in mg/dL | Step 12 | Passed |
+| [VLDL cholesterol (estimated from triglycerides)](https://nopara73.github.io/LongevityWorldClock/curves/#raw9134) | One fifth of fasting triglycerides in mg/dL. Counted with [Triglycerides (fasting panel)](https://nopara73.github.io/LongevityWorldClock/curves/#m97) at Step 2. | Grouped | Grouped |
 | [VLDL cholesterol by NMR](https://nopara73.github.io/LongevityWorldClock/curves/#m7433) | Cholesterol in the NMR-defined VLDL fraction | Step 8 | Step 8 |
 
 ## Body surface area

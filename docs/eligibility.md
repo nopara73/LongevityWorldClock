@@ -160,7 +160,6 @@ Each row has mortality data for at least one sex. The table shows the first step
 | [Urine concentration (specific gravity)](https://nopara73.github.io/LongevityWorldClock/curves/#m142) | Step 12 | Step 12 |
 | [Visceral adiposity index (VAI)](https://nopara73.github.io/LongevityWorldClock/curves/#m6640) | Step 12 | Step 13 |
 | [Vitamin B12](https://nopara73.github.io/LongevityWorldClock/curves/#m131) | In the equation | Step 12 |
-| [VLDL cholesterol (estimated from triglycerides)](https://nopara73.github.io/LongevityWorldClock/curves/#m2719) | Step 12 | In the equation |
 | [Waist circumference](https://nopara73.github.io/LongevityWorldClock/curves/#m20) | Step 13 | Step 13 |
 | [Waist-to-height ratio](https://nopara73.github.io/LongevityWorldClock/curves/#m31) | Step 13 | Step 13 |
 | [Waist-to-hip ratio](https://nopara73.github.io/LongevityWorldClock/curves/#m32) | Step 12 | Step 13 |

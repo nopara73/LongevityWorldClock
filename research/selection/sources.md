@@ -121,15 +121,15 @@ Inventory entries become distinct quantities at Step 2. Counts here include the 
 | Step | Remaining |
 |---|---|
 | 1 | 4320 |
-| 2 | 2461 |
-| 3 | 2358 |
-| 4 | 2323 |
-| 5 | 2286 |
-| 6 | 2001 |
-| 7 | 1690 |
-| 8 | 481 |
-| 9 | 358 |
-| 10 | 243 |
+| 2 | 2458 |
+| 3 | 2355 |
+| 4 | 2320 |
+| 5 | 2283 |
+| 6 | 1998 |
+| 7 | 1687 |
+| 8 | 478 |
+| 9 | 355 |
+| 10 | 242 |
 
 ## Longevity Tools profiles
 

@@ -4,14 +4,14 @@ Two people can both skip ten tests. If one skips ten tests that closely track th
 
 ### Fill the gaps many ways
 
-For each partial profile we draw 10,000 possible sets of missing readings. We draw related measurements together. We score each set using the same curves, including their U-shaped portions and plateaus.
+We complete the same record up to 2,048 ways. Each possible version keeps the reported measurements and fills the blanks together. We score every complete version using the same curves.
 
 The standard deviation of those totals is our estimate of uncertainty from missing readings. The more the totals spread out, the less sure we are of the full score.
 
 | Fictional man | Estimated score | Missing-data SD |
 | --- | ---: | ---: |
-| Maximum grip alone | 0.12303 | 0.03480 |
-| Complete profile | 0.05724 | 0.00000 |
+| Maximum grip alone | 0.10062 | 0.04397 |
+| Complete profile | 0.05265 | 0.00000 |
 
 The last zero means that we know the score exactly. We still don’t know when this person will die.
 
@@ -21,7 +21,7 @@ We hid half the available groups of measurements at random. We then compared the
 
 ![How often did the model’s 95% range include the hidden contribution?](assets/step-19.svg)
 
-The nominal 95% range covered **89.3% of 16,620 men and 92.1% of 18,792 women**. Higher uncertainty consistently went with larger errors, but the ranges missed too often. We show the model’s spread directly and make no promise of 95% coverage.
+The nominal 95% range covered **94.5% of 4,796 men and 94.1% of 5,161 women**. These percentages describe the hidden contributions in the later US surveys. An individual result can move considerably when more tests arrive.
 
 [All masking experiments](../studies/scoring/uncertainty.md) · [How we kept the curves intact](curves.md)
 

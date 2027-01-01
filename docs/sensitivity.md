@@ -4,12 +4,12 @@ Above age 79, we have to project the reference distributions. We estimated the s
 
 | Panel | Score | From 50 | From 55 | From 65 |
 | --- | ---: | ---: | ---: | ---: |
-| Men | 0.07697 | 27.38 | 27.37 | 27.36 |
-| Men | 0.11677 | 52.82 | 52.67 | 52.31 |
-| Men | 0.20695 | 92.92 | 91.29 | 87.26 |
-| Women | 0.06298 | 27.15 | 27.14 | 27.12 |
-| Women | 0.10682 | 55.64 | 54.94 | 54.01 |
-| Women | 0.19066 | 105.09 | 99.55 | 91.87 |
+| Men | 0.06682 | 25.16 | 25.16 | 25.16 |
+| Men | 0.10438 | 48.53 | 48.47 | 48.28 |
+| Men | 0.18704 | 87.45 | 86.75 | 84.28 |
+| Women | 0.05641 | 24.62 | 24.61 | 24.61 |
+| Women | 0.09618 | 50.06 | 49.75 | 49.26 |
+| Women | 0.17649 | 100.59 | 97.65 | 92.90 |
 
 Each of the last three columns gives the same score in years. The projection matters most at high scores. A choice about the reference scale cannot affect how the mortality score ranks two people.
 

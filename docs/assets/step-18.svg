@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 306" width="800" height="306" font-family="Arial,sans-serif">
 <rect width="800" height="306" fill="#f8faf9"/>
 <rect x="174.75" y="108.00" width="68" height="139.00" fill="#107165"/>
-<rect x="247.75" y="208.55" width="68" height="38.45" fill="#69498a"/>
+<rect x="247.75" y="193.87" width="68" height="53.13" fill="#69498a"/>
 <rect x="517.25" y="108.00" width="68" height="139.00" fill="#107165"/>
-<rect x="590.25" y="206.98" width="68" height="40.02" fill="#69498a"/>
+<rect x="590.25" y="193.74" width="68" height="53.26" fill="#69498a"/>
 <polyline points="29.00,58.00 50.00,58.00" stroke="#107165" stroke-width="4" fill="none" stroke-linejoin="round"/>
 <polyline points="274.00,58.00 295.00,58.00" stroke="#69498a" stroke-width="4" fill="none" stroke-linejoin="round"/>
 <polyline points="74.00,247.00 759.00,247.00" stroke="#92acb6" stroke-width="1" fill="none" stroke-linejoin="round"/>
@@ -12,9 +12,9 @@
 <text x="304.00" y="63.00" text-anchor="start" fill="#69498a" font-weight="400" font-size="15">After discount</text>
 <text x="245.25" y="278.00" text-anchor="middle" fill="#324d61" font-weight="400" font-size="15">Stronger hand</text>
 <text x="208.75" y="99.00" text-anchor="middle" fill="#107165" font-weight="700" font-size="15">1.000</text>
-<text x="281.75" y="199.55" text-anchor="middle" fill="#69498a" font-weight="700" font-size="15">0.277</text>
+<text x="281.75" y="184.87" text-anchor="middle" fill="#69498a" font-weight="700" font-size="15">0.382</text>
 <text x="587.75" y="278.00" text-anchor="middle" fill="#324d61" font-weight="400" font-size="15">Both hands combined</text>
 <text x="551.25" y="99.00" text-anchor="middle" fill="#107165" font-weight="700" font-size="15">1.000</text>
-<text x="624.25" y="197.98" text-anchor="middle" fill="#69498a" font-weight="700" font-size="15">0.288</text>
+<text x="624.25" y="184.74" text-anchor="middle" fill="#69498a" font-weight="700" font-size="15">0.383</text>
 <text x="68.00" y="252.00" text-anchor="end" fill="#324d61" font-weight="400" font-size="15">0</text>
 </svg>

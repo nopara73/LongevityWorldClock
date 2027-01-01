@@ -1,6 +1,6 @@
 # Where we looked for linked measurements
 
-Finding a distribution by age is much easier than finding the same people again years later. We found at least one linked reading for 161 of 243 candidates. For 20 of these we had to go outside the US National Health and Nutrition Examination Surveys. [See the populations and their roles](cohorts.md).
+Finding a distribution by age is much easier than finding the same people again years later. We found at least one linked reading for 160 of 242 candidates. For 20 of these we had to go outside the US National Health and Nutrition Examination Surveys. [See the populations and their roles](cohorts.md).
 
 ## What qualifies as a linked reading?
 
@@ -22,7 +22,7 @@ Researchers at the Cooper Center reported [a one-repetition maximum on the leg p
 
 The table covers every measurement referred for data. The linked source can be a protocol, a data file or a lead we had to rule out. Each count includes all partitions. A zero means no eligible records were available to us. Open a measurement for the study breakdown and subsequent decisions.
 
-## Linked readings · 161
+## Linked readings · 160
 
 | Measurement | Men | Women | Search and source | What we could use |
 |---|---:|---:|---|---|
@@ -180,7 +180,6 @@ The table covers every measurement referred for data. The linked source can be a
 | [Urine specific gravity](https://nopara73.github.io/LongevityWorldClock/curves/#m142) | 2,156 | 2,202 | [NHANES 2007–08](https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2007/DataFiles/SSUSG_E.htm) · [More](https://pubmed.ncbi.nlm.nih.gov/11354785/) | The ATAGO PAL-10S refractometer measured specific gravity of a spot specimen. We used the subsample weight. The Boston chart also lists specific gravity but the assay method was not established, so we kept it separate. |
 | [Visceral adiposity index (VAI)](https://nopara73.github.io/LongevityWorldClock/curves/#m6640) | 13,209 | 14,405 | [NHANES](https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2005/DataFiles/BMX_D.htm) | Visceral adiposity index · sex-specific equations |
 | [Vitamin B12](https://nopara73.github.io/LongevityWorldClock/curves/#m131) | 14,106 | 15,850 | [NHANES](https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2005/DataFiles/B12_D.htm) | LBXB12 · Vitamin B12 ( pg/mL) |
-| [VLDL cholesterol estimated from fasting triglycerides](https://nopara73.github.io/LongevityWorldClock/curves/#m2719) | 14,754 | 16,540 | [NHANES](https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2005/DataFiles/TRIGLY_D.htm) | Estimated VLDL-C · fasting triglycerides / 5 below 400 mg/dL |
 | [Waist circumference](https://nopara73.github.io/LongevityWorldClock/curves/#m20) | 31,730 | 35,050 | [NHANES](https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/1999/DataFiles/BMX.htm) | BMXWAIST · Waist Circumference (cm) |
 | [Waist-to-height ratio](https://nopara73.github.io/LongevityWorldClock/curves/#m31) | 31,649 | 34,980 | [NHANES](https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/1999/DataFiles/BMX.htm) | Waist / height |
 | [Waist-to-hip ratio](https://nopara73.github.io/LongevityWorldClock/curves/#m32) | 11,579 | 13,494 | [NHANES, CRELES and Nomura](https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/BMX_J.htm) | Waist / hip |

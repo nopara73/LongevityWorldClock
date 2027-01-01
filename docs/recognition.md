@@ -12,7 +12,7 @@ We used only passages we could read. [Source texts and scope](../research/select
 
 [Guidelines by topic](#guidelines-and-recommendations) · [Indirect matches](https://nopara73.github.io/LongevityWorldClock/curves/#step-9/proxy)
 
-Of 481 measurements, **[358 passed](https://nopara73.github.io/LongevityWorldClock/curves/#step-9/kept)** and [123 fell out](https://nopara73.github.io/LongevityWorldClock/curves/#step-9/lost).
+Of 478 measurements, **[355 passed](https://nopara73.github.io/LongevityWorldClock/curves/#step-9/kept)** and [123 fell out](https://nopara73.github.io/LongevityWorldClock/curves/#step-9/lost).
 
 ## Painful losses
 
@@ -45,7 +45,7 @@ Of 481 measurements, **[358 passed](https://nopara73.github.io/LongevityWorldClo
 
 ## Guidelines and recommendations
 
-We selected 101 sources and cited 37 of them to support the 358 measurements that passed. Each measurement counts once. Select a number in the Measurements column to see the list. A zero means no measurement relied on that source to pass.
+We selected 101 sources and cited 37 of them to support the 355 measurements that passed. Each measurement counts once. Select a number in the Measurements column to see the list. A zero means no measurement relied on that source to pass.
 
 [Body composition](#body-composition) · [Cancer prevention and screening](#cancer-prevention-and-screening) · [Cardiovascular](#cardiovascular) · [Cardiovascular health](#cardiovascular-health) · [Cognition, mental health, and substance use](#cognition-mental-health-and-substance-use) · [Exercise and fitness](#exercise-and-fitness) · [Geroscience](#geroscience) · [Healthy aging, muscle, bone, and falls](#healthy-aging-muscle-bone-and-falls) · [Immunization and lead exposure](#immunization-and-lead-exposure) · [Longevity Zeitgeist](#longevity-zeitgeist) · [Lung function and sleep](#lung-function-and-sleep) · [Metabolism, kidneys, liver and hormones](#metabolism-kidneys-liver-and-hormones) · [Nutrition, iron and gut health](#nutrition-iron-and-gut-health) · [Preventive care](#preventive-care) · [Vision, hearing and oral health](#vision-hearing-and-oral-health)
 
@@ -80,7 +80,7 @@ We selected 101 sources and cited 37 of them to support the 358 measurements tha
 | 27 | [AHA/ACC blood pressure](https://doi.org/10.1161/CIR.0000000000001356) | 0 |
 | 31 | [Brazilian hypertension guideline](https://journals.cardiol.br/en/article/brazilian-guidelines-of-hypertension-2025/) | [9](https://nopara73.github.io/LongevityWorldClock/curves/#step-9/kept?source=31) |
 | 29 | [ESC cardiovascular prevention](https://www.escardio.org/guidelines/clinical-practice-guidelines/all-esc-practice-guidelines/cvd-prevention) | 0 |
-| 30 | [Japan Atherosclerosis Society prevention](https://www.jstage.jst.go.jp/article/jat/31/6/31_GL2022/_html/-char/en) | [10](https://nopara73.github.io/LongevityWorldClock/curves/#step-9/kept?source=30) |
+| 30 | [Japan Atherosclerosis Society prevention](https://www.jstage.jst.go.jp/article/jat/31/6/31_GL2022/_html/-char/en) | [9](https://nopara73.github.io/LongevityWorldClock/curves/#step-9/kept?source=30) |
 
 ### Cognition, mental health, and substance use
 
@@ -165,7 +165,7 @@ We selected 101 sources and cited 37 of them to support the 358 measurements tha
 | 38 | [AASM actigraphy](https://doi.org/10.5664/jcsm.7230) | 0 |
 | 37 | [AASM sleep apnea testing](https://doi.org/10.5664/jcsm.6506) | 0 |
 | 95 | [GINA — Global Strategy for Asthma Management and Prevention (2026)](https://ginasthma.org/wp-content/uploads/2026/05/GINA-2026-Strategy-Report-WMS.pdf) | [2](https://nopara73.github.io/LongevityWorldClock/curves/#step-9/kept?source=95) |
-| 85 | [GOLD global strategy for COPD (2027)](https://goldcopd.org/2027-gold-report-and-pocket-guide/) | [13](https://nopara73.github.io/LongevityWorldClock/curves/#step-9/kept?source=85) |
+| 85 | [GOLD global strategy for COPD (2027)](https://goldcopd.org/2027-gold-report-and-pocket-guide/) | [12](https://nopara73.github.io/LongevityWorldClock/curves/#step-9/kept?source=85) |
 | 39 | [National Sleep Foundation sleep duration recommendations](https://www.sleephealthjournal.org/article/S2352-7218-15-00015-7/fulltext) | 0 |
 | 40 | [National Sleep Foundation sleep regularity recommendations](https://www.sleephealthjournal.org/article/S2352-7218%2823%2900166-3/abstract) | 0 |
 
@@ -194,7 +194,7 @@ We selected 101 sources and cited 37 of them to support the 358 measurements tha
 | 100 | [Lyle McDonald — Antioxidant and Vitamin D Supplements for Athletes (2011, updated 28 May 2020)](https://bodyrecomposition.com/research/antioxidant-vitamin-d-supplements) | 0 |
 | 98 | [Lyle McDonald — The Baseline Diet (2009, updated 24 May 2020)](https://bodyrecomposition.com/muscle-gain/the-baseline-diet) | [1](https://nopara73.github.io/LongevityWorldClock/curves/#step-9/kept?source=98) |
 | 3 | [NASEM sodium and potassium](https://www.nationalacademies.org/read/25353/chapter/1) | 0 |
-| 96 | [NICE CG32 — Nutrition support for adults (4 August 2017)](https://www.nice.org.uk/guidance/cg32/chapter/Recommendations) | [9](https://nopara73.github.io/LongevityWorldClock/curves/#step-9/kept?source=96) |
+| 96 | [NICE CG32 — Nutrition support for adults (4 August 2017)](https://www.nice.org.uk/guidance/cg32/chapter/Recommendations) | [8](https://nopara73.github.io/LongevityWorldClock/curves/#step-9/kept?source=96) |
 | 5 | [Nordic Nutrition Recommendations](https://pub.norden.org/nord2023-003/) | 0 |
 | 7 | [WHO ferritin](https://www.who.int/publications/i/item/9789240000124) | [1](https://nopara73.github.io/LongevityWorldClock/curves/#step-9/kept?source=7) |
 | 65 | [WHO haemoglobin cutoffs](https://www.who.int/publications/i/item/9789240088542) | 0 |
