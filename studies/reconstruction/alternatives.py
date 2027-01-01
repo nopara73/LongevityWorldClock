@@ -319,7 +319,21 @@ def summaries(ages, weights, costs):
 
 
 def simulate(
-    model, train, donors, people, masked, raw, clock, table, fit, sizes, mixture, saved, tilt=True
+    model,
+    train,
+    donors,
+    people,
+    masked,
+    raw,
+    clock,
+    table,
+    fit,
+    sizes,
+    mixture,
+    saved,
+    tilt=True,
+    *,
+    use_local=True,
 ):
     from dataclasses import replace
 
@@ -329,7 +343,8 @@ def simulate(
     from .unified import NODES, batches
 
     n = len(raw)
-    local = mixture is not None
+    has_mixture = mixture is not None
+    local = has_mixture and use_local
     proc = people[["wave", "source", "sex"]]
     parts = list(groups(model, people, masked, sizes, local, train, donors))
     np.testing.assert_array_equal(np.sort(np.concatenate([ix for ix, _, _ in parts])), np.arange(n))
@@ -338,7 +353,7 @@ def simulate(
         z[ix] = normal_values(law, proc.iloc[ix], raw.iloc[ix])
     cost = contributions(clock, raw[model.keys].to_numpy())
     update = fit.update(z, cost) if tilt else np.tile([0.0, 1.0], (n, 1))
-    if local:
+    if has_mixture:
         ages, idx, components = posterior(model, mixture, train.exam_age, z, STEPS)
     else:
         ages = possible_ages(model, train.exam_age, proc, raw, STEPS)
@@ -354,7 +369,7 @@ def simulate(
         slots = np.arange(len(repeat))
         summary = np.empty((len(repeat), NODES))
         costs = np.zeros((len(repeat), NODES, len(model.keys))) if raw is masked else None
-        if not local and costs is None:
+        if not has_mixture and costs is None:
             summary[:] = saved[rows].reshape(summary.shape)
         else:
             seen = np.zeros(len(repeat), int)
@@ -382,7 +397,7 @@ def simulate(
             np.testing.assert_array_equal(seen, 1)
         score = summary.reshape(len(rows), -1)
         counts[rows] = np.isfinite(score).sum(axis=1)
-        if not local:
+        if not has_mixture:
             np.testing.assert_allclose(score, saved[rows], rtol=1e-12, atol=1e-12)
         age = years(table, score)
         if costs is not None:

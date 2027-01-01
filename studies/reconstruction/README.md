@@ -1,6 +1,8 @@
 # Reconstructing participant profiles
 
-**We selected [method 2](adjusted/four-way.md) for the next reconstruction.** It combines local measurement distributions with a two-component mixture of profiles and keeps adjusted empirical pairing. It reduced the average shift when we revealed hidden readings in both samples. The comparison used other people's visible readings from the same survey or source. How well it works for a person from an unfamiliar lab remains open.
+**We selected [method 2](adjusted/four-way.md) for the next reconstruction.** It combines local measurement distributions with a two-component mixture of profiles and keeps adjusted empirical pairing. We are also considering [more components](adjusted/components.md).
+
+[What if we have just one person's lab results?](adjusted/new-lab.md) In the highest-scoring tenth of the main sample, about half the improvement survived without local comparison readings. The separate audit exposed gaps where we lacked compatible measurements from other sources.
 
 ## Existing database
 
