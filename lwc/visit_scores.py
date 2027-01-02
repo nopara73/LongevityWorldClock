@@ -50,8 +50,8 @@ def mortality(folder, s, p, v, keys, fit):
     return f, expected
 
 
-def prepare(folder, sex, p, v, keys, f):
-    if "stability" in f:
+def prepare(folder, sex, p, v, keys, f, *, blood_only=False):
+    if "stability" in f and not blood_only:
         raise ValueError("Rebuild from the calibration before joint fitting")
     assert f["metrics"] == keys
     portable = read_json(folder / f"portable-{sex}.json")
@@ -62,6 +62,11 @@ def prepare(folder, sex, p, v, keys, f):
         terms=[dict(metric=k, inputs=ingredients(k), name=str(k)) for k in keys],
     )
     pop = p[p.wave.eq("III")].copy()
+    if blood_only:
+        from paper.explorer import input_groups
+
+        blood = input_groups(fields)["blood"]
+        fields = [k for k in fields if k in blood]
     raw, days = repeated(Path(".artifacts/variation"), SimpleNamespace(people=pop))
     b = qualified(raw)
     if 130 in keys:
@@ -75,6 +80,8 @@ def prepare(folder, sex, p, v, keys, f):
     second = b.reindex(columns=use)
     shared = first.notna() & second.notna()
     use = shared.any(axis=1)
+    if blood_only:
+        use &= people.partition.eq("audit")
     inputs = [df.where(shared).loc[use].set_axis(fields, axis=1) for df in (first, second)]
     print(sex, len(pop), len(b), int(use.sum()), int((~use).sum()))
     people = people.loc[use].copy()
@@ -85,7 +92,7 @@ def prepare(folder, sex, p, v, keys, f):
     valid = np.zeros((2, n), int)
     known = np.zeros_like(means, bool)
     curves = [grid(k, sex) for k in keys]
-    out = folder / f"visits{sex}"
+    out = folder / (f"blood{sex}" if blood_only else f"visits{sex}")
     out.mkdir(exist_ok=True)
     for v, frame in enumerate(inputs):
         store = np.lib.format.open_memmap(
@@ -121,7 +128,7 @@ def prepare(folder, sex, p, v, keys, f):
     people.to_parquet(out / "people.parquet")
     np.savez(out / "visits.npz", parts=means, keys=keys, known=known[0], valid=valid)
 
-    return people, dict(parts=means, keys=np.array(keys))
+    return people, dict(parts=means, keys=np.array(keys), valid=valid)
 
 
 def run(db, out, sex):
@@ -129,7 +136,7 @@ def run(db, out, sex):
     data = read_json(out / f"fit-{sex}.json")
     people, visits = prepare(out, sex, p, v, keys, data)
     frame, q = mortality(out, sex, p, v, keys, data)
-    fit_files(out, sex, frame, q, people, visits)
+    fit_files(out, sex, frame, q, people, visits, p)
 
 
 if __name__ == "__main__":

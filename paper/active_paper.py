@@ -211,7 +211,7 @@ def comparison(doc, s, spec):
     )
     y = doc.para(
         y + 7,
-        "Then we used the survival records to estimate how much weight to give each curve. We discounted overlap and optimized repeatability of the total score. All three approaches faced exactly the same people and pairs.",
+        "Then we used the survival records to estimate how much weight to give each curve. We discounted overlap and optimized repeatability in years. All three approaches faced exactly the same people and pairs.",
     )
     y = doc.para(
         y + 7,
@@ -238,7 +238,7 @@ def comparison(doc, s, spec):
 def race(doc, s):
     y = doc.begin(
         "Step 16   /   Comparison",
-        "Eight ways to rank the same people",
+        "How the approaches compare",
         "The first two columns use the internal test. The last two use later US surveys. Compare methods within a column. The populations and follow-up differ across samples.",
     )
     y = doc.table(
@@ -248,16 +248,16 @@ def race(doc, s):
         [216, 66, 68, 79, 91],
         fs=8.5,
         rh=19,
-        emphasis=[0, 7],
+        emphasis=[0, len(list(s.methods())) - 1],
     )
     y = doc.note(
         y + 16,
-        "C-indices adjusted for age. We gave all eight methods the same eligible pool. We saw the test comparisons while choosing the approach. They are exploratory.",
+        "C-indices adjusted for age. All methods used the same eligible pool. We saw the test comparisons while choosing the approach. They are exploratory.",
     )
     y = doc.heading(y + 14, "From biomarkers to readings")
     y = doc.para(
         y,
-        "A man’s best grip is 50 kgf on one side and 40 kgf on the other. His maximum is 50 and his combined grip is 90. We use the stronger hand twice, measuring it only once.",
+        "Urine albumin contributes both on its own and in the albumin-to-creatinine ratio. We measure it once.",
     )
     y = doc.table(
         y + 3,
@@ -277,7 +277,7 @@ def race(doc, s):
     )
     y = doc.note(
         y + 15,
-        "Nobody supplied every reading. Even the simple average needs a way to estimate missing contributions.",
+        "Few people supplied every reading. Even the simple average needs a way to estimate missing contributions.",
     )
     screening.bottom(
         doc,
@@ -291,7 +291,7 @@ def final_lists(doc, s):
     y = doc.begin(
         "Step 15   /   Finalists",
         STAGES[14][0],
-        f"We fitted the weights once on all {s.survivors[13]} eligible biomarkers. {s.finalists['count'][2]} received positive weight in at least one clock. Step 20 gives the calculation.",
+        f"We optimized repeatability in years across {s.survivors[13]} eligible biomarkers. {s.finalists['count'][2]} received positive weight in at least one clock. Step 20 gives the calculation.",
         display=False,
     )
     doc.text(L, 79, STAGES[14][0], TB, 21, INK, limit=B)
@@ -313,7 +313,7 @@ def final_lists(doc, s):
         y = doc.para(y, f"{c.sexes}. The fit assigned zero weight to {lost}.", size=10, lead=13) + 4
     y = doc.para(
         y + 4,
-        f"{len(a | b)} distinct biomarkers remain. The men’s equation uses {len(a)} contributions and the women’s uses {len(b)}. Each needs {len(s.m.direct_fields)} distinct readings. Other readings can help estimate missing values.",
+        f"{len(a | b)} distinct biomarkers remain. The men’s equation uses {len(a)} contributions and the women’s uses {len(b)}. They require {len(s.m.direct_fields)} and {len(s.w.direct_fields)} distinct readings respectively. Other readings can help estimate missing values.",
         size=10.4,
         lead=13.5,
     )
@@ -336,16 +336,16 @@ def repeat_checks(doc, s):
         for c in s.clocks:
             v = c.visits["timing"][period]
             for key, title in (
-                ("Base", "Before weighting"),
                 ("Individual", "Individual"),
-                ("C", "Whole clock"),
+                ("C", "Optimize scores"),
+                ("Years", "Optimize years"),
             ):
                 row = v["methods"][key]["values"]
                 yield [
                     c.sexes,
                     title,
                     v["n"],
-                    f"{row['standard'][0]:.3f}",
+                    f"{row['rms_years'][0]:.2f}",
                     f"{row['median'][0]:.2f}",
                     f"{row['over10'][0]:.1f}%",
                 ]
@@ -359,7 +359,7 @@ def repeat_checks(doc, s):
         y = (
             doc.table(
                 y,
-                ["Panel", "Weighting", "People", "Score change", "Years", "Over 10 years"],
+                ["Panel", "Weighting", "People", "RMS years", "Median", "Over 10 years"],
                 list(rows(period)),
                 [65, 135, 65, 92, 60, 103],
                 fs=8.4,
@@ -370,7 +370,7 @@ def repeat_checks(doc, s):
         )
     y = doc.para(
         y + 4,
-        "Score change is the root mean square change in units of the pooled standard deviation. Years are the median absolute difference. Timing was a separate check. Grip was estimated at both visits. These results describe incomplete panels.",
+        "Root mean square (RMS) gives large swings more weight. It fell in both groups. Only the women’s paired interval for that change excluded zero. Neither median change was conclusive. We estimated missing readings at both visits, including women’s grip.",
         size=10,
         lead=12.2,
     )

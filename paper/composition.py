@@ -27,7 +27,8 @@ METHODS = [
     (15, "Calibration alone"),
     (17, "Calibration and overlap discount"),
     (18, "Individual repeatability weights"),
-    (16, "Whole-clock repeatability"),
+    (19, "Repeatability of mortality scores"),
+    (16, "Repeatability in years"),
 ]
 EXAMPLE = dict(
     sbp=122,
@@ -168,7 +169,14 @@ def validate(model, perf, calibration, comparison):
     factors = np.asarray(calibration["stability"])
     assert np.isfinite(factors).all() and factors.min() >= 0
     np.testing.assert_allclose(factors.mean(), 1)
-    assert calibration["constraint"]["achieved"] >= calibration["constraint"]["target"]
+    bounds = calibration["constraint"]
+    assert bounds["achieved"] >= bounds["target"] == bounds["score_constraint"]["achieved"]
+    assert bounds["optimized"] <= bounds["original"]
+    assert bounds["spread"] >= bounds["spread_target"]
+    assert len(bounds["score_weights"]) == len(ids)
+    assert bounds["score_constraint"]["achieved"] >= bounds["score_constraint"]["target"]
+    assert np.asarray(bounds["score_weights"]).min() >= 0
+    np.testing.assert_allclose(np.mean(bounds["score_weights"]), 1)
     np.testing.assert_array_equal(factors, [t["stability_factor"] for t in terms])
     np.testing.assert_allclose(
         calibration["coefficients"], np.array(calibration["base_coefficients"]) * factors
@@ -205,7 +213,12 @@ def validate(model, perf, calibration, comparison):
     for key in ("audit", "later"):
         a, b = perf[key], comparison[key]
         assert all(a[k] == b[k] for k in ("n", "deaths", "pairs"))
-        for method, label in [(16, "score"), (1, "mean"), (15, "calibrated")]:
+        for method, label in [
+            (16, "score"),
+            (19, "score_stability"),
+            (1, "mean"),
+            (15, "calibrated"),
+        ]:
             np.testing.assert_allclose(
                 b["models"][str(method)][:3],
                 [a["estimates"][label][j] for j in ("c", "lo", "hi")],
@@ -241,7 +254,7 @@ class Clock:
         self.values = example(self.model)
         self.x = observations(self.model, self.values)
         self.full = score(self.model, self.values)
-        self.hand = score(self.model, {"grip": self.values["grip"]})
+        self.spot = score(self.model, {"urine_albumin": 15.0})
         assert self.full["sd"] == 0 and self.full["known"] == len(self.direct)
         self.ref = self.model["reference"]
 

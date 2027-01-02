@@ -26,8 +26,8 @@ def table(head, rows):
     )
 
 
-def chart(title, items, labels=None, *, bars=False, base=0):
-    return dict(title=title, items=items, labels=labels, bars=bars, base=base)
+def chart(title, items, labels=None, *, bars=False, base=0, unit=""):
+    return dict(title=title, items=items, labels=labels, bars=bars, base=base, unit=unit)
 
 
 def difference(value):
@@ -60,11 +60,12 @@ def charts(s):
             ["Simple average", "Calibrated", "Whole clock"],
             bars=True,
             base=50,
+            unit="%",
         ),
         17: chart(
-            "What the second hand adds to the score",
-            [("Combined grip contribution", [(i, m.effect(7074, 50 + i)) for i in range(5, 51)])],
-            "Weaker hand (kgf), with the stronger hand at 50 kgf",
+            "One urine albumin result, different concentrations",
+            [("Ratio contribution", [(i, m.effect(118, 1500 / i)) for i in range(20, 251)])],
+            "Urine creatinine (mg/dL), with urine albumin at 15 mg/L",
         ),
         18: chart(
             "Men’s grip strength · score before calibration",
@@ -81,19 +82,11 @@ def charts(s):
             bars=True,
         ),
         20: chart(
-            "Score movement on held-out repeat visits · SD",
-            [
-                (
-                    c.sexes,
-                    [
-                        c.visits["timing"]["all"]["methods"][i]["values"]["standard"][0]
-                        for i in ("Base", "Individual", "C")
-                    ],
-                )
-                for c in s.clocks
-            ],
-            ["No retest weighting", "Individual weights", "Whole clock"],
+            "RMS change in biological years · development visits",
+            [(c.sexes, [c.constraint["original"], c.constraint["optimized"]]) for c in s.clocks],
+            ["Optimize scores", "Optimize years"],
             bars=True,
+            unit=" yr",
         ),
         21: chart(
             "How often did the model’s 95% range include the hidden contribution?",
@@ -101,6 +94,7 @@ def charts(s):
             ["Men", "Women"],
             bars=True,
             base=75,
+            unit="%",
         ),
         22: chart(
             "C-index on the two test samples",
@@ -150,8 +144,15 @@ def draw(plot):
                 y = 247 - (v - floor) / (top - floor) * 139
                 u = x + (j - 0.5) * 73
                 bars.append((u - 34, y, 68, 247 - y, colors[j]))
-                txt(u, y - 9, f"{v:.2f}%" if v > 1 else f"{v:.3f}", "middle", colors[j], 1)
-        txt(68, 252, f"{floor:g}%" if floor > 1 else floor, "end")
+                txt(
+                    u,
+                    y - 9,
+                    f"{v:.2f}{plot['unit']}" if plot["unit"] else f"{v:.3f}",
+                    "middle",
+                    colors[j],
+                    1,
+                )
+        txt(68, 252, f"{floor:g}%" if plot["unit"] == "%" else floor, "end")
         line([(74, 247), (759, 247)], "#92acb6", 1)
     else:
         points = np.vstack([p for _, p in values])
@@ -302,9 +303,9 @@ def chapters(s):
         f"""
 Two blood tests can each predict mortality and still make a clock less consistent from one visit to the next. A rise in one contribution might offset a fall in another. Or they might move together and amplify the swing.
 
-We let all {s.survivors[13]} eligible biomarkers compete for weight in the clock. We keep those that received a positive weight. [Step 20 shows how we calculated the weights](stability.md). We use that fit once, including the zeros.
+We gave all {s.survivors[13]} eligible biomarkers a chance to contribute. We looked for weights that kept biological age steady across repeat visits while preserving mortality prediction and differences between people. [Step 20 shows the calculation](stability.md). Here are the biomarkers that received positive weight.
 
-**[{n} biomarkers]({SITE}#step-15/kept) remain**, [**{a} for men**]({SITE}#step-15/kept?sex=men) and [**{b} for women**]({SITE}#step-15/kept?sex=women). Each equation needs {len(m.direct_fields)} distinct [readings](measurements.md) because some calculations share inputs.
+**[{n} biomarkers]({SITE}#step-15/kept) remain**, [**{a} for men**]({SITE}#step-15/kept?sex=men) and [**{b} for women**]({SITE}#step-15/kept?sex=women). The men’s equation uses {len(m.direct_fields)} distinct [readings](measurements.md) and the women’s uses {len(w.direct_fields)}. Some calculations share inputs.
 
 ### In both clocks · {len(both_sides)}
 
@@ -320,9 +321,9 @@ We let all {s.survivors[13]} eligible biomarkers compete for weight in the clock
 
 ## Painful losses
 
-- **Both clocks.** {final_list([all_terms[k] for k in dead])} received zero weight in both fits. Each had passed the mortality and recommendation checks.
-- **Men only.** {final_list([all_terms[k] for k, sex in zero if sex == 1 and k not in dead])} dropped out together. Iron enters the saturation calculation. Total iron-binding capacity still contributes on its own.
-- **Women only.** {final_list([all_terms[k] for k, sex in zero if sex == 2 and k not in dead])} received zero weight. All four still contribute to the men’s score.
+- **Out of both clocks.** {final_list([all_terms[k] for k in dead])}. Forced vital capacity received zero weight in both fits. Combined grip had reached this step only in men, where its weight fell to zero.
+- **Out of the men’s clock.** {final_list([all_terms[k] for k, sex in zero if sex == 1 and k not in dead])}. All still contribute in women. Male grip was estimated at both repeat visits, so this comparison cannot tell us how stable measured grip would have been.
+- **Out of the women’s clock.** {final_list([all_terms[k] for k, sex in zero if sex == 2 and k not in dead])}. These still contribute in men. Women’s total iron-binding capacity also enters the calculation of transferrin saturation, which kept a positive weight.
 
 These are joint decisions. A zero tells us what the optimizer left out of this combination. It cannot establish that a test is unreliable on its own. [All weights](../studies/scoring/weights.json)
 """,
@@ -353,43 +354,39 @@ Calibrating the curves, discounting overlap and optimizing repeatability changed
 
 The first two columns use the internal test. The last two use later US surveys. Within each column every approach faced the same comparisons. Each approach used the same eligible curves.
 
-{table(header, [["**" + row[0] + "**", *row[1:]] if row[0] == "Whole-clock repeatability" else row for row in s.methods()])}
+{table(header, [["**" + row[0] + "**", *row[1:]] if row[0] == "Repeatability in years" else row for row in s.methods()])}
 
 The simple average includes estimated contributions. Dropping missing readings instead gives the second row. We’ve seen these test results while deciding how to combine the curves. The comparison is exploratory and cannot isolate how much any single upstream decision contributed. [Methods and paired comparisons](full-results.md) · [Who was tested](performance.md)
 
 ### How many measurements does that take?
 
-A man’s best grip is 50 kgf in one hand and 40 kgf in the other. Two tests give us a maximum of **50 kgf** and a combined grip of **90 kgf**. The maximum also enters the sum. A third test would add nothing to that calculation.
+A urine sample gives us two readings, albumin and creatinine. Albumin enters the score both on its own and in the albumin-to-creatinine ratio. We measure it once.
 
 {table(["Panel", "Eligible curves", "Nonzero terms", "Direct readings", "All available inputs"], [[c.sexes, len(c.terms), len(c.direct), len(c.direct_fields), len(c.fields)] for c in s.clocks])}
 
-The simple average uses every Step 14 curve. The final clocks give some of them zero weight. [See which readings contribute directly and which only help fill gaps](measurements.md). Nobody in development had a complete record. Even a simple average needs a way to handle the blanks.
+The simple average uses every Step 14 curve. The final clocks give some of them zero weight. [See which readings contribute directly and which only help fill gaps](measurements.md). In development, {m.perf["complete"]} men and {w.perf["complete"]} women had all the direct readings. We need a way to handle the blanks for everyone else.
 """,
     )
     add(
         17,
         f"""
-Suppose we know the man’s stronger hand managed 50 kgf. We’re missing the second hand. His maximum is known, but we can’t add the two results.
+A man’s urine albumin is 15 mg/L. We know what that reading contributes on its own. To calculate the albumin-to-creatinine ratio, we also need his urine creatinine.
 
-We could drop the combined grip curve. Then two men with identical readings on every other test could get different weights for all those readings simply because one man skipped a test.
+### What might the missing result be?
 
-### Keep the same equation
+Some urine samples are more dilute than others. With the same amount of albumin per litre, a higher creatinine concentration gives a lower ratio. Here are three possible results for this man.
 
-We learned how readings vary together in the development sample. When we know only the maximum grip, some values of combined grip become more likely than others.
+{table(["Creatinine", "Albumin / creatinine", "Ratio contribution"], [[f"{x} mg/dL", f"{1500 / x:g} mg/g", f"{m.effect(118, 1500 / x):.7f}"] for x in (50, 100, 150)])}
 
 {{{{plot}}}}
 
-Here are three possible results for the other hand. The curve gives each sum a contribution to the same final score.
-
-{table(["Other hand", "Two hands", "Combined grip contribution"], [[f"{x} kgf", f"{50 + x} kgf", f"{m.effect(7074, x + 50):.7f}"] for x in (30, 40, 50)])}
-
 ### Average the contributions
 
-We average the contributions across the whole range of possible readings, giving more weight to likely results. The order matters. On a U-shaped curve, two readings can both score poorly even if their average sits at the best point.
+We learned from the development sample which creatinine readings are more likely given the albumin result. For each possible reading we calculate the ratio and look up its contribution. Then we take the probability-weighted average.
 
-For this man the estimated contribution of combined grip is **{m.contribution(7074, m.hand):.7f}**. With the second hand actually measured at 40 kgf, we’d use **{m.effect(7074, 90):.7f}** instead.
+With just urine albumin, the estimated contribution of the ratio is **{m.contribution(118, m.spot):.7f}**. If creatinine comes back at 100 mg/dL, we use **{m.effect(118, 15):.7f}**.
 
-Each possible profile uses the same two hands in both calculations. We also use one set of blood and urine readings to calculate every ratio. This preserves the links between measurements that share an ingredient.
+We use the same albumin reading in both calculations. Every other combination shares its ingredients in the same way.
 
 The research database uses age at examination. For a visitor we average over the possible ages given the submitted readings. The calculator never asks for age.
 
@@ -431,7 +428,6 @@ We fit each multiplier separately for men and women using pairs with that measur
     t = m.terms_by_id[7074]
     idx = list(m.terms_by_id)
     r = m.model["overlap"][idx.index(53)][idx.index(7074)]
-    d = sum(v["discount"] for v in m.terms)
     add(
         19,
         f"""
@@ -451,7 +447,7 @@ For each curve we add up its squared correlations with all the curves, including
 
 {{{{plot}}}}
 
-Maximum grip keeps **{g["discount"]:.3f}** of a vote and combined grip keeps **{t["discount"]:.3f}**. The discount includes their overlap with all the other scores. The discount limits double counting. Some dependence can remain.
+Maximum grip keeps **{g["discount"]:.3f}** of a vote and combined grip keeps **{t["discount"]:.3f}**. The discount includes their overlap with all the other scores. These are starting weights. Both men’s grip curves received zero weight when we optimized repeatability in years.
 
 [How the discounts were calculated](fitting.md#shared-information)
 """,
@@ -463,35 +459,35 @@ Maximum grip keeps **{g["discount"]:.3f}** of a vote and combined grip keeps **{
         return [
             c.sexes,
             v["people"],
-            f"{meas['Individual']['values']['median'][0]:.2f}",
             f"{meas['C']['values']['median'][0]:.2f}",
-            f"{meas['C']['values']['over10'][0]:.1f}%",
+            f"{meas['Years']['values']['median'][0]:.2f}",
+            f"{meas['Years']['values']['over10'][0]:.1f}%",
         ]
 
     add(
         20,
         f"""
-If two contributions each change by one point, their sum can change by two points or stay exactly the same. The direction of each change matters. That’s why we ask all three questions together.
+Take the same test twice. A small change in mortality score might move your biological age by a few months in one part of the scale and several years in another. We want the age you see to be repeatable.
+
+Three things matter when we decide how much weight to give a biomarker.
 
 - How well each biomarker predicts mortality.
 - How much information it shares with other biomarkers.
 - How much it contributes to the instability of the entire clock.
 
-### Set the mortality requirement
+### Measure the change in years
 
-We first weighted each contribution by its own repeatability. In development that score ranked {m.constraint["target"]:.4%} of men’s and {w.constraint["target"]:.4%} of women’s comparable pairs correctly. We required the new weights to do at least as well on the same pairs.
+We had two visits for {m.visits["development"]} men and {w.visits["development"]} women in development. We scored each visit independently using the same set of tests. Each time we tried new weights, we rebuilt the [conversion to years](years.md). We converted each possible profile separately, then averaged the ages for that visit.
 
-### Keep the sum steady
+Suppose two people’s ages change by 2 and 6 years. Square those changes, average them and take the square root. That gives **√((4 + 36) / 2) = 4.47 years**. This root mean square (RMS) gives large swings more influence.
 
-We scored two visits for {m.visits["development"]} men and {w.visits["development"]} women. We divided the root mean square change by the standard deviation of scores across both visits. Simply halving every weight would halve both numbers and gain nothing.
+### Prevent an easy win
 
-We searched for weights that minimized this ratio. A weight could reach zero, as [Step 15](finalists.md) shows. It couldn’t reverse a curve. The resulting development C-indices were **{m.constraint["achieved"]:.6f}** and **{w.constraint["achieved"]:.6f}**.
+A clock that always says 50 would never change. We first built a benchmark that kept the mortality score steady. We required the new clock to do at least as well at ranking mortality and to keep at least as much variation between people’s average ages across the two visits.
 
 {{{{plot}}}}
 
-For a man with a grip of 30 kgf, we multiply the curve score by its calibration, overlap discount and stability weight, then divide by the sum of all discounts.
-
-**{m.raw(53, 30):.4f} × {g["multiplier"]:.6f} × {g["discount"]:.4f} × {g["stability_factor"]:.4f} ÷ {d:.4f} = {m.effect(53, 30):.6f}.**
+Within those limits we searched for weights that minimized RMS change in years. A weight could reach zero, as [Step 15](finalists.md) shows. It couldn’t reverse a curve. The limits apply in development. [Step 22](performance.md) shows what happened in the test samples.
 
 [Exact objective and constraints](fitting.md#repeatability) · [Paired tests and timing](full-results.md#repeat-visits)
 """,
@@ -508,7 +504,7 @@ We complete the same record up to 2,048 ways. Each possible version keeps the re
 
 The standard deviation of those totals is our estimate of uncertainty from missing readings. The more the totals spread out, the less sure we are of the full score.
 
-{table(["Fictional man", "Estimated score", "Missing-data SD"], [[label, f"{p['score']:.5f}", f"{p['sd']:.5f}"] for label, p in [("Maximum grip alone", m.hand), ("Complete profile", m.full)]])}
+{table(["Fictional man", "Estimated score", "Missing-data SD"], [[label, f"{p['score']:.5f}", f"{p['sd']:.5f}"] for label, p in [("Urine albumin alone", m.spot), ("Complete profile", m.full)]])}
 
 The last zero means that we know the score exactly. We still don’t know when this person will die.
 
@@ -535,6 +531,11 @@ The nominal 95% range covered **{masks_text(s)}**. These percentages describe th
             band(p["estimates"]["score"]),
         ]
 
+    def rms_change(c):
+        x, low, high = c.visits["timing"]["all"]["methods"]["Years"]["vs_score"]["rms_years"]
+        return f"{x:+.2f} years (95% CI {low:+.2f} to {high:+.2f})"
+
+    internal = m.perf["audit"]["deltas"]["score-score_stability"]
     unscored = sum(c.perf[k]["unscored"] for c in s.clocks for k in ("audit", "later"))
     gap = (
         "One eligible record lacked a compatible complete profile."
@@ -544,7 +545,7 @@ The nominal 95% range covered **{masks_text(s)}**. These percentages describe th
     add(
         22,
         f"""
-The score is meant to rank people by mortality risk. For each pair we need to know who died first. If we lose contact with one person while both are alive, the pair can’t settle the question.
+We can check a prediction only when we know which person in a pair died first.
 
 ### Count the comparisons we can settle
 
@@ -554,23 +555,27 @@ We kept {m.perf["audit"]["pairs"]:,} comparable pairs of men and {w.perf["audit"
 
 ### Try the score on two groups
 
-We reserved people within the contributing studies and set aside the 2015–18 US surveys as a later test. “Pool observed” is the average fraction of Step 14 biomarkers available per person. We fit the weights in development. To interpret local lab results we used other sampling units’ visible readings. We saw both sets of results during development, so both comparisons are exploratory.
+We held out participants within studies and the 2015–18 US surveys. “Pool observed” is the average share of Step 14 biomarkers measured per person. We learned weights in development and interpreted local tests using other sampling units’ readings. Both tests are exploratory because we saw the results during development.
 
 {table(["Panel", "Test", "People", "Deaths", "Pool observed", "C-index (95% CI)"], [testrow(c, k) for k in ("audit", "later") for c in s.clocks])}
 
 {{{{plot}}}}
 
-{gap} The later surveys have shorter follow-up and fewer deaths. Their C-indices describe a different group and time period.
+{gap} The later surveys had shorter follow-up and fewer deaths.
 
-**No one in either test supplied every reading.** These results apply to records with estimated contributions. Performance with every test measured is unknown.
+Optimizing years cost the men’s clock {abs(100 * internal["diff"]):.2f} C-index percentage points in the internal test. The other three [paired comparisons](full-results.md#changes-in-mortality-ranking) with the score benchmark were inconclusive.
+
+In the internal test, {m.perf["audit"]["complete"]} men and {w.perf["audit"]["complete"]} women had all the direct readings. No one in the later surveys did. These results mainly describe partial records.
 
 ### How much did the age change between visits?
 
-We compared the same tests at both visits. “Individual” weights each biomarker by its own repeatability. “Whole clock” uses the weights from [Step 20](stability.md). The two columns give median absolute changes in years. The last column shows how often the final clock moved by over ten years.
+We scored each visit independently. The two middle columns show median absolute changes in years after optimizing the mortality score or the displayed age. The last column shows the share whose displayed age moved by more than ten years with the final weights.
 
-{table(["Panel", "Retested", "Individual", "Whole clock", "Over 10 years"], [stability_row(c) for c in s.clocks])}
+{table(["Panel", "Retested", "Optimize scores", "Optimize years", "Over 10 years"], [stability_row(c) for c in s.clocks])}
 
-We estimated grip at both visits. We had no paired grip measurements alongside these blood tests. [Timing and paired intervals](full-results.md#repeat-visits)
+The paired intervals for both median changes include zero. The change in RMS, which gives larger swings more weight, was {rms_change(m)} for men and {rms_change(w)} for women.
+
+We had no joint grip and laboratory retests. The women’s clock estimated grip from the other readings. [Timing and paired intervals](full-results.md#repeat-visits)
 """,
     )
     p = m.ref["worked"][1]
@@ -628,12 +633,13 @@ def supplement(s):
                     "score-calibrated",
                     "score-overlap",
                     "score-individual",
+                    "score-score_stability",
                 ):
                     continue
                 yield [
                     c.sexes,
                     label,
-                    test.split("-")[1],
+                    test.split("-")[1].replace("score_stability", "score stability"),
                     f"{difference(b['diff'])} ({difference(b['lo'])} to {difference(b['hi'])})",
                 ]
 
@@ -686,13 +692,15 @@ Each difference is relative to the simple average, in percentage points with a p
 
 ### What differed
 
-We compared a simple average with averaging only measured terms, taking the root mean square of expected curve scores, discounting overlap alone, calibrating alone, adding the overlap discount and using either individual or whole-clock repeatability. The first and last rows use identical estimated readings. Their weights differ. The [numerical results](../studies/scoring/comparison.json) include the paired intervals.
+We compared a simple average with averaging only measured terms, taking the root mean square of expected curve scores, discounting overlap alone, calibrating alone, adding the overlap discount and weighting for repeatability of individual terms, the mortality score or biological age. The first and last rows use identical estimated readings. Their weights differ. The [numerical results](../studies/scoring/comparison.json) include the paired intervals.
 
 ### Changes in mortality ranking
 
-Our score minus the comparison score, in C-index percentage points. “Calibrated” uses only the mortality multipliers. “Overlap” adds the overlap discount. “Individual” also weights each score by its own repeatability.
+Our score minus the comparison score, in C-index percentage points. “Calibrated” uses only the mortality multipliers. “Overlap” adds the overlap discount. “Individual” weights each score by its own repeatability. “Score stability” minimizes standardized mortality-score movement. We use it as the benchmark for optimizing years. A negative difference means the final clock ranked fewer pairs correctly.
 
 {table(["Panel", "Sample", "Comparison", "Difference (95% CI)"], [r for c in s.clocks for r in deltas(c)])}
+
+Compared with optimizing mortality scores, optimizing repeatability in years reduced the men’s internal C-index. The other three paired intervals for that comparison include zero. We examined these samples while choosing the method.
 
 ### Checks on age and coverage
 
@@ -704,12 +712,18 @@ An age-only C-index of 0.50 would indicate perfect balance on that check. Age ad
 """
 
     def visits(c):
-        for period, label in (("all", "All"), ("early", "1–16 days"), ("late", "17–48 days")):
-            v = c.visits["timing"][period]
+        for period, label in (
+            ("all", "All"),
+            ("early", "1–16 days"),
+            ("late", "17–48 days"),
+            ("blood", "Blood only"),
+        ):
+            v = c.visits["blood"] if period == "blood" else c.visits["timing"][period]
             for k, method in [
                 ("Base", "Before weighting"),
                 ("Individual", "Individual"),
-                ("C", "Whole clock"),
+                ("C", "Optimize scores"),
+                ("Years", "Optimize years"),
             ]:
                 values = v["methods"][k]["values"]
 
@@ -717,18 +731,47 @@ An age-only C-index of 0.50 would indicate perfect balance on that check. Age ad
                     x, low, h = values[key]
                     return f"{x:.3f} ({low:.3f} to {h:.3f})"
 
-                yield [c.sexes, label, v["n"], method, ci("standard"), ci("median"), ci("over10")]
+                yield [
+                    c.sexes,
+                    label,
+                    v["n"],
+                    method,
+                    ci("rms_years"),
+                    ci("between_years"),
+                    ci("median"),
+                    ci("over10"),
+                    ci("standard"),
+                ]
+
+    def paired(c):
+        for key, label in (("all", "All"), ("blood", "Blood only")):
+            rows = c.visits["blood"] if key == "blood" else c.visits["timing"][key]
+            delta = rows["methods"]["Years"]["vs_score"]
+            yield [
+                c.sexes,
+                label,
+                *[
+                    f"{x:+.2f} ({lo:+.2f} to {hi:+.2f})"
+                    for x, lo, hi in (delta[k] for k in ("rms_years", "median", "over10"))
+                ],
+            ]
 
     full += f"""
 ### Repeat visits
 
 We scored the same measurements at both NHANES III visits, using only people outside weight fitting. Visits were a median of {m.visits["median_days"]:g} days apart for men and {w.visits["median_days"]:g} for women. We pooled all short intervals. The split at 16 days checks how much timing matters. It plays no part in selecting weights.
 
-{table(["Panel", "Interval", "People", "Weighting", "Movement in SD", "Median change in years", "Over 10 years (%)"], [row for c in s.clocks for row in visits(c)])}
+{table(["Panel", "Visits", "People", "Weighting", "RMS years", "Between-person SD", "Median absolute years", "Over 10 years (%)", "Score movement (SD)"], [row for c in s.clocks for row in visits(c)])}
 
-Movement is the root mean square score change divided by the standard deviation of scores across both visits. Changes in years are absolute. Each weighting uses its own reference scores and the same conversion procedure. The 95% intervals resample survey units within strata 4,000 times, with fitted weights fixed.
+RMS years is the root mean square change in displayed age. For the between-person SD we first average the two ages for each person. Score movement is the RMS change in mortality score divided by its pooled standard deviation. The blood-only check hides every other reading at both visits.
 
-We estimated missing contributions on both visits. These results cannot establish repeatability for a fully measured panel. No joint grip and laboratory retests were available. Agreement in a reconstructed grip contribution may come from stability in the other readings.
+### What changed when we optimized years?
+
+Each difference below compares the same people under both weightings. Negative differences mean smaller swings with the final clock. The 95% intervals resample survey units within strata 4,000 times, with weights and age maps fixed.
+
+{table(["Panel", "Visits", "Δ RMS years", "Δ median absolute years", "Δ over 10 years (points)"], [r for c in s.clocks for r in paired(c)])}
+
+Each weighting uses its own reference scores and the same conversion procedure. The published reference includes the test surveys, so these are checks of the fitted clocks using previously examined samples. No joint grip and laboratory retests were available. Estimated readings can move less than actual readings.
 
 [Paired changes in men](../studies/scoring/visits-men.json) · [Paired changes in women](../studies/scoring/visits-women.json) · [Weighting rule](stability.md)
 """
@@ -775,7 +818,7 @@ Use the best valid effort across hands for maximum grip and the best effort of t
 
 [Men’s calculations](men.md) · [Women’s calculations](women.md)
 """
-    fitting = """# How the calculation works
+    fitting = f"""# How the calculation works
 
 ## Calibration
 
@@ -795,11 +838,21 @@ For each curve and sex, score each visit separately. Let V be the variance of th
 
 A negative estimate gets zero weight so the curve cannot reverse. When V is zero or comparable sex-specific pairs are unavailable we substitute the median estimable R in that sex. The grip file with men did not identify sex by row. We used this fallback for both male grip terms. The women’s estimate uses 32 participants. We can check the short grip interval only. [Retest coverage](../research/selection/decisions.md#step-12-retests)
 
-For the clock, return to the coefficients before that individual adjustment. For each person with two development visits, use just the readings available on both visits. Estimate missing contributions with the calculator’s development distribution. Let X and Y be the two vectors of calibrated, overlap-discounted contributions. Let V be the covariance matrix of the pooled visits, using the population divisor, and N the average outer product of X − Y divided by two. Neither the signs of the changes nor the cross-products are discarded.
+### Two safeguards
 
-For nonnegative weights b with average one, minimize **(bᵀNb)/(bᵀVb)**. The denominator must be positive. The square root of twice this ratio gives standardized score movement. Require at least the benchmark’s age-adjusted C-index on the same development mortality pairs. This requirement does not guarantee the same ranking in another sample.
+We first fit a benchmark to the calibrated, overlap-discounted terms. COBYLA starts at the individual factors and minimizes the mean squared change in mortality score divided by twice its pooled variance. It must match or exceed the individual model’s age-adjusted development C-index.
 
-We start the constrained search at the individual weights and keep the best feasible solution found by COBYLA. This local search cannot establish a global minimum. We multiply each starting coefficient by its fitted b once. A zero removes its direct contribution. We keep the full denominator and the reconstruction inputs fixed. [Fitting code](../lwc/stability.py) · [Retest scoring](../lwc/visit_scores.py) · [Training and validation](../studies/scoring/reproduce.md)
+We start the years search from those benchmark weights. At each trial we score each visit from the same available tests, taking no information from the other visit’s values. We rebuild the [age map](years.md) using US survey participants in development and the reference-only 18–19-year-olds. We exclude both test groups. For each visit we convert all 2,048 possible scores to years and average them.
+
+Write A and B for the resulting ages on the two visits. Minimize **√mean((A − B)²)**. The population SD of **(A + B) / 2** across people must reach the benchmark’s SD. The C-index on the original development mortality pairs must reach the benchmark’s achieved C-index. Neither constraint applies to the held-out results.
+
+{table(["Development", "Visit pairs", "Reference people", "RMS years", "Between-person SD", "C-index"], [[c.sexes, c.constraint["visits"], f"{c.constraint['reference_n']:,}", *[f"{c.constraint[k]:.{n}f} → {c.constraint[j]:.{n}f}" for k, j, n in (("original", "optimized", 4), ("spread_target", "spread", 4), ("target", "achieved", 8))]] for c in s.clocks])}
+
+Both searches allow zero weights, forbid negative weights and normalize the factors to mean one. The SLSQP search uses approximate derivatives to propose weights. We check the fitted solution after removing numerical residue at zero, using the full empirical age lookup and exact concordance. The men’s search reached its evaluation budget. Both solutions are local and a better feasible fit may exist.
+
+We multiply each original coefficient by its final factor once, keeping the denominator and all reconstruction inputs. After fixing the weights we apply the full reference protocol, including the test surveys. This can change the ages and their spread. The results above refer to the development map.
+
+[Score benchmark](../lwc/stability.py) · [Optimization in years](../lwc/year_stability.py) · [Repeat visits](../lwc/visit_scores.py) · [Reproduction details](../studies/scoring/reproduce.md)
 
 ## Partial records
 
@@ -829,7 +882,7 @@ At ages 18–19 the median reading was {m.ref["checks"]["young"]["median"]:.1f} 
 
 **Older adults.** The conversion projects beyond age 79. It assumes the median score continues rising at the same rate. Extreme readings can move a result far beyond observed ages.
 
-**Partial records.** Estimates tend toward typical values. Adding a test can change your result even if your health is unchanged. The uncertainty shown covers missing measurements only. The calculation has no validation on complete panels, in pregnancy, or as an individual treatment goal.
+**Partial records.** Estimates tend toward typical values. Adding a test can change your result even if your health is unchanged. The uncertainty shown covers missing measurements only. The test samples included very few complete records. We have no validation in pregnancy or as an individual treatment goal.
 
 [Study performance](performance.md) · [Missing readings](risk-curves.md)
 """

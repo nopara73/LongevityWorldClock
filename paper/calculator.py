@@ -45,6 +45,8 @@ def payload(s):
             scale=c.model["scale"],
             example=c.values,
             observed=c.perf["audit"]["observed"],
+            complete=c.perf["audit"]["complete"],
+            tested=c.perf["audit"]["n"],
             c=c.perf["audit"]["estimates"]["score"],
         )
     return data

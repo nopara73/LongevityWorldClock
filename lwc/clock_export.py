@@ -22,6 +22,7 @@ ESTIMATORS = {
     "15": "calibrated",
     "17": "overlap",
     "18": "individual",
+    "19": "score_stability",
     "16": "score",
 }
 
@@ -193,7 +194,7 @@ def finalists(weights):
 def publish(out, *, equations_only=False):
     weights = read_json(BASELINE / "weights.json")
     weights["method"] = (
-        "Measured-pair calibration, overlap discount and constrained whole-score repeatability"
+        "Measured-pair calibration, overlap discount and constrained repeatability in years"
     )
     weights["sha256"] = {name: sha256(SEL / name) for name in weights["sha256"]}
     for sex in (1, 2):

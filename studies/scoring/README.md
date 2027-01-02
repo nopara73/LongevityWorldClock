@@ -1,6 +1,6 @@
 # Combining the mortality curves
 
-Both equations use **calibration, a redundancy discount and whole-clock repeatability weights**. [Compare the scores](../../docs/model.md) · [Reproduce the scores](reproduce.md)
+Both equations use **calibration, a redundancy discount and repeatability weights in biological years**. [Compare the scores](../../docs/model.md) · [Reproduce the scores](reproduce.md)
 
 ### Put the curves on a common scale
 
@@ -31,7 +31,17 @@ $$
 S = \frac{\sum_i b_i d_i w_i f_i}{\sum_i d_i}.
 $$
 
-Minimize the ratio of mean squared change between visits to twice the variance across both visits. Require nonnegative factors averaging one and at least the benchmark’s development C-index. Keep the denominator over all eligible curves. The [positive terms](finalists.json) give the lists at Step 15. A zero factor removes a direct contribution. The measurement can still help estimate missing readings.
+First find a score benchmark that minimizes the ratio of mean squared change between visits to twice the variance across both visits, while matching or improving the individual benchmark’s development C-index. Keep weights nonnegative with mean one. Keep the denominator over all eligible curves.
+
+For each new set of weights, compute a development age map from the research profiles. Score each visit independently using the same available tests. Convert each possible profile separately and average those ages. Call the two ages for participant $j$ $A_j$ and $B_j$. The final [years fit](../../lwc/year_stability.py) minimizes
+
+$$
+\sqrt{\frac{1}{n}\sum_j(A_j-B_j)^2}.
+$$
+
+Require at least the score benchmark’s achieved mortality C-index on the same development pairs. To preserve variation between people, also require at least its population standard deviation of $(A_j+B_j)/2$ across participants. The [training comparison](../../docs/fitting.md#two-safeguards) excludes the internal test and later surveys from both the fit and the age map. After fixing the weights, rebuild the ordinary age reference using the full eligible sample. Score a single visit without any prior reading.
+
+The [positive terms](finalists.json) give the lists at Step 15. A zero factor removes a direct contribution. The measurement can still help estimate missing readings.
 
 The [recorded weights](weights.json) include calibration, the normalized discount and the stability factor. See [paired differences and confidence intervals](../../docs/full-results.md) and the full training and fold counts for [men](calibration-men.json) and [women](calibration-women.json).
 

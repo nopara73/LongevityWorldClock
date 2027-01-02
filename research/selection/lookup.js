@@ -362,7 +362,7 @@ function exitReason(a) {
     if (guide.steps.length===15 && a.stage>=15)
         return a.stage===16
             ? "The clock uses this curve with a coefficient of " + fmt(a.coefficient) + "."
-            : "The repeatability fit gave this curve zero weight. " + (a.uses ? "An input still contributes to another term." : "The reading can help estimate missing results.");
+            : "Optimizing repeatability in years gave this curve zero weight. " + (a.uses ? "An input still contributes to another term." : "The reading can help estimate missing results.");
     if (a.stage === 15)
         return (
             "Passed all 14 steps" +

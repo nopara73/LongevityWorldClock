@@ -56,7 +56,7 @@ def scales(root, p, s, fit, w, names):
         f = f.sort_values(["age", "score"], kind="stable")
         ref = Reference.fit(f, draws[people.index.get_indexer(f.index)])
         scale = ref.export()
-        if name == "C":
+        if name == "Years":
             expected = Scale(**read_json(out / f"reference-{s}.json")["scale"])
             np.testing.assert_allclose(scale.slope, expected.slope, atol=1e-11)
             pts = np.r_[np.percentile(draws, np.linspace(0, 100, 1001)), 0.0, draws.max() * 1.5]
@@ -78,7 +78,10 @@ def metrics(x, y, a, b, w):
     m = w / w.sum(1, keepdims=True)
     spread = np.sqrt(np.maximum(0, m @ ((x * x + y * y) / 2) - (m @ ((x + y) / 2)) ** 2))
     z = np.sqrt(m @ (x - y) ** 2) / spread
+    average = (a + b) / 2
     return dict(
+        rms_years=np.sqrt(m @ (d * d)),
+        between_years=np.sqrt(np.maximum(0, m @ (average * average) - (m @ average) ** 2)),
         median=med(d, w),
         over10=100 * (m @ (d > 10)),
         standard=z,
@@ -93,12 +96,14 @@ def interval(v):
     return [float(v[0]), *np.percentile(v[1:], [2.5, 97.5]).tolist()]
 
 
-def visits(db, root, s, w, names, maps):
-    folder = root / f"visits{s}"
+def visits(db, root, s, w, names, maps, *, blood_only=False):
+    folder = root / (f"blood{s}" if blood_only else f"visits{s}")
     g = pd.read_parquet(folder / "people.parquet")
     d = np.load(folder / "visits.npz")
     index = np.flatnonzero(g.partition.eq("audit").to_numpy())
     g = g.iloc[index].copy()
+    if not g.index.is_unique or not g.days.between(1, 48).all():
+        raise ValueError("Invalid or missing retest timing")
     means = d["parts"][:, index] @ w.T
     ref = np.empty_like(means)
     for v in (0, 1):
@@ -123,7 +128,10 @@ def visits(db, root, s, w, names, maps):
     units, boot = multipliers(universe, 20270101, 4000)
     ids = pd.Series(units, index=universe.index)
     out = {}
-    for period, mask in [("all", g.days > 0), ("early", g.days <= 16), ("late", g.days > 16)]:
+    periods = [("all", g.days > 0)]
+    if not blood_only:
+        periods.extend([("early", g.days <= 16), ("late", g.days > 16)])
+    for period, mask in periods:
         weight = boot[:, ids.loc[g[mask].index].values]
         ok = weight.sum(1) > 0
         r = {
@@ -136,11 +144,14 @@ def visits(db, root, s, w, names, maps):
         for name, row in r.items():
             vals = {label: interval(val) for label, val in row.items()}
             diff = {label: interval(val - r["Individual"][label]) for label, val in row.items()}
-            result[name] = dict(values=vals, vs_individual=diff)
+            vs_score = {label: interval(val - r["C"][label]) for label, val in row.items()}
+            result[name] = dict(values=vals, vs_individual=diff, vs_score=vs_score)
             print(
                 name, *[round(vals[k][0], 5) for k in ["median", "over10", "standard"]], flush=True
             )
         out[period] = dict(n=n, replicates=int(ok.sum() - 1), methods=result)
+    if blood_only:
+        return out["all"]
     return dict(
         development=int(
             (pd.read_parquet(folder / "people.parquet").partition == "development").sum()
@@ -157,19 +168,24 @@ def visits(db, root, s, w, names, maps):
 
 
 def run(db, out, s):
+    from .visit_scores import prepare
+
     fit = read_json(out / f"fit-{s}.json")
-    p, _, keys = records(db, s)
-    names = ["Base", "Individual", "C"]
+    p, v, keys = records(db, s)
+    names = ["Base", "Individual", "C", "Years"]
     w = np.array(
         [
             np.ones(len(keys)),
             np.array(fit["individual_coefficients"]) / fit["base_coefficients"],
+            fit["constraint"]["score_weights"],
             fit["stability"],
         ]
     )
     assert fit["metrics"] == keys
     maps = scales(out, p, s, fit, w, names)
     summary = visits(db, out, s, w, names, maps)
+    prepare(out, s, p, v, keys, fit, blood_only=True)
+    summary["blood"] = visits(db, out, s, w, names, maps, blood_only=True)
     save(out / f"visits-{s}.json", dict(metrics=keys, **summary))
 
 

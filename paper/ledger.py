@@ -35,7 +35,7 @@ def criteria(study, *, selection=False, finalists=None):
         name, slug = STAGES[14]
         rows[-1] += f"\n| [15. {name}]({slug}.md) | {men} | {women} | {total} |"
         rows.append(
-            "Step 15 shows the positive weights from [Step 20](stability.md). We fitted the weights once on all Step 14 survivors."
+            "Step 15 lists the biomarkers that received positive weight when we optimized repeatability in years in [Step 20](stability.md). Every Step 14 survivor entered that calculation."
         )
     if selection:
         rows.append(

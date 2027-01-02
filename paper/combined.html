@@ -74,8 +74,8 @@ function choose(next){
    el('inputs').append(group);
  }
  el('curve').replaceChildren(...model.terms.filter(t=>t.final_coefficient).map(t=>new Option(t.name,t.metric)));
- el('curve').value=53;el('explore').open=innerWidth>860;
- const c=model.c;el('study').textContent='Internal test C-index '+c.c.toFixed(3)+' (95% interval '+c.lo.toFixed(3)+'–'+c.hi.toFixed(3)+'). No complete panels were available.';
+ el('curve').selectedIndex=0;el('explore').open=innerWidth>860;
+ const c=model.c;el('study').textContent='Internal test C-index '+c.c.toFixed(3)+' (95% interval '+c.lo.toFixed(3)+'–'+c.hi.toFixed(3)+'). '+model.complete.toLocaleString('en-US')+' of '+model.tested.toLocaleString('en-US')+' records had all direct inputs.';
  update();
 }
 function plot(){

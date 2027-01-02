@@ -80,6 +80,18 @@ def validate(db, out, sex, stages=("later", "audit")):
     validate_panel(p, v, keys, out, sex, stages)
 
 
+def coverage(observed, coef):
+    """Distinguish fully observed equations from the larger Step 14 pool."""
+    active = observed.iloc[:, np.asarray(coef) > 0]
+    if not len(active.columns):
+        raise ValueError("No active terms")
+    return dict(
+        complete=int(active.all(axis=1).sum()),
+        pool_complete=int(observed.all(axis=1).sum()),
+        direct_observed=float(active.mean().mean()),
+    )
+
+
 def validate_panel(p, v, keys, out, sex, stages=("later", "audit")):
     from studies.reconstruction.frozen import instrument
     from studies.reconstruction.validation import published
@@ -93,9 +105,7 @@ def validate_panel(p, v, keys, out, sex, stages=("later", "audit")):
     train = f[f.partition.eq("development")]
     assert fit["training"] == len(train)
     adjust = AgeBalance.fit(train)
-    report = dict(
-        waves=fit["waves"], complete=int(v.loc[train.index, keys].notna().all(axis=1).sum())
-    )
+    report = dict(waves=fit["waves"], **coverage(v.loc[train.index, keys].notna(), coef))
     for stage in stages:
         g = f[f.partition.eq(stage)]
         assert g.index.equals(p[p.index.isin(g.index)].index)
@@ -116,6 +126,7 @@ def validate_panel(p, v, keys, out, sex, stages=("later", "audit")):
             rms=np.sqrt((q * q).mean(1)),
             discount=q @ discount,
             individual=q @ fit["individual_coefficients"],
+            score_stability=(q * fit["base_coefficients"]) @ fit["constraint"]["score_weights"],
             overlap=q @ fit["base_coefficients"],
             baseline=published(
                 previous, v.reindex(index=g.index, columns=previous_keys).to_numpy()
@@ -134,6 +145,8 @@ def validate_panel(p, v, keys, out, sex, stages=("later", "audit")):
                 ("score", "calibrated"),
                 ("score", "baseline"),
                 ("score", "individual"),
+                ("score", "score_stability"),
+                ("score_stability", "mean"),
                 ("score", "overlap"),
                 ("overlap", "mean"),
                 ("individual", "mean"),
@@ -142,8 +155,13 @@ def validate_panel(p, v, keys, out, sex, stages=("later", "audit")):
             adjustment=adjust,
         )
         observed = v.loc[g.index, keys].notna()
+        complete = observed.iloc[:, coef > 0].all(axis=1).to_numpy()
+        if complete.any():
+            np.testing.assert_allclose(
+                np.nanstd(data["scores"][ok][complete], axis=1), 0, atol=1e-10
+            )
         test.update(
-            complete=int(observed.all(axis=1).sum()),
+            **coverage(observed, coef),
             observed=float(observed.mean().mean()),
             attempted=len(ok),
             unscored=int((~ok).sum()),
@@ -222,7 +240,7 @@ def reveal_panel(p, v, keys, out, sex, stage):
         attempted=len(ok),
         n=int(ok.sum()),
         hidden=int(hidden[ok].sum()),
-        complete=int(x[keys].notna().all(axis=1).sum()),
+        **coverage(x[keys].notna(), coef),
         coverage_95_pct=100 * result["coverage"],
         sd=np.nanstd(raw, axis=1).mean(),
         **result,

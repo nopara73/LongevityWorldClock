@@ -1,4 +1,4 @@
-"""Whole-score agreement at the individual-weighting development concordance.
+"""Fit the score-stability benchmark, then optimize displayed years.
 
 All quantities passed to fit() come from development participants only.
 A native accumulator reproduces the original candidate search. Always
@@ -28,6 +28,13 @@ def apply(fit, weights, training):
         raise ValueError("Invalid whole-score weights")
     if training["achieved"] < training["target"]:
         raise ValueError("Mortality constraint failed")
+    if "score_constraint" in training:
+        if training["spread"] < training["spread_target"]:
+            raise ValueError("Between-person spread constraint failed")
+        if training["optimized"] > training["original"]:
+            raise ValueError("Repeatability in years deteriorated")
+        if training["target"] != training["score_constraint"]["achieved"]:
+            raise ValueError("Mortality floor must match the score benchmark")
     d = 1 / (np.asarray(fit["overlap"]) ** 2).sum(1)
     base = np.asarray(fit["base_coefficients"])
     np.testing.assert_allclose(
@@ -135,7 +142,7 @@ def solve(c, n, ps, q, start, attempted):
     )
 
 
-def fit(fit_data, people, visits, frame, estimates):
+def development(fit_data, people, visits, frame, estimates):
     if not frame.partition.eq("development").all():
         raise ValueError("Nondevelopment mortality data")
     keys = fit_data["metrics"]
@@ -150,14 +157,17 @@ def fit(fit_data, people, visits, frame, estimates):
     ps = pairs(frame[ok], weighted=False, adjustment=AgeBalance.fit(frame))
     start = np.array(fit_data["coefficients"]) / fit_data["base_coefficients"]
     np.testing.assert_allclose(start, np.asarray(fit_data["repeatability"]) / fit_data["scale_r"])
-    w, info = solve(c, n, ps, estimates[ok], start, len(frame))
-    return w, info
+    return c, n, ps, estimates[ok], start, len(frame)
 
 
-def fit_files(out, sex, frame, estimates, people, visits):
+def fit_files(out, sex, frame, estimates, people, visits, population):
+    from .year_stability import optimize
+
     files = [out / f"{name}-{sex}.json" for name in ("calibration", "fit")]
     full, small = [read_json(path) for path in files]
-    w, info = fit(full, people, visits, frame, estimates)
+    c, n, ps, q, start, attempted = development(full, people, visits, frame, estimates)
+    benchmark, previous = solve(c, n, ps, q, start, attempted)
+    w, info = optimize(out, sex, population, full, people, visits, ps, q, benchmark, previous)
     for row, path in zip([full, small], files, strict=True):
         apply(row, w, info)
         save(path, row)

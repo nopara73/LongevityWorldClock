@@ -80,6 +80,73 @@ def test_whole_clock_instability_uses_joint_changes_and_applies_once():
         apply(fit, [0.0, 2.0], dict(achieved=0.61, target=0.61))
 
 
+def test_years_fit_rebuilds_the_age_reference_for_each_candidate():
+    import pandas as pd
+
+    from lwc.year_stability import AgeObjective, canonical, statistics, training_population
+
+    age = np.repeat(np.arange(18, 80), 1 + np.arange(62) % 3)
+    p = pd.DataFrame(
+        dict(
+            age=age,
+            sex=1,
+            wave="III",
+            w=37.0,
+            partition=np.where(age < 20, "reference", "development"),
+        )
+    )
+    audit = p.assign(partition="audit")
+    later = p.assign(wave="I", partition="later")
+    pop = training_population(pd.concat([p, audit, later], ignore_index=True))
+    np.testing.assert_array_equal(pop.index, p.index)
+    assert pop.w.eq(1).all()
+
+    rng = np.random.default_rng(9332)
+    reference = rng.uniform(0, 0.07, (len(p), 16, 2)) + age[:, None, None] * [0.003, 0.005]
+    visits = rng.uniform(0.01, 0.55, (2, 10, 24, 2))
+    target = AgeObjective(pop, reference, visits)
+    results = []
+    for w in ([1.0, 1.0], [1.8, 0.2]):
+        yy, _, grad = target.evaluate(np.array(w))
+        assert np.isfinite(grad).all()
+        np.testing.assert_allclose(yy, target.verify(w), atol=1e-6, rtol=0)
+        rms, spread = statistics(yy)
+        assert rms == pytest.approx(np.sqrt(np.mean((yy[0] - yy[1]) ** 2)))
+        assert spread == pytest.approx(np.std((yy[0] + yy[1]) / 2))
+        np.testing.assert_array_equal(statistics(yy), statistics(yy[::-1]))
+        results.append(yy)
+    assert not np.allclose(*results)
+    w = canonical([np.finfo(float).eps, 1.0e-8, 2.0])
+    assert w[0] == 0 and w[1] > 0 and w.mean() == pytest.approx(1)
+
+
+def test_years_fit_requires_both_benchmark_floors_and_direct_coverage():
+    import pandas as pd
+
+    from lwc.clock_results import coverage
+    from lwc.stability import apply
+
+    info = dict(
+        original=9,
+        optimized=8,
+        target=0.64,
+        achieved=0.65,
+        score_constraint=dict(achieved=0.64),
+        spread=30,
+        spread_target=30,
+    )
+    for change, cause in [
+        ({"spread": 29}, "spread"),
+        ({"target": 0.63}, "floor"),
+        ({"optimized": 9.1}, "deteriorated"),
+        ({"achieved": 0.63}, "Mortality"),
+    ]:
+        with pytest.raises(ValueError, match=cause):
+            apply(dict(metrics=[1, 2]), [0.0, 2.0], info | change)
+    seen = pd.DataFrame([[True, False], [True, True], [False, True]])
+    assert coverage(seen, [1.0, 0.0]) == dict(complete=2, pool_complete=1, direct_observed=2 / 3)
+
+
 def test_calibration_needs_two_real_readings():
     # For the observed unit gap, the weighted odds are 3:1. No choice of
     # imputation for the third person may influence that slope.
@@ -114,11 +181,11 @@ def test_partial_reference_preserves_participant_mass_and_exact_half():
 @pytest.mark.parametrize("side", SIDES)
 def test_partial_score_averages_possible_contributions(side):
     model = instrument(side)
-    # A single real test supplies one term. Compute all the others independently
+    # Grip contributes directly only in women. Compute the other terms independently
     # of the calculator's conditional solver and its uncertainty simulations.
     value = example(model)["grip"]
     result = score(model, {"grip": value})
-    assert result["profiles"] > 0 and result["known"] == 1
+    assert result["profiles"] > 0 and result["known"] == int(side == "women")
     assert result["year_range"][0] < result["years"] < result["year_range"][1]
     assert result["score_range"][0] < result["score"] < result["score_range"][1]
     assert result == score(model, {"grip": value}, draws=100)
@@ -153,14 +220,14 @@ def test_single_formula_for_partial_and_full_records(sex, side):
     assert panel["ids"] == [t["metric"] for t in model["terms"]]
     full = score(model, row)
     assert full["known"] == len(panel["scored"]) and full["sd"] == 0
-    assert len(panel["score_fields"]) == 43
+    assert len(panel["score_fields"]) == (36 if sex == 1 else 42)
     direct = score(model, {k: row[k] for k in panel["score_fields"]})
     assert direct["years"] == full["years"] and direct["sd"] == 0
     assert direct["score"] == full["score"]
     assert panel["scored"] == [t["metric"] for t in model["terms"] if t["final_coefficient"] > 0]
     assert sum(full["contributions"]) == pytest.approx(full["score"])
     part = score(model, {"grip": row["grip"]}, draws=512)
-    assert part["known"] == 1 and part["sd"] > 0
+    assert part["known"] == int(sex == 2) and part["sd"] > 0
     i = panel["ids"].index(53)
     assert part["contributions"][i] == full["contributions"][i]
     t = model["terms"][i]
@@ -240,7 +307,12 @@ def test_reader_follows_the_same_comparison_as_the_equations():
     assert "#step-15/kept) remain." in doc
     assert doc.count("If your health hasn’t changed, your biological age shouldn’t either.") == 1
     assert "the same test twice. [103 biomarkers](" in doc
-    assert s.finalists["count"] == [44, 45, 54]
+    assert s.finalists["count"] == [36, 43, 54]
+    for c in s.clocks:
+        for metric in ("original", "optimized"):
+            assert f"{c.constraint[metric]:.2f} yr" in pages["docs/assets/step-20.svg"]
+    assert "%" not in pages["docs/assets/step-20.svg"]
+    assert "50%" in pages["docs/assets/step-16.svg"]
     assert "Reading order" not in pages["docs/full-results.md"]
     for c in s.clocks:
         for key in ("audit", "later"):
@@ -251,7 +323,7 @@ def test_reader_follows_the_same_comparison_as_the_equations():
         assert body.startswith("# " + title + "\n")
         assert f"assets/step-{i}.svg" in body
         assert f"{i}. [{title}](docs/{slug}.md)\n" in doc
-    assert {i for i, _ in METHODS} == {1, 3, 4, 12, 15, 16, 17, 18}
+    assert {i for i, _ in METHODS} == {1, 3, 4, 12, 15, 16, 17, 18, 19}
     for name, *values in s.methods():
         assert name in pages["docs/model.md"]
         assert " | ".join(values) in pages["docs/model.md"]
@@ -276,13 +348,14 @@ def test_reader_follows_the_same_comparison_as_the_equations():
         tools = [icon for icon, _ in rows]
         assert tools == sorted(tools, key=order.index)
         icons = dict(zip(keys, tools, strict=True))
-        assert icons["arm"] == "📏" and icons["triceps"] == "🗜️"
+        assert icons["hip"] == "📏" and icons["triceps"] == "🗜️"
+        assert ("arm" in icons) == (clock.side == "women")
         assert icons["urine_albumin"] == icons["urine_creatinine"] == "🧪"
         assert "Mid-arm muscle circumference" not in display
-        assert "Mid-arm muscle circumference" in equation
-        # Freeze the original constrained solution at full precision.
+        assert ("skinfold-corrected" in equation) == (clock.side == "women")
+        # Keep both the score benchmark and the new years fit at full precision.
         digest = hashlib.sha256(
-            np.asarray([t["stability_factor"] for t in clock.terms], dtype="<f8").tobytes()
+            np.asarray(clock.constraint["score_weights"], dtype="<f8").tobytes()
         ).hexdigest()
         assert (
             digest
@@ -291,7 +364,26 @@ def test_reader_follows_the_same_comparison_as_the_equations():
                 "women": "6d727b26aa3bad7252913c8834b21f8e3120901094e6a3796bd568d0663d7627",
             }[clock.side]
         )
-        assert clock.constraint["achieved"] >= clock.constraint["target"]
+        current = hashlib.sha256(
+            np.asarray([t["stability_factor"] for t in clock.terms], dtype="<f8").tobytes()
+        ).hexdigest()
+        assert (
+            current
+            == {
+                "men": "11003b59a323a3c6c7fe5ba050be1148e8e773ccbe390714a6eb1644eefce565",
+                "women": "68d838e338477f353dc7554cd54b89c3a147933e16a7debbd4a0decf963b8e01",
+            }[clock.side]
+        )
+        limits = clock.constraint
+        assert limits["achieved"] >= limits["target"] == limits["score_constraint"]["achieved"]
+        assert limits["spread"] >= limits["spread_target"]
+        assert limits["optimized"] < limits["original"]
+        assert clock.perf["audit"]["complete"] == (35 if clock.side == "men" else 0)
+        assert clock.visits["blood"]["n"] == (175 if clock.side == "men" else 209)
+        assert (
+            clock.visits["timing"]["early"]["n"] + clock.visits["timing"]["late"]["n"]
+            == clock.visits["people"]
+        )
         for term in clock.direct:
             assert f"| {term['calibration_pairs']:,} | {term['multiplier']:.7g} |" in equation
 
@@ -304,7 +396,7 @@ def test_default_command_scores_a_partial_record(tmp_path):
         [sys.executable, "-m", "lwc.score", "--sex", "men", "--input", str(path)], text=True
     )
     result = json.loads(output)
-    assert result["known"] == 2
+    assert result["known"] == 0 and result["sd"] > 0
     expected = score(instrument("men"), profile)
     assert result["score"] == pytest.approx(expected["score"])
     assert result["years"] == pytest.approx(expected["years"])

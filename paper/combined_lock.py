@@ -12,6 +12,7 @@ NUMERICAL = (
     "lwc/production",
     "lwc/repeatability",
     "lwc/stability",
+    "lwc/year_stability",
     "lwc/visit_scores",
     "lwc/visit_audit",
     "lwc/profiles/retests:qualified",
@@ -68,7 +69,16 @@ def projection(selection, sex):
     if sorted(ids) != [v["metric"] for v in eligible(SIDES[sex - 1])]:
         raise ValueError("Steps 12 to 14 do not reproduce the exact terms")
     direct = [t["metric"] for t in eligible(SIDES[sex - 1]) if t["final_coefficient"] > 0]
-    return {"ids": sorted(ids), "fields": bill(ids), "scored": direct, "score_fields": bill(direct)}
+    from .explorer import input_groups
+
+    fields = bill(ids)
+    return {
+        "ids": sorted(ids),
+        "fields": fields,
+        "scored": direct,
+        "score_fields": bill(direct),
+        "blood_fields": input_groups(fields)["blood"],
+    }
 
 
 def manifest():
