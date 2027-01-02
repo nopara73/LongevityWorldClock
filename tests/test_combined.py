@@ -238,6 +238,8 @@ def test_reader_follows_the_same_comparison_as_the_equations():
         in doc
     )
     assert "#step-15/kept) remain." in doc
+    assert doc.count("If your health hasn’t changed, your biological age shouldn’t either.") == 1
+    assert "the same test twice. [103 biomarkers](" in doc
     assert s.finalists["count"] == [44, 45, 54]
     assert "Reading order" not in pages["docs/full-results.md"]
     for c in s.clocks:

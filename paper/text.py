@@ -155,7 +155,11 @@ def readme(info, study, *, guide_site=None, steps_list=STEPS):
             descriptions[12],
         )
     if guide_site and len(steps_list) == 23:
-        descriptions[15] = "If your health hasn’t changed, your biological age shouldn’t either."
+        descriptions[15] = descriptions[12]
+        descriptions[12] = (
+            "To find out how much a reading varies from day to day, "
+            "we need people who took the same test twice."
+        )
     if guide_site:
         descriptions[14] = (
             "A better score shouldn’t come from going against a recommendation or losing physical capacity. We check each biomarker and every input in its formula."
