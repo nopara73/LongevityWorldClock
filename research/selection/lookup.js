@@ -92,9 +92,10 @@ const shortSteps = [
     "Recommended use",
     "Systematic review",
     "Linked data",
+    "Retest data",
     "Mortality",
     "Recommendations",
-    "Repeatability",
+    "Clock repeatability",
 ];
 const words = (s) =>
     s
@@ -254,7 +255,7 @@ function stops(id) {
     return [rawIndex.get(+k)[5].length || refs.length ? -1 : 2];
 }
 function outcome(s) {
-    return s === 15
+    return s === guide.steps.length + 1
         ? "Finalist"
         : s === 0
           ? "Mixed decisions"
@@ -341,12 +342,12 @@ function noteHTML(id) {
     return esc(note[0]) + " " + urls(note);
 }
 function exitReason(a) {
-    if (a.stage === 11) return esc(a.gap);
-    if (a.stage === 12)
+    if (a.stage <= 12) return esc(a.gap);
+    if (a.stage === 13)
         return a.q == null
             ? esc(a.gap || a.reason)
             : `The evidence fell short after correcting for multiple tests (adjusted p = ${fmt(a.q)}, required ≤ 0.05).`;
-    if (a.stage === 13)
+    if (a.stage === 14)
         return (
             esc(a.reason) +
             " " +
@@ -358,18 +359,17 @@ function exitReason(a) {
                     .slice(0, 1),
             ])
         );
+    if (guide.steps.length===15 && a.stage>=15)
+        return a.stage===16
+            ? "The clock uses this curve with a coefficient of " + fmt(a.coefficient) + "."
+            : "The repeatability fit gave this curve zero weight. " + (a.uses ? "An input still contributes to another term." : "The reading can help estimate missing results.");
     if (a.stage === 15)
         return (
             "Passed all 14 steps" +
-            (a.parts?.length ? ", including repeatability of " + esc(a.parts.join(", ")) : "") +
+            (a.parts?.length ? ", including retest data for " + esc(a.parts.join(", ")) : "") +
             "."
         );
-    return {
-        inputs: "Failed the repeatability check for " + esc(a.blocked.join(", ")) + ".",
-        below: "The first reading did no better than the population median at predicting the next reading.",
-        insufficient: "The improvement over the population median was statistically inconclusive.",
-        untested: "No comparable repeat measurements were available.",
-    }[a.decision];
+    throw new Error("Unexpected decision");
 }
 function rail(stop, label) {
     return `<div class="rail">${label ? `<span>${label}</span>` : ""}${guide.steps
@@ -389,7 +389,7 @@ function journey(k) {
         ? r.sexes
               .map(
                   (a, i) =>
-                      `<div class="finding"><b class="${a.stage === 15 ? "good" : ""}">${i ? "Women" : "Men"} · ${outcome(a.stage)}${a.stage === 15 ? "" : " · " + shortSteps[a.stage]}</b><div>${exitReason(a)}</div></div>`,
+                      `<div class="finding"><b class="${a.stage > guide.steps.length ? "good" : ""}">${i ? "Women" : "Men"} · ${outcome(a.stage)}${a.stage > guide.steps.length ? "" : " · " + shortSteps[a.stage]}</b><div>${exitReason(a)}</div></div>`,
               )
               .join("")
         : `<div class="finding"><b>${outcome(result[0])} · ${shortSteps[result[0]]}</b><div>${noteHTML(trail.at(-1))}</div></div>`;
@@ -407,7 +407,7 @@ function journey(k) {
             b.setAttribute("aria-pressed", String(!close && +b.dataset.step === j && !b.disabled));
         detail.hidden = close;
         if (close) return;
-        const sharedRetest = j === 14 && r.sexes.every((a) => a.stage >= 14);
+        const sharedRetest = j === 12 && r.sexes.every((a) => a.stage >= 12);
         const text =
             j === 1
                 ? `<a href="#raw${first}">${esc(rawIndex.get(first)[1])}</a> · ${esc(sourceFor.get(first))}`
@@ -421,12 +421,12 @@ function journey(k) {
                                     : a.stage === j
                                       ? exitReason(a)
                                       : j === 12
-                                        ? "Adjusted p = " + fmt(a.q) + " after testing all biomarkers."
+                                        ? num(a.pairs) + " retest pairs." + (a.parts.length ? " Retests also available for " + esc(a.parts.join(", ")) + "." : "")
                                         : j === 13
-                                          ? esc(a.reason)
-                                          : `${a.reduction != null ? "Using the first reading reduced the average prediction error by " + (100 * a.reduction).toFixed(1) + "%" : "Repeatability confirmed"}${a.pairs ? " in " + num(a.pairs) + " pooled pairs" : ""}${a.repeatQ != null ? " (adjusted p = " + fmt(a.repeatQ) + ")" : ""}.`;
+                                          ? "Adjusted p = " + fmt(a.q) + " after testing multiple biomarkers."
+                                          : j===15 ? exitReason(a) : esc(a.reason);
                             if (sharedRetest && i) return "";
-                            return `<div><strong>${sharedRetest ? "Both sexes pooled" : i ? "Women" : "Men"}</strong> · ${msg}</div>`;
+                            return `<div><strong>${sharedRetest ? "Retest data" : i ? "Women" : "Men"}</strong> · ${msg}</div>`;
                         })
                         .join("");
         detail.innerHTML = `<a href="${chapter(j)}" target="_blank" rel="noreferrer">${j}. ${esc(guide.steps[j - 1][0])} ↗</a><div>${text}</div>`;

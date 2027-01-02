@@ -4,7 +4,7 @@ The [workflow](../.github/workflows/paper.yml) tests contributions on pull reque
 
 ## Publishing the screening study
 
-The [screening decisions](../research/selection/README.md) cover Steps 1–14. Actions verifies the [individual results](../research/selection/results.json) and checks every term and ingredient in the two clocks. The interactive guide at `research/` and `curves/` includes the biomarker paths and links to Steps 15–21.
+The [screening decisions](../research/selection/README.md) cover Steps 1–14. Actions verifies the [individual results](../research/selection/results.json) and checks every term and ingredient in the two clocks. The interactive guide at `research/` and `curves/` follows each biomarker through the [positive-weight selection](../studies/scoring/finalists.json) at Step 15 and links to Steps 16–23.
 
 The [mortality supplement](../research/release.json) preserves the earlier association analyses. The deployment retains each archived supplement at `screening/<tag>/`. Use the interactive guide for current selection decisions.
 

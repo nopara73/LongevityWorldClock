@@ -1,12 +1,12 @@
 # Combining the mortality curves
 
-Both equations use **independent calibration followed by a redundancy discount**. [Compare the scores](../../docs/model.md) · [Reproduce the scores](reproduce.md)
+Both equations use **calibration, a redundancy discount and whole-clock repeatability weights**. [Compare the scores](../../docs/model.md) · [Reproduce the scores](reproduce.md)
 
 ### Put the curves on a common scale
 
 The [curves](../../research/selection/methods.md) cover different lengths of follow-up. We keep each curve intact and learn one multiplier from how well its score differences predict who dies first.
 
-For each sex, start with the Step 14 finalists. Let $f_i$ be the score above the curve’s minimum over measured values, multiplied by 365.25 and divided by its follow-up in months. For each [comparable pair](../../docs/fitting.md#calibration), subtract the other person’s score from the score of the person who died first. Call this difference $D_i$.
+For each sex, start with the Step 14 survivors. Let $f_i$ be the score above the curve’s minimum over measured values, multiplied by 365.25 and divided by its follow-up in months. For each [comparable pair](../../docs/fitting.md#calibration), subtract the other person’s score from the score of the person who died first. Call this difference $D_i$.
 
 For each curve, both people must have a measured result or an exact calculation from measured inputs. They can be missing any other tests. For example, knowing only the maximum grip across both hands qualifies someone for the maximum grip comparison. Combined grip requires the best effort from each hand.
 
@@ -18,12 +18,22 @@ Two identical scores that are uncorrelated with everything else get half a share
 
 $$
 d_i = \frac{1}{\sum_j r_{ij}^2}, \qquad
-S = \frac{\sum_i d_i w_i f_i}{\sum_i d_i}.
+S_0 = \frac{\sum_i d_i w_i f_i}{\sum_i d_i}.
 $$
 
-Calculate $r_{ij}$ from the curve scores, including $r_{ii}=1$. Calculate the Pearson correlation on people with both measurements after removing age and wave trends in development. For the [14 pairs](../reconstruction/overlap.md) without joint observations, estimate the correlation through shared measurements. Apply the resulting weights to the original scores. A person’s age never enters $S$. Higher scores predict earlier death.
+Calculate $r_{ij}$ from the curve scores, including $r_{ii}=1$. Calculate the Pearson correlation on people with both measurements after removing age and wave trends in development. For the [14 pairs](../reconstruction/overlap.md) without joint observations, estimate the correlation through shared measurements. Apply the resulting weights to the original scores. A person’s age never enters the score. Higher scores predict earlier death.
 
-The [recorded weights](weights.json) include calibration and the normalized discount. See [paired differences and confidence intervals](../../docs/full-results.md) and the full training and fold counts for [men](calibration-men.json) and [women](calibration-women.json).
+### Optimize repeatability
+
+Start with $S_0$ above. The individual benchmark multiplies each contribution by its own agreement between visits, normalized to average one. The [whole-clock fit](../../docs/stability.md) instead learns one factor $b_i$ per curve, allowing the movements to cancel or reinforce one another.
+
+$$
+S = \frac{\sum_i b_i d_i w_i f_i}{\sum_i d_i}.
+$$
+
+Minimize the ratio of mean squared change between visits to twice the variance across both visits. Require nonnegative factors averaging one and at least the benchmark’s development C-index. Keep the denominator over all eligible curves. The [positive terms](finalists.json) give the lists at Step 15. A zero factor removes a direct contribution. The measurement can still help estimate missing readings.
+
+The [recorded weights](weights.json) include calibration, the normalized discount and the stability factor. See [paired differences and confidence intervals](../../docs/full-results.md) and the full training and fold counts for [men](calibration-men.json) and [women](calibration-women.json).
 
 ### Score a partial record
 

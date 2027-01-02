@@ -3,7 +3,7 @@
 from . import exclusions
 from .curve_checks import bands_table, performance, settings_table
 from .metadata import reader
-from .steps import NUMBER, STEPS, TITLES, VIEWS
+from .steps import NUMBER, SCREEN_STEPS, STEPS, TITLES, VIEWS
 from .study import SIDES, interval
 
 
@@ -59,9 +59,9 @@ Here’s how some familiar biomarkers performed.
 
 
 def selection_chapters(result, site, source_count):
-    """Only Steps 13–14 are published separately during the pre-clock review."""
-    m, w, n = result["steps"]["13"]["count"]
-    a, b, total = result["steps"]["14"]["count"]
+    """Generate the data and recommendation chapters from the active screen."""
+    m, w, n = result["steps"]["14"]["count"]
+    a, b, total = result["steps"]["12"]["count"]
     decisions = "../research/selection/decisions.md"
     cases = [r["first"] for r in result["comparisons"]]
     combined = [r for r in cases if "parts" in r]
@@ -78,48 +78,51 @@ We compare every improvement on the curve with the [{source_count} sources](../r
 
 For each participant, we hold the other inputs fixed and vary one across its measured range. If the score can improve anywhere by going against those recommendations or losing capacity, we exclude the combination for that sex. We only count improvements inside the measured range of the combination.
 
-We checked [all {len(combined)} sex-specific combinations]({site}#step-13/combined). The input check alone ruled out [another {extra} curves]({site}#step-13/inputs). These are possible changes. We didn’t observe people making them.
+We checked [all {len(combined)} sex-specific combinations]({site}#step-14/combined). The input check alone ruled out [another {extra} curves]({site}#step-14/inputs). These are possible changes. We didn’t observe people making them.
 
-**[{n} biomarkers]({site}#step-13/kept) remain**, {m} for men and {w} for women.
+**[{n} biomarkers]({site}#step-14/kept) remain**, {m} for men and {w} for women.
 
-[Each input and its result]({decisions}#one-input-at-a-time) · [All conflicts]({decisions}#step-13-conflicts) · [How we interpret recommendations](../research/selection/methods.md)
+[Each input and its result]({decisions}#one-input-at-a-time) · [All conflicts]({decisions}#step-14-conflicts) · [How we interpret recommendations](../research/selection/methods.md)
 
 ## Painful losses
 
 - **[Pulse pressure]({site}#m7414)** fell out for both sexes. At a systolic pressure of 135 mmHg, raising diastolic pressure from 80 to 85 mmHg narrowed the gap and improved the score.
-- **[Waist-to-hip ratio]({site}#m32)** fell out for women. With hips at 100 cm, increasing the waist from 70 to 75 cm improved the score. The men’s result fell out at Step 12.
+- **[Waist-to-hip ratio]({site}#m32)** fell out for women. With hips at 100 cm, increasing the waist from 70 to 75 cm improved the score. The men’s result fell out at Step 13.
+- **[Triglyceride-to-HDL ratio]({site}#m7080)** fell out for women. Raising HDL above 100 mg/dL could improve the score even where the recommendations caution against going higher.
 - **[Calculated LDL cholesterol]({site}#m93)** fell out for both sexes. All three formulas could give a better score for raising LDL against direct advice.
 - **[Resting heart rate]({site}#m9)** fell out for women. The two readings disagreed about applying a low-pulse example without knowing heart rate variability. We used the first reading as planned.
 - **[Albumin-adjusted calcium]({site}#m7235)** fell out for both sexes. With calcium held fixed, raising albumin beyond the upper reference limit could improve the score.
 
-[Next → {TITLES["repeatability"]}](repeatability.md)
+[Next → Eliminate biomarkers that undermine clock repeatability](finalists.md)
 """
     rows = {r["metric"]: r for r in result["tests"]["rows"]}
-    more = {r["metric"]: r for r in result["tests"]["auxiliary"]}
-    fits = [r["pooled"] for r in rows.values() if r.get("pooled")]
-    above = sum(f["reduction"] > 0 for f in fits)
-    nominal = sum(f["p"] < result["tests"]["fdr"] for f in fits)
-    retest = f"""{repeat_example(rows)}
+    rdw, hands = rows[106], rows[7074]
+    retest = f"""# {SCREEN_STEPS[11][0]}
 
-We had comparable retests for **{len(fits)} of {n} biomarkers**. The first result beat the median for {above}. The improvement was statistically significant for {nominal} before correcting for multiple tests and {total} after correction.
+If your health hasn’t changed, your biological age shouldn’t either.
 
-## What if we combine several measurements?
+How much does a measurement change when you take it again? To find out, we need people who took the same test twice, on different days.
 
-**The combination and every reading it uses must pass.**
+For [red cell distribution width]({site}#m106), {rdw["n"]:,} people in NHANES III had two blood counts. Of those, {rdw["early"]} returned within 16 days and {rdw["late"]} returned after 17–48 days. We use both groups together and check the two intervals separately.
 
-[Combined grip strength]({site}#m7074) adds the strongest effort of each hand. The sum reduced prediction error by {rows[7074]["pooled"]["reduction"]:.1%}. The stronger hand reduced it by {rows[53]["pooled"]["reduction"]:.1%} and the weaker hand by {more[7191]["pooled"]["reduction"]:.1%}. All three passed. Only the men’s sum had reached this step.
+### What if the biomarker is a calculation?
 
-We checked [{len(more)} additional inputs]({decisions}#step-14-input-checks) separately. Every combination that passed its own test also passed the input check.
+[Combined grip strength]({site}#m7074) adds the best effort of each hand. We need repeat measurements of both hands to check how much each hand and their sum changed. Two studies supplied {hands["n"]} such pairs, all 3–14 days apart.
 
-**[{total} biomarkers]({site}#step-14/kept) remain**, {a} for men and {b} for women. [All results and adjusted probabilities]({decisions}#step-14-input-checks) · [Methods](../research/selection/methods.md#repeatability)
+At this step we ask whether comparable retests exist for the biomarker and every input. At [Step 20](stability.md) we use the changes between visits to find weights that keep the whole score steady.
+
+**[{total} biomarkers]({site}#step-12/kept) remain**, {a} for men and {b} for women. [All retest counts and gaps]({decisions}#step-12-retests) · [Timing and sources](../research/selection/methods.md#repeatability)
 
 ## Painful losses
 
-- **[Heart rate variability]({site}#m13), [magnesium]({site}#m133), [neutrophil count]({site}#m974) and [timed chair rises]({site}#m911)** were among the {n - len(fits)} biomarkers without comparable retests. We couldn’t judge their repeatability.
-- **[Serum sodium]({site}#m111) and [bicarbonate]({site}#m114)** were better predicted by the median.
-- **[Total calcium]({site}#m115)** reduced the error by {rows[115]["pooled"]["reduction"]:.1%}. The evidence fell short after correction (adjusted p = {rows[115]["q"]:.3f}).
+- **[ApoB]({site}#m98), [magnesium]({site}#m133) and [testosterone]({site}#m138)** lacked a matching second blood test. We can’t tell from that how stable they are.
+- **[Neutrophil count]({site}#m974)** was missing from the repeat automated blood count. Selected manual smears couldn’t reproduce the original test.
+- **[Heart rate variability]({site}#m13)** needs a second five-minute recording of the intervals between beats. A second pulse reading won’t do.
+- **[Five rapid chair rises]({site}#m911)** require standing up as fast as possible. The repeat exam allowed the person’s usual pace. We also lacked retests for the [six-minute walk]({site}#m6472) and [fast walking speed]({site}#m6860).
+- **[Memory]({site}#m867) and [verbal fluency]({site}#m866)** lacked a second comparable assessment.
+- **[Two-hour glucose]({site}#m966)** needs a timed sample after a glucose drink. The second file lacked the timing needed to verify that comparison.
 
-[Next → Compare ways to combine the mortality curves](model.md)
+[Next → {TITLES["screen"]}](screen.md)
 """
     return {"docs/direction.md": direction, "docs/repeatability.md": retest}
 

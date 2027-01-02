@@ -595,7 +595,13 @@ def test_unchanged_chapters_are_left_in_place(tmp_path):
 
 
 def test_local_links(pages):
+    from paper.combined_chapters import chapters
+    from paper.composition import Study
+
+    # Both the archived comparison and the active clock generate linked chapters.
     docs = dict(pages)
+    for name, body in chapters(Study()).items():
+        docs.setdefault(name, body)
     for path in [ROOT / "AGENTS.md", *sorted((ROOT / "docs").glob("*.md"))]:
         docs.setdefault(path.relative_to(ROOT).as_posix(), path.read_text(encoding="utf-8"))
     for name, body in docs.items():
@@ -604,7 +610,7 @@ def test_local_links(pages):
             for link in re.findall(r"\]\(([^)\s]+)\)", body):
                 if link.startswith(("https://", "#")):
                     continue
-                path = (ROOT / name).parent / link.split("#", 1)[0]
+                path = ((ROOT / name).parent / link.split("#", 1)[0]).resolve()
                 assert path.is_file() or path.relative_to(ROOT).as_posix() in docs, (name, link)
 
 

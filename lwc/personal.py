@@ -92,13 +92,17 @@ def personal(model, readings, values):
     terms = model["terms"]
     keys = [t["metric"] for t in terms]
     known = np.isfinite(values)
-    if known.all():
+    direct = np.array([t["final_coefficient"] > 0 for t in terms])
+    if known[direct].all():
         generated, method = {}, "complete"
     else:
         generated, method = reconstruct(model["reconstruction"], keys, readings)
     size = model["reconstruction"]["steps"] * model["reconstruction"]["nodes"] if generated else 1
     parts = np.empty((size, len(terms)))
     for j, t in enumerate(terms):
+        if not generated and not direct[j]:
+            parts[:, j] = 0.0
+            continue
         x = values[j] if known[j] else generated[t["metric"]].ravel()
         parts[:, j] = np.interp(x, t["x"], t["y"])
     valid = np.isfinite(parts).all(axis=1)
@@ -117,6 +121,6 @@ def personal(model, readings, values):
         year_range=np.quantile(ages, [0.05, 0.95], method="hazen").tolist(),
         profiles=len(scores),
         pairing=method,
-        known=int(known.sum()),
+        known=int(known[direct].sum()),
         contributions=mean.tolist(),
     )

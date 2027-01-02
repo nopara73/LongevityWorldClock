@@ -36,7 +36,10 @@ def peers(doc, e, folder):
     man = e.rows[53, 1]
     w = man["winning"]
     t = w["month"]
-    doc.begin("Step 12   /   Follow-up", "Grip strength and survival in men")
+    doc.begin(
+        f"Step {getattr(e, 'mortality_step', 12)}   /   Follow-up",
+        "Grip strength and survival in men",
+    )
     y = doc.para(
         110,
         f"We had grip readings for {man['n']:,} men. The orange dots mark the {man['deaths']:,} deaths. The other dots show how long we knew each man was alive. Some studies followed participants for much longer than others.",
@@ -85,7 +88,7 @@ def peers(doc, e, folder):
 
 def adjusted(doc, e, folder):
     g = e.grip
-    doc.begin("Step 12   /   Age", "Comparing grips at 40 and 70")
+    doc.begin(f"Step {getattr(e, 'mortality_step', 12)}   /   Age", "Comparing grips at 40 and 70")
     y = doc.para(
         109,
         "Older men tend to have weaker grips. We fitted age and grip together to estimate how much grip tells us beyond age. Compare two grips, 30 and 45 kilograms of force (kgf).",
@@ -129,7 +132,9 @@ def single(doc, e, folder):
     man = e.rows[53, 1]
     w = man["winning"]
     m = man["model"]
-    doc.begin("Step 12   /   Curve", "Where the grip curve levels off")
+    doc.begin(
+        f"Step {getattr(e, 'mortality_step', 12)}   /   Curve", "Where the grip curve levels off"
+    )
     y = doc.para(
         110,
         f"A straight line adds {10 * m['straight']:.2f} months for every extra 10 kgf. We let the curve bend at each of {m['smooth']['knots']:,} distinct readings. It can level off or peak once. We used five-fold cross-validation to choose how much to smooth it.",
@@ -176,7 +181,10 @@ def duration(doc, e, folder):
     man = e.rows[53, 1]
     w = man["winning"]
     t = w["month"]
-    doc.begin("Step 12   /   Statistical evidence", f"Why {t} months stood out")
+    doc.begin(
+        f"Step {getattr(e, 'mortality_step', 12)}   /   Statistical evidence",
+        f"Why {t} months stood out",
+    )
     v = {z["month"]: z for z in e.series(53, 1)}
     y = doc.para(
         108,

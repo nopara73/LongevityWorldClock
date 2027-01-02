@@ -9,20 +9,33 @@ from .steps import FILTERS
 from .study import SIDES
 
 
-def criteria(study, *, selection=False):
-    from .steps import STEPS
+def criteria(study, *, selection=False, finalists=None):
+    from .steps import SCREEN_STEPS, STEPS
 
     rows = [
         "# How the candidate list narrowed",
         "Each row links to the rule and its evidence. Until Step 2 we count individual names. Steps 11–13 test each sex separately and count each biomarker once if it qualifies in either. Step 14 pools repeat visits, then removes unreliable measurements from each list.",
         "| Step | Men | Women | Retained |\n|---|---:|---:|---:|",
     ]
-    for i, (name, slug) in enumerate(STEPS[: len(FILTERS)], 1):
+    if selection:
+        rows[1] = (
+            "We count names in the inventory and distinct biomarkers thereafter. Step 12 checks retest availability across men and women together. Where decisions differ by sex, we count each biomarker once if it qualifies for either sex."
+        )
+    for i, (name, slug) in enumerate(SCREEN_STEPS if selection else STEPS[: len(FILTERS)], 1):
         record = study.sex_counts[f"r{i - 1}"] if i >= 11 else study.evidence.count(i)
         count = record["either"]
         assert count == study.survivors[i - 1]
         rows[-1] += (
             f"\n| [{i}. {name}]({slug}.md) | {record.get('men', '—')} | {record.get('women', '—')} | {count:,} |"
+        )
+    if finalists is not None:
+        from .composition import STAGES
+
+        men, women, total = finalists["count"]
+        name, slug = STAGES[14]
+        rows[-1] += f"\n| [15. {name}]({slug}.md) | {men} | {women} | {total} |"
+        rows.append(
+            "Step 15 shows the positive weights from [Step 20](stability.md). We fitted the weights once on all Step 14 survivors."
         )
     if selection:
         rows.append(

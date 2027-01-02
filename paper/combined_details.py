@@ -16,13 +16,13 @@ from .labels import LABELS
 
 def gallery(c):
     color = "#11776b" if c.side == "men" else "#694a89"
-    h = 145 * ((len(c.terms) + 1) // 2)
+    h = 145 * ((len(c.direct) + 1) // 2)
     elements = [
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 {h}" width="900" height="{h}" font-family="Arial,sans-serif" font-size="13" fill="#16334a">',
         f"<title>{c.sexes} · Weighted contributions over measured ranges</title>",
         '<rect width="100%" height="100%" fill="white"/>',
     ]
-    for j, t in enumerate(c.terms):
+    for j, t in enumerate(c.direct):
         a, b = t["bounds"]
         k = t["metric"]
         grid = np.asarray(t["x"])
@@ -31,8 +31,8 @@ def gallery(c):
         top = y.max()
         u = 20 + 390 * (x - a) / (b - a)
         v = 112 - 54 * y / top
-        dot = 20 + 390 * (c.x[j] - a) / (b - a)
-        height = 112 - 54 * c.full["contributions"][j] / top
+        dot = 20 + 390 * (c.x[list(c.terms_by_id).index(k)] - a) / (b - a)
+        height = 112 - 54 * c.contribution(k, c.full) / top
         coords = " ".join(f"{xi:.2f},{yi:.2f}" for xi, yi in zip(u, v, strict=True))
         name = escape(LABELS[k][1])
         unit = escape(LABELS[k][2])
@@ -57,7 +57,8 @@ def appendices(s, data):
     def qualified(step, sex):
         return {k for k, i in groups[step] if i == sex}
 
-    panel = {c.side: list(c.terms_by_id) for c in s.clocks}
+    groups[15] = set(map(tuple, s.finalists["pairs"]))
+    panel = {c.side: [t["metric"] for t in c.direct] for c in s.clocks}
 
     def link(route, label):
         kind, number = route.split("/")
@@ -65,7 +66,9 @@ def appendices(s, data):
         return f"[{label}]({SITE}#{prefix}{number})"
 
     out["docs/estimates.md"] = (
-        routes.estimates(cat, link, SimpleNamespace(set=qualified), panel, extra=estimate_groups())
+        routes.estimates(
+            cat, link, SimpleNamespace(set=qualified, last=15), panel, extra=estimate_groups()
+        )
         + "\n\n[Risk-weighted ApoB evidence](../research/selection/sources.md#risk-weighted-apob) · "
         "[InBody estimates by model](../research/selection/sources.md#inbody)\n"
     )
@@ -74,7 +77,7 @@ def appendices(s, data):
         k = i["k"]
         rows = []
         for sex in (1, 2):
-            stop = next((step for step in range(11, 15) if (k, sex) not in groups[step]), None)
+            stop = next((step for step in range(11, 16) if (k, sex) not in groups[step]), None)
             rows.append(f"Step {stop}" if stop else "In the equation")
         evidence.append([link(f"test/{k}", cat["metrics"][k]["name"]), *rows])
     assert {i["k"] for i in data["items"]} == {k for k, _ in groups[11]}
@@ -83,7 +86,7 @@ def appendices(s, data):
 
 Each row has mortality data for at least one sex. The table shows the first step each biomarker failed. Open its name for the evidence. A reading may also enter as an ingredient without having its own curve.
 
-[11. Data](surveys.md) · [12. Mortality](screen.md) · [13. Recommendations](direction.md) · [14. Repeatability](repeatability.md) · [Input list](measurements.md)
+[11. Data](surveys.md) · [12. Repeatability](repeatability.md) · [13. Mortality](screen.md) · [14. Recommendations](direction.md) · [15. Clock repeatability](finalists.md) · [Input list](measurements.md)
 
 """
         + table(["Biomarker", "Men", "Women"], evidence)

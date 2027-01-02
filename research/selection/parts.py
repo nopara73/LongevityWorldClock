@@ -1,4 +1,4 @@
-"""Step 13 on individual inputs. Public replay uses only counts of interval patterns."""
+"""Step 14 on individual inputs. Public replay uses only counts of interval patterns."""
 
 from collections import Counter
 from copy import deepcopy
@@ -89,12 +89,20 @@ def outcome(row, rules, run):
 
 def apply(audit):
     """Retain the whole-curve interpretation even when an input vetoes it."""
+    from .additional import EXTRA, extend
+
     rules = input_rules(audit)
+    extend(audit, rules)
     study = read("sweeps.json")
     assert study["plan"] == digest(read("input-lock.json"))
     expected = [(k, s, v) for (k, s), vs in sorted(combined().items()) for v in vs]
     assert [(r["metric"], r["sex"], r["input"]) for r in study["rows"]] == expected
-    for row in study["rows"]:
+    extra = read("additional-sweeps.json")
+    assert extra["plan"] == study["plan"]
+    assert [(r["metric"], r["sex"], r["input"]) for r in extra["rows"]] == [
+        (k, s, v) for (k, s), vs in EXTRA.items() for v in vs
+    ]
+    for row in study["rows"] + extra["rows"]:
         k, s, v = row["metric"], row["sex"], row["input"]
         item = audit[k, s]
         item.setdefault("part_rules", {})[v] = rules[v, s]

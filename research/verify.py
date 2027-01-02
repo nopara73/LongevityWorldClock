@@ -253,6 +253,40 @@ def original_assay_digest():
     return sha256(original.encode()).hexdigest()
 
 
+def review_transport_migration(archived, current):
+    """Pin both sides of the API-to-Codex transition for the archived screen.
+
+    Only the submission path and offline receipt checks changed. The archived
+    requests and dual responses are replayed by batches() in full_check.
+    """
+    from pathlib import Path
+
+    from lwc.files import sha256
+
+    from . import codex_review
+
+    old = dict(archived)
+    for name, before, after in (
+        (
+            "medical.py",
+            "7a8560dac725bf5971dad0253117dc7fdcc52391c5f4441c16a5aa3b3d392f1f",
+            "a0b572843f41317a588a11eb033a7bba012480f99b3ba92afca0ab3b56868216",
+        ),
+        (
+            "review.py",
+            "9e484675309a7c3edff70f19a0f3046a492cfdca59a02e0deefaf7dbc207880c",
+            "bba101774480fbd8968c5ec3eba785d69bf88b57dc2748c94ba6f8d1fe9f35d8",
+        ),
+    ):
+        assert old[name] == before and current[name] == after, name
+        old[name] = after
+    assert (
+        sha256(Path(codex_review.__file__))
+        == "0583a4bd8279ebb0a2645e4523750722f865fe7e9155157d36a98eb7b8af4259"
+    )
+    return old == current
+
+
 def full_check():
     prior = baseline()
     entry = [ident(r) for r in seen_rows(availability())]
@@ -260,7 +294,10 @@ def full_check():
     for k, v in seal().items():
         if k == "inputs" and v["lwc/assays.py"] != report[k]["lwc/assays.py"]:
             v["lwc/assays.py"] = original_assay_digest()
-        assert report[k] == v, k
+        if k == "procedure" and report[k] != v:
+            assert review_transport_migration(report[k], v)
+        else:
+            assert report[k] == v, k
     assert report["through"] == 13 and set(entry) == set(prior)
     traces = months()
     assert set(traces) == {k for k in entry if k[0] not in SHARED}

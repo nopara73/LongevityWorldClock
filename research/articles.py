@@ -47,7 +47,7 @@ PLAN = f"""### How we test each biomarker
 """
 
 
-def screening(e):
+def screening(e, *, current=False):
     from .results import SHARED
     from .rms_report import worked
 
@@ -75,7 +75,7 @@ def screening(e):
         for a in [by_month[j]]
     )
     maybe = e.study["answered"]
-    ill = e.rows[1096, 1]["n"] + e.rows[1096, 2]["n"]
+    ill = 0 if current else e.rows[1096, 1]["n"] + e.rows[1096, 2]["n"]
     order = sorted(
         row["p"] or 1.0 for row in e.primary if row["sex"] == 1 and row["metric"] not in SHARED
     )
@@ -254,7 +254,7 @@ Beyond the measured range, even the shape of the curve is uncertain. We allow mo
 
 [See the scores, limits of the assays and examples for both sexes](../research/rms.md) · [How we calculate the score](../research/methods.md#scoring-uncertain-estimates)
 
-{lipid_results_and_losses(e, ill)}
+{"### Calculated LDL cholesterol" if current else lipid_results_and_losses(e, ill)}
 
 We could estimate a test for {maybe["men"]} of {e.count(11)["men"]} biomarkers in men and {maybe["women"]} of {e.count(11)["women"]} in women. The rest had insufficient data for this test.
 

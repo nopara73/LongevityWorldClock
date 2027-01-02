@@ -20,6 +20,8 @@ ESTIMATORS = {
     "4": "rms",
     "3": "discount",
     "15": "calibrated",
+    "17": "overlap",
+    "18": "individual",
     "16": "score",
 }
 
@@ -32,7 +34,8 @@ def equation(out, sex, weights):
     terms_by_id = {t["metric"]: t for t in weights[side]}
     if approved != keys:
         raise ValueError("Panel differs from selection")
-    weights[side] = [terms_by_id[k] for k in keys]
+    labels = {r["metric"]: r["name"] for r in read_json(SEL / "retests.json")["rows"]}
+    weights[side] = [terms_by_id.get(k, dict(metric=k, name=labels[k])) for k in keys]
     discount = 1 / (np.asarray(fit["overlap"]) ** 2).sum(1)
     terms = []
     for i, k in enumerate(keys):
@@ -41,6 +44,10 @@ def equation(out, sex, weights):
             multiplier=fit["multipliers"][i],
             calibration_pairs=fit["calibration_pairs"][i],
             discount=float(discount[i]),
+            repeatability=fit["repeatability"][i],
+            individual_factor=fit["repeatability"][i] / fit["scale_r"],
+            stability_factor=fit["stability"][i],
+            retest_pairs=fit["retests"][i]["all"]["n"],
             final_coefficient=fit["coefficients"][i],
         )
         c = curves()[k, sex]
@@ -58,6 +65,7 @@ def equation(out, sex, weights):
         side=side,
         terms=terms,
         fields=bill(keys),
+        score_fields=bill(t["metric"] for t in terms if t["final_coefficient"] > 0),
         training=fit["training"],
         measured=fit["measured"],
         overlap=fit["overlap"],
@@ -164,8 +172,29 @@ def uncertainty(masks):
     return "\n".join(lines)
 
 
+def finalists(weights):
+    """Step 15 reports the original fit. It never feeds back into training."""
+    kept = []
+    omitted = []
+    for sex, side in enumerate(SIDES, 1):
+        for t in weights[side]:
+            if t["final_coefficient"] < 0 or not np.isfinite(t["final_coefficient"]):
+                raise ValueError("Invalid term weight")
+            rows = kept if t["final_coefficient"] > 0 else omitted
+            rows.append([t["metric"], sex])
+    return dict(
+        pairs=sorted(kept),
+        zero=sorted(omitted),
+        count=[sum(s == i for _, s in kept) for i in (1, 2)] + [len({k for k, _ in kept})],
+        readings={side: bill(k for k, s in kept if s == i) for i, side in enumerate(SIDES, 1)},
+    )
+
+
 def publish(out, *, equations_only=False):
     weights = read_json(BASELINE / "weights.json")
+    weights["method"] = (
+        "Measured-pair calibration, overlap discount and constrained whole-score repeatability"
+    )
     weights["sha256"] = {name: sha256(SEL / name) for name in weights["sha256"]}
     for sex in (1, 2):
         equation(out, sex, weights)
@@ -174,6 +203,7 @@ def publish(out, *, equations_only=False):
         encoding="utf8",
         newline="\n",
     )
+    save(HERE / "finalists.json", finalists(weights))
     if equations_only:
         return
     comparison = dict(source=read_json(BASELINE / "comparison.json")["source"])
@@ -182,6 +212,7 @@ def publish(out, *, equations_only=False):
     for sex, side in enumerate(SIDES, 1):
         report = read_json(out / f"performance-{sex}.json")
         save(HERE / f"performance-{side}.json", report)
+        save(HERE / f"visits-{side}.json", read_json(out / f"visits-{sex}.json"))
         comparison[side] = compare(report)
         for mode, label in (("masked", "combined"), ("offline", "offline")):
             data = read_json(out / f"{mode}-{sex}.json")

@@ -64,7 +64,7 @@ def measure(k, s, X):
                 )
             )
         )
-    if k in (32, 83, 103, 104, 105, 118, 129, 6610, 7048, 7075):
+    if k in (32, 83, 103, 104, 105, 118, 129, 6610, 7048, 7075, 7080):
         return {103: 10, 104: 10, 105: 100, 118: 100, 129: 100, 6610: 2.5}.get(k, 1) * a / b
     if k == 6603:
         return a * b / 405
@@ -240,14 +240,17 @@ def sweep(k, s, X, bmi, curve, v, rr):
     )
 
 
-def main():
+def main(*, additional=False):
+    from .additional import EXTRA
+
     rules = input_rules(review(read("cases.json")))
     cc = curves()
     study = Study()
     x = study.values
     raw = readings(study.people, x)
     rows = []
-    for (k, s), vs in sorted(combined().items()):
+    cases = EXTRA if additional else combined()
+    for (k, s), vs in sorted(cases.items()):
         c = cc[k, s]
         j = 31 if k == 6636 else k
         f = study.frame(j, s)
@@ -273,8 +276,15 @@ def main():
             X["height"] = raw.loc[ok, "height"].to_numpy(float)
         for v in vs:
             rows.append(sweep(k, s, X, x.loc[ok, 27], c, v, rules[v, s]))
-    write("sweeps.json", dict(plan=digest(read("input-lock.json")), rows=rows))
+    write(
+        "additional-sweeps.json" if additional else "sweeps.json",
+        dict(plan=digest(read("input-lock.json")), rows=rows),
+    )
 
 
 if __name__ == "__main__":
-    main()
+    import argparse
+
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--additional", action="store_true")
+    main(additional=ap.parse_args().additional)

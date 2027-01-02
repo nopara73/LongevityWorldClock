@@ -32,13 +32,13 @@ def offline_law(engine, people, raw, sex):
     return people.assign(wave="reference", source="reference"), raw
 
 
-def collect(engine, p, visible, raw, sex, coefficients, hidden=None, *, local=True):
+def collect(engine, p, visible, raw, sex, coefficients, hidden=None, *, local=True, unscaled=None):
     """Return scores before conversion. Only observed panels and protocol labels enter."""
     keys = engine.model.keys
     curves = []
     for k, weight in zip(keys, coefficients, strict=True):
         x, y = grid(k, sex)
-        curves.append(dict(metric=k, x=x, y=y * weight))
+        curves.append(dict(metric=k, x=x, y=y if unscaled is not None else y * weight))
     clock = dict(terms=curves)
     if not p.index.equals(visible.index) or not p.index.equals(raw.index):
         raise ValueError("Participant order changed")
@@ -48,17 +48,23 @@ def collect(engine, p, visible, raw, sex, coefficients, hidden=None, *, local=Tr
     seen = np.zeros(len(raw), int)
 
     def capture(rows, score, costs):
-        scores[rows] = score
         seen[rows] += 1
         if costs is not None:
             ok = np.isfinite(score)
-            expected[rows] = np.einsum(
-                "ij,ijk->ik", ok / np.maximum(1, ok.sum(1, keepdims=True)), costs
-            )
+            means = np.einsum("ij,ijk->ik", ok / np.maximum(1, ok.sum(1, keepdims=True)), costs)
+            if unscaled is not None:
+                # Preserve comparisons on the full eligible panel, even for
+                # curves assigned exactly zero by the whole-score optimizer.
+                unscaled[rows] = means
+                means *= coefficients
+                costs *= coefficients
+                score = np.where(ok, costs.sum(2), np.nan)
+            expected[rows] = means
             if hidden is not None:
                 costs_hidden[rows] = np.where(
                     ok, np.einsum("ik,ijk->ij", hidden[rows], costs), np.nan
                 )
+        scores[rows] = score
 
     simulate(
         engine.model,
@@ -92,7 +98,7 @@ def predict_panel(p, v, keys, out, sex, stage, *, shard=0, shards=1):
     fit = read_json(out / f"fit-{sex}.json")
     assert fit["metrics"] == keys
     coef = np.asarray(fit["coefficients"])
-    if not (coef > 0).all():
+    if not np.isfinite(coef).all() or (coef < 0).any() or not coef.any():
         raise ValueError("Degenerate term")
     part = "audit" if stage == "audit" else "later"
     people = p[p.partition.eq(part)]
@@ -125,10 +131,13 @@ def predict_panel(p, v, keys, out, sex, stage, *, shard=0, shards=1):
             sub, x = offline_law(engine, sub, x, sex)
             _, raw = offline_law(engine, sub, raw, sex)
         print(stage, sex, j, wave, len(sub), flush=True)
+        unscaled = np.full((len(x), len(keys)), np.nan)
         scores, estimated, costs = collect(
-            engine, sub, x, x, sex, coef, hidden, local=stage != "offline"
+            engine, sub, x, x, sex, coef, hidden, local=stage != "offline", unscaled=unscaled
         )
-        data = dict(rows=rows, coefficients=coef, scores=scores, estimated=estimated)
+        data = dict(
+            rows=rows, coefficients=coef, scores=scores, estimated=estimated, unscaled=unscaled
+        )
         if hidden is not None:
             richer, _, _ = collect(engine, sub, x, raw, sex, coef, local=stage != "offline")
             data.update(hidden=hidden, costs=costs, richer=richer)

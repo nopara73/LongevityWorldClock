@@ -13,6 +13,7 @@ from studies.reconstruction.validation import calibrate
 from .combined import SEL, grid
 from .combined_study import save, source
 from .files import read_json
+from .repeatability import adjust, retests
 
 
 def records(database, sex):
@@ -55,6 +56,7 @@ def calibrate_panel(p, x, keys, out, sex):
     p = p[p.partition.eq("development")]
     raw = x.loc[p.index, keys]
     scores = pd.DataFrame({k: np.interp(raw[k], *grid(k, sex)) for k in keys}, index=p.index)
+    repeat = retests(p, raw, keys, sex)
     f = linked(p, raw, keys)
     report = dict(training=len(f), folds=[], metrics=keys, waves=f.wave.value_counts().to_dict())
     for i in [None, *range(5)]:
@@ -80,6 +82,7 @@ def calibrate_panel(p, x, keys, out, sex):
             overlap=r.to_numpy().tolist(),
             coefficients=coefficients.coefficient.tolist(),
         )
+        adjust(row, repeat, i)
         print("smallest multiplier", coefficients.slope.min(), flush=True)
         if i is None:
             row.pop("people")

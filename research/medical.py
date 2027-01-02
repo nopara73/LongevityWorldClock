@@ -40,7 +40,7 @@ def judgments(path=REGISTER):
         used.add(k)
         for s, individual in expand(row).items():
             reviews[k, s] = individual
-    if len({x["batch"]["resolved_model"] for x in reviews.values()}) != 1:
+    if len({x["batch"]["resolved_model"] or x["batch"]["model"] for x in reviews.values()}) != 1:
         raise ValueError("Require the same review model for all cases")
     return reviews
 
@@ -88,7 +88,7 @@ def check_batches(primary, repeat, lock):
                 if v != results[k, s]:
                     raise ValueError("Mismatched answer")
     for k, v in primary.items():
-        if any(
+        if v["batch"].get("transport") != repeat[k]["batch"].get("transport") or any(
             v["batch"][f] != repeat[k]["batch"][f] for f in ("request_sha256", "cases", "input")
         ):
             raise ValueError("Repeat record has different prompts or context")

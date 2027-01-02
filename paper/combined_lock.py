@@ -10,6 +10,13 @@ LOCK = HERE / "lock.json"
 NUMERICAL = (
     "lwc/combined",
     "lwc/production",
+    "lwc/repeatability",
+    "lwc/stability",
+    "lwc/visit_scores",
+    "lwc/visit_audit",
+    "lwc/profiles/retests:qualified",
+    "studies/variation/pairs:repeated",
+    "studies/variation/grip:matching_hands bilateral maxima",
     "lwc/profile_reference",
     "lwc/clock_results",
     "lwc/clock_export",
@@ -49,34 +56,44 @@ NUMERICAL = (
 def projection(selection, sex):
     rows = {t["metric"]: t for t in selection["tests"]["rows"]}
     all_tests = rows | {t["metric"]: t for t in selection["tests"]["auxiliary"]}
-    parents = [k for k, s in selection["steps"]["13"]["pairs"] if s == sex]
-    ids = [k for k in parents if rows[k]["decision"] == "retain"]
+    parents = [k for k, s in selection["steps"]["14"]["pairs"] if s == sex]
+    ids = [k for k in parents if rows[k]["available"]]
     for key in ids:
         r = rows[key]
         inputs = {INPUT_IDS[v] for v in ingredients(key)}
-        if inputs != set(r.get("inputs", [key])) or any(
-            all_tests[i]["decision"] != "retain" for i in inputs
+        if inputs != set(r["inputs"] or [key]) or any(
+            not all_tests[i]["available"] for i in inputs
         ):
             raise ValueError(f"Unverified ingredient for {key}")
     if sorted(ids) != [v["metric"] for v in eligible(SIDES[sex - 1])]:
-        raise ValueError("Step 13 and repeatability do not reproduce the exact terms")
-    return {"ids": sorted(ids), "fields": bill(ids)}
+        raise ValueError("Steps 12 to 14 do not reproduce the exact terms")
+    direct = [t["metric"] for t in eligible(SIDES[sex - 1]) if t["final_coefficient"] > 0]
+    return {"ids": sorted(ids), "fields": bill(ids), "scored": direct, "score_fields": bill(direct)}
 
 
 def manifest():
     selection = read_json(SEL / "results.json")
-    needed = [HERE / p for p in ("comparison.json", "weights.json", "masking.json")]
+    needed = [
+        HERE / p for p in ("comparison.json", "weights.json", "masking.json", "finalists.json")
+    ]
     needed += [
         HERE / f"{prefix}{side}.json"
-        for prefix in ("calibration-", "performance-", "")
+        for prefix in ("calibration-", "performance-", "visits-", "")
         for side in SIDES
     ]
-    needed += [SEL / name for name in ("curves.jsonl", "results.json")] + [ROOT / "lwc/calibrate.c"]
+    needed += [SEL / name for name in ("curves.jsonl", "results.json", "retests.json")] + [
+        ROOT / "lwc/calibrate.c",
+        ROOT / "lwc/concordance.c",
+    ]
     needed += [HERE / f"{name}-{side}.csv" for name in ("people", "grid") for side in SIDES]
     needed += [HERE.parent / "reconstruction/baseline" / f"{side}.json" for side in SIDES]
     source = read_json(HERE / "comparison.json")["source"]
     for name in ("age-adjustment.json", "formula-primary-men.json", "formula-primary-women.json"):
         assert source[name] == sha256(RESULTS / name)
+    from lwc.clock_export import finalists
+
+    if finalists(read_json(HERE / "weights.json")) != read_json(HERE / "finalists.json"):
+        raise ValueError("Inconsistent Step 15 selection")
     return dict(
         method=method(*NUMERICAL),
         sexes={side: projection(selection, i) for i, side in enumerate(SIDES, 1)},
@@ -89,7 +106,7 @@ def verify():
         raise ValueError(
             "Different effective methods, selection or outputs. Review the affected calculations."
         )
-    print("Verified every active term and underlying reading against Steps 13 and 14.")
+    print("Verified every active term and underlying reading against Steps 12 to 15.")
 
 
 if __name__ == "__main__":

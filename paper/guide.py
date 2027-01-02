@@ -364,13 +364,13 @@ def guide(info, study, *, screening=None, selection_link=None, extra_losses=None
 
     Data availability was particularly limiting for physical and cognitive performance. The [Cooper Center study](https://www.bmj.com/content/337/bmj.a439), for example, reported on 8,762 men. Its published summaries don’t tell us each man’s {test(52, "maximum leg press")} and how long he was followed.
 
-    We checked for linked records separately in men and women [aged 20–79 at baseline](cohorts.md#age-at-examination). We kept a measurement even if only a handful of people had it. The mortality test comes next.
+    We checked for linked records separately in men and women [aged 20–79 at baseline](cohorts.md#age-at-examination). We kept a measurement even if only a handful of people had it. {"Next we look for people who took the same test twice." if selection_link else "The mortality test comes next."}
 
     {by_step(10)}
 
     [Enrollment, follow-up and clinical cohorts](cohorts.md) · {link("surveys", "Participants by study")} · [Other datasets we checked](data-search.md)
 
-    [Next → {TITLES["screen"]}](screen.md)
+    {"[Next → Acquire repeatability data](repeatability.md)" if selection_link else f"[Next → {TITLES['screen']}](screen.md)"}
     """,
         directory=study_table(study),
     )

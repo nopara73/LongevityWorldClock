@@ -82,7 +82,7 @@ def estimates(c, link, screening, eligible=None, *, extra=()):
     out = [
         "# Same name, different estimates",
         f"These {total} readings belong to {len(groups)} groups. Equivalent readings share a screening decision. Follow a measurement to see its definition, evidence and reason for stopping.",
-        f"The last two columns show where each measurement first failed or whether it passed through Step {14 if eligible is not None else 13}.",
+        f"The last two columns show where each measurement first failed or whether it passed through Step {15 if hasattr(screening, 'last') else 14 if eligible is not None else 13}.",
         "[How we decided what to count](filters.md) · [Measurements compared in the same people](methods.md)",
     ]
 
@@ -91,7 +91,7 @@ def estimates(c, link, screening, eligible=None, *, extra=()):
         for i in range(2, 10):
             if i in item["decisions"] and not item["decisions"][i]["allow"]:
                 return f"Step {i + 1}"
-        for i in (11, 12, 13):
+        for i in range(11, getattr(screening, "last", 13) + 1):
             if k not in screening.set(i, sex):
                 return f"Step {i}"
         return "Step 14" if eligible is not None and k not in eligible[SIDES[sex - 1]] else "Passed"

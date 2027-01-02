@@ -133,9 +133,49 @@ def sources(study, link):
                     for label, v in study.training_mix.items()
                 ]
             ),
+        ]
+    )
+    return follow_up(study, blocks, current=False)
+
+
+def current_sources(study, clock):
+    rows = [
+        "| Study | Examined | Linked | Men in development | Women in development |",
+        "|---|---:|---:|---:|---:|",
+    ]
+    totals = [0, 0]
+    for src in clock.early.cohorts:
+        counts = [
+            sum(r[key] for r in study.coverage["waves"] if r["wave"] in src["waves"])
+            for key in ("examined", "linked")
+        ]
+        for i, c in enumerate(clock.clocks):
+            n = sum(c.perf["waves"].get(w, 0) for w in src["waves"])
+            totals[i] += n
+            counts.append(n)
+        rows.append(
+            f"| {src['title']} · {src['period']} | " + " | ".join(f"{n:,}" for n in counts) + " |"
+        )
+    assert totals == [c.model["training"] for c in clock.clocks]
+    blocks = [
+        "# Who contributed to the study?",
+        "We looked for linked measurements and mortality records at ages 20–79. The first two columns count examinations and those with both vital status and a follow-up time. The last two count participants available for fitting the clocks. Some studies supplied measurements for screening only. We held out the 2015–18 US surveys for a later mortality test.",
+        "[Studies and their roles](surveys.md#databases) · [Every screening step](criteria.md)",
+        "\n".join(rows),
+        "## Where the comparisons came from",
+        f"The development sample included {totals[0]:,} men and {totals[1]:,} women. We calibrated each curve on the participants with that measurement. The [whole-clock optimization](stability.md) could use {clock.m.constraint['n']:,} men and {clock.w.constraint['n']:,} women with a score, giving {clock.m.constraint['pairs']:,} and {clock.w.constraint['pairs']:,} comparable pairs respectively.",
+    ]
+    return follow_up(study, blocks, current=True)
+
+
+def follow_up(study, blocks, *, current):
+    blocks.extend(
+        [
             "NHANES III and eight continuous cycles through 2014 also supplied the reference for years, along with two later cycles. Other US studies include NHANES I and II.",
             "## Follow-up in clinical cohorts",
-            "A sample of patients can tell us which readings distinguish people who already have the same diagnosis. It need not represent people without that diagnosis. Step 12 pools individual records. When fitting the combined score we form pairs within each study wave. We checked [which measurements still have data outside clinical cohorts](sensitivity.md).",
+            "Step 13 pools individual records. An association can partly reflect differences between populations, especially when a study recruits people with the same diagnosis. The combined score compares people within the same study wave, separately for men and women."
+            if current
+            else "A sample of patients can tell us which readings distinguish people who already have the same diagnosis. It need not represent people without that diagnosis. Step 12 pools individual records. When fitting the combined score we form pairs within each study wave. We checked [which measurements still have data outside clinical cohorts](sensitivity.md).",
             "Two inpatient studies, in Switzerland and China, recorded death and length of stay. For people who left hospital alive we stopped at discharge. We made no assumption that they survived beyond that date. Discharge can depend on a patient’s condition, so comparisons inside hospital can differ systematically from longer follow-up.",
             "We used the time from measurement to the last known observation or death, respecting delayed entry. For a hospital measurement taken after admission, the person had to survive to the reading. A test recorded on another day could inform its own analysis without becoming part of an admission panel.",
             "## Linkage and measurement conditions",
@@ -167,7 +207,12 @@ def sources(study, link):
             f"The [INCART recordings]({INCART}) have reference beat labels. We compared our detector to the labels in {ecg['windows']:,} five-minute segments. It found {ecg['sensitivity']:.1%} of the reference beats. Of the beats it marked, {ecg['ppv']:.1%} matched a reference label. Only {ecg['reported']:,} segments passed our quality criteria. This checks beat timing in a different recording environment. It does not verify the mortality results in MUSIC.",
             "### Mayo liver cohort",
             f"We could not rule out overlap between the [Mayo Clinic series]({MAYO}) and the Olmsted County sample. We excluded the former from screening, model fitting and validation.",
-            "[Return to data availability](surveys.md) · [Check the individual comparisons](eligibility.md) · [Sensitivity to study selection](sensitivity.md)",
+            "[Return to data availability](surveys.md) · [Check the individual comparisons](eligibility.md) · "
+            + (
+                "[Validation](performance.md)"
+                if current
+                else "[Sensitivity to study selection](sensitivity.md)"
+            ),
         ]
     )
     return "\n\n".join(blocks) + "\n"

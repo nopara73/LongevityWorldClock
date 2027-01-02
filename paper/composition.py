@@ -6,13 +6,15 @@ from lwc.combined import HERE, SEL, SIDES, eligible, grid, instrument, observati
 from lwc.files import ROOT, read_json, sha256
 from research.selection import guide
 
-from .steps import STEPS
+from .steps import SCREEN_STEPS
 
-STAGES = STEPS[:14] + [
+STAGES = SCREEN_STEPS + [
+    ("Eliminate biomarkers that undermine clock repeatability", "finalists"),
     ("Compare ways to combine the mortality curves", "model"),
     ("Estimate the contributions of missing readings", "missing"),
     ("Put the mortality curves on a common scale", "groups"),
     ("Discount information the curves share", "ranking"),
+    ("Optimize the clock for repeatability", "stability"),
     ("Estimate uncertainty from missing readings", "risk-curves"),
     ("Test the equations on people held out of training", "performance"),
     ("Convert the mortality score to years", "years"),
@@ -23,10 +25,16 @@ METHODS = [
     (4, "Root mean square"),
     (3, "Overlap discount alone"),
     (15, "Calibration alone"),
-    (16, "Calibration and overlap discount"),
+    (17, "Calibration and overlap discount"),
+    (18, "Individual repeatability weights"),
+    (16, "Whole-clock repeatability"),
 ]
 EXAMPLE = dict(
     sbp=122,
+    sodium=140,
+    bicarb=25,
+    calcium=9.4,
+    alt=22,
     dbp=76,
     pulse=67,
     height=178,
@@ -145,9 +153,30 @@ def validate(model, perf, calibration, comparison):
         assert np.array_equal(n, n.T) and n.min() >= 0
         assert mat.shape == n.shape == (len(ids), len(ids))
         shares = 1 / (mat * mat).sum(1)
+        assert [r["metric"] for r in row["retests"]] == ids
+        rs = np.asarray([r["all"]["r"] for r in row["retests"]], float)
+        positive = np.maximum(0, np.where(np.isfinite(rs), rs, np.nanmedian(rs)))
+        np.testing.assert_allclose(positive, row["repeatability"])
+        np.testing.assert_allclose(positive.mean(), row["scale_r"])
         np.testing.assert_allclose(
-            row["coefficients"], shares * np.asarray(row["multipliers"]) / shares.sum()
+            row.get("individual_coefficients", row["coefficients"]),
+            shares * np.asarray(row["multipliers"]) / shares.sum() * positive / positive.mean(),
         )
+        np.testing.assert_allclose(
+            row["base_coefficients"], shares * np.array(row["multipliers"]) / shares.sum()
+        )
+    factors = np.asarray(calibration["stability"])
+    assert np.isfinite(factors).all() and factors.min() >= 0
+    np.testing.assert_allclose(factors.mean(), 1)
+    assert calibration["constraint"]["achieved"] >= calibration["constraint"]["target"]
+    np.testing.assert_array_equal(factors, [t["stability_factor"] for t in terms])
+    np.testing.assert_allclose(
+        calibration["coefficients"], np.array(calibration["base_coefficients"]) * factors
+    )
+    np.testing.assert_array_equal(
+        calibration["coefficients"], [t["final_coefficient"] for t in terms]
+    )
+    assert model["score_fields"] == bill(t["metric"] for t in terms if t["final_coefficient"] > 0)
     np.testing.assert_allclose(model["overlap"], calibration["overlap"])
     fit = model["reconstruction"]
     assert len(fit["probability"]) == (3 if sex == 1 else 5)
@@ -166,7 +195,7 @@ def validate(model, perf, calibration, comparison):
         assert list(t["inputs"]) == list(ingredients(k))
         np.testing.assert_allclose(
             [t["discount"], t["final_coefficient"]],
-            [d[i], d[i] * t["multiplier"] / d.sum()],
+            [d[i], d[i] * t["multiplier"] * t["stability_factor"] / d.sum()],
             rtol=1e-8,
         )
         x, y = grid(k, sex)
@@ -197,8 +226,14 @@ class Clock:
         self.model = instrument(side)
         self.terms = self.model["terms"]
         self.fields = self.model["fields"]
+        self.direct = [t for t in self.terms if t["final_coefficient"] > 0]
+        self.direct_fields = self.model["score_fields"]
+        self.formula = dict(terms=self.direct, fields=self.direct_fields)
+        self.visits = read_json(HERE / f"visits-{side}.json")
+        assert self.visits["metrics"] == [t["metric"] for t in self.terms]
         self.perf = read_json(HERE / f"performance-{side}.json")
         calibration = read_json(HERE / f"calibration-{side}.json")
+        self.constraint = calibration["constraint"]
         self.comparison = comparison
         self.overlap_counts = np.asarray(calibration["overlap_counts"])
         validate(self.model, self.perf, calibration, comparison)
@@ -207,7 +242,7 @@ class Clock:
         self.x = observations(self.model, self.values)
         self.full = score(self.model, self.values)
         self.hand = score(self.model, {"grip": self.values["grip"]})
-        assert self.full["sd"] == 0 and self.full["known"] == len(self.terms)
+        assert self.full["sd"] == 0 and self.full["known"] == len(self.direct)
         self.ref = self.model["reference"]
 
     def effect(self, k, x):
@@ -215,7 +250,7 @@ class Clock:
         return np.interp(x, t["x"], t["y"])
 
     def raw(self, k, x):
-        return self.effect(k, x) / self.terms_by_id[k]["final_coefficient"]
+        return np.interp(x, *grid(k, SIDES.index(self.side) + 1))
 
     def contribution(self, k, result):
         return result["contributions"][list(self.terms_by_id).index(k)]
@@ -225,7 +260,8 @@ class Study:
     def __init__(self):
         self.selection = read_json(SEL / "results.json")
         self.early = guide.current()
-        self.survivors = self.early.survivors
+        self.finalists = read_json(HERE / "finalists.json")
+        self.survivors = [*self.early.survivors, self.finalists["count"][2]]
         self.screen = self.early.screen
         self.dna_scale = self.early.dna_scale
         comparison = read_json(HERE / "comparison.json")
@@ -250,7 +286,7 @@ class Study:
         )
 
     def __getitem__(self, side):
-        return {"formula": self.clocks[SIDES.index(side)].model}
+        return {"formula": self.clocks[SIDES.index(side)].formula}
 
     def methods(self):
         for i, name in METHODS:

@@ -24,26 +24,13 @@ const fmt = (x) =>
               maximumSignificantDigits: 4,
           });
 const range = ([a, b]) => (fmt(a) === fmt(b) ? fmt(a) : fmt(a) + "–" + fmt(b));
-const stage = (a) =>
-    a.stage === 15
-        ? "Retained"
-        : a.stage === 13
-          ? a.review === "unavailable"
-              ? "13 · Unstable fit"
-              : "13 · Conflict"
-          : a.stage === 14
-            ? "14 · " +
-              {
-                  untested: "No repeat test",
-                  inputs: "Input failed",
-                  below: "No improvement",
-                  insufficient: "Inconclusive",
-              }[a.decision]
-            : a.stage === 11
-              ? "11 · No data"
-              : a.q == null
-                ? "12 · No test"
-                : "12 · Insufficient evidence";
+const stage = (a) => {
+    if (a.stage > study.guide.steps.length) return "Retained";
+    if (a.stage === 15) return "15 · Zero weight";
+    if (a.stage === 14) return a.review === "unavailable" ? "14 · Unstable fit" : "14 · Conflict";
+    if (a.stage === 13) return a.q == null ? "13 · No test" : "13 · Insufficient evidence";
+    return a.stage === 12 ? "12 · No comparable retest" : "11 · No data";
+};
 const glossary = {
     aligned: "Agreement",
     silent: "No applicable advice",
@@ -81,10 +68,10 @@ function sources(items) {
         .join("");
 }
 function explain(a) {
-    if (a.stage === 11) return "";
+    if (a.stage <= 12) return "";
     const evidence = a.evidence || [];
     const cited = evidence.filter((row) => row.focus);
-    let s = "<p>" + esc(a.reason) + "</p>";
+    let s = (a.stage>=15 && guide.steps.length===15 ? "<p><b>Step 15</b> · "+exitReason(a)+"</p>" : "")+"<p>" + esc(a.reason) + "</p>";
     if (a.repeat) s += "<p><b>Independent repeat · " + glossary[a.repeat] + "</b></p>";
     if (cited.length)
         s +=
@@ -140,23 +127,17 @@ function explain(a) {
             "</details>";
     if (a.q != null)
         s +=
-            "<p>Step 12 · adjusted p = " +
+            "<p>Step 13 · adjusted p = " +
             fmt(a.q) +
             (a.flagged
                 ? " · " + a.flagged.toLocaleString("en-US") + " assay codes omitted from the fit"
                 : "") +
             "</p>";
-    if (a.decision)
-        s +=
-            "<p>Step 14 · " +
-            (a.repeatQ != null
-                ? fmt(a.pairs) + " pairs · adjusted p = " + fmt(a.repeatQ)
-                : "No comparable retest") +
-            (a.parts.length ? "<br>Inputs · " + esc(a.parts.join(", ")) : "") +
-            (a.blocked.length ? "<br>Failed inputs · " + esc(a.blocked.join(", ")) : "") +
-            "</p>";
+    if (a.pairs)
+        s += "<p>Step 12 · " + fmt(a.pairs) + " independent retest pairs" +
+            (a.parts.length ? "<br>Inputs · " + esc(a.parts.join(", ")) : "") + "</p>";
     const heading =
-        a.stage === 12
+        a.stage === 13
             ? "Why it fell out"
             : glossary[a.review] + (a.repeat ? " · readings differed" : "") + " · Evidence";
     return "<details><summary>" + heading + "</summary>" + s + "</details>";
@@ -170,7 +151,7 @@ function panel(a, sex) {
             : range(a.best)
         : "";
     return `<section class="panel ${sex ? "women" : ""}" data-sex="${sex}">
- <div class="caption"><h3 class="sex">${sex ? "Women" : "Men"}</h3><span class="tag ${a.stage === 15 ? "" : a.stage === 13 ? "out" : "mid"}">${stage(a)}</span></div>
+ <div class="caption"><h3 class="sex">${sex ? "Women" : "Men"}</h3><span class="tag ${a.stage > study.guide.steps.length ? "" : a.stage === 14 ? "out" : "mid"}">${stage(a)}</span></div>
  ${
      a.gap
          ? '<p class="gap">' + esc(a.gap) + "</p>"
@@ -335,18 +316,20 @@ function display() {
     const items = study.items.filter((r) => {
         if (single) return r.k === single;
         const subset = sex ? [r.sexes[sex - 1]] : r.sexes;
-        const yes = subset.some((a) => a.stage === 15);
+        const yes = subset.some((a) => a.stage > guide.steps.length);
         const change = subset.some(
             (a) => a.prior || study.newly.some(([k, s]) => k === r.k && r.sexes[s - 1] === a),
         );
-        const recommended = subset.some((a) => a.stage >= 14);
+        const associated = subset.some((a) => a.stage >= 14);
         const conflict = subset.some((a) => a.review === "opposite");
         const eligible =
             mode.subset === "all" ||
             (mode.subset === "linked" && subset.some((a) => a.stage >= 12)) ||
             (mode.subset === "in" && yes) ||
-            (mode.subset === "kept" && recommended) ||
-            (mode.subset === "association" && subset.some((a) => a.stage >= 13)) ||
+            (mode.subset === "eligible" && subset.some((a)=>a.stage>=15)) ||
+            (mode.subset === "zero" && subset.some((a)=>a.stage===15)) ||
+            (mode.subset === "association" && associated) ||
+            (mode.subset === "retested" && subset.some((a) => a.stage >= 13)) ||
             (mode.subset === "conflicts" && conflict) ||
             (mode.subset === "combined" && subset.some((a) => a.checks)) ||
             (mode.subset === "inputs" &&
@@ -374,13 +357,15 @@ function display() {
 }
 const routes = {
     "step-11/kept": "linked",
-    "step-12/kept": "association",
-    "step-13/kept": "kept",
-    "step-13/conflicts": "conflicts",
-    "step-13/combined": "combined",
-    "step-13/inputs": "inputs",
-    "step-14/kept": "in",
-    hazards: "linked",
+    "step-12/kept": "retested",
+    "step-13/kept": "association",
+    "step-14/conflicts": "conflicts",
+    "step-14/combined": "combined",
+    "step-14/inputs": "inputs",
+    "step-14/kept": study.guide.steps.length===15 ? "eligible" : "in",
+    "step-15/kept": "in",
+    "step-15/lost":"zero",
+    hazards: "retested",
 };
 let single = 0;
 function changeView() {
@@ -471,7 +456,7 @@ function contents() {
         "</div><h2>How do we build the clock?</h2>" +
         '<div class="panelbox">' + (study.chapters || []).map(([title,slug],i) =>
         '<a class="gline" href="' + repo + 'docs/' + slug + '.md"><div class="gtext">' +
-        (i+15) + '. ' + esc(title) + '</div><span>↗</span></a>').join('') +
+        (i+guide.steps.length+1) + '. ' + esc(title) + '</div><span>↗</span></a>').join('') +
         '<a class="gline" href="https://nopara73.github.io/LongevityWorldClock/">Open calculator ↗</a></div>';
 }
 
@@ -637,8 +622,8 @@ function navigate() {
     el("guide").hidden = !(extra || list || raw || path === "steps");
     el("journey").hidden = !k;
     el("filters").hidden = el("atlas").hidden = !curves;
-    el("stats").hidden = !(path === "steps" || path === "step-14/kept");
-    el("describe").textContent = list ? "Step " + i + " of 14" : "";
+    el("stats").hidden = !(path === "steps" || path === "step-"+guide.steps.length+"/kept");
+    el("describe").textContent = list ? "Step " + i + " of " + guide.steps.length : "";
     for (const a of document.querySelectorAll("nav a")) {
         if (a.hash === "#" + path || (home && a.id === "back")) a.setAttribute("aria-current", "page");
         else a.removeAttribute("aria-current");

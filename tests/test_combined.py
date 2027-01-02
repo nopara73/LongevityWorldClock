@@ -1,5 +1,6 @@
 """The public calculator uses exactly the panel and scores we evaluated."""
 
+import hashlib
 import json
 import re
 import subprocess
@@ -14,6 +15,69 @@ from lwc.files import read_json
 from lwc.rank import Pairs
 from paper.combined_lock import projection
 from paper.composition import METHODS, STAGES, example
+
+
+def test_individual_agreement_is_the_unconstrained_symmetric_slope():
+    from lwc.repeatability import reliability
+
+    a = np.array([0.0, 1.0, 3.0, 12.0])
+    b = np.array([2.0, 1.0, 3.0, 5.0])
+    x, y = np.r_[a, b], np.r_[b, a]
+    slope = np.polyfit(x, y, 1)[0]
+    assert reliability(a, b) == pytest.approx(slope)
+    assert reliability(b * 8 + 2, a * 8 + 2) == pytest.approx(slope)
+    assert reliability(a, a) == 1
+    assert reliability([2, 2], [2, 2]) is None
+    assert reliability([1, 0], [0, 1]) == -1
+
+
+def test_retest_weights_exclude_fold_and_keep_uncertainty_explicit():
+    from lwc.repeatability import adjust
+
+    x = np.array([0.0, 1.0, 0.0, 1.0])
+    days = np.array([1, 16, 17, 48])
+    folds = np.array([0, 0, 1, 1])
+    pairs = {
+        1: (x, x, days, folds),
+        2: (x, 1 - x, days, folds),
+        3: (x, np.array([1.0, 0.0, 0.0, 1.0]), days, folds),
+        4: (x[:0], x[:0], days[:0], folds[:0]),
+    }
+    fit = dict(coefficients=[1.0] * 4)
+    adjust(fit, pairs, 0)
+    assert fit["retests"][2]["early"]["n"] == 0
+    assert fit["retests"][2]["late"] == dict(n=2, r=1.0)
+    assert fit["retests"][3]["all"]["r"] is None
+    np.testing.assert_allclose(fit["repeatability"], [1.0, 0.0, 1.0, 1.0])
+    np.testing.assert_allclose(fit["coefficients"], [4 / 3, 0.0, 4 / 3, 4 / 3])
+    with pytest.raises(ValueError, match="already applied"):
+        adjust(fit, pairs)
+
+
+def test_whole_clock_instability_uses_joint_changes_and_applies_once():
+    from lwc.stability import apply, matrices
+
+    a = np.array([[1.0, 4.0], [2.0, 2.0], [3.0, 3.0]])
+    b = a + np.array([[1.0, -1.0], [-1.0, 1.0], [2.0, -2.0]])
+    v, n = matrices(a, b)
+    w = np.ones(2)
+    assert w @ n @ w == 0
+    assert w @ v @ w > 0
+    fit = dict(
+        metrics=[1, 2],
+        overlap=np.eye(2),
+        base_coefficients=[1.0, 2.0],
+        multipliers=[2.0, 4.0],
+        coefficients=[0.5, 3.0],
+        repeatability=[0.25, 0.75],
+        scale_r=0.5,
+    )
+    with pytest.raises(ValueError, match="constraint"):
+        apply(fit, [1.0, 1.0], dict(achieved=0.6, target=0.61))
+    apply(fit, [0.0, 2.0], dict(achieved=0.61, target=0.61))
+    assert fit["coefficients"] == [0.0, 4.0]
+    with pytest.raises(ValueError, match="panel"):
+        apply(fit, [0.0, 2.0], dict(achieved=0.61, target=0.61))
 
 
 def test_calibration_needs_two_real_readings():
@@ -88,7 +152,12 @@ def test_single_formula_for_partial_and_full_records(sex, side):
     assert set(row) == set(panel["fields"]) == set(model["fields"])
     assert panel["ids"] == [t["metric"] for t in model["terms"]]
     full = score(model, row)
-    assert full["known"] == len(panel["ids"]) and full["sd"] == 0
+    assert full["known"] == len(panel["scored"]) and full["sd"] == 0
+    assert len(panel["score_fields"]) == 43
+    direct = score(model, {k: row[k] for k in panel["score_fields"]})
+    assert direct["years"] == full["years"] and direct["sd"] == 0
+    assert direct["score"] == full["score"]
+    assert panel["scored"] == [t["metric"] for t in model["terms"] if t["final_coefficient"] > 0]
     assert sum(full["contributions"]) == pytest.approx(full["score"])
     part = score(model, {"grip": row["grip"]}, draws=512)
     assert part["known"] == 1 and part["sd"] > 0
@@ -107,7 +176,7 @@ def test_single_formula_for_partial_and_full_records(sex, side):
     terms = {v["metric"]: v for v in approved["tests"]["rows"] + approved["tests"]["auxiliary"]}
     other = 1253  # Urine creatinine, an ingredient for both sexes.
     assert 118 in panel["ids"] and other in terms[118]["inputs"]
-    terms[other]["decision"] = "drop"
+    terms[other]["available"] = False
     with pytest.raises(ValueError, match="Unverified ingredient"):
         projection(approved, sex)
 
@@ -156,22 +225,31 @@ def test_reader_follows_the_same_comparison_as_the_equations():
     assert all(2719 not in c.terms_by_id and "tg" not in c.fields for c in s.clocks)
     assert "serum_tg" in s.w.fields
     assert sum(np.sum(np.triu(c.overlap_counts == 0, 1)) for c in s.clocks) == 14
-    assert len(STAGES) == 21
-    assert [slug for _, slug in STAGES[18:]] == ["risk-curves", "performance", "years"]
-    assert "docs/panel.md" not in pages and "docs/assets/step-22.svg" not in pages
+    assert len(STAGES) == 23
+    assert [slug for _, slug in STAGES[20:]] == ["risk-curves", "performance", "years"]
+    assert "docs/panel.md" not in pages and "docs/assets/step-24.svg" not in pages
     assert "panel.md" not in doc and all("panel.md" not in page for page in pages.values())
-    assert "(risk-curves.md)" in pages["docs/ranking.md"]
+    assert "(stability.md)" in pages["docs/ranking.md"]
+    assert "(risk-curves.md)" in pages["docs/stability.md"]
+    assert "(stability.md)" in pages["docs/finalists.md"]
+    assert "## Painful losses" in pages["docs/finalists.md"]
+    assert (
+        "15. [Eliminate biomarkers that undermine clock repeatability](docs/finalists.md)<br>If your health hasn’t changed, your biological age shouldn’t either. [54 biomarkers]("
+        in doc
+    )
+    assert "#step-15/kept) remain." in doc
+    assert s.finalists["count"] == [44, 45, 54]
     assert "Reading order" not in pages["docs/full-results.md"]
     for c in s.clocks:
         for key in ("audit", "later"):
             assert "short" not in c.perf[key]["estimates"]
             assert "score-short" not in c.perf[key]["deltas"]
-    for i, (title, slug) in enumerate(STAGES[14:], 15):
+    for i, (title, slug) in enumerate(STAGES[15:], 16):
         body = pages[f"docs/{slug}.md"]
         assert body.startswith("# " + title + "\n")
         assert f"assets/step-{i}.svg" in body
         assert f"{i}. [{title}](docs/{slug}.md)\n" in doc
-    assert {i for i, _ in METHODS} == {1, 3, 4, 12, 15, 16}
+    assert {i for i, _ in METHODS} == {1, 3, 4, 12, 15, 16, 17, 18}
     for name, *values in s.methods():
         assert name in pages["docs/model.md"]
         assert " | ".join(values) in pages["docs/model.md"]
@@ -179,13 +257,13 @@ def test_reader_follows_the_same_comparison_as_the_equations():
         equation = pages[f"docs/{clock.side}.md"]
         display = equation.split("```math\n")[1].split("\n```")[0]
         assert (
-            f"## [{clock.sexes} · {len(clock.fields)} inputs](docs/{clock.side}.md)\n\n```math\n{display}\n```"
+            f"## [{clock.sexes} · {len(clock.direct_fields)} inputs](docs/{clock.side}.md)\n\n```math\n{display}\n```"
             in doc
         )
-        assert rf"\sum_{{i=1}}^{{{len(clock.terms)}}}" in display
+        assert rf"\sum_{{i=1}}^{{{len(clock.direct)}}}" in display
         rows = re.findall(r"\\text\{([^{}]+)\}&\\enspace\\text\{([^{}]+)\}", display)
-        keys = [k for _, group in calculator["groups"] for k in group if k in clock.fields]
-        assert sorted(keys) == sorted({k for t in clock.terms for k in t["inputs"]})
+        keys = [k for _, group in calculator["groups"] for k in group if k in clock.direct_fields]
+        assert sorted(keys) == sorted({k for t in clock.direct for k in t["inputs"]})
         names = [FIELDS[k][0] for k in keys]
         assert [name for _, name in rows] == names
         assert (
@@ -200,7 +278,19 @@ def test_reader_follows_the_same_comparison_as_the_equations():
         assert icons["urine_albumin"] == icons["urine_creatinine"] == "🧪"
         assert "Mid-arm muscle circumference" not in display
         assert "Mid-arm muscle circumference" in equation
-        for term in clock.terms:
+        # Freeze the original constrained solution at full precision.
+        digest = hashlib.sha256(
+            np.asarray([t["stability_factor"] for t in clock.terms], dtype="<f8").tobytes()
+        ).hexdigest()
+        assert (
+            digest
+            == {
+                "men": "f7d89dad889239e611d767d5702e3f7ddc6271a6838f809a5d2f1cf08830b2ad",
+                "women": "6d727b26aa3bad7252913c8834b21f8e3120901094e6a3796bd568d0663d7627",
+            }[clock.side]
+        )
+        assert clock.constraint["achieved"] >= clock.constraint["target"]
+        for term in clock.direct:
             assert f"| {term['calibration_pairs']:,} | {term['multiplier']:.7g} |" in equation
 
 

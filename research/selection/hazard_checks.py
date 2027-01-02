@@ -60,6 +60,7 @@ def numerical():
 def verify(ts, cc, data):
     numerical()
     hr = hazards.stored()
+    ts = {k: r for k, r in ts.items() if r["retested"]}
     assert hr.keys() == ts.keys()
     items = {r["k"]: r for r in data["items"]}
     for (k, s), test in ts.items():

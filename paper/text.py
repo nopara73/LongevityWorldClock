@@ -10,7 +10,7 @@ from lwc.years import FLOOR
 from .explorer import EQUIPMENT, input_groups
 from .labels import FIELDS, expressions
 from .metadata import CALCULATOR, FULL, PDF, TOOL, download, reader
-from .steps import GROUPS, NUMBER, STEPS
+from .steps import GROUPS, NUMBER, SCREEN_STEPS, STEPS
 from .study import LABELS, SIDES, fixed, interval, signed, value
 
 DIRECTION = "We exclude a relationship if any of our 99 sources recommends moving in the opposite direction."
@@ -121,9 +121,9 @@ def step_copy():
             "systematic review or meta-analysis as a proxy for that."
         ),
         11: "We need to know each person’s age and sex at the time of measurement, how long they were followed and whether they died during that period.",
-        12: "We can argue endlessly about what constitutes good health. Death leaves considerably less room for interpretation.",
-        13: DIRECTION,
-        14: "If your health hasn’t changed, your biological age shouldn’t either.",
+        12: "If your health hasn’t changed, your biological age shouldn’t either.",
+        13: "We can argue endlessly about what constitutes good health. Death leaves considerably less room for interpretation.",
+        14: DIRECTION,
     }
 
 
@@ -148,8 +148,16 @@ def readme(info, study, *, guide_site=None, steps_list=STEPS):
         f"Of these, we identify [{study.screen['raw']:,}]({route('inventory/individual')}) as relevant."
     )
     descriptions = step_copy()
+    if not guide_site:
+        descriptions[12], descriptions[13], descriptions[14] = (
+            descriptions[13],
+            descriptions[14],
+            descriptions[12],
+        )
+    if guide_site and len(steps_list) == 23:
+        descriptions[15] = "If your health hasn’t changed, your biological age shouldn’t either."
     if guide_site:
-        descriptions[13] = (
+        descriptions[14] = (
             "A better score shouldn’t come from going against a recommendation or losing physical capacity. We check each biomarker and every input in its formula."
         )
     for number, description in descriptions.items():
@@ -157,8 +165,11 @@ def readme(info, study, *, guide_site=None, steps_list=STEPS):
         steps[number - 1] += (
             f"<br>{description} [{study.survivors[number - 1]:,} biomarkers]({url}) remain."
         )
-    for first, end in zip(GROUPS, [*list(GROUPS)[1:], len(steps) + 1], strict=True):
-        parts.append("### " + GROUPS[first])
+    from .steps import CLOCK_GROUPS
+
+    groups = CLOCK_GROUPS if len(steps_list) == 23 else GROUPS
+    for first, end in zip(groups, [*list(groups)[1:], len(steps) + 1], strict=True):
+        parts.append("### " + groups[first])
         parts.append("\n".join(steps[first - 1 : end - 1]))
     parts.append(INDIVIDUALIZATION)
     return "\n\n".join(parts) + "\n"
@@ -177,11 +188,11 @@ def selection_readme(original, result, site, study):
     lines = original.splitlines()
     lines[2] = status({"version": tag}, site + "#guide")
     descriptions = step_copy()
-    descriptions[13] = (
+    descriptions[14] = (
         "A better score shouldn’t come from going against a recommendation or losing physical capacity. We check each biomarker and every input in its formula."
     )
     for step, count in enumerate(study.survivors, 1):
-        title, slug = STEPS[step - 1]
+        title, slug = SCREEN_STEPS[step - 1]
         (i,) = [pos for pos, line in enumerate(lines) if line.startswith(f"{step}. [")]
         if step == 1:
             description = (
@@ -196,6 +207,8 @@ def selection_readme(original, result, site, study):
     pos = lines.index("### " + GROUPS[NUMBER["model"]]) + 2
     if lines[pos].startswith(("Both clocks require", "The equations above and Steps 15–")):
         del lines[pos : pos + 2]
+    if _last_step(original) == 23:
+        pos = next(i for i, line in enumerate(lines) if line.startswith("15. ["))
     if not lines[pos].startswith("15. ["):
         raise ValueError("Check the boundary between screening and clock fitting")
     lines[pos:pos] = [

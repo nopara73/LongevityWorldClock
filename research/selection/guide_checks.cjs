@@ -2,7 +2,7 @@
 const { readFileSync } = require("node:fs");
 const vm = require("node:vm");
 const assert = require("node:assert/strict");
-const html = readFileSync("output/selection/index.html", "utf8");
+const html = readFileSync(process.argv[2] || "output/selection/index.html", "utf8");
 const payload = html.split('id="data">')[1].split("</script>")[0];
 const script = html.split("<script>")[1].split("</script>")[0];
 new vm.Script(script);
@@ -15,6 +15,24 @@ const scope = vm.createContext({
 });
 vm.runInContext(script.slice(0, script.indexOf("const el =")), scope);
 scope.buildIndex();
+if (process.argv[2]) {
+    const final = JSON.parse(readFileSync("studies/scoring/finalists.json", "utf8"));
+    assert.equal(guide.steps.length, 15);
+    assert.equal(guide.steps[14][1], "finalists");
+    assert.equal(study.chapters[4][1], "stability");
+    assert.equal(study.chapters.length, 8);
+    assert.deepEqual(study.counts.at(-1), final.count);
+    for (const [stage, entries] of [[16, final.pairs], [15, final.zero]]) {
+        const actual = study.items.flatMap(({k, sexes}) =>
+            sexes.flatMap((s, i) => s.stage === stage ? [[k, i + 1]] : []));
+        assert.deepEqual(actual.sort((a,b) => a[0]-b[0] || a[1]-b[1]), entries);
+        for (const [k, sex] of entries) {
+            assert.equal(scope.stops("m"+k)[sex-1], stage);
+            assert.equal(scope.index.get(k).sexes[sex-1].coefficient > 0, stage === 16);
+        }
+    }
+    assert.match(html, /#step-15\/kept">Finalists/);
+}
 for (const [term, key] of Object.entries({
     ApoB: 98,
     "RW-apoB": 7605,
@@ -137,7 +155,10 @@ for (const [sex, r] of scope.index.get(53).sexes.entries()) {
 for (const row of study.items) {
     for (const [sex, a] of row.sexes.entries()) {
         const h = a.hr;
-        if (a.stage === 11) continue;
+        if (a.stage <= 12) {
+            assert.ok(!h && a.gap);
+            continue;
+        }
         if (!h.beta) {
             assert.ok(h.gap);
             continue;

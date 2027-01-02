@@ -1,6 +1,6 @@
 # Which measurements tell us the same thing?
 
-Step 18 uses people who had both tests to calculate how closely the two mortality curve scores track each other. We have paired readings for **2,057 of 2,071** comparisons across the two clocks. All 14 gaps involve grip strength.
+Step 19 uses people who had both tests to calculate how closely the two mortality curve scores track each other. We have paired readings for **2,389 of 2,403** comparisons across the two eligible pools before the whole-clock fit. All 14 gaps involve grip strength.
 
 ## How well did the correlations hold up?
 

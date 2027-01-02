@@ -100,7 +100,8 @@ def validate_panel(p, v, keys, out, sex, stages=("later", "audit")):
         g = f[f.partition.eq(stage)]
         assert g.index.equals(p[p.index.isin(g.index)].index)
         data, ok = collect(out, sex, stage, len(g), coef)
-        q = data["estimated"][ok] / coef
+        q = data["unscaled"][ok]
+        np.testing.assert_allclose(q * coef, data["estimated"][ok], atol=1e-10)
         g = g[ok]
         visible = v.loc[g.index, keys]
         discount = 1 / (np.array(fit["overlap"]) ** 2).sum(1)
@@ -114,6 +115,8 @@ def validate_panel(p, v, keys, out, sex, stages=("later", "audit")):
             observed=np.nanmean(np.where(visible.notna(), q, np.nan), axis=1),
             rms=np.sqrt((q * q).mean(1)),
             discount=q @ discount,
+            individual=q @ fit["individual_coefficients"],
+            overlap=q @ fit["base_coefficients"],
             baseline=published(
                 previous, v.reindex(index=g.index, columns=previous_keys).to_numpy()
             ),
@@ -126,7 +129,15 @@ def validate_panel(p, v, keys, out, sex, stages=("later", "audit")):
             g,
             load()[0],
             scores,
-            [*contrasts, ("score", "calibrated"), ("score", "baseline")],
+            [
+                *contrasts,
+                ("score", "calibrated"),
+                ("score", "baseline"),
+                ("score", "individual"),
+                ("score", "overlap"),
+                ("overlap", "mean"),
+                ("individual", "mean"),
+            ],
             weighted=False,
             adjustment=adjust,
         )

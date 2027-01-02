@@ -26,11 +26,11 @@ The [original reconstruction](transfer/README.md) estimates missing quantities e
 
 **Reconstruction within connected protocols.** We used one joint model per sex with empirical measurement distributions. We estimated missing correlations through measurements the studies share. This gave lower error than [factor analysis](factors.md) in both sexes.
 
-For [Step 18](overlap.md), 2,057 of the 2,071 pairs of curve scores have direct measurements. We use those pairs as measured and estimate only the 14 missing correlations.
+For [Step 19](overlap.md), 2,389 of the 2,403 pairs of curve scores have direct measurements. We use those pairs as measured and estimate only the 14 missing correlations.
 
-For [Step 19](../scoring/uncertainty.md), we score each possible complete profile (“ghost”). Their probabilities tell us how much each one counts. The average gives the person’s score and the standard deviation tells us how uncertain it is because of missing measurements.
+For [Step 21](../scoring/uncertainty.md), we score each possible complete profile (“ghost”). Their probabilities tell us how much each one counts. The average gives the person’s score and the standard deviation tells us how uncertain it is because of missing measurements.
 
-The [masked comparison](validation.md) tested mortality rankings on the same people, first with all their usable readings and then with progressively more readings hidden. The [Step 20 results](../../docs/performance.md) use the same fitted reconstruction as the calculator.
+The [masked comparison](validation.md) tested mortality rankings on the same people, first with all their usable readings and then with progressively more readings hidden. The [Step 22 results](../../docs/performance.md) use the same fitted reconstruction as the calculator.
 
 Suppose someone has a urine albumin result and no urine creatinine result. Each possible creatinine reading gives a different albumin-to-creatinine ratio. Every profile must use that person's actual albumin in both places.
 

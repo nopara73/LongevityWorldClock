@@ -95,6 +95,8 @@ def checked_rules(jobs, prefix=""):
     receipts = set()
     rules = defaultdict(list)
     for (row, request, mapping), a, b in zip(jobs, *readings, strict=True):
+        if a.get("transport") != b.get("transport"):
+            raise ValueError("The two readings used different review methods.")
         for n, res in enumerate([a, b], 1):
             check(row, request, res, n)
             assert res["receipt"] not in receipts

@@ -164,7 +164,11 @@ The [frozen plan](review-plan.json) identifies the prompt, settings and fingerpr
 
 The normal commands above reconstruct each prompt and replay the recorded answers. They require no API credentials. The [medical checks](medical.py) detect changed curves, altered prompts, duplicate response receipts, missing judgments and extra cases. Each receipt is a hash of a response identifier. It checks distinctness within the register and does not authenticate the service.
 
-Only to run a **new batch** of judgments, freeze the [model choice](../docs/research-rules.md) before the first request, make a new empty directory, and prepare aggregate cases from the Step 12 checkpoints. The separate `ask` command uses an authorized OpenAI API key in `OPENAI_API_KEY` and incurs charges. Keep its output separate from a released register.
+For a **new batch**, freeze the [model choice](../docs/research-rules.md) before the first request, make a new empty directory and prepare aggregate cases from the Step 12 checkpoints. Keep its output separate from a released register.
+
+`ask` runs [Codex CLI](codex_review.py) with your ChatGPT account. Check `codex login status` first. New readings count toward your Codex usage. A missing ChatGPT login, a usage limit that blocks a request or an unavailable model stops the run. There is no API key fallback.
+
+Each new reading uses a fresh temporary directory and an ephemeral thread. The runner supplies the frozen prompt, answer schema, model and reasoning effort. It rejects tool activity, extra answers and output above the frozen token limit. Codex reports usage after generation. Records marked `codex-exec-chatgpt` identify the model requested from the CLI and use a hash of the thread identifier for the receipt. The CLI can omit the resolved model from its event stream. Keep the two readings for each comparison on the same review method.
 
 ```sh
 python -m research.review prepare .artifacts/pooled .artifacts/new-review/cases

@@ -9,6 +9,7 @@ h1,h2{font:normal 32px/1.16 Georgia,serif;letter-spacing:-.025em;margin:0}h1{fon
 h3{margin:25px 0 6px;color:var(--accent);padding-bottom:8px;border-bottom:1px solid var(--line)}label.field{display:grid;align-items:center;grid-template-columns:1fr 89px 82px;gap:9px;font-size:14px;padding:6px;border-radius:6px;margin:0 -6px}.field:focus-within{background:var(--pale)}.field input{width:100%;text-align:right;padding:6px;font-weight:580;appearance:textfield}.field input::-webkit-inner-spin-button{appearance:none}.field small{color:var(--hint)}[aria-invalid=true]{border-color:#ac432a;color:#93331c;background:#fff4ec}aside{position:sticky;top:12px;min-width:0}.score{background:var(--dark);color:white;padding:23px 25px}.score a{color:white}#age{font:normal 65px Georgia}.score .facts{border-top:1px solid #ffffff57;padding-top:15px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;font-size:13px}.facts b{display:block;font-size:20px;margin-top:2px;font-weight:500}.score .row2{margin:10px 0 18px;gap:8px;align-items:baseline}.score .row2 div{white-space:nowrap}.score small{font-size:13px}
 #msg,#warning{padding:10px 22px;background:#fdf0e2;color:#843917;font-size:14px}#status{margin:0 0 12px}.inner select{margin:10px 0 6px;width:100%;text-overflow:ellipsis;font-size:16px}#plot{display:block;width:100%;color:var(--accent);margin:7px 0}details{margin:15px 0 0}summary{cursor:pointer;color:var(--accent);font-weight:560;font-size:14px}.inner p{margin:9px 0;font-size:14px}.inner p:last-child{margin-bottom:0}#summary{background:var(--pale);line-height:1.5;padding:10px 13px;border-radius:6px;font-size:14px}footer{padding:26px 0 35px;flex-wrap:wrap}footer span{margin-left:auto}#mobile{display:none}#intro{max-width:445px;margin:0 auto;color:var(--hint);font-size:14px}#badge{padding:3px 8px;border-radius:4px;background:#ffffff25;font-size:12px}#breakdown{max-height:285px;overflow:auto}#breakdown button{display:flex;gap:6px;justify-content:space-between;background:transparent;font-size:13px;font-weight:400;text-align:left;width:100%;padding:8px 4px;border:0;border-bottom:1px solid var(--line);border-radius:0}#breakdown button:hover{background:var(--pale)}.italic{font-style:italic;color:var(--hint)}#empty{padding:20px 0}.score .label{color:white}#detail{color:var(--accent)}[hidden]{display:none!important}
 @media(max-width:860px){.layout{grid-template-columns:1fr}aside{position:static;grid-row:1}main,header,footer{width:min(600px,94%)}#top{padding:17px 0}#top button{font-size:15px;padding:8px 16px}#top h1{font-size:24px}.sheet,.inner{padding:16px}#age{font-size:50px}.score{padding:18px 17px}.score .facts{font-size:11px}.facts b{font-size:17px}#mobile{display:flex;position:sticky;top:0;z-index:2;padding:10px 15px;background:var(--dark);color:#fff;margin:0 -16px 14px}#mobile a{color:white}.sheet{overflow:visible}label.field{grid-template-columns:1fr 75px 65px;gap:6px;font-size:13px}.field input{font-size:16px}.inner{font-size:14px}.brand{font-size:11px;letter-spacing:.02em}header nav{font-size:12px;gap:9px}#start button{font-size:22px;padding:19px 13px}#start .actions{gap:8px}#start p{font-size:16px}#start{margin:65px auto}#plot{max-height:137px}#summary{font-size:13px}}@media(max-width:470px){.brand:before{display:none}#top h1{font-size:21px}.score .row2 small{max-width:135px;text-align:right}.sheet .actions{flex-wrap:wrap}input[type=search]{flex-basis:100%}.sheet .actions button{flex:1}footer{gap:10px}footer span{margin:0}}
+#inputs details{margin-top:18px;border-top:1px solid var(--line);padding:16px 0 0}#inputs summary{color:var(--dark);font-weight:600;cursor:pointer;font-size:14px}
 </style></head>
 <body>
 <header><div class="brand">Longevity World Clock</div><nav><a href="@@GUIDE@@#guide">Guide ↗</a><a href="@@DOC@@model.md">Research ↗</a></nav></header>
@@ -55,26 +56,30 @@ function choose(next){
  side=next;model=data[side];profile=records[side];el('app').hidden=false;el('start').hidden=true;
  document.body.className=side;document.querySelectorAll('[data-sex]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sex===side));
  el('inputs').replaceChildren();el('find').value='';el('empty').hidden=true;
- for(const [category,keys] of data.groups){
-   const active=keys.filter(k=>model.fields.includes(k));if(!active.length)continue;
-   const group=document.createElement('div'),head=document.createElement('h3');head.textContent=category;group.append(head);
+ const aux=model.fields.filter(k=>!model.score_fields.includes(k));
+ const extra='Extra readings for partial estimates';
+ for(const [category,keys] of [...data.groups,[extra,aux]]){
+   const optional=category===extra;
+   const active=optional?keys:keys.filter(k=>model.score_fields.includes(k));if(!active.length)continue;
+   const group=document.createElement(optional?'details':'div'),head=document.createElement(optional?'summary':'h3');
+   head.textContent=category+(optional?' · '+active.length:'');group.append(head);
    for(const k of active){
      const f=data.fields[k],lab=document.createElement('label'),name=document.createElement('span'),unit=document.createElement('small'),box=document.createElement('input');
      lab.className='field';lab.dataset.search=(f.name+' '+f.code+' '+k+' '+category+' '+f.unit).toLowerCase();
      name.textContent=f.name;unit.textContent=f.unit;box.id='field-'+k;box.type='number';box.step='any';box.inputMode='decimal';box.autocomplete='off';box.value=profile[k]??'';
-     box.onfocus=()=>{el('curve').selectedIndex=model.terms.findIndex(t=>t.inputs.includes(k));plot();};
+     if(!optional)box.onfocus=()=>{el('curve').value=model.terms.find(t=>t.final_coefficient&&t.inputs.includes(k)).metric;plot();};
      box.oninput=()=>{if(box.value==='')delete profile[k];else profile[k]=box.valueAsNumber;demo[side]=false;update();};
      lab.append(name,box,unit);group.append(lab);
    }
    el('inputs').append(group);
  }
- el('curve').replaceChildren(...model.terms.map(t=>new Option(t.name,t.metric)));
+ el('curve').replaceChildren(...model.terms.filter(t=>t.final_coefficient).map(t=>new Option(t.name,t.metric)));
  el('curve').value=53;el('explore').open=innerWidth>860;
  const c=model.c;el('study').textContent='Internal test C-index '+c.c.toFixed(3)+' (95% interval '+c.lo.toFixed(3)+'–'+c.hi.toFixed(3)+'). No complete panels were available.';
  update();
 }
 function plot(){
- const j=el('curve').selectedIndex,t=model.terms[j];if(!t)return;
+ const j=model.terms.findIndex(t=>t.metric===+el('curve').value),t=model.terms[j];if(!t)return;
  const v=last?.values[j],known=Number.isFinite(v),val=last?.parts[j];
  let [lo,hi]=t.bounds;
  if(known){lo=Math.min(lo,Math.max(t.x[0],v));hi=Math.max(hi,Math.min(t.x.at(-1),v));}
@@ -97,8 +102,8 @@ function update(){
  if(bad)throw Object.assign(new Error('Check '+data.fields[bad].name+'.'),{keys:[bad]});
  last=estimate(data,side,profile);
  }catch(e){error=e.message;for(const k of (e.keys||[]))el('field-'+k).setAttribute('aria-invalid','true');}
- const n=Object.keys(profile).length,K=last?.known||0,N=model.terms.length;
- el('count').textContent=n+' / '+model.fields.length+' entered';el('progress').style.width=(100*n/model.fields.length)+'%';
+ const n=model.score_fields.filter(k=>k in profile).length,K=last?.known||0,N=model.terms.filter(t=>t.final_coefficient).length;
+ el('count').textContent=n+' / '+model.score_fields.length+' direct inputs';el('progress').style.width=(100*n/model.score_fields.length)+'%';
  el('badge').textContent=demo[side]?'Fictional example':!last?'Your profile':K<N?'Partial estimate':'Full profile';
  el('age').textContent=last?last.years.toFixed(1):'—';el('score').textContent=last?last.score.toFixed(5):'—';el('known').textContent=K+' / '+N;
  el('mobileResult').textContent=last?last.years.toFixed(1)+' years · '+(N-K)+' estimated':error||'Add a reading';
@@ -110,10 +115,11 @@ function update(){
  el('sd').textContent=last?last.sd.toFixed(5):'—';
  el('breakdown').replaceChildren();
  if(last)model.terms.forEach((t,i)=>{
+   if(!t.final_coefficient)return;
    const b=document.createElement('button'),v=document.createElement('span');
    b.textContent=t.name;v.textContent=last.parts[i].toFixed(6);b.append(v);
    if(last.values[i]===null){b.className='italic';v.textContent='Est. '+v.textContent;}
-   b.onclick=()=>{el('curve').selectedIndex=i;el('explore').open=true;plot();el('explore').scrollIntoView({block:'nearest'});};
+   b.onclick=()=>{el('curve').value=t.metric;el('explore').open=true;plot();el('explore').scrollIntoView({block:'nearest'});};
    el('breakdown').append(b);
  });else el('breakdown').textContent='No score yet.';
  plot();
@@ -121,7 +127,10 @@ function update(){
 el('find').oninput=()=>{
  const words=el('find').value.toLowerCase().trim().split(/\s+/);
  for(const lab of document.querySelectorAll('.field'))lab.hidden=!words.every(w=>lab.dataset.search.includes(w));
- for(const group of el('inputs').children)group.hidden=!group.querySelector('label:not([hidden])');
+ for(const group of el('inputs').children){
+  group.hidden=!group.querySelector('label:not([hidden])');
+  if(group.tagName==='DETAILS')group.open=!!el('find').value.trim()&&!group.hidden;
+ }
  el('empty').hidden=!!document.querySelector('.field:not([hidden])');
 };
 function fill(example){

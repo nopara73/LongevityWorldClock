@@ -1,12 +1,12 @@
-"""13b. One stateless call per biomarker. Separate verdicts by sex. Publication and replay never call the API."""
+"""13b. One fresh Codex session per biomarker and reading. Replay stays offline."""
 
 import argparse
 import hashlib
 import json
-import os
 import time
 from pathlib import Path
 
+from .codex_review import TRANSPORT, LoginRequired, submitted
 from .implications import implications
 from .passages import passages
 from .plain import description, heading, profile
@@ -148,7 +148,8 @@ def digest(request):
 
 
 def verify_record(v):
-    if v["model"] != MODEL or v["effort"] != EFFORT or v["resolved_model"] != MODEL:
+    resolved = (MODEL, None) if v.get("transport") == TRANSPORT else (MODEL,)
+    if v["model"] != MODEL or v["effort"] != EFFORT or v["resolved_model"] not in resolved:
         raise ValueError("The review model or settings changed")
     request = payload(v)
     if v["request_sha256"] != digest(request):
@@ -200,33 +201,6 @@ def expand(v):
     return result
 
 
-def submitted(request):
-    # Do not follow redirects or send credentials to another endpoint.
-    import http.client
-
-    conn = http.client.HTTPSConnection("api.openai.com", timeout=150)
-    try:
-        conn.request(
-            "POST",
-            "/v1/responses",
-            body=compact(request).encode("utf8"),
-            headers={
-                "Content-Type": "application/json",
-                "Authorization": "Bearer " + os.environ["OPENAI_API_KEY"],
-            },
-        )
-        response = conn.getresponse()
-        body = json.loads(response.read())
-        if response.status != 200:
-            err = body.get("error", {})
-            raise RuntimeError(
-                f"HTTP {response.status}, {err.get('type')}, {err.get('code')}, field {err.get('param')}"
-            )
-        return body
-    finally:
-        conn.close()
-
-
 def answer(facts, call=submitted):
     request = payload(facts)
     response = call(request)
@@ -247,8 +221,9 @@ def answer(facts, call=submitted):
         **facts,
         model=MODEL,
         effort=EFFORT,
-        resolved_model=response["model"],
+        resolved_model=response.get("resolved_model", response["model"]),
         request_sha256=digest(request),
+        transport=response.get("transport", "api"),
         receipt=hashlib.sha256(response["id"].encode("utf8")).hexdigest(),
         answers=result,
     )
@@ -405,7 +380,11 @@ def request_once(f, dest, locked):
     lock = done.with_suffix(".pending")
     with lock.open("x", encoding="utf8") as fd:
         fd.write(digest(payload(entry)))
-    review = answer(entry)
+    try:
+        review = answer(entry)
+    except LoginRequired:
+        lock.unlink()  # No session started, so signing in and retrying is safe.
+        raise
     verify_record(review)
     with done.open("x", encoding="utf8", newline="\n") as fd:
         fd.write(compact(review) + "\n")
@@ -422,24 +401,18 @@ def run_requests(cases, dest, run, path):
     ):
         raise ValueError("Finish the primary pass before the repeat")
     dest = dest / run
-    if not os.environ.get("OPENAI_API_KEY"):
-        raise RuntimeError("The independent reviewer is unavailable")
     dest.mkdir(parents=True, exist_ok=True)
     start = time.monotonic()
     n = 0
-    # A small I/O pool. Contexts, reservations and response files are per biomarker.
-    from concurrent.futures import ThreadPoolExecutor
-
-    files = sorted(cases.glob("*.json"), key=lambda f: int(f.stem))
-
-    def one(f):
-        return request_once(f, dest, locked)
-
-    with ThreadPoolExecutor(max_workers=2) as pool:
-        for f, complete in zip(files, pool.map(one, files), strict=True):
-            if complete:
-                n += 1
-                print(n, f.name, f"{time.monotonic() - start:.1f}s", flush=True)
+    # Do not queue more sessions after an authentication or usage failure.
+    for f in sorted(cases.glob("*.json"), key=lambda f: int(f.stem)):
+        if run == "repeat" and not (dest / f.name).exists():
+            first = json.loads((dest.parent / "primary" / f.name).read_text("utf8"))
+            if first.get("transport") != TRANSPORT:
+                raise ValueError("Restore the matching archived repeat before running Codex.")
+        if request_once(f, dest, locked):
+            n += 1
+            print(n, f.name, f"{time.monotonic() - start:.1f}s", flush=True)
     print(n, "new model answers.")
 
 
@@ -486,7 +459,7 @@ if __name__ == "__main__":
     p.add_argument("cases", type=Path)
     p.add_argument("dest", type=Path)
     p.add_argument("--plan", type=Path, required=True)
-    p = sub.add_parser("ask", help="Use the configured account for paid API requests")
+    p = sub.add_parser("ask", help="Use codex exec with a ChatGPT login for new readings")
     p.add_argument("cases", type=Path)
     p.add_argument("dest", type=Path)
     p.add_argument("--plan", type=Path, default=FREEZE)

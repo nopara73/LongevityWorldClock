@@ -317,15 +317,16 @@ def dataset():
 
     ts = tests()
     hr = stored()
-    assert hr.keys() == ts.keys()
+    assert hr.keys() == {pair for pair, t in ts.items() if t["retested"]}
     cc = curves()
     result = read("results.json")
     info = {r["metric"]: r for r in rows(HERE.parent / "decisions-9-11.jsonl")}
     facts = {f["metric"]: f for f in read("cases.json")}
     audit = apply(review(list(facts.values())))
     idx = {r["metric"]: r for r in result["tests"]["rows"] + result["tests"]["auxiliary"]}
-    old = set(map(tuple, result["changes"]["14"]["lost"]))
+    old = set(map(tuple, result["changes"]["finalists"]["lost"]))
     examples = read("illustrations.json")
+    examples["7080-2"] = dict(v="hdl", a=90, b=110, st=dict(tg=100))
     allrows = []
     for k in sorted({k for k, s in ts}):
         unit = info[k]["unit"]
@@ -342,10 +343,23 @@ def dataset():
                 row["sexes"].append(dict(stage=11, gap="No linked data in this group."))
                 continue
             t = ts[pair]
+            item = idx[k]
+            if not t["retested"]:
+                row["sexes"].append(
+                    dict(
+                        stage=12,
+                        gap=item["gap"],
+                        reason=item["gap"],
+                        blocked=[idx[u]["name"] for u in item["blocked_by"]],
+                    )
+                )
+                continue
             a = coords(cc[pair], t) if pair in cc else dict(gap="No estimable follow-up window.")
             a.update(
                 hr=hr[t.get("shared", k), s],
-                stage=12,
+                stage=13,
+                pairs=item["n"],
+                parts=[idx[u]["name"] for u in item["inputs"]],
                 prior=pair in old,
                 q=t["q"] if t.get("p") is not None else None,
                 reason="Insufficient evidence to test."
@@ -354,21 +368,11 @@ def dataset():
             )
             if t["predicts"]:
                 a.update(
-                    stage=13,
+                    stage=14,
                     **evidence(audit[pair], k, s, unit, cc[pair], examples.pop(f"{k}-{s}", None)),
                 )
-                if [k, s] in result["steps"]["13"]["pairs"]:
-                    item = idx[k]
-                    kept = [k, s] in result["steps"]["14"]["pairs"]
-                    a.update(
-                        stage=15 if kept else 14,
-                        decision=item["decision"],
-                        blocked=[idx[u]["name"] for u in item.get("blocked_by", [])],
-                        parts=[idx[u]["name"] for u in item.get("inputs", [])],
-                        repeatQ=item["q"],
-                        pairs=(item.get("pooled") or {}).get("n"),
-                        reduction=(item.get("pooled") or {}).get("reduction"),
-                    )
+                if [k, s] in result["steps"]["14"]["pairs"]:
+                    a["stage"] = 15
             row["sexes"].append(a)
         if any("x" in a for a in row["sexes"]):
             blocks = [a for a in row["sexes"] if "x" in a]
@@ -383,12 +387,14 @@ def dataset():
             if k == 1125:
                 row["wide"][1] = max(row["wide"][1], h * 1.25)
         allrows.append(row)
-    assert not examples
+    assert all(
+        list(map(int, key.split("-"))) not in result["steps"]["13"]["pairs"] for key in examples
+    )
     return dict(
         items=allrows,
         guide=guide.dataset(),
         kinds=read("kinds.json"),
-        newly=result["changes"]["14"]["added"],
+        newly=result["changes"]["finalists"]["added"],
         counts=[v["count"] for v in result["steps"].values()],
         base=result["edition"],
     )
@@ -400,6 +406,16 @@ def render(folder=BASE, data=None):
     js = '"use strict";\n' + "\n".join(
         (HERE / file).read_text("utf8") for file in ("hazard.js", "lookup.js", "atlas.js")
     )
+    if data and len(data["guide"]["steps"]) == 15:
+        template = (
+            template.replace('#step-14/kept">Finalists', '#step-15/kept">Finalists')
+            .replace("repeat(14,minmax", "repeat(15,minmax")
+            .replace(
+                "Step 14 · Finalists</option>",
+                'Step 15 · Finalists</option><option value="zero">Step 15 · Zero weight</option><option value="eligible">Step 14 · Eligible for fitting</option>',
+            )
+            .replace("Excluded by Step 14", "Excluded by Step 15")
+        )
     data = compact(data if data is not None else dataset()).replace("<", r"\u003c")
     (folder / "index.html").write_text(
         template.replace("/* PLOTS */", js).replace("/* PAYLOAD */", data), "utf8", newline="\n"

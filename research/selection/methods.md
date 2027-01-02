@@ -1,6 +1,6 @@
 # How to read the curves
 
-[Find a biomarker](https://nopara73.github.io/LongevityWorldClock/curves/#guide) by name or abbreviation. Select a numbered step to see the decision. For biomarkers that reached Step 12, switch between **Score** and **Hazard ratio**. To compare the score with [v2026-12-29.1](https://github.com/nopara73/LongevityWorldClock/releases/tag/v2026-12-29.1), select **Compare with v2026-12-29.1**. Each score starts at zero at its own best measured value. Dashed lines show extrapolation.
+[Find a biomarker](https://nopara73.github.io/LongevityWorldClock/curves/#guide) by name or abbreviation. Select a numbered step to see the decision. For biomarkers that reached Step 13, switch between **Score** and **Hazard ratio**. To compare the score with [v2026-12-29.1](https://github.com/nopara73/LongevityWorldClock/releases/tag/v2026-12-29.1), select **Compare with v2026-12-29.1**. Each score starts at zero at its own best measured value. Dashed lines show extrapolation.
 
 The vertical axis is a score expressed in months. It combines predicted months lost within a fixed follow-up window with uncertainty. A difference of one point does **not** mean that an intervention adds a month of life. Windows and scales differ by biomarker and sex.
 
@@ -14,9 +14,9 @@ The [new entries](sources.md#new-measurements) join the inventory before the fir
 
 For [InBody](sources.md#inbody), we recorded the [model, measurement frequencies and report field](inbody.json) separately from the raw signals. Someone reading a displayed percentage needs access to that result. Someone calculating a different estimate from impedance needs the actual readings in ohms. We checked each model against the reviews and cohorts that named it. The [decision record](entry.json) includes the first exclusion and, for the estimates that reached Step 11, the availability of linked records for each sex.
 
-## What changes at Step 12?
+## Testing mortality at Step 13
 
-The linked people and [monthly association tests](../methods.md) stay the same. The score never determined the selected month or the permutation test. We verified the exact input identities, original both-sex test families, duration-adjusted p-values and within-sex Benjamini–Hochberg decisions. We fit the new score at each estimable winning month, including tests that failed. The old and proposed curves are descriptive fits to development records. The new analysis has no fresh holdout.
+For each biomarker with retests, the [monthly association test](../methods.md) uses eligible development records. The score never determines the selected month or permutation test. We apply Benjamini–Hochberg within each sex to this family. Equivalent rankings count once. We fit the score at every estimable winning month, including for tests that failed.
 
 A follow-up of 58 months gives someone who died after 40 months a loss of 18 months. Anyone known alive at 58 has zero loss. We model loss as a smooth function of age plus a function of the reading. We average the age term over the same participants at each reading. This puts the horizontal axis in laboratory units without requiring someone's age to use the resulting curve.
 
@@ -38,7 +38,7 @@ The reference for the variance is the fitted sample mean. A common vertical shif
 
 For a [capacity test](protocol.py), the instructions define which end represents better performance. The plateau begins at the first best reading in performance order under the bounded root-mean-square pilot score. We hold the mean and the uncertainty constant beyond it, recompute the population contrast using the capped readings and enforce monotonicity toward that plateau. Maximum grip, forced volume and peak flow use the high end. Reaction time and the time for five chair rises use the low end. A ratio such as FEV₁/FVC can rise because the denominator fell, so it remains a state measurement.
 
-Two men's clotting fits each had 25 observations. The variance estimate reached a numerical boundary. We show no fitted direction for them. Prothrombin time met the association criterion but stopped at Step 13 because no stable score could be assessed. The international normalized ratio failed Step 12. Neither case enters the pool.
+Prothrombin time and the international normalized ratio lack comparable retests. Neither enters the mortality test.
 
 ## Hazard ratios
 
@@ -46,7 +46,7 @@ In the [men’s grip data](https://nopara73.github.io/LongevityWorldClock/curves
 
 Enter a reading or move along the curve. The hollow point marks the median, where the ratio equals 1 by definition. The shaded band gives a pointwise 95% confidence interval. The vertical axis uses a log scale. The plot starts with the central 99% of readings. Select **Full measured range** to include the tails. Where the band goes off the chart, the readout still reports both limits.
 
-We fit [Cox regression with natural cubic splines](https://hbiostat.org/papers/aus24gra.pdf) directly to time to death. The score in months cannot be converted to a hazard ratio. We pooled the same development records separately by sex, using the Step 12 age spline, follow-up window and quantifiable measurements. We excluded delayed entry and unknown outcomes before the window ended. People known to survive the window contribute time up to its end. Where Step 12 found no estimable duration, we tried the longest whole month common to everyone with at least a month of potential follow-up. The guide labels these cases.
+We fit [Cox regression with natural cubic splines](https://hbiostat.org/papers/aus24gra.pdf) directly to time to death. The score in months cannot be converted to a hazard ratio. We pooled the same development records separately by sex, using the Step 13 age spline, follow-up window and quantifiable measurements. We excluded delayed entry and unknown outcomes before the window ended. People known to survive the window contribute time up to its end. Where Step 13 found no estimable duration, we tried the longest whole month common to everyone with at least a month of potential follow-up. The guide labels these cases.
 
 The measurement spline has knots at the 0.5th, 50th and 99.5th percentiles, with straight tails. If knots coincide, we use the extremes and the median of the interior readings. The hazard fit can bend in either direction and has no scoring constraints. Relative fat mass reuses the waist-to-height fit on the equivalent scale. We use Breslow’s method for tied deaths and unweighted fits. To calculate the interval, we combine the influences of people sampled together, account for sampling strata and exponentiate the log hazard contrast plus or minus 1.96 standard errors.
 
@@ -83,12 +83,16 @@ We respected limits such as FEV₁ ≤ FVC, the order of the stronger and weaker
 
 We applied the [WCRF guidance](sources.md) against weight gain to changes within BMI 18.5–24.9 and against waist gain at that BMI. We used no invented height or weight when the context was missing. These are general comparisons, with no way to identify everyone recovering from illness. Collection time and volume in a timed urine test have no daily intake target.
 
-We reused both readings of a passage when the quantity, sex and protocol matched. For the remaining proposals, including the two liver enzymes, we froze [the input evidence](input-passages.json) and obtained [two](input-readings-1.json) [independent readings](input-readings-2.json) in the same way. Both led to the same ingredient decisions.
+We reused both readings of a passage when the quantity, sex and protocol matched. For the remaining proposals, including the two liver enzymes, we froze [the input evidence](input-passages.json) and obtained [two](input-readings-1.json) [independent readings](input-readings-2.json) in the same way. The [triglyceride-to-HDL check](additional-lock.json) likewise has [two](additional-readings-1.json) [readings](additional-readings-2.json). Both led to the same ingredient decision.
 
 The [counts](decisions.md#one-input-at-a-time) describe profiles that allow a conflict somewhere along the input range. They do not measure how often people actually change in this way. Fixing the other inputs at observed values avoids inventing an entire profile, but some combinations may still be physiologically unlikely. The worked examples use synthetic values.
 
 ## Repeatability
 
-Step 14 compares a person's prior reading with the population median as predictors of the next reading. It uses the [same paired observations and one-sided test against zero improvement](../../studies/variation/step-14.md). We recomputed both multiple-testing corrections for the changed membership, once across the union of candidate biomarkers and again across ingredient-only tests. A combination needs its own passing test and a pass for every input. Sex-specific eligibility from Step 13 is preserved. [Every retest and its result](decisions.md#step-14-input-checks) is available.
+Step 12 requires paired measurements on different days, both for the biomarker and for every input. We checked both sexes together for availability. The [pair counts](decisions.md#step-12-retests) include 875 people with a usable interval in the NHANES III development data before checking individual tests. Another 530 records lacked a usable positive interval. We used the [CDC conversion](https://wwwn.cdc.gov/Nchs/Nhanes/vitamind/analyticalnote.aspx) to put the second vitamin D assay on the same scale as the first for weighting.
+
+For grip, [21 participants](https://zenodo.org/records/15846498) and [32 women](https://pmc.ncbi.nlm.nih.gov/articles/PMC11276762/) provided bilateral measurements. The first file did not identify sex by row. Only the second could give a sex-specific estimate.
+
+We pool eligible intervals for the [individual benchmark and the whole-clock fit](../../docs/fitting.md#repeatability). Step 15 lists the positive terms of the latter fit. We estimate grip for the joint retests because the grip studies did not repeat the other measurements. The timing check splits NHANES III at its median of 16 days. Grip covered only the early interval. The split has no effect on selection.
 
 [Technical reproduction](reproduce.md)

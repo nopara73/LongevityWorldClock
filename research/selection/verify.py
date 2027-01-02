@@ -198,26 +198,35 @@ def selection_checks(early, r):
             assert not v["available"] and v["total"] == 0 and not v["waves"]
     assert pairs[14] <= pairs[13] <= pairs[12] <= pairs[11]
     cases = {(d["metric"], d["sex"]): d for d in r["comparisons"]}
-    assert cases.keys() == pairs[12]
-    assert pairs[12] - pairs[13] == {
+    from .additional import EXTRA
+    from .retests import validate
+
+    retested = validate(r["tests"], {k for k, s in pairs[11]})
+    assert pairs[12] == {(k, s) for k, s in pairs[11] if k in retested}
+    assert cases.keys() == pairs[13]
+    assert pairs[13] - pairs[14] == {
         p for p, d in cases.items() if d["first"]["verdict"] in ("opposite", "unavailable")
     }
     for which in ("first", "repeat"):
         assert cases[447, 1][which]["verdict"] == "opposite"
-        assert cases[1064, 1][which]["verdict"] == "unavailable"
+        assert (1064, 1) not in pairs[12]
+        assert cases[119, 2][which]["verdict"] == "aligned"
+        assert cases[7080, 2][which]["verdict"] == "opposite"
+        assert cases[7080, 2][which]["parts"][1]["conflicts"] == 2214
     assert (447, 2) not in cases
-    assert (9, 2) not in pairs[13] and cases[9, 2]["repeat"]["verdict"] != "opposite"
+    assert (9, 2) not in pairs[14] and cases[9, 2]["repeat"]["verdict"] != "opposite"
     assert {(1235, 2), (85, 2), (87, 1), (1125, 1)} <= pairs[14]
-    assert {(97, 1), (97, 2)} <= pairs[11] - pairs[12]
+    assert {(97, 1), (97, 2)} <= pairs[12] - pairs[13]
     assert not set(MERGES) & {k for k, _ in pairs[11]}
-    assert not {93, 1229, 1230} & {k for k, _ in pairs[13]}
-    assert r["steps"]["13"]["count"] == [62, 65, 74]
-    assert r["steps"]["14"]["count"] == [45, 47, 52]
-    checks = combined()
+    assert not {93, 1229, 1230} & {k for k, _ in pairs[14]}
+    assert r["steps"]["12"]["count"] == [103, 103, 103]
+    assert r["steps"]["13"]["count"] == [86, 90, 96]
+    assert r["steps"]["14"]["count"] == [48, 51, 56]
+    checks = {p: inputs for p, inputs in (combined() | EXTRA).items() if p in pairs[13]}
     assert (len({k for k, _ in checks}), len(checks), sum(map(len, checks.values()))) == (
-        40,
-        72,
-        183,
+        39,
+        70,
+        177,
     )
     assert set(checks) == {p for p, d in cases.items() if "parts" in d["first"]}
     assert set(checks) & pairs[14] == {(k, s) for k in (118, 129, 6628) for s in (1, 2)} | {
@@ -225,7 +234,7 @@ def selection_checks(early, r):
         (7088, 2),
     }
     assert {(81, 1), (81, 2), (82, 1), (82, 2)} <= pairs[14]
-    assert not {(83, 1), (83, 2), (7235, 1), (7235, 2), (6705, 2)} & pairs[13]
+    assert not {(83, 1), (83, 2), (7235, 1), (7235, 2), (6705, 2)} & pairs[14]
     for pair, vs in checks.items():
         for run in ("first", "repeat"):
             case = cases[pair][run]
@@ -233,8 +242,18 @@ def selection_checks(early, r):
             veto = any(v["conflicts"] for v in case["parts"])
             assert case["verdict"] == ("opposite" if veto else case["whole"]["verdict"])
         assert cases[pair]["first"]["parts"] == cases[pair]["repeat"]["parts"]
-    assert {r["metric"] for r in r["tests"]["rows"]} == {k for k, s in pairs[13]}
-    assert {r["metric"] for r in r["tests"]["auxiliary"]} == {26, 558, 1253, 7191}
+    assert {r["metric"] for r in r["tests"]["rows"]} == {k for k, s in pairs[11]}
+    assert {r["metric"] for r in r["tests"]["auxiliary"]} == {
+        26,
+        558,
+        1253,
+        7191,
+        1277,
+        1571,
+        1588,
+        -10069,
+        -10071,
+    }
 
 
 def geometry(ts, cc):
@@ -305,7 +324,7 @@ def verify(generated=None):
             for v, x in {**example["st"], example["v"]: example[u]}.items():
                 lo, hi = bounds[k, s, v]
                 assert lo <= x <= hi
-    for row in read("sweeps.json")["rows"]:
+    for row in read("sweeps.json")["rows"] + read("additional-sweeps.json")["rows"]:
         assert row["n"] == cc[row["metric"], row["sex"]]["n"] and row["range"][0] <= row["range"][1]
     early = intake(ts)
     assert compact(early) == compact(read("entry.json"))

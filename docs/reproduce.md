@@ -15,8 +15,8 @@ Omit any readings you don’t have. At least one biomarker must be calculable. E
 
 For wording and display changes, regenerate the affected material with the verified results. For a research change, start at the first calculation that reads the changed input. Stop when downstream inputs, methods and settings match again.
 
-1. [Recreate the screening](../research/selection/reproduce.md) through Step 14. Check each sex separately and include every ingredient. The [decision record](../research/selection/results.json) defines which curves enter each equation.
-2. Follow the [scoring instructions](../studies/scoring/reproduce.md) to reproduce calibration, the overlap discount, missing contributions, reference distributions and both evaluations. Check the saved comparison whenever a curve, coefficient or evaluation sample changes.
+1. [Recreate the screening](../research/selection/reproduce.md) through Step 14. Check each sex separately and include every ingredient. The [decision record](../research/selection/results.json) defines which curves enter the fit.
+2. Follow the [scoring instructions](../studies/scoring/reproduce.md) to reproduce calibration, the overlap discount, missing contributions, whole-clock repeatability weights, reference distributions and both evaluations. Step 15 lists the [positive weights](../studies/scoring/finalists.json) from Step 20. Fit on the entire Step 14 pool once. Check the saved comparison whenever a curve, coefficient or evaluation sample changes.
 3. Run `python -m paper.combined_lock` to check the panel identities, curve inputs, numerical methods and published results. The [release workflow](publication.md) also checks the underlying study records and exercises the calculator against Python.
 
 ## Underlying data and comparison model
@@ -136,7 +136,7 @@ The [Step 8 comparison](../provenance/readout-comparison.json) compares [v2026-1
 python -m lwc.compare_readings /path/to/v2026-12-27.5 /path/to/previous/data/intermediate output/readout-comparison.json
 ```
 
-Compare the output with the published file. Both editions tested the combinations themselves. The [current rule](../studies/variation/step-14.md#combined-biomarkers) also tests their inputs. Through v2026-12-27.7 neither check restricted fitting. Both now apply before combining scores.
+Compare the output with the published file. Both editions tested the combinations themselves. The [historical rule](../studies/variation/step-14.md#combined-biomarkers) also tested their inputs. Step 12 now requires comparable retests for both.
 
 The [sleep revision](../provenance/sleep-comparison.json) compares the clock in [v2026-12-26.2](https://github.com/nopara73/LongevityWorldClock/releases/tag/v2026-12-26.2) with the refit after [screening-v2026-12-26.3](https://github.com/nopara73/LongevityWorldClock/releases/tag/screening-v2026-12-26.3). The file identifies both fits by the SHA-256 digest of their development lock. The [original decisions and enrollment](../provenance/sleep-screen.json) preserve the earlier exclusions and sample counts.
 

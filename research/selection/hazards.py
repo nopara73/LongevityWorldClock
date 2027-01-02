@@ -1,4 +1,4 @@
-"""Descriptive Step 12 companion. No selection, model training or scoring imports consume it."""
+"""Descriptive Step 13 companion. No selection, model training or scoring imports consume it."""
 
 import argparse
 from pathlib import Path
@@ -177,6 +177,8 @@ def build():
     study = Study()
     results = []
     for (k, sex), t in sorted(tests().items()):
+        if not t["retested"]:
+            continue
         r = dict(metric=k, sex=sex)
         if t.get("shared"):
             assert (k, t["shared"]) == (6636, 31)
@@ -189,7 +191,11 @@ def build():
 
 
 def stored():
-    raw = rows(FILE)
+    allowed = {pair for pair, t in tests().items() if t["retested"]}
+    raw = [r for r in rows(FILE) if (r["metric"], r["sex"]) in allowed]
+    for r in raw:
+        r.pop("q", None)
+    timing(raw)
     return {(r["metric"], r["sex"]): r for r in raw}
 
 
@@ -201,4 +207,4 @@ if __name__ == "__main__":
     with args.output.open("x", encoding="utf8", newline="\n") as file:
         for row in records:
             file.write(compact(row) + "\n")
-    print("Recorded", len(records), "Step 12 outcomes.")
+    print("Recorded", len(records), "Step 13 outcomes.")

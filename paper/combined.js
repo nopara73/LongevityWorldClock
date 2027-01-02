@@ -41,6 +41,7 @@ function estimate(payload, side, input) {
     known.push(i);parts[i]=interp(t,v);
   }
   if(!known.length)return null;
+  const count=known.filter(i=>terms[i].final_coefficient>0).length;
   const scale=model.scale;
   function years(score) {
     const u=score*scale.ticks_per_score-scale.first_tick, j=Math.floor(u), last=scale.years.length-1;
@@ -52,8 +53,8 @@ function estimate(payload, side, input) {
   }
   let total=0;
   for(const i of known)total+=parts[i];
-  if(!missing.length)return {score:total,years:years(total),sd:0,values,parts,known:known.length,
-    year_range:[years(total),years(total)],score_range:[total,total],profiles:1,pairing:"complete"};
+  if(missing.every(i=>!terms[i].final_coefficient)) {for(const i of missing)parts[i]=0;return {score:total,years:years(total),sd:0,values,parts,known:count,
+    year_range:[years(total),years(total)],score_range:[total,total],profiles:1,pairing:"complete"};}
 
   const fit=model.reconstruction, n=fit.nodes, r={...input};
   if("lymphocytes" in r) {
@@ -186,7 +187,7 @@ function estimate(payload, side, input) {
   const ages=scores.map(years);
   const avg=xs=>xs.reduce((s,x)=>s+x,0)/xs.length;
   const score=parts.reduce((s,x)=>s+x,0);
-  return {score,years:avg(ages),sd:Math.sqrt(avg(scores.map(x=>(x-score)**2))),values,parts,known:known.length,
+  return {score,years:avg(ages),sd:Math.sqrt(avg(scores.map(x=>(x-score)**2))),values,parts,known:count,
     year_range:[quantile(ages,.05),quantile(ages,.95)],score_range:[quantile(scores,.025),quantile(scores,.975)],
     profiles:size,pairing:pattern?"adjusted":lost.length>1?"mixture":"unnecessary"};
 }

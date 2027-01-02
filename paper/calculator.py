@@ -39,6 +39,7 @@ def payload(s):
         terms = [dict(**t, unit=LABELS[t["metric"]][2]) for t in c.terms]
         data[c.side] = dict(
             fields=c.fields,
+            score_fields=c.direct_fields,
             terms=terms,
             reconstruction=c.model["reconstruction"],
             scale=c.model["scale"],
@@ -55,6 +56,9 @@ def check(s, data, js):
     for c in s.clocks:
         for x in (
             c.values,
+            {k: c.values[k] for k in c.direct_fields},
+            {"sodium": 140},
+            {"sodium": 137, "grip": c.values["grip"]},
             {"grip": c.values["grip"]},
             {"lymphocytes": 1.8},
             {k: v for k, v in c.values.items() if k not in ("iron", "tibc")},

@@ -9,6 +9,8 @@ GROUPS = {
     15: "How do we build the clock?",
 }
 
+CLOCK_GROUPS = {**{k: v for k, v in GROUPS.items() if k < 15}, 16: GROUPS[15]}
+
 # Title, chapter, short navigation label. Lists in the data use zero-based positions.
 CHAPTERS = [
     ("Inventory all the ways a human being can be measured", "inventory", "Inventory"),
@@ -37,7 +39,8 @@ CHAPTERS = [
 STEPS = [(name, page) for name, page, _ in CHAPTERS]
 TITLES = {page: name for name, page in STEPS}
 NUMBER = {page: i for i, (_, page) in enumerate(STEPS, 1)}
-# Step 14 pools repeat visits, then removes failures from each sex's list.
+# Keep the archived comparison and its reader in their original order.
+SCREEN_STEPS = STEPS[:11] + [("Acquire repeatability data", "repeatability"), *STEPS[11:13]]
 FILTERS = tuple(label for _, _, label in CHAPTERS[: NUMBER["repeatability"]])
 STEP_FOR = {i: i + 1 for i in range(len(FILTERS))}
 VIEWS = {

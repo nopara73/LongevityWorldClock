@@ -1,4 +1,4 @@
-# Step 20 · How well do the scores predict mortality?
+# Mortality prediction with masked panels · archived experiment
 
 This experiment used frozen equations. See the [current mortality tests](../../docs/performance.md) and [missing-panel results](../scoring/uncertainty.md).
 

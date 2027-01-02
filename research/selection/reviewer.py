@@ -1,4 +1,4 @@
-"""Freeze every prompt first. Live calls are opt-in and never part of rendering or CI."""
+"""Freeze every prompt first. New Codex readings are opt-in and separate from replay."""
 
 import argparse
 import hashlib
@@ -7,7 +7,8 @@ from pathlib import Path
 
 import numpy as np
 
-from research.review import LABELS, OPTIONS, compact, digest, submitted
+from research.codex_review import TRANSPORT, submitted
+from research.review import LABELS, OPTIONS, compact, digest
 
 from .corpus import ACTIVE, HERE, rows
 
@@ -155,6 +156,8 @@ def freeze(curves):
 
 def check(r, request, rec, number):
     assert ident(rec) == ident(r) and rec["n"] == number and rec["model"] == OPTIONS["model"]
+    if "transport" in rec:
+        assert rec["transport"] == TRANSPORT and rec["resolved_model"] in (None, rec["model"])
     assert rec["hash"] == digest(request) and len(rec["receipt"]) == 64
     assert request["tools"] == [] and request["tool_choice"] == "none"
     answer = rec["answer"]
@@ -182,11 +185,15 @@ def run_jobs(directory, jobs, prefix=""):
     """Separate the input-only packets from the original curve review."""
     directory.mkdir(exist_ok=True, parents=True)
     receipts = set()
+    methods = {}
     for n in (1, 2):
         batch = []
         for r, q, _ in jobs:
             file = directory / f"{n}-{digest(q)}.json"
             if not file.exists():
+                orphan = n == 1 and (directory / f"2-{digest(q)}.json").exists()
+                if orphan or (n == 2 and methods[ident(r)] != TRANSPORT):
+                    raise ValueError("Restore both archived readings before running Codex.")
                 result = submitted(q)
                 assert (
                     result["status"] == "completed"
@@ -202,6 +209,8 @@ def run_jobs(directory, jobs, prefix=""):
                     n=n,
                     hash=digest(q),
                     model=result["model"],
+                    resolved_model=result["resolved_model"],
+                    transport=result["transport"],
                     receipt=hashlib.sha256(result["id"].encode()).hexdigest(),
                     answer=json.loads(content["text"]),
                 )
@@ -210,6 +219,8 @@ def run_jobs(directory, jobs, prefix=""):
                     out.write(compact(rec))
             rec = json.loads(file.read_text("utf8"))
             check(r, q, rec, n)
+            if methods.setdefault(ident(r), rec.get("transport")) != rec.get("transport"):
+                raise ValueError("The two readings used different review methods.")
             assert rec["receipt"] not in receipts
             receipts.add(rec["receipt"])
             batch.append(rec)

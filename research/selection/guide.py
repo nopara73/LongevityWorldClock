@@ -8,7 +8,7 @@ from paper import guide, ledger
 from paper import study as published
 from paper.exclusions import Example
 from paper.metadata import CALCULATOR
-from paper.steps import GROUPS, STEPS
+from paper.steps import GROUPS, SCREEN_STEPS
 from research import guidelines
 from research.review import digest
 
@@ -211,7 +211,7 @@ def dataset():
     return dict(
         steps=[
             [title, slug, study.survivors[i - 1], GROUPS.get(i)]
-            for i, (title, slug) in enumerate(STEPS[:14], 1)
+            for i, (title, slug) in enumerate(SCREEN_STEPS, 1)
         ],
         raw=raw,
         measurements=measurements,

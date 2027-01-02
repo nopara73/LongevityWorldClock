@@ -23,7 +23,12 @@ def tests():
     records = active(original())
     # Keep each canonical test's original observations, search and null shuffles.
     # Only the membership of the two multiple-testing families changed.
-    bh(records)
+    from .retests import available
+
+    eligible = available({r["metric"] for r in records})
+    for r in records:
+        r.update(retested=r["metric"] in eligible, predicts=False, pass13=False, q=None, mc=[])
+    bh([r for r in records if r["retested"]])
     by_pair = {key(r): r for r in records}
     assert len(by_pair) == len(records)
     return by_pair
