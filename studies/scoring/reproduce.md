@@ -1,6 +1,6 @@
 # Reproduce the combined score
 
-For one profile, install the Python 3.12 analysis dependencies from the [project instructions](../../docs/reproduce.md) and run `python -m lwc.score --sex men --fields`. The file passed with `--input` is a JSON object. For example, `{"grip":50,"other_grip":40}` gives the man’s best grip and the other hand’s best effort. Both help estimate missing readings. Neither grip term receives direct weight in the men’s equation. Omit unmeasured fields. Use `women` for the women’s equation. No personal age, credentials or survey downloads are needed.
+For one profile, install the Python 3.12 analysis dependencies from the [project instructions](../../docs/reproduce.md) and run `python -m lwc.score --sex men --fields`. The file passed with `--input` is a JSON object. For example, `{"sodium":140}` gives the man’s serum sodium in mmol/L. Omit unmeasured fields. Use `women` for the women’s equation. No personal age, credentials or survey downloads are needed.
 
 The [selection](../../research/selection/README.md) supplies the sex-specific Step 14 identities and score grids. [Weights](weights.json) give the independently calibrated multipliers, discounts, Step 20 and Step 21 factors and final coefficients. The two model files contain the joint reconstruction, rank permutations and age lookup. The offline calculator runs locally. Its release checks compare individual contributions, uncertainty and converted years with Python.
 
@@ -20,16 +20,16 @@ python -m studies.reconstruction.export "$db" "$out"
 for sex in 1 2
 do
   python -m lwc.visit_scores "$db" "$out" "$sex"
-  python -m studies.reconstruction.scoring "$db" "$out" "$sex"
-  for stage in reference validate reveal offline
+  for stage in build test masks visits results
   do
-    python -m lwc.clock_results "$db" "$out" "$sex" "$stage"
+    python -m lwc.deployment "$db" "$out" "$out/final" "$sex" "$stage"
   done
-  python -m lwc.visit_audit "$db" "$out" "$sex"
 done
-python -m lwc.clock_export "$out"
+python -m lwc.clock_export "$out/final"
 python -m paper.combined_lock
 ```
+
+The search needs estimates for every eligible term before the final weights are known. After selection, the [deployment pass](../../lwc/deployment.py) keeps each positive term and its inputs and fits reconstruction again using only those inputs. It copies the frozen selection weights without any further optimization. Use this restricted fit for the reference, scoring, uncertainty and tests. The comparison methods use the same retained terms and people.
 
 The calibration files contain observed pair counts, fitted multipliers, correlations and the individual benchmarks, including all five training folds. The [score benchmark](../../lwc/stability.py) starts from the individual weights. COBYLA uses initial radius 0.4, tolerance 0.0005 and up to 1,500 evaluations. Keep the best feasible result. All Step 14 terms, including those with zero benchmark weight, remain available to the [years search](../../lwc/year_stability.py).
 
@@ -46,4 +46,4 @@ The calibration files contain observed pair counts, fitted multipliers, correlat
 4. Clear numerical zeros in x using machine epsilon times dimension times max(x). Restore the Step 20 zeros and rescale factors to mean one across the original panel. Rebuild the exact development age map at every trial. Accept only improvements preserving the actual signed gap, RMS change in years and between-person SD. Check the best feasible trial again with the production lookup and original mortality pairs. Report the C-index. Multiply the starting contributions by the final factors once.
 5. Apply the frozen factors to the ordinary full reference and evaluate on the same participants. Compare [men’s](visits-men.json) and [women’s](visits-women.json) matched visits, timing and blood-only results. Recheck partial scoring by hiding whole groups of measurements in the later surveys, with and without compatible local comparison data.
 
-The [aggregate comparison](comparison.json) uses the same people and age-adjusted pairs for all nine combinations. The [frozen comparator](../reconstruction/baseline/comparison.json) records a separate 16-way experiment. Its sampling weights, reconstruction and comparison sets differ. Use [the corresponding code](https://github.com/nopara73/LongevityWorldClock/tree/v2027-01-01.5) to reproduce that experiment. Compare the fixed equations directly on common records via the score-baseline entries in [men](performance-men.json) and [women](performance-women.json). The frozen women’s comparator includes estimated VLDL when its inputs are available. Both test groups informed development.
+The [aggregate comparison](comparison.json) uses the same people and age-adjusted pairs for all nine combinations. The [frozen comparator](../reconstruction/baseline/comparison.json) records a separate 16-way experiment. Its sampling weights, reconstruction and comparison sets differ. Use [the corresponding code](https://github.com/nopara73/LongevityWorldClock/tree/v2027-01-01.5) to reproduce that experiment. Both test groups informed development.

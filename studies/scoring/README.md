@@ -52,13 +52,13 @@ a^\top M a=1,\quad L^\top a\ge L^\top b_0,\quad
 R(\tilde a)\le R(b),\quad B(\tilde a)\ge B(b).
 $$
 
-Here $\tilde a$ restores the zeros and normalizes the factors to mean one across all Step 14 terms before rebuilding the age map. This preserves the standardized signed gap, repeatability in years and between-person spread in development. The C-index can change. [Full calculation](../../docs/fitting.md#distributing-influence)
+Here $\tilde a$ restores the zeros and normalizes the factors to mean one across all Step 14 terms before rebuilding the age map. These constraints apply during selection. After freezing the weights we rebuild reconstruction and the age reference from the retained inputs. We measure repeatability again with that restricted model. The C-index can change. [Full calculation](../../docs/fitting.md#distributing-influence)
 
-Restore Step 20 zeros and rescale $a$ to mean one over the original panel. Substitute $a_i$ for $b_i$ in the equation above. The [recorded weights](weights.json) distinguish the two factors. A zero factor removes a direct contribution. The measurement can still help predict missing readings. See [paired differences and confidence intervals](../../docs/full-results.md) and the full training and fold counts for [men](calibration-men.json) and [women](calibration-women.json).
+Restore Step 20 zeros and rescale $a$ to mean one over the original panel. Substitute $a_i$ for $b_i$ in the equation above. The [recorded weights](weights.json) distinguish the two factors. A zero factor removes the term. Its inputs leave the model too unless another positive term needs them. See [paired differences and confidence intervals](../../docs/full-results.md) and the full training and fold counts for [men](calibration-men.json) and [women](calibration-women.json).
 
 ### Score a partial record
 
-If a man reports his strongest grip but omits the other hand, the missing result cannot exceed the one he gave. In each possible profile, calculate combined grip from those same two hands. Both male grip terms received zero final weight. Grip can still help estimate other readings. Apply the same consistency rule to every shared reading. Use the full set of coefficients even when only one result is available.
+Neither grip curve contributes to the men’s clock. A grip reading cannot change a man’s estimate or its uncertainty. In women, total iron-binding capacity received zero weight on its own, but transferrin saturation still needs it. We keep that reading. A personal score requires enough information to calculate at least one positive term.
 
 We fit [one joint model per sex](../reconstruction/README.md) on underlying measurements. We rank each measurement within its procedure. The model accounts for age and represents the remaining variation with a mixture of three groups for men and five for women. [Development cross-validation](../reconstruction/adjusted/components.md) chose these counts without using mortality outcomes.
 
@@ -74,14 +74,14 @@ Give each compatible profile equal probability. Report the average score, its st
 
 ### Coverage
 
-We could construct a complete profile for **122,454 of 122,460 people**. Six men had a maximum grip lower than every compatible reading for the weaker hand. We left those profiles incomplete.
+Of 122,460 research participants, 5,042 men and 2,953 women had no input for their final equation. We excluded them before fitting the reconstruction. We could construct a complete profile for all **114,465** remaining participants.
 
 | Research profiles | Men | Women |
 | --- | ---: | ---: |
-| Participants | 58,136 | 64,324 |
-| At least one complete profile | 58,130 | 64,324 |
-| Readings informed every estimate | 57,461 | 63,462 |
-| Only age and sex informed some estimates | 669 | 862 |
+| Participants | 53,094 | 61,371 |
+| At least one complete profile | 53,094 | 61,371 |
+| Readings informed every estimate | 53,094 | 61,368 |
+| Only age and sex informed some estimates | 0 | 3 |
 
 We give each person with usable profiles equal total weight. A complete profile contains possible values for missing tests. We cannot know what those tests would actually have shown.
 

@@ -144,7 +144,9 @@ class Transfer:
 
         if not groups(p).eq("development").all():
             raise ValueError("A test participant or family entered training")
-        cols = [*ingredients(keys), *AUX]
+        # A locked equation supplies only its own inputs. Context measurements
+        # belong to the wider research database, never to a restricted refit.
+        cols = [*ingredients(keys), *(k for k in AUX if k in v)]
         z, laws, n = _ranks(p, v, cols)
         unit = np.ones(len(p))
         zz = z.to_numpy()

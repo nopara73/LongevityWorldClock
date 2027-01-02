@@ -28,6 +28,8 @@ ESTIMATORS = {
 
 
 def equation(out, sex, weights):
+    from .deployment import projection
+
     side = SIDES[sex - 1]
     fit = read_json(out / f"calibration-{sex}.json")
     keys = fit["metrics"]
@@ -67,15 +69,23 @@ def equation(out, sex, weights):
                 capacity=c["capacity"],
             )
         )
+    active = projection(fit)
+    if active != read_json(out / f"fit-{sex}.json"):
+        raise ValueError("Deployment must use the frozen positive weights")
+    fields = bill(active["metrics"])
+    portable = read_json(out / f"portable-{sex}.json")
+    if not set(portable["fields"]) <= set(fields):
+        raise ValueError("Unexpected reconstruction predictor")
     result = dict(
         side=side,
         terms=terms,
-        fields=bill(keys),
-        score_fields=bill(t["metric"] for t in terms if t["final_coefficient"] > 0),
+        fields=fields,
+        score_fields=fields,
+        ignored_fields=sorted(set(bill(keys)) - set(fields)),
         training=fit["training"],
         measured=fit["measured"],
         overlap=fit["overlap"],
-        reconstruction=read_json(out / f"portable-{sex}.json"),
+        reconstruction=portable,
         **read_json(out / f"reference-{sex}.json"),
     )
     save(HERE / f"{side}.json", result)

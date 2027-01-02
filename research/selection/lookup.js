@@ -368,7 +368,7 @@ function exitReason(a) {
         return (a.stage === 21
             ? "It passed repeatability. Distributing influence across biomarkers gave this curve zero weight."
             : "When we optimized repeatability in biological years, this curve received zero weight.") +
-            (a.uses ? " An input still contributes to another term." : " The reading can help estimate missing results.");
+            (a.uses ? " A shared input still contributes to another term." : " Its readings are also excluded from estimates of missing results.");
     }
     if (a.stage === 15)
         return (

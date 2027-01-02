@@ -90,7 +90,7 @@ def reconstruct(payload, keys, readings):
 
 def personal(model, readings, values):
     terms = model["terms"]
-    keys = [t["metric"] for t in terms]
+    keys = [t["metric"] for t in terms if t["final_coefficient"] > 0]
     known = np.isfinite(values)
     direct = np.array([t["final_coefficient"] > 0 for t in terms])
     if known[direct].all():
@@ -100,7 +100,7 @@ def personal(model, readings, values):
     size = model["reconstruction"]["steps"] * model["reconstruction"]["nodes"] if generated else 1
     parts = np.empty((size, len(terms)))
     for j, t in enumerate(terms):
-        if not generated and not direct[j]:
+        if not direct[j]:
             parts[:, j] = 0.0
             continue
         x = values[j] if known[j] else generated[t["metric"]].ravel()

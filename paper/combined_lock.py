@@ -22,6 +22,7 @@ NUMERICAL = (
     "lwc/profile_reference",
     "lwc/clock_results",
     "lwc/clock_export",
+    "lwc/deployment",
     "lwc/personal",
     "studies/reconstruction/alternatives",
     "studies/reconstruction/components",
@@ -72,7 +73,7 @@ def projection(selection, sex):
     direct = [t["metric"] for t in eligible(SIDES[sex - 1]) if t["final_coefficient"] > 0]
     from .explorer import input_groups
 
-    fields = bill(ids)
+    fields = bill(direct)
     return {
         "ids": sorted(ids),
         "fields": fields,

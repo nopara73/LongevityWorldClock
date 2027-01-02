@@ -56,18 +56,15 @@ function choose(next){
  side=next;model=data[side];profile=records[side];el('app').hidden=false;el('start').hidden=true;
  document.body.className=side;document.querySelectorAll('[data-sex]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sex===side));
  el('inputs').replaceChildren();el('find').value='';el('empty').hidden=true;
- const aux=model.fields.filter(k=>!model.score_fields.includes(k));
- const extra='Extra readings for partial estimates';
- for(const [category,keys] of [...data.groups,[extra,aux]]){
-   const optional=category===extra;
-   const active=optional?keys:keys.filter(k=>model.score_fields.includes(k));if(!active.length)continue;
-   const group=document.createElement(optional?'details':'div'),head=document.createElement(optional?'summary':'h3');
-   head.textContent=category+(optional?' · '+active.length:'');group.append(head);
+ for(const [category,keys] of data.groups){
+   const active=keys.filter(k=>model.fields.includes(k));if(!active.length)continue;
+   const group=document.createElement('div'),head=document.createElement('h3');
+   head.textContent=category;group.append(head);
    for(const k of active){
      const f=data.fields[k],lab=document.createElement('label'),name=document.createElement('span'),unit=document.createElement('small'),box=document.createElement('input');
      lab.className='field';lab.dataset.search=(f.name+' '+f.code+' '+k+' '+category+' '+f.unit).toLowerCase();
      name.textContent=f.name;unit.textContent=f.unit;box.id='field-'+k;box.type='number';box.step='any';box.inputMode='decimal';box.autocomplete='off';box.value=profile[k]??'';
-     if(!optional)box.onfocus=()=>{el('curve').value=model.terms.find(t=>t.final_coefficient&&t.inputs.includes(k)).metric;plot();};
+     box.onfocus=()=>{el('curve').value=model.terms.find(t=>t.final_coefficient&&t.inputs.includes(k)).metric;plot();};
      box.oninput=()=>{if(box.value==='')delete profile[k];else profile[k]=box.valueAsNumber;demo[side]=false;update();};
      lab.append(name,box,unit);group.append(lab);
    }
@@ -103,7 +100,7 @@ function update(){
  last=estimate(data,side,profile);
  }catch(e){error=e.message;for(const k of (e.keys||[]))el('field-'+k).setAttribute('aria-invalid','true');}
  const n=model.score_fields.filter(k=>k in profile).length,K=last?.known||0,N=model.terms.filter(t=>t.final_coefficient).length;
- el('count').textContent=n+' / '+model.score_fields.length+' direct inputs';el('progress').style.width=(100*n/model.score_fields.length)+'%';
+ el('count').textContent=n+' / '+model.score_fields.length+' inputs';el('progress').style.width=(100*n/model.score_fields.length)+'%';
  el('badge').textContent=demo[side]?'Fictional example':!last?'Your profile':K<N?'Partial estimate':'Full profile';
  el('age').textContent=last?last.years.toFixed(1):'—';el('score').textContent=last?last.score.toFixed(5):'—';el('known').textContent=K+' / '+N;
  el('mobileResult').textContent=last?last.years.toFixed(1)+' years · '+(N-K)+' estimated':error||'Add a reading';
@@ -129,7 +126,6 @@ el('find').oninput=()=>{
  for(const lab of document.querySelectorAll('.field'))lab.hidden=!words.every(w=>lab.dataset.search.includes(w));
  for(const group of el('inputs').children){
   group.hidden=!group.querySelector('label:not([hidden])');
-  if(group.tagName==='DETAILS')group.open=!!el('find').value.trim()&&!group.hidden;
  }
  el('empty').hidden=!!document.querySelector('.field:not([hidden])');
 };

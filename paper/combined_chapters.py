@@ -249,7 +249,7 @@ The [calculator]({CALCULATOR}?sex={c.side}) uses this fictional profile for **Lo
 
 {table(["Measurement", "Example", "Unit"], inputs(c, True))}
 
-The calculator also accepts {", ".join(FIELDS[k][0] for k in c.fields if k not in c.direct_fields)}. They can help estimate missing contributions. Once all {len(c.direct_fields)} readings above are known, these extra results cannot change the score.
+The calculator uses only these readings, including when it estimates missing results.
 
 ## Calculated values
 
@@ -288,9 +288,9 @@ def repeatability_filter(s):
     return f"""
 If you take the same tests twice, a change in one result can offset a change in another. What matters is how much your biological age changes when you repeat the whole set.
 
-We calculated biological age separately at two visits for {m.visits["development"]} men and {w.visits["development"]} women. We looked for weights that brought each person’s two ages as close together as possible while preserving the spread of ages between people and our ability to rank mortality risk. [Step 20 shows how](stability.md).
+We calculated biological age separately at two visits for {m.constraint["visits"]} men and {w.constraint["visits"]} women. We looked for weights that brought each person’s two ages as close together as possible while preserving the spread of ages between people and our ability to rank mortality risk. [Step 20 shows how](stability.md).
 
-**We excluded biomarkers that received zero weight.** Even a very repeatable test could drop out if the best combination we found could do without it.
+**We excluded biomarkers that received zero weight.** We also stopped using their readings to estimate missing results, unless a surviving formula needed them.
 
 We lost [{lost_m} of {entered_m} in men]({SITE}#step-15/lost?sex=men) and [{lost_w} of {entered_w} in women]({SITE}#step-15/lost?sex=women). Most still contributed in the other sex. Only {entrants - retained} of the {entrants} candidates disappeared entirely.
 
@@ -343,7 +343,7 @@ def chapters(s):
     add(
         16,
         f"""
-We have a curve for every biomarker that survived [Step 14](direction.md). Each tells us which readings went with shorter survival. How much work is left for the clock to do?
+We have a curve for every biomarker in the clock. Each tells us which readings went with shorter survival. How much work is left for the clock to do?
 
 ### Try the simplest possible clock
 
@@ -363,7 +363,7 @@ Combining the curves with the final weights changed that by **{m.perf["audit"]["
 
 ### How the alternatives compared
 
-The first two columns use the internal test. The last two use later US surveys. Within each column every approach faced the same comparisons. Each approach used the same eligible curves.
+The first two columns use the internal test. The last two use later US surveys. Within each column every approach faced the same comparisons. Each approach used the same final curves.
 
 {table(header, [["**" + row[0] + "**", *row[1:]] if row[0] == "Distributed influence" else row for row in s.methods()])}
 
@@ -373,9 +373,9 @@ The simple average includes estimated contributions. Dropping missing readings i
 
 A urine sample gives us two readings, albumin and creatinine. Albumin enters the score both on its own and in the albumin-to-creatinine ratio. We measure it once.
 
-{table(["Panel", "Eligible curves", "Nonzero terms", "Direct readings", "All available inputs"], [[c.sexes, len(c.terms), len(c.direct), len(c.direct_fields), len(c.fields)] for c in s.clocks])}
+{table(["Panel", "Curves considered", "Curves compared", "Input readings"], [[c.sexes, len(c.terms), len(c.direct), len(c.direct_fields)] for c in s.clocks])}
 
-The simple average uses every Step 14 curve. The final clocks give some of them zero weight. [See which readings contribute directly and which only help fill gaps](measurements.md). {development_note} To compare people, we need a way to handle the blanks.
+Each method uses the same final curves and [input readings](measurements.md). The simple average therefore benefits from the same selection as the final clock. {development_note} To compare people, we need a way to handle the blanks.
 """,
     )
     add(
@@ -398,6 +398,8 @@ We learned from the development sample which creatinine readings are more likely
 With just urine albumin, the estimated contribution of the ratio is **{m.contribution(118, m.spot):.7f}**. If creatinine comes back at 100 mg/dL, we use **{m.effect(118, 15):.7f}**.
 
 We use the same albumin reading in both calculations. Every other combination shares its ingredients in the same way.
+
+Only [readings used by the final equation](measurements.md) can help fill gaps. We fit the estimates again after choosing the weights. For example, grip cannot affect a man’s score, even if other readings are missing.
 
 The research database uses age at examination. For a visitor we average over the possible ages given the submitted readings. The calculator never asks for age.
 
@@ -490,7 +492,7 @@ Three things matter when we decide how much weight to give a biomarker.
 
 ### Measure the change in years
 
-We had two visits for {m.visits["development"]} men and {w.visits["development"]} women in development. We scored each visit independently using the same set of tests. Each time we tried new weights, we rebuilt the [conversion to years](years.md). We converted each possible profile separately, then averaged the ages for that visit.
+We had two visits for {m.constraint["visits"]} men and {w.constraint["visits"]} women in development. We scored each visit independently using the same set of tests. Each time we tried new weights, we rebuilt the [conversion to years](years.md). We converted each possible profile separately, then averaged the ages for that visit.
 
 Suppose two people’s ages change by 2 and 6 years. Square those changes, average them and take the square root. That gives **√((4 + 36) / 2) = 4.47 years**. This root mean square (RMS) gives large swings more influence.
 
@@ -599,7 +601,9 @@ The nominal 95% range covered **{masks_text(s)}**. These percentages describe th
     )
     unscored = sum(c.perf[k]["unscored"] for c in s.clocks for k in ("audit", "later"))
     gap = (
-        "One eligible record lacked a compatible complete profile."
+        "We scored every eligible record."
+        if unscored == 0
+        else "One eligible record lacked a compatible complete profile."
         if unscored == 1
         else f"We couldn’t score {unscored:,} eligible records because no compatible profile was available."
     )
@@ -616,9 +620,9 @@ We kept {m.perf["audit"]["pairs"]:,} comparable pairs of men and {w.perf["audit"
 
 ### Try the score on two groups
 
-We held out participants within studies and the 2015–18 US surveys. “Pool observed” is the average share of Step 14 biomarkers measured per person. We learned weights in development and interpreted local tests using other sampling units’ readings. Both tests are exploratory because we saw the results during development.
+We held out participants within studies and the 2015–18 US surveys. To enter either test a person needed at least one measured term in the final equation. “Measured” is the average share of those terms we could calculate from actual readings. We learned weights in development and interpreted local tests using other sampling units’ readings. Both tests are exploratory because we saw the results during development.
 
-{table(["Panel", "Test", "People", "Deaths", "Pool observed", "C-index (95% CI)"], [testrow(c, k) for k in ("audit", "later") for c in s.clocks])}
+{table(["Panel", "Test", "People", "Deaths", "Measured", "C-index (95% CI)"], [testrow(c, k) for k in ("audit", "later") for c in s.clocks])}
 
 {{{{plot}}}}
 
@@ -823,7 +827,7 @@ An age-only C-index of 0.50 would indicate perfect balance on that check. Age ad
     full += f"""
 ### Repeat visits
 
-We scored the same measurements at both NHANES III visits, using only people outside weight fitting. Visits were a median of {m.visits["median_days"]:g} days apart for men and {w.visits["median_days"]:g} for women. We pooled all short intervals. The split at 16 days checks how much timing matters. It plays no part in selecting weights.
+All comparisons use the final panel. For each NHANES III participant outside weight fitting, we used only inputs available at both visits. Visits were a median of {m.visits["median_days"]:g} days apart for men and {w.visits["median_days"]:g} for women. We pooled all short intervals. The split at 16 days checks how much timing matters. It plays no part in selecting weights.
 
 {table(["Panel", "Visits", "People", "Weighting", "RMS years", "Between-person SD", "Median absolute years", "Over 10 years (%)", "Score movement (SD)"], [row for c in s.clocks for row in visits(c)])}
 
@@ -874,9 +878,9 @@ Each respondent contributes equal total weight at their examination age, spread 
     fields = [k for keys in groups.values() for k in keys]
     measurements = f"""# Measurements behind the equations
 
-The equations use **{len(m.direct_fields)} readings for men and {len(w.direct_fields)} for women**. A check mark means a reading contributes directly. An auxiliary reading can help estimate other missing values. A reading may enter more than one calculation. Only enter tests you have, in the stated units.
+The equations use **{len(m.direct_fields)} readings for men and {len(w.direct_fields)} for women**. A check mark means the clock uses that reading. A reading may enter more than one calculation. Only enter tests you have, in the stated units.
 
-{table(["Reading", "Unit", "Men", "Women"], [[FIELDS[k][0], FIELDS[k][1], *["✓" if k in c.direct_fields else "Auxiliary" if k in c.fields else "—" for c in s.clocks]] for k in fields])}
+{table(["Reading", "Unit", "Men", "Women"], [[FIELDS[k][0], FIELDS[k][1], *["✓" if k in c.direct_fields else "—" for c in s.clocks]] for k in fields])}
 
 Use the best valid effort across hands for maximum grip and the best effort of the other hand for the weaker hand. Record fasting and random samples separately. Enter volume in litres and peak flow in litres per minute. Use the average of resting blood pressure readings. The [guide]({SITE}#step-21/kept) gives the measurement context.
 
@@ -943,7 +947,9 @@ These averages measure how much a single term typically differs between people. 
 
 ## Partial records
 
-The [shared model](../studies/reconstruction/clock.py) ranks each underlying measurement within its procedure, accounts for age and fits a Gaussian mixture. Development cross-validation selected three components for men and five for women. We use the same fit for all stages. No survival outcomes determine which profiles to generate.
+We need estimates for all the candidates while choosing the weights. Once Step 21 fixes them, we [fit reconstruction again](../lwc/deployment.py) using only readings required by the final equations. For example, grip cannot affect a man’s partial score. In women we still need total iron-binding capacity to calculate transferrin saturation. We keep the weights fixed and use this restricted fit for the age reference, personal estimates and every test.
+
+The [shared model](../studies/reconstruction/clock.py) ranks each underlying measurement within its procedure, accounts for age and fits a Gaussian mixture. Development cross-validation selected three components for men and five for women. No survival outcomes determine which profiles to generate.
 
 Where local readings exist, we combine their distribution with compatible development data. Study waves serve as lab proxies. A participant’s own sampling unit or family cannot supply their local comparison. The standalone calculator has no local sample. It uses the [development reference procedures](../studies/scoring/README.md#score-a-partial-record). Differences between labs can bias the estimates.
 

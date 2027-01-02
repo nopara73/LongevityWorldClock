@@ -92,20 +92,24 @@ def coverage(observed, coef):
     )
 
 
-def validate_panel(p, v, keys, out, sex, stages=("later", "audit")):
+def validate_panel(p, v, keys, out, sex, stages=("later", "audit"), *, deployed=False):
     from studies.reconstruction.frozen import instrument
     from studies.reconstruction.validation import published
 
     from .combined import SIDES
 
-    fit = read_json(out / f"calibration-{sex}.json")
+    selection = read_json(out / f"calibration-{sex}.json")
+    fit = read_json(out / f"fit-{sex}.json") if deployed else selection
     assert keys == fit["metrics"]
     coef = np.asarray(fit["coefficients"])
     f = linked(p, v, keys)
     train = f[f.partition.eq("development")]
-    assert fit["training"] == len(train)
+    if not deployed:
+        assert fit["training"] == len(train)
     adjust = AgeBalance.fit(train)
-    report = dict(waves=fit["waves"], **coverage(v.loc[train.index, keys].notna(), coef))
+    report = dict(waves=selection["waves"], **coverage(v.loc[train.index, keys].notna(), coef))
+    if deployed:
+        report.update(adjustment_n=len(train), metrics=keys)
     for stage in stages:
         g = f[f.partition.eq(stage)]
         assert g.index.equals(p[p.index.isin(g.index)].index)
@@ -114,9 +118,7 @@ def validate_panel(p, v, keys, out, sex, stages=("later", "audit")):
         np.testing.assert_allclose(q * coef, data["estimated"][ok], atol=1e-10)
         g = g[ok]
         visible = v.loc[g.index, keys]
-        discount = 1 / (np.array(fit["overlap"]) ** 2).sum(1)
-        previous = instrument(SIDES[sex - 1])
-        previous_keys = [t["metric"] for t in previous["terms"]]
+        discount = fit["discount"] if deployed else 1 / (np.array(fit["overlap"]) ** 2).sum(1)
         scores = dict(
             score=np.nanmean(data["scores"][ok], axis=1),
             mean=q.mean(1),
@@ -128,13 +130,18 @@ def validate_panel(p, v, keys, out, sex, stages=("later", "audit")):
             individual=q @ fit["individual_coefficients"],
             year_stability=(q * fit["base_coefficients"]) @ fit["stability"],
             overlap=q @ fit["base_coefficients"],
-            baseline=published(
-                previous, v.reindex(index=g.index, columns=previous_keys).to_numpy()
-            ),
         )
+        if not deployed:
+            previous = instrument(SIDES[sex - 1])
+            previous_keys = [t["metric"] for t in previous["terms"]]
+            scores["baseline"] = published(
+                previous, v.reindex(index=g.index, columns=previous_keys).to_numpy()
+            )
         assert all(np.isfinite(x).all() for x in scores.values())
         contrasts = [
-            (k, "mean") for k in ("score", "rms", "observed", "discount", "calibrated", "baseline")
+            (k, "mean")
+            for k in ("score", "rms", "observed", "discount", "calibrated", "baseline")
+            if k in scores
         ]
         test = compare(
             g,
@@ -143,7 +150,7 @@ def validate_panel(p, v, keys, out, sex, stages=("later", "audit")):
             [
                 *contrasts,
                 ("score", "calibrated"),
-                ("score", "baseline"),
+                *([("score", "baseline")] if not deployed else []),
                 ("score", "individual"),
                 ("score", "year_stability"),
                 ("year_stability", "mean"),

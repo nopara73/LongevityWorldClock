@@ -39,6 +39,7 @@ def payload(s):
         terms = [dict(**t, unit=LABELS[t["metric"]][2]) for t in c.terms]
         data[c.side] = dict(
             fields=c.fields,
+            ignored_fields=c.model["ignored_fields"],
             score_fields=c.direct_fields,
             terms=terms,
             reconstruction=c.model["reconstruction"],
@@ -58,14 +59,17 @@ def check(s, data, js):
     for c in s.clocks:
         for x in (
             c.values,
-            {k: c.values[k] for k in c.direct_fields},
+            {**c.values, **dict.fromkeys(c.model["ignored_fields"], -1)},
             {"sodium": 140},
-            {"sodium": 137, "grip": c.values["grip"]},
-            {"grip": c.values["grip"]},
-            {"lymphocytes": 1.8},
+            {"sodium": 137, "grip": 31},
+            {"sodium": 139, "lymphocytes": 1.8},
             {k: v for k, v in c.values.items() if k not in ("iron", "tibc")},
             {k: v for k, v in c.values.items() if k not in ("lymphocytes", "lymph_pct", "wbc")},
-            {k: c.values[k] for k in ("grip", "hct", "crp", "urine_albumin", "urine_creatinine")},
+            {
+                k: c.values[k]
+                for k in ("grip", "hct", "crp", "urine_albumin", "urine_creatinine")
+                if k in c.values
+            },
             {"fev1": 2.8, "albumin": 4.0, "arm": 34, "triceps": 18},
             {"crp": 0.001, "hip": 110, "hct": 40},
         ):
@@ -78,7 +82,12 @@ const {data,records}=JSON.parse(require('fs').readFileSync(0,'utf8'));
 const assert=require('node:assert/strict');
 assert.equal(estimate(data,'men',{}),null);
 assert.equal(estimate(data,'women',{height:170}),null);
-for(const bad of [{tg:401},{arm:3,triceps:70},{fev1:4,fvc:2},{age:52},{a1c:110},{hct:-1}])
+for(const side of ['men','women']){
+  const excluded=Object.fromEntries(data[side].ignored_fields.map(k=>[k,-1]));
+  assert.equal(estimate(data,side,excluded),null);
+  assert.deepEqual(estimate(data,side,{sodium:140,...excluded}),estimate(data,side,{sodium:140}));
+}
+for(const bad of [{tg:401},{arm:3,triceps:70},{age:52},{a1c:110},{hct:-1}])
   assert.throws(()=>estimate(data,'women',bad));
 console.log(JSON.stringify(records.map(([s,x])=>estimate(data,s,x))));
 """

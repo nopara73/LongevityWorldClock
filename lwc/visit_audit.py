@@ -170,11 +170,11 @@ def visits(db, root, s, w, names, maps, *, blood_only=False):
     )
 
 
-def run(db, out, s):
+def run(db, out, s, *, panel=None):
     from .visit_scores import prepare
 
     fit = read_json(out / f"fit-{s}.json")
-    p, v, keys = records(db, s)
+    p, v, keys = records(db, s) if panel is None else panel
     names = ["Base", "Individual", "C", "Years", "Spread"]
     w = np.array(
         [

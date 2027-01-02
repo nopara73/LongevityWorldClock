@@ -25,7 +25,7 @@ def offline_law(engine, people, raw, sex):
         for k, method in engine.model.reference.items()
     }
     engine.model = replace(engine.model, laws=engine.model.laws | laws)
-    if sex == 1:
+    if sex == 1 and 972 in engine.model.keys:
         # Men's public form supplies absolute lymphocytes and percentage, no WBC.
         raw = raw.copy()
         raw[108] = 100 * raw[972] / raw[1022].where(raw[1022] > 0)

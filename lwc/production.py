@@ -16,7 +16,7 @@ from .files import read_json
 from .repeatability import adjust, retests
 
 
-def records(database, sex):
+def recorded(database, sex):
     folder = database / f"private-{sex}"
     p = pd.read_parquet(folder / "people.parquet")
     x = pd.read_parquet(folder / "recorded.parquet")
@@ -26,6 +26,11 @@ def records(database, sex):
         raise ValueError("Misaligned profiles")
     if [k for k in x if k in keys] != keys:
         raise ValueError("Different input panel")
+    return p, x, keys
+
+
+def records(database, sex):
+    p, x, keys = recorded(database, sex)
     for wave, rows in p.groupby("wave").groups.items():
         part = x.loc[rows]
         for k in keys:

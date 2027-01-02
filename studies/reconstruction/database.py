@@ -83,7 +83,7 @@ def materialize(p, v, keys, out, *, adjusted=True, reconstruction=None):
         nodes=NODES,
         pairing="adjusted_empirical" if adjusted else "original",
         methods=methods(p, keys, model),
-        alternate_inputs={"KOMPAS": ["transferrin"], "J": ["uibc"]},
+        alternate_inputs={w: [k] for w, k in (("KOMPAS", "transferrin"), ("J", "uibc")) if k in v},
     )
     if reconstruction is not None:
         meta["mixture"] = reconstruction.mixture.probability.tolist()
@@ -172,7 +172,9 @@ def verify(out):
             raise ValueError("Inconsistent pairing record")
     if not set(np.unique(flags)).issubset(range(len(STATES))):
         raise ValueError("Unknown state")
-    if "128" in v:
+    # The deployed panel uses the verified TIBC reading. The raw assay
+    # components are retained and checked in the source database only.
+    if "128" in v and layout["alternate_inputs"]:
         for wave, field in [("J", "uibc"), ("KOMPAS", "transferrin")]:
             use = p.wave.eq(wave) & v["128"].notna()
             if not use.any():

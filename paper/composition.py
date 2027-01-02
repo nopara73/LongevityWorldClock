@@ -138,7 +138,10 @@ def validate(model, perf, calibration, comparison):
     ids = [t["metric"] for t in calibrated]
     for term, recorded in zip(terms, calibrated, strict=True):
         assert all(term[k] == v for k, v in recorded.items())
-    assert list(model["fields"]) == list(bill(ids))
+    active = [t["metric"] for t in terms if t["final_coefficient"] > 0]
+    assert perf["metrics"] == active
+    assert model["fields"] == model["score_fields"] == bill(active)
+    assert model["ignored_fields"] == sorted(set(bill(ids)) - set(bill(active)))
     assert model["training"] == calibration["training"] == sum(perf["waves"].values())
     assert sum(f["people"] for f in calibration["folds"]) == model["training"]
     counts = [t["calibration_pairs"] for t in terms]
@@ -204,6 +207,11 @@ def validate(model, perf, calibration, comparison):
     assert model["score_fields"] == bill(t["metric"] for t in terms if t["final_coefficient"] > 0)
     np.testing.assert_allclose(model["overlap"], calibration["overlap"])
     fit = model["reconstruction"]
+    from studies.reconstruction.unified import ingredients as latent
+    from studies.variation.step14 import INPUT_IDS
+
+    assert fit["columns"] == latent(active) == [INPUT_IDS[k] for k in fit["fields"]]
+    assert set(fit["fields"]) <= set(model["fields"])
     assert len(fit["probability"]) == (3 if sex == 1 else 5)
     np.testing.assert_allclose(sum(fit["probability"]), 1)
     np.linalg.cholesky(np.array(fit["covariance"]))
@@ -260,7 +268,7 @@ class Clock:
         self.direct_fields = self.model["score_fields"]
         self.formula = dict(terms=self.direct, fields=self.direct_fields)
         self.visits = read_json(HERE / f"visits-{side}.json")
-        assert self.visits["metrics"] == [t["metric"] for t in self.terms]
+        assert self.visits["metrics"] == [t["metric"] for t in self.direct]
         self.perf = read_json(HERE / f"performance-{side}.json")
         calibration = read_json(HERE / f"calibration-{side}.json")
         self.constraint = calibration["constraint"]

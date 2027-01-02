@@ -2,6 +2,7 @@
 // The fitted grids and the missing-reading model are embedded in the download.
 function estimate(payload, side, input) {
   const model=payload[side], terms=model.terms;
+  input=Object.fromEntries(Object.entries(input).filter(([k])=>!model.ignored_fields.includes(k)));
   const known=[], missing=[], values=[], parts=[];
   function invalid(message, keys) { throw Object.assign(new Error(message), {keys}); }
   for (const [key,v] of Object.entries(input)) {
@@ -36,12 +37,13 @@ function estimate(payload, side, input) {
     return t.y[i]+(v-t.x[i])*(t.y[j]-t.y[i])/(t.x[j]-t.x[i]);
   }
   for(const [i,t] of terms.entries()){
+    if(!t.final_coefficient){values[i]=null;parts[i]=0;continue;}
     const v=compute(t,input);values[i]=v;
     if(v===null){missing.push(i);continue;}
     known.push(i);parts[i]=interp(t,v);
   }
   if(!known.length)return null;
-  const count=known.filter(i=>terms[i].final_coefficient>0).length;
+  const count=known.length;
   const scale=model.scale;
   function years(score) {
     const u=score*scale.ticks_per_score-scale.first_tick, j=Math.floor(u), last=scale.years.length-1;
@@ -53,7 +55,7 @@ function estimate(payload, side, input) {
   }
   let total=0;
   for(const i of known)total+=parts[i];
-  if(missing.every(i=>!terms[i].final_coefficient)) {for(const i of missing)parts[i]=0;return {score:total,years:years(total),sd:0,values,parts,known:count,
+  if(!missing.length) {return {score:total,years:years(total),sd:0,values,parts,known:count,
     year_range:[years(total),years(total)],score_range:[total,total],profiles:1,pairing:"complete"};}
 
   const fit=model.reconstruction, n=fit.nodes, r={...input};

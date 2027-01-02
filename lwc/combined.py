@@ -90,11 +90,18 @@ def scale(model):
     return Scale(**model["scale"])
 
 
+def permitted(model, readings):
+    """Project legacy submissions before range, consistency or completeness checks."""
+    if not isinstance(readings, dict):
+        raise ValueError("Expected a set of measurements")
+    ignored = model.get("ignored_fields", ())
+    return {k: v for k, v in readings.items() if k not in ignored}
+
+
 def observations(model, readings):
     from .score import input_limits
 
-    if not isinstance(readings, dict):
-        raise ValueError("Expected a set of measurements")
+    readings = permitted(model, readings)
     if set(readings) - set(model["fields"]):
         raise ValueError("Unknown reading")
     for key, x in readings.items():
@@ -124,7 +131,7 @@ def observations(model, readings):
             raise ValueError(f"Inconsistent {a} and {b}")
     values = []
     for t in model["terms"]:
-        if not all(k in readings for k in t["inputs"]):
+        if t.get("final_coefficient") == 0 or not all(k in readings for k in t["inputs"]):
             values.append(np.nan)
             continue
         v = compute(t["metric"], readings, 1 + SIDES.index(model["side"]))
@@ -144,6 +151,7 @@ def missing(t, z):
 
 
 def score(model, readings, *, draws=10000):
+    readings = permitted(model, readings)
     values = observations(model, readings)
     seen = np.isfinite(values)
     if not seen.any():

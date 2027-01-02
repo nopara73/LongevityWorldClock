@@ -75,7 +75,7 @@ def cohort(doc, s):
     y = doc.heading(y + 16, "Which records trained the score?")
     y = doc.para(
         y,
-        f"The final panels had at least one usable result in the groups below. Development records came from {s.survey_count} samples in {s.country_count} countries. We kept people from the same study back for testing and reserved the 2015–18 US surveys for a later test.",
+        f"Weight fitting used all eligible curves. Testing required a measured result for at least one final term. Development records came from {s.survey_count} samples in {s.country_count} countries. We kept people from the same study back for testing and reserved the 2015–18 US surveys for a later test.",
     )
     y = doc.table(
         y + 5,
@@ -252,7 +252,7 @@ def race(doc, s):
     )
     y = doc.note(
         y + 16,
-        "C-indices adjusted for age. All methods used the same eligible pool. We saw the test comparisons while choosing the approach. They are exploratory.",
+        "C-indices adjusted for age. All methods used the same final curves. We saw the test comparisons while choosing the approach. They are exploratory.",
     )
     y = doc.heading(y + 14, "From biomarkers to readings")
     y = doc.para(
@@ -261,23 +261,22 @@ def race(doc, s):
     )
     y = doc.table(
         y + 3,
-        ["Panel", "Eligible", "Nonzero terms", "Direct readings", "Auxiliary"],
+        ["Panel", "Curves considered", "Curves compared", "Input readings"],
         [
             [
                 c.sexes,
                 len(c.terms),
                 len(c.direct),
                 len(c.direct_fields),
-                len(c.fields) - len(c.direct_fields),
             ]
             for c in s.clocks
         ],
-        [91, 90, 120, 119, 100],
+        [91, 151, 148, 130],
         rh=21,
     )
     y = doc.note(
         y + 15,
-        "Few people supplied every reading. Even the simple average needs a way to estimate missing contributions.",
+        "All methods use the final curves. After choosing the weights, we refit the missing-reading model using only the inputs those curves require.",
     )
     screening.bottom(
         doc,

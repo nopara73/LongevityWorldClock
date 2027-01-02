@@ -250,27 +250,25 @@ def test_partial_reference_preserves_participant_mass_and_exact_half():
 @pytest.mark.parametrize("side", SIDES)
 def test_partial_score_averages_possible_contributions(side):
     model = instrument(side)
-    # Grip contributes directly only in women. Compute the other terms independently
-    # of the calculator's conditional solver and its uncertainty simulations.
-    value = example(model)["grip"]
-    result = score(model, {"grip": value})
-    assert result["profiles"] > 0 and result["known"] == int(side == "women")
+    row = {"urine_albumin": 15.0}
+    result = score(model, row)
+    assert result["profiles"] > 0 and result["known"] == 1
     assert result["year_range"][0] < result["years"] < result["year_range"][1]
     assert result["score_range"][0] < result["score"] < result["score_range"][1]
-    assert result == score(model, {"grip": value}, draws=100)
+    assert result == score(model, row, draws=100)
     assert len(model["reconstruction"]["probability"]) == (3 if side == "men" else 5)
     from lwc.combined import scale
     from lwc.personal import reconstruct
     from studies.reconstruction.age_bias import years
 
-    keys = [t["metric"] for t in model["terms"]]
-    profiles, _ = reconstruct(model["reconstruction"], keys, {"grip": value})
-    np.testing.assert_allclose(profiles[53], value)
+    terms = [t for t in model["terms"] if t["final_coefficient"] > 0]
+    keys = [t["metric"] for t in terms]
+    profiles, _ = reconstruct(model["reconstruction"], keys, row)
+    np.testing.assert_allclose(profiles[1239], 15.0)
     np.testing.assert_allclose(profiles[118], 100 * profiles[1239] / profiles[1253])
     if side == "men":
-        assert np.all(profiles[7191] <= value)
-        np.testing.assert_allclose(profiles[7074], value + profiles[7191])
-    totals = sum(np.interp(profiles[t["metric"]], t["x"], t["y"]) for t in model["terms"])
+        assert not {53, 7191, 7074}.intersection(profiles)
+    totals = sum(np.interp(profiles[t["metric"]], t["x"], t["y"]) for t in terms)
     actual = years(scale(model), totals[np.isfinite(totals)])
     assert result["years"] == pytest.approx(actual.mean())
     np.testing.assert_allclose(
@@ -295,9 +293,9 @@ def test_single_formula_for_partial_and_full_records(sex, side):
     assert direct["score"] == full["score"]
     assert panel["scored"] == [t["metric"] for t in model["terms"] if t["final_coefficient"] > 0]
     assert sum(full["contributions"]) == pytest.approx(full["score"])
-    part = score(model, {"grip": row["grip"]}, draws=512)
-    assert part["known"] == int(sex == 2) and part["sd"] > 0
-    i = panel["ids"].index(53)
+    part = score(model, {"fev1": row["fev1"]}, draws=512)
+    assert part["known"] == 1 and part["sd"] > 0
+    i = panel["ids"].index(81)
     assert part["contributions"][i] == full["contributions"][i]
     t = model["terms"][i]
     plateau = t["minimum"][0]
@@ -318,6 +316,60 @@ def test_single_formula_for_partial_and_full_records(sex, side):
 
 
 @pytest.mark.parametrize("side", SIDES)
+def test_excluded_readings_cannot_affect_scoring_or_eligibility(side):
+    model = instrument(side)
+    active = [t for t in model["terms"] if t["final_coefficient"] > 0]
+    allowed = {k for t in active for k in t["inputs"]}
+    excluded = {k for t in model["terms"] for k in t["inputs"]} - allowed
+    assert allowed == set(model["fields"]) == set(model["score_fields"])
+    assert excluded == set(model["ignored_fields"])
+    assert not excluded.intersection(model["reconstruction"]["fields"])
+    assert len(excluded) == (10 if side == "men" else 7)
+    for reading in ({"sodium": 140}, example(model)):
+        expected = score(model, reading)
+        for value in (1, 40, -1, float("nan")):
+            assert score(model, {**reading, **dict.fromkeys(excluded, value)}) == expected
+    for key in excluded:
+        with pytest.raises(ValueError, match="No complete"):
+            score(model, {key: 40})
+    if side == "women":
+        assert "tibc" in allowed and 128 not in {t["metric"] for t in active}
+        assert score(model, {"iron": 100, "tibc": 350})["known"] == 2
+        with pytest.raises(ValueError, match="No complete"):
+            score(model, {"tibc": 350})
+
+
+@pytest.mark.parametrize("side", SIDES)
+def test_reconstruction_projects_inputs_before_eligibility(side):
+    import pandas as pd
+
+    from lwc.deployment import restrict
+    from studies.reconstruction.unified import scope
+    from studies.variation.step14 import INPUT_IDS
+
+    model = instrument(side)
+    fit = dict(
+        metrics=[t["metric"] for t in model["terms"]],
+        coefficients=[t["final_coefficient"] for t in model["terms"]],
+    )
+    v = pd.DataFrame(np.nan, index=[5, 7, 10], columns=[*scope(fit["metrics"]), 27, 884])
+    p = pd.DataFrame({"sex": side}, index=v.index)
+    v.loc[5, INPUT_IDS["sodium"]] = 140
+    v.loc[7, INPUT_IDS["tibc"]] = 350
+    expected_p, expected_v, terms = restrict(p, v, fit)
+    assert list(expected_p.index) == [5, 7]
+    assert list(expected_v) == scope(
+        [t["metric"] for t in model["terms"] if t["final_coefficient"]]
+    )
+    for k in set(v) - set(expected_v):
+        v[k] = [12, -1, 44]
+    actual_p, actual_v, keys = restrict(p, v, fit)
+    assert keys == terms
+    pd.testing.assert_frame_equal(actual_p, expected_p)
+    pd.testing.assert_frame_equal(actual_v, expected_v)
+
+
+@pytest.mark.parametrize("side", SIDES)
 def test_coverage_accounts_for_every_person_and_input(side):
     import pandas as pd
 
@@ -327,7 +379,7 @@ def test_coverage_accounts_for_every_person_and_input(side):
     from studies.reconstruction.unified import scope
 
     clock = instrument(side)
-    terms = [t["metric"] for t in clock["terms"]]
+    terms = [t["metric"] for t in clock["terms"] if t["final_coefficient"] > 0]
     public = clock["reconstruction"]
     assert public["columns"] == scope_from_inputs(terms)
     people = pd.read_csv(HERE / f"people-{side}.csv", keep_default_na=False)
@@ -530,13 +582,13 @@ def test_reader_follows_the_same_comparison_as_the_equations():
 
 def test_default_command_scores_a_partial_record(tmp_path):
     path = tmp_path / "profile.json"
-    profile = {"grip": 50, "other_grip": 40}
+    profile = {"sodium": 140, "grip": 50, "other_grip": 40}
     path.write_text(json.dumps(profile), encoding="utf8")
     output = subprocess.check_output(
         [sys.executable, "-m", "lwc.score", "--sex", "men", "--input", str(path)], text=True
     )
     result = json.loads(output)
-    assert result["known"] == 0 and result["sd"] > 0
-    expected = score(instrument("men"), profile)
+    assert result["known"] == 1 and result["sd"] > 0
+    expected = score(instrument("men"), {"sodium": 140})
     assert result["score"] == pytest.approx(expected["score"])
     assert result["years"] == pytest.approx(expected["years"])
