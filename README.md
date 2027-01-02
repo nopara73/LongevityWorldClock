@@ -1,6 +1,6 @@
 # Longevity World Clock (LWC)
 
-Status: Seeking Feedback · [Download Paper (PDF, v2027-01-01.7)](https://github.com/nopara73/LongevityWorldClock/releases/download/v2027-01-01.7/Longevity-World-Clock.pdf) · [Open Calculator](https://nopara73.github.io/LongevityWorldClock/) · [Interactive Guide](https://nopara73.github.io/LongevityWorldClock/curves/#guide)
+Status: Seeking Feedback · [Download Paper (PDF, v2027-01-02.1)](https://github.com/nopara73/LongevityWorldClock/releases/download/v2027-01-02.1/Longevity-World-Clock.pdf) · [Open Calculator](https://nopara73.github.io/LongevityWorldClock/) · [Interactive Guide](https://nopara73.github.io/LongevityWorldClock/curves/#guide)
 
 ## Abstract
 
@@ -17,7 +17,7 @@ Whereas most biological aging clocks start with the biomarkers available in a pa
 \begin{gathered}
 \underbrace{\mathrm{LWC}_{\mathrm{men}}(\mathbf{x})}_{\substack{\text{Biological age}\\\text{in years}}}
 = 18 + \int_{18}^{\infty} \widehat{F}_{\mathrm{men},a}\!\left(
-\sum_{i=1}^{45} f_i(\mathbf{x})
+\sum_{i=1}^{44} f_i(\mathbf{x})
 \right)\,\mathrm{d}a \\[10pt]
 \mathbf{x} = \left[
 \begin{aligned}
@@ -52,8 +52,8 @@ Whereas most biological aging clocks start with the biomarkers available in a pa
 \text{🩸}&\enspace\text{Total bilirubin} \\
 \text{🩸}&\enspace\text{Serum chloride} \\
 \text{🩸}&\enspace\text{Serum potassium} \\
+\text{🩸}&\enspace\text{Serum total CO₂ (bicarbonate estimate)} \\
 \text{🩸}&\enspace\text{Phosphorus} \\
-\text{🩸}&\enspace\text{Serum iron} \\
 \text{🩸}&\enspace\text{Total iron-binding capacity} \\
 \text{🩸}&\enspace\text{Ferritin} \\
 \text{🩸}&\enspace\text{Serum folate} \\
@@ -69,13 +69,13 @@ Whereas most biological aging clocks start with the biomarkers available in a pa
 \end{gathered}
 ```
 
-## [Women · 45 inputs](docs/women.md)
+## [Women · 43 inputs](docs/women.md)
 
 ```math
 \begin{gathered}
 \underbrace{\mathrm{LWC}_{\mathrm{women}}(\mathbf{x})}_{\substack{\text{Biological age}\\\text{in years}}}
 = 18 + \int_{18}^{\infty} \widehat{F}_{\mathrm{women},a}\!\left(
-\sum_{i=1}^{47} g_i(\mathbf{x})
+\sum_{i=1}^{45} g_i(\mathbf{x})
 \right)\,\mathrm{d}a \\[10pt]
 \mathbf{x} = \left[
 \begin{aligned}
@@ -95,7 +95,6 @@ Whereas most biological aging clocks start with the biomarkers available in a pa
 \text{🩸}&\enspace\text{Red cell distribution width (RDW-CV)} \\
 \text{🩸}&\enspace\text{White blood cell count} \\
 \text{🩸}&\enspace\text{Absolute lymphocyte count} \\
-\text{🩸}&\enspace\text{Lymphocyte percentage} \\
 \text{🩸}&\enspace\text{Platelet count} \\
 \text{🩸}&\enspace\text{Random blood glucose} \\
 \text{🩸}&\enspace\text{Serum triglycerides without a fasting requirement} \\
@@ -107,13 +106,12 @@ Whereas most biological aging clocks start with the biomarkers available in a pa
 \text{🩸}&\enspace\text{Total serum protein} \\
 \text{🩸}&\enspace\text{Alkaline phosphatase} \\
 \text{🩸}&\enspace\text{Gamma-glutamyltransferase} \\
+\text{🩸}&\enspace\text{Alanine aminotransferase} \\
 \text{🩸}&\enspace\text{Total bilirubin} \\
 \text{🩸}&\enspace\text{Serum chloride} \\
-\text{🩸}&\enspace\text{Serum potassium} \\
-\text{🩸}&\enspace\text{Phosphorus} \\
+\text{🩸}&\enspace\text{Serum total CO₂ (bicarbonate estimate)} \\
 \text{🩸}&\enspace\text{Serum iron} \\
 \text{🩸}&\enspace\text{Total iron-binding capacity} \\
-\text{🩸}&\enspace\text{Ferritin} \\
 \text{🩸}&\enspace\text{Serum folate} \\
 \text{🩸}&\enspace\text{Total 25-hydroxyvitamin D} \\
 \text{🩸}&\enspace\text{Total blood homocysteine} \\
@@ -153,19 +151,21 @@ Whereas most biological aging clocks start with the biomarkers available in a pa
 ### What makes a longevity biomarker?
 
 11. [Acquire age and mortality data](docs/surveys.md)<br>We need to know each person’s age and sex at the time of measurement, how long they were followed and whether they died during that period. [160 biomarkers](https://nopara73.github.io/LongevityWorldClock/curves/#step-11/kept) remain.
-12. [Require predictive value for mortality](docs/screen.md)<br>We can argue endlessly about what constitutes good health. Death leaves considerably less room for interpretation. [115 biomarkers](https://nopara73.github.io/LongevityWorldClock/curves/#step-12/kept) remain.
-13. [Exclude conflicts with recommendations](docs/direction.md)<br>A better score shouldn’t come from going against a recommendation or losing physical capacity. We check each biomarker and every input in its formula. [74 biomarkers](https://nopara73.github.io/LongevityWorldClock/curves/#step-13/kept) remain.
-14. [Eliminate unreliable measurements](docs/repeatability.md)<br>If your health hasn’t changed, your biological age shouldn’t either. [52 biomarkers](https://nopara73.github.io/LongevityWorldClock/curves/#step-14/kept) remain.
+12. [Acquire repeatability data](docs/repeatability.md)<br>To find out how much a reading varies from day to day, we need people who took the same test twice. [103 biomarkers](https://nopara73.github.io/LongevityWorldClock/curves/#step-12/kept) remain.
+13. [Require predictive value for mortality](docs/screen.md)<br>We can argue endlessly about what constitutes good health. Death leaves considerably less room for interpretation. [96 biomarkers](https://nopara73.github.io/LongevityWorldClock/curves/#step-13/kept) remain.
+14. [Exclude conflicts with recommendations](docs/direction.md)<br>A better score shouldn’t come from going against a recommendation or losing physical capacity. We check each biomarker and every input in its formula. [56 biomarkers](https://nopara73.github.io/LongevityWorldClock/curves/#step-14/kept) remain.
+15. [Eliminate biomarkers that undermine clock repeatability](docs/finalists.md)<br>If your health hasn’t changed, your biological age shouldn’t either. [54 biomarkers](https://nopara73.github.io/LongevityWorldClock/curves/#step-15/kept) remain.
 
 ### How do we build the clock?
 
-15. [Compare ways to combine the mortality curves](docs/model.md)
-16. [Estimate the contributions of missing readings](docs/missing.md)
-17. [Put the mortality curves on a common scale](docs/groups.md)
-18. [Discount information the curves share](docs/ranking.md)
-19. [Estimate uncertainty from missing readings](docs/risk-curves.md)
-20. [Test the equations on people held out of training](docs/performance.md)
-21. [Convert the mortality score to years](docs/years.md)
+16. [Compare ways to combine the mortality curves](docs/model.md)
+17. [Estimate the contributions of missing readings](docs/missing.md)
+18. [Put the mortality curves on a common scale](docs/groups.md)
+19. [Discount information the curves share](docs/ranking.md)
+20. [Optimize the clock for repeatability](docs/stability.md)
+21. [Estimate uncertainty from missing readings](docs/risk-curves.md)
+22. [Test the equations on people held out of training](docs/performance.md)
+23. [Convert the mortality score to years](docs/years.md)
 
 ## Opportunities for individualization
 

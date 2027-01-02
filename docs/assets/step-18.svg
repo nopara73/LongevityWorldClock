@@ -1,20 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 306" width="800" height="306" font-family="Arial,sans-serif">
 <rect width="800" height="306" fill="#f8faf9"/>
-<rect x="174.75" y="108.00" width="68" height="139.00" fill="#107165"/>
-<rect x="247.75" y="193.87" width="68" height="53.13" fill="#69498a"/>
-<rect x="517.25" y="108.00" width="68" height="139.00" fill="#107165"/>
-<rect x="590.25" y="193.74" width="68" height="53.26" fill="#69498a"/>
 <polyline points="29.00,58.00 50.00,58.00" stroke="#107165" stroke-width="4" fill="none" stroke-linejoin="round"/>
-<polyline points="274.00,58.00 295.00,58.00" stroke="#69498a" stroke-width="4" fill="none" stroke-linejoin="round"/>
-<polyline points="74.00,247.00 759.00,247.00" stroke="#92acb6" stroke-width="1" fill="none" stroke-linejoin="round"/>
-<text x="28.00" y="31.00" text-anchor="start" fill="#103547" font-weight="700" font-size="19">How much influence does each grip curve keep?</text>
-<text x="59.00" y="63.00" text-anchor="start" fill="#107165" font-weight="400" font-size="15">Before discount</text>
-<text x="304.00" y="63.00" text-anchor="start" fill="#69498a" font-weight="400" font-size="15">After discount</text>
-<text x="245.25" y="278.00" text-anchor="middle" fill="#324d61" font-weight="400" font-size="15">Stronger hand</text>
-<text x="208.75" y="99.00" text-anchor="middle" fill="#107165" font-weight="700" font-size="15">1.000</text>
-<text x="281.75" y="184.87" text-anchor="middle" fill="#69498a" font-weight="700" font-size="15">0.382</text>
-<text x="587.75" y="278.00" text-anchor="middle" fill="#324d61" font-weight="400" font-size="15">Both hands combined</text>
-<text x="551.25" y="99.00" text-anchor="middle" fill="#107165" font-weight="700" font-size="15">1.000</text>
-<text x="624.25" y="184.74" text-anchor="middle" fill="#69498a" font-weight="700" font-size="15">0.383</text>
-<text x="68.00" y="252.00" text-anchor="end" fill="#324d61" font-weight="400" font-size="15">0</text>
+<polyline points="80.00,232.00 761.00,232.00" stroke="#cfdddf" stroke-width="1" fill="none" stroke-linejoin="round"/>
+<polyline points="80.00,162.00 761.00,162.00" stroke="#cfdddf" stroke-width="1" fill="none" stroke-linejoin="round"/>
+<polyline points="80.00,92.00 761.00,92.00" stroke="#cfdddf" stroke-width="1" fill="none" stroke-linejoin="round"/>
+<polyline points="80.00,92.00 85.28,92.34 90.56,92.34 95.84,92.34 101.12,92.34 106.40,92.34 111.67,92.34 116.95,92.34 122.23,92.34 127.51,92.34 132.79,92.34 138.07,92.34 143.35,92.34 148.63,92.34 153.91,92.34 159.19,92.34 164.47,92.34 169.74,92.34 175.02,92.34 180.30,92.34 185.58,92.34 190.86,92.34 196.14,92.34 201.42,92.34 206.70,92.34 211.98,96.09 217.26,109.97 222.53,126.14 227.81,138.00 233.09,143.09 238.37,143.46 243.65,143.61 248.93,146.31 254.21,157.11 259.49,165.29 264.77,166.46 270.05,166.46 275.33,167.32 280.60,173.89 285.88,183.89 291.16,191.15 296.44,194.86 301.72,198.00 307.00,204.49 312.28,212.09 317.56,213.32 322.84,213.32 328.12,213.32 333.40,213.32 338.67,213.37 343.95,215.44 349.23,218.19 354.51,219.30 359.79,219.30 365.07,219.48 370.35,219.48 375.63,219.50 380.91,220.59 386.19,222.80 391.47,223.96 396.74,223.96 402.02,223.96 407.30,226.16 412.58,229.72 417.86,231.98 423.14,232.00 428.42,232.00 433.70,232.00 438.98,232.00 444.26,232.00 449.53,232.00 454.81,232.00 460.09,232.00 465.37,232.00 470.65,232.00 475.93,232.00 481.21,232.00 486.49,232.00 491.77,232.00 497.05,232.00 502.33,232.00 507.60,232.00 512.88,232.00 518.16,232.00 523.44,232.00 528.72,232.00 534.00,232.00 539.28,232.00 544.56,232.00 549.84,232.00 555.12,232.00 560.40,232.00 565.67,232.00 570.95,232.00 576.23,232.00 581.51,232.00 586.79,232.00 592.07,232.00 597.35,232.00 602.63,232.00 607.91,232.00 613.19,232.00 618.47,232.00 623.74,232.00 629.02,232.00 634.30,232.00 639.58,232.00 644.86,232.00 650.14,232.00 655.42,232.00 660.70,232.00 665.98,232.00 671.26,232.00 676.53,232.00 681.81,232.00 687.09,232.00 692.37,232.00 697.65,232.00 702.93,232.00 708.21,232.00 713.49,232.00 718.77,232.00 724.05,232.00 729.33,232.00 734.60,232.00 739.88,232.00 745.16,232.00 750.44,232.00 755.72,232.00 761.00,232.00" stroke="#107165" stroke-width="3" fill="none" stroke-linejoin="round"/>
+<text x="28.00" y="31.00" text-anchor="start" fill="#103547" font-weight="700" font-size="19">Men’s grip strength · score before calibration</text>
+<text x="59.00" y="63.00" text-anchor="start" fill="#107165" font-weight="400" font-size="15">Annualized score</text>
+<text x="70.00" y="237.00" text-anchor="end" fill="#324d61" font-weight="400" font-size="15">0</text>
+<text x="70.00" y="167.00" text-anchor="end" fill="#324d61" font-weight="400" font-size="15">25.7</text>
+<text x="70.00" y="97.00" text-anchor="end" fill="#324d61" font-weight="400" font-size="15">51.5</text>
+<text x="80.00" y="254.00" text-anchor="middle" fill="#324d61" font-weight="400" font-size="15">5</text>
+<text x="250.25" y="254.00" text-anchor="middle" fill="#324d61" font-weight="400" font-size="15">25.2</text>
+<text x="420.50" y="254.00" text-anchor="middle" fill="#324d61" font-weight="400" font-size="15">45.4</text>
+<text x="590.75" y="254.00" text-anchor="middle" fill="#324d61" font-weight="400" font-size="15">65.6</text>
+<text x="761.00" y="254.00" text-anchor="middle" fill="#324d61" font-weight="400" font-size="15">85.8</text>
+<text x="421.00" y="286.00" text-anchor="middle" fill="#324d61" font-weight="400" font-size="15">Best grip (kgf)</text>
 </svg>

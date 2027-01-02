@@ -2,7 +2,7 @@
 
 These 106 readings belong to 35 groups. Equivalent readings share a screening decision. Follow a measurement to see its definition, evidence and reason for stopping.
 
-The last two columns show where each measurement first failed or whether it passed through Step 14.
+The last two columns show where each measurement first failed or whether it passed through Step 15.
 
 [How we decided what to count](filters.md) · [Measurements compared in the same people](methods.md)
 
@@ -10,7 +10,7 @@ The last two columns show where each measurement first failed or whether it pass
 
 | Measurement | What distinguishes it | Men | Women |
 |---|---|---|---|
-| [Relative fat mass (RFM)](https://nopara73.github.io/LongevityWorldClock/curves/#m6636) | Waist, height and sex (relative fat mass) | Step 13 | Step 13 |
+| [Relative fat mass (RFM)](https://nopara73.github.io/LongevityWorldClock/curves/#m6636) | Waist, height and sex (relative fat mass) | Step 14 | Step 14 |
 | [Adult body-fat percentage by Navy circumference equation](https://nopara73.github.io/LongevityWorldClock/curves/#m6698) | Height, neck and navel-level abdomen in men. In women use height, neck, natural waist and hip. | Step 10 | Step 10 |
 | [Skinfold-estimated body-fat percentage](https://nopara73.github.io/LongevityWorldClock/curves/#m6627) | Age-specific skinfold to density conversion | Step 3 | Step 3 |
 | [Skinfold-estimated body-fat percentage (Carter athlete equation)](https://nopara73.github.io/LongevityWorldClock/curves/#m6699) | Sex and the sum of six skinfolds in the Carter athlete equation | Step 11 | Step 11 |
@@ -43,7 +43,7 @@ The last two columns show where each measurement first failed or whether it pass
 
 | Measurement | What distinguishes it | Men | Women |
 |---|---|---|---|
-| [Fat-free mass index (FFMI)](https://nopara73.github.io/LongevityWorldClock/curves/#m36) | Tape and scale estimate divided by height squared | Step 13 | Step 13 |
+| [Fat-free mass index (FFMI)](https://nopara73.github.io/LongevityWorldClock/curves/#m36) | Tape and scale estimate divided by height squared | Step 14 | Step 14 |
 | [FFMI by DXA](https://nopara73.github.io/LongevityWorldClock/curves/#m7192) | DXA fat-free mass divided by height squared | Step 8 | Step 8 |
 | [Impedance-based FFMI](https://nopara73.github.io/LongevityWorldClock/curves/#m7219) | Resistance estimate divided by height squared | Step 8 | Step 8 |
 
@@ -138,9 +138,9 @@ The last two columns show where each measurement first failed or whether it pass
 
 | Measurement | What distinguishes it | Men | Women |
 |---|---|---|---|
-| [LDL cholesterol (Friedewald)](https://nopara73.github.io/LongevityWorldClock/curves/#m93) | Friedewald subtracts one fifth of fasting triglycerides in mg/dL from non-HDL cholesterol. | Step 13 | Step 13 |
-| [LDL-Cholesterol, Martin-Hopkins equation](https://nopara73.github.io/LongevityWorldClock/curves/#m1229) | Martin–Hopkins selects the divisor from triglycerides and non-HDL cholesterol. | Step 13 | Step 13 |
-| [LDL-Cholesterol, NIH equation 2](https://nopara73.github.io/LongevityWorldClock/curves/#m1230) | Sampson uses a quadratic term and a triglyceride by non-HDL interaction. | Step 13 | Step 13 |
+| [LDL cholesterol (Friedewald)](https://nopara73.github.io/LongevityWorldClock/curves/#m93) | Friedewald subtracts one fifth of fasting triglycerides in mg/dL from non-HDL cholesterol. | Step 14 | Step 14 |
+| [LDL-Cholesterol, Martin-Hopkins equation](https://nopara73.github.io/LongevityWorldClock/curves/#m1229) | Martin–Hopkins selects the divisor from triglycerides and non-HDL cholesterol. | Step 14 | Step 14 |
+| [LDL-Cholesterol, NIH equation 2](https://nopara73.github.io/LongevityWorldClock/curves/#m1230) | Sampson uses a quadratic term and a triglyceride by non-HDL interaction. | Step 14 | Step 14 |
 | [Cholesterol, LDL, Measured](https://nopara73.github.io/LongevityWorldClock/curves/#m1224) | Laboratory assay of LDL cholesterol | Step 12 | Step 12 |
 | [Clinically defined LDL cholesterol (NMR)](https://nopara73.github.io/LongevityWorldClock/curves/#m2553) | Nuclear magnetic resonance (NMR) particle assignment | Step 8 | Step 8 |
 
@@ -204,8 +204,8 @@ The last two columns show where each measurement first failed or whether it pass
 
 | Measurement | What distinguishes it | Men | Women |
 |---|---|---|---|
-| [Geriatric Nutritional Risk Index (GNRI)](https://nopara73.github.io/LongevityWorldClock/curves/#m7482) | Lorentz reference mass uses height and sex. | Step 13 | Step 13 |
-| [Geriatric Nutritional Risk Index with BMI 22 as reference](https://nopara73.github.io/LongevityWorldClock/curves/#m7569) | Reference mass is the weight at BMI 22. The weight contribution reaches its cap at a different point. | Step 13 | Step 13 |
+| [Geriatric Nutritional Risk Index (GNRI)](https://nopara73.github.io/LongevityWorldClock/curves/#m7482) | Lorentz reference mass uses height and sex. | Step 14 | Step 14 |
+| [Geriatric Nutritional Risk Index with BMI 22 as reference](https://nopara73.github.io/LongevityWorldClock/curves/#m7569) | Reference mass is the weight at BMI 22. The weight contribution reaches its cap at a different point. | Step 14 | Step 14 |
 
 ## Intraocular pressure
 
@@ -255,7 +255,7 @@ The last two columns show where each measurement first failed or whether it pass
 
 | Measurement | What distinguishes it | Men | Women |
 |---|---|---|---|
-| [Heart rate variability (RMSSD)](https://nopara73.github.io/LongevityWorldClock/curves/#m6462) | Successive beat intervals during a resting test | Step 14 | Step 12 |
+| [Heart rate variability (RMSSD)](https://nopara73.github.io/LongevityWorldClock/curves/#m6462) | Successive beat intervals during a resting test | Step 12 | Step 12 |
 | [Seven-night mean of overnight RMSSD](https://nopara73.github.io/LongevityWorldClock/curves/#m7575) | Mean of seven nightly RMSSD readings during sleep | Step 10 | Step 10 |
 
 ## Daily urine volume

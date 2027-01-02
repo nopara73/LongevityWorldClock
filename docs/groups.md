@@ -4,7 +4,7 @@ The men’s grip curve covers 58 months. The men’s red cell distribution width
 
 ### Start with a pair of readings
 
-![Men’s grip strength · score before calibration](assets/step-17.svg)
+![Men’s grip strength · score before calibration](assets/step-18.svg)
 
 At 30 kgf the grip curve gives 15.188. At 50 kgf it gives 0.000. The gap is **15.188**. If the man with weaker grip dies first, the curve ranks this pair correctly. If he outlives the stronger man, it gets the pair wrong.
 

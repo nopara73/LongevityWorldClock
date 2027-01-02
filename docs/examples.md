@@ -35,8 +35,11 @@ These are the calculator’s example profiles. Delete readings to try partial sc
 | Total serum protein | 7 | g/dL |
 | Alkaline phosphatase | 76 | U/L |
 | Total bilirubin | 0.6 | mg/dL |
+| Total serum calcium | 9.4 | mg/dL |
 | Serum chloride | 103 | mmol/L |
+| Serum sodium | 140 | mmol/L |
 | Serum potassium | 4.2 | mmol/L |
+| Serum total CO₂ (bicarbonate estimate) | 25 | mmol/L |
 | Phosphorus | 3.5 | mg/dL |
 | Serum iron | 90 | µg/dL |
 | Total iron-binding capacity | 300 | µg/dL |
@@ -50,7 +53,7 @@ These are the calculator’s example profiles. Delete readings to try partial sc
 | Spot urine albumin | 6 | mg/L |
 | Spot urine creatinine | 125 | mg/dL |
 
-[0.052649 score · 19.9 reference years](men.md)
+[0.054302 score · 21.7 reference years](men.md)
 
 ## Women
 
@@ -84,9 +87,13 @@ These are the calculator’s example profiles. Delete readings to try partial sc
 | Total serum protein | 7 | g/dL |
 | Alkaline phosphatase | 76 | U/L |
 | Gamma-glutamyltransferase | 24 | U/L |
+| Alanine aminotransferase | 22 | U/L |
 | Total bilirubin | 0.6 | mg/dL |
+| Total serum calcium | 9.4 | mg/dL |
 | Serum chloride | 103 | mmol/L |
+| Serum sodium | 140 | mmol/L |
 | Serum potassium | 4.2 | mmol/L |
+| Serum total CO₂ (bicarbonate estimate) | 25 | mmol/L |
 | Phosphorus | 3.5 | mg/dL |
 | Serum iron | 90 | µg/dL |
 | Total iron-binding capacity | 300 | µg/dL |
@@ -102,4 +109,4 @@ These are the calculator’s example profiles. Delete readings to try partial sc
 | Spot urine albumin | 6 | mg/L |
 | Spot urine creatinine | 125 | mg/dL |
 
-[0.040175 score · 19.2 reference years](women.md)
+[0.042197 score · 21.0 reference years](women.md)

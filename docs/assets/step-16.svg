@@ -1,19 +1,25 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 306" width="800" height="306" font-family="Arial,sans-serif">
 <rect width="800" height="306" fill="#f8faf9"/>
+<rect x="117.67" y="111.17" width="68" height="135.83" fill="#107165"/>
+<rect x="190.67" y="122.45" width="68" height="124.55" fill="#69498a"/>
+<rect x="346.00" y="109.31" width="68" height="137.69" fill="#107165"/>
+<rect x="419.00" y="118.64" width="68" height="128.36" fill="#69498a"/>
+<rect x="574.33" y="108.00" width="68" height="139.00" fill="#107165"/>
+<rect x="647.33" y="120.00" width="68" height="127.00" fill="#69498a"/>
 <polyline points="29.00,58.00 50.00,58.00" stroke="#107165" stroke-width="4" fill="none" stroke-linejoin="round"/>
-<polyline points="80.00,232.00 761.00,232.00" stroke="#cfdddf" stroke-width="1" fill="none" stroke-linejoin="round"/>
-<polyline points="80.00,162.00 761.00,162.00" stroke="#cfdddf" stroke-width="1" fill="none" stroke-linejoin="round"/>
-<polyline points="80.00,92.00 761.00,92.00" stroke="#cfdddf" stroke-width="1" fill="none" stroke-linejoin="round"/>
-<polyline points="80.00,92.00 95.13,100.75 110.27,109.27 125.40,117.55 140.53,125.56 155.67,133.29 170.80,140.73 185.93,147.87 201.07,154.69 216.20,161.20 231.33,167.38 246.47,173.24 261.60,178.77 276.73,183.99 291.87,188.89 307.00,193.49 322.13,197.79 337.27,201.80 352.40,205.51 367.53,208.95 382.67,212.10 397.80,214.99 412.93,217.61 428.07,219.97 443.20,222.08 458.33,223.95 473.47,225.59 488.60,227.00 503.73,228.20 518.87,229.20 534.00,230.02 549.13,230.67 564.27,231.16 579.40,231.53 594.53,231.78 609.67,231.95 624.80,232.00 639.93,232.00 655.07,232.00 670.20,232.00 685.33,232.00 700.47,232.00 715.60,232.00 730.73,232.00 745.87,232.00 761.00,232.00" stroke="#107165" stroke-width="3" fill="none" stroke-linejoin="round"/>
-<text x="28.00" y="31.00" text-anchor="start" fill="#103547" font-weight="700" font-size="19">What the second hand adds to the score</text>
-<text x="59.00" y="63.00" text-anchor="start" fill="#107165" font-weight="400" font-size="15">Combined grip contribution</text>
-<text x="70.00" y="237.00" text-anchor="end" fill="#324d61" font-weight="400" font-size="15">0</text>
-<text x="70.00" y="167.00" text-anchor="end" fill="#324d61" font-weight="400" font-size="15">0.00636</text>
-<text x="70.00" y="97.00" text-anchor="end" fill="#324d61" font-weight="400" font-size="15">0.0127</text>
-<text x="80.00" y="254.00" text-anchor="middle" fill="#324d61" font-weight="400" font-size="15">5</text>
-<text x="250.25" y="254.00" text-anchor="middle" fill="#324d61" font-weight="400" font-size="15">16.2</text>
-<text x="420.50" y="254.00" text-anchor="middle" fill="#324d61" font-weight="400" font-size="15">27.5</text>
-<text x="590.75" y="254.00" text-anchor="middle" fill="#324d61" font-weight="400" font-size="15">38.8</text>
-<text x="761.00" y="254.00" text-anchor="middle" fill="#324d61" font-weight="400" font-size="15">50</text>
-<text x="421.00" y="286.00" text-anchor="middle" fill="#324d61" font-weight="400" font-size="15">Weaker hand (kgf), with the stronger hand at 50 kgf</text>
+<polyline points="274.00,58.00 295.00,58.00" stroke="#69498a" stroke-width="4" fill="none" stroke-linejoin="round"/>
+<polyline points="74.00,247.00 759.00,247.00" stroke="#92acb6" stroke-width="1" fill="none" stroke-linejoin="round"/>
+<text x="28.00" y="31.00" text-anchor="start" fill="#103547" font-weight="700" font-size="19">How often did the score rank the pair correctly?</text>
+<text x="59.00" y="63.00" text-anchor="start" fill="#107165" font-weight="400" font-size="15">Men</text>
+<text x="304.00" y="63.00" text-anchor="start" fill="#69498a" font-weight="400" font-size="15">Women</text>
+<text x="188.17" y="278.00" text-anchor="middle" fill="#324d61" font-weight="400" font-size="15">Simple average</text>
+<text x="151.67" y="102.17" text-anchor="middle" fill="#107165" font-weight="700" font-size="15">64.05%</text>
+<text x="224.67" y="113.45" text-anchor="middle" fill="#69498a" font-weight="700" font-size="15">62.88%</text>
+<text x="416.50" y="278.00" text-anchor="middle" fill="#324d61" font-weight="400" font-size="15">Calibrated</text>
+<text x="380.00" y="100.31" text-anchor="middle" fill="#107165" font-weight="700" font-size="15">64.24%</text>
+<text x="453.00" y="109.64" text-anchor="middle" fill="#69498a" font-weight="700" font-size="15">63.28%</text>
+<text x="644.83" y="278.00" text-anchor="middle" fill="#324d61" font-weight="400" font-size="15">Whole clock</text>
+<text x="608.33" y="99.00" text-anchor="middle" fill="#107165" font-weight="700" font-size="15">64.38%</text>
+<text x="681.33" y="111.00" text-anchor="middle" fill="#69498a" font-weight="700" font-size="15">63.14%</text>
+<text x="68.00" y="252.00" text-anchor="end" fill="#324d61" font-weight="400" font-size="15">50%</text>
 </svg>

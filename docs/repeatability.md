@@ -1,62 +1,26 @@
-# Eliminate unreliable measurements
+# Acquire repeatability data
 
 If your health hasn’t changed, your biological age shouldn’t either.
 
-A single measurement mixes two things. People differ from one another, and the same person can get different results on different days. We wanted to know whether a reading tells us something about you that we can still detect on a second visit.
+How much does a measurement change when you take it again? To find out, we need people who took the same test twice, on different days.
 
-**Does your first result predict your next one better than the population median does?**
+For [red cell distribution width](https://nopara73.github.io/LongevityWorldClock/curves/#m106), 828 people in NHANES III had two blood counts. Of those, 428 returned within 16 days and 400 returned after 17–48 days. We use both groups together and check the two intervals separately.
 
-Take red cell distribution width (RDW), for example.
+### What if the biomarker is a calculation?
 
-In NHANES III, 10,204 people had their RDW measured. The median was 12.95%.
+[Combined grip strength](https://nopara73.github.io/LongevityWorldClock/curves/#m7074) adds the best effort of each hand. We need repeat measurements of both hands to check how much each hand and their sum changed. Two studies supplied 53 such pairs, all 3–14 days apart.
 
-Of those 10,204 people, **828 had their RDW measured again** between 1 and 48 days later.
+At this step we ask whether comparable retests exist for the biomarker and every input. At [Step 20](stability.md) we use the changes between visits to find weights that keep the whole score steady.
 
-We tried predicting the second result for each of these 828 people in two ways.
-
-| Prediction | Average error |
-|---|---:|
-| Everyone gets 12.95%, the population median | 0.695 percentage points |
-| Everyone gets their own previous result | 0.273 percentage points |
-
-Knowing someone’s previous result reduced our prediction error by **60.7%**.
-
-## How do we know the improvement is real?
-
-For each person, we checked which prediction came closer and by how much. We then tested whether the first reading reduced the average error. We pooled men and women and corrected for the number of biomarkers we tested.
-
-A small improvement can still tell us something about you. For resting heart rate, for instance, knowing the previous reading reduced the average error from 8.9 to 7.3 beats per minute. That was enough to distinguish the improvement from chance.
-
-Here’s how some familiar biomarkers performed.
-
-| Biomarker | Reduction in prediction error |
-|---|---:|
-| Combined grip strength | 71.5% |
-| Grip strength | 69.6% |
-| Red cell distribution width | 60.7% |
-| Fasting plasma glucose | 55.9% |
-| Random blood glucose | 43.4% |
-| HDL cholesterol | 50.02% |
-| Urine albumin-to-creatinine ratio | 49.96% |
-| C-reactive protein | 29.8% |
-| Resting heart rate | 18.2% |
-
-We had comparable retests for **55 of 74 biomarkers**. The first result beat the median for 53. The improvement was statistically significant for 53 before correcting for multiple tests and 52 after correction.
-
-## What if we combine several measurements?
-
-**The combination and every reading it uses must pass.**
-
-[Combined grip strength](https://nopara73.github.io/LongevityWorldClock/curves/#m7074) adds the strongest effort of each hand. The sum reduced prediction error by 71.5%. The stronger hand reduced it by 69.6% and the weaker hand by 63.4%. All three passed. Only the men’s sum had reached this step.
-
-We checked [4 additional inputs](../research/selection/decisions.md#step-14-input-checks) separately. Every combination that passed its own test also passed the input check.
-
-**[52 biomarkers](https://nopara73.github.io/LongevityWorldClock/curves/#step-14/kept) remain**, 45 for men and 47 for women. [All results and adjusted probabilities](../research/selection/decisions.md#step-14-input-checks) · [Methods](../research/selection/methods.md#repeatability)
+**[103 biomarkers](https://nopara73.github.io/LongevityWorldClock/curves/#step-12/kept) remain**, 103 for men and 103 for women. [All retest counts and gaps](../research/selection/decisions.md#step-12-retests) · [Timing and sources](../research/selection/methods.md#repeatability)
 
 ## Painful losses
 
-- **[Heart rate variability](https://nopara73.github.io/LongevityWorldClock/curves/#m13), [magnesium](https://nopara73.github.io/LongevityWorldClock/curves/#m133), [neutrophil count](https://nopara73.github.io/LongevityWorldClock/curves/#m974) and [timed chair rises](https://nopara73.github.io/LongevityWorldClock/curves/#m911)** were among the 19 biomarkers without comparable retests. We couldn’t judge their repeatability.
-- **[Serum sodium](https://nopara73.github.io/LongevityWorldClock/curves/#m111) and [bicarbonate](https://nopara73.github.io/LongevityWorldClock/curves/#m114)** were better predicted by the median.
-- **[Total calcium](https://nopara73.github.io/LongevityWorldClock/curves/#m115)** reduced the error by 5.4%. The evidence fell short after correction (adjusted p = 0.064).
+- **[ApoB](https://nopara73.github.io/LongevityWorldClock/curves/#m98), [magnesium](https://nopara73.github.io/LongevityWorldClock/curves/#m133) and [testosterone](https://nopara73.github.io/LongevityWorldClock/curves/#m138)** lacked a matching second blood test. We can’t tell from that how stable they are.
+- **[Neutrophil count](https://nopara73.github.io/LongevityWorldClock/curves/#m974)** was missing from the repeat automated blood count. Selected manual smears couldn’t reproduce the original test.
+- **[Heart rate variability](https://nopara73.github.io/LongevityWorldClock/curves/#m13)** needs a second five-minute recording of the intervals between beats. A second pulse reading won’t do.
+- **[Five rapid chair rises](https://nopara73.github.io/LongevityWorldClock/curves/#m911)** require standing up as fast as possible. The repeat exam allowed the person’s usual pace. We also lacked retests for the [six-minute walk](https://nopara73.github.io/LongevityWorldClock/curves/#m6472) and [fast walking speed](https://nopara73.github.io/LongevityWorldClock/curves/#m6860).
+- **[Memory](https://nopara73.github.io/LongevityWorldClock/curves/#m867) and [verbal fluency](https://nopara73.github.io/LongevityWorldClock/curves/#m866)** lacked a second comparable assessment.
+- **[Two-hour glucose](https://nopara73.github.io/LongevityWorldClock/curves/#m966)** needs a timed sample after a glucose drink. The second file lacked the timing needed to verify that comparison.
 
-[Next → Compare ways to combine the mortality curves](model.md)
+[Next → Require predictive value for mortality](screen.md)

@@ -1,6 +1,6 @@
 # How the candidate list narrowed
 
-Each row links to the rule and its evidence. Until Step 2 we count individual names. Steps 11–13 test each sex separately and count each biomarker once if it qualifies in either. Step 14 pools repeat visits, then removes unreliable measurements from each list.
+We count names in the inventory and distinct biomarkers thereafter. Step 12 checks retest availability across men and women together. Where decisions differ by sex, we count each biomarker once if it qualifies for either sex.
 
 | Step | Men | Women | Retained |
 |---|---:|---:|---:|
@@ -15,8 +15,11 @@ Each row links to the rule and its evidence. Until Step 2 we count individual na
 | [9. Require a recommended use](recognition.md) | — | — | 355 |
 | [10. Require a dedicated systematic review or meta-analysis](reviews.md) | — | — | 242 |
 | [11. Acquire age and mortality data](surveys.md) | 160 | 158 | 160 |
-| [12. Require predictive value for mortality](screen.md) | 101 | 105 | 115 |
-| [13. Exclude conflicts with recommendations](direction.md) | 62 | 65 | 74 |
-| [14. Eliminate unreliable measurements](repeatability.md) | 45 | 47 | 52 |
+| [12. Acquire repeatability data](repeatability.md) | 103 | 103 | 103 |
+| [13. Require predictive value for mortality](screen.md) | 86 | 90 | 96 |
+| [14. Exclude conflicts with recommendations](direction.md) | 48 | 51 | 56 |
+| [15. Eliminate biomarkers that undermine clock repeatability](finalists.md) | 44 | 45 | 54 |
+
+Step 15 shows the positive weights from [Step 20](stability.md). We fitted the weights once on all Step 14 survivors.
 
 [Explore the measurements at each step](https://nopara73.github.io/LongevityWorldClock/curves/#guide) · [Individual decisions](../research/selection/decisions.md)

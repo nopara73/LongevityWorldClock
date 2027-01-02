@@ -10,7 +10,19 @@ Each participant starts with equal weight. Within a study wave the pair weight i
 
 ## Shared information
 
-In development, remove age and wave trends from the available scores. Compute each correlation r on people with both readings. Estimate only those with zero joint observations from the other correlations. Each curve’s discount d is one divided by the sum of its squared correlations, including its correlation with itself. Its final coefficient is w × d divided by the sum of the discounts. Multiply that coefficient by the original annualized score. The analysis adjusts for age while learning these constants. Personal scoring uses the constants alone.
+In development, remove age and wave trends from the available scores. Compute each correlation r on people with both readings. Estimate only those with zero joint observations from the other correlations. Each curve’s discount d is one divided by the sum of its squared correlations, including its correlation with itself. Before adjusting for repeatability, its coefficient is w × d divided by the sum of the discounts. Multiply that coefficient by the original annualized score. The analysis adjusts for age while learning these constants. Personal scoring uses the constants alone.
+
+## Repeatability
+
+For each curve and sex, score each visit separately. Let V be the variance of those scores over both visits together, dividing by the number of readings. Let D be the mean squared difference between visits. For the individual benchmark, multiply the coefficient by R = 1 − D/(2V), divided by the panel’s mean R. We use only measured pairs in development, removing the validation fold when fitting a training fold.
+
+A negative estimate gets zero weight so the curve cannot reverse. When V is zero or comparable sex-specific pairs are unavailable we substitute the median estimable R in that sex. The grip file with men did not identify sex by row. We used this fallback for both male grip terms. The women’s estimate uses 32 participants. We can check the short grip interval only. [Retest coverage](../research/selection/decisions.md#step-12-retests)
+
+For the clock, return to the coefficients before that individual adjustment. For each person with two development visits, use just the readings available on both visits. Estimate missing contributions with the calculator’s development distribution. Let X and Y be the two vectors of calibrated, overlap-discounted contributions. Let V be the covariance matrix of the pooled visits, using the population divisor, and N the average outer product of X − Y divided by two. Neither the signs of the changes nor the cross-products are discarded.
+
+For nonnegative weights b with average one, minimize **(bᵀNb)/(bᵀVb)**. The denominator must be positive. The square root of twice this ratio gives standardized score movement. Require at least the benchmark’s age-adjusted C-index on the same development mortality pairs. This requirement does not guarantee the same ranking in another sample.
+
+We start the constrained search at the individual weights and keep the best feasible solution found by COBYLA. This local search cannot establish a global minimum. We multiply each starting coefficient by its fitted b once. A zero removes its direct contribution. We keep the full denominator and the reconstruction inputs fixed. [Fitting code](../lwc/stability.py) · [Retest scoring](../lwc/visit_scores.py) · [Training and validation](../studies/scoring/reproduce.md)
 
 ## Partial records
 

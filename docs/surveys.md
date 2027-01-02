@@ -14,7 +14,7 @@ Our [databases](#databases) contained **111,028 examinations linked to mortality
 
 Data availability was particularly limiting for physical and cognitive performance. The [Cooper Center study](https://www.bmj.com/content/337/bmj.a439), for example, reported on 8,762 men. Its published summaries don’t tell us each man’s [maximum leg press](https://nopara73.github.io/LongevityWorldClock/curves/#m52) and how long he was followed.
 
-We checked for linked records separately in men and women [aged 20–79 at baseline](cohorts.md#age-at-examination). We kept a measurement even if only a handful of people had it. The mortality test comes next.
+We checked for linked records separately in men and women [aged 20–79 at baseline](cohorts.md#age-at-examination). We kept a measurement even if only a handful of people had it. Next we look for people who took the same test twice.
 
 | At this step | Men | Women | Either sex | Dropped from either-sex total |
 |---|---:|---:|---:|---:|
@@ -50,7 +50,7 @@ We checked for linked records separately in men and women [aged 20–79 at basel
 
 **[160 biomarkers](https://nopara73.github.io/LongevityWorldClock/curves/#step-11/kept) remain.**
 
-[Next → Require predictive value for mortality](screen.md)
+[Next → Acquire repeatability data](repeatability.md)
 
 ## Databases
 

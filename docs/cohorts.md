@@ -1,58 +1,43 @@
 # Who contributed to the study?
 
-Each study supplied a different set of measurements. We pooled individual readings for the single-biomarker screen. When fitting the combined score we compared survival within each study wave, separately for men and women.
+We looked for linked measurements and mortality records at ages 20–79. The first two columns count examinations and those with both vital status and a follow-up time. The last two count participants available for fitting the clocks. Some studies supplied measurements for screening only. We held out the 2015–18 US surveys for a later mortality test.
 
-The first two numeric columns count examinations at ages 20–79. A link requires both vital status and a follow-up time. The last four columns cover the joint development sample only. The 2015–18 US surveys supplied a later test. For survival ranking we compare people within the same study and wave.
+[Studies and their roles](surveys.md#databases) · [Every screening step](criteria.md)
 
-[Examine enrollment and follow-up](https://nopara73.github.io/LongevityWorldClock/research/?v=v2026-12-29.1#surveys) · [All studies and their roles](surveys.md#databases) · [Selection and uncertainty](criteria.md)
-
-| Study | Examined | Linked | Men | Pairs | Women | Pairs |
-|---|---:|---:|---:|---:|---:|---:|
-| NHANES I and NHEFS · 1971–75 | 14,407 | 13,860 | 3,891 | 4,954,442 | 5,725 | 6,950,049 |
-| NHANES II · 1976–80 | 11,886 | 9,250 | 3,108 | 2,286,480 | 3,411 | 1,794,804 |
-| NHANES III · 1988–94 | 15,342 | 15,332 | 4,975 | 8,068,933 | 5,718 | 8,984,232 |
-| Continuous NHANES · 1999–2014 | 38,738 | 38,677 | 13,062 | 3,065,283 | 14,056 | 2,537,804 |
-| Continuous NHANES · 2015–18 | 10,014 | 9,966 | 0 | 0 | 0 | 0 |
-| CRELES, original cohort · 2004–06 | 1,771 | 1,771 | 585 | 131,460 | 677 | 152,069 |
-| CRELES, retirement cohort · 2010–11 | 2,788 | 2,788 | 768 | 58,485 | 1,197 | 98,293 |
-| Hidaka · 1993 | 1,088 | 1,088 | 317 | 17,445 | 435 | 18,758 |
-| Nomura · 2014 | 1,475 | 1,475 | 465 | 16,592 | 569 | 15,526 |
-| Olmsted County free light chain study · 1995–2003 | 7,109 | 7,109 | 1,879 | 215,317 | 2,158 | 241,022 |
-| Health ABC energy expenditure substudy · 1997–2000 | 298 | 292 | 64 | 565 | 71 | 432 |
-| Flemish dialysis cohort · 2016–18 | 84 | 84 | 37 | 325 | 20 | 82 |
-| MUSIC · 2003–04 | 919 | 919 | 460 | 48,783 | 155 | 4,486 |
-| Houston Alzheimer’s center · 1989–2008 | 719 | 719 | 0 | 0 | 0 | 0 |
-| Shinshu IMPACT-ABI · 2005–12 | 2,578 | 2,578 | 1,340 | 164,325 | 469 | 13,691 |
-| Birmingham chronic kidney disease study · 2011–14 | 408 | 407 | 159 | 2,797 | 94 | 453 |
-| Kitano Hospital echocardiography series · 2013 | 3,557 | 3,556 | 0 | 0 | 0 | 0 |
-| MIMIC-IV demonstration cohort · 2008–19 | 84 | 84 | 17 | 31 | 11 | 10 |
-| Goiânia Older Adult Project · 2008 | 371 | 318 | 70 | 1,517 | 133 | 4,815 |
-| Utano Parkinson’s cohort · 2004–2007 | 276 | 276 | 73 | 665 | 116 | 1,329 |
-| Swiss community-acquired pneumonia trial · 2009–2013 | 356 | 356 | 152 | 47 | 92 | 8 |
-| Tongji Hospital COVID-19 cohort · 2020 | 126 | 123 | 49 | 346 | 41 | 48 |
+| Study | Examined | Linked | Men in development | Women in development |
+|---|---:|---:|---:|---:|
+| NHANES I and NHEFS · 1971–75 | 14,407 | 13,860 | 3,891 | 5,725 |
+| NHANES II · 1976–80 | 11,886 | 9,250 | 3,108 | 3,409 |
+| NHANES III · 1988–94 | 15,342 | 15,332 | 4,975 | 5,718 |
+| Continuous NHANES · 1999–2014 | 38,738 | 38,677 | 13,062 | 14,048 |
+| Continuous NHANES · 2015–18 | 10,014 | 9,966 | 0 | 0 |
+| CRELES, original cohort · 2004–06 | 1,771 | 1,771 | 585 | 677 |
+| CRELES, retirement cohort · 2010–11 | 2,788 | 2,788 | 768 | 1,197 |
+| Hidaka · 1993 | 1,088 | 1,088 | 317 | 435 |
+| Nomura · 2014 | 1,475 | 1,475 | 465 | 569 |
+| Olmsted County free light chain study · 1995–2003 | 7,109 | 7,109 | 1,879 | 2,158 |
+| Health ABC energy expenditure substudy · 1997–2000 | 298 | 292 | 64 | 71 |
+| Flemish dialysis cohort · 2016–18 | 84 | 84 | 37 | 20 |
+| MUSIC · 2003–04 | 919 | 919 | 460 | 155 |
+| Houston Alzheimer’s center · 1989–2008 | 719 | 719 | 0 | 0 |
+| Shinshu IMPACT-ABI · 2005–12 | 2,578 | 2,578 | 1,340 | 469 |
+| Birmingham chronic kidney disease study · 2011–14 | 408 | 407 | 159 | 94 |
+| Kitano Hospital echocardiography series · 2013 | 3,557 | 3,556 | 0 | 0 |
+| MIMIC-IV demonstration cohort · 2008–19 | 84 | 84 | 17 | 11 |
+| Goiânia Older Adult Project · 2008 | 371 | 318 | 70 | 133 |
+| Utano Parkinson’s cohort · 2004–2007 | 276 | 276 | 73 | 116 |
+| Swiss community-acquired pneumonia trial · 2009–2013 | 356 | 356 | 152 | 92 |
+| Tongji Hospital COVID-19 cohort · 2020 | 126 | 123 | 49 | 41 |
 
 ## Where the comparisons came from
 
-We scaled the weights within each sample. Large surveys with many comparable pairs can dominate the result. Each percentage below is the share of total training pair weight for that sex. Recruitment through clinics can also change what a high reading means.
-
-| Training sample | Men | Pair weight | Women | Pair weight |
-|---|---:|---:|---:|---:|
-| NHANES III & 1999–2014 | 18,037 | 55.6% | 19,774 | 52.3% |
-| Other US studies | 8,959 | 39.7% | 11,376 | 44.9% |
-| Costa Rica | 1,353 | 2.1% | 1,874 | 2.2% |
-| Japan | 2,195 | 2.0% | 1,589 | 0.4% |
-| Belgium | 37 | 0.0% | 20 | 0.0% |
-| United Kingdom | 159 | 0.0% | 94 | 0.0% |
-| Switzerland | 152 | 0.0% | 92 | 0.0% |
-| China | 49 | 0.0% | 41 | 0.0% |
-| Brazil | 70 | 0.0% | 133 | 0.0% |
-| Spain | 460 | 0.5% | 155 | 0.0% |
+The development sample included 31,471 men and 35,138 women. We calibrated each curve on the participants with that measurement. The [whole-clock optimization](stability.md) could use 31,466 men and 35,138 women with a score, giving 19,032,999 and 20,800,257 comparable pairs respectively.
 
 NHANES III and eight continuous cycles through 2014 also supplied the reference for years, along with two later cycles. Other US studies include NHANES I and II.
 
 ## Follow-up in clinical cohorts
 
-A sample of patients can tell us which readings distinguish people who already have the same diagnosis. It need not represent people without that diagnosis. Step 12 pools individual records. When fitting the combined score we form pairs within each study wave. We checked [which measurements still have data outside clinical cohorts](sensitivity.md).
+Step 13 pools individual records. An association can partly reflect differences between populations, especially when a study recruits people with the same diagnosis. The combined score compares people within the same study wave, separately for men and women.
 
 Two inpatient studies, in Switzerland and China, recorded death and length of stay. For people who left hospital alive we stopped at discharge. We made no assumption that they survived beyond that date. Discharge can depend on a patient’s condition, so comparisons inside hospital can differ systematically from longer follow-up.
 
@@ -248,4 +233,4 @@ The [INCART recordings](https://physionet.org/content/incartdb/1.0.0/) have refe
 
 We could not rule out overlap between the [Mayo Clinic series](https://stat.ethz.ch/R-manual/R-devel/library/survival/html/pbc.html) and the Olmsted County sample. We excluded the former from screening, model fitting and validation.
 
-[Return to data availability](surveys.md) · [Check the individual comparisons](eligibility.md) · [Sensitivity to study selection](sensitivity.md)
+[Return to data availability](surveys.md) · [Check the individual comparisons](eligibility.md) · [Validation](performance.md)
