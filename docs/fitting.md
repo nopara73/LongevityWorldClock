@@ -33,7 +33,7 @@ Write A and B for the resulting ages on the two visits. Minimize **√mean((A �
 
 Both searches allow zero weights, forbid negative weights and normalize the factors to mean one. The SLSQP search uses approximate derivatives to propose weights. We check the fitted solution after removing numerical residue at zero, using the full empirical age lookup and exact concordance. The men’s search reached its evaluation budget. Both solutions are local and a better feasible fit may exist.
 
-Call these Step 20 factors b. [Step 15](finalists.md) reports the positive terms. After fixing the weights we apply the full reference protocol, including the test surveys. This can change the ages and their spread. The results above refer to the development map.
+Call these Step 20 factors b. [Step 15](finalists.md) explains which biomarkers received zero weight. After fixing the weights we apply the full reference protocol, including the test surveys. This can change the ages and their spread. The results above refer to the development map.
 
 ## Distributing influence
 

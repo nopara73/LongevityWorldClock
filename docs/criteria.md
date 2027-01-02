@@ -21,6 +21,6 @@ We count names in the inventory and distinct biomarkers thereafter. Step 12 chec
 | [15. Eliminate biomarkers that undermine clock repeatability](finalists.md) | 36 | 43 | 54 |
 | [21. Distribute influence across biomarkers](influence.md) | 36 | 43 | 54 |
 
-Step 15 lists the biomarkers that received positive weight when we optimized repeatability in biological years in [Step 20](stability.md). Every Step 14 survivor entered that calculation. Step 21 distributes influence among the terms that remain.
+Step 15 excludes biomarkers that received zero weight when we optimized repeatability in biological years in [Step 20](stability.md). Every Step 14 survivor entered that calculation. Step 21 distributes influence among the terms that remain.
 
 [Explore the measurements at each step](https://nopara73.github.io/LongevityWorldClock/curves/#guide) · [Individual decisions](../research/selection/decisions.md)
