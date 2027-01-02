@@ -1,30 +1,26 @@
 # Estimate the contributions of missing readings
 
-Suppose we know the man’s stronger hand managed 50 kgf. We’re missing the second hand. His maximum is known, but we can’t add the two results.
+A man’s urine albumin is 15 mg/L. We know what that reading contributes on its own. To calculate the albumin-to-creatinine ratio, we also need his urine creatinine.
 
-We could drop the combined grip curve. Then two men with identical readings on every other test could get different weights for all those readings simply because one man skipped a test.
+### What might the missing result be?
 
-### Keep the same equation
+Some urine samples are more dilute than others. With the same amount of albumin per litre, a higher creatinine concentration gives a lower ratio. Here are three possible results for this man.
 
-We learned how readings vary together in the development sample. When we know only the maximum grip, some values of combined grip become more likely than others.
-
-![What the second hand adds to the score](assets/step-17.svg)
-
-Here are three possible results for the other hand. The curve gives each sum a contribution to the same final score.
-
-| Other hand | Two hands | Combined grip contribution |
+| Creatinine | Albumin / creatinine | Ratio contribution |
 | --- | ---: | ---: |
-| 30 kgf | 80 kgf | 0.0002542 |
-| 40 kgf | 90 kgf | 0.0000017 |
-| 50 kgf | 100 kgf | 0.0000000 |
+| 50 mg/dL | 30 mg/g | 0.0125984 |
+| 100 mg/dL | 15 mg/g | 0.0088377 |
+| 150 mg/dL | 10 mg/g | 0.0032097 |
+
+![One urine albumin result, different concentrations](assets/step-17.svg)
 
 ### Average the contributions
 
-We average the contributions across the whole range of possible readings, giving more weight to likely results. The order matters. On a U-shaped curve, two readings can both score poorly even if their average sits at the best point.
+We learned from the development sample which creatinine readings are more likely given the albumin result. For each possible reading we calculate the ratio and look up its contribution. Then we take the probability-weighted average.
 
-For this man the estimated contribution of combined grip is **0.0000017**. With the second hand actually measured at 40 kgf, we’d use **0.0000017** instead.
+With just urine albumin, the estimated contribution of the ratio is **0.0049700**. If creatinine comes back at 100 mg/dL, we use **0.0088377**.
 
-Each possible profile uses the same two hands in both calculations. We also use one set of blood and urine readings to calculate every ratio. This preserves the links between measurements that share an ingredient.
+We use the same albumin reading in both calculations. Every other combination shares its ingredients in the same way.
 
 The research database uses age at examination. For a visitor we average over the possible ages given the submitted readings. The calculator never asks for age.
 

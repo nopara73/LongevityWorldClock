@@ -1,6 +1,6 @@
 # Measurements behind the equations
 
-The equations use **43 readings for men and 43 for women**. A check mark means a reading contributes directly. An auxiliary reading can help estimate other missing values. A reading may enter more than one calculation. Only enter tests you have, in the stated units.
+The equations use **36 readings for men and 42 for women**. A check mark means a reading contributes directly. An auxiliary reading can help estimate other missing values. A reading may enter more than one calculation. Only enter tests you have, in the stated units.
 
 | Reading | Unit | Men | Women |
 | --- | ---: | ---: | ---: |
@@ -9,22 +9,22 @@ The equations use **43 readings for men and 43 for women**. A check mark means a
 | Resting pulse | beats/min | ✓ | — |
 | Standing height | cm | — | ✓ |
 | Hip circumference | cm | ✓ | ✓ |
-| Mid-thigh circumference | cm | ✓ | ✓ |
-| Mid-upper arm circumference | cm | ✓ | ✓ |
+| Mid-thigh circumference | cm | Auxiliary | ✓ |
+| Mid-upper arm circumference | cm | Auxiliary | ✓ |
 | Triceps skinfold | mm | ✓ | ✓ |
-| Maximum handgrip strength | kgf | ✓ | ✓ |
-| Maximum grip strength of the weaker hand | kgf | ✓ | — |
+| Maximum handgrip strength | kgf | Auxiliary | ✓ |
+| Maximum grip strength of the weaker hand | kgf | Auxiliary | — |
 | Baseline FEV1 | L | ✓ | ✓ |
-| Baseline forced vital capacity | L | ✓ | ✓ |
+| Baseline forced vital capacity | L | Auxiliary | Auxiliary |
 | Baseline peak expiratory flow | L/min | ✓ | ✓ |
 | Simple visual reaction time | ms | ✓ | — |
-| Hemoglobin | g/dL | ✓ | ✓ |
-| Hematocrit | % | ✓ | ✓ |
+| Hemoglobin | g/dL | Auxiliary | ✓ |
+| Hematocrit | % | Auxiliary | ✓ |
 | Red cell count | million/µL | ✓ | ✓ |
 | Red cell distribution width (RDW-CV) | % | ✓ | ✓ |
 | White blood cell count | 10³/µL | — | ✓ |
-| Absolute lymphocyte count | 10³/µL | ✓ | ✓ |
-| Lymphocyte percentage | % | ✓ | Auxiliary |
+| Absolute lymphocyte count | 10³/µL | Auxiliary | ✓ |
+| Lymphocyte percentage | % | ✓ | ✓ |
 | Platelet count | 10³/µL | ✓ | ✓ |
 | Random blood glucose | mg/dL | ✓ | ✓ |
 | Serum triglycerides without a fasting requirement | mg/dL | — | ✓ |
@@ -37,10 +37,10 @@ The equations use **43 readings for men and 43 for women**. A check mark means a
 | Alkaline phosphatase | U/L | ✓ | ✓ |
 | Gamma-glutamyltransferase | U/L | — | ✓ |
 | Alanine aminotransferase | U/L | — | ✓ |
-| Total bilirubin | mg/dL | ✓ | ✓ |
-| Total serum calcium | mg/dL | Auxiliary | Auxiliary |
-| Serum chloride | mmol/L | ✓ | ✓ |
-| Serum sodium | mmol/L | Auxiliary | Auxiliary |
+| Total bilirubin | mg/dL | ✓ | Auxiliary |
+| Total serum calcium | mg/dL | ✓ | Auxiliary |
+| Serum chloride | mmol/L | Auxiliary | ✓ |
+| Serum sodium | mmol/L | ✓ | ✓ |
 | Serum potassium | mmol/L | ✓ | Auxiliary |
 | Serum total CO₂ (bicarbonate estimate) | mmol/L | ✓ | ✓ |
 | Phosphorus | mg/dL | ✓ | Auxiliary |
@@ -53,7 +53,7 @@ The equations use **43 readings for men and 43 for women**. A check mark means a
 | Total blood homocysteine | µmol/L | ✓ | ✓ |
 | C-reactive protein | mg/L | ✓ | ✓ |
 | Glycated hemoglobin | % | ✓ | ✓ |
-| Serum C-peptide | nmol/L | ✓ | ✓ |
+| Serum C-peptide | nmol/L | ✓ | Auxiliary |
 | Fasting plasma glucose | mg/dL | — | ✓ |
 | Fasting insulin | µIU/mL | — | ✓ |
 | Spot urine albumin | mg/L | ✓ | ✓ |

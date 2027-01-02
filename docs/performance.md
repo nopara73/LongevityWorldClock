@@ -1,6 +1,6 @@
 # Test the equations on people held out of training
 
-The score is meant to rank people by mortality risk. For each pair we need to know who died first. If we lose contact with one person while both are alive, the pair can’t settle the question.
+We can check a prediction only when we know which person in a pair died first.
 
 ### Count the comparisons we can settle
 
@@ -10,30 +10,34 @@ We kept 3,575,276 comparable pairs of men and 3,768,843 pairs of women in the in
 
 ### Try the score on two groups
 
-We reserved people within the contributing studies and set aside the 2015–18 US surveys as a later test. “Pool observed” is the average fraction of Step 14 biomarkers available per person. We fit the weights in development. To interpret local lab results we used other sampling units’ visible readings. We saw both sets of results during development, so both comparisons are exploratory.
+We held out participants within studies and the 2015–18 US surveys. “Pool observed” is the average share of Step 14 biomarkers measured per person. We learned weights in development and interpreted local tests using other sampling units’ readings. Both tests are exploratory because we saw the results during development.
 
 | Panel | Test | People | Deaths | Pool observed | C-index (95% CI) |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Men | Internal | 13,442 | 3,609 | 51.0% | 0.6438 (0.6310–0.6564) |
-| Women | Internal | 15,006 | 2,907 | 51.0% | 0.6314 (0.6175–0.6450) |
-| Men | Later | 4,795 | 162 | 66.4% | 0.7260 (0.6652–0.7794) |
-| Women | Later | 5,158 | 81 | 71.4% | 0.6918 (0.6053–0.7666) |
+| Men | Internal | 13,442 | 3,609 | 51.0% | 0.6412 (0.6283–0.6539) |
+| Women | Internal | 15,006 | 2,907 | 51.0% | 0.6323 (0.6185–0.6459) |
+| Men | Later | 4,795 | 162 | 66.4% | 0.7221 (0.6607–0.7761) |
+| Women | Later | 5,158 | 81 | 71.4% | 0.6893 (0.6042–0.7633) |
 
 ![C-index on the two test samples](assets/step-22.svg)
 
-One eligible record lacked a compatible complete profile. The later surveys have shorter follow-up and fewer deaths. Their C-indices describe a different group and time period.
+One eligible record lacked a compatible complete profile. The later surveys had shorter follow-up and fewer deaths.
 
-**No one in either test supplied every reading.** These results apply to records with estimated contributions. Performance with every test measured is unknown.
+Optimizing years cost the men’s clock 0.26 C-index percentage points in the internal test. The other three [paired comparisons](full-results.md#changes-in-mortality-ranking) with the score benchmark were inconclusive.
+
+In the internal test, 35 men and 0 women had all the direct readings. No one in the later surveys did. These results mainly describe partial records.
 
 ### How much did the age change between visits?
 
-We compared the same tests at both visits. “Individual” weights each biomarker by its own repeatability. “Whole clock” uses the weights from [Step 20](stability.md). The two columns give median absolute changes in years. The last column shows how often the final clock moved by over ten years.
+We scored each visit independently. The two middle columns show median absolute changes in years after optimizing the mortality score or the displayed age. The last column shows the share whose displayed age moved by more than ten years with the final weights.
 
-| Panel | Retested | Individual | Whole clock | Over 10 years |
+| Panel | Retested | Optimize scores | Optimize years | Over 10 years |
 | --- | ---: | ---: | ---: | ---: |
-| Men | 178 | 5.61 | 5.72 | 24.2% |
-| Women | 217 | 7.40 | 5.60 | 23.5% |
+| Men | 178 | 5.72 | 5.10 | 24.2% |
+| Women | 217 | 5.60 | 5.57 | 22.1% |
 
-We estimated grip at both visits. We had no paired grip measurements alongside these blood tests. [Timing and paired intervals](full-results.md#repeat-visits)
+The paired intervals for both median changes include zero. The change in RMS, which gives larger swings more weight, was -0.09 years (95% CI -0.45 to +0.32) for men and -0.28 years (95% CI -0.53 to -0.05) for women.
+
+We had no joint grip and laboratory retests. The women’s clock estimated grip from the other readings. [Timing and paired intervals](full-results.md#repeat-visits)
 
 [Next → Convert the mortality score to years](years.md)

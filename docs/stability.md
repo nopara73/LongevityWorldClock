@@ -1,26 +1,26 @@
 # Optimize the clock for repeatability
 
-If two contributions each change by one point, their sum can change by two points or stay exactly the same. The direction of each change matters. That’s why we ask all three questions together.
+Take the same test twice. A small change in mortality score might move your biological age by a few months in one part of the scale and several years in another. We want the age you see to be repeatable.
+
+Three things matter when we decide how much weight to give a biomarker.
 
 - How well each biomarker predicts mortality.
 - How much information it shares with other biomarkers.
 - How much it contributes to the instability of the entire clock.
 
-### Set the mortality requirement
+### Measure the change in years
 
-We first weighted each contribution by its own repeatability. In development that score ranked 65.0940% of men’s and 65.0151% of women’s comparable pairs correctly. We required the new weights to do at least as well on the same pairs.
+We had two visits for 404 men and 470 women in development. We scored each visit independently using the same set of tests. Each time we tried new weights, we rebuilt the [conversion to years](years.md). We converted each possible profile separately, then averaged the ages for that visit.
 
-### Keep the sum steady
+Suppose two people’s ages change by 2 and 6 years. Square those changes, average them and take the square root. That gives **√((4 + 36) / 2) = 4.47 years**. This root mean square (RMS) gives large swings more influence.
 
-We scored two visits for 404 men and 470 women. We divided the root mean square change by the standard deviation of scores across both visits. Simply halving every weight would halve both numbers and gain nothing.
+### Prevent an easy win
 
-We searched for weights that minimized this ratio. A weight could reach zero, as [Step 15](finalists.md) shows. It couldn’t reverse a curve. The resulting development C-indices were **0.650980** and **0.650159**.
+A clock that always says 50 would never change. We first built a benchmark that kept the mortality score steady. We required the new clock to do at least as well at ranking mortality and to keep at least as much variation between people’s average ages across the two visits.
 
-![Score movement on held-out repeat visits · SD](assets/step-20.svg)
+![RMS change in biological years · development visits](assets/step-20.svg)
 
-For a man with a grip of 30 kgf, we multiply the curve score by its calibration, overlap discount and stability weight, then divide by the sum of all discounts.
-
-**15.1877 × 0.032789 × 0.3818 × 0.5350 ÷ 28.8764 = 0.003522.**
+Within those limits we searched for weights that minimized RMS change in years. A weight could reach zero, as [Step 15](finalists.md) shows. It couldn’t reverse a curve. The limits apply in development. [Step 22](performance.md) shows what happened in the test samples.
 
 [Exact objective and constraints](fitting.md#repeatability) · [Paired tests and timing](full-results.md#repeat-visits)
 

@@ -18,11 +18,24 @@ For each curve and sex, score each visit separately. Let V be the variance of th
 
 A negative estimate gets zero weight so the curve cannot reverse. When V is zero or comparable sex-specific pairs are unavailable we substitute the median estimable R in that sex. The grip file with men did not identify sex by row. We used this fallback for both male grip terms. The women’s estimate uses 32 participants. We can check the short grip interval only. [Retest coverage](../research/selection/decisions.md#step-12-retests)
 
-For the clock, return to the coefficients before that individual adjustment. For each person with two development visits, use just the readings available on both visits. Estimate missing contributions with the calculator’s development distribution. Let X and Y be the two vectors of calibrated, overlap-discounted contributions. Let V be the covariance matrix of the pooled visits, using the population divisor, and N the average outer product of X − Y divided by two. Neither the signs of the changes nor the cross-products are discarded.
+### Two safeguards
 
-For nonnegative weights b with average one, minimize **(bᵀNb)/(bᵀVb)**. The denominator must be positive. The square root of twice this ratio gives standardized score movement. Require at least the benchmark’s age-adjusted C-index on the same development mortality pairs. This requirement does not guarantee the same ranking in another sample.
+We first fit a benchmark to the calibrated, overlap-discounted terms. COBYLA starts at the individual factors and minimizes the mean squared change in mortality score divided by twice its pooled variance. It must match or exceed the individual model’s age-adjusted development C-index.
 
-We start the constrained search at the individual weights and keep the best feasible solution found by COBYLA. This local search cannot establish a global minimum. We multiply each starting coefficient by its fitted b once. A zero removes its direct contribution. We keep the full denominator and the reconstruction inputs fixed. [Fitting code](../lwc/stability.py) · [Retest scoring](../lwc/visit_scores.py) · [Training and validation](../studies/scoring/reproduce.md)
+We start the years search from those benchmark weights. At each trial we score each visit from the same available tests, taking no information from the other visit’s values. We rebuild the [age map](years.md) using US survey participants in development and the reference-only 18–19-year-olds. We exclude both test groups. For each visit we convert all 2,048 possible scores to years and average them.
+
+Write A and B for the resulting ages on the two visits. Minimize **√mean((A − B)²)**. The population SD of **(A + B) / 2** across people must reach the benchmark’s SD. The C-index on the original development mortality pairs must reach the benchmark’s achieved C-index. Neither constraint applies to the held-out results.
+
+| Development | Visit pairs | Reference people | RMS years | Between-person SD | C-index |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Men | 404 | 20,395 | 8.1452 → 7.5888 | 27.4923 → 27.5069 | 0.65098027 → 0.65098273 |
+| Women | 470 | 22,139 | 9.2592 → 8.9750 | 30.9290 → 30.9420 | 0.65015889 → 0.65016267 |
+
+Both searches allow zero weights, forbid negative weights and normalize the factors to mean one. The SLSQP search uses approximate derivatives to propose weights. We check the fitted solution after removing numerical residue at zero, using the full empirical age lookup and exact concordance. The men’s search reached its evaluation budget. Both solutions are local and a better feasible fit may exist.
+
+We multiply each original coefficient by its final factor once, keeping the denominator and all reconstruction inputs. After fixing the weights we apply the full reference protocol, including the test surveys. This can change the ages and their spread. The results above refer to the development map.
+
+[Score benchmark](../lwc/stability.py) · [Optimization in years](../lwc/year_stability.py) · [Repeat visits](../lwc/visit_scores.py) · [Reproduction details](../studies/scoring/reproduce.md)
 
 ## Partial records
 

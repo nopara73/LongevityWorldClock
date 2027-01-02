@@ -16,7 +16,7 @@ The **C-index** is the fraction of comparable pairs ranked correctly, giving tie
 
 ![How often did the score rank the pair correctly?](assets/step-16.svg)
 
-Calibrating the curves, discounting overlap and optimizing repeatability changed that by **+0.33 percentage points in men and +0.25 in women**. We keep all the bends and plateaus we checked against recommendations in Step 14.
+Calibrating the curves, discounting overlap and optimizing repeatability changed that by **+0.07 percentage points in men and +0.35 in women**. We keep all the bends and plateaus we checked against recommendations in Step 14.
 
 ### How the alternatives compared
 
@@ -31,19 +31,20 @@ The first two columns use the internal test. The last two use later US surveys. 
 | Calibration alone | 0.6424 | 0.6328 | 0.7300 | 0.6910 |
 | Calibration and overlap discount | 0.6442 | 0.6329 | 0.7332 | 0.6997 |
 | Individual repeatability weights | 0.6443 | 0.6320 | 0.7311 | 0.6971 |
-| **Whole-clock repeatability** | 0.6438 | 0.6314 | 0.7260 | 0.6918 |
+| Repeatability of mortality scores | 0.6438 | 0.6314 | 0.7260 | 0.6918 |
+| **Repeatability in years** | 0.6412 | 0.6323 | 0.7221 | 0.6893 |
 
 The simple average includes estimated contributions. Dropping missing readings instead gives the second row. We’ve seen these test results while deciding how to combine the curves. The comparison is exploratory and cannot isolate how much any single upstream decision contributed. [Methods and paired comparisons](full-results.md) · [Who was tested](performance.md)
 
 ### How many measurements does that take?
 
-A man’s best grip is 50 kgf in one hand and 40 kgf in the other. Two tests give us a maximum of **50 kgf** and a combined grip of **90 kgf**. The maximum also enters the sum. A third test would add nothing to that calculation.
+A urine sample gives us two readings, albumin and creatinine. Albumin enters the score both on its own and in the albumin-to-creatinine ratio. We measure it once.
 
 | Panel | Eligible curves | Nonzero terms | Direct readings | All available inputs |
 | --- | ---: | ---: | ---: | ---: |
-| Men | 48 | 44 | 43 | 46 |
-| Women | 51 | 45 | 43 | 49 |
+| Men | 48 | 36 | 36 | 46 |
+| Women | 51 | 43 | 42 | 49 |
 
-The simple average uses every Step 14 curve. The final clocks give some of them zero weight. [See which readings contribute directly and which only help fill gaps](measurements.md). Nobody in development had a complete record. Even a simple average needs a way to handle the blanks.
+The simple average uses every Step 14 curve. The final clocks give some of them zero weight. [See which readings contribute directly and which only help fill gaps](measurements.md). In development, 61 men and 0 women had all the direct readings. We need a way to handle the blanks for everyone else.
 
 [Next → Estimate the contributions of missing readings](missing.md)

@@ -18,8 +18,8 @@ We count names in the inventory and distinct biomarkers thereafter. Step 12 chec
 | [12. Acquire repeatability data](repeatability.md) | 103 | 103 | 103 |
 | [13. Require predictive value for mortality](screen.md) | 86 | 90 | 96 |
 | [14. Exclude conflicts with recommendations](direction.md) | 48 | 51 | 56 |
-| [15. Eliminate biomarkers that undermine clock repeatability](finalists.md) | 44 | 45 | 54 |
+| [15. Eliminate biomarkers that undermine clock repeatability](finalists.md) | 36 | 43 | 54 |
 
-Step 15 shows the positive weights from [Step 20](stability.md). We fitted the weights once on all Step 14 survivors.
+Step 15 lists the biomarkers that received positive weight when we optimized repeatability in years in [Step 20](stability.md). Every Step 14 survivor entered that calculation.
 
 [Explore the measurements at each step](https://nopara73.github.io/LongevityWorldClock/curves/#guide) · [Individual decisions](../research/selection/decisions.md)
