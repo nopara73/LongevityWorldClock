@@ -382,6 +382,17 @@ def test_reader_follows_the_same_comparison_as_the_equations():
     assert "(risk-curves.md)" in pages["docs/influence.md"]
     assert "(stability.md)" in pages["docs/finalists.md"]
     assert "## Painful losses" in pages["docs/finalists.md"]
+    rows = re.findall(
+        r"^\| \[[^\]]+\]\([^)]*#m(\d+)\) \| ([^|]+) \| ([^|]+) \|$",
+        pages["docs/finalists.md"],
+        re.M,
+    )
+    assert sorted(int(k) for k, *_ in rows) == sorted({k for k, _ in s.finalists["pairs"]})
+    for sex, clock in enumerate(s.clocks, 1):
+        assert {int(r[0]) for r in rows if r[sex] == "✓"} == {t["metric"] for t in clock.direct}
+    assert ("53", "Step 15", "✓") in rows
+    assert ("9", "✓", "Step 14") in rows
+    assert ("85", "Step 13", "✓") in rows
     assert (
         "15. [Eliminate biomarkers that undermine clock repeatability](docs/finalists.md)<br>If your health hasn’t changed, your biological age shouldn’t either. [54 biomarkers]("
         in doc
@@ -402,12 +413,13 @@ def test_reader_follows_the_same_comparison_as_the_equations():
         in doc
     )
     assert "#step-21/kept) remain." in doc
-    for slug in ("influence", "finalists"):
-        for side, c in zip(SIDES, s.clocks, strict=True):
-            assert (
-                f"[{len(c.direct)} for {side}]({SITE}#step-21/kept?sex={side})"
-                in pages[f"docs/{slug}.md"]
-            )
+    for side, c in zip(SIDES, s.clocks, strict=True):
+        target = f"{SITE}#step-21/kept?sex={side}"
+        assert f"[{len(c.direct)} for {side}]({target})" in pages["docs/influence.md"]
+        assert (
+            f"| [{c.sexes}]({side}.md) | [{len(c.direct)}]({target}) | {len(c.direct_fields)} |"
+            in pages["docs/finalists.md"]
+        )
     for c in s.clocks:
         for metric in ("original", "optimized"):
             assert f"{c.constraint[metric]:.2f} yr" in pages["docs/assets/step-20.svg"]

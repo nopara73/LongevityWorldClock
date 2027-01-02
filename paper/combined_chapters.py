@@ -19,10 +19,11 @@ YOUNG_ADULT_LIMIT = (
 )
 
 
-def table(head, rows):
+def table(head, rows, *, center=False):
+    align = ":---:" if center else "---:"
     return "\n".join(
         "| " + " | ".join(map(str, line)) + " |"
-        for line in [head, ["---"] + ["---:"] * (len(head) - 1), *rows]
+        for line in [head, ["---"] + [align] * (len(head) - 1), *rows]
     )
 
 
@@ -279,6 +280,108 @@ Each function includes its final coefficient. [Numerical coefficients](../studie
 """
 
 
+def screening_steps(s):
+    """Use the same sex-specific decisions in the finalist tables and the full ledger."""
+    return {
+        **{i: set(map(tuple, s.selection["steps"][str(i)]["pairs"])) for i in (11, 12, 13, 14)},
+        15: set(map(tuple, s.step15["pairs"])),
+        21: set(map(tuple, s.finalists["pairs"])),
+    }
+
+
+def screening_outcome(steps, k, sex, kept):
+    return next((f"Step {i}" for i, pairs in steps.items() if (k, sex) not in pairs), kept)
+
+
+def finalist_tables(s):
+    """Group the actual final terms. Show where a missing counterpart dropped out."""
+    groups = {
+        "Blood pressure and pulse": (7, 8, 9),
+        "Body measurements": (21, 29, 28, 474, 6628, 7088),
+        "Lung function, strength and reaction time": (81, 84, 82, 53, 7074, 165),
+        "Blood count": (100, 101, 102, 106, 107, 108, 972, 1022),
+        "Blood sugar and lipids": (85, 958, 87, 951, 847, 94, 1235),
+        "Kidney function and urine tests": (109, 110, 864, 1239, 118),
+        "Liver tests, proteins and inflammation": (119, 121, 125, 122, 123, 124, 1125),
+        "Electrolytes and minerals": (111, 112, 113, 114, 115, 850),
+        "Iron, vitamins and homocysteine": (126, 127, 128, 129, 132, 131, 130, 960),
+    }
+    short = {
+        81: "Forced expiratory volume in one second (FEV₁)",
+        84: "Peak expiratory flow (before bronchodilator)",
+        87: "Hemoglobin A1c (HbA1c)",
+        1235: "Serum triglycerides (fasting optional)",
+    }
+    stages = screening_steps(s)
+    terms = {t["metric"]: t["name"] for c in s.clocks for t in c.direct}
+    listed = []
+    for title, keys in groups.items():
+        rows = []
+        for k in keys:
+            if k in terms:
+                listed.append(k)
+                name = short.get(k, terms[k])
+                rows.append(
+                    [
+                        f"[{name}]({SITE}#m{k})",
+                        *(screening_outcome(stages, k, sex, "✓") for sex in (1, 2)),
+                    ]
+                )
+        if rows:
+            yield table([title, "Men", "Women"], rows, center=True)
+    if sorted(listed) != sorted(terms):
+        raise ValueError("Review the finalist groups. Each biomarker must appear exactly once.")
+
+
+def finalists(s):
+    m, w = s.clocks
+    men, women, count = s.finalists["count"]
+    both = men + women - count
+    entered_m, entered_w, entrants = s.selection["steps"]["14"]["count"]
+    kept_m, kept_w, retained = s.step15["count"]
+    lost_m, lost_w = entered_m - kept_m, entered_w - kept_w
+    fvc, flow = (w.terms_by_id[k]["repeatability"] for k in (82, 84))
+    tables = "\n\n".join(finalist_tables(s))
+    return f"""
+In women, forced vital capacity gave more consistent scores than peak flow on repeat testing. Why did we keep peak flow and drop forced vital capacity?
+
+A change in one test can offset a change in another. What matters is **how much your biological age changes** when you repeat the whole set.
+
+We scored two visits independently for {m.visits["development"]} men and {w.visits["development"]} women. We looked for weights that kept each person’s two ages close without making everyone look the same age or losing accuracy in predicting mortality. [Step 20 shows how](stability.md).
+
+**A weight of zero meant elimination.** We dropped [{lost_m} of {entered_m} biomarkers in men]({SITE}#step-15/lost?sex=men) and [{lost_w} of {entered_w} in women]({SITE}#step-15/lost?sex=women). Most stayed in the other clock.
+
+## The finalists
+
+**[{retained} of {entrants} biomarkers]({SITE}#step-15/kept) remain.** The clocks share **{both}**. Another **{men - both}** appear only in the men’s clock and **{women - both}** only in the women’s.
+
+**✓** means the clock uses the biomarker directly. A step number shows where it dropped out.
+
+{tables}
+
+[Step 21](influence.md) changed the weights and kept every finalist. Some biomarkers share a measurement, so the number of readings can differ from the number of biomarkers.
+
+| Equation | Biomarkers | [Readings](measurements.md) |
+| --- | ---: | ---: |
+| [Men](men.md) | [{men}]({SITE}#step-21/kept?sex=men) | {len(m.direct_fields)} |
+| [Women](women.md) | [{women}]({SITE}#step-21/kept?sex=women) | {len(w.direct_fields)} |
+
+For example, we use the same hip measurement for hip circumference and the [body adiposity index](women.md#calculated-values). [All weights](../studies/scoring/weights.json)
+
+## Painful losses
+
+### Out of both clocks
+
+- **[Forced vital capacity]({SITE}#m82)** measures how much air you can blow out in total. In women its [repeatability](fitting.md#repeatability) was {fvc:.2f}, compared with {flow:.2f} for peak flow, where 1 means perfect agreement. Both clocks gave it zero weight and kept peak flow and the volume exhaled in the first second.
+- **[Combined grip strength]({SITE}#m7074)** adds the best effort of each hand. It fell out here in men and at [Step 13](screen.md) in women. Only the women’s clock kept maximum grip. The [grip studies](fitting.md#repeatability) were separate, so we had to estimate grip at both visits.
+
+### Out of one clock
+
+- **[Hemoglobin]({SITE}#m100) and [hematocrit]({SITE}#m101)** both fell out in men. Red blood cell count and red cell distribution width stayed in both clocks.
+- **[Total iron-binding capacity]({SITE}#m128)** dropped out as a separate predictor in women. We still need the reading to calculate [transferrin saturation](women.md#calculated-values).
+"""
+
+
 def chapters(s):
     m, w = s.clocks
     plots = charts(s)
@@ -296,54 +399,8 @@ def chapters(s):
         )
         out[f"docs/{slug}.md"] = f"# {title}\n\n{body}\n\n{onward}\n"
 
-    def final_list(items):
-        return ", ".join(
-            f"[{t['name']}]({SITE}#m{t['metric']})"
-            for t in sorted(items, key=lambda t: t["name"].casefold())
-        )
-
-    keep, zero = s.finalists["pairs"], s.step15["zero"]
-    ma, wa, retained = s.step15["count"]
-    both_sides = set.intersection(*[{k for k, sex in keep if sex == i} for i in (1, 2)])
-    all_terms = {**m.terms_by_id, **w.terms_by_id}
-    dead = {k for k, _ in zero} - {k for k, _ in s.step15["pairs"]}
+    add(15, finalists(s))
     men_terms, women_terms, distinct = s.finalists["count"]
-    add(
-        15,
-        f"""
-Two blood tests can each predict mortality and still make a clock less consistent from one visit to the next. A rise in one contribution might offset a fall in another. Or they might move together and amplify the swing.
-
-We tested all {s.survivors[13]} eligible biomarkers together. We kept those that received weight when we minimized the change in biological age between visits. [Step 20 shows how](stability.md).
-
-**[{retained} biomarkers]({SITE}#step-15/kept) remain** at this step, [{ma} for men]({SITE}#step-15/kept?sex=men) and [{wa} for women]({SITE}#step-15/kept?sex=women).
-
-### Which ones enter the equations?
-
-[Step 21](influence.md) distributes influence across the remaining biomarkers. The final equations use **[{distinct} biomarkers]({SITE}#step-21/kept)**, [{men_terms} for men]({SITE}#step-21/kept?sex=men) and [{women_terms} for women]({SITE}#step-21/kept?sex=women). Some share inputs, so they take {len(m.direct_fields)} and {len(w.direct_fields)} distinct [readings](measurements.md), respectively.
-
-### In both clocks · {len(both_sides)}
-
-{final_list([all_terms[k] for k in both_sides])}.
-
-### Men only · {men_terms - len(both_sides)}
-
-{final_list([t for t in m.direct if t["metric"] not in both_sides])}.
-
-### Women only · {women_terms - len(both_sides)}
-
-{final_list([t for t in w.direct if t["metric"] not in both_sides])}.
-
-## Painful losses
-
-A zero here means the best combination we found could do without that term. Its own readings can still be repeatable.
-
-- **Out of both clocks.** {final_list([all_terms[k] for k in dead])}. Forced vital capacity received zero weight in both fits. Combined grip had reached this step only in men, where its weight fell to zero.
-- **Men only.** {final_list([all_terms[k] for k, sex in zero if sex == 1 and k not in dead])}. These still contribute in women. We had to estimate male grip at both repeat visits, so the fit could not establish how stable measured grip would have been.
-- **Women only.** {final_list([all_terms[k] for k, sex in zero if sex == 2 and k not in dead])}. These still contribute in men. Total iron-binding capacity also enters the women’s equation through transferrin saturation.
-
-[Step 21](influence.md) changed the weights without eliminating any further terms. [All weights](../studies/scoring/weights.json)
-""",
-    )
     development_note = (
         f"In development, {m.perf['complete']} men and {w.perf['complete']} women had all the direct readings."
         if m.perf["complete"] or w.perf["complete"]
