@@ -1,35 +1,119 @@
 # Eliminate biomarkers that undermine clock repeatability
 
-Two blood tests can each predict mortality and still make a clock less consistent from one visit to the next. A rise in one contribution might offset a fall in another. Or they might move together and amplify the swing.
+In women, forced vital capacity gave more consistent scores than peak flow on repeat testing. Why did we keep peak flow and drop forced vital capacity?
 
-We tested all 56 eligible biomarkers together. We kept those that received weight when we minimized the change in biological age between visits. [Step 20 shows how](stability.md).
+A change in one test can offset a change in another. What matters is **how much your biological age changes** when you repeat the whole set.
 
-**[54 biomarkers](https://nopara73.github.io/LongevityWorldClock/curves/#step-15/kept) remain** at this step, [36 for men](https://nopara73.github.io/LongevityWorldClock/curves/#step-15/kept?sex=men) and [43 for women](https://nopara73.github.io/LongevityWorldClock/curves/#step-15/kept?sex=women).
+We scored two visits independently for 404 men and 470 women. We looked for weights that kept each person’s two ages close without making everyone look the same age or losing accuracy in predicting mortality. [Step 20 shows how](stability.md).
 
-### Which ones enter the equations?
+**A weight of zero meant elimination.** We dropped [12 of 48 biomarkers in men](https://nopara73.github.io/LongevityWorldClock/curves/#step-15/lost?sex=men) and [8 of 51 in women](https://nopara73.github.io/LongevityWorldClock/curves/#step-15/lost?sex=women). Most stayed in the other clock.
 
-[Step 21](influence.md) distributes influence across the remaining biomarkers. The final equations use **[54 biomarkers](https://nopara73.github.io/LongevityWorldClock/curves/#step-21/kept)**, [36 for men](https://nopara73.github.io/LongevityWorldClock/curves/#step-21/kept?sex=men) and [43 for women](https://nopara73.github.io/LongevityWorldClock/curves/#step-21/kept?sex=women). Some share inputs, so they take 36 and 42 distinct [readings](measurements.md), respectively.
+## The finalists
 
-### In both clocks · 25
+**[54 of 56 biomarkers](https://nopara73.github.io/LongevityWorldClock/curves/#step-15/kept) remain.** The clocks share **25**. Another **11** appear only in the men’s clock and **18** only in the women’s.
 
-[Alkaline phosphatase](https://nopara73.github.io/LongevityWorldClock/curves/#m121), [Blood urea nitrogen](https://nopara73.github.io/LongevityWorldClock/curves/#m110), [C-reactive protein (CRP)](https://nopara73.github.io/LongevityWorldClock/curves/#m1125), [Diastolic blood pressure (resting mean)](https://nopara73.github.io/LongevityWorldClock/curves/#m8), [Forced expiratory volume in one second (FEV₁, best baseline value)](https://nopara73.github.io/LongevityWorldClock/curves/#m81), [HDL cholesterol](https://nopara73.github.io/LongevityWorldClock/curves/#m94), [Hemoglobin A1c](https://nopara73.github.io/LongevityWorldClock/curves/#m87), [Hip circumference](https://nopara73.github.io/LongevityWorldClock/curves/#m21), [Lymphocyte percentage](https://nopara73.github.io/LongevityWorldClock/curves/#m1022), [Peak expiratory flow before bronchodilator](https://nopara73.github.io/LongevityWorldClock/curves/#m84), [Platelet count](https://nopara73.github.io/LongevityWorldClock/curves/#m107), [Random blood glucose](https://nopara73.github.io/LongevityWorldClock/curves/#m958), [Red blood cell count](https://nopara73.github.io/LongevityWorldClock/curves/#m102), [Red cell distribution width (RDW-CV)](https://nopara73.github.io/LongevityWorldClock/curves/#m106), [Serum albumin](https://nopara73.github.io/LongevityWorldClock/curves/#m123), [Serum creatinine](https://nopara73.github.io/LongevityWorldClock/curves/#m109), [Serum folate](https://nopara73.github.io/LongevityWorldClock/curves/#m132), [Serum sodium](https://nopara73.github.io/LongevityWorldClock/curves/#m111), [Serum total CO₂ (bicarbonate estimate)](https://nopara73.github.io/LongevityWorldClock/curves/#m114), [Serum uric acid](https://nopara73.github.io/LongevityWorldClock/curves/#m864), [Spot urine albumin concentration](https://nopara73.github.io/LongevityWorldClock/curves/#m1239), [Spot urine albumin-to-creatinine ratio](https://nopara73.github.io/LongevityWorldClock/curves/#m118), [Total blood homocysteine](https://nopara73.github.io/LongevityWorldClock/curves/#m960), [Total serum protein](https://nopara73.github.io/LongevityWorldClock/curves/#m124), [Triceps skinfold thickness](https://nopara73.github.io/LongevityWorldClock/curves/#m474).
+**✓** means the clock uses the biomarker directly. A step number shows where it dropped out.
 
-### Men only · 11
+| Blood pressure and pulse | Men | Women |
+| --- | :---: | :---: |
+| [Systolic blood pressure (resting mean)](https://nopara73.github.io/LongevityWorldClock/curves/#m7) | ✓ | Step 14 |
+| [Diastolic blood pressure (resting mean)](https://nopara73.github.io/LongevityWorldClock/curves/#m8) | ✓ | ✓ |
+| [Resting heart rate](https://nopara73.github.io/LongevityWorldClock/curves/#m9) | ✓ | Step 14 |
 
-[Ferritin](https://nopara73.github.io/LongevityWorldClock/curves/#m126), [Resting heart rate](https://nopara73.github.io/LongevityWorldClock/curves/#m9), [Serum C-peptide](https://nopara73.github.io/LongevityWorldClock/curves/#m847), [Serum phosphorus](https://nopara73.github.io/LongevityWorldClock/curves/#m850), [Serum potassium](https://nopara73.github.io/LongevityWorldClock/curves/#m112), [Simple visual reaction time](https://nopara73.github.io/LongevityWorldClock/curves/#m165), [Systolic blood pressure (resting mean)](https://nopara73.github.io/LongevityWorldClock/curves/#m7), [Total bilirubin](https://nopara73.github.io/LongevityWorldClock/curves/#m122), [Total iron-binding capacity](https://nopara73.github.io/LongevityWorldClock/curves/#m128), [Total serum calcium](https://nopara73.github.io/LongevityWorldClock/curves/#m115), [Vitamin B12](https://nopara73.github.io/LongevityWorldClock/curves/#m131).
+| Body measurements | Men | Women |
+| --- | :---: | :---: |
+| [Hip circumference](https://nopara73.github.io/LongevityWorldClock/curves/#m21) | ✓ | ✓ |
+| [Mid-thigh circumference](https://nopara73.github.io/LongevityWorldClock/curves/#m29) | Step 15 | ✓ |
+| [Mid-upper arm circumference](https://nopara73.github.io/LongevityWorldClock/curves/#m28) | Step 15 | ✓ |
+| [Triceps skinfold thickness](https://nopara73.github.io/LongevityWorldClock/curves/#m474) | ✓ | ✓ |
+| [Mid-arm muscle circumference (skinfold-corrected)](https://nopara73.github.io/LongevityWorldClock/curves/#m6628) | Step 15 | ✓ |
+| [Body adiposity index (BAI)](https://nopara73.github.io/LongevityWorldClock/curves/#m7088) | Step 14 | ✓ |
 
-### Women only · 18
+| Lung function, strength and reaction time | Men | Women |
+| --- | :---: | :---: |
+| [Forced expiratory volume in one second (FEV₁)](https://nopara73.github.io/LongevityWorldClock/curves/#m81) | ✓ | ✓ |
+| [Peak expiratory flow (before bronchodilator)](https://nopara73.github.io/LongevityWorldClock/curves/#m84) | ✓ | ✓ |
+| [Maximum handgrip strength](https://nopara73.github.io/LongevityWorldClock/curves/#m53) | Step 15 | ✓ |
+| [Simple visual reaction time](https://nopara73.github.io/LongevityWorldClock/curves/#m165) | ✓ | Step 13 |
 
-[Absolute lymphocyte count](https://nopara73.github.io/LongevityWorldClock/curves/#m972), [Alanine aminotransferase](https://nopara73.github.io/LongevityWorldClock/curves/#m119), [Body adiposity index (BAI)](https://nopara73.github.io/LongevityWorldClock/curves/#m7088), [Fasting glucose](https://nopara73.github.io/LongevityWorldClock/curves/#m85), [Fasting insulin](https://nopara73.github.io/LongevityWorldClock/curves/#m951), [Gamma-glutamyl transferase](https://nopara73.github.io/LongevityWorldClock/curves/#m125), [Hematocrit](https://nopara73.github.io/LongevityWorldClock/curves/#m101), [Hemoglobin](https://nopara73.github.io/LongevityWorldClock/curves/#m100), [Maximum handgrip strength](https://nopara73.github.io/LongevityWorldClock/curves/#m53), [Mid-arm muscle circumference (skinfold-corrected)](https://nopara73.github.io/LongevityWorldClock/curves/#m6628), [Mid-thigh circumference](https://nopara73.github.io/LongevityWorldClock/curves/#m29), [Mid-upper arm circumference](https://nopara73.github.io/LongevityWorldClock/curves/#m28), [Serum chloride](https://nopara73.github.io/LongevityWorldClock/curves/#m113), [Serum iron](https://nopara73.github.io/LongevityWorldClock/curves/#m127), [Serum triglycerides without a fasting requirement](https://nopara73.github.io/LongevityWorldClock/curves/#m1235), [Total 25-hydroxyvitamin D](https://nopara73.github.io/LongevityWorldClock/curves/#m130), [Transferrin saturation](https://nopara73.github.io/LongevityWorldClock/curves/#m129), [White blood cell count](https://nopara73.github.io/LongevityWorldClock/curves/#m108).
+| Blood count | Men | Women |
+| --- | :---: | :---: |
+| [Hemoglobin](https://nopara73.github.io/LongevityWorldClock/curves/#m100) | Step 15 | ✓ |
+| [Hematocrit](https://nopara73.github.io/LongevityWorldClock/curves/#m101) | Step 15 | ✓ |
+| [Red blood cell count](https://nopara73.github.io/LongevityWorldClock/curves/#m102) | ✓ | ✓ |
+| [Red cell distribution width (RDW-CV)](https://nopara73.github.io/LongevityWorldClock/curves/#m106) | ✓ | ✓ |
+| [Platelet count](https://nopara73.github.io/LongevityWorldClock/curves/#m107) | ✓ | ✓ |
+| [White blood cell count](https://nopara73.github.io/LongevityWorldClock/curves/#m108) | Step 14 | ✓ |
+| [Absolute lymphocyte count](https://nopara73.github.io/LongevityWorldClock/curves/#m972) | Step 15 | ✓ |
+| [Lymphocyte percentage](https://nopara73.github.io/LongevityWorldClock/curves/#m1022) | ✓ | ✓ |
+
+| Blood sugar and lipids | Men | Women |
+| --- | :---: | :---: |
+| [Fasting glucose](https://nopara73.github.io/LongevityWorldClock/curves/#m85) | Step 13 | ✓ |
+| [Random blood glucose](https://nopara73.github.io/LongevityWorldClock/curves/#m958) | ✓ | ✓ |
+| [Hemoglobin A1c (HbA1c)](https://nopara73.github.io/LongevityWorldClock/curves/#m87) | ✓ | ✓ |
+| [Fasting insulin](https://nopara73.github.io/LongevityWorldClock/curves/#m951) | Step 13 | ✓ |
+| [Serum C-peptide](https://nopara73.github.io/LongevityWorldClock/curves/#m847) | ✓ | Step 15 |
+| [HDL cholesterol](https://nopara73.github.io/LongevityWorldClock/curves/#m94) | ✓ | ✓ |
+| [Serum triglycerides (fasting optional)](https://nopara73.github.io/LongevityWorldClock/curves/#m1235) | Step 13 | ✓ |
+
+| Kidney function and urine tests | Men | Women |
+| --- | :---: | :---: |
+| [Serum creatinine](https://nopara73.github.io/LongevityWorldClock/curves/#m109) | ✓ | ✓ |
+| [Blood urea nitrogen](https://nopara73.github.io/LongevityWorldClock/curves/#m110) | ✓ | ✓ |
+| [Serum uric acid](https://nopara73.github.io/LongevityWorldClock/curves/#m864) | ✓ | ✓ |
+| [Spot urine albumin concentration](https://nopara73.github.io/LongevityWorldClock/curves/#m1239) | ✓ | ✓ |
+| [Spot urine albumin-to-creatinine ratio](https://nopara73.github.io/LongevityWorldClock/curves/#m118) | ✓ | ✓ |
+
+| Liver tests, proteins and inflammation | Men | Women |
+| --- | :---: | :---: |
+| [Alanine aminotransferase](https://nopara73.github.io/LongevityWorldClock/curves/#m119) | Step 13 | ✓ |
+| [Alkaline phosphatase](https://nopara73.github.io/LongevityWorldClock/curves/#m121) | ✓ | ✓ |
+| [Gamma-glutamyl transferase](https://nopara73.github.io/LongevityWorldClock/curves/#m125) | Step 14 | ✓ |
+| [Total bilirubin](https://nopara73.github.io/LongevityWorldClock/curves/#m122) | ✓ | Step 15 |
+| [Serum albumin](https://nopara73.github.io/LongevityWorldClock/curves/#m123) | ✓ | ✓ |
+| [Total serum protein](https://nopara73.github.io/LongevityWorldClock/curves/#m124) | ✓ | ✓ |
+| [C-reactive protein (CRP)](https://nopara73.github.io/LongevityWorldClock/curves/#m1125) | ✓ | ✓ |
+
+| Electrolytes and minerals | Men | Women |
+| --- | :---: | :---: |
+| [Serum sodium](https://nopara73.github.io/LongevityWorldClock/curves/#m111) | ✓ | ✓ |
+| [Serum potassium](https://nopara73.github.io/LongevityWorldClock/curves/#m112) | ✓ | Step 15 |
+| [Serum chloride](https://nopara73.github.io/LongevityWorldClock/curves/#m113) | Step 15 | ✓ |
+| [Serum total CO₂ (bicarbonate estimate)](https://nopara73.github.io/LongevityWorldClock/curves/#m114) | ✓ | ✓ |
+| [Total serum calcium](https://nopara73.github.io/LongevityWorldClock/curves/#m115) | ✓ | Step 15 |
+| [Serum phosphorus](https://nopara73.github.io/LongevityWorldClock/curves/#m850) | ✓ | Step 15 |
+
+| Iron, vitamins and homocysteine | Men | Women |
+| --- | :---: | :---: |
+| [Ferritin](https://nopara73.github.io/LongevityWorldClock/curves/#m126) | ✓ | Step 15 |
+| [Serum iron](https://nopara73.github.io/LongevityWorldClock/curves/#m127) | Step 15 | ✓ |
+| [Total iron-binding capacity](https://nopara73.github.io/LongevityWorldClock/curves/#m128) | ✓ | Step 15 |
+| [Transferrin saturation](https://nopara73.github.io/LongevityWorldClock/curves/#m129) | Step 15 | ✓ |
+| [Serum folate](https://nopara73.github.io/LongevityWorldClock/curves/#m132) | ✓ | ✓ |
+| [Vitamin B12](https://nopara73.github.io/LongevityWorldClock/curves/#m131) | ✓ | Step 13 |
+| [Total 25-hydroxyvitamin D](https://nopara73.github.io/LongevityWorldClock/curves/#m130) | Step 14 | ✓ |
+| [Total blood homocysteine](https://nopara73.github.io/LongevityWorldClock/curves/#m960) | ✓ | ✓ |
+
+[Step 21](influence.md) changed the weights and kept every finalist. Some biomarkers share a measurement, so the number of readings can differ from the number of biomarkers.
+
+| Equation | Biomarkers | [Readings](measurements.md) |
+| --- | ---: | ---: |
+| [Men](men.md) | [36](https://nopara73.github.io/LongevityWorldClock/curves/#step-21/kept?sex=men) | 36 |
+| [Women](women.md) | [43](https://nopara73.github.io/LongevityWorldClock/curves/#step-21/kept?sex=women) | 42 |
+
+For example, we use the same hip measurement for hip circumference and the [body adiposity index](women.md#calculated-values). [All weights](../studies/scoring/weights.json)
 
 ## Painful losses
 
-A zero here means the best combination we found could do without that term. Its own readings can still be repeatable.
+### Out of both clocks
 
-- **Out of both clocks.** [Combined handgrip strength (sum of both hand maxima)](https://nopara73.github.io/LongevityWorldClock/curves/#m7074), [Forced vital capacity (best baseline value)](https://nopara73.github.io/LongevityWorldClock/curves/#m82). Forced vital capacity received zero weight in both fits. Combined grip had reached this step only in men, where its weight fell to zero.
-- **Men only.** [Absolute lymphocyte count](https://nopara73.github.io/LongevityWorldClock/curves/#m972), [Hematocrit](https://nopara73.github.io/LongevityWorldClock/curves/#m101), [Hemoglobin](https://nopara73.github.io/LongevityWorldClock/curves/#m100), [Maximum handgrip strength](https://nopara73.github.io/LongevityWorldClock/curves/#m53), [Mid-arm muscle circumference (skinfold-corrected)](https://nopara73.github.io/LongevityWorldClock/curves/#m6628), [Mid-thigh circumference](https://nopara73.github.io/LongevityWorldClock/curves/#m29), [Mid-upper arm circumference](https://nopara73.github.io/LongevityWorldClock/curves/#m28), [Serum chloride](https://nopara73.github.io/LongevityWorldClock/curves/#m113), [Serum iron](https://nopara73.github.io/LongevityWorldClock/curves/#m127), [Transferrin saturation](https://nopara73.github.io/LongevityWorldClock/curves/#m129). These still contribute in women. We had to estimate male grip at both repeat visits, so the fit could not establish how stable measured grip would have been.
-- **Women only.** [Ferritin](https://nopara73.github.io/LongevityWorldClock/curves/#m126), [Serum C-peptide](https://nopara73.github.io/LongevityWorldClock/curves/#m847), [Serum phosphorus](https://nopara73.github.io/LongevityWorldClock/curves/#m850), [Serum potassium](https://nopara73.github.io/LongevityWorldClock/curves/#m112), [Total bilirubin](https://nopara73.github.io/LongevityWorldClock/curves/#m122), [Total iron-binding capacity](https://nopara73.github.io/LongevityWorldClock/curves/#m128), [Total serum calcium](https://nopara73.github.io/LongevityWorldClock/curves/#m115). These still contribute in men. Total iron-binding capacity also enters the women’s equation through transferrin saturation.
+- **[Forced vital capacity](https://nopara73.github.io/LongevityWorldClock/curves/#m82)** measures how much air you can blow out in total. In women its [repeatability](fitting.md#repeatability) was 0.95, compared with 0.87 for peak flow, where 1 means perfect agreement. Both clocks gave it zero weight and kept peak flow and the volume exhaled in the first second.
+- **[Combined grip strength](https://nopara73.github.io/LongevityWorldClock/curves/#m7074)** adds the best effort of each hand. It fell out here in men and at [Step 13](screen.md) in women. Only the women’s clock kept maximum grip. The [grip studies](fitting.md#repeatability) were separate, so we had to estimate grip at both visits.
 
-[Step 21](influence.md) changed the weights without eliminating any further terms. [All weights](../studies/scoring/weights.json)
+### Out of one clock
+
+- **[Hemoglobin](https://nopara73.github.io/LongevityWorldClock/curves/#m100) and [hematocrit](https://nopara73.github.io/LongevityWorldClock/curves/#m101)** both fell out in men. Red blood cell count and red cell distribution width stayed in both clocks.
+- **[Total iron-binding capacity](https://nopara73.github.io/LongevityWorldClock/curves/#m128)** dropped out as a separate predictor in women. We still need the reading to calculate [transferrin saturation](women.md#calculated-values).
 
 [Next → Compare ways to combine the mortality curves](model.md)
