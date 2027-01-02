@@ -12,7 +12,7 @@ NUMERICAL = (
     "lwc/production",
     "lwc/repeatability",
     "lwc/stability",
-    "lwc/year_stability",
+    "lwc/spread",
     "lwc/visit_scores",
     "lwc/visit_audit",
     "lwc/profiles/retests:qualified",
@@ -103,7 +103,7 @@ def manifest():
     from lwc.clock_export import finalists
 
     if finalists(read_json(HERE / "weights.json")) != read_json(HERE / "finalists.json"):
-        raise ValueError("Inconsistent Step 15 selection")
+        raise ValueError("Inconsistent Step 15 or 21 selection")
     return dict(
         method=method(*NUMERICAL),
         sexes={side: projection(selection, i) for i, side in enumerate(SIDES, 1)},
@@ -116,7 +116,7 @@ def verify():
         raise ValueError(
             "Different effective methods, selection or outputs. Review the affected calculations."
         )
-    print("Verified every active term and underlying reading against Steps 12 to 15.")
+    print("Verified every active term and underlying reading against Steps 12 to 15 and 21.")
 
 
 if __name__ == "__main__":

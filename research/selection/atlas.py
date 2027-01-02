@@ -408,13 +408,13 @@ def render(folder=BASE, data=None):
     )
     if data and len(data["guide"]["steps"]) == 15:
         template = (
-            template.replace('#step-14/kept">Finalists', '#step-15/kept">Finalists')
-            .replace("repeat(14,minmax", "repeat(15,minmax")
+            template.replace('#step-14/kept">Finalists', '#step-21/kept">Finalists')
+            .replace("repeat(14,minmax", "repeat(16,minmax")
             .replace(
                 "Step 14 · Finalists</option>",
-                'Step 15 · Finalists</option><option value="zero">Step 15 · Zero weight</option><option value="eligible">Step 14 · Eligible for fitting</option>',
+                'Step 21 · Finalists</option><option value="spreadZero">Step 21 · Zero weight</option><option value="stable">Step 15 · Passed repeatability</option><option value="zero">Step 15 · Zero weight</option><option value="eligible">Step 14 · Eligible for fitting</option>',
             )
-            .replace("Excluded by Step 14", "Excluded by Step 15")
+            .replace("Excluded by Step 14", "Excluded by Step 21")
         )
     data = compact(data if data is not None else dataset()).replace("<", r"\u003c")
     (folder / "index.html").write_text(

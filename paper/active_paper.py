@@ -42,7 +42,7 @@ def contents(doc):
         doc.text(L, y, f"{i:02}", SB, 9, TEAL, url=doc.source("docs/" + slug + ".md"))
         doc.text(L + 25, y, title, S, 10, INK, limit=B - 55, url="#" + page)
         doc.text(R, y, doc.sections[page], SB, 9, TEAL, "right", url="#" + page)
-        y += 17 if i + 1 not in GROUPS else 27
+        y += 16 if i + 1 not in GROUPS else 27
     for key, label in [
         ("discussion", "Interpretation and limits"),
         ("men", "All curves and worked contributions"),
@@ -211,7 +211,7 @@ def comparison(doc, s, spec):
     )
     y = doc.para(
         y + 7,
-        "Then we used the survival records to estimate how much weight to give each curve. We discounted overlap and optimized repeatability in years. All three approaches faced exactly the same people and pairs.",
+        "Then we used the survival records to estimate how much weight to give each curve. We discounted overlap, optimized repeatability and distributed influence. All three approaches faced exactly the same people and pairs.",
     )
     y = doc.para(
         y + 7,
@@ -291,7 +291,7 @@ def final_lists(doc, s):
     y = doc.begin(
         "Step 15   /   Finalists",
         STAGES[14][0],
-        f"We optimized repeatability in years across {s.survivors[13]} eligible biomarkers. {s.finalists['count'][2]} received positive weight in at least one clock. Step 20 gives the calculation.",
+        f"Of the {s.survivors[13]} eligible biomarkers, {s.step15['count'][2]} kept positive weight for repeatability (Step 20). The lists below show the {s.finalists['count'][2]} that contribute after we distribute influence (Step 21).",
         display=False,
     )
     doc.text(L, 79, STAGES[14][0], TB, 21, INK, limit=B)
@@ -307,13 +307,13 @@ def final_lists(doc, s):
             lead=13,
         )
     y = doc.heading(y + 7, "Painful losses")
-    zero = s.finalists["zero"]
+    zero = s.step15["zero"]
     for c, i in zip(s.clocks, (1, 2), strict=True):
         lost = ", ".join(clean(c.terms_by_id[k]["name"]) for k, j in zero if j == i)
-        y = doc.para(y, f"{c.sexes}. The fit assigned zero weight to {lost}.", size=10, lead=13) + 4
+        y = doc.para(y, f"{c.sexes}, Step 20. Zero weight for {lost}.", size=10, lead=13) + 4
     y = doc.para(
         y + 4,
-        f"{len(a | b)} distinct biomarkers remain. The men’s equation uses {len(a)} contributions and the women’s uses {len(b)}. They require {len(s.m.direct_fields)} and {len(s.w.direct_fields)} distinct readings respectively. Other readings can help estimate missing values.",
+        f"Step 21 also removed men’s hematocrit, bicarbonate and vitamin B12. The men’s equation uses {len(a)} contributions and the women’s uses {len(b)}. They require {len(s.m.direct_fields)} and {len(s.w.direct_fields)} distinct readings respectively. Other readings can help estimate missing values.",
         size=10.4,
         lead=13.5,
     )
@@ -327,7 +327,7 @@ def final_lists(doc, s):
 
 def repeat_checks(doc, s):
     y = doc.begin(
-        "Step 22   /   Repeat visits",
+        "Step 23   /   Repeat visits",
         "How far did the clock move?",
         f"We scored {s.m.visits['people']} men and {s.w.visits['people']} women who returned for a second examination. Neither visit contributed to fitting the weights. We kept only readings available on both visits for that person.",
     )
@@ -337,8 +337,8 @@ def repeat_checks(doc, s):
             v = c.visits["timing"][period]
             for key, title in (
                 ("Individual", "Individual"),
-                ("C", "Optimize scores"),
-                ("Years", "Optimize years"),
+                ("C", "Step 20"),
+                ("Spread", "Step 21"),
             ):
                 row = v["methods"][key]["values"]
                 yield [
@@ -370,7 +370,7 @@ def repeat_checks(doc, s):
         )
     y = doc.para(
         y + 4,
-        "Root mean square (RMS) gives large swings more weight. It fell in both groups. Only the women’s paired interval for that change excluded zero. Neither median change was conclusive. We estimated missing readings at both visits, including women’s grip.",
+        "The median absolute change fell in men. In women the paired interval included both improvement and worsening. Root mean square (RMS) gives more weight to large swings. We estimated grip at both visits.",
         size=10,
         lead=12.2,
     )
@@ -389,20 +389,21 @@ def chapter(doc, files, spec, i):
         18: "One scale for different curves",
         19: "How much does each curve add?",
         20: "Optimize the clock for repeatability",
-        21: "How uncertain is a partial score?",
-        22: "Tests on held-out participants",
-        23: "From a mortality score to years",
+        21: "Distribute influence across biomarkers",
+        22: "How uncertain is a partial score?",
+        23: "Tests on held-out participants",
+        24: "From a mortality score to years",
     }
     y = doc.begin(f"Step {i}   /   Building the clock", short[i])
     body = files[f"docs/{slug}.md"].split("\n\n")[1:-1]
     widths = {
         17: [145, 138, 237],
-        21: [217, 148, 155],
-        22: [64, 64, 62, 58, 84, 188],
-        23: [160, 165, 195],
+        22: [217, 148, 155],
+        23: [64, 64, 62, 58, 84, 188],
+        24: [160, 165, 195],
     }
     for item in body:
-        if i == 22 and item.startswith("### How much did the age"):
+        if i == 23 and item.startswith("### How much did the age"):
             break
         if item.startswith("- "):
             for label in item.splitlines():
@@ -431,8 +432,8 @@ def chapter(doc, files, spec, i):
             y = doc.para(
                 y,
                 clean(item),
-                size=10.4 if i in (17, 20, 21, 22, 23) else 11.0,
-                lead=12.35 if i in (17, 20, 21, 22, 23) else 13.75,
+                size=10.4 if i in (17, 20, 21, 22, 23, 24) else 11.0,
+                lead=12.35 if i in (17, 20, 21, 22, 23, 24) else 13.75,
             ) + (3 if slug == "years" else 5.5)
     screening.bottom(
         doc,
@@ -495,17 +496,26 @@ def discussion(doc, s):
     )
 
 
-def atlas(doc, c, start):
+def curve_pages(count):
+    """Distribute pairs of plots across pages. Only the last row can be incomplete."""
+    rows = (count + 1) // 2
+    pages = (rows + 4) // 5
+    for i in range(pages):
+        yield 2 * (i * rows // pages), min(count, 2 * ((i + 1) * rows // pages))
+
+
+def atlas(doc, c, start, end):
     y = doc.begin(
         "Equations   /   " + c.sexes,
         f"{c.sexes}   ·   Curve contributions",
         "Horizontal axes show the measured range. The vertical scale runs from zero to the largest contribution in each chart. Dots mark the fictional profile.",
     )
     color = SEX[c.side]
-    for j, t in enumerate(c.direct[start : start + 10]):
+    row_height = 575 / ((end - start + 1) // 2)
+    for j, t in enumerate(c.direct[start:end]):
         a, b = t["bounds"]
         u = L + (j % 2) * 267
-        top = y + 115 * (j // 2)
+        top = y + row_height * (j // 2)
         name = clean(LABELS[t["metric"]][1])
         doc.text(u, top + 2, f"{start + j + 1}. {name}", SB, 8.3, INK, limit=250)
         doc.text(u, top + 16, clean(LABELS[t["metric"]][2]), S, 8, SLATE)
@@ -540,7 +550,7 @@ def terms(doc, c, start):
     y = doc.begin(
         "Worked equation   /   " + c.sexes,
         c.sexes + "   ·   Adding the contributions",
-        "Each row uses the same fictional profile. Multiply the annualized score by the final coefficient. The coefficient includes calibration, overlap and repeatability.",
+        "Each row uses the same fictional profile. Multiply the annualized score by the final coefficient. It includes calibration, the overlap discount and the final influence factor.",
     )
     rows = []
     for j, t in enumerate(c.direct[start : start + 24], start):
@@ -595,6 +605,7 @@ KEYS = [
     "calibrate",
     "discount",
     "stability",
+    "influence",
     "spread",
     "tests",
     "reference_years",
@@ -643,15 +654,15 @@ def render(folder, info, s, old, files):
     )
     for i in range(17, len(STAGES) + 1):
         pages.append((KEYS[i - 1], lambda d, i=i: chapter(d, files, plots[i], i)))
-        if i == 22:
+        if i == 23:
             pages.append(("repeat_visits", lambda d: repeat_checks(d, s)))
     pages.append(("discussion", lambda d: discussion(d, s)))
     for c in s.clocks:
-        for start in range(0, len(c.direct), 10):
+        for start, end in curve_pages(len(c.direct)):
             pages.append(
                 (
                     c.side if start == 0 else c.side + str(start),
-                    lambda d, c=c, j=start: atlas(d, c, j),
+                    lambda d, c=c, j=start, k=end: atlas(d, c, j, k),
                 )
             )
         for start in range(0, len(c.direct), 24):

@@ -93,6 +93,6 @@ Step 12 requires paired measurements on different days, both for the biomarker a
 
 For grip, [21 participants](https://zenodo.org/records/15846498) and [32 women](https://pmc.ncbi.nlm.nih.gov/articles/PMC11276762/) provided bilateral measurements. The first file did not identify sex by row. Only the second could give a sex-specific estimate.
 
-We pool eligible intervals for the [individual benchmark and the constrained fit in years](../../docs/fitting.md#repeatability). Step 15 reports positive factors from the joint fit on all Step 14 curves. We estimate grip for the joint retests because the grip studies did not repeat the other measurements. The timing check splits NHANES III at its median of 16 days. Grip covered only the early interval. The split has no effect on selection.
+We pool eligible intervals for the [individual benchmark and the repeatability fit](../../docs/fitting.md#repeatability). Step 15 reports positive factors from the Step 20 fit on all Step 14 curves. [Step 21](../../docs/influence.md) then distributes influence across the positive terms and identifies additional exclusions separately. We estimate grip for the joint retests because the grip studies did not repeat the other measurements. The timing check splits NHANES III at its median of 16 days. Grip covered only the early interval. The split has no effect on selection.
 
 [Technical reproduction](reproduce.md)

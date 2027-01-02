@@ -15,6 +15,7 @@ STAGES = SCREEN_STEPS + [
     ("Put the mortality curves on a common scale", "groups"),
     ("Discount information the curves share", "ranking"),
     ("Optimize the clock for repeatability", "stability"),
+    ("Distribute influence across biomarkers", "influence"),
     ("Estimate uncertainty from missing readings", "risk-curves"),
     ("Test the equations on people held out of training", "performance"),
     ("Convert the mortality score to years", "years"),
@@ -28,7 +29,7 @@ METHODS = [
     (17, "Calibration and overlap discount"),
     (18, "Individual repeatability weights"),
     (19, "Repeatability of mortality scores"),
-    (16, "Repeatability in years"),
+    (16, "Distributed influence"),
 ]
 EXAMPLE = dict(
     sbp=122,
@@ -170,16 +171,30 @@ def validate(model, perf, calibration, comparison):
     assert np.isfinite(factors).all() and factors.min() >= 0
     np.testing.assert_allclose(factors.mean(), 1)
     bounds = calibration["constraint"]
-    assert bounds["achieved"] >= bounds["target"] == bounds["score_constraint"]["achieved"]
+    assert bounds["achieved"] >= bounds["target"]
     assert bounds["optimized"] <= bounds["original"]
-    assert bounds["spread"] >= bounds["spread_target"]
-    assert len(bounds["score_weights"]) == len(ids)
-    assert bounds["score_constraint"]["achieved"] >= bounds["score_constraint"]["target"]
-    assert np.asarray(bounds["score_weights"]).min() >= 0
-    np.testing.assert_allclose(np.mean(bounds["score_weights"]), 1)
     np.testing.assert_array_equal(factors, [t["stability_factor"] for t in terms])
+    spread = calibration["spread"]
+    final = np.asarray(spread["factors"])
+    assert np.isfinite(final).all() and final.min() >= 0 and not final[factors == 0].any()
+    np.testing.assert_allclose(final.mean(), 1)
+    assert spread["before"]["c_index"] == bounds["achieved"]
+    assert spread["after"]["signed_gap"] >= spread["before"]["signed_gap"] - 1e-9
+    assert spread["after"]["movement"] <= spread["before"]["movement"] + 1e-9
+    assert spread["after"]["objective"] <= spread["before"]["objective"] + 1e-9
     np.testing.assert_allclose(
-        calibration["coefficients"], np.array(calibration["base_coefficients"]) * factors
+        spread["before"]["movement"], np.sqrt(2 * bounds["optimized"]), rtol=0, atol=1e-11
+    )
+    np.testing.assert_array_equal(final, [t["spread_factor"] for t in terms])
+    np.testing.assert_array_equal(spread["measured_gaps"], [t["mean_gap"] for t in terms])
+    assert np.all(np.array(spread["measured"]) >= model["measured"])
+    np.testing.assert_array_equal(spread["measured"], [t["gap_count"] for t in terms])
+    for phase, f in (("before", factors), ("after", final)):
+        influence = np.asarray(spread["measured_gaps"]) * f / spread[phase]["rms_gap"]
+        np.testing.assert_allclose(influence, [t["influence_" + phase] for t in terms])
+        np.testing.assert_allclose(influence @ influence, spread[phase]["objective"])
+    np.testing.assert_allclose(
+        calibration["coefficients"], np.asarray(calibration["base_coefficients"]) * final
     )
     np.testing.assert_array_equal(
         calibration["coefficients"], [t["final_coefficient"] for t in terms]
@@ -203,7 +218,7 @@ def validate(model, perf, calibration, comparison):
         assert list(t["inputs"]) == list(ingredients(k))
         np.testing.assert_allclose(
             [t["discount"], t["final_coefficient"]],
-            [d[i], d[i] * t["multiplier"] * t["stability_factor"] / d.sum()],
+            [d[i], d[i] * t["multiplier"] * t["spread_factor"] / d.sum()],
             rtol=1e-8,
         )
         x, y = grid(k, sex)
@@ -247,6 +262,7 @@ class Clock:
         self.perf = read_json(HERE / f"performance-{side}.json")
         calibration = read_json(HERE / f"calibration-{side}.json")
         self.constraint = calibration["constraint"]
+        self.spread = calibration["spread"]
         self.comparison = comparison
         self.overlap_counts = np.asarray(calibration["overlap_counts"])
         validate(self.model, self.perf, calibration, comparison)
@@ -274,7 +290,8 @@ class Study:
         self.selection = read_json(SEL / "results.json")
         self.early = guide.current()
         self.finalists = read_json(HERE / "finalists.json")
-        self.survivors = [*self.early.survivors, self.finalists["count"][2]]
+        self.step15 = self.finalists["repeatability"]
+        self.survivors = [*self.early.survivors, self.step15["count"][2]]
         self.screen = self.early.screen
         self.dna_scale = self.early.dna_scale
         comparison = read_json(HERE / "comparison.json")

@@ -80,6 +80,56 @@ def test_whole_clock_instability_uses_joint_changes_and_applies_once():
         apply(fit, [0.0, 2.0], dict(achieved=0.61, target=0.61))
 
 
+def test_influence_gaps_include_unlinked_development_readings_and_ties(monkeypatch):
+    import pandas as pd
+
+    from lwc import spread
+
+    p = pd.DataFrame(
+        {"sex": [1] * 6, "partition": ["development"] * 5 + ["audit"], "linked": [1, 1, 0, 0, 0, 1]}
+    )
+    readings = pd.DataFrame({10: [6.0, 2.0, 2.0, 4.0, np.nan, 50.0]})
+    monkeypatch.setattr(spread, "grid", lambda *_: ([0, 100], [0, 100]))
+    g, n = spread.measured_gaps(
+        p, readings, 1, dict(metrics=[10], base_coefficients=[0.5], measured=[2])
+    )
+    assert n == [4]
+    assert g[0] == pytest.approx((2 + 2 + 1 + 0 + 1 + 1) / 6)
+    with pytest.raises(ValueError):
+        spread.gini_difference([1.0])
+
+
+def test_distribute_uses_signed_gaps_and_replaces_stability_weights():
+    from types import SimpleNamespace
+
+    from lwc.spread import apply_spread, fit_spread, moments
+
+    ps = SimpleNamespace(
+        n=3,
+        earlier=np.array([0, 1]),
+        later=np.array([2, 2]),
+        w=np.array([1.0, 3.0]),
+        c=lambda z: float(np.mean(z[:2] > z[2])),
+    )
+    q = np.array([[1.0, 0.0, 8.0], [0.0, 1.0, 5.0], [0.0, 0.0, 2.0]])
+    first, second = moments(ps, q[:, :2])
+    np.testing.assert_allclose(first, [0.25, 0.75])
+    np.testing.assert_allclose(second, np.diag([0.25, 0.75]))
+    b = np.array([2.0, 1.0, 0.0])
+    fit = dict(
+        stability=b.tolist(), base_coefficients=[4.0, 5.0, 6.0], constraint={"achieved": 1.0}
+    )
+    info = fit_spread(ps, q, np.eye(3), np.diag([0.15, 0.1, 0.01]), np.array([1.0, 1.0, 0.01]), b)
+    assert info["after"]["objective"] < info["before"]["objective"]
+    assert info["factors"][2] == 0
+    with pytest.raises(ValueError):
+        apply_spread(fit, dict(info, factors=[1.0, 1.0, 1.0]))
+    apply_spread(fit, info)
+    np.testing.assert_allclose(fit["coefficients"], np.array([4.0, 5.0, 6.0]) * info["factors"])
+    with pytest.raises(ValueError):
+        apply_spread(fit, info)
+
+
 def test_years_fit_rebuilds_the_age_reference_for_each_candidate():
     import pandas as pd
 
@@ -181,11 +231,11 @@ def test_partial_reference_preserves_participant_mass_and_exact_half():
 @pytest.mark.parametrize("side", SIDES)
 def test_partial_score_averages_possible_contributions(side):
     model = instrument(side)
-    # Grip contributes directly only in women. Compute the other terms independently
+    # Grip contributes directly in both clocks. Compute the other terms independently
     # of the calculator's conditional solver and its uncertainty simulations.
     value = example(model)["grip"]
     result = score(model, {"grip": value})
-    assert result["profiles"] > 0 and result["known"] == int(side == "women")
+    assert result["profiles"] > 0 and result["known"] == 1
     assert result["year_range"][0] < result["years"] < result["year_range"][1]
     assert result["score_range"][0] < result["score"] < result["score_range"][1]
     assert result == score(model, {"grip": value}, draws=100)
@@ -220,14 +270,14 @@ def test_single_formula_for_partial_and_full_records(sex, side):
     assert panel["ids"] == [t["metric"] for t in model["terms"]]
     full = score(model, row)
     assert full["known"] == len(panel["scored"]) and full["sd"] == 0
-    assert len(panel["score_fields"]) == (36 if sex == 1 else 42)
+    assert len(panel["score_fields"]) == (40 if sex == 1 else 43)
     direct = score(model, {k: row[k] for k in panel["score_fields"]})
     assert direct["years"] == full["years"] and direct["sd"] == 0
     assert direct["score"] == full["score"]
     assert panel["scored"] == [t["metric"] for t in model["terms"] if t["final_coefficient"] > 0]
     assert sum(full["contributions"]) == pytest.approx(full["score"])
     part = score(model, {"grip": row["grip"]}, draws=512)
-    assert part["known"] == int(sex == 2) and part["sd"] > 0
+    assert part["known"] == 1 and part["sd"] > 0
     i = panel["ids"].index(53)
     assert part["contributions"][i] == full["contributions"][i]
     t = model["terms"][i]
@@ -277,6 +327,17 @@ def test_coverage_accounts_for_every_person_and_input(side):
     assert (people.adjusted + people.fallback + people.unnecessary == people.people).all()
 
 
+def test_curve_pages_keep_every_term_and_balance_final_rows():
+    from paper.active_paper import curve_pages
+
+    for total in range(1, 100):
+        batches = list(curve_pages(total))
+        assert [i for start, end in batches for i in range(start, end)] == list(range(total))
+        heights = [(end - start + 1) // 2 for start, end in batches]
+        assert max(heights) <= 5 and max(heights) - min(heights) <= 1
+        assert all(start % 2 == 0 for start, _ in batches)
+
+
 def test_reader_follows_the_same_comparison_as_the_equations():
     from paper.calculator import payload
     from paper.combined_chapters import chapters
@@ -292,12 +353,13 @@ def test_reader_follows_the_same_comparison_as_the_equations():
     assert all(2719 not in c.terms_by_id and "tg" not in c.fields for c in s.clocks)
     assert "serum_tg" in s.w.fields
     assert sum(np.sum(np.triu(c.overlap_counts == 0, 1)) for c in s.clocks) == 14
-    assert len(STAGES) == 23
-    assert [slug for _, slug in STAGES[20:]] == ["risk-curves", "performance", "years"]
-    assert "docs/panel.md" not in pages and "docs/assets/step-24.svg" not in pages
+    assert len(STAGES) == 24
+    assert [slug for _, slug in STAGES[20:]] == ["influence", "risk-curves", "performance", "years"]
+    assert "docs/panel.md" not in pages and "docs/assets/step-24.svg" in pages
     assert "panel.md" not in doc and all("panel.md" not in page for page in pages.values())
     assert "(stability.md)" in pages["docs/ranking.md"]
-    assert "(risk-curves.md)" in pages["docs/stability.md"]
+    assert "(influence.md)" in pages["docs/stability.md"]
+    assert "(risk-curves.md)" in pages["docs/influence.md"]
     assert "(stability.md)" in pages["docs/finalists.md"]
     assert "## Painful losses" in pages["docs/finalists.md"]
     assert (
@@ -307,10 +369,28 @@ def test_reader_follows_the_same_comparison_as_the_equations():
     assert "#step-15/kept) remain." in doc
     assert doc.count("If your health hasn’t changed, your biological age shouldn’t either.") == 1
     assert "the same test twice. [103 biomarkers](" in doc
-    assert s.finalists["count"] == [36, 43, 54]
+    assert s.step15["count"] == [44, 45, 54]
+    assert s.finalists["count"] == [41, 45, 53]
+    assert s.finalists["spread_zero"] == [[101, 1], [114, 1], [131, 1]]
+    assert sorted(s.finalists["pairs"] + s.finalists["spread_zero"]) == s.step15["pairs"]
+    assert (
+        "21. [Distribute influence across biomarkers](docs/influence.md)<br>We want the clock to reflect your overall health without any single measurement having disproportionate influence. [53 biomarkers]("
+        in doc
+    )
+    assert "#step-21/kept) remain." in doc
+    for slug in ("influence", "finalists"):
+        for side, c in zip(SIDES, s.clocks, strict=True):
+            assert (
+                f"[{len(c.direct)} for {side}]({SITE}#step-21/kept?sex={side})"
+                in pages[f"docs/{slug}.md"]
+            )
     for c in s.clocks:
         for metric in ("original", "optimized"):
-            assert f"{c.constraint[metric]:.2f} yr" in pages["docs/assets/step-20.svg"]
+            assert f"{np.sqrt(2 * c.constraint[metric]):.3f}" in pages["docs/assets/step-20.svg"]
+        for key in ("before", "after"):
+            assert (
+                f"{c.terms_by_id[132]['influence_' + key]:.3f}" in pages["docs/assets/step-21.svg"]
+            )
     assert "%" not in pages["docs/assets/step-20.svg"]
     assert "50%" in pages["docs/assets/step-16.svg"]
     assert "Reading order" not in pages["docs/full-results.md"]
@@ -322,7 +402,8 @@ def test_reader_follows_the_same_comparison_as_the_equations():
         body = pages[f"docs/{slug}.md"]
         assert body.startswith("# " + title + "\n")
         assert f"assets/step-{i}.svg" in body
-        assert f"{i}. [{title}](docs/{slug}.md)\n" in doc
+        suffix = "<br>" if i == 21 else "\n"
+        assert f"{i}. [{title}](docs/{slug}.md){suffix}" in doc
     assert {i for i, _ in METHODS} == {1, 3, 4, 12, 15, 16, 17, 18, 19}
     for name, *values in s.methods():
         assert name in pages["docs/model.md"]
@@ -349,13 +430,13 @@ def test_reader_follows_the_same_comparison_as_the_equations():
         assert tools == sorted(tools, key=order.index)
         icons = dict(zip(keys, tools, strict=True))
         assert icons["hip"] == "📏" and icons["triceps"] == "🗜️"
-        assert ("arm" in icons) == (clock.side == "women")
+        assert "arm" in icons
         assert icons["urine_albumin"] == icons["urine_creatinine"] == "🧪"
         assert "Mid-arm muscle circumference" not in display
-        assert ("skinfold-corrected" in equation) == (clock.side == "women")
-        # Keep both the score benchmark and the new years fit at full precision.
+        assert "skinfold-corrected" in equation
+        # Keep both the score benchmark and the influence fit at full precision.
         digest = hashlib.sha256(
-            np.asarray(clock.constraint["score_weights"], dtype="<f8").tobytes()
+            np.asarray([t["stability_factor"] for t in clock.terms], dtype="<f8").tobytes()
         ).hexdigest()
         assert (
             digest
@@ -365,20 +446,25 @@ def test_reader_follows_the_same_comparison_as_the_equations():
             }[clock.side]
         )
         current = hashlib.sha256(
-            np.asarray([t["stability_factor"] for t in clock.terms], dtype="<f8").tobytes()
+            np.asarray([t["spread_factor"] for t in clock.terms], dtype="<f8").tobytes()
         ).hexdigest()
         assert (
             current
             == {
-                "men": "11003b59a323a3c6c7fe5ba050be1148e8e773ccbe390714a6eb1644eefce565",
-                "women": "68d838e338477f353dc7554cd54b89c3a147933e16a7debbd4a0decf963b8e01",
+                "men": "d7f1e4c327b4203df03be2fc2bb551279b1bf0c23a88e871e48709f1262a2d73",
+                "women": "d1226d145eb354243405b7f962b5b14fa5e306857adb4e0ccbad0cf88f20786f",
             }[clock.side]
         )
         limits = clock.constraint
-        assert limits["achieved"] >= limits["target"] == limits["score_constraint"]["achieved"]
-        assert limits["spread"] >= limits["spread_target"]
+        assert limits["achieved"] >= limits["target"]
+        start, end = clock.spread["before"], clock.spread["after"]
+        assert start["c_index"] == limits["achieved"]
+        assert end["objective"] < start["objective"]
+        assert end["movement"] <= start["movement"] + 1e-9
+        assert end["signed_gap"] >= start["signed_gap"] - 1e-9
+        assert end["c_index"] < start["c_index"]
         assert limits["optimized"] < limits["original"]
-        assert clock.perf["audit"]["complete"] == (35 if clock.side == "men" else 0)
+        assert clock.perf["audit"]["complete"] == 0
         assert clock.visits["blood"]["n"] == (175 if clock.side == "men" else 209)
         assert (
             clock.visits["timing"]["early"]["n"] + clock.visits["timing"]["late"]["n"]
@@ -396,7 +482,7 @@ def test_default_command_scores_a_partial_record(tmp_path):
         [sys.executable, "-m", "lwc.score", "--sex", "men", "--input", str(path)], text=True
     )
     result = json.loads(output)
-    assert result["known"] == 0 and result["sd"] > 0
+    assert result["known"] == 2 and result["sd"] > 0
     expected = score(instrument("men"), profile)
     assert result["score"] == pytest.approx(expected["score"])
     assert result["years"] == pytest.approx(expected["years"])

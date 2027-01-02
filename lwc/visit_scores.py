@@ -136,7 +136,7 @@ def run(db, out, sex):
     data = read_json(out / f"fit-{sex}.json")
     people, visits = prepare(out, sex, p, v, keys, data)
     frame, q = mortality(out, sex, p, v, keys, data)
-    fit_files(out, sex, frame, q, people, visits, p)
+    fit_files(out, sex, frame, q, people, visits, p, v)
 
 
 if __name__ == "__main__":

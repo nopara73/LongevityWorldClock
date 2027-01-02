@@ -126,7 +126,7 @@ def validate_panel(p, v, keys, out, sex, stages=("later", "audit")):
             rms=np.sqrt((q * q).mean(1)),
             discount=q @ discount,
             individual=q @ fit["individual_coefficients"],
-            score_stability=(q * fit["base_coefficients"]) @ fit["constraint"]["score_weights"],
+            score_stability=(q * fit["base_coefficients"]) @ fit["stability"],
             overlap=q @ fit["base_coefficients"],
             baseline=published(
                 previous, v.reindex(index=g.index, columns=previous_keys).to_numpy()

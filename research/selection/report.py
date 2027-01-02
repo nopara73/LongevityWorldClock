@@ -542,7 +542,7 @@ def report(data):
         lines.extend(
             [
                 "",
-                f"[Step 15 · Biomarkers with nonzero weight]({SITE}#step-15/kept) · [Whole-clock repeatability](../../docs/stability.md)",
+                f"[Step 15 · Repeatability]({SITE}#step-15/kept) · [Step 21 · Final biomarkers]({SITE}#step-21/kept) · [How we distribute influence](../../docs/influence.md)",
             ]
         )
     pages = {

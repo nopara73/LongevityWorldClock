@@ -25,7 +25,8 @@ const fmt = (x) =>
           });
 const range = ([a, b]) => (fmt(a) === fmt(b) ? fmt(a) : fmt(a) + "–" + fmt(b));
 const stage = (a) => {
-    if (a.stage > study.guide.steps.length) return "Retained";
+    if (isFinalist(a.stage)) return "Retained";
+    if (a.stage === 21) return "21 · Zero weight";
     if (a.stage === 15) return "15 · Zero weight";
     if (a.stage === 14) return a.review === "unavailable" ? "14 · Unstable fit" : "14 · Conflict";
     if (a.stage === 13) return a.q == null ? "13 · No test" : "13 · Insufficient evidence";
@@ -71,7 +72,7 @@ function explain(a) {
     if (a.stage <= 12) return "";
     const evidence = a.evidence || [];
     const cited = evidence.filter((row) => row.focus);
-    let s = (a.stage>=15 && guide.steps.length===15 ? "<p><b>Step 15</b> · "+exitReason(a)+"</p>" : "")+"<p>" + esc(a.reason) + "</p>";
+    let s = (a.stage>=15 && guide.steps.length===15 ? "<p><b>Step "+(a.stage===15?15:21)+"</b> · "+exitReason(a)+"</p>" : "")+"<p>" + esc(a.reason) + "</p>";
     if (a.repeat) s += "<p><b>Independent repeat · " + glossary[a.repeat] + "</b></p>";
     if (cited.length)
         s +=
@@ -151,7 +152,7 @@ function panel(a, sex) {
             : range(a.best)
         : "";
     return `<section class="panel ${sex ? "women" : ""}" data-sex="${sex}">
- <div class="caption"><h3 class="sex">${sex ? "Women" : "Men"}</h3><span class="tag ${a.stage > study.guide.steps.length ? "" : a.stage === 14 ? "out" : "mid"}">${stage(a)}</span></div>
+ <div class="caption"><h3 class="sex">${sex ? "Women" : "Men"}</h3><span class="tag ${isFinalist(a.stage) ? "" : a.stage === 14 ? "out" : "mid"}">${stage(a)}</span></div>
  ${
      a.gap
          ? '<p class="gap">' + esc(a.gap) + "</p>"
@@ -316,7 +317,7 @@ function display() {
     const items = study.items.filter((r) => {
         if (single) return r.k === single;
         const subset = sex ? [r.sexes[sex - 1]] : r.sexes;
-        const yes = subset.some((a) => a.stage > guide.steps.length);
+        const yes = subset.some((a) => isFinalist(a.stage));
         const change = subset.some(
             (a) => a.prior || study.newly.some(([k, s]) => k === r.k && r.sexes[s - 1] === a),
         );
@@ -327,6 +328,8 @@ function display() {
             (mode.subset === "linked" && subset.some((a) => a.stage >= 12)) ||
             (mode.subset === "in" && yes) ||
             (mode.subset === "eligible" && subset.some((a)=>a.stage>=15)) ||
+            (mode.subset === "stable" && subset.some((a)=>a.stage>15)) ||
+            (mode.subset === "spreadZero" && subset.some((a)=>a.stage===21)) ||
             (mode.subset === "zero" && subset.some((a)=>a.stage===15)) ||
             (mode.subset === "association" && associated) ||
             (mode.subset === "retested" && subset.some((a) => a.stage >= 13)) ||
@@ -363,7 +366,9 @@ const routes = {
     "step-14/combined": "combined",
     "step-14/inputs": "inputs",
     "step-14/kept": study.guide.steps.length===15 ? "eligible" : "in",
-    "step-15/kept": "in",
+    "step-15/kept": "stable",
+    "step-21/kept": "in",
+    "step-21/lost": "spreadZero",
     "step-15/lost":"zero",
     hazards: "retested",
 };
@@ -430,33 +435,28 @@ const sectionTitle = el("page-title").textContent;
 const guide = study.guide;
 const sourceFor = new Map(guide.raw.map(([id, , domain]) => [id, domain]));
 const stepLink = (i) => (i === 1 ? "#inventory/individual" : "#step-" + i + "/kept");
-const chapter = (i) => repo + "docs/" + guide.steps[i - 1][1] + ".md";
+const stepInfo = (i) => (i === 21 ? guide.influence : guide.steps[i - 1]);
+const chapter = (i) => repo + "docs/" + stepInfo(i)[1] + ".md";
 const num = (n) => n.toLocaleString("en-US");
 
 function contents() {
     let html =
         '<div class="gintro">Select a title to read the chapter or a count to explore the measurements that remain.</div>';
+    function row(i, title, count) {
+        return `<div class="gline"><a class="label" href="${chapter(i)}"><small>${String(i).padStart(2,"0")}</small>${esc(title)}</a><a class="total" href="${stepLink(i)}">${num(count)}<span>→</span></a></div>`;
+    }
     guide.steps.forEach(([title, , count, group], j) => {
         if (group) html += (j ? "</div>" : "") + "<h2>" + esc(group) + '</h2><div class="panelbox">';
-        html +=
-            '<div class="gline"><a class="label" href="' +
-            chapter(j + 1) +
-            '"><small>' +
-            String(j + 1).padStart(2, "0") +
-            "</small>" +
-            esc(title) +
-            '</a><a class="total" href="' +
-            stepLink(j + 1) +
-            '">' +
-            num(count) +
-            "<span>→</span></a></div>";
+        html += row(j + 1, title, count);
     });
-    el("guide").innerHTML =
-        html +
-        "</div><h2>How do we build the clock?</h2>" +
-        '<div class="panelbox">' + (study.chapters || []).map(([title,slug],i) =>
-        '<a class="gline" href="' + repo + 'docs/' + slug + '.md"><div class="gtext">' +
-        (i+guide.steps.length+1) + '. ' + esc(title) + '</div><span>↗</span></a>').join('') +
+    html += '</div><h2>How do we build the clock?</h2><div class="panelbox">';
+    (study.chapters || []).forEach(([title, slug], j) => {
+        const i = j + guide.steps.length + 1;
+        html += slug === "influence"
+            ? row(i, title, n)
+            : `<a class="gline" href="${repo}docs/${slug}.md"><div class="label"><small>${i}</small>${esc(title)}</div><span>↗</span></a>`;
+    });
+    el("guide").innerHTML = html +
         '<a class="gline" href="https://nopara73.github.io/LongevityWorldClock/">Open calculator ↗</a></div>';
 }
 
@@ -622,7 +622,7 @@ function navigate() {
     el("guide").hidden = !(extra || list || raw || path === "steps");
     el("journey").hidden = !k;
     el("filters").hidden = el("atlas").hidden = !curves;
-    el("stats").hidden = !(path === "steps" || path === "step-"+guide.steps.length+"/kept");
+    el("stats").hidden = !(path === "steps" || path === "step-"+(guide.influence?21:guide.steps.length)+"/kept");
     el("describe").textContent = list ? "Step " + i + " of " + guide.steps.length : "";
     for (const a of document.querySelectorAll("nav a")) {
         if (a.hash === "#" + path || (home && a.id === "back")) a.setAttribute("aria-current", "page");

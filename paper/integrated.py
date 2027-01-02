@@ -98,10 +98,14 @@ def pages(info, s, old, data):
         **appendices(s, data),
         **{"research/selection/" + k: v for k, v in report.report(data).items()},
     }
-    n = s.finalists["count"][2]
+    n = s.step15["count"][2]
     line = f"15. [{STAGES[14][0]}](docs/finalists.md)<br>If your health hasn’t changed, your biological age shouldn’t either. [{n} biomarkers]({guide.SITE}#step-15/kept) remain."
     assert (
         line in files["README.md"].splitlines() and "(stability.md)" in files["docs/finalists.md"]
+    )
+    assert (
+        f"{s.finalists['count'][2]} biomarkers]({guide.SITE}#step-21/kept) remain."
+        in files["README.md"]
     )
     assert files["docs/stability.md"].startswith("# " + STAGES[19][0])
     for path, body in files.items():
@@ -124,28 +128,42 @@ def with_finalists(data, s):
     from lwc.inputs import ingredients
 
     rows = copier.deepcopy(data["items"])
-    kept = []
-    zero = []
+    kept, zero, spread_zero = [], [], []
     for r in rows:
         for i, (a, c) in enumerate(zip(r["sexes"], s.clocks, strict=True), 1):
             if a["stage"] != 15:
                 continue
             t = c.terms_by_id[r["k"]]
             a["coefficient"] = t["final_coefficient"]
+            if t["stability_factor"]:
+                a["influence"] = [t["influence_before"], t["influence_after"]]
             a["uses"] = bool(set(ingredients(r["k"])) & set(c.direct_fields))
-            if a["coefficient"] > 0:
-                kept.append([r["k"], i])
-                a["stage"] = 16
-            else:
+            if t["stability_factor"] == 0:
                 zero.append([r["k"], i])
-    if sorted(kept) != s.finalists["pairs"] or sorted(zero) != s.finalists["zero"]:
+            elif a["coefficient"] == 0:
+                spread_zero.append([r["k"], i])
+                a["stage"] = 21
+            else:
+                kept.append([r["k"], i])
+                a["stage"] = 22
+    if (
+        sorted(kept) != s.finalists["pairs"]
+        or sorted(zero) != s.step15["zero"]
+        or sorted(spread_zero) != s.finalists["spread_zero"]
+    ):
         raise ValueError("Reader and exact score terms differ")
-    counts = s.finalists["count"]
+    counts = s.step15["count"]
     guide_data = dict(
-        data["guide"], steps=[*data["guide"]["steps"], [*STAGES[14], counts[2], None]]
+        data["guide"],
+        steps=[*data["guide"]["steps"], [*STAGES[14], counts[2], None]],
+        influence=STAGES[20],
     )
     return dict(
-        data, guide=guide_data, items=rows, counts=[*data["counts"], counts], chapters=STAGES[15:]
+        data,
+        guide=guide_data,
+        items=rows,
+        counts=[*data["counts"], counts, s.finalists["count"]],
+        chapters=STAGES[15:],
     )
 
 

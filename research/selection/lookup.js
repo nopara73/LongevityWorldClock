@@ -254,8 +254,11 @@ function stops(id) {
     if (rawIndex.get(+k)[5].length === 1) return stops("m" + rawIndex.get(+k)[5][0]);
     return [rawIndex.get(+k)[5].length || refs.length ? -1 : 2];
 }
+function isFinalist(s) {
+    return s === (guide.influence ? 22 : guide.steps.length + 1);
+}
 function outcome(s) {
-    return s === guide.steps.length + 1
+    return isFinalist(s)
         ? "Finalist"
         : s === 0
           ? "Mixed decisions"
@@ -359,10 +362,14 @@ function exitReason(a) {
                     .slice(0, 1),
             ])
         );
-    if (guide.steps.length===15 && a.stage>=15)
-        return a.stage===16
-            ? "The clock uses this curve with a coefficient of " + fmt(a.coefficient) + "."
-            : "Optimizing repeatability in years gave this curve zero weight. " + (a.uses ? "An input still contributes to another term." : "The reading can help estimate missing results.");
+    if (guide.influence && a.stage >= 15) {
+        if (isFinalist(a.stage))
+            return "The clock uses this curve with a coefficient of " + fmt(a.coefficient) + ".";
+        return (a.stage === 21
+            ? "It passed repeatability. Distributing influence across biomarkers gave this curve zero weight."
+            : "The repeatability fit gave this curve zero weight.") +
+            (a.uses ? " An input still contributes to another term." : " The reading can help estimate missing results.");
+    }
     if (a.stage === 15)
         return (
             "Passed all 14 steps" +
@@ -371,10 +378,14 @@ function exitReason(a) {
         );
     throw new Error("Unexpected decision");
 }
+function influenceDetail(a) {
+    const [before, after] = a.influence;
+    return `Average gap · ${fmt(before)} → <b>${fmt(after)}</b> of the whole-score RMS gap.`;
+}
 function rail(stop, label) {
-    return `<div class="rail">${label ? `<span>${label}</span>` : ""}${guide.steps
+    return `<div class="rail">${label ? `<span>${label}</span>` : ""}${(guide.influence ? [...guide.steps, guide.influence] : guide.steps)
         .map(([name], j) => {
-            const step = j + 1,
+            const step = j === 15 ? 21 : j + 1,
                 active = step <= stop;
             return `<button class="${step < stop ? "ok" : step === stop ? "stop" : ""}" data-step="${step}" ${active ? "" : "disabled"} title="Step ${step} · ${esc(name)}" aria-label="${label} Step ${step} · ${esc(name)} · ${step < stop ? "Passed" : step === stop ? "Excluded" : "Not reached"}">${step}</button>`;
         })
@@ -389,7 +400,7 @@ function journey(k) {
         ? r.sexes
               .map(
                   (a, i) =>
-                      `<div class="finding"><b class="${a.stage > guide.steps.length ? "good" : ""}">${i ? "Women" : "Men"} · ${outcome(a.stage)}${a.stage > guide.steps.length ? "" : " · " + shortSteps[a.stage]}</b><div>${exitReason(a)}</div></div>`,
+                      `<div class="finding"><b class="${isFinalist(a.stage) ? "good" : ""}">${i ? "Women" : "Men"} · ${outcome(a.stage)}${isFinalist(a.stage) ? "" : " · " + (a.stage===21 ? "Influence" : shortSteps[a.stage])}</b><div>${exitReason(a)}</div></div>`,
               )
               .join("")
         : `<div class="finding"><b>${outcome(result[0])} · ${shortSteps[result[0]]}</b><div>${noteHTML(trail.at(-1))}</div></div>`;
@@ -418,18 +429,20 @@ function journey(k) {
                             const msg =
                                 a.stage < j
                                     ? "Didn’t reach this step."
-                                    : a.stage === j
-                                      ? exitReason(a)
-                                      : j === 12
-                                        ? num(a.pairs) + " retest pairs." + (a.parts.length ? " Retests also available for " + esc(a.parts.join(", ")) + "." : "")
-                                        : j === 13
-                                          ? "Adjusted p = " + fmt(a.q) + " after testing multiple biomarkers."
-                                          : j===15 ? exitReason(a) : esc(a.reason);
+                                    : j === 21
+                                      ? influenceDetail(a)
+                                      : a.stage === j
+                                        ? exitReason(a)
+                                        : j === 12
+                                          ? num(a.pairs) + " retest pairs." + (a.parts.length ? " Retests also available for " + esc(a.parts.join(", ")) + "." : "")
+                                          : j === 13
+                                            ? "Adjusted p = " + fmt(a.q) + " after testing multiple biomarkers."
+                                            : j === 15 ? "Passed the repeatability fit." : esc(a.reason);
                             if (sharedRetest && i) return "";
                             return `<div><strong>${sharedRetest ? "Retest data" : i ? "Women" : "Men"}</strong> · ${msg}</div>`;
                         })
                         .join("");
-        detail.innerHTML = `<a href="${chapter(j)}" target="_blank" rel="noreferrer">${j}. ${esc(guide.steps[j - 1][0])} ↗</a><div>${text}</div>`;
+        detail.innerHTML = `<a href="${chapter(j)}" target="_blank" rel="noreferrer">${j}. ${esc(stepInfo(j)[0])} ↗</a><div>${text}</div>`;
         detail.scrollIntoView({ block: "nearest" });
     };
 }

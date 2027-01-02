@@ -56,7 +56,7 @@ def scales(root, p, s, fit, w, names):
         f = f.sort_values(["age", "score"], kind="stable")
         ref = Reference.fit(f, draws[people.index.get_indexer(f.index)])
         scale = ref.export()
-        if name == "Years":
+        if name == "Spread":
             expected = Scale(**read_json(out / f"reference-{s}.json")["scale"])
             np.testing.assert_allclose(scale.slope, expected.slope, atol=1e-11)
             pts = np.r_[np.percentile(draws, np.linspace(0, 100, 1001)), 0.0, draws.max() * 1.5]
@@ -172,13 +172,13 @@ def run(db, out, s):
 
     fit = read_json(out / f"fit-{s}.json")
     p, v, keys = records(db, s)
-    names = ["Base", "Individual", "C", "Years"]
+    names = ["Base", "Individual", "C", "Spread"]
     w = np.array(
         [
             np.ones(len(keys)),
             np.array(fit["individual_coefficients"]) / fit["base_coefficients"],
-            fit["constraint"]["score_weights"],
             fit["stability"],
+            fit["spread"]["factors"],
         ]
     )
     assert fit["metrics"] == keys

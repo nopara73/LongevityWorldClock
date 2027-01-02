@@ -1,6 +1,6 @@
 # Combining the mortality curves
 
-Both equations use **calibration, a redundancy discount and repeatability weights in biological years**. [Compare the scores](../../docs/model.md) · [Reproduce the scores](reproduce.md)
+Both equations use **calibration, an overlap discount, repeatability optimization and distributed influence**. [Compare the scores](../../docs/model.md) · [Reproduce the scores](reproduce.md)
 
 ### Put the curves on a common scale
 
@@ -33,17 +33,21 @@ $$
 
 First find a score benchmark that minimizes the ratio of mean squared change between visits to twice the variance across both visits, while matching or improving the individual benchmark’s development C-index. Keep weights nonnegative with mean one. Keep the denominator over all eligible curves.
 
-For each new set of weights, compute a development age map from the research profiles. Score each visit independently using the same available tests. Convert each possible profile separately and average those ages. Call the two ages for participant $j$ $A_j$ and $B_j$. The final [years fit](../../lwc/year_stability.py) minimizes
+The [positive terms](finalists.json) in this benchmark give the lists at Step 15. We score each visit separately from the same available tests.
+
+### Distribute influence across biomarkers
+
+For each positive term take the mean absolute gap $G_i$ in its contribution to $S_0$ across every pair of people with a development measurement. Include values calculated from measured inputs. Use the same age-adjusted mortality comparisons as Step 20 to compute the vector of mean signed gaps $L$ and uncentered second moment $M$, including expected missing contributions. Let $V$ be the pooled visit covariance of the contributions and $N$ half the mean outer product of changes. Put $b_0=b/\sqrt{b^\top M b}$. [Step 21](../../docs/influence.md) solves
 
 $$
-\sqrt{\frac{1}{n}\sum_j(A_j-B_j)^2}.
+\min_{a\ge0}\sum_i (G_i a_i)^2,\qquad
+a^\top M a=1,\quad L^\top a\ge L^\top b_0,\quad
+\frac{a^\top N a}{a^\top V a}\le \frac{b^\top N b}{b^\top V b}.
 $$
 
-Require at least the score benchmark’s achieved mortality C-index on the same development pairs. To preserve variation between people, also require at least its population standard deviation of $(A_j+B_j)/2$ across participants. The [training comparison](../../docs/fitting.md#two-safeguards) excludes the internal test and later surveys from both the fit and the age map. After fixing the weights, rebuild the ordinary age reference using the full eligible sample. Score a single visit without any prior reading.
+This preserves the standardized signed gap and repeatability on development records. The C-index can change. [Full calculation](../../docs/fitting.md#distributing-influence)
 
-The [positive terms](finalists.json) give the lists at Step 15. A zero factor removes a direct contribution. The measurement can still help estimate missing readings.
-
-The [recorded weights](weights.json) include calibration, the normalized discount and the stability factor. See [paired differences and confidence intervals](../../docs/full-results.md) and the full training and fold counts for [men](calibration-men.json) and [women](calibration-women.json).
+Restore Step 20 zeros and rescale $a$ to mean one over the original panel. Substitute $a_i$ for $b_i$ in the equation above. The [recorded weights](weights.json) distinguish the two factors. A zero factor removes a direct contribution. The measurement can still help predict missing readings. See [paired differences and confidence intervals](../../docs/full-results.md) and the full training and fold counts for [men](calibration-men.json) and [women](calibration-women.json).
 
 ### Score a partial record
 

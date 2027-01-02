@@ -20,18 +20,26 @@ if (process.argv[2]) {
     assert.equal(guide.steps.length, 15);
     assert.equal(guide.steps[14][1], "finalists");
     assert.equal(study.chapters[4][1], "stability");
-    assert.equal(study.chapters.length, 8);
+    assert.equal(study.chapters.length, 9);
+    assert.equal(study.chapters[5][1], "influence");
+    assert.deepEqual(study.counts.at(-2), final.repeatability.count);
     assert.deepEqual(study.counts.at(-1), final.count);
-    for (const [stage, entries] of [[16, final.pairs], [15, final.zero]]) {
+    for (const [stage, entries] of [[22, final.pairs], [21, final.spread_zero], [15, final.repeatability.zero]]) {
         const actual = study.items.flatMap(({k, sexes}) =>
             sexes.flatMap((s, i) => s.stage === stage ? [[k, i + 1]] : []));
         assert.deepEqual(actual.sort((a,b) => a[0]-b[0] || a[1]-b[1]), entries);
         for (const [k, sex] of entries) {
             assert.equal(scope.stops("m"+k)[sex-1], stage);
-            assert.equal(scope.index.get(k).sexes[sex-1].coefficient > 0, stage === 16);
+            const a = scope.index.get(k).sexes[sex-1];
+            assert.equal(a.coefficient > 0, stage === 22);
+            assert.equal(scope.isFinalist(stage), stage === 22);
+            if (stage !== 15) {
+                assert(a.influence[0] > 0);
+                assert.equal(a.influence[1] > 0, stage === 22);
+            }
         }
     }
-    assert.match(html, /#step-15\/kept">Finalists/);
+    assert.match(html, /#step-21\/kept">Finalists/);
 }
 for (const [term, key] of Object.entries({
     ApoB: 98,

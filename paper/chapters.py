@@ -109,7 +109,7 @@ For [red cell distribution width]({site}#m106), {rdw["n"]:,} people in NHANES II
 
 [Combined grip strength]({site}#m7074) adds the best effort of each hand. We need repeat measurements of both hands to check how much each hand and their sum changed. Two studies supplied {hands["n"]} such pairs, all 3–14 days apart.
 
-At this step we ask whether comparable retests exist for the biomarker and every input. At [Step 20](stability.md) we use the changes between visits to find weights that keep biological age steady.
+At this step we ask whether comparable retests exist for the biomarker and every input. At [Step 20](stability.md) we use the changes between visits to find weights that keep the mortality score steady.
 
 **[{total} biomarkers]({site}#step-12/kept) remain**, {a} for men and {b} for women. [All retest counts and gaps]({decisions}#step-12-retests) · [Timing and sources](../research/selection/methods.md#repeatability)
 

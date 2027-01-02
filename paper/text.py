@@ -154,7 +154,7 @@ def readme(info, study, *, guide_site=None, steps_list=STEPS):
             descriptions[14],
             descriptions[12],
         )
-    if guide_site and len(steps_list) == 23:
+    if guide_site and len(steps_list) == 24:
         descriptions[15] = descriptions[12]
         descriptions[12] = (
             "To find out how much a reading varies from day to day, "
@@ -171,7 +171,12 @@ def readme(info, study, *, guide_site=None, steps_list=STEPS):
         )
     from .steps import CLOCK_GROUPS
 
-    groups = CLOCK_GROUPS if len(steps_list) == 23 else GROUPS
+    if len(steps_list) == 24:
+        steps[20] += (
+            "<br>We want the clock to reflect your overall health without any single measurement having disproportionate influence. "
+            f"[{study.finalists['count'][2]:,} biomarkers]({route('step-21/kept')}) remain."
+        )
+    groups = CLOCK_GROUPS if len(steps_list) == 24 else GROUPS
     for first, end in zip(groups, [*list(groups)[1:], len(steps) + 1], strict=True):
         parts.append("### " + groups[first])
         parts.append("\n".join(steps[first - 1 : end - 1]))
@@ -211,7 +216,7 @@ def selection_readme(original, result, site, study):
     pos = lines.index("### " + GROUPS[NUMBER["model"]]) + 2
     if lines[pos].startswith(("Both clocks require", "The equations above and Steps 15–")):
         del lines[pos : pos + 2]
-    if _last_step(original) == 23:
+    if _last_step(original) in (23, 24):
         pos = next(i for i, line in enumerate(lines) if line.startswith("15. ["))
     if not lines[pos].startswith("15. ["):
         raise ValueError("Check the boundary between screening and clock fitting")

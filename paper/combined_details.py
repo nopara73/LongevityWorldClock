@@ -57,7 +57,8 @@ def appendices(s, data):
     def qualified(step, sex):
         return {k for k, i in groups[step] if i == sex}
 
-    groups[15] = set(map(tuple, s.finalists["pairs"]))
+    groups[15] = set(map(tuple, s.step15["pairs"]))
+    groups[21] = set(map(tuple, s.finalists["pairs"]))
     panel = {c.side: [t["metric"] for t in c.direct] for c in s.clocks}
 
     def link(route, label):
@@ -77,7 +78,9 @@ def appendices(s, data):
         k = i["k"]
         rows = []
         for sex in (1, 2):
-            stop = next((step for step in range(11, 16) if (k, sex) not in groups[step]), None)
+            stop = next(
+                (step for step in (11, 12, 13, 14, 15, 21) if (k, sex) not in groups[step]), None
+            )
             rows.append(f"Step {stop}" if stop else "In the equation")
         evidence.append([link(f"test/{k}", cat["metrics"][k]["name"]), *rows])
     assert {i["k"] for i in data["items"]} == {k for k, _ in groups[11]}
@@ -86,7 +89,7 @@ def appendices(s, data):
 
 Each row has mortality data for at least one sex. The table shows the first step each biomarker failed. Open its name for the evidence. A reading may also enter as an ingredient without having its own curve.
 
-[11. Data](surveys.md) · [12. Repeatability](repeatability.md) · [13. Mortality](screen.md) · [14. Recommendations](direction.md) · [15. Clock repeatability](finalists.md) · [Input list](measurements.md)
+[11. Data](surveys.md) · [12. Repeatability](repeatability.md) · [13. Mortality](screen.md) · [14. Recommendations](direction.md) · [15. Clock repeatability](finalists.md) · [21. Influence](influence.md) · [Input list](measurements.md)
 
 """
         + table(["Biomarker", "Men", "Women"], evidence)

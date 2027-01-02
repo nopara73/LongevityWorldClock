@@ -48,6 +48,11 @@ def equation(out, sex, weights):
             repeatability=fit["repeatability"][i],
             individual_factor=fit["repeatability"][i] / fit["scale_r"],
             stability_factor=fit["stability"][i],
+            spread_factor=fit["spread"]["factors"][i],
+            gap_count=fit["spread"]["measured"][i],
+            mean_gap=fit["spread"]["measured_gaps"][i],
+            influence_before=fit["spread"]["before"]["influence"][i],
+            influence_after=fit["spread"]["after"]["influence"][i],
             retest_pairs=fit["retests"][i]["all"]["n"],
             final_coefficient=fit["coefficients"][i],
         )
@@ -173,15 +178,13 @@ def uncertainty(masks):
     return "\n".join(lines)
 
 
-def finalists(weights):
-    """Step 15 reports the original fit. It never feeds back into training."""
-    kept = []
-    omitted = []
+def panel(weights, key):
+    kept, omitted = [], []
     for sex, side in enumerate(SIDES, 1):
         for t in weights[side]:
-            if t["final_coefficient"] < 0 or not np.isfinite(t["final_coefficient"]):
+            if t[key] < 0 or not np.isfinite(t[key]):
                 raise ValueError("Invalid term weight")
-            rows = kept if t["final_coefficient"] > 0 else omitted
+            rows = kept if t[key] > 0 else omitted
             rows.append([t["metric"], sex])
     return dict(
         pairs=sorted(kept),
@@ -191,10 +194,20 @@ def finalists(weights):
     )
 
 
+def finalists(weights):
+    """Separate the Step 15 repeatability screen and the Step 21 final weights."""
+    earlier = panel(weights, "stability_factor")
+    final = panel(weights, "final_coefficient")
+    if any(p not in earlier["pairs"] for p in final["pairs"]):
+        raise ValueError("Step 21 reinstated an excluded term")
+    later = [p for p in earlier["pairs"] if p not in final["pairs"]]
+    return dict(**final, repeatability=earlier, spread_zero=later)
+
+
 def publish(out, *, equations_only=False):
     weights = read_json(BASELINE / "weights.json")
     weights["method"] = (
-        "Measured-pair calibration, overlap discount and constrained repeatability in years"
+        "Measured-pair calibration, overlap discount, score repeatability and distributed influence"
     )
     weights["sha256"] = {name: sha256(SEL / name) for name in weights["sha256"]}
     for sex in (1, 2):

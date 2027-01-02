@@ -31,11 +31,14 @@ def criteria(study, *, selection=False, finalists=None):
     if finalists is not None:
         from .composition import STAGES
 
-        men, women, total = finalists["count"]
+        men, women, total = finalists["repeatability"]["count"]
         name, slug = STAGES[14]
         rows[-1] += f"\n| [15. {name}]({slug}.md) | {men} | {women} | {total} |"
+        men, women, total = finalists["count"]
+        name, slug = STAGES[20]
+        rows[-1] += f"\n| [21. {name}]({slug}.md) | {men} | {women} | {total} |"
         rows.append(
-            "Step 15 lists the biomarkers that received positive weight when we optimized repeatability in years in [Step 20](stability.md). Every Step 14 survivor entered that calculation."
+            "Step 15 lists the biomarkers that received positive weight when we optimized score repeatability in [Step 20](stability.md). Every Step 14 survivor entered that calculation. Step 21 distributes influence among the terms that remain."
         )
     if selection:
         rows.append(
