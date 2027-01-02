@@ -28,7 +28,7 @@ METHODS = [
     (15, "Calibration alone"),
     (17, "Calibration and overlap discount"),
     (18, "Individual repeatability weights"),
-    (19, "Repeatability of mortality scores"),
+    (19, "Repeatability in years"),
     (16, "Distributed influence"),
 ]
 EXAMPLE = dict(
@@ -179,12 +179,14 @@ def validate(model, perf, calibration, comparison):
     assert np.isfinite(final).all() and final.min() >= 0 and not final[factors == 0].any()
     np.testing.assert_allclose(final.mean(), 1)
     assert spread["before"]["c_index"] == bounds["achieved"]
-    assert spread["after"]["signed_gap"] >= spread["before"]["signed_gap"] - 1e-9
-    assert spread["after"]["movement"] <= spread["before"]["movement"] + 1e-9
-    assert spread["after"]["objective"] <= spread["before"]["objective"] + 1e-9
-    np.testing.assert_allclose(
-        spread["before"]["movement"], np.sqrt(2 * bounds["optimized"]), rtol=0, atol=1e-11
-    )
+    assert bounds["target"] == bounds["score_constraint"]["achieved"]
+    assert bounds["spread"] >= bounds["spread_target"]
+    for field, benchmark in (("rms_years", "optimized"), ("between_years", "spread")):
+        np.testing.assert_allclose(spread["before"][field], bounds[benchmark], rtol=0, atol=1e-8)
+    assert spread["after"]["signed_gap"] >= spread["before"]["signed_gap"]
+    assert spread["after"]["rms_years"] <= spread["before"]["rms_years"]
+    assert spread["after"]["between_years"] >= spread["before"]["between_years"]
+    assert spread["after"]["objective"] <= spread["before"]["objective"]
     np.testing.assert_array_equal(final, [t["spread_factor"] for t in terms])
     np.testing.assert_array_equal(spread["measured_gaps"], [t["mean_gap"] for t in terms])
     assert np.all(np.array(spread["measured"]) >= model["measured"])
@@ -230,7 +232,7 @@ def validate(model, perf, calibration, comparison):
         assert all(a[k] == b[k] for k in ("n", "deaths", "pairs"))
         for method, label in [
             (16, "score"),
-            (19, "score_stability"),
+            (19, "year_stability"),
             (1, "mean"),
             (15, "calibrated"),
         ]:

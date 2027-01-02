@@ -367,7 +367,7 @@ function exitReason(a) {
             return "The clock uses this curve with a coefficient of " + fmt(a.coefficient) + ".";
         return (a.stage === 21
             ? "It passed repeatability. Distributing influence across biomarkers gave this curve zero weight."
-            : "The repeatability fit gave this curve zero weight.") +
+            : "When we optimized repeatability in biological years, this curve received zero weight.") +
             (a.uses ? " An input still contributes to another term." : " The reading can help estimate missing results.");
     }
     if (a.stage === 15)
@@ -437,7 +437,7 @@ function journey(k) {
                                           ? num(a.pairs) + " retest pairs." + (a.parts.length ? " Retests also available for " + esc(a.parts.join(", ")) + "." : "")
                                           : j === 13
                                             ? "Adjusted p = " + fmt(a.q) + " after testing multiple biomarkers."
-                                            : j === 15 ? "Passed the repeatability fit." : esc(a.reason);
+                                            : j === 15 ? "Kept a positive weight for repeatability in biological years." : esc(a.reason);
                             if (sharedRetest && i) return "";
                             return `<div><strong>${sharedRetest ? "Retest data" : i ? "Women" : "Men"}</strong> · ${msg}</div>`;
                         })

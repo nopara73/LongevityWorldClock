@@ -1,4 +1,4 @@
-"""Fit the score-stability benchmark before distributing influence.
+"""Fit score stability, then repeatability in years, then distribute influence.
 
 All quantities passed to fit() come from development participants only.
 A native accumulator reproduces the original candidate search. Always
@@ -162,16 +162,20 @@ def development(fit_data, people, visits, frame, estimates):
 
 def fit_files(out, sex, frame, estimates, people, visits, population, readings):
     from .spread import apply_spread, fit_spread, measured_gaps
+    from .year_stability import AgeObjective, solve_years, training_profiles
 
     files = [out / f"{name}-{sex}.json" for name in ("calibration", "fit")]
     full, small = [read_json(path) for path in files]
     c, n, ps, q, start, attempted = development(full, people, visits, frame, estimates)
     benchmark, previous = solve(c, n, ps, q, start, attempted)
+    ages = AgeObjective(*training_profiles(out, sex, population, full, people, visits))
+    means = visits["parts"][:, people.partition.eq("development").to_numpy()]
+    factors, training = solve_years(ages, ps, q, benchmark, previous, means)
     gaps, counts = measured_gaps(population, readings, sex, full)
-    info = fit_spread(ps, q, c, n, gaps, benchmark)
+    info = fit_spread(ps, q, c, n, gaps, factors, ages)
     info["measured"] = counts
     for row, path in zip([full, small], files, strict=True):
-        apply(row, benchmark, previous)
+        apply(row, factors, training)
         apply_spread(row, info)
         save(path, row)
     return np.asarray(info["factors"]), info

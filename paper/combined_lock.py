@@ -12,6 +12,7 @@ NUMERICAL = (
     "lwc/production",
     "lwc/repeatability",
     "lwc/stability",
+    "lwc/year_stability",
     "lwc/spread",
     "lwc/visit_scores",
     "lwc/visit_audit",

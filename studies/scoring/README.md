@@ -25,7 +25,7 @@ Calculate $r_{ij}$ from the curve scores, including $r_{ii}=1$. Calculate the Pe
 
 ### Optimize repeatability
 
-Start with $S_0$ above. The individual benchmark multiplies each contribution by its own agreement between visits, normalized to average one. The [whole-clock fit](../../docs/stability.md) instead learns one factor $b_i$ per curve, allowing the movements to cancel or reinforce one another.
+Start with $S_0$ above. The individual benchmark multiplies each contribution by its own agreement between visits, normalized to average one. The [whole-clock fit](../../docs/stability.md) learns one factor $b_i$ per curve, allowing the movements to cancel or reinforce one another.
 
 $$
 S = \frac{\sum_i b_i d_i w_i f_i}{\sum_i d_i}.
@@ -33,25 +33,32 @@ $$
 
 First find a score benchmark that minimizes the ratio of mean squared change between visits to twice the variance across both visits, while matching or improving the individual benchmark’s development C-index. Keep weights nonnegative with mean one. Keep the denominator over all eligible curves.
 
-The [positive terms](finalists.json) in this benchmark give the lists at Step 15. We score each visit separately from the same available tests.
+Use that score benchmark to initialize the [years fit](../../lwc/year_stability.py). Give all Step 14 terms a chance to enter. For each candidate vector $b$, rebuild the development reference and score each visit separately using the same available tests. Convert each possible profile’s score to years, then average to obtain $Y_{i1}(b)$ and $Y_{i2}(b)$ for person $i$.
+
+$$
+R(b)=\sqrt{\operatorname{mean}_i[(Y_{i2}(b)-Y_{i1}(b))^2]},\qquad
+B(b)=\operatorname{SD}_i[(Y_{i1}(b)+Y_{i2}(b))/2].
+$$
+
+Minimize $R$ while preserving at least the score benchmark’s development C-index and between-person spread $B$. Step 15 lists the [positive terms](finalists.json) of this years fit.
 
 ### Distribute influence across biomarkers
 
-For each positive term take the mean absolute gap $G_i$ in its contribution to $S_0$ across every pair of people with a development measurement. Include values calculated from measured inputs. Use the same age-adjusted mortality comparisons as Step 20 to compute the vector of mean signed gaps $L$ and uncentered second moment $M$, including expected missing contributions. Let $V$ be the pooled visit covariance of the contributions and $N$ half the mean outer product of changes. Put $b_0=b/\sqrt{b^\top M b}$. [Step 21](../../docs/influence.md) solves
+For each positive term take the mean absolute gap $G_i$ in its contribution to $S_0$ across every pair of people with a development measurement. Include values calculated from measured inputs. Use the same age-adjusted mortality comparisons as Step 20 to compute the vector of mean signed gaps $L$ and uncentered second moment $M$, including expected missing contributions. Put $b_0=b/\sqrt{b^\top M b}$. [Step 21](../../docs/influence.md) solves
 
 $$
 \min_{a\ge0}\sum_i (G_i a_i)^2,\qquad
 a^\top M a=1,\quad L^\top a\ge L^\top b_0,\quad
-\frac{a^\top N a}{a^\top V a}\le \frac{b^\top N b}{b^\top V b}.
+R(\tilde a)\le R(b),\quad B(\tilde a)\ge B(b).
 $$
 
-This preserves the standardized signed gap and repeatability on development records. The C-index can change. [Full calculation](../../docs/fitting.md#distributing-influence)
+Here $\tilde a$ restores the zeros and normalizes the factors to mean one across all Step 14 terms before rebuilding the age map. This preserves the standardized signed gap, repeatability in years and between-person spread in development. The C-index can change. [Full calculation](../../docs/fitting.md#distributing-influence)
 
 Restore Step 20 zeros and rescale $a$ to mean one over the original panel. Substitute $a_i$ for $b_i$ in the equation above. The [recorded weights](weights.json) distinguish the two factors. A zero factor removes a direct contribution. The measurement can still help predict missing readings. See [paired differences and confidence intervals](../../docs/full-results.md) and the full training and fold counts for [men](calibration-men.json) and [women](calibration-women.json).
 
 ### Score a partial record
 
-If a man reports his strongest grip but omits the other hand, the missing result cannot exceed the one he gave. In each possible profile, calculate combined grip from those same two hands. Apply this principle to every shared reading. Use the full set of coefficients even when only one result is available.
+If a man reports his strongest grip but omits the other hand, the missing result cannot exceed the one he gave. In each possible profile, calculate combined grip from those same two hands. Both male grip terms received zero final weight. Grip can still help estimate other readings. Apply the same consistency rule to every shared reading. Use the full set of coefficients even when only one result is available.
 
 We fit [one joint model per sex](../reconstruction/README.md) on underlying measurements. We rank each measurement within its procedure. The model accounts for age and represents the remaining variation with a mixture of three groups for men and five for women. [Development cross-validation](../reconstruction/adjusted/components.md) chose these counts without using mortality outcomes.
 

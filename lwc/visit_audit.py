@@ -145,7 +145,10 @@ def visits(db, root, s, w, names, maps, *, blood_only=False):
             vals = {label: interval(val) for label, val in row.items()}
             diff = {label: interval(val - r["Individual"][label]) for label, val in row.items()}
             vs_score = {label: interval(val - r["C"][label]) for label, val in row.items()}
-            result[name] = dict(values=vals, vs_individual=diff, vs_score=vs_score)
+            vs_years = {label: interval(val - r["Years"][label]) for label, val in row.items()}
+            result[name] = dict(
+                values=vals, vs_individual=diff, vs_score=vs_score, vs_years=vs_years
+            )
             print(
                 name, *[round(vals[k][0], 5) for k in ["median", "over10", "standard"]], flush=True
             )
@@ -172,11 +175,12 @@ def run(db, out, s):
 
     fit = read_json(out / f"fit-{s}.json")
     p, v, keys = records(db, s)
-    names = ["Base", "Individual", "C", "Spread"]
+    names = ["Base", "Individual", "C", "Years", "Spread"]
     w = np.array(
         [
             np.ones(len(keys)),
             np.array(fit["individual_coefficients"]) / fit["base_coefficients"],
+            fit["constraint"]["score_weights"],
             fit["stability"],
             fit["spread"]["factors"],
         ]

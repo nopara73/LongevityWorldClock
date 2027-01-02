@@ -38,7 +38,7 @@ def gallery(c):
         unit = escape(LABELS[k][2])
         elements.append(f"""<g transform="translate({450 * (j % 2)} {145 * (j // 2)})">
 <text x="20" y="21" font-size="14" font-weight="bold">{j + 1}. {name}</text>
-<text x="20" y="41">{unit}</text><text x="410" y="41" text-anchor="end">0 to {top:.5f}</text>
+<text x="20" y="41">{unit}</text><text x="410" y="41" text-anchor="end">0 to {top:.5g}</text>
 <path d="M20 112H410" stroke="#b1c3cd"/>
 <polyline fill="none" stroke="{color}" stroke-width="2.3" points="{coords}"/>
 <circle cx="{dot:.2f}" cy="{height:.2f}" r="4" stroke="white"/>

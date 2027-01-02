@@ -116,10 +116,29 @@ def test_distribute_uses_signed_gaps_and_replaces_stability_weights():
     np.testing.assert_allclose(first, [0.25, 0.75])
     np.testing.assert_allclose(second, np.diag([0.25, 0.75]))
     b = np.array([2.0, 1.0, 0.0])
-    fit = dict(
-        stability=b.tolist(), base_coefficients=[4.0, 5.0, 6.0], constraint={"achieved": 1.0}
+
+    # Deliberately make less movement in years compatible with *more* movement
+    # in the mortality score. The latter must not veto a feasible improvement.
+    def years(w):
+        means = 45 + np.array([-1.0, 1.0]) * (8 + w[1])
+        return means[None, :] + np.array([[-0.5], [0.5]]) * (4 + w[0])
+
+    ages = SimpleNamespace(
+        verify=years,
+        evaluate=lambda w: (years(w), None, np.array([[1.0, 0.0, 0.0], [0.0, 1.0, 0.0]])),
     )
-    info = fit_spread(ps, q, np.eye(3), np.diag([0.15, 0.1, 0.01]), np.array([1.0, 1.0, 0.01]), b)
+    fit = dict(
+        stability=b.tolist(),
+        base_coefficients=[4.0, 5.0, 6.0],
+        constraint={"achieved": 1.0, "optimized": 6.0, "spread": 9.0},
+    )
+    info = fit_spread(ps, q, np.eye(3), np.diag([0.01, 0.15, 0.01]), np.ones(3), b, ages)
+    assert info["after"]["rms_years"] < info["before"]["rms_years"]
+    assert info["after"]["between_years"] > info["before"]["between_years"]
+    assert info["after"]["movement"] > info["before"]["movement"]
+    for key, value in (("rms_years", 6.001), ("between_years", 8.999), ("signed_gap", 0.0)):
+        with pytest.raises(ValueError, match=key):
+            apply_spread(fit, dict(info, after={**info["after"], key: value}))
     assert info["after"]["objective"] < info["before"]["objective"]
     assert info["factors"][2] == 0
     with pytest.raises(ValueError):
@@ -231,11 +250,11 @@ def test_partial_reference_preserves_participant_mass_and_exact_half():
 @pytest.mark.parametrize("side", SIDES)
 def test_partial_score_averages_possible_contributions(side):
     model = instrument(side)
-    # Grip contributes directly in both clocks. Compute the other terms independently
+    # Grip contributes directly only in women. Compute the other terms independently
     # of the calculator's conditional solver and its uncertainty simulations.
     value = example(model)["grip"]
     result = score(model, {"grip": value})
-    assert result["profiles"] > 0 and result["known"] == 1
+    assert result["profiles"] > 0 and result["known"] == int(side == "women")
     assert result["year_range"][0] < result["years"] < result["year_range"][1]
     assert result["score_range"][0] < result["score"] < result["score_range"][1]
     assert result == score(model, {"grip": value}, draws=100)
@@ -270,14 +289,14 @@ def test_single_formula_for_partial_and_full_records(sex, side):
     assert panel["ids"] == [t["metric"] for t in model["terms"]]
     full = score(model, row)
     assert full["known"] == len(panel["scored"]) and full["sd"] == 0
-    assert len(panel["score_fields"]) == (40 if sex == 1 else 43)
+    assert len(panel["score_fields"]) == (36 if sex == 1 else 42)
     direct = score(model, {k: row[k] for k in panel["score_fields"]})
     assert direct["years"] == full["years"] and direct["sd"] == 0
     assert direct["score"] == full["score"]
     assert panel["scored"] == [t["metric"] for t in model["terms"] if t["final_coefficient"] > 0]
     assert sum(full["contributions"]) == pytest.approx(full["score"])
     part = score(model, {"grip": row["grip"]}, draws=512)
-    assert part["known"] == 1 and part["sd"] > 0
+    assert part["known"] == int(sex == 2) and part["sd"] > 0
     i = panel["ids"].index(53)
     assert part["contributions"][i] == full["contributions"][i]
     t = model["terms"][i]
@@ -341,6 +360,7 @@ def test_curve_pages_keep_every_term_and_balance_final_rows():
 def test_reader_follows_the_same_comparison_as_the_equations():
     from paper.calculator import payload
     from paper.combined_chapters import chapters
+    from paper.combined_details import gallery
     from paper.composition import Study
     from paper.labels import FIELDS
     from paper.text import readme
@@ -369,12 +389,16 @@ def test_reader_follows_the_same_comparison_as_the_equations():
     assert "#step-15/kept) remain." in doc
     assert doc.count("If your health hasn’t changed, your biological age shouldn’t either.") == 1
     assert "the same test twice. [103 biomarkers](" in doc
-    assert s.step15["count"] == [44, 45, 54]
-    assert s.finalists["count"] == [41, 45, 53]
-    assert s.finalists["spread_zero"] == [[101, 1], [114, 1], [131, 1]]
+    assert s.step15["count"] == [36, 43, 54]
+    assert s.finalists["count"] == [36, 43, 54]
+    assert s.finalists["spread_zero"] == []
+    assert 0 < s.m.terms_by_id[131]["influence_after"] < 1e-6
+    assert "0 to 0.00000<" not in gallery(s.m)
+    assert "Vitamin B12 in men" in pages["docs/influence.md"]
+    assert "RMS change in biological years" in pages["docs/assets/step-20.svg"]
     assert sorted(s.finalists["pairs"] + s.finalists["spread_zero"]) == s.step15["pairs"]
     assert (
-        "21. [Distribute influence across biomarkers](docs/influence.md)<br>We want the clock to reflect your overall health without any single measurement having disproportionate influence. [53 biomarkers]("
+        "21. [Distribute influence across biomarkers](docs/influence.md)<br>We want the clock to reflect your overall health without any single measurement having disproportionate influence. [54 biomarkers]("
         in doc
     )
     assert "#step-21/kept) remain." in doc
@@ -386,7 +410,7 @@ def test_reader_follows_the_same_comparison_as_the_equations():
             )
     for c in s.clocks:
         for metric in ("original", "optimized"):
-            assert f"{np.sqrt(2 * c.constraint[metric]):.3f}" in pages["docs/assets/step-20.svg"]
+            assert f"{c.constraint[metric]:.2f} yr" in pages["docs/assets/step-20.svg"]
         for key in ("before", "after"):
             assert (
                 f"{c.terms_by_id[132]['influence_' + key]:.3f}" in pages["docs/assets/step-21.svg"]
@@ -430,13 +454,23 @@ def test_reader_follows_the_same_comparison_as_the_equations():
         assert tools == sorted(tools, key=order.index)
         icons = dict(zip(keys, tools, strict=True))
         assert icons["hip"] == "📏" and icons["triceps"] == "🗜️"
-        assert "arm" in icons
+        assert ("arm" in icons) == (clock.side == "women")
         assert icons["urine_albumin"] == icons["urine_creatinine"] == "🧪"
         assert "Mid-arm muscle circumference" not in display
-        assert "skinfold-corrected" in equation
-        # Keep both the score benchmark and the influence fit at full precision.
-        digest = hashlib.sha256(
+        assert ("skinfold-corrected" in equation) == (clock.side == "women")
+        # Distinguish the starting score benchmark, the restored years fit and the final weights.
+        annual = hashlib.sha256(
             np.asarray([t["stability_factor"] for t in clock.terms], dtype="<f8").tobytes()
+        ).hexdigest()
+        assert (
+            annual
+            == {
+                "men": "11003b59a323a3c6c7fe5ba050be1148e8e773ccbe390714a6eb1644eefce565",
+                "women": "68d838e338477f353dc7554cd54b89c3a147933e16a7debbd4a0decf963b8e01",
+            }[clock.side]
+        )
+        digest = hashlib.sha256(
+            np.asarray(clock.constraint["score_weights"], dtype="<f8").tobytes()
         ).hexdigest()
         assert (
             digest
@@ -451,8 +485,8 @@ def test_reader_follows_the_same_comparison_as_the_equations():
         assert (
             current
             == {
-                "men": "d7f1e4c327b4203df03be2fc2bb551279b1bf0c23a88e871e48709f1262a2d73",
-                "women": "d1226d145eb354243405b7f962b5b14fa5e306857adb4e0ccbad0cf88f20786f",
+                "men": "af7c52c4682e3d0dec477887e7114be435a4c4664b4cb1b829778e88e0f36527",
+                "women": "6e134be40189e62f194eac8f7b7d639e44d899c41a63769251f48236362ef66d",
             }[clock.side]
         )
         limits = clock.constraint
@@ -460,11 +494,23 @@ def test_reader_follows_the_same_comparison_as_the_equations():
         start, end = clock.spread["before"], clock.spread["after"]
         assert start["c_index"] == limits["achieved"]
         assert end["objective"] < start["objective"]
-        assert end["movement"] <= start["movement"] + 1e-9
-        assert end["signed_gap"] >= start["signed_gap"] - 1e-9
+        assert start["rms_years"] == limits["optimized"]
+        assert end["rms_years"] <= start["rms_years"]
+        assert start["between_years"] == limits["spread"]
+        assert end["between_years"] >= start["between_years"]
+        assert end["signed_gap"] >= start["signed_gap"]
+        assert limits["target"] == limits["score_constraint"]["achieved"]
+        assert limits["spread"] >= limits["spread_target"]
+        assert "RMS change in years" in pages["docs/influence.md"]
+        for period in [*clock.visits["timing"].values(), clock.visits["blood"]]:
+            methods = period["methods"]
+            for key in ("rms_years", "median", "over10"):
+                assert methods["Spread"]["vs_years"][key][0] == pytest.approx(
+                    methods["Spread"]["values"][key][0] - methods["Years"]["values"][key][0]
+                )
         assert end["c_index"] < start["c_index"]
         assert limits["optimized"] < limits["original"]
-        assert clock.perf["audit"]["complete"] == 0
+        assert clock.perf["audit"]["complete"] == (35 if clock.side == "men" else 0)
         assert clock.visits["blood"]["n"] == (175 if clock.side == "men" else 209)
         assert (
             clock.visits["timing"]["early"]["n"] + clock.visits["timing"]["late"]["n"]
@@ -482,7 +528,7 @@ def test_default_command_scores_a_partial_record(tmp_path):
         [sys.executable, "-m", "lwc.score", "--sex", "men", "--input", str(path)], text=True
     )
     result = json.loads(output)
-    assert result["known"] == 2 and result["sd"] > 0
+    assert result["known"] == 0 and result["sd"] > 0
     expected = score(instrument("men"), profile)
     assert result["score"] == pytest.approx(expected["score"])
     assert result["years"] == pytest.approx(expected["years"])

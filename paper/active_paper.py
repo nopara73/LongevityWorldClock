@@ -128,7 +128,7 @@ def checks(doc, s, files):
     y = doc.heading(y + 14, "The better end of a capacity test")
     y = doc.para(
         y,
-        f"Men’s grip strength is measured in kilograms of force. At {t['minimum'][0]:.1f} kgf the adjusted curve levels off. A stronger performance gets the same score. We keep this plateau when we combine the measurements.",
+        f"Men’s grip strength is measured in kilograms of force. At {t['minimum'][0]:.1f} kgf the adjusted curve levels off. A stronger performance gets the same score. The curve enters the weighting analysis with this plateau. The men’s fit later gives grip zero weight.",
     )
     y = doc.table(
         y + 3,
@@ -291,7 +291,7 @@ def final_lists(doc, s):
     y = doc.begin(
         "Step 15   /   Finalists",
         STAGES[14][0],
-        f"Of the {s.survivors[13]} eligible biomarkers, {s.step15['count'][2]} kept positive weight for repeatability (Step 20). The lists below show the {s.finalists['count'][2]} that contribute after we distribute influence (Step 21).",
+        f"Of the {s.survivors[13]} eligible biomarkers, {s.step15['count'][2]} kept positive weight when we optimized repeatability in years (Step 20). The lists below show the {s.finalists['count'][2]} that contribute after we distribute influence (Step 21).",
         display=False,
     )
     doc.text(L, 79, STAGES[14][0], TB, 21, INK, limit=B)
@@ -313,7 +313,7 @@ def final_lists(doc, s):
         y = doc.para(y, f"{c.sexes}, Step 20. Zero weight for {lost}.", size=10, lead=13) + 4
     y = doc.para(
         y + 4,
-        f"Step 21 also removed men’s hematocrit, bicarbonate and vitamin B12. The men’s equation uses {len(a)} contributions and the women’s uses {len(b)}. They require {len(s.m.direct_fields)} and {len(s.w.direct_fields)} distinct readings respectively. Other readings can help estimate missing values.",
+        f"Step 21 redistributed influence across the same terms. Vitamin B12 has almost no influence in men. The men’s equation uses {len(a)} contributions and the women’s uses {len(b)}. They require {len(s.m.direct_fields)} and {len(s.w.direct_fields)} distinct readings respectively. Other readings can help estimate missing values.",
         size=10.4,
         lead=13.5,
     )
@@ -337,7 +337,7 @@ def repeat_checks(doc, s):
             v = c.visits["timing"][period]
             for key, title in (
                 ("Individual", "Individual"),
-                ("C", "Step 20"),
+                ("Years", "Step 20"),
                 ("Spread", "Step 21"),
             ):
                 row = v["methods"][key]["values"]
@@ -370,7 +370,7 @@ def repeat_checks(doc, s):
         )
     y = doc.para(
         y + 4,
-        "The median absolute change fell in men. In women the paired interval included both improvement and worsening. Root mean square (RMS) gives more weight to large swings. We estimated grip at both visits.",
+        f"The root mean square (RMS) gives large swings more weight. It rose for both sexes at Step 21. Both paired intervals include zero. In the blood-only check, the men’s increase was {s.m.visits['blood']['methods']['Spread']['vs_years']['rms_years'][0]:.2f} years. Neither visit included a grip test.",
         size=10,
         lead=12.2,
     )
@@ -534,7 +534,7 @@ def atlas(doc, c, start, end):
         doc.dot(*pt(c.x[list(c.terms_by_id).index(k)], c.contribution(k, c.full)), 2.7, INK)
         doc.text(u + 8, top + 93, f"{a:.4g}", S, 8, SLATE)
         doc.text(u + 240, top + 93, f"{b:.4g}", S, 8, SLATE, "right")
-        doc.text(u + 240, top + 16, f"Maximum {mx:.5f}", S, 8, SLATE, "right")
+        doc.text(u + 240, top + 16, f"Maximum {mx:.5g}", S, 8, SLATE, "right")
     doc.text(
         L,
         735,
@@ -561,7 +561,7 @@ def terms(doc, c, start):
                 f"{c.x[ix]:.5g}",
                 f"{c.raw(t['metric'], c.x[ix]):.5g}",
                 f"{t['final_coefficient']:.6g}",
-                f"{c.full['contributions'][ix]:.7f}",
+                f"{c.full['contributions'][ix]:.6g}",
             ]
         )
     y = doc.table(
