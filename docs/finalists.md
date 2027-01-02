@@ -4,7 +4,7 @@ If you take the same tests twice, a change in one result can offset a change in 
 
 We calculated biological age separately at two visits for 404 men and 470 women. We looked for weights that brought each person’s two ages as close together as possible while preserving the spread of ages between people and our ability to rank mortality risk. [Step 20 shows how](stability.md).
 
-**We excluded biomarkers that received zero weight.** Even a very repeatable test could drop out if the best combination we found could do without it.
+**We excluded biomarkers that received zero weight.** We also stopped using their readings to estimate missing results, unless a surviving formula needed them.
 
 We lost [12 of 48 in men](https://nopara73.github.io/LongevityWorldClock/curves/#step-15/lost?sex=men) and [8 of 51 in women](https://nopara73.github.io/LongevityWorldClock/curves/#step-15/lost?sex=women). Most still contributed in the other sex. Only 2 of the 56 candidates disappeared entirely.
 

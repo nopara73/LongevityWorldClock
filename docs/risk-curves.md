@@ -10,7 +10,7 @@ The standard deviation of those totals is our estimate of uncertainty from missi
 
 | Fictional man | Estimated score | Missing-data SD |
 | --- | ---: | ---: |
-| Urine albumin alone | 0.12578 | 0.06020 |
+| Urine albumin alone | 0.12150 | 0.05746 |
 | Complete profile | 0.05101 | 0.00000 |
 
 The last zero means that we know the score exactly. We still don’t know when this person will die.
@@ -21,7 +21,7 @@ We hid half the available groups of measurements at random. We then compared the
 
 ![How often did the model’s 95% range include the hidden contribution?](assets/step-22.svg)
 
-The nominal 95% range covered **94.9% of 4,796 men and 93.9% of 5,161 women**. These percentages describe the hidden contributions in the later US surveys. An individual result can move considerably when more tests arrive.
+The nominal 95% range covered **95.2% of 4,782 men and 93.8% of 5,161 women**. These percentages describe the hidden contributions in the later US surveys. An individual result can move considerably when more tests arrive.
 
 [All masking experiments](../studies/scoring/uncertainty.md) · [How we kept the curves intact](curves.md)
 

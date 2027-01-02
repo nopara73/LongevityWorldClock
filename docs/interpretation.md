@@ -4,7 +4,7 @@ The score ranks mortality risk in comparisons adjusted for age. The number in ye
 
 **Young adults.** In our reference sample, median clock scores were lowest around age 30. Adults around 20 typically scored older. We don’t know why. The scores alone can’t tell us at what age mortality is lowest. [See the results at each age.](reference.md)
 
-At ages 18–19 the median reading was 43.7 years in men and 45.9 in women. A large gap between the displayed number and your calendar age need not mean unusually poor health.
+At ages 18–19 the median reading was 42.4 years in men and 45.1 in women. A large gap between the displayed number and your calendar age need not mean unusually poor health.
 
 **Older adults.** The conversion projects beyond age 79. It assumes the median score continues rising at the same rate. Extreme readings can move a result far beyond observed ages.
 

@@ -49,7 +49,7 @@ The [calculator](https://nopara73.github.io/LongevityWorldClock/?sex=women) uses
 | Spot urine albumin | 6 | mg/L |
 | Spot urine creatinine | 125 | mg/dL |
 
-The calculator also accepts Total bilirubin, Serum C-peptide, Total serum calcium, Ferritin, Baseline forced vital capacity, Phosphorus, Serum potassium. They can help estimate missing contributions. Once all 42 readings above are known, these extra results cannot change the score.
+The calculator uses only these readings, including when it estimates missing results.
 
 ## Calculated values
 
@@ -114,7 +114,7 @@ The contributions sum to **0.035458**. See [how we handle missing readings](miss
 
 ## From the score to years
 
-The [reference table](../studies/scoring/women.json) gives 19.7463 years at a score of 0.0350 and 19.8898 years at 0.0355. Our example lies 91.7% of the way between them. Interpolating gives **19.9 reference years**. [How we built the table](years.md)
+The [reference table](../studies/scoring/women.json) gives 19.7407 years at a score of 0.0350 and 19.8848 years at 0.0355. Our example lies 91.7% of the way between them. Interpolating gives **19.9 reference years**. [How we built the table](years.md)
 
 The list $\mathbf{x}$ contains each reading once. Function $g_i$ uses the readings it needs to [calculate](#calculated-values) the contribution in row $i$ of the [curve table](#how-the-curves-add-up).
 

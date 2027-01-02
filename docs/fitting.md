@@ -147,7 +147,9 @@ These averages measure how much a single term typically differs between people. 
 
 ## Partial records
 
-The [shared model](../studies/reconstruction/clock.py) ranks each underlying measurement within its procedure, accounts for age and fits a Gaussian mixture. Development cross-validation selected three components for men and five for women. We use the same fit for all stages. No survival outcomes determine which profiles to generate.
+We need estimates for all the candidates while choosing the weights. Once Step 21 fixes them, we [fit reconstruction again](../lwc/deployment.py) using only readings required by the final equations. For example, grip cannot affect a man’s partial score. In women we still need total iron-binding capacity to calculate transferrin saturation. We keep the weights fixed and use this restricted fit for the age reference, personal estimates and every test.
+
+The [shared model](../studies/reconstruction/clock.py) ranks each underlying measurement within its procedure, accounts for age and fits a Gaussian mixture. Development cross-validation selected three components for men and five for women. No survival outcomes determine which profiles to generate.
 
 Where local readings exist, we combine their distribution with compatible development data. Study waves serve as lab proxies. A participant’s own sampling unit or family cannot supply their local comparison. The standalone calculator has no local sample. It uses the [development reference procedures](../studies/scoring/README.md#score-a-partial-record). Differences between labs can bias the estimates.
 

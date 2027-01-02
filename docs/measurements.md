@@ -1,6 +1,6 @@
 # Measurements behind the equations
 
-The equations use **36 readings for men and 42 for women**. A check mark means a reading contributes directly. An auxiliary reading can help estimate other missing values. A reading may enter more than one calculation. Only enter tests you have, in the stated units.
+The equations use **36 readings for men and 42 for women**. A check mark means the clock uses that reading. A reading may enter more than one calculation. Only enter tests you have, in the stated units.
 
 | Reading | Unit | Men | Women |
 | --- | ---: | ---: | ---: |
@@ -9,21 +9,19 @@ The equations use **36 readings for men and 42 for women**. A check mark means a
 | Resting pulse | beats/min | ✓ | — |
 | Standing height | cm | — | ✓ |
 | Hip circumference | cm | ✓ | ✓ |
-| Mid-thigh circumference | cm | Auxiliary | ✓ |
-| Mid-upper arm circumference | cm | Auxiliary | ✓ |
+| Mid-thigh circumference | cm | — | ✓ |
+| Mid-upper arm circumference | cm | — | ✓ |
 | Triceps skinfold | mm | ✓ | ✓ |
-| Maximum handgrip strength | kgf | Auxiliary | ✓ |
-| Maximum grip strength of the weaker hand | kgf | Auxiliary | — |
+| Maximum handgrip strength | kgf | — | ✓ |
 | Baseline FEV1 | L | ✓ | ✓ |
-| Baseline forced vital capacity | L | Auxiliary | Auxiliary |
 | Baseline peak expiratory flow | L/min | ✓ | ✓ |
 | Simple visual reaction time | ms | ✓ | — |
-| Hemoglobin | g/dL | Auxiliary | ✓ |
-| Hematocrit | % | Auxiliary | ✓ |
+| Hemoglobin | g/dL | — | ✓ |
+| Hematocrit | % | — | ✓ |
 | Red cell count | million/µL | ✓ | ✓ |
 | Red cell distribution width (RDW-CV) | % | ✓ | ✓ |
 | White blood cell count | 10³/µL | — | ✓ |
-| Absolute lymphocyte count | 10³/µL | Auxiliary | ✓ |
+| Absolute lymphocyte count | 10³/µL | — | ✓ |
 | Lymphocyte percentage | % | ✓ | ✓ |
 | Platelet count | 10³/µL | ✓ | ✓ |
 | Random blood glucose | mg/dL | ✓ | ✓ |
@@ -37,23 +35,23 @@ The equations use **36 readings for men and 42 for women**. A check mark means a
 | Alkaline phosphatase | U/L | ✓ | ✓ |
 | Gamma-glutamyltransferase | U/L | — | ✓ |
 | Alanine aminotransferase | U/L | — | ✓ |
-| Total bilirubin | mg/dL | ✓ | Auxiliary |
-| Total serum calcium | mg/dL | ✓ | Auxiliary |
-| Serum chloride | mmol/L | Auxiliary | ✓ |
+| Total bilirubin | mg/dL | ✓ | — |
+| Total serum calcium | mg/dL | ✓ | — |
+| Serum chloride | mmol/L | — | ✓ |
 | Serum sodium | mmol/L | ✓ | ✓ |
-| Serum potassium | mmol/L | ✓ | Auxiliary |
+| Serum potassium | mmol/L | ✓ | — |
 | Serum total CO₂ (bicarbonate estimate) | mmol/L | ✓ | ✓ |
-| Phosphorus | mg/dL | ✓ | Auxiliary |
-| Serum iron | µg/dL | Auxiliary | ✓ |
+| Phosphorus | mg/dL | ✓ | — |
+| Serum iron | µg/dL | — | ✓ |
 | Total iron-binding capacity | µg/dL | ✓ | ✓ |
-| Ferritin | ng/mL | ✓ | Auxiliary |
+| Ferritin | ng/mL | ✓ | — |
 | Serum folate | nmol/L | ✓ | ✓ |
 | Vitamin B12 | pg/mL | ✓ | — |
 | Total 25-hydroxyvitamin D | nmol/L | — | ✓ |
 | Total blood homocysteine | µmol/L | ✓ | ✓ |
 | C-reactive protein | mg/L | ✓ | ✓ |
 | Glycated hemoglobin | % | ✓ | ✓ |
-| Serum C-peptide | nmol/L | ✓ | Auxiliary |
+| Serum C-peptide | nmol/L | ✓ | — |
 | Fasting plasma glucose | mg/dL | — | ✓ |
 | Fasting insulin | µIU/mL | — | ✓ |
 | Spot urine albumin | mg/L | ✓ | ✓ |
