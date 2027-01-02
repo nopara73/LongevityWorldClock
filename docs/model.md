@@ -16,7 +16,7 @@ The **C-index** is the fraction of comparable pairs ranked correctly, giving tie
 
 ![How often did the score rank the pair correctly?](assets/step-16.svg)
 
-Calibrating the curves, discounting overlap and optimizing repeatability changed that by **+0.07 percentage points in men and +0.35 in women**. We keep all the bends and plateaus we checked against recommendations in Step 14.
+Combining the curves with the final weights changed that by **+0.16 percentage points in men and +0.30 in women**. We keep all the bends and plateaus we checked against recommendations in Step 14.
 
 ### How the alternatives compared
 
@@ -32,7 +32,7 @@ The first two columns use the internal test. The last two use later US surveys. 
 | Calibration and overlap discount | 0.6442 | 0.6329 | 0.7332 | 0.6997 |
 | Individual repeatability weights | 0.6443 | 0.6320 | 0.7311 | 0.6971 |
 | Repeatability of mortality scores | 0.6438 | 0.6314 | 0.7260 | 0.6918 |
-| **Repeatability in years** | 0.6412 | 0.6323 | 0.7221 | 0.6893 |
+| **Distributed influence** | 0.6421 | 0.6318 | 0.7281 | 0.6861 |
 
 The simple average includes estimated contributions. Dropping missing readings instead gives the second row. We’ve seen these test results while deciding how to combine the curves. The comparison is exploratory and cannot isolate how much any single upstream decision contributed. [Methods and paired comparisons](full-results.md) · [Who was tested](performance.md)
 
@@ -42,9 +42,9 @@ A urine sample gives us two readings, albumin and creatinine. Albumin enters the
 
 | Panel | Eligible curves | Nonzero terms | Direct readings | All available inputs |
 | --- | ---: | ---: | ---: | ---: |
-| Men | 48 | 36 | 36 | 46 |
-| Women | 51 | 43 | 42 | 49 |
+| Men | 48 | 41 | 40 | 46 |
+| Women | 51 | 45 | 43 | 49 |
 
-The simple average uses every Step 14 curve. The final clocks give some of them zero weight. [See which readings contribute directly and which only help fill gaps](measurements.md). In development, 61 men and 0 women had all the direct readings. We need a way to handle the blanks for everyone else.
+The simple average uses every Step 14 curve. The final clocks give some of them zero weight. [See which readings contribute directly and which only help fill gaps](measurements.md). Nobody in development had all the direct readings. To compare people, we need a way to handle the blanks.
 
 [Next → Estimate the contributions of missing readings](missing.md)

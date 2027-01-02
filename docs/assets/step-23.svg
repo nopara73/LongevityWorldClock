@@ -1,19 +1,20 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 306" width="800" height="306" font-family="Arial,sans-serif">
 <rect width="800" height="306" fill="#f8faf9"/>
+<rect x="174.75" y="160.37" width="68" height="86.63" fill="#107165"/>
+<rect x="247.75" y="166.66" width="68" height="80.34" fill="#69498a"/>
+<rect x="517.25" y="108.00" width="68" height="139.00" fill="#107165"/>
+<rect x="590.25" y="133.59" width="68" height="113.41" fill="#69498a"/>
 <polyline points="29.00,58.00 50.00,58.00" stroke="#107165" stroke-width="4" fill="none" stroke-linejoin="round"/>
-<polyline points="80.00,232.00 761.00,232.00" stroke="#cfdddf" stroke-width="1" fill="none" stroke-linejoin="round"/>
-<polyline points="80.00,162.00 761.00,162.00" stroke="#cfdddf" stroke-width="1" fill="none" stroke-linejoin="round"/>
-<polyline points="80.00,92.00 761.00,92.00" stroke="#cfdddf" stroke-width="1" fill="none" stroke-linejoin="round"/>
-<polyline points="80.00,120.40 91.16,113.97 102.33,115.86 113.49,111.65 124.66,108.44 135.82,105.31 146.98,96.67 158.15,95.87 169.31,98.48 180.48,95.02 191.64,92.87 202.80,93.25 213.97,98.23 225.13,93.43 236.30,92.00 247.46,100.71 258.62,98.88 269.79,100.26 280.95,102.91 292.11,97.03 303.28,101.05 314.44,103.42 325.61,105.67 336.77,104.45 347.93,108.59 359.10,115.26 370.26,114.60 381.43,110.67 392.59,117.14 403.75,118.43 414.92,126.22 426.08,130.69 437.25,121.96 448.41,131.34 459.57,128.89 470.74,139.92 481.90,140.85 493.07,144.10 504.23,139.14 515.39,148.79 526.56,157.68 537.72,154.74 548.89,160.34 560.05,165.09 571.21,169.24 582.38,174.24 593.54,176.06 604.70,177.63 615.87,179.65 627.03,177.65 638.20,180.21 649.36,189.20 660.52,177.37 671.69,187.96 682.85,184.16 694.02,195.28 705.18,191.75 716.34,200.57 727.51,201.72 738.67,203.68 749.84,200.77 761.00,208.16" stroke="#107165" stroke-width="3" fill="none" stroke-linejoin="round"/>
-<text x="28.00" y="31.00" text-anchor="start" fill="#103547" font-weight="700" font-size="19">What fraction at each age scored below the example?</text>
+<polyline points="274.00,58.00 295.00,58.00" stroke="#69498a" stroke-width="4" fill="none" stroke-linejoin="round"/>
+<polyline points="74.00,247.00 759.00,247.00" stroke="#92acb6" stroke-width="1" fill="none" stroke-linejoin="round"/>
+<text x="28.00" y="31.00" text-anchor="start" fill="#103547" font-weight="700" font-size="19">C-index on the two test samples</text>
 <text x="59.00" y="63.00" text-anchor="start" fill="#107165" font-weight="400" font-size="15">Men</text>
-<text x="70.00" y="237.00" text-anchor="end" fill="#324d61" font-weight="400" font-size="15">0</text>
-<text x="70.00" y="167.00" text-anchor="end" fill="#324d61" font-weight="400" font-size="15">0.354</text>
-<text x="70.00" y="97.00" text-anchor="end" fill="#324d61" font-weight="400" font-size="15">0.707</text>
-<text x="80.00" y="254.00" text-anchor="middle" fill="#324d61" font-weight="400" font-size="15">18</text>
-<text x="250.25" y="254.00" text-anchor="middle" fill="#324d61" font-weight="400" font-size="15">33.2</text>
-<text x="420.50" y="254.00" text-anchor="middle" fill="#324d61" font-weight="400" font-size="15">48.5</text>
-<text x="590.75" y="254.00" text-anchor="middle" fill="#324d61" font-weight="400" font-size="15">63.8</text>
-<text x="761.00" y="254.00" text-anchor="middle" fill="#324d61" font-weight="400" font-size="15">79</text>
-<text x="421.00" y="286.00" text-anchor="middle" fill="#324d61" font-weight="400" font-size="15">Age in the reference population</text>
+<text x="304.00" y="63.00" text-anchor="start" fill="#69498a" font-weight="400" font-size="15">Women</text>
+<text x="245.25" y="278.00" text-anchor="middle" fill="#324d61" font-weight="400" font-size="15">Internal test</text>
+<text x="208.75" y="151.37" text-anchor="middle" fill="#107165" font-weight="700" font-size="15">0.642</text>
+<text x="281.75" y="157.66" text-anchor="middle" fill="#69498a" font-weight="700" font-size="15">0.632</text>
+<text x="587.75" y="278.00" text-anchor="middle" fill="#324d61" font-weight="400" font-size="15">Later US surveys</text>
+<text x="551.25" y="99.00" text-anchor="middle" fill="#107165" font-weight="700" font-size="15">0.728</text>
+<text x="624.25" y="124.59" text-anchor="middle" fill="#69498a" font-weight="700" font-size="15">0.686</text>
+<text x="68.00" y="252.00" text-anchor="end" fill="#324d61" font-weight="400" font-size="15">0.5</text>
 </svg>

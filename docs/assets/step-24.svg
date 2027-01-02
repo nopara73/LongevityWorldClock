@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 306" width="800" height="306" font-family="Arial,sans-serif">
+<rect width="800" height="306" fill="#f8faf9"/>
+<polyline points="29.00,58.00 50.00,58.00" stroke="#107165" stroke-width="4" fill="none" stroke-linejoin="round"/>
+<polyline points="80.00,232.00 761.00,232.00" stroke="#cfdddf" stroke-width="1" fill="none" stroke-linejoin="round"/>
+<polyline points="80.00,162.00 761.00,162.00" stroke="#cfdddf" stroke-width="1" fill="none" stroke-linejoin="round"/>
+<polyline points="80.00,92.00 761.00,92.00" stroke="#cfdddf" stroke-width="1" fill="none" stroke-linejoin="round"/>
+<polyline points="80.00,119.51 91.16,113.08 102.33,114.26 113.49,110.42 124.66,106.98 135.82,102.80 146.98,94.17 158.15,94.27 169.31,97.89 180.48,95.23 191.64,92.00 202.80,93.28 213.97,97.58 225.13,95.03 236.30,94.81 247.46,101.13 258.62,101.26 269.79,100.85 280.95,105.62 292.11,99.36 303.28,104.67 314.44,107.87 325.61,109.64 336.77,107.58 347.93,111.01 359.10,116.02 370.26,117.23 381.43,113.65 392.59,120.53 403.75,121.99 414.92,129.88 426.08,134.02 437.25,126.27 448.41,135.52 459.57,132.75 470.74,143.83 481.90,145.40 493.07,149.31 504.23,144.37 515.39,151.70 526.56,163.32 537.72,161.26 548.89,165.54 560.05,169.41 571.21,175.77 582.38,180.36 593.54,180.87 604.70,183.94 615.87,184.60 627.03,184.10 638.20,188.09 649.36,196.13 660.52,184.08 671.69,194.06 682.85,192.15 694.02,203.34 705.18,200.08 716.34,208.40 727.51,208.73 738.67,212.18 749.84,211.13 761.00,214.85" stroke="#107165" stroke-width="3" fill="none" stroke-linejoin="round"/>
+<text x="28.00" y="31.00" text-anchor="start" fill="#103547" font-weight="700" font-size="19">What fraction at each age scored below the example?</text>
+<text x="59.00" y="63.00" text-anchor="start" fill="#107165" font-weight="400" font-size="15">Men</text>
+<text x="70.00" y="237.00" text-anchor="end" fill="#324d61" font-weight="400" font-size="15">0</text>
+<text x="70.00" y="167.00" text-anchor="end" fill="#324d61" font-weight="400" font-size="15">0.365</text>
+<text x="70.00" y="97.00" text-anchor="end" fill="#324d61" font-weight="400" font-size="15">0.73</text>
+<text x="80.00" y="254.00" text-anchor="middle" fill="#324d61" font-weight="400" font-size="15">18</text>
+<text x="250.25" y="254.00" text-anchor="middle" fill="#324d61" font-weight="400" font-size="15">33.2</text>
+<text x="420.50" y="254.00" text-anchor="middle" fill="#324d61" font-weight="400" font-size="15">48.5</text>
+<text x="590.75" y="254.00" text-anchor="middle" fill="#324d61" font-weight="400" font-size="15">63.8</text>
+<text x="761.00" y="254.00" text-anchor="middle" fill="#324d61" font-weight="400" font-size="15">79</text>
+<text x="421.00" y="286.00" text-anchor="middle" fill="#324d61" font-weight="400" font-size="15">Age in the reference population</text>
+</svg>

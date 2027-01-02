@@ -1,6 +1,6 @@
 # Longevity World Clock (LWC)
 
-Status: Seeking Feedback · [Download Paper (PDF, v2027-01-02.2)](https://github.com/nopara73/LongevityWorldClock/releases/download/v2027-01-02.2/Longevity-World-Clock.pdf) · [Open Calculator](https://nopara73.github.io/LongevityWorldClock/) · [Interactive Guide](https://nopara73.github.io/LongevityWorldClock/curves/#guide)
+Status: Seeking Feedback · [Download Paper (PDF, v2027-01-02.3)](https://github.com/nopara73/LongevityWorldClock/releases/download/v2027-01-02.3/Longevity-World-Clock.pdf) · [Open Calculator](https://nopara73.github.io/LongevityWorldClock/) · [Interactive Guide](https://nopara73.github.io/LongevityWorldClock/curves/#guide)
 
 ## Abstract
 
@@ -11,26 +11,33 @@ What are they all trying to measure? Health. And what are biological aging clock
 Whereas most biological aging clocks start with the biomarkers available in a particular dataset, we approach biological age estimation as a biomarker discovery problem. We set out to inventory *all the ways a human being can be measured.* We systematically evaluate their individual and combined predictive value for all-cause mortality.\
 **Our ultimate ambition is to develop a biological aging clock worth optimizing for.**
 
-## [Men · 36 inputs](docs/men.md)
+## [Men · 40 inputs](docs/men.md)
 
 ```math
 \begin{gathered}
 \underbrace{\mathrm{LWC}_{\mathrm{men}}(\mathbf{x})}_{\substack{\text{Biological age}\\\text{in years}}}
 = 18 + \int_{18}^{\infty} \widehat{F}_{\mathrm{men},a}\!\left(
-\sum_{i=1}^{36} f_i(\mathbf{x})
+\sum_{i=1}^{41} f_i(\mathbf{x})
 \right)\,\mathrm{d}a \\[10pt]
 \mathbf{x} = \left[
 \begin{aligned}
 \text{🩺}&\enspace\text{Mean seated systolic pressure} \\
 \text{🩺}&\enspace\text{Mean seated diastolic pressure} \\[5pt]
 \text{⌚}&\enspace\text{Resting pulse} \\[5pt]
-\text{📏}&\enspace\text{Hip circumference} \\[5pt]
+\text{📏}&\enspace\text{Hip circumference} \\
+\text{📏}&\enspace\text{Mid-thigh circumference} \\
+\text{📏}&\enspace\text{Mid-upper arm circumference} \\[5pt]
 \text{🗜️}&\enspace\text{Triceps skinfold} \\[5pt]
+\text{✊}&\enspace\text{Maximum handgrip strength} \\
+\text{✊}&\enspace\text{Maximum grip strength of the weaker hand} \\[5pt]
 \text{💨}&\enspace\text{Baseline FEV1} \\
+\text{💨}&\enspace\text{Baseline forced vital capacity} \\
 \text{💨}&\enspace\text{Baseline peak expiratory flow} \\[5pt]
 \text{👁️}&\enspace\text{Simple visual reaction time} \\[5pt]
+\text{🩸}&\enspace\text{Hemoglobin} \\
 \text{🩸}&\enspace\text{Red cell count} \\
 \text{🩸}&\enspace\text{Red cell distribution width (RDW-CV)} \\
+\text{🩸}&\enspace\text{Absolute lymphocyte count} \\
 \text{🩸}&\enspace\text{Lymphocyte percentage} \\
 \text{🩸}&\enspace\text{Platelet count} \\
 \text{🩸}&\enspace\text{Random blood glucose} \\
@@ -42,15 +49,12 @@ Whereas most biological aging clocks start with the biomarkers available in a pa
 \text{🩸}&\enspace\text{Total serum protein} \\
 \text{🩸}&\enspace\text{Alkaline phosphatase} \\
 \text{🩸}&\enspace\text{Total bilirubin} \\
-\text{🩸}&\enspace\text{Total serum calcium} \\
-\text{🩸}&\enspace\text{Serum sodium} \\
+\text{🩸}&\enspace\text{Serum chloride} \\
 \text{🩸}&\enspace\text{Serum potassium} \\
-\text{🩸}&\enspace\text{Serum total CO₂ (bicarbonate estimate)} \\
 \text{🩸}&\enspace\text{Phosphorus} \\
 \text{🩸}&\enspace\text{Total iron-binding capacity} \\
 \text{🩸}&\enspace\text{Ferritin} \\
 \text{🩸}&\enspace\text{Serum folate} \\
-\text{🩸}&\enspace\text{Vitamin B12} \\
 \text{🩸}&\enspace\text{Total blood homocysteine} \\
 \text{🩸}&\enspace\text{C-reactive protein} \\
 \text{🩸}&\enspace\text{Glycated hemoglobin} \\
@@ -62,13 +66,13 @@ Whereas most biological aging clocks start with the biomarkers available in a pa
 \end{gathered}
 ```
 
-## [Women · 42 inputs](docs/women.md)
+## [Women · 43 inputs](docs/women.md)
 
 ```math
 \begin{gathered}
 \underbrace{\mathrm{LWC}_{\mathrm{women}}(\mathbf{x})}_{\substack{\text{Biological age}\\\text{in years}}}
 = 18 + \int_{18}^{\infty} \widehat{F}_{\mathrm{women},a}\!\left(
-\sum_{i=1}^{43} g_i(\mathbf{x})
+\sum_{i=1}^{45} g_i(\mathbf{x})
 \right)\,\mathrm{d}a \\[10pt]
 \mathbf{x} = \left[
 \begin{aligned}
@@ -80,6 +84,7 @@ Whereas most biological aging clocks start with the biomarkers available in a pa
 \text{🗜️}&\enspace\text{Triceps skinfold} \\[5pt]
 \text{✊}&\enspace\text{Maximum handgrip strength} \\[5pt]
 \text{💨}&\enspace\text{Baseline FEV1} \\
+\text{💨}&\enspace\text{Baseline forced vital capacity} \\
 \text{💨}&\enspace\text{Baseline peak expiratory flow} \\[5pt]
 \text{🩸}&\enspace\text{Hemoglobin} \\
 \text{🩸}&\enspace\text{Hematocrit} \\
@@ -87,7 +92,6 @@ Whereas most biological aging clocks start with the biomarkers available in a pa
 \text{🩸}&\enspace\text{Red cell distribution width (RDW-CV)} \\
 \text{🩸}&\enspace\text{White blood cell count} \\
 \text{🩸}&\enspace\text{Absolute lymphocyte count} \\
-\text{🩸}&\enspace\text{Lymphocyte percentage} \\
 \text{🩸}&\enspace\text{Platelet count} \\
 \text{🩸}&\enspace\text{Random blood glucose} \\
 \text{🩸}&\enspace\text{Serum triglycerides without a fasting requirement} \\
@@ -100,8 +104,8 @@ Whereas most biological aging clocks start with the biomarkers available in a pa
 \text{🩸}&\enspace\text{Alkaline phosphatase} \\
 \text{🩸}&\enspace\text{Gamma-glutamyltransferase} \\
 \text{🩸}&\enspace\text{Alanine aminotransferase} \\
+\text{🩸}&\enspace\text{Total bilirubin} \\
 \text{🩸}&\enspace\text{Serum chloride} \\
-\text{🩸}&\enspace\text{Serum sodium} \\
 \text{🩸}&\enspace\text{Serum total CO₂ (bicarbonate estimate)} \\
 \text{🩸}&\enspace\text{Serum iron} \\
 \text{🩸}&\enspace\text{Total iron-binding capacity} \\
@@ -110,6 +114,7 @@ Whereas most biological aging clocks start with the biomarkers available in a pa
 \text{🩸}&\enspace\text{Total blood homocysteine} \\
 \text{🩸}&\enspace\text{C-reactive protein} \\
 \text{🩸}&\enspace\text{Glycated hemoglobin} \\
+\text{🩸}&\enspace\text{Serum C-peptide} \\
 \text{🩸}&\enspace\text{Fasting plasma glucose} \\
 \text{🩸}&\enspace\text{Fasting insulin} \\[5pt]
 \text{🧪}&\enspace\text{Spot urine albumin} \\
@@ -155,9 +160,10 @@ Whereas most biological aging clocks start with the biomarkers available in a pa
 18. [Put the mortality curves on a common scale](docs/groups.md)
 19. [Discount information the curves share](docs/ranking.md)
 20. [Optimize the clock for repeatability](docs/stability.md)
-21. [Estimate uncertainty from missing readings](docs/risk-curves.md)
-22. [Test the equations on people held out of training](docs/performance.md)
-23. [Convert the mortality score to years](docs/years.md)
+21. [Distribute influence across biomarkers](docs/influence.md)<br>We want the clock to reflect your overall health without any single measurement having disproportionate influence. [53 biomarkers](https://nopara73.github.io/LongevityWorldClock/curves/#step-21/kept) remain.
+22. [Estimate uncertainty from missing readings](docs/risk-curves.md)
+23. [Test the equations on people held out of training](docs/performance.md)
+24. [Convert the mortality score to years](docs/years.md)
 
 ## Opportunities for individualization
 

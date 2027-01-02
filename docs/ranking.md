@@ -16,7 +16,7 @@ For each curve we add up its squared correlations with all the curves, including
 
 ![How much influence does each grip curve keep?](assets/step-19.svg)
 
-Maximum grip keeps **0.382** of a vote and combined grip keeps **0.382**. The discount includes their overlap with all the other scores. These are starting weights. Both men’s grip curves received zero weight when we optimized repeatability in years.
+Maximum grip keeps **0.382** of a vote and combined grip keeps **0.382**. The discount includes their overlap with all the other scores. Both measures of grip still contribute to the men’s final score.
 
 [How the discounts were calculated](fitting.md#shared-information)
 

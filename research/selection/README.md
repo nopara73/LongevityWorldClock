@@ -88,4 +88,4 @@ Of 242 measurements that reached the data search, 160 had usable individual foll
 [Changes by decision](decisions.md#screening-changes)
 
 
-[Step 15 · Biomarkers with nonzero weight](https://nopara73.github.io/LongevityWorldClock/curves/#step-15/kept) · [Whole-clock repeatability](../../docs/stability.md)
+[Step 15 · Repeatability](https://nopara73.github.io/LongevityWorldClock/curves/#step-15/kept) · [Step 21 · Final biomarkers](https://nopara73.github.io/LongevityWorldClock/curves/#step-21/kept) · [How we distribute influence](../../docs/influence.md)

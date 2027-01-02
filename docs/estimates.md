@@ -2,7 +2,7 @@
 
 These 106 readings belong to 35 groups. Equivalent readings share a screening decision. Follow a measurement to see its definition, evidence and reason for stopping.
 
-The last two columns show where each measurement first failed or whether it passed through Step 15.
+The last two columns show where each measurement first failed or whether it passed through Step 21.
 
 [How we decided what to count](filters.md) · [Measurements compared in the same people](methods.md)
 

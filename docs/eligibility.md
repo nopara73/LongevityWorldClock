@@ -2,7 +2,7 @@
 
 Each row has mortality data for at least one sex. The table shows the first step each biomarker failed. Open its name for the evidence. A reading may also enter as an ingredient without having its own curve.
 
-[11. Data](surveys.md) · [12. Repeatability](repeatability.md) · [13. Mortality](screen.md) · [14. Recommendations](direction.md) · [15. Clock repeatability](finalists.md) · [Input list](measurements.md)
+[11. Data](surveys.md) · [12. Repeatability](repeatability.md) · [13. Mortality](screen.md) · [14. Recommendations](direction.md) · [15. Clock repeatability](finalists.md) · [21. Influence](influence.md) · [Input list](measurements.md)
 
 | Biomarker | Men | Women |
 | --- | ---: | ---: |
@@ -10,7 +10,7 @@ Each row has mortality data for at least one sex. The table shows the first step
 | [A Body Shape Index (ABSI)](https://nopara73.github.io/LongevityWorldClock/curves/#m6638) | Step 14 | Step 14 |
 | [Absolute Basophil Count](https://nopara73.github.io/LongevityWorldClock/curves/#m967) | Step 12 | Step 12 |
 | [Absolute Eosinophil Count](https://nopara73.github.io/LongevityWorldClock/curves/#m971) | Step 12 | Step 12 |
-| [Absolute Lymphocyte Count](https://nopara73.github.io/LongevityWorldClock/curves/#m972) | Step 15 | In the equation |
+| [Absolute Lymphocyte Count](https://nopara73.github.io/LongevityWorldClock/curves/#m972) | In the equation | In the equation |
 | [Absolute Monocyte Count](https://nopara73.github.io/LongevityWorldClock/curves/#m973) | Step 12 | Step 12 |
 | [Absolute Neutrophil Count](https://nopara73.github.io/LongevityWorldClock/curves/#m974) | Step 12 | Step 12 |
 | [Activated partial thromboplastin time](https://nopara73.github.io/LongevityWorldClock/curves/#m975) | Step 12 | Step 12 |
@@ -23,22 +23,22 @@ Each row has mortality data for at least one sex. The table shows the first step
 | [Aspartate aminotransferase](https://nopara73.github.io/LongevityWorldClock/curves/#m120) | Step 13 | Step 13 |
 | [AST-to-ALT ratio (De Ritis ratio)](https://nopara73.github.io/LongevityWorldClock/curves/#m7075) | Step 14 | Step 14 |
 | [AST-to-platelet ratio index (APRI)](https://nopara73.github.io/LongevityWorldClock/curves/#m6610) | Step 14 | Step 13 |
-| [Bicarbonate (reported as total CO₂)](https://nopara73.github.io/LongevityWorldClock/curves/#m114) | In the equation | In the equation |
+| [Bicarbonate (reported as total CO₂)](https://nopara73.github.io/LongevityWorldClock/curves/#m114) | Step 21 | In the equation |
 | [Blood urea nitrogen](https://nopara73.github.io/LongevityWorldClock/curves/#m110) | In the equation | In the equation |
 | [Body adiposity index (BAI)](https://nopara73.github.io/LongevityWorldClock/curves/#m7088) | Step 14 | In the equation |
 | [Body mass index](https://nopara73.github.io/LongevityWorldClock/curves/#m27) | Step 14 | Step 14 |
 | [Body temperature](https://nopara73.github.io/LongevityWorldClock/curves/#m10) | Step 12 | Step 12 |
 | [Body weight](https://nopara73.github.io/LongevityWorldClock/curves/#m19) | Step 14 | Step 14 |
 | [C-reactive protein (CRP / hs-CRP)](https://nopara73.github.io/LongevityWorldClock/curves/#m1125) | In the equation | In the equation |
-| [Calcium](https://nopara73.github.io/LongevityWorldClock/curves/#m115) | In the equation | Step 15 |
+| [Calcium](https://nopara73.github.io/LongevityWorldClock/curves/#m115) | Step 15 | Step 15 |
 | [Calculated free testosterone (Vermeulen)](https://nopara73.github.io/LongevityWorldClock/curves/#m6888) | Step 12 | Step 12 |
 | [Calf circumference](https://nopara73.github.io/LongevityWorldClock/curves/#m30) | Step 12 | Step 12 |
 | [CERAD delayed word recall](https://nopara73.github.io/LongevityWorldClock/curves/#m867) | Step 12 | Step 12 |
 | [CERAD immediate word recall](https://nopara73.github.io/LongevityWorldClock/curves/#m868) | Step 12 | Step 12 |
-| [Chloride](https://nopara73.github.io/LongevityWorldClock/curves/#m113) | Step 15 | In the equation |
+| [Chloride](https://nopara73.github.io/LongevityWorldClock/curves/#m113) | In the equation | In the equation |
 | [Cholesterol Ratio](https://nopara73.github.io/LongevityWorldClock/curves/#m1226) | Step 14 | Step 14 |
 | [Cholesterol, LDL, Measured](https://nopara73.github.io/LongevityWorldClock/curves/#m1224) | Step 12 | Step 12 |
-| [Combined handgrip strength](https://nopara73.github.io/LongevityWorldClock/curves/#m7074) | Step 15 | Step 13 |
+| [Combined handgrip strength](https://nopara73.github.io/LongevityWorldClock/curves/#m7074) | In the equation | Step 13 |
 | [Conicity index](https://nopara73.github.io/LongevityWorldClock/curves/#m6639) | Step 13 | Step 14 |
 | [Controlling Nutritional Status (CONUT) score](https://nopara73.github.io/LongevityWorldClock/curves/#m7483) | Step 13 | Step 13 |
 | [Corrected QT interval](https://nopara73.github.io/LongevityWorldClock/curves/#m545) | Step 12 | Step 12 |
@@ -62,21 +62,21 @@ Each row has mortality data for at least one sex. The table shows the first step
 | [First-morning urine albumin-to-creatinine ratio](https://nopara73.github.io/LongevityWorldClock/curves/#m1276) | Step 12 | Step 12 |
 | [Five-times sit-to-stand completion time (5×STS)](https://nopara73.github.io/LongevityWorldClock/curves/#m911) | Step 12 | Step 12 |
 | [Folate](https://nopara73.github.io/LongevityWorldClock/curves/#m132) | In the equation | In the equation |
-| [Forced vital capacity (best baseline value)](https://nopara73.github.io/LongevityWorldClock/curves/#m82) | Step 15 | Step 15 |
+| [Forced vital capacity (best baseline value)](https://nopara73.github.io/LongevityWorldClock/curves/#m82) | In the equation | In the equation |
 | [Free thyroxine](https://nopara73.github.io/LongevityWorldClock/curves/#m137) | Step 12 | Step 12 |
 | [Gamma-glutamyl transferase](https://nopara73.github.io/LongevityWorldClock/curves/#m125) | Step 14 | In the equation |
 | [Geriatric Nutritional Risk Index (GNRI)](https://nopara73.github.io/LongevityWorldClock/curves/#m7482) | Step 14 | Step 14 |
 | [Geriatric Nutritional Risk Index with BMI 22 as reference](https://nopara73.github.io/LongevityWorldClock/curves/#m7569) | Step 14 | Step 14 |
 | [Glucose, refrigerated serum](https://nopara73.github.io/LongevityWorldClock/curves/#m958) | In the equation | In the equation |
-| [Grip strength](https://nopara73.github.io/LongevityWorldClock/curves/#m53) | Step 15 | In the equation |
+| [Grip strength](https://nopara73.github.io/LongevityWorldClock/curves/#m53) | In the equation | In the equation |
 | [HDL cholesterol](https://nopara73.github.io/LongevityWorldClock/curves/#m94) | In the equation | In the equation |
 | [Heart rate variability (high-frequency power)](https://nopara73.github.io/LongevityWorldClock/curves/#m6465) | Step 12 | Step 12 |
 | [Heart rate variability (low-frequency power)](https://nopara73.github.io/LongevityWorldClock/curves/#m6466) | Step 12 | Step 12 |
 | [Heart rate variability (pNN50)](https://nopara73.github.io/LongevityWorldClock/curves/#m6463) | Step 12 | Step 12 |
 | [Heart rate variability (RMSSD)](https://nopara73.github.io/LongevityWorldClock/curves/#m6462) | Step 12 | Step 12 |
 | [Heart rate variability (SDNN)](https://nopara73.github.io/LongevityWorldClock/curves/#m13) | Step 12 | Step 12 |
-| [Hematocrit](https://nopara73.github.io/LongevityWorldClock/curves/#m101) | Step 15 | In the equation |
-| [Hemoglobin](https://nopara73.github.io/LongevityWorldClock/curves/#m100) | Step 15 | In the equation |
+| [Hematocrit](https://nopara73.github.io/LongevityWorldClock/curves/#m101) | Step 21 | In the equation |
+| [Hemoglobin](https://nopara73.github.io/LongevityWorldClock/curves/#m100) | In the equation | In the equation |
 | [Hemoglobin A1c](https://nopara73.github.io/LongevityWorldClock/curves/#m87) | In the equation | In the equation |
 | [Hip circumference](https://nopara73.github.io/LongevityWorldClock/curves/#m21) | In the equation | In the equation |
 | [Homeostatic Model Assessment of Insulin Resistance (HOMA-IR)](https://nopara73.github.io/LongevityWorldClock/curves/#m6603) | Step 13 | Step 14 |
@@ -88,13 +88,13 @@ Each row has mortality data for at least one sex. The table shows the first step
 | [LDL-Cholesterol, NIH equation 2](https://nopara73.github.io/LongevityWorldClock/curves/#m1230) | Step 14 | Step 14 |
 | [Lipid accumulation product (LAP)](https://nopara73.github.io/LongevityWorldClock/curves/#m7079) | Step 13 | Step 13 |
 | [Luteinizing hormone](https://nopara73.github.io/LongevityWorldClock/curves/#m1098) | Step 13 | Step 13 |
-| [Lymphocyte percentage](https://nopara73.github.io/LongevityWorldClock/curves/#m1022) | In the equation | In the equation |
+| [Lymphocyte percentage](https://nopara73.github.io/LongevityWorldClock/curves/#m1022) | In the equation | Step 15 |
 | [Magnesium](https://nopara73.github.io/LongevityWorldClock/curves/#m133) | Step 12 | Step 12 |
 | [Mean corpuscular hemoglobin](https://nopara73.github.io/LongevityWorldClock/curves/#m104) | Step 14 | Step 14 |
 | [Mean corpuscular hemoglobin concentration](https://nopara73.github.io/LongevityWorldClock/curves/#m105) | Step 14 | Step 14 |
 | [Mean corpuscular volume](https://nopara73.github.io/LongevityWorldClock/curves/#m103) | Step 14 | Step 14 |
 | [Metabolic score for insulin resistance (METS-IR)](https://nopara73.github.io/LongevityWorldClock/curves/#m7082) | Step 14 | Step 14 |
-| [Mid-arm muscle circumference (skinfold-corrected)](https://nopara73.github.io/LongevityWorldClock/curves/#m6628) | Step 15 | In the equation |
+| [Mid-arm muscle circumference (skinfold-corrected)](https://nopara73.github.io/LongevityWorldClock/curves/#m6628) | In the equation | In the equation |
 | [Mini-Mental State Examination score](https://nopara73.github.io/LongevityWorldClock/curves/#m884) | Step 12 | Step 12 |
 | [Monocyte percentage](https://nopara73.github.io/LongevityWorldClock/curves/#m1040) | Step 12 | Step 12 |
 | [Non-HDL cholesterol](https://nopara73.github.io/LongevityWorldClock/curves/#m96) | Step 14 | Step 14 |
@@ -121,7 +121,7 @@ Each row has mortality data for at least one sex. The table shows the first step
 | [Resting brachial pulse pressure](https://nopara73.github.io/LongevityWorldClock/curves/#m7414) | Step 14 | Step 14 |
 | [Resting heart rate](https://nopara73.github.io/LongevityWorldClock/curves/#m9) | In the equation | Step 14 |
 | [Resting LF/HF heart-rate variability ratio](https://nopara73.github.io/LongevityWorldClock/curves/#m7113) | Step 12 | Step 12 |
-| [Serum C-peptide](https://nopara73.github.io/LongevityWorldClock/curves/#m847) | In the equation | Step 15 |
+| [Serum C-peptide](https://nopara73.github.io/LongevityWorldClock/curves/#m847) | In the equation | In the equation |
 | [Serum FSH](https://nopara73.github.io/LongevityWorldClock/curves/#m848) | Step 13 | Step 13 |
 | [Serum iron](https://nopara73.github.io/LongevityWorldClock/curves/#m127) | Step 15 | In the equation |
 | [Serum lactate dehydrogenase](https://nopara73.github.io/LongevityWorldClock/curves/#m965) | Step 14 | Step 14 |
@@ -130,16 +130,16 @@ Each row has mortality data for at least one sex. The table shows the first step
 | [Sex hormone-binding globulin](https://nopara73.github.io/LongevityWorldClock/curves/#m1104) | Step 12 | Step 12 |
 | [Simple reaction time variability](https://nopara73.github.io/LongevityWorldClock/curves/#m7479) | Step 13 | Step 13 |
 | [Six-minute walk distance (6MWD)](https://nopara73.github.io/LongevityWorldClock/curves/#m6472) | Step 12 | Step 12 |
-| [Sodium](https://nopara73.github.io/LongevityWorldClock/curves/#m111) | In the equation | In the equation |
+| [Sodium](https://nopara73.github.io/LongevityWorldClock/curves/#m111) | Step 15 | Step 15 |
 | [Spot urine albumin concentration](https://nopara73.github.io/LongevityWorldClock/curves/#m1239) | In the equation | In the equation |
 | [Suprailiac skinfold](https://nopara73.github.io/LongevityWorldClock/curves/#m447) | Step 14 | Step 13 |
 | [Systolic blood pressure (resting mean)](https://nopara73.github.io/LongevityWorldClock/curves/#m7) | In the equation | Step 14 |
-| [Thigh circumference](https://nopara73.github.io/LongevityWorldClock/curves/#m29) | Step 15 | In the equation |
+| [Thigh circumference](https://nopara73.github.io/LongevityWorldClock/curves/#m29) | In the equation | In the equation |
 | [Thyroid-stimulating hormone](https://nopara73.github.io/LongevityWorldClock/curves/#m136) | Step 13 | Step 14 |
 | [Timed urine creatinine clearance](https://nopara73.github.io/LongevityWorldClock/curves/#m6705) | Step 12 | Step 12 |
-| [Total bilirubin](https://nopara73.github.io/LongevityWorldClock/curves/#m122) | In the equation | Step 15 |
+| [Total bilirubin](https://nopara73.github.io/LongevityWorldClock/curves/#m122) | In the equation | In the equation |
 | [Total cholesterol](https://nopara73.github.io/LongevityWorldClock/curves/#m95) | Step 14 | Step 14 |
-| [Total iron-binding capacity](https://nopara73.github.io/LongevityWorldClock/curves/#m128) | In the equation | Step 15 |
+| [Total iron-binding capacity](https://nopara73.github.io/LongevityWorldClock/curves/#m128) | In the equation | In the equation |
 | [Total protein](https://nopara73.github.io/LongevityWorldClock/curves/#m124) | In the equation | In the equation |
 | [Total testosterone](https://nopara73.github.io/LongevityWorldClock/curves/#m138) | Step 12 | Step 12 |
 | [Transferrin](https://nopara73.github.io/LongevityWorldClock/curves/#m1454) | Step 12 | Step 12 |
@@ -154,12 +154,12 @@ Each row has mortality data for at least one sex. The table shows the first step
 | [Triglyceride–glucose index × waist-to-height ratio (TyG-WHtR)](https://nopara73.github.io/LongevityWorldClock/curves/#m7085) | Step 14 | Step 14 |
 | [Triiodothyronine (T3), free](https://nopara73.github.io/LongevityWorldClock/curves/#m1113) | Step 12 | Step 12 |
 | [Two-hour plasma glucose (OGTT)](https://nopara73.github.io/LongevityWorldClock/curves/#m966) | Step 12 | Step 12 |
-| [Upper arm circumference](https://nopara73.github.io/LongevityWorldClock/curves/#m28) | Step 15 | In the equation |
+| [Upper arm circumference](https://nopara73.github.io/LongevityWorldClock/curves/#m28) | In the equation | In the equation |
 | [Urate](https://nopara73.github.io/LongevityWorldClock/curves/#m864) | In the equation | In the equation |
 | [Urine albumin-to-creatinine ratio](https://nopara73.github.io/LongevityWorldClock/curves/#m118) | In the equation | In the equation |
 | [Urine concentration (specific gravity)](https://nopara73.github.io/LongevityWorldClock/curves/#m142) | Step 12 | Step 12 |
 | [Visceral adiposity index (VAI)](https://nopara73.github.io/LongevityWorldClock/curves/#m6640) | Step 13 | Step 14 |
-| [Vitamin B12](https://nopara73.github.io/LongevityWorldClock/curves/#m131) | In the equation | Step 13 |
+| [Vitamin B12](https://nopara73.github.io/LongevityWorldClock/curves/#m131) | Step 21 | Step 13 |
 | [Waist circumference](https://nopara73.github.io/LongevityWorldClock/curves/#m20) | Step 14 | Step 14 |
 | [Waist-to-height ratio](https://nopara73.github.io/LongevityWorldClock/curves/#m31) | Step 14 | Step 14 |
 | [Waist-to-hip ratio](https://nopara73.github.io/LongevityWorldClock/curves/#m32) | Step 13 | Step 14 |

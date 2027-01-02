@@ -1,6 +1,6 @@
 # Optimize the clock for repeatability
 
-Take the same test twice. A small change in mortality score might move your biological age by a few months in one part of the scale and several years in another. We want the age you see to be repeatable.
+If two tests tend to rise and fall together, giving both a large weight can make your score jump from one visit to the next. If their changes offset each other, the combination can be steadier than either test alone.
 
 Three things matter when we decide how much weight to give a biomarker.
 
@@ -8,20 +8,20 @@ Three things matter when we decide how much weight to give a biomarker.
 - How much information it shares with other biomarkers.
 - How much it contributes to the instability of the entire clock.
 
-### Measure the change in years
+### Start with each test on its own
 
-We had two visits for 404 men and 470 women in development. We scored each visit independently using the same set of tests. Each time we tried new weights, we rebuilt the [conversion to years](years.md). We converted each possible profile separately, then averaged the ages for that visit.
+We gave more weight to biomarkers whose scores varied little between visits compared with the differences between people. That gave us a first set of weights and a benchmark for predicting mortality.
 
-Suppose two people’s ages change by 2 and 6 years. Square those changes, average them and take the square root. That gives **√((4 + 36) / 2) = 4.47 years**. This root mean square (RMS) gives large swings more influence.
+### Check the whole score
 
-### Prevent an easy win
+We scored two visits independently for 404 men and 470 women in development. We used the same tests at both visits. We squared each person’s change, averaged the squares and took the square root. Large swings count more this way.
 
-A clock that always says 50 would never change. We first built a benchmark that kept the mortality score steady. We required the new clock to do at least as well at ranking mortality and to keep at least as much variation between people’s average ages across the two visits.
+Simply halving all weights would halve that number. So we divided it by the standard deviation of the scores across both visits. Halving the weights now halves both numbers and buys us nothing.
 
-![RMS change in biological years · development visits](assets/step-20.svg)
+![Repeat-visit movement · pooled score standard deviations](assets/step-20.svg)
 
-Within those limits we searched for weights that minimized RMS change in years. A weight could reach zero, as [Step 15](finalists.md) shows. It couldn’t reverse a curve. The limits apply in development. [Step 22](performance.md) shows what happened in the test samples.
+We looked for the weights that minimized this movement while ranking at least as many mortality pairs correctly as our benchmark. A weight could reach zero, as [Step 15](finalists.md) shows. It couldn’t reverse a curve.
 
-[Exact objective and constraints](fitting.md#repeatability) · [Paired tests and timing](full-results.md#repeat-visits)
+[Calculation](fitting.md#repeatability) · [Repeat visits and timing](full-results.md#repeat-visits)
 
-[Next → Estimate uncertainty from missing readings](risk-curves.md)
+[Next → Distribute influence across biomarkers](influence.md)
