@@ -10,7 +10,7 @@ from research.selection.guide import SITE
 from research.selection.rwapob import estimate_groups
 
 from . import routes
-from .combined_chapters import inputs, screening_outcome, screening_steps, table
+from .combined_chapters import inputs, table
 from .labels import LABELS
 
 
@@ -50,11 +50,15 @@ def gallery(c):
 def appendices(s, data):
     out = {}
     cat = s.early.catalogue
-    groups = screening_steps(s)
+    groups = {
+        int(i): set(map(tuple, v["pairs"])) for i, v in s.selection["steps"].items() if int(i) >= 11
+    }
 
     def qualified(step, sex):
         return {k for k, i in groups[step] if i == sex}
 
+    groups[15] = set(map(tuple, s.step15["pairs"]))
+    groups[21] = set(map(tuple, s.finalists["pairs"]))
     panel = {c.side: [t["metric"] for t in c.direct] for c in s.clocks}
 
     def link(route, label):
@@ -72,7 +76,12 @@ def appendices(s, data):
     evidence = []
     for i in sorted(data["items"], key=lambda i: cat["metrics"][i["k"]]["name"].casefold()):
         k = i["k"]
-        rows = [screening_outcome(groups, k, sex, "In the equation") for sex in (1, 2)]
+        rows = []
+        for sex in (1, 2):
+            stop = next(
+                (step for step in (11, 12, 13, 14, 15, 21) if (k, sex) not in groups[step]), None
+            )
+            rows.append(f"Step {stop}" if stop else "In the equation")
         evidence.append([link(f"test/{k}", cat["metrics"][k]["name"]), *rows])
     assert {i["k"] for i in data["items"]} == {k for k, _ in groups[11]}
     out["docs/eligibility.md"] = (

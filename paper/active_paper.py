@@ -287,41 +287,38 @@ def race(doc, s):
     )
 
 
-def final_lists(doc, s):
-    y = doc.begin(
-        "Step 15   /   Finalists",
-        STAGES[14][0],
-        f"Of the {s.survivors[13]} eligible biomarkers, {s.step15['count'][2]} kept positive weight when we optimized repeatability in years (Step 20). The lists below show the {s.finalists['count'][2]} that contribute after we distribute influence (Step 21).",
-        display=False,
-    )
+def repeatability_page(doc, s, files):
+    y = doc.begin("Step 15   /   Screening", STAGES[14][0], display=False)
     doc.text(L, 79, STAGES[14][0], TB, 21, INK, limit=B)
-    sets = [{t["metric"] for t in c.direct} for c in s.clocks]
-    a, b = sets
-    names = {t["metric"]: clean(t["name"]) for c in s.clocks for t in c.direct}
-    for title, group in [("Both clocks", a & b), ("Men only", a - b), ("Women only", b - a)]:
-        y = doc.heading(y + 7, f"{title}   /   {len(group)}")
-        y = doc.para(
-            y,
-            ", ".join(sorted((names[k] for k in group), key=str.casefold)) + ".",
-            size=10,
-            lead=13,
-        )
-    y = doc.heading(y + 7, "Painful losses")
-    zero = s.step15["zero"]
-    for c, i in zip(s.clocks, (1, 2), strict=True):
-        lost = ", ".join(clean(c.terms_by_id[k]["name"]) for k, j in zero if j == i)
-        y = doc.para(y, f"{c.sexes}, Step 20. Zero weight for {lost}.", size=10, lead=13) + 4
-    y = doc.para(
-        y + 4,
-        f"Step 21 redistributed influence across the same terms. Vitamin B12 has almost no influence in men. The men’s equation uses {len(a)} contributions and the women’s uses {len(b)}. They require {len(s.m.direct_fields)} and {len(s.w.direct_fields)} distinct readings respectively. Other readings can help estimate missing values.",
-        size=10.4,
-        lead=13.5,
+    body = files["docs/finalists.md"]
+    intro, losses = body.split("## Painful losses\n\n")
+    for paragraph in intro.strip().split("\n\n")[1:]:
+        if "#step-15/" in paragraph:
+            continue
+        y = doc.para(y, clean(paragraph)) + 8
+    entered = s.selection["steps"]["14"]["count"]
+    counts = zip(("Men", "Women", "Distinct biomarkers"), entered, s.step15["count"], strict=True)
+    y = doc.table(
+        y,
+        ["Group", "Considered", "Excluded", "Remaining"],
+        [[label, n, n - k, k] for label, n, k in counts],
+        [163, 124, 109, 124],
+        rh=19,
     )
+    y = doc.heading(y + 18, "Painful losses")
+    for block in losses.split("[Next →", 1)[0].strip().split("\n\n"):
+        if block.startswith("### "):
+            doc.text(L, y, block[4:], SB, 10, TEAL)
+            y += 16
+        else:
+            for line in block.splitlines():
+                y = doc.para(y, clean(line.removeprefix("- ")), size=11, lead=13.5) + 5
+            y += 7
     screening.bottom(
         doc,
         y,
         ("Step 20 · Repeatability", doc.source("docs/stability.md")),
-        ("The final lists", doc.source("docs/finalists.md")),
+        ("Exclusions and evidence", doc.source("docs/finalists.md#painful-losses")),
     )
 
 
@@ -647,7 +644,7 @@ def render(folder, info, s, old, files):
         [
             ("scoring", lambda d: checks(d, s, files)),
             ("direction", lambda d: filter_page(d, s, files, 14)),
-            ("finalists", lambda d: final_lists(d, s)),
+            ("finalists", lambda d: repeatability_page(d, s, files)),
             ("choice", lambda d: comparison(d, s, plots[16])),
             ("comparison", lambda d: race(d, s)),
         ]
