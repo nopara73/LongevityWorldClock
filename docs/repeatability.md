@@ -10,7 +10,7 @@ For [red cell distribution width](https://nopara73.github.io/LongevityWorldClock
 
 [Combined grip strength](https://nopara73.github.io/LongevityWorldClock/curves/#m7074) adds the best effort of each hand. We need repeat measurements of both hands to check how much each hand and their sum changed. Two studies supplied 53 such pairs, all 3–14 days apart.
 
-At this step we ask whether comparable retests exist for the biomarker and every input. At [Step 20](stability.md) we use the changes between visits to find weights that keep the mortality score steady.
+At this step we ask whether comparable retests exist for the biomarker and every input. At [Step 20](stability.md) we use those repeat visits to find weights that keep biological age steady.
 
 **[103 biomarkers](https://nopara73.github.io/LongevityWorldClock/curves/#step-12/kept) remain**, 103 for men and 103 for women. [All retest counts and gaps](../research/selection/decisions.md#step-12-retests) · [Timing and sources](../research/selection/methods.md#repeatability)
 

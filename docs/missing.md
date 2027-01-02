@@ -8,9 +8,9 @@ Some urine samples are more dilute than others. With the same amount of albumin 
 
 | Creatinine | Albumin / creatinine | Ratio contribution |
 | --- | ---: | ---: |
-| 50 mg/dL | 30 mg/g | 0.0103106 |
-| 100 mg/dL | 15 mg/g | 0.0072329 |
-| 150 mg/dL | 10 mg/g | 0.0026269 |
+| 50 mg/dL | 30 mg/g | 0.0109377 |
+| 100 mg/dL | 15 mg/g | 0.0076728 |
+| 150 mg/dL | 10 mg/g | 0.0027866 |
 
 ![One urine albumin result, different concentrations](assets/step-17.svg)
 
@@ -18,7 +18,7 @@ Some urine samples are more dilute than others. With the same amount of albumin 
 
 We learned from the development sample which creatinine readings are more likely given the albumin result. For each possible reading we calculate the ratio and look up its contribution. Then we take the probability-weighted average.
 
-With just urine albumin, the estimated contribution of the ratio is **0.0040675**. If creatinine comes back at 100 mg/dL, we use **0.0072329**.
+With just urine albumin, the estimated contribution of the ratio is **0.0043148**. If creatinine comes back at 100 mg/dL, we use **0.0076728**.
 
 We use the same albumin reading in both calculations. Every other combination shares its ingredients in the same way.
 

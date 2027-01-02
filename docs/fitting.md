@@ -18,135 +18,132 @@ For each curve and sex, score each visit separately. Let V be the variance of th
 
 A negative estimate gets zero weight so the curve cannot reverse. When V is zero or comparable sex-specific pairs are unavailable we substitute the median estimable R in that sex. The grip file with men did not identify sex by row. We used this fallback for both male grip terms. The women’s estimate uses 32 participants. We can check the short grip interval only. [Retest coverage](../research/selection/decisions.md#step-12-retests)
 
-### The whole score
+### Two safeguards
 
-Use the Step 14 panel and each participant’s available tests common to both visits. Score each visit separately. Write V for the population covariance matrix of the pre-repeatability contributions pooled across both visits and N for half the mean outer product of the paired changes. For any weight vector b, the squared RMS change divided by twice the pooled variance is **(bᵀNb)/(bᵀVb)**. The movement below is the square root of twice that ratio.
+We first fit a benchmark to the calibrated, overlap-discounted terms. COBYLA starts at the individual factors and minimizes the mean squared change in mortality score divided by twice its pooled variance. It must match or exceed the individual model’s age-adjusted development C-index.
 
-COBYLA starts at the individual weights and minimizes this ratio, subject to nonnegative factors and a development C-index at least as high as the individual weighting achieves. We verify the ranking on all eligible development pairs. Step 15 reports the positive factors in the resulting vector b. The lower bound on the C-index applies here only.
+We start the years search from those benchmark weights. At each trial we score each visit from the same available tests, taking no information from the other visit’s values. We rebuild the [age map](years.md) using US survey participants in development and the reference-only 18–19-year-olds. We exclude both test groups. For each visit we convert all 2,048 possible scores to years and average them.
 
-| Development | Visit pairs | Movement in SD | C-index |
-| --- | ---: | ---: | ---: |
-| Men | 404 | 0.34774 → 0.28142 | 0.65093966 → 0.65098027 |
-| Women | 470 | 0.37340 → 0.29440 | 0.65015131 → 0.65015889 |
+Write A and B for the resulting ages on the two visits. Minimize **√mean((A − B)²)**. The population SD of **(A + B) / 2** across people must reach the benchmark’s SD. The C-index on the original development mortality pairs must reach the benchmark’s achieved C-index. Neither constraint applies to the held-out results.
+
+| Development | Visit pairs | Reference people | RMS years | Between-person SD | C-index |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Men | 404 | 20,395 | 8.1452 → 7.5888 | 27.4923 → 27.5069 | 0.65098027 → 0.65098273 |
+| Women | 470 | 22,139 | 9.2592 → 8.9750 | 30.9290 → 30.9420 | 0.65015889 → 0.65016267 |
+
+Both searches allow zero weights, forbid negative weights and normalize the factors to mean one. The SLSQP search uses approximate derivatives to propose weights. We check the fitted solution after removing numerical residue at zero, using the full empirical age lookup and exact concordance. The men’s search reached its evaluation budget. Both solutions are local and a better feasible fit may exist.
+
+Call these Step 20 factors b. [Step 15](finalists.md) reports the positive terms. After fixing the weights we apply the full reference protocol, including the test surveys. This can change the ages and their spread. The results above refer to the development map.
 
 ## Distributing influence
 
 Take the terms with positive b. For each, collect every development contribution from a recorded measurement or a calculation using measured ingredients. Include participants without mortality linkage. Sort these calibrated, overlap-discounted contributions u from smallest to largest. With n readings and indices starting at zero, their mean absolute gap across distinct people is **G = 2 Σᵢ (2i − n + 1) uᵢ / [n(n − 1)]**. Each value enters positively for every smaller partner and negatively for every larger one. Ties add nothing.
 
-Use the same within-wave mortality comparisons and continuous age adjustment as in Step 20. Let D be the vector of pre-repeatability contributions for the earlier death minus the other participant’s vector, including the expected contributions of missing readings. Normalize the pair weights to sum to one. Compute **L = E[D]** and the uncentered second moment **M = E[DDᵀ]**. This time the size of each difference matters as well as its sign.
+Use the same within-wave mortality comparisons and continuous age adjustment as in Step 20. Let D be the vector of pre-repeatability contributions for the earlier death minus the other participant’s vector, including the expected contributions of missing readings. Normalize the pair weights to sum to one. Compute **L = E[D]** and the uncentered second moment **M = E[DDᵀ]**. The size of each difference matters as well as its sign.
 
-Start at **b₀ = b / √(bᵀMb)**. Minimize **Σⱼ (Gⱼ wⱼ)²** with nonnegative weights and three constraints.
+Start at **b₀ = b / √(bᵀMb)**. Minimize **Σⱼ (Gⱼ wⱼ)²** with nonnegative weights under the following conditions.
 
 - **wᵀMw = 1** fixes the root mean square gap between mortality scores. Otherwise shrinking every weight would trivially reduce influence.
 - **Lᵀw ≥ Lᵀb₀** preserves the mean signed gap on that scale. A few larger gaps can offset more mistakes. We report the C-index separately.
-- **wᵀ[N − (bᵀNb / bᵀVb)V]w ≤ 0** keeps standardized repeat-visit movement at or below its Step 20 value.
+- Rebuild the same development age map for each trial, using the original mean-one normalization. Keep **RMS change in years no larger** than at Step 20.
+- Keep the **between-person SD of two-visit mean ages at least as large**. A clock that clustered everyone more tightly could otherwise look more repeatable.
 
-| Development | Step | Sum of squared gaps | Signed gap | Movement in SD | C-index |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Men | 20 | 0.084978 | 0.344839 | 0.281423 | 0.650980 |
-| Men | 21 | 0.071184 | 0.344839 | 0.281423 | 0.649491 |
-| Women | 20 | 0.086055 | 0.360247 | 0.294396 | 0.650159 |
-| Women | 21 | 0.065066 | 0.360247 | 0.294396 | 0.648881 |
+| Development | Step | Sum of squared gaps | Signed gap | RMS years | Between-person SD | C-index |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Men | 20 | 0.121320 | 0.349158 | 7.588782 | 27.506904 | 0.650983 |
+| Men | 21 | 0.106332 | 0.349158 | 7.588777 | 27.506905 | 0.650076 |
+| Women | 20 | 0.096211 | 0.360966 | 8.975040 | 30.942037 | 0.650163 |
+| Women | 21 | 0.078894 | 0.360966 | 8.975037 | 30.942038 | 0.649170 |
 
 The two searches use development records. We fit the individual weights and upstream calibrations within training folds for their checks. The two whole-score searches use the full development sample. We examined the test results while choosing this approach. Neither search guarantees a global optimum.
 
-Step 21 uses SLSQP with analytic derivatives in coordinates xⱼ = √Mⱼⱼ wⱼ. We clear numerical residue at zero and verify the constraints again. We restore the Step 20 zeros and scale the final factors to mean one across the full Step 14 panel. Multiply each original coefficient by the **Step 21 factor alone**. The two influence columns below use each solution’s own RMS score gap as one unit.
+Step 21 uses a sequence of local SLSQP fits. Approximate year derivatives guide the search. Every accepted change must pass the empirical age checks. We clear numerical residue at zero and verify the constraints again. We restore the Step 20 zeros and scale the final factors to mean one across the full Step 14 panel. Multiply each original coefficient by the **Step 21 factor alone**. The two influence columns below use each solution’s own RMS score gap as one unit.
 
 | Panel | Biomarker | Measured | G | Step 20 factor | Step 21 factor | Influence before | Influence after |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Men | Systolic blood pressure (resting mean) | 24,914 | 0.002842 | 0.718087 | 0.978865 | 0.020886 | 0.028994 |
-| Men | Diastolic blood pressure (resting mean) | 24,840 | 0.002215 | 0.758424 | 1.553955 | 0.017194 | 0.035876 |
-| Men | Resting heart rate | 21,453 | 0.005715 | 0.950317 | 0.838391 | 0.055588 | 0.049941 |
-| Men | Hip circumference | 6,869 | 0.004420 | 2.251124 | 1.466903 | 0.101838 | 0.067580 |
-| Men | Mid-upper arm circumference | 26,723 | 0.001715 | 0.278470 | 1.266626 | 0.004887 | 0.022637 |
-| Men | Mid-thigh circumference | 10,318 | 0.001825 | 1.462102 | 2.006964 | 0.027312 | 0.038179 |
-| Men | Maximum handgrip strength | 5,105 | 0.003352 | 0.535005 | 0.304884 | 0.018355 | 0.010652 |
-| Men | Forced expiratory volume in one second (FEV₁, best baseline value) | 8,908 | 0.003411 | 1.884378 | 2.237068 | 0.065798 | 0.079547 |
-| Men | Forced vital capacity (best baseline value) | 8,772 | 0.003113 | 1.531049 | 1.526754 | 0.048790 | 0.049546 |
-| Men | Peak expiratory flow before bronchodilator | 9,169 | 0.002535 | 2.124550 | 2.460049 | 0.055122 | 0.064999 |
-| Men | Hemoglobin A1c | 19,278 | 0.002852 | 1.768963 | 2.192681 | 0.051639 | 0.065184 |
-| Men | HDL cholesterol | 22,571 | 0.003474 | 0.336509 | 0.400104 | 0.011965 | 0.014487 |
-| Men | Hemoglobin | 25,046 | 0.001506 | 0.810590 | 1.028290 | 0.012493 | 0.016140 |
-| Men | Hematocrit | 21,813 | 0.001302 | 0.562837 | 0.000000 | 0.007502 | 0.000000 |
-| Men | Red blood cell count | 22,464 | 0.001802 | 1.449140 | 2.242280 | 0.026736 | 0.042129 |
-| Men | Red cell distribution width (RDW-CV) | 15,580 | 0.004541 | 2.238420 | 1.879651 | 0.104049 | 0.088977 |
-| Men | Platelet count | 15,631 | 0.003234 | 0.745085 | 0.818063 | 0.024666 | 0.027580 |
-| Men | Serum creatinine | 23,768 | 0.001797 | 2.338996 | 2.592989 | 0.043031 | 0.048580 |
-| Men | Blood urea nitrogen | 18,267 | 0.002437 | 1.301837 | 0.803752 | 0.032478 | 0.020420 |
-| Men | Serum potassium | 18,377 | 0.002126 | 0.347074 | 0.476827 | 0.007553 | 0.010568 |
-| Men | Serum chloride | 17,009 | 0.001700 | 0.465619 | 0.521391 | 0.008104 | 0.009241 |
-| Men | Serum total CO₂ (bicarbonate estimate) | 16,990 | 0.000609 | 0.301642 | 0.000000 | 0.001879 | 0.000000 |
-| Men | Spot urine albumin-to-creatinine ratio | 17,544 | 0.004002 | 2.005883 | 1.537321 | 0.082170 | 0.064132 |
-| Men | Alkaline phosphatase | 17,002 | 0.003297 | 1.546703 | 1.323018 | 0.052196 | 0.045467 |
-| Men | Total bilirubin | 16,994 | 0.003327 | 0.237221 | 0.332283 | 0.008079 | 0.011525 |
-| Men | Serum albumin | 24,289 | 0.002020 | 0.811865 | 1.288860 | 0.016787 | 0.027139 |
-| Men | Total serum protein | 20,379 | 0.003106 | 1.060998 | 0.827474 | 0.033736 | 0.026794 |
-| Men | Ferritin | 8,690 | 0.001489 | 1.481337 | 2.457732 | 0.022571 | 0.038136 |
-| Men | Total iron-binding capacity | 13,833 | 0.001841 | 0.770500 | 0.832404 | 0.014517 | 0.015972 |
-| Men | Vitamin B12 | 11,569 | 0.001676 | 0.985189 | 0.000000 | 0.016903 | 0.000000 |
-| Men | Serum folate | 17,752 | 0.005111 | 1.130722 | 0.383821 | 0.059157 | 0.020450 |
-| Men | Simple visual reaction time | 1,601 | 0.006457 | 0.642740 | 0.314456 | 0.042482 | 0.021166 |
-| Men | Triceps skinfold thickness | 23,000 | 0.002975 | 1.705118 | 1.639151 | 0.051928 | 0.050836 |
-| Men | Serum C-peptide | 3,932 | 0.004520 | 1.822618 | 1.162023 | 0.084322 | 0.054747 |
-| Men | Serum phosphorus | 18,936 | 0.003936 | 0.419480 | 0.321175 | 0.016901 | 0.013178 |
-| Men | Serum uric acid | 19,554 | 0.004181 | 0.416648 | 0.641285 | 0.017829 | 0.027945 |
-| Men | Random blood glucose | 17,546 | 0.003156 | 1.963675 | 1.819557 | 0.063425 | 0.059850 |
-| Men | Total blood homocysteine | 7,560 | 0.004058 | 1.369869 | 1.008135 | 0.056905 | 0.042648 |
-| Men | Absolute lymphocyte count | 16,324 | 0.001649 | 0.158233 | 0.059464 | 0.002670 | 0.001022 |
-| Men | Lymphocyte percentage | 16,279 | 0.002588 | 0.872078 | 0.988469 | 0.023103 | 0.026667 |
-| Men | C-reactive protein (CRP) | 11,470 | 0.005281 | 0.388837 | 0.608076 | 0.021017 | 0.033470 |
-| Men | Spot urine albumin concentration | 17,550 | 0.003582 | 2.003964 | 1.722823 | 0.073477 | 0.064329 |
-| Men | Mid-arm muscle circumference (skinfold-corrected) | 22,916 | 0.002200 | 0.673001 | 0.684286 | 0.015157 | 0.015694 |
-| Men | Combined handgrip strength (sum of both hand maxima) | 3,623 | 0.003432 | 0.373103 | 0.451701 | 0.013105 | 0.016157 |
-| Women | Diastolic blood pressure (resting mean) | 27,627 | 0.002968 | 1.328328 | 1.505367 | 0.044040 | 0.050505 |
-| Women | Hip circumference | 8,344 | 0.002045 | 1.157715 | 1.389034 | 0.026448 | 0.032112 |
-| Women | Mid-upper arm circumference | 31,247 | 0.001573 | 1.988392 | 2.258443 | 0.034940 | 0.040160 |
-| Women | Mid-thigh circumference | 11,530 | 0.001032 | 1.108450 | 1.687635 | 0.012778 | 0.019687 |
-| Women | Maximum handgrip strength | 5,791 | 0.005408 | 0.967374 | 0.295858 | 0.058430 | 0.018083 |
-| Women | Forced expiratory volume in one second (FEV₁, best baseline value) | 9,622 | 0.002244 | 3.123287 | 2.626291 | 0.078293 | 0.066620 |
-| Women | Forced vital capacity (best baseline value) | 9,509 | 0.002471 | 0.948046 | 1.561909 | 0.026165 | 0.043622 |
-| Women | Peak expiratory flow before bronchodilator | 10,003 | 0.002044 | 0.909022 | 1.051278 | 0.020751 | 0.024285 |
-| Women | Fasting glucose | 10,005 | 0.001908 | 2.021045 | 1.890409 | 0.043062 | 0.040760 |
-| Women | Hemoglobin A1c | 21,656 | 0.002140 | 4.667229 | 3.935524 | 0.111545 | 0.095180 |
-| Women | HDL cholesterol | 25,017 | 0.003944 | 0.794490 | 0.722365 | 0.034996 | 0.032199 |
-| Women | Hemoglobin | 27,652 | 0.001638 | 0.799140 | 1.456724 | 0.014618 | 0.026965 |
-| Women | Hematocrit | 25,444 | 0.001433 | 1.523833 | 1.428709 | 0.024397 | 0.023147 |
-| Women | Red blood cell count | 25,893 | 0.001599 | 0.355453 | 0.590033 | 0.006350 | 0.010667 |
-| Women | Red cell distribution width (RDW-CV) | 17,213 | 0.003775 | 2.279353 | 1.594013 | 0.096113 | 0.068017 |
-| Women | Platelet count | 17,254 | 0.001526 | 0.592384 | 0.825625 | 0.010097 | 0.014240 |
-| Women | White blood cell count | 27,037 | 0.004124 | 1.679090 | 1.045667 | 0.077343 | 0.048741 |
-| Women | Serum creatinine | 26,315 | 0.001685 | 2.168471 | 1.688409 | 0.040805 | 0.032151 |
-| Women | Blood urea nitrogen | 20,239 | 0.001535 | 2.248665 | 1.473440 | 0.038558 | 0.025567 |
-| Women | Serum chloride | 18,591 | 0.001726 | 0.340953 | 0.497421 | 0.006575 | 0.009707 |
-| Women | Serum total CO₂ (bicarbonate estimate) | 18,569 | 0.003843 | 0.033426 | 0.275528 | 0.001435 | 0.011970 |
-| Women | Spot urine albumin-to-creatinine ratio | 19,247 | 0.003443 | 0.571598 | 0.664160 | 0.021982 | 0.025847 |
-| Women | Alanine aminotransferase | 18,756 | 0.002211 | 0.563439 | 0.368177 | 0.013914 | 0.009201 |
-| Women | Alkaline phosphatase | 18,585 | 0.003871 | 0.801750 | 0.852322 | 0.034666 | 0.037293 |
-| Women | Total bilirubin | 18,579 | 0.002111 | 0.085433 | 0.311258 | 0.002015 | 0.007428 |
-| Women | Serum albumin | 27,548 | 0.004378 | 0.744732 | 0.753192 | 0.036422 | 0.037276 |
-| Women | Total serum protein | 23,292 | 0.003480 | 0.804668 | 0.524493 | 0.031274 | 0.020628 |
-| Women | Gamma-glutamyl transferase | 16,336 | 0.004442 | 1.866044 | 1.563247 | 0.092579 | 0.078483 |
-| Women | Serum iron | 26,417 | 0.002595 | 0.561090 | 0.298179 | 0.016264 | 0.008746 |
-| Women | Total iron-binding capacity | 18,935 | 0.000948 | 0.367873 | 0.563829 | 0.003893 | 0.006038 |
-| Women | Transferrin saturation | 18,841 | 0.002343 | 0.330138 | 0.607162 | 0.008640 | 0.016080 |
-| Women | Total 25-hydroxyvitamin D | 17,042 | 0.005728 | 1.128570 | 0.777838 | 0.072201 | 0.050357 |
-| Women | Serum folate | 19,419 | 0.004502 | 1.809184 | 0.765161 | 0.090979 | 0.038937 |
-| Women | Triceps skinfold thickness | 26,298 | 0.002190 | 2.467970 | 3.146388 | 0.060361 | 0.077872 |
-| Women | Serum C-peptide | 4,496 | 0.002097 | 0.007615 | 0.583381 | 0.000178 | 0.013826 |
-| Women | Serum uric acid | 21,677 | 0.002662 | 0.467457 | 0.856664 | 0.013898 | 0.025773 |
-| Women | Fasting insulin | 8,380 | 0.002807 | 0.566050 | 0.717352 | 0.017746 | 0.022758 |
-| Women | Random blood glucose | 19,224 | 0.002206 | 1.130458 | 1.605589 | 0.027858 | 0.040038 |
-| Women | Total blood homocysteine | 8,801 | 0.003050 | 0.983922 | 1.129919 | 0.033524 | 0.038957 |
-| Women | Absolute lymphocyte count | 17,950 | 0.002420 | 0.820389 | 0.996316 | 0.022173 | 0.027249 |
-| Women | C-reactive protein (CRP) | 13,636 | 0.003670 | 0.514923 | 0.599435 | 0.021109 | 0.024867 |
-| Women | Serum triglycerides without a fasting requirement | 17,827 | 0.003580 | 0.490250 | 0.521319 | 0.019602 | 0.021093 |
-| Women | Spot urine albumin concentration | 19,279 | 0.003460 | 0.851387 | 0.997584 | 0.032904 | 0.039014 |
-| Women | Mid-arm muscle circumference (skinfold-corrected) | 26,272 | 0.002594 | 0.202888 | 1.178907 | 0.005877 | 0.034559 |
-| Women | Body adiposity index (BAI) | 7,831 | 0.001826 | 1.828022 | 0.818447 | 0.037291 | 0.016895 |
+| Men | Systolic blood pressure (resting mean) | 24,914 | 0.00284164 | 0.746582 | 0.984313 | 0.0212748 | 0.0282117 |
+| Men | Diastolic blood pressure (resting mean) | 24,840 | 0.00221488 | 1.33245 | 1.52939 | 0.0295951 | 0.034166 |
+| Men | Resting heart rate | 21,453 | 0.00571476 | 1.23711 | 1.10698 | 0.0708967 | 0.0638062 |
+| Men | Hip circumference | 6,869 | 0.00441977 | 3.54665 | 2.67852 | 0.157195 | 0.119405 |
+| Men | Forced expiratory volume in one second (FEV₁, best baseline value) | 8,908 | 0.00341138 | 4.4997 | 3.87664 | 0.153934 | 0.133387 |
+| Men | Peak expiratory flow before bronchodilator | 9,169 | 0.00253482 | 3.10995 | 3.29212 | 0.0790533 | 0.0841684 |
+| Men | Hemoglobin A1c | 19,278 | 0.00285201 | 1.90074 | 2.59462 | 0.0543616 | 0.0746366 |
+| Men | HDL cholesterol | 22,571 | 0.00347374 | 0.235893 | 0.54878 | 0.00821735 | 0.0192275 |
+| Men | Red blood cell count | 22,464 | 0.00180249 | 2.24331 | 2.62558 | 0.0405492 | 0.0477337 |
+| Men | Red cell distribution width (RDW-CV) | 15,580 | 0.00454136 | 2.9041 | 2.65167 | 0.132257 | 0.12146 |
+| Men | Platelet count | 15,631 | 0.00323436 | 0.56189 | 0.708443 | 0.0182247 | 0.0231111 |
+| Men | Serum creatinine | 23,768 | 0.0017974 | 2.84246 | 2.44748 | 0.051234 | 0.0443701 |
+| Men | Blood urea nitrogen | 18,267 | 0.00243736 | 0.856047 | 0.473395 | 0.0209236 | 0.0116378 |
+| Men | Serum sodium | 18,531 | 0.00242863 | 0.275693 | 0.410275 | 0.00671441 | 0.01005 |
+| Men | Serum potassium | 18,377 | 0.0021262 | 0.330833 | 0.349855 | 0.00705398 | 0.00750274 |
+| Men | Serum total CO₂ (bicarbonate estimate) | 16,990 | 0.000608653 | 0.193621 | 0.0835079 | 0.0011818 | 0.000512655 |
+| Men | Total serum calcium | 18,971 | 0.0013818 | 0.0913931 | 0.0756425 | 0.00126642 | 0.00105424 |
+| Men | Spot urine albumin-to-creatinine ratio | 17,544 | 0.00400218 | 1.87843 | 1.63082 | 0.0753897 | 0.065831 |
+| Men | Alkaline phosphatase | 17,002 | 0.00329697 | 1.84649 | 1.53139 | 0.0610494 | 0.0509246 |
+| Men | Total bilirubin | 16,994 | 0.00332737 | 0.383861 | 0.352241 | 0.0128084 | 0.0118214 |
+| Men | Serum albumin | 24,289 | 0.00202007 | 0.866378 | 1.11619 | 0.0175507 | 0.0227421 |
+| Men | Total serum protein | 20,379 | 0.00310642 | 0.762496 | 0.721739 | 0.023753 | 0.0226135 |
+| Men | Ferritin | 8,690 | 0.00148861 | 1.85906 | 2.58453 | 0.0277521 | 0.0388052 |
+| Men | Total iron-binding capacity | 13,833 | 0.00184079 | 1.20829 | 1.05634 | 0.0223046 | 0.0196126 |
+| Men | Vitamin B12 | 11,569 | 0.00167621 | 0.479335 | 1.09984e-05 | 0.00805726 | 1.85945e-07 |
+| Men | Serum folate | 17,752 | 0.0051114 | 0.983969 | 0.495018 | 0.0504361 | 0.0255204 |
+| Men | Simple visual reaction time | 1,601 | 0.0064574 | 0.459544 | 0.406142 | 0.029758 | 0.0264523 |
+| Men | Triceps skinfold thickness | 23,000 | 0.00297531 | 2.02384 | 2.77662 | 0.0603848 | 0.0833252 |
+| Men | Serum C-peptide | 3,932 | 0.00451994 | 1.68246 | 1.61145 | 0.0762601 | 0.0734644 |
+| Men | Serum phosphorus | 18,936 | 0.00393635 | 0.727412 | 0.429787 | 0.028714 | 0.0170638 |
+| Men | Serum uric acid | 19,554 | 0.00418058 | 0.438219 | 0.684143 | 0.0183716 | 0.0288477 |
+| Men | Random blood glucose | 17,546 | 0.00315558 | 2.24274 | 2.04444 | 0.0709705 | 0.06507 |
+| Men | Total blood homocysteine | 7,560 | 0.00405845 | 0.922184 | 1.13277 | 0.0375316 | 0.0463693 |
+| Men | Lymphocyte percentage | 16,279 | 0.00258819 | 0.941034 | 1.00415 | 0.0244243 | 0.0262134 |
+| Men | C-reactive protein (CRP) | 11,470 | 0.00528058 | 0.291323 | 0.606187 | 0.0154268 | 0.0322861 |
+| Men | Spot urine albumin concentration | 17,550 | 0.00358221 | 1.09452 | 1.37882 | 0.0393183 | 0.0498178 |
+| Women | Diastolic blood pressure (resting mean) | 27,627 | 0.00296821 | 1.55826 | 1.5276 | 0.051173 | 0.0506778 |
+| Women | Hip circumference | 8,344 | 0.00204529 | 0.748823 | 1.69328 | 0.0169449 | 0.0387074 |
+| Women | Mid-upper arm circumference | 31,247 | 0.0015732 | 2.23881 | 2.33764 | 0.038968 | 0.041103 |
+| Women | Mid-thigh circumference | 11,530 | 0.00103205 | 0.863534 | 1.23823 | 0.00986023 | 0.0142829 |
+| Women | Maximum handgrip strength | 5,791 | 0.00540751 | 0.802622 | 0.574993 | 0.0480192 | 0.0347514 |
+| Women | Forced expiratory volume in one second (FEV₁, best baseline value) | 9,622 | 0.00224423 | 4.35427 | 3.99235 | 0.108116 | 0.10014 |
+| Women | Peak expiratory flow before bronchodilator | 10,003 | 0.00204373 | 0.966482 | 1.03948 | 0.0218536 | 0.0237439 |
+| Women | Fasting glucose | 10,005 | 0.00190756 | 1.76115 | 2.0673 | 0.037169 | 0.0440753 |
+| Women | Hemoglobin A1c | 21,656 | 0.00213967 | 5.89096 | 4.69114 | 0.139457 | 0.112186 |
+| Women | HDL cholesterol | 25,017 | 0.00394359 | 0.807127 | 0.719719 | 0.035216 | 0.0317225 |
+| Women | Hemoglobin | 27,652 | 0.00163768 | 0.85254 | 1.26542 | 0.0154472 | 0.023162 |
+| Women | Hematocrit | 25,444 | 0.00143334 | 1.40442 | 1.44013 | 0.0222717 | 0.0230709 |
+| Women | Red blood cell count | 25,893 | 0.00159946 | 0.685399 | 0.447433 | 0.012129 | 0.0079986 |
+| Women | Red cell distribution width (RDW-CV) | 17,213 | 0.00377511 | 2.24347 | 1.9501 | 0.0937036 | 0.0822809 |
+| Women | Platelet count | 17,254 | 0.0015259 | 0.600808 | 0.715153 | 0.010143 | 0.0121965 |
+| Women | White blood cell count | 27,037 | 0.00412389 | 1.56643 | 1.13277 | 0.0714699 | 0.052211 |
+| Women | Serum creatinine | 26,315 | 0.00168469 | 2.18328 | 1.85651 | 0.0406945 | 0.0349566 |
+| Women | Blood urea nitrogen | 20,239 | 0.00153516 | 1.8321 | 1.37018 | 0.0311176 | 0.0235095 |
+| Women | Serum sodium | 20,028 | 0.0044974 | 0.218559 | 0.118676 | 0.0108752 | 0.00596537 |
+| Women | Serum chloride | 18,591 | 0.00172642 | 0.455371 | 0.412433 | 0.00869795 | 0.00795813 |
+| Women | Serum total CO₂ (bicarbonate estimate) | 18,569 | 0.00384342 | 0.176231 | 0.240213 | 0.00749388 | 0.0103187 |
+| Women | Spot urine albumin-to-creatinine ratio | 19,247 | 0.00344305 | 0.429816 | 0.470461 | 0.0163732 | 0.0181042 |
+| Women | Alanine aminotransferase | 18,756 | 0.00221094 | 0.53279 | 0.385412 | 0.0130328 | 0.00952388 |
+| Women | Alkaline phosphatase | 18,585 | 0.00387104 | 0.69928 | 0.834979 | 0.0299492 | 0.0361256 |
+| Women | Serum albumin | 27,548 | 0.00437848 | 0.626185 | 0.705328 | 0.0303342 | 0.0345166 |
+| Women | Total serum protein | 23,292 | 0.00347958 | 0.869994 | 0.590168 | 0.0334926 | 0.0229517 |
+| Women | Gamma-glutamyl transferase | 16,336 | 0.0044417 | 1.79788 | 1.6376 | 0.0883521 | 0.0812959 |
+| Women | Serum iron | 26,417 | 0.00259503 | 0.0331441 | 0.269233 | 0.0009516 | 0.00780877 |
+| Women | Transferrin saturation | 18,841 | 0.00234303 | 0.923871 | 0.603646 | 0.0239495 | 0.0158079 |
+| Women | Total 25-hydroxyvitamin D | 17,042 | 0.00572759 | 1.04397 | 0.904394 | 0.0661553 | 0.0578951 |
+| Women | Serum folate | 19,419 | 0.00450209 | 1.98778 | 1.09002 | 0.0990122 | 0.0548481 |
+| Women | Triceps skinfold thickness | 26,298 | 0.00218965 | 3.3965 | 3.58992 | 0.0822835 | 0.0878563 |
+| Women | Serum uric acid | 21,677 | 0.00266169 | 0.313015 | 0.76758 | 0.00921785 | 0.0228346 |
+| Women | Fasting insulin | 8,380 | 0.0028067 | 0.438606 | 0.997899 | 0.01362 | 0.0313036 |
+| Women | Random blood glucose | 19,224 | 0.0022062 | 0.837806 | 1.29231 | 0.0204501 | 0.0318657 |
+| Women | Total blood homocysteine | 8,801 | 0.00305033 | 0.910743 | 1.13949 | 0.0307361 | 0.0388479 |
+| Women | Absolute lymphocyte count | 17,950 | 0.00241972 | 0.882243 | 0.857036 | 0.0236189 | 0.023178 |
+| Women | Lymphocyte percentage | 17,917 | 0.00309877 | 0.0686812 | 0.143493 | 0.00235469 | 0.00496972 |
+| Women | C-reactive protein (CRP) | 13,636 | 0.00367009 | 0.560002 | 0.569612 | 0.0227391 | 0.0233651 |
+| Women | Serum triglycerides without a fasting requirement | 17,827 | 0.00357966 | 0.428172 | 0.484455 | 0.0169577 | 0.0193824 |
+| Women | Spot urine albumin concentration | 19,279 | 0.00346 | 0.876442 | 0.965259 | 0.033551 | 0.0373278 |
+| Women | Mid-arm muscle circumference (skinfold-corrected) | 26,272 | 0.0025935 | 0.792475 | 1.2658 | 0.0227394 | 0.0366913 |
+| Women | Body adiposity index (BAI) | 7,831 | 0.00182632 | 0.339968 | 0.605157 | 0.00686946 | 0.0123526 |
 
 These averages measure how much a single term typically differs between people. They put no limit on extreme readings. One measurement can also affect several terms.
 
-[Score repeatability](../lwc/stability.py) · [Distribution of influence](../lwc/spread.py) · [Repeat visits](../lwc/visit_scores.py) · [Reproduction details](../studies/scoring/reproduce.md)
+[Score benchmark](../lwc/stability.py) · [Years fit](../lwc/year_stability.py) · [Distribution of influence](../lwc/spread.py) · [Repeat visits](../lwc/visit_scores.py) · [Reproduction details](../studies/scoring/reproduce.md)
 
 ## Partial records
 

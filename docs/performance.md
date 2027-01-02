@@ -14,32 +14,32 @@ We held out participants within studies and the 2015–18 US surveys. “Pool ob
 
 | Panel | Test | People | Deaths | Pool observed | C-index (95% CI) |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Men | Internal | 13,442 | 3,609 | 51.0% | 0.6421 (0.6291–0.6550) |
-| Women | Internal | 15,006 | 2,907 | 51.0% | 0.6318 (0.6181–0.6454) |
-| Men | Later | 4,795 | 162 | 66.4% | 0.7281 (0.6692–0.7799) |
-| Women | Later | 5,158 | 81 | 71.4% | 0.6861 (0.5996–0.7613) |
+| Men | Internal | 13,442 | 3,609 | 51.0% | 0.6411 (0.6282–0.6538) |
+| Women | Internal | 15,006 | 2,907 | 51.0% | 0.6323 (0.6186–0.6458) |
+| Men | Later | 4,795 | 162 | 66.4% | 0.7243 (0.6628–0.7784) |
+| Women | Later | 5,158 | 81 | 71.4% | 0.6865 (0.6028–0.7596) |
 
 ![C-index on the two test samples](assets/step-23.svg)
 
 One eligible record lacked a compatible complete profile. The later surveys had shorter follow-up and fewer deaths.
 
-Compared with Step 20, distributing influence changed the internal C-index by -0.17 percentage points in men and +0.04 in women. [All paired comparisons](full-results.md#changes-in-mortality-ranking)
+Compared with Step 20, distributing influence changed the internal C-index by -0.011 percentage points in men and -0.003 in women. [All paired comparisons](full-results.md#changes-in-mortality-ranking)
 
-All four paired 95% intervals for the difference included zero. Everyone in the test samples had at least one missing reading.
+All four paired 95% intervals for the difference included zero. Only 35 test participants had every direct reading.
 
 ### How much did the age change between visits?
 
-We scored each visit independently. The two middle columns show median absolute changes in years before and after distributing influence. The last column shows the share whose displayed age moved by more than ten years with the final weights.
+We scored each visit independently. We compared the root mean square (RMS) change in years that we optimized with the median absolute change a typical person experienced. The last column shows how often the final age moved by more than ten years.
 
-| Panel | Retested | Step 20 | Step 21 | Over 10 years |
-| --- | ---: | ---: | ---: | ---: |
-| Men | 178 | 5.72 | 4.66 | 20.2% |
-| Women | 217 | 5.60 | 5.73 | 22.1% |
+| Panel | Retested | RMS at Step 20 | RMS at Step 21 | Median at Step 20 | Median at Step 21 | Over 10 years |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Men | 178 | 9.27 | 9.62 | 5.10 | 5.18 | 24.2% |
+| Women | 217 | 8.69 | 8.77 | 5.57 | 5.39 | 21.2% |
 
-The median change was smaller for men and slightly larger for women. Subtracting Step 20 from Step 21 gives **-1.06 years (95% CI -1.55 to -0.24)** for men and **+0.14 years (95% CI -0.58 to +0.57)** for women.
+Subtracting Step 20 from Step 21 gives **+0.08 years (95% CI -0.61 to +0.58)** for men and **-0.18 years (95% CI -0.59 to +0.35)** for women.
 
-The root mean square gives larger swings more weight. It changed by -0.34 years (95% CI -0.85 to +0.18) for men and +0.17 years (95% CI -0.27 to +0.60) for women.
+The root mean square gives larger swings more weight. It changed by +0.35 years (95% CI -0.04 to +0.68) for men and +0.09 years (95% CI -0.16 to +0.33) for women.
 
-We had no joint grip and laboratory retests. Both clocks estimated grip from the other readings. [Timing and paired intervals](full-results.md#repeat-visits)
+RMS change rose in both test groups. The 95% intervals include zero for both sexes. When we used only blood tests, the increase in men was **+0.31 years (95% CI +0.04 to +0.54)**. This was an exploratory comparison. The joint retests included no grip test. [Timing and paired intervals](full-results.md#repeat-visits)
 
 [Next → Convert the mortality score to years](years.md)

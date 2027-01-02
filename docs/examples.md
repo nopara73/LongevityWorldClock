@@ -53,7 +53,7 @@ These are the calculator’s example profiles. Delete readings to try partial sc
 | Spot urine albumin | 6 | mg/L |
 | Spot urine creatinine | 125 | mg/dL |
 
-[0.042662 score · 20.3 reference years](men.md)
+[0.051014 score · 20.8 reference years](men.md)
 
 ## Women
 
@@ -109,4 +109,4 @@ These are the calculator’s example profiles. Delete readings to try partial sc
 | Spot urine albumin | 6 | mg/L |
 | Spot urine creatinine | 125 | mg/dL |
 
-[0.034231 score · 19.8 reference years](women.md)
+[0.035458 score · 19.9 reference years](women.md)
